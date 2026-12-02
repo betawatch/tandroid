@@ -1,74 +1,201 @@
 // default package
 
-import android.content.Context;
-import android.graphics.Canvas;
-import android.graphics.PorterDuff;
-import android.graphics.drawable.Drawable;
+import android.R;
+import android.content.Intent;
+import android.graphics.drawable.ColorDrawable;
+import android.graphics.drawable.RippleDrawable;
+import android.text.TextUtils;
 import android.view.View;
 import android.widget.FrameLayout;
-import android.widget.ImageView;
-import android.widget.TextView;
-import org.telegram.messenger.beta.R;
-import org.telegram.tgnet.TLObject;
+import android.widget.LinearLayout;
+import org.telegram.tgnet.tl.TL_chatlists;
+import org.telegram.ui.ActionBar.ActionBarPopupWindow$ActionBarPopupWindowLayout;
+import org.telegram.ui.ActionBar.AlertDialog$Builder;
+import org.telegram.ui.Components.EditTextBoldCursor;
 
-/* compiled from: r8-map-id-f62e236920763c998eb624a0ee24bec0d616b5d14d253ce5ce80e1d3a8d76c43 */
+/* compiled from: r8-map-id-a1fbd2bd6d1f506293aad2a8b3024b9d8b92e90e827b38a0958e3a1a37fff2c9 */
 /* loaded from: classes2.dex */
-public final class sg4 extends FrameLayout {
-    public final TextView a;
-    public final ImageView b;
-    public boolean c;
+public final /* synthetic */ class sg4 implements View.OnClickListener {
+    public final /* synthetic */ byte a;
+    public final /* synthetic */ bh4 b;
 
-    public sg4(Context context) {
-        super(context);
-        int i;
-        int i2;
-        TextView textView = new TextView(context);
-        this.a = textView;
-        cub.X(textView, etb.q6, null);
-        et2.q(16.0f, 1, 2131751670, textView, null);
-        textView.setGravity(ue6.a0 ? 5 : 3);
-        if (ue6.a0) {
-            i2 = 16;
-            i = 0;
-        } else {
-            i = 16;
-            i2 = 0;
+    public /* synthetic */ sg4(bh4 bh4Var, byte b) {
+        this.a = b;
+        this.b = bh4Var;
+    }
+
+    @Override // android.view.View.OnClickListener
+    public final void onClick(View view) {
+        byte b = this.a;
+        byte b2 = 6;
+        bh4 bh4Var = this.b;
+        byte b3 = 1;
+        byte b4 = 0;
+        switch (b) {
+            case 0:
+                String str = bh4Var.s;
+                if (str != null) {
+                    ol.g(str);
+                    b41.b0(bh4Var.r).i(pf6.M0(2131748664, null)).j();
+                    break;
+                }
+                break;
+            case 1:
+                bh4 bh4Var2 = this.b;
+                FrameLayout frameLayout = bh4Var2.a;
+                if (frameLayout.getBackground() instanceof RippleDrawable) {
+                    frameLayout.getBackground().setState(new int[]{R.attr.state_pressed, R.attr.state_enabled});
+                    bh4Var2.postDelayed(new xx3(bh4Var2, (byte) 23), 180L);
+                }
+                float[] fArr = bh4Var2.E;
+                if (bh4Var2.y == null && bh4Var2.s != null) {
+                    ActionBarPopupWindow$ActionBarPopupWindowLayout actionBarPopupWindow$ActionBarPopupWindowLayout = new ActionBarPopupWindow$ActionBarPopupWindowLayout(bh4Var2.getContext(), null);
+                    a8 a8Var = new a8(bh4Var2.getContext(), true, false);
+                    a8Var.j(pf6.M0(2131751221, null), org.telegram.messenger.beta.R.drawable.msg_edit, null);
+                    actionBarPopupWindow$ActionBarPopupWindowLayout.a(a8Var, tye.o(-1, 48));
+                    a8Var.setOnClickListener(new sg4(bh4Var2, (byte) 4));
+                    a8 a8Var2 = new a8(bh4Var2.getContext(), false, false);
+                    a8Var2.j(pf6.M0(2131750425, null), org.telegram.messenger.beta.R.drawable.msg_qrcode, null);
+                    actionBarPopupWindow$ActionBarPopupWindowLayout.a(a8Var2, tye.o(-1, 48));
+                    a8Var2.setOnClickListener(new sg4(bh4Var2, (byte) 5));
+                    a8 a8Var3 = new a8(bh4Var2.getContext(), false, true);
+                    a8Var3.j(pf6.M0(2131751491, null), org.telegram.messenger.beta.R.drawable.msg_delete, null);
+                    int i = xtb.p7;
+                    a8Var3.c(i, i);
+                    a8Var3.h(0.12f, i);
+                    a8Var3.setOnClickListener(new sg4(bh4Var2, b2));
+                    actionBarPopupWindow$ActionBarPopupWindowLayout.a(a8Var3, tye.o(-1, 48));
+                    FrameLayout overlayContainerView = bh4Var2.r.getParentLayout().getOverlayContainerView();
+                    if (overlayContainerView != null) {
+                        vg4.a(frameLayout, overlayContainerView, fArr);
+                        float f = fArr[1];
+                        y81 y81Var = new y81(bh4Var2, bh4Var2.getContext(), overlayContainerView, (byte) 7);
+                        gb gbVar = new gb(y81Var, (byte) 3);
+                        overlayContainerView.getViewTreeObserver().addOnPreDrawListener(gbVar);
+                        overlayContainerView.addView(y81Var, tye.c(-1.0f, -1));
+                        float f2 = 0.0f;
+                        y81Var.setAlpha(0.0f);
+                        y81Var.animate().alpha(1.0f).setDuration(150L);
+                        actionBarPopupWindow$ActionBarPopupWindowLayout.measure(View.MeasureSpec.makeMeasureSpec(overlayContainerView.getMeasuredWidth(), 0), View.MeasureSpec.makeMeasureSpec(overlayContainerView.getMeasuredHeight(), 0));
+                        m8 m8Var = new m8(actionBarPopupWindow$ActionBarPopupWindowLayout, -2, -2);
+                        bh4Var2.y = m8Var;
+                        m8Var.setOnDismissListener(new tg4(bh4Var2, y81Var, overlayContainerView, gbVar, (byte) 0));
+                        bh4Var2.y.setOutsideTouchable(true);
+                        bh4Var2.y.setFocusable(true);
+                        bh4Var2.y.setBackgroundDrawable(new ColorDrawable(0));
+                        bh4Var2.y.setAnimationStyle(org.telegram.messenger.beta.R.style.PopupContextAnimation);
+                        bh4Var2.y.setInputMethodMode(2);
+                        bh4Var2.y.setSoftInputMode(0);
+                        actionBarPopupWindow$ActionBarPopupWindowLayout.setDispatchKeyEventListener(new iw3(bh4Var2, (byte) 19));
+                        if (ol.P1()) {
+                            f += overlayContainerView.getPaddingTop();
+                            f2 = 0.0f - overlayContainerView.getPaddingLeft();
+                        }
+                        bh4Var2.y.showAtLocation(overlayContainerView, 0, (int) (overlayContainerView.getX() + ((overlayContainerView.getMeasuredWidth() - actionBarPopupWindow$ActionBarPopupWindowLayout.getMeasuredWidth()) - ol.M(16.0f)) + f2), (int) (overlayContainerView.getY() + f + frameLayout.getMeasuredHeight()));
+                        break;
+                    }
+                }
+                break;
+            case 2:
+                String str2 = bh4Var.s;
+                if (str2 != null) {
+                    ol.g(str2);
+                    b41.b0(bh4Var.r).i(pf6.M0(2131748664, null)).j();
+                    break;
+                }
+                break;
+            case 3:
+                if (bh4Var.s != null) {
+                    try {
+                        Intent intent = new Intent("android.intent.action.SEND");
+                        intent.setType("text/plain");
+                        intent.putExtra("android.intent.extra.TEXT", bh4Var.s);
+                        bh4Var.r.startActivityForResult(Intent.createChooser(intent, pf6.M0(2131748856, null)), 500);
+                        break;
+                    } catch (Exception e) {
+                        ve4.g(e, true);
+                        return;
+                    }
+                }
+                break;
+            case 4:
+                bh4 bh4Var3 = this.b;
+                m8 m8Var2 = bh4Var3.y;
+                if (m8Var2 != null) {
+                    m8Var2.d(true);
+                }
+                dh4 dh4Var = bh4Var3.F.c;
+                TL_chatlists.TL_exportedChatlistInvite tL_exportedChatlistInvite = dh4Var.d;
+                if (tL_exportedChatlistInvite != null && tL_exportedChatlistInvite.url != null) {
+                    EditTextBoldCursor editTextBoldCursor = new EditTextBoldCursor(bh4Var3.getContext());
+                    editTextBoldCursor.setBackgroundDrawable(xtb.T(bh4Var3.getContext()));
+                    AlertDialog$Builder alertDialog$Builder = new AlertDialog$Builder(bh4Var3.getContext());
+                    int i2 = xtb.H5;
+                    pd pdVar = alertDialog$Builder.a;
+                    pdVar.J = i2;
+                    pdVar.S = pf6.M0(2131750721, null);
+                    alertDialog$Builder.g(pf6.M0(2131752562, null), new wg4(editTextBoldCursor, b4));
+                    LinearLayout linearLayout = new LinearLayout(bh4Var3.getContext());
+                    linearLayout.setOrientation(1);
+                    alertDialog$Builder.n(linearLayout);
+                    editTextBoldCursor.setTextSize(1, 16.0f);
+                    int i3 = xtb.j5;
+                    vub.X(editTextBoldCursor, i3, null);
+                    editTextBoldCursor.setMaxLines(1);
+                    editTextBoldCursor.setLines(1);
+                    editTextBoldCursor.setInputType(16385);
+                    editTextBoldCursor.setGravity(51);
+                    editTextBoldCursor.setSingleLine(true);
+                    editTextBoldCursor.setImeOptions(6);
+                    editTextBoldCursor.setHint(dh4Var.c.b);
+                    vub.D(editTextBoldCursor, xtb.t5, null);
+                    vub.l(editTextBoldCursor, 30, i3, null);
+                    editTextBoldCursor.setCursorSize(ol.M(20.0f));
+                    editTextBoldCursor.setCursorWidth(1.5f);
+                    editTextBoldCursor.setPadding(0, ol.M(4.0f), 0, 0);
+                    linearLayout.addView(editTextBoldCursor, tye.t(-1, 36, 51, 24, 6, 24, 0));
+                    editTextBoldCursor.setOnEditorActionListener(new xg4(alertDialog$Builder, b4));
+                    editTextBoldCursor.addTextChangedListener(new ah4(editTextBoldCursor, b4));
+                    if (!TextUtils.isEmpty(tL_exportedChatlistInvite.title)) {
+                        editTextBoldCursor.setText(tL_exportedChatlistInvite.title);
+                        editTextBoldCursor.setSelection(editTextBoldCursor.length());
+                    }
+                    alertDialog$Builder.j(pf6.M0(2131745661, null), new bw2(bh4Var3, editTextBoldCursor, alertDialog$Builder, false, (byte) 11));
+                    pdVar.setOnShowListener(new yg4(editTextBoldCursor, b4));
+                    pdVar.setOnDismissListener(new zg4(editTextBoldCursor, b4));
+                    pdVar.show();
+                    pdVar.o(xtb.w0(null, i3, false));
+                    editTextBoldCursor.requestFocus();
+                    break;
+                }
+                break;
+            case 5:
+                m8 m8Var3 = bh4Var.y;
+                if (m8Var3 != null) {
+                    m8Var3.d(true);
+                }
+                if (bh4Var.s != null) {
+                    u39 u39Var = new u39(bh4Var.getContext(), pf6.M0(2131748916, null), bh4Var.s, pf6.M0(2131746220, null), false);
+                    u39Var.y0();
+                    u39Var.show();
+                    break;
+                }
+                break;
+            default:
+                m8 m8Var4 = bh4Var.y;
+                if (m8Var4 != null) {
+                    m8Var4.d(true);
+                }
+                TL_chatlists.TL_chatlists_deleteExportedInvite tL_chatlists_deleteExportedInvite = new TL_chatlists.TL_chatlists_deleteExportedInvite();
+                TL_chatlists.TL_inputChatlistDialogFilter tL_inputChatlistDialogFilter = new TL_chatlists.TL_inputChatlistDialogFilter();
+                tL_chatlists_deleteExportedInvite.chatlist = tL_inputChatlistDialogFilter;
+                dh4 dh4Var2 = bh4Var.F.c;
+                tL_inputChatlistDialogFilter.filter_id = dh4Var2.c.a;
+                tL_chatlists_deleteExportedInvite.slug = dh4Var2.e0();
+                pd pdVar2 = new pd(3, null, bh4Var.getContext());
+                pdVar2.q(180L);
+                dh4Var2.getConnectionsManager().sendRequest(tL_chatlists_deleteExportedInvite, new py3(bh4Var, pdVar2, b3));
+                break;
         }
-        textView.setPadding(i2, 0, i, 0);
-        boolean z = ue6.a0;
-        addView(textView, vxe.d(-1, -2.0f, 23, z ? 0.0f : 64.0f, 0.0f, z ? 64.0f : 0.0f, 0.0f));
-        ImageView imageView = new ImageView(context);
-        this.b = imageView;
-        Drawable drawable = context.getResources().getDrawable(R.drawable.poll_add_circle);
-        Drawable drawable2 = context.getResources().getDrawable(R.drawable.poll_add_plus);
-        int i3 = etb.Fi;
-        PorterDuff.Mode mode = PorterDuff.Mode.MULTIPLY;
-        cub.x(this, drawable, i3, null, mode);
-        cub.x(this, drawable2, etb.k7, null, mode);
-        imageView.setImageDrawable(new co2(drawable, drawable2));
-        imageView.setScaleType(ImageView.ScaleType.CENTER);
-        boolean z2 = ue6.a0;
-        addView(imageView, vxe.d(32, 32.0f, (z2 ? 5 : 3) | 16, z2 ? 0.0f : 16.0f, 0.0f, z2 ? 16.0f : 0.0f, 0.0f));
-    }
-
-    @Override // android.view.View
-    public final void onDraw(Canvas canvas) {
-        super.onDraw(canvas);
-        if (this.c) {
-            TextView textView = this.a;
-            canvas.drawRect(textView.getLeft(), getMeasuredHeight() - 1, textView.getRight(), getMeasuredHeight(), etb.j0);
-        }
-    }
-
-    @Override // android.widget.FrameLayout, android.view.View
-    public final void onMeasure(int i, int i2) {
-        super.onMeasure(View.MeasureSpec.makeMeasureSpec(View.MeasureSpec.getSize(i), TLObject.FLAG_30), View.MeasureSpec.makeMeasureSpec(gl.M(45.0f), TLObject.FLAG_30));
-    }
-
-    @Override // android.view.View
-    public final void setEnabled(boolean z) {
-        super.setEnabled(z);
-        this.a.setAlpha(z ? 1.0f : 0.5f);
-        this.b.setAlpha(z ? 1.0f : 0.5f);
     }
 }

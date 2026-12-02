@@ -1,57 +1,32 @@
 // default package
 
-import java.util.Comparator;
-import java.util.Iterator;
-import java.util.SortedSet;
+import org.telegram.ui.SessionsActivity;
 
-/* compiled from: r8-map-id-f62e236920763c998eb624a0ee24bec0d616b5d14d253ce5ce80e1d3a8d76c43 */
-/* loaded from: classes.dex */
-public final class cga extends bga implements SortedSet {
-    @Override // java.util.SortedSet
-    public final Comparator comparator() {
-        return ((SortedSet) this.a).comparator();
+/* compiled from: r8-map-id-a1fbd2bd6d1f506293aad2a8b3024b9d8b92e90e827b38a0958e3a1a37fff2c9 */
+/* loaded from: classes2.dex */
+public final /* synthetic */ class cga implements Runnable {
+    public final /* synthetic */ byte a;
+    public final /* synthetic */ SessionsActivity b;
+    public final /* synthetic */ boolean c;
+
+    public /* synthetic */ cga(SessionsActivity sessionsActivity, boolean z, byte b) {
+        this.a = b;
+        this.b = sessionsActivity;
+        this.c = z;
     }
 
-    @Override // java.util.SortedSet
-    public final Object first() {
-        Iterator it = this.a.iterator();
-        it.getClass();
-        go8 go8Var = this.b;
-        go8Var.getClass();
-        while (it.hasNext()) {
-            Object next = it.next();
-            if (go8Var.apply(next)) {
-                return next;
-            }
+    @Override // java.lang.Runnable
+    public final void run() {
+        byte b = this.a;
+        boolean z = this.c;
+        SessionsActivity sessionsActivity = this.b;
+        switch (b) {
+            case 0:
+                sessionsActivity.p0(z);
+                break;
+            default:
+                sessionsActivity.p0(z);
+                break;
         }
-        a95.m();
-        return null;
-    }
-
-    @Override // java.util.SortedSet
-    public final SortedSet headSet(Object obj) {
-        return new cga(((SortedSet) this.a).headSet(obj), this.b);
-    }
-
-    @Override // java.util.SortedSet
-    public final Object last() {
-        SortedSet sortedSet = (SortedSet) this.a;
-        while (true) {
-            Object last = sortedSet.last();
-            if (this.b.apply(last)) {
-                return last;
-            }
-            sortedSet = sortedSet.headSet(last);
-        }
-    }
-
-    @Override // java.util.SortedSet
-    public final SortedSet subSet(Object obj, Object obj2) {
-        return new cga(((SortedSet) this.a).subSet(obj, obj2), this.b);
-    }
-
-    @Override // java.util.SortedSet
-    public final SortedSet tailSet(Object obj) {
-        return new cga(((SortedSet) this.a).tailSet(obj), this.b);
     }
 }

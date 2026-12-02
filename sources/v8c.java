@@ -1,40 +1,34 @@
 // default package
 
-import android.content.Context;
-import android.view.View;
-import android.view.ViewGroup;
+import java.util.Iterator;
+import java.util.Map;
 
-/* compiled from: r8-map-id-f62e236920763c998eb624a0ee24bec0d616b5d14d253ce5ce80e1d3a8d76c43 */
-/* loaded from: classes2.dex */
-public final class v8c extends cc9 {
-    public Context c;
-    public View d;
-    public int e;
+/* compiled from: r8-map-id-a1fbd2bd6d1f506293aad2a8b3024b9d8b92e90e827b38a0958e3a1a37fff2c9 */
+/* loaded from: classes.dex */
+public abstract class v8c implements Iterator {
+    public final Iterator a;
 
-    public final void D(View view) {
-        if (this.d == view) {
-            return;
-        }
-        this.e++;
-        this.d = view;
-        g(1);
+    public v8c(Iterator it) {
+        it.getClass();
+        this.a = it;
     }
 
-    @Override // cc9
-    public final int b() {
-        return 2;
+    public Object a(Object obj) {
+        return ((Map.Entry) obj).getValue();
     }
 
-    @Override // cc9
-    public final int d(int i) {
-        if (i == 0) {
-            return 0;
-        }
-        return this.e;
+    @Override // java.util.Iterator
+    public final boolean hasNext() {
+        return this.a.hasNext();
     }
 
-    @Override // cc9
-    public final zc9 x(ViewGroup viewGroup, int i) {
-        return i == 0 ? new eb9(new u8c(this.c, (byte) 0)) : new eb9(this.d);
+    @Override // java.util.Iterator
+    public final Object next() {
+        return a(this.a.next());
+    }
+
+    @Override // java.util.Iterator
+    public final void remove() {
+        this.a.remove();
     }
 }

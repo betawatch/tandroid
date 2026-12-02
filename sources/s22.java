@@ -1,61 +1,50 @@
 // default package
 
-import android.content.Context;
-import android.view.View;
-import android.widget.FrameLayout;
-import android.widget.LinearLayout;
-import android.widget.TextView;
-import java.util.HashSet;
-import org.telegram.messenger.beta.R;
-import org.telegram.tgnet.TLObject;
+/* compiled from: r8-map-id-a1fbd2bd6d1f506293aad2a8b3024b9d8b92e90e827b38a0958e3a1a37fff2c9 */
+/* loaded from: classes.dex */
+public final class s22 {
+    public int a;
+    public int b;
+    public int c;
+    public int d;
+    public int e;
 
-/* compiled from: r8-map-id-f62e236920763c998eb624a0ee24bec0d616b5d14d253ce5ce80e1d3a8d76c43 */
-/* loaded from: classes2.dex */
-public final class s22 extends FrameLayout implements xsb {
-    public final atb a;
-    public final TextView b;
-    public final TextView c;
-
-    public s22(Context context, atb atbVar) {
-        super(context);
-        this.a = atbVar;
-        setPadding(0, gl.M(42.0f), 0, gl.M(42.0f));
-        setTag(-33024);
-        LinearLayout linearLayout = new LinearLayout(context);
-        linearLayout.setOrientation(1);
-        addView(linearLayout, vxe.r(-1, -2, 17));
-        ne0 ne0Var = new ne0(context);
-        ne0Var.setImageDrawable(new t69(R.raw.utyan_empty, gl.M(120.0f), gl.M(120.0f)));
-        linearLayout.addView(ne0Var, vxe.t(or7.E1, or7.E1, 17, 0, 0, 0, 0));
-        TextView textView = new TextView(context);
-        this.b = textView;
-        textView.setTextSize(1, 20.0f);
-        textView.setTypeface(gl.o());
-        textView.setGravity(17);
-        TextView m = zo8.m(linearLayout, textView, vxe.t(-1, -2, 17, 32, 12, 32, 8), context);
-        this.c = m;
-        m.setTextSize(1, 14.0f);
-        m.setGravity(17);
-        linearLayout.addView(m, vxe.t(-1, -2, 17, 32, 0, 32, 0));
-        updateColors();
-    }
-
-    @Override // xsb
-    public final void addColorKeys(HashSet hashSet) {
-        hashSet.add(Integer.valueOf(etb.G6));
-        hashSet.add(Integer.valueOf(etb.y6));
-    }
-
-    @Override // android.widget.FrameLayout, android.view.View
-    public final void onMeasure(int i, int i2) {
-        super.onMeasure(View.MeasureSpec.makeMeasureSpec(View.MeasureSpec.getSize(i), TLObject.FLAG_30), i2);
-    }
-
-    @Override // xsb
-    public final void updateColors() {
-        int i = etb.G6;
-        atb atbVar = this.a;
-        this.b.setTextColor(etb.v0(i, atbVar));
-        this.c.setTextColor(etb.v0(etb.y6, atbVar));
+    public final boolean a() {
+        int i = this.a;
+        int i2 = 2;
+        if ((i & 7) != 0) {
+            int i3 = this.d;
+            int i4 = this.b;
+            if (((i3 > i4 ? 1 : i3 == i4 ? 2 : 4) & i) == 0) {
+                return false;
+            }
+        }
+        if ((i & es7.w1) != 0) {
+            int i5 = this.d;
+            int i6 = this.c;
+            if ((((i5 > i6 ? 1 : i5 == i6 ? 2 : 4) << 4) & i) == 0) {
+                return false;
+            }
+        }
+        if ((i & 1792) != 0) {
+            int i7 = this.e;
+            int i8 = this.b;
+            if ((((i7 > i8 ? 1 : i7 == i8 ? 2 : 4) << 8) & i) == 0) {
+                return false;
+            }
+        }
+        if ((i & 28672) != 0) {
+            int i9 = this.e;
+            int i10 = this.c;
+            if (i9 > i10) {
+                i2 = 1;
+            } else if (i9 != i10) {
+                i2 = 4;
+            }
+            if ((i & (i2 << 12)) == 0) {
+                return false;
+            }
+        }
+        return true;
     }
 }

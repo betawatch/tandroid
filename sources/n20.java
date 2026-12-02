@@ -1,175 +1,53 @@
 // default package
 
-import android.animation.ValueAnimator;
-import android.view.View;
-import android.view.ViewGroup;
-import android.widget.TextView;
-import org.telegram.messenger.Utilities;
+import android.app.Activity;
 
-/* compiled from: r8-map-id-f62e236920763c998eb624a0ee24bec0d616b5d14d253ce5ce80e1d3a8d76c43 */
+/* compiled from: r8-map-id-a1fbd2bd6d1f506293aad2a8b3024b9d8b92e90e827b38a0958e3a1a37fff2c9 */
 /* loaded from: classes2.dex */
-public final /* synthetic */ class n20 implements ValueAnimator.AnimatorUpdateListener {
-    public final /* synthetic */ byte a;
-    public final /* synthetic */ boolean b;
-    public final /* synthetic */ Object c;
+public final class n20 extends mc9 {
+    public boolean f3;
+    public final /* synthetic */ f30 g3;
 
-    public /* synthetic */ n20(byte b, Object obj, boolean z) {
-        this.a = b;
-        this.c = obj;
-        this.b = z;
+    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
+    public n20(f30 f30Var, Activity activity) {
+        super(activity, null);
+        this.g3 = f30Var;
     }
 
-    @Override // android.animation.ValueAnimator.AnimatorUpdateListener
-    public final void onAnimationUpdate(ValueAnimator valueAnimator) {
-        ViewGroup viewGroup;
-        e3a e3aVar;
-        byte b = this.a;
-        boolean z = this.b;
-        Object obj = this.c;
-        switch (b) {
-            case 0:
-                ne0 ne0Var = (ne0) obj;
-                float floatValue = ((Float) valueAnimator.getAnimatedValue()).floatValue();
-                ne0Var.setScaleX(floatValue);
-                ne0Var.setScaleY(floatValue);
-                if (!z) {
-                    ne0Var.setAlpha(valueAnimator.getAnimatedFraction());
-                    break;
-                }
-                break;
-            case 1:
-                yb0 yb0Var = (yb0) obj;
-                float floatValue2 = ((Float) valueAnimator.getAnimatedValue()).floatValue();
-                yb0Var.n0(false, floatValue2);
-                if (z) {
-                    pb0 pb0Var = yb0Var.a;
-                    pb0Var.x = floatValue2;
-                    pb0Var.invalidate();
-                    break;
-                }
-                break;
-            case 2:
-                yc2 yc2Var = (yc2) obj;
-                yc2Var.Fb = ((Float) valueAnimator.getAnimatedValue()).floatValue();
-                yc2Var.invalidate();
-                if (z && yc2Var.getParent() != null) {
-                    ((View) yc2Var.getParent()).invalidate();
-                    break;
-                }
-                break;
-            case 3:
-                k63 k63Var = (k63) obj;
-                k63Var.y = null;
-                k63Var.j = ((Float) valueAnimator.getAnimatedValue()).floatValue();
-                k63Var.k();
-                k63Var.l();
-                k63Var.n.setCustomEmojiEnterProgress(Utilities.i(k63Var.j, 1.0f, 0.0f));
-                k63Var.a.invalidate();
-                k63Var.m.invalidateOutline();
-                if (k63Var.x) {
-                    k63Var.j(z, k63Var.j);
-                    break;
-                }
-                break;
-            case 4:
-                w16 w16Var = (w16) obj;
-                float floatValue3 = ((Float) valueAnimator.getAnimatedValue()).floatValue();
-                w16Var.e = floatValue3;
-                if (!z) {
-                    w16Var.c.setAlpha(1.0f - floatValue3);
-                }
-                w16Var.b.invalidate();
-                break;
-            case 5:
-                u67 u67Var = (u67) obj;
-                u67Var.N = ((Float) valueAnimator.getAnimatedValue()).floatValue();
-                u67Var.invalidate();
-                if (z) {
-                    u67Var.requestLayout();
-                    break;
-                }
-                break;
-            case 6:
-                z97 z97Var = (z97) obj;
-                float floatValue4 = ((Float) valueAnimator.getAnimatedValue()).floatValue();
-                z97Var.E = floatValue4;
-                z97Var.H.setAlpha(floatValue4);
-                z97Var.K.setAlpha(z97Var.E);
-                if (!z && (viewGroup = z97Var.Z) != null) {
-                    viewGroup.setAlpha(z97Var.E);
-                }
-                z97Var.F.invalidate();
-                z97Var.G.invalidate();
-                break;
-            case 7:
-                k18 k18Var = (k18) obj;
-                float floatValue5 = ((Float) valueAnimator.getAnimatedValue()).floatValue();
-                k18Var.e = floatValue5;
-                if (!z) {
-                    k18Var.c.setAlpha(1.0f - floatValue5);
-                }
-                k18Var.b.invalidate();
-                break;
-            case 8:
-                f3a f3aVar = (f3a) obj;
-                f3aVar.s = ((Float) valueAnimator.getAnimatedValue()).floatValue();
-                f3aVar.b.invalidate();
-                f3aVar.c.invalidate();
-                if (f3aVar.T) {
-                    f3aVar.O.invalidate();
-                }
-                f3aVar.e();
-                TextView textView = f3aVar.E;
-                if (textView != null) {
-                    textView.setAlpha(f3aVar.s);
-                }
-                if (!f3aVar.T && (e3aVar = f3aVar.O) != null && e3aVar.getSeekBarWaveform() != null) {
-                    s3a seekBarWaveform = f3aVar.O.getSeekBarWaveform();
-                    seekBarWaveform.L = (z ? q53.g : q53.i).getInterpolation(Utilities.i(f3aVar.s * 1.25f, 1.0f, 0.0f));
-                    yc2 yc2Var2 = seekBarWaveform.n;
-                    if (yc2Var2 != null) {
-                        yc2Var2.invalidate();
-                        break;
-                    }
-                }
-                break;
-            case 9:
-                vcb vcbVar = (vcb) obj;
-                vcbVar.E = ((Float) valueAnimator.getAnimatedValue()).floatValue();
-                vcbVar.invalidate();
-                if (z) {
-                    vcbVar.requestLayout();
-                    break;
-                }
-                break;
-            case 10:
-                hrb hrbVar = (hrb) obj;
-                hrbVar.U = ((Float) valueAnimator.getAnimatedValue()).floatValue();
-                rrb rrbVar = hrbVar.C;
-                if (rrbVar != null) {
-                    rrbVar.invalidate();
-                }
-                nrb nrbVar = hrbVar.W;
-                if (nrbVar != null && ((yc2) nrbVar).getCurrentMessagesGroup() == null && z) {
-                    ((yc2) hrbVar.W).setSelectedBackgroundProgress(1.0f - hrbVar.U);
-                    break;
-                }
-                break;
-            default:
-                src srcVar = (src) obj;
-                TextView[] textViewArr = srcVar.h;
-                srcVar.s = ((Float) valueAnimator.getAnimatedValue()).floatValue();
-                srcVar.invalidate();
-                if (z) {
-                    textViewArr[0].setAlpha(1.0f - srcVar.s);
-                    textViewArr[0].setScaleX(1.0f - srcVar.s);
-                    textViewArr[0].setScaleY(1.0f - srcVar.s);
-                    textViewArr[1].setAlpha(srcVar.s);
-                    textViewArr[1].setScaleX(srcVar.s);
-                    textViewArr[1].setScaleY(srcVar.s);
-                    break;
-                }
-                break;
+    @Override // mc9
+    public final boolean I0(float f) {
+        f30 f30Var = this.g3;
+        return f < f30Var.t1.getY() - ((float) f30Var.n1.getTop());
+    }
+
+    @Override // mc9, androidx.recyclerview.widget.RecyclerView, android.view.ViewGroup, android.view.View
+    public final void onLayout(boolean z, int i, int i2, int i3, int i4) {
+        super.onLayout(z, i, i2, i3, i4);
+        f30 f30Var = this.g3;
+        int i5 = f30Var.h2;
+        if (i5 != -1 && !f30Var.i1.o0) {
+            this.f3 = true;
+            f30Var.o1.g1(i5, f30Var.i2 - f30Var.n1.getPaddingTop());
+            super.onLayout(false, i, i2, i3, i4);
+            this.f3 = false;
+            f30Var.h2 = -1;
+            return;
         }
+        if (f30Var.g2) {
+            f30Var.g2 = false;
+            this.f3 = true;
+            if (f30Var.H0(true)) {
+                super.onLayout(false, i, i2, i3, i4);
+            }
+            this.f3 = false;
+        }
+    }
+
+    @Override // mc9, androidx.recyclerview.widget.RecyclerView, android.view.View, android.view.ViewParent
+    public final void requestLayout() {
+        if (this.f3) {
+            return;
+        }
+        super.requestLayout();
     }
 }

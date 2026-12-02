@@ -1,47 +1,34 @@
 // default package
 
-import android.view.View;
+import org.telegram.tgnet.TLRPC;
 
-/* compiled from: r8-map-id-f62e236920763c998eb624a0ee24bec0d616b5d14d253ce5ce80e1d3a8d76c43 */
-/* loaded from: classes2.dex */
-public final /* synthetic */ class c3a implements vv7, ed {
+/* compiled from: r8-map-id-a1fbd2bd6d1f506293aad2a8b3024b9d8b92e90e827b38a0958e3a1a37fff2c9 */
+/* loaded from: classes.dex */
+public final /* synthetic */ class c3a implements Runnable {
     public final /* synthetic */ byte a;
-    public final /* synthetic */ f3a b;
+    public final /* synthetic */ h3a b;
+    public final /* synthetic */ TLRPC.TL_encryptedChatDiscarded c;
 
-    public /* synthetic */ c3a(f3a f3aVar, byte b) {
+    public /* synthetic */ c3a(h3a h3aVar, TLRPC.TL_encryptedChatDiscarded tL_encryptedChatDiscarded, byte b) {
         this.a = b;
-        this.b = f3aVar;
+        this.b = h3aVar;
+        this.c = tL_encryptedChatDiscarded;
     }
 
-    @Override // vv7
-    public final f8d q0(View view, f8d f8dVar) {
-        kt5 I0 = gl.I0(f8dVar, false);
-        f3a f3aVar = this.b;
-        f3aVar.e = I0;
-        f3aVar.c.setPadding(I0.a, I0.b, I0.c, I0.d);
-        f3aVar.b.requestLayout();
-        return f8d.b;
-    }
-
-    @Override // ed
-    public final void r(hd hdVar, int i) {
+    @Override // java.lang.Runnable
+    public final void run() {
         byte b = this.a;
-        f3a f3aVar = this.b;
+        TLRPC.TL_encryptedChatDiscarded tL_encryptedChatDiscarded = this.c;
+        h3a h3aVar = this.b;
         switch (b) {
-            case 1:
-                hd hdVar2 = f3aVar.d0;
-                if (hdVar2 != null) {
-                    hdVar2.dismiss();
-                    break;
-                }
+            case 0:
+                h3aVar.getMessagesController().e4(tL_encryptedChatDiscarded, false);
+                h3aVar.getNotificationCenter().k(36, tL_encryptedChatDiscarded);
                 break;
             default:
-                hd hdVar3 = f3aVar.d0;
-                if (hdVar3 != null) {
-                    hdVar3.dismiss();
-                    f3aVar.d0 = null;
-                }
-                f3aVar.dismiss();
+                h3aVar.getMessagesController().e4(tL_encryptedChatDiscarded, false);
+                h3aVar.getMessagesStorage().X1(tL_encryptedChatDiscarded);
+                h3aVar.getNotificationCenter().k(36, tL_encryptedChatDiscarded);
                 break;
         }
     }

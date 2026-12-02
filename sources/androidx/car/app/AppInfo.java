@@ -6,7 +6,7 @@ import android.os.Bundle;
 import j$.util.Objects;
 import org.telegram.messenger.beta.R;
 
-/* compiled from: r8-map-id-f62e236920763c998eb624a0ee24bec0d616b5d14d253ce5ce80e1d3a8d76c43 */
+/* compiled from: r8-map-id-a1fbd2bd6d1f506293aad2a8b3024b9d8b92e90e827b38a0958e3a1a37fff2c9 */
 /* loaded from: classes.dex */
 public final class AppInfo {
     public static final String MIN_API_LEVEL_METADATA_KEY = "androidx.car.app.minCarApiLevel";
@@ -22,13 +22,13 @@ public final class AppInfo {
 
     public static AppInfo create(Context context) {
         int retrieveMinCarAppApiLevel = retrieveMinCarAppApiLevel(context);
-        if (retrieveMinCarAppApiLevel >= 1 && retrieveMinCarAppApiLevel <= zc1.b()) {
-            return new AppInfo(retrieveMinCarAppApiLevel, zc1.b(), context.getResources().getString(R.string.car_app_library_version));
+        if (retrieveMinCarAppApiLevel >= 1 && retrieveMinCarAppApiLevel <= ld1.b()) {
+            return new AppInfo(retrieveMinCarAppApiLevel, ld1.b(), context.getResources().getString(R.string.car_app_library_version));
         }
-        StringBuilder l = nm9.l(retrieveMinCarAppApiLevel, "Min API level (androidx.car.app.minCarApiLevel=", ") is out of range (1-");
-        l.append(zc1.b());
-        l.append(")");
-        throw new IllegalArgumentException(l.toString());
+        StringBuilder m = dn9.m(retrieveMinCarAppApiLevel, "Min API level (androidx.car.app.minCarApiLevel=", ") is out of range (1-");
+        m.append(ld1.b());
+        m.append(")");
+        throw new IllegalArgumentException(m.toString());
     }
 
     public static int retrieveMinCarAppApiLevel(Context context) {
@@ -40,7 +40,7 @@ public final class AppInfo {
             }
             throw new IllegalArgumentException("Min API level not declared in manifest (androidx.car.app.minCarApiLevel)");
         } catch (PackageManager.NameNotFoundException unused) {
-            te6.i("Unable to read min API level from manifest");
+            of6.i("Unable to read min API level from manifest");
             return 0;
         }
     }

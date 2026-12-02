@@ -1,48 +1,33 @@
 // default package
 
-import java.util.Iterator;
-import java.util.Set;
+import java.util.AbstractMap;
 
-/* compiled from: r8-map-id-f62e236920763c998eb624a0ee24bec0d616b5d14d253ce5ce80e1d3a8d76c43 */
+/* compiled from: r8-map-id-a1fbd2bd6d1f506293aad2a8b3024b9d8b92e90e827b38a0958e3a1a37fff2c9 */
 /* loaded from: classes.dex */
-public abstract class rrf extends jjd implements Set {
-    public transient rpf f;
+public final class rrf extends oif {
+    public final /* synthetic */ dsf h;
 
-    @Override // java.util.Collection, java.util.Set
-    public final boolean equals(Object obj) {
-        if (obj == this || obj == this) {
-            return true;
-        }
-        if (obj instanceof Set) {
-            Set set = (Set) obj;
-            try {
-                if (size() == set.size()) {
-                    return containsAll(set);
-                }
-            } catch (ClassCastException | NullPointerException unused) {
-            }
-        }
-        return false;
+    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
+    public rrf(dsf dsfVar) {
+        super((byte) 2);
+        this.h = dsfVar;
     }
 
-    @Override // java.util.Collection, java.util.Set
-    public final int hashCode() {
-        Iterator it = iterator();
-        int i = 0;
-        while (it.hasNext()) {
-            Object next = it.next();
-            i += next != null ? next.hashCode() : 0;
-        }
-        return i;
+    @Override // java.util.List
+    public final /* synthetic */ Object get(int i) {
+        dsf dsfVar = this.h;
+        edf.a(i, dsfVar.r ? 1 : 0);
+        Object[] objArr = dsfVar.n;
+        int i2 = i << 1;
+        Object obj = objArr[i2];
+        obj.getClass();
+        Object obj2 = objArr[i2 + 1];
+        obj2.getClass();
+        return new AbstractMap.SimpleImmutableEntry(obj, obj2);
     }
 
-    public final rpf l() {
-        rpf rpfVar = this.f;
-        if (rpfVar != null) {
-            return rpfVar;
-        }
-        hsf hsfVar = new hsf((ofd) this);
-        this.f = hsfVar;
-        return hsfVar;
+    @Override // java.util.AbstractCollection, java.util.Collection, java.util.List
+    public final int size() {
+        return this.h.r ? 1 : 0;
     }
 }

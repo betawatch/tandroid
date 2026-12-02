@@ -1,73 +1,27 @@
 // default package
 
-import android.content.Context;
-import android.graphics.Canvas;
-import android.graphics.PorterDuff;
-import android.graphics.drawable.Drawable;
+import android.text.TextPaint;
+import android.text.style.ClickableSpan;
 import android.view.View;
-import org.telegram.messenger.ImageReceiver;
-import org.telegram.messenger.beta.R;
-import org.telegram.tgnet.TLObject;
-import org.telegram.tgnet.tl.TL_stars;
 
-/* compiled from: r8-map-id-f62e236920763c998eb624a0ee24bec0d616b5d14d253ce5ce80e1d3a8d76c43 */
+/* compiled from: r8-map-id-a1fbd2bd6d1f506293aad2a8b3024b9d8b92e90e827b38a0958e3a1a37fff2c9 */
 /* loaded from: classes2.dex */
-public final class xya extends View {
-    public final lza a;
-    public final ImageReceiver b;
-    public final Drawable c;
+public final class xya extends ClickableSpan {
+    public final /* synthetic */ long a;
+    public final /* synthetic */ q0b b;
 
-    public xya(Context context, TL_stars.StarGift starGift, TLObject tLObject) {
-        super(context);
-        lza lzaVar = new lza(this, starGift, 60, 0.27f);
-        this.a = lzaVar;
-        lzaVar.L = (byte) 3;
-        bc0 bc0Var = new bc0((atb) null);
-        bc0Var.k(tLObject);
-        ImageReceiver imageReceiver = new ImageReceiver(this);
-        this.b = imageReceiver;
-        imageReceiver.q0(gl.M(30.0f));
-        imageReceiver.U(tLObject, bc0Var, null);
-        Drawable mutate = context.getDrawable(R.drawable.chats_undo).mutate();
-        this.c = mutate;
-        cub.x(this, mutate, etb.z6, null, PorterDuff.Mode.MULTIPLY);
-        mutate.setBounds(gl.M(-12.0f), gl.M(-12.0f), gl.M(12.0f), gl.M(12.0f));
+    public xya(q0b q0bVar, long j) {
+        this.b = q0bVar;
+        this.a = j;
     }
 
-    @Override // android.view.View
-    public final void onAttachedToWindow() {
-        super.onAttachedToWindow();
-        this.b.I();
+    @Override // android.text.style.ClickableSpan
+    public final void onClick(View view) {
+        this.b.T1(this.a);
     }
 
-    @Override // android.view.View
-    public final void onDetachedFromWindow() {
-        super.onDetachedFromWindow();
-        this.b.K();
-    }
-
-    @Override // android.view.View
-    public final void onDraw(Canvas canvas) {
-        int width = (getWidth() / 2) - (gl.M(156.0f) / 2);
-        int height = (getHeight() / 2) - gl.M(30.0f);
-        int M = gl.M(60.0f) + width;
-        int M2 = gl.M(60.0f) + height;
-        lza lzaVar = this.a;
-        lzaVar.setBounds(width, height, M, M2);
-        lzaVar.draw(canvas);
-        canvas.save();
-        canvas.translate(getWidth() / 2.0f, getHeight() / 2.0f);
-        this.c.draw(canvas);
-        canvas.restore();
-        float M3 = gl.M(60.0f);
-        float M4 = gl.M(60.0f);
-        ImageReceiver imageReceiver = this.b;
-        imageReceiver.i0(gl.M(96.0f) + width, height, M3, M4);
-        imageReceiver.h(canvas, null);
-    }
-
-    @Override // android.view.View
-    public final void onMeasure(int i, int i2) {
-        super.onMeasure(View.MeasureSpec.makeMeasureSpec(View.MeasureSpec.getSize(i), TLObject.FLAG_30), View.MeasureSpec.makeMeasureSpec(gl.M(100.0f), TLObject.FLAG_30));
+    @Override // android.text.style.ClickableSpan, android.text.style.CharacterStyle
+    public final void updateDrawState(TextPaint textPaint) {
+        textPaint.setColor(textPaint.linkColor);
     }
 }

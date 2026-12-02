@@ -1,44 +1,29 @@
 // default package
 
-/* compiled from: r8-map-id-f62e236920763c998eb624a0ee24bec0d616b5d14d253ce5ce80e1d3a8d76c43 */
-/* loaded from: classes.dex */
-public final class ele {
-    public final b2e a;
-    public final String b;
-    public final Object[] c;
-    public final int d;
+import android.os.Parcel;
+import android.os.Parcelable;
 
-    public ele(b2e b2eVar, String str, Object[] objArr) {
-        this.a = b2eVar;
-        this.b = str;
-        this.c = objArr;
-        char charAt = str.charAt(0);
-        if (charAt < 55296) {
-            this.d = charAt;
-            return;
-        }
-        int i = charAt & 8191;
-        int i2 = 1;
-        int i3 = 13;
-        while (true) {
-            int i4 = i2 + 1;
-            char charAt2 = str.charAt(i2);
-            if (charAt2 < 55296) {
-                this.d = i | (charAt2 << i3);
-                return;
-            } else {
-                i |= (charAt2 & 8191) << i3;
-                i3 += 13;
-                i2 = i4;
-            }
-        }
+/* compiled from: r8-map-id-a1fbd2bd6d1f506293aad2a8b3024b9d8b92e90e827b38a0958e3a1a37fff2c9 */
+/* loaded from: classes.dex */
+public final class ele extends c4 {
+    public static final Parcelable.Creator<ele> CREATOR = new z9e((byte) 15);
+    public final String a;
+    public final String b;
+    public final long c;
+
+    public ele(long j, String str, String str2) {
+        this.a = str;
+        this.b = str2;
+        this.c = j;
     }
 
-    public final int a() {
-        int i = this.d;
-        if ((i & 1) != 0) {
-            return 1;
-        }
-        return (i & 4) == 4 ? 3 : 2;
+    @Override // android.os.Parcelable
+    public final void writeToParcel(Parcel parcel, int i) {
+        int r = w4f.r(parcel, 20293);
+        w4f.l(parcel, 2, this.a);
+        w4f.l(parcel, 3, this.b);
+        w4f.q(parcel, 4, 8);
+        parcel.writeLong(this.c);
+        w4f.s(parcel, r);
     }
 }

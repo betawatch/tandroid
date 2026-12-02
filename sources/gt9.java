@@ -1,62 +1,30 @@
 // default package
 
-import android.content.Context;
-import android.graphics.Canvas;
-import android.graphics.Paint;
-import android.graphics.RectF;
-import android.widget.FrameLayout;
+/* compiled from: r8-map-id-a1fbd2bd6d1f506293aad2a8b3024b9d8b92e90e827b38a0958e3a1a37fff2c9 */
+/* loaded from: classes3.dex */
+public final /* synthetic */ class gt9 implements Runnable {
+    public final /* synthetic */ byte a;
+    public final /* synthetic */ jt9 b;
 
-/* compiled from: r8-map-id-f62e236920763c998eb624a0ee24bec0d616b5d14d253ce5ce80e1d3a8d76c43 */
-/* loaded from: classes2.dex */
-public final class gt9 extends FrameLayout {
-    public final Paint a;
-    public final av8 b;
-    public final RectF c;
-    public final float d;
-    public float e;
-
-    public gt9(Context context) {
-        super(context);
-        Paint paint = new Paint(1);
-        this.a = paint;
-        av8 av8Var = new av8(this, (byte) 1);
-        this.b = av8Var;
-        this.c = new RectF();
-        this.d = (gl.M(3.0f) * 0.5f) + gl.M(5.0f);
-        a(paint, 0.2f);
-        a(av8Var, 1.0f);
-        setWillNotDraw(false);
+    public /* synthetic */ gt9(jt9 jt9Var, byte b) {
+        this.a = b;
+        this.b = jt9Var;
     }
 
-    public static void a(Paint paint, float f) {
-        paint.setColor(-1);
-        paint.setAlpha(Math.round(f * 255.0f));
-        paint.setStyle(Paint.Style.STROKE);
-        paint.setStrokeWidth(gl.M(3.0f));
-        paint.setStrokeCap(Paint.Cap.ROUND);
-    }
-
-    @Override // android.view.ViewGroup, android.view.View
-    public final void dispatchDraw(Canvas canvas) {
-        super.dispatchDraw(canvas);
-        float width = getWidth();
-        float f = this.d;
-        RectF rectF = this.c;
-        rectF.set(f, f, width - f, getHeight() - f);
-        canvas.drawOval(rectF, this.a);
-        canvas.drawArc(rectF, -90.0f, this.e * 360.0f, false, this.b);
-    }
-
-    public Paint getPaint() {
-        return this.b;
-    }
-
-    public void setProgress(float f) {
-        float max = Math.max(0.0f, Math.min(1.0f, f));
-        if (this.e == max) {
-            return;
+    @Override // java.lang.Runnable
+    public final void run() {
+        byte b = this.a;
+        jt9 jt9Var = this.b;
+        switch (b) {
+            case 0:
+                if (jt9Var.W != 0) {
+                    jt9Var.V = true;
+                    break;
+                }
+                break;
+            default:
+                jt9Var.c();
+                break;
         }
-        this.e = max;
-        invalidate();
     }
 }

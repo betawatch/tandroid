@@ -1,52 +1,20 @@
 // default package
 
-import android.graphics.Paint;
-import android.graphics.RectF;
-import android.view.TextureView;
-import android.view.View;
-import android.widget.FrameLayout;
+import android.content.ClipDescription;
+import android.net.Uri;
 
-/* compiled from: r8-map-id-f62e236920763c998eb624a0ee24bec0d616b5d14d253ce5ce80e1d3a8d76c43 */
+/* compiled from: r8-map-id-a1fbd2bd6d1f506293aad2a8b3024b9d8b92e90e827b38a0958e3a1a37fff2c9 */
 /* loaded from: classes2.dex */
-public abstract class cu5 extends FrameLayout {
-    public static final /* synthetic */ int e = 0;
-    public xt5 a;
-    public bu5 b;
-    public au5 c;
-    public boolean d;
+public interface cu5 {
+    Uri f();
 
-    public abstract View getButtonsLayout();
+    ClipDescription getDescription();
 
-    public abstract zt5 getCameraContainer();
+    void h();
 
-    public abstract RectF getCameraRect();
+    Uri i();
 
-    public abstract View getMuteImageView();
+    Object l();
 
-    public abstract Paint getPaint();
-
-    public abstract TextureView getTextureView();
-
-    public final void setAnimationCallback(xt5 xt5Var) {
-        this.a = xt5Var;
-    }
-
-    public abstract void setInternalPadding(int i);
-
-    public abstract void setIsMessageTransition(boolean z);
-
-    public final void setRecordingUiFrameCallback(au5 au5Var) {
-        this.c = au5Var;
-        if (au5Var != null) {
-            boolean z = this.d;
-            as1 as1Var = ((ov1) ((xl6) au5Var).b).a0;
-            if (as1Var != null) {
-                as1Var.setRoundVideoUiFrameClockActive(z);
-            }
-        }
-    }
-
-    public final void setTrimCallback(bu5 bu5Var) {
-        this.b = bu5Var;
-    }
+    void n();
 }

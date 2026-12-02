@@ -1,23 +1,31 @@
 // default package
 
-import android.content.Context;
+import android.os.IBinder;
+import android.os.IInterface;
 
-/* compiled from: r8-map-id-f62e236920763c998eb624a0ee24bec0d616b5d14d253ce5ce80e1d3a8d76c43 */
 /* loaded from: classes.dex */
-public abstract class hye {
-    public static ir2 a(String str, String str2) {
-        ka0 ka0Var = new ka0(str, str2);
-        hr2 b = ir2.b(ka0.class);
-        b.e = true;
-        b.f = new gr2(ka0Var, (byte) 1);
-        return b.b();
+public final class hye extends n35 {
+    @Override // fh0
+    public final /* synthetic */ IInterface b(IBinder iBinder) {
+        if (iBinder == null) {
+            return null;
+        }
+        IInterface queryLocalInterface = iBinder.queryLocalInterface("com.google.android.gms.clearcut.internal.IClearcutLoggerService");
+        return queryLocalInterface instanceof sgf ? (sgf) queryLocalInterface : new sgf(iBinder);
     }
 
-    public static ir2 b(String str, dt3 dt3Var) {
-        hr2 b = ir2.b(ka0.class);
-        b.e = true;
-        b.a(wf3.b(Context.class));
-        b.f = new c54(str, dt3Var, (byte) 16);
-        return b.b();
+    @Override // fh0
+    public final int i() {
+        return 11925000;
+    }
+
+    @Override // fh0
+    public final String l() {
+        return "com.google.android.gms.clearcut.internal.IClearcutLoggerService";
+    }
+
+    @Override // fh0
+    public final String n() {
+        return "com.google.android.gms.clearcut.service.START";
     }
 }

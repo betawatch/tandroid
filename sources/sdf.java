@@ -1,53 +1,25 @@
 // default package
 
-/* compiled from: r8-map-id-f62e236920763c998eb624a0ee24bec0d616b5d14d253ce5ce80e1d3a8d76c43 */
+/* compiled from: r8-map-id-a1fbd2bd6d1f506293aad2a8b3024b9d8b92e90e827b38a0958e3a1a37fff2c9 */
 /* loaded from: classes.dex */
-public final class sdf extends dpf {
-    private static final sdf zzb;
-    private int zzd;
-    private String zze = "";
-    private String zzf = "";
-
-    static {
-        sdf sdfVar = new sdf();
-        zzb = sdfVar;
-        dpf.e(sdf.class, sdfVar);
-    }
-
-    public static pdf l() {
-        return (pdf) zzb.j();
-    }
-
-    public static /* synthetic */ void m(sdf sdfVar, String str) {
-        str.getClass();
-        sdfVar.zzd |= 1;
-        sdfVar.zze = str;
-    }
-
-    public static /* synthetic */ void n(sdf sdfVar, String str) {
-        str.getClass();
-        sdfVar.zzd |= 2;
-        sdfVar.zzf = str;
-    }
-
-    @Override // dpf
-    public final Object h(int i, dpf dpfVar) {
-        int i2 = i - 1;
-        if (i2 == 0) {
-            return (byte) 1;
+public abstract class sdf {
+    public static byte[] a(byte[]... bArr) {
+        int i = 0;
+        int i2 = 0;
+        while (true) {
+            if (i >= bArr.length) {
+                break;
+            }
+            i2 += bArr[i].length;
+            i++;
         }
-        if (i2 == 2) {
-            return new arf(zzb, "\u0001\u0002\u0000\u0001\u0001\u0002\u0002\u0000\u0000\u0000\u0001ဈ\u0000\u0002ဈ\u0001", new Object[]{"zzd", "zze", "zzf"});
+        byte[] bArr2 = new byte[i2];
+        int i3 = 0;
+        for (byte[] bArr3 : bArr) {
+            int length = bArr3.length;
+            System.arraycopy(bArr3, 0, bArr2, i3, length);
+            i3 += length;
         }
-        if (i2 == 3) {
-            return new sdf();
-        }
-        if (i2 == 4) {
-            return new pdf(zzb);
-        }
-        if (i2 != 5) {
-            return null;
-        }
-        return zzb;
+        return bArr2;
     }
 }

@@ -1,14 +1,19 @@
 // default package
 
-import androidx.recyclerview.widget.RecyclerView;
+/* compiled from: r8-map-id-a1fbd2bd6d1f506293aad2a8b3024b9d8b92e90e827b38a0958e3a1a37fff2c9 */
+/* loaded from: classes.dex */
+public abstract class mx5 extends wh0 {
+    static {
+        ii6.a(mx5.class);
+    }
 
-/* compiled from: r8-map-id-f62e236920763c998eb624a0ee24bec0d616b5d14d253ce5ce80e1d3a8d76c43 */
-/* loaded from: classes2.dex */
-public abstract class mx5 extends kx5 {
-    public byte e;
-
-    @Override // kx5
-    public final int f(RecyclerView recyclerView, zc9 zc9Var) {
-        return kx5.m(zc9Var.f == 3 ? (byte) 0 : ((n9b) this).e, 0);
+    public static byte[] d(String str) {
+        byte[] bArr = new byte[4];
+        if (str != null) {
+            for (int i = 0; i < Math.min(4, str.length()); i++) {
+                bArr[i] = (byte) str.charAt(i);
+            }
+        }
+        return bArr;
     }
 }

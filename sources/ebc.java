@@ -1,26 +1,25 @@
 // default package
 
-import android.animation.ValueAnimator;
+import java.util.Set;
 
-/* compiled from: r8-map-id-f62e236920763c998eb624a0ee24bec0d616b5d14d253ce5ce80e1d3a8d76c43 */
-/* loaded from: classes2.dex */
-public final class ebc implements ValueAnimator.AnimatorUpdateListener {
-    public int a = 0;
-    public final /* synthetic */ int b;
-    public final /* synthetic */ ibc c;
+/* compiled from: r8-map-id-a1fbd2bd6d1f506293aad2a8b3024b9d8b92e90e827b38a0958e3a1a37fff2c9 */
+/* loaded from: classes.dex */
+public final class ebc implements dbc {
+    public final Set a;
+    public final qb0 b;
+    public final gbc c;
 
-    public ebc(ibc ibcVar, int i) {
-        this.c = ibcVar;
-        this.b = i;
+    public ebc(Set set, qb0 qb0Var, gbc gbcVar) {
+        this.a = set;
+        this.b = qb0Var;
+        this.c = gbcVar;
     }
 
-    @Override // android.animation.ValueAnimator.AnimatorUpdateListener
-    public final void onAnimationUpdate(ValueAnimator valueAnimator) {
-        int floatValue = (int) (((Float) valueAnimator.getAnimatedValue()).floatValue() * this.b);
-        ibc ibcVar = this.c;
-        ibcVar.O = true;
-        ibcVar.n.scrollBy(0, floatValue - this.a);
-        ibcVar.O = false;
-        this.a = floatValue;
+    public final fbc a(String str, q54 q54Var, w8c w8cVar) {
+        Set set = this.a;
+        if (set.contains(q54Var)) {
+            return new fbc(this.b, str, q54Var, w8cVar, this.c);
+        }
+        throw new IllegalArgumentException(String.format("%s is not supported byt this factory. Supported encodings are: %s.", q54Var, set));
     }
 }

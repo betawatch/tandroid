@@ -1,25 +1,30 @@
 // default package
 
-import android.graphics.Canvas;
-import android.view.View;
+import android.animation.Animator;
+import android.animation.AnimatorListenerAdapter;
 
-/* compiled from: r8-map-id-f62e236920763c998eb624a0ee24bec0d616b5d14d253ce5ce80e1d3a8d76c43 */
+/* compiled from: r8-map-id-a1fbd2bd6d1f506293aad2a8b3024b9d8b92e90e827b38a0958e3a1a37fff2c9 */
 /* loaded from: classes2.dex */
-public final class gsc extends View {
-    public wsa a;
-    public boolean b;
+public final class gsc extends AnimatorListenerAdapter {
+    public final /* synthetic */ byte a;
+    public final /* synthetic */ hsc b;
 
-    @Override // android.view.View
-    public final void onDraw(Canvas canvas) {
-        wsa wsaVar;
-        if (this.b || (wsaVar = this.a) == null) {
-            return;
-        }
-        wsaVar.b(canvas, this);
+    public /* synthetic */ gsc(hsc hscVar, byte b) {
+        this.a = b;
+        this.b = hscVar;
     }
 
-    public void setState(boolean z) {
-        this.b = z;
-        invalidate();
+    @Override // android.animation.AnimatorListenerAdapter, android.animation.Animator.AnimatorListener
+    public final void onAnimationEnd(Animator animator) {
+        byte b = this.a;
+        hsc hscVar = this.b;
+        switch (b) {
+            case 0:
+                hscVar.b.setVisibility(8);
+                break;
+            default:
+                hscVar.c.setVisibility(8);
+                break;
+        }
     }
 }

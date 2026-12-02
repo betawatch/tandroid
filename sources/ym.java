@@ -1,166 +1,27 @@
 // default package
 
-import android.content.Context;
-import android.graphics.Canvas;
-import android.graphics.PorterDuff;
-import android.graphics.PorterDuffColorFilter;
-import android.view.View;
-import java.util.ArrayList;
-import org.telegram.messenger.ImageReceiver;
-import org.telegram.tgnet.TLObject;
-import org.telegram.tgnet.TLRPC;
+import android.graphics.RectF;
 
-/* compiled from: r8-map-id-f62e236920763c998eb624a0ee24bec0d616b5d14d253ce5ce80e1d3a8d76c43 */
+/* compiled from: r8-map-id-a1fbd2bd6d1f506293aad2a8b3024b9d8b92e90e827b38a0958e3a1a37fff2c9 */
 /* loaded from: classes2.dex */
-public final class ym extends View {
-    public final byte a;
-    public final byte b;
-    public final byte c;
-    public int d;
-    public final ArrayList e;
-    public float f;
-    public float h;
-    public Integer n;
+public final class ym {
+    public final RectF a;
+    public final float b;
+    public final float c;
+    public final float d;
+    public final float e;
+    public final long f;
+    public final short g;
 
-    public ym(Context context) {
-        super(context);
-        this.e = new ArrayList();
-        this.a = (byte) 20;
-        this.b = (byte) 60;
-        this.c = (byte) 60;
-    }
-
-    public final void a(o99 o99Var) {
-        TLRPC.TL_availableReaction tL_availableReaction;
-        TLRPC.Document document;
-        vl l;
-        String V;
-        TLRPC.TL_availableReaction tL_availableReaction2 = o99Var.f != null ? (TLRPC.TL_availableReaction) nv6.d0(dgc.t0).r.get(o99Var.f) : null;
-        if (tL_availableReaction2 == null) {
-            document = vl.e(dgc.t0, o99Var.g);
-            if (document != null && (V = z77.V(document, null, null)) != null) {
-                tL_availableReaction2 = (TLRPC.TL_availableReaction) nv6.d0(dgc.t0).r.get(V);
-            }
-            tL_availableReaction = tL_availableReaction2;
-        } else {
-            tL_availableReaction = tL_availableReaction2;
-            document = null;
-        }
-        ArrayList arrayList = this.e;
-        if (document != null) {
-            l = vl.l(2, dgc.t0, document);
-        } else {
-            if (tL_availableReaction != null) {
-                ImageReceiver imageReceiver = new ImageReceiver(null);
-                imageReceiver.p0(this);
-                int i = this.d;
-                this.d = i + 1;
-                imageReceiver.w1 = Integer.toString(i);
-                iq5 b = iq5.b(tL_availableReaction.around_animation);
-                StringBuilder sb = new StringBuilder();
-                byte b2 = this.b;
-                sb.append((int) b2);
-                sb.append("_");
-                sb.append((int) b2);
-                sb.append("_nolimit");
-                imageReceiver.d0(b, sb.toString(), null, "tgs", tL_availableReaction, 1);
-                imageReceiver.M(0);
-                imageReceiver.I();
-                arrayList.add(imageReceiver);
-                invalidate();
-                return;
-            }
-            l = vl.m(2, o99Var.g, null, dgc.t0);
-        }
-        if (this.n != null) {
-            l.setColorFilter(new PorterDuffColorFilter(this.n.intValue(), PorterDuff.Mode.MULTIPLY));
-        }
-        xl a = xl.a(l, false, !l.c());
-        a.f(this);
-        arrayList.add(a);
-        invalidate();
-    }
-
-    public final void b(float f, float f2) {
-        setTranslationX(f - (getMeasuredWidth() / 2.0f));
-        float measuredHeight = f2 - (getMeasuredHeight() / 2.0f);
-        this.f = measuredHeight;
-        setTranslationY(measuredHeight + this.h);
-    }
-
-    @Override // android.view.View
-    public final void dispatchDraw(Canvas canvas) {
-        int M = gl.M(this.c);
-        int M2 = gl.M(this.b);
-        int i = 0;
-        while (true) {
-            ArrayList arrayList = this.e;
-            if (i >= arrayList.size()) {
-                return;
-            }
-            Object obj = arrayList.get(i);
-            if (obj instanceof ImageReceiver) {
-                ImageReceiver imageReceiver = (ImageReceiver) obj;
-                float f = M2;
-                imageReceiver.i0((getMeasuredWidth() - M2) / 2.0f, (getMeasuredHeight() - M2) / 2.0f, f, f);
-                imageReceiver.h(canvas, null);
-            } else if (obj instanceof xl) {
-                xl xlVar = (xl) obj;
-                xlVar.e((int) ((getMeasuredWidth() - M) / 2.0f), (int) ((getMeasuredHeight() - M) / 2.0f), (int) ((getMeasuredWidth() + M) / 2.0f), (int) ((getMeasuredHeight() + M) / 2.0f));
-                xlVar.b(canvas);
-                if (xlVar.c()) {
-                    xlVar.d(this);
-                    arrayList.remove(xlVar);
-                }
-            }
-            i++;
-        }
-    }
-
-    @Override // android.view.View
-    public final void onDetachedFromWindow() {
-        super.onDetachedFromWindow();
-        ArrayList arrayList = this.e;
-        if (!arrayList.isEmpty()) {
-            int size = arrayList.size();
-            int i = 0;
-            while (i < size) {
-                Object obj = arrayList.get(i);
-                i++;
-                if (obj instanceof ImageReceiver) {
-                    ((ImageReceiver) obj).K();
-                } else if (obj instanceof xl) {
-                    ((xl) obj).d(this);
-                }
-            }
-        }
-        arrayList.clear();
-    }
-
-    @Override // android.view.View
-    public final void onMeasure(int i, int i2) {
-        int max = Math.max((int) this.a, (int) this.b);
-        byte b = this.c;
-        super.onMeasure(View.MeasureSpec.makeMeasureSpec(gl.M(Math.max((int) b, max)), TLObject.FLAG_30), View.MeasureSpec.makeMeasureSpec(gl.M(Math.max((int) b, Math.max((int) r4, (int) r5))), TLObject.FLAG_30));
-    }
-
-    public void setColor(int i) {
-        this.n = Integer.valueOf(i);
-        PorterDuffColorFilter porterDuffColorFilter = new PorterDuffColorFilter(i, PorterDuff.Mode.MULTIPLY);
-        PorterDuffColorFilter porterDuffColorFilter2 = new PorterDuffColorFilter(i, PorterDuff.Mode.SRC_IN);
-        int i2 = 0;
-        while (true) {
-            ArrayList arrayList = this.e;
-            if (i2 >= arrayList.size()) {
-                return;
-            }
-            Object obj = arrayList.get(i2);
-            if (obj instanceof ImageReceiver) {
-                ((ImageReceiver) obj).p1 = porterDuffColorFilter;
-            } else if (obj instanceof xl) {
-                ((xl) obj).a.setColorFilter(porterDuffColorFilter2);
-            }
-            i2++;
-        }
+    /* JADX WARN: Type inference failed for: r3v5, types: [int, short] */
+    public ym(RectF rectF, float f, float f2, long j, long j2) {
+        this.a = rectF;
+        this.b = 0.0f + rectF.left;
+        float f3 = rectF.top;
+        this.c = f3;
+        this.d = f3 + f;
+        this.e = 1.0f - f2;
+        this.f = j;
+        this.g = (int) j2;
     }
 }

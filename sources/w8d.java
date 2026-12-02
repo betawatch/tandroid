@@ -1,32 +1,46 @@
 // default package
 
-import android.content.Intent;
-import android.os.Binder;
-import android.os.Process;
-import android.util.Log;
-import com.google.android.gms.tasks.TaskCompletionSource;
-import com.google.firebase.messaging.FirebaseMessagingService;
+import android.view.WindowInsets;
 
-/* compiled from: r8-map-id-f62e236920763c998eb624a0ee24bec0d616b5d14d253ce5ce80e1d3a8d76c43 */
+/* compiled from: r8-map-id-a1fbd2bd6d1f506293aad2a8b3024b9d8b92e90e827b38a0958e3a1a37fff2c9 */
 /* loaded from: classes.dex */
-public final class w8d extends Binder {
-    public final xl6 a;
+public class w8d extends v8d {
+    public fu5 n;
 
-    public w8d(xl6 xl6Var) {
-        this.a = xl6Var;
+    public w8d(e9d e9dVar, WindowInsets windowInsets) {
+        super(e9dVar, windowInsets);
+        this.n = null;
     }
 
-    public final void a(x8d x8dVar) {
-        if (Binder.getCallingUid() != Process.myUid()) {
-            throw new SecurityException("Binding only allowed within app");
+    @Override // b9d
+    public e9d b() {
+        return e9d.h(null, this.c.consumeStableInsets());
+    }
+
+    @Override // b9d
+    public e9d c() {
+        return e9d.h(null, this.c.consumeSystemWindowInsets());
+    }
+
+    @Override // b9d
+    public final fu5 i() {
+        fu5 fu5Var = this.n;
+        if (fu5Var != null) {
+            return fu5Var;
         }
-        if (Log.isLoggable("FirebaseMessaging", 3)) {
-            Log.d("FirebaseMessaging", "service received new intent via bind strategy");
-        }
-        Intent intent = x8dVar.a;
-        FirebaseMessagingService firebaseMessagingService = (FirebaseMessagingService) this.a.b;
-        TaskCompletionSource taskCompletionSource = new TaskCompletionSource();
-        firebaseMessagingService.a.execute(new kw2(firebaseMessagingService, intent, taskCompletionSource, (byte) 21));
-        taskCompletionSource.getTask().addOnCompleteListener(new hc((byte) 1), new lyb(x8dVar, (byte) 25));
+        WindowInsets windowInsets = this.c;
+        fu5 b = fu5.b(windowInsets.getStableInsetLeft(), windowInsets.getStableInsetTop(), windowInsets.getStableInsetRight(), windowInsets.getStableInsetBottom());
+        this.n = b;
+        return b;
+    }
+
+    @Override // b9d
+    public boolean n() {
+        return this.c.isConsumed();
+    }
+
+    @Override // b9d
+    public void s(fu5 fu5Var) {
+        this.n = fu5Var;
     }
 }

@@ -1,30 +1,25 @@
 // default package
 
-/* compiled from: r8-map-id-f62e236920763c998eb624a0ee24bec0d616b5d14d253ce5ce80e1d3a8d76c43 */
-/* loaded from: classes2.dex */
-public final /* synthetic */ class uo2 implements Runnable {
-    public final /* synthetic */ byte a;
-    public final /* synthetic */ ap2 b;
-    public final /* synthetic */ long c;
+import java.lang.reflect.Field;
+import java.util.Collections;
+import java.util.Map;
 
-    public /* synthetic */ uo2(ap2 ap2Var, long j, byte b) {
-        this.a = b;
-        this.b = ap2Var;
-        this.c = j;
-    }
+/* compiled from: r8-map-id-a1fbd2bd6d1f506293aad2a8b3024b9d8b92e90e827b38a0958e3a1a37fff2c9 */
+/* loaded from: classes.dex */
+public abstract class uo2 {
+    public static final Map a;
 
-    @Override // java.lang.Runnable
-    public final void run() {
-        byte b = this.a;
-        long j = this.c;
-        ap2 ap2Var = this.b;
-        switch (b) {
-            case 0:
-                ap2Var.a0(j);
-                break;
-            default:
-                ap2Var.presentFragment(ov1.ga(j));
-                break;
+    static {
+        Map map;
+        try {
+            Field declaredField = yl5.class.getDeclaredField("a");
+            declaredField.setAccessible(true);
+            map = (Map) declaredField.get(null);
+        } catch (Throwable th) {
+            Map map2 = Collections.EMPTY_MAP;
+            th.printStackTrace();
+            map = map2;
         }
+        a = map;
     }
 }

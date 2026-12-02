@@ -1,19 +1,16 @@
 // default package
 
-/* compiled from: r8-map-id-f62e236920763c998eb624a0ee24bec0d616b5d14d253ce5ce80e1d3a8d76c43 */
+/* compiled from: r8-map-id-a1fbd2bd6d1f506293aad2a8b3024b9d8b92e90e827b38a0958e3a1a37fff2c9 */
 /* loaded from: classes.dex */
-public final class eqe implements hv7 {
-    public static final eqe a = new eqe();
-
-    static {
-        psb.z(psb.r(vud.class, psb.v(psb.r(vud.class, psb.v(psb.r(vud.class, new ntd(1)), 2)), 3)));
+public abstract class eqe {
+    public static long a(double d) {
+        w2f.e("not a normal value", b(d));
+        int exponent = Math.getExponent(d);
+        long doubleToRawLongBits = Double.doubleToRawLongBits(d) & 4503599627370495L;
+        return exponent == -1023 ? doubleToRawLongBits << 1 : doubleToRawLongBits | 4503599627370496L;
     }
 
-    @Override // t44
-    public final /* synthetic */ void a(Object obj, Object obj2) {
-        if (obj != null) {
-            throw new ClassCastException();
-        }
-        throw null;
+    public static boolean b(double d) {
+        return Math.getExponent(d) <= 1023;
     }
 }

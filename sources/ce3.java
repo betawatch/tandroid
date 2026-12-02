@@ -1,41 +1,14 @@
 // default package
 
-import java.util.concurrent.Executors;
-import java.util.concurrent.ThreadFactory;
-import java.util.concurrent.atomic.AtomicInteger;
-import java.util.concurrent.atomic.AtomicLong;
-
-/* compiled from: r8-map-id-f62e236920763c998eb624a0ee24bec0d616b5d14d253ce5ce80e1d3a8d76c43 */
+/* compiled from: r8-map-id-a1fbd2bd6d1f506293aad2a8b3024b9d8b92e90e827b38a0958e3a1a37fff2c9 */
 /* loaded from: classes.dex */
-public final class ce3 implements ThreadFactory {
-    public final /* synthetic */ byte a;
-    public final Object b;
+public final class ce3 {
+    public int a;
+    public boolean b;
+    public int c;
+    public int d;
 
-    public ce3() {
-        this.a = (byte) 0;
-        this.b = new AtomicInteger(0);
-    }
-
-    @Override // java.util.concurrent.ThreadFactory
-    public final Thread newThread(Runnable runnable) {
-        byte b = this.a;
-        Object obj = this.b;
-        switch (b) {
-            case 0:
-                Thread thread = new Thread(runnable);
-                thread.setName("arch_disk_io_" + ((AtomicInteger) obj).getAndIncrement());
-                return thread;
-            case 1:
-                Thread newThread = Executors.defaultThreadFactory().newThread(new x64(runnable, (byte) 0));
-                newThread.setName("awaitEvenIfOnMainThread task continuation executor" + ((AtomicLong) obj).getAndIncrement());
-                return newThread;
-            default:
-                return ((ThreadFactory) obj).newThread(new jx9(runnable, (byte) 4));
-        }
-    }
-
-    public /* synthetic */ ce3(Object obj, byte b) {
-        this.a = b;
-        this.b = obj;
+    public final synchronized void a() {
+        this.d++;
     }
 }

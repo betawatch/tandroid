@@ -1,17 +1,76 @@
 // default package
 
-import org.telegram.tgnet.TLRPC;
+import java.util.Arrays;
+import java.util.Iterator;
 
-/* compiled from: r8-map-id-f62e236920763c998eb624a0ee24bec0d616b5d14d253ce5ce80e1d3a8d76c43 */
-/* loaded from: classes2.dex */
-public final class ez {
-    public final long a;
-    public final boolean b;
-    public final TLRPC.TL_textWithEntities c;
+/* compiled from: r8-map-id-a1fbd2bd6d1f506293aad2a8b3024b9d8b92e90e827b38a0958e3a1a37fff2c9 */
+/* loaded from: classes.dex */
+public final class ez implements Iterable, Cloneable {
+    public static final String[] d = new String[0];
+    public int a = 0;
+    public String[] b;
+    public String[] c;
 
-    public ez(long j, boolean z, TLRPC.TL_textWithEntities tL_textWithEntities) {
-        this.a = j;
-        this.b = z;
-        this.c = tL_textWithEntities;
+    public ez() {
+        String[] strArr = d;
+        this.b = strArr;
+        this.c = strArr;
+    }
+
+    public final Object clone() {
+        try {
+            ez ezVar = (ez) super.clone();
+            ezVar.a = this.a;
+            String[] strArr = this.b;
+            int i = this.a;
+            String[] strArr2 = new String[i];
+            System.arraycopy(strArr, 0, strArr2, 0, Math.min(strArr.length, i));
+            this.b = strArr2;
+            String[] strArr3 = this.c;
+            int i2 = this.a;
+            String[] strArr4 = new String[i2];
+            System.arraycopy(strArr3, 0, strArr4, 0, Math.min(strArr3.length, i2));
+            this.c = strArr4;
+            return ezVar;
+        } catch (CloneNotSupportedException e) {
+            knb.h(e);
+            return null;
+        }
+    }
+
+    public final boolean equals(Object obj) {
+        if (this == obj) {
+            return true;
+        }
+        if (obj == null || ez.class != obj.getClass()) {
+            return false;
+        }
+        ez ezVar = (ez) obj;
+        if (this.a == ezVar.a && Arrays.equals(this.b, ezVar.b)) {
+            return Arrays.equals(this.c, ezVar.c);
+        }
+        return false;
+    }
+
+    public final int h(String str) {
+        if (str == null) {
+            of6.i("Object must not be null");
+            return 0;
+        }
+        for (int i = 0; i < this.a; i++) {
+            if (str.equals(this.b[i])) {
+                return i;
+            }
+        }
+        return -1;
+    }
+
+    public final int hashCode() {
+        return (((this.a * 31) + Arrays.hashCode(this.b)) * 31) + Arrays.hashCode(this.c);
+    }
+
+    @Override // java.lang.Iterable
+    public final Iterator iterator() {
+        return new w2(this);
     }
 }

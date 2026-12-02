@@ -1,17 +1,88 @@
 // default package
 
-/* compiled from: r8-map-id-f62e236920763c998eb624a0ee24bec0d616b5d14d253ce5ce80e1d3a8d76c43 */
+import android.content.Intent;
+import java.util.ArrayList;
+import org.telegram.ui.ActionBar.e;
+
+/* compiled from: r8-map-id-a1fbd2bd6d1f506293aad2a8b3024b9d8b92e90e827b38a0958e3a1a37fff2c9 */
 /* loaded from: classes2.dex */
-public final class e22 {
-    public CharSequence a;
-    public s52 b;
-    public CharSequence c;
-    public Runnable d;
-    public byte e;
-    public int f;
-    public boolean g;
-    public boolean h;
-    public boolean i;
-    public boolean j;
-    public boolean k;
+public final class e22 implements s42 {
+    public final /* synthetic */ w22 a;
+
+    public e22(w22 w22Var) {
+        this.a = w22Var;
+    }
+
+    @Override // s42
+    public final void T() {
+        this.a.J0(true);
+    }
+
+    @Override // s42
+    public final void l(ArrayList arrayList, String str, ArrayList arrayList2, ArrayList arrayList3, boolean z, int i, long j, boolean z2, long j2) {
+        w22 w22Var = this.a;
+        s42 s42Var = w22Var.Y0;
+        if (s42Var != null) {
+            s42Var.l(arrayList, str, arrayList2, arrayList3, z, i, j, z2, j2);
+            return;
+        }
+        Object obj = w22Var.k1;
+        if (obj instanceof s42) {
+            ((s42) obj).l(arrayList, str, arrayList2, arrayList3, z, i, j, z2, j2);
+            return;
+        }
+        if (obj instanceof b68) {
+            b68 b68Var = (b68) obj;
+            ArrayList arrayList4 = new ArrayList();
+            int size = arrayList.size();
+            for (int i2 = 0; i2 < size; i2++) {
+                cda cdaVar = new cda();
+                cdaVar.c = (String) arrayList.get(i2);
+                arrayList4.add(cdaVar);
+            }
+            b68Var.J1(arrayList4);
+        }
+    }
+
+    @Override // s42
+    public final void n(ArrayList arrayList, boolean z, int i, long j) {
+        w22 w22Var = this.a;
+        s42 s42Var = w22Var.Y0;
+        if (s42Var != null) {
+            s42Var.n(arrayList, z, i, j);
+            return;
+        }
+        e eVar = w22Var.k1;
+        if (eVar instanceof bw1) {
+            ((bw1) eVar).n(arrayList, z, i, j);
+        } else if (eVar instanceof b68) {
+            ((b68) eVar).J1(arrayList);
+        }
+    }
+
+    @Override // s42
+    public final void z() {
+        w22 w22Var = this.a;
+        s42 s42Var = w22Var.Y0;
+        if (s42Var != null) {
+            s42Var.z();
+            return;
+        }
+        Object obj = w22Var.k1;
+        if (obj instanceof s42) {
+            ((s42) obj).z();
+            return;
+        }
+        if (obj instanceof b68) {
+            b68 b68Var = (b68) obj;
+            try {
+                Intent intent = new Intent("android.intent.action.GET_CONTENT");
+                intent.putExtra("android.intent.extra.ALLOW_MULTIPLE", true);
+                intent.setType("*/*");
+                b68Var.startActivityForResult(intent, 21);
+            } catch (Exception e) {
+                ve4.g(e, true);
+            }
+        }
+    }
 }

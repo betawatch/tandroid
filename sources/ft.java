@@ -1,32 +1,34 @@
 // default package
 
-import android.animation.ValueAnimator;
+import android.view.View;
+import android.view.WindowInsets;
 import org.telegram.ui.o;
 
-/* compiled from: r8-map-id-f62e236920763c998eb624a0ee24bec0d616b5d14d253ce5ce80e1d3a8d76c43 */
+/* compiled from: r8-map-id-a1fbd2bd6d1f506293aad2a8b3024b9d8b92e90e827b38a0958e3a1a37fff2c9 */
 /* loaded from: classes2.dex */
-public final /* synthetic */ class ft implements ValueAnimator.AnimatorUpdateListener {
+public final /* synthetic */ class ft implements View.OnApplyWindowInsetsListener {
     public final /* synthetic */ byte a;
-    public final /* synthetic */ o b;
 
-    public /* synthetic */ ft(o oVar, byte b) {
-        this.a = b;
-        this.b = oVar;
+    public /* synthetic */ ft(n5a n5aVar) {
+        this.a = (byte) 3;
     }
 
-    @Override // android.animation.ValueAnimator.AnimatorUpdateListener
-    public final void onAnimationUpdate(ValueAnimator valueAnimator) {
-        byte b = this.a;
-        o oVar = this.b;
-        switch (b) {
+    @Override // android.view.View.OnApplyWindowInsetsListener
+    public final WindowInsets onApplyWindowInsets(View view, WindowInsets windowInsets) {
+        switch (this.a) {
             case 0:
-                oVar.V(((Integer) valueAnimator.getAnimatedValue()).intValue());
-                break;
+                return o.J(windowInsets);
+            case 1:
+                return qy0.c(view, windowInsets);
+            case 2:
+                view.setPadding(0, 0, 0, windowInsets.getSystemWindowInsetBottom());
+                return windowInsets;
             default:
-                float floatValue = ((Float) valueAnimator.getAnimatedValue()).floatValue();
-                oVar.a1 = floatValue;
-                oVar.r0.setTranslationY(((1.0f - floatValue) * gl.M(51.0f)) + oVar.q0);
-                break;
+                return u6a.e(view, windowInsets);
         }
+    }
+
+    public /* synthetic */ ft(byte b) {
+        this.a = b;
     }
 }

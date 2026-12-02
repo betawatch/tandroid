@@ -1,20 +1,29 @@
 // default package
 
-/* compiled from: r8-map-id-f62e236920763c998eb624a0ee24bec0d616b5d14d253ce5ce80e1d3a8d76c43 */
+/* compiled from: r8-map-id-a1fbd2bd6d1f506293aad2a8b3024b9d8b92e90e827b38a0958e3a1a37fff2c9 */
 /* loaded from: classes.dex */
-public abstract class hof {
-    public static g9f a;
+public final class hof extends dnf implements Runnable {
+    public final Runnable n;
 
-    public static synchronized pnf a(smf smfVar) {
-        pnf pnfVar;
-        synchronized (hof.class) {
-            g9f g9fVar = a;
-            if (g9fVar == null) {
-                g9fVar = new g9f((byte) 3);
-                a = g9fVar;
+    public hof(Runnable runnable) {
+        runnable.getClass();
+        this.n = runnable;
+    }
+
+    @Override // dnf
+    public final String a() {
+        return jg4.y("task=[", this.n.toString(), "]");
+    }
+
+    @Override // java.lang.Runnable
+    public final void run() {
+        try {
+            this.n.run();
+        } catch (Error | RuntimeException e) {
+            if (dnf.f.f(this, null, new wmf(e))) {
+                dnf.g(this);
             }
-            pnfVar = (pnf) g9fVar.c(smfVar);
+            throw e;
         }
-        return pnfVar;
     }
 }

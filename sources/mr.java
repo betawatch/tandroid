@@ -1,78 +1,156 @@
 // default package
 
-import android.animation.ValueAnimator;
-import android.graphics.Canvas;
-import android.graphics.Paint;
-import android.graphics.RectF;
-import android.widget.LinearLayout;
-import android.widget.TextView;
-import java.util.HashSet;
+import android.R;
+import android.content.Context;
+import android.content.res.ColorStateList;
+import android.graphics.PorterDuff;
+import android.graphics.drawable.Drawable;
+import android.text.InputFilter;
+import android.util.AttributeSet;
+import android.widget.ToggleButton;
 
-/* compiled from: r8-map-id-f62e236920763c998eb624a0ee24bec0d616b5d14d253ce5ce80e1d3a8d76c43 */
-/* loaded from: classes2.dex */
-public final class mr extends LinearLayout implements xsb {
-    public static final /* synthetic */ int h = 0;
-    public Paint a;
-    public Paint b;
-    public lr c;
-    public TextView d;
-    public float e;
-    public boolean f;
+/* compiled from: r8-map-id-a1fbd2bd6d1f506293aad2a8b3024b9d8b92e90e827b38a0958e3a1a37fff2c9 */
+/* loaded from: classes.dex */
+public final class mr extends ToggleButton implements yyb {
+    public final jx4 a;
+    public final br b;
+    public up c;
 
-    public final void a(float f) {
-        this.e = f;
-        this.f = true;
-        TextView textView = this.d;
-        int w0 = etb.w0(null, etb.G6, false);
-        int i = etb.I6;
-        textView.setTextColor(yn2.f(f, w0, etb.w0(null, i, false)));
-        Paint paint = this.a;
-        paint.setColor(yn2.f(f, yn2.o(etb.w0(null, etb.M6, false), 63), etb.w0(null, i, false)));
-        paint.setStrokeWidth(Math.max(2, gl.M(gl.S1(0.5f, 2.0f, f))));
-        invalidate();
+    public mr(Context context, AttributeSet attributeSet) {
+        super(context, attributeSet, R.attr.buttonStyleToggle);
+        zwb.a(getContext(), this);
+        jx4 jx4Var = new jx4(this);
+        this.a = jx4Var;
+        jx4Var.h(attributeSet, R.attr.buttonStyleToggle);
+        br brVar = new br(this);
+        this.b = brVar;
+        brVar.f(attributeSet, R.attr.buttonStyleToggle);
+        getEmojiTextViewHelper().a(attributeSet, R.attr.buttonStyleToggle);
     }
 
-    public final void b(boolean z, boolean z2) {
-        float f = z ? 1.0f : 0.0f;
-        float f2 = this.e;
-        if (f == f2 && z2) {
-            return;
+    private up getEmojiTextViewHelper() {
+        up upVar = this.c;
+        if (upVar != null) {
+            return upVar;
         }
-        if (!z2) {
-            a(f);
-            return;
+        up upVar2 = new up(this);
+        this.c = upVar2;
+        return upVar2;
+    }
+
+    @Override // android.widget.ToggleButton, android.widget.CompoundButton, android.widget.TextView, android.view.View
+    public final void drawableStateChanged() {
+        super.drawableStateChanged();
+        jx4 jx4Var = this.a;
+        if (jx4Var != null) {
+            jx4Var.b();
         }
-        ValueAnimator duration = ValueAnimator.ofFloat(f2, f).setDuration(250L);
-        duration.setInterpolator(lu3.e);
-        duration.addUpdateListener(new g0(this, (byte) 6));
-        duration.start();
+        br brVar = this.b;
+        if (brVar != null) {
+            brVar.b();
+        }
+    }
+
+    public ColorStateList getSupportBackgroundTintList() {
+        jx4 jx4Var = this.a;
+        if (jx4Var != null) {
+            return jx4Var.f();
+        }
+        return null;
+    }
+
+    public PorterDuff.Mode getSupportBackgroundTintMode() {
+        jx4 jx4Var = this.a;
+        if (jx4Var != null) {
+            return jx4Var.g();
+        }
+        return null;
+    }
+
+    public ColorStateList getSupportCompoundDrawablesTintList() {
+        return this.b.d();
+    }
+
+    public PorterDuff.Mode getSupportCompoundDrawablesTintMode() {
+        return this.b.e();
+    }
+
+    @Override // android.widget.TextView
+    public void setAllCaps(boolean z) {
+        super.setAllCaps(z);
+        getEmojiTextViewHelper().b(z);
+    }
+
+    @Override // android.widget.ToggleButton, android.view.View
+    public void setBackgroundDrawable(Drawable drawable) {
+        super.setBackgroundDrawable(drawable);
+        jx4 jx4Var = this.a;
+        if (jx4Var != null) {
+            jx4Var.i();
+        }
     }
 
     @Override // android.view.View
-    public final void draw(Canvas canvas) {
-        Paint paint = this.a;
-        float strokeWidth = paint.getStrokeWidth();
-        RectF rectF = gl.P;
-        lr lrVar = this.c;
-        rectF.set(lrVar.getLeft() + strokeWidth, lrVar.getTop() + strokeWidth, lrVar.getRight() - strokeWidth, lrVar.getBottom() - strokeWidth);
-        canvas.drawRoundRect(rectF, gl.M(18.0f), gl.M(18.0f), this.b);
-        super.draw(canvas);
-        canvas.drawRoundRect(rectF, gl.M(18.0f), gl.M(18.0f), paint);
-    }
-
-    @Override // xsb
-    public final void updateColors() {
-        try {
-            if (!this.f || this.d == null) {
-                return;
-            }
-            a(this.e);
-        } catch (Exception e) {
-            zd4.g(e, true);
+    public void setBackgroundResource(int i) {
+        super.setBackgroundResource(i);
+        jx4 jx4Var = this.a;
+        if (jx4Var != null) {
+            jx4Var.j(i);
         }
     }
 
-    @Override // xsb
-    public final void addColorKeys(HashSet hashSet) {
+    @Override // android.widget.TextView
+    public final void setCompoundDrawables(Drawable drawable, Drawable drawable2, Drawable drawable3, Drawable drawable4) {
+        super.setCompoundDrawables(drawable, drawable2, drawable3, drawable4);
+        br brVar = this.b;
+        if (brVar != null) {
+            brVar.b();
+        }
+    }
+
+    @Override // android.widget.TextView
+    public final void setCompoundDrawablesRelative(Drawable drawable, Drawable drawable2, Drawable drawable3, Drawable drawable4) {
+        super.setCompoundDrawablesRelative(drawable, drawable2, drawable3, drawable4);
+        br brVar = this.b;
+        if (brVar != null) {
+            brVar.b();
+        }
+    }
+
+    public void setEmojiCompatEnabled(boolean z) {
+        getEmojiTextViewHelper().c(z);
+    }
+
+    @Override // android.widget.TextView
+    public void setFilters(InputFilter[] inputFilterArr) {
+        super.setFilters(((xqe) getEmojiTextViewHelper().b.a).a(inputFilterArr));
+    }
+
+    public void setSupportBackgroundTintList(ColorStateList colorStateList) {
+        jx4 jx4Var = this.a;
+        if (jx4Var != null) {
+            jx4Var.p(colorStateList);
+        }
+    }
+
+    public void setSupportBackgroundTintMode(PorterDuff.Mode mode) {
+        jx4 jx4Var = this.a;
+        if (jx4Var != null) {
+            jx4Var.q(mode);
+        }
+    }
+
+    @Override // yyb
+    public void setSupportCompoundDrawablesTintList(ColorStateList colorStateList) {
+        br brVar = this.b;
+        brVar.l(colorStateList);
+        brVar.b();
+    }
+
+    @Override // yyb
+    public void setSupportCompoundDrawablesTintMode(PorterDuff.Mode mode) {
+        br brVar = this.b;
+        brVar.m(mode);
+        brVar.b();
     }
 }

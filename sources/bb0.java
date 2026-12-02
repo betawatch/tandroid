@@ -1,24 +1,32 @@
 // default package
 
-import android.os.Build;
+import android.util.JsonReader;
+import android.util.JsonToken;
+import java.io.BufferedReader;
+import java.io.IOException;
 
-/* compiled from: r8-map-id-f62e236920763c998eb624a0ee24bec0d616b5d14d253ce5ce80e1d3a8d76c43 */
+/* compiled from: r8-map-id-a1fbd2bd6d1f506293aad2a8b3024b9d8b92e90e827b38a0958e3a1a37fff2c9 */
 /* loaded from: classes.dex */
 public final class bb0 {
-    public final boolean a;
+    public final long a;
 
-    public bb0(boolean z) {
-        String str = Build.VERSION.RELEASE;
-        String str2 = Build.VERSION.CODENAME;
-        if (str == null) {
-            u5d.j("Null osRelease");
-            throw null;
-        }
-        if (str2 != null) {
-            this.a = z;
-        } else {
-            u5d.j("Null osCodeName");
-            throw null;
+    public bb0(long j) {
+        this.a = j;
+    }
+
+    public static bb0 a(BufferedReader bufferedReader) {
+        JsonReader jsonReader = new JsonReader(bufferedReader);
+        try {
+            jsonReader.beginObject();
+            while (jsonReader.hasNext()) {
+                if (jsonReader.nextName().equals("nextRequestWaitMillis")) {
+                    return jsonReader.peek() == JsonToken.STRING ? new bb0(Long.parseLong(jsonReader.nextString())) : new bb0(jsonReader.nextLong());
+                }
+                jsonReader.skipValue();
+            }
+            throw new IOException("Response is missing nextRequestWaitMillis field.");
+        } finally {
+            jsonReader.close();
         }
     }
 
@@ -26,23 +34,15 @@ public final class bb0 {
         if (obj == this) {
             return true;
         }
-        if (!(obj instanceof bb0)) {
-            return false;
-        }
-        bb0 bb0Var = (bb0) obj;
-        String str = Build.VERSION.RELEASE;
-        if (!str.equals(str)) {
-            return false;
-        }
-        String str2 = Build.VERSION.CODENAME;
-        return str2.equals(str2) && this.a == bb0Var.a;
+        return (obj instanceof bb0) && this.a == ((bb0) obj).a;
     }
 
     public final int hashCode() {
-        return ((((Build.VERSION.RELEASE.hashCode() ^ 1000003) * 1000003) ^ Build.VERSION.CODENAME.hashCode()) * 1000003) ^ (this.a ? 1231 : 1237);
+        long j = this.a;
+        return 1000003 ^ ((int) ((j >>> 32) ^ j));
     }
 
     public final String toString() {
-        return "OsData{osRelease=" + Build.VERSION.RELEASE + ", osCodeName=" + Build.VERSION.CODENAME + ", isRooted=" + this.a + "}";
+        return ny6.p(new StringBuilder("LogResponse{nextRequestWaitMillis="), this.a, "}");
     }
 }

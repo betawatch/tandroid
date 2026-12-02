@@ -1,89 +1,19 @@
 // default package
 
-import android.os.Binder;
-import android.os.IBinder;
-import android.os.Parcel;
-import java.lang.ref.WeakReference;
+import android.telephony.PhoneStateListener;
+import org.telegram.messenger.MediaController;
 
-/* compiled from: r8-map-id-f62e236920763c998eb624a0ee24bec0d616b5d14d253ce5ce80e1d3a8d76c43 */
+/* compiled from: r8-map-id-a1fbd2bd6d1f506293aad2a8b3024b9d8b92e90e827b38a0958e3a1a37fff2c9 */
 /* loaded from: classes.dex */
-public final class yr6 extends Binder implements jn5 {
-    public final WeakReference a;
+public final class yr6 extends PhoneStateListener {
+    public final /* synthetic */ MediaController a;
 
-    public yr6() {
-        attachInterface(this, "android.support.v4.media.session.IMediaControllerCallback");
-        this.a = new WeakReference(null);
+    public yr6(MediaController mediaController) {
+        this.a = mediaController;
     }
 
-    @Override // jn5
-    public final void g(int i) {
-        if (this.a.get() == null) {
-            return;
-        }
-        nic.d();
-    }
-
-    @Override // jn5
-    public final void i(int i) {
-        if (this.a.get() == null) {
-            return;
-        }
-        nic.d();
-    }
-
-    @Override // jn5
-    public final void j(ik8 ik8Var) {
-        if (this.a.get() == null) {
-            return;
-        }
-        nic.d();
-    }
-
-    @Override // android.os.Binder
-    public final boolean onTransact(int i, Parcel parcel, Parcel parcel2, int i2) {
-        if (i == 3) {
-            parcel.enforceInterface("android.support.v4.media.session.IMediaControllerCallback");
-            j(parcel.readInt() != 0 ? ik8.CREATOR.createFromParcel(parcel) : null);
-            return true;
-        }
-        if (i == 9) {
-            parcel.enforceInterface("android.support.v4.media.session.IMediaControllerCallback");
-            g(parcel.readInt());
-            return true;
-        }
-        if (i == 1598968902) {
-            parcel2.getClass();
-            parcel2.writeString("android.support.v4.media.session.IMediaControllerCallback");
-            return true;
-        }
-        WeakReference weakReference = this.a;
-        switch (i) {
-            case 11:
-                parcel.enforceInterface("android.support.v4.media.session.IMediaControllerCallback");
-                parcel.readInt();
-                if (weakReference.get() != null) {
-                    nic.d();
-                    return false;
-                }
-                return true;
-            case 12:
-                parcel.enforceInterface("android.support.v4.media.session.IMediaControllerCallback");
-                i(parcel.readInt());
-                return true;
-            case 13:
-                parcel.enforceInterface("android.support.v4.media.session.IMediaControllerCallback");
-                if (weakReference.get() != null) {
-                    nic.d();
-                    return false;
-                }
-                return true;
-            default:
-                return super.onTransact(i, parcel, parcel2, i2);
-        }
-    }
-
-    @Override // android.os.IInterface
-    public final IBinder asBinder() {
-        return this;
+    @Override // android.telephony.PhoneStateListener
+    public final void onCallStateChanged(int i, String str) {
+        ol.d3(new en3((Object) this, i, (byte) 23));
     }
 }

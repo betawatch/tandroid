@@ -1,65 +1,57 @@
 // default package
 
-import org.telegram.messenger.MediaController;
+import org.telegram.messenger.support.LongSparseIntArray;
+import org.telegram.tgnet.ConnectionsManager;
+import org.telegram.tgnet.TLRPC;
 
-/* compiled from: r8-map-id-f62e236920763c998eb624a0ee24bec0d616b5d14d253ce5ce80e1d3a8d76c43 */
-/* loaded from: classes2.dex */
+/* compiled from: r8-map-id-a1fbd2bd6d1f506293aad2a8b3024b9d8b92e90e827b38a0958e3a1a37fff2c9 */
+/* loaded from: classes.dex */
 public final /* synthetic */ class a3a implements Runnable {
     public final /* synthetic */ byte a;
-    public final /* synthetic */ f3a b;
+    public final /* synthetic */ h3a b;
+    public final /* synthetic */ long c;
 
-    public /* synthetic */ a3a(f3a f3aVar, byte b) {
+    public /* synthetic */ a3a(h3a h3aVar, long j, byte b) {
         this.a = b;
-        this.b = f3aVar;
+        this.b = h3aVar;
+        this.c = j;
     }
 
     @Override // java.lang.Runnable
     public final void run() {
         byte b = this.a;
-        f3a f3aVar = this.b;
+        byte b2 = 2;
+        long j = this.c;
+        byte b3 = 1;
+        h3a h3aVar = this.b;
         switch (b) {
             case 0:
-                a3a a3aVar = f3aVar.a0;
-                if (f3aVar.x != null) {
-                    f3aVar.b0 = r1.S() / f3aVar.x.U();
-                    e3a e3aVar = f3aVar.O;
-                    if (e3aVar != null) {
-                        e3aVar.Cc = (f3aVar.x.U() - f3aVar.x.S()) / 1000;
-                        f3aVar.O.W3();
-                        s3a seekBarWaveform = f3aVar.O.getSeekBarWaveform();
-                        if (seekBarWaveform != null) {
-                            float f = f3aVar.b0;
-                            seekBarWaveform.J = true;
-                            seekBarWaveform.K = f;
-                            yc2 yc2Var = seekBarWaveform.n;
-                            if (yc2Var != null) {
-                                yc2Var.invalidate();
-                            }
-                        }
-                    }
-                    if (f3aVar.x.c0()) {
-                        gl.r(a3aVar);
-                        gl.e3(a3aVar, 16L);
-                        break;
-                    }
+                am6 am6Var = h3aVar.getMessagesController().R;
+                long j2 = this.c;
+                TLRPC.Dialog dialog = (TLRPC.Dialog) am6Var.f(j2);
+                if (dialog != null) {
+                    dialog.unread_count = 0;
+                    h3aVar.getMessagesController().S.l(dialog.id);
                 }
+                h3aVar.getMessagesStorage().a.c(new a3a(h3aVar, j2, b3));
+                pj7 messagesStorage = h3aVar.getMessagesStorage();
+                messagesStorage.a.c(new mh7(messagesStorage, 1, j2, (byte) 0));
+                h3aVar.getNotificationCenter().k(3, new Object[0]);
+                h3aVar.getNotificationCenter().k(42, Long.valueOf(j2), Boolean.FALSE, null);
                 break;
             case 1:
-                f3aVar.c();
+                ol.d3(new a3a(h3aVar, j, b2));
                 break;
             case 2:
-                f3aVar.b();
+                fu7 notificationsController = h3aVar.getNotificationsController();
+                long j3 = this.c;
+                notificationsController.L(null, j3, 0, ConnectionsManager.DEFAULT_DATACENTER_ID, false);
+                LongSparseIntArray longSparseIntArray = new LongSparseIntArray(1);
+                longSparseIntArray.put(j3, 0);
+                h3aVar.getNotificationsController().J(longSparseIntArray);
                 break;
             default:
-                if (f3aVar.d == null) {
-                    gl.d3(new a3a(f3aVar, (byte) 2));
-                    yc2 yc2Var2 = f3aVar.P;
-                    if (yc2Var2 != null) {
-                        yc2Var2.setVisibility(0);
-                        f3aVar.P.invalidate();
-                    }
-                }
-                MediaController.z().J0();
+                h3aVar.getMessagesController().V(0, j, false);
                 break;
         }
     }

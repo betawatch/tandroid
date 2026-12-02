@@ -1,61 +1,180 @@
 // default package
 
-import android.graphics.Bitmap;
-import android.graphics.BitmapFactory;
-import android.text.TextUtils;
-import android.util.Pair;
-import com.google.android.gms.tasks.Continuation;
-import com.google.android.gms.tasks.Task;
-import com.google.android.gms.tasks.Tasks;
-import java.util.concurrent.ExecutionException;
-import org.webrtc.MediaStream;
-import org.webrtc.NativeLifecycleLock;
-import org.webrtc.PeerConnectionFactory;
+import android.animation.ValueAnimator;
+import android.content.Context;
+import android.graphics.Canvas;
+import android.graphics.Paint;
+import android.graphics.Path;
+import android.graphics.RectF;
+import android.graphics.drawable.Drawable;
+import android.view.MotionEvent;
+import android.view.accessibility.AccessibilityNodeInfo;
+import android.widget.TextView;
+import java.util.HashSet;
 
-/* compiled from: r8-map-id-f62e236920763c998eb624a0ee24bec0d616b5d14d253ce5ce80e1d3a8d76c43 */
-/* loaded from: classes.dex */
-public final /* synthetic */ class vb4 implements Continuation, NativeLifecycleLock.NativePointerCallable, bdb {
-    public final /* synthetic */ byte a;
-    public final /* synthetic */ String b;
+/* compiled from: r8-map-id-a1fbd2bd6d1f506293aad2a8b3024b9d8b92e90e827b38a0958e3a1a37fff2c9 */
+/* loaded from: classes2.dex */
+public final class vb4 extends TextView implements ptb {
+    public bm a;
+    public final Paint b;
+    private final Path c;
+    public final RectF d;
+    public ValueAnimator e;
+    public float f;
+    public float h;
+    public float n;
+    public boolean r;
+    public int s;
+    public final /* synthetic */ wb4 w;
 
-    public /* synthetic */ vb4(dn2 dn2Var, String str) {
-        this.a = (byte) 2;
-        this.b = str;
+    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
+    public vb4(wb4 wb4Var, Context context) {
+        super(context);
+        this.w = wb4Var;
+        this.b = new Paint(1);
+        this.c = new Path();
+        this.d = new RectF();
+        this.h = -1.0f;
+        int M = ol.M(14.0f);
+        int p1 = xtb.p1(0.25f, xtb.v0(xtb.n6, wb4Var.a));
+        setForeground(xtb.i0(M, M, M, M, 0, p1, p1));
     }
 
-    @Override // org.webrtc.NativeLifecycleLock.NativePointerCallable
-    public final Object call(long j) {
-        MediaStream lambda$createLocalMediaStream$1;
-        lambda$createLocalMediaStream$1 = PeerConnectionFactory.lambda$createLocalMediaStream$1(this.b, j);
-        return lambda$createLocalMediaStream$1;
-    }
-
-    @Override // bdb
-    public final Bitmap h(BitmapFactory.Options options) {
-        return BitmapFactory.decodeFile(this.b, options);
-    }
-
-    @Override // com.google.android.gms.tasks.Continuation
-    public final Object then(Task task) {
-        byte b = this.a;
-        String str = this.b;
-        switch (b) {
-            case 1:
-                if (!task.isSuccessful()) {
-                    throw new ExecutionException(task.getException());
-                }
-                String str2 = (String) task.getResult();
-                if (TextUtils.isEmpty(str2) || !str2.endsWith(str)) {
-                    throw new ExecutionException(new IllegalArgumentException("Unexpected Error: FID NOT matching!"));
-                }
-                return str;
-            default:
-                return !task.isSuccessful() ? Tasks.forException(dn2.m(task)) : Tasks.forResult(new Pair((String) task.getResult(), str));
+    public final void a(boolean z, boolean z2) {
+        if (z2 && isSelected() == z) {
+            return;
+        }
+        setSelected(z);
+        ValueAnimator valueAnimator = this.e;
+        if (valueAnimator != null) {
+            valueAnimator.cancel();
+        }
+        if (!z2) {
+            this.f = z ? 1.0f : 0.0f;
+            b();
+            invalidate();
+        } else {
+            ValueAnimator ofFloat = ValueAnimator.ofFloat(this.f, z ? 1.0f : 0.0f);
+            this.e = ofFloat;
+            ofFloat.setDuration(280L);
+            this.e.setInterpolator(j63.h);
+            this.e.addUpdateListener(new gt1(this, (byte) 29));
+            this.e.start();
         }
     }
 
-    public /* synthetic */ vb4(String str, byte b) {
-        this.a = b;
-        this.b = str;
+    public final void b() {
+        this.r = true;
+        int i = xtb.n6;
+        stb stbVar = this.w.a;
+        int f = lo2.f(this.f, xtb.v0(i, stbVar), xtb.v0(xtb.Ji, stbVar));
+        if (getCurrentTextColor() != f) {
+            setTextColor(f);
+        }
+    }
+
+    @Override // android.widget.TextView, android.view.View
+    public final void onAttachedToWindow() {
+        super.onAttachedToWindow();
+        bm bmVar = this.a;
+        if (bmVar != null) {
+            bmVar.a();
+        }
+    }
+
+    @Override // android.view.View
+    public final void onDetachedFromWindow() {
+        ValueAnimator valueAnimator = this.e;
+        if (valueAnimator != null) {
+            valueAnimator.cancel();
+        }
+        this.f = isSelected() ? 1.0f : 0.0f;
+        b();
+        bm bmVar = this.a;
+        if (bmVar != null) {
+            bmVar.b();
+        }
+        super.onDetachedFromWindow();
+    }
+
+    @Override // android.widget.TextView, android.view.View
+    public final void onDraw(Canvas canvas) {
+        int i = xtb.n6;
+        stb stbVar = this.w.a;
+        int v0 = xtb.v0(i, stbVar);
+        float width = getWidth();
+        float height = getHeight();
+        RectF rectF = this.d;
+        rectF.set(0.0f, 0.0f, width, height);
+        this.c.rewind();
+        Path path = this.c;
+        float M = ol.M(14.0f);
+        float M2 = ol.M(14.0f);
+        Path.Direction direction = Path.Direction.CW;
+        path.addRoundRect(rectF, M, M2, direction);
+        canvas.save();
+        canvas.clipPath(this.c);
+        int p1 = xtb.p1(0.1f, v0);
+        Paint paint = this.b;
+        paint.setColor(p1);
+        canvas.drawRect(rectF, paint);
+        if (this.f > 0.0f) {
+            float f = this.h;
+            if (f < 0.0f) {
+                f = getWidth() / 2.0f;
+            }
+            float height2 = this.h < 0.0f ? getHeight() / 2.0f : this.n;
+            float hypot = (float) Math.hypot(Math.max(f, getWidth() - f), Math.max(height2, getHeight() - height2));
+            this.c.rewind();
+            this.c.addCircle(f, height2, hypot * this.f, direction);
+            canvas.clipPath(this.c);
+            paint.setColor(xtb.v0(xtb.Fi, stbVar));
+            canvas.drawRect(rectF, paint);
+        }
+        canvas.restore();
+        super.onDraw(canvas);
+    }
+
+    @Override // android.view.View
+    public final void onInitializeAccessibilityNodeInfo(AccessibilityNodeInfo accessibilityNodeInfo) {
+        super.onInitializeAccessibilityNodeInfo(accessibilityNodeInfo);
+        accessibilityNodeInfo.setClassName("android.widget.CheckBox");
+        accessibilityNodeInfo.setCheckable(true);
+        accessibilityNodeInfo.setChecked(isSelected());
+    }
+
+    @Override // android.widget.TextView, android.view.View
+    public final boolean onTouchEvent(MotionEvent motionEvent) {
+        if (motionEvent.getActionMasked() == 0) {
+            this.h = motionEvent.getX();
+            this.n = motionEvent.getY();
+        }
+        return super.onTouchEvent(motionEvent);
+    }
+
+    @Override // ptb
+    public final void updateColors() {
+        try {
+            if (this.r) {
+                b();
+            }
+            int p1 = xtb.p1(0.25f, xtb.v0(xtb.n6, this.w.a));
+            if (p1 != this.s) {
+                this.s = p1;
+                xtb.F1(getForeground(), p1, true);
+            }
+            invalidate();
+        } catch (Exception e) {
+            ve4.g(e, true);
+        }
+    }
+
+    @Override // android.widget.TextView, android.view.View
+    public final boolean verifyDrawable(Drawable drawable) {
+        return drawable == this.a || super.verifyDrawable(drawable);
+    }
+
+    @Override // ptb
+    public final void addColorKeys(HashSet hashSet) {
     }
 }

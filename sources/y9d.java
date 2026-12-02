@@ -1,39 +1,73 @@
 // default package
 
-import j$.util.Objects;
+import java.util.concurrent.atomic.AtomicIntegerFieldUpdater;
+import java.util.concurrent.atomic.AtomicReferenceArray;
+import sun.misc.Unsafe;
 
-/* compiled from: r8-map-id-f62e236920763c998eb624a0ee24bec0d616b5d14d253ce5ce80e1d3a8d76c43 */
+/* compiled from: r8-map-id-a1fbd2bd6d1f506293aad2a8b3024b9d8b92e90e827b38a0958e3a1a37fff2c9 */
 /* loaded from: classes.dex */
-public final class y9d extends x9d {
-    public static final y9d s = new y9d(new Object[0]);
-    public final transient Object[] r;
+public final class y9d {
+    public static final /* synthetic */ AtomicIntegerFieldUpdater b;
+    public static final /* synthetic */ AtomicIntegerFieldUpdater c;
+    public static final /* synthetic */ long d;
+    public static final /* synthetic */ long e;
+    public static final /* synthetic */ long f;
+    public static final /* synthetic */ long g;
+    public final AtomicReferenceArray a = new AtomicReferenceArray(128);
+    private volatile /* synthetic */ int blockingTasksInBuffer$volatile;
+    private volatile /* synthetic */ int consumerIndex$volatile;
+    private volatile /* synthetic */ Object lastScheduledTask$volatile;
+    private volatile /* synthetic */ int producerIndex$volatile;
 
-    public y9d(Object[] objArr) {
-        super((byte) 0);
-        this.r = objArr;
+    static {
+        Unsafe unsafe = qx.a;
+        f = unsafe.objectFieldOffset(y9d.class.getDeclaredField("lastScheduledTask$volatile"));
+        b = AtomicIntegerFieldUpdater.newUpdater(y9d.class, "producerIndex$volatile");
+        g = unsafe.objectFieldOffset(y9d.class.getDeclaredField("producerIndex$volatile"));
+        e = unsafe.objectFieldOffset(y9d.class.getDeclaredField("consumerIndex$volatile"));
+        c = AtomicIntegerFieldUpdater.newUpdater(y9d.class, "blockingTasksInBuffer$volatile");
+        d = unsafe.objectFieldOffset(y9d.class.getDeclaredField("blockingTasksInBuffer$volatile"));
     }
 
-    @Override // java.util.List
-    public final Object get(int i) {
-        h9f.a(i, 0);
-        Object obj = this.r[i];
-        Objects.requireNonNull(obj);
-        return obj;
+    public final int a() {
+        return qx.a.getIntVolatile(this, g) - qx.a.getIntVolatile(this, e);
     }
 
-    @Override // x9d, u9d
-    public final int h(Object[] objArr) {
-        System.arraycopy(this.r, 0, objArr, 0, 0);
-        return 0;
+    public final spb b() {
+        spb spbVar;
+        while (true) {
+            Unsafe unsafe = qx.a;
+            long j = e;
+            int intVolatile = unsafe.getIntVolatile(this, j);
+            if (intVolatile - unsafe.getIntVolatile(this, g) == 0) {
+                return null;
+            }
+            int i = intVolatile & es7.K1;
+            y9d y9dVar = this;
+            if (unsafe.compareAndSwapInt(y9dVar, j, intVolatile, intVolatile + 1) && (spbVar = (spb) y9dVar.a.getAndSet(i, null)) != null) {
+                if (spbVar.b) {
+                    c.decrementAndGet(y9dVar);
+                }
+                return spbVar;
+            }
+            this = y9dVar;
+        }
     }
 
-    @Override // u9d
-    public final Object[] k() {
-        return this.r;
-    }
-
-    @Override // java.util.AbstractCollection, java.util.Collection, java.util.List
-    public final int size() {
-        return 0;
+    public final spb c(int i, boolean z) {
+        int i2 = i & es7.K1;
+        AtomicReferenceArray atomicReferenceArray = this.a;
+        spb spbVar = (spb) atomicReferenceArray.get(i2);
+        if (spbVar != null && spbVar.b == z) {
+            while (!atomicReferenceArray.compareAndSet(i2, spbVar, null)) {
+                if (atomicReferenceArray.get(i2) != spbVar) {
+                }
+            }
+            if (z) {
+                c.decrementAndGet(this);
+            }
+            return spbVar;
+        }
+        return null;
     }
 }

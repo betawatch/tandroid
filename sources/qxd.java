@@ -1,38 +1,19 @@
 // default package
 
-import android.os.Parcel;
-import android.os.Parcelable;
-
-/* compiled from: r8-map-id-f62e236920763c998eb624a0ee24bec0d616b5d14d253ce5ce80e1d3a8d76c43 */
+/* compiled from: r8-map-id-a1fbd2bd6d1f506293aad2a8b3024b9d8b92e90e827b38a0958e3a1a37fff2c9 */
 /* loaded from: classes.dex */
-public final class qxd extends c4 {
-    public static final Parcelable.Creator<qxd> CREATOR = new a0e((byte) 15);
-    public final long a;
-    public final nh5[] b;
-    public final int c;
-    public final boolean d;
+public final class qxd implements xv7 {
+    public static final qxd a = new qxd();
 
-    public qxd(long j, nh5[] nh5VarArr, int i, boolean z) {
-        this.a = j;
-        this.b = nh5VarArr;
-        this.d = z;
-        if (z) {
-            this.c = i;
-        } else {
-            this.c = -1;
-        }
+    static {
+        utb.y(utb.n(rid.class, utb.r(utb.n(rid.class, utb.r(utb.n(rid.class, utb.r(utb.n(rid.class, new ohd(1)), 2)), 3)), 4)));
     }
 
-    @Override // android.os.Parcelable
-    public final void writeToParcel(Parcel parcel, int i) {
-        int r = y3f.r(parcel, 20293);
-        y3f.q(parcel, 2, 8);
-        parcel.writeLong(this.a);
-        y3f.o(parcel, 3, this.b, i);
-        y3f.q(parcel, 4, 4);
-        parcel.writeInt(this.c);
-        y3f.q(parcel, 5, 4);
-        parcel.writeInt(this.d ? 1 : 0);
-        y3f.s(parcel, r);
+    @Override // o54
+    public final /* synthetic */ void a(Object obj, Object obj2) {
+        if (obj != null) {
+            throw new ClassCastException();
+        }
+        throw null;
     }
 }

@@ -1,40 +1,37 @@
 // default package
 
-import android.app.Activity;
-import android.graphics.Canvas;
-import org.telegram.ui.SaveToGallerySettingsActivity;
+import java.io.Serializable;
+import java.util.concurrent.atomic.AtomicReferenceFieldUpdater;
 
-/* compiled from: r8-map-id-f62e236920763c998eb624a0ee24bec0d616b5d14d253ce5ce80e1d3a8d76c43 */
-/* loaded from: classes2.dex */
-public final class by9 extends hn {
-    public boolean s;
-    public final lm w;
-    public final /* synthetic */ SaveToGallerySettingsActivity x;
+/* compiled from: r8-map-id-a1fbd2bd6d1f506293aad2a8b3024b9d8b92e90e827b38a0958e3a1a37fff2c9 */
+/* loaded from: classes.dex */
+public final class by9 implements e66, Serializable {
+    public static final AtomicReferenceFieldUpdater c = AtomicReferenceFieldUpdater.newUpdater(by9.class, Object.class, "b");
+    public volatile ku4 a;
+    public volatile Object b;
 
-    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
-    public by9(SaveToGallerySettingsActivity saveToGallerySettingsActivity, Activity activity) {
-        super(activity, true, true, false);
-        this.x = saveToGallerySettingsActivity;
-        this.w = new lm(this);
-        getDrawable().K = true;
-    }
-
-    @Override // android.view.View
-    public final void dispatchDraw(Canvas canvas) {
-        float f = this.s ? 1.0f : 0.0f;
-        lm lmVar = this.w;
-        lmVar.e(false, f);
-        int i = etb.y6;
-        SaveToGallerySettingsActivity saveToGallerySettingsActivity = this.x;
-        setTextColor(yn2.f(lmVar.c, saveToGallerySettingsActivity.getThemedColor(i), saveToGallerySettingsActivity.getThemedColor(etb.n6)));
-        super.dispatchDraw(canvas);
-    }
-
-    public final void e(boolean z, boolean z2) {
-        if (this.s != z) {
-            this.s = z;
-            this.w.e(z2, z ? 1.0f : 0.0f);
-            invalidate();
+    @Override // e66
+    public final Object getValue() {
+        Object obj = this.b;
+        kj5 kj5Var = kj5.d;
+        if (obj != kj5Var) {
+            return obj;
         }
+        ku4 ku4Var = this.a;
+        if (ku4Var != null) {
+            Object invoke = ku4Var.invoke();
+            AtomicReferenceFieldUpdater atomicReferenceFieldUpdater = c;
+            while (!atomicReferenceFieldUpdater.compareAndSet(this, kj5Var, invoke)) {
+                if (atomicReferenceFieldUpdater.get(this) != kj5Var) {
+                }
+            }
+            this.a = null;
+            return invoke;
+        }
+        return this.b;
+    }
+
+    public final String toString() {
+        return this.b != kj5.d ? String.valueOf(getValue()) : "Lazy value not initialized yet.";
     }
 }

@@ -1,30 +1,36 @@
 // default package
 
-/* JADX WARN: Failed to restore enum class, 'enum' modifier and super class removed */
-/* JADX WARN: Unknown enum class pattern. Please report as an issue! */
-/* compiled from: r8-map-id-f62e236920763c998eb624a0ee24bec0d616b5d14d253ce5ce80e1d3a8d76c43 */
+import android.os.Bundle;
+import org.telegram.tgnet.tl.TL_stars;
+
+/* compiled from: r8-map-id-a1fbd2bd6d1f506293aad2a8b3024b9d8b92e90e827b38a0958e3a1a37fff2c9 */
 /* loaded from: classes2.dex */
-public final class yh9 {
-    public static final yh9 a;
-    public static final yh9 b;
-    public static final yh9 c;
-    public static final /* synthetic */ yh9[] d;
+public final class yh9 extends bw1 {
+    public boolean Nd;
+    public final /* synthetic */ TL_stars.TL_starGiftUnique Od;
+    public final /* synthetic */ long Pd;
 
-    static {
-        yh9 yh9Var = new yh9("BY_PRICE", 0);
-        a = yh9Var;
-        yh9 yh9Var2 = new yh9("BY_DATE", 1);
-        b = yh9Var2;
-        yh9 yh9Var3 = new yh9("BY_NUMBER", 2);
-        c = yh9Var3;
-        d = new yh9[]{yh9Var, yh9Var2, yh9Var3};
+    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
+    public yh9(Bundle bundle, TL_stars.TL_starGiftUnique tL_starGiftUnique, long j) {
+        super(bundle);
+        this.Od = tL_starGiftUnique;
+        this.Pd = j;
+        this.Nd = false;
     }
 
-    public static yh9 valueOf(String str) {
-        return (yh9) Enum.valueOf(yh9.class, str);
-    }
-
-    public static yh9[] values() {
-        return (yh9[]) d.clone();
+    @Override // bw1, org.telegram.ui.ActionBar.e
+    public final void onBecomeFullyVisible() {
+        super.onBecomeFullyVisible();
+        if (this.Nd) {
+            return;
+        }
+        this.Nd = true;
+        t31 O = b41.b0(this).O(this.Od.getDocument(), pf6.M0(2131752858, null), pf6.a0(null, null, 2131752859, uh3.r(this.currentAccount, this.Pd)));
+        O.s = false;
+        O.j();
+        mm4 mm4Var = this.L9;
+        if (mm4Var != null) {
+            mm4Var.c(true);
+        }
     }
 }

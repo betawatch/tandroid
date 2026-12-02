@@ -1,201 +1,147 @@
 // default package
 
+import android.animation.AnimatorSet;
+import android.animation.ObjectAnimator;
 import android.content.Context;
-import android.graphics.Canvas;
-import android.graphics.ColorFilter;
+import android.graphics.Paint;
+import android.graphics.RectF;
 import android.graphics.drawable.Drawable;
+import android.util.Property;
+import android.view.View;
+import android.widget.FrameLayout;
 import org.telegram.messenger.beta.R;
 
-/* compiled from: r8-map-id-f62e236920763c998eb624a0ee24bec0d616b5d14d253ce5ce80e1d3a8d76c43 */
+/* compiled from: r8-map-id-a1fbd2bd6d1f506293aad2a8b3024b9d8b92e90e827b38a0958e3a1a37fff2c9 */
 /* loaded from: classes2.dex */
-public final class nja extends Drawable {
-    public long a = 0;
-    public final float[] b = {0.0f, -0.5f};
-    public final Drawable c;
-    public final Drawable d;
-    public final Drawable e;
-    public final byte f;
+public final class nja extends FrameLayout {
+    public final View a;
+    public final ura b;
+    public final ura c;
+    public final yv8 d;
+    public boolean e;
+    public AnimatorSet f;
+    public final Paint h;
+    public final RectF n;
+    public final /* synthetic */ zja r;
+
+    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
+    public nja(zja zjaVar, Context context) {
+        super(context);
+        this.r = zjaVar;
+        final byte b = 1;
+        this.h = new Paint(1);
+        this.n = new RectF();
+        View view = new View(context);
+        this.a = view;
+        int M = ol.M(18.0f);
+        int i = xtb.O5;
+        int i2 = zja.P2;
+        Drawable b0 = xtb.b0(M, xtb.v0(i, zjaVar.H0));
+        rub M2 = vub.M(i);
+        stb stbVar = zjaVar.H0;
+        view.setBackground(b0);
+        vub.j(view, b0, M2, null, stbVar);
+        addView(view, tye.d(-1, 36.0f, 51, 14.0f, 0.0f, 14.0f, 0.0f));
+        yv8 yv8Var = new yv8((byte) 7, context, this);
+        this.d = yv8Var;
+        addView(yv8Var, tye.d(-1, 36.0f, 51, 14.0f, 0.0f, 14.0f, 0.0f));
+        ura uraVar = new ura(context);
+        this.c = uraVar;
+        int i3 = xtb.eh;
+        vub.W(uraVar, i3, zjaVar.H0);
+        uraVar.setTextSize(13);
+        uraVar.setLeftDrawable(R.drawable.msg_tabs_mic1);
+        final byte b2 = 0;
+        uraVar.l(pf6.M0(2131743013, null), false);
+        uraVar.setGravity(17);
+        addView(uraVar, tye.d(-1, -1.0f, 51, 14.0f, 0.0f, 0.0f, 0.0f));
+        uraVar.setOnClickListener(new View.OnClickListener(this) { // from class: yja
+            public final /* synthetic */ nja b;
+
+            {
+                this.b = this;
+            }
+
+            @Override // android.view.View.OnClickListener
+            public final void onClick(View view2) {
+                byte b3 = b2;
+                nja njaVar = this.b;
+                switch (b3) {
+                    case 0:
+                        njaVar.a(0);
+                        break;
+                    default:
+                        njaVar.a(1);
+                        break;
+                }
+            }
+        });
+        ura uraVar2 = new ura(context);
+        this.b = uraVar2;
+        vub.W(uraVar2, i3, zjaVar.H0);
+        uraVar2.setTextSize(13);
+        uraVar2.setLeftDrawable(R.drawable.msg_tabs_mic2);
+        uraVar2.l(pf6.M0(2131743012, null), false);
+        uraVar2.setGravity(17);
+        addView(uraVar2, tye.d(-1, -1.0f, 51, 0.0f, 0.0f, 14.0f, 0.0f));
+        uraVar2.setOnClickListener(new View.OnClickListener(this) { // from class: yja
+            public final /* synthetic */ nja b;
+
+            {
+                this.b = this;
+            }
+
+            @Override // android.view.View.OnClickListener
+            public final void onClick(View view2) {
+                byte b3 = b;
+                nja njaVar = this.b;
+                switch (b3) {
+                    case 0:
+                        njaVar.a(0);
+                        break;
+                    default:
+                        njaVar.a(1);
+                        break;
+                }
+            }
+        });
+    }
 
     /* JADX WARN: Multi-variable type inference failed */
-    public nja(Context context, int i) {
-        this.f = i;
-        if (i == 4) {
-            this.c = m00.e(context, R.drawable.filled_extend_location);
-            this.d = m00.e(context, R.drawable.smallanimationpinleft);
-            this.e = m00.e(context, R.drawable.smallanimationpinright);
-        } else if (i == 5) {
-            this.c = m00.e(context, R.drawable.filled_stop_location);
-            this.d = m00.e(context, R.drawable.smallanimationpinleft);
-            this.e = m00.e(context, R.drawable.smallanimationpinright);
-        } else if (i == 1) {
-            this.c = m00.e(context, R.drawable.smallanimationpin);
-            this.d = m00.e(context, R.drawable.smallanimationpinleft);
-            this.e = m00.e(context, R.drawable.smallanimationpinright);
-        } else {
-            this.c = m00.e(context, R.drawable.animationpin);
-            this.d = m00.e(context, R.drawable.animationpinleft);
-            this.e = m00.e(context, R.drawable.animationpinright);
+    public final void a(int i) {
+        if (this.e == i) {
+            return;
         }
-    }
-
-    /* JADX WARN: Removed duplicated region for block: B:20:0x016d  */
-    /* JADX WARN: Removed duplicated region for block: B:24:0x016f  */
-    @Override // android.graphics.drawable.Drawable
-    /*
-        Code decompiled incorrectly, please refer to instructions dump.
-    */
-    public final void draw(Canvas canvas) {
-        float[] fArr;
-        int M;
-        int M2;
-        int M3;
-        int M4;
-        int A;
-        int i;
-        int i2;
-        int M5;
-        Drawable drawable = this.c;
-        int intrinsicWidth = drawable.getIntrinsicWidth();
-        int intrinsicHeight = drawable.getIntrinsicHeight();
-        byte b = 3;
-        byte b2 = 5;
-        byte b3 = 1;
-        byte b4 = 2;
-        byte b5 = this.f;
-        byte b6 = 4;
-        int M6 = (b5 == 4 || b5 == 5) ? gl.M(24.0f) : b5 == 3 ? gl.M(44.0f) : b5 == 2 ? gl.M(32.0f) : b5 == 1 ? gl.M(30.0f) : gl.M(120.0f);
-        int intrinsicHeight2 = ((getIntrinsicHeight() - M6) / 2) + getBounds().top;
-        int intrinsicWidth2 = ((getIntrinsicWidth() - M6) / 2) + getBounds().left;
-        int i3 = intrinsicWidth + intrinsicWidth2;
-        drawable.setBounds(intrinsicWidth2, intrinsicHeight2, i3, intrinsicHeight2 + intrinsicHeight);
-        drawable.draw(canvas);
-        int i4 = 0;
-        while (true) {
-            fArr = this.b;
-            if (i4 >= b4) {
-                break;
-            }
-            float f = fArr[i4];
-            if (f >= 0.0f) {
-                float f2 = (f * 0.5f) + 0.5f;
-                if (b5 == b6 || b5 == b2) {
-                    M = gl.M(2.5f * f2);
-                    M2 = gl.M(f2 * 6.5f);
-                    int M7 = gl.M(fArr[i4] * 6.0f);
-                    M3 = (gl.M(3.0f) + intrinsicWidth2) - M7;
-                    M4 = ((intrinsicHeight / 2) + intrinsicHeight2) - gl.M(2.0f);
-                    A = m00.A(3.0f, i3, M7);
-                } else {
-                    if (b5 == b) {
-                        M5 = gl.M(5.0f * f2);
-                        M2 = gl.M(f2 * 18.0f);
-                        int M8 = gl.M(fArr[i4] * 15.0f);
-                        M3 = (gl.M(2.0f) + intrinsicWidth2) - M8;
-                        M4 = ((intrinsicHeight / 2) + intrinsicHeight2) - gl.M(7.0f);
-                        i2 = m00.A(2.0f, i3, M8);
-                    } else if (b5 == b4) {
-                        M5 = gl.M(5.0f * f2);
-                        M2 = gl.M(f2 * 18.0f);
-                        int M9 = gl.M(fArr[i4] * 15.0f);
-                        M3 = (gl.M(2.0f) + intrinsicWidth2) - M9;
-                        M4 = (intrinsicHeight / 2) + intrinsicHeight2;
-                        i2 = m00.A(2.0f, i3, M9);
-                    } else if (b5 == b3) {
-                        M = gl.M(2.5f * f2);
-                        M2 = gl.M(f2 * 6.5f);
-                        int M10 = gl.M(fArr[i4] * 6.0f);
-                        M3 = (gl.M(7.0f) + intrinsicWidth2) - M10;
-                        M4 = (intrinsicHeight / 2) + intrinsicHeight2;
-                        A = m00.A(7.0f, i3, M10);
-                    } else {
-                        M5 = gl.M(5.0f * f2);
-                        M2 = gl.M(f2 * 18.0f);
-                        int M11 = gl.M(fArr[i4] * 15.0f);
-                        M3 = (gl.M(42.0f) + intrinsicWidth2) - M11;
-                        M4 = ((intrinsicHeight / 2) + intrinsicHeight2) - gl.M(7.0f);
-                        i2 = m00.A(42.0f, i3, M11);
-                    }
-                    i = M5;
-                    float f3 = fArr[i4];
-                    int y = (int) ((f3 >= 0.5f ? f3 / 0.5f : nf4.y(f3, 0.5f, 0.5f, 1.0f)) * 255.0f);
-                    Drawable drawable2 = this.d;
-                    drawable2.setAlpha(y);
-                    int i5 = M4 - M2;
-                    int i6 = M4 + M2;
-                    drawable2.setBounds(M3 - i, i5, M3 + i, i6);
-                    drawable2.draw(canvas);
-                    Drawable drawable3 = this.e;
-                    drawable3.setAlpha(y);
-                    drawable3.setBounds(i2 - i, i5, i2 + i, i6);
-                    drawable3.draw(canvas);
-                }
-                int i7 = A;
-                i = M;
-                i2 = i7;
-                float f32 = fArr[i4];
-                int y2 = (int) ((f32 >= 0.5f ? f32 / 0.5f : nf4.y(f32, 0.5f, 0.5f, 1.0f)) * 255.0f);
-                Drawable drawable22 = this.d;
-                drawable22.setAlpha(y2);
-                int i52 = M4 - M2;
-                int i62 = M4 + M2;
-                drawable22.setBounds(M3 - i, i52, M3 + i, i62);
-                drawable22.draw(canvas);
-                Drawable drawable32 = this.e;
-                drawable32.setAlpha(y2);
-                drawable32.setBounds(i2 - i, i52, i2 + i, i62);
-                drawable32.draw(canvas);
-            }
-            i4++;
-            b = 3;
-            b2 = 5;
-            b3 = 1;
-            b4 = 2;
-            b6 = 4;
+        this.e = i;
+        AnimatorSet animatorSet = this.f;
+        if (animatorSet != null) {
+            animatorSet.cancel();
         }
-        long currentTimeMillis = System.currentTimeMillis();
-        long j = currentTimeMillis - this.a;
-        this.a = currentTimeMillis;
-        if (j > 16) {
-            j = 16;
+        AnimatorSet animatorSet2 = new AnimatorSet();
+        this.f = animatorSet2;
+        boolean z = this.e;
+        animatorSet2.playTogether(ObjectAnimator.ofFloat(this.d, (Property<yv8, Float>) View.TRANSLATION_X, !z ? 0.0f : r1.getMeasuredWidth()));
+        this.f.setDuration(180L);
+        this.f.setInterpolator(j63.g);
+        this.f.addListener(new rb9(this, (byte) 13));
+        this.f.start();
+        this.r.Q0();
+    }
+
+    @Override // android.widget.FrameLayout, android.view.View
+    public final void onMeasure(int i, int i2) {
+        int size = (View.MeasureSpec.getSize(i) - ol.M(28.0f)) / 2;
+        ((FrameLayout.LayoutParams) this.c.getLayoutParams()).width = size;
+        FrameLayout.LayoutParams layoutParams = (FrameLayout.LayoutParams) this.b.getLayoutParams();
+        layoutParams.width = size;
+        layoutParams.leftMargin = ol.M(14.0f) + size;
+        yv8 yv8Var = this.d;
+        ((FrameLayout.LayoutParams) yv8Var.getLayoutParams()).width = size;
+        AnimatorSet animatorSet = this.f;
+        if (animatorSet != null) {
+            animatorSet.cancel();
         }
-        for (int i8 = 0; i8 < 2; i8++) {
-            if (fArr[i8] >= 1.0f) {
-                fArr[i8] = 0.0f;
-            }
-            float f4 = (j / 1300.0f) + fArr[i8];
-            fArr[i8] = f4;
-            if (f4 > 1.0f) {
-                fArr[i8] = 1.0f;
-            }
-        }
-        invalidateSelf();
-    }
-
-    @Override // android.graphics.drawable.Drawable
-    public final int getIntrinsicHeight() {
-        byte b = this.f;
-        return (b == 4 || b == 5) ? gl.M(42.0f) : b == 3 ? gl.M(100.0f) : b == 2 ? gl.M(74.0f) : b == 1 ? gl.M(40.0f) : gl.M(180.0f);
-    }
-
-    @Override // android.graphics.drawable.Drawable
-    public final int getIntrinsicWidth() {
-        byte b = this.f;
-        return (b == 4 || b == 5) ? gl.M(42.0f) : b == 3 ? gl.M(100.0f) : b == 2 ? gl.M(74.0f) : b == 1 ? gl.M(40.0f) : gl.M(120.0f);
-    }
-
-    @Override // android.graphics.drawable.Drawable
-    public final int getOpacity() {
-        return -2;
-    }
-
-    @Override // android.graphics.drawable.Drawable
-    public final void setColorFilter(ColorFilter colorFilter) {
-        this.c.setColorFilter(colorFilter);
-        this.d.setColorFilter(colorFilter);
-        this.e.setColorFilter(colorFilter);
-    }
-
-    @Override // android.graphics.drawable.Drawable
-    public final void setAlpha(int i) {
+        yv8Var.setTranslationX(!this.e ? 0.0f : r2.width);
+        super.onMeasure(i, i2);
     }
 }

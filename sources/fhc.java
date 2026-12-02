@@ -1,9 +1,18 @@
 // default package
 
-import java.util.ArrayList;
+import android.graphics.RectF;
 
-/* compiled from: r8-map-id-f62e236920763c998eb624a0ee24bec0d616b5d14d253ce5ce80e1d3a8d76c43 */
+/* compiled from: r8-map-id-a1fbd2bd6d1f506293aad2a8b3024b9d8b92e90e827b38a0958e3a1a37fff2c9 */
 /* loaded from: classes2.dex */
-public interface fhc {
-    void a(int i, ArrayList arrayList);
+public final class fhc {
+    public final nqb a;
+    public nqb b;
+    public final boolean c;
+    public final RectF d = new RectF();
+
+    public fhc(CharSequence charSequence, String str, boolean z) {
+        this.a = new nqb(str, 12.0f, null);
+        this.b = new nqb(charSequence, 12.0f, ol.o());
+        this.c = z;
+    }
 }

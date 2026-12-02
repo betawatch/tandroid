@@ -1,19 +1,89 @@
 // default package
 
-/* compiled from: r8-map-id-f62e236920763c998eb624a0ee24bec0d616b5d14d253ce5ce80e1d3a8d76c43 */
+/* compiled from: r8-map-id-a1fbd2bd6d1f506293aad2a8b3024b9d8b92e90e827b38a0958e3a1a37fff2c9 */
 /* loaded from: classes.dex */
-public final class le3 implements Comparable {
-    public final boolean a;
-    public final boolean b;
+public final class le3 {
+    public final String a;
+    public int b;
+    public long c;
+    public final s37 d;
+    public boolean e;
+    public boolean f;
+    public final /* synthetic */ me3 g;
 
-    public le3(jq4 jq4Var, int i) {
-        this.a = (jq4Var.e & 1) != 0;
-        this.b = rw6.c(i, false);
+    public le3(me3 me3Var, String str, int i, s37 s37Var) {
+        this.g = me3Var;
+        this.a = str;
+        this.b = i;
+        this.c = s37Var == null ? -1L : s37Var.d;
+        if (s37Var == null || !s37Var.c()) {
+            return;
+        }
+        this.d = s37Var;
     }
 
-    @Override // java.lang.Comparable
-    public final int compareTo(Object obj) {
-        le3 le3Var = (le3) obj;
-        return sq2.a.c(this.b, le3Var.b).c(this.a, le3Var.a).e();
+    public final boolean a(bk bkVar) {
+        s37 s37Var = bkVar.d;
+        xxb xxbVar = bkVar.b;
+        if (s37Var == null) {
+            return this.b != bkVar.c;
+        }
+        long j = this.c;
+        if (j == -1) {
+            return false;
+        }
+        if (s37Var.d > j) {
+            return true;
+        }
+        s37 s37Var2 = this.d;
+        if (s37Var2 == null) {
+            return false;
+        }
+        int i = s37Var2.b;
+        int b = xxbVar.b(s37Var.a);
+        int b2 = xxbVar.b(s37Var2.a);
+        if (s37Var.d < s37Var2.d || b < b2) {
+            return false;
+        }
+        if (b > b2) {
+            return true;
+        }
+        if (!s37Var.c()) {
+            int i2 = s37Var.e;
+            return i2 == -1 || i2 > i;
+        }
+        int i3 = s37Var.b;
+        int i4 = s37Var.c;
+        if (i3 <= i) {
+            return i3 == i && i4 > s37Var2.c;
+        }
+        return true;
+    }
+
+    /* JADX WARN: Code restructure failed: missing block: B:4:0x000e, code lost:
+    
+        if (r0 < r8.o()) goto L15;
+     */
+    /*
+        Code decompiled incorrectly, please refer to instructions dump.
+    */
+    public final boolean b(xxb xxbVar, xxb xxbVar2) {
+        s37 s37Var;
+        int i = this.b;
+        if (i < xxbVar.o()) {
+            me3 me3Var = this.g;
+            wxb wxbVar = me3Var.a;
+            xxbVar.n(i, wxbVar);
+            for (int i2 = wxbVar.m; i2 <= wxbVar.n; i2++) {
+                int b = xxbVar2.b(xxbVar.l(i2));
+                if (b != -1) {
+                    i = xxbVar2.f(b, me3Var.b, false).c;
+                    break;
+                }
+            }
+            i = -1;
+        }
+        this.b = i;
+        return i != -1 && ((s37Var = this.d) == null || xxbVar2.b(s37Var.a) != -1);
     }
 }

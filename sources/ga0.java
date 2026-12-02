@@ -1,31 +1,27 @@
 // default package
 
-import java.util.ArrayList;
-
-/* compiled from: r8-map-id-f62e236920763c998eb624a0ee24bec0d616b5d14d253ce5ce80e1d3a8d76c43 */
+/* compiled from: r8-map-id-a1fbd2bd6d1f506293aad2a8b3024b9d8b92e90e827b38a0958e3a1a37fff2c9 */
 /* loaded from: classes.dex */
-public final class ga0 {
+public final class ga0 extends r13 {
     public final String a;
-    public final ArrayList b;
+    public final String b;
 
-    public ga0(String str, ArrayList arrayList) {
-        if (str == null) {
-            u5d.j("Null userAgent");
-            throw null;
-        }
+    public ga0(String str, String str2) {
         this.a = str;
-        this.b = arrayList;
+        this.b = str2;
     }
 
     public final boolean equals(Object obj) {
         if (obj == this) {
             return true;
         }
-        if (!(obj instanceof ga0)) {
-            return false;
+        if (obj instanceof r13) {
+            ga0 ga0Var = (ga0) ((r13) obj);
+            if (this.a.equals(ga0Var.a) && this.b.equals(ga0Var.b)) {
+                return true;
+            }
         }
-        ga0 ga0Var = (ga0) obj;
-        return this.a.equals(ga0Var.a) && this.b.equals(ga0Var.b);
+        return false;
     }
 
     public final int hashCode() {
@@ -33,6 +29,9 @@ public final class ga0 {
     }
 
     public final String toString() {
-        return "HeartBeatResult{userAgent=" + this.a + ", usedDates=" + this.b + "}";
+        StringBuilder sb = new StringBuilder("RolloutVariant{rolloutId=");
+        sb.append(this.a);
+        sb.append(", variantId=");
+        return z00.k(sb, this.b, "}");
     }
 }

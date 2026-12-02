@@ -1,22 +1,31 @@
 // default package
 
-import android.content.Context;
-import android.view.View;
-import org.telegram.tgnet.TLObject;
+import org.telegram.tgnet.TLRPC;
+import org.telegram.ui.ProfileActivity;
 
-/* compiled from: r8-map-id-f62e236920763c998eb624a0ee24bec0d616b5d14d253ce5ce80e1d3a8d76c43 */
+/* compiled from: r8-map-id-a1fbd2bd6d1f506293aad2a8b3024b9d8b92e90e827b38a0958e3a1a37fff2c9 */
 /* loaded from: classes2.dex */
-public final class lw8 extends View {
-    public final /* synthetic */ int a;
+public final class lw8 implements df2 {
+    public final /* synthetic */ rl3 a;
+    public final /* synthetic */ mw8 b;
 
-    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
-    public lw8(Context context, int i) {
-        super(context);
-        this.a = i;
+    public lw8(mw8 mw8Var, rl3 rl3Var) {
+        this.b = mw8Var;
+        this.a = rl3Var;
     }
 
-    @Override // android.view.View
-    public final void onMeasure(int i, int i2) {
-        super.onMeasure(View.MeasureSpec.makeMeasureSpec(View.MeasureSpec.getSize(i), TLObject.FLAG_30), View.MeasureSpec.makeMeasureSpec(this.a, TLObject.FLAG_30));
+    @Override // df2
+    public final void b(int i, TLRPC.TL_chatAdminRights tL_chatAdminRights, TLRPC.TL_chatBannedRights tL_chatBannedRights, String str) {
+        ProfileActivity profileActivity = this.b.b;
+        profileActivity.N1 = true;
+        this.a.removeSelfFromStack();
+        es7 notificationCenter = profileActivity.getNotificationCenter();
+        int i2 = es7.s;
+        notificationCenter.n(profileActivity, i2);
+        profileActivity.getNotificationCenter().k(i2, new Object[0]);
+    }
+
+    @Override // df2
+    public final void a(TLRPC.User user) {
     }
 }

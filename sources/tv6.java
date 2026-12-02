@@ -1,117 +1,89 @@
 // default package
 
-import java.nio.ByteBuffer;
-import java.util.Date;
+import java.util.ArrayList;
+import org.telegram.SQLite.SQLiteCursor;
+import org.telegram.tgnet.NativeByteBuffer;
+import org.telegram.tgnet.TLRPC;
 
-/* compiled from: r8-map-id-f62e236920763c998eb624a0ee24bec0d616b5d14d253ce5ce80e1d3a8d76c43 */
-/* loaded from: classes.dex */
-public final class tv6 extends h2 {
-    public static final /* synthetic */ li4 E;
-    public static final /* synthetic */ li4 F;
-    public static final /* synthetic */ li4 G;
-    public static final /* synthetic */ li4 H;
-    public static final /* synthetic */ li4 I;
-    public static final /* synthetic */ li4 J;
-    public static final /* synthetic */ li4 s;
-    public static final /* synthetic */ li4 w;
-    public static final /* synthetic */ li4 x;
-    public static final /* synthetic */ li4 y;
-    public Date e;
-    public Date f;
-    public long h;
-    public long n;
-    public String r;
+/* compiled from: r8-map-id-a1fbd2bd6d1f506293aad2a8b3024b9d8b92e90e827b38a0958e3a1a37fff2c9 */
+/* loaded from: classes2.dex */
+public final /* synthetic */ class tv6 implements Runnable {
+    public final /* synthetic */ byte a;
+    public final /* synthetic */ boolean b;
+    public final /* synthetic */ byte c;
+    public final /* synthetic */ Object d;
 
-    static {
-        aa4 aa4Var = new aa4(tv6.class, "MediaHeaderBox.java");
-        s = aa4Var.e(aa4Var.d("getCreationTime", "com.coremedia.iso.boxes.MediaHeaderBox", "", "", "java.util.Date"));
-        w = aa4Var.e(aa4Var.d("getModificationTime", "com.coremedia.iso.boxes.MediaHeaderBox", "", "", "java.util.Date"));
-        J = aa4Var.e(aa4Var.d("toString", "com.coremedia.iso.boxes.MediaHeaderBox", "", "", "java.lang.String"));
-        x = aa4Var.e(aa4Var.d("getTimescale", "com.coremedia.iso.boxes.MediaHeaderBox", "", "", "long"));
-        y = aa4Var.e(aa4Var.d("getDuration", "com.coremedia.iso.boxes.MediaHeaderBox", "", "", "long"));
-        E = aa4Var.e(aa4Var.d("getLanguage", "com.coremedia.iso.boxes.MediaHeaderBox", "", "", "java.lang.String"));
-        F = aa4Var.e(aa4Var.d("setCreationTime", "com.coremedia.iso.boxes.MediaHeaderBox", "java.util.Date", "creationTime", "void"));
-        aa4Var.e(aa4Var.d("setModificationTime", "com.coremedia.iso.boxes.MediaHeaderBox", "java.util.Date", "modificationTime", "void"));
-        G = aa4Var.e(aa4Var.d("setTimescale", "com.coremedia.iso.boxes.MediaHeaderBox", "long", "timescale", "void"));
-        H = aa4Var.e(aa4Var.d("setDuration", "com.coremedia.iso.boxes.MediaHeaderBox", "long", "duration", "void"));
-        I = aa4Var.e(aa4Var.d("setLanguage", "com.coremedia.iso.boxes.MediaHeaderBox", "java.lang.String", "language", "void"));
+    /* JADX WARN: Multi-variable type inference failed */
+    public /* synthetic */ tv6(o1a o1aVar, int i, boolean z) {
+        this.a = (byte) 2;
+        this.d = o1aVar;
+        this.c = i;
+        this.b = z;
     }
 
-    @Override // h2, z1
-    public final void _parseDetails(ByteBuffer byteBuffer) {
-        f(byteBuffer);
-        if (e() == 1) {
-            this.e = rne.b(xve.h(byteBuffer));
-            this.f = rne.b(xve.h(byteBuffer));
-            this.h = xve.g(byteBuffer);
-            this.n = xve.h(byteBuffer);
-        } else {
-            this.e = rne.b(xve.g(byteBuffer));
-            this.f = rne.b(xve.g(byteBuffer));
-            this.h = xve.g(byteBuffer);
-            this.n = xve.g(byteBuffer);
+    @Override // java.lang.Runnable
+    public final void run() {
+        int i;
+        NativeByteBuffer byteBufferValue;
+        byte b = this.a;
+        boolean z = this.b;
+        byte b2 = this.c;
+        Object obj = this.d;
+        switch (b) {
+            case 0:
+                hw6 hw6Var = (hw6) obj;
+                if (z) {
+                    i = 2;
+                } else {
+                    i = 3;
+                    if (b2 != 0) {
+                        if (b2 == 1) {
+                            i = 4;
+                        } else if (b2 == 3) {
+                            i = 6;
+                        } else {
+                            i = 7;
+                            if (b2 != 5) {
+                                i = b2 == 7 ? 8 : 5;
+                            }
+                        }
+                    }
+                }
+                try {
+                    SQLiteCursor queryFinalized = hw6Var.getMessagesStorage().b.queryFinalized("SELECT document FROM web_recent_v3 WHERE type = " + i + " ORDER BY date DESC", new Object[0]);
+                    ArrayList arrayList = new ArrayList();
+                    while (queryFinalized.next()) {
+                        if (!queryFinalized.isNull(0) && (byteBufferValue = queryFinalized.byteBufferValue(0)) != null) {
+                            TLRPC.Document TLdeserialize = TLRPC.Document.TLdeserialize(byteBufferValue, byteBufferValue.readInt32(false), false);
+                            if (TLdeserialize != null) {
+                                arrayList.add(TLdeserialize);
+                            }
+                            byteBufferValue.reuse();
+                        }
+                    }
+                    queryFinalized.dispose();
+                    ol.d3(new zv6(hw6Var, z, arrayList, b2));
+                    break;
+                } catch (Throwable th) {
+                    hw6Var.getMessagesStorage().p(th, true);
+                    return;
+                }
+            case 1:
+                ((si8) obj).a.b.M2(b2, z);
+                break;
+            default:
+                o1a o1aVar = (o1a) obj;
+                o1aVar.o = null;
+                o1aVar.c(b2, z, true);
+                break;
         }
-        int f = xve.f(byteBuffer);
-        StringBuilder sb = new StringBuilder();
-        for (int i = 0; i < 3; i++) {
-            sb.append((char) (((f >> ((2 - i) * 5)) & 31) + 96));
-        }
-        this.r = sb.toString();
-        xve.f(byteBuffer);
     }
 
-    @Override // h2, z1
-    public final void getContent(ByteBuffer byteBuffer) {
-        i(byteBuffer);
-        int e = e();
-        Date date = this.e;
-        if (e == 1) {
-            byteBuffer.putLong(rne.a(date));
-            byteBuffer.putLong(rne.a(this.f));
-            byteBuffer.putInt((int) this.h);
-            byteBuffer.putLong(this.n);
-        } else {
-            byteBuffer.putInt((int) rne.a(date));
-            byteBuffer.putInt((int) rne.a(this.f));
-            byteBuffer.putInt((int) this.h);
-            byteBuffer.putInt((int) this.n);
-        }
-        String str = this.r;
-        if (str.getBytes().length != 3) {
-            te6.i(rw6.o("\"", str, "\" language string isn't exactly 3 characters long!"));
-            return;
-        }
-        int i = 0;
-        for (int i2 = 0; i2 < 3; i2++) {
-            i += (str.getBytes()[i2] - 96) << ((2 - i2) * 5);
-        }
-        zve.d(i, byteBuffer);
-        zve.d(0, byteBuffer);
-    }
-
-    @Override // z1
-    public final long getContentSize() {
-        return (e() == 1 ? 32L : 20L) + 4;
-    }
-
-    public final String toString() {
-        e4d b = aa4.b(J, this, this);
-        ug9.a().getClass();
-        ug9.b(b);
-        StringBuilder sb = new StringBuilder("MediaHeaderBox[creationTime=");
-        pp1.r(aa4.b(s, this, this));
-        sb.append(this.e);
-        sb.append(";modificationTime=");
-        pp1.r(aa4.b(w, this, this));
-        sb.append(this.f);
-        sb.append(";timescale=");
-        pp1.r(aa4.b(x, this, this));
-        sb.append(this.h);
-        sb.append(";duration=");
-        pp1.r(aa4.b(y, this, this));
-        sb.append(this.n);
-        sb.append(";language=");
-        pp1.r(aa4.b(E, this, this));
-        return m00.k(sb, this.r, "]");
+    /* JADX WARN: Multi-variable type inference failed */
+    public /* synthetic */ tv6(Object obj, boolean z, int i, byte b) {
+        this.a = b;
+        this.d = obj;
+        this.b = z;
+        this.c = i;
     }
 }

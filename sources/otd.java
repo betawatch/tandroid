@@ -1,11 +1,19 @@
 // default package
 
-/* compiled from: r8-map-id-f62e236920763c998eb624a0ee24bec0d616b5d14d253ce5ce80e1d3a8d76c43 */
+/* compiled from: r8-map-id-a1fbd2bd6d1f506293aad2a8b3024b9d8b92e90e827b38a0958e3a1a37fff2c9 */
 /* loaded from: classes.dex */
-public interface otd {
-    public static final /* synthetic */ int D = 0;
+public final class otd implements xv7 {
+    public static final otd a = new otd();
 
     static {
-        btd.c(3, new Object[]{"com.android.vending.billing.PURCHASES_UPDATED", nue.c, "com.android.vending.billing.LOCAL_BROADCAST_PURCHASES_UPDATED", nue.d, "com.android.vending.billing.ALTERNATIVE_BILLING", nue.e}, null);
+        utb.y(utb.o(tjd.class, utb.s(utb.o(tjd.class, utb.s(utb.o(tjd.class, utb.s(utb.o(tjd.class, utb.s(utb.o(tjd.class, utb.s(utb.o(tjd.class, new mid(1)), 2)), 3)), 4)), 5)), 6)));
+    }
+
+    @Override // o54
+    public final /* synthetic */ void a(Object obj, Object obj2) {
+        if (obj != null) {
+            throw new ClassCastException();
+        }
+        throw null;
     }
 }

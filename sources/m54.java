@@ -1,33 +1,45 @@
 // default package
 
-/* compiled from: r8-map-id-f62e236920763c998eb624a0ee24bec0d616b5d14d253ce5ce80e1d3a8d76c43 */
-/* loaded from: classes2.dex */
-public interface m54 {
-    void A(o54 o54Var);
+import java.util.Arrays;
 
-    void B(boolean z);
+/* compiled from: r8-map-id-a1fbd2bd6d1f506293aad2a8b3024b9d8b92e90e827b38a0958e3a1a37fff2c9 */
+/* loaded from: classes.dex */
+public final class m54 {
+    public final q54 a;
+    public final byte[] b;
 
-    void C();
+    public m54(q54 q54Var, byte[] bArr) {
+        if (q54Var == null) {
+            h7d.j("encoding is null");
+            throw null;
+        }
+        if (bArr == null) {
+            h7d.j("bytes is null");
+            throw null;
+        }
+        this.a = q54Var;
+        this.b = bArr;
+    }
 
-    void d(boolean z);
+    public final boolean equals(Object obj) {
+        if (this == obj) {
+            return true;
+        }
+        if (!(obj instanceof m54)) {
+            return false;
+        }
+        m54 m54Var = (m54) obj;
+        if (this.a.equals(m54Var.a)) {
+            return Arrays.equals(this.b, m54Var.b);
+        }
+        return false;
+    }
 
-    void e(boolean z);
+    public final int hashCode() {
+        return ((this.a.hashCode() ^ 1000003) * 1000003) ^ Arrays.hashCode(this.b);
+    }
 
-    void f();
-
-    void g();
-
-    boolean i(o54 o54Var);
-
-    void j(boolean z);
-
-    boolean o();
-
-    boolean p();
-
-    void u(float f, float f2, float[] fArr);
-
-    int[] v(o54 o54Var);
-
-    void x();
+    public final String toString() {
+        return "EncodedPayload{encoding=" + this.a + ", bytes=[...]}";
+    }
 }

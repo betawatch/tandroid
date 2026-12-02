@@ -1,95 +1,62 @@
 // default package
 
-import androidx.recyclerview.widget.RecyclerView;
+import android.content.Context;
+import android.graphics.Canvas;
+import android.graphics.Path;
+import android.graphics.drawable.Drawable;
+import android.widget.ImageView;
 
-/* compiled from: r8-map-id-f62e236920763c998eb624a0ee24bec0d616b5d14d253ce5ce80e1d3a8d76c43 */
+/* compiled from: r8-map-id-a1fbd2bd6d1f506293aad2a8b3024b9d8b92e90e827b38a0958e3a1a37fff2c9 */
 /* loaded from: classes2.dex */
-public final class yr extends a86 {
-    public final /* synthetic */ byte I;
+public class yr extends ImageView {
+    public Drawable a;
+    private Path b;
+    public int c;
+    public int d;
 
-    public yr(kg1 kg1Var) {
-        this.I = (byte) 2;
+    public yr(Context context) {
+        super(context);
+        this.b = new Path();
+        this.c = ol.M(5.0f);
+        this.d = ol.M(42.0f);
     }
 
-    @Override // a86
-    public final int V0(wc9 wc9Var) {
-        switch (this.I) {
-            case 4:
-                return 5000;
-            case 12:
-                return gl.M(4000.0f);
-            default:
-                return super.V0(wc9Var);
+    @Override // android.view.View
+    public void draw(Canvas canvas) {
+        canvas.save();
+        canvas.clipPath(this.b);
+        canvas.scale((this.d / getWidth()) + 1.0f, (this.d / getHeight()) + 1.0f, getWidth() / 2.0f, getHeight() / 2.0f);
+        super.draw(canvas);
+        canvas.restore();
+        Drawable drawable = this.a;
+        if (drawable != null) {
+            int i = this.c;
+            drawable.setBounds(-i, -i, getWidth() + this.c, getHeight() + this.c);
+            this.a.draw(canvas);
         }
     }
 
-    @Override // a86, kc9
-    public final boolean e() {
-        switch (this.I) {
-            case 7:
-                return false;
-            default:
-                return super.e();
-        }
+    @Override // android.view.View
+    public final void onSizeChanged(int i, int i2, int i3, int i4) {
+        super.onSizeChanged(i, i2, i3, i4);
+        this.b.rewind();
+        this.b.addCircle(getWidth() / 2.0f, getHeight() / 2.0f, Math.min((getWidth() - getPaddingLeft()) - getPaddingRight(), (getHeight() - getPaddingTop()) - getPaddingBottom()) / 2.0f, Path.Direction.CW);
     }
 
-    @Override // kc9
-    public final void u0(RecyclerView recyclerView, wc9 wc9Var, int i) {
-        switch (this.I) {
-            case 2:
-                c86 c86Var = new c86(recyclerView.getContext(), 0);
-                c86Var.a = i;
-                v0(c86Var);
-                break;
-            case 11:
-                eg8 eg8Var = new eg8(recyclerView.getContext());
-                eg8Var.a = i;
-                v0(eg8Var);
-                break;
-            default:
-                super.u0(recyclerView, wc9Var, i);
-                break;
-        }
+    public void setBackgroundOuterPadding(int i) {
+        this.d = i;
     }
 
-    @Override // a86, kc9
-    public final boolean x0() {
-        switch (this.I) {
-            case 0:
-            case 3:
-            case 5:
-            case 6:
-            case 8:
-            case 9:
-            case 10:
-            case 13:
-            case 14:
-            case 17:
-            case 18:
-            case 19:
-            case 20:
-                return false;
-            case 1:
-            case 4:
-            case 7:
-            case 11:
-            case 12:
-            default:
-                return super.x0();
-            case 2:
-            case 15:
-            case 16:
-                return true;
-        }
+    public void setForeground(int i) {
+        this.a = getContext().getDrawable(i);
+        invalidate();
     }
 
-    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
-    public /* synthetic */ yr(byte b, int i, boolean z) {
-        super(i, z);
-        this.I = b;
+    public void setOuterPadding(int i) {
+        this.c = i;
     }
 
-    public /* synthetic */ yr(byte b) {
-        this.I = b;
+    public void setPadding(int i) {
+        setPadding(i, i, i, i);
     }
 }

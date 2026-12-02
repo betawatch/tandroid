@@ -1,65 +1,10 @@
 // default package
 
-import android.os.SystemClock;
-import android.util.Log;
-import com.google.android.gms.tasks.TaskCompletionSource;
-import java.util.concurrent.ArrayBlockingQueue;
-import java.util.concurrent.ThreadPoolExecutor;
-import java.util.concurrent.TimeUnit;
+import org.telegram.ui.Components.EditTextBoldCursor;
 
-/* compiled from: r8-map-id-f62e236920763c998eb624a0ee24bec0d616b5d14d253ce5ce80e1d3a8d76c43 */
-/* loaded from: classes.dex */
-public final class mg9 {
-    public final double a;
-    public final double b;
-    public final long c;
-    public final long d;
-    public final int e;
-    public final ArrayBlockingQueue f;
-    public final ThreadPoolExecutor g;
-    public final mac h;
-    public final jl4 i;
-    public int j;
-    public long k;
-
-    public mg9(mac macVar, fga fgaVar, jl4 jl4Var) {
-        double d = fgaVar.d;
-        double d2 = fgaVar.e;
-        this.a = d;
-        this.b = d2;
-        this.c = fgaVar.f * 1000;
-        this.h = macVar;
-        this.i = jl4Var;
-        this.d = SystemClock.elapsedRealtime();
-        int i = (int) d;
-        this.e = i;
-        ArrayBlockingQueue arrayBlockingQueue = new ArrayBlockingQueue(i);
-        this.f = arrayBlockingQueue;
-        this.g = new ThreadPoolExecutor(1, 1, 0L, TimeUnit.MILLISECONDS, arrayBlockingQueue);
-        this.j = 0;
-        this.k = 0L;
-    }
-
-    public final int a() {
-        if (this.k == 0) {
-            this.k = System.currentTimeMillis();
-        }
-        int currentTimeMillis = (int) ((System.currentTimeMillis() - this.k) / this.c);
-        int size = this.f.size();
-        int i = this.j;
-        int min = size == this.e ? Math.min(100, i + currentTimeMillis) : Math.max(0, i - currentTimeMillis);
-        if (this.j != min) {
-            this.j = min;
-            this.k = System.currentTimeMillis();
-        }
-        return min;
-    }
-
-    public final void b(n80 n80Var, TaskCompletionSource taskCompletionSource) {
-        String str = "Sending report through Google DataTransport: " + n80Var.b;
-        if (Log.isLoggable("FirebaseCrashlytics", 3)) {
-            Log.d("FirebaseCrashlytics", str, null);
-        }
-        this.h.a(new z90(null, n80Var.a, hr8.c, null), new zf((Object) this, (Object) taskCompletionSource, SystemClock.elapsedRealtime() - this.d < 2000, (Object) n80Var, (byte) 6));
-    }
+/* compiled from: r8-map-id-a1fbd2bd6d1f506293aad2a8b3024b9d8b92e90e827b38a0958e3a1a37fff2c9 */
+/* loaded from: classes2.dex */
+public abstract class mg9 extends ky0 {
+    public lg9 h1;
+    public EditTextBoldCursor i1;
 }

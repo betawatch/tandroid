@@ -1,38 +1,53 @@
 // default package
 
-import java.util.ArrayList;
-import java.util.HashMap;
-import java.util.UUID;
+import android.net.Uri;
+import android.text.TextPaint;
+import android.text.style.URLSpan;
+import android.view.View;
+import org.telegram.tgnet.TLObject;
 
-/* compiled from: r8-map-id-f62e236920763c998eb624a0ee24bec0d616b5d14d253ce5ce80e1d3a8d76c43 */
+/* compiled from: r8-map-id-a1fbd2bd6d1f506293aad2a8b3024b9d8b92e90e827b38a0958e3a1a37fff2c9 */
 /* loaded from: classes2.dex */
-public final class gec {
-    public fec a;
-    public final HashMap b = new HashMap();
-    public final ArrayList c = new ArrayList();
+public class gec extends URLSpan {
+    public final boolean a;
+    public final psb b;
+    public TLObject c;
+    public String d;
 
-    public final boolean a() {
-        return !this.c.isEmpty();
+    public gec(String str, psb psbVar) {
+        super(str != null ? str.replace((char) 8238, ' ') : str);
+        this.a = false;
+        this.b = psbVar;
     }
 
-    public final void b(UUID uuid, Runnable runnable) {
-        this.b.put(uuid, runnable);
-        this.c.add(uuid);
-        gl.d3(new hxb(this, (byte) 14));
-    }
-
-    public final void c() {
-        ArrayList arrayList = this.c;
-        if (arrayList.size() == 0) {
-            return;
+    @Override // android.text.style.URLSpan, android.text.style.ClickableSpan
+    public void onClick(View view) {
+        String url = getURL();
+        if (!url.startsWith("@")) {
+            k11.u(view.getContext(), url);
+        } else {
+            k11.r(view.getContext(), Uri.parse("https://t.me/".concat(url.substring(1))), true, true);
         }
-        int size = arrayList.size() - 1;
-        UUID uuid = (UUID) arrayList.get(size);
-        HashMap hashMap = this.b;
-        Runnable runnable = (Runnable) hashMap.get(uuid);
-        hashMap.remove(uuid);
-        arrayList.remove(size);
-        runnable.run();
-        gl.d3(new hxb(this, (byte) 14));
+    }
+
+    @Override // android.text.style.ClickableSpan, android.text.style.CharacterStyle
+    public void updateDrawState(TextPaint textPaint) {
+        int i = textPaint.linkColor;
+        int color = textPaint.getColor();
+        super.updateDrawState(textPaint);
+        psb psbVar = this.b;
+        if (psbVar != null) {
+            psbVar.a(textPaint);
+        }
+        textPaint.setUnderlineText(i == color && !this.a);
+    }
+
+    public gec(String str, int i) {
+        this(str, (psb) null);
+        this.a = true;
+    }
+
+    public gec(String str) {
+        this(str, (psb) null);
     }
 }

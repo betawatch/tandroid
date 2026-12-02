@@ -1,32 +1,19 @@
 // default package
 
-import android.os.Parcel;
-import android.os.Parcelable;
-import java.util.Arrays;
+import java.util.Collections;
+import java.util.Set;
+import java.util.WeakHashMap;
 
-/* compiled from: r8-map-id-f62e236920763c998eb624a0ee24bec0d616b5d14d253ce5ce80e1d3a8d76c43 */
+/* compiled from: r8-map-id-a1fbd2bd6d1f506293aad2a8b3024b9d8b92e90e827b38a0958e3a1a37fff2c9 */
 /* loaded from: classes.dex */
-public final class w35 extends c4 {
-    public static final Parcelable.Creator<w35> CREATOR = new ffd((byte) 16);
-    public final boolean a;
+public abstract class w35 {
+    public static final Set a = Collections.newSetFromMap(new WeakHashMap());
 
-    public w35(boolean z) {
-        this.a = z;
+    public boolean a(ffd ffdVar) {
+        throw new UnsupportedOperationException();
     }
 
-    public final boolean equals(Object obj) {
-        return (obj instanceof w35) && this.a == ((w35) obj).a;
-    }
-
-    public final int hashCode() {
-        return Arrays.hashCode(new Object[]{Boolean.valueOf(this.a)});
-    }
-
-    @Override // android.os.Parcelable
-    public final void writeToParcel(Parcel parcel, int i) {
-        int r = y3f.r(parcel, 20293);
-        y3f.q(parcel, 1, 4);
-        parcel.writeInt(this.a ? 1 : 0);
-        y3f.s(parcel, r);
+    public void b() {
+        throw new UnsupportedOperationException();
     }
 }

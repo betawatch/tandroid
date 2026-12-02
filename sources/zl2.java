@@ -1,43 +1,33 @@
 // default package
 
-import java.io.IOException;
-import java.util.Locale;
+import android.graphics.Typeface;
+import android.text.TextPaint;
+import android.text.style.CharacterStyle;
 
-/* compiled from: r8-map-id-f62e236920763c998eb624a0ee24bec0d616b5d14d253ce5ce80e1d3a8d76c43 */
-/* loaded from: classes.dex */
-public final class zl2 extends IOException {
-    /* JADX WARN: Illegal instructions before constructor call */
-    /*
-        Code decompiled incorrectly, please refer to instructions dump.
-    */
-    public zl2(int i, int i2) {
-        super(r0.toString());
-        StringBuilder sb = new StringBuilder(or7.s1);
-        sb.append("CodedOutputStream was writing to a flat byte array and ran out of space (pos ");
-        sb.append(i);
-        sb.append(" limit ");
-        sb.append(i2);
-        sb.append(").");
+/* compiled from: r8-map-id-a1fbd2bd6d1f506293aad2a8b3024b9d8b92e90e827b38a0958e3a1a37fff2c9 */
+/* loaded from: classes2.dex */
+public final class zl2 extends CharacterStyle {
+    public final String a;
+    public final String b;
+    public final float c;
+    public final boolean d;
+
+    public zl2(String str, String str2, boolean z) {
+        this.d = z;
+        this.a = str;
+        this.b = str2;
+        int length = str2 == null ? 0 : str2.length();
+        ds8 ds8Var = cm2.a;
+        this.c = length > 120 ? 5 : length > 50 ? 3 : 2;
     }
 
-    public /* synthetic */ zl2(IndexOutOfBoundsException indexOutOfBoundsException) {
-        super("CodedOutputStream was writing to a flat byte array and ran out of space.", indexOutOfBoundsException);
-    }
-
-    /* JADX WARN: Illegal instructions before constructor call */
-    /*
-        Code decompiled incorrectly, please refer to instructions dump.
-    */
-    public zl2(long j, long j2, int i, IndexOutOfBoundsException indexOutOfBoundsException) {
-        super("CodedOutputStream was writing to a flat byte array and ran out of space.: ".concat(r3.toString()), indexOutOfBoundsException);
-        Locale locale = Locale.US;
-        StringBuilder o = zo8.o(j, "Pos: ", ", limit: ");
-        o.append(j2);
-        o.append(", len: ");
-        o.append(i);
-    }
-
-    public zl2(String str, IndexOutOfBoundsException indexOutOfBoundsException) {
-        super("CodedOutputStream was writing to a flat byte array and ran out of space.: ".concat(str), indexOutOfBoundsException);
+    @Override // android.text.style.CharacterStyle
+    public final void updateDrawState(TextPaint textPaint) {
+        if (this.d) {
+            textPaint.setTextSize(ol.M(mka.R0 - this.c));
+        }
+        textPaint.setColor(xtb.w0(null, xtb.Vc, false));
+        textPaint.setTypeface(Typeface.MONOSPACE);
+        textPaint.setUnderlineText(false);
     }
 }

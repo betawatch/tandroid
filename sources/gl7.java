@@ -1,40 +1,72 @@
 // default package
 
-/* compiled from: r8-map-id-f62e236920763c998eb624a0ee24bec0d616b5d14d253ce5ce80e1d3a8d76c43 */
+import java.util.concurrent.Delayed;
+import java.util.concurrent.Executor;
+import java.util.concurrent.Future;
+import java.util.concurrent.ScheduledFuture;
+import java.util.concurrent.TimeUnit;
+
+/* compiled from: r8-map-id-a1fbd2bd6d1f506293aad2a8b3024b9d8b92e90e827b38a0958e3a1a37fff2c9 */
 /* loaded from: classes.dex */
-public final class gl7 implements ej7 {
-    public final int a;
+public final class gl7 extends xte implements ScheduledFuture, vb6, Future {
+    public final u2 b;
+    public final ScheduledFuture c;
 
-    public gl7(int i) {
-        this.a = i;
+    public gl7(u2 u2Var, ScheduledFuture scheduledFuture) {
+        this.b = u2Var;
+        this.c = scheduledFuture;
     }
 
-    @Override // ej7
-    public final jq4 a() {
-        return null;
+    @Override // vb6
+    public final void b(Runnable runnable, Executor executor) {
+        this.b.b(runnable, executor);
     }
 
-    @Override // ej7
-    public final byte[] c() {
-        return null;
-    }
-
-    public final boolean equals(Object obj) {
-        if (this == obj) {
-            return true;
+    @Override // java.util.concurrent.Future
+    public final boolean cancel(boolean z) {
+        boolean e = e(z);
+        if (e) {
+            this.c.cancel(z);
         }
-        return (obj instanceof gl7) && this.a == ((gl7) obj).a;
+        return e;
     }
 
-    public final int hashCode() {
-        return this.a;
+    @Override // java.lang.Comparable
+    public final int compareTo(Delayed delayed) {
+        return this.c.compareTo(delayed);
     }
 
-    public final String toString() {
-        return "Mp4AlternateGroup: " + this.a;
+    @Override // xte
+    public final Object d() {
+        return this.b;
     }
 
-    @Override // ej7
-    public final void b(ow6 ow6Var) {
+    public final boolean e(boolean z) {
+        return this.b.cancel(z);
+    }
+
+    @Override // java.util.concurrent.Future
+    public final Object get() {
+        return this.b.get();
+    }
+
+    @Override // java.util.concurrent.Delayed
+    public final long getDelay(TimeUnit timeUnit) {
+        return this.c.getDelay(timeUnit);
+    }
+
+    @Override // java.util.concurrent.Future
+    public final boolean isCancelled() {
+        return this.b.isCancelled();
+    }
+
+    @Override // java.util.concurrent.Future
+    public final boolean isDone() {
+        return this.b.isDone();
+    }
+
+    @Override // java.util.concurrent.Future
+    public final Object get(long j, TimeUnit timeUnit) {
+        return this.b.get(j, timeUnit);
     }
 }

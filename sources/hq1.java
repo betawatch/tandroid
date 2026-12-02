@@ -1,52 +1,66 @@
 // default package
 
-/* compiled from: r8-map-id-f62e236920763c998eb624a0ee24bec0d616b5d14d253ce5ce80e1d3a8d76c43 */
+import android.view.ViewTreeObserver;
+
+/* compiled from: r8-map-id-a1fbd2bd6d1f506293aad2a8b3024b9d8b92e90e827b38a0958e3a1a37fff2c9 */
 /* loaded from: classes2.dex */
-public final class hq1 extends m8 {
-    public final /* synthetic */ a99 o;
-    public final /* synthetic */ ov1 p;
+public final class hq1 implements ViewTreeObserver.OnPreDrawListener {
+    public final /* synthetic */ byte a = 0;
+    public boolean b;
+    public final /* synthetic */ Object c;
+    public final /* synthetic */ Object d;
 
-    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
-    public hq1(ov1 ov1Var, vf1 vf1Var, a99 a99Var) {
-        super(vf1Var, -2, -2);
-        this.p = ov1Var;
-        this.o = a99Var;
+    public hq1(ed5 ed5Var, me2 me2Var, boolean z) {
+        this.d = ed5Var;
+        this.c = me2Var;
+        this.b = z;
     }
 
-    @Override // m8
-    public final void d(boolean z) {
-        super.d(z);
-        a99 a99Var = this.o;
-        if (a99Var != null) {
-            a99Var.a(z);
+    @Override // android.view.ViewTreeObserver.OnPreDrawListener
+    public final boolean onPreDraw() {
+        byte b = this.a;
+        Object obj = this.c;
+        Object obj2 = this.d;
+        switch (b) {
+            case 0:
+                bw1 bw1Var = (bw1) obj2;
+                ViewTreeObserver viewTreeObserver = (ViewTreeObserver) obj;
+                if (viewTreeObserver.isAlive()) {
+                    viewTreeObserver.removeOnPreDrawListener(this);
+                }
+                rr1 rr1Var = bw1Var.p1;
+                if (rr1Var != null) {
+                    rr1Var.getViewTreeObserver().removeOnPreDrawListener(this);
+                }
+                if (this.b) {
+                    return true;
+                }
+                this.b = true;
+                return bw1Var.O6();
+            default:
+                ed5 ed5Var = (ed5) obj2;
+                mc5 mc5Var = ed5Var.F1;
+                mc5Var.getViewTreeObserver().removeOnPreDrawListener(this);
+                ed5Var.e4 = null;
+                me2 me2Var = (me2) obj;
+                ed5Var.P3.h(me2Var);
+                if (ed5Var.h2) {
+                    ed5Var.h2 = false;
+                    ed5Var.y0(true);
+                    if (this.b && me2Var != null) {
+                        mc5Var.z0(0);
+                    }
+                    ed5Var.h2 = true;
+                } else {
+                    ed5Var.y0(true);
+                }
+                ed5Var.b.requestLayout();
+                return false;
         }
     }
 
-    @Override // m8, android.widget.PopupWindow
-    public final void dismiss() {
-        d(true);
-        ov1 ov1Var = this.p;
-        if (ov1Var.i9 == this) {
-            h31 h31Var = h31.x;
-            h31 h31Var2 = ov1Var.C1;
-            if (h31Var == h31Var2 && h31Var2 != null) {
-                h31Var2.b();
-                ov1Var.C1 = null;
-            }
-            ov1Var.i9 = null;
-            ov1Var.n9 = null;
-            ov1Var.m9 = null;
-            ov1Var.C0.R = true;
-            if (ov1Var.j9) {
-                ov1Var.y6(false, true, 0.0f);
-            } else {
-                ov1Var.j9 = true;
-            }
-            as1 as1Var = ov1Var.a0;
-            if (as1Var == null || as1Var.getEditField() == null) {
-                return;
-            }
-            ov1Var.a0.getEditField().setAllowDrawCursor(true);
-        }
+    public hq1(bw1 bw1Var, ViewTreeObserver viewTreeObserver) {
+        this.d = bw1Var;
+        this.c = viewTreeObserver;
     }
 }

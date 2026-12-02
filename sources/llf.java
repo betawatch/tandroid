@@ -1,26 +1,45 @@
 // default package
 
-import android.util.LruCache;
-import java.util.ArrayList;
-
-/* compiled from: r8-map-id-f62e236920763c998eb624a0ee24bec0d616b5d14d253ce5ce80e1d3a8d76c43 */
+/* compiled from: r8-map-id-a1fbd2bd6d1f506293aad2a8b3024b9d8b92e90e827b38a0958e3a1a37fff2c9 */
 /* loaded from: classes.dex */
-public final class llf extends LruCache {
-    public final /* synthetic */ fx6 a;
+public final class llf extends dqf {
+    private static final llf zzb;
+    private int zzd;
+    private String zze = "";
+    private lqf zzf;
+    private lqf zzg;
+    private boolean zzh;
 
-    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
-    public llf(fx6 fx6Var) {
-        super(20);
-        this.a = fx6Var;
+    static {
+        llf llfVar = new llf();
+        zzb = llfVar;
+        dqf.e(llf.class, llfVar);
     }
 
-    @Override // android.util.LruCache
-    public final /* bridge */ /* synthetic */ void entryRemoved(boolean z, Object obj, Object obj2, Object obj3) {
-        ArrayList arrayList = this.a.g;
-        Integer num = (Integer) obj;
-        if (z) {
-            x1f.h(arrayList);
-            arrayList.add(num);
+    public llf() {
+        zrf zrfVar = zrf.d;
+        this.zzf = zrfVar;
+        this.zzg = zrfVar;
+    }
+
+    @Override // dqf
+    public final Object h(int i, dqf dqfVar) {
+        int i2 = i - 1;
+        if (i2 == 0) {
+            return (byte) 1;
         }
+        if (i2 == 2) {
+            return new asf(zzb, "\u0001\u0004\u0000\u0001\u0001\u0004\u0004\u0000\u0002\u0000\u0001ဈ\u0000\u0002\u001b\u0003\u001b\u0004ဇ\u0001", new Object[]{"zzd", "zze", "zzf", nif.class, "zzg", qhf.class, "zzh"});
+        }
+        if (i2 == 3) {
+            return new llf();
+        }
+        if (i2 == 4) {
+            return new ekf(zzb);
+        }
+        if (i2 != 5) {
+            return null;
+        }
+        return zzb;
     }
 }

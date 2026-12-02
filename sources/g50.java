@@ -1,6 +1,25 @@
 // default package
 
-/* compiled from: r8-map-id-f62e236920763c998eb624a0ee24bec0d616b5d14d253ce5ce80e1d3a8d76c43 */
+import android.os.Handler;
+
+/* compiled from: r8-map-id-a1fbd2bd6d1f506293aad2a8b3024b9d8b92e90e827b38a0958e3a1a37fff2c9 */
 /* loaded from: classes.dex */
-public class g50 extends uib {
+public final class g50 {
+    public final Handler a;
+    public final f50 b;
+    public final /* synthetic */ h50 c;
+
+    public g50(h50 h50Var) {
+        this.c = h50Var;
+        Handler q = hic.q(null);
+        this.a = q;
+        f50 f50Var = new f50(this);
+        this.b = f50Var;
+        h50Var.a.registerStreamEventCallback(new e50(q, (byte) 0), f50Var);
+    }
+
+    public final void a() {
+        this.c.a.unregisterStreamEventCallback(this.b);
+        this.a.removeCallbacksAndMessages(null);
+    }
 }

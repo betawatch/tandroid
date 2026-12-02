@@ -1,33 +1,11 @@
 // default package
 
-import android.text.TextUtils;
-import org.telegram.ui.l;
-import org.telegram.ui.m;
+import android.widget.FrameLayout;
+import org.telegram.tgnet.tl.TL_iv;
 
-/* compiled from: r8-map-id-f62e236920763c998eb624a0ee24bec0d616b5d14d253ce5ce80e1d3a8d76c43 */
+/* compiled from: r8-map-id-a1fbd2bd6d1f506293aad2a8b3024b9d8b92e90e827b38a0958e3a1a37fff2c9 */
 /* loaded from: classes2.dex */
-public final class yv extends jy0 {
-    @Override // jy0
-    public final String b() {
-        yv0 yv0Var = this.b;
-        return (yv0Var == null || TextUtils.isEmpty(yv0Var.getTitle())) ? super.b() : this.b.getTitle();
-    }
-
-    public final void c(m mVar) {
-        if (mVar != null) {
-            l lVar = mVar.f;
-            lVar.J();
-            this.b = lVar.getWebView();
-            this.d = lVar.getProxy();
-            yv0 yv0Var = this.b;
-            if (yv0Var != null) {
-                yv0Var.onPause();
-                this.E = this.b.getTitle();
-                this.F = this.b.getFavicon();
-                this.x = this.b.getUrl();
-                this.q = mVar.x;
-                this.r = mVar.y;
-            }
-        }
-    }
+public final class yv {
+    public TL_iv.PageBlock a;
+    public FrameLayout b;
 }

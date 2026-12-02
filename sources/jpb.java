@@ -1,422 +1,824 @@
 // default package
 
-import android.graphics.Bitmap;
-import android.graphics.Canvas;
-import android.graphics.Color;
-import android.graphics.Paint;
-import android.graphics.Path;
+import android.content.Context;
+import android.content.pm.PackageManager;
+import android.graphics.Rect;
 import android.graphics.RectF;
-import android.graphics.Region;
-import android.graphics.drawable.ColorDrawable;
-import android.graphics.drawable.GradientDrawable;
-import java.nio.ByteBuffer;
-import java.util.Arrays;
+import android.os.Parcel;
+import android.os.PowerManager;
+import android.text.TextUtils;
+import android.text.style.CharacterStyle;
+import android.util.Log;
+import android.view.View;
+import android.view.WindowInsetsAnimation;
+import com.google.android.gms.tasks.OnCompleteListener;
+import com.google.android.gms.tasks.Task;
+import com.google.android.gms.tasks.TaskCompletionSource;
+import j$.util.Objects;
+import j$.util.concurrent.ConcurrentHashMap;
+import java.lang.ref.ReferenceQueue;
+import java.util.ArrayList;
+import java.util.Collections;
 import java.util.HashMap;
-import org.telegram.messenger.beta.R;
+import java.util.Iterator;
+import java.util.List;
+import java.util.Locale;
+import java.util.Map;
 import org.telegram.tgnet.TLObject;
+import org.telegram.tgnet.TLRPC;
+import org.telegram.tgnet.tl.TL_iv;
+import org.telegram.tgnet.tl.TL_keyboard;
+import org.telegram.ui.Components.EditTextBoldCursor;
 
-/* compiled from: r8-map-id-f62e236920763c998eb624a0ee24bec0d616b5d14d253ce5ce80e1d3a8d76c43 */
+/* compiled from: r8-map-id-a1fbd2bd6d1f506293aad2a8b3024b9d8b92e90e827b38a0958e3a1a37fff2c9 */
 /* loaded from: classes.dex */
-public final class jpb {
-    public int a;
-    public int b;
-    public float[] c;
-    public int d;
-    public int e;
-    public Object f;
-    public Object g;
+public final class jpb implements fd2, lw7, OnCompleteListener, cf9, rjd, rkd {
+    public final /* synthetic */ byte a;
+    public Object b;
+    public Object c;
 
     public jpb(byte b) {
+        this.a = b;
         switch (b) {
-            case 1:
-                this.a = -1;
-                this.b = 1;
-                this.f = new float[or7.J1];
-                this.g = new byte[TLObject.FLAG_12];
+            case 14:
+                this.b = new ConcurrentHashMap(16, 0.75f, 10);
+                this.c = new ReferenceQueue();
                 break;
             default:
-                this.c = new float[8];
+                this.b = new djc();
                 break;
         }
     }
 
-    public final Bitmap a(String str, int i, int i2, HashMap hashMap, Bitmap bitmap, float f, int i3, int i4) {
-        char c;
-        Bitmap bitmap2;
-        char c2;
-        boolean z;
-        boolean z2;
-        int i5;
-        boolean z3;
-        int i6;
-        float f2;
-        int i7;
-        float f3;
-        int i8;
-        float f4;
-        Bitmap bitmap3;
-        Paint paint;
-        int i9 = i4;
-        float[] fArr = this.c;
-        if (str.isEmpty()) {
-            te6.i("Found empty contents");
-            return null;
-        }
-        if (i < 0 || i2 < 0) {
-            throw new IllegalArgumentException("Requested dimensions are too small: " + i + 'x' + i2);
-        }
-        q44 q44Var = q44.a;
-        y54 valueOf = hashMap.containsKey(q44Var) ? y54.valueOf(hashMap.get(q44Var).toString()) : y54.b;
-        q44 q44Var2 = q44.c;
-        int parseInt = hashMap.containsKey(q44Var2) ? Integer.parseInt(hashMap.get(q44Var2).toString()) : 4;
-        dk0 dk0Var = (dk0) s44.b(str, valueOf, hashMap).f;
-        this.f = dk0Var;
-        if (dk0Var == null) {
-            rmb.c();
-            return null;
-        }
-        int i10 = dk0Var.b;
-        int i11 = dk0Var.c;
-        for (int i12 = 0; i12 < i10 && b(i12, 0); i12++) {
-            this.d++;
-        }
-        int i13 = parseInt << 1;
-        int i14 = i10 + i13;
-        int i15 = i13 + i11;
-        int min = Math.min(Math.max(i, i14) / i14, Math.max(i2, i15) / i15);
-        int i16 = min * i10;
-        int i17 = i16 + 32;
-        Bitmap createBitmap = (bitmap == null || bitmap.getWidth() != i17) ? Bitmap.createBitmap(i17, i17, Bitmap.Config.ARGB_8888) : bitmap;
-        Canvas canvas = new Canvas(createBitmap);
-        canvas.drawColor(i3);
-        Paint paint2 = new Paint(1);
-        paint2.setColor(i9);
-        GradientDrawable gradientDrawable = new GradientDrawable();
-        gradientDrawable.setShape(0);
-        gradientDrawable.setCornerRadii(fArr);
-        float f5 = min;
-        int round = Math.round((i16 / 4.65f) / f5);
-        this.a = round;
-        if (round % 2 != i10 % 2) {
-            round++;
-            this.a = round;
-        }
-        this.b = (i10 - round) / 2;
-        int i18 = (round * min) - 24;
-        this.e = i18;
-        int i19 = (i17 - i18) / 2;
-        paint2.setColor(i9);
-        float f6 = this.d;
-        float f7 = i17;
-        boolean z4 = Color.alpha(i3) == 0;
-        gradientDrawable.setShape(0);
-        gradientDrawable.setCornerRadii(fArr);
-        Path path = new Path();
-        RectF rectF = new RectF();
-        int i20 = 0;
-        while (true) {
-            float f8 = f7;
-            c = 3;
-            if (i20 >= 3) {
-                break;
+    public static String f(jpb jpbVar) {
+        List<String> list = (List) jpbVar.c;
+        StringBuilder sb = new StringBuilder("com.google.android.gms.cast.CATEGORY_CAST");
+        String str = (String) jpbVar.b;
+        if (str != null) {
+            String upperCase = str.toUpperCase(Locale.ROOT);
+            if (!upperCase.matches("[A-F0-9]+")) {
+                of6.i("Invalid application ID: ".concat(str));
+                return null;
             }
-            if (i20 == 0) {
-                i7 = i20;
-                f3 = 16.0f;
-                f2 = 16.0f;
-            } else if (i20 == 1) {
-                f2 = (f8 - (f6 * f5)) - 16.0f;
-                int i21 = i20;
-                f3 = 16.0f;
-                i7 = i21;
-            } else {
-                f2 = 16.0f;
-                i7 = i20;
-                f3 = (f8 - (f6 * f5)) - 16.0f;
-            }
-            if (z4) {
-                f4 = f6;
-                bitmap3 = createBitmap;
-                float f9 = (f4 - 1.0f) * f5;
-                paint = paint2;
-                i8 = i19;
-                rectF.set(f2 + f5, f3 + f5, f2 + f9, f3 + f9);
-                float f10 = ((f4 * f5) / 4.0f) * f;
-                path.reset();
-                path.addRoundRect(rectF, f10, f10, Path.Direction.CW);
-                path.close();
-                canvas.save();
-                canvas.clipPath(path, Region.Op.DIFFERENCE);
-            } else {
-                i8 = i19;
-                f4 = f6;
-                bitmap3 = createBitmap;
-                paint = paint2;
-            }
-            float f11 = f4 * f5;
-            Arrays.fill(fArr, (f11 / 3.0f) * f);
-            gradientDrawable.setColor(i9);
-            RectF rectF2 = rectF;
-            gradientDrawable.setBounds((int) f2, (int) f3, (int) (f2 + f11), (int) (f3 + f11));
-            gradientDrawable.draw(canvas);
-            float f12 = f2 + f5;
-            float f13 = f3 + f5;
-            float f14 = (f4 - 1.0f) * f5;
-            float f15 = f2 + f14;
-            float f16 = f3 + f14;
-            canvas.drawRect(f12, f13, f15, f16, paint);
-            if (z4) {
-                canvas.restore();
-            } else {
-                Arrays.fill(fArr, (f11 / 4.0f) * f);
-                gradientDrawable.setColor(i3);
-                gradientDrawable.setBounds((int) f12, (int) f13, (int) f15, (int) f16);
-                gradientDrawable.draw(canvas);
-            }
-            float f17 = (f4 - 2.0f) * f5;
-            Arrays.fill(fArr, (f17 / 4.0f) * f);
-            gradientDrawable.setColor(i9);
-            float f18 = f5 * 2.0f;
-            gradientDrawable.setBounds((int) (f2 + f18), (int) (f18 + f3), (int) (f2 + f17), (int) (f3 + f17));
-            gradientDrawable.draw(canvas);
-            i20 = i7 + 1;
-            f7 = f8;
-            f6 = f4;
-            rectF = rectF2;
-            paint2 = paint;
-            createBitmap = bitmap3;
-            i19 = i8;
+            sb.append("/");
+            sb.append(upperCase);
         }
-        int i22 = i19;
-        Bitmap bitmap4 = createBitmap;
-        Paint paint3 = paint2;
-        boolean z5 = Color.alpha(i3) == 0;
-        float f19 = (f5 / 2.0f) * f;
-        int i23 = 0;
-        int i24 = 16;
-        while (i23 < i11) {
-            int i25 = 0;
-            int i26 = 16;
-            while (i25 < i10) {
-                if (b(i25, i23)) {
-                    Arrays.fill(fArr, f19);
-                    c2 = c;
-                    if (b(i25, i23 - 1)) {
-                        fArr[1] = 0.0f;
-                        fArr[0] = 0.0f;
-                        fArr[c2] = 0.0f;
-                        fArr[2] = 0.0f;
-                    }
-                    if (b(i25, i23 + 1)) {
-                        fArr[7] = 0.0f;
-                        fArr[6] = 0.0f;
-                        fArr[5] = 0.0f;
-                        fArr[4] = 0.0f;
-                    }
-                    if (b(i25 - 1, i23)) {
-                        fArr[1] = 0.0f;
-                        fArr[0] = 0.0f;
-                        fArr[7] = 0.0f;
-                        fArr[6] = 0.0f;
-                    }
-                    if (b(i25 + 1, i23)) {
-                        fArr[c2] = 0.0f;
-                        fArr[2] = 0.0f;
-                        fArr[5] = 0.0f;
-                        fArr[4] = 0.0f;
-                    }
-                    gradientDrawable.setColor(i9);
-                    gradientDrawable.setBounds(i26, i24, i26 + min, i24 + min);
-                    gradientDrawable.draw(canvas);
-                    i6 = i23;
-                    i5 = i11;
-                } else {
-                    c2 = c;
-                    Arrays.fill(fArr, 0.0f);
-                    int i27 = i25 - 1;
-                    int i28 = i23 - 1;
-                    if (b(i27, i28) && b(i27, i23) && b(i25, i28)) {
-                        z = true;
-                        fArr[1] = f19;
-                        fArr[0] = f19;
-                        z2 = true;
-                    } else {
-                        z = true;
-                        z2 = false;
-                    }
-                    i5 = i11;
-                    int i29 = i25 + 1;
-                    if (b(i29, i28) && b(i29, i23) && b(i25, i28)) {
-                        fArr[c2] = f19;
-                        fArr[2] = f19;
-                        z3 = z;
-                    } else {
-                        z3 = z2;
-                    }
-                    int i30 = i23 + 1;
-                    if (b(i27, i30) && b(i27, i23) && b(i25, i30)) {
-                        fArr[7] = f19;
-                        fArr[6] = f19;
-                        z3 = z;
-                    }
-                    if (b(i29, i30) && b(i29, i23) && b(i25, i30)) {
-                        fArr[5] = f19;
-                        fArr[4] = f19;
-                        z3 = z;
-                    }
-                    if (!z3 || z5) {
-                        i6 = i23;
-                    } else {
-                        int i31 = i26 + min;
-                        int i32 = i24 + min;
-                        i6 = i23;
-                        canvas.drawRect(i26, i24, i31, i32, paint3);
-                        gradientDrawable.setColor(i3);
-                        gradientDrawable.setBounds(i26, i24, i31, i32);
-                        gradientDrawable.draw(canvas);
-                    }
+        if (list != null) {
+            if (list.isEmpty()) {
+                of6.i("Must specify at least one namespace");
+                return null;
+            }
+            if (str == null) {
+                sb.append("/");
+            }
+            sb.append("/");
+            boolean z = true;
+            for (String str2 : list) {
+                qe1.b(str2);
+                if (!z) {
+                    sb.append(",");
                 }
-                i25++;
-                i26 += min;
-                i9 = i4;
-                c = c2;
-                i23 = i6;
-                i11 = i5;
+                if (!qe1.a.matcher(str2).matches()) {
+                    StringBuilder sb2 = new StringBuilder(str2.length());
+                    for (int i = 0; i < str2.length(); i++) {
+                        char charAt = str2.charAt(i);
+                        if ((charAt < 'A' || charAt > 'Z') && ((charAt < 'a' || charAt > 'z') && !((charAt >= '0' && charAt <= '9') || charAt == '_' || charAt == '-' || charAt == '.' || charAt == ':'))) {
+                            sb2.append(String.format("%%%04x", Integer.valueOf(charAt)));
+                        } else {
+                            sb2.append(charAt);
+                        }
+                    }
+                    str2 = sb2.toString();
+                }
+                sb.append(str2);
+                z = false;
             }
-            i23++;
-            i24 += min;
-            i9 = i4;
         }
-        ColorDrawable colorDrawable = (ColorDrawable) this.g;
-        if (colorDrawable != null) {
-            int i33 = i22 + this.e;
-            colorDrawable.setBounds(i22, i22, i33, i33);
-            ((ColorDrawable) this.g).draw(canvas);
-            bitmap2 = null;
-        } else {
-            bitmap2 = null;
-            String w2 = gl.w2(null, R.raw.qr_logo);
-            int i34 = this.e;
-            Bitmap e = klb.e(i34, i34, w2);
-            float f20 = i22;
-            canvas.drawBitmap(e, f20, f20, (Paint) null);
-            e.recycle();
+        if (str == null && list == null) {
+            sb.append("/");
         }
-        canvas.setBitmap(bitmap2);
-        return bitmap4;
+        if (list == null) {
+            sb.append("/");
+        }
+        sb.append("//ALLOW_IPV6");
+        return sb.toString();
     }
 
-    public final boolean b(int i, int i2) {
-        int i3 = this.b;
-        if (i >= i3) {
-            int i4 = this.a;
-            if (i < i3 + i4 && i2 >= i3 && i2 < i3 + i4) {
-                return false;
-            }
-        }
-        int i5 = this.d;
-        if ((i < i5 || i >= ((dk0) this.f).b - i5) && i2 < i5) {
-            return false;
-        }
-        if ((i >= i5 || i2 < ((dk0) this.f).c - i5) && i >= 0 && i2 >= 0) {
-            dk0 dk0Var = (dk0) this.f;
-            if (i < dk0Var.b && i2 < dk0Var.c && dk0Var.e(i, i2) == 1) {
-                return true;
-            }
-        }
+    @Override // fd2
+    public final boolean A1(om omVar) {
         return false;
     }
 
-    /* JADX WARN: Code restructure failed: missing block: B:50:0x011e, code lost:
-    
-        if (r5 < (-32768)) goto L44;
-     */
-    /*
-        Code decompiled incorrectly, please refer to instructions dump.
-    */
-    public final int c(ByteBuffer byteBuffer, int i, int i2) {
-        float[] fArr = (float[]) this.f;
-        double d = 0.0d;
-        if (i2 != this.a) {
-            this.a = i2;
-            if (i2 <= 0 || i2 % cd1.AUDIO_CONTENT_SAMPLING_RATE != 0) {
-                this.b = 0;
+    @Override // fd2
+    public final boolean E(ld2 ld2Var, TLRPC.TodoItem todoItem) {
+        return false;
+    }
+
+    @Override // fd2
+    public final boolean G0(ld2 ld2Var, TLRPC.TodoItem todoItem, boolean z) {
+        return false;
+    }
+
+    @Override // fd2
+    public final ij8 J1() {
+        return null;
+    }
+
+    @Override // fd2
+    public final boolean K() {
+        return false;
+    }
+
+    @Override // fd2
+    public final boolean L1(long j) {
+        return ((ppb) this.c).s;
+    }
+
+    @Override // fd2
+    public final boolean M() {
+        return false;
+    }
+
+    @Override // fd2
+    public final String M0(ld2 ld2Var) {
+        return null;
+    }
+
+    @Override // fd2
+    public final int N() {
+        return 0;
+    }
+
+    @Override // fd2
+    public final int P(ld2 ld2Var) {
+        return 0;
+    }
+
+    @Override // fd2
+    public final boolean P0(ld2 ld2Var, TL_iv.PageBlock pageBlock) {
+        return false;
+    }
+
+    @Override // fd2
+    public final boolean R1(t87 t87Var) {
+        return true;
+    }
+
+    @Override // fd2
+    public final kw1 S() {
+        return null;
+    }
+
+    @Override // fd2
+    public final boolean V1(ld2 ld2Var, TLRPC.User user) {
+        return false;
+    }
+
+    @Override // fd2
+    public final boolean W1(ld2 ld2Var) {
+        return false;
+    }
+
+    @Override // fd2
+    public final boolean Z() {
+        return false;
+    }
+
+    public final View a(int i, int i2, int i3, int i4) {
+        s22 s22Var = (s22) this.c;
+        wmc wmcVar = (wmc) this.b;
+        int A = wmcVar.A();
+        int K = wmcVar.K();
+        int i5 = i2 > i ? 1 : -1;
+        View view = null;
+        while (i != i2) {
+            View R = wmcVar.R(i);
+            int r = wmcVar.r(R);
+            int T = wmcVar.T(R);
+            s22Var.b = A;
+            s22Var.c = K;
+            s22Var.d = r;
+            s22Var.e = T;
+            if (i3 != 0) {
+                s22Var.a = i3;
+                if (s22Var.a()) {
+                    return R;
+                }
+            }
+            if (i4 != 0) {
+                s22Var.a = i4;
+                if (s22Var.a()) {
+                    view = R;
+                }
+            }
+            i += i5;
+        }
+        return view;
+    }
+
+    @Override // fd2
+    public final CharacterStyle a0(ld2 ld2Var) {
+        return null;
+    }
+
+    @Override // cf9
+    public final void accept(Object obj, Object obj2) {
+        int i;
+        byte b = 1;
+        switch (this.a) {
+            case 8:
+                ied iedVar = new ied((jd4) this.b, (TaskCompletionSource) obj2, b);
+                zdd zddVar = (zdd) ((wed) obj).k();
+                ro roVar = (ro) this.c;
+                Parcel c = zddVar.c();
+                ndd.c(c, iedVar);
+                ndd.b(c, roVar);
+                c.writeStrongBinder(null);
+                zddVar.d(c, 2);
+                return;
+            default:
+                jd4 jd4Var = (jd4) this.b;
+                kyd kydVar = (kyd) obj;
+                eae eaeVar = new eae(jd4Var, (TaskCompletionSource) obj2);
+                Context context = jd4Var.a;
+                try {
+                    i = aad.a(context).c(0, context.getPackageName()).versionCode;
+                } catch (PackageManager.NameNotFoundException unused) {
+                    i = 0;
+                }
+                he9 he9Var = (he9) this.c;
+                he9Var.f = i;
+                l4e l4eVar = (l4e) kydVar.k();
+                uo uoVar = new uo(new sr2(-1, -1, 0, true), true);
+                uoVar.c = false;
+                Parcel obtain = Parcel.obtain();
+                obtain.writeInterfaceToken("com.google.android.gms.cloudmessaging.internal.ICloudMessagingService");
+                int i2 = vrd.a;
+                obtain.writeStrongBinder(eaeVar);
+                obtain.writeInt(1);
+                he9Var.writeToParcel(obtain, 0);
+                obtain.writeInt(1);
+                uoVar.writeToParcel(obtain, 0);
+                Parcel obtain2 = Parcel.obtain();
+                try {
+                    l4eVar.a.transact(1, obtain, obtain2, 0);
+                    obtain2.readException();
+                    return;
+                } finally {
+                    obtain.recycle();
+                    obtain2.recycle();
+                }
+        }
+    }
+
+    @Override // fd2
+    public final boolean b() {
+        return false;
+    }
+
+    @Override // rkd
+    public final void b0(String str, long j, int i, ckd ckdVar, long j2, long j3) {
+        int i2;
+        kkd kkdVar = (kkd) this.c;
+        if (((rkd) this.b) != null) {
+            if (i == 2001) {
+                Object[] objArr = {Integer.valueOf(kkdVar.i)};
+                ji6 ji6Var = kkdVar.a;
+                Log.w(ji6Var.a, ji6Var.d("Possibility of local queue out of sync with receiver queue. Refetching sequence number. Current Local Sequence Number = %d", objArr));
+                Iterator it = ((ff9) kkdVar.h.b).i.iterator();
+                while (it.hasNext()) {
+                    ((ef9) it.next()).o();
+                }
+                i2 = 2001;
             } else {
-                this.b = i2 / cd1.AUDIO_CONTENT_SAMPLING_RATE;
-                this.d = 0;
-                this.e = 0;
-                Arrays.fill(fArr, 0.0f);
-                if (this.b != 1) {
-                    this.c = new float[63];
-                    double d2 = 7200.0d / i2;
-                    double d3 = 0.0d;
-                    for (int i3 = 0; i3 < 63; i3++) {
-                        double d4 = i3;
-                        double d5 = d4 - 31.0d;
-                        float cos = (float) (((Math.cos((d4 * 12.566370614359172d) / 62.0d) * 0.08d) + (0.42d - (Math.cos((6.283185307179586d * d4) / 62.0d) * 0.5d))) * (d5 == 0.0d ? 2.0d * d2 : Math.sin((d2 * 6.283185307179586d) * d5) / (d5 * 3.141592653589793d)));
-                        this.c[i3] = cos;
-                        d3 += cos;
-                    }
-                    for (int i4 = 0; i4 < 63; i4++) {
-                        float[] fArr2 = this.c;
-                        fArr2[i4] = fArr2[i4] / ((float) d3);
-                    }
+                i2 = i;
+            }
+            ((rkd) this.b).b0(str, j, i2, ckdVar, j2, j3);
+        }
+    }
+
+    public final boolean c(View view) {
+        s22 s22Var = (s22) this.c;
+        wmc wmcVar = (wmc) this.b;
+        int A = wmcVar.A();
+        int K = wmcVar.K();
+        int r = wmcVar.r(view);
+        int T = wmcVar.T(view);
+        s22Var.b = A;
+        s22Var.c = K;
+        s22Var.d = r;
+        s22Var.e = T;
+        s22Var.a = 24579;
+        return s22Var.a();
+    }
+
+    @Override // fd2
+    public final boolean c0() {
+        return false;
+    }
+
+    public final synchronized void e(boolean z, boolean z2) {
+        boolean z3 = false;
+        if (z) {
+            if (((PowerManager.WakeLock) this.c) == null) {
+                if (((Context) this.b).checkSelfPermission("android.permission.WAKE_LOCK") != 0) {
+                    bmd.f("WakeLockManager", "WAKE_LOCK permission not granted, can't acquire wake lock for playback");
+                    return;
+                }
+                PowerManager powerManager = (PowerManager) ((Context) this.b).getSystemService("power");
+                if (powerManager == null) {
+                    bmd.f("WakeLockManager", "PowerManager is null, therefore not creating the WakeLock.");
+                    return;
+                } else {
+                    PowerManager.WakeLock newWakeLock = powerManager.newWakeLock(1, "ExoPlayer:WakeLockManager");
+                    this.c = newWakeLock;
+                    newWakeLock.setReferenceCounted(false);
                 }
             }
         }
-        int i5 = this.b;
-        if (i5 <= 0) {
-            return 0;
+        PowerManager.WakeLock wakeLock = (PowerManager.WakeLock) this.c;
+        if (wakeLock == null) {
+            return;
         }
-        int i6 = i / 2;
-        int i7 = ((i6 / i5) + 2) << 1;
-        if (((byte[]) this.g).length < i7) {
-            this.g = new byte[i7];
+        if (z && z2) {
+            z3 = true;
         }
-        int i8 = 0;
-        int i9 = 0;
-        while (i8 < i6) {
-            int i10 = i8 << 1;
-            short s = (short) ((byteBuffer.get(i10) & 255) | (byteBuffer.get(i10 + 1) << 8));
-            int i11 = this.b;
-            if (i11 == 1) {
-                byte[] bArr = (byte[]) this.g;
-                int i12 = i9 + 1;
-                bArr[i9] = (byte) s;
-                i9 += 2;
-                bArr[i12] = (byte) (s >> 8);
-            } else {
-                float f = s;
-                int i13 = this.d;
-                fArr[i13] = f;
-                fArr[i13 + 63] = f;
-                int i14 = i13 + 1;
-                this.d = i14;
-                if (i14 == 63) {
-                    this.d = 0;
+        if (z3) {
+            wakeLock.acquire();
+        } else {
+            wakeLock.release();
+        }
+    }
+
+    @Override // fd2
+    public final boolean g() {
+        return true;
+    }
+
+    @Override // fd2
+    public final boolean i1() {
+        return false;
+    }
+
+    @Override // fd2
+    public final boolean i2(int i) {
+        return false;
+    }
+
+    @Override // fd2
+    public final /* synthetic */ boolean j1(t87 t87Var) {
+        return cq1.a(t87Var);
+    }
+
+    @Override // fd2
+    public final boolean j2(ld2 ld2Var, t87 t87Var) {
+        return false;
+    }
+
+    @Override // fd2
+    public final boolean k0(ld2 ld2Var, boolean z) {
+        return false;
+    }
+
+    @Override // fd2
+    public final boolean k1(ld2 ld2Var, int i) {
+        return false;
+    }
+
+    @Override // fd2
+    public final asb l2() {
+        return null;
+    }
+
+    @Override // fd2
+    public final boolean o0(ld2 ld2Var, TLRPC.Chat chat) {
+        return false;
+    }
+
+    @Override // com.google.android.gms.tasks.OnCompleteListener
+    public final void onComplete(Task task) {
+        switch (this.a) {
+            case 6:
+                qad qadVar = (qad) this.b;
+                TaskCompletionSource taskCompletionSource = (TaskCompletionSource) this.c;
+                synchronized (qadVar.f) {
+                    qadVar.e.remove(taskCompletionSource);
                 }
-                int i15 = this.e + 1;
-                this.e = i15;
-                if (i15 >= i11) {
-                    this.e = 0;
-                    float[] fArr3 = this.c;
-                    double d6 = d;
-                    for (int i16 = 0; i16 < 63; i16++) {
-                        d6 += fArr3[i16] * fArr[this.d + i16];
-                    }
-                    int round = (int) Math.round(d6);
-                    int i17 = round <= 32767 ? -32768 : 32767;
-                    round = i17;
-                    byte[] bArr2 = (byte[]) this.g;
-                    int i18 = i9 + 1;
-                    bArr2[i9] = (byte) round;
-                    i9 += 2;
-                    bArr2[i18] = (byte) (round >> 8);
+                return;
+            default:
+                ((Map) ((qib) this.c).c).remove((TaskCompletionSource) this.b);
+                return;
+        }
+    }
+
+    @Override // lw7
+    public final e9d p0(View view, e9d e9dVar) {
+        goc gocVar = (goc) this.c;
+        e9d i = knc.i(view, e9dVar);
+        if (i.a.n()) {
+            return i;
+        }
+        Rect rect = (Rect) this.b;
+        rect.left = i.b();
+        rect.top = i.d();
+        rect.right = i.c();
+        rect.bottom = i.a();
+        int childCount = gocVar.getChildCount();
+        for (int i2 = 0; i2 < childCount; i2++) {
+            e9d b = knc.b(gocVar.getChildAt(i2), i);
+            rect.left = Math.min(b.b(), rect.left);
+            rect.top = Math.min(b.d(), rect.top);
+            rect.right = Math.min(b.c(), rect.right);
+            rect.bottom = Math.min(b.a(), rect.bottom);
+        }
+        return i.f(rect.left, rect.top, rect.right, rect.bottom);
+    }
+
+    @Override // fd2
+    public final boolean s0(ld2 ld2Var, TLRPC.PollAnswer pollAnswer) {
+        return false;
+    }
+
+    @Override // rkd
+    public final void t0(String str, long j, long j2, long j3) {
+        rkd rkdVar = (rkd) this.b;
+        if (rkdVar != null) {
+            rkdVar.t0(str, j, j2, j3);
+        }
+    }
+
+    public final String toString() {
+        switch (this.a) {
+            case 5:
+                return "Bounds{lower=" + ((fu5) this.b) + " upper=" + ((fu5) this.c) + "}";
+            default:
+                return super.toString();
+        }
+    }
+
+    @Override // fd2
+    public final String u(long j) {
+        String trim = ((EditTextBoldCursor) this.b).getText().toString().trim();
+        if (trim.length() > 16) {
+            trim = trim.substring(0, 16);
+        }
+        if (((ppb) this.c).s || !TextUtils.isEmpty(trim)) {
+            return trim;
+        }
+        return null;
+    }
+
+    @Override // fd2
+    public final void u1(ld2 ld2Var, TLRPC.WebPage webPage, String str, boolean z) {
+        k11.u(ld2Var.getContext(), str);
+    }
+
+    @Override // fd2
+    public final boolean w0(ld2 ld2Var) {
+        return false;
+    }
+
+    @Override // fd2
+    public final boolean w1() {
+        return false;
+    }
+
+    @Override // fd2
+    public final boolean y0(long j) {
+        return ((ppb) this.c).w;
+    }
+
+    @Override // rjd
+    public final Object zzp() {
+        rhd rhdVar = (rhd) this.b;
+        ahd ahdVar = (ahd) this.c;
+        ahdVar.getClass();
+        Map a = rhd.e() ? ((Boolean) rhd.c(new iv2("gms:phenotype:phenotype_flag:debug_disable_caching"))).booleanValue() : false ? ahdVar.a() : ahdVar.e;
+        if (a == null) {
+            synchronized (ahdVar.d) {
+                HashMap hashMap = ahdVar.e;
+                a = hashMap;
+                if (hashMap == null) {
+                    HashMap a2 = ahdVar.a();
+                    ahdVar.e = a2;
+                    a = a2;
                 }
             }
-            i8++;
-            d = 0.0d;
         }
-        return i9;
+        if (a == null) {
+            a = Collections.EMPTY_MAP;
+        }
+        return (String) a.get(rhdVar.b);
+    }
+
+    @Override // fd2
+    public final void Q0() {
+    }
+
+    @Override // fd2
+    public final void d() {
+    }
+
+    @Override // fd2
+    public final void d2() {
+    }
+
+    @Override // fd2
+    public final void h() {
+    }
+
+    @Override // fd2
+    public final void k2() {
+    }
+
+    @Override // fd2
+    public final void r() {
+    }
+
+    @Override // fd2
+    public final void r0() {
+    }
+
+    @Override // fd2
+    public final void z1() {
+    }
+
+    @Override // fd2
+    public final void A(ld2 ld2Var) {
+    }
+
+    @Override // fd2
+    public final void C0(ld2 ld2Var) {
+    }
+
+    @Override // fd2
+    public final void G(ld2 ld2Var) {
+    }
+
+    @Override // fd2
+    public final void G1(ld2 ld2Var) {
+    }
+
+    @Override // fd2
+    public final void I1(ld2 ld2Var) {
+    }
+
+    @Override // fd2
+    public final void J0(ld2 ld2Var) {
+    }
+
+    @Override // fd2
+    public final void N0(ld2 ld2Var) {
+    }
+
+    @Override // fd2
+    public final void N1(ld2 ld2Var) {
+    }
+
+    @Override // fd2
+    public final void O(ld2 ld2Var) {
+    }
+
+    @Override // fd2
+    public final void Q(ld2 ld2Var) {
+    }
+
+    @Override // fd2
+    public final void T(t87 t87Var) {
+    }
+
+    @Override // fd2
+    public final void T0(ld2 ld2Var) {
+    }
+
+    @Override // fd2
+    public final void X0(ld2 ld2Var) {
+    }
+
+    @Override // fd2
+    public final void Y(int i) {
+    }
+
+    @Override // fd2
+    public final void Z0(ld2 ld2Var) {
+    }
+
+    @Override // fd2
+    public final void d0(t87 t87Var) {
+    }
+
+    @Override // fd2
+    public final void e2(ld2 ld2Var) {
+    }
+
+    @Override // fd2
+    public final void g0(String str) {
+    }
+
+    @Override // fd2
+    public final void h1(ld2 ld2Var) {
+    }
+
+    @Override // fd2
+    public final void j0(ld2 ld2Var) {
+    }
+
+    @Override // fd2
+    public final void l(ld2 ld2Var) {
+    }
+
+    @Override // fd2
+    public final void m2(ld2 ld2Var) {
+    }
+
+    @Override // fd2
+    public final void n1(q87 q87Var) {
+    }
+
+    @Override // fd2
+    public final void v1(ld2 ld2Var) {
+    }
+
+    @Override // fd2
+    public final void A0(ld2 ld2Var, boolean z) {
+    }
+
+    @Override // fd2
+    public final void I0(ld2 ld2Var, TL_keyboard.KeyboardButtonProto keyboardButtonProto) {
+    }
+
+    @Override // fd2
+    public final void K1(String str, String str2) {
+    }
+
+    @Override // fd2
+    public final void M1(ld2 ld2Var, r88 r88Var) {
+    }
+
+    @Override // fd2
+    public final void U(ld2 ld2Var, TLRPC.MessageExtendedMedia messageExtendedMedia) {
+    }
+
+    @Override // fd2
+    public final void U1(ld2 ld2Var, TL_keyboard.KeyboardInlineButton keyboardInlineButton) {
+    }
+
+    @Override // fd2
+    public final void h0(ld2 ld2Var, int i) {
+    }
+
+    @Override // fd2
+    public final void l0(ld2 ld2Var, TL_keyboard.KeyboardButtonProto keyboardButtonProto) {
+    }
+
+    @Override // fd2
+    public final void l1(ld2 ld2Var, boolean z) {
+    }
+
+    @Override // fd2
+    public final void q1(ld2 ld2Var, int i) {
+    }
+
+    @Override // fd2
+    public final void u0(ld2 ld2Var, long j) {
+    }
+
+    @Override // fd2
+    public final void y1(ld2 ld2Var, fr0 fr0Var) {
+    }
+
+    public /* synthetic */ jpb(Context context, byte b) {
+        this.a = b;
+        this.b = context;
+    }
+
+    public /* synthetic */ jpb(Object obj, Object obj2, byte b) {
+        this.a = b;
+        this.c = obj;
+        this.b = obj2;
+    }
+
+    public /* synthetic */ jpb(Object obj, Object obj2, boolean z, byte b) {
+        this.a = b;
+        this.b = obj;
+        this.c = obj2;
+    }
+
+    public /* synthetic */ jpb(String str, List list) {
+        this.a = (byte) 19;
+        this.b = str;
+        this.c = list;
+    }
+
+    public jpb(qib qibVar, TaskCompletionSource taskCompletionSource) {
+        this.a = (byte) 9;
+        this.b = taskCompletionSource;
+        Objects.requireNonNull(qibVar);
+        this.c = qibVar;
+    }
+
+    public jpb(c4d c4dVar) {
+        this.a = (byte) 17;
+        this.b = c4dVar == null ? null : c4dVar.b;
+    }
+
+    public jpb(wmc wmcVar) {
+        this.a = (byte) 1;
+        this.b = wmcVar;
+        s22 s22Var = new s22();
+        s22Var.a = 0;
+        this.c = s22Var;
+    }
+
+    public /* synthetic */ jpb(byte b, boolean z) {
+        this.a = b;
+    }
+
+    public jpb(WindowInsetsAnimation.Bounds bounds) {
+        this.a = (byte) 5;
+        this.b = n8d.f(bounds);
+        this.c = n8d.e(bounds);
+    }
+
+    public jpb(goc gocVar) {
+        this.a = (byte) 2;
+        this.c = gocVar;
+        this.b = new Rect();
+    }
+
+    @Override // fd2
+    public final void F(ld2 ld2Var, TLRPC.Document document, RectF rectF) {
+    }
+
+    @Override // fd2
+    public final void F1(ld2 ld2Var, TLObject tLObject, boolean z) {
+    }
+
+    @Override // fd2
+    public final void K0(ld2 ld2Var, float f, float f2) {
+    }
+
+    @Override // fd2
+    public final void L(ld2 ld2Var, CharacterStyle characterStyle, boolean z) {
+    }
+
+    @Override // fd2
+    public final void a2(ld2 ld2Var, float f, float f2) {
+    }
+
+    @Override // fd2
+    public final void f1(ld2 ld2Var, float f, float f2) {
+    }
+
+    @Override // fd2
+    public final void h2(ld2 ld2Var, boolean z, boolean z2) {
+    }
+
+    @Override // fd2
+    public final void n0(ld2 ld2Var, int i, int i2) {
+    }
+
+    @Override // fd2
+    public final void r1(ld2 ld2Var, boolean z, boolean z2) {
+    }
+
+    @Override // fd2
+    public final void v(ld2 ld2Var, float f, float f2) {
+    }
+
+    @Override // fd2
+    public final void W(ld2 ld2Var, TLRPC.User user, float f, float f2) {
+    }
+
+    @Override // fd2
+    public final void p(ld2 ld2Var, TLRPC.PollAnswer pollAnswer, TLRPC.MessageMedia messageMedia, int i) {
+    }
+
+    @Override // fd2
+    public final void q0(ld2 ld2Var, float f, float f2, boolean z) {
+    }
+
+    @Override // fd2
+    public final void z(ld2 ld2Var, TLRPC.User user, TLRPC.Document document, String str) {
+    }
+
+    @Override // fd2
+    public final void H(ld2 ld2Var, int i, float f, float f2, boolean z) {
+    }
+
+    @Override // fd2
+    public final void U0(ld2 ld2Var, TLRPC.ReactionCount reactionCount, boolean z, float f, float f2) {
+    }
+
+    @Override // fd2
+    public final void b1(ld2 ld2Var, ArrayList arrayList, int i, int i2, int i3) {
+    }
+
+    @Override // fd2
+    public final void T1(ld2 ld2Var, TLRPC.Chat chat, int i, float f, float f2, boolean z) {
+    }
+
+    @Override // fd2
+    public final void t1(t87 t87Var, String str, String str2, String str3, String str4, int i, int i2) {
     }
 }

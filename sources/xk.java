@@ -1,43 +1,33 @@
 // default package
 
-import android.text.TextPaint;
-import android.text.style.ClickableSpan;
-import android.view.View;
+import android.view.PixelCopy;
+import java.util.concurrent.CountDownLatch;
 
-/* compiled from: r8-map-id-f62e236920763c998eb624a0ee24bec0d616b5d14d253ce5ce80e1d3a8d76c43 */
+/* compiled from: r8-map-id-a1fbd2bd6d1f506293aad2a8b3024b9d8b92e90e827b38a0958e3a1a37fff2c9 */
 /* loaded from: classes.dex */
-public final class xk extends ClickableSpan {
-    public final /* synthetic */ int a;
-    public final /* synthetic */ int b;
-    public final /* synthetic */ atb c;
-    public final /* synthetic */ Runnable d;
+public final /* synthetic */ class xk implements PixelCopy.OnPixelCopyFinishedListener {
+    public final /* synthetic */ byte a;
+    public final /* synthetic */ Object b;
 
-    public xk(int i, int i2, atb atbVar, Runnable runnable) {
-        this.a = i;
-        this.b = i2;
-        this.c = atbVar;
-        this.d = runnable;
+    public /* synthetic */ xk(Object obj, byte b) {
+        this.a = b;
+        this.b = obj;
     }
 
-    @Override // android.text.style.ClickableSpan
-    public final void onClick(View view) {
-        Runnable runnable = this.d;
-        if (runnable != null) {
-            runnable.run();
-        }
-    }
-
-    @Override // android.text.style.ClickableSpan, android.text.style.CharacterStyle
-    public final void updateDrawState(TextPaint textPaint) {
-        super.updateDrawState(textPaint);
-        int i = this.a;
-        textPaint.setUnderlineText(i == 4);
-        int i2 = this.b;
-        if (i2 >= 0) {
-            textPaint.setColor(etb.v0(i2, this.c));
-        }
-        if (i == 2) {
-            textPaint.setTypeface(gl.o());
+    @Override // android.view.PixelCopy.OnPixelCopyFinishedListener
+    public final void onPixelCopyFinished(int i) {
+        byte b = this.a;
+        Object obj = this.b;
+        switch (b) {
+            case 0:
+                ((CountDownLatch) obj).countDown();
+                break;
+            case 1:
+                ((CountDownLatch) obj).countDown();
+                break;
+            default:
+                ((Runnable) obj).run();
+                break;
         }
     }
 }

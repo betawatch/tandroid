@@ -1,20 +1,9 @@
 // default package
 
-/* compiled from: r8-map-id-f62e236920763c998eb624a0ee24bec0d616b5d14d253ce5ce80e1d3a8d76c43 */
+/* compiled from: r8-map-id-a1fbd2bd6d1f506293aad2a8b3024b9d8b92e90e827b38a0958e3a1a37fff2c9 */
 /* loaded from: classes.dex */
-public enum d0c extends x1c {
+public enum d0c extends q2c {
     public d0c() {
-        super("CharacterReferenceInData", 1);
-    }
-
-    @Override // x1c
-    public final void c(hzb hzbVar, wk1 wk1Var) {
-        int[] c = hzbVar.c(null, false);
-        if (c == null) {
-            hzbVar.f('&');
-        } else {
-            hzbVar.h(new String(c, 0, c.length));
-        }
-        hzbVar.c = x1c.a;
+        super("RCDATAEndTagOpen", 11);
     }
 }

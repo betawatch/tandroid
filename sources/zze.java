@@ -1,24 +1,13 @@
 // default package
 
-import java.io.Serializable;
-
-/* compiled from: r8-map-id-f62e236920763c998eb624a0ee24bec0d616b5d14d253ce5ce80e1d3a8d76c43 */
+/* compiled from: r8-map-id-a1fbd2bd6d1f506293aad2a8b3024b9d8b92e90e827b38a0958e3a1a37fff2c9 */
 /* loaded from: classes.dex */
-public enum zze {
-    b(Void.class, null),
-    c(Integer.class, 0),
-    d(Long.class, 0L),
-    e(Float.class, Float.valueOf(0.0f)),
-    f(Double.class, Double.valueOf(0.0d)),
-    h(Boolean.class, Boolean.FALSE),
-    n(String.class, ""),
-    r(bte.class, bte.c),
-    s(Integer.class, null),
-    w(Object.class, null);
+public abstract class zze {
+    public static float a(float f, float f2, float f3) {
+        return f < f2 ? f2 : f > f3 ? f3 : f;
+    }
 
-    public final Class a;
-
-    zze(Class cls, Serializable serializable) {
-        this.a = cls;
+    public static int b(int i, int i2, int i3) {
+        return i < i2 ? i2 : i > i3 ? i3 : i;
     }
 }

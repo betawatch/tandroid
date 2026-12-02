@@ -1,50 +1,27 @@
 // default package
 
-import android.text.InputFilter;
-import android.text.Spanned;
-import android.widget.TextView;
+import android.graphics.Canvas;
+import android.graphics.RectF;
 
-/* compiled from: r8-map-id-f62e236920763c998eb624a0ee24bec0d616b5d14d253ce5ce80e1d3a8d76c43 */
-/* loaded from: classes.dex */
-public final class wy3 implements InputFilter {
-    public final TextView a;
-    public vy3 b;
+/* compiled from: r8-map-id-a1fbd2bd6d1f506293aad2a8b3024b9d8b92e90e827b38a0958e3a1a37fff2c9 */
+/* loaded from: classes3.dex */
+public abstract class wy3 {
+    public byte a;
+    public float b;
+    public float c;
+    public float d = 0.0f;
+    public int e = 0;
+    public final RectF f = new RectF();
+    public final t51 g;
+    public final tm h;
 
-    public wy3(TextView textView) {
-        this.a = textView;
+    public wy3(az3 az3Var) {
+        this.g = new t51(az3Var);
+        this.h = new tm(350L, az3Var, j63.h);
     }
 
-    /* JADX WARN: Code restructure failed: missing block: B:8:0x0016, code lost:
-    
-        if (r1 != 3) goto L24;
-     */
-    @Override // android.text.InputFilter
-    /*
-        Code decompiled incorrectly, please refer to instructions dump.
-    */
-    public final CharSequence filter(CharSequence charSequence, int i, int i2, Spanned spanned, int i3, int i4) {
-        TextView textView = this.a;
-        if (!textView.isInEditMode()) {
-            int b = py3.a().b();
-            if (b != 0) {
-                if (b == 1) {
-                    if ((i4 != 0 || i3 != 0 || spanned.length() != 0 || charSequence != textView.getText()) && charSequence != null) {
-                        if (i != 0 || i2 != charSequence.length()) {
-                            charSequence = charSequence.subSequence(i, i2);
-                        }
-                        return py3.a().e(0, charSequence.length(), charSequence);
-                    }
-                }
-            }
-            py3 a = py3.a();
-            vy3 vy3Var = this.b;
-            if (vy3Var == null) {
-                vy3Var = new vy3(textView, this);
-                this.b = vy3Var;
-            }
-            a.f(vy3Var);
-            return charSequence;
-        }
-        return charSequence;
+    public abstract void a(Canvas canvas, float f, float f2);
+
+    public void b(boolean z) {
     }
 }

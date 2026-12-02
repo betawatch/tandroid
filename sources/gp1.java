@@ -1,64 +1,75 @@
 // default package
 
-import org.telegram.tgnet.TLObject;
+import android.view.View;
+import java.io.Serializable;
+import java.util.ArrayList;
 import org.telegram.tgnet.TLRPC;
+import org.telegram.tgnet.tl.TL_iv;
 
-/* compiled from: r8-map-id-f62e236920763c998eb624a0ee24bec0d616b5d14d253ce5ce80e1d3a8d76c43 */
+/* compiled from: r8-map-id-a1fbd2bd6d1f506293aad2a8b3024b9d8b92e90e827b38a0958e3a1a37fff2c9 */
 /* loaded from: classes2.dex */
-public final /* synthetic */ class gp1 implements Runnable {
+public final /* synthetic */ class gp1 implements View.OnClickListener {
     public final /* synthetic */ byte a;
-    public final /* synthetic */ ov1 b;
+    public final /* synthetic */ bw1 b;
     public final /* synthetic */ int c;
-    public final /* synthetic */ TLObject d;
-    public final /* synthetic */ TLRPC.TL_error e;
-    public final /* synthetic */ int f;
-    public final /* synthetic */ z77 h;
-    public final /* synthetic */ TLRPC.TL_messages_getDiscussionMessage n;
-    public final /* synthetic */ TLRPC.Chat r;
-    public final /* synthetic */ int s;
-    public final /* synthetic */ z77 w;
+    public final /* synthetic */ ArrayList d;
+    public final /* synthetic */ String e;
+    public final /* synthetic */ String f;
+    public final /* synthetic */ Serializable h;
+    public final /* synthetic */ TLRPC.InputPeer n;
+    public final /* synthetic */ int[] r;
+    public final /* synthetic */ boolean s;
+    public final /* synthetic */ fp1 w;
+    public final /* synthetic */ Object x;
 
-    public /* synthetic */ gp1(ov1 ov1Var, int i, TLObject tLObject, TLRPC.TL_error tL_error, int i2, z77 z77Var, TLRPC.TL_messages_getDiscussionMessage tL_messages_getDiscussionMessage, TLRPC.Chat chat, int i3, z77 z77Var2, byte b) {
-        this.a = b;
-        this.b = ov1Var;
+    /* JADX WARN: Multi-variable type inference failed */
+    public /* synthetic */ gp1(bw1 bw1Var, int i, ArrayList arrayList, String[] strArr, String str, String str2, TLRPC.InputPeer inputPeer, int[] iArr, CharSequence charSequence, boolean z, fp1 fp1Var) {
+        this.a = (byte) 2;
+        this.b = bw1Var;
         this.c = i;
-        this.d = tLObject;
-        this.e = tL_error;
-        this.f = i2;
-        this.h = z77Var;
-        this.n = tL_messages_getDiscussionMessage;
-        this.r = chat;
-        this.s = i3;
-        this.w = z77Var2;
+        this.d = arrayList;
+        this.h = strArr;
+        this.e = str;
+        this.f = str2;
+        this.n = inputPeer;
+        this.r = iArr;
+        this.x = charSequence;
+        this.s = z;
+        this.w = fp1Var;
     }
 
-    @Override // java.lang.Runnable
-    public final void run() {
-        switch (this.a) {
+    @Override // android.view.View.OnClickListener
+    public final void onClick(View view) {
+        byte b = this.a;
+        Object obj = this.x;
+        Object obj2 = this.h;
+        switch (b) {
             case 0:
-                ov1 ov1Var = this.b;
-                ov1Var.z6(new gp1(ov1Var, this.c, this.d, this.e, this.f, this.h, this.n, this.r, this.s, this.w, (byte) 1));
+                this.b.u8(this.c, this.d, this.e, this.f, (String) obj2, this.n, this.r, (TL_iv.RichMessage) obj, this.s, this.w);
+                break;
+            case 1:
+                this.b.v8(this.c, this.d, this.e, this.f, (String) obj2, this.n, this.r, (CharSequence) obj, this.s, this.w);
                 break;
             default:
-                ov1 ov1Var2 = this.b;
-                if (this.c == ov1Var2.ed) {
-                    ov1Var2.gd = -1;
-                    TLObject tLObject = this.d;
-                    if (tLObject == null) {
-                        if ("CHANNEL_PRIVATE".equals(this.e.text)) {
-                            fg7.f5(ue6.M0(2131752411, null), ov1Var2);
-                            ov1Var2.hd = 0;
-                            ov1Var2.id = false;
-                            ov1Var2.A0.l1();
-                            break;
-                        }
-                    } else {
-                        ov1Var2.ld = (TLRPC.messages_Messages) tLObject;
-                    }
-                    ov1Var2.Pa(ov1Var2.kd, ov1Var2.ld, this.f, this.h, this.n, this.r, this.s, this.w);
-                    break;
-                }
+                boolean z = this.s;
+                fp1 fp1Var = this.w;
+                this.b.w8(this.c, this.d, (String[]) obj2, this.e, this.f, this.n, this.r, (CharSequence) obj, z, fp1Var);
                 break;
         }
+    }
+
+    public /* synthetic */ gp1(bw1 bw1Var, int i, ArrayList arrayList, String str, String str2, String str3, TLRPC.InputPeer inputPeer, int[] iArr, Object obj, boolean z, fp1 fp1Var, byte b) {
+        this.a = b;
+        this.b = bw1Var;
+        this.c = i;
+        this.d = arrayList;
+        this.e = str;
+        this.f = str2;
+        this.h = str3;
+        this.n = inputPeer;
+        this.r = iArr;
+        this.x = obj;
+        this.s = z;
+        this.w = fp1Var;
     }
 }

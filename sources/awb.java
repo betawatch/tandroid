@@ -1,25 +1,29 @@
 // default package
 
-import android.view.MotionEvent;
-import android.view.View;
-import org.telegram.ui.Components.UndoView;
+import android.app.Activity;
+import org.telegram.tgnet.TLRPC;
 
-/* compiled from: r8-map-id-f62e236920763c998eb624a0ee24bec0d616b5d14d253ce5ce80e1d3a8d76c43 */
+/* compiled from: r8-map-id-a1fbd2bd6d1f506293aad2a8b3024b9d8b92e90e827b38a0958e3a1a37fff2c9 */
 /* loaded from: classes2.dex */
-public final /* synthetic */ class awb implements View.OnTouchListener {
-    public final /* synthetic */ byte a;
+public final class awb extends zja {
+    public final /* synthetic */ cwb Q2;
 
-    @Override // android.view.View.OnTouchListener
-    public final boolean onTouch(View view, MotionEvent motionEvent) {
-        switch (this.a) {
-            case 4:
-            default:
-                int i = UndoView.j0;
-            case 0:
-            case 1:
-            case 2:
-            case 3:
-                return true;
+    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
+    public awb(cwb cwbVar, Activity activity, String str, String str2) {
+        super(activity, null, str, false, str2, false, null);
+        this.Q2 = cwbVar;
+    }
+
+    @Override // zja
+    public final void G0(am6 am6Var, int i, TLRPC.TL_forumTopic tL_forumTopic, boolean z) {
+        if (z) {
+            int m = am6Var.m();
+            nwb nwbVar = this.Q2.a;
+            if (m == 1) {
+                nwbVar.n0.m(((TLRPC.Dialog) am6Var.n(0)).id, Integer.valueOf(i), 61);
+            } else {
+                nwbVar.n0.k(0L, 61, Integer.valueOf(i), Integer.valueOf(am6Var.m()), null, null);
+            }
         }
     }
 }

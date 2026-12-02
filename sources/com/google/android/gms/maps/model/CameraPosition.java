@@ -5,18 +5,18 @@ import android.os.Parcelable;
 import com.google.android.gms.common.internal.ReflectedParcelable;
 import java.util.Arrays;
 
-/* compiled from: r8-map-id-f62e236920763c998eb624a0ee24bec0d616b5d14d253ce5ce80e1d3a8d76c43 */
+/* compiled from: r8-map-id-a1fbd2bd6d1f506293aad2a8b3024b9d8b92e90e827b38a0958e3a1a37fff2c9 */
 /* loaded from: classes.dex */
 public final class CameraPosition extends c4 implements ReflectedParcelable {
-    public static final Parcelable.Creator<CameraPosition> CREATOR = new lbd((byte) 29);
+    public static final Parcelable.Creator<CameraPosition> CREATOR = new kcd((byte) 29);
     public final LatLng a;
     public final float b;
     public final float c;
     public final float d;
 
     public CameraPosition(LatLng latLng, float f, float f2, float f3) {
-        x1f.i(latLng, "camera target must not be null.");
-        x1f.c(f2 >= 0.0f && f2 <= 90.0f, "Tilt needs to be between 0 and 90 inclusive: %s", Float.valueOf(f2));
+        v2f.i(latLng, "camera target must not be null.");
+        v2f.c(f2 >= 0.0f && f2 <= 90.0f, "Tilt needs to be between 0 and 90 inclusive: %s", Float.valueOf(f2));
         this.a = latLng;
         this.b = f;
         this.c = f2 + 0.0f;
@@ -39,24 +39,24 @@ public final class CameraPosition extends c4 implements ReflectedParcelable {
     }
 
     public final String toString() {
-        zo4 zo4Var = new zo4(this);
-        zo4Var.a(this.a, "target");
-        zo4Var.a(Float.valueOf(this.b), "zoom");
-        zo4Var.a(Float.valueOf(this.c), "tilt");
-        zo4Var.a(Float.valueOf(this.d), "bearing");
-        return zo4Var.toString();
+        tp4 tp4Var = new tp4(this);
+        tp4Var.a(this.a, "target");
+        tp4Var.a(Float.valueOf(this.b), "zoom");
+        tp4Var.a(Float.valueOf(this.c), "tilt");
+        tp4Var.a(Float.valueOf(this.d), "bearing");
+        return tp4Var.toString();
     }
 
     @Override // android.os.Parcelable
     public final void writeToParcel(Parcel parcel, int i) {
-        int r = y3f.r(parcel, 20293);
-        y3f.k(parcel, 2, this.a, i);
-        y3f.q(parcel, 3, 4);
+        int r = w4f.r(parcel, 20293);
+        w4f.k(parcel, 2, this.a, i);
+        w4f.q(parcel, 3, 4);
         parcel.writeFloat(this.b);
-        y3f.q(parcel, 4, 4);
+        w4f.q(parcel, 4, 4);
         parcel.writeFloat(this.c);
-        y3f.q(parcel, 5, 4);
+        w4f.q(parcel, 5, 4);
         parcel.writeFloat(this.d);
-        y3f.s(parcel, r);
+        w4f.s(parcel, r);
     }
 }

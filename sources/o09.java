@@ -1,23 +1,34 @@
 // default package
 
-import android.graphics.Paint;
+import org.telegram.ui.ProfileActivity;
 
-/* compiled from: r8-map-id-f62e236920763c998eb624a0ee24bec0d616b5d14d253ce5ce80e1d3a8d76c43 */
+/* compiled from: r8-map-id-a1fbd2bd6d1f506293aad2a8b3024b9d8b92e90e827b38a0958e3a1a37fff2c9 */
 /* loaded from: classes2.dex */
-public final class o09 {
-    public Paint a;
-    public Paint b;
-    public float c;
-    public int d;
-    public int e;
-    public float f;
+public final /* synthetic */ class o09 implements Runnable {
+    public final /* synthetic */ byte a;
+    public final /* synthetic */ ProfileActivity b;
 
-    public final void a(float f) {
-        this.c = f;
-        if (f < 0.0f) {
-            this.c = 0.0f;
-        } else if (f > 1.0f) {
-            this.c = 1.0f;
+    public /* synthetic */ o09(ProfileActivity profileActivity, byte b) {
+        this.a = b;
+        this.b = profileActivity;
+    }
+
+    @Override // java.lang.Runnable
+    public final void run() {
+        byte b = this.a;
+        ProfileActivity profileActivity = this.b;
+        switch (b) {
+            case 0:
+                profileActivity.k3(true);
+                break;
+            default:
+                qw8 qw8Var = profileActivity.O;
+                if (qw8Var != null) {
+                    qw8Var.f1(14);
+                    profileActivity.k3(false);
+                    break;
+                }
+                break;
         }
     }
 }

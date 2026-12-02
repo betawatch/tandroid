@@ -1,58 +1,43 @@
 // default package
 
-import android.graphics.Canvas;
-import android.graphics.ColorFilter;
-import android.graphics.drawable.Drawable;
-import android.os.SystemClock;
-import android.text.TextPaint;
-import org.telegram.messenger.beta.R;
+/* compiled from: r8-map-id-a1fbd2bd6d1f506293aad2a8b3024b9d8b92e90e827b38a0958e3a1a37fff2c9 */
+/* loaded from: classes.dex */
+public final class y7c {
+    public static final y7c d = new y7c(new v02());
+    public static final String e;
+    public static final String f;
+    public static final String g;
+    public final int a;
+    public final boolean b;
+    public final boolean c;
 
-/* compiled from: r8-map-id-f62e236920763c998eb624a0ee24bec0d616b5d14d253ce5ce80e1d3a8d76c43 */
-/* loaded from: classes2.dex */
-public final class y7c extends Drawable {
-    public final t69 a;
-    public int b;
-    public final TextPaint c;
-
-    public y7c(TextPaint textPaint) {
-        in inVar = new in(this, (byte) 12);
-        this.c = textPaint;
-        float textSize = textPaint.getTextSize() * 0.89f;
-        t69 t69Var = new t69(R.raw.dots_loading, (int) textSize, (int) (textSize * 1.25f));
-        this.a = t69Var;
-        t69Var.setCallback(inVar);
-        t69Var.F(1);
-        t69Var.H((int) ((SystemClock.elapsedRealtime() / 16.0f) % 60.0f));
-        t69Var.E(true);
-        t69Var.start();
+    static {
+        String str = hic.a;
+        e = "1";
+        f = "2";
+        g = "3";
     }
 
-    @Override // android.graphics.drawable.Drawable
-    public final void draw(Canvas canvas) {
-        int color = this.c.getColor();
-        int i = this.b;
-        t69 t69Var = this.a;
-        if (color != i) {
-            t69Var.a0 = true;
-            t69Var.L(color, "Comp 1");
-            t69Var.j();
-            t69Var.E(true);
-            t69Var.Q(0L);
-            this.b = color;
+    public y7c(v02 v02Var) {
+        this.a = v02Var.a;
+        this.b = v02Var.b;
+        this.c = v02Var.c;
+    }
+
+    public final boolean equals(Object obj) {
+        if (this == obj) {
+            return true;
         }
-        t69Var.draw(canvas);
+        if (obj != null && y7c.class == obj.getClass()) {
+            y7c y7cVar = (y7c) obj;
+            if (this.a == y7cVar.a && this.b == y7cVar.b && this.c == y7cVar.c) {
+                return true;
+            }
+        }
+        return false;
     }
 
-    @Override // android.graphics.drawable.Drawable
-    public final int getOpacity() {
-        return -2;
-    }
-
-    @Override // android.graphics.drawable.Drawable
-    public final void setAlpha(int i) {
-    }
-
-    @Override // android.graphics.drawable.Drawable
-    public final void setColorFilter(ColorFilter colorFilter) {
+    public final int hashCode() {
+        return ((((this.a + 31) * 31) + (this.b ? 1 : 0)) * 31) + (this.c ? 1 : 0);
     }
 }

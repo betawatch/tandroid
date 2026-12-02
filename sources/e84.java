@@ -1,17 +1,37 @@
 // default package
 
-/* compiled from: r8-map-id-f62e236920763c998eb624a0ee24bec0d616b5d14d253ce5ce80e1d3a8d76c43 */
-/* loaded from: classes.dex */
-public final class e84 {
-    public final int a;
-    public final int b;
-    public final int c;
-    public final qpa d;
+import java.util.HashMap;
+import java.util.List;
+import java.util.Map;
 
-    public e84(int i, int i2, int i3, qpa qpaVar) {
-        this.a = i;
-        this.b = i2;
-        this.c = i3;
-        this.d = qpaVar;
-    }
+/* compiled from: r8-map-id-a1fbd2bd6d1f506293aad2a8b3024b9d8b92e90e827b38a0958e3a1a37fff2c9 */
+/* loaded from: classes.dex */
+public interface e84 {
+    Map b(byte[] bArr);
+
+    d84 d();
+
+    gu4 f(byte[] bArr);
+
+    byte[] g();
+
+    void h(byte[] bArr, byte[] bArr2);
+
+    void j(byte[] bArr);
+
+    void l(sfd sfdVar);
+
+    byte[] o(byte[] bArr, byte[] bArr2);
+
+    void r(byte[] bArr);
+
+    void release();
+
+    c84 t(byte[] bArr, List list, int i, HashMap hashMap);
+
+    int u();
+
+    void v(byte[] bArr, ol8 ol8Var);
+
+    boolean z(String str, byte[] bArr);
 }

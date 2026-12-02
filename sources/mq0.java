@@ -1,89 +1,54 @@
 // default package
 
+import java.util.ArrayList;
 import java.util.HashSet;
-import java.util.Iterator;
-import org.telegram.messenger.support.LongSparseLongArray;
-import org.telegram.tgnet.TLObject;
-import org.telegram.tgnet.TLRPC;
-import org.telegram.ui.ActionBar.e;
-import org.telegram.ui.LaunchActivity;
+import org.telegram.messenger.voip.VoIPService;
 
-/* compiled from: r8-map-id-f62e236920763c998eb624a0ee24bec0d616b5d14d253ce5ce80e1d3a8d76c43 */
+/* compiled from: r8-map-id-a1fbd2bd6d1f506293aad2a8b3024b9d8b92e90e827b38a0958e3a1a37fff2c9 */
 /* loaded from: classes.dex */
-public final class mq0 extends bg0 {
-    public static volatile mq0[] b = new mq0[4];
-    public final LongSparseLongArray a;
+public final /* synthetic */ class mq0 implements jic {
+    public final /* synthetic */ byte a;
 
-    public mq0(int i) {
-        super(i);
-        this.a = new LongSparseLongArray();
+    public /* synthetic */ mq0(byte b) {
+        this.a = b;
     }
 
-    public static mq0 b(int i) {
-        mq0 mq0Var;
-        mq0 mq0Var2 = b[i];
-        if (mq0Var2 != null) {
-            return mq0Var2;
-        }
-        synchronized (hq0.class) {
-            mq0Var = b[i];
-            if (mq0Var == null) {
-                mq0[] mq0VarArr = b;
-                mq0 mq0Var3 = new mq0(i);
-                mq0VarArr[i] = mq0Var3;
-                mq0Var = mq0Var3;
-            }
-        }
-        return mq0Var;
-    }
-
-    public final void a(long j, long j2, TLRPC.JoinChatBotResult joinChatBotResult) {
-        this.a.get(j2, 0L);
-        getNotificationCenter().k(or7.T5, new lq0(j, joinChatBotResult));
-        HashSet hashSet = ix0.b1;
-        if (hashSet != null) {
-            Iterator it = hashSet.iterator();
-            while (it.hasNext()) {
-                ix0 ix0Var = (ix0) it.next();
-                z4d z4dVar = ix0Var.x0;
-                if (z4dVar != null && z4dVar.g == 5) {
-                    long j3 = z4dVar.b;
-                    if (j3 == j || j3 == 0) {
-                        TLObject tLObject = z4dVar.q;
-                        if ((tLObject instanceof TLRPC.TL_webViewResultUrl) && ((TLRPC.TL_webViewResultUrl) tLObject).query_id == j2) {
-                            ix0Var.m(false);
-                            return;
-                        }
-                    }
+    @Override // jic
+    public final void a(Object obj, Object obj2) {
+        switch (this.a) {
+            case 0:
+                break;
+            case 1:
+                ArrayList arrayList = (ArrayList) obj;
+                ArrayList m = zac.m();
+                int size = m.size();
+                int i = 0;
+                while (i < size) {
+                    Object obj3 = m.get(i);
+                    i++;
+                    int i2 = es0.b;
+                    cec L = cec.L(es0.class);
+                    L.H = (sac) obj3;
+                    arrayList.add(L);
                 }
-            }
+                break;
+            case 2:
+                break;
+            case 3:
+                break;
+            default:
+                Boolean bool = (Boolean) obj;
+                HashSet<Long> hashSet = (HashSet) obj2;
+                VoIPService sharedInstance = VoIPService.getSharedInstance();
+                if (sharedInstance != null) {
+                    sharedInstance.convertToConferenceCall(bool.booleanValue(), hashSet);
+                    break;
+                }
+                break;
         }
     }
 
-    public final void c(long j, long j2, long j3, boolean z) {
-        e Q;
-        if (LaunchActivity.H1 == null || (Q = LaunchActivity.Q()) == null) {
-            return;
-        }
-        TLRPC.User X1 = getMessagesController().X1(Long.valueOf(j2));
-        if (!z) {
-            if (s4f.b(this.currentAccount, j2) || getMessagesController().T3.contains(Long.valueOf(j2))) {
-                c(j, j2, j3, true);
-                return;
-            } else {
-                ij.n(Q, X1, new kq0(this, j, j2, j3), new jc((byte) 10));
-                return;
-            }
-        }
-        this.a.put(j3, j2);
-        e Q2 = LaunchActivity.Q();
-        z4d b2 = z4d.b(this.currentAccount, j, j2, null, null, 5, 0, 0L, null, false, null, null, 0, false, false);
-        b2.d = j3;
-        ix0 ix0Var = new ix0(LaunchActivity.H1, null);
-        ix0Var.B(false);
-        ix0Var.C0 = true;
-        ix0Var.m0 = LaunchActivity.H1;
-        ix0Var.x(Q2, b2);
-        ix0Var.show();
+    public /* synthetic */ mq0(Object obj, byte b) {
+        this.a = b;
     }
 }

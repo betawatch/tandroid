@@ -1,56 +1,127 @@
 // default package
 
-import java.io.Serializable;
-import java.util.AbstractList;
-import java.util.Iterator;
-import java.util.List;
-import java.util.ListIterator;
-import java.util.RandomAccess;
+import android.content.Context;
+import android.content.ContextWrapper;
+import android.view.LayoutInflater;
+import android.view.View;
+import android.view.WindowManager;
+import android.widget.AdapterView;
+import androidx.appcompat.view.menu.ExpandedMenuView;
 
-/* compiled from: r8-map-id-f62e236920763c998eb624a0ee24bec0d616b5d14d253ce5ce80e1d3a8d76c43 */
+/* compiled from: r8-map-id-a1fbd2bd6d1f506293aad2a8b3024b9d8b92e90e827b38a0958e3a1a37fff2c9 */
 /* loaded from: classes.dex */
-public final class kb6 extends AbstractList implements RandomAccess, Serializable {
-    public final List a;
-    public final cu4 b;
+public final class kb6 implements x67, AdapterView.OnItemClickListener {
+    public Context a;
+    public LayoutInflater b;
+    public d67 c;
+    public ExpandedMenuView d;
+    public w67 e;
+    public jb6 f;
 
-    public kb6(List list, cu4 cu4Var) {
-        list.getClass();
-        this.a = list;
-        this.b = cu4Var;
+    public kb6(ContextWrapper contextWrapper) {
+        this.a = contextWrapper;
+        this.b = LayoutInflater.from(contextWrapper);
     }
 
-    @Override // java.util.AbstractList, java.util.List
-    public final Object get(int i) {
-        return this.b.apply(this.a.get(i));
+    @Override // x67
+    public final boolean b(wjb wjbVar) {
+        boolean hasVisibleItems = wjbVar.hasVisibleItems();
+        Context context = wjbVar.a;
+        if (!hasVisibleItems) {
+            return false;
+        }
+        e67 e67Var = new e67();
+        e67Var.a = wjbVar;
+        ld ldVar = new ld(context, (byte) 0);
+        xc xcVar = (xc) ldVar.c;
+        kb6 kb6Var = new kb6(xcVar.a);
+        e67Var.c = kb6Var;
+        kb6Var.e = e67Var;
+        wjbVar.b(kb6Var, context);
+        kb6 kb6Var2 = e67Var.c;
+        jb6 jb6Var = kb6Var2.f;
+        if (jb6Var == null) {
+            jb6Var = new jb6(kb6Var2);
+            kb6Var2.f = jb6Var;
+        }
+        xcVar.i = jb6Var;
+        xcVar.j = e67Var;
+        View view = wjbVar.o;
+        if (view != null) {
+            xcVar.e = view;
+        } else {
+            xcVar.c = wjbVar.n;
+            xcVar.d = wjbVar.m;
+        }
+        xcVar.h = e67Var;
+        qd b0 = ldVar.b0();
+        e67Var.b = b0;
+        b0.setOnDismissListener(e67Var);
+        WindowManager.LayoutParams attributes = e67Var.b.getWindow().getAttributes();
+        attributes.type = 1003;
+        attributes.flags |= 131072;
+        e67Var.b.show();
+        w67 w67Var = this.e;
+        if (w67Var == null) {
+            return true;
+        }
+        w67Var.C(wjbVar);
+        return true;
     }
 
-    @Override // java.util.AbstractCollection, java.util.Collection, java.util.List
-    public final boolean isEmpty() {
-        return this.a.isEmpty();
+    @Override // x67
+    public final boolean c() {
+        return false;
     }
 
-    @Override // java.util.AbstractList, java.util.AbstractCollection, java.util.Collection, java.lang.Iterable, java.util.List
-    public final Iterator iterator() {
-        return listIterator();
+    @Override // x67
+    public final boolean d(h67 h67Var) {
+        return false;
     }
 
-    @Override // java.util.AbstractList, java.util.List
-    public final ListIterator listIterator(int i) {
-        return new jb6(this, this.a.listIterator(i), (byte) 0);
+    @Override // x67
+    public final void f(d67 d67Var, boolean z) {
+        w67 w67Var = this.e;
+        if (w67Var != null) {
+            w67Var.f(d67Var, z);
+        }
     }
 
-    @Override // java.util.AbstractList, java.util.List
-    public final Object remove(int i) {
-        return this.b.apply(this.a.remove(i));
+    @Override // x67
+    public final void g(w67 w67Var) {
+        throw null;
     }
 
-    @Override // java.util.AbstractList
-    public final void removeRange(int i, int i2) {
-        this.a.subList(i, i2).clear();
+    @Override // x67
+    public final boolean i(h67 h67Var) {
+        return false;
     }
 
-    @Override // java.util.AbstractCollection, java.util.Collection, java.util.List
-    public final int size() {
-        return this.a.size();
+    @Override // x67
+    public final void j() {
+        jb6 jb6Var = this.f;
+        if (jb6Var != null) {
+            jb6Var.notifyDataSetChanged();
+        }
+    }
+
+    @Override // x67
+    public final void k(Context context, d67 d67Var) {
+        if (this.a != null) {
+            this.a = context;
+            if (this.b == null) {
+                this.b = LayoutInflater.from(context);
+            }
+        }
+        this.c = d67Var;
+        jb6 jb6Var = this.f;
+        if (jb6Var != null) {
+            jb6Var.notifyDataSetChanged();
+        }
+    }
+
+    @Override // android.widget.AdapterView.OnItemClickListener
+    public final void onItemClick(AdapterView adapterView, View view, int i, long j) {
+        this.c.q(this.f.getItem(i), this, 0);
     }
 }

@@ -1,31 +1,26 @@
 // default package
 
-import android.animation.Animator;
-import android.animation.AnimatorListenerAdapter;
+import android.text.style.ClickableSpan;
+import android.view.View;
+import org.telegram.tgnet.TLRPC;
 
-/* compiled from: r8-map-id-f62e236920763c998eb624a0ee24bec0d616b5d14d253ce5ce80e1d3a8d76c43 */
+/* compiled from: r8-map-id-a1fbd2bd6d1f506293aad2a8b3024b9d8b92e90e827b38a0958e3a1a37fff2c9 */
 /* loaded from: classes2.dex */
-public final class rc2 extends AnimatorListenerAdapter {
-    public final /* synthetic */ byte a;
-    public final /* synthetic */ yc2 b;
+public final class rc2 extends ClickableSpan {
+    public final TLRPC.User a;
+    public final /* synthetic */ sc2 b;
 
-    public /* synthetic */ rc2(yc2 yc2Var, byte b) {
-        this.a = b;
-        this.b = yc2Var;
+    public rc2(sc2 sc2Var, TLRPC.User user) {
+        this.b = sc2Var;
+        this.a = user;
     }
 
-    @Override // android.animation.AnimatorListenerAdapter, android.animation.Animator.AnimatorListener
-    public final void onAnimationEnd(Animator animator) {
-        byte b = this.a;
-        yc2 yc2Var = this.b;
-        switch (b) {
-            case 0:
-                yc2Var.Q5.O0 = true;
-                yc2Var.invalidate();
-                break;
-            default:
-                yc2Var.setSelectedBackgroundProgress(0.0f);
-                break;
+    @Override // android.text.style.ClickableSpan
+    public final void onClick(View view) {
+        ld2 ld2Var = this.b.a;
+        fd2 fd2Var = ld2Var.ib;
+        if (fd2Var != null) {
+            fd2Var.W(ld2Var, this.a, 0.0f, 0.0f);
         }
     }
 }

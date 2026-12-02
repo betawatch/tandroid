@@ -1,52 +1,55 @@
 // default package
 
-import android.view.View;
 import java.io.Serializable;
-import org.telegram.ui.ActionBar.AlertDialog$Builder;
+import java.util.Arrays;
 
-/* compiled from: r8-map-id-f62e236920763c998eb624a0ee24bec0d616b5d14d253ce5ce80e1d3a8d76c43 */
-/* loaded from: classes2.dex */
-public final /* synthetic */ class uh5 implements thc, uhc {
-    public final /* synthetic */ vh5 a;
+/* compiled from: r8-map-id-a1fbd2bd6d1f506293aad2a8b3024b9d8b92e90e827b38a0958e3a1a37fff2c9 */
+/* loaded from: classes.dex */
+public final class uh5 {
+    public static final byte[] f = {0, 0, 1};
+    public int a;
+    public int b;
+    public boolean c;
+    public byte d;
+    public Serializable e;
 
-    public /* synthetic */ uh5(vh5 vh5Var) {
-        this.a = vh5Var;
+    public final aa0 a() {
+        String str;
+        if (this.d == 7 && (str = (String) this.e) != null) {
+            return new aa0(this.a, this.b, str, this.c);
+        }
+        StringBuilder sb = new StringBuilder();
+        if (((String) this.e) == null) {
+            sb.append(" processName");
+        }
+        if ((this.d & 1) == 0) {
+            sb.append(" pid");
+        }
+        if ((this.d & 2) == 0) {
+            sb.append(" importance");
+        }
+        if ((this.d & 4) == 0) {
+            sb.append(" defaultProcess");
+        }
+        knb.g(wt2.o("Missing required properties:", sb));
+        return null;
     }
 
-    @Override // uhc
-    public final Boolean e(hdc hdcVar, View view, Integer num, Float f, Float f2) {
-        int i = hdcVar.d;
-        boolean z = false;
-        if (i != 0) {
-            vh5 vh5Var = this.a;
-            String str = (String) vh5Var.c.get(i - 1);
-            AlertDialog$Builder alertDialog$Builder = new AlertDialog$Builder(0, vh5Var.b, vh5Var.getContext());
-            String M0 = ue6.M0(2131752011, null);
-            hd hdVar = alertDialog$Builder.a;
-            hdVar.S = M0;
-            hdVar.U = ue6.a0(null, null, 2131752009, str);
-            alertDialog$Builder.j(ue6.M0(2131752012, null), new c54(vh5Var, str, (byte) 8));
-            alertDialog$Builder.g(ue6.M0(2131752562, null), null);
-            hdVar.show();
-            z = true;
-        }
-        return Boolean.valueOf(z);
-    }
-
-    @Override // thc
-    public final void f(Object obj, Object obj2, Number number, Serializable serializable, Serializable serializable2) {
-        int i = ((hdc) obj).d;
-        vh5 vh5Var = this.a;
-        if (i == 0) {
-            ci5 a = ci5.a(vh5Var.a);
-            a.f.clear();
-            a.d();
-            vh5Var.f.O(true);
-            return;
-        }
-        vhc vhcVar = vh5Var.h;
-        if (vhcVar != null) {
-            vhcVar.a((String) vh5Var.c.get(i - 1));
+    /* JADX WARN: Type inference failed for: r0v4, types: [byte[], java.io.Serializable] */
+    public final void b(int i, int i2, byte[] bArr) {
+        if (this.c) {
+            int i3 = i2 - i;
+            byte[] bArr2 = (byte[]) this.e;
+            int length = bArr2.length;
+            int i4 = this.a + i3;
+            byte[] bArr3 = bArr2;
+            if (length < i4) {
+                ?? copyOf = Arrays.copyOf(bArr2, i4 << 1);
+                this.e = copyOf;
+                bArr3 = copyOf;
+            }
+            System.arraycopy(bArr, i, bArr3, this.a, i3);
+            this.a += i3;
         }
     }
 }

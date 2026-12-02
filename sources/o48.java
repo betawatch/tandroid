@@ -1,82 +1,27 @@
 // default package
 
-import java.util.HashMap;
-import org.telegram.messenger.ImageReceiver;
-import org.telegram.tgnet.TLRPC;
+/* compiled from: r8-map-id-a1fbd2bd6d1f506293aad2a8b3024b9d8b92e90e827b38a0958e3a1a37fff2c9 */
+/* loaded from: classes.dex */
+public final class o48 implements wy2 {
+    public final /* synthetic */ qo1 a;
 
-/* compiled from: r8-map-id-f62e236920763c998eb624a0ee24bec0d616b5d14d253ce5ce80e1d3a8d76c43 */
-/* loaded from: classes2.dex */
-public final class o48 extends lh8 {
-    public final /* synthetic */ l58 a;
-
-    public o48(l58 l58Var) {
-        this.a = l58Var;
+    public o48(qo1 qo1Var) {
+        this.a = qo1Var;
     }
 
-    @Override // lh8, rh8
-    public final void A(int i) {
-        l58 l58Var = this.a;
-        byte b = l58Var.T0;
-        j3a j3aVar = b == 1 ? l58Var.k1 : b == 4 ? (j3a) l58Var.l1.get(i) : b == 2 ? l58Var.m1 : b == 3 ? l58Var.n1 : (j3a) l58Var.j1.get(i);
-        j58 j58Var = (j58) l58Var.o1.remove(j3aVar);
-        if (j58Var == null) {
-            return;
-        }
-        String g1 = l58.g1(j3aVar);
-        byte b2 = l58Var.T0;
-        String str = null;
-        if (b2 == 1) {
-            l58Var.k1 = null;
-            str = m00.i("selfie", g1);
-        } else if (b2 == 4) {
-            str = m00.i("translation", g1);
-        } else if (b2 == 2) {
-            l58Var.m1 = null;
-            str = m00.i("front", g1);
-        } else if (b2 == 3) {
-            l58Var.n1 = null;
-            str = m00.i("reverse", g1);
-        } else if (b2 == 0) {
-            str = m00.i("files", g1);
-        }
-        if (str != null) {
-            HashMap hashMap = l58Var.y1;
-            if (hashMap != null) {
-                hashMap.remove(str);
-            }
-            HashMap hashMap2 = l58Var.z1;
-            if (hashMap2 != null) {
-                hashMap2.remove(str);
-            }
-        }
-        l58Var.W1(l58Var.T0);
-        l58Var.j0.removeView(j58Var);
+    @Override // wy2
+    public final jz2 getContext() {
+        return x44.a;
     }
 
-    @Override // lh8, rh8
-    public final sh8 M(z77 z77Var, TLRPC.FileLocation fileLocation, int i, boolean z, boolean z2) {
-        if (i < 0) {
-            return null;
+    @Override // wy2
+    public final void resumeWith(Object obj) {
+        boolean z = obj instanceof rj9;
+        qo1 qo1Var = this.a;
+        if (z) {
+            qo1Var.a(null, ((rj9) obj).a);
+        } else {
+            qo1Var.a(obj, null);
         }
-        l58 l58Var = this.a;
-        if (i >= l58Var.j0.getChildCount()) {
-            return null;
-        }
-        j58 j58Var = (j58) l58Var.j0.getChildAt(i);
-        int[] iArr = new int[2];
-        j58Var.c.getLocationInWindow(iArr);
-        sh8 sh8Var = new sh8();
-        sh8Var.b = iArr[0];
-        sh8Var.c = iArr[1];
-        sh8Var.d = l58Var.j0;
-        ImageReceiver imageReceiver = j58Var.c.getImageReceiver();
-        sh8Var.a = imageReceiver;
-        sh8Var.e = imageReceiver.p();
-        return sh8Var;
-    }
-
-    @Override // lh8, rh8
-    public final String c0() {
-        return this.a.T0 == 1 ? ue6.a0("PassportDeleteSelfieAlert", null, 2131747295, new Object[0]) : ue6.a0("PassportDeleteScanAlert", null, 2131747297, new Object[0]);
     }
 }

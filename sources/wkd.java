@@ -1,18 +1,80 @@
 // default package
 
-/* compiled from: r8-map-id-f62e236920763c998eb624a0ee24bec0d616b5d14d253ce5ce80e1d3a8d76c43 */
-/* loaded from: classes.dex */
-public abstract class wkd {
-    public static final yd3 a = new yd3("COMPLETING_ALREADY", (byte) 2);
-    public static final yd3 b = new yd3("COMPLETING_WAITING_CHILDREN", (byte) 2);
-    public static final yd3 c = new yd3("COMPLETING_RETRY", (byte) 2);
-    public static final yd3 d = new yd3("TOO_LATE_TO_CANCEL", (byte) 2);
-    public static final yd3 e = new yd3("SEALED", (byte) 2);
-    public static final y34 f = new y34(false);
-    public static final y34 g = new y34(true);
+import java.util.ListIterator;
 
-    public static final Object a(Object obj) {
-        hs5 hs5Var = obj instanceof hs5 ? (hs5) obj : null;
-        return hs5Var != null ? hs5Var.a : obj;
+/* compiled from: r8-map-id-a1fbd2bd6d1f506293aad2a8b3024b9d8b92e90e827b38a0958e3a1a37fff2c9 */
+/* loaded from: classes.dex */
+public final class wkd extends vfc implements ListIterator {
+    public final int b;
+    public int c;
+    public final mld d;
+
+    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
+    public wkd(mld mldVar, int i) {
+        super((byte) 7);
+        int size = mldVar.size();
+        if (i < 0 || i > size) {
+            xt3.g(aef.c(i, size, "index"));
+            throw null;
+        }
+        this.b = size;
+        this.c = i;
+        this.d = mldVar;
+    }
+
+    public final Object a(int i) {
+        return this.d.get(i);
+    }
+
+    @Override // java.util.ListIterator
+    public final void add(Object obj) {
+        throw new UnsupportedOperationException();
+    }
+
+    @Override // java.util.Iterator, java.util.ListIterator
+    public final boolean hasNext() {
+        return this.c < this.b;
+    }
+
+    @Override // java.util.ListIterator
+    public final boolean hasPrevious() {
+        return this.c > 0;
+    }
+
+    @Override // java.util.Iterator, java.util.ListIterator
+    public final Object next() {
+        if (!hasNext()) {
+            v95.m();
+            return null;
+        }
+        int i = this.c;
+        this.c = i + 1;
+        return a(i);
+    }
+
+    @Override // java.util.ListIterator
+    public final int nextIndex() {
+        return this.c;
+    }
+
+    @Override // java.util.ListIterator
+    public final Object previous() {
+        if (!hasPrevious()) {
+            v95.m();
+            return null;
+        }
+        int i = this.c - 1;
+        this.c = i;
+        return a(i);
+    }
+
+    @Override // java.util.ListIterator
+    public final int previousIndex() {
+        return this.c - 1;
+    }
+
+    @Override // java.util.ListIterator
+    public final void set(Object obj) {
+        throw new UnsupportedOperationException();
     }
 }

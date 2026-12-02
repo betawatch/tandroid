@@ -1,46 +1,76 @@
 // default package
 
-import com.google.android.gms.tasks.OnSuccessListener;
-import com.google.firebase.messaging.FirebaseMessaging;
+import android.content.Context;
+import android.hardware.fingerprint.FingerprintManager;
+import android.os.Build;
+import android.os.CancellationSignal;
+import java.security.Signature;
+import javax.crypto.Cipher;
+import javax.crypto.Mac;
 
-/* compiled from: r8-map-id-f62e236920763c998eb624a0ee24bec0d616b5d14d253ce5ce80e1d3a8d76c43 */
+/* compiled from: r8-map-id-a1fbd2bd6d1f506293aad2a8b3024b9d8b92e90e827b38a0958e3a1a37fff2c9 */
 /* loaded from: classes.dex */
-public final /* synthetic */ class wk4 implements OnSuccessListener {
-    public final /* synthetic */ byte a;
-    public final /* synthetic */ FirebaseMessaging b;
-
-    public /* synthetic */ wk4(FirebaseMessaging firebaseMessaging, byte b) {
-        this.a = b;
-        this.b = firebaseMessaging;
+public abstract class wk4 {
+    public static void a(Object obj, Object obj2, CancellationSignal cancellationSignal, vk4 vk4Var) {
+        ((FingerprintManager) obj).authenticate((FingerprintManager.CryptoObject) obj2, cancellationSignal, 0, vk4Var, null);
     }
 
-    @Override // com.google.android.gms.tasks.OnSuccessListener
-    public final void onSuccess(Object obj) {
-        boolean z;
-        byte b = this.a;
-        FirebaseMessaging firebaseMessaging = this.b;
-        switch (b) {
-            case 0:
-                v5c v5cVar = (v5c) obj;
-                if (!firebaseMessaging.f.z() || v5cVar.g.a() == null) {
-                    return;
-                }
-                synchronized (v5cVar) {
-                    z = v5cVar.f;
-                }
-                if (z) {
-                    return;
-                }
-                v5cVar.e(0L);
-                return;
-            default:
-                yk2 yk2Var = (yk2) obj;
-                if (yk2Var != null) {
-                    nze.b(yk2Var.a);
-                    firebaseMessaging.e();
-                    return;
-                }
-                return;
+    public static FingerprintManager.CryptoObject b(Object obj) {
+        return ((FingerprintManager.AuthenticationResult) obj).getCryptoObject();
+    }
+
+    public static FingerprintManager c(Context context) {
+        int i = Build.VERSION.SDK_INT;
+        if (i == 23) {
+            return (FingerprintManager) context.getSystemService(FingerprintManager.class);
         }
+        if (i <= 23 || !context.getPackageManager().hasSystemFeature("android.hardware.fingerprint")) {
+            return null;
+        }
+        return (FingerprintManager) context.getSystemService(FingerprintManager.class);
+    }
+
+    public static boolean d(Object obj) {
+        return ((FingerprintManager) obj).hasEnrolledFingerprints();
+    }
+
+    public static boolean e(Object obj) {
+        return ((FingerprintManager) obj).isHardwareDetected();
+    }
+
+    public static no3 f(Object obj) {
+        FingerprintManager.CryptoObject cryptoObject = (FingerprintManager.CryptoObject) obj;
+        if (cryptoObject == null) {
+            return null;
+        }
+        if (cryptoObject.getCipher() != null) {
+            return new no3(cryptoObject.getCipher());
+        }
+        if (cryptoObject.getSignature() != null) {
+            return new no3(cryptoObject.getSignature());
+        }
+        if (cryptoObject.getMac() != null) {
+            return new no3(cryptoObject.getMac());
+        }
+        return null;
+    }
+
+    public static FingerprintManager.CryptoObject g(no3 no3Var) {
+        if (no3Var == null) {
+            return null;
+        }
+        Mac mac = (Mac) no3Var.d;
+        Signature signature = (Signature) no3Var.b;
+        Cipher cipher = (Cipher) no3Var.c;
+        if (cipher != null) {
+            return new FingerprintManager.CryptoObject(cipher);
+        }
+        if (signature != null) {
+            return new FingerprintManager.CryptoObject(signature);
+        }
+        if (mac != null) {
+            return new FingerprintManager.CryptoObject(mac);
+        }
+        return null;
     }
 }

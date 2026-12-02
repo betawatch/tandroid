@@ -1,13 +1,144 @@
 // default package
 
-import java.lang.annotation.Retention;
-import java.lang.annotation.RetentionPolicy;
-
-/* compiled from: r8-map-id-f62e236920763c998eb624a0ee24bec0d616b5d14d253ce5ce80e1d3a8d76c43 */
-@Retention(RetentionPolicy.RUNTIME)
+/* compiled from: r8-map-id-a1fbd2bd6d1f506293aad2a8b3024b9d8b92e90e827b38a0958e3a1a37fff2c9 */
 /* loaded from: classes.dex */
-public @interface yf3 {
-    int objectTypeIndication() default -1;
+public final /* synthetic */ class yf3 implements Runnable {
+    public final /* synthetic */ byte a;
+    public final /* synthetic */ ag3 b;
+    public final /* synthetic */ Runnable c;
+    public final /* synthetic */ uu2 d;
 
-    int[] tags();
+    public /* synthetic */ yf3(ag3 ag3Var, Runnable runnable, uu2 uu2Var, byte b) {
+        this.a = b;
+        this.b = ag3Var;
+        this.c = runnable;
+        this.d = uu2Var;
+    }
+
+    @Override // java.lang.Runnable
+    public final void run() {
+        byte b = this.a;
+        final uu2 uu2Var = this.d;
+        final Runnable runnable = this.c;
+        ag3 ag3Var = this.b;
+        switch (b) {
+            case 0:
+                final byte b2 = 0;
+                ag3Var.a.execute(new Runnable() { // from class: wf3
+                    @Override // java.lang.Runnable
+                    public final void run() {
+                        byte b3 = b2;
+                        uu2 uu2Var2 = uu2Var;
+                        Runnable runnable2 = runnable;
+                        switch (b3) {
+                            case 0:
+                                try {
+                                    runnable2.run();
+                                    return;
+                                } catch (Exception e) {
+                                    ((cg3) uu2Var2.a).l(e);
+                                    throw e;
+                                }
+                            case 1:
+                                try {
+                                    runnable2.run();
+                                    return;
+                                } catch (Exception e2) {
+                                    ((cg3) uu2Var2.a).l(e2);
+                                    return;
+                                }
+                            default:
+                                cg3 cg3Var = (cg3) uu2Var2.a;
+                                try {
+                                    runnable2.run();
+                                    cg3Var.k(null);
+                                    return;
+                                } catch (Exception e3) {
+                                    cg3Var.l(e3);
+                                    return;
+                                }
+                        }
+                    }
+                });
+                break;
+            case 1:
+                final byte b3 = 2;
+                ag3Var.a.execute(new Runnable() { // from class: wf3
+                    @Override // java.lang.Runnable
+                    public final void run() {
+                        byte b32 = b3;
+                        uu2 uu2Var2 = uu2Var;
+                        Runnable runnable2 = runnable;
+                        switch (b32) {
+                            case 0:
+                                try {
+                                    runnable2.run();
+                                    return;
+                                } catch (Exception e) {
+                                    ((cg3) uu2Var2.a).l(e);
+                                    throw e;
+                                }
+                            case 1:
+                                try {
+                                    runnable2.run();
+                                    return;
+                                } catch (Exception e2) {
+                                    ((cg3) uu2Var2.a).l(e2);
+                                    return;
+                                }
+                            default:
+                                cg3 cg3Var = (cg3) uu2Var2.a;
+                                try {
+                                    runnable2.run();
+                                    cg3Var.k(null);
+                                    return;
+                                } catch (Exception e3) {
+                                    cg3Var.l(e3);
+                                    return;
+                                }
+                        }
+                    }
+                });
+                break;
+            default:
+                final byte b4 = 1;
+                ag3Var.a.execute(new Runnable() { // from class: wf3
+                    @Override // java.lang.Runnable
+                    public final void run() {
+                        byte b32 = b4;
+                        uu2 uu2Var2 = uu2Var;
+                        Runnable runnable2 = runnable;
+                        switch (b32) {
+                            case 0:
+                                try {
+                                    runnable2.run();
+                                    return;
+                                } catch (Exception e) {
+                                    ((cg3) uu2Var2.a).l(e);
+                                    throw e;
+                                }
+                            case 1:
+                                try {
+                                    runnable2.run();
+                                    return;
+                                } catch (Exception e2) {
+                                    ((cg3) uu2Var2.a).l(e2);
+                                    return;
+                                }
+                            default:
+                                cg3 cg3Var = (cg3) uu2Var2.a;
+                                try {
+                                    runnable2.run();
+                                    cg3Var.k(null);
+                                    return;
+                                } catch (Exception e3) {
+                                    cg3Var.l(e3);
+                                    return;
+                                }
+                        }
+                    }
+                });
+                break;
+        }
+    }
 }

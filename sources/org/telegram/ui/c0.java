@@ -6,7 +6,7 @@ import android.graphics.RectF;
 import android.view.View;
 import org.telegram.ui.ActionBar.ActionBarPopupWindow$ActionBarPopupWindowLayout;
 
-/* compiled from: r8-map-id-f62e236920763c998eb624a0ee24bec0d616b5d14d253ce5ce80e1d3a8d76c43 */
+/* compiled from: r8-map-id-a1fbd2bd6d1f506293aad2a8b3024b9d8b92e90e827b38a0958e3a1a37fff2c9 */
 /* loaded from: classes2.dex */
 public final class c0 extends ActionBarPopupWindow$ActionBarPopupWindowLayout {
     Path U;
@@ -15,9 +15,9 @@ public final class c0 extends ActionBarPopupWindow$ActionBarPopupWindowLayout {
     public final boolean drawChild(Canvas canvas, View view, long j) {
         canvas.save();
         this.U.rewind();
-        RectF rectF = gl.P;
+        RectF rectF = ol.P;
         rectF.set(view.getLeft(), view.getTop(), view.getRight(), view.getBottom());
-        this.U.addRoundRect(rectF, gl.M(6.0f), gl.M(6.0f), Path.Direction.CW);
+        this.U.addRoundRect(rectF, ol.M(6.0f), ol.M(6.0f), Path.Direction.CW);
         canvas.clipPath(this.U);
         boolean drawChild = super.drawChild(canvas, view, j);
         canvas.restore();

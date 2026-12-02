@@ -1,45 +1,49 @@
 // default package
 
-import android.os.Parcel;
-import android.os.Parcelable;
+import android.os.Build;
 
-/* compiled from: r8-map-id-f62e236920763c998eb624a0ee24bec0d616b5d14d253ce5ce80e1d3a8d76c43 */
-/* loaded from: classes.dex */
-public enum py implements Parcelable {
-    b("none"),
-    /* JADX INFO: Fake field, exist only in values array */
-    EF19("indirect"),
-    /* JADX INFO: Fake field, exist only in values array */
-    EF29("direct");
+/* compiled from: r8-map-id-a1fbd2bd6d1f506293aad2a8b3024b9d8b92e90e827b38a0958e3a1a37fff2c9 */
+/* loaded from: classes2.dex */
+public final class py extends c8d {
+    public final /* synthetic */ wy g;
 
-    public static final Parcelable.Creator<py> CREATOR = new vjd((byte) 10);
-    public final String a;
-
-    py(String str) {
-        this.a = str;
+    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
+    public py(wy wyVar, ty tyVar) {
+        super(tyVar);
+        this.g = wyVar;
     }
 
-    public static py a(String str) {
-        for (py pyVar : values()) {
-            if (str.equals(pyVar.a)) {
-                return pyVar;
-            }
+    @Override // c8d
+    public final void b(p8d p8dVar) {
+        if ((p8dVar.a.c() & 8) != 0) {
+            wy wyVar = this.g;
+            wyVar.U = false;
+            wyVar.b.removeCallbacks(wyVar.V);
         }
-        throw new oy(rw6.o("Attestation conveyance preference ", str, " not supported"));
+        super.b(p8dVar);
     }
 
-    @Override // android.os.Parcelable
-    public final int describeContents() {
-        return 0;
+    @Override // c8d
+    public final void c(p8d p8dVar) {
+        wy wyVar = this.g;
+        ny nyVar = wyVar.V;
+        ty tyVar = wyVar.b;
+        if (Build.VERSION.SDK_INT < 30 || (p8dVar.a.c() & 8) == 0) {
+            return;
+        }
+        wyVar.U = true;
+        tyVar.removeCallbacks(nyVar);
+        tyVar.postDelayed(nyVar, 150L);
     }
 
-    @Override // java.lang.Enum
-    public final String toString() {
-        return this.a;
-    }
-
-    @Override // android.os.Parcelable
-    public final void writeToParcel(Parcel parcel, int i) {
-        parcel.writeString(this.a);
+    @Override // c8d
+    public final jpb e(p8d p8dVar, jpb jpbVar) {
+        if ((p8dVar.a.c() & 8) != 0) {
+            wy wyVar = this.g;
+            wyVar.U = false;
+            wyVar.b.removeCallbacks(wyVar.V);
+        }
+        super.e(p8dVar, jpbVar);
+        return jpbVar;
     }
 }

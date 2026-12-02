@@ -1,14 +1,30 @@
 // default package
 
-import org.telegram.tgnet.TLObject;
+/* compiled from: r8-map-id-a1fbd2bd6d1f506293aad2a8b3024b9d8b92e90e827b38a0958e3a1a37fff2c9 */
+/* loaded from: classes2.dex */
+public final class tr3 extends pl1 {
+    public float[] l;
 
-/* compiled from: r8-map-id-f62e236920763c998eb624a0ee24bec0d616b5d14d253ce5ce80e1d3a8d76c43 */
-/* loaded from: classes.dex */
-public final class tr3 {
-    public TLObject a;
-    public int b;
-    public long c;
-    public boolean d;
-    public boolean e;
-    public String f;
+    @Override // pl1
+    public final void e() {
+        super.e();
+        int size = this.d.size();
+        long j = 0;
+        for (int i = 0; i < size; i++) {
+            long j2 = ((ol1) this.d.get(i)).e;
+            if (j2 > j) {
+                j = j2;
+            }
+        }
+        this.l = new float[size];
+        for (int i2 = 0; i2 < size; i2++) {
+            long j3 = ((ol1) this.d.get(i2)).e;
+            float[] fArr = this.l;
+            if (j == j3) {
+                fArr[i2] = 1.0f;
+            } else {
+                fArr[i2] = j / j3;
+            }
+        }
+    }
 }

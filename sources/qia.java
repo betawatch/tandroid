@@ -1,42 +1,96 @@
 // default package
 
+import android.graphics.Canvas;
+import android.graphics.Matrix;
+import android.graphics.Paint;
 import java.util.ArrayList;
-import org.telegram.tgnet.TLObject;
-import org.telegram.tgnet.TLRPC;
 
-/* compiled from: r8-map-id-f62e236920763c998eb624a0ee24bec0d616b5d14d253ce5ce80e1d3a8d76c43 */
+/* compiled from: r8-map-id-a1fbd2bd6d1f506293aad2a8b3024b9d8b92e90e827b38a0958e3a1a37fff2c9 */
 /* loaded from: classes2.dex */
-public final class qia implements vm3 {
-    public final /* synthetic */ jja a;
+public final class qia {
+    public zf9 a;
+    public tf9 b;
+    public Paint c;
+    public Paint d;
+    public Paint e;
+    public Paint f;
+    public Paint g;
+    public hia h;
+    public float i;
+    public float j;
+    public pia k;
+    public mia l;
+    public ArrayList m;
+    public ArrayList n;
+    public Matrix o;
+    public float[] p;
 
-    public qia(jja jjaVar) {
-        this.a = jjaVar;
+    public static float a(float f, float f2, float f3, float f4, float f5, float f6) {
+        float f7 = f5 - f3;
+        float f8 = f6 - f4;
+        float max = Math.max(Math.min((((f2 - f4) * f8) + ((f - f3) * f7)) / ((f8 * f8) + (f7 * f7)), 1.0f), 0.0f);
+        float f9 = ((f7 * max) + f3) - f;
+        float f10 = ((max * f8) + f4) - f2;
+        return (float) Math.sqrt((f10 * f10) + (f9 * f9));
     }
 
-    @Override // vm3
-    public final void a(fl6 fl6Var, ArrayList arrayList) {
-        int i = 0;
-        while (i < arrayList.size()) {
-            TLObject tLObject = ((wm3) arrayList.get(i)).a;
-            if ((tLObject instanceof TLRPC.Chat) && !ae2.B((TLRPC.Chat) tLObject)) {
-                arrayList.remove(i);
-                i--;
+    public final void b(Canvas canvas, gsa gsaVar, pia piaVar) {
+        float width = (piaVar.d / gsaVar.a) * canvas.getWidth();
+        float height = (piaVar.e / gsaVar.b) * canvas.getHeight();
+        float M = ol.M(5.0f);
+        boolean z = piaVar.a;
+        canvas.drawCircle(width, height, M, z ? this.d : this.f);
+        canvas.drawCircle((piaVar.d / gsaVar.a) * canvas.getWidth(), (piaVar.e / gsaVar.b) * canvas.getHeight(), ol.M(5.0f), z ? this.e : this.g);
+    }
+
+    public final void c(float f, float f2, boolean z) {
+        float[] fArr = this.p;
+        fArr[0] = f;
+        fArr[1] = f2;
+        d(z);
+    }
+
+    public final void d(boolean z) {
+        float[] fArr = this.p;
+        hia hiaVar = this.h;
+        if (hiaVar != null) {
+            float f = hiaVar.h;
+            if (f != 0.0f) {
+                float f2 = fArr[0] - hiaVar.b;
+                fArr[0] = f2;
+                fArr[1] = fArr[1] - hiaVar.c;
+                double d = f * (z ? -1 : 1);
+                float cos = (float) ((Math.cos(d) * f2) - (Math.sin(d) * fArr[1]));
+                float d2 = (float) op8.d(d, fArr[1], Math.sin(d) * fArr[0]);
+                hia hiaVar2 = this.h;
+                fArr[0] = cos + hiaVar2.b;
+                fArr[1] = d2 + hiaVar2.c;
             }
-            i++;
         }
-        jja jjaVar = this.a;
-        jjaVar.v2 = arrayList;
-        for (int i2 = 0; i2 < jjaVar.v2.size(); i2++) {
-            wm3 wm3Var = (wm3) jjaVar.v2.get(i2);
-            TLObject tLObject2 = wm3Var.a;
-            if (tLObject2 instanceof TLRPC.User) {
-                fg7.s1(jjaVar.a).i4((TLRPC.User) wm3Var.a, true, false);
-            } else if (tLObject2 instanceof TLRPC.Chat) {
-                fg7.s1(jjaVar.a).a4((TLRPC.Chat) wm3Var.a, true);
-            } else if (tLObject2 instanceof TLRPC.EncryptedChat) {
-                fg7.s1(jjaVar.a).f4((TLRPC.EncryptedChat) wm3Var.a, true);
-            }
+    }
+
+    public final void e() {
+        hia hiaVar;
+        zf9 zf9Var = this.a;
+        if (zf9Var == null || zf9Var.getPainting() == null || (hiaVar = this.h) == null) {
+            return;
         }
-        jjaVar.D1.f();
+        hiaVar.f = zf9Var.getCurrentWeight();
+        m28 painting = zf9Var.getPainting();
+        hia hiaVar2 = this.h;
+        int currentColor = zf9Var.getCurrentColor();
+        if (hiaVar2 == null) {
+            painting.getClass();
+        } else if (painting.r != null) {
+            painting.f.f(new ea5((Object) painting, (Object) hiaVar2, currentColor, (byte) 22));
+        }
+        this.m.clear();
+        this.n.clear();
+        this.h = null;
+        yf9 yf9Var = zf9Var.a;
+        if (yf9Var != null) {
+            yf9Var.v();
+        }
+        zf9Var.e.z = true;
     }
 }

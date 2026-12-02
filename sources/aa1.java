@@ -1,28 +1,29 @@
 // default package
 
-/* compiled from: r8-map-id-f62e236920763c998eb624a0ee24bec0d616b5d14d253ce5ce80e1d3a8d76c43 */
-/* loaded from: classes2.dex */
-public final /* synthetic */ class aa1 implements Runnable {
-    public final /* synthetic */ byte a;
-    public final /* synthetic */ ca1 b;
+import android.animation.Animator;
+import android.animation.AnimatorListenerAdapter;
+import java.util.concurrent.atomic.AtomicBoolean;
 
-    public /* synthetic */ aa1(ca1 ca1Var, byte b) {
-        this.a = b;
-        this.b = ca1Var;
+/* compiled from: r8-map-id-a1fbd2bd6d1f506293aad2a8b3024b9d8b92e90e827b38a0958e3a1a37fff2c9 */
+/* loaded from: classes2.dex */
+public final class aa1 extends AnimatorListenerAdapter {
+    public final /* synthetic */ AtomicBoolean a;
+    public final /* synthetic */ na6 b;
+    public final /* synthetic */ String c;
+
+    public aa1(AtomicBoolean atomicBoolean, na6 na6Var, String str) {
+        this.a = atomicBoolean;
+        this.b = na6Var;
+        this.c = str;
     }
 
-    @Override // java.lang.Runnable
-    public final void run() {
-        byte b = this.a;
-        ca1 ca1Var = this.b;
-        switch (b) {
-            case 0:
-                ca1Var.x = false;
-                ca1Var.c();
-                break;
-            default:
-                ca1Var.a.setVisibility(4);
-                break;
+    @Override // android.animation.AnimatorListenerAdapter, android.animation.Animator.AnimatorListener
+    public final void onAnimationEnd(Animator animator) {
+        AtomicBoolean atomicBoolean = this.a;
+        if (atomicBoolean.get()) {
+            return;
         }
+        atomicBoolean.set(true);
+        this.b.setText(this.c);
     }
 }

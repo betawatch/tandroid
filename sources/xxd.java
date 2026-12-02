@@ -1,99 +1,59 @@
 // default package
 
-import android.content.Intent;
-import android.os.Bundle;
-import java.io.FileDescriptor;
-import java.io.PrintWriter;
-import java.util.Iterator;
-import java.util.Map;
-import java.util.WeakHashMap;
+import java.util.concurrent.Executor;
+import java.util.concurrent.TimeUnit;
+import java.util.logging.Level;
 
-/* compiled from: r8-map-id-f62e236920763c998eb624a0ee24bec0d616b5d14d253ce5ce80e1d3a8d76c43 */
+/* compiled from: r8-map-id-a1fbd2bd6d1f506293aad2a8b3024b9d8b92e90e827b38a0958e3a1a37fff2c9 */
 /* loaded from: classes.dex */
-public final class xxd extends fr4 implements i66 {
-    public static final WeakHashMap m0 = new WeakHashMap();
-    public final fj8 l0 = new fj8();
+public final class xxd implements iyd {
+    public static final g66 b = new g66(xxd.class, (byte) 3);
+    public final Object a;
 
-    @Override // fr4
-    public final void A() {
-        this.V = true;
-        fj8 fj8Var = this.l0;
-        fj8Var.a = (byte) 5;
-        Iterator it = ((Map) fj8Var.b).values().iterator();
-        while (it.hasNext()) {
-            ((e66) it.next()).onDestroy();
+    public xxd(Object obj) {
+        this.a = obj;
+    }
+
+    @Override // iyd
+    public final void c(Runnable runnable, Executor executor) {
+        if (executor == null) {
+            h7d.j("Executor was null.");
+            return;
+        }
+        try {
+            executor.execute(runnable);
+        } catch (Exception e) {
+            b.c().logp(Level.SEVERE, "com.google.common.util.concurrent.ImmediateFuture", "addListener", jg4.q("RuntimeException while executing runnable ", runnable.toString(), " with executor ", String.valueOf(executor)), (Throwable) e);
         }
     }
 
-    @Override // fr4
-    public final void F() {
-        this.V = true;
-        fj8 fj8Var = this.l0;
-        fj8Var.a = (byte) 3;
-        Iterator it = ((Map) fj8Var.b).values().iterator();
-        while (it.hasNext()) {
-            ((e66) it.next()).onResume();
-        }
+    @Override // java.util.concurrent.Future
+    public final boolean cancel(boolean z) {
+        return false;
     }
 
-    @Override // fr4
-    public final void G(Bundle bundle) {
-        this.l0.c(bundle);
+    @Override // java.util.concurrent.Future
+    public final Object get(long j, TimeUnit timeUnit) {
+        timeUnit.getClass();
+        return this.a;
     }
 
-    @Override // fr4
-    public final void H() {
-        this.V = true;
-        fj8 fj8Var = this.l0;
-        fj8Var.a = (byte) 2;
-        Iterator it = ((Map) fj8Var.b).values().iterator();
-        while (it.hasNext()) {
-            ((e66) it.next()).onStart();
-        }
+    @Override // java.util.concurrent.Future
+    public final boolean isCancelled() {
+        return false;
     }
 
-    @Override // fr4
-    public final void I() {
-        this.V = true;
-        fj8 fj8Var = this.l0;
-        fj8Var.a = (byte) 4;
-        Iterator it = ((Map) fj8Var.b).values().iterator();
-        while (it.hasNext()) {
-            ((e66) it.next()).onStop();
-        }
+    @Override // java.util.concurrent.Future
+    public final boolean isDone() {
+        return true;
     }
 
-    @Override // i66
-    public final void a(String str, e66 e66Var) {
-        this.l0.a(str, e66Var);
+    public final String toString() {
+        return super.toString() + "[status=SUCCESS, result=[" + this.a.toString() + "]]";
     }
 
-    @Override // i66
-    public final e66 b(Class cls, String str) {
-        return (e66) cls.cast(((Map) this.l0.b).get(str));
-    }
-
-    @Override // fr4
-    public final void i(String str, FileDescriptor fileDescriptor, PrintWriter printWriter, String[] strArr) {
-        super.i(str, fileDescriptor, printWriter, strArr);
-        Iterator it = ((Map) this.l0.b).values().iterator();
-        while (it.hasNext()) {
-            ((e66) it.next()).dump(str, fileDescriptor, printWriter, strArr);
-        }
-    }
-
-    @Override // fr4
-    public final void x(int i, int i2, Intent intent) {
-        super.x(i, i2, intent);
-        Iterator it = ((Map) this.l0.b).values().iterator();
-        while (it.hasNext()) {
-            ((e66) it.next()).onActivityResult(i, i2, intent);
-        }
-    }
-
-    @Override // fr4
-    public final void z(Bundle bundle) {
-        super.z(bundle);
-        this.l0.b(bundle);
+    @Override // java.util.concurrent.Future
+    public final Object get() {
+        return this.a;
     }
 }

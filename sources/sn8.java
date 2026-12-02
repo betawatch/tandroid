@@ -1,230 +1,71 @@
 // default package
 
-import android.view.View;
-import java.util.ArrayList;
-import org.telegram.tgnet.TLRPC;
-import org.telegram.tgnet.tl.TL_stories;
-import org.telegram.ui.PopupNotificationActivity;
+import android.app.Activity;
+import org.telegram.messenger.beta.R;
+import org.telegram.tgnet.ConnectionsManager;
+import org.telegram.tgnet.tl.TL_stats;
 
-/* compiled from: r8-map-id-f62e236920763c998eb624a0ee24bec0d616b5d14d253ce5ce80e1d3a8d76c43 */
+/* compiled from: r8-map-id-a1fbd2bd6d1f506293aad2a8b3024b9d8b92e90e827b38a0958e3a1a37fff2c9 */
 /* loaded from: classes2.dex */
-public final class sn8 implements mz1 {
-    public final /* synthetic */ PopupNotificationActivity a;
+public final class sn8 extends lz0 {
+    public lfc O1;
+    public final b7b P1;
+    public boolean Q1;
+    public int R1;
 
-    public sn8(PopupNotificationActivity popupNotificationActivity) {
-        this.a = popupNotificationActivity;
+    public sn8(Activity activity, stb stbVar, TL_stats.TL_statsPollStats tL_statsPollStats) {
+        super(activity, null, true, false, 2, stbVar);
+        o0(xtb.v0(xtb.a7, stbVar));
+        this.w = true;
+        this.h = false;
+        this.B1 = false;
+        this.A1 = ol.M(12.0f);
+        this.P1 = p7b.g0(tL_statsPollStats.votes_graph, pf6.M0(2131746833, null), 2, false);
+        mc9 mc9Var = this.j1;
+        int i = this.s0;
+        mc9Var.setPadding(i, 0, i, ol.n);
+        this.j1.setClipToPadding(false);
+        this.j1.setSections(true);
+        r6 w = this.k1.w();
+        w.a(-1, R.drawable.ic_close_white);
+        w.setTranslationX(-ol.M(5.0f));
+        this.O1.O(false);
     }
 
-    @Override // mz1
-    public final int B0() {
-        return 0;
+    public static int T0(int i, long j, int i2, y0 y0Var) {
+        TL_stats.TL_statsGetPollStats tL_statsGetPollStats = new TL_stats.TL_statsGetPollStats();
+        tL_statsGetPollStats.peer = zg7.s1(i).j1(j);
+        tL_statsGetPollStats.msg_id = i2;
+        byte b = 0;
+        return ConnectionsManager.getInstance(i).sendRequestTyped(tL_statsGetPollStats, new pc(b), new rn8(y0Var, b));
     }
 
-    @Override // mz1
-    public final TL_stories.StoryItem C0() {
-        return null;
+    @Override // lz0
+    public final lc9 B0(mc9 mc9Var) {
+        lfc lfcVar = new lfc(mc9Var, getContext(), this.a, 0, true, new zw4((Object) this, (byte) 29), this.H0);
+        this.O1 = lfcVar;
+        lfcVar.r = false;
+        return lfcVar;
     }
 
-    @Override // mz1
-    public final boolean E0(long j) {
-        return false;
+    @Override // lz0
+    public final CharSequence E0() {
+        return pf6.M0(2131746834, null);
     }
 
-    @Override // mz1
-    public final boolean G0() {
-        return false;
-    }
-
-    @Override // mz1
-    public final dv1 J() {
-        return null;
-    }
-
-    @Override // mz1
-    public final boolean K0() {
-        return false;
-    }
-
-    @Override // mz1
-    public final boolean b0() {
-        return true;
-    }
-
-    @Override // mz1
-    public final boolean d1() {
-        return false;
-    }
-
-    @Override // mz1
-    public final boolean i() {
-        return false;
-    }
-
-    @Override // mz1
-    public final int j() {
-        return 0;
-    }
-
-    @Override // mz1
-    public final void j1() {
-        PopupNotificationActivity popupNotificationActivity = this.a;
-        z77 z77Var = popupNotificationActivity.R;
-        if (z77Var != null) {
-            fg7.s1(z77Var.K1).P4(0, popupNotificationActivity.L, z77.B0(popupNotificationActivity.R.k), 0L, null);
+    @Override // ky0
+    public final void l0() {
+        super.l0();
+        try {
+            int v0 = xtb.v0(xtb.a7, this.H0);
+            if (this.Q1 && v0 == this.R1) {
+                return;
+            }
+            this.Q1 = true;
+            this.R1 = v0;
+            o0(v0);
+        } catch (Exception e) {
+            ve4.g(e, true);
         }
-    }
-
-    @Override // mz1
-    public final TLRPC.Peer k() {
-        return null;
-    }
-
-    @Override // mz1
-    public final void w(CharSequence charSequence, boolean z, int i, int i2, long j) {
-        PopupNotificationActivity popupNotificationActivity = this.a;
-        ArrayList arrayList = popupNotificationActivity.b0;
-        if (popupNotificationActivity.R == null) {
-            return;
-        }
-        int i3 = popupNotificationActivity.T;
-        if (i3 >= 0 && i3 < arrayList.size()) {
-            arrayList.remove(popupNotificationActivity.T);
-        }
-        fg7.s1(popupNotificationActivity.R.K1).r3(z77.B0(popupNotificationActivity.R.k), popupNotificationActivity.R.e1(), Math.max(0, popupNotificationActivity.R.e1()), popupNotificationActivity.R.k.date, true, 0L, 0, true, 0);
-        popupNotificationActivity.R = null;
-        popupNotificationActivity.f();
-    }
-
-    @Override // mz1
-    public final TLRPC.TL_channels_sendAsPeers x() {
-        return null;
-    }
-
-    @Override // mz1
-    public final void A1() {
-    }
-
-    @Override // mz1
-    public final void B() {
-    }
-
-    @Override // mz1
-    public final void G1() {
-    }
-
-    @Override // mz1
-    public final void H1() {
-    }
-
-    @Override // mz1
-    public final void I() {
-    }
-
-    @Override // mz1
-    public final void I0() {
-    }
-
-    @Override // mz1
-    public final void L() {
-    }
-
-    @Override // mz1
-    public final void O0() {
-    }
-
-    @Override // mz1
-    public final void R1() {
-    }
-
-    @Override // mz1
-    public final void W0() {
-    }
-
-    @Override // mz1
-    public final void Y0() {
-    }
-
-    @Override // mz1
-    public final void a() {
-    }
-
-    @Override // mz1
-    public final void c0() {
-    }
-
-    @Override // mz1
-    public final void e() {
-    }
-
-    @Override // mz1
-    public final void e1() {
-    }
-
-    @Override // mz1
-    public final void f0() {
-    }
-
-    @Override // mz1
-    public final void n() {
-    }
-
-    @Override // mz1
-    public final void n0() {
-    }
-
-    @Override // mz1
-    public final void r() {
-    }
-
-    @Override // mz1
-    public final void s1() {
-    }
-
-    @Override // mz1
-    public final void v() {
-    }
-
-    @Override // mz1
-    public final void C(boolean z) {
-    }
-
-    @Override // mz1
-    public final void E1(boolean z) {
-    }
-
-    @Override // mz1
-    public final void c1(CharSequence charSequence) {
-    }
-
-    @Override // mz1
-    public final void o(float f) {
-    }
-
-    @Override // mz1
-    public final void p(boolean z) {
-    }
-
-    @Override // mz1
-    public final void v1(int i) {
-    }
-
-    @Override // mz1
-    public final void z0(int i) {
-    }
-
-    @Override // mz1
-    public final void y(float f, int i) {
-    }
-
-    @Override // mz1
-    public final void H0(CharSequence charSequence, boolean z, boolean z2) {
-    }
-
-    @Override // mz1
-    public final void a1(View view, CharSequence charSequence, boolean z) {
-    }
-
-    @Override // mz1
-    public final void F1(int i, int i2, int i3, long j, long j2, boolean z) {
     }
 }

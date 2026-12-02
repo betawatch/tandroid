@@ -1,19 +1,87 @@
 // default package
 
-/* compiled from: r8-map-id-f62e236920763c998eb624a0ee24bec0d616b5d14d253ce5ce80e1d3a8d76c43 */
-/* loaded from: classes.dex */
-public final class zae implements hv7 {
-    public static final zae a = new zae();
+import java.lang.reflect.InvocationTargetException;
+import java.util.ArrayList;
+import java.util.Arrays;
+import java.util.Collection;
+import java.util.Iterator;
+import java.util.ServiceConfigurationError;
+import java.util.logging.Level;
+import java.util.logging.Logger;
 
-    static {
-        psb.z(psb.q(rsd.class, psb.u(psb.q(rsd.class, psb.u(psb.q(rsd.class, psb.u(psb.q(rsd.class, new lqd(1)), 2)), 3)), 4)));
+/* compiled from: r8-map-id-a1fbd2bd6d1f506293aad2a8b3024b9d8b92e90e827b38a0958e3a1a37fff2c9 */
+/* loaded from: classes.dex */
+public abstract class zae {
+    public static final zj2 a(bea beaVar) {
+        beaVar.getClass();
+        if (beaVar instanceof cea) {
+            return a(((cea) beaVar).a);
+        }
+        return null;
     }
 
-    @Override // t44
-    public final /* synthetic */ void a(Object obj, Object obj2) {
-        if (obj != null) {
-            throw new ClassCastException();
+    public static w8e b() {
+        String str;
+        ClassLoader classLoader = zae.class.getClassLoader();
+        if (w8e.class.equals(w8e.class)) {
+            str = "com.google.protobuf.BlazeGeneratedExtensionRegistryLiteLoader";
+        } else {
+            if (!w8e.class.getPackage().equals(zae.class.getPackage())) {
+                of6.i(w8e.class.getName());
+                return null;
+            }
+            str = w8e.class.getPackage().getName() + ".BlazeGenerated" + w8e.class.getSimpleName() + "Loader";
         }
-        throw null;
+        try {
+            try {
+                try {
+                    wt2.u(Class.forName(str, true, classLoader).getConstructor(null).newInstance(null));
+                    throw null;
+                } catch (IllegalAccessException e) {
+                    throw new IllegalStateException(e);
+                } catch (InstantiationException e2) {
+                    throw new IllegalStateException(e2);
+                }
+            } catch (NoSuchMethodException e3) {
+                throw new IllegalStateException(e3);
+            } catch (InvocationTargetException e4) {
+                throw new IllegalStateException(e4);
+            }
+        } catch (ClassNotFoundException unused) {
+            try {
+                Iterator it = Arrays.asList(new zae[0]).iterator();
+                ArrayList arrayList = new ArrayList();
+                while (it.hasNext()) {
+                    try {
+                        if (it.next() == null) {
+                            throw null;
+                        }
+                        throw new ClassCastException();
+                    } catch (ServiceConfigurationError e5) {
+                        Logger.getLogger(l7e.class.getName()).logp(Level.SEVERE, "com.google.protobuf.GeneratedExtensionRegistryLoader", "load", "Unable to load ".concat(w8e.class.getSimpleName()), (Throwable) e5);
+                    }
+                }
+                if (arrayList.size() == 1) {
+                    return (w8e) arrayList.get(0);
+                }
+                if (arrayList.size() == 0) {
+                    return null;
+                }
+                try {
+                    return (w8e) w8e.class.getMethod("combine", Collection.class).invoke(null, arrayList);
+                } catch (IllegalAccessException e6) {
+                    cqa.k(e6);
+                    return null;
+                } catch (NoSuchMethodException e7) {
+                    cqa.k(e7);
+                    return null;
+                } catch (InvocationTargetException e8) {
+                    cqa.k(e8);
+                    return null;
+                }
+            } catch (Throwable th) {
+                throw new ServiceConfigurationError(th.getMessage(), th);
+            }
+        }
     }
 }

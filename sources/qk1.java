@@ -1,49 +1,27 @@
 // default package
 
-/* compiled from: r8-map-id-f62e236920763c998eb624a0ee24bec0d616b5d14d253ce5ce80e1d3a8d76c43 */
+/* compiled from: r8-map-id-a1fbd2bd6d1f506293aad2a8b3024b9d8b92e90e827b38a0958e3a1a37fff2c9 */
 /* loaded from: classes.dex */
-public final class qk1 extends pk1 {
-    public final /* synthetic */ byte a;
-    public final char b;
+public final class qk1 {
+    public static final pk1 b = new pk1();
+    public final Object a;
 
-    public /* synthetic */ qk1(char c, byte b) {
-        this.a = b;
-        this.b = c;
-    }
-
-    @Override // tk1
-    public final boolean b(char c) {
-        switch (this.a) {
-            case 0:
-                if (c == this.b) {
-                }
-                break;
-            default:
-                if (c != this.b) {
-                }
-                break;
+    public final boolean equals(Object obj) {
+        if (obj instanceof qk1) {
+            return this.a.equals(((qk1) obj).a);
         }
         return false;
     }
 
-    @Override // pk1, tk1
-    public final tk1 c() {
-        switch (this.a) {
-            case 0:
-                return new qk1(this.b, (byte) 1);
-            default:
-                return new qk1(this.b, (byte) 0);
-        }
+    public final int hashCode() {
+        return this.a.hashCode();
     }
 
     public final String toString() {
-        byte b = this.a;
-        char c = this.b;
-        switch (b) {
-            case 0:
-                return "CharMatcher.is('" + tk1.d(c) + "')";
-            default:
-                return "CharMatcher.isNot('" + tk1.d(c) + "')";
+        Object obj = this.a;
+        if (obj instanceof ok1) {
+            return ((ok1) obj).toString();
         }
+        return "Value(" + obj + ')';
     }
 }

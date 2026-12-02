@@ -1,47 +1,54 @@
 // default package
 
-import android.view.KeyEvent;
+import android.content.Context;
+import android.graphics.PorterDuff;
+import android.view.View;
+import android.widget.FrameLayout;
+import android.widget.ImageView;
+import org.telegram.tgnet.TLObject;
 
-/* compiled from: r8-map-id-f62e236920763c998eb624a0ee24bec0d616b5d14d253ce5ce80e1d3a8d76c43 */
+/* compiled from: r8-map-id-a1fbd2bd6d1f506293aad2a8b3024b9d8b92e90e827b38a0958e3a1a37fff2c9 */
 /* loaded from: classes2.dex */
-public final /* synthetic */ class e86 implements ed, k8 {
-    public final /* synthetic */ byte a;
-    public final /* synthetic */ l86 b;
+public final class e86 extends FrameLayout {
+    public final ImageView a;
+    public final ura b;
+    public final gp0 c;
+    public final ura d;
+    public d86 e;
+    public c86 f;
 
-    public /* synthetic */ e86(l86 l86Var, byte b) {
-        this.a = b;
-        this.b = l86Var;
+    public e86(j86 j86Var, Context context, stb stbVar) {
+        super(context);
+        int i = j86.N2;
+        int i2 = j86Var.s0;
+        setPadding(i2, 0, i2, 0);
+        ImageView imageView = new ImageView(context);
+        this.a = imageView;
+        imageView.setScaleType(ImageView.ScaleType.FIT_CENTER);
+        vub.s(imageView, xtb.Ck, stbVar, PorterDuff.Mode.SRC_IN);
+        addView(imageView, tye.d(24, 24.0f, (pf6.a0 ? 5 : 3) | 16, 24.0f, 0.0f, 24.0f, 0.0f));
+        ura uraVar = new ura(context);
+        this.b = uraVar;
+        uraVar.setWidthWrapContent(true);
+        vub.W(uraVar, xtb.j5, stbVar);
+        uraVar.setTextSize(14);
+        boolean z = pf6.a0;
+        addView(uraVar, tye.d(-2, -2.0f, (z ? 5 : 3) | 16, z ? 30.0f : 60.0f, 0.0f, z ? 60.0f : 30.0f, 0.0f));
+        ura uraVar2 = new ura(context);
+        this.d = uraVar2;
+        uraVar2.setTextColor(-1);
+        uraVar2.setWidthWrapContent(true);
+        uraVar2.setTypeface(ol.o());
+        uraVar2.setTextSize(14);
+        gp0 gp0Var = new gp0(this, context, stbVar);
+        this.c = gp0Var;
+        gp0Var.setWillNotDraw(false);
+        gp0Var.addView(uraVar2, tye.e(-2, -2, 17));
+        addView(gp0Var, tye.c(-1.0f, -1));
     }
 
-    @Override // k8
-    public final void m(KeyEvent keyEvent) {
-        if (keyEvent.getKeyCode() == 4 && keyEvent.getRepeatCount() == 0) {
-            l86 l86Var = this.b;
-            if (l86Var.s.isShowing()) {
-                l86Var.s.d(true);
-            }
-        }
-    }
-
-    @Override // ed
-    public final void r(hd hdVar, int i) {
-        byte b = this.a;
-        l86 l86Var = this.b;
-        switch (b) {
-            case 0:
-                k86 k86Var = l86Var.r;
-                if (k86Var != null) {
-                    k86Var.i();
-                    break;
-                }
-                break;
-            default:
-                k86 k86Var2 = l86Var.r;
-                if (k86Var2 != null) {
-                    k86Var2.e();
-                    break;
-                }
-                break;
-        }
+    @Override // android.widget.FrameLayout, android.view.View
+    public final void onMeasure(int i, int i2) {
+        super.onMeasure(i, View.MeasureSpec.makeMeasureSpec(ol.M(this.f != null ? 49.0f : 36.0f), TLObject.FLAG_30));
     }
 }

@@ -1,38 +1,56 @@
 // default package
 
-import android.animation.ValueAnimator;
-import org.telegram.ui.Components.r;
+import java.util.regex.Pattern;
 
-/* compiled from: r8-map-id-f62e236920763c998eb624a0ee24bec0d616b5d14d253ce5ce80e1d3a8d76c43 */
-/* loaded from: classes2.dex */
-public final /* synthetic */ class qt5 implements ValueAnimator.AnimatorUpdateListener {
-    public final /* synthetic */ byte a;
-    public final /* synthetic */ r b;
+/* compiled from: r8-map-id-a1fbd2bd6d1f506293aad2a8b3024b9d8b92e90e827b38a0958e3a1a37fff2c9 */
+/* loaded from: classes.dex */
+public abstract class qt5 {
+    public fp6 a;
+    public ym6 b;
+    public String c;
+    public int d;
 
-    public /* synthetic */ qt5(r rVar, byte b) {
-        this.a = b;
-        this.b = rVar;
+    public final String a(Pattern pattern) {
+        fp6 fp6Var = this.a;
+        fp6Var.g = this.d;
+        String c = fp6Var.c(pattern);
+        this.d = this.a.g;
+        return c;
     }
 
-    @Override // android.animation.ValueAnimator.AnimatorUpdateListener
-    public final void onAnimationUpdate(ValueAnimator valueAnimator) {
-        byte b = this.a;
-        r rVar = this.b;
-        switch (b) {
-            case 0:
-                float floatValue = ((Float) valueAnimator.getAnimatedValue()).floatValue() * rVar.getMeasuredHeight() * 0.5f;
-                rVar.z0 = floatValue;
-                rVar.w.setTranslationY(floatValue + rVar.y0);
-                break;
-            default:
-                float floatValue2 = ((Float) valueAnimator.getAnimatedValue()).floatValue();
-                rVar.B0 = floatValue2;
-                du9 du9Var = rVar.Q;
-                if (du9Var != null) {
-                    du9Var.y(floatValue2);
-                    break;
-                }
-                break;
+    public ym6 b() {
+        String a = a(rb0.e);
+        String str = null;
+        byte b = 1;
+        if (a != null) {
+            String n = wt2.n(1, 1, a);
+            yp5 yp5Var = new yp5("mailto:".concat(n), str, b);
+            yp5Var.b(new oqb(n));
+            return yp5Var;
         }
+        String a2 = a(rb0.f);
+        if (a2 == null) {
+            return null;
+        }
+        String n2 = wt2.n(1, 1, a2);
+        yp5 yp5Var2 = new yp5(n2, str, b);
+        yp5Var2.b(new oqb(n2));
+        return yp5Var2;
+    }
+
+    public char c() {
+        return '<';
+    }
+
+    public final void d() {
+        fp6 fp6Var = this.a;
+        fp6Var.g = this.d;
+        fp6Var.c(fp6.k);
+        this.d = this.a.g;
+    }
+
+    public final oqb e(String str) {
+        this.a.getClass();
+        return new oqb(str);
     }
 }

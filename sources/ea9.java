@@ -1,24 +1,53 @@
 // default package
 
-import android.view.View;
-import org.telegram.tgnet.TLObject;
-import org.telegram.ui.ActionBar.e;
+import org.telegram.messenger.ImageReceiver;
+import org.telegram.tgnet.TLRPC;
 
-/* compiled from: r8-map-id-f62e236920763c998eb624a0ee24bec0d616b5d14d253ce5ce80e1d3a8d76c43 */
+/* compiled from: r8-map-id-a1fbd2bd6d1f506293aad2a8b3024b9d8b92e90e827b38a0958e3a1a37fff2c9 */
 /* loaded from: classes2.dex */
-public final class ea9 extends vec {
-    public final /* synthetic */ int n3;
+public final class ea9 extends da9 {
+    public final /* synthetic */ ga9 g0;
 
     /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
-    public ea9(e eVar, da9 da9Var, int i) {
-        super(eVar, da9Var, null, null);
-        this.n3 = i;
+    public ea9(ga9 ga9Var, da9 da9Var, TLRPC.ReactionCount reactionCount, boolean z) {
+        super(da9Var, ga9Var.l, ga9Var.w, reactionCount, z, ga9Var.y);
+        this.g0 = ga9Var;
     }
 
-    @Override // ub9, androidx.recyclerview.widget.RecyclerView, android.view.View
-    public final void onMeasure(int i, int i2) {
-        int min = Math.min(gl.M(220.0f), View.MeasureSpec.getSize(i));
-        View.MeasureSpec.getSize(i2);
-        super.onMeasure(View.MeasureSpec.makeMeasureSpec(min, TLObject.FLAG_30), View.MeasureSpec.makeMeasureSpec(gl.M(bze.b(this.n3, 1, 5) * 48), TLObject.FLAG_30));
+    @Override // da9
+    public final float j() {
+        return this.g0.a;
+    }
+
+    @Override // da9
+    public final ImageReceiver k() {
+        return (ImageReceiver) this.g0.E.get(this.r);
+    }
+
+    @Override // da9
+    public final boolean l() {
+        return this.g0.x.O3();
+    }
+
+    @Override // da9
+    public final boolean m() {
+        ga9 ga9Var = this.g0;
+        int e1 = ga9Var.x.e1();
+        long c1 = ga9Var.x.c1();
+        ba9 ba9Var = ba9.B;
+        if (ba9Var == null) {
+            return false;
+        }
+        int i = ba9Var.a;
+        if (i != 2 && i != 0) {
+            return false;
+        }
+        long j = ba9Var.o;
+        return ((j != 0 && c1 == j) || e1 == ba9Var.n) && ba9Var.p.equals(this.r);
+    }
+
+    @Override // da9
+    public final void n() {
+        this.g0.E.remove(this.r);
     }
 }

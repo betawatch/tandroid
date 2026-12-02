@@ -1,47 +1,74 @@
 // default package
 
-import java.util.concurrent.CountDownLatch;
-import org.telegram.tgnet.TLRPC;
+import android.os.SystemClock;
+import org.telegram.ui.ActionBar.e;
 
-/* compiled from: r8-map-id-f62e236920763c998eb624a0ee24bec0d616b5d14d253ce5ce80e1d3a8d76c43 */
-/* loaded from: classes.dex */
-public final /* synthetic */ class gd4 implements Runnable {
-    public final /* synthetic */ ud4 a;
-    public final /* synthetic */ ed4[] b;
-    public final /* synthetic */ TLRPC.Document c;
-    public final /* synthetic */ iq5 d;
-    public final /* synthetic */ Object e;
-    public final /* synthetic */ int f;
-    public final /* synthetic */ fd4 h;
-    public final /* synthetic */ long n;
-    public final /* synthetic */ boolean r;
-    public final /* synthetic */ int s;
-    public final /* synthetic */ CountDownLatch w;
+/* compiled from: r8-map-id-a1fbd2bd6d1f506293aad2a8b3024b9d8b92e90e827b38a0958e3a1a37fff2c9 */
+/* loaded from: classes2.dex */
+public final class gd4 {
+    public final qc4 a;
+    public zc4 b;
+    public long c;
+    public boolean d;
+    public boolean e;
+    public boolean f;
+    public e g;
 
-    public /* synthetic */ gd4(ud4 ud4Var, ed4[] ed4VarArr, TLRPC.Document document, iq5 iq5Var, Object obj, int i, fd4 fd4Var, long j, boolean z, int i2, CountDownLatch countDownLatch) {
-        this.a = ud4Var;
-        this.b = ed4VarArr;
-        this.c = document;
-        this.d = iq5Var;
-        this.e = obj;
-        this.f = i;
-        this.h = fd4Var;
-        this.n = j;
-        this.r = z;
-        this.s = i2;
-        this.w = countDownLatch;
+    public gd4(xt3 xt3Var, qc4 qc4Var) {
+        this.a = qc4Var;
     }
 
-    @Override // java.lang.Runnable
-    public final void run() {
-        TLRPC.Document document = this.c;
-        iq5 iq5Var = this.d;
-        String str = null;
-        TLRPC.TL_fileLocationToBeDeprecated tL_fileLocationToBeDeprecated = (document != null || iq5Var == null) ? null : iq5Var.f;
-        if (document == null && iq5Var != null) {
-            str = "mp4";
+    public final void a(zc4 zc4Var, boolean z, boolean z2) {
+        b();
+        this.b = zc4Var;
+        this.c = SystemClock.uptimeMillis();
+        this.d = z;
+        this.e = z && z2;
+        this.g = null;
+        this.f = true;
+    }
+
+    public final void b() {
+        zc4 zc4Var = this.b;
+        if (zc4Var != null) {
+            this.b = null;
+            Integer valueOf = this.e ? Integer.valueOf((int) (SystemClock.uptimeMillis() - this.c)) : null;
+            String str = this.a.b;
+            if (zc4Var == wc4.h) {
+                wc4.h = null;
+            }
+            zc4Var.i = valueOf;
+            if (str != null) {
+                wc4.e.postRunnable(new pc4(str, zc4Var, (byte) 0));
+            }
         }
-        this.b[0] = this.a.a0(document, null, null, tL_fileLocationToBeDeprecated, iq5Var, this.e, str, (document != null || iq5Var == null) ? 0L : iq5Var.r, this.f, this.h, this.n, this.r, this.s);
-        this.w.countDown();
+    }
+
+    public final void c(boolean z, boolean z2, boolean z3, e eVar) {
+        boolean z4 = false;
+        boolean z5 = this.b != null && SystemClock.uptimeMillis() - this.c >= 3600000;
+        zc4 zc4Var = this.b;
+        if (zc4Var != null && (!z || z5)) {
+            this.e = true;
+        }
+        if (zc4Var != null && !z && this.g == null) {
+            this.g = eVar;
+        }
+        e eVar2 = this.g;
+        if (eVar2 != null && eVar != eVar2) {
+            z4 = true;
+        }
+        if (zc4Var != null && this.e && (z5 || (!this.d ? !((!z2 || this.f) && !z4) : !z3))) {
+            b();
+        }
+        this.f = z2;
+    }
+
+    public final void d(long j) {
+        if (this.b != null) {
+            if (!(this.d && this.e) && j >= this.c + 1000) {
+                b();
+            }
+        }
     }
 }

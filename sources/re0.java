@@ -1,57 +1,44 @@
 // default package
 
-import android.content.Context;
-import android.text.SpannableStringBuilder;
-import java.util.regex.Matcher;
-import java.util.regex.Pattern;
-import org.telegram.ui.ActionBar.AlertDialog$Builder;
+import android.graphics.Bitmap;
+import org.telegram.messenger.Utilities;
 
-/* compiled from: r8-map-id-f62e236920763c998eb624a0ee24bec0d616b5d14d253ce5ce80e1d3a8d76c43 */
+/* compiled from: r8-map-id-a1fbd2bd6d1f506293aad2a8b3024b9d8b92e90e827b38a0958e3a1a37fff2c9 */
 /* loaded from: classes2.dex */
-public final /* synthetic */ class re0 implements Runnable {
-    public final /* synthetic */ byte a;
-    public final /* synthetic */ atb b;
-    public final /* synthetic */ Context c;
+public final /* synthetic */ class re0 implements ue0 {
+    public final /* synthetic */ ve0 a;
+    public final /* synthetic */ kzd[] b;
+    public final /* synthetic */ Runnable[] c;
+    public final /* synthetic */ gv5[] d;
 
-    public /* synthetic */ re0(ql3 ql3Var, atb atbVar, Context context) {
-        this.a = (byte) 1;
-        this.b = atbVar;
-        this.c = context;
+    public /* synthetic */ re0(ve0 ve0Var, kzd[] kzdVarArr, Runnable[] runnableArr, gv5[] gv5VarArr) {
+        this.a = ve0Var;
+        this.b = kzdVarArr;
+        this.c = runnableArr;
+        this.d = gv5VarArr;
     }
 
-    @Override // java.lang.Runnable
-    public final void run() {
-        byte b = this.a;
-        atb atbVar = this.b;
-        Context context = this.c;
-        switch (b) {
-            case 0:
-                new d4b(context, atbVar).show();
-                break;
-            case 1:
-                hd[] hdVarArr = new hd[1];
-                SpannableStringBuilder R2 = gl.R2(gl.I2(ue6.M0(2131754160, null), atbVar, new hi0(hdVarArr, (byte) 8)));
-                Matcher matcher = Pattern.compile("@([a-zA-Z0-9_-]+)").matcher(R2);
-                while (matcher.find()) {
-                    R2.setSpan(new tk(hdVarArr, context, matcher.group(1)), matcher.start(), matcher.end(), 33);
-                }
-                AlertDialog$Builder alertDialog$Builder = new AlertDialog$Builder(0, atbVar, context);
-                String M0 = ue6.M0(2131754159, null);
-                hd hdVar = alertDialog$Builder.a;
-                hdVar.S = M0;
-                hdVar.U = R2;
-                alertDialog$Builder.j(ue6.M0(2131754161, null), null);
-                hdVarArr[0] = alertDialog$Builder.o();
-                break;
-            default:
-                dwc.N0(context, atbVar);
-                break;
+    @Override // ue0
+    public final void dispose() {
+        ve0 ve0Var = this.a;
+        kzd[] kzdVarArr = this.b;
+        Runnable[] runnableArr = this.c;
+        gv5[] gv5VarArr = this.d;
+        kzdVarArr[0] = null;
+        if (ve0Var.e.contains(runnableArr)) {
+            uq3 uq3Var = Utilities.e;
+            uq3Var.getClass();
+            for (Runnable runnable : runnableArr) {
+                uq3Var.a(runnable);
+            }
+            ve0Var.e.remove(runnableArr);
         }
-    }
-
-    public /* synthetic */ re0(Context context, atb atbVar, byte b) {
-        this.a = b;
-        this.c = context;
-        this.b = atbVar;
+        for (gv5 gv5Var : gv5VarArr) {
+            Bitmap bitmap = (Bitmap) ve0Var.b.remove(gv5Var);
+            ve0Var.c.remove(gv5Var);
+            if (bitmap != null) {
+                bitmap.recycle();
+            }
+        }
     }
 }

@@ -1,169 +1,156 @@
 // default package
 
+import android.content.Context;
 import android.graphics.Canvas;
-import android.graphics.ColorFilter;
 import android.graphics.Paint;
-import android.graphics.Path;
-import android.graphics.RectF;
-import android.graphics.drawable.Drawable;
+import android.graphics.RadialGradient;
+import android.graphics.Shader;
+import android.graphics.Typeface;
 import android.view.View;
+import org.telegram.tgnet.TLObject;
 
-/* compiled from: r8-map-id-f62e236920763c998eb624a0ee24bec0d616b5d14d253ce5ce80e1d3a8d76c43 */
+/* compiled from: r8-map-id-a1fbd2bd6d1f506293aad2a8b3024b9d8b92e90e827b38a0958e3a1a37fff2c9 */
 /* loaded from: classes2.dex */
-public final class l88 extends Drawable {
-    public static final /* synthetic */ int j = 0;
-    public float a = gl.O(10.6665f);
-    public final boolean b;
-    public Paint c;
-    public final Paint d;
-    public final Paint e;
-    public final Paint f;
-    private final Path g;
-    private final Path h;
-    public final tl i;
+public class l88 extends View {
+    public final Paint E;
+    public boolean F;
+    public boolean G;
+    public int a;
+    public final stb b;
+    public float c;
+    public boolean d;
+    public int e;
+    public int f;
+    public final sl h;
+    public final sl n;
+    public int r;
+    public int s;
+    public int w;
+    public int x;
+    public RadialGradient y;
 
-    public l88(int i, int i2, int i3, long j2) {
-        Paint paint = new Paint(1);
-        this.d = paint;
-        Paint paint2 = new Paint(1);
-        this.e = paint2;
-        Paint paint3 = new Paint(1);
-        this.f = paint3;
-        this.g = new Path();
-        this.h = new Path();
-        this.b = i3 != i;
-        paint.setColor(i);
-        paint2.setColor(i2);
-        paint3.setColor(i3);
-        d();
-        tl tlVar = new tl(gl.M(14.0f), null);
-        this.i = tlVar;
-        tlVar.j(j2, false);
+    public l88(Context context, stb stbVar) {
+        super(context);
+        this.c = 0.0f;
+        j63 j63Var = j63.h;
+        this.h = new sl(this, 350L, j63Var);
+        this.n = new sl(this, 350L, j63Var);
+        this.E = new Paint(1);
+        this.b = stbVar;
+        this.a = xtb.v0(xtb.s8, stbVar);
+        b(-1, -1, false);
     }
 
-    public static l88 a(int i, int i2) {
-        if (i2 < 7) {
-            int[] iArr = etb.r8;
-            return new l88(etb.w0(null, iArr[i2], false), etb.w0(null, iArr[i2], false), etb.w0(null, iArr[i2], false));
+    public final void b(int i, int i2, boolean z) {
+        qg7 qg7Var;
+        pg7 pg7Var = null;
+        if (i2 >= 0 && i >= 0 && (qg7Var = zg7.s1(i).G3) != null) {
+            pg7Var = qg7Var.d(i2);
         }
-        wf7 wf7Var = fg7.s1(i).F3;
-        return b(wf7Var != null ? wf7Var.d(i2) : null, false);
+        c(pg7Var, z);
     }
 
-    public static l88 b(vf7 vf7Var, boolean z) {
-        if (vf7Var == null) {
-            return new l88(0, 0, 0);
+    public final void c(pg7 pg7Var, boolean z) {
+        this.d = false;
+        stb stbVar = this.b;
+        if (pg7Var == null) {
+            this.d = true;
+            int v0 = xtb.v0(xtb.s8, stbVar);
+            this.f = v0;
+            this.e = v0;
+        } else {
+            boolean b = stbVar != null ? stbVar.b() : xtb.I.o();
+            this.e = pg7Var.c(b);
+            this.f = pg7Var.d(b);
         }
-        return new l88(vf7Var.f(), (!z || vf7Var.o(etb.I.o())) ? vf7Var.g() : vf7Var.f(), z ? vf7Var.f() : vf7Var.i());
-    }
-
-    public static l88 c(int i, int i2) {
-        wf7 wf7Var = fg7.s1(i).G3;
-        return b(wf7Var == null ? null : wf7Var.d(i2), true);
-    }
-
-    public final void d() {
-        this.h.rewind();
-        Path path = this.h;
-        float f = this.a;
-        path.addCircle(f, f, f, Path.Direction.CW);
-        this.g.rewind();
-        this.g.moveTo(this.a * 2.0f, 0.0f);
-        Path path2 = this.g;
-        float f2 = this.a;
-        path2.lineTo(f2 * 2.0f, f2 * 2.0f);
-        this.g.lineTo(0.0f, this.a * 2.0f);
-        this.g.close();
-    }
-
-    @Override // android.graphics.drawable.Drawable
-    public final void draw(Canvas canvas) {
-        canvas.save();
-        canvas.translate(getBounds().centerX() - this.a, getBounds().centerY() - this.a);
-        Paint paint = this.c;
-        if (paint != null) {
-            float f = this.a;
-            canvas.drawCircle(f, f, f, paint);
+        if (!z) {
+            this.h.a(this.e, true);
+            this.n.a(this.f, true);
         }
-        canvas.clipPath(this.h);
-        canvas.drawPaint(this.d);
-        canvas.drawPath(this.g, this.e);
-        if (this.b) {
-            RectF rectF = gl.P;
-            rectF.set(this.a - gl.M(3.66f), this.a - gl.M(3.66f), this.a + gl.M(3.66f), this.a + gl.M(3.66f));
-            float f2 = this.a;
-            canvas.rotate(45.0f, f2, f2);
-            canvas.drawRoundRect(rectF, gl.M(2.33f), gl.M(2.33f), this.f);
+        invalidate();
+    }
+
+    @Override // android.view.View
+    public final void dispatchDraw(Canvas canvas) {
+        Canvas canvas2;
+        int v0;
+        boolean z = this.d;
+        sl slVar = this.n;
+        sl slVar2 = this.h;
+        if (z && (this.e != (v0 = xtb.v0(xtb.s8, this.b)) || this.f != v0)) {
+            this.f = v0;
+            this.e = v0;
+            slVar2.a(v0, true);
+            slVar.a(v0, true);
         }
-        canvas.restore();
-        tl tlVar = this.i;
-        if (tlVar != null) {
-            int M = gl.M(14.0f) / 2;
-            tlVar.setBounds(getBounds().centerX() - M, getBounds().centerY() - M, getBounds().centerX() + M, getBounds().centerY() + M);
-            tlVar.draw(canvas);
+        int a = slVar2.a(this.e, false);
+        int a2 = slVar.a(this.f, false);
+        RadialGradient radialGradient = this.y;
+        Paint paint = this.E;
+        if (radialGradient == null || this.r != a || this.s != a2 || this.w != getWidth() || this.x != getHeight()) {
+            this.w = getWidth();
+            this.x = getHeight();
+            float f = this.w;
+            float f2 = f / 2.0f;
+            float f3 = this.x;
+            float f4 = f3 * 0.4f;
+            Typeface typeface = ol.a;
+            float f5 = f - 0.0f;
+            float f6 = f3 - 0.0f;
+            float sqrt = ((float) Math.sqrt((f6 * f6) + (f5 * f5))) * 0.75f;
+            this.s = a2;
+            this.r = a;
+            RadialGradient radialGradient2 = new RadialGradient(f2, f4, sqrt, new int[]{a2, a}, new float[]{0.0f, 1.0f}, Shader.TileMode.CLAMP);
+            this.y = radialGradient2;
+            paint.setShader(radialGradient2);
+            a();
+        }
+        if (this.c >= 1.0f || this.F) {
+            canvas2 = canvas;
+        } else {
+            canvas2 = canvas;
+            canvas2.drawColor(this.a);
+        }
+        paint.setAlpha(this.F ? es7.d4 : (int) (this.c * 255.0f));
+        canvas2.drawRect(0.0f, 0.0f, getWidth(), getHeight(), paint);
+    }
+
+    public int getActionBarButtonColor() {
+        int i = xtb.v8;
+        stb stbVar = this.b;
+        return lo2.f(this.c, xtb.v0(i, stbVar), this.d ? xtb.v0(i, stbVar) : -1);
+    }
+
+    public int getColor() {
+        return lo2.f(this.c, xtb.v0(xtb.s8, this.b), lo2.f(0.75f, this.h.c, this.n.c));
+    }
+
+    public int getTabsViewBackgroundColor() {
+        int i = xtb.s8;
+        stb stbVar = this.b;
+        int v0 = ol.B(xtb.v0(i, stbVar)) > 0.721f ? xtb.v0(xtb.v8, stbVar) : xtb.a(0.08f, -0.08f, xtb.v0(i, stbVar));
+        sl slVar = this.h;
+        int i2 = slVar.c;
+        sl slVar2 = this.n;
+        return lo2.f(this.c, v0, ol.B(lo2.f(0.75f, i2, slVar2.c)) > 0.721f ? xtb.v0(xtb.v6, stbVar) : xtb.a(0.08f, -0.08f, lo2.f(0.75f, slVar.c, slVar2.c)));
+    }
+
+    @Override // android.view.View
+    public final void onMeasure(int i, int i2) {
+        if (!this.G) {
+            i2 = op8.E(230.0f, ol.m, TLObject.FLAG_30);
+        }
+        super.onMeasure(i, i2);
+    }
+
+    public void setProgressToGradient(float f) {
+        if (Math.abs(this.c - f) > 0.001f) {
+            this.c = f;
+            a();
+            invalidate();
         }
     }
 
-    public final void e(View view) {
-        tl tlVar = this.i;
-        if (view != null) {
-            if (tlVar != null) {
-                tlVar.l(view);
-            }
-            view.addOnAttachStateChangeListener(new wc(this, (byte) 13));
-        } else if (tlVar != null) {
-            tlVar.b();
-            tlVar.l(null);
-        }
-    }
-
-    public final void f(float f, int i) {
-        if (this.c == null) {
-            Paint paint = new Paint(1);
-            this.c = paint;
-            paint.setStyle(Paint.Style.STROKE);
-        }
-        this.c.setStrokeWidth(f);
-        this.c.setColor(i);
-    }
-
-    @Override // android.graphics.drawable.Drawable
-    public final int getIntrinsicHeight() {
-        return (int) (this.a * 2.0f);
-    }
-
-    @Override // android.graphics.drawable.Drawable
-    public final int getIntrinsicWidth() {
-        return (int) (this.a * 2.0f);
-    }
-
-    @Override // android.graphics.drawable.Drawable
-    public final int getOpacity() {
-        return -2;
-    }
-
-    @Override // android.graphics.drawable.Drawable
-    public final void setAlpha(int i) {
-    }
-
-    @Override // android.graphics.drawable.Drawable
-    public final void setColorFilter(ColorFilter colorFilter) {
-    }
-
-    public l88(int i, int i2, int i3) {
-        Paint paint = new Paint(1);
-        this.d = paint;
-        Paint paint2 = new Paint(1);
-        this.e = paint2;
-        Paint paint3 = new Paint(1);
-        this.f = paint3;
-        this.g = new Path();
-        this.h = new Path();
-        this.b = i3 != i;
-        paint.setColor(i);
-        paint2.setColor(i2);
-        paint3.setColor(i3);
-        this.i = null;
-        d();
+    public void a() {
     }
 }

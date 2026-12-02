@@ -1,64 +1,34 @@
 // default package
 
-import android.content.Context;
-
-/* compiled from: r8-map-id-f62e236920763c998eb624a0ee24bec0d616b5d14d253ce5ce80e1d3a8d76c43 */
+/* compiled from: r8-map-id-a1fbd2bd6d1f506293aad2a8b3024b9d8b92e90e827b38a0958e3a1a37fff2c9 */
 /* loaded from: classes.dex */
-public final class y90 extends e33 {
-    public final Context a;
-    public final rk2 b;
-    public final rk2 c;
-    public final String d;
+public final class y90 {
+    public long a;
+    public String b;
+    public String c;
+    public long d;
+    public int e;
+    public byte f;
 
-    public y90(Context context, rk2 rk2Var, rk2 rk2Var2, String str) {
-        if (context == null) {
-            u5d.j("Null applicationContext");
-            throw null;
+    public final z90 a() {
+        String str;
+        if (this.f == 7 && (str = this.b) != null) {
+            return new z90(str, this.e, this.c, this.a, this.d);
         }
-        this.a = context;
-        if (rk2Var == null) {
-            u5d.j("Null wallClock");
-            throw null;
+        StringBuilder sb = new StringBuilder();
+        if ((this.f & 1) == 0) {
+            sb.append(" pc");
         }
-        this.b = rk2Var;
-        if (rk2Var2 == null) {
-            u5d.j("Null monotonicClock");
-            throw null;
+        if (this.b == null) {
+            sb.append(" symbol");
         }
-        this.c = rk2Var2;
-        if (str != null) {
-            this.d = str;
-        } else {
-            u5d.j("Null backendName");
-            throw null;
+        if ((this.f & 2) == 0) {
+            sb.append(" offset");
         }
-    }
-
-    public final boolean equals(Object obj) {
-        if (obj == this) {
-            return true;
+        if ((this.f & 4) == 0) {
+            sb.append(" importance");
         }
-        if (obj instanceof e33) {
-            y90 y90Var = (y90) ((e33) obj);
-            if (this.a.equals(y90Var.a) && this.b.equals(y90Var.b) && this.c.equals(y90Var.c) && this.d.equals(y90Var.d)) {
-                return true;
-            }
-        }
-        return false;
-    }
-
-    public final int hashCode() {
-        return ((((((this.a.hashCode() ^ 1000003) * 1000003) ^ this.b.hashCode()) * 1000003) ^ this.c.hashCode()) * 1000003) ^ this.d.hashCode();
-    }
-
-    public final String toString() {
-        StringBuilder sb = new StringBuilder("CreationContext{applicationContext=");
-        sb.append(this.a);
-        sb.append(", wallClock=");
-        sb.append(this.b);
-        sb.append(", monotonicClock=");
-        sb.append(this.c);
-        sb.append(", backendName=");
-        return m00.k(sb, this.d, "}");
+        knb.g(wt2.o("Missing required properties:", sb));
+        return null;
     }
 }

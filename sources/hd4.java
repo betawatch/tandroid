@@ -1,89 +1,16 @@
 // default package
 
-import org.telegram.messenger.Utilities;
-import org.telegram.tgnet.TLObject;
-import org.telegram.tgnet.tl.TL_stories;
+/* compiled from: r8-map-id-a1fbd2bd6d1f506293aad2a8b3024b9d8b92e90e827b38a0958e3a1a37fff2c9 */
+/* loaded from: classes.dex */
+public final class hd4 extends el0 {
+    public char g;
+    public int h;
+    public int i;
+    public String j;
+    public String k;
 
-/* compiled from: r8-map-id-f62e236920763c998eb624a0ee24bec0d616b5d14d253ce5ce80e1d3a8d76c43 */
-/* loaded from: classes3.dex */
-public final /* synthetic */ class hd4 implements Runnable {
-    public final /* synthetic */ byte a = 1;
-    public final /* synthetic */ long b;
-    public final /* synthetic */ boolean c;
-    public final /* synthetic */ long d;
-    public final /* synthetic */ Object e;
-    public final /* synthetic */ Object f;
-    public final /* synthetic */ Object h;
-
-    public /* synthetic */ hd4(ud4 ud4Var, boolean z, String str, long j, long j2, Float f) {
-        this.e = ud4Var;
-        this.c = z;
-        this.f = str;
-        this.b = j;
-        this.d = j2;
-        this.h = f;
-    }
-
-    @Override // java.lang.Runnable
-    public final void run() {
-        switch (this.a) {
-            case 0:
-                ud4 ud4Var = (ud4) this.e;
-                boolean z = this.c;
-                String str = (String) this.f;
-                long j = this.b;
-                long j2 = this.d;
-                Float f = (Float) this.h;
-                kf4 kf4Var = z ? (kf4) ud4Var.n.get(str) : (kf4) ud4Var.h.get(str);
-                if (kf4Var != null) {
-                    Utilities.d.c(new x30((Object) kf4Var, (Object) f, j2, j, (byte) 3));
-                    break;
-                } else if (j2 != 0) {
-                    ud4Var.y.put(str, Long.valueOf(j2));
-                    break;
-                }
-                break;
-            default:
-                ebb ebbVar = (ebb) this.e;
-                long j3 = this.b;
-                boolean z2 = this.c;
-                TL_stories.PeerStories peerStories = (TL_stories.PeerStories) this.f;
-                long j4 = this.d;
-                TLObject tLObject = (TLObject) this.h;
-                ebbVar.D.remove(Long.valueOf(j3));
-                if (!z2) {
-                    peerStories = ebbVar.x(j4);
-                }
-                if (peerStories != null) {
-                    byte b = 0;
-                    if (tLObject instanceof TL_stories.TL_stories_stories) {
-                        TL_stories.TL_stories_stories tL_stories_stories = (TL_stories.TL_stories_stories) tLObject;
-                        for (int i = 0; i < tL_stories_stories.stories.size(); i++) {
-                            for (int i2 = 0; i2 < peerStories.stories.size(); i2++) {
-                                if (peerStories.stories.get(i2).id == tL_stories_stories.stories.get(i).id) {
-                                    peerStories.stories.set(i2, tL_stories_stories.stories.get(i));
-                                    ebbVar.Y(j4, tL_stories_stories.stories.get(i));
-                                }
-                            }
-                        }
-                        if (!z2) {
-                            qbb qbbVar = ebbVar.k;
-                            qbbVar.b.a.c(new obb(qbbVar, peerStories, b));
-                        }
-                    }
-                    or7.f(ebbVar.a).k(or7.y5, new Object[0]);
-                    break;
-                }
-                break;
-        }
-    }
-
-    public /* synthetic */ hd4(ebb ebbVar, long j, boolean z, TL_stories.PeerStories peerStories, long j2, TLObject tLObject) {
-        this.e = ebbVar;
-        this.b = j;
-        this.c = z;
-        this.f = peerStories;
-        this.d = j2;
-        this.h = tLObject;
+    @Override // ym6
+    public final void a(bxd bxdVar) {
+        bxdVar.f(this);
     }
 }

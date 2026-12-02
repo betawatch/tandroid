@@ -1,62 +1,67 @@
 // default package
 
-import android.app.Activity;
-import android.text.style.CharacterStyle;
-import org.telegram.ui.Components.UndoView;
-import org.telegram.ui.LaunchActivity;
+import android.content.Context;
+import android.text.TextUtils;
+import org.telegram.ui.ActionBar.e;
 
-/* compiled from: r8-map-id-f62e236920763c998eb624a0ee24bec0d616b5d14d253ce5ce80e1d3a8d76c43 */
+/* compiled from: r8-map-id-a1fbd2bd6d1f506293aad2a8b3024b9d8b92e90e827b38a0958e3a1a37fff2c9 */
 /* loaded from: classes2.dex */
-public final class zs1 extends UndoView {
-    public final /* synthetic */ byte k0 = 1;
-    public final /* synthetic */ Object l0;
+public final class zs1 extends a2a {
+    public final /* synthetic */ bw1 J;
 
     /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
-    public zs1(ov1 ov1Var, Activity activity, ov1 ov1Var2, atb atbVar) {
-        super(activity, ov1Var2, true, atbVar);
-        this.l0 = ov1Var;
+    public zs1(bw1 bw1Var, Context context, bw1 bw1Var2, int i, long j, stb stbVar) {
+        super(context, bw1Var2, i, j, stbVar);
+        this.J = bw1Var;
     }
 
-    @Override // org.telegram.ui.Components.UndoView
-    public final void b(CharacterStyle characterStyle) {
-        switch (this.k0) {
-            case 0:
-                ((ov1) this.l0).m6(characterStyle, false, null, null);
-                break;
+    @Override // a2a
+    public final void b(boolean z) {
+        bw1 bw1Var = this.J;
+        bw1Var.F5();
+        bw1Var.D5();
+        ht1 ht1Var = bw1Var.Qb;
+        if (ht1Var != null) {
+            ht1Var.setTranslationY(bw1Var.V9 + getCurrentHeight());
+        }
+        if (z) {
+            bw1Var.ca = true;
+            bw1Var.Rc();
         }
     }
 
-    @Override // org.telegram.ui.Components.UndoView, android.view.View
-    public final void invalidate() {
-        switch (this.k0) {
-            case 1:
-                super.invalidate();
-                ((ea5) this.l0).invalidate();
-                break;
-            default:
-                super.invalidate();
-                break;
+    @Override // a2a
+    public final boolean f(fa9 fa9Var) {
+        int i;
+        bw1 bw1Var = this.J;
+        bw1Var.F3 = fa9Var;
+        bw1Var.G3 = fa9Var != null;
+        if (fa9Var == null) {
+            hw6 mediaDataController = bw1Var.getMediaDataController();
+            mediaDataController.Z0.clear();
+            mediaDataController.a1.clear();
+            mediaDataController.b1.clear();
+            bw1Var.Jb(false);
+            bw1Var.nd(0, 0, -1);
         }
+        bw1Var.qd();
+        bw1Var.dd();
+        bw1Var.I3 = bw1Var.k0.getSearchField().getText().toString();
+        hw6 mediaDataController2 = bw1Var.getMediaDataController();
+        String str = bw1Var.I3;
+        long j = bw1Var.l6;
+        long j2 = bw1Var.d7;
+        i = ((e) bw1Var).classGuid;
+        mediaDataController2.a2(str, j, j2, i, 0, bw1Var.s4, false, bw1Var.D3, bw1Var.E3, (TextUtils.isEmpty(bw1Var.I3) && bw1Var.F3 == null) ? false : true, bw1Var.F3);
+        ol.u1(bw1Var.k0.getSearchField());
+        return true;
     }
 
-    @Override // org.telegram.ui.Components.UndoView
-    public final void k(long j, int i, Object obj, Object obj2, Runnable runnable, Runnable runnable2) {
-        int i2;
-        switch (this.k0) {
-            case 0:
-                ur1 ur1Var = ((ov1) this.l0).m2;
-                setAdditionalTranslationY((ur1Var == null || !(((i2 = ur1Var.U) == 1 || i2 == 3) && ur1Var.T)) ? 0.0f : gl.M(ur1Var.getStyleHeight()));
-                super.k(j, i, obj, obj2, runnable, runnable2);
-                break;
-            default:
-                super.k(j, i, obj, obj2, runnable, runnable2);
-                break;
-        }
-    }
-
-    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
-    public zs1(ea5 ea5Var, LaunchActivity launchActivity) {
-        super(launchActivity);
-        this.l0 = ea5Var;
+    @Override // a2a
+    public final void h(boolean z) {
+        super.h(z);
+        bw1 bw1Var = this.J;
+        r7 r7Var = bw1Var.k0;
+        g(r7Var != null && r7Var.w() && a() && bw1Var.J3 == null);
     }
 }

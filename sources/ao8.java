@@ -1,27 +1,33 @@
 // default package
 
-/* compiled from: r8-map-id-f62e236920763c998eb624a0ee24bec0d616b5d14d253ce5ce80e1d3a8d76c43 */
-/* loaded from: classes2.dex */
-public final /* synthetic */ class ao8 implements Runnable {
-    public final /* synthetic */ byte a;
-    public final /* synthetic */ do8 b;
+import java.util.ArrayList;
+import org.telegram.tgnet.TLRPC;
 
-    public /* synthetic */ ao8(do8 do8Var, byte b) {
-        this.a = b;
-        this.b = do8Var;
+/* compiled from: r8-map-id-a1fbd2bd6d1f506293aad2a8b3024b9d8b92e90e827b38a0958e3a1a37fff2c9 */
+/* loaded from: classes2.dex */
+public final class ao8 {
+    public int a;
+    public ArrayList b;
+    public String c;
+    public final byte[] d;
+    public boolean e;
+    public int f = 10;
+
+    public ao8(TLRPC.TL_messages_votesList tL_messages_votesList, byte[] bArr) {
+        this.a = tL_messages_votesList.count;
+        this.b = tL_messages_votesList.votes;
+        this.c = tL_messages_votesList.next_offset;
+        this.d = bArr;
     }
 
-    @Override // java.lang.Runnable
-    public final void run() {
-        byte b = this.a;
-        do8 do8Var = this.b;
-        switch (b) {
-            case 0:
-                do8Var.a(true);
-                break;
-            default:
-                do8Var.d();
-                break;
+    public final int a() {
+        if (this.b.size() <= 15) {
+            return 0;
         }
+        return this.e ? 1 : 2;
+    }
+
+    public final int b() {
+        return this.e ? Math.min(this.f, this.b.size()) : this.b.size();
     }
 }

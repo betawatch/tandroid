@@ -1,55 +1,49 @@
 // default package
 
-import org.telegram.tgnet.TLRPC;
+import j$.util.concurrent.ConcurrentHashMap;
+import org.telegram.messenger.MediaController;
+import org.telegram.tgnet.ConnectionsManager;
 
-/* compiled from: r8-map-id-f62e236920763c998eb624a0ee24bec0d616b5d14d253ce5ce80e1d3a8d76c43 */
-/* loaded from: classes2.dex */
+/* compiled from: r8-map-id-a1fbd2bd6d1f506293aad2a8b3024b9d8b92e90e827b38a0958e3a1a37fff2c9 */
+/* loaded from: classes.dex */
 public final /* synthetic */ class vu2 implements Runnable {
     public final /* synthetic */ byte a;
-    public final /* synthetic */ fv2 b;
-    public final /* synthetic */ TLRPC.User c;
+    public final /* synthetic */ int b;
+    public final /* synthetic */ int c;
 
-    public /* synthetic */ vu2(fv2 fv2Var, TLRPC.User user, byte b) {
+    public /* synthetic */ vu2(int i, int i2, byte b) {
         this.a = b;
-        this.b = fv2Var;
-        this.c = user;
+        this.b = i;
+        this.c = i2;
     }
 
     @Override // java.lang.Runnable
     public final void run() {
-        String str;
         byte b = this.a;
-        TLRPC.User user = this.c;
-        fv2 fv2Var = this.b;
+        int i = this.c;
+        int i2 = this.b;
         switch (b) {
             case 0:
-                if (user != null && fv2Var.N == null && fv2Var.O == null) {
-                    if (user.phone == null && (str = fv2Var.M) != null) {
-                        user.phone = pb8.h(str, false);
-                    }
-                    fv2Var.b.setText(user.first_name);
-                    gv3 gv3Var = fv2Var.b.d;
-                    gv3Var.setSelection(gv3Var.length());
-                    fv2Var.c.setText(user.last_name);
-                }
-                TLRPC.UserFull Y1 = fv2Var.getMessagesController().Y1(fv2Var.I);
-                if (Y1 != null) {
-                    TLRPC.TL_textWithEntities tL_textWithEntities = Y1.note;
-                    hv3 hv3Var = fv2Var.d;
-                    if (tL_textWithEntities != null) {
-                        hv3Var.setText(tL_textWithEntities);
-                    } else {
-                        hv3Var.setText("");
-                    }
-                }
-                if (fv2Var.K) {
-                    fv2Var.d.d.requestFocus();
-                    gl.F3(fv2Var.d.d);
-                    break;
-                }
+                ConnectionsManager.lambda$onConnectionStateChanged$15(i2, i);
+                break;
+            case 1:
+                ConnectionsManager.lambda$onRequestNewServerIpAndPort$18(i2, i);
+                break;
+            case 2:
+                ConnectionsManager.getInstance(i2).cancelRequest(i, true);
+                break;
+            case 3:
+                ConnectionsManager.getInstance(i2).cancelRequest(i, true);
+                break;
+            case 4:
+                ConnectionsManager.getInstance(i2).cancelRequest(i, true);
+                break;
+            case 5:
+                ConcurrentHashMap concurrentHashMap = MediaController.W1;
+                es7.f(i2).k(es7.m2, Integer.valueOf(i));
                 break;
             default:
-                fv2Var.d0(user);
+                ConnectionsManager.getInstance(i2).cancelRequest(i, true);
                 break;
         }
     }

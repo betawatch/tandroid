@@ -1,19 +1,25 @@
 // default package
 
-/* compiled from: r8-map-id-f62e236920763c998eb624a0ee24bec0d616b5d14d253ce5ce80e1d3a8d76c43 */
+import j$.util.DesugarCollections;
+import java.util.List;
+
 /* loaded from: classes.dex */
-public final class dyd implements hv7 {
-    public static final dyd a = new dyd();
+public abstract class dyd {
+    public static final gzd a = new gzd();
+    public static final hzd b = new hzd();
 
-    static {
-        psb.z(psb.o(shd.class, psb.s(psb.o(shd.class, psb.s(psb.o(shd.class, new pgd(1)), 2)), 3)));
-    }
-
-    @Override // t44
-    public final /* synthetic */ void a(Object obj, Object obj2) {
-        if (obj != null) {
-            throw new ClassCastException();
+    public void a(long j, Object obj) {
+        Object unmodifiableList;
+        List list = (List) dbe.l(j, obj);
+        if (list instanceof yxd) {
+            unmodifiableList = ((yxd) list).g();
+        } else if (gzd.c.isAssignableFrom(list.getClass())) {
+            return;
+        } else {
+            unmodifiableList = DesugarCollections.unmodifiableList(list);
         }
-        throw null;
+        dbe.d(j, obj, unmodifiableList);
     }
+
+    public abstract void b(fud fudVar, fud fudVar2, long j);
 }

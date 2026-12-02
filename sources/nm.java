@@ -1,51 +1,76 @@
 // default package
 
-import android.view.View;
+import android.content.Context;
+import android.graphics.Canvas;
+import android.graphics.PorterDuff;
+import android.graphics.PorterDuffColorFilter;
+import android.widget.TextView;
 
-/* compiled from: r8-map-id-f62e236920763c998eb624a0ee24bec0d616b5d14d253ce5ce80e1d3a8d76c43 */
+/* compiled from: r8-map-id-a1fbd2bd6d1f506293aad2a8b3024b9d8b92e90e827b38a0958e3a1a37fff2c9 */
 /* loaded from: classes2.dex */
-public final class nm implements da6, bg3 {
-    public final View a;
-    public boolean b;
-    public boolean c;
-    public byte d;
-    public int e;
+public class nm extends TextView {
+    public int a;
+    public PorterDuffColorFilter b;
+    public km c;
 
-    public nm(View view) {
-        this.a = view;
+    public nm(Context context) {
+        super(context);
+        this.a = 0;
     }
 
-    @Override // bg3
-    public final void a() {
-        if (!this.b) {
-            this.a.setVisibility(8);
+    @Override // android.widget.TextView, android.view.View
+    public final void onAttachedToWindow() {
+        super.onAttachedToWindow();
+        this.c = om.update(this.a, this, this.c, getLayout());
+    }
+
+    @Override // android.view.View
+    public final void onDetachedFromWindow() {
+        super.onDetachedFromWindow();
+        om.release(this, this.c);
+    }
+
+    @Override // android.widget.TextView, android.view.View
+    public void onDraw(Canvas canvas) {
+        Canvas canvas2;
+        super.onDraw(canvas);
+        float height = ((getGravity() & 16) == 0 || getLayout() == null) ? 0.0f : ((((getHeight() - getPaddingTop()) - getPaddingBottom()) - getLayout().getHeight()) / 2.0f) + getPaddingTop();
+        float paddingRight = pf6.a0 ? getPaddingRight() : getPaddingLeft();
+        if (height == 0.0f && paddingRight == 0.0f) {
+            canvas2 = canvas;
+        } else {
+            canvas.save();
+            canvas2 = canvas;
+            canvas2.translate(paddingRight, height);
         }
-        this.c = false;
-    }
-
-    @Override // da6
-    public final int b(boolean z) {
-        return 0;
-    }
-
-    public final boolean equals(Object obj) {
-        if (!(obj instanceof nm)) {
-            return false;
+        om.drawAnimatedEmojis(canvas2, getLayout(), this.c, 0.0f, null, 0.0f, 0.0f, 0.0f, 1.0f, this.b);
+        if (height == 0.0f && paddingRight == 0.0f) {
+            return;
         }
-        return this.a.equals(((nm) obj).a);
+        canvas.restore();
     }
 
-    @Override // da6
-    public final int getHeight() {
-        return this.a.getMeasuredHeight();
+    @Override // android.widget.TextView, android.view.View
+    public final void onMeasure(int i, int i2) {
+        super.onMeasure(i, i2);
+        this.c = om.update(this.a, this, this.c, getLayout());
     }
 
-    @Override // da6
-    public final int getWidth() {
-        return this.a.getMeasuredWidth();
+    public void setCacheType(int i) {
+        if (this.a == i) {
+            return;
+        }
+        this.a = i;
+        this.c = om.update(i, this, this.c, getLayout());
     }
 
-    public final int hashCode() {
-        return this.a.hashCode();
+    public void setEmojiColor(int i) {
+        this.b = new PorterDuffColorFilter(i, PorterDuff.Mode.SRC_IN);
+    }
+
+    @Override // android.widget.TextView
+    public final void setText(CharSequence charSequence, TextView.BufferType bufferType) {
+        super.setText(charSequence, bufferType);
+        this.c = om.update(this.a, this, this.c, getLayout());
     }
 }

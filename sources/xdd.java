@@ -1,47 +1,66 @@
 // default package
 
-import android.os.IBinder;
-import android.os.IInterface;
+import android.os.DeadObjectException;
+import android.os.RemoteException;
+import android.util.Log;
+import com.google.android.gms.common.api.Status;
+import java.util.Map;
 
-/* compiled from: r8-map-id-f62e236920763c998eb624a0ee24bec0d616b5d14d253ce5ce80e1d3a8d76c43 */
+/* compiled from: r8-map-id-a1fbd2bd6d1f506293aad2a8b3024b9d8b92e90e827b38a0958e3a1a37fff2c9 */
 /* loaded from: classes.dex */
-public final class xdd extends s25 {
-    @Override // sg0
-    public final IInterface b(IBinder iBinder) {
-        if (iBinder == null) {
-            return null;
+public final class xdd extends ged {
+    public final hh0 b;
+
+    public xdd(int i, hh0 hh0Var) {
+        super(i);
+        this.b = hh0Var;
+    }
+
+    @Override // ged
+    public final void a(Status status) {
+        try {
+            this.b.o(status);
+        } catch (IllegalStateException e) {
+            Log.w("ApiCallRunner", "Exception reporting failure", e);
         }
-        IInterface queryLocalInterface = iBinder.queryLocalInterface("com.google.android.gms.common.moduleinstall.internal.IModuleInstallService");
-        return queryLocalInterface instanceof add ? (add) queryLocalInterface : new add(iBinder, "com.google.android.gms.common.moduleinstall.internal.IModuleInstallService", (byte) 1);
     }
 
-    @Override // sg0
-    public final ga4[] f() {
-        return mod.b;
+    @Override // ged
+    public final void b(RuntimeException runtimeException) {
+        String simpleName = runtimeException.getClass().getSimpleName();
+        String localizedMessage = runtimeException.getLocalizedMessage();
+        try {
+            this.b.o(new Status(10, ny6.o(simpleName, ": ", localizedMessage, new StringBuilder(simpleName.length() + 2 + String.valueOf(localizedMessage).length())), null, null));
+        } catch (IllegalStateException e) {
+            Log.w("ApiCallRunner", "Exception reporting failure", e);
+        }
     }
 
-    @Override // sg0
-    public final int i() {
-        return 17895000;
+    @Override // ged
+    public final void c(qib qibVar, boolean z) {
+        Boolean valueOf = Boolean.valueOf(z);
+        Map map = (Map) qibVar.b;
+        hh0 hh0Var = this.b;
+        map.put(hh0Var, valueOf);
+        hh0Var.b(new ved(qibVar, hh0Var));
     }
 
-    @Override // sg0
-    public final String l() {
-        return "com.google.android.gms.common.moduleinstall.internal.IModuleInstallService";
-    }
-
-    @Override // sg0
-    public final String n() {
-        return "com.google.android.gms.chimera.container.moduleinstall.ModuleInstallService.START";
-    }
-
-    @Override // sg0
-    public final boolean p() {
-        return true;
-    }
-
-    @Override // sg0
-    public final boolean x() {
-        return true;
+    @Override // ged
+    public final void d(ddd dddVar) {
+        try {
+            hh0 hh0Var = this.b;
+            try {
+                try {
+                    hh0Var.n(dddVar.b);
+                } catch (DeadObjectException e) {
+                    hh0Var.o(new Status(8, e.getLocalizedMessage(), null, null));
+                    throw e;
+                }
+            } catch (RemoteException e2) {
+                hh0Var.o(new Status(8, e2.getLocalizedMessage(), null, null));
+            }
+        } catch (RuntimeException e3) {
+            b(e3);
+        }
     }
 }

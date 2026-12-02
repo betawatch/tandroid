@@ -9,7 +9,7 @@ import java.util.logging.Logger;
 import libcore.io.Memory;
 import sun.misc.Unsafe;
 
-/* compiled from: r8-map-id-f62e236920763c998eb624a0ee24bec0d616b5d14d253ce5ce80e1d3a8d76c43 */
+/* compiled from: r8-map-id-a1fbd2bd6d1f506293aad2a8b3024b9d8b92e90e827b38a0958e3a1a37fff2c9 */
 /* loaded from: classes.dex */
 final class zzvc {
     static final long zza;
@@ -181,7 +181,7 @@ final class zzvc {
         long j2 = (-4) & j;
         int i = unsafe.getInt(obj, j2);
         int i2 = ((~((int) j)) & 3) << 3;
-        unsafe.putInt(obj, j2, (i & (~(or7.d4 << i2))) | ((b & 255) << i2));
+        unsafe.putInt(obj, j2, (i & (~(es7.d4 << i2))) | ((b & 255) << i2));
     }
 
     /* JADX INFO: Access modifiers changed from: private */
@@ -189,7 +189,7 @@ final class zzvc {
         Unsafe unsafe = zzf.zza;
         long j2 = (-4) & j;
         int i = (((int) j) & 3) << 3;
-        unsafe.putInt(obj, j2, (unsafe.getInt(obj, j2) & (~(or7.d4 << i))) | ((b & 255) << i));
+        unsafe.putInt(obj, j2, (unsafe.getInt(obj, j2) & (~(es7.d4 << i))) | ((b & 255) << i));
     }
 
     public static double zza(Object obj, long j) {
@@ -212,7 +212,7 @@ final class zzvc {
         try {
             return zzc.allocateInstance(cls);
         } catch (InstantiationException e) {
-            wka.k(e);
+            cqa.k(e);
             return null;
         }
     }
@@ -262,11 +262,11 @@ final class zzvc {
     }
 
     public static /* bridge */ /* synthetic */ boolean zzt(Object obj, long j) {
-        return ((byte) ((zzf.zza.getInt(obj, (-4) & j) >>> ((int) (((~j) & 3) << 3))) & or7.d4)) != 0;
+        return ((byte) ((zzf.zza.getInt(obj, (-4) & j) >>> ((int) (((~j) & 3) << 3))) & es7.d4)) != 0;
     }
 
     public static /* bridge */ /* synthetic */ boolean zzu(Object obj, long j) {
-        return ((byte) ((zzf.zza.getInt(obj, (-4) & j) >>> ((int) ((j & 3) << 3))) & or7.d4)) != 0;
+        return ((byte) ((zzf.zza.getInt(obj, (-4) & j) >>> ((int) ((j & 3) << 3))) & es7.d4)) != 0;
     }
 
     /* JADX WARN: Multi-variable type inference failed */

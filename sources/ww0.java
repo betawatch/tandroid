@@ -1,61 +1,41 @@
 // default package
 
-import android.animation.Animator;
-import android.animation.AnimatorListenerAdapter;
-import org.telegram.ui.ActionBar.a;
+import org.telegram.tgnet.TLRPC;
 
-/* compiled from: r8-map-id-f62e236920763c998eb624a0ee24bec0d616b5d14d253ce5ce80e1d3a8d76c43 */
+/* compiled from: r8-map-id-a1fbd2bd6d1f506293aad2a8b3024b9d8b92e90e827b38a0958e3a1a37fff2c9 */
 /* loaded from: classes3.dex */
-public final class ww0 extends AnimatorListenerAdapter {
-    public final /* synthetic */ boolean a;
-    public final /* synthetic */ float b;
-    public final /* synthetic */ float c;
-    public final /* synthetic */ ix0 d;
+public final /* synthetic */ class ww0 implements qic {
+    public final /* synthetic */ byte a;
+    public final /* synthetic */ ux0 b;
 
-    public ww0(ix0 ix0Var, boolean z, float f, float f2) {
-        this.d = ix0Var;
-        this.a = z;
-        this.b = f;
-        this.c = f2;
+    public /* synthetic */ ww0(ux0 ux0Var, byte b) {
+        this.a = b;
+        this.b = ux0Var;
     }
 
-    @Override // android.animation.AnimatorListenerAdapter, android.animation.Animator.AnimatorListener
-    public final void onAnimationEnd(Animator animator) {
-        float f;
-        ix0 ix0Var = this.d;
-        ax0 ax0Var = ix0Var.E;
-        fx0 fx0Var = ix0Var.Y;
-        zw0 zw0Var = ix0Var.x;
-        ix0Var.j0 = false;
-        boolean z = this.a;
-        if (z) {
-            zw0Var.setForceOffsetY(-gl.M(24.0f));
-            zw0Var.setTopActionBarOffsetY(-gl.M(24.0f));
-            zw0Var.setSwipeOffsetY(0.0f);
-            f = ix0Var.i0;
-        } else {
-            ix0Var.I();
-            ix0Var.L();
-            float M = gl.M(24.0f);
-            float f2 = this.b;
-            zw0Var.setForceOffsetY(f2 - M);
-            zw0Var.setTopActionBarOffsetY(f2 - gl.M(24.0f));
-            zw0Var.setSwipeOffsetY(0.0f);
-            f = 1.0f - ix0Var.i0;
+    @Override // qic
+    public final void a(Object obj) {
+        byte b = this.a;
+        ux0 ux0Var = this.b;
+        switch (b) {
+            case 0:
+                Boolean bool = (Boolean) obj;
+                mx0 mx0Var = ux0Var.E;
+                if (mx0Var != null) {
+                    if (!bool.booleanValue()) {
+                        mx0Var.Q = System.currentTimeMillis();
+                        mx0Var.v("secondary_button_pressed", null);
+                        break;
+                    } else {
+                        mx0Var.Q = System.currentTimeMillis();
+                        mx0Var.v("main_button_pressed", null);
+                        break;
+                    }
+                }
+                break;
+            default:
+                ol.d3(new w30(ux0Var, (TLRPC.UserFull) obj, (byte) 20));
+                break;
         }
-        ix0Var.h0 = f;
-        fx0Var.setAlpha(1.0f - f);
-        fx0Var.setTranslationY((-a.getCurrentActionBarHeight()) * ix0Var.h0);
-        ix0Var.o0.setAlpha(ix0Var.h0);
-        if (z) {
-            fx0Var.setVisibility(8);
-        }
-        zw0Var.setSwipeOffsetAnimationDisallowed(false);
-        zw0Var.setTranslationX(gl.S1(this.c, 0.0f, ix0Var.i0));
-        ix0Var.n0.setTranslationX(0.0f);
-        ix0Var.f.invalidate();
-        ax0Var.setViewPortHeightOffset(0.0f);
-        ax0Var.l(true, true);
-        ix0Var.H();
     }
 }

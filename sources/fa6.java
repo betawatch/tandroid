@@ -1,454 +1,638 @@
 // default package
 
-import android.view.animation.Interpolator;
-import java.util.ArrayList;
-import java.util.Collections;
-import java.util.Iterator;
-import java.util.List;
+import android.content.Context;
+import android.graphics.Canvas;
+import android.graphics.Paint;
+import android.graphics.Path;
+import android.graphics.PorterDuff;
+import android.graphics.PorterDuffColorFilter;
+import android.graphics.RectF;
+import android.graphics.drawable.Drawable;
+import android.text.Layout;
+import android.text.StaticLayout;
+import android.text.TextPaint;
+import android.text.TextUtils;
+import android.view.View;
+import org.telegram.messenger.ImageReceiver;
+import org.telegram.messenger.beta.R;
+import org.telegram.tgnet.TLRPC;
 
-/* compiled from: r8-map-id-f62e236920763c998eb624a0ee24bec0d616b5d14d253ce5ce80e1d3a8d76c43 */
-/* loaded from: classes.dex */
-public final class fa6 implements Iterable {
-    public final ba6 a;
-    public final z94 c;
-    public final ea6 d;
-    public boolean f;
-    public final ArrayList b = new ArrayList();
-    public final ArrayList e = new ArrayList();
+/* compiled from: r8-map-id-a1fbd2bd6d1f506293aad2a8b3024b9d8b92e90e827b38a0958e3a1a37fff2c9 */
+/* loaded from: classes2.dex */
+public class fa6 extends View {
+    public final Drawable E;
+    public final Paint F;
+    public boolean G;
+    public nqb H;
+    public final Paint I;
+    public boolean J;
+    public nqb K;
+    public boolean L;
+    public nqb M;
+    public boolean N;
+    public final TextPaint O;
+    public StaticLayout P;
+    public float Q;
+    public float R;
+    public boolean S;
+    public boolean T;
+    public final ImageReceiver U;
+    public boolean V;
+    public int W;
+    public int a;
+    public ea6 a0;
+    public int b;
+    public float b0;
+    public boolean c;
+    public float c0;
+    public boolean d;
+    public float d0;
+    public final float e;
+    public float e0;
+    public final int f;
+    public int f0;
+    public final RectF g0;
+    public final int h;
+    public final RectF h0;
+    private final Path i0;
+    private final Path j0;
+    public final RectF k0;
+    public final RectF l0;
+    public final tm m0;
+    public float n;
+    public final tm n0;
+    public final tm o0;
+    public final tm p0;
+    public final tm q0;
+    public final TextPaint r;
+    public final tm r0;
+    public StaticLayout s;
+    public final tm s0;
+    public final tm t0;
+    public float w;
+    public float x;
+    public final RectF y;
 
-    public fa6(ba6 ba6Var, Interpolator interpolator, long j) {
-        this.a = ba6Var;
-        this.d = new ea6(this, ba6Var);
-        if (interpolator == null || j <= 0) {
-            this.c = null;
-        } else {
-            this.c = new z94(0, new li4((Object) this, (byte) 11), interpolator, j);
-        }
+    public fa6(Context context, float f) {
+        super(context);
+        this.c = true;
+        this.n = 1.0f;
+        TextPaint textPaint = new TextPaint(1);
+        this.r = textPaint;
+        this.y = new RectF(4.0f, 4.33f, 7.66f, 3.0f);
+        this.F = new Paint(1);
+        this.I = new Paint(1);
+        this.O = new TextPaint(1);
+        ImageReceiver imageReceiver = new ImageReceiver(this);
+        this.U = imageReceiver;
+        this.g0 = new RectF();
+        this.h0 = new RectF();
+        this.i0 = new Path();
+        this.j0 = new Path();
+        this.k0 = new RectF();
+        this.l0 = new RectF();
+        j63 j63Var = j63.h;
+        this.m0 = new tm(this, 0L, 350L, j63Var);
+        this.n0 = new tm(this, 0L, 350L, j63Var);
+        this.o0 = new tm(this, 0L, 350L, j63Var);
+        this.p0 = new tm(this, 0L, 350L, j63Var);
+        this.q0 = new tm(this, 0L, 350L, j63Var);
+        this.r0 = new tm(this, 0L, 350L, j63Var);
+        this.s0 = new tm(this, 0L, 350L, j63Var);
+        this.t0 = new tm(this, 0L, 350L, j63Var);
+        this.e = f;
+        imageReceiver.K0 = true;
+        this.f = (int) (f * 3.0f);
+        this.h = (int) (f * 1.0f);
+        this.E = z00.e(context, R.drawable.story_link);
+        textPaint.setTextSize(24.0f * f);
+        textPaint.setTypeface(ol.o1("fonts/rcondensedbold.ttf"));
     }
 
-    public final void h(float f) {
-        ea6 ea6Var = this.d;
-        boolean z = ea6Var.a.q(f) || (ea6Var.c.a(f) || (ea6Var.g.a(f) || (ea6Var.f.a(f) || (ea6Var.e.a(f) || (ea6Var.d.a(f) || ea6Var.b.a(f))))));
-        ArrayList arrayList = this.b;
-        int size = arrayList.size();
-        int i = 0;
-        while (i < size) {
-            Object obj = arrayList.get(i);
-            i++;
-            ca6 ca6Var = (ca6) obj;
-            boolean z2 = ca6Var.f.a(f) || (ca6Var.e.a(f) || (ca6Var.d.a(f) || ca6Var.c.a(f)));
-            Object obj2 = ca6Var.a;
-            if (obj2 instanceof hic) {
-                z2 = ((hic) obj2).a(f) || z2;
-            }
-            z = z2 || z;
-        }
-        if (z) {
-            this.a.F();
-            if (f == 1.0f) {
-                l(true);
-            }
-        }
-    }
-
-    public final ca6 i(int i) {
-        return (ca6) this.b.get(i);
-    }
-
-    @Override // java.lang.Iterable
-    public final Iterator iterator() {
-        return this.b.iterator();
-    }
-
-    public final void j(boolean z) {
-        ArrayList arrayList;
-        ArrayList arrayList2 = this.e;
-        int size = arrayList2.size();
-        int i = 0;
-        int i2 = 0;
-        int i3 = 0;
-        int i4 = 0;
-        int i5 = 0;
-        while (i5 < size) {
-            Object obj = arrayList2.get(i5);
-            i5++;
-            ca6 ca6Var = (ca6) obj;
-            Object obj2 = ca6Var.a;
-            gic gicVar = ca6Var.f;
-            hic hicVar = ca6Var.e;
-            if (obj2 instanceof da6) {
-                da6 da6Var = (da6) obj2;
-                boolean z2 = ca6Var.b == 0;
-                arrayList2.size();
-                int b = da6Var.b(z2);
-                int width = da6Var.getWidth();
-                int height = da6Var.getHeight();
-                int i6 = b + width + i;
-                int i7 = i2 + b + height;
-                if (!z || ca6Var.c() <= 0.0f) {
-                    arrayList = arrayList2;
-                    hicVar.d(i, i2, i6, i7);
-                    gicVar.d(b);
-                } else {
-                    float f = i;
-                    float f2 = i2;
-                    float f3 = i6;
-                    arrayList = arrayList2;
-                    float f4 = i7;
-                    if (hicVar.b(f, f2, f3, f4)) {
-                        k();
-                        hicVar.e(f, f2, f3, f4);
-                    }
-                    float f5 = b;
-                    if (gicVar.b(f5)) {
-                        k();
-                        gicVar.c = f5;
-                    }
-                }
-                i3 = Math.max(i3, width);
-                i4 = Math.max(i4, height);
-                i2 = i7;
-                i = i6;
-            } else {
-                arrayList = arrayList2;
-            }
-            arrayList2 = arrayList;
-        }
-        ArrayList arrayList3 = this.b;
-        if (z) {
-            int size2 = arrayList3.size();
-            int i8 = 0;
-            while (i8 < size2) {
-                Object obj3 = arrayList3.get(i8);
-                i8++;
-                Object obj4 = ((ca6) obj3).a;
-            }
-        }
-        int size3 = arrayList3.size();
-        int i9 = 0;
-        while (i9 < size3) {
-            Object obj5 = arrayList3.get(i9);
-            i9++;
-            Object obj6 = ((ca6) obj5).a;
-        }
-        ea6 ea6Var = this.d;
-        if (!z) {
-            ea6Var.f.d(i);
-            ea6Var.g.d(i2);
-            ea6Var.d.d(i3);
-            ea6Var.e.d(i4);
-            ea6Var.a.d();
-            return;
-        }
-        gic gicVar2 = ea6Var.f;
-        ba6 ba6Var = ea6Var.a;
-        gic gicVar3 = ea6Var.e;
-        gic gicVar4 = ea6Var.d;
-        gic gicVar5 = ea6Var.g;
-        float f6 = i;
-        if (gicVar2.b(f6)) {
-            k();
-            ea6Var.f.c = f6;
-        }
-        float f7 = i2;
-        if (gicVar5.b(f7)) {
-            k();
-            gicVar5.c = f7;
-        }
-        float f8 = i3;
-        if (gicVar4.b(f8)) {
-            k();
-            gicVar4.c = f8;
-        }
-        float f9 = i4;
-        if (gicVar3.b(f9)) {
-            k();
-            gicVar3.c = f9;
-        }
-        if (ba6Var.p()) {
-            k();
-            ba6Var.t();
-        }
-    }
-
-    public final void k() {
-        if (this.f) {
-            return;
-        }
-        this.f = true;
-        z94 z94Var = this.c;
-        if (z94Var == null) {
-            l(false);
-            return;
-        }
-        z94Var.b();
-        l(false);
-        z94Var.c(0.0f);
-    }
-
-    public final void l(boolean z) {
-        ArrayList arrayList = this.b;
-        boolean z2 = false;
-        for (int size = arrayList.size() - 1; size >= 0; size--) {
-            ca6 ca6Var = (ca6) arrayList.get(size);
-            ca6Var.a(z);
-            if (ca6Var.c() == 0.0f && ca6Var.h) {
-                arrayList.remove(size);
-                Object obj = ca6Var.a;
-                if (obj instanceof bg3) {
-                    ((bg3) obj).a();
-                }
-                z2 = true;
-            }
-        }
-        if (z2) {
-            arrayList.trimToSize();
-        }
-        ea6 ea6Var = this.d;
-        ea6Var.b.c(z);
-        ea6Var.d.c(z);
-        ea6Var.e.c(z);
-        ea6Var.f.c(z);
-        ea6Var.g.c(z);
-        ea6Var.c.c(z);
-        ea6Var.a.l(z);
-    }
-
-    public final void m(List list, boolean z) {
-        boolean isEmpty;
-        boolean z2;
-        boolean z3;
+    /* JADX WARN: Removed duplicated region for block: B:28:0x0201  */
+    /* JADX WARN: Removed duplicated region for block: B:46:0x0259  */
+    /*
+        Code decompiled incorrectly, please refer to instructions dump.
+    */
+    public final void a(Canvas canvas) {
+        float f;
         int i;
-        boolean z4;
-        z94 z94Var = this.c;
-        ea6 ea6Var = this.d;
-        ArrayList arrayList = this.e;
-        ArrayList arrayList2 = this.b;
-        if (!z) {
-            if (z94Var != null) {
-                z94Var.b();
-                l(false);
-                z94Var.c(0.0f);
+        float f2;
+        int i2;
+        float f3;
+        float f4;
+        float f5;
+        float f6;
+        float f7;
+        float f8;
+        float f9;
+        float f10;
+        float f11;
+        float d;
+        float f12;
+        nqb nqbVar;
+        nqb nqbVar2;
+        Canvas canvas2 = canvas;
+        d();
+        float e = this.s0.e(false, this.b0);
+        float e2 = this.t0.e(false, this.c0);
+        float d2 = this.q0.d(this.W == 0);
+        float d3 = this.p0.d(e());
+        float f13 = this.e;
+        float S1 = ol.S1(0.2f * e2, 16.66f * f13, d3);
+        int i3 = this.f;
+        float f14 = i3;
+        int i4 = this.h;
+        float f15 = i4;
+        RectF rectF = this.g0;
+        rectF.set(f14, f15, f14 + e, f15 + e2);
+        int f16 = lo2.f(d3, this.f0, lo2.f(d2, -1, -14670807));
+        Paint paint = this.F;
+        paint.setColor(f16);
+        this.j0.rewind();
+        Path path = this.j0;
+        Path.Direction direction = Path.Direction.CW;
+        path.addRoundRect(rectF, S1, S1, direction);
+        canvas2.drawPath(this.j0, paint);
+        if (d3 > 0.0f) {
+            canvas2.save();
+            canvas2.clipPath(this.j0);
+            canvas2.translate(f14, f15);
+            float d4 = this.m0.d(this.G);
+            float f17 = (7.33f * f13) + 0.0f;
+            nqb nqbVar3 = this.H;
+            if (nqbVar3 == null || d4 <= 0.0f) {
+                f4 = d3;
+                f5 = e;
+                f = e2;
+                i = i3;
+                f3 = 1.0f;
+                f6 = d4;
+                f7 = f17;
             } else {
-                l(false);
+                f6 = d4;
+                f = e2;
+                f3 = 1.0f;
+                f5 = e;
+                i = i3;
+                nqbVar3.c(f13 * 10.0f, ny6.B(1.0f, d4, (f13 * 15.0f) + this.H.h(), (nqbVar3.h() / 2.0f) + f17), d3, -15033089, canvas2);
+                f4 = d3;
+                f7 = cq1.g(f13, 7.0f, this.H.h(), f6, f17);
             }
-            for (int size = arrayList2.size() - 1; size >= 0; size--) {
-                Object obj = ((ca6) arrayList2.get(size)).a;
-                if (obj instanceof bg3) {
-                    ((bg3) obj).a();
-                }
-            }
-            arrayList2.clear();
-            arrayList.clear();
-            int size2 = list != null ? list.size() : 0;
-            if (size2 > 0) {
-                arrayList2.ensureCapacity(size2);
-                arrayList.ensureCapacity(size2);
-                Iterator it = list.iterator();
-                while (it.hasNext()) {
-                    ca6 ca6Var = new ca6(arrayList.size(), it.next(), true);
-                    arrayList2.add(ca6Var);
-                    arrayList.add(ca6Var);
-                }
-                arrayList2.trimToSize();
-                arrayList.trimToSize();
-            }
-            ea6Var.a(size2, false);
-            j(false);
-            this.a.F();
-            return;
-        }
-        if (list != null && !list.isEmpty()) {
-            if (arrayList.size() == list.size()) {
-                for (int i2 = 0; i2 < list.size(); i2++) {
-                    if (((ca6) arrayList.get(i2)).equals(list.get(i2))) {
-                    }
-                }
-                isEmpty = true;
-            }
-            isEmpty = false;
-            break;
-        }
-        isEmpty = arrayList.isEmpty();
-        if (isEmpty) {
-            return;
-        }
-        k();
-        if (list == null || list.isEmpty()) {
-            if (!this.f) {
-                int size3 = arrayList2.size();
-                int i3 = 0;
-                while (true) {
-                    if (i3 >= size3) {
-                        break;
-                    }
-                    Object obj2 = arrayList2.get(i3);
-                    i3++;
-                    if (((ca6) obj2).d.b(0.0f)) {
-                        k();
-                        break;
-                    }
-                }
-            }
-            if (this.f) {
-                int size4 = arrayList2.size();
-                int i4 = 0;
-                while (i4 < size4) {
-                    Object obj3 = arrayList2.get(i4);
-                    i4++;
-                    ca6 ca6Var2 = (ca6) obj3;
-                    if (ca6Var2.d.b(0.0f)) {
-                        k();
-                        ca6Var2.d.c = 0.0f;
-                        ca6Var2.h = true;
-                        int binarySearch = Collections.binarySearch(arrayList, ca6Var2);
-                        if (binarySearch >= 0) {
-                            arrayList.remove(binarySearch);
-                        }
-                        ea6Var.a(arrayList.size(), true);
-                    }
-                }
-            }
-            z2 = true;
-            z3 = false;
-        } else {
-            boolean z5 = false;
-            int i5 = 0;
-            boolean z6 = false;
-            for (int i6 = 0; i6 < arrayList2.size(); i6++) {
-                ca6 ca6Var3 = (ca6) arrayList2.get(i6);
-                Object obj4 = ca6Var3.a;
-                gic gicVar = ca6Var3.d;
-                gic gicVar2 = ca6Var3.c;
-                int indexOf = list.indexOf(obj4);
-                if (indexOf != -1) {
-                    i5++;
-                    float f = indexOf;
-                    if (gicVar2.b(f)) {
-                        k();
-                        gicVar2.c = f;
-                    }
-                    if (ca6Var3.b != indexOf) {
-                        ca6Var3.b = indexOf;
-                        z5 = z5 || !ca6Var3.h;
-                        z6 = true;
-                    }
-                    if (gicVar.b(1.0f)) {
-                        k();
-                        gicVar.c = 1.0f;
-                        ca6Var3.h = false;
-                        arrayList.add(ca6Var3);
-                        ea6Var.a(arrayList.size(), true);
-                        z5 = true;
-                    }
-                } else if (gicVar.b(0.0f)) {
-                    k();
-                    gicVar.c = 0.0f;
-                    ca6Var3.h = true;
-                    if (z5) {
-                        z4 = arrayList.remove(ca6Var3);
+            float e3 = this.r0.e(false, this.d0);
+            Paint paint2 = this.I;
+            paint2.setAlpha(25);
+            float f18 = f13 * 10.0f;
+            float f19 = f5 - f18;
+            float f20 = f7 + e3;
+            RectF rectF2 = this.h0;
+            rectF2.set(f18, f7, f19, f20);
+            this.i0.rewind();
+            float f21 = f13 * 5.0f;
+            this.i0.addRoundRect(rectF2, f21, f21, direction);
+            canvas2.drawPath(this.i0, paint2);
+            canvas2.save();
+            canvas2.clipPath(this.i0);
+            paint2.setAlpha(es7.d4);
+            canvas2.drawRect(f18, f7, 13.0f * f13, f20, paint2);
+            float f22 = f7;
+            canvas.restore();
+            float f23 = (5.66f * f13) + f22;
+            if (this.L) {
+                nqb nqbVar4 = this.M;
+                if (nqbVar4 != null) {
+                    float h = (nqbVar4.h() / 2.0f) + f23;
+                    int color = paint2.getColor();
+                    f8 = f22;
+                    f10 = f4;
+                    f2 = f14;
+                    f11 = 2.66f;
+                    nqbVar4.c(f13 * 20.0f, h, f10, color, canvas);
+                    f9 = wt2.i(f13, 2.66f, this.M.h(), f23);
+                    if (this.J || (nqbVar2 = this.K) == null) {
+                        canvas2 = canvas;
                     } else {
-                        int binarySearch2 = Collections.binarySearch(arrayList, ca6Var3);
-                        if (binarySearch2 >= 0) {
-                            arrayList.remove(binarySearch2);
-                            z4 = true;
-                        } else {
-                            z4 = false;
-                        }
+                        canvas2 = canvas;
+                        nqbVar2.c(f13 * 20.0f, (nqbVar2.h() / 2.0f) + f9, f10, lo2.f(d2, -13421773, -1), canvas2);
+                        f9 = wt2.i(f13, f11, this.K.h(), f9);
                     }
-                    if (!z4) {
-                        af8.d();
-                        return;
+                    if (this.N && this.P != null) {
+                        canvas2.save();
+                        canvas2.translate((f13 * 20.0f) - this.R, f9);
+                        int f24 = lo2.f(d2, -13421773, -1);
+                        TextPaint textPaint = this.O;
+                        textPaint.setColor(f24);
+                        textPaint.setAlpha((int) (f10 * 255.0f));
+                        this.P.draw(canvas2);
+                        canvas2.restore();
+                        f9 = wt2.i(f13, f11, this.P.getHeight(), f9);
                     }
-                    ea6Var.a(arrayList.size(), true);
+                    d = this.n0.d(this.S);
+                    if (d <= 0.0f) {
+                        float d5 = this.o0.d(this.T);
+                        float f25 = f13 * 20.0f;
+                        float f26 = f13 * f11;
+                        float f27 = f26 + f9;
+                        float f28 = f5 - f25;
+                        float f29 = this.e0 + f27;
+                        f12 = f10;
+                        RectF rectF3 = this.k0;
+                        rectF3.set(f25, f27, f28, f29);
+                        float f30 = 6.0f * f13;
+                        float f31 = f19 - f30;
+                        float f32 = 48.0f * f13;
+                        float f33 = f30 + f8;
+                        i2 = i4;
+                        RectF rectF4 = this.l0;
+                        rectF4.set(f31 - f32, f33, f31, f32 + f33);
+                        ol.W1(d5, rectF3, rectF4, rectF2);
+                        float f34 = rectF2.left;
+                        float f35 = rectF2.top;
+                        float width = rectF2.width();
+                        float height = rectF2.height();
+                        ImageReceiver imageReceiver = this.U;
+                        imageReceiver.i0(f34, f35, width, height);
+                        imageReceiver.setAlpha(d * f12);
+                        imageReceiver.h(canvas2, null);
+                        f9 = dn9.v(f26, this.e0, f3 - d5, f9);
+                    } else {
+                        f12 = f10;
+                        i2 = i4;
+                    }
+                    float i5 = wt2.i(f13, 7.0f, f9, f21);
+                    nqbVar = this.H;
+                    if (nqbVar != null || f3 - f6 <= 0.0f) {
+                        d3 = f12;
+                    } else {
+                        d3 = f12;
+                        nqbVar.c(f18, cq1.g(f13, 15.0f, this.H.h(), f6, (nqbVar.h() / 2.0f) + i5), d3, -15033089, canvas2);
+                        this.H.h();
+                    }
+                    canvas2.restore();
                 } else {
-                    continue;
+                    f8 = f22;
+                    f9 = f23;
+                }
+            } else {
+                f8 = f22;
+                f9 = f23;
+            }
+            f10 = f4;
+            f2 = f14;
+            f11 = 2.66f;
+            if (this.J) {
+            }
+            canvas2 = canvas;
+            if (this.N) {
+                canvas2.save();
+                canvas2.translate((f13 * 20.0f) - this.R, f9);
+                int f242 = lo2.f(d2, -13421773, -1);
+                TextPaint textPaint2 = this.O;
+                textPaint2.setColor(f242);
+                textPaint2.setAlpha((int) (f10 * 255.0f));
+                this.P.draw(canvas2);
+                canvas2.restore();
+                f9 = wt2.i(f13, f11, this.P.getHeight(), f9);
+            }
+            d = this.n0.d(this.S);
+            if (d <= 0.0f) {
+            }
+            float i52 = wt2.i(f13, 7.0f, f9, f21);
+            nqbVar = this.H;
+            if (nqbVar != null) {
+            }
+            d3 = f12;
+            canvas2.restore();
+        } else {
+            f = e2;
+            i = i3;
+            f2 = f14;
+            i2 = i4;
+            f3 = 1.0f;
+        }
+        if (d3 < f3) {
+            RectF rectF5 = this.y;
+            float f36 = rectF5.left;
+            float f37 = f13 * 30.0f;
+            Drawable drawable = this.E;
+            drawable.setBounds(i + ((int) (f36 * f13)), i2 + ((int) ((f - f37) / 2.0f)), i + ((int) ((f36 + 30.0f) * f13)), i2 + ((int) ((f37 + f) / 2.0f)));
+            int i6 = (int) ((f3 - d3) * 255.0f);
+            drawable.setAlpha(i6);
+            drawable.draw(canvas2);
+            if (this.s != null) {
+                canvas2.save();
+                canvas2.translate(((rectF5.left + 30.0f + 3.25f) * f13) + f2, (f / 2.0f) + f15);
+                float f38 = this.n;
+                canvas2.scale(f38, f38);
+                canvas2.translate(-this.x, (-this.s.getHeight()) / 2.0f);
+                this.r.setAlpha(i6);
+                this.s.draw(canvas2);
+                canvas2.restore();
+            }
+        }
+    }
+
+    public final void b(int i, ea6 ea6Var, boolean z) {
+        this.a = i;
+        if (this.a0 != ea6Var || z) {
+            this.a0 = ea6Var;
+            this.c = true;
+            this.d = z;
+            requestLayout();
+        }
+    }
+
+    public final void c(int i, int i2) {
+        Drawable drawable = this.E;
+        TextPaint textPaint = this.r;
+        if (i == 0) {
+            this.f0 = i2;
+            int i3 = ol.B(i2) < 0.721f ? -1 : -16777216;
+            textPaint.setColor(i3);
+            drawable.setColorFilter(new PorterDuffColorFilter(i3, PorterDuff.Mode.SRC_IN));
+        } else if (i == 1) {
+            this.f0 = -16777216;
+            textPaint.setColor(-1);
+            drawable.setColorFilter(new PorterDuffColorFilter(-1, PorterDuff.Mode.SRC_IN));
+        } else if (i == 2) {
+            this.f0 = 1275068416;
+            textPaint.setColor(-1);
+            drawable.setColorFilter(null);
+        } else {
+            this.f0 = -1;
+            textPaint.setColor(-13397548);
+            drawable.setColorFilter(new PorterDuffColorFilter(-13397548, PorterDuff.Mode.SRC_IN));
+        }
+        invalidate();
+    }
+
+    public final void d() {
+        String str;
+        float min;
+        int f;
+        float f2;
+        int i;
+        int i2;
+        int i3;
+        float f3;
+        float f4;
+        float f5;
+        if (!this.c || this.a0 == null) {
+            return;
+        }
+        boolean e = e();
+        ea6 ea6Var = this.a0;
+        int i4 = this.f;
+        float f6 = this.e;
+        if (e) {
+            boolean isEmpty = TextUtils.isEmpty(ea6Var.b);
+            ea6 ea6Var2 = this.a0;
+            String str2 = isEmpty ? ea6Var2.c : ea6Var2.b;
+            TLRPC.WebPage webPage = ea6Var2.d;
+            float f7 = (this.b - i4) - i4;
+            this.c0 = 0.0f;
+            this.b0 = 0.0f;
+            this.d0 = 0.0f;
+            int f8 = mhc.f(ygc.h(this.a).f());
+            qg7 qg7Var = zg7.s1(this.a).F3;
+            pg7 d = (qg7Var == null || f8 < 7) ? null : qg7Var.d(f8);
+            if (d == null) {
+                int[] iArr = xtb.r8;
+                f = xtb.w0(null, iArr[f8 % iArr.length], false);
+            } else {
+                f = d.f();
+            }
+            this.I.setColor(f);
+            this.c0 = (7.33f * f6) + this.c0;
+            this.G = this.a0.f;
+            nqb nqbVar = new nqb(str2, 16.0f, null);
+            nqbVar.a.setTextSize(16.0f * f6);
+            float f9 = 20.0f * f6;
+            nqbVar.o(f7 - f9);
+            this.H = nqbVar;
+            this.b0 = Math.max(this.b0, Math.min(f9 + nqbVar.c, f7));
+            float f10 = 7.0f * f6;
+            this.c0 = this.H.h() + this.c0 + f10;
+            this.S = webPage.photo != null || t87.J4(webPage.document);
+            ea6 ea6Var3 = this.a0;
+            boolean z = ea6Var3.e;
+            this.T = !z;
+            int i5 = (!this.V || (ea6Var3.a & 4) == 0) ? ((int) (!z ? 48.0f : (f7 / f6) - 40.0f)) << 1 : ea6Var3.i;
+            ImageReceiver imageReceiver = this.U;
+            imageReceiver.q0((int) (4.0f * f6));
+            TLRPC.Photo photo = webPage.photo;
+            if (photo != null) {
+                TLRPC.PhotoSize x = qe4.x(photo.sizes, 1, false, null, false);
+                f2 = 40.0f;
+                TLRPC.PhotoSize x2 = qe4.x(webPage.photo.sizes, (int) (i5 * f6), false, x, false);
+                if (x2 != null) {
+                    i2 = x2.w;
+                    i = x2.h;
+                } else {
+                    i = 0;
+                    i2 = 0;
+                }
+                imageReceiver.Z(dr5.i(x2, webPage.photo), jg4.m(i5, i5, "_"), this.V ? null : dr5.i(x, webPage.photo), this.V ? null : jg4.m(i5, i5, "_"), null, 0L, null, null, 0);
+            } else {
+                f2 = 40.0f;
+                TLRPC.Document document = webPage.document;
+                if (document != null) {
+                    TLRPC.PhotoSize x3 = qe4.x(document.thumbs, 1, false, null, false);
+                    TLRPC.PhotoSize x4 = qe4.x(webPage.document.thumbs, (int) (i5 * f6), false, x3, false);
+                    if (x4 != null) {
+                        i2 = x4.w;
+                        i = x4.h;
+                    } else {
+                        i = 0;
+                        i2 = 0;
+                    }
+                    imageReceiver.Z(dr5.c(x4, webPage.document), jg4.m(i5, i5, "_"), this.V ? null : dr5.c(x3, webPage.document), this.V ? null : jg4.m(i5, i5, "_"), null, 0L, null, null, 0);
+                } else {
+                    i = 0;
+                    i2 = 0;
                 }
             }
-            if (z5) {
-                Collections.sort(arrayList);
+            this.d0 = (5.66f * f6) + this.d0;
+            boolean isEmpty2 = TextUtils.isEmpty(webPage.site_name);
+            this.L = !isEmpty2;
+            if (isEmpty2) {
+                i3 = 0;
+            } else {
+                nqb nqbVar2 = new nqb(webPage.site_name, 14.0f, ol.o());
+                nqbVar2.a.setTextSize(f6 * 14.0f);
+                float f11 = f6 * f2;
+                nqbVar2.o((int) Math.ceil((f7 - f11) - ((this.S && this.T) ? f6 * 60.0f : 0.0f)));
+                this.M = nqbVar2;
+                this.b0 = Math.max(this.b0, Math.min(f11 + nqbVar2.c + ((this.S && this.T) ? f6 * 60.0f : 0.0f), f7));
+                this.d0 = (f6 * 2.66f) + this.M.h() + this.d0;
+                i3 = this.M.b.getLineCount();
             }
-            if (i5 < list.size()) {
-                arrayList2.ensureCapacity((list.size() - i5) + arrayList2.size());
+            boolean isEmpty3 = TextUtils.isEmpty(webPage.title);
+            this.J = !isEmpty3;
+            if (isEmpty3) {
+                f3 = 2.66f;
+                f4 = 14.0f;
+            } else {
+                nqb nqbVar3 = new nqb(webPage.title, 14.0f, ol.o());
+                nqbVar3.a.setTextSize(f6 * 14.0f);
+                float f12 = f6 * f2;
+                f3 = 2.66f;
+                f4 = 14.0f;
+                nqbVar3.o((int) Math.ceil((f7 - f12) - ((this.S && this.T) ? f6 * 60.0f : 0.0f)));
+                this.K = nqbVar3;
+                this.b0 = Math.max(this.b0, Math.min(f12 + nqbVar3.c + ((this.S && this.T) ? 60.0f * f6 : 0.0f), f7));
+                this.d0 = (f6 * 2.66f) + this.K.h() + this.d0;
+                i3 += this.K.b.getLineCount();
+            }
+            boolean isEmpty4 = TextUtils.isEmpty(webPage.description);
+            this.N = !isEmpty4;
+            if (!isEmpty4) {
+                TextPaint textPaint = this.O;
+                textPaint.setTextSize(f6 * f4);
+                float f13 = f6 * f2;
+                int i6 = 3 - i3;
+                this.P = ld2.K1(webPage.description, textPaint, (int) Math.ceil(Math.max(1.0f, f7 - f13)), (int) Math.ceil(Math.max(1.0f, f7 - ((40 + ((this.S && this.T) ? 60 : 0)) * f6))), i6, 4);
+                this.Q = 0.0f;
+                this.R = Float.MAX_VALUE;
                 int i7 = 0;
-                for (Object obj5 : list) {
-                    if (obj5 == null) {
-                        int size5 = arrayList2.size();
-                        i = 0;
-                        int i8 = 0;
-                        while (i8 < size5) {
-                            Object obj6 = arrayList2.get(i8);
-                            i8++;
-                            if (((ca6) obj6).a == null) {
-                                break;
-                            } else {
-                                i++;
-                            }
-                        }
-                        i = -1;
-                    } else {
-                        int size6 = arrayList2.size();
-                        i = 0;
-                        int i9 = 0;
-                        while (i9 < size6) {
-                            Object obj7 = arrayList2.get(i9);
-                            i9++;
-                            if (obj5.equals(((ca6) obj7).a)) {
-                                break;
-                            } else {
-                                i++;
-                            }
-                        }
-                        i = -1;
-                    }
-                    if (i == -1) {
-                        if (i7 != arrayList2.size()) {
-                            z6 = true;
-                        }
-                        k();
-                        ca6 ca6Var4 = new ca6(i7, obj5, false);
-                        ca6Var4.d.c = 1.0f;
-                        ca6Var4.h = false;
-                        arrayList2.add(ca6Var4);
-                        int binarySearch3 = Collections.binarySearch(arrayList, ca6Var4);
-                        if (binarySearch3 >= 0) {
-                            te6.i("Element already exists in list");
-                            return;
-                        } else {
-                            arrayList.add((-binarySearch3) - 1, ca6Var4);
-                            ea6Var.a(arrayList.size(), true);
-                        }
-                    }
+                while (i7 < this.P.getLineCount()) {
+                    this.Q = Math.max(this.Q, this.P.getLineWidth(i7) + (this.S && this.T && i7 < i6 ? f6 * 48.0f : 0.0f));
+                    this.R = Math.min(this.R, this.P.getLineLeft(i7));
                     i7++;
                 }
+                this.b0 = Math.max(this.b0, Math.min(f13 + this.Q, f7));
+                this.d0 = (f6 * f3) + this.d0 + this.P.getHeight();
             }
-            z3 = z6;
-            z2 = true;
-        }
-        if (z3) {
-            Collections.sort(arrayList2);
-        }
-        j(z2);
-        if (this.f) {
-            this.f = false;
-            if (z94Var != null) {
-                z94Var.a(1.0f);
-                return;
+            if (this.S && !this.T) {
+                if (i2 <= 0 || i <= 0) {
+                    f5 = 120.0f * f6;
+                    this.e0 = f5;
+                } else {
+                    f5 = Math.min((Math.max(0.0f, this.b0 - (f6 * f2)) / i2) * i, 200.0f * f6);
+                    this.e0 = f5;
+                }
+                this.d0 = (f6 * f3) + this.d0 + f5;
             }
-            return;
-        }
-        if (z94Var == null) {
-            int size7 = arrayList2.size();
-            int i10 = 0;
-            while (i10 < size7) {
-                Object obj8 = arrayList2.get(i10);
-                i10++;
-                ca6 ca6Var5 = (ca6) obj8;
-                gic gicVar3 = ca6Var5.d;
-                gicVar3.b = gicVar3.a;
-                gic gicVar4 = ca6Var5.c;
-                gicVar4.b = gicVar4.a;
+            float f14 = f10 + this.d0;
+            this.d0 = f14;
+            this.c0 = (f6 * 11.0f) + this.c0 + f14;
+        } else {
+            boolean isEmpty5 = TextUtils.isEmpty(ea6Var.b);
+            ea6 ea6Var4 = this.a0;
+            if (isEmpty5) {
+                String str3 = ea6Var4.c;
+                if (str3.startsWith("https://")) {
+                    str3 = str3.substring(8);
+                }
+                str = str3.toUpperCase();
+            } else {
+                str = ea6Var4.b;
             }
+            float f15 = (this.b - i4) - i4;
+            RectF rectF = this.y;
+            float f16 = f15 - ((((rectF.left + 30.0f) + 3.25f) + rectF.right) * f6);
+            this.n = 1.0f;
+            double d2 = f16;
+            float ceil = (int) Math.ceil(d2);
+            TextUtils.TruncateAt truncateAt = TextUtils.TruncateAt.END;
+            TextPaint textPaint2 = this.r;
+            this.s = new StaticLayout(TextUtils.ellipsize(str, textPaint2, ceil, truncateAt), textPaint2, (int) Math.ceil(d2), Layout.Alignment.ALIGN_NORMAL, 1.0f, 0.0f, false);
+            this.w = 0.0f;
+            this.x = Float.MAX_VALUE;
+            for (int i8 = 0; i8 < this.s.getLineCount(); i8++) {
+                this.w = Math.max(this.w, this.s.getLineWidth(i8));
+                this.x = Math.min(this.x, this.s.getLineLeft(i8));
+            }
+            if (this.s.getLineCount() > 2) {
+                min = 0.3f;
+                this.n = 0.3f;
+            } else {
+                min = Math.min(1.0f, f16 / this.w);
+                this.n = min;
+            }
+            this.b0 = (this.w * min) + ((rectF.left + 30.0f + 3.25f + rectF.right) * f6);
+            this.c0 = Math.max(f6 * 30.0f, this.s.getHeight() * this.n) + ((rectF.top + rectF.bottom) * f6);
         }
+        if (this.d) {
+            invalidate();
+        } else {
+            this.m0.f(this.G, true);
+            this.o0.f(this.T, true);
+            this.n0.f(this.S, true);
+            this.r0.e(true, this.d0);
+        }
+        this.c = false;
+    }
+
+    @Override // android.view.View
+    public final void dispatchDraw(Canvas canvas) {
+        a(canvas);
+    }
+
+    public final boolean e() {
+        ea6 ea6Var = this.a0;
+        return (ea6Var == null || ea6Var.d == null) ? false : true;
+    }
+
+    public int getPhotoSide() {
+        float f;
+        if (this.T) {
+            f = 48.0f;
+        } else {
+            int i = this.b;
+            int i2 = this.f;
+            f = (((i - i2) - i2) / this.e) - 40.0f;
+        }
+        return ((int) f) << 1;
+    }
+
+    public int getPreviewType() {
+        return this.W;
+    }
+
+    public float getRadius() {
+        float f;
+        float f2;
+        if (e()) {
+            f = 16.66f;
+            f2 = this.e;
+        } else {
+            f = 0.2f;
+            f2 = this.c0;
+        }
+        return f2 * f;
+    }
+
+    @Override // android.view.View
+    public final void onAttachedToWindow() {
+        super.onAttachedToWindow();
+        this.U.I();
+    }
+
+    @Override // android.view.View
+    public final void onDetachedFromWindow() {
+        super.onDetachedFromWindow();
+        this.U.K();
+    }
+
+    @Override // android.view.View
+    public final void onMeasure(int i, int i2) {
+        d();
+        int ceil = (int) Math.ceil(this.b0);
+        int i3 = this.f;
+        int i4 = ceil + i3 + i3;
+        int ceil2 = (int) Math.ceil(this.c0);
+        int i5 = this.h;
+        setMeasuredDimension(i4, ceil2 + i5 + i5);
+    }
+
+    public void setMaxWidth(int i) {
+        this.b = i;
+        this.c = true;
+    }
+
+    public void setPreviewType(int i) {
+        this.W = i;
+        invalidate();
     }
 }

@@ -1,26 +1,31 @@
 // default package
 
-import android.content.Context;
-
-/* compiled from: r8-map-id-f62e236920763c998eb624a0ee24bec0d616b5d14d253ce5ce80e1d3a8d76c43 */
+/* compiled from: r8-map-id-a1fbd2bd6d1f506293aad2a8b3024b9d8b92e90e827b38a0958e3a1a37fff2c9 */
 /* loaded from: classes2.dex */
-public final class sy8 extends xza {
-    public final /* synthetic */ byte u3;
-    public final /* synthetic */ ty8 v3;
+public final /* synthetic */ class sy8 implements ta4, kic {
+    public final /* synthetic */ rla a;
 
-    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
-    public /* synthetic */ sy8(ty8 ty8Var, Context context, int i, long j, atb atbVar, byte b) {
-        super(context, i, j, atbVar, null);
-        this.u3 = b;
-        this.v3 = ty8Var;
+    public /* synthetic */ sy8(rla rlaVar) {
+        this.a = rlaVar;
     }
 
-    @Override // xza, yx0, kg0
-    public final p31 j() {
-        byte b = this.u3;
-        ty8 ty8Var = this.v3;
-        switch (b) {
+    @Override // ta4
+    public final void D(int i, float f, float f2, ua4 ua4Var) {
+        this.a.l();
+    }
+
+    @Override // kic
+    public final Object g(Integer num, Object obj) {
+        rla rlaVar = this.a;
+        rlaVar.i();
+        if (num.intValue() != -1) {
+            return Boolean.FALSE;
         }
-        return p31.b0(ty8Var.a.a);
+        rlaVar.h(new ty8(rlaVar, (byte) 1), null);
+        return Boolean.TRUE;
+    }
+
+    @Override // ta4
+    public final void G(float f, int i) {
     }
 }

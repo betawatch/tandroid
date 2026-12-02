@@ -1,34 +1,57 @@
 // default package
 
-/* compiled from: r8-map-id-f62e236920763c998eb624a0ee24bec0d616b5d14d253ce5ce80e1d3a8d76c43 */
+import android.app.Activity;
+import android.app.FragmentTransaction;
+import android.app.PendingIntent;
+import android.content.Intent;
+import android.os.Bundle;
+import android.os.SystemClock;
+import android.util.Log;
+import com.google.android.gms.tasks.Task;
+import org.telegram.tgnet.TLObject;
+
+/* compiled from: r8-map-id-a1fbd2bd6d1f506293aad2a8b3024b9d8b92e90e827b38a0958e3a1a37fff2c9 */
 /* loaded from: classes.dex */
-public final class k80 extends er2 {
-    public final fa0 a;
+public abstract class k80 {
+    public static final long a = SystemClock.elapsedRealtime();
+    public static final /* synthetic */ int b = 0;
 
-    public k80(fa0 fa0Var) {
-        dr2 dr2Var = dr2.a;
-        this.a = fa0Var;
+    public static void a(Task task, Activity activity) {
+        osd osdVar = new osd();
+        int incrementAndGet = osd.f.incrementAndGet();
+        osdVar.a = incrementAndGet;
+        osd.e.put(incrementAndGet, osdVar);
+        osd.d.postDelayed(osdVar, 600000L);
+        task.addOnCompleteListener(osdVar);
+        FragmentTransaction beginTransaction = activity.getFragmentManager().beginTransaction();
+        int i = osdVar.a;
+        Bundle bundle = new Bundle();
+        bundle.putInt("resolveCallId", i);
+        bundle.putInt("requestCode", 991);
+        bundle.putLong("initializationElapsedRealtime", a);
+        ryd rydVar = new ryd();
+        rydVar.setArguments(bundle);
+        int i2 = osdVar.a;
+        StringBuilder sb = new StringBuilder(58);
+        sb.append("com.google.android.gms.wallet.AutoResolveHelper");
+        sb.append(i2);
+        beginTransaction.add(rydVar, sb.toString()).commit();
     }
 
-    public final boolean equals(Object obj) {
-        if (obj == this) {
-            return true;
+    public static void b(Activity activity, int i, int i2, Intent intent) {
+        PendingIntent createPendingResult = activity.createPendingResult(i, intent, TLObject.FLAG_30);
+        if (createPendingResult == null) {
+            if (Log.isLoggable("AutoResolveHelper", 5)) {
+                Log.w("AutoResolveHelper", "Null pending result returned when trying to deliver task result!");
+            }
+        } else {
+            try {
+                createPendingResult.send(i2);
+            } catch (PendingIntent.CanceledException e) {
+                if (Log.isLoggable("AutoResolveHelper", 6)) {
+                    Log.e("AutoResolveHelper", "Exception sending pending result", e);
+                }
+            }
         }
-        if (!(obj instanceof er2)) {
-            return false;
-        }
-        if (!this.a.equals(((k80) ((er2) obj)).a)) {
-            return false;
-        }
-        Object obj2 = dr2.a;
-        return obj2.equals(obj2);
-    }
-
-    public final int hashCode() {
-        return ((this.a.hashCode() ^ 1000003) * 1000003) ^ dr2.a.hashCode();
-    }
-
-    public final String toString() {
-        return "ComplianceData{privacyContext=" + this.a + ", productIdOrigin=" + dr2.a + "}";
     }
 }

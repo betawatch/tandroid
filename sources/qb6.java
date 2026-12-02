@@ -1,159 +1,330 @@
 // default package
 
+import android.content.Context;
+import android.content.res.TypedArray;
+import android.graphics.Rect;
+import android.graphics.drawable.Drawable;
+import android.os.Build;
+import android.os.Handler;
+import android.util.AttributeSet;
+import android.util.Log;
 import android.view.View;
-import android.view.accessibility.AccessibilityEvent;
-import android.view.accessibility.AccessibilityNodeInfo;
+import android.widget.AdapterView;
+import android.widget.ListAdapter;
+import android.widget.PopupWindow;
+import java.lang.reflect.Method;
+import java.util.WeakHashMap;
+import org.telegram.tgnet.ConnectionsManager;
+import org.telegram.tgnet.TLObject;
 
-/* compiled from: r8-map-id-f62e236920763c998eb624a0ee24bec0d616b5d14d253ce5ce80e1d3a8d76c43 */
-/* loaded from: classes2.dex */
-public final class qb6 extends n3a {
-    public final /* synthetic */ byte d;
-    public final /* synthetic */ View e;
+/* compiled from: r8-map-id-a1fbd2bd6d1f506293aad2a8b3024b9d8b92e90e827b38a0958e3a1a37fff2c9 */
+/* loaded from: classes.dex */
+public abstract class qb6 implements fqa {
+    public static final Method Q;
+    public static final Method R;
+    public static final Method S;
+    public t63 E;
+    public View F;
+    public AdapterView.OnItemClickListener G;
+    public final Handler L;
+    public Rect N;
+    public boolean O;
+    public final zp P;
+    public final Context a;
+    public ListAdapter b;
+    public wt3 c;
+    public int f;
+    public int h;
+    public boolean r;
+    public boolean s;
+    public boolean w;
+    public final int d = -2;
+    public int e = -2;
+    public final short n = 1002;
+    public int x = 0;
+    public final int y = ConnectionsManager.DEFAULT_DATACENTER_ID;
+    public final ob6 H = new ob6(this, 1);
+    public final n34 I = new n34(this, 3);
+    public final pb6 J = new pb6(this);
+    public final ob6 K = new ob6(this, 0);
+    public final Rect M = new Rect();
 
-    public /* synthetic */ qb6(View view, byte b) {
-        this.d = b;
-        this.e = view;
+    static {
+        int i = Build.VERSION.SDK_INT;
+        Class cls = Boolean.TYPE;
+        if (i <= 28) {
+            try {
+                Q = PopupWindow.class.getDeclaredMethod("setClipToScreenEnabled", cls);
+            } catch (NoSuchMethodException unused) {
+                Log.i("ListPopupWindow", "Could not find method setClipToScreenEnabled() on PopupWindow. Oh well.");
+            }
+            try {
+                S = PopupWindow.class.getDeclaredMethod("setEpicenterBounds", Rect.class);
+            } catch (NoSuchMethodException unused2) {
+                Log.i("ListPopupWindow", "Could not find method setEpicenterBounds(Rect) on PopupWindow. Oh well.");
+            }
+        }
+        if (Build.VERSION.SDK_INT <= 23) {
+            try {
+                R = PopupWindow.class.getDeclaredMethod("getMaxAvailableHeight", View.class, Integer.TYPE, cls);
+            } catch (NoSuchMethodException unused3) {
+                Log.i("ListPopupWindow", "Could not find method getMaxAvailableHeight(View, int, boolean) on PopupWindow. Oh well.");
+            }
+        }
     }
 
-    @Override // n3a
+    public qb6(Context context, AttributeSet attributeSet, int i) {
+        int resourceId;
+        this.a = context;
+        this.L = new Handler(context.getMainLooper());
+        TypedArray obtainStyledAttributes = context.obtainStyledAttributes(attributeSet, g79.o, i, 0);
+        this.f = obtainStyledAttributes.getDimensionPixelOffset(0, 0);
+        int dimensionPixelOffset = obtainStyledAttributes.getDimensionPixelOffset(1, 0);
+        this.h = dimensionPixelOffset;
+        if (dimensionPixelOffset != 0) {
+            this.r = true;
+        }
+        obtainStyledAttributes.recycle();
+        zp zpVar = new zp(context, attributeSet, i, 0);
+        TypedArray obtainStyledAttributes2 = context.obtainStyledAttributes(attributeSet, g79.s, i, 0);
+        if (obtainStyledAttributes2.hasValue(2)) {
+            zpVar.setOverlapAnchor(obtainStyledAttributes2.getBoolean(2, false));
+        }
+        zpVar.setBackgroundDrawable((!obtainStyledAttributes2.hasValue(0) || (resourceId = obtainStyledAttributes2.getResourceId(0, 0)) == 0) ? obtainStyledAttributes2.getDrawable(0) : wxd.a(context, resourceId));
+        obtainStyledAttributes2.recycle();
+        this.P = zpVar;
+        zpVar.setInputMethodMode(1);
+    }
+
+    @Override // fqa
     public final boolean a() {
-        return i() > 0;
+        return this.P.isShowing();
     }
 
-    @Override // n3a
-    public final boolean b() {
-        return i() < h();
+    public final int b() {
+        return this.f;
     }
 
-    @Override // n3a
-    public final void c(boolean z) {
+    public final void c(int i) {
+        this.f = i;
+    }
+
+    @Override // fqa
+    public final void dismiss() {
+        zp zpVar = this.P;
+        zpVar.dismiss();
+        zpVar.setContentView(null);
+        this.c = null;
+        this.L.removeCallbacks(this.H);
+    }
+
+    @Override // fqa
+    public final wt3 e() {
+        return this.c;
+    }
+
+    public final Drawable f() {
+        return this.P.getBackground();
+    }
+
+    @Override // fqa
+    public final void h() {
         int i;
-        int max;
-        switch (this.d) {
-            case 0:
-                i = 5;
-                break;
-            default:
-                i = 1;
-                break;
+        int a;
+        int paddingBottom;
+        wt3 wt3Var;
+        wt3 wt3Var2 = this.c;
+        Context context = this.a;
+        zp zpVar = this.P;
+        if (wt3Var2 == null) {
+            wt3 q = q(context, !this.O);
+            this.c = q;
+            q.setAdapter(this.b);
+            this.c.setOnItemClickListener(this.G);
+            this.c.setFocusable(true);
+            this.c.setFocusableInTouchMode(true);
+            this.c.setOnItemSelectedListener(new lb6(this, (byte) 0));
+            this.c.setOnScrollListener(this.J);
+            zpVar.setContentView(this.c);
         }
-        if (z) {
-            i *= -1;
+        Drawable background = zpVar.getBackground();
+        Rect rect = this.M;
+        if (background != null) {
+            background.getPadding(rect);
+            int i2 = rect.top;
+            i = rect.bottom + i2;
+            if (!this.r) {
+                this.h = -i2;
+            }
+        } else {
+            rect.setEmpty();
+            i = 0;
         }
-        int min = Math.min(h(), Math.max(0, i() + i));
-        switch (this.d) {
-            case 0:
-                p3a p3aVar = ((sb6) this.e).h;
-                float f = min / 100.0f;
-                p3aVar.y.n(true, f);
-                p3aVar.setProgress(f);
-                break;
-            case 1:
-                if (((th8) this.e).s.f8 > 0 && (max = Math.max(0, Math.min(((th8) this.e).s.f8 - 1, min))) != ((th8) this.e).s.e8) {
-                    th8 th8Var = (th8) this.e;
-                    th8Var.r = th8Var.s.e8;
-                    ((th8) this.e).s.e8 = max;
-                    ((th8) this.e).s.O();
-                    ((th8) this.e).invalidate();
-                    int i2 = ((th8) this.e).s.e8;
-                    th8 th8Var2 = (th8) this.e;
-                    if (i2 != th8Var2.r) {
-                        th8Var2.s.x1(1);
-                        break;
+        boolean z = zpVar.getInputMethodMode() == 2;
+        View view = this.F;
+        int i3 = this.h;
+        if (Build.VERSION.SDK_INT <= 23) {
+            Method method = R;
+            if (method != null) {
+                try {
+                    a = ((Integer) method.invoke(zpVar, view, Integer.valueOf(i3), Boolean.valueOf(z))).intValue();
+                } catch (Exception unused) {
+                    Log.i("ListPopupWindow", "Could not call getMaxAvailableHeightMethod(View, int, boolean) on PopupWindow. Using the public version.");
+                }
+            }
+            a = zpVar.getMaxAvailableHeight(view, i3);
+        } else {
+            a = mb6.a(zpVar, view, i3, z);
+        }
+        int i4 = this.d;
+        if (i4 == -1) {
+            paddingBottom = a + i;
+        } else {
+            int i5 = this.e;
+            int a2 = this.c.a(i5 != -2 ? i5 != -1 ? View.MeasureSpec.makeMeasureSpec(i5, TLObject.FLAG_30) : View.MeasureSpec.makeMeasureSpec(context.getResources().getDisplayMetrics().widthPixels - (rect.left + rect.right), TLObject.FLAG_30) : View.MeasureSpec.makeMeasureSpec(context.getResources().getDisplayMetrics().widthPixels - (rect.left + rect.right), TLObject.FLAG_31), a);
+            paddingBottom = a2 + (a2 > 0 ? this.c.getPaddingBottom() + this.c.getPaddingTop() + i : 0);
+        }
+        boolean z2 = zpVar.getInputMethodMode() == 2;
+        zpVar.setWindowLayoutType(this.n);
+        if (zpVar.isShowing()) {
+            View view2 = this.F;
+            WeakHashMap weakHashMap = knc.a;
+            if (view2.isAttachedToWindow()) {
+                int i6 = this.e;
+                if (i6 == -1) {
+                    i6 = -1;
+                } else if (i6 == -2) {
+                    i6 = this.F.getWidth();
+                }
+                if (i4 == -1) {
+                    i4 = z2 ? paddingBottom : -1;
+                    int i7 = this.e;
+                    if (z2) {
+                        zpVar.setWidth(i7 == -1 ? -1 : 0);
+                        zpVar.setHeight(0);
+                    } else {
+                        zpVar.setWidth(i7 == -1 ? -1 : 0);
+                        zpVar.setHeight(-1);
                     }
+                } else if (i4 == -2) {
+                    i4 = paddingBottom;
                 }
-                break;
-            default:
-                ((zra) this.e).setOption(min);
-                break;
-        }
-    }
-
-    @Override // n3a
-    public final CharSequence d() {
-        switch (this.d) {
-            case 1:
-                StringBuilder sb = new StringBuilder(ue6.M0(2131754730, "AccDescrVideoQuality"));
-                if (((th8) this.e).s.f8 > 0) {
-                    sb.append(", ");
-                    sb.append(((th8) this.e).s.e8 + 1);
-                    sb.append(" / ");
-                    sb.append(((th8) this.e).s.f8);
+                zpVar.setOutsideTouchable(true);
+                View view3 = this.F;
+                int i8 = i6;
+                int i9 = this.f;
+                int i10 = this.h;
+                int i11 = i8 < 0 ? -1 : i8;
+                if (i4 < 0) {
+                    i4 = -1;
                 }
-                sb.append(", ");
-                sb.append(((th8) this.e).h);
-                sb.append(" – ");
-                sb.append(((th8) this.e).n);
-                return sb.toString();
-            case 2:
-                zra zraVar = (zra) this.e;
-                int i = zraVar.J;
-                String[] strArr = zraVar.G;
-                if (i < strArr.length) {
-                    return strArr[i];
+                zpVar.update(view3, i9, i10, i11, i4);
+                return;
+            }
+            return;
+        }
+        int i12 = this.e;
+        if (i12 == -1) {
+            i12 = -1;
+        } else if (i12 == -2) {
+            i12 = this.F.getWidth();
+        }
+        if (i4 == -1) {
+            i4 = -1;
+        } else if (i4 == -2) {
+            i4 = paddingBottom;
+        }
+        zpVar.setWidth(i12);
+        zpVar.setHeight(i4);
+        if (Build.VERSION.SDK_INT <= 28) {
+            Method method2 = Q;
+            if (method2 != null) {
+                try {
+                    method2.invoke(zpVar, Boolean.TRUE);
+                } catch (Exception unused2) {
+                    Log.i("ListPopupWindow", "Could not call setClipToScreenEnabled() on PopupWindow. Oh well.");
                 }
-                return null;
-            default:
-                return super.d();
+            }
+        } else {
+            nb6.b(zpVar, true);
         }
-    }
-
-    @Override // n3a
-    public final void e(View view, AccessibilityNodeInfo accessibilityNodeInfo) {
-        switch (this.d) {
-            case 0:
-                super.e(view, accessibilityNodeInfo);
-                accessibilityNodeInfo.setEnabled(true);
-                break;
-            default:
-                super.e(view, accessibilityNodeInfo);
-                break;
+        zpVar.setOutsideTouchable(true);
+        zpVar.setTouchInterceptor(this.I);
+        if (this.w) {
+            zpVar.setOverlapAnchor(this.s);
         }
-    }
-
-    public final int h() {
-        switch (this.d) {
-            case 0:
-                return 100;
-            case 1:
-                return Math.max(0, ((th8) this.e).s.f8 - 1);
-            default:
-                return ((zra) this.e).G.length - 1;
-        }
-    }
-
-    public final int i() {
-        switch (this.d) {
-            case 0:
-                return mb6.c();
-            case 1:
-                return ((th8) this.e).s.e8;
-            default:
-                return ((zra) this.e).J;
-        }
-    }
-
-    @Override // android.view.View.AccessibilityDelegate
-    public final void onPopulateAccessibilityEvent(View view, AccessibilityEvent accessibilityEvent) {
-        switch (this.d) {
-            case 0:
-                super.onPopulateAccessibilityEvent(view, accessibilityEvent);
-                StringBuilder sb = new StringBuilder(ue6.M0(2131748611, null));
-                sb.append(", ");
-                int c = mb6.c();
-                if (c <= 0) {
-                    sb.append(ue6.M0(2131748619, null));
-                } else if (c >= 100) {
-                    sb.append(ue6.M0(2131748618, null));
-                } else {
-                    sb.append(ue6.a0(null, null, 2131754844, Integer.valueOf(Math.round(c))));
+        if (Build.VERSION.SDK_INT <= 28) {
+            Method method3 = S;
+            if (method3 != null) {
+                try {
+                    method3.invoke(zpVar, this.N);
+                } catch (Exception e) {
+                    Log.e("ListPopupWindow", "Could not invoke setEpicenterBounds on PopupWindow", e);
                 }
-                accessibilityEvent.setContentDescription(sb);
-                ((sb6) this.e).setContentDescription(sb);
-                break;
-            default:
-                super.onPopulateAccessibilityEvent(view, accessibilityEvent);
-                break;
+            }
+        } else {
+            nb6.a(zpVar, this.N);
         }
+        zpVar.showAsDropDown(this.F, this.f, this.h, this.x);
+        this.c.setSelection(-1);
+        if ((!this.O || this.c.isInTouchMode()) && (wt3Var = this.c) != null) {
+            wt3Var.setListSelectionHidden(true);
+            wt3Var.requestLayout();
+        }
+        if (this.O) {
+            return;
+        }
+        this.L.post(this.K);
+    }
+
+    public final void j(Drawable drawable) {
+        this.P.setBackgroundDrawable(drawable);
+    }
+
+    public final void k(int i) {
+        this.h = i;
+        this.r = true;
+    }
+
+    public final int n() {
+        if (this.r) {
+            return this.h;
+        }
+        return 0;
+    }
+
+    public void p(ListAdapter listAdapter) {
+        t63 t63Var = this.E;
+        if (t63Var == null) {
+            this.E = new t63(this, (byte) 1);
+        } else {
+            ListAdapter listAdapter2 = this.b;
+            if (listAdapter2 != null) {
+                listAdapter2.unregisterDataSetObserver(t63Var);
+            }
+        }
+        this.b = listAdapter;
+        if (listAdapter != null) {
+            listAdapter.registerDataSetObserver(this.E);
+        }
+        wt3 wt3Var = this.c;
+        if (wt3Var != null) {
+            wt3Var.setAdapter(this.b);
+        }
+    }
+
+    public wt3 q(Context context, boolean z) {
+        return new wt3(context, z);
+    }
+
+    public final void r(int i) {
+        Drawable background = this.P.getBackground();
+        if (background == null) {
+            this.e = i;
+            return;
+        }
+        Rect rect = this.M;
+        background.getPadding(rect);
+        this.e = rect.left + rect.right + i;
     }
 }

@@ -1,35 +1,44 @@
 // default package
 
+import android.media.MediaCodec;
 import android.os.Build;
+import android.os.Handler;
+import android.os.Message;
 
-/* compiled from: r8-map-id-f62e236920763c998eb624a0ee24bec0d616b5d14d253ce5ce80e1d3a8d76c43 */
-/* loaded from: classes2.dex */
-public final class ay extends p8d {
-    public final /* synthetic */ byte J;
-    public final /* synthetic */ Object K;
+/* compiled from: r8-map-id-a1fbd2bd6d1f506293aad2a8b3024b9d8b92e90e827b38a0958e3a1a37fff2c9 */
+/* loaded from: classes.dex */
+public final /* synthetic */ class ay implements MediaCodec.OnFrameRenderedListener {
+    public final /* synthetic */ byte a;
+    public final /* synthetic */ zq6 b;
 
-    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
-    public /* synthetic */ ay(Object obj, Runnable runnable, byte b) {
-        super(runnable);
-        this.J = b;
-        this.K = obj;
+    public /* synthetic */ ay(iq6 iq6Var, zq6 zq6Var, byte b) {
+        this.a = b;
+        this.b = zq6Var;
     }
 
-    @Override // p8d
-    public final f8d b(f8d f8dVar) {
-        byte b = this.J;
-        Object obj = this.K;
+    @Override // android.media.MediaCodec.OnFrameRenderedListener
+    public final void onFrameRendered(MediaCodec mediaCodec, long j, long j2) {
+        byte b = this.a;
+        zq6 zq6Var = this.b;
         switch (b) {
             case 0:
-                if (f8dVar == null || ((jy) obj).i(f8dVar)) {
-                    return f8dVar;
+                Handler handler = zq6Var.a;
+                if (Build.VERSION.SDK_INT >= 30) {
+                    zq6Var.a(j);
+                    break;
+                } else {
+                    handler.sendMessageAtFrontOfQueue(Message.obtain(handler, 0, (int) (j >> 32), (int) j));
+                    break;
                 }
-                int i = Build.VERSION.SDK_INT;
-                v7d u7dVar = i >= 34 ? new u7d(f8dVar) : i >= 30 ? new t7d(f8dVar) : i >= 29 ? new s7d(f8dVar) : new r7d(f8dVar);
-                u7dVar.c(8, kt5.e);
-                return u7dVar.b();
             default:
-                return ((ov1) obj).Q6(f8dVar);
+                Handler handler2 = zq6Var.a;
+                if (Build.VERSION.SDK_INT >= 30) {
+                    zq6Var.a(j);
+                    break;
+                } else {
+                    handler2.sendMessageAtFrontOfQueue(Message.obtain(handler2, 0, (int) (j >> 32), (int) j));
+                    break;
+                }
         }
     }
 }

@@ -1,38 +1,29 @@
 // default package
 
-import android.view.View;
-import org.telegram.tgnet.ConnectionsManager;
-import org.telegram.tgnet.TLRPC;
+/* compiled from: r8-map-id-a1fbd2bd6d1f506293aad2a8b3024b9d8b92e90e827b38a0958e3a1a37fff2c9 */
+/* loaded from: classes2.dex */
+public final class t24 extends kp {
+    public final /* synthetic */ r44 c;
 
-/* compiled from: r8-map-id-f62e236920763c998eb624a0ee24bec0d616b5d14d253ce5ce80e1d3a8d76c43 */
-/* loaded from: classes.dex */
-public final class t24 implements View.OnClickListener {
-    public final /* synthetic */ boolean[] a;
-    public final /* synthetic */ sed b;
-    public final /* synthetic */ g6 c;
-
-    public t24(g6 g6Var, boolean[] zArr, sed sedVar) {
-        this.c = g6Var;
-        this.a = zArr;
-        this.b = sedVar;
+    public t24(r44 r44Var) {
+        this.c = r44Var;
     }
 
-    @Override // android.view.View.OnClickListener
-    public final void onClick(View view) {
-        w24 w24Var = (w24) this.c.b;
-        boolean[] zArr = this.a;
-        if (zArr[0]) {
-            return;
+    @Override // kp
+    public final int i(int i) {
+        r44 r44Var = this.c;
+        b34 b34Var = r44Var.S;
+        s24 s24Var = r44Var.R;
+        sc9 adapter = r44Var.Q.getAdapter();
+        r34 r34Var = r44Var.T;
+        if (adapter == r34Var) {
+            int d = r34Var.d(i);
+            if (d == 1 || d == 3 || d == 2 || d == 4 || d == 5) {
+                return s24Var.J;
+            }
+        } else if ((r44Var.e0 && i == 0) || i == b34Var.d || i == b34Var.c || i == b34Var.f || b34Var.r.indexOfKey(i) >= 0 || b34Var.w.indexOfKey(i) >= 0) {
+            return s24Var.J;
         }
-        zArr[0] = true;
-        hd[] hdVarArr = {new hd(3, null, w24Var.G.getContext())};
-        TLRPC.TL_messages_getEmojiURL tL_messages_getEmojiURL = new TLRPC.TL_messages_getEmojiURL();
-        w34 w34Var = w24Var.G;
-        String str = w24Var.x;
-        if (str == null) {
-            str = w34Var.X0[0];
-        }
-        tL_messages_getEmojiURL.lang_code = str;
-        gl.e3(new li7((Object) this, (Object) hdVarArr, ConnectionsManager.getInstance(w34Var.d1).sendRequest(tL_messages_getEmojiURL, new qn0((Object) this, (Object) hdVarArr, (Object) this.b, (byte) 23)), (byte) 24), 1000L);
+        return 1;
     }
 }

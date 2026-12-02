@@ -1,80 +1,62 @@
 // default package
 
-import android.animation.Animator;
-import android.animation.AnimatorListenerAdapter;
+import android.content.Context;
 import android.view.View;
-import android.view.ViewGroup;
-import android.view.WindowManager;
 import android.widget.FrameLayout;
+import org.telegram.tgnet.TLObject;
 
-/* compiled from: r8-map-id-f62e236920763c998eb624a0ee24bec0d616b5d14d253ce5ce80e1d3a8d76c43 */
+/* compiled from: r8-map-id-a1fbd2bd6d1f506293aad2a8b3024b9d8b92e90e827b38a0958e3a1a37fff2c9 */
 /* loaded from: classes2.dex */
-public final class ld5 extends AnimatorListenerAdapter {
-    public final /* synthetic */ byte a = 0;
-    public final /* synthetic */ View b;
-    public final /* synthetic */ ViewGroup c;
-    public final /* synthetic */ FrameLayout d;
-    public final /* synthetic */ Object e;
-    public final /* synthetic */ Object f;
+public abstract class ld5 extends FrameLayout {
+    public int a;
+    public nf5 b;
+    public fe5 c;
+    public me2 d;
+    public boolean e;
+    public final boolean f;
 
-    public ld5(pqb pqbVar, a77 a77Var, yc2 yc2Var, as1 as1Var, ov1 ov1Var) {
-        this.f = pqbVar;
-        this.b = a77Var;
-        this.c = yc2Var;
-        this.d = as1Var;
-        this.e = ov1Var;
+    public ld5(Context context, boolean z) {
+        super(context);
+        this.f = z;
     }
 
-    @Override // android.animation.AnimatorListenerAdapter, android.animation.Animator.AnimatorListener
-    public final void onAnimationEnd(Animator animator) {
-        byte b = this.a;
-        Object obj = this.e;
-        FrameLayout frameLayout = this.d;
-        ViewGroup viewGroup = this.c;
-        View view = this.b;
-        Object obj2 = this.f;
-        switch (b) {
-            case 0:
-                yc ycVar = (yc) viewGroup;
-                WindowManager windowManager = (WindowManager) obj;
-                pd5 pd5Var = (pd5) view;
-                if (pd5Var.getParent() != null) {
-                    pd5Var.setVisibility(8);
-                    ycVar.setVisibility(8);
-                    frameLayout.setVisibility(8);
-                    windowManager.removeView(pd5Var);
-                    windowManager.removeView(ycVar);
-                    windowManager.removeView(frameLayout);
-                    windowManager.removeView((l81) obj2);
-                    break;
-                }
-                break;
-            default:
-                pqb pqbVar = (pqb) obj2;
-                pqbVar.E.e();
-                a77 a77Var = (a77) view;
-                a77Var.a.remove(pqbVar);
-                a77Var.a();
-                a77Var.c.invalidate();
-                yc2 yc2Var = (yc2) viewGroup;
-                yc2Var.setEnterTransitionInProgress(false);
-                yc2Var.getTransitionParams().E0.set(yc2Var.getBackgroundDrawableLeft(), yc2Var.getBackgroundDrawableTop(), yc2Var.getBackgroundDrawableRight(), yc2Var.getBackgroundDrawableBottom());
-                as1 as1Var = (as1) frameLayout;
-                as1Var.setTextTransitionIsRunning(false);
-                as1Var.getEditField().setAlpha(1.0f);
-                ov1 ov1Var = (ov1) obj;
-                ((je2[]) ov1Var.c0.b)[0].c.setAlpha(1.0f);
-                ((je2[]) ov1Var.c0.b)[0].d.setAlpha(1.0f);
-                gm.release((View) null, pqbVar.I);
-                break;
+    public float getItemHeight() {
+        return this.b != null ? r0.F() : getMeasuredHeight();
+    }
+
+    public me2 getParticipant() {
+        return this.d;
+    }
+
+    public fe5 getRenderer() {
+        return this.c;
+    }
+
+    @Override // android.view.ViewGroup, android.view.View
+    public void onAttachedToWindow() {
+        super.onAttachedToWindow();
+        this.e = true;
+    }
+
+    @Override // android.view.ViewGroup, android.view.View
+    public void onDetachedFromWindow() {
+        super.onDetachedFromWindow();
+        this.e = false;
+    }
+
+    @Override // android.widget.FrameLayout, android.view.View
+    public final void onMeasure(int i, int i2) {
+        if (this.f) {
+            ((View) getParent()).getMeasuredWidth();
+            super.onMeasure(i, View.MeasureSpec.makeMeasureSpec(this.b.F(), TLObject.FLAG_30));
+        } else {
+            float f = ed5.q5 ? 3.0f : 2.0f;
+            float M = (ol.q.x - (ol.M(14.0f) << 1)) + (ed5.q5 ? -ol.M(90.0f) : 0);
+            super.onMeasure(i, View.MeasureSpec.makeMeasureSpec((int) ((ed5.r5 ? M / 2.0f : M / f) + ol.M(4.0f)), TLObject.FLAG_30));
         }
     }
 
-    public ld5(pd5 pd5Var, yc ycVar, FrameLayout frameLayout, WindowManager windowManager, l81 l81Var) {
-        this.b = pd5Var;
-        this.c = ycVar;
-        this.d = frameLayout;
-        this.e = windowManager;
-        this.f = l81Var;
+    public void setRenderer(fe5 fe5Var) {
+        this.c = fe5Var;
     }
 }

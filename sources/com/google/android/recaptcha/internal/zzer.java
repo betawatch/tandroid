@@ -1,45 +1,45 @@
 package com.google.android.recaptcha.internal;
 
-/* compiled from: r8-map-id-f62e236920763c998eb624a0ee24bec0d616b5d14d253ce5ce80e1d3a8d76c43 */
+/* compiled from: r8-map-id-a1fbd2bd6d1f506293aad2a8b3024b9d8b92e90e827b38a0958e3a1a37fff2c9 */
 /* loaded from: classes.dex */
-final class zzer extends blb implements gu4 {
+final class zzer extends ulb implements av4 {
     int zza;
     final /* synthetic */ zzfp zzb;
     final /* synthetic */ zzye zzc;
 
     /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
-    public zzer(zzfp zzfpVar, zzye zzyeVar, dy2 dy2Var) {
-        super(2, dy2Var);
+    public zzer(zzfp zzfpVar, zzye zzyeVar, wy2 wy2Var) {
+        super(2, wy2Var);
         this.zzb = zzfpVar;
         this.zzc = zzyeVar;
     }
 
-    @Override // ag0
-    public final dy2 create(Object obj, dy2 dy2Var) {
-        return new zzer(this.zzb, this.zzc, dy2Var);
+    @Override // ng0
+    public final wy2 create(Object obj, wy2 wy2Var) {
+        return new zzer(this.zzb, this.zzc, wy2Var);
     }
 
-    @Override // gu4
+    @Override // av4
     public final /* bridge */ /* synthetic */ Object invoke(Object obj, Object obj2) {
-        return ((zzer) create((yy2) obj, (dy2) obj2)).invokeSuspend(lec.a);
+        return ((zzer) create((rz2) obj, (wy2) obj2)).invokeSuspend(gfc.a);
     }
 
-    @Override // ag0
+    @Override // ng0
     public final Object invokeSuspend(Object obj) {
         try {
             if (this.zza != 0) {
-                m3f.b(obj);
+                k4f.b(obj);
             } else {
-                m3f.b(obj);
+                k4f.b(obj);
                 zzfp zzfpVar = this.zzb;
                 zzif zzj = zzfp.zzj(zzfpVar);
                 zzcy zzg = zzfp.zzg(zzfpVar);
                 zzye zzyeVar = this.zzc;
                 this.zza = 1;
                 obj = zzj.zzb(zzg, zzyeVar, this);
-                zy2 zy2Var = zy2.a;
-                if (obj == zy2Var) {
-                    return zy2Var;
+                sz2 sz2Var = sz2.a;
+                if (obj == sz2Var) {
+                    return sz2Var;
                 }
             }
             return (zzyg) obj;

@@ -1,25 +1,22 @@
 // default package
 
-import java.util.concurrent.CancellationException;
-
-/* compiled from: r8-map-id-f62e236920763c998eb624a0ee24bec0d616b5d14d253ce5ce80e1d3a8d76c43 */
+/* compiled from: r8-map-id-a1fbd2bd6d1f506293aad2a8b3024b9d8b92e90e827b38a0958e3a1a37fff2c9 */
 /* loaded from: classes.dex */
-public final class q3e {
-    public static final q3e b;
-    public static final q3e c;
-    public final CancellationException a;
-
-    static {
-        if (hff.d) {
-            c = null;
-            b = null;
-        } else {
-            c = new q3e(null);
-            b = new q3e(null);
+public abstract class q3e {
+    public static int a(int i) {
+        if (i == 0) {
+            return 0;
         }
-    }
-
-    public q3e(CancellationException cancellationException) {
-        this.a = cancellationException;
+        if (i == 90) {
+            return 1;
+        }
+        if (i == 180) {
+            return 2;
+        }
+        if (i == 270) {
+            return 3;
+        }
+        of6.i(dn9.k(i, "Invalid rotation: "));
+        return 0;
     }
 }

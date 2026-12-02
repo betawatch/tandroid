@@ -1,29 +1,38 @@
 // default package
 
-/* compiled from: r8-map-id-f62e236920763c998eb624a0ee24bec0d616b5d14d253ce5ce80e1d3a8d76c43 */
-/* loaded from: classes.dex */
-public final class x90 extends d13 {
-    public final String a;
+import java.util.List;
 
-    public x90(String str) {
+/* compiled from: r8-map-id-a1fbd2bd6d1f506293aad2a8b3024b9d8b92e90e827b38a0958e3a1a37fff2c9 */
+/* loaded from: classes.dex */
+public final class x90 extends l13 {
+    public final String a;
+    public final int b;
+    public final List c;
+
+    public x90(String str, int i, List list) {
         this.a = str;
+        this.b = i;
+        this.c = list;
     }
 
     public final boolean equals(Object obj) {
         if (obj == this) {
             return true;
         }
-        if (!(obj instanceof d13)) {
-            return false;
+        if (obj instanceof l13) {
+            x90 x90Var = (x90) ((l13) obj);
+            if (this.a.equals(x90Var.a) && this.b == x90Var.b && this.c.equals(x90Var.c)) {
+                return true;
+            }
         }
-        return this.a.equals(((x90) ((d13) obj)).a);
+        return false;
     }
 
     public final int hashCode() {
-        return 1000003 ^ this.a.hashCode();
+        return ((((this.a.hashCode() ^ 1000003) * 1000003) ^ this.b) * 1000003) ^ this.c.hashCode();
     }
 
     public final String toString() {
-        return m00.k(new StringBuilder("User{identifier="), this.a, "}");
+        return "Thread{name=" + this.a + ", importance=" + this.b + ", frames=" + this.c + "}";
     }
 }

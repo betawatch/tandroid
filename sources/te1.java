@@ -1,119 +1,160 @@
 // default package
 
-import android.graphics.Canvas;
-import android.graphics.LinearGradient;
-import android.graphics.Matrix;
-import android.graphics.Paint;
-import android.graphics.RectF;
-import android.graphics.Shader;
-import android.view.View;
+import android.content.Context;
+import android.content.pm.PackageManager;
+import android.net.ConnectivityManager;
+import android.net.NetworkInfo;
+import android.os.Build;
+import android.telephony.TelephonyManager;
+import android.util.SparseArray;
+import java.net.MalformedURLException;
+import java.net.URL;
+import java.util.Calendar;
+import java.util.HashMap;
+import java.util.Locale;
+import java.util.TimeZone;
 
-/* compiled from: r8-map-id-f62e236920763c998eb624a0ee24bec0d616b5d14d253ce5ce80e1d3a8d76c43 */
-/* loaded from: classes2.dex */
-public final class te1 {
-    public final Paint a;
-    public LinearGradient b;
-    public final Paint c;
-    public LinearGradient d;
-    public final int e;
-    public int f;
-    public float g;
-    public long h;
-    public final Matrix i;
-    public boolean j;
-    public boolean k;
-    public boolean l;
-    public float m;
-    public float n;
-    public flc o;
-    public bj8 p;
+/* compiled from: r8-map-id-a1fbd2bd6d1f506293aad2a8b3024b9d8b92e90e827b38a0958e3a1a37fff2c9 */
+/* loaded from: classes.dex */
+public final class te1 implements cbc {
+    public final co4 a;
+    public final ConnectivityManager b;
+    public final Context c;
+    public final URL d;
+    public final el2 e;
+    public final el2 f;
 
-    public te1(int i, int i2, int i3) {
-        Paint paint = new Paint(1);
-        this.a = paint;
-        Paint paint2 = new Paint(1);
-        this.c = paint2;
-        this.i = new Matrix();
-        this.j = true;
-        this.k = true;
-        this.l = false;
-        this.m = 1.2f;
-        this.n = 1.0f;
-        int M = gl.M(i3);
-        this.e = M;
-        float f = M;
-        int[] iArr = {0, yn2.o(-1, i), 0};
-        Shader.TileMode tileMode = Shader.TileMode.CLAMP;
-        this.b = new LinearGradient(0.0f, 0.0f, f, 0.0f, iArr, (float[]) null, tileMode);
-        this.d = new LinearGradient(0.0f, 0.0f, f, 0.0f, new int[]{0, yn2.o(-1, i2), 0}, (float[]) null, tileMode);
-        paint.setShader(this.b);
-        paint2.setShader(this.d);
-        paint2.setStyle(Paint.Style.STROKE);
-        paint2.setStrokeWidth(gl.M(2.0f));
+    public te1(Context context, el2 el2Var, el2 el2Var2) {
+        r06 r06Var = new r06();
+        e60 e60Var = e60.a;
+        r06Var.a(yh0.class, e60Var);
+        r06Var.a(v80.class, e60Var);
+        l60 l60Var = l60.a;
+        r06Var.a(fi6.class, l60Var);
+        r06Var.a(ab0.class, l60Var);
+        f60 f60Var = f60.a;
+        r06Var.a(wk2.class, f60Var);
+        r06Var.a(w80.class, f60Var);
+        d60 d60Var = d60.a;
+        r06Var.a(jk.class, d60Var);
+        r06Var.a(t80.class, d60Var);
+        k60 k60Var = k60.a;
+        r06Var.a(ci6.class, k60Var);
+        r06Var.a(za0.class, k60Var);
+        g60 g60Var = g60.a;
+        r06Var.a(rr2.class, g60Var);
+        r06Var.a(x80.class, g60Var);
+        j60 j60Var = j60.a;
+        r06Var.a(ea4.class, j60Var);
+        r06Var.a(sa0.class, j60Var);
+        i60 i60Var = i60.a;
+        r06Var.a(da4.class, i60Var);
+        r06Var.a(ra0.class, i60Var);
+        m60 m60Var = m60.a;
+        r06Var.a(jp7.class, m60Var);
+        r06Var.a(cb0.class, m60Var);
+        h60 h60Var = h60.a;
+        r06Var.a(g94.class, h60Var);
+        r06Var.a(qa0.class, h60Var);
+        r06Var.d = true;
+        this.a = new co4((Object) r06Var, (byte) 10);
+        this.c = context;
+        this.b = (ConnectivityManager) context.getSystemService("connectivity");
+        this.d = b(o61.c);
+        this.e = el2Var2;
+        this.f = el2Var;
     }
 
-    public final void a(float f, Canvas canvas, RectF rectF, View view) {
-        c(view);
-        canvas.drawRoundRect(rectF, f, f, this.a);
-        if (this.k) {
-            boolean z = this.l;
-            Paint paint = this.c;
-            if (z) {
-                rectF.inset(paint.getStrokeWidth() / 2.0f, paint.getStrokeWidth() / 2.0f);
-            }
-            canvas.drawRoundRect(rectF, f, f, paint);
+    public static URL b(String str) {
+        try {
+            return new URL(str);
+        } catch (MalformedURLException e) {
+            throw new IllegalArgumentException(z00.i("Invalid url: ", str), e);
         }
     }
 
-    public final void b(int i, int i2) {
-        float f = this.e;
-        int[] iArr = {0, yn2.o(i, i2), 0};
-        Shader.TileMode tileMode = Shader.TileMode.CLAMP;
-        this.b = new LinearGradient(0.0f, 0.0f, f, 0.0f, iArr, (float[]) null, tileMode);
-        this.d = new LinearGradient(0.0f, 0.0f, f, 0.0f, new int[]{0, yn2.o(i, or7.h3), 0}, (float[]) null, tileMode);
-        this.a.setShader(this.b);
-        this.c.setShader(this.d);
-    }
-
-    public final void c(View view) {
-        if (this.j || this.g < 1.0f) {
-            if (view != null) {
-                view.invalidate();
-            }
-            long currentTimeMillis = System.currentTimeMillis();
-            long j = this.h;
-            if (j != 0) {
-                long j2 = currentTimeMillis - j;
-                if (j2 > 10) {
-                    float f = ((j2 / 1200.0f) * this.n) + this.g;
-                    this.g = f;
-                    if (f > this.m) {
-                        this.g = 0.0f;
-                        bj8 bj8Var = this.p;
-                        if (bj8Var != null) {
-                            bj8Var.run();
-                        }
-                    }
-                    this.h = currentTimeMillis;
-                }
-            } else {
-                this.h = currentTimeMillis;
-            }
+    /* JADX WARN: Code restructure failed: missing block: B:34:0x00a8, code lost:
+    
+        if (((hp7) hp7.a.get(r0)) != null) goto L21;
+     */
+    /* JADX WARN: Removed duplicated region for block: B:16:0x00b0  */
+    /* JADX WARN: Removed duplicated region for block: B:28:0x010f  */
+    /*
+        Code decompiled incorrectly, please refer to instructions dump.
+    */
+    public final oa0 a(oa0 oa0Var) {
+        int type;
+        int subtype;
+        HashMap hashMap;
+        NetworkInfo activeNetworkInfo = this.b.getActiveNetworkInfo();
+        na0 c = oa0Var.c();
+        int i = Build.VERSION.SDK_INT;
+        HashMap hashMap2 = (HashMap) c.h;
+        if (hashMap2 == null) {
+            knb.g("Property \"autoMetadata\" has not been set");
+            return null;
         }
-        int i = this.f;
-        float f2 = ((i + (r0 << 1)) * this.g) - this.e;
-        Matrix matrix = this.i;
-        matrix.reset();
-        matrix.setTranslate(f2, 0.0f);
-        this.b.setLocalMatrix(matrix);
-        this.d.setLocalMatrix(matrix);
-    }
-
-    public te1(int i, int i2) {
-        this(i, i2, or7.p2);
-    }
-
-    public te1() {
-        this(64, or7.h3, or7.p2);
+        hashMap2.put("sdk-version", String.valueOf(i));
+        c.a("model", Build.MODEL);
+        c.a("hardware", Build.HARDWARE);
+        c.a("device", Build.DEVICE);
+        c.a("product", Build.PRODUCT);
+        c.a("os-uild", Build.ID);
+        c.a("manufacturer", Build.MANUFACTURER);
+        c.a("fingerprint", Build.FINGERPRINT);
+        Calendar.getInstance();
+        long offset = TimeZone.getDefault().getOffset(Calendar.getInstance().getTimeInMillis()) / 1000;
+        HashMap hashMap3 = (HashMap) c.h;
+        if (hashMap3 == null) {
+            knb.g("Property \"autoMetadata\" has not been set");
+            return null;
+        }
+        hashMap3.put("tz-offset", String.valueOf(offset));
+        int i2 = -1;
+        if (activeNetworkInfo == null) {
+            SparseArray sparseArray = ip7.a;
+            type = -1;
+        } else {
+            type = activeNetworkInfo.getType();
+        }
+        HashMap hashMap4 = (HashMap) c.h;
+        if (hashMap4 == null) {
+            knb.g("Property \"autoMetadata\" has not been set");
+            return null;
+        }
+        hashMap4.put("net-type", String.valueOf(type));
+        if (activeNetworkInfo != null) {
+            subtype = activeNetworkInfo.getSubtype();
+            if (subtype == -1) {
+                SparseArray sparseArray2 = hp7.a;
+                subtype = 100;
+            }
+            hashMap = (HashMap) c.h;
+            if (hashMap != null) {
+                knb.g("Property \"autoMetadata\" has not been set");
+                return null;
+            }
+            hashMap.put("mobile-subtype", String.valueOf(subtype));
+            c.a("country", Locale.getDefault().getCountry());
+            c.a("locale", Locale.getDefault().getLanguage());
+            Context context = this.c;
+            String simOperator = ((TelephonyManager) context.getSystemService("phone")).getSimOperator();
+            if (simOperator == null) {
+                simOperator = "";
+            }
+            c.a("mcc_mnc", simOperator);
+            try {
+                i2 = context.getPackageManager().getPackageInfo(context.getPackageName(), 0).versionCode;
+            } catch (PackageManager.NameNotFoundException e) {
+                lze.b("CctTransportBackend", "Unable to find version code for package", e);
+            }
+            c.a("application_build", Integer.toString(i2));
+            return c.b();
+        }
+        SparseArray sparseArray3 = hp7.a;
+        subtype = 0;
+        hashMap = (HashMap) c.h;
+        if (hashMap != null) {
+        }
     }
 }

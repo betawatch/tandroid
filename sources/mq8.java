@@ -1,34 +1,31 @@
 // default package
 
-/* compiled from: r8-map-id-f62e236920763c998eb624a0ee24bec0d616b5d14d253ce5ce80e1d3a8d76c43 */
-/* loaded from: classes2.dex */
-public final /* synthetic */ class mq8 implements Runnable {
-    public final /* synthetic */ byte a;
-    public final /* synthetic */ oq8 b;
+import android.animation.ValueAnimator;
 
-    public /* synthetic */ mq8(oq8 oq8Var, byte b) {
+/* compiled from: r8-map-id-a1fbd2bd6d1f506293aad2a8b3024b9d8b92e90e827b38a0958e3a1a37fff2c9 */
+/* loaded from: classes2.dex */
+public final /* synthetic */ class mq8 implements ValueAnimator.AnimatorUpdateListener {
+    public final /* synthetic */ byte a;
+    public final /* synthetic */ qq8 b;
+
+    public /* synthetic */ mq8(qq8 qq8Var, byte b) {
         this.a = b;
-        this.b = oq8Var;
+        this.b = qq8Var;
     }
 
-    @Override // java.lang.Runnable
-    public final void run() {
+    @Override // android.animation.ValueAnimator.AnimatorUpdateListener
+    public final void onAnimationUpdate(ValueAnimator valueAnimator) {
         byte b = this.a;
-        oq8 oq8Var = this.b;
+        qq8 qq8Var = this.b;
         switch (b) {
             case 0:
-                String str = "https://t.me/giftcode/" + oq8Var.I2;
-                yk3 yk3Var = new yk3(nf4.j(3, "onlySelect", "dialogsType", true));
-                yk3Var.E2 = new wc8(oq8Var, str, (byte) 9);
-                oq8Var.n1.presentFragment(yk3Var);
-                oq8Var.dismiss();
+                float floatValue = ((Float) valueAnimator.getAnimatedValue()).floatValue();
+                qq8Var.E2.getLayoutParams().height = ol.V1(floatValue, qq8Var.F2[0].getHeight(), qq8Var.F2[1].getHeight());
+                qq8Var.E2.requestLayout();
                 break;
             default:
-                bq8 bq8Var = new bq8(oq8Var.n1, dgc.t0, null, null, null, oq8Var.H0);
-                bq8Var.A2 = true;
-                bq8Var.B2 = true;
-                bq8Var.T1 = true;
-                oq8Var.n1.showDialog(bq8Var);
+                qq8Var.x2 = ((Float) valueAnimator.getAnimatedValue()).floatValue();
+                qq8Var.c.invalidate();
                 break;
         }
     }

@@ -1,57 +1,50 @@
 // default package
 
-import android.os.Bundle;
-import android.view.View;
-import android.widget.TextView;
-import java.util.ArrayList;
-import org.telegram.tgnet.TLRPC;
-import org.telegram.ui.ActionBar.AlertDialog$Builder;
+import android.animation.Animator;
+import android.animation.AnimatorListenerAdapter;
+import android.app.Activity;
+import org.telegram.ui.ActionBar.e;
 
-/* compiled from: r8-map-id-f62e236920763c998eb624a0ee24bec0d616b5d14d253ce5ce80e1d3a8d76c43 */
+/* compiled from: r8-map-id-a1fbd2bd6d1f506293aad2a8b3024b9d8b92e90e827b38a0958e3a1a37fff2c9 */
 /* loaded from: classes2.dex */
-public final class b5c implements ib9 {
-    public final /* synthetic */ e5c a;
+public final class b5c extends AnimatorListenerAdapter {
+    public final /* synthetic */ byte a;
+    public final /* synthetic */ boolean b;
+    public final /* synthetic */ r5c c;
 
-    public b5c(e5c e5cVar) {
-        this.a = e5cVar;
+    public /* synthetic */ b5c(r5c r5cVar, boolean z, byte b) {
+        this.a = b;
+        this.c = r5cVar;
+        this.b = z;
     }
 
-    @Override // ib9
-    public final void c(int i, View view) {
-        e5c e5cVar = this.a;
-        ArrayList arrayList = e5cVar.d;
-        if (((d5c) arrayList.get(i)).a == 1) {
-            Bundle bundle = new Bundle();
-            bundle.putLong("chat_id", -e5cVar.c);
-            bundle.putBoolean("for_select", true);
-            y4c y4cVar = new y4c(bundle);
-            y4cVar.B0 = e5cVar.e;
-            y4cVar.w = new z4c(this);
-            e5cVar.presentFragment(y4cVar);
-        }
-        if (((d5c) arrayList.get(i)).a == 2) {
-            TLRPC.TL_forumTopic tL_forumTopic = ((d5c) arrayList.get(i)).c;
-            Bundle bundle2 = new Bundle();
-            bundle2.putLong("dialog_id", e5cVar.c);
-            bundle2.putLong("topic_id", tL_forumTopic.id);
-            bundle2.putBoolean("exception", false);
-            sz8 sz8Var = new sz8(bundle2, null);
-            sz8Var.s = new a5c(this, tL_forumTopic);
-            e5cVar.presentFragment(sz8Var);
-        }
-        if (((d5c) arrayList.get(i)).a == 4) {
-            AlertDialog$Builder alertDialog$Builder = new AlertDialog$Builder(e5cVar.getParentActivity());
-            String M0 = ue6.M0(2131747627, null);
-            hd hdVar = alertDialog$Builder.a;
-            hdVar.S = M0;
-            hdVar.U = ue6.M0(2131747628, null);
-            alertDialog$Builder.j(ue6.M0(2131751555, null), new z4c(this));
-            alertDialog$Builder.g(ue6.M0(2131752562, null), null);
-            e5cVar.showDialog(hdVar);
-            TextView textView = (TextView) hdVar.c(-1);
-            if (textView != null) {
-                cub.X(textView, etb.q7, null);
-            }
+    @Override // android.animation.AnimatorListenerAdapter, android.animation.Animator.AnimatorListener
+    public final void onAnimationEnd(Animator animator) {
+        int i;
+        byte b = this.a;
+        r5c r5cVar = this.c;
+        boolean z = this.b;
+        switch (b) {
+            case 0:
+                super.onAnimationEnd(animator);
+                r5cVar.W0(z ? 1.0f : 0.0f);
+                if (!z) {
+                    Activity parentActivity = r5cVar.getParentActivity();
+                    i = ((e) r5cVar).classGuid;
+                    ol.h3(parentActivity, i);
+                    r5cVar.s0.setVisibility(8);
+                    r5cVar.U0(true);
+                    break;
+                } else {
+                    r5cVar.r0.setVisibility(8);
+                    break;
+                }
+            default:
+                if (!z) {
+                    r5cVar.p0.setVisibility(8);
+                    break;
+                }
+                break;
         }
     }
 }

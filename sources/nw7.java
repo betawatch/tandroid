@@ -1,7 +1,60 @@
 // default package
 
-/* compiled from: r8-map-id-f62e236920763c998eb624a0ee24bec0d616b5d14d253ce5ce80e1d3a8d76c43 */
+import java.util.ListIterator;
+
+/* compiled from: r8-map-id-a1fbd2bd6d1f506293aad2a8b3024b9d8b92e90e827b38a0958e3a1a37fff2c9 */
 /* loaded from: classes.dex */
-public interface nw7 {
-    fx2 a(fx2 fx2Var);
+public final class nw7 extends x26 implements ku4 {
+    public final /* synthetic */ byte b;
+    public final /* synthetic */ tw7 c;
+
+    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
+    public /* synthetic */ nw7(tw7 tw7Var, byte b) {
+        super(0);
+        this.b = b;
+        this.c = tw7Var;
+    }
+
+    /* JADX WARN: Multi-variable type inference failed */
+    /* JADX WARN: Type inference failed for: r3v2 */
+    /* JADX WARN: Type inference failed for: r3v3 */
+    /* JADX WARN: Type inference failed for: r3v4, types: [java.lang.Object] */
+    @Override // ku4
+    public final Object invoke() {
+        us4 us4Var;
+        byte b = this.b;
+        gfc gfcVar = gfc.a;
+        tw7 tw7Var = this.c;
+        switch (b) {
+            case 0:
+                tw7Var.a();
+                break;
+            case 1:
+                us4 us4Var2 = tw7Var.c;
+                if (us4Var2 == null) {
+                    ws wsVar = tw7Var.b;
+                    ListIterator listIterator = wsVar.listIterator(wsVar.c);
+                    while (true) {
+                        if (listIterator.hasPrevious()) {
+                            us4Var = listIterator.previous();
+                            if (((us4) us4Var).a) {
+                            }
+                        } else {
+                            us4Var = 0;
+                        }
+                    }
+                    us4Var2 = us4Var;
+                }
+                tw7Var.c = null;
+                if (us4Var2 != null) {
+                    us4Var2.a();
+                    break;
+                }
+                break;
+            default:
+                tw7Var.a();
+                break;
+        }
+        return gfcVar;
+    }
 }

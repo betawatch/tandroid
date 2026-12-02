@@ -1,9 +1,40 @@
 // default package
 
-import java.util.List;
-import java.util.RandomAccess;
+import android.content.Context;
+import android.graphics.Canvas;
+import android.graphics.Paint;
+import android.graphics.RectF;
+import org.telegram.ui.Components.r;
 
-/* compiled from: r8-map-id-f62e236920763c998eb624a0ee24bec0d616b5d14d253ce5ce80e1d3a8d76c43 */
-/* loaded from: classes.dex */
-public interface ou5 extends List, RandomAccess {
+/* compiled from: r8-map-id-a1fbd2bd6d1f506293aad2a8b3024b9d8b92e90e827b38a0958e3a1a37fff2c9 */
+/* loaded from: classes2.dex */
+public final class ou5 extends af0 {
+    public final gf1 H;
+    public final /* synthetic */ Paint I;
+    public final /* synthetic */ r J;
+
+    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
+    public ou5(r rVar, Context context, Paint paint) {
+        super(context);
+        this.J = rVar;
+        this.I = paint;
+        this.H = new gf1();
+    }
+
+    @Override // af0, android.view.View
+    public final void onDraw(Canvas canvas) {
+        super.onDraw(canvas);
+        if (this.J.o0) {
+            float min = Math.min(getWidth(), getHeight()) * 0.5f;
+            RectF rectF = ol.P;
+            rectF.set(0.0f, 0.0f, getWidth(), getHeight());
+            canvas.drawRoundRect(rectF, min, min, this.I);
+            rectF.inset(ol.M(1.0f), ol.M(1.0f));
+            int width = getWidth();
+            gf1 gf1Var = this.H;
+            gf1Var.f = width;
+            gf1Var.a(min, canvas, rectF, null);
+            invalidate();
+        }
+    }
 }

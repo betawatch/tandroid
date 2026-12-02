@@ -1,7 +1,80 @@
 // default package
 
-/* compiled from: r8-map-id-f62e236920763c998eb624a0ee24bec0d616b5d14d253ce5ce80e1d3a8d76c43 */
+import j$.util.Collection;
+import java.util.Arrays;
+
+/* compiled from: r8-map-id-a1fbd2bd6d1f506293aad2a8b3024b9d8b92e90e827b38a0958e3a1a37fff2c9 */
 /* loaded from: classes.dex */
-public interface ts5 {
-    ss5 f1(zo4 zo4Var);
+public abstract class ts5 extends ds5 implements Collection, java.util.Collection {
+    public static final /* synthetic */ int d = 0;
+    public transient te9 b;
+    public transient vs5 c;
+
+    @Override // java.util.Collection
+    public final boolean equals(Object obj) {
+        if (obj == this) {
+            return true;
+        }
+        if (!(obj instanceof ts5)) {
+            return false;
+        }
+        ts5 ts5Var = (ts5) obj;
+        ze9 ze9Var = (ze9) this;
+        if (ze9Var.size() != ts5Var.size() || o().size() != ts5Var.o().size()) {
+            return false;
+        }
+        for (tv7 tv7Var : ts5Var.o()) {
+            if (ze9Var.e.b(tv7Var.a) != tv7Var.a()) {
+                return false;
+            }
+        }
+        return true;
+    }
+
+    @Override // ds5
+    public final js5 h() {
+        te9 te9Var = this.b;
+        if (te9Var != null) {
+            return te9Var;
+        }
+        js5 h = super.h();
+        this.b = (te9) h;
+        return h;
+    }
+
+    @Override // java.util.Collection
+    public final int hashCode() {
+        return m5f.c(o());
+    }
+
+    @Override // ds5
+    public final int i(int i, Object[] objArr) {
+        vfc it = o().iterator();
+        while (it.hasNext()) {
+            tv7 tv7Var = (tv7) it.next();
+            Arrays.fill(objArr, i, tv7Var.a() + i, tv7Var.a);
+            i += tv7Var.a();
+        }
+        return i;
+    }
+
+    @Override // java.util.AbstractCollection, java.util.Collection, java.lang.Iterable
+    /* renamed from: n */
+    public final vfc iterator() {
+        return new qs5(o().iterator());
+    }
+
+    public final vs5 o() {
+        vs5 vs5Var = this.c;
+        if (vs5Var == null) {
+            vs5Var = isEmpty() ? af9.s : new ss5(this, (byte) 0);
+            this.c = vs5Var;
+        }
+        return vs5Var;
+    }
+
+    @Override // java.util.AbstractCollection
+    public final String toString() {
+        return o().toString();
+    }
 }

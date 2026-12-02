@@ -1,39 +1,22 @@
 // default package
 
-import android.graphics.SurfaceTexture;
-import android.opengl.EGLContext;
-import android.opengl.EGLDisplay;
-import android.opengl.EGLSurface;
-import android.os.Handler;
+import java.util.concurrent.TimeUnit;
 
-/* compiled from: r8-map-id-f62e236920763c998eb624a0ee24bec0d616b5d14d253ce5ce80e1d3a8d76c43 */
+/* compiled from: r8-map-id-a1fbd2bd6d1f506293aad2a8b3024b9d8b92e90e827b38a0958e3a1a37fff2c9 */
 /* loaded from: classes.dex */
-public final class hu3 implements SurfaceTexture.OnFrameAvailableListener, Runnable {
-    public static final int[] h = {12352, 4, 12324, 8, 12323, 8, 12322, 8, 12321, 8, 12325, 0, 12327, 12344, 12339, 4, 12344};
-    public final Handler a;
-    public final int[] b = new int[1];
-    public EGLDisplay c;
-    public EGLContext d;
-    public EGLSurface e;
-    public SurfaceTexture f;
+public enum hu3 {
+    b(TimeUnit.NANOSECONDS),
+    /* JADX INFO: Fake field, exist only in values array */
+    EF1(TimeUnit.MICROSECONDS),
+    c(TimeUnit.MILLISECONDS),
+    d(TimeUnit.SECONDS),
+    e(TimeUnit.MINUTES),
+    f(TimeUnit.HOURS),
+    h(TimeUnit.DAYS);
 
-    public hu3(Handler handler) {
-        this.a = handler;
-    }
+    public final TimeUnit a;
 
-    @Override // android.graphics.SurfaceTexture.OnFrameAvailableListener
-    public final void onFrameAvailable(SurfaceTexture surfaceTexture) {
-        this.a.post(this);
-    }
-
-    @Override // java.lang.Runnable
-    public final void run() {
-        SurfaceTexture surfaceTexture = this.f;
-        if (surfaceTexture != null) {
-            try {
-                surfaceTexture.updateTexImage();
-            } catch (RuntimeException unused) {
-            }
-        }
+    hu3(TimeUnit timeUnit) {
+        this.a = timeUnit;
     }
 }

@@ -1,544 +1,265 @@
 // default package
 
-import android.content.Context;
-import android.graphics.Bitmap;
-import android.graphics.Canvas;
-import android.graphics.Paint;
-import android.graphics.drawable.GradientDrawable;
-import android.view.Display;
-import android.view.TextureView;
-import android.view.View;
-import android.view.WindowManager;
-import android.widget.FrameLayout;
-import j$.util.Objects;
-import java.io.File;
-import java.io.FileOutputStream;
-import org.telegram.messenger.Utilities;
-import org.telegram.messenger.voip.VideoCapturerDevice;
+import android.graphics.Typeface;
+import android.util.Pair;
+import j$.util.concurrent.ConcurrentHashMap;
+import java.util.Comparator;
+import org.telegram.messenger.MediaController;
 import org.telegram.tgnet.TLRPC;
-import org.webrtc.RendererCommon;
-import org.webrtc.VideoSink;
+import org.telegram.tgnet.tl.TL_update;
 
-/* compiled from: r8-map-id-f62e236920763c998eb624a0ee24bec0d616b5d14d253ce5ce80e1d3a8d76c43 */
-/* loaded from: classes3.dex */
-public final class dd6 extends FrameLayout implements RendererCommon.RendererEvents, kr7 {
-    public long E;
-    public m30 F;
-    public boolean G;
-    public float H;
-    public boolean I;
-    public int a;
-    public final kk3 b;
-    public gsb c;
-    public TextureView d;
-    public jd6 e;
-    public m81 f;
-    public Bitmap h;
-    public long n;
-    public boolean r;
-    public final ne0 s;
-    public View w;
-    public Runnable x;
-    public boolean y;
+/* compiled from: r8-map-id-a1fbd2bd6d1f506293aad2a8b3024b9d8b92e90e827b38a0958e3a1a37fff2c9 */
+/* loaded from: classes.dex */
+public final /* synthetic */ class dd6 implements Comparator {
+    public final /* synthetic */ byte a;
 
-    public dd6(Context context, int i) {
-        super(context);
-        this.a = i;
-        ne0 ne0Var = new ne0(context);
-        this.s = ne0Var;
-        ne0Var.setAlpha(0.75f);
-        addView(ne0Var, vxe.e(-1, -1, or7.D1));
-        kk3 kk3Var = new kk3(context);
-        this.b = kk3Var;
-        kk3Var.setAlpha(0.0f);
-        kk3Var.setVisibility(8);
-        addView(kk3Var, vxe.e(-1, -1, or7.D1));
+    public /* synthetic */ dd6(byte b) {
+        this.a = b;
     }
 
-    private void setStreamMode(boolean z) {
-        View view = this.b;
-        if (z) {
-            if (this.e == null) {
-                int indexOfChild = indexOfChild(view);
-                m81 m81Var = new m81(getContext());
-                this.f = m81Var;
-                addView(m81Var, indexOfChild, vxe.e(-1, -1, or7.D1));
-                jd6 jd6Var = new jd6(getContext(), new th4((Object) this, (byte) 14));
-                this.e = jd6Var;
-                addView(jd6Var, indexOfChild + 1, vxe.e(-1, -1, or7.D1));
-                this.e.setAlpha(0.0f);
-            }
-        } else if (this.d == null) {
-            int indexOfChild2 = indexOfChild(view);
-            TextureView textureView = new TextureView(getContext());
-            this.d = textureView;
-            addView(textureView, indexOfChild2, vxe.e(-1, -1, or7.D1));
-            gsb gsbVar = new gsb(getContext());
-            this.c = gsbVar;
-            gsbVar.setOpaque(false);
-            this.c.setEnableHardwareScaler(true);
-            this.c.setIsCamera(true);
-            this.c.setRotateTextureWithScreen(true);
-            this.c.setScalingType(RendererCommon.ScalingType.SCALE_ASPECT_FIT);
-            addView(this.c, indexOfChild2 + 1, vxe.e(-1, -1, or7.D1));
-            this.c.setAlpha(1.0f);
-            if (isAttachedToWindow()) {
-                c();
-            }
-        }
-        jd6 jd6Var2 = this.e;
-        if (jd6Var2 != null) {
-            jd6Var2.setVisibility(z ? 0 : 8);
-            this.f.setVisibility(z ? 0 : 8);
-        }
-        gsb gsbVar2 = this.c;
-        if (gsbVar2 == null) {
-            gsbVar2 = null;
-        }
-        if (gsbVar2 != null) {
-            gsbVar2.setVisibility(z ? 8 : 0);
-            this.d.setVisibility(z ? 8 : 0);
-        }
-        if (this.r != z) {
-            this.r = z;
-            this.y = false;
-            f(false, false);
-            requestLayout();
-        }
-    }
-
-    public final void a(cd6 cd6Var) {
-        if (cd6Var instanceof ev9) {
-            setStreamMode(true);
-            ((ev9) cd6Var).L(this.e);
-        } else if (cd6Var instanceof xu9) {
-            setStreamMode(false);
-            ((xu9) cd6Var).L(getSink());
-        }
-    }
-
-    public final void b(View view, int i, int i2) {
-        float measuredWidth = view.getMeasuredWidth();
-        float f = i;
-        float measuredHeight = view.getMeasuredHeight();
-        float f2 = i2;
-        float max = Math.max(measuredWidth / f, measuredHeight / f2);
-        view.setScaleX(max);
-        view.setScaleY(max);
-        view.setTranslationX((f - (measuredWidth * max)) / 2.0f);
-        view.setTranslationY(((f2 - (measuredHeight * max)) / 2.0f) - (this.H / 2.0f));
-    }
-
-    public final void c() {
-        gsb gsbVar = this.c;
-        if (gsbVar != null) {
-            gsbVar.b(VideoCapturerDevice.getEglBase().getEglBaseContext(), this);
-            this.c.setBackgroundRenderer(this.d);
-        }
-    }
-
-    public final void d(Runnable runnable, boolean z) {
-        if (this.I == z) {
-            return;
-        }
-        this.I = z;
-        kk3 kk3Var = this.b;
-        kk3Var.setVisibility(0);
-        o51 o51Var = (o51) kk3Var.d;
-        kk3Var.animate().alpha(this.I ? 1.0f : 0.0f).setInterpolator(q53.h).setDuration(320L).withEndAction(new cgc((byte) 23, this, z)).start();
-        o51Var.setVisibility((!z || runnable == null) ? 8 : 0);
-        o51Var.setOnClickListener(runnable == null ? null : new im3(runnable, (byte) 5));
-    }
-
-    @Override // kr7
-    public final void didReceivedNotification(int i, int i2, Object... objArr) {
-        cd6 cd6Var;
-        ad6 ad6Var;
-        if (i == or7.F2) {
-            long longValue = ((Long) objArr[0]).longValue();
-            m30 m30Var = this.F;
-            if (m30Var == null || (cd6Var = (cd6) m30Var.b) == null || cd6Var.j() != longValue) {
-                return;
-            }
-            boolean p = ((cd6) this.F.b).p();
-            if (((cd6) this.F.b).b()) {
-                cd6 cd6Var2 = (cd6) this.F.b;
-                Objects.requireNonNull(cd6Var2);
-                ad6Var = new ad6(cd6Var2, (byte) 9);
-            } else {
-                ad6Var = null;
-            }
-            d(ad6Var, p);
-        }
-    }
-
-    @Override // android.view.ViewGroup, android.view.View
-    public final void dispatchDraw(Canvas canvas) {
-        super.dispatchDraw(canvas);
-    }
-
-    @Override // android.view.View
-    public final void draw(Canvas canvas) {
-        Bitmap bitmap;
-        if (!gl.m0) {
-            super.draw(canvas);
-            return;
-        }
-        if (this.r) {
-            if (this.f != null) {
-                canvas.save();
-                canvas.translate(this.f.getX(), this.f.getY());
-                this.f.draw(canvas);
-                canvas.restore();
-                return;
-            }
-            return;
-        }
-        TextureView textureView = this.d;
-        if (textureView == null || (bitmap = textureView.getBitmap()) == null) {
-            return;
-        }
-        canvas.save();
-        canvas.translate(this.d.getX(), this.d.getY());
-        canvas.scale((this.d.getScaleX() * this.d.getWidth()) / bitmap.getWidth(), (this.d.getScaleY() * this.d.getHeight()) / bitmap.getHeight());
-        canvas.drawBitmap(bitmap, 0.0f, 0.0f, (Paint) null);
-        canvas.restore();
-    }
-
-    @Override // android.view.ViewGroup
-    public final boolean drawChild(Canvas canvas, View view, long j) {
-        if (!gl.m0 || !(view instanceof TextureView) || view.getVisibility() != 0) {
-            return super.drawChild(canvas, view, j);
-        }
-        TextureView textureView = (TextureView) view;
-        Bitmap bitmap = textureView.getBitmap();
-        if (bitmap == null) {
-            return true;
-        }
-        canvas.save();
-        canvas.translate(textureView.getX(), textureView.getY());
-        canvas.scale((textureView.getScaleX() * textureView.getWidth()) / bitmap.getWidth(), (textureView.getScaleY() * textureView.getHeight()) / bitmap.getHeight());
-        canvas.drawBitmap(bitmap, 0.0f, 0.0f, (Paint) null);
-        canvas.restore();
-        return true;
-    }
-
-    /* JADX WARN: Removed duplicated region for block: B:18:0x00b2  */
+    /* JADX WARN: Code restructure failed: missing block: B:15:0x0039, code lost:
+    
+        if (r7 < r0) goto L40;
+     */
+    /* JADX WARN: Code restructure failed: missing block: B:25:0x0044, code lost:
+    
+        if (r7 > r0) goto L40;
+     */
+    /* JADX WARN: Code restructure failed: missing block: B:29:0x004d, code lost:
+    
+        if (r7 < r8) goto L40;
+     */
+    @Override // java.util.Comparator
     /*
         Code decompiled incorrectly, please refer to instructions dump.
     */
-    public final void e(long j, m30 m30Var) {
+    public final int compare(Object obj, Object obj2) {
+        int compare;
         int i;
-        ad6 ad6Var;
-        cd6 cd6Var;
-        cd6 cd6Var2;
-        int M;
-        int width;
-        TextureView videoTextureView = getVideoTextureView();
-        if (m30Var == null) {
-            long j2 = this.E;
-            if (j2 != 0 && this.y && videoTextureView != null) {
-                File file = new File(ud4.A(4), zo8.n(j2, "live", ".jpg"));
-                Bitmap bitmap = videoTextureView.getBitmap();
-                if (bitmap != null) {
-                    Paint paint = new Paint(3);
-                    if (bitmap.getWidth() > bitmap.getHeight()) {
-                        width = gl.M(100.0f);
-                        i = 4;
-                        M = (int) ((bitmap.getHeight() / bitmap.getWidth()) * gl.M(100.0f));
-                    } else {
-                        i = 4;
-                        M = gl.M(100.0f);
-                        width = (int) ((bitmap.getWidth() / bitmap.getHeight()) * gl.M(100.0f));
+        int i2;
+        int i3;
+        int i4;
+        int i5;
+        int i6;
+        switch (this.a) {
+            case 0:
+                return ((Integer) ((Pair) obj).first).intValue() - ((Integer) ((Pair) obj2).first).intValue();
+            case 1:
+                long j = ygc.h(((Integer) obj).intValue()).Z;
+                long j2 = ygc.h(((Integer) obj2).intValue()).Z;
+                if (j > j2) {
+                    return 1;
+                }
+                return j >= j2 ? 0 : -1;
+            case 2:
+                cm5 cm5Var = (cm5) obj;
+                cm5 cm5Var2 = (cm5) obj2;
+                int compare2 = Integer.compare(cm5Var.b, cm5Var2.b);
+                return compare2 == 0 ? Integer.compare(cm5Var2.d, cm5Var.d) : compare2;
+            case 3:
+                t87 t87Var = (t87) obj;
+                t87 t87Var2 = (t87) obj2;
+                ConcurrentHashMap concurrentHashMap = MediaController.W1;
+                int e1 = t87Var.e1();
+                int e12 = t87Var2.e1();
+                long j3 = t87Var.k.grouped_id;
+                long j4 = t87Var2.k.grouped_id;
+                if (e1 >= 0 || e12 >= 0) {
+                    if (j3 == 0 || j3 != j4) {
+                        return Integer.compare(e1, e12);
                     }
-                    Bitmap createBitmap = Bitmap.createBitmap(width, M, Bitmap.Config.ARGB_8888);
-                    Canvas canvas = new Canvas(createBitmap);
-                    float width2 = width / bitmap.getWidth();
-                    canvas.scale(width2, width2);
-                    canvas.drawBitmap(bitmap, 0.0f, 0.0f, paint);
-                    Utilities.stackBlurBitmap(createBitmap, gl.M(4.0f));
-                    try {
-                        createBitmap.compress(Bitmap.CompressFormat.JPEG, 87, new FileOutputStream(file));
-                    } catch (Exception e) {
-                        zd4.g(e, true);
+                    compare = Integer.compare(e12, e1);
+                } else {
+                    if (j3 == 0 || j3 != j4) {
+                        return Integer.compare(e12, e1);
                     }
-                    if (this.E != j) {
-                        ne0 ne0Var = this.s;
-                        if (j == 0) {
-                            ne0Var.b();
-                        } else {
-                            String absolutePath = new File(ud4.A(i), zo8.n(j, "live", ".jpg")).getAbsolutePath();
-                            int i2 = this.a;
-                            if (j > 0) {
-                                TLRPC.User X1 = fg7.s1(i2).X1(Long.valueOf(j));
-                                iq5 l = iq5.l(this.a, 1, X1);
-                                int c = X1 != null ? bc0.c(X1.id) : yn2.f(0.2f, -16777216, -1);
-                                ne0Var.getImageReceiver().Y(iq5.g(absolutePath), "500_500_nocache", l, "50_50_b2", null, null, new GradientDrawable(GradientDrawable.Orientation.BOTTOM_TOP, new int[]{yn2.f(0.2f, c, -16777216), yn2.f(0.4f, c, -16777216)}), 0L, null, X1, 0);
-                            } else {
-                                TLRPC.Chat M0 = fg7.s1(i2).M0(Long.valueOf(-j));
-                                iq5 a = iq5.a(1, M0);
-                                int c2 = M0 != null ? bc0.c(M0.id) : yn2.f(0.2f, -16777216, -1);
-                                ne0Var.getImageReceiver().Y(iq5.g(absolutePath), "500_500_nocache", a, "50_50_b2", null, null, new GradientDrawable(GradientDrawable.Orientation.BOTTOM_TOP, new int[]{yn2.f(0.2f, c2, -16777216), yn2.f(0.4f, c2, -16777216)}), 0L, null, M0, 0);
+                    compare = Integer.compare(e1, e12);
+                }
+                return -compare;
+            case 4:
+                double d = ((TLRPC.TL_topPeer) obj).rating;
+                double d2 = ((TLRPC.TL_topPeer) obj2).rating;
+                if (d <= d2) {
+                    return d < d2 ? 1 : 0;
+                }
+                return -1;
+            case 5:
+                double d3 = ((TLRPC.TL_topPeer) obj).rating;
+                double d4 = ((TLRPC.TL_topPeer) obj2).rating;
+                if (d3 <= d4) {
+                    return d3 < d4 ? 1 : 0;
+                }
+                return -1;
+            case 6:
+                double d5 = ((TLRPC.TL_topPeer) obj).rating;
+                double d6 = ((TLRPC.TL_topPeer) obj2).rating;
+                if (d5 <= d6) {
+                    return d5 < d6 ? 1 : 0;
+                }
+                return -1;
+            case 7:
+                int i7 = ((TLRPC.MessageEntity) obj).offset;
+                int i8 = ((TLRPC.MessageEntity) obj2).offset;
+                if (i7 > i8) {
+                    return 1;
+                }
+                return i7 >= i8 ? 0 : -1;
+            case 8:
+                return Integer.compare(((TLRPC.MessageEntity) obj).offset, ((TLRPC.MessageEntity) obj2).offset);
+            case 9:
+                int i9 = ((TLRPC.MessageEntity) obj).offset;
+                int i10 = ((TLRPC.MessageEntity) obj2).offset;
+                if (i9 > i10) {
+                    return 1;
+                }
+                return i9 >= i10 ? 0 : -1;
+            case 10:
+                return Double.compare(((TLRPC.TL_topPeer) obj2).rating, ((TLRPC.TL_topPeer) obj).rating);
+            case 11:
+                int i11 = ((TLRPC.MessageEntity) obj).offset;
+                int i12 = ((TLRPC.MessageEntity) obj2).offset;
+                if (i11 > i12) {
+                    return 1;
+                }
+                return i11 >= i12 ? 0 : -1;
+            case 12:
+                return ((String) obj2).length() - ((String) obj).length();
+            case 13:
+                return ((l87) obj).a - ((l87) obj2).a;
+            case 14:
+                return ol.A(((TLRPC.Updates) obj).pts, ((TLRPC.Updates) obj2).pts);
+            case 15:
+                return ((t87) obj2).e1() - ((t87) obj).e1();
+            case 16:
+                t87 t87Var3 = (t87) obj;
+                t87 t87Var4 = (t87) obj2;
+                if (t87Var3.k.date != t87Var4.k.date || t87Var3.e1() < 0 || t87Var4.e1() < 0) {
+                    i = t87Var4.k.date;
+                    i2 = t87Var3.k.date;
+                } else {
+                    i = t87Var4.e1();
+                    i2 = t87Var3.e1();
+                }
+                return i - i2;
+            case 17:
+                return ((t87) obj2).e1() - ((t87) obj).e1();
+            case 18:
+                TLRPC.Update update = (TLRPC.Update) obj;
+                TLRPC.Update update2 = (TLRPC.Update) obj2;
+                int V1 = zg7.V1(update);
+                int V12 = zg7.V1(update2);
+                if (V1 != V12) {
+                    return ol.A(V1, V12);
+                }
+                if (V1 == 0) {
+                    return ol.A(zg7.T1(update), zg7.T1(update2));
+                }
+                if (V1 == 1) {
+                    return ol.A(update instanceof TL_update.TL_updateNewEncryptedMessage ? ((TL_update.TL_updateNewEncryptedMessage) update).qts : 0, update2 instanceof TL_update.TL_updateNewEncryptedMessage ? ((TL_update.TL_updateNewEncryptedMessage) update2).qts : 0);
+                }
+                if (V1 == 2) {
+                    long S1 = zg7.S1(update);
+                    long S12 = zg7.S1(update2);
+                    if (S1 == S12) {
+                        return ol.A(zg7.T1(update), zg7.T1(update2));
+                    }
+                    Typeface typeface = ol.a;
+                    if (S1 != S12) {
+                        return S1 > S12 ? 1 : -1;
+                    }
+                }
+                return 0;
+            case 19:
+                TLRPC.TL_savedReactionTag tL_savedReactionTag = (TLRPC.TL_savedReactionTag) obj;
+                TLRPC.TL_savedReactionTag tL_savedReactionTag2 = (TLRPC.TL_savedReactionTag) obj2;
+                int i13 = tL_savedReactionTag.count;
+                int i14 = tL_savedReactionTag2.count;
+                return i13 == i14 ? Long.compare(zg7.P1(tL_savedReactionTag2.reaction) ^ Long.MIN_VALUE, zg7.P1(tL_savedReactionTag.reaction) ^ Long.MIN_VALUE) : i14 - i13;
+            case 20:
+                TLRPC.TL_savedReactionTag tL_savedReactionTag3 = (TLRPC.TL_savedReactionTag) obj;
+                TLRPC.TL_savedReactionTag tL_savedReactionTag4 = (TLRPC.TL_savedReactionTag) obj2;
+                int i15 = tL_savedReactionTag3.count;
+                int i16 = tL_savedReactionTag4.count;
+                return i15 == i16 ? Long.compare(zg7.P1(tL_savedReactionTag4.reaction) ^ Long.MIN_VALUE, zg7.P1(tL_savedReactionTag3.reaction) ^ Long.MIN_VALUE) : i16 - i15;
+            case 21:
+                int i17 = ((fg7) obj).f;
+                int i18 = ((fg7) obj2).f;
+                if (i17 > i18) {
+                    return 1;
+                }
+                return i17 >= i18 ? 0 : -1;
+            case 22:
+                TLRPC.Updates updates = (TLRPC.Updates) obj;
+                TLRPC.Updates updates2 = (TLRPC.Updates) obj2;
+                return ol.A(updates instanceof TLRPC.TL_updatesCombined ? updates.seq_start : updates.seq, updates2 instanceof TLRPC.TL_updatesCombined ? updates2.seq_start : updates2.seq);
+            case 23:
+                return ol.A(((TLRPC.Updates) obj).pts, ((TLRPC.Updates) obj2).pts);
+            case 24:
+                return ol.A(((TLRPC.Updates) obj).pts, ((TLRPC.Updates) obj2).pts);
+            case 25:
+                int i19 = ((fg7) obj).f;
+                int i20 = ((fg7) obj2).f;
+                if (i19 > i20) {
+                    return 1;
+                }
+                return i19 >= i20 ? 0 : -1;
+            case 26:
+                int i21 = ((fg7) obj).f;
+                int i22 = ((fg7) obj2).f;
+                if (i21 > i22) {
+                    return 1;
+                }
+                return i21 >= i22 ? 0 : -1;
+            case 27:
+                int i23 = ((mn3) obj).b;
+                int i24 = ((mn3) obj2).b;
+                if (i23 < i24) {
+                    return 1;
+                }
+                return i23 <= i24 ? 0 : -1;
+            case 28:
+                TLRPC.Message message = (TLRPC.Message) obj;
+                TLRPC.Message message2 = (TLRPC.Message) obj2;
+                if (t87.f3(message.id) || t87.f3(message2.id)) {
+                    int i25 = message.date;
+                    int i26 = message2.date;
+                    if (i25 > i26) {
+                        return -1;
+                    }
+                    if (i25 >= i26) {
+                        if (t87.f3(message.id) && !t87.f3(message2.id)) {
+                            return -1;
+                        }
+                        if ((t87.f3(message.id) || !t87.f3(message2.id)) && (i3 = message.id) <= (i4 = message2.id)) {
+                            if (i3 < i4) {
+                                return -1;
                             }
+                            return 0;
                         }
                     }
-                    this.E = j;
-                    this.F = m30Var;
-                    if (this.y && m30Var != null && !m30Var.a) {
-                        m30Var.a = true;
-                        m30Var.m();
-                    }
-                    boolean z = m30Var == null && (cd6Var2 = (cd6) m30Var.b) != null && cd6Var2.p();
-                    if (m30Var == null && (cd6Var = (cd6) m30Var.b) != null && cd6Var.b()) {
-                        cd6 cd6Var3 = (cd6) m30Var.b;
-                        Objects.requireNonNull(cd6Var3);
-                        ad6Var = new ad6(cd6Var3, (byte) 9);
-                    } else {
-                        ad6Var = null;
-                    }
-                    d(ad6Var, z);
+                    return 1;
                 }
-            }
-        }
-        i = 4;
-        if (this.E != j) {
-        }
-        this.E = j;
-        this.F = m30Var;
-        if (this.y) {
-            m30Var.a = true;
-            m30Var.m();
-        }
-        if (m30Var == null) {
-        }
-        if (m30Var == null) {
-        }
-        ad6Var = null;
-        d(ad6Var, z);
-    }
-
-    public final void f(boolean z, boolean z2) {
-        View textureView;
-        if ((z || !z2) && (textureView = getTextureView()) != null) {
-            if (z2) {
-                zo8.t(textureView.animate().alpha(z ? 1.0f : 0.0f), q53.h, 320L);
-            } else {
-                textureView.animate().cancel();
-                textureView.setAlpha(z ? 1.0f : 0.0f);
-            }
+                int i27 = message.id;
+                if (i27 <= 0 || (i6 = message2.id) <= 0) {
+                    if (i27 >= 0 || (i5 = message2.id) >= 0) {
+                        int i28 = message.date;
+                        int i29 = message2.date;
+                        if (i28 > i29) {
+                            return -1;
+                        }
+                    } else if (i27 < i5) {
+                        return -1;
+                    }
+                } else if (i27 > i6) {
+                    return -1;
+                }
+                break;
+            default:
+                return Integer.compare(((t87) obj).e1(), ((t87) obj2).e1());
         }
     }
 
-    public final void g() {
-        int measuredWidth = getMeasuredWidth();
-        int measuredHeight = getMeasuredHeight();
-        if (!isAttachedToWindow() || measuredWidth <= 0 || measuredHeight <= 0) {
-            return;
-        }
-        if (this.r) {
-            if (this.e != null) {
-                this.f.setTranslationY((-this.H) / 2.0f);
-                b(this.e, measuredWidth, measuredHeight);
-                return;
-            }
-            return;
-        }
-        TextureView textureView = this.d;
-        if (textureView != null) {
-            gsb gsbVar = this.c;
-            if (gsbVar == null) {
-                gsbVar = null;
-            }
-            int measuredWidth2 = textureView.getMeasuredWidth();
-            int measuredHeight2 = this.d.getMeasuredHeight();
-            this.d.setPivotX(0.0f);
-            this.d.setPivotY(0.0f);
-            float f = measuredWidth;
-            float f2 = measuredWidth2;
-            float f3 = measuredHeight;
-            float f4 = measuredHeight2;
-            float max = Math.max(f / f2, f3 / f4);
-            this.d.setScaleX(max);
-            this.d.setScaleY(max);
-            this.d.setTranslationX((f - (f2 * max)) / 2.0f);
-            this.d.setTranslationY(m00.c(f4, max, f3, 2.0f) - (this.H / 2.0f));
-            b(gsbVar, measuredWidth, measuredHeight);
-        }
-    }
-
-    public Bitmap getBitmap() {
-        TextureView videoTextureView = getVideoTextureView();
-        if (videoTextureView != null) {
-            return videoTextureView.getBitmap();
-        }
-        return null;
-    }
-
-    public View getPlaceholderView() {
-        if (this.w == null) {
-            View view = new View(getContext());
-            this.w = view;
-            addView(view, vxe.g());
-        }
-        return this.w;
-    }
-
-    public VideoSink getSink() {
-        setStreamMode(false);
-        gsb gsbVar = this.c;
-        if (gsbVar != null) {
-            return gsbVar;
-        }
-        return null;
-    }
-
-    public View getTextureView() {
-        if (this.r) {
-            return this.e;
-        }
-        gsb gsbVar = this.c;
-        if (gsbVar != null) {
-            return gsbVar;
-        }
-        return null;
-    }
-
-    public TextureView getVideoTextureView() {
-        return this.r ? this.e : this.c;
-    }
-
-    @Override // android.view.ViewGroup, android.view.View
-    public final void onAttachedToWindow() {
-        super.onAttachedToWindow();
-        c();
-        or7.f(this.a).b(this, or7.F2);
-    }
-
-    @Override // android.view.ViewGroup, android.view.View
-    public final void onDetachedFromWindow() {
-        super.onDetachedFromWindow();
-        this.y = false;
-        f(false, false);
-        gsb gsbVar = this.c;
-        if (gsbVar != null) {
-            gsbVar.e();
-        }
-        or7.f(this.a).n(this, or7.F2);
-    }
-
-    @Override // android.view.View
-    public final void onDraw(Canvas canvas) {
-        super.onDraw(canvas);
-    }
-
-    @Override // org.webrtc.RendererCommon.RendererEvents
-    public final void onFirstFrameRendered() {
-        if (!this.y) {
-            m30 m30Var = this.F;
-            if (m30Var != null && !m30Var.a) {
-                m30Var.a = true;
-                m30Var.m();
-            }
-            this.y = true;
-        }
-        f(true, true);
-        Runnable runnable = this.x;
-        if (runnable != null) {
-            runnable.run();
-            this.x = null;
-        }
-    }
-
-    @Override // android.widget.FrameLayout, android.view.ViewGroup, android.view.View
-    public final void onLayout(boolean z, int i, int i2, int i3, int i4) {
-        int i5 = i3 - i;
-        int i6 = i4 - i2;
-        this.s.layout(0, 0, i5, i6);
-        this.b.layout(0, 0, i5, i6);
-        View view = this.w;
-        if (view != null) {
-            view.layout(0, 0, i5, i6);
-        }
-        TextureView textureView = this.d;
-        if (textureView != null) {
-            textureView.layout(0, 0, textureView.getMeasuredWidth(), this.d.getMeasuredHeight());
-            gsb gsbVar = this.c;
-            if (gsbVar == null) {
-                gsbVar = null;
-            }
-            gsbVar.layout(0, 0, gsbVar.getMeasuredWidth(), gsbVar.getMeasuredHeight());
-        }
-        if (this.e != null) {
-            this.f.layout(0, 0, i5, i6);
-            jd6 jd6Var = this.e;
-            jd6Var.layout(0, 0, jd6Var.getMeasuredWidth(), this.e.getMeasuredHeight());
-        }
-        g();
-    }
-
-    @Override // android.widget.FrameLayout, android.view.View
-    public final void onMeasure(int i, int i2) {
-        if (this.r || this.d == null) {
-            super.onMeasure(i, i2);
-            return;
-        }
-        this.G = true;
-        Display defaultDisplay = ((WindowManager) getContext().getSystemService("window")).getDefaultDisplay();
-        gsb gsbVar = this.c;
-        if (gsbVar != null) {
-            gsbVar.setScreenRotation(defaultDisplay.getRotation());
-        }
-        this.G = false;
-        super.onMeasure(i, i2);
-        gsb gsbVar2 = this.c;
-        if (gsbVar2 == null) {
-            gsbVar2 = null;
-        }
-        this.d.getLayoutParams().width = gsbVar2.getMeasuredWidth();
-        this.d.getLayoutParams().height = gsbVar2.getMeasuredHeight();
-        super.onMeasure(i, i2);
-        gsb gsbVar3 = this.c;
-        if (gsbVar3 != null) {
-            gsbVar3.f();
-        }
-    }
-
-    @Override // android.view.View, android.view.ViewParent
-    public final void requestLayout() {
-        if (this.G) {
-            return;
-        }
-        super.requestLayout();
-    }
-
-    public void setAccount(int i) {
-        if (this.a == i) {
-            return;
-        }
-        if (!isAttachedToWindow()) {
-            this.a = i;
-            return;
-        }
-        or7 f = or7.f(this.a);
-        int i2 = or7.F2;
-        f.n(this, i2);
-        this.a = i;
-        or7.f(i).b(this, i2);
-    }
-
-    public void setKeyboardOffset(float f) {
-        this.H = f;
-        g();
-    }
-
-    public void setOnFirstFrameCallback(Runnable runnable) {
-        this.x = runnable;
-    }
-
-    public void setSecure(boolean z) {
-    }
-
-    @Override // org.webrtc.RendererCommon.RendererEvents
-    public final void onFrameResolutionChanged(int i, int i2, int i3) {
+    public /* synthetic */ dd6(zg7 zg7Var, byte b) {
+        this.a = b;
     }
 }

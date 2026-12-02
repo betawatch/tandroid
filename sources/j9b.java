@@ -1,241 +1,79 @@
 // default package
 
-import android.view.ViewGroup;
-import org.telegram.tgnet.ConnectionsManager;
+import android.content.Context;
+import android.view.View;
 import org.telegram.tgnet.TLRPC;
-import org.telegram.ui.ActionBar.e;
 
-/* compiled from: r8-map-id-f62e236920763c998eb624a0ee24bec0d616b5d14d253ce5ce80e1d3a8d76c43 */
+/* compiled from: r8-map-id-a1fbd2bd6d1f506293aad2a8b3024b9d8b92e90e827b38a0958e3a1a37fff2c9 */
 /* loaded from: classes2.dex */
-public final class j9b implements tx2 {
-    public final /* synthetic */ u9b a;
+public final class j9b extends bec {
+    public static final /* synthetic */ int b = 0;
 
-    public j9b(u9b u9bVar) {
-        this.a = u9bVar;
+    static {
+        bec.h(new j9b());
     }
 
-    @Override // tx2
-    public final boolean A() {
-        return true;
-    }
-
-    @Override // tx2
-    public final boolean B(TLRPC.Document document) {
-        return false;
-    }
-
-    @Override // tx2
-    public final void C(TLRPC.Document document) {
-        u9b u9bVar = this.a;
-        u9bVar.I1.documents.remove(document);
-        boolean isEmpty = u9bVar.I1.documents.isEmpty();
-        if (isEmpty) {
-            u9bVar.dismiss();
+    @Override // bec
+    public final void a(mc9 mc9Var, View view, cec cecVar) {
+        k9b k9bVar = (k9b) view;
+        boolean z = false;
+        k9bVar.b(cecVar != null && cecVar.e, true);
+        if ((mc9Var instanceof qfc) && ((qfc) mc9Var).k3) {
+            z = true;
         }
-        u9bVar.j1.f();
-        hd hdVar = new hd(3, u9bVar.H0, u9bVar.getContext());
-        hdVar.q(350L);
-        TLRPC.TL_stickers_removeStickerFromSet tL_stickers_removeStickerFromSet = new TLRPC.TL_stickers_removeStickerFromSet();
-        tL_stickers_removeStickerFromSet.sticker = nv6.c0(document, "").document;
-        ConnectionsManager.getInstance(u9bVar.a).sendRequest(tL_stickers_removeStickerFromSet, new jj1((Object) this, isEmpty, (Object) hdVar, (byte) 14));
+        k9bVar.c(z);
     }
 
-    @Override // tx2
-    public final String D(boolean z) {
-        return null;
-    }
-
-    @Override // tx2
-    public final boolean H() {
-        return true;
-    }
-
-    @Override // tx2
-    public final hx5 J(ViewGroup viewGroup) {
-        return null;
-    }
-
-    @Override // tx2
-    public final void K(hca hcaVar) {
-        this.a.H0(hcaVar);
-    }
-
-    @Override // tx2
-    public final boolean M() {
-        return false;
-    }
-
-    @Override // tx2
-    public final boolean R(TLRPC.Document document) {
-        return false;
-    }
-
-    @Override // tx2
-    public final Boolean T(TLRPC.Document document) {
-        return null;
-    }
-
-    @Override // tx2
-    public final boolean U() {
-        return false;
-    }
-
-    @Override // tx2
-    public final long a() {
-        e eVar = this.a.B1;
-        if (eVar instanceof ov1) {
-            return ((ov1) eVar).a();
-        }
-        return 0L;
-    }
-
-    @Override // tx2
-    public final boolean b() {
-        r9b r9bVar = this.a.R1;
-        return r9bVar != null && r9bVar.b();
-    }
-
-    @Override // tx2
-    public final boolean c() {
-        r9b r9bVar = this.a.R1;
-        return r9bVar != null && r9bVar.c();
-    }
-
-    @Override // tx2
-    public final TLRPC.TL_messageMediaPoll d() {
-        return null;
-    }
-
-    @Override // tx2
-    public final boolean e(TLRPC.Document document) {
-        return false;
-    }
-
-    @Override // tx2
-    public final boolean f() {
-        return this.a.N1 != null;
-    }
-
-    @Override // tx2
-    public final TLRPC.PollAnswer g() {
-        return null;
-    }
-
-    @Override // tx2
-    public final boolean h() {
-        TLRPC.StickerSet stickerSet;
-        TLRPC.TL_messages_stickerSet tL_messages_stickerSet = this.a.I1;
-        return tL_messages_stickerSet == null || (stickerSet = tL_messages_stickerSet.set) == null || !stickerSet.emojis;
-    }
-
-    @Override // tx2
-    public final boolean i() {
-        return false;
-    }
-
-    @Override // tx2
-    public final boolean j(int i) {
-        return this.a.R1 != null;
-    }
-
-    @Override // tx2
-    public final void k(TLRPC.Document document, String str, Object obj, boolean z, int i, int i2) {
-        u9b u9bVar = this.a;
-        r9b r9bVar = u9bVar.R1;
-        if (r9bVar == null) {
+    /* JADX WARN: Removed duplicated region for block: B:16:0x006e  */
+    /* JADX WARN: Removed duplicated region for block: B:23:0x0078  */
+    @Override // bec
+    /*
+        Code decompiled incorrectly, please refer to instructions dump.
+    */
+    public final void b(View view, cec cecVar, boolean z, lfc lfcVar, qfc qfcVar) {
+        int i = lfcVar.f;
+        k9b k9bVar = (k9b) view;
+        TLRPC.TL_messages_stickerSet tL_messages_stickerSet = (TLRPC.TL_messages_stickerSet) cecVar.H;
+        boolean z2 = false;
+        k9bVar.d(tL_messages_stickerSet, z, false);
+        k9bVar.b(cecVar.e, false);
+        k9bVar.c(qfcVar.k3);
+        k9bVar.setOnOptionsClick(cecVar.E);
+        k9bVar.E.setOnClickListener(cecVar.F);
+        k9bVar.F.setOnClickListener(cecVar.F);
+        k9bVar.G.setOnClickListener(cecVar.F);
+        TLRPC.StickerSet stickerSet = tL_messages_stickerSet.set;
+        if (stickerSet == null || !stickerSet.emojis) {
             return;
         }
-        r9bVar.e(document, str, obj, null, u9bVar.Y1, z, i, 0);
-        u9bVar.dismiss();
+        int i2 = 1;
+        boolean D0 = hw6.d0(i).D0(tL_messages_stickerSet.set.id, true);
+        boolean p = ygc.h(i).p();
+        boolean z3 = !p;
+        if (!p) {
+            for (int i3 = 0; i3 < tL_messages_stickerSet.documents.size(); i3++) {
+                if (t87.m3(tL_messages_stickerSet.documents.get(i3))) {
+                }
+            }
+            if (z2) {
+                i2 = D0 ? 4 : 3;
+            } else if (D0 && !tL_messages_stickerSet.set.official) {
+                i2 = 2;
+            }
+            k9bVar.e(i2);
+        }
+        z2 = z3;
+        if (z2) {
+        }
+        k9bVar.e(i2);
     }
 
-    @Override // tx2
-    public final void m(TLRPC.Document document) {
-        u9b u9bVar = this.a;
-        u9b.B0(u9bVar.B1, u9bVar.I1, document);
-    }
-
-    @Override // tx2
-    public final boolean n() {
-        return false;
-    }
-
-    @Override // tx2
-    public final boolean t() {
-        return true;
-    }
-
-    @Override // tx2
-    public final z77 x() {
-        return null;
-    }
-
-    @Override // tx2
-    public final boolean y() {
-        return false;
-    }
-
-    @Override // tx2
-    public final void N() {
-    }
-
-    @Override // tx2
-    public final void P() {
-    }
-
-    @Override // tx2
-    public final void p() {
-    }
-
-    @Override // tx2
-    public final void q() {
-    }
-
-    @Override // tx2
-    public final void F(TLRPC.Document document) {
-    }
-
-    @Override // tx2
-    public final void S(String str) {
-    }
-
-    @Override // tx2
-    public final void l(String str) {
-    }
-
-    @Override // tx2
-    public final void o(TLRPC.Document document) {
-    }
-
-    @Override // tx2
-    public final void r(TLRPC.Document document) {
-    }
-
-    @Override // tx2
-    public final void w(String str) {
-    }
-
-    @Override // tx2
-    public final void z(TLRPC.Document document) {
-    }
-
-    @Override // tx2
-    public final void L(Object obj, Object obj2) {
-    }
-
-    @Override // tx2
-    public final void Q(TLRPC.InputStickerSet inputStickerSet, boolean z) {
-    }
-
-    @Override // tx2
-    public final void s(TLRPC.StickerSet stickerSet, String str) {
-    }
-
-    @Override // tx2
-    public final void E(CharSequence charSequence, String str, gy1 gy1Var) {
-    }
-
-    @Override // tx2
-    public final void u(Object obj, Object obj2, boolean z, int i, int i2) {
+    @Override // bec
+    public final View d(Context context, mc9 mc9Var, int i, stb stbVar) {
+        k9b k9bVar = new k9b(context, 1);
+        if (mc9Var instanceof qfc) {
+            k9bVar.setOnReorderButtonTouchListener(new f8((qfc) mc9Var, k9bVar, (byte) 7));
+        }
+        return k9bVar;
     }
 }

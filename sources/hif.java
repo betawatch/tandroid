@@ -1,33 +1,47 @@
 // default package
 
-/* compiled from: r8-map-id-f62e236920763c998eb624a0ee24bec0d616b5d14d253ce5ce80e1d3a8d76c43 */
+/* compiled from: r8-map-id-a1fbd2bd6d1f506293aad2a8b3024b9d8b92e90e827b38a0958e3a1a37fff2c9 */
 /* loaded from: classes.dex */
-public final class hif extends dpf {
+public final class hif extends dqf {
     private static final hif zzb;
     private int zzd;
     private int zze;
     private int zzf;
+    private gqf zzg;
+    private gqf zzh;
+    private lqf zzi;
+    private lqf zzj;
+    private int zzk;
 
     static {
         hif hifVar = new hif();
         zzb = hifVar;
-        dpf.e(hif.class, hifVar);
+        dqf.e(hif.class, hifVar);
     }
 
-    @Override // dpf
-    public final Object h(int i, dpf dpfVar) {
+    public hif() {
+        eqf eqfVar = eqf.d;
+        this.zzg = eqfVar;
+        this.zzh = eqfVar;
+        zrf zrfVar = zrf.d;
+        this.zzi = zrfVar;
+        this.zzj = zrfVar;
+    }
+
+    @Override // dqf
+    public final Object h(int i, dqf dqfVar) {
         int i2 = i - 1;
         if (i2 == 0) {
             return (byte) 1;
         }
         if (i2 == 2) {
-            return new arf(zzb, "\u0001\u0002\u0000\u0001\u0001\u0002\u0002\u0000\u0000\u0000\u0001᠌\u0000\u0002င\u0001", new Object[]{"zzd", "zze", kpf.s, "zzf"});
+            return new asf(zzb, "\u0001\u0007\u0000\u0001\u0001\u0007\u0007\u0000\u0004\u0000\u0001င\u0000\u0002᠌\u0001\u0003\u0016\u0004\u0016\u0005\u001a\u0006\u001a\u0007᠌\u0002", new Object[]{"zzd", "zze", "zzf", rdf.s, "zzg", "zzh", "zzi", "zzj", "zzk", gl2.r});
         }
         if (i2 == 3) {
             return new hif();
         }
         if (i2 == 4) {
-            return new eje(zzb);
+            return new dke(zzb);
         }
         if (i2 != 5) {
             return null;

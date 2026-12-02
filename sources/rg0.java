@@ -1,25 +1,123 @@
 // default package
 
-/* compiled from: r8-map-id-f62e236920763c998eb624a0ee24bec0d616b5d14d253ce5ce80e1d3a8d76c43 */
-/* loaded from: classes.dex */
-public final class rg0 implements qg0 {
-    public final /* synthetic */ ypa a;
+import java.math.RoundingMode;
+import java.util.Arrays;
 
-    public rg0(ypa ypaVar) {
-        this.a = ypaVar;
+/* compiled from: r8-map-id-a1fbd2bd6d1f506293aad2a8b3024b9d8b92e90e827b38a0958e3a1a37fff2c9 */
+/* loaded from: classes.dex */
+public final class rg0 {
+    public final String a;
+    public final char[] b;
+    public final int c;
+    public final int d;
+    public final int e;
+    public final int f;
+    public final byte[] g;
+    public final boolean h;
+
+    /* JADX WARN: Removed duplicated region for block: B:13:0x007a A[LOOP:0: B:11:0x0076->B:13:0x007a, LOOP_END] */
+    /*
+        Code decompiled incorrectly, please refer to instructions dump.
+    */
+    public rg0(String str, char[] cArr, byte[] bArr, boolean z) {
+        int i;
+        this.a = str;
+        cArr.getClass();
+        this.b = cArr;
+        try {
+            int length = cArr.length;
+            RoundingMode roundingMode = RoundingMode.UNNECESSARY;
+            RoundingMode roundingMode2 = RoundingMode.UNNECESSARY;
+            if (length > 0) {
+                switch (bv5.a[roundingMode2.ordinal()]) {
+                    case 1:
+                        wze.b((length > 0) & (((length + (-1)) & length) == 0));
+                    case 2:
+                    case 3:
+                        i = 31 - Integer.numberOfLeadingZeros(length);
+                        break;
+                    case 4:
+                    case 5:
+                        i = 32 - Integer.numberOfLeadingZeros(length - 1);
+                        break;
+                    case 6:
+                    case 7:
+                    case 8:
+                        int numberOfLeadingZeros = Integer.numberOfLeadingZeros(length);
+                        i = (31 - numberOfLeadingZeros) + ((~(~(((-1257966797) >>> numberOfLeadingZeros) - length))) >>> 31);
+                        break;
+                    default:
+                        v95.g();
+                        break;
+                }
+                this.d = i;
+                int numberOfTrailingZeros = Integer.numberOfTrailingZeros(i);
+                int i2 = 1 << (3 - numberOfTrailingZeros);
+                this.e = i2;
+                this.f = i >> numberOfTrailingZeros;
+                this.c = cArr.length - 1;
+                this.g = bArr;
+                boolean[] zArr = new boolean[i2];
+                for (int i3 = 0; i3 < this.f; i3++) {
+                    int i4 = this.d;
+                    RoundingMode roundingMode3 = RoundingMode.CEILING;
+                    zArr[qwe.b(i3 << 3, i4)] = true;
+                }
+                this.h = z;
+            }
+            of6.i(jg4.n(length, "x (", ") must be > 0"));
+            i = 0;
+            this.d = i;
+            int numberOfTrailingZeros2 = Integer.numberOfTrailingZeros(i);
+            int i22 = 1 << (3 - numberOfTrailingZeros2);
+            this.e = i22;
+            this.f = i >> numberOfTrailingZeros2;
+            this.c = cArr.length - 1;
+            this.g = bArr;
+            boolean[] zArr2 = new boolean[i22];
+            while (i3 < this.f) {
+            }
+            this.h = z;
+        } catch (ArithmeticException e) {
+            throw new IllegalArgumentException("Illegal alphabet length " + cArr.length, e);
+        }
     }
 
-    @Override // qg0
-    public final void a(zt2 zt2Var) {
-        boolean c = zt2Var.c();
-        ypa ypaVar = this.a;
-        if (c) {
-            ypaVar.j(null, ypaVar.E);
-            return;
+    public final boolean equals(Object obj) {
+        if (!(obj instanceof rg0)) {
+            return false;
         }
-        ru8 ru8Var = ypaVar.u;
-        if (ru8Var != null) {
-            ((a35) ru8Var.b).onConnectionFailed(zt2Var);
+        rg0 rg0Var = (rg0) obj;
+        return this.h == rg0Var.h && Arrays.equals(this.b, rg0Var.b);
+    }
+
+    public final int hashCode() {
+        return Arrays.hashCode(this.b) + (this.h ? 1231 : 1237);
+    }
+
+    public final String toString() {
+        return this.a;
+    }
+
+    /* JADX WARN: Illegal instructions before constructor call */
+    /*
+        Code decompiled incorrectly, please refer to instructions dump.
+    */
+    public rg0(String str, char[] cArr) {
+        this(str, cArr, r1, false);
+        byte[] bArr = new byte[128];
+        Arrays.fill(bArr, (byte) -1);
+        for (int i = 0; i < cArr.length; i++) {
+            char c = cArr[i];
+            if (!(c < 128)) {
+                of6.i(b6f.a("Non-ASCII character: %s", Character.valueOf(c)));
+                throw null;
+            }
+            if (!(bArr[c] == -1)) {
+                of6.i(b6f.a("Duplicate character: %s", Character.valueOf(c)));
+                throw null;
+            }
+            bArr[c] = (byte) i;
         }
     }
 }

@@ -1,337 +1,274 @@
 // default package
 
 import android.content.Context;
-import android.graphics.PorterDuff;
-import android.graphics.drawable.Drawable;
+import android.net.Uri;
 import android.text.TextUtils;
 import android.view.View;
-import android.widget.FrameLayout;
-import android.widget.ImageView;
-import android.widget.LinearLayout;
-import android.widget.TextView;
 import java.util.ArrayList;
-import org.telegram.messenger.Utilities;
+import java.util.Arrays;
 import org.telegram.messenger.beta.R;
 import org.telegram.tgnet.ConnectionsManager;
+import org.telegram.tgnet.TLObject;
 import org.telegram.tgnet.TLRPC;
 import org.telegram.tgnet.tl.TL_stars;
+import org.telegram.ui.LaunchActivity;
 
-/* compiled from: r8-map-id-f62e236920763c998eb624a0ee24bec0d616b5d14d253ce5ce80e1d3a8d76c43 */
+/* compiled from: r8-map-id-a1fbd2bd6d1f506293aad2a8b3024b9d8b92e90e827b38a0958e3a1a37fff2c9 */
 /* loaded from: classes2.dex */
-public final class yz extends zy0 implements by4 {
-    public final long O1;
-    public final sz P1;
-    public final LinearLayout Q1;
-    public final tz R1;
-    public final TextView S1;
-    public final vz T1;
-    public yx4 U1;
-    public qec V1;
-    public int W1;
+public final /* synthetic */ class yz implements View.OnClickListener {
+    public final /* synthetic */ byte a;
+    public final /* synthetic */ long b;
+    public final /* synthetic */ Context c;
+    public final /* synthetic */ Object d;
+    public final /* synthetic */ Object e;
+    public final /* synthetic */ Object f;
 
-    /* JADX WARN: Multi-variable type inference failed */
-    /* JADX WARN: Type inference failed for: r12v1 */
-    /* JADX WARN: Type inference failed for: r12v2, types: [int[], java.lang.String, wtb] */
-    /* JADX WARN: Type inference failed for: r12v25 */
-    public yz(Context context, atb atbVar, long j, TL_stars.StarGift starGift, ArrayList arrayList, sz4 sz4Var, boolean z) {
-        super(context, null, false, false, 1, atbVar);
-        bc0 bc0Var;
-        TLRPC.Chat chat;
-        ?? r12;
-        Context context2;
-        atb atbVar2;
-        t96 t96Var;
-        long j2 = starGift.id;
-        this.O1 = j2;
-        this.A1 = gl.M(6.0f);
-        this.q1 = 0.2f;
-        o0(yn2.f(0.1f, etb.v0(etb.i5, this.H0), etb.v0(etb.h5, this.H0)));
-        G();
-        LinearLayout linearLayout = new LinearLayout(context);
-        this.Q1 = linearLayout;
-        byte b = 1;
-        linearLayout.setOrientation(1);
-        linearLayout.setClipChildren(false);
-        linearLayout.setClipToPadding(false);
-        linearLayout.setClickable(true);
-        sz szVar = new sz(this, context);
-        this.P1 = szVar;
-        linearLayout.addView(szVar);
-        o51 o51Var = new o51(atbVar, context, true);
-        o51Var.f();
-        FrameLayout.LayoutParams d = vxe.d(-1, 48.0f, 80, 16.0f, 16.0f, 16.0f, 16.0f);
-        int i = d.leftMargin;
-        int i2 = this.s0;
-        d.leftMargin = i + i2;
-        d.rightMargin += i2;
-        this.b.addView(o51Var, d);
-        ub9 ub9Var = this.j1;
-        int i3 = this.s0;
-        ub9Var.setPadding(i3, 0, i3, gl.M(64.0f));
-        this.V1.O(false);
-        int i4 = z ? or7.w3 : or7.l3;
-        this.U1 = cy4.c(this.a).l(j2, this);
-        tz tzVar = new tz(this, context, atbVar, new rz(this, (byte) 0), new i10(b), new i10(b), new i10(b), new i10(b), new i10(b), new i10(b), i4);
-        this.R1 = tzVar;
-        tzVar.d(new zya(1, 1));
-        tzVar.setPreviewingAttributes(arrayList);
-        tzVar.removeView(tzVar.Q);
-        szVar.addView(tzVar, 0, vxe.e(-1, i4, 48));
-        ne0 ne0Var = new ne0(context);
-        ne0Var.setRoundRadius(gl.M(45.0f));
-        szVar.addView(ne0Var, vxe.d(90, 90.0f, 49, 0.0f, 42.0f, 0.0f, 0.0f));
-        int i5 = this.a;
-        if (j == 0) {
-            TLRPC.User X1 = fg7.s1(i5).X1(Long.valueOf(dgc.h(this.a).e()));
-            bc0Var = new bc0(0, X1);
-            chat = X1;
-        } else if (j > 0) {
-            TLRPC.User X12 = fg7.s1(i5).X1(Long.valueOf(j));
-            bc0Var = new bc0(0, X12);
-            chat = X12;
-        } else {
-            TLRPC.Chat M0 = fg7.s1(i5).M0(Long.valueOf(-j));
-            bc0Var = new bc0(M0);
-            chat = M0;
-        }
-        ne0Var.g(chat, bc0Var);
-        TextView textView = new TextView(context);
-        this.S1 = textView;
-        zo8.v(textView, 1, 21.0f);
-        textView.setText(bh3.s(j != 0 ? j : dgc.h(this.a).e()));
-        textView.setGravity(17);
-        textView.setTextColor(-1);
-        textView.setPadding(0, 0, gl.M(36.0f), 0);
-        textView.setSingleLine();
-        textView.setEllipsize(TextUtils.TruncateAt.END);
-        textView.setMaxLines(1);
-        szVar.addView(textView, vxe.d(-2, -2.0f, 81, 16.0f, 0.0f, 16.0f, 40.0f));
-        TextView textView2 = new TextView(context);
-        textView2.setTextSize(1, 13.0f);
-        textView2.setPadding(gl.M(8.0f), gl.M(8.0f), gl.M(8.0f), gl.M(8.0f));
-        textView2.setGravity(17);
-        textView2.setTextColor(-1342177281);
-        if (z) {
-            textView2.setText(ue6.M0(2131749746, null));
-            context2 = context;
-            r12 = 0;
-            atbVar2 = atbVar;
-        } else {
-            textView2.setText(gl.F2(ue6.M0(2131750302, null), false, gl.M(2.6666667f), gl.M(1.0f)));
-            r12 = 0;
-            context2 = context;
-            atbVar2 = atbVar;
-            textView2.setOnClickListener(new lz(context, atbVar, j, starGift, arrayList));
-            g4f.b(textView2, 0.02f, 1.5f);
-        }
-        szVar.addView(textView2, vxe.d(-1, -2.0f, 87, 16.0f, 0.0f, 16.0f, 12.0f));
-        LinearLayout linearLayout2 = new LinearLayout(context2);
-        linearLayout2.setOrientation(0);
-        linearLayout2.setGravity(17);
-        linearLayout2.setClickable(true);
-        uz uzVar = new uz(this.a, atbVar2, context2);
-        uzVar.d0 = true;
-        atb atbVar3 = atbVar2;
-        uzVar.h(starGift, true, false, false, false, false);
-        uzVar.setImageSize(gl.M(84.0f));
-        uzVar.setImageLayer(7);
-        uzVar.K.setVisibility(8);
-        uzVar.e.g(r12);
-        uzVar.setRibbonTextOneOf(this.U1.d.availability_total);
-        linearLayout2.addView(uzVar, vxe.l(0.0f, or7.A1, or7.A1));
-        ImageView imageView = new ImageView(context);
-        imageView.setImageResource(R.drawable.ic_ab_back);
-        imageView.setScaleX(-1.0f);
-        cub.s(imageView, etb.m6, atbVar3, PorterDuff.Mode.SRC_IN);
-        linearLayout2.addView(imageView, vxe.q(24, 24, 0.0f, 16, 12, 0, 12, 0));
-        vz vzVar = new vz(this, context, this.a, atbVar3);
-        this.T1 = vzVar;
-        vzVar.d.removeView(vzVar.E);
-        vzVar.d0 = true;
-        vzVar.h(starGift, true, false, false, false, false);
-        vzVar.setImageSize(gl.M(100.0f));
-        vzVar.setImageLayer(7);
-        vzVar.K.setVisibility(8);
-        vzVar.e.g(r12);
-        vzVar.setRibbonTextOneOf(this.U1.d.availability_total);
-        vzVar.setRibbonText(ue6.M0(2131750272, r12));
-        linearLayout2.addView(vzVar, vxe.l(0.0f, or7.A1, or7.A1));
-        TextView textView3 = new TextView(context);
-        textView3.setTextSize(1, 13.0f);
-        textView3.setGravity(17);
-        textView3.setText(ue6.M0(2131749769, r12));
-        int i6 = etb.y6;
-        cub.X(textView3, i6, atbVar3);
-        float i7 = Utilities.i(starGift.availability_remains / starGift.availability_total, 1.0f, 0.0f);
-        FrameLayout frameLayout = new FrameLayout(context);
-        int M = gl.M(14.0f);
-        int i8 = etb.d6;
-        int v0 = etb.v0(i8, atbVar3);
-        int i9 = etb.G6;
-        Drawable b0 = etb.b0(M, yn2.f(0.2f, v0, etb.v0(i9, atbVar3)));
-        frameLayout.setBackground(b0);
-        xtb o = cub.o(frameLayout, true);
-        o.d = b0;
-        o.e = r12;
-        o.f = r12;
-        wtb wtbVar = new wtb();
-        o.e = wtbVar;
-        wtbVar.c(i8, i9, 3, 0.2f, atbVar3);
-        wtbVar.g = cub.t(b0);
-        TextView textView4 = new TextView(context);
-        textView4.setTextSize(1, 13.0f);
-        textView4.setGravity(19);
-        textView4.setTypeface(gl.o());
-        cub.X(textView4, i9, atbVar3);
-        textView4.setText(ue6.H(',', "Gift2AvailabilityLeft", starGift.availability_remains));
-        TextView l = zo8.l(frameLayout, textView4, vxe.d(-1, -1.0f, 3, 11.0f, 0.0f, 11.0f, 0.0f), context);
-        l.setTextSize(1, 13.0f);
-        l.setGravity(21);
-        l.setTypeface(gl.o());
-        cub.X(l, i9, atbVar3);
-        l.setText(ue6.H(',', "Gift2AvailabilitySold", starGift.availability_total - starGift.availability_remains));
-        frameLayout.addView(l, vxe.d(-1, -1.0f, 5, 11.0f, 0.0f, 11.0f, 0.0f));
-        View wzVar = new wz(context, i7);
-        int M2 = gl.M(14.0f);
-        int i10 = etb.Fi;
-        Drawable b02 = etb.b0(M2, etb.v0(i10, atbVar3));
-        ytb M3 = cub.M(i10);
-        wzVar.setBackground(b02);
-        cub.j(wzVar, b02, M3, null, atbVar3);
-        frameLayout.addView(wzVar, vxe.e(-1, -1, or7.D1));
-        xz xzVar = new xz(context, i7);
-        xzVar.setWillNotDraw(false);
-        frameLayout.addView(xzVar, vxe.e(-1, -1, or7.D1));
-        TextView textView5 = new TextView(context);
-        textView5.setTextSize(1, 13.0f);
-        textView5.setGravity(19);
-        textView5.setTypeface(gl.o());
-        textView5.setTextColor(-1);
-        textView5.setText(ue6.H(',', "Gift2AvailabilityLeft", starGift.availability_remains));
-        xzVar.addView(textView5, vxe.d(-1, -1.0f, 3, 11.0f, 0.0f, 11.0f, 0.0f));
-        TextView textView6 = new TextView(context);
-        textView6.setTextSize(1, 13.0f);
-        textView6.setGravity(21);
-        textView6.setTypeface(gl.o());
-        textView6.setTextColor(-1);
-        textView6.setText(ue6.H(',', "Gift2AvailabilitySold", starGift.availability_total - starGift.availability_remains));
-        xzVar.addView(textView6, vxe.d(-1, -1.0f, 5, 11.0f, 0.0f, 11.0f, 0.0f));
-        yx4 yx4Var = this.U1;
-        if (yx4Var == null || yx4Var.f == null) {
-            t96Var = null;
-        } else {
-            t96Var = new t96(context, null);
-            t96Var.setTextSize(1, 13.0f);
-            t96Var.setGravity(17);
-            cub.X(t96Var, i6, atbVar3);
-            t96Var.setText(gl.S2(ue6.V(null, null, 2131750311, ue6.E(starGift.availability_total, ','), Integer.valueOf(this.U1.f.total_rounds), Integer.valueOf(starGift.gifts_per_round), gl.F2(gl.O2(ue6.M0(2131750310, null), -1, 0, new jz(context, atbVar3, starGift, (byte) 1), null), true, gl.M(2.6666667f), gl.M(1.0f)))));
-            cub.G(t96Var, etb.J6, atbVar3);
-        }
-        if (!z) {
-            linearLayout.addView(linearLayout2, vxe.k(0.0f, 20.0f, 0.0f, 10.0f, -1, -2));
-            linearLayout.addView(textView3, vxe.k(40.0f, 0.0f, 40.0f, 15.0f, -1, -2));
-            linearLayout.addView(frameLayout, vxe.k(14.0f, 18.0f, 14.0f, 10.0f, -1, 28));
-            if (t96Var != null) {
-                linearLayout.addView(t96Var, vxe.k(40.0f, 0.0f, 40.0f, 32.0f, -1, -2));
-            }
-            int currentTime = ConnectionsManager.getInstance(this.a).getCurrentTime();
-            yx4 yx4Var2 = this.U1;
-            if (yx4Var2 == null || !yx4Var2.g(currentTime)) {
-                o51Var.i(ue6.M0(2131750298, null), false, true);
-            } else {
-                o51Var.i(ue6.M0(2131750293, null), false, true);
-            }
-            yx4 yx4Var3 = this.U1;
-            if (yx4Var3 != null && yx4Var3.f != null) {
-                boolean g = yx4Var3.g(currentTime);
-                yx4 yx4Var4 = this.U1;
-                if (g) {
-                    o51Var.g(ue6.a0(null, null, 2131750288, ue6.c0(yx4Var4.f.start_date - currentTime)), false);
-                } else {
-                    o51Var.g(ue6.a0(null, null, 2131750274, ue6.c0(yx4Var4.f.end_date - currentTime)), false);
+    public /* synthetic */ yz(Context context, stb stbVar, long j, TL_stars.StarGift starGift, ArrayList arrayList) {
+        this.a = (byte) 2;
+        this.c = context;
+        this.d = stbVar;
+        this.b = j;
+        this.f = starGift;
+        this.e = arrayList;
+    }
+
+    /* JADX WARN: Removed duplicated region for block: B:33:0x00c8  */
+    /* JADX WARN: Removed duplicated region for block: B:39:0x0114  */
+    @Override // android.view.View.OnClickListener
+    /*
+        Code decompiled incorrectly, please refer to instructions dump.
+    */
+    public final void onClick(View view) {
+        ty4 ty4Var;
+        ArrayList arrayList;
+        byte b = this.a;
+        TLObject tLObject = null;
+        Context context = this.c;
+        long j = this.b;
+        Object obj = this.e;
+        Object obj2 = this.d;
+        Object obj3 = this.f;
+        final byte b2 = 1;
+        switch (b) {
+            case 0:
+                d00 d00Var = (d00) obj3;
+                stb stbVar = (stb) obj2;
+                n05 n05Var = (n05) obj;
+                ty4 ty4Var2 = d00Var.d2;
+                if (ty4Var2 != null && !ty4Var2.f()) {
+                    long j2 = this.b;
+                    Context context2 = this.c;
+                    if ((j2 == 0 || j2 == ygc.h(d00Var.a).e()) && (arrayList = (ty4Var = d00Var.d2).h) != null) {
+                        new l00(context2, stbVar, j2, ty4Var.d, arrayList, n05Var, false).show();
+                    } else {
+                        new a00(context2, d00Var.a, d00Var.d2.d, null, j2, n05Var, false, false).show();
+                    }
                 }
-            }
-            o51Var.setOnClickListener(new lz(this, j, context, atbVar3, sz4Var, (byte) 1));
-            return;
+                d00Var.dismiss();
+                break;
+            case 1:
+                l00 l00Var = (l00) obj3;
+                sz szVar = new sz(context, (stb) obj2, new rz(j, true, null), l00Var.U1);
+                szVar.show();
+                szVar.e2 = (n05) obj;
+                l00Var.dismiss();
+                break;
+            case 2:
+                new l00(this.c, (stb) obj2, this.b, (TL_stars.StarGift) obj3, (ArrayList) obj, null, true).show();
+                break;
+            default:
+                final laa laaVar = (laa) obj3;
+                Runnable runnable = (Runnable) obj2;
+                TL_stars.StarGift starGift = (TL_stars.StarGift) obj;
+                int i = laaVar.P1;
+                gaa gaaVar = laaVar.k2;
+                a61 a61Var = laaVar.f2;
+                if (!a61Var.R) {
+                    if (laaVar.U1 != null) {
+                        sz szVar2 = new sz(context, laaVar.H0, new rz(j, laaVar.h2, laaVar.T0()), laaVar.U1);
+                        szVar2.show();
+                        szVar2.e2 = runnable;
+                        ol.u1(gaaVar);
+                        laaVar.dismiss();
+                        if (!laaVar.o2) {
+                            ol.e3(new caa(laaVar, (byte) 5), 500L);
+                            break;
+                        }
+                    } else {
+                        a61Var.setLoading(true);
+                        int emojiPadding = gaaVar.b.getEmojiPadding();
+                        nv3 nv3Var = gaaVar.b;
+                        if (emojiPadding > 0) {
+                            nv3Var.m(true);
+                        } else if (nv3Var.w) {
+                            nv3Var.l();
+                        }
+                        final byte b3 = 0;
+                        if (starGift != null) {
+                            c3b.v(i, false).g(laaVar.T1, laaVar.h2, laaVar.i2, laaVar.Q1, laaVar.T0(), new aaa(laaVar, b2));
+                            break;
+                        } else {
+                            yz4 yz4Var = laaVar.V1;
+                            final TLRPC.User X1 = zg7.s1(i).X1(Long.valueOf(laaVar.Q1));
+                            if (X1 == null) {
+                                a61Var.setLoading(false);
+                                break;
+                            } else {
+                                if (laaVar.j2) {
+                                    TLObject tLObject2 = yz4Var.c;
+                                    TLObject tLObject3 = yz4Var.d;
+                                    if (tLObject2 != null || tLObject3 != null) {
+                                        if (tLObject2 != null) {
+                                            tLObject = tLObject2;
+                                        } else if (tLObject3 != null) {
+                                            tLObject = tLObject3;
+                                        }
+                                        if (!(tLObject instanceof TLRPC.TL_premiumGiftCodeOption)) {
+                                            TLRPC.TL_premiumGiftCodeOption tL_premiumGiftCodeOption = (TLRPC.TL_premiumGiftCodeOption) tLObject;
+                                            if (!"XTR".equalsIgnoreCase(tL_premiumGiftCodeOption.currency)) {
+                                                lo0.m(new ArrayList(Arrays.asList(X1)), tL_premiumGiftCodeOption, null, laaVar.T0(), new ov0(laaVar, (byte) 12), new pw9(laaVar, X1, (byte) 3), new bn9(laaVar, (byte) 6));
+                                                break;
+                                            } else {
+                                                c3b.v(i, false).e(laaVar.Q1, tL_premiumGiftCodeOption, laaVar.T0(), new jic() { // from class: baa
+                                                    @Override // jic
+                                                    public final void a(Object obj4, Object obj5) {
+                                                        byte b4 = b2;
+                                                        TLRPC.User user = X1;
+                                                        laa laaVar2 = laaVar;
+                                                        Boolean bool = (Boolean) obj4;
+                                                        String str = (String) obj5;
+                                                        switch (b4) {
+                                                            case 0:
+                                                                if (bool.booleanValue()) {
+                                                                    Runnable runnable2 = laaVar2.X1;
+                                                                    if (runnable2 != null) {
+                                                                        runnable2.run();
+                                                                    }
+                                                                    ol.u1(laaVar2.k2);
+                                                                    laaVar2.dismiss();
+                                                                    ol.e3(new gv8(user, (byte) 2), 250L);
+                                                                } else if (!TextUtils.isEmpty(str)) {
+                                                                    new b41(laaVar2.E, laaVar2.H0).Q(R.raw.error, 36, pf6.a0(null, null, 2131743519, str)).j();
+                                                                }
+                                                                laaVar2.f2.setLoading(false);
+                                                                break;
+                                                            default:
+                                                                if (bool.booleanValue()) {
+                                                                    Runnable runnable3 = laaVar2.X1;
+                                                                    if (runnable3 != null) {
+                                                                        runnable3.run();
+                                                                    }
+                                                                    ol.u1(laaVar2.k2);
+                                                                    laaVar2.dismiss();
+                                                                    ol.e3(new gv8(user, (byte) 3), 250L);
+                                                                } else if (!TextUtils.isEmpty(str)) {
+                                                                    new b41(laaVar2.E, laaVar2.H0).Q(R.raw.error, 36, pf6.a0(null, null, 2131743519, str)).j();
+                                                                }
+                                                                laaVar2.f2.setLoading(false);
+                                                                break;
+                                                        }
+                                                    }
+                                                });
+                                                break;
+                                            }
+                                        } else if (tLObject instanceof TLRPC.TL_premiumGiftOption) {
+                                            TLRPC.TL_premiumGiftOption tL_premiumGiftOption = (TLRPC.TL_premiumGiftOption) tLObject;
+                                            if (!"XTR".equalsIgnoreCase(tL_premiumGiftOption.currency)) {
+                                                if (!d21.b()) {
+                                                    if (aj0.h().j() && yz4Var.h != null) {
+                                                        TLRPC.TL_inputStorePaymentGiftPremium tL_inputStorePaymentGiftPremium = new TLRPC.TL_inputStorePaymentGiftPremium();
+                                                        tL_inputStorePaymentGiftPremium.user_id = zg7.s1(i).q1(X1);
+                                                        tL_inputStorePaymentGiftPremium.currency = yz4Var.h.a().c;
+                                                        tL_inputStorePaymentGiftPremium.amount = (long) (Math.pow(10.0d, aj0.h().g(tL_inputStorePaymentGiftPremium.currency)) * (r2.b / 1000000.0d));
+                                                        aj0.h().c(yz4Var.a.store_product, new sw(laaVar, (byte) 16));
+                                                        TLRPC.TL_payments_canPurchaseStore tL_payments_canPurchaseStore = new TLRPC.TL_payments_canPurchaseStore();
+                                                        tL_payments_canPurchaseStore.purpose = tL_inputStorePaymentGiftPremium;
+                                                        ConnectionsManager.getInstance(i).sendRequest(tL_payments_canPurchaseStore, new ts8(laaVar, tL_inputStorePaymentGiftPremium, tL_payments_canPurchaseStore, (byte) 8));
+                                                        break;
+                                                    }
+                                                } else {
+                                                    LaunchActivity launchActivity = LaunchActivity.H1;
+                                                    if (launchActivity != null) {
+                                                        Uri parse = Uri.parse(tL_premiumGiftOption.bot_url);
+                                                        if (parse.getHost().equals("t.me")) {
+                                                            if (parse.getPath().startsWith("/$") || parse.getPath().startsWith("/invoice/")) {
+                                                                launchActivity.Y0 = new caa(laaVar, b3);
+                                                            } else {
+                                                                launchActivity.X0 = true;
+                                                            }
+                                                        }
+                                                        k11.u(launchActivity, yz4Var.a.bot_url);
+                                                        laaVar.dismiss();
+                                                        break;
+                                                    }
+                                                }
+                                            } else {
+                                                c3b.v(i, false).e(laaVar.Q1, tL_premiumGiftOption, laaVar.T0(), new jic() { // from class: baa
+                                                    @Override // jic
+                                                    public final void a(Object obj4, Object obj5) {
+                                                        byte b4 = b3;
+                                                        TLRPC.User user = X1;
+                                                        laa laaVar2 = laaVar;
+                                                        Boolean bool = (Boolean) obj4;
+                                                        String str = (String) obj5;
+                                                        switch (b4) {
+                                                            case 0:
+                                                                if (bool.booleanValue()) {
+                                                                    Runnable runnable2 = laaVar2.X1;
+                                                                    if (runnable2 != null) {
+                                                                        runnable2.run();
+                                                                    }
+                                                                    ol.u1(laaVar2.k2);
+                                                                    laaVar2.dismiss();
+                                                                    ol.e3(new gv8(user, (byte) 2), 250L);
+                                                                } else if (!TextUtils.isEmpty(str)) {
+                                                                    new b41(laaVar2.E, laaVar2.H0).Q(R.raw.error, 36, pf6.a0(null, null, 2131743519, str)).j();
+                                                                }
+                                                                laaVar2.f2.setLoading(false);
+                                                                break;
+                                                            default:
+                                                                if (bool.booleanValue()) {
+                                                                    Runnable runnable3 = laaVar2.X1;
+                                                                    if (runnable3 != null) {
+                                                                        runnable3.run();
+                                                                    }
+                                                                    ol.u1(laaVar2.k2);
+                                                                    laaVar2.dismiss();
+                                                                    ol.e3(new gv8(user, (byte) 3), 250L);
+                                                                } else if (!TextUtils.isEmpty(str)) {
+                                                                    new b41(laaVar2.E, laaVar2.H0).Q(R.raw.error, 36, pf6.a0(null, null, 2131743519, str)).j();
+                                                                }
+                                                                laaVar2.f2.setLoading(false);
+                                                                break;
+                                                        }
+                                                    }
+                                                });
+                                                break;
+                                            }
+                                        }
+                                    }
+                                }
+                                tLObject = yz4Var.b;
+                                if (tLObject == null && (tLObject = yz4Var.a) == null) {
+                                    a61Var.setLoading(false);
+                                    break;
+                                }
+                                if (!(tLObject instanceof TLRPC.TL_premiumGiftCodeOption)) {
+                                }
+                            }
+                        }
+                    }
+                }
+                break;
         }
-        if (context != null) {
-            TextView textView7 = new TextView(context);
-            textView7.setTypeface(gl.o());
-            textView7.setGravity(17);
-            textView7.setText(ue6.a0(null, null, 2131749747, starGift.title));
-            textView7.setTextSize(1, 20.0f);
-            cub.X(textView7, i9, atbVar3);
-            linearLayout.addView(textView7, vxe.t(-1, -2, 17, 20, 14, 20, 6));
-            TextView textView8 = new TextView(context);
-            textView8.setGravity(17);
-            nf4.v(14.0f, 2131749745, 1, textView8, null);
-            cub.X(textView8, i9, atbVar3);
-            linearLayout.addView(textView8, vxe.t(-1, -2, 17, 20, 0, 20, 16));
-            pp8 pp8Var = new pp8(context, atbVar3);
-            pp8Var.a.l(ue6.M0(2131749753, null), false);
-            pp8Var.b.setText(ue6.M0(2131749752, null));
-            pp8Var.d.setVisibility(8);
-            ImageView imageView2 = pp8Var.c;
-            imageView2.setImageResource(R.drawable.msg_emoji_gem);
-            PorterDuff.Mode mode = PorterDuff.Mode.SRC_ATOP;
-            cub.s(imageView2, i9, atbVar3, mode);
-            linearLayout.addView(pp8Var, vxe.k(6.0f, 0.0f, 6.0f, -2.0f, -1, -2));
-            pp8 pp8Var2 = new pp8(context, atbVar3);
-            pp8Var2.a.l(ue6.M0(2131749751, null), false);
-            pp8Var2.b.setText(ue6.M0(2131749750, null));
-            pp8Var2.d.setVisibility(8);
-            ImageView imageView3 = pp8Var2.c;
-            imageView3.setImageResource(R.drawable.menu_feature_cover_24);
-            cub.s(imageView3, i9, atbVar3, mode);
-            linearLayout.addView(pp8Var2, vxe.k(6.0f, 0.0f, 6.0f, -2.0f, -1, -2));
-            pp8 pp8Var3 = new pp8(context, atbVar3);
-            pp8Var3.a.l(ue6.M0(2131749749, null), false);
-            pp8Var3.b.setText(ue6.M0(2131749748, null));
-            pp8Var3.d.setVisibility(8);
-            ImageView imageView4 = pp8Var3.c;
-            imageView4.setImageResource(R.drawable.menu_verification);
-            cub.s(imageView4, i9, atbVar3, mode);
-            linearLayout.addView(pp8Var3, vxe.k(6.0f, 0.0f, 6.0f, 14.0f, -1, -2));
-        }
-        o51Var.i(xza.f2(ue6.M0(2131743530, null)), false, true);
-        o51Var.setOnClickListener(new k1(this, (byte) 12));
     }
 
-    @Override // zy0
-    public final tb9 B0(ub9 ub9Var) {
-        qec qecVar = new qec(this.j1, getContext(), this.a, 0, true, new c(this, (byte) 12), this.H0);
-        this.V1 = qecVar;
-        qecVar.r = false;
-        return qecVar;
-    }
-
-    @Override // zy0
-    public final CharSequence E0() {
-        return "";
-    }
-
-    @Override // yx0, android.app.Dialog, android.content.DialogInterface, kg0
-    public final void dismiss() {
-        cy4.c(this.a).n(this.O1, this);
-        super.dismiss();
-    }
-
-    @Override // yx0
-    public final void l0() {
-        super.l0();
-        try {
-            int f = yn2.f(0.1f, etb.v0(etb.i5, this.H0), etb.v0(etb.h5, this.H0));
-            if (f != this.W1) {
-                this.W1 = f;
-                o0(f);
-            }
-        } catch (Exception e) {
-            zd4.g(e, true);
-        }
-    }
-
-    @Override // by4
-    public final void q(yx4 yx4Var) {
-        this.U1 = yx4Var;
+    public /* synthetic */ yz(lz0 lz0Var, long j, Context context, Object obj, Object obj2, byte b) {
+        this.a = b;
+        this.f = lz0Var;
+        this.b = j;
+        this.c = context;
+        this.d = obj;
+        this.e = obj2;
     }
 }

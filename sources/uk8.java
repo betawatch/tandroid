@@ -1,13 +1,55 @@
 // default package
 
-/* compiled from: r8-map-id-f62e236920763c998eb624a0ee24bec0d616b5d14d253ce5ce80e1d3a8d76c43 */
+import java.util.Locale;
+
+/* compiled from: r8-map-id-a1fbd2bd6d1f506293aad2a8b3024b9d8b92e90e827b38a0958e3a1a37fff2c9 */
 /* loaded from: classes.dex */
 public final class uk8 {
-    public final long a;
-    public final long b;
+    public static final uk8 d = new uk8(1.0f);
+    public static final String e;
+    public static final String f;
+    public final float a;
+    public final float b;
+    public final int c;
 
-    public uk8(long j, long j2) {
-        this.a = j;
-        this.b = j2;
+    static {
+        String str = hic.a;
+        e = "0";
+        f = "1";
+    }
+
+    public uk8(float f2, float f3) {
+        w2f.f(f2 > 0.0f);
+        w2f.f(f3 > 0.0f);
+        this.a = f2;
+        this.b = f3;
+        this.c = Math.round(f2 * 1000.0f);
+    }
+
+    public final boolean equals(Object obj) {
+        if (this == obj) {
+            return true;
+        }
+        if (obj != null && uk8.class == obj.getClass()) {
+            uk8 uk8Var = (uk8) obj;
+            if (this.a == uk8Var.a && this.b == uk8Var.b) {
+                return true;
+            }
+        }
+        return false;
+    }
+
+    public final int hashCode() {
+        return Float.floatToRawIntBits(this.b) + ((Float.floatToRawIntBits(this.a) + 527) * 31);
+    }
+
+    public final String toString() {
+        Object[] objArr = {Float.valueOf(this.a), Float.valueOf(this.b)};
+        String str = hic.a;
+        return String.format(Locale.US, "PlaybackParameters(speed=%.2f, pitch=%.2f)", objArr);
+    }
+
+    public uk8(float f2) {
+        this(f2, 1.0f);
     }
 }

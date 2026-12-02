@@ -1,19 +1,7 @@
 // default package
 
-/* compiled from: r8-map-id-f62e236920763c998eb624a0ee24bec0d616b5d14d253ce5ce80e1d3a8d76c43 */
+/* compiled from: r8-map-id-a1fbd2bd6d1f506293aad2a8b3024b9d8b92e90e827b38a0958e3a1a37fff2c9 */
 /* loaded from: classes.dex */
-public final class iqd implements hv7 {
-    public static final iqd a = new iqd();
-
-    static {
-        psb.z(psb.p(uid.class, psb.t(psb.p(uid.class, psb.t(psb.p(uid.class, new nhd(1)), 2)), 3)));
-    }
-
-    @Override // t44
-    public final /* synthetic */ void a(Object obj, Object obj2) {
-        if (obj != null) {
-            throw new ClassCastException();
-        }
-        throw null;
-    }
+public abstract class iqd {
+    public static final bb4[] a = {new bb4("app_client", 4), new bb4("carrier_auth", 1), new bb4("wear3_oem_companion", 1), new bb4("wear_consent", 2), new bb4("wear_consent_recordoptin", 1), new bb4("wear_consent_supervised", 1), new bb4("wear_fast_pair_account_key_sync", 1), new bb4("wear_get_related_configs", 1), new bb4("wear_get_node_id", 1), new bb4("wear_retry_connection", 1), new bb4("wear_set_cloud_sync_setting_by_node", 1), new bb4("wear_update_config", 1), new bb4("wear_update_connection_retry_strategy", 1), new bb4("wearable_services", 1)};
 }

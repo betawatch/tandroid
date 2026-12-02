@@ -1,84 +1,97 @@
 // default package
 
-import android.view.View;
-import org.telegram.messenger.ImageReceiver;
-import org.telegram.tgnet.TLRPC;
+import android.graphics.Canvas;
+import android.graphics.ColorFilter;
+import android.graphics.Paint;
+import android.graphics.RectF;
+import android.graphics.drawable.Drawable;
 
-/* compiled from: r8-map-id-f62e236920763c998eb624a0ee24bec0d616b5d14d253ce5ce80e1d3a8d76c43 */
+/* compiled from: r8-map-id-a1fbd2bd6d1f506293aad2a8b3024b9d8b92e90e827b38a0958e3a1a37fff2c9 */
 /* loaded from: classes2.dex */
-public final class qx8 implements jnc {
-    public final /* synthetic */ xx8 a;
+public final class qx8 extends Drawable {
+    public final tn a;
+    public final Paint b;
+    public int c;
+    public float d;
+    public float e;
+    public final lk1 f;
+    public em1 g;
 
-    public qx8(xx8 xx8Var) {
-        this.a = xx8Var;
+    public qx8(String str) {
+        Paint paint = new Paint(1);
+        this.b = paint;
+        this.d = 1.0f;
+        this.e = 1.0f;
+        this.f = new lk1(this);
+        tn tnVar = new tn(false, false, false);
+        this.a = tnVar;
+        tnVar.setCallback(new vn(this, (byte) 7));
+        tnVar.t(str, true, true);
+        tnVar.w(ol.M(11.0f));
+        tnVar.b = 17;
+        paint.setColor(520093696);
     }
 
-    @Override // jnc
     public final void a(int i) {
-        xx8 xx8Var = this.a;
-        int i2 = xx8Var.p1;
-        boolean z = i >= i2;
-        if (i != i2) {
-            xx8Var.p1 = i;
-        }
-        of7 of7Var = xx8Var.T0;
-        if (of7Var != null) {
-            wx8 wx8Var = xx8Var.E0;
-            of7Var.b(i - (wx8Var != null ? wx8Var.j() : 0), z);
+        Paint paint = this.b;
+        if (paint.getColor() != i) {
+            paint.setColor(i);
+            invalidateSelf();
         }
     }
 
-    @Override // jnc
-    public final void b(float f, int i, int i2) {
-        iq5 iq5Var;
-        xx8 xx8Var = this.a;
-        xx8Var.B(f, i);
-        if (i2 == 0) {
-            int k = xx8Var.E0.k(i);
-            if (xx8Var.j1) {
-                k--;
-            }
-            xx8Var.getCurrentItemView();
-            int childCount = xx8Var.getChildCount();
-            for (int i3 = 0; i3 < childCount; i3++) {
-                View childAt = xx8Var.getChildAt(i3);
-                if (childAt instanceof ne0) {
-                    wx8 wx8Var = xx8Var.E0;
-                    int k2 = wx8Var.k(wx8Var.d.indexOf(childAt));
-                    if (xx8Var.j1) {
-                        k2--;
-                    }
-                    ImageReceiver imageReceiver = ((ne0) childAt).getImageReceiver();
-                    boolean z = imageReceiver.u0;
-                    if (k2 >= 0 && k2 < xx8Var.X0.size()) {
-                        if (k2 == k) {
-                            if (!z) {
-                                imageReceiver.u0 = true;
-                                imageReceiver.w0(false);
-                            }
-                            iq5 iq5Var2 = (iq5) xx8Var.X0.get(k2);
-                            if (iq5Var2 != null) {
-                                ud4 H = ud4.H(xx8Var.M0);
-                                TLRPC.TL_fileLocationToBeDeprecated tL_fileLocationToBeDeprecated = iq5Var2.f;
-                                if (tL_fileLocationToBeDeprecated != null) {
-                                    ud4.K.c(new h14(H, tL_fileLocationToBeDeprecated, (byte) 17));
-                                }
-                            }
-                        } else if (z) {
-                            km m = imageReceiver.m();
-                            if (m != null && (iq5Var = (iq5) xx8Var.X0.get(k2)) != null) {
-                                m.y(iq5Var.j, false, true);
-                            }
-                            imageReceiver.u0 = false;
-                            imageReceiver.x0();
-                        }
-                    }
-                }
-            }
+    @Override // android.graphics.drawable.Drawable
+    public final void draw(Canvas canvas) {
+        float f = this.d * this.e;
+        if (f <= 0.0f) {
+            return;
         }
+        RectF rectF = ol.P;
+        rectF.set(getBounds());
+        canvas.save();
+        float a = this.f.a(0.1f);
+        canvas.scale(a, a, rectF.centerX(), rectF.centerY());
+        Paint paint = this.b;
+        int alpha = paint.getAlpha();
+        paint.setAlpha((int) (alpha * f));
+        canvas.drawRoundRect(rectF, ol.M(20.0f), ol.M(20.0f), paint);
+        paint.setAlpha(alpha);
+        int i = this.c;
+        tn tnVar = this.a;
+        tnVar.u(i);
+        tnVar.C = (int) (f * 255.0f);
+        tnVar.setBounds((int) rectF.left, (int) rectF.top, (int) rectF.right, (int) rectF.bottom);
+        tnVar.draw(canvas);
+        canvas.restore();
     }
 
-    @Override // jnc
-    public final void c(int i) {
+    @Override // android.graphics.drawable.Drawable
+    public final int getAlpha() {
+        return (int) (this.d * 255.0f);
+    }
+
+    @Override // android.graphics.drawable.Drawable
+    public final int getIntrinsicHeight() {
+        return ol.M(17.33f);
+    }
+
+    @Override // android.graphics.drawable.Drawable
+    public final int getIntrinsicWidth() {
+        return (int) (this.a.d + ol.M(11.0f));
+    }
+
+    @Override // android.graphics.drawable.Drawable
+    public final int getOpacity() {
+        return -2;
+    }
+
+    @Override // android.graphics.drawable.Drawable
+    public final void setAlpha(int i) {
+        this.d = i / 255.0f;
+        invalidateSelf();
+    }
+
+    @Override // android.graphics.drawable.Drawable
+    public final void setColorFilter(ColorFilter colorFilter) {
     }
 }

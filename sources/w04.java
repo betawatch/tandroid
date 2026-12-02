@@ -1,23 +1,21 @@
 // default package
 
-import android.content.Context;
-
-/* compiled from: r8-map-id-f62e236920763c998eb624a0ee24bec0d616b5d14d253ce5ce80e1d3a8d76c43 */
+/* compiled from: r8-map-id-a1fbd2bd6d1f506293aad2a8b3024b9d8b92e90e827b38a0958e3a1a37fff2c9 */
 /* loaded from: classes2.dex */
-public final class w04 extends k34 {
-    public final /* synthetic */ w34 I;
-
-    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
-    public w04(w34 w34Var, Context context) {
-        super(w34Var, context, 1);
-        this.I = w34Var;
+public final class w04 extends iq8 {
+    @Override // android.view.View
+    public final void invalidate() {
+        if (mm5.b(this)) {
+            return;
+        }
+        super.invalidate();
     }
 
     @Override // android.view.View
-    public final void setTranslationY(float f) {
-        if (f != getTranslationY()) {
-            super.setTranslationY(f);
-            this.I.K.invalidate();
+    public final void invalidate(int i, int i2, int i3, int i4) {
+        if (mm5.b(this)) {
+            return;
         }
+        super.invalidate(i, i2, i3, i4);
     }
 }

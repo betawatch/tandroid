@@ -1,59 +1,58 @@
 // default package
 
-import java.io.Serializable;
-import java.util.concurrent.Executors;
-import java.util.concurrent.ThreadFactory;
-import java.util.concurrent.atomic.AtomicInteger;
+import android.content.SharedPreferences;
+import org.telegram.tgnet.ConnectionsManager;
+import org.telegram.ui.NotificationsSettingsActivity;
 
-/* compiled from: r8-map-id-f62e236920763c998eb624a0ee24bec0d616b5d14d253ce5ce80e1d3a8d76c43 */
-/* loaded from: classes.dex */
-public final class su7 implements ThreadFactory {
-    public final /* synthetic */ byte a;
-    public final ThreadFactory b;
-    public final Serializable c;
+/* compiled from: r8-map-id-a1fbd2bd6d1f506293aad2a8b3024b9d8b92e90e827b38a0958e3a1a37fff2c9 */
+/* loaded from: classes2.dex */
+public final /* synthetic */ class su7 implements Runnable {
+    public final /* synthetic */ NotificationsSettingsActivity a;
+    public final /* synthetic */ byte b;
+    public final /* synthetic */ boolean c;
+    public final /* synthetic */ qt7 d;
+    public final /* synthetic */ int e;
 
-    public su7(fi0 fi0Var) {
-        this.a = (byte) 1;
-        this.b = Executors.defaultThreadFactory();
-        this.c = new AtomicInteger(1);
+    /* JADX WARN: Multi-variable type inference failed */
+    public /* synthetic */ su7(NotificationsSettingsActivity notificationsSettingsActivity, int i, boolean z, qt7 qt7Var, int i2) {
+        this.a = notificationsSettingsActivity;
+        this.b = i;
+        this.c = z;
+        this.d = qt7Var;
+        this.e = i2;
     }
 
-    @Override // java.util.concurrent.ThreadFactory
-    public final Thread newThread(Runnable runnable) {
-        byte b = this.a;
-        byte b2 = 2;
-        Serializable serializable = this.c;
-        ThreadFactory threadFactory = this.b;
-        switch (b) {
-            case 0:
-                Thread newThread = threadFactory.newThread(new jx9(runnable, b2));
-                int andIncrement = ((AtomicInteger) serializable).getAndIncrement();
-                StringBuilder sb = new StringBuilder(String.valueOf(andIncrement).length() + 14);
-                sb.append("GAC_Executor[");
-                sb.append(andIncrement);
-                sb.append("]");
-                newThread.setName(sb.toString());
-                return newThread;
-            case 1:
-                Thread newThread2 = threadFactory.newThread(runnable);
-                newThread2.setName("PlayBillingLibrary-" + ((AtomicInteger) serializable).getAndIncrement());
-                return newThread2;
-            default:
-                Thread newThread3 = threadFactory.newThread(new jx9(runnable, b2));
-                newThread3.setName((String) serializable);
-                return newThread3;
+    @Override // java.lang.Runnable
+    public final void run() {
+        NotificationsSettingsActivity notificationsSettingsActivity = this.a;
+        notificationsSettingsActivity.getClass();
+        byte b = this.b;
+        boolean z = this.c;
+        if (b == 3) {
+            SharedPreferences.Editor edit = notificationsSettingsActivity.getNotificationsSettings().edit();
+            if (z) {
+                edit.remove("EnableAllStories");
+            } else {
+                edit.putBoolean("EnableAllStories", true);
+            }
+            edit.apply();
+            notificationsSettingsActivity.getNotificationsController().b0(b);
+        } else if (b == 4 || b == 5) {
+            SharedPreferences.Editor edit2 = notificationsSettingsActivity.getNotificationsSettings().edit();
+            if (z) {
+                edit2.putBoolean("EnableReactionsMessages", false);
+                edit2.putBoolean("EnableReactionsStories", false);
+            } else {
+                edit2.putBoolean("EnableReactionsMessages", true);
+                edit2.putBoolean("EnableReactionsStories", true);
+            }
+            edit2.apply();
+            notificationsSettingsActivity.getNotificationsController().b0(b);
+            notificationsSettingsActivity.getNotificationsController().g(b);
+        } else {
+            notificationsSettingsActivity.getNotificationsController().U(b, !z ? 0 : ConnectionsManager.DEFAULT_DATACENTER_ID);
         }
-    }
-
-    public su7() {
-        this.a = (byte) 0;
-        this.c = new AtomicInteger();
-        this.b = Executors.defaultThreadFactory();
-    }
-
-    public su7(String str) {
-        this.a = (byte) 2;
-        this.b = Executors.defaultThreadFactory();
-        this.c = str;
+        this.d.e.b(0, !z, true);
+        notificationsSettingsActivity.c.g(this.e);
     }
 }

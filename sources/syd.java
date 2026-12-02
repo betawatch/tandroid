@@ -1,23 +1,42 @@
 // default package
 
-import java.nio.charset.Charset;
+import android.os.IBinder;
+import android.os.Messenger;
+import android.os.Parcel;
+import android.os.Parcelable;
 
+/* compiled from: r8-map-id-a1fbd2bd6d1f506293aad2a8b3024b9d8b92e90e827b38a0958e3a1a37fff2c9 */
 /* loaded from: classes.dex */
-public final class syd {
-    public static final dtd b = new dtd((byte) 1);
-    public final gzd a;
+public final class syd implements Parcelable {
+    public static final Parcelable.Creator<syd> CREATOR = new vkd(17);
+    public final Messenger a;
 
-    public syd() {
-        y0e y0eVar;
-        try {
-            y0eVar = (y0e) Class.forName("com.google.protobuf.DescriptorMessageInfoFactory").getDeclaredMethod("getInstance", null).invoke(null, null);
-        } catch (Exception unused) {
-            y0eVar = b;
+    public syd(IBinder iBinder) {
+        this.a = new Messenger(iBinder);
+    }
+
+    @Override // android.os.Parcelable
+    public final int describeContents() {
+        return 0;
+    }
+
+    public final boolean equals(Object obj) {
+        if (obj == null) {
+            return false;
         }
-        y0e[] y0eVarArr = {dtd.b, y0eVar};
-        gzd gzdVar = new gzd();
-        gzdVar.a = y0eVarArr;
-        Charset charset = ptd.a;
-        this.a = gzdVar;
+        try {
+            return this.a.getBinder().equals(((syd) obj).a.getBinder());
+        } catch (ClassCastException unused) {
+            return false;
+        }
+    }
+
+    public final int hashCode() {
+        return this.a.getBinder().hashCode();
+    }
+
+    @Override // android.os.Parcelable
+    public final void writeToParcel(Parcel parcel, int i) {
+        parcel.writeStrongBinder(this.a.getBinder());
     }
 }

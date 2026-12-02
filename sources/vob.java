@@ -1,63 +1,18 @@
 // default package
 
-import android.content.Context;
-import android.graphics.Canvas;
-import android.graphics.RectF;
-import android.view.View;
-import org.telegram.tgnet.TLObject;
+import android.graphics.Paint;
+import org.telegram.tgnet.tl.TL_iv;
 
-/* compiled from: r8-map-id-f62e236920763c998eb624a0ee24bec0d616b5d14d253ce5ce80e1d3a8d76c43 */
+/* compiled from: r8-map-id-a1fbd2bd6d1f506293aad2a8b3024b9d8b92e90e827b38a0958e3a1a37fff2c9 */
 /* loaded from: classes2.dex */
-public final class vob extends wra {
-    public final un3 m0;
-    public final /* synthetic */ atb n0;
-    public final /* synthetic */ tob o0;
+public interface vob {
+    oob c(TL_iv.pageTableCell pagetablecell, int i);
 
-    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
-    public vob(Context context, atb atbVar, tob tobVar) {
-        super(context, null);
-        this.n0 = atbVar;
-        this.o0 = tobVar;
-        this.m0 = new un3((byte) 8);
-    }
+    Paint getHeaderPaint();
 
-    @Override // wra
-    public final boolean O() {
-        return false;
-    }
+    Paint getLinePaint();
 
-    @Override // wra
-    public final boolean P() {
-        return false;
-    }
+    Paint getStripPaint();
 
-    @Override // android.view.ViewGroup
-    public final boolean drawChild(Canvas canvas, View view, long j) {
-        if (view != this.o0) {
-            return super.drawChild(canvas, view, j);
-        }
-        canvas.saveLayerAlpha(0.0f, 0.0f, getWidth(), getHeight(), or7.d4, 31);
-        boolean drawChild = super.drawChild(canvas, view, j);
-        canvas.save();
-        RectF rectF = gl.P;
-        rectF.set(0.0f, 0.0f, gl.M(45.0f), getHeight());
-        this.m0.s(canvas, rectF, 0, 1.0f);
-        canvas.restore();
-        canvas.restore();
-        return drawChild;
-    }
-
-    @Override // wra
-    public final atb getResourceProvider() {
-        return this.n0;
-    }
-
-    @Override // android.widget.FrameLayout, android.view.View
-    public final void onMeasure(int i, int i2) {
-        super.onMeasure(i, i2);
-        int makeMeasureSpec = View.MeasureSpec.makeMeasureSpec(gl.q.x, TLObject.FLAG_30);
-        tob tobVar = this.o0;
-        tobVar.measure(makeMeasureSpec, i2);
-        setMeasuredDimension(View.MeasureSpec.getSize(i), tobVar.getMeasuredHeight() + gl.M(24.0f));
-    }
+    void j(oob oobVar, int i);
 }

@@ -1,43 +1,47 @@
 // default package
 
-/* compiled from: r8-map-id-f62e236920763c998eb624a0ee24bec0d616b5d14d253ce5ce80e1d3a8d76c43 */
+/* compiled from: r8-map-id-a1fbd2bd6d1f506293aad2a8b3024b9d8b92e90e827b38a0958e3a1a37fff2c9 */
 /* loaded from: classes.dex */
-public final class xod extends rhd {
-    public final transient Object[] e;
+public abstract class xod {
+    public static final iu5 a = new iu5("NO_THREAD_ELEMENTS");
+    public static final no2 b = new no2(6);
+    public static final no2 c = new no2(7);
+    public static final no2 d = new no2(8);
 
-    public xod(Object[] objArr) {
-        super((byte) 1);
-        this.e = objArr;
-    }
-
-    /* JADX WARN: Removed duplicated region for block: B:7:0x001b A[RETURN] */
-    /* JADX WARN: Removed duplicated region for block: B:9:0x001c A[RETURN] */
-    @Override // rhd, java.util.Map
-    /*
-        Code decompiled incorrectly, please refer to instructions dump.
-    */
-    public final Object get(Object obj) {
-        Object obj2;
-        if (obj != null) {
-            Object[] objArr = this.e;
-            Object obj3 = objArr[0];
-            obj3.getClass();
-            if (obj3.equals(obj)) {
-                obj2 = objArr[1];
-                obj2.getClass();
-                if (obj2 != null) {
-                    return null;
-                }
-                return obj2;
+    public static final void a(jz2 jz2Var, Object obj) {
+        if (obj != a) {
+            if (!(obj instanceof cxb)) {
+                jz2Var.fold(null, c).getClass();
+                rkc.c();
+                return;
             }
-        }
-        obj2 = null;
-        if (obj2 != null) {
+            fz2[] fz2VarArr = ((cxb) obj).b;
+            int length = fz2VarArr.length - 1;
+            if (length < 0) {
+                return;
+            }
+            fz2 fz2Var = fz2VarArr[length];
+            throw null;
         }
     }
 
-    @Override // java.util.Map
-    public final int size() {
-        return 1;
+    public static final Object b(jz2 jz2Var) {
+        Object fold = jz2Var.fold(0, b);
+        fold.getClass();
+        return fold;
+    }
+
+    public static final Object c(jz2 jz2Var, Object obj) {
+        if (obj == null) {
+            obj = b(jz2Var);
+        }
+        if (obj == 0) {
+            return a;
+        }
+        if (obj instanceof Integer) {
+            return jz2Var.fold(new cxb(((Number) obj).intValue(), jz2Var), d);
+        }
+        rkc.c();
+        return null;
     }
 }

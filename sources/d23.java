@@ -1,43 +1,79 @@
 // default package
 
-/* compiled from: r8-map-id-f62e236920763c998eb624a0ee24bec0d616b5d14d253ce5ce80e1d3a8d76c43 */
+import android.util.Log;
+import java.lang.Thread;
+import java.util.concurrent.atomic.AtomicBoolean;
+
+/* compiled from: r8-map-id-a1fbd2bd6d1f506293aad2a8b3024b9d8b92e90e827b38a0958e3a1a37fff2c9 */
 /* loaded from: classes.dex */
-public final class d23 {
-    public final /* synthetic */ byte a;
-    public final String b;
-    public final String c;
+public final class d23 implements Thread.UncaughtExceptionHandler {
+    public final if9 a;
+    public final gd1 b;
+    public final Thread.UncaughtExceptionHandler c;
+    public final w03 d;
+    public final AtomicBoolean e = new AtomicBoolean(false);
 
-    public d23(String str, String str2, byte b) {
-        this.a = b;
-        switch (b) {
-            case 1:
-                x1f.c(str.length() <= 23, "tag \"%s\" is longer than the %d character maximum", str, 23);
-                this.b = str;
-                this.c = (str2 == null || str2.length() <= 0) ? null : str2;
-                return;
-            default:
-                this.b = str;
-                this.c = str2;
-                if (str.length() > 0) {
-                    return;
+    public d23(if9 if9Var, gd1 gd1Var, Thread.UncaughtExceptionHandler uncaughtExceptionHandler, w03 w03Var) {
+        this.a = if9Var;
+        this.b = gd1Var;
+        this.c = uncaughtExceptionHandler;
+        this.d = w03Var;
+    }
+
+    public final boolean a(Thread thread, Throwable th) {
+        if (thread == null) {
+            Log.e("FirebaseCrashlytics", "Crashlytics will not record uncaught exception; null thread", null);
+            return false;
+        }
+        if (th == null) {
+            Log.e("FirebaseCrashlytics", "Crashlytics will not record uncaught exception; null throwable", null);
+            return false;
+        }
+        if (!this.d.b()) {
+            return true;
+        }
+        if (Log.isLoggable("FirebaseCrashlytics", 3)) {
+            Log.d("FirebaseCrashlytics", "Crashlytics will not record uncaught exception; native crash exists for session.", null);
+        }
+        return false;
+    }
+
+    @Override // java.lang.Thread.UncaughtExceptionHandler
+    public final void uncaughtException(Thread thread, Throwable th) {
+        Thread.UncaughtExceptionHandler uncaughtExceptionHandler = this.c;
+        AtomicBoolean atomicBoolean = this.e;
+        atomicBoolean.set(true);
+        try {
+            try {
+                if (a(thread, th)) {
+                    this.a.L0(this.b, thread, th);
+                } else if (Log.isLoggable("FirebaseCrashlytics", 3)) {
+                    Log.d("FirebaseCrashlytics", "Uncaught exception will not be recorded by Crashlytics.", null);
                 }
-                te6.i("userId should not be empty");
-                throw null;
+            } catch (Exception e) {
+                lhe lheVar = lhe.b;
+                if (lheVar.g(6)) {
+                    Log.e("FirebaseCrashlytics", "An error occurred in the uncaught exception handler", e);
+                }
+                if (uncaughtExceptionHandler != null) {
+                    lheVar.h("Completed exception processing. Invoking default exception handler.");
+                } else {
+                    lheVar.h("Completed exception processing, but no default exception handler.");
+                }
+            }
+        } finally {
+            if (uncaughtExceptionHandler != null) {
+                if (Log.isLoggable("FirebaseCrashlytics", 3)) {
+                    Log.d("FirebaseCrashlytics", "Completed exception processing. Invoking default exception handler.", null);
+                }
+                uncaughtExceptionHandler.uncaughtException(thread, th);
+            } else {
+                if (Log.isLoggable("FirebaseCrashlytics", 3)) {
+                    Log.d("FirebaseCrashlytics", "Completed exception processing, but no default exception handler.", null);
+                }
+                System.exit(1);
+            }
+            atomicBoolean.set(false);
         }
-    }
-
-    public final String toString() {
-        switch (this.a) {
-            case 3:
-                return this.b + ", " + this.c;
-            default:
-                return super.toString();
-        }
-    }
-
-    public /* synthetic */ d23(String str, String str2, byte b, boolean z) {
-        this.a = b;
-        this.b = str;
-        this.c = str2;
     }
 }

@@ -1,71 +1,13 @@
 // default package
 
-import org.telegram.messenger.support.SparseLongArray;
-import org.telegram.ui.ActionBar.e;
-
-/* compiled from: r8-map-id-f62e236920763c998eb624a0ee24bec0d616b5d14d253ce5ce80e1d3a8d76c43 */
+/* compiled from: r8-map-id-a1fbd2bd6d1f506293aad2a8b3024b9d8b92e90e827b38a0958e3a1a37fff2c9 */
 /* loaded from: classes2.dex */
-public final class s21 extends o21 implements kr7 {
-    public final p21 d;
-    public SparseLongArray e;
-    public final e f;
-    public final int h;
-    public h31 n;
+public interface s21 {
+    void a();
 
-    public s21(int i, e eVar) {
-        super(eVar.getContext(), eVar.getResourceProvider());
-        this.f = eVar;
-        this.h = i;
-        this.b.setLayoutParams(vxe.i(-2.0f, -2.0f, 8388659, 56.0f, 6.0f, 8.0f, 0.0f));
-        this.a.setLayoutParams(vxe.h(56.0f, 48.0f, 8388659));
-        p21 p21Var = new p21(this, eVar, getContext(), eVar.getCurrentAccount(), eVar.getResourceProvider());
-        this.d = p21Var;
-        p21Var.setPadding(gl.M(4.0f), gl.M(24.0f), gl.M(4.0f), gl.M(0.0f));
-        this.d.setDelegate(new r21(this));
-        this.d.setTop(true);
-        this.d.setClipChildren(false);
-        this.d.setClipToPadding(false);
-        this.d.setVisibility(0);
-        this.d.setBubbleOffset(-gl.M(80.0f));
-        this.d.setHint(ue6.M0(2131745590, null));
-        addView(this.d, vxe.d(-2, 92.5f, 1, 0.0f, 36.0f, 0.0f, 0.0f));
-        this.d.m(null, null, true);
-    }
+    void b();
 
-    @Override // kr7
-    public final void didReceivedNotification(int i, int i2, Object... objArr) {
-        if (i == or7.l3) {
-            this.e = (SparseLongArray) objArr[0];
-        }
-    }
+    void c();
 
-    @Override // l21
-    public int getMeasuredBackgroundHeight() {
-        return gl.M(30.0f) + this.b.getMeasuredHeight();
-    }
-
-    public final void j() {
-        if (this.d.getReactionsWindow() != null) {
-            this.d.b();
-            if (this.d.getReactionsWindow().a != null) {
-                this.d.getReactionsWindow().a.animate().alpha(0.0f).setDuration(180L).start();
-            }
-        }
-    }
-
-    @Override // android.view.ViewGroup, android.view.View
-    public final void onAttachedToWindow() {
-        super.onAttachedToWindow();
-        or7.f(dgc.t0).b(this, or7.l3);
-    }
-
-    @Override // android.view.ViewGroup, android.view.View
-    public final void onDetachedFromWindow() {
-        super.onDetachedFromWindow();
-        or7.f(dgc.t0).n(this, or7.l3);
-    }
-
-    public void setBulletin(h31 h31Var) {
-        this.n = h31Var;
-    }
+    void d(t31 t31Var);
 }

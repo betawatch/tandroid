@@ -1,89 +1,24 @@
 // default package
 
-import android.os.IInterface;
-import android.os.Parcel;
-import com.google.android.gms.common.api.Status;
+import android.util.Log;
 
-/* compiled from: r8-map-id-f62e236920763c998eb624a0ee24bec0d616b5d14d253ce5ce80e1d3a8d76c43 */
+/* compiled from: r8-map-id-a1fbd2bd6d1f506293aad2a8b3024b9d8b92e90e827b38a0958e3a1a37fff2c9 */
 /* loaded from: classes.dex */
-public abstract class jbd extends n9d implements IInterface {
-    public final /* synthetic */ byte b;
-
-    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
-    public jbd(byte b) {
-        super("com.google.android.gms.common.moduleinstall.internal.IModuleInstallCallbacks", (byte) 1);
-        this.b = b;
-        switch (b) {
-            case 1:
-                super("com.google.android.gms.signin.internal.ISignInCallbacks", (byte) 1);
-                break;
-            default:
-                break;
-        }
-    }
-
-    public void T(Status status, hk7 hk7Var) {
-        throw new UnsupportedOperationException();
-    }
-
-    public abstract void U(mdd mddVar);
-
-    public void V(Status status, jk7 jk7Var) {
-        throw new UnsupportedOperationException();
-    }
-
-    @Override // n9d
-    public final boolean b(int i, Parcel parcel, Parcel parcel2) {
-        switch (this.b) {
-            case 0:
-                if (i == 1) {
-                    Status status = (Status) ocd.a(parcel, Status.CREATOR);
-                    hk7 hk7Var = (hk7) ocd.a(parcel, hk7.CREATOR);
-                    ocd.d(parcel);
-                    T(status, hk7Var);
-                    break;
-                } else if (i == 2) {
-                    Status status2 = (Status) ocd.a(parcel, Status.CREATOR);
-                    jk7 jk7Var = (jk7) ocd.a(parcel, jk7.CREATOR);
-                    ocd.d(parcel);
-                    V(status2, jk7Var);
-                    break;
-                } else {
-                    if (i == 3) {
-                        ocd.d(parcel);
-                        u5d.b();
-                    } else if (i == 4) {
-                        ocd.d(parcel);
-                        u5d.b();
-                    }
-                    break;
+public final class jbd {
+    static {
+        String[] strArr = {"TestSessionManager"};
+        if (strArr.length != 0) {
+            StringBuilder sb = new StringBuilder();
+            sb.append('[');
+            for (String str : strArr) {
+                if (sb.length() > 1) {
+                    sb.append(",");
                 }
-            default:
-                switch (i) {
-                    case 3:
-                        ocd.d(parcel);
-                        break;
-                    case 4:
-                        ocd.d(parcel);
-                        break;
-                    case 6:
-                        ocd.d(parcel);
-                        break;
-                    case 7:
-                        ocd.d(parcel);
-                        break;
-                    case 8:
-                        mdd mddVar = (mdd) ocd.a(parcel, mdd.CREATOR);
-                        ocd.d(parcel);
-                        U(mddVar);
-                        break;
-                    case 9:
-                        ocd.d(parcel);
-                        break;
-                }
-                parcel2.writeNoException();
-                break;
+                sb.append(str);
+            }
+            sb.append("] ");
         }
-        return true;
+        for (int i = 2; i <= 7 && !Log.isLoggable("fpnvsdk", i); i++) {
+        }
     }
 }

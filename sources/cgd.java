@@ -1,37 +1,168 @@
 // default package
 
-import java.util.Iterator;
+import android.location.Location;
+import android.os.IBinder;
+import android.os.IInterface;
+import android.os.Parcel;
+import java.util.HashMap;
 
-/* compiled from: r8-map-id-f62e236920763c998eb624a0ee24bec0d616b5d14d253ce5ce80e1d3a8d76c43 */
+/* compiled from: r8-map-id-a1fbd2bd6d1f506293aad2a8b3024b9d8b92e90e827b38a0958e3a1a37fff2c9 */
 /* loaded from: classes.dex */
-public final class cgd extends rrf {
-    public final transient ogd h;
-    public final transient egd n;
+public final class cgd extends mad {
+    public final /* synthetic */ byte b = 1;
+    public final Object c;
 
-    public cgd(ogd ogdVar, egd egdVar) {
-        super((byte) 3);
-        this.h = ogdVar;
-        this.n = egdVar;
+    public cgd(co4 co4Var) {
+        super("com.google.android.gms.maps.internal.ICancelableCallback", (byte) 9);
+        this.c = co4Var;
     }
 
-    @Override // java.util.AbstractCollection, java.util.Collection, java.util.Set
-    public final boolean contains(Object obj) {
-        return this.h.get(obj) != null;
+    @Override // mad
+    public final boolean d(int i, Parcel parcel, Parcel parcel2) {
+        byte b = this.b;
+        tgd tgdVar = null;
+        jhe jheVar = null;
+        int i2 = 2;
+        Object obj = this.c;
+        switch (b) {
+            case 0:
+                if (i == 1) {
+                    IBinder readStrongBinder = parcel.readStrongBinder();
+                    if (readStrongBinder != null) {
+                        IInterface queryLocalInterface = readStrongBinder.queryLocalInterface("com.google.android.gms.maps.model.internal.IMarkerDelegate");
+                        tgdVar = queryLocalInterface instanceof tgd ? (tgd) queryLocalInterface : new zsf(readStrongBinder, "com.google.android.gms.maps.model.internal.IMarkerDelegate", (byte) 6);
+                    }
+                    csd.a(parcel);
+                    cp6 cp6Var = new cp6(tgdVar);
+                    HashMap hashMap = ((h45) ((o35) obj).b).b;
+                    if (((g45) hashMap.get(cp6Var)) == null) {
+                        hashMap.put(cp6Var, new g45(cp6Var));
+                    }
+                    parcel2.writeNoException();
+                    parcel2.writeInt(1);
+                    break;
+                }
+                break;
+            case 1:
+                co4 co4Var = (co4) obj;
+                if (i == 1) {
+                    ((aj2) co4Var.b).w();
+                } else if (i == 2) {
+                    ((aj2) co4Var.b).w();
+                }
+                parcel2.writeNoException();
+                break;
+            case 2:
+                if (i == 1) {
+                    IBinder readStrongBinder2 = parcel.readStrongBinder();
+                    if (readStrongBinder2 != null) {
+                        IInterface queryLocalInterface2 = readStrongBinder2.queryLocalInterface("com.google.android.gms.maps.internal.IGoogleMapDelegate");
+                        jheVar = queryLocalInterface2 instanceof jhe ? (jhe) queryLocalInterface2 : new jhe(readStrongBinder2, "com.google.android.gms.maps.internal.IGoogleMapDelegate", (byte) 6);
+                    }
+                    csd.a(parcel);
+                    j45 j45Var = (j45) obj;
+                    tp4 tp4Var = new tp4(jheVar);
+                    rn2 rn2Var = j45Var.a;
+                    lv2 lv2Var = j45Var.b;
+                    h45 h45Var = new h45();
+                    h45Var.b = new HashMap();
+                    h45Var.c = new HashMap();
+                    h45Var.a = tp4Var;
+                    lv2Var.accept(h45Var);
+                    rn2Var.m((eu) rn2Var.b);
+                    parcel2.writeNoException();
+                    break;
+                }
+                break;
+            case 3:
+                if (i == 1) {
+                    vo5 T = zv7.T(parcel.readStrongBinder());
+                    csd.a(parcel);
+                    ((w52) ((o35) obj).b).accept((Location) zv7.U(T));
+                    parcel2.writeNoException();
+                    break;
+                }
+                break;
+            case 4:
+                if (i == 1) {
+                    ((r52) ((o35) obj).b).run();
+                    parcel2.writeNoException();
+                    break;
+                }
+                break;
+            case 5:
+                if (i == 1) {
+                    int readInt = parcel.readInt();
+                    csd.a(parcel);
+                    wn5 wn5Var = (wn5) ((o35) obj).b;
+                    if (readInt != 2) {
+                        i2 = 3;
+                        if (readInt != 3) {
+                            i2 = 1;
+                        }
+                    }
+                    wn5Var.c(i2);
+                    parcel2.writeNoException();
+                    break;
+                }
+                break;
+            case 6:
+                if (i == 1) {
+                    ((eg6) ((o35) obj).b).run();
+                    parcel2.writeNoException();
+                    break;
+                }
+                break;
+            default:
+                if (i == 1) {
+                    ((r52) ((o35) obj).b).run();
+                    parcel2.writeNoException();
+                    break;
+                }
+                break;
+        }
+        return true;
     }
 
-    @Override // jjd
-    public final int h(Object[] objArr) {
-        return this.n.h(objArr);
+    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
+    public cgd(o35 o35Var) {
+        super("com.google.android.gms.maps.internal.IOnMarkerClickListener", (byte) 9);
+        this.c = o35Var;
     }
 
-    @Override // java.util.AbstractCollection, java.util.Collection, java.lang.Iterable, java.util.Set
-    public final /* synthetic */ Iterator iterator() {
-        return this.n.listIterator(0);
+    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
+    public cgd(o35 o35Var, byte b) {
+        super("com.google.android.gms.maps.internal.IOnMyLocationChangeListener", (byte) 9);
+        this.c = o35Var;
     }
 
-    @Override // java.util.AbstractCollection, java.util.Collection, java.util.Set
-    public final int size() {
-        this.h.getClass();
-        return 1;
+    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
+    public cgd(o35 o35Var, byte b, boolean z) {
+        super("com.google.android.gms.maps.internal.IOnCameraIdleListener", (byte) 9);
+        this.c = o35Var;
+    }
+
+    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
+    public cgd(o35 o35Var, char c) {
+        super("com.google.android.gms.maps.internal.IOnMapLoadedCallback", (byte) 9);
+        this.c = o35Var;
+    }
+
+    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
+    public cgd(o35 o35Var, int i) {
+        super("com.google.android.gms.maps.internal.IOnCameraMoveStartedListener", (byte) 9);
+        this.c = o35Var;
+    }
+
+    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
+    public cgd(o35 o35Var, short s) {
+        super("com.google.android.gms.maps.internal.IOnCameraMoveListener", (byte) 9);
+        this.c = o35Var;
+    }
+
+    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
+    public cgd(j45 j45Var) {
+        super("com.google.android.gms.maps.internal.IOnMapReadyCallback", (byte) 9);
+        this.c = j45Var;
     }
 }

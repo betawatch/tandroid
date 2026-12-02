@@ -1,47 +1,46 @@
 // default package
 
-import android.graphics.Canvas;
-import android.graphics.Paint;
-import android.graphics.Path;
-import android.graphics.PorterDuff;
-import android.graphics.PorterDuffXfermode;
-import android.graphics.RectF;
-import android.graphics.Shader;
+import java.util.Random;
 
-/* compiled from: r8-map-id-f62e236920763c998eb624a0ee24bec0d616b5d14d253ce5ce80e1d3a8d76c43 */
-/* loaded from: classes3.dex */
-public final class guc extends ae6 {
-    public final Paint M;
-    public final /* synthetic */ iuc N;
-
-    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
-    public guc(iuc iucVar, atb atbVar) {
-        super(atbVar);
-        this.N = iucVar;
-        Paint paint = new Paint(1);
-        this.M = paint;
-        paint.setXfermode(new PorterDuffXfermode(PorterDuff.Mode.SRC_IN));
-    }
-
-    @Override // ae6
-    public final void b(Canvas canvas, Path path) {
-        super.b(canvas, path);
-        iuc iucVar = this.N;
-        RectF rectF = iucVar.f;
-        if (iucVar.o0 != null) {
-            canvas.saveLayer(rectF, null);
-            iucVar.o0.c((gl.M(206.0f) - iucVar.o0.j()) / 2.0f, (rectF.bottom - gl.M(7.0f)) - iucVar.o0.h(), 1.0f, -1, canvas);
-            Shader shader = this.x.getShader();
-            Paint paint = this.M;
-            paint.setShader(shader);
-            canvas.drawRect(rectF, paint);
-            canvas.restore();
+/* compiled from: r8-map-id-a1fbd2bd6d1f506293aad2a8b3024b9d8b92e90e827b38a0958e3a1a37fff2c9 */
+/* loaded from: classes2.dex */
+public final class guc extends dl0 {
+    public final void g(float f, float f2) {
+        if (!gc6.e(this.r)) {
+            return;
         }
-    }
-
-    @Override // android.graphics.drawable.Drawable
-    public final void invalidateSelf() {
-        super.invalidateSelf();
-        this.N.a.invalidate();
+        int i = 0;
+        while (true) {
+            float f3 = i;
+            float f4 = this.n;
+            if (f3 >= f4) {
+                return;
+            }
+            float[] fArr = this.i;
+            float f5 = fArr[i];
+            float[] fArr2 = this.j;
+            float f6 = fArr2[i];
+            float f7 = (f6 * f * 8.2f * 1.0f) + (0.8f * f6) + f5;
+            fArr[i] = f7;
+            if (f7 >= 1.0f) {
+                fArr[i] = 0.0f;
+                float[] fArr3 = this.g;
+                this.e[i] = fArr3[i];
+                float[] fArr4 = this.h;
+                this.f[i] = fArr4[i];
+                if (f2 < 1.0f) {
+                    float f8 = 360.0f / f4;
+                    float f9 = this.b;
+                    float f10 = this.a;
+                    Random random = this.m;
+                    fArr3[i] = (Math.abs((random.nextInt() % 100.0f) / 100.0f) * (f9 - f10) * f2) + f10;
+                    fArr4[i] = ((((random.nextInt() * f2) % 100.0f) / 100.0f) * 0.05f * f8) + (f8 * f3);
+                    fArr2[i] = (float) (((Math.abs(random.nextInt() % 100.0f) / 100.0f) * 0.003d) + 0.017d);
+                } else {
+                    c(fArr3, fArr4, i);
+                }
+            }
+            i++;
+        }
     }
 }

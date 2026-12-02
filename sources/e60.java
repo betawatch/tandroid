@@ -1,17 +1,13 @@
 // default package
 
-/* compiled from: r8-map-id-f62e236920763c998eb624a0ee24bec0d616b5d14d253ce5ce80e1d3a8d76c43 */
+/* compiled from: r8-map-id-a1fbd2bd6d1f506293aad2a8b3024b9d8b92e90e827b38a0958e3a1a37fff2c9 */
 /* loaded from: classes.dex */
-public final class e60 implements hv7 {
+public final class e60 implements xv7 {
     public static final e60 a = new e60();
-    public static final pc4 b = pc4.c("files");
-    public static final pc4 c = pc4.c("orgId");
+    public static final ld4 b = ld4.c("logRequest");
 
-    @Override // t44
+    @Override // o54
     public final void a(Object obj, Object obj2) {
-        i03 i03Var = (i03) obj;
-        iv7 iv7Var = (iv7) obj2;
-        iv7Var.a(b, ((s80) i03Var).a);
-        iv7Var.a(c, ((s80) i03Var).b);
+        ((yv7) obj2).a(b, ((v80) ((yh0) obj)).a);
     }
 }

@@ -1,13 +1,53 @@
 // default package
 
-import android.media.RouteDiscoveryPreference;
-
-/* compiled from: r8-map-id-f62e236920763c998eb624a0ee24bec0d616b5d14d253ce5ce80e1d3a8d76c43 */
+/* compiled from: r8-map-id-a1fbd2bd6d1f506293aad2a8b3024b9d8b92e90e827b38a0958e3a1a37fff2c9 */
 /* loaded from: classes.dex */
 public final class be3 {
-    static {
-        ae3.c();
-        mr5 mr5Var = or5.b;
-        new RouteDiscoveryPreference.Builder(de9.e, false).build();
+    public final long a;
+    public final long b;
+    public long c = -9223372036854775807L;
+    public long d = -9223372036854775807L;
+    public long f = -9223372036854775807L;
+    public long g = -9223372036854775807L;
+    public float j = 0.97f;
+    public float i = 1.03f;
+    public float k = 1.0f;
+    public long l = -9223372036854775807L;
+    public long e = -9223372036854775807L;
+    public long h = -9223372036854775807L;
+    public long m = -9223372036854775807L;
+    public long n = -9223372036854775807L;
+
+    public be3(long j, long j2) {
+        this.a = j;
+        this.b = j2;
+    }
+
+    public final void a() {
+        long j;
+        long j2 = this.c;
+        if (j2 != -9223372036854775807L) {
+            j = this.d;
+            if (j == -9223372036854775807L) {
+                long j3 = this.f;
+                if (j3 != -9223372036854775807L && j2 < j3) {
+                    j2 = j3;
+                }
+                j = this.g;
+                if (j == -9223372036854775807L || j2 <= j) {
+                    j = j2;
+                }
+            }
+        } else {
+            j = -9223372036854775807L;
+        }
+        if (this.e == j) {
+            return;
+        }
+        this.e = j;
+        this.h = j;
+        this.m = -9223372036854775807L;
+        this.n = -9223372036854775807L;
+        this.l = -9223372036854775807L;
     }
 }

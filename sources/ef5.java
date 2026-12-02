@@ -1,47 +1,37 @@
 // default package
 
-import android.view.View;
+import android.animation.ValueAnimator;
 
-/* compiled from: r8-map-id-f62e236920763c998eb624a0ee24bec0d616b5d14d253ce5ce80e1d3a8d76c43 */
+/* compiled from: r8-map-id-a1fbd2bd6d1f506293aad2a8b3024b9d8b92e90e827b38a0958e3a1a37fff2c9 */
 /* loaded from: classes2.dex */
-public final /* synthetic */ class ef5 implements qs4, ed, vv7 {
+public final /* synthetic */ class ef5 implements ValueAnimator.AnimatorUpdateListener {
     public final /* synthetic */ byte a;
-    public final /* synthetic */ rf5 b;
+    public final /* synthetic */ hf5 b;
 
-    public /* synthetic */ ef5(rf5 rf5Var, byte b) {
+    public /* synthetic */ ef5(hf5 hf5Var, byte b) {
         this.a = b;
-        this.b = rf5Var;
+        this.b = hf5Var;
     }
 
-    @Override // qs4
-    public final void a(int i) {
-        this.b.b.a(Math.min(i, r1.d0));
-    }
-
-    @Override // vv7
-    public final f8d q0(View view, f8d f8dVar) {
-        int i = gl.I0(f8dVar, false).d;
-        rf5 rf5Var = this.b;
-        rf5Var.n0 = i;
-        o81 o81Var = rf5Var.G;
-        if (o81Var != null) {
-            o81Var.setPadding(0, 0, 0, i);
-        }
-        rf5Var.l0();
-        rf5Var.j0();
-        return f8d.b;
-    }
-
-    @Override // ed
-    public final void r(hd hdVar, int i) {
+    @Override // android.animation.ValueAnimator.AnimatorUpdateListener
+    public final void onAnimationUpdate(ValueAnimator valueAnimator) {
         byte b = this.a;
-        rf5 rf5Var = this.b;
+        hf5 hf5Var = this.b;
         switch (b) {
-            case 1:
-                rf5Var.s0();
+            case 0:
+                hf5Var.J0 = ((Float) valueAnimator.getAnimatedValue()).floatValue();
+                hf5Var.invalidate();
                 break;
             default:
-                rf5Var.finishFragment();
+                hf5Var.getClass();
+                float floatValue = ((Float) valueAnimator.getAnimatedValue()).floatValue();
+                hf5Var.c = floatValue;
+                ed5 ed5Var = hf5Var.k0;
+                ed5Var.q3.setAlpha(1.0f - floatValue);
+                xb5 xb5Var = ed5Var.D1;
+                xb5Var.setAlpha((1.0f - ed5Var.P3.c) * (xb5Var.getTag() != null ? 1.0f : 0.0f));
+                ed5Var.t1(ed5Var.o2);
+                hf5Var.j();
                 break;
         }
     }

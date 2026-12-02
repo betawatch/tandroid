@@ -1,24 +1,28 @@
 // default package
 
-import android.text.TextUtils;
+import java.util.Random;
+import org.telegram.tgnet.TLObject;
 
-/* compiled from: r8-map-id-f62e236920763c998eb624a0ee24bec0d616b5d14d253ce5ce80e1d3a8d76c43 */
-/* loaded from: classes2.dex */
-public final class wa4 {
-    public boolean a = true;
-    public byte b = 0;
-    public String c = "Ad";
-    public boolean d = true;
+/* compiled from: r8-map-id-a1fbd2bd6d1f506293aad2a8b3024b9d8b92e90e827b38a0958e3a1a37fff2c9 */
+/* loaded from: classes.dex */
+public final class wa4 extends ThreadLocal {
+    public final /* synthetic */ byte a;
 
-    public final boolean equals(Object obj) {
-        if (!(obj instanceof wa4)) {
-            return false;
+    @Override // java.lang.ThreadLocal
+    public final Object initialValue() {
+        switch (this.a) {
+            case 0:
+                return new Random();
+            case 1:
+                an5 an5Var = new an5();
+                an5Var.a = new byte[TLObject.FLAG_12];
+                return an5Var;
+            case 2:
+                return Long.valueOf(System.currentTimeMillis() - 1000);
+            case 3:
+                return Boolean.FALSE;
+            default:
+                return 0L;
         }
-        wa4 wa4Var = (wa4) obj;
-        return this.a == wa4Var.a && this.b == wa4Var.b && this.d == wa4Var.d && TextUtils.equals(this.c, wa4Var.c);
-    }
-
-    public final int hashCode() {
-        return this.c.hashCode() + (this.b * 7) + ((this.a ? 1 : 0) * 31) + (this.d ? 1 : 0) + 2;
     }
 }

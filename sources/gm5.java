@@ -1,127 +1,45 @@
 // default package
 
-import java.io.EOFException;
-import java.io.InputStream;
+import java.io.IOException;
+import java.io.InterruptedIOException;
+import java.net.SocketTimeoutException;
 
-/* compiled from: r8-map-id-f62e236920763c998eb624a0ee24bec0d616b5d14d253ce5ce80e1d3a8d76c43 */
+/* compiled from: r8-map-id-a1fbd2bd6d1f506293aad2a8b3024b9d8b92e90e827b38a0958e3a1a37fff2c9 */
 /* loaded from: classes.dex */
-public final class gm5 {
-    public static final ba4 e = new ba4((byte) 1);
-    public final e79 a;
-    public final jm5 b;
-    public final hm5 c;
-    public final li4 d;
+public class gm5 extends j93 {
+    public final byte b;
 
-    public gm5(InputStream inputStream, long j, int i, jm5 jm5Var, hm5 hm5Var) {
-        e79 e79Var = new e79(inputStream, j, i);
-        this.a = e79Var;
-        this.d = new li4(e79Var, (byte) 8);
-        this.b = jm5Var;
-        this.c = hm5Var;
+    /* JADX WARN: Illegal instructions before constructor call */
+    /* JADX WARN: Multi-variable type inference failed */
+    /*
+        Code decompiled incorrectly, please refer to instructions dump.
+    */
+    public gm5(IOException iOException, int i, int i2) {
+        super(iOException, i);
+        if (i == 2000 && i2 == 1) {
+            i = 2001;
+        }
+        this.b = i2;
     }
 
-    public static String a(byte[] bArr, int i, dm5 dm5Var, boolean z) {
-        if (z) {
-            int i2 = 0;
-            for (int i3 = 0; i3 < i; i3++) {
-                if (bArr[i3] == 0 && (dm5Var != dm5.d || i2 != 0 || i3 % 2 == 0)) {
-                    i2++;
-                    byte b = dm5Var.b;
-                    if (i2 == b) {
-                        i = (i3 + 1) - b;
-                        break;
-                    }
-                } else {
-                    i2 = 0;
-                }
-            }
-        }
-        try {
-            String str = new String(bArr, 0, i, dm5Var.a.name());
-            return (str.length() <= 0 || str.charAt(0) != 65279) ? str : str.substring(1);
-        } catch (Exception unused) {
-            return "";
-        }
+    public static gm5 a(IOException iOException, int i) {
+        String message = iOException.getMessage();
+        int i2 = iOException instanceof SocketTimeoutException ? 2002 : iOException instanceof InterruptedIOException ? 1004 : (message == null || !hyd.c(message).matches("cleartext.*not permitted.*")) ? 2001 : 2007;
+        return i2 == 2007 ? new fm5("Cleartext HTTP traffic not permitted. See https://developer.android.com/guide/topics/media/issues/cleartext-not-permitted", iOException, 2007) : new gm5(iOException, i2, i);
     }
 
-    public final dm5 b() {
-        byte P = this.d.P();
-        if (P == 0) {
-            return dm5.c;
-        }
-        if (P == 1) {
-            return dm5.d;
-        }
-        if (P == 2) {
-            return dm5.e;
-        }
-        if (P == 3) {
-            return dm5.f;
-        }
-        throw new em5(nm9.j(P, "Invalid encoding: "));
+    public gm5(String str, int i) {
+        super(str, i == 2000 ? 2001 : i);
+        this.b = (byte) 1;
     }
 
-    public final String c(int i, dm5 dm5Var) {
-        if (i > this.a.e()) {
-            throw new em5(nm9.j(i, "Could not read fixed-length string of length: "));
-        }
-        fm5 fm5Var = (fm5) e.get();
-        byte[] bArr = fm5Var.a;
-        if (i > bArr.length) {
-            int length = bArr.length << 1;
-            while (i > length) {
-                length <<= 1;
-            }
-            bArr = new byte[length];
-            fm5Var.a = bArr;
-        }
-        int i2 = 0;
-        while (i2 < i) {
-            int read = ((u51) this.d.b).read(bArr, i2, i - i2);
-            if (read <= 0) {
-                throw new EOFException();
-            }
-            i2 += read;
-        }
-        return a(bArr, i, dm5Var, true);
+    public gm5() {
+        super(2008);
+        this.b = (byte) 1;
     }
 
-    public final String d(int i, dm5 dm5Var) {
-        int min = Math.min(i, (int) this.a.e());
-        fm5 fm5Var = (fm5) e.get();
-        byte[] bArr = fm5Var.a;
-        if (min > bArr.length) {
-            int length = bArr.length;
-            do {
-                length <<= 1;
-            } while (min > length);
-            bArr = new byte[length];
-            fm5Var.a = bArr;
-        }
-        int i2 = 0;
-        for (int i3 = 0; i3 < min; i3++) {
-            byte P = this.d.P();
-            bArr[i3] = P;
-            if (P != 0 || (dm5Var == dm5.d && i2 == 0 && i3 % 2 != 0)) {
-                i2 = 0;
-            } else {
-                i2++;
-                byte b = dm5Var.b;
-                if (i2 == b) {
-                    return a(bArr, (i3 + 1) - b, dm5Var, false);
-                }
-            }
-        }
-        throw new em5("Could not read zero-termiated string");
-    }
-
-    public final String toString() {
-        StringBuilder sb = new StringBuilder("id3v2frame[pos=");
-        e79 e79Var = this.a;
-        sb.append(e79Var.b);
-        sb.append(", ");
-        sb.append(e79Var.e());
-        sb.append(" left]");
-        return sb.toString();
+    public gm5(String str, IOException iOException, int i) {
+        super(str, iOException, i == 2000 ? 2001 : i);
+        this.b = (byte) 1;
     }
 }

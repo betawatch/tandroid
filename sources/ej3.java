@@ -1,39 +1,31 @@
 // default package
 
-import android.content.Context;
-import org.telegram.ui.Components.FragmentContextView;
+import android.animation.ValueAnimator;
 
-/* compiled from: r8-map-id-f62e236920763c998eb624a0ee24bec0d616b5d14d253ce5ce80e1d3a8d76c43 */
+/* compiled from: r8-map-id-a1fbd2bd6d1f506293aad2a8b3024b9d8b92e90e827b38a0958e3a1a37fff2c9 */
 /* loaded from: classes2.dex */
-public final class ej3 extends FragmentContextView {
-    public final /* synthetic */ byte X0;
-    public final /* synthetic */ yk3 Y0;
+public final /* synthetic */ class ej3 implements ValueAnimator.AnimatorUpdateListener {
+    public final /* synthetic */ byte a;
+    public final /* synthetic */ rl3 b;
+    public final /* synthetic */ float c;
 
-    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
-    public ej3(yk3 yk3Var, Context context, yk3 yk3Var2, byte b) {
-        super(context, yk3Var2, true);
-        this.X0 = b;
-        switch (b) {
-            case 1:
-                this.Y0 = yk3Var;
-                super(context, yk3Var2, false);
-                break;
-            default:
-                this.Y0 = yk3Var;
-                break;
-        }
+    public /* synthetic */ ej3(rl3 rl3Var, float f, byte b) {
+        this.a = b;
+        this.b = rl3Var;
+        this.c = f;
     }
 
-    @Override // org.telegram.ui.Components.FragmentContextView, android.view.View
-    public final void setVisibility(int i) {
-        byte b = this.X0;
-        yk3 yk3Var = this.Y0;
+    @Override // android.animation.ValueAnimator.AnimatorUpdateListener
+    public final void onAnimationUpdate(ValueAnimator valueAnimator) {
+        byte b = this.a;
+        float f = this.c;
+        rl3 rl3Var = this.b;
         switch (b) {
             case 0:
-                yk3Var.L1.j(yk3Var.I1, i == 0, true);
+                rl3Var.f4(f, valueAnimator);
                 break;
             default:
-                yk3Var.L1.j(yk3Var.K1, i == 0, true);
+                rl3Var.T3(f, valueAnimator);
                 break;
         }
     }

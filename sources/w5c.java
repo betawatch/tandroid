@@ -1,45 +1,30 @@
 // default package
 
-import android.content.BroadcastReceiver;
-import android.content.Context;
-import android.content.Intent;
-import android.content.IntentFilter;
-import android.os.Build;
-import android.util.Log;
-import java.util.concurrent.TimeUnit;
+import org.telegram.tgnet.TLRPC;
 
-/* compiled from: r8-map-id-f62e236920763c998eb624a0ee24bec0d616b5d14d253ce5ce80e1d3a8d76c43 */
-/* loaded from: classes.dex */
-public final class w5c extends BroadcastReceiver {
-    public x5c a;
-    public final /* synthetic */ x5c b;
+/* compiled from: r8-map-id-a1fbd2bd6d1f506293aad2a8b3024b9d8b92e90e827b38a0958e3a1a37fff2c9 */
+/* loaded from: classes2.dex */
+public final class w5c extends ka {
+    public final TLRPC.TL_forumTopic c;
 
-    public w5c(x5c x5cVar, x5c x5cVar2) {
-        this.b = x5cVar;
-        this.a = x5cVar2;
+    public w5c(int i, TLRPC.TL_forumTopic tL_forumTopic) {
+        super(i, false);
+        this.c = tL_forumTopic;
     }
 
-    public final void a() {
-        if (Log.isLoggable("FirebaseMessaging", 3) || (Build.VERSION.SDK_INT == 23 && Log.isLoggable("FirebaseMessaging", 3))) {
-            Log.d("FirebaseMessaging", "Connectivity change received registered");
+    public final boolean equals(Object obj) {
+        TLRPC.TL_forumTopic tL_forumTopic;
+        if (this == obj) {
+            return true;
         }
-        this.b.a.registerReceiver(this, new IntentFilter("android.net.conn.CONNECTIVITY_CHANGE"));
-    }
-
-    @Override // android.content.BroadcastReceiver
-    public final synchronized void onReceive(Context context, Intent intent) {
-        x5c x5cVar = this.a;
-        if (x5cVar == null) {
-            return;
+        if (obj == null || w5c.class != obj.getClass()) {
+            return false;
         }
-        if (x5cVar.d()) {
-            if (Log.isLoggable("FirebaseMessaging", 3) || (Build.VERSION.SDK_INT == 23 && Log.isLoggable("FirebaseMessaging", 3))) {
-                Log.d("FirebaseMessaging", "Connectivity changed. Starting background sync.");
-            }
-            x5c x5cVar2 = this.a;
-            x5cVar2.d.e.schedule(x5cVar2, 0L, TimeUnit.SECONDS);
-            context.unregisterReceiver(this);
-            this.a = null;
+        w5c w5cVar = (w5c) obj;
+        if (this.a != w5cVar.a) {
+            return false;
         }
+        TLRPC.TL_forumTopic tL_forumTopic2 = this.c;
+        return tL_forumTopic2 == null || (tL_forumTopic = w5cVar.c) == null || tL_forumTopic2.id == tL_forumTopic.id;
     }
 }

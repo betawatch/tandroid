@@ -1,32 +1,33 @@
 // default package
 
-/* compiled from: r8-map-id-f62e236920763c998eb624a0ee24bec0d616b5d14d253ce5ce80e1d3a8d76c43 */
+/* compiled from: r8-map-id-a1fbd2bd6d1f506293aad2a8b3024b9d8b92e90e827b38a0958e3a1a37fff2c9 */
 /* loaded from: classes2.dex */
-public final /* synthetic */ class yka implements vhc {
+public final /* synthetic */ class yka implements Runnable {
     public final /* synthetic */ byte a;
-    public final /* synthetic */ foa b;
+    public final /* synthetic */ ona b;
+    public final /* synthetic */ int c;
 
-    public /* synthetic */ yka(foa foaVar, byte b) {
+    public /* synthetic */ yka(ona onaVar, int i, byte b) {
         this.a = b;
-        this.b = foaVar;
+        this.b = onaVar;
+        this.c = i;
     }
 
-    @Override // vhc
-    public final void a(Object obj) {
-        vba vbaVar;
+    @Override // java.lang.Runnable
+    public final void run() {
         byte b = this.a;
-        foa foaVar = this.b;
-        yab yabVar = (yab) obj;
+        int i = this.c;
+        ona onaVar = this.b;
         switch (b) {
             case 0:
-                foaVar.getClass();
-                vbaVar = new vba(foaVar, yabVar, (byte) 10);
+                onaVar.h.scrollBy(0, i);
+                break;
+            case 1:
+                onaVar.h.scrollBy(0, i);
                 break;
             default:
-                int[] iArr = foa.t2;
-                vbaVar = new vba(foaVar, yabVar, (byte) 10);
+                onaVar.h.scrollBy(0, i);
                 break;
         }
-        gl.e3(vbaVar, 100L);
     }
 }

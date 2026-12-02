@@ -1,37 +1,54 @@
 // default package
 
-import java.lang.reflect.Method;
+import android.os.Bundle;
+import android.os.Looper;
+import j$.util.DesugarCollections;
+import java.util.Map;
 
-/* compiled from: r8-map-id-f62e236920763c998eb624a0ee24bec0d616b5d14d253ce5ce80e1d3a8d76c43 */
+/* compiled from: r8-map-id-a1fbd2bd6d1f506293aad2a8b3024b9d8b92e90e827b38a0958e3a1a37fff2c9 */
 /* loaded from: classes.dex */
-public abstract class vj8 {
-    public static final Method a;
+public final class vj8 {
+    public byte a;
+    public Object b;
+    public Object c;
 
-    static {
-        Method method;
-        Method[] methods = Throwable.class.getMethods();
-        methods.getClass();
-        int length = methods.length;
-        int i = 0;
-        while (true) {
-            method = null;
-            if (i >= length) {
-                break;
-            }
-            Method method2 = methods[i];
-            if (uu5.a(method2.getName(), "addSuppressed")) {
-                Class<?>[] parameterTypes = method2.getParameterTypes();
-                parameterTypes.getClass();
-                if (uu5.a(parameterTypes.length == 1 ? parameterTypes[0] : null, Throwable.class)) {
-                    method = method2;
-                    break;
-                }
-            }
-            i++;
+    public vj8() {
+        this.b = DesugarCollections.synchronizedMap(new bt(0));
+        this.a = (byte) 0;
+    }
+
+    public final void a(String str, z66 z66Var) {
+        Map map = (Map) this.b;
+        if (map.containsKey(str)) {
+            of6.i(ny6.o("LifecycleCallback with tag ", str, " already added to this fragment.", new StringBuilder(str.length() + 59)));
+            return;
         }
-        a = method;
-        int length2 = methods.length;
-        for (int i2 = 0; i2 < length2 && !uu5.a(methods[i2].getName(), "getSuppressed"); i2++) {
+        map.put(str, z66Var);
+        if (this.a > 0) {
+            new le9(Looper.getMainLooper(), (byte) 4).post(new wz1(this, z66Var, str, (byte) 4));
         }
+    }
+
+    public final void b(Bundle bundle) {
+        this.a = (byte) 1;
+        this.c = bundle;
+        for (Map.Entry entry : ((Map) this.b).entrySet()) {
+            ((z66) entry.getValue()).onCreate(bundle != null ? bundle.getBundle((String) entry.getKey()) : null);
+        }
+    }
+
+    public final void c(Bundle bundle) {
+        if (bundle != null) {
+            for (Map.Entry entry : ((Map) this.b).entrySet()) {
+                Bundle bundle2 = new Bundle();
+                ((z66) entry.getValue()).onSaveInstanceState(bundle2);
+                bundle.putBundle((String) entry.getKey(), bundle2);
+            }
+        }
+    }
+
+    /* JADX WARN: Multi-variable type inference failed */
+    public vj8(int i) {
+        this.a = i;
     }
 }

@@ -1,18 +1,14 @@
 // default package
 
-import android.os.Build;
-import android.os.Bundle;
-
-/* compiled from: r8-map-id-f62e236920763c998eb624a0ee24bec0d616b5d14d253ce5ce80e1d3a8d76c43 */
+/* compiled from: r8-map-id-a1fbd2bd6d1f506293aad2a8b3024b9d8b92e90e827b38a0958e3a1a37fff2c9 */
 /* loaded from: classes.dex */
 public final class pz6 {
-    public byte a = 1;
-    public boolean b;
-    public boolean c;
-    public boolean d;
-    public Bundle e;
+    public final Object a;
+    public final byte b;
 
-    public pz6() {
-        this.b = Build.VERSION.SDK_INT >= 30;
+    /* JADX WARN: Multi-variable type inference failed */
+    public pz6(Object obj, int i) {
+        this.a = obj;
+        this.b = i;
     }
 }

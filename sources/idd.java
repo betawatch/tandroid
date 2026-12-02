@@ -1,6 +1,22 @@
 // default package
 
-/* compiled from: r8-map-id-f62e236920763c998eb624a0ee24bec0d616b5d14d253ce5ce80e1d3a8d76c43 */
+import java.io.FileDescriptor;
+import java.io.PrintWriter;
+
+/* compiled from: r8-map-id-a1fbd2bd6d1f506293aad2a8b3024b9d8b92e90e827b38a0958e3a1a37fff2c9 */
 /* loaded from: classes.dex */
-public final class idd extends o9d {
+public interface idd {
+    void a();
+
+    boolean b(ffd ffdVar);
+
+    hh0 c(hh0 hh0Var);
+
+    void d();
+
+    void e(String str, FileDescriptor fileDescriptor, PrintWriter printWriter, String[] strArr);
+
+    void f();
+
+    boolean g();
 }

@@ -1,38 +1,138 @@
 // default package
 
-import android.app.Activity;
-import android.view.View;
-import org.telegram.tgnet.TLRPC;
-import org.telegram.tgnet.tl.TL_stars;
-import org.telegram.ui.PremiumPreviewFragment;
+import android.content.Context;
+import android.graphics.Canvas;
+import android.graphics.PorterDuff;
+import android.graphics.drawable.Drawable;
+import android.widget.FrameLayout;
+import android.widget.ImageView;
+import android.widget.LinearLayout;
+import android.widget.TextView;
+import org.telegram.messenger.beta.R;
 
-/* compiled from: r8-map-id-f62e236920763c998eb624a0ee24bec0d616b5d14d253ce5ce80e1d3a8d76c43 */
+/* compiled from: r8-map-id-a1fbd2bd6d1f506293aad2a8b3024b9d8b92e90e827b38a0958e3a1a37fff2c9 */
 /* loaded from: classes2.dex */
-public final class eq8 extends i6a {
-    public final /* synthetic */ td7 f2;
-    public final /* synthetic */ y5a[] g2;
-    public final /* synthetic */ PremiumPreviewFragment h2;
+public class eq8 extends FrameLayout {
+    public final ura a;
+    public final TextView b;
+    public final ImageView c;
+    public final ImageView d;
+    public boolean e;
+    public zq8 f;
+    public bm h;
+    public Drawable n;
 
-    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
-    public eq8(PremiumPreviewFragment premiumPreviewFragment, PremiumPreviewFragment premiumPreviewFragment2, Activity activity, Integer num, int i, atb atbVar, int i2, td7 td7Var, y5a[] y5aVarArr) {
-        super(premiumPreviewFragment2, activity, true, num, i, true, atbVar, i2);
-        this.h2 = premiumPreviewFragment;
-        this.f2 = td7Var;
-        this.g2 = y5aVarArr;
+    public eq8(Context context, stb stbVar) {
+        super(context);
+        LinearLayout linearLayout = new LinearLayout(context);
+        linearLayout.setOrientation(1);
+        setClipChildren(false);
+        linearLayout.setClipChildren(false);
+        ura uraVar = new ura(context);
+        this.a = uraVar;
+        uraVar.setTypeface(ol.o());
+        uraVar.setTextSize(15);
+        vub.W(uraVar, xtb.G6, stbVar);
+        linearLayout.addView(uraVar, tye.o(-1, -2));
+        TextView textView = new TextView(context);
+        this.b = textView;
+        textView.setTextSize(1, 14.0f);
+        vub.X(textView, xtb.y6, stbVar);
+        textView.setLineSpacing(ol.M(2.0f), 1.0f);
+        linearLayout.addView(textView, tye.q(-1, -2, 0.0f, 0, 0, 1, 0, 0));
+        addView(linearLayout, tye.d(-1, -2.0f, 0, 62.0f, 8.0f, 48.0f, 9.0f));
+        ImageView imageView = new ImageView(context);
+        this.c = imageView;
+        ImageView.ScaleType scaleType = ImageView.ScaleType.CENTER_INSIDE;
+        imageView.setScaleType(scaleType);
+        addView(imageView, tye.d(28, 28.0f, 0, 18.0f, 12.0f, 0.0f, 0.0f));
+        ImageView imageView2 = new ImageView(context);
+        this.d = imageView2;
+        imageView2.setScaleType(scaleType);
+        imageView2.setImageResource(R.drawable.msg_arrowright);
+        vub.s(imageView2, xtb.M6, stbVar, PorterDuff.Mode.SRC_ATOP);
+        addView(imageView2, tye.d(24, 24.0f, 21, 0.0f, 0.0f, 18.0f, 0.0f));
     }
 
-    @Override // i6a
-    public final float getScrimDrawableTranslationY() {
-        return 0.0f;
-    }
-
-    @Override // i6a
-    public final void o(View view, Long l, TLRPC.Document document, TL_stars.TL_starGiftUnique tL_starGiftUnique, Integer num) {
-        this.f2.a(l, num);
-        y5a y5aVar = this.g2[0];
-        if (y5aVar != null) {
-            this.h2.v0 = null;
-            y5aVar.dismiss();
+    public final void a(zq8 zq8Var, boolean z) {
+        boolean p = ygc.h(ygc.t0).p();
+        ImageView imageView = this.d;
+        if (p && zq8Var.a == 12 && zq8Var.b == R.drawable.filled_premium_status2) {
+            imageView.setVisibility(8);
+            if (this.h == null) {
+                this.h = new bm(ol.M(24.0f), 13, this, false);
+                if (isAttachedToWindow()) {
+                    this.h.a();
+                }
+            }
+            Long i = mhc.i(ygc.h(ygc.t0).f());
+            b(i == null ? 0L : i.longValue(), false);
+        } else {
+            imageView.setVisibility(0);
+            bm bmVar = this.h;
+            if (bmVar != null) {
+                bmVar.b();
+                this.h = null;
+            }
         }
+        this.f = zq8Var;
+        this.a.l(zq8Var.c, false);
+        this.b.setText(zq8Var.d);
+        this.c.setImageResource(zq8Var.b);
+        this.e = z;
+    }
+
+    public final void b(long j, boolean z) {
+        if (this.h == null) {
+            this.h = new bm(ol.M(24.0f), 13, this, false);
+            if (isAttachedToWindow()) {
+                this.h.a();
+            }
+        }
+        if (j != 0) {
+            this.h.j(j, z);
+            return;
+        }
+        if (this.n == null) {
+            Drawable mutate = getContext().getResources().getDrawable(R.drawable.msg_premium_prolfilestar).mutate();
+            this.n = mutate;
+            vub.x(this, mutate, xtb.v6, null, PorterDuff.Mode.SRC_IN);
+        }
+        this.h.g(this.n, z);
+    }
+
+    public final void c() {
+        this.h.setBounds((getWidth() - this.h.s) - ol.M(21.0f), (getHeight() - this.h.s) / 2, getWidth() - ol.M(21.0f), (getHeight() + this.h.s) / 2);
+    }
+
+    @Override // android.view.ViewGroup, android.view.View
+    public void dispatchDraw(Canvas canvas) {
+        super.dispatchDraw(canvas);
+        if (this.h != null) {
+            c();
+            this.h.k(Integer.valueOf(xtb.w0(null, xtb.v6, false)));
+            this.h.draw(canvas);
+        }
+        if (this.e) {
+            canvas.drawRect(ol.M(62.0f), getMeasuredHeight() - 1, getMeasuredWidth(), getMeasuredHeight(), xtb.j0);
+        }
+    }
+
+    @Override // android.view.ViewGroup, android.view.View
+    public final void onAttachedToWindow() {
+        bm bmVar = this.h;
+        if (bmVar != null) {
+            bmVar.a();
+        }
+        super.onAttachedToWindow();
+    }
+
+    @Override // android.view.ViewGroup, android.view.View
+    public final void onDetachedFromWindow() {
+        bm bmVar = this.h;
+        if (bmVar != null) {
+            bmVar.b();
+        }
+        super.onDetachedFromWindow();
     }
 }

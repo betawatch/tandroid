@@ -1,44 +1,15 @@
 // default package
 
-import org.telegram.ui.Components.RadialProgressView;
-import org.telegram.ui.PhotoViewer;
+import java.util.ArrayList;
 
-/* compiled from: r8-map-id-f62e236920763c998eb624a0ee24bec0d616b5d14d253ce5ce80e1d3a8d76c43 */
+/* compiled from: r8-map-id-a1fbd2bd6d1f506293aad2a8b3024b9d8b92e90e827b38a0958e3a1a37fff2c9 */
 /* loaded from: classes2.dex */
-public final /* synthetic */ class ai8 implements Runnable {
-    public final /* synthetic */ byte a;
-    public final /* synthetic */ ci8 b;
-
-    public /* synthetic */ ai8(ci8 ci8Var, byte b) {
-        this.a = b;
-        this.b = ci8Var;
-    }
-
-    @Override // java.lang.Runnable
-    public final void run() {
-        byte b = this.a;
-        ci8 ci8Var = this.b;
-        switch (b) {
-            case 0:
-                ah8 ah8Var = ci8Var.a;
-                RadialProgressView radialProgressView = ah8Var.n;
-                a8 a8Var = ah8Var.r;
-                radialProgressView.setVisibility(4);
-                if (ah8Var.G) {
-                    ah8Var.G = false;
-                    ah8Var.setPlaybackSpeed(ah8Var.F);
-                }
-                a8Var.setEnabled(true);
-                a8Var.setAlpha(1.0f);
-                PhotoViewer photoViewer = ah8Var.b;
-                if (photoViewer != null) {
-                    photoViewer.s();
-                    break;
-                }
-                break;
-            default:
-                ci8Var.a.h.setVisibility(4);
-                break;
-        }
-    }
+public final class ai8 {
+    public String a;
+    public String b;
+    public ds6 c;
+    public ns6 d;
+    public ArrayList e;
+    public ArrayList f;
+    public long g;
 }

@@ -1,34 +1,14 @@
 // default package
 
-import android.animation.Animator;
-import android.animation.AnimatorListenerAdapter;
-
-/* compiled from: r8-map-id-f62e236920763c998eb624a0ee24bec0d616b5d14d253ce5ce80e1d3a8d76c43 */
-/* loaded from: classes2.dex */
-public final class d2c extends AnimatorListenerAdapter {
-    public final /* synthetic */ byte a;
-    public final /* synthetic */ h2c b;
-
-    public /* synthetic */ d2c(h2c h2cVar, byte b) {
-        this.a = b;
-        this.b = h2cVar;
+/* compiled from: r8-map-id-a1fbd2bd6d1f506293aad2a8b3024b9d8b92e90e827b38a0958e3a1a37fff2c9 */
+/* loaded from: classes.dex */
+public enum d2c extends q2c {
+    public d2c() {
+        super("Rawtext", 4);
     }
 
-    @Override // android.animation.AnimatorListenerAdapter, android.animation.Animator.AnimatorListener
-    public final void onAnimationEnd(Animator animator) {
-        byte b = this.a;
-        h2c h2cVar = this.b;
-        switch (b) {
-            case 0:
-                h2cVar.w = 0;
-                h2cVar.n.setVisibility(8);
-                break;
-            case 1:
-                h2cVar.w = 0;
-                break;
-            default:
-                h2cVar.G.setVisibility(8);
-                break;
-        }
+    @Override // q2c
+    public final void c(a0c a0cVar, jl1 jl1Var) {
+        q2c.d(a0cVar, jl1Var, this, q2c.y);
     }
 }

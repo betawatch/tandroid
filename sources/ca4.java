@@ -1,16 +1,43 @@
 // default package
 
-import java.util.Random;
+import android.content.Context;
+import android.view.View;
+import org.telegram.tgnet.TLObject;
 
-/* compiled from: r8-map-id-f62e236920763c998eb624a0ee24bec0d616b5d14d253ce5ce80e1d3a8d76c43 */
-/* loaded from: classes.dex */
-public final class ca4 extends s3 {
-    public final ba4 b = new ba4((byte) 0);
+/* compiled from: r8-map-id-a1fbd2bd6d1f506293aad2a8b3024b9d8b92e90e827b38a0958e3a1a37fff2c9 */
+/* loaded from: classes2.dex */
+public final class ca4 extends psa {
+    public final /* synthetic */ byte q0;
 
-    @Override // s3
-    public final Random a() {
-        Object obj = this.b.get();
-        obj.getClass();
-        return (Random) obj;
+    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
+    public /* synthetic */ ca4(Context context, ro5 ro5Var, byte b) {
+        super(context, ro5Var);
+        this.q0 = b;
+    }
+
+    @Override // psa
+    public final boolean P() {
+        switch (this.q0) {
+            case 0:
+            case 1:
+                return false;
+            default:
+                return super.P();
+        }
+    }
+
+    @Override // android.widget.FrameLayout, android.view.View
+    public final void onMeasure(int i, int i2) {
+        switch (this.q0) {
+            case 2:
+                super.onMeasure(View.MeasureSpec.makeMeasureSpec(View.MeasureSpec.getSize(i), TLObject.FLAG_30), View.MeasureSpec.makeMeasureSpec(View.MeasureSpec.getSize(i2), TLObject.FLAG_30));
+                break;
+            case 3:
+                super.onMeasure(View.MeasureSpec.makeMeasureSpec(View.MeasureSpec.getSize(i), TLObject.FLAG_30), View.MeasureSpec.makeMeasureSpec(View.MeasureSpec.getSize(i2), TLObject.FLAG_30));
+                break;
+            default:
+                super.onMeasure(i, i2);
+                break;
+        }
     }
 }

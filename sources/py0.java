@@ -1,21 +1,31 @@
 // default package
 
-/* compiled from: r8-map-id-f62e236920763c998eb624a0ee24bec0d616b5d14d253ce5ce80e1d3a8d76c43 */
+import android.graphics.Canvas;
+import android.graphics.RectF;
+import android.widget.FrameLayout;
+
+/* compiled from: r8-map-id-a1fbd2bd6d1f506293aad2a8b3024b9d8b92e90e827b38a0958e3a1a37fff2c9 */
 /* loaded from: classes2.dex */
-public interface py0 {
-    void a(boolean z);
+public final class py0 extends FrameLayout implements cz0 {
+    public final cz0 a;
 
-    void b(boolean z);
+    public py0(cz0 cz0Var) {
+        super(cz0Var.getContext());
+        this.a = cz0Var;
+    }
 
-    jy0 c();
+    @Override // cz0
+    public RectF getRect() {
+        return this.a.getRect();
+    }
 
-    qy0 d();
+    @Override // cz0
+    public void setDrawingFromOverlay(boolean z) {
+        this.a.setDrawingFromOverlay(z);
+    }
 
-    int e(int i);
-
-    boolean h();
-
-    boolean k(ey0 ey0Var);
-
-    void release();
+    @Override // cz0
+    public final float y(Canvas canvas, RectF rectF, float f, RectF rectF2, float f2) {
+        return this.a.y(canvas, rectF, f, rectF2, f2);
+    }
 }

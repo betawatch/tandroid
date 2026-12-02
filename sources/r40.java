@@ -1,22 +1,29 @@
 // default package
 
-import android.os.Handler;
-import java.util.concurrent.Executor;
-
-/* compiled from: r8-map-id-f62e236920763c998eb624a0ee24bec0d616b5d14d253ce5ce80e1d3a8d76c43 */
+/* compiled from: r8-map-id-a1fbd2bd6d1f506293aad2a8b3024b9d8b92e90e827b38a0958e3a1a37fff2c9 */
 /* loaded from: classes.dex */
-public final /* synthetic */ class r40 implements Executor {
-    public final /* synthetic */ byte a;
-    public final /* synthetic */ Handler b;
+public interface r40 {
+    void A();
 
-    public /* synthetic */ r40(Handler handler, byte b) {
-        this.a = b;
-        this.b = handler;
-    }
+    void A0(long j, int i, long j2);
 
-    @Override // java.util.concurrent.Executor
-    public final void execute(Runnable runnable) {
-        byte b = this.a;
-        this.b.post(runnable);
-    }
+    void K(kj5 kj5Var);
+
+    void Y();
+
+    void f(int i);
+
+    void g0(Exception exc);
+
+    void i(boolean z);
+
+    void j0();
+
+    void m(long j);
+
+    void s(kj5 kj5Var);
+
+    void u0();
+
+    void z();
 }

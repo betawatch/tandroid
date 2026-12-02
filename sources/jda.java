@@ -1,29 +1,27 @@
 // default package
 
-import java.util.Iterator;
+import android.view.View;
+import androidx.recyclerview.widget.RecyclerView;
 
-/* compiled from: r8-map-id-f62e236920763c998eb624a0ee24bec0d616b5d14d253ce5ce80e1d3a8d76c43 */
-/* loaded from: classes.dex */
-public final class jda implements dda {
-    public final /* synthetic */ byte a;
-    public final /* synthetic */ Object b;
+/* compiled from: r8-map-id-a1fbd2bd6d1f506293aad2a8b3024b9d8b92e90e827b38a0958e3a1a37fff2c9 */
+/* loaded from: classes2.dex */
+public final class jda extends fd9 {
+    public final /* synthetic */ ky1 a;
 
-    public /* synthetic */ jda(Object obj, byte b) {
-        this.a = b;
-        this.b = obj;
+    public jda(ky1 ky1Var) {
+        this.a = ky1Var;
     }
 
-    @Override // dda
-    public final Iterator iterator() {
-        byte b = this.a;
-        Object obj = this.b;
-        switch (b) {
-            case 0:
-                eda edaVar = new eda();
-                edaVar.c = ((qy5) obj).create(edaVar, edaVar);
-                return edaVar;
-            default:
-                return (Iterator) obj;
+    @Override // fd9
+    public final void b(RecyclerView recyclerView, int i, int i2) {
+        ky1 ky1Var = this.a;
+        View view = ky1Var.u;
+        boolean z = ky1Var.w.H0() != 0;
+        Boolean bool = ky1Var.x;
+        if (bool == null || z != bool.booleanValue()) {
+            view.animate().cancel();
+            view.animate().alpha(z ? 1.0f : 0.0f).setDuration(150L).start();
+            ky1Var.x = Boolean.valueOf(z);
         }
     }
 }

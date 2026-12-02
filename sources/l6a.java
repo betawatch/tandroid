@@ -1,31 +1,27 @@
 // default package
 
-import android.os.Build;
+/* compiled from: r8-map-id-a1fbd2bd6d1f506293aad2a8b3024b9d8b92e90e827b38a0958e3a1a37fff2c9 */
+/* loaded from: classes2.dex */
+public final /* synthetic */ class l6a implements Runnable {
+    public final /* synthetic */ byte a;
+    public final /* synthetic */ oz b;
 
-/* compiled from: r8-map-id-f62e236920763c998eb624a0ee24bec0d616b5d14d253ce5ce80e1d3a8d76c43 */
-/* loaded from: classes3.dex */
-public final /* synthetic */ class l6a implements g15, f15 {
-    public final /* synthetic */ m6a a;
-
-    public /* synthetic */ l6a(m6a m6aVar) {
-        this.a = m6aVar;
+    public /* synthetic */ l6a(oz ozVar, byte b) {
+        this.a = b;
+        this.b = ozVar;
     }
 
-    @Override // g15
-    public final int g() {
-        return etb.v0(etb.d6, this.a.H0);
-    }
-
-    @Override // f15
-    public final void o(int i) {
-        m6a m6aVar = this.a;
-        as3 as3Var = m6aVar.c2;
-        if (Build.VERSION.SDK_INT < 31 || as3Var == null) {
-            return;
+    @Override // java.lang.Runnable
+    public final void run() {
+        byte b = this.a;
+        oz ozVar = this.b;
+        switch (b) {
+            case 0:
+                ol.F3(((p5a) ozVar.g2).h);
+                break;
+            default:
+                ozVar.requestFocus();
+                break;
         }
-        if (bzd.a(i, 4)) {
-            as3Var.h(m6aVar.V0.e());
-        }
-        as3Var.e(m6aVar.e2, m6aVar.b.getWidth(), m6aVar.b.getHeight());
     }
 }

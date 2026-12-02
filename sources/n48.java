@@ -1,83 +1,90 @@
 // default package
 
-import android.text.Editable;
-import android.text.TextWatcher;
-import android.widget.TextView;
-import java.io.Serializable;
-import java.util.HashMap;
-import org.telegram.ui.Components.EditTextBoldCursor;
+import android.content.Context;
+import android.content.DialogInterface;
+import android.os.Bundle;
+import android.util.Base64;
+import org.json.JSONObject;
+import org.telegram.tgnet.ConnectionsManager;
+import org.telegram.tgnet.TLRPC;
+import org.telegram.tgnet.tl.TL_account;
 
-/* compiled from: r8-map-id-f62e236920763c998eb624a0ee24bec0d616b5d14d253ce5ce80e1d3a8d76c43 */
+/* compiled from: r8-map-id-a1fbd2bd6d1f506293aad2a8b3024b9d8b92e90e827b38a0958e3a1a37fff2c9 */
 /* loaded from: classes2.dex */
-public final class n48 implements TextWatcher {
-    public final /* synthetic */ byte a = 0;
-    public final /* synthetic */ EditTextBoldCursor b;
-    public final /* synthetic */ Serializable c;
-    public final /* synthetic */ Object d;
-    public final /* synthetic */ kr7 e;
+public final class n48 implements e43 {
+    public final /* synthetic */ kl6 a;
+    public final /* synthetic */ Context b;
+    public final /* synthetic */ int c;
 
-    /* JADX WARN: Multi-variable type inference failed */
-    public n48(u9b u9bVar, int[] iArr, TextView textView, EditTextBoldCursor editTextBoldCursor) {
-        this.e = u9bVar;
-        this.c = iArr;
-        this.d = textView;
-        this.b = editTextBoldCursor;
+    public n48(kl6 kl6Var, Context context, int i) {
+        this.a = kl6Var;
+        this.b = context;
+        this.c = i;
     }
 
-    @Override // android.text.TextWatcher
-    public final void afterTextChanged(Editable editable) {
-        switch (this.a) {
-            case 0:
-                l58 l58Var = (l58) this.e;
-                String str = (String) this.c;
-                boolean z = ((HashMap) this.d) == l58Var.u1;
-                EditTextBoldCursor editTextBoldCursor = this.b;
-                l58Var.P0(editTextBoldCursor, str, editable, z);
-                int intValue = ((Integer) editTextBoldCursor.getTag()).intValue();
-                EditTextBoldCursor editTextBoldCursor2 = l58Var.Z[intValue];
-                if (intValue == 6) {
-                    l58Var.R0(true);
-                    break;
-                }
-                break;
+    @Override // e43
+    public final void a(Object obj) {
+        hy4 hy4Var = (hy4) obj;
+        boolean z = hy4Var instanceof jr7;
+        kl6 kl6Var = this.a;
+        if (z) {
+            kl6Var.a(0L, null, "EMPTY");
+            return;
+        }
+        if (hy4Var instanceof ey4) {
+            kl6Var.a(0L, null, "CANCELLED");
+        } else if (hy4Var instanceof iy4) {
+            kl6Var.a(0L, null, "CANCELLED");
+        } else if (hy4Var != null) {
+            kl6Var.a(0L, null, hy4Var.getMessage());
         }
     }
 
-    @Override // android.text.TextWatcher
-    public final void beforeTextChanged(CharSequence charSequence, int i, int i2, int i3) {
-        byte b = this.a;
-    }
-
-    @Override // android.text.TextWatcher
-    public final void onTextChanged(CharSequence charSequence, int i, int i2, int i3) {
-        switch (this.a) {
-            case 0:
-                break;
-            default:
-                if (((int[]) this.c)[0] == 2) {
-                    ((u9b) this.e).z0((TextView) this.d, this.b.getText().toString(), false);
-                    break;
+    @Override // e43
+    public final void onResult(Object obj) {
+        final kl6 kl6Var = this.a;
+        b43 b43Var = ((ky4) obj).a;
+        TL_account.finishPasskeyLogin finishpasskeylogin = new TL_account.finishPasskeyLogin();
+        finishpasskeylogin.credential = new TL_account.inputPasskeyCredentialPublicKey();
+        try {
+            JSONObject jSONObject = new JSONObject(((Bundle) b43Var.a).getString("androidx.credentials.BUNDLE_KEY_AUTHENTICATION_RESPONSE_JSON"));
+            finishpasskeylogin.credential.id = jSONObject.getString("id");
+            finishpasskeylogin.credential.raw_id = jSONObject.getString("rawId");
+            JSONObject jSONObject2 = jSONObject.getJSONObject("response");
+            TL_account.inputPasskeyResponseLogin inputpasskeyresponselogin = new TL_account.inputPasskeyResponseLogin();
+            TLRPC.TL_dataJSON tL_dataJSON = new TLRPC.TL_dataJSON();
+            inputpasskeyresponselogin.client_data = tL_dataJSON;
+            tL_dataJSON.data = new String(Base64.decode(jSONObject2.getString("clientDataJSON"), 8));
+            inputpasskeyresponselogin.authenticator_data = Base64.decode(jSONObject2.getString("authenticatorData"), 8);
+            inputpasskeyresponselogin.signature = Base64.decode(jSONObject2.getString("signature"), 8);
+            String str = new String(Base64.decode(jSONObject2.getString("userHandle"), 8));
+            inputpasskeyresponselogin.user_handle = str;
+            int parseInt = Integer.parseInt(str.split(":")[0]);
+            final long parseLong = Long.parseLong(inputpasskeyresponselogin.user_handle.split(":")[1]);
+            finishpasskeylogin.credential.response = inputpasskeyresponselogin;
+            pd pdVar = new pd(3, null, this.b);
+            pdVar.q(500L);
+            int i = this.c;
+            if (parseInt != ConnectionsManager.getInstance(i).getCurrentDatacenterId()) {
+                int currentDatacenterId = ConnectionsManager.getInstance(i).getCurrentDatacenterId();
+                long currentAuthKeyId = ConnectionsManager.getInstance(i).getCurrentAuthKeyId();
+                ConnectionsManager.getInstance(i).setDefaultDatacenterId(parseInt);
+                finishpasskeylogin.flags |= 1;
+                finishpasskeylogin.from_dc_id = currentDatacenterId;
+                finishpasskeylogin.from_auth_key_id = currentAuthKeyId;
+            }
+            final int sendRequestTyped = ConnectionsManager.getInstance(i).sendRequestTyped(finishpasskeylogin, new pc((byte) 0), new ry4(pdVar, kl6Var, parseLong, (byte) 4), parseInt, 72);
+            final int i2 = this.c;
+            pdVar.setOnCancelListener(new DialogInterface.OnCancelListener() { // from class: m48
+                @Override // android.content.DialogInterface.OnCancelListener
+                public final void onCancel(DialogInterface dialogInterface) {
+                    ConnectionsManager.getInstance(i2).cancelRequest(sendRequestTyped, true);
+                    kl6Var.a(Long.valueOf(parseLong), null, "CANCELLED");
                 }
-                break;
+            });
+        } catch (Exception e) {
+            ve4.g(e, true);
+            kl6Var.a(0L, null, e.getMessage());
         }
-    }
-
-    public n48(l58 l58Var, EditTextBoldCursor editTextBoldCursor, String str, HashMap hashMap) {
-        this.e = l58Var;
-        this.b = editTextBoldCursor;
-        this.c = str;
-        this.d = hashMap;
-    }
-
-    private final void a(Editable editable) {
-    }
-
-    private final void b(int i, int i2, int i3, CharSequence charSequence) {
-    }
-
-    private final void c(int i, int i2, int i3, CharSequence charSequence) {
-    }
-
-    private final void d(int i, int i2, int i3, CharSequence charSequence) {
     }
 }

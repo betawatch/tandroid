@@ -1,59 +1,84 @@
 // default package
 
-import android.graphics.Typeface;
-import android.text.TextPaint;
-import android.text.style.MetricAffectingSpan;
+import android.app.Dialog;
+import org.telegram.messenger.Utilities;
+import org.telegram.messenger.beta.R;
+import org.telegram.tgnet.TLRPC;
+import org.telegram.ui.ActionBar.AlertDialog$Builder;
 
-/* compiled from: r8-map-id-f62e236920763c998eb624a0ee24bec0d616b5d14d253ce5ce80e1d3a8d76c43 */
+/* compiled from: r8-map-id-a1fbd2bd6d1f506293aad2a8b3024b9d8b92e90e827b38a0958e3a1a37fff2c9 */
 /* loaded from: classes2.dex */
-public final class kdc extends MetricAffectingSpan {
-    public final CharSequence a;
-    public final int b;
-    public final int c;
-    public final byte d;
-    public final wrb e;
+public final /* synthetic */ class kdc implements Runnable {
+    public final /* synthetic */ byte a;
+    public final /* synthetic */ pdc b;
+    public final /* synthetic */ TLRPC.TL_error c;
 
-    public kdc(CharSequence charSequence, int i, int i2, byte b, wrb wrbVar) {
-        this.a = charSequence;
-        this.b = i;
-        this.c = i2;
-        this.d = b;
-        this.e = wrbVar;
+    public /* synthetic */ kdc(pdc pdcVar, TLRPC.TL_error tL_error, byte b) {
+        this.a = b;
+        this.b = pdcVar;
+        this.c = tL_error;
     }
 
-    public final void a() {
-        gl.g(this.a.subSequence(this.b, this.c).toString());
-    }
-
-    @Override // android.text.style.CharacterStyle
-    public final void updateDrawState(TextPaint textPaint) {
-        textPaint.setTextSize(gl.M(wja.S0 - 1));
-        byte b = this.d;
-        if (b == 2) {
-            textPaint.setColor(-1);
-        } else if (b == 1) {
-            textPaint.setColor(etb.w0(null, etb.Wc, false));
-        } else {
-            textPaint.setColor(etb.w0(null, etb.Vc, false));
-        }
-        wrb wrbVar = this.e;
-        if (wrbVar != null) {
-            wrbVar.a(textPaint);
-        } else {
-            textPaint.setTypeface(Typeface.MONOSPACE);
-            textPaint.setUnderlineText(false);
-        }
-    }
-
-    @Override // android.text.style.MetricAffectingSpan
-    public final void updateMeasureState(TextPaint textPaint) {
-        textPaint.setTextSize(gl.M(wja.S0 - 1));
-        textPaint.setFlags(textPaint.getFlags() | 128);
-        wrb wrbVar = this.e;
-        if (wrbVar != null) {
-            wrbVar.a(textPaint);
-        } else {
-            textPaint.setTypeface(Typeface.MONOSPACE);
+    @Override // java.lang.Runnable
+    public final void run() {
+        byte b = this.a;
+        TLRPC.TL_error tL_error = this.c;
+        pdc pdcVar = this.b;
+        switch (b) {
+            case 0:
+                pdcVar.B0();
+                if (tL_error != null) {
+                    if (!tL_error.text.startsWith("FLOOD_WAIT")) {
+                        pdcVar.L0(pf6.M0(2131743572, null), tL_error.text);
+                        break;
+                    } else {
+                        int intValue = Utilities.z(tL_error.text).intValue();
+                        pdcVar.L0(pf6.M0(2131743572, null), pf6.a0("FloodWaitTime", null, 2131750638, intValue < 60 ? pf6.G(intValue, "Seconds", new Object[0]) : pf6.G(intValue / 60, "Minutes", new Object[0])));
+                        break;
+                    }
+                } else {
+                    pdcVar.getMessagesController().u4(0L, "VALIDATE_PASSWORD");
+                    AlertDialog$Builder alertDialog$Builder = new AlertDialog$Builder(pdcVar.getParentActivity());
+                    alertDialog$Builder.j(pf6.M0(2131747545, null), new gdc(pdcVar, (byte) 3));
+                    String M0 = pf6.M0(2131747150, null);
+                    pd pdVar = alertDialog$Builder.a;
+                    pdVar.U = M0;
+                    pdVar.S = pf6.M0(2131743572, null);
+                    Dialog showDialog = pdcVar.showDialog(pdVar);
+                    if (showDialog != null) {
+                        showDialog.setCanceledOnTouchOutside(false);
+                        showDialog.setCancelable(false);
+                        break;
+                    }
+                }
+                break;
+            case 1:
+                pdcVar.B0();
+                if (tL_error != null) {
+                    if (!tL_error.text.startsWith("CODE_INVALID")) {
+                        if (!tL_error.text.startsWith("FLOOD_WAIT")) {
+                            pdcVar.L0(pf6.M0(R.string.AppName, null), tL_error.text);
+                            break;
+                        } else {
+                            int intValue2 = Utilities.z(tL_error.text).intValue();
+                            pdcVar.L0(pf6.M0(R.string.AppName, null), pf6.a0("FloodWaitTime", null, 2131750638, intValue2 < 60 ? pf6.G(intValue2, "Seconds", new Object[0]) : pf6.G(intValue2 / 60, "Minutes", new Object[0])));
+                            break;
+                        }
+                    } else {
+                        pdcVar.D0();
+                        break;
+                    }
+                } else if (pdcVar.getParentActivity() != null) {
+                    pdcVar.l0(new fdc(pdcVar, (byte) 5));
+                    break;
+                }
+                break;
+            case 2:
+                pdcVar.w0(tL_error);
+                break;
+            default:
+                pdcVar.r0(tL_error);
+                break;
         }
     }
 }

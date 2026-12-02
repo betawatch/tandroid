@@ -1,31 +1,64 @@
 // default package
 
-import java.util.Comparator;
+import org.telegram.tgnet.TLRPC;
+import org.telegram.tgnet.tl.TL_communities;
 
-/* compiled from: r8-map-id-f62e236920763c998eb624a0ee24bec0d616b5d14d253ce5ce80e1d3a8d76c43 */
-/* loaded from: classes.dex */
-public abstract class sq2 {
-    public static final qq2 a = new qq2();
-    public static final rq2 b = new rq2(-1);
-    public static final rq2 c = new rq2(1);
+/* compiled from: r8-map-id-a1fbd2bd6d1f506293aad2a8b3024b9d8b92e90e827b38a0958e3a1a37fff2c9 */
+/* loaded from: classes2.dex */
+public final /* synthetic */ class sq2 implements jic {
+    public final /* synthetic */ byte a;
+    public final /* synthetic */ vq2 b;
 
-    public sq2 a(int i, int i2) {
-        return qq2.f(Integer.compare(i, i2));
+    public /* synthetic */ sq2(vq2 vq2Var, byte b) {
+        this.a = b;
+        this.b = vq2Var;
     }
 
-    public sq2 b(Object obj, Object obj2, Comparator comparator) {
-        return qq2.f(comparator.compare(obj, obj2));
-    }
-
-    public sq2 c(boolean z, boolean z2) {
-        return qq2.f(Boolean.compare(z, z2));
-    }
-
-    public sq2 d(boolean z, boolean z2) {
-        return qq2.f(Boolean.compare(z2, z));
-    }
-
-    public int e() {
-        return 0;
+    @Override // jic
+    public final void a(Object obj, Object obj2) {
+        byte b = this.a;
+        vq2 vq2Var = this.b;
+        switch (b) {
+            case 0:
+                TLRPC.TL_error tL_error = (TLRPC.TL_error) obj2;
+                vq2Var.q.dismiss();
+                vq2Var.q = null;
+                vq2Var.r = 0;
+                if (tL_error == null) {
+                    uq2 uq2Var = vq2Var.h;
+                    if (uq2Var != null) {
+                        uq2Var.close();
+                        break;
+                    }
+                } else {
+                    vq2Var.c.g0(tL_error, false);
+                    break;
+                }
+                break;
+            case 1:
+                TL_communities.PeerLinkRequests peerLinkRequests = (TL_communities.PeerLinkRequests) obj;
+                vq2Var.m = false;
+                if (peerLinkRequests != null) {
+                    vq2Var.j.addAll(peerLinkRequests.requests);
+                    String str = peerLinkRequests.next_offset;
+                    vq2Var.k = str;
+                    vq2Var.l = peerLinkRequests.total_count;
+                    vq2Var.n = str == null;
+                    vq2Var.a();
+                    uq2 uq2Var2 = vq2Var.h;
+                    if (uq2Var2 != null) {
+                        uq2Var2.U();
+                        break;
+                    }
+                }
+                break;
+            default:
+                TLRPC.TL_error tL_error2 = (TLRPC.TL_error) obj2;
+                if (tL_error2 != null) {
+                    vq2Var.c.g0(tL_error2, false);
+                    break;
+                }
+                break;
+        }
     }
 }

@@ -1,38 +1,24 @@
 // default package
 
-import org.telegram.tgnet.tl.TL_account;
-import org.telegram.ui.SessionsActivity;
+import org.telegram.tgnet.TLObject;
 
-/* compiled from: r8-map-id-f62e236920763c998eb624a0ee24bec0d616b5d14d253ce5ce80e1d3a8d76c43 */
-/* loaded from: classes2.dex */
-public final /* synthetic */ class kfa implements vhc {
-    public final /* synthetic */ byte a;
-    public final /* synthetic */ SessionsActivity b;
+/* compiled from: r8-map-id-a1fbd2bd6d1f506293aad2a8b3024b9d8b92e90e827b38a0958e3a1a37fff2c9 */
+/* loaded from: classes.dex */
+public final class kfa extends xy2 {
+    public /* synthetic */ Object a;
+    public final /* synthetic */ lfa b;
+    public int c;
 
-    public /* synthetic */ kfa(SessionsActivity sessionsActivity, byte b) {
-        this.a = b;
-        this.b = sessionsActivity;
+    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
+    public kfa(lfa lfaVar, xy2 xy2Var) {
+        super(xy2Var);
+        this.b = lfaVar;
     }
 
-    @Override // vhc
-    public final void a(Object obj) {
-        byte b = this.a;
-        SessionsActivity sessionsActivity = this.b;
-        switch (b) {
-            case 0:
-                TL_account.connectedBots connectedbots = (TL_account.connectedBots) obj;
-                if (connectedbots != null) {
-                    sessionsActivity.f = connectedbots.connected_bots;
-                    if (sessionsActivity.a != null) {
-                        sessionsActivity.r0();
-                        sessionsActivity.a.f();
-                        break;
-                    }
-                }
-                break;
-            default:
-                sessionsActivity.n0((Boolean) obj);
-                break;
-        }
+    @Override // ng0
+    public final Object invokeSuspend(Object obj) {
+        this.a = obj;
+        this.c |= TLObject.FLAG_31;
+        return this.b.a(this);
     }
 }

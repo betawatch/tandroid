@@ -1,13 +1,16 @@
 // default package
 
-/* compiled from: r8-map-id-f62e236920763c998eb624a0ee24bec0d616b5d14d253ce5ce80e1d3a8d76c43 */
+/* compiled from: r8-map-id-a1fbd2bd6d1f506293aad2a8b3024b9d8b92e90e827b38a0958e3a1a37fff2c9 */
 /* loaded from: classes.dex */
-public final class g60 implements hv7 {
+public final class g60 implements xv7 {
     public static final g60 a = new g60();
-    public static final pc4 b = pc4.c("profilingTrigger");
+    public static final ld4 b = ld4.c("privacyContext");
+    public static final ld4 c = ld4.c("productIdOrigin");
 
-    @Override // t44
+    @Override // o54
     public final void a(Object obj, Object obj2) {
-        ((iv7) obj2).a(b, ((u80) ((k03) obj)).a);
+        yv7 yv7Var = (yv7) obj2;
+        yv7Var.a(b, ((x80) ((rr2) obj)).a);
+        yv7Var.a(c, qr2.a);
     }
 }

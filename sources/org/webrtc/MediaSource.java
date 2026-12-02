@@ -1,17 +1,17 @@
 package org.webrtc;
 
-/* compiled from: r8-map-id-f62e236920763c998eb624a0ee24bec0d616b5d14d253ce5ce80e1d3a8d76c43 */
+/* compiled from: r8-map-id-a1fbd2bd6d1f506293aad2a8b3024b9d8b92e90e827b38a0958e3a1a37fff2c9 */
 /* loaded from: classes3.dex */
 public class MediaSource {
     final NativeLifecycleLock lifecycleLock;
     private final RefCountDelegate refCountDelegate;
 
-    /* compiled from: r8-map-id-f62e236920763c998eb624a0ee24bec0d616b5d14d253ce5ce80e1d3a8d76c43 */
+    /* compiled from: r8-map-id-a1fbd2bd6d1f506293aad2a8b3024b9d8b92e90e827b38a0958e3a1a37fff2c9 */
     interface Natives {
         State getState(long j);
     }
 
-    /* compiled from: r8-map-id-f62e236920763c998eb624a0ee24bec0d616b5d14d253ce5ce80e1d3a8d76c43 */
+    /* compiled from: r8-map-id-a1fbd2bd6d1f506293aad2a8b3024b9d8b92e90e827b38a0958e3a1a37fff2c9 */
     public enum State {
         INITIALIZING,
         LIVE,
@@ -24,7 +24,7 @@ public class MediaSource {
     }
 
     public MediaSource(long j) {
-        this.refCountDelegate = new RefCountDelegate(new w27((byte) 0, j));
+        this.refCountDelegate = new RefCountDelegate(new q37((byte) 0, j));
         this.lifecycleLock = new NativeLifecycleLock("MediaSource", j);
     }
 
@@ -39,7 +39,7 @@ public class MediaSource {
     }
 
     public void dispose() {
-        this.lifecycleLock.dispose(new gp6(this, (byte) 9));
+        this.lifecycleLock.dispose(new aq6(this, (byte) 9));
     }
 
     public long getNativeMediaSource() {
@@ -57,6 +57,6 @@ public class MediaSource {
     }
 
     public State state() {
-        return (State) this.lifecycleLock.call(new h27((byte) 15));
+        return (State) this.lifecycleLock.call(new b37((byte) 15));
     }
 }

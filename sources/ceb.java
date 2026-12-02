@@ -2,57 +2,45 @@
 
 import android.content.Context;
 import android.graphics.Canvas;
-import android.graphics.Paint;
+import android.graphics.Path;
 import android.graphics.RectF;
-import android.view.MotionEvent;
 import android.widget.FrameLayout;
 
-/* compiled from: r8-map-id-f62e236920763c998eb624a0ee24bec0d616b5d14d253ce5ce80e1d3a8d76c43 */
-/* loaded from: classes3.dex */
+/* compiled from: r8-map-id-a1fbd2bd6d1f506293aad2a8b3024b9d8b92e90e827b38a0958e3a1a37fff2c9 */
+/* loaded from: classes2.dex */
 public final class ceb extends FrameLayout {
-    public final Paint a;
-    public final lm b;
-    public final /* synthetic */ atb c;
-    public final /* synthetic */ feb d;
+    private final Path a;
+    public final RectF b;
+    public final /* synthetic */ feb c;
 
     /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
-    public ceb(feb febVar, Context context, atb atbVar) {
+    public ceb(feb febVar, Context context) {
         super(context);
-        this.d = febVar;
-        this.c = atbVar;
-        this.a = new Paint(1);
-        this.b = new lm(this, 0L, 350L, q53.h);
+        this.c = febVar;
+        this.a = new Path();
+        this.b = new RectF();
     }
 
-    @Override // android.view.ViewGroup, android.view.View
-    public final void dispatchDraw(Canvas canvas) {
-        int v0 = etb.v0(etb.h5, this.c);
-        Paint paint = this.a;
-        paint.setColor(v0);
-        feb febVar = this.d;
-        float max = Math.max(0.0f, febVar.y0());
-        boolean z = max < ((float) gl.m);
-        lm lmVar = this.b;
-        float S1 = gl.S1(max, 0.0f, lmVar.d(z));
-        RectF rectF = gl.P;
-        rectF.set(febVar.s0, S1, getWidth() - febVar.s0, gl.M(14.0f) + getHeight());
-        float M = (1.0f - lmVar.c) * gl.M(14.0f);
-        canvas.drawRoundRect(rectF, M, M, paint);
-        febVar.m1.setTranslationY(Math.max(gl.M(8.0f) + gl.m, gl.M(14.0f) + S1));
+    @Override // android.view.View
+    public final void draw(Canvas canvas) {
         canvas.save();
-        canvas.clipRect(febVar.s0, gl.M(14.0f) + gl.m, getWidth() - febVar.s0, getHeight());
-        super.dispatchDraw(canvas);
+        canvas.clipPath(this.a);
+        super.draw(canvas);
         canvas.restore();
     }
 
-    @Override // android.view.ViewGroup, android.view.View
-    public final boolean dispatchTouchEvent(MotionEvent motionEvent) {
-        float y = motionEvent.getY();
-        feb febVar = this.d;
-        if (y >= febVar.y0()) {
-            return super.dispatchTouchEvent(motionEvent);
+    @Override // android.widget.FrameLayout, android.view.View
+    public final void onMeasure(int i, int i2) {
+        super.onMeasure(i, i2);
+        this.a.rewind();
+        float measuredWidth = getMeasuredWidth();
+        float measuredHeight = getMeasuredHeight();
+        RectF rectF = this.b;
+        rectF.set(0.0f, 0.0f, measuredWidth, measuredHeight);
+        this.a.addRoundRect(rectF, ol.M(10.0f), ol.M(10.0f), Path.Direction.CW);
+        deb debVar = this.c.f;
+        if (debVar != null) {
+            debVar.setMaxWidth(getMeasuredWidth() - ol.M(32.0f));
         }
-        febVar.dismiss();
-        return true;
     }
 }

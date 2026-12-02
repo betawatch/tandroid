@@ -1,46 +1,40 @@
 // default package
 
-import android.app.Application;
-import java.lang.reflect.Constructor;
-import java.lang.reflect.InvocationTargetException;
-import java.util.Arrays;
-import java.util.List;
+import android.app.Activity;
+import android.graphics.Canvas;
+import org.telegram.ui.SaveToGallerySettingsActivity;
 
-/* compiled from: r8-map-id-f62e236920763c998eb624a0ee24bec0d616b5d14d253ce5ce80e1d3a8d76c43 */
-/* loaded from: classes.dex */
-public abstract class ry9 {
-    public static final List a = wm2.b(Application.class, iy9.class);
-    public static final List b = wm2.a(iy9.class);
+/* compiled from: r8-map-id-a1fbd2bd6d1f506293aad2a8b3024b9d8b92e90e827b38a0958e3a1a37fff2c9 */
+/* loaded from: classes2.dex */
+public final class ry9 extends un {
+    public boolean s;
+    public final tm w;
+    public final /* synthetic */ SaveToGallerySettingsActivity x;
 
-    public static final Constructor a(Class cls, List list) {
-        list.getClass();
-        Constructor<?>[] constructors = cls.getConstructors();
-        constructors.getClass();
-        for (Constructor<?> constructor : constructors) {
-            Class<?>[] parameterTypes = constructor.getParameterTypes();
-            parameterTypes.getClass();
-            List h = rs.h(parameterTypes);
-            if (list.equals(h)) {
-                return constructor;
-            }
-            if (list.size() == h.size() && h.containsAll(list)) {
-                throw new UnsupportedOperationException("Class " + cls.getSimpleName() + " must have parameters in the proper order: " + list);
-            }
-        }
-        return null;
+    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
+    public ry9(SaveToGallerySettingsActivity saveToGallerySettingsActivity, Activity activity) {
+        super(activity, true, true, false);
+        this.x = saveToGallerySettingsActivity;
+        this.w = new tm(this);
+        getDrawable().K = true;
     }
 
-    public static final umc b(Class cls, Constructor constructor, Object... objArr) {
-        try {
-            return (umc) constructor.newInstance(Arrays.copyOf(objArr, objArr.length));
-        } catch (IllegalAccessException e) {
-            ew9.g("Failed to access ", cls, e);
-            return null;
-        } catch (InstantiationException e2) {
-            throw new RuntimeException("A " + cls + " cannot be instantiated.", e2);
-        } catch (InvocationTargetException e3) {
-            nic.g("An exception happened in constructor of " + cls, e3.getCause());
-            return null;
+    @Override // android.view.View
+    public final void dispatchDraw(Canvas canvas) {
+        float f = this.s ? 1.0f : 0.0f;
+        tm tmVar = this.w;
+        tmVar.e(false, f);
+        int i = xtb.y6;
+        SaveToGallerySettingsActivity saveToGallerySettingsActivity = this.x;
+        setTextColor(lo2.f(tmVar.c, saveToGallerySettingsActivity.getThemedColor(i), saveToGallerySettingsActivity.getThemedColor(xtb.n6)));
+        super.dispatchDraw(canvas);
+    }
+
+    public final void e(boolean z, boolean z2) {
+        if (this.s != z) {
+            this.s = z;
+            this.w.e(z2, z ? 1.0f : 0.0f);
+            invalidate();
         }
     }
 }

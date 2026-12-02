@@ -1,121 +1,106 @@
 // default package
 
-import android.graphics.RectF;
+import android.app.ActivityManager;
+import android.app.Application;
+import android.content.Context;
+import android.os.Build;
+import android.os.Process;
 import java.util.ArrayList;
-import java.util.HashMap;
-import java.util.LinkedHashSet;
-import org.telegram.tgnet.TLObject;
-import org.telegram.tgnet.TLRPC;
-import org.telegram.ui.ProfileActivity;
+import java.util.List;
 
-/* compiled from: r8-map-id-f62e236920763c998eb624a0ee24bec0d616b5d14d253ce5ce80e1d3a8d76c43 */
-/* loaded from: classes2.dex */
-public final /* synthetic */ class vt8 implements vhc {
-    public final /* synthetic */ byte a = 1;
-    public final /* synthetic */ boolean b;
-    public final /* synthetic */ Object c;
-    public final /* synthetic */ kr7 d;
-    public final /* synthetic */ Object e;
-    public final /* synthetic */ Object f;
-    public final /* synthetic */ Object g;
+/* compiled from: r8-map-id-a1fbd2bd6d1f506293aad2a8b3024b9d8b92e90e827b38a0958e3a1a37fff2c9 */
+/* loaded from: classes.dex */
+public final class vt8 {
+    public static final vt8 a = new vt8();
 
-    public /* synthetic */ vt8(i6a i6aVar, boolean z, LinkedHashSet linkedHashSet, String str, HashMap hashMap, ArrayList arrayList) {
-        this.d = i6aVar;
-        this.b = z;
-        this.e = linkedHashSet;
-        this.c = str;
-        this.f = hashMap;
-        this.g = arrayList;
-    }
-
-    @Override // vhc
-    public final void a(Object obj) {
-        ArrayList<TLRPC.Document> arrayList;
-        ArrayList<TLRPC.Document> arrayList2;
-        byte b = this.a;
-        Object obj2 = this.c;
-        Object obj3 = this.g;
-        Object obj4 = this.f;
-        Object obj5 = this.e;
-        kr7 kr7Var = this.d;
-        switch (b) {
-            case 0:
-                ProfileActivity profileActivity = (ProfileActivity) kr7Var;
-                TLRPC.ChannelParticipant channelParticipant = (TLRPC.ChannelParticipant) obj5;
-                TLRPC.User user = (TLRPC.User) obj4;
-                TLRPC.ChatParticipant chatParticipant = (TLRPC.ChatParticipant) obj3;
-                String str = (String) obj2;
-                Integer num = (Integer) obj;
-                RectF rectF = ProfileActivity.Z6;
-                boolean z = this.b;
-                if (channelParticipant != null) {
-                    profileActivity.e3(num.intValue(), user, chatParticipant, channelParticipant.admin_rights, channelParticipant.banned_rights, channelParticipant.rank, z);
-                    break;
-                } else {
-                    profileActivity.e3(num.intValue(), user, chatParticipant, null, null, str, z);
-                    break;
-                }
-            case 1:
-                i6a i6aVar = (i6a) kr7Var;
-                LinkedHashSet linkedHashSet = (LinkedHashSet) obj5;
-                String str2 = (String) obj2;
-                HashMap hashMap = (HashMap) obj4;
-                ArrayList arrayList3 = (ArrayList) obj3;
-                Runnable runnable = (Runnable) obj;
-                int i = i6aVar.W;
-                if (this.b) {
-                    ArrayList t0 = nv6.d0(i).t0(5);
-                    for (int i2 = 0; i2 < t0.size(); i2++) {
-                        if (((TLRPC.TL_messages_stickerSet) t0.get(i2)).documents != null && (arrayList2 = ((TLRPC.TL_messages_stickerSet) t0.get(i2)).documents) != null) {
-                            for (int i3 = 0; i3 < arrayList2.size(); i3++) {
-                                String V = z77.V(arrayList2.get(i3), null, null);
-                                long j = arrayList2.get(i3).id;
-                                if (V != null && !linkedHashSet.contains(Long.valueOf(j)) && str2.contains(V.toLowerCase())) {
-                                    linkedHashSet.add(Long.valueOf(j));
-                                }
-                            }
-                        }
-                    }
-                    ArrayList arrayList4 = nv6.d0(i).t0[1];
-                    for (int i4 = 0; i4 < arrayList4.size(); i4++) {
-                        if ((arrayList4.get(i4) instanceof TLRPC.TL_stickerSetFullCovered) && ((TLRPC.TL_stickerSetFullCovered) arrayList4.get(i4)).keywords != null && (arrayList = ((TLRPC.TL_stickerSetFullCovered) arrayList4.get(i4)).documents) != null) {
-                            for (int i5 = 0; i5 < arrayList.size(); i5++) {
-                                String V2 = z77.V(arrayList.get(i5), null, null);
-                                long j2 = arrayList.get(i5).id;
-                                if (V2 != null && !linkedHashSet.contains(Long.valueOf(j2)) && str2.contains(V2)) {
-                                    linkedHashSet.add(Long.valueOf(j2));
-                                }
-                            }
-                        }
-                    }
-                    runnable.run();
-                    break;
-                } else {
-                    nv6.d0(i).X(i6a.c2, str2, false, new wg(i6aVar, linkedHashSet, hashMap, arrayList3, runnable), true, i6aVar.a0 == 3, false, false, 30);
-                    break;
-                }
-                break;
-            default:
-                ((oca) kr7Var).O((TLObject) obj, (ArrayList) obj5, (ArrayList) obj4, (ArrayList) obj3, (aca) obj2, this.b);
-                break;
+    public static ArrayList a(Context context) {
+        List<ActivityManager.RunningAppProcessInfo> list;
+        context.getClass();
+        int i = context.getApplicationInfo().uid;
+        String str = context.getApplicationInfo().processName;
+        Object systemService = context.getSystemService("activity");
+        ActivityManager activityManager = systemService instanceof ActivityManager ? (ActivityManager) systemService : null;
+        if (activityManager == null || (list = activityManager.getRunningAppProcesses()) == null) {
+            list = a54.a;
         }
+        ArrayList arrayList = new ArrayList();
+        for (Object obj : list) {
+            if (obj != null) {
+                arrayList.add(obj);
+            }
+        }
+        ArrayList arrayList2 = new ArrayList();
+        int size = arrayList.size();
+        int i2 = 0;
+        int i3 = 0;
+        while (i3 < size) {
+            Object obj2 = arrayList.get(i3);
+            i3++;
+            if (((ActivityManager.RunningAppProcessInfo) obj2).uid == i) {
+                arrayList2.add(obj2);
+            }
+        }
+        ArrayList arrayList3 = new ArrayList(ln2.c(arrayList2, 10));
+        int size2 = arrayList2.size();
+        while (i2 < size2) {
+            Object obj3 = arrayList2.get(i2);
+            i2++;
+            ActivityManager.RunningAppProcessInfo runningAppProcessInfo = (ActivityManager.RunningAppProcessInfo) obj3;
+            uh5 uh5Var = new uh5();
+            String str2 = runningAppProcessInfo.processName;
+            if (str2 == null) {
+                h7d.j("Null processName");
+                return null;
+            }
+            uh5Var.e = str2;
+            uh5Var.a = runningAppProcessInfo.pid;
+            byte b = (byte) (uh5Var.d | 1);
+            uh5Var.b = runningAppProcessInfo.importance;
+            uh5Var.d = (byte) (b | 2);
+            uh5Var.c = pv5.a(str2, str);
+            uh5Var.d = (byte) (uh5Var.d | 4);
+            arrayList3.add(uh5Var.a());
+        }
+        return arrayList3;
     }
 
-    public /* synthetic */ vt8(oca ocaVar, ArrayList arrayList, ArrayList arrayList2, ArrayList arrayList3, aca acaVar, boolean z) {
-        this.d = ocaVar;
-        this.e = arrayList;
-        this.f = arrayList2;
-        this.g = arrayList3;
-        this.c = acaVar;
-        this.b = z;
-    }
-
-    public /* synthetic */ vt8(ProfileActivity profileActivity, TLRPC.ChannelParticipant channelParticipant, TLRPC.User user, TLRPC.ChatParticipant chatParticipant, boolean z, String str) {
-        this.d = profileActivity;
-        this.e = channelParticipant;
-        this.f = user;
-        this.g = chatParticipant;
-        this.b = z;
-        this.c = str;
+    public final n13 b(Context context) {
+        Object obj;
+        String str;
+        context.getClass();
+        int myPid = Process.myPid();
+        ArrayList a2 = a(context);
+        int size = a2.size();
+        int i = 0;
+        while (true) {
+            if (i >= size) {
+                obj = null;
+                break;
+            }
+            obj = a2.get(i);
+            i++;
+            if (((aa0) ((n13) obj)).b == myPid) {
+                break;
+            }
+        }
+        n13 n13Var = (n13) obj;
+        if (n13Var != null) {
+            return n13Var;
+        }
+        int i2 = Build.VERSION.SDK_INT;
+        if (i2 > 33) {
+            str = Process.myProcessName();
+            str.getClass();
+        } else if (i2 < 28 || (str = Application.getProcessName()) == null) {
+            str = "";
+        }
+        uh5 uh5Var = new uh5();
+        uh5Var.e = str;
+        uh5Var.a = myPid;
+        byte b = (byte) (uh5Var.d | 1);
+        uh5Var.b = 0;
+        uh5Var.c = false;
+        uh5Var.d = (byte) (((byte) (b | 2)) | 4);
+        return uh5Var.a();
     }
 }

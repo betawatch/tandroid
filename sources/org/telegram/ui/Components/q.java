@@ -6,19 +6,19 @@ import java.util.ArrayList;
 import org.telegram.messenger.voip.VoIPService;
 import org.telegram.tgnet.TLRPC;
 
-/* compiled from: r8-map-id-f62e236920763c998eb624a0ee24bec0d616b5d14d253ce5ce80e1d3a8d76c43 */
+/* compiled from: r8-map-id-a1fbd2bd6d1f506293aad2a8b3024b9d8b92e90e827b38a0958e3a1a37fff2c9 */
 /* loaded from: classes2.dex */
 public final class q {
-    public wr4 b;
-    public wr4 c;
-    public wr4 d;
+    public qs4 b;
+    public qs4 c;
+    public qs4 d;
     public float e;
     public float f;
     public float g;
     public float h;
     public float i;
     public long j;
-    public final wr4[] a = new wr4[4];
+    public final qs4[] a = new qs4[4];
     public float k = 1.0f;
     public final ArrayList l = new ArrayList();
     public final Paint m = new Paint(1);
@@ -26,7 +26,7 @@ public final class q {
 
     public q() {
         for (int i = 0; i < 4; i++) {
-            this.a[i] = new wr4(i);
+            this.a[i] = new qs4(i);
         }
     }
 
@@ -38,16 +38,16 @@ public final class q {
     }
 
     public final void b(int i, boolean z) {
-        wr4 wr4Var = this.b;
-        if (wr4Var == null || wr4Var.i != i) {
+        qs4 qs4Var = this.b;
+        if (qs4Var == null || qs4Var.i != i) {
             if (VoIPService.getSharedInstance() == null && this.b == null) {
                 this.b = this.d;
                 return;
             }
-            wr4 wr4Var2 = z ? this.b : null;
-            this.c = wr4Var2;
+            qs4 qs4Var2 = z ? this.b : null;
+            this.c = qs4Var2;
             this.b = this.a[i];
-            if (wr4Var2 != null) {
+            if (qs4Var2 != null) {
                 this.k = 0.0f;
             } else {
                 this.k = 1.0f;
@@ -63,13 +63,13 @@ public final class q {
                 b(2, z);
                 return;
             }
-            yd2 yd2Var = sharedInstance.groupCall;
-            if (yd2Var == null) {
+            le2 le2Var = sharedInstance.groupCall;
+            if (le2Var == null) {
                 b(sharedInstance.isMicMute() ? 1 : 0, z);
                 return;
             }
-            TLRPC.GroupCallParticipant groupCallParticipant = (TLRPC.GroupCallParticipant) yd2Var.d.f(sharedInstance.getSelfId());
-            if ((groupCallParticipant == null || groupCallParticipant.can_self_unmute || !groupCallParticipant.muted || ae2.w(14, sharedInstance.getChat())) && !sharedInstance.groupCall.b.rtmp_stream) {
+            TLRPC.GroupCallParticipant groupCallParticipant = (TLRPC.GroupCallParticipant) le2Var.d.f(sharedInstance.getSelfId());
+            if ((groupCallParticipant == null || groupCallParticipant.can_self_unmute || !groupCallParticipant.muted || ne2.w(14, sharedInstance.getChat())) && !sharedInstance.groupCall.b.rtmp_stream) {
                 b(sharedInstance.isMicMute() ? 1 : 0, z);
             } else {
                 sharedInstance.setMicMute(true, false, false);

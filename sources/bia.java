@@ -1,35 +1,176 @@
 // default package
 
-import android.view.View;
+import android.app.Activity;
+import android.content.Context;
+import android.text.SpannableStringBuilder;
+import org.telegram.messenger.a;
+import org.telegram.tgnet.ConnectionsManager;
+import org.telegram.tgnet.TLRPC;
+import org.telegram.tgnet.tl.TL_bots;
+import org.telegram.ui.ActionBar.AlertDialog$Builder;
+import org.telegram.ui.ActionBar.e;
+import org.telegram.ui.LaunchActivity;
 
-/* compiled from: r8-map-id-f62e236920763c998eb624a0ee24bec0d616b5d14d253ce5ce80e1d3a8d76c43 */
+/* compiled from: r8-map-id-a1fbd2bd6d1f506293aad2a8b3024b9d8b92e90e827b38a0958e3a1a37fff2c9 */
 /* loaded from: classes2.dex */
-public final /* synthetic */ class bia implements yt3 {
-    public final /* synthetic */ byte a;
-    public final /* synthetic */ int[] b;
-    public final /* synthetic */ kr7 c;
-    public final /* synthetic */ View d;
-
-    public /* synthetic */ bia(kr7 kr7Var, View view, int[] iArr, byte b) {
-        this.a = b;
-        this.c = kr7Var;
-        this.d = view;
-        this.b = iArr;
+public abstract class bia {
+    public static void a(int i, long j, wu0 wu0Var) {
+        TLRPC.User X1 = zg7.s1(i).X1(Long.valueOf(j));
+        TLRPC.UserFull Y1 = zg7.s1(i).Y1(j);
+        if (Y1 == null) {
+            zg7.s1(i).e3(X1, 0, true, new g71((Object) wu0Var, i, (Object) X1, (byte) 5));
+        } else {
+            b(i, X1, Y1, wu0Var);
+        }
     }
 
-    @Override // yt3
-    public final void a(uua uuaVar, float f, float f2) {
-        byte b = this.a;
-        int[] iArr = this.b;
-        View view = this.d;
-        kr7 kr7Var = this.c;
-        switch (b) {
-            case 0:
-                ((jja) kr7Var).F0((mja) view, iArr, f / 1000.0f);
-                break;
-            default:
-                ((ria) kr7Var).d.F0(view, iArr, f / 1000.0f);
-                break;
+    public static void b(final int i, final TLRPC.User user, final TLRPC.UserFull userFull, final wu0 wu0Var) {
+        if (userFull.bot_can_manage_emoji_status) {
+            wu0Var.a(Boolean.FALSE, "allowed");
+            return;
         }
+        Context X = ol.X(LaunchActivity.H1);
+        if (X == null) {
+            X = a.b;
+        }
+        final Context context = X;
+        TLRPC.User f = ygc.h(i).f();
+        final boolean[] zArr = new boolean[1];
+        final boolean[] zArr2 = new boolean[1];
+        AlertDialog$Builder alertDialog$Builder = new AlertDialog$Builder(0, null, context);
+        aia aiaVar = new aia(f);
+        int i2 = xtb.L5;
+        int w0 = xtb.w0(null, i2, false);
+        pd pdVar = alertDialog$Builder.a;
+        pdVar.c0 = aiaVar;
+        pdVar.d0 = w0;
+        pdVar.e0 = -1;
+        alertDialog$Builder.m(i2, null);
+        alertDialog$Builder.a.U = ol.T2(pf6.a0(null, null, 2131753073, mhc.r(user), mhc.r(user)));
+        alertDialog$Builder.j(pf6.M0(2131753075, null), new md() { // from class: wha
+            @Override // md
+            public final void n(pd pdVar2, int i3) {
+                int i4 = i;
+                boolean p = ygc.h(i4).p();
+                boolean[] zArr3 = zArr2;
+                boolean[] zArr4 = zArr;
+                wu0 wu0Var2 = wu0Var;
+                if (!p) {
+                    new dq8((e) new yha(null), 12, false).show();
+                    if (zArr3[0] || zArr4[0]) {
+                        return;
+                    }
+                    zArr4[0] = true;
+                    wu0Var2.a(Boolean.TRUE, "cancelled");
+                    return;
+                }
+                zArr3[0] = true;
+                TLRPC.User user2 = user;
+                bia.e(context, i4, user2.id);
+                TL_bots.toggleUserEmojiStatusPermission toggleuseremojistatuspermission = new TL_bots.toggleUserEmojiStatusPermission();
+                toggleuseremojistatuspermission.bot = zg7.s1(i4).q1(user2);
+                toggleuseremojistatuspermission.enabled = true;
+                ConnectionsManager.getInstance(i4).sendRequest(toggleuseremojistatuspermission, new ts8(zArr4, wu0Var2, userFull));
+            }
+        });
+        alertDialog$Builder.g(pf6.M0(2131753074, null), null);
+        pd pdVar2 = alertDialog$Builder.a;
+        pdVar2.show();
+        pdVar2.setOnDismissListener(new k23(zArr2, zArr, context, i, user, wu0Var));
+    }
+
+    public static void c() {
+        Context context = a.b;
+        if (context != null) {
+            for (int i = 0; i < 4; i++) {
+                context.getSharedPreferences("botemojistatus_" + i, 0).edit().clear().apply();
+            }
+        }
+    }
+
+    public static boolean d(Activity activity, int i, long j) {
+        if (activity == null) {
+            return false;
+        }
+        return ny6.v("requested_", j, activity.getSharedPreferences("botemojistatus_" + i, 0), false);
+    }
+
+    public static void e(Context context, int i, long j) {
+        if (context == null) {
+            return;
+        }
+        context.getSharedPreferences("botemojistatus_" + i, 0).edit().putBoolean("requested_" + j, true).apply();
+    }
+
+    public static void f(final int i, final TLRPC.User user, long j, final int i2, final wu0 wu0Var) {
+        TLRPC.Document e = dm.e(i, j);
+        if (e != null) {
+            g(i, user, e, i2, new uha(wu0Var, e, (byte) 1));
+        } else {
+            dm.g(i).b(j, new am() { // from class: vha
+                @Override // am
+                public final void a(TLRPC.Document document) {
+                    ol.d3(new f01(i, user, document, i2, wu0Var));
+                }
+            });
+        }
+    }
+
+    public static void g(int i, TLRPC.User user, TLRPC.Document document, int i2, qic qicVar) {
+        SpannableStringBuilder T2;
+        if (document instanceof TLRPC.TL_documentEmpty) {
+            qicVar.a("SUGGESTED_EMOJI_INVALID");
+            return;
+        }
+        Context X = ol.X(LaunchActivity.H1);
+        if (X == null) {
+            X = a.b;
+        }
+        ConnectionsManager.getInstance(i).getCurrentTime();
+        TLRPC.User f = ygc.h(i).f();
+        boolean[] zArr = new boolean[1];
+        boolean[] zArr2 = new boolean[1];
+        if (i2 > 0) {
+            int i3 = i2 / 86400;
+            int i4 = (i2 - (86400 * i3)) / 3600;
+            int round = Math.round((r9 - (i4 * 3600)) / 60.0f);
+            StringBuilder sb = new StringBuilder();
+            if (i3 > 0) {
+                if (sb.length() > 0) {
+                    sb.append(" ");
+                }
+                sb.append(pf6.G(i3, "BotEmojiStatusSetRequestForDay", new Object[0]));
+            }
+            if (i4 > 0) {
+                if (sb.length() > 0) {
+                    sb.append(" ");
+                }
+                sb.append(pf6.G(i4, "BotEmojiStatusSetRequestForHour", new Object[0]));
+            }
+            if (round > 0) {
+                if (sb.length() > 0) {
+                    sb.append(" ");
+                }
+                sb.append(pf6.G(round, "BotEmojiStatusSetRequestForMinute", new Object[0]));
+            }
+            T2 = ol.T2(pf6.a0(null, null, 2131753070, mhc.r(user), sb));
+        } else {
+            T2 = ol.T2(pf6.a0(null, null, 2131753071, mhc.r(user)));
+        }
+        AlertDialog$Builder alertDialog$Builder = new AlertDialog$Builder(0, null, X);
+        aia aiaVar = new aia(f, document);
+        int i5 = xtb.L5;
+        int w0 = xtb.w0(null, i5, false);
+        pd pdVar = alertDialog$Builder.a;
+        pdVar.c0 = aiaVar;
+        pdVar.d0 = w0;
+        pdVar.e0 = -1;
+        alertDialog$Builder.m(i5, null);
+        alertDialog$Builder.a.U = T2;
+        alertDialog$Builder.j(pf6.M0(2131753076, null), new nn0(i, zArr2, document, i2, zArr, qicVar));
+        alertDialog$Builder.g(pf6.M0(2131752562, null), null);
+        pd pdVar2 = alertDialog$Builder.a;
+        pdVar2.show();
+        pdVar2.setOnDismissListener(new kf(zArr2, zArr, qicVar, (byte) 8));
     }
 }

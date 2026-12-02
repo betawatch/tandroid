@@ -1,61 +1,19 @@
 // default package
 
-import java.io.UnsupportedEncodingException;
-import java.nio.ByteBuffer;
-import org.telegram.tgnet.ConnectionsManager;
-
-/* compiled from: r8-map-id-f62e236920763c998eb624a0ee24bec0d616b5d14d253ce5ce80e1d3a8d76c43 */
+/* compiled from: r8-map-id-a1fbd2bd6d1f506293aad2a8b3024b9d8b92e90e827b38a0958e3a1a37fff2c9 */
 /* loaded from: classes.dex */
-public abstract class xve {
-    public static int a(byte b) {
-        return b < 0 ? b + ConnectionsManager.USE_IPV4_ONLY : b;
+public final class xve implements xv7 {
+    public static final xve a = new xve();
+
+    static {
+        utb.y(utb.q(uvd.class, utb.u(utb.q(uvd.class, utb.u(utb.q(uvd.class, new mud(1)), 2)), 3)));
     }
 
-    public static String b(ByteBuffer byteBuffer) {
-        byte[] bArr = new byte[4];
-        byteBuffer.get(bArr);
-        try {
-            return new String(bArr, "ISO-8859-1");
-        } catch (UnsupportedEncodingException e) {
-            rmb.h(e);
-            return null;
+    @Override // o54
+    public final /* synthetic */ void a(Object obj, Object obj2) {
+        if (obj != null) {
+            throw new ClassCastException();
         }
-    }
-
-    public static double c(ByteBuffer byteBuffer) {
-        byteBuffer.get(new byte[4]);
-        return (((((r0[0] << 24) & (-16777216)) | ((r0[1] << 16) & 16711680)) | ((r0[2] << 8) & 65280)) | (r0[3] & 255)) / 1.073741824E9d;
-    }
-
-    public static double d(ByteBuffer byteBuffer) {
-        byteBuffer.get(new byte[4]);
-        return (((((r0[0] << 24) & (-16777216)) | ((r0[1] << 16) & 16711680)) | ((r0[2] << 8) & 65280)) | (r0[3] & 255)) / 65536.0d;
-    }
-
-    public static float e(ByteBuffer byteBuffer) {
-        byteBuffer.get(new byte[2]);
-        return ((short) (((short) ((r0[0] << 8) & 65280)) | (r0[1] & 255))) / 256.0f;
-    }
-
-    public static int f(ByteBuffer byteBuffer) {
-        return a(byteBuffer.get()) + (a(byteBuffer.get()) << 8);
-    }
-
-    public static long g(ByteBuffer byteBuffer) {
-        long j = byteBuffer.getInt();
-        return j < 0 ? j + 4294967296L : j;
-    }
-
-    public static long h(ByteBuffer byteBuffer) {
-        long g = g(byteBuffer) << 32;
-        if (g >= 0) {
-            return g(byteBuffer) + g;
-        }
-        kk4.i("I don't know how to deal with UInt64! long is not sufficient and I don't want to use BigInt");
-        return 0L;
-    }
-
-    public static int i(ByteBuffer byteBuffer) {
-        return a(byteBuffer.get());
+        throw null;
     }
 }

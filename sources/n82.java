@@ -3,42 +3,9 @@
 import android.text.Editable;
 import java.util.ArrayList;
 import org.telegram.tgnet.TLRPC;
-import org.telegram.tgnet.tl.TL_iv;
 
-/* compiled from: r8-map-id-f62e236920763c998eb624a0ee24bec0d616b5d14d253ce5ce80e1d3a8d76c43 */
-/* loaded from: classes3.dex */
-public final /* synthetic */ class n82 implements n52, q22 {
-    public final /* synthetic */ w82 a;
-    public final /* synthetic */ j22 b;
-
-    public /* synthetic */ n82(w82 w82Var, j22 j22Var) {
-        this.a = w82Var;
-        this.b = j22Var;
-    }
-
-    @Override // n52
-    public final void b(TLRPC.MessageMedia messageMedia, int i, boolean z, int i2, long j) {
-        j22 j22Var = this.b;
-        if (messageMedia == null || messageMedia.geo == null) {
-            j22Var.W(true);
-            return;
-        }
-        TL_iv.pageBlockMap pageblockmap = new TL_iv.pageBlockMap();
-        pageblockmap.geo = messageMedia.geo;
-        pageblockmap.zoom = 15;
-        pageblockmap.w = 600;
-        pageblockmap.h = 400;
-        w82 w82Var = this.a;
-        w82Var.K.T1(pageblockmap);
-        w82Var.r0(true);
-        j22Var.W(true);
-    }
-
-    @Override // q22
-    public final void f(ArrayList arrayList, Editable editable, boolean z, int i, int i2, long j, boolean z2, long j2) {
-        if (!arrayList.isEmpty()) {
-            this.a.K.c2((z77) arrayList.get(0));
-        }
-        this.b.W(true);
-    }
+/* compiled from: r8-map-id-a1fbd2bd6d1f506293aad2a8b3024b9d8b92e90e827b38a0958e3a1a37fff2c9 */
+/* loaded from: classes2.dex */
+public interface n82 {
+    void a(TLRPC.MessageMedia messageMedia, Editable editable, om8 om8Var, ArrayList arrayList, boolean z, int i, long j);
 }

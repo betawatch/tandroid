@@ -1,36 +1,26 @@
 // default package
 
-/* compiled from: r8-map-id-f62e236920763c998eb624a0ee24bec0d616b5d14d253ce5ce80e1d3a8d76c43 */
-/* loaded from: classes2.dex */
-public final /* synthetic */ class gc1 implements Runnable {
-    public final /* synthetic */ byte a;
-    public final /* synthetic */ hc1 b;
-    public final /* synthetic */ boolean c;
+import org.telegram.tgnet.ConnectionsManager;
 
-    public /* synthetic */ gc1(hc1 hc1Var, boolean z, byte b) {
-        this.a = b;
-        this.b = hc1Var;
-        this.c = z;
+/* compiled from: r8-map-id-a1fbd2bd6d1f506293aad2a8b3024b9d8b92e90e827b38a0958e3a1a37fff2c9 */
+/* loaded from: classes.dex */
+public final class gc1 {
+    public final int a;
+    public final int b;
+    public final int c;
+    public boolean d;
+
+    public gc1(int i, int i2, int i3) {
+        this.a = i;
+        this.b = i2;
+        this.c = i3;
     }
 
-    @Override // java.lang.Runnable
-    public final void run() {
-        byte b = this.a;
-        boolean z = this.c;
-        hc1 hc1Var = this.b;
-        switch (b) {
-            case 0:
-                if (!z) {
-                    hc1Var.V0.setVisibility(8);
-                    break;
-                }
-                break;
-            default:
-                if (!z) {
-                    hc1Var.Z0.setVisibility(8);
-                    break;
-                }
-                break;
+    public final void a(String str) {
+        if (this.d) {
+            return;
         }
+        this.d = true;
+        ConnectionsManager.native_receivedCaptchaResult(this.a, this.b, this.c, str);
     }
 }

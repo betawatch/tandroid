@@ -1,26 +1,46 @@
 // default package
 
-/* compiled from: r8-map-id-f62e236920763c998eb624a0ee24bec0d616b5d14d253ce5ce80e1d3a8d76c43 */
-/* loaded from: classes2.dex */
-public final /* synthetic */ class fg2 implements Runnable {
-    public final /* synthetic */ byte a;
-    public final /* synthetic */ eh2 b;
+import java.util.concurrent.Executor;
 
-    public /* synthetic */ fg2(eh2 eh2Var, byte b) {
+/* compiled from: r8-map-id-a1fbd2bd6d1f506293aad2a8b3024b9d8b92e90e827b38a0958e3a1a37fff2c9 */
+/* loaded from: classes.dex */
+public final /* synthetic */ class fg2 implements Executor {
+    public final /* synthetic */ byte a;
+    public final /* synthetic */ Object b;
+
+    public /* synthetic */ fg2(Object obj, byte b) {
         this.a = b;
-        this.b = eh2Var;
+        this.b = obj;
     }
 
-    @Override // java.lang.Runnable
-    public final void run() {
+    @Override // java.util.concurrent.Executor
+    public final void execute(Runnable runnable) {
         byte b = this.a;
-        eh2 eh2Var = this.b;
+        Object obj = this.b;
         switch (b) {
             case 0:
-                eh2Var.u0();
+                ((uq3) obj).c(runnable);
+                break;
+            case 1:
+                ((tmb) obj).e(runnable);
+                break;
+            case 2:
+                ((h35) obj).post(runnable);
+                break;
+            case 3:
+                hic.X(((v17) obj).l, runnable);
+                break;
+            case 4:
+                ((n27) obj).m0(runnable);
+                break;
+            case 5:
+                ((p37) obj).R(runnable);
+                break;
+            case 6:
+                ((bx9) obj).b.post(runnable);
                 break;
             default:
-                eh2Var.getMessagesController().e3(0, eh2Var.N, true);
+                ((vq3) obj).postRunnable(runnable);
                 break;
         }
     }

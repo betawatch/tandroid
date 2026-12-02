@@ -1,44 +1,76 @@
 // default package
 
-import android.content.Context;
-import android.view.View;
-import java.util.ArrayList;
-import java.util.List;
+import android.animation.AnimatorSet;
+import android.animation.ValueAnimator;
+import android.view.GestureDetector;
+import android.view.MotionEvent;
+import java.security.SecureRandom;
+import org.telegram.messenger.Utilities;
 
-/* compiled from: r8-map-id-f62e236920763c998eb624a0ee24bec0d616b5d14d253ce5ce80e1d3a8d76c43 */
-/* loaded from: classes3.dex */
-public final class vv4 extends View {
-    public int a;
-    public final /* synthetic */ yv4 b;
+/* compiled from: r8-map-id-a1fbd2bd6d1f506293aad2a8b3024b9d8b92e90e827b38a0958e3a1a37fff2c9 */
+/* loaded from: classes2.dex */
+public final class vv4 implements GestureDetector.OnGestureListener {
+    public final /* synthetic */ byte a;
+    public final /* synthetic */ aw4 b;
 
-    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
-    public vv4(yv4 yv4Var, Context context) {
-        super(context);
-        this.b = yv4Var;
+    /* JADX WARN: Multi-variable type inference failed */
+    public vv4(aw4 aw4Var, int i) {
+        this.b = aw4Var;
+        this.a = i;
     }
 
-    @Override // android.view.View
-    public final void onMeasure(int i, int i2) {
-        int i3;
-        yv4 yv4Var = this.b;
-        lr0 lr0Var = yv4Var.e;
-        ArrayList arrayList = yv4Var.c0;
-        int size = View.MeasureSpec.getSize(i);
-        int i4 = this.a;
-        if (i4 != -1) {
-            setMeasuredDimension(size, i4);
-            return;
+    @Override // android.view.GestureDetector.OnGestureListener
+    public final boolean onDown(MotionEvent motionEvent) {
+        aw4 aw4Var = this.b;
+        ValueAnimator valueAnimator = aw4Var.d0;
+        if (valueAnimator != null) {
+            valueAnimator.removeAllListeners();
+            aw4Var.d0.cancel();
+            aw4Var.d0 = null;
         }
-        if (yv4Var.f0 == yv4.m0) {
-            i3 = arrayList.size();
-        } else {
-            List list = yv4Var.g0;
-            if (list != null) {
-                i3 = (yv4Var.e0 ? arrayList.size() : 0) + list.size() + (yv4Var.d0 ? 1 : 0);
-            } else {
-                i3 = 0;
-            }
+        AnimatorSet animatorSet = aw4Var.e0;
+        if (animatorSet != null) {
+            animatorSet.removeAllListeners();
+            aw4Var.e0.cancel();
+            aw4Var.e0 = null;
         }
-        setMeasuredDimension(size, Math.max(0, (gl.q.y - gl.M(62.0f)) - (((int) (((int) (size / lr0Var.J)) * yv4Var.P)) * ((int) Math.ceil(i3 / lr0Var.J)))));
+        ol.r(aw4Var.f0);
+        aw4Var.a = true;
+        return true;
+    }
+
+    @Override // android.view.GestureDetector.OnGestureListener
+    public final boolean onFling(MotionEvent motionEvent, MotionEvent motionEvent2, float f, float f2) {
+        return false;
+    }
+
+    @Override // android.view.GestureDetector.OnGestureListener
+    public final void onLongPress(MotionEvent motionEvent) {
+        this.b.g();
+    }
+
+    @Override // android.view.GestureDetector.OnGestureListener
+    public final boolean onScroll(MotionEvent motionEvent, MotionEvent motionEvent2, float f, float f2) {
+        qv4 qv4Var = this.b.b;
+        if (this.a == 4) {
+            qv4Var.d -= f * 0.5f;
+            qv4Var.i -= f2 * 0.05f;
+            return true;
+        }
+        qv4Var.d = (f * 0.5f) + qv4Var.d;
+        qv4Var.i = (f2 * 0.05f) + qv4Var.i;
+        return true;
+    }
+
+    @Override // android.view.GestureDetector.OnGestureListener
+    public final boolean onSingleTapUp(MotionEvent motionEvent) {
+        float measuredWidth = this.b.getMeasuredWidth() / 2.0f;
+        SecureRandom secureRandom = Utilities.b;
+        ol.e3(new uv4(this, ((measuredWidth - motionEvent.getX()) * (secureRandom.nextInt(30) + 40)) / measuredWidth, ((measuredWidth - motionEvent.getY()) * (secureRandom.nextInt(30) + 40)) / measuredWidth, (byte) 0), 16L);
+        return true;
+    }
+
+    @Override // android.view.GestureDetector.OnGestureListener
+    public final void onShowPress(MotionEvent motionEvent) {
     }
 }

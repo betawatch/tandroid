@@ -1,27 +1,26 @@
 // default package
 
-/* compiled from: r8-map-id-f62e236920763c998eb624a0ee24bec0d616b5d14d253ce5ce80e1d3a8d76c43 */
-/* loaded from: classes.dex */
-public final class w56 {
-    public static final String d;
-    public static final String e;
-    public static final String f;
-    public static final String g;
-    public final int a;
-    public final long b;
-    public final rea c;
+import android.view.View;
+import org.telegram.ui.LaunchActivity;
 
-    static {
-        String str = mhc.a;
-        d = "0";
-        e = "1";
-        f = "4";
-        g = "5";
+/* compiled from: r8-map-id-a1fbd2bd6d1f506293aad2a8b3024b9d8b92e90e827b38a0958e3a1a37fff2c9 */
+/* loaded from: classes2.dex */
+public final class w56 implements View.OnAttachStateChangeListener {
+    public final /* synthetic */ LaunchActivity a;
+
+    public w56(LaunchActivity launchActivity) {
+        this.a = launchActivity;
     }
 
-    public w56(int i, long j, rea reaVar) {
-        this.a = i;
-        this.b = j;
-        this.c = reaVar;
+    @Override // android.view.View.OnAttachStateChangeListener
+    public final void onViewAttachedToWindow(View view) {
+        LaunchActivity launchActivity = this.a;
+        launchActivity.getWindowManager().addCrossWindowBlurEnabledListener(launchActivity.d1);
+    }
+
+    @Override // android.view.View.OnAttachStateChangeListener
+    public final void onViewDetachedFromWindow(View view) {
+        LaunchActivity launchActivity = this.a;
+        launchActivity.getWindowManager().removeCrossWindowBlurEnabledListener(launchActivity.d1);
     }
 }

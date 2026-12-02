@@ -1,60 +1,26 @@
 // default package
 
-import android.view.ViewGroup;
-
-/* compiled from: r8-map-id-f62e236920763c998eb624a0ee24bec0d616b5d14d253ce5ce80e1d3a8d76c43 */
+/* compiled from: r8-map-id-a1fbd2bd6d1f506293aad2a8b3024b9d8b92e90e827b38a0958e3a1a37fff2c9 */
 /* loaded from: classes2.dex */
-public final class zla extends xo {
-    public final /* synthetic */ byte c;
-    public final /* synthetic */ Object d;
-    public final /* synthetic */ ViewGroup e;
+public final class zla extends m95 {
+    public final /* synthetic */ uoa Q;
 
-    public /* synthetic */ zla(ViewGroup viewGroup, Object obj, byte b) {
-        this.c = b;
-        this.e = viewGroup;
-        this.d = obj;
+    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
+    public zla(uoa uoaVar) {
+        super(3);
+        this.Q = uoaVar;
     }
 
-    @Override // xo
-    public final int i(int i) {
-        int i2;
-        int i3;
-        byte b = this.c;
-        ViewGroup viewGroup = this.e;
-        Object obj = this.d;
-        switch (b) {
-            case 0:
-                zma zmaVar = (zma) obj;
-                cc9 adapter = zmaVar.n.getAdapter();
-                foa foaVar = (foa) viewGroup;
-                zna znaVar = foaVar.L;
-                if (adapter == znaVar) {
-                    if (znaVar.d(i) == 2) {
-                        return zmaVar.r.J;
-                    }
-                    return 1;
-                }
-                if (foaVar.y1(adapter) == -1) {
-                    return 1;
-                }
-                ((coa) adapter).getClass();
-                return 1;
-            case 1:
-                tec tecVar = (tec) obj;
-                qec qecVar = ((vec) viewGroup).g3;
-                if (qecVar == null) {
-                    return tecVar.J;
-                }
-                hdc G = qecVar.G(i);
-                return (G == null || (i2 = G.v) == -1) ? tecVar.J : i2;
-            default:
-                tec tecVar2 = (tec) obj;
-                qec qecVar2 = ((vec) viewGroup).g3;
-                if (qecVar2 == null) {
-                    return tecVar2.J;
-                }
-                hdc G2 = qecVar2.G(i);
-                return (G2 == null || (i3 = G2.v) == -1) ? tecVar2.J : i3;
+    @Override // m95, v86, ad9
+    public final int n0(int i, dj2 dj2Var, md9 md9Var) {
+        if (this.Q.r1) {
+            i = 0;
         }
+        return super.n0(i, dj2Var, md9Var);
+    }
+
+    @Override // m95, v86, ad9
+    public final boolean x0() {
+        return false;
     }
 }

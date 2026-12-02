@@ -1,22 +1,31 @@
 // default package
 
-/* compiled from: r8-map-id-f62e236920763c998eb624a0ee24bec0d616b5d14d253ce5ce80e1d3a8d76c43 */
+import java.lang.ref.WeakReference;
+
+/* compiled from: r8-map-id-a1fbd2bd6d1f506293aad2a8b3024b9d8b92e90e827b38a0958e3a1a37fff2c9 */
 /* loaded from: classes.dex */
-public enum tbe implements lye {
-    b(0),
-    c(1),
-    d(2),
-    e(3);
+public final class tbe extends WeakReference {
+    public final int a;
 
-    public final byte a;
-
-    /* JADX WARN: Multi-variable type inference failed */
-    tbe(int i) {
-        this.a = i;
+    public tbe(Exception exc) {
+        super(exc, null);
+        this.a = System.identityHashCode(exc);
     }
 
-    @Override // java.lang.Enum
-    public final String toString() {
-        return "<" + tbe.class.getName() + '@' + Integer.toHexString(System.identityHashCode(this)) + " number=" + ((int) this.a) + " name=" + name() + '>';
+    public final boolean equals(Object obj) {
+        if (obj != null && obj.getClass() == tbe.class) {
+            if (this == obj) {
+                return true;
+            }
+            tbe tbeVar = (tbe) obj;
+            if (this.a == tbeVar.a && get() == tbeVar.get()) {
+                return true;
+            }
+        }
+        return false;
+    }
+
+    public final int hashCode() {
+        return this.a;
     }
 }

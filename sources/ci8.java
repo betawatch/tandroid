@@ -1,75 +1,76 @@
 // default package
 
-import android.webkit.JavascriptInterface;
+import android.animation.ValueAnimator;
+import android.content.Context;
+import android.widget.ImageView;
+import org.telegram.ui.PhotoViewer;
 
-/* compiled from: r8-map-id-f62e236920763c998eb624a0ee24bec0d616b5d14d253ce5ce80e1d3a8d76c43 */
+/* compiled from: r8-map-id-a1fbd2bd6d1f506293aad2a8b3024b9d8b92e90e827b38a0958e3a1a37fff2c9 */
 /* loaded from: classes2.dex */
-public final class ci8 {
-    public final /* synthetic */ ah8 a;
+public final class ci8 extends ImageView {
+    public static final /* synthetic */ int r = 0;
+    public int a;
+    public boolean b;
+    public boolean c;
+    public boolean d;
+    public mlc e;
+    public final j63 f;
+    public ValueAnimator h;
+    public final /* synthetic */ PhotoViewer n;
 
-    public ci8(ah8 ah8Var) {
-        this.a = ah8Var;
+    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
+    public ci8(Context context, PhotoViewer photoViewer) {
+        super(context);
+        this.n = photoViewer;
+        this.a = 0;
+        this.b = false;
+        this.c = false;
+        this.d = false;
+        this.f = j63.i;
+        setAlpha(0.0f);
     }
 
-    @JavascriptInterface
-    public void onPlayerError(String str) {
-        gl.d3(new xh7((Object) this, Integer.parseInt(str), (byte) 7));
-    }
-
-    @JavascriptInterface
-    public void onPlayerLoaded() {
-        gl.d3(new ai8(this, (byte) 0));
-    }
-
-    @JavascriptInterface
-    public void onPlayerNotifyBufferedPosition(float f) {
-        this.a.K = f;
-    }
-
-    @JavascriptInterface
-    public void onPlayerNotifyCurrentPosition(int i) {
-        this.a.J = i * 1000;
-    }
-
-    @JavascriptInterface
-    public void onPlayerNotifyDuration(int i) {
-        ah8 ah8Var = this.a;
-        ah8Var.I = i * 1000;
-        String str = ah8Var.s;
-        if (str != null) {
-            ah8Var.g(str);
-            ah8Var.s = null;
-        }
-    }
-
-    @JavascriptInterface
-    public void onPlayerStateChange(String str) {
-        int i;
-        int parseInt = Integer.parseInt(str);
-        ah8 ah8Var = this.a;
-        boolean z = ah8Var.H;
-        boolean z2 = false;
-        byte b = 1;
-        ah8Var.H = parseInt == 1 || parseInt == 3;
-        ah8Var.a(z);
-        if (parseInt != 0) {
-            if (parseInt != 1) {
-                i = 2;
-                if (parseInt == 2) {
-                    i = 3;
-                } else if (parseInt != 3) {
-                    i = 1;
-                }
-            } else {
-                i = 3;
+    public final void a() {
+        PhotoViewer photoViewer = this.n;
+        mlc mlcVar = photoViewer.G2;
+        if (mlcVar == null || mlcVar.U() == -9223372036854775807L) {
+            ValueAnimator valueAnimator = this.h;
+            if (valueAnimator != null) {
+                valueAnimator.cancel();
+                this.h = null;
             }
-            z2 = true;
-        } else {
-            i = 4;
+            setAlpha(0.0f);
+            return;
         }
-        if (i == 3 && ah8Var.h.getVisibility() != 4) {
-            gl.e3(new ai8(this, b), 300L);
+        long max = Math.max(0L, photoViewer.G2.U() - photoViewer.G2.S());
+        float max2 = 1.0f - Math.max(Math.min(max / 250.0f, 1.0f), 0.0f);
+        if (max2 <= 0.0f) {
+            ValueAnimator valueAnimator2 = this.h;
+            if (valueAnimator2 != null) {
+                valueAnimator2.cancel();
+                this.h = null;
+            }
+            setAlpha(0.0f);
+            return;
         }
-        gl.d3(new zu6(this, z2, i, b));
+        boolean c0 = photoViewer.G2.c0();
+        ValueAnimator valueAnimator3 = this.h;
+        if (!c0) {
+            if (valueAnimator3 != null) {
+                valueAnimator3.cancel();
+                this.h = null;
+            }
+            setAlpha(max2);
+            return;
+        }
+        if (valueAnimator3 == null) {
+            ValueAnimator ofFloat = ValueAnimator.ofFloat(max2, 1.0f);
+            this.h = ofFloat;
+            ofFloat.addUpdateListener(new mt7(this, (byte) 11));
+            this.h.setDuration(max);
+            this.h.setInterpolator(this.f);
+            this.h.start();
+            setAlpha(max2);
+        }
     }
 }

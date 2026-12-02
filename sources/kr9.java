@@ -1,49 +1,98 @@
 // default package
 
-import android.animation.Animator;
-import android.animation.AnimatorListenerAdapter;
+import android.content.Context;
+import android.view.MotionEvent;
+import android.widget.FrameLayout;
+import org.telegram.tgnet.tl.TL_iv;
 
-/* compiled from: r8-map-id-f62e236920763c998eb624a0ee24bec0d616b5d14d253ce5ce80e1d3a8d76c43 */
-/* loaded from: classes2.dex */
-public final class kr9 extends AnimatorListenerAdapter {
-    public final /* synthetic */ byte a;
-    public final /* synthetic */ lr9 b;
+/* compiled from: r8-map-id-a1fbd2bd6d1f506293aad2a8b3024b9d8b92e90e827b38a0958e3a1a37fff2c9 */
+/* loaded from: classes3.dex */
+public final class kr9 extends FrameLayout {
+    public final nl9 a;
+    public TL_iv.pageTableCell b;
 
-    public /* synthetic */ kr9(lr9 lr9Var, byte b) {
-        this.a = b;
-        this.b = lr9Var;
+    public kr9(Context context, stb stbVar) {
+        super(context);
+        nl9 nl9Var = new nl9(context, stbVar);
+        this.a = nl9Var;
+        nl9Var.setTextSize(1, Math.max(8, mka.R0 - 2));
+        nl9Var.setAllowNewlines(true);
+        setCompact(false);
+        addView(nl9Var, tye.e(-1, -2, 51));
     }
 
-    @Override // android.animation.AnimatorListenerAdapter, android.animation.Animator.AnimatorListener
-    public final void onAnimationEnd(Animator animator) {
-        byte b = this.a;
-        lr9 lr9Var = this.b;
-        switch (b) {
-            case 0:
-                if (lr9Var.h != null) {
-                    lr9Var.h = null;
-                    lr9Var.e = 0.0f;
-                    lr9Var.g();
-                    lr9Var.n.e();
-                    xj3 xj3Var = lr9Var.a;
-                    if (xj3Var != null) {
-                        xj3Var.onPause();
-                        lr9Var.a.onFragmentDestroy();
-                        lr9Var.removeAllViews();
-                        lr9Var.a = null;
-                        or7.e().k(or7.u4, new Object[0]);
-                    }
-                    lr9Var.d(false);
-                    break;
-                }
-                break;
-            default:
-                if (lr9Var.h != null) {
-                    lr9Var.h = null;
-                    lr9Var.d(true);
-                    break;
-                }
-                break;
+    public final void a() {
+        nl9 nl9Var = this.a;
+        FrameLayout.LayoutParams layoutParams = (FrameLayout.LayoutParams) nl9Var.getLayoutParams();
+        TL_iv.pageTableCell pagetablecell = this.b;
+        int i = pagetablecell.align_right ? 5 : pagetablecell.align_center ? 1 : 3;
+        layoutParams.gravity = pagetablecell.valign_middle ? i | 16 : pagetablecell.valign_bottom ? i | 80 : i | 48;
+        nl9Var.setLayoutParams(layoutParams);
+        TL_iv.pageTableCell pagetablecell2 = this.b;
+        nl9Var.setGravity(pagetablecell2.align_right ? 53 : pagetablecell2.align_center ? 49 : 51);
+        nl9Var.setTypeface(null);
+    }
+
+    /* JADX WARN: Code restructure failed: missing block: B:6:0x001e, code lost:
+    
+        if ((wr9.q(0, r0.length(), r0) & 1) == 0) goto L8;
+     */
+    /*
+        Code decompiled incorrectly, please refer to instructions dump.
+    */
+    public final void b(TL_iv.pageTableCell pagetablecell) {
+        boolean z;
+        this.b = pagetablecell;
+        a();
+        CharSequence h = xob.h(pagetablecell);
+        if (pagetablecell.header) {
+            z = true;
+            if (h.length() != 0) {
+            }
+            nl9 nl9Var = this.a;
+            nl9Var.setAutoBold(z);
+            nl9Var.setTextSilently(sx3.m(h, nl9Var.getPaint().getFontMetricsInt(), false, null, 0));
+            nl9Var.f();
         }
+        z = false;
+        nl9 nl9Var2 = this.a;
+        nl9Var2.setAutoBold(z);
+        nl9Var2.setTextSilently(sx3.m(h, nl9Var2.getPaint().getFontMetricsInt(), false, null, 0));
+        nl9Var2.f();
+    }
+
+    @Override // android.view.ViewGroup, android.view.View
+    public final boolean dispatchTouchEvent(MotionEvent motionEvent) {
+        nl9 nl9Var = this.a;
+        if (nl9Var.getVisibility() == 0 && motionEvent.getActionMasked() != 3) {
+            float x = motionEvent.getX();
+            float y = motionEvent.getY();
+            boolean z = x >= ((float) nl9Var.getLeft()) && x < ((float) nl9Var.getRight());
+            boolean z2 = y < ((float) nl9Var.getTop()) || y >= ((float) nl9Var.getBottom());
+            if (z && z2 && nl9Var.getHeight() > 0) {
+                float max = Math.max(0.0f, Math.min(y - nl9Var.getTop(), nl9Var.getHeight() - 1));
+                MotionEvent obtain = MotionEvent.obtain(motionEvent);
+                obtain.setLocation(x - nl9Var.getLeft(), max);
+                boolean onTouchEvent = nl9Var.onTouchEvent(obtain);
+                obtain.recycle();
+                return onTouchEvent;
+            }
+        }
+        return super.dispatchTouchEvent(motionEvent);
+    }
+
+    public void setCompact(boolean z) {
+        nl9 nl9Var = this.a;
+        if (z) {
+            nl9Var.setPadding(ol.M(5.0f), ol.M(5.0f), ol.M(5.0f), ol.M(5.0f));
+            nl9Var.setMinHeight(ol.M(18.0f));
+        } else {
+            nl9Var.setPadding(ol.M(12.0f), ol.M(8.0f), ol.M(12.0f), ol.M(9.0f));
+            nl9Var.setMinHeight(ol.M(36.0f));
+        }
+    }
+
+    public void setLocked(boolean z) {
+        this.a.setLocked(z);
     }
 }

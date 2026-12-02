@@ -1,90 +1,71 @@
 // default package
 
-import android.content.Context;
-import android.graphics.Canvas;
-import android.view.MotionEvent;
-import android.view.View;
+import android.animation.ValueAnimator;
 import android.view.ViewGroup;
-import android.widget.FrameLayout;
+import java.io.Serializable;
 
-/* compiled from: r8-map-id-f62e236920763c998eb624a0ee24bec0d616b5d14d253ce5ce80e1d3a8d76c43 */
+/* compiled from: r8-map-id-a1fbd2bd6d1f506293aad2a8b3024b9d8b92e90e827b38a0958e3a1a37fff2c9 */
 /* loaded from: classes2.dex */
-public abstract class h54 extends FrameLayout {
-    public boolean a;
-    public final g54 b;
-    public boolean c;
-    public float d;
-    public float e;
-    public boolean f;
+public final /* synthetic */ class h54 implements ValueAnimator.AnimatorUpdateListener {
+    public final /* synthetic */ byte a;
+    public final /* synthetic */ int b;
+    public final /* synthetic */ Object c;
+    public final /* synthetic */ Object d;
 
-    public h54(Context context, g54 g54Var) {
-        super(context);
-        this.b = g54Var;
+    public /* synthetic */ h54(vma vmaVar, int i, yla ylaVar) {
+        this.a = (byte) 3;
+        this.c = vmaVar;
+        this.b = i;
+        this.d = ylaVar;
     }
 
-    @Override // android.view.ViewGroup
-    public final boolean drawChild(Canvas canvas, View view, long j) {
-        if (this.a && (view instanceof k89)) {
-            return true;
+    @Override // android.animation.ValueAnimator.AnimatorUpdateListener
+    public final void onAnimationUpdate(ValueAnimator valueAnimator) {
+        byte b = this.a;
+        Object obj = this.d;
+        int i = this.b;
+        Object obj2 = this.c;
+        switch (b) {
+            case 0:
+                j54 j54Var = (j54) obj2;
+                float[] fArr = (float[]) obj;
+                float floatValue = ((Float) valueAnimator.getAnimatedValue()).floatValue();
+                int i2 = 0;
+                while (i2 < 3) {
+                    j54Var.f[i2] = ol.S1(fArr[i2], i2 == i ? 1.0f : 0.0f, floatValue);
+                    i2++;
+                }
+                j54Var.a();
+                break;
+            case 1:
+                t26 t26Var = (t26) obj2;
+                t26Var.E1.a = lo2.f(((Float) valueAnimator.getAnimatedValue()).floatValue(), ((Integer) obj).intValue(), i);
+                p26 p26Var = t26Var.W0;
+                if (p26Var != null) {
+                    p26Var.invalidate();
+                    break;
+                }
+                break;
+            case 2:
+                c28 c28Var = (c28) obj2;
+                c28Var.u1.a = lo2.f(((Float) valueAnimator.getAnimatedValue()).floatValue(), ((Integer) obj).intValue(), i);
+                y18 y18Var = c28Var.N0;
+                if (y18Var != null) {
+                    y18Var.invalidate();
+                    break;
+                }
+                break;
+            default:
+                ((vma) obj2).e.S1.put(i, (Float) valueAnimator.getAnimatedValue());
+                ((yla) obj).invalidate();
+                break;
         }
-        return super.drawChild(canvas, view, j);
     }
 
-    @Override // android.view.ViewGroup
-    public final void measureChildWithMargins(View view, int i, int i2, int i3, int i4) {
-        if (!(view instanceof xqb)) {
-            super.measureChildWithMargins(view, i, i2, i3, i4);
-            return;
-        }
-        ViewGroup.MarginLayoutParams marginLayoutParams = (ViewGroup.MarginLayoutParams) view.getLayoutParams();
-        view.measure(ViewGroup.getChildMeasureSpec(i, getPaddingRight() + getPaddingLeft() + marginLayoutParams.leftMargin + marginLayoutParams.rightMargin + i2, marginLayoutParams.width), 0);
-    }
-
-    @Override // android.view.View
-    public final boolean onTouchEvent(MotionEvent motionEvent) {
-        g54 g54Var = this.b;
-        o54 E = g54Var.E();
-        if (E == null) {
-            return false;
-        }
-        if (motionEvent.getPointerCount() != 1) {
-            E.n = false;
-            E.r = true;
-            this.c = false;
-            this.f = true;
-            invalidate();
-            return true;
-        }
-        int actionMasked = motionEvent.getActionMasked();
-        if (actionMasked == 0) {
-            this.c = false;
-            E.n = false;
-            E.r = false;
-            this.d = motionEvent.getX();
-            this.e = motionEvent.getY();
-            this.f = false;
-            return true;
-        }
-        if (!this.f && actionMasked == 2) {
-            float x = motionEvent.getX();
-            float y = motionEvent.getY();
-            if (this.c || aze.a(x, y, this.d, this.e) > gl.e) {
-                this.c = true;
-                E.n = true;
-                E.e(x - this.d, y - this.e);
-                this.d = x;
-                this.e = y;
-                return true;
-            }
-        } else if (actionMasked == 1 || actionMasked == 3) {
-            E.n = false;
-            E.r = true;
-            if (!this.c) {
-                g54Var.h();
-            }
-            invalidate();
-            return false;
-        }
-        return true;
+    public /* synthetic */ h54(ViewGroup viewGroup, Serializable serializable, int i, byte b) {
+        this.a = b;
+        this.c = viewGroup;
+        this.d = serializable;
+        this.b = i;
     }
 }

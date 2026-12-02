@@ -1,36 +1,36 @@
 // default package
 
-/* compiled from: r8-map-id-f62e236920763c998eb624a0ee24bec0d616b5d14d253ce5ce80e1d3a8d76c43 */
+/* compiled from: r8-map-id-a1fbd2bd6d1f506293aad2a8b3024b9d8b92e90e827b38a0958e3a1a37fff2c9 */
 /* loaded from: classes.dex */
-public abstract class d2 implements oy2 {
-    public final py2 a;
+public abstract class d2 implements hz2 {
+    public final iz2 a;
 
-    public d2(py2 py2Var) {
-        this.a = py2Var;
+    public d2(iz2 iz2Var) {
+        this.a = iz2Var;
     }
 
-    @Override // qy2
-    public final Object fold(Object obj, gu4 gu4Var) {
-        return gu4Var.invoke(obj, this);
+    @Override // jz2
+    public final Object fold(Object obj, av4 av4Var) {
+        return av4Var.invoke(obj, this);
     }
 
-    @Override // qy2
-    public oy2 get(py2 py2Var) {
-        return lje.a(this, py2Var);
+    @Override // jz2
+    public hz2 get(iz2 iz2Var) {
+        return kke.a(this, iz2Var);
     }
 
-    @Override // oy2
-    public final py2 getKey() {
+    @Override // hz2
+    public final iz2 getKey() {
         return this.a;
     }
 
-    @Override // qy2
-    public qy2 minusKey(py2 py2Var) {
-        return lje.b(this, py2Var);
+    @Override // jz2
+    public jz2 minusKey(iz2 iz2Var) {
+        return kke.b(this, iz2Var);
     }
 
-    @Override // qy2
-    public final qy2 plus(qy2 qy2Var) {
-        return lje.c(this, qy2Var);
+    @Override // jz2
+    public final jz2 plus(jz2 jz2Var) {
+        return kke.c(this, jz2Var);
     }
 }

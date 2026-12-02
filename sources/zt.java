@@ -1,20 +1,55 @@
 // default package
 
-import android.animation.Animator;
-import android.animation.AnimatorListenerAdapter;
+import android.content.Context;
+import android.net.Uri;
+import org.telegram.tgnet.RequestDelegate;
+import org.telegram.tgnet.TLObject;
+import org.telegram.tgnet.TLRPC;
 import org.telegram.ui.o;
 
-/* compiled from: r8-map-id-f62e236920763c998eb624a0ee24bec0d616b5d14d253ce5ce80e1d3a8d76c43 */
+/* compiled from: r8-map-id-a1fbd2bd6d1f506293aad2a8b3024b9d8b92e90e827b38a0958e3a1a37fff2c9 */
 /* loaded from: classes2.dex */
-public final class zt extends AnimatorListenerAdapter {
-    public final /* synthetic */ o a;
+public final /* synthetic */ class zt implements RequestDelegate {
+    public final /* synthetic */ byte a = 1;
+    public final /* synthetic */ int b;
+    public final /* synthetic */ boolean c;
+    public final /* synthetic */ Object d;
+    public final /* synthetic */ Object e;
+    public final /* synthetic */ Object f;
+    public final /* synthetic */ Object g;
 
-    public zt(o oVar) {
-        this.a = oVar;
+    public /* synthetic */ zt(j11 j11Var, pd[] pdVarArr, int i, Uri uri, Context context, boolean z) {
+        this.d = j11Var;
+        this.e = pdVarArr;
+        this.b = i;
+        this.f = uri;
+        this.g = context;
+        this.c = z;
     }
 
-    @Override // android.animation.AnimatorListenerAdapter, android.animation.Animator.AnimatorListener
-    public final void onAnimationEnd(Animator animator) {
-        gl.d3(new c1(this, (byte) 20));
+    @Override // org.telegram.tgnet.RequestDelegate
+    public final void run(TLObject tLObject, TLRPC.TL_error tL_error) {
+        byte b = this.a;
+        Object obj = this.g;
+        Object obj2 = this.f;
+        Object obj3 = this.e;
+        Object obj4 = this.d;
+        switch (b) {
+            case 0:
+                ol.d3(new qt((o) obj4, tLObject, this.b, (TLRPC.WebPage) obj3, (t87) obj2, this.c, (String) obj));
+                break;
+            default:
+                ol.d3(new qt((j11) obj4, (pd[]) obj3, tLObject, this.b, (Uri) obj2, (Context) obj, this.c));
+                break;
+        }
+    }
+
+    public /* synthetic */ zt(o oVar, int i, TLRPC.WebPage webPage, t87 t87Var, boolean z, String str) {
+        this.d = oVar;
+        this.b = i;
+        this.e = webPage;
+        this.f = t87Var;
+        this.c = z;
+        this.g = str;
     }
 }

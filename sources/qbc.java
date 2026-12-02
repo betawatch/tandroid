@@ -1,39 +1,44 @@
 // default package
 
-import org.telegram.tgnet.TLObject;
+import android.content.Context;
+import android.text.TextUtils;
+import org.telegram.tgnet.ConnectionsManager;
 
-/* compiled from: r8-map-id-f62e236920763c998eb624a0ee24bec0d616b5d14d253ce5ce80e1d3a8d76c43 */
-/* loaded from: classes.dex */
-public final class qbc {
-    public final String a;
-    public final int b;
-    public final short c;
-    public int d;
-    public String e;
+/* compiled from: r8-map-id-a1fbd2bd6d1f506293aad2a8b3024b9d8b92e90e827b38a0958e3a1a37fff2c9 */
+/* loaded from: classes2.dex */
+public final class qbc extends n1a {
+    public final /* synthetic */ bcc f;
 
-    /* JADX WARN: Multi-variable type inference failed */
-    public qbc(int i, int i2, int i3) {
-        this.a = i != Integer.MIN_VALUE ? pp1.n(i, "/") : "";
-        this.b = i2;
-        this.c = i3;
-        this.d = TLObject.FLAG_31;
-        this.e = "";
+    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
+    public qbc(bcc bccVar, Context context, stb stbVar) {
+        super(context, 14.0f, stbVar);
+        this.f = bccVar;
     }
 
-    public final void a() {
-        int i = this.d;
-        this.d = i == Integer.MIN_VALUE ? this.b : i + this.c;
-        this.e = this.a + this.d;
-    }
-
-    public final void b() {
-        if (this.d != Integer.MIN_VALUE) {
-            return;
+    @Override // n1a
+    public final void a(String str) {
+        uab uabVar = this.f.w;
+        tab tabVar = uabVar.T;
+        int i = uabVar.c;
+        if (uabVar.O != 0) {
+            ConnectionsManager.getInstance(i).cancelRequest(uabVar.O, true);
+            uabVar.O = 0;
         }
-        rmb.g("generateNewId() must be called before retrieving ids.");
-    }
-
-    public qbc(int i, int i2) {
-        this(TLObject.FLAG_31, i, i2);
+        if (uabVar.P != 0) {
+            ConnectionsManager.getInstance(i).cancelRequest(uabVar.P, true);
+            uabVar.P = 0;
+        }
+        if (TextUtils.isEmpty(str)) {
+            uabVar.S = null;
+            uabVar.G.clear();
+            uabVar.J.clear();
+            uabVar.F.clear();
+            uabVar.e.b(false);
+            uabVar.f();
+        } else {
+            uabVar.S = str.toLowerCase();
+        }
+        ol.r(tabVar);
+        ol.e3(tabVar, 300L);
     }
 }

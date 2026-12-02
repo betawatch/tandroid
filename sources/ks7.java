@@ -1,32 +1,20 @@
 // default package
 
-import android.os.Bundle;
+import android.app.Notification;
+import android.graphics.drawable.Icon;
 
-/* compiled from: r8-map-id-f62e236920763c998eb624a0ee24bec0d616b5d14d253ce5ce80e1d3a8d76c43 */
+/* compiled from: r8-map-id-a1fbd2bd6d1f506293aad2a8b3024b9d8b92e90e827b38a0958e3a1a37fff2c9 */
 /* loaded from: classes.dex */
 public abstract class ks7 {
-    public bs7 a;
-    public CharSequence b;
-    public CharSequence c;
-    public boolean d = false;
-
-    public void a(Bundle bundle) {
-        if (this.d) {
-            bundle.putCharSequence("android.summaryText", this.c);
-        }
-        CharSequence charSequence = this.b;
-        if (charSequence != null) {
-            bundle.putCharSequence("android.title.big", charSequence);
-        }
-        String c = c();
-        if (c != null) {
-            bundle.putString("androidx.core.app.extra.COMPAT_TEMPLATE", c);
-        }
+    public static void a(Notification.BigPictureStyle bigPictureStyle, Icon icon) {
+        bigPictureStyle.bigPicture(icon);
     }
 
-    public abstract void b(c41 c41Var);
+    public static void b(Notification.BigPictureStyle bigPictureStyle, CharSequence charSequence) {
+        bigPictureStyle.setContentDescription(charSequence);
+    }
 
-    public String c() {
-        return null;
+    public static void c(Notification.BigPictureStyle bigPictureStyle, boolean z) {
+        bigPictureStyle.showBigPictureWhenCollapsed(z);
     }
 }

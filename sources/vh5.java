@@ -1,57 +1,41 @@
 // default package
 
-import android.app.Activity;
-import android.graphics.PorterDuff;
-import android.widget.FrameLayout;
-import android.widget.ImageView;
-import android.widget.TextView;
-import java.util.ArrayList;
-import org.telegram.messenger.beta.R;
+/* compiled from: r8-map-id-a1fbd2bd6d1f506293aad2a8b3024b9d8b92e90e827b38a0958e3a1a37fff2c9 */
+/* loaded from: classes.dex */
+public final class vh5 {
+    public final v7c a;
+    public boolean b;
+    public boolean c;
+    public boolean d;
+    public int e;
+    public int f;
+    public long g;
+    public long h;
 
-/* compiled from: r8-map-id-f62e236920763c998eb624a0ee24bec0d616b5d14d253ce5ce80e1d3a8d76c43 */
-/* loaded from: classes2.dex */
-public final class vh5 extends FrameLayout {
-    public final int a;
-    public final atb b;
-    public ArrayList c;
-    public final FrameLayout d;
-    public final vec e;
-    public final qec f;
-    public vhc h;
-
-    public vh5(int i, atb atbVar, Activity activity) {
-        super(activity);
-        this.a = i;
-        this.b = atbVar;
-        vec vecVar = new vec(activity, i, 0, false, new ew4((Object) this, (byte) 11), new uh5(this), new uh5(this), atbVar);
-        this.e = vecVar;
-        vecVar.setClipToPadding(false);
-        qec qecVar = (qec) vecVar.getAdapter();
-        this.f = qecVar;
-        qecVar.r = false;
-        addView(vecVar, -1, -1);
-        FrameLayout frameLayout = new FrameLayout(activity);
-        this.d = frameLayout;
-        ImageView imageView = new ImageView(activity);
-        int i2 = etb.m6;
-        cub.s(imageView, i2, atbVar, PorterDuff.Mode.MULTIPLY);
-        imageView.setScaleType(ImageView.ScaleType.CENTER);
-        imageView.setImageResource(R.drawable.large_hashtags);
-        frameLayout.addView(imageView, vxe.e(56, 56, 49));
-        TextView textView = new TextView(activity);
-        cub.X(textView, i2, atbVar);
-        textView.setText(ue6.M0(2131749099, null));
-        textView.setGravity(17);
-        frameLayout.addView(textView, vxe.d(-2, -2.0f, 81, 0.0f, 56.0f, 0.0f, 0.0f));
-        addView(frameLayout, vxe.e(210, -2, 17));
-        vecVar.setEmptyView(frameLayout);
+    public vh5(v7c v7cVar) {
+        this.a = v7cVar;
     }
 
-    public void setOnHashtagClickListener(vhc vhcVar) {
-        this.h = vhcVar;
+    public final void a(int i, int i2, byte[] bArr) {
+        if (this.c) {
+            int i3 = this.f;
+            int i4 = (i + 1) - i3;
+            if (i4 >= i2) {
+                this.f = (i2 - i) + i3;
+            } else {
+                this.d = ((bArr[i4] & 192) >> 6) == 0;
+                this.c = false;
+            }
+        }
     }
 
-    public void setOnScrollListener(pc9 pc9Var) {
-        this.e.j(pc9Var);
+    public final void b(int i, long j, boolean z) {
+        w2f.p(this.h != -9223372036854775807L);
+        if (this.e == 182 && z && this.b) {
+            this.a.a(this.h, this.d ? 1 : 0, (int) (j - this.g), i, null);
+        }
+        if (this.e != 179) {
+            this.g = j;
+        }
     }
 }

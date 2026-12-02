@@ -1,144 +1,68 @@
 // default package
 
-import android.content.Context;
-import android.view.View;
-import android.view.ViewGroup;
-import java.util.ArrayList;
+import android.text.SpannableStringBuilder;
+import android.text.TextPaint;
+import android.text.TextUtils;
 
-/* compiled from: r8-map-id-f62e236920763c998eb624a0ee24bec0d616b5d14d253ce5ce80e1d3a8d76c43 */
+/* compiled from: r8-map-id-a1fbd2bd6d1f506293aad2a8b3024b9d8b92e90e827b38a0958e3a1a37fff2c9 */
 /* loaded from: classes2.dex */
-public final class wi4 extends pb9 {
-    public final Context r;
-    public final vi4 s = new vi4(this);
-    public final /* synthetic */ zi4 w;
+public final class wi4 {
+    public int a;
+    public CharSequence b;
+    public int c;
+    public int d;
+    public boolean e;
+    public boolean f;
+    public boolean g;
+    public final /* synthetic */ aj4 h;
 
-    public wi4(zi4 zi4Var, Context context) {
-        this.w = zi4Var;
-        this.r = context;
+    public wi4(aj4 aj4Var, int i, CharSequence charSequence, boolean z) {
+        this.h = aj4Var;
+        this.a = i;
+        this.b = charSequence;
+        this.g = z;
     }
 
-    @Override // cb9
-    public final String F(int i) {
-        return null;
-    }
-
-    @Override // cb9
-    public final void G(ub9 ub9Var, float f, int[] iArr) {
-        iArr[0] = 0;
-        iArr[1] = 0;
-    }
-
-    @Override // pb9
-    public final int M(int i) {
-        zi4 zi4Var = this.w;
-        ArrayList arrayList = zi4Var.n;
-        if (i < arrayList.size()) {
-            return ((ArrayList) zi4Var.r.get(arrayList.get(i))).size() + (i == 0 ? 0 : 1);
-        }
-        return 1;
-    }
-
-    @Override // pb9
-    public final Object O(int i, int i2) {
-        return null;
-    }
-
-    @Override // pb9
-    public final int P(int i, int i2) {
-        if (i < this.w.n.size()) {
-            return (i == 0 || i2 != 0) ? 1 : 0;
-        }
-        return 2;
-    }
-
-    @Override // pb9
-    public final int R() {
-        zi4 zi4Var = this.w;
-        ArrayList arrayList = zi4Var.n;
-        int i = 0;
-        if (zi4Var.f.isEmpty() || (arrayList.isEmpty() && zi4Var.N)) {
-            return 0;
-        }
-        int size = arrayList.size();
-        if (!arrayList.isEmpty() && !zi4Var.O) {
-            i = 1;
-        }
-        return size + i;
-    }
-
-    @Override // pb9
-    public final View T(int i, View view) {
-        ArrayList arrayList = this.w.n;
-        if (view == null) {
-            view = new m85(this.r, null);
-            view.setBackgroundColor(etb.w0(null, etb.e7, false) & (-218103809));
-        }
-        if (i == 0) {
-            view.setAlpha(0.0f);
-            return view;
-        }
-        if (i < arrayList.size()) {
-            view.setAlpha(1.0f);
-            ((m85) view).setText(ue6.e0(((z77) ((ArrayList) r0.r.get((String) arrayList.get(i))).get(0)).k.date, false));
-        }
-        return view;
-    }
-
-    @Override // pb9
-    public final boolean V(int i, int i2, zc9 zc9Var) {
-        return true;
-    }
-
-    @Override // pb9
-    public final void W(int i, int i2, zc9 zc9Var) {
-        zi4 zi4Var = this.w;
-        ArrayList arrayList = zi4Var.n;
-        int i3 = zc9Var.f;
-        View view = zc9Var.a;
-        if (i3 != 2) {
-            ArrayList arrayList2 = (ArrayList) zi4Var.r.get((String) arrayList.get(i));
-            int i4 = zc9Var.f;
-            boolean z = false;
-            if (i4 == 0) {
-                ((m85) view).setText(ue6.e0(((z77) arrayList2.get(0)).k.date, false));
-                return;
+    public final int a(boolean z) {
+        int i;
+        int i2;
+        CharSequence charSequence = this.b;
+        aj4 aj4Var = this.h;
+        int ceil = (int) Math.ceil(fk5.h(charSequence, aj4Var.b));
+        this.c = ceil;
+        int i3 = 0;
+        if (z) {
+            i = aj4Var.K.u(this.a);
+            if (i < 0) {
+                i = 0;
             }
-            if (i4 == 1) {
-                if (i != 0) {
-                    i2--;
-                }
-                bka bkaVar = (bka) view;
-                z77 z77Var = (z77) arrayList2.get(i2);
-                boolean z2 = bkaVar.getMessage() != null && bkaVar.getMessage().e1() == z77Var.e1();
-                if (i2 != arrayList2.size() - 1 || (i == arrayList.size() - 1 && zi4Var.N)) {
-                    z = true;
-                }
-                bkaVar.E = z;
-                bkaVar.e();
-                bkaVar.c0 = z77Var;
-                bkaVar.requestLayout();
-                bkaVar.getViewTreeObserver().addOnPreDrawListener(new n42(this, bkaVar, z77Var, z2, (byte) 4));
+            if (z) {
+                this.d = i;
             }
-        }
-    }
-
-    /* JADX WARN: Multi-variable type inference failed */
-    @Override // cc9
-    public final zc9 x(ViewGroup viewGroup, int i) {
-        m85 m85Var;
-        Context context = this.r;
-        if (i == 0) {
-            m85Var = new m85(context, null);
-        } else if (i != 1) {
-            rm4 rm4Var = new rm4(context, null);
-            rm4Var.setViewType(5);
-            rm4Var.setIsSingleCell(true);
-            m85Var = rm4Var;
         } else {
-            bka bkaVar = new bka(1, null, context);
-            bkaVar.setDelegate(this.s);
-            m85Var = bkaVar;
+            i = this.d;
         }
-        return rw6.h(m85Var, m85Var, -1, -2);
+        if (i > 0) {
+            i2 = ol.M(-2.0f) + ol.M(10.0f) + Math.max(ol.M(7.333f), (int) Math.ceil(aj4Var.c.measureText(String.format("%d", Integer.valueOf(i)))));
+        } else {
+            if (!this.e && aj4Var.n) {
+                i3 = ol.M(12.333f);
+            }
+            i2 = i3;
+        }
+        return Math.max(ol.M(16.0f), ceil + i2);
+    }
+
+    public final void b(String str) {
+        TextPaint textPaint = this.h.b;
+        if (TextUtils.equals(this.b, str)) {
+            return;
+        }
+        SpannableStringBuilder spannableStringBuilder = new SpannableStringBuilder(str);
+        this.b = spannableStringBuilder;
+        CharSequence m = sx3.m(spannableStringBuilder, textPaint.getFontMetricsInt(), false, null, 0);
+        this.b = m;
+        this.b = t87.B5(m, null, textPaint.getFontMetricsInt(), false);
+        this.g = false;
     }
 }

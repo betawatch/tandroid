@@ -1,41 +1,24 @@
 // default package
 
-import org.telegram.tgnet.InputSerializedData;
-import org.telegram.tgnet.OutputSerializedData;
-import org.telegram.tgnet.TLObject;
-import org.telegram.tgnet.TLRPC;
+import android.app.Activity;
 
-/* compiled from: r8-map-id-f62e236920763c998eb624a0ee24bec0d616b5d14d253ce5ce80e1d3a8d76c43 */
-/* loaded from: classes.dex */
-public final class q2a extends TLObject {
-    public int a;
-    public TLRPC.TL_decryptedMessageLayer b;
-    public TLRPC.EncryptedFile c;
-    public boolean d;
-    public byte e;
+/* compiled from: r8-map-id-a1fbd2bd6d1f506293aad2a8b3024b9d8b92e90e827b38a0958e3a1a37fff2c9 */
+/* loaded from: classes2.dex */
+public final class q2a extends yi5 {
+    public final /* synthetic */ yk3 f0;
 
-    @Override // org.telegram.tgnet.TLObject
-    public final void readParams(InputSerializedData inputSerializedData, boolean z) {
-        inputSerializedData.readInt64(z);
-        this.a = inputSerializedData.readInt32(z);
-        this.b = TLRPC.TL_decryptedMessageLayer.TLdeserialize(inputSerializedData, inputSerializedData.readInt32(z), z);
-        if (inputSerializedData.readBool(z)) {
-            this.c = TLRPC.EncryptedFile.TLdeserialize(inputSerializedData, inputSerializedData.readInt32(z), z);
-        }
-        this.d = inputSerializedData.readBool(z);
+    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
+    public q2a(yk3 yk3Var, mc9 mc9Var, Activity activity, int i) {
+        super(mc9Var, activity, i);
+        this.f0 = yk3Var;
     }
 
-    @Override // org.telegram.tgnet.TLObject
-    public final void serializeToStream(OutputSerializedData outputSerializedData) {
-        outputSerializedData.writeInt32(TLRPC.TL_message_secret_layer72.constructor);
-        outputSerializedData.writeInt64(0L);
-        outputSerializedData.writeInt32(this.a);
-        this.b.serializeToStream(outputSerializedData);
-        outputSerializedData.writeBool(this.c != null);
-        TLRPC.EncryptedFile encryptedFile = this.c;
-        if (encryptedFile != null) {
-            encryptedFile.serializeToStream(outputSerializedData);
-        }
-        outputSerializedData.writeBool(this.d);
+    @Override // lfc
+    public final void O(boolean z) {
+        super.O(z);
+        m2a m2aVar = this.f0.v0;
+        m2aVar.e(false, z);
+        m2aVar.d.setText(pf6.M0(2131747885, null));
+        m2aVar.e.setVisibility(8);
     }
 }

@@ -1,30 +1,27 @@
 // default package
 
-import java.util.Comparator;
-import org.telegram.tgnet.TLRPC;
-
-/* compiled from: r8-map-id-f62e236920763c998eb624a0ee24bec0d616b5d14d253ce5ce80e1d3a8d76c43 */
+/* compiled from: r8-map-id-a1fbd2bd6d1f506293aad2a8b3024b9d8b92e90e827b38a0958e3a1a37fff2c9 */
 /* loaded from: classes2.dex */
-public final /* synthetic */ class wn0 implements Comparator {
+public final /* synthetic */ class wn0 implements Runnable {
     public final /* synthetic */ byte a;
-    public final /* synthetic */ Comparator b;
+    public final /* synthetic */ ao0 b;
 
-    public /* synthetic */ wn0(Comparator comparator, byte b) {
+    public /* synthetic */ wn0(ao0 ao0Var, byte b) {
         this.a = b;
-        this.b = comparator;
+        this.b = ao0Var;
     }
 
-    @Override // java.util.Comparator
-    public final int compare(Object obj, Object obj2) {
+    @Override // java.lang.Runnable
+    public final void run() {
         byte b = this.a;
-        Comparator comparator = this.b;
+        ao0 ao0Var = this.b;
         switch (b) {
             case 0:
-                return comparator.compare(((TLRPC.TL_help_country) obj).default_name, ((TLRPC.TL_help_country) obj2).default_name);
-            case 1:
-                return comparator.compare(((TLRPC.TL_help_country) obj).default_name, ((TLRPC.TL_help_country) obj2).default_name);
+                ao0Var.dismiss();
+                break;
             default:
-                return comparator.compare(((kz2) obj).a, ((kz2) obj2).a);
+                ao0Var.onBackPressed();
+                break;
         }
     }
 }

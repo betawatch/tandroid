@@ -1,30 +1,40 @@
 // default package
 
-/* compiled from: r8-map-id-f62e236920763c998eb624a0ee24bec0d616b5d14d253ce5ce80e1d3a8d76c43 */
-/* loaded from: classes2.dex */
-public final /* synthetic */ class ul7 implements Runnable {
-    public final /* synthetic */ byte a;
-    public final /* synthetic */ bm7 b;
+/* compiled from: r8-map-id-a1fbd2bd6d1f506293aad2a8b3024b9d8b92e90e827b38a0958e3a1a37fff2c9 */
+/* loaded from: classes.dex */
+public final class ul7 {
+    public final byte a;
+    public final byte b;
+    public final float c;
 
-    public /* synthetic */ ul7(bm7 bm7Var, byte b) {
-        this.a = b;
-        this.b = bm7Var;
+    /* JADX WARN: Multi-variable type inference failed */
+    public ul7(float f, int i, int i2) {
+        this.a = i;
+        this.b = i2;
+        this.c = f;
     }
 
-    @Override // java.lang.Runnable
-    public final void run() {
-        byte b = this.a;
-        bm7 bm7Var = this.b;
-        switch (b) {
-            case 0:
-                bm7Var.dismiss();
-                break;
-            case 1:
-                bm7Var.W0(true, false);
-                break;
-            default:
-                bm7Var.W0(true, false);
-                break;
+    public static ul7 a(int i) {
+        int i2 = (i >> 13) & 7;
+        if (i2 == 0) {
+            return null;
         }
+        return new ul7(((i & 511) * ((i & 512) != 0 ? -1 : 1)) / 10.0f, i2, (i >> 10) & 7);
+    }
+
+    public final boolean equals(Object obj) {
+        if (!(obj instanceof ul7)) {
+            return false;
+        }
+        ul7 ul7Var = (ul7) obj;
+        return this.a == ul7Var.a && this.b == ul7Var.b && Float.compare(this.c, ul7Var.c) == 0;
+    }
+
+    public final int hashCode() {
+        return Float.floatToIntBits(this.c) + (((this.a * 31) + this.b) * 31);
+    }
+
+    public final String toString() {
+        return "GainField{name=" + ((int) this.a) + ", originator=" + ((int) this.b) + ", gain=" + this.c + '}';
     }
 }

@@ -1,19 +1,19 @@
 // default package
 
-import java.util.Set;
-
-/* compiled from: r8-map-id-f62e236920763c998eb624a0ee24bec0d616b5d14d253ce5ce80e1d3a8d76c43 */
+/* compiled from: r8-map-id-a1fbd2bd6d1f506293aad2a8b3024b9d8b92e90e827b38a0958e3a1a37fff2c9 */
 /* loaded from: classes.dex */
-public interface tr2 {
-    Object a(Class cls);
+public final /* synthetic */ class tr2 implements js2 {
+    public final /* synthetic */ byte a;
+    public final /* synthetic */ Object b;
 
-    Set b(c59 c59Var);
+    public /* synthetic */ tr2(Object obj, byte b) {
+        this.a = b;
+        this.b = obj;
+    }
 
-    o19 c(Class cls);
-
-    iy7 d(c59 c59Var);
-
-    o19 e(c59 c59Var);
-
-    Object f(c59 c59Var);
+    @Override // js2
+    public final Object X(rn2 rn2Var) {
+        byte b = this.a;
+        return this.b;
+    }
 }

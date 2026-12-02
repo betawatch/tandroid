@@ -1,23 +1,38 @@
 // default package
 
-/* compiled from: r8-map-id-f62e236920763c998eb624a0ee24bec0d616b5d14d253ce5ce80e1d3a8d76c43 */
+/* compiled from: r8-map-id-a1fbd2bd6d1f506293aad2a8b3024b9d8b92e90e827b38a0958e3a1a37fff2c9 */
 /* loaded from: classes2.dex */
-public final class tf9 {
-    public final float a;
-    public final float b;
-    public final float c;
-    public final float d;
-    public final boolean e;
+public final /* synthetic */ class tf9 implements Runnable {
+    public final /* synthetic */ byte a;
+    public final /* synthetic */ zf9 b;
 
-    public tf9(float f, float f2, float f3, float f4) {
-        this.a = f;
-        this.b = f2;
-        this.c = f3;
-        this.d = f4;
+    public /* synthetic */ tf9(zf9 zf9Var, byte b) {
+        this.a = b;
+        this.b = zf9Var;
     }
 
-    public tf9(float f, float f2, float f3, float f4, int i) {
-        this(f, f2, f3, f4);
-        this.e = true;
+    @Override // java.lang.Runnable
+    public final void run() {
+        byte b = this.a;
+        zf9 zf9Var = this.b;
+        switch (b) {
+            case 0:
+                yf9 yf9Var = zf9Var.a;
+                if (yf9Var != null) {
+                    yf9Var.n();
+                    break;
+                }
+                break;
+            case 1:
+                zf9Var.c.a(zf9Var.r);
+                xf9 xf9Var = zf9Var.d;
+                xf9Var.getClass();
+                xf9Var.postRunnable(new wf9(xf9Var, (byte) 1));
+                zf9Var.d = null;
+                break;
+            default:
+                zf9Var.c.q(zf9Var.y);
+                break;
+        }
     }
 }

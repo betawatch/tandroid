@@ -1,32 +1,36 @@
 // default package
 
-import java.util.ArrayList;
+import org.webrtc.AudioTrack;
+import org.webrtc.MediaStream;
+import org.webrtc.NativeLifecycleLock;
 
-/* compiled from: r8-map-id-f62e236920763c998eb624a0ee24bec0d616b5d14d253ce5ce80e1d3a8d76c43 */
-/* loaded from: classes2.dex */
-public final /* synthetic */ class k47 implements kv6, yx2 {
-    public final /* synthetic */ v47 a;
+/* compiled from: r8-map-id-a1fbd2bd6d1f506293aad2a8b3024b9d8b92e90e827b38a0958e3a1a37fff2c9 */
+/* loaded from: classes3.dex */
+public final /* synthetic */ class k47 implements NativeLifecycleLock.NativePointerCallable {
+    public final /* synthetic */ byte a;
+    public final /* synthetic */ MediaStream b;
+    public final /* synthetic */ AudioTrack c;
 
-    public /* synthetic */ k47(v47 v47Var) {
-        this.a = v47Var;
+    public /* synthetic */ k47(MediaStream mediaStream, AudioTrack audioTrack, byte b) {
+        this.a = b;
+        this.b = mediaStream;
+        this.c = audioTrack;
     }
 
-    @Override // kv6
-    public final void b(String str, ArrayList arrayList) {
-        v47 v47Var = this.a;
-        v47Var.O = arrayList;
-        v47Var.J = null;
-        v47Var.B0 = null;
-        v47Var.y = null;
-        v47Var.E = null;
-        v47Var.K = null;
-        v47Var.R = null;
-        v47Var.N = null;
-        v47Var.L = null;
-        v47Var.Q = null;
-        v47Var.f();
-        a57 a57Var = v47Var.W;
-        ArrayList arrayList2 = v47Var.O;
-        a57Var.a((arrayList2 == null || arrayList2.isEmpty()) ? false : true);
+    @Override // org.webrtc.NativeLifecycleLock.NativePointerCallable
+    public final Object call(long j) {
+        Boolean lambda$addTrack$1;
+        Boolean lambda$removeTrack$7;
+        byte b = this.a;
+        AudioTrack audioTrack = this.c;
+        MediaStream mediaStream = this.b;
+        switch (b) {
+            case 0:
+                lambda$addTrack$1 = mediaStream.lambda$addTrack$1(audioTrack, j);
+                return lambda$addTrack$1;
+            default:
+                lambda$removeTrack$7 = mediaStream.lambda$removeTrack$7(audioTrack, j);
+                return lambda$removeTrack$7;
+        }
     }
 }

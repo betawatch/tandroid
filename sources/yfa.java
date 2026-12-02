@@ -1,24 +1,67 @@
 // default package
 
-import org.telegram.tgnet.TLObject;
+import android.media.session.MediaSession;
+import android.os.Bundle;
+import android.text.TextUtils;
+import j$.util.Objects;
 
-/* compiled from: r8-map-id-f62e236920763c998eb624a0ee24bec0d616b5d14d253ce5ce80e1d3a8d76c43 */
+/* compiled from: r8-map-id-a1fbd2bd6d1f506293aad2a8b3024b9d8b92e90e827b38a0958e3a1a37fff2c9 */
 /* loaded from: classes.dex */
-public final class yfa extends ey2 {
-    public /* synthetic */ Object a;
-    public final /* synthetic */ zfa b;
-    public int c;
+public final class yfa {
+    public static final String f;
+    public static final String g;
+    public static final String h;
+    public static final String i;
+    public static final String j;
+    public static final String k;
+    public static final String l;
+    public static final String m;
+    public static final String n;
+    public static final String o;
+    public final int a;
+    public final String b;
+    public final p37 c;
+    public final Bundle d;
+    public final MediaSession.Token e;
 
-    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
-    public yfa(zfa zfaVar, ey2 ey2Var) {
-        super(ey2Var);
-        this.b = zfaVar;
+    static {
+        String str = hic.a;
+        f = "0";
+        g = "1";
+        h = "2";
+        i = "3";
+        j = "4";
+        k = "5";
+        l = "6";
+        m = "7";
+        n = "8";
+        o = "9";
     }
 
-    @Override // ag0
-    public final Object invokeSuspend(Object obj) {
-        this.a = obj;
-        this.c |= TLObject.FLAG_31;
-        return this.b.b(this);
+    public yfa(int i2, String str, p37 p37Var, Bundle bundle, MediaSession.Token token) {
+        str.getClass();
+        this.a = i2;
+        this.b = str;
+        this.c = p37Var;
+        this.d = bundle;
+        this.e = token;
+    }
+
+    public final boolean equals(Object obj) {
+        if (obj instanceof yfa) {
+            yfa yfaVar = (yfa) obj;
+            if (this.a == yfaVar.a && TextUtils.equals(this.b, yfaVar.b) && this.c == yfaVar.c && Objects.equals(this.e, yfaVar.e)) {
+                return true;
+            }
+        }
+        return false;
+    }
+
+    public final int hashCode() {
+        return Objects.hash(Integer.valueOf(this.a), 0, 1011001300, 10, this.b, "", null, this.c, this.e, null);
+    }
+
+    public final String toString() {
+        return "SessionToken {pkg=" + this.b + " type=0 libraryVersion=1011001300 interfaceVersion=10 service= IMediaSession=" + this.c + " extras=" + this.d + "}";
     }
 }

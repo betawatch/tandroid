@@ -1,18 +1,14 @@
 // default package
 
-import java.net.Socket;
+import java.util.HashSet;
+import org.telegram.tgnet.TLRPC;
 
-/* compiled from: r8-map-id-f62e236920763c998eb624a0ee24bec0d616b5d14d253ce5ce80e1d3a8d76c43 */
+/* compiled from: r8-map-id-a1fbd2bd6d1f506293aad2a8b3024b9d8b92e90e827b38a0958e3a1a37fff2c9 */
 /* loaded from: classes3.dex */
-public final class i4d {
-    public final int a;
-    public final Socket b;
-    public long c = 4194304;
-    public long d = 4194304;
-    public boolean e;
-
-    public i4d(int i, Socket socket) {
-        this.a = i;
-        this.b = socket;
-    }
+public final class i4d extends TLRPC.Photo {
+    public j4d a;
+    public String b;
+    public final HashSet c = new HashSet();
+    public int d;
+    public int e;
 }

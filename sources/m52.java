@@ -1,56 +1,27 @@
 // default package
 
-import android.content.Context;
-import android.widget.TextView;
+import android.text.Editable;
+import android.text.TextWatcher;
 
-/* compiled from: r8-map-id-f62e236920763c998eb624a0ee24bec0d616b5d14d253ce5ce80e1d3a8d76c43 */
+/* compiled from: r8-map-id-a1fbd2bd6d1f506293aad2a8b3024b9d8b92e90e827b38a0958e3a1a37fff2c9 */
 /* loaded from: classes2.dex */
-public final class m52 extends cg6 {
-    public final /* synthetic */ byte E = 1;
-    public final /* synthetic */ kr7 F;
+public final class m52 implements TextWatcher {
+    public final /* synthetic */ p52 a;
 
-    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
-    public m52(ag6 ag6Var, Context context, atb atbVar, boolean z) {
-        super(atbVar, context, false, z);
-        this.F = ag6Var;
+    public m52(p52 p52Var) {
+        this.a = p52Var;
     }
 
-    @Override // cc9
-    public final void f() {
-        byte b = this.E;
-        kr7 kr7Var = this.F;
-        switch (b) {
-            case 0:
-                p52 p52Var = (p52) kr7Var;
-                m52 m52Var = p52Var.i0;
-                sqa sqaVar = p52Var.N;
-                if (sqaVar != null) {
-                    sqaVar.setShowSearchProgress(m52Var.w);
-                }
-                TextView textView = p52Var.M;
-                if (textView != null) {
-                    textView.setText(ue6.a0(null, null, 2131747883, m52Var.h));
-                }
-                super.f();
-                break;
-            default:
-                ag6 ag6Var = (ag6) kr7Var;
-                sqa sqaVar2 = ag6Var.r;
-                if (sqaVar2 != null) {
-                    sqaVar2.setShowSearchProgress(ag6Var.T.w);
-                }
-                TextView textView2 = ag6Var.n;
-                if (textView2 != null) {
-                    textView2.setText(ue6.a0(null, null, 2131747883, ag6Var.T.h));
-                }
-                super.f();
-                break;
-        }
+    @Override // android.text.TextWatcher
+    public final void afterTextChanged(Editable editable) {
+        this.a.w0();
     }
 
-    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
-    public m52(p52 p52Var, Context context, atb atbVar, boolean z) {
-        super(atbVar, context, z, false);
-        this.F = p52Var;
+    @Override // android.text.TextWatcher
+    public final void beforeTextChanged(CharSequence charSequence, int i, int i2, int i3) {
+    }
+
+    @Override // android.text.TextWatcher
+    public final void onTextChanged(CharSequence charSequence, int i, int i2, int i3) {
     }
 }

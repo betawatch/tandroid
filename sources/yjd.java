@@ -1,47 +1,36 @@
 // default package
 
-import android.os.Parcel;
-import android.os.Parcelable;
-import java.util.Arrays;
+import java.util.Iterator;
 
-/* compiled from: r8-map-id-f62e236920763c998eb624a0ee24bec0d616b5d14d253ce5ce80e1d3a8d76c43 */
+/* compiled from: r8-map-id-a1fbd2bd6d1f506293aad2a8b3024b9d8b92e90e827b38a0958e3a1a37fff2c9 */
 /* loaded from: classes.dex */
-public final class yjd extends c4 {
-    public static final Parcelable.Creator<yjd> CREATOR = new vjd((byte) 3);
-    public final float a;
-    public final float b;
-    public final float c;
+public final class yjd extends cjd {
+    public final transient gkd r;
+    public final transient dkd s;
 
-    public yjd(float f, float f2, float f3) {
-        this.a = f;
-        this.b = f2;
-        this.c = f3;
+    public yjd(gkd gkdVar, dkd dkdVar) {
+        super((byte) 2);
+        this.r = gkdVar;
+        this.s = dkdVar;
     }
 
-    public final boolean equals(Object obj) {
-        if (this == obj) {
-            return true;
-        }
-        if (!(obj instanceof yjd)) {
-            return false;
-        }
-        yjd yjdVar = (yjd) obj;
-        return this.a == yjdVar.a && this.b == yjdVar.b && this.c == yjdVar.c;
+    @Override // java.util.AbstractCollection, java.util.Collection, java.util.Set
+    public final boolean contains(Object obj) {
+        return this.r.get(obj) != null;
     }
 
-    public final int hashCode() {
-        return Arrays.hashCode(new Object[]{Float.valueOf(this.a), Float.valueOf(this.b), Float.valueOf(this.c)});
+    @Override // java.util.AbstractCollection, java.util.Collection, java.lang.Iterable, java.util.Set
+    public final /* synthetic */ Iterator iterator() {
+        return this.s.listIterator(0);
     }
 
-    @Override // android.os.Parcelable
-    public final void writeToParcel(Parcel parcel, int i) {
-        int r = y3f.r(parcel, 20293);
-        y3f.q(parcel, 2, 4);
-        parcel.writeFloat(this.a);
-        y3f.q(parcel, 3, 4);
-        parcel.writeFloat(this.b);
-        y3f.q(parcel, 4, 4);
-        parcel.writeFloat(this.c);
-        y3f.s(parcel, r);
+    @Override // tad
+    public final int p(Object[] objArr) {
+        return this.s.p(objArr);
+    }
+
+    @Override // java.util.AbstractCollection, java.util.Collection, java.util.Set
+    public final int size() {
+        return this.r.h;
     }
 }

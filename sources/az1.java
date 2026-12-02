@@ -1,32 +1,27 @@
 // default package
 
-import android.os.Bundle;
-import org.telegram.messenger.beta.R;
-import org.telegram.tgnet.TLRPC;
+import android.content.Context;
+import org.telegram.ui.Components.ChatActivityEnterView;
 
-/* compiled from: r8-map-id-f62e236920763c998eb624a0ee24bec0d616b5d14d253ce5ce80e1d3a8d76c43 */
+/* compiled from: r8-map-id-a1fbd2bd6d1f506293aad2a8b3024b9d8b92e90e827b38a0958e3a1a37fff2c9 */
 /* loaded from: classes3.dex */
-public final class az1 extends ov1 {
-    public boolean Nd;
-    public final /* synthetic */ TLRPC.User Od;
-    public final /* synthetic */ TLRPC.User Pd;
-    public final /* synthetic */ long Qd;
+public final class az1 extends ta7 {
+    public final /* synthetic */ otc E0;
+    public final /* synthetic */ ChatActivityEnterView F0;
 
     /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
-    public az1(Bundle bundle, TLRPC.User user, TLRPC.User user2, long j) {
-        super(bundle);
-        this.Od = user;
-        this.Pd = user2;
-        this.Qd = j;
+    public az1(ChatActivityEnterView chatActivityEnterView, Context context, stb stbVar, otc otcVar) {
+        super(context, stbVar);
+        this.F0 = chatActivityEnterView;
+        this.E0 = otcVar;
     }
 
-    @Override // ov1, org.telegram.ui.ActionBar.e
-    public final void onBecomeFullyVisible() {
-        super.onBecomeFullyVisible();
-        if (this.Nd) {
-            return;
+    @Override // ta7
+    public final void m(long j) {
+        this.F0.setEffectId(j);
+        otc otcVar = this.E0;
+        if (otcVar != null) {
+            otcVar.invalidate();
         }
-        this.Nd = true;
-        p31.b0(this).I(R.raw.contact_check, ue6.a0(null, null, 2131751696, rgc.r(this.Od)), gl.O2(ue6.a0(null, null, 2131751697, rgc.r(this.Pd)), -1, 0, new ht(this, this.Qd, (byte) 6), null)).j();
     }
 }

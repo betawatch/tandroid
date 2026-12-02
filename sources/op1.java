@@ -1,44 +1,58 @@
 // default package
 
-/* compiled from: r8-map-id-f62e236920763c998eb624a0ee24bec0d616b5d14d253ce5ce80e1d3a8d76c43 */
+import org.telegram.tgnet.ConnectionsManager;
+import org.telegram.tgnet.RequestDelegate;
+import org.telegram.tgnet.TLObject;
+import org.telegram.tgnet.TLRPC;
+import org.telegram.tgnet.tl.TL_stars;
+
+/* compiled from: r8-map-id-a1fbd2bd6d1f506293aad2a8b3024b9d8b92e90e827b38a0958e3a1a37fff2c9 */
 /* loaded from: classes2.dex */
 public final /* synthetic */ class op1 implements Runnable {
     public final /* synthetic */ byte a = 1;
-    public final /* synthetic */ byte b;
-    public final /* synthetic */ ov1 c;
-    public final /* synthetic */ boolean d;
+    public final /* synthetic */ int b;
+    public final /* synthetic */ boolean c;
+    public final /* synthetic */ int d;
+    public final /* synthetic */ Object e;
 
-    /* JADX WARN: Multi-variable type inference failed */
-    public /* synthetic */ op1(int i, ov1 ov1Var, boolean z) {
+    public /* synthetic */ op1(int i, int i2, String str, boolean z) {
+        this.e = str;
         this.b = i;
-        this.c = ov1Var;
-        this.d = z;
+        this.c = z;
+        this.d = i2;
     }
 
     @Override // java.lang.Runnable
     public final void run() {
         byte b = this.a;
-        boolean z = this.d;
-        ov1 ov1Var = this.c;
-        byte b2 = this.b;
+        Object obj = this.e;
         switch (b) {
             case 0:
-                ov1Var.fd(b2, z);
+                bw1 bw1Var = (bw1) obj;
+                bw1Var.getMessagesController().b0(bw1Var.l6, ne2.T(bw1Var.e) ? bw1Var.l6 : 0L, this.b, this.d, this.c, new ho1(bw1Var, (byte) 22));
                 break;
             default:
-                if (b2 != 2) {
-                    ov1Var.ja();
-                    ov1Var.Cc();
-                }
-                jq2.f(p31.b0(ov1Var), b2, z);
+                final String str = (String) obj;
+                TL_stars.getUniqueStarGift getuniquestargift = new TL_stars.getUniqueStarGift();
+                getuniquestargift.slug = str;
+                final int i = this.b;
+                ConnectionsManager connectionsManager = ConnectionsManager.getInstance(i);
+                final int i2 = this.d;
+                final boolean z = this.c;
+                connectionsManager.sendRequest(getuniquestargift, new RequestDelegate() { // from class: wx7
+                    @Override // org.telegram.tgnet.RequestDelegate
+                    public final void run(TLObject tLObject, TLRPC.TL_error tL_error) {
+                        ol.d3(new c31(tLObject, i, z, i2, str));
+                    }
+                });
                 break;
         }
     }
 
-    /* JADX WARN: Multi-variable type inference failed */
-    public /* synthetic */ op1(ov1 ov1Var, boolean z, int i) {
-        this.c = ov1Var;
-        this.d = z;
+    public /* synthetic */ op1(bw1 bw1Var, int i, int i2, boolean z) {
+        this.e = bw1Var;
         this.b = i;
+        this.d = i2;
+        this.c = z;
     }
 }

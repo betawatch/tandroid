@@ -1,390 +1,257 @@
 // default package
 
-import android.content.Context;
-import android.content.Intent;
-import android.content.pm.PackageManager;
-import android.os.Build;
-import android.os.Environment;
 import android.text.TextUtils;
-import android.util.SparseArray;
-import android.view.View;
-import android.view.Window;
-import java.io.File;
-import java.io.FileInputStream;
-import java.io.InputStream;
+import android.util.LongSparseArray;
 import java.util.ArrayList;
+import java.util.Arrays;
 import java.util.HashMap;
-import org.telegram.tgnet.TLObject;
+import java.util.HashSet;
+import org.telegram.tgnet.ConnectionsManager;
+import org.telegram.tgnet.TLRPC;
 
-/* compiled from: r8-map-id-f62e236920763c998eb624a0ee24bec0d616b5d14d253ce5ce80e1d3a8d76c43 */
-/* loaded from: classes.dex */
-public final class k44 implements uu4 {
-    public static HashMap E;
-    public static final String[] e = {"/dev/socket/genyd", "/dev/socket/baseband_genyd"};
-    public static final String[] f = {"goldfish"};
-    public static final String[] h = {"/dev/socket/qemud", "/dev/qemu_pipe"};
-    public static final String[] n = {"ueventd.android_x86.rc", "x86.prop", "ueventd.ttVM_x86.rc", "init.ttVM_x86.rc", "fstab.ttVM_x86", "fstab.vbox86", "init.vbox86.rc", "ueventd.vbox86.rc"};
-    public static final String[] r = {"fstab.andy", "ueventd.andy.rc"};
-    public static final String[] s = {"fstab.nox", "init.nox.rc", "ueventd.nox.rc", "/BigNoxGameHD", "/YSLauncher"};
-    public static final String[] w = {"/Android/data/com.bluestacks.home", "/Android/data/com.bluestacks.settings"};
-    public static final j5[] x;
-    public static k44 y;
-    public boolean a;
-    public boolean b;
-    public Object c;
-    public Object d;
+/* compiled from: r8-map-id-a1fbd2bd6d1f506293aad2a8b3024b9d8b92e90e827b38a0958e3a1a37fff2c9 */
+/* loaded from: classes2.dex */
+public final /* synthetic */ class k44 implements qic {
+    public final /* synthetic */ byte a;
+    public final /* synthetic */ l44 b;
 
-    static {
-        String str = null;
-        String str2 = "unknown";
-        String str3 = "sdk";
-        x = new j5[]{new j5("init.svc.qemud", str), new j5("init.svc.qemu-props", str), new j5("qemu.hw.mainkeys", str), new j5("qemu.sf.fake_camera", str), new j5("qemu.sf.lcd_density", str), new j5("ro.bootloader", str2), new j5("ro.bootmode", str2), new j5("ro.hardware", "goldfish"), new j5("ro.kernel.android.qemud", str), new j5("ro.kernel.qemu.gles", str), new j5("ro.kernel.qemu", "1"), new j5("ro.product.device", "generic"), new j5("ro.product.model", str3), new j5("ro.product.name", str3), new j5("ro.serialno", null)};
+    public /* synthetic */ k44(l44 l44Var, byte b) {
+        this.a = b;
+        this.b = l44Var;
     }
 
-    public k44(Window window, im4 im4Var) {
-        this.a = false;
-        this.b = false;
-        this.c = window;
-        this.d = im4Var;
-    }
-
-    /* JADX WARN: Removed duplicated region for block: B:41:0x00d9  */
+    /* JADX WARN: Code restructure failed: missing block: B:85:0x01bd, code lost:
+    
+        if (r7.charAt(r10) <= 57343) goto L76;
+     */
+    /* JADX WARN: Code restructure failed: missing block: B:95:0x01d7, code lost:
+    
+        if (r7.charAt(r10) != 9794) goto L78;
+     */
+    /* JADX WARN: Multi-variable type inference failed */
+    /* JADX WARN: Type inference failed for: r7v12, types: [java.lang.CharSequence] */
+    /* JADX WARN: Type inference failed for: r7v16, types: [java.lang.CharSequence] */
+    @Override // qic
     /*
         Code decompiled incorrectly, please refer to instructions dump.
     */
-    public static boolean d() {
-        boolean z;
-        boolean z2 = false;
-        if (!Build.BOARD.toLowerCase().contains("nox") && !Build.BOOTLOADER.toLowerCase().contains("nox") && !Build.FINGERPRINT.startsWith("generic")) {
-            String str = Build.MODEL;
-            if (!str.toLowerCase().contains("google_sdk") && !str.toLowerCase().contains("droid4x") && !str.toLowerCase().contains("emulator") && !str.contains("Android SDK built for x86") && !Build.MANUFACTURER.toLowerCase().contains("genymotion")) {
-                String str2 = Build.HARDWARE;
-                if (!str2.toLowerCase().contains("goldfish") && !str2.toLowerCase().contains("vbox86") && !str2.toLowerCase().contains("android_x86") && !str2.toLowerCase().contains("nox") && !str2.toLowerCase().contains("ranchu")) {
-                    String str3 = Build.PRODUCT;
-                    if (!str3.equals("sdk") && !str3.equals("google_sdk") && !str3.equals("sdk_x86") && !str3.equals("vbox86p") && !str3.toLowerCase().contains("nox") && !Build.SERIAL.toLowerCase().contains("nox")) {
-                        z = false;
-                        if (!z) {
-                            if (Build.BRAND.startsWith("generic") && Build.DEVICE.startsWith("generic")) {
-                                z2 = true;
-                            }
-                            boolean z3 = z | z2;
-                            if (!z3) {
-                                return z3 | "google_sdk".equals(Build.PRODUCT);
-                            }
-                        }
-                        return true;
-                    }
-                }
-            }
-        }
-        z = true;
-        if (!z) {
-        }
-        return true;
-    }
-
-    public static k44 l(Context context) {
-        if (context == null) {
-            te6.i("Context must not be null.");
-            return null;
-        }
-        k44 k44Var = y;
-        if (k44Var != null) {
-            return k44Var;
-        }
-        Context applicationContext = context.getApplicationContext();
-        k44 k44Var2 = new k44();
-        ArrayList arrayList = new ArrayList();
-        k44Var2.d = arrayList;
-        k44Var2.c = applicationContext;
-        arrayList.add("com.google.android.launcher.layouts.genymotion");
-        arrayList.add("com.bluestacks");
-        arrayList.add("com.bignox.app");
-        arrayList.add("com.vphone.launcher");
-        y = k44Var2;
-        return k44Var2;
-    }
-
-    public final void a() {
-        if (this.a) {
-            return;
-        }
-        this.a = true;
-        i();
-    }
-
-    public final boolean b(int i) {
-        SparseArray sparseArray = (SparseArray) this.c;
-        boolean z = this.b;
-        ov1 ov1Var = (ov1) this.d;
-        ArrayList arrayList = ov1Var.M6;
-        int i2 = i - ov1Var.D0.K;
-        if (i2 < 0 || i2 >= arrayList.size()) {
-            return false;
-        }
-        z77 z77Var = (z77) arrayList.get(i2);
-        if (z77Var.U == 0) {
-            return !z ? sparseArray.get(z77Var.e1(), null) == null : sparseArray.get(z77Var.e1(), null) != null;
-        }
-        return false;
-    }
-
-    public final boolean c() {
-        String str;
-        Context context = (Context) this.c;
-        qr.b(context, "android.permission.READ_PHONE_STATE");
-        if (e(1, e) || e(2, r) || e(3, s) || e(4, w)) {
-            return true;
-        }
-        File[] fileArr = {new File("/proc/tty/drivers"), new File("/proc/cpuinfo")};
-        for (int i = 0; i < 2; i++) {
-            File file = fileArr[i];
-            if (file.exists() && file.canRead()) {
-                byte[] bArr = new byte[1024];
-                try {
-                    FileInputStream fileInputStream = new FileInputStream(file);
-                    fileInputStream.read(bArr);
-                    fileInputStream.close();
-                } catch (Exception e2) {
-                    e2.printStackTrace();
-                }
-                if (new String(bArr).contains(f[0])) {
-                    return true;
-                }
-            }
-        }
-        if (e(5, h)) {
-            return true;
-        }
-        if (qr.b(context, "android.permission.INTERNET") == 0) {
-            String[] strArr = {"/system/bin/netcfg"};
-            StringBuilder sb = new StringBuilder();
-            try {
-                ProcessBuilder processBuilder = new ProcessBuilder(strArr);
-                processBuilder.directory(new File("/system/bin/"));
-                processBuilder.redirectErrorStream(true);
-                InputStream inputStream = processBuilder.start().getInputStream();
-                byte[] bArr2 = new byte[1024];
-                while (inputStream.read(bArr2) != -1) {
-                    sb.append(new String(bArr2));
-                }
-                inputStream.close();
-            } catch (Exception unused) {
-            }
-            String sb2 = sb.toString();
-            if (!TextUtils.isEmpty(sb2)) {
-                for (String str2 : sb2.split("\n")) {
-                    if ((str2.contains("wlan0") || str2.contains("tunl0") || str2.contains("eth0")) && str2.contains("10.0.2.15")) {
-                        return true;
-                    }
-                }
-            }
-        }
-        int i2 = 0;
-        for (int i3 = 0; i3 < 15; i3++) {
-            j5 j5Var = x[i3];
-            String str3 = j5Var.a;
-            try {
-                Class<?> loadClass = context.getClassLoader().loadClass("android.os.SystemProperties");
-                str = (String) loadClass.getMethod("get", String.class).invoke(loadClass, str3);
-            } catch (Exception unused2) {
-                str = null;
-            }
-            String str4 = j5Var.b;
-            if (str4 == null && str != null) {
-                i2++;
-            }
-            if (str4 != null && str.contains(str4)) {
-                i2++;
-            }
-        }
-        return i2 >= 5 && e(6, n);
-    }
-
-    public final boolean e(int i, String[] strArr) {
-        File file;
-        for (String str : strArr) {
-            if (qr.b((Context) this.c, "android.permission.READ_EXTERNAL_STORAGE") != 0) {
-                file = new File(str);
-            } else if ((str.contains("/") && i == 3) || i == 4) {
-                file = new File(Environment.getExternalStorageDirectory() + str);
-            } else {
-                file = new File(str);
-            }
-            if (file.exists()) {
-                return true;
-            }
-        }
-        return false;
-    }
-
-    public final void f() {
-        if (this.a) {
-            return;
-        }
-        this.a = true;
-        lj4 lj4Var = (lj4) this.c;
-        if (lj4Var != null) {
-            lj4Var.run();
-        }
-        v45 v45Var = (v45) this.d;
-        if (v45Var == null || this.b) {
-            return;
-        }
-        v45Var.run();
-    }
-
-    public final void g() {
-        if (this.a) {
-            this.a = false;
-            i();
-        }
-    }
-
-    public final boolean h() {
-        if (this.a) {
-            return this.b;
-        }
-        boolean z = true;
-        try {
-            this.a = true;
-            boolean z2 = this.b;
-            if (!z2) {
-                z2 = d();
-                this.b = z2;
-            }
-            if (!z2) {
-                z2 = c();
-                this.b = z2;
-            }
-            if (!z2) {
-                ArrayList arrayList = (ArrayList) this.d;
-                if (!arrayList.isEmpty()) {
-                    PackageManager packageManager = ((Context) this.c).getPackageManager();
-                    int size = arrayList.size();
-                    int i = 0;
-                    while (i < size) {
-                        Object obj = arrayList.get(i);
-                        i++;
-                        Intent launchIntentForPackage = packageManager.getLaunchIntentForPackage((String) obj);
-                        if (launchIntentForPackage != null && !packageManager.queryIntentActivities(launchIntentForPackage, 65536).isEmpty()) {
-                            break;
+    public final void a(Object obj) {
+        LongSparseArray longSparseArray;
+        int z1;
+        int z12;
+        byte b = this.a;
+        int i = 0;
+        l44 l44Var = this.b;
+        switch (b) {
+            case 0:
+                l44Var.a((Runnable) obj, true);
+                break;
+            case 1:
+                Runnable runnable = (Runnable) obj;
+                ArrayList arrayList = l44Var.s;
+                LongSparseArray longSparseArray2 = l44Var.w;
+                m44 m44Var = l44Var.x;
+                r44 r44Var = m44Var.R;
+                HashMap hashMap = hw6.d0(r44Var.d1).e0;
+                HashSet hashSet = new HashSet();
+                ArrayList arrayList2 = new ArrayList();
+                for (ArrayList arrayList3 : hashMap.values()) {
+                    int size = arrayList3.size();
+                    int i2 = 0;
+                    while (i2 < size) {
+                        Object obj2 = arrayList3.get(i2);
+                        i2++;
+                        TLRPC.Document document = (TLRPC.Document) obj2;
+                        if (!hashSet.contains(Long.valueOf(document.id)) && t87.W3(document)) {
+                            hashSet.add(Long.valueOf(document.id));
+                            arrayList2.add(document);
+                            longSparseArray2.put(document.id, document);
                         }
                     }
                 }
-                z = false;
-                this.b = z;
-                z2 = z;
-            }
-            if (z2) {
-                return z2;
-            }
-            boolean a = fjd.a();
-            this.b = a;
-            return a;
-        } catch (Exception unused) {
-            return false;
-        }
-    }
-
-    public final void i() {
-        boolean z = this.a && ((im4) this.d).run();
-        if (z != this.b) {
-            this.b = z;
-            int i = z ? 1 : -1;
-            Window window = (Window) this.c;
-            HashMap hashMap = E;
-            if (hashMap == null) {
-                hashMap = new HashMap();
-                E = hashMap;
-            }
-            Integer num = (Integer) hashMap.get(window);
-            int max = Math.max(0, (num == null ? 0 : num.intValue()) + i);
-            HashMap hashMap2 = E;
-            if (max <= 0) {
-                hashMap2.remove(window);
-            } else {
-                hashMap2.put(window, Integer.valueOf(max));
-            }
-            if (window != null) {
-                HashMap hashMap3 = E;
-                if (hashMap3 == null || hashMap3.get(window) == null) {
-                    window.clearFlags(TLObject.FLAG_13);
-                    gl.g2();
+                ArrayList arrayList4 = hw6.d0(r44Var.d1).t0[0];
+                int size2 = arrayList4.size();
+                int i3 = 0;
+                while (i3 < size2) {
+                    Object obj3 = arrayList4.get(i3);
+                    i3++;
+                    TLRPC.StickerSetCovered stickerSetCovered = (TLRPC.StickerSetCovered) obj3;
+                    TLRPC.Document document2 = stickerSetCovered.cover;
+                    if (document2 != null && !hashSet.contains(Long.valueOf(document2.id)) && t87.W3(stickerSetCovered.cover)) {
+                        hashSet.add(Long.valueOf(stickerSetCovered.cover.id));
+                        arrayList2.add(stickerSetCovered.cover);
+                        TLRPC.Document document3 = stickerSetCovered.cover;
+                        longSparseArray2.put(document3.id, document3);
+                    }
+                    ArrayList<TLRPC.Document> arrayList5 = stickerSetCovered.covers;
+                    if (arrayList5 != null) {
+                        int size3 = arrayList5.size();
+                        int i4 = i;
+                        while (i4 < size3) {
+                            TLRPC.Document document4 = arrayList5.get(i4);
+                            i4++;
+                            TLRPC.Document document5 = document4;
+                            LongSparseArray longSparseArray3 = longSparseArray2;
+                            if (hashSet.contains(Long.valueOf(document5.id)) || !t87.W3(document5)) {
+                                longSparseArray = longSparseArray3;
+                            } else {
+                                hashSet.add(Long.valueOf(document5.id));
+                                arrayList2.add(document5);
+                                longSparseArray = longSparseArray3;
+                                longSparseArray.put(document5.id, document5);
+                            }
+                            longSparseArray2 = longSparseArray;
+                        }
+                    }
+                    longSparseArray2 = longSparseArray2;
+                    i = 0;
+                }
+                if (!arrayList2.isEmpty()) {
+                    arrayList.addAll(arrayList2);
+                    l44Var.f.put(arrayList, m44Var.O);
+                    l44Var.h.add(arrayList);
+                }
+                runnable.run();
+                break;
+            case 2:
+                l44Var.a((Runnable) obj, false);
+                break;
+            case 3:
+                hw6.d0(l44Var.x.R.d1).b2(false, l44Var.a, new ty1(l44Var, (Runnable) obj, (byte) 20));
+                break;
+            case 4:
+                Runnable runnable2 = (Runnable) obj;
+                m44 m44Var2 = l44Var.x;
+                ArrayList arrayList6 = l44Var.s;
+                if (l44Var.a.length() <= 14) {
+                    HashMap hashMap2 = hw6.d0(m44Var2.R.d1).e0;
+                    String str = l44Var.a;
+                    int length = str.length();
+                    int i5 = 0;
+                    String str2 = str;
+                    while (i5 < length) {
+                        if (i5 < length - 1) {
+                            if (str2.charAt(i5) == 55356) {
+                                int i6 = i5 + 1;
+                                if (str2.charAt(i6) >= 57339) {
+                                    break;
+                                }
+                            }
+                            if (str2.charAt(i5) == 8205) {
+                                int i7 = i5 + 1;
+                                if (str2.charAt(i7) != 9792) {
+                                    break;
+                                }
+                                length -= 2;
+                                str2 = TextUtils.concat(str2.subSequence(0, i5), str2.subSequence(i5 + 2, str2.length()));
+                                i5--;
+                                i5++;
+                                str2 = str2;
+                            }
+                        }
+                        if (str2.charAt(i5) == 65039) {
+                            length--;
+                            str2 = TextUtils.concat(str2.subSequence(0, i5), str2.subSequence(i5 + 1, str2.length()));
+                            i5--;
+                            i5++;
+                            str2 = str2;
+                        } else {
+                            i5++;
+                            str2 = str2;
+                        }
+                    }
+                    ArrayList arrayList7 = hashMap2 != null ? (ArrayList) hashMap2.get(str2.toString()) : null;
+                    if (arrayList7 != null && !arrayList7.isEmpty()) {
+                        arrayList6.addAll(arrayList7);
+                        int size4 = arrayList7.size();
+                        while (i < size4) {
+                            TLRPC.Document document6 = (TLRPC.Document) arrayList7.get(i);
+                            l44Var.w.put(document6.id, document6);
+                            i++;
+                        }
+                        l44Var.f.put(arrayList6, m44Var2.O);
+                        l44Var.h.add(arrayList6);
+                    }
+                }
+                runnable2.run();
+                break;
+            case 5:
+                Runnable runnable3 = (Runnable) obj;
+                m44 m44Var3 = l44Var.x;
+                r44 r44Var2 = m44Var3.R;
+                int i8 = r44Var2.d1;
+                HashMap hashMap3 = hw6.d0(r44Var2.d1).e0;
+                if (hashMap3 != null && !hashMap3.isEmpty() && l44Var.a.length() > 1) {
+                    String[] G0 = ol.G0();
+                    if (!Arrays.equals(r44Var2.X0, G0)) {
+                        hw6.d0(i8).O(G0, false);
+                    }
+                    r44Var2.X0 = G0;
+                    hw6.d0(i8).W(r44Var2.X0, m44Var3.O, true, new bw2((Object) l44Var, (Object) hashMap3, (Object) runnable3, (byte) 10), false);
+                    break;
                 } else {
-                    window.addFlags(TLObject.FLAG_13);
-                    gl.g2();
+                    runnable3.run();
+                    break;
                 }
-            }
-        }
-    }
-
-    /* JADX WARN: Removed duplicated region for block: B:21:0x007b  */
-    /*
-        Code decompiled incorrectly, please refer to instructions dump.
-    */
-    public final void k(float f2, float f3, int i, boolean z) {
-        zc9 L;
-        ov1 ov1Var = (ov1) this.d;
-        ArrayList arrayList = ov1Var.M6;
-        SparseArray[] sparseArrayArr = ov1Var.o6;
-        int i2 = i - ov1Var.D0.K;
-        if (this.b) {
-            z = !z;
-        }
-        if (i2 < 0 || i2 >= arrayList.size()) {
-            return;
-        }
-        z77 z77Var = (z77) arrayList.get(i2);
-        if (z) {
-            if (sparseArrayArr[0].indexOfKey(z77Var.e1()) >= 0 || sparseArrayArr[1].indexOfKey(z77Var.e1()) >= 0) {
-                return;
-            }
-        } else if (sparseArrayArr[0].indexOfKey(z77Var.e1()) < 0 && sparseArrayArr[1].indexOfKey(z77Var.e1()) < 0) {
-            return;
-        }
-        if (z77Var.U == 0) {
-            if (z) {
-                if (sparseArrayArr[1].size() + sparseArrayArr[0].size() >= 100) {
-                    this.a = true;
-                    L = ov1Var.A0.L(i);
-                    if (L != null) {
-                        View view = L.a;
-                        if (view instanceof yc2) {
-                            ov1Var.Ra(view, f2, f3, false);
-                            return;
+                break;
+            case 6:
+                Runnable runnable4 = (Runnable) obj;
+                HashMap hashMap4 = l44Var.d;
+                HashMap hashMap5 = l44Var.e;
+                ArrayList arrayList8 = l44Var.c;
+                m44 m44Var4 = l44Var.x;
+                r44 r44Var3 = m44Var4.R;
+                ArrayList t0 = hw6.d0(r44Var3.d1).t0(0);
+                int i9 = r44Var3.d1;
+                zg7.s1(i9).w0(t0);
+                int size5 = t0.size();
+                for (int i10 = 0; i10 < size5; i10++) {
+                    TLRPC.TL_messages_stickerSet tL_messages_stickerSet = (TLRPC.TL_messages_stickerSet) t0.get(i10);
+                    int z13 = ol.z1(tL_messages_stickerSet.set.title, m44Var4.O);
+                    if (z13 < 0) {
+                        String str3 = tL_messages_stickerSet.set.short_name;
+                        if (str3 != null && (z12 = ol.z1(str3, m44Var4.O)) >= 0 && (z12 == 0 || tL_messages_stickerSet.set.short_name.charAt(z12 - 1) == ' ')) {
+                            arrayList8.add(tL_messages_stickerSet);
+                            hashMap4.put(tL_messages_stickerSet, Boolean.TRUE);
                         }
+                    } else if (z13 == 0 || tL_messages_stickerSet.set.title.charAt(z13 - 1) == ' ') {
+                        arrayList8.add(tL_messages_stickerSet);
+                        hashMap5.put(tL_messages_stickerSet, Integer.valueOf(z13));
                     }
-                    ov1Var.D4(z77Var, false, true);
-                    ov1Var.Jc();
-                    ov1Var.Fd(false);
                 }
-            }
-            this.a = false;
-            L = ov1Var.A0.L(i);
-            if (L != null) {
-            }
-            ov1Var.D4(z77Var, false, true);
-            ov1Var.Jc();
-            ov1Var.Fd(false);
+                ArrayList t02 = hw6.d0(i9).t0(3);
+                zg7.s1(i9).w0(t02);
+                int size6 = t02.size();
+                while (i < size6) {
+                    TLRPC.TL_messages_stickerSet tL_messages_stickerSet2 = (TLRPC.TL_messages_stickerSet) t02.get(i);
+                    int z14 = ol.z1(tL_messages_stickerSet2.set.title, m44Var4.O);
+                    if (z14 < 0) {
+                        String str4 = tL_messages_stickerSet2.set.short_name;
+                        if (str4 != null && (z1 = ol.z1(str4, m44Var4.O)) >= 0 && (z1 == 0 || tL_messages_stickerSet2.set.short_name.charAt(z1 - 1) == ' ')) {
+                            arrayList8.add(tL_messages_stickerSet2);
+                            hashMap4.put(tL_messages_stickerSet2, Boolean.TRUE);
+                        }
+                    } else if (z14 == 0 || tL_messages_stickerSet2.set.title.charAt(z14 - 1) == ' ') {
+                        arrayList8.add(tL_messages_stickerSet2);
+                        hashMap5.put(tL_messages_stickerSet2, Integer.valueOf(z14));
+                    }
+                    i++;
+                }
+                runnable4.run();
+                break;
+            default:
+                Runnable runnable5 = (Runnable) obj;
+                m44 m44Var5 = l44Var.x;
+                if (sx3.d(m44Var5.O)) {
+                    TLRPC.TL_messages_getStickers tL_messages_getStickers = new TLRPC.TL_messages_getStickers();
+                    tL_messages_getStickers.emoticon = l44Var.a;
+                    tL_messages_getStickers.hash = 0L;
+                    m44Var5.M = ConnectionsManager.getInstance(m44Var5.R.d1).sendRequest(tL_messages_getStickers, new co0((Object) l44Var, (Object) tL_messages_getStickers, (Object) runnable5, (byte) 24));
+                    break;
+                } else {
+                    runnable5.run();
+                    break;
+                }
         }
-    }
-
-    @Override // uu4
-    public final void onSuccess(Object obj) {
-        b07 b07Var = (b07) obj;
-        b17 b17Var = ((t17) this.d).j;
-        p17 p17Var = new p17(this, b07Var, this.a, this.b, (a07) this.c, (byte) 0);
-        b17Var.getClass();
-        p17Var.run();
-    }
-
-    public k44(lj4 lj4Var, v45 v45Var) {
-        this.c = lj4Var;
-        this.d = v45Var;
-    }
-
-    @Override // uu4
-    public final void j(Throwable th) {
     }
 }

@@ -1,30 +1,35 @@
 // default package
 
-import android.animation.AnimatorSet;
-import android.content.res.Resources;
-import android.graphics.drawable.Drawable;
-import java.util.ArrayList;
+import android.animation.TimeInterpolator;
 
-/* compiled from: r8-map-id-f62e236920763c998eb624a0ee24bec0d616b5d14d253ce5ce80e1d3a8d76c43 */
+/* compiled from: r8-map-id-a1fbd2bd6d1f506293aad2a8b3024b9d8b92e90e827b38a0958e3a1a37fff2c9 */
 /* loaded from: classes.dex */
-public final class jn extends Drawable.ConstantState {
-    public yic a;
-    public AnimatorSet b;
-    public ArrayList c;
-    public os d;
+public final class jn implements TimeInterpolator {
+    public int[] a;
+    public int b;
+    public int c;
 
-    @Override // android.graphics.drawable.Drawable.ConstantState
-    public final int getChangingConfigurations() {
-        return 0;
-    }
-
-    @Override // android.graphics.drawable.Drawable.ConstantState
-    public final Drawable newDrawable() {
-        throw new IllegalStateException("No constant state support for SDK < 24.");
-    }
-
-    @Override // android.graphics.drawable.Drawable.ConstantState
-    public final Drawable newDrawable(Resources resources) {
-        throw new IllegalStateException("No constant state support for SDK < 24.");
+    @Override // android.animation.TimeInterpolator
+    public final float getInterpolation(float f) {
+        float f2;
+        int i = (int) ((f * this.c) + 0.5f);
+        int i2 = this.b;
+        int[] iArr = this.a;
+        int i3 = 0;
+        while (true) {
+            if (i3 < i2) {
+                int i4 = iArr[i3];
+                if (i < i4) {
+                    f2 = i / this.c;
+                    break;
+                }
+                i -= i4;
+                i3++;
+            } else {
+                f2 = 0.0f;
+                break;
+            }
+        }
+        return (i3 / i2) + f2;
     }
 }

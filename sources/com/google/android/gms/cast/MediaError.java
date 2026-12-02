@@ -6,10 +6,10 @@ import com.google.android.gms.common.internal.ReflectedParcelable;
 import org.json.JSONObject;
 import org.scilab.forge.jlatexmath.TeXSymbolParser;
 
-/* compiled from: r8-map-id-f62e236920763c998eb624a0ee24bec0d616b5d14d253ce5ce80e1d3a8d76c43 */
+/* compiled from: r8-map-id-a1fbd2bd6d1f506293aad2a8b3024b9d8b92e90e827b38a0958e3a1a37fff2c9 */
 /* loaded from: classes.dex */
 public class MediaError extends c4 implements ReflectedParcelable {
-    public static final Parcelable.Creator<MediaError> CREATOR = new vjd(28);
+    public static final Parcelable.Creator<MediaError> CREATOR = new vkd(28);
     public final String a;
     public final long b;
     public final Integer c;
@@ -26,20 +26,20 @@ public class MediaError extends c4 implements ReflectedParcelable {
     }
 
     public static MediaError b(JSONObject jSONObject) {
-        return new MediaError(jSONObject.optString(TeXSymbolParser.TYPE_ATTR, "ERROR"), jSONObject.optLong("requestId"), jSONObject.has("detailedErrorCode") ? Integer.valueOf(jSONObject.optInt("detailedErrorCode")) : null, ee1.a("reason", jSONObject), jSONObject.has("customData") ? jSONObject.optJSONObject("customData") : null);
+        return new MediaError(jSONObject.optString(TeXSymbolParser.TYPE_ATTR, "ERROR"), jSONObject.optLong("requestId"), jSONObject.has("detailedErrorCode") ? Integer.valueOf(jSONObject.optInt("detailedErrorCode")) : null, qe1.a("reason", jSONObject), jSONObject.has("customData") ? jSONObject.optJSONObject("customData") : null);
     }
 
     @Override // android.os.Parcelable
     public final void writeToParcel(Parcel parcel, int i) {
         JSONObject jSONObject = this.f;
         this.e = jSONObject == null ? null : jSONObject.toString();
-        int r = y3f.r(parcel, 20293);
-        y3f.l(parcel, 2, this.a);
-        y3f.q(parcel, 3, 8);
+        int r = w4f.r(parcel, 20293);
+        w4f.l(parcel, 2, this.a);
+        w4f.q(parcel, 3, 8);
         parcel.writeLong(this.b);
-        y3f.i(parcel, 4, this.c);
-        y3f.l(parcel, 5, this.d);
-        y3f.l(parcel, 6, this.e);
-        y3f.s(parcel, r);
+        w4f.i(parcel, 4, this.c);
+        w4f.l(parcel, 5, this.d);
+        w4f.l(parcel, 6, this.e);
+        w4f.s(parcel, r);
     }
 }

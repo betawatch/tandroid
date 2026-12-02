@@ -1,37 +1,105 @@
 // default package
 
-/* compiled from: r8-map-id-f62e236920763c998eb624a0ee24bec0d616b5d14d253ce5ce80e1d3a8d76c43 */
-/* loaded from: classes.dex */
-public final class gg0 extends hg0 {
-    /* JADX WARN: Illegal instructions before constructor call */
-    /*
-        Code decompiled incorrectly, please refer to instructions dump.
-    */
-    public gg0(String str, String str2) {
-        super(new eg0(str, r3), (Character) '=');
-        char[] charArray = str2.toCharArray();
-        y1f.f(charArray.length == 64);
+import android.content.Context;
+import android.graphics.drawable.Drawable;
+import android.view.ViewConfiguration;
+import android.view.ViewGroup;
+
+/* compiled from: r8-map-id-a1fbd2bd6d1f506293aad2a8b3024b9d8b92e90e827b38a0958e3a1a37fff2c9 */
+/* loaded from: classes2.dex */
+public abstract class gg0 extends ViewGroup implements msa {
+    public boolean a;
+    public dg0 b;
+    public int c;
+    public p1 d;
+    public Runnable e;
+
+    public gg0(Context context) {
+        super(context);
+        this.a = false;
+        this.b = null;
+        this.c = 0;
+        this.d = null;
+        setWillNotDraw(false);
+        setFocusable(true);
+        setHapticFeedbackEnabled(true);
     }
 
-    @Override // hg0
-    public final void b(StringBuilder sb, byte[] bArr, int i) {
-        int i2 = 0;
-        y1f.n(0, i, bArr.length);
-        for (int i3 = i; i3 >= 3; i3 -= 3) {
-            int i4 = i2 + 2;
-            int i5 = ((bArr[i2] & 255) << 16) | ((bArr[i2 + 1] & 255) << 8);
-            i2 += 3;
-            int i6 = i5 | (bArr[i4] & 255);
-            eg0 eg0Var = this.a;
-            char[] cArr = eg0Var.b;
-            char[] cArr2 = eg0Var.b;
-            sb.append(cArr[i6 >>> 18]);
-            sb.append(cArr2[(i6 >>> 12) & 63]);
-            sb.append(cArr2[(i6 >>> 6) & 63]);
-            sb.append(cArr2[i6 & 63]);
+    public static float r(Drawable drawable, float f, float f2, float f3) {
+        float intrinsicWidth = (drawable.getIntrinsicWidth() * f3) / drawable.getIntrinsicHeight();
+        int i = (int) f;
+        int i2 = (int) f2;
+        drawable.setBounds(i, i2, ((int) intrinsicWidth) + i, ((int) f3) + i2);
+        return intrinsicWidth;
+    }
+
+    public static void s(int i, int i2, Drawable drawable) {
+        drawable.setBounds(i, i2, drawable.getIntrinsicWidth() + i, drawable.getIntrinsicHeight() + i2);
+    }
+
+    public static void t(Drawable drawable, float f, float f2) {
+        int i = (int) f;
+        int i2 = (int) f2;
+        drawable.setBounds(i, i2, drawable.getIntrinsicWidth() + i, drawable.getIntrinsicHeight() + i2);
+    }
+
+    @Override // msa
+    public final void d(Runnable runnable) {
+        this.e = runnable;
+    }
+
+    public int getBoundsLeft() {
+        return 0;
+    }
+
+    public int getBoundsRight() {
+        return getWidth();
+    }
+
+    @Override // android.view.View
+    public final boolean hasOverlappingRendering() {
+        return false;
+    }
+
+    @Override // android.view.View
+    public void invalidate() {
+        Runnable runnable = this.e;
+        if (runnable != null) {
+            runnable.run();
         }
-        if (i2 < i) {
-            a(i2, i - i2, sb, bArr);
+        super.invalidate();
+    }
+
+    public final void o() {
+        this.a = false;
+        dg0 dg0Var = this.b;
+        if (dg0Var != null) {
+            removeCallbacks(dg0Var);
         }
+        p1 p1Var = this.d;
+        if (p1Var != null) {
+            removeCallbacks(p1Var);
+        }
+    }
+
+    public void p() {
+        super.invalidate();
+    }
+
+    public boolean q() {
+        return true;
+    }
+
+    public final void u() {
+        if (this.a) {
+            return;
+        }
+        this.a = true;
+        p1 p1Var = this.d;
+        if (p1Var == null) {
+            p1Var = new p1(this, (byte) 8);
+            this.d = p1Var;
+        }
+        postDelayed(p1Var, ViewConfiguration.getTapTimeout());
     }
 }

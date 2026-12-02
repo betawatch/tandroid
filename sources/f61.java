@@ -1,67 +1,26 @@
 // default package
 
-import android.os.Parcel;
-import android.os.Parcelable;
-import java.util.Arrays;
+import java.io.OutputStream;
 
-/* compiled from: r8-map-id-f62e236920763c998eb624a0ee24bec0d616b5d14d253ce5ce80e1d3a8d76c43 */
+/* compiled from: r8-map-id-a1fbd2bd6d1f506293aad2a8b3024b9d8b92e90e827b38a0958e3a1a37fff2c9 */
 /* loaded from: classes.dex */
-public final class f61 implements Parcelable {
-    public static final Parcelable.Creator<f61> CREATOR = new laf(15);
-    public final jj a;
-
-    public f61(jj jjVar) {
-        this.a = jjVar;
-    }
-
-    /* JADX WARN: Multi-variable type inference failed */
-    public static f61 a(int i) {
-        x69 x69Var;
-        if (i == -262) {
-            x69Var = x69.b;
-        } else {
-            x69[] values = x69.values();
-            int length = values.length;
-            int i2 = 0;
-            while (true) {
-                if (i2 >= length) {
-                    for (eu3 eu3Var : eu3.values()) {
-                        if (eu3Var.a == i) {
-                            x69Var = eu3Var;
-                        }
-                    }
-                    throw new e61(nf4.o(i, "Algorithm with COSE value ", " not supported"));
-                }
-                x69 x69Var2 = values[i2];
-                if (x69Var2.a == i) {
-                    x69Var = x69Var2;
-                    break;
-                }
-                i2++;
-            }
-        }
-        return new f61(x69Var);
-    }
-
-    @Override // android.os.Parcelable
-    public final int describeContents() {
-        return 0;
-    }
-
-    public final boolean equals(Object obj) {
-        return (obj instanceof f61) && this.a.a() == ((f61) obj).a.a();
-    }
-
-    public final int hashCode() {
-        return Arrays.hashCode(new Object[]{this.a});
-    }
-
+public final class f61 extends OutputStream {
     public final String toString() {
-        return rw6.o("COSEAlgorithmIdentifier{algorithm=", String.valueOf(this.a), "}");
+        return "ByteStreams.nullOutputStream()";
     }
 
-    @Override // android.os.Parcelable
-    public final void writeToParcel(Parcel parcel, int i) {
-        parcel.writeInt(this.a.a());
+    @Override // java.io.OutputStream
+    public final void write(byte[] bArr, int i, int i2) {
+        bArr.getClass();
+        w2f.n(i, i2 + i, bArr.length);
+    }
+
+    @Override // java.io.OutputStream
+    public final void write(byte[] bArr) {
+        bArr.getClass();
+    }
+
+    @Override // java.io.OutputStream
+    public final void write(int i) {
     }
 }

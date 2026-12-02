@@ -4,7 +4,7 @@ import java.util.Collections;
 import java.util.Iterator;
 import java.util.Map;
 
-/* compiled from: r8-map-id-f62e236920763c998eb624a0ee24bec0d616b5d14d253ce5ce80e1d3a8d76c43 */
+/* compiled from: r8-map-id-a1fbd2bd6d1f506293aad2a8b3024b9d8b92e90e827b38a0958e3a1a37fff2c9 */
 /* loaded from: classes.dex */
 final class zzsd {
     private static final zzsd zzb = new zzsd(true);
@@ -114,7 +114,7 @@ final class zzsd {
                 i = zzqv.zzB((longValue << 1) ^ (longValue >> 63));
                 return zzA2 + i;
             default:
-                kk4.i("There is no way to get here, but the compiler thinks otherwise.");
+                el4.i("There is no way to get here, but the compiler thinks otherwise.");
                 return 0;
         }
     }
@@ -144,7 +144,7 @@ final class zzsd {
         zzscVar.zzg();
         if (zzscVar.zze() != zzvh.zzi) {
             if (z) {
-                rmb.g("Lazy fields must be message-valued");
+                knb.g("Lazy fields must be message-valued");
                 return;
             } else {
                 this.zza.put(zzscVar, zzl(value));
@@ -178,7 +178,7 @@ final class zzsd {
         if (value instanceof zztc) {
             return true;
         }
-        te6.i("Wrong object type used with protocol message reflection.");
+        of6.i("Wrong object type used with protocol message reflection.");
         return false;
     }
 
@@ -199,7 +199,7 @@ final class zzsd {
             zzA2 = zzqv.zzA(zza) + zzqv.zzA(16);
             int zzA3 = zzqv.zzA(24);
             int zza2 = ((zztc) value).zza();
-            zzx = ute.e(zza2, zza2, zzA3);
+            zzx = u5f.d(zza2, zza2, zzA3);
         } else {
             int zza3 = ((zzsc) entry.getKey()).zza();
             zzA = zzqv.zzA(8) << 1;

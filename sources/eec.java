@@ -1,32 +1,32 @@
 // default package
 
-/* compiled from: r8-map-id-f62e236920763c998eb624a0ee24bec0d616b5d14d253ce5ce80e1d3a8d76c43 */
-/* loaded from: classes.dex */
-public final class eec implements oy2, py2 {
-    public static final eec a = new eec();
+import android.net.Uri;
+import android.text.TextPaint;
+import android.text.style.URLSpan;
+import android.view.View;
 
-    @Override // qy2
-    public final Object fold(Object obj, gu4 gu4Var) {
-        return gu4Var.invoke(obj, this);
+/* compiled from: r8-map-id-a1fbd2bd6d1f506293aad2a8b3024b9d8b92e90e827b38a0958e3a1a37fff2c9 */
+/* loaded from: classes2.dex */
+public final class eec extends URLSpan {
+    public final psb a;
+
+    public eec(String str, psb psbVar) {
+        super(str != null ? str.replace((char) 8238, ' ') : str);
+        this.a = psbVar;
     }
 
-    @Override // qy2
-    public final oy2 get(py2 py2Var) {
-        return lje.a(this, py2Var);
+    @Override // android.text.style.URLSpan, android.text.style.ClickableSpan
+    public final void onClick(View view) {
+        k11.r(view.getContext(), Uri.parse(getURL()), true, true);
     }
 
-    @Override // qy2
-    public final qy2 minusKey(py2 py2Var) {
-        return lje.b(this, py2Var);
-    }
-
-    @Override // qy2
-    public final qy2 plus(qy2 qy2Var) {
-        return lje.c(this, qy2Var);
-    }
-
-    @Override // oy2
-    public final py2 getKey() {
-        return this;
+    @Override // android.text.style.ClickableSpan, android.text.style.CharacterStyle
+    public final void updateDrawState(TextPaint textPaint) {
+        super.updateDrawState(textPaint);
+        psb psbVar = this.a;
+        if (psbVar != null) {
+            psbVar.a(textPaint);
+        }
+        textPaint.setUnderlineText(true);
     }
 }

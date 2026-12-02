@@ -1,35 +1,46 @@
 // default package
 
-import android.content.Context;
-import android.widget.FrameLayout;
-import org.telegram.ui.ActionBar.a;
-import org.telegram.ui.ActionBar.e;
+import android.animation.Animator;
+import android.animation.AnimatorListenerAdapter;
 
-/* compiled from: r8-map-id-f62e236920763c998eb624a0ee24bec0d616b5d14d253ce5ce80e1d3a8d76c43 */
+/* compiled from: r8-map-id-a1fbd2bd6d1f506293aad2a8b3024b9d8b92e90e827b38a0958e3a1a37fff2c9 */
 /* loaded from: classes2.dex */
-public final class fh3 extends FrameLayout {
-    public e a;
-    public FrameLayout b;
-    public a c;
-    public ub9 d;
-    public c1a e;
-    public int f;
-    public final /* synthetic */ gh3 h;
+public final class fh3 extends AnimatorListenerAdapter {
+    public final /* synthetic */ byte a;
+    public final /* synthetic */ mh3 b;
 
-    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
-    public fh3(gh3 gh3Var, Context context) {
-        super(context);
-        this.h = gh3Var;
+    public /* synthetic */ fh3(mh3 mh3Var, byte b) {
+        this.a = b;
+        this.b = mh3Var;
     }
 
-    @Override // android.view.View
-    public final void setTranslationX(float f) {
-        fh3 fh3Var;
-        super.setTranslationX(f);
-        gh3 gh3Var = this.h;
-        fh3[] fh3VarArr = gh3Var.f;
-        if (gh3Var.n && (fh3Var = fh3VarArr[0]) == this) {
-            gh3Var.e.i(Math.abs(fh3Var.getTranslationX()) / fh3VarArr[0].getMeasuredWidth(), fh3VarArr[1].f);
+    @Override // android.animation.AnimatorListenerAdapter, android.animation.Animator.AnimatorListener
+    public final void onAnimationEnd(Animator animator) {
+        byte b = this.a;
+        mh3 mh3Var = this.b;
+        switch (b) {
+            case 0:
+                mh3Var.W3 = 1.0f;
+                mh3Var.Z3 = null;
+                mh3Var.a4 = null;
+                mh3Var.b4 = null;
+                mh3Var.invalidate();
+                break;
+            case 1:
+                mh3Var.X3 = 1.0f;
+                mh3Var.invalidate();
+                break;
+            default:
+                int i = (mh3Var.T2 ? 1 : 0) + (mh3Var.R2 ? 2 : 0) + (mh3Var.S2 ? 4 : 0);
+                int i2 = mh3Var.w4;
+                if (i2 != i) {
+                    mh3Var.J(i2, i);
+                } else {
+                    mh3Var.A4 = false;
+                    mh3Var.y4 = i2;
+                }
+                mh3Var.invalidate();
+                break;
         }
     }
 }

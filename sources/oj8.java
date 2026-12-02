@@ -1,6 +1,89 @@
 // default package
 
-/* compiled from: r8-map-id-f62e236920763c998eb624a0ee24bec0d616b5d14d253ce5ce80e1d3a8d76c43 */
-/* loaded from: classes.dex */
-public abstract class oj8 {
+import android.graphics.Bitmap;
+import android.graphics.Canvas;
+import android.graphics.Rect;
+import android.graphics.SurfaceTexture;
+import android.view.View;
+import java.util.ArrayList;
+import org.telegram.ui.LaunchActivity;
+
+/* compiled from: r8-map-id-a1fbd2bd6d1f506293aad2a8b3024b9d8b92e90e827b38a0958e3a1a37fff2c9 */
+/* loaded from: classes3.dex */
+public interface oj8 {
+    boolean B();
+
+    boolean B0();
+
+    boolean C(boolean z, float f, n4a n4aVar);
+
+    void C0(int i);
+
+    boolean D();
+
+    void F(Rect rect);
+
+    View G(LaunchActivity launchActivity);
+
+    void H(View view);
+
+    void L(View view);
+
+    View M();
+
+    boolean N();
+
+    void O(tj8 tj8Var);
+
+    int P();
+
+    void R();
+
+    int S();
+
+    void T(float f);
+
+    boolean W();
+
+    boolean X();
+
+    jl8 a0();
+
+    void b();
+
+    boolean c0();
+
+    void d(long j);
+
+    void e0();
+
+    boolean g();
+
+    long getDuration();
+
+    void j();
+
+    long k();
+
+    void l(View view);
+
+    void l0(View view);
+
+    void n0();
+
+    int o0();
+
+    int p();
+
+    float q0();
+
+    void r(SurfaceTexture surfaceTexture, Bitmap bitmap);
+
+    void t0(int i, ArrayList arrayList);
+
+    boolean u();
+
+    void w0(Canvas canvas, int i, int i2);
+
+    boolean x0();
 }

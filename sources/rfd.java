@@ -1,36 +1,40 @@
 // default package
 
-import android.os.IBinder;
-import android.os.IInterface;
-import android.os.Parcel;
+import android.content.Context;
+import android.content.Intent;
+import android.os.Bundle;
+import com.google.android.gms.auth.api.signin.GoogleSignInOptions;
+import com.google.android.gms.auth.api.signin.internal.SignInConfiguration;
+import com.google.android.gms.auth.api.signin.internal.SignInHubActivity;
+import java.util.Iterator;
+import java.util.Set;
 
-/* compiled from: r8-map-id-f62e236920763c998eb624a0ee24bec0d616b5d14d253ce5ce80e1d3a8d76c43 */
+/* compiled from: r8-map-id-a1fbd2bd6d1f506293aad2a8b3024b9d8b92e90e827b38a0958e3a1a37fff2c9 */
 /* loaded from: classes.dex */
-public final class rfd implements IInterface {
-    public final IBinder a;
+public abstract class rfd {
+    public static final ji0 a = new ji0("GoogleSignInCommon", new String[0]);
 
-    public rfd(IBinder iBinder) {
-        this.a = iBinder;
+    public static Intent a(Context context, GoogleSignInOptions googleSignInOptions) {
+        a.a("getSignInIntent()", new Object[0]);
+        SignInConfiguration signInConfiguration = new SignInConfiguration(context.getPackageName(), googleSignInOptions);
+        Intent intent = new Intent("com.google.android.gms.auth.GOOGLE_SIGN_IN");
+        intent.setPackage(context.getPackageName());
+        intent.setClass(context, SignInHubActivity.class);
+        Bundle bundle = new Bundle();
+        bundle.putParcelable("config", signInConfiguration);
+        intent.putExtra("config", bundle);
+        return intent;
     }
 
-    public final void a(yxd yxdVar, ux4 ux4Var) {
-        Parcel obtain = Parcel.obtain();
-        Parcel obtain2 = Parcel.obtain();
-        try {
-            obtain.writeInterfaceToken("com.google.android.gms.common.internal.IGmsServiceBroker");
-            obtain.writeStrongBinder(yxdVar);
-            obtain.writeInt(1);
-            laf.a(ux4Var, obtain, 0);
-            this.a.transact(46, obtain, obtain2, 0);
-            obtain2.readException();
-        } finally {
-            obtain2.recycle();
-            obtain.recycle();
+    public static void b(Context context) {
+        sfd.c1(context).d1();
+        Set set = w35.a;
+        synchronized (set) {
         }
-    }
-
-    @Override // android.os.IInterface
-    public final IBinder asBinder() {
-        return this.a;
+        Iterator it = set.iterator();
+        while (it.hasNext()) {
+            ((w35) it.next()).b();
+        }
+        x35.a();
     }
 }

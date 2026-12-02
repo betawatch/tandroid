@@ -1,40 +1,43 @@
 // default package
 
-import android.app.AlertDialog;
-import android.app.Dialog;
 import android.content.Context;
-import android.content.DialogInterface;
+import android.view.MotionEvent;
 
-/* compiled from: r8-map-id-f62e236920763c998eb624a0ee24bec0d616b5d14d253ce5ce80e1d3a8d76c43 */
-/* loaded from: classes.dex */
-public class tkb extends yg3 {
-    public AlertDialog B0;
-    public DialogInterface.OnCancelListener C0;
-    public AlertDialog D0;
+/* compiled from: r8-map-id-a1fbd2bd6d1f506293aad2a8b3024b9d8b92e90e827b38a0958e3a1a37fff2c9 */
+/* loaded from: classes2.dex */
+public final class tkb extends mc9 {
+    public boolean f3;
+    public boolean g3;
+    public final /* synthetic */ wkb h3;
 
-    @Override // yg3
-    public final Dialog P() {
-        AlertDialog alertDialog = this.B0;
-        if (alertDialog != null) {
-            return alertDialog;
-        }
-        this.s0 = false;
-        AlertDialog alertDialog2 = this.D0;
-        if (alertDialog2 != null) {
-            return alertDialog2;
-        }
-        Context n = n();
-        x1f.h(n);
-        AlertDialog create = new AlertDialog.Builder(n).create();
-        this.D0 = create;
-        return create;
+    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
+    public tkb(wkb wkbVar, Context context) {
+        super(context, null);
+        this.h3 = wkbVar;
     }
 
-    @Override // yg3, android.content.DialogInterface.OnCancelListener
-    public final void onCancel(DialogInterface dialogInterface) {
-        DialogInterface.OnCancelListener onCancelListener = this.C0;
-        if (onCancelListener != null) {
-            onCancelListener.onCancel(dialogInterface);
+    @Override // androidx.recyclerview.widget.RecyclerView
+    public final void o0(int i) {
+        boolean canScrollHorizontally = canScrollHorizontally(-1);
+        boolean canScrollHorizontally2 = canScrollHorizontally(1);
+        if (this.f3 == canScrollHorizontally && this.g3 == canScrollHorizontally2) {
+            return;
         }
+        beb bebVar = this.h3.d;
+        if (bebVar != null) {
+            bebVar.invalidate();
+        }
+        this.f3 = canScrollHorizontally;
+        this.g3 = canScrollHorizontally2;
+    }
+
+    @Override // mc9, androidx.recyclerview.widget.RecyclerView, android.view.ViewGroup
+    public final boolean onInterceptTouchEvent(MotionEvent motionEvent) {
+        my2 previewDelegate;
+        oy2 e = oy2.e();
+        wkb wkbVar = this.h3;
+        tkb tkbVar = wkbVar.e;
+        previewDelegate = wkbVar.getPreviewDelegate();
+        return super.onInterceptTouchEvent(motionEvent) || e.h(motionEvent, tkbVar, previewDelegate, this.o2);
     }
 }

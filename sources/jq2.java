@@ -1,189 +1,71 @@
 // default package
 
-import android.text.SpannableStringBuilder;
-import java.util.ArrayList;
-import java.util.List;
-import org.telegram.messenger.beta.R;
-import org.telegram.tgnet.ConnectionsManager;
-import org.telegram.tgnet.TLRPC;
-import org.telegram.tgnet.tl.TL_communities;
-import org.telegram.ui.ActionBar.ActionBarLayout;
-import org.telegram.ui.ActionBar.e;
+import android.content.Context;
+import android.graphics.Canvas;
+import android.graphics.Path;
+import android.graphics.RectF;
+import android.view.MotionEvent;
+import android.view.View;
+import android.widget.FrameLayout;
+import org.telegram.messenger.Utilities;
+import org.telegram.tgnet.TLObject;
 
-/* compiled from: r8-map-id-f62e236920763c998eb624a0ee24bec0d616b5d14d253ce5ce80e1d3a8d76c43 */
-/* loaded from: classes2.dex */
-public abstract class jq2 {
-    public static SpannableStringBuilder a(z77 z77Var, String str, String str2, boolean z, boolean z2) {
-        TLRPC.Message message = z77Var.k;
-        TLRPC.TL_messageActionChangeCommunity tL_messageActionChangeCommunity = (TLRPC.TL_messageActionChangeCommunity) message.action;
-        boolean z3 = bh3.n(message.peer_id) == bh3.n(message.from_id);
-        boolean z4 = tL_messageActionChangeCommunity.community_id == 0;
-        if (z3) {
-            if (z4) {
-                return gl.T2(ue6.M0(z2 ? 2131751825 : z ? 2131751819 : 2131751813, null));
-            }
-            return gl.T2(ue6.a0(null, null, z2 ? 2131751827 : z ? 2131751821 : 2131751815, str));
-        }
-        if (z77Var.N3()) {
-            if (z4) {
-                return gl.T2(ue6.M0(z2 ? 2131751823 : z ? 2131751817 : 2131751811, null));
-            }
-            return gl.T2(ue6.a0(null, null, z2 ? 2131751824 : z ? 2131751818 : 2131751812, str));
-        }
-        if (z4) {
-            return gl.T2(ue6.a0(null, null, z2 ? 2131751826 : z ? 2131751820 : 2131751814, str2));
-        }
-        return gl.T2(ue6.a0(null, null, z2 ? 2131751828 : z ? 2131751822 : 2131751816, str2, str));
+/* compiled from: r8-map-id-a1fbd2bd6d1f506293aad2a8b3024b9d8b92e90e827b38a0958e3a1a37fff2c9 */
+/* loaded from: classes3.dex */
+public final class jq2 extends FrameLayout {
+    public final tm a;
+    public float b;
+    private final Path c;
+    public final /* synthetic */ nq2 d;
+
+    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
+    public jq2(nq2 nq2Var, Context context) {
+        super(context);
+        this.d = nq2Var;
+        this.a = new tm(250L, this, j63.h);
+        this.c = new Path();
     }
 
-    public static int b(int i, long j) {
-        TLRPC.Chat M0;
-        long j2;
-        TLRPC.User user;
-        TLRPC.ChatFull N0;
-        ArrayList<TL_communities.CommunityPeer> arrayList;
-        if (j > 0) {
-            TLRPC.User X1 = fg7.s1(i).X1(Long.valueOf(j));
-            if (X1 == null) {
-                return 0;
-            }
-            j2 = X1.linked_community_id;
-            user = X1;
-            M0 = null;
-        } else {
-            M0 = fg7.s1(i).M0(Long.valueOf(-j));
-            if (M0 == null) {
-                return 0;
-            }
-            j2 = M0.linked_community_id;
-            user = null;
-        }
-        if (j2 != 0 && (N0 = fg7.s1(i).N0(j2)) != null && (arrayList = N0.linked_peers) != null) {
-            int size = arrayList.size();
-            int i2 = 0;
-            while (i2 < size) {
-                TL_communities.CommunityPeer communityPeer = arrayList.get(i2);
-                i2++;
-                TL_communities.CommunityPeer communityPeer2 = communityPeer;
-                if (bh3.n(communityPeer2.peer) == j) {
-                    return c(M0, user != null ? fg7.s1(i).S0(user.id) : null, user, communityPeer2);
+    @Override // android.view.ViewGroup, android.view.View
+    public final void dispatchDraw(Canvas canvas) {
+        nq2 nq2Var = this.d;
+        View[] viewPages = nq2Var.j1.getViewPages();
+        this.b = 0.0f;
+        for (View view : viewPages) {
+            if (view != null) {
+                lq2 lq2Var = (lq2) view;
+                this.b = (lq2Var.b() * Utilities.i(1.0f - Math.abs(lq2Var.getTranslationX() / lq2Var.getMeasuredWidth()), 1.0f, 0.0f)) + this.b;
+                if (lq2Var.getVisibility() == 0) {
+                    lq2Var.c();
                 }
             }
         }
-        return 0;
+        float e = this.a.e(false, this.b <= ((float) ol.m) ? 1.0f : 0.0f);
+        float max = (Math.max(ol.m, this.b) - (ol.m * e)) - (ol.M(10.0f) * Math.max(nq2Var.h1.e, nq2Var.i1.e));
+        this.b = max;
+        RectF rectF = ol.P;
+        rectF.set(nq2Var.s0, max, getWidth() - nq2Var.s0, ol.M(8.0f) + getHeight());
+        float V1 = ol.V1(e, ol.M(14.0f), 0);
+        canvas.drawRoundRect(rectF, V1, V1, nq2Var.F1);
+        canvas.save();
+        this.c.rewind();
+        this.c.addRoundRect(rectF, V1, V1, Path.Direction.CW);
+        canvas.clipPath(this.c);
+        super.dispatchDraw(canvas);
+        canvas.restore();
     }
 
-    public static int c(TLRPC.Chat chat, TLRPC.Dialog dialog, TLRPC.User user, TL_communities.CommunityPeer communityPeer) {
-        if (user != null) {
-            if (dialog == null) {
-                return 2;
-            }
-        } else {
-            if (chat == null) {
-                return 0;
-            }
-            if (!ae2.j0(chat)) {
-                if (ae2.t0(chat) || communityPeer.can_view_history) {
-                    return 2;
-                }
-                return (!bzd.a(communityPeer.flags, 1) || communityPeer.visible) ? 3 : 4;
-            }
+    @Override // android.view.ViewGroup, android.view.View
+    public final boolean dispatchTouchEvent(MotionEvent motionEvent) {
+        if (motionEvent.getAction() != 0 || motionEvent.getY() >= this.b) {
+            return super.dispatchTouchEvent(motionEvent);
         }
-        return 1;
+        this.d.dismiss();
+        return true;
     }
 
-    /* JADX WARN: Removed duplicated region for block: B:15:0x0046  */
-    /* JADX WARN: Removed duplicated region for block: B:22:0x006c  */
-    /*
-        Code decompiled incorrectly, please refer to instructions dump.
-    */
-    public static void d(int i, long j, e eVar) {
-        wn5 wn5Var;
-        ov1 ov1Var;
-        int i2;
-        List list = null;
-        if (gl.P1()) {
-            wn5Var = null;
-            ov1Var = null;
-        } else {
-            wn5Var = eVar.getParentLayout();
-            if (wn5Var != null) {
-                List fragmentStack = wn5Var.getFragmentStack();
-                i2 = fragmentStack.size() - 2;
-                while (true) {
-                    if (i2 < 0) {
-                        ov1Var = null;
-                        i2 = -1;
-                        break;
-                    }
-                    e eVar2 = (e) fragmentStack.get(i2);
-                    if (eVar2 instanceof ov1) {
-                        ov1Var = (ov1) eVar2;
-                        if (ov1Var.a() == j) {
-                            break;
-                        }
-                    }
-                    i2--;
-                }
-                list = fragmentStack;
-                boolean U = ae2.U(eVar.getCurrentAccount(), j);
-                if (i2 != -1) {
-                    if (!(eVar instanceof yk3)) {
-                        eVar.finishFragment();
-                    }
-                    f(p31.Y(), i, U);
-                    return;
-                }
-                for (int size = list.size() - 2; size > i2; size--) {
-                    ((ActionBarLayout) wn5Var).c0((e) list.get(size), false);
-                }
-                eVar.finishFragment();
-                gl.e3(new op1(i, ov1Var, U), 250L);
-                return;
-            }
-            ov1Var = null;
-        }
-        i2 = -1;
-        boolean U2 = ae2.U(eVar.getCurrentAccount(), j);
-        if (i2 != -1) {
-        }
-    }
-
-    public static void e(hd[] hdVarArr, e eVar, int i, TLRPC.Chat chat) {
-        byte b = 0;
-        if (hdVarArr[0] != null) {
-            return;
-        }
-        fg7 s1 = fg7.s1(i);
-        f fVar = new f((Object) hdVarArr, (Object) eVar, i, (Object) chat, (byte) 5);
-        TLRPC.TL_channels_getAdminedPublicChannels tL_channels_getAdminedPublicChannels = new TLRPC.TL_channels_getAdminedPublicChannels();
-        tL_channels_getAdminedPublicChannels.for_community_peer = true;
-        int sendRequestTyped = s1.getConnectionsManager().sendRequestTyped(tL_channels_getAdminedPublicChannels, new hc((byte) 0), new tf2(s1, fVar, (byte) 28));
-        ConnectionsManager.getInstance(i).bindRequestToGuid(sendRequestTyped, eVar.getClassGuid());
-        hd hdVar = new hd(3, null, eVar.getContext());
-        hdVarArr[0] = hdVar;
-        hdVar.q(500L);
-        hdVarArr[0].setOnCancelListener(new bq2(i, sendRequestTyped, hdVarArr, b));
-    }
-
-    public static void f(p31 p31Var, int i, boolean z) {
-        int i2;
-        int i3;
-        String M0;
-        if (i == 2) {
-            i2 = R.raw.timer_toast;
-            i3 = 24;
-        } else {
-            i2 = R.raw.contact_check;
-            i3 = 36;
-        }
-        if (i == 0) {
-            M0 = ue6.M0(2131751900, null);
-        } else if (i == 1) {
-            M0 = ue6.M0(z ? 2131751899 : 2131751898, null);
-        } else {
-            M0 = ue6.M0(2131751897, null);
-        }
-        p31Var.G(i2, i3, M0).j();
+    @Override // android.widget.FrameLayout, android.view.View
+    public final void onMeasure(int i, int i2) {
+        super.onMeasure(View.MeasureSpec.makeMeasureSpec(View.MeasureSpec.getSize(i), TLObject.FLAG_30), View.MeasureSpec.makeMeasureSpec(View.MeasureSpec.getSize(i2), TLObject.FLAG_30));
     }
 }

@@ -1,73 +1,88 @@
 // default package
 
-import j$.time.YearMonth;
+import android.content.Intent;
+import android.net.Uri;
+import org.telegram.messenger.a;
+import org.telegram.ui.ActionBar.ActionBarLayout;
+import org.telegram.ui.ActionBar.e;
+import org.telegram.ui.LanguageSelectActivity;
+import org.telegram.ui.LaunchActivity;
 
-/* compiled from: r8-map-id-f62e236920763c998eb624a0ee24bec0d616b5d14d253ce5ce80e1d3a8d76c43 */
+/* compiled from: r8-map-id-a1fbd2bd6d1f506293aad2a8b3024b9d8b92e90e827b38a0958e3a1a37fff2c9 */
 /* loaded from: classes2.dex */
-public final /* synthetic */ class wd implements Runnable {
-    public final /* synthetic */ pu7 a;
-    public final /* synthetic */ int b;
-    public final /* synthetic */ pu7 c;
-    public final /* synthetic */ pu7 d;
-    public final /* synthetic */ int e;
-    public final /* synthetic */ int f;
-    public final /* synthetic */ int h;
+public final /* synthetic */ class wd implements md, c48 {
+    public final /* synthetic */ byte a;
+    public final /* synthetic */ LaunchActivity b;
 
-    public /* synthetic */ wd(pu7 pu7Var, int i, pu7 pu7Var2, pu7 pu7Var3, int i2, int i3, int i4) {
-        this.a = pu7Var;
-        this.b = i;
-        this.c = pu7Var2;
-        this.d = pu7Var3;
-        this.e = i2;
-        this.f = i3;
-        this.h = i4;
+    public /* synthetic */ wd(LaunchActivity launchActivity, byte b) {
+        this.a = b;
+        this.b = launchActivity;
     }
 
-    @Override // java.lang.Runnable
-    public final void run() {
-        pu7 pu7Var = this.a;
-        int value = pu7Var.getValue();
-        int i = this.b;
-        pu7 pu7Var2 = this.c;
-        pu7 pu7Var3 = this.d;
-        if (value == i) {
-            pu7Var2.setMinValue(1);
-            try {
-                pu7Var2.setMaxValue(YearMonth.of(2024, pu7Var3.getValue() + 1).lengthOfMonth());
-            } catch (Exception e) {
-                zd4.g(e, true);
-                pu7Var2.setMaxValue(31);
+    @Override // c48
+    public final void a(e48 e48Var) {
+        String str = LaunchActivity.C1;
+        mka.A = false;
+        LaunchActivity launchActivity = this.b;
+        Intent intent = launchActivity.K0;
+        if (intent != null) {
+            launchActivity.V(intent, launchActivity.L0, launchActivity.M0, true, null, false, true);
+            launchActivity.K0 = null;
+        }
+        launchActivity.p0.getView().setVisibility(0);
+        launchActivity.p0.W(true, true);
+        ActionBarLayout actionBarLayout = launchActivity.p0;
+        e lastFragment = actionBarLayout.getLastFragment();
+        if (lastFragment != null) {
+            lastFragment.setTitleOverlayText(actionBarLayout.N0, actionBarLayout.O0, actionBarLayout.P0);
+        }
+        if (ol.P1()) {
+            ActionBarLayout actionBarLayout2 = launchActivity.q0;
+            if (actionBarLayout2 != null) {
+                actionBarLayout2.W(true, true);
+                if (launchActivity.q0.getView().getVisibility() == 4) {
+                    launchActivity.q0.getView().setVisibility(0);
+                }
             }
-            pu7Var3.setMinValue(0);
-            pu7Var3.setMaxValue(11);
-            return;
-        }
-        if (pu7Var.getValue() != this.e) {
-            pu7Var2.setMinValue(1);
-            try {
-                pu7Var2.setMaxValue(YearMonth.of(pu7Var.getValue(), pu7Var3.getValue() + 1).lengthOfMonth());
-            } catch (Exception e2) {
-                zd4.g(e2, true);
-                pu7Var2.setMaxValue(31);
+            ActionBarLayout actionBarLayout3 = launchActivity.r0;
+            if (actionBarLayout3 != null) {
+                actionBarLayout3.W(true, true);
+                launchActivity.r0.getView().setVisibility(0);
             }
-            pu7Var3.setMinValue(0);
-            pu7Var3.setMaxValue(11);
-            return;
         }
-        pu7Var3.setMinValue(0);
-        int i2 = this.f;
-        pu7Var3.setMaxValue(i2);
-        if (pu7Var3.getValue() == i2) {
-            pu7Var2.setMinValue(1);
-            pu7Var2.setMaxValue(this.h);
-            return;
-        }
-        pu7Var2.setMinValue(1);
+        es7.e().k(es7.o0, e48Var);
         try {
-            pu7Var2.setMaxValue(YearMonth.of(pu7Var.getValue(), pu7Var3.getValue() + 1).lengthOfMonth());
-        } catch (Exception e3) {
-            zd4.g(e3, true);
-            pu7Var2.setMaxValue(31);
+            fu7.n(ygc.t0).Y();
+        } catch (Exception e) {
+            ve4.g(e, true);
+        }
+    }
+
+    @Override // md
+    public final void n(pd pdVar, int i) {
+        byte b = this.a;
+        LaunchActivity launchActivity = this.b;
+        switch (b) {
+            case 0:
+                try {
+                    Intent intent = new Intent("android.settings.APPLICATION_DETAILS_SETTINGS");
+                    intent.setData(Uri.parse("package:" + a.b.getPackageName()));
+                    launchActivity.startActivity(intent);
+                    break;
+                } catch (Exception e) {
+                    ve4.g(e, true);
+                    return;
+                }
+            case 1:
+                launchActivity.t0(new LanguageSelectActivity());
+                break;
+            case 2:
+                launchActivity.t0(new x71());
+                break;
+            default:
+                String str = LaunchActivity.C1;
+                zg7.s1(launchActivity.P).I3(2);
+                break;
         }
     }
 }

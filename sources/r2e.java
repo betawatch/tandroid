@@ -1,32 +1,19 @@
 // default package
 
-import java.util.Arrays;
-
-/* compiled from: r8-map-id-f62e236920763c998eb624a0ee24bec0d616b5d14d253ce5ce80e1d3a8d76c43 */
+/* compiled from: r8-map-id-a1fbd2bd6d1f506293aad2a8b3024b9d8b92e90e827b38a0958e3a1a37fff2c9 */
 /* loaded from: classes.dex */
-public final class r2e {
-    public final vff a;
-    public final Boolean b;
-    public final wmf c;
+public final class r2e implements xv7 {
+    public static final r2e a = new r2e();
 
-    public /* synthetic */ r2e(nxd nxdVar) {
-        this.a = (vff) nxdVar.b;
-        this.b = (Boolean) nxdVar.c;
-        this.c = (wmf) nxdVar.d;
+    static {
+        utb.y(utb.n(rid.class, utb.r(utb.n(rid.class, utb.r(utb.n(rid.class, utb.r(utb.n(rid.class, utb.r(utb.n(rid.class, new ohd(1)), 2)), 3)), 4)), 5)));
     }
 
-    public final boolean equals(Object obj) {
-        if (obj == this) {
-            return true;
+    @Override // o54
+    public final /* synthetic */ void a(Object obj, Object obj2) {
+        if (obj != null) {
+            throw new ClassCastException();
         }
-        if (!(obj instanceof r2e)) {
-            return false;
-        }
-        r2e r2eVar = (r2e) obj;
-        return s0f.a(this.a, r2eVar.a) && s0f.a(this.b, r2eVar.b) && s0f.a(null, null) && s0f.a(this.c, r2eVar.c);
-    }
-
-    public final int hashCode() {
-        return Arrays.hashCode(new Object[]{this.a, this.b, null, this.c});
+        throw null;
     }
 }

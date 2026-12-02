@@ -2,53 +2,49 @@
 
 import java.util.ArrayList;
 
-/* compiled from: r8-map-id-f62e236920763c998eb624a0ee24bec0d616b5d14d253ce5ce80e1d3a8d76c43 */
+/* compiled from: r8-map-id-a1fbd2bd6d1f506293aad2a8b3024b9d8b92e90e827b38a0958e3a1a37fff2c9 */
 /* loaded from: classes2.dex */
-public final /* synthetic */ class iv3 implements Runnable {
+public final /* synthetic */ class iv3 {
     public final /* synthetic */ byte a;
-    public final /* synthetic */ jv3 b;
+    public final /* synthetic */ Object b;
 
-    public /* synthetic */ iv3(jv3 jv3Var, byte b) {
+    public /* synthetic */ iv3(Object obj, byte b) {
         this.a = b;
-        this.b = jv3Var;
+        this.b = obj;
     }
 
-    @Override // java.lang.Runnable
-    public final void run() {
+    public final void a(int i, boolean z) {
+        wa waVar;
         byte b = this.a;
-        int i = 0;
-        byte b2 = 1;
-        jv3 jv3Var = this.b;
+        Object obj = this.b;
         switch (b) {
             case 0:
-                jv3Var.post(new iv3(jv3Var, b2));
-                break;
-            case 1:
-                jv3Var.h();
-                jv3Var.d();
-                break;
-            case 2:
-                jv3Var.y = false;
-                jv3Var.d = false;
-                jv3Var.h();
-                ArrayList arrayList = jv3Var.a;
-                if (!arrayList.isEmpty()) {
-                    ((mua) arrayList.get(0)).q = new iv3(jv3Var, (byte) 3);
-                    float sqrt = (float) Math.sqrt(Math.pow(jv3Var.getHeight(), 2.0d) + Math.pow(jv3Var.getWidth(), 2.0d));
-                    int size = arrayList.size();
-                    while (i < size) {
-                        Object obj = arrayList.get(i);
-                        i++;
-                        ((mua) obj).k(jv3Var.w, jv3Var.x, sqrt, true);
-                    }
-                    break;
+                ArrayList arrayList = ((kv3) obj).b;
+                int size = arrayList.size();
+                int i2 = 0;
+                while (i2 < size) {
+                    Object obj2 = arrayList.get(i2);
+                    i2++;
+                    ((iv3) obj2).a(i, z);
                 }
                 break;
-            case 3:
-                jv3Var.post(new iv3(jv3Var, (byte) 4));
+            case 1:
+                e25 e25Var = (e25) obj;
+                e25Var.h++;
+                e25Var.j += z ? 1 : -1;
+                break;
+            case 2:
+                ((Runnable) obj).run();
                 break;
             default:
-                jv3Var.j(false, true);
+                ywc ywcVar = (ywc) obj;
+                ppa ppaVar = ywcVar.w;
+                if ((i == 1 || i == 3) && (waVar = ywcVar.a) != null) {
+                    ywcVar.s = z;
+                    waVar.removeCallbacks(ppaVar);
+                    ppaVar.run();
+                    break;
+                }
                 break;
         }
     }

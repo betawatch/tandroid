@@ -1,45 +1,37 @@
 // default package
 
-import android.os.Bundle;
-import com.google.android.gms.tasks.OnSuccessListener;
-import com.google.android.play.core.integrity.IntegrityTokenResponse;
-import org.telegram.tgnet.TLRPC;
+import org.telegram.messenger.LocationSharingService;
+import org.telegram.messenger.Utilities;
 
-/* compiled from: r8-map-id-f62e236920763c998eb624a0ee24bec0d616b5d14d253ce5ce80e1d3a8d76c43 */
-/* loaded from: classes2.dex */
-public final /* synthetic */ class sh6 implements OnSuccessListener {
-    public final /* synthetic */ byte a = 0;
-    public final /* synthetic */ xk6 b;
-    public final /* synthetic */ String c;
-    public final /* synthetic */ TLRPC.auth_SentCode d;
-    public final /* synthetic */ Bundle e;
-    public final /* synthetic */ boolean f;
+/* compiled from: r8-map-id-a1fbd2bd6d1f506293aad2a8b3024b9d8b92e90e827b38a0958e3a1a37fff2c9 */
+/* loaded from: classes.dex */
+public final /* synthetic */ class sh6 implements Runnable {
+    public final /* synthetic */ byte a;
+    public final /* synthetic */ LocationSharingService b;
 
-    public /* synthetic */ sh6(xk6 xk6Var, Bundle bundle, TLRPC.auth_SentCode auth_sentcode, String str, boolean z) {
-        this.b = xk6Var;
-        this.e = bundle;
-        this.d = auth_sentcode;
-        this.c = str;
-        this.f = z;
+    public /* synthetic */ sh6(LocationSharingService locationSharingService, byte b) {
+        this.a = b;
+        this.b = locationSharingService;
     }
 
-    @Override // com.google.android.gms.tasks.OnSuccessListener
-    public final void onSuccess(Object obj) {
-        switch (this.a) {
+    @Override // java.lang.Runnable
+    public final void run() {
+        byte b = this.a;
+        LocationSharingService locationSharingService = this.b;
+        switch (b) {
             case 0:
-                this.b.t1(this.e, this.d, this.c, this.f, (IntegrityTokenResponse) obj);
+                int i = LocationSharingService.d;
+                locationSharingService.b.postDelayed(locationSharingService.c, 1000L);
+                Utilities.d.c(new go3((byte) 27));
                 break;
             default:
-                this.b.u1(this.c, this.d, this.e, this.f, (nx9) obj);
-                break;
+                if (!LocationSharingService.a().isEmpty()) {
+                    locationSharingService.c(true);
+                    break;
+                } else {
+                    locationSharingService.stopSelf();
+                    break;
+                }
         }
-    }
-
-    public /* synthetic */ sh6(xk6 xk6Var, String str, TLRPC.auth_SentCode auth_sentcode, Bundle bundle, boolean z) {
-        this.b = xk6Var;
-        this.c = str;
-        this.d = auth_sentcode;
-        this.e = bundle;
-        this.f = z;
     }
 }

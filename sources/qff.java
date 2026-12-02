@@ -1,96 +1,63 @@
 // default package
 
-import android.content.ComponentName;
-import android.content.Context;
-import android.content.Intent;
-import android.content.ServiceConnection;
-import android.os.Build;
-import android.os.IBinder;
-import android.os.StrictMode;
-import java.util.HashMap;
-import java.util.Iterator;
-
-/* compiled from: r8-map-id-f62e236920763c998eb624a0ee24bec0d616b5d14d253ce5ce80e1d3a8d76c43 */
+/* compiled from: r8-map-id-a1fbd2bd6d1f506293aad2a8b3024b9d8b92e90e827b38a0958e3a1a37fff2c9 */
 /* loaded from: classes.dex */
-public final class qff implements ServiceConnection {
-    public final HashMap a = new HashMap();
-    public byte b = 2;
-    public boolean c;
-    public IBinder d;
-    public final gdf e;
-    public ComponentName f;
-    public final /* synthetic */ sjf h;
+public final class qff extends dqf {
+    private static final qff zzb;
+    private int zzd;
+    private int zze;
+    private int zzf;
+    private int zzg;
+    private boolean zzh;
 
-    public qff(sjf sjfVar, gdf gdfVar) {
-        this.h = sjfVar;
-        this.e = gdfVar;
+    static {
+        qff qffVar = new qff();
+        zzb = qffVar;
+        dqf.e(qff.class, qffVar);
     }
 
-    public final zt2 a(String str) {
-        try {
-            Intent a = lhd.a(this.h.b, this.e);
-            this.b = (byte) 3;
-            StrictMode.VmPolicy vmPolicy = StrictMode.getVmPolicy();
-            if (Build.VERSION.SDK_INT >= 31) {
-                StrictMode.setVmPolicy(rrd.a(new StrictMode.VmPolicy.Builder(vmPolicy)).build());
-            }
-            try {
-                sjf sjfVar = this.h;
-                l25 l25Var = sjfVar.d;
-                Context context = sjfVar.b;
-                gdf gdfVar = this.e;
-                boolean S = l25Var.S(context, str, a, this, 4225);
-                this.c = S;
-                if (S) {
-                    sjfVar.c.sendMessageDelayed(sjfVar.c.obtainMessage(1, gdfVar), sjfVar.f);
-                    return zt2.f;
-                }
-                this.b = (byte) 2;
-                try {
-                    sjfVar.d.Q(sjfVar.b, this);
-                } catch (IllegalArgumentException unused) {
-                }
-                return new zt2(16, null, null);
-            } finally {
-                StrictMode.setVmPolicy(vmPolicy);
-            }
-        } catch (ahd e) {
-            return e.a;
+    public static off l() {
+        return (off) zzb.j();
+    }
+
+    public static /* synthetic */ void m(qff qffVar, int i) {
+        qffVar.zzd |= 2;
+        qffVar.zzf = i;
+    }
+
+    public static /* synthetic */ void n(qff qffVar, int i) {
+        qffVar.zzd |= 4;
+        qffVar.zzg = i;
+    }
+
+    public static /* synthetic */ void o(qff qffVar, boolean z) {
+        qffVar.zzd |= 8;
+        qffVar.zzh = z;
+    }
+
+    public static /* synthetic */ void p(qff qffVar, int i) {
+        qffVar.zze = i - 1;
+        qffVar.zzd |= 1;
+    }
+
+    @Override // dqf
+    public final Object h(int i, dqf dqfVar) {
+        int i2 = i - 1;
+        if (i2 == 0) {
+            return (byte) 1;
         }
-    }
-
-    @Override // android.content.ServiceConnection
-    public final void onBindingDied(ComponentName componentName) {
-        onServiceDisconnected(componentName);
-    }
-
-    @Override // android.content.ServiceConnection
-    public final void onServiceConnected(ComponentName componentName, IBinder iBinder) {
-        sjf sjfVar = this.h;
-        synchronized (sjfVar.a) {
-            sjfVar.c.removeMessages(1, this.e);
-            this.d = iBinder;
-            this.f = componentName;
-            Iterator it = this.a.values().iterator();
-            while (it.hasNext()) {
-                ((ServiceConnection) it.next()).onServiceConnected(componentName, iBinder);
-            }
-            this.b = (byte) 1;
+        if (i2 == 2) {
+            return new asf(zzb, "\u0001\u0004\u0000\u0001\u0001\u0004\u0004\u0000\u0000\u0000\u0001᠌\u0000\u0002င\u0001\u0003င\u0002\u0004ဇ\u0003", new Object[]{"zzd", "zze", gl2.x, "zzf", "zzg", "zzh"});
         }
-    }
-
-    @Override // android.content.ServiceConnection
-    public final void onServiceDisconnected(ComponentName componentName) {
-        sjf sjfVar = this.h;
-        synchronized (sjfVar.a) {
-            sjfVar.c.removeMessages(1, this.e);
-            this.d = null;
-            this.f = componentName;
-            Iterator it = this.a.values().iterator();
-            while (it.hasNext()) {
-                ((ServiceConnection) it.next()).onServiceDisconnected(componentName);
-            }
-            this.b = (byte) 2;
+        if (i2 == 3) {
+            return new qff();
         }
+        if (i2 == 4) {
+            return new off(zzb);
+        }
+        if (i2 != 5) {
+            return null;
+        }
+        return zzb;
     }
 }

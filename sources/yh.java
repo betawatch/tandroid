@@ -1,10 +1,27 @@
 // default package
 
-/* compiled from: r8-map-id-f62e236920763c998eb624a0ee24bec0d616b5d14d253ce5ce80e1d3a8d76c43 */
+import android.content.Context;
+import android.graphics.Canvas;
+import android.graphics.Path;
+import android.graphics.Region;
+
+/* compiled from: r8-map-id-a1fbd2bd6d1f506293aad2a8b3024b9d8b92e90e827b38a0958e3a1a37fff2c9 */
 /* loaded from: classes2.dex */
-public final class yh extends pu7 {
-    @Override // pu7
-    public final CharSequence d(int i) {
-        return ue6.G(i, "Hours", new Object[0]);
+public final class yh extends af0 {
+    final Path H;
+
+    public yh(Context context) {
+        super(context);
+        this.H = new Path();
+    }
+
+    @Override // af0, android.view.View
+    public final void onDraw(Canvas canvas) {
+        canvas.save();
+        this.H.rewind();
+        this.H.addCircle(ol.M(54.0f), ol.M(53.0f), ol.M(14.0f), Path.Direction.CW);
+        canvas.clipPath(this.H, Region.Op.DIFFERENCE);
+        super.onDraw(canvas);
+        canvas.restore();
     }
 }

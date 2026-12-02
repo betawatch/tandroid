@@ -1,20 +1,61 @@
 // default package
 
-/* JADX WARN: Failed to restore enum class, 'enum' modifier and super class removed */
-/* JADX WARN: Unknown enum class pattern. Please report as an issue! */
-/* compiled from: r8-map-id-f62e236920763c998eb624a0ee24bec0d616b5d14d253ce5ce80e1d3a8d76c43 */
-/* loaded from: classes.dex */
-public final class oid {
-    public static final oid a;
-    public static final /* synthetic */ oid[] b;
+import android.os.Parcel;
+import android.os.Parcelable;
+import java.util.Arrays;
 
-    static {
-        oid oidVar = new oid("DEFAULT", 0);
-        a = oidVar;
-        b = new oid[]{oidVar, new oid("SIGNED", 1), new oid("FIXED", 2)};
+/* compiled from: r8-map-id-a1fbd2bd6d1f506293aad2a8b3024b9d8b92e90e827b38a0958e3a1a37fff2c9 */
+/* loaded from: classes.dex */
+public final class oid extends c4 {
+    public static final Parcelable.Creator<oid> CREATOR = new egd((byte) 19);
+    public final yle a;
+    public final yle b;
+    public final yle c;
+    public final int d;
+
+    public oid(yle yleVar, yle yleVar2, yle yleVar3, int i) {
+        this.a = yleVar;
+        this.b = yleVar2;
+        this.c = yleVar3;
+        this.d = i;
     }
 
-    public static oid[] values() {
-        return (oid[]) b.clone();
+    public final boolean equals(Object obj) {
+        if (!(obj instanceof oid)) {
+            return false;
+        }
+        oid oidVar = (oid) obj;
+        return q1f.a(this.a, oidVar.a) && q1f.a(this.b, oidVar.b) && q1f.a(this.c, oidVar.c) && this.d == oidVar.d;
+    }
+
+    public final int hashCode() {
+        return Arrays.hashCode(new Object[]{this.a, this.b, this.c, Integer.valueOf(this.d)});
+    }
+
+    public final String toString() {
+        yle yleVar = this.a;
+        String b = lzd.b(yleVar == null ? null : yleVar.p());
+        yle yleVar2 = this.b;
+        String b2 = lzd.b(yleVar2 == null ? null : yleVar2.p());
+        yle yleVar3 = this.c;
+        String b3 = lzd.b(yleVar3 != null ? yleVar3.p() : null);
+        StringBuilder l = utb.l("HmacSecretExtension{coseKeyAgreement=", b, ", saltEnc=", b2, ", saltAuth=");
+        l.append(b3);
+        l.append(", getPinUvAuthProtocol=");
+        return dn9.l(l, this.d, "}");
+    }
+
+    @Override // android.os.Parcelable
+    public final void writeToParcel(Parcel parcel, int i) {
+        int r = w4f.r(parcel, 20293);
+        yle yleVar = this.a;
+        w4f.c(parcel, 1, yleVar == null ? null : yleVar.p());
+        yle yleVar2 = this.b;
+        w4f.c(parcel, 2, yleVar2 == null ? null : yleVar2.p());
+        yle yleVar3 = this.c;
+        w4f.c(parcel, 3, yleVar3 != null ? yleVar3.p() : null);
+        w4f.q(parcel, 4, 4);
+        parcel.writeInt(this.d);
+        w4f.s(parcel, r);
     }
 }

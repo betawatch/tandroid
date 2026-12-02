@@ -1,38 +1,111 @@
 // default package
 
-import android.R;
-import android.animation.AnimatorSet;
-import android.animation.ObjectAnimator;
-import android.animation.StateListAnimator;
-import android.util.Property;
-import android.view.View;
-import android.view.animation.OvershootInterpolator;
+/* compiled from: r8-map-id-a1fbd2bd6d1f506293aad2a8b3024b9d8b92e90e827b38a0958e3a1a37fff2c9 */
+/* loaded from: classes.dex */
+public enum g4f implements ivd {
+    b(0),
+    /* JADX INFO: Fake field, exist only in values array */
+    EF1(1),
+    /* JADX INFO: Fake field, exist only in values array */
+    EF3(2),
+    /* JADX INFO: Fake field, exist only in values array */
+    EF5(3),
+    /* JADX INFO: Fake field, exist only in values array */
+    EF7(4),
+    /* JADX INFO: Fake field, exist only in values array */
+    EF9(6),
+    /* JADX INFO: Fake field, exist only in values array */
+    EF11(7),
+    /* JADX INFO: Fake field, exist only in values array */
+    EF14(8),
+    /* JADX INFO: Fake field, exist only in values array */
+    EF2(9),
+    /* JADX INFO: Fake field, exist only in values array */
+    EF6(5),
+    c(100),
+    /* JADX INFO: Fake field, exist only in values array */
+    EF8(101),
+    /* JADX INFO: Fake field, exist only in values array */
+    EF10(es7.m1),
+    /* JADX INFO: Fake field, exist only in values array */
+    EF12(es7.n1),
+    /* JADX INFO: Fake field, exist only in values array */
+    EF13(es7.o1),
+    /* JADX INFO: Fake field, exist only in values array */
+    EF0(es7.p1),
+    /* JADX INFO: Fake field, exist only in values array */
+    EF1(es7.q1),
+    /* JADX INFO: Fake field, exist only in values array */
+    EF2(es7.r1),
+    /* JADX INFO: Fake field, exist only in values array */
+    EF0(es7.s1),
+    /* JADX INFO: Fake field, exist only in values array */
+    EF1(es7.t1),
+    /* JADX INFO: Fake field, exist only in values array */
+    EF2(es7.u1),
+    /* JADX INFO: Fake field, exist only in values array */
+    EF0(es7.v1),
+    /* JADX INFO: Fake field, exist only in values array */
+    EF1(es7.w1),
+    /* JADX INFO: Fake field, exist only in values array */
+    EF0(es7.x1),
+    /* JADX INFO: Fake field, exist only in values array */
+    EF1(es7.y1),
+    /* JADX INFO: Fake field, exist only in values array */
+    EF0(es7.z1),
+    /* JADX INFO: Fake field, exist only in values array */
+    EF1(es7.A1),
+    /* JADX INFO: Fake field, exist only in values array */
+    EF0(es7.e3),
+    /* JADX INFO: Fake field, exist only in values array */
+    EF1(es7.f3),
+    /* JADX INFO: Fake field, exist only in values array */
+    EF0(203),
+    /* JADX INFO: Fake field, exist only in values array */
+    EF1(es7.h3),
+    /* JADX INFO: Fake field, exist only in values array */
+    EF0(es7.i3),
+    /* JADX INFO: Fake field, exist only in values array */
+    EF1(es7.j3),
+    /* JADX INFO: Fake field, exist only in values array */
+    EF0(es7.k3),
+    /* JADX INFO: Fake field, exist only in values array */
+    EF1(es7.X4),
+    /* JADX INFO: Fake field, exist only in values array */
+    EF0(es7.Y4),
+    /* JADX INFO: Fake field, exist only in values array */
+    EF1(es7.Z4),
+    /* JADX INFO: Fake field, exist only in values array */
+    EF0(es7.a5),
+    /* JADX INFO: Fake field, exist only in values array */
+    EF1(es7.b5),
+    /* JADX INFO: Fake field, exist only in values array */
+    EF0(400),
+    /* JADX INFO: Fake field, exist only in values array */
+    EF1(401),
+    /* JADX INFO: Fake field, exist only in values array */
+    EF0(402),
+    /* JADX INFO: Fake field, exist only in values array */
+    EF1(403),
+    /* JADX INFO: Fake field, exist only in values array */
+    EF0(404),
+    /* JADX INFO: Fake field, exist only in values array */
+    EF1(405),
+    /* JADX INFO: Fake field, exist only in values array */
+    EF0(406),
+    /* JADX INFO: Fake field, exist only in values array */
+    EF1(407),
+    d(9999);
 
-/* compiled from: r8-map-id-f62e236920763c998eb624a0ee24bec0d616b5d14d253ce5ce80e1d3a8d76c43 */
-/* loaded from: classes2.dex */
-public abstract class g4f {
-    public static void a(View view) {
-        b(view, 0.1f, 1.5f);
+    public final short a;
+
+    /* JADX WARN: Multi-variable type inference failed */
+    g4f(int i) {
+        this.a = i;
     }
 
-    public static void b(View view, float f, float f2) {
-        if (view == null) {
-            return;
-        }
-        AnimatorSet animatorSet = new AnimatorSet();
-        Property property = View.SCALE_X;
-        float f3 = 1.0f - f;
-        ObjectAnimator ofFloat = ObjectAnimator.ofFloat(view, (Property<View, Float>) property, f3);
-        Property property2 = View.SCALE_Y;
-        animatorSet.playTogether(ofFloat, ObjectAnimator.ofFloat(view, (Property<View, Float>) property2, f3));
-        animatorSet.setDuration(80L);
-        AnimatorSet animatorSet2 = new AnimatorSet();
-        animatorSet2.playTogether(ObjectAnimator.ofFloat(view, (Property<View, Float>) property, 1.0f), ObjectAnimator.ofFloat(view, (Property<View, Float>) property2, 1.0f));
-        animatorSet2.setInterpolator(new OvershootInterpolator(f2));
-        animatorSet2.setDuration(350L);
-        StateListAnimator stateListAnimator = new StateListAnimator();
-        stateListAnimator.addState(new int[]{R.attr.state_pressed}, animatorSet);
-        stateListAnimator.addState(new int[0], animatorSet2);
-        view.setStateListAnimator(stateListAnimator);
+    @Override // ivd
+    public final int zza() {
+        return this.a;
     }
 }

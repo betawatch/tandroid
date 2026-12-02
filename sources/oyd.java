@@ -1,23 +1,23 @@
 // default package
 
-import java.io.File;
+import android.os.Parcel;
+import android.os.Parcelable;
 
-/* compiled from: r8-map-id-f62e236920763c998eb624a0ee24bec0d616b5d14d253ce5ce80e1d3a8d76c43 */
+/* compiled from: r8-map-id-a1fbd2bd6d1f506293aad2a8b3024b9d8b92e90e827b38a0958e3a1a37fff2c9 */
 /* loaded from: classes.dex */
 public abstract class oyd {
-    public static boolean a(File file) {
-        if (!file.isDirectory()) {
-            file.delete();
-            return true;
+    public static final /* synthetic */ int a = 0;
+
+    static {
+        oyd.class.getClassLoader();
+    }
+
+    public static void a(Parcel parcel, Parcelable parcelable) {
+        if (parcelable == null) {
+            parcel.writeInt(0);
+        } else {
+            parcel.writeInt(1);
+            parcelable.writeToParcel(parcel, 0);
         }
-        File[] listFiles = file.listFiles();
-        if (listFiles == null) {
-            return false;
-        }
-        boolean z = true;
-        for (File file2 : listFiles) {
-            z = a(file2) && z;
-        }
-        return z;
     }
 }

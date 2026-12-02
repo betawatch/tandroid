@@ -1,39 +1,33 @@
 // default package
 
-import sun.misc.Unsafe;
+import android.graphics.Color;
+import android.os.SystemClock;
+import android.text.TextPaint;
+import android.text.style.CharacterStyle;
+import android.text.style.UpdateAppearance;
 
-/* compiled from: r8-map-id-f62e236920763c998eb624a0ee24bec0d616b5d14d253ce5ce80e1d3a8d76c43 */
-/* loaded from: classes.dex */
-public final class fq3 extends dz9 {
-    public static final /* synthetic */ long f = dx.a.objectFieldOffset(fq3.class.getDeclaredField("_decision$volatile"));
-    private volatile /* synthetic */ int _decision$volatile;
+/* compiled from: r8-map-id-a1fbd2bd6d1f506293aad2a8b3024b9d8b92e90e827b38a0958e3a1a37fff2c9 */
+/* loaded from: classes2.dex */
+public final class fq3 extends CharacterStyle implements UpdateAppearance {
+    public final long a;
+    public long b;
+    public final int c;
+    public final int d;
+    public boolean e;
 
-    @Override // dz9, uy5
-    public final void f(Object obj) {
-        g(obj);
+    public fq3(long j, int i, int i2) {
+        this.a = j;
+        this.c = i;
+        this.d = i2;
     }
 
-    @Override // dz9, uy5
-    public final void g(Object obj) {
-        while (true) {
-            Unsafe unsafe = dx.a;
-            long j = f;
-            int intVolatile = unsafe.getIntVolatile(this, j);
-            if (intVolatile != 0) {
-                if (intVolatile == 1) {
-                    wcc.c(tve.a(this.e), n4e.a(obj));
-                    return;
-                } else {
-                    rmb.g("Already resumed");
-                    return;
-                }
-            }
-            fq3 fq3Var = this;
-            if (unsafe.compareAndSwapInt(fq3Var, j, 0, 2)) {
-                return;
-            } else {
-                this = fq3Var;
-            }
+    @Override // android.text.style.CharacterStyle
+    public final void updateDrawState(TextPaint textPaint) {
+        long uptimeMillis = SystemClock.uptimeMillis();
+        textPaint.setColor(lo2.f(iq3.b(Math.max(0.0f, Math.min(1.0f, (uptimeMillis - this.a) / 750.0f))), this.c, this.d));
+        if (this.b > 0) {
+            float max = 1.0f - Math.max(0.0f, Math.min(1.0f, (uptimeMillis - r5) / 220.0f));
+            textPaint.setAlpha((int) (Color.alpha(r2) * cq1.v(max, max, max, 1.0f)));
         }
     }
 }

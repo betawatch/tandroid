@@ -1,73 +1,21 @@
 // default package
 
-import android.graphics.Bitmap;
-import android.text.TextUtils;
-import org.telegram.ui.m;
-import org.telegram.ui.o;
+import android.graphics.ColorFilter;
+import android.graphics.drawable.DrawableWrapper;
 
-/* compiled from: r8-map-id-f62e236920763c998eb624a0ee24bec0d616b5d14d253ce5ce80e1d3a8d76c43 */
+/* compiled from: r8-map-id-a1fbd2bd6d1f506293aad2a8b3024b9d8b92e90e827b38a0958e3a1a37fff2c9 */
 /* loaded from: classes2.dex */
-public class jy0 {
-    public boolean A;
-    public boolean B;
-    public boolean C;
-    public boolean D;
-    public String E;
-    public Bitmap F;
-    public boolean G;
-    public String H;
-    public float I;
-    public o J;
-    public is0 K;
-    public boolean L;
-    public z4d a;
-    public yv0 b;
-    public m c;
-    public Object d;
-    public boolean e;
-    public String f;
-    public int g;
-    public int h;
-    public int i;
-    public boolean j;
-    public float k = Float.MAX_VALUE;
-    public boolean l = true;
-    public Bitmap m;
-    public boolean n;
-    public boolean o;
-    public int p;
-    public int q;
-    public int r;
-    public int s;
-    public boolean t;
-    public boolean u;
-    public boolean v;
-    public jp w;
-    public String x;
-    public boolean y;
-    public boolean z;
+public final class jy0 extends DrawableWrapper {
+    public ColorFilter a;
 
-    public final void a() {
-        try {
-            yv0 yv0Var = this.b;
-            if (yv0Var != null) {
-                yv0Var.destroy();
-                this.b = null;
-            }
-            o oVar = this.J;
-            if (oVar != null) {
-                oVar.p();
-            }
-        } catch (Exception e) {
-            zd4.g(e, true);
-        }
+    @Override // android.graphics.drawable.DrawableWrapper, android.graphics.drawable.Drawable
+    public final ColorFilter getColorFilter() {
+        return this.a;
     }
 
-    public String b() {
-        if (this.J != null) {
-            return TextUtils.isEmpty(this.E) ? ue6.M0(2131742471, null) : this.E;
-        }
-        z4d z4dVar = this.a;
-        return z4dVar == null ? "" : z4dVar.g == 6 ? z4dVar.e : rgc.r(fg7.s1(z4dVar.a).X1(Long.valueOf(this.a.c)));
+    @Override // android.graphics.drawable.DrawableWrapper, android.graphics.drawable.Drawable
+    public final void setColorFilter(ColorFilter colorFilter) {
+        this.a = colorFilter;
+        super.setColorFilter(colorFilter);
     }
 }

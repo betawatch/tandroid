@@ -1,42 +1,80 @@
 // default package
 
-/* compiled from: r8-map-id-f62e236920763c998eb624a0ee24bec0d616b5d14d253ce5ce80e1d3a8d76c43 */
+import android.content.Context;
+import android.graphics.Canvas;
+import android.view.View;
+import android.widget.FrameLayout;
+import android.widget.TextView;
+import org.telegram.tgnet.TLObject;
+import org.telegram.tgnet.TLRPC;
+import org.telegram.ui.ActionBar.e;
+
+/* compiled from: r8-map-id-a1fbd2bd6d1f506293aad2a8b3024b9d8b92e90e827b38a0958e3a1a37fff2c9 */
 /* loaded from: classes2.dex */
-public final class v99 implements d21 {
-    @Override // d21
-    public final boolean a() {
-        return true;
+public final class v99 extends FrameLayout {
+    public final bm a;
+    public final /* synthetic */ w99 b;
+
+    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
+    public v99(w99 w99Var, Context context) {
+        super(context);
+        this.b = w99Var;
+        TextView textView = new TextView(context);
+        textView.setTextSize(1, 16.0f);
+        vub.X(textView, xtb.G6, w99Var.getResourceProvider());
+        textView.setText(pf6.M0(2131751307, null));
+        addView(textView, tye.d(-1, -2.0f, 23, 20.0f, 0.0f, 48.0f, 0.0f));
+        this.a = new bm(ol.M(24.0f), this);
     }
 
-    @Override // d21
-    public final boolean d() {
-        return true;
+    public final void a(boolean z) {
+        int i;
+        int i2;
+        w99 w99Var = this.b;
+        i = ((e) w99Var).currentAccount;
+        String S = hw6.d0(i).S();
+        bm bmVar = this.a;
+        if (S != null && S.startsWith("animated_")) {
+            try {
+                bmVar.j(Long.parseLong(S.substring(9)), z);
+                return;
+            } catch (Exception unused) {
+            }
+        }
+        i2 = ((e) w99Var).currentAccount;
+        TLRPC.TL_availableReaction tL_availableReaction = (TLRPC.TL_availableReaction) hw6.d0(i2).r.get(S);
+        if (tL_availableReaction != null) {
+            bmVar.i(tL_availableReaction.static_icon, z);
+        }
     }
 
-    @Override // d21
-    public final int e(int i) {
-        return 0;
+    public final void b() {
+        int width = getWidth();
+        bm bmVar = this.a;
+        bmVar.setBounds((width - bmVar.s) - ol.M(21.0f), (getHeight() - bmVar.s) / 2, getWidth() - ol.M(21.0f), (getHeight() + bmVar.s) / 2);
     }
 
-    @Override // d21
-    public final boolean f(int i) {
-        return false;
+    @Override // android.view.ViewGroup, android.view.View
+    public final void dispatchDraw(Canvas canvas) {
+        super.dispatchDraw(canvas);
+        b();
+        this.a.draw(canvas);
     }
 
-    @Override // d21
-    public final int h(int i) {
-        return gl.m;
+    @Override // android.view.ViewGroup, android.view.View
+    public final void onAttachedToWindow() {
+        super.onAttachedToWindow();
+        this.a.a();
     }
 
-    @Override // d21
-    public final void b(float f) {
+    @Override // android.view.ViewGroup, android.view.View
+    public final void onDetachedFromWindow() {
+        super.onDetachedFromWindow();
+        this.a.b();
     }
 
-    @Override // d21
-    public final void c(h31 h31Var) {
-    }
-
-    @Override // d21
-    public final void g(h31 h31Var) {
+    @Override // android.widget.FrameLayout, android.view.View
+    public final void onMeasure(int i, int i2) {
+        super.onMeasure(View.MeasureSpec.makeMeasureSpec(View.MeasureSpec.getSize(i), TLObject.FLAG_30), View.MeasureSpec.makeMeasureSpec(ol.M(50.0f), TLObject.FLAG_30));
     }
 }

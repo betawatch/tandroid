@@ -5,18 +5,18 @@ import android.view.View;
 import org.telegram.messenger.beta.R;
 import org.telegram.ui.ActionBar.ActionBarPopupWindow$ActionBarPopupWindowLayout;
 
-/* compiled from: r8-map-id-f62e236920763c998eb624a0ee24bec0d616b5d14d253ce5ce80e1d3a8d76c43 */
+/* compiled from: r8-map-id-a1fbd2bd6d1f506293aad2a8b3024b9d8b92e90e827b38a0958e3a1a37fff2c9 */
 /* loaded from: classes2.dex */
 public abstract class f9 {
     public boolean a;
     public Object b;
 
-    public f9(Context context, d73 d73Var, boolean z) {
-        ActionBarPopupWindow$ActionBarPopupWindowLayout actionBarPopupWindow$ActionBarPopupWindowLayout = new ActionBarPopupWindow$ActionBarPopupWindowLayout(R.drawable.popup_fixed_alert2, z ? 1 : 0, d73Var, context);
+    public f9(Context context, w73 w73Var, boolean z) {
+        ActionBarPopupWindow$ActionBarPopupWindowLayout actionBarPopupWindow$ActionBarPopupWindowLayout = new ActionBarPopupWindow$ActionBarPopupWindowLayout(R.drawable.popup_fixed_alert2, z ? 1 : 0, w73Var, context);
         actionBarPopupWindow$ActionBarPopupWindowLayout.setAnimationEnabled(false);
         byte b = 4;
         actionBarPopupWindow$ActionBarPopupWindowLayout.setOnTouchListener(new a7(this, b));
-        actionBarPopupWindow$ActionBarPopupWindowLayout.setDispatchKeyEventListener(new ku2(this, (byte) 12));
+        actionBarPopupWindow$ActionBarPopupWindowLayout.setDispatchKeyEventListener(new dv2(this, (byte) 12));
         actionBarPopupWindow$ActionBarPopupWindowLayout.setShownFromBottom(false);
         j(actionBarPopupWindow$ActionBarPopupWindowLayout);
         m8 m8Var = new m8(actionBarPopupWindow$ActionBarPopupWindowLayout, -2, -2);
@@ -28,7 +28,7 @@ public abstract class f9 {
         m8Var.setInputMethodMode(2);
         m8Var.setSoftInputMode(0);
         m8Var.getContentView().setFocusableInTouchMode(true);
-        if (gl.B1()) {
+        if (ol.B1()) {
             m8Var.setFocusable(true);
         }
         m8Var.setOnDismissListener(new x6(this, b));
@@ -45,9 +45,9 @@ public abstract class f9 {
 
     public abstract View c();
 
-    public abstract j57 d();
+    public abstract d67 d();
 
-    public abstract wkb e();
+    public abstract plb e();
 
     public abstract CharSequence f();
 

@@ -1,41 +1,19 @@
 // default package
 
-import android.animation.ValueAnimator;
-import org.telegram.ui.ActionBar.a;
-import org.telegram.ui.ActionBar.e;
-
-/* compiled from: r8-map-id-f62e236920763c998eb624a0ee24bec0d616b5d14d253ce5ce80e1d3a8d76c43 */
-/* loaded from: classes2.dex */
-public final class sb0 implements ValueAnimator.AnimatorUpdateListener {
-    public final /* synthetic */ float a;
-    public final /* synthetic */ float b;
-    public final /* synthetic */ boolean c;
-    public final /* synthetic */ yb0 d;
-
-    public sb0(yb0 yb0Var, float f, float f2, boolean z) {
-        this.d = yb0Var;
-        this.a = f;
-        this.b = f2;
-        this.c = z;
+/* compiled from: r8-map-id-a1fbd2bd6d1f506293aad2a8b3024b9d8b92e90e827b38a0958e3a1a37fff2c9 */
+/* loaded from: classes.dex */
+public final class sb0 {
+    public final boolean equals(Object obj) {
+        if (this == obj) {
+            return true;
+        }
+        if (obj == null || sb0.class != obj.getClass()) {
+            return false;
+        }
+        return true;
     }
 
-    @Override // android.animation.ValueAnimator.AnimatorUpdateListener
-    public final void onAnimationUpdate(ValueAnimator valueAnimator) {
-        a aVar;
-        a aVar2;
-        float floatValue = ((Float) valueAnimator.getAnimatedValue()).floatValue();
-        yb0 yb0Var = this.d;
-        yb0Var.O = floatValue;
-        float S1 = gl.S1(this.a, this.b, floatValue);
-        aVar = ((e) yb0Var).actionBar;
-        aVar.getTitleTextView().setAlpha(yb0Var.O);
-        if (yb0Var.G && !this.c) {
-            yb0Var.n0(false, 1.0f - yb0Var.O);
-        }
-        yb0Var.r.setTranslationY(S1);
-        yb0Var.y.setTranslationY(S1);
-        yb0Var.fragmentView.invalidate();
-        aVar2 = ((e) yb0Var).actionBar;
-        aVar2.invalidate();
+    public final int hashCode() {
+        return 16337;
     }
 }

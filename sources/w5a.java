@@ -1,26 +1,12 @@
 // default package
 
-import android.content.Context;
+import android.view.View;
 
-/* compiled from: r8-map-id-f62e236920763c998eb624a0ee24bec0d616b5d14d253ce5ce80e1d3a8d76c43 */
+/* compiled from: r8-map-id-a1fbd2bd6d1f506293aad2a8b3024b9d8b92e90e827b38a0958e3a1a37fff2c9 */
 /* loaded from: classes2.dex */
-public final class w5a extends u7b {
-    public final /* synthetic */ z4a H3;
-
-    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
-    public w5a(z4a z4aVar, Context context, int i, atb atbVar) {
-        super(i, atbVar, context);
-        this.H3 = z4aVar;
-    }
-
-    @Override // u7b
-    public final boolean H1() {
-        return mb6.e(16388) || this.H3.G.a0 == 4;
-    }
-
-    @Override // u7b
-    public final void N1(int i) {
-        super.N1(i);
-        this.H3.d(false);
+public final class w5a extends yd3 {
+    @Override // yd3
+    public final float A(View view) {
+        return view instanceof c6a ? 0.6f : 0.0f;
     }
 }

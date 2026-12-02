@@ -1,44 +1,123 @@
 // default package
 
-import android.content.Context;
-import com.google.android.gms.tasks.Task;
-import java.util.HashMap;
+import java.util.AbstractList;
+import java.util.Arrays;
+import java.util.RandomAccess;
 
-/* compiled from: r8-map-id-f62e236920763c998eb624a0ee24bec0d616b5d14d253ce5ce80e1d3a8d76c43 */
+/* compiled from: r8-map-id-a1fbd2bd6d1f506293aad2a8b3024b9d8b92e90e827b38a0958e3a1a37fff2c9 */
 /* loaded from: classes.dex */
-public final class c8f {
-    public static asf j;
-    public static final ogd k;
-    public final String a;
-    public final String b;
-    public final i7f c;
-    public final loa d;
-    public final Task e;
-    public final Task f;
-    public final String g;
-    public final int h;
-    public final HashMap i = new HashMap();
+public final class c8f extends wpe implements RandomAccess {
+    public static final c8f d;
+    public Object[] b;
+    public int c;
 
     static {
-        Object[] objArr = {"optional-module-barcode", "com.google.android.gms.vision.barcode"};
-        objArr[0].getClass();
-        objArr[1].getClass();
-        k = new ogd(objArr);
+        c8f c8fVar = new c8f(0, new Object[0]);
+        d = c8fVar;
+        c8fVar.a = false;
     }
 
-    public c8f(Context context, loa loaVar, i7f i7fVar, String str) {
-        this.a = context.getPackageName();
-        this.b = ko2.a(context);
-        this.d = loaVar;
-        this.c = i7fVar;
-        r9f.p();
-        this.g = str;
-        xl6.I0();
-        this.e = xl6.O0(new fk7(this, (byte) 5));
-        xl6.I0();
-        loaVar.getClass();
-        this.f = xl6.O0(new r7f(loaVar, (byte) 0));
-        ogd ogdVar = k;
-        this.h = ogdVar.containsKey(str) ? du3.d(context, (String) ogdVar.get(str), false) : -1;
+    public c8f(int i, Object[] objArr) {
+        this.b = objArr;
+        this.c = i;
+    }
+
+    @Override // java.util.AbstractList, java.util.List
+    public final void add(int i, Object obj) {
+        int i2;
+        h();
+        if (i < 0 || i > (i2 = this.c)) {
+            xt3.g(j(i));
+            return;
+        }
+        Object[] objArr = this.b;
+        if (i2 < objArr.length) {
+            System.arraycopy(objArr, i, objArr, i + 1, i2 - i);
+        } else {
+            Object[] objArr2 = new Object[ny6.y(i2, 3, 2, 1)];
+            System.arraycopy(objArr, 0, objArr2, 0, i);
+            System.arraycopy(this.b, i, objArr2, i + 1, this.c - i);
+            this.b = objArr2;
+        }
+        this.b[i] = obj;
+        this.c++;
+        ((AbstractList) this).modCount++;
+    }
+
+    @Override // java.util.AbstractList, java.util.List
+    public final Object get(int i) {
+        i(i);
+        return this.b[i];
+    }
+
+    public final void i(int i) {
+        if (i < 0 || i >= this.c) {
+            xt3.g(j(i));
+        }
+    }
+
+    public final String j(int i) {
+        int i2 = this.c;
+        StringBuilder sb = new StringBuilder(35);
+        sb.append("Index:");
+        sb.append(i);
+        sb.append(", Size:");
+        sb.append(i2);
+        return sb.toString();
+    }
+
+    @Override // wpe, java.util.AbstractList, java.util.List
+    public final Object remove(int i) {
+        h();
+        i(i);
+        Object[] objArr = this.b;
+        Object obj = objArr[i];
+        if (i < this.c - 1) {
+            System.arraycopy(objArr, i + 1, objArr, i, (r2 - i) - 1);
+        }
+        this.c--;
+        ((AbstractList) this).modCount++;
+        return obj;
+    }
+
+    @Override // java.util.AbstractList, java.util.List
+    public final Object set(int i, Object obj) {
+        h();
+        i(i);
+        Object[] objArr = this.b;
+        Object obj2 = objArr[i];
+        objArr[i] = obj;
+        ((AbstractList) this).modCount++;
+        return obj2;
+    }
+
+    @Override // java.util.AbstractCollection, java.util.Collection, java.util.List
+    public final int size() {
+        return this.c;
+    }
+
+    @Override // s0f
+    public final /* synthetic */ s0f zza(int i) {
+        if (i >= this.c) {
+            return new c8f(this.c, Arrays.copyOf(this.b, i));
+        }
+        zf8.d();
+        return null;
+    }
+
+    @Override // wpe, java.util.AbstractList, java.util.AbstractCollection, java.util.Collection, java.util.List
+    public final boolean add(Object obj) {
+        h();
+        int i = this.c;
+        Object[] objArr = this.b;
+        if (i == objArr.length) {
+            objArr = Arrays.copyOf(objArr, ((i * 3) / 2) + 1);
+            this.b = objArr;
+        }
+        int i2 = this.c;
+        this.c = i2 + 1;
+        objArr[i2] = obj;
+        ((AbstractList) this).modCount++;
+        return true;
     }
 }

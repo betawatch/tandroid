@@ -1,29 +1,22 @@
 // default package
 
-import android.media.session.MediaSessionManager;
-import android.text.TextUtils;
+import android.os.Bundle;
 
-/* compiled from: r8-map-id-f62e236920763c998eb624a0ee24bec0d616b5d14d253ce5ce80e1d3a8d76c43 */
+/* compiled from: r8-map-id-a1fbd2bd6d1f506293aad2a8b3024b9d8b92e90e827b38a0958e3a1a37fff2c9 */
 /* loaded from: classes.dex */
-public class k07 extends j07 {
-    @Override // j07
-    public final u17 c() {
-        MediaSessionManager.RemoteUserInfo currentControllerInfo = this.a.getCurrentControllerInfo();
-        u17 u17Var = new u17();
-        String packageName = currentControllerInfo.getPackageName();
-        if (packageName == null) {
-            u5d.j("package shouldn't be null");
-            return null;
-        }
-        if (TextUtils.isEmpty(packageName)) {
-            te6.i("packageName should be nonempty");
-            return null;
-        }
-        u17Var.a = new w17(currentControllerInfo.getPackageName(), currentControllerInfo.getPid(), currentControllerInfo.getUid());
-        return u17Var;
-    }
+public final class k07 {
+    public final byte a;
+    public final boolean b;
+    public final boolean c;
+    public final boolean d;
+    public final Bundle e;
 
-    @Override // j07
-    public final void d(u17 u17Var) {
+    public k07(j07 j07Var) {
+        this.a = j07Var.a;
+        this.b = j07Var.b;
+        this.c = j07Var.c;
+        this.d = j07Var.d;
+        Bundle bundle = j07Var.e;
+        this.e = bundle == null ? Bundle.EMPTY : new Bundle(bundle);
     }
 }

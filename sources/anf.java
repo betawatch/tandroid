@@ -1,80 +1,92 @@
 // default package
 
-import java.util.ListIterator;
+import java.security.AccessController;
+import java.security.PrivilegedActionException;
+import sun.misc.Unsafe;
 
-/* compiled from: r8-map-id-f62e236920763c998eb624a0ee24bec0d616b5d14d253ce5ce80e1d3a8d76c43 */
+/* compiled from: r8-map-id-a1fbd2bd6d1f506293aad2a8b3024b9d8b92e90e827b38a0958e3a1a37fff2c9 */
 /* loaded from: classes.dex */
-public final class anf extends afc implements ListIterator {
-    public final int b;
-    public int c;
-    public final rpf d;
+public final class anf extends tff {
+    public static final Unsafe a;
+    public static final long b;
+    public static final long c;
+    public static final long d;
+    public static final long e;
+    public static final long f;
 
-    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
-    public anf(rpf rpfVar, int i) {
-        super((byte) 4);
-        int size = rpfVar.size();
-        if (i < 0 || i > size) {
-            dt3.g(odf.c(i, size, "index"));
-            throw null;
+    static {
+        Unsafe unsafe;
+        try {
+            try {
+                unsafe = Unsafe.getUnsafe();
+            } catch (SecurityException unused) {
+                unsafe = (Unsafe) AccessController.doPrivileged(new r2((byte) 6));
+            }
+            try {
+                c = unsafe.objectFieldOffset(dnf.class.getDeclaredField("c"));
+                b = unsafe.objectFieldOffset(dnf.class.getDeclaredField("b"));
+                d = unsafe.objectFieldOffset(dnf.class.getDeclaredField("a"));
+                e = unsafe.objectFieldOffset(bnf.class.getDeclaredField("a"));
+                f = unsafe.objectFieldOffset(bnf.class.getDeclaredField("b"));
+                a = unsafe;
+            } catch (NoSuchFieldException e2) {
+                knb.h(e2);
+            } catch (RuntimeException e3) {
+                throw e3;
+            }
+        } catch (PrivilegedActionException e4) {
+            rkc.f("Could not initialize intrinsics", e4.getCause());
         }
-        this.b = size;
-        this.c = i;
-        this.d = rpfVar;
     }
 
-    public final Object a(int i) {
-        return this.d.get(i);
+    @Override // tff
+    public final xmf a(dnf dnfVar) {
+        xmf xmfVar;
+        xmf xmfVar2 = xmf.d;
+        do {
+            xmfVar = dnfVar.b;
+            if (xmfVar2 == xmfVar) {
+                break;
+            }
+        } while (!e(dnfVar, xmfVar, xmfVar2));
+        return xmfVar;
     }
 
-    @Override // java.util.ListIterator
-    public final void add(Object obj) {
-        throw new UnsupportedOperationException();
+    @Override // tff
+    public final bnf b(dnf dnfVar) {
+        bnf bnfVar;
+        bnf bnfVar2 = bnf.c;
+        do {
+            bnfVar = dnfVar.c;
+            if (bnfVar2 == bnfVar) {
+                break;
+            }
+        } while (!g(dnfVar, bnfVar, bnfVar2));
+        return bnfVar;
     }
 
-    @Override // java.util.Iterator, java.util.ListIterator
-    public final boolean hasNext() {
-        return this.c < this.b;
+    @Override // tff
+    public final void c(bnf bnfVar, bnf bnfVar2) {
+        a.putObject(bnfVar, f, bnfVar2);
     }
 
-    @Override // java.util.ListIterator
-    public final boolean hasPrevious() {
-        return this.c > 0;
+    @Override // tff
+    public final void d(bnf bnfVar, Thread thread) {
+        a.putObject(bnfVar, e, thread);
     }
 
-    @Override // java.util.Iterator, java.util.ListIterator
-    public final Object next() {
-        if (!hasNext()) {
-            a95.m();
-            return null;
-        }
-        int i = this.c;
-        this.c = i + 1;
-        return a(i);
+    @Override // tff
+    public final boolean e(dnf dnfVar, xmf xmfVar, xmf xmfVar2) {
+        return xff.a(a, dnfVar, b, xmfVar, xmfVar2);
     }
 
-    @Override // java.util.ListIterator
-    public final int nextIndex() {
-        return this.c;
+    @Override // tff
+    public final boolean f(dnf dnfVar, Object obj, Object obj2) {
+        return xff.a(a, dnfVar, d, obj, obj2);
     }
 
-    @Override // java.util.ListIterator
-    public final Object previous() {
-        if (!hasPrevious()) {
-            a95.m();
-            return null;
-        }
-        int i = this.c - 1;
-        this.c = i;
-        return a(i);
-    }
-
-    @Override // java.util.ListIterator
-    public final int previousIndex() {
-        return this.c - 1;
-    }
-
-    @Override // java.util.ListIterator
-    public final void set(Object obj) {
-        throw new UnsupportedOperationException();
+    @Override // tff
+    public final boolean g(dnf dnfVar, bnf bnfVar, bnf bnfVar2) {
+        return xff.a(a, dnfVar, c, bnfVar, bnfVar2);
     }
 }

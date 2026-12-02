@@ -1,23 +1,19 @@
 // default package
 
-/* compiled from: r8-map-id-f62e236920763c998eb624a0ee24bec0d616b5d14d253ce5ce80e1d3a8d76c43 */
+/* compiled from: r8-map-id-a1fbd2bd6d1f506293aad2a8b3024b9d8b92e90e827b38a0958e3a1a37fff2c9 */
 /* loaded from: classes.dex */
-public final class fne implements hv7 {
+public final class fne implements xv7 {
     public static final fne a = new fne();
-    public static final pc4 b = new pc4("detectorOptions", m00.n(psb.r(vud.class, new ntd(1))));
-    public static final pc4 c = new pc4("errorCodes", m00.n(psb.r(vud.class, new ntd(2))));
-    public static final pc4 d = new pc4("totalInitializationMs", m00.n(psb.r(vud.class, new ntd(3))));
-    public static final pc4 e = new pc4("loggingInitializationMs", m00.n(psb.r(vud.class, new ntd(4))));
-    public static final pc4 f = new pc4("otherErrors", m00.n(psb.r(vud.class, new ntd(5))));
 
-    @Override // t44
-    public final void a(Object obj, Object obj2) {
-        k7f k7fVar = (k7f) obj;
-        iv7 iv7Var = (iv7) obj2;
-        iv7Var.a(b, k7fVar.a);
-        iv7Var.a(c, k7fVar.b);
-        iv7Var.a(d, null);
-        iv7Var.a(e, null);
-        iv7Var.a(f, null);
+    static {
+        utb.y(utb.n(rid.class, utb.r(utb.n(rid.class, utb.r(utb.n(rid.class, new ohd(1)), 2)), 3)));
+    }
+
+    @Override // o54
+    public final /* synthetic */ void a(Object obj, Object obj2) {
+        if (obj != null) {
+            throw new ClassCastException();
+        }
+        throw null;
     }
 }

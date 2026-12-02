@@ -1,23 +1,32 @@
 // default package
 
-/* compiled from: r8-map-id-f62e236920763c998eb624a0ee24bec0d616b5d14d253ce5ce80e1d3a8d76c43 */
+/* compiled from: r8-map-id-a1fbd2bd6d1f506293aad2a8b3024b9d8b92e90e827b38a0958e3a1a37fff2c9 */
 /* loaded from: classes.dex */
-public final class zec extends ty2 {
-    public static final zec c = new zec();
+public final class zec implements hz2, iz2 {
+    public static final zec a = new zec();
 
-    @Override // ty2
-    public final void c(qy2 qy2Var, Runnable runnable) {
-        wd3.d.c.b(runnable, true);
+    @Override // jz2
+    public final Object fold(Object obj, av4 av4Var) {
+        return av4Var.invoke(obj, this);
     }
 
-    @Override // ty2
-    public final ty2 e(int i) {
-        iye.a(i);
-        return i >= dpb.d ? this : super.e(i);
+    @Override // jz2
+    public final hz2 get(iz2 iz2Var) {
+        return kke.a(this, iz2Var);
     }
 
-    @Override // ty2
-    public final String toString() {
-        return "Dispatchers.IO";
+    @Override // jz2
+    public final jz2 minusKey(iz2 iz2Var) {
+        return kke.b(this, iz2Var);
+    }
+
+    @Override // jz2
+    public final jz2 plus(jz2 jz2Var) {
+        return kke.c(this, jz2Var);
+    }
+
+    @Override // hz2
+    public final iz2 getKey() {
+        return this;
     }
 }

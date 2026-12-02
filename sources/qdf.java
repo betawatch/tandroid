@@ -1,17 +1,39 @@
 // default package
 
-/* compiled from: r8-map-id-f62e236920763c998eb624a0ee24bec0d616b5d14d253ce5ce80e1d3a8d76c43 */
+/* compiled from: r8-map-id-a1fbd2bd6d1f506293aad2a8b3024b9d8b92e90e827b38a0958e3a1a37fff2c9 */
 /* loaded from: classes.dex */
-public final class qdf {
-    public final boolean equals(Object obj) {
-        return obj == this || (obj instanceof qdf);
+public final class qdf extends dqf {
+    private static final hqf zzb = new snd();
+    private static final qdf zzd;
+    private int zze;
+    private String zzf = "";
+    private String zzg = "";
+    private gqf zzh = eqf.d;
+
+    static {
+        qdf qdfVar = new qdf();
+        zzd = qdfVar;
+        dqf.e(qdf.class, qdfVar);
     }
 
-    public final int hashCode() {
-        return -1705342425;
-    }
-
-    public final String toString() {
-        return "MLKitLoggingOptions{libraryName=play-services-mlkit-image-labeling, enableFirelog=true, firelogEventType=1}";
+    @Override // dqf
+    public final Object h(int i, dqf dqfVar) {
+        int i2 = i - 1;
+        if (i2 == 0) {
+            return (byte) 1;
+        }
+        if (i2 == 2) {
+            return new asf(zzd, "\u0001\u0003\u0000\u0001\u0001\u0003\u0003\u0000\u0001\u0000\u0001ဈ\u0000\u0002ဈ\u0001\u0003ࠞ", new Object[]{"zze", "zzf", "zzg", "zzh", raf.E});
+        }
+        if (i2 == 3) {
+            return new qdf();
+        }
+        if (i2 == 4) {
+            return new dke(zzd);
+        }
+        if (i2 != 5) {
+            return null;
+        }
+        return zzd;
     }
 }

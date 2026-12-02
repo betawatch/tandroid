@@ -1,24 +1,21 @@
 // default package
 
-import android.os.Bundle;
-import android.os.Parcel;
-import android.os.Parcelable;
-
-/* compiled from: r8-map-id-f62e236920763c998eb624a0ee24bec0d616b5d14d253ce5ce80e1d3a8d76c43 */
+/* compiled from: r8-map-id-a1fbd2bd6d1f506293aad2a8b3024b9d8b92e90e827b38a0958e3a1a37fff2c9 */
 /* loaded from: classes.dex */
-public final class qe9 extends c4 {
-    public static final Parcelable.Creator<qe9> CREATOR = new p07((byte) 17);
-    public final Bundle a;
-    public os b;
+public final class qe9 {
+    public cf9 a;
+    public cf9 b;
+    public yb6 c;
+    public bb4[] d;
+    public boolean e;
+    public short f;
 
-    public qe9(Bundle bundle) {
-        this.a = bundle;
-    }
-
-    @Override // android.os.Parcelable
-    public final void writeToParcel(Parcel parcel, int i) {
-        int r = y3f.r(parcel, 20293);
-        y3f.b(parcel, 2, this.a);
-        y3f.s(parcel, r);
+    public final tp4 a() {
+        v2f.a("Must set register function", this.a != null);
+        v2f.a("Must set unregister function", this.b != null);
+        v2f.a("Must set holder", this.c != null);
+        wb6 wb6Var = this.c.b;
+        v2f.i(wb6Var, "Key must not be null");
+        return new tp4((Object) new qdd(this, this.c, this.d, this.e, this.f), (Object) new jpb(this, wb6Var, (byte) 7), (byte) 22);
     }
 }

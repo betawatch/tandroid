@@ -1,120 +1,35 @@
 // default package
 
-import java.nio.charset.Charset;
-import java.util.Arrays;
-import java.util.Collections;
-import java.util.LinkedHashMap;
-import java.util.Map;
-import java.util.Set;
+import android.os.Bundle;
+import com.google.android.gms.tasks.TaskCompletionSource;
 
-/* compiled from: r8-map-id-f62e236920763c998eb624a0ee24bec0d616b5d14d253ce5ce80e1d3a8d76c43 */
+/* compiled from: r8-map-id-a1fbd2bd6d1f506293aad2a8b3024b9d8b92e90e827b38a0958e3a1a37fff2c9 */
 /* loaded from: classes.dex */
-public final class k3f extends LinkedHashMap {
-    public static final k3f b;
-    public boolean a = true;
+public final class k3f extends whd {
+    public final /* synthetic */ byte c;
+    public final /* synthetic */ TaskCompletionSource d;
 
-    static {
-        k3f k3fVar = new k3f();
-        b = k3fVar;
-        k3fVar.a = false;
+    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
+    public /* synthetic */ k3f(TaskCompletionSource taskCompletionSource, byte b) {
+        super((byte) 0);
+        this.c = b;
+        this.d = taskCompletionSource;
     }
 
-    public static int b(Object obj) {
-        if (!(obj instanceof byte[])) {
-            if (!(obj instanceof lye)) {
-                return obj.hashCode();
-            }
-            u5d.b();
-            return 0;
+    @Override // whd
+    public final void U(Bundle bundle) {
+        byte b = this.c;
+        TaskCompletionSource taskCompletionSource = this.d;
+        switch (b) {
+            case 0:
+                taskCompletionSource.setResult(bundle);
+                break;
+            case 1:
+                taskCompletionSource.setResult(bundle);
+                break;
+            default:
+                taskCompletionSource.setResult(bundle);
+                break;
         }
-        byte[] bArr = (byte[]) obj;
-        int length = bArr.length;
-        Charset charset = qye.a;
-        int i = length;
-        for (byte b2 : bArr) {
-            i = (i * 31) + b2;
-        }
-        if (i == 0) {
-            return 1;
-        }
-        return i;
-    }
-
-    public final void c() {
-        if (this.a) {
-            return;
-        }
-        u5d.b();
-    }
-
-    @Override // java.util.LinkedHashMap, java.util.HashMap, java.util.AbstractMap, java.util.Map
-    public final void clear() {
-        c();
-        super.clear();
-    }
-
-    @Override // java.util.LinkedHashMap, java.util.HashMap, java.util.AbstractMap, java.util.Map
-    public final Set entrySet() {
-        return isEmpty() ? Collections.EMPTY_SET : super.entrySet();
-    }
-
-    @Override // java.util.AbstractMap, java.util.Map
-    public final boolean equals(Object obj) {
-        if (!(obj instanceof Map)) {
-            return false;
-        }
-        Map map = (Map) obj;
-        if (this == map) {
-            return true;
-        }
-        if (size() != map.size()) {
-            return false;
-        }
-        for (Map.Entry entry : entrySet()) {
-            if (!map.containsKey(entry.getKey())) {
-                return false;
-            }
-            Object value = entry.getValue();
-            Object obj2 = map.get(entry.getKey());
-            if (!(((value instanceof byte[]) && (obj2 instanceof byte[])) ? Arrays.equals((byte[]) value, (byte[]) obj2) : value.equals(obj2))) {
-                return false;
-            }
-        }
-        return true;
-    }
-
-    @Override // java.util.AbstractMap, java.util.Map
-    public final int hashCode() {
-        int i = 0;
-        for (Map.Entry entry : entrySet()) {
-            i += b(entry.getKey()) ^ b(entry.getValue());
-        }
-        return i;
-    }
-
-    @Override // java.util.HashMap, java.util.AbstractMap, java.util.Map
-    public final Object put(Object obj, Object obj2) {
-        c();
-        Charset charset = qye.a;
-        obj.getClass();
-        obj2.getClass();
-        return super.put(obj, obj2);
-    }
-
-    @Override // java.util.HashMap, java.util.AbstractMap, java.util.Map
-    public final void putAll(Map map) {
-        c();
-        for (Object obj : map.keySet()) {
-            Charset charset = qye.a;
-            obj.getClass();
-            map.get(obj).getClass();
-        }
-        super.putAll(map);
-    }
-
-    @Override // java.util.HashMap, java.util.AbstractMap, java.util.Map
-    public final Object remove(Object obj) {
-        c();
-        return super.remove(obj);
     }
 }

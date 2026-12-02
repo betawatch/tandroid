@@ -1,63 +1,52 @@
 // default package
 
-import android.os.SystemClock;
-import android.util.Log;
-import java.io.File;
-import java.util.concurrent.CountDownLatch;
+import android.graphics.Canvas;
+import android.graphics.RectF;
+import org.telegram.ui.Components.d;
 
-/* compiled from: r8-map-id-f62e236920763c998eb624a0ee24bec0d616b5d14d253ce5ce80e1d3a8d76c43 */
+/* compiled from: r8-map-id-a1fbd2bd6d1f506293aad2a8b3024b9d8b92e90e827b38a0958e3a1a37fff2c9 */
 /* loaded from: classes2.dex */
-public final class uo3 implements kr7 {
-    public final /* synthetic */ String a;
-    public final /* synthetic */ long[] b;
-    public final /* synthetic */ vo3 c;
-    public final /* synthetic */ File[] d;
-    public final /* synthetic */ File e;
-    public final /* synthetic */ CountDownLatch f;
+public final /* synthetic */ class uo3 implements dp3, hz4 {
+    public final /* synthetic */ byte a;
+    public final /* synthetic */ cp3 b;
 
-    public uo3(String str, long[] jArr, vo3 vo3Var, File[] fileArr, File file, CountDownLatch countDownLatch) {
-        this.a = str;
-        this.b = jArr;
-        this.c = vo3Var;
-        this.d = fileArr;
-        this.e = file;
-        this.f = countDownLatch;
+    public /* synthetic */ uo3(cp3 cp3Var, byte b) {
+        this.a = b;
+        this.b = cp3Var;
     }
 
-    @Override // kr7
-    public final void didReceivedNotification(int i, int i2, Object... objArr) {
-        File file;
-        if (objArr.length != 0) {
-            Object obj = objArr[0];
-            String str = this.a;
-            if (str.equals(obj)) {
-                this.b[0] = SystemClock.elapsedRealtime();
-                if (i == or7.X1) {
-                    this.c.a(((Long) objArr[1]).longValue(), ((Long) objArr[2]).longValue());
-                    return;
-                }
-                if (i == or7.Y1) {
-                    if (objArr.length > 1) {
-                        Object obj2 = objArr[1];
-                        if (obj2 instanceof File) {
-                            file = (File) obj2;
-                            this.d[0] = file;
-                        }
-                    }
-                    file = this.e;
-                    this.d[0] = file;
-                } else {
-                    if (i != or7.Z1) {
-                        return;
-                    }
-                    StringBuilder p = zo8.p("speech models: ", str, " download failed (");
-                    p.append(objArr.length > 1 ? objArr[1] : "");
-                    p.append(")");
-                    Log.d("Dictation", p.toString());
-                    fg7.e1().edit().remove("speech_models_checked").apply();
-                }
-                this.f.countDown();
-            }
+    @Override // hz4
+    public final void a(Canvas canvas) {
+        byte b = this.a;
+        cp3 cp3Var = this.b;
+        switch (b) {
+            case 3:
+                d dVar = cp3Var.f;
+                dVar.a.b2.getLocationInWindow(new int[2]);
+                cp3Var.w.getLocationInWindow(new int[2]);
+                canvas.save();
+                canvas.translate(r0[0] - r3[0], r0[1] - r3[1]);
+                dVar.a(canvas);
+                canvas.restore();
+                break;
+            default:
+                d dVar2 = cp3Var.f;
+                dVar2.a.b2.getLocationInWindow(new int[2]);
+                cp3Var.w.getLocationInWindow(new int[2]);
+                canvas.save();
+                canvas.translate(r0[0] - r3[0], r0[1] - r3[1]);
+                dVar2.a(canvas);
+                canvas.restore();
+                break;
         }
+    }
+
+    public final int b(float f, float f2) {
+        cp3 cp3Var = this.b;
+        RectF rectF = cp3Var.y;
+        if (cp3Var.p(rectF)) {
+            return cp3Var.x.a(f, f2, rectF);
+        }
+        return 0;
     }
 }

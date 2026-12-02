@@ -1,13 +1,19 @@
 // default package
 
-/* compiled from: r8-map-id-f62e236920763c998eb624a0ee24bec0d616b5d14d253ce5ce80e1d3a8d76c43 */
+/* compiled from: r8-map-id-a1fbd2bd6d1f506293aad2a8b3024b9d8b92e90e827b38a0958e3a1a37fff2c9 */
 /* loaded from: classes.dex */
-public abstract class y2f {
-    public static iu5 a(int i, int i2) {
-        if (i2 > Integer.MIN_VALUE) {
-            return new iu5(i, i2 - 1, 1);
+public final class y2f implements xv7 {
+    public static final y2f a = new y2f();
+
+    static {
+        utb.y(utb.p(qtd.class, utb.t(utb.p(qtd.class, new lrd(1)), 2)));
+    }
+
+    @Override // o54
+    public final /* synthetic */ void a(Object obj, Object obj2) {
+        if (obj != null) {
+            throw new ClassCastException();
         }
-        iu5 iu5Var = iu5.d;
-        return iu5.d;
+        throw null;
     }
 }

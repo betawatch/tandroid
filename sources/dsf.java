@@ -1,9 +1,57 @@
 // default package
 
-import java.io.Serializable;
+import java.util.Iterator;
+import java.util.Map;
 
-/* compiled from: r8-map-id-f62e236920763c998eb624a0ee24bec0d616b5d14d253ce5ce80e1d3a8d76c43 */
+/* compiled from: r8-map-id-a1fbd2bd6d1f506293aad2a8b3024b9d8b92e90e827b38a0958e3a1a37fff2c9 */
 /* loaded from: classes.dex */
-public final class dsf extends wrf implements Serializable, snd {
-    public transient oq2 c;
+public final class dsf extends bof {
+    public final transient qid h;
+    public final transient Object[] n;
+    public final transient boolean r;
+
+    public dsf(qid qidVar, Object[] objArr) {
+        super((byte) 2);
+        this.h = qidVar;
+        this.n = objArr;
+        this.r = true;
+    }
+
+    @Override // java.util.AbstractCollection, java.util.Collection, java.util.Set
+    public final boolean contains(Object obj) {
+        if (obj instanceof Map.Entry) {
+            Map.Entry entry = (Map.Entry) obj;
+            Object key = entry.getKey();
+            Object value = entry.getValue();
+            if (value != null && value.equals(this.h.get(key))) {
+                return true;
+            }
+        }
+        return false;
+    }
+
+    @Override // jkd
+    public final int h(Object[] objArr) {
+        oif oifVar = this.f;
+        if (oifVar == null) {
+            oifVar = new rrf(this);
+            this.f = oifVar;
+        }
+        return oifVar.h(objArr);
+    }
+
+    @Override // java.util.AbstractCollection, java.util.Collection, java.lang.Iterable, java.util.Set
+    public final Iterator iterator() {
+        oif oifVar = this.f;
+        if (oifVar == null) {
+            oifVar = new rrf(this);
+            this.f = oifVar;
+        }
+        return oifVar.listIterator(0);
+    }
+
+    @Override // java.util.AbstractCollection, java.util.Collection, java.util.Set
+    public final int size() {
+        return this.r ? 1 : 0;
+    }
 }

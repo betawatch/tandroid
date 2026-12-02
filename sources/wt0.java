@@ -1,258 +1,48 @@
 // default package
 
 import android.content.Context;
-import java.util.ArrayList;
-import java.util.HashMap;
-import org.telegram.tgnet.ConnectionsManager;
-import org.telegram.tgnet.TLRPC;
-import org.telegram.tgnet.tl.TL_bots;
-import org.telegram.tgnet.tl.TL_payments;
-import org.telegram.tgnet.tl.TL_stars;
-import org.telegram.tgnet.tl.TL_update;
+import android.view.View;
 
-/* compiled from: r8-map-id-f62e236920763c998eb624a0ee24bec0d616b5d14d253ce5ce80e1d3a8d76c43 */
+/* compiled from: r8-map-id-a1fbd2bd6d1f506293aad2a8b3024b9d8b92e90e827b38a0958e3a1a37fff2c9 */
 /* loaded from: classes2.dex */
-public final class wt0 {
-    public static volatile wt0[] m = new wt0[4];
-    public static final Object[] n = new Object[4];
-    public final int a;
-    public final HashMap b = new HashMap();
-    public final HashMap c = new HashMap();
-    public final HashMap d = new HashMap();
-    public final HashMap e = new HashMap();
-    public final HashMap f = new HashMap();
-    public final HashMap g = new HashMap();
-    public final HashMap h = new HashMap();
-    public boolean i;
-    public ArrayList j;
-    public boolean k;
-    public ArrayList l;
+public final class wt0 extends ooc {
+    public final xt0[] a = new xt0[3];
+    public final /* synthetic */ Context b;
+    public final /* synthetic */ qc9 c;
+    public final /* synthetic */ yt0 d;
 
-    static {
-        for (int i = 0; i < 4; i++) {
-            n[i] = new Object();
+    public wt0(yt0 yt0Var, Context context, qc9 qc9Var) {
+        this.d = yt0Var;
+        this.b = context;
+        this.c = qc9Var;
+    }
+
+    @Override // ooc
+    public final void b(View view, int i, int i2) {
+        this.c.K(view);
+    }
+
+    @Override // ooc
+    public final View d(int i) {
+        xt0[] xt0VarArr = this.a;
+        if (xt0VarArr[i] == null) {
+            xt0VarArr[i] = new xt0(this.d, this.b, i);
         }
+        return xt0VarArr[i];
     }
 
-    public wt0(int i) {
-        this.a = i;
+    @Override // ooc
+    public final int e() {
+        return this.a.length;
     }
 
-    public static wt0 g(int i) {
-        wt0 wt0Var;
-        wt0 wt0Var2 = m[i];
-        if (wt0Var2 != null) {
-            return wt0Var2;
-        }
-        synchronized (n[i]) {
-            wt0Var = m[i];
-            if (wt0Var == null) {
-                wt0[] wt0VarArr = m;
-                wt0 wt0Var3 = new wt0(i);
-                wt0VarArr[i] = wt0Var3;
-                wt0Var = wt0Var3;
-            }
-        }
-        return wt0Var;
+    @Override // ooc
+    public final CharSequence g(int i) {
+        return pf6.M0(i == 1 ? 2131744562 : i == 2 ? 2131744561 : 2131744563, null);
     }
 
-    public final boolean a(long j) {
-        TLRPC.TL_starsRevenueStatus tL_starsRevenueStatus;
-        TLRPC.TL_payments_starsRevenueStats h = h(j, false);
-        return (h == null || (tL_starsRevenueStatus = h.status) == null || (tL_starsRevenueStatus.available_balance.amount <= 0 && tL_starsRevenueStatus.overall_revenue.amount <= 0 && tL_starsRevenueStatus.current_balance.amount <= 0)) ? false : true;
-    }
-
-    public final boolean b(long j) {
-        TLRPC.TL_starsRevenueStatus tL_starsRevenueStatus;
-        TLRPC.TL_payments_starsRevenueStats j2 = j(j, false);
-        return (j2 == null || (tL_starsRevenueStatus = j2.status) == null || (tL_starsRevenueStatus.current_balance.amount <= 0 && tL_starsRevenueStatus.available_balance.amount <= 0 && tL_starsRevenueStatus.overall_revenue.amount <= 0)) ? false : true;
-    }
-
-    public final TL_stars.StarsAmount c(long j) {
-        TLRPC.TL_payments_starsRevenueStats h = h(j, false);
-        return h == null ? TL_stars.StarsAmount.ofStars(0L) : h.status.current_balance;
-    }
-
-    public final tt0 d(long j) {
-        Long valueOf = Long.valueOf(j);
-        HashMap hashMap = this.g;
-        tt0 tt0Var = (tt0) hashMap.get(valueOf);
-        if (tt0Var != null) {
-            return tt0Var;
-        }
-        Long valueOf2 = Long.valueOf(j);
-        tt0 tt0Var2 = new tt0(this.a, j);
-        hashMap.put(valueOf2, tt0Var2);
-        return tt0Var2;
-    }
-
-    public final ut0 e(long j) {
-        Long valueOf = Long.valueOf(j);
-        HashMap hashMap = this.h;
-        ut0 ut0Var = (ut0) hashMap.get(valueOf);
-        if (ut0Var != null) {
-            return ut0Var;
-        }
-        Long valueOf2 = Long.valueOf(j);
-        ut0 ut0Var2 = new ut0(this.a, j);
-        hashMap.put(valueOf2, ut0Var2);
-        return ut0Var2;
-    }
-
-    public final void f(Context context, long j, long j2, vhc vhcVar) {
-        tt0 tt0Var = (tt0) this.g.get(Long.valueOf(j));
-        byte b = 0;
-        if (tt0Var != null) {
-            ArrayList arrayList = tt0Var.e;
-            for (int i = 0; i < arrayList.size(); i++) {
-                if (!((TL_payments.connectedBotStarRef) arrayList.get(i)).revoked && ((TL_payments.connectedBotStarRef) arrayList.get(i)).bot_id == j2) {
-                    vhcVar.a((TL_payments.connectedBotStarRef) arrayList.get(i));
-                    return;
-                }
-            }
-        }
-        hd hdVar = new hd(3, null, context);
-        TL_payments.getConnectedStarRefBot getconnectedstarrefbot = new TL_payments.getConnectedStarRefBot();
-        int i2 = this.a;
-        getconnectedstarrefbot.peer = fg7.s1(i2).j1(j);
-        getconnectedstarrefbot.bot = fg7.s1(i2).o1(j2);
-        int sendRequest = ConnectionsManager.getInstance(i2).sendRequest(getconnectedstarrefbot, new rt0((Object) this, (Object) hdVar, j2, (Object) vhcVar, (byte) 0));
-        hdVar.j0 = true;
-        hdVar.setOnCancelListener(new st0(this, sendRequest, b));
-        hdVar.q(200L);
-    }
-
-    public final TLRPC.TL_payments_starsRevenueStats h(long j, boolean z) {
-        Long l = (Long) this.b.get(Long.valueOf(j));
-        TLRPC.TL_payments_starsRevenueStats tL_payments_starsRevenueStats = (TLRPC.TL_payments_starsRevenueStats) this.c.get(Long.valueOf(j));
-        if (l != null && System.currentTimeMillis() - l.longValue() <= 300000 && !z) {
-            return tL_payments_starsRevenueStats;
-        }
-        TLRPC.TL_payments_getStarsRevenueStats tL_payments_getStarsRevenueStats = new TLRPC.TL_payments_getStarsRevenueStats();
-        tL_payments_getStarsRevenueStats.dark = etb.I.o();
-        int i = this.a;
-        tL_payments_getStarsRevenueStats.peer = fg7.s1(i).j1(j);
-        ConnectionsManager.getInstance(i).sendRequest(tL_payments_getStarsRevenueStats, new nt0(this, j, (byte) 0));
-        return tL_payments_starsRevenueStats;
-    }
-
-    public final long i(long j) {
-        TLRPC.TL_starsRevenueStatus tL_starsRevenueStatus;
-        TL_stars.StarsAmount starsAmount;
-        TLRPC.TL_payments_starsRevenueStats j2 = j(j, false);
-        if (j2 == null || (tL_starsRevenueStatus = j2.status) == null || (starsAmount = tL_starsRevenueStatus.current_balance) == null) {
-            return 0L;
-        }
-        return starsAmount.amount;
-    }
-
-    public final TLRPC.TL_payments_starsRevenueStats j(long j, boolean z) {
-        Long l = (Long) this.d.get(Long.valueOf(j));
-        TLRPC.TL_payments_starsRevenueStats tL_payments_starsRevenueStats = (TLRPC.TL_payments_starsRevenueStats) this.e.get(Long.valueOf(j));
-        if (l != null && System.currentTimeMillis() - l.longValue() <= 300000 && !z) {
-            return tL_payments_starsRevenueStats;
-        }
-        TLRPC.TL_payments_getStarsRevenueStats tL_payments_getStarsRevenueStats = new TLRPC.TL_payments_getStarsRevenueStats();
-        byte b = 1;
-        tL_payments_getStarsRevenueStats.ton = true;
-        tL_payments_getStarsRevenueStats.dark = etb.I.o();
-        int i = this.a;
-        tL_payments_getStarsRevenueStats.peer = fg7.s1(i).j1(j);
-        TLRPC.ChatFull N0 = fg7.s1(i).N0(-j);
-        ConnectionsManager.getInstance(i).sendRequest(tL_payments_getStarsRevenueStats, new nt0(this, j, b), null, null, 0, N0 != null ? N0.stats_dc : ConnectionsManager.DEFAULT_DATACENTER_ID, 1, true);
-        return tL_payments_starsRevenueStats;
-    }
-
-    public final vt0 k(long j) {
-        Long valueOf = Long.valueOf(j);
-        HashMap hashMap = this.f;
-        vt0 vt0Var = (vt0) hashMap.get(valueOf);
-        if (vt0Var != null) {
-            return vt0Var;
-        }
-        Long valueOf2 = Long.valueOf(j);
-        vt0 vt0Var2 = new vt0();
-        hashMap.put(valueOf2, vt0Var2);
-        return vt0Var2;
-    }
-
-    public final void l(long j) {
-        vt0 k = k(j);
-        boolean[] zArr = k.d;
-        for (int i = 0; i < 3; i++) {
-            if (!zArr[i]) {
-                k.a[i].clear();
-                k.c[i] = null;
-                zArr[i] = false;
-                k.e[i] = false;
-                p(i, j);
-            }
-        }
-    }
-
-    public final boolean m(long j) {
-        return j(j, false) != null;
-    }
-
-    public final void n() {
-        if (this.i || this.j != null) {
-            return;
-        }
-        this.i = true;
-        ConnectionsManager.getInstance(this.a).sendRequest(new TL_bots.getAdminedBots(), new qt0(this, (byte) 1));
-    }
-
-    public final void o() {
-        if (this.k || this.l != null) {
-            return;
-        }
-        this.k = true;
-        ConnectionsManager.getInstance(this.a).sendRequest(new TLRPC.TL_channels_getAdminedPublicChannels(), new qt0(this, (byte) 0));
-    }
-
-    public final void p(int i, long j) {
-        vt0 k = k(j);
-        boolean[] zArr = k.d;
-        if (zArr[i] || k.e[i]) {
-            return;
-        }
-        zArr[i] = true;
-        TL_stars.TL_payments_getStarsTransactions tL_payments_getStarsTransactions = new TL_stars.TL_payments_getStarsTransactions();
-        int i2 = this.a;
-        tL_payments_getStarsTransactions.peer = fg7.s1(i2).j1(j);
-        tL_payments_getStarsTransactions.inbound = i == 1;
-        tL_payments_getStarsTransactions.outbound = i == 2;
-        String str = k.c[i];
-        tL_payments_getStarsTransactions.offset = str;
-        if (str == null) {
-            tL_payments_getStarsTransactions.offset = "";
-        }
-        ConnectionsManager.getInstance(i2).sendRequest(tL_payments_getStarsTransactions, new fg((Object) this, (Object) k, i, j, (byte) 1));
-    }
-
-    public final void q(TL_update.TL_updateStarsRevenueStatus tL_updateStarsRevenueStatus) {
-        long n2 = bh3.n(tL_updateStarsRevenueStatus.peer);
-        if (n2 >= 0) {
-            TLRPC.TL_payments_starsRevenueStats h = h(n2, true);
-            if (h != null) {
-                h.status = tL_updateStarsRevenueStatus.status;
-                or7.f(this.a).k(or7.D3, Long.valueOf(n2));
-            }
-            l(n2);
-            return;
-        }
-        wj1 wj1Var = wj1.t1;
-        if (wj1Var == null || wj1Var.p0 != bh3.n(tL_updateStarsRevenueStatus.peer)) {
-            return;
-        }
-        wj1 wj1Var2 = wj1.t1;
-        TLRPC.TL_starsRevenueStatus tL_starsRevenueStatus = tL_updateStarsRevenueStatus.status;
-        wj1Var2.M(tL_starsRevenueStatus.current_balance instanceof TL_stars.TL_starsTonAmount, tL_starsRevenueStatus);
-        wj1.t1.K();
-    }
-
-    public final void r(long j) {
-        Long l = (Long) this.b.get(Long.valueOf(j));
-        h(j, l == null || System.currentTimeMillis() - l.longValue() > 30000);
+    @Override // ooc
+    public final int h(int i) {
+        return i;
     }
 }

@@ -1,61 +1,41 @@
 // default package
 
-import java.util.ArrayList;
-import java.util.LinkedHashMap;
-import java.util.List;
+import android.content.Context;
+import android.graphics.PorterDuff;
+import android.graphics.drawable.Drawable;
+import android.text.SpannableStringBuilder;
+import android.view.View;
+import org.telegram.messenger.beta.R;
 
-/* compiled from: r8-map-id-f62e236920763c998eb624a0ee24bec0d616b5d14d253ce5ce80e1d3a8d76c43 */
-/* loaded from: classes.dex */
-public final /* synthetic */ class u33 implements qt4 {
-    public final /* synthetic */ byte a;
-    public final /* synthetic */ Object b;
-    public final /* synthetic */ Object c;
+/* compiled from: r8-map-id-a1fbd2bd6d1f506293aad2a8b3024b9d8b92e90e827b38a0958e3a1a37fff2c9 */
+/* loaded from: classes2.dex */
+public final class u33 extends bec {
+    public static final /* synthetic */ int b = 0;
 
-    public /* synthetic */ u33(Object obj, Object obj2, byte b) {
-        this.a = b;
-        this.b = obj;
-        this.c = obj2;
+    static {
+        bec.h(new u33());
     }
 
-    @Override // qt4
-    public final Object invoke() {
-        String[] names;
-        byte b = this.a;
-        lec lecVar = lec.a;
-        Object obj = this.c;
-        Object obj2 = this.b;
-        switch (b) {
-            case 0:
-                ((st4) obj2).invoke(((jd9) obj).a);
-                return lecVar;
-            case 1:
-                ((st4) obj2).invoke(((jd9) obj).a);
-                return lecVar;
-            default:
-                mda mdaVar = (mda) obj2;
-                LinkedHashMap linkedHashMap = new LinkedHashMap();
-                xkd.a((rz5) obj, mdaVar);
-                int f = mdaVar.f();
-                for (int i = 0; i < f; i++) {
-                    List h = mdaVar.h(i);
-                    ArrayList arrayList = new ArrayList();
-                    for (Object obj3 : h) {
-                        if (obj3 instanceof a06) {
-                            arrayList.add(obj3);
-                        }
-                    }
-                    a06 a06Var = (a06) (arrayList.size() == 1 ? arrayList.get(0) : null);
-                    if (a06Var != null && (names = a06Var.names()) != null) {
-                        for (String str : names) {
-                            String str2 = uu5.a(mdaVar.e(), oda.c) ? "enum value" : "property";
-                            if (linkedHashMap.containsKey(str)) {
-                                throw new zz5("The suggested name '" + str + "' for " + str2 + ' ' + mdaVar.g(i) + " is already one of the names for " + str2 + ' ' + mdaVar.g(((Number) ao6.a(linkedHashMap, str)).intValue()) + " in " + mdaVar);
-                            }
-                            linkedHashMap.put(str, Integer.valueOf(i));
-                        }
-                    }
-                }
-                return linkedHashMap.isEmpty() ? g44.a : linkedHashMap;
+    @Override // bec
+    public final void b(View view, cec cecVar, boolean z, lfc lfcVar, qfc qfcVar) {
+        arb arbVar = (arb) view;
+        arbVar.c(cecVar.m, cecVar.o, !cecVar.j);
+        lva lvaVar = arbVar.a;
+        if (cecVar.m instanceof SpannableStringBuilder) {
+            lvaVar.setTextSize(1, 13.0f);
+            lvaVar.setTranslationY(ol.M(2.0f));
+            lvaVar.setTypeface(ol.o1("fonts/rmono.ttf"));
         }
+    }
+
+    @Override // bec
+    public final View d(Context context, mc9 mc9Var, int i, stb stbVar) {
+        arb arbVar = new arb(stbVar, context, true);
+        vub.h(xtb.d6, stbVar, arbVar);
+        Drawable mutate = context.getDrawable(R.drawable.msg_copy).mutate();
+        vub.x(arbVar, mutate, xtb.L6, stbVar, PorterDuff.Mode.MULTIPLY);
+        arbVar.setImage(mutate);
+        arbVar.setImageClickListener(new rc1(this, context, arbVar));
+        return arbVar;
     }
 }

@@ -1,23 +1,20 @@
 // default package
 
-import android.graphics.Bitmap;
-import android.graphics.drawable.BitmapDrawable;
-import java.util.List;
+/* compiled from: r8-map-id-a1fbd2bd6d1f506293aad2a8b3024b9d8b92e90e827b38a0958e3a1a37fff2c9 */
+/* loaded from: classes3.dex */
+public final /* synthetic */ class y0d implements qic {
+    public final /* synthetic */ z0d a;
+    public final /* synthetic */ boolean b;
+    public final /* synthetic */ long c;
 
-/* compiled from: r8-map-id-f62e236920763c998eb624a0ee24bec0d616b5d14d253ce5ce80e1d3a8d76c43 */
-/* loaded from: classes.dex */
-public final class y0d extends BitmapDrawable {
-    public final List a;
-
-    public y0d(Bitmap bitmap, List list) {
-        super(bitmap);
-        this.a = list;
+    public /* synthetic */ y0d(z0d z0dVar, boolean z, long j) {
+        this.a = z0dVar;
+        this.b = z;
+        this.c = j;
     }
 
-    public static BitmapDrawable a(Bitmap bitmap, List list) {
-        if (bitmap == null) {
-            return null;
-        }
-        return (list == null || list.isEmpty()) ? new BitmapDrawable(bitmap) : new y0d(bitmap, list);
+    @Override // qic
+    public final void a(Object obj) {
+        this.a.j0(this.c, (String) obj, this.b);
     }
 }

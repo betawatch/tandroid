@@ -1,41 +1,28 @@
 // default package
 
-import android.content.Context;
-import android.view.View;
-import org.telegram.tgnet.TLRPC;
-
-/* compiled from: r8-map-id-f62e236920763c998eb624a0ee24bec0d616b5d14d253ce5ce80e1d3a8d76c43 */
-/* loaded from: classes2.dex */
-public final class uz2 extends gdc {
-    public static final /* synthetic */ int b = 0;
+/* JADX WARN: Failed to restore enum class, 'enum' modifier and super class removed */
+/* JADX WARN: Unknown enum class pattern. Please report as an issue! */
+/* compiled from: r8-map-id-a1fbd2bd6d1f506293aad2a8b3024b9d8b92e90e827b38a0958e3a1a37fff2c9 */
+/* loaded from: classes.dex */
+public final class uz2 {
+    public static final uz2 a;
+    public static final uz2 b;
+    public static final /* synthetic */ uz2[] c;
 
     static {
-        gdc.h(new uz2());
+        uz2 uz2Var = new uz2("DEFAULT", 0);
+        a = uz2Var;
+        uz2 uz2Var2 = new uz2("LAZY", 1);
+        uz2 uz2Var3 = new uz2("ATOMIC", 2);
+        b = uz2Var3;
+        c = new uz2[]{uz2Var, uz2Var2, uz2Var3, new uz2("UNDISPATCHED", 3)};
     }
 
-    @Override // gdc
-    public final void b(View view, hdc hdcVar, boolean z, qec qecVar, vec vecVar) {
-        r7a r7aVar = (r7a) view;
-        r7aVar.w = (TLRPC.TL_help_country) hdcVar.H;
-        r7aVar.f();
-        r7aVar.setDivider(z);
-        r7aVar.c(hdcVar.e, false);
+    public static uz2 valueOf(String str) {
+        return (uz2) Enum.valueOf(uz2.class, str);
     }
 
-    @Override // gdc
-    public final boolean c(hdc hdcVar, hdc hdcVar2) {
-        return hdcVar.J(hdcVar2);
-    }
-
-    @Override // gdc
-    public final View d(Context context, ub9 ub9Var, int i, atb atbVar) {
-        r7a r7aVar = new r7a(context, atbVar);
-        r7aVar.setBackground(null);
-        return r7aVar;
-    }
-
-    @Override // gdc
-    public final boolean e(hdc hdcVar, hdc hdcVar2) {
-        return hdcVar.K(hdcVar2);
+    public static uz2[] values() {
+        return (uz2[]) c.clone();
     }
 }

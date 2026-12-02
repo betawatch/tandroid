@@ -1,60 +1,184 @@
 // default package
 
-import android.view.WindowInsets;
+import android.graphics.Canvas;
+import android.graphics.Paint;
+import android.graphics.Path;
+import android.text.Layout;
 
-/* compiled from: r8-map-id-f62e236920763c998eb624a0ee24bec0d616b5d14d253ce5ce80e1d3a8d76c43 */
-/* loaded from: classes.dex */
-public class z7d extends y7d {
-    public kt5 o;
-    public kt5 p;
-    public kt5 q;
+/* compiled from: r8-map-id-a1fbd2bd6d1f506293aad2a8b3024b9d8b92e90e827b38a0958e3a1a37fff2c9 */
+/* loaded from: classes3.dex */
+public final class z7d extends Layout {
+    public final y7d a;
 
-    public z7d(f8d f8dVar, WindowInsets windowInsets) {
-        super(f8dVar, windowInsets);
-        this.o = null;
-        this.p = null;
-        this.q = null;
+    public z7d(y7d y7dVar) {
+        super(y7dVar.a, a8d.b, Math.max(1, y7dVar.d), Layout.Alignment.ALIGN_NORMAL, 1.0f, 0.0f);
+        this.a = y7dVar;
     }
 
-    @Override // c8d
-    public kt5 h() {
-        kt5 kt5Var = this.p;
-        if (kt5Var != null) {
-            return kt5Var;
+    @Override // android.text.Layout
+    public final int getBottomPadding() {
+        return 0;
+    }
+
+    @Override // android.text.Layout
+    public final int getEllipsisCount(int i) {
+        return 0;
+    }
+
+    @Override // android.text.Layout
+    public final int getEllipsisStart(int i) {
+        return 0;
+    }
+
+    @Override // android.text.Layout
+    public final boolean getLineContainsTab(int i) {
+        return false;
+    }
+
+    @Override // android.text.Layout
+    public final int getLineCount() {
+        return this.a.g.length;
+    }
+
+    @Override // android.text.Layout
+    public final int getLineDescent(int i) {
+        return 0;
+    }
+
+    @Override // android.text.Layout
+    public final Layout.Directions getLineDirections(int i) {
+        return null;
+    }
+
+    @Override // android.text.Layout
+    public final int getLineForOffset(int i) {
+        int i2 = 0;
+        while (true) {
+            y7d y7dVar = this.a;
+            if (i2 >= y7dVar.g.length) {
+                return r2.length - 1;
+            }
+            int i3 = i2 + 1;
+            if (i < y7dVar.e[i3]) {
+                return i2;
+            }
+            i2 = i3;
         }
-        kt5 c = kt5.c(this.c.getMandatorySystemGestureInsets());
-        this.p = c;
-        return c;
     }
 
-    @Override // c8d
-    public kt5 j() {
-        kt5 kt5Var = this.o;
-        if (kt5Var != null) {
-            return kt5Var;
+    @Override // android.text.Layout
+    public final float getLineLeft(int i) {
+        return this.a.g[Math.max(0, Math.min(i, r1.length - 1))][0];
+    }
+
+    @Override // android.text.Layout
+    public final float getLineMax(int i) {
+        return getLineRight(i);
+    }
+
+    @Override // android.text.Layout
+    public final float getLineRight(int i) {
+        return this.a.g[Math.max(0, Math.min(i, r1.length - 1))][r1.length - 1];
+    }
+
+    @Override // android.text.Layout
+    public final int getLineStart(int i) {
+        y7d y7dVar = this.a;
+        return y7dVar.e[Math.max(0, Math.min(i, y7dVar.g.length))];
+    }
+
+    @Override // android.text.Layout
+    public final int getLineTop(int i) {
+        y7d y7dVar = this.a;
+        return y7dVar.f[Math.max(0, Math.min(i, y7dVar.g.length))];
+    }
+
+    @Override // android.text.Layout
+    public final float getLineWidth(int i) {
+        return getLineRight(i) - getLineLeft(i);
+    }
+
+    @Override // android.text.Layout
+    public final int getOffsetForHorizontal(int i, float f) {
+        y7d y7dVar = this.a;
+        int max = Math.max(0, Math.min(i, y7dVar.g.length - 1));
+        float[] fArr = y7dVar.g[max];
+        int[] iArr = y7dVar.e;
+        int i2 = iArr[max + 1] - iArr[max];
+        int i3 = 0;
+        for (int i4 = 0; i4 <= i2 && i4 < fArr.length; i4++) {
+            if (i4 < i2) {
+                int i5 = i4 + 1;
+                if (f >= (fArr[i4] + fArr[i5]) / 2.0f) {
+                    i3 = i5;
+                }
+            }
         }
-        kt5 c = kt5.c(this.c.getSystemGestureInsets());
-        this.o = c;
-        return c;
-    }
-
-    @Override // c8d
-    public kt5 l() {
-        kt5 kt5Var = this.q;
-        if (kt5Var != null) {
-            return kt5Var;
+        if (i3 == i2 && i2 > 0 && max < r1.length - 1 && Character.isWhitespace(y7dVar.a.charAt((iArr[max] + i2) - 1))) {
+            i3--;
         }
-        kt5 c = kt5.c(this.c.getTappableElementInsets());
-        this.q = c;
-        return c;
+        return iArr[max] + i3;
     }
 
-    @Override // w7d, c8d
-    public f8d m(int i, int i2, int i3, int i4) {
-        return f8d.h(null, this.c.inset(i, i2, i3, i4));
+    @Override // android.text.Layout
+    public final int getParagraphDirection(int i) {
+        return 1;
     }
 
-    @Override // x7d, c8d
-    public void s(kt5 kt5Var) {
+    @Override // android.text.Layout
+    public final float getPrimaryHorizontal(int i) {
+        int lineForOffset = getLineForOffset(i);
+        y7d y7dVar = this.a;
+        return y7dVar.g[lineForOffset][Math.max(0, Math.min(i - y7dVar.e[lineForOffset], r1.length - 1))];
+    }
+
+    @Override // android.text.Layout
+    public final float getSecondaryHorizontal(int i) {
+        return getPrimaryHorizontal(i);
+    }
+
+    @Override // android.text.Layout
+    public final void getSelectionPath(int i, int i2, Path path) {
+        Path path2;
+        path.reset();
+        if (i != i2) {
+            if (i2 < i) {
+                i2 = i;
+                i = i2;
+            }
+            int lineForOffset = getLineForOffset(i);
+            int lineForOffset2 = getLineForOffset(i2);
+            int i3 = lineForOffset;
+            while (i3 <= lineForOffset2) {
+                float primaryHorizontal = i3 == lineForOffset ? getPrimaryHorizontal(i) : getLineLeft(i3);
+                float primaryHorizontal2 = i3 == lineForOffset2 ? getPrimaryHorizontal(i2) : getLineRight(i3);
+                if (primaryHorizontal2 > primaryHorizontal) {
+                    path2 = path;
+                    path2.addRect(primaryHorizontal, getLineTop(i3), primaryHorizontal2, getLineTop(i3 + 1), Path.Direction.CW);
+                } else {
+                    path2 = path;
+                }
+                i3++;
+                path = path2;
+            }
+        }
+    }
+
+    @Override // android.text.Layout
+    public final int getTopPadding() {
+        return 0;
+    }
+
+    @Override // android.text.Layout
+    public final boolean isRtlCharAt(int i) {
+        return false;
+    }
+
+    @Override // android.text.Layout
+    public final void draw(Canvas canvas, Path path, Paint paint, int i) {
+    }
+
+    @Override // android.text.Layout
+    public final void draw(Canvas canvas) {
     }
 }

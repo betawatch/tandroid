@@ -1,39 +1,46 @@
 // default package
 
-import java.io.Serializable;
-import java.util.AbstractSequentialList;
-import java.util.List;
-import java.util.ListIterator;
+import android.view.View;
+import android.widget.AdapterView;
+import androidx.appcompat.widget.SearchView;
 
-/* compiled from: r8-map-id-f62e236920763c998eb624a0ee24bec0d616b5d14d253ce5ce80e1d3a8d76c43 */
+/* compiled from: r8-map-id-a1fbd2bd6d1f506293aad2a8b3024b9d8b92e90e827b38a0958e3a1a37fff2c9 */
 /* loaded from: classes.dex */
-public final class lb6 extends AbstractSequentialList implements Serializable {
-    public final List a;
-    public final cu4 b;
+public final class lb6 implements AdapterView.OnItemSelectedListener {
+    public final /* synthetic */ byte a;
+    public final /* synthetic */ Object b;
 
-    public lb6(List list, cu4 cu4Var) {
-        list.getClass();
-        this.a = list;
-        this.b = cu4Var;
+    public /* synthetic */ lb6(Object obj, byte b) {
+        this.a = b;
+        this.b = obj;
     }
 
-    @Override // java.util.AbstractCollection, java.util.Collection, java.util.List
-    public final boolean isEmpty() {
-        return this.a.isEmpty();
+    @Override // android.widget.AdapterView.OnItemSelectedListener
+    public final void onItemSelected(AdapterView adapterView, View view, int i, long j) {
+        wt3 wt3Var;
+        byte b = this.a;
+        Object obj = this.b;
+        switch (b) {
+            case 0:
+                if (i != -1 && (wt3Var = ((qb6) obj).c) != null) {
+                    wt3Var.setListSelectionHidden(false);
+                    break;
+                }
+                break;
+            default:
+                ((SearchView) obj).n(i);
+                break;
+        }
     }
 
-    @Override // java.util.AbstractSequentialList, java.util.AbstractList, java.util.List
-    public final ListIterator listIterator(int i) {
-        return new jb6(this, this.a.listIterator(i), (byte) 1);
+    @Override // android.widget.AdapterView.OnItemSelectedListener
+    public final void onNothingSelected(AdapterView adapterView) {
+        byte b = this.a;
     }
 
-    @Override // java.util.AbstractList
-    public final void removeRange(int i, int i2) {
-        this.a.subList(i, i2).clear();
+    private final void a(AdapterView adapterView) {
     }
 
-    @Override // java.util.AbstractCollection, java.util.Collection, java.util.List
-    public final int size() {
-        return this.a.size();
+    private final void b(AdapterView adapterView) {
     }
 }

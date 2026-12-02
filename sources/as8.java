@@ -1,18 +1,7 @@
 // default package
 
-import org.telegram.ui.PrivacyControlActivity;
-
-/* compiled from: r8-map-id-f62e236920763c998eb624a0ee24bec0d616b5d14d253ce5ce80e1d3a8d76c43 */
+/* compiled from: r8-map-id-a1fbd2bd6d1f506293aad2a8b3024b9d8b92e90e827b38a0958e3a1a37fff2c9 */
 /* loaded from: classes2.dex */
-public final class as8 extends fd3 {
-    public final /* synthetic */ PrivacyControlActivity F;
-
-    public as8(PrivacyControlActivity privacyControlActivity) {
-        this.F = privacyControlActivity;
-    }
-
-    @Override // fd3
-    public final void P(zc9 zc9Var) {
-        this.F.c.invalidate();
-    }
+public interface as8 {
+    void a(tp4 tp4Var);
 }

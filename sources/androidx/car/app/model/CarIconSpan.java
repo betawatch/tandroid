@@ -2,7 +2,7 @@ package androidx.car.app.model;
 
 import j$.util.Objects;
 
-/* compiled from: r8-map-id-f62e236920763c998eb624a0ee24bec0d616b5d14d253ce5ce80e1d3a8d76c43 */
+/* compiled from: r8-map-id-a1fbd2bd6d1f506293aad2a8b3024b9d8b92e90e827b38a0958e3a1a37fff2c9 */
 /* loaded from: classes.dex */
 public final class CarIconSpan extends CarSpan {
     public static final int ALIGN_BASELINE = 1;
@@ -21,12 +21,12 @@ public final class CarIconSpan extends CarSpan {
     }
 
     public static CarIconSpan create(CarIcon carIcon, int i) {
-        hd1.c.d(carIcon);
+        td1.c.d(carIcon);
         if (i == 1 || i == 0 || i == 2) {
             Objects.requireNonNull(carIcon);
             return new CarIconSpan(carIcon, i);
         }
-        rmb.g(nm9.j(i, "Invalid alignment value: "));
+        knb.g(dn9.k(i, "Invalid alignment value: "));
         return null;
     }
 
@@ -58,7 +58,7 @@ public final class CarIconSpan extends CarSpan {
         StringBuilder sb = new StringBuilder("[icon: ");
         sb.append(this.mIcon);
         sb.append(", alignment: ");
-        return m00.k(sb, alignmentToString(this.mAlignment), "]");
+        return z00.k(sb, alignmentToString(this.mAlignment), "]");
     }
 
     private CarIconSpan(CarIcon carIcon, int i) {

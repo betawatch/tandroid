@@ -1,30 +1,17 @@
 // default package
 
-import org.telegram.tgnet.ConnectionsManager;
-
-/* compiled from: r8-map-id-f62e236920763c998eb624a0ee24bec0d616b5d14d253ce5ce80e1d3a8d76c43 */
 /* loaded from: classes.dex */
 public abstract class n1e {
-    public static l11 a(int i, j11 j11Var, int i2) {
-        int i3 = i2 & 2;
-        j11 j11Var2 = j11.a;
-        if (i3 != 0) {
-            j11Var = j11Var2;
+    public static final h1e a;
+    public static final h1e b;
+
+    static {
+        h1e h1eVar = null;
+        try {
+            h1eVar = (h1e) Class.forName("com.google.protobuf.MapFieldSchemaFull").getDeclaredConstructor(null).newInstance(null);
+        } catch (Exception unused) {
         }
-        if (i == -2) {
-            if (j11Var != j11Var2) {
-                return new st2(1, j11Var);
-            }
-            lf1.p.getClass();
-            return new l11(kf1.b);
-        }
-        if (i != -1) {
-            return i != 0 ? i != Integer.MAX_VALUE ? j11Var == j11Var2 ? new l11(i) : new st2(i, j11Var) : new l11(ConnectionsManager.DEFAULT_DATACENTER_ID) : j11Var == j11Var2 ? new l11(0) : new st2(1, j11Var);
-        }
-        if (j11Var == j11Var2) {
-            return new st2(1, j11.b);
-        }
-        te6.i("CONFLATED capacity cannot be used with non-default onBufferOverflow");
-        return null;
+        a = h1eVar;
+        b = new h1e();
     }
 }

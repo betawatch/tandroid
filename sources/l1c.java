@@ -1,39 +1,18 @@
 // default package
 
-/* compiled from: r8-map-id-f62e236920763c998eb624a0ee24bec0d616b5d14d253ce5ce80e1d3a8d76c43 */
+/* compiled from: r8-map-id-a1fbd2bd6d1f506293aad2a8b3024b9d8b92e90e827b38a0958e3a1a37fff2c9 */
 /* loaded from: classes.dex */
-public enum l1c extends x1c {
+public enum l1c extends q2c {
     public l1c() {
-        super("BetweenDoctypePublicAndSystemIdentifiers", 59);
+        super("BogusComment", 42);
     }
 
-    @Override // x1c
-    public final void c(hzb hzbVar, wk1 wk1Var) {
-        char d = wk1Var.d();
-        if (d == '\t' || d == '\n' || d == '\f' || d == '\r' || d == ' ') {
-            return;
-        }
-        if (d == '\"') {
-            hzbVar.m(this);
-            hzbVar.c = x1c.A0;
-            return;
-        }
-        if (d == '\'') {
-            hzbVar.m(this);
-            hzbVar.c = x1c.B0;
-            return;
-        }
-        szb szbVar = x1c.a;
-        if (d == '>') {
-            hzbVar.j();
-            hzbVar.c = szbVar;
-        } else if (d != 65535) {
-            hzbVar.m(this);
-            hzbVar.c = x1c.D0;
-        } else {
-            hzbVar.l(this);
-            hzbVar.j();
-            hzbVar.c = szbVar;
-        }
+    @Override // q2c
+    public final void c(a0c a0cVar, jl1 jl1Var) {
+        jl1Var.q();
+        qzb qzbVar = new qzb();
+        qzbVar.e.append(jl1Var.f('>'));
+        a0cVar.g(qzbVar);
+        a0cVar.a(q2c.a);
     }
 }

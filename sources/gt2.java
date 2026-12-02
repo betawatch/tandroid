@@ -1,92 +1,29 @@
 // default package
 
-import android.content.SharedPreferences;
-import java.util.function.IntSupplier;
-import org.telegram.tgnet.TLRPC;
+import java.util.concurrent.ThreadFactory;
 
-/* compiled from: r8-map-id-f62e236920763c998eb624a0ee24bec0d616b5d14d253ce5ce80e1d3a8d76c43 */
-/* loaded from: classes3.dex */
-public final class gt2 extends bt2 {
-    public final IntSupplier d;
-    public final int e;
-    public final int f;
-    public final Integer g;
-    public final int h;
-    public volatile boolean i;
-    public volatile int j;
+/* compiled from: r8-map-id-a1fbd2bd6d1f506293aad2a8b3024b9d8b92e90e827b38a0958e3a1a37fff2c9 */
+/* loaded from: classes.dex */
+public final /* synthetic */ class gt2 implements ThreadFactory {
+    public final /* synthetic */ byte a;
+    public final /* synthetic */ String b;
 
-    public gt2(String str, IntSupplier intSupplier, int i, int i2, Integer num, int i3) {
-        super(str);
-        this.d = intSupplier;
-        this.e = i;
-        this.f = i2;
-        this.g = num;
-        this.h = i3;
+    public /* synthetic */ gt2(String str, byte b) {
+        this.a = b;
+        this.b = str;
     }
 
-    @Override // bt2
-    public final boolean b(SharedPreferences.Editor editor, TLRPC.JSONValue jSONValue) {
-        double d;
-        if (jSONValue instanceof TLRPC.TL_jsonNumber) {
-            d = ((TLRPC.TL_jsonNumber) jSONValue).value;
-        } else {
-            if (this.g == null) {
-                return false;
-            }
-            if (!(jSONValue instanceof TLRPC.TL_jsonBool)) {
-                return c(editor);
-            }
-            d = ((TLRPC.TL_jsonBool) jSONValue).value ? r0.intValue() : 0.0d;
+    @Override // java.util.concurrent.ThreadFactory
+    public final Thread newThread(Runnable runnable) {
+        byte b = this.a;
+        String str = this.b;
+        switch (b) {
+            case 0:
+                Thread thread = new Thread(runnable, str);
+                thread.setPriority(10);
+                return thread;
+            default:
+                return new Thread(runnable, str);
         }
-        if (d != Math.rint(d) || d < -2.147483648E9d || d > 2.147483647E9d) {
-            return false;
-        }
-        int max = Math.max(this.e, Math.min(this.f, (int) d));
-        if (max == f()) {
-            return false;
-        }
-        this.j = max;
-        this.i = true;
-        editor.putInt(e(), max);
-        return true;
-    }
-
-    @Override // bt2
-    public final boolean c(SharedPreferences.Editor editor) {
-        if (this.h == 2 && this.i) {
-            int i = this.j;
-            this.i = false;
-            editor.remove(e());
-            if (i != f()) {
-                return true;
-            }
-        }
-        return false;
-    }
-
-    @Override // bt2
-    public final void d(SharedPreferences sharedPreferences) {
-        try {
-            if (!sharedPreferences.contains(e())) {
-                this.i = false;
-                return;
-            }
-            this.j = Math.max(this.e, Math.min(this.f, sharedPreferences.getInt(e(), 0)));
-            this.i = true;
-        } catch (ClassCastException e) {
-            zd4.g(e, true);
-            this.i = false;
-        }
-    }
-
-    public final int f() {
-        if (this.i) {
-            return this.j;
-        }
-        return Math.max(this.e, Math.min(this.f, this.d.getAsInt()));
-    }
-
-    public final String toString() {
-        return this.a + "=" + f();
     }
 }

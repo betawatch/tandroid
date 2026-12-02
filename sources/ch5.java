@@ -1,22 +1,17 @@
 // default package
 
-/* compiled from: r8-map-id-f62e236920763c998eb624a0ee24bec0d616b5d14d253ce5ce80e1d3a8d76c43 */
-/* loaded from: classes.dex */
+import org.telegram.tgnet.TLRPC;
+
+/* compiled from: r8-map-id-a1fbd2bd6d1f506293aad2a8b3024b9d8b92e90e827b38a0958e3a1a37fff2c9 */
+/* loaded from: classes2.dex */
 public final class ch5 {
-    public boolean a;
-    public boolean b;
-    public sn7 c;
-    public int d;
-    public int e;
-    public int f;
-    public int g;
-    public boolean h;
-    public boolean i;
-    public boolean j;
-    public boolean k;
-    public int l;
-    public int m;
-    public int n;
-    public int o;
-    public int p;
+    public final /* synthetic */ boolean a;
+    public final /* synthetic */ TLRPC.TL_messages_stickerSet b;
+    public final /* synthetic */ hh5 c;
+
+    public ch5(hh5 hh5Var, boolean z, TLRPC.TL_messages_stickerSet tL_messages_stickerSet) {
+        this.c = hh5Var;
+        this.a = z;
+        this.b = tL_messages_stickerSet;
+    }
 }

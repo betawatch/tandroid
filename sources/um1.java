@@ -1,53 +1,42 @@
 // default package
 
-import org.telegram.messenger.beta.R;
-import org.telegram.ui.ActionBar.AlertDialog$Builder;
-import org.telegram.ui.ActionBar.e;
-
-/* compiled from: r8-map-id-f62e236920763c998eb624a0ee24bec0d616b5d14d253ce5ce80e1d3a8d76c43 */
+/* compiled from: r8-map-id-a1fbd2bd6d1f506293aad2a8b3024b9d8b92e90e827b38a0958e3a1a37fff2c9 */
 /* loaded from: classes2.dex */
 public final /* synthetic */ class um1 implements Runnable {
     public final /* synthetic */ byte a = 1;
-    public final /* synthetic */ ov1 b;
-    public final /* synthetic */ fg7 c;
-    public final /* synthetic */ CharSequence d;
-    public final /* synthetic */ boolean e;
+    public final /* synthetic */ bw1 b;
+    public final /* synthetic */ int c;
+    public final /* synthetic */ t87 d;
 
-    public /* synthetic */ um1(ov1 ov1Var, fg7 fg7Var, CharSequence charSequence, boolean z) {
-        this.b = ov1Var;
-        this.c = fg7Var;
-        this.d = charSequence;
-        this.e = z;
+    public /* synthetic */ um1(bw1 bw1Var, int i, t87 t87Var) {
+        this.b = bw1Var;
+        this.c = i;
+        this.d = t87Var;
     }
 
     @Override // java.lang.Runnable
     public final void run() {
-        switch (this.a) {
+        byte b = this.a;
+        t87 t87Var = this.d;
+        int i = this.c;
+        bw1 bw1Var = this.b;
+        switch (b) {
             case 0:
-                this.b.B9(this.d, this.c, this.e);
+                bw1Var.D4 = null;
+                t87Var.k.replies.read_max_id = i;
                 break;
             default:
-                ov1 ov1Var = this.b;
-                AlertDialog$Builder alertDialog$Builder = new AlertDialog$Builder(0, ov1Var.Da, ov1Var.getParentActivity());
-                String M0 = ue6.M0(R.string.AppName, null);
-                hd hdVar = alertDialog$Builder.a;
-                hdVar.S = M0;
-                String M02 = ue6.M0(2131747545, null);
-                fg7 fg7Var = this.c;
-                alertDialog$Builder.j(M02, new zf((e) ov1Var, (kr7) fg7Var, this.d, this.e, (byte) 1));
-                alertDialog$Builder.g(ue6.M0(2131752562, null), null);
-                hdVar.U = ue6.M0(2131745400, null);
-                ov1Var.showDialog(hdVar);
-                fg7Var.z2 = 0;
-                fg7.e1().edit().putInt("secretWebpage2", fg7Var.z2).commit();
+                b41.b0(bw1Var).c(pf6.M0(2131754481, null)).j();
+                zg7.s1(i).n0(false);
+                bw1Var.ab(t87Var);
+                bw1Var.cb(t87Var);
                 break;
         }
     }
 
-    public /* synthetic */ um1(ov1 ov1Var, CharSequence charSequence, fg7 fg7Var, boolean z) {
-        this.b = ov1Var;
-        this.d = charSequence;
-        this.c = fg7Var;
-        this.e = z;
+    public /* synthetic */ um1(bw1 bw1Var, t87 t87Var, int i) {
+        this.b = bw1Var;
+        this.d = t87Var;
+        this.c = i;
     }
 }

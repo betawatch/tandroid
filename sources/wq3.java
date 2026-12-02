@@ -1,42 +1,41 @@
 // default package
 
-/* compiled from: r8-map-id-f62e236920763c998eb624a0ee24bec0d616b5d14d253ce5ce80e1d3a8d76c43 */
-/* loaded from: classes.dex */
-public final class wq3 implements m19 {
-    public static final Object c = new Object();
-    public volatile m19 a;
-    public volatile Object b;
+import android.util.SparseIntArray;
+import java.util.ArrayList;
+import org.telegram.messenger.a;
 
-    public static m19 a(m19 m19Var) {
-        if (m19Var instanceof wq3) {
-            return m19Var;
-        }
-        wq3 wq3Var = new wq3();
-        wq3Var.b = c;
-        wq3Var.a = m19Var;
-        return wq3Var;
-    }
+/* compiled from: r8-map-id-a1fbd2bd6d1f506293aad2a8b3024b9d8b92e90e827b38a0958e3a1a37fff2c9 */
+/* loaded from: classes2.dex */
+public final class wq3 {
+    public static ArrayList j;
+    public static wq3 k;
+    public static final ArrayList l = new ArrayList();
+    public static final ew m = new ew(6);
+    public ArrayList a;
+    public SparseIntArray b;
+    public ArrayList c;
+    public int d;
+    public int e;
+    public int f;
+    public int g;
+    public boolean h;
+    public p1 i;
 
-    @Override // n19
-    public final Object get() {
-        Object obj;
-        Object obj2 = this.b;
-        Object obj3 = c;
-        if (obj2 != obj3) {
-            return obj2;
+    public static void a(Runnable runnable) {
+        if (Thread.currentThread() != a.d.getLooper().getThread()) {
+            boolean z = d21.a;
+            ve4.g(new RuntimeException("wrong thread"), true);
+            return;
         }
-        synchronized (this) {
-            obj = this.b;
-            if (obj == obj3) {
-                obj = this.a.get();
-                Object obj4 = this.b;
-                if (obj4 != obj3 && obj4 != obj) {
-                    throw new IllegalStateException("Scoped provider was invoked recursively returning different results: " + obj4 + " & " + obj + ". This is likely due to a circular dependency.");
-                }
-                this.b = obj;
-                this.a = null;
+        if (j == null) {
+            ArrayList arrayList = l;
+            if (arrayList.isEmpty()) {
+                j = new ArrayList(100);
+            } else {
+                j = (ArrayList) jg4.l(1, arrayList);
             }
+            ol.d3(m);
         }
-        return obj;
+        j.add(runnable);
     }
 }

@@ -1,27 +1,21 @@
 // default package
 
-/* compiled from: r8-map-id-f62e236920763c998eb624a0ee24bec0d616b5d14d253ce5ce80e1d3a8d76c43 */
-/* loaded from: classes2.dex */
-public final /* synthetic */ class d96 implements Runnable {
-    public final /* synthetic */ byte a;
-    public final /* synthetic */ i96 b;
+import android.content.Context;
 
-    public /* synthetic */ d96(i96 i96Var, byte b) {
-        this.a = b;
-        this.b = i96Var;
+/* compiled from: r8-map-id-a1fbd2bd6d1f506293aad2a8b3024b9d8b92e90e827b38a0958e3a1a37fff2c9 */
+/* loaded from: classes2.dex */
+public final class d96 extends u39 {
+    public final /* synthetic */ g96 p1;
+
+    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
+    public d96(g96 g96Var, Context context, String str, String str2, String str3) {
+        super(context, str, str2, str3, false);
+        this.p1 = g96Var;
     }
 
-    @Override // java.lang.Runnable
-    public final void run() {
-        byte b = this.a;
-        i96 i96Var = this.b;
-        switch (b) {
-            case 0:
-                i96Var.b();
-                break;
-            default:
-                i96Var.c();
-                break;
-        }
+    @Override // ky0, android.app.Dialog, android.content.DialogInterface, xg0
+    public final void dismiss() {
+        super.dismiss();
+        this.p1.F = null;
     }
 }

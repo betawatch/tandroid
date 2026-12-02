@@ -1,86 +1,24 @@
 // default package
 
-import android.view.View;
-import java.util.Locale;
-import org.telegram.tgnet.TLRPC;
+/* compiled from: r8-map-id-a1fbd2bd6d1f506293aad2a8b3024b9d8b92e90e827b38a0958e3a1a37fff2c9 */
+/* loaded from: classes.dex */
+public final class puc {
+    public final short a;
+    public final int b;
+    public final int c;
+    public final int d;
+    public final int e;
+    public final int f;
+    public final byte[] g;
 
-/* compiled from: r8-map-id-f62e236920763c998eb624a0ee24bec0d616b5d14d253ce5ce80e1d3a8d76c43 */
-/* loaded from: classes3.dex */
-public final /* synthetic */ class puc implements vhc {
-    public final /* synthetic */ byte a;
-    public final /* synthetic */ dwc b;
-
-    public /* synthetic */ puc(dwc dwcVar, byte b) {
-        this.a = b;
-        this.b = dwcVar;
-    }
-
-    @Override // vhc
-    public final void a(Object obj) {
-        byte b = this.a;
-        byte b2 = 9;
-        dwc dwcVar = this.b;
-        switch (b) {
-            case 0:
-                Boolean bool = (Boolean) obj;
-                dwcVar.J0.setClickable(!bool.booleanValue());
-                dwcVar.K0.setClickable(!bool.booleanValue());
-                if (bool.booleanValue()) {
-                    dwcVar.k0 = 1;
-                    dwcVar.x0.setPosition(1);
-                    dwcVar.x0.post(new luc(dwcVar, b2));
-                    break;
-                }
-                break;
-            case 1:
-                dwcVar.q0 = ((String) obj).trim().toLowerCase(Locale.ROOT);
-                vec[] vecVarArr = dwcVar.z0;
-                vec vecVar = vecVarArr[1];
-                if (vecVar != null) {
-                    dwc.g1(vecVar, true);
-                    vecVarArr[1].z0(0);
-                    vecVarArr[1].post(new luc(dwcVar, b2));
-                    break;
-                }
-                break;
-            case 2:
-                float floatValue = ((Float) obj).floatValue();
-                if (dwcVar.I0 != floatValue) {
-                    dwcVar.I0 = floatValue;
-                    float x = pp1.x(floatValue, 0.6f, 1.0f, 0.0f);
-                    int i = 0;
-                    while (true) {
-                        int childCount = dwcVar.H0.getChildCount();
-                        stb stbVar = dwcVar.H0;
-                        if (i >= childCount) {
-                            stbVar.setImportantForAccessibility(floatValue != 0.0f ? 4 : 0);
-                            dwcVar.H0.requestLayout();
-                            break;
-                        } else {
-                            View childAt = stbVar.getChildAt(i);
-                            childAt.setAlpha(x);
-                            childAt.setPivotY(0.0f);
-                            childAt.setScaleY(1.0f - floatValue);
-                            i++;
-                        }
-                    }
-                }
-                break;
-            case 3:
-                dwcVar.H0((String) obj);
-                break;
-            default:
-                TLRPC.User user = (TLRPC.User) obj;
-                if (!dwcVar.isFinished) {
-                    if (user != null) {
-                        dwcVar.presentFragment(new pzc(user));
-                        break;
-                    } else {
-                        gl.d3(new luc(dwcVar, (byte) 17));
-                        break;
-                    }
-                }
-                break;
-        }
+    /* JADX WARN: Multi-variable type inference failed */
+    public puc(int i, int i2, int i3, int i4, int i5, int i6, byte[] bArr) {
+        this.a = i;
+        this.b = i2;
+        this.c = i3;
+        this.d = i4;
+        this.e = i5;
+        this.f = i6;
+        this.g = bArr;
     }
 }

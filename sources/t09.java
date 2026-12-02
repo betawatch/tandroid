@@ -1,83 +1,13 @@
 // default package
 
-import java.io.IOException;
+import android.content.Context;
+import android.content.pm.PackageInfo;
+import android.content.pm.PackageManager;
 
-/* compiled from: r8-map-id-f62e236920763c998eb624a0ee24bec0d616b5d14d253ce5ce80e1d3a8d76c43 */
+/* compiled from: r8-map-id-a1fbd2bd6d1f506293aad2a8b3024b9d8b92e90e827b38a0958e3a1a37fff2c9 */
 /* loaded from: classes.dex */
-public final class t09 implements ux9 {
-    public final int a;
-    public final boolean b;
-    public final /* synthetic */ v09 c;
-
-    public t09(v09 v09Var, int i, boolean z) {
-        this.c = v09Var;
-        this.a = i;
-        this.b = z;
-    }
-
-    @Override // ux9
-    public final int a() {
-        return this.b ? 4 : 0;
-    }
-
-    @Override // ux9
-    public final void g() {
-        int i = this.a;
-        v09 v09Var = this.c;
-        v09Var.M[i].C();
-        u07 u07Var = v09Var.y;
-        int v3 = v09Var.d.v3(v09Var.W);
-        IOException iOException = (IOException) u07Var.d;
-        if (iOException != null) {
-            throw iOException;
-        }
-        sd6 sd6Var = (sd6) u07Var.c;
-        if (sd6Var != null) {
-            if (v3 == Integer.MIN_VALUE) {
-                v3 = sd6Var.a;
-            }
-            IOException iOException2 = sd6Var.e;
-            if (iOException2 != null && sd6Var.f > v3) {
-                throw iOException2;
-            }
-        }
-    }
-
-    @Override // ux9
-    public final boolean i() {
-        v09 v09Var = this.c;
-        return !v09Var.C() && v09Var.M[this.a].A(v09Var.j0);
-    }
-
-    @Override // ux9
-    public final int m(long j) {
-        v09 v09Var = this.c;
-        if (v09Var.C()) {
-            return 0;
-        }
-        int i = this.a;
-        v09Var.v(i);
-        sx9 sx9Var = v09Var.M[i];
-        int x = sx9Var.x(j, v09Var.j0);
-        sx9Var.L(x);
-        if (x == 0) {
-            v09Var.x(i);
-        }
-        return x;
-    }
-
-    @Override // ux9
-    public final int p(jl4 jl4Var, ya3 ya3Var, int i) {
-        v09 v09Var = this.c;
-        if (v09Var.C()) {
-            return -3;
-        }
-        int i2 = this.a;
-        v09Var.v(i2);
-        int F = v09Var.M[i2].F(jl4Var, ya3Var, i, v09Var.j0);
-        if (F == -3) {
-            v09Var.x(i2);
-        }
-        return F;
+public abstract class t09 {
+    public static PackageInfo a(PackageManager packageManager, Context context) {
+        return packageManager.getPackageInfo(context.getPackageName(), PackageManager.PackageInfoFlags.of(0L));
     }
 }

@@ -1,30 +1,17 @@
 // default package
 
-/* compiled from: r8-map-id-f62e236920763c998eb624a0ee24bec0d616b5d14d253ce5ce80e1d3a8d76c43 */
-/* loaded from: classes2.dex */
-public final /* synthetic */ class nz5 implements Runnable {
-    public final /* synthetic */ byte a;
-    public final /* synthetic */ pz5 b;
-    public final /* synthetic */ boolean c;
+/* compiled from: r8-map-id-a1fbd2bd6d1f506293aad2a8b3024b9d8b92e90e827b38a0958e3a1a37fff2c9 */
+/* loaded from: classes.dex */
+public final /* synthetic */ class nz5 extends mv4 implements cv4 {
+    public static final nz5 a = new nz5(3, pz5.class, "onAwaitInternalProcessResFunc", "onAwaitInternalProcessResFunc(Ljava/lang/Object;Ljava/lang/Object;)Ljava/lang/Object;", 0);
 
-    public /* synthetic */ nz5(pz5 pz5Var, boolean z, byte b) {
-        this.a = b;
-        this.b = pz5Var;
-        this.c = z;
-    }
-
-    @Override // java.lang.Runnable
-    public final void run() {
-        byte b = this.a;
-        boolean z = this.c;
-        pz5 pz5Var = this.b;
-        switch (b) {
-            case 0:
-                gl.d3(new nz5(pz5Var, z, (byte) 1));
-                break;
-            default:
-                pz5Var.setJoinRequest(z);
-                break;
+    @Override // cv4
+    public final Object a(Object obj, Object obj2, Object obj3) {
+        int i = pz5.c;
+        ((pz5) obj).getClass();
+        if (obj3 instanceof or2) {
+            throw ((or2) obj3).a;
         }
+        return obj3;
     }
 }

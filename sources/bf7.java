@@ -1,148 +1,35 @@
 // default package
 
-import org.telegram.SQLite.SQLiteCursor;
-import org.telegram.SQLite.SQLiteDatabase;
-import org.telegram.tgnet.NativeByteBuffer;
 import org.telegram.tgnet.TLRPC;
 
-/* compiled from: r8-map-id-f62e236920763c998eb624a0ee24bec0d616b5d14d253ce5ce80e1d3a8d76c43 */
+/* compiled from: r8-map-id-a1fbd2bd6d1f506293aad2a8b3024b9d8b92e90e827b38a0958e3a1a37fff2c9 */
 /* loaded from: classes.dex */
-public final /* synthetic */ class bf7 implements Runnable {
-    public final /* synthetic */ byte a;
-    public final /* synthetic */ int b;
-    public final /* synthetic */ f c;
+public final /* synthetic */ class bf7 implements ij7 {
+    public final /* synthetic */ zg7 a;
+    public final /* synthetic */ long b;
+    public final /* synthetic */ int c;
+    public final /* synthetic */ boolean d;
+    public final /* synthetic */ TLRPC.InputPeer e;
+    public final /* synthetic */ long f;
 
-    public /* synthetic */ bf7(int i, f fVar, byte b) {
-        this.a = b;
-        this.b = i;
-        this.c = fVar;
+    public /* synthetic */ bf7(zg7 zg7Var, long j, int i, boolean z, TLRPC.InputPeer inputPeer, long j2) {
+        this.a = zg7Var;
+        this.b = j;
+        this.c = i;
+        this.d = z;
+        this.e = inputPeer;
+        this.f = j2;
     }
 
-    /* JADX WARN: Removed duplicated region for block: B:35:0x006d  */
-    /* JADX WARN: Removed duplicated region for block: B:71:0x00d0  */
-    /* JADX WARN: Type inference failed for: r7v1, types: [int] */
-    @Override // java.lang.Runnable
-    /*
-        Code decompiled incorrectly, please refer to instructions dump.
-    */
-    public final void run() {
-        SQLiteCursor sQLiteCursor;
-        TLRPC.help_AppConfig help_appconfig;
-        NativeByteBuffer byteBufferValue;
-        SQLiteCursor sQLiteCursor2;
-        TLRPC.messages_AvailableEffects messages_availableeffects;
-        NativeByteBuffer byteBufferValue2;
-        byte b = this.a;
-        SQLiteCursor sQLiteCursor3 = null;
-        f fVar = this.c;
-        ?? r7 = this.b;
-        switch (b) {
-            case 0:
-                try {
-                    try {
-                        SQLiteDatabase sQLiteDatabase = vi7.a0(r7).b;
-                        if (sQLiteDatabase != null) {
-                            sQLiteCursor = sQLiteDatabase.queryFinalized("SELECT data FROM app_config", new Object[0]);
-                            try {
-                                if (!sQLiteCursor.next() || (byteBufferValue = sQLiteCursor.byteBufferValue(0)) == null) {
-                                    help_appconfig = null;
-                                } else {
-                                    help_appconfig = TLRPC.help_AppConfig.TLdeserialize(byteBufferValue, byteBufferValue.readInt32(false), true);
-                                    byteBufferValue.reuse();
-                                }
-                                if (help_appconfig instanceof TLRPC.TL_help_appConfig) {
-                                    fVar.a(Long.valueOf(r2.hash), (TLRPC.TL_help_appConfig) help_appconfig);
-                                } else {
-                                    fVar.a(0L, null);
-                                }
-                                sQLiteCursor3 = sQLiteCursor;
-                            } catch (Exception e) {
-                                e = e;
-                                zd4.g(e, true);
-                                fVar.a(0L, null);
-                                if (sQLiteCursor != null) {
-                                    sQLiteCursor.dispose();
-                                    return;
-                                }
-                                return;
-                            }
-                        }
-                        if (sQLiteCursor3 != null) {
-                            sQLiteCursor3.dispose();
-                            return;
-                        }
-                        return;
-                    } catch (Throwable th) {
-                        th = th;
-                        sQLiteCursor3 = r7;
-                        if (sQLiteCursor3 != null) {
-                            sQLiteCursor3.dispose();
-                        }
-                        throw th;
-                    }
-                } catch (Exception e2) {
-                    e = e2;
-                    sQLiteCursor = null;
-                } catch (Throwable th2) {
-                    th = th2;
-                    if (sQLiteCursor3 != null) {
-                    }
-                    throw th;
-                }
-                break;
-            default:
-                try {
-                    try {
-                        SQLiteDatabase sQLiteDatabase2 = vi7.a0(r7).b;
-                        if (sQLiteDatabase2 != null) {
-                            sQLiteCursor2 = sQLiteDatabase2.queryFinalized("SELECT data FROM effects", new Object[0]);
-                            try {
-                                if (!sQLiteCursor2.next() || (byteBufferValue2 = sQLiteCursor2.byteBufferValue(0)) == null) {
-                                    messages_availableeffects = null;
-                                } else {
-                                    messages_availableeffects = TLRPC.messages_AvailableEffects.TLdeserialize(byteBufferValue2, byteBufferValue2.readInt32(false), true);
-                                    byteBufferValue2.reuse();
-                                }
-                                if (messages_availableeffects instanceof TLRPC.TL_messages_availableEffects) {
-                                    fVar.a(Long.valueOf(r2.hash), (TLRPC.TL_messages_availableEffects) messages_availableeffects);
-                                } else {
-                                    fVar.a(0L, null);
-                                }
-                                sQLiteCursor3 = sQLiteCursor2;
-                            } catch (Exception e3) {
-                                e = e3;
-                                zd4.g(e, true);
-                                fVar.a(0L, null);
-                                if (sQLiteCursor2 != null) {
-                                    sQLiteCursor2.dispose();
-                                    return;
-                                }
-                                return;
-                            }
-                        }
-                        if (sQLiteCursor3 != null) {
-                            sQLiteCursor3.dispose();
-                            return;
-                        }
-                        return;
-                    } catch (Throwable th3) {
-                        th = th3;
-                        sQLiteCursor3 = r7;
-                        if (sQLiteCursor3 != null) {
-                            sQLiteCursor3.dispose();
-                        }
-                        throw th;
-                    }
-                } catch (Exception e4) {
-                    e = e4;
-                    sQLiteCursor2 = null;
-                } catch (Throwable th4) {
-                    th = th4;
-                    if (sQLiteCursor3 != null) {
-                    }
-                    throw th;
-                }
-                break;
+    @Override // ij7
+    public final void a(int i) {
+        zg7 zg7Var = this.a;
+        long e = zg7Var.getUserConfig().e();
+        long j = this.b;
+        if (j == e) {
+            zg7Var.F1().b();
         }
+        zg7Var.W(j, 2, this.c, Math.max(0, i), this.d, this.e, this.f);
+        zg7Var.H(1);
     }
 }

@@ -1,37 +1,25 @@
 // default package
 
-import android.content.res.TypedArray;
-import android.util.AttributeSet;
-import android.widget.TextView;
+import android.app.Activity;
+import android.window.OnBackInvokedCallback;
+import android.window.OnBackInvokedDispatcher;
+import j$.util.Objects;
 
-/* compiled from: r8-map-id-f62e236920763c998eb624a0ee24bec0d616b5d14d253ce5ce80e1d3a8d76c43 */
+/* compiled from: r8-map-id-a1fbd2bd6d1f506293aad2a8b3024b9d8b92e90e827b38a0958e3a1a37fff2c9 */
 /* loaded from: classes.dex */
-public final class hp {
-    public final TextView a;
-    public final l25 b;
-
-    public hp(TextView textView) {
-        this.a = textView;
-        this.b = new l25(textView);
+public abstract class hp {
+    public static OnBackInvokedDispatcher a(Activity activity) {
+        return activity.getOnBackInvokedDispatcher();
     }
 
-    public final void a(AttributeSet attributeSet, int i) {
-        TypedArray obtainStyledAttributes = this.a.getContext().obtainStyledAttributes(attributeSet, o69.i, i, 0);
-        try {
-            boolean z = obtainStyledAttributes.hasValue(14) ? obtainStyledAttributes.getBoolean(14, true) : true;
-            obtainStyledAttributes.recycle();
-            c(z);
-        } catch (Throwable th) {
-            obtainStyledAttributes.recycle();
-            throw th;
-        }
+    public static OnBackInvokedCallback b(Object obj, np npVar) {
+        Objects.requireNonNull(npVar);
+        gp gpVar = new gp(npVar, (byte) 0);
+        ig.a(obj).registerOnBackInvokedCallback(1000000, gpVar);
+        return gpVar;
     }
 
-    public final void b(boolean z) {
-        ((ype) this.b.a).b(z);
-    }
-
-    public final void c(boolean z) {
-        ((ype) this.b.a).c(z);
+    public static void c(Object obj, Object obj2) {
+        ig.a(obj).unregisterOnBackInvokedCallback((OnBackInvokedCallback) obj2);
     }
 }

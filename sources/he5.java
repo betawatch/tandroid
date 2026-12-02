@@ -1,49 +1,32 @@
 // default package
 
-import android.widget.LinearLayout;
-import android.widget.TextView;
+import android.animation.Animator;
+import android.animation.AnimatorListenerAdapter;
 
-/* compiled from: r8-map-id-f62e236920763c998eb624a0ee24bec0d616b5d14d253ce5ce80e1d3a8d76c43 */
+/* compiled from: r8-map-id-a1fbd2bd6d1f506293aad2a8b3024b9d8b92e90e827b38a0958e3a1a37fff2c9 */
 /* loaded from: classes2.dex */
-public abstract class he5 extends yx0 {
-    public lnc h1;
-    public fe5 i1;
-    public LinearLayout j1;
-    public TextView[] k1;
-    public float l1;
-    public int m1;
+public final class he5 extends AnimatorListenerAdapter {
+    public final /* synthetic */ byte a;
+    public final /* synthetic */ me5 b;
 
-    public final void y0() {
-        TextView[] textViewArr = this.k1;
-        int i = this.m1;
-        TextView textView = textViewArr[i];
-        TextView textView2 = i < textViewArr.length + (-1) ? textViewArr[i + 1] : null;
-        this.b.getMeasuredWidth();
-        float measuredWidth = (textView.getMeasuredWidth() / 2) + textView.getLeft();
-        float measuredWidth2 = (this.b.getMeasuredWidth() / 2) - measuredWidth;
-        if (textView2 != null) {
-            measuredWidth2 -= (((textView2.getMeasuredWidth() / 2) + textView2.getLeft()) - measuredWidth) * this.l1;
+    public /* synthetic */ he5(me5 me5Var, byte b) {
+        this.a = b;
+        this.b = me5Var;
+    }
+
+    @Override // android.animation.AnimatorListenerAdapter, android.animation.Animator.AnimatorListener
+    public final void onAnimationEnd(Animator animator) {
+        byte b = this.a;
+        me5 me5Var = this.b;
+        switch (b) {
+            case 0:
+                me5Var.b.setVisibility(8);
+                me5Var.F = false;
+                me5Var.G = 0.0f;
+                break;
+            default:
+                me5Var.e.setVisibility(8);
+                break;
         }
-        for (int i2 = 0; i2 < textViewArr.length; i2++) {
-            int i3 = this.m1;
-            float f = 0.9f;
-            float f2 = 0.7f;
-            if (i2 >= i3 && i2 <= i3 + 1) {
-                float f3 = this.l1;
-                float f4 = 0.3f * f3;
-                if (i2 == i3) {
-                    f2 = 1.0f - f4;
-                    f = 1.0f - (f3 * 0.1f);
-                } else {
-                    f2 = 0.7f + f4;
-                    f = 0.9f + (f3 * 0.1f);
-                }
-            }
-            textViewArr[i2].setAlpha(f2);
-            textViewArr[i2].setScaleX(f);
-            textViewArr[i2].setScaleY(f);
-        }
-        this.j1.setTranslationX(measuredWidth2);
-        this.i1.invalidate();
     }
 }

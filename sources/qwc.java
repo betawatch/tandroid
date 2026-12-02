@@ -1,28 +1,34 @@
 // default package
 
-import android.os.SystemClock;
-import j$.util.Collection;
-import java.util.WeakHashMap;
+import android.content.Context;
+import android.view.View;
 
-/* compiled from: r8-map-id-f62e236920763c998eb624a0ee24bec0d616b5d14d253ce5ce80e1d3a8d76c43 */
+/* compiled from: r8-map-id-a1fbd2bd6d1f506293aad2a8b3024b9d8b92e90e827b38a0958e3a1a37fff2c9 */
 /* loaded from: classes3.dex */
-public final class qwc implements Runnable {
-    public final /* synthetic */ rwc a;
+public final class qwc extends bec {
+    public static final /* synthetic */ int b = 0;
 
-    public qwc(rwc rwcVar) {
-        this.a = rwcVar;
+    static {
+        bec.h(new qwc());
     }
 
-    @Override // java.lang.Runnable
-    public final void run() {
-        long uptimeMillis = SystemClock.uptimeMillis();
-        rwc rwcVar = this.a;
-        WeakHashMap weakHashMap = rwcVar.e;
-        Collection.-EL.removeIf(weakHashMap.entrySet(), new gh((byte) 3, uptimeMillis));
-        if (weakHashMap.isEmpty()) {
-            rwcVar.a();
-        } else {
-            rwcVar.d.postDelayed(this, 250L);
-        }
+    @Override // bec
+    public final void b(View view, cec cecVar, boolean z, lfc lfcVar, qfc qfcVar) {
+        ((rwc) view).a(cecVar.k, cecVar.m, cecVar.n);
+    }
+
+    @Override // bec
+    public final View d(Context context, mc9 mc9Var, int i, stb stbVar) {
+        return new rwc(context, stbVar);
+    }
+
+    @Override // bec
+    public final boolean f() {
+        return false;
+    }
+
+    @Override // bec
+    public final boolean g() {
+        return true;
     }
 }

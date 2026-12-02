@@ -1,19 +1,53 @@
 // default package
 
-/* compiled from: r8-map-id-f62e236920763c998eb624a0ee24bec0d616b5d14d253ce5ce80e1d3a8d76c43 */
-/* loaded from: classes2.dex */
-public final class h88 extends y5a {
-    public final /* synthetic */ k88 e;
+import org.telegram.tgnet.tl.TL_stars;
 
-    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
-    public h88(k88 k88Var, g88 g88Var) {
-        super(g88Var);
-        this.e = k88Var;
+/* compiled from: r8-map-id-a1fbd2bd6d1f506293aad2a8b3024b9d8b92e90e827b38a0958e3a1a37fff2c9 */
+/* loaded from: classes2.dex */
+public final /* synthetic */ class h88 implements jic {
+    public final /* synthetic */ byte a;
+    public final /* synthetic */ TL_stars.TL_starGiftUnique b;
+    public final /* synthetic */ long c;
+    public final /* synthetic */ as7 d;
+    public final /* synthetic */ Object e;
+    public final /* synthetic */ Object f;
+
+    public /* synthetic */ h88(as7 as7Var, Object obj, TL_stars.TL_starGiftUnique tL_starGiftUnique, long j, Object obj2, byte b) {
+        this.a = b;
+        this.d = as7Var;
+        this.e = obj;
+        this.b = tL_starGiftUnique;
+        this.c = j;
+        this.f = obj2;
     }
 
-    @Override // y5a, android.widget.PopupWindow
-    public final void dismiss() {
-        super.dismiss();
-        this.e.p0 = null;
+    @Override // jic
+    public final void a(Object obj, Object obj2) {
+        byte b = this.a;
+        Object obj3 = this.f;
+        Object obj4 = this.e;
+        as7 as7Var = this.d;
+        switch (b) {
+            case 0:
+                ((h98) as7Var).H0((boolean[]) obj4, this.b, this.c, (e88) obj3, (tza) obj, (j11) obj2);
+                break;
+            default:
+                q0b q0bVar = (q0b) as7Var;
+                qz4 qz4Var = (qz4) obj3;
+                ((j11) obj4).b();
+                if (((Boolean) obj).booleanValue()) {
+                    cza czaVar = q0bVar.I2;
+                    if (czaVar != null) {
+                        czaVar.b(this.b, this.c, qz4Var != null);
+                    }
+                    if (qz4Var != null) {
+                        ol.d3(new jz4(qz4Var, (byte) 3));
+                        q0bVar.M0 = true;
+                    }
+                    q0bVar.dismiss();
+                    break;
+                }
+                break;
+        }
     }
 }

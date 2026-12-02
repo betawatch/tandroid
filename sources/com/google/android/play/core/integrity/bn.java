@@ -10,36 +10,36 @@ import com.google.android.gms.tasks.TaskCompletionSource;
 import com.google.android.play.core.integrity.StandardIntegrityManager;
 import java.util.ArrayList;
 
-/* compiled from: r8-map-id-f62e236920763c998eb624a0ee24bec0d616b5d14d253ce5ce80e1d3a8d76c43 */
+/* compiled from: r8-map-id-a1fbd2bd6d1f506293aad2a8b3024b9d8b92e90e827b38a0958e3a1a37fff2c9 */
 /* loaded from: classes.dex */
 final class bn {
-    final r9d a;
-    private final abd b;
+    final qad a;
+    private final zbd b;
     private final String c;
     private final TaskCompletionSource d;
     private final at e;
     private final k f;
 
-    public bn(Context context, abd abdVar, at atVar, k kVar) {
+    public bn(Context context, zbd zbdVar, at atVar, k kVar) {
         TaskCompletionSource taskCompletionSource = new TaskCompletionSource();
         this.d = taskCompletionSource;
         this.c = context.getPackageName();
-        this.b = abdVar;
+        this.b = zbdVar;
         this.e = atVar;
         this.f = kVar;
-        r9d r9dVar = new r9d(context, abdVar, "ExpressIntegrityService", bo.a, new ibd() { // from class: com.google.android.play.core.integrity.bd
-            @Override // ibd
+        qad qadVar = new qad(context, zbdVar, "ExpressIntegrityService", bo.a, new hcd() { // from class: com.google.android.play.core.integrity.bd
+            @Override // hcd
             public final Object a(IBinder iBinder) {
-                int i = nad.i;
+                int i = mbd.i;
                 if (iBinder == null) {
                     return null;
                 }
                 IInterface queryLocalInterface = iBinder.queryLocalInterface("com.google.android.play.core.integrity.protocol.IExpressIntegrityService");
-                return queryLocalInterface instanceof oad ? (oad) queryLocalInterface : new mad(iBinder, "com.google.android.play.core.integrity.protocol.IExpressIntegrityService", (byte) 0);
+                return queryLocalInterface instanceof nbd ? (nbd) queryLocalInterface : new lbd(iBinder, "com.google.android.play.core.integrity.protocol.IExpressIntegrityService", (byte) 0);
             }
         });
-        this.a = r9dVar;
-        r9dVar.a().post(new be(this, taskCompletionSource, context));
+        this.a = qadVar;
+        qadVar.a().post(new be(this, taskCompletionSource, context));
     }
 
     public static Bundle a(bn bnVar, StandardIntegrityManager.StandardIntegrityTokenRequest standardIntegrityTokenRequest, long j, long j2, int i) {
@@ -54,8 +54,8 @@ final class bn {
         bundle.putInt("webview.request.mode", 0);
         bundle.putIntegerArrayList("request.verdict.opt.out", new ArrayList<>(standardIntegrityTokenRequest.verdictOptOut()));
         ArrayList arrayList = new ArrayList();
-        arrayList.add(new jad(5, System.currentTimeMillis()));
-        bundle.putParcelableArrayList("event_timestamps", new ArrayList<>(k9f.a(arrayList)));
+        arrayList.add(new ibd(5, System.currentTimeMillis()));
+        bundle.putParcelableArrayList("event_timestamps", new ArrayList<>(kaf.a(arrayList)));
         return bundle;
     }
 
@@ -68,8 +68,8 @@ final class bn {
         bundle.putInt("playcore.integrity.version.patch", 0);
         bundle.putInt("webview.request.mode", 0);
         ArrayList arrayList = new ArrayList();
-        arrayList.add(new jad(4, System.currentTimeMillis()));
-        bundle.putParcelableArrayList("event_timestamps", new ArrayList<>(k9f.a(arrayList)));
+        arrayList.add(new ibd(4, System.currentTimeMillis()));
+        bundle.putParcelableArrayList("event_timestamps", new ArrayList<>(kaf.a(arrayList)));
         return bundle;
     }
 

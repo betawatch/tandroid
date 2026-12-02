@@ -1,17 +1,17 @@
 // default package
 
-/* compiled from: r8-map-id-f62e236920763c998eb624a0ee24bec0d616b5d14d253ce5ce80e1d3a8d76c43 */
+/* compiled from: r8-map-id-a1fbd2bd6d1f506293aad2a8b3024b9d8b92e90e827b38a0958e3a1a37fff2c9 */
 /* loaded from: classes.dex */
 public abstract class hpd {
-    public static final ga4 a;
-    public static final ga4 b;
-    public static final ga4[] c;
+    public static final bb4 a;
+    public static final bb4[] b;
 
     static {
-        ga4 ga4Var = new ga4("EXECUTE", 1L);
-        a = ga4Var;
-        ga4 ga4Var2 = new ga4("INIT", 1L);
-        b = ga4Var2;
-        c = new ga4[]{ga4Var, ga4Var2};
+        bb4 bb4Var = new bb4("fpnv_exchange_credential_response_for_phone_number_api", -1, 1L, true);
+        bb4 bb4Var2 = new bb4("fpnv_get_consent_screen_intent", -1, 1L, true);
+        bb4 bb4Var3 = new bb4("fpnv_get_digital_credential_payload_api", -1, 1L, true);
+        bb4 bb4Var4 = new bb4("fpnv_get_verification_support_info", -1, 1L, true);
+        a = bb4Var4;
+        b = new bb4[]{bb4Var, bb4Var2, bb4Var3, bb4Var4, new bb4("fpnv_test_sessions", -1, 1L, true), new bb4("fpnv_verify_phone_number", -1, 1L, true)};
     }
 }

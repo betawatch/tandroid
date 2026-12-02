@@ -1,52 +1,81 @@
 // default package
 
-import android.os.Parcel;
-import android.os.Parcelable;
+import android.content.SharedPreferences;
+import java.util.ArrayList;
 import java.util.Arrays;
+import java.util.Collections;
+import java.util.List;
+import org.telegram.tgnet.ConnectionsManager;
 
-/* compiled from: r8-map-id-f62e236920763c998eb624a0ee24bec0d616b5d14d253ce5ce80e1d3a8d76c43 */
-/* loaded from: classes.dex */
-public final class s29 extends c4 {
-    public static final Parcelable.Creator<s29> CREATOR = new ffd((byte) 29);
-    public final String a;
-    public final String b;
-    public final String c;
+/* compiled from: r8-map-id-a1fbd2bd6d1f506293aad2a8b3024b9d8b92e90e827b38a0958e3a1a37fff2c9 */
+/* loaded from: classes2.dex */
+public final class s29 implements as7 {
+    public static final s29 c;
+    public static final List d;
+    public boolean a;
+    public rj8 b;
 
-    public s29(String str, String str2, String str3) {
-        x1f.h(str);
-        this.a = str;
-        x1f.h(str2);
-        this.b = str2;
-        this.c = str3;
+    static {
+        s29 s29Var = new s29();
+        s29Var.b = new rj8(s29Var, (byte) 23);
+        c = s29Var;
+        d = Arrays.asList(5, 10, 15, 30, 60);
     }
 
-    public final boolean equals(Object obj) {
-        if (!(obj instanceof s29)) {
-            return false;
+    public final void a() {
+        this.a = false;
+        if (mka.V0) {
+            ArrayList arrayList = new ArrayList(mka.u1);
+            Collections.sort(arrayList, new pq7((byte) 12));
+            int size = arrayList.size();
+            int i = 0;
+            while (i < size) {
+                Object obj = arrayList.get(i);
+                i++;
+                lka lkaVar = (lka) obj;
+                if (lkaVar != mka.w1 && !lkaVar.c && lkaVar.d) {
+                    SharedPreferences.Editor edit = zg7.e1().edit();
+                    edit.putBoolean("proxy_enabled", true);
+                    lkaVar.a.i(edit);
+                    edit.apply();
+                    mka.w1 = lkaVar;
+                    es7.e().k(es7.D4, new Object[0]);
+                    es7.e().k(es7.F4, new Object[0]);
+                    ConnectionsManager.setProxySettings(true, mka.w1.a);
+                    return;
+                }
+            }
         }
-        s29 s29Var = (s29) obj;
-        return s0f.a(this.a, s29Var.a) && s0f.a(this.b, s29Var.b) && s0f.a(this.c, s29Var.c);
     }
 
-    public final int hashCode() {
-        return Arrays.hashCode(new Object[]{this.a, this.b, this.c});
-    }
-
-    public final String toString() {
-        StringBuilder sb = new StringBuilder("PublicKeyCredentialRpEntity{\n id='");
-        sb.append(this.a);
-        sb.append("', \n name='");
-        sb.append(this.b);
-        sb.append("', \n icon='");
-        return m00.k(sb, this.c, "'}");
-    }
-
-    @Override // android.os.Parcelable
-    public final void writeToParcel(Parcel parcel, int i) {
-        int r = y3f.r(parcel, 20293);
-        y3f.l(parcel, 2, this.a);
-        y3f.l(parcel, 3, this.b);
-        y3f.l(parcel, 4, this.c);
-        y3f.s(parcel, r);
+    @Override // as7
+    public final void didReceivedNotification(int i, int i2, Object... objArr) {
+        rj8 rj8Var = this.b;
+        if (i == es7.E4) {
+            boolean z = mka.a;
+            if (zg7.e1().getBoolean("proxy_enabled", false) && mka.w1 != null && mka.V0 && mka.u1.size() > 1 && this.a) {
+                a();
+                return;
+            }
+            return;
+        }
+        if (i == es7.D4) {
+            ol.r(rj8Var);
+            return;
+        }
+        if (i == es7.T1 && i2 == ygc.t0) {
+            boolean z2 = mka.a;
+            if (((!zg7.e1().getBoolean("proxy_enabled", false) || mka.w1 == null) && !mka.V0) || mka.u1.size() <= 1) {
+                return;
+            }
+            if (ConnectionsManager.getInstance(i2).getConnectionState() != 4) {
+                ol.r(rj8Var);
+            } else {
+                if (this.a) {
+                    return;
+                }
+                ol.e3(rj8Var, ((Integer) d.get(mka.W0)).intValue() * 1000);
+            }
+        }
     }
 }

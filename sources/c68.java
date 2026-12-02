@@ -1,51 +1,41 @@
 // default package
 
-import android.os.Parcel;
-import android.os.Parcelable;
-import java.util.Arrays;
+import org.telegram.tgnet.TLRPC;
 
-/* compiled from: r8-map-id-f62e236920763c998eb624a0ee24bec0d616b5d14d253ce5ce80e1d3a8d76c43 */
-/* loaded from: classes.dex */
-public class c68 extends c4 {
-    public static final Parcelable.Creator<c68> CREATOR = new ase(7);
-    public final int a;
-    public final Float b;
+/* compiled from: r8-map-id-a1fbd2bd6d1f506293aad2a8b3024b9d8b92e90e827b38a0958e3a1a37fff2c9 */
+/* loaded from: classes3.dex */
+public final /* synthetic */ class c68 implements bdc {
+    public final /* synthetic */ byte a;
+    public final /* synthetic */ int b;
+    public final /* synthetic */ ric c;
+    public final /* synthetic */ lv0 d;
+    public final /* synthetic */ h68 e;
+    public final /* synthetic */ lic f;
+    public final /* synthetic */ boolean h;
+    public final /* synthetic */ boolean n;
+    public final /* synthetic */ f54 r;
 
-    public c68(int i, Float f) {
-        boolean z = true;
-        if (i != 1 && (f == null || f.floatValue() < 0.0f)) {
-            z = false;
+    public /* synthetic */ c68(int i, ric ricVar, lv0 lv0Var, h68 h68Var, lic licVar, boolean z, boolean z2, f54 f54Var, byte b) {
+        this.a = b;
+        this.b = i;
+        this.c = ricVar;
+        this.d = lv0Var;
+        this.e = h68Var;
+        this.f = licVar;
+        this.h = z;
+        this.n = z2;
+        this.r = f54Var;
+    }
+
+    @Override // bdc
+    public final void g(TLRPC.TL_inputCheckPasswordSRP tL_inputCheckPasswordSRP) {
+        switch (this.a) {
+            case 0:
+                i68.a(this.b, this.c, this.d, tL_inputCheckPasswordSRP, this.e, this.f, this.h, this.n, this.r);
+                break;
+            default:
+                i68.a(this.b, this.c, this.d, tL_inputCheckPasswordSRP, this.e, this.f, this.h, this.n, this.r);
+                break;
         }
-        x1f.a("Invalid PatternItem: type=" + i + " length=" + f, z);
-        this.a = i;
-        this.b = f;
-    }
-
-    public final boolean equals(Object obj) {
-        if (this == obj) {
-            return true;
-        }
-        if (!(obj instanceof c68)) {
-            return false;
-        }
-        c68 c68Var = (c68) obj;
-        return this.a == c68Var.a && s0f.a(this.b, c68Var.b);
-    }
-
-    public final int hashCode() {
-        return Arrays.hashCode(new Object[]{Integer.valueOf(this.a), this.b});
-    }
-
-    public String toString() {
-        return "[PatternItem: type=" + this.a + " length=" + this.b + "]";
-    }
-
-    @Override // android.os.Parcelable
-    public final void writeToParcel(Parcel parcel, int i) {
-        int r = y3f.r(parcel, 20293);
-        y3f.q(parcel, 2, 4);
-        parcel.writeInt(this.a);
-        y3f.e(parcel, 3, this.b);
-        y3f.s(parcel, r);
     }
 }

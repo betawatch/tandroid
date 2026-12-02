@@ -1,49 +1,27 @@
 // default package
 
-import android.os.Build;
+import android.os.HandlerThread;
 
-/* compiled from: r8-map-id-f62e236920763c998eb624a0ee24bec0d616b5d14d253ce5ce80e1d3a8d76c43 */
-/* loaded from: classes2.dex */
-public final class cy extends d7d {
-    public final /* synthetic */ jy g;
+/* compiled from: r8-map-id-a1fbd2bd6d1f506293aad2a8b3024b9d8b92e90e827b38a0958e3a1a37fff2c9 */
+/* loaded from: classes.dex */
+public final /* synthetic */ class cy implements ilb {
+    public final /* synthetic */ byte a;
+    public final /* synthetic */ int b;
 
-    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
-    public cy(jy jyVar, gy gyVar) {
-        super(gyVar);
-        this.g = jyVar;
+    public /* synthetic */ cy(int i, byte b) {
+        this.a = b;
+        this.b = i;
     }
 
-    @Override // d7d
-    public final void b(q7d q7dVar) {
-        if ((q7dVar.a.c() & 8) != 0) {
-            jy jyVar = this.g;
-            jyVar.U = false;
-            jyVar.b.removeCallbacks(jyVar.V);
+    @Override // ilb
+    public final Object get() {
+        byte b = this.a;
+        int i = this.b;
+        switch (b) {
+            case 0:
+                return new HandlerThread(ey.o(i, "ExoPlayer:MediaCodecAsyncAdapter:"));
+            default:
+                return new HandlerThread(ey.o(i, "ExoPlayer:MediaCodecQueueingThread:"));
         }
-        super.b(q7dVar);
-    }
-
-    @Override // d7d
-    public final void c(q7d q7dVar) {
-        jy jyVar = this.g;
-        zx zxVar = jyVar.V;
-        gy gyVar = jyVar.b;
-        if (Build.VERSION.SDK_INT < 30 || (q7dVar.a.c() & 8) == 0) {
-            return;
-        }
-        jyVar.U = true;
-        gyVar.removeCallbacks(zxVar);
-        gyVar.postDelayed(zxVar, 150L);
-    }
-
-    @Override // d7d
-    public final xhb e(q7d q7dVar, xhb xhbVar) {
-        if ((q7dVar.a.c() & 8) != 0) {
-            jy jyVar = this.g;
-            jyVar.U = false;
-            jyVar.b.removeCallbacks(jyVar.V);
-        }
-        super.e(q7dVar, xhbVar);
-        return xhbVar;
     }
 }

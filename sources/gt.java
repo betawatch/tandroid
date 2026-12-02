@@ -1,69 +1,79 @@
 // default package
 
+import android.net.Uri;
+import android.text.TextUtils;
+import org.telegram.ui.m;
 import org.telegram.ui.o;
-import org.telegram.ui.web.HttpGetFileTask;
 
-/* compiled from: r8-map-id-f62e236920763c998eb624a0ee24bec0d616b5d14d253ce5ce80e1d3a8d76c43 */
+/* compiled from: r8-map-id-a1fbd2bd6d1f506293aad2a8b3024b9d8b92e90e827b38a0958e3a1a37fff2c9 */
 /* loaded from: classes2.dex */
-public final /* synthetic */ class gt implements Runnable {
+public final /* synthetic */ class gt implements qic {
     public final /* synthetic */ byte a;
-    public final /* synthetic */ float b;
-    public final /* synthetic */ Object c;
+    public final /* synthetic */ o b;
 
-    public /* synthetic */ gt(Object obj, float f, byte b) {
+    public /* synthetic */ gt(o oVar, byte b) {
         this.a = b;
-        this.c = obj;
-        this.b = f;
+        this.b = oVar;
     }
 
-    @Override // java.lang.Runnable
-    public final void run() {
+    @Override // qic
+    public final void a(Object obj) {
         byte b = this.a;
-        float f = this.b;
-        Object obj = this.c;
+        o oVar = this.b;
         switch (b) {
             case 0:
-                ((o) obj).i0.N.c(true, f);
+                b6 b6Var = oVar.r0;
+                float f = -((Integer) obj).intValue();
+                oVar.q0 = f;
+                b6Var.setTranslationY(((1.0f - oVar.a1) * ol.M(51.0f)) + f);
                 break;
             case 1:
-                x11 x11Var = (x11) obj;
-                if (x11Var.a.getTranslationX() == f) {
-                    x11Var.E.b();
+                String str = (String) obj;
+                if (!TextUtils.isEmpty(str)) {
+                    oVar.i0.c0.setText(str);
+                    vt0 vt0Var = oVar.i0.c0;
+                    vt0Var.setSelection(vt0Var.getText().length());
+                    ol.F3(oVar.i0.c0);
                     break;
                 }
                 break;
             case 2:
-                ((HttpGetFileTask) obj).lambda$doInBackground$0(f);
-                break;
-            case 3:
-                vs8 vs8Var = (vs8) obj;
-                ppc ppcVar = vs8Var.c;
-                int i = ppcVar.x;
-                if (f > 0.0f) {
-                    if (i < 2) {
-                        ppcVar.c(i + 1, true);
+                String str2 = (String) obj;
+                if (oVar.M != null && str2 != null) {
+                    oVar.i0.k(false);
+                    if (!k11.g(Uri.parse(str2), false, null)) {
+                        if (!k11.n(oVar.M, str2, false)) {
+                            m mVar = oVar.v0[0];
+                            if (mVar != null && mVar.getWebView() != null) {
+                                oVar.v0[0].getWebView().loadUrl(str2);
+                                break;
+                            } else {
+                                k11.p(str2);
+                                break;
+                            }
+                        }
+                    } else {
+                        ex exVar = oVar.L;
+                        if (exVar != null) {
+                            exVar.a(true);
+                        }
+                        k11.m(oVar.M, str2, false, false, null);
+                        break;
                     }
-                } else if (i > 0) {
-                    ppcVar.c(i - 1, true);
-                }
-                vs8Var.b = false;
-                break;
-            case 4:
-                yv9 yv9Var = ((nv9) obj).a;
-                if (yv9Var.t0 != f) {
-                    yv9Var.t0 = f;
-                    yv9Var.r();
-                    yv9Var.f.requestLayout();
-                    break;
                 }
                 break;
             default:
-                mw9 mw9Var = (mw9) obj;
-                mw9Var.i = f;
-                y74 y74Var = mw9Var.f;
-                if (y74Var != null) {
-                    y74Var.R(f);
-                    break;
+                l11 l11Var = (l11) obj;
+                if (oVar.M != null && l11Var != null) {
+                    oVar.i0.k(false);
+                    m mVar2 = oVar.v0[0];
+                    if (mVar2 != null && mVar2.getWebView() != null) {
+                        oVar.v0[0].getWebView().d(l11Var.c, l11Var.d);
+                        break;
+                    } else {
+                        k11.p(l11Var.c);
+                        break;
+                    }
                 }
                 break;
         }

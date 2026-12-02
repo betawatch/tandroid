@@ -1,7 +1,54 @@
 // default package
 
-/* compiled from: r8-map-id-f62e236920763c998eb624a0ee24bec0d616b5d14d253ce5ce80e1d3a8d76c43 */
+import java.lang.reflect.InvocationTargetException;
+
+/* compiled from: r8-map-id-a1fbd2bd6d1f506293aad2a8b3024b9d8b92e90e827b38a0958e3a1a37fff2c9 */
 /* loaded from: classes.dex */
 public final class ws4 {
-    public static final ws4 a = new ws4();
+    public static final lra b = new lra(0);
+    public final /* synthetic */ ct4 a;
+
+    public ws4(ct4 ct4Var) {
+        this.a = ct4Var;
+    }
+
+    public static Class b(ClassLoader classLoader, String str) {
+        lra lraVar = b;
+        lra lraVar2 = (lra) lraVar.get(classLoader);
+        if (lraVar2 == null) {
+            lraVar2 = new lra(0);
+            lraVar.put(classLoader, lraVar2);
+        }
+        Class cls = (Class) lraVar2.get(str);
+        if (cls != null) {
+            return cls;
+        }
+        Class<?> cls2 = Class.forName(str, false, classLoader);
+        lraVar2.put(str, cls2);
+        return cls2;
+    }
+
+    public static Class c(ClassLoader classLoader, String str) {
+        try {
+            return b(classLoader, str);
+        } catch (ClassCastException e) {
+            throw new pr2(jg4.y("Unable to instantiate fragment ", str, ": make sure class is a valid subclass of Fragment"), e);
+        } catch (ClassNotFoundException e2) {
+            throw new pr2(jg4.y("Unable to instantiate fragment ", str, ": make sure class name exists"), e2);
+        }
+    }
+
+    public final zr4 a(String str) {
+        try {
+            return (zr4) c(this.a.w.b.getClassLoader(), str).getConstructor(null).newInstance(null);
+        } catch (IllegalAccessException e) {
+            throw new pr2(jg4.y("Unable to instantiate fragment ", str, ": make sure class name exists, is public, and has an empty constructor that is public"), e);
+        } catch (InstantiationException e2) {
+            throw new pr2(jg4.y("Unable to instantiate fragment ", str, ": make sure class name exists, is public, and has an empty constructor that is public"), e2);
+        } catch (NoSuchMethodException e3) {
+            throw new pr2(jg4.y("Unable to instantiate fragment ", str, ": could not find Fragment constructor"), e3);
+        } catch (InvocationTargetException e4) {
+            throw new pr2(jg4.y("Unable to instantiate fragment ", str, ": calling Fragment constructor caused an exception"), e4);
+        }
+    }
 }

@@ -1,79 +1,69 @@
 // default package
 
-import org.telegram.tgnet.RequestDelegate;
-import org.telegram.tgnet.TLObject;
-import org.telegram.tgnet.TLRPC;
-import org.telegram.tgnet.tl.TL_phone;
-import org.telegram.ui.ActionBar.e;
+import android.os.Bundle;
+import java.io.Serializable;
 
-/* compiled from: r8-map-id-f62e236920763c998eb624a0ee24bec0d616b5d14d253ce5ce80e1d3a8d76c43 */
+/* compiled from: r8-map-id-a1fbd2bd6d1f506293aad2a8b3024b9d8b92e90e827b38a0958e3a1a37fff2c9 */
 /* loaded from: classes2.dex */
-public final /* synthetic */ class i95 implements RequestDelegate {
-    public final /* synthetic */ byte a = 1;
-    public final /* synthetic */ long b;
-    public final /* synthetic */ boolean c;
-    public final /* synthetic */ kr7 d;
-    public final /* synthetic */ Object e;
-    public final /* synthetic */ Object f;
-    public final /* synthetic */ TLObject g;
+public final /* synthetic */ class i95 implements md, oic {
+    public final /* synthetic */ byte a;
+    public final /* synthetic */ j95 b;
 
-    public /* synthetic */ i95(jc5 jc5Var, long j, hd[] hdVarArr, TLRPC.User user, boolean z, TL_phone.inviteToGroupCall invitetogroupcall) {
-        this.d = jc5Var;
-        this.b = j;
-        this.e = hdVarArr;
-        this.f = user;
-        this.c = z;
-        this.g = invitetogroupcall;
+    public /* synthetic */ i95(j95 j95Var, byte b) {
+        this.a = b;
+        this.b = j95Var;
     }
 
-    @Override // org.telegram.tgnet.RequestDelegate
-    public final void run(TLObject tLObject, TLRPC.TL_error tL_error) {
-        byte b = this.a;
-        TLObject tLObject2 = this.g;
-        Object obj = this.f;
-        Object obj2 = this.e;
-        kr7 kr7Var = this.d;
-        switch (b) {
-            case 0:
-                jc5 jc5Var = (jc5) kr7Var;
-                hd[] hdVarArr = (hd[]) obj2;
-                TLRPC.User user = (TLRPC.User) obj;
-                TL_phone.inviteToGroupCall invitetogroupcall = (TL_phone.inviteToGroupCall) tLObject2;
-                long j = this.b;
-                if (tLObject == null) {
-                    gl.d3(new gt0(jc5Var, hdVarArr, this.c, tL_error, j, invitetogroupcall));
-                    break;
-                } else {
-                    fg7.s1(jc5Var.j1.a).Y3((TLRPC.Updates) tLObject, false);
-                    gl.d3(new md7((Object) jc5Var, j, (Object) hdVarArr, (Object) user, (byte) 11));
-                    break;
-                }
-            default:
-                fg7 fg7Var = (fg7) kr7Var;
-                l31 l31Var = (l31) obj2;
-                e eVar = (e) obj;
-                TLRPC.TL_channels_editBanned tL_channels_editBanned = (TLRPC.TL_channels_editBanned) tLObject2;
-                if (tL_error != null) {
-                    gl.d3(new ge7((Object) fg7Var, (Object) tL_error, (Object) eVar, (Object) tL_channels_editBanned, this.c, (byte) 0));
-                    break;
-                } else {
-                    fg7Var.Y3((TLRPC.Updates) tLObject, false);
-                    gl.e3(new db7(fg7Var, this.b, (byte) 17), 1000L);
-                    if (l31Var != null) {
-                        gl.d3(l31Var);
-                        break;
-                    }
-                }
-                break;
+    @Override // oic
+    public final void f(Object obj, Object obj2, Number number, Serializable serializable, Serializable serializable2) {
+        cec cecVar = (cec) obj;
+        j95 j95Var = this.b;
+        if (j95Var.c.h(cecVar)) {
+            return;
+        }
+        int i = cecVar.d;
+        if (i == 2 || cecVar.a == 17) {
+            Bundle bundle = new Bundle();
+            bundle.putLong("user_id", j95Var.getUserConfig().e());
+            bundle.putInt("chatMode", 5);
+            bundle.putString("quick_reply", "hello");
+            j95Var.presentFragment(new bw1(bundle));
+            return;
+        }
+        if (i == 1) {
+            j95Var.r = !j95Var.r;
+            j95Var.b.g3.O(true);
+            j95Var.Z(true);
+        } else {
+            if (i == 3) {
+                s51 s51Var = j95Var.c;
+                j95Var.s = true;
+                s51Var.h = true;
+                j95Var.b.g3.O(true);
+                j95Var.Z(true);
+                return;
+            }
+            if (i == 4) {
+                s51 s51Var2 = j95Var.c;
+                j95Var.s = false;
+                s51Var2.h = false;
+                j95Var.b.g3.O(true);
+                j95Var.Z(true);
+            }
         }
     }
 
-    public /* synthetic */ i95(fg7 fg7Var, long j, l31 l31Var, e eVar, TLRPC.TL_channels_editBanned tL_channels_editBanned, boolean z) {
-        this.d = fg7Var;
-        this.b = j;
-        this.e = l31Var;
-        this.f = eVar;
-        this.g = tL_channels_editBanned;
-        this.c = z;
+    @Override // md
+    public final void n(pd pdVar, int i) {
+        byte b = this.a;
+        j95 j95Var = this.b;
+        switch (b) {
+            case 0:
+                j95Var.c0();
+                break;
+            default:
+                j95Var.finishFragment();
+                break;
+        }
     }
 }

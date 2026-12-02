@@ -1,194 +1,28 @@
 // default package
 
-import android.graphics.Typeface;
-import android.text.TextPaint;
-import android.view.View;
-import android.widget.Toast;
-import org.telegram.messenger.a;
-import org.telegram.ui.Components.RadioButton;
-import org.telegram.ui.m;
-import org.telegram.ui.o;
+import android.animation.TypeEvaluator;
 
-/* compiled from: r8-map-id-f62e236920763c998eb624a0ee24bec0d616b5d14d253ce5ce80e1d3a8d76c43 */
-/* loaded from: classes2.dex */
-public final /* synthetic */ class us implements View.OnClickListener {
-    public final /* synthetic */ byte a;
-    public final /* synthetic */ o b;
+/* compiled from: r8-map-id-a1fbd2bd6d1f506293aad2a8b3024b9d8b92e90e827b38a0958e3a1a37fff2c9 */
+/* loaded from: classes.dex */
+public final class us implements TypeEvaluator {
+    public static final us a = new us();
 
-    public /* synthetic */ us(o oVar, byte b) {
-        this.a = b;
-        this.b = oVar;
-    }
-
-    @Override // android.view.View.OnClickListener
-    public final void onClick(View view) {
-        Typeface typeface;
-        Typeface create;
-        Typeface typeface2;
-        Typeface typeface3;
-        byte b = this.a;
-        int i = 0;
-        o oVar = this.b;
-        switch (b) {
-            case 0:
-                if (oVar.v0[0].e()) {
-                    if (oVar.v0[0].getWebView() != null) {
-                        oVar.v0[0].getWebView().findNext(false);
-                        break;
-                    }
-                } else {
-                    oVar.U(oVar.H - 1);
-                    break;
-                }
-                break;
-            case 1:
-                if (oVar.v0[0].e()) {
-                    if (oVar.v0[0].getWebView() != null) {
-                        oVar.v0[0].getWebView().findNext(true);
-                        break;
-                    }
-                } else {
-                    oVar.U(oVar.H + 1);
-                    break;
-                }
-                break;
-            case 2:
-                vt vtVar = oVar.i0;
-                if (vtVar.U) {
-                    vtVar.h(false);
-                    break;
-                } else if (vtVar.a0) {
-                    vtVar.k(false);
-                    break;
-                } else {
-                    if (oVar.G()) {
-                        m mVar = oVar.v0[0];
-                        if (mVar.s) {
-                            if (mVar.e() && mVar.getWebView() != null) {
-                                mVar.getWebView().goBack();
-                                break;
-                            }
-                        }
-                    }
-                    if (oVar.e0.size() > 1) {
-                        oVar.D();
-                        break;
-                    } else {
-                        rw rwVar = oVar.L;
-                        if (rwVar != null) {
-                            rwVar.a(false);
-                            break;
-                        } else {
-                            oVar.l(true, true);
-                            break;
-                        }
-                    }
-                }
-                break;
-            case 3:
-                rw rwVar2 = oVar.L;
-                if (rwVar2 != null) {
-                    rwVar2.a(true);
-                    break;
-                }
-                break;
-            case 4:
-                int intValue = ((Integer) view.getTag()).intValue();
-                oVar.a = intValue;
-                int i2 = 0;
-                while (i2 < 2) {
-                    ((RadioButton) oVar.U0[i2].b).a(i2 == intValue, true);
-                    i2++;
-                }
-                mw mwVar = o.h1;
-                int i3 = oVar.a;
-                mwVar.getClass();
-                a.b.getSharedPreferences("articles", 0).edit().putInt("font_type", i3).commit();
-                if (i3 == 0) {
-                    typeface = Typeface.DEFAULT;
-                    Typeface o1 = gl.o1("fonts/ritalic.ttf");
-                    Typeface o = gl.o();
-                    create = gl.o1("fonts/rmediumitalic.ttf");
-                    typeface3 = o1;
-                    typeface2 = o;
-                } else {
-                    typeface = Typeface.SERIF;
-                    Typeface create2 = Typeface.create("serif", 2);
-                    Typeface create3 = Typeface.create("serif", 1);
-                    create = Typeface.create("serif", 3);
-                    typeface2 = create3;
-                    typeface3 = create2;
-                }
-                Typeface typeface4 = typeface;
-                Typeface typeface5 = create;
-                for (int i4 = 0; i4 < mwVar.t.size(); i4++) {
-                    mw.b(mwVar.t.keyAt(i4), (TextPaint) mwVar.t.valueAt(i4), typeface4, typeface5, typeface2, typeface3);
-                }
-                for (int i5 = 0; i5 < mwVar.s.size(); i5++) {
-                    mw.b(mwVar.s.keyAt(i5), (TextPaint) mwVar.s.valueAt(i5), typeface4, typeface5, typeface2, typeface3);
-                }
-                for (int i6 = 0; i6 < mwVar.q.size(); i6++) {
-                    mw.b(mwVar.q.keyAt(i6), (TextPaint) mwVar.q.valueAt(i6), typeface4, typeface5, typeface2, typeface3);
-                }
-                for (int i7 = 0; i7 < mwVar.r.size(); i7++) {
-                    mw.b(mwVar.r.keyAt(i7), (TextPaint) mwVar.r.valueAt(i7), typeface4, typeface5, typeface2, typeface3);
-                }
-                for (int i8 = 0; i8 < mwVar.u.size(); i8++) {
-                    mw.b(mwVar.u.keyAt(i8), (TextPaint) mwVar.u.valueAt(i8), typeface4, typeface5, typeface2, typeface3);
-                }
-                for (int i9 = 0; i9 < mwVar.w.size(); i9++) {
-                    mw.b(mwVar.w.keyAt(i9), (TextPaint) mwVar.w.valueAt(i9), typeface4, typeface5, typeface2, typeface3);
-                }
-                for (int i10 = 0; i10 < mwVar.x.size(); i10++) {
-                    mw.b(mwVar.x.keyAt(i10), (TextPaint) mwVar.x.valueAt(i10), typeface4, typeface5, typeface2, typeface3);
-                }
-                for (int i11 = 0; i11 < mwVar.b.size(); i11++) {
-                    mw.b(mwVar.b.keyAt(i11), (TextPaint) mwVar.b.valueAt(i11), typeface4, typeface5, typeface2, typeface3);
-                }
-                for (int i12 = 0; i12 < mwVar.c.size(); i12++) {
-                    mw.b(mwVar.c.keyAt(i12), (TextPaint) mwVar.c.valueAt(i12), typeface4, typeface5, typeface2, typeface3);
-                }
-                for (int i13 = 0; i13 < mwVar.o.size(); i13++) {
-                    mw.b(mwVar.o.keyAt(i13), (TextPaint) mwVar.o.valueAt(i13), typeface4, typeface5, typeface2, typeface3);
-                }
-                for (int i14 = 0; i14 < mwVar.p.size(); i14++) {
-                    mw.b(mwVar.p.keyAt(i14), (TextPaint) mwVar.p.valueAt(i14), typeface4, typeface5, typeface2, typeface3);
-                }
-                for (int i15 = 0; i15 < mwVar.v.size(); i15++) {
-                    mw.b(mwVar.v.keyAt(i15), (TextPaint) mwVar.v.valueAt(i15), typeface4, typeface5, typeface2, typeface3);
-                }
-                for (int i16 = 0; i16 < mwVar.y.size(); i16++) {
-                    mw.b(mwVar.y.keyAt(i16), (TextPaint) mwVar.y.valueAt(i16), typeface4, typeface5, typeface2, typeface3);
-                }
-                for (int i17 = 0; i17 < mwVar.z.size(); i17++) {
-                    mw.b(mwVar.z.keyAt(i17), (TextPaint) mwVar.z.valueAt(i17), typeface4, typeface5, typeface2, typeface3);
-                }
-                for (int i18 = 0; i18 < mwVar.A.size(); i18++) {
-                    mw.b(mwVar.A.keyAt(i18), (TextPaint) mwVar.A.valueAt(i18), typeface4, typeface5, typeface2, typeface3);
-                }
-                while (true) {
-                    m[] mVarArr = oVar.v0;
-                    if (i >= mVarArr.length) {
-                        break;
-                    } else {
-                        mVarArr[i].c.f();
-                        i++;
-                    }
-                }
-            default:
-                aw awVar = oVar.d;
-                if (awVar != null) {
-                    gl.g(awVar.d.getText());
-                    if (gl.D3()) {
-                        Toast.makeText(oVar.M, ue6.M0(2131743834, null), 0).show();
-                    }
-                }
-                m8 m8Var = oVar.I;
-                if (m8Var != null && m8Var.isShowing()) {
-                    oVar.I.d(true);
-                    break;
-                }
-                break;
-        }
+    @Override // android.animation.TypeEvaluator
+    public final Object evaluate(float f, Object obj, Object obj2) {
+        int intValue = ((Integer) obj).intValue();
+        float f2 = ((intValue >> 24) & es7.d4) / 255.0f;
+        float f3 = ((intValue >> 16) & es7.d4) / 255.0f;
+        float f4 = ((intValue >> 8) & es7.d4) / 255.0f;
+        int intValue2 = ((Integer) obj2).intValue();
+        float f5 = ((intValue2 >> 24) & es7.d4) / 255.0f;
+        float f6 = ((intValue2 >> 16) & es7.d4) / 255.0f;
+        float f7 = ((intValue2 >> 8) & es7.d4) / 255.0f;
+        float pow = (float) Math.pow(f3, 2.2d);
+        float pow2 = (float) Math.pow(f4, 2.2d);
+        float pow3 = (float) Math.pow((intValue & es7.d4) / 255.0f, 2.2d);
+        float pow4 = (float) Math.pow(f6, 2.2d);
+        float pow5 = (float) Math.pow(f7, 2.2d);
+        float pow6 = (float) Math.pow((intValue2 & es7.d4) / 255.0f, 2.2d);
+        return Integer.valueOf((Math.round(jg4.A(f5, f2, f, f2) * 255.0f) << 24) | (Math.round(((float) Math.pow(jg4.A(pow4, pow, f, pow), 0.45454545454545453d)) * 255.0f) << 16) | (Math.round(((float) Math.pow(jg4.A(pow5, pow2, f, pow2), 0.45454545454545453d)) * 255.0f) << 8) | Math.round(((float) Math.pow(jg4.A(pow6, pow3, f, pow3), 0.45454545454545453d)) * 255.0f));
     }
 }

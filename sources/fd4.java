@@ -1,7 +1,43 @@
 // default package
 
-/* compiled from: r8-map-id-f62e236920763c998eb624a0ee24bec0d616b5d14d253ce5ce80e1d3a8d76c43 */
+import android.os.IBinder;
+import android.os.RemoteException;
+import android.util.Log;
+import java.util.HashMap;
+import java.util.Map;
+
+/* compiled from: r8-map-id-a1fbd2bd6d1f506293aad2a8b3024b9d8b92e90e827b38a0958e3a1a37fff2c9 */
 /* loaded from: classes.dex */
-public interface fd4 {
-    void a();
+public final class fd4 {
+    public final HashMap a;
+
+    public fd4(byte b) {
+        switch (b) {
+            case 1:
+                this.a = new HashMap();
+                break;
+            default:
+                this.a = new HashMap();
+                break;
+        }
+    }
+
+    public final void a(IBinder iBinder) {
+        synchronized (this.a) {
+            if (iBinder != null) {
+                iBinder.queryLocalInterface("com.google.android.gms.wearable.internal.IWearableService");
+            }
+            new ote();
+            for (Map.Entry entry : this.a.entrySet()) {
+                if (entry.getValue() != null) {
+                    throw new ClassCastException();
+                }
+                try {
+                    throw null;
+                } catch (RemoteException unused) {
+                    Log.w("WearableClient", "onPostInitHandler: Didn't add: " + String.valueOf(entry.getKey()) + "/null");
+                }
+            }
+        }
+    }
 }

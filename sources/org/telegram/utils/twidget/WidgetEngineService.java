@@ -21,27 +21,27 @@ import java.util.concurrent.TimeUnit;
 import java.util.zip.ZipFile;
 import org.telegram.tgnet.TLObject;
 
-/* compiled from: r8-map-id-f62e236920763c998eb624a0ee24bec0d616b5d14d253ce5ce80e1d3a8d76c43 */
+/* compiled from: r8-map-id-a1fbd2bd6d1f506293aad2a8b3024b9d8b92e90e827b38a0958e3a1a37fff2c9 */
 /* loaded from: classes.dex */
 public class WidgetEngineService extends Service {
     public static volatile String b;
     public static String c;
-    public static final ThreadPoolExecutor d = new ThreadPoolExecutor(1, 1, 0, TimeUnit.MILLISECONDS, new LinkedBlockingQueue(), new h30((byte) 11));
+    public static final ThreadPoolExecutor d = new ThreadPoolExecutor(1, 1, 0, TimeUnit.MILLISECONDS, new LinkedBlockingQueue(), new u30((byte) 11));
     public static volatile boolean e;
     public static boolean f;
     public static volatile boolean h;
     public final n a = new n(this);
 
-    /* compiled from: r8-map-id-f62e236920763c998eb624a0ee24bec0d616b5d14d253ce5ce80e1d3a8d76c43 */
+    /* compiled from: r8-map-id-a1fbd2bd6d1f506293aad2a8b3024b9d8b92e90e827b38a0958e3a1a37fff2c9 */
     public static final class Forked extends WidgetEngineService {
     }
 
-    public static byte[] c(lyb lybVar, String str) {
+    public static byte[] c(ezb ezbVar, String str) {
         if (str.contains("..") || str.startsWith("/")) {
-            te6.i("Invalid bundle path");
+            of6.i("Invalid bundle path");
             return null;
         }
-        InputStream i = lybVar.i("WidgetJS/".concat(str));
+        InputStream i = ezbVar.i("WidgetJS/".concat(str));
         try {
             ByteArrayOutputStream byteArrayOutputStream = new ByteArrayOutputStream();
             byte[] bArr = new byte[TLObject.FLAG_14];
@@ -97,12 +97,12 @@ public class WidgetEngineService extends Service {
     public static void e(String str) {
         SystemClock.uptimeMillis();
         if (!WidgetSandboxNative.available()) {
-            rmb.g("libtwidget is missing");
+            knb.g("libtwidget is missing");
             return;
         }
         ZipFile zipFile = new ZipFile(str);
         try {
-            f(new lyb(zipFile, (byte) 21));
+            f(new ezb(zipFile, (byte) 21));
             zipFile.close();
             String[] strArr = {"WidgetEngineBackend", "WidgetSandboxBackend", "WidgetSandboxIntl", "WidgetPng", "IWidgetEngine$Stub", "IWidgetEngineCallback$Stub$Proxy"};
             for (int i = 0; i < 6; i++) {
@@ -118,10 +118,10 @@ public class WidgetEngineService extends Service {
     /* JADX INFO: Access modifiers changed from: private */
     public static native void exitNow(int i);
 
-    public static synchronized String f(lyb lybVar) {
+    public static synchronized String f(ezb ezbVar) {
         String[] strArr;
         int i;
-        lyb lybVar2 = lybVar;
+        ezb ezbVar2 = ezbVar;
         synchronized (WidgetEngineService.class) {
             String str = c;
             if (str != null) {
@@ -129,9 +129,9 @@ public class WidgetEngineService extends Service {
             }
             try {
                 try {
-                    InputStream i2 = lybVar2.i("manifest.txt");
+                    InputStream i2 = ezbVar2.i("manifest.txt");
                     try {
-                        String a = q6d.a(i2);
+                        String a = p7d.a(i2);
                         i2.close();
                         String[] split = a.split("\n");
                         int length = split.length;
@@ -146,7 +146,7 @@ public class WidgetEngineService extends Service {
                                 i = length;
                             } else {
                                 String[] split2 = str2.split(" ", 2);
-                                byte[] c2 = c(lybVar2, split2[1]);
+                                byte[] c2 = c(ezbVar2, split2[1]);
                                 StringBuilder sb = new StringBuilder();
                                 byte[] digest = MessageDigest.getInstance("SHA-256").digest(c2);
                                 int length2 = digest.length;
@@ -177,7 +177,7 @@ public class WidgetEngineService extends Service {
                                 }
                             }
                             i3++;
-                            lybVar2 = lybVar;
+                            ezbVar2 = ezbVar;
                             split = strArr;
                             length = i;
                         }
@@ -218,10 +218,10 @@ public class WidgetEngineService extends Service {
                 f = true;
                 h = !z;
                 SystemClock.uptimeMillis();
-                dod.a();
+                dpd.a();
                 d.prestartCoreThread();
                 try {
-                    f(new lyb(assets, (byte) 22));
+                    f(new ezb(assets, (byte) 22));
                 } catch (RuntimeException e2) {
                     Log.e("WidgetEngine", "bundles", e2);
                 }
@@ -253,7 +253,7 @@ public class WidgetEngineService extends Service {
         if (WidgetSandboxNative.available()) {
             SystemClock.uptimeMillis();
         } else {
-            rmb.g("libtwidget is missing");
+            knb.g("libtwidget is missing");
         }
     }
 

@@ -1,22 +1,27 @@
 // default package
 
-import android.os.SystemClock;
+/* compiled from: r8-map-id-a1fbd2bd6d1f506293aad2a8b3024b9d8b92e90e827b38a0958e3a1a37fff2c9 */
+/* loaded from: classes2.dex */
+public final /* synthetic */ class xb4 implements Runnable {
+    public final /* synthetic */ byte a;
+    public final /* synthetic */ hc4 b;
 
-/* compiled from: r8-map-id-f62e236920763c998eb624a0ee24bec0d616b5d14d253ce5ce80e1d3a8d76c43 */
-/* loaded from: classes.dex */
-public final class xb4 implements hq4 {
-    @Override // hq4
-    public final void a() {
-        bc4.b = SystemClock.elapsedRealtime();
+    public /* synthetic */ xb4(hc4 hc4Var, byte b) {
+        this.a = b;
+        this.b = hc4Var;
     }
 
-    @Override // hq4
-    public final void b() {
-        long elapsedRealtime = SystemClock.elapsedRealtime();
-        long j = bc4.b;
-        if (j != 0 && elapsedRealtime - j > 300000) {
-            bc4.c = elapsedRealtime;
+    @Override // java.lang.Runnable
+    public final void run() {
+        byte b = this.a;
+        hc4 hc4Var = this.b;
+        switch (b) {
+            case 0:
+                hc4Var.v();
+                break;
+            default:
+                hc4Var.requestLayout();
+                break;
         }
-        bc4.b = 0L;
     }
 }

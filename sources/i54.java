@@ -1,23 +1,27 @@
 // default package
 
-import java.util.regex.Pattern;
+import android.content.Context;
+import android.view.View;
 
-/* compiled from: r8-map-id-f62e236920763c998eb624a0ee24bec0d616b5d14d253ce5ce80e1d3a8d76c43 */
-/* loaded from: classes.dex */
-public final class i54 extends vs5 {
-    public static final Pattern e = Pattern.compile("^&(?:#x[a-f0-9]{1,6}|#[0-9]{1,7}|[a-z][a-z0-9]{1,31});", 2);
+/* compiled from: r8-map-id-a1fbd2bd6d1f506293aad2a8b3024b9d8b92e90e827b38a0958e3a1a37fff2c9 */
+/* loaded from: classes2.dex */
+public final class i54 extends bec {
+    public static final /* synthetic */ int b = 0;
 
-    @Override // vs5
-    public final em6 b() {
-        String a = a(e);
-        if (a != null) {
-            return e(dl5.a(a));
-        }
-        return null;
+    static {
+        bec.h(new i54());
     }
 
-    @Override // vs5
-    public final char c() {
-        return '&';
+    @Override // bec
+    public final void b(View view, cec cecVar, boolean z, lfc lfcVar, qfc qfcVar) {
+        j54 j54Var = (j54) view;
+        j54Var.n = (qic) cecVar.H;
+        j54Var.r = cecVar;
+        j54Var.b(cecVar.A, false);
+    }
+
+    @Override // bec
+    public final View d(Context context, mc9 mc9Var, int i, stb stbVar) {
+        return new j54(context, stbVar);
     }
 }

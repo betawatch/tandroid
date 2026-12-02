@@ -1,43 +1,44 @@
 // default package
 
-import org.telegram.messenger.voip.ConferenceCall;
-import org.telegram.tgnet.TLObject;
-import org.telegram.tgnet.TLRPC;
+import android.graphics.Bitmap;
+import android.graphics.BitmapShader;
+import android.graphics.Canvas;
+import android.graphics.ComposeShader;
+import android.graphics.Matrix;
+import android.graphics.Paint;
+import android.graphics.PorterDuff;
+import android.graphics.Shader;
 
-/* compiled from: r8-map-id-f62e236920763c998eb624a0ee24bec0d616b5d14d253ce5ce80e1d3a8d76c43 */
-/* loaded from: classes.dex */
-public final /* synthetic */ class ss2 implements Runnable {
-    public final /* synthetic */ byte a;
-    public final /* synthetic */ ConferenceCall b;
-    public final /* synthetic */ long c;
-    public final /* synthetic */ TLObject d;
-    public final /* synthetic */ TLRPC.TL_error e;
+/* compiled from: r8-map-id-a1fbd2bd6d1f506293aad2a8b3024b9d8b92e90e827b38a0958e3a1a37fff2c9 */
+/* loaded from: classes3.dex */
+public final class ss2 extends ps2 {
+    public final dia d;
+    public final dia e;
 
-    public /* synthetic */ ss2(ConferenceCall conferenceCall, long j, TLObject tLObject, TLRPC.TL_error tL_error, byte b) {
-        this.a = b;
-        this.b = conferenceCall;
-        this.c = j;
-        this.d = tLObject;
-        this.e = tL_error;
+    public ss2() {
+        super((byte) 0);
+        Shader.TileMode tileMode = Shader.TileMode.CLAMP;
+        this.d = new dia(tileMode);
+        this.e = new dia(tileMode);
     }
 
-    @Override // java.lang.Runnable
-    public final void run() {
-        byte b = this.a;
-        TLRPC.TL_error tL_error = this.e;
-        TLObject tLObject = this.d;
-        long j = this.c;
-        ConferenceCall conferenceCall = this.b;
-        switch (b) {
-            case 0:
-                conferenceCall.lambda$pull_outbound$5(j, tLObject, tL_error);
-                break;
-            case 1:
-                conferenceCall.lambda$kick$12(j, tLObject, tL_error);
-                break;
-            default:
-                conferenceCall.lambda$updateParticipants$10(j, tLObject, tL_error);
-                break;
+    @Override // f2d
+    public final void F(Canvas canvas, t1d t1dVar) {
+        Paint paint = (Paint) this.a;
+        boolean f = f(t1dVar.k, t1dVar);
+        Bitmap bitmap = t1dVar.h;
+        dia diaVar = this.d;
+        boolean c = f | diaVar.c(bitmap);
+        Bitmap d = t1dVar.d();
+        dia diaVar2 = this.e;
+        boolean c2 = c | diaVar2.c(d);
+        BitmapShader bitmapShader = diaVar.d;
+        Matrix matrix = t1dVar.c;
+        bitmapShader.setLocalMatrix(matrix);
+        diaVar2.d.setLocalMatrix(matrix);
+        if (c2 || paint.getShader() == null) {
+            paint.setShader(new ComposeShader(diaVar.d, new ComposeShader(diaVar2.d, ((dia) this.b).d, PorterDuff.Mode.DST_IN), PorterDuff.Mode.SRC_OVER));
         }
+        c(canvas, t1dVar);
     }
 }

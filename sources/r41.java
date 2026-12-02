@@ -1,158 +1,61 @@
 // default package
 
-import android.app.Activity;
-import android.content.Context;
-import java.util.WeakHashMap;
-import org.telegram.ui.ActionBar.e;
+import android.util.Log;
+import java.util.ArrayDeque;
+import java.util.Arrays;
+import java.util.Iterator;
 
-/* compiled from: r8-map-id-f62e236920763c998eb624a0ee24bec0d616b5d14d253ce5ce80e1d3a8d76c43 */
-/* loaded from: classes2.dex */
-public final class r41 extends j22 {
-    public final /* synthetic */ byte N4;
-    public final /* synthetic */ Object O4;
+/* compiled from: r8-map-id-a1fbd2bd6d1f506293aad2a8b3024b9d8b92e90e827b38a0958e3a1a37fff2c9 */
+/* loaded from: classes.dex */
+public final class r41 implements AutoCloseable {
+    public final String[] a;
+    public final ArrayDeque b;
 
-    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
-    public r41(Context context, e eVar, atb atbVar, no1 no1Var) {
-        super(context, eVar, false, false, true, atbVar);
-        this.N4 = (byte) 2;
-        this.O4 = no1Var;
-    }
-
-    @Override // j22, jy
-    public final void d() {
-        int i;
-        int i2;
-        byte b = this.N4;
-        Object obj = this.O4;
-        switch (b) {
-            case 0:
-                s41 s41Var = (s41) obj;
-                r41 r41Var = s41Var.M;
-                if (r41Var != null && r41Var.isShowing()) {
-                    Activity parentActivity = s41Var.getParentActivity();
-                    i = ((e) s41Var).classGuid;
-                    gl.W2(parentActivity, i);
+    public r41(Object obj, String str, ArrayDeque arrayDeque) {
+        this.b = arrayDeque;
+        if (obj != null) {
+            arrayDeque.addFirst(new q41(obj, str));
+            if (Log.isLoggable("CarApp.Bun", 2)) {
+                int min = Math.min(arrayDeque.size(), 11);
+                String[] strArr = this.a;
+                if (strArr == null) {
+                    strArr = new String[12];
+                    this.a = strArr;
                 }
-                super.d();
-                break;
-            case 1:
-                ov1 ov1Var = (ov1) obj;
-                r41 r41Var2 = ov1Var.Y1;
-                if (r41Var2 != null && (r41Var2.isShowing() || this.D1)) {
-                    Activity parentActivity2 = ov1Var.getParentActivity();
-                    i2 = ((e) ov1Var).classGuid;
-                    gl.W2(parentActivity2, i2);
+                String str2 = strArr[min];
+                if (str2 == null) {
+                    char[] cArr = new char[min];
+                    Arrays.fill(cArr, ' ');
+                    String str3 = new String(cArr);
+                    str2 = min == 11 ? str3.concat("...") : str3;
+                    this.a[min] = str2;
                 }
-                super.d();
-                ov1Var.ia(false, true);
-                cu1 cu1Var = ov1Var.m1;
-                if (cu1Var != null) {
-                    WeakHashMap weakHashMap = pmc.a;
-                    fmc.c(cu1Var);
-                    break;
-                }
-                break;
-            case 2:
-                super.d();
-                no1 no1Var = (no1) obj;
-                if (no1Var != null) {
-                    no1Var.run();
-                    break;
-                }
-                break;
-            default:
-                super.d();
-                break;
+                Log.v("CarApp.Bun", str2.concat(t41.i(obj.getClass()) + " " + str));
+            }
         }
     }
 
-    @Override // jy
-    public final void p() {
-        int i;
-        int i2;
-        as1 as1Var;
-        byte b = this.N4;
-        Object obj = this.O4;
-        switch (b) {
-            case 0:
-                s41 s41Var = (s41) obj;
-                r41 r41Var = s41Var.M;
-                if (r41Var != null) {
-                    r41Var.u(false, false);
-                }
-                r41 r41Var2 = s41Var.M;
-                if (r41Var2 != null && r41Var2.isShowing()) {
-                    Activity parentActivity = s41Var.getParentActivity();
-                    i = ((e) s41Var).classGuid;
-                    gl.W2(parentActivity, i);
-                    break;
-                }
+    public final String a() {
+        StringBuilder sb = new StringBuilder();
+        ArrayDeque arrayDeque = this.b;
+        int min = Math.min(arrayDeque.size(), 8);
+        Iterator descendingIterator = arrayDeque.descendingIterator();
+        while (descendingIterator.hasNext()) {
+            int i = min - 1;
+            if (min <= 0) {
                 break;
-            case 1:
-                ov1 ov1Var = (ov1) obj;
-                boolean z = this.D1;
-                boolean Y = this.H1.Y();
-                if (!Y) {
-                    ov1Var.S3 = false;
-                    as1 as1Var2 = ov1Var.a0;
-                    if (as1Var2 != null) {
-                        if (!z) {
-                            as1Var2.V();
-                        }
-                        if (ov1Var.a0.getEditField() != null) {
-                            ov1Var.a0.getEditField().clearFocus();
-                        }
-                    }
-                }
-                if (!z) {
-                    r41 r41Var3 = ov1Var.Y1;
-                    if (r41Var3 != null) {
-                        r41Var3.u(false, false);
-                    }
-                    if (Y && (as1Var = ov1Var.a0) != null && as1Var.getEditField() != null) {
-                        ov1Var.a0.getEditField().requestFocus();
-                    }
-                    r41 r41Var4 = ov1Var.Y1;
-                    if (r41Var4 != null && r41Var4.isShowing()) {
-                        Activity parentActivity2 = ov1Var.getParentActivity();
-                        i2 = ((e) ov1Var).classGuid;
-                        gl.W2(parentActivity2, i2);
-                    }
-                    ov1Var.ia(false, false);
-                    cu1 cu1Var = ov1Var.m1;
-                    if (cu1Var != null) {
-                        WeakHashMap weakHashMap = pmc.a;
-                        fmc.c(cu1Var);
-                        break;
-                    }
-                }
-                break;
-            case 3:
-                ya8 ya8Var = (ya8) obj;
-                r41 r41Var5 = ya8Var.y2;
-                if (r41Var5 != null) {
-                    r41Var5.u(false, false);
-                }
-                q98 q98Var = ya8Var.R1;
-                if (q98Var != null && q98Var.getEditField() != null) {
-                    ya8Var.R1.getEditField().requestFocus();
-                    break;
-                }
-                break;
+            }
+            sb.append(((q41) descendingIterator.next()).a());
+            min = i;
         }
+        if (descendingIterator.hasNext()) {
+            sb.append("[...]");
+        }
+        return sb.toString();
     }
 
-    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
-    public /* synthetic */ r41(e eVar, Activity activity, e eVar2, atb atbVar, byte b) {
-        super(activity, eVar2, false, false, true, atbVar);
-        this.N4 = b;
-        this.O4 = eVar;
-    }
-
-    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
-    public r41(ya8 ya8Var, Context context, d73 d73Var) {
-        super(context, null, false, false, true, d73Var);
-        this.N4 = (byte) 3;
-        this.O4 = ya8Var;
+    @Override // java.lang.AutoCloseable
+    public final void close() {
+        this.b.removeFirst();
     }
 }

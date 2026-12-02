@@ -1,44 +1,64 @@
 // default package
 
-import java.util.HashMap;
+import org.telegram.tgnet.TLRPC;
 
-/* compiled from: r8-map-id-f62e236920763c998eb624a0ee24bec0d616b5d14d253ce5ce80e1d3a8d76c43 */
-/* loaded from: classes.dex */
-public final class mac {
-    public final db0 a;
-    public final String b;
-    public final v44 c;
-    public final d8c d;
-    public final nac e;
+/* compiled from: r8-map-id-a1fbd2bd6d1f506293aad2a8b3024b9d8b92e90e827b38a0958e3a1a37fff2c9 */
+/* loaded from: classes2.dex */
+public final /* synthetic */ class mac implements jic {
+    public final /* synthetic */ byte a;
+    public final /* synthetic */ zac b;
+    public final /* synthetic */ nic c;
+    public final /* synthetic */ boolean d;
+    public final /* synthetic */ int e;
+    public final /* synthetic */ String f;
+    public final /* synthetic */ long g;
 
-    public mac(db0 db0Var, String str, v44 v44Var, d8c d8cVar, nac nacVar) {
-        this.a = db0Var;
-        this.b = str;
-        this.c = v44Var;
-        this.d = d8cVar;
-        this.e = nacVar;
+    public /* synthetic */ mac(zac zacVar, nic nicVar, boolean z, int i, String str, long j, byte b) {
+        this.a = b;
+        this.b = zacVar;
+        this.c = nicVar;
+        this.d = z;
+        this.e = i;
+        this.f = str;
+        this.g = j;
     }
 
-    public final void a(z90 z90Var, oac oacVar) {
-        d8c d8cVar = this.d;
-        if (d8cVar == null) {
-            u5d.j("Null transformer");
-            return;
+    @Override // jic
+    public final void a(Object obj, Object obj2) {
+        byte b = this.a;
+        long j = this.g;
+        String str = this.f;
+        int i = this.e;
+        boolean z = this.d;
+        nic nicVar = this.c;
+        zac zacVar = this.b;
+        switch (b) {
+            case 0:
+                String str2 = (String) obj;
+                Boolean bool = (Boolean) obj2;
+                if (str2 == null) {
+                    zacVar.K(j, false);
+                    es7.e().k(es7.S4, 1, pf6.M0(bool.booleanValue() ? 2131743588 : 2131743587, null));
+                    break;
+                } else {
+                    TLRPC.TL_textWithEntities tL_textWithEntities = new TLRPC.TL_textWithEntities();
+                    tL_textWithEntities.text = str2;
+                    nicVar.a(Boolean.valueOf(z), Integer.valueOf(i), tL_textWithEntities, str);
+                    break;
+                }
+            default:
+                String str3 = (String) obj;
+                Boolean bool2 = (Boolean) obj2;
+                if (str3 == null) {
+                    zacVar.K(j, false);
+                    es7.e().k(es7.S4, 1, pf6.M0(bool2.booleanValue() ? 2131743588 : 2131743587, null));
+                    break;
+                } else {
+                    TLRPC.TL_textWithEntities tL_textWithEntities2 = new TLRPC.TL_textWithEntities();
+                    tL_textWithEntities2.text = str3;
+                    nicVar.a(Boolean.valueOf(z), Integer.valueOf(i), tL_textWithEntities2, str);
+                    break;
+                }
         }
-        nac nacVar = this.e;
-        xd3 xd3Var = nacVar.c;
-        db0 b = this.a.b(z90Var.c);
-        aa0 aa0Var = new aa0();
-        aa0Var.h = new HashMap();
-        aa0Var.f = Long.valueOf(nacVar.a.e());
-        aa0Var.g = Long.valueOf(nacVar.b.e());
-        aa0Var.a = this.b;
-        aa0Var.e = new r44(this.c, (byte[]) d8cVar.apply(z90Var.b));
-        aa0Var.c = z90Var.a;
-        ta0 ta0Var = z90Var.d;
-        if (ta0Var != null) {
-            aa0Var.d = ta0Var.a;
-        }
-        xd3Var.b.execute(new po1(xd3Var, b, oacVar, aa0Var.b(), (byte) 12));
     }
 }

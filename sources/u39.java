@@ -1,116 +1,173 @@
 // default package
 
-import android.app.Activity;
 import android.content.Context;
-import android.graphics.Canvas;
-import android.graphics.Paint;
-import android.graphics.RectF;
-import android.view.View;
-import android.widget.FrameLayout;
-import android.widget.HorizontalScrollView;
+import android.graphics.Bitmap;
+import android.graphics.Color;
+import android.widget.ImageView;
 import android.widget.LinearLayout;
-import java.util.ArrayList;
-import org.telegram.tgnet.TLRPC;
+import android.widget.ScrollView;
+import android.widget.TextView;
+import java.util.HashMap;
+import org.telegram.messenger.beta.R;
 
-/* compiled from: r8-map-id-f62e236920763c998eb624a0ee24bec0d616b5d14d253ce5ce80e1d3a8d76c43 */
+/* compiled from: r8-map-id-a1fbd2bd6d1f506293aad2a8b3024b9d8b92e90e827b38a0958e3a1a37fff2c9 */
 /* loaded from: classes2.dex */
-public final class u39 extends HorizontalScrollView {
-    public wc8 a;
-    public e49 b;
-    public final stb c;
-    public final Paint d;
-    public int e;
-    public float f;
-    public final /* synthetic */ j49 h;
+public class u39 extends ky0 {
+    public final Bitmap h1;
+    public final TextView i1;
+    public final TextView j1;
+    public final TextView k1;
+    public final int l1;
+    public final o79 m1;
+    public boolean n1;
+    public int o1;
 
     /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
-    public u39(j49 j49Var, Activity activity) {
-        super(activity);
-        this.h = j49Var;
-        Paint paint = new Paint(1);
-        this.d = paint;
-        this.e = -1;
-        this.f = Float.NaN;
-        setHorizontalScrollBarEnabled(false);
-        setOverScrollMode(2);
-        setFillViewport(true);
-        setWillNotDraw(false);
-        stb stbVar = new stb((byte) 12, activity, this);
-        this.c = stbVar;
-        stbVar.setOrientation(0);
-        stbVar.setGravity(16);
-        stbVar.setPadding(gl.M(3.0f), 0, gl.M(3.0f), 0);
-        addView(stbVar, new FrameLayout.LayoutParams(-2, -1));
-        paint.setColor(1560281087);
+    public u39(Context context, String str, String str2, String str3, boolean z) {
+        super(1, (stb) null, context, false);
+        Bitmap bitmap;
+        byte b = 1;
+        F();
+        this.O = str;
+        this.P = true;
+        b51 b51Var = new b51(context, (byte) 4);
+        b51Var.setScaleType(ImageView.ScaleType.FIT_XY);
+        b51Var.setOutlineProvider(new fj((byte) 12));
+        b51Var.setClipToOutline(true);
+        LinearLayout linearLayout = new LinearLayout(context);
+        linearLayout.setOrientation(1);
+        linearLayout.setPadding(0, ol.M(16.0f), 0, 0);
+        Bitmap bitmap2 = this.h1;
+        try {
+            HashMap hashMap = new HashMap();
+            hashMap.put(l54.a, t64.c);
+            hashMap.put(l54.c, 0);
+            cqb cqbVar = new cqb((byte) 0);
+            bitmap = cqbVar.a(str2, 768, 768, hashMap, bitmap2, 1.0f, -1, -16777216);
+            this.l1 = cqbVar.e;
+        } catch (Exception e) {
+            ve4.g(e, true);
+            bitmap = null;
+        }
+        this.h1 = bitmap;
+        b51Var.setImageBitmap(bitmap);
+        o79 o79Var = new o79(context);
+        this.m1 = o79Var;
+        o79Var.setScaleType(ImageView.ScaleType.FIT_CENTER);
+        o79Var.setBackgroundColor(-1);
+        a58 a58Var = new a58(this, context, b51Var);
+        a58Var.addView(b51Var, tye.c(-1.0f, -1));
+        a58Var.addView(o79Var, tye.e(60, 60, 17));
+        linearLayout.addView(a58Var, tye.t(es7.w3, es7.w3, 1, 30, 0, 30, 0));
+        TextView textView = new TextView(context);
+        this.i1 = textView;
+        textView.setTextSize(1, 14.0f);
+        textView.setText(str3);
+        textView.setGravity(1);
+        linearLayout.addView(textView, tye.d(-1, -2.0f, 0, 40.0f, 8.0f, 40.0f, 8.0f));
+        TextView textView2 = new TextView(context);
+        this.j1 = textView2;
+        textView2.setPadding(ol.M(34.0f), 0, ol.M(34.0f), 0);
+        textView2.setGravity(17);
+        textView2.setTextSize(1, 14.0f);
+        textView2.setTypeface(ol.o());
+        textView2.setText(pf6.M0(2131745163, null));
+        textView2.setOnClickListener(new w29(this, context, b));
+        linearLayout.addView(textView2, tye.t(-1, 48, 80, 16, 15, 16, 3));
+        if (z) {
+            TextView textView3 = new TextView(context);
+            this.k1 = textView3;
+            textView3.setPadding(ol.M(34.0f), 0, ol.M(34.0f), 0);
+            textView3.setGravity(17);
+            textView3.setTextSize(1, 14.0f);
+            textView3.setText(pf6.M0(2131745173, null));
+            textView3.setOnClickListener(new w29(str2, context, (byte) 2));
+            linearLayout.addView(textView3, tye.t(-1, 48, 80, 16, 3, 16, 16));
+        }
+        updateColors();
+        ScrollView scrollView = new ScrollView(context);
+        scrollView.addView(linearLayout);
+        this.N = scrollView;
     }
 
-    public final void a(int i, boolean z) {
-        if (i == this.e || i < 0) {
-            return;
-        }
-        stb stbVar = this.c;
-        if (i < stbVar.getChildCount()) {
-            this.e = i;
-            if (!z) {
-                this.f = Float.NaN;
+    @Override // ky0
+    public final void l0() {
+        super.l0();
+        try {
+            int i = xtb.Ji;
+            int v0 = xtb.v0(i, this.H0) * 31;
+            int i2 = xtb.Fi;
+            int v02 = (xtb.v0(i2, this.H0) * 17) + v0;
+            int i3 = xtb.Hi;
+            int v03 = (xtb.v0(i3, this.H0) * 13) + v02;
+            int i4 = xtb.i6;
+            int v04 = (xtb.v0(i4, this.H0) * 7) + v03;
+            int i5 = xtb.y6;
+            int v05 = (xtb.v0(i5, this.H0) * 5) + v04;
+            int i6 = xtb.G6;
+            int v06 = (xtb.v0(i6, this.H0) * 3) + v05;
+            int i7 = xtb.h5;
+            int v07 = v06 + xtb.v0(i7, this.H0);
+            if (this.n1 && v07 == this.o1) {
+                return;
             }
-            View childAt = stbVar.getChildAt(i);
-            int left = childAt.getLeft() - gl.M(30.0f);
-            int M = gl.M(30.0f) + childAt.getRight();
-            if (left >= getScrollX()) {
-                if (M > getWidth() + getScrollX()) {
-                    if (z) {
-                        smoothScrollTo(M - getWidth(), 0);
-                    } else {
-                        scrollTo(M - getWidth(), 0);
-                    }
-                }
-            } else if (z) {
-                smoothScrollTo(left, 0);
-            } else {
-                scrollTo(left, 0);
+            this.n1 = true;
+            this.o1 = v07;
+            TextView textView = this.j1;
+            if (textView != null) {
+                textView.setTextColor(xtb.v0(i, this.H0));
+                xtb.F1(textView.getBackground(), xtb.v0(i2, this.H0), false);
+                xtb.F1(textView.getBackground(), xtb.v0(i3, this.H0), true);
             }
-            stbVar.invalidate();
+            TextView textView2 = this.k1;
+            if (textView2 != null) {
+                textView2.setTextColor(xtb.v0(i2, this.H0));
+                xtb.F1(textView2.getBackground(), lo2.o(xtb.v0(i2, this.H0), Math.min(es7.d4, Color.alpha(xtb.v0(i4, this.H0)) << 1)), true);
+            }
+            TextView textView3 = this.i1;
+            if (textView3 != null) {
+                textView3.setTextColor(xtb.v0(i5, this.H0));
+            }
+            cy0 cy0Var = this.k0;
+            if (cy0Var != null) {
+                cy0Var.setTextColor(xtb.v0(i6, this.H0));
+            }
+            o0(xtb.v0(i7, this.H0));
+        } catch (Exception e) {
+            ve4.g(e, true);
         }
     }
 
-    @Override // android.widget.HorizontalScrollView, android.view.View
-    public final void draw(Canvas canvas) {
-        Canvas canvas2;
-        wc8 wc8Var = this.a;
-        if (wc8Var != null) {
-            canvas2 = canvas;
-            ((l49) wc8Var.b).k0(canvas2, (u39) wc8Var.c, getScrollX(), getWidth() + getScrollX(), getHeight());
-        } else {
-            canvas2 = canvas;
+    public final void updateColors() {
+        int v0 = xtb.v0(xtb.Ji, this.H0);
+        TextView textView = this.j1;
+        textView.setTextColor(v0);
+        int M = ol.M(24.0f);
+        int i = xtb.Fi;
+        int v02 = xtb.v0(i, this.H0);
+        int v03 = xtb.v0(xtb.Hi, this.H0);
+        textView.setBackground(xtb.i0(M, M, M, M, v02, v03, v03));
+        TextView textView2 = this.k1;
+        if (textView2 != null) {
+            textView2.setTextColor(xtb.v0(i, this.H0));
+            textView2.setBackground(xtb.f0(lo2.o(xtb.v0(i, this.H0), Math.min(es7.d4, Color.alpha(xtb.v0(xtb.i6, this.H0)) << 1)), 7, -1));
         }
-        super.draw(canvas2);
-        e49 e49Var = this.b;
-        if (e49Var != null) {
-            float scrollX = getScrollX();
-            float width = getWidth() + getScrollX();
-            float height = getHeight();
-            l49 l49Var = e49Var.a;
-            RectF rectF = l49Var.q0;
-            float f = l49Var.b0;
-            rectF.set(scrollX + f, 0.0f + l49Var.c0, width - f, height - l49Var.d0);
-            l49Var.p0.a(rectF.height() / 2.0f, 1.0f, 0, canvas2, rectF);
+        int i2 = xtb.y6;
+        int v04 = xtb.v0(i2, this.H0);
+        TextView textView3 = this.i1;
+        textView3.setTextColor(v04);
+        textView3.setTextColor(xtb.v0(i2, this.H0));
+        cy0 cy0Var = this.k0;
+        if (cy0Var != null) {
+            cy0Var.setTextColor(xtb.v0(xtb.G6, this.H0));
         }
+        o0(xtb.v0(xtb.h5, this.H0));
     }
 
-    public void setSections(ArrayList<s39> arrayList) {
-        stb stbVar = this.c;
-        stbVar.removeAllViews();
-        for (int i = 0; i < arrayList.size(); i++) {
-            s39 s39Var = arrayList.get(i);
-            Context context = getContext();
-            byte b = s39Var.a;
-            t39 t39Var = new t39(this.h, context, b, b == 2 ? (TLRPC.Document) s39Var.c.get(0) : null);
-            t39Var.setOnClickListener(new w0(this, i, (byte) 21));
-            t39Var.setContentDescription(s39Var.b);
-            stbVar.addView(t39Var, new LinearLayout.LayoutParams(gl.M(34.0f), gl.M(30.0f)));
-        }
-        this.e = -1;
-        this.f = Float.NaN;
+    public final void y0() {
+        o79 o79Var = this.m1;
+        o79Var.setAutoRepeat(true);
+        o79Var.f(R.raw.qr_code_logo, 60, 60, null);
+        o79Var.d();
     }
 }

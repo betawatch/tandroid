@@ -1,26 +1,28 @@
 // default package
 
-import org.telegram.tgnet.TLObject;
+import java.io.IOException;
 
-/* compiled from: r8-map-id-f62e236920763c998eb624a0ee24bec0d616b5d14d253ce5ce80e1d3a8d76c43 */
+/* compiled from: r8-map-id-a1fbd2bd6d1f506293aad2a8b3024b9d8b92e90e827b38a0958e3a1a37fff2c9 */
 /* loaded from: classes.dex */
-public final class j93 extends ey2 {
-    public u93 a;
-    public jn7 b;
-    public /* synthetic */ Object c;
-    public final /* synthetic */ u93 d;
-    public int e;
+public class j93 extends IOException {
+    public final int a;
 
-    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
-    public j93(u93 u93Var, ey2 ey2Var) {
-        super(ey2Var);
-        this.d = u93Var;
+    public j93(int i) {
+        this.a = i;
     }
 
-    @Override // ag0
-    public final Object invokeSuspend(Object obj) {
-        this.c = obj;
-        this.e |= TLObject.FLAG_31;
-        return this.d.e(this);
+    public j93(Exception exc, int i) {
+        super(exc);
+        this.a = i;
+    }
+
+    public j93(String str, int i) {
+        super(str);
+        this.a = i;
+    }
+
+    public j93(String str, Exception exc, int i) {
+        super(str, exc);
+        this.a = i;
     }
 }

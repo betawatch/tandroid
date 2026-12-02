@@ -1,30 +1,270 @@
 // default package
 
-import android.animation.Animator;
-import android.animation.AnimatorListenerAdapter;
+import java.util.ArrayList;
+import java.util.HashMap;
+import org.telegram.tgnet.TLRPC;
 
-/* compiled from: r8-map-id-f62e236920763c998eb624a0ee24bec0d616b5d14d253ce5ce80e1d3a8d76c43 */
+/* compiled from: r8-map-id-a1fbd2bd6d1f506293aad2a8b3024b9d8b92e90e827b38a0958e3a1a37fff2c9 */
 /* loaded from: classes2.dex */
-public final class bi8 extends AnimatorListenerAdapter {
-    public final /* synthetic */ byte a;
-    public final /* synthetic */ ci8 b;
-
-    public /* synthetic */ bi8(ci8 ci8Var, byte b) {
-        this.a = b;
-        this.b = ci8Var;
+public class bi8 implements hi8 {
+    @Override // hi8
+    public CharSequence B(int i) {
+        return null;
     }
 
-    @Override // android.animation.AnimatorListenerAdapter, android.animation.Animator.AnimatorListener
-    public final void onAnimationEnd(Animator animator) {
-        byte b = this.a;
-        ci8 ci8Var = this.b;
-        switch (b) {
-            case 0:
-                ci8Var.a.n.setVisibility(8);
-                break;
-            default:
-                ci8Var.a.h.setVisibility(8);
-                break;
-        }
+    @Override // hi8
+    public int D(int i, pkc pkcVar) {
+        return -1;
+    }
+
+    @Override // hi8
+    public int G() {
+        return 0;
+    }
+
+    @Override // hi8
+    public boolean H() {
+        return true;
+    }
+
+    @Override // hi8
+    public boolean J() {
+        return false;
+    }
+
+    @Override // hi8
+    public boolean K() {
+        return this instanceof au1;
+    }
+
+    @Override // hi8
+    public ii8 M(t87 t87Var, TLRPC.FileLocation fileLocation, int i, boolean z, boolean z2) {
+        return null;
+    }
+
+    @Override // hi8
+    public boolean N() {
+        return true;
+    }
+
+    @Override // hi8
+    public boolean O() {
+        return false;
+    }
+
+    @Override // hi8
+    public boolean P() {
+        return false;
+    }
+
+    @Override // hi8
+    public boolean Q() {
+        return this instanceof dab;
+    }
+
+    @Override // hi8
+    public int R(Object obj) {
+        return -1;
+    }
+
+    @Override // hi8
+    public int S(int i) {
+        return -1;
+    }
+
+    @Override // hi8
+    public boolean T() {
+        return !(this instanceof vt1);
+    }
+
+    @Override // hi8
+    public final boolean U() {
+        return !(this instanceof xt1);
+    }
+
+    @Override // hi8
+    public t87 V() {
+        return null;
+    }
+
+    @Override // hi8
+    public long a() {
+        return 0L;
+    }
+
+    @Override // hi8
+    public boolean a0() {
+        return false;
+    }
+
+    @Override // hi8
+    public boolean b() {
+        return false;
+    }
+
+    @Override // hi8
+    public String c0() {
+        return null;
+    }
+
+    @Override // hi8
+    public ArrayList d() {
+        return null;
+    }
+
+    @Override // hi8
+    public CharSequence d0(int i) {
+        return null;
+    }
+
+    @Override // hi8
+    public boolean h() {
+        return !(this instanceof vt1);
+    }
+
+    @Override // hi8
+    public boolean i() {
+        return false;
+    }
+
+    @Override // hi8
+    public gr5 k(int i) {
+        return null;
+    }
+
+    @Override // hi8
+    public boolean l() {
+        return false;
+    }
+
+    @Override // hi8
+    public boolean o() {
+        return false;
+    }
+
+    @Override // hi8
+    public boolean p() {
+        return false;
+    }
+
+    @Override // hi8
+    public boolean q() {
+        return false;
+    }
+
+    @Override // hi8
+    public boolean s() {
+        return !(this instanceof ra2);
+    }
+
+    @Override // hi8
+    public boolean t() {
+        return !(this instanceof v62);
+    }
+
+    @Override // hi8
+    public HashMap u() {
+        return null;
+    }
+
+    @Override // hi8
+    public boolean v() {
+        return false;
+    }
+
+    @Override // hi8
+    public boolean w(int i) {
+        return false;
+    }
+
+    @Override // hi8
+    public int x() {
+        return -1;
+    }
+
+    @Override // hi8
+    public boolean y() {
+        return !(this instanceof n12);
+    }
+
+    @Override // hi8
+    public boolean z() {
+        return false;
+    }
+
+    @Override // hi8
+    public void A(int i) {
+    }
+
+    @Override // hi8
+    public void C() {
+    }
+
+    @Override // hi8
+    public void E(boolean z) {
+    }
+
+    @Override // hi8
+    public void F() {
+    }
+
+    @Override // hi8
+    public void I() {
+    }
+
+    @Override // hi8
+    public void W() {
+    }
+
+    @Override // hi8
+    public void X(int i) {
+    }
+
+    @Override // hi8
+    public void Y(bw1 bw1Var) {
+    }
+
+    @Override // hi8
+    public void Z(int i) {
+    }
+
+    @Override // hi8
+    public void b0(int i) {
+    }
+
+    @Override // hi8
+    public void c(pkc pkcVar) {
+    }
+
+    @Override // hi8
+    public void e() {
+    }
+
+    @Override // hi8
+    public void f(CharSequence charSequence) {
+    }
+
+    @Override // hi8
+    public void j() {
+    }
+
+    @Override // hi8
+    public void m() {
+    }
+
+    @Override // hi8
+    public void n() {
+    }
+
+    @Override // hi8
+    public void r() {
+    }
+
+    @Override // hi8
+    public void g(String str, String str2, boolean z) {
+    }
+
+    @Override // hi8
+    public void L(int i, pkc pkcVar, boolean z, int i2, int i3, boolean z2) {
     }
 }

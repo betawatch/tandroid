@@ -1,429 +1,350 @@
 // default package
 
-import android.app.Activity;
-import android.text.SpannableStringBuilder;
-import android.text.TextUtils;
+import android.graphics.Canvas;
+import android.graphics.Point;
+import android.graphics.drawable.Drawable;
+import android.text.Layout;
+import android.text.StaticLayout;
+import android.text.TextPaint;
+import android.view.MotionEvent;
 import android.view.View;
-import android.widget.FrameLayout;
-import android.widget.TextView;
-import java.util.ArrayList;
-import org.telegram.messenger.beta.R;
-import org.telegram.tgnet.ConnectionsManager;
+import java.util.HashSet;
+import org.telegram.messenger.MediaController;
 import org.telegram.tgnet.TLRPC;
-import org.telegram.ui.ActionBar.e;
-import org.telegram.ui.PremiumPreviewFragment;
 
-/* compiled from: r8-map-id-f62e236920763c998eb624a0ee24bec0d616b5d14d253ce5ce80e1d3a8d76c43 */
+/* compiled from: r8-map-id-a1fbd2bd6d1f506293aad2a8b3024b9d8b92e90e827b38a0958e3a1a37fff2c9 */
 /* loaded from: classes2.dex */
-public final class do8 extends FrameLayout {
-    public final u1 E;
-    public final ne0 F;
-    public final TextView G;
-    public final TextView H;
-    public final o51 I;
-    public final TextView J;
-    public boolean K;
+public final class do8 extends gg0 implements b4a, ks3, ptb {
+    public byte E;
+    public int F;
+    public int G;
+    public boolean H;
+    public StaticLayout I;
+    public int J;
+    public int K;
     public int L;
-    public int M;
-    public boolean N;
-    public boolean O;
-    public int P;
-    public boolean Q;
-    public boolean R;
-    public zn2 S;
-    public zn2 T;
-    public rk U;
-    public final zn2[] V;
-    public final ao8 W;
-    public final e a;
-    public final int b;
-    public final vec c;
-    public TLRPC.SearchPostsFlood d;
-    public final ArrayList e;
-    public int f;
-    public boolean h;
-    public final ArrayList n;
-    public int r;
-    public boolean s;
-    public boolean w;
-    public String x;
-    public final FrameLayout y;
+    public boolean f;
+    public t87 h;
+    public int n;
+    public TextPaint r;
+    public c4a s;
+    public f19 w;
+    public int x;
+    public int y;
 
-    public do8(Activity activity, e eVar) {
-        super(activity);
-        this.e = new ArrayList();
-        this.n = new ArrayList();
-        this.L = -1;
-        this.M = 0;
-        this.P = -1;
-        this.V = new zn2[1];
-        this.W = new ao8(this, (byte) 1);
-        this.a = eVar;
-        int currentAccount = eVar.getCurrentAccount();
-        this.b = currentAccount;
-        vec vecVar = new vec(activity, currentAccount, 0, false, new cn8(this, (byte) 2), new s38(this, (byte) 13), null, null);
-        this.c = vecVar;
-        vecVar.j(new pj1(this, eVar, (byte) 7));
-        addView(vecVar, vxe.e(-1, -1, or7.D1));
-        FrameLayout frameLayout = new FrameLayout(activity);
-        this.y = frameLayout;
-        u1 u1Var = new u1((byte) 7, activity, false);
-        this.E = u1Var;
-        u1Var.setOrientation(1);
-        frameLayout.addView(u1Var, vxe.d(-2, -2.0f, 17, 32.0f, 0.0f, 32.0f, 0.0f));
-        ne0 ne0Var = new ne0(activity);
-        this.F = ne0Var;
-        ne0Var.setVisibility(8);
-        u1Var.addView(ne0Var, vxe.t(or7.N1, or7.N1, 1, 0, 0, 0, 12));
-        TextView textView = new TextView(activity);
-        this.G = textView;
-        textView.setTextSize(1, 16.0f);
-        textView.setTypeface(gl.o());
-        textView.setGravity(17);
-        textView.setSingleLine(false);
-        textView.setMaxLines(4);
-        TextUtils.TruncateAt truncateAt = TextUtils.TruncateAt.END;
-        textView.setEllipsize(truncateAt);
-        u1Var.addView(textView, vxe.r(-2, -2, 1));
-        TextView textView2 = new TextView(activity);
-        this.H = textView2;
-        textView2.setTextSize(1, 14.0f);
-        textView2.setGravity(17);
-        textView2.setSingleLine(false);
-        textView2.setMaxLines(4);
-        textView2.setEllipsize(truncateAt);
-        u1Var.addView(textView2, vxe.t(-2, -2, 1, 0, 9, 0, 0));
-        o51 o51Var = new o51(null, activity, true);
-        o51Var.setRoundRadius(24);
-        this.I = o51Var;
-        u1Var.addView(o51Var, vxe.t(-1, 44, 7, 0, 19, 0, 0));
-        TextView textView3 = new TextView(activity);
-        this.J = textView3;
-        textView3.setTextSize(1, 12.0f);
-        textView3.setGravity(17);
-        u1Var.addView(textView3, vxe.k(0.0f, 11.0f, 0.0f, 0.0f, -1, -2));
-        addView(frameLayout, vxe.e(-1, -1, or7.D1));
-        vecVar.setHideIfEmpty(false);
-        vecVar.setEmptyView(frameLayout);
-        vecVar.X1 = true;
-        vecVar.Y1 = false;
-        c();
-        d();
+    @Override // ks3
+    public final void B(boolean z) {
+        v();
     }
 
-    public final void a(boolean z) {
-        long j;
-        TLRPC.SearchPostsFlood searchPostsFlood;
-        if (this.w) {
-            return;
-        }
-        boolean isEmpty = TextUtils.isEmpty(this.x);
-        if (isEmpty) {
-            if (this.h) {
-                return;
-            }
-        } else if (this.s || this.d == null) {
-            return;
-        }
-        this.w = true;
-        int i = this.b;
-        fg7 s1 = fg7.s1(i);
-        ConnectionsManager connectionsManager = ConnectionsManager.getInstance(i);
-        TLRPC.TL_channels_searchPosts tL_channels_searchPosts = new TLRPC.TL_channels_searchPosts();
-        tL_channels_searchPosts.flags |= 2;
-        tL_channels_searchPosts.query = this.x;
-        tL_channels_searchPosts.limit = 30;
-        if (isEmpty) {
-            ArrayList arrayList = this.e;
-            if (arrayList.isEmpty()) {
-                tL_channels_searchPosts.offset_peer = new TLRPC.TL_inputPeerEmpty();
-            } else {
-                z77 z77Var = (z77) m00.g(1, arrayList);
-                tL_channels_searchPosts.offset_rate = this.f;
-                tL_channels_searchPosts.offset_id = z77Var.L1();
-                tL_channels_searchPosts.offset_peer = s1.m1(z77Var.k.peer_id);
-            }
-        } else {
-            ArrayList arrayList2 = this.n;
-            if (arrayList2.isEmpty()) {
-                tL_channels_searchPosts.offset_peer = new TLRPC.TL_inputPeerEmpty();
-            } else {
-                z77 z77Var2 = (z77) m00.g(1, arrayList2);
-                tL_channels_searchPosts.offset_rate = this.r;
-                tL_channels_searchPosts.offset_id = z77Var2.L1();
-                tL_channels_searchPosts.offset_peer = s1.m1(z77Var2.k.peer_id);
-            }
-        }
-        if (!z || (searchPostsFlood = this.d) == null) {
-            j = 0;
-        } else {
-            tL_channels_searchPosts.flags |= 4;
-            j = searchPostsFlood.stars_amount;
-            tL_channels_searchPosts.allow_paid_stars = j;
-        }
-        this.L = connectionsManager.sendRequest(tL_channels_searchPosts, new p10(this, s1, isEmpty, tL_channels_searchPosts, z, j, connectionsManager), 1024);
-        d();
-        this.c.g3.O(true);
+    @Override // ks3
+    public final void O(String str) {
+        v();
     }
 
-    public final void b(String str) {
-        int i = this.P;
-        int i2 = this.b;
-        if (i >= 0) {
-            ConnectionsManager.getInstance(i2).cancelRequest(this.P, true);
-            this.P = -1;
+    @Override // b4a
+    public final void g(float f) {
+        t87 t87Var = this.h;
+        if (t87Var == null) {
+            return;
         }
-        if (!this.N) {
-            this.O = this.R && !(this.n.isEmpty() && this.s);
-        }
-        this.N = true;
-        TLRPC.TL_channels_checkSearchPostsFlood tL_channels_checkSearchPostsFlood = new TLRPC.TL_channels_checkSearchPostsFlood();
-        if (!TextUtils.isEmpty(str)) {
-            tL_channels_checkSearchPostsFlood.flags |= 1;
-            tL_channels_checkSearchPostsFlood.query = str;
-        }
-        this.P = ConnectionsManager.getInstance(i2).sendRequest(tL_channels_checkSearchPostsFlood, new l45(this, (byte) 18));
+        t87Var.b0 = f;
+        MediaController.y().j0(this.h, f);
     }
 
-    public final void c() {
-        this.y.setBackgroundColor(etb.w0(null, etb.d6, false));
-        this.G.setTextColor(etb.w0(null, etb.G6, false));
-        int i = etb.y6;
-        this.J.setTextColor(etb.w0(null, i, false));
-        this.H.setTextColor(etb.w0(null, i, false));
-        vec vecVar = this.c;
-        vecVar.setAdapter(null);
-        vecVar.setAdapter(vecVar.g3);
-        if (this.U != null) {
-            this.U = null;
-            d();
-        }
+    public final t87 getMessageObject() {
+        return this.h;
     }
 
-    public final void d() {
-        TLRPC.SearchPostsFlood searchPostsFlood;
-        ao8 ao8Var = this.W;
-        gl.r(ao8Var);
-        int i = this.b;
-        int currentTime = ConnectionsManager.getInstance(i).getCurrentTime();
-        boolean p = dgc.h(i).p();
-        TextView textView = this.H;
-        TextView textView2 = this.G;
-        ne0 ne0Var = this.F;
-        TextView textView3 = this.J;
-        final byte b = 1;
-        final byte b2 = 0;
-        o51 o51Var = this.I;
-        if (!p) {
-            ne0Var.setVisibility(8);
-            textView2.setText(ue6.M0(2131745428, null));
-            textView.setText(ue6.M0(2131745429, null));
-            o51Var.setVisibility(0);
-            o51Var.i(ue6.M0(2131745443, null), true, true);
-            o51Var.g(null, true);
-            o51Var.setOnClickListener(new View.OnClickListener(this) { // from class: bo8
-                public final /* synthetic */ do8 b;
+    @Override // ks3
+    public int getObserverTag() {
+        return this.L;
+    }
 
-                {
-                    this.b = this;
-                }
-
-                @Override // android.view.View.OnClickListener
-                public final void onClick(View view) {
-                    byte b3 = b2;
-                    do8 do8Var = this.b;
-                    switch (b3) {
-                        case 0:
-                            do8Var.a.presentFragment(new PremiumPreviewFragment(0, "search"));
-                            break;
-                        case 1:
-                            do8Var.I.setLoading(true);
-                            do8Var.a(true);
-                            break;
-                        default:
-                            do8Var.I.setLoading(true);
-                            do8Var.a(false);
-                            break;
-                    }
-                }
-            });
-            textView3.setVisibility(0);
-            textView3.setText(ue6.M0(2131745430, null));
-            return;
+    @Override // ks3
+    public final void h(long j, long j2) {
+        this.w.a(Math.min(1.0f, j / j2));
+        if (this.E != 3) {
+            v();
         }
-        boolean isEmpty = TextUtils.isEmpty(this.x);
-        ArrayList arrayList = this.n;
-        if (!isEmpty && arrayList.isEmpty() && this.s) {
-            if (ne0Var.getImageReceiver().T == null) {
-                ne0Var.setImageDrawable(new t69(R.raw.utyan_empty, gl.M(130.0f), gl.M(130.0f)));
-            }
-            ne0Var.setVisibility(0);
-            textView2.setText(ue6.M0(2131745432, null));
-            textView.setText(ue6.a0(null, null, 2131745431, TextUtils.ellipsize(this.x, textView.getPaint(), gl.M(100.0f), TextUtils.TruncateAt.END)));
-            o51Var.setVisibility(8);
-            textView3.setVisibility(8);
-            return;
-        }
-        final byte b3 = 2;
-        if (!TextUtils.isEmpty(this.x) && (searchPostsFlood = this.d) != null && (searchPostsFlood.flags & 2) != 0 && currentTime < searchPostsFlood.wait_till) {
-            ne0Var.setVisibility(8);
-            textView2.setText(ue6.M0(2131745436, null));
-            textView.setText(ue6.H(',', "SearchPostsLimitReachedText", this.d.total_daily));
-            int i2 = this.d.wait_till - currentTime;
-            int i3 = i2 / 3600;
-            int i4 = i2 - (i3 * 3600);
-            int i5 = i4 / 60;
-            int i6 = i4 - (i5 * 60);
-            o51Var.setVisibility(0);
-            o51Var.i(m4b.U0(ue6.H(',', "SearchPostsButtonPay", (int) this.d.stars_amount), 1.13f, this.V), true, true);
-            StringBuilder sb = new StringBuilder(i3 > 0 ? pp1.n(i3, ":") : "");
-            sb.append(i5 < 10 ? nm9.j(i5, "0") : Integer.valueOf(i5));
-            sb.append(":");
-            sb.append(i6 < 10 ? nm9.j(i6, "0") : Integer.valueOf(i6));
-            o51Var.g(ue6.a0(null, null, 2131745442, sb.toString()), true);
-            o51Var.e.r(false, true);
-            o51Var.setOnClickListener(new View.OnClickListener(this) { // from class: bo8
-                public final /* synthetic */ do8 b;
-
-                {
-                    this.b = this;
-                }
-
-                @Override // android.view.View.OnClickListener
-                public final void onClick(View view) {
-                    byte b32 = b;
-                    do8 do8Var = this.b;
-                    switch (b32) {
-                        case 0:
-                            do8Var.a.presentFragment(new PremiumPreviewFragment(0, "search"));
-                            break;
-                        case 1:
-                            do8Var.I.setLoading(true);
-                            do8Var.a(true);
-                            break;
-                        default:
-                            do8Var.I.setLoading(true);
-                            do8Var.a(false);
-                            break;
-                    }
-                }
-            });
-            gl.e3(ao8Var, 1000L);
-            textView3.setVisibility(8);
-            return;
-        }
-        if (!arrayList.isEmpty() || this.w || TextUtils.isEmpty(this.x)) {
-            ne0Var.setVisibility(8);
-            textView2.setText(ue6.M0(2131745428, null));
-            textView.setText(ue6.M0(2131745429, null));
-            o51Var.setVisibility(8);
-            if (this.d == null) {
-                textView3.setVisibility(8);
-                return;
-            }
-            textView3.setVisibility(0);
-            TLRPC.SearchPostsFlood searchPostsFlood2 = this.d;
-            int i7 = searchPostsFlood2.remains;
-            if (i7 < 1) {
-                i7 = searchPostsFlood2.total_daily;
-            }
-            textView3.setText(ue6.H(',', "SearchPostsFreeSearches", i7));
-            return;
-        }
-        ne0Var.setVisibility(8);
-        textView2.setText(ue6.M0(2131745428, null));
-        textView.setText(ue6.M0(2131745429, null));
-        SpannableStringBuilder spannableStringBuilder = new SpannableStringBuilder("s ");
-        if (this.S == null) {
-            zn2 zn2Var = new zn2(R.drawable.smiles_tab_search, 0);
-            this.S = zn2Var;
-            zn2Var.I = 0.79f;
-            zn2Var.J = 0.79f;
-        }
-        if (this.U == null) {
-            this.U = new rk((byte) 3, etb.v(etb.w0(null, etb.Fi, false), etb.p1(0.75f, etb.w0(null, etb.Ji, false))), false);
-        }
-        spannableStringBuilder.setSpan(this.S, 0, 1, 0);
-        spannableStringBuilder.append((CharSequence) ue6.M0(2131745447, null));
-        spannableStringBuilder.append((CharSequence) " ");
-        int length = spannableStringBuilder.length();
-        spannableStringBuilder.append(TextUtils.ellipsize(this.x, o51Var.getTextPaint(), gl.M(100.0f), TextUtils.TruncateAt.END));
-        spannableStringBuilder.setSpan(this.U, length, spannableStringBuilder.length(), 33);
-        spannableStringBuilder.append((CharSequence) " >");
-        zn2 zn2Var2 = this.T;
-        if (zn2Var2 == null) {
-            zn2Var2 = new zn2(R.drawable.msg_mini_forumarrow, 0);
-            this.T = zn2Var2;
-            zn2Var2.I = 1.05f;
-            zn2Var2.J = 1.05f;
-        }
-        spannableStringBuilder.setSpan(zn2Var2, spannableStringBuilder.length() - 1, spannableStringBuilder.length(), 33);
-        o51Var.setVisibility(0);
-        o51Var.i(spannableStringBuilder, true, true);
-        o51Var.d.r(false, false);
-        o51Var.g(null, true);
-        o51Var.setOnClickListener(new View.OnClickListener(this) { // from class: bo8
-            public final /* synthetic */ do8 b;
-
-            {
-                this.b = this;
-            }
-
-            @Override // android.view.View.OnClickListener
-            public final void onClick(View view) {
-                byte b32 = b3;
-                do8 do8Var = this.b;
-                switch (b32) {
-                    case 0:
-                        do8Var.a.presentFragment(new PremiumPreviewFragment(0, "search"));
-                        break;
-                    case 1:
-                        do8Var.I.setLoading(true);
-                        do8Var.a(true);
-                        break;
-                    default:
-                        do8Var.I.setLoading(true);
-                        do8Var.a(false);
-                        break;
-                }
-            }
-        });
-        if (this.d == null) {
-            textView3.setVisibility(8);
-            return;
-        }
-        textView3.setVisibility(0);
-        TLRPC.SearchPostsFlood searchPostsFlood3 = this.d;
-        int i8 = searchPostsFlood3.remains;
-        if (i8 < 1) {
-            i8 = searchPostsFlood3.total_daily;
-        }
-        textView3.setText(ue6.H(',', "SearchPostsFreeSearches", i8));
+        invalidate();
     }
 
     @Override // android.view.ViewGroup, android.view.View
-    public final void onAttachedToWindow() {
-        super.onAttachedToWindow();
-        if (this.d == null) {
-            b(null);
-        }
-        if (this.Q) {
-            return;
-        }
-        this.Q = true;
-        fg7.e1().edit().putInt("searchpostsnew", fg7.e1().getInt("searchpostsnew", 0) + 1).apply();
-        j2b.v(this.b, false).m();
+    public final void onDetachedFromWindow() {
+        super.onDetachedFromWindow();
+        ms3.q(this.n).v(this);
     }
 
-    @Override // android.view.View, android.view.ViewParent
-    public final void requestLayout() {
-        if (this.K) {
-            return;
+    /* JADX WARN: Multi-variable type inference failed */
+    @Override // android.view.View
+    public final void onDraw(Canvas canvas) {
+        if (this.h != null) {
+            if (!this.f) {
+                requestLayout();
+                return;
+            }
+            Point point = ol.q;
+            int i = point.y;
+            int i2 = point.x;
+            if (getParent() instanceof View) {
+                View view = (View) getParent();
+                int measuredWidth = view.getMeasuredWidth();
+                i = view.getMeasuredHeight();
+                i2 = measuredWidth;
+            }
+            xtb.q3.o((int) getY(), i2, i);
+            s77 s77Var = xtb.q3;
+            int measuredWidth2 = getMeasuredWidth();
+            int measuredHeight = getMeasuredHeight();
+            if (s77Var != null) {
+                s77Var.setBounds(0, 0, measuredWidth2, measuredHeight);
+            }
+            xtb.q3.draw(canvas);
+            if (this.h == null) {
+                return;
+            }
+            canvas.save();
+            byte b = this.E;
+            if (b == 0 || b == 1) {
+                canvas.translate(this.x, this.y);
+                this.s.b(canvas);
+            } else {
+                canvas.translate(ol.M(12.0f) + this.x, this.y);
+                f19 f19Var = this.w;
+                float f = f19Var.e / 2;
+                float f2 = f19Var.f / 2.0f;
+                canvas.drawRect(0.0f, f - f2, f19Var.d, f2 + f, f19Var.a);
+                float f3 = f19Var.e / 2;
+                canvas.drawRect(0.0f, f3 - f2, f19Var.c * f19Var.d, f2 + f3, f19Var.b);
+            }
+            canvas.restore();
+            byte b2 = this.E;
+            this.r.setColor(-6182221);
+            Drawable drawable = xtb.U4[b2][this.H ? 1 : 0];
+            int M = ol.M(36.0f);
+            gg0.s(((M - drawable.getIntrinsicWidth()) / 2) + this.F, ((M - drawable.getIntrinsicHeight()) / 2) + this.G, drawable);
+            drawable.draw(canvas);
+            canvas.save();
+            canvas.translate(this.J, ol.M(18.0f));
+            this.I.draw(canvas);
+            canvas.restore();
         }
-        super.requestLayout();
     }
 
-    public void setKeyboardHeight(int i) {
-        this.E.animate().translationY((-i) / 2.0f).setDuration(250L).setInterpolator(gb.w).start();
+    @Override // android.view.ViewGroup, android.view.View
+    public final void onLayout(boolean z, int i, int i2, int i3, int i4) {
+        f19 f19Var = this.w;
+        if (this.h != null) {
+            this.x = ol.M(54.0f);
+            this.F = ol.M(10.0f);
+            this.J = (getMeasuredWidth() - this.K) - ol.M(16.0f);
+            this.s.h((getMeasuredWidth() - ol.M(70.0f)) - this.K, ol.M(30.0f));
+            f19Var.d = (getMeasuredWidth() - ol.M(94.0f)) - this.K;
+            f19Var.e = ol.M(30.0f);
+            this.y = ol.M(13.0f);
+            this.G = ol.M(10.0f);
+            x();
+            if (z || !this.f) {
+                this.f = true;
+            }
+        }
+    }
+
+    @Override // android.view.View
+    public final void onMeasure(int i, int i2) {
+        setMeasuredDimension(View.MeasureSpec.getSize(i), ol.M(56.0f));
+    }
+
+    /* JADX WARN: Code restructure failed: missing block: B:60:0x0129, code lost:
+    
+        if (r1 <= (r0 + r4)) goto L58;
+     */
+    @Override // android.view.View
+    /*
+        Code decompiled incorrectly, please refer to instructions dump.
+    */
+    public final boolean onTouchEvent(MotionEvent motionEvent) {
+        float x = motionEvent.getX();
+        float y = motionEvent.getY();
+        boolean e = this.s.e(motionEvent.getX() - this.x, motionEvent.getY() - this.y, motionEvent.getAction());
+        if (e) {
+            if (motionEvent.getAction() == 0) {
+                getParent().requestDisallowInterceptTouchEvent(true);
+            }
+            invalidate();
+            return e;
+        }
+        int M = ol.M(36.0f);
+        if (motionEvent.getAction() == 0) {
+            if (x >= this.F && x <= r5 + M) {
+                if (y >= this.G && y <= r0 + M) {
+                    this.H = true;
+                    invalidate();
+                    e = true;
+                }
+            }
+        } else if (this.H) {
+            if (motionEvent.getAction() == 1) {
+                this.H = false;
+                playSoundEffect(0);
+                byte b = this.E;
+                if (b == 0) {
+                    boolean U = MediaController.y().U(this.h);
+                    if (!this.h.N3()) {
+                        TLRPC.Message message = this.h.k;
+                        if (message.media_unread && message.peer_id.channel_id == 0) {
+                            zg7.s1(this.n).y3(this.h);
+                            this.h.k.media_unread = false;
+                        }
+                    }
+                    if (U) {
+                        this.E = (byte) 1;
+                        invalidate();
+                    }
+                } else if (b == 1) {
+                    if (MediaController.y().T(this.h, true)) {
+                        this.E = (byte) 0;
+                        invalidate();
+                    }
+                } else if (b == 2) {
+                    qe4.H(this.n).Z(this.h.F0(), this.h, 1, 0);
+                    this.E = (byte) 4;
+                    invalidate();
+                } else if (b == 3) {
+                    qe4.H(this.n).g(this.h.F0());
+                    this.E = (byte) 2;
+                    invalidate();
+                }
+                invalidate();
+            } else if (motionEvent.getAction() == 3) {
+                this.H = false;
+                invalidate();
+            } else if (motionEvent.getAction() == 2) {
+                if (x >= this.F && x <= r3 + M) {
+                    if (y >= this.G) {
+                    }
+                }
+                this.H = false;
+                invalidate();
+            }
+        }
+        return !e ? super.onTouchEvent(motionEvent) : e;
+    }
+
+    public void setMessageObject(t87 t87Var) {
+        if (this.h != t87Var) {
+            this.n = t87Var.K1;
+            c4a c4aVar = this.s;
+            int i = xtb.le;
+            int w0 = xtb.w0(null, i, false);
+            int w02 = xtb.w0(null, i, false);
+            int i2 = xtb.oe;
+            c4aVar.f(w0, w02, xtb.w0(null, i2, false), xtb.w0(null, i2, false), xtb.w0(null, xtb.ne, false));
+            f19 f19Var = this.w;
+            f19Var.a.setColor(-2497813);
+            f19Var.b.setColor(-7944712);
+            this.h = t87Var;
+            this.f = false;
+            requestLayout();
+        }
+        v();
+    }
+
+    @Override // ptb
+    public final void updateColors() {
+        try {
+            c4a c4aVar = this.s;
+            if (c4aVar == null || this.h == null) {
+                return;
+            }
+            int i = xtb.le;
+            int w0 = xtb.w0(null, i, false);
+            int w02 = xtb.w0(null, i, false);
+            int i2 = xtb.oe;
+            c4aVar.f(w0, w02, xtb.w0(null, i2, false), xtb.w0(null, i2, false), xtb.w0(null, xtb.ne, false));
+            invalidate();
+        } catch (Exception e) {
+            ve4.g(e, true);
+        }
+    }
+
+    public final void v() {
+        f19 f19Var = this.w;
+        String S0 = this.h.S0();
+        qe4.H(this.n);
+        boolean exists = qe4.O(this.h.k, false, true).exists();
+        int i = this.n;
+        if (exists) {
+            ms3.q(i).v(this);
+            boolean G = MediaController.y().G(this.h);
+            if (!G || (G && MediaController.y().F())) {
+                this.E = (byte) 0;
+            } else {
+                this.E = (byte) 1;
+            }
+            f19Var.a(0.0f);
+        } else {
+            ms3.q(i).a(S0, null, this);
+            if (qe4.H(this.n).U(S0)) {
+                this.E = (byte) 3;
+                Float s = cr5.z().s(S0);
+                if (s != null) {
+                    f19Var.a(s.floatValue());
+                } else {
+                    f19Var.a(0.0f);
+                }
+            } else {
+                this.E = (byte) 2;
+                f19Var.a(0.0f);
+            }
+        }
+        x();
+    }
+
+    public final void x() {
+        int i;
+        TextPaint textPaint = this.r;
+        t87 t87Var = this.h;
+        if (t87Var == null) {
+            return;
+        }
+        c4a c4aVar = this.s;
+        if (!c4aVar.e) {
+            c4aVar.g(t87Var.b0);
+        }
+        if (!MediaController.y().G(this.h)) {
+            int i2 = 0;
+            while (true) {
+                if (i2 >= this.h.F0().attributes.size()) {
+                    i = 0;
+                    break;
+                }
+                TLRPC.DocumentAttribute documentAttribute = this.h.F0().attributes.get(i2);
+                if (documentAttribute instanceof TLRPC.TL_documentAttributeAudio) {
+                    i = (int) documentAttribute.duration;
+                    break;
+                }
+                i2++;
+            }
+        } else {
+            i = this.h.i0;
+        }
+        String h0 = ol.h0(i, true, false);
+        this.K = (int) Math.ceil(textPaint.measureText(h0));
+        this.I = new StaticLayout(h0, textPaint, this.K, Layout.Alignment.ALIGN_NORMAL, 1.0f, 0.0f, false);
+        invalidate();
+    }
+
+    @Override // ptb
+    public final void addColorKeys(HashSet hashSet) {
+    }
+
+    @Override // b4a
+    public final void i(float f) {
+    }
+
+    @Override // ks3
+    public final void m(long j, long j2) {
     }
 }

@@ -1,19 +1,19 @@
 package com.google.android.play.core.integrity;
 
-/* compiled from: r8-map-id-f62e236920763c998eb624a0ee24bec0d616b5d14d253ce5ce80e1d3a8d76c43 */
+/* compiled from: r8-map-id-a1fbd2bd6d1f506293aad2a8b3024b9d8b92e90e827b38a0958e3a1a37fff2c9 */
 /* loaded from: classes.dex */
-public final class ba implements bad {
-    private final fad a;
-    private final fad b;
+public final class ba implements abd {
+    private final ebd a;
+    private final ebd b;
 
-    public ba(fad fadVar, fad fadVar2) {
-        this.a = fadVar;
-        this.b = fadVar2;
+    public ba(ebd ebdVar, ebd ebdVar2) {
+        this.a = ebdVar;
+        this.b = ebdVar2;
     }
 
-    @Override // fad
+    @Override // ebd
     public final /* bridge */ /* synthetic */ Object a() {
-        fad fadVar = this.b;
-        return new az((bn) this.a.a(), (bt) fadVar.a());
+        ebd ebdVar = this.b;
+        return new az((bn) this.a.a(), (bt) ebdVar.a());
     }
 }

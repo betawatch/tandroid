@@ -1,19 +1,122 @@
 // default package
 
-/* compiled from: r8-map-id-f62e236920763c998eb624a0ee24bec0d616b5d14d253ce5ce80e1d3a8d76c43 */
-/* loaded from: classes.dex */
-public final class u7f implements hv7 {
-    public static final u7f a = new u7f();
+import android.os.Parcel;
+import android.os.Parcelable;
 
-    static {
-        psb.z(psb.q(rsd.class, new lqd(1)));
+/* compiled from: r8-map-id-a1fbd2bd6d1f506293aad2a8b3024b9d8b92e90e827b38a0958e3a1a37fff2c9 */
+/* loaded from: classes.dex */
+public final class u7f extends c4 {
+    public static final Parcelable.Creator<u7f> CREATOR = new lbf((byte) 0);
+    public final int a;
+    public final String b;
+    public final String c;
+    public final String d;
+    public final String e;
+    public final String f;
+    public final String h;
+    public final byte n;
+    public final byte r;
+    public final byte s;
+    public final byte w;
+    public final String x;
+
+    public u7f(int i, String str, String str2, String str3, String str4, String str5, String str6, byte b, byte b2, byte b3, byte b4, String str7) {
+        this.a = i;
+        this.b = str;
+        this.c = str2;
+        this.d = str3;
+        this.e = str4;
+        this.f = str5;
+        this.h = str6;
+        this.n = b;
+        this.r = b2;
+        this.s = b3;
+        this.w = b4;
+        this.x = str7;
     }
 
-    @Override // t44
-    public final /* synthetic */ void a(Object obj, Object obj2) {
-        if (obj != null) {
-            throw new ClassCastException();
+    public final boolean equals(Object obj) {
+        if (this == obj) {
+            return true;
         }
-        throw null;
+        if (obj == null || u7f.class != obj.getClass()) {
+            return false;
+        }
+        u7f u7fVar = (u7f) obj;
+        if (this.a != u7fVar.a || this.n != u7fVar.n || this.r != u7fVar.r || this.s != u7fVar.s || this.w != u7fVar.w || !this.b.equals(u7fVar.b)) {
+            return false;
+        }
+        String str = u7fVar.c;
+        String str2 = this.c;
+        if (str2 == null ? str != null : !str2.equals(str)) {
+            return false;
+        }
+        if (!this.d.equals(u7fVar.d) || !this.e.equals(u7fVar.e) || !this.f.equals(u7fVar.f)) {
+            return false;
+        }
+        String str3 = u7fVar.h;
+        String str4 = this.h;
+        if (str4 == null ? str3 != null : !str4.equals(str3)) {
+            return false;
+        }
+        String str5 = u7fVar.x;
+        String str6 = this.x;
+        return str6 != null ? str6.equals(str5) : str5 == null;
+    }
+
+    public final int hashCode() {
+        int j = wt2.j((this.a + 31) * 31, 31, this.b);
+        String str = this.c;
+        int j2 = wt2.j(wt2.j(wt2.j((j + (str != null ? str.hashCode() : 0)) * 31, 31, this.d), 31, this.e), 31, this.f);
+        String str2 = this.h;
+        int hashCode = (((((((((j2 + (str2 != null ? str2.hashCode() : 0)) * 31) + this.n) * 31) + this.r) * 31) + this.s) * 31) + this.w) * 31;
+        String str3 = this.x;
+        return hashCode + (str3 != null ? str3.hashCode() : 0);
+    }
+
+    public final String toString() {
+        StringBuilder sb = new StringBuilder("AncsNotificationParcelable{, id=");
+        sb.append(this.a);
+        sb.append(", appId='");
+        sb.append(this.b);
+        sb.append("', dateTime='");
+        sb.append(this.c);
+        sb.append("', eventId=");
+        sb.append((int) this.n);
+        sb.append(", eventFlags=");
+        wt2.w(sb, this.r, ", categoryId=", this.s, ", categoryCount=");
+        sb.append((int) this.w);
+        sb.append(", packageName='");
+        sb.append(this.x);
+        sb.append("'}");
+        return sb.toString();
+    }
+
+    @Override // android.os.Parcelable
+    public final void writeToParcel(Parcel parcel, int i) {
+        int r = w4f.r(parcel, 20293);
+        w4f.q(parcel, 2, 4);
+        parcel.writeInt(this.a);
+        String str = this.b;
+        w4f.l(parcel, 3, str);
+        w4f.l(parcel, 4, this.c);
+        w4f.l(parcel, 5, this.d);
+        w4f.l(parcel, 6, this.e);
+        w4f.l(parcel, 7, this.f);
+        String str2 = this.h;
+        if (str2 != null) {
+            str = str2;
+        }
+        w4f.l(parcel, 8, str);
+        w4f.q(parcel, 9, 4);
+        parcel.writeInt(this.n);
+        w4f.q(parcel, 10, 4);
+        parcel.writeInt(this.r);
+        w4f.q(parcel, 11, 4);
+        parcel.writeInt(this.s);
+        w4f.q(parcel, 12, 4);
+        parcel.writeInt(this.w);
+        w4f.l(parcel, 13, this.x);
+        w4f.s(parcel, r);
     }
 }

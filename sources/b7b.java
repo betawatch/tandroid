@@ -1,67 +1,40 @@
 // default package
 
-import android.net.Uri;
-import java.util.Collections;
-import java.util.Map;
+import org.telegram.tgnet.ConnectionsManager;
+import org.telegram.tgnet.tl.TL_stats;
 
-/* compiled from: r8-map-id-f62e236920763c998eb624a0ee24bec0d616b5d14d253ce5ce80e1d3a8d76c43 */
-/* loaded from: classes.dex */
-public final class b7b implements n83 {
-    public final n83 a;
-    public long b;
-    public Uri c;
-    public Map d;
+/* compiled from: r8-map-id-a1fbd2bd6d1f506293aad2a8b3024b9d8b92e90e827b38a0958e3a1a37fff2c9 */
+/* loaded from: classes2.dex */
+public final class b7b {
+    public boolean a;
+    public String b;
+    public long c;
+    public pl1 d;
+    public pl1 e;
+    public String f;
+    public String g;
+    public boolean h;
+    public final byte i;
+    public final String j;
+    public boolean k;
+    public boolean l;
+    public boolean m;
+    public boolean n;
+    public boolean o;
 
-    public b7b(n83 n83Var) {
-        n83Var.getClass();
-        this.a = n83Var;
-        this.c = Uri.EMPTY;
-        this.d = Collections.EMPTY_MAP;
+    /* JADX WARN: Multi-variable type inference failed */
+    public b7b(String str, int i) {
+        this.j = str;
+        this.i = i;
     }
 
-    @Override // n83
-    public final void addTransferListener(a8c a8cVar) {
-        a8cVar.getClass();
-        this.a.addTransferListener(a8cVar);
-    }
-
-    @Override // n83
-    public final void close() {
-        this.a.close();
-    }
-
-    @Override // n83
-    public final Map getResponseHeaders() {
-        return this.a.getResponseHeaders();
-    }
-
-    @Override // n83
-    public final Uri getUri() {
-        return this.a.getUri();
-    }
-
-    @Override // n83
-    public final long open(t83 t83Var) {
-        n83 n83Var = this.a;
-        this.c = t83Var.a;
-        this.d = Collections.EMPTY_MAP;
-        try {
-            return n83Var.open(t83Var);
-        } finally {
-            Uri uri = n83Var.getUri();
-            if (uri != null) {
-                this.c = uri;
-            }
-            this.d = n83Var.getResponseHeaders();
+    public final void a(int i, int i2, int i3, iic iicVar) {
+        if (this.k) {
+            return;
         }
-    }
-
-    @Override // f83
-    public final int read(byte[] bArr, int i, int i2) {
-        int read = this.a.read(bArr, i, i2);
-        if (read != -1) {
-            this.b += read;
-        }
-        return read;
+        this.k = true;
+        TL_stats.TL_loadAsyncGraph tL_loadAsyncGraph = new TL_stats.TL_loadAsyncGraph();
+        tL_loadAsyncGraph.token = this.f;
+        ConnectionsManager.getInstance(i).bindRequestToGuid(ConnectionsManager.getInstance(i).sendRequest(tL_loadAsyncGraph, new zxa(this, iicVar, (byte) 4), null, null, 0, i3, 1, true), i2);
     }
 }

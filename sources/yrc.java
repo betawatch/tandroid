@@ -1,167 +1,36 @@
 // default package
 
-import android.app.Activity;
-import android.view.MotionEvent;
-import android.view.VelocityTracker;
-import android.view.WindowInsets;
-import android.view.WindowManager;
-import android.widget.FrameLayout;
-import org.telegram.messenger.voip.OrientationHelper;
+import java.util.HashSet;
 import org.telegram.messenger.voip.VoIPService;
 
-/* compiled from: r8-map-id-f62e236920763c998eb624a0ee24bec0d616b5d14d253ce5ce80e1d3a8d76c43 */
-/* loaded from: classes2.dex */
-public abstract class yrc extends FrameLayout {
-    public Activity a;
-    public boolean b;
-    public on c;
-    public VelocityTracker d;
-    public boolean e;
-    public boolean f;
-    public float h;
-    public float n;
-    public boolean r;
+/* compiled from: r8-map-id-a1fbd2bd6d1f506293aad2a8b3024b9d8b92e90e827b38a0958e3a1a37fff2c9 */
+/* loaded from: classes.dex */
+public final /* synthetic */ class yrc implements Runnable {
+    public final /* synthetic */ byte a;
+    public final /* synthetic */ VoIPService b;
+    public final /* synthetic */ HashSet c;
+    public final /* synthetic */ String d;
 
-    public static WindowManager.LayoutParams a() {
-        WindowManager.LayoutParams layoutParams = new WindowManager.LayoutParams();
-        layoutParams.height = -1;
-        layoutParams.format = -2;
-        layoutParams.width = -1;
-        layoutParams.gravity = 51;
-        layoutParams.type = 99;
-        layoutParams.screenOrientation = 1;
-        gl.m(layoutParams);
-        layoutParams.flags = -2144665216;
-        return layoutParams;
+    public /* synthetic */ yrc(VoIPService voIPService, HashSet hashSet, String str, byte b) {
+        this.a = b;
+        this.b = voIPService;
+        this.c = hashSet;
+        this.d = str;
     }
 
-    public final void b() {
-        c(330L);
-    }
-
-    public final void c(long j) {
-        if (this.f) {
-            return;
+    @Override // java.lang.Runnable
+    public final void run() {
+        byte b = this.a;
+        String str = this.d;
+        HashSet hashSet = this.c;
+        VoIPService voIPService = this.b;
+        switch (b) {
+            case 0:
+                voIPService.lambda$startConferenceGroupCall$53(hashSet, str);
+                break;
+            default:
+                voIPService.lambda$startConferenceGroupCall$45(hashSet, str);
+                break;
         }
-        this.f = true;
-        if (vpc.m1 != null) {
-            if (VoIPService.getSharedInstance() != null) {
-                int measuredHeight = vpc.m1.u0.getMeasuredHeight();
-                if (vpc.m1.D0 && !VoIPService.getSharedInstance().isConverting()) {
-                    vpc vpcVar = vpc.m1;
-                    mqc.f(vpcVar.b, vpcVar.a, vpcVar.u0.getMeasuredWidth(), measuredHeight, 0);
-                    WindowInsets windowInsets = vpc.m1.r0;
-                    if (windowInsets != null) {
-                        mqc.W = windowInsets.getSystemWindowInsetTop();
-                        vpc.m1.r0.getSystemWindowInsetBottom();
-                    }
-                }
-            }
-            vpc.m1.d0.d.e();
-            vpc.m1.e0.d.e();
-            vpc.m1.c0.e();
-            vpc.m1.b();
-        }
-        vpc.m1 = null;
-        nqc.c();
-        if (this.b) {
-            try {
-                ((WindowManager) this.a.getSystemService("window")).removeView(this);
-            } catch (Exception unused) {
-            }
-        } else {
-            this.c.d();
-            animate().translationY(getMeasuredHeight()).alpha(0.0f).setListener(new reb(this, (byte) 23)).setDuration(j).setInterpolator(q53.f).start();
-        }
-    }
-
-    public final void d() {
-        if (getParent() != null) {
-            gl.L3(this.a);
-            WindowManager windowManager = (WindowManager) this.a.getSystemService("window");
-            setVisibility(8);
-            windowManager.removeView(this);
-            OrientationHelper.cameraRotationDisabled = false;
-        }
-    }
-
-    @Override // android.view.ViewGroup
-    public final boolean onInterceptTouchEvent(MotionEvent motionEvent) {
-        return onTouchEvent(motionEvent);
-    }
-
-    @Override // android.widget.FrameLayout, android.view.View
-    public final void onMeasure(int i, int i2) {
-        super.onMeasure(i, i2);
-        if (this.e) {
-            return;
-        }
-        this.e = true;
-        if (this.b) {
-            return;
-        }
-        setTranslationY(getMeasuredHeight());
-        setAlpha(0.0f);
-        animate().translationY(0.0f).alpha(1.0f).setDuration(330L).setInterpolator(q53.f).start();
-    }
-
-    @Override // android.view.View
-    public final boolean onTouchEvent(MotionEvent motionEvent) {
-        if (!this.b) {
-            if (motionEvent.getAction() == 0) {
-                this.h = motionEvent.getX();
-                this.n = motionEvent.getY();
-                VelocityTracker velocityTracker = this.d;
-                if (velocityTracker == null) {
-                    velocityTracker = VelocityTracker.obtain();
-                    this.d = velocityTracker;
-                }
-                velocityTracker.clear();
-                return false;
-            }
-            if (motionEvent.getAction() == 2) {
-                float x = motionEvent.getX() - this.h;
-                float y = motionEvent.getY() - this.n;
-                if (!this.r && Math.abs(y) > gl.a1(true, 0.4f) && Math.abs(y) / 3.0f > x) {
-                    this.n = motionEvent.getY();
-                    this.r = true;
-                    y = 0.0f;
-                }
-                if (this.r) {
-                    float f = y >= 0.0f ? y : 0.0f;
-                    VelocityTracker velocityTracker2 = this.d;
-                    if (velocityTracker2 == null) {
-                        velocityTracker2 = VelocityTracker.obtain();
-                        this.d = velocityTracker2;
-                    }
-                    velocityTracker2.addMovement(motionEvent);
-                    setTranslationY(f);
-                }
-                return this.r;
-            }
-            if (motionEvent.getAction() == 1 || motionEvent.getAction() == 3) {
-                float translationY = getTranslationY();
-                VelocityTracker velocityTracker3 = this.d;
-                if (velocityTracker3 == null) {
-                    velocityTracker3 = VelocityTracker.obtain();
-                    this.d = velocityTracker3;
-                }
-                velocityTracker3.computeCurrentVelocity(1000);
-                float xVelocity = this.d.getXVelocity();
-                float yVelocity = this.d.getYVelocity();
-                if (translationY >= getMeasuredHeight() / 3.0f || (xVelocity >= 3500.0f && xVelocity >= yVelocity)) {
-                    c(Math.max((int) ((200.0f / getMeasuredHeight()) * (getMeasuredHeight() - getTranslationY())), 50));
-                } else {
-                    animate().translationY(0.0f).start();
-                }
-                this.r = false;
-                return false;
-            }
-        }
-        return false;
-    }
-
-    public void setLockOnScreen(boolean z) {
-        this.b = z;
     }
 }

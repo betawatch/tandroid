@@ -1,68 +1,28 @@
 // default package
 
-import java.util.Iterator;
+/* compiled from: r8-map-id-a1fbd2bd6d1f506293aad2a8b3024b9d8b92e90e827b38a0958e3a1a37fff2c9 */
+/* loaded from: classes2.dex */
+public class d86 {
+    public final int a;
+    public final int b;
+    public final String c;
+    public final String d;
+    public final int e;
+    public boolean f;
 
-/* compiled from: r8-map-id-f62e236920763c998eb624a0ee24bec0d616b5d14d253ce5ce80e1d3a8d76c43 */
-/* loaded from: classes.dex */
-public final class d86 implements Iterator {
-    public final CharSequence a;
-    public byte b;
-    public int c;
-    public int d;
-    public int e;
-
-    public d86(CharSequence charSequence) {
-        this.a = charSequence;
+    public d86(int i, int i2, int i3, String str, String str2) {
+        this.a = i;
+        this.b = i2;
+        this.c = str;
+        this.d = str2;
+        this.e = i3;
     }
 
-    @Override // java.util.Iterator
-    public final boolean hasNext() {
-        int i;
-        int i2;
-        byte b = this.b;
-        if (b != 0) {
-            return b == 1;
-        }
-        if (this.e < 0) {
-            this.b = (byte) 2;
-            return false;
-        }
-        CharSequence charSequence = this.a;
-        int length = charSequence.length();
-        int length2 = charSequence.length();
-        for (int i3 = this.c; i3 < length2; i3++) {
-            char charAt = charSequence.charAt(i3);
-            if (charAt == '\n' || charAt == '\r') {
-                i = (charAt == '\r' && (i2 = i3 + 1) < charSequence.length() && charSequence.charAt(i2) == '\n') ? 2 : 1;
-                length = i3;
-                this.b = (byte) 1;
-                this.e = i;
-                this.d = length;
-                return true;
-            }
-        }
-        i = -1;
-        this.b = (byte) 1;
-        this.e = i;
-        this.d = length;
-        return true;
+    public static d86 a(int i, int i2) {
+        return new d86(i, i2, -1, null, null);
     }
 
-    @Override // java.util.Iterator
-    public final Object next() {
-        if (!hasNext()) {
-            a95.m();
-            return null;
-        }
-        this.b = (byte) 0;
-        int i = this.d;
-        int i2 = this.c;
-        this.c = this.e + i;
-        return this.a.subSequence(i2, i).toString();
-    }
-
-    @Override // java.util.Iterator
-    public final void remove() {
-        throw new UnsupportedOperationException("Operation is not supported for read-only collection");
+    public static d86 b(int i, int i2, String str) {
+        return new d86(i, -1, i2, null, str);
     }
 }

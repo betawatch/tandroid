@@ -1,56 +1,21 @@
 // default package
 
-import android.util.Log;
-import android.view.animation.Interpolator;
-import androidx.recyclerview.widget.RecyclerView;
+/* compiled from: r8-map-id-a1fbd2bd6d1f506293aad2a8b3024b9d8b92e90e827b38a0958e3a1a37fff2c9 */
+/* loaded from: classes2.dex */
+public abstract class uc9 {
+    public abstract void a();
 
-/* compiled from: r8-map-id-f62e236920763c998eb624a0ee24bec0d616b5d14d253ce5ce80e1d3a8d76c43 */
-/* loaded from: classes.dex */
-public final class uc9 {
-    public int a;
-    public int b;
-    public int c;
-    public int d;
-    public Interpolator e;
-    public boolean f;
-    public int g;
-
-    public final void a(RecyclerView recyclerView) {
-        int i = this.d;
-        if (i >= 0) {
-            this.d = -1;
-            recyclerView.f0(i);
-            this.f = false;
-            return;
-        }
-        if (!this.f) {
-            this.g = 0;
-            return;
-        }
-        Interpolator interpolator = this.e;
-        if (interpolator != null && this.c < 1) {
-            rmb.g("If you provide an interpolator, you must set a positive duration");
-            return;
-        }
-        int i2 = this.c;
-        if (i2 < 1) {
-            rmb.g("Scroll duration must be a positive number");
-            return;
-        }
-        recyclerView.s0.b(this.a, this.b, i2, interpolator);
-        int i3 = this.g + 1;
-        this.g = i3;
-        if (i3 > 10) {
-            Log.e("RecyclerView", "Smooth Scroll action is being updated too frequently. Make sure you are not changing it unless necessary");
-        }
-        this.f = false;
+    public void c(int i, int i2, Object obj) {
+        b(i, i2);
     }
 
-    public final void b(int i, int i2, int i3, Interpolator interpolator) {
-        this.a = i;
-        this.b = i2;
-        this.c = i3;
-        this.e = interpolator;
-        this.f = true;
+    public abstract void d(int i, int i2);
+
+    public abstract void f(int i, int i2);
+
+    public void b(int i, int i2) {
+    }
+
+    public void e(int i, int i2) {
     }
 }

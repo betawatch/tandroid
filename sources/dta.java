@@ -1,43 +1,43 @@
 // default package
 
-import java.nio.ByteBuffer;
+import org.telegram.tgnet.TLRPC;
 
-/* compiled from: r8-map-id-f62e236920763c998eb624a0ee24bec0d616b5d14d253ce5ce80e1d3a8d76c43 */
-/* loaded from: classes.dex */
-public interface dta {
-    void a(int i, ByteBuffer byteBuffer);
+/* compiled from: r8-map-id-a1fbd2bd6d1f506293aad2a8b3024b9d8b92e90e827b38a0958e3a1a37fff2c9 */
+/* loaded from: classes2.dex */
+public final /* synthetic */ class dta implements Runnable {
+    public final /* synthetic */ byte a;
+    public final /* synthetic */ TLRPC.Document b;
+    public final /* synthetic */ int c;
+    public final /* synthetic */ t87 d;
+    public final /* synthetic */ ld2 e;
+    public final /* synthetic */ TLRPC.TL_messages_stickerSet f;
 
-    void b(int i, ByteBuffer byteBuffer);
+    public /* synthetic */ dta(TLRPC.Document document, int i, t87 t87Var, ld2 ld2Var, TLRPC.TL_messages_stickerSet tL_messages_stickerSet, byte b) {
+        this.a = b;
+        this.b = document;
+        this.c = i;
+        this.d = t87Var;
+        this.e = ld2Var;
+        this.f = tL_messages_stickerSet;
+    }
 
-    void c(int i, int i2);
-
-    void d(int i, int i2);
-
-    int e(int i, int i2, int i3);
-
-    void f();
-
-    void flush();
-
-    Object g();
-
-    Object h();
-
-    void i(int i);
-
-    boolean j();
-
-    void k(long j, int i, long j2);
-
-    Object l();
-
-    void m(int i, int i2, int i3, int i4, int i5);
-
-    void n(int i);
-
-    int o();
-
-    void p(int i);
-
-    int q(int i, int i2);
+    @Override // java.lang.Runnable
+    public final void run() {
+        byte b = this.a;
+        TLRPC.TL_messages_stickerSet tL_messages_stickerSet = this.f;
+        ld2 ld2Var = this.e;
+        t87 t87Var = this.d;
+        int i = this.c;
+        TLRPC.Document document = this.b;
+        switch (b) {
+            case 0:
+                ms3.q(i).a(qe4.s(null, document), t87Var, ld2Var);
+                qe4.H(i).Z(document, tL_messages_stickerSet, 1, 1);
+                break;
+            default:
+                ms3.q(i).a(qe4.s(null, document), t87Var, ld2Var);
+                qe4.H(i).Z(document, tL_messages_stickerSet, 1, 1);
+                break;
+        }
+    }
 }

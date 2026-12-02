@@ -1,88 +1,36 @@
 // default package
 
-import android.content.Context;
-import android.view.accessibility.AccessibilityNodeInfo;
+import android.view.View;
 
-/* compiled from: r8-map-id-f62e236920763c998eb624a0ee24bec0d616b5d14d253ce5ce80e1d3a8d76c43 */
+/* compiled from: r8-map-id-a1fbd2bd6d1f506293aad2a8b3024b9d8b92e90e827b38a0958e3a1a37fff2c9 */
 /* loaded from: classes2.dex */
-public final class ri1 extends w69 {
-    public final /* synthetic */ byte r;
-    public final /* synthetic */ Object s;
+public final /* synthetic */ class ri1 implements qic {
+    public final /* synthetic */ byte a;
+    public final /* synthetic */ vi1 b;
 
-    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
-    public /* synthetic */ ri1(byte b, Context context, Object obj) {
-        super(context);
-        this.r = b;
-        this.s = obj;
+    public /* synthetic */ ri1(vi1 vi1Var, byte b) {
+        this.a = b;
+        this.b = vi1Var;
     }
 
-    @Override // android.view.View
-    public final void invalidate() {
-        byte b = this.r;
-        Object obj = this.s;
+    @Override // qic
+    public final void a(Object obj) {
+        byte b = this.a;
+        vi1 vi1Var = this.b;
+        View view = (View) obj;
         switch (b) {
             case 0:
-                super.invalidate();
-                ((ui1) obj).h.invalidate();
-                break;
-            case 1:
-            default:
-                super.invalidate();
-                break;
-            case 2:
-                super.invalidate();
-                ((oc5) obj).invalidate();
-                break;
-            case 3:
-                super.invalidate();
-                ((xf5) obj).e.invalidate();
-                break;
-            case 4:
-                super.invalidate();
-                ((jj6) obj).h.invalidate();
-                break;
-        }
-    }
-
-    @Override // android.view.View
-    public final void onInitializeAccessibilityNodeInfo(AccessibilityNodeInfo accessibilityNodeInfo) {
-        switch (this.r) {
-            case 1:
-                super.onInitializeAccessibilityNodeInfo(accessibilityNodeInfo);
-                if (!((rf2) this.s).C1) {
-                    accessibilityNodeInfo.setText(ue6.M0(2131754745, null));
-                    break;
-                } else {
-                    accessibilityNodeInfo.setText(ue6.M0(2131754746, null));
+                if (view instanceof xwb) {
+                    view.setBackgroundColor(xtb.v0(xtb.i5, vi1Var.b));
                     break;
                 }
+                break;
             default:
-                super.onInitializeAccessibilityNodeInfo(accessibilityNodeInfo);
-                break;
-        }
-    }
-
-    @Override // android.view.View
-    public final void invalidate(int i, int i2, int i3, int i4) {
-        byte b = this.r;
-        Object obj = this.s;
-        switch (b) {
-            case 0:
-                super.invalidate(i, i2, i3, i4);
-                ((ui1) obj).h.invalidate();
-                break;
-            case 1:
-            case 2:
-            default:
-                super.invalidate(i, i2, i3, i4);
-                break;
-            case 3:
-                super.invalidate(i, i2, i3, i4);
-                ((xf5) obj).e.invalidate();
-                break;
-            case 4:
-                super.invalidate(i, i2, i3, i4);
-                ((jj6) obj).h.invalidate();
+                if (view instanceof xwb) {
+                    xwb xwbVar = (xwb) view;
+                    xwbVar.setFallbackWallpaper(xwbVar.H.a.b ? null : vi1Var.w);
+                    break;
+                }
                 break;
         }
     }

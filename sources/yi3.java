@@ -1,73 +1,43 @@
 // default package
 
-import android.view.View;
-import androidx.recyclerview.widget.RecyclerView;
-import org.telegram.tgnet.ConnectionsManager;
+import java.util.ArrayList;
+import java.util.HashSet;
 
-/* compiled from: r8-map-id-f62e236920763c998eb624a0ee24bec0d616b5d14d253ce5ce80e1d3a8d76c43 */
+/* compiled from: r8-map-id-a1fbd2bd6d1f506293aad2a8b3024b9d8b92e90e827b38a0958e3a1a37fff2c9 */
 /* loaded from: classes2.dex */
 public final /* synthetic */ class yi3 implements Runnable {
-    public final /* synthetic */ byte a;
-    public final /* synthetic */ xk3 b;
+    public final /* synthetic */ byte a = 0;
+    public final /* synthetic */ rl3 b;
+    public final /* synthetic */ ArrayList c;
+    public final /* synthetic */ int d;
+    public final /* synthetic */ boolean e;
+    public final /* synthetic */ HashSet f;
 
-    public /* synthetic */ yi3(xk3 xk3Var, byte b) {
-        this.a = b;
-        this.b = xk3Var;
+    public /* synthetic */ yi3(rl3 rl3Var, int i, ArrayList arrayList, boolean z, HashSet hashSet) {
+        this.b = rl3Var;
+        this.d = i;
+        this.c = arrayList;
+        this.e = z;
+        this.f = hashSet;
     }
 
     @Override // java.lang.Runnable
     public final void run() {
-        byte b = this.a;
-        int i = 1;
-        xk3 xk3Var = this.b;
-        switch (b) {
+        switch (this.a) {
             case 0:
-                xk3Var.d.f();
-                break;
-            case 1:
-                yk3 yk3Var = xk3Var.L;
-                uk3 uk3Var = xk3Var.a;
-                if (uk3Var != null && uk3Var.getScrollState() == 0 && xk3Var.a.getChildCount() > 0 && xk3Var.a.getLayoutManager() != null) {
-                    boolean z = xk3Var.s == 0 && yk3Var.y3() && xk3Var.w == 2;
-                    float f = yk3Var.O;
-                    a86 a86Var = (a86) xk3Var.a.getLayoutManager();
-                    View view = null;
-                    int i2 = ConnectionsManager.DEFAULT_DATACENTER_ID;
-                    int i3 = -1;
-                    for (int i4 = 0; i4 < xk3Var.a.getChildCount(); i4++) {
-                        int S = RecyclerView.S(xk3Var.a.getChildAt(i4));
-                        View childAt = xk3Var.a.getChildAt(i4);
-                        if (S != -1 && childAt != null && childAt.getTop() < i2) {
-                            i2 = childAt.getTop();
-                            i3 = S;
-                            view = childAt;
-                        }
-                    }
-                    if (view != null) {
-                        float top = view.getTop() - xk3Var.a.getPaddingTop();
-                        if (yk3Var.L) {
-                            f = 0.0f;
-                        }
-                        if (xk3Var.a.getScrollState() != 1) {
-                            if (z && i3 == 0 && ((xk3Var.a.getPaddingTop() - view.getTop()) - view.getMeasuredHeight()) + f < 0.0f) {
-                                top = f;
-                            } else {
-                                i = i3;
-                            }
-                            a86Var.g1(i, (int) top);
-                            break;
-                        }
-                    }
-                }
+                this.b.Y3(this.d, this.c, this.e, this.f);
                 break;
             default:
-                xk3Var.d.S(xk3Var.J);
-                xk3Var.L.R = true;
-                uk3 uk3Var2 = xk3Var.a;
-                uk3Var2.k3 = true;
-                xk3Var.I = false;
-                uk3Var2.invalidate();
+                this.b.K4(this.c, this.d, false, this.e, this.f);
                 break;
         }
+    }
+
+    public /* synthetic */ yi3(rl3 rl3Var, ArrayList arrayList, int i, boolean z, HashSet hashSet) {
+        this.b = rl3Var;
+        this.c = arrayList;
+        this.d = i;
+        this.e = z;
+        this.f = hashSet;
     }
 }

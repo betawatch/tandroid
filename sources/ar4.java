@@ -1,73 +1,34 @@
 // default package
 
-import android.content.Context;
-import android.graphics.PorterDuff;
-import android.graphics.PorterDuffColorFilter;
-import android.text.TextUtils;
-import android.view.View;
-import android.widget.FrameLayout;
-import android.widget.ImageView;
-import android.widget.TextView;
-import java.util.HashSet;
-import org.telegram.messenger.beta.R;
+import android.text.TextPaint;
+import android.text.style.CharacterStyle;
+import android.text.style.UpdateAppearance;
 
-/* compiled from: r8-map-id-f62e236920763c998eb624a0ee24bec0d616b5d14d253ce5ce80e1d3a8d76c43 */
+/* compiled from: r8-map-id-a1fbd2bd6d1f506293aad2a8b3024b9d8b92e90e827b38a0958e3a1a37fff2c9 */
 /* loaded from: classes2.dex */
-public final class ar4 extends FrameLayout implements xsb {
-    public final atb a;
-    public final ImageView b;
-    public final TextView c;
-    public int d;
-    public boolean e;
+public class ar4 extends CharacterStyle implements UpdateAppearance {
+    public int a;
+    public int b;
+    public float c;
+    public final stb d;
 
-    public ar4(Context context, atb atbVar) {
-        super(context);
-        this.a = atbVar;
-        ImageView imageView = new ImageView(context);
-        this.b = imageView;
-        imageView.setScaleType(ImageView.ScaleType.CENTER);
-        imageView.setImageResource(R.drawable.msg_arrow_back);
-        addView(imageView, vxe.d(48, 48.0f, 8388627, 6.0f, 0.0f, 0.0f, 0.0f));
-        TextView textView = new TextView(context);
-        this.c = textView;
-        textView.setText(ue6.M0(2131751123, null));
-        textView.setTextSize(1, 15.0f);
-        textView.setTypeface(gl.o());
-        textView.setSingleLine(true);
-        textView.setEllipsize(TextUtils.TruncateAt.END);
-        addView(textView, vxe.d(-2, -2.0f, 8388627, 50.0f, 0.0f, 16.0f, 0.0f));
-        updateColors();
+    public ar4(int i, stb stbVar) {
+        this.c = 1.0f;
+        this.b = i;
+        this.d = stbVar;
     }
 
-    public final int a(float f) {
-        return yn2.o(etb.v0(etb.Nl, this.a), (int) (f * 255.0f));
-    }
-
-    @Override // xsb
-    public final void addColorKeys(HashSet hashSet) {
-        hashSet.add(Integer.valueOf(etb.Nl));
-    }
-
-    public void setOnBackClickListener(View.OnClickListener onClickListener) {
-        this.b.setOnClickListener(onClickListener);
-    }
-
-    @Override // xsb
-    public final void updateColors() {
-        this.c.setTextColor(a(0.6f));
-        int a = a(1.0f);
-        if (this.e && a == this.d) {
-            return;
+    @Override // android.text.style.CharacterStyle
+    public void updateDrawState(TextPaint textPaint) {
+        this.a = xtb.p1(this.c, xtb.v0(this.b, this.d));
+        int color = textPaint.getColor();
+        int i = this.a;
+        if (color != i) {
+            textPaint.setColor(i);
         }
-        this.e = true;
-        this.d = a;
-        PorterDuffColorFilter porterDuffColorFilter = new PorterDuffColorFilter(a(0.6f), PorterDuff.Mode.MULTIPLY);
-        ImageView imageView = this.b;
-        imageView.setColorFilter(porterDuffColorFilter);
-        if (imageView.getBackground() != null) {
-            etb.F1(imageView.getBackground(), a(0.1f), true);
-        } else {
-            imageView.setBackground(etb.f0(a(0.1f), 1, -1));
-        }
+    }
+
+    public ar4(int i) {
+        this(i, null);
     }
 }

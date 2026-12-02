@@ -1,21 +1,48 @@
 // default package
 
-/* compiled from: r8-map-id-f62e236920763c998eb624a0ee24bec0d616b5d14d253ce5ce80e1d3a8d76c43 */
-/* loaded from: classes.dex */
-public final class qw9 {
-    public static final String c;
-    public static final String d;
-    public final String a;
-    public final int b;
+import android.os.SystemClock;
+import org.webrtc.VideoFrame;
+import org.webrtc.VideoSink;
 
-    static {
-        String str = mhc.a;
-        c = "0";
-        d = "1";
+/* compiled from: r8-map-id-a1fbd2bd6d1f506293aad2a8b3024b9d8b92e90e827b38a0958e3a1a37fff2c9 */
+/* loaded from: classes2.dex */
+public final class qw9 implements VideoSink {
+    public volatile pj8 a;
+    public volatile jsc b;
+    public volatile int c;
+    public volatile int d;
+    public volatile long e;
+    public final ua9 f = new ua9(this, 26);
+    public final /* synthetic */ tw9 h;
+
+    public qw9(tw9 tw9Var) {
+        this.h = tw9Var;
     }
 
-    public qw9(String str, int i) {
-        this.a = str;
-        this.b = i;
+    public final boolean a(long j) {
+        long elapsedRealtime = SystemClock.elapsedRealtime();
+        return this.e < j ? elapsedRealtime - j < 700 : elapsedRealtime - this.e < 5000;
+    }
+
+    @Override // org.webrtc.VideoSink
+    public final void onFrame(VideoFrame videoFrame) {
+        long elapsedRealtime = SystemClock.elapsedRealtime();
+        boolean z = elapsedRealtime - this.e > 5000;
+        this.e = elapsedRealtime;
+        int rotatedWidth = videoFrame.getRotatedWidth();
+        int rotatedHeight = videoFrame.getRotatedHeight();
+        if (rotatedWidth != this.c || rotatedHeight != this.d || z) {
+            this.c = rotatedWidth;
+            this.d = rotatedHeight;
+            ol.d3(this.f);
+        }
+        pj8 pj8Var = this.a;
+        jsc jscVar = this.b;
+        if (pj8Var != null) {
+            pj8Var.onFrame(videoFrame);
+        }
+        if (jscVar != null) {
+            jscVar.onFrame(videoFrame);
+        }
     }
 }

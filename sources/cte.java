@@ -1,11 +1,13 @@
 // default package
 
-import android.view.View;
-
-/* compiled from: r8-map-id-f62e236920763c998eb624a0ee24bec0d616b5d14d253ce5ce80e1d3a8d76c43 */
 /* loaded from: classes.dex */
-public abstract class cte {
-    public abstract View b(int i);
+public final class cte extends mad {
+    public final /* synthetic */ jne b;
 
-    public abstract boolean c();
+    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
+    public cte(jne jneVar) {
+        super((byte) 5, false);
+        this.b = jneVar;
+        attachInterface(this, "com.google.android.gms.clearcut.internal.IClearcutLoggerCallbacks");
+    }
 }

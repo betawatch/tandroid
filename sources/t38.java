@@ -1,70 +1,42 @@
 // default package
 
-import android.content.Context;
-import android.text.TextUtils;
-import android.view.View;
-import android.widget.FrameLayout;
+import android.animation.ValueAnimator;
 import android.widget.TextView;
-import org.telegram.messenger.beta.R;
-import org.telegram.tgnet.tl.TL_account;
 
-/* compiled from: r8-map-id-f62e236920763c998eb624a0ee24bec0d616b5d14d253ce5ce80e1d3a8d76c43 */
+/* compiled from: r8-map-id-a1fbd2bd6d1f506293aad2a8b3024b9d8b92e90e827b38a0958e3a1a37fff2c9 */
 /* loaded from: classes2.dex */
-public final class t38 extends gdc {
-    public static final /* synthetic */ int b = 0;
+public final /* synthetic */ class t38 implements ValueAnimator.AnimatorUpdateListener {
+    public final /* synthetic */ byte a;
+    public final /* synthetic */ e48 b;
 
-    static {
-        gdc.h(new t38());
+    public /* synthetic */ t38(e48 e48Var, byte b) {
+        this.a = b;
+        this.b = e48Var;
     }
 
-    @Override // gdc
-    public final void b(View view, hdc hdcVar, boolean z, qec qecVar, vec vecVar) {
-        u38 u38Var = (u38) view;
-        TL_account.Passkey passkey = (TL_account.Passkey) hdcVar.H;
-        View.OnClickListener onClickListener = hdcVar.E;
-        atb atbVar = u38Var.d;
-        FrameLayout frameLayout = u38Var.e;
-        ne0 ne0Var = u38Var.f;
-        u38Var.w = passkey.id;
-        long j = passkey.software_emoji_id;
-        if (j != 0) {
-            ne0Var.setAnimatedEmojiDrawable(vl.m(u38Var.c, j, null, 3));
-            frameLayout.setBackground(null);
-            ne0Var.setColorFilter(null);
-            u38Var.a = false;
-            ne0Var.setScaleX(1.0f);
-            ne0Var.setScaleY(1.0f);
-        } else {
-            int M = gl.M(4.0f);
-            int i = etb.G6;
-            cub.B(frameLayout, etb.b0(M, etb.p1(0.04f, etb.v0(i, atbVar))), cub.K(0.04f, i), atbVar);
-            u38Var.a();
-            ne0Var.setImageResource(R.drawable.msg2_permissions);
-            ne0Var.setScaleX(0.666f);
-            ne0Var.setScaleY(0.666f);
-            ne0Var.setAnimatedEmojiDrawable(null);
+    @Override // android.animation.ValueAnimator.AnimatorUpdateListener
+    public final void onAnimationUpdate(ValueAnimator valueAnimator) {
+        byte b = this.a;
+        e48 e48Var = this.b;
+        switch (b) {
+            case 0:
+                float floatValue = ((Float) valueAnimator.getAnimatedValue()).floatValue();
+                e48Var.b0 = floatValue;
+                e48Var.h(floatValue);
+                e48Var.setAlpha(e48Var.b0);
+                break;
+            default:
+                float floatValue2 = ((Float) valueAnimator.getAnimatedValue()).floatValue();
+                b6 b6Var = e48Var.e;
+                b6Var.setScaleX(ol.S1(0.8f, 1.0f, floatValue2));
+                b6Var.setScaleY(ol.S1(0.8f, 1.0f, floatValue2));
+                b6Var.setAlpha(ol.S1(0.0f, 1.0f, floatValue2));
+                TextView textView = e48Var.x;
+                textView.setScaleX(ol.S1(1.0f, 0.9f, floatValue2));
+                textView.setScaleY(ol.S1(1.0f, 0.9f, floatValue2));
+                textView.setAlpha(ol.S1(1.0f, 0.0f, floatValue2));
+                e48Var.s.setAlpha(ol.S1(0.0f, 1.0f, floatValue2));
+                break;
         }
-        boolean isEmpty = TextUtils.isEmpty(passkey.name);
-        TextView textView = u38Var.h;
-        if (isEmpty) {
-            textView.setText(ue6.M0(2131747342, null));
-        } else {
-            textView.setText(passkey.name);
-        }
-        int i2 = passkey.last_usage_date;
-        TextView textView2 = u38Var.n;
-        if (i2 != 0) {
-            textView2.setText(ue6.a0(null, null, 2131747348, ue6.x(i2, false)));
-        } else {
-            textView2.setText(ue6.a0(null, null, 2131747361, ue6.x(passkey.date, false)));
-        }
-        u38Var.r.setOnClickListener(onClickListener);
-        u38Var.s = z;
-        u38Var.setWillNotDraw(!z);
-    }
-
-    @Override // gdc
-    public final View d(Context context, ub9 ub9Var, int i, atb atbVar) {
-        return new u38(i, atbVar, context);
     }
 }

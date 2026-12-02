@@ -1,49 +1,45 @@
 // default package
 
-import android.content.Context;
-import android.graphics.Canvas;
-import android.graphics.drawable.Drawable;
-
-/* compiled from: r8-map-id-f62e236920763c998eb624a0ee24bec0d616b5d14d253ce5ce80e1d3a8d76c43 */
+/* compiled from: r8-map-id-a1fbd2bd6d1f506293aad2a8b3024b9d8b92e90e827b38a0958e3a1a37fff2c9 */
 /* loaded from: classes2.dex */
-public final class ea7 extends g92 {
-    public final /* synthetic */ ia7 B0;
+public final /* synthetic */ class ea7 implements Runnable {
+    public final /* synthetic */ byte a;
+    public final /* synthetic */ ta7 b;
 
-    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
-    public ea7(ia7 ia7Var, Context context) {
-        super(context, null, false, null);
-        this.B0 = ia7Var;
+    public /* synthetic */ ea7(ta7 ta7Var, byte b) {
+        this.a = b;
+        this.b = ta7Var;
     }
 
-    @Override // g92, android.view.ViewGroup, android.view.View
-    public final void dispatchDraw(Canvas canvas) {
-        super.dispatchDraw(canvas);
-        ia7 ia7Var = this.B0;
-        ia7Var.X.i0(ia7Var.c0.getAvatarImageView().getX(), ia7Var.c0.getAvatarImageView().getY(), ia7Var.c0.getAvatarImageView().getWidth(), ia7Var.c0.getAvatarImageView().getHeight());
-        if (ia7Var.Z) {
-            canvas.save();
-            canvas.scale(0.9f, 0.9f, ia7Var.X.r(), ia7Var.X.s());
-            ia7Var.X.h(canvas, null);
-            canvas.restore();
+    @Override // java.lang.Runnable
+    public final void run() {
+        byte b = this.a;
+        byte b2 = 0;
+        ta7 ta7Var = this.b;
+        switch (b) {
+            case 0:
+                ta7Var.l();
+                break;
+            case 1:
+                ta7Var.getClass();
+                eva.f(false);
+                eva evaVar = ta7Var.i0;
+                if (evaVar != null) {
+                    evaVar.b(ta7Var.F);
+                }
+                ol.d3(new ea7(ta7Var, b2));
+                break;
+            case 2:
+                eva.f(false);
+                eva evaVar2 = ta7Var.i0;
+                if (evaVar2 != null) {
+                    evaVar2.b(ta7Var.F);
+                }
+                ol.d3(new ea7(ta7Var, (byte) 3));
+                break;
+            default:
+                ta7Var.k();
+                break;
         }
-        if (ia7Var.Y) {
-            int r = (int) (ia7Var.X.r() - (etb.T0.getIntrinsicWidth() / 2));
-            int s = (int) (ia7Var.X.s() - (etb.T0.getIntrinsicHeight() / 2));
-            Drawable drawable = etb.T0;
-            drawable.setBounds(r, s, drawable.getIntrinsicWidth() + r, etb.T0.getIntrinsicHeight() + s);
-            etb.T0.draw(canvas);
-        }
-    }
-
-    @Override // g92, android.view.ViewGroup, android.view.View
-    public final void onAttachedToWindow() {
-        super.onAttachedToWindow();
-        this.B0.X.I();
-    }
-
-    @Override // g92, android.view.ViewGroup, android.view.View
-    public final void onDetachedFromWindow() {
-        super.onDetachedFromWindow();
-        this.B0.X.K();
     }
 }

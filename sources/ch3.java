@@ -1,43 +1,35 @@
 // default package
 
-import java.util.ArrayList;
-import org.telegram.tgnet.TLRPC;
+import android.animation.ValueAnimator;
 
-/* compiled from: r8-map-id-f62e236920763c998eb624a0ee24bec0d616b5d14d253ce5ce80e1d3a8d76c43 */
+/* compiled from: r8-map-id-a1fbd2bd6d1f506293aad2a8b3024b9d8b92e90e827b38a0958e3a1a37fff2c9 */
 /* loaded from: classes2.dex */
-public final /* synthetic */ class ch3 implements sk3, pv2 {
-    public final /* synthetic */ gh3 a;
+public final /* synthetic */ class ch3 implements ValueAnimator.AnimatorUpdateListener {
+    public final /* synthetic */ byte a;
+    public final /* synthetic */ mh3 b;
 
-    public /* synthetic */ ch3(gh3 gh3Var) {
-        this.a = gh3Var;
+    public /* synthetic */ ch3(mh3 mh3Var, byte b) {
+        this.a = b;
+        this.b = mh3Var;
     }
 
-    @Override // sk3
-    public final boolean F() {
-        return false;
-    }
-
-    @Override // pv2
-    public final void b(TLRPC.User user) {
-        this.a.q0(user);
-    }
-
-    @Override // sk3
-    public final boolean q(yk3 yk3Var, ArrayList arrayList, CharSequence charSequence, boolean z, boolean z2, int i, int i2, y4c y4cVar) {
-        if (arrayList.isEmpty()) {
-            return true;
+    @Override // android.animation.ValueAnimator.AnimatorUpdateListener
+    public final void onAnimationUpdate(ValueAnimator valueAnimator) {
+        byte b = this.a;
+        mh3 mh3Var = this.b;
+        switch (b) {
+            case 0:
+                mh3Var.W3 = ((Float) valueAnimator.getAnimatedValue()).floatValue();
+                mh3Var.invalidate();
+                break;
+            case 1:
+                mh3Var.X3 = ((Float) valueAnimator.getAnimatedValue()).floatValue();
+                mh3Var.invalidate();
+                break;
+            default:
+                mh3Var.z4 = ((Float) valueAnimator.getAnimatedValue()).floatValue();
+                mh3Var.invalidate();
+                break;
         }
-        long j = ((ui7) arrayList.get(0)).a;
-        if (!bh3.D(j)) {
-            return true;
-        }
-        gh3 gh3Var = this.a;
-        gh3Var.q0(gh3Var.getMessagesController().X1(Long.valueOf(j)));
-        return true;
-    }
-
-    @Override // sk3
-    public final boolean s(yk3 yk3Var) {
-        return false;
     }
 }

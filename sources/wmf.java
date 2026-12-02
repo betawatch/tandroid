@@ -1,36 +1,16 @@
 // default package
 
-import java.util.Arrays;
-
-/* compiled from: r8-map-id-f62e236920763c998eb624a0ee24bec0d616b5d14d253ce5ce80e1d3a8d76c43 */
+/* compiled from: r8-map-id-a1fbd2bd6d1f506293aad2a8b3024b9d8b92e90e827b38a0958e3a1a37fff2c9 */
 /* loaded from: classes.dex */
 public final class wmf {
-    public final Boolean a;
-    public final Boolean b;
-    public final Boolean c;
-    public final Boolean d;
-    public final Boolean e;
+    public final Throwable a;
 
-    public /* synthetic */ wmf(dn2 dn2Var) {
-        this.a = (Boolean) dn2Var.b;
-        this.b = (Boolean) dn2Var.c;
-        this.c = (Boolean) dn2Var.d;
-        this.d = (Boolean) dn2Var.e;
-        this.e = (Boolean) dn2Var.f;
+    static {
+        new wmf(new j2("Failure occurred while trying to finish a future.", (byte) 5));
     }
 
-    public final boolean equals(Object obj) {
-        if (obj == this) {
-            return true;
-        }
-        if (!(obj instanceof wmf)) {
-            return false;
-        }
-        wmf wmfVar = (wmf) obj;
-        return s0f.a(this.a, wmfVar.a) && s0f.a(this.b, wmfVar.b) && s0f.a(this.c, wmfVar.c) && s0f.a(this.d, wmfVar.d) && s0f.a(this.e, wmfVar.e);
-    }
-
-    public final int hashCode() {
-        return Arrays.hashCode(new Object[]{this.a, this.b, this.c, this.d, this.e});
+    public wmf(Throwable th) {
+        th.getClass();
+        this.a = th;
     }
 }

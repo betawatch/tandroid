@@ -1,84 +1,40 @@
 // default package
 
-import android.content.SharedPreferences;
-import org.telegram.tgnet.ConnectionsManager;
+import android.graphics.Paint;
+import android.graphics.RadialGradient;
+import android.graphics.RectF;
 import org.telegram.tgnet.TLRPC;
-import org.telegram.ui.ActionBar.e;
+import org.telegram.tgnet.tl.TL_stars;
 
-/* compiled from: r8-map-id-f62e236920763c998eb624a0ee24bec0d616b5d14d253ce5ce80e1d3a8d76c43 */
+/* compiled from: r8-map-id-a1fbd2bd6d1f506293aad2a8b3024b9d8b92e90e827b38a0958e3a1a37fff2c9 */
 /* loaded from: classes2.dex */
-public final class pz8 extends d6 {
-    public final /* synthetic */ String a;
-    public final /* synthetic */ sz8 b;
+public final class pz8 {
+    public final long a;
+    public final TLRPC.Document b;
+    public final long c;
+    public final int d;
+    public final String e;
+    public q5b f;
+    public RadialGradient h;
+    public Paint i;
+    public dm j;
+    public tm k;
+    public final t51 m;
+    public int g = -1;
+    public final RectF l = new RectF();
 
-    public pz8(sz8 sz8Var, String str) {
-        this.b = sz8Var;
-        this.a = str;
-    }
-
-    @Override // d6
-    public final void b(int i) {
-        int i2;
-        int i3;
-        int i4;
-        int i5;
-        int i6;
-        int i7;
-        int i8;
-        sz8 sz8Var = this.b;
-        long j = sz8Var.h;
-        long j2 = sz8Var.f;
-        String str = this.a;
-        if (i == -1) {
-            if (!sz8Var.n && sz8Var.r) {
-                i8 = ((e) sz8Var).currentAccount;
-                fg7.s1(i8).X3.edit().putInt("notify2_" + str, 0).apply();
-            }
-        } else if (i == 1) {
-            i2 = ((e) sz8Var).currentAccount;
-            SharedPreferences sharedPreferences = fg7.s1(i2).X3;
-            SharedPreferences.Editor edit = sharedPreferences.edit();
-            edit.putBoolean("custom_" + str, true);
-            i3 = ((e) sz8Var).currentAccount;
-            TLRPC.Dialog dialog = (TLRPC.Dialog) fg7.s1(i3).R.f(j2);
-            if (sz8Var.r) {
-                edit.putInt("notify2_" + str, 0);
-                if (j == 0) {
-                    i7 = ((e) sz8Var).currentAccount;
-                    vi7.a0(i7).G1(j2, 0L);
-                    if (dialog != null) {
-                        dialog.notify_settings = new TLRPC.TL_peerNotifySettings();
-                    }
-                }
-            } else {
-                edit.putInt("notify2_" + str, 2);
-                if (j == 0) {
-                    i4 = ((e) sz8Var).currentAccount;
-                    pt7.n(i4).N(j2);
-                    i5 = ((e) sz8Var).currentAccount;
-                    vi7.a0(i5).G1(j2, 1L);
-                    if (dialog != null) {
-                        TLRPC.TL_peerNotifySettings tL_peerNotifySettings = new TLRPC.TL_peerNotifySettings();
-                        dialog.notify_settings = tL_peerNotifySettings;
-                        tL_peerNotifySettings.mute_until = ConnectionsManager.DEFAULT_DATACENTER_ID;
-                    }
-                }
-            }
-            edit.apply();
-            i6 = ((e) sz8Var).currentAccount;
-            pt7.n(i6).c0(sz8Var.f, sz8Var.h, true);
-            if (sz8Var.s != null) {
-                du7 du7Var = new du7();
-                du7Var.d = j2;
-                du7Var.b = true;
-                int g = rw6.g("notify2_", str, sharedPreferences, 0);
-                du7Var.c = g;
-                if (g != 0) {
-                    du7Var.a = rw6.g("notifyuntil_", str, sharedPreferences, 0);
-                }
-                sz8Var.s.e(du7Var);
-            }
-        }
-        sz8Var.finishFragment();
+    public pz8(qz8 qz8Var, TL_stars.TL_starGiftUnique tL_starGiftUnique) {
+        this.m = new t51(qz8Var);
+        this.a = tL_starGiftUnique.id;
+        TLRPC.Document document = tL_starGiftUnique.getDocument();
+        this.b = document;
+        this.c = document == null ? 0L : document.id;
+        this.d = ((TL_stars.starGiftAttributeBackdrop) c3b.i(tL_starGiftUnique.attributes, TL_stars.starGiftAttributeBackdrop.class)).center_color | (-16777216);
+        this.e = tL_starGiftUnique.slug;
+        this.f = new q5b(1, 6);
+        float M = ol.M(36.0f);
+        float f = (-M) / 2.0f;
+        float f2 = M / 2.0f;
+        this.f.c.set(f, f, f2, f2);
     }
 }

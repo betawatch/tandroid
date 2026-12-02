@@ -1,63 +1,6 @@
 // default package
 
-import android.os.Bundle;
-import com.google.android.gms.cast.CastDevice;
-import java.util.Arrays;
-import java.util.Set;
-import java.util.UUID;
-
-/* compiled from: r8-map-id-f62e236920763c998eb624a0ee24bec0d616b5d14d253ce5ce80e1d3a8d76c43 */
+/* compiled from: r8-map-id-a1fbd2bd6d1f506293aad2a8b3024b9d8b92e90e827b38a0958e3a1a37fff2c9 */
 /* loaded from: classes.dex */
-public final class ud1 implements vn {
-    public final CastDevice a;
-    public final csf b;
-    public final Bundle c;
-    public final String d = UUID.randomUUID().toString();
-
-    public /* synthetic */ ud1(u07 u07Var) {
-        this.a = (CastDevice) u07Var.b;
-        this.b = (csf) u07Var.c;
-        this.c = (Bundle) u07Var.d;
-    }
-
-    /* JADX WARN: Code restructure failed: missing block: B:28:0x0055, code lost:
-    
-        if (r3 == r1) goto L24;
-     */
-    /*
-        Code decompiled incorrectly, please refer to instructions dump.
-    */
-    public final boolean equals(Object obj) {
-        if (obj == this) {
-            return true;
-        }
-        if (!(obj instanceof ud1)) {
-            return false;
-        }
-        ud1 ud1Var = (ud1) obj;
-        if (s0f.a(this.a, ud1Var.a)) {
-            Bundle bundle = ud1Var.c;
-            Bundle bundle2 = this.c;
-            if (bundle2 != null && bundle != null) {
-                if (bundle2.size() == bundle.size()) {
-                    Set<String> keySet = bundle2.keySet();
-                    if (keySet.containsAll(bundle.keySet())) {
-                        for (String str : keySet) {
-                            if (!s0f.a(bundle2.get(str), bundle.get(str))) {
-                                break;
-                            }
-                        }
-                        if (s0f.a(this.d, ud1Var.d)) {
-                            return true;
-                        }
-                    }
-                }
-            }
-        }
-        return false;
-    }
-
-    public final int hashCode() {
-        return Arrays.hashCode(new Object[]{this.a, this.c, 0, this.d});
-    }
+public interface ud1 {
 }

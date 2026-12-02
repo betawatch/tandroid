@@ -1,34 +1,57 @@
 // default package
 
-import android.os.BadParcelableException;
-import android.os.IInterface;
-import android.os.Parcel;
-import android.os.Parcelable;
+import java.util.Iterator;
+import java.util.Map;
 
-/* compiled from: r8-map-id-f62e236920763c998eb624a0ee24bec0d616b5d14d253ce5ce80e1d3a8d76c43 */
+/* compiled from: r8-map-id-a1fbd2bd6d1f506293aad2a8b3024b9d8b92e90e827b38a0958e3a1a37fff2c9 */
 /* loaded from: classes.dex */
-public abstract class brd {
-    public static final /* synthetic */ int a = 0;
+public final class brd extends nod {
+    public final transient qid h;
+    public final transient Object[] n;
+    public final transient boolean r;
 
-    static {
-        brd.class.getClassLoader();
+    public brd(qid qidVar, Object[] objArr) {
+        super((byte) 1);
+        this.h = qidVar;
+        this.n = objArr;
+        this.r = true;
     }
 
-    public static Parcelable a(Parcel parcel, Parcelable.Creator creator) {
-        if (parcel.readInt() == 0) {
-            return null;
+    @Override // java.util.AbstractCollection, java.util.Collection, java.util.Set
+    public final boolean contains(Object obj) {
+        if (obj instanceof Map.Entry) {
+            Map.Entry entry = (Map.Entry) obj;
+            Object key = entry.getKey();
+            Object value = entry.getValue();
+            if (value != null && value.equals(this.h.get(key))) {
+                return true;
+            }
         }
-        return (Parcelable) creator.createFromParcel(parcel);
+        return false;
     }
 
-    public static void b(Parcel parcel) {
-        int dataAvail = parcel.dataAvail();
-        if (dataAvail > 0) {
-            throw new BadParcelableException(nm9.j(dataAvail, "Parcel data not fully consumed, unread size: "));
+    @Override // jkd
+    public final int h(Object[] objArr) {
+        znd zndVar = this.f;
+        if (zndVar == null) {
+            zndVar = new xqd(this);
+            this.f = zndVar;
         }
+        return zndVar.h(objArr);
     }
 
-    public static void c(Parcel parcel, IInterface iInterface) {
-        parcel.writeStrongBinder(iInterface.asBinder());
+    @Override // java.util.AbstractCollection, java.util.Collection, java.lang.Iterable, java.util.Set
+    public final Iterator iterator() {
+        znd zndVar = this.f;
+        if (zndVar == null) {
+            zndVar = new xqd(this);
+            this.f = zndVar;
+        }
+        return zndVar.listIterator(0);
+    }
+
+    @Override // java.util.AbstractCollection, java.util.Collection, java.util.Set
+    public final int size() {
+        return this.r ? 1 : 0;
     }
 }

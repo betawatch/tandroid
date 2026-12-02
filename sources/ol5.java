@@ -1,120 +1,125 @@
 // default package
 
-import android.graphics.Bitmap;
-import android.os.AsyncTask;
-import java.io.BufferedReader;
-import java.io.InputStreamReader;
-import java.net.HttpURLConnection;
-import java.net.URL;
-import java.util.HashMap;
-import java.util.Map;
+import j$.util.Objects;
+import java.io.EOFException;
+import java.util.Arrays;
 
-/* compiled from: r8-map-id-f62e236920763c998eb624a0ee24bec0d616b5d14d253ce5ce80e1d3a8d76c43 */
+/* compiled from: r8-map-id-a1fbd2bd6d1f506293aad2a8b3024b9d8b92e90e827b38a0958e3a1a37fff2c9 */
 /* loaded from: classes.dex */
-public final class ol5 extends AsyncTask {
-    public final /* synthetic */ byte a = 1;
-    public final HashMap b = new HashMap();
-    public Exception c;
-    public final vhc d;
+public final class ol5 implements v7c {
+    public static final dr4 f;
+    public static final dr4 g;
+    public final v7c a;
+    public final dr4 b;
+    public dr4 c;
+    public byte[] d;
+    public int e;
 
-    public ol5(vhc vhcVar) {
-        this.d = vhcVar;
+    static {
+        cr4 cr4Var = new cr4();
+        cr4Var.s = jk7.n("application/id3");
+        f = new dr4(cr4Var);
+        cr4 cr4Var2 = new cr4();
+        cr4Var2.s = jk7.n("application/x-emsg");
+        g = new dr4(cr4Var2);
     }
 
-    @Override // android.os.AsyncTask
-    public final Object doInBackground(Object[] objArr) {
-        byte b = this.a;
-        HashMap hashMap = this.b;
-        switch (b) {
-            case 0:
-                try {
-                    HttpURLConnection httpURLConnection = (HttpURLConnection) new URL(((String[]) objArr)[0]).openConnection();
-                    for (Map.Entry entry : hashMap.entrySet()) {
-                        if (entry.getKey() != null && entry.getValue() != null) {
-                            httpURLConnection.setRequestProperty((String) entry.getKey(), (String) entry.getValue());
-                        }
-                    }
-                    httpURLConnection.setRequestMethod("GET");
-                    httpURLConnection.setDoInput(true);
-                    int responseCode = httpURLConnection.getResponseCode();
-                    if (responseCode < 200 || responseCode >= 300) {
-                        httpURLConnection.disconnect();
-                        break;
-                    } else if (httpURLConnection.getContentType() == null || !httpURLConnection.getContentType().contains("svg")) {
-                        break;
-                    } else {
-                        break;
-                    }
-                } catch (Exception e) {
-                    this.c = e;
-                    return null;
-                }
-                break;
-            default:
-                try {
-                    HttpURLConnection httpURLConnection2 = (HttpURLConnection) new URL(((String[]) objArr)[0]).openConnection();
-                    for (Map.Entry entry2 : hashMap.entrySet()) {
-                        if (entry2.getKey() != null && entry2.getValue() != null) {
-                            httpURLConnection2.setRequestProperty((String) entry2.getKey(), (String) entry2.getValue());
-                        }
-                    }
-                    httpURLConnection2.setRequestMethod("GET");
-                    httpURLConnection2.setDoInput(true);
-                    int responseCode2 = httpURLConnection2.getResponseCode();
-                    BufferedReader bufferedReader = (responseCode2 < 200 || responseCode2 >= 300) ? new BufferedReader(new InputStreamReader(httpURLConnection2.getErrorStream())) : new BufferedReader(new InputStreamReader(httpURLConnection2.getInputStream()));
-                    StringBuilder sb = new StringBuilder();
-                    while (true) {
-                        String readLine = bufferedReader.readLine();
-                        if (readLine == null) {
-                            bufferedReader.close();
-                            break;
-                        } else {
-                            sb.append(readLine);
-                        }
-                    }
-                } catch (Exception e2) {
-                    this.c = e2;
-                    return null;
-                }
-                break;
+    public ol5(v7c v7cVar, int i) {
+        this.a = v7cVar;
+        if (i == 1) {
+            this.b = f;
+        } else {
+            if (i != 3) {
+                of6.i(dn9.k(i, "Unknown metadataType: "));
+                throw null;
+            }
+            this.b = g;
         }
-        return null;
+        this.d = new byte[0];
+        this.e = 0;
     }
 
-    @Override // android.os.AsyncTask
-    public final void onPostExecute(Object obj) {
-        byte b = this.a;
-        vhc vhcVar = this.d;
-        switch (b) {
-            case 0:
-                Bitmap bitmap = (Bitmap) obj;
-                zv9 zv9Var = (zv9) vhcVar;
-                if (zv9Var != null) {
-                    if (this.c != null) {
-                        zv9Var.a(null);
-                        break;
-                    } else {
-                        zv9Var.a(bitmap);
-                        break;
-                    }
-                }
-                break;
-            default:
-                String str = (String) obj;
-                if (vhcVar != null) {
-                    if (this.c != null) {
-                        vhcVar.a(null);
-                        break;
-                    } else {
-                        vhcVar.a(str);
-                        break;
-                    }
-                }
-                break;
+    @Override // v7c
+    public final void a(long j, int i, int i2, int i3, u7c u7cVar) {
+        this.c.getClass();
+        int i4 = this.e - i3;
+        d38 d38Var = new d38(Arrays.copyOfRange(this.d, i4 - i2, i4));
+        byte[] bArr = this.d;
+        System.arraycopy(bArr, i4, bArr, 0, i3);
+        this.e = i3;
+        String str = this.c.t;
+        dr4 dr4Var = this.b;
+        String str2 = dr4Var.t;
+        String str3 = dr4Var.t;
+        if (!Objects.equals(str, str2)) {
+            if (!"application/x-emsg".equals(this.c.t)) {
+                bmd.f("HlsSampleStreamWrapper", "Ignoring sample for unsupported format: " + this.c.t);
+                return;
+            }
+            g74 c = cs.c(d38Var);
+            dr4 a = c.a();
+            if (a == null || !Objects.equals(str3, a.t)) {
+                bmd.f("HlsSampleStreamWrapper", "Ignoring EMSG. Expected it to contain wrapped " + str3 + " but actual wrapped format: " + c.a());
+                return;
+            }
+            byte[] c2 = c.c();
+            c2.getClass();
+            d38Var = new d38(c2);
         }
+        int a2 = d38Var.a();
+        v7c v7cVar = this.a;
+        v7cVar.e(a2, d38Var);
+        v7cVar.a(j, i, a2, 0, u7cVar);
     }
 
-    public ol5(zv9 zv9Var) {
-        this.d = zv9Var;
+    @Override // v7c
+    public final void b(d38 d38Var, int i, int i2) {
+        int i3 = this.e + i;
+        byte[] bArr = this.d;
+        if (bArr.length < i3) {
+            bArr = Arrays.copyOf(bArr, (i3 / 2) + i3);
+            this.d = bArr;
+        }
+        d38Var.k(this.e, i, bArr);
+        this.e += i;
+    }
+
+    @Override // v7c
+    public final int c(y83 y83Var, int i, boolean z) {
+        int i2 = this.e + i;
+        byte[] bArr = this.d;
+        if (bArr.length < i2) {
+            bArr = Arrays.copyOf(bArr, (i2 / 2) + i2);
+            this.d = bArr;
+        }
+        int read = y83Var.read(bArr, this.e, i);
+        if (read != -1) {
+            this.e += read;
+            return read;
+        }
+        if (z) {
+            return -1;
+        }
+        throw new EOFException();
+    }
+
+    @Override // v7c
+    public final /* synthetic */ void e(int i, d38 d38Var) {
+        utb.b(this, d38Var, i);
+    }
+
+    @Override // v7c
+    public final int f(y83 y83Var, int i, boolean z) {
+        return c(y83Var, i, z);
+    }
+
+    @Override // v7c
+    public final void g(dr4 dr4Var) {
+        this.c = dr4Var;
+        this.a.g(this.b);
+    }
+
+    @Override // v7c
+    public final void d(long j) {
     }
 }

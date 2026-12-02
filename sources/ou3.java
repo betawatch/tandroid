@@ -1,51 +1,22 @@
 // default package
 
-import java.util.ArrayList;
+import android.util.SparseArray;
 
-/* compiled from: r8-map-id-f62e236920763c998eb624a0ee24bec0d616b5d14d253ce5ce80e1d3a8d76c43 */
-/* loaded from: classes2.dex */
-public final /* synthetic */ class ou3 {
-    public final /* synthetic */ byte a;
-    public final /* synthetic */ Object b;
+/* compiled from: r8-map-id-a1fbd2bd6d1f506293aad2a8b3024b9d8b92e90e827b38a0958e3a1a37fff2c9 */
+/* loaded from: classes.dex */
+public final class ou3 {
+    public final int a;
+    public final int b;
+    public final SparseArray c = new SparseArray();
+    public final SparseArray d = new SparseArray();
+    public final SparseArray e = new SparseArray();
+    public final SparseArray f = new SparseArray();
+    public final SparseArray g = new SparseArray();
+    public ju3 h;
+    public qk0 i;
 
-    public /* synthetic */ ou3(Object obj, byte b) {
-        this.a = b;
-        this.b = obj;
-    }
-
-    public final void a(int i, boolean z) {
-        va vaVar;
-        byte b = this.a;
-        Object obj = this.b;
-        switch (b) {
-            case 0:
-                ArrayList arrayList = ((qu3) obj).b;
-                int size = arrayList.size();
-                int i2 = 0;
-                while (i2 < size) {
-                    Object obj2 = arrayList.get(i2);
-                    i2++;
-                    ((ou3) obj2).a(i, z);
-                }
-                break;
-            case 1:
-                j15 j15Var = (j15) obj;
-                j15Var.h++;
-                j15Var.j += z ? 1 : -1;
-                break;
-            case 2:
-                ((Runnable) obj).run();
-                break;
-            default:
-                dwc dwcVar = (dwc) obj;
-                apa apaVar = dwcVar.w;
-                if ((i == 1 || i == 3) && (vaVar = dwcVar.a) != null) {
-                    dwcVar.s = z;
-                    vaVar.removeCallbacks(apaVar);
-                    apaVar.run();
-                    break;
-                }
-                break;
-        }
+    public ou3(int i, int i2) {
+        this.a = i;
+        this.b = i2;
     }
 }

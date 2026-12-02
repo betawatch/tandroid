@@ -1,62 +1,55 @@
 // default package
 
 import android.content.Context;
-import android.graphics.Canvas;
-import android.graphics.Paint;
 import android.graphics.PorterDuff;
 import android.graphics.PorterDuffColorFilter;
 import android.view.View;
-import android.widget.FrameLayout;
 import android.widget.ImageView;
 import android.widget.TextView;
 import org.telegram.messenger.beta.R;
-import org.telegram.tgnet.TLObject;
 
-/* compiled from: r8-map-id-f62e236920763c998eb624a0ee24bec0d616b5d14d253ce5ce80e1d3a8d76c43 */
+/* compiled from: r8-map-id-a1fbd2bd6d1f506293aad2a8b3024b9d8b92e90e827b38a0958e3a1a37fff2c9 */
 /* loaded from: classes3.dex */
-public final class xa extends FrameLayout {
-    public final ImageView a;
-    public final TextView b;
-    public final ImageView c;
-    public final Paint d;
-    public boolean e;
+public final class xa extends bec {
+    public static final /* synthetic */ int b = 0;
 
-    public xa(Context context) {
-        super(context);
-        this.d = new Paint(1);
-        ImageView imageView = new ImageView(context);
-        this.a = imageView;
-        ImageView.ScaleType scaleType = ImageView.ScaleType.CENTER;
-        imageView.setScaleType(scaleType);
-        imageView.setImageResource(R.drawable.menu_clear_recent);
-        addView(imageView, vxe.d(32, 32.0f, 19, 10.0f, 8.0f, 8.0f, 8.0f));
-        TextView textView = new TextView(context);
-        this.b = textView;
-        textView.setTextSize(1, 16.0f);
-        addView(textView, vxe.d(-1, -2.0f, 19, 64.0f, 8.0f, 64.0f, 8.0f));
-        ImageView imageView2 = new ImageView(context);
-        this.c = imageView2;
-        imageView2.setScaleType(scaleType);
-        imageView2.setImageResource(R.drawable.menu_browser_arrowup);
-        addView(imageView2, vxe.d(32, 32.0f, 21, 8.0f, 8.0f, 10.0f, 8.0f));
+    static {
+        bec.h(new xa());
     }
 
-    @Override // android.view.View
-    public final void onDraw(Canvas canvas) {
-        super.onDraw(canvas);
-        if (this.e) {
-            canvas.drawRect(gl.M(64.0f), getHeight() - Math.max(gl.M(0.66f), 1), getWidth(), getHeight(), this.d);
+    @Override // bec
+    public final void b(View view, cec cecVar, boolean z, lfc lfcVar, qfc qfcVar) {
+        ya yaVar = (ya) view;
+        if (cecVar.H == null) {
+            yaVar.setAsShowMore((fb) cecVar.I);
+            return;
         }
+        int i = cecVar.A;
+        String charSequence = cecVar.m.toString();
+        View.OnClickListener onClickListener = cecVar.E;
+        fb fbVar = (fb) cecVar.I;
+        ImageView imageView = yaVar.a;
+        imageView.setVisibility(0);
+        int i2 = fbVar.G;
+        int i3 = fbVar.I;
+        TextView textView = yaVar.b;
+        textView.setTextColor(i3);
+        int p1 = xtb.p1(0.6f, i3);
+        PorterDuff.Mode mode = PorterDuff.Mode.SRC_IN;
+        imageView.setColorFilter(new PorterDuffColorFilter(p1, mode));
+        ImageView imageView2 = yaVar.c;
+        imageView2.setColorFilter(new PorterDuffColorFilter(xtb.p1(0.6f, i3), mode));
+        imageView2.setBackground(xtb.Z(0, xtb.p1(0.15f, i3), ol.M(4.0f), ol.M(4.0f)));
+        imageView.setImageResource(i == 0 ? R.drawable.msg_clear_recent : R.drawable.msg_search);
+        textView.setText(charSequence);
+        imageView2.setOnClickListener(onClickListener);
+        yaVar.d.setColor(xtb.p1(0.1f, fbVar.I));
+        yaVar.e = z;
+        yaVar.setWillNotDraw(!z);
     }
 
-    @Override // android.widget.FrameLayout, android.view.View
-    public final void onMeasure(int i, int i2) {
-        super.onMeasure(View.MeasureSpec.makeMeasureSpec(View.MeasureSpec.getSize(i), TLObject.FLAG_30), i2);
-    }
-
-    public void setAsShowMore(eb ebVar) {
-        ImageView imageView = this.a;
-        imageView.setImageResource(R.drawable.arrow_more);
-        imageView.setColorFilter(new PorterDuffColorFilter(ebVar.I, PorterDuff.Mode.SRC_IN));
+    @Override // bec
+    public final View d(Context context, mc9 mc9Var, int i, stb stbVar) {
+        return new ya(context);
     }
 }

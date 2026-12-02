@@ -1,8 +1,7 @@
 // default package
 
-import android.os.IInterface;
-
-/* compiled from: r8-map-id-f62e236920763c998eb624a0ee24bec0d616b5d14d253ce5ce80e1d3a8d76c43 */
 /* loaded from: classes.dex */
-public interface skd extends IInterface {
+public abstract class skd {
+    private static boolean zzey = false;
+    protected int zzex;
 }

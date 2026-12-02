@@ -1,30 +1,35 @@
 // default package
 
+import org.telegram.tgnet.RequestDelegate;
+import org.telegram.tgnet.TLObject;
 import org.telegram.tgnet.TLRPC;
-import org.telegram.ui.ProfileActivity;
 
-/* compiled from: r8-map-id-f62e236920763c998eb624a0ee24bec0d616b5d14d253ce5ce80e1d3a8d76c43 */
+/* compiled from: r8-map-id-a1fbd2bd6d1f506293aad2a8b3024b9d8b92e90e827b38a0958e3a1a37fff2c9 */
 /* loaded from: classes2.dex */
-public final class lv8 extends te2 {
-    public final /* synthetic */ boolean[] d1;
-    public final /* synthetic */ TLRPC.User e1;
-    public final /* synthetic */ ProfileActivity f1;
+public final /* synthetic */ class lv8 implements RequestDelegate {
+    public final /* synthetic */ byte a;
+    public final /* synthetic */ nv8 b;
 
-    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
-    public lv8(ProfileActivity profileActivity, long j, long j2, TLRPC.TL_chatAdminRights tL_chatAdminRights, TLRPC.TL_chatBannedRights tL_chatBannedRights, TLRPC.TL_chatBannedRights tL_chatBannedRights2, String str, int i, boolean[] zArr, TLRPC.User user) {
-        super(j, j2, tL_chatAdminRights, tL_chatBannedRights, tL_chatBannedRights2, str, i, true, false, null);
-        this.f1 = profileActivity;
-        this.d1 = zArr;
-        this.e1 = user;
+    public /* synthetic */ lv8(nv8 nv8Var, byte b) {
+        this.a = b;
+        this.b = nv8Var;
     }
 
-    @Override // org.telegram.ui.ActionBar.e
-    public final void onTransitionAnimationEnd(boolean z, boolean z2) {
-        if (!z && z2 && this.d1[0]) {
-            ProfileActivity profileActivity = this.f1;
-            if (p31.a(profileActivity)) {
-                p31.C(this.e1.first_name, profileActivity).j();
-            }
+    @Override // org.telegram.tgnet.RequestDelegate
+    public final void run(TLObject tLObject, TLRPC.TL_error tL_error) {
+        byte b = this.a;
+        byte b2 = 1;
+        nv8 nv8Var = this.b;
+        switch (b) {
+            case 0:
+                TLRPC.TL_help_dismissSuggestion tL_help_dismissSuggestion = new TLRPC.TL_help_dismissSuggestion();
+                tL_help_dismissSuggestion.suggestion = "VALIDATE_PASSWORD";
+                tL_help_dismissSuggestion.peer = new TLRPC.TL_inputPeerEmpty();
+                nv8Var.c.getConnectionsManager().sendRequest(tL_help_dismissSuggestion, new lv8(nv8Var, b2));
+                break;
+            default:
+                nv8Var.c.getMessagesController().Z2(true);
+                break;
         }
     }
 }

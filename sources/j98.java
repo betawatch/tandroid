@@ -1,36 +1,48 @@
 // default package
 
-/* compiled from: r8-map-id-f62e236920763c998eb624a0ee24bec0d616b5d14d253ce5ce80e1d3a8d76c43 */
-/* loaded from: classes3.dex */
-public final /* synthetic */ class j98 implements Runnable {
-    public final /* synthetic */ byte a;
-    public final /* synthetic */ Runnable b;
-    public final /* synthetic */ long c;
+import org.webrtc.MediaStream;
+import org.webrtc.NativeLifecycleLock;
+import org.webrtc.PeerConnection;
 
-    public /* synthetic */ j98(Runnable runnable, long j, byte b) {
+/* compiled from: r8-map-id-a1fbd2bd6d1f506293aad2a8b3024b9d8b92e90e827b38a0958e3a1a37fff2c9 */
+/* loaded from: classes3.dex */
+public final /* synthetic */ class j98 implements NativeLifecycleLock.NativeRunnable, NativeLifecycleLock.NativePointerCallable, NativeLifecycleLock.NativeCallable {
+    public final /* synthetic */ byte a;
+    public final /* synthetic */ PeerConnection b;
+    public final /* synthetic */ MediaStream c;
+
+    public /* synthetic */ j98(PeerConnection peerConnection, MediaStream mediaStream, byte b) {
         this.a = b;
-        this.b = runnable;
-        this.c = j;
+        this.b = peerConnection;
+        this.c = mediaStream;
     }
 
-    @Override // java.lang.Runnable
+    @Override // org.webrtc.NativeLifecycleLock.NativeCallable
+    public final Object call() {
+        Boolean lambda$addStream$17;
+        lambda$addStream$17 = this.b.lambda$addStream$17(this.c);
+        return lambda$addStream$17;
+    }
+
+    @Override // org.webrtc.NativeLifecycleLock.NativeRunnable
     public final void run() {
-        switch (this.a) {
+        byte b = this.a;
+        MediaStream mediaStream = this.c;
+        PeerConnection peerConnection = this.b;
+        switch (b) {
             case 0:
-                Runnable runnable = this.b;
-                gl.r(runnable);
-                gl.e3(runnable, Math.max(0L, 32 - (System.currentTimeMillis() - this.c)));
-                break;
-            case 1:
-                Runnable runnable2 = this.b;
-                gl.r(runnable2);
-                gl.e3(runnable2, Math.max(0L, 32 - (System.currentTimeMillis() - this.c)));
+                peerConnection.lambda$removeStream$19(mediaStream);
                 break;
             default:
-                Runnable runnable3 = this.b;
-                gl.r(runnable3);
-                gl.e3(runnable3, Math.max(0L, 32 - (System.currentTimeMillis() - this.c)));
+                peerConnection.lambda$dispose$47(mediaStream);
                 break;
         }
+    }
+
+    @Override // org.webrtc.NativeLifecycleLock.NativePointerCallable
+    public final Object call(long j) {
+        Boolean lambda$addStream$16;
+        lambda$addStream$16 = this.b.lambda$addStream$16(this.c, j);
+        return lambda$addStream$16;
     }
 }

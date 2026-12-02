@@ -1,81 +1,31 @@
 // default package
 
-import java.math.RoundingMode;
+import android.os.Parcel;
+import android.os.Parcelable;
+import java.util.ArrayList;
 
-/* compiled from: r8-map-id-f62e236920763c998eb624a0ee24bec0d616b5d14d253ce5ce80e1d3a8d76c43 */
+/* compiled from: r8-map-id-a1fbd2bd6d1f506293aad2a8b3024b9d8b92e90e827b38a0958e3a1a37fff2c9 */
 /* loaded from: classes.dex */
-public abstract class epe {
-    public static boolean a(double d) {
-        if (fpe.b(d)) {
-            return d == 0.0d || 52 - Long.numberOfTrailingZeros(fpe.a(d)) <= Math.getExponent(d);
-        }
-        return false;
+public final class epe extends c4 {
+    public static final Parcelable.Creator<epe> CREATOR = new z9e((byte) 28);
+    public final int a;
+    public final long b;
+    public final ArrayList c;
+
+    public epe(int i, long j, ArrayList arrayList) {
+        this.a = i;
+        this.b = j;
+        this.c = arrayList;
     }
 
-    public static boolean b(double d) {
-        if (d > 0.0d && fpe.b(d)) {
-            long a = fpe.a(d);
-            if ((a & (a - 1)) == 0) {
-                return true;
-            }
-        }
-        return false;
-    }
-
-    /* JADX WARN: Can't fix incorrect switch cases order, some code will duplicate */
-    /* JADX WARN: Removed duplicated region for block: B:26:0x0070  */
-    /* JADX WARN: Removed duplicated region for block: B:28:? A[RETURN, SYNTHETIC] */
-    /*
-        Code decompiled incorrectly, please refer to instructions dump.
-    */
-    public static int c(double d) {
-        boolean b;
-        RoundingMode roundingMode = RoundingMode.CEILING;
-        y1f.e("x must be positive and finite", d > 0.0d && fpe.b(d));
-        int exponent = Math.getExponent(d);
-        if (Math.getExponent(d) < -1022) {
-            return c(d * 4.503599627370496E15d) - 52;
-        }
-        switch (br3.a[roundingMode.ordinal()]) {
-            case 1:
-                yye.b(b(d));
-                return !r2 ? exponent + 1 : exponent;
-            case 2:
-                if (!r2) {
-                }
-                break;
-            case 3:
-                r2 = !b(d);
-                if (!r2) {
-                }
-                break;
-            case 4:
-                r2 = exponent < 0;
-                b = b(d);
-                r2 &= !b;
-                if (!r2) {
-                }
-                break;
-            case 5:
-                r2 = exponent >= 0;
-                b = b(d);
-                r2 &= !b;
-                if (!r2) {
-                }
-                break;
-            case 6:
-            case 7:
-            case 8:
-                double longBitsToDouble = Double.longBitsToDouble((Double.doubleToRawLongBits(d) & 4503599627370495L) | 4607182418800017408L);
-                if (longBitsToDouble * longBitsToDouble > 2.0d) {
-                    r2 = true;
-                }
-                if (!r2) {
-                }
-                break;
-            default:
-                a95.g();
-                return 0;
-        }
+    @Override // android.os.Parcelable
+    public final void writeToParcel(Parcel parcel, int i) {
+        int r = w4f.r(parcel, 20293);
+        w4f.q(parcel, 2, 4);
+        parcel.writeInt(this.a);
+        w4f.q(parcel, 3, 8);
+        parcel.writeLong(this.b);
+        w4f.p(parcel, 4, this.c);
+        w4f.s(parcel, r);
     }
 }

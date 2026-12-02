@@ -1,30 +1,32 @@
 // default package
 
-/* compiled from: r8-map-id-f62e236920763c998eb624a0ee24bec0d616b5d14d253ce5ce80e1d3a8d76c43 */
-/* loaded from: classes2.dex */
-public final /* synthetic */ class e72 implements vhc {
-    public final /* synthetic */ byte a;
-    public final /* synthetic */ b82 b;
-    public final /* synthetic */ int c;
+import java.lang.ref.WeakReference;
+import org.telegram.ui.Components.ChatAttachAlertPhotoLayout;
 
-    public /* synthetic */ e72(b82 b82Var, int i, byte b) {
-        this.a = b;
-        this.b = b82Var;
-        this.c = i;
+/* compiled from: r8-map-id-a1fbd2bd6d1f506293aad2a8b3024b9d8b92e90e827b38a0958e3a1a37fff2c9 */
+/* loaded from: classes2.dex */
+public final class e72 implements hx4 {
+    public final WeakReference a;
+
+    public e72(ChatAttachAlertPhotoLayout chatAttachAlertPhotoLayout) {
+        this.a = new WeakReference(chatAttachAlertPhotoLayout);
     }
 
-    @Override // vhc
-    public final void a(Object obj) {
-        byte b = this.a;
-        int i = this.c;
-        b82 b82Var = this.b;
-        switch (b) {
-            case 0:
-                b82Var.v0(i, (pl8) obj);
-                break;
-            default:
-                b82Var.v0(i, new ul8((String) obj));
-                break;
+    @Override // hx4
+    public final void a(ex4 ex4Var, int[] iArr) {
+        ChatAttachAlertPhotoLayout chatAttachAlertPhotoLayout = (ChatAttachAlertPhotoLayout) this.a.get();
+        if (chatAttachAlertPhotoLayout == null) {
+            ix4.a().c(this);
+            return;
+        }
+        boolean z = ChatAttachAlertPhotoLayout.J1;
+        if (chatAttachAlertPhotoLayout.S != null) {
+            if (ex4Var == chatAttachAlertPhotoLayout.i1 && chatAttachAlertPhotoLayout.j1 == null) {
+                return;
+            }
+            chatAttachAlertPhotoLayout.j1 = ex4Var;
+            ol.r(chatAttachAlertPhotoLayout.k1);
+            chatAttachAlertPhotoLayout.g0();
         }
     }
 }

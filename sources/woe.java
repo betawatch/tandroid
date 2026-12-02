@@ -1,33 +1,19 @@
 // default package
 
-/* compiled from: r8-map-id-f62e236920763c998eb624a0ee24bec0d616b5d14d253ce5ce80e1d3a8d76c43 */
+/* compiled from: r8-map-id-a1fbd2bd6d1f506293aad2a8b3024b9d8b92e90e827b38a0958e3a1a37fff2c9 */
 /* loaded from: classes.dex */
-public final class woe implements hv7 {
+public final class woe implements xv7 {
     public static final woe a = new woe();
-    public static final pc4 b = new pc4("durationMs", m00.n(psb.q(rsd.class, new lqd(1))));
-    public static final pc4 c = new pc4("errorCode", m00.n(psb.q(rsd.class, new lqd(2))));
-    public static final pc4 d = new pc4("isColdCall", m00.n(psb.q(rsd.class, new lqd(3))));
-    public static final pc4 e = new pc4("autoManageModelOnBackground", m00.n(psb.q(rsd.class, new lqd(4))));
-    public static final pc4 f = new pc4("autoManageModelOnLowMemory", m00.n(psb.q(rsd.class, new lqd(5))));
-    public static final pc4 g = new pc4("isNnApiEnabled", m00.n(psb.q(rsd.class, new lqd(6))));
-    public static final pc4 h = new pc4("eventsCount", m00.n(psb.q(rsd.class, new lqd(7))));
-    public static final pc4 i = new pc4("otherErrors", m00.n(psb.q(rsd.class, new lqd(8))));
-    public static final pc4 j = new pc4("remoteConfigValueForAcceleration", m00.n(psb.q(rsd.class, new lqd(9))));
-    public static final pc4 k = new pc4("isAccelerated", m00.n(psb.q(rsd.class, new lqd(10))));
 
-    @Override // t44
-    public final void a(Object obj, Object obj2) {
-        jef jefVar = (jef) obj;
-        iv7 iv7Var = (iv7) obj2;
-        iv7Var.a(b, jefVar.a);
-        iv7Var.a(c, jefVar.b);
-        iv7Var.a(d, jefVar.c);
-        iv7Var.a(e, null);
-        iv7Var.a(f, null);
-        iv7Var.a(g, null);
-        iv7Var.a(h, null);
-        iv7Var.a(i, null);
-        iv7Var.a(j, null);
-        iv7Var.a(k, null);
+    static {
+        utb.y(utb.q(uvd.class, new mud(1)));
+    }
+
+    @Override // o54
+    public final /* synthetic */ void a(Object obj, Object obj2) {
+        if (obj != null) {
+            throw new ClassCastException();
+        }
+        throw null;
     }
 }

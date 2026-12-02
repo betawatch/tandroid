@@ -1,88 +1,68 @@
 // default package
 
-import android.text.TextUtils;
-import android.view.ViewGroup;
+import android.view.View;
 import java.util.ArrayList;
-import org.telegram.messenger.beta.R;
+import java.util.Arrays;
+import org.telegram.tgnet.TLObject;
 
-/* compiled from: r8-map-id-f62e236920763c998eb624a0ee24bec0d616b5d14d253ce5ce80e1d3a8d76c43 */
+/* compiled from: r8-map-id-a1fbd2bd6d1f506293aad2a8b3024b9d8b92e90e827b38a0958e3a1a37fff2c9 */
 /* loaded from: classes2.dex */
-public final class as extends ka {
-    public final /* synthetic */ bs d;
+public final class as extends mc9 implements as7 {
+    public ArrayList f3;
+    public v86 g3;
+    public int h3;
 
-    public as(bs bsVar) {
-        this.d = bsVar;
-    }
-
-    @Override // cc9
-    public final int b() {
-        return this.d.h.size();
-    }
-
-    @Override // cc9
-    public final int d(int i) {
-        ArrayList arrayList = this.d.h;
-        if (i < 0 || i >= arrayList.size()) {
-            return 0;
+    public final void G1() {
+        ArrayList arrayList = this.f3;
+        arrayList.clear();
+        arrayList.addAll(Arrays.asList(d66.values()));
+        if (zg7.s1(this.h3).L3()) {
+            int i = 0;
+            while (i < arrayList.size()) {
+                if (((d66) arrayList.get(i)).e) {
+                    arrayList.remove(i);
+                    i--;
+                }
+                i++;
+            }
         }
-        return ((zr) arrayList.get(i)).a;
-    }
-
-    @Override // cc9
-    public final void t(zc9 zc9Var, int i) {
-        boolean z;
-        if (i < 0 || i >= this.d.h.size()) {
-            return;
-        }
-        zr zrVar = (zr) this.d.h.get(i);
-        int i2 = i + 1;
-        int i3 = 0;
-        boolean z2 = i2 < this.d.h.size() && ((zr) this.d.h.get(i2)).a == zrVar.a;
-        int i4 = zc9Var.f;
-        if (i4 == 0) {
-            ((li5) zc9Var.a).setText(zrVar.c);
-            return;
-        }
-        if (i4 == 2) {
-            nqb nqbVar = (nqb) zc9Var.a;
-            if (TextUtils.isEmpty(zrVar.c)) {
-                nqbVar.setFixedSize(12);
-                nqbVar.setText(null);
-                return;
-            } else {
-                nqbVar.setFixedSize(0);
-                nqbVar.setText(zrVar.c);
+        getAdapter().f();
+        c0();
+        for (int i2 = 0; i2 < arrayList.size(); i2++) {
+            if (sye.a((d66) arrayList.get(i2))) {
+                this.g3.g1(i2, ol.M(16.0f));
                 return;
             }
         }
-        if (i4 == 1) {
-            bqb bqbVar = (bqb) zc9Var.a;
-            byte b = zrVar.d;
-            if (b == 1) {
-                z = this.d.d.keep_archived_unmuted;
-                bqbVar.setCheckBoxIcon(0);
-            } else if (b == 4) {
-                z = this.d.d.keep_archived_folders;
-                bqbVar.setCheckBoxIcon(0);
-            } else {
-                if (b != 7) {
-                    return;
-                }
-                bs bsVar = this.d;
-                boolean z3 = bsVar.d.archive_and_mute_new_noncontact_peers;
-                if (!bsVar.getUserConfig().p() && !this.d.getMessagesController().l4.U0.f) {
-                    i3 = R.drawable.permission_locked;
-                }
-                bqbVar.setCheckBoxIcon(i3);
-                z = z3;
-            }
-            bqbVar.f(zrVar.c, z, z2);
+    }
+
+    @Override // as7
+    public final void didReceivedNotification(int i, int i2, Object... objArr) {
+        if (i == es7.k5) {
+            G1();
         }
     }
 
-    @Override // cc9
-    public final zc9 x(ViewGroup viewGroup, int i) {
-        bs bsVar = this.d;
-        return new eb9(i == 0 ? new li5(bsVar.getParentActivity()) : i == 1 ? new bqb(bsVar.getParentActivity()) : new nqb(bsVar.getParentActivity()));
+    @Override // mc9, androidx.recyclerview.widget.RecyclerView, android.view.ViewGroup, android.view.View
+    public final void onAttachedToWindow() {
+        super.onAttachedToWindow();
+        es7.e().b(this, es7.k5);
+    }
+
+    @Override // mc9, androidx.recyclerview.widget.RecyclerView, android.view.ViewGroup, android.view.View
+    public final void onDetachedFromWindow() {
+        super.onDetachedFromWindow();
+        es7.e().n(this, es7.k5);
+    }
+
+    @Override // mc9, androidx.recyclerview.widget.RecyclerView, android.view.View
+    public final void onMeasure(int i, int i2) {
+        super.onMeasure(View.MeasureSpec.makeMeasureSpec(View.MeasureSpec.getSize(i), TLObject.FLAG_30), i2);
+    }
+
+    @Override // mc9, androidx.recyclerview.widget.RecyclerView, android.view.View
+    public final void onSizeChanged(int i, int i2, int i3, int i4) {
+        super.onSizeChanged(i, i2, i3, i4);
+        c0();
     }
 }

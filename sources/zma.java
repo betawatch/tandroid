@@ -1,130 +1,22 @@
 // default package
 
-import android.animation.ObjectAnimator;
 import android.content.Context;
-import android.graphics.Canvas;
-import android.graphics.Paint;
-import android.graphics.drawable.Drawable;
-import android.view.View;
-import android.widget.FrameLayout;
+import org.telegram.tgnet.TLRPC;
+import org.telegram.ui.ActionBar.e;
 
-/* compiled from: r8-map-id-f62e236920763c998eb624a0ee24bec0d616b5d14d253ce5ce80e1d3a8d76c43 */
+/* compiled from: r8-map-id-a1fbd2bd6d1f506293aad2a8b3024b9d8b92e90e827b38a0958e3a1a37fff2c9 */
 /* loaded from: classes2.dex */
-public abstract class zma extends FrameLayout {
-    public kz6 E;
-    public int F;
-    public bw8 G;
-    public vba H;
-    public boolean I;
-    public int J;
-    public boolean K;
-    public float L;
-    public boolean M;
-    public final Paint N;
-    public atb O;
-    public Drawable P;
-    public long a;
-    public boolean b;
-    public ObjectAnimator c;
-    public fd3 d;
-    public rc9 e;
-    public rc9 f;
-    public jla h;
-    public yma n;
-    public kla r;
-    public tla s;
-    public vla w;
-    public hla x;
-    public sla y;
+public final class zma extends zja {
+    public final /* synthetic */ e Q2;
 
-    public zma(Context context) {
-        super(context);
-        this.N = new Paint();
+    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
+    public zma(Context context, String str, String str2, stb stbVar, e eVar) {
+        super(context, null, str, false, str2, false, stbVar);
+        this.Q2 = eVar;
     }
 
-    /* JADX INFO: Access modifiers changed from: private */
-    public void setDrawPageBackground(boolean z) {
-        if (this.M != z) {
-            this.M = z;
-            invalidate();
-        }
-    }
-
-    /* JADX INFO: Access modifiers changed from: private */
-    public void setWallpaper(Drawable drawable) {
-        Drawable drawable2 = this.P;
-        if (drawable2 != drawable) {
-            if (drawable2 != null) {
-                drawable2.setCallback(null);
-            }
-            this.P = drawable;
-            if (drawable != null) {
-                drawable.setCallback(this);
-            }
-            invalidate();
-        }
-    }
-
-    public final void c(Canvas canvas) {
-        int min = Math.min(0, this.h.getTop());
-        int max = Math.max(getHeight(), this.h.getBottom());
-        int M = gl.M(2.0f);
-        if (this.P != null) {
-            canvas.save();
-            int i = -M;
-            canvas.clipRect(i, min, getWidth() + M, max);
-            this.P.setBounds(i, min, getWidth() + M, max);
-            this.P.draw(canvas);
-            canvas.restore();
-            return;
-        }
-        if (this.M) {
-            int v0 = etb.v0(etb.a7, this.O);
-            Paint paint = this.N;
-            paint.setColor(v0);
-            canvas.drawRect(-M, min, getWidth() + M, max, paint);
-        }
-    }
-
-    @Override // android.view.ViewGroup, android.view.View
-    public final void dispatchDraw(Canvas canvas) {
-        c(canvas);
-        super.dispatchDraw(canvas);
-        bw8 bw8Var = this.G;
-        if (bw8Var == null || bw8Var.getVisibility() != 0) {
-            return;
-        }
-        bb9 fastScroll = this.h.getFastScroll();
-        if (fastScroll != null) {
-            float M = gl.M(36.0f) + fastScroll.getScrollBarY();
-            if (this.F == 9) {
-                M += gl.M(64.0f);
-            }
-            int i = this.F;
-            if (i == 8 || foa.t0(i)) {
-                M += gl.M(42.0f);
-            }
-            float measuredWidth = (getMeasuredWidth() - this.G.getMeasuredWidth()) - gl.M(16.0f);
-            this.G.setPivotX(r2.getMeasuredWidth());
-            this.G.setPivotY(0.0f);
-            this.G.setTranslationX(measuredWidth);
-            this.G.setTranslationY(M);
-        }
-        if (fastScroll.getProgress() > 0.85f) {
-            foa.m1(this, null, false);
-        }
-    }
-
-    @Override // android.view.ViewGroup
-    public final boolean drawChild(Canvas canvas, View view, long j) {
-        if (view == this.n) {
-            return true;
-        }
-        return super.drawChild(canvas, view, j);
-    }
-
-    @Override // android.view.View
-    public final boolean verifyDrawable(Drawable drawable) {
-        return drawable == this.P || super.verifyDrawable(drawable);
+    @Override // zja
+    public final void G0(am6 am6Var, int i, TLRPC.TL_forumTopic tL_forumTopic, boolean z) {
+        ol.e3(new q49(this.Q2, am6Var, i, (byte) 9), 100L);
     }
 }

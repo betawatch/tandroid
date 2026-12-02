@@ -1,77 +1,178 @@
 // default package
 
-import android.graphics.Canvas;
-import android.graphics.Paint;
-import android.os.SystemClock;
-import android.text.TextPaint;
-import android.text.style.ReplacementSpan;
+import android.graphics.PointF;
+import android.graphics.RectF;
 import android.view.View;
+import android.view.ViewGroup;
+import android.view.ViewTreeObserver;
+import java.util.ArrayList;
+import java.util.List;
+import java.util.Map;
+import java.util.WeakHashMap;
 
-/* compiled from: r8-map-id-f62e236920763c998eb624a0ee24bec0d616b5d14d253ce5ce80e1d3a8d76c43 */
+/* compiled from: r8-map-id-a1fbd2bd6d1f506293aad2a8b3024b9d8b92e90e827b38a0958e3a1a37fff2c9 */
 /* loaded from: classes2.dex */
-public final class zoc extends ReplacementSpan {
-    public final /* synthetic */ byte a;
-    public final Object b;
-    public final Object c;
+public final class zoc implements ViewTreeObserver.OnPreDrawListener, View.OnAttachStateChangeListener {
+    public static final int[] f = new int[2];
+    public static final RectF h = new RectF();
+    public static final float[] n = new float[2];
+    public final View a;
+    public ViewTreeObserver b;
+    public boolean c;
+    public final WeakHashMap d = new WeakHashMap();
+    public final RectF e = new RectF();
 
-    public zoc(View[] viewArr) {
-        this.a = (byte) 0;
-        this.b = new q53(0.33d, 0.0d, 0.67d, 1.0d);
-        this.c = viewArr;
+    public zoc(View view) {
+        this.a = view;
+        view.addOnAttachStateChangeListener(this);
+        a();
     }
 
-    @Override // android.text.style.ReplacementSpan
-    public final void draw(Canvas canvas, CharSequence charSequence, int i, int i2, float f, int i3, int i4, int i5, Paint paint) {
-        byte b = this.a;
-        Object obj = this.b;
-        Object obj2 = this.c;
-        switch (b) {
-            case 0:
-                q53 q53Var = (q53) obj;
-                canvas.save();
-                canvas.translate(f + gl.M(4.0f), i4 / 2.0f);
-                long uptimeMillis = (SystemClock.uptimeMillis() % 250) + 500;
-                for (int i6 = 0; i6 < 3; i6++) {
-                    float min = Math.min(1.0f, (((i6 * 250) + uptimeMillis) % 750) / 667.0f);
-                    canvas.drawCircle(gl.O((q53Var.getInterpolation(min) * 16.0f) + 1.667f), gl.M(3.0f), gl.O((min <= 0.425f ? q53Var.getInterpolation(min / 0.425f) : 1.0f - q53Var.getInterpolation((min - 0.425f) / 0.575f)) * 2.0f), paint);
-                }
-                canvas.restore();
-                for (View view : (View[]) obj2) {
-                    view.invalidate();
-                }
+    public static boolean b(View view, ViewGroup viewGroup, PointF pointF) {
+        RectF rectF = h;
+        boolean c = c(view, viewGroup, rectF);
+        if (c) {
+            pointF.x = rectF.left;
+            pointF.y = rectF.top;
+        }
+        return c;
+    }
+
+    public static boolean c(View view, View view2, RectF rectF) {
+        float f2 = 0.0f;
+        View view3 = view;
+        float f3 = 0.0f;
+        float f4 = 0.0f;
+        while (view3 != null && view3 != view2) {
+            f3 += view3.getX();
+            f4 += view3.getY();
+            Object parent = view3.getParent();
+            if (!(parent instanceof View)) {
                 break;
-            default:
-                Paint.FontMetrics fontMetrics = paint.getFontMetrics();
-                float e = nf4.e(fontMetrics.ascent, fontMetrics.descent, 2.0f, i4);
-                float M = f + gl.M(8.0f);
-                Paint paint2 = (Paint) obj2;
-                paint2.setStyle(Paint.Style.STROKE);
-                paint2.setStrokeWidth(gl.M(1.1f));
-                paint2.setColor(paint.getColor());
-                canvas.drawCircle(M, e, gl.M(7.5f), paint2);
-                TextPaint textPaint = (TextPaint) obj;
-                textPaint.setColor(paint.getColor());
-                textPaint.setTextSize(gl.M(10.5f));
-                textPaint.setTextAlign(Paint.Align.CENTER);
-                Paint.FontMetrics fontMetrics2 = textPaint.getFontMetrics();
-                canvas.drawText(charSequence, i, i2, M, et2.B(fontMetrics2.ascent, fontMetrics2.descent, 2.0f, e), textPaint);
-                break;
+            }
+            view3 = (View) parent;
+            f3 -= view3.getScrollX();
+            f4 -= view3.getScrollY();
+        }
+        if (view3 != view2) {
+            if (view3 != null) {
+                float f5 = 0.0f;
+                while (view2 != view3) {
+                    float x = view2.getX() + f2;
+                    float y = view2.getY() + f5;
+                    Object parent2 = view2.getParent();
+                    if (parent2 instanceof View) {
+                        view2 = (View) parent2;
+                        f5 = y - view2.getScrollY();
+                        f2 = x - view2.getScrollX();
+                    }
+                }
+                float[] fArr = n;
+                fArr[0] = f2;
+                fArr[1] = f5;
+                f3 -= fArr[0];
+                f4 -= fArr[1];
+            }
+            return false;
+        }
+        rectF.set(f3, f4, view.getWidth() + f3, view.getHeight() + f4);
+        return true;
+    }
+
+    public final void a() {
+        ViewTreeObserver viewTreeObserver;
+        View view = this.a;
+        if (view.isAttachedToWindow() && (viewTreeObserver = view.getViewTreeObserver()) != null && viewTreeObserver.isAlive()) {
+            this.b = viewTreeObserver;
+            if (this.c) {
+                return;
+            }
+            viewTreeObserver.addOnPreDrawListener(this);
+            this.c = true;
         }
     }
 
-    @Override // android.text.style.ReplacementSpan
-    public final int getSize(Paint paint, CharSequence charSequence, int i, int i2, Paint.FontMetricsInt fontMetricsInt) {
-        switch (this.a) {
-            case 0:
-                return gl.M(20.0f);
-            default:
-                return gl.M(18.0f);
+    public final void d(View view, ViewGroup viewGroup, xoc xocVar, boolean z) {
+        yoc yocVar = new yoc(viewGroup, xocVar);
+        yocVar.d = z;
+        WeakHashMap weakHashMap = this.d;
+        List list = (List) weakHashMap.get(view);
+        if (list == null) {
+            list = new ArrayList(1);
+            weakHashMap.put(view, list);
+        }
+        list.add(yocVar);
+        RectF rectF = this.e;
+        c(view, viewGroup, rectF);
+        yocVar.c.set(rectF);
+        if (!this.c) {
+            a();
+        }
+        if (z) {
+            new ys9(view, this);
         }
     }
 
-    public zoc() {
-        this.a = (byte) 1;
-        this.b = new TextPaint(1);
-        this.c = new Paint(1);
+    @Override // android.view.ViewTreeObserver.OnPreDrawListener
+    public final boolean onPreDraw() {
+        ViewTreeObserver viewTreeObserver = this.a.getViewTreeObserver();
+        ViewTreeObserver viewTreeObserver2 = this.b;
+        if (viewTreeObserver != viewTreeObserver2) {
+            if (this.c && viewTreeObserver2 != null && viewTreeObserver2.isAlive()) {
+                this.b.removeOnPreDrawListener(this);
+            }
+            this.c = false;
+            this.b = null;
+            a();
+        }
+        WeakHashMap weakHashMap = this.d;
+        if (!weakHashMap.isEmpty()) {
+            for (Map.Entry entry : weakHashMap.entrySet()) {
+                View view = (View) entry.getKey();
+                List<yoc> list = (List) entry.getValue();
+                if (view != null && list != null) {
+                    for (yoc yocVar : list) {
+                        boolean z = yocVar.d;
+                        RectF rectF = yocVar.c;
+                        ViewGroup viewGroup = yocVar.a;
+                        RectF rectF2 = this.e;
+                        if (z) {
+                            int[] iArr = f;
+                            view.getLocationOnScreen(iArr);
+                            rectF2.set(iArr[0], iArr[1], view.getWidth() + r10, view.getHeight() + iArr[1]);
+                            viewGroup.getLocationOnScreen(iArr);
+                            rectF2.offset(-iArr[0], -iArr[1]);
+                        } else if (c(view, viewGroup, rectF2)) {
+                        }
+                        if (!yocVar.e || !rectF2.equals(rectF)) {
+                            rectF.set(rectF2);
+                            yocVar.e = true;
+                            try {
+                                yocVar.b.a(view, new RectF(rectF2));
+                            } catch (Throwable unused) {
+                            }
+                        }
+                    }
+                }
+            }
+        }
+        return true;
+    }
+
+    @Override // android.view.View.OnAttachStateChangeListener
+    public final void onViewAttachedToWindow(View view) {
+        a();
+    }
+
+    @Override // android.view.View.OnAttachStateChangeListener
+    public final void onViewDetachedFromWindow(View view) {
+        ViewTreeObserver viewTreeObserver;
+        if (view == this.a) {
+            if (this.c && (viewTreeObserver = this.b) != null && viewTreeObserver.isAlive()) {
+                this.b.removeOnPreDrawListener(this);
+            }
+            this.c = false;
+            this.b = null;
+        }
     }
 }

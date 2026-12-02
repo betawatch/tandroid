@@ -1,184 +1,98 @@
 // default package
 
-import android.graphics.Canvas;
-import android.graphics.Paint;
-import android.graphics.Path;
-import android.text.Layout;
+import android.util.Log;
+import org.telegram.tgnet.ConnectionsManager;
+import org.telegram.tgnet.TLRPC;
+import org.telegram.tgnet.tl.TL_bots;
+import org.telegram.utils.twidget.x;
 
-/* compiled from: r8-map-id-f62e236920763c998eb624a0ee24bec0d616b5d14d253ce5ce80e1d3a8d76c43 */
+/* compiled from: r8-map-id-a1fbd2bd6d1f506293aad2a8b3024b9d8b92e90e827b38a0958e3a1a37fff2c9 */
 /* loaded from: classes3.dex */
-public final class a7d extends Layout {
-    public final z6d a;
+public final /* synthetic */ class a7d implements Runnable {
+    public final /* synthetic */ byte a;
+    public final /* synthetic */ Object b;
 
-    public a7d(z6d z6dVar) {
-        super(z6dVar.a, b7d.b, Math.max(1, z6dVar.d), Layout.Alignment.ALIGN_NORMAL, 1.0f, 0.0f);
-        this.a = z6dVar;
+    public /* synthetic */ a7d(Object obj, byte b) {
+        this.a = b;
+        this.b = obj;
     }
 
-    @Override // android.text.Layout
-    public final int getBottomPadding() {
-        return 0;
-    }
-
-    @Override // android.text.Layout
-    public final int getEllipsisCount(int i) {
-        return 0;
-    }
-
-    @Override // android.text.Layout
-    public final int getEllipsisStart(int i) {
-        return 0;
-    }
-
-    @Override // android.text.Layout
-    public final boolean getLineContainsTab(int i) {
-        return false;
-    }
-
-    @Override // android.text.Layout
-    public final int getLineCount() {
-        return this.a.g.length;
-    }
-
-    @Override // android.text.Layout
-    public final int getLineDescent(int i) {
-        return 0;
-    }
-
-    @Override // android.text.Layout
-    public final Layout.Directions getLineDirections(int i) {
-        return null;
-    }
-
-    @Override // android.text.Layout
-    public final int getLineForOffset(int i) {
-        int i2 = 0;
-        while (true) {
-            z6d z6dVar = this.a;
-            if (i2 >= z6dVar.g.length) {
-                return r2.length - 1;
-            }
-            int i3 = i2 + 1;
-            if (i < z6dVar.e[i3]) {
-                return i2;
-            }
-            i2 = i3;
-        }
-    }
-
-    @Override // android.text.Layout
-    public final float getLineLeft(int i) {
-        return this.a.g[Math.max(0, Math.min(i, r1.length - 1))][0];
-    }
-
-    @Override // android.text.Layout
-    public final float getLineMax(int i) {
-        return getLineRight(i);
-    }
-
-    @Override // android.text.Layout
-    public final float getLineRight(int i) {
-        return this.a.g[Math.max(0, Math.min(i, r1.length - 1))][r1.length - 1];
-    }
-
-    @Override // android.text.Layout
-    public final int getLineStart(int i) {
-        z6d z6dVar = this.a;
-        return z6dVar.e[Math.max(0, Math.min(i, z6dVar.g.length))];
-    }
-
-    @Override // android.text.Layout
-    public final int getLineTop(int i) {
-        z6d z6dVar = this.a;
-        return z6dVar.f[Math.max(0, Math.min(i, z6dVar.g.length))];
-    }
-
-    @Override // android.text.Layout
-    public final float getLineWidth(int i) {
-        return getLineRight(i) - getLineLeft(i);
-    }
-
-    @Override // android.text.Layout
-    public final int getOffsetForHorizontal(int i, float f) {
-        z6d z6dVar = this.a;
-        int max = Math.max(0, Math.min(i, z6dVar.g.length - 1));
-        float[] fArr = z6dVar.g[max];
-        int[] iArr = z6dVar.e;
-        int i2 = iArr[max + 1] - iArr[max];
-        int i3 = 0;
-        for (int i4 = 0; i4 <= i2 && i4 < fArr.length; i4++) {
-            if (i4 < i2) {
-                int i5 = i4 + 1;
-                if (f >= (fArr[i4] + fArr[i5]) / 2.0f) {
-                    i3 = i5;
+    /* JADX WARN: Code restructure failed: missing block: B:20:0x005f, code lost:
+    
+        if (r1.l != false) goto L23;
+     */
+    /* JADX WARN: Multi-variable type inference failed */
+    /* JADX WARN: Removed duplicated region for block: B:53:0x00bb  */
+    /* JADX WARN: Removed duplicated region for block: B:55:0x00bf  */
+    @Override // java.lang.Runnable
+    /*
+        Code decompiled incorrectly, please refer to instructions dump.
+    */
+    public final void run() {
+        y6d y6dVar;
+        TLRPC.TL_messages_getWidgetPublicData tL_messages_getWidgetPublicData;
+        byte b = this.a;
+        Object obj = this.b;
+        switch (b) {
+            case 0:
+                b7d b7dVar = (b7d) obj;
+                int i = b7dVar.a;
+                long j = b7dVar.c;
+                for (y6d y6dVar2 : c7d.a.values()) {
+                    if (y6dVar2.b == i && !y6dVar2.k && y6dVar2.z != 0) {
+                        if (j != 0) {
+                            y6dVar = (y6dVar2.o && y6dVar2.n == j) ? y6dVar2 : null;
+                        } else if (y6dVar2.l == b7dVar.b && y6dVar2.d > 0) {
+                        }
+                        if (y6dVar != null) {
+                            c7d.F();
+                            return;
+                        }
+                        int i2 = y6dVar.b;
+                        if (j != 0) {
+                            TL_bots.getProfileWidgetPublicData getprofilewidgetpublicdata = new TL_bots.getProfileWidgetPublicData();
+                            getprofilewidgetpublicdata.bot = zg7.s1(i2).o1(j);
+                            getprofilewidgetpublicdata.hash = b7dVar.d;
+                            tL_messages_getWidgetPublicData = getprofilewidgetpublicdata;
+                        } else {
+                            TLRPC.TL_messages_getWidgetPublicData tL_messages_getWidgetPublicData2 = new TLRPC.TL_messages_getWidgetPublicData();
+                            tL_messages_getWidgetPublicData2.peer = zg7.s1(i2).j1(y6dVar.c);
+                            tL_messages_getWidgetPublicData2.msg_id = y6dVar.d;
+                            tL_messages_getWidgetPublicData2.hash = b7dVar.d;
+                            tL_messages_getWidgetPublicData = tL_messages_getWidgetPublicData2;
+                        }
+                        b7dVar.f = ConnectionsManager.getInstance(i).sendRequest(tL_messages_getWidgetPublicData, new iv9(b7dVar, (byte) 28));
+                        return;
+                    }
                 }
-            }
-        }
-        if (i3 == i2 && i2 > 0 && max < r1.length - 1 && Character.isWhitespace(z6dVar.a.charAt((iArr[max] + i2) - 1))) {
-            i3--;
-        }
-        return iArr[max] + i3;
-    }
-
-    @Override // android.text.Layout
-    public final int getParagraphDirection(int i) {
-        return 1;
-    }
-
-    @Override // android.text.Layout
-    public final float getPrimaryHorizontal(int i) {
-        int lineForOffset = getLineForOffset(i);
-        z6d z6dVar = this.a;
-        return z6dVar.g[lineForOffset][Math.max(0, Math.min(i - z6dVar.e[lineForOffset], r1.length - 1))];
-    }
-
-    @Override // android.text.Layout
-    public final float getSecondaryHorizontal(int i) {
-        return getPrimaryHorizontal(i);
-    }
-
-    @Override // android.text.Layout
-    public final void getSelectionPath(int i, int i2, Path path) {
-        Path path2;
-        path.reset();
-        if (i != i2) {
-            if (i2 < i) {
-                i2 = i;
-                i = i2;
-            }
-            int lineForOffset = getLineForOffset(i);
-            int lineForOffset2 = getLineForOffset(i2);
-            int i3 = lineForOffset;
-            while (i3 <= lineForOffset2) {
-                float primaryHorizontal = i3 == lineForOffset ? getPrimaryHorizontal(i) : getLineLeft(i3);
-                float primaryHorizontal2 = i3 == lineForOffset2 ? getPrimaryHorizontal(i2) : getLineRight(i3);
-                if (primaryHorizontal2 > primaryHorizontal) {
-                    path2 = path;
-                    path2.addRect(primaryHorizontal, getLineTop(i3), primaryHorizontal2, getLineTop(i3 + 1), Path.Direction.CW);
-                } else {
-                    path2 = path;
+                if (y6dVar != null) {
                 }
-                i3++;
-                path = path2;
-            }
+                break;
+            case 1:
+                f7d f7dVar = (f7d) obj;
+                synchronized (f7dVar.E.a) {
+                    if (!f7dVar.n && f7dVar.e <= 0) {
+                        if (f7dVar.E.r() <= 1) {
+                            x xVar = f7dVar.E;
+                            if (xVar.k) {
+                                break;
+                            }
+                        }
+                        f7dVar.E.o(f7dVar);
+                        f7dVar.E.u();
+                        return;
+                    }
+                    return;
+                }
+            case 2:
+                w9d w9dVar = (w9d) obj;
+                Log.w("FirebaseMessaging", "Service took too long to process intent: " + w9dVar.a.getAction() + " finishing.");
+                w9dVar.b.trySetResult(null);
+                return;
+            default:
+                hea heaVar = (hea) obj;
+                ((nx9) heaVar.d).f(new ezb(heaVar, (byte) 27));
+                return;
         }
-    }
-
-    @Override // android.text.Layout
-    public final int getTopPadding() {
-        return 0;
-    }
-
-    @Override // android.text.Layout
-    public final boolean isRtlCharAt(int i) {
-        return false;
-    }
-
-    @Override // android.text.Layout
-    public final void draw(Canvas canvas, Path path, Paint paint, int i) {
-    }
-
-    @Override // android.text.Layout
-    public final void draw(Canvas canvas) {
     }
 }

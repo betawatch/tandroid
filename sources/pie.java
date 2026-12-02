@@ -1,19 +1,17 @@
 // default package
 
-/* compiled from: r8-map-id-f62e236920763c998eb624a0ee24bec0d616b5d14d253ce5ce80e1d3a8d76c43 */
 /* loaded from: classes.dex */
-public final class pie implements hv7 {
-    public static final pie a = new pie();
+public enum pie {
+    b(0),
+    c(1),
+    d(2),
+    e(3),
+    f(4);
 
-    static {
-        psb.z(psb.p(uid.class, psb.t(psb.p(uid.class, new nhd(1)), 2)));
-    }
+    public final byte a;
 
-    @Override // t44
-    public final /* synthetic */ void a(Object obj, Object obj2) {
-        if (obj != null) {
-            throw new ClassCastException();
-        }
-        throw null;
+    /* JADX WARN: Multi-variable type inference failed */
+    pie(int i) {
+        this.a = i;
     }
 }

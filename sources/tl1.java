@@ -1,42 +1,30 @@
 // default package
 
-/* compiled from: r8-map-id-f62e236920763c998eb624a0ee24bec0d616b5d14d253ce5ce80e1d3a8d76c43 */
-/* loaded from: classes2.dex */
-public final /* synthetic */ class tl1 implements nhc {
-    public final /* synthetic */ byte a;
-    public final /* synthetic */ ov1 b;
+import android.animation.ValueAnimator;
 
-    public /* synthetic */ tl1(ov1 ov1Var, byte b) {
-        this.a = b;
-        this.b = ov1Var;
+/* compiled from: r8-map-id-a1fbd2bd6d1f506293aad2a8b3024b9d8b92e90e827b38a0958e3a1a37fff2c9 */
+/* loaded from: classes2.dex */
+public final class tl1 {
+    public final byte a;
+    public int b;
+    public float c;
+    public float d;
+    public ValueAnimator e;
+    public float f = 0.0f;
+    public final /* synthetic */ vl1 g;
+
+    /* JADX WARN: Multi-variable type inference failed */
+    public tl1(vl1 vl1Var, int i) {
+        this.g = vl1Var;
+        this.a = i;
     }
 
-    @Override // nhc
-    public final Object run() {
-        byte b = this.a;
-        ov1 ov1Var = this.b;
-        switch (b) {
-            case 0:
-                return ov1Var.getSimpleMenuOverlay();
-            default:
-                if (mb6.e(65536) && msb.c()) {
-                    msb msbVar = ov1Var.y0;
-                    if (msbVar == null || msbVar.e) {
-                        if (ov1Var.getParentActivity() != null && msb.c() && ov1Var.A0 != null && ov1Var.m1 != null) {
-                            msb msbVar2 = ov1Var.y0;
-                            if (msbVar2 != null) {
-                                gl.C2(msbVar2);
-                            }
-                            msb msbVar3 = new msb(ov1Var.getParentActivity(), new xj1(ov1Var, r1, (byte) 4));
-                            ov1Var.y0 = msbVar3;
-                            msb[] msbVarArr = {msbVar3};
-                            cu1 cu1Var = ov1Var.m1;
-                            cu1Var.addView(msbVar3, cu1Var.indexOfChild(ov1Var.A0) + 1, vxe.c(-1.0f, -1));
-                        }
-                    }
-                    return ov1Var.y0;
-                }
-                return null;
-        }
+    public final void a() {
+        ValueAnimator ofFloat = ValueAnimator.ofFloat(0.0f, 1.0f);
+        this.e = ofFloat;
+        ofFloat.setDuration(600L);
+        this.e.setInterpolator(mg0.D1);
+        this.e.addUpdateListener(new g0(this, (byte) 28));
+        this.e.start();
     }
 }

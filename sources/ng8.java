@@ -1,147 +1,284 @@
 // default package
 
+import android.graphics.Canvas;
+import android.graphics.Paint;
+import android.graphics.RectF;
 import android.graphics.drawable.Drawable;
+import android.view.View;
+import android.view.animation.DecelerateInterpolator;
+import org.telegram.messenger.beta.R;
 import org.telegram.ui.PhotoViewer;
-import org.telegram.ui.SecretMediaViewer;
 
-/* compiled from: r8-map-id-f62e236920763c998eb624a0ee24bec0d616b5d14d253ce5ce80e1d3a8d76c43 */
+/* compiled from: r8-map-id-a1fbd2bd6d1f506293aad2a8b3024b9d8b92e90e827b38a0958e3a1a37fff2c9 */
 /* loaded from: classes2.dex */
-public final class ng8 extends rkc {
-    public final /* synthetic */ byte o0;
-    public final /* synthetic */ kr7 p0;
+public final class ng8 {
+    public final View i;
+    public boolean p;
+    public final po2 q;
+    public final sk8 r;
+    public final /* synthetic */ PhotoViewer s;
+    public final /* synthetic */ PhotoViewer t;
+    public long a = 0;
+    public float b = 0.0f;
+    public float c = 0.0f;
+    public float d = 0.0f;
+    public long e = 0;
+    public float f = 0.0f;
+    public final RectF g = new RectF();
+    public int h = -1;
+    public final int j = ol.M(64.0f);
+    public int k = -2;
+    public float l = 1.0f;
+    public final float[] m = new float[3];
+    public final float[] n = new float[3];
+    public float o = 1.0f;
 
-    public /* synthetic */ ng8(kr7 kr7Var, byte b) {
-        this.o0 = b;
-        this.p0 = kr7Var;
-    }
-
-    @Override // rkc
-    public final void f0() {
-        byte b = this.o0;
-        kr7 kr7Var = this.p0;
-        switch (b) {
-            case 0:
-                super.f0();
-                PhotoViewer photoViewer = (PhotoViewer) kr7Var;
-                if (photoViewer.t4 == 0) {
-                    photoViewer.q1(false);
-                }
-                if (!photoViewer.U8) {
-                    fo.F(S());
-                    fo.z(false);
-                    break;
-                }
-                break;
-            default:
-                super.f0();
-                ((SecretMediaViewer) kr7Var).V.a(false, true);
-                break;
+    public ng8(PhotoViewer photoViewer, View view) {
+        this.t = photoViewer;
+        this.s = photoViewer;
+        if (PhotoViewer.h9 == null) {
+            PhotoViewer.h9 = new DecelerateInterpolator(1.5f);
+            Paint paint = new Paint(1);
+            PhotoViewer.i9 = paint;
+            paint.setStyle(Paint.Style.STROKE);
+            PhotoViewer.i9.setStrokeCap(Paint.Cap.ROUND);
+            PhotoViewer.i9.setStrokeWidth(ol.M(3.0f));
+            PhotoViewer.i9.setColor(-1);
+        }
+        this.i = view;
+        int i = 0;
+        while (true) {
+            float[] fArr = this.n;
+            if (i >= fArr.length) {
+                a();
+                sk8 sk8Var = new sk8(28);
+                this.r = sk8Var;
+                sk8Var.h = 200.0f;
+                this.q = new po2(photoViewer.E.getDrawable(R.drawable.circle_big).mutate(), sk8Var);
+                return;
+            }
+            this.m[i] = 1.0f;
+            fArr[i] = 1.0f;
+            i++;
         }
     }
 
-    @Override // rkc
-    public final void g0() {
-        byte b = this.o0;
-        kr7 kr7Var = this.p0;
-        switch (b) {
-            case 0:
-                super.g0();
-                PhotoViewer photoViewer = (PhotoViewer) kr7Var;
-                Drawable[] drawableArr = PhotoViewer.e9;
-                photoViewer.q1(true);
-                if (!photoViewer.U8) {
-                    fo.F(S());
-                    fo.z(true);
-                    break;
-                }
+    public final void a() {
+        boolean z;
+        int i = 0;
+        while (true) {
+            float[] fArr = this.n;
+            if (i >= fArr.length) {
+                z = true;
                 break;
-            default:
-                super.g0();
-                ((SecretMediaViewer) kr7Var).V.a(true, true);
-                break;
-        }
-    }
-
-    @Override // rkc
-    public final void o0(long j) {
-        switch (this.o0) {
-            case 0:
-                p0(j, false);
-                PhotoViewer photoViewer = (PhotoViewer) this.p0;
-                if (photoViewer.s1) {
-                    photoViewer.B1(j);
-                }
-                if (!photoViewer.U8) {
-                    fo.F(j);
-                    break;
-                }
-                break;
-            default:
-                super.o0(j);
-                break;
-        }
-    }
-
-    @Override // rkc, rk8
-    public final void onRenderedFirstFrame() {
-        ek8 i;
-        switch (this.o0) {
-            case 0:
-                super.onRenderedFirstFrame();
-                PhotoViewer photoViewer = (PhotoViewer) this.p0;
-                boolean z = true;
-                photoViewer.S = true;
-                if (photoViewer.E2) {
-                    photoViewer.f0.invalidate();
-                }
-                photoViewer.N2();
-                if (!fo.w() && !photoViewer.r) {
+            } else {
+                if (fArr[i] != 1.0f) {
                     z = false;
+                    break;
                 }
-                s0(z);
-                if (!photoViewer.U8) {
-                    fo.F(S());
-                    y74 y74Var = this.d;
-                    float f = 1.0f;
-                    if (y74Var != null && (i = y74Var.i()) != null) {
-                        f = i.a;
+                i++;
+            }
+        }
+        if (z != this.p) {
+            this.p = z;
+            PhotoViewer photoViewer = this.t;
+            if (this == photoViewer.X0[0]) {
+                photoViewer.C2();
+            }
+        }
+    }
+
+    public final int b() {
+        int i = ol.q.y;
+        Drawable[] drawableArr = PhotoViewer.e9;
+        PhotoViewer photoViewer = this.s;
+        int i2 = (int) ((((i + (!photoViewer.s ? ol.m : 0)) - ((int) (this.j * this.o))) / 2) + 0.0f);
+        return photoViewer.d2 == 1 ? i2 - ol.M(38.0f) : i2;
+    }
+
+    public final void c(Canvas canvas) {
+        int i;
+        float f = this.j;
+        int i2 = (int) (this.o * f);
+        int width = (this.s.f0.getWidth() - ((int) (f * this.o))) / 2;
+        int b = b();
+        float f2 = 1.0f;
+        int i3 = 0;
+        while (true) {
+            float[] fArr = this.m;
+            if (i3 >= fArr.length) {
+                break;
+            }
+            f2 = i3 == 2 ? ol.G.getInterpolation(fArr[i3]) * f2 : f2 * fArr[i3];
+            i3++;
+        }
+        int i4 = this.k;
+        Drawable drawable = this.q;
+        if (i4 >= 0) {
+            Drawable[] drawableArr = PhotoViewer.e9;
+            if (i4 < drawableArr.length + 2) {
+                Drawable drawable2 = i4 < drawableArr.length ? drawableArr[i4] : drawable;
+                if (drawable2 != null) {
+                    drawable2.setAlpha((int) (this.l * 255.0f * f2));
+                    drawable2.setBounds(width, b, width + i2, b + i2);
+                    drawable2.draw(canvas);
+                }
+            }
+        }
+        int i5 = this.h;
+        if (i5 >= 0) {
+            Drawable[] drawableArr2 = PhotoViewer.e9;
+            if (i5 < drawableArr2.length + 2) {
+                if (i5 < drawableArr2.length) {
+                    drawable = drawableArr2[i5];
+                }
+                if (drawable != null) {
+                    if (this.k != -2) {
+                        drawable.setAlpha((int) jg4.z(1.0f, this.l, 255.0f, f2));
+                    } else {
+                        drawable.setAlpha((int) (f2 * 255.0f));
                     }
-                    fo.B(f);
-                    break;
+                    drawable.setBounds(width, b, width + i2, b + i2);
+                    drawable.draw(canvas);
                 }
-                break;
-            default:
-                super.onRenderedFirstFrame();
-                break;
+            }
+        }
+        int i6 = this.h;
+        if (i6 != 0 && i6 != 1 && (i = this.k) != 0 && i != 1) {
+            g(false);
+            return;
+        }
+        int M = ol.M(4.0f);
+        if (this.k != -2) {
+            PhotoViewer.i9.setAlpha((int) (this.l * 255.0f * f2));
+        } else {
+            PhotoViewer.i9.setAlpha((int) (f2 * 255.0f));
+        }
+        RectF rectF = this.g;
+        rectF.set(width + M, b + M, (width + i2) - M, (b + i2) - M);
+        canvas.drawArc(rectF, this.b - 90.0f, Math.max(4.0f, this.f * 360.0f), false, PhotoViewer.i9);
+        g(true);
+    }
+
+    public final void d(int i, boolean z, boolean z2) {
+        int i2;
+        int i3 = this.h;
+        if (i3 == i) {
+            return;
+        }
+        View view = this.i;
+        sk8 sk8Var = this.r;
+        if (sk8Var != null) {
+            boolean z3 = z2 && (i3 == 3 || i3 == 4);
+            if (i == 3) {
+                sk8Var.a(false, z3);
+            } else if (i == 4) {
+                sk8Var.a(true, z3);
+            }
+            sk8Var.f = view;
+            sk8Var.invalidateSelf();
+        }
+        this.a = System.currentTimeMillis();
+        if (!z || (i2 = this.h) == i) {
+            this.k = -2;
+        } else {
+            this.k = i2;
+            this.l = 1.0f;
+        }
+        this.h = i;
+        PhotoViewer photoViewer = this.t;
+        if (this == photoViewer.X0[0]) {
+            photoViewer.C2();
+        }
+        view.invalidate();
+    }
+
+    public final void e(int i, float f, boolean z) {
+        float[] fArr = this.n;
+        if (fArr[i] != f) {
+            fArr[i] = f;
+            if (!z) {
+                this.m[i] = f;
+            }
+            a();
+            this.i.invalidate();
         }
     }
 
-    @Override // rkc
-    public final void t0(boolean z) {
-        switch (this.o0) {
-            case 1:
-                super.t0(z);
-                ((SecretMediaViewer) this.p0).V.a(z, true);
-                break;
-            default:
-                super.t0(z);
-                break;
+    public final void f(boolean z, float f) {
+        if (z) {
+            this.d = this.f;
+        } else {
+            this.f = f;
+            this.d = f;
         }
+        this.c = f;
+        this.e = 0L;
+        this.i.invalidate();
     }
 
-    @Override // rkc
-    public final void u0(float f) {
-        switch (this.o0) {
-            case 0:
-                super.u0(f);
-                if (!((PhotoViewer) this.p0).U8) {
-                    fo.B(f);
-                    break;
+    public final void g(boolean z) {
+        boolean z2;
+        long currentTimeMillis = System.currentTimeMillis();
+        long j = currentTimeMillis - this.a;
+        if (j > 18) {
+            j = 18;
+        }
+        this.a = currentTimeMillis;
+        int i = 0;
+        if (z) {
+            if (this.f == 1.0f && this.c == 1.0f) {
+                z2 = false;
+            } else {
+                this.b = ((360 * j) / 3000.0f) + this.b;
+                float f = this.c - this.d;
+                if (Math.abs(f) > 0.0f) {
+                    long j2 = this.e + j;
+                    this.e = j2;
+                    if (j2 >= 300) {
+                        float f2 = this.c;
+                        this.f = f2;
+                        this.d = f2;
+                        this.e = 0L;
+                    } else {
+                        this.f = (PhotoViewer.h9.getInterpolation(j2 / 300.0f) * f) + this.d;
+                    }
                 }
+                z2 = true;
+            }
+            float f3 = this.l;
+            if (f3 > 0.0f && this.k != -2) {
+                float f4 = f3 - (j / 200.0f);
+                this.l = f4;
+                if (f4 <= 0.0f) {
+                    this.l = 0.0f;
+                    this.k = -2;
+                }
+                z2 = true;
+            }
+        } else {
+            z2 = false;
+        }
+        while (true) {
+            float[] fArr = this.n;
+            if (i >= fArr.length) {
                 break;
-            default:
-                super.u0(f);
-                break;
+            }
+            float f5 = fArr[i];
+            float[] fArr2 = this.m;
+            float f6 = fArr2[i];
+            if (f5 > f6) {
+                fArr2[i] = ny6.z(j, 200.0f, f6, 1.0f);
+            } else if (f5 < f6) {
+                fArr2[i] = cq1.x(j, 200.0f, f6, 0.0f);
+            } else {
+                i++;
+            }
+            z2 = true;
+            i++;
+        }
+        if (z2) {
+            this.i.postInvalidateOnAnimation();
         }
     }
 }

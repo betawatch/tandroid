@@ -1,140 +1,80 @@
 // default package
 
 import android.content.Context;
-import android.graphics.PorterDuff;
-import android.graphics.drawable.Drawable;
-import android.text.TextUtils;
 import android.view.View;
+import android.view.accessibility.AccessibilityNodeInfo;
 import android.widget.FrameLayout;
-import android.widget.ImageView;
 import android.widget.TextView;
-import java.util.ArrayList;
-import java.util.List;
-import org.telegram.messenger.beta.R;
-import org.telegram.tgnet.ConnectionsManager;
 import org.telegram.tgnet.TLObject;
-import org.telegram.tgnet.TLRPC;
+import org.telegram.ui.Components.RadioButton;
 
-/* compiled from: r8-map-id-f62e236920763c998eb624a0ee24bec0d616b5d14d253ce5ce80e1d3a8d76c43 */
+/* compiled from: r8-map-id-a1fbd2bd6d1f506293aad2a8b3024b9d8b92e90e827b38a0958e3a1a37fff2c9 */
 /* loaded from: classes2.dex */
 public final class t79 extends FrameLayout {
-    public final rm4 a;
+    public final TextView a;
     public final TextView b;
-    public final tc0 c;
-    public final ImageView d;
-    public final ne0 e;
-    public final int f;
-    public boolean h;
-    public final ArrayList n;
-    public final ArrayList r;
-    public final z77 s;
-    public int w;
-    public su2 x;
+    public final RadioButton c;
+    public byte d;
 
-    public t79(Context context, int i, z77 z77Var) {
+    public t79(Context context, stb stbVar) {
         super(context);
-        this.n = new ArrayList();
-        this.r = new ArrayList();
-        this.f = i;
-        this.s = z77Var;
-        rm4 rm4Var = new rm4(context, null);
-        this.a = rm4Var;
-        rm4Var.e(etb.G8, etb.i6, -1);
-        rm4Var.setViewType(13);
-        rm4Var.setIsSingleCell(false);
-        addView(rm4Var, vxe.c(-1.0f, -2));
+        this.d = (byte) 50;
+        RadioButton radioButton = new RadioButton(context);
+        this.c = radioButton;
+        radioButton.setSize(ol.M(20.0f));
+        vub.O(radioButton, xtb.D5, xtb.E5, stbVar);
+        boolean z = pf6.a0;
+        addView(radioButton, tye.d(22, 22.0f, (z ? 5 : 3) | 48, z ? 0 : 18, 14.0f, z ? 18 : 0, 0.0f));
         TextView textView = new TextView(context);
-        this.b = textView;
-        cub.X(textView, etb.E8, null);
-        textView.setTextSize(1, 16.0f);
-        textView.setLines(1);
-        textView.setEllipsize(TextUtils.TruncateAt.END);
-        addView(textView, vxe.i(-2.0f, -2.0f, 8388627, 40.0f, 0.0f, 62.0f, 0.0f));
-        tc0 tc0Var = new tc0(context, false);
-        this.c = tc0Var;
-        tc0Var.setStyle(11);
-        tc0Var.setAvatarsTextSize(gl.M(22.0f));
-        addView(tc0Var, vxe.i(56.0f, -1.0f, 8388629, 0.0f, 0.0f, 0.0f, 0.0f));
-        ImageView imageView = new ImageView(context);
-        this.d = imageView;
-        addView(imageView, vxe.i(24.0f, 24.0f, 8388627, 11.0f, 0.0f, 0.0f, 0.0f));
-        Drawable mutate = context.getDrawable(R.drawable.msg_reactions).mutate();
-        cub.x(this, mutate, etb.F8, null, PorterDuff.Mode.MULTIPLY);
-        imageView.setImageDrawable(mutate);
-        imageView.setVisibility(8);
-        ne0 ne0Var = new ne0(context);
-        this.e = ne0Var;
-        addView(ne0Var, vxe.i(24.0f, 24.0f, 8388627, 11.0f, 0.0f, 0.0f, 0.0f));
-        textView.setAlpha(0.0f);
-        tc0Var.setAlpha(0.0f);
-        setBackground(etb.L0(false));
+        this.a = textView;
+        vub.X(textView, xtb.j5, stbVar);
+        op8.w(textView, 1, 16.0f, 1, 1);
+        textView.setSingleLine(true);
+        textView.setGravity((pf6.a0 ? 5 : 3) | 16);
+        boolean z2 = pf6.a0;
+        addView(textView, tye.d(-2, -2.0f, (z2 ? 5 : 3) | 48, z2 ? 21 : 51, 13.0f, z2 ? 51 : 21, 0.0f));
+        TextView textView2 = new TextView(context);
+        this.b = textView2;
+        vub.X(textView2, xtb.y6, stbVar);
+        textView2.setTextSize(1, 14.0f);
+        textView2.setGravity((pf6.a0 ? 5 : 3) | 16);
+        textView2.setVisibility(8);
+        boolean z3 = pf6.a0;
+        addView(textView2, tye.d(-2, -2.0f, (z3 ? 5 : 3) | 48, z3 ? 21 : 51, 37.0f, z3 ? 51 : 21, 0.0f));
     }
 
-    public final void a() {
-        int i = this.f;
-        fg7 s1 = fg7.s1(i);
-        TLRPC.TL_messages_getMessageReactionsList tL_messages_getMessageReactionsList = new TLRPC.TL_messages_getMessageReactionsList();
-        z77 z77Var = this.s;
-        tL_messages_getMessageReactionsList.peer = s1.j1(z77.B0(z77Var.k));
-        tL_messages_getMessageReactionsList.id = z77Var.e1();
-        tL_messages_getMessageReactionsList.limit = 3;
-        tL_messages_getMessageReactionsList.reaction = null;
-        tL_messages_getMessageReactionsList.offset = null;
-        ConnectionsManager.getInstance(i).sendRequest(tL_messages_getMessageReactionsList, new l45(this, (byte) 24), 64);
+    public final void a(int i, int i2) {
+        this.c.b(i, i2);
     }
 
-    public List<s79> getSeenUsers() {
-        return this.n;
+    public final void b(CharSequence charSequence, boolean z) {
+        this.a.setText(charSequence);
+        this.b.setVisibility(8);
+        this.c.a(z, false);
     }
 
-    @Override // android.view.ViewGroup, android.view.View
-    public final void onAttachedToWindow() {
-        super.onAttachedToWindow();
-        int i = this.f;
-        fg7 s1 = fg7.s1(i);
-        z77 z77Var = this.s;
-        TLRPC.Chat M0 = s1.M0(Long.valueOf(z77Var.x0()));
-        TLRPC.ChatFull N0 = s1.N0(z77Var.x0());
-        if (M0 == null || !z77Var.O3() || !z77Var.p4() || z77Var.Y2() || z77Var.n4() || z77Var.m4() || z77Var.k.media_unread || z77Var.E4() || ConnectionsManager.getInstance(i).getCurrentTime() - z77Var.k.date >= 604800 || ((!ae2.n0(M0) && ae2.T(M0)) || N0 == null || N0.participants_count > fg7.s1(i).l4.W0.f() || (z77Var.k.action instanceof TLRPC.TL_messageActionChatJoinedByRequest))) {
-            a();
-            return;
-        }
-        TLRPC.TL_messages_getMessageReadParticipants tL_messages_getMessageReadParticipants = new TLRPC.TL_messages_getMessageReadParticipants();
-        tL_messages_getMessageReadParticipants.msg_id = z77Var.e1();
-        tL_messages_getMessageReadParticipants.peer = fg7.s1(i).j1(z77.B0(z77Var.k));
-        TLRPC.Peer peer = z77Var.k.from_id;
-        ConnectionsManager.getInstance(i).sendRequest(tL_messages_getMessageReadParticipants, new zb7((Object) this, peer != null ? peer.user_id : 0L, (Object) M0, (byte) 14), 64);
+    @Override // android.view.View
+    public final void onInitializeAccessibilityNodeInfo(AccessibilityNodeInfo accessibilityNodeInfo) {
+        super.onInitializeAccessibilityNodeInfo(accessibilityNodeInfo);
+        accessibilityNodeInfo.setClassName("android.widget.RadioButton");
+        accessibilityNodeInfo.setCheckable(true);
+        accessibilityNodeInfo.setChecked(this.c.f);
     }
 
     @Override // android.widget.FrameLayout, android.view.View
     public final void onMeasure(int i, int i2) {
-        int i3 = this.w;
-        if (i3 > 0) {
-            i = View.MeasureSpec.makeMeasureSpec(i3, TLObject.FLAG_30);
+        int i3;
+        TextView textView = this.b;
+        if (textView.getVisibility() == 0) {
+            textView.measure(View.MeasureSpec.makeMeasureSpec(View.MeasureSpec.getSize(i) - ol.M(72.0f), TLObject.FLAG_30), i2);
         }
-        rm4 rm4Var = this.a;
-        if (rm4Var.getVisibility() != 0) {
-            super.onMeasure(i, i2);
-            return;
+        int makeMeasureSpec = View.MeasureSpec.makeMeasureSpec(View.MeasureSpec.getSize(i), TLObject.FLAG_30);
+        int M = ol.M(this.d);
+        if (textView.getVisibility() == 0) {
+            i3 = textView.getMeasuredHeight() + ol.M(4.0f);
+        } else {
+            i3 = 0;
         }
-        this.h = true;
-        rm4Var.setVisibility(8);
-        super.onMeasure(i, i2);
-        rm4Var.getLayoutParams().width = getMeasuredWidth();
-        rm4Var.setVisibility(0);
-        this.h = false;
-        super.onMeasure(i, i2);
-    }
-
-    @Override // android.view.View, android.view.ViewParent
-    public final void requestLayout() {
-        if (this.h) {
-            return;
-        }
-        super.requestLayout();
-    }
-
-    public void setSeenCallback(su2 su2Var) {
-        this.x = su2Var;
+        super.onMeasure(makeMeasureSpec, View.MeasureSpec.makeMeasureSpec(M + i3, TLObject.FLAG_30));
     }
 }

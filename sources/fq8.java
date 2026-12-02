@@ -1,21 +1,21 @@
 // default package
 
-import org.telegram.ui.PremiumPreviewFragment;
+import android.graphics.ColorFilter;
+import android.graphics.PorterDuff;
+import android.graphics.drawable.BitmapDrawable;
+import android.graphics.drawable.Drawable;
 
-/* compiled from: r8-map-id-f62e236920763c998eb624a0ee24bec0d616b5d14d253ce5ce80e1d3a8d76c43 */
+/* compiled from: r8-map-id-a1fbd2bd6d1f506293aad2a8b3024b9d8b92e90e827b38a0958e3a1a37fff2c9 */
 /* loaded from: classes2.dex */
-public final class fq8 extends y5a {
-    public final /* synthetic */ PremiumPreviewFragment e;
+public final class fq8 extends BitmapDrawable {
+    public int[] a;
+    public Drawable b;
 
-    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
-    public fq8(PremiumPreviewFragment premiumPreviewFragment, eq8 eq8Var) {
-        super(eq8Var);
-        this.e = premiumPreviewFragment;
+    @Override // android.graphics.drawable.Drawable
+    public final void setColorFilter(int i, PorterDuff.Mode mode) {
     }
 
-    @Override // y5a, android.widget.PopupWindow
-    public final void dismiss() {
-        super.dismiss();
-        this.e.v0 = null;
+    @Override // android.graphics.drawable.BitmapDrawable, android.graphics.drawable.Drawable
+    public final void setColorFilter(ColorFilter colorFilter) {
     }
 }

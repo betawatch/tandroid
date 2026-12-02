@@ -1,24 +1,12 @@
 // default package
 
-/* compiled from: r8-map-id-f62e236920763c998eb624a0ee24bec0d616b5d14d253ce5ce80e1d3a8d76c43 */
+import android.content.res.ColorStateList;
+import android.graphics.PorterDuff;
+
+/* compiled from: r8-map-id-a1fbd2bd6d1f506293aad2a8b3024b9d8b92e90e827b38a0958e3a1a37fff2c9 */
 /* loaded from: classes.dex */
-public final class yyb extends kx5 {
-    public final StringBuilder e;
-    public final StringBuilder f;
-    public final StringBuilder g;
+public interface yyb {
+    void setSupportCompoundDrawablesTintList(ColorStateList colorStateList);
 
-    public yyb() {
-        super(1, (byte) 2);
-        this.e = new StringBuilder();
-        this.f = new StringBuilder();
-        this.g = new StringBuilder();
-    }
-
-    @Override // kx5
-    public final kx5 s() {
-        kx5.t(this.e);
-        kx5.t(this.f);
-        kx5.t(this.g);
-        return this;
-    }
+    void setSupportCompoundDrawablesTintMode(PorterDuff.Mode mode);
 }

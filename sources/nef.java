@@ -1,12 +1,49 @@
 // default package
 
-/* compiled from: r8-map-id-f62e236920763c998eb624a0ee24bec0d616b5d14d253ce5ce80e1d3a8d76c43 */
+/* compiled from: r8-map-id-a1fbd2bd6d1f506293aad2a8b3024b9d8b92e90e827b38a0958e3a1a37fff2c9 */
 /* loaded from: classes.dex */
-public abstract class nef {
-    public static /* synthetic */ boolean a(Object obj, Object obj2) {
-        if (obj != obj2) {
-            return obj != null && obj.equals(obj2);
+public final class nef extends dqf {
+    private static final nef zzb;
+    private int zzd;
+    private int zze;
+    private boolean zzf;
+    private int zzg;
+    private boolean zzh;
+    private lqf zzi;
+    private lqf zzj;
+    private String zzk;
+
+    static {
+        nef nefVar = new nef();
+        zzb = nefVar;
+        dqf.e(nef.class, nefVar);
+    }
+
+    public nef() {
+        zrf zrfVar = zrf.d;
+        this.zzi = zrfVar;
+        this.zzj = zrfVar;
+        this.zzk = "";
+    }
+
+    @Override // dqf
+    public final Object h(int i, dqf dqfVar) {
+        int i2 = i - 1;
+        if (i2 == 0) {
+            return (byte) 1;
         }
-        return true;
+        if (i2 == 2) {
+            return new asf(zzb, "\u0001\u0007\u0000\u0001\u0001\t\u0007\u0000\u0002\u0000\u0001᠌\u0000\u0002ဇ\u0001\u0003᠌\u0002\u0004ဇ\u0003\u0007\u001b\b\u001b\tဈ\u0004", new Object[]{"zzd", "zze", xk7.h, "zzf", "zzg", gl2.r, "zzh", "zzi", gkf.class, "zzj", gkf.class, "zzk"});
+        }
+        if (i2 == 3) {
+            return new nef();
+        }
+        if (i2 == 4) {
+            return new dke(zzb);
+        }
+        if (i2 != 5) {
+            return null;
+        }
+        return zzb;
     }
 }

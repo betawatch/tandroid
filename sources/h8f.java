@@ -1,19 +1,29 @@
 // default package
 
-/* compiled from: r8-map-id-f62e236920763c998eb624a0ee24bec0d616b5d14d253ce5ce80e1d3a8d76c43 */
-/* loaded from: classes.dex */
-public final class h8f implements hv7 {
-    public static final h8f a = new h8f();
+import android.content.Context;
+import java.util.ArrayList;
 
-    static {
-        psb.z(psb.q(rsd.class, psb.u(psb.q(rsd.class, new lqd(1)), 2)));
+/* compiled from: r8-map-id-a1fbd2bd6d1f506293aad2a8b3024b9d8b92e90e827b38a0958e3a1a37fff2c9 */
+/* loaded from: classes.dex */
+public final class h8f implements y8f {
+    public final ArrayList a;
+
+    public h8f(Context context, p7f p7fVar) {
+        ArrayList arrayList = new ArrayList();
+        this.a = arrayList;
+        p7fVar.getClass();
+        arrayList.add(new caf(context, p7fVar));
     }
 
-    @Override // t44
-    public final /* synthetic */ void a(Object obj, Object obj2) {
-        if (obj != null) {
-            throw new ClassCastException();
+    @Override // y8f
+    public final void a(dy dyVar) {
+        ArrayList arrayList = this.a;
+        int size = arrayList.size();
+        int i = 0;
+        while (i < size) {
+            Object obj = arrayList.get(i);
+            i++;
+            ((y8f) obj).a(dyVar);
         }
-        throw null;
     }
 }

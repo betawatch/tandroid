@@ -1,36 +1,82 @@
 // default package
 
-/* JADX WARN: Failed to restore enum class, 'enum' modifier and super class removed */
-/* JADX WARN: Unknown enum class pattern. Please report as an issue! */
-/* compiled from: r8-map-id-f62e236920763c998eb624a0ee24bec0d616b5d14d253ce5ce80e1d3a8d76c43 */
-/* loaded from: classes.dex */
+import android.view.Window;
+import java.lang.ref.WeakReference;
+import org.telegram.ui.LaunchActivity;
+
+/* compiled from: r8-map-id-a1fbd2bd6d1f506293aad2a8b3024b9d8b92e90e827b38a0958e3a1a37fff2c9 */
+/* loaded from: classes2.dex */
 public final class b66 {
-    public static final b66 a;
-    public static final b66 b;
-    public static final b66 c;
-    public static final b66 d;
-    public static final b66 e;
-    public static final /* synthetic */ b66[] f;
+    public final /* synthetic */ byte a = 1;
+    public boolean b;
+    public boolean c;
+    public final Object d;
 
-    static {
-        b66 b66Var = new b66("DESTROYED", 0);
-        a = b66Var;
-        b66 b66Var2 = new b66("INITIALIZED", 1);
-        b = b66Var2;
-        b66 b66Var3 = new b66("CREATED", 2);
-        c = b66Var3;
-        b66 b66Var4 = new b66("STARTED", 3);
-        d = b66Var4;
-        b66 b66Var5 = new b66("RESUMED", 4);
-        e = b66Var5;
-        f = new b66[]{b66Var, b66Var2, b66Var3, b66Var4, b66Var5};
+    public b66(LaunchActivity launchActivity, boolean z) {
+        this.d = new WeakReference(launchActivity);
     }
 
-    public static b66 valueOf(String str) {
-        return (b66) Enum.valueOf(b66.class, str);
+    public final void a() {
+        switch (this.a) {
+            case 0:
+                b(false);
+                this.c = true;
+                break;
+            default:
+                b(false);
+                this.c = true;
+                break;
+        }
     }
 
-    public static b66[] values() {
-        return (b66[]) f.clone();
+    public final void b(boolean z) {
+        int i;
+        byte b = this.a;
+        Object obj = this.d;
+        switch (b) {
+            case 0:
+                if (this.b != z && !this.c) {
+                    this.b = z;
+                    LaunchActivity launchActivity = (LaunchActivity) ((WeakReference) obj).get();
+                    if (launchActivity != null) {
+                        String str = LaunchActivity.C1;
+                        int i2 = launchActivity.B1 + (z ? 1 : -1);
+                        launchActivity.B1 = i2;
+                        a66 a66Var = launchActivity.v0;
+                        if (a66Var != null) {
+                            a66Var.setVisibility(i2 <= 0 ? 0 : 8);
+                        }
+                        launchActivity.getWindow();
+                        break;
+                    }
+                }
+                break;
+            default:
+                if (this.b != z && !this.c) {
+                    this.b = z;
+                    djc djcVar = (djc) obj;
+                    if (z) {
+                        i = djcVar.b + 1;
+                        djcVar.b = i;
+                    } else {
+                        i = djcVar.b - 1;
+                        djcVar.b = i;
+                    }
+                    boolean z2 = i > 0;
+                    if (djcVar.a != z2) {
+                        djcVar.a = z2;
+                        Window window = (Window) ((WeakReference) ((ezb) djcVar.c).b).get();
+                        if (window != null) {
+                            window.getDecorView().setVisibility(z2 ? 8 : 0);
+                            break;
+                        }
+                    }
+                }
+                break;
+        }
+    }
+
+    public b66(djc djcVar) {
+        this.d = djcVar;
     }
 }

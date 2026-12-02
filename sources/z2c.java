@@ -1,121 +1,44 @@
 // default package
 
-import android.os.Vibrator;
-import android.text.TextUtils;
-import org.telegram.messenger.Utilities;
-import org.telegram.tgnet.ConnectionsManager;
+import android.view.ViewGroup;
+import java.util.ArrayList;
 import org.telegram.tgnet.TLRPC;
-import org.telegram.tgnet.tl.TL_forum;
-import org.telegram.ui.ActionBar.e;
 
-/* compiled from: r8-map-id-f62e236920763c998eb624a0ee24bec0d616b5d14d253ce5ce80e1d3a8d76c43 */
+/* compiled from: r8-map-id-a1fbd2bd6d1f506293aad2a8b3024b9d8b92e90e827b38a0958e3a1a37fff2c9 */
 /* loaded from: classes2.dex */
-public final class z2c extends d6 {
-    public final /* synthetic */ d3c a;
+public final class z2c extends lc9 {
+    public final ArrayList c = new ArrayList();
+    public final ArrayList d = new ArrayList();
+    public y2c e;
+    public int f;
+    public final /* synthetic */ a3c h;
 
-    public z2c(d3c d3cVar) {
-        this.a = d3cVar;
+    public z2c(a3c a3cVar) {
+        this.h = a3cVar;
     }
 
-    @Override // d6
-    public final void b(int i) {
-        int i2;
-        int i3;
-        int i4;
-        d3c d3cVar = this.a;
-        if (i == -1) {
-            d3cVar.finishFragment();
-            return;
-        }
-        if (i == 1) {
-            String obj = d3cVar.e.getText() == null ? null : d3cVar.e.getText().toString();
-            if (TextUtils.isEmpty(obj)) {
-                Vibrator vibrator = (Vibrator) d3cVar.getParentActivity().getSystemService("vibrator");
-                if (vibrator != null) {
-                    vibrator.vibrate(200L);
-                }
-                gl.A3(d3cVar.e);
-                return;
-            }
-            if (d3cVar.r) {
-                return;
-            }
-            hd hdVar = new hd(3, null, d3cVar.getParentActivity());
-            hdVar.q(500L);
-            d3cVar.r = true;
-            TL_forum.TL_messages_createForumTopic tL_messages_createForumTopic = new TL_forum.TL_messages_createForumTopic();
-            tL_messages_createForumTopic.peer = d3cVar.getMessagesController().j1(d3cVar.a);
-            tL_messages_createForumTopic.title = obj;
-            long j = d3cVar.b;
-            if (j != 0) {
-                tL_messages_createForumTopic.icon_emoji_id = j;
-                tL_messages_createForumTopic.flags |= 8;
-            }
-            tL_messages_createForumTopic.random_id = Utilities.b.nextLong();
-            tL_messages_createForumTopic.icon_color = d3cVar.F;
-            tL_messages_createForumTopic.flags |= 1;
-            i4 = ((e) d3cVar).currentAccount;
-            ConnectionsManager.getInstance(i4).sendRequest(tL_messages_createForumTopic, new es8(this, obj, hdVar, (byte) 26));
-            return;
-        }
-        if (i == 2) {
-            String obj2 = d3cVar.e.getText() != null ? d3cVar.e.getText().toString() : null;
-            if (TextUtils.isEmpty(obj2)) {
-                Vibrator vibrator2 = (Vibrator) d3cVar.getParentActivity().getSystemService("vibrator");
-                if (vibrator2 != null) {
-                    vibrator2.vibrate(200L);
-                }
-                gl.A3(d3cVar.e);
-                return;
-            }
-            if (!d3cVar.x.title.equals(obj2) || d3cVar.x.icon_emoji_id != d3cVar.b) {
-                TL_forum.TL_messages_editForumTopic tL_messages_editForumTopic = new TL_forum.TL_messages_editForumTopic();
-                tL_messages_editForumTopic.peer = d3cVar.getMessagesController().j1(d3cVar.a);
-                TLRPC.TL_forumTopic tL_forumTopic = d3cVar.x;
-                tL_messages_editForumTopic.topic_id = tL_forumTopic.id;
-                if (!tL_forumTopic.title.equals(obj2)) {
-                    tL_messages_editForumTopic.title = obj2;
-                    tL_messages_editForumTopic.flags |= 1;
-                }
-                long j2 = d3cVar.x.icon_emoji_id;
-                long j3 = d3cVar.b;
-                if (j2 != j3) {
-                    tL_messages_editForumTopic.icon_emoji_id = j3;
-                    tL_messages_editForumTopic.flags |= 2;
-                }
-                i2 = ((e) d3cVar).currentAccount;
-                ConnectionsManager.getInstance(i2).sendRequest(tL_messages_editForumTopic, new ag2((byte) 0));
-            }
-            if (d3cVar.d != null) {
-                TLRPC.TL_forumTopic tL_forumTopic2 = d3cVar.x;
-                if (tL_forumTopic2.id == 1 && (!r10.d.h) != tL_forumTopic2.hidden) {
-                    TL_forum.TL_messages_editForumTopic tL_messages_editForumTopic2 = new TL_forum.TL_messages_editForumTopic();
-                    tL_messages_editForumTopic2.peer = d3cVar.getMessagesController().j1(d3cVar.a);
-                    tL_messages_editForumTopic2.topic_id = d3cVar.x.id;
-                    tL_messages_editForumTopic2.hidden = !d3cVar.d.d.h;
-                    tL_messages_editForumTopic2.flags |= 8;
-                    i3 = ((e) d3cVar).currentAccount;
-                    ConnectionsManager.getInstance(i3).sendRequest(tL_messages_editForumTopic2, new ag2((byte) 0));
-                }
-            }
-            TLRPC.TL_forumTopic tL_forumTopic3 = d3cVar.x;
-            long j4 = d3cVar.b;
-            tL_forumTopic3.icon_emoji_id = j4;
-            int i5 = tL_forumTopic3.flags;
-            if (j4 != 0) {
-                tL_forumTopic3.flags = i5 | 1;
-            } else {
-                tL_forumTopic3.flags = i5 & (-2);
-            }
-            tL_forumTopic3.title = obj2;
-            if (d3cVar.d != null) {
-                tL_forumTopic3.hidden = !r11.d.h;
-            }
-            x3c x3cVar = d3cVar.getMessagesController().h4;
-            long j5 = d3cVar.a;
-            x3cVar.getMessagesStorage().h2(j5, d3cVar.x, 35);
-            x3cVar.y(-j5, true);
-            d3cVar.finishFragment();
-        }
+    @Override // lc9
+    public final boolean D(pd9 pd9Var) {
+        return true;
+    }
+
+    @Override // sc9
+    public final int b() {
+        return this.c.size();
+    }
+
+    @Override // sc9
+    public final void t(pd9 pd9Var, int i) {
+        ArrayList arrayList = this.c;
+        TLRPC.Chat chat = (TLRPC.Chat) arrayList.get(i);
+        String str = (String) this.d.get(i);
+        vg5 vg5Var = (vg5) pd9Var.a;
+        vg5Var.e(chat, chat.title, str, i != arrayList.size() - 1);
+        vg5Var.c(this.h.x.contains(Long.valueOf(chat.id)), false);
+    }
+
+    @Override // sc9
+    public final pd9 x(ViewGroup viewGroup, int i) {
+        return new wb9(new vg5(viewGroup.getContext(), 1, 0, false));
     }
 }

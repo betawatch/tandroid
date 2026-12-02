@@ -1,43 +1,7 @@
 // default package
 
-import java.nio.ByteBuffer;
-import java.util.ArrayList;
-import java.util.List;
-
-/* compiled from: r8-map-id-f62e236920763c998eb624a0ee24bec0d616b5d14d253ce5ce80e1d3a8d76c43 */
+/* compiled from: r8-map-id-a1fbd2bd6d1f506293aad2a8b3024b9d8b92e90e827b38a0958e3a1a37fff2c9 */
 /* loaded from: classes.dex */
-public final class js2 extends h2 {
-    public static final /* synthetic */ li4 f;
-    public List e;
-
-    static {
-        aa4 aa4Var = new aa4(js2.class, "CompositionTimeToSample.java");
-        aa4Var.e(aa4Var.d("getEntries", "com.coremedia.iso.boxes.CompositionTimeToSample", "", "", "java.util.List"));
-        f = aa4Var.e(aa4Var.d("setEntries", "com.coremedia.iso.boxes.CompositionTimeToSample", "java.util.List", "entries", "void"));
-    }
-
-    @Override // h2, z1
-    public final void _parseDetails(ByteBuffer byteBuffer) {
-        f(byteBuffer);
-        int a = f1e.a(xve.g(byteBuffer));
-        this.e = new ArrayList(a);
-        for (int i = 0; i < a; i++) {
-            this.e.add(new is2(f1e.a(xve.g(byteBuffer)), byteBuffer.getInt()));
-        }
-    }
-
-    @Override // h2, z1
-    public final void getContent(ByteBuffer byteBuffer) {
-        i(byteBuffer);
-        byteBuffer.putInt(this.e.size());
-        for (is2 is2Var : this.e) {
-            byteBuffer.putInt(is2Var.a);
-            byteBuffer.putInt(is2Var.b);
-        }
-    }
-
-    @Override // z1
-    public final long getContentSize() {
-        return (this.e.size() << 3) + 8;
-    }
+public interface js2 {
+    Object X(rn2 rn2Var);
 }

@@ -1,32 +1,16 @@
 // default package
 
-import android.view.ViewGroup;
-import android.widget.FrameLayout;
-import android.widget.TextView;
-
-/* compiled from: r8-map-id-f62e236920763c998eb624a0ee24bec0d616b5d14d253ce5ce80e1d3a8d76c43 */
+/* compiled from: r8-map-id-a1fbd2bd6d1f506293aad2a8b3024b9d8b92e90e827b38a0958e3a1a37fff2c9 */
 /* loaded from: classes2.dex */
-public final class v56 extends FrameLayout {
-    public TextView a;
-
-    public void setCellHeight(int i) {
-        setLayoutParams(new ViewGroup.LayoutParams(gl.M(54.0f), i));
+public final class v56 extends mm4 {
+    @Override // mm4
+    public final void b() {
+        setVisibility(8);
     }
 
-    public void setLetter(String str) {
-        this.a.setText(str.toUpperCase());
-    }
-
-    public void setLetterProgress(float f) {
-        TextView textView = this.a;
-        textView.setAlpha(f);
-        float f2 = (0.4f * f) + 0.6f;
-        textView.setScaleX(f2);
-        textView.setScaleY(f2);
-        textView.setTranslationX((1.0f - f) * (-gl.M(10.0f)));
-    }
-
-    public void setLetterTextSize(float f) {
-        this.a.setTextSize(1, f);
+    @Override // mm4
+    public final void c(boolean z) {
+        setVisibility(0);
+        super.c(z);
     }
 }

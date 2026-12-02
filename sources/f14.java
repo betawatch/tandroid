@@ -1,43 +1,77 @@
 // default package
 
-import androidx.recyclerview.widget.RecyclerView;
+import android.os.SystemClock;
+import android.util.Pair;
+import org.telegram.tgnet.ResultCallback;
+import org.telegram.tgnet.TLRPC;
 
-/* compiled from: r8-map-id-f62e236920763c998eb624a0ee24bec0d616b5d14d253ce5ce80e1d3a8d76c43 */
+/* compiled from: r8-map-id-a1fbd2bd6d1f506293aad2a8b3024b9d8b92e90e827b38a0958e3a1a37fff2c9 */
 /* loaded from: classes2.dex */
-public final class f14 extends r85 {
-    public final /* synthetic */ w34 Q;
+public final /* synthetic */ class f14 implements qic {
+    public final /* synthetic */ byte a;
+    public final /* synthetic */ long b;
+    public final /* synthetic */ Object c;
 
-    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
-    public f14(w34 w34Var) {
-        super(5);
-        this.Q = w34Var;
+    public /* synthetic */ f14(Object obj, long j, byte b) {
+        this.a = b;
+        this.c = obj;
+        this.b = j;
     }
 
-    @Override // r85, a86, kc9
-    public final int n0(int i, qi2 qi2Var, wc9 wc9Var) {
-        int n0 = super.n0(i, qi2Var, wc9Var);
-        w34 w34Var = this.Q;
-        if (n0 != 0 && w34Var.E0.getScrollState() == 1) {
-            w34Var.Y1 = false;
-            w34Var.Z();
-        }
-        if (w34Var.U0 == null) {
-            p14 p14Var = new p14(w34Var, w34Var.d1, w34Var.u1.a(), w34Var.u1.f(), (byte) 0);
-            w34Var.U0 = p14Var;
-            p14Var.a();
-        }
-        w34Var.U0.b();
-        return n0;
-    }
-
-    @Override // kc9
-    public final void u0(RecyclerView recyclerView, wc9 wc9Var, int i) {
-        try {
-            c86 c86Var = new c86(recyclerView.getContext(), 2);
-            c86Var.a = i;
-            v0(c86Var);
-        } catch (Exception e) {
-            zd4.g(e, true);
+    @Override // qic
+    public final void a(Object obj) {
+        int i;
+        long j;
+        byte b = this.a;
+        long j2 = this.b;
+        Object obj2 = this.c;
+        switch (b) {
+            case 0:
+                ResultCallback resultCallback = (ResultCallback) obj2;
+                m1d m1dVar = (m1d) obj;
+                if (resultCallback != null) {
+                    resultCallback.onComplete(new Pair(Long.valueOf(j2), m1dVar));
+                    break;
+                }
+                break;
+            case 1:
+                n8b n8bVar = (n8b) obj2;
+                TLRPC.TL_messages_emojiGroups tL_messages_emojiGroups = (TLRPC.TL_messages_emojiGroups) obj;
+                if (tL_messages_emojiGroups != null) {
+                    es7.f(ygc.t0).d(new zt6((Object) n8bVar, (Object) tL_messages_emojiGroups, this.b, (byte) 29));
+                    break;
+                }
+                break;
+            case 2:
+                nfb nfbVar = (nfb) obj2;
+                TLRPC.TL_channels_channelParticipants tL_channels_channelParticipants = (TLRPC.TL_channels_channelParticipants) obj;
+                pd pdVar = nfbVar.H;
+                if (pdVar != null) {
+                    pdVar.b(350L);
+                    nfbVar.H = null;
+                }
+                if (tL_channels_channelParticipants != null && !tL_channels_channelParticipants.participants.isEmpty()) {
+                    TLRPC.TL_chatParticipants tL_chatParticipants = new TLRPC.TL_chatParticipants();
+                    while (i < tL_channels_channelParticipants.participants.size()) {
+                        TLRPC.ChannelParticipant channelParticipant = tL_channels_channelParticipants.participants.get(i);
+                        TLRPC.TL_chatParticipant tL_chatParticipant = new TLRPC.TL_chatParticipant();
+                        TLRPC.Peer peer = channelParticipant.peer;
+                        if (peer != null) {
+                            j = uh3.n(peer);
+                            i = j < 0 ? i + 1 : 0;
+                        } else {
+                            j = channelParticipant.user_id;
+                        }
+                        tL_chatParticipant.user_id = j;
+                        tL_chatParticipants.participants.add(tL_chatParticipant);
+                    }
+                    nfbVar.e(j2, tL_chatParticipants);
+                    break;
+                }
+                break;
+            default:
+                ol.e3(new jmc((wtc) obj2, (String) obj, (byte) 11), Math.max(0L, (j2 + 1200) - SystemClock.uptimeMillis()));
+                break;
         }
     }
 }

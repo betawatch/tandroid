@@ -1,39 +1,17 @@
 // default package
 
-/* compiled from: r8-map-id-f62e236920763c998eb624a0ee24bec0d616b5d14d253ce5ce80e1d3a8d76c43 */
+import org.telegram.tgnet.tl.TL_stars;
+
+/* compiled from: r8-map-id-a1fbd2bd6d1f506293aad2a8b3024b9d8b92e90e827b38a0958e3a1a37fff2c9 */
 /* loaded from: classes2.dex */
-public final /* synthetic */ class uwa implements vhc {
-    public final /* synthetic */ byte a;
-    public final /* synthetic */ xza b;
-    public final /* synthetic */ vy4 c;
+public final class uwa {
+    public final TL_stars.starGiftAttributeBackdrop a;
+    public final TL_stars.starGiftAttributePattern b;
+    public final TL_stars.starGiftAttributeModel c;
 
-    public /* synthetic */ uwa(xza xzaVar, vy4 vy4Var, byte b) {
-        this.a = b;
-        this.b = xzaVar;
-        this.c = vy4Var;
-    }
-
-    @Override // vhc
-    public final void a(Object obj) {
-        byte b = this.a;
-        vy4 vy4Var = this.c;
-        xza xzaVar = this.b;
-        Boolean bool = (Boolean) obj;
-        switch (b) {
-            case 0:
-                xzaVar.b2.setLoading(bool.booleanValue());
-                if (vy4Var != null) {
-                    vy4Var.A0(bool.booleanValue());
-                    break;
-                }
-                break;
-            default:
-                xzaVar.b2.setLoading(bool.booleanValue());
-                if (vy4Var != null) {
-                    vy4Var.A0(bool.booleanValue());
-                    break;
-                }
-                break;
-        }
+    public uwa(TL_stars.starGiftAttributeBackdrop stargiftattributebackdrop, TL_stars.starGiftAttributePattern stargiftattributepattern, TL_stars.starGiftAttributeModel stargiftattributemodel) {
+        this.a = stargiftattributebackdrop;
+        this.b = stargiftattributepattern;
+        this.c = stargiftattributemodel;
     }
 }

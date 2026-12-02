@@ -1,204 +1,83 @@
 // default package
 
-import android.text.Editable;
-import android.text.TextUtils;
-import android.text.TextWatcher;
-import java.util.Calendar;
-import org.telegram.messenger.Utilities;
-import org.telegram.ui.ActionBar.e;
-import org.telegram.ui.Components.EditTextBoldCursor;
-import org.telegram.ui.p;
+import android.content.Context;
+import android.view.View;
+import android.widget.LinearLayout;
+import org.telegram.messenger.beta.R;
 
-/* compiled from: r8-map-id-f62e236920763c998eb624a0ee24bec0d616b5d14d253ce5ce80e1d3a8d76c43 */
+/* compiled from: r8-map-id-a1fbd2bd6d1f506293aad2a8b3024b9d8b92e90e827b38a0958e3a1a37fff2c9 */
 /* loaded from: classes2.dex */
-public final class g78 implements TextWatcher {
-    public int a = -1;
-    public boolean b;
-    public int c;
-    public final /* synthetic */ p d;
+public final class g78 extends LinearLayout {
+    public boolean a;
+    public final /* synthetic */ int b;
+    public final /* synthetic */ int[] c;
+    public final /* synthetic */ int[] d;
 
-    public g78(p pVar) {
-        this.d = pVar;
+    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
+    public g78(Context context, int i, int[] iArr, int[] iArr2) {
+        super(context);
+        this.b = i;
+        this.c = iArr;
+        this.d = iArr2;
     }
 
-    /* JADX WARN: Removed duplicated region for block: B:47:0x0155  */
-    /* JADX WARN: Removed duplicated region for block: B:51:0x0161  */
-    /* JADX WARN: Removed duplicated region for block: B:55:0x016f  */
-    /* JADX WARN: Removed duplicated region for block: B:59:0x018a  */
-    /* JADX WARN: Removed duplicated region for block: B:62:0x0175  */
-    @Override // android.text.TextWatcher
-    /*
-        Code decompiled incorrectly, please refer to instructions dump.
-    */
-    public final void afterTextChanged(Editable editable) {
-        int i;
-        int i2;
-        int i3;
-        kz2 kz2Var;
-        p pVar = this.d;
-        if (pVar.p0) {
-            return;
-        }
-        boolean z = true;
-        EditTextBoldCursor editTextBoldCursor = pVar.f[1];
-        int selectionStart = editTextBoldCursor.getSelectionStart();
-        String obj = editTextBoldCursor.getText().toString();
-        if (this.a == 3) {
-            obj = obj.substring(0, this.c).concat(obj.substring(this.c + 1));
-            selectionStart--;
-        }
-        StringBuilder sb = new StringBuilder(obj.length());
-        int i4 = 0;
-        while (i4 < obj.length()) {
-            int i5 = i4 + 1;
-            String substring = obj.substring(i4, i5);
-            if ("0123456789".contains(substring)) {
-                sb.append(substring);
+    @Override // android.widget.LinearLayout, android.view.View
+    public final void onMeasure(int i, int i2) {
+        int size = View.MeasureSpec.getSize(i);
+        this.a = true;
+        int M = ol.M(9.0f);
+        int i3 = this.b;
+        int i4 = i3 - 1;
+        int i5 = M * i4;
+        int[] iArr = this.c;
+        int i6 = (iArr[0] * i3) + i5;
+        float f = 1.0f;
+        if (i6 <= size) {
+            setWeightSum(1.0f);
+            int childCount = getChildCount();
+            for (int i7 = 0; i7 < childCount; i7++) {
+                getChildAt(i7).getLayoutParams().width = 0;
+                ((LinearLayout.LayoutParams) getChildAt(i7).getLayoutParams()).weight = 1.0f / childCount;
             }
-            i4 = i5;
-        }
-        pVar.p0 = true;
-        cub.X(pVar.f[1], etb.G6, pVar.Z0);
-        if (sb.length() > 4) {
-            sb.setLength(4);
-        }
-        if (sb.length() < 2) {
-            this.b = false;
-        }
-        if (!this.b) {
-            if (sb.length() == 1) {
-                int intValue = Utilities.z(sb.toString()).intValue();
-                if (intValue != 1 && intValue != 0) {
-                    sb.insert(0, "0");
-                    selectionStart++;
+        } else if (this.d[0] + i5 <= size) {
+            setWeightSum(1.0f);
+            int i8 = size - i5;
+            int childCount2 = getChildCount();
+            for (int i9 = 0; i9 < childCount2; i9++) {
+                LinearLayout.LayoutParams layoutParams = (LinearLayout.LayoutParams) getChildAt(i9).getLayoutParams();
+                layoutParams.width = 0;
+                float intValue = ((Integer) r9.getTag(R.id.width_tag)).intValue() / i8;
+                layoutParams.weight = intValue;
+                f -= intValue;
+            }
+            float f2 = f / i4;
+            if (f2 > 0.0f) {
+                int childCount3 = getChildCount();
+                for (int i10 = 0; i10 < childCount3; i10++) {
+                    View childAt = getChildAt(i10);
+                    LinearLayout.LayoutParams layoutParams2 = (LinearLayout.LayoutParams) childAt.getLayoutParams();
+                    if (((Integer) childAt.getTag(R.id.width_tag)).intValue() != iArr[0]) {
+                        layoutParams2.weight += f2;
+                    }
                 }
-            } else if (sb.length() == 2) {
-                int intValue2 = Utilities.z(sb.toString()).intValue();
-                if (intValue2 > 12 || intValue2 == 0) {
-                    cub.X(pVar.f[1], etb.p7, pVar.Z0);
-                } else {
-                    z = false;
-                }
-                selectionStart++;
-                if (!z) {
-                }
-                if (sb.length() == 2) {
-                }
-                selectionStart++;
-                editTextBoldCursor.setText(sb);
-                if (selectionStart >= 0) {
-                }
-                pVar.p0 = false;
             }
-            z = false;
-            if (!z) {
+        } else {
+            setWeightSum(0.0f);
+            int childCount4 = getChildCount();
+            for (int i11 = 0; i11 < childCount4; i11++) {
+                getChildAt(i11).getLayoutParams().width = -2;
+                ((LinearLayout.LayoutParams) getChildAt(i11).getLayoutParams()).weight = 0.0f;
             }
-            if (sb.length() == 2) {
-            }
-            selectionStart++;
-            editTextBoldCursor.setText(sb);
-            if (selectionStart >= 0) {
-            }
-            pVar.p0 = false;
         }
-        int i6 = sb.length() > 2 ? 2 : 1;
-        String[] strArr = new String[i6];
-        strArr[0] = sb.substring(0, 2);
-        if (i6 == 2) {
-            strArr[1] = sb.substring(2);
-        }
-        if (sb.length() == 4 && i6 == 2) {
-            int intValue3 = Utilities.z(strArr[0]).intValue();
-            int intValue4 = Utilities.z(strArr[1]).intValue() + 2000;
-            Calendar calendar = Calendar.getInstance();
-            i = ((e) pVar).currentAccount;
-            if (dgc.h(i).d().startsWith("7") || ((kz2Var = pVar.B0) != null && kz2Var.c.equals("7"))) {
-                i2 = 2022;
-                i3 = 1;
-            } else {
-                i2 = calendar.get(1);
-                i3 = calendar.get(2) + 1;
-            }
-            if (intValue4 < i2 || (intValue4 == i2 && intValue3 < i3)) {
-                cub.X(pVar.f[1], etb.p7, pVar.Z0);
-                if (!z) {
-                }
-                if (sb.length() == 2) {
-                }
-                selectionStart++;
-                editTextBoldCursor.setText(sb);
-                if (selectionStart >= 0) {
-                }
-                pVar.p0 = false;
-            }
-            z = false;
-            if (!z) {
-            }
-            if (sb.length() == 2) {
-            }
-            selectionStart++;
-            editTextBoldCursor.setText(sb);
-            if (selectionStart >= 0) {
-            }
-            pVar.p0 = false;
-        }
-        int intValue5 = Utilities.z(strArr[0]).intValue();
-        if (intValue5 > 12 || intValue5 == 0) {
-            cub.X(pVar.f[1], etb.p7, pVar.Z0);
-            if (!z && sb.length() == 4) {
-                pVar.f[pVar.j0 ? (char) 2 : (char) 3].requestFocus();
-            }
-            if (sb.length() == 2) {
-                if (sb.length() > 2 && sb.charAt(2) != '/') {
-                    sb.insert(2, '/');
-                }
-                editTextBoldCursor.setText(sb);
-                if (selectionStart >= 0) {
-                    editTextBoldCursor.setSelection(Math.min(selectionStart, editTextBoldCursor.length()));
-                }
-                pVar.p0 = false;
-            }
-            sb.append('/');
-            selectionStart++;
-            editTextBoldCursor.setText(sb);
-            if (selectionStart >= 0) {
-            }
-            pVar.p0 = false;
-        }
-        z = false;
-        if (!z) {
-            pVar.f[pVar.j0 ? (char) 2 : (char) 3].requestFocus();
-        }
-        if (sb.length() == 2) {
-        }
-        selectionStart++;
-        editTextBoldCursor.setText(sb);
-        if (selectionStart >= 0) {
-        }
-        pVar.p0 = false;
+        this.a = false;
+        super.onMeasure(i, i2);
     }
 
-    @Override // android.text.TextWatcher
-    public final void beforeTextChanged(CharSequence charSequence, int i, int i2, int i3) {
-        if (i2 == 0 && i3 == 1) {
-            this.b = TextUtils.indexOf((CharSequence) this.d.f[1].getText(), '/') != -1;
-            this.a = 1;
+    @Override // android.view.View, android.view.ViewParent
+    public final void requestLayout() {
+        if (this.a) {
             return;
         }
-        if (i2 != 1 || i3 != 0) {
-            this.a = -1;
-            return;
-        }
-        if (charSequence.charAt(i) != '/' || i <= 0) {
-            this.a = 2;
-            return;
-        }
-        this.b = false;
-        this.a = 3;
-        this.c = i - 1;
-    }
-
-    @Override // android.text.TextWatcher
-    public final void onTextChanged(CharSequence charSequence, int i, int i2, int i3) {
+        super.requestLayout();
     }
 }

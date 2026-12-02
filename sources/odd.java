@@ -1,15 +1,15 @@
 // default package
 
-import android.app.AlertDialog;
-
-/* compiled from: r8-map-id-f62e236920763c998eb624a0ee24bec0d616b5d14d253ce5ce80e1d3a8d76c43 */
+/* compiled from: r8-map-id-a1fbd2bd6d1f506293aad2a8b3024b9d8b92e90e827b38a0958e3a1a37fff2c9 */
 /* loaded from: classes.dex */
-public final class odd extends l9f {
-    public final /* synthetic */ AlertDialog a;
-    public final /* synthetic */ apa b;
+public final class odd {
+    public final ged a;
+    public final int b;
+    public final r35 c;
 
-    public odd(apa apaVar, AlertDialog alertDialog) {
-        this.a = alertDialog;
-        this.b = apaVar;
+    public odd(ged gedVar, int i, r35 r35Var) {
+        this.a = gedVar;
+        this.b = i;
+        this.c = r35Var;
     }
 }

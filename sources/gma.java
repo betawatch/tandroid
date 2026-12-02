@@ -1,166 +1,201 @@
 // default package
 
-import android.animation.AnimatorSet;
-import android.animation.ObjectAnimator;
-import android.animation.ValueAnimator;
-import android.util.Property;
-import android.util.SparseBooleanArray;
+import android.graphics.Bitmap;
+import android.graphics.Canvas;
+import android.graphics.Point;
+import android.graphics.drawable.BitmapDrawable;
+import android.os.Bundle;
 import android.view.View;
-import android.view.ViewTreeObserver;
 import androidx.recyclerview.widget.RecyclerView;
+import java.util.ArrayList;
+import org.telegram.messenger.Utilities;
+import org.telegram.messenger.beta.R;
+import org.telegram.tgnet.TLObject;
+import org.telegram.tgnet.TLRPC;
+import org.telegram.ui.ActionBar.ActionBarPopupWindow$ActionBarPopupWindowLayout;
+import org.telegram.ui.ActionBar.e;
+import org.telegram.ui.ProfileActivity;
 
-/* compiled from: r8-map-id-f62e236920763c998eb624a0ee24bec0d616b5d14d253ce5ce80e1d3a8d76c43 */
+/* compiled from: r8-map-id-a1fbd2bd6d1f506293aad2a8b3024b9d8b92e90e827b38a0958e3a1a37fff2c9 */
 /* loaded from: classes2.dex */
-public final class gma implements ViewTreeObserver.OnPreDrawListener {
-    public final /* synthetic */ jla a;
-    public final /* synthetic */ SparseBooleanArray b;
-    public final /* synthetic */ rm4 c;
-    public final /* synthetic */ int d;
-    public final /* synthetic */ foa e;
+public final class gma implements dc9 {
+    public final /* synthetic */ vla a;
+    public final /* synthetic */ uoa b;
 
-    public gma(foa foaVar, jla jlaVar, SparseBooleanArray sparseBooleanArray, rm4 rm4Var, int i) {
-        this.e = foaVar;
-        this.a = jlaVar;
-        this.b = sparseBooleanArray;
-        this.c = rm4Var;
-        this.d = i;
+    public gma(uoa uoaVar, vla vlaVar) {
+        this.b = uoaVar;
+        this.a = vlaVar;
     }
 
-    @Override // android.view.ViewTreeObserver.OnPreDrawListener
-    public final boolean onPreDraw() {
-        foa foaVar = this.e;
-        foaVar.getViewTreeObserver().removeOnPreDrawListener(this);
-        final jla jlaVar = this.a;
-        cc9 adapter = jlaVar.getAdapter();
-        final byte b = 2;
-        final byte b2 = 1;
-        final byte b3 = 0;
-        if (adapter == foaVar.K || adapter == foaVar.N || adapter == foaVar.P || adapter == foaVar.O) {
-            SparseBooleanArray sparseBooleanArray = this.b;
-            if (sparseBooleanArray != null) {
-                int childCount = jlaVar.getChildCount();
-                for (int i = 0; i < childCount; i++) {
-                    int Q = foa.Q(jlaVar.getChildAt(i));
-                    if (Q != 0 && sparseBooleanArray.get(Q, false)) {
-                        foaVar.S1.put(Q, Float.valueOf(0.0f));
-                        ValueAnimator ofFloat = ValueAnimator.ofFloat(0.0f, 1.0f);
-                        ofFloat.addUpdateListener(new m44(this, Q, jlaVar));
-                        ofFloat.addListener(new cn(this, Q, (byte) 11));
-                        ofFloat.setStartDelay((int) ((Math.min(jlaVar.getMeasuredHeight(), Math.max(0, r10.getTop())) / jlaVar.getMeasuredHeight()) * 100.0f));
-                        ofFloat.setDuration(250L);
-                        ofFloat.addUpdateListener(new ValueAnimator.AnimatorUpdateListener() { // from class: fma
-                            @Override // android.animation.ValueAnimator.AnimatorUpdateListener
-                            public final void onAnimationUpdate(ValueAnimator valueAnimator) {
-                                byte b4 = b3;
-                                jla jlaVar2 = jlaVar;
-                                switch (b4) {
-                                    case 0:
-                                        if (jlaVar2.g1()) {
-                                            jlaVar2.invalidate();
-                                            break;
-                                        }
-                                        break;
-                                    case 1:
-                                        if (jlaVar2.g1()) {
-                                            jlaVar2.invalidate();
-                                            break;
-                                        }
-                                        break;
-                                    default:
-                                        if (jlaVar2.g1()) {
-                                            jlaVar2.invalidate();
-                                            break;
-                                        }
-                                        break;
-                                }
-                            }
-                        });
-                        ofFloat.start();
-                    }
-                    jlaVar.invalidate();
-                }
-            }
-            return true;
-        }
-        int childCount2 = jlaVar.getChildCount();
-        AnimatorSet animatorSet = new AnimatorSet();
-        for (int i2 = 0; i2 < childCount2; i2++) {
-            View childAt = jlaVar.getChildAt(i2);
-            rm4 rm4Var = this.c;
-            if (childAt != rm4Var && RecyclerView.S(childAt) >= this.d - 1) {
-                childAt.setAlpha(0.0f);
-                int min = (int) ((Math.min(jlaVar.getMeasuredHeight(), Math.max(0, childAt.getTop())) / jlaVar.getMeasuredHeight()) * 100.0f);
-                ObjectAnimator ofFloat2 = ObjectAnimator.ofFloat(childAt, (Property<View, Float>) View.ALPHA, 0.0f, 1.0f);
-                ofFloat2.setStartDelay(min);
-                ofFloat2.setDuration(200L);
-                ofFloat2.addUpdateListener(new ValueAnimator.AnimatorUpdateListener() { // from class: fma
-                    @Override // android.animation.ValueAnimator.AnimatorUpdateListener
-                    public final void onAnimationUpdate(ValueAnimator valueAnimator) {
-                        byte b4 = b2;
-                        jla jlaVar2 = jlaVar;
-                        switch (b4) {
-                            case 0:
-                                if (jlaVar2.g1()) {
-                                    jlaVar2.invalidate();
-                                    break;
-                                }
-                                break;
-                            case 1:
-                                if (jlaVar2.g1()) {
-                                    jlaVar2.invalidate();
-                                    break;
-                                }
-                                break;
-                            default:
-                                if (jlaVar2.g1()) {
-                                    jlaVar2.invalidate();
-                                    break;
-                                }
-                                break;
-                        }
-                    }
-                });
-                animatorSet.playTogether(ofFloat2);
-            }
-            if (rm4Var != null && rm4Var.getParent() == null) {
-                jlaVar.addView(rm4Var);
-                kc9 layoutManager = jlaVar.getLayoutManager();
-                if (layoutManager != null) {
-                    layoutManager.L(rm4Var);
-                    ObjectAnimator ofFloat3 = ObjectAnimator.ofFloat(rm4Var, (Property<rm4, Float>) View.ALPHA, rm4Var.getAlpha(), 0.0f);
-                    ofFloat3.addListener(new za9(this, layoutManager));
-                    ofFloat3.addUpdateListener(new ValueAnimator.AnimatorUpdateListener() { // from class: fma
-                        @Override // android.animation.ValueAnimator.AnimatorUpdateListener
-                        public final void onAnimationUpdate(ValueAnimator valueAnimator) {
-                            byte b4 = b;
-                            jla jlaVar2 = jlaVar;
-                            switch (b4) {
-                                case 0:
-                                    if (jlaVar2.g1()) {
-                                        jlaVar2.invalidate();
-                                        break;
-                                    }
-                                    break;
-                                case 1:
-                                    if (jlaVar2.g1()) {
-                                        jlaVar2.invalidate();
-                                        break;
-                                    }
-                                    break;
-                                default:
-                                    if (jlaVar2.g1()) {
-                                        jlaVar2.invalidate();
-                                        break;
-                                    }
-                                    break;
-                            }
-                        }
-                    });
-                    ofFloat3.start();
-                }
+    @Override // dc9
+    public final void g() {
+        e eVar = this.b.y1;
+        if (eVar != null) {
+            Point point = ol.q;
+            if (point.x > point.y) {
+                eVar.finishPreviewFragment();
             }
         }
-        animatorSet.start();
+    }
+
+    /* JADX WARN: Removed duplicated region for block: B:89:0x01c1  */
+    /* JADX WARN: Removed duplicated region for block: B:91:0x0218  */
+    @Override // dc9
+    /*
+        Code decompiled incorrectly, please refer to instructions dump.
+    */
+    public final boolean h(float f, float f2, int i, View view) {
+        boolean z;
+        int i2;
+        View view2 = view;
+        uoa uoaVar = this.b;
+        gna gnaVar = uoaVar.d0;
+        int i3 = 0;
+        if (uoaVar.r1) {
+            return false;
+        }
+        vla vlaVar = this.a;
+        if (vlaVar.h.getAdapter() == uoaVar.V) {
+            return false;
+        }
+        if (!uoaVar.F1 || vlaVar.F == 11) {
+            int i4 = vlaVar.F;
+            if (i4 == 7 && (view2 instanceof vgc)) {
+                if (gnaVar.e.isEmpty()) {
+                    i2 = i;
+                } else {
+                    if (i >= gnaVar.e.size()) {
+                        return false;
+                    }
+                    i2 = ((Integer) gnaVar.e.get(i)).intValue();
+                }
+                if (i2 < 0 || i2 >= gnaVar.d.participants.participants.size()) {
+                    return false;
+                }
+                TLRPC.ChatParticipant chatParticipant = gnaVar.d.participants.participants.get(i2);
+                mc9 mc9Var = (mc9) view2.getParent();
+                while (true) {
+                    if (i3 >= mc9Var.getChildCount()) {
+                        break;
+                    }
+                    View childAt = mc9Var.getChildAt(i3);
+                    if (RecyclerView.S(childAt) == i) {
+                        view2 = childAt;
+                        break;
+                    }
+                    i3++;
+                }
+                return uoaVar.O0(chatParticipant, true, view2);
+            }
+            if (i4 == 1 && (view2 instanceof oka)) {
+                return uoaVar.N0(((oka) view2).getMessage(), view2, 0, true);
+            }
+            if (i4 == 3 && (view2 instanceof rka)) {
+                return uoaVar.N0(((rka) view2).getMessage(), view2, 0, true);
+            }
+            if ((i4 == 2 || i4 == 4) && (view2 instanceof kka)) {
+                return uoaVar.N0(((kka) view2).getMessage(), view2, 0, true);
+            }
+            if (i4 == 5 && (view2 instanceof sy2)) {
+                return uoaVar.N0((t87) ((sy2) view2).getParentObject(), view2, 0, true);
+            }
+            if ((i4 == 0 || (uoa.j0(i4) && uoaVar.p())) && (view2 instanceof yoa)) {
+                t87 messageObject = ((yoa) view2).getMessageObject();
+                if (messageObject != null) {
+                    return uoaVar.N0(messageObject, view2, vlaVar.F, true);
+                }
+                return false;
+            }
+            int i5 = vlaVar.F;
+            if (i5 != 10) {
+                if (i5 != 11) {
+                    return false;
+                }
+                uoaVar.U.E(view2);
+                return true;
+            }
+            fna fnaVar = uoaVar.T;
+            ArrayList arrayList = fnaVar.d;
+            uoa uoaVar2 = fnaVar.f;
+            if (i >= 0 && i < arrayList.size()) {
+                TLObject tLObject = (TLObject) arrayList.get(i);
+                Bundle bundle = new Bundle();
+                boolean z2 = tLObject instanceof TLRPC.Chat;
+                if (z2) {
+                    bundle.putLong("chat_id", ((TLRPC.Chat) tLObject).id);
+                } else if (tLObject instanceof TLRPC.User) {
+                    bundle.putLong("user_id", ((TLRPC.User) tLObject).id);
+                }
+                bw1 bw1Var = new bw1(bundle);
+                e eVar = uoaVar2.y1;
+                stb stbVar = uoaVar2.I1;
+                if (eVar instanceof ProfileActivity) {
+                    ProfileActivity profileActivity = (ProfileActivity) eVar;
+                    if (profileActivity.U != null) {
+                        int measuredWidth = (int) (profileActivity.fragmentView.getMeasuredWidth() / 6.0f);
+                        z = true;
+                        int measuredHeight = (int) (profileActivity.fragmentView.getMeasuredHeight() / 6.0f);
+                        Bitmap createBitmap = Bitmap.createBitmap(measuredWidth, measuredHeight, Bitmap.Config.ARGB_8888);
+                        Canvas canvas = new Canvas(createBitmap);
+                        canvas.scale(0.16666667f, 0.16666667f);
+                        profileActivity.fragmentView.draw(canvas);
+                        Utilities.stackBlurBitmap(createBitmap, Math.max(7, Math.max(measuredWidth, measuredHeight) / es7.J2));
+                        profileActivity.U.setBackground(new BitmapDrawable(createBitmap));
+                        profileActivity.U.setAlpha(0.0f);
+                        profileActivity.U.setVisibility(0);
+                        ActionBarPopupWindow$ActionBarPopupWindowLayout actionBarPopupWindow$ActionBarPopupWindowLayout = new ActionBarPopupWindow$ActionBarPopupWindowLayout(R.drawable.popup_fixed_alert, 2, stbVar, uoaVar2.getContext());
+                        vub.h(xtb.G8, stbVar, actionBarPopupWindow$ActionBarPopupWindowLayout);
+                        if (z2) {
+                            if (!(tLObject instanceof TLRPC.User)) {
+                                return z;
+                            }
+                            eVar.presentFragmentAsPreview(bw1Var);
+                            return z;
+                        }
+                        a8 a8Var = new a8(uoaVar2.getContext(), false, false);
+                        a8Var.j(pf6.M0(2131747525, null), R.drawable.msg_channel, null);
+                        a8Var.setMinimumWidth(es7.p2);
+                        a8Var.setOnClickListener(new xs8(fnaVar, (byte) 25));
+                        actionBarPopupWindow$ActionBarPopupWindowLayout.addView(a8Var);
+                        a8 a8Var2 = new a8(uoaVar2.getContext(), false, false);
+                        a8Var2.j(pf6.M0(2131746376, null), R.drawable.msg_addbot, null);
+                        a8Var2.setMinimumWidth(es7.p2);
+                        a8Var2.setOnClickListener(new he((Object) fnaVar, tLObject, i, (byte) 16));
+                        actionBarPopupWindow$ActionBarPopupWindowLayout.addView(a8Var2);
+                        eVar.presentFragmentAsPreviewWithMenu(bw1Var, actionBarPopupWindow$ActionBarPopupWindowLayout);
+                        return z;
+                    }
+                }
+                z = true;
+                ActionBarPopupWindow$ActionBarPopupWindowLayout actionBarPopupWindow$ActionBarPopupWindowLayout2 = new ActionBarPopupWindow$ActionBarPopupWindowLayout(R.drawable.popup_fixed_alert, 2, stbVar, uoaVar2.getContext());
+                vub.h(xtb.G8, stbVar, actionBarPopupWindow$ActionBarPopupWindowLayout2);
+                if (z2) {
+                }
+            }
+        } else {
+            yla ylaVar = vlaVar.h;
+            ac9 ac9Var = ylaVar.U0;
+            if (ac9Var != null) {
+                ac9Var.c(i, view2);
+                return true;
+            }
+            bc9 bc9Var = ylaVar.V0;
+            if (bc9Var != null) {
+                bc9Var.h(0.0f, 0.0f, i, view2);
+                return true;
+            }
+        }
         return true;
+    }
+
+    @Override // dc9
+    public final void l(float f) {
+        e eVar = this.b.y1;
+        if (eVar != null) {
+            Point point = ol.q;
+            if (point.x > point.y) {
+                eVar.movePreviewFragment(f);
+            }
+        }
     }
 }

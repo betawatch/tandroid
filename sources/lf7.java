@@ -1,101 +1,177 @@
 // default package
 
 import java.util.ArrayList;
-import org.telegram.messenger.support.LongSparseIntArray;
+import java.util.HashMap;
+import org.telegram.messenger.voip.VoIPService;
+import org.telegram.tgnet.RequestDelegate;
+import org.telegram.tgnet.TLObject;
 import org.telegram.tgnet.TLRPC;
+import org.telegram.tgnet.Vector;
+import org.telegram.ui.ActionBar.e;
 
-/* compiled from: r8-map-id-f62e236920763c998eb624a0ee24bec0d616b5d14d253ce5ce80e1d3a8d76c43 */
-/* loaded from: classes2.dex */
-public final class lf7 {
-    public static int q = 10;
-    public int a;
-    public String b;
-    public int d;
-    public volatile int e;
-    public int f;
-    public int g;
-    public int m;
-    public boolean n;
-    public final int o;
-    public boolean p;
-    public ArrayList c = new ArrayList();
-    public ArrayList h = new ArrayList();
-    public ArrayList i = new ArrayList();
-    public final LongSparseIntArray j = new LongSparseIntArray();
-    public final ArrayList k = new ArrayList();
-    public final ArrayList l = new ArrayList();
+/* compiled from: r8-map-id-a1fbd2bd6d1f506293aad2a8b3024b9d8b92e90e827b38a0958e3a1a37fff2c9 */
+/* loaded from: classes.dex */
+public final /* synthetic */ class lf7 implements RequestDelegate {
+    public final /* synthetic */ byte a;
+    public final /* synthetic */ int b;
+    public final /* synthetic */ Object c;
+    public final /* synthetic */ Object d;
 
-    public lf7() {
-        int i = q;
-        q = i + 1;
-        this.o = i;
+    public /* synthetic */ lf7(xq7 xq7Var, uq7 uq7Var, int i) {
+        this.a = (byte) 11;
+        this.c = xq7Var;
+        this.d = uq7Var;
+        this.b = i;
     }
 
-    public final boolean a(k5 k5Var, long j) {
-        TLRPC.Dialog dialog = (TLRPC.Dialog) fg7.s1(k5Var.a).R.f(j);
-        if (dialog == null) {
-            return false;
-        }
-        return b(k5Var, j, dialog, false);
-    }
-
-    /* JADX WARN: Code restructure failed: missing block: B:29:0x0070, code lost:
-    
-        if ((r13 instanceof org.telegram.tgnet.TLRPC.TL_dialogCommunity ? r3.V0(r13) == 0 && !r13.unread_mark && r13.unread_mentions_count == 0 : !r3.s2(r13)) == false) goto L33;
-     */
-    /*
-        Code decompiled incorrectly, please refer to instructions dump.
-    */
-    public final boolean b(k5 k5Var, long j, TLRPC.Dialog dialog, boolean z) {
-        TLRPC.Chat M0;
-        int i = k5Var.a;
-        if (!fg7.s1(i).D2(j) && !this.i.contains(Long.valueOf(j))) {
-            if (!this.h.contains(Long.valueOf(j))) {
-                if (dialog.folder_id == 0 || (this.g & 128) == 0) {
-                    fg7 s1 = fg7.s1(i);
-                    pw2 r = pw2.r(i);
-                    if ((this.g & 32) == 0 || !s1.p2(dialog.id, 0L, null) || dialog.unread_mentions_count != 0) {
-                        if (!z && (this.g & 64) != 0) {
+    @Override // org.telegram.tgnet.RequestDelegate
+    public final void run(TLObject tLObject, TLRPC.TL_error tL_error) {
+        byte b = this.a;
+        int i = 0;
+        int i2 = this.b;
+        Object obj = this.d;
+        Object obj2 = this.c;
+        switch (b) {
+            case 0:
+                zg7 zg7Var = (zg7) obj2;
+                String str = (String) obj;
+                if (tLObject instanceof TLRPC.TL_boolTrue) {
+                    if (d21.a) {
+                        ve4.b("account " + zg7Var.currentAccount + " registered for push, push type: " + i2);
+                    }
+                    zg7Var.getUserConfig().d = true;
+                    mka.f = str;
+                    mka.e = i2;
+                    zg7Var.getUserConfig().u(false);
+                }
+                ol.d3(new te7(zg7Var, (byte) 18));
+                break;
+            case 1:
+                TLRPC.Chat chat = (TLRPC.Chat) obj2;
+                qic qicVar = (qic) obj;
+                if (tLObject instanceof Vector) {
+                    Vector vector = (Vector) tLObject;
+                    ArrayList arrayList = new ArrayList();
+                    ArrayList arrayList2 = new ArrayList();
+                    while (i < vector.objects.size()) {
+                        TLRPC.TL_premiumGiftCodeOption tL_premiumGiftCodeOption = (TLRPC.TL_premiumGiftCodeOption) vector.objects.get(i);
+                        arrayList.add(tL_premiumGiftCodeOption);
+                        String str2 = tL_premiumGiftCodeOption.store_product;
+                        if (str2 != null) {
+                            j5 j5Var = new j5();
+                            j5Var.b = "inapp";
+                            j5Var.a = str2;
+                            arrayList2.add(j5Var.a());
                         }
-                        if (j > 0) {
-                            TLRPC.User X1 = s1.X1(Long.valueOf(j));
-                            if (X1 != null) {
-                                if (!X1.bot) {
-                                }
-                            }
-                        } else if (j < 0 && (M0 = s1.M0(Long.valueOf(-j))) != null) {
-                            if (ae2.Y(M0)) {
-                                int i2 = this.g;
-                                int i3 = fg7.t5;
-                                if ((i2 & i3) == i3) {
-                                }
-                            } else if (ae2.X(i, M0) || (!ae2.T(M0) || M0.megagroup ? (this.g & 4) == 0 : (this.g & 8) == 0)) {
-                            }
-                        }
+                        i++;
+                    }
+                    boolean isEmpty = arrayList2.isEmpty();
+                    int i3 = this.b;
+                    if (!isEmpty && lo0.j()) {
+                        aj0.h().o(arrayList2, new mn(arrayList, chat, i3, qicVar));
+                        break;
+                    } else {
+                        ol.d3(new do0(chat, i3, arrayList, qicVar, (byte) 1));
+                        break;
                     }
                 }
-            }
-            return true;
+                break;
+            case 2:
+                ol.d3(new et6((e) obj2, tLObject, this.b, obj, (byte) 9));
+                break;
+            case 3:
+                ol.d3(new ob7((Object) tLObject, this.b, obj2, (Object) tL_error, obj, (byte) 6));
+                break;
+            case 4:
+                s2a s2aVar = (s2a) obj2;
+                s2aVar.getClass();
+                ol.d3(new et6((lc9) s2aVar, this.b, tLObject, (String) obj, (byte) 21));
+                break;
+            case 5:
+                ol.d3(new rc4((int[]) obj2, i2));
+                ((RequestDelegate) obj).run(tLObject, tL_error);
+                break;
+            case 6:
+                ae4 ae4Var = (ae4) obj2;
+                zd4 zd4Var = (zd4) obj;
+                ae4Var.z0 = false;
+                if (!(tLObject instanceof Vector)) {
+                    if (tL_error != null) {
+                        if (!tL_error.text.equals("FILE_TOKEN_INVALID") && !tL_error.text.equals("REQUEST_TOKEN_INVALID")) {
+                            ae4Var.h(0, false);
+                            break;
+                        } else {
+                            ae4Var.u0 = false;
+                            ae4Var.c(zd4Var, false, false);
+                            ae4Var.q(i2);
+                            break;
+                        }
+                    }
+                } else {
+                    Vector vector2 = (Vector) tLObject;
+                    if (!vector2.objects.isEmpty()) {
+                        if (ae4Var.q0 == null) {
+                            ae4Var.q0 = new HashMap();
+                        }
+                        while (i < vector2.objects.size()) {
+                            TLRPC.TL_fileHash tL_fileHash = (TLRPC.TL_fileHash) vector2.objects.get(i);
+                            ae4Var.q0.put(Long.valueOf(tL_fileHash.offset), tL_fileHash);
+                            i++;
+                        }
+                    }
+                    ae4Var.q(i2);
+                    break;
+                }
+                break;
+            case 7:
+                ol.d3(new et6((e) obj2, tLObject, this.b, obj, (byte) 24));
+                break;
+            case 8:
+                ol.d3(new et6((lc9) obj2, this.b, tLObject, (String) obj, (byte) 28));
+                break;
+            case 9:
+                hw6 hw6Var = (hw6) obj2;
+                qic qicVar2 = (qic) obj;
+                boolean z = tLObject instanceof TLRPC.TL_messages_stickerSet;
+                int i4 = this.b;
+                if (!z) {
+                    hw6Var.B1(i4, null, false, (int) (System.currentTimeMillis() / 1000), 0L, new go0(qicVar2, (byte) 8));
+                    break;
+                } else {
+                    ArrayList arrayList3 = new ArrayList();
+                    arrayList3.add((TLRPC.TL_messages_stickerSet) tLObject);
+                    hw6Var.B1(i4, arrayList3, false, (int) (System.currentTimeMillis() / 1000), hw6.s(arrayList3), new go0(qicVar2, (byte) 7));
+                    break;
+                }
+            case 10:
+                ol.d3(new v76(obj2, (Object) tLObject, this.b, obj, (byte) 11));
+                break;
+            case 11:
+                ol.d3(new v76(obj2, obj, this.b, (Object) tLObject, (byte) 13));
+                break;
+            case 12:
+                ol.d3(new v76(obj2, this.b, (Object) tLObject, obj, (byte) 29));
+                break;
+            case 13:
+                ((VoIPService) obj2).lambda$startConferenceGroupCall$37(i2, (String) obj, tLObject, tL_error);
+                break;
+            default:
+                ((VoIPService) obj2).lambda$editCallMember$87(i2, (Runnable) obj, tLObject, tL_error);
+                break;
         }
-        return false;
     }
 
-    public final boolean c() {
-        int i = this.g;
-        int i2 = fg7.s5;
-        return (i & 512) > 0;
+    public /* synthetic */ lf7(int i, Object obj, Object obj2, byte b) {
+        this.a = b;
+        this.b = i;
+        this.c = obj;
+        this.d = obj2;
     }
 
-    public final boolean d() {
-        return this.a == 0;
-    }
-
-    public final boolean e() {
-        if (!c()) {
-            return false;
-        }
-        int i = this.g;
-        int i2 = fg7.s5;
-        return (i & 1024) > 0;
+    public /* synthetic */ lf7(Object obj, int i, Object obj2, byte b) {
+        this.a = b;
+        this.c = obj;
+        this.b = i;
+        this.d = obj2;
     }
 }

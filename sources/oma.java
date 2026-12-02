@@ -1,30 +1,60 @@
 // default package
 
-import android.content.Context;
+import android.view.ViewGroup;
 
-/* compiled from: r8-map-id-f62e236920763c998eb624a0ee24bec0d616b5d14d253ce5ce80e1d3a8d76c43 */
+/* compiled from: r8-map-id-a1fbd2bd6d1f506293aad2a8b3024b9d8b92e90e827b38a0958e3a1a37fff2c9 */
 /* loaded from: classes2.dex */
-public final class oma extends coa {
-    public final /* synthetic */ foa H;
+public final class oma extends kp {
+    public final /* synthetic */ byte c;
+    public final /* synthetic */ Object d;
+    public final /* synthetic */ ViewGroup e;
 
-    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
-    public oma(foa foaVar, Context context) {
-        super(foaVar, context, 0, false);
-        this.H = foaVar;
+    public /* synthetic */ oma(ViewGroup viewGroup, Object obj, byte b) {
+        this.c = b;
+        this.e = viewGroup;
+        this.d = obj;
     }
 
-    @Override // coa, cc9
-    public final void f() {
-        super.f();
-        foa foaVar = this.H;
-        zma P = foaVar.P(8);
-        if (P != null && P.n.getVisibility() == 0) {
-            foaVar.g0.f();
-        }
-        if (P != null) {
-            vla vlaVar = P.w;
-            xab xabVar = this.s;
-            vlaVar.e(xabVar != null && (xabVar.k() || (foaVar.d0() && this.s.g() > 0)), true);
+    @Override // kp
+    public final int i(int i) {
+        int i2;
+        int i3;
+        byte b = this.c;
+        ViewGroup viewGroup = this.e;
+        Object obj = this.d;
+        switch (b) {
+            case 0:
+                ona onaVar = (ona) obj;
+                sc9 adapter = onaVar.n.getAdapter();
+                uoa uoaVar = (uoa) viewGroup;
+                ooa ooaVar = uoaVar.L;
+                if (adapter == ooaVar) {
+                    if (ooaVar.d(i) == 2) {
+                        return onaVar.r.J;
+                    }
+                    return 1;
+                }
+                if (uoaVar.y1(adapter) == -1) {
+                    return 1;
+                }
+                ((roa) adapter).getClass();
+                return 1;
+            case 1:
+                ofc ofcVar = (ofc) obj;
+                lfc lfcVar = ((qfc) viewGroup).g3;
+                if (lfcVar == null) {
+                    return ofcVar.J;
+                }
+                cec G = lfcVar.G(i);
+                return (G == null || (i2 = G.v) == -1) ? ofcVar.J : i2;
+            default:
+                ofc ofcVar2 = (ofc) obj;
+                lfc lfcVar2 = ((qfc) viewGroup).g3;
+                if (lfcVar2 == null) {
+                    return ofcVar2.J;
+                }
+                cec G2 = lfcVar2.G(i);
+                return (G2 == null || (i3 = G2.v) == -1) ? ofcVar2.J : i3;
         }
     }
 }

@@ -1,25 +1,31 @@
 // default package
 
-/* compiled from: r8-map-id-f62e236920763c998eb624a0ee24bec0d616b5d14d253ce5ce80e1d3a8d76c43 */
-/* loaded from: classes.dex */
-public final class ow5 extends ky5 {
-    public static final /* synthetic */ long f = dx.a.objectFieldOffset(ow5.class.getDeclaredField("_invoked$volatile"));
-    private volatile /* synthetic */ int _invoked$volatile = 0;
-    public final st4 e;
+import org.telegram.tgnet.RequestDelegate;
+import org.telegram.tgnet.TLObject;
+import org.telegram.tgnet.TLRPC;
 
-    public ow5(st4 st4Var) {
-        this.e = st4Var;
+/* compiled from: r8-map-id-a1fbd2bd6d1f506293aad2a8b3024b9d8b92e90e827b38a0958e3a1a37fff2c9 */
+/* loaded from: classes2.dex */
+public final /* synthetic */ class ow5 implements RequestDelegate {
+    public final /* synthetic */ byte a;
+    public final /* synthetic */ rw5 b;
+
+    public /* synthetic */ ow5(rw5 rw5Var, byte b) {
+        this.a = b;
+        this.b = rw5Var;
     }
 
-    @Override // ky5
-    public final boolean k() {
-        return true;
-    }
-
-    @Override // ky5
-    public final void l(Throwable th) {
-        if (dx.a.compareAndSwapInt(this, f, 0, 1)) {
-            this.e.invoke(th);
+    @Override // org.telegram.tgnet.RequestDelegate
+    public final void run(TLObject tLObject, TLRPC.TL_error tL_error) {
+        byte b = this.a;
+        rw5 rw5Var = this.b;
+        switch (b) {
+            case 0:
+                ol.d3(new pw5(rw5Var, tL_error, tLObject, (byte) 0));
+                break;
+            default:
+                ol.d3(new ok5(rw5Var, tL_error, (byte) 11));
+                break;
         }
     }
 }

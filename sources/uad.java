@@ -1,64 +1,80 @@
 // default package
 
-import android.os.IBinder;
-import android.os.IInterface;
-import java.io.FileDescriptor;
-import java.io.PrintWriter;
-import java.util.Set;
+import java.util.ListIterator;
 
-/* compiled from: r8-map-id-f62e236920763c998eb624a0ee24bec0d616b5d14d253ce5ce80e1d3a8d76c43 */
+/* compiled from: r8-map-id-a1fbd2bd6d1f506293aad2a8b3024b9d8b92e90e827b38a0958e3a1a37fff2c9 */
 /* loaded from: classes.dex */
-public final class uad extends s25 {
-    @Override // sg0
-    public final IInterface b(IBinder iBinder) {
-        iBinder.getClass();
-        int i = dbd.b;
-        IInterface queryLocalInterface = iBinder.queryLocalInterface("com.google.firebase.pnv.internal.IFpnvService");
-        return queryLocalInterface instanceof fbd ? (fbd) queryLocalInterface : new bbd(iBinder);
-    }
+public final class uad extends vfc implements ListIterator {
+    public final int b;
+    public int c;
+    public final wad d;
 
-    @Override // sg0
-    public final void e(String str, FileDescriptor fileDescriptor, PrintWriter printWriter, String[] strArr) {
-        if (fileDescriptor == null || strArr == null) {
-            return;
+    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
+    public uad(wad wadVar, int i) {
+        super((byte) 1);
+        int size = wadVar.size();
+        if (i < 0 || i > size) {
+            xt3.g(haf.c(i, size, "index"));
+            throw null;
         }
-        super.e(str, fileDescriptor, printWriter, strArr);
+        this.b = size;
+        this.c = i;
+        this.d = wadVar;
     }
 
-    @Override // sg0
-    public final ga4[] f() {
-        return hod.b;
+    public final Object a(int i) {
+        return this.d.get(i);
     }
 
-    @Override // sg0
-    public final int i() {
-        return 17895000;
+    @Override // java.util.ListIterator
+    public final void add(Object obj) {
+        throw new UnsupportedOperationException();
     }
 
-    @Override // sg0
-    public final void j(wl5 wl5Var, Set set) {
-        if (set != null) {
-            super.j(wl5Var, set);
+    @Override // java.util.Iterator, java.util.ListIterator
+    public final boolean hasNext() {
+        return this.c < this.b;
+    }
+
+    @Override // java.util.ListIterator
+    public final boolean hasPrevious() {
+        return this.c > 0;
+    }
+
+    @Override // java.util.Iterator, java.util.ListIterator
+    public final Object next() {
+        if (!hasNext()) {
+            v95.m();
+            return null;
         }
+        int i = this.c;
+        this.c = i + 1;
+        return a(i);
     }
 
-    @Override // sg0
-    public final String l() {
-        return "com.google.firebase.pnv.internal.IFpnvService";
+    @Override // java.util.ListIterator
+    public final int nextIndex() {
+        return this.c;
     }
 
-    @Override // sg0
-    public final String n() {
-        return "com.google.android.gms.firebase.fpnv.service.START";
+    @Override // java.util.ListIterator
+    public final Object previous() {
+        if (!hasPrevious()) {
+            v95.m();
+            return null;
+        }
+        int i = this.c - 1;
+        this.c = i;
+        return a(i);
     }
 
-    @Override // sg0
-    public final boolean p() {
-        return true;
+    @Override // java.util.ListIterator
+    public final int previousIndex() {
+        return this.c - 1;
     }
 
-    @Override // sg0
-    public final boolean x() {
-        return true;
+    @Override // java.util.ListIterator
+    public final void set(Object obj) {
+        throw new UnsupportedOperationException();
     }
 }

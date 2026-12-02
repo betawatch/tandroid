@@ -1,54 +1,13 @@
 // default package
 
-import android.app.Notification;
-import android.os.Parcel;
+import android.app.PendingIntent;
+import androidx.core.graphics.drawable.IconCompat;
 
-/* compiled from: r8-map-id-f62e236920763c998eb624a0ee24bec0d616b5d14d253ce5ce80e1d3a8d76c43 */
+/* compiled from: r8-map-id-a1fbd2bd6d1f506293aad2a8b3024b9d8b92e90e827b38a0958e3a1a37fff2c9 */
 /* loaded from: classes.dex */
 public final class ps7 {
-    public final String a;
-    public final int b;
-    public final String c;
-    public final Notification d;
-
-    public ps7(String str, int i, String str2, Notification notification) {
-        this.a = str;
-        this.b = i;
-        this.c = str2;
-        this.d = notification;
-    }
-
-    public final void a(zn5 zn5Var) {
-        String str = this.a;
-        int i = this.b;
-        String str2 = this.c;
-        xn5 xn5Var = (xn5) zn5Var;
-        xn5Var.getClass();
-        Parcel obtain = Parcel.obtain();
-        try {
-            obtain.writeInterfaceToken(zn5.g);
-            obtain.writeString(str);
-            obtain.writeInt(i);
-            obtain.writeString(str2);
-            Notification notification = this.d;
-            if (notification != null) {
-                obtain.writeInt(1);
-                notification.writeToParcel(obtain, 0);
-            } else {
-                obtain.writeInt(0);
-            }
-            xn5Var.a.transact(1, obtain, null, 1);
-        } finally {
-            obtain.recycle();
-        }
-    }
-
-    public final String toString() {
-        StringBuilder sb = new StringBuilder("NotifyTask[packageName:");
-        sb.append(this.a);
-        sb.append(", id:");
-        sb.append(this.b);
-        sb.append(", tag:");
-        return m00.k(sb, this.c, "]");
-    }
+    public PendingIntent a;
+    public IconCompat b;
+    public int c;
+    public int d;
 }

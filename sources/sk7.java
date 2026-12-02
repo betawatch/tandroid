@@ -1,27 +1,37 @@
 // default package
 
-/* compiled from: r8-map-id-f62e236920763c998eb624a0ee24bec0d616b5d14d253ce5ce80e1d3a8d76c43 */
-/* loaded from: classes2.dex */
-public final /* synthetic */ class sk7 implements Runnable {
-    public final /* synthetic */ byte a;
-    public final /* synthetic */ tk7 b;
+import java.util.Arrays;
 
-    public /* synthetic */ sk7(tk7 tk7Var, byte b) {
-        this.a = b;
-        this.b = tk7Var;
+/* compiled from: r8-map-id-a1fbd2bd6d1f506293aad2a8b3024b9d8b92e90e827b38a0958e3a1a37fff2c9 */
+/* loaded from: classes.dex */
+public final class sk7 extends rp5 {
+    public final int b;
+    public final int c;
+    public final int d;
+    public final int[] e;
+    public final int[] f;
+
+    public sk7(int i, int i2, int i3, int[] iArr, int[] iArr2) {
+        super("MLLT");
+        this.b = i;
+        this.c = i2;
+        this.d = i3;
+        this.e = iArr;
+        this.f = iArr2;
     }
 
-    @Override // java.lang.Runnable
-    public final void run() {
-        byte b = this.a;
-        tk7 tk7Var = this.b;
-        switch (b) {
-            case 0:
-                tk7Var.x();
-                break;
-            default:
-                tk7Var.m(true);
-                break;
+    public final boolean equals(Object obj) {
+        if (this == obj) {
+            return true;
         }
+        if (obj == null || sk7.class != obj.getClass()) {
+            return false;
+        }
+        sk7 sk7Var = (sk7) obj;
+        return this.b == sk7Var.b && this.c == sk7Var.c && this.d == sk7Var.d && Arrays.equals(this.e, sk7Var.e) && Arrays.equals(this.f, sk7Var.f);
+    }
+
+    public final int hashCode() {
+        return Arrays.hashCode(this.f) + ((Arrays.hashCode(this.e) + ((((((527 + this.b) * 31) + this.c) * 31) + this.d) * 31)) * 31);
     }
 }

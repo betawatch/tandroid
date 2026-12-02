@@ -1,21 +1,38 @@
 // default package
 
-import org.telegram.tgnet.TLObject;
-import org.telegram.tgnet.TLRPC;
+import j$.util.concurrent.ConcurrentHashMap;
 
-/* compiled from: r8-map-id-f62e236920763c998eb624a0ee24bec0d616b5d14d253ce5ce80e1d3a8d76c43 */
-/* loaded from: classes2.dex */
-public final class wq5 {
-    public final TLObject a;
-    public TLRPC.User b;
-    public final byte c;
-    public final boolean d;
-    public boolean e;
+/* compiled from: r8-map-id-a1fbd2bd6d1f506293aad2a8b3024b9d8b92e90e827b38a0958e3a1a37fff2c9 */
+/* loaded from: classes.dex */
+public final /* synthetic */ class wq5 implements Runnable {
+    public final /* synthetic */ byte a;
+    public final /* synthetic */ xq5 b;
+    public final /* synthetic */ long c;
+    public final /* synthetic */ long d;
 
-    /* JADX WARN: Multi-variable type inference failed */
-    public wq5(int i, TLObject tLObject) {
-        this.a = tLObject;
-        this.c = i;
-        this.d = (tLObject instanceof TLRPC.User) && ((TLRPC.User) tLObject).self;
+    public /* synthetic */ wq5(xq5 xq5Var, long j, long j2, byte b) {
+        this.a = b;
+        this.b = xq5Var;
+        this.c = j;
+        this.d = j2;
+    }
+
+    @Override // java.lang.Runnable
+    public final void run() {
+        switch (this.a) {
+            case 0:
+                xq5 xq5Var = this.b;
+                ConcurrentHashMap concurrentHashMap = xq5Var.h.u;
+                String str = xq5Var.a.e;
+                long j = this.c;
+                long j2 = this.d;
+                concurrentHashMap.put(str, new long[]{j, j2});
+                ol.d3(new wq5(xq5Var, j, j2, (byte) 1));
+                break;
+            default:
+                qq5 qq5Var = this.b.a;
+                es7.f(qq5Var.o).k(es7.X1, qq5Var.e, Long.valueOf(this.c), Long.valueOf(this.d));
+                break;
+        }
     }
 }

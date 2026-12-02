@@ -7,25 +7,24 @@ import android.provider.Settings;
 import org.telegram.tgnet.ConnectionsManager;
 import org.telegram.tgnet.TLRPC;
 
-/* compiled from: r8-map-id-f62e236920763c998eb624a0ee24bec0d616b5d14d253ce5ce80e1d3a8d76c43 */
-/* loaded from: classes.dex */
+/* compiled from: r8-map-id-a1fbd2bd6d1f506293aad2a8b3024b9d8b92e90e827b38a0958e3a1a37fff2c9 */
+/* loaded from: classes2.dex */
 public final class VoIPPendingCall {
     private k5 accountInstance;
     private final Activity activity;
     private Handler handler;
-    private or7 notificationCenter;
-    private final kr7 observer;
+    private es7 notificationCenter;
+    private final as7 observer;
     private final Runnable releaseRunnable;
     private boolean released;
     private final long userId;
     private final boolean video;
 
     private VoIPPendingCall(Activity activity, long j, boolean z, long j2, k5 k5Var) {
-        byte b = 5;
-        rw2 rw2Var = new rw2(this, b);
-        this.observer = rw2Var;
-        lpc lpcVar = new lpc(this, b);
-        this.releaseRunnable = lpcVar;
+        kx2 kx2Var = new kx2(this, (byte) 5);
+        this.observer = kx2Var;
+        iqc iqcVar = new iqc(this, (byte) 3);
+        this.releaseRunnable = iqcVar;
         this.activity = activity;
         this.userId = j;
         this.video = z;
@@ -33,12 +32,12 @@ public final class VoIPPendingCall {
         if (onConnectionStateUpdated(false)) {
             return;
         }
-        or7 f = or7.f(dgc.t0);
+        es7 f = es7.f(ygc.t0);
         this.notificationCenter = f;
-        f.a(rw2Var, or7.T1);
+        f.a(kx2Var, es7.T1);
         Handler handler = new Handler(Looper.myLooper());
         this.handler = handler;
-        handler.postDelayed(lpcVar, j2);
+        handler.postDelayed(iqcVar, j2);
     }
 
     private boolean isAirplaneMode() {
@@ -51,7 +50,7 @@ public final class VoIPPendingCall {
 
     /* JADX INFO: Access modifiers changed from: private */
     public /* synthetic */ void lambda$new$0(int i, int i2, Object[] objArr) {
-        if (i == or7.T1) {
+        if (i == es7.T1) {
             onConnectionStateUpdated(false);
         }
     }
@@ -65,13 +64,13 @@ public final class VoIPPendingCall {
         if (this.released || !(z || isConnected(this.accountInstance) || isAirplaneMode())) {
             return false;
         }
-        fg7 s1 = fg7.s1(this.accountInstance.a);
+        zg7 s1 = zg7.s1(this.accountInstance.a);
         TLRPC.User X1 = s1.X1(Long.valueOf(this.userId));
         if (X1 != null) {
             TLRPC.UserFull Y1 = s1.Y1(X1.id);
-            gqc.m(X1, this.video, Y1 != null && Y1.video_calls_available, this.activity, Y1, this.accountInstance);
+            brc.m(X1, this.video, Y1 != null && Y1.video_calls_available, this.activity, Y1, this.accountInstance);
         } else if (isAirplaneMode()) {
-            gqc.m(null, this.video, false, this.activity, null, this.accountInstance);
+            brc.m(null, this.video, false, this.activity, null, this.accountInstance);
         }
         release();
         return true;
@@ -85,9 +84,9 @@ public final class VoIPPendingCall {
         if (this.released) {
             return;
         }
-        or7 or7Var = this.notificationCenter;
-        if (or7Var != null) {
-            or7Var.n(this.observer, or7.T1);
+        es7 es7Var = this.notificationCenter;
+        if (es7Var != null) {
+            es7Var.n(this.observer, es7.T1);
         }
         Handler handler = this.handler;
         if (handler != null) {

@@ -1,51 +1,31 @@
 // default package
 
-import android.text.TextUtils;
-import org.telegram.tgnet.ConnectionsManager;
-import org.telegram.tgnet.TLRPC;
-import org.telegram.ui.ActionBar.e;
-import org.telegram.ui.PrivacyControlActivity;
+import android.view.View;
 
-/* compiled from: r8-map-id-f62e236920763c998eb624a0ee24bec0d616b5d14d253ce5ce80e1d3a8d76c43 */
+/* compiled from: r8-map-id-a1fbd2bd6d1f506293aad2a8b3024b9d8b92e90e827b38a0958e3a1a37fff2c9 */
 /* loaded from: classes2.dex */
-public final /* synthetic */ class ez4 implements Runnable {
+public final /* synthetic */ class ez4 implements View.OnClickListener {
     public final /* synthetic */ byte a;
-    public final /* synthetic */ pz4 b;
+    public final /* synthetic */ iz4 b;
+    public final /* synthetic */ Runnable c;
 
-    public /* synthetic */ ez4(pz4 pz4Var, byte b) {
+    public /* synthetic */ ez4(iz4 iz4Var, Runnable runnable, byte b) {
         this.a = b;
-        this.b = pz4Var;
+        this.b = iz4Var;
+        this.c = runnable;
     }
 
-    @Override // java.lang.Runnable
-    public final void run() {
+    @Override // android.view.View.OnClickListener
+    public final void onClick(View view) {
         byte b = this.a;
-        pz4 pz4Var = this.b;
+        Runnable runnable = this.c;
+        iz4 iz4Var = this.b;
         switch (b) {
             case 0:
-                String str = pz4Var.g2;
-                if (!TextUtils.isEmpty(str)) {
-                    TLRPC.TL_contacts_search tL_contacts_search = new TLRPC.TL_contacts_search();
-                    tL_contacts_search.q = str;
-                    tL_contacts_search.limit = 50;
-                    pz4Var.h2 = ConnectionsManager.getInstance(pz4Var.a).sendRequest(tL_contacts_search, new vx3(pz4Var, str, (byte) 8));
-                    break;
-                }
-                break;
-            case 1:
-                pz4Var.dismiss();
-                break;
-            case 2:
-                pz4Var.e2.O(false);
+                iz4Var.c(runnable);
                 break;
             default:
-                e eVar = pz4Var.n1;
-                if (eVar != null) {
-                    lg0 lg0Var = new lg0();
-                    lg0Var.a = true;
-                    eVar.showAsSheet(new PrivacyControlActivity(11, false), lg0Var);
-                    break;
-                }
+                iz4Var.c(runnable);
                 break;
         }
     }

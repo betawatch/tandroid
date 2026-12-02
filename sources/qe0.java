@@ -1,257 +1,62 @@
 // default package
 
-import android.content.Context;
-import android.os.SystemClock;
-import android.util.Log;
-import com.google.android.gms.common.api.Status;
-import j$.util.concurrent.ConcurrentHashMap;
-import java.io.Serializable;
-import java.util.ArrayList;
-import java.util.Collections;
-import java.util.HashMap;
-import java.util.Iterator;
-import java.util.List;
-import java.util.Random;
-import java.util.TimeZone;
+import android.graphics.Bitmap;
+import android.graphics.Rect;
+import android.graphics.drawable.GradientDrawable;
+import org.telegram.messenger.Utilities;
 
-/* compiled from: r8-map-id-f62e236920763c998eb624a0ee24bec0d616b5d14d253ce5ce80e1d3a8d76c43 */
-/* loaded from: classes.dex */
-public final class qe0 {
-    public int a;
-    public boolean b;
-    public final Serializable c;
-    public final Serializable d;
-    public final Object e;
-    public Object f;
+/* compiled from: r8-map-id-a1fbd2bd6d1f506293aad2a8b3024b9d8b92e90e827b38a0958e3a1a37fff2c9 */
+/* loaded from: classes2.dex */
+public final /* synthetic */ class qe0 implements Runnable {
+    public final /* synthetic */ byte a = 0;
+    public final /* synthetic */ ve0 b;
+    public final /* synthetic */ Runnable[] c;
+    public final /* synthetic */ gv5 d;
+    public final /* synthetic */ int e;
+    public final /* synthetic */ kzd[] f;
 
-    public qe0(dk2 dk2Var, byte[] bArr) {
-        this.f = dk2Var;
-        this.a = dk2Var.e;
-        this.c = dk2Var.d;
-        this.d = dk2Var.f;
-        cne cneVar = new cne();
-        cneVar.a = 0L;
-        cneVar.b = 0L;
-        cneVar.c = 0;
-        if (hne.a == null) {
-            synchronized (tfe.a) {
-                if (hne.a == null) {
-                    hne.a = new hne[0];
-                }
-            }
-        }
-        cneVar.d = hne.a;
-        byte[] bArr2 = yrd.b;
-        cneVar.e = bArr2;
-        cneVar.f = bArr2;
-        cneVar.h = "";
-        cneVar.n = "";
-        cneVar.r = "";
-        cneVar.s = 180000L;
-        cneVar.w = bArr2;
-        cneVar.x = "";
-        cneVar.y = yrd.a;
-        cneVar.E = false;
-        this.e = cneVar;
-        this.b = false;
-        cneVar.E = sfd.a(dk2Var.a);
-        dk2Var.h.getClass();
-        cneVar.a = System.currentTimeMillis();
-        dk2Var.h.getClass();
-        cneVar.b = SystemClock.elapsedRealtime();
-        cneVar.s = TimeZone.getDefault().getOffset(cneVar.a) / 1000;
-        cneVar.f = bArr;
+    public /* synthetic */ qe0(ve0 ve0Var, gv5 gv5Var, Runnable[] runnableArr, int i, kzd[] kzdVarArr) {
+        this.b = ve0Var;
+        this.d = gv5Var;
+        this.c = runnableArr;
+        this.e = i;
+        this.f = kzdVarArr;
     }
 
-    /* JADX WARN: Removed duplicated region for block: B:22:0x0165  */
-    /*
-        Code decompiled incorrectly, please refer to instructions dump.
-    */
-    public final void a() {
-        List e;
-        String str;
-        String str2;
-        int i;
-        long parseLong;
-        long parseLong2;
-        boolean g;
-        ole oleVar;
-        dk2 dk2Var = (dk2) this.f;
-        if (this.b) {
-            rmb.g("do not reuse LogEventBuilder");
-            return;
+    @Override // java.lang.Runnable
+    public final void run() {
+        switch (this.a) {
+            case 0:
+                ve0 ve0Var = this.b;
+                gv5 gv5Var = this.d;
+                Runnable[] runnableArr = this.c;
+                int i = this.e;
+                kzd[] kzdVarArr = this.f;
+                try {
+                    GradientDrawable.Orientation orientation = ve0Var.getOrientation();
+                    int[] iArr = ve0Var.a;
+                    int i2 = gv5Var.a;
+                    int i3 = gv5Var.b;
+                    Rect d = ve0.d(orientation, i2, i3);
+                    Bitmap createBitmap = Bitmap.createBitmap(i2, i3, Bitmap.Config.ARGB_8888);
+                    Utilities.drawDitheredGradient(createBitmap, iArr, d.left, d.top, d.right, d.bottom);
+                    ol.d3(new af((Object) ve0Var, (Object) runnableArr, (Object) createBitmap, (Object) gv5Var, i, (Object) kzdVarArr, (byte) 2));
+                    return;
+                } catch (Throwable th) {
+                    ol.d3(new qe0(ve0Var, runnableArr, gv5Var, i, kzdVarArr));
+                    throw th;
+                }
+            default:
+                this.b.e(this.c, null, this.d, this.e, this.f);
+                return;
         }
-        boolean z = true;
-        z = true;
-        z = true;
-        z = true;
-        this.b = true;
-        nlf nlfVar = new nlf(dk2Var.b, dk2Var.c, this.a, (String) this.c, (qhe) this.d);
-        cne cneVar = (cne) this.e;
-        w3e w3eVar = new w3e(nlfVar, cneVar);
-        Context context = dk2Var.i.a;
-        byte b = 0;
-        int i2 = cneVar != null ? cneVar.c : 0;
-        boolean booleanValue = ((Boolean) xhf.i.a()).booleanValue();
-        hcd hcdVar = null;
-        String str3 = nlfVar.h;
-        int i3 = nlfVar.c;
-        if (booleanValue) {
-            if (str3 == null || str3.isEmpty()) {
-                str3 = i3 >= 0 ? String.valueOf(i3) : null;
-            }
-            if (str3 != null) {
-                if (context == null) {
-                    e = Collections.EMPTY_LIST;
-                } else {
-                    ConcurrentHashMap concurrentHashMap = xhf.e;
-                    sgd sgdVar = (sgd) concurrentHashMap.get(str3);
-                    if (sgdVar == null) {
-                        is9 is9Var = xhf.c;
-                        ple f = ple.f();
-                        is9Var.getClass();
-                        mid midVar = new mid(is9Var, str3, f);
-                        sgdVar = (sgd) concurrentHashMap.putIfAbsent(str3, midVar);
-                        if (sgdVar == null) {
-                            sgdVar = midVar;
-                        }
-                    }
-                    e = ((ple) sgdVar.a()).e();
-                }
-                Iterator it = e.iterator();
-                while (true) {
-                    if (!it.hasNext()) {
-                        break;
-                    }
-                    ole oleVar2 = (ole) it.next();
-                    if (!oleVar2.f() || oleVar2.e() == 0 || oleVar2.e() == i2) {
-                        if (!xhf.b(xhf.a(xhf.d(context), oleVar2.g()), oleVar2.h(), oleVar2.i())) {
-                            z = false;
-                            break;
-                        }
-                    }
-                }
-            }
-        } else {
-            if (str3 == null || str3.isEmpty()) {
-                str3 = i3 >= 0 ? String.valueOf(i3) : null;
-            }
-            if (str3 != null) {
-                if (context == null || !xhf.c(context)) {
-                    str = null;
-                } else {
-                    HashMap hashMap = xhf.f;
-                    sgd sgdVar2 = (sgd) hashMap.get(str3);
-                    if (sgdVar2 == null) {
-                        is9 is9Var2 = xhf.d;
-                        is9Var2.getClass();
-                        bid bidVar = new bid(is9Var2, str3, hcdVar, z ? (byte) 1 : (byte) 0);
-                        hashMap.put(str3, bidVar);
-                        sgdVar2 = bidVar;
-                    }
-                    str = (String) sgdVar2.a();
-                }
-                if (str != null) {
-                    int indexOf = str.indexOf(44);
-                    if (indexOf >= 0) {
-                        str2 = str.substring(0, indexOf);
-                        i = indexOf + 1;
-                    } else {
-                        str2 = "";
-                        i = 0;
-                    }
-                    int indexOf2 = str.indexOf(47, i);
-                    if (indexOf2 <= 0) {
-                        Log.e("LogSamplerImpl", str.length() != 0 ? "Failed to parse the rule: ".concat(str) : new String("Failed to parse the rule: "));
-                    } else {
-                        try {
-                            parseLong = Long.parseLong(str.substring(i, indexOf2));
-                            parseLong2 = Long.parseLong(str.substring(indexOf2 + 1));
-                        } catch (NumberFormatException e2) {
-                            Log.e("LogSamplerImpl", str.length() != 0 ? "parseLong() failed while parsing: ".concat(str) : new String("parseLong() failed while parsing: "), e2);
-                        }
-                        if (parseLong < 0 || parseLong2 < 0) {
-                            StringBuilder sb = new StringBuilder(72);
-                            sb.append("negative values not supported: ");
-                            sb.append(parseLong);
-                            sb.append("/");
-                            sb.append(parseLong2);
-                            Log.e("LogSamplerImpl", sb.toString());
-                        } else {
-                            nle j = ole.j();
-                            j.b();
-                            ((ole) j.b).k(str2);
-                            j.b();
-                            ((ole) j.b).l(parseLong);
-                            j.b();
-                            ((ole) j.b).m(parseLong2);
-                            gtd c = j.c();
-                            byte byteValue = ((Byte) c.a(1)).byteValue();
-                            if (byteValue == 1) {
-                                g = true;
-                            } else if (byteValue == 0) {
-                                g = false;
-                            } else {
-                                d4e d4eVar = d4e.c;
-                                d4eVar.getClass();
-                                g = d4eVar.a(c.getClass()).g(c);
-                                c.a(2);
-                            }
-                            if (!g) {
-                                throw new cr2();
-                            }
-                            oleVar = (ole) c;
-                            if (oleVar != null) {
-                                z = xhf.b(xhf.a(xhf.d(context), oleVar.g()), oleVar.h(), oleVar.i());
-                            }
-                        }
-                    }
-                }
-                oleVar = null;
-                if (oleVar != null) {
-                }
-            }
-        }
-        if (!z) {
-            new e7b(hcdVar, b).a(Status.e);
-            return;
-        }
-        nc4 nc4Var = dk2Var.g;
-        nc4Var.getClass();
-        nc4Var.d(2, new kme(w3eVar, nc4Var.i));
     }
 
-    public final Object b() {
-        ArrayList arrayList = (ArrayList) this.d;
-        if (((ArrayList) this.c).isEmpty()) {
-            return null;
-        }
-        Object obj = this.f;
-        if (this.a >= arrayList.size()) {
-            if (this.b) {
-                Collections.shuffle(arrayList, (Random) this.e);
-                this.a = 0;
-            } else {
-                this.a = 0;
-            }
-        }
-        int i = this.a;
-        this.a = i + 1;
-        this.f = arrayList.get(i);
-        return obj;
-    }
-
-    public qe0(ArrayList arrayList) {
-        this.b = true;
-        ArrayList arrayList2 = new ArrayList(arrayList == null ? new ArrayList() : arrayList);
-        this.c = arrayList2;
-        ArrayList arrayList3 = new ArrayList(arrayList2);
-        this.d = arrayList3;
-        this.a = 0;
-        Random random = new Random();
-        this.e = random;
-        Collections.shuffle(arrayList3, random);
-        this.a = 0;
-        b();
+    public /* synthetic */ qe0(ve0 ve0Var, Runnable[] runnableArr, gv5 gv5Var, int i, kzd[] kzdVarArr) {
+        this.b = ve0Var;
+        this.c = runnableArr;
+        this.d = gv5Var;
+        this.e = i;
+        this.f = kzdVarArr;
     }
 }

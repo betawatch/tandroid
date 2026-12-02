@@ -1,72 +1,96 @@
 // default package
 
-import j$.util.Objects;
+import android.util.SparseArray;
+import java.util.ArrayList;
 
-/* compiled from: r8-map-id-f62e236920763c998eb624a0ee24bec0d616b5d14d253ce5ce80e1d3a8d76c43 */
-/* loaded from: classes2.dex */
-public final class yt7 extends ja {
-    public int c;
-    public int d;
-    public String e;
-    public String f;
-    public du7 g;
-    public int h;
-    public boolean i;
+/* compiled from: r8-map-id-a1fbd2bd6d1f506293aad2a8b3024b9d8b92e90e827b38a0958e3a1a37fff2c9 */
+/* loaded from: classes.dex */
+public final /* synthetic */ class yt7 implements Runnable {
+    public final /* synthetic */ byte a;
+    public final /* synthetic */ fu7 b;
+    public final /* synthetic */ int c;
 
-    public static yt7 b(int i, String str, boolean z) {
-        yt7 yt7Var = new yt7(1, true);
-        yt7Var.c = i;
-        yt7Var.e = str;
-        yt7Var.i = z;
-        return yt7Var;
+    public /* synthetic */ yt7(fu7 fu7Var, int i, byte b) {
+        this.a = b;
+        this.b = fu7Var;
+        this.c = i;
     }
 
-    public static yt7 c(int i, String str, String str2) {
-        yt7 yt7Var = new yt7(5, true);
-        yt7Var.c = i;
-        yt7Var.e = str;
-        yt7Var.f = str2;
-        return yt7Var;
-    }
-
-    public static yt7 d(int i, String str) {
-        yt7 yt7Var = new yt7(4, true);
-        yt7Var.c = i;
-        yt7Var.e = str;
-        return yt7Var;
-    }
-
-    @Override // ja
-    public final boolean a(ja jaVar) {
-        if (this == jaVar) {
-            return true;
+    @Override // java.lang.Runnable
+    public final void run() {
+        byte b = this.a;
+        int i = this.c;
+        fu7 fu7Var = this.b;
+        switch (b) {
+            case 0:
+                fu7Var.getClass();
+                es7.e().k(es7.J4, Integer.valueOf(fu7Var.currentAccount));
+                fu7Var.getNotificationCenter().k(es7.d2, Integer.valueOf(i));
+                break;
+            case 1:
+                es7.e().k(es7.J4, Integer.valueOf(fu7Var.currentAccount));
+                fu7Var.getNotificationCenter().k(es7.d2, Integer.valueOf(i));
+                break;
+            case 2:
+                es7.e().k(es7.J4, Integer.valueOf(fu7Var.currentAccount));
+                fu7Var.getNotificationCenter().k(es7.d2, Integer.valueOf(i));
+                break;
+            case 3:
+                es7.e().k(es7.J4, Integer.valueOf(fu7Var.currentAccount));
+                fu7Var.getNotificationCenter().k(es7.d2, Integer.valueOf(i));
+                break;
+            case 4:
+                if (fu7Var.J == 0) {
+                    fu7Var.w.clear();
+                    es7.e().k(es7.g4, new Object[0]);
+                }
+                es7.e().k(es7.J4, Integer.valueOf(fu7Var.currentAccount));
+                fu7Var.getNotificationCenter().k(es7.d2, Integer.valueOf(i));
+                break;
+            case 5:
+                am6 am6Var = fu7Var.c;
+                ArrayList arrayList = fu7Var.a;
+                int i2 = 0;
+                boolean z = false;
+                while (i2 < arrayList.size()) {
+                    t87 t87Var = (t87) arrayList.get(i2);
+                    if (t87Var.J && Math.abs(t87Var.e1()) == i) {
+                        arrayList.remove(i2);
+                        SparseArray sparseArray = (SparseArray) am6Var.f(t87.B0(t87Var.k));
+                        if (sparseArray != null) {
+                            sparseArray.remove(t87Var.e1());
+                            if (sparseArray.size() <= 0) {
+                                am6Var.l(t87.B0(t87Var.k));
+                            }
+                        }
+                        ArrayList arrayList2 = new ArrayList();
+                        arrayList2.add(Integer.valueOf(t87Var.e1()));
+                        fu7Var.getMessagesStorage().F(arrayList2, t87.B0(t87Var.k));
+                        i2--;
+                        z = true;
+                    }
+                    i2++;
+                }
+                if (z) {
+                    fu7Var.Z(false);
+                    break;
+                }
+                break;
+            case 6:
+                fu7Var.getClass();
+                am6 am6Var2 = new am6();
+                am6Var2.k(0L, kze.a(Integer.valueOf(i)));
+                fu7Var.M(am6Var2, false);
+                break;
+            case 7:
+                if (d21.a) {
+                    ve4.b("set last online from other device = " + i);
+                }
+                fu7Var.M = i;
+                break;
+            default:
+                fu7Var.h(i);
+                break;
         }
-        if (yt7.class != jaVar.getClass()) {
-            return false;
-        }
-        yt7 yt7Var = (yt7) jaVar;
-        return this.c == yt7Var.c && this.d == yt7Var.d && this.h == yt7Var.h && this.i == yt7Var.i && Objects.equals(this.e, yt7Var.e) && Objects.equals(this.f, yt7Var.f) && this.g == yt7Var.g;
-    }
-
-    public final boolean equals(Object obj) {
-        if (this == obj) {
-            return true;
-        }
-        if (obj == null || yt7.class != obj.getClass()) {
-            return false;
-        }
-        yt7 yt7Var = (yt7) obj;
-        if (this.c != yt7Var.c || this.h != yt7Var.h) {
-            return false;
-        }
-        if (this.a != 8) {
-            if (this.d != yt7Var.d || !Objects.equals(this.e, yt7Var.e)) {
-                return false;
-            }
-            if (this.a != 6 && !Objects.equals(this.f, yt7Var.f)) {
-                return false;
-            }
-        }
-        return this.g == yt7Var.g;
     }
 }

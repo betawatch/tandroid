@@ -1,40 +1,47 @@
 // default package
 
-import android.provider.Settings;
-import org.telegram.ui.LaunchActivity;
+import android.content.Context;
+import android.graphics.Canvas;
+import android.graphics.Path;
+import android.graphics.RectF;
+import android.widget.LinearLayout;
 
-/* compiled from: r8-map-id-f62e236920763c998eb624a0ee24bec0d616b5d14d253ce5ce80e1d3a8d76c43 */
-/* loaded from: classes3.dex */
-public final /* synthetic */ class ed6 implements Runnable {
-    public final /* synthetic */ byte a;
-    public final /* synthetic */ gd6 b;
+/* compiled from: r8-map-id-a1fbd2bd6d1f506293aad2a8b3024b9d8b92e90e827b38a0958e3a1a37fff2c9 */
+/* loaded from: classes2.dex */
+public final class ed6 extends LinearLayout {
+    public q5b a;
+    Path b;
+    public final /* synthetic */ id6 c;
 
-    public /* synthetic */ ed6(gd6 gd6Var, byte b) {
-        this.a = b;
-        this.b = gd6Var;
+    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
+    public ed6(id6 id6Var, Context context) {
+        super(context);
+        this.c = id6Var;
+        this.b = new Path();
     }
 
-    @Override // java.lang.Runnable
-    public final void run() {
-        cj8 cj8Var;
-        LaunchActivity launchActivity;
-        byte b = this.a;
-        gd6 gd6Var = this.b;
-        switch (b) {
-            case 0:
-                cj8 cj8Var2 = gd6Var.a;
-                if (cj8Var2 != null) {
-                    cj8Var2.e();
-                    break;
-                }
-                break;
-            default:
-                ohb ohbVar = gd6Var.c;
-                if (ohbVar != null && gd6Var.M() && (cj8Var = gd6Var.a) != null && cj8Var.c == 0 && (launchActivity = LaunchActivity.H1) != null && Settings.canDrawOverlays(launchActivity)) {
-                    ohbVar.S();
-                    break;
-                }
-                break;
+    @Override // android.view.ViewGroup, android.view.View
+    public final void dispatchDraw(Canvas canvas) {
+        if (this.c.a) {
+            this.b.rewind();
+            RectF rectF = ol.P;
+            rectF.set(0.0f, 0.0f, getWidth(), getHeight());
+            this.b.addRoundRect(rectF, ol.M(13.0f), ol.M(13.0f), Path.Direction.CW);
+            canvas.save();
+            canvas.clipPath(this.b);
+            q5b q5bVar = this.a;
+            if (q5bVar == null) {
+                q5bVar = new q5b(1, es7.Y3);
+                this.a = q5bVar;
+            }
+            q5bVar.f(0, 0, getWidth(), getHeight());
+            q5b q5bVar2 = this.a;
+            q5bVar2.h = 30.0f;
+            q5bVar2.d();
+            this.a.b(canvas, -1, 0.85f);
+            invalidate();
+            canvas.restore();
         }
+        super.dispatchDraw(canvas);
     }
 }

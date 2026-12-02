@@ -1,91 +1,41 @@
 // default package
 
-import java.util.ArrayList;
-import java.util.Arrays;
-import java.util.HashMap;
-import java.util.HashSet;
-import java.util.Iterator;
-import java.util.Set;
-
-/* compiled from: r8-map-id-f62e236920763c998eb624a0ee24bec0d616b5d14d253ce5ce80e1d3a8d76c43 */
+/* compiled from: r8-map-id-a1fbd2bd6d1f506293aad2a8b3024b9d8b92e90e827b38a0958e3a1a37fff2c9 */
 /* loaded from: classes.dex */
-public abstract class fme {
-    public static void a(ArrayList arrayList) {
-        HashMap hashMap = new HashMap(arrayList.size());
-        int size = arrayList.size();
-        int i = 0;
-        int i2 = 0;
-        while (i2 < size) {
-            Object obj = arrayList.get(i2);
-            i2++;
-            ir2 ir2Var = (ir2) obj;
-            x63 x63Var = new x63(ir2Var);
-            for (c59 c59Var : ir2Var.b) {
-                boolean z = ir2Var.e;
-                y63 y63Var = new y63(c59Var, z);
-                if (!hashMap.containsKey(y63Var)) {
-                    hashMap.put(y63Var, new HashSet());
-                }
-                Set set = (Set) hashMap.get(y63Var);
-                if (!set.isEmpty() && !z) {
-                    throw new IllegalArgumentException("Multiple components provide " + c59Var + ".");
-                }
-                set.add(x63Var);
-            }
+public final class fme extends dqf {
+    private static final fme zzb;
+    private int zzd;
+    private int zze;
+    private int zzf;
+    private int zzg;
+    private int zzh;
+    private fle zzi;
+    private int zzj;
+
+    static {
+        fme fmeVar = new fme();
+        zzb = fmeVar;
+        dqf.e(fme.class, fmeVar);
+    }
+
+    @Override // dqf
+    public final Object h(int i, dqf dqfVar) {
+        int i2 = i - 1;
+        if (i2 == 0) {
+            return (byte) 1;
         }
-        Iterator it = hashMap.values().iterator();
-        while (it.hasNext()) {
-            for (x63 x63Var2 : (Set) it.next()) {
-                for (wf3 wf3Var : x63Var2.a.c) {
-                    if (wf3Var.c == 0) {
-                        Set<x63> set2 = (Set) hashMap.get(new y63(wf3Var.a, wf3Var.b == 2));
-                        if (set2 != null) {
-                            for (x63 x63Var3 : set2) {
-                                x63Var2.b.add(x63Var3);
-                                x63Var3.c.add(x63Var2);
-                            }
-                        }
-                    }
-                }
-            }
+        if (i2 == 2) {
+            return new asf(zzb, "\u0001\u0006\u0000\u0001\u0001\u0006\u0006\u0000\u0000\u0000\u0001င\u0000\u0002᠌\u0001\u0003င\u0002\u0004င\u0003\u0005ဉ\u0004\u0006᠌\u0005", new Object[]{"zzd", "zze", "zzf", kj5.h, "zzg", "zzh", "zzi", "zzj", gl2.h});
         }
-        HashSet hashSet = new HashSet();
-        Iterator it2 = hashMap.values().iterator();
-        while (it2.hasNext()) {
-            hashSet.addAll((Set) it2.next());
+        if (i2 == 3) {
+            return new fme();
         }
-        HashSet hashSet2 = new HashSet();
-        Iterator it3 = hashSet.iterator();
-        while (it3.hasNext()) {
-            x63 x63Var4 = (x63) it3.next();
-            if (x63Var4.c.isEmpty()) {
-                hashSet2.add(x63Var4);
-            }
+        if (i2 == 4) {
+            return new dke(zzb);
         }
-        while (!hashSet2.isEmpty()) {
-            x63 x63Var5 = (x63) hashSet2.iterator().next();
-            hashSet2.remove(x63Var5);
-            i++;
-            Iterator it4 = x63Var5.b.iterator();
-            while (it4.hasNext()) {
-                x63 x63Var6 = (x63) it4.next();
-                x63Var6.c.remove(x63Var5);
-                if (x63Var6.c.isEmpty()) {
-                    hashSet2.add(x63Var6);
-                }
-            }
+        if (i2 != 5) {
+            return null;
         }
-        if (i == arrayList.size()) {
-            return;
-        }
-        ArrayList arrayList2 = new ArrayList();
-        Iterator it5 = hashSet.iterator();
-        while (it5.hasNext()) {
-            x63 x63Var7 = (x63) it5.next();
-            if (!x63Var7.c.isEmpty() && !x63Var7.b.isEmpty()) {
-                arrayList2.add(x63Var7.a);
-            }
-        }
-        throw new xf3("Dependency cycle detected: " + Arrays.toString(arrayList2.toArray()));
+        return zzb;
     }
 }

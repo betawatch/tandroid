@@ -1,58 +1,44 @@
 // default package
 
-import org.telegram.tgnet.ConnectionsManager;
-import org.telegram.tgnet.RequestDelegate;
-import org.telegram.tgnet.TLObject;
-import org.telegram.tgnet.TLRPC;
-import org.telegram.tgnet.tl.TL_stars;
+import android.content.DialogInterface;
+import j$.util.concurrent.ConcurrentHashMap;
+import org.telegram.messenger.MediaController;
+import org.telegram.ui.LaunchActivity;
 
-/* compiled from: r8-map-id-f62e236920763c998eb624a0ee24bec0d616b5d14d253ce5ce80e1d3a8d76c43 */
+/* compiled from: r8-map-id-a1fbd2bd6d1f506293aad2a8b3024b9d8b92e90e827b38a0958e3a1a37fff2c9 */
 /* loaded from: classes2.dex */
-public final /* synthetic */ class bp1 implements Runnable {
-    public final /* synthetic */ byte a = 1;
-    public final /* synthetic */ int b;
-    public final /* synthetic */ boolean c;
-    public final /* synthetic */ int d;
-    public final /* synthetic */ Object e;
+public final /* synthetic */ class bp1 implements DialogInterface.OnCancelListener {
+    public final /* synthetic */ byte a;
+    public final /* synthetic */ boolean[] b;
 
-    public /* synthetic */ bp1(int i, int i2, String str, boolean z) {
-        this.e = str;
-        this.b = i;
-        this.c = z;
-        this.d = i2;
+    public /* synthetic */ bp1(boolean[] zArr, byte b) {
+        this.a = b;
+        this.b = zArr;
     }
 
-    @Override // java.lang.Runnable
-    public final void run() {
+    @Override // android.content.DialogInterface.OnCancelListener
+    public final void onCancel(DialogInterface dialogInterface) {
         byte b = this.a;
-        Object obj = this.e;
+        boolean[] zArr = this.b;
         switch (b) {
             case 0:
-                ov1 ov1Var = (ov1) obj;
-                ov1Var.getMessagesController().b0(ov1Var.l6, ae2.T(ov1Var.e) ? ov1Var.l6 : 0L, this.b, this.d, this.c, new un1(ov1Var, (byte) 22));
+                zArr[0] = true;
+                break;
+            case 1:
+                String str = LaunchActivity.C1;
+                zArr[0] = true;
+                break;
+            case 2:
+                ConcurrentHashMap concurrentHashMap = MediaController.W1;
+                zArr[0] = true;
+                break;
+            case 3:
+                ConcurrentHashMap concurrentHashMap2 = MediaController.W1;
+                zArr[0] = true;
                 break;
             default:
-                final String str = (String) obj;
-                TL_stars.getUniqueStarGift getuniquestargift = new TL_stars.getUniqueStarGift();
-                getuniquestargift.slug = str;
-                final int i = this.b;
-                ConnectionsManager connectionsManager = ConnectionsManager.getInstance(i);
-                final int i2 = this.d;
-                final boolean z = this.c;
-                connectionsManager.sendRequest(getuniquestargift, new RequestDelegate() { // from class: gx7
-                    @Override // org.telegram.tgnet.RequestDelegate
-                    public final void run(TLObject tLObject, TLRPC.TL_error tL_error) {
-                        gl.d3(new q21(tLObject, i, z, i2, str));
-                    }
-                });
+                zArr[0] = true;
                 break;
         }
-    }
-
-    public /* synthetic */ bp1(ov1 ov1Var, int i, int i2, boolean z) {
-        this.e = ov1Var;
-        this.b = i;
-        this.d = i2;
-        this.c = z;
     }
 }

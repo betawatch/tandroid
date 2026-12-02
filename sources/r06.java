@@ -1,39 +1,72 @@
 // default package
 
-import android.view.View;
-import android.view.ViewTreeObserver;
+import java.util.Date;
+import java.util.HashMap;
 
-/* compiled from: r8-map-id-f62e236920763c998eb624a0ee24bec0d616b5d14d253ce5ce80e1d3a8d76c43 */
-/* loaded from: classes3.dex */
-public final class r06 implements View.OnAttachStateChangeListener {
-    public final /* synthetic */ boolean a;
-    public final /* synthetic */ View b;
-    public final /* synthetic */ s06 c;
+/* compiled from: r8-map-id-a1fbd2bd6d1f506293aad2a8b3024b9d8b92e90e827b38a0958e3a1a37fff2c9 */
+/* loaded from: classes.dex */
+public final class r06 implements p54 {
+    public static final p06 f;
+    public static final p06 g;
+    public final HashMap a;
+    public final HashMap b;
+    public final o06 c;
+    public boolean d;
+    public static final o06 e = new o06((byte) 0);
+    public static final q06 h = new q06();
 
-    public r06(s06 s06Var, boolean z, View view) {
-        this.c = s06Var;
-        this.a = z;
-        this.b = view;
+    /* JADX WARN: Type inference failed for: r0v1, types: [p06] */
+    /* JADX WARN: Type inference failed for: r0v2, types: [p06] */
+    static {
+        final byte b = 0;
+        f = new zic() { // from class: p06
+            @Override // o54
+            public final void a(Object obj, Object obj2) {
+                switch (b) {
+                    case 0:
+                        ((ajc) obj2).b((String) obj);
+                        break;
+                    default:
+                        ((ajc) obj2).c(((Boolean) obj).booleanValue());
+                        break;
+                }
+            }
+        };
+        final byte b2 = 1;
+        g = new zic() { // from class: p06
+            @Override // o54
+            public final void a(Object obj, Object obj2) {
+                switch (b2) {
+                    case 0:
+                        ((ajc) obj2).b((String) obj);
+                        break;
+                    default:
+                        ((ajc) obj2).c(((Boolean) obj).booleanValue());
+                        break;
+                }
+            }
+        };
     }
 
-    @Override // android.view.View.OnAttachStateChangeListener
-    public final void onViewAttachedToWindow(View view) {
-        boolean z = this.a;
-        s06 s06Var = this.c;
-        if (z) {
-            s06Var.b = view.getRootView();
-        }
-        View view2 = this.b;
-        view2.getViewTreeObserver().addOnGlobalLayoutListener(s06Var.j);
-        view2.addOnLayoutChangeListener(s06Var.i);
+    public r06() {
+        HashMap hashMap = new HashMap();
+        this.a = hashMap;
+        HashMap hashMap2 = new HashMap();
+        this.b = hashMap2;
+        this.c = e;
+        this.d = false;
+        hashMap2.put(String.class, f);
+        hashMap.remove(String.class);
+        hashMap2.put(Boolean.class, g);
+        hashMap.remove(Boolean.class);
+        hashMap2.put(Date.class, h);
+        hashMap.remove(Date.class);
     }
 
-    @Override // android.view.View.OnAttachStateChangeListener
-    public final void onViewDetachedFromWindow(View view) {
-        View view2 = this.b;
-        ViewTreeObserver viewTreeObserver = view2.getViewTreeObserver();
-        s06 s06Var = this.c;
-        viewTreeObserver.removeOnGlobalLayoutListener(s06Var.j);
-        view2.removeOnLayoutChangeListener(s06Var.i);
+    @Override // p54
+    public final p54 a(Class cls, xv7 xv7Var) {
+        this.a.put(cls, xv7Var);
+        this.b.remove(cls);
+        return this;
     }
 }

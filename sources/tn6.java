@@ -1,18 +1,52 @@
 // default package
 
-/* compiled from: r8-map-id-f62e236920763c998eb624a0ee24bec0d616b5d14d253ce5ce80e1d3a8d76c43 */
-/* loaded from: classes.dex */
-public final class tn6 implements cu4 {
-    public final /* synthetic */ th4 a;
-    public final /* synthetic */ Object b;
+import java.util.ArrayList;
+import org.telegram.tgnet.TLObject;
+import org.telegram.tgnet.TLRPC;
 
-    public tn6(th4 th4Var, Object obj) {
-        this.a = th4Var;
-        this.b = obj;
+/* compiled from: r8-map-id-a1fbd2bd6d1f506293aad2a8b3024b9d8b92e90e827b38a0958e3a1a37fff2c9 */
+/* loaded from: classes2.dex */
+public final class tn6 implements s96 {
+    public final /* synthetic */ co6 a;
+
+    public tn6(co6 co6Var) {
+        this.a = co6Var;
     }
 
-    @Override // cu4
-    public final Object apply(Object obj) {
-        return ((cu4) this.a.b).apply(obj);
+    @Override // s96
+    public final void a(TLRPC.TL_chatInviteExported tL_chatInviteExported) {
+        this.a.j0(tL_chatInviteExported);
+    }
+
+    @Override // s96
+    public final void b(TLRPC.TL_chatInviteExported tL_chatInviteExported, TLObject tLObject) {
+        co6 co6Var = this.a;
+        ArrayList arrayList = co6Var.j0;
+        if (tLObject instanceof TLRPC.TL_messages_exportedChatInvite) {
+            TLRPC.TL_chatInviteExported tL_chatInviteExported2 = (TLRPC.TL_chatInviteExported) ((TLRPC.TL_messages_exportedChatInvite) tLObject).invite;
+            co6Var.f0(tL_chatInviteExported2);
+            for (int i = 0; i < arrayList.size(); i++) {
+                if (((TLRPC.TL_chatInviteExported) arrayList.get(i)).link.equals(tL_chatInviteExported.link)) {
+                    if (!tL_chatInviteExported2.revoked) {
+                        arrayList.set(i, tL_chatInviteExported2);
+                        co6Var.o0(true);
+                        return;
+                    } else {
+                        un6 l0 = co6Var.l0();
+                        arrayList.remove(i);
+                        co6Var.k0.add(0, tL_chatInviteExported2);
+                        co6Var.n0(l0);
+                        return;
+                    }
+                }
+            }
+        }
+    }
+
+    @Override // s96
+    public final void c(TLObject tLObject) {
+        if (tLObject instanceof TLRPC.TL_chatInviteExported) {
+            ol.e3(new x96(this, tLObject, (byte) 27), 200L);
+        }
     }
 }

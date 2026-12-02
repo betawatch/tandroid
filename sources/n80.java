@@ -1,40 +1,27 @@
 // default package
 
-import java.io.File;
+import android.os.Build;
 
-/* compiled from: r8-map-id-f62e236920763c998eb624a0ee24bec0d616b5d14d253ce5ce80e1d3a8d76c43 */
+/* compiled from: r8-map-id-a1fbd2bd6d1f506293aad2a8b3024b9d8b92e90e827b38a0958e3a1a37fff2c9 */
 /* loaded from: classes.dex */
-public final class n80 {
-    public final m80 a;
-    public final String b;
-    public final File c;
+public final class n80 implements xv7 {
+    public static final n80 a = new n80();
+    public static final ld4 b = ld4.c("packageName");
+    public static final ld4 c = ld4.c("versionName");
+    public static final ld4 d = ld4.c("appBuildVersion");
+    public static final ld4 e = ld4.c("deviceManufacturer");
+    public static final ld4 f = ld4.c("currentProcessDetails");
+    public static final ld4 g = ld4.c("appProcessDetails");
 
-    public n80(m80 m80Var, String str, File file) {
-        this.a = m80Var;
-        if (str == null) {
-            u5d.j("Null sessionId");
-            throw null;
-        }
-        this.b = str;
-        this.c = file;
-    }
-
-    public final boolean equals(Object obj) {
-        if (obj == this) {
-            return true;
-        }
-        if (!(obj instanceof n80)) {
-            return false;
-        }
-        n80 n80Var = (n80) obj;
-        return this.a.equals(n80Var.a) && this.b.equals(n80Var.b) && this.c.equals(n80Var.c);
-    }
-
-    public final int hashCode() {
-        return ((((this.a.hashCode() ^ 1000003) * 1000003) ^ this.b.hashCode()) * 1000003) ^ this.c.hashCode();
-    }
-
-    public final String toString() {
-        return "CrashlyticsReportWithSessionId{report=" + this.a + ", sessionId=" + this.b + ", reportFile=" + this.c + "}";
+    @Override // o54
+    public final void a(Object obj, Object obj2) {
+        fk fkVar = (fk) obj;
+        yv7 yv7Var = (yv7) obj2;
+        yv7Var.a(b, fkVar.a);
+        yv7Var.a(c, fkVar.b);
+        yv7Var.a(d, fkVar.c);
+        yv7Var.a(e, Build.MANUFACTURER);
+        yv7Var.a(f, fkVar.d);
+        yv7Var.a(g, fkVar.e);
     }
 }

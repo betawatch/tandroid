@@ -1,38 +1,34 @@
 // default package
 
-import android.content.Context;
-import android.graphics.Canvas;
-import android.graphics.Color;
-import android.graphics.LinearGradient;
-import android.graphics.Paint;
-import android.graphics.Shader;
-import android.view.View;
+import java.util.regex.Matcher;
+import java.util.regex.Pattern;
 
-/* compiled from: r8-map-id-f62e236920763c998eb624a0ee24bec0d616b5d14d253ce5ce80e1d3a8d76c43 */
-/* loaded from: classes2.dex */
-public final class xp7 extends View implements fx5 {
-    public final Paint a;
-    public int b;
-    public int c;
-    public final /* synthetic */ hq7 d;
+/* compiled from: r8-map-id-a1fbd2bd6d1f506293aad2a8b3024b9d8b92e90e827b38a0958e3a1a37fff2c9 */
+/* loaded from: classes.dex */
+public final class xp7 extends qt5 {
+    public static final Pattern e = Pattern.compile(" *$");
 
-    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
-    public xp7(hq7 hq7Var, Context context) {
-        super(context);
-        this.d = hq7Var;
-        this.a = new Paint();
+    @Override // qt5
+    public final ym6 b() {
+        this.d++;
+        ym6 ym6Var = (ym6) this.b.d;
+        if (ym6Var instanceof oqb) {
+            oqb oqbVar = (oqb) ym6Var;
+            if (oqbVar.g.endsWith(" ")) {
+                String str = oqbVar.g;
+                Matcher matcher = e.matcher(str);
+                int end = matcher.find() ? matcher.end() - matcher.start() : 0;
+                if (end > 0) {
+                    oqbVar.g = wt2.n(end, 0, str);
+                }
+                return end >= 2 ? new s44((byte) 1) : new s44((byte) 2);
+            }
+        }
+        return new s44((byte) 2);
     }
 
-    @Override // android.view.View
-    public final void onDraw(Canvas canvas) {
-        int themedColor = this.d.getThemedColor(etb.d6);
-        Paint paint = this.a;
-        if (paint.getShader() == null || this.b != themedColor || this.c != getHeight()) {
-            this.b = themedColor;
-            this.c = getHeight();
-            int alpha = Color.alpha(themedColor);
-            paint.setShader(new LinearGradient(0.0f, m00.d(60.0f, getHeight(), 0), 0.0f, getHeight(), new int[]{yn2.o(themedColor, (alpha * or7.H3) / or7.H4), yn2.o(themedColor, (alpha * or7.F2) / or7.H4), yn2.o(themedColor, (alpha * 96) / or7.H4), yn2.o(themedColor, 0)}, (float[]) null, Shader.TileMode.CLAMP));
-        }
-        canvas.drawRect(0.0f, 0.0f, getWidth(), getHeight(), paint);
+    @Override // qt5
+    public final char c() {
+        return '\n';
     }
 }

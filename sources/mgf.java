@@ -1,33 +1,28 @@
 // default package
 
-import android.os.Parcel;
-import android.os.Parcelable;
-
-/* compiled from: r8-map-id-f62e236920763c998eb624a0ee24bec0d616b5d14d253ce5ce80e1d3a8d76c43 */
+/* compiled from: r8-map-id-a1fbd2bd6d1f506293aad2a8b3024b9d8b92e90e827b38a0958e3a1a37fff2c9 */
 /* loaded from: classes.dex */
-public final class mgf extends c4 {
-    public static final Parcelable.Creator<mgf> CREATOR = new laf((byte) 10);
-    public final String a;
-    public final float b;
-    public final String c;
-    public final int d;
+public final /* synthetic */ class mgf implements wy7 {
+    public final /* synthetic */ byte a;
+    public final /* synthetic */ bb4[] b;
 
-    public mgf(float f, int i, String str, String str2) {
-        this.a = str;
-        this.b = f;
-        this.c = str2;
-        this.d = i;
+    public /* synthetic */ mgf(bb4[] bb4VarArr, byte b) {
+        this.a = b;
+        this.b = bb4VarArr;
     }
 
-    @Override // android.os.Parcelable
-    public final void writeToParcel(Parcel parcel, int i) {
-        int r = y3f.r(parcel, 20293);
-        y3f.l(parcel, 1, this.a);
-        y3f.q(parcel, 2, 4);
-        parcel.writeFloat(this.b);
-        y3f.l(parcel, 3, this.c);
-        y3f.q(parcel, 4, 4);
-        parcel.writeInt(this.d);
-        y3f.s(parcel, r);
+    @Override // wy7
+    public final bb4[] a() {
+        byte b = this.a;
+        bb4[] bb4VarArr = this.b;
+        switch (b) {
+            case 0:
+                bb4[] bb4VarArr2 = xy7.a;
+                break;
+            default:
+                bb4[] bb4VarArr3 = xy7.a;
+                break;
+        }
+        return bb4VarArr;
     }
 }

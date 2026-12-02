@@ -1,57 +1,57 @@
 package androidx.mediarouter.app;
 
-/* compiled from: r8-map-id-f62e236920763c998eb624a0ee24bec0d616b5d14d253ce5ce80e1d3a8d76c43 */
+/* compiled from: r8-map-id-a1fbd2bd6d1f506293aad2a8b3024b9d8b92e90e827b38a0958e3a1a37fff2c9 */
 /* loaded from: classes.dex */
-public final class a extends hz6 {
+public final class a extends b07 {
     public final /* synthetic */ MediaRouteButton a;
 
     public a(MediaRouteButton mediaRouteButton) {
         this.a = mediaRouteButton;
     }
 
-    @Override // hz6
+    @Override // b07
     public final void a() {
         this.a.refreshRoute();
     }
 
-    @Override // hz6
+    @Override // b07
     public final void b() {
         this.a.refreshRoute();
     }
 
-    @Override // hz6
+    @Override // b07
     public final void c() {
         this.a.refreshRoute();
     }
 
-    @Override // hz6
-    public final void d(mz6 mz6Var) {
+    @Override // b07
+    public final void d(g07 g07Var) {
         this.a.refreshRoute();
     }
 
-    @Override // hz6
-    public final void e(mz6 mz6Var) {
+    @Override // b07
+    public final void e(g07 g07Var) {
         this.a.refreshRoute();
     }
 
-    @Override // hz6
-    public final void f(mz6 mz6Var) {
+    @Override // b07
+    public final void f(g07 g07Var) {
         this.a.refreshRoute();
     }
 
-    @Override // hz6
-    public final void g(mz6 mz6Var) {
+    @Override // b07
+    public final void g(g07 g07Var) {
         this.a.refreshRoute();
     }
 
-    @Override // hz6
+    @Override // b07
     public final void i() {
         this.a.refreshRoute();
     }
 
-    @Override // hz6
-    public final void l(qz6 qz6Var) {
-        boolean z = qz6Var != null ? qz6Var.e.getBoolean("androidx.mediarouter.media.MediaRouterParams.FIXED_CAST_ICON") : false;
+    @Override // b07
+    public final void l(k07 k07Var) {
+        boolean z = k07Var != null ? k07Var.e.getBoolean("androidx.mediarouter.media.MediaRouterParams.FIXED_CAST_ICON") : false;
         MediaRouteButton mediaRouteButton = this.a;
         if (mediaRouteButton.mIsFixedIcon != z) {
             mediaRouteButton.mIsFixedIcon = z;

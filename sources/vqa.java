@@ -1,400 +1,254 @@
 // default package
 
-import java.util.Arrays;
-import java.util.Map;
+import java.nio.ByteBuffer;
 
-/* compiled from: r8-map-id-f62e236920763c998eb624a0ee24bec0d616b5d14d253ce5ce80e1d3a8d76c43 */
+/* compiled from: r8-map-id-a1fbd2bd6d1f506293aad2a8b3024b9d8b92e90e827b38a0958e3a1a37fff2c9 */
 /* loaded from: classes.dex */
-public class vqa {
-    public int[] a;
-    public Object[] b;
-    public int c;
+public final class vqa extends bg0 {
+    public int i;
+    public boolean j;
+    public boolean k;
+    public long l;
+    public int m;
+    public byte[] n;
+    public int o;
+    public int p;
+    public byte[] q;
 
-    public vqa(int i) {
-        this.a = i == 0 ? wr3.c : new int[i];
-        this.b = i == 0 ? wr3.e : new Object[i << 1];
-    }
-
-    public final int b(Object obj) {
-        int i = this.c << 1;
-        Object[] objArr = this.b;
-        if (obj == null) {
-            for (int i2 = 1; i2 < i; i2 += 2) {
-                if (objArr[i2] == null) {
-                    return i2 >> 1;
+    @Override // m30
+    public final void d(ByteBuffer byteBuffer) {
+        int limit;
+        int position;
+        while (byteBuffer.hasRemaining() && !this.g.hasRemaining()) {
+            boolean z = this.k;
+            if (!z) {
+                int limit2 = byteBuffer.limit();
+                byteBuffer.limit(Math.min(limit2, byteBuffer.position() + this.n.length));
+                int limit3 = byteBuffer.limit() - 1;
+                while (true) {
+                    if (limit3 < byteBuffer.position()) {
+                        position = byteBuffer.position();
+                        break;
+                    }
+                    if (Math.abs((byteBuffer.get(limit3 - 1) & 255) | (byteBuffer.get(limit3) << 8)) > 1024) {
+                        int i = this.i;
+                        position = ((limit3 / i) * i) + i;
+                        break;
+                    }
+                    limit3 -= 2;
                 }
+                if (position == byteBuffer.position()) {
+                    this.k = true;
+                } else {
+                    byteBuffer.limit(Math.min(position, byteBuffer.capacity()));
+                    l(byteBuffer.remaining()).put(byteBuffer).flip();
+                }
+                byteBuffer.limit(limit2);
+            } else {
+                if (!z) {
+                    knb.c();
+                    return;
+                }
+                w2f.p(this.o < this.n.length);
+                int limit4 = byteBuffer.limit();
+                int position2 = byteBuffer.position() + 1;
+                while (true) {
+                    if (position2 >= byteBuffer.limit()) {
+                        limit = byteBuffer.limit();
+                        break;
+                    }
+                    if (Math.abs((byteBuffer.get(position2 - 1) & 255) | (byteBuffer.get(position2) << 8)) > 1024) {
+                        int i2 = this.i;
+                        limit = (position2 / i2) * i2;
+                        break;
+                    }
+                    position2 += 2;
+                }
+                int position3 = limit - byteBuffer.position();
+                int i3 = this.o;
+                int i4 = this.p;
+                int i5 = i3 + i4;
+                byte[] bArr = this.n;
+                if (i5 < bArr.length) {
+                    i3 = bArr.length;
+                } else {
+                    i5 = i4 - (bArr.length - i3);
+                }
+                int i6 = i3 - i5;
+                boolean z2 = limit < limit4;
+                int min = Math.min(position3, i6);
+                byteBuffer.limit(byteBuffer.position() + min);
+                byteBuffer.get(this.n, i5, min);
+                int i7 = this.p + min;
+                this.p = i7;
+                w2f.p(i7 <= this.n.length);
+                boolean z3 = z2 && position3 < i6;
+                n(z3);
+                if (z3) {
+                    this.k = false;
+                    this.m = 0;
+                }
+                byteBuffer.limit(limit4);
             }
-            return -1;
         }
-        for (int i3 = 1; i3 < i; i3 += 2) {
-            if (obj.equals(objArr[i3])) {
-                return i3 >> 1;
-            }
-        }
-        return -1;
     }
 
-    public final int c(int i, Object obj) {
-        int i2 = this.c;
-        if (i2 == 0) {
-            return -1;
-        }
-        int a = wr3.a(i2, i, this.a);
-        if (a < 0 || uu5.a(obj, this.b[a << 1])) {
-            return a;
-        }
-        int i3 = a + 1;
-        while (i3 < i2 && this.a[i3] == i) {
-            if (uu5.a(obj, this.b[i3 << 1])) {
-                return i3;
-            }
-            i3++;
-        }
-        for (int i4 = a - 1; i4 >= 0 && this.a[i4] == i; i4--) {
-            if (uu5.a(obj, this.b[i4 << 1])) {
-                return i4;
+    @Override // bg0
+    public final void i() {
+        if (isActive()) {
+            int i = this.b.b << 1;
+            this.i = i;
+            int i2 = ((((((int) ((100000 * r0.a) / 1000000)) * i) / 2) / i) * i) << 1;
+            if (this.n.length != i2) {
+                this.n = new byte[i2];
+                this.q = new byte[i2];
             }
         }
-        return ~i3;
+        this.k = false;
+        this.l = 0L;
+        this.m = 0;
+        this.o = 0;
+        this.p = 0;
     }
 
-    public final void clear() {
-        int i = this.c;
-        if (i > 0) {
-            this.a = wr3.c;
-            this.b = wr3.e;
-            i = 0;
-            this.c = 0;
+    @Override // bg0, m30
+    public final boolean isActive() {
+        return super.isActive() && this.j;
+    }
+
+    @Override // bg0
+    public final void j() {
+        if (this.p > 0) {
+            n(true);
+            this.m = 0;
         }
-        if (i <= 0) {
+    }
+
+    @Override // bg0
+    public final void k() {
+        this.j = false;
+        byte[] bArr = hic.b;
+        this.n = bArr;
+        this.q = bArr;
+    }
+
+    public final int m(int i) {
+        int length = ((((int) ((2000000 * this.b.a) / 1000000)) - this.m) * this.i) - (this.n.length / 2);
+        w2f.p(length >= 0);
+        int min = (int) Math.min((i * 0.2f) + 0.5f, length);
+        int i2 = this.i;
+        return (min / i2) * i2;
+    }
+
+    public final void n(boolean z) {
+        int length;
+        int m;
+        int i = this.p;
+        byte[] bArr = this.n;
+        if (i == bArr.length || z) {
+            if (this.m == 0) {
+                if (z) {
+                    o(i, 3);
+                    length = i;
+                } else {
+                    w2f.p(i >= bArr.length / 2);
+                    length = this.n.length / 2;
+                    o(length, 0);
+                }
+                m = length;
+            } else if (z) {
+                int length2 = i - (bArr.length / 2);
+                int length3 = (bArr.length / 2) + length2;
+                int m2 = m(length2) + (this.n.length / 2);
+                o(m2, 2);
+                m = m2;
+                length = length3;
+            } else {
+                length = i - (bArr.length / 2);
+                m = m(length);
+                o(m, 1);
+            }
+            if (!(length % this.i == 0)) {
+                knb.g(b6f.a("bytesConsumed is not aligned to frame size: %s", Integer.valueOf(length)));
+                return;
+            }
+            w2f.p(i >= m);
+            this.p -= length;
+            int i2 = this.o + length;
+            this.o = i2;
+            this.o = i2 % this.n.length;
+            this.m = (m / this.i) + this.m;
+            this.l += (length - m) / r2;
+        }
+    }
+
+    public final void o(int i, int i2) {
+        if (i == 0) {
             return;
         }
-        ag.b();
-    }
-
-    public final boolean containsKey(Object obj) {
-        return d(obj) >= 0;
-    }
-
-    public final boolean containsValue(Object obj) {
-        return b(obj) >= 0;
-    }
-
-    public final int d(Object obj) {
-        return obj == null ? e() : c(obj.hashCode(), obj);
-    }
-
-    public final int e() {
-        int i = this.c;
-        if (i == 0) {
-            return -1;
-        }
-        int a = wr3.a(i, 0, this.a);
-        if (a < 0 || this.b[a << 1] == null) {
-            return a;
-        }
-        int i2 = a + 1;
-        while (i2 < i && this.a[i2] == 0) {
-            if (this.b[i2 << 1] == null) {
-                return i2;
-            }
-            i2++;
-        }
-        for (int i3 = a - 1; i3 >= 0 && this.a[i3] == 0; i3--) {
-            if (this.b[i3 << 1] == null) {
-                return i3;
-            }
-        }
-        return ~i2;
-    }
-
-    public final boolean equals(Object obj) {
-        if (this == obj) {
-            return true;
-        }
-        try {
-            if (obj instanceof vqa) {
-                int i = this.c;
-                if (i != ((vqa) obj).c) {
-                    return false;
-                }
-                vqa vqaVar = (vqa) obj;
-                for (int i2 = 0; i2 < i; i2++) {
-                    Object f = f(i2);
-                    Object i3 = i(i2);
-                    Object obj2 = vqaVar.get(f);
-                    if (i3 == null) {
-                        if (obj2 != null || !vqaVar.containsKey(f)) {
-                            return false;
-                        }
-                    } else if (!i3.equals(obj2)) {
-                        return false;
-                    }
-                }
-                return true;
-            }
-            if (!(obj instanceof Map) || this.c != ((Map) obj).size()) {
-                return false;
-            }
-            int i4 = this.c;
-            for (int i5 = 0; i5 < i4; i5++) {
-                Object f2 = f(i5);
-                Object i6 = i(i5);
-                Object obj3 = ((Map) obj).get(f2);
-                if (i6 == null) {
-                    if (obj3 != null || !((Map) obj).containsKey(f2)) {
-                        return false;
-                    }
-                } else if (!i6.equals(obj3)) {
-                    return false;
-                }
-            }
-            return true;
-        } catch (ClassCastException | NullPointerException unused) {
-        }
-        return false;
-    }
-
-    public final Object f(int i) {
-        if (i >= 0 && i < this.c) {
-            return this.b[i << 1];
-        }
-        wka.h(nm9.j(i, "Expected index to be within 0..size()-1, but was "));
-        return null;
-    }
-
-    public final Object g(int i) {
-        int i2;
-        if (i < 0 || i >= (i2 = this.c)) {
-            wka.h(nm9.j(i, "Expected index to be within 0..size()-1, but was "));
-            return null;
-        }
-        Object[] objArr = this.b;
-        int i3 = i << 1;
-        Object obj = objArr[i3 + 1];
-        if (i2 <= 1) {
-            clear();
-            return obj;
-        }
-        int i4 = i2 - 1;
-        int[] iArr = this.a;
-        if (iArr.length <= 8 || i2 >= iArr.length / 3) {
-            if (i < i4) {
-                int i5 = i + 1;
-                rs.b(i, i5, i2, iArr, iArr);
-                Object[] objArr2 = this.b;
-                rs.c(i3, i5 << 1, i2 << 1, objArr2, objArr2);
-            }
-            Object[] objArr3 = this.b;
-            int i6 = i4 << 1;
-            objArr3[i6] = null;
-            objArr3[i6 + 1] = null;
-        } else {
-            int i7 = i2 > 8 ? i2 + (i2 >> 1) : 8;
-            this.a = Arrays.copyOf(iArr, i7);
-            this.b = Arrays.copyOf(this.b, i7 << 1);
-            if (i2 != this.c) {
-                ag.b();
-                return null;
-            }
-            if (i > 0) {
-                rs.b(0, 0, i, iArr, this.a);
-                rs.c(0, 0, i3, objArr, this.b);
-            }
-            if (i < i4) {
-                int i8 = i + 1;
-                rs.b(i, i8, i2, iArr, this.a);
-                rs.c(i3, i8 << 1, i2 << 1, objArr, this.b);
-            }
-        }
-        if (i2 == this.c) {
-            this.c = i4;
-            return obj;
-        }
-        ag.b();
-        return null;
-    }
-
-    public final Object get(Object obj) {
-        int d = d(obj);
-        if (d >= 0) {
-            return this.b[(d << 1) + 1];
-        }
-        return null;
-    }
-
-    public final Object getOrDefault(Object obj, Object obj2) {
-        int d = d(obj);
-        return d >= 0 ? this.b[(d << 1) + 1] : obj2;
-    }
-
-    public final Object h(int i, Object obj) {
-        if (i < 0 || i >= this.c) {
-            wka.h(nm9.j(i, "Expected index to be within 0..size()-1, but was "));
-            return null;
-        }
-        int i2 = (i << 1) + 1;
-        Object[] objArr = this.b;
-        Object obj2 = objArr[i2];
-        objArr[i2] = obj;
-        return obj2;
-    }
-
-    public final int hashCode() {
-        int[] iArr = this.a;
-        Object[] objArr = this.b;
-        int i = this.c;
-        int i2 = 1;
-        int i3 = 0;
-        int i4 = 0;
-        while (i3 < i) {
-            Object obj = objArr[i2];
-            i4 += iArr[i3] ^ (obj != null ? obj.hashCode() : 0);
-            i3++;
-            i2 += 2;
-        }
-        return i4;
-    }
-
-    public final Object i(int i) {
-        if (i >= 0 && i < this.c) {
-            return this.b[(i << 1) + 1];
-        }
-        wka.h(nm9.j(i, "Expected index to be within 0..size()-1, but was "));
-        return null;
-    }
-
-    public final boolean isEmpty() {
-        return this.c <= 0;
-    }
-
-    public final Object put(Object obj, Object obj2) {
-        int e;
-        int i;
-        int i2 = this.c;
-        if (obj != null) {
-            i = obj.hashCode();
-            e = c(i, obj);
-        } else {
-            e = e();
-            i = 0;
-        }
-        if (e >= 0) {
-            int i3 = (e << 1) + 1;
-            Object[] objArr = this.b;
-            Object obj3 = objArr[i3];
-            objArr[i3] = obj2;
-            return obj3;
-        }
-        int i4 = ~e;
-        int[] iArr = this.a;
-        if (i2 >= iArr.length) {
-            int i5 = 8;
-            if (i2 >= 8) {
-                i5 = (i2 >> 1) + i2;
-            } else if (i2 < 4) {
-                i5 = 4;
-            }
-            this.a = Arrays.copyOf(iArr, i5);
-            this.b = Arrays.copyOf(this.b, i5 << 1);
-            if (i2 != this.c) {
-                ag.b();
-                return null;
-            }
-        }
-        if (i4 < i2) {
-            int[] iArr2 = this.a;
-            int i6 = i4 + 1;
-            rs.b(i6, i4, i2, iArr2, iArr2);
-            Object[] objArr2 = this.b;
-            rs.c(i6 << 1, i4 << 1, this.c << 1, objArr2, objArr2);
-        }
-        int i7 = this.c;
-        if (i2 == i7) {
-            int[] iArr3 = this.a;
-            if (i4 < iArr3.length) {
-                iArr3[i4] = i;
-                Object[] objArr3 = this.b;
-                int i8 = i4 << 1;
-                objArr3[i8] = obj;
-                objArr3[i8 + 1] = obj2;
-                this.c = i7 + 1;
-                return null;
-            }
-        }
-        ag.b();
-        return null;
-    }
-
-    public final Object putIfAbsent(Object obj, Object obj2) {
-        Object obj3 = get(obj);
-        return obj3 == null ? put(obj, obj2) : obj3;
-    }
-
-    public final boolean remove(Object obj, Object obj2) {
-        int d = d(obj);
-        if (d < 0 || !uu5.a(obj2, i(d))) {
-            return false;
-        }
-        g(d);
-        return true;
-    }
-
-    public final boolean replace(Object obj, Object obj2, Object obj3) {
-        int d = d(obj);
-        if (d < 0 || !uu5.a(obj2, i(d))) {
-            return false;
-        }
-        h(d, obj3);
-        return true;
-    }
-
-    public final int size() {
-        return this.c;
-    }
-
-    public final String toString() {
-        if (isEmpty()) {
-            return "{}";
-        }
-        StringBuilder sb = new StringBuilder(this.c * 28);
-        sb.append('{');
-        int i = this.c;
-        for (int i2 = 0; i2 < i; i2++) {
-            if (i2 > 0) {
-                sb.append(", ");
-            }
-            Object f = f(i2);
-            if (f != sb) {
-                sb.append(f);
+        w2f.f(this.p >= i);
+        int i3 = this.o;
+        if (i2 == 2) {
+            int i4 = this.p;
+            int i5 = i3 + i4;
+            byte[] bArr = this.n;
+            if (i5 <= bArr.length) {
+                System.arraycopy(bArr, i5 - i, this.q, 0, i);
             } else {
-                sb.append("(this Map)");
+                int length = i4 - (bArr.length - i3);
+                byte[] bArr2 = this.q;
+                if (length >= i) {
+                    System.arraycopy(bArr, length - i, bArr2, 0, i);
+                } else {
+                    int i6 = i - length;
+                    System.arraycopy(bArr, bArr.length - i6, bArr2, 0, i6);
+                    System.arraycopy(this.n, 0, this.q, i6, length);
+                }
             }
-            sb.append('=');
-            Object i3 = i(i2);
-            if (i3 != sb) {
-                sb.append(i3);
+        } else {
+            int i7 = i3 + i;
+            byte[] bArr3 = this.n;
+            int length2 = bArr3.length;
+            byte[] bArr4 = this.q;
+            if (i7 <= length2) {
+                System.arraycopy(bArr3, i3, bArr4, 0, i);
             } else {
-                sb.append("(this Map)");
+                int length3 = bArr3.length - i3;
+                System.arraycopy(bArr3, i3, bArr4, 0, length3);
+                System.arraycopy(this.n, 0, this.q, length3, i - length3);
             }
         }
-        sb.append('}');
-        return sb.toString();
-    }
-
-    public final Object remove(Object obj) {
-        int d = d(obj);
-        if (d >= 0) {
-            return g(d);
+        w2f.c(i, "sizeToOutput is not aligned to frame size: %s", i % this.i == 0);
+        w2f.p(this.o < this.n.length);
+        byte[] bArr5 = this.q;
+        w2f.c(i, "byteOutput size is not aligned to frame size %s", i % this.i == 0);
+        if (i2 != 3) {
+            int i8 = (i / this.i) - 1;
+            for (int i9 = 0; i9 < i; i9 += 2) {
+                int i10 = i9 + 1;
+                int i11 = (bArr5[i9] & 255) | (bArr5[i10] << 8);
+                int i12 = 10;
+                if (i2 == 0) {
+                    int i13 = i9 / this.i;
+                    if (i8 != 0) {
+                        i12 = ((((i13 * 1000) / i8) * (-90)) / 1000) + 100;
+                    }
+                } else if (i2 == 2) {
+                    i12 = i8 == 0 ? 100 : ((((i9 / this.i) * 90000) / i8) / 1000) + 10;
+                }
+                int i14 = (i11 * i12) / 100;
+                if (i14 >= 32767) {
+                    bArr5[i9] = -1;
+                    bArr5[i10] = Byte.MAX_VALUE;
+                } else if (i14 <= -32768) {
+                    bArr5[i9] = 0;
+                    bArr5[i10] = Byte.MIN_VALUE;
+                } else {
+                    bArr5[i9] = (byte) (i14 & es7.d4);
+                    bArr5[i10] = (byte) (i14 >> 8);
+                }
+            }
         }
-        return null;
-    }
-
-    public final Object replace(Object obj, Object obj2) {
-        int d = d(obj);
-        if (d >= 0) {
-            return h(d, obj2);
-        }
-        return null;
+        l(i).put(bArr5, 0, i).flip();
     }
 }

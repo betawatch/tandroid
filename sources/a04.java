@@ -1,21 +1,15 @@
 // default package
 
-/* compiled from: r8-map-id-f62e236920763c998eb624a0ee24bec0d616b5d14d253ce5ce80e1d3a8d76c43 */
-/* loaded from: classes2.dex */
-public final class a04 extends tp8 {
-    @Override // android.view.View
-    public final void invalidate() {
-        if (rl5.b(this)) {
-            return;
-        }
-        super.invalidate();
-    }
+import java.util.ArrayList;
 
-    @Override // android.view.View
-    public final void invalidate(int i, int i2, int i3, int i4) {
-        if (rl5.b(this)) {
-            return;
-        }
-        super.invalidate(i, i2, i3, i4);
+/* compiled from: r8-map-id-a1fbd2bd6d1f506293aad2a8b3024b9d8b92e90e827b38a0958e3a1a37fff2c9 */
+/* loaded from: classes2.dex */
+public final class a04 extends m04 {
+    public final /* synthetic */ o04 h;
+
+    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
+    public a04(o04 o04Var, int i, ArrayList arrayList) {
+        super(o04Var, i, arrayList);
+        this.h = o04Var;
     }
 }

@@ -1,0 +1,43 @@
+// default package
+
+/* compiled from: r8-map-id-a1fbd2bd6d1f506293aad2a8b3024b9d8b92e90e827b38a0958e3a1a37fff2c9 */
+/* loaded from: classes3.dex */
+public final /* synthetic */ class ycb implements Runnable {
+    public final /* synthetic */ byte a;
+    public final /* synthetic */ zcb b;
+
+    public /* synthetic */ ycb(zcb zcbVar, byte b) {
+        this.a = b;
+        this.b = zcbVar;
+    }
+
+    @Override // java.lang.Runnable
+    public final void run() {
+        byte b = this.a;
+        zcb zcbVar = this.b;
+        switch (b) {
+            case 0:
+                adb adbVar = zcbVar.v;
+                adbVar.s = 0;
+                adbVar.requestLayout();
+                bdb bdbVar = adbVar.L;
+                bdbVar.L(bdbVar.getWidth(), bdbVar.getHeight());
+                bdbVar.requestLayout();
+                break;
+            case 1:
+                adb adbVar2 = zcbVar.v;
+                adbVar2.s = 0;
+                adbVar2.requestLayout();
+                bdb bdbVar2 = adbVar2.L;
+                bdbVar2.L(bdbVar2.getWidth(), bdbVar2.getHeight());
+                bdbVar2.requestLayout();
+                break;
+            case 2:
+                zcbVar.v.post(new ycb(zcbVar, (byte) 3));
+                break;
+            default:
+                zcbVar.v.y = true;
+                break;
+        }
+    }
+}

@@ -1,81 +1,75 @@
 // default package
 
-import org.telegram.tgnet.TLRPC;
-import org.telegram.ui.ActionBar.e;
+import android.hardware.Sensor;
+import android.hardware.SensorEvent;
+import android.hardware.SensorEventListener;
+import android.hardware.SensorManager;
+import org.json.JSONObject;
 
-/* compiled from: r8-map-id-f62e236920763c998eb624a0ee24bec0d616b5d14d253ce5ce80e1d3a8d76c43 */
-/* loaded from: classes.dex */
-public final class rs0 implements ol1 {
-    @Override // ol1
-    public final long a() {
-        return 0L;
+/* compiled from: r8-map-id-a1fbd2bd6d1f506293aad2a8b3024b9d8b92e90e827b38a0958e3a1a37fff2c9 */
+/* loaded from: classes3.dex */
+public final class rs0 implements SensorEventListener {
+    public long a;
+    public float[] b;
+    public float[] c;
+    public final /* synthetic */ us0 d;
+
+    public rs0(us0 us0Var) {
+        this.d = us0Var;
     }
 
-    @Override // ol1
-    public final long c() {
-        return 0L;
+    public final void a() {
+        if (this.b == null || this.c == null) {
+            return;
+        }
+        us0 us0Var = this.d;
+        if (us0Var.k != null) {
+            this.a = System.currentTimeMillis();
+            float[] fArr = new float[9];
+            if (SensorManager.getRotationMatrix(fArr, new float[9], this.b, this.c)) {
+                SensorManager.getOrientation(fArr, new float[3]);
+                try {
+                    JSONObject jSONObject = new JSONObject();
+                    jSONObject.put("absolute", true);
+                    jSONObject.put("alpha", -r7[0]);
+                    jSONObject.put("beta", -r7[1]);
+                    jSONObject.put("gamma", r7[2]);
+                    us0Var.k.c("window.Telegram.WebView.receiveEvent('device_orientation_changed', " + jSONObject + ");");
+                } catch (Exception unused) {
+                }
+            }
+        }
     }
 
-    @Override // ol1
-    public final boolean g() {
-        return true;
+    @Override // android.hardware.SensorEventListener
+    public final void onSensorChanged(SensorEvent sensorEvent) {
+        us0 us0Var = this.d;
+        e00 e00Var = us0Var.q;
+        if (e00Var != null) {
+            ol.r(e00Var);
+            us0Var.q = null;
+        }
+        if (us0Var.l || us0Var.k == null) {
+            return;
+        }
+        long currentTimeMillis = System.currentTimeMillis() - this.a;
+        if (sensorEvent.sensor.getType() == 1) {
+            this.b = sensorEvent.values;
+        }
+        if (sensorEvent.sensor.getType() == 2) {
+            this.c = sensorEvent.values;
+        }
+        long j = us0Var.h;
+        if (currentTimeMillis >= j) {
+            a();
+            return;
+        }
+        e00 e00Var2 = new e00(this, (byte) 29);
+        us0Var.q = e00Var2;
+        ol.e3(e00Var2, j - currentTimeMillis);
     }
 
-    @Override // ol1
-    public final boolean j0(rl1 rl1Var, float f, float f2) {
-        return false;
-    }
-
-    @Override // ol1
-    public final e w() {
-        return null;
-    }
-
-    @Override // ol1
-    public final void I(long j) {
-    }
-
-    @Override // ol1
-    public final void J(rl1 rl1Var) {
-    }
-
-    @Override // ol1
-    public final void b0(rl1 rl1Var) {
-    }
-
-    @Override // ol1
-    public final void i(rl1 rl1Var) {
-    }
-
-    @Override // ol1
-    public final void o(rl1 rl1Var) {
-    }
-
-    @Override // ol1
-    public final void x(TLRPC.TL_chatInviteExported tL_chatInviteExported) {
-    }
-
-    @Override // ol1
-    public final void C(rl1 rl1Var, int i) {
-    }
-
-    @Override // ol1
-    public final void k(rl1 rl1Var, String str) {
-    }
-
-    @Override // ol1
-    public final void g0(rl1 rl1Var, TLRPC.TL_premiumGiftOption tL_premiumGiftOption, String str) {
-    }
-
-    @Override // ol1
-    public final void n(rl1 rl1Var, int i, int i2) {
-    }
-
-    @Override // ol1
-    public final void r(rl1 rl1Var, TLRPC.Document document, TLRPC.VideoSize videoSize) {
-    }
-
-    @Override // ol1
-    public final void y(rl1 rl1Var, TLRPC.ReactionCount reactionCount, boolean z, float f, float f2) {
+    @Override // android.hardware.SensorEventListener
+    public final void onAccuracyChanged(Sensor sensor, int i) {
     }
 }

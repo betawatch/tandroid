@@ -1,32 +1,31 @@
 // default package
 
-import android.animation.ValueAnimator;
-
-/* compiled from: r8-map-id-f62e236920763c998eb624a0ee24bec0d616b5d14d253ce5ce80e1d3a8d76c43 */
+/* compiled from: r8-map-id-a1fbd2bd6d1f506293aad2a8b3024b9d8b92e90e827b38a0958e3a1a37fff2c9 */
 /* loaded from: classes2.dex */
-public final /* synthetic */ class hv1 implements ValueAnimator.AnimatorUpdateListener {
-    public final /* synthetic */ byte a;
-    public final /* synthetic */ tk7 b;
+public final class hv1 extends j11 {
+    public final /* synthetic */ ld2 d;
+    public final /* synthetic */ lv1 e;
 
-    public /* synthetic */ hv1(tk7 tk7Var, byte b) {
-        this.a = b;
-        this.b = tk7Var;
+    public hv1(lv1 lv1Var, ld2 ld2Var) {
+        this.e = lv1Var;
+        this.d = ld2Var;
     }
 
-    @Override // android.animation.ValueAnimator.AnimatorUpdateListener
-    public final void onAnimationUpdate(ValueAnimator valueAnimator) {
-        byte b = this.a;
-        tk7 tk7Var = this.b;
-        switch (b) {
-            case 0:
-                tk7Var.q(((Float) valueAnimator.getAnimatedValue()).floatValue());
-                break;
-            case 1:
-                tk7Var.q(((Float) valueAnimator.getAnimatedValue()).floatValue());
-                break;
-            default:
-                tk7Var.q(((Float) valueAnimator.getAnimatedValue()).floatValue());
-                break;
+    @Override // j11
+    public final void c(boolean z) {
+        if (z) {
+            return;
         }
+        ol.e3(new aq1(this.e.a, (byte) 7), 250L);
+    }
+
+    @Override // j11
+    public final void d() {
+        bw1 bw1Var = this.e.a;
+        ld2 ld2Var = this.d;
+        bw1Var.pc = ld2Var.getMessageObject().e1();
+        bw1Var.qc = 2;
+        bw1Var.rc = null;
+        ld2Var.invalidate();
     }
 }

@@ -1,18 +1,18 @@
 // default package
 
-/* compiled from: r8-map-id-f62e236920763c998eb624a0ee24bec0d616b5d14d253ce5ce80e1d3a8d76c43 */
-/* loaded from: classes.dex */
-public final class o67 {
-    public final gu4 a;
-    public final yq2 b;
-    public final h5b c;
-    public final qy2 d;
+import android.widget.PopupWindow;
 
-    public o67(gu4 gu4Var, yq2 yq2Var, h5b h5bVar, qy2 qy2Var) {
-        qy2Var.getClass();
-        this.a = gu4Var;
-        this.b = yq2Var;
-        this.c = h5bVar;
-        this.d = qy2Var;
+/* compiled from: r8-map-id-a1fbd2bd6d1f506293aad2a8b3024b9d8b92e90e827b38a0958e3a1a37fff2c9 */
+/* loaded from: classes.dex */
+public final class o67 implements PopupWindow.OnDismissListener {
+    public final /* synthetic */ q67 a;
+
+    public o67(q67 q67Var) {
+        this.a = q67Var;
+    }
+
+    @Override // android.widget.PopupWindow.OnDismissListener
+    public final void onDismiss() {
+        this.a.c();
     }
 }

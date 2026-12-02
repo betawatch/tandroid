@@ -1,46 +1,6 @@
 // default package
 
-import java.util.ArrayList;
-import org.telegram.tgnet.TLRPC;
-
-/* compiled from: r8-map-id-f62e236920763c998eb624a0ee24bec0d616b5d14d253ce5ce80e1d3a8d76c43 */
-/* loaded from: classes2.dex */
-public final class dbc implements s9b {
-    public final /* synthetic */ TLRPC.InputStickerSet a;
-    public final /* synthetic */ ibc b;
-
-    public dbc(ibc ibcVar, TLRPC.InputStickerSet inputStickerSet) {
-        this.b = ibcVar;
-        this.a = inputStickerSet;
-    }
-
-    @Override // s9b
-    public final void a() {
-        ibc ibcVar = this.b;
-        cc9 adapter = ibcVar.n.getAdapter();
-        hbc hbcVar = ibcVar.s;
-        TLRPC.InputStickerSet inputStickerSet = this.a;
-        int i = 0;
-        if (adapter == hbcVar) {
-            while (i < hbcVar.e.size()) {
-                TLRPC.StickerSetCovered stickerSetCovered = (TLRPC.StickerSetCovered) hbcVar.e.get(i);
-                if (stickerSetCovered.set.id == inputStickerSet.id) {
-                    hbcVar.F(stickerSetCovered, null);
-                    return;
-                }
-                i++;
-            }
-            return;
-        }
-        bab babVar = ibcVar.w;
-        ArrayList arrayList = babVar.F;
-        while (i < arrayList.size()) {
-            TLRPC.StickerSetCovered stickerSetCovered2 = (TLRPC.StickerSetCovered) arrayList.get(i);
-            if (stickerSetCovered2.set.id == inputStickerSet.id) {
-                babVar.F(stickerSetCovered2, null);
-                return;
-            }
-            i++;
-        }
-    }
+/* compiled from: r8-map-id-a1fbd2bd6d1f506293aad2a8b3024b9d8b92e90e827b38a0958e3a1a37fff2c9 */
+/* loaded from: classes.dex */
+public interface dbc {
 }

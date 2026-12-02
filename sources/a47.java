@@ -1,53 +1,38 @@
 // default package
 
-import org.telegram.tgnet.RequestDelegate;
-import org.telegram.tgnet.TLObject;
-import org.telegram.tgnet.TLRPC;
-import org.telegram.tgnet.tl.TL_stars;
+import android.util.Pair;
 
-/* compiled from: r8-map-id-f62e236920763c998eb624a0ee24bec0d616b5d14d253ce5ce80e1d3a8d76c43 */
-/* loaded from: classes2.dex */
-public final /* synthetic */ class a47 implements RequestDelegate {
-    public final /* synthetic */ byte a = 0;
-    public final /* synthetic */ boolean b;
-    public final /* synthetic */ boolean c;
-    public final /* synthetic */ Object d;
-    public final /* synthetic */ Object e;
-    public final /* synthetic */ Object f;
+/* compiled from: r8-map-id-a1fbd2bd6d1f506293aad2a8b3024b9d8b92e90e827b38a0958e3a1a37fff2c9 */
+/* loaded from: classes.dex */
+public final /* synthetic */ class a47 implements Runnable {
+    public final /* synthetic */ byte a;
+    public final /* synthetic */ c47 b;
+    public final /* synthetic */ Pair c;
+    public final /* synthetic */ je6 d;
+    public final /* synthetic */ gx6 e;
 
-    public /* synthetic */ a47(i47 i47Var, boolean z, z37 z37Var, String str, boolean z2) {
-        this.d = i47Var;
-        this.b = z;
-        this.e = z37Var;
-        this.f = str;
-        this.c = z2;
+    public /* synthetic */ a47(c47 c47Var, Pair pair, je6 je6Var, gx6 gx6Var, byte b) {
+        this.a = b;
+        this.b = c47Var;
+        this.c = pair;
+        this.d = je6Var;
+        this.e = gx6Var;
     }
 
-    @Override // org.telegram.tgnet.RequestDelegate
-    public final void run(TLObject tLObject, TLRPC.TL_error tL_error) {
+    @Override // java.lang.Runnable
+    public final void run() {
         byte b = this.a;
-        Object obj = this.f;
-        Object obj2 = this.e;
-        Object obj3 = this.d;
+        gx6 gx6Var = this.e;
+        je6 je6Var = this.d;
+        Pair pair = this.c;
+        c47 c47Var = this.b;
         switch (b) {
             case 0:
-                i47 i47Var = (i47) obj3;
-                i47Var.getClass();
-                gl.d3(new hu6(i47Var, this.b, (z37) obj2, (String) obj, tL_error, tLObject, this.c));
+                c47Var.b.i.s(((Integer) pair.first).intValue(), (s37) pair.second, je6Var, gx6Var);
                 break;
             default:
-                xza xzaVar = (xza) obj3;
-                xzaVar.getClass();
-                gl.d3(new hu6(xzaVar, tLObject, this.b, (TLRPC.Document) obj2, this.c, tL_error, (TL_stars.saveStarGift) obj));
+                c47Var.b.i.u(((Integer) pair.first).intValue(), (s37) pair.second, je6Var, gx6Var);
                 break;
         }
-    }
-
-    public /* synthetic */ a47(xza xzaVar, boolean z, TLRPC.Document document, boolean z2, TL_stars.saveStarGift savestargift) {
-        this.d = xzaVar;
-        this.b = z;
-        this.e = document;
-        this.c = z2;
-        this.f = savestargift;
     }
 }

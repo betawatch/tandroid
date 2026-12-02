@@ -1,52 +1,63 @@
 // default package
 
-import android.animation.Animator;
-import android.animation.AnimatorListenerAdapter;
-import android.animation.AnimatorSet;
+import android.os.Build;
+import android.os.VibrationEffect;
+import android.os.Vibrator;
+import org.telegram.messenger.a;
 
-/* compiled from: r8-map-id-f62e236920763c998eb624a0ee24bec0d616b5d14d253ce5ce80e1d3a8d76c43 */
-/* loaded from: classes2.dex */
-public final class vx0 extends AnimatorListenerAdapter {
-    public final /* synthetic */ byte a;
-    public final /* synthetic */ wx0 b;
+/* compiled from: r8-map-id-a1fbd2bd6d1f506293aad2a8b3024b9d8b92e90e827b38a0958e3a1a37fff2c9 */
+/* loaded from: classes.dex */
+public enum vx0 {
+    e(new long[]{7}, new int[]{65}, new long[]{60}),
+    f(new long[]{7}, new int[]{es7.a2}, new long[]{70}),
+    h(new long[]{7}, new int[]{es7.d4}, new long[]{80}),
+    n(new long[]{3}, new int[]{es7.B3}, new long[]{50}),
+    r(new long[]{10}, new int[]{es7.E2}, new long[]{55}),
+    s(new long[]{14, 48, 14, 48, 14, 48, 20}, new int[]{es7.d3, 0, es7.d3, 0, es7.d4, 0, es7.a2}, new long[]{40, 60, 40, 60, 65, 60, 40}),
+    w(new long[]{14, 65, 14}, new int[]{es7.E2, 0, es7.d4}, new long[]{50, 60, 65}),
+    x(new long[]{14, 64, 14}, new int[]{es7.B3, 0, es7.E2}, new long[]{65, 60, 40}),
+    y(new long[]{1}, new int[]{65}, new long[]{30}),
+    E(new long[]{30, 10, 150, 10}, new int[]{0, 100, 0, 100}, new long[]{40, 60, 40, 60, 65, 60, 40});
 
-    public /* synthetic */ vx0(wx0 wx0Var, byte b) {
-        this.a = b;
-        this.b = wx0Var;
+    public final long[] a;
+    public final int[] b;
+    public final long[] c;
+    public Object d;
+
+    vx0(long[] jArr, int[] iArr, long[] jArr2) {
+        this.a = jArr;
+        this.b = iArr;
+        this.c = jArr2;
     }
 
-    @Override // android.animation.AnimatorListenerAdapter, android.animation.Animator.AnimatorListener
-    public final void onAnimationEnd(Animator animator) {
-        byte b = this.a;
-        wx0 wx0Var = this.b;
-        switch (b) {
-            case 0:
-                AnimatorSet animatorSet = wx0Var.h;
-                if (animatorSet != null && animatorSet.equals(animator)) {
-                    wx0Var.h = null;
-                }
-                or7.e().k(100, 512);
-                break;
-            case 1:
-                wx0Var.E = 0.0f;
-                yx0 yx0Var = wx0Var.H;
-                yx0Var.b.setTranslationX(0.0f);
-                yx0Var.c.invalidate();
-                break;
-            case 2:
-                yx0 yx0Var2 = wx0Var.H;
-                yx0Var2.M0 = true;
-                yx0Var2.b.setTranslationX(wx0Var.getMeasuredWidth());
-                yx0Var2.dismiss();
-                yx0Var2.c.invalidate();
-                break;
-            default:
-                yx0 yx0Var3 = wx0Var.H;
-                yx0Var3.b.setTranslationY(0.0f);
-                yx0Var3.b0();
-                yx0Var3.j0(yx0Var3.b.getTranslationY());
-                wx0Var.invalidate();
-                break;
+    public final void a() {
+        long[] jArr = this.c;
+        if (Build.VERSION.SDK_INT < 26) {
+            Vibrator vibrator = ol.J;
+            if (vibrator == null) {
+                vibrator = (Vibrator) a.b.getSystemService("vibrator");
+                ol.J = vibrator;
+            }
+            vibrator.vibrate(jArr, -1);
+            return;
         }
+        Vibrator vibrator2 = ol.J;
+        if (vibrator2 == null) {
+            vibrator2 = (Vibrator) a.b.getSystemService("vibrator");
+            ol.J = vibrator2;
+        }
+        Vibrator vibrator3 = vibrator2;
+        if (this.d == null) {
+            if (vibrator3 == null) {
+                vibrator3 = (Vibrator) a.b.getSystemService("vibrator");
+                ol.J = vibrator3;
+            }
+            if (vibrator3.hasAmplitudeControl()) {
+                this.d = VibrationEffect.createWaveform(this.a, this.b, -1);
+            } else {
+                this.d = VibrationEffect.createWaveform(jArr, -1);
+            }
+        }
+        vibrator2.vibrate((VibrationEffect) this.d);
     }
 }

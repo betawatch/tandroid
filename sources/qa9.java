@@ -1,110 +1,23 @@
 // default package
 
-import android.os.Bundle;
-import java.lang.reflect.Constructor;
-import java.util.ArrayList;
-import java.util.HashSet;
-import java.util.Iterator;
-import java.util.LinkedHashMap;
+import android.animation.Animator;
+import android.animation.AnimatorListenerAdapter;
 
-/* compiled from: r8-map-id-f62e236920763c998eb624a0ee24bec0d616b5d14d253ce5ce80e1d3a8d76c43 */
-/* loaded from: classes.dex */
-public final class qa9 implements h66 {
-    public final /* synthetic */ byte a;
-    public final Object b;
+/* compiled from: r8-map-id-a1fbd2bd6d1f506293aad2a8b3024b9d8b92e90e827b38a0958e3a1a37fff2c9 */
+/* loaded from: classes2.dex */
+public final class qa9 extends AnimatorListenerAdapter {
+    public final /* synthetic */ pa9 a;
+    public final /* synthetic */ ra9 b;
 
-    public /* synthetic */ qa9(Object obj, byte b) {
-        this.a = b;
-        this.b = obj;
+    public qa9(ra9 ra9Var, pa9 pa9Var) {
+        this.b = ra9Var;
+        this.a = pa9Var;
     }
 
-    @Override // h66
-    public final void b(k66 k66Var, a66 a66Var) {
-        byte b = this.a;
-        Object obj = this.b;
-        switch (b) {
-            case 0:
-                py9 py9Var = (py9) obj;
-                if (a66Var != a66.ON_CREATE) {
-                    h27.c("Next event must be ON_CREATE");
-                    return;
-                }
-                k66Var.m().b(this);
-                Bundle c = py9Var.g().c("androidx.savedstate.Restarter");
-                if (c != null) {
-                    ArrayList<String> stringArrayList = c.getStringArrayList("classes_to_restore");
-                    if (stringArrayList == null) {
-                        rmb.g("Bundle with restored state for the component \"androidx.savedstate.Restarter\" must contain list of strings by the key \"classes_to_restore\"");
-                        return;
-                    }
-                    int size = stringArrayList.size();
-                    int i = 0;
-                    while (i < size) {
-                        String str = stringArrayList.get(i);
-                        i++;
-                        String str2 = str;
-                        try {
-                            Class<? extends U> asSubclass = Class.forName(str2, false, qa9.class.getClassLoader()).asSubclass(ny9.class);
-                            asSubclass.getClass();
-                            try {
-                                Constructor declaredConstructor = asSubclass.getDeclaredConstructor(null);
-                                declaredConstructor.setAccessible(true);
-                                try {
-                                    Object newInstance = declaredConstructor.newInstance(null);
-                                    newInstance.getClass();
-                                    if (!(py9Var instanceof zmc)) {
-                                        rmb.g("Internal error: OnRecreation should be registered only on components that implement ViewModelStoreOwner");
-                                        return;
-                                    }
-                                    ymc f = ((zmc) py9Var).f();
-                                    no g = py9Var.g();
-                                    f.getClass();
-                                    LinkedHashMap linkedHashMap = f.a;
-                                    Iterator it = new HashSet(linkedHashMap.keySet()).iterator();
-                                    while (it.hasNext()) {
-                                        String str3 = (String) it.next();
-                                        str3.getClass();
-                                        umc umcVar = (umc) linkedHashMap.get(str3);
-                                        umcVar.getClass();
-                                        cye.a(umcVar, g, py9Var.m());
-                                    }
-                                    if (!new HashSet(linkedHashMap.keySet()).isEmpty()) {
-                                        g.g();
-                                    }
-                                } catch (Exception e) {
-                                    nic.g(m00.i("Failed to instantiate ", str2), e);
-                                    return;
-                                }
-                            } catch (NoSuchMethodException e2) {
-                                throw new IllegalStateException("Class " + asSubclass.getSimpleName() + " must have default constructor in order to be automatically recreated", e2);
-                            }
-                        } catch (ClassNotFoundException e3) {
-                            nic.g(rw6.o("Class ", str2, " wasn't found"), e3);
-                            return;
-                        }
-                    }
-                    return;
-                }
-                return;
-            case 1:
-                tw4[] tw4VarArr = (tw4[]) obj;
-                if (tw4VarArr.length > 0) {
-                    tw4 tw4Var = tw4VarArr[0];
-                    throw null;
-                }
-                if (tw4VarArr.length <= 0) {
-                    return;
-                }
-                tw4 tw4Var2 = tw4VarArr[0];
-                throw null;
-            default:
-                if (a66Var == a66.ON_CREATE) {
-                    k66Var.m().b(this);
-                    ((ky9) obj).a();
-                    return;
-                } else {
-                    throw new IllegalStateException(("Next event must be ON_CREATE, it was " + a66Var).toString());
-                }
-        }
+    @Override // android.animation.AnimatorListenerAdapter, android.animation.Animator.AnimatorListener
+    public final void onAnimationEnd(Animator animator) {
+        pa9 pa9Var = this.a;
+        pa9Var.setLayerType(0, null);
+        this.b.d.removeView(pa9Var);
     }
 }

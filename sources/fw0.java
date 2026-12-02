@@ -1,46 +1,66 @@
 // default package
 
-import android.animation.ValueAnimator;
-import android.graphics.Paint;
+import android.view.KeyEvent;
+import android.view.View;
+import android.webkit.JsPromptResult;
+import android.widget.TextView;
 
-/* compiled from: r8-map-id-f62e236920763c998eb624a0ee24bec0d616b5d14d253ce5ce80e1d3a8d76c43 */
-/* loaded from: classes3.dex */
-public final /* synthetic */ class fw0 implements ValueAnimator.AnimatorUpdateListener {
+/* compiled from: r8-map-id-a1fbd2bd6d1f506293aad2a8b3024b9d8b92e90e827b38a0958e3a1a37fff2c9 */
+/* loaded from: classes2.dex */
+public final class fw0 implements TextView.OnEditorActionListener {
     public final /* synthetic */ byte a;
-    public final /* synthetic */ ix0 b;
-    public final /* synthetic */ int c;
-    public final /* synthetic */ int d;
+    public final /* synthetic */ Object b;
+    public final /* synthetic */ Object c;
+    public final /* synthetic */ Object d;
+    public final /* synthetic */ Object e;
 
-    public /* synthetic */ fw0(ix0 ix0Var, int i, int i2, byte b) {
+    public /* synthetic */ fw0(Object obj, Object obj2, Object obj3, Object obj4, byte b) {
         this.a = b;
-        this.b = ix0Var;
-        this.c = i;
-        this.d = i2;
+        this.b = obj;
+        this.c = obj2;
+        this.d = obj3;
+        this.e = obj4;
     }
 
-    @Override // android.animation.ValueAnimator.AnimatorUpdateListener
-    public final void onAnimationUpdate(ValueAnimator valueAnimator) {
+    @Override // android.widget.TextView.OnEditorActionListener
+    public final boolean onEditorAction(TextView textView, int i, KeyEvent keyEvent) {
         byte b = this.a;
-        int i = this.d;
-        int i2 = this.c;
-        ix0 ix0Var = this.b;
+        Object obj = this.e;
+        Object obj2 = this.d;
+        Object obj3 = this.c;
+        Object obj4 = this.b;
         switch (b) {
             case 0:
-                Paint paint = ix0Var.R;
-                paint.setColor(yn2.f(((Float) valueAnimator.getAnimatedValue()).floatValue(), i2, i));
-                ix0Var.F();
-                ix0Var.f.invalidate();
-                bw bwVar = ix0Var.Z0;
-                if (bwVar != null) {
-                    bwVar.b(gl.B(paint.getColor()) <= 0.721f, false);
-                    ix0Var.Z0.setBackgroundColor(paint.getColor());
+                if (i != 6) {
+                    return false;
                 }
-                ix0Var.K();
-                break;
+                boolean[] zArr = (boolean[]) obj4;
+                if (!zArr[0]) {
+                    zArr[0] = true;
+                    ((JsPromptResult) obj3).confirm(((zv3) obj2).getText().toString());
+                    ((pd) obj).dismiss();
+                }
+                return true;
             default:
-                ix0Var.T = yn2.f(((Float) valueAnimator.getAnimatedValue()).floatValue(), i2, i);
-                ix0Var.i();
-                break;
+                zy8 zy8Var = (zy8) obj4;
+                if (i != 6) {
+                    return false;
+                }
+                String obj5 = zy8Var.getText().toString();
+                if (obj5.length() <= 0 || obj5.length() > 12) {
+                    ol.A3(zy8Var);
+                } else {
+                    ((qic) obj3).a(obj5);
+                    pd pdVar = ((pd[]) obj2)[0];
+                    if (pdVar != null) {
+                        pdVar.dismiss();
+                    }
+                    View view = (View) obj;
+                    if (view != null) {
+                        view.requestFocus();
+                    }
+                }
+                return true;
         }
     }
 }

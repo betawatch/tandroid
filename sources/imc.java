@@ -1,24 +1,47 @@
 // default package
 
-import android.view.View;
-import android.view.WindowInsets;
-
-/* compiled from: r8-map-id-f62e236920763c998eb624a0ee24bec0d616b5d14d253ce5ce80e1d3a8d76c43 */
+/* compiled from: r8-map-id-a1fbd2bd6d1f506293aad2a8b3024b9d8b92e90e827b38a0958e3a1a37fff2c9 */
 /* loaded from: classes.dex */
-public abstract class imc {
-    public static f8d a(View view) {
-        WindowInsets rootWindowInsets = view.getRootWindowInsets();
-        if (rootWindowInsets == null) {
-            return null;
-        }
-        f8d h = f8d.h(null, rootWindowInsets);
-        c8d c8dVar = h.a;
-        c8dVar.r(h);
-        c8dVar.d(view.getRootView());
-        return h;
+public final class imc {
+    public static final imc d = new imc(0, 0);
+    public static final String e;
+    public static final String f;
+    public static final String g;
+    public final int a;
+    public final int b;
+    public final float c;
+
+    static {
+        String str = hic.a;
+        e = "0";
+        f = "1";
+        g = "3";
     }
 
-    public static void b(View view, int i, int i2) {
-        view.setScrollIndicators(i, i2);
+    public imc(float f2, int i, int i2) {
+        this.a = i;
+        this.b = i2;
+        this.c = f2;
+    }
+
+    public final boolean equals(Object obj) {
+        if (this == obj) {
+            return true;
+        }
+        if (obj instanceof imc) {
+            imc imcVar = (imc) obj;
+            if (this.a == imcVar.a && this.b == imcVar.b && this.c == imcVar.c) {
+                return true;
+            }
+        }
+        return false;
+    }
+
+    public final int hashCode() {
+        return Float.floatToRawIntBits(this.c) + ((((es7.t3 + this.a) * 31) + this.b) * 31);
+    }
+
+    public imc(int i, int i2) {
+        this(1.0f, i, i2);
     }
 }

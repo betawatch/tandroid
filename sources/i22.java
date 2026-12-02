@@ -1,71 +1,83 @@
 // default package
 
-import android.content.Context;
-import android.graphics.Canvas;
-import android.view.View;
-import java.util.WeakHashMap;
+import android.text.Editable;
+import java.util.ArrayList;
+import java.util.HashMap;
+import org.telegram.tgnet.TLRPC;
 
-/* compiled from: r8-map-id-f62e236920763c998eb624a0ee24bec0d616b5d14d253ce5ce80e1d3a8d76c43 */
-/* loaded from: classes3.dex */
-public final class i22 extends View {
-    public final int a;
-    public final d73 b;
-    public final c45 c;
-    public final c45 d;
-    public int e;
-    public int f;
+/* compiled from: r8-map-id-a1fbd2bd6d1f506293aad2a8b3024b9d8b92e90e827b38a0958e3a1a37fff2c9 */
+/* loaded from: classes2.dex */
+public final class i22 implements ie8 {
+    public boolean a;
+    public final /* synthetic */ HashMap b;
+    public final /* synthetic */ ArrayList c;
+    public final /* synthetic */ w22 d;
 
-    public i22(Context context, int i, d73 d73Var) {
-        super(context);
-        this.c = new c45(2);
-        this.d = new c45(2);
-        this.e = -1;
-        this.f = -1;
-        this.b = d73Var;
-        this.a = i;
+    public i22(w22 w22Var, HashMap hashMap, ArrayList arrayList) {
+        this.d = w22Var;
+        this.b = hashMap;
+        this.c = arrayList;
     }
 
-    private int getStatusBarInset() {
-        WeakHashMap weakHashMap = pmc.a;
-        f8d a = imc.a(this);
-        return a != null ? gl.I0(a, false).b : gl.m;
+    @Override // ie8
+    public final boolean d() {
+        return true;
     }
 
-    public final void a() {
-        int width = getWidth();
-        int statusBarInset = getStatusBarInset();
-        if (width == this.e && statusBarInset == this.f) {
+    @Override // ie8
+    public final void s(int i, boolean z, boolean z2) {
+        if (z) {
             return;
         }
-        this.e = width;
-        this.f = statusBarInset;
-        int M = gl.M(12.0f) + statusBarInset;
-        c45 c45Var = this.c;
-        c45Var.c(M, 0);
-        c45Var.setBounds(0, 0, width, gl.M(52.0f) + statusBarInset);
-        c45 c45Var2 = this.d;
-        c45Var2.c(statusBarInset / 3, 0);
-        c45Var2.setBounds(0, 0, width, statusBarInset);
+        HashMap hashMap = this.b;
+        if (hashMap.isEmpty() || this.a) {
+            return;
+        }
+        this.a = true;
+        ArrayList arrayList = new ArrayList();
+        int i2 = 0;
+        while (true) {
+            ArrayList arrayList2 = this.c;
+            if (i2 >= arrayList2.size()) {
+                ((bw1) this.d.k1).v6(i, arrayList, z2);
+                return;
+            }
+            Object obj = hashMap.get(arrayList2.get(i2));
+            cda cdaVar = new cda();
+            arrayList.add(cdaVar);
+            ps6 ps6Var = (ps6) obj;
+            String str = ps6Var.h;
+            if (str != null) {
+                cdaVar.c = str;
+            } else {
+                cdaVar.l = ps6Var;
+            }
+            cdaVar.e = ps6Var.c;
+            cdaVar.k = ps6Var.s;
+            CharSequence charSequence = ps6Var.I;
+            cdaVar.d = charSequence != null ? charSequence.toString() : null;
+            cdaVar.i = ps6Var.n;
+            cdaVar.j = ps6Var.r;
+            cdaVar.h = ps6Var.x;
+            TLRPC.BotInlineResult botInlineResult = ps6Var.N;
+            if (botInlineResult != null && ps6Var.H) {
+                cdaVar.m = botInlineResult;
+                cdaVar.n = ps6Var.O;
+            }
+            System.currentTimeMillis();
+            i2++;
+        }
     }
 
-    @Override // android.view.View
-    public final void onDraw(Canvas canvas) {
-        a();
-        int i = this.a;
-        d73 d73Var = this.b;
-        int p1 = etb.p1(0.5f, etb.v0(i, d73Var));
-        c45 c45Var = this.c;
-        c45Var.b(p1);
-        c45Var.draw(canvas);
-        int p12 = etb.p1(0.95f, etb.v0(i, d73Var));
-        c45 c45Var2 = this.d;
-        c45Var2.b(p12);
-        c45Var2.draw(canvas);
+    @Override // ie8
+    public final void b() {
     }
 
-    @Override // android.view.View
-    public final void onSizeChanged(int i, int i2, int i3, int i4) {
-        super.onSizeChanged(i, i2, i3, i4);
-        a();
+    @Override // ie8
+    public final void j(Editable editable) {
+    }
+
+    @Override // ie8
+    public final void q() {
     }
 }

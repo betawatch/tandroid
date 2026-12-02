@@ -1,31 +1,36 @@
 // default package
 
-import android.widget.FrameLayout;
-
-/* compiled from: r8-map-id-f62e236920763c998eb624a0ee24bec0d616b5d14d253ce5ce80e1d3a8d76c43 */
+/* compiled from: r8-map-id-a1fbd2bd6d1f506293aad2a8b3024b9d8b92e90e827b38a0958e3a1a37fff2c9 */
 /* loaded from: classes2.dex */
-public interface sc1 {
-    long D();
+public final /* synthetic */ class sc1 implements Runnable {
+    public final /* synthetic */ byte a;
+    public final /* synthetic */ tc1 b;
+    public final /* synthetic */ boolean c;
 
-    void F(yc1 yc1Var);
+    public /* synthetic */ sc1(tc1 tc1Var, boolean z, byte b) {
+        this.a = b;
+        this.b = tc1Var;
+        this.c = z;
+    }
 
-    void H(long j);
-
-    void K(o54 o54Var);
-
-    void f(boolean z);
-
-    FrameLayout j();
-
-    atb l();
-
-    yc1 m();
-
-    yc1 p();
-
-    long q();
-
-    FrameLayout t();
-
-    long y();
+    @Override // java.lang.Runnable
+    public final void run() {
+        byte b = this.a;
+        boolean z = this.c;
+        tc1 tc1Var = this.b;
+        switch (b) {
+            case 0:
+                if (!z) {
+                    tc1Var.V0.setVisibility(8);
+                    break;
+                }
+                break;
+            default:
+                if (!z) {
+                    tc1Var.Z0.setVisibility(8);
+                    break;
+                }
+                break;
+        }
+    }
 }

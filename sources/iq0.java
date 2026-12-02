@@ -1,105 +1,146 @@
 // default package
 
-import android.content.Context;
-import android.graphics.Canvas;
-import android.graphics.ColorFilter;
-import android.graphics.CornerPathEffect;
-import android.graphics.Paint;
-import android.graphics.Path;
-import android.graphics.Rect;
-import android.graphics.drawable.Drawable;
-import org.telegram.messenger.beta.R;
+import android.app.DownloadManager;
+import android.database.Cursor;
+import android.net.Uri;
+import android.os.Environment;
+import android.text.TextUtils;
+import android.util.Pair;
+import java.io.File;
+import org.json.JSONObject;
+import org.telegram.tgnet.TLRPC;
 
-/* compiled from: r8-map-id-f62e236920763c998eb624a0ee24bec0d616b5d14d253ce5ce80e1d3a8d76c43 */
+/* compiled from: r8-map-id-a1fbd2bd6d1f506293aad2a8b3024b9d8b92e90e827b38a0958e3a1a37fff2c9 */
 /* loaded from: classes3.dex */
-public final class iq0 extends Drawable {
-    public final long a;
-    public final Drawable b;
-    public final Paint c;
-    private final Path d;
-    public boolean e;
-    public final lm f;
+public final class iq0 {
+    public Long a;
+    public final String b;
+    public final String c;
+    public File d;
+    public final String e;
+    public long f;
+    public long g;
+    public boolean h;
+    public boolean i;
+    public long j;
+    public boolean k;
+    public boolean l;
+    public final Runnable m = new e00(this, 22);
+    public final /* synthetic */ jq0 n;
 
-    public iq0(Context context) {
-        Paint paint = new Paint(1);
-        this.c = paint;
-        Path path = new Path();
-        this.d = path;
-        this.e = false;
-        this.f = new lm(new rz(this, (byte) 24), 420L, q53.h, 0);
-        this.a = System.currentTimeMillis();
-        this.b = m00.e(context, R.drawable.ic_ab_other);
-        paint.setPathEffect(new CornerPathEffect(gl.M(1.0f)));
-        path.rewind();
-        path.moveTo(-gl.O(1.33f), gl.O(0.16f));
-        path.lineTo(-gl.O(1.33f), -gl.O(3.5f));
-        path.lineTo(gl.O(1.33f), -gl.O(3.5f));
-        path.lineTo(gl.O(1.33f), gl.O(0.16f));
-        path.lineTo(gl.O(3.5f), gl.O(0.16f));
-        path.lineTo(0.0f, gl.O(3.5f));
-        path.lineTo(-gl.O(3.5f), gl.O(0.16f));
-        path.close();
+    public iq0(jq0 jq0Var, String str, String str2) {
+        this.n = jq0Var;
+        this.b = str;
+        this.c = str2;
+        TLRPC.User X1 = zg7.s1(jq0Var.b).X1(Long.valueOf(jq0Var.c));
+        DownloadManager.Request request = new DownloadManager.Request(Uri.parse(str));
+        request.setTitle(mhc.r(X1));
+        request.setDescription(TextUtils.isEmpty(str2) ? "Downloading file..." : jg4.y("Downloading ", str2, "..."));
+        request.setNotificationVisibility(0);
+        request.setDestinationInExternalPublicDir(Environment.DIRECTORY_DOWNLOADS, str2);
+        this.a = Long.valueOf(jq0Var.d.enqueue(request));
     }
 
-    @Override // android.graphics.drawable.Drawable
-    public final void draw(Canvas canvas) {
-        Rect bounds = getBounds();
-        Drawable drawable = this.b;
-        drawable.setBounds(bounds);
-        drawable.draw(canvas);
-        float d = this.f.d(this.e);
-        if (d > 0.0f) {
-            canvas.save();
-            canvas.translate(getBounds().centerX(), getBounds().centerY());
-            canvas.translate(-gl.O(8.166f), gl.O(5.0f));
-            float f = (d * 0.5f) + 0.5f;
-            canvas.scale(f, f);
-            int p1 = etb.p1(0.4f, -1);
-            Paint paint = this.c;
-            paint.setColor(p1);
-            canvas.drawPath(this.d, paint);
-            float currentTimeMillis = ((System.currentTimeMillis() - this.a) % 450) / 450.0f;
-            float f2 = 0.5f + currentTimeMillis;
-            canvas.save();
-            canvas.clipRect(-gl.M(5.0f), gl.S1(-gl.O(3.5f), gl.O(3.5f), currentTimeMillis), gl.M(5.0f), gl.S1(-gl.O(3.5f), gl.O(3.5f), f2));
-            paint.setColor(etb.p1(1.0f, -1));
-            canvas.drawPath(this.d, paint);
-            canvas.restore();
-            if (f2 > 1.0f) {
-                canvas.save();
-                canvas.clipRect(-gl.M(5.0f), gl.S1(-gl.O(3.5f), gl.O(3.5f), 0.0f), gl.M(5.0f), gl.S1(-gl.O(3.5f), gl.O(3.5f), f2 - 1.0f));
-                paint.setColor(etb.p1(1.0f, -1));
-                canvas.drawPath(this.d, paint);
-                canvas.restore();
+    public final void a() {
+        jq0 jq0Var = this.n;
+        jq0Var.getClass();
+        this.i = true;
+        Long l = this.a;
+        if (l != null) {
+            jq0Var.d.remove(l.longValue());
+            this.a = null;
+        }
+        jq0Var.e.remove(this);
+        jq0Var.e();
+    }
+
+    public final Pair b() {
+        if (this.h) {
+            return new Pair(Long.valueOf(this.g), Long.valueOf(this.g));
+        }
+        if (this.a == null || this.i) {
+            return new Pair(Long.valueOf(this.f), Long.valueOf(this.g));
+        }
+        if (System.currentTimeMillis() - this.j < 150) {
+            return new Pair(Long.valueOf(this.f), Long.valueOf(this.g));
+        }
+        d();
+        return new Pair(Long.valueOf(this.f), Long.valueOf(this.g));
+    }
+
+    public final boolean c() {
+        return (this.h || this.a == null) ? false : true;
+    }
+
+    /* JADX WARN: Code restructure failed: missing block: B:34:0x00a7, code lost:
+    
+        if (0 == 0) goto L29;
+     */
+    /*
+        Code decompiled incorrectly, please refer to instructions dump.
+    */
+    public final void d() {
+        jq0 jq0Var = this.n;
+        if (this.h || this.i) {
+            return;
+        }
+        Runnable runnable = this.m;
+        ol.r(runnable);
+        this.j = System.currentTimeMillis();
+        DownloadManager.Query query = new DownloadManager.Query();
+        query.setFilterById(this.a.longValue());
+        Cursor cursor = null;
+        try {
+            try {
+                cursor = jq0Var.d.query(query);
+                if (cursor.moveToFirst()) {
+                    int i = cursor.getInt(cursor.getColumnIndex("status"));
+                    if (i == 8) {
+                        File file = new File(Uri.parse(cursor.getString(cursor.getColumnIndex("local_uri"))).getPath());
+                        this.d = file;
+                        this.h = true;
+                        long length = file.length();
+                        this.g = length;
+                        if (length <= 0) {
+                            a();
+                        }
+                        jq0Var.f();
+                    } else if (i == 16) {
+                        a();
+                        cursor.close();
+                        return;
+                    } else {
+                        this.f = cursor.getLong(cursor.getColumnIndex("bytes_so_far"));
+                        this.g = cursor.getLong(cursor.getColumnIndex("total_size"));
+                        ol.e3(runnable, 160L);
+                    }
+                } else if (!this.h) {
+                    a();
+                }
+            } catch (Exception e) {
+                ve4.g(e, true);
             }
-            canvas.restore();
-            invalidateSelf();
+            cursor.close();
+            jq0Var.e();
+        } catch (Throwable th) {
+            if (0 != 0) {
+                cursor.close();
+            }
+            throw th;
         }
     }
 
-    @Override // android.graphics.drawable.Drawable
-    public final int getIntrinsicHeight() {
-        return this.b.getIntrinsicHeight();
-    }
-
-    @Override // android.graphics.drawable.Drawable
-    public final int getIntrinsicWidth() {
-        return this.b.getIntrinsicWidth();
-    }
-
-    @Override // android.graphics.drawable.Drawable
-    public final int getOpacity() {
-        return -2;
-    }
-
-    @Override // android.graphics.drawable.Drawable
-    public final void setAlpha(int i) {
-        this.b.setAlpha(i);
-    }
-
-    @Override // android.graphics.drawable.Drawable
-    public final void setColorFilter(ColorFilter colorFilter) {
-        this.c.setColorFilter(colorFilter);
-        this.b.setColorFilter(colorFilter);
+    public iq0(jq0 jq0Var, JSONObject jSONObject) {
+        this.n = jq0Var;
+        this.b = jSONObject.optString("url");
+        this.c = jSONObject.optString("file_name");
+        this.g = jSONObject.optLong("size");
+        this.h = jSONObject.optBoolean("done");
+        this.e = jSONObject.optString("mime");
+        String optString = jSONObject.optString("path");
+        if (TextUtils.isEmpty(optString)) {
+            return;
+        }
+        this.d = new File(optString);
     }
 }

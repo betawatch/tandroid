@@ -1,53 +1,86 @@
 // default package
 
 import android.view.View;
-import org.telegram.tgnet.tl.TL_wallet;
+import java.util.Locale;
+import org.telegram.tgnet.TLRPC;
 
-/* compiled from: r8-map-id-f62e236920763c998eb624a0ee24bec0d616b5d14d253ce5ce80e1d3a8d76c43 */
+/* compiled from: r8-map-id-a1fbd2bd6d1f506293aad2a8b3024b9d8b92e90e827b38a0958e3a1a37fff2c9 */
 /* loaded from: classes3.dex */
-public final class kvc implements View.OnAttachStateChangeListener {
-    public final /* synthetic */ bj5 a;
-    public final /* synthetic */ TL_wallet.walletTransaction[] b;
-    public final /* synthetic */ jvc c;
-    public final /* synthetic */ int d;
-    public final /* synthetic */ ohc e;
-    public final /* synthetic */ wo7[] f;
-    public final /* synthetic */ String[] h;
-    public final /* synthetic */ boolean[] n;
+public final /* synthetic */ class kvc implements qic {
+    public final /* synthetic */ byte a;
+    public final /* synthetic */ ywc b;
 
-    public kvc(bj5 bj5Var, TL_wallet.walletTransaction[] wallettransactionArr, jvc jvcVar, int i, ohc ohcVar, wo7[] wo7VarArr, String[] strArr, boolean[] zArr) {
-        this.a = bj5Var;
-        this.b = wallettransactionArr;
-        this.c = jvcVar;
-        this.d = i;
-        this.e = ohcVar;
-        this.f = wo7VarArr;
-        this.h = strArr;
-        this.n = zArr;
+    public /* synthetic */ kvc(ywc ywcVar, byte b) {
+        this.a = b;
+        this.b = ywcVar;
     }
 
-    @Override // android.view.View.OnAttachStateChangeListener
-    public final void onViewAttachedToWindow(View view) {
-        this.a.a(this.b[0]);
-        jvc jvcVar = this.c;
-        if (jvcVar != null) {
-            int i = this.d;
-            or7.f(i).b(jvcVar, or7.c4);
-            or7.f(i).b(jvcVar, or7.d4);
-        }
-        ohc ohcVar = this.e;
-        if (ohcVar != null) {
-            this.f[0].n(new byb((Object) ohcVar, (Object) this.h, (Object) this.n, (byte) 27));
-        }
-    }
-
-    @Override // android.view.View.OnAttachStateChangeListener
-    public final void onViewDetachedFromWindow(View view) {
-        jvc jvcVar = this.c;
-        if (jvcVar != null) {
-            int i = this.d;
-            or7.f(i).n(jvcVar, or7.c4);
-            or7.f(i).n(jvcVar, or7.d4);
+    @Override // qic
+    public final void a(Object obj) {
+        byte b = this.a;
+        byte b2 = 9;
+        ywc ywcVar = this.b;
+        switch (b) {
+            case 0:
+                Boolean bool = (Boolean) obj;
+                ywcVar.J0.setClickable(!bool.booleanValue());
+                ywcVar.K0.setClickable(!bool.booleanValue());
+                if (bool.booleanValue()) {
+                    ywcVar.k0 = 1;
+                    ywcVar.x0.setPosition(1);
+                    ywcVar.x0.post(new gvc(ywcVar, b2));
+                    break;
+                }
+                break;
+            case 1:
+                ywcVar.q0 = ((String) obj).trim().toLowerCase(Locale.ROOT);
+                qfc[] qfcVarArr = ywcVar.z0;
+                qfc qfcVar = qfcVarArr[1];
+                if (qfcVar != null) {
+                    ywc.g1(qfcVar, true);
+                    qfcVarArr[1].z0(0);
+                    qfcVarArr[1].post(new gvc(ywcVar, b2));
+                    break;
+                }
+                break;
+            case 2:
+                float floatValue = ((Float) obj).floatValue();
+                if (ywcVar.I0 != floatValue) {
+                    ywcVar.I0 = floatValue;
+                    float x = cq1.x(floatValue, 0.6f, 1.0f, 0.0f);
+                    int i = 0;
+                    while (true) {
+                        int childCount = ywcVar.H0.getChildCount();
+                        lub lubVar = ywcVar.H0;
+                        if (i >= childCount) {
+                            lubVar.setImportantForAccessibility(floatValue != 0.0f ? 4 : 0);
+                            ywcVar.H0.requestLayout();
+                            break;
+                        } else {
+                            View childAt = lubVar.getChildAt(i);
+                            childAt.setAlpha(x);
+                            childAt.setPivotY(0.0f);
+                            childAt.setScaleY(1.0f - floatValue);
+                            i++;
+                        }
+                    }
+                }
+                break;
+            case 3:
+                ywcVar.H0((String) obj);
+                break;
+            default:
+                TLRPC.User user = (TLRPC.User) obj;
+                if (!ywcVar.isFinished) {
+                    if (user != null) {
+                        ywcVar.presentFragment(new k0d(user));
+                        break;
+                    } else {
+                        ol.d3(new gvc(ywcVar, (byte) 17));
+                        break;
+                    }
+                }
+                break;
         }
     }
 }

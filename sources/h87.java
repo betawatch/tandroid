@@ -1,31 +1,28 @@
 // default package
 
-import android.content.Context;
-import android.view.View;
+import org.telegram.tgnet.InputSerializedData;
+import org.telegram.tgnet.OutputSerializedData;
+import org.telegram.tgnet.TLRPC;
+import org.telegram.tgnet.tl.TL_stories;
 
-/* compiled from: r8-map-id-f62e236920763c998eb624a0ee24bec0d616b5d14d253ce5ce80e1d3a8d76c43 */
-/* loaded from: classes2.dex */
-public final class h87 extends tnc {
-    public final /* synthetic */ Context a;
-    public final /* synthetic */ b97 b;
-
-    public h87(b97 b97Var, Context context) {
-        this.b = b97Var;
-        this.a = context;
+/* compiled from: r8-map-id-a1fbd2bd6d1f506293aad2a8b3024b9d8b92e90e827b38a0958e3a1a37fff2c9 */
+/* loaded from: classes.dex */
+public final class h87 extends TLRPC.TL_messageMediaStory {
+    @Override // org.telegram.tgnet.TLRPC.TL_messageMediaStory, org.telegram.tgnet.TLObject
+    public final void readParams(InputSerializedData inputSerializedData, boolean z) {
+        this.user_id = inputSerializedData.readInt64(z);
+        this.id = inputSerializedData.readInt32(z);
+        this.storyItem = TL_stories.StoryItem.TLdeserialize(inputSerializedData, inputSerializedData.readInt32(z), z);
+        this.via_mention = inputSerializedData.readBool(z);
+        this.peer = zg7.s1(ygc.t0).y1(this.user_id);
     }
 
-    @Override // tnc
-    public final View d(int i) {
-        return new v87(this.b, this.a, i);
-    }
-
-    @Override // tnc
-    public final int e() {
-        return this.b.e.a.size();
-    }
-
-    @Override // tnc
-    public final int h(int i) {
-        return ((y87) this.b.e.a.get(i)).a;
+    @Override // org.telegram.tgnet.TLRPC.TL_messageMediaStory, org.telegram.tgnet.TLObject
+    public final void serializeToStream(OutputSerializedData outputSerializedData) {
+        outputSerializedData.writeInt32(-946147811);
+        outputSerializedData.writeInt64(this.user_id);
+        outputSerializedData.writeInt32(this.id);
+        this.storyItem.serializeToStream(outputSerializedData);
+        outputSerializedData.writeBool(this.via_mention);
     }
 }

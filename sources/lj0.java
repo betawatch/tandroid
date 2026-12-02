@@ -1,53 +1,16 @@
 // default package
 
-import java.lang.ref.WeakReference;
-
-/* compiled from: r8-map-id-f62e236920763c998eb624a0ee24bec0d616b5d14d253ce5ce80e1d3a8d76c43 */
+/* compiled from: r8-map-id-a1fbd2bd6d1f506293aad2a8b3024b9d8b92e90e827b38a0958e3a1a37fff2c9 */
 /* loaded from: classes.dex */
-public final class lj0 implements Runnable {
-    public final /* synthetic */ byte a;
-    public final WeakReference b;
+public final class lj0 {
+    public static final lj0 d = new lj0(-9223372036854775807L, -3, -1);
+    public final int a;
+    public final long b;
+    public final long c;
 
-    public lj0(xj0 xj0Var, byte b) {
-        this.a = b;
-        switch (b) {
-            case 2:
-                this.b = new WeakReference(xj0Var);
-                break;
-            default:
-                this.b = new WeakReference(xj0Var);
-                break;
-        }
-    }
-
-    @Override // java.lang.Runnable
-    public final void run() {
-        byte b = this.a;
-        WeakReference weakReference = this.b;
-        switch (b) {
-            case 0:
-                if (weakReference.get() != null) {
-                    ((mj0) weakReference.get()).Y();
-                    break;
-                }
-                break;
-            case 1:
-                if (weakReference.get() != null) {
-                    ((xj0) weakReference.get()).n = false;
-                    break;
-                }
-                break;
-            default:
-                if (weakReference.get() != null) {
-                    ((xj0) weakReference.get()).o = false;
-                    break;
-                }
-                break;
-        }
-    }
-
-    public lj0(mj0 mj0Var) {
-        this.a = (byte) 0;
-        this.b = new WeakReference(mj0Var);
+    public lj0(long j, int i, long j2) {
+        this.a = i;
+        this.b = j;
+        this.c = j2;
     }
 }

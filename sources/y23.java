@@ -1,21 +1,20 @@
 // default package
 
 import android.os.Bundle;
-import org.json.JSONObject;
 
-/* compiled from: r8-map-id-f62e236920763c998eb624a0ee24bec0d616b5d14d253ce5ce80e1d3a8d76c43 */
+/* compiled from: r8-map-id-a1fbd2bd6d1f506293aad2a8b3024b9d8b92e90e827b38a0958e3a1a37fff2c9 */
 /* loaded from: classes.dex */
-public final class y23 extends h23 {
-    public y23(String str, Bundle bundle) {
-        super("androidx.credentials.TYPE_PUBLIC_KEY_CREDENTIAL", bundle);
-        if (str.length() != 0) {
-            try {
-                new JSONObject(str);
-                return;
-            } catch (Exception unused) {
-            }
-        }
-        te6.i("registrationResponseJson must not be empty, and must be a valid JSON");
-        throw null;
+public abstract class y23 {
+    public final Bundle a;
+    public final Bundle b;
+    public final w23 c;
+
+    public y23(Bundle bundle, Bundle bundle2, w23 w23Var) {
+        this.a = bundle;
+        this.b = bundle2;
+        this.c = w23Var;
+        bundle.putBoolean("androidx.credentials.BUNDLE_KEY_IS_AUTO_SELECT_ALLOWED", false);
+        bundle.putBoolean("androidx.credentials.BUNDLE_KEY_PREFER_IMMEDIATELY_AVAILABLE_CREDENTIALS", false);
+        bundle2.putBoolean("androidx.credentials.BUNDLE_KEY_IS_AUTO_SELECT_ALLOWED", false);
     }
 }

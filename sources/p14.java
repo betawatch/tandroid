@@ -1,63 +1,50 @@
 // default package
 
-/* compiled from: r8-map-id-f62e236920763c998eb624a0ee24bec0d616b5d14d253ce5ce80e1d3a8d76c43 */
-/* loaded from: classes2.dex */
-public final class p14 {
-    public final int a;
-    public final long b;
-    public final long c;
-    public boolean e;
-    public final /* synthetic */ byte g;
-    public final /* synthetic */ kr7 h;
-    public boolean d = false;
-    public long f = -1;
+import org.telegram.messenger.video.VideoPlayerHolderBase;
+import org.telegram.messenger.voip.NativeInstance;
+import org.telegram.messenger.voip.VoIPService;
+import org.telegram.messenger.voip.VoipAudioManager;
 
-    public p14(kr7 kr7Var, int i, long j, long j2, byte b) {
-        this.g = b;
-        this.h = kr7Var;
-        this.a = i;
-        this.b = j;
-        this.c = j2;
+/* compiled from: r8-map-id-a1fbd2bd6d1f506293aad2a8b3024b9d8b92e90e827b38a0958e3a1a37fff2c9 */
+/* loaded from: classes.dex */
+public final /* synthetic */ class p14 implements Runnable {
+    public final /* synthetic */ byte a;
+    public final /* synthetic */ boolean b;
+    public final /* synthetic */ boolean c;
+    public final /* synthetic */ Object d;
+
+    public /* synthetic */ p14(Object obj, boolean z, boolean z2, byte b) {
+        this.a = b;
+        this.d = obj;
+        this.b = z;
+        this.c = z2;
     }
 
-    public final void a() {
-        boolean z;
-        byte b = this.g;
-        kr7 kr7Var = this.h;
+    @Override // java.lang.Runnable
+    public final void run() {
+        byte b = this.a;
+        boolean z = this.c;
+        boolean z2 = this.b;
+        Object obj = this.d;
         switch (b) {
             case 0:
-                w34 w34Var = (w34) kr7Var;
-                if (w34Var.u1 == null || w34Var.getVisibility() != 0 || !w34Var.L0) {
-                    z = false;
-                    break;
-                } else {
-                    z = true;
-                    break;
-                }
+                ((r44) obj).P(false, z2, z);
+                break;
+            case 1:
+                ((NativeInstance) obj).lambda$onNetworkStateUpdated$0(z2, z);
+                break;
+            case 2:
+                ((VideoPlayerHolderBase) obj).lambda$setAudioEnabled$8(z2, z);
+                break;
+            case 3:
+                ((VoIPService) obj).lambda$createGroupInstance$76(z2, z);
+                break;
+            case 4:
+                VoipAudioManager.lambda$isBluetoothAndSpeakerOnAsync$3((jic) obj, z2, z);
                 break;
             default:
-                z = ((v47) kr7Var).N();
+                ((jpb) ((uuc) obj).c).e(z2, z);
                 break;
-        }
-        this.d = z;
-        if (z) {
-            return;
-        }
-        if (this.e) {
-            fg7.s1(this.a).P4(2, 0, this.b, this.c, null);
-        }
-        this.f = -1L;
-    }
-
-    public final void b() {
-        if (this.d) {
-            if (this.f == -1) {
-                this.f = System.currentTimeMillis();
-            } else if (System.currentTimeMillis() - this.f > 2000) {
-                this.e = true;
-                this.f = System.currentTimeMillis();
-                fg7.s1(this.a).P4(10, 0, this.b, this.c, null);
-            }
         }
     }
 }

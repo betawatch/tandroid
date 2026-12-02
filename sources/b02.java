@@ -1,167 +1,304 @@
 // default package
 
-import android.app.Activity;
-import android.view.MotionEvent;
-import android.view.ViewConfiguration;
-import android.view.ViewGroup;
-import org.telegram.ui.ActionBar.e;
-import org.telegram.ui.LaunchActivity;
+import android.content.Context;
+import android.graphics.Canvas;
+import android.graphics.ColorMatrix;
+import android.graphics.ColorMatrixColorFilter;
+import android.graphics.Paint;
+import android.os.SystemClock;
+import android.view.View;
+import org.telegram.messenger.Utilities;
+import org.telegram.messenger.beta.R;
+import org.telegram.ui.Components.ChatActivityEnterView;
 
-/* compiled from: r8-map-id-f62e236920763c998eb624a0ee24bec0d616b5d14d253ce5ce80e1d3a8d76c43 */
+/* compiled from: r8-map-id-a1fbd2bd6d1f506293aad2a8b3024b9d8b92e90e827b38a0958e3a1a37fff2c9 */
 /* loaded from: classes2.dex */
-public final class b02 extends dhc {
-    public final int J1;
-    public final x37 K1;
-    public final rm4 L1;
-    public final a8b M1;
-    public final a8b N1;
-    public float O1;
-    public boolean P1;
-    public int Q1;
-    public final /* synthetic */ d02 R1;
+public final class b02 extends View {
+    public l79 E;
+    public final float[] F;
+    public boolean G;
+    public long H;
+    public final Paint I;
+    public long J;
+    public final /* synthetic */ ChatActivityEnterView K;
+    public float a;
+    public boolean b;
+    public boolean c;
+    public final l79 d;
+    public boolean e;
+    public boolean f;
+    public long h;
+    public boolean n;
+    public long r;
+    public float s;
+    public float w;
+    public float x;
+    public float y;
 
     /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
-    public b02(d02 d02Var, e eVar, long j) {
-        super(eVar.getCurrentAccount(), eVar.getResourceProvider(), eVar.getParentActivity());
-        this.R1 = d02Var;
-        this.J1 = ViewConfiguration.get(getContext()).getScaledTouchSlop();
-        int i = etb.a7;
-        o0(etb.v0(i, this.H0));
-        this.B1 = i;
-        this.A1 = i;
-        C0(0.0f);
-        I(i);
-        this.w1 = false;
-        this.x1 = false;
-        x37 x37Var = new x37(this, eVar, this.c, j);
-        this.K1 = x37Var;
-        x37Var.B = false;
-        this.o0 = (byte) 75;
-        this.r1.L.setHint(ue6.M0(2131745473, null));
-        b47 b47Var = x37Var.f;
-        this.l1 = b47Var;
-        this.k1 = b47Var;
-        this.j1.setAdapter(b47Var);
-        this.j1.x1();
-        c1a c1aVar = this.j1;
-        x37Var.p = c1aVar;
-        c1aVar.setOnItemClickListener(new aj4(x37Var, (byte) 10));
-        pc9 onScrollListener = c1aVar.getOnScrollListener();
-        if (onScrollListener == null) {
-            c1aVar.setOnScrollListener(x37Var.D);
-        } else {
-            c1aVar.setOnScrollListener(new pj1(x37Var, onScrollListener, (byte) 5));
+    public b02(ChatActivityEnterView chatActivityEnterView, Context context) {
+        super(context);
+        this.K = chatActivityEnterView;
+        this.h = -1L;
+        this.F = new float[3];
+        this.H = -1L;
+        this.I = new Paint(1);
+        l79 l79Var = new l79(R.raw.chat_audio_record_delete_2, ol.M(28.0f), ol.M(28.0f), false, null);
+        this.d = l79Var;
+        l79Var.p0 = true;
+        f();
+    }
+
+    public static float a(long j) {
+        return (((float) Math.cos(((j % 1300) / 1300.0f) * 3.141592653589793d * 2.0d)) * 0.5f) + 0.5f;
+    }
+
+    public final void b() {
+        this.c = true;
+        this.J = SystemClock.uptimeMillis();
+        l79 l79Var = this.d;
+        l79Var.O(true, 0.0f);
+        if (this.b) {
+            l79Var.start();
         }
-        int indexOfChild = ((ViewGroup) this.j1.getParent()).indexOfChild(this.j1);
-        rm4 b = x37Var.b();
-        this.L1 = b;
-        this.b.addView(b, indexOfChild, vxe.c(-1.0f, -1));
-        a8b a = x37Var.a();
-        this.M1 = a;
-        this.b.addView(a, indexOfChild, vxe.c(-1.0f, -1));
-        a8b c = x37Var.c();
-        this.N1 = c;
-        this.b.addView(c, indexOfChild, vxe.c(-1.0f, -1));
-        x37Var.e();
     }
 
-    @Override // dhc
-    public final void B0(String str) {
-        this.K1.j(str);
+    public final void c() {
+        ChatActivityEnterView chatActivityEnterView = this.K;
+        chatActivityEnterView.l4.setColor(chatActivityEnterView.J0(xtb.ag));
+        this.a = 1.0f;
+        System.currentTimeMillis();
+        this.H = -1L;
+        this.h = -1L;
+        this.c = false;
+        this.d.stop();
+        this.n = false;
+        this.y = 0.0f;
+        this.x = 0.0f;
+        this.w = 0.0f;
+        invalidate();
     }
 
-    @Override // dhc
-    public final void D0(int i) {
-        super.D0(i);
-        this.L1.setTranslationY(this.i1.getMeasuredHeight() + i);
-        float f = i;
-        this.M1.setTranslationY(f);
-        this.N1.setTranslationY(f);
-    }
-
-    @Override // dhc
-    public final void G0() {
-        c1a c1aVar = this.j1;
-        if (c1aVar.getChildCount() > 0) {
-            super.G0();
+    public final void d(boolean z) {
+        if (this.G == z) {
             return;
         }
-        int paddingTop = c1aVar.getVisibility() == 0 ? c1aVar.getPaddingTop() - gl.M(8.0f) : 0;
-        if (this.t1 != paddingTop) {
-            this.t1 = paddingTop;
-            D0(paddingTop);
+        this.G = z;
+        if (z) {
+            g();
         }
+        invalidate();
     }
 
-    @Override // dhc, yx0, android.app.Dialog, android.content.DialogInterface, kg0
-    public final void dismiss() {
-        d02 d02Var = this.R1;
-        b02 b02Var = d02Var.i;
-        if (b02Var != null && !b02Var.K1.b) {
-            d02Var.i = null;
-        }
-        super.dismiss();
+    public final float e() {
+        float i = (1.0f - Utilities.i(this.x / 0.8f, 1.0f, 0.0f)) * this.w;
+        return utb.B(i, 2.0f, 3.0f, 12.0f * i * i);
     }
 
-    @Override // yx0
-    public final void l0() {
-        super.l0();
-        int v0 = etb.v0(etb.a7, this.H0);
-        if (v0 != this.Q1) {
-            this.Q1 = v0;
-            o0(v0);
-        }
+    public final void f() {
+        int i = xtb.ag;
+        int i2 = ChatActivityEnterView.Y7;
+        ChatActivityEnterView chatActivityEnterView = this.K;
+        int J0 = chatActivityEnterView.J0(i);
+        int J02 = chatActivityEnterView.J0(xtb.Je);
+        int J03 = chatActivityEnterView.J0(xtb.Vf);
+        chatActivityEnterView.l4.setColor(J0);
+        l79 l79Var = this.d;
+        l79Var.a0 = true;
+        l79Var.L(J03, "Cup Red");
+        l79Var.L(J03, "Box Red");
+        l79Var.L(J03, "Cup Grey");
+        l79Var.L(J03, "Box Grey");
+        l79Var.L(J03, "Box_Grey 2");
+        l79Var.L(J03, "Line 1");
+        l79Var.L(J03, "Line 2");
+        l79Var.L(J03, "Line 3");
+        l79Var.L(J02, "Line 1 Dup");
+        l79Var.L(J02, "Line 2 Dup");
+        l79Var.L(J02, "Line 3 Dup");
+        l79Var.j();
+        ColorMatrix colorMatrix = new ColorMatrix();
+        colorMatrix.setSaturation(0.0f);
+        l79Var.setColorFilter(new ColorMatrixColorFilter(colorMatrix));
     }
 
-    @Override // yx0, android.app.Dialog
-    public final void onBackPressed() {
-        h47 h47Var = this.K1.s;
-        if (h47Var != null) {
-            h47Var.e(false);
+    public final l79 g() {
+        if (this.E == null) {
+            l79 l79Var = new l79(R.raw.chat_audio_record_delete_outline, ol.M(28.0f), ol.M(28.0f), false, null);
+            this.E = l79Var;
+            l79Var.E(true);
+            this.E.p0 = false;
+            int i = xtb.Vf;
+            int i2 = ChatActivityEnterView.Y7;
+            int J0 = this.K.J0(i);
+            l79 l79Var2 = this.E;
+            l79Var2.a0 = true;
+            l79Var2.L(J0, "Cup Grey");
+            this.E.L(J0, "Box_Grey 2");
+            this.E.L(J0, "Box Grey");
+            this.E.j();
+            this.E.M(this);
+            this.E.O(true, 0.0f);
+        }
+        return this.E;
+    }
+
+    @Override // android.view.View
+    public final void onAttachedToWindow() {
+        super.onAttachedToWindow();
+        this.b = true;
+        boolean z = this.c;
+        l79 l79Var = this.d;
+        if (z) {
+            l79Var.start();
+        }
+        l79Var.M(this);
+    }
+
+    @Override // android.view.View
+    public final void onDetachedFromWindow() {
+        super.onDetachedFromWindow();
+        this.b = false;
+        l79 l79Var = this.d;
+        l79Var.stop();
+        l79Var.M(null);
+    }
+
+    /* JADX WARN: Code restructure failed: missing block: B:33:0x0198, code lost:
+    
+        if (r9 < 0) goto L33;
+     */
+    @Override // android.view.View
+    /*
+        Code decompiled incorrectly, please refer to instructions dump.
+    */
+    public final void onDraw(Canvas canvas) {
+        float f;
+        float f2;
+        long j;
+        char c;
+        ChatActivityEnterView chatActivityEnterView = this.K;
+        Paint paint = chatActivityEnterView.l4;
+        if (this.n) {
+            float min = Math.min(1.0f, (SystemClock.uptimeMillis() - this.r) / 240.0f);
+            float f3 = this.y;
+            int i = ChatActivityEnterView.Y7;
+            float interpolation = j63.i.getInterpolation(Utilities.i(f3 / 0.6f, 1.0f, 0.0f));
+            float U2 = 1.0f - ChatActivityEnterView.U2(0.05f, 0.55f, f3);
+            float[] fArr = this.F;
+            fArr[0] = U2;
+            fArr[1] = ol.S1(1.0f, 0.55f, interpolation);
+            fArr[2] = interpolation * 20.0f;
+            float measuredWidth = getMeasuredWidth() / 2.0f;
+            float measuredHeight = getMeasuredHeight() / 2.0f;
+            l79 g = g();
+            float f4 = this.x;
+            g.O(true, (f4 > 0.0f ? (Math.min(1.0f, f4) * 14.0f) + 30.0f : this.w * 8.0f) / 52.0f);
+            g.setBounds(0, 0, getMeasuredWidth(), getMeasuredHeight());
+            canvas.save();
+            float f5 = fArr[1];
+            canvas.scale(f5, f5, measuredWidth, measuredHeight);
+            canvas.rotate(fArr[2], measuredWidth, measuredHeight);
+            canvas.rotate(e(), measuredWidth, ol.M(12.0f) + measuredHeight);
+            float min2 = Math.min(1.0f, 1.8f * min);
+            float U22 = 1.0f - ChatActivityEnterView.U2(0.25f, 0.85f, min);
+            float interpolation2 = j63.g.getInterpolation(min);
+            if (U22 > 0.0f) {
+                c = 0;
+                paint.setColor(lo2.f(min2, chatActivityEnterView.J0(xtb.ag), chatActivityEnterView.J0(xtb.Vf)));
+                paint.setAlpha((int) (U22 * 255.0f * fArr[0]));
+                canvas.drawCircle(measuredWidth, (ol.M(2.0f) * interpolation2) + measuredHeight, ol.S1(this.s, ol.M(1.5f), interpolation2), paint);
+            } else {
+                c = 0;
+            }
+            float U23 = ChatActivityEnterView.U2(0.05f, 0.6f, min) * fArr[c];
+            if (U23 > 0.0f && g.p()) {
+                float i2 = Utilities.i(min, 1.0f, 0.0f) - 1.0f;
+                float S1 = ol.S1(0.45f, 1.0f, z00.x(i2, 1.1f, i2, (2.1f * i2 * i2 * i2) + 1.0f));
+                canvas.save();
+                canvas.scale(S1, S1, measuredWidth, measuredHeight + ol.M(2.0f));
+                g.setAlpha((int) (U23 * 255.0f));
+                g.draw(canvas);
+                canvas.restore();
+            }
+            canvas.restore();
+            if (min < 1.0f || !g.p()) {
+                invalidate();
+                return;
+            }
+            return;
+        }
+        if (this.G) {
+            l79 g2 = g();
+            g2.setBounds(0, 0, getMeasuredWidth(), getMeasuredHeight());
+            g2.setAlpha(es7.d4);
+            g2.draw(canvas);
+            return;
+        }
+        if (!this.f) {
+            long uptimeMillis = SystemClock.uptimeMillis();
+            boolean z = this.e;
+            if (!z) {
+                j = this.H;
+            }
+            this.H = uptimeMillis;
+            j = uptimeMillis;
+            this.a = (z || this.c) ? 1.0f : a(uptimeMillis - j);
+        }
+        if (this.c) {
+            f = 1.0f;
+            f2 = Math.min(1.0f, (SystemClock.uptimeMillis() - this.J) / 160.0f);
         } else {
-            super.onBackPressed();
+            f = 1.0f;
+            f2 = 0.0f;
         }
-    }
-
-    @Override // yx0, android.app.Dialog
-    public final void show() {
-        x37 x37Var = this.K1;
-        if (x37Var.b && this.t1 == 0) {
-            this.t1 = gl.M(8.0f);
-        }
-        super.show();
-        x37Var.b = false;
-    }
-
-    @Override // dhc
-    public final void z0(MotionEvent motionEvent, l7 l7Var) {
-        e eVar;
-        int action = motionEvent.getAction();
-        x37 x37Var = this.K1;
-        if (action == 0) {
-            this.O1 = this.t1;
-            x37Var.i(false);
-        } else if (motionEvent.getAction() == 1 && Math.abs(this.t1 - this.O1) < this.J1 && !this.P1) {
-            Activity X = gl.X(getContext());
-            if (X instanceof LaunchActivity) {
-                LaunchActivity launchActivity = (LaunchActivity) X;
-                eVar = (e) launchActivity.N().getFragmentStack().get(launchActivity.N().getFragmentStack().size() - 1);
-            } else {
-                eVar = null;
-            }
-            if (eVar instanceof ov1) {
-                boolean ea = ((ov1) eVar).ea();
-                this.P1 = true;
-                gl.e3(new sq6((Object) this, (Object) l7Var, (byte) 15), ea ? 200L : 0L);
-            } else {
-                this.P1 = true;
-                r0(true);
-                l7Var.requestFocus();
-                gl.d3(new dw5(l7Var, (byte) 2));
+        boolean z2 = this.c;
+        l79 l79Var = this.d;
+        if (z2) {
+            l79Var.setAlpha((int) (f2 * 255.0f));
+            l79Var.draw(canvas);
+            if (f2 < f) {
+                invalidate();
             }
         }
-        if (motionEvent.getAction() == 1 || motionEvent.getAction() == 3) {
-            x37Var.i(true);
+        if (!this.c || f2 < f || !l79Var.p()) {
+            boolean z3 = this.c;
+            float f6 = z3 ? 1.0f : this.a;
+            float f7 = (z3 && l79Var.p()) ? 1.0f - f2 : 1.0f;
+            if (f7 <= 0.0f) {
+                if (this.f) {
+                    return;
+                }
+                invalidate();
+                return;
+            }
+            canvas.save();
+            float S12 = ol.S1(0.4f, 1.0f, f7);
+            canvas.scale(S12, S12, getMeasuredWidth() / 2.0f, getMeasuredHeight() / 2.0f);
+            float measuredWidth2 = getMeasuredWidth() / 2.0f;
+            float measuredHeight2 = getMeasuredHeight() / 2.0f;
+            float S13 = ol.S1(0.85f, 1.0f, f6) * ol.M(5.0f);
+            if (this.c) {
+                paint.setColor(lo2.f(Math.min(1.0f, f2 * 2.5f), chatActivityEnterView.J0(xtb.ag), chatActivityEnterView.J0(xtb.Vf)));
+            }
+            int color = paint.getColor();
+            Paint paint2 = this.I;
+            paint2.setColor(color);
+            paint2.setAlpha((int) (40.8f * f6 * f7));
+            canvas.drawCircle(measuredWidth2, measuredHeight2, ol.S1(1.35f, 1.75f, f6) * S13, paint2);
+            paint.setAlpha((int) (ol.S1(0.6f, 1.0f, f6) * 255.0f * f7));
+            canvas.drawCircle(measuredWidth2, measuredHeight2, S13, paint);
+            canvas.restore();
         }
+        if (this.f) {
+            return;
+        }
+        invalidate();
+    }
+
+    @Override // android.view.View
+    public final void onMeasure(int i, int i2) {
+        super.onMeasure(i, i2);
+        this.d.setBounds(0, 0, getMeasuredWidth(), getMeasuredHeight());
     }
 }

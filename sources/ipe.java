@@ -1,122 +1,19 @@
 // default package
 
-import sun.misc.Unsafe;
-
-/* compiled from: r8-map-id-f62e236920763c998eb624a0ee24bec0d616b5d14d253ce5ce80e1d3a8d76c43 */
+/* compiled from: r8-map-id-a1fbd2bd6d1f506293aad2a8b3024b9d8b92e90e827b38a0958e3a1a37fff2c9 */
 /* loaded from: classes.dex */
-public final class ipe extends hfc {
-    public final /* synthetic */ byte b;
+public final class ipe implements xv7 {
+    public static final ipe a = new ipe();
 
-    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
-    public /* synthetic */ ipe(Unsafe unsafe, byte b) {
-        super(unsafe);
-        this.b = b;
+    static {
+        utb.y(utb.q(uvd.class, utb.u(utb.q(uvd.class, new mud(1)), 2)));
     }
 
-    @Override // hfc
-    public final double k(Object obj, long j) {
-        byte b = this.b;
-        Unsafe unsafe = this.a;
-        switch (b) {
+    @Override // o54
+    public final /* synthetic */ void a(Object obj, Object obj2) {
+        if (obj != null) {
+            throw new ClassCastException();
         }
-        return Double.longBitsToDouble(unsafe.getLong(obj, j));
-    }
-
-    @Override // hfc
-    public final float p(Object obj, long j) {
-        byte b = this.b;
-        Unsafe unsafe = this.a;
-        switch (b) {
-        }
-        return Float.intBitsToFloat(unsafe.getInt(obj, j));
-    }
-
-    @Override // hfc
-    public final void s(Object obj, long j, boolean z) {
-        switch (this.b) {
-            case 0:
-                if (!wpe.g) {
-                    wpe.d(obj, j, z ? (byte) 1 : (byte) 0);
-                    break;
-                } else {
-                    wpe.c(obj, j, z ? (byte) 1 : (byte) 0);
-                    break;
-                }
-            default:
-                if (!wpe.g) {
-                    wpe.d(obj, j, z ? (byte) 1 : (byte) 0);
-                    break;
-                } else {
-                    wpe.c(obj, j, z ? (byte) 1 : (byte) 0);
-                    break;
-                }
-        }
-    }
-
-    @Override // hfc
-    public final void u(Object obj, long j, byte b) {
-        switch (this.b) {
-            case 0:
-                if (!wpe.g) {
-                    wpe.d(obj, j, b);
-                    break;
-                } else {
-                    wpe.c(obj, j, b);
-                    break;
-                }
-            default:
-                if (!wpe.g) {
-                    wpe.d(obj, j, b);
-                    break;
-                } else {
-                    wpe.c(obj, j, b);
-                    break;
-                }
-        }
-    }
-
-    @Override // hfc
-    public final void v(Object obj, long j, double d) {
-        switch (this.b) {
-            case 0:
-                this.a.putLong(obj, j, Double.doubleToLongBits(d));
-                break;
-            default:
-                this.a.putLong(obj, j, Double.doubleToLongBits(d));
-                break;
-        }
-    }
-
-    @Override // hfc
-    public final void w(Object obj, long j, float f) {
-        byte b = this.b;
-        Unsafe unsafe = this.a;
-        switch (b) {
-            case 0:
-                unsafe.putInt(obj, j, Float.floatToIntBits(f));
-                break;
-            default:
-                unsafe.putInt(obj, j, Float.floatToIntBits(f));
-                break;
-        }
-    }
-
-    @Override // hfc
-    public final boolean x(Object obj, long j) {
-        switch (this.b) {
-            case 0:
-                if (!wpe.g) {
-                    break;
-                } else {
-                    break;
-                }
-            default:
-                if (!wpe.g) {
-                    break;
-                } else {
-                    break;
-                }
-        }
-        return wpe.k(obj, j);
+        throw null;
     }
 }

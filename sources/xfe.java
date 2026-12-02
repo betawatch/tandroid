@@ -1,19 +1,25 @@
 // default package
 
-/* compiled from: r8-map-id-f62e236920763c998eb624a0ee24bec0d616b5d14d253ce5ce80e1d3a8d76c43 */
+/* compiled from: r8-map-id-a1fbd2bd6d1f506293aad2a8b3024b9d8b92e90e827b38a0958e3a1a37fff2c9 */
 /* loaded from: classes.dex */
-public final class xfe implements hv7 {
+public final class xfe implements xv7 {
     public static final xfe a = new xfe();
+    public static final ld4 b = new ld4("maxMs", z00.n(utb.q(uvd.class, new mud(1))));
+    public static final ld4 c = new ld4("minMs", z00.n(utb.q(uvd.class, new mud(2))));
+    public static final ld4 d = new ld4("avgMs", z00.n(utb.q(uvd.class, new mud(3))));
+    public static final ld4 e = new ld4("firstQuartileMs", z00.n(utb.q(uvd.class, new mud(4))));
+    public static final ld4 f = new ld4("medianMs", z00.n(utb.q(uvd.class, new mud(5))));
+    public static final ld4 g = new ld4("thirdQuartileMs", z00.n(utb.q(uvd.class, new mud(6))));
 
-    static {
-        psb.z(psb.q(rsd.class, psb.u(psb.q(rsd.class, new lqd(1)), 2)));
-    }
-
-    @Override // t44
-    public final /* synthetic */ void a(Object obj, Object obj2) {
-        if (obj != null) {
-            throw new ClassCastException();
-        }
-        throw null;
+    @Override // o54
+    public final void a(Object obj, Object obj2) {
+        b1f b1fVar = (b1f) obj;
+        yv7 yv7Var = (yv7) obj2;
+        yv7Var.a(b, b1fVar.a);
+        yv7Var.a(c, b1fVar.b);
+        yv7Var.a(d, b1fVar.c);
+        yv7Var.a(e, b1fVar.d);
+        yv7Var.a(f, b1fVar.e);
+        yv7Var.a(g, b1fVar.f);
     }
 }

@@ -1,48 +1,21 @@
 // default package
 
-import org.telegram.messenger.beta.R;
+/* compiled from: r8-map-id-a1fbd2bd6d1f506293aad2a8b3024b9d8b92e90e827b38a0958e3a1a37fff2c9 */
+/* loaded from: classes.dex */
+public final class gr3 extends fz5 {
+    public final fr3 e;
 
-/* compiled from: r8-map-id-f62e236920763c998eb624a0ee24bec0d616b5d14d253ce5ce80e1d3a8d76c43 */
-/* loaded from: classes3.dex */
-public final /* synthetic */ class gr3 implements Runnable {
-    public final /* synthetic */ byte a;
-    public final /* synthetic */ mr3 b;
-
-    public /* synthetic */ gr3(mr3 mr3Var, byte b) {
-        this.a = b;
-        this.b = mr3Var;
+    public gr3(fr3 fr3Var) {
+        this.e = fr3Var;
     }
 
-    @Override // java.lang.Runnable
-    public final void run() {
-        byte b = this.a;
-        mr3 mr3Var = this.b;
-        switch (b) {
-            case 0:
-                mr3Var.b();
-                break;
-            case 1:
-                mr3Var.e = false;
-                jr3 jr3Var = mr3Var.s;
-                if (jr3Var != null) {
-                    jr3Var.a(true);
-                    mr3Var.s = null;
-                }
-                lr3 lr3Var = mr3Var.n;
-                if (lr3Var != null) {
-                    lr3Var.a();
-                }
-                mr3Var.c = false;
-                mr3Var.d();
-                break;
-            default:
-                if (mr3Var.c && mr3Var.r != null) {
-                    mr3Var.n.b(R.raw.error, 3500, ue6.N0("VideoConvertFail"));
-                    mr3Var.c = false;
-                    mr3Var.d();
-                    break;
-                }
-                break;
-        }
+    @Override // fz5
+    public final boolean k() {
+        return false;
+    }
+
+    @Override // fz5
+    public final void l(Throwable th) {
+        this.e.dispose();
     }
 }

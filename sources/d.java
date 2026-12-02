@@ -1,8 +1,8 @@
 // default package
 
-/* compiled from: r8-map-id-f62e236920763c998eb624a0ee24bec0d616b5d14d253ce5ce80e1d3a8d76c43 */
+/* compiled from: r8-map-id-a1fbd2bd6d1f506293aad2a8b3024b9d8b92e90e827b38a0958e3a1a37fff2c9 */
 /* loaded from: classes2.dex */
-public final /* synthetic */ class d implements g26 {
+public final /* synthetic */ class d implements b36 {
     public final /* synthetic */ byte a;
     public final /* synthetic */ b1 b;
 
@@ -11,7 +11,7 @@ public final /* synthetic */ class d implements g26 {
         this.b = b1Var;
     }
 
-    @Override // g26
+    @Override // b36
     public final void a(String str) {
         byte b = this.a;
         b1 b1Var = this.b;

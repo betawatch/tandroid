@@ -1,42 +1,66 @@
 // default package
 
-import org.telegram.tgnet.TLRPC;
-import org.telegram.tgnet.tl.TL_account;
+import android.widget.FrameLayout;
+import com.google.android.gms.tasks.OnCompleteListener;
+import com.google.android.gms.tasks.Task;
 import org.telegram.ui.p;
 
-/* compiled from: r8-map-id-f62e236920763c998eb624a0ee24bec0d616b5d14d253ce5ce80e1d3a8d76c43 */
+/* compiled from: r8-map-id-a1fbd2bd6d1f506293aad2a8b3024b9d8b92e90e827b38a0958e3a1a37fff2c9 */
 /* loaded from: classes2.dex */
-public final class b78 implements j78 {
-    public final /* synthetic */ p a;
+public final /* synthetic */ class b78 implements OnCompleteListener, md, g03 {
+    public final /* synthetic */ byte a;
+    public final /* synthetic */ p b;
 
-    public b78(p pVar) {
-        this.a = pVar;
+    public /* synthetic */ b78(p pVar, byte b) {
+        this.a = b;
+        this.b = pVar;
     }
 
-    @Override // j78
-    public final void a(TL_account.Password password) {
-        this.a.b0 = password;
-    }
-
-    @Override // j78
-    public final void b() {
-        this.a.g0 = null;
-    }
-
-    @Override // j78
-    public final boolean c(String str, String str2, boolean z, TLRPC.TL_inputPaymentCredentialsGooglePay tL_inputPaymentCredentialsGooglePay, TLRPC.TL_paymentSavedCredentialsCard tL_paymentSavedCredentialsCard) {
-        p pVar = this.a;
-        j78 j78Var = pVar.U;
-        if (j78Var != null) {
-            j78Var.c(str, str2, z, tL_inputPaymentCredentialsGooglePay, tL_paymentSavedCredentialsCard);
+    @Override // g03
+    public final void k(d03 d03Var) {
+        byte b = this.a;
+        p pVar = this.b;
+        switch (b) {
+            case 2:
+                pVar.B0 = d03Var;
+                pVar.f[4].setText(d03Var.a);
+                break;
+            default:
+                pVar.B0 = d03Var;
+                pVar.f[4].setText(d03Var.a);
+                pVar.C0 = d03Var.d;
+                break;
         }
-        if (pVar.T0) {
-            pVar.removeSelfFromStack();
-        }
-        return pVar.U != null;
     }
 
-    @Override // j78
-    public final void d(TLRPC.TL_payments_validateRequestedInfo tL_payments_validateRequestedInfo) {
+    @Override // md
+    public final void n(pd pdVar, int i) {
+        byte b = this.a;
+        p pVar = this.b;
+        switch (b) {
+            case 1:
+                pVar.O0(pVar.S0[0]);
+                break;
+            case 2:
+            default:
+                pVar.J0(true);
+                pVar.E0();
+                break;
+            case 3:
+                pVar.G0(true);
+                break;
+        }
+    }
+
+    @Override // com.google.android.gms.tasks.OnCompleteListener
+    public final void onComplete(Task task) {
+        if (!task.isSuccessful()) {
+            ve4.e("isReadyToPay failed", task.getException());
+            return;
+        }
+        FrameLayout frameLayout = this.b.P;
+        if (frameLayout != null) {
+            frameLayout.setVisibility(0);
+        }
     }
 }

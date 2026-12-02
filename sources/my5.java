@@ -1,38 +1,42 @@
 // default package
 
-/* compiled from: r8-map-id-f62e236920763c998eb624a0ee24bec0d616b5d14d253ce5ce80e1d3a8d76c43 */
-/* loaded from: classes.dex */
-public final class my5 extends ky5 {
-    public final uy5 e;
-    public final ny5 f;
-    public final ai2 h;
-    public final Object n;
+import java.util.Iterator;
+import java.util.NoSuchElementException;
 
-    public my5(uy5 uy5Var, ny5 ny5Var, ai2 ai2Var, Object obj) {
-        this.e = uy5Var;
-        this.f = ny5Var;
-        this.h = ai2Var;
-        this.n = obj;
+/* JADX WARN: Failed to restore enum class, 'enum' modifier and super class removed */
+/* JADX WARN: Unknown enum class pattern. Please report as an issue! */
+/* compiled from: r8-map-id-a1fbd2bd6d1f506293aad2a8b3024b9d8b92e90e827b38a0958e3a1a37fff2c9 */
+/* loaded from: classes.dex */
+public final class my5 implements Iterator {
+    public static final my5 a;
+    public static final /* synthetic */ my5[] b;
+
+    static {
+        my5 my5Var = new my5("INSTANCE", 0);
+        a = my5Var;
+        b = new my5[]{my5Var};
     }
 
-    @Override // ky5
-    public final boolean k() {
+    public static my5 valueOf(String str) {
+        return (my5) Enum.valueOf(my5.class, str);
+    }
+
+    public static my5[] values() {
+        return (my5[]) b.clone();
+    }
+
+    @Override // java.util.Iterator
+    public final boolean hasNext() {
         return false;
     }
 
-    @Override // ky5
-    public final void l(Throwable th) {
-        ai2 ai2Var = this.h;
-        ai2 E = uy5.E(ai2Var);
-        uy5 uy5Var = this.e;
-        ny5 ny5Var = this.f;
-        Object obj = this.n;
-        if (E == null || !uy5Var.O(ny5Var, E, obj)) {
-            ny5Var.a.c(new ka6(2), 2);
-            ai2 E2 = uy5.E(ai2Var);
-            if (E2 == null || !uy5Var.O(ny5Var, E2, obj)) {
-                uy5Var.f(uy5Var.p(ny5Var, obj));
-            }
-        }
+    @Override // java.util.Iterator
+    public final Object next() {
+        throw new NoSuchElementException();
+    }
+
+    @Override // java.util.Iterator
+    public final void remove() {
+        w2f.o("no calls to next() since the last call to remove()", false);
     }
 }

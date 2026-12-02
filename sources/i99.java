@@ -1,81 +1,31 @@
 // default package
 
-import android.content.Context;
-import android.graphics.Canvas;
-
-/* compiled from: r8-map-id-f62e236920763c998eb624a0ee24bec0d616b5d14d253ce5ce80e1d3a8d76c43 */
+/* compiled from: r8-map-id-a1fbd2bd6d1f506293aad2a8b3024b9d8b92e90e827b38a0958e3a1a37fff2c9 */
 /* loaded from: classes2.dex */
-public final class i99 extends ne0 {
-    public boolean H;
-    public vl I;
-    public xl J;
-    public boolean K;
-    public final /* synthetic */ k99 L;
+public final class i99 extends ka {
+    public final fa9 c;
 
-    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
-    public i99(k99 k99Var, Context context) {
-        super(context);
-        this.L = k99Var;
-        getImageReceiver().T(3);
+    public i99(int i, fa9 fa9Var) {
+        super(i, false);
+        this.c = fa9Var;
     }
 
-    @Override // ne0, android.view.View
-    public final void onAttachedToWindow() {
-        super.onAttachedToWindow();
-        this.K = true;
-        vl vlVar = this.I;
-        if (vlVar != null) {
-            vlVar.b(this);
+    public final boolean equals(Object obj) {
+        if (this == obj) {
+            return true;
         }
-        xl xlVar = this.J;
-        if (xlVar != null) {
-            xlVar.f(this);
-        }
-    }
-
-    @Override // ne0, android.view.View
-    public final void onDetachedFromWindow() {
-        super.onDetachedFromWindow();
-        this.K = false;
-        vl vlVar = this.I;
-        if (vlVar != null) {
-            vlVar.o(this);
-        }
-        xl xlVar = this.J;
-        if (xlVar != null) {
-            xlVar.d(this);
-        }
-    }
-
-    @Override // ne0, android.view.View
-    public final void onDraw(Canvas canvas) {
-        vl vlVar = this.I;
-        if (vlVar != null) {
-            vlVar.setBounds(0, 0, getMeasuredWidth(), getMeasuredHeight());
-            this.I.setAlpha(or7.d4);
-            this.I.draw(canvas);
-            this.H = true;
-            return;
-        }
-        xl xlVar = this.J;
-        if (xlVar != null) {
-            xlVar.e(0, 0, getMeasuredWidth(), getMeasuredHeight());
-            this.J.b(canvas);
-            this.H = true;
-            return;
-        }
-        if (getImageReceiver().y() != null && getImageReceiver().y().l0) {
-            this.H = true;
-        }
-        if (!this.H && getImageReceiver().y() != null && !getImageReceiver().y().l0) {
-            k99 k99Var = this.L;
-            if (k99Var.a != 2 || k99Var.z) {
-                getImageReceiver().y().I(0, false, false);
-                getImageReceiver().y().start();
-            } else {
-                getImageReceiver().y().I(getImageReceiver().y().e[0] - 1, false, false);
+        if (obj != null && i99.class == obj.getClass()) {
+            i99 i99Var = (i99) obj;
+            int i = this.a;
+            int i2 = i99Var.a;
+            if (i == i2 && (i == 0 || i == 3)) {
+                fa9 fa9Var = this.c;
+                return fa9Var != null && fa9Var.equals(i99Var.c);
+            }
+            if (i == i2) {
+                return true;
             }
         }
-        super.onDraw(canvas);
+        return false;
     }
 }

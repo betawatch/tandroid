@@ -1,31 +1,35 @@
 // default package
 
 import android.content.Context;
-import org.telegram.tgnet.tl.TL_stars;
+import android.view.View;
 
-/* compiled from: r8-map-id-f62e236920763c998eb624a0ee24bec0d616b5d14d253ce5ce80e1d3a8d76c43 */
+/* compiled from: r8-map-id-a1fbd2bd6d1f506293aad2a8b3024b9d8b92e90e827b38a0958e3a1a37fff2c9 */
 /* loaded from: classes2.dex */
-public final /* synthetic */ class jz implements Runnable {
+public final /* synthetic */ class jz implements View.OnClickListener {
     public final /* synthetic */ byte a;
     public final /* synthetic */ Context b;
-    public final /* synthetic */ atb c;
-    public final /* synthetic */ TL_stars.StarGift d;
+    public final /* synthetic */ stb c;
 
-    public /* synthetic */ jz(Context context, atb atbVar, TL_stars.StarGift starGift, byte b) {
+    public /* synthetic */ jz(Context context, stb stbVar, byte b) {
         this.a = b;
         this.b = context;
-        this.c = atbVar;
-        this.d = starGift;
+        this.c = stbVar;
     }
 
-    @Override // java.lang.Runnable
-    public final void run() {
+    @Override // android.view.View.OnClickListener
+    public final void onClick(View view) {
         switch (this.a) {
             case 0:
-                qz.W0(this.c, this.b, this.d);
+                new w4b(this.b, this.c).show();
+                break;
+            case 1:
+                new w4b(this.b, this.c).show();
+                break;
+            case 2:
+                new w4b(this.b, this.c).show();
                 break;
             default:
-                qz.W0(this.c, this.b, this.d);
+                new w4b(this.b, this.c).show();
                 break;
         }
     }

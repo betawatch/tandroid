@@ -1,51 +1,6 @@
 // default package
 
-import android.os.Parcel;
-import android.os.Parcelable;
-import java.util.Arrays;
-
-/* compiled from: r8-map-id-f62e236920763c998eb624a0ee24bec0d616b5d14d253ce5ce80e1d3a8d76c43 */
+/* compiled from: r8-map-id-a1fbd2bd6d1f506293aad2a8b3024b9d8b92e90e827b38a0958e3a1a37fff2c9 */
 /* loaded from: classes.dex */
-public final class ujf extends c4 {
-    public static final Parcelable.Creator<ujf> CREATOR = new laf((byte) 19);
-    public final long a;
-    public final zke b;
-    public final zke c;
-    public final zke d;
-
-    public ujf(long j, byte[] bArr, byte[] bArr2, byte[] bArr3) {
-        x1f.h(bArr);
-        zke o = zke.o(bArr.length, bArr);
-        x1f.h(bArr2);
-        zke o2 = zke.o(bArr2.length, bArr2);
-        x1f.h(bArr3);
-        zke o3 = zke.o(bArr3.length, bArr3);
-        this.a = j;
-        this.b = o;
-        this.c = o2;
-        this.d = o3;
-    }
-
-    public final boolean equals(Object obj) {
-        if (!(obj instanceof ujf)) {
-            return false;
-        }
-        ujf ujfVar = (ujf) obj;
-        return this.a == ujfVar.a && s0f.a(this.b, ujfVar.b) && s0f.a(this.c, ujfVar.c) && s0f.a(this.d, ujfVar.d);
-    }
-
-    public final int hashCode() {
-        return Arrays.hashCode(new Object[]{Long.valueOf(this.a), this.b, this.c, this.d});
-    }
-
-    @Override // android.os.Parcelable
-    public final void writeToParcel(Parcel parcel, int i) {
-        int r = y3f.r(parcel, 20293);
-        y3f.q(parcel, 1, 8);
-        parcel.writeLong(this.a);
-        y3f.c(parcel, 2, this.b.p());
-        y3f.c(parcel, 3, this.c.p());
-        y3f.c(parcel, 4, this.d.p());
-        y3f.s(parcel, r);
-    }
+public abstract class ujf {
 }

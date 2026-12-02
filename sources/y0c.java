@@ -1,49 +1,38 @@
 // default package
 
-/* compiled from: r8-map-id-f62e236920763c998eb624a0ee24bec0d616b5d14d253ce5ce80e1d3a8d76c43 */
+/* compiled from: r8-map-id-a1fbd2bd6d1f506293aad2a8b3024b9d8b92e90e827b38a0958e3a1a37fff2c9 */
 /* loaded from: classes.dex */
-public enum y0c extends x1c {
+public enum y0c extends q2c {
     public y0c() {
-        super("CommentEnd", 48);
+        super("ScriptDataDoubleEscapedDashDash", 30);
     }
 
-    @Override // x1c
-    public final void c(hzb hzbVar, wk1 wk1Var) {
-        xyb xybVar = hzbVar.n;
-        char d = wk1Var.d();
-        w0c w0cVar = x1c.k0;
+    @Override // q2c
+    public final void c(a0c a0cVar, jl1 jl1Var) {
+        char d = jl1Var.d();
+        v0c v0cVar = q2c.S;
         if (d == 0) {
-            hzbVar.m(this);
-            StringBuilder sb = xybVar.e;
-            sb.append("--");
-            sb.append((char) 65533);
-            hzbVar.c = w0cVar;
-            return;
-        }
-        if (d == '!') {
-            hzbVar.m(this);
-            hzbVar.c = x1c.n0;
+            a0cVar.m(this);
+            a0cVar.f((char) 65533);
+            a0cVar.c = v0cVar;
             return;
         }
         if (d == '-') {
-            hzbVar.m(this);
-            xybVar.e.append('-');
+            a0cVar.f(d);
             return;
         }
-        szb szbVar = x1c.a;
-        if (d == '>') {
-            hzbVar.i();
-            hzbVar.c = szbVar;
-        } else if (d == 65535) {
-            hzbVar.l(this);
-            hzbVar.i();
-            hzbVar.c = szbVar;
+        if (d == '<') {
+            a0cVar.f(d);
+            a0cVar.c = q2c.V;
+        } else if (d == '>') {
+            a0cVar.f(d);
+            a0cVar.c = q2c.f;
+        } else if (d != 65535) {
+            a0cVar.f(d);
+            a0cVar.c = v0cVar;
         } else {
-            hzbVar.m(this);
-            StringBuilder sb2 = xybVar.e;
-            sb2.append("--");
-            sb2.append(d);
-            hzbVar.c = w0cVar;
+            a0cVar.l(this);
+            a0cVar.c = q2c.a;
         }
     }
 }

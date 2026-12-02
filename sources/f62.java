@@ -1,72 +1,90 @@
 // default package
 
-import android.content.Context;
-import android.view.MotionEvent;
+import android.os.Build;
+import org.telegram.ui.ActionBar.ActionBarPopupWindow$ActionBarPopupWindowLayout;
 import org.telegram.ui.Components.ChatAttachAlertPhotoLayout;
-import org.telegram.ui.PhotoViewer;
 
-/* compiled from: r8-map-id-f62e236920763c998eb624a0ee24bec0d616b5d14d253ce5ce80e1d3a8d76c43 */
+/* compiled from: r8-map-id-a1fbd2bd6d1f506293aad2a8b3024b9d8b92e90e827b38a0958e3a1a37fff2c9 */
 /* loaded from: classes2.dex */
-public final class f62 extends ub9 {
-    public final /* synthetic */ byte f3;
-    public final /* synthetic */ ChatAttachAlertPhotoLayout g3;
+public final /* synthetic */ class f62 implements Runnable {
+    public final /* synthetic */ byte a;
+    public final /* synthetic */ ChatAttachAlertPhotoLayout b;
 
-    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
-    public /* synthetic */ f62(ChatAttachAlertPhotoLayout chatAttachAlertPhotoLayout, Context context, atb atbVar, byte b) {
-        super(context, atbVar);
-        this.f3 = b;
-        this.g3 = chatAttachAlertPhotoLayout;
+    public /* synthetic */ f62(ChatAttachAlertPhotoLayout chatAttachAlertPhotoLayout, byte b) {
+        this.a = b;
+        this.b = chatAttachAlertPhotoLayout;
     }
 
-    @Override // ub9, androidx.recyclerview.widget.RecyclerView, android.view.ViewGroup
-    public final boolean onInterceptTouchEvent(MotionEvent motionEvent) {
-        switch (this.f3) {
-            case 1:
-                if (motionEvent.getAction() != 0 || motionEvent.getY() >= this.g3.d.f3.b[0] - gl.M(80.0f)) {
-                    break;
-                }
-                break;
-        }
-        return super.onInterceptTouchEvent(motionEvent);
-    }
-
-    @Override // ub9, androidx.recyclerview.widget.RecyclerView, android.view.ViewGroup, android.view.View
-    public final void onLayout(boolean z, int i, int i2, int i3, int i4) {
-        switch (this.f3) {
-            case 1:
-                super.onLayout(z, i, i2, i3, i4);
-                PhotoViewer.r0().r();
-                break;
-            default:
-                super.onLayout(z, i, i2, i3, i4);
-                break;
-        }
-    }
-
-    @Override // ub9, androidx.recyclerview.widget.RecyclerView, android.view.View
-    public final boolean onTouchEvent(MotionEvent motionEvent) {
-        switch (this.f3) {
-            case 1:
-                if (motionEvent.getAction() != 0 || motionEvent.getY() >= this.g3.d.f3.b[0] - gl.M(80.0f)) {
-                    break;
-                }
-                break;
-        }
-        return super.onTouchEvent(motionEvent);
-    }
-
-    @Override // ub9, androidx.recyclerview.widget.RecyclerView, android.view.View, android.view.ViewParent
-    public final void requestLayout() {
-        switch (this.f3) {
+    @Override // java.lang.Runnable
+    public final void run() {
+        byte b = this.a;
+        ChatAttachAlertPhotoLayout chatAttachAlertPhotoLayout = this.b;
+        switch (b) {
             case 0:
-                if (!this.g3.V0) {
-                    super.requestLayout();
-                    break;
+                boolean z = ChatAttachAlertPhotoLayout.J1;
+                chatAttachAlertPhotoLayout.N.setVisibility(8);
+                break;
+            case 1:
+                boolean z2 = ChatAttachAlertPhotoLayout.J1;
+                chatAttachAlertPhotoLayout.M0(false);
+                chatAttachAlertPhotoLayout.z0 = null;
+                break;
+            case 2:
+                boolean z3 = ChatAttachAlertPhotoLayout.J1;
+                chatAttachAlertPhotoLayout.M0(false);
+                chatAttachAlertPhotoLayout.z0 = null;
+                break;
+            case 3:
+                boolean z4 = ChatAttachAlertPhotoLayout.J1;
+                chatAttachAlertPhotoLayout.S.f();
+                break;
+            case 4:
+                boolean z5 = ChatAttachAlertPhotoLayout.J1;
+                chatAttachAlertPhotoLayout.g0();
+                break;
+            case 5:
+                boolean z6 = ChatAttachAlertPhotoLayout.J1;
+                bra braVar = chatAttachAlertPhotoLayout.d.h2;
+                ActionBarPopupWindow$ActionBarPopupWindowLayout popupLayout = chatAttachAlertPhotoLayout.N.getPopupLayout();
+                kra menuOverlay = braVar.getMenuOverlay();
+                if (menuOverlay != null && braVar.c.a[0] != null && braVar.getTitlesAlpha() > 0.0f) {
+                    if (!menuOverlay.e(braVar) || !menuOverlay.I) {
+                        menuOverlay.f(braVar, null, popupLayout);
+                        break;
+                    } else {
+                        menuOverlay.a(true);
+                        break;
+                    }
                 }
                 break;
+            case 6:
+                boolean z7 = ChatAttachAlertPhotoLayout.J1;
+                w22 w22Var = chatAttachAlertPhotoLayout.d;
+                if (ds.b(w22Var.k1.getParentActivity(), "android.permission.CAMERA") == 0) {
+                    chatAttachAlertPhotoLayout.B0();
+                    break;
+                } else {
+                    try {
+                        w22Var.k1.getParentActivity().requestPermissions(new String[]{"android.permission.CAMERA"}, 18);
+                        break;
+                    } catch (Exception unused) {
+                        return;
+                    }
+                }
             default:
-                super.requestLayout();
-                break;
+                boolean z8 = ChatAttachAlertPhotoLayout.J1;
+                try {
+                    int i = Build.VERSION.SDK_INT;
+                    w22 w22Var2 = chatAttachAlertPhotoLayout.d;
+                    if (i >= 33) {
+                        w22Var2.k1.getParentActivity().requestPermissions(new String[]{"android.permission.READ_MEDIA_VIDEO", "android.permission.READ_MEDIA_IMAGES"}, 4);
+                    } else {
+                        w22Var2.k1.getParentActivity().requestPermissions(new String[]{"android.permission.READ_EXTERNAL_STORAGE"}, 4);
+                    }
+                    break;
+                } catch (Exception unused2) {
+                    return;
+                }
         }
     }
 }

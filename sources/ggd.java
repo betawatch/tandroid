@@ -1,77 +1,40 @@
 // default package
 
-import android.accounts.Account;
-import android.content.Context;
-import android.os.Bundle;
-import android.os.IBinder;
-import android.os.IInterface;
-import android.os.Looper;
-import android.text.TextUtils;
+import android.os.Parcel;
+import android.os.Parcelable;
 
-/* compiled from: r8-map-id-f62e236920763c998eb624a0ee24bec0d616b5d14d253ce5ce80e1d3a8d76c43 */
+/* compiled from: r8-map-id-a1fbd2bd6d1f506293aad2a8b3024b9d8b92e90e827b38a0958e3a1a37fff2c9 */
 /* loaded from: classes.dex */
-public final class ggd extends s25 {
-    public final Context F;
-    public final byte G;
-    public final String H;
-    public final boolean I;
-    public final boolean J;
+public final class ggd extends c4 {
+    public static final Parcelable.Creator<ggd> CREATOR = new vkd(15);
+    public String a;
+    public String b;
+    public String c;
+    public String d;
+    public String e;
+    public String f;
+    public String h;
+    public String n;
+    public String r;
+    public boolean s;
+    public String w;
 
-    /* JADX WARN: Multi-variable type inference failed */
-    public ggd(int i, df4 df4Var, z25 z25Var, a35 a35Var, Context context, Looper looper) {
-        super(4, df4Var, z25Var, a35Var, context, looper);
-        this.F = context;
-        this.G = i;
-        this.H = null;
-        this.I = true;
-        this.J = true;
-    }
-
-    public final Bundle B() {
-        String packageName = this.F.getPackageName();
-        Bundle bundle = new Bundle();
-        bundle.putInt("com.google.android.gms.wallet.EXTRA_ENVIRONMENT", this.G);
-        bundle.putBoolean("com.google.android.gms.wallet.EXTRA_USING_ANDROID_PAY_BRAND", this.J);
-        bundle.putString("androidPackageName", packageName);
-        String str = this.H;
-        if (!TextUtils.isEmpty(str)) {
-            bundle.putParcelable("com.google.android.gms.wallet.EXTRA_BUYER_ACCOUNT", new Account(str, "com.google"));
-        }
-        bundle.putInt("com.google.android.gms.wallet.EXTRA_THEME", this.I ? 1 : 0);
-        return bundle;
-    }
-
-    @Override // sg0
-    public final /* synthetic */ IInterface b(IBinder iBinder) {
-        if (iBinder == null) {
-            return null;
-        }
-        IInterface queryLocalInterface = iBinder.queryLocalInterface("com.google.android.gms.wallet.internal.IOwService");
-        return queryLocalInterface instanceof enf ? (enf) queryLocalInterface : new enf(iBinder);
-    }
-
-    @Override // sg0
-    public final ga4[] f() {
-        return wud.b;
-    }
-
-    @Override // sg0
-    public final int i() {
-        return 12600000;
-    }
-
-    @Override // sg0
-    public final String l() {
-        return "com.google.android.gms.wallet.internal.IOwService";
-    }
-
-    @Override // sg0
-    public final String n() {
-        return "com.google.android.gms.wallet.service.BIND";
-    }
-
-    @Override // sg0
-    public final boolean x() {
-        return true;
+    @Override // android.os.Parcelable
+    public final void writeToParcel(Parcel parcel, int i) {
+        int r = w4f.r(parcel, 20293);
+        w4f.l(parcel, 2, this.a);
+        w4f.l(parcel, 3, this.b);
+        w4f.l(parcel, 4, this.c);
+        w4f.l(parcel, 5, this.d);
+        w4f.l(parcel, 6, this.e);
+        w4f.l(parcel, 7, this.f);
+        w4f.l(parcel, 8, this.h);
+        w4f.l(parcel, 9, this.n);
+        w4f.l(parcel, 10, this.r);
+        boolean z = this.s;
+        w4f.q(parcel, 11, 4);
+        parcel.writeInt(z ? 1 : 0);
+        w4f.l(parcel, 12, this.w);
+        w4f.s(parcel, r);
     }
 }

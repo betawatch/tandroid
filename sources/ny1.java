@@ -1,27 +1,26 @@
 // default package
 
-import android.content.Context;
-import org.telegram.ui.Components.ChatActivityEnterView;
+/* compiled from: r8-map-id-a1fbd2bd6d1f506293aad2a8b3024b9d8b92e90e827b38a0958e3a1a37fff2c9 */
+/* loaded from: classes2.dex */
+public final class ny1 implements su3 {
+    public boolean a = false;
+    public final /* synthetic */ float b;
+    public final /* synthetic */ mra c;
 
-/* compiled from: r8-map-id-f62e236920763c998eb624a0ee24bec0d616b5d14d253ce5ce80e1d3a8d76c43 */
-/* loaded from: classes3.dex */
-public final class ny1 extends z97 {
-    public final /* synthetic */ tsc E0;
-    public final /* synthetic */ ChatActivityEnterView F0;
-
-    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
-    public ny1(ChatActivityEnterView chatActivityEnterView, Context context, atb atbVar, tsc tscVar) {
-        super(context, atbVar);
-        this.F0 = chatActivityEnterView;
-        this.E0 = tscVar;
+    public ny1(float f, mra mraVar) {
+        this.b = f;
+        this.c = mraVar;
     }
 
-    @Override // z97
-    public final void m(long j) {
-        this.F0.setEffectId(j);
-        tsc tscVar = this.E0;
-        if (tscVar != null) {
-            tscVar.invalidate();
+    @Override // su3
+    public final void a(nva nvaVar, float f, float f2) {
+        if (this.a || f < this.b) {
+            return;
+        }
+        this.a = true;
+        try {
+            this.c.performHapticFeedback(3, 2);
+        } catch (Exception unused) {
         }
     }
 }

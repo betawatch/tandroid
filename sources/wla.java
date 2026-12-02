@@ -1,37 +1,86 @@
 // default package
 
-import android.content.Context;
+import android.view.View;
+import android.view.accessibility.AccessibilityNodeInfo;
 import java.util.ArrayList;
-import org.telegram.messenger.MediaController;
+import org.telegram.tgnet.TLRPC;
 
-/* compiled from: r8-map-id-f62e236920763c998eb624a0ee24bec0d616b5d14d253ce5ce80e1d3a8d76c43 */
+/* compiled from: r8-map-id-a1fbd2bd6d1f506293aad2a8b3024b9d8b92e90e827b38a0958e3a1a37fff2c9 */
 /* loaded from: classes2.dex */
-public final class wla extends uja {
-    public final /* synthetic */ foa m0;
+public final class wla extends r94 {
+    public final gsa X;
+    public final /* synthetic */ vla Y;
+    public final /* synthetic */ uoa Z;
 
     /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
-    public wla(foa foaVar, Context context) {
-        super(context);
-        this.m0 = foaVar;
+    public wla(uoa uoaVar, vla vlaVar) {
+        super(100, false);
+        this.Z = uoaVar;
+        this.Y = vlaVar;
+        this.X = new gsa();
     }
 
-    @Override // uja
-    public final boolean d(z77 z77Var) {
-        long playlistTopicId;
-        foa foaVar = this.m0;
-        una[] unaVarArr = foaVar.w1;
-        if (z77.Q4(z77Var.k) || z77Var.g4()) {
-            boolean V = MediaController.z().V(z77Var);
-            MediaController.z().u0(V ? unaVarArr[4].a : null, false);
-            return V;
+    @Override // r94
+    public final gsa B1(int i) {
+        int i2;
+        int i3;
+        sc9 adapter = this.Y.h.getAdapter();
+        uoa uoaVar = this.Z;
+        joa[] joaVarArr = uoaVar.w1;
+        TLRPC.Document F0 = (adapter != uoaVar.R || joaVarArr[5].a.isEmpty()) ? null : ((t87) joaVarArr[5].a.get(i)).F0();
+        gsa gsaVar = this.X;
+        gsaVar.b = 100.0f;
+        gsaVar.a = 100.0f;
+        if (F0 != null) {
+            TLRPC.PhotoSize x = qe4.x(F0.thumbs, 90, false, null, false);
+            if (x != null && (i2 = x.w) != 0 && (i3 = x.h) != 0) {
+                gsaVar.a = i2;
+                gsaVar.b = i3;
+            }
+            ArrayList<TLRPC.DocumentAttribute> arrayList = F0.attributes;
+            for (int i4 = 0; i4 < arrayList.size(); i4++) {
+                TLRPC.DocumentAttribute documentAttribute = arrayList.get(i4);
+                if ((documentAttribute instanceof TLRPC.TL_documentAttributeImageSize) || (documentAttribute instanceof TLRPC.TL_documentAttributeVideo)) {
+                    gsaVar.a = documentAttribute.w;
+                    gsaVar.b = documentAttribute.h;
+                    break;
+                }
+            }
         }
-        if (!z77Var.I3()) {
-            return false;
+        return gsaVar;
+    }
+
+    @Override // m95, ad9
+    public final void S(dj2 dj2Var, md9 md9Var, View view, v4 v4Var) {
+        super.S(dj2Var, md9Var, view, v4Var);
+        AccessibilityNodeInfo accessibilityNodeInfo = v4Var.a;
+        AccessibilityNodeInfo.CollectionItemInfo collectionItemInfo = accessibilityNodeInfo.getCollectionItemInfo();
+        uu2 uu2Var = collectionItemInfo != null ? new uu2(collectionItemInfo) : null;
+        if (uu2Var != null) {
+            AccessibilityNodeInfo.CollectionItemInfo collectionItemInfo2 = (AccessibilityNodeInfo.CollectionItemInfo) uu2Var.a;
+            if (collectionItemInfo2.isHeading()) {
+                accessibilityNodeInfo.setCollectionItemInfo(AccessibilityNodeInfo.CollectionItemInfo.obtain(collectionItemInfo2.getRowIndex(), collectionItemInfo2.getRowSpan(), collectionItemInfo2.getColumnIndex(), collectionItemInfo2.getColumnSpan(), false));
+            }
         }
-        MediaController z = MediaController.z();
-        ArrayList arrayList = unaVarArr[4].a;
-        long j = foaVar.f1;
-        playlistTopicId = foaVar.getPlaylistTopicId();
-        return z.q0(arrayList, z77Var, j, true, null, playlistTopicId);
+    }
+
+    @Override // v86
+    public final void y0(md9 md9Var, int[] iArr) {
+        super.y0(md9Var, iArr);
+        vla vlaVar = this.Y;
+        int i = vlaVar.F;
+        if (i == 0 || uoa.j0(i)) {
+            iArr[1] = Math.max(iArr[1], zoa.a(1) << 1);
+        } else if (vlaVar.F == 1) {
+            iArr[1] = Math.max(iArr[1], ol.M(56.0f) << 1);
+        }
+    }
+
+    @Override // ad9
+    public final int z() {
+        if (this.Y.h.getAdapter() != this.Z.R) {
+            return 0;
+        }
+        return A();
     }
 }

@@ -1,38 +1,27 @@
 // default package
 
-import android.os.BadParcelableException;
-import android.os.Parcel;
-import android.os.Parcelable;
+import android.os.RemoteException;
+import com.google.android.gms.common.api.Status;
 
-/* compiled from: r8-map-id-f62e236920763c998eb624a0ee24bec0d616b5d14d253ce5ce80e1d3a8d76c43 */
+/* compiled from: r8-map-id-a1fbd2bd6d1f506293aad2a8b3024b9d8b92e90e827b38a0958e3a1a37fff2c9 */
 /* loaded from: classes.dex */
 public abstract class ged {
-    public static final /* synthetic */ int a = 0;
+    public final byte a;
 
-    static {
-        ged.class.getClassLoader();
+    /* JADX WARN: Multi-variable type inference failed */
+    public ged(int i) {
+        this.a = i;
     }
 
-    public static Parcelable a(Parcel parcel, Parcelable.Creator creator) {
-        if (parcel.readInt() == 0) {
-            return null;
-        }
-        return (Parcelable) creator.createFromParcel(parcel);
+    public static Status e(RemoteException remoteException) {
+        return new Status(19, remoteException.getClass().getSimpleName() + ": " + remoteException.getLocalizedMessage(), null, null);
     }
 
-    public static void b(Parcel parcel) {
-        int dataAvail = parcel.dataAvail();
-        if (dataAvail > 0) {
-            throw new BadParcelableException(nm9.j(dataAvail, "Parcel data not fully consumed, unread size: "));
-        }
-    }
+    public abstract void a(Status status);
 
-    public static void c(Parcel parcel, Parcelable parcelable) {
-        if (parcelable == null) {
-            parcel.writeInt(0);
-        } else {
-            parcel.writeInt(1);
-            parcelable.writeToParcel(parcel, 0);
-        }
-    }
+    public abstract void b(RuntimeException runtimeException);
+
+    public abstract void c(qib qibVar, boolean z);
+
+    public abstract void d(ddd dddVar);
 }

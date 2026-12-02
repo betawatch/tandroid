@@ -1,65 +1,50 @@
 // default package
 
-import java.io.FilterInputStream;
-import java.io.IOException;
-import java.io.InputStream;
+import android.animation.Animator;
 
-/* compiled from: r8-map-id-f62e236920763c998eb624a0ee24bec0d616b5d14d253ce5ce80e1d3a8d76c43 */
+/* compiled from: r8-map-id-a1fbd2bd6d1f506293aad2a8b3024b9d8b92e90e827b38a0958e3a1a37fff2c9 */
 /* loaded from: classes.dex */
-public final class qj2 extends FilterInputStream {
-    public int a;
-    public int b;
+public final class qj2 implements Animator.AnimatorListener {
+    public final /* synthetic */ rj2 a;
+    public final /* synthetic */ tj2 b;
 
-    public qj2(InputStream inputStream) {
-        super(inputStream);
-        this.a = -1;
-        this.b = -1;
+    public qj2(tj2 tj2Var, rj2 rj2Var) {
+        this.b = tj2Var;
+        this.a = rj2Var;
     }
 
-    @Override // java.io.FilterInputStream, java.io.InputStream
-    public final boolean markSupported() {
-        return false;
+    @Override // android.animation.Animator.AnimatorListener
+    public final void onAnimationRepeat(Animator animator) {
+        tj2 tj2Var = this.b;
+        rj2 rj2Var = this.a;
+        tj2Var.a(1.0f, rj2Var, true);
+        rj2Var.k = rj2Var.e;
+        rj2Var.l = rj2Var.f;
+        rj2Var.m = rj2Var.g;
+        rj2Var.a((rj2Var.j + 1) % rj2Var.i.length);
+        if (!tj2Var.f) {
+            tj2Var.e += 1.0f;
+            return;
+        }
+        tj2Var.f = false;
+        animator.cancel();
+        animator.setDuration(1332L);
+        animator.start();
+        if (rj2Var.n) {
+            rj2Var.n = false;
+        }
     }
 
-    @Override // java.io.FilterInputStream, java.io.InputStream
-    public final int read(byte[] bArr, int i, int i2) {
-        bArr.getClass();
-        if (i < 0 || i2 < 0 || i2 > bArr.length - i) {
-            throw new IndexOutOfBoundsException();
-        }
-        if (i2 == 0) {
-            return 0;
-        }
-        int read = read();
-        if (read == -1) {
-            return -1;
-        }
-        bArr[i] = (byte) read;
-        int i3 = 1;
-        while (i3 < i2) {
-            try {
-                int read2 = read();
-                if (read2 == -1) {
-                    break;
-                }
-                bArr[i + i3] = (byte) read2;
-                i3++;
-            } catch (IOException unused) {
-            }
-        }
-        return i3;
+    @Override // android.animation.Animator.AnimatorListener
+    public final void onAnimationStart(Animator animator) {
+        this.b.e = 0.0f;
     }
 
-    @Override // java.io.FilterInputStream, java.io.InputStream
-    public final int read() {
-        int read = super.read();
-        if (read == 3 && this.a == 0 && this.b == 0) {
-            this.a = -1;
-            this.b = -1;
-            read = super.read();
-        }
-        this.a = this.b;
-        this.b = read;
-        return read;
+    @Override // android.animation.Animator.AnimatorListener
+    public final void onAnimationCancel(Animator animator) {
+    }
+
+    @Override // android.animation.Animator.AnimatorListener
+    public final void onAnimationEnd(Animator animator) {
     }
 }

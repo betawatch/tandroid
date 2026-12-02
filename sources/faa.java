@@ -1,40 +1,71 @@
 // default package
 
-import java.util.ArrayList;
-import org.telegram.tgnet.tl.TL_update;
+import android.content.Context;
+import android.graphics.Canvas;
+import android.view.View;
+import android.widget.LinearLayout;
+import org.telegram.tgnet.TLObject;
 
-/* compiled from: r8-map-id-f62e236920763c998eb624a0ee24bec0d616b5d14d253ce5ce80e1d3a8d76c43 */
-/* loaded from: classes.dex */
-public final /* synthetic */ class faa implements Runnable {
-    public final /* synthetic */ byte a;
-    public final /* synthetic */ oca b;
-    public final /* synthetic */ TL_update.TL_updateNewChannelMessage c;
-    public final /* synthetic */ long d;
+/* compiled from: r8-map-id-a1fbd2bd6d1f506293aad2a8b3024b9d8b92e90e827b38a0958e3a1a37fff2c9 */
+/* loaded from: classes2.dex */
+public final class faa extends psa {
+    public int q0;
+    public final /* synthetic */ laa r0;
 
-    public /* synthetic */ faa(oca ocaVar, TL_update.TL_updateNewChannelMessage tL_updateNewChannelMessage, long j, byte b) {
-        this.a = b;
-        this.b = ocaVar;
-        this.c = tL_updateNewChannelMessage;
-        this.d = j;
+    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
+    public faa(laa laaVar, Context context) {
+        super(context, null);
+        this.r0 = laaVar;
+        this.q0 = -1;
     }
 
-    @Override // java.lang.Runnable
-    public final void run() {
-        byte b = this.a;
-        long j = this.d;
-        TL_update.TL_updateNewChannelMessage tL_updateNewChannelMessage = this.c;
-        oca ocaVar = this.b;
-        switch (b) {
-            case 0:
-                ArrayList arrayList = new ArrayList();
-                arrayList.add(Integer.valueOf(tL_updateNewChannelMessage.message.id));
-                ocaVar.getMessagesStorage().e2(-j, arrayList, true, -1, 0, false, null);
-                break;
-            default:
-                ArrayList arrayList2 = new ArrayList();
-                arrayList2.add(Integer.valueOf(tL_updateNewChannelMessage.message.id));
-                ocaVar.getMessagesStorage().e2(-j, arrayList2, true, -1, 0, false, null);
-                break;
+    @Override // psa
+    public final boolean P() {
+        return false;
+    }
+
+    @Override // psa
+    public final boolean Q() {
+        return false;
+    }
+
+    @Override // psa
+    public final void T() {
+        this.r0.j1.invalidate();
+    }
+
+    @Override // android.view.ViewGroup
+    public final boolean drawChild(Canvas canvas, View view, long j) {
+        if (view == this.M) {
+            return true;
+        }
+        return super.drawChild(canvas, view, j);
+    }
+
+    @Override // psa, android.widget.FrameLayout, android.view.ViewGroup, android.view.View
+    public final void onLayout(boolean z, int i, int i2, int i3, int i4) {
+        super.onLayout(z, i, i2, i3, i4);
+        laa laaVar = this.r0;
+        LinearLayout linearLayout = laaVar.Z1;
+        linearLayout.setTranslationY(((i4 - i2) - linearLayout.getMeasuredHeight()) / 2.0f);
+        em1 em1Var = laaVar.b2;
+        em1Var.k0(em1Var.getY() + linearLayout.getY(), getBackgroundSizeY());
+    }
+
+    @Override // android.widget.FrameLayout, android.view.View
+    public final void onMeasure(int i, int i2) {
+        if (this.q0 != -1) {
+            super.onMeasure(i, i2);
+            int measuredHeight = getMeasuredHeight();
+            int i3 = this.q0;
+            if (measuredHeight < i3) {
+                i2 = View.MeasureSpec.makeMeasureSpec(Math.max(i3, getMeasuredHeight()), TLObject.FLAG_31);
+            }
+        }
+        super.onMeasure(i, i2);
+        int i4 = this.q0;
+        if (i4 == -1) {
+            this.q0 = Math.max(i4, getMeasuredHeight());
         }
     }
 }

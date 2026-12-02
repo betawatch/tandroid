@@ -1,53 +1,48 @@
 // default package
 
-import java.util.ArrayList;
+import android.content.Intent;
+import android.net.Uri;
+import org.telegram.tgnet.TLRPC;
 
-/* compiled from: r8-map-id-f62e236920763c998eb624a0ee24bec0d616b5d14d253ce5ce80e1d3a8d76c43 */
-/* loaded from: classes.dex */
-public final /* synthetic */ class jg6 implements Runnable {
-    public final /* synthetic */ byte a;
-    public final /* synthetic */ og6 b;
-    public final /* synthetic */ ng6 c;
+/* compiled from: r8-map-id-a1fbd2bd6d1f506293aad2a8b3024b9d8b92e90e827b38a0958e3a1a37fff2c9 */
+/* loaded from: classes2.dex */
+public final class jg6 extends d6 {
+    public final /* synthetic */ vg6 a;
 
-    public /* synthetic */ jg6(og6 og6Var, ng6 ng6Var, byte b) {
-        this.a = b;
-        this.b = og6Var;
-        this.c = ng6Var;
+    public jg6(vg6 vg6Var) {
+        this.a = vg6Var;
     }
 
-    @Override // java.lang.Runnable
-    public final void run() {
-        byte b = this.a;
-        ng6 ng6Var = this.c;
-        og6 og6Var = this.b;
-        switch (b) {
-            case 0:
-                ArrayList arrayList = og6Var.J;
-                arrayList.remove(ng6Var);
-                og6Var.K.l(ng6Var.a);
-                if (arrayList.isEmpty()) {
-                    og6.s();
-                }
-                or7.e().k(or7.G4, new Object[0]);
-                break;
-            case 1:
-                ArrayList arrayList2 = og6Var.J;
-                arrayList2.remove(ng6Var);
-                og6Var.K.l(ng6Var.a);
-                if (arrayList2.isEmpty()) {
-                    og6.s();
-                }
-                or7.e().k(or7.G4, new Object[0]);
-                break;
-            default:
-                ArrayList arrayList3 = og6Var.J;
-                arrayList3.remove(ng6Var);
-                og6Var.K.l(ng6Var.a);
-                if (arrayList3.isEmpty()) {
-                    og6.s();
-                }
-                or7.e().k(or7.G4, new Object[0]);
-                break;
+    @Override // d6
+    public final void b(int i) {
+        vg6 vg6Var = this.a;
+        if (i == -1) {
+            vg6Var.finishFragment();
+            return;
+        }
+        if (i != 1) {
+            if (i == 5) {
+                vg6Var.C0(false);
+                return;
+            }
+            if (i == 6) {
+                vg6Var.B0(null);
+                return;
+            }
+            if ((i == 2 || i == 3 || i == 4) && vg6Var.F != null) {
+                vg6Var.D0();
+                vg6Var.F.j(i != 3 ? i == 4 ? 2 : 0 : 1);
+                return;
+            }
+            return;
+        }
+        try {
+            TLRPC.GeoPoint geoPoint = vg6Var.J0.k.media.geo;
+            double d = geoPoint.lat;
+            double d2 = geoPoint._long;
+            vg6Var.getParentActivity().startActivity(new Intent("android.intent.action.VIEW", Uri.parse("geo:" + d + "," + d2 + "?q=" + d + "," + d2)));
+        } catch (Exception e) {
+            ve4.g(e, true);
         }
     }
 }

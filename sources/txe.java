@@ -1,98 +1,36 @@
 // default package
 
-import java.io.IOException;
-
-/* compiled from: r8-map-id-f62e236920763c998eb624a0ee24bec0d616b5d14d253ce5ce80e1d3a8d76c43 */
+/* compiled from: r8-map-id-a1fbd2bd6d1f506293aad2a8b3024b9d8b92e90e827b38a0958e3a1a37fff2c9 */
 /* loaded from: classes.dex */
-public abstract class txe implements Cloneable {
-    public final xxe a;
-    public xxe b;
-    public boolean c = false;
+public final class txe extends lde {
+    private static final txe zzb;
+    private int zzd;
+    private int zze;
 
-    public txe(xxe xxeVar) {
-        this.a = xxeVar;
-        this.b = (xxe) xxeVar.d(4);
+    static {
+        txe txeVar = new txe();
+        zzb = txeVar;
+        lde.k(txe.class, txeVar);
     }
 
-    public static void b(xxe xxeVar, xxe xxeVar2) {
-        o6f o6fVar = o6f.c;
-        o6fVar.getClass();
-        o6fVar.a(xxeVar.getClass()).d(xxeVar, xxeVar2);
-    }
-
-    public final void a(xxe xxeVar) {
-        if (this.c) {
-            d();
-            this.c = false;
+    @Override // lde
+    public final Object d(int i) {
+        int i2 = i - 1;
+        if (i2 == 0) {
+            return (byte) 1;
         }
-        b(this.b, xxeVar);
-    }
-
-    public final void c(byte[] bArr, int i, bve bveVar) {
-        if (this.c) {
-            d();
-            this.c = false;
+        if (i2 == 2) {
+            return new dme(zzb, "\u0004\u0001\u0000\u0001\u0001\u0001\u0001\u0000\u0000\u0000\u0001᠌\u0000", new Object[]{"zzd", "zze", h2e.g});
         }
-        try {
-            o6f o6fVar = o6f.c;
-            xxe xxeVar = this.b;
-            o6fVar.getClass();
-            g7f a = o6fVar.a(xxeVar.getClass());
-            xxe xxeVar2 = this.b;
-            eld eldVar = new eld();
-            bveVar.getClass();
-            a.c(xxeVar2, bArr, 0, i, eldVar);
-        } catch (pze e) {
-            throw e;
-        } catch (IOException e2) {
-            nic.g("Reading from byte array should not throw IOException.", e2);
-        } catch (IndexOutOfBoundsException unused) {
-            throw pze.a();
+        if (i2 == 3) {
+            return new txe();
         }
-    }
-
-    public final /* synthetic */ Object clone() {
-        txe txeVar = (txe) this.a.d(5);
-        txeVar.a(e());
-        return txeVar;
-    }
-
-    public final void d() {
-        xxe xxeVar = (xxe) this.b.d(4);
-        b(xxeVar, this.b);
-        this.b = xxeVar;
-    }
-
-    public final xxe e() {
-        boolean z = this.c;
-        xxe xxeVar = this.b;
-        if (z) {
-            return xxeVar;
+        if (i2 == 4) {
+            return new n0e(zzb);
         }
-        o6f o6fVar = o6f.c;
-        o6fVar.getClass();
-        o6fVar.a(xxeVar.getClass()).b(xxeVar);
-        this.c = true;
-        return this.b;
-    }
-
-    public final xxe f() {
-        xxe e = e();
-        boolean z = true;
-        byte byteValue = ((Byte) e.d(1)).byteValue();
-        if (byteValue != 1) {
-            if (byteValue == 0) {
-                z = false;
-            } else {
-                o6f o6fVar = o6f.c;
-                o6fVar.getClass();
-                z = o6fVar.a(e.getClass()).a(e);
-                e.d(2);
-            }
+        if (i2 == 5) {
+            return zzb;
         }
-        if (z) {
-            return e;
-        }
-        throw new cr2("Message was missing required fields.  (Lite runtime could not determine which fields were missing).");
+        throw null;
     }
 }

@@ -1,29 +1,35 @@
 // default package
 
-/* compiled from: r8-map-id-f62e236920763c998eb624a0ee24bec0d616b5d14d253ce5ce80e1d3a8d76c43 */
-/* loaded from: classes2.dex */
+import org.telegram.tgnet.ConnectionsManager;
+import org.telegram.tgnet.TLRPC;
+
+/* compiled from: r8-map-id-a1fbd2bd6d1f506293aad2a8b3024b9d8b92e90e827b38a0958e3a1a37fff2c9 */
+/* loaded from: classes.dex */
 public final /* synthetic */ class ue implements Runnable {
     public final /* synthetic */ byte a;
-    public final /* synthetic */ vhc b;
-    public final /* synthetic */ long c;
+    public final /* synthetic */ int b;
+    public final /* synthetic */ TLRPC.Updates c;
 
-    public /* synthetic */ ue(vhc vhcVar, long j, byte b) {
+    public /* synthetic */ ue(int i, TLRPC.Updates updates, byte b) {
         this.a = b;
-        this.b = vhcVar;
-        this.c = j;
+        this.b = i;
+        this.c = updates;
     }
 
     @Override // java.lang.Runnable
     public final void run() {
         byte b = this.a;
-        long j = this.c;
-        vhc vhcVar = this.b;
+        TLRPC.Updates updates = this.c;
+        int i = this.b;
         switch (b) {
             case 0:
-                vhcVar.a(Long.valueOf(j));
+                zg7.s1(i).X3(updates, false);
+                break;
+            case 1:
+                ConnectionsManager.lambda$onUnparsedMessageReceived$12(i, updates);
                 break;
             default:
-                vhcVar.a(Long.valueOf(j));
+                zg7.s1(i).X3(updates, false);
                 break;
         }
     }

@@ -1,12 +1,19 @@
 // default package
 
-import android.content.res.Configuration;
-import android.os.Build;
-
-/* compiled from: r8-map-id-f62e236920763c998eb624a0ee24bec0d616b5d14d253ce5ce80e1d3a8d76c43 */
+/* compiled from: r8-map-id-a1fbd2bd6d1f506293aad2a8b3024b9d8b92e90e827b38a0958e3a1a37fff2c9 */
 /* loaded from: classes.dex */
-public abstract class u4e {
-    public static we6 a(Configuration configuration) {
-        return Build.VERSION.SDK_INT >= 24 ? new we6(new ze6(vh0.j(configuration))) : we6.a(configuration.locale);
+public final class u4e extends b43 {
+    public final pk7 b;
+
+    public u4e(pk7 pk7Var) {
+        super((byte) 4);
+        this.b = pk7Var;
+    }
+
+    @Override // b43
+    public final Object a(Object obj) {
+        aqf b = iqf.b();
+        pk7 pk7Var = this.b;
+        return new dye(pk7Var, (akb) obj, b, new qib(pk7Var.b()));
     }
 }

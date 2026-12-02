@@ -1,32 +1,53 @@
 // default package
 
-/* compiled from: r8-map-id-f62e236920763c998eb624a0ee24bec0d616b5d14d253ce5ce80e1d3a8d76c43 */
-/* loaded from: classes.dex */
-public final class gva implements dy2, az2 {
-    public final dy2 a;
-    public final qy2 b;
+import android.graphics.Bitmap;
+import android.graphics.BitmapShader;
+import android.graphics.Canvas;
+import org.telegram.messenger.Utilities;
 
-    public gva(dy2 dy2Var, qy2 qy2Var) {
-        this.a = dy2Var;
-        this.b = qy2Var;
+/* compiled from: r8-map-id-a1fbd2bd6d1f506293aad2a8b3024b9d8b92e90e827b38a0958e3a1a37fff2c9 */
+/* loaded from: classes2.dex */
+public final /* synthetic */ class gva implements Runnable {
+    public final /* synthetic */ byte a;
+    public final /* synthetic */ hva b;
+    public final /* synthetic */ int c;
+
+    public /* synthetic */ gva(hva hvaVar, int i, byte b) {
+        this.a = b;
+        this.b = hvaVar;
+        this.c = i;
     }
 
-    @Override // az2
-    public final az2 getCallerFrame() {
-        dy2 dy2Var = this.a;
-        if (dy2Var instanceof az2) {
-            return (az2) dy2Var;
+    @Override // java.lang.Runnable
+    public final void run() {
+        byte b = this.a;
+        byte b2 = 1;
+        int i = this.c;
+        hva hvaVar = this.b;
+        switch (b) {
+            case 0:
+                int i2 = hvaVar.k;
+                em4[] em4VarArr = hvaVar.c;
+                if (em4VarArr[i] == null) {
+                    em4VarArr[i] = new em4(i2);
+                }
+                Bitmap bitmap = hvaVar.e;
+                if (bitmap == null) {
+                    hvaVar.e = Bitmap.createBitmap(i2, i2, Bitmap.Config.ALPHA_8);
+                    hvaVar.f = new Canvas(hvaVar.e);
+                } else {
+                    bitmap.eraseColor(0);
+                }
+                hvaVar.a(hvaVar.f, hvaVar.o);
+                Utilities.copyBitmaps(hvaVar.e, (Bitmap) em4VarArr[i].b);
+                ol.d3(new gva(hvaVar, i, b2));
+                break;
+            default:
+                hvaVar.d = i;
+                hvaVar.g.setShader((BitmapShader) hvaVar.c[i].c);
+                hvaVar.j = false;
+                hvaVar.p = true;
+                break;
         }
-        return null;
-    }
-
-    @Override // dy2
-    public final qy2 getContext() {
-        return this.b;
-    }
-
-    @Override // dy2
-    public final void resumeWith(Object obj) {
-        this.a.resumeWith(obj);
     }
 }

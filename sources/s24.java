@@ -1,78 +1,26 @@
 // default package
 
-import android.os.Handler;
-import android.view.MotionEvent;
-import android.view.View;
+import androidx.recyclerview.widget.RecyclerView;
 
-/* compiled from: r8-map-id-f62e236920763c998eb624a0ee24bec0d616b5d14d253ce5ce80e1d3a8d76c43 */
+/* compiled from: r8-map-id-a1fbd2bd6d1f506293aad2a8b3024b9d8b92e90e827b38a0958e3a1a37fff2c9 */
 /* loaded from: classes2.dex */
-public final class s24 implements View.OnTouchListener {
-    public final /* synthetic */ byte a;
-    public final /* synthetic */ Object b;
+public final class s24 extends m95 {
+    public final /* synthetic */ r44 Q;
 
-    public /* synthetic */ s24(Object obj, byte b) {
-        this.a = b;
-        this.b = obj;
+    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
+    public s24(r44 r44Var) {
+        super(8);
+        this.Q = r44Var;
     }
 
-    @Override // android.view.View.OnTouchListener
-    public final boolean onTouch(View view, MotionEvent motionEvent) {
-        byte b = this.a;
-        Object obj = this.b;
-        switch (b) {
-            case 0:
-                w34 w34Var = ((w24) obj).G;
-                if (motionEvent.getAction() != 0) {
-                    if (motionEvent.getAction() == 1 || motionEvent.getAction() == 3) {
-                        w34Var.f = false;
-                        break;
-                    }
-                } else {
-                    w34Var.f = true;
-                    break;
-                }
-                break;
-            case 1:
-                w34 w34Var2 = ((k34) obj).H;
-                if (motionEvent.getAction() != 0) {
-                    if (motionEvent.getAction() == 1 || motionEvent.getAction() == 3) {
-                        w34Var2.f = false;
-                        break;
-                    }
-                } else {
-                    w34Var2.f = true;
-                    break;
-                }
-                break;
-            case 2:
-                w34 w34Var3 = ((r34) obj).R;
-                if (motionEvent.getAction() != 0) {
-                    if (motionEvent.getAction() == 1 || motionEvent.getAction() == 3) {
-                        w34Var3.f = false;
-                        break;
-                    }
-                } else {
-                    w34Var3.f = true;
-                    break;
-                }
-                break;
-            default:
-                wa6 wa6Var = (wa6) obj;
-                ua6 ua6Var = wa6Var.H;
-                Handler handler = wa6Var.L;
-                mp mpVar = wa6Var.P;
-                int action = motionEvent.getAction();
-                int x = (int) motionEvent.getX();
-                int y = (int) motionEvent.getY();
-                if (action == 0 && mpVar != null && mpVar.isShowing() && x >= 0 && x < mpVar.getWidth() && y >= 0 && y < mpVar.getHeight()) {
-                    handler.postDelayed(ua6Var, 250L);
-                    break;
-                } else if (action == 1) {
-                    handler.removeCallbacks(ua6Var);
-                    break;
-                }
-                break;
+    @Override // ad9
+    public final void u0(RecyclerView recyclerView, md9 md9Var, int i) {
+        try {
+            ey3 ey3Var = new ey3((byte) 2, recyclerView.getContext(), this);
+            ey3Var.a = i;
+            v0(ey3Var);
+        } catch (Exception e) {
+            ve4.g(e, true);
         }
-        return false;
     }
 }

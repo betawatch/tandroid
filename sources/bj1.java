@@ -1,63 +1,46 @@
 // default package
 
-import org.telegram.tgnet.ConnectionsManager;
-import org.telegram.tgnet.TLRPC;
+import android.view.View;
 
-/* compiled from: r8-map-id-f62e236920763c998eb624a0ee24bec0d616b5d14d253ce5ce80e1d3a8d76c43 */
+/* compiled from: r8-map-id-a1fbd2bd6d1f506293aad2a8b3024b9d8b92e90e827b38a0958e3a1a37fff2c9 */
 /* loaded from: classes2.dex */
-public final /* synthetic */ class bj1 implements Runnable {
+public final /* synthetic */ class bj1 implements View.OnClickListener {
     public final /* synthetic */ byte a;
-    public final /* synthetic */ wj1 b;
+    public final /* synthetic */ hj1 b;
 
-    public /* synthetic */ bj1(wj1 wj1Var, byte b) {
+    public /* synthetic */ bj1(hj1 hj1Var, byte b) {
         this.a = b;
-        this.b = wj1Var;
+        this.b = hj1Var;
     }
 
-    /* JADX WARN: Multi-variable type inference failed */
-    @Override // java.lang.Runnable
-    public final void run() {
+    @Override // android.view.View.OnClickListener
+    public final void onClick(View view) {
         byte b = this.a;
-        Object[] objArr = 0;
-        wj1 wj1Var = this.b;
+        hj1 hj1Var = this.b;
         switch (b) {
             case 0:
-                y01.u(wj1Var.getContext(), ue6.M0(2131748147, null));
+                hj1Var.h0(view);
                 break;
             case 1:
-                y01.u(wj1Var.getContext(), ue6.M0(2131748113, null));
+                hj1Var.x.n(hj1Var.E != null, new yi1(hj1Var, (byte) 2), new o1(hj1Var, (byte) 11), 0);
+                hj1Var.L.H(0);
+                hj1Var.L.K(43);
+                hj1Var.n.d();
                 break;
             case 2:
-                vec vecVar = wj1Var.X0;
-                if (vecVar != null) {
-                    boolean z = wj1Var.f0;
-                    vecVar.g3.O((wj1Var.R0 != -1) == wj1Var.a1.a());
-                    if (z && wj1Var.R0 != -1) {
-                        wj1Var.a();
-                        break;
-                    }
+                if (!hj1Var.l0) {
+                    hj1Var.l0();
+                    break;
+                } else if (hj1Var.c0) {
+                    hj1Var.c0 = false;
+                    hj1Var.n0();
+                    break;
                 }
                 break;
-            case 3:
-                wj1Var.k1 = wj1Var.j1;
-                break;
-            case 4:
-                wj1Var.J0.setLoading(false);
-                break;
-            case 5:
-                wj1Var.Y0.setVisibility(8);
-                break;
-            case 6:
-                wj1Var.Y0.setVisibility(8);
-                break;
             default:
-                int i = wj1Var.o0;
-                gl.r(wj1Var.s1);
-                if (wj1Var.j1 != wj1Var.k1) {
-                    TLRPC.TL_channels_restrictSponsoredMessages tL_channels_restrictSponsoredMessages = new TLRPC.TL_channels_restrictSponsoredMessages();
-                    tL_channels_restrictSponsoredMessages.channel = fg7.s1(i).h1(-wj1Var.p0);
-                    tL_channels_restrictSponsoredMessages.restricted = wj1Var.j1;
-                    ConnectionsManager.getInstance(i).sendRequest(tL_channels_restrictSponsoredMessages, new fj1(wj1Var, objArr == true ? 1 : 0));
+                if (!hj1Var.c0) {
+                    hj1Var.c0 = true;
+                    hj1Var.n0();
                     break;
                 }
                 break;

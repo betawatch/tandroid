@@ -1,19 +1,23 @@
 // default package
 
-/* compiled from: r8-map-id-f62e236920763c998eb624a0ee24bec0d616b5d14d253ce5ce80e1d3a8d76c43 */
+import java.io.File;
+
+/* compiled from: r8-map-id-a1fbd2bd6d1f506293aad2a8b3024b9d8b92e90e827b38a0958e3a1a37fff2c9 */
 /* loaded from: classes.dex */
-public final class ozd implements hv7 {
-    public static final ozd a = new ozd();
-
-    static {
-        psb.z(psb.p(uid.class, psb.t(psb.p(uid.class, psb.t(psb.p(uid.class, psb.t(psb.p(uid.class, new nhd(1)), 2)), 3)), 4)));
-    }
-
-    @Override // t44
-    public final /* synthetic */ void a(Object obj, Object obj2) {
-        if (obj != null) {
-            throw new ClassCastException();
+public abstract class ozd {
+    public static boolean a(File file) {
+        if (!file.isDirectory()) {
+            file.delete();
+            return true;
         }
-        throw null;
+        File[] listFiles = file.listFiles();
+        if (listFiles == null) {
+            return false;
+        }
+        boolean z = true;
+        for (File file2 : listFiles) {
+            z = a(file2) && z;
+        }
+        return z;
     }
 }

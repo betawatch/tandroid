@@ -1,35 +1,35 @@
 // default package
 
-import j$.util.Objects;
-import org.telegram.tgnet.TLRPC;
-
-/* compiled from: r8-map-id-f62e236920763c998eb624a0ee24bec0d616b5d14d253ce5ce80e1d3a8d76c43 */
+/* compiled from: r8-map-id-a1fbd2bd6d1f506293aad2a8b3024b9d8b92e90e827b38a0958e3a1a37fff2c9 */
 /* loaded from: classes.dex */
 public final class ai5 {
-    public final long a;
-    public final int b;
+    public final v7c a;
+    public long b;
+    public boolean c;
+    public int d;
+    public long e;
+    public boolean f;
+    public boolean g;
+    public boolean h;
+    public boolean i;
+    public boolean j;
+    public long k;
+    public long l;
+    public boolean m;
 
-    public ai5(TLRPC.Message message) {
-        long B0 = z77.B0(message);
-        int i = message.id;
-        this.a = B0;
-        this.b = i;
+    public ai5(v7c v7cVar) {
+        this.a = v7cVar;
     }
 
-    public final boolean equals(Object obj) {
-        if (this == obj) {
-            return true;
-        }
-        if (obj != null && ai5.class == obj.getClass()) {
-            ai5 ai5Var = (ai5) obj;
-            if (this.a == ai5Var.a && this.b == ai5Var.b) {
-                return true;
+    public final void a(int i) {
+        long j = this.l;
+        if (j != -9223372036854775807L) {
+            long j2 = this.b;
+            long j3 = this.k;
+            if (j2 != j3) {
+                int i2 = (int) (j2 - j3);
+                this.a.a(j, this.m ? 1 : 0, i2, i, null);
             }
         }
-        return false;
-    }
-
-    public final int hashCode() {
-        return Objects.hash(Long.valueOf(this.a), Integer.valueOf(this.b));
     }
 }

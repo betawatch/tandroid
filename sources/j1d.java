@@ -1,137 +1,97 @@
 // default package
 
-import java.nio.ByteBuffer;
-import java.util.ArrayList;
-import java.util.HashMap;
-import org.telegram.messenger.MediaController;
+import android.content.Context;
+import android.view.View;
+import android.widget.FrameLayout;
+import android.widget.ImageView;
+import android.widget.TextView;
 import org.telegram.tgnet.TLObject;
-import org.telegram.tgnet.TLRPC;
-import org.telegram.tgnet.tl.TL_account;
-import org.telegram.ui.WallpapersListActivity;
 
-/* compiled from: r8-map-id-f62e236920763c998eb624a0ee24bec0d616b5d14d253ce5ce80e1d3a8d76c43 */
-/* loaded from: classes2.dex */
-public final /* synthetic */ class j1d implements Runnable {
-    public final /* synthetic */ byte a;
-    public final /* synthetic */ boolean b;
-    public final /* synthetic */ Object c;
-    public final /* synthetic */ Object d;
+/* compiled from: r8-map-id-a1fbd2bd6d1f506293aad2a8b3024b9d8b92e90e827b38a0958e3a1a37fff2c9 */
+/* loaded from: classes3.dex */
+public final class j1d extends FrameLayout {
+    public final TextView a;
+    public final ImageView b;
+    public fyc c;
+    public float d;
+    public float e;
+    public boolean f;
 
-    public /* synthetic */ j1d(Object obj, Object obj2, boolean z, byte b) {
-        this.a = b;
-        this.c = obj;
-        this.d = obj2;
-        this.b = z;
+    public j1d(Context context) {
+        super(context);
+        setClipChildren(false);
+        setClipToPadding(false);
+        TextView textView = new TextView(context);
+        this.a = textView;
+        textView.setSingleLine(true);
+        textView.setIncludeFontPadding(false);
+        textView.setGravity(21);
+        textView.setTextSize(1, 14.0f);
+        textView.setTypeface(ol.o1("fonts/rmedium.ttf"));
+        addView(textView);
+        ImageView imageView = new ImageView(context);
+        this.b = imageView;
+        imageView.setScaleType(ImageView.ScaleType.FIT_CENTER);
+        imageView.setImportantForAccessibility(2);
+        addView(imageView, tye.c(16.0f, 16));
     }
 
-    /* JADX WARN: Multi-variable type inference failed */
-    @Override // java.lang.Runnable
-    public final void run() {
-        int i;
-        TLRPC.WallPaperSettings wallPaperSettings;
-        boolean z;
-        TLRPC.WallPaperSettings wallPaperSettings2;
-        TLRPC.WallPaperSettings wallPaperSettings3;
-        TLRPC.Document document;
-        int i2;
-        int writeFrame;
-        byte b = this.a;
-        boolean z2 = true;
-        boolean z3 = this.b;
-        Object obj = this.d;
-        Object obj2 = this.c;
-        byte b2 = 2;
-        switch (b) {
-            case 0:
-                WallpapersListActivity wallpapersListActivity = (WallpapersListActivity) obj2;
-                TLObject tLObject = (TLObject) obj;
-                ArrayList arrayList = wallpapersListActivity.Y;
-                HashMap hashMap = wallpapersListActivity.Z;
-                boolean z4 = wallpapersListActivity.r;
-                HashMap hashMap2 = wallpapersListActivity.e0;
-                ArrayList arrayList2 = wallpapersListActivity.b0;
-                if (tLObject instanceof TL_account.TL_wallPapers) {
-                    TL_account.TL_wallPapers tL_wallPapers = (TL_account.TL_wallPapers) tLObject;
-                    wallpapersListActivity.d0.clear();
-                    hashMap2.clear();
-                    if (z4 != 1 && z4 != 2) {
-                        arrayList2.clear();
-                        hashMap.clear();
-                        arrayList.clear();
-                        arrayList.addAll(tL_wallPapers.wallpapers);
-                        arrayList2.addAll(wallpapersListActivity.c0);
-                    }
-                    int size = tL_wallPapers.wallpapers.size();
-                    int i3 = 0;
-                    while (i3 < size) {
-                        TLRPC.WallPaper wallPaper = tL_wallPapers.wallpapers.get(i3);
-                        if (!"fqv01SQemVIBAAAApND8LDRUhRU".equals(wallPaper.slug)) {
-                            if ((wallPaper instanceof TLRPC.TL_wallPaper) && !(wallPaper.document instanceof TLRPC.TL_documentEmpty)) {
-                                hashMap.put(wallPaper.slug, wallPaper);
-                                if (wallPaper.pattern && (document = wallPaper.document) != null && !hashMap2.containsKey(Long.valueOf(document.id))) {
-                                    wallpapersListActivity.d0.add(wallPaper);
-                                    hashMap2.put(Long.valueOf(wallPaper.document.id), wallPaper);
-                                }
-                                if (z4 != z2 && ((!(z = wallPaper.pattern) || ((wallPaperSettings3 = wallPaper.settings) != null && wallPaperSettings3.background_color != 0)) && ((z4 != b2 || z) && (etb.I.o() || (wallPaperSettings2 = wallPaper.settings) == null || wallPaperSettings2.intensity >= 0)))) {
-                                    arrayList2.add(wallPaper);
-                                }
-                            } else if (wallPaper.settings.background_color != 0 && (etb.I.o() || (wallPaperSettings = wallPaper.settings) == null || wallPaperSettings.intensity >= 0)) {
-                                TLRPC.WallPaperSettings wallPaperSettings4 = wallPaper.settings;
-                                int i4 = wallPaperSettings4.second_background_color;
-                                p1d p1dVar = (i4 == 0 || (i = wallPaperSettings4.third_background_color) == 0) ? new p1d(wallPaperSettings4.background_color, i4, wallPaperSettings4.rotation, null) : new p1d(wallPaperSettings4.background_color, i4, i, wallPaperSettings4.fourth_background_color, null);
-                                p1dVar.a = wallPaper.slug;
-                                p1dVar.h = wallPaperSettings4.intensity / 100.0f;
-                                p1dVar.f = gl.r1(wallPaperSettings4.rotation, false);
-                                p1dVar.k = wallPaper;
-                                arrayList2.add(p1dVar);
-                            }
-                        }
-                        i3++;
-                        z2 = true;
-                        b2 = 2;
-                    }
-                    wallpapersListActivity.B0();
-                    wallpapersListActivity.getMessagesStorage().q1(1, tL_wallPapers.wallpapers);
-                }
-                hd hdVar = wallpapersListActivity.M;
-                if (hdVar != null) {
-                    hdVar.dismiss();
-                    if (!z3) {
-                        wallpapersListActivity.G.C0(0);
-                        break;
-                    }
-                }
-                break;
-            default:
-                lv3 lv3Var = (lv3) obj2;
-                ByteBuffer byteBuffer = (ByteBuffer) obj;
-                MediaController mediaController = (MediaController) lv3Var.b;
-                while (byteBuffer.hasRemaining()) {
-                    int remaining = byteBuffer.remaining();
-                    ByteBuffer byteBuffer2 = mediaController.z1;
-                    if (remaining > byteBuffer2.remaining()) {
-                        i2 = byteBuffer.limit();
-                        byteBuffer.limit(byteBuffer.position() + byteBuffer2.remaining());
-                    } else {
-                        i2 = -1;
-                    }
-                    byteBuffer2.put(byteBuffer);
-                    if (byteBuffer2.position() == byteBuffer2.limit() || z3) {
-                        writeFrame = mediaController.writeFrame(byteBuffer2, !z3 ? byteBuffer2.limit() : byteBuffer.position());
-                        if (writeFrame != 0) {
-                            byteBuffer2.rewind();
-                            mediaController.l1 += (byteBuffer2.limit() / 2) / (mediaController.B1 / 1000);
-                            mediaController.m1++;
-                        } else {
-                            zd4.d("writing frame failed");
-                        }
-                    }
-                    if (i2 != -1) {
-                        byteBuffer.limit(i2);
-                    }
-                }
-                mediaController.N1.c(new sq6(lv3Var, byteBuffer, b2));
-                break;
+    public final void a() {
+        float height = (((getHeight() * 0.5f) - ol.M(19.0f)) * this.d) + ol.M(19.0f);
+        float width = getWidth() - (c() * 0.5f);
+        TextView textView = this.a;
+        textView.setPivotX(textView.getWidth());
+        textView.setPivotY(textView.getHeight() * 0.5f);
+        textView.setScaleX((this.d * 0.42857146f) + 1.0f);
+        textView.setScaleY((this.d * 0.42857146f) + 1.0f);
+        textView.setTranslationX(((getWidth() - c()) - b()) - textView.getWidth());
+        textView.setTranslationY(height - (textView.getHeight() * 0.5f));
+        ImageView imageView = this.b;
+        imageView.setTranslationX(width - ol.M(8.0f));
+        imageView.setTranslationY(height - ol.M(8.0f));
+        imageView.setAlpha(1.0f - this.d);
+        fyc fycVar = this.c;
+        if (fycVar != null) {
+            fycVar.setTranslationX(width - ol.M(20.0f));
+            this.c.setTranslationY(height - ol.M(20.0f));
+            this.c.setPivotX(ol.M(20.0f));
+            this.c.setPivotY(ol.M(20.0f));
+            this.c.setScaleX(((this.d * 0.4f) + 0.6f) * ((this.e * 0.12f) + 1.0f));
+            this.c.setScaleY(((this.d * 0.4f) + 0.6f) * (1.0f - (this.e * 0.18f)));
+            this.c.setAlpha(this.f ? 0.0f : this.d);
         }
+    }
+
+    public final float b() {
+        return ((ol.M(7.0f) - ol.M(2.0f)) * this.d) + ol.M(2.0f);
+    }
+
+    public final float c() {
+        return ((ol.M(23.0f) - ol.M(16.0f)) * this.d) + ol.M(16.0f);
+    }
+
+    @Override // android.widget.FrameLayout, android.view.ViewGroup, android.view.View
+    public final void onLayout(boolean z, int i, int i2, int i3, int i4) {
+        TextView textView = this.a;
+        textView.layout(0, 0, textView.getMeasuredWidth(), textView.getMeasuredHeight());
+        this.b.layout(0, 0, ol.M(16.0f), ol.M(16.0f));
+        fyc fycVar = this.c;
+        if (fycVar != null) {
+            fycVar.layout(0, 0, ol.M(40.0f), ol.M(40.0f));
+        }
+        a();
+    }
+
+    @Override // android.widget.FrameLayout, android.view.View
+    public final void onMeasure(int i, int i2) {
+        int makeMeasureSpec = View.MeasureSpec.makeMeasureSpec((int) (Math.max(0, View.MeasureSpec.getSize(i) - Math.round(b() + c())) / ((this.d * 0.42857146f) + 1.0f)), TLObject.FLAG_31);
+        int makeMeasureSpec2 = View.MeasureSpec.makeMeasureSpec(ol.M(16.0f), TLObject.FLAG_30);
+        this.a.measure(makeMeasureSpec, makeMeasureSpec2);
+        this.b.measure(View.MeasureSpec.makeMeasureSpec(ol.M(16.0f), TLObject.FLAG_30), View.MeasureSpec.makeMeasureSpec(ol.M(16.0f), TLObject.FLAG_30));
+        fyc fycVar = this.c;
+        if (fycVar != null) {
+            fycVar.measure(View.MeasureSpec.makeMeasureSpec(ol.M(40.0f), TLObject.FLAG_30), View.MeasureSpec.makeMeasureSpec(ol.M(40.0f), TLObject.FLAG_30));
+        }
+        setMeasuredDimension(View.resolveSize((int) Math.ceil(c() + b() + utb.z(this.d, 0.42857146f, 1.0f, r6.getMeasuredWidth())), i), View.resolveSize(ol.M(40.0f), i2));
     }
 }

@@ -1,179 +1,299 @@
 // default package
 
-import android.app.Activity;
-import android.graphics.Canvas;
-import android.graphics.LinearGradient;
-import android.graphics.Paint;
-import android.graphics.RectF;
-import android.graphics.Shader;
-import android.graphics.drawable.Drawable;
-import android.view.View;
-import android.view.accessibility.AccessibilityNodeInfo;
-import android.widget.FrameLayout;
-import android.widget.ImageView;
-import android.widget.LinearLayout;
-import android.widget.TextView;
-import org.telegram.messenger.beta.R;
-import org.telegram.ui.Components.Switch;
+import java.util.ArrayList;
+import java.util.HashMap;
+import org.telegram.tgnet.TLRPC;
+import org.telegram.ui.PhotoViewer;
 
-/* compiled from: r8-map-id-f62e236920763c998eb624a0ee24bec0d616b5d14d253ce5ce80e1d3a8d76c43 */
+/* compiled from: r8-map-id-a1fbd2bd6d1f506293aad2a8b3024b9d8b92e90e827b38a0958e3a1a37fff2c9 */
 /* loaded from: classes2.dex */
-public final class qz1 extends FrameLayout {
-    public final /* synthetic */ byte a = 0;
-    public boolean b;
-    public final View c;
-    public final Object d;
-    public final Object e;
-    public final Object f;
+public final class qz1 implements hi8 {
+    public boolean a;
+    public final /* synthetic */ Object b;
+    public final /* synthetic */ Object c;
+    public final /* synthetic */ ls6 d;
+    public final /* synthetic */ sz1 e;
 
-    public qz1(Activity activity, boolean z) {
-        super(activity);
-        this.b = false;
-        ImageView imageView = new ImageView(activity);
-        this.c = imageView;
-        imageView.setScaleType(ImageView.ScaleType.CENTER);
-        addView(imageView, vxe.d(32, 32.0f, 0, 12.0f, 4.0f, 0.0f, 0.0f));
-        LinearLayout linearLayout = new LinearLayout(activity);
-        linearLayout.setOrientation(1);
-        addView(linearLayout, vxe.d(-1, -2.0f, 0, 64.0f, 4.0f, 0.0f, 4.0f));
-        TextView textView = new TextView(activity);
-        this.d = textView;
-        textView.setTextSize(2, 16.0f);
-        textView.setGravity(3);
-        cub.X(textView, etb.G6, null);
-        linearLayout.addView(textView, vxe.t(-1, -2, 0, 0, 0, z ? 64 : 0, 0));
-        TextView textView2 = new TextView(activity);
-        this.e = textView2;
-        textView2.setTextSize(2, 13.0f);
-        textView2.setGravity(3);
-        cub.X(textView2, etb.y6, null);
-        linearLayout.addView(textView2, vxe.t(-1, -2, 0, 0, 4, z ? 64 : 0, 0));
-        setPadding(0, gl.M(4.0f), 0, gl.M(4.0f));
-        if (z) {
-            Switch r3 = new Switch(activity, null);
-            this.f = r3;
-            r3.setDrawIconType(1);
-            addView(r3, vxe.d(37, 40.0f, 21, 21.0f, 0.0f, 21.0f, 0.0f));
+    public qz1(sz1 sz1Var, Object obj, Object obj2, ls6 ls6Var) {
+        this.e = sz1Var;
+        this.b = obj;
+        this.c = obj2;
+        this.d = ls6Var;
+    }
+
+    @Override // hi8
+    public final CharSequence B(int i) {
+        return null;
+    }
+
+    @Override // hi8
+    public final int D(int i, pkc pkcVar) {
+        return 0;
+    }
+
+    @Override // hi8
+    public final void E(boolean z) {
+        this.a = z;
+    }
+
+    @Override // hi8
+    public final int G() {
+        return 0;
+    }
+
+    @Override // hi8
+    public final boolean H() {
+        return true;
+    }
+
+    @Override // hi8
+    public final boolean J() {
+        return false;
+    }
+
+    @Override // hi8
+    public final boolean K() {
+        return false;
+    }
+
+    @Override // hi8
+    public final void L(int i, pkc pkcVar, boolean z, int i2, int i3, boolean z2) {
+        this.e.B(null, this.b, null, this.c, z, i2, i3, this.d, this.a);
+    }
+
+    @Override // hi8
+    public final ii8 M(t87 t87Var, TLRPC.FileLocation fileLocation, int i, boolean z, boolean z2) {
+        return null;
+    }
+
+    @Override // hi8
+    public final boolean N() {
+        return true;
+    }
+
+    @Override // hi8
+    public final boolean O() {
+        return false;
+    }
+
+    @Override // hi8
+    public final boolean P() {
+        return false;
+    }
+
+    @Override // hi8
+    public final boolean Q() {
+        return false;
+    }
+
+    @Override // hi8
+    public final int R(Object obj) {
+        return 0;
+    }
+
+    @Override // hi8
+    public final int S(int i) {
+        return 0;
+    }
+
+    @Override // hi8
+    public final boolean T() {
+        return false;
+    }
+
+    @Override // hi8
+    public final boolean U() {
+        return true;
+    }
+
+    @Override // hi8
+    public final t87 V() {
+        return null;
+    }
+
+    @Override // hi8
+    public final long a() {
+        return 0L;
+    }
+
+    @Override // hi8
+    public final boolean a0() {
+        return false;
+    }
+
+    @Override // hi8
+    public final boolean b() {
+        return false;
+    }
+
+    @Override // hi8
+    public final String c0() {
+        return "";
+    }
+
+    @Override // hi8
+    public final ArrayList d() {
+        return null;
+    }
+
+    @Override // hi8
+    public final CharSequence d0(int i) {
+        return null;
+    }
+
+    @Override // hi8
+    public final void e() {
+        jc1 jc1Var;
+        tc1 d0 = PhotoViewer.r0().d0();
+        if (d0 == null || (jc1Var = d0.f) == null) {
+            return;
+        }
+        gw3 gw3Var = jc1Var.a;
+        gw3Var.requestFocus();
+        mw3 mw3Var = jc1Var.Q;
+        if (mw3Var != null) {
+            ((w22) ((sfd) mw3Var).a).v(gw3Var);
+        } else {
+            ol.F3(gw3Var);
         }
     }
 
-    @Override // android.view.ViewGroup, android.view.View
-    public final void dispatchDraw(Canvas canvas) {
-        switch (this.a) {
-            case 1:
-                super.dispatchDraw(canvas);
-                if (this.b) {
-                    canvas.drawRect(gl.M(64.0f), getMeasuredHeight() - 1, getMeasuredWidth(), getMeasuredHeight(), etb.j0);
-                    break;
-                }
-                break;
-            default:
-                super.dispatchDraw(canvas);
-                break;
-        }
+    @Override // hi8
+    public final boolean h() {
+        return false;
     }
 
-    @Override // android.view.ViewGroup
-    public final boolean drawChild(Canvas canvas, View view, long j) {
-        switch (this.a) {
-            case 0:
-                if (!(view instanceof era) || !this.b) {
-                    return super.drawChild(canvas, view, j);
-                }
-                era eraVar = (era) view;
-                canvas.save();
-                canvas.scale(0.8f, 0.8f);
-                canvas.translate(-gl.M(12.0f), gl.M(6.0f));
-                int color = eraVar.getTextPaint().getColor();
-                eraVar.getTextPaint().setColor(-1);
-                boolean drawChild = super.drawChild(canvas, view, j);
-                eraVar.getTextPaint().setColor(color);
-                canvas.restore();
-                return drawChild;
-            default:
-                return super.drawChild(canvas, view, j);
-        }
+    @Override // hi8
+    public final boolean i() {
+        return false;
     }
 
-    @Override // android.view.View
-    public final void onDraw(Canvas canvas) {
-        switch (this.a) {
-            case 0:
-                Drawable drawable = (Drawable) this.f;
-                RectF rectF = (RectF) this.d;
-                if (this.b) {
-                    canvas.save();
-                    int M = gl.M(26.0f);
-                    canvas.translate(gl.M(5.0f), (getMeasuredHeight() - M) / 2.0f);
-                    float f = M;
-                    rectF.set(-gl.M(5.0f), 0.0f, getMeasuredWidth() - getPaddingEnd(), f);
-                    float f2 = f / 2.0f;
-                    canvas.drawRoundRect(rectF, f2, f2, (Paint) this.e);
-                    canvas.translate(((getMeasuredWidth() - getPaddingEnd()) - gl.M(6.0f)) - drawable.getIntrinsicWidth(), gl.M(5.0f));
-                    drawable.draw(canvas);
-                    canvas.restore();
-                    break;
-                }
-                break;
-            default:
-                super.onDraw(canvas);
-                break;
-        }
+    @Override // hi8
+    public final gr5 k(int i) {
+        return null;
     }
 
-    @Override // android.view.View
-    public final void onInitializeAccessibilityNodeInfo(AccessibilityNodeInfo accessibilityNodeInfo) {
-        switch (this.a) {
-            case 1:
-                super.onInitializeAccessibilityNodeInfo(accessibilityNodeInfo);
-                Switch r0 = (Switch) this.f;
-                if (r0 != null) {
-                    accessibilityNodeInfo.setClassName("android.widget.Switch");
-                    accessibilityNodeInfo.setCheckable(true);
-                    accessibilityNodeInfo.setChecked(r0.h);
-                    StringBuilder sb = new StringBuilder();
-                    sb.append((Object) ((TextView) this.d).getText());
-                    sb.append("\n");
-                    sb.append((Object) ((TextView) this.e).getText());
-                    sb.append("\n");
-                    sb.append(ue6.M0(r0.h ? 2131747606 : 2131747608, null));
-                    accessibilityNodeInfo.setText(sb.toString());
-                    break;
-                }
-                break;
-            default:
-                super.onInitializeAccessibilityNodeInfo(accessibilityNodeInfo);
-                break;
-        }
+    @Override // hi8
+    public final boolean l() {
+        return true;
     }
 
-    @Override // android.widget.FrameLayout, android.view.ViewGroup, android.view.View
-    public final void onLayout(boolean z, int i, int i2, int i3, int i4) {
-        switch (this.a) {
-            case 0:
-                super.onLayout(z, i, i2, i3, i4);
-                ((Paint) this.e).setShader(new LinearGradient(0.0f, 0.0f, getMeasuredWidth(), 0.0f, new int[]{-9071617, -5999873}, new float[]{0.0f, 1.0f}, Shader.TileMode.CLAMP));
-                break;
-            default:
-                super.onLayout(z, i, i2, i3, i4);
-                break;
-        }
+    @Override // hi8
+    public final boolean o() {
+        return false;
     }
 
-    public qz1(Activity activity) {
-        super(activity);
-        this.d = new RectF();
-        this.e = new Paint(1);
-        this.b = false;
-        era eraVar = new era(activity);
-        this.c = eraVar;
-        addView(eraVar, vxe.c(-1.0f, -1));
-        setWillNotDraw(false);
-        Drawable drawable = activity.getDrawable(R.drawable.msg_mini_close_tooltip);
-        this.f = drawable;
-        drawable.setBounds(0, 0, drawable.getIntrinsicWidth(), drawable.getIntrinsicHeight());
-        setClipToPadding(false);
-        setClipChildren(false);
-        g4f.a(this);
+    @Override // hi8
+    public final boolean p() {
+        return false;
+    }
+
+    @Override // hi8
+    public final boolean q() {
+        return false;
+    }
+
+    @Override // hi8
+    public final boolean s() {
+        return true;
+    }
+
+    @Override // hi8
+    public final boolean t() {
+        return false;
+    }
+
+    @Override // hi8
+    public final HashMap u() {
+        return null;
+    }
+
+    @Override // hi8
+    public final boolean v() {
+        return false;
+    }
+
+    @Override // hi8
+    public final boolean w(int i) {
+        return false;
+    }
+
+    @Override // hi8
+    public final int x() {
+        return 0;
+    }
+
+    @Override // hi8
+    public final boolean y() {
+        return true;
+    }
+
+    @Override // hi8
+    public final boolean z() {
+        return this.a;
+    }
+
+    @Override // hi8
+    public final void A(int i) {
+    }
+
+    @Override // hi8
+    public final void C() {
+    }
+
+    @Override // hi8
+    public final void F() {
+    }
+
+    @Override // hi8
+    public final void I() {
+    }
+
+    @Override // hi8
+    public final void W() {
+    }
+
+    @Override // hi8
+    public final void X(int i) {
+    }
+
+    @Override // hi8
+    public final void Y(bw1 bw1Var) {
+    }
+
+    @Override // hi8
+    public final void Z(int i) {
+    }
+
+    @Override // hi8
+    public final void b0(int i) {
+    }
+
+    @Override // hi8
+    public final void c(pkc pkcVar) {
+    }
+
+    @Override // hi8
+    public final void f(CharSequence charSequence) {
+    }
+
+    @Override // hi8
+    public final void j() {
+    }
+
+    @Override // hi8
+    public final void m() {
+    }
+
+    @Override // hi8
+    public final void n() {
+    }
+
+    @Override // hi8
+    public final void r() {
+    }
+
+    @Override // hi8
+    public final void g(String str, String str2, boolean z) {
     }
 }

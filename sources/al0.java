@@ -1,26 +1,13 @@
 // default package
 
-import java.util.concurrent.locks.LockSupport;
-
-/* compiled from: r8-map-id-f62e236920763c998eb624a0ee24bec0d616b5d14d253ce5ce80e1d3a8d76c43 */
+/* compiled from: r8-map-id-a1fbd2bd6d1f506293aad2a8b3024b9d8b92e90e827b38a0958e3a1a37fff2c9 */
 /* loaded from: classes.dex */
-public final class al0 extends c2 {
-    public final Thread e;
-    public final f64 f;
+public final class al0 {
+    public final int a;
+    public int b;
+    public int c;
 
-    public al0(qy2 qy2Var, Thread thread, f64 f64Var) {
-        super(qy2Var, true);
-        this.e = thread;
-        this.f = f64Var;
-    }
-
-    @Override // uy5
-    public final void f(Object obj) {
-        Thread currentThread = Thread.currentThread();
-        Thread thread = this.e;
-        if (uu5.a(currentThread, thread)) {
-            return;
-        }
-        LockSupport.unpark(thread);
+    public al0(int i) {
+        this.a = i;
     }
 }

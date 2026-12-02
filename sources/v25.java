@@ -1,16 +1,30 @@
 // default package
 
-import android.os.Looper;
+import j$.util.Objects;
 
-/* compiled from: r8-map-id-f62e236920763c998eb624a0ee24bec0d616b5d14d253ce5ce80e1d3a8d76c43 */
-/* loaded from: classes.dex */
+/* compiled from: r8-map-id-a1fbd2bd6d1f506293aad2a8b3024b9d8b92e90e827b38a0958e3a1a37fff2c9 */
+/* loaded from: classes3.dex */
 public final class v25 {
-    public static final v25 c = new v25(new mof(13), Looper.getMainLooper());
-    public final mof a;
-    public final Looper b;
+    public final boolean a;
+    public final boolean b;
 
-    public v25(mof mofVar, Looper looper) {
-        this.a = mofVar;
-        this.b = looper;
+    public v25(boolean z, boolean z2) {
+        this.a = z;
+        this.b = z2;
+    }
+
+    public final boolean equals(Object obj) {
+        if (this == obj) {
+            return true;
+        }
+        if (!(obj instanceof v25)) {
+            return false;
+        }
+        v25 v25Var = (v25) obj;
+        return this.a == v25Var.a && this.b == v25Var.b;
+    }
+
+    public final int hashCode() {
+        return Objects.hash(Boolean.valueOf(this.a), Boolean.valueOf(this.b));
     }
 }

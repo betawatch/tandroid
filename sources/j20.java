@@ -1,64 +1,84 @@
 // default package
 
-import android.app.Activity;
-import android.content.Context;
-import android.text.TextUtils;
-import android.view.KeyEvent;
-import android.widget.TextView;
+import org.telegram.messenger.MediaController;
 
-/* compiled from: r8-map-id-f62e236920763c998eb624a0ee24bec0d616b5d14d253ce5ce80e1d3a8d76c43 */
+/* compiled from: r8-map-id-a1fbd2bd6d1f506293aad2a8b3024b9d8b92e90e827b38a0958e3a1a37fff2c9 */
 /* loaded from: classes2.dex */
-public final class j20 extends m20 {
-    public final /* synthetic */ byte E;
-    public final /* synthetic */ Context F;
-    public final /* synthetic */ KeyEvent.Callback G;
+public final class j20 implements Runnable {
+    public final /* synthetic */ byte a;
+    public final /* synthetic */ k20 b;
 
-    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
-    public /* synthetic */ j20(KeyEvent.Callback callback, Context context, Context context2, byte b) {
-        super(context);
-        this.E = b;
-        this.G = callback;
-        this.F = context2;
+    public /* synthetic */ j20(k20 k20Var, byte b) {
+        this.a = b;
+        this.b = k20Var;
     }
 
-    @Override // m20
-    public final TextView a() {
-        byte b = this.E;
-        KeyEvent.Callback callback = this.G;
-        Context context = this.F;
+    @Override // java.lang.Runnable
+    public final void run() {
+        byte b = this.a;
+        k20 k20Var = this.b;
         switch (b) {
             case 0:
-                mo6 mo6Var = new mo6((Activity) context);
-                cub.X(mo6Var, etb.Fj, ((s20) callback).H0);
-                mo6Var.setTextSize(1, 17.0f);
-                mo6Var.setTypeface(gl.o());
-                mo6Var.setEllipsize(TextUtils.TruncateAt.END);
-                mo6Var.setSingleLine(true);
-                return mo6Var;
-            case 1:
-                mo6 mo6Var2 = new mo6((Activity) context);
-                s20 s20Var = (s20) callback;
-                cub.X(mo6Var2, etb.Jj, s20Var.H0);
-                mo6Var2.setTextSize(1, 13.0f);
-                mo6Var2.setEllipsize(TextUtils.TruncateAt.END);
-                mo6Var2.setSingleLine(true);
-                mo6Var2.setPadding(gl.M(6.0f), 0, gl.M(6.0f), gl.M(1.0f));
-                int i = etb.i6;
-                rf0 Y = etb.Y(etb.v0(i, s20Var.H0), gl.M(4.0f), gl.M(4.0f));
-                ytb M = cub.M(i);
-                atb atbVar = s20Var.H0;
-                mo6Var2.setBackground(Y);
-                cub.j(mo6Var2, Y, null, M, atbVar);
-                mo6Var2.setOnClickListener(new t(this, mo6Var2, (byte) 21));
-                return mo6Var2;
+                int i = k20Var.w + 1;
+                k20Var.w = i;
+                if (i != 1) {
+                    if (i == 2) {
+                        ol.e3(this, 2000L);
+                        break;
+                    }
+                } else {
+                    f30 f30Var = k20Var.I;
+                    f30Var.w2 = -1;
+                    f30Var.x2 = MediaController.y().v0.b0;
+                    k20Var.x = System.currentTimeMillis();
+                    ol.e3(this, 2000L);
+                    ol.d3(k20Var.F);
+                    break;
+                }
+                break;
             default:
-                mo6 mo6Var3 = new mo6(context);
-                cub.X(mo6Var3, etb.Jj, ((p3a) callback).O);
-                mo6Var3.setTextSize(1, 12.0f);
-                mo6Var3.setEllipsize(TextUtils.TruncateAt.END);
-                mo6Var3.setSingleLine(true);
-                mo6Var3.setPadding(gl.M(0.0f), 0, gl.M(0.0f), gl.M(0.0f));
-                return mo6Var3;
+                f30 f30Var2 = k20Var.I;
+                mlc mlcVar = MediaController.y().j0;
+                long U = mlcVar == null ? 0L : mlcVar.U();
+                if (U != 0 && U != -9223372036854775807L) {
+                    float f = f30Var2.x2;
+                    long currentTimeMillis = System.currentTimeMillis();
+                    long j = currentTimeMillis - k20Var.x;
+                    k20Var.x = currentTimeMillis;
+                    long j2 = currentTimeMillis - k20Var.y;
+                    int i2 = k20Var.w;
+                    float f2 = ((long) ((f * r2) - (j * (i2 == 1 ? 3L : i2 == 2 ? 6L : 12L)))) / U;
+                    if (f2 < 0.0f) {
+                        f2 = 0.0f;
+                    }
+                    f30Var2.x2 = f2;
+                    t87 t87Var = MediaController.y().v0;
+                    if (t87Var != null && t87Var.I3()) {
+                        f30Var2.R0(t87Var, false);
+                    }
+                    if (f30Var2.w2 == -1 && k20Var.w > 0) {
+                        if (j2 > 200 || f30Var2.x2 == 0.0f) {
+                            k20Var.y = currentTimeMillis;
+                            if (f30Var2.x2 == 0.0f) {
+                                MediaController.y().j0(MediaController.y().v0, 0.0f);
+                                mlc mlcVar2 = MediaController.y().j0;
+                                if (mlcVar2 != null) {
+                                    mlcVar2.f0();
+                                }
+                            } else {
+                                MediaController.y().j0(MediaController.y().v0, f2);
+                            }
+                        }
+                        if (k20Var.w > 0 && f30Var2.x2 > 0.0f) {
+                            ol.e3(k20Var.F, 16L);
+                            break;
+                        }
+                    }
+                } else {
+                    k20Var.x = System.currentTimeMillis();
+                    break;
+                }
+                break;
         }
     }
 }

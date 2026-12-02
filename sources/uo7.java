@@ -1,19 +1,23 @@
 // default package
 
-import android.telephony.TelephonyCallback;
-import android.telephony.TelephonyDisplayInfo;
+import android.content.Context;
+import android.widget.FrameLayout;
 
-/* compiled from: r8-map-id-f62e236920763c998eb624a0ee24bec0d616b5d14d253ce5ce80e1d3a8d76c43 */
-/* loaded from: classes2.dex */
-public final class uo7 extends TelephonyCallback implements TelephonyCallback.DisplayInfoListener {
-    public final cx2 a;
+/* compiled from: r8-map-id-a1fbd2bd6d1f506293aad2a8b3024b9d8b92e90e827b38a0958e3a1a37fff2c9 */
+/* loaded from: classes3.dex */
+public final class uo7 extends FrameLayout {
+    public final FrameLayout a;
 
-    public uo7(cx2 cx2Var) {
-        this.a = cx2Var;
+    public uo7(Context context) {
+        super(context);
+        setClipChildren(false);
+        setClipToPadding(false);
+        FrameLayout frameLayout = new FrameLayout(context);
+        this.a = frameLayout;
+        addView(frameLayout, tye.e(-1, -2, 80));
     }
 
-    public final void onDisplayInfoChanged(TelephonyDisplayInfo telephonyDisplayInfo) {
-        int overrideNetworkType = telephonyDisplayInfo.getOverrideNetworkType();
-        this.a.i(overrideNetworkType == 3 || overrideNetworkType == 4 || overrideNetworkType == 5 ? 10 : 5);
+    public FrameLayout getContent() {
+        return this.a;
     }
 }

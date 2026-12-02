@@ -1,135 +1,40 @@
 // default package
 
-import android.graphics.Typeface;
-import android.view.View;
-
-/* compiled from: r8-map-id-f62e236920763c998eb624a0ee24bec0d616b5d14d253ce5ce80e1d3a8d76c43 */
+/* compiled from: r8-map-id-a1fbd2bd6d1f506293aad2a8b3024b9d8b92e90e827b38a0958e3a1a37fff2c9 */
 /* loaded from: classes2.dex */
-public final class uia extends gb {
-    public final /* synthetic */ via x;
+public final /* synthetic */ class uia implements Runnable {
+    public final /* synthetic */ byte a;
+    public final /* synthetic */ zja b;
 
-    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
-    public uia(via viaVar, via viaVar2) {
-        super(viaVar2);
-        this.x = viaVar;
+    public /* synthetic */ uia(zja zjaVar, byte b) {
+        this.a = b;
+        this.b = zjaVar;
     }
 
-    @Override // gb
-    public final boolean b() {
-        jja jjaVar = this.x.w0;
-        if (jjaVar.I || !jjaVar.P1) {
-            return false;
-        }
-        return !jjaVar.j1.o();
-    }
-
-    @Override // gb
-    public final void e(float f, float f2, boolean z) {
-        via viaVar = this.x;
-        jja jjaVar = viaVar.w0;
-        int i = jja.P2;
-        for (int i2 = 0; i2 < jjaVar.b.getChildCount(); i2++) {
-            View childAt = jjaVar.b.getChildAt(i2);
-            if (childAt != jjaVar.m1 && childAt != jjaVar.r1 && childAt != jjaVar.J1[1] && childAt != jjaVar.t1 && childAt != jjaVar.i1 && childAt != jjaVar.T1 && childAt != jjaVar.l1) {
-                childAt.setTranslationY(f);
-            }
-        }
-        jia jiaVar = jjaVar.w1;
-        jjaVar.k2 = f;
-        int i3 = viaVar.r0;
-        if (i3 != -1) {
-            if (!z) {
-                f2 = 1.0f - f2;
-            }
-            float f3 = 1.0f - f2;
-            jjaVar.g2 = (int) ((viaVar.s0 * f2) + (i3 * f3));
-            float f4 = ((i3 - r5) * f3) + f;
-            jiaVar.setTranslationY(f4);
-            if (z) {
-                jjaVar.x1.setTranslationY(f4);
-            } else {
-                jjaVar.x1.setTranslationY(f4 + jjaVar.w1.getPaddingTop());
-            }
-        } else {
-            int i4 = viaVar.t0;
-            if (i4 != -1) {
-                float f5 = 1.0f - f2;
-                jjaVar.g2 = (int) ((viaVar.u0 * f2) + (i4 * f5));
-                if (!z) {
-                    f5 = f2;
-                }
-                if (z) {
-                    jiaVar.setTranslationY(f - ((i4 - r5) * f2));
+    @Override // java.lang.Runnable
+    public final void run() {
+        byte b = this.a;
+        zja zjaVar = this.b;
+        switch (b) {
+            case 0:
+                zjaVar.r2 = true;
+                jt4 jt4Var = zjaVar.p2;
+                jt4Var.r.setText("");
+                ol.F3(jt4Var.r);
+                break;
+            default:
+                rk6 rk6Var = new rk6((byte) 24);
+                if (!zjaVar.d) {
+                    rk6Var.run();
+                    break;
                 } else {
-                    jiaVar.setTranslationY(((r5 - i4) * f5) + f);
+                    jt4 jt4Var2 = zjaVar.p2;
+                    if (jt4Var2 != null) {
+                        ol.u1(jt4Var2.r);
+                    }
+                    ol.e3(rk6Var, 300L);
+                    break;
                 }
-            }
         }
-        jjaVar.w1.setTopGlowOffset((int) (jjaVar.g2 + jjaVar.k2));
-        jjaVar.h1.setTranslationY(jjaVar.g2 + jjaVar.k2);
-        jjaVar.H1.setTranslationY(jjaVar.g2 + jjaVar.k2);
-        jjaVar.i1.invalidate();
-        jjaVar.D0 = jjaVar.k2;
-        jjaVar.c.invalidate();
-        jjaVar.O0();
-        viaVar.invalidate();
-    }
-
-    @Override // gb
-    public final void f() {
-        jja jjaVar = this.x.w0;
-        oia oiaVar = jjaVar.j1;
-        if (oiaVar == null || !oiaVar.o()) {
-            Typeface typeface = gl.a;
-        }
-        jjaVar.i2 = false;
-        int i = jjaVar.g2;
-        jjaVar.h2 = i;
-        jjaVar.w1.setTopGlowOffset(i);
-        jjaVar.h1.setTranslationY(jjaVar.g2);
-        jjaVar.H1.setTranslationY(jjaVar.g2);
-        jjaVar.w1.setTranslationY(0.0f);
-        jjaVar.x1.setTranslationY(0.0f);
-        jjaVar.O0();
-    }
-
-    @Override // gb
-    public final void g(boolean z) {
-        via viaVar = this.x;
-        jja jjaVar = viaVar.w0;
-        int i = jjaVar.h2;
-        int i2 = jjaVar.g2;
-        if (i != i2) {
-            viaVar.r0 = i;
-            viaVar.s0 = i2;
-            jjaVar.i2 = true;
-            jjaVar.g2 = i;
-            i2 = i;
-        } else {
-            viaVar.r0 = -1;
-            i = -1;
-        }
-        int i3 = viaVar.p0;
-        int i4 = viaVar.q0;
-        if (i3 != i4) {
-            viaVar.t0 = 0;
-            viaVar.u0 = 0;
-            jjaVar.i2 = true;
-            int i5 = i3 - i4;
-            if (z) {
-                viaVar.u0 = i5;
-            } else {
-                viaVar.u0 = 0 - i5;
-                i = viaVar.s0;
-            }
-            jjaVar.g2 = i;
-            i2 = i;
-        } else {
-            viaVar.t0 = -1;
-        }
-        jjaVar.w1.setTopGlowOffset((int) (jjaVar.k2 + i2));
-        jjaVar.h1.setTranslationY(jjaVar.k2 + jjaVar.g2);
-        jjaVar.H1.setTranslationY(jjaVar.k2 + jjaVar.g2);
-        viaVar.invalidate();
     }
 }

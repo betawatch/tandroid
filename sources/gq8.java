@@ -1,82 +1,113 @@
 // default package
 
-import android.content.Context;
-import android.graphics.Canvas;
+import android.graphics.Color;
+import android.graphics.LinearGradient;
+import android.graphics.Matrix;
 import android.graphics.Paint;
-import android.graphics.Path;
 import android.graphics.RectF;
-import android.view.MotionEvent;
-import android.view.View;
-import java.util.ArrayList;
-import org.telegram.tgnet.TLObject;
-import org.telegram.ui.PremiumPreviewFragment;
+import android.graphics.Shader;
 
-/* compiled from: r8-map-id-f62e236920763c998eb624a0ee24bec0d616b5d14d253ce5ce80e1d3a8d76c43 */
+/* compiled from: r8-map-id-a1fbd2bd6d1f506293aad2a8b3024b9d8b92e90e827b38a0958e3a1a37fff2c9 */
 /* loaded from: classes2.dex */
-public final class gq8 extends ub9 {
-    public final Paint f3;
-    private Path g3;
-    public final /* synthetic */ jq8 h3;
+public class gq8 {
+    public final stb a;
+    public LinearGradient d;
+    public final int g;
+    public final int h;
+    public final int i;
+    public final int j;
+    public boolean m;
+    public boolean n;
+    public float b = 0.5f;
+    public float c = 0.5f;
+    public final Matrix e = new Matrix();
+    public final Paint f = new Paint(1);
+    public final int[] l = new int[5];
+    public float o = 1.0f;
+    public float p = 1.5f;
+    public float q = 0.0f;
+    public final int k = -1;
 
-    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
-    public gq8(jq8 jq8Var, Context context) {
-        super(context, null);
-        this.h3 = jq8Var;
-        Paint paint = new Paint(1);
-        this.f3 = paint;
-        paint.setColor(etb.w0(null, etb.h5, false));
-        this.g3 = new Path();
+    public gq8(int i, int i2, int i3, int i4, stb stbVar) {
+        this.a = stbVar;
+        this.g = i;
+        this.h = i2;
+        this.i = i3;
+        this.j = i4;
     }
 
-    @Override // ub9, android.view.ViewGroup, android.view.View
-    public final void dispatchDraw(Canvas canvas) {
-        this.g3.rewind();
-        RectF rectF = gl.P;
-        rectF.set(0.0f, 0.0f, getWidth(), getHeight());
-        this.g3.addRoundRect(rectF, gl.M(16.0f), gl.M(16.0f), Path.Direction.CW);
-        int w0 = etb.w0(null, etb.h5, false);
-        Paint paint = this.f3;
-        paint.setColor(w0);
-        canvas.drawPath(this.g3, paint);
-        canvas.save();
-        canvas.clipPath(this.g3);
-        super.dispatchDraw(canvas);
-        canvas.restore();
-    }
-
-    @Override // ub9, android.view.ViewGroup, android.view.View
-    public final boolean dispatchTouchEvent(MotionEvent motionEvent) {
-        if (this.h3.n.r0 >= 1.0f) {
-            return false;
+    public final void a() {
+        LinearGradient linearGradient;
+        int b = b(this.g);
+        int b2 = b(this.h);
+        int i = this.i;
+        int b3 = i < 0 ? 0 : b(i);
+        int i2 = this.j;
+        int b4 = i2 < 0 ? 0 : b(i2);
+        int i3 = this.k;
+        int b5 = i3 < 0 ? 0 : b(i3);
+        LinearGradient linearGradient2 = this.d;
+        int[] iArr = this.l;
+        if (linearGradient2 != null && iArr[0] == b && iArr[1] == b2 && iArr[2] == b3 && iArr[3] == b4 && iArr[4] == b5) {
+            return;
         }
-        return super.dispatchTouchEvent(motionEvent);
+        iArr[0] = b;
+        iArr[1] = b2;
+        iArr[2] = b3;
+        iArr[3] = b4;
+        iArr[4] = b5;
+        if (b3 == 0) {
+            linearGradient = new LinearGradient(0.0f, this.o * 100.0f, this.p * 100.0f, this.q * 100.0f, new int[]{iArr[0], iArr[1]}, new float[]{0.0f, 1.0f}, Shader.TileMode.CLAMP);
+            this.d = linearGradient;
+        } else if (b4 == 0) {
+            LinearGradient linearGradient3 = new LinearGradient(0.0f, this.o * 100.0f, this.p * 100.0f, this.q * 100.0f, new int[]{iArr[0], iArr[1], iArr[2]}, new float[]{0.0f, 0.5f, 1.0f}, Shader.TileMode.CLAMP);
+            this.d = linearGradient3;
+            linearGradient = linearGradient3;
+        } else if (b5 == 0) {
+            LinearGradient linearGradient4 = new LinearGradient(0.0f, this.o * 100.0f, this.p * 100.0f, this.q * 100.0f, new int[]{iArr[0], iArr[1], iArr[2], iArr[3]}, new float[]{0.0f, 0.5f, 0.78f, 1.0f}, Shader.TileMode.CLAMP);
+            this.d = linearGradient4;
+            linearGradient = linearGradient4;
+        } else {
+            LinearGradient linearGradient5 = new LinearGradient(0.0f, this.o * 100.0f, this.p * 100.0f, this.q * 100.0f, new int[]{iArr[0], iArr[1], iArr[2], iArr[3], iArr[4]}, new float[]{0.0f, 0.425f, 0.655f, 0.78f, 1.0f}, Shader.TileMode.CLAMP);
+            this.d = linearGradient5;
+            linearGradient = linearGradient5;
+        }
+        linearGradient.setLocalMatrix(this.e);
+        this.f.setShader(this.d);
     }
 
-    @Override // ub9, androidx.recyclerview.widget.RecyclerView, android.view.ViewGroup
-    public final boolean onInterceptTouchEvent(MotionEvent motionEvent) {
-        if (this.h3.n.r0 >= 1.0f) {
-            return false;
+    public final int b(int i) {
+        int c = c(i);
+        if (!this.n) {
+            return c;
         }
-        return super.onInterceptTouchEvent(motionEvent);
+        return Color.argb(Color.alpha(c), Color.red(c) - 15, Color.green(c) - 15, Color.blue(c) - 15);
     }
 
-    @Override // ub9, androidx.recyclerview.widget.RecyclerView, android.view.View
-    public final void onSizeChanged(int i, int i2, int i3, int i4) {
-        super.onSizeChanged(i, i2, i3, i4);
-        PremiumPreviewFragment premiumPreviewFragment = this.h3.n;
-        int i5 = 0;
-        int i6 = 0;
-        while (true) {
-            ArrayList arrayList = premiumPreviewFragment.d;
-            if (i5 >= arrayList.size()) {
-                premiumPreviewFragment.P = i6;
-                return;
-            }
-            premiumPreviewFragment.N.a((lq8) arrayList.get(i5), false);
-            premiumPreviewFragment.N.measure(View.MeasureSpec.makeMeasureSpec(i, TLObject.FLAG_30), View.MeasureSpec.makeMeasureSpec(i2, TLObject.FLAG_31));
-            ((lq8) arrayList.get(i5)).h = i6;
-            i6 += premiumPreviewFragment.N.getMeasuredHeight();
-            i5++;
+    public int c(int i) {
+        return xtb.v0(i, this.a);
+    }
+
+    public final void d(int i, float f, int i2, int i3, float f2, int i4) {
+        a();
+        boolean z = this.m;
+        Matrix matrix = this.e;
+        int i5 = i4 - i2;
+        if (z) {
+            matrix.reset();
+            matrix.postScale((i3 - i) / 100.0f, i5 / 100.0f, this.b * 100.0f, this.c * 100.0f);
+            matrix.postTranslate(f, f2);
+            this.d.setLocalMatrix(matrix);
+            return;
         }
+        a();
+        matrix.reset();
+        matrix.postScale((i3 - i) / 100.0f, (i5 << 1) / 100.0f, 75.0f, 50.0f);
+        matrix.postTranslate(f, (-r9) + f2);
+        this.d.setLocalMatrix(matrix);
+    }
+
+    public final void e(RectF rectF) {
+        d((int) rectF.left, 0.0f, (int) rectF.top, (int) rectF.right, 0.0f, (int) rectF.bottom);
     }
 }

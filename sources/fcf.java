@@ -1,22 +1,29 @@
 // default package
 
 import android.content.Context;
-import android.content.SharedPreferences;
+import java.util.ArrayList;
 
-/* compiled from: r8-map-id-f62e236920763c998eb624a0ee24bec0d616b5d14d253ce5ce80e1d3a8d76c43 */
+/* compiled from: r8-map-id-a1fbd2bd6d1f506293aad2a8b3024b9d8b92e90e827b38a0958e3a1a37fff2c9 */
 /* loaded from: classes.dex */
-public abstract class fcf {
-    public static SharedPreferences a;
+public final class fcf implements xbf {
+    public final ArrayList a;
 
-    public static SharedPreferences a(Context context) {
-        SharedPreferences sharedPreferences;
-        synchronized (SharedPreferences.class) {
-            sharedPreferences = a;
-            if (sharedPreferences == null) {
-                sharedPreferences = (SharedPreferences) rbf.a(new fk7(context, (byte) 4));
-                a = sharedPreferences;
-            }
+    public fcf(Context context, tbf tbfVar) {
+        ArrayList arrayList = new ArrayList();
+        this.a = arrayList;
+        tbfVar.getClass();
+        arrayList.add(new cdf(context, tbfVar));
+    }
+
+    @Override // xbf
+    public final void a(qib qibVar) {
+        ArrayList arrayList = this.a;
+        int size = arrayList.size();
+        int i = 0;
+        while (i < size) {
+            Object obj = arrayList.get(i);
+            i++;
+            ((xbf) obj).a(qibVar);
         }
-        return sharedPreferences;
     }
 }

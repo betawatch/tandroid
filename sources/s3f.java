@@ -1,47 +1,22 @@
 // default package
 
-import java.util.Iterator;
-import java.util.Map;
+import android.util.Base64;
+import java.util.LinkedHashMap;
+import org.json.JSONException;
+import org.json.JSONObject;
 
-/* compiled from: r8-map-id-f62e236920763c998eb624a0ee24bec0d616b5d14d253ce5ce80e1d3a8d76c43 */
+/* compiled from: r8-map-id-a1fbd2bd6d1f506293aad2a8b3024b9d8b92e90e827b38a0958e3a1a37fff2c9 */
 /* loaded from: classes.dex */
-public final class s3f {
-    public static k3f a(Object obj, Object obj2) {
-        k3f k3fVar = (k3f) obj;
-        k3f k3fVar2 = (k3f) obj2;
-        if (!k3fVar2.isEmpty()) {
-            if (!k3fVar.a) {
-                if (k3fVar.isEmpty()) {
-                    k3fVar = new k3f();
-                } else {
-                    k3f k3fVar3 = new k3f(k3fVar);
-                    k3fVar3.a = true;
-                    k3fVar = k3fVar3;
-                }
-            }
-            k3fVar.c();
-            if (!k3fVar2.isEmpty()) {
-                k3fVar.putAll(k3fVar2);
-            }
+public abstract class s3f {
+    public static byte[] a(JSONObject jSONObject) {
+        LinkedHashMap linkedHashMap = f39.a;
+        String optString = jSONObject.optString("challenge", "");
+        optString.getClass();
+        if (optString.length() == 0) {
+            throw new JSONException("Challenge not found in request or is unexpectedly empty");
         }
-        return k3fVar;
-    }
-
-    public static void b(Object obj, Object obj2) {
-        k3f k3fVar = (k3f) obj;
-        if (obj2 != null) {
-            nic.d();
-            return;
-        }
-        if (k3fVar.isEmpty()) {
-            return;
-        }
-        Iterator it = k3fVar.entrySet().iterator();
-        if (it.hasNext()) {
-            Map.Entry entry = (Map.Entry) it.next();
-            entry.getKey();
-            entry.getValue();
-            throw new NoSuchMethodError();
-        }
+        byte[] decode = Base64.decode(optString, 11);
+        decode.getClass();
+        return decode;
     }
 }

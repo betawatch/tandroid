@@ -1,53 +1,185 @@
 // default package
 
-import j$.util.DesugarCollections;
-import java.util.AbstractList;
+import java.lang.reflect.Method;
+import java.lang.reflect.Modifier;
+import java.util.Arrays;
+import java.util.HashMap;
+import java.util.HashSet;
 import java.util.Iterator;
 import java.util.List;
-import java.util.ListIterator;
-import java.util.RandomAccess;
+import java.util.Map;
+import java.util.TreeMap;
+import org.scilab.forge.jlatexmath.TeXFormulaSettingsParser;
 
-/* compiled from: r8-map-id-f62e236920763c998eb624a0ee24bec0d616b5d14d253ce5ce80e1d3a8d76c43 */
+/* compiled from: r8-map-id-a1fbd2bd6d1f506293aad2a8b3024b9d8b92e90e827b38a0958e3a1a37fff2c9 */
 /* loaded from: classes.dex */
-public final class mrf extends AbstractList implements RandomAccess, aqf {
-    public final ypf a;
+public abstract class mrf {
+    public static final char[] a;
 
-    public mrf(ypf ypfVar) {
-        this.a = ypfVar;
+    static {
+        char[] cArr = new char[80];
+        a = cArr;
+        Arrays.fill(cArr, ' ');
     }
 
-    @Override // aqf
-    public final Object b(int i) {
-        return this.a.b.get(i);
+    public static void a(StringBuilder sb, int i, String str, Object obj) {
+        if (obj instanceof List) {
+            Iterator it = ((List) obj).iterator();
+            while (it.hasNext()) {
+                a(sb, i, str, it.next());
+            }
+            return;
+        }
+        if (obj instanceof Map) {
+            Iterator it2 = ((Map) obj).entrySet().iterator();
+            while (it2.hasNext()) {
+                a(sb, i, str, (Map.Entry) it2.next());
+            }
+            return;
+        }
+        sb.append('\n');
+        b(i, sb);
+        if (!str.isEmpty()) {
+            StringBuilder sb2 = new StringBuilder();
+            sb2.append(Character.toLowerCase(str.charAt(0)));
+            for (int i2 = 1; i2 < str.length(); i2++) {
+                char charAt = str.charAt(i2);
+                if (Character.isUpperCase(charAt)) {
+                    sb2.append("_");
+                }
+                sb2.append(Character.toLowerCase(charAt));
+            }
+            str = sb2.toString();
+        }
+        sb.append(str);
+        if (obj instanceof String) {
+            sb.append(": \"");
+            sb.append(ihf.a(new fpf(((String) obj).getBytes(mqf.a))));
+            sb.append('\"');
+            return;
+        }
+        if (obj instanceof fpf) {
+            sb.append(": \"");
+            sb.append(ihf.a((fpf) obj));
+            sb.append('\"');
+            return;
+        }
+        if (obj instanceof dqf) {
+            sb.append(" {");
+            c((dqf) obj, sb, i + 2);
+            sb.append("\n");
+            b(i, sb);
+            sb.append("}");
+            return;
+        }
+        if (!(obj instanceof Map.Entry)) {
+            sb.append(": ");
+            sb.append(obj);
+            return;
+        }
+        int i3 = i + 2;
+        sb.append(" {");
+        Map.Entry entry = (Map.Entry) obj;
+        a(sb, i3, "key", entry.getKey());
+        a(sb, i3, "value", entry.getValue());
+        sb.append("\n");
+        b(i, sb);
+        sb.append("}");
     }
 
-    @Override // java.util.AbstractList, java.util.List
-    public final /* bridge */ /* synthetic */ Object get(int i) {
-        return this.a.get(i);
+    public static void b(int i, StringBuilder sb) {
+        while (i > 0) {
+            int i2 = 80;
+            if (i <= 80) {
+                i2 = i;
+            }
+            sb.append(a, 0, i2);
+            i -= i2;
+        }
     }
 
-    @Override // java.util.AbstractList, java.util.AbstractCollection, java.util.Collection, java.lang.Iterable, java.util.List
-    public final Iterator iterator() {
-        return new pmd(this);
-    }
-
-    @Override // java.util.AbstractList, java.util.List
-    public final ListIterator listIterator(int i) {
-        return new p9e(this, i);
-    }
-
-    @Override // java.util.AbstractCollection, java.util.Collection, java.util.List
-    public final int size() {
-        return this.a.b.size();
-    }
-
-    @Override // aqf
-    public final List zzh() {
-        return DesugarCollections.unmodifiableList(this.a.b);
-    }
-
-    @Override // aqf
-    public final aqf zzd() {
-        return this;
+    public static void c(dqf dqfVar, StringBuilder sb, int i) {
+        int i2;
+        boolean equals;
+        Method method;
+        Method method2;
+        HashSet hashSet = new HashSet();
+        HashMap hashMap = new HashMap();
+        TreeMap treeMap = new TreeMap();
+        Method[] declaredMethods = dqfVar.getClass().getDeclaredMethods();
+        int length = declaredMethods.length;
+        int i3 = 0;
+        while (true) {
+            i2 = 3;
+            if (i3 >= length) {
+                break;
+            }
+            Method method3 = declaredMethods[i3];
+            if (!Modifier.isStatic(method3.getModifiers()) && method3.getName().length() >= 3) {
+                if (method3.getName().startsWith("set")) {
+                    hashSet.add(method3.getName());
+                } else if (Modifier.isPublic(method3.getModifiers()) && method3.getParameterTypes().length == 0) {
+                    if (method3.getName().startsWith("has")) {
+                        hashMap.put(method3.getName(), method3);
+                    } else if (method3.getName().startsWith("get")) {
+                        treeMap.put(method3.getName(), method3);
+                    }
+                }
+            }
+            i3++;
+        }
+        for (Map.Entry entry : treeMap.entrySet()) {
+            String substring = ((String) entry.getKey()).substring(i2);
+            if (substring.endsWith("List") && !substring.endsWith("OrBuilderList") && !substring.equals("List") && (method2 = (Method) entry.getValue()) != null && method2.getReturnType().equals(List.class)) {
+                a(sb, i, substring.substring(0, substring.length() - 4), dqf.c(method2, dqfVar, new Object[0]));
+            } else if (substring.endsWith(TeXFormulaSettingsParser.CHARTODEL_MAPPING_EL) && !substring.equals(TeXFormulaSettingsParser.CHARTODEL_MAPPING_EL) && (method = (Method) entry.getValue()) != null && method.getReturnType().equals(Map.class) && !method.isAnnotationPresent(Deprecated.class) && Modifier.isPublic(method.getModifiers())) {
+                a(sb, i, substring.substring(0, substring.length() - 3), dqf.c(method, dqfVar, new Object[0]));
+            } else if (hashSet.contains("set".concat(substring)) && (!substring.endsWith("Bytes") || !treeMap.containsKey("get".concat(substring.substring(0, substring.length() - 5))))) {
+                Method method4 = (Method) entry.getValue();
+                Method method5 = (Method) hashMap.get("has".concat(substring));
+                if (method4 != null) {
+                    Object c = dqf.c(method4, dqfVar, new Object[0]);
+                    if (method5 != null) {
+                        if (!((Boolean) dqf.c(method5, dqfVar, new Object[0])).booleanValue()) {
+                        }
+                        a(sb, i, substring, c);
+                    } else if (c instanceof Boolean) {
+                        if (!((Boolean) c).booleanValue()) {
+                        }
+                        a(sb, i, substring, c);
+                    } else if (c instanceof Integer) {
+                        if (((Integer) c).intValue() == 0) {
+                        }
+                        a(sb, i, substring, c);
+                    } else if (c instanceof Float) {
+                        if (Float.floatToRawIntBits(((Float) c).floatValue()) == 0) {
+                        }
+                        a(sb, i, substring, c);
+                    } else if (c instanceof Double) {
+                        if (Double.doubleToRawLongBits(((Double) c).doubleValue()) == 0) {
+                        }
+                        a(sb, i, substring, c);
+                    } else {
+                        if (c instanceof String) {
+                            equals = c.equals("");
+                        } else if (c instanceof fpf) {
+                            equals = c.equals(fpf.c);
+                        } else if (c instanceof rof) {
+                            if (c == ((dqf) ((dqf) ((rof) c)).h(6, null))) {
+                            }
+                            a(sb, i, substring, c);
+                        } else {
+                            if ((c instanceof Enum) && ((Enum) c).ordinal() == 0) {
+                            }
+                            a(sb, i, substring, c);
+                        }
+                        if (equals) {
+                        }
+                        a(sb, i, substring, c);
+                    }
+                }
+            }
+            i2 = 3;
+        }
     }
 }

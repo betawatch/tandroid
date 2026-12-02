@@ -1,51 +1,55 @@
 // default package
 
-import org.telegram.messenger.voip.VoIPService;
-import org.telegram.tgnet.RequestDelegate;
-import org.telegram.tgnet.TLObject;
 import org.telegram.tgnet.TLRPC;
-import org.telegram.tgnet.Vector;
 
-/* compiled from: r8-map-id-f62e236920763c998eb624a0ee24bec0d616b5d14d253ce5ce80e1d3a8d76c43 */
-/* loaded from: classes.dex */
-public final /* synthetic */ class d95 implements RequestDelegate {
-    public final /* synthetic */ byte a;
-    public final /* synthetic */ boolean b;
-    public final /* synthetic */ int c;
-    public final /* synthetic */ Object d;
+/* compiled from: r8-map-id-a1fbd2bd6d1f506293aad2a8b3024b9d8b92e90e827b38a0958e3a1a37fff2c9 */
+/* loaded from: classes3.dex */
+public final class d95 implements e95 {
+    public final /* synthetic */ boolean[] a;
+    public final /* synthetic */ x6d b;
 
-    public /* synthetic */ d95(ue6 ue6Var, boolean z, int i) {
-        this.a = (byte) 1;
-        this.d = ue6Var;
-        this.b = z;
-        this.c = i;
+    public d95(boolean[] zArr, x6d x6dVar) {
+        this.a = zArr;
+        this.b = x6dVar;
     }
 
-    @Override // org.telegram.tgnet.RequestDelegate
-    public final void run(TLObject tLObject, TLRPC.TL_error tL_error) {
-        byte b = this.a;
-        Object obj = this.d;
-        switch (b) {
-            case 0:
-                gl.d3(new dt1(obj, (Object) tLObject, this.c, this.b, (byte) 5));
-                break;
-            case 1:
-                ue6 ue6Var = (ue6) obj;
-                if (tLObject instanceof Vector) {
-                    gl.d3(new dt1((Object) ue6Var, tLObject, this.b, this.c, (byte) 7));
-                    break;
-                }
-                break;
-            default:
-                ((VoIPService) obj).lambda$startGroupCall$32(this.c, this.b, tLObject, tL_error);
-                break;
+    @Override // e95
+    public final void a() {
+        boolean[] zArr = this.a;
+        if (zArr[0]) {
+            return;
         }
+        zArr[0] = true;
+        this.b.a();
     }
 
-    public /* synthetic */ d95(kr7 kr7Var, int i, boolean z, byte b) {
-        this.a = b;
-        this.d = kr7Var;
-        this.c = i;
-        this.b = z;
+    @Override // e95
+    public final void b() {
+        boolean[] zArr = this.a;
+        if (zArr[0]) {
+            return;
+        }
+        zArr[0] = true;
+        this.b.b();
+    }
+
+    public final void c() {
+        boolean[] zArr = this.a;
+        if (zArr[0]) {
+            return;
+        }
+        zArr[0] = true;
+        x6d x6dVar = this.b;
+        x6dVar.b.b(4, null, x6dVar.c);
+    }
+
+    public final void d(TLRPC.WidgetQueryType widgetQueryType) {
+        boolean[] zArr = this.a;
+        if (zArr[0]) {
+            return;
+        }
+        zArr[0] = true;
+        x6d x6dVar = this.b;
+        c7d.x(x6dVar.a, x6dVar.b, x6dVar.c, widgetQueryType, x6dVar.d);
     }
 }

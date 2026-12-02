@@ -1,37 +1,26 @@
 // default package
 
-/* compiled from: r8-map-id-f62e236920763c998eb624a0ee24bec0d616b5d14d253ce5ce80e1d3a8d76c43 */
-/* loaded from: classes2.dex */
-public final /* synthetic */ class wg9 implements Runnable {
-    public final /* synthetic */ byte a;
-    public final /* synthetic */ ii9 b;
+import android.content.Context;
+import android.text.Editable;
+import android.text.TextUtils;
 
-    public /* synthetic */ wg9(ii9 ii9Var, byte b) {
-        this.a = b;
-        this.b = ii9Var;
+/* compiled from: r8-map-id-a1fbd2bd6d1f506293aad2a8b3024b9d8b92e90e827b38a0958e3a1a37fff2c9 */
+/* loaded from: classes2.dex */
+public final class wg9 extends bw3 {
+    public final /* synthetic */ xg9 F;
+
+    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
+    public wg9(xg9 xg9Var, Context context, stb stbVar) {
+        super(context, "", true, false, 1024, stbVar);
+        this.F = xg9Var;
     }
 
-    @Override // java.lang.Runnable
-    public final void run() {
-        byte b = this.a;
-        ii9 ii9Var = this.b;
-        switch (b) {
-            case 0:
-                zh9 zh9Var = ii9Var.e;
-                if (zh9Var != null) {
-                    zh9Var.s(ii9Var.K);
-                    break;
-                }
-                break;
-            case 1:
-                ii9Var.e.t(yh9.a);
-                break;
-            case 2:
-                ii9Var.e.t(yh9.b);
-                break;
-            default:
-                ii9Var.e.t(yh9.c);
-                break;
+    @Override // bw3
+    public final void b(Editable editable) {
+        xg9 xg9Var = this.F;
+        a61 a61Var = xg9Var.s;
+        if (a61Var != null) {
+            a61Var.setEnabled(xg9Var.d.optional || !TextUtils.isEmpty(xg9Var.n.getText()));
         }
     }
 }

@@ -1,34 +1,13 @@
 // default package
 
-import java.io.PrintStream;
-
-/* compiled from: r8-map-id-f62e236920763c998eb624a0ee24bec0d616b5d14d253ce5ce80e1d3a8d76c43 */
+/* compiled from: r8-map-id-a1fbd2bd6d1f506293aad2a8b3024b9d8b92e90e827b38a0958e3a1a37fff2c9 */
 /* loaded from: classes.dex */
-public abstract class pae {
-    public static final hcf a;
+public final class pae implements xv7 {
+    public static final pae a = new pae();
+    public static final ld4 b = new ld4("identifiedLanguage", z00.n(utb.o(tjd.class, new mid(1))));
 
-    static {
-        hcf jaeVar;
-        Integer num = null;
-        try {
-            try {
-                num = (Integer) Class.forName("android.os.Build$VERSION").getField("SDK_INT").get(null);
-            } catch (Exception e) {
-                System.err.println("Failed to retrieve value from android.os.Build$VERSION.SDK_INT due to the following exception.");
-                e.printStackTrace(System.err);
-            }
-            jaeVar = (num == null || num.intValue() < 19) ? !Boolean.getBoolean("com.google.devtools.build.android.desugar.runtime.twr_disable_mimic") ? new fbe() : new jae((byte) 0) : new jae((byte) 1);
-        } catch (Throwable th) {
-            PrintStream printStream = System.err;
-            String name = jae.class.getName();
-            StringBuilder sb = new StringBuilder(name.length() + or7.Q1);
-            sb.append("An error has occurred when initializing the try-with-resources desuguring strategy. The default strategy ");
-            sb.append(name);
-            sb.append("will be used. The error is: ");
-            printStream.println(sb.toString());
-            th.printStackTrace(System.err);
-            jaeVar = new jae((byte) 0);
-        }
-        a = jaeVar;
+    @Override // o54
+    public final void a(Object obj, Object obj2) {
+        ((yv7) obj2).a(b, ((pye) obj).a);
     }
 }

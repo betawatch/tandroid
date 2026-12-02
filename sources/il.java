@@ -1,48 +1,36 @@
 // default package
 
+import android.text.TextPaint;
+import android.text.style.ClickableSpan;
 import android.view.View;
-import android.widget.FrameLayout;
-import org.telegram.tgnet.TLObject;
-import org.telegram.ui.ActionBar.a;
 
-/* compiled from: r8-map-id-f62e236920763c998eb624a0ee24bec0d616b5d14d253ce5ce80e1d3a8d76c43 */
-/* loaded from: classes2.dex */
-public final class il extends FrameLayout {
-    public boolean a;
-    public int b;
-    public hn c;
-    public hn d;
+/* compiled from: r8-map-id-a1fbd2bd6d1f506293aad2a8b3024b9d8b92e90e827b38a0958e3a1a37fff2c9 */
+/* loaded from: classes.dex */
+public final class il extends ClickableSpan {
+    public final /* synthetic */ boolean a;
+    public final /* synthetic */ int b;
+    public final /* synthetic */ stb c;
+    public final /* synthetic */ Runnable d;
 
-    public hn getSubtitleTextView() {
-        return this.d;
+    public il(boolean z, int i, stb stbVar, Runnable runnable) {
+        this.a = z;
+        this.b = i;
+        this.c = stbVar;
+        this.d = runnable;
     }
 
-    public hn getTitle() {
-        return this.c;
+    @Override // android.text.style.ClickableSpan
+    public final void onClick(View view) {
+        this.d.run();
     }
 
-    @Override // android.widget.FrameLayout, android.view.ViewGroup, android.view.View
-    public final void onLayout(boolean z, int i, int i2, int i3, int i4) {
-        hn hnVar = this.d;
-        hn hnVar2 = this.c;
-        int D = zo8.D(42.0f, a.getCurrentActionBarHeight(), 2) + (this.a ? gl.m : 0);
-        int i5 = this.b;
-        if (hnVar.getVisibility() != 8) {
-            hnVar2.layout(i5, (gl.M(1.0f) + D) - hnVar2.getPaddingTop(), hnVar2.getMeasuredWidth() + i5, hnVar2.getPaddingBottom() + ((gl.M(1.3f) + (hnVar2.getTextHeight() + D)) - hnVar2.getPaddingTop()));
-        } else {
-            hnVar2.layout(i5, (gl.M(11.0f) + D) - hnVar2.getPaddingTop(), hnVar2.getMeasuredWidth() + i5, hnVar2.getPaddingBottom() + ((gl.M(11.0f) + (hnVar2.getTextHeight() + D)) - hnVar2.getPaddingTop()));
+    @Override // android.text.style.ClickableSpan, android.text.style.CharacterStyle
+    public final void updateDrawState(TextPaint textPaint) {
+        super.updateDrawState(textPaint);
+        textPaint.setUnderlineText(false);
+        if (this.a) {
+            textPaint.setTypeface(ol.o());
         }
-        hnVar.layout(i5, gl.M(20.0f) + D, hnVar.getMeasuredWidth() + i5, gl.M(24.0f) + hnVar.getTextHeight() + D);
-    }
-
-    @Override // android.widget.FrameLayout, android.view.View
-    public final void onMeasure(int i, int i2) {
-        int size = View.MeasureSpec.getSize(i);
-        hn hnVar = this.c;
-        int paddingRight = hnVar.getPaddingRight() + size;
-        int M = paddingRight - gl.M(16.0f);
-        hnVar.measure(View.MeasureSpec.makeMeasureSpec(M, TLObject.FLAG_31), View.MeasureSpec.makeMeasureSpec(hnVar.getPaddingRight() + gl.M(32.0f), TLObject.FLAG_31));
-        this.d.measure(View.MeasureSpec.makeMeasureSpec(M, TLObject.FLAG_31), View.MeasureSpec.makeMeasureSpec(gl.M(20.0f), TLObject.FLAG_31));
-        setMeasuredDimension(paddingRight, View.MeasureSpec.getSize(i2));
+        textPaint.setColor(xtb.v0(this.b, this.c));
     }
 }

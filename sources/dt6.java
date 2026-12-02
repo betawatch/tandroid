@@ -1,110 +1,547 @@
 // default package
 
-import org.telegram.SQLite.SQLiteCursor;
-import org.telegram.SQLite.SQLitePreparedStatement;
+import org.telegram.tgnet.RequestDelegate;
+import org.telegram.tgnet.TLObject;
 import org.telegram.tgnet.TLRPC;
 
-/* compiled from: r8-map-id-f62e236920763c998eb624a0ee24bec0d616b5d14d253ce5ce80e1d3a8d76c43 */
+/* compiled from: r8-map-id-a1fbd2bd6d1f506293aad2a8b3024b9d8b92e90e827b38a0958e3a1a37fff2c9 */
 /* loaded from: classes.dex */
-public final /* synthetic */ class dt6 implements Runnable {
+public final /* synthetic */ class dt6 implements RequestDelegate {
     public final /* synthetic */ byte a;
-    public final /* synthetic */ nv6 b;
-    public final /* synthetic */ String c;
+    public final /* synthetic */ hw6 b;
 
-    public /* synthetic */ dt6(nv6 nv6Var, String str, byte b) {
+    public /* synthetic */ dt6(hw6 hw6Var, byte b) {
         this.a = b;
-        this.b = nv6Var;
-        this.c = str;
+        this.b = hw6Var;
     }
 
-    /* JADX WARN: Multi-variable type inference failed */
-    /* JADX WARN: Removed duplicated region for block: B:24:0x00b8  */
-    /* JADX WARN: Removed duplicated region for block: B:27:0x00c0  */
-    @Override // java.lang.Runnable
-    /*
-        Code decompiled incorrectly, please refer to instructions dump.
-    */
-    public final void run() {
-        int i;
-        int i2;
-        TLRPC.TL_messages_getEmojiKeywordsDifference tL_messages_getEmojiKeywordsDifference;
+    @Override // org.telegram.tgnet.RequestDelegate
+    public final void run(final TLObject tLObject, TLRPC.TL_error tL_error) {
         byte b = this.a;
-        String str = this.c;
-        nv6 nv6Var = this.b;
+        final byte b2 = 4;
+        final byte b3 = 0;
+        final hw6 hw6Var = this.b;
         switch (b) {
             case 0:
-                nv6 nv6Var2 = this.b;
-                String str2 = this.c;
-                String str3 = null;
-                try {
-                    SQLiteCursor queryFinalized = nv6Var2.getMessagesStorage().b.queryFinalized("SELECT alias, version, date FROM emoji_keywords_info_v2 WHERE lang = ?", str2);
-                    if (queryFinalized.next()) {
-                        str3 = queryFinalized.stringValue(0);
-                        i = queryFinalized.intValue(1);
-                        try {
-                            queryFinalized.longValue(2);
-                        } catch (Exception e) {
-                            e = e;
-                            zd4.g(e, true);
-                            String str4 = str3;
-                            i2 = i;
-                            boolean z = r11.a;
-                            if (i2 != -1) {
-                            }
-                            nv6Var2.getConnectionsManager().sendRequest(tL_messages_getEmojiKeywordsDifference, new kh((Object) nv6Var2, i2, (Object) str4, (Object) str2, (byte) 5));
-                            return;
+                ol.d3(new Runnable() { // from class: nu6
+                    @Override // java.lang.Runnable
+                    public final void run() {
+                        byte b4 = b3;
+                        hw6 hw6Var2 = hw6Var;
+                        TLObject tLObject2 = tLObject;
+                        switch (b4) {
+                            case 0:
+                                if (tLObject2 instanceof TLRPC.TL_messages_stickerSet) {
+                                    TLRPC.TL_messages_stickerSet tL_messages_stickerSet = (TLRPC.TL_messages_stickerSet) tLObject2;
+                                    hw6 hw6Var3 = hw6Var;
+                                    hw6Var3.getUserConfig().e0 = tL_messages_stickerSet.set.short_name;
+                                    hw6Var3.getUserConfig().i0 = System.currentTimeMillis();
+                                    hw6Var3.getUserConfig().u(false);
+                                    hw6Var3.u1(hw6Var3.getUserConfig().e0, false, tL_messages_stickerSet, false, (int) (System.currentTimeMillis() / 1000));
+                                    for (int i = 0; i < tL_messages_stickerSet.documents.size(); i++) {
+                                        if (hw6Var3.currentAccount == ygc.t0) {
+                                            hw6Var3.n1(dr5.b(tL_messages_stickerSet.documents.get(i)), 0);
+                                        }
+                                    }
+                                    break;
+                                }
+                                break;
+                            case 1:
+                                if (tLObject2 instanceof TLRPC.TL_boolTrue) {
+                                    hw6Var2.getMessagesStorage().a.c(new gt6(hw6Var2, (byte) 13));
+                                    hw6Var2.g0[0].clear();
+                                    es7.f(hw6Var2.currentAccount).k(87, Boolean.FALSE, 0);
+                                    break;
+                                }
+                                break;
+                            case 2:
+                                if (tLObject2 instanceof TLRPC.TL_messages_stickerSet) {
+                                    TLRPC.TL_messages_stickerSet tL_messages_stickerSet2 = (TLRPC.TL_messages_stickerSet) tLObject2;
+                                    hw6 hw6Var4 = hw6Var;
+                                    hw6Var4.getUserConfig().c0 = tL_messages_stickerSet2.set.short_name;
+                                    hw6Var4.getUserConfig().g0 = System.currentTimeMillis();
+                                    hw6Var4.getUserConfig().u(false);
+                                    hw6Var4.u1(hw6Var4.getUserConfig().c0, false, tL_messages_stickerSet2, false, (int) (System.currentTimeMillis() / 1000));
+                                    hw6Var4.getNotificationCenter().k(es7.X2, new Object[0]);
+                                    break;
+                                }
+                                break;
+                            case 3:
+                                int currentTimeMillis = (int) (System.currentTimeMillis() / 1000);
+                                if (tLObject2 instanceof TLRPC.TL_messages_availableReactionsNotModified) {
+                                    hw6Var2.z1(0, currentTimeMillis, null, false);
+                                    break;
+                                } else if (tLObject2 instanceof TLRPC.TL_messages_availableReactions) {
+                                    TLRPC.TL_messages_availableReactions tL_messages_availableReactions = (TLRPC.TL_messages_availableReactions) tLObject2;
+                                    hw6Var2.z1(tL_messages_availableReactions.hash, currentTimeMillis, tL_messages_availableReactions.reactions, false);
+                                    break;
+                                }
+                                break;
+                            case 4:
+                                if (tLObject2 instanceof TLRPC.TL_messages_stickerSet) {
+                                    TLRPC.TL_messages_stickerSet tL_messages_stickerSet3 = (TLRPC.TL_messages_stickerSet) tLObject2;
+                                    hw6 hw6Var5 = hw6Var;
+                                    hw6Var5.getUserConfig().d0 = tL_messages_stickerSet3.set.short_name;
+                                    hw6Var5.getUserConfig().h0 = System.currentTimeMillis();
+                                    hw6Var5.getUserConfig().u(false);
+                                    hw6Var5.u1(hw6Var5.getUserConfig().d0, false, tL_messages_stickerSet3, false, (int) (System.currentTimeMillis() / 1000));
+                                    hw6Var5.getNotificationCenter().k(es7.Y2, new Object[0]);
+                                    break;
+                                }
+                                break;
+                            default:
+                                if (tLObject2 instanceof TLRPC.TL_messages_stickerSet) {
+                                    TLRPC.TL_messages_stickerSet tL_messages_stickerSet4 = (TLRPC.TL_messages_stickerSet) tLObject2;
+                                    hw6 hw6Var6 = hw6Var;
+                                    hw6Var6.getUserConfig().f0 = tL_messages_stickerSet4.set.short_name;
+                                    hw6Var6.getUserConfig().j0 = System.currentTimeMillis();
+                                    hw6Var6.getUserConfig().u(false);
+                                    hw6Var6.u1(hw6Var6.getUserConfig().f0, false, tL_messages_stickerSet4, false, (int) (System.currentTimeMillis() / 1000));
+                                    break;
+                                }
+                                break;
                         }
-                    } else {
-                        i = -1;
                     }
-                    queryFinalized.dispose();
-                } catch (Exception e2) {
-                    e = e2;
-                    i = -1;
-                }
-                String str42 = str3;
-                i2 = i;
-                boolean z2 = r11.a;
-                if (i2 != -1) {
-                    TLRPC.TL_messages_getEmojiKeywords tL_messages_getEmojiKeywords = new TLRPC.TL_messages_getEmojiKeywords();
-                    tL_messages_getEmojiKeywords.lang_code = str2;
-                    tL_messages_getEmojiKeywordsDifference = tL_messages_getEmojiKeywords;
-                } else {
-                    TLRPC.TL_messages_getEmojiKeywordsDifference tL_messages_getEmojiKeywordsDifference2 = new TLRPC.TL_messages_getEmojiKeywordsDifference();
-                    tL_messages_getEmojiKeywordsDifference2.lang_code = str2;
-                    tL_messages_getEmojiKeywordsDifference2.from_version = i2;
-                    tL_messages_getEmojiKeywordsDifference = tL_messages_getEmojiKeywordsDifference2;
-                }
-                nv6Var2.getConnectionsManager().sendRequest(tL_messages_getEmojiKeywordsDifference, new kh((Object) nv6Var2, i2, (Object) str42, (Object) str2, (byte) 5));
+                });
+                break;
             case 1:
-                try {
-                    SQLitePreparedStatement executeFast = nv6Var.getMessagesStorage().b.executeFast("DELETE FROM emoji_keywords_info_v2 WHERE lang = ?");
-                    executeFast.bindString(1, str);
-                    executeFast.step();
-                    executeFast.dispose();
-                    gl.d3(new dt6(nv6Var, str, (byte) 3));
+                if (tL_error == null) {
+                    hw6Var.getMessagesController().X3((TLRPC.Updates) tLObject, false);
+                    ol.d3(new gt6(hw6Var, (byte) 12));
                     break;
-                } catch (Exception e3) {
-                    zd4.g(e3, true);
-                    return;
+                } else {
+                    ol.d3(new gt6(hw6Var, (byte) 11));
+                    break;
                 }
             case 2:
-                nv6Var.C1.remove(str);
-                nv6Var.D1.add(str);
-                nv6Var.getNotificationCenter().k(or7.m3, new Object[0]);
+                final byte b4 = 1;
+                ol.d3(new Runnable() { // from class: nu6
+                    @Override // java.lang.Runnable
+                    public final void run() {
+                        byte b42 = b4;
+                        hw6 hw6Var2 = hw6Var;
+                        TLObject tLObject2 = tLObject;
+                        switch (b42) {
+                            case 0:
+                                if (tLObject2 instanceof TLRPC.TL_messages_stickerSet) {
+                                    TLRPC.TL_messages_stickerSet tL_messages_stickerSet = (TLRPC.TL_messages_stickerSet) tLObject2;
+                                    hw6 hw6Var3 = hw6Var;
+                                    hw6Var3.getUserConfig().e0 = tL_messages_stickerSet.set.short_name;
+                                    hw6Var3.getUserConfig().i0 = System.currentTimeMillis();
+                                    hw6Var3.getUserConfig().u(false);
+                                    hw6Var3.u1(hw6Var3.getUserConfig().e0, false, tL_messages_stickerSet, false, (int) (System.currentTimeMillis() / 1000));
+                                    for (int i = 0; i < tL_messages_stickerSet.documents.size(); i++) {
+                                        if (hw6Var3.currentAccount == ygc.t0) {
+                                            hw6Var3.n1(dr5.b(tL_messages_stickerSet.documents.get(i)), 0);
+                                        }
+                                    }
+                                    break;
+                                }
+                                break;
+                            case 1:
+                                if (tLObject2 instanceof TLRPC.TL_boolTrue) {
+                                    hw6Var2.getMessagesStorage().a.c(new gt6(hw6Var2, (byte) 13));
+                                    hw6Var2.g0[0].clear();
+                                    es7.f(hw6Var2.currentAccount).k(87, Boolean.FALSE, 0);
+                                    break;
+                                }
+                                break;
+                            case 2:
+                                if (tLObject2 instanceof TLRPC.TL_messages_stickerSet) {
+                                    TLRPC.TL_messages_stickerSet tL_messages_stickerSet2 = (TLRPC.TL_messages_stickerSet) tLObject2;
+                                    hw6 hw6Var4 = hw6Var;
+                                    hw6Var4.getUserConfig().c0 = tL_messages_stickerSet2.set.short_name;
+                                    hw6Var4.getUserConfig().g0 = System.currentTimeMillis();
+                                    hw6Var4.getUserConfig().u(false);
+                                    hw6Var4.u1(hw6Var4.getUserConfig().c0, false, tL_messages_stickerSet2, false, (int) (System.currentTimeMillis() / 1000));
+                                    hw6Var4.getNotificationCenter().k(es7.X2, new Object[0]);
+                                    break;
+                                }
+                                break;
+                            case 3:
+                                int currentTimeMillis = (int) (System.currentTimeMillis() / 1000);
+                                if (tLObject2 instanceof TLRPC.TL_messages_availableReactionsNotModified) {
+                                    hw6Var2.z1(0, currentTimeMillis, null, false);
+                                    break;
+                                } else if (tLObject2 instanceof TLRPC.TL_messages_availableReactions) {
+                                    TLRPC.TL_messages_availableReactions tL_messages_availableReactions = (TLRPC.TL_messages_availableReactions) tLObject2;
+                                    hw6Var2.z1(tL_messages_availableReactions.hash, currentTimeMillis, tL_messages_availableReactions.reactions, false);
+                                    break;
+                                }
+                                break;
+                            case 4:
+                                if (tLObject2 instanceof TLRPC.TL_messages_stickerSet) {
+                                    TLRPC.TL_messages_stickerSet tL_messages_stickerSet3 = (TLRPC.TL_messages_stickerSet) tLObject2;
+                                    hw6 hw6Var5 = hw6Var;
+                                    hw6Var5.getUserConfig().d0 = tL_messages_stickerSet3.set.short_name;
+                                    hw6Var5.getUserConfig().h0 = System.currentTimeMillis();
+                                    hw6Var5.getUserConfig().u(false);
+                                    hw6Var5.u1(hw6Var5.getUserConfig().d0, false, tL_messages_stickerSet3, false, (int) (System.currentTimeMillis() / 1000));
+                                    hw6Var5.getNotificationCenter().k(es7.Y2, new Object[0]);
+                                    break;
+                                }
+                                break;
+                            default:
+                                if (tLObject2 instanceof TLRPC.TL_messages_stickerSet) {
+                                    TLRPC.TL_messages_stickerSet tL_messages_stickerSet4 = (TLRPC.TL_messages_stickerSet) tLObject2;
+                                    hw6 hw6Var6 = hw6Var;
+                                    hw6Var6.getUserConfig().f0 = tL_messages_stickerSet4.set.short_name;
+                                    hw6Var6.getUserConfig().j0 = System.currentTimeMillis();
+                                    hw6Var6.getUserConfig().u(false);
+                                    hw6Var6.u1(hw6Var6.getUserConfig().f0, false, tL_messages_stickerSet4, false, (int) (System.currentTimeMillis() / 1000));
+                                    break;
+                                }
+                                break;
+                        }
+                    }
+                });
                 break;
             case 3:
-                nv6Var.C1.remove(str);
-                nv6Var.D1.add(str);
-                nv6Var.O(new String[]{str}, false);
-                nv6Var.getNotificationCenter().k(or7.m3, new Object[0]);
+                ol.d3(new aw6(hw6Var, tL_error, tLObject, b3));
                 break;
             case 4:
-                nv6Var.C1.remove(str);
-                nv6Var.getNotificationCenter().k(or7.K2, str);
+                final byte b5 = 3;
+                ol.d3(new Runnable() { // from class: nu6
+                    @Override // java.lang.Runnable
+                    public final void run() {
+                        byte b42 = b5;
+                        hw6 hw6Var2 = hw6Var;
+                        TLObject tLObject2 = tLObject;
+                        switch (b42) {
+                            case 0:
+                                if (tLObject2 instanceof TLRPC.TL_messages_stickerSet) {
+                                    TLRPC.TL_messages_stickerSet tL_messages_stickerSet = (TLRPC.TL_messages_stickerSet) tLObject2;
+                                    hw6 hw6Var3 = hw6Var;
+                                    hw6Var3.getUserConfig().e0 = tL_messages_stickerSet.set.short_name;
+                                    hw6Var3.getUserConfig().i0 = System.currentTimeMillis();
+                                    hw6Var3.getUserConfig().u(false);
+                                    hw6Var3.u1(hw6Var3.getUserConfig().e0, false, tL_messages_stickerSet, false, (int) (System.currentTimeMillis() / 1000));
+                                    for (int i = 0; i < tL_messages_stickerSet.documents.size(); i++) {
+                                        if (hw6Var3.currentAccount == ygc.t0) {
+                                            hw6Var3.n1(dr5.b(tL_messages_stickerSet.documents.get(i)), 0);
+                                        }
+                                    }
+                                    break;
+                                }
+                                break;
+                            case 1:
+                                if (tLObject2 instanceof TLRPC.TL_boolTrue) {
+                                    hw6Var2.getMessagesStorage().a.c(new gt6(hw6Var2, (byte) 13));
+                                    hw6Var2.g0[0].clear();
+                                    es7.f(hw6Var2.currentAccount).k(87, Boolean.FALSE, 0);
+                                    break;
+                                }
+                                break;
+                            case 2:
+                                if (tLObject2 instanceof TLRPC.TL_messages_stickerSet) {
+                                    TLRPC.TL_messages_stickerSet tL_messages_stickerSet2 = (TLRPC.TL_messages_stickerSet) tLObject2;
+                                    hw6 hw6Var4 = hw6Var;
+                                    hw6Var4.getUserConfig().c0 = tL_messages_stickerSet2.set.short_name;
+                                    hw6Var4.getUserConfig().g0 = System.currentTimeMillis();
+                                    hw6Var4.getUserConfig().u(false);
+                                    hw6Var4.u1(hw6Var4.getUserConfig().c0, false, tL_messages_stickerSet2, false, (int) (System.currentTimeMillis() / 1000));
+                                    hw6Var4.getNotificationCenter().k(es7.X2, new Object[0]);
+                                    break;
+                                }
+                                break;
+                            case 3:
+                                int currentTimeMillis = (int) (System.currentTimeMillis() / 1000);
+                                if (tLObject2 instanceof TLRPC.TL_messages_availableReactionsNotModified) {
+                                    hw6Var2.z1(0, currentTimeMillis, null, false);
+                                    break;
+                                } else if (tLObject2 instanceof TLRPC.TL_messages_availableReactions) {
+                                    TLRPC.TL_messages_availableReactions tL_messages_availableReactions = (TLRPC.TL_messages_availableReactions) tLObject2;
+                                    hw6Var2.z1(tL_messages_availableReactions.hash, currentTimeMillis, tL_messages_availableReactions.reactions, false);
+                                    break;
+                                }
+                                break;
+                            case 4:
+                                if (tLObject2 instanceof TLRPC.TL_messages_stickerSet) {
+                                    TLRPC.TL_messages_stickerSet tL_messages_stickerSet3 = (TLRPC.TL_messages_stickerSet) tLObject2;
+                                    hw6 hw6Var5 = hw6Var;
+                                    hw6Var5.getUserConfig().d0 = tL_messages_stickerSet3.set.short_name;
+                                    hw6Var5.getUserConfig().h0 = System.currentTimeMillis();
+                                    hw6Var5.getUserConfig().u(false);
+                                    hw6Var5.u1(hw6Var5.getUserConfig().d0, false, tL_messages_stickerSet3, false, (int) (System.currentTimeMillis() / 1000));
+                                    hw6Var5.getNotificationCenter().k(es7.Y2, new Object[0]);
+                                    break;
+                                }
+                                break;
+                            default:
+                                if (tLObject2 instanceof TLRPC.TL_messages_stickerSet) {
+                                    TLRPC.TL_messages_stickerSet tL_messages_stickerSet4 = (TLRPC.TL_messages_stickerSet) tLObject2;
+                                    hw6 hw6Var6 = hw6Var;
+                                    hw6Var6.getUserConfig().f0 = tL_messages_stickerSet4.set.short_name;
+                                    hw6Var6.getUserConfig().j0 = System.currentTimeMillis();
+                                    hw6Var6.getUserConfig().u(false);
+                                    hw6Var6.u1(hw6Var6.getUserConfig().f0, false, tL_messages_stickerSet4, false, (int) (System.currentTimeMillis() / 1000));
+                                    break;
+                                }
+                                break;
+                        }
+                    }
+                });
+                break;
+            case 5:
+                final byte b6 = 2;
+                ol.d3(new Runnable() { // from class: nu6
+                    @Override // java.lang.Runnable
+                    public final void run() {
+                        byte b42 = b6;
+                        hw6 hw6Var2 = hw6Var;
+                        TLObject tLObject2 = tLObject;
+                        switch (b42) {
+                            case 0:
+                                if (tLObject2 instanceof TLRPC.TL_messages_stickerSet) {
+                                    TLRPC.TL_messages_stickerSet tL_messages_stickerSet = (TLRPC.TL_messages_stickerSet) tLObject2;
+                                    hw6 hw6Var3 = hw6Var;
+                                    hw6Var3.getUserConfig().e0 = tL_messages_stickerSet.set.short_name;
+                                    hw6Var3.getUserConfig().i0 = System.currentTimeMillis();
+                                    hw6Var3.getUserConfig().u(false);
+                                    hw6Var3.u1(hw6Var3.getUserConfig().e0, false, tL_messages_stickerSet, false, (int) (System.currentTimeMillis() / 1000));
+                                    for (int i = 0; i < tL_messages_stickerSet.documents.size(); i++) {
+                                        if (hw6Var3.currentAccount == ygc.t0) {
+                                            hw6Var3.n1(dr5.b(tL_messages_stickerSet.documents.get(i)), 0);
+                                        }
+                                    }
+                                    break;
+                                }
+                                break;
+                            case 1:
+                                if (tLObject2 instanceof TLRPC.TL_boolTrue) {
+                                    hw6Var2.getMessagesStorage().a.c(new gt6(hw6Var2, (byte) 13));
+                                    hw6Var2.g0[0].clear();
+                                    es7.f(hw6Var2.currentAccount).k(87, Boolean.FALSE, 0);
+                                    break;
+                                }
+                                break;
+                            case 2:
+                                if (tLObject2 instanceof TLRPC.TL_messages_stickerSet) {
+                                    TLRPC.TL_messages_stickerSet tL_messages_stickerSet2 = (TLRPC.TL_messages_stickerSet) tLObject2;
+                                    hw6 hw6Var4 = hw6Var;
+                                    hw6Var4.getUserConfig().c0 = tL_messages_stickerSet2.set.short_name;
+                                    hw6Var4.getUserConfig().g0 = System.currentTimeMillis();
+                                    hw6Var4.getUserConfig().u(false);
+                                    hw6Var4.u1(hw6Var4.getUserConfig().c0, false, tL_messages_stickerSet2, false, (int) (System.currentTimeMillis() / 1000));
+                                    hw6Var4.getNotificationCenter().k(es7.X2, new Object[0]);
+                                    break;
+                                }
+                                break;
+                            case 3:
+                                int currentTimeMillis = (int) (System.currentTimeMillis() / 1000);
+                                if (tLObject2 instanceof TLRPC.TL_messages_availableReactionsNotModified) {
+                                    hw6Var2.z1(0, currentTimeMillis, null, false);
+                                    break;
+                                } else if (tLObject2 instanceof TLRPC.TL_messages_availableReactions) {
+                                    TLRPC.TL_messages_availableReactions tL_messages_availableReactions = (TLRPC.TL_messages_availableReactions) tLObject2;
+                                    hw6Var2.z1(tL_messages_availableReactions.hash, currentTimeMillis, tL_messages_availableReactions.reactions, false);
+                                    break;
+                                }
+                                break;
+                            case 4:
+                                if (tLObject2 instanceof TLRPC.TL_messages_stickerSet) {
+                                    TLRPC.TL_messages_stickerSet tL_messages_stickerSet3 = (TLRPC.TL_messages_stickerSet) tLObject2;
+                                    hw6 hw6Var5 = hw6Var;
+                                    hw6Var5.getUserConfig().d0 = tL_messages_stickerSet3.set.short_name;
+                                    hw6Var5.getUserConfig().h0 = System.currentTimeMillis();
+                                    hw6Var5.getUserConfig().u(false);
+                                    hw6Var5.u1(hw6Var5.getUserConfig().d0, false, tL_messages_stickerSet3, false, (int) (System.currentTimeMillis() / 1000));
+                                    hw6Var5.getNotificationCenter().k(es7.Y2, new Object[0]);
+                                    break;
+                                }
+                                break;
+                            default:
+                                if (tLObject2 instanceof TLRPC.TL_messages_stickerSet) {
+                                    TLRPC.TL_messages_stickerSet tL_messages_stickerSet4 = (TLRPC.TL_messages_stickerSet) tLObject2;
+                                    hw6 hw6Var6 = hw6Var;
+                                    hw6Var6.getUserConfig().f0 = tL_messages_stickerSet4.set.short_name;
+                                    hw6Var6.getUserConfig().j0 = System.currentTimeMillis();
+                                    hw6Var6.getUserConfig().u(false);
+                                    hw6Var6.u1(hw6Var6.getUserConfig().f0, false, tL_messages_stickerSet4, false, (int) (System.currentTimeMillis() / 1000));
+                                    break;
+                                }
+                                break;
+                        }
+                    }
+                });
+                break;
+            case 6:
+                final byte b7 = 5;
+                ol.d3(new Runnable() { // from class: nu6
+                    @Override // java.lang.Runnable
+                    public final void run() {
+                        byte b42 = b7;
+                        hw6 hw6Var2 = hw6Var;
+                        TLObject tLObject2 = tLObject;
+                        switch (b42) {
+                            case 0:
+                                if (tLObject2 instanceof TLRPC.TL_messages_stickerSet) {
+                                    TLRPC.TL_messages_stickerSet tL_messages_stickerSet = (TLRPC.TL_messages_stickerSet) tLObject2;
+                                    hw6 hw6Var3 = hw6Var;
+                                    hw6Var3.getUserConfig().e0 = tL_messages_stickerSet.set.short_name;
+                                    hw6Var3.getUserConfig().i0 = System.currentTimeMillis();
+                                    hw6Var3.getUserConfig().u(false);
+                                    hw6Var3.u1(hw6Var3.getUserConfig().e0, false, tL_messages_stickerSet, false, (int) (System.currentTimeMillis() / 1000));
+                                    for (int i = 0; i < tL_messages_stickerSet.documents.size(); i++) {
+                                        if (hw6Var3.currentAccount == ygc.t0) {
+                                            hw6Var3.n1(dr5.b(tL_messages_stickerSet.documents.get(i)), 0);
+                                        }
+                                    }
+                                    break;
+                                }
+                                break;
+                            case 1:
+                                if (tLObject2 instanceof TLRPC.TL_boolTrue) {
+                                    hw6Var2.getMessagesStorage().a.c(new gt6(hw6Var2, (byte) 13));
+                                    hw6Var2.g0[0].clear();
+                                    es7.f(hw6Var2.currentAccount).k(87, Boolean.FALSE, 0);
+                                    break;
+                                }
+                                break;
+                            case 2:
+                                if (tLObject2 instanceof TLRPC.TL_messages_stickerSet) {
+                                    TLRPC.TL_messages_stickerSet tL_messages_stickerSet2 = (TLRPC.TL_messages_stickerSet) tLObject2;
+                                    hw6 hw6Var4 = hw6Var;
+                                    hw6Var4.getUserConfig().c0 = tL_messages_stickerSet2.set.short_name;
+                                    hw6Var4.getUserConfig().g0 = System.currentTimeMillis();
+                                    hw6Var4.getUserConfig().u(false);
+                                    hw6Var4.u1(hw6Var4.getUserConfig().c0, false, tL_messages_stickerSet2, false, (int) (System.currentTimeMillis() / 1000));
+                                    hw6Var4.getNotificationCenter().k(es7.X2, new Object[0]);
+                                    break;
+                                }
+                                break;
+                            case 3:
+                                int currentTimeMillis = (int) (System.currentTimeMillis() / 1000);
+                                if (tLObject2 instanceof TLRPC.TL_messages_availableReactionsNotModified) {
+                                    hw6Var2.z1(0, currentTimeMillis, null, false);
+                                    break;
+                                } else if (tLObject2 instanceof TLRPC.TL_messages_availableReactions) {
+                                    TLRPC.TL_messages_availableReactions tL_messages_availableReactions = (TLRPC.TL_messages_availableReactions) tLObject2;
+                                    hw6Var2.z1(tL_messages_availableReactions.hash, currentTimeMillis, tL_messages_availableReactions.reactions, false);
+                                    break;
+                                }
+                                break;
+                            case 4:
+                                if (tLObject2 instanceof TLRPC.TL_messages_stickerSet) {
+                                    TLRPC.TL_messages_stickerSet tL_messages_stickerSet3 = (TLRPC.TL_messages_stickerSet) tLObject2;
+                                    hw6 hw6Var5 = hw6Var;
+                                    hw6Var5.getUserConfig().d0 = tL_messages_stickerSet3.set.short_name;
+                                    hw6Var5.getUserConfig().h0 = System.currentTimeMillis();
+                                    hw6Var5.getUserConfig().u(false);
+                                    hw6Var5.u1(hw6Var5.getUserConfig().d0, false, tL_messages_stickerSet3, false, (int) (System.currentTimeMillis() / 1000));
+                                    hw6Var5.getNotificationCenter().k(es7.Y2, new Object[0]);
+                                    break;
+                                }
+                                break;
+                            default:
+                                if (tLObject2 instanceof TLRPC.TL_messages_stickerSet) {
+                                    TLRPC.TL_messages_stickerSet tL_messages_stickerSet4 = (TLRPC.TL_messages_stickerSet) tLObject2;
+                                    hw6 hw6Var6 = hw6Var;
+                                    hw6Var6.getUserConfig().f0 = tL_messages_stickerSet4.set.short_name;
+                                    hw6Var6.getUserConfig().j0 = System.currentTimeMillis();
+                                    hw6Var6.getUserConfig().u(false);
+                                    hw6Var6.u1(hw6Var6.getUserConfig().f0, false, tL_messages_stickerSet4, false, (int) (System.currentTimeMillis() / 1000));
+                                    break;
+                                }
+                                break;
+                        }
+                    }
+                });
+                break;
+            case 7:
+                if (tLObject != null) {
+                    ol.d3(new kt6(hw6Var, (TLRPC.TL_messages_stickerSet) tLObject, b2));
+                    break;
+                }
+                break;
+            case 8:
+                int currentTimeMillis = (int) (System.currentTimeMillis() / 1000);
+                if (tLObject instanceof TLRPC.TL_help_premiumPromo) {
+                    hw6Var.y1((TLRPC.TL_help_premiumPromo) tLObject, currentTimeMillis, false);
+                    break;
+                }
                 break;
             default:
-                nv6Var.T.remove(str);
+                ol.d3(new Runnable() { // from class: nu6
+                    @Override // java.lang.Runnable
+                    public final void run() {
+                        byte b42 = b2;
+                        hw6 hw6Var2 = hw6Var;
+                        TLObject tLObject2 = tLObject;
+                        switch (b42) {
+                            case 0:
+                                if (tLObject2 instanceof TLRPC.TL_messages_stickerSet) {
+                                    TLRPC.TL_messages_stickerSet tL_messages_stickerSet = (TLRPC.TL_messages_stickerSet) tLObject2;
+                                    hw6 hw6Var3 = hw6Var;
+                                    hw6Var3.getUserConfig().e0 = tL_messages_stickerSet.set.short_name;
+                                    hw6Var3.getUserConfig().i0 = System.currentTimeMillis();
+                                    hw6Var3.getUserConfig().u(false);
+                                    hw6Var3.u1(hw6Var3.getUserConfig().e0, false, tL_messages_stickerSet, false, (int) (System.currentTimeMillis() / 1000));
+                                    for (int i = 0; i < tL_messages_stickerSet.documents.size(); i++) {
+                                        if (hw6Var3.currentAccount == ygc.t0) {
+                                            hw6Var3.n1(dr5.b(tL_messages_stickerSet.documents.get(i)), 0);
+                                        }
+                                    }
+                                    break;
+                                }
+                                break;
+                            case 1:
+                                if (tLObject2 instanceof TLRPC.TL_boolTrue) {
+                                    hw6Var2.getMessagesStorage().a.c(new gt6(hw6Var2, (byte) 13));
+                                    hw6Var2.g0[0].clear();
+                                    es7.f(hw6Var2.currentAccount).k(87, Boolean.FALSE, 0);
+                                    break;
+                                }
+                                break;
+                            case 2:
+                                if (tLObject2 instanceof TLRPC.TL_messages_stickerSet) {
+                                    TLRPC.TL_messages_stickerSet tL_messages_stickerSet2 = (TLRPC.TL_messages_stickerSet) tLObject2;
+                                    hw6 hw6Var4 = hw6Var;
+                                    hw6Var4.getUserConfig().c0 = tL_messages_stickerSet2.set.short_name;
+                                    hw6Var4.getUserConfig().g0 = System.currentTimeMillis();
+                                    hw6Var4.getUserConfig().u(false);
+                                    hw6Var4.u1(hw6Var4.getUserConfig().c0, false, tL_messages_stickerSet2, false, (int) (System.currentTimeMillis() / 1000));
+                                    hw6Var4.getNotificationCenter().k(es7.X2, new Object[0]);
+                                    break;
+                                }
+                                break;
+                            case 3:
+                                int currentTimeMillis2 = (int) (System.currentTimeMillis() / 1000);
+                                if (tLObject2 instanceof TLRPC.TL_messages_availableReactionsNotModified) {
+                                    hw6Var2.z1(0, currentTimeMillis2, null, false);
+                                    break;
+                                } else if (tLObject2 instanceof TLRPC.TL_messages_availableReactions) {
+                                    TLRPC.TL_messages_availableReactions tL_messages_availableReactions = (TLRPC.TL_messages_availableReactions) tLObject2;
+                                    hw6Var2.z1(tL_messages_availableReactions.hash, currentTimeMillis2, tL_messages_availableReactions.reactions, false);
+                                    break;
+                                }
+                                break;
+                            case 4:
+                                if (tLObject2 instanceof TLRPC.TL_messages_stickerSet) {
+                                    TLRPC.TL_messages_stickerSet tL_messages_stickerSet3 = (TLRPC.TL_messages_stickerSet) tLObject2;
+                                    hw6 hw6Var5 = hw6Var;
+                                    hw6Var5.getUserConfig().d0 = tL_messages_stickerSet3.set.short_name;
+                                    hw6Var5.getUserConfig().h0 = System.currentTimeMillis();
+                                    hw6Var5.getUserConfig().u(false);
+                                    hw6Var5.u1(hw6Var5.getUserConfig().d0, false, tL_messages_stickerSet3, false, (int) (System.currentTimeMillis() / 1000));
+                                    hw6Var5.getNotificationCenter().k(es7.Y2, new Object[0]);
+                                    break;
+                                }
+                                break;
+                            default:
+                                if (tLObject2 instanceof TLRPC.TL_messages_stickerSet) {
+                                    TLRPC.TL_messages_stickerSet tL_messages_stickerSet4 = (TLRPC.TL_messages_stickerSet) tLObject2;
+                                    hw6 hw6Var6 = hw6Var;
+                                    hw6Var6.getUserConfig().f0 = tL_messages_stickerSet4.set.short_name;
+                                    hw6Var6.getUserConfig().j0 = System.currentTimeMillis();
+                                    hw6Var6.getUserConfig().u(false);
+                                    hw6Var6.u1(hw6Var6.getUserConfig().f0, false, tL_messages_stickerSet4, false, (int) (System.currentTimeMillis() / 1000));
+                                    break;
+                                }
+                                break;
+                        }
+                    }
+                });
                 break;
         }
     }

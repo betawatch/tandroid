@@ -1,154 +1,36 @@
 // default package
 
-import android.graphics.RectF;
-import android.view.View;
-import android.view.ViewGroup;
-import android.widget.FrameLayout;
-import android.widget.TextView;
-import java.util.ArrayList;
-import java.util.HashSet;
-import org.telegram.tgnet.TLRPC;
-import org.telegram.ui.ActionBar.AlertDialog$Builder;
-import org.telegram.ui.ProfileActivity;
+/* compiled from: r8-map-id-a1fbd2bd6d1f506293aad2a8b3024b9d8b92e90e827b38a0958e3a1a37fff2c9 */
+/* loaded from: classes.dex */
+public final class ut8 {
+    public final String a;
+    public final int b;
+    public final int c;
+    public final boolean d;
 
-/* compiled from: r8-map-id-f62e236920763c998eb624a0ee24bec0d616b5d14d253ce5ce80e1d3a8d76c43 */
-/* loaded from: classes2.dex */
-public final /* synthetic */ class ut8 implements im4, ed, vv7, st8, kb9, y94, i0b, lf5, mi7 {
-    public final /* synthetic */ byte a;
-    public final /* synthetic */ ProfileActivity b;
-
-    public /* synthetic */ ut8(ProfileActivity profileActivity, byte b) {
-        this.a = b;
-        this.b = profileActivity;
+    public ut8(int i, int i2, String str, boolean z) {
+        this.a = str;
+        this.b = i;
+        this.c = i2;
+        this.d = z;
     }
 
-    @Override // kb9
-    public final boolean c(int i, View view) {
-        RectF rectF = ProfileActivity.Z6;
-        ProfileActivity profileActivity = this.b;
-        yw8 yw8Var = profileActivity.e;
-        if (yw8Var.x || yw8Var.w.isEmpty()) {
+    public final boolean equals(Object obj) {
+        if (this == obj) {
+            return true;
+        }
+        if (!(obj instanceof ut8)) {
             return false;
         }
-        AlertDialog$Builder alertDialog$Builder = new AlertDialog$Builder(0, profileActivity.A0, profileActivity.getParentActivity());
-        String M0 = ue6.M0(2131752013, null);
-        hd hdVar = alertDialog$Builder.a;
-        hdVar.S = M0;
-        hdVar.U = ue6.M0(2131752018, null);
-        alertDialog$Builder.j(ue6.M0(2131752056, null), new ut8(profileActivity, (byte) 1));
-        alertDialog$Builder.g(ue6.M0(2131752562, null), null);
-        profileActivity.showDialog(hdVar);
-        TextView textView = (TextView) hdVar.c(-1);
-        if (textView != null) {
-            cub.X(textView, etb.q7, null);
-        }
-        return true;
+        ut8 ut8Var = (ut8) obj;
+        return this.a.equals(ut8Var.a) && this.b == ut8Var.b && this.c == ut8Var.c && this.d == ut8Var.d;
     }
 
-    @Override // lf5
-    public final void g(int i, ArrayList arrayList) {
-        TLRPC.ChatParticipants chatParticipants;
-        RectF rectF = ProfileActivity.Z6;
-        HashSet hashSet = new HashSet();
-        ArrayList arrayList2 = new ArrayList();
-        ProfileActivity profileActivity = this.b;
-        TLRPC.ChatFull chatFull = profileActivity.v2;
-        if (chatFull != null && (chatParticipants = chatFull.participants) != null && chatParticipants.participants != null) {
-            for (int i2 = 0; i2 < profileActivity.v2.participants.participants.size(); i2++) {
-                hashSet.add(Long.valueOf(profileActivity.v2.participants.participants.get(i2).user_id));
-            }
-        }
-        byte b = 13;
-        profileActivity.getMessagesController().l(profileActivity.F2, profileActivity, arrayList, i, new fw(arrayList2, b), new fw(profileActivity, (byte) 14), new la8(profileActivity, arrayList2, hashSet, b));
+    public final int hashCode() {
+        return (((((this.a.hashCode() * 31) + this.b) * 31) + this.c) * 31) + (this.d ? 1231 : 1237);
     }
 
-    @Override // mi7
-    public final void i(boolean z) {
-        RectF rectF = ProfileActivity.Z6;
-        ProfileActivity profileActivity = this.b;
-        profileActivity.J1 = (byte) 0;
-        or7 notificationCenter = profileActivity.getNotificationCenter();
-        int i = or7.s;
-        notificationCenter.n(profileActivity, i);
-        profileActivity.getNotificationCenter().k(i, new Object[0]);
-        profileActivity.finishFragment();
-        profileActivity.getNotificationCenter().k(or7.J2, Long.valueOf(-profileActivity.F2.id), null, profileActivity.F2, Boolean.valueOf(z));
-    }
-
-    @Override // vv7
-    public final f8d q0(View view, f8d f8dVar) {
-        RectF rectF = ProfileActivity.Z6;
-        int i = f8dVar.a.f(519).d;
-        ProfileActivity profileActivity = this.b;
-        profileActivity.P6 = i;
-        FrameLayout frameLayout = profileActivity.y5;
-        if (frameLayout != null) {
-            ViewGroup.MarginLayoutParams marginLayoutParams = (ViewGroup.MarginLayoutParams) frameLayout.getLayoutParams();
-            int i2 = profileActivity.P6 + profileActivity.O6;
-            if (marginLayoutParams != null && marginLayoutParams.bottomMargin != i2) {
-                marginLayoutParams.bottomMargin = i2;
-                profileActivity.y5.setLayoutParams(marginLayoutParams);
-            }
-        }
-        if (profileActivity.O != null) {
-            profileActivity.z1();
-            cla claVar = profileActivity.O.b0;
-            if (claVar != null) {
-                claVar.setButtonOffset(profileActivity.P6 + profileActivity.O6);
-            }
-        }
-        return f8d.b;
-    }
-
-    @Override // ed
-    public final void r(hd hdVar, int i) {
-        byte b = this.a;
-        ProfileActivity profileActivity = this.b;
-        switch (b) {
-            case 1:
-                RectF rectF = ProfileActivity.Z6;
-                yw8 yw8Var = profileActivity.e;
-                yw8Var.w.clear();
-                fg7.e1().edit().remove("settingsSearchRecent2").commit();
-                yw8Var.f();
-                break;
-            case 2:
-                RectF rectF2 = ProfileActivity.Z6;
-                profileActivity.getClass();
-                wja.k = null;
-                wja.l = null;
-                wja.x();
-                profileActivity.getConnectionsManager().switchBackend(true);
-                break;
-            default:
-                RectF rectF3 = ProfileActivity.Z6;
-                profileActivity.getMessagesController().u(profileActivity.e1);
-                if (p31.a(profileActivity)) {
-                    p31.d(profileActivity, true).j();
-                    break;
-                }
-                break;
-        }
-    }
-
-    @Override // im4
-    public final boolean run() {
-        RectF rectF = ProfileActivity.Z6;
-        ProfileActivity profileActivity = this.b;
-        return profileActivity.E2 != null || profileActivity.q2();
-    }
-
-    @Override // y94
-    public final void v(int i, float f, float f2, z94 z94Var) {
-        RectF rectF = ProfileActivity.Z6;
-        this.b.J3();
-    }
-
-    @Override // lf5
-    public final void f(TLRPC.User user) {
-    }
-
-    @Override // y94
-    public final void D(float f, int i) {
+    public final String toString() {
+        return "ProcessDetails(processName=" + this.a + ", pid=" + this.b + ", importance=" + this.c + ", isDefaultProcess=" + this.d + ')';
     }
 }

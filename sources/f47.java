@@ -1,101 +1,158 @@
 // default package
 
-import android.animation.Animator;
-import android.animation.AnimatorListenerAdapter;
-import android.view.KeyEvent;
-import android.view.View;
+import android.os.Handler;
+import java.util.ArrayList;
+import java.util.HashMap;
+import java.util.HashSet;
+import java.util.IdentityHashMap;
+import java.util.Iterator;
+import java.util.concurrent.CopyOnWriteArrayList;
 
-/* compiled from: r8-map-id-f62e236920763c998eb624a0ee24bec0d616b5d14d253ce5ce80e1d3a8d76c43 */
-/* loaded from: classes2.dex */
-public final class f47 extends AnimatorListenerAdapter {
-    public final /* synthetic */ byte a;
-    public final /* synthetic */ boolean b;
-    public final /* synthetic */ float c;
-    public final /* synthetic */ KeyEvent.Callback d;
+/* compiled from: r8-map-id-a1fbd2bd6d1f506293aad2a8b3024b9d8b92e90e827b38a0958e3a1a37fff2c9 */
+/* loaded from: classes.dex */
+public final class f47 {
+    public final ol8 a;
+    public final kc3 b;
+    public final d94 f;
+    public final dc3 i;
+    public final tmb j;
+    public boolean l;
+    public gqa k = new gqa();
+    public final IdentityHashMap d = new IdentityHashMap();
+    public final HashMap e = new HashMap();
+    public final ArrayList c = new ArrayList();
+    public final HashMap g = new HashMap();
+    public final HashSet h = new HashSet();
 
-    public /* synthetic */ f47(KeyEvent.Callback callback, boolean z, float f, byte b) {
-        this.a = b;
-        this.d = callback;
-        this.b = z;
-        this.c = f;
+    public f47(d94 d94Var, dc3 dc3Var, tmb tmbVar, ol8 ol8Var, kc3 kc3Var) {
+        this.a = ol8Var;
+        this.b = kc3Var;
+        this.f = d94Var;
+        this.i = dc3Var;
+        this.j = tmbVar;
     }
 
-    @Override // android.animation.AnimatorListenerAdapter, android.animation.Animator.AnimatorListener
-    public final void onAnimationEnd(Animator animator) {
-        byte b = this.a;
-        boolean z = this.b;
-        KeyEvent.Callback callback = this.d;
-        switch (b) {
-            case 0:
-                super.onAnimationEnd(animator);
-                if (!z) {
-                    super/*android.app.Dialog*/.dismiss();
-                    break;
+    public final xxb a(int i, ArrayList arrayList, gqa gqaVar) {
+        if (!arrayList.isEmpty()) {
+            this.k = gqaVar;
+            for (int i2 = i; i2 < arrayList.size() + i; i2++) {
+                e47 e47Var = (e47) arrayList.get(i2 - i);
+                ArrayList arrayList2 = this.c;
+                if (i2 > 0) {
+                    e47 e47Var2 = (e47) arrayList2.get(i2 - 1);
+                    e47Var.d = e47Var2.a.o.e.o() + e47Var2.d;
+                    e47Var.e = false;
+                    e47Var.c.clear();
+                } else {
+                    e47Var.d = 0;
+                    e47Var.e = false;
+                    e47Var.c.clear();
                 }
-                break;
-            default:
-                rz9 rz9Var = (rz9) callback;
-                stb stbVar = rz9Var.e;
-                rz9Var.i0 = null;
-                rz9Var.j0 = z ? 1.0f : 0.0f;
-                for (int i = 0; i < stbVar.getChildCount(); i++) {
-                    stbVar.getChildAt(i).invalidate();
+                int o = e47Var.a.o.e.o();
+                for (int i3 = i2; i3 < arrayList2.size(); i3++) {
+                    ((e47) arrayList2.get(i3)).d += o;
                 }
-                stbVar.invalidate();
-                rz9Var.p();
-                if (!z) {
-                    float childCount = rz9Var.l0 * stbVar.getChildCount();
-                    float scrollX = rz9Var.getScrollX();
-                    float f = this.c;
-                    float childCount2 = (scrollX + f) / (rz9Var.k0 * stbVar.getChildCount());
-                    float measuredWidth = (childCount - rz9Var.getMeasuredWidth()) / childCount;
-                    if (childCount2 > measuredWidth) {
-                        f = 0.0f;
-                        childCount2 = measuredWidth;
-                    }
-                    float f2 = childCount * childCount2;
-                    if (f2 - f < 0.0f) {
-                        f2 = f;
-                    }
-                    rz9Var.m0 = (rz9Var.getScrollX() + f) - f2;
-                    int i2 = (int) (f2 - f);
-                    rz9Var.n0 = i2;
-                    if (i2 < 0) {
-                        rz9Var.n0 = 0;
-                    }
-                    for (int i3 = 0; i3 < stbVar.getChildCount(); i3++) {
-                        View childAt = stbVar.getChildAt(i3);
-                        if (childAt instanceof w8b) {
-                            ((w8b) childAt).setExpanded(false);
+                arrayList2.add(i2, e47Var);
+                this.e.put(e47Var.b, e47Var);
+                if (this.l) {
+                    e(e47Var);
+                    if (this.d.isEmpty()) {
+                        this.h.add(e47Var);
+                    } else {
+                        d47 d47Var = (d47) this.g.get(e47Var);
+                        if (d47Var != null) {
+                            d47Var.a.d(d47Var.b);
                         }
-                        childAt.getLayoutParams().width = gl.M(33.0f);
                     }
-                    rz9Var.h0 = false;
-                    rz9Var.getLayoutParams().height = gl.M(36.0f);
-                    stbVar.requestLayout();
-                    break;
                 }
-                break;
+            }
+        }
+        return b();
+    }
+
+    public final xxb b() {
+        ArrayList arrayList = this.c;
+        if (arrayList.isEmpty()) {
+            return xxb.a;
+        }
+        int i = 0;
+        for (int i2 = 0; i2 < arrayList.size(); i2++) {
+            e47 e47Var = (e47) arrayList.get(i2);
+            e47Var.d = i;
+            i += e47Var.a.o.e.o();
+        }
+        return new xl8(arrayList, this.k);
+    }
+
+    public final void c() {
+        Iterator it = this.h.iterator();
+        while (it.hasNext()) {
+            e47 e47Var = (e47) it.next();
+            if (e47Var.c.isEmpty()) {
+                d47 d47Var = (d47) this.g.get(e47Var);
+                if (d47Var != null) {
+                    d47Var.a.d(d47Var.b);
+                }
+                it.remove();
+            }
         }
     }
 
-    @Override // android.animation.AnimatorListenerAdapter, android.animation.Animator.AnimatorListener
-    public final void onAnimationStart(Animator animator) {
-        switch (this.a) {
-            case 0:
-                super.onAnimationStart(animator);
-                g47 g47Var = ((h47) this.d).E;
-                g47Var.setVisibility(0);
-                if (this.b) {
-                    float f = this.c;
-                    g47Var.setScaleX(f);
-                    g47Var.setScaleY(f);
-                    break;
-                }
-                break;
-            default:
-                super.onAnimationStart(animator);
-                break;
+    public final void d(e47 e47Var) {
+        if (e47Var.e && e47Var.c.isEmpty()) {
+            d47 d47Var = (d47) this.g.remove(e47Var);
+            d47Var.getClass();
+            c47 c47Var = d47Var.c;
+            ph0 ph0Var = d47Var.a;
+            ph0Var.p(d47Var.b);
+            ph0Var.s(c47Var);
+            ph0Var.r(c47Var);
+            this.h.remove(e47Var);
+        }
+    }
+
+    /* JADX WARN: Multi-variable type inference failed */
+    /* JADX WARN: Type inference failed for: r1v0, types: [t37, y37] */
+    public final void e(e47 e47Var) {
+        lp6 lp6Var = e47Var.a;
+        ?? r1 = new t37() { // from class: y37
+            @Override // t37
+            public final void a(ph0 ph0Var, xxb xxbVar) {
+                tmb tmbVar = f47.this.f.h;
+                tmbVar.g(2);
+                tmbVar.h(22);
+            }
+        };
+        c47 c47Var = new c47(this, e47Var);
+        this.g.put(e47Var, new d47(lp6Var, r1, c47Var));
+        Handler handler = new Handler(hic.z(), null);
+        CopyOnWriteArrayList copyOnWriteArrayList = (CopyOnWriteArrayList) lp6Var.c.d;
+        v37 v37Var = new v37();
+        v37Var.a = handler;
+        v37Var.b = c47Var;
+        copyOnWriteArrayList.add(v37Var);
+        Handler handler2 = new Handler(hic.z(), null);
+        CopyOnWriteArrayList copyOnWriteArrayList2 = lp6Var.d.c;
+        mt3 mt3Var = new mt3();
+        mt3Var.a = handler2;
+        mt3Var.b = c47Var;
+        copyOnWriteArrayList2.add(mt3Var);
+        lp6Var.l(r1, this.a, this.b);
+    }
+
+    public final void f(int i, int i2) {
+        for (int i3 = i2 - 1; i3 >= i; i3--) {
+            ArrayList arrayList = this.c;
+            e47 e47Var = (e47) arrayList.remove(i3);
+            this.e.remove(e47Var.b);
+            int i4 = -e47Var.a.o.e.o();
+            for (int i5 = i3; i5 < arrayList.size(); i5++) {
+                ((e47) arrayList.get(i5)).d += i4;
+            }
+            e47Var.e = true;
+            if (this.l) {
+                d(e47Var);
+            }
         }
     }
 }

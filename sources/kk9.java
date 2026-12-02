@@ -1,52 +1,75 @@
 // default package
 
 import android.content.Context;
-import android.text.SpannableStringBuilder;
-import android.view.View;
-import org.telegram.tgnet.tl.TL_iv;
+import android.widget.FrameLayout;
 
-/* compiled from: r8-map-id-f62e236920763c998eb624a0ee24bec0d616b5d14d253ce5ce80e1d3a8d76c43 */
+/* compiled from: r8-map-id-a1fbd2bd6d1f506293aad2a8b3024b9d8b92e90e827b38a0958e3a1a37fff2c9 */
 /* loaded from: classes3.dex */
-public final class kk9 extends gdc {
-    public static final /* synthetic */ int b = 0;
+public abstract class kk9 extends FrameLayout {
+    public jl0 a;
+    public final se1 b;
+    public int c;
+    public int d;
+    public int e;
+    public int f;
+    public int h;
 
-    static {
-        gdc.h(new kk9());
+    public kk9(Context context) {
+        super(context);
+        se1 se1Var = new se1();
+        se1Var.b = Long.MIN_VALUE;
+        se1Var.a = -1;
+        this.b = se1Var;
     }
 
-    @Override // gdc
-    public final void b(View view, hdc hdcVar, boolean z, qec qecVar, vec vecVar) {
-        lk9 lk9Var = (lk9) view;
-        xk0 xk0Var = (xk0) hdcVar.H;
-        rm9 rm9Var = (rm9) hdcVar.I;
-        xk9 xk9Var = lk9Var.d;
-        boolean z2 = lk9Var.f != xk0Var;
-        lk9Var.f = xk0Var;
-        lk9Var.h = rm9Var;
-        TL_iv.PageBlock pageBlock = xk0Var.b;
-        if (pageBlock instanceof TL_iv.pageBlockDetails) {
-            TL_iv.pageBlockDetails pageblockdetails = (TL_iv.pageBlockDetails) pageBlock;
-            lk9Var.c.a(pageblockdetails.open ? 0.0f : 1.0f);
-            SpannableStringBuilder r = gr9.r(pageblockdetails.title, null, true);
-            if (!xk0Var.s) {
-                xk0Var.s = true;
-                xk0Var.r = r.length() == 0 || (gr9.q(0, r.length(), r) & 1) != 0;
+    public final void c(jl0 jl0Var) {
+        this.b.a(jl0Var, new jk9(this, (byte) 0));
+    }
+
+    public int d() {
+        return 0;
+    }
+
+    public void e(int i) {
+        int i2;
+        int d = l4f.d(this.a);
+        int i3 = 0;
+        int d2 = (i > 0 || d > 0) ? d() : 0;
+        jl0 jl0Var = this.a;
+        if (jl0Var == null || !jl0Var.n) {
+            i2 = this.e;
+        } else {
+            i2 = jl0Var.l <= 0 ? 0 : ol.M(((r3 - 1) << 4) + 10);
+        }
+        jl0 jl0Var2 = this.a;
+        if (jl0Var2 == null || !jl0Var2.o) {
+            i3 = this.h;
+        } else {
+            if (jl0Var2.m > 0) {
+                i3 = ol.M(((r4 - 1) << 4) + 10);
             }
-            xk9Var.setAutoBold(xk0Var.r);
-            if (z2 || !String.valueOf(xk9Var.getText()).equals(gr9.l(pageblockdetails.title))) {
-                xk9Var.setTextSilently(r);
-                xk9Var.f();
-            }
+        }
+        int i4 = i + d2;
+        int i5 = d + d2;
+        int i6 = this.d;
+        int i7 = this.f;
+        if (pf6.a0) {
+            setPadding(i6 + i5, i2, i7 + i4, i3);
+        } else {
+            setPadding(i6 + i4, i2, i7 + i5, i3);
         }
     }
 
-    @Override // gdc
-    public final View d(Context context, ub9 ub9Var, int i, atb atbVar) {
-        return new lk9(context, atbVar);
-    }
-
-    @Override // gdc
-    public final boolean f() {
-        return false;
+    public final void f(int i, int i2, int i3, int i4) {
+        this.d = i;
+        this.e = i2;
+        this.f = i3;
+        this.h = i4;
+        int i5 = this.c;
+        if (pf6.a0) {
+            setPadding(i, i2, i3 + i5, i4);
+        } else {
+            setPadding(i + i5, i2, i3, i4);
+        }
     }
 }

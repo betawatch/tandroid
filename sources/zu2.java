@@ -1,68 +1,51 @@
 // default package
 
-import android.content.Context;
-import java.util.ArrayList;
-import org.telegram.tgnet.TLObject;
-import org.telegram.tgnet.TLRPC;
-import org.telegram.ui.ActionBar.e;
+import org.telegram.messenger.voip.OpusDred;
+import org.telegram.tgnet.ConnectionsManager;
 
-/* compiled from: r8-map-id-f62e236920763c998eb624a0ee24bec0d616b5d14d253ce5ce80e1d3a8d76c43 */
-/* loaded from: classes2.dex */
+/* compiled from: r8-map-id-a1fbd2bd6d1f506293aad2a8b3024b9d8b92e90e827b38a0958e3a1a37fff2c9 */
+/* loaded from: classes.dex */
 public final /* synthetic */ class zu2 implements Runnable {
-    public final /* synthetic */ byte a = 0;
-    public final /* synthetic */ byte b;
-    public final /* synthetic */ Object c;
-    public final /* synthetic */ Object d;
-    public final /* synthetic */ Object e;
-    public final /* synthetic */ Object f;
-    public final /* synthetic */ Object h;
+    public final /* synthetic */ byte a;
+    public final /* synthetic */ Runnable b;
 
-    /* JADX WARN: Multi-variable type inference failed */
-    public /* synthetic */ zu2(fv2 fv2Var, TLRPC.FileLocation fileLocation, TLRPC.InputFile inputFile, TLObject tLObject, TLRPC.FileLocation fileLocation2, int i) {
-        this.c = fv2Var;
-        this.d = fileLocation;
-        this.f = inputFile;
-        this.h = tLObject;
-        this.e = fileLocation2;
-        this.b = i;
+    public /* synthetic */ zu2(Runnable runnable, byte b) {
+        this.a = b;
+        this.b = runnable;
     }
 
     @Override // java.lang.Runnable
     public final void run() {
         byte b = this.a;
-        Object obj = this.h;
-        Object obj2 = this.f;
-        Object obj3 = this.e;
-        Object obj4 = this.d;
-        Object obj5 = this.c;
+        Runnable runnable = this.b;
         switch (b) {
             case 0:
-                ((fv2) obj5).g0((TLRPC.FileLocation) obj4, (TLRPC.InputFile) obj2, (TLObject) obj, (TLRPC.FileLocation) obj3, this.b);
+                ConnectionsManager.lambda$cancelRequest$9(runnable);
                 break;
-            default:
-                nv6 nv6Var = (nv6) obj5;
-                boolean[] zArr = (boolean[]) obj4;
-                ArrayList arrayList = (ArrayList) obj3;
-                Context context = (Context) obj2;
-                e eVar = (e) obj;
-                if (!zArr[0]) {
-                    zArr[0] = true;
-                    for (int i = 0; i < arrayList.size(); i++) {
-                        nv6Var.k2(context, 0, eVar, null, true, (TLObject) arrayList.get(i), ((TLRPC.TL_messages_stickerSet) arrayList.get(i)).set, null, this.b, false);
-                    }
+            case 1:
+                runnable.run();
+                break;
+            case 2:
+                if (runnable != null) {
+                    runnable.run();
                     break;
                 }
                 break;
+            case 3:
+                OpusDred.lambda$whenReadyForGroupCall$2(runnable);
+                break;
+            case 4:
+                ol.r(runnable);
+                ol.d3(runnable);
+                break;
+            case 5:
+                ol.r(runnable);
+                ol.d3(runnable);
+                break;
+            default:
+                ol.r(runnable);
+                ol.d3(runnable);
+                break;
         }
-    }
-
-    /* JADX WARN: Multi-variable type inference failed */
-    public /* synthetic */ zu2(nv6 nv6Var, boolean[] zArr, ArrayList arrayList, Context context, e eVar, int i) {
-        this.c = nv6Var;
-        this.d = zArr;
-        this.e = arrayList;
-        this.f = context;
-        this.h = eVar;
-        this.b = i;
     }
 }

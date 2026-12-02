@@ -1,19 +1,82 @@
 // default package
 
-/* compiled from: r8-map-id-f62e236920763c998eb624a0ee24bec0d616b5d14d253ce5ce80e1d3a8d76c43 */
+/* compiled from: r8-map-id-a1fbd2bd6d1f506293aad2a8b3024b9d8b92e90e827b38a0958e3a1a37fff2c9 */
 /* loaded from: classes.dex */
-public final class a2f implements hv7 {
-    public static final a2f a = new a2f();
-
-    static {
-        psb.z(psb.q(rsd.class, psb.u(psb.q(rsd.class, new lqd(1)), 2)));
+public abstract class a2f {
+    public static boolean a(int i, CharSequence charSequence) {
+        if (i >= charSequence.length()) {
+            return false;
+        }
+        char charAt = charSequence.charAt(i);
+        switch (charAt) {
+            case '!':
+            case '\"':
+            case '#':
+            case '$':
+            case '%':
+            case '&':
+            case '\'':
+            case '(':
+            case ')':
+            case '*':
+            case '+':
+            case ',':
+            case '-':
+            case '.':
+            case '/':
+                return true;
+            default:
+                switch (charAt) {
+                    case es7.u0 /* 58 */:
+                    case es7.v0 /* 59 */:
+                    case es7.w0 /* 60 */:
+                    case es7.x0 /* 61 */:
+                    case es7.y0 /* 62 */:
+                    case es7.z0 /* 63 */:
+                    case '@':
+                        return true;
+                    default:
+                        switch (charAt) {
+                            case es7.b1 /* 91 */:
+                            case es7.c1 /* 92 */:
+                            case es7.d1 /* 93 */:
+                            case es7.e1 /* 94 */:
+                            case es7.f1 /* 95 */:
+                            case '`':
+                                return true;
+                            default:
+                                switch (charAt) {
+                                    case es7.G1 /* 123 */:
+                                    case es7.H1 /* 124 */:
+                                    case es7.I1 /* 125 */:
+                                    case es7.J1 /* 126 */:
+                                        return true;
+                                    default:
+                                        return false;
+                                }
+                        }
+                }
+        }
     }
 
-    @Override // t44
-    public final /* synthetic */ void a(Object obj, Object obj2) {
-        if (obj != null) {
-            throw new ClassCastException();
+    public static int b(char c, String str, int i, int i2) {
+        while (i < i2) {
+            if (str.charAt(i) != c) {
+                return i;
+            }
+            i++;
         }
-        throw null;
+        return i2;
+    }
+
+    public static int c(int i, int i2, CharSequence charSequence) {
+        while (i < i2) {
+            char charAt = charSequence.charAt(i);
+            if (charAt != '\t' && charAt != ' ') {
+                return i;
+            }
+            i++;
+        }
+        return i2;
     }
 }

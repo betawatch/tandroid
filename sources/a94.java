@@ -1,17 +1,20 @@
 // default package
 
-/* compiled from: r8-map-id-f62e236920763c998eb624a0ee24bec0d616b5d14d253ce5ce80e1d3a8d76c43 */
+/* compiled from: r8-map-id-a1fbd2bd6d1f506293aad2a8b3024b9d8b92e90e827b38a0958e3a1a37fff2c9 */
 /* loaded from: classes.dex */
-public abstract class a94 {
-    public static final Class a;
+public final class a94 {
+    public boolean a;
+    public tk8 b;
+    public int c;
+    public boolean d;
+    public byte e;
 
-    static {
-        Class<?> cls;
-        try {
-            cls = Class.forName("androidx.datastore.preferences.protobuf.ExtensionRegistry");
-        } catch (ClassNotFoundException unused) {
-            cls = null;
-        }
-        a = cls;
+    public a94(tk8 tk8Var) {
+        this.b = tk8Var;
+    }
+
+    public final void a(int i) {
+        this.a |= i > 0;
+        this.c += i;
     }
 }

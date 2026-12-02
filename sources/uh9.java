@@ -1,36 +1,39 @@
 // default package
 
-import android.content.Context;
-import android.view.View;
-import org.telegram.tgnet.TLObject;
+import android.animation.ValueAnimator;
+import android.widget.LinearLayout;
 
-/* compiled from: r8-map-id-f62e236920763c998eb624a0ee24bec0d616b5d14d253ce5ce80e1d3a8d76c43 */
+/* compiled from: r8-map-id-a1fbd2bd6d1f506293aad2a8b3024b9d8b92e90e827b38a0958e3a1a37fff2c9 */
 /* loaded from: classes2.dex */
-public final class uh9 extends a8 {
-    public final int W;
-    public long a0;
-    public sh9 b0;
+public final /* synthetic */ class uh9 implements ValueAnimator.AnimatorUpdateListener {
+    public final /* synthetic */ byte a;
+    public final /* synthetic */ yi9 b;
 
-    public uh9(int i, atb atbVar, Context context) {
-        super(0, atbVar, context, false, false);
-        this.W = i;
-        setPadding(gl.M(18.0f), 0, gl.M(18.0f), 0);
-        c(etb.E8, etb.F8);
-        setIconColor(-1);
-        this.c.setTranslationX(gl.M(2.0f));
-        this.c.setScaleX(1.2f);
-        this.c.setScaleY(1.2f);
-        a(2);
-        setBackground(null);
-        this.c.addOnAttachStateChangeListener(new wc(this, (byte) 16));
+    public /* synthetic */ uh9(yi9 yi9Var, byte b) {
+        this.a = b;
+        this.b = yi9Var;
     }
 
-    @Override // a8, android.widget.FrameLayout, android.view.View
-    public final void onMeasure(int i, int i2) {
-        int size = View.MeasureSpec.getSize(i);
-        if (View.MeasureSpec.getMode(i) == Integer.MIN_VALUE) {
-            size = gl.M(250.0f);
+    @Override // android.animation.ValueAnimator.AnimatorUpdateListener
+    public final void onAnimationUpdate(ValueAnimator valueAnimator) {
+        byte b = this.a;
+        yi9 yi9Var = this.b;
+        switch (b) {
+            case 0:
+                yi9Var.R = ((Float) valueAnimator.getAnimatedValue()).floatValue();
+                yi9Var.u0();
+                break;
+            default:
+                float floatValue = ((Float) valueAnimator.getAnimatedValue()).floatValue();
+                yi9Var.U = floatValue;
+                yi9Var.S.setAlpha(floatValue);
+                yi9Var.S.setScaleX(ol.S1(0.6f, 1.0f, floatValue));
+                yi9Var.S.setScaleY(ol.S1(0.6f, 1.0f, floatValue));
+                yi9Var.S.setVisibility(floatValue > 0.0f ? 0 : 4);
+                LinearLayout.LayoutParams layoutParams = (LinearLayout.LayoutParams) yi9Var.S.getLayoutParams();
+                layoutParams.rightMargin = ol.V1(floatValue, -yi9Var.S.getMeasuredWidth(), ol.M(-4.0f));
+                yi9Var.S.setLayoutParams(layoutParams);
+                break;
         }
-        super.onMeasure(View.MeasureSpec.makeMeasureSpec(size, TLObject.FLAG_30), i2);
     }
 }

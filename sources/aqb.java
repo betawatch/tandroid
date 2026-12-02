@@ -1,219 +1,184 @@
 // default package
 
-import android.content.Context;
-import android.graphics.Canvas;
-import android.graphics.PorterDuff;
-import android.graphics.drawable.Drawable;
+import android.os.Bundle;
 import android.text.TextUtils;
-import android.view.View;
-import android.view.accessibility.AccessibilityNodeInfo;
-import android.widget.FrameLayout;
-import android.widget.LinearLayout;
-import android.widget.TextView;
-import org.telegram.messenger.beta.R;
-import org.telegram.tgnet.TLObject;
-import org.telegram.ui.Components.Switch;
+import java.util.ArrayList;
+import org.telegram.messenger.MediaController;
+import org.telegram.tgnet.TLRPC;
 
-/* compiled from: r8-map-id-f62e236920763c998eb624a0ee24bec0d616b5d14d253ce5ce80e1d3a8d76c43 */
-/* loaded from: classes2.dex */
-public final class aqb extends FrameLayout {
-    public int a;
-    public final TextView b;
-    public final TextView c;
-    public final Switch d;
-    public boolean e;
-    public LinearLayout f;
-    public hn h;
-    public View n;
-    public u72 r;
+/* compiled from: r8-map-id-a1fbd2bd6d1f506293aad2a8b3024b9d8b92e90e827b38a0958e3a1a37fff2c9 */
+/* loaded from: classes.dex */
+public final class aqb extends a17 {
+    public final /* synthetic */ bqb g;
 
-    public aqb(Context context) {
-        super(context);
-        TextView textView = new TextView(context);
-        this.b = textView;
-        cub.X(textView, etb.G6, null);
-        zo8.w(textView, 1, 16.0f, 1, 1);
-        textView.setSingleLine(true);
-        textView.setGravity((ue6.a0 ? 5 : 3) | 16);
-        TextUtils.TruncateAt truncateAt = TextUtils.TruncateAt.END;
-        textView.setEllipsize(truncateAt);
-        boolean z = ue6.a0;
-        addView(textView, vxe.d(-2, -1.0f, (z ? 5 : 3) | 48, z ? 64.0f : 21.0f, 0.0f, z ? 21.0f : 64.0f, 0.0f));
-        TextView textView2 = new TextView(context);
-        this.c = textView2;
-        cub.X(textView2, etb.z6, null);
-        textView2.setTextSize(1, 13.0f);
-        textView2.setGravity(ue6.a0 ? 5 : 3);
-        textView2.setLines(1);
-        textView2.setMaxLines(1);
-        textView2.setSingleLine(true);
-        textView2.setPadding(0, 0, 0, 0);
-        textView2.setEllipsize(truncateAt);
-        boolean z2 = ue6.a0;
-        addView(textView2, vxe.d(-2, -2.0f, (z2 ? 5 : 3) | 48, z2 ? 64.0f : 21.0f, 35.0f, z2 ? 21.0f : 64.0f, 0.0f));
-        Switch r2 = new Switch(context, null);
-        this.d = r2;
-        r2.setDrawIconType(1);
-        addView(r2, vxe.d(37, 40.0f, (ue6.a0 ? 3 : 5) | 16, 22.0f, 0.0f, 22.0f, 0.0f));
+    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
+    public aqb(bqb bqbVar) {
+        super((byte) 1);
+        this.g = bqbVar;
     }
 
-    public final void a(Runnable runnable, String str, boolean z) {
-        if (this.f == null) {
-            LinearLayout linearLayout = new LinearLayout(getContext());
-            this.f = linearLayout;
-            linearLayout.setOrientation(0);
-            hn hnVar = new hn(getContext(), false, true, true);
-            this.h = hnVar;
-            hnVar.setTextSize(gl.M(14.0f));
-            this.h.getDrawable().K = true;
-            hn hnVar2 = this.h;
-            int i = etb.G6;
-            cub.U(hnVar2, i, null);
-            this.h.setTypeface(gl.o());
-            this.h.b(0.4f, 320L, q53.h);
-            this.f.addView(this.h, vxe.c(20.0f, -2));
-            this.n = new View(getContext());
-            Drawable mutate = getContext().getResources().getDrawable(R.drawable.arrow_more).mutate();
-            cub.x(this, mutate, i, null, PorterDuff.Mode.MULTIPLY);
-            this.n.setBackground(mutate);
-            this.f.addView(this.n, vxe.r(16, 16, 16));
-            this.f.setClipChildren(false);
-            setClipChildren(false);
-            addView(this.f, vxe.e(-2, -2, 16));
-            u72 u72Var = new u72(getContext(), (byte) 27);
-            this.r = u72Var;
-            u72Var.setBackground(etb.f0(etb.w0(null, etb.i6, false), 2, -1));
-            addView(this.r, vxe.e(76, -1, ue6.a0 ? 3 : 5));
+    @Override // a17
+    public final void A(String str, Bundle bundle) {
+        t(str);
+    }
+
+    @Override // a17
+    public final void G(long j) {
+        t87 t87Var = MediaController.y().v0;
+        if (t87Var != null) {
+            MediaController.y().j0(t87Var, (float) ((j / 1000.0d) / t87Var.L0()));
         }
-        this.h.setText(str);
-        this.n.animate().cancel();
-        this.n.animate().rotation(z ? 0.0f : 180.0f).setDuration(340L).setInterpolator(q53.h).start();
-        this.r.setOnClickListener(new im3(runnable, (byte) 8));
     }
 
-    public final void b(boolean z, boolean z2) {
-        super.setEnabled(z);
-        Switch r0 = this.d;
-        TextView textView = this.c;
-        TextView textView2 = this.b;
-        if (z2) {
-            textView2.clearAnimation();
-            textView.clearAnimation();
-            r0.clearAnimation();
-            textView2.animate().alpha(z ? 1.0f : 0.5f).start();
-            textView.animate().alpha(z ? 1.0f : 0.5f).start();
-            r0.animate().alpha(z ? 1.0f : 0.5f).start();
+    @Override // a17
+    public final void M(int i) {
+        mka.D(i != 1 ? (i == 2 || i == 3) ? 1 : 0 : 2);
+        this.g.f();
+        ol.d3(new ocb(this, (byte) 18));
+    }
+
+    @Override // a17
+    public final void P(int i) {
+        boolean z = true;
+        if (i != 1 && i != 2) {
+            z = false;
+        }
+        if (z != mka.I0) {
+            MediaController.y().m0(z ? 2 : 0);
+        }
+        this.g.b.x0(mka.I0 ? 1 : 0);
+        ol.d3(new ocb(this, (byte) 18));
+    }
+
+    @Override // a17
+    public final void S() {
+        t87 t87Var = MediaController.y().v0;
+        if (t87Var == null || !t87Var.I3()) {
             return;
         }
-        if (z) {
-            textView2.setAlpha(1.0f);
-            textView.setAlpha(1.0f);
-            r0.setAlpha(1.0f);
-        } else {
-            r0.setAlpha(0.5f);
-            textView2.setAlpha(0.5f);
-            textView.setAlpha(0.5f);
+        MediaController.y().W(false);
+    }
+
+    @Override // a17
+    public final void V() {
+        t87 t87Var = MediaController.y().v0;
+        if (t87Var == null || !t87Var.I3()) {
+            return;
+        }
+        MediaController.y().X();
+    }
+
+    @Override // a17
+    public final void Y(long j) {
+        MediaController.y().V((int) j);
+    }
+
+    @Override // a17
+    public final void f(String str) {
+        boolean equals = "org.telegram.android.musicplayer.repeat".equals(str);
+        bqb bqbVar = this.g;
+        if (equals) {
+            mka.D((mka.N0 + 1) % 3);
+            bqbVar.f();
+        } else if ("org.telegram.android.musicplayer.shuffle".equals(str)) {
+            MediaController.y().m0(mka.I0 ? 0 : 2);
+            bqbVar.b.x0(mka.I0 ? 1 : 0);
         }
     }
 
-    public final void c(String str, boolean z, boolean z2) {
-        d(str, z, z2, false);
+    @Override // a17
+    public final void k() {
+        MediaController.y().T(MediaController.y().v0, true);
     }
 
-    public final void d(String str, boolean z, boolean z2, boolean z3) {
-        TextView textView = this.b;
-        textView.setText(str);
-        this.d.c(z, z3);
-        this.e = z2;
-        this.c.setVisibility(8);
-        FrameLayout.LayoutParams layoutParams = (FrameLayout.LayoutParams) textView.getLayoutParams();
-        layoutParams.height = -1;
-        layoutParams.topMargin = 0;
-        textView.setLayoutParams(layoutParams);
-        setWillNotDraw(!z2);
-    }
-
-    public Switch getCheckBox() {
-        return this.d;
-    }
-
-    @Override // android.view.View
-    public final void onDraw(Canvas canvas) {
-        if (this.e) {
-            canvas.drawLine(ue6.a0 ? 0.0f : gl.M(20.0f), getMeasuredHeight() - 1, getMeasuredWidth() - (ue6.a0 ? gl.M(20.0f) : 0), getMeasuredHeight() - 1, etb.j0);
+    @Override // a17
+    public final void n() {
+        t87 t87Var = MediaController.y().v0;
+        if (t87Var != null) {
+            MediaController.y().U(t87Var);
+            return;
+        }
+        bqb bqbVar = this.g;
+        if (bqbVar.d != 0) {
+            q(ny6.p(new StringBuilder(), bqbVar.d, "_0"), null);
         }
     }
 
-    @Override // android.view.View
-    public final void onInitializeAccessibilityNodeInfo(AccessibilityNodeInfo accessibilityNodeInfo) {
-        super.onInitializeAccessibilityNodeInfo(accessibilityNodeInfo);
-        accessibilityNodeInfo.setClassName("android.widget.Switch");
-        accessibilityNodeInfo.setCheckable(true);
-        accessibilityNodeInfo.setChecked(this.d.h);
+    @Override // a17
+    public final void q(String str, Bundle bundle) {
+        bqb bqbVar = this.g;
+        o17 o17Var = bqbVar.b;
+        if (TextUtils.isEmpty(str)) {
+            return;
+        }
+        String[] split = str.split("_");
+        if (split.length == 2) {
+            try {
+                long parseLong = Long.parseLong(split[0]);
+                int parseInt = Integer.parseInt(split[1]);
+                ArrayList arrayList = (ArrayList) bqbVar.j.f(parseLong);
+                if (arrayList == null) {
+                    bqbVar.e(new jya(this, str, bundle, (byte) 25), parseLong);
+                    return;
+                }
+                ArrayList arrayList2 = (ArrayList) bqbVar.k.f(parseLong);
+                if (parseInt < 0 || parseInt >= arrayList.size()) {
+                    return;
+                }
+                bqbVar.d = parseLong;
+                zg7.s1(bqbVar.c).X3.edit().putLong("auto_lastSelectedDialog", parseLong).apply();
+                MediaController.y().p0(arrayList, (t87) arrayList.get(parseInt), 0L, false, null, 0L);
+                o17Var.v0(arrayList2);
+                if (uh3.D(parseLong)) {
+                    TLRPC.User user = (TLRPC.User) bqbVar.h.f(parseLong);
+                    ((b17) o17Var.b).a.setQueueTitle(user != null ? ix2.m(0, user.first_name, user.last_name) : "DELETED USER");
+                } else {
+                    TLRPC.Chat chat = (TLRPC.Chat) bqbVar.i.f(-parseLong);
+                    ((b17) o17Var.b).a.setQueueTitle(chat != null ? chat.title : "DELETED CHAT");
+                }
+            } catch (Exception e) {
+                ve4.g(e, true);
+            }
+        }
     }
 
-    @Override // android.widget.FrameLayout, android.view.ViewGroup, android.view.View
-    public final void onLayout(boolean z, int i, int i2, int i3, int i4) {
-        super.onLayout(z, i, i2, i3, i4);
-        LinearLayout linearLayout = this.f;
-        if (linearLayout != null) {
-            boolean z2 = ue6.a0;
-            TextView textView = this.b;
-            if (z2) {
-                linearLayout.setTranslationX((textView.getLeft() - this.f.getMeasuredWidth()) - gl.M(8.0f));
+    @Override // a17
+    public final void t(String str) {
+        String str2;
+        bqb bqbVar = this.g;
+        ArrayList arrayList = bqbVar.g;
+        if (str == null || str.length() == 0) {
+            return;
+        }
+        String lowerCase = str.toLowerCase();
+        for (int i = 0; i < arrayList.size(); i++) {
+            long longValue = ((Long) arrayList.get(i)).longValue();
+            if (uh3.D(longValue)) {
+                TLRPC.User user = (TLRPC.User) bqbVar.h.f(longValue);
+                if (user == null) {
+                    continue;
+                } else {
+                    String str3 = user.first_name;
+                    String lowerCase2 = str3 != null ? str3.toLowerCase() : null;
+                    String str4 = user.last_name;
+                    String lowerCase3 = str4 != null ? str4.toLowerCase() : null;
+                    if ((lowerCase2 != null && lowerCase2.contains(lowerCase)) || (lowerCase3 != null && lowerCase3.contains(lowerCase))) {
+                        q(longValue + "_0", null);
+                        return;
+                    }
+                }
             } else {
-                linearLayout.setTranslationX(gl.M(8.0f) + textView.getRight());
+                TLRPC.Chat chat = (TLRPC.Chat) bqbVar.i.f(-longValue);
+                if (chat != null && (str2 = chat.title) != null && str2.toLowerCase().contains(lowerCase)) {
+                    q(longValue + "_0", null);
+                    return;
+                }
             }
         }
     }
 
-    @Override // android.widget.FrameLayout, android.view.View
-    public final void onMeasure(int i, int i2) {
-        super.onMeasure(View.MeasureSpec.makeMeasureSpec(View.MeasureSpec.getSize(i), TLObject.FLAG_30), View.MeasureSpec.makeMeasureSpec(gl.M(this.c.getVisibility() == 0 ? 64.0f : 50.0f) + (this.e ? 1 : 0), TLObject.FLAG_30));
-    }
-
-    public void setChecked(boolean z) {
-        this.d.c(z, true);
-    }
-
-    @Override // android.view.View
-    public void setEnabled(boolean z) {
-        super.setEnabled(z);
-        TextView textView = this.b;
-        textView.clearAnimation();
-        TextView textView2 = this.c;
-        textView2.clearAnimation();
-        Switch r2 = this.d;
-        r2.clearAnimation();
-        if (z) {
-            textView.setAlpha(1.0f);
-            textView2.setAlpha(1.0f);
-            r2.setAlpha(1.0f);
-            hn hnVar = this.h;
-            if (hnVar != null) {
-                hnVar.setAlpha(1.0f);
-            }
-            View view = this.n;
-            if (view != null) {
-                view.setAlpha(1.0f);
-                return;
-            }
-            return;
-        }
-        r2.setAlpha(0.5f);
-        textView.setAlpha(0.5f);
-        textView2.setAlpha(0.5f);
-        hn hnVar2 = this.h;
-        if (hnVar2 != null) {
-            hnVar2.setAlpha(0.6f);
-        }
-        View view2 = this.n;
-        if (view2 != null) {
-            view2.setAlpha(0.6f);
-        }
-    }
-
-    public void setIcon(int i) {
-        this.d.setIcon(i);
+    @Override // a17
+    public final void x(String str, Bundle bundle) {
+        q(str, bundle);
     }
 }

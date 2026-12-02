@@ -1,25 +1,102 @@
 // default package
 
-import android.app.PendingIntent;
-import android.os.Parcel;
-import android.os.Parcelable;
+/* compiled from: r8-map-id-a1fbd2bd6d1f506293aad2a8b3024b9d8b92e90e827b38a0958e3a1a37fff2c9 */
+/* loaded from: classes3.dex */
+public final /* synthetic */ class za8 implements nic {
+    public final /* synthetic */ byte a;
+    public final /* synthetic */ ib8 b;
+    public final /* synthetic */ mb8 c;
 
-/* compiled from: r8-map-id-f62e236920763c998eb624a0ee24bec0d616b5d14d253ce5ce80e1d3a8d76c43 */
-/* loaded from: classes.dex */
-public final class za8 extends c4 {
-    public static final Parcelable.Creator<za8> CREATOR = new p07((byte) 7);
-    public final PendingIntent a;
-
-    public za8(PendingIntent pendingIntent) {
-        pendingIntent.getClass();
-        this.a = pendingIntent;
+    public /* synthetic */ za8(ib8 ib8Var, mb8 mb8Var, byte b) {
+        this.a = b;
+        this.b = ib8Var;
+        this.c = mb8Var;
     }
 
-    @Override // android.os.Parcelable
-    public final void writeToParcel(Parcel parcel, int i) {
-        parcel.getClass();
-        int r = y3f.r(parcel, 20293);
-        y3f.k(parcel, 1, this.a, i);
-        y3f.s(parcel, r);
+    @Override // nic
+    public final void a(Object obj, Object obj2, Object obj3, Object obj4) {
+        byte b = this.a;
+        mb8 mb8Var = this.c;
+        ib8 ib8Var = this.b;
+        switch (b) {
+            case 0:
+                Long l = (Long) obj;
+                Runnable runnable = (Runnable) obj2;
+                Boolean bool = (Boolean) obj3;
+                long currentTimeMillis = System.currentTimeMillis();
+                ob8 ob8Var = ib8Var.x;
+                z30 z30Var = ob8Var.G2;
+                gib gibVar = (gib) z30Var.c;
+                if (gibVar != null) {
+                    gibVar.firstFrameRendered = false;
+                    z30Var.a = false;
+                    gibVar.setOnReadyListener(new z98(runnable, currentTimeMillis, (byte) 1));
+                    ((yhb) ob8Var.K1).g(false);
+                    o79 o79Var = ob8Var.t0;
+                    if (o79Var != null) {
+                        o79Var.setAnimation(mb8Var.u);
+                    }
+                    if (ob8Var.L2 > 0 && l.longValue() > ob8Var.L2 - 1400) {
+                        l = 0L;
+                    }
+                    ob8Var.Q0(l.longValue(), true);
+                    ob8Var.N3 = false;
+                    ol.e3(runnable, 400L);
+                    if (bool.booleanValue()) {
+                        ob8Var.e1(false);
+                        break;
+                    }
+                } else {
+                    ((yhb) ob8Var.K1).g(false);
+                    ob8Var.setActive(true);
+                    ob8Var.N3 = false;
+                    ob8Var.c1 = new zu2(runnable, (byte) 5);
+                    if (bool.booleanValue()) {
+                        ob8Var.e1(false);
+                    }
+                    ol.e3(runnable, 400L);
+                    break;
+                }
+                break;
+            default:
+                Long l2 = (Long) obj;
+                Runnable runnable2 = (Runnable) obj2;
+                Boolean bool2 = (Boolean) obj3;
+                long currentTimeMillis2 = System.currentTimeMillis();
+                ob8 ob8Var2 = ib8Var.x;
+                z30 z30Var2 = ob8Var2.G2;
+                gib gibVar2 = (gib) z30Var2.c;
+                if (gibVar2 != null) {
+                    gibVar2.firstFrameRendered = false;
+                    z30Var2.a = false;
+                    gibVar2.setOnReadyListener(new z98(runnable2, currentTimeMillis2, (byte) 2));
+                    ((yhb) ob8Var2.K1).g(false);
+                    o79 o79Var2 = ob8Var2.t0;
+                    if (o79Var2 != null) {
+                        o79Var2.setAnimation(mb8Var.u);
+                    }
+                    if (ob8Var2.L2 > 0 && l2.longValue() > ob8Var2.L2 - 1400) {
+                        l2 = 0L;
+                    }
+                    ob8Var2.Q0(l2.longValue(), true);
+                    ob8Var2.N3 = false;
+                    ol.e3(runnable2, 400L);
+                    if (bool2.booleanValue()) {
+                        ob8Var2.e1(false);
+                        break;
+                    }
+                } else {
+                    ((yhb) ob8Var2.K1).g(false);
+                    ob8Var2.setActive(true);
+                    ob8Var2.N3 = false;
+                    ob8Var2.c1 = new zu2(runnable2, (byte) 6);
+                    if (bool2.booleanValue()) {
+                        ob8Var2.e1(false);
+                    }
+                    ol.e3(runnable2, 400L);
+                    break;
+                }
+                break;
+        }
     }
 }

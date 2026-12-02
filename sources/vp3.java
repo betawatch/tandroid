@@ -1,50 +1,34 @@
 // default package
 
-import java.io.EOFException;
-import org.telegram.tgnet.TLObject;
+/* compiled from: r8-map-id-a1fbd2bd6d1f506293aad2a8b3024b9d8b92e90e827b38a0958e3a1a37fff2c9 */
+/* loaded from: classes2.dex */
+public final /* synthetic */ class vp3 implements Runnable {
+    public final /* synthetic */ byte a;
+    public final /* synthetic */ dq3 b;
 
-/* compiled from: r8-map-id-f62e236920763c998eb624a0ee24bec0d616b5d14d253ce5ce80e1d3a8d76c43 */
-/* loaded from: classes.dex */
-public final class vp3 implements c7c {
-    public final byte[] a = new byte[TLObject.FLAG_12];
-
-    @Override // c7c
-    public final void b(n28 n28Var, int i, int i2) {
-        n28Var.O(i);
+    public /* synthetic */ vp3(dq3 dq3Var, byte b) {
+        this.a = b;
+        this.b = dq3Var;
     }
 
-    @Override // c7c
-    public final int c(f83 f83Var, int i, boolean z) {
-        byte[] bArr = this.a;
-        int read = f83Var.read(bArr, 0, Math.min(bArr.length, i));
-        if (read != -1) {
-            return read;
+    @Override // java.lang.Runnable
+    public final void run() {
+        byte b = this.a;
+        dq3 dq3Var = this.b;
+        switch (b) {
+            case 0:
+                dq3Var.g = true;
+                dq3Var.d(null);
+                break;
+            case 1:
+                dq3Var.d(null);
+                break;
+            case 2:
+                dq3Var.d(null);
+                break;
+            default:
+                dq3Var.f(2, "I recorded it this morning on my way to the office.");
+                break;
         }
-        if (z) {
-            return -1;
-        }
-        throw new EOFException();
-    }
-
-    @Override // c7c
-    public final /* synthetic */ void e(int i, n28 n28Var) {
-        psb.b(this, n28Var, i);
-    }
-
-    @Override // c7c
-    public final int f(f83 f83Var, int i, boolean z) {
-        return c(f83Var, i, z);
-    }
-
-    @Override // c7c
-    public final void d(long j) {
-    }
-
-    @Override // c7c
-    public final void g(jq4 jq4Var) {
-    }
-
-    @Override // c7c
-    public final void a(long j, int i, int i2, int i3, b7c b7cVar) {
     }
 }

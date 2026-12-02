@@ -1,99 +1,70 @@
 // default package
 
-import android.content.Context;
-import android.graphics.Canvas;
-import android.graphics.Paint;
-import android.graphics.Point;
-import android.graphics.PorterDuff;
-import android.graphics.PorterDuffColorFilter;
-import android.text.SpannableString;
-import android.view.View;
-import android.widget.FrameLayout;
-import android.widget.ImageView;
-import org.telegram.messenger.beta.R;
-import org.telegram.tgnet.TLObject;
+import android.media.MediaExtractor;
+import android.media.MediaFormat;
+import org.telegram.messenger.MediaController;
 
-/* compiled from: r8-map-id-f62e236920763c998eb624a0ee24bec0d616b5d14d253ce5ce80e1d3a8d76c43 */
-/* loaded from: classes3.dex */
-public final class sdb extends FrameLayout {
-    public final Paint a;
-    public final ImageView b;
-    public final ImageView c;
-    public final hn d;
-    public final hn e;
-    public final ImageView f;
-    public final SpannableString h;
-    public final SpannableString n;
+/* compiled from: r8-map-id-a1fbd2bd6d1f506293aad2a8b3024b9d8b92e90e827b38a0958e3a1a37fff2c9 */
+/* loaded from: classes.dex */
+public final /* synthetic */ class sdb implements Runnable {
+    public final /* synthetic */ byte a;
+    public final /* synthetic */ wdb b;
+    public final /* synthetic */ lm7 c;
 
-    public sdb(Context context) {
-        super(context);
-        Paint paint = new Paint(1);
-        this.a = paint;
-        setWillNotDraw(false);
-        paint.setColor(-16777216);
-        ImageView imageView = new ImageView(context);
-        this.b = imageView;
-        ImageView.ScaleType scaleType = ImageView.ScaleType.CENTER;
-        imageView.setScaleType(scaleType);
-        imageView.setImageResource(R.drawable.filled_link);
-        imageView.setColorFilter(new PorterDuffColorFilter(-15033089, PorterDuff.Mode.SRC_IN));
-        addView(imageView, vxe.d(48, 48.0f, 19, 9.0f, 0.0f, 0.0f, 0.0f));
-        ImageView imageView2 = new ImageView(context);
-        this.c = imageView2;
-        imageView2.setBackground(new nh2(gl.M(20.0f), gl.M(2.4f), -15033089));
-        addView(imageView2, vxe.d(48, 48.0f, 19, 9.0f, 0.0f, 0.0f, 0.0f));
-        hn hnVar = new hn(context, false, false, false);
-        this.d = hnVar;
-        hnVar.setTextColor(-15033089);
-        hnVar.setTextSize(gl.M(14.21f));
-        hnVar.setTypeface(gl.o());
-        hnVar.setEllipsizeByGradient(true);
-        gn drawable = hnVar.getDrawable();
-        Point point = gl.q;
-        drawable.N = point.x;
-        addView(hnVar, vxe.d(-1, 24.0f, 55, 57.0f, 2.33f, 48.0f, 0.0f));
-        hn hnVar2 = new hn(context, false, false, false);
-        this.e = hnVar2;
-        hnVar2.setTextColor(-8355712);
-        hnVar2.setTextSize(gl.M(14.21f));
-        hnVar2.setEllipsizeByGradient(true);
-        hnVar2.getDrawable().N = point.x;
-        addView(hnVar2, vxe.d(-1, 24.0f, 55, 57.0f, 20.66f, 48.0f, 0.0f));
-        int textColor = hnVar.getTextColor();
-        SpannableString spannableString = new SpannableString("x");
-        this.h = spannableString;
-        de6 de6Var = new de6(gl.M(200.0f), hnVar);
-        de6Var.e = 0.8f;
-        de6Var.a(etb.p1(0.4f, textColor), etb.p1(0.08f, textColor));
-        spannableString.setSpan(de6Var, 0, spannableString.length(), 33);
-        int textColor2 = hnVar2.getTextColor();
-        SpannableString spannableString2 = new SpannableString("x");
-        this.n = spannableString2;
-        de6 de6Var2 = new de6(gl.M(140.0f), hnVar2);
-        de6Var2.e = 0.8f;
-        de6Var2.a(etb.p1(0.4f, textColor2), etb.p1(0.08f, textColor2));
-        spannableString2.setSpan(de6Var2, 0, spannableString2.length(), 33);
-        ImageView imageView3 = new ImageView(context);
-        this.f = imageView3;
-        imageView3.setColorFilter(new PorterDuffColorFilter(1694498815, PorterDuff.Mode.MULTIPLY));
-        imageView3.setImageResource(R.drawable.input_clear);
-        imageView3.setScaleType(scaleType);
-        imageView3.setBackground(etb.f0(436207615, 1, gl.M(18.0f)));
-        addView(imageView3, vxe.d(48, 48.0f, 21, 0.0f, 0.0f, 4.0f, 0.0f));
+    public /* synthetic */ sdb(wdb wdbVar, lm7 lm7Var, byte b) {
+        this.a = b;
+        this.b = wdbVar;
+        this.c = lm7Var;
     }
 
-    @Override // android.view.View
-    public final void onDraw(Canvas canvas) {
-        super.onDraw(canvas);
-        float width = getWidth();
-        float f1 = gl.f1();
-        Paint paint = this.a;
-        canvas.drawRect(0.0f, 0.0f, width, f1, paint);
-        canvas.drawRect(0.0f, getHeight() - gl.f1(), getWidth(), getHeight(), paint);
-    }
-
-    @Override // android.widget.FrameLayout, android.view.View
-    public final void onMeasure(int i, int i2) {
-        super.onMeasure(View.MeasureSpec.makeMeasureSpec(View.MeasureSpec.getSize(i), TLObject.FLAG_30), View.MeasureSpec.makeMeasureSpec(gl.M(48.0f), TLObject.FLAG_30));
+    @Override // java.lang.Runnable
+    public final void run() {
+        sdb sdbVar;
+        byte b = this.a;
+        lm7 lm7Var = this.c;
+        wdb wdbVar = this.b;
+        switch (b) {
+            case 0:
+                lm7Var.a(wdbVar.d1);
+                return;
+            default:
+                wdbVar.getClass();
+                byte b2 = 0;
+                try {
+                    try {
+                        vdb vdbVar = wdbVar.d1;
+                        if (vdbVar == null) {
+                            vdbVar = new vdb();
+                            wdbVar.d1 = vdbVar;
+                        }
+                        MediaExtractor mediaExtractor = new MediaExtractor();
+                        mediaExtractor.setDataSource(wdbVar.L.getAbsolutePath());
+                        int s = MediaController.s(mediaExtractor, false);
+                        mediaExtractor.selectTrack(s);
+                        MediaFormat trackFormat = mediaExtractor.getTrackFormat(s);
+                        if (trackFormat.containsKey("color-transfer")) {
+                            vdbVar.b = trackFormat.getInteger("color-transfer");
+                        }
+                        if (trackFormat.containsKey("color-standard")) {
+                            vdbVar.a = trackFormat.getInteger("color-standard");
+                        }
+                        if (trackFormat.containsKey("color-range")) {
+                            trackFormat.getInteger("color-range");
+                        }
+                        wdbVar.d1 = wdbVar.d1;
+                        sdbVar = new sdb(wdbVar, lm7Var, b2);
+                    } catch (Exception e) {
+                        ve4.g(e, true);
+                        wdbVar.d1 = wdbVar.d1;
+                        sdbVar = new sdb(wdbVar, lm7Var, b2);
+                    }
+                    ol.d3(sdbVar);
+                    return;
+                } catch (Throwable th) {
+                    wdbVar.d1 = wdbVar.d1;
+                    ol.d3(new sdb(wdbVar, lm7Var, b2));
+                    throw th;
+                }
+        }
     }
 }

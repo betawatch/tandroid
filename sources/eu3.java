@@ -1,32 +1,36 @@
 // default package
 
-/* compiled from: r8-map-id-f62e236920763c998eb624a0ee24bec0d616b5d14d253ce5ce80e1d3a8d76c43 */
-/* loaded from: classes.dex */
-public enum eu3 implements jj {
-    /* JADX INFO: Fake field, exist only in values array */
-    EF7(-260),
-    /* JADX INFO: Fake field, exist only in values array */
-    EF17(-261),
-    /* JADX INFO: Fake field, exist only in values array */
-    EF26(-8),
-    /* JADX INFO: Fake field, exist only in values array */
-    EF35(-7),
-    /* JADX INFO: Fake field, exist only in values array */
-    EF45(-25),
-    /* JADX INFO: Fake field, exist only in values array */
-    EF55(-35),
-    /* JADX INFO: Fake field, exist only in values array */
-    EF65(-36);
+import android.content.Context;
+import org.telegram.tgnet.TLObject;
 
-    public final short a;
+/* compiled from: r8-map-id-a1fbd2bd6d1f506293aad2a8b3024b9d8b92e90e827b38a0958e3a1a37fff2c9 */
+/* loaded from: classes2.dex */
+public final class eu3 extends fg0 {
+    public final ura s;
+    public TLObject w;
 
-    /* JADX WARN: Multi-variable type inference failed */
-    eu3(int i) {
-        this.a = i;
+    public eu3(Context context, stb stbVar) {
+        super(context, stbVar);
+        this.c.setVisibility(8);
+        ura uraVar = this.e;
+        int i = xtb.B6;
+        vub.W(uraVar, i, stbVar);
+        ura uraVar2 = new ura(context);
+        this.s = uraVar2;
+        uraVar2.setTextSize(16);
+        vub.W(uraVar2, i, stbVar);
+        uraVar2.setGravity(pf6.a0 ? 3 : 5);
+        addView(uraVar2);
+        boolean z = pf6.a0;
+        uraVar2.setLayoutParams(tye.d(-1, -2.0f, (z ? 3 : 5) | 16, z ? 20.0f : 0.0f, 0.0f, z ? 0.0f : 20.0f, 0.0f));
     }
 
-    @Override // jj
-    public final int a() {
-        return this.a;
+    @Override // fg0
+    public final boolean b() {
+        return true;
+    }
+
+    public Object getGifCode() {
+        return this.w;
     }
 }

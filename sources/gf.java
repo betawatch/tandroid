@@ -1,109 +1,45 @@
 // default package
 
-import android.view.KeyEvent;
-import android.view.View;
-import android.widget.TextView;
-import org.telegram.ui.TwoStepVerificationActivity;
+import android.content.Intent;
+import android.net.Uri;
+import org.telegram.ui.ActionBar.e;
 
-/* compiled from: r8-map-id-f62e236920763c998eb624a0ee24bec0d616b5d14d253ce5ce80e1d3a8d76c43 */
+/* compiled from: r8-map-id-a1fbd2bd6d1f506293aad2a8b3024b9d8b92e90e827b38a0958e3a1a37fff2c9 */
 /* loaded from: classes2.dex */
-public final /* synthetic */ class gf implements TextView.OnEditorActionListener {
+public final /* synthetic */ class gf implements md {
     public final /* synthetic */ byte a;
-    public final /* synthetic */ Object b;
-    public final /* synthetic */ Object c;
+    public final /* synthetic */ String b;
+    public final /* synthetic */ e c;
 
-    public /* synthetic */ gf(Object obj, Object obj2, byte b) {
+    public /* synthetic */ gf(byte b, String str, e eVar) {
         this.a = b;
-        this.b = obj;
-        this.c = obj2;
+        this.b = str;
+        this.c = eVar;
     }
 
-    @Override // android.widget.TextView.OnEditorActionListener
-    public final boolean onEditorAction(TextView textView, int i, KeyEvent keyEvent) {
-        zc9 U;
-        int b;
-        int b2;
-        byte b3 = this.a;
-        Object obj = this.c;
-        Object obj2 = this.b;
-        byte b4 = 1;
-        switch (b3) {
+    @Override // md
+    public final void n(pd pdVar, int i) {
+        byte b = this.a;
+        e eVar = this.c;
+        String str = this.b;
+        switch (b) {
             case 0:
-                hd hdVar = (hd) obj2;
-                ef efVar = (ef) obj;
-                if ((i == 6 || keyEvent.getKeyCode() == 66) && hdVar.isShowing()) {
-                    efVar.r(hdVar, 0);
+                try {
+                    Intent intent = new Intent("android.intent.action.VIEW", Uri.fromParts("sms", str, null));
+                    intent.putExtra("sms_body", ix2.r(eVar.getCurrentAccount()).s(1));
+                    eVar.getParentActivity().startActivityForResult(intent, 500);
                     break;
+                } catch (Exception e) {
+                    ve4.g(e, true);
+                    return;
                 }
-                break;
-            case 1:
-                wj1 wj1Var = (wj1) obj2;
-                w6b w6bVar = (w6b) obj;
-                if (i == 5) {
-                    TwoStepVerificationActivity twoStepVerificationActivity = new TwoStepVerificationActivity();
-                    dj1 dj1Var = new dj1(wj1Var, twoStepVerificationActivity, b4);
-                    twoStepVerificationActivity.a0 = (byte) 1;
-                    twoStepVerificationActivity.c0 = dj1Var;
-                    wj1Var.G0.setLoading(true);
-                    twoStepVerificationActivity.x0(new ej1(wj1Var, w6bVar, twoStepVerificationActivity, b4));
-                    break;
-                }
-                break;
-            case 2:
-                z72 z72Var = (z72) obj;
-                b82 b82Var = (b82) ((c30) obj2).e;
-                utb utbVar = b82Var.L;
-                if (i == 5) {
-                    View G = utbVar.G(z72Var);
-                    U = G != null ? utbVar.U(G) : null;
-                    if (U != null && (b = U.b()) != -1) {
-                        int i2 = b - b82Var.F0;
-                        int i3 = b82Var.b0;
-                        if (i2 != i3 - 1) {
-                            zc9 L = utbVar.L(b + 1);
-                            if (L != null) {
-                                View view = L.a;
-                                if (view instanceof pm8) {
-                                    ((pm8) view).getTextView().requestFocus();
-                                }
-                            }
-                        } else if (i3 < b82Var.V) {
-                            b82Var.c0();
-                        } else {
-                            b82Var.d.j(z72Var.getTextView());
-                        }
-                    }
-                    break;
-                }
-                break;
             default:
-                jm8 jm8Var = (jm8) obj;
-                mm8 mm8Var = ((km8) obj2).d;
-                if (i == 5) {
-                    utb utbVar2 = mm8Var.c;
-                    View G2 = utbVar2.G(jm8Var);
-                    U = G2 != null ? utbVar2.U(G2) : null;
-                    if (U != null && (b2 = U.b()) != -1) {
-                        int i4 = b2 - mm8Var.o0;
-                        int i5 = mm8Var.E;
-                        if (i4 != i5 - 1) {
-                            zc9 L2 = mm8Var.c.L(b2 + 1);
-                            if (L2 != null) {
-                                View view2 = L2.a;
-                                if (view2 instanceof pm8) {
-                                    ((pm8) view2).getTextView().requestFocus();
-                                }
-                            }
-                        } else if (i5 < mm8Var.n) {
-                            mm8Var.h0();
-                        } else {
-                            gl.u1(jm8Var.getTextView());
-                        }
-                    }
+                try {
+                    eVar.getParentActivity().startActivityForResult(new Intent("android.intent.action.VIEW", Uri.parse("market://details?id=" + str)), 500);
                     break;
+                } catch (Exception e2) {
+                    ve4.g(e2, true);
                 }
-                break;
         }
-        return false;
     }
 }

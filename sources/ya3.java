@@ -1,86 +1,17 @@
 // default package
 
-import java.nio.ByteBuffer;
+import android.view.View;
+import android.widget.FrameLayout;
+import android.widget.TextView;
+import org.telegram.tgnet.TLObject;
 
-/* compiled from: r8-map-id-f62e236920763c998eb624a0ee24bec0d616b5d14d253ce5ce80e1d3a8d76c43 */
-/* loaded from: classes.dex */
-public class ya3 extends i11 {
-    public jq4 a;
-    public final m53 b = new m53();
-    public ByteBuffer c;
-    public boolean d;
-    public long e;
-    public ByteBuffer f;
-    public final byte h;
-    public final int n;
+/* compiled from: r8-map-id-a1fbd2bd6d1f506293aad2a8b3024b9d8b92e90e827b38a0958e3a1a37fff2c9 */
+/* loaded from: classes2.dex */
+public final class ya3 extends FrameLayout {
+    public TextView a;
 
-    static {
-        jw6.a("media3.decoder");
-    }
-
-    /* JADX WARN: Multi-variable type inference failed */
-    public ya3(int i, int i2) {
-        this.h = i;
-        this.n = i2;
-    }
-
-    public final ByteBuffer a(int i) {
-        byte b = this.h;
-        if (b == 1) {
-            return ByteBuffer.allocate(i);
-        }
-        if (b == 2) {
-            return ByteBuffer.allocateDirect(i);
-        }
-        ByteBuffer byteBuffer = this.c;
-        throw new xa3("Buffer too small (" + (byteBuffer == null ? 0 : byteBuffer.capacity()) + " < " + i + ")");
-    }
-
-    public final void b(int i) {
-        int i2 = i + this.n;
-        ByteBuffer byteBuffer = this.c;
-        if (byteBuffer == null) {
-            this.c = a(i2);
-            return;
-        }
-        int capacity = byteBuffer.capacity();
-        int position = byteBuffer.position();
-        int i3 = i2 + position;
-        if (capacity >= i3) {
-            this.c = byteBuffer;
-            return;
-        }
-        ByteBuffer a = a(i3);
-        a.order(byteBuffer.order());
-        if (position > 0) {
-            byteBuffer.flip();
-            a.put(byteBuffer);
-        }
-        this.c = a;
-    }
-
-    public final void c() {
-        ByteBuffer byteBuffer = this.c;
-        if (byteBuffer != null) {
-            byteBuffer.flip();
-        }
-        ByteBuffer byteBuffer2 = this.f;
-        if (byteBuffer2 != null) {
-            byteBuffer2.flip();
-        }
-    }
-
-    @Override // i11
-    public void clear() {
-        super.clear();
-        ByteBuffer byteBuffer = this.c;
-        if (byteBuffer != null) {
-            byteBuffer.clear();
-        }
-        ByteBuffer byteBuffer2 = this.f;
-        if (byteBuffer2 != null) {
-            byteBuffer2.clear();
-        }
-        this.d = false;
+    @Override // android.widget.FrameLayout, android.view.View
+    public final void onMeasure(int i, int i2) {
+        super.onMeasure(View.MeasureSpec.makeMeasureSpec(View.MeasureSpec.getSize(i), TLObject.FLAG_30), i2);
     }
 }

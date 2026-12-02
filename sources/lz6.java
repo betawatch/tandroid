@@ -1,39 +1,71 @@
 // default package
 
-import android.content.ComponentName;
-import java.util.ArrayList;
+import android.content.Context;
+import android.graphics.drawable.Drawable;
+import android.view.View;
+import android.widget.ImageButton;
+import androidx.mediarouter.app.MediaRouteVolumeSlider;
+import java.util.HashMap;
+import org.telegram.messenger.beta.R;
 
-/* compiled from: r8-map-id-f62e236920763c998eb624a0ee24bec0d616b5d14d253ce5ce80e1d3a8d76c43 */
+/* compiled from: r8-map-id-a1fbd2bd6d1f506293aad2a8b3024b9d8b92e90e827b38a0958e3a1a37fff2c9 */
 /* loaded from: classes.dex */
-public final class lz6 {
-    public final ez6 a;
-    public final ArrayList b = new ArrayList();
-    public final boolean c;
-    public final li4 d;
-    public eq4 e;
+public abstract class lz6 extends pd9 {
+    public g07 v;
+    public final ImageButton w;
+    public final MediaRouteVolumeSlider x;
+    public final /* synthetic */ tz6 y;
 
-    public lz6(ez6 ez6Var, boolean z) {
-        this.a = ez6Var;
-        this.d = (li4) ez6Var.d;
-        this.c = z;
-    }
-
-    public final mz6 a(String str) {
-        ArrayList arrayList = this.b;
-        int size = arrayList.size();
-        int i = 0;
-        while (i < size) {
-            Object obj = arrayList.get(i);
-            i++;
-            mz6 mz6Var = (mz6) obj;
-            if (mz6Var.b.equals(str)) {
-                return mz6Var;
-            }
+    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
+    public lz6(tz6 tz6Var, View view, ImageButton imageButton, MediaRouteVolumeSlider mediaRouteVolumeSlider) {
+        super(view);
+        int color;
+        int color2;
+        this.y = tz6Var;
+        this.w = imageButton;
+        this.x = mediaRouteVolumeSlider;
+        Context context = tz6Var.E;
+        Drawable a = wxd.a(context, R.drawable.mr_cast_mute_button);
+        if (j0f.h(context)) {
+            a.setTint(context.getColor(R.color.mr_dynamic_dialog_icon_light));
         }
-        return null;
+        imageButton.setImageDrawable(a);
+        if (j0f.h(context)) {
+            color = context.getColor(R.color.mr_cast_progressbar_progress_and_thumb_light);
+            color2 = context.getColor(R.color.mr_cast_progressbar_background_light);
+        } else {
+            color = context.getColor(R.color.mr_cast_progressbar_progress_and_thumb_dark);
+            color2 = context.getColor(R.color.mr_cast_progressbar_background_dark);
+        }
+        mediaRouteVolumeSlider.a(color, color2);
     }
 
-    public final String toString() {
-        return "MediaRouter.RouteProviderInfo{ packageName=" + ((ComponentName) this.d.b).getPackageName() + " }";
+    public final void t(g07 g07Var) {
+        this.v = g07Var;
+        int i = g07Var.p;
+        boolean z = i == 0;
+        ImageButton imageButton = this.w;
+        imageButton.setActivated(z);
+        imageButton.setOnClickListener(new g6(this, (byte) 10));
+        g07 g07Var2 = this.v;
+        MediaRouteVolumeSlider mediaRouteVolumeSlider = this.x;
+        mediaRouteVolumeSlider.setTag(g07Var2);
+        mediaRouteVolumeSlider.setMax(g07Var.q);
+        mediaRouteVolumeSlider.setProgress(i);
+        mediaRouteVolumeSlider.setOnSeekBarChangeListener(this.y.L);
+    }
+
+    public final void u(boolean z) {
+        ImageButton imageButton = this.w;
+        if (imageButton.isActivated() == z) {
+            return;
+        }
+        imageButton.setActivated(z);
+        HashMap hashMap = this.y.O;
+        if (z) {
+            hashMap.put(this.v.c, Integer.valueOf(this.x.getProgress()));
+        } else {
+            hashMap.remove(this.v.c);
+        }
     }
 }

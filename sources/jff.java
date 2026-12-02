@@ -1,23 +1,15 @@
 // default package
 
-import android.app.PendingIntent;
-import android.os.Parcel;
-import android.os.Parcelable;
-
-/* compiled from: r8-map-id-f62e236920763c998eb624a0ee24bec0d616b5d14d253ce5ce80e1d3a8d76c43 */
+/* compiled from: r8-map-id-a1fbd2bd6d1f506293aad2a8b3024b9d8b92e90e827b38a0958e3a1a37fff2c9 */
 /* loaded from: classes.dex */
-public final class jff extends c4 {
-    public static final Parcelable.Creator<jff> CREATOR = new laf((byte) 13);
-    public final PendingIntent a;
+public final class jff {
+    public final Long a;
+    public final vgf b;
+    public final Boolean c;
 
-    public jff(PendingIntent pendingIntent) {
-        this.a = pendingIntent;
-    }
-
-    @Override // android.os.Parcelable
-    public final void writeToParcel(Parcel parcel, int i) {
-        int r = y3f.r(parcel, 20293);
-        y3f.k(parcel, 1, this.a, i);
-        y3f.s(parcel, r);
+    public /* synthetic */ jff(nyd nydVar) {
+        this.a = (Long) nydVar.b;
+        this.b = (vgf) nydVar.c;
+        this.c = (Boolean) nydVar.d;
     }
 }

@@ -1,49 +1,24 @@
 // default package
 
-import android.view.View;
-
-/* compiled from: r8-map-id-f62e236920763c998eb624a0ee24bec0d616b5d14d253ce5ce80e1d3a8d76c43 */
+/* compiled from: r8-map-id-a1fbd2bd6d1f506293aad2a8b3024b9d8b92e90e827b38a0958e3a1a37fff2c9 */
 /* loaded from: classes2.dex */
-public final class jg1 extends a3f {
-    public z77 a;
-    public int b = 0;
-    public boolean c = true;
-    public int d = 0;
-    public int e;
-    public final /* synthetic */ kg1 f;
+public final class jg1 extends m8 {
+    public final /* synthetic */ xg1 o;
 
-    public jg1(kg1 kg1Var) {
-        this.f = kg1Var;
+    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
+    public jg1(xg1 xg1Var, ig1 ig1Var) {
+        super(ig1Var, -2, -2);
+        this.o = xg1Var;
     }
 
-    @Override // a3f
-    public final void a() {
-        z77 z77Var = this.a;
-        kg1 kg1Var = this.f;
-        if (z77Var != null) {
-            int indexOf = kg1Var.q0.indexOf(z77Var) + kg1Var.F.f;
-            if (indexOf >= 0) {
-                kg1Var.y.h1(indexOf, this.e, false);
-            }
-        } else {
-            kg1Var.y.h1(this.b, this.d, this.c);
+    @Override // m8, android.widget.PopupWindow
+    public final void dismiss() {
+        d(true);
+        xg1 xg1Var = this.o;
+        if (xg1Var.H0 != this) {
+            return;
         }
-        this.a = null;
-        kg1Var.W = true;
-        kg1Var.i1();
-        gl.d3(new gs0(this, (byte) 27));
-    }
-
-    @Override // a3f
-    public final void c() {
-        kg1 kg1Var = this.f;
-        kg1Var.L0 = kg1Var.getNotificationCenter().p(kg1.S0, kg1Var.L0, true);
-    }
-
-    @Override // a3f
-    public final void d(View view) {
-        if (view instanceof yc2) {
-            this.f.h.add((yc2) view);
-        }
+        t31.e();
+        xg1Var.H0 = null;
     }
 }

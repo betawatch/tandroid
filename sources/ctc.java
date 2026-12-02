@@ -1,37 +1,35 @@
 // default package
 
-import android.content.Context;
-import android.graphics.Canvas;
-import android.graphics.RectF;
-import android.view.View;
-
-/* compiled from: r8-map-id-f62e236920763c998eb624a0ee24bec0d616b5d14d253ce5ce80e1d3a8d76c43 */
-/* loaded from: classes3.dex */
-public final class ctc extends View {
+/* compiled from: r8-map-id-a1fbd2bd6d1f506293aad2a8b3024b9d8b92e90e827b38a0958e3a1a37fff2c9 */
+/* loaded from: classes2.dex */
+public final /* synthetic */ class ctc implements Runnable {
     public final /* synthetic */ byte a;
-    public final /* synthetic */ etc b;
+    public final /* synthetic */ htc b;
+    public final /* synthetic */ int c;
 
-    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
-    public /* synthetic */ ctc(etc etcVar, Context context, byte b) {
-        super(context);
+    public /* synthetic */ ctc(htc htcVar, int i, byte b) {
         this.a = b;
-        this.b = etcVar;
+        this.b = htcVar;
+        this.c = i;
     }
 
-    @Override // android.view.View
-    public final void onDraw(Canvas canvas) {
+    @Override // java.lang.Runnable
+    public final void run() {
         byte b = this.a;
-        etc etcVar = this.b;
+        int i = this.c;
+        htc htcVar = this.b;
         switch (b) {
             case 0:
-                RectF rectF = gl.P;
-                rectF.set(0.0f, 0.0f, getWidth(), getHeight());
-                etcVar.j(canvas, rectF, etcVar.h0 ? -1 : etcVar.i0, 1.0f);
+                ol.d3(new ctc(htcVar, i, (byte) 2));
+                break;
+            case 1:
+                ol.d3(new ctc(htcVar, i, (byte) 3));
+                break;
+            case 2:
+                htcVar.c(i);
                 break;
             default:
-                RectF rectF2 = gl.P;
-                rectF2.set(0.0f, 0.0f, getWidth(), getHeight());
-                etcVar.e(canvas, rectF2, etcVar.h0 ? -1 : etcVar.i0, 1.0f);
+                htcVar.a(i);
                 break;
         }
     }

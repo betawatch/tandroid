@@ -1,16 +1,22 @@
 // default package
 
-/* compiled from: r8-map-id-f62e236920763c998eb624a0ee24bec0d616b5d14d253ce5ce80e1d3a8d76c43 */
-/* loaded from: classes.dex */
-public abstract class wud {
-    public static final ga4 a;
-    public static final ga4[] b;
+import java.util.concurrent.Executor;
 
-    static {
-        ga4 ga4Var = new ga4("wallet", 1L);
-        ga4 ga4Var2 = new ga4("wallet_biometric_auth_keys", 1L);
-        ga4 ga4Var3 = new ga4("wallet_payment_dynamic_update", 2L);
-        a = ga4Var3;
-        b = new ga4[]{ga4Var, ga4Var2, ga4Var3, new ga4("wallet_1p_initialize_buyflow", 1L), new ga4("wallet_warm_up_ui_process", 1L), new ga4("wallet_get_setup_wizard_intent", 4L), new ga4("wallet_get_payment_card_recognition_intent", 1L)};
+/* compiled from: r8-map-id-a1fbd2bd6d1f506293aad2a8b3024b9d8b92e90e827b38a0958e3a1a37fff2c9 */
+/* loaded from: classes.dex */
+public final class wud {
+    public static final wud d = new wud();
+    public final Runnable a;
+    public final Executor b;
+    public wud c;
+
+    public wud() {
+        this.a = null;
+        this.b = null;
+    }
+
+    public wud(Runnable runnable, Executor executor) {
+        this.a = runnable;
+        this.b = executor;
     }
 }

@@ -1,158 +1,119 @@
 // default package
 
-import android.app.Activity;
+import android.content.Context;
+import android.graphics.Canvas;
+import android.graphics.Paint;
+import android.graphics.RectF;
+import android.text.Layout;
+import android.text.StaticLayout;
 import android.text.TextPaint;
-import android.text.style.ClickableSpan;
 import android.view.View;
-import org.telegram.messenger.voip.GroupCallMessage;
-import org.telegram.ui.ActionBar.ActionBarLayout;
-import org.telegram.ui.ActionBar.e;
-import org.telegram.ui.LaunchActivity;
-import org.telegram.ui.PremiumPreviewFragment;
+import org.telegram.tgnet.ConnectionsManager;
 
-/* compiled from: r8-map-id-f62e236920763c998eb624a0ee24bec0d616b5d14d253ce5ce80e1d3a8d76c43 */
-/* loaded from: classes2.dex */
-public final class m31 extends ClickableSpan {
-    public final /* synthetic */ byte a;
-    public final /* synthetic */ Object b;
+/* compiled from: r8-map-id-a1fbd2bd6d1f506293aad2a8b3024b9d8b92e90e827b38a0958e3a1a37fff2c9 */
+/* loaded from: classes3.dex */
+public class m31 extends View {
+    public final Paint a;
+    public long b;
+    public int c;
+    public String d;
+    public int e;
+    public StaticLayout f;
+    public StaticLayout h;
+    public int n;
+    public float r;
+    public final TextPaint s;
+    public long w;
+    public final RectF x;
 
-    public /* synthetic */ m31(Object obj, byte b) {
-        this.a = b;
-        this.b = obj;
+    public m31(Context context, stb stbVar) {
+        super(context);
+        this.r = 1.0f;
+        this.x = new RectF();
+        TextPaint textPaint = new TextPaint(1);
+        this.s = textPaint;
+        textPaint.setTextSize(ol.M(12.0f));
+        textPaint.setTypeface(ol.o1("fonts/num.otf"));
+        Paint paint = new Paint(1);
+        this.a = paint;
+        paint.setStyle(Paint.Style.STROKE);
+        paint.setStrokeWidth(ol.M(2.0f));
+        paint.setStrokeCap(Paint.Cap.ROUND);
+        setColor(xtb.v0(xtb.yj, stbVar));
     }
 
-    @Override // android.text.style.ClickableSpan
-    public final void onClick(View view) {
-        GroupCallMessage groupCallMessage;
-        int i;
-        int i2;
-        byte b = this.a;
-        Object obj = this.b;
-        switch (b) {
-            case 0:
-                ((p31) obj).a.presentFragment(new PremiumPreviewFragment(0, "settings"));
-                break;
-            case 1:
-                hf1 hf1Var = (hf1) obj;
-                y01.u(hf1Var.getContext(), "https://fragment.com/username/" + ((if1) hf1Var.N).e.r);
-                break;
-            case 2:
-                ((kg1) obj).finishFragment();
-                break;
-            case 3:
-                ((fv0) obj).run();
-                break;
-            case 4:
-                c52 c52Var = (c52) obj;
-                dwc.O0(c52Var.J, c52Var.c, c52Var.getContext());
-                break;
-            case 5:
-                vc5 vc5Var = (vc5) obj;
-                sc5 sc5Var = vc5Var.J;
-                if (sc5Var != null && (groupCallMessage = vc5Var.I) != null) {
-                    ((ma5) sc5Var).a(groupCallMessage);
-                    break;
-                }
-                break;
-            case 6:
-                ((ActionBarLayout) ((LaunchActivity) obj).N()).S(new PremiumPreviewFragment(0, "gift"));
-                break;
-            case 7:
-                o76 o76Var = ((g76) obj).c;
-                on0.y0(o76Var.n1, o76Var.H0, o76Var.R1, null);
-                break;
-            case 8:
-                ((jj6) obj).p(false);
-                break;
-            case 9:
-                break;
-            case 10:
-                ((lgb) obj).S1.T();
-                break;
-            case 11:
-                pzc pzcVar = (pzc) obj;
-                Activity parentActivity = pzcVar.getParentActivity();
-                i = ((e) pzcVar).currentAccount;
-                dwc.O0(i, pzcVar.getResourceProvider(), parentActivity);
-                break;
-            default:
-                e0d e0dVar = (e0d) obj;
-                Activity parentActivity2 = e0dVar.getParentActivity();
-                i2 = ((e) e0dVar).currentAccount;
-                dwc.O0(i2, e0dVar.getResourceProvider(), parentActivity2);
-                break;
+    @Override // android.view.View
+    public final void onDraw(Canvas canvas) {
+        super.onDraw(canvas);
+        int ceil = this.b > 0 ? (int) Math.ceil(r2 / 1000.0f) : 0;
+        float M = ol.M(1.0f);
+        float M2 = ol.M(1.0f);
+        float measuredWidth = getMeasuredWidth() - ol.M(1.0f);
+        float measuredHeight = getMeasuredHeight() - ol.M(1.0f);
+        RectF rectF = this.x;
+        rectF.set(M, M2, measuredWidth, measuredHeight);
+        int i = this.c;
+        TextPaint textPaint = this.s;
+        if (i != ceil) {
+            this.c = ceil;
+            this.d = String.valueOf(Math.max(0, ceil));
+            StaticLayout staticLayout = this.f;
+            if (staticLayout != null) {
+                this.h = staticLayout;
+                this.r = 0.0f;
+                this.n = this.e;
+            }
+            this.e = (int) Math.ceil(textPaint.measureText(r2));
+            this.f = new StaticLayout(this.d, textPaint, ConnectionsManager.DEFAULT_DATACENTER_ID, Layout.Alignment.ALIGN_NORMAL, 1.0f, 0.0f, false);
         }
-    }
-
-    @Override // android.text.style.ClickableSpan, android.text.style.CharacterStyle
-    public final void updateDrawState(TextPaint textPaint) {
-        byte b = this.a;
-        Object obj = this.b;
-        switch (b) {
-            case 0:
-                super.updateDrawState(textPaint);
-                textPaint.setUnderlineText(false);
-                break;
-            case 1:
-                super.updateDrawState(textPaint);
-                textPaint.setUnderlineText(false);
-                break;
-            case 2:
-                super.updateDrawState(textPaint);
-                textPaint.setUnderlineText(false);
-                break;
-            case 3:
-                super.updateDrawState(textPaint);
-                textPaint.setUnderlineText(false);
-                break;
-            case 4:
-                textPaint.setColor(etb.v0(etb.Fi, ((c52) obj).c));
-                textPaint.setUnderlineText(false);
-                break;
-            case 5:
-                break;
-            case 6:
-                super.updateDrawState(textPaint);
-                textPaint.setUnderlineText(false);
-                break;
-            case 7:
-                super.updateDrawState(textPaint);
-                textPaint.setUnderlineText(false);
-                int i = etb.Xc;
-                o76 o76Var = ((g76) obj).c;
-                int i2 = o76.N2;
-                textPaint.setColor(etb.v0(i, o76Var.H0));
-                break;
-            case 8:
-                super.updateDrawState(textPaint);
-                textPaint.setUnderlineText(false);
-                break;
-            case 9:
-                super.updateDrawState(textPaint);
-                textPaint.setUnderlineText(false);
-                Integer num = ((bq8) obj).l2;
-                if (num != null) {
-                    textPaint.setColor(num.intValue());
-                    break;
-                }
-                break;
-            case 10:
-                textPaint.setUnderlineText(false);
-                break;
-            case 11:
-                textPaint.setColor(((pzc) obj).getThemedColor(etb.Fi));
-                textPaint.setUnderlineText(false);
-                break;
-            default:
-                textPaint.setColor(((e0d) obj).getThemedColor(etb.Fi));
-                textPaint.setUnderlineText(false);
-                break;
+        float f = this.r;
+        if (f < 1.0f) {
+            float f2 = f + 0.10666667f;
+            this.r = f2;
+            if (f2 > 1.0f) {
+                this.r = 1.0f;
+            } else {
+                invalidate();
+            }
         }
+        int alpha = textPaint.getAlpha();
+        if (this.h != null) {
+            float f3 = this.r;
+            if (f3 < 1.0f) {
+                textPaint.setAlpha((int) ((1.0f - f3) * alpha));
+                canvas.save();
+                canvas.translate(rectF.centerX() - (this.n / 2.0f), ((ol.M(10.0f) * this.r) + (rectF.centerY() - (this.h.getHeight() / 2.0f))) - ol.M(0.5f));
+                this.h.draw(canvas);
+                textPaint.setAlpha(alpha);
+                canvas.restore();
+            }
+        }
+        if (this.f != null) {
+            float f4 = this.r;
+            if (f4 != 1.0f) {
+                textPaint.setAlpha((int) (alpha * f4));
+            }
+            canvas.save();
+            canvas.translate(rectF.centerX() - (this.e / 2.0f), ny6.B(1.0f, this.r, ol.M(10.0f), rectF.centerY() - (this.f.getHeight() / 2.0f)) - ol.M(0.5f));
+            this.f.draw(canvas);
+            if (this.r != 1.0f) {
+                textPaint.setAlpha(alpha);
+            }
+            canvas.restore();
+        }
+        canvas.drawArc(rectF, -90.0f, (Math.max(0L, this.b) / 5000.0f) * (-360.0f), false, this.a);
+        if (this.w != 0) {
+            long currentTimeMillis = System.currentTimeMillis();
+            this.b -= currentTimeMillis - this.w;
+            this.w = currentTimeMillis;
+        } else {
+            this.w = System.currentTimeMillis();
+        }
+        invalidate();
     }
 
-    private final void a(View view) {
-    }
-
-    private final void b(TextPaint textPaint) {
+    public void setColor(int i) {
+        this.s.setColor(i);
+        this.a.setColor(i);
     }
 }

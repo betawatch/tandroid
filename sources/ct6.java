@@ -1,35 +1,22 @@
 // default package
 
-/* compiled from: r8-map-id-f62e236920763c998eb624a0ee24bec0d616b5d14d253ce5ce80e1d3a8d76c43 */
+import android.os.Binder;
+import android.os.IBinder;
+import android.os.IInterface;
+
+/* compiled from: r8-map-id-a1fbd2bd6d1f506293aad2a8b3024b9d8b92e90e827b38a0958e3a1a37fff2c9 */
 /* loaded from: classes.dex */
-public final /* synthetic */ class ct6 implements Runnable {
-    public final /* synthetic */ byte a;
-    public final /* synthetic */ nv6 b;
-    public final /* synthetic */ boolean c;
-    public final /* synthetic */ int d;
-
-    public /* synthetic */ ct6(nv6 nv6Var, boolean z, int i, byte b) {
-        this.a = b;
-        this.b = nv6Var;
-        this.c = z;
-        this.d = i;
-    }
-
-    @Override // java.lang.Runnable
-    public final void run() {
-        byte b = this.a;
-        int i = this.d;
-        boolean z = this.c;
-        nv6 nv6Var = this.b;
-        switch (b) {
-            case 0:
-                nv6Var.r0[z ? 1 : 0] = i;
-                break;
-            default:
-                nv6Var.x0[z ? 1 : 0] = false;
-                nv6Var.y0[z ? 1 : 0] = true;
-                nv6Var.r0[z ? 1 : 0] = i;
-                break;
+public abstract class ct6 extends Binder implements bo5 {
+    public static bo5 a(IBinder iBinder) {
+        if (iBinder == null) {
+            return null;
         }
+        IInterface queryLocalInterface = iBinder.queryLocalInterface("androidx.media3.session.IMediaController");
+        if (queryLocalInterface != null && (queryLocalInterface instanceof bo5)) {
+            return (bo5) queryLocalInterface;
+        }
+        ao5 ao5Var = new ao5();
+        ao5Var.a = iBinder;
+        return ao5Var;
     }
 }

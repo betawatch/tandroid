@@ -1,48 +1,76 @@
 // default package
 
-import android.content.Context;
-import android.graphics.Canvas;
-import android.graphics.Paint;
-import android.widget.TextView;
+import java.util.HashMap;
+import org.telegram.ui.Components.ChatAttachAlertPhotoLayout;
+import org.telegram.ui.PhotoViewer;
 
-/* compiled from: r8-map-id-f62e236920763c998eb624a0ee24bec0d616b5d14d253ce5ce80e1d3a8d76c43 */
+/* compiled from: r8-map-id-a1fbd2bd6d1f506293aad2a8b3024b9d8b92e90e827b38a0958e3a1a37fff2c9 */
 /* loaded from: classes2.dex */
-public final class n62 extends TextView {
-    public float a;
-    public boolean b;
-    public final /* synthetic */ Paint c;
+public final /* synthetic */ class n62 implements qic {
+    public final /* synthetic */ byte a = 1;
+    public final /* synthetic */ boolean b;
+    public final /* synthetic */ boolean c;
+    public final /* synthetic */ int d;
+    public final /* synthetic */ b72 e;
 
-    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
-    public n62(Context context, Paint paint) {
-        super(context);
-        this.c = paint;
-        this.a = 0.0f;
+    public /* synthetic */ n62(t62 t62Var, boolean z, boolean z2, int i) {
+        this.e = t62Var;
+        this.b = z;
+        this.c = z2;
+        this.d = i;
     }
 
-    @Override // android.widget.TextView, android.view.View
-    public final void onDraw(Canvas canvas) {
-        int i = (int) ((this.a * 130.0f) + 125.0f);
-        Paint paint = this.c;
-        paint.setAlpha(i);
-        boolean z = this.b;
-        float f = this.a;
-        if (z) {
-            float f2 = f + 0.026666667f;
-            this.a = f2;
-            if (f2 >= 1.0f) {
-                this.a = 1.0f;
-                this.b = false;
-            }
-        } else {
-            float f3 = f - 0.026666667f;
-            this.a = f3;
-            if (f3 <= 0.0f) {
-                this.a = 0.0f;
-                this.b = true;
-            }
+    @Override // qic
+    public final void a(Object obj) {
+        byte b = this.a;
+        b72 b72Var = this.e;
+        switch (b) {
+            case 0:
+                Long l = (Long) obj;
+                w22 w22Var = ((v62) b72Var).b.d;
+                if (w22Var != null) {
+                    w22Var.M2 = true;
+                }
+                w22Var.d3.t0(7, true, this.b, this.d, 0, 0L, w22Var.w0(), this.c, l.longValue());
+                HashMap hashMap = ChatAttachAlertPhotoLayout.L1;
+                hashMap.clear();
+                ChatAttachAlertPhotoLayout.K1.clear();
+                ChatAttachAlertPhotoLayout.M1.clear();
+                hashMap.clear();
+                PhotoViewer.r0();
+                PhotoViewer.r0().z(PhotoViewer.r0().Q, false);
+                PhotoViewer.r0().v2 = true;
+                break;
+            default:
+                Long l2 = (Long) obj;
+                PhotoViewer.r0();
+                PhotoViewer.r0().P = false;
+                PhotoViewer.r0().v2 = false;
+                ChatAttachAlertPhotoLayout chatAttachAlertPhotoLayout = ((t62) b72Var).c;
+                w22 w22Var2 = chatAttachAlertPhotoLayout.d;
+                w22Var2.u4 = true;
+                w22Var2.M2 = true;
+                chatAttachAlertPhotoLayout.p0(false);
+                q22 q22Var = w22Var2.d3;
+                boolean z = this.b;
+                q22Var.t0(z ? 4 : 8, true, this.c, this.d, 0, 0L, w22Var2.w0(), z, l2.longValue());
+                ChatAttachAlertPhotoLayout.K1.clear();
+                ChatAttachAlertPhotoLayout.M1.clear();
+                ChatAttachAlertPhotoLayout.L1.clear();
+                chatAttachAlertPhotoLayout.S.f();
+                chatAttachAlertPhotoLayout.M.f();
+                w22Var2.W(true);
+                PhotoViewer.r0();
+                PhotoViewer.r0().z(PhotoViewer.r0().Q, false);
+                PhotoViewer.r0().v2 = true;
+                break;
         }
-        super.onDraw(canvas);
-        canvas.drawCircle(gl.M(14.0f), getMeasuredHeight() / 2, gl.M(4.0f), paint);
-        invalidate();
+    }
+
+    public /* synthetic */ n62(v62 v62Var, boolean z, int i, boolean z2) {
+        this.e = v62Var;
+        this.b = z;
+        this.d = i;
+        this.c = z2;
     }
 }

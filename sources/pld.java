@@ -1,57 +1,94 @@
 // default package
 
-import android.os.Binder;
-import android.os.IBinder;
-import android.os.IInterface;
-import android.os.Parcel;
+import java.util.AbstractList;
+import java.util.Collection;
+import java.util.List;
+import java.util.RandomAccess;
 
-/* compiled from: r8-map-id-f62e236920763c998eb624a0ee24bec0d616b5d14d253ce5ce80e1d3a8d76c43 */
 /* loaded from: classes.dex */
-public abstract class pld extends Binder implements IInterface {
-    @Override // android.os.Binder
-    public boolean onTransact(int i, Parcel parcel, Parcel parcel2, int i2) {
-        if (i <= 16777215) {
-            parcel.enforceInterface(getInterfaceDescriptor());
-        } else if (super.onTransact(i, parcel, parcel2, i2)) {
+public abstract class pld extends AbstractList implements wvd {
+    public boolean a = true;
+
+    @Override // java.util.AbstractList, java.util.AbstractCollection, java.util.Collection, java.util.List
+    public final boolean add(Object obj) {
+        h();
+        return super.add(obj);
+    }
+
+    @Override // java.util.AbstractList, java.util.List
+    public boolean addAll(int i, Collection collection) {
+        h();
+        return super.addAll(i, collection);
+    }
+
+    @Override // java.util.AbstractList, java.util.AbstractCollection, java.util.Collection, java.util.List
+    public void clear() {
+        h();
+        super.clear();
+    }
+
+    @Override // java.util.AbstractList, java.util.Collection, java.util.List
+    public final boolean equals(Object obj) {
+        if (obj == this) {
             return true;
         }
-        ayd aydVar = (ayd) this;
-        if (i == 1) {
-            aydVar.init(jv7.T(parcel.readStrongBinder()));
-            parcel2.writeNoException();
-            return true;
-        }
-        if (i == 2) {
-            String readString = parcel.readString();
-            int i3 = yqd.a;
-            boolean booleanFlagValue = aydVar.getBooleanFlagValue(readString, parcel.readInt() != 0, parcel.readInt());
-            parcel2.writeNoException();
-            parcel2.writeInt(booleanFlagValue ? 1 : 0);
-            return true;
-        }
-        if (i == 3) {
-            int intFlagValue = aydVar.getIntFlagValue(parcel.readString(), parcel.readInt(), parcel.readInt());
-            parcel2.writeNoException();
-            parcel2.writeInt(intFlagValue);
-            return true;
-        }
-        if (i == 4) {
-            long longFlagValue = aydVar.getLongFlagValue(parcel.readString(), parcel.readLong(), parcel.readInt());
-            parcel2.writeNoException();
-            parcel2.writeLong(longFlagValue);
-            return true;
-        }
-        if (i != 5) {
+        if (!(obj instanceof List)) {
             return false;
         }
-        String stringFlagValue = aydVar.getStringFlagValue(parcel.readString(), parcel.readString(), parcel.readInt());
-        parcel2.writeNoException();
-        parcel2.writeString(stringFlagValue);
+        if (!(obj instanceof RandomAccess)) {
+            return super.equals(obj);
+        }
+        List list = (List) obj;
+        int size = size();
+        if (size != list.size()) {
+            return false;
+        }
+        for (int i = 0; i < size; i++) {
+            if (!get(i).equals(list.get(i))) {
+                return false;
+            }
+        }
         return true;
     }
 
-    @Override // android.os.IInterface
-    public IBinder asBinder() {
-        return this;
+    public final void h() {
+        if (this.a) {
+            return;
+        }
+        h7d.b();
+    }
+
+    @Override // java.util.AbstractList, java.util.Collection, java.util.List
+    public final int hashCode() {
+        int size = size();
+        int i = 1;
+        for (int i2 = 0; i2 < size; i2++) {
+            i = (i * 31) + get(i2).hashCode();
+        }
+        return i;
+    }
+
+    @Override // java.util.AbstractCollection, java.util.Collection, java.util.List
+    public final boolean remove(Object obj) {
+        h();
+        return super.remove(obj);
+    }
+
+    @Override // java.util.AbstractCollection, java.util.Collection, java.util.List
+    public final boolean removeAll(Collection collection) {
+        h();
+        return super.removeAll(collection);
+    }
+
+    @Override // java.util.AbstractCollection, java.util.Collection, java.util.List
+    public final boolean retainAll(Collection collection) {
+        h();
+        return super.retainAll(collection);
+    }
+
+    @Override // java.util.AbstractCollection, java.util.Collection, java.util.List
+    public boolean addAll(Collection collection) {
+        h();
+        return super.addAll(collection);
     }
 }

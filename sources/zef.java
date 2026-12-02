@@ -1,27 +1,30 @@
 // default package
 
-import android.content.Context;
+import java.util.Arrays;
 
-/* compiled from: r8-map-id-f62e236920763c998eb624a0ee24bec0d616b5d14d253ce5ce80e1d3a8d76c43 */
+/* compiled from: r8-map-id-a1fbd2bd6d1f506293aad2a8b3024b9d8b92e90e827b38a0958e3a1a37fff2c9 */
 /* loaded from: classes.dex */
-public final class zef implements gef {
-    public final k56 a;
-    public final qdf b;
+public final class zef {
+    public final wef a;
+    public final Integer b;
 
-    public zef(Context context, qdf qdfVar) {
-        this.b = qdfVar;
-        c61 c61Var = c61.e;
-        nac.b(context);
-        lac c = nac.a().c(c61Var);
-        if (c61.d.contains(new v44("json"))) {
-            new k56(new s8f(c, (byte) 4));
-        }
-        this.a = new k56(new s8f(c, (byte) 5));
+    public /* synthetic */ zef(qib qibVar) {
+        this.a = (wef) qibVar.b;
+        this.b = (Integer) qibVar.c;
     }
 
-    @Override // gef
-    public final void a(px pxVar) {
-        this.b.getClass();
-        ((mac) this.a.get()).a(pxVar.b ? z90.a(pxVar.k()) : new z90(null, pxVar.k(), hr8.b, null), new rmb((byte) 21));
+    public final boolean equals(Object obj) {
+        if (obj == this) {
+            return true;
+        }
+        if (!(obj instanceof zef)) {
+            return false;
+        }
+        zef zefVar = (zef) obj;
+        return q1f.a(this.a, zefVar.a) && q1f.a(this.b, zefVar.b) && q1f.a(null, null) && q1f.a(null, null);
+    }
+
+    public final int hashCode() {
+        return Arrays.hashCode(new Object[]{this.a, this.b, null, null});
     }
 }

@@ -1,69 +1,129 @@
 // default package
 
-import java.io.InputStream;
-import java.io.OutputStream;
-import java.net.Socket;
-import java.net.SocketException;
-import java.net.SocketTimeoutException;
-import java.util.List;
-import java.util.logging.Level;
+import j$.util.DesugarCollections;
+import java.util.Arrays;
+import java.util.Iterator;
+import java.util.LinkedHashMap;
+import java.util.Map;
+import java.util.Set;
+import java.util.concurrent.atomic.AtomicBoolean;
 
-/* compiled from: r8-map-id-f62e236920763c998eb624a0ee24bec0d616b5d14d253ce5ce80e1d3a8d76c43 */
+/* compiled from: r8-map-id-a1fbd2bd6d1f506293aad2a8b3024b9d8b92e90e827b38a0958e3a1a37fff2c9 */
 /* loaded from: classes.dex */
-public final class tn7 implements Runnable {
-    public final InputStream a;
-    public final Socket b;
-    public final /* synthetic */ ao7 c;
+public final class tn7 {
+    public final LinkedHashMap a;
+    public final if9 b;
 
-    public tn7(ao7 ao7Var, InputStream inputStream, Socket socket) {
-        this.c = ao7Var;
-        this.a = inputStream;
-        this.b = socket;
+    public tn7(LinkedHashMap linkedHashMap, boolean z) {
+        this.a = linkedHashMap;
+        this.b = new if9(z);
     }
 
-    @Override // java.lang.Runnable
-    public final void run() {
-        OutputStream outputStream;
-        InputStream inputStream = this.a;
-        ao7 ao7Var = this.c;
-        Socket socket = this.b;
-        OutputStream outputStream2 = null;
-        try {
-            try {
-                outputStream = socket.getOutputStream();
-            } catch (Throwable th) {
-                th = th;
-            }
-        } catch (Exception e) {
-            e = e;
+    public final Map a() {
+        q28 q28Var;
+        Set<Map.Entry> entrySet = this.a.entrySet();
+        int b = uo6.b(ln2.c(entrySet, 10));
+        if (b < 16) {
+            b = 16;
         }
-        try {
-            wn7 wn7Var = new wn7(ao7Var, new si2((byte) 2), this.a, outputStream, socket.getInetAddress());
-            while (!socket.isClosed()) {
-                wn7Var.c();
+        LinkedHashMap linkedHashMap = new LinkedHashMap(b);
+        for (Map.Entry entry : entrySet) {
+            Object value = entry.getValue();
+            if (value instanceof byte[]) {
+                byte[] bArr = (byte[]) value;
+                q28Var = new q28(entry.getKey(), Arrays.copyOf(bArr, bArr.length));
+            } else {
+                q28Var = new q28(entry.getKey(), entry.getValue());
             }
-            ao7.c(outputStream);
-        } catch (Exception e2) {
-            e = e2;
-            outputStream2 = outputStream;
-            if ((!(e instanceof SocketException) || !"NanoHttpd Shutdown".equals(e.getMessage())) && !(e instanceof SocketTimeoutException)) {
-                ao7.d.log(Level.SEVERE, "Communication with the client broken, or an bug in the handler code", (Throwable) e);
-            }
-            ao7.c(outputStream2);
-            ao7.c(inputStream);
-            ao7.c(socket);
-            ((List) ao7Var.c.c).remove(this);
-        } catch (Throwable th2) {
-            th = th2;
-            outputStream2 = outputStream;
-            ao7.c(outputStream2);
-            ao7.c(inputStream);
-            ao7.c(socket);
-            ((List) ao7Var.c.c).remove(this);
-            throw th;
+            linkedHashMap.put(q28Var.a, q28Var.b);
         }
-        ao7.c(inputStream);
-        ao7.c(socket);
-        ((List) ao7Var.c.c).remove(this);
+        Map unmodifiableMap = DesugarCollections.unmodifiableMap(linkedHashMap);
+        unmodifiableMap.getClass();
+        return unmodifiableMap;
+    }
+
+    public final void b() {
+        if (((AtomicBoolean) this.b.b).get()) {
+            knb.g("Do mutate preferences once returned to DataStore.");
+        }
+    }
+
+    public final void c(fp8 fp8Var, Object obj) {
+        fp8Var.getClass();
+        d(fp8Var, obj);
+    }
+
+    public final void d(fp8 fp8Var, Object obj) {
+        fp8Var.getClass();
+        b();
+        LinkedHashMap linkedHashMap = this.a;
+        if (obj == null) {
+            b();
+            linkedHashMap.remove(fp8Var);
+        } else if (obj instanceof Set) {
+            Set unmodifiableSet = DesugarCollections.unmodifiableSet(jn2.m((Set) obj));
+            unmodifiableSet.getClass();
+            linkedHashMap.put(fp8Var, unmodifiableSet);
+        } else if (!(obj instanceof byte[])) {
+            linkedHashMap.put(fp8Var, obj);
+        } else {
+            byte[] bArr = (byte[]) obj;
+            linkedHashMap.put(fp8Var, Arrays.copyOf(bArr, bArr.length));
+        }
+    }
+
+    /* JADX WARN: Removed duplicated region for block: B:23:0x005c A[SYNTHETIC] */
+    /* JADX WARN: Removed duplicated region for block: B:24:? A[LOOP:0: B:10:0x0026->B:24:?, LOOP_END, SYNTHETIC] */
+    /*
+        Code decompiled incorrectly, please refer to instructions dump.
+    */
+    public final boolean equals(Object obj) {
+        boolean z;
+        if (obj instanceof tn7) {
+            LinkedHashMap linkedHashMap = ((tn7) obj).a;
+            LinkedHashMap linkedHashMap2 = this.a;
+            if (linkedHashMap != linkedHashMap2) {
+                if (linkedHashMap.size() == linkedHashMap2.size()) {
+                    if (!linkedHashMap.isEmpty()) {
+                        for (Map.Entry entry : linkedHashMap.entrySet()) {
+                            Object obj2 = linkedHashMap2.get(entry.getKey());
+                            if (obj2 != null) {
+                                Object value = entry.getValue();
+                                if (!(value instanceof byte[])) {
+                                    z = pv5.a(value, obj2);
+                                } else if ((obj2 instanceof byte[]) && Arrays.equals((byte[]) value, (byte[]) obj2)) {
+                                    z = true;
+                                }
+                                if (z) {
+                                }
+                            }
+                            z = false;
+                            if (z) {
+                            }
+                        }
+                    }
+                }
+            }
+            return true;
+        }
+        return false;
+    }
+
+    public final int hashCode() {
+        Iterator it = this.a.entrySet().iterator();
+        int i = 0;
+        while (it.hasNext()) {
+            Object value = ((Map.Entry) it.next()).getValue();
+            i += value instanceof byte[] ? Arrays.hashCode((byte[]) value) : value.hashCode();
+        }
+        return i;
+    }
+
+    public final String toString() {
+        return jn2.f(this.a.entrySet(), ",\n", "{\n", "\n}", sf4.d, 24);
+    }
+
+    public /* synthetic */ tn7(boolean z) {
+        this(new LinkedHashMap(), z);
     }
 }

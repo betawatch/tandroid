@@ -1,33 +1,24 @@
 // default package
 
-import com.google.android.gms.tasks.TaskCompletionSource;
+import android.os.Parcel;
+import android.os.Parcelable;
 
-/* compiled from: r8-map-id-f62e236920763c998eb624a0ee24bec0d616b5d14d253ce5ce80e1d3a8d76c43 */
+/* compiled from: r8-map-id-a1fbd2bd6d1f506293aad2a8b3024b9d8b92e90e827b38a0958e3a1a37fff2c9 */
 /* loaded from: classes.dex */
-public final class gbd extends cbd {
-    public final /* synthetic */ TaskCompletionSource h;
-    public final /* synthetic */ cbd n;
-    public final /* synthetic */ r9d r;
+public final class gbd extends c4 {
+    public static final Parcelable.Creator<gbd> CREATOR = new j17((byte) 21);
+    public final String a;
 
-    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
-    public gbd(r9d r9dVar, TaskCompletionSource taskCompletionSource, TaskCompletionSource taskCompletionSource2, cbd cbdVar) {
-        super(taskCompletionSource);
-        this.h = taskCompletionSource2;
-        this.n = cbdVar;
-        this.r = r9dVar;
+    public gbd(String str) {
+        str.getClass();
+        this.a = str;
     }
 
-    @Override // cbd
-    public final void b() {
-        synchronized (this.r.f) {
-            r9d r9dVar = this.r;
-            TaskCompletionSource taskCompletionSource = this.h;
-            r9dVar.e.add(taskCompletionSource);
-            taskCompletionSource.getTask().addOnCompleteListener(new xhb(r9dVar, taskCompletionSource, false, (byte) 8));
-            if (this.r.l.getAndIncrement() > 0) {
-                this.r.b.b("Already connected to the service.", new Object[0]);
-            }
-            r9d.b(this.r, this.n);
-        }
+    @Override // android.os.Parcelable
+    public final void writeToParcel(Parcel parcel, int i) {
+        parcel.getClass();
+        int r = w4f.r(parcel, 20293);
+        w4f.l(parcel, 1, this.a);
+        w4f.s(parcel, r);
     }
 }

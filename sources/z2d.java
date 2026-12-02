@@ -1,71 +1,31 @@
 // default package
 
-import android.content.Context;
-import android.graphics.drawable.ShapeDrawable;
-import android.text.TextUtils;
-import android.view.View;
-import android.widget.ImageView;
+import com.google.android.gms.tasks.OnFailureListener;
 
-/* compiled from: r8-map-id-f62e236920763c998eb624a0ee24bec0d616b5d14d253ce5ce80e1d3a8d76c43 */
-/* loaded from: classes3.dex */
-public final class z2d extends gdc {
-    public static final /* synthetic */ int b = 0;
+/* compiled from: r8-map-id-a1fbd2bd6d1f506293aad2a8b3024b9d8b92e90e827b38a0958e3a1a37fff2c9 */
+/* loaded from: classes2.dex */
+public final /* synthetic */ class z2d implements OnFailureListener {
+    public final /* synthetic */ byte a;
+    public final /* synthetic */ a61 b;
 
-    static {
-        gdc.h(new z2d());
+    public /* synthetic */ z2d(a61 a61Var, byte b) {
+        this.a = b;
+        this.b = a61Var;
     }
 
-    @Override // gdc
-    public final void b(View view, hdc hdcVar, boolean z, qec qecVar, vec vecVar) {
-        a3d a3dVar = (a3d) view;
-        String str = hdcVar.o;
-        String str2 = (String) hdcVar.m;
-        long j = hdcVar.C;
-        ImageView imageView = a3dVar.a;
-        a3dVar.b.setText(str);
-        qx0 qx0Var = a3dVar.c;
-        qx0Var.setText(str2);
-        if (TextUtils.isEmpty(str)) {
-            qx0Var.setTranslationY(-gl.M(14.0f));
-            qx0Var.setScaleX(1.3f);
-            qx0Var.setScaleY(1.3f);
-        } else {
-            qx0Var.setTranslationY(0.0f);
-            qx0Var.setScaleX(1.0f);
-            qx0Var.setScaleY(1.0f);
+    @Override // com.google.android.gms.tasks.OnFailureListener
+    public final void onFailure(Exception exc) {
+        byte b = this.a;
+        a61 a61Var = this.b;
+        switch (b) {
+            case 0:
+                ve4.d("wear-auth: /answer send failed: " + exc.getMessage());
+                a61Var.setLoading(false);
+                break;
+            default:
+                ve4.d("wear-auth: /token send failed: " + exc.getMessage());
+                a61Var.setLoading(false);
+                break;
         }
-        a3dVar.e = str2;
-        if (TextUtils.isEmpty(str)) {
-            str = (str2.isEmpty() || TextUtils.isEmpty(str2)) ? "" : str2;
-        }
-        String charSequence = str.toString();
-        vl vlVar = a3dVar.d;
-        if (vlVar != null) {
-            vlVar.o(imageView);
-            a3dVar.d = null;
-        }
-        a3dVar.h = null;
-        if (j != 0) {
-            vl m = vl.m(dgc.t0, j, null, 1);
-            a3dVar.d = m;
-            m.b(imageView);
-            imageView.setImageDrawable(a3dVar.d);
-        } else {
-            ShapeDrawable b0 = etb.b0(gl.M(6.0f), etb.p1(0.1f, etb.w0(null, etb.G6, false)));
-            a3dVar.h = b0;
-            co2 co2Var = new co2(b0, new jj5(charSequence));
-            int M = gl.M(28.0f);
-            int M2 = gl.M(28.0f);
-            co2Var.h = M;
-            co2Var.n = M2;
-            imageView.setImageDrawable(co2Var);
-        }
-        a3dVar.f = z;
-        a3dVar.invalidate();
-    }
-
-    @Override // gdc
-    public final View d(Context context, ub9 ub9Var, int i, atb atbVar) {
-        return new a3d(context);
     }
 }

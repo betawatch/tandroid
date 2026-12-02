@@ -1,20 +1,41 @@
 // default package
 
-import android.os.Bundle;
-
-/* compiled from: r8-map-id-f62e236920763c998eb624a0ee24bec0d616b5d14d253ce5ce80e1d3a8d76c43 */
+/* compiled from: r8-map-id-a1fbd2bd6d1f506293aad2a8b3024b9d8b92e90e827b38a0958e3a1a37fff2c9 */
 /* loaded from: classes.dex */
-public abstract class f23 {
-    public final Bundle a;
-    public final Bundle b;
-    public final d23 c;
+public final /* synthetic */ class f23 extends mv4 implements ku4 {
+    public final /* synthetic */ byte a;
 
-    public f23(Bundle bundle, Bundle bundle2, d23 d23Var) {
-        this.a = bundle;
-        this.b = bundle2;
-        this.c = d23Var;
-        bundle.putBoolean("androidx.credentials.BUNDLE_KEY_IS_AUTO_SELECT_ALLOWED", false);
-        bundle.putBoolean("androidx.credentials.BUNDLE_KEY_PREFER_IMMEDIATELY_AVAILABLE_CREDENTIALS", false);
-        bundle2.putBoolean("androidx.credentials.BUNDLE_KEY_IS_AUTO_SELECT_ALLOWED", false);
+    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
+    public /* synthetic */ f23(int i, Object obj, Class cls, String str, String str2, int i2, byte b) {
+        super(i, obj, cls, str, str2, i2);
+        this.a = b;
+    }
+
+    @Override // ku4
+    public final Object invoke() {
+        byte b = this.a;
+        gfc gfcVar = gfc.a;
+        switch (b) {
+            case 0:
+                ((g23) this.receiver).getClass();
+                String name = Thread.currentThread().getName();
+                name.getClass();
+                break;
+            case 1:
+                ((g23) this.receiver).getClass();
+                String name2 = Thread.currentThread().getName();
+                name2.getClass();
+                break;
+            case 2:
+                ((g23) this.receiver).getClass();
+                break;
+            case 3:
+                ((tw7) this.receiver).c();
+                break;
+            default:
+                ((tw7) this.receiver).c();
+                break;
+        }
+        return gfcVar;
     }
 }

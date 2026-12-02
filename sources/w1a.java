@@ -1,57 +1,33 @@
 // default package
 
-import android.app.Activity;
-
-/* compiled from: r8-map-id-f62e236920763c998eb624a0ee24bec0d616b5d14d253ce5ce80e1d3a8d76c43 */
+/* compiled from: r8-map-id-a1fbd2bd6d1f506293aad2a8b3024b9d8b92e90e827b38a0958e3a1a37fff2c9 */
 /* loaded from: classes2.dex */
-public final class w1a extends a8b {
-    public final /* synthetic */ byte L;
-    public final /* synthetic */ fk3 M;
+public final class w1a extends spe {
+    public final /* synthetic */ a2a a;
 
-    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
-    public /* synthetic */ w1a(fk3 fk3Var, Activity activity, rm4 rm4Var, byte b) {
-        super(activity, rm4Var, 1, null);
-        this.L = b;
-        this.M = fk3Var;
+    public w1a(a2a a2aVar) {
+        this.a = a2aVar;
     }
 
-    @Override // a8b, android.view.View
-    public final void setVisibility(int i) {
-        byte b = this.L;
-        fk3 fk3Var = this.M;
-        switch (b) {
-            case 0:
-                if (fk3Var.P0.getTag() == null) {
-                    super.setVisibility(i);
-                    break;
-                } else {
-                    super.setVisibility(8);
-                    break;
-                }
-            case 1:
-                if (fk3Var.P0.getTag() == null) {
-                    super.setVisibility(i);
-                    break;
-                } else {
-                    super.setVisibility(8);
-                    break;
-                }
-            case 2:
-                if (fk3Var.P0.getTag() == null) {
-                    super.setVisibility(i);
-                    break;
-                } else {
-                    super.setVisibility(8);
-                    break;
-                }
-            default:
-                if (fk3Var.P0.getTag() == null) {
-                    super.setVisibility(i);
-                    break;
-                } else {
-                    super.setVisibility(8);
-                    break;
-                }
-        }
+    @Override // spe
+    public final boolean a(int i, int i2) {
+        a2a a2aVar = this.a;
+        return ((x1a) a2aVar.n.get(i)).equals(a2aVar.r.get(i2));
+    }
+
+    @Override // spe
+    public final boolean b(int i, int i2) {
+        a2a a2aVar = this.a;
+        return ((x1a) a2aVar.n.get(i)).a.h == ((x1a) a2aVar.r.get(i2)).a.h;
+    }
+
+    @Override // spe
+    public final int c() {
+        return this.a.r.size();
+    }
+
+    @Override // spe
+    public final int d() {
+        return this.a.n.size();
     }
 }

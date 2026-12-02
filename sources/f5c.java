@@ -1,47 +1,67 @@
 // default package
 
-import android.animation.ValueAnimator;
-import android.view.View;
-import android.widget.FrameLayout;
-
-/* compiled from: r8-map-id-f62e236920763c998eb624a0ee24bec0d616b5d14d253ce5ce80e1d3a8d76c43 */
+/* compiled from: r8-map-id-a1fbd2bd6d1f506293aad2a8b3024b9d8b92e90e827b38a0958e3a1a37fff2c9 */
 /* loaded from: classes2.dex */
-public final /* synthetic */ class f5c implements ValueAnimator.AnimatorUpdateListener {
-    public final /* synthetic */ byte a;
-    public final /* synthetic */ s5c b;
+public final class f5c extends yd3 {
+    public Runnable F;
+    public int G;
+    public final /* synthetic */ r5c H;
 
-    public /* synthetic */ f5c(s5c s5cVar, byte b) {
-        this.a = b;
-        this.b = s5cVar;
+    public f5c(r5c r5cVar) {
+        this.H = r5cVar;
     }
 
-    @Override // android.animation.ValueAnimator.AnimatorUpdateListener
-    public final void onAnimationUpdate(ValueAnimator valueAnimator) {
-        byte b = this.a;
-        s5c s5cVar = this.b;
-        switch (b) {
-            case 0:
-                s5cVar.b(((Float) valueAnimator.getAnimatedValue()).floatValue());
-                break;
-            case 1:
-                float floatValue = ((Float) valueAnimator.getAnimatedValue()).floatValue();
-                s5cVar.a0 = floatValue;
-                utb utbVar = s5cVar.S;
-                utbVar.setVisibility(floatValue > 0.0f ? 0 : 8);
-                utbVar.setAlpha(floatValue);
-                utbVar.setTranslationY((1.0f - floatValue) * (-gl.M(8.0f)));
-                s5cVar.b(floatValue);
-                int M = gl.M(100.0f) + gl.m + ((int) (gl.M(36.0f) * floatValue));
-                ((FrameLayout.LayoutParams) s5cVar.r.getLayoutParams()).topMargin = M;
-                View view = s5cVar.F;
-                if (view != null) {
-                    ((FrameLayout.LayoutParams) view.getLayoutParams()).topMargin = M;
-                }
-                s5cVar.h.requestLayout();
-                break;
-            default:
-                s5cVar.setProgress(((Float) valueAnimator.getAnimatedValue()).floatValue());
-                break;
+    @Override // yd3
+    public final void F() {
+        if (this.G == -1) {
+            this.G = this.H.getNotificationCenter().p(null, this.G, false);
+            Runnable runnable = this.F;
+            if (runnable != null) {
+                ol.r(runnable);
+                this.F = null;
+            }
+        }
+    }
+
+    @Override // yd3
+    public final void N() {
+        Runnable runnable = this.F;
+        if (runnable != null) {
+            ol.r(runnable);
+            this.F = null;
+        }
+        e5c e5cVar = new e5c(this, (byte) 0);
+        this.F = e5cVar;
+        ol.d3(e5cVar);
+    }
+
+    @Override // yd3, xc9
+    public final void g() {
+        super.g();
+        Runnable runnable = this.F;
+        if (runnable != null) {
+            ol.r(runnable);
+        }
+        e5c e5cVar = new e5c(this, (byte) 1);
+        this.F = e5cVar;
+        ol.d3(e5cVar);
+    }
+
+    @Override // yd3
+    public final void z(pd9 pd9Var) {
+        r5c r5cVar = this.H;
+        o5c o5cVar = r5cVar.d1;
+        if (o5cVar == pd9Var.a) {
+            o5cVar.setTranslationX(0.0f);
+            w4c w4cVar = r5cVar.P;
+            if (w4cVar != null) {
+                w4cVar.G.clear();
+            }
+            o5c o5cVar2 = r5cVar.d1;
+            if (op8.A(o5cVar2)) {
+                o5cVar2.setTopicIcon(o5cVar2.d5);
+            }
+            r5cVar.d1 = null;
         }
     }
 }

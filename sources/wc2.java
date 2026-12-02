@@ -1,45 +1,40 @@
 // default package
 
-import android.graphics.Canvas;
-import android.graphics.ColorFilter;
-import android.graphics.Paint;
-import android.graphics.Path;
-import android.graphics.RectF;
-import android.graphics.drawable.Drawable;
+import android.view.View;
+import java.util.Iterator;
 
-/* compiled from: r8-map-id-f62e236920763c998eb624a0ee24bec0d616b5d14d253ce5ce80e1d3a8d76c43 */
+/* compiled from: r8-map-id-a1fbd2bd6d1f506293aad2a8b3024b9d8b92e90e827b38a0958e3a1a37fff2c9 */
 /* loaded from: classes2.dex */
-public abstract class wc2 extends Drawable {
-    public final Paint a;
-    public final RectF b;
-    public final Path c;
+public final /* synthetic */ class wc2 implements lm {
+    public final /* synthetic */ byte a;
+    public final /* synthetic */ Object b;
 
-    public wc2() {
-        Paint paint = new Paint(1);
-        this.a = paint;
-        paint.setColor(-1);
-        this.b = new RectF();
-        this.c = new Path();
+    public /* synthetic */ wc2(Object obj, byte b) {
+        this.a = b;
+        this.b = obj;
     }
 
-    public abstract void a();
-
-    @Override // android.graphics.drawable.Drawable
-    public final void draw(Canvas canvas) {
-        a();
-        canvas.drawPath(this.c, this.a);
-    }
-
-    @Override // android.graphics.drawable.Drawable
-    public final int getOpacity() {
-        return -2;
-    }
-
-    @Override // android.graphics.drawable.Drawable
-    public final void setAlpha(int i) {
-    }
-
-    @Override // android.graphics.drawable.Drawable
-    public final void setColorFilter(ColorFilter colorFilter) {
+    @Override // lm
+    public final void invalidate() {
+        byte b = this.a;
+        Object obj = this.b;
+        switch (b) {
+            case 0:
+                ((ld2) obj).r2();
+                break;
+            case 1:
+                Iterator it = ((tc5) obj).i.iterator();
+                while (it.hasNext()) {
+                    ((View) it.next()).invalidate();
+                }
+                break;
+            default:
+                h6a h6aVar = (h6a) obj;
+                if (!mm5.b && h6aVar.getParent() != null) {
+                    ((View) h6aVar.getParent()).invalidate();
+                    break;
+                }
+                break;
+        }
     }
 }

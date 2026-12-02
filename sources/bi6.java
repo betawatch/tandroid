@@ -1,34 +1,25 @@
 // default package
 
-import org.telegram.tgnet.RequestDelegate;
-import org.telegram.tgnet.TLObject;
-import org.telegram.tgnet.TLRPC;
+/* compiled from: r8-map-id-a1fbd2bd6d1f506293aad2a8b3024b9d8b92e90e827b38a0958e3a1a37fff2c9 */
+/* loaded from: classes.dex */
+public enum bi6 implements hv7 {
+    /* JADX INFO: Fake field, exist only in values array */
+    EF0(0),
+    /* JADX INFO: Fake field, exist only in values array */
+    EF1(1),
+    /* JADX INFO: Fake field, exist only in values array */
+    EF3(2),
+    b(3);
 
-/* compiled from: r8-map-id-f62e236920763c998eb624a0ee24bec0d616b5d14d253ce5ce80e1d3a8d76c43 */
-/* loaded from: classes2.dex */
-public final /* synthetic */ class bi6 implements RequestDelegate {
-    public final /* synthetic */ byte a;
-    public final /* synthetic */ ki6 b;
-    public final /* synthetic */ String c;
+    public final byte a;
 
-    public /* synthetic */ bi6(ki6 ki6Var, String str, byte b) {
-        this.a = b;
-        this.b = ki6Var;
-        this.c = str;
+    /* JADX WARN: Multi-variable type inference failed */
+    bi6(int i) {
+        this.a = i;
     }
 
-    @Override // org.telegram.tgnet.RequestDelegate
-    public final void run(TLObject tLObject, TLRPC.TL_error tL_error) {
-        byte b = this.a;
-        String str = this.c;
-        ki6 ki6Var = this.b;
-        switch (b) {
-            case 0:
-                gl.d3(new di6(ki6Var, tL_error, str, tLObject));
-                break;
-            default:
-                gl.d3(new di6(ki6Var, tL_error, tLObject, str));
-                break;
-        }
+    @Override // hv7
+    public final int a() {
+        return this.a;
     }
 }

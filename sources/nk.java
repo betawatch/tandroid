@@ -1,32 +1,36 @@
 // default package
 
-import android.animation.ValueAnimator;
-import android.view.View;
+import android.app.Notification;
+import android.app.PictureInPictureParams;
+import android.content.Context;
+import android.graphics.SurfaceTexture;
+import org.telegram.messenger.FilesMigrationService;
 
-/* compiled from: r8-map-id-f62e236920763c998eb624a0ee24bec0d616b5d14d253ce5ce80e1d3a8d76c43 */
+/* compiled from: r8-map-id-a1fbd2bd6d1f506293aad2a8b3024b9d8b92e90e827b38a0958e3a1a37fff2c9 */
 /* loaded from: classes.dex */
-public final /* synthetic */ class nk implements ValueAnimator.AnimatorUpdateListener {
-    public final /* synthetic */ byte a;
-    public final /* synthetic */ View b;
-
-    public /* synthetic */ nk(View view, byte b) {
-        this.a = b;
-        this.b = view;
+public abstract /* synthetic */ class nk {
+    public static /* synthetic */ Notification.Builder a(Context context, String str) {
+        return new Notification.Builder(context, str);
     }
 
-    @Override // android.animation.ValueAnimator.AnimatorUpdateListener
-    public final void onAnimationUpdate(ValueAnimator valueAnimator) {
-        byte b = this.a;
-        View view = this.b;
-        switch (b) {
-            case 0:
-                view.setTranslationX((float) (Math.sin(((Float) valueAnimator.getAnimatedValue()).floatValue() * 3.141592653589793d * 4.0d) * (1.0f - r8) * r8 * 4.0f * gl.M(4.0f)));
-                break;
-            default:
-                float sin = (((float) Math.sin(((Float) valueAnimator.getAnimatedValue()).floatValue() * 3.141592653589793d)) * 0.03f) + 1.0f;
-                view.setScaleX(sin);
-                view.setScaleY(sin);
-                break;
-        }
+    public static /* synthetic */ Notification.Builder b(FilesMigrationService filesMigrationService, String str) {
+        return new Notification.Builder(filesMigrationService, str);
+    }
+
+    public static /* synthetic */ PictureInPictureParams.Builder c() {
+        return new PictureInPictureParams.Builder();
+    }
+
+    public static /* synthetic */ SurfaceTexture d() {
+        return new SurfaceTexture(false);
+    }
+
+    public static /* synthetic */ void e() {
+    }
+
+    public static /* synthetic */ void f() {
+    }
+
+    public static /* synthetic */ void g() {
     }
 }

@@ -1,102 +1,122 @@
 // default package
 
-import android.app.Activity;
-import android.text.SpannableStringBuilder;
-import java.util.ArrayList;
-import org.telegram.tgnet.tl.TL_stars;
-import org.telegram.ui.ActionBar.e;
+import android.os.SystemClock;
+import org.telegram.messenger.MediaController;
+import org.telegram.tgnet.TLRPC;
+import org.telegram.ui.LaunchActivity;
 
-/* compiled from: r8-map-id-f62e236920763c998eb624a0ee24bec0d616b5d14d253ce5ce80e1d3a8d76c43 */
+/* compiled from: r8-map-id-a1fbd2bd6d1f506293aad2a8b3024b9d8b92e90e827b38a0958e3a1a37fff2c9 */
 /* loaded from: classes2.dex */
-public final /* synthetic */ class gn1 implements vhc {
+public final /* synthetic */ class gn1 implements Runnable {
     public final /* synthetic */ byte a;
-    public final /* synthetic */ long b;
-    public final /* synthetic */ long c;
-    public final /* synthetic */ Object d;
+    public final /* synthetic */ bw1 b;
+    public final /* synthetic */ t87 c;
 
-    public /* synthetic */ gn1(Object obj, long j, long j2, byte b) {
+    public /* synthetic */ gn1(bw1 bw1Var, t87 t87Var, byte b) {
         this.a = b;
-        this.d = obj;
-        this.b = j;
-        this.c = j2;
+        this.b = bw1Var;
+        this.c = t87Var;
     }
 
-    /* JADX WARN: Removed duplicated region for block: B:21:0x0086 A[LOOP:1: B:19:0x0082->B:21:0x0086, LOOP_END] */
-    /* JADX WARN: Removed duplicated region for block: B:25:0x00ba  */
-    @Override // vhc
-    /*
-        Code decompiled incorrectly, please refer to instructions dump.
-    */
-    public final void a(Object obj) {
-        atb atbVar;
-        SpannableStringBuilder spannableStringBuilder;
-        int size;
+    @Override // java.lang.Runnable
+    public final void run() {
+        TLRPC.WebPage webPage;
         int i;
+        boolean z;
         byte b = this.a;
-        Object obj2 = this.d;
+        bw1 bw1Var = this.b;
+        t87 t87Var = this.c;
         switch (b) {
             case 0:
-                ((ov1) obj2).T9(this.b, this.c, (Long) obj);
+                t87 t87Var2 = this.c;
+                TLRPC.MessageMedia messageMedia = t87Var2.k.media;
+                if (messageMedia != null && (webPage = messageMedia.webpage) != null && webPage.cached_page != null) {
+                    t02 t02Var = bw1Var.c4;
+                    if (t02Var != null) {
+                        String str = webPage.url;
+                        ed4 ed4Var = t02Var.n;
+                        long uptimeMillis = SystemClock.uptimeMillis();
+                        if (str == null || !str.equals(ed4Var.a) || uptimeMillis - ed4Var.b >= 1000) {
+                            ed4Var.a = str;
+                            ed4Var.b = uptimeMillis;
+                            t02Var.a(t87Var2, "open_iv", null, null, false);
+                        }
+                    }
+                    LaunchActivity launchActivity = LaunchActivity.H1;
+                    if (launchActivity == null || launchActivity.O() == null || LaunchActivity.H1.O().k(t87Var2) == null) {
+                        bw1Var.createArticleViewer(false).L(t87Var2, null, null, null);
+                        break;
+                    }
+                }
                 break;
             case 1:
-                cr1 cr1Var = (cr1) obj2;
-                Long l = (Long) obj;
-                ov1 ov1Var = cr1Var.b;
-                if (ov1Var.getParentActivity() != null) {
-                    Activity parentActivity = ov1Var.getParentActivity();
-                    String M0 = ue6.M0(2131746005, null);
-                    int i2 = ae2.p0(ov1Var.e) ? 2131746009 : 2131746010;
-                    long j = this.b;
-                    SpannableStringBuilder T2 = gl.T2(ue6.a0(null, null, i2, bh3.s(j)));
-                    String H = l.longValue() > 0 ? ue6.H(',', "RemoveMessageFeeRefund", (int) l.longValue()) : null;
-                    String M02 = ue6.M0(2131751774, null);
-                    tn1 tn1Var = new tn1(cr1Var, j, this.c, l, (byte) 1);
-                    atbVar = ((e) ov1Var).resourceProvider;
-                    ij.f0(parentActivity, M0, T2, H, M02, tn1Var, atbVar, true);
+                bw1 bw1Var2 = this.b;
+                bw1Var2.getClass();
+                bw1Var2.tb(t87Var.e1(), 0, true, 0, true, 0, null, null, new ho1(bw1Var2, (byte) 6));
+                if (bw1Var2.z6.isEmpty()) {
+                    bw1Var2.nc(false);
                     break;
                 }
                 break;
-            default:
-                wya wyaVar = (wya) obj2;
-                ArrayList arrayList = (ArrayList) obj;
-                fm fmVar = wyaVar.F;
-                if (this.b == this.c) {
-                    wyaVar.e0 = arrayList;
-                    fmVar.animate().alpha(wyaVar.s ? 0.0f : wyaVar.e0 != null ? 1.0f : 0.25f).setInterpolator(q53.h).setDuration(420L).start();
-                    ArrayList arrayList2 = new ArrayList();
-                    for (int i3 = 0; i3 < arrayList.size(); i3++) {
-                        if ((arrayList.get(i3) instanceof TL_stars.starGiftAttributeModel) && !(((TL_stars.StarGiftAttribute) arrayList.get(i3)).rarity instanceof TL_stars.TL_starGiftAttributeRarity)) {
-                            arrayList2.add((TL_stars.starGiftAttributeModel) arrayList.get(i3));
-                            if (arrayList2.size() >= 3) {
-                                spannableStringBuilder = new SpannableStringBuilder();
-                                size = arrayList2.size();
-                                i = 0;
-                                while (i < size) {
-                                    Object obj3 = arrayList2.get(i);
-                                    i++;
-                                    spannableStringBuilder.append((CharSequence) "x");
-                                    spannableStringBuilder.setSpan(new gm(((TL_stars.starGiftAttributeModel) obj3).document, fmVar.getPaint().getFontMetricsInt()), spannableStringBuilder.length() - 1, spannableStringBuilder.length(), 33);
-                                    spannableStringBuilder.append((CharSequence) " ");
-                                }
-                                if (spannableStringBuilder.length() > 0) {
-                                    spannableStringBuilder.append((CharSequence) " ");
-                                }
-                                spannableStringBuilder.append((CharSequence) gl.F2(ue6.M0(2131749692, null), false, gl.M(1.0f), gl.M(1.0f)));
-                                fmVar.setText(spannableStringBuilder);
-                                break;
-                            }
-                        }
-                    }
-                    spannableStringBuilder = new SpannableStringBuilder();
-                    size = arrayList2.size();
-                    i = 0;
-                    while (i < size) {
-                    }
-                    if (spannableStringBuilder.length() > 0) {
-                    }
-                    spannableStringBuilder.append((CharSequence) gl.F2(ue6.M0(2131749692, null), false, gl.M(1.0f), gl.M(1.0f)));
-                    fmVar.setText(spannableStringBuilder);
+            case 2:
+                bw1Var.getMessagesController().K3(bw1Var.e, bw1Var.f, t87Var.e1(), true, false, false);
+                bw1Var.P3 = null;
+                break;
+            case 3:
+                int N1 = t87Var.N1();
+                TLRPC.Message message = t87Var.k;
+                int i2 = message.id;
+                long B0 = t87.B0(message);
+                bw1 bw1Var3 = this.b;
+                bw1Var3.tb(N1, i2, true, B0 == bw1Var3.d7 ? 1 : 0, false, 0, null, ((TLRPC.TL_messageActionPollAppendAnswer) t87Var.k.action).answer.option, null);
+                break;
+            case 4:
+                int N12 = t87Var.N1();
+                TLRPC.Message message2 = t87Var.k;
+                int i3 = message2.id;
+                long B02 = t87.B0(message2);
+                bw1 bw1Var4 = this.b;
+                bw1Var4.tb(N12, i3, true, B02 == bw1Var4.d7 ? 1 : 0, false, 0, null, null, null);
+                break;
+            case 5:
+                int N13 = t87Var.N1();
+                TLRPC.Message message3 = t87Var.k;
+                int i4 = message3.id;
+                long B03 = t87.B0(message3);
+                bw1 bw1Var5 = this.b;
+                bw1Var5.k(N13, i4, true, B03 == bw1Var5.d7 ? 1 : 0, false, 0);
+                break;
+            case 6:
+                if (!t87.K4(t87Var.k)) {
+                    MediaController.y().U(t87Var);
+                    break;
+                } else {
+                    bw1Var.wa(null, t87Var);
+                    break;
                 }
+            case 7:
+                TLRPC.Message message4 = t87Var.k;
+                int i5 = message4.ttl;
+                if (i5 != Integer.MAX_VALUE) {
+                    i = i5;
+                    z = true;
+                } else {
+                    i = 0;
+                    z = false;
+                }
+                message4.destroyTime = bw1Var.getConnectionsManager().getCurrentTime() + i;
+                t87Var.k.destroyTimeMillis = bw1Var.getConnectionsManager().getCurrentTimeMillis() + (i * 1000);
+                if (bw1Var.h == null) {
+                    bw1Var.getMessagesController().x3(bw1Var.l6, t87Var.e1(), null, i, 0L, z);
+                    break;
+                } else {
+                    bw1Var.getMessagesController().w3(bw1Var.l6, i, t87Var.k.random_id);
+                    break;
+                }
+            default:
+                b41.b0(bw1Var).c(pf6.M0(2131754481, null)).j();
+                bw1Var.ab(t87Var);
+                bw1Var.cb(t87Var);
                 break;
         }
     }

@@ -1,47 +1,43 @@
 // default package
 
 import android.os.Bundle;
-import org.json.JSONObject;
+import android.os.Parcel;
+import android.os.Parcelable;
+import android.os.ResultReceiver;
 
-/* compiled from: r8-map-id-f62e236920763c998eb624a0ee24bec0d616b5d14d253ce5ce80e1d3a8d76c43 */
+/* compiled from: r8-map-id-a1fbd2bd6d1f506293aad2a8b3024b9d8b92e90e827b38a0958e3a1a37fff2c9 */
 /* loaded from: classes.dex */
-public final class x23 extends f23 {
+public final class x23 extends c4 {
+    public static final Parcelable.Creator<x23> CREATOR = new e41((byte) 11);
+    public final String a;
+    public final Bundle b;
+    public final Bundle c;
     public final String d;
+    public final String e;
+    public final ResultReceiver f;
 
-    /* JADX WARN: Illegal instructions before constructor call */
-    /*
-        Code decompiled incorrectly, please refer to instructions dump.
-    */
-    public x23(String str) {
-        super(r0, r7, r2);
+    public x23(String str, Bundle bundle, Bundle bundle2, String str2, String str3, ResultReceiver resultReceiver) {
         str.getClass();
-        try {
-            JSONObject jSONObject = new JSONObject(str).getJSONObject("user");
-            String string = jSONObject.getString("name");
-            String string2 = jSONObject.isNull("displayName") ? null : jSONObject.getString("displayName");
-            string.getClass();
-            d23 d23Var = new d23(string, string2, (byte) 0);
-            Bundle bundle = new Bundle();
-            bundle.putString("androidx.credentials.BUNDLE_KEY_SUBTYPE", "androidx.credentials.BUNDLE_VALUE_SUBTYPE_CREATE_PUBLIC_KEY_CREDENTIAL_REQUEST");
-            bundle.putString("androidx.credentials.BUNDLE_KEY_REQUEST_JSON", str);
-            bundle.putByteArray("androidx.credentials.BUNDLE_KEY_CLIENT_DATA_HASH", null);
-            Bundle bundle2 = new Bundle();
-            bundle2.putString("androidx.credentials.BUNDLE_KEY_SUBTYPE", "androidx.credentials.BUNDLE_VALUE_SUBTYPE_CREATE_PUBLIC_KEY_CREDENTIAL_REQUEST");
-            bundle2.putString("androidx.credentials.BUNDLE_KEY_REQUEST_JSON", str);
-            bundle2.putByteArray("androidx.credentials.BUNDLE_KEY_CLIENT_DATA_HASH", null);
-            this.d = str;
-            if (str.length() != 0) {
-                try {
-                    new JSONObject(str);
-                    return;
-                } catch (Exception unused) {
-                }
-            }
-            te6.i("requestJson must not be empty, and must be a valid JSON");
-            throw null;
-        } catch (Exception unused2) {
-            te6.i("user.name must be defined in requestJson");
-            throw null;
-        }
+        bundle.getClass();
+        bundle2.getClass();
+        this.a = str;
+        this.b = bundle;
+        this.c = bundle2;
+        this.d = str2;
+        this.e = str3;
+        this.f = resultReceiver;
+    }
+
+    @Override // android.os.Parcelable
+    public final void writeToParcel(Parcel parcel, int i) {
+        parcel.getClass();
+        int r = w4f.r(parcel, 20293);
+        w4f.l(parcel, 1, this.a);
+        w4f.b(parcel, 2, this.b);
+        w4f.b(parcel, 3, this.c);
+        w4f.l(parcel, 4, this.d);
+        w4f.l(parcel, 5, this.e);
+        w4f.k(parcel, 6, this.f, i);
+        w4f.s(parcel, r);
     }
 }

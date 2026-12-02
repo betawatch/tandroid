@@ -1,43 +1,44 @@
 // default package
 
-import java.util.ArrayList;
+import android.animation.Animator;
+import android.animation.AnimatorListenerAdapter;
+import android.widget.FrameLayout;
 
-/* compiled from: r8-map-id-f62e236920763c998eb624a0ee24bec0d616b5d14d253ce5ce80e1d3a8d76c43 */
+/* compiled from: r8-map-id-a1fbd2bd6d1f506293aad2a8b3024b9d8b92e90e827b38a0958e3a1a37fff2c9 */
 /* loaded from: classes2.dex */
-public final /* synthetic */ class k0b implements Runnable {
+public final class k0b extends AnimatorListenerAdapter {
     public final /* synthetic */ byte a;
-    public final /* synthetic */ l0b b;
+    public final /* synthetic */ m0b b;
 
-    public /* synthetic */ k0b(l0b l0bVar, byte b) {
+    public /* synthetic */ k0b(m0b m0bVar, byte b) {
         this.a = b;
-        this.b = l0bVar;
+        this.b = m0bVar;
     }
 
-    @Override // java.lang.Runnable
-    public final void run() {
+    @Override // android.animation.AnimatorListenerAdapter, android.animation.Animator.AnimatorListener
+    public final void onAnimationEnd(Animator animator) {
         byte b = this.a;
-        int i = 0;
-        l0b l0bVar = this.b;
+        m0b m0bVar = this.b;
         switch (b) {
             case 0:
-                l0bVar.r = false;
-                l0bVar.invalidate();
-                l0bVar.a();
-                l0bVar.c();
+                m0bVar.k0 = false;
                 break;
             case 1:
-                l0bVar.invalidate();
+                m0bVar.k0 = false;
+                break;
+            case 2:
+                m0bVar.P.setVisibility(4);
+                break;
+            case 3:
+                m0bVar.z0 = m0bVar.y0;
+                m0bVar.d(m0bVar.b0);
                 break;
             default:
-                l0bVar.setMessageCell(null);
-                ArrayList arrayList = l0bVar.K;
-                int size = arrayList.size();
-                while (i < size) {
-                    Object obj = arrayList.get(i);
-                    i++;
-                    ((t69) obj).x(true);
-                }
-                arrayList.clear();
+                m0bVar.A0 = 1.0f;
+                FrameLayout frameLayout = m0bVar.b;
+                frameLayout.setScaleX(1.0f);
+                frameLayout.setScaleY(m0bVar.A0);
+                m0bVar.invalidate();
                 break;
         }
     }

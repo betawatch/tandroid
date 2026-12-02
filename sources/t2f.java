@@ -1,19 +1,19 @@
 // default package
 
-/* compiled from: r8-map-id-f62e236920763c998eb624a0ee24bec0d616b5d14d253ce5ce80e1d3a8d76c43 */
+/* compiled from: r8-map-id-a1fbd2bd6d1f506293aad2a8b3024b9d8b92e90e827b38a0958e3a1a37fff2c9 */
 /* loaded from: classes.dex */
-public final class t2f implements hv7 {
-    public static final t2f a = new t2f();
+public final class t2f {
+    public final Long a;
+    public final g4f b;
+    public final Boolean c;
+    public final Boolean d;
+    public final Boolean e;
 
-    static {
-        psb.z(psb.q(rsd.class, new lqd(1)));
-    }
-
-    @Override // t44
-    public final /* synthetic */ void a(Object obj, Object obj2) {
-        if (obj != null) {
-            throw new ClassCastException();
-        }
-        throw null;
+    public /* synthetic */ t2f(rn2 rn2Var) {
+        this.a = (Long) rn2Var.b;
+        this.b = (g4f) rn2Var.c;
+        this.c = (Boolean) rn2Var.d;
+        this.d = (Boolean) rn2Var.e;
+        this.e = (Boolean) rn2Var.f;
     }
 }

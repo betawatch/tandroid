@@ -1,138 +1,185 @@
 // default package
 
+import android.content.ComponentName;
 import android.content.Context;
-import android.graphics.Canvas;
-import android.graphics.Matrix;
-import android.graphics.Path;
-import android.view.TextureView;
-import android.view.View;
-import android.widget.FrameLayout;
-import org.telegram.messenger.ImageReceiver;
-import org.telegram.tgnet.TLObject;
+import android.content.Intent;
+import android.view.KeyEvent;
+import android.view.Menu;
+import android.view.MenuItem;
+import android.view.SubMenu;
 
-/* compiled from: r8-map-id-f62e236920763c998eb624a0ee24bec0d616b5d14d253ce5ce80e1d3a8d76c43 */
-/* loaded from: classes2.dex */
-public final class b77 extends FrameLayout {
-    public final Matrix a;
-    public final float[] b;
-    private final Path c;
-    public final /* synthetic */ d18 d;
+/* compiled from: r8-map-id-a1fbd2bd6d1f506293aad2a8b3024b9d8b92e90e827b38a0958e3a1a37fff2c9 */
+/* loaded from: classes.dex */
+public final class b77 extends kp implements Menu {
+    public final d67 c;
 
-    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
-    public b77(d18 d18Var, Context context) {
+    public b77(Context context, d67 d67Var) {
         super(context);
-        this.d = d18Var;
-        this.a = new Matrix();
-        this.b = new float[8];
-        this.c = new Path();
-    }
-
-    @Override // android.view.ViewGroup
-    public final boolean drawChild(Canvas canvas, View view, long j) {
-        yc2 cell;
-        ImageReceiver photoImage;
-        d18 d18Var = this.d;
-        c77 c77Var = d18Var.t0;
-        if (view != d18Var.y0) {
-            return super.drawChild(canvas, view, j);
-        }
-        cell = d18Var.getCell();
-        int i = 0;
-        if (cell == null || (photoImage = cell.getPhotoImage()) == null) {
-            return false;
-        }
-        Matrix matrix = this.a;
-        matrix.reset();
-        float max = Math.max(photoImage.N0 / d18Var.A0, photoImage.O0 / d18Var.B0);
-        matrix.postScale((d18Var.A0 / d18Var.y0.getWidth()) * max, (d18Var.B0 / d18Var.y0.getHeight()) * max);
-        matrix.postTranslate((photoImage.r() + (cell.getX() + c77Var.getX())) - ((d18Var.A0 * max) / 2.0f), (photoImage.s() + (cell.getY() + c77Var.getY())) - ((d18Var.B0 * max) / 2.0f));
-        d18Var.y0.setTransform(matrix);
-        canvas.save();
-        this.c.rewind();
-        gl.P.set(cell.getX() + c77Var.getX() + photoImage.L0, cell.getY() + c77Var.getY() + photoImage.M0, photoImage.w() + cell.getX() + c77Var.getX(), photoImage.x() + cell.getY() + c77Var.getY());
-        while (true) {
-            int[] iArr = photoImage.X0;
-            int length = iArr.length;
-            float[] fArr = this.b;
-            if (i >= length) {
-                this.c.addRoundRect(gl.P, fArr, Path.Direction.CW);
-                canvas.clipPath(this.c);
-                boolean drawChild = super.drawChild(canvas, view, j);
-                canvas.restore();
-                return drawChild;
-            }
-            int i2 = i << 1;
-            float f = iArr[i];
-            fArr[i2] = f;
-            fArr[i2 + 1] = f;
-            i++;
+        if (d67Var != null) {
+            this.c = d67Var;
+        } else {
+            of6.i("Wrapped Object can not be null.");
+            throw null;
         }
     }
 
-    @Override // android.widget.FrameLayout, android.view.ViewGroup, android.view.View
-    public final void onLayout(boolean z, int i, int i2, int i3, int i4) {
-        d18 d18Var = this.d;
-        c77 c77Var = d18Var.t0;
-        int measuredWidth = c77Var.getMeasuredWidth();
-        for (int i5 = 0; i5 < c77Var.getChildCount(); i5++) {
-            View childAt = c77Var.getChildAt(i5);
-            int left = childAt.getLeft();
-            childAt.getRight();
-            if (childAt instanceof yc2) {
-                yc2 yc2Var = (yc2) childAt;
-                left = childAt.getLeft() + yc2Var.getBoundsLeft();
-                childAt.getLeft();
-                yc2Var.getBoundsRight();
-            } else if (childAt instanceof rl1) {
-                rl1 rl1Var = (rl1) childAt;
-                left = childAt.getLeft() + rl1Var.getBoundsLeft();
-                childAt.getLeft();
-                rl1Var.getBoundsRight();
-            }
-            measuredWidth = Math.min(left, measuredWidth);
-        }
-        c77Var.layout(-measuredWidth, 0, c77Var.getMeasuredWidth() - measuredWidth, c77Var.getMeasuredHeight());
-        TextureView textureView = d18Var.y0;
-        if (textureView != null) {
-            textureView.layout(0, 0, getMeasuredWidth(), c77Var.getMeasuredHeight());
-        }
+    @Override // android.view.Menu
+    public final MenuItem add(CharSequence charSequence) {
+        return f(this.c.a(0, 0, 0, charSequence));
     }
 
-    @Override // android.widget.FrameLayout, android.view.View
-    public final void onMeasure(int i, int i2) {
-        int left;
-        int boundsRight;
-        d18 d18Var = this.d;
-        c77 c77Var = d18Var.t0;
-        c77Var.measure(i, 0);
-        TextureView textureView = d18Var.y0;
-        if (textureView != null) {
-            textureView.measure(View.MeasureSpec.makeMeasureSpec(c77Var.getMeasuredWidth(), TLObject.FLAG_30), View.MeasureSpec.makeMeasureSpec(c77Var.getMeasuredHeight(), TLObject.FLAG_30));
-        }
-        int measuredWidth = c77Var.getMeasuredWidth();
-        int i3 = 0;
-        for (int i4 = 0; i4 < c77Var.getChildCount(); i4++) {
-            View childAt = c77Var.getChildAt(i4);
-            int left2 = childAt.getLeft();
-            int right = childAt.getRight();
-            if (childAt instanceof yc2) {
-                yc2 yc2Var = (yc2) childAt;
-                left2 = childAt.getLeft() + yc2Var.getBoundsLeft();
-                left = childAt.getLeft();
-                boundsRight = yc2Var.getBoundsRight();
-            } else if (childAt instanceof rl1) {
-                rl1 rl1Var = (rl1) childAt;
-                left2 = childAt.getLeft() + rl1Var.getBoundsLeft();
-                left = childAt.getLeft();
-                boundsRight = rl1Var.getBoundsRight();
-            } else {
-                measuredWidth = Math.min(left2, measuredWidth);
-                i3 = Math.max(right, i3);
+    @Override // android.view.Menu
+    public final int addIntentOptions(int i, int i2, int i3, ComponentName componentName, Intent[] intentArr, Intent intent, int i4, MenuItem[] menuItemArr) {
+        MenuItem[] menuItemArr2 = menuItemArr != null ? new MenuItem[menuItemArr.length] : null;
+        int addIntentOptions = this.c.addIntentOptions(i, i2, i3, componentName, intentArr, intent, i4, menuItemArr2);
+        if (menuItemArr2 != null) {
+            int length = menuItemArr2.length;
+            for (int i5 = 0; i5 < length; i5++) {
+                menuItemArr[i5] = f(menuItemArr2[i5]);
             }
-            right = boundsRight + left;
-            measuredWidth = Math.min(left2, measuredWidth);
-            i3 = Math.max(right, i3);
         }
-        setMeasuredDimension(i3 - measuredWidth, c77Var.getMeasuredHeight());
+        return addIntentOptions;
+    }
+
+    @Override // android.view.Menu
+    public final SubMenu addSubMenu(CharSequence charSequence) {
+        return this.c.addSubMenu(0, 0, 0, charSequence);
+    }
+
+    @Override // android.view.Menu
+    public final void clear() {
+        lra lraVar = (lra) this.b;
+        if (lraVar != null) {
+            lraVar.clear();
+        }
+        this.c.clear();
+    }
+
+    @Override // android.view.Menu
+    public final void close() {
+        this.c.close();
+    }
+
+    @Override // android.view.Menu
+    public final MenuItem findItem(int i) {
+        return f(this.c.findItem(i));
+    }
+
+    @Override // android.view.Menu
+    public final MenuItem getItem(int i) {
+        return f(this.c.getItem(i));
+    }
+
+    @Override // android.view.Menu
+    public final boolean hasVisibleItems() {
+        return this.c.hasVisibleItems();
+    }
+
+    @Override // android.view.Menu
+    public final boolean isShortcutKey(int i, KeyEvent keyEvent) {
+        return this.c.isShortcutKey(i, keyEvent);
+    }
+
+    @Override // android.view.Menu
+    public final boolean performIdentifierAction(int i, int i2) {
+        return this.c.performIdentifierAction(i, i2);
+    }
+
+    @Override // android.view.Menu
+    public final boolean performShortcut(int i, KeyEvent keyEvent, int i2) {
+        return this.c.performShortcut(i, keyEvent, i2);
+    }
+
+    @Override // android.view.Menu
+    public final void removeGroup(int i) {
+        if (((lra) this.b) != null) {
+            int i2 = 0;
+            while (true) {
+                lra lraVar = (lra) this.b;
+                if (i2 >= lraVar.c) {
+                    break;
+                }
+                if (((qlb) lraVar.f(i2)).getGroupId() == i) {
+                    ((lra) this.b).g(i2);
+                    i2--;
+                }
+                i2++;
+            }
+        }
+        this.c.removeGroup(i);
+    }
+
+    @Override // android.view.Menu
+    public final void removeItem(int i) {
+        if (((lra) this.b) != null) {
+            int i2 = 0;
+            while (true) {
+                lra lraVar = (lra) this.b;
+                if (i2 >= lraVar.c) {
+                    break;
+                }
+                if (((qlb) lraVar.f(i2)).getItemId() == i) {
+                    ((lra) this.b).g(i2);
+                    break;
+                }
+                i2++;
+            }
+        }
+        this.c.removeItem(i);
+    }
+
+    @Override // android.view.Menu
+    public final void setGroupCheckable(int i, boolean z, boolean z2) {
+        this.c.setGroupCheckable(i, z, z2);
+    }
+
+    @Override // android.view.Menu
+    public final void setGroupEnabled(int i, boolean z) {
+        this.c.setGroupEnabled(i, z);
+    }
+
+    @Override // android.view.Menu
+    public final void setGroupVisible(int i, boolean z) {
+        this.c.setGroupVisible(i, z);
+    }
+
+    @Override // android.view.Menu
+    public final void setQwertyMode(boolean z) {
+        this.c.setQwertyMode(z);
+    }
+
+    @Override // android.view.Menu
+    public final int size() {
+        return this.c.f.size();
+    }
+
+    @Override // android.view.Menu
+    public final SubMenu addSubMenu(int i) {
+        return this.c.addSubMenu(i);
+    }
+
+    @Override // android.view.Menu
+    public final SubMenu addSubMenu(int i, int i2, int i3, CharSequence charSequence) {
+        return this.c.addSubMenu(i, i2, i3, charSequence);
+    }
+
+    @Override // android.view.Menu
+    public final SubMenu addSubMenu(int i, int i2, int i3, int i4) {
+        return this.c.addSubMenu(i, i2, i3, i4);
+    }
+
+    @Override // android.view.Menu
+    public final MenuItem add(int i) {
+        return f(this.c.add(i));
+    }
+
+    @Override // android.view.Menu
+    public final MenuItem add(int i, int i2, int i3, CharSequence charSequence) {
+        return f(this.c.a(i, i2, i3, charSequence));
+    }
+
+    @Override // android.view.Menu
+    public final MenuItem add(int i, int i2, int i3, int i4) {
+        return f(this.c.add(i, i2, i3, i4));
     }
 }

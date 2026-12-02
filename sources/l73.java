@@ -1,66 +1,157 @@
 // default package
 
-import java.io.IOException;
+import android.animation.ValueAnimator;
+import android.content.Context;
+import android.graphics.Paint;
+import android.os.Build;
+import android.text.InputFilter;
+import android.text.SpannableStringBuilder;
+import android.view.ActionMode;
+import android.view.GestureDetector;
+import android.view.Menu;
+import android.view.MotionEvent;
+import java.util.HashSet;
+import org.telegram.messenger.beta.R;
 
-/* compiled from: r8-map-id-f62e236920763c998eb624a0ee24bec0d616b5d14d253ce5ce80e1d3a8d76c43 */
-/* loaded from: classes.dex */
-public final class l73 implements qd6 {
-    public final /* synthetic */ o73 a;
+/* compiled from: r8-map-id-a1fbd2bd6d1f506293aad2a8b3024b9d8b92e90e827b38a0958e3a1a37fff2c9 */
+/* loaded from: classes2.dex */
+public abstract class l73 extends zv3 implements ptb {
+    public final stb f2;
+    public final nz3 g2;
+    public Runnable h2;
+    public int i2;
 
-    public /* synthetic */ l73(o73 o73Var) {
-        this.a = o73Var;
-    }
-
-    public final void a() {
-        long j;
-        o73 o73Var = this.a;
-        synchronized (qnd.b) {
-            j = qnd.c ? qnd.d : -9223372036854775807L;
+    public l73(int i, stb stbVar, Context context) {
+        super(context, stbVar);
+        this.f2 = stbVar;
+        this.g2 = new nz3(getContext(), new k73());
+        setBackground(null);
+        setIncludeFontPadding(true);
+        setShowSoftInputOnFocus(false);
+        setSingleLine(false);
+        setMaxLines(50);
+        this.i2 = i;
+        setFilters(new InputFilter[]{new InputFilter.LengthFilter(i)});
+        setTextSize(1, 22.0f);
+        setGravity(80);
+        setPadding(ol.M(18.0f), ol.M(4.0f), ol.M(18.0f), ol.M(12.0f));
+        vub.X(this, xtb.Le, stbVar);
+        vub.G(this, xtb.Yc, stbVar);
+        vub.C(this, xtb.lg, stbVar);
+        int i2 = xtb.Me;
+        vub.l(this, 34, i2, stbVar);
+        vub.D(this, i2, stbVar);
+        vub.l(this, 30, xtb.Ne, stbVar);
+        vub.l(this, 36, xtb.mg, stbVar);
+        if (Build.VERSION.SDK_INT >= 28) {
+            setFallbackLineSpacing(false);
         }
-        o73Var.N = j;
-        o73Var.z(true);
+        setOnFocusChangeListener(new rt0((ea2) this, (byte) 4));
+        setTextIsSelectable(true);
+        setLongClickable(false);
+        setFocusableInTouchMode(false);
     }
 
-    @Override // qd6
-    public final rd6 f2(td6 td6Var, long j, long j2, IOException iOException, int i) {
-        s28 s28Var = (s28) td6Var;
-        o73 o73Var = this.a;
-        jp jpVar = o73Var.r;
-        nd6 nd6Var = new nd6(s28Var.a, s28Var.b, j);
-        b7b b7bVar = s28Var.d;
-        nd6Var.d = b7bVar.c;
-        nd6Var.e = b7bVar.d;
-        nd6Var.f = j2;
-        nd6Var.g = b7bVar.b;
-        jpVar.s(new od6(nd6Var), s28Var.c, iOException, true);
-        o73Var.n.getClass();
-        o73Var.y(iOException);
-        return u07.y;
+    public final void K() {
+        setLongClickable(false);
+        SpannableStringBuilder spannableStringBuilder = new SpannableStringBuilder(getText());
+        if (((qa[]) spannableStringBuilder.getSpans(0, spannableStringBuilder.length(), qa.class)).length == 0) {
+            SpannableStringBuilder spannableStringBuilder2 = new SpannableStringBuilder("x");
+            qa qaVar = new qa(this.f2);
+            ValueAnimator ofInt = ValueAnimator.ofInt(qaVar.f, es7.d4);
+            ofInt.addUpdateListener(new pa(qaVar, this, (byte) 0));
+            ofInt.setDuration(200L);
+            ofInt.start();
+            spannableStringBuilder2.setSpan(qaVar, 0, spannableStringBuilder2.length(), 33);
+            setText(getText().append((CharSequence) spannableStringBuilder2));
+        }
     }
 
-    @Override // qd6
-    public final void g0(td6 td6Var, long j, long j2) {
-        s28 s28Var = (s28) td6Var;
-        o73 o73Var = this.a;
-        nd6 nd6Var = new nd6(s28Var.a, s28Var.b, j);
-        b7b b7bVar = s28Var.d;
-        nd6Var.d = b7bVar.c;
-        nd6Var.e = b7bVar.d;
-        nd6Var.f = j2;
-        nd6Var.g = b7bVar.b;
-        od6 od6Var = new od6(nd6Var);
-        o73Var.n.getClass();
-        o73Var.r.p(od6Var, s28Var.c);
-        o73Var.N = ((Long) s28Var.f).longValue() - j;
-        o73Var.z(true);
+    public final void L(boolean z) {
+        SpannableStringBuilder spannableStringBuilder = new SpannableStringBuilder(getText());
+        for (qa qaVar : (qa[]) spannableStringBuilder.getSpans(0, spannableStringBuilder.length(), qa.class)) {
+            yw2 yw2Var = new yw2(this, qaVar, (byte) 22);
+            if (z) {
+                setCursorVisible(false);
+                ValueAnimator ofInt = ValueAnimator.ofInt(qaVar.f, 0);
+                ofInt.addUpdateListener(new pa(qaVar, this, (byte) 1));
+                ofInt.addListener(new h0(yw2Var, (byte) 4));
+                ofInt.setDuration(200L);
+                ofInt.start();
+            } else {
+                yw2Var.run();
+            }
+        }
     }
 
-    @Override // qd6
-    public final void w(td6 td6Var, long j, long j2, boolean z) {
-        this.a.x((s28) td6Var, j, j2);
+    @Override // dw3, android.view.View
+    public final boolean dispatchTouchEvent(MotionEvent motionEvent) {
+        if (!((GestureDetector) this.g2.b).onTouchEvent(motionEvent) || isLongClickable()) {
+            return super.dispatchTouchEvent(motionEvent);
+        }
+        return false;
     }
 
-    @Override // qd6
-    public final void W0(td6 td6Var, long j, long j2, int i) {
+    public int getEditTextSelectionEnd() {
+        int selectionEnd = getSelectionEnd();
+        if (selectionEnd < 0) {
+            return 0;
+        }
+        return selectionEnd;
+    }
+
+    public int getEditTextSelectionStart() {
+        int selectionStart = getSelectionStart();
+        if (selectionStart < 0) {
+            return 0;
+        }
+        return selectionStart;
+    }
+
+    public Paint.FontMetricsInt getFontMetricsInt() {
+        return getPaint().getFontMetricsInt();
+    }
+
+    @Override // org.telegram.ui.Components.EditTextBoldCursor
+    public final void o(ActionMode actionMode, Menu menu) {
+        menu.clear();
+        menu.add(R.id.menu_delete, R.id.menu_delete, 0, pf6.M0(2131751555, null));
+    }
+
+    @Override // dw3, android.widget.TextView
+    public final void onSelectionChanged(int i, int i2) {
+        super.onSelectionChanged(i, i2);
+        if (!hasSelection() || ((qa[]) getText().getSpans(i, i2, qa.class)).length == 0) {
+            return;
+        }
+        setSelection(i, i2 - 1);
+    }
+
+    public void setMaxLength(int i) {
+        if (this.i2 != i) {
+            this.i2 = i;
+            setFilters(new InputFilter[]{new InputFilter.LengthFilter(i)});
+        }
+    }
+
+    public void setOnFocused(Runnable runnable) {
+        this.h2 = runnable;
+    }
+
+    @Override // ptb
+    public final void updateColors() {
+        stb stbVar = this.f2;
+        try {
+            setHintColor(xtb.v0(xtb.Me, stbVar));
+            setCursorColor(xtb.v0(xtb.Ne, stbVar));
+            setHandlesColor(xtb.v0(xtb.mg, stbVar));
+            invalidate();
+        } catch (Exception e) {
+            ve4.g(e, true);
+        }
+    }
+
+    @Override // ptb
+    public final void addColorKeys(HashSet hashSet) {
     }
 }

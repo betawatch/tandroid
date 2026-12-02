@@ -1,48 +1,19 @@
 // default package
 
-/* compiled from: r8-map-id-f62e236920763c998eb624a0ee24bec0d616b5d14d253ce5ce80e1d3a8d76c43 */
+/* compiled from: r8-map-id-a1fbd2bd6d1f506293aad2a8b3024b9d8b92e90e827b38a0958e3a1a37fff2c9 */
 /* loaded from: classes.dex */
-public abstract class qje {
-    public static final qy2 a(qy2 qy2Var, qy2 qy2Var2, boolean z) {
-        Boolean bool = Boolean.FALSE;
-        boolean booleanValue = ((Boolean) qy2Var.fold(bool, new ao2((byte) 2))).booleanValue();
-        boolean booleanValue2 = ((Boolean) qy2Var2.fold(bool, new ao2((byte) 2))).booleanValue();
-        if (!booleanValue && !booleanValue2) {
-            return qy2Var.plus(qy2Var2);
-        }
-        ao2 ao2Var = new ao2((byte) 3);
-        c44 c44Var = c44.a;
-        qy2 qy2Var3 = (qy2) qy2Var.fold(c44Var, ao2Var);
-        Object obj = qy2Var2;
-        if (booleanValue2) {
-            obj = qy2Var2.fold(c44Var, new ao2((byte) 4));
-        }
-        return qy2Var3.plus((qy2) obj);
+public final class qje implements xv7 {
+    public static final qje a = new qje();
+
+    static {
+        utb.y(utb.n(rid.class, utb.r(utb.n(rid.class, utb.r(utb.n(rid.class, new ohd(1)), 2)), 3)));
     }
 
-    public static final qy2 b(yy2 yy2Var, qy2 qy2Var) {
-        qy2 a = a(yy2Var.c(), qy2Var, true);
-        wd3 wd3Var = hq3.a;
-        return (a == wd3Var || a.get(tk2.b) != null) ? a : a.plus(wd3Var);
-    }
-
-    public static final dec c(dy2 dy2Var, qy2 qy2Var, Object obj) {
-        dec decVar = null;
-        if ((dy2Var instanceof az2) && qy2Var.get(eec.a) != null) {
-            az2 az2Var = (az2) dy2Var;
-            while (true) {
-                if ((az2Var instanceof fq3) || (az2Var = az2Var.getCallerFrame()) == null) {
-                    break;
-                }
-                if (az2Var instanceof dec) {
-                    decVar = (dec) az2Var;
-                    break;
-                }
-            }
-            if (decVar != null) {
-                decVar.T(qy2Var, obj);
-            }
+    @Override // o54
+    public final /* synthetic */ void a(Object obj, Object obj2) {
+        if (obj != null) {
+            throw new ClassCastException();
         }
-        return decVar;
+        throw null;
     }
 }

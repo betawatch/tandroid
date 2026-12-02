@@ -3,14 +3,14 @@ package org.webrtc;
 import android.graphics.Matrix;
 import java.nio.ByteBuffer;
 
-/* compiled from: r8-map-id-f62e236920763c998eb624a0ee24bec0d616b5d14d253ce5ce80e1d3a8d76c43 */
+/* compiled from: r8-map-id-a1fbd2bd6d1f506293aad2a8b3024b9d8b92e90e827b38a0958e3a1a37fff2c9 */
 /* loaded from: classes3.dex */
 public class VideoFrame implements RefCounted {
     private final Buffer buffer;
     private final int rotation;
     private final long timestampNs;
 
-    /* compiled from: r8-map-id-f62e236920763c998eb624a0ee24bec0d616b5d14d253ce5ce80e1d3a8d76c43 */
+    /* compiled from: r8-map-id-a1fbd2bd6d1f506293aad2a8b3024b9d8b92e90e827b38a0958e3a1a37fff2c9 */
     public interface Buffer extends RefCounted {
         Buffer cropAndScale(int i, int i2, int i3, int i4, int i5, int i6);
 
@@ -29,7 +29,7 @@ public class VideoFrame implements RefCounted {
         I420Buffer toI420();
     }
 
-    /* compiled from: r8-map-id-f62e236920763c998eb624a0ee24bec0d616b5d14d253ce5ce80e1d3a8d76c43 */
+    /* compiled from: r8-map-id-a1fbd2bd6d1f506293aad2a8b3024b9d8b92e90e827b38a0958e3a1a37fff2c9 */
     public interface I420Buffer extends Buffer {
         @Override // org.webrtc.VideoFrame.Buffer
         int getBufferType();
@@ -47,10 +47,10 @@ public class VideoFrame implements RefCounted {
         int getStrideY();
     }
 
-    /* compiled from: r8-map-id-f62e236920763c998eb624a0ee24bec0d616b5d14d253ce5ce80e1d3a8d76c43 */
+    /* compiled from: r8-map-id-a1fbd2bd6d1f506293aad2a8b3024b9d8b92e90e827b38a0958e3a1a37fff2c9 */
     public interface TextureBuffer extends Buffer {
 
-        /* compiled from: r8-map-id-f62e236920763c998eb624a0ee24bec0d616b5d14d253ce5ce80e1d3a8d76c43 */
+        /* compiled from: r8-map-id-a1fbd2bd6d1f506293aad2a8b3024b9d8b92e90e827b38a0958e3a1a37fff2c9 */
         public enum Type {
             OES(36197),
             RGB(3553);
@@ -81,11 +81,11 @@ public class VideoFrame implements RefCounted {
 
     public VideoFrame(Buffer buffer, int i, long j) {
         if (buffer == null) {
-            te6.i("buffer not allowed to be null");
+            of6.i("buffer not allowed to be null");
             throw null;
         }
         if (i % 90 != 0) {
-            te6.i("rotation must be a multiple of 90");
+            of6.i("rotation must be a multiple of 90");
             throw null;
         }
         this.buffer = buffer;
@@ -98,13 +98,13 @@ public class VideoFrame implements RefCounted {
     }
 
     public int getRotatedHeight() {
-        int i = this.rotation % or7.J2;
+        int i = this.rotation % es7.J2;
         Buffer buffer = this.buffer;
         return i == 0 ? buffer.getHeight() : buffer.getWidth();
     }
 
     public int getRotatedWidth() {
-        int i = this.rotation % or7.J2;
+        int i = this.rotation % es7.J2;
         Buffer buffer = this.buffer;
         return i == 0 ? buffer.getWidth() : buffer.getHeight();
     }

@@ -1,88 +1,41 @@
 // default package
 
-/* compiled from: r8-map-id-f62e236920763c998eb624a0ee24bec0d616b5d14d253ce5ce80e1d3a8d76c43 */
-/* loaded from: classes2.dex */
-public final /* synthetic */ class jb0 implements ed, kn2 {
-    public final /* synthetic */ byte a;
-    public final /* synthetic */ yb0 b;
+import java.util.Set;
 
-    public /* synthetic */ jb0(yb0 yb0Var, byte b) {
-        this.a = b;
-        this.b = yb0Var;
+/* compiled from: r8-map-id-a1fbd2bd6d1f506293aad2a8b3024b9d8b92e90e827b38a0958e3a1a37fff2c9 */
+/* loaded from: classes.dex */
+public final class jb0 {
+    public final long a;
+    public final long b;
+    public final Set c;
+
+    public jb0(long j, long j2, Set set) {
+        this.a = j;
+        this.b = j2;
+        this.c = set;
     }
 
-    @Override // kn2
-    public final void c(int i, int i2, boolean z) {
-        yb0 yb0Var = this.b;
-        if (i2 == 0) {
-            tb0 tb0Var = yb0Var.Z;
-            int i3 = tb0Var.c;
-            if (i3 != i && (i3 == 0 || i == 0)) {
-                tb0 a = tb0Var.a();
-                yb0Var.Z = a;
-                yb0Var.a.b(a, true);
-                yb0Var.s0();
-            }
-            yb0Var.Z.c = i;
-        } else if (i2 == 1) {
-            tb0 tb0Var2 = yb0Var.Z;
-            int i4 = tb0Var2.d;
-            if (i4 != i && (i4 == 0 || i == 0)) {
-                tb0 a2 = tb0Var2.a();
-                yb0Var.Z = a2;
-                yb0Var.a.b(a2, true);
-                yb0Var.s0();
-            }
-            yb0Var.Z.d = i;
-        } else if (i2 == 2) {
-            tb0 tb0Var3 = yb0Var.Z;
-            int i5 = tb0Var3.e;
-            if (i5 != i && (i5 == 0 || i == 0)) {
-                tb0 a3 = tb0Var3.a();
-                yb0Var.Z = a3;
-                yb0Var.a.b(a3, true);
-                yb0Var.s0();
-            }
-            yb0Var.Z.e = i;
-        } else if (i2 == 3) {
-            tb0 tb0Var4 = yb0Var.Z;
-            int i6 = tb0Var4.f;
-            if (i6 != i && (i6 == 0 || i == 0)) {
-                tb0 a4 = tb0Var4.a();
-                yb0Var.Z = a4;
-                yb0Var.a.b(a4, true);
-                yb0Var.s0();
-            }
-            yb0Var.Z.f = i;
+    public final boolean equals(Object obj) {
+        if (obj == this) {
+            return true;
         }
-        or7.e().k(or7.u4, new Object[0]);
-        yb0Var.a.invalidate();
-    }
-
-    @Override // kn2
-    public final int d(int i) {
-        return 0;
-    }
-
-    @Override // ed
-    public final void r(hd hdVar, int i) {
-        byte b = this.a;
-        yb0 yb0Var = this.b;
-        switch (b) {
-            case 0:
-                yb0Var.finishFragment();
-                break;
-            default:
-                yb0Var.finishFragment();
-                break;
+        if (obj instanceof jb0) {
+            jb0 jb0Var = (jb0) obj;
+            if (this.a == jb0Var.a && this.b == jb0Var.b && this.c.equals(jb0Var.c)) {
+                return true;
+            }
         }
+        return false;
     }
 
-    @Override // kn2
-    public final void b() {
+    public final int hashCode() {
+        long j = this.a;
+        int i = (((int) ((j >>> 32) ^ j)) ^ 1000003) * 1000003;
+        long j2 = this.b;
+        return ((i ^ ((int) ((j2 >>> 32) ^ j2))) * 1000003) ^ this.c.hashCode();
     }
 
-    @Override // kn2
-    public final void a(boolean z) {
+    public final String toString() {
+        return "ConfigValue{delta=" + this.a + ", maxAllowedDelay=" + this.b + ", flags=" + this.c + "}";
     }
 }

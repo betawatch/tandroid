@@ -1,55 +1,93 @@
 // default package
 
-import android.animation.ValueAnimator;
+import android.content.Context;
+import android.graphics.Paint;
+import android.view.MotionEvent;
 
-/* compiled from: r8-map-id-f62e236920763c998eb624a0ee24bec0d616b5d14d253ce5ce80e1d3a8d76c43 */
+/* compiled from: r8-map-id-a1fbd2bd6d1f506293aad2a8b3024b9d8b92e90e827b38a0958e3a1a37fff2c9 */
 /* loaded from: classes2.dex */
-public final /* synthetic */ class mx0 implements ValueAnimator.AnimatorUpdateListener {
-    public final /* synthetic */ byte a;
-    public final /* synthetic */ yx0 b;
+public final class mx0 extends ow0 {
+    public final /* synthetic */ byte U0;
+    public final /* synthetic */ Object V0;
 
-    public /* synthetic */ mx0(yx0 yx0Var, byte b) {
-        this.a = b;
-        this.b = yx0Var;
+    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
+    public /* synthetic */ mx0(Object obj, Context context, stb stbVar, int i, byte b) {
+        super(i, stbVar, context, true);
+        this.U0 = b;
+        this.V0 = obj;
     }
 
-    @Override // android.animation.ValueAnimator.AnimatorUpdateListener
-    public final void onAnimationUpdate(ValueAnimator valueAnimator) {
-        byte b = this.a;
-        yx0 yx0Var = this.b;
+    @Override // ow0
+    public final void B(boolean z, String str) {
+        switch (this.U0) {
+            case 0:
+                ux0 ux0Var = (ux0) this.V0;
+                Paint paint = ux0Var.R;
+                if (z) {
+                    ux0Var.j();
+                    ux0Var.Z0.a(ux0Var.o() ? ux0Var.x0.e : mhc.r(zg7.s1(ux0Var.I).X1(Long.valueOf(ux0Var.J))), str);
+                    ux0Var.Z0.b(ol.B(paint.getColor()) <= 0.721f, false);
+                    ux0Var.Z0.setBackgroundColor(paint.getColor());
+                    ux0Var.Y0 = str;
+                }
+                ow owVar = ux0Var.Z0;
+                ux0Var.X0 = z;
+                ol.U3(owVar, z, 1.0f, true, false);
+                invalidate();
+                break;
+        }
+    }
+
+    @Override // ow0
+    public final void H(kw0 kw0Var) {
+        byte b = this.U0;
+        Object obj = this.V0;
         switch (b) {
             case 0:
-                yx0Var.B0 = ((Float) valueAnimator.getAnimatedValue()).floatValue();
-                px0 px0Var = yx0Var.c;
-                if (px0Var != null) {
-                    px0Var.invalidate();
-                    break;
+                ux0 ux0Var = (ux0) obj;
+                ux0Var.x.setWebView(kw0Var);
+                us0 us0Var = ux0Var.D0;
+                if (us0Var != null) {
+                    us0Var.k = kw0Var;
                 }
-                break;
-            case 1:
-                yx0Var.b0();
-                break;
-            case 2:
-                yx0Var.B0 = ((Float) valueAnimator.getAnimatedValue()).floatValue();
-                px0 px0Var2 = yx0Var.c;
-                if (px0Var2 != null) {
-                    px0Var2.invalidate();
-                    break;
-                }
-                break;
-            case 3:
-                yx0Var.b0();
-                break;
-            case 4:
-                yx0Var.b0();
-                break;
-            case 5:
-                yx0Var.b0();
+                ux0Var.o0.setWebView(kw0Var);
+                ux0Var.K();
                 break;
             default:
-                int intValue = ((Integer) valueAnimator.getAnimatedValue()).intValue();
-                yx0Var.s0(yx0Var.X.intValue(), intValue, intValue);
+                ((r32) obj).U.setWebView(kw0Var);
                 break;
+        }
+    }
+
+    @Override // ow0
+    public final void I(kw0 kw0Var) {
+        switch (this.U0) {
+            case 0:
+                ux0 ux0Var = (ux0) this.V0;
+                us0 us0Var = ux0Var.D0;
+                if (us0Var != null && us0Var.k == kw0Var) {
+                    us0Var.k = null;
+                    us0Var.b();
+                }
+                ux0Var.o0.setWebView(null);
+                break;
+        }
+    }
+
+    @Override // android.view.ViewGroup, android.view.View
+    public final boolean dispatchTouchEvent(MotionEvent motionEvent) {
+        switch (this.U0) {
+            case 1:
+                if (motionEvent.getAction() == 0) {
+                    r32 r32Var = (r32) this.V0;
+                    if (!r32Var.c0) {
+                        r32Var.c0 = true;
+                        r32Var.J.O();
+                    }
+                }
+                return super.dispatchTouchEvent(motionEvent);
+            default:
+                return super.dispatchTouchEvent(motionEvent);
         }
     }
 }

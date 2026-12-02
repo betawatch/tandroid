@@ -1,34 +1,58 @@
 // default package
 
-import android.os.Parcel;
-import android.os.Parcelable;
+import java.lang.ref.WeakReference;
+import java.util.concurrent.Executor;
+import java.util.concurrent.TimeUnit;
 
-/* compiled from: r8-map-id-f62e236920763c998eb624a0ee24bec0d616b5d14d253ce5ce80e1d3a8d76c43 */
+/* compiled from: r8-map-id-a1fbd2bd6d1f506293aad2a8b3024b9d8b92e90e827b38a0958e3a1a37fff2c9 */
 /* loaded from: classes.dex */
-public final class qpf extends c4 {
-    public static final Parcelable.Creator<qpf> CREATOR = new fqf((byte) 5);
-    public final boolean a;
+public final class qpf implements iyd {
+    public final WeakReference a;
+    public final cof b = new cof(this);
 
-    public qpf(boolean z) {
-        this.a = z;
+    public qpf(qif qifVar) {
+        this.a = new WeakReference(qifVar);
     }
 
-    public final boolean equals(Object obj) {
-        if (this == obj) {
-            return true;
+    @Override // iyd
+    public final void c(Runnable runnable, Executor executor) {
+        this.b.c(runnable, executor);
+    }
+
+    @Override // java.util.concurrent.Future
+    public final boolean cancel(boolean z) {
+        qif qifVar = (qif) this.a.get();
+        boolean cancel = this.b.cancel(z);
+        if (!cancel || qifVar == null) {
+            return cancel;
         }
-        return (obj instanceof qpf) && this.a == ((qpf) obj).a;
+        qifVar.a = null;
+        qifVar.b = null;
+        qifVar.c.i(null);
+        return true;
     }
 
-    public final int hashCode() {
-        return this.a ? 1 : 0;
+    @Override // java.util.concurrent.Future
+    public final Object get() {
+        return this.b.get();
     }
 
-    @Override // android.os.Parcelable
-    public final void writeToParcel(Parcel parcel, int i) {
-        int r = y3f.r(parcel, 20293);
-        y3f.q(parcel, 1, 4);
-        parcel.writeInt(this.a ? 1 : 0);
-        y3f.s(parcel, r);
+    @Override // java.util.concurrent.Future
+    public final boolean isCancelled() {
+        return this.b.a instanceof q4e;
+    }
+
+    @Override // java.util.concurrent.Future
+    public final boolean isDone() {
+        return this.b.isDone();
+    }
+
+    public final String toString() {
+        return this.b.toString();
+    }
+
+    @Override // java.util.concurrent.Future
+    public final Object get(long j, TimeUnit timeUnit) {
+        return this.b.get(j, timeUnit);
     }
 }

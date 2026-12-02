@@ -1,30 +1,73 @@
 // default package
 
-import android.content.Context;
-import android.graphics.Canvas;
-import android.widget.FrameLayout;
+import android.text.TextUtils;
+import org.telegram.tgnet.tl.TL_wallet;
 
-/* compiled from: r8-map-id-f62e236920763c998eb624a0ee24bec0d616b5d14d253ce5ce80e1d3a8d76c43 */
+/* compiled from: r8-map-id-a1fbd2bd6d1f506293aad2a8b3024b9d8b92e90e827b38a0958e3a1a37fff2c9 */
 /* loaded from: classes3.dex */
-public final class zzc extends FrameLayout {
-    public final /* synthetic */ b0d a;
+public final /* synthetic */ class zzc implements jic {
+    public final /* synthetic */ byte a;
+    public final /* synthetic */ k0d b;
 
-    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
-    public zzc(b0d b0dVar, Context context) {
-        super(context);
-        this.a = b0dVar;
+    public /* synthetic */ zzc(k0d k0dVar, byte b) {
+        this.a = b;
+        this.b = k0dVar;
     }
 
-    @Override // android.view.ViewGroup, android.view.View
-    public final void dispatchDraw(Canvas canvas) {
-        canvas.save();
-        canvas.translate(-getLeft(), -getTop());
-        rzc rzcVar = this.a.j;
-        rzcVar.c(canvas);
-        canvas.restore();
-        super.dispatchDraw(canvas);
-        if (rzcVar.d()) {
-            postInvalidateOnAnimation();
+    @Override // jic
+    public final void a(Object obj, Object obj2) {
+        byte b = this.a;
+        k0d k0dVar = this.b;
+        switch (b) {
+            case 0:
+                k0dVar.q0((TL_wallet.walletUserAddress) obj);
+                break;
+            case 1:
+                TL_wallet.walletTransaction wallettransaction = (TL_wallet.walletTransaction) obj;
+                if (wallettransaction != null) {
+                    k0dVar.f0 = wallettransaction.fee;
+                    k0dVar.D0();
+                    break;
+                }
+                break;
+            case 2:
+                TL_wallet.walletUserAddress walletuseraddress = (TL_wallet.walletUserAddress) obj;
+                k0dVar.r = false;
+                if (!TextUtils.equals((String) obj2, "WALLET_USER_UNAVAILABLE")) {
+                    k0dVar.e = walletuseraddress;
+                    if (walletuseraddress != null) {
+                        k0dVar.h = walletuseraddress.address;
+                    }
+                    wa waVar = k0dVar.a;
+                    if (waVar != null) {
+                        waVar.g3.O(true);
+                    }
+                    k0dVar.C0();
+                    k0dVar.s0();
+                    szc szcVar = k0dVar.w;
+                    if (szcVar != null) {
+                        szcVar.a(k0dVar.h, k0dVar.f);
+                        break;
+                    }
+                } else {
+                    k0dVar.finishFragment();
+                    break;
+                }
+                break;
+            case 3:
+                k0dVar.h0 = (String) obj;
+                k0dVar.i0 = ((Boolean) obj2).booleanValue();
+                k0dVar.Q.setText(k0dVar.h0);
+                k0dVar.Q.setVisibility(TextUtils.isEmpty(k0dVar.h0) ? 8 : 0);
+                k0dVar.E0();
+                break;
+            default:
+                k0dVar.h0 = (String) obj;
+                k0dVar.i0 = ((Boolean) obj2).booleanValue();
+                k0dVar.Q.setText(k0dVar.h0);
+                k0dVar.Q.setVisibility(TextUtils.isEmpty(k0dVar.h0) ? 8 : 0);
+                k0dVar.E0();
+                break;
         }
     }
 }

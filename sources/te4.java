@@ -1,13 +1,65 @@
 // default package
 
-/* compiled from: r8-map-id-f62e236920763c998eb624a0ee24bec0d616b5d14d253ce5ce80e1d3a8d76c43 */
+/* compiled from: r8-map-id-a1fbd2bd6d1f506293aad2a8b3024b9d8b92e90e827b38a0958e3a1a37fff2c9 */
 /* loaded from: classes.dex */
-public final class te4 {
-    public final String a;
-    public final String b;
+public final /* synthetic */ class te4 implements Runnable {
+    public final /* synthetic */ byte a;
+    public final /* synthetic */ Throwable b;
 
-    public te4(String str, String str2) {
-        this.a = str;
-        this.b = str2;
+    public /* synthetic */ te4(Throwable th, byte b) {
+        this.a = b;
+        this.b = th;
+    }
+
+    @Override // java.lang.Runnable
+    public final void run() {
+        byte b = this.a;
+        int i = 0;
+        Throwable th = this.b;
+        switch (b) {
+            case 0:
+                try {
+                    ve4.j().a.write(ve4.j().b.format(System.currentTimeMillis()) + " E/tmessages: " + th + "\n");
+                    StackTraceElement[] stackTrace = th.getStackTrace();
+                    for (int i2 = 0; i2 < stackTrace.length; i2++) {
+                        ve4.j().a.write(ve4.j().b.format(System.currentTimeMillis()) + " E/tmessages: \tat " + stackTrace[i2] + "\n");
+                    }
+                    Throwable cause = th.getCause();
+                    if (cause != null) {
+                        ve4.j().a.write(ve4.j().b.format(System.currentTimeMillis()) + " E/tmessages: Caused by " + cause + "\n");
+                        StackTraceElement[] stackTrace2 = cause.getStackTrace();
+                        while (i < stackTrace2.length) {
+                            ve4.j().a.write(ve4.j().b.format(System.currentTimeMillis()) + " E/tmessages: \tat " + stackTrace2[i] + "\n");
+                            i++;
+                        }
+                    }
+                    ve4.j().a.flush();
+                    break;
+                } catch (Exception e) {
+                    e.printStackTrace();
+                }
+            default:
+                try {
+                    ve4.j().a.write(ve4.j().b.format(System.currentTimeMillis()) + " FATAL/tmessages: " + th + "\n");
+                    StackTraceElement[] stackTrace3 = th.getStackTrace();
+                    for (int i3 = 0; i3 < stackTrace3.length; i3++) {
+                        ve4.j().a.write(ve4.j().b.format(System.currentTimeMillis()) + " FATAL/tmessages: \tat " + stackTrace3[i3] + "\n");
+                    }
+                    Throwable cause2 = th.getCause();
+                    if (cause2 != null) {
+                        ve4.j().a.write(ve4.j().b.format(System.currentTimeMillis()) + " E/tmessages: Caused by " + cause2 + "\n");
+                        StackTraceElement[] stackTrace4 = cause2.getStackTrace();
+                        while (i < stackTrace4.length) {
+                            ve4.j().a.write(ve4.j().b.format(System.currentTimeMillis()) + " E/tmessages: \tat " + stackTrace4[i] + "\n");
+                            i++;
+                        }
+                    }
+                    ve4.j().a.flush();
+                } catch (Exception e2) {
+                    e2.printStackTrace();
+                }
+                boolean z = d21.a;
+                break;
+        }
     }
 }

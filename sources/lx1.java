@@ -1,28 +1,37 @@
 // default package
 
-import android.view.View;
-import android.view.accessibility.AccessibilityNodeInfo;
+import android.graphics.Canvas;
+import org.telegram.tgnet.tl.TL_iv;
+import org.telegram.ui.Components.ChatActivityEnterView;
 
-/* compiled from: r8-map-id-f62e236920763c998eb624a0ee24bec0d616b5d14d253ce5ce80e1d3a8d76c43 */
+/* compiled from: r8-map-id-a1fbd2bd6d1f506293aad2a8b3024b9d8b92e90e827b38a0958e3a1a37fff2c9 */
 /* loaded from: classes2.dex */
-public final class lx1 extends View.AccessibilityDelegate {
-    public final /* synthetic */ byte a = 1;
+public final /* synthetic */ class lx1 implements qic {
+    public final /* synthetic */ byte a;
+    public final /* synthetic */ ChatActivityEnterView b;
 
-    @Override // android.view.View.AccessibilityDelegate
-    public final void onInitializeAccessibilityNodeInfo(View view, AccessibilityNodeInfo accessibilityNodeInfo) {
-        switch (this.a) {
+    public /* synthetic */ lx1(ChatActivityEnterView chatActivityEnterView, byte b) {
+        this.a = b;
+        this.b = chatActivityEnterView;
+    }
+
+    @Override // qic
+    public final void a(Object obj) {
+        byte b = this.a;
+        ChatActivityEnterView chatActivityEnterView = this.b;
+        switch (b) {
             case 0:
-                super.onInitializeAccessibilityNodeInfo(view, accessibilityNodeInfo);
-                accessibilityNodeInfo.setClassName("android.widget.ImageButton");
-                accessibilityNodeInfo.setClickable(true);
-                accessibilityNodeInfo.setLongClickable(true);
+                int i = ChatActivityEnterView.Y7;
+                chatActivityEnterView.x0((Canvas) obj, false);
+                break;
+            case 1:
+                chatActivityEnterView.C1((TL_iv.RichMessage) obj);
                 break;
             default:
-                super.onInitializeAccessibilityNodeInfo(view, accessibilityNodeInfo);
-                if (view.isEnabled()) {
-                    accessibilityNodeInfo.addAction(16);
-                    break;
-                }
+                CharSequence charSequence = (CharSequence) obj;
+                int i2 = ChatActivityEnterView.Y7;
+                chatActivityEnterView.F0.setText(charSequence);
+                chatActivityEnterView.F0.setSelection(charSequence.length(), charSequence.length());
                 break;
         }
     }

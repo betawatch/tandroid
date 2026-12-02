@@ -1,55 +1,17 @@
 // default package
 
-import android.media.AudioDeviceInfo;
-import android.media.AudioRouting;
-import android.media.AudioTrack;
-import android.os.Handler;
-
-/* compiled from: r8-map-id-f62e236920763c998eb624a0ee24bec0d616b5d14d253ce5ce80e1d3a8d76c43 */
+/* compiled from: r8-map-id-a1fbd2bd6d1f506293aad2a8b3024b9d8b92e90e827b38a0958e3a1a37fff2c9 */
 /* loaded from: classes.dex */
-public final class p40 {
-    public final AudioTrack a;
-    public final xl6 b;
-    public final Handler c;
-    public n40 d;
+public final class p40 extends Exception {
+    public final dr4 a;
 
-    /* JADX WARN: Multi-variable type inference failed */
-    /* JADX WARN: Type inference failed for: r0v0, types: [android.media.AudioRouting$OnRoutingChangedListener, n40] */
-    public p40(AudioTrack audioTrack, xl6 xl6Var) {
-        this.a = audioTrack;
-        this.b = xl6Var;
-        Handler q = mhc.q(null);
-        this.c = q;
-        ?? r0 = new AudioRouting.OnRoutingChangedListener() { // from class: n40
-            @Override // android.media.AudioRouting.OnRoutingChangedListener
-            public final void onRoutingChanged(final AudioRouting audioRouting) {
-                final p40 p40Var = p40.this;
-                if (p40Var.d == null) {
-                    return;
-                }
-                be0.a().execute(new Runnable() { // from class: o40
-                    @Override // java.lang.Runnable
-                    public final void run() {
-                        p40.this.a(audioRouting);
-                    }
-                });
-            }
-        };
-        this.d = r0;
-        audioTrack.addOnRoutingChangedListener((AudioRouting.OnRoutingChangedListener) r0, q);
+    public p40(Exception exc, dr4 dr4Var) {
+        super(exc);
+        this.a = dr4Var;
     }
 
-    public final /* synthetic */ void a(AudioRouting audioRouting) {
-        AudioDeviceInfo routedDevice = audioRouting.getRoutedDevice();
-        if (routedDevice != null) {
-            this.c.post(new j30(this, routedDevice, (byte) 3));
-        }
-    }
-
-    public final void b() {
-        n40 n40Var = this.d;
-        n40Var.getClass();
-        this.a.removeOnRoutingChangedListener(n40Var);
-        this.d = null;
+    public p40(String str, dr4 dr4Var) {
+        super(str);
+        this.a = dr4Var;
     }
 }

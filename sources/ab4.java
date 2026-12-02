@@ -1,180 +1,97 @@
 // default package
 
-import android.animation.ValueAnimator;
-import android.content.Context;
-import android.graphics.Canvas;
-import android.graphics.Paint;
-import android.graphics.Path;
-import android.graphics.RectF;
-import android.graphics.drawable.Drawable;
-import android.view.MotionEvent;
-import android.view.accessibility.AccessibilityNodeInfo;
-import android.widget.TextView;
-import java.util.HashSet;
+import android.app.Activity;
+import android.app.Application;
+import android.content.Intent;
+import android.os.Build;
+import android.os.Bundle;
+import android.os.Handler;
+import android.os.Looper;
+import android.text.TextUtils;
+import android.util.Log;
+import java.util.ArrayDeque;
 
-/* compiled from: r8-map-id-f62e236920763c998eb624a0ee24bec0d616b5d14d253ce5ce80e1d3a8d76c43 */
-/* loaded from: classes2.dex */
-public final class ab4 extends TextView implements xsb {
-    public tl a;
-    public final Paint b;
-    private final Path c;
-    public final RectF d;
-    public ValueAnimator e;
-    public float f;
-    public float h;
-    public float n;
-    public boolean r;
-    public int s;
-    public final /* synthetic */ bb4 w;
+/* compiled from: r8-map-id-a1fbd2bd6d1f506293aad2a8b3024b9d8b92e90e827b38a0958e3a1a37fff2c9 */
+/* loaded from: classes.dex */
+public final class ab4 implements Application.ActivityLifecycleCallbacks {
+    public final ArrayDeque a = new ArrayDeque(10);
 
-    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
-    public ab4(bb4 bb4Var, Context context) {
-        super(context);
-        this.w = bb4Var;
-        this.b = new Paint(1);
-        this.c = new Path();
-        this.d = new RectF();
-        this.h = -1.0f;
-        int M = gl.M(14.0f);
-        int p1 = etb.p1(0.25f, etb.v0(etb.n6, bb4Var.a));
-        setForeground(etb.i0(M, M, M, M, 0, p1, p1));
+    public final void a(Intent intent) {
+        ArrayDeque arrayDeque = this.a;
+        Bundle bundle = null;
+        try {
+            Bundle extras = intent.getExtras();
+            if (extras != null) {
+                String string = extras.getString("google.message_id");
+                if (string == null) {
+                    string = extras.getString("message_id");
+                }
+                if (!TextUtils.isEmpty(string)) {
+                    if (arrayDeque.contains(string)) {
+                        return;
+                    } else {
+                        arrayDeque.add(string);
+                    }
+                }
+                bundle = extras.getBundle("gcm.n.analytics_data");
+            }
+        } catch (RuntimeException e) {
+            Log.w("FirebaseMessaging", "Failed trying to get analytics data from Intent extras.", e);
+        }
+        if (bundle == null ? false : "1".equals(bundle.getString("google.c.a.e"))) {
+            if (bundle != null) {
+                if ("1".equals(bundle.getString("google.c.a.tc"))) {
+                    if (cl4.c().b(yj.class) != null) {
+                        rkc.c();
+                        return;
+                    } else {
+                        if (Log.isLoggable("FirebaseMessaging", 3)) {
+                            Log.d("FirebaseMessaging", "Received event with track-conversion=true. Setting user property and reengagement event");
+                        }
+                        Log.w("FirebaseMessaging", "Unable to set user property for conversion tracking:  analytics library is missing");
+                    }
+                } else if (Log.isLoggable("FirebaseMessaging", 3)) {
+                    Log.d("FirebaseMessaging", "Received event with track-conversion=false. Do not set user property");
+                }
+            }
+            l0f.c("_no", bundle);
+        }
     }
 
-    public final void a(boolean z, boolean z2) {
-        if (z2 && isSelected() == z) {
+    @Override // android.app.Application.ActivityLifecycleCallbacks
+    public final void onActivityCreated(Activity activity, Bundle bundle) {
+        Intent intent = activity.getIntent();
+        if (intent == null) {
             return;
         }
-        setSelected(z);
-        ValueAnimator valueAnimator = this.e;
-        if (valueAnimator != null) {
-            valueAnimator.cancel();
-        }
-        if (!z2) {
-            this.f = z ? 1.0f : 0.0f;
-            b();
-            invalidate();
+        if (Build.VERSION.SDK_INT <= 25) {
+            new Handler(Looper.getMainLooper()).post(new c24(this, intent, (byte) 13));
         } else {
-            ValueAnimator ofFloat = ValueAnimator.ofFloat(this.f, z ? 1.0f : 0.0f);
-            this.e = ofFloat;
-            ofFloat.setDuration(280L);
-            this.e.setInterpolator(q53.h);
-            this.e.addUpdateListener(new ts1(this, (byte) 29));
-            this.e.start();
+            a(intent);
         }
     }
 
-    public final void b() {
-        this.r = true;
-        int i = etb.n6;
-        atb atbVar = this.w.a;
-        int f = yn2.f(this.f, etb.v0(i, atbVar), etb.v0(etb.Ji, atbVar));
-        if (getCurrentTextColor() != f) {
-            setTextColor(f);
-        }
+    @Override // android.app.Application.ActivityLifecycleCallbacks
+    public final void onActivityDestroyed(Activity activity) {
     }
 
-    @Override // android.widget.TextView, android.view.View
-    public final void onAttachedToWindow() {
-        super.onAttachedToWindow();
-        tl tlVar = this.a;
-        if (tlVar != null) {
-            tlVar.a();
-        }
+    @Override // android.app.Application.ActivityLifecycleCallbacks
+    public final void onActivityPaused(Activity activity) {
     }
 
-    @Override // android.view.View
-    public final void onDetachedFromWindow() {
-        ValueAnimator valueAnimator = this.e;
-        if (valueAnimator != null) {
-            valueAnimator.cancel();
-        }
-        this.f = isSelected() ? 1.0f : 0.0f;
-        b();
-        tl tlVar = this.a;
-        if (tlVar != null) {
-            tlVar.b();
-        }
-        super.onDetachedFromWindow();
+    @Override // android.app.Application.ActivityLifecycleCallbacks
+    public final void onActivityResumed(Activity activity) {
     }
 
-    @Override // android.widget.TextView, android.view.View
-    public final void onDraw(Canvas canvas) {
-        int i = etb.n6;
-        atb atbVar = this.w.a;
-        int v0 = etb.v0(i, atbVar);
-        float width = getWidth();
-        float height = getHeight();
-        RectF rectF = this.d;
-        rectF.set(0.0f, 0.0f, width, height);
-        this.c.rewind();
-        Path path = this.c;
-        float M = gl.M(14.0f);
-        float M2 = gl.M(14.0f);
-        Path.Direction direction = Path.Direction.CW;
-        path.addRoundRect(rectF, M, M2, direction);
-        canvas.save();
-        canvas.clipPath(this.c);
-        int p1 = etb.p1(0.1f, v0);
-        Paint paint = this.b;
-        paint.setColor(p1);
-        canvas.drawRect(rectF, paint);
-        if (this.f > 0.0f) {
-            float f = this.h;
-            if (f < 0.0f) {
-                f = getWidth() / 2.0f;
-            }
-            float height2 = this.h < 0.0f ? getHeight() / 2.0f : this.n;
-            float hypot = (float) Math.hypot(Math.max(f, getWidth() - f), Math.max(height2, getHeight() - height2));
-            this.c.rewind();
-            this.c.addCircle(f, height2, hypot * this.f, direction);
-            canvas.clipPath(this.c);
-            paint.setColor(etb.v0(etb.Fi, atbVar));
-            canvas.drawRect(rectF, paint);
-        }
-        canvas.restore();
-        super.onDraw(canvas);
+    @Override // android.app.Application.ActivityLifecycleCallbacks
+    public final void onActivityStarted(Activity activity) {
     }
 
-    @Override // android.view.View
-    public final void onInitializeAccessibilityNodeInfo(AccessibilityNodeInfo accessibilityNodeInfo) {
-        super.onInitializeAccessibilityNodeInfo(accessibilityNodeInfo);
-        accessibilityNodeInfo.setClassName("android.widget.CheckBox");
-        accessibilityNodeInfo.setCheckable(true);
-        accessibilityNodeInfo.setChecked(isSelected());
+    @Override // android.app.Application.ActivityLifecycleCallbacks
+    public final void onActivityStopped(Activity activity) {
     }
 
-    @Override // android.widget.TextView, android.view.View
-    public final boolean onTouchEvent(MotionEvent motionEvent) {
-        if (motionEvent.getActionMasked() == 0) {
-            this.h = motionEvent.getX();
-            this.n = motionEvent.getY();
-        }
-        return super.onTouchEvent(motionEvent);
-    }
-
-    @Override // xsb
-    public final void updateColors() {
-        try {
-            if (this.r) {
-                b();
-            }
-            int p1 = etb.p1(0.25f, etb.v0(etb.n6, this.w.a));
-            if (p1 != this.s) {
-                this.s = p1;
-                etb.F1(getForeground(), p1, true);
-            }
-            invalidate();
-        } catch (Exception e) {
-            zd4.g(e, true);
-        }
-    }
-
-    @Override // android.widget.TextView, android.view.View
-    public final boolean verifyDrawable(Drawable drawable) {
-        return drawable == this.a || super.verifyDrawable(drawable);
-    }
-
-    @Override // xsb
-    public final void addColorKeys(HashSet hashSet) {
+    @Override // android.app.Application.ActivityLifecycleCallbacks
+    public final void onActivitySaveInstanceState(Activity activity, Bundle bundle) {
     }
 }

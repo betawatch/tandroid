@@ -1,36 +1,33 @@
 // default package
 
-/* compiled from: r8-map-id-f62e236920763c998eb624a0ee24bec0d616b5d14d253ce5ce80e1d3a8d76c43 */
-/* loaded from: classes2.dex */
-public class x01 {
-    public Runnable a;
-    public Runnable b;
-    public Runnable c;
+import android.media.MediaDataSource;
 
-    public final void a(boolean z) {
-        Runnable runnable = this.b;
-        if (runnable != null) {
-            runnable.run();
-        }
-        c(z);
+/* compiled from: r8-map-id-a1fbd2bd6d1f506293aad2a8b3024b9d8b92e90e827b38a0958e3a1a37fff2c9 */
+/* loaded from: classes.dex */
+public final class x01 extends MediaDataSource {
+    public final byte[] a;
+
+    public x01(byte[] bArr) {
+        this.a = bArr;
     }
 
-    public void b() {
-        c(false);
+    @Override // android.media.MediaDataSource
+    public final long getSize() {
+        return this.a.length;
     }
 
-    public void c(boolean z) {
-        Runnable runnable = this.c;
-        if (runnable != null) {
-            runnable.run();
+    @Override // android.media.MediaDataSource
+    public final int readAt(long j, byte[] bArr, int i, int i2) {
+        byte[] bArr2 = this.a;
+        if (j >= bArr2.length) {
+            return -1;
         }
+        int min = (int) Math.min(i2, bArr2.length - j);
+        System.arraycopy(bArr2, (int) j, bArr, i, min);
+        return min;
     }
 
-    public void d() {
-        Runnable runnable = this.a;
-        if (runnable != null) {
-            runnable.run();
-            this.a = null;
-        }
+    @Override // java.io.Closeable, java.lang.AutoCloseable
+    public final void close() {
     }
 }

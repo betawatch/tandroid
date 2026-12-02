@@ -1,43 +1,37 @@
 // default package
 
-import java.io.IOException;
+import java.io.Serializable;
 
-/* compiled from: r8-map-id-f62e236920763c998eb624a0ee24bec0d616b5d14d253ce5ce80e1d3a8d76c43 */
+/* compiled from: r8-map-id-a1fbd2bd6d1f506293aad2a8b3024b9d8b92e90e827b38a0958e3a1a37fff2c9 */
 /* loaded from: classes.dex */
-public class q28 extends IOException {
-    public final boolean a;
-    public final byte b;
+public final class q28 implements Serializable {
+    public final Object a;
+    public final Object b;
 
-    /* JADX WARN: Multi-variable type inference failed */
-    public q28(String str, Exception exc, boolean z, int i) {
-        super(str, exc);
-        this.a = z;
-        this.b = i;
+    public q28(Object obj, Object obj2) {
+        this.a = obj;
+        this.b = obj2;
     }
 
-    public static q28 a(String str, Exception exc) {
-        return new q28(str, exc, true, 1);
+    public final boolean equals(Object obj) {
+        if (this == obj) {
+            return true;
+        }
+        if (!(obj instanceof q28)) {
+            return false;
+        }
+        q28 q28Var = (q28) obj;
+        return pv5.a(this.a, q28Var.a) && pv5.a(this.b, q28Var.b);
     }
 
-    public static q28 b(String str, Exception exc) {
-        return new q28(str, exc, true, 4);
+    public final int hashCode() {
+        Object obj = this.a;
+        int hashCode = (obj == null ? 0 : obj.hashCode()) * 31;
+        Object obj2 = this.b;
+        return hashCode + (obj2 != null ? obj2.hashCode() : 0);
     }
 
-    public static q28 c(String str) {
-        return new q28(str, null, true, 8);
-    }
-
-    public static q28 d(String str) {
-        return new q28(str, null, false, 1);
-    }
-
-    @Override // java.lang.Throwable
-    public String getMessage() {
-        String message = super.getMessage();
-        StringBuilder sb = new StringBuilder(message != null ? message.concat(" ") : "");
-        sb.append("{contentIsMalformed=");
-        sb.append(this.a);
-        sb.append(", dataType=");
-        return nm9.k(sb, this.b, "}");
+    public final String toString() {
+        return "(" + this.a + ", " + this.b + ')';
     }
 }

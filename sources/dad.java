@@ -1,31 +1,43 @@
 // default package
 
-import android.os.Binder;
-import android.os.IBinder;
-import android.os.IInterface;
-import android.os.Parcel;
-
-/* compiled from: r8-map-id-f62e236920763c998eb624a0ee24bec0d616b5d14d253ce5ce80e1d3a8d76c43 */
+/* JADX WARN: Failed to restore enum class, 'enum' modifier and super class removed */
+/* JADX WARN: Unknown enum class pattern. Please report as an issue! */
+/* compiled from: r8-map-id-a1fbd2bd6d1f506293aad2a8b3024b9d8b92e90e827b38a0958e3a1a37fff2c9 */
 /* loaded from: classes.dex */
-public abstract class dad extends Binder implements IInterface {
-    public dad(String str) {
-        attachInterface(this, str);
+public final class dad {
+    public static final dad c;
+    public static final dad d;
+    public static final dad e;
+    public static final dad f;
+    public static final /* synthetic */ dad[] h;
+    public static final /* synthetic */ l64 n;
+    public final char a;
+    public final char b;
+
+    static {
+        dad dadVar = new dad("OBJ", 0, '{', '}');
+        c = dadVar;
+        dad dadVar2 = new dad("LIST", 1, '[', ']');
+        d = dadVar2;
+        dad dadVar3 = new dad("MAP", 2, '{', '}');
+        e = dadVar3;
+        dad dadVar4 = new dad("POLY_OBJ", 3, '[', ']');
+        f = dadVar4;
+        dad[] dadVarArr = {dadVar, dadVar2, dadVar3, dadVar4};
+        h = dadVarArr;
+        n = new l64(dadVarArr);
     }
 
-    public abstract boolean a(int i, Parcel parcel, Parcel parcel2, int i2);
-
-    @Override // android.os.Binder
-    public final boolean onTransact(int i, Parcel parcel, Parcel parcel2, int i2) {
-        if (i <= 16777215) {
-            parcel.enforceInterface(getInterfaceDescriptor());
-        } else if (super.onTransact(i, parcel, parcel2, i2)) {
-            return true;
-        }
-        return a(i, parcel, parcel2, i2);
+    public dad(String str, int i, char c2, char c3) {
+        this.a = c2;
+        this.b = c3;
     }
 
-    @Override // android.os.IInterface
-    public final IBinder asBinder() {
-        return this;
+    public static dad valueOf(String str) {
+        return (dad) Enum.valueOf(dad.class, str);
+    }
+
+    public static dad[] values() {
+        return (dad[]) h.clone();
     }
 }

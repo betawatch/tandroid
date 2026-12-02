@@ -1,83 +1,96 @@
 // default package
 
-import android.view.View;
-import android.view.ViewGroup;
-import java.util.ArrayList;
-import org.telegram.messenger.beta.R;
-import org.telegram.tgnet.TLObject;
-import org.telegram.tgnet.TLRPC;
+import java.io.InputStream;
 
-/* compiled from: r8-map-id-f62e236920763c998eb624a0ee24bec0d616b5d14d253ce5ce80e1d3a8d76c43 */
-/* loaded from: classes2.dex */
-public final class n61 extends ka {
-    public final /* synthetic */ p61 d;
+/* compiled from: r8-map-id-a1fbd2bd6d1f506293aad2a8b3024b9d8b92e90e827b38a0958e3a1a37fff2c9 */
+/* loaded from: classes.dex */
+public final class n61 {
+    public static int f;
+    public InputStream a;
+    public int b;
+    public int c;
+    public int d;
+    public xk1 e;
 
-    public n61(p61 p61Var) {
-        this.d = p61Var;
-    }
-
-    @Override // tb9
-    public final boolean D(zc9 zc9Var) {
-        int i = zc9Var.f;
-        return i == 1 || i == 2 || i == 4;
-    }
-
-    @Override // cc9
-    public final int b() {
-        return this.d.c.size();
-    }
-
-    @Override // cc9
-    public final int d(int i) {
-        return ((o61) this.d.c.get(i)).a;
-    }
-
-    @Override // cc9
-    public final void t(zc9 zc9Var, int i) {
-        p61 p61Var = this.d;
-        ArrayList arrayList = p61Var.c;
-        if (((o61) arrayList.get(i)).a == 2) {
-            agc agcVar = (agc) zc9Var.a;
-            g61 g61Var = ((o61) arrayList.get(i)).c;
-            TLObject b2 = p61Var.getMessagesController().b2(g61Var.a);
-            String str = null;
-            if (b2 instanceof TLRPC.User) {
-                TLRPC.User user = (TLRPC.User) b2;
-                str = user.self ? ue6.M0(2131745616, null) : pw2.m(0, user.first_name, user.last_name);
-            } else if (b2 instanceof TLRPC.Chat) {
-                str = ((TLRPC.Chat) b2).title;
+    public final int a() {
+        int i = this.d;
+        if (i == 8) {
+            this.b = this.c;
+            this.c = this.a.read();
+            i = 0;
+            this.d = 0;
+            if (this.b == -1) {
+                return -1;
             }
-            agcVar.setSelfAsSavedMessages(true);
-            agcVar.d(b2, str, i61.f(g61Var.b), i == arrayList.size() - 1 || ((o61) arrayList.get(i + 1)).a == 2);
         }
+        int i2 = (this.b >> (7 - i)) & 1;
+        this.d = i + 1;
+        xk1 xk1Var = this.e;
+        char c = i2 == 0 ? '0' : '1';
+        int i3 = xk1Var.c;
+        char[] cArr = xk1Var.b;
+        if (i3 < cArr.length - 1) {
+            cArr[i3] = c;
+            xk1Var.c = i3 + 1;
+        }
+        f++;
+        return i2;
     }
 
-    @Override // cc9
-    public final zc9 x(ViewGroup viewGroup, int i) {
-        View view;
-        View view2 = null;
-        if (i != 1) {
-            if (i == 2) {
-                View agcVar = new agc(4, 0, null, viewGroup.getContext(), false, false);
-                cub.h(etb.d6, null, agcVar);
-                view2 = agcVar;
-            } else if (i == 3) {
-                view = new pha(viewGroup.getContext(), (nm9) null);
-            } else if (i == 4) {
-                xpb xpbVar = new xpb(viewGroup.getContext());
-                xpbVar.k(ue6.M0(2131747629, null), false);
-                xpbVar.g(-1, etb.p7);
-                cub.h(etb.d6, null, xpbVar);
-                view = xpbVar;
-            }
-            return rw6.h(view2, view2, -1, -2);
+    public final boolean b(String str) {
+        boolean z = a() != 0;
+        f(str, z ? "1" : "0");
+        return z;
+    }
+
+    public final long c(int i) {
+        if (i > 64) {
+            of6.i("Can not readByte more then 64 bit");
+            return 0L;
         }
-        xpb xpbVar2 = new xpb(viewGroup.getContext());
-        xpbVar2.o(R.drawable.msg_contact_add, ue6.M0(2131747637, null), true);
-        xpbVar2.g(etb.v6, etb.u6);
-        cub.h(etb.d6, null, xpbVar2);
-        view = xpbVar2;
-        view2 = view;
-        return rw6.h(view2, view2, -1, -2);
+        long j = 0;
+        for (int i2 = 0; i2 < i; i2++) {
+            j = (j << 1) | a();
+        }
+        return j;
+    }
+
+    public final long d(int i, String str) {
+        long c = c(i);
+        f(str, String.valueOf(c));
+        return c;
+    }
+
+    public final int e(String str) {
+        int i = 0;
+        int i2 = 0;
+        while (a() == 0) {
+            i2++;
+        }
+        if (i2 > 0) {
+            i = (int) (((1 << i2) - 1) + c(i2));
+        }
+        f(str, String.valueOf(i));
+        return i;
+    }
+
+    public final void f(String str, String str2) {
+        StringBuilder sb = new StringBuilder();
+        int i = f;
+        xk1 xk1Var = this.e;
+        String valueOf = String.valueOf(i - xk1Var.c);
+        int length = 8 - valueOf.length();
+        sb.append("@".concat(valueOf));
+        for (int i2 = 0; i2 < length; i2++) {
+            sb.append(' ');
+        }
+        sb.append(str);
+        int length2 = (100 - sb.length()) - xk1Var.c;
+        for (int i3 = 0; i3 < length2; i3++) {
+            sb.append(' ');
+        }
+        sb.append(xk1Var);
+        sb.append(" (" + str2 + ")");
+        xk1Var.c = 0;
     }
 }

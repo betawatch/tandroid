@@ -1,43 +1,119 @@
 // default package
 
-/* JADX WARN: Failed to restore enum class, 'enum' modifier and super class removed */
-/* JADX WARN: Unknown enum class pattern. Please report as an issue! */
-/* compiled from: r8-map-id-f62e236920763c998eb624a0ee24bec0d616b5d14d253ce5ce80e1d3a8d76c43 */
+import android.os.Build;
+import android.view.View;
+import android.view.WindowInsets;
+import j$.util.Objects;
+import java.util.WeakHashMap;
+
+/* compiled from: r8-map-id-a1fbd2bd6d1f506293aad2a8b3024b9d8b92e90e827b38a0958e3a1a37fff2c9 */
 /* loaded from: classes.dex */
 public final class e9d {
-    public static final e9d c;
-    public static final e9d d;
-    public static final e9d e;
-    public static final e9d f;
-    public static final /* synthetic */ e9d[] h;
-    public static final /* synthetic */ q54 n;
-    public final char a;
-    public final char b;
+    public static final e9d b;
+    public final b9d a;
 
     static {
-        e9d e9dVar = new e9d("OBJ", 0, '{', '}');
-        c = e9dVar;
-        e9d e9dVar2 = new e9d("LIST", 1, '[', ']');
-        d = e9dVar2;
-        e9d e9dVar3 = new e9d("MAP", 2, '{', '}');
-        e = e9dVar3;
-        e9d e9dVar4 = new e9d("POLY_OBJ", 3, '[', ']');
-        f = e9dVar4;
-        e9d[] e9dVarArr = {e9dVar, e9dVar2, e9dVar3, e9dVar4};
-        h = e9dVarArr;
-        n = new q54(e9dVarArr);
+        int i = Build.VERSION.SDK_INT;
+        if (i >= 34) {
+            b = a9d.s;
+        } else if (i >= 30) {
+            b = z8d.r;
+        } else {
+            b = b9d.b;
+        }
     }
 
-    public e9d(String str, int i, char c2, char c3) {
-        this.a = c2;
-        this.b = c3;
+    public e9d(WindowInsets windowInsets) {
+        int i = Build.VERSION.SDK_INT;
+        if (i >= 34) {
+            this.a = new a9d(this, windowInsets);
+            return;
+        }
+        if (i >= 30) {
+            this.a = new z8d(this, windowInsets);
+            return;
+        }
+        if (i >= 29) {
+            this.a = new y8d(this, windowInsets);
+        } else if (i >= 28) {
+            this.a = new x8d(this, windowInsets);
+        } else {
+            this.a = new w8d(this, windowInsets);
+        }
     }
 
-    public static e9d valueOf(String str) {
-        return (e9d) Enum.valueOf(e9d.class, str);
+    public static fu5 e(fu5 fu5Var, int i, int i2, int i3, int i4) {
+        int max = Math.max(0, fu5Var.a - i);
+        int max2 = Math.max(0, fu5Var.b - i2);
+        int max3 = Math.max(0, fu5Var.c - i3);
+        int max4 = Math.max(0, fu5Var.d - i4);
+        return (max == i && max2 == i2 && max3 == i3 && max4 == i4) ? fu5Var : fu5.b(max, max2, max3, max4);
     }
 
-    public static e9d[] values() {
-        return (e9d[]) h.clone();
+    public static e9d h(View view, WindowInsets windowInsets) {
+        windowInsets.getClass();
+        e9d e9dVar = new e9d(windowInsets);
+        if (view != null && view.isAttachedToWindow()) {
+            WeakHashMap weakHashMap = knc.a;
+            e9d a = dnc.a(view);
+            b9d b9dVar = e9dVar.a;
+            b9dVar.r(a);
+            b9dVar.d(view.getRootView());
+            b9dVar.t(view.getWindowSystemUiVisibility());
+        }
+        return e9dVar;
+    }
+
+    public final int a() {
+        return this.a.k().d;
+    }
+
+    public final int b() {
+        return this.a.k().a;
+    }
+
+    public final int c() {
+        return this.a.k().c;
+    }
+
+    public final int d() {
+        return this.a.k().b;
+    }
+
+    public final boolean equals(Object obj) {
+        if (this == obj) {
+            return true;
+        }
+        if (obj instanceof e9d) {
+            return Objects.equals(this.a, ((e9d) obj).a);
+        }
+        return false;
+    }
+
+    public final e9d f(int i, int i2, int i3, int i4) {
+        int i5 = Build.VERSION.SDK_INT;
+        u8d t8dVar = i5 >= 34 ? new t8d(this) : i5 >= 30 ? new s8d(this) : i5 >= 29 ? new r8d(this) : new q8d(this);
+        t8dVar.g(fu5.b(i, i2, i3, i4));
+        return t8dVar.b();
+    }
+
+    public final WindowInsets g() {
+        b9d b9dVar = this.a;
+        if (b9dVar instanceof v8d) {
+            return ((v8d) b9dVar).c;
+        }
+        return null;
+    }
+
+    public final int hashCode() {
+        b9d b9dVar = this.a;
+        if (b9dVar == null) {
+            return 0;
+        }
+        return b9dVar.hashCode();
+    }
+
+    public e9d() {
+        this.a = new b9d(this);
     }
 }

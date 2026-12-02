@@ -1,101 +1,20 @@
 // default package
 
-import sun.misc.Unsafe;
+import java.util.Iterator;
 
-/* compiled from: r8-map-id-f62e236920763c998eb624a0ee24bec0d616b5d14d253ce5ce80e1d3a8d76c43 */
+/* compiled from: r8-map-id-a1fbd2bd6d1f506293aad2a8b3024b9d8b92e90e827b38a0958e3a1a37fff2c9 */
 /* loaded from: classes.dex */
-public abstract class ky5 extends bh6 implements kq3, gs5 {
-    public uy5 d;
+public final class ky5 extends v8c {
+    public final /* synthetic */ wu4 b;
 
-    @Override // gs5
-    public final vq7 b() {
-        return null;
+    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
+    public ky5(Iterator it, wu4 wu4Var) {
+        super(it);
+        this.b = wu4Var;
     }
 
-    @Override // kq3
-    public final void dispose() {
-        ky5 ky5Var;
-        Unsafe unsafe;
-        long j;
-        uy5 j2 = j();
-        while (true) {
-            Object v = j2.v();
-            if (v instanceof ky5) {
-                if (v != this) {
-                    return;
-                }
-                do {
-                    unsafe = dx.a;
-                    j = uy5.b;
-                    if (unsafe.compareAndSwapObject(j2, j, v, wkd.g)) {
-                        return;
-                    }
-                } while (unsafe.getObjectVolatile(j2, j) == v);
-            } else {
-                if (!(v instanceof gs5) || ((gs5) v).b() == null) {
-                    return;
-                }
-                while (true) {
-                    Object f = this.f();
-                    if (f instanceof ze9) {
-                        return;
-                    }
-                    if (f == this) {
-                        return;
-                    }
-                    f.getClass();
-                    bh6 bh6Var = (bh6) f;
-                    Unsafe unsafe2 = dx.a;
-                    long j3 = bh6.c;
-                    ze9 ze9Var = (ze9) unsafe2.getObjectVolatile(bh6Var, j3);
-                    if (ze9Var == null) {
-                        ze9Var = new ze9(bh6Var);
-                        unsafe2.putObjectVolatile(bh6Var, j3, ze9Var);
-                    }
-                    ze9 ze9Var2 = ze9Var;
-                    while (true) {
-                        Unsafe unsafe3 = dx.a;
-                        long j4 = bh6.a;
-                        ky5Var = this;
-                        if (unsafe3.compareAndSwapObject(ky5Var, j4, f, ze9Var2)) {
-                            bh6Var.d();
-                            return;
-                        } else if (unsafe3.getObjectVolatile(ky5Var, j4) != f) {
-                            break;
-                        } else {
-                            this = ky5Var;
-                        }
-                    }
-                    this = ky5Var;
-                }
-            }
-        }
-    }
-
-    @Override // gs5
-    public final boolean isActive() {
-        return true;
-    }
-
-    public final uy5 j() {
-        uy5 uy5Var = this.d;
-        if (uy5Var != null) {
-            return uy5Var;
-        }
-        uu5.e("job");
-        throw null;
-    }
-
-    public boolean k() {
-        return false;
-    }
-
-    public void l(Throwable th) {
-        throw null;
-    }
-
-    @Override // bh6
-    public final String toString() {
-        return getClass().getSimpleName() + '@' + ra3.a(this) + "[job@" + ra3.a(j()) + ']';
+    @Override // v8c
+    public final Object a(Object obj) {
+        return this.b.apply(obj);
     }
 }

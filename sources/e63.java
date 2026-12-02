@@ -1,42 +1,19 @@
 // default package
 
-/* compiled from: r8-map-id-f62e236920763c998eb624a0ee24bec0d616b5d14d253ce5ce80e1d3a8d76c43 */
-/* loaded from: classes2.dex */
-public final /* synthetic */ class e63 implements Runnable {
-    public final /* synthetic */ byte a;
-    public final /* synthetic */ k63 b;
+import android.media.MediaCodec;
 
-    public /* synthetic */ e63(k63 k63Var, byte b) {
-        this.a = b;
-        this.b = k63Var;
+/* compiled from: r8-map-id-a1fbd2bd6d1f506293aad2a8b3024b9d8b92e90e827b38a0958e3a1a37fff2c9 */
+/* loaded from: classes.dex */
+public final class e63 {
+    public final MediaCodec.CryptoInfo a;
+    public final MediaCodec.CryptoInfo.Pattern b = a3.b();
+
+    public e63(MediaCodec.CryptoInfo cryptoInfo) {
+        this.a = cryptoInfo;
     }
 
-    @Override // java.lang.Runnable
-    public final void run() {
-        byte b = this.a;
-        k63 k63Var = this.b;
-        switch (b) {
-            case 0:
-                k63Var.a.invalidate();
-                break;
-            default:
-                rt rtVar = k63Var.c;
-                if (rtVar.getParent() != null) {
-                    if (k63Var.d) {
-                        gl.C2(rtVar);
-                    } else {
-                        try {
-                            k63Var.b.removeView(rtVar);
-                        } catch (Exception unused) {
-                        }
-                    }
-                    bj8 bj8Var = k63Var.q;
-                    if (bj8Var != null) {
-                        bj8Var.run();
-                        break;
-                    }
-                }
-                break;
-        }
+    public final void a(int i, int i2) {
+        this.b.set(i, i2);
+        this.a.setPattern(this.b);
     }
 }

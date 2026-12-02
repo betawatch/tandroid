@@ -1,34 +1,53 @@
 // default package
 
+import android.util.SparseIntArray;
+import java.util.ArrayList;
 import org.telegram.tgnet.TLRPC;
 
-/* compiled from: r8-map-id-f62e236920763c998eb624a0ee24bec0d616b5d14d253ce5ce80e1d3a8d76c43 */
+/* compiled from: r8-map-id-a1fbd2bd6d1f506293aad2a8b3024b9d8b92e90e827b38a0958e3a1a37fff2c9 */
 /* loaded from: classes2.dex */
-public final class g14 extends xo {
-    public final /* synthetic */ w34 c;
+public final class g14 implements cp5 {
+    public wtb a;
+    public TLRPC.TL_theme b;
+    public TLRPC.TL_chatThemeUniqueGift c;
+    public int d;
+    public int e = -1;
+    public SparseIntArray f;
+    public String g;
+    public int h;
+    public int i;
+    public int j;
+    public int k;
+    public int l;
+    public int m;
+    public int n;
 
-    public g14(w34 w34Var) {
-        this.c = w34Var;
+    public final long a() {
+        TLRPC.TL_theme tL_theme = this.b;
+        if (tL_theme != null) {
+            return tL_theme.id;
+        }
+        TLRPC.TL_chatThemeUniqueGift tL_chatThemeUniqueGift = this.c;
+        if (tL_chatThemeUniqueGift != null) {
+            return tL_chatThemeUniqueGift.gift.gift_id;
+        }
+        return 0L;
     }
 
-    @Override // xo
-    public final int i(int i) {
-        w34 w34Var = this.c;
-        r34 r34Var = w34Var.A0;
-        cc9 adapter = w34Var.E0.getAdapter();
-        o34 o34Var = w34Var.z0;
-        if (adapter != o34Var) {
-            if (i == r34Var.y || !(r34Var.r.get(i) == null || (r34Var.r.get(i) instanceof TLRPC.Document))) {
-                return o34Var.d;
+    public final TLRPC.ThemeSettings b(int i) {
+        ArrayList<TLRPC.ThemeSettings> arrayList;
+        TLRPC.TL_theme tL_theme = this.b;
+        if (tL_theme == null) {
+            TLRPC.TL_chatThemeUniqueGift tL_chatThemeUniqueGift = this.c;
+            if (tL_chatThemeUniqueGift != null) {
+                arrayList = tL_chatThemeUniqueGift.theme_settings;
             }
-            return 1;
+            return null;
         }
-        if (i == 0) {
-            return o34Var.d;
+        arrayList = tL_theme.settings;
+        if (arrayList != null && i >= 0 && arrayList.size() > i) {
+            return arrayList.get(i);
         }
-        if (i == o34Var.s || !(o34Var.h.get(i) == null || (o34Var.h.get(i) instanceof TLRPC.Document))) {
-            return o34Var.d;
-        }
-        return 1;
+        return null;
     }
 }

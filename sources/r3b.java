@@ -1,36 +1,61 @@
 // default package
 
-import android.graphics.Canvas;
-import android.graphics.Paint;
-import android.graphics.RectF;
-import android.text.style.ReplacementSpan;
+import android.text.TextUtils;
+import android.view.View;
+import org.telegram.ui.Components.EditTextBoldCursor;
 
-/* compiled from: r8-map-id-f62e236920763c998eb624a0ee24bec0d616b5d14d253ce5ce80e1d3a8d76c43 */
+/* compiled from: r8-map-id-a1fbd2bd6d1f506293aad2a8b3024b9d8b92e90e827b38a0958e3a1a37fff2c9 */
 /* loaded from: classes2.dex */
-public final class r3b extends ReplacementSpan {
-    public final Paint a;
-    public final upb b;
-    public final /* synthetic */ int c;
+public final /* synthetic */ class r3b implements View.OnClickListener {
+    public final /* synthetic */ byte a = 1;
+    public final /* synthetic */ boolean[] b;
+    public final /* synthetic */ jic c;
+    public final /* synthetic */ a61 d;
+    public final /* synthetic */ EditTextBoldCursor e;
+    public final /* synthetic */ ky0[] f;
 
-    public r3b(int i, String str) {
-        this.c = i;
-        Paint paint = new Paint(1);
-        this.a = paint;
-        paint.setColor(etb.p1(0.1f, i));
-        this.b = new upb(str, 13.0f, gl.o());
+    public /* synthetic */ r3b(boolean[] zArr, jic jicVar, a61 a61Var, EditTextBoldCursor editTextBoldCursor, ky0[] ky0VarArr) {
+        this.b = zArr;
+        this.c = jicVar;
+        this.d = a61Var;
+        this.e = editTextBoldCursor;
+        this.f = ky0VarArr;
     }
 
-    @Override // android.text.style.ReplacementSpan
-    public final void draw(Canvas canvas, CharSequence charSequence, int i, int i2, float f, int i3, int i4, int i5, Paint paint) {
-        RectF rectF = gl.P;
-        rectF.set(f, (r12 - gl.M(20.0f)) / 2.0f, gl.M(12.0f) + f + this.b.c, (gl.M(20.0f) + r12) / 2.0f);
-        canvas.drawRoundRect(rectF, gl.M(4.0f), gl.M(4.0f), this.a);
-        int i6 = this.c;
-        this.b.c(f + gl.M(6.0f), (i3 + i5) / 2.0f, 1.0f, i6, canvas);
+    @Override // android.view.View.OnClickListener
+    public final void onClick(View view) {
+        byte b = this.a;
+        ky0[] ky0VarArr = this.f;
+        EditTextBoldCursor editTextBoldCursor = this.e;
+        a61 a61Var = this.d;
+        jic jicVar = this.c;
+        boolean[] zArr = this.b;
+        switch (b) {
+            case 0:
+                if (!zArr[0]) {
+                    String obj = editTextBoldCursor.getText().toString();
+                    zArr[0] = true;
+                    a61Var.setLoading(true);
+                    jicVar.a(Long.valueOf(TextUtils.isEmpty(obj) ? 0L : Long.parseLong(obj)), new t3b(editTextBoldCursor, ky0VarArr, (byte) 2));
+                    break;
+                }
+                break;
+            default:
+                if (!zArr[0]) {
+                    zArr[0] = true;
+                    a61Var.setLoading(true);
+                    jicVar.a(0L, new jya(zArr, editTextBoldCursor, ky0VarArr, (byte) 7));
+                    break;
+                }
+                break;
+        }
     }
 
-    @Override // android.text.style.ReplacementSpan
-    public final int getSize(Paint paint, CharSequence charSequence, int i, int i2, Paint.FontMetricsInt fontMetricsInt) {
-        return (int) (gl.M(12.0f) + this.b.c);
+    public /* synthetic */ r3b(boolean[] zArr, jic jicVar, EditTextBoldCursor editTextBoldCursor, a61 a61Var, ky0[] ky0VarArr) {
+        this.b = zArr;
+        this.c = jicVar;
+        this.e = editTextBoldCursor;
+        this.d = a61Var;
+        this.f = ky0VarArr;
     }
 }

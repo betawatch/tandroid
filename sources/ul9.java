@@ -1,13 +1,9 @@
 // default package
 
-/* compiled from: r8-map-id-f62e236920763c998eb624a0ee24bec0d616b5d14d253ce5ce80e1d3a8d76c43 */
+/* compiled from: r8-map-id-a1fbd2bd6d1f506293aad2a8b3024b9d8b92e90e827b38a0958e3a1a37fff2c9 */
 /* loaded from: classes3.dex */
-public final class ul9 {
-    public final tl9[] a;
-    public final sl9 b;
-
-    public ul9(tl9[] tl9VarArr, sl9 sl9Var) {
-        this.a = tl9VarArr;
-        this.b = sl9Var;
+public final /* synthetic */ class ul9 implements osa {
+    @Override // osa
+    public final void M(int i, boolean z) {
     }
 }

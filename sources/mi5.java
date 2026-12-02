@@ -1,104 +1,43 @@
 // default package
 
-import android.content.Context;
-import android.view.View;
-import java.util.ArrayList;
+import android.animation.ValueAnimator;
 
-/* compiled from: r8-map-id-f62e236920763c998eb624a0ee24bec0d616b5d14d253ce5ce80e1d3a8d76c43 */
+/* compiled from: r8-map-id-a1fbd2bd6d1f506293aad2a8b3024b9d8b92e90e827b38a0958e3a1a37fff2c9 */
 /* loaded from: classes2.dex */
-public final class mi5 extends sec {
-    public boolean e;
+public final class mi5 implements ValueAnimator.AnimatorUpdateListener {
+    public final /* synthetic */ byte a;
+    public final /* synthetic */ oi5 b;
 
-    @Override // sec
-    public final void Z(ArrayList arrayList, qec qecVar) {
-        nqa nqaVar = (nqa) lnd.j.a();
-        mqa mqaVar = (mqa) lnd.k.a();
-        arrayList.add(hdc.v(ue6.M0(2131749086, null)));
-        hdc y = hdc.y(11, ue6.M0(2131749085, null));
-        y.M(nqaVar == nqa.b);
-        arrayList.add(y);
-        hdc y2 = hdc.y(10, ue6.M0(2131749084, null));
-        y2.M(nqaVar == nqa.a);
-        arrayList.add(y2);
-        arrayList.add(hdc.D(ue6.M0(2131749083, null)));
-        arrayList.add(hdc.v(ue6.M0(2131749079, null)));
-        hdc y3 = hdc.y(20, ue6.M0(2131749078, null));
-        y3.M(mqaVar == mqa.a);
-        arrayList.add(y3);
-        hdc y4 = hdc.y(21, ue6.M0(2131749077, null));
-        y4.M(mqaVar == mqa.b);
-        arrayList.add(y4);
-        arrayList.add(hdc.D(null));
-        arrayList.add(hdc.v(ue6.M0(2131749082, null)));
-        hdc i = hdc.i(30, ue6.M0(2131749081, null));
-        i.M(this.e);
-        arrayList.add(i);
-        arrayList.add(hdc.D(ue6.M0(2131749080, null)));
+    public /* synthetic */ mi5(oi5 oi5Var, byte b) {
+        this.a = b;
+        this.b = oi5Var;
     }
 
-    @Override // sec
-    public final CharSequence a0() {
-        return ue6.M0(2131749076, null);
-    }
-
-    @Override // sec
-    public final void b0(hdc hdcVar, View view) {
-        int i = hdcVar.d;
-        if (i == 10 || i == 11) {
-            lnd.j.b(i == 10 ? nqa.a : nqa.b);
-            d0();
-        } else if (i == 20 || i == 21) {
-            lnd.k.b(i == 21 ? mqa.b : mqa.a);
-            d0();
-        } else {
-            if (i != 30) {
-                return;
-            }
-            this.e = !this.e;
-            this.simpleActionBar.getDoneButton().a(this.e, true);
+    @Override // android.animation.ValueAnimator.AnimatorUpdateListener
+    public final void onAnimationUpdate(ValueAnimator valueAnimator) {
+        iw1 iw1Var;
+        ru ruVar;
+        byte b = this.a;
+        oi5 oi5Var = this.b;
+        switch (b) {
+            case 0:
+                float floatValue = ((Float) valueAnimator.getAnimatedValue()).floatValue();
+                oi5Var.x = floatValue;
+                oi5Var.e.setTranslationY(floatValue * ol.M(48.0f));
+                oi5Var.e.setPadding(0, 0, 0, (int) (oi5Var.x * ol.M(48.0f)));
+                break;
+            default:
+                float floatValue2 = ((Float) valueAnimator.getAnimatedValue()).floatValue();
+                oi5Var.F = floatValue2;
+                oi5Var.n.setScaleX(ol.S1(0.95f, 1.0f, floatValue2));
+                oi5Var.n.setScaleY(ol.S1(0.95f, 1.0f, oi5Var.F));
+                js1 js1Var = oi5Var.f;
+                if (js1Var != null && (iw1Var = js1Var.a) != null && (ruVar = iw1Var.a4) != null) {
+                    ruVar.setScaleX(ol.S1(1.0f, 0.95f, oi5Var.F));
+                    oi5Var.f.a.a4.setScaleY(ol.S1(1.0f, 0.95f, oi5Var.F));
+                }
+                oi5Var.h.setAlpha(oi5Var.F);
+                break;
         }
-        this.a.g3.O(true);
-    }
-
-    @Override // sec
-    public final boolean c0(hdc hdcVar, View view) {
-        return false;
-    }
-
-    @Override // sec, org.telegram.ui.ActionBar.e
-    public final View createView(Context context) {
-        setHasOwnBackground(true);
-        this.fragmentView = super.createView(context);
-        this.a.x1();
-        this.a.setSectionsDrawBackground(true);
-        d0();
-        return this.fragmentView;
-    }
-
-    public final void d0() {
-        lqa lqaVar = this.simpleActionBar;
-        oqa oqaVar = lqaVar.n;
-        if (oqaVar != null) {
-            lqaVar.removeView(oqaVar);
-            lqaVar.n = null;
-            lqaVar.r();
-            lqaVar.requestLayout();
-        }
-        this.simpleActionBar.C(1, ue6.M0(2131745661, null), null, null).a(this.e, false);
-    }
-
-    @Override // org.telegram.ui.ActionBar.e
-    public final ub9 getListViewForSimpleGlass() {
-        return this.a;
-    }
-
-    @Override // org.telegram.ui.ActionBar.e
-    public final boolean isSupportEdgeToEdge() {
-        return true;
-    }
-
-    @Override // org.telegram.ui.ActionBar.e
-    public final boolean useSimpleActionBar() {
-        return true;
     }
 }

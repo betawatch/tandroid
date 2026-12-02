@@ -1,62 +1,93 @@
 // default package
 
-import android.content.Context;
-import android.view.View;
-import android.widget.FrameLayout;
-import android.widget.HorizontalScrollView;
+import java.util.ArrayList;
 
-/* compiled from: r8-map-id-f62e236920763c998eb624a0ee24bec0d616b5d14d253ce5ce80e1d3a8d76c43 */
+/* compiled from: r8-map-id-a1fbd2bd6d1f506293aad2a8b3024b9d8b92e90e827b38a0958e3a1a37fff2c9 */
 /* loaded from: classes3.dex */
-public final class mn9 extends HorizontalScrollView {
-    public final /* synthetic */ byte a;
-    public final /* synthetic */ FrameLayout b;
+public final class mn9 extends zrb {
+    public final /* synthetic */ wn9 F0;
+    public final /* synthetic */ yn9 G0;
 
-    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
-    public /* synthetic */ mn9(FrameLayout frameLayout, Context context, byte b) {
-        super(context);
-        this.a = b;
-        this.b = frameLayout;
+    public mn9(yn9 yn9Var, wn9 wn9Var) {
+        this.G0 = yn9Var;
+        this.F0 = wn9Var;
     }
 
-    @Override // android.widget.HorizontalScrollView, android.widget.FrameLayout, android.view.View
-    public final void onMeasure(int i, int i2) {
-        switch (this.a) {
-            case 0:
-                int mode = View.MeasureSpec.getMode(i);
-                if (mode != 1073741824) {
-                    super.onMeasure(View.MeasureSpec.makeMeasureSpec(View.MeasureSpec.getSize(i), 0), i2);
-                    int measuredWidth = getMeasuredWidth();
-                    int i3 = ((nn9) this.b).L;
-                    if (mode == Integer.MIN_VALUE) {
-                        i3 = Math.min(i3, View.MeasureSpec.getSize(i));
-                    }
-                    setMeasuredDimension(Math.min(measuredWidth, i3), getMeasuredHeight());
-                    break;
-                } else {
-                    super.onMeasure(i, i2);
-                    break;
-                }
-            default:
-                super.onMeasure(i, i2);
-                break;
+    @Override // lsb
+    public final boolean B() {
+        yn9 yn9Var = this.G0;
+        CharSequence q = yn9Var.v3.q();
+        if (q == null || q.length() == 0) {
+            return true;
         }
+        yn9Var.m5(q);
+        return true;
     }
 
-    @Override // android.view.View
-    public final void onScrollChanged(int i, int i2, int i3, int i4) {
-        grb textSelectionHelper;
-        switch (this.a) {
-            case 1:
-                super.onScrollChanged(i, i2, i3, i4);
-                qm9 qm9Var = ((rq9) this.b).F;
-                if (qm9Var != null && (textSelectionHelper = qm9Var.a.getTextSelectionHelper()) != null && textSelectionHelper.w()) {
-                    textSelectionHelper.v();
-                }
-                invalidate();
-                break;
-            default:
-                super.onScrollChanged(i, i2, i3, i4);
-                break;
+    @Override // lsb
+    public final void C() {
+        yn9 yn9Var = this.G0;
+        CharSequence q = yn9Var.v3.q();
+        if (q != null && q.length() > 0) {
+            yn9Var.m5(q);
         }
+        yn9Var.H2();
+    }
+
+    @Override // zrb, lsb
+    public final void E() {
+        super.E();
+        this.F0.d();
+    }
+
+    @Override // lsb
+    public final void G() {
+        this.G0.j4();
+    }
+
+    @Override // lsb
+    public final boolean I() {
+        if (Z()) {
+            return true;
+        }
+        return this.G0.c5();
+    }
+
+    @Override // lsb
+    public final void J(float f, float f2) {
+        yn9 yn9Var = this.G0;
+        yn9Var.A3 = true;
+        yn9Var.B3 = f;
+        yn9Var.C3 = f2;
+    }
+
+    @Override // lsb
+    public final boolean i() {
+        int size;
+        yn9 yn9Var = this.G0;
+        mn9 mn9Var = yn9Var.v3;
+        ArrayList arrayList = yn9Var.t3;
+        boolean z = false;
+        if (!arrayList.isEmpty() && mn9Var.w() && mn9Var.p0 == 0 && mn9Var.q0 == 0 && mn9Var.r0 <= 0 && mn9Var.s0 == (size = arrayList.size() - 1)) {
+            jl0 jl0Var = (jl0) arrayList.get(size);
+            String l = ur9.n(jl0Var.b) ? wr9.l(ur9.h(jl0Var.b)) : "";
+            boolean z2 = !l.isEmpty();
+            if (mn9Var.t0 == z2) {
+                if (mn9Var.u0 >= (z2 ? l.length() : ur9.y(jl0Var.b).length())) {
+                    z = true;
+                }
+            }
+        }
+        return !z;
+    }
+
+    @Override // lsb
+    public final int n() {
+        return this.G0.getPaddingBottom();
+    }
+
+    @Override // lsb
+    public final int o() {
+        return this.G0.getPaddingTop();
     }
 }

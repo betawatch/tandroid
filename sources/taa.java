@@ -1,36 +1,31 @@
 // default package
 
-import java.util.List;
+import org.telegram.tgnet.tl.TL_update;
 
-/* compiled from: r8-map-id-f62e236920763c998eb624a0ee24bec0d616b5d14d253ce5ce80e1d3a8d76c43 */
+/* compiled from: r8-map-id-a1fbd2bd6d1f506293aad2a8b3024b9d8b92e90e827b38a0958e3a1a37fff2c9 */
 /* loaded from: classes.dex */
 public final /* synthetic */ class taa implements Runnable {
     public final /* synthetic */ byte a;
-    public final /* synthetic */ oca b;
-    public final /* synthetic */ String c;
-    public final /* synthetic */ List d;
+    public final /* synthetic */ dda b;
+    public final /* synthetic */ TL_update.TL_updateNewChannelMessage c;
 
-    public /* synthetic */ taa(oca ocaVar, String str, List list, byte b) {
+    public /* synthetic */ taa(dda ddaVar, TL_update.TL_updateNewChannelMessage tL_updateNewChannelMessage, byte b) {
         this.a = b;
-        this.b = ocaVar;
-        this.c = str;
-        this.d = list;
+        this.b = ddaVar;
+        this.c = tL_updateNewChannelMessage;
     }
 
     @Override // java.lang.Runnable
     public final void run() {
         byte b = this.a;
-        List list = this.d;
-        String str = this.c;
-        oca ocaVar = this.b;
+        TL_update.TL_updateNewChannelMessage tL_updateNewChannelMessage = this.c;
+        dda ddaVar = this.b;
         switch (b) {
             case 0:
-                ocaVar.r.remove(str);
-                list.remove(str);
+                ddaVar.getMessagesController().U3(tL_updateNewChannelMessage.pts, tL_updateNewChannelMessage.pts_count, tL_updateNewChannelMessage.message.peer_id.channel_id);
                 break;
             default:
-                ocaVar.r.remove(str);
-                list.remove(str);
+                ddaVar.getMessagesController().U3(tL_updateNewChannelMessage.pts, tL_updateNewChannelMessage.pts_count, tL_updateNewChannelMessage.message.peer_id.channel_id);
                 break;
         }
     }

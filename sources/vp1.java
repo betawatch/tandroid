@@ -1,44 +1,88 @@
 // default package
 
-import org.telegram.tgnet.TLRPC;
-import org.telegram.ui.Components.UndoView;
+import android.content.Intent;
+import android.net.Uri;
+import android.view.View;
+import org.telegram.messenger.a;
 
-/* compiled from: r8-map-id-f62e236920763c998eb624a0ee24bec0d616b5d14d253ce5ce80e1d3a8d76c43 */
+/* compiled from: r8-map-id-a1fbd2bd6d1f506293aad2a8b3024b9d8b92e90e827b38a0958e3a1a37fff2c9 */
 /* loaded from: classes2.dex */
-public final class vp1 implements j70 {
-    public final /* synthetic */ ov1 a;
+public final /* synthetic */ class vp1 implements gj8, lw7, md {
+    public final /* synthetic */ byte a;
+    public final /* synthetic */ bw1 b;
 
-    public vp1(ov1 ov1Var) {
-        this.a = ov1Var;
+    public /* synthetic */ vp1(bw1 bw1Var, byte b) {
+        this.a = b;
+        this.b = bw1Var;
     }
 
-    @Override // j70
-    public final void E(int i, int i2) {
-        ov1 ov1Var = this.a;
-        ov1Var.getMessagesController().V4(i, ov1Var.l6);
-        if (ov1Var.t8 == null && ov1Var.s8 == null) {
-            return;
-        }
-        ov1Var.i6();
-        UndoView undoView = ov1Var.N3;
-        if (undoView == null) {
-            return;
-        }
-        long j = ov1Var.l6;
-        TLRPC.User user = ov1Var.f;
-        TLRPC.UserFull userFull = ov1Var.t8;
-        undoView.k(j, i2, user, Integer.valueOf(userFull != null ? userFull.ttl_period : ov1Var.s8.ttl_period), null, null);
+    @Override // gj8
+    public final void a(float[] fArr) {
+        bw1 bw1Var = this.b;
+        fArr[1] = bw1Var.A0.getBottom() - bw1Var.ab;
+        fArr[0] = (bw1Var.A0.getTop() + bw1Var.R9) - ol.M(4.0f);
     }
 
-    @Override // j70
-    public final void dismiss() {
-        m8 m8Var = this.a.i9;
-        if (m8Var != null) {
-            m8Var.dismiss();
+    @Override // md
+    public final void n(pd pdVar, int i) {
+        byte b = this.a;
+        bw1 bw1Var = this.b;
+        switch (b) {
+            case 2:
+                try {
+                    Intent intent = new Intent("android.settings.APPLICATION_DETAILS_SETTINGS");
+                    intent.setData(Uri.parse("package:" + a.b.getPackageName()));
+                    bw1Var.getParentActivity().startActivity(intent);
+                    break;
+                } catch (Exception e) {
+                    ve4.g(e, true);
+                    return;
+                }
+            case 3:
+                ss1 ss1Var = bw1Var.E0;
+                if (ss1Var != null) {
+                    ss1Var.callOnClick();
+                    break;
+                }
+                break;
+            case 4:
+                bw1Var.finishFragment();
+                break;
+            default:
+                bw1Var.presentFragment(new pdc(6, null));
+                break;
         }
     }
 
-    @Override // j70
-    public final void G() {
+    @Override // lw7
+    public final e9d p0(View view, e9d e9dVar) {
+        bw1 bw1Var = this.b;
+        e9d Q6 = bw1Var.Q6(e9dVar);
+        fu5 I0 = ol.I0(Q6, false);
+        int i = I0.a;
+        int i2 = I0.c;
+        if (bw1Var.Gb != i || bw1Var.Hb != i2) {
+            bw1Var.Gb = i;
+            bw1Var.Hb = i2;
+            bw1Var.m1.requestLayout();
+        }
+        bw1Var.w.j(Q6);
+        gd gdVar = bw1Var.Z3;
+        if (gdVar != null) {
+            gdVar.setPadding(i, 0, i2, 0);
+        }
+        bw1Var.z5();
+        bw1Var.D5();
+        bw1Var.O7();
+        boolean p = Q6.a.p(8);
+        if (bw1Var.Fb != p) {
+            bw1Var.Fb = p;
+            bw1Var.m1.S();
+        }
+        is1 is1Var = bw1Var.F1;
+        if (is1Var != null) {
+            knc.b(is1Var, Q6);
+        }
+        return e9d.b;
     }
 }

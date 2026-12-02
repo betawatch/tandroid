@@ -1,29 +1,17 @@
 // default package
 
-import android.util.SparseArray;
+import org.telegram.tgnet.TLRPC;
 
-/* compiled from: r8-map-id-f62e236920763c998eb624a0ee24bec0d616b5d14d253ce5ce80e1d3a8d76c43 */
-/* loaded from: classes.dex */
+/* compiled from: r8-map-id-a1fbd2bd6d1f506293aad2a8b3024b9d8b92e90e827b38a0958e3a1a37fff2c9 */
+/* loaded from: classes2.dex */
 public final class mj7 {
-    public final SparseArray a;
-    public yy3 b;
+    public final long a;
+    public final TLRPC.TL_messageReactions b;
+    public final TLRPC.TL_messageReactions c;
 
-    public mj7(int i) {
-        this.a = new SparseArray(i);
-    }
-
-    public final void a(yy3 yy3Var, int i, int i2) {
-        int a = yy3Var.a(i);
-        SparseArray sparseArray = this.a;
-        mj7 mj7Var = (mj7) sparseArray.get(a);
-        if (mj7Var == null) {
-            mj7Var = new mj7(1);
-            sparseArray.put(yy3Var.a(i), mj7Var);
-        }
-        if (i2 > i) {
-            mj7Var.a(yy3Var, i + 1, i2);
-        } else {
-            mj7Var.b = yy3Var;
-        }
+    public mj7(long j, TLRPC.Message message, TLRPC.Message message2) {
+        this.a = t87.Q1(j, message2);
+        this.b = message.reactions;
+        this.c = message2.reactions;
     }
 }

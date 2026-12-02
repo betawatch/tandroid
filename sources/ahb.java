@@ -1,35 +1,15 @@
 // default package
 
-import android.animation.Animator;
-import android.animation.AnimatorListenerAdapter;
+import android.content.Context;
 
-/* compiled from: r8-map-id-f62e236920763c998eb624a0ee24bec0d616b5d14d253ce5ce80e1d3a8d76c43 */
+/* compiled from: r8-map-id-a1fbd2bd6d1f506293aad2a8b3024b9d8b92e90e827b38a0958e3a1a37fff2c9 */
 /* loaded from: classes3.dex */
-public final class ahb extends AnimatorListenerAdapter {
-    public final /* synthetic */ byte a;
-    public final /* synthetic */ chb b;
+public final class ahb extends p53 {
+    public final /* synthetic */ ohb G;
 
-    public /* synthetic */ ahb(chb chbVar, byte b) {
-        this.a = b;
-        this.b = chbVar;
-    }
-
-    @Override // android.animation.AnimatorListenerAdapter, android.animation.Animator.AnimatorListener
-    public final void onAnimationEnd(Animator animator) {
-        byte b = this.a;
-        chb chbVar = this.b;
-        switch (b) {
-            case 0:
-                ohb ohbVar = chbVar.y0;
-                ohbVar.Y = 0.0f;
-                ohbVar.V();
-                break;
-            default:
-                ohb ohbVar2 = chbVar.y0;
-                ohbVar2.X = 0.0f;
-                ohbVar2.a0 = 0.0f;
-                ohbVar2.V();
-                break;
-        }
+    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
+    public ahb(ohb ohbVar, Context context, dhb dhbVar) {
+        super(context, dhbVar);
+        this.G = ohbVar;
     }
 }

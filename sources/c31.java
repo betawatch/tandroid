@@ -1,49 +1,151 @@
 // default package
 
-import android.content.Context;
+import android.app.Activity;
 import android.graphics.Typeface;
-import android.widget.LinearLayout;
+import org.telegram.tgnet.TLObject;
+import org.telegram.tgnet.TLRPC;
+import org.telegram.tgnet.tl.TL_stars;
+import org.telegram.ui.ActionBar.e;
+import org.telegram.ui.LaunchActivity;
+import org.telegram.ui.Wallet.c;
 
-/* compiled from: r8-map-id-f62e236920763c998eb624a0ee24bec0d616b5d14d253ce5ce80e1d3a8d76c43 */
+/* compiled from: r8-map-id-a1fbd2bd6d1f506293aad2a8b3024b9d8b92e90e827b38a0958e3a1a37fff2c9 */
 /* loaded from: classes2.dex */
-public final class c31 extends c21 {
-    public final ne0 a;
-    public final t96 b;
-    public final t96 c;
+public final /* synthetic */ class c31 implements Runnable {
+    public final /* synthetic */ byte a = 1;
+    public final /* synthetic */ int b;
+    public final /* synthetic */ int c;
+    public final /* synthetic */ boolean d;
+    public final /* synthetic */ Object e;
+    public final /* synthetic */ Object f;
 
-    public c31(Context context, atb atbVar) {
-        super(context, atbVar);
-        int i = etb.yj;
-        getThemedColor(i);
-        setBackground(getThemedColor(etb.wj));
-        ne0 ne0Var = new ne0(context);
-        this.a = ne0Var;
-        addView(ne0Var, vxe.i(32.0f, 32.0f, 8388627, 12.0f, 0.0f, 12.0f, 0.0f));
-        getThemedColor(i);
-        int i2 = etb.xj;
-        getThemedColor(i2);
-        LinearLayout linearLayout = new LinearLayout(context);
-        linearLayout.setOrientation(1);
-        addView(linearLayout, vxe.i(-2.0f, -2.0f, 8388627, 52.0f, 8.0f, 8.0f, 8.0f));
-        t96 t96Var = new t96(context, null);
-        this.b = t96Var;
-        t96Var.setPadding(gl.M(4.0f), 0, gl.M(4.0f), 0);
-        cub.X(t96Var, i, atbVar);
-        t96Var.setTextSize(1, 14.0f);
-        t96Var.setTypeface(gl.o());
-        linearLayout.addView(t96Var);
-        t96 t96Var2 = new t96(context, null);
-        this.c = t96Var2;
-        t96Var2.setPadding(gl.M(4.0f), 0, gl.M(4.0f), 0);
-        cub.X(t96Var2, i, atbVar);
-        cub.G(t96Var2, i2, atbVar);
-        t96Var2.setTypeface(Typeface.SANS_SERIF);
-        t96Var2.setTextSize(1, 13.0f);
-        linearLayout.addView(t96Var2);
+    public /* synthetic */ c31(d31 d31Var, fa9 fa9Var, boolean z, int i, int i2) {
+        this.e = d31Var;
+        this.f = fa9Var;
+        this.d = z;
+        this.b = i;
+        this.c = i2;
     }
 
-    @Override // l21
-    public CharSequence getAccessibilityText() {
-        return ((Object) this.b.getText()) + ".\n" + ((Object) this.c.getText());
+    /* JADX WARN: Code restructure failed: missing block: B:20:0x00e4, code lost:
+    
+        if (android.text.TextUtils.isEmpty(r0) != false) goto L19;
+     */
+    @Override // java.lang.Runnable
+    /*
+        Code decompiled incorrectly, please refer to instructions dump.
+    */
+    public final void run() {
+        TLRPC.Document e;
+        byte b = this.a;
+        r2 = null;
+        TL_stars.TL_starGiftUnique tL_starGiftUnique = null;
+        boolean z = this.d;
+        int i = this.c;
+        int i2 = this.b;
+        Object obj = this.f;
+        Object obj2 = this.e;
+        byte b2 = 1;
+        switch (b) {
+            case 0:
+                d31 d31Var = (d31) obj2;
+                fa9 fa9Var = (fa9) obj;
+                e Q = LaunchActivity.Q();
+                long j = fa9Var.g;
+                int i3 = ygc.t0;
+                if (j == 0) {
+                    TLRPC.TL_availableReaction tL_availableReaction = (TLRPC.TL_availableReaction) hw6.d0(i3).r.get(fa9Var.f);
+                    if (tL_availableReaction != null) {
+                        e = tL_availableReaction.activate_animation;
+                    }
+                } else {
+                    e = dm.e(i3, j);
+                }
+                if (e != null && Q != null) {
+                    b41.b0(Q).y(d31Var.a.h, e, z ? new nt(i2, i, Q, b2) : null).k(true);
+                    break;
+                }
+                break;
+            case 1:
+                bw1 bw1Var = (bw1) obj2;
+                r99 r99Var = (r99) obj;
+                m8 m8Var = bw1Var.i9;
+                if (m8Var != null && bw1Var.fragmentView != null && !m8Var.isShowing()) {
+                    Activity parentActivity = bw1Var.getParentActivity();
+                    Typeface typeface = ol.a;
+                    if (parentActivity != null && !parentActivity.isDestroyed() && !parentActivity.isFinishing()) {
+                        bw1Var.i9.showAtLocation(bw1Var.A0, 51, i2, i);
+                        bw1Var.m8(bw1Var.i9);
+                        if (z && r99Var != null) {
+                            r99Var.p(true);
+                        }
+                        ol.e3(new ho1(bw1Var, (byte) 16), 420L);
+                        break;
+                    }
+                }
+                break;
+            case 2:
+                TLObject tLObject = (TLObject) obj2;
+                String str = (String) obj;
+                if (tLObject instanceof TL_stars.TL_payments_uniqueStarGift) {
+                    TL_stars.TL_payments_uniqueStarGift tL_payments_uniqueStarGift = (TL_stars.TL_payments_uniqueStarGift) tLObject;
+                    zg7.s1(i2).i4(tL_payments_uniqueStarGift.users, false);
+                    zg7.s1(i2).b4(tL_payments_uniqueStarGift.chats, false);
+                    TL_stars.StarGift starGift = tL_payments_uniqueStarGift.gift;
+                    if (starGift instanceof TL_stars.TL_starGiftUnique) {
+                        tL_starGiftUnique = (TL_stars.TL_starGiftUnique) starGift;
+                    }
+                }
+                if (tL_starGiftUnique != null) {
+                    String str2 = tL_starGiftUnique.owner_address;
+                    if (!z) {
+                        break;
+                    } else if (c.b(str2, c.D(i2).y())) {
+                        c.D(i2).B().i(tL_starGiftUnique);
+                        c3b.v(i2, false).b0(tL_starGiftUnique);
+                        c3b.v(i2, false).M(ygc.h(i2).e());
+                        break;
+                    }
+                }
+                int i4 = i + 1;
+                if (i4 < gy7.c.length) {
+                    ol.e3(new op1(i2, i4, str, z), r0[i4]);
+                    break;
+                }
+                break;
+            default:
+                dda ddaVar = (dda) obj2;
+                TLRPC.Message message = (TLRPC.Message) obj;
+                ddaVar.getMediaDataController().x0(message.dialog_id);
+                ddaVar.getNotificationCenter().k(21, Integer.valueOf(i2), Integer.valueOf(message.id), message, Long.valueOf(message.dialog_id), 0L, Integer.valueOf(i), Boolean.valueOf(z));
+                ddaVar.getNotificationCenter().k(22, Integer.valueOf(i2), Integer.valueOf(message.id), message, Long.valueOf(message.dialog_id), 0L, Integer.valueOf(i), Boolean.valueOf(z));
+                ddaVar.c0(i2);
+                ddaVar.h0(i2, z);
+                break;
+        }
+    }
+
+    public /* synthetic */ c31(bw1 bw1Var, int i, int i2, boolean z, r99 r99Var) {
+        this.e = bw1Var;
+        this.b = i;
+        this.c = i2;
+        this.d = z;
+        this.f = r99Var;
+    }
+
+    public /* synthetic */ c31(dda ddaVar, TLRPC.Message message, int i, int i2, boolean z) {
+        this.e = ddaVar;
+        this.f = message;
+        this.b = i;
+        this.c = i2;
+        this.d = z;
+    }
+
+    public /* synthetic */ c31(TLObject tLObject, int i, boolean z, int i2, String str) {
+        this.e = tLObject;
+        this.b = i;
+        this.d = z;
+        this.c = i2;
+        this.f = str;
     }
 }

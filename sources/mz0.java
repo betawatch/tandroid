@@ -1,35 +1,29 @@
 // default package
 
-import android.support.v4.media.session.MediaSessionCompat$Token;
+import java.lang.reflect.InvocationHandler;
+import java.lang.reflect.InvocationTargetException;
+import java.lang.reflect.Method;
+import org.chromium.support_lib_boundary.FeatureFlagHolderBoundaryInterface;
 
-/* compiled from: r8-map-id-f62e236920763c998eb624a0ee24bec0d616b5d14d253ce5ce80e1d3a8d76c43 */
+/* compiled from: r8-map-id-a1fbd2bd6d1f506293aad2a8b3024b9d8b92e90e827b38a0958e3a1a37fff2c9 */
 /* loaded from: classes.dex */
-public final class mz0 {
-    public final boolean a;
-    public final int b;
-    public boolean c;
-    public boolean d;
-    public final Object e;
-    public final Object f;
-    public final Object g;
+public final class mz0 implements InvocationHandler {
+    public final FeatureFlagHolderBoundaryInterface a;
 
-    public mz0(vpb vpbVar, int i, mz0 mz0Var, uf3 uf3Var, boolean z) {
-        this.c = true;
-        this.d = false;
-        this.e = vpbVar;
-        this.b = i;
-        this.a = z;
-        this.f = mz0Var;
-        this.g = uf3Var;
+    public mz0(FeatureFlagHolderBoundaryInterface featureFlagHolderBoundaryInterface) {
+        this.a = featureFlagHolderBoundaryInterface;
     }
 
-    public mz0(boolean z, int i, String str, String str2, MediaSessionCompat$Token mediaSessionCompat$Token, boolean z2, boolean z3) {
-        this.a = z;
-        this.b = i;
-        this.f = str;
-        this.g = str2;
-        this.e = mediaSessionCompat$Token;
-        this.c = z2;
-        this.d = z3;
+    @Override // java.lang.reflect.InvocationHandler
+    public final Object invoke(Object obj, Method method, Object[] objArr) {
+        FeatureFlagHolderBoundaryInterface featureFlagHolderBoundaryInterface = this.a;
+        try {
+            return Class.forName(method.getDeclaringClass().getName(), true, featureFlagHolderBoundaryInterface.getClass().getClassLoader()).getDeclaredMethod(method.getName(), method.getParameterTypes()).invoke(featureFlagHolderBoundaryInterface, objArr);
+        } catch (InvocationTargetException e) {
+            throw e.getTargetException();
+        } catch (ReflectiveOperationException e2) {
+            dx9.f("Reflection failed for method ", method, e2);
+            return null;
+        }
     }
 }

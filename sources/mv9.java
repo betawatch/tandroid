@@ -1,38 +1,23 @@
 // default package
 
-import android.view.KeyEvent;
-import android.view.View;
-import android.widget.TextView;
+import java.util.ArrayList;
 
-/* compiled from: r8-map-id-f62e236920763c998eb624a0ee24bec0d616b5d14d253ce5ce80e1d3a8d76c43 */
-/* loaded from: classes2.dex */
-public final /* synthetic */ class mv9 implements TextView.OnEditorActionListener {
-    public final /* synthetic */ byte a;
-    public final /* synthetic */ hd b;
+/* compiled from: r8-map-id-a1fbd2bd6d1f506293aad2a8b3024b9d8b92e90e827b38a0958e3a1a37fff2c9 */
+/* loaded from: classes.dex */
+public final class mv9 implements vw9 {
+    public final /* synthetic */ nv9 a;
 
-    public /* synthetic */ mv9(hd hdVar, byte b) {
-        this.a = b;
-        this.b = hdVar;
+    public mv9(nv9 nv9Var) {
+        this.a = nv9Var;
     }
 
-    @Override // android.widget.TextView.OnEditorActionListener
-    public final boolean onEditorAction(TextView textView, int i, KeyEvent keyEvent) {
-        byte b = this.a;
-        hd hdVar = this.b;
-        switch (b) {
-            case 0:
-                gl.u1(textView);
-                View c = hdVar.c(-1);
-                if (c != null) {
-                    c.callOnClick();
-                }
-                return false;
-            default:
-                if (i != 6) {
-                    return false;
-                }
-                hdVar.c(-1).callOnClick();
-                return true;
-        }
+    @Override // vw9
+    public final void onRejoinRequested() {
+        ol.d3(new ua9(this, (byte) 23));
+    }
+
+    @Override // vw9
+    public final void onStreamChannels(ArrayList arrayList) {
+        ol.d3(new ap9(this, arrayList, (byte) 13));
     }
 }

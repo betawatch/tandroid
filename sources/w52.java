@@ -1,64 +1,28 @@
 // default package
 
-import android.view.View;
-import java.util.ArrayList;
-import org.telegram.ui.Components.ChatAttachAlertPhotoLayout;
+import android.location.Location;
 
-/* compiled from: r8-map-id-f62e236920763c998eb624a0ee24bec0d616b5d14d253ce5ce80e1d3a8d76c43 */
+/* compiled from: r8-map-id-a1fbd2bd6d1f506293aad2a8b3024b9d8b92e90e827b38a0958e3a1a37fff2c9 */
 /* loaded from: classes2.dex */
-public final /* synthetic */ class w52 implements su2 {
+public final /* synthetic */ class w52 implements lv2 {
     public final /* synthetic */ byte a;
-    public final /* synthetic */ Object b;
-    public final /* synthetic */ boolean c;
+    public final /* synthetic */ c62 b;
 
-    public /* synthetic */ w52(byte b, Object obj, boolean z) {
+    public /* synthetic */ w52(c62 c62Var, byte b) {
         this.a = b;
-        this.b = obj;
-        this.c = z;
+        this.b = c62Var;
     }
 
-    @Override // su2
+    @Override // lv2
     public final void accept(Object obj) {
         byte b = this.a;
-        boolean z = false;
-        boolean z2 = this.c;
-        Object obj2 = this.b;
+        c62 c62Var = this.b;
         switch (b) {
             case 0:
-                ArrayList arrayList = (ArrayList) obj2;
-                View view = (View) obj;
-                boolean z3 = ChatAttachAlertPhotoLayout.J1;
-                if (view instanceof nc8) {
-                    nc8 nc8Var = (nc8) view;
-                    rr6 photoEntry = nc8Var.getPhotoEntry();
-                    if (photoEntry != null && arrayList.contains(Integer.valueOf(photoEntry.C)) && z2) {
-                        z = true;
-                    }
-                    nc8Var.setHasSpoiler(z);
-                    break;
-                }
-                break;
-            case 1:
-                ArrayList arrayList2 = (ArrayList) obj2;
-                View view2 = (View) obj;
-                boolean z4 = ChatAttachAlertPhotoLayout.J1;
-                if (view2 instanceof nc8) {
-                    nc8 nc8Var2 = (nc8) view2;
-                    rr6 photoEntry2 = nc8Var2.getPhotoEntry();
-                    if (photoEntry2 != null && arrayList2.contains(Integer.valueOf(photoEntry2.C)) && z2) {
-                        z = true;
-                    }
-                    nc8Var2.setHighQuality(z);
-                    break;
-                }
+                c62Var.h0((h45) obj);
                 break;
             default:
-                Float f = (Float) obj;
-                d21 d21Var = ((y11) obj2).b.q;
-                if (d21Var != null && !z2) {
-                    d21Var.b(r4.e.getHeight() - f.floatValue());
-                    break;
-                }
+                c62Var.o0((Location) obj);
                 break;
         }
     }

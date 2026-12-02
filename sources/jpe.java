@@ -1,104 +1,19 @@
 // default package
 
-import android.net.Uri;
-import android.os.Build;
-import android.os.SystemClock;
-import java.io.IOException;
-import java.util.Collections;
-import java.util.List;
-import java.util.Map;
-
-/* compiled from: r8-map-id-f62e236920763c998eb624a0ee24bec0d616b5d14d253ce5ce80e1d3a8d76c43 */
+/* compiled from: r8-map-id-a1fbd2bd6d1f506293aad2a8b3024b9d8b92e90e827b38a0958e3a1a37fff2c9 */
 /* loaded from: classes.dex */
-public abstract class jpe {
-    public static rv6 a(n83 n83Var, String str, byte[] bArr, Map map) {
-        Throwable th;
-        Throwable th2;
-        Map map2;
-        List list;
-        byte[] b;
-        t83 t83Var;
-        b7b b7bVar = new b7b(n83Var);
-        Map map3 = Collections.EMPTY_MAP;
-        Uri parse = Uri.parse(str);
-        y1f.l(parse, "The uri must be set.");
-        t83 t83Var2 = new t83(parse, 2, bArr, map, 0L, -1L, null, 1);
-        int i = 0;
-        t83 t83Var3 = t83Var2;
-        while (true) {
-            try {
-                r83 r83Var = new r83(b7bVar, t83Var3);
-                try {
-                    b = v51.b(r83Var);
-                    t83Var = t83Var2;
-                } catch (nl5 e) {
-                    e = e;
-                }
-                try {
-                    nd6 nd6Var = new nd6(-1L, t83Var, SystemClock.elapsedRealtime());
-                    nd6Var.d = b7bVar.c;
-                    nd6Var.e = b7bVar.d;
-                    nd6Var.g = b.length;
-                    od6 od6Var = new od6(nd6Var);
-                    jl4 jl4Var = new jl4(b);
-                    jl4Var.c = od6Var;
-                    rv6 rv6Var = new rv6(jl4Var);
-                    String str2 = mhc.a;
-                    try {
-                        r83Var.close();
-                    } catch (IOException unused) {
-                    }
-                    return rv6Var;
-                } catch (nl5 e2) {
-                    e = e2;
-                    t83Var2 = t83Var;
-                    try {
-                        int i2 = e.c;
-                        String str3 = null;
-                        if ((i2 == 307 || i2 == 308) && i < 5 && (map2 = e.d) != null && (list = (List) map2.get("Location")) != null && !list.isEmpty()) {
-                            str3 = (String) list.get(0);
-                        }
-                        if (str3 == null) {
-                            throw e;
-                        }
-                        i++;
-                        s83 a = t83Var3.a();
-                        a.a = Uri.parse(str3);
-                        t83Var3 = a.a();
-                        String str4 = mhc.a;
-                        try {
-                            r83Var.close();
-                        } catch (IOException unused2) {
-                        }
-                    } catch (Throwable th3) {
-                        th = th3;
-                        th2 = th;
-                        String str5 = mhc.a;
-                        try {
-                            r83Var.close();
-                            throw th2;
-                        } catch (IOException unused3) {
-                            throw th2;
-                        }
-                    }
-                } catch (Throwable th4) {
-                    th = th4;
-                    th2 = th;
-                    String str52 = mhc.a;
-                    r83Var.close();
-                    throw th2;
-                }
-            } catch (Exception e3) {
-                throw new sv6(t83Var2, b7bVar.c, b7bVar.a.getResponseHeaders(), b7bVar.b, e3);
-            }
+public final class jpe implements xv7 {
+    public static final jpe a = new jpe();
+
+    static {
+        utb.y(utb.p(qtd.class, utb.t(utb.p(qtd.class, new lrd(1)), 2)));
+    }
+
+    @Override // o54
+    public final /* synthetic */ void a(Object obj, Object obj2) {
+        if (obj != null) {
+            throw new ClassCastException();
         }
-    }
-
-    public static boolean b(Throwable th) {
-        return Build.VERSION.SDK_INT == 34 && (th instanceof NoSuchMethodError) && th.getMessage() != null && th.getMessage().contains("Landroid/media/NotProvisionedException;.<init>(");
-    }
-
-    public static boolean c(Throwable th) {
-        return Build.VERSION.SDK_INT == 34 && (th instanceof NoSuchMethodError) && th.getMessage() != null && th.getMessage().contains("Landroid/media/ResourceBusyException;.<init>(");
+        throw null;
     }
 }

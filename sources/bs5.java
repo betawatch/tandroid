@@ -1,25 +1,52 @@
 // default package
 
-import android.os.Bundle;
-import android.os.Parcel;
-import android.os.Parcelable;
+import java.util.Arrays;
+import java.util.Collection;
+import java.util.Iterator;
 
-/* compiled from: r8-map-id-f62e236920763c998eb624a0ee24bec0d616b5d14d253ce5ce80e1d3a8d76c43 */
+/* compiled from: r8-map-id-a1fbd2bd6d1f506293aad2a8b3024b9d8b92e90e827b38a0958e3a1a37fff2c9 */
 /* loaded from: classes.dex */
-public final class bs5 extends c4 {
-    public static final Parcelable.Creator<bs5> CREATOR = new s31((byte) 22);
-    public final Bundle a;
+public abstract class bs5 extends cs5 {
+    public Object[] a;
+    public int b;
+    public boolean c;
 
-    public bs5(Bundle bundle) {
-        bundle.getClass();
-        this.a = bundle;
+    public bs5(int i) {
+        f3e.b(i, "initialCapacity");
+        this.a = new Object[i];
+        this.b = 0;
     }
 
-    @Override // android.os.Parcelable
-    public final void writeToParcel(Parcel parcel, int i) {
-        parcel.getClass();
-        int r = y3f.r(parcel, 20293);
-        y3f.b(parcel, 1, this.a);
-        y3f.s(parcel, r);
+    public final void c(Object obj) {
+        obj.getClass();
+        e(1);
+        Object[] objArr = this.a;
+        int i = this.b;
+        this.b = i + 1;
+        objArr[i] = obj;
+    }
+
+    public final void d(Iterable iterable) {
+        if (iterable instanceof Collection) {
+            Collection collection = (Collection) iterable;
+            e(collection.size());
+            if (collection instanceof ds5) {
+                this.b = ((ds5) collection).i(this.b, this.a);
+                return;
+            }
+        }
+        Iterator it = iterable.iterator();
+        while (it.hasNext()) {
+            a(it.next());
+        }
+    }
+
+    public final void e(int i) {
+        Object[] objArr = this.a;
+        int b = cs5.b(objArr.length, this.b + i);
+        if (b > objArr.length || this.c) {
+            this.a = Arrays.copyOf(this.a, b);
+            this.c = false;
+        }
     }
 }

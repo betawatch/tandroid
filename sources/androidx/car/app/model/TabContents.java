@@ -2,11 +2,11 @@ package androidx.car.app.model;
 
 import j$.util.Objects;
 
-/* compiled from: r8-map-id-f62e236920763c998eb624a0ee24bec0d616b5d14d253ce5ce80e1d3a8d76c43 */
+/* compiled from: r8-map-id-a1fbd2bd6d1f506293aad2a8b3024b9d8b92e90e827b38a0958e3a1a37fff2c9 */
 /* loaded from: classes.dex */
 public class TabContents {
     public static final String CONTENT_ID = "TAB_CONTENTS_CONTENT_ID";
-    private final ppb mTemplate;
+    private final iqb mTemplate;
 
     private TabContents() {
         this.mTemplate = null;
@@ -26,10 +26,10 @@ public class TabContents {
         return CONTENT_ID;
     }
 
-    public ppb getTemplate() {
-        ppb ppbVar = this.mTemplate;
-        Objects.requireNonNull(ppbVar);
-        return ppbVar;
+    public iqb getTemplate() {
+        iqb iqbVar = this.mTemplate;
+        Objects.requireNonNull(iqbVar);
+        return iqbVar;
     }
 
     public int hashCode() {
@@ -40,7 +40,7 @@ public class TabContents {
         return "[template: " + this.mTemplate + "]";
     }
 
-    public TabContents(zmb zmbVar) {
+    public TabContents(snb snbVar) {
         throw null;
     }
 }

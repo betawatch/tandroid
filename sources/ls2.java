@@ -1,45 +1,39 @@
 // default package
 
-import android.util.SparseArray;
-import j$.util.Objects;
-import java.util.ArrayList;
-import org.telegram.messenger.Utilities;
+import android.os.StrictMode;
+import com.google.firebase.concurrent.ExecutorsRegistrar;
+import java.util.Collections;
+import java.util.concurrent.Executors;
+import java.util.concurrent.ScheduledExecutorService;
 
-/* compiled from: r8-map-id-f62e236920763c998eb624a0ee24bec0d616b5d14d253ce5ce80e1d3a8d76c43 */
-/* loaded from: classes2.dex */
-public final class ls2 {
-    public static final SparseArray e = new SparseArray();
-    public static final ArrayList f = new ArrayList();
-    public final int a;
-    public final boolean b;
-    public final int c;
-    public final boolean d;
+/* compiled from: r8-map-id-a1fbd2bd6d1f506293aad2a8b3024b9d8b92e90e827b38a0958e3a1a37fff2c9 */
+/* loaded from: classes.dex */
+public final /* synthetic */ class ls2 implements f29 {
+    public final /* synthetic */ byte a;
 
-    /* JADX WARN: Multi-variable type inference failed */
-    public ls2(int i, int i2) {
-        if (i == -2) {
-            this.d = true;
-            i = -1;
-        }
-        this.a = i;
-        Integer valueOf = Integer.valueOf(i);
-        this.b = i2;
-        this.c = Objects.hash(0, valueOf, Integer.valueOf(i2));
+    public /* synthetic */ ls2(byte b) {
+        this.a = b;
     }
 
-    public final void a() {
-        if (e.indexOfKey(this.c) >= 0) {
-            return;
+    @Override // f29
+    public final Object get() {
+        switch (this.a) {
+            case 0:
+                return Collections.EMPTY_SET;
+            case 1:
+                return ExecutorsRegistrar.a();
+            case 2:
+                f66 f66Var = ExecutorsRegistrar.a;
+                return new ag3(Executors.newFixedThreadPool(Math.max(2, Runtime.getRuntime().availableProcessors()), new p73("Firebase Lite", 0, new StrictMode.ThreadPolicy.Builder().detectAll().penaltyLog().build())), (ScheduledExecutorService) ExecutorsRegistrar.d.get());
+            case 3:
+                f66 f66Var2 = ExecutorsRegistrar.a;
+                return new ag3(Executors.newCachedThreadPool(new p73("Firebase Blocking", 11, null)), (ScheduledExecutorService) ExecutorsRegistrar.d.get());
+            case 4:
+                f66 f66Var3 = ExecutorsRegistrar.a;
+                return Executors.newSingleThreadScheduledExecutor(new p73("Firebase Scheduler", 0, null));
+            case 5:
+            default:
+                return null;
         }
-        ArrayList arrayList = f;
-        if (arrayList.contains(Integer.valueOf(this.c))) {
-            return;
-        }
-        arrayList.add(Integer.valueOf(this.c));
-        Utilities.e.c(new od2(this, (byte) 16));
-    }
-
-    public final int hashCode() {
-        return this.c;
     }
 }

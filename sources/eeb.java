@@ -1,85 +1,47 @@
 // default package
 
+import android.graphics.Insets;
+import android.graphics.Rect;
+import android.os.Build;
 import android.view.View;
-import android.view.ViewGroup;
-import org.telegram.tgnet.TLRPC;
+import android.view.WindowInsets;
 
-/* compiled from: r8-map-id-f62e236920763c998eb624a0ee24bec0d616b5d14d253ce5ce80e1d3a8d76c43 */
-/* loaded from: classes3.dex */
-public final class eeb extends tb9 {
-    public final /* synthetic */ feb c;
+/* compiled from: r8-map-id-a1fbd2bd6d1f506293aad2a8b3024b9d8b92e90e827b38a0958e3a1a37fff2c9 */
+/* loaded from: classes2.dex */
+public final class eeb implements View.OnApplyWindowInsetsListener {
+    public final /* synthetic */ feb a;
 
     public eeb(feb febVar) {
-        this.c = febVar;
+        this.a = febVar;
     }
 
-    @Override // tb9
-    public final boolean D(zc9 zc9Var) {
-        return zc9Var.f == 2;
-    }
-
-    @Override // cc9
-    public final int b() {
-        return this.c.i1.size() + 2;
-    }
-
-    @Override // cc9
-    public final int d(int i) {
-        if (i == 0) {
-            return 0;
-        }
-        return i == 1 ? 1 : 2;
-    }
-
-    /* JADX WARN: Removed duplicated region for block: B:12:0x00b4  */
-    @Override // cc9
-    /*
-        Code decompiled incorrectly, please refer to instructions dump.
-    */
-    public final void t(zc9 zc9Var, int i) {
-        boolean z;
-        feb febVar = this.c;
-        int i2 = febVar.h1;
-        if (zc9Var.f == 2) {
-            yeb yebVar = (yeb) zc9Var.a;
-            yebVar.d(true, true);
-            TLRPC.InputPeer inputPeer = (TLRPC.InputPeer) febVar.i1.get(i - 2);
-            boolean z2 = inputPeer instanceof TLRPC.TL_inputPeerSelf;
-            if (z2) {
-                yebVar.setUser(dgc.h(i2).f());
-            } else if (inputPeer instanceof TLRPC.TL_inputPeerUser) {
-                yebVar.setUser(fg7.s1(i2).X1(Long.valueOf(inputPeer.user_id)));
-            } else if (inputPeer instanceof TLRPC.TL_inputPeerChat) {
-                yebVar.a(0, fg7.s1(i2).M0(Long.valueOf(inputPeer.chat_id)));
-            } else if (inputPeer instanceof TLRPC.TL_inputPeerChannel) {
-                yebVar.a(0, fg7.s1(i2).M0(Long.valueOf(inputPeer.channel_id)));
-            }
-            yebVar.f.setVisibility(8);
-            yebVar.h.setVisibility(0);
-            TLRPC.InputPeer inputPeer2 = febVar.j1;
-            if (inputPeer2 != null || i != 2) {
-                if ((inputPeer2 instanceof TLRPC.TL_inputPeerSelf ? dgc.h(febVar.h1).e() : bh3.m(inputPeer2)) != (z2 ? dgc.h(febVar.h1).e() : bh3.m(inputPeer))) {
-                    z = false;
-                    yebVar.c(z, false);
-                    yebVar.setDivider(i != b() - 1);
-                }
-            }
-            z = true;
-            yebVar.c(z, false);
-            yebVar.setDivider(i != b() - 1);
-        }
-    }
-
-    @Override // cc9
-    public final zc9 x(ViewGroup viewGroup, int i) {
-        View view;
-        feb febVar = this.c;
-        if (i == 0 || i == 1) {
-            view = new View(febVar.getContext());
-            view.setLayoutParams(new lc9(-1, i == 0 ? (gl.q.y + gl.m) - gl.M(306.0f) : gl.M(54.0f)));
+    @Override // android.view.View.OnApplyWindowInsetsListener
+    public final WindowInsets onApplyWindowInsets(View view, WindowInsets windowInsets) {
+        WindowInsets windowInsets2;
+        int i;
+        int i2;
+        int i3;
+        int i4;
+        feb febVar = this.a;
+        beb bebVar = febVar.b;
+        Rect rect = febVar.h;
+        int i5 = Build.VERSION.SDK_INT;
+        if (i5 >= 30) {
+            Insets insets = windowInsets.getInsets(647);
+            i = insets.left;
+            i2 = insets.top;
+            i3 = insets.right;
+            i4 = insets.bottom;
+            rect.set(i, i2, i3, i4);
         } else {
-            view = new yeb(febVar.getContext(), febVar.H0);
+            rect.set(windowInsets.getStableInsetLeft(), windowInsets.getStableInsetTop(), windowInsets.getStableInsetRight(), windowInsets.getStableInsetBottom());
         }
-        return new eb9(view);
+        bebVar.setPadding(rect.left, rect.top, rect.right, rect.bottom);
+        bebVar.requestLayout();
+        if (i5 < 30) {
+            return windowInsets.consumeSystemWindowInsets();
+        }
+        windowInsets2 = WindowInsets.CONSUMED;
+        return windowInsets2;
     }
 }

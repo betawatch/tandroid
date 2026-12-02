@@ -1,90 +1,62 @@
 // default package
 
-import android.view.View;
-import org.telegram.ui.ActionBar.e;
-import org.telegram.ui.ProfileActivity;
+import java.util.Arrays;
 
-/* compiled from: r8-map-id-f62e236920763c998eb624a0ee24bec0d616b5d14d253ce5ce80e1d3a8d76c43 */
-/* loaded from: classes2.dex */
-public final class hj2 implements jnc {
-    public final /* synthetic */ byte a;
-    public int b;
-    public final /* synthetic */ View c;
+/* compiled from: r8-map-id-a1fbd2bd6d1f506293aad2a8b3024b9d8b92e90e827b38a0958e3a1a37fff2c9 */
+/* loaded from: classes.dex */
+public final class hj2 implements k4a {
+    public final int a;
+    public final int[] b;
+    public final long[] c;
+    public final long[] d;
+    public final long[] e;
+    public final long f;
 
-    public /* synthetic */ hj2(View view, byte b) {
-        this.a = b;
-        this.c = view;
-    }
-
-    @Override // jnc
-    public final void a(int i) {
-        switch (this.a) {
-            case 0:
-                break;
-            default:
-                rw8 rw8Var = (rw8) this.c;
-                ProfileActivity profileActivity = rw8Var.n;
-                int k = profileActivity.o0.E0.k(i);
-                rw8Var.a(this.b != k);
-                this.b = k;
-                if (profileActivity.r0 != null) {
-                    if (!profileActivity.T0.y()) {
-                        rw8Var.c();
-                        break;
-                    } else {
-                        gl.e3(new bj8(rw8Var, (byte) 15), 500L);
-                        break;
-                    }
-                }
-                break;
+    public hj2(int[] iArr, long[] jArr, long[] jArr2, long[] jArr3) {
+        this.b = iArr;
+        this.c = jArr;
+        this.d = jArr2;
+        this.e = jArr3;
+        int length = iArr.length;
+        this.a = length;
+        if (length <= 0) {
+            this.f = 0L;
+        } else {
+            int i = length - 1;
+            this.f = jArr2[i] + jArr3[i];
         }
     }
 
-    @Override // jnc
-    public final void b(float f, int i, int i2) {
-        j15 j15Var;
-        byte b = this.a;
-        View view = this.c;
-        switch (b) {
-            case 0:
-                if (i == ((xx8) view).getCurrentItem() && f == 0.0f && this.b == 1) {
-                    d();
-                    break;
-                }
-                break;
-            default:
-                j15Var = ((e) ((rw8) view).n).glassEngine;
-                j15Var.g();
-                break;
+    @Override // k4a
+    public final boolean c() {
+        return true;
+    }
+
+    @Override // k4a
+    public final boolean d() {
+        return false;
+    }
+
+    @Override // k4a
+    public final j4a e(long j) {
+        long[] jArr = this.e;
+        int f = hic.f(jArr, j, true);
+        long j2 = jArr[f];
+        long[] jArr2 = this.c;
+        m4a m4aVar = new m4a(j2, jArr2[f]);
+        if (j2 >= j || f == this.a - 1) {
+            return new j4a(m4aVar, m4aVar);
         }
+        int i = f + 1;
+        return new j4a(m4aVar, new m4a(jArr[i], jArr2[i]));
     }
 
-    @Override // jnc
-    public final void c(int i) {
-        switch (this.a) {
-            case 0:
-                if (i == 0) {
-                    d();
-                }
-                this.b = i;
-                break;
-        }
+    @Override // k4a
+    public final long h() {
+        return this.f;
     }
 
-    public final void d() {
-        xx8 xx8Var = (xx8) this.c;
-        if (xx8Var.x0 != null) {
-            int currentItem = xx8Var.getCurrentItem();
-            int k = xx8Var.x0.k(currentItem) + xx8Var.x0.j();
-            if (currentItem != k) {
-                xx8Var.x(k, false);
-            }
-        }
-    }
-
-    private final void e(int i) {
-    }
-
-    private final void f(int i) {
+    public final String toString() {
+        return "ChunkIndex(length=" + this.a + ", sizes=" + Arrays.toString(this.b) + ", offsets=" + Arrays.toString(this.c) + ", timeUs=" + Arrays.toString(this.e) + ", durationsUs=" + Arrays.toString(this.d) + ")";
     }
 }

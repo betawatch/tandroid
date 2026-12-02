@@ -1,15 +1,63 @@
 // default package
 
-import java.util.concurrent.Executor;
+import java.util.List;
+import java.util.ListIterator;
 
-/* compiled from: r8-map-id-f62e236920763c998eb624a0ee24bec0d616b5d14d253ce5ce80e1d3a8d76c43 */
+/* compiled from: r8-map-id-a1fbd2bd6d1f506293aad2a8b3024b9d8b92e90e827b38a0958e3a1a37fff2c9 */
 /* loaded from: classes.dex */
-public final class oqf {
-    public final Executor a;
-    public final Runnable b;
+public final class oqf extends d3 implements ListIterator {
+    public final /* synthetic */ m3 e;
 
-    public /* synthetic */ oqf(Runnable runnable, Executor executor) {
-        this.a = executor;
-        this.b = runnable;
+    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
+    public oqf(m3 m3Var, int i) {
+        super(m3Var, ((List) m3Var.c).listIterator(i), (char) 0);
+        this.e = m3Var;
+    }
+
+    @Override // java.util.ListIterator
+    public final void add(Object obj) {
+        m3 m3Var = this.e;
+        boolean isEmpty = m3Var.isEmpty();
+        b();
+        ((ListIterator) this.b).add(obj);
+        if (isEmpty) {
+            m3Var.k();
+        }
+    }
+
+    @Override // java.util.ListIterator
+    public final boolean hasPrevious() {
+        b();
+        return ((ListIterator) this.b).hasPrevious();
+    }
+
+    @Override // java.util.ListIterator
+    public final int nextIndex() {
+        b();
+        return ((ListIterator) this.b).nextIndex();
+    }
+
+    @Override // java.util.ListIterator
+    public final Object previous() {
+        b();
+        return ((ListIterator) this.b).previous();
+    }
+
+    @Override // java.util.ListIterator
+    public final int previousIndex() {
+        b();
+        return ((ListIterator) this.b).previousIndex();
+    }
+
+    @Override // java.util.ListIterator
+    public final void set(Object obj) {
+        b();
+        ((ListIterator) this.b).set(obj);
+    }
+
+    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
+    public oqf(m3 m3Var) {
+        super(m3Var, (char) 0);
+        this.e = m3Var;
     }
 }

@@ -1,196 +1,115 @@
 // default package
 
 import android.content.Context;
-import android.content.pm.ApplicationInfo;
-import android.content.pm.PackageInfo;
-import android.content.pm.PackageInstaller;
-import android.content.pm.PackageManager;
 import android.os.Build;
-import android.os.Bundle;
-import android.util.Log;
-import com.google.android.gms.common.GooglePlayServicesIncorrectManifestValueException;
-import com.google.android.gms.common.GooglePlayServicesMissingManifestValueException;
-import java.util.Iterator;
-import java.util.concurrent.atomic.AtomicBoolean;
-import org.telegram.messenger.beta.R;
-import org.telegram.tgnet.TLObject;
+import android.os.Looper;
+import com.google.android.gms.tasks.Task;
+import com.google.android.gms.tasks.TaskCompletionSource;
+import java.util.Collections;
+import java.util.Set;
 
-/* compiled from: r8-map-id-f62e236920763c998eb624a0ee24bec0d616b5d14d253ce5ce80e1d3a8d76c43 */
+/* compiled from: r8-map-id-a1fbd2bd6d1f506293aad2a8b3024b9d8b92e90e827b38a0958e3a1a37fff2c9 */
 /* loaded from: classes.dex */
 public abstract class r35 {
-    public static boolean b = false;
-    public static boolean c = false;
-    public static final /* synthetic */ int e = 0;
-    public static final AtomicBoolean a = new AtomicBoolean();
-    public static final AtomicBoolean d = new AtomicBoolean();
+    public final Context a;
+    public final String b;
+    public final fz c;
+    public final mo d;
+    public final jo e;
+    public final to f;
+    public final Looper g;
+    public final int h;
+    public final gdd i;
+    public final mpf j;
+    public final x35 k;
 
-    public static int a(Context context) {
-        try {
-            return context.getPackageManager().getPackageInfo("com.google.android.gms", 0).versionCode;
-        } catch (PackageManager.NameNotFoundException unused) {
-            Log.w("GooglePlayServicesUtil", "Google Play services is missing.");
-            return 0;
-        }
+    public r35(Context context, mo moVar, jo joVar, q35 q35Var) {
+        v2f.i(context, "Null context is not permitted.");
+        v2f.i(moVar, "Api must not be null.");
+        v2f.i(q35Var, "Settings must not be null; use Settings.DEFAULT_SETTINGS instead.");
+        Context applicationContext = context.getApplicationContext();
+        v2f.i(applicationContext, "The provided context did not have an application context.");
+        this.a = applicationContext;
+        int i = Build.VERSION.SDK_INT;
+        String attributionTag = (i < 30 || i < 30) ? null : context.getAttributionTag();
+        this.b = attributionTag;
+        this.c = i >= 31 ? new fz(context.getAttributionSource()) : null;
+        this.d = moVar;
+        this.e = joVar;
+        this.g = q35Var.b;
+        this.f = new to(moVar, joVar, attributionTag);
+        this.i = new gdd(this);
+        x35 e = x35.e(applicationContext);
+        this.k = e;
+        this.h = e.n.getAndIncrement();
+        this.j = q35Var.a;
+        le9 le9Var = e.y;
+        le9Var.sendMessage(le9Var.obtainMessage(7, this));
     }
 
-    public static boolean b(Context context) {
-        try {
-            if (!c) {
-                PackageInfo b2 = b9d.a(context).b(Build.VERSION.SDK_INT >= 28 ? 134217792 : 64, "com.google.android.gms");
-                v35.a(context);
-                if (b2 == null || v35.b(b2, false) || !v35.b(b2, true)) {
-                    b = false;
-                } else {
-                    b = true;
-                }
-            }
-        } catch (PackageManager.NameNotFoundException e2) {
-            Log.w("GooglePlayServicesUtil", "Cannot find Google Play services package name.", e2);
-        } finally {
-            c = true;
+    public final o17 a() {
+        o17 o17Var = new o17((byte) 24);
+        Set set = Collections.EMPTY_SET;
+        dt dtVar = (dt) o17Var.b;
+        if (dtVar == null) {
+            dtVar = new dt(0);
+            o17Var.b = dtVar;
         }
-        return b || !"user".equals(Build.TYPE);
+        dtVar.addAll(set);
+        Context context = this.a;
+        o17Var.d = context.getClass().getName();
+        o17Var.c = context.getPackageName();
+        return o17Var;
     }
 
-    /* JADX WARN: Removed duplicated region for block: B:103:0x00ea  */
-    /* JADX WARN: Removed duplicated region for block: B:49:0x00e8  */
-    /* JADX WARN: Removed duplicated region for block: B:52:0x011f  */
-    /* JADX WARN: Removed duplicated region for block: B:56:0x0124  */
-    /* JADX WARN: Removed duplicated region for block: B:60:0x0139  */
-    /* JADX WARN: Removed duplicated region for block: B:63:0x0149  */
-    /* JADX WARN: Removed duplicated region for block: B:92:0x0128  */
-    /* JADX WARN: Removed duplicated region for block: B:95:0x00fc A[EXC_TOP_SPLITTER, SYNTHETIC] */
-    /*
-        Code decompiled incorrectly, please refer to instructions dump.
-    */
-    public static int c(Context context, int i) {
-        boolean z;
-        String packageName;
-        PackageInfo packageInfo;
-        PackageInfo packageInfo2;
-        Bundle bundle;
-        try {
-            context.getResources().getString(R.string.common_google_play_services_unknown_issue);
-        } catch (Throwable unused) {
-            Log.e("GooglePlayServicesUtil", "The Google Play services resources were not found. Check your project configuration to ensure that the resources are included.");
-        }
-        if (!"com.google.android.gms".equals(context.getPackageName()) && !d.get()) {
-            synchronized (tod.a) {
-                if (!tod.b) {
-                    tod.b = true;
-                    try {
-                        bundle = b9d.a(context).a.getPackageManager().getApplicationInfo(context.getPackageName(), 128).metaData;
-                    } catch (PackageManager.NameNotFoundException e2) {
-                        Log.wtf("MetadataValueReader", "This should never happen.", e2);
-                    }
-                    if (bundle != null) {
-                        bundle.getString("com.google.app.id");
-                        tod.c = bundle.getInt("com.google.android.gms.version");
-                    }
-                }
-            }
-            int i2 = tod.c;
-            if (i2 == 0) {
-                throw new GooglePlayServicesMissingManifestValueException();
-            }
-            if (i2 != 12451000) {
-                int i3 = y25.a;
-                StringBuilder sb = new StringBuilder(String.valueOf(i3).length() + or7.o1 + String.valueOf(i2).length() + or7.X2);
-                sb.append("The meta-data tag in your app's AndroidManifest.xml does not have the right value.  Expected ");
-                sb.append(i3);
-                sb.append(" but found ");
-                sb.append(i2);
-                sb.append(".  You must have the following declaration within the <application> element:     <meta-data android:name=\"com.google.android.gms.version\" android:value=\"@integer/google_play_services_version\" />");
-                throw new GooglePlayServicesIncorrectManifestValueException(sb.toString());
-            }
-        }
-        try {
-            if (!boe.a(context)) {
-                Boolean bool = boe.c;
-                if (bool == null) {
-                    bool = Boolean.valueOf(q1f.a() ? context.getPackageManager().hasSystemFeature("android.hardware.type.embedded") : context.getPackageManager().hasSystemFeature("android.hardware.type.iot"));
-                    boe.c = bool;
-                }
-                if (!bool.booleanValue()) {
-                    z = true;
-                    x1f.b(i < 0);
-                    packageName = context.getPackageName();
-                    PackageManager packageManager = context.getPackageManager();
-                    if (z) {
-                        packageInfo = null;
-                    } else {
-                        try {
-                            packageInfo = packageManager.getPackageInfo("com.android.vending", Build.VERSION.SDK_INT >= 28 ? 134225984 : 8256);
-                        } catch (PackageManager.NameNotFoundException unused2) {
-                            Log.w("GooglePlayServicesUtil", String.valueOf(packageName).concat(" requires the Google Play Store, but it is missing."));
-                        }
-                    }
-                    packageInfo2 = packageManager.getPackageInfo("com.google.android.gms", Build.VERSION.SDK_INT < 28 ? 134217792 : 64);
-                    v35.a(context);
-                    if (!v35.b(packageInfo2, true)) {
-                        if (z) {
-                            x1f.h(packageInfo);
-                            if (!v35.b(packageInfo, true)) {
-                                Log.w("GooglePlayServicesUtil", String.valueOf(packageName).concat(" requires Google Play Store, but its signature is invalid."));
-                            } else if (!packageInfo.signatures[0].equals(packageInfo2.signatures[0])) {
-                                Log.w("GooglePlayServicesUtil", String.valueOf(packageName).concat(" requires Google Play Store, but its signature doesn't match that of Google Play services."));
-                            }
-                        }
-                        int i4 = packageInfo2.versionCode;
-                        if ((i4 == -1 ? -1 : i4 / 1000) >= (i != -1 ? i / 1000 : -1)) {
-                            ApplicationInfo applicationInfo = packageInfo2.applicationInfo;
-                            if (applicationInfo == null) {
-                                try {
-                                    applicationInfo = packageManager.getApplicationInfo("com.google.android.gms", 0);
-                                } catch (PackageManager.NameNotFoundException e3) {
-                                    Log.wtf("GooglePlayServicesUtil", String.valueOf(packageName).concat(" requires Google Play services, but they're missing when getting application info."), e3);
-                                    return 1;
-                                }
-                            }
-                            return !applicationInfo.enabled ? 3 : 0;
-                        }
-                        StringBuilder sb2 = new StringBuilder(String.valueOf(packageName).length() + 49 + String.valueOf(i).length() + 11 + String.valueOf(i4).length());
-                        sb2.append("Google Play services out of date for ");
-                        sb2.append(packageName);
-                        sb2.append(".  Requires ");
-                        sb2.append(i);
-                        sb2.append(" but found ");
-                        sb2.append(i4);
-                        Log.w("GooglePlayServicesUtil", sb2.toString());
-                        return 2;
-                    }
-                    Log.w("GooglePlayServicesUtil", String.valueOf(packageName).concat(" requires Google Play services, but their signature is invalid."));
-                    return 9;
-                }
-            }
-            packageInfo2 = packageManager.getPackageInfo("com.google.android.gms", Build.VERSION.SDK_INT < 28 ? 134217792 : 64);
-            v35.a(context);
-            if (!v35.b(packageInfo2, true)) {
-            }
-            return 9;
-        } catch (PackageManager.NameNotFoundException unused3) {
-            Log.w("GooglePlayServicesUtil", String.valueOf(packageName).concat(" requires Google Play services, but they are missing."));
-            return 1;
-        }
-        z = false;
-        x1f.b(i < 0);
-        packageName = context.getPackageName();
-        PackageManager packageManager2 = context.getPackageManager();
-        if (z) {
-        }
+    public final Task b(tp4 tp4Var) {
+        v2f.i(((qdd) tp4Var.b).a.b, "Listener has already been released.");
+        jpb jpbVar = (jpb) tp4Var.c;
+        v2f.i((wb6) jpbVar.b, "Listener has already been released.");
+        qdd qddVar = (qdd) tp4Var.b;
+        x35 x35Var = this.k;
+        x35Var.getClass();
+        TaskCompletionSource taskCompletionSource = new TaskCompletionSource();
+        x35Var.c(taskCompletionSource, qddVar.d, this);
+        odd oddVar = new odd(new bed(new pdd(qddVar, jpbVar), taskCompletionSource), x35Var.r.get(), this);
+        le9 le9Var = x35Var.y;
+        le9Var.sendMessage(le9Var.obtainMessage(8, oddVar));
+        return taskCompletionSource.getTask();
     }
 
-    public static boolean d(Context context) {
-        try {
-            Iterator<PackageInstaller.SessionInfo> it = context.getPackageManager().getPackageInstaller().getAllSessions().iterator();
-            while (it.hasNext()) {
-                if ("com.google.android.gms".equals(it.next().getAppPackageName())) {
-                    return true;
-                }
-            }
-            return context.getPackageManager().getApplicationInfo("com.google.android.gms", TLObject.FLAG_13).enabled;
-        } catch (PackageManager.NameNotFoundException | Exception unused) {
-            return false;
-        }
+    public final Task c(wb6 wb6Var, int i) {
+        v2f.i(wb6Var, "Listener key cannot be null.");
+        x35 x35Var = this.k;
+        x35Var.getClass();
+        TaskCompletionSource taskCompletionSource = new TaskCompletionSource();
+        x35Var.c(taskCompletionSource, i, this);
+        odd oddVar = new odd(new bed(wb6Var, taskCompletionSource), x35Var.r.get(), this);
+        le9 le9Var = x35Var.y;
+        le9Var.sendMessage(le9Var.obtainMessage(13, oddVar));
+        return taskCompletionSource.getTask();
+    }
+
+    public final void d(int i, hh0 hh0Var) {
+        hh0Var.l();
+        x35 x35Var = this.k;
+        x35Var.getClass();
+        odd oddVar = new odd(new xdd(i, hh0Var), x35Var.r.get(), this);
+        le9 le9Var = x35Var.y;
+        le9Var.sendMessage(le9Var.obtainMessage(4, oddVar));
+    }
+
+    public final Task e(int i, upb upbVar) {
+        TaskCompletionSource taskCompletionSource = new TaskCompletionSource();
+        x35 x35Var = this.k;
+        x35Var.getClass();
+        x35Var.c(taskCompletionSource, upbVar.c, this);
+        odd oddVar = new odd(new eed(i, upbVar, taskCompletionSource, this.j), x35Var.r.get(), this);
+        le9 le9Var = x35Var.y;
+        le9Var.sendMessage(le9Var.obtainMessage(4, oddVar));
+        return taskCompletionSource.getTask();
+    }
+
+    public r35(Context context, mo moVar, jo joVar, mpf mpfVar) {
+        this(context, moVar, joVar, new q35(mpfVar, Looper.getMainLooper()));
     }
 }

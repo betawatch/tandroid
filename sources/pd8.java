@@ -1,205 +1,115 @@
 // default package
 
-import android.content.Context;
-import android.graphics.Point;
+import android.graphics.Canvas;
+import android.graphics.Paint;
+import android.view.MotionEvent;
 import android.view.View;
-import android.widget.FrameLayout;
-import org.telegram.tgnet.TLObject;
 
-/* compiled from: r8-map-id-f62e236920763c998eb624a0ee24bec0d616b5d14d253ce5ce80e1d3a8d76c43 */
+/* compiled from: r8-map-id-a1fbd2bd6d1f506293aad2a8b3024b9d8b92e90e827b38a0958e3a1a37fff2c9 */
 /* loaded from: classes2.dex */
-public final class pd8 extends wra {
-    public int m0;
-    public boolean n0;
-    public int o0;
-    public final /* synthetic */ ud8 p0;
+public final class pd8 extends View {
+    public Paint a;
+    public Paint b;
+    public int c;
+    public int d;
+    public float e;
+    public boolean f;
+    public int h;
+    public byte n;
+    public od8 r;
 
-    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
-    public pd8(ud8 ud8Var, Context context) {
-        super(context, null);
-        this.p0 = ud8Var;
-    }
-
-    /* JADX WARN: Removed duplicated region for block: B:36:0x009c  */
-    /* JADX WARN: Removed duplicated region for block: B:43:0x00c8  */
-    /* JADX WARN: Removed duplicated region for block: B:47:0x00d4  */
-    /* JADX WARN: Removed duplicated region for block: B:49:0x00de  */
-    /* JADX WARN: Removed duplicated region for block: B:56:0x00b8  */
-    @Override // wra, android.widget.FrameLayout, android.view.ViewGroup, android.view.View
-    /*
-        Code decompiled incorrectly, please refer to instructions dump.
-    */
-    public final void onLayout(boolean z, int i, int i2, int i3, int i4) {
-        int i5;
-        int i6;
-        int i7;
-        int i8;
-        int i9;
-        int i10;
-        tv3 tv3Var;
-        int measuredHeight;
-        int measuredHeight2;
-        int i11 = this.m0;
-        int i12 = i3 - i;
-        ud8 ud8Var = this.p0;
-        if (i11 != i12) {
-            this.m0 = i12;
-            c30 c30Var = ud8Var.M;
-            if (c30Var != null) {
-                c30Var.f();
-            }
-            m8 m8Var = ud8Var.n0;
-            if (m8Var != null && m8Var.isShowing()) {
-                ud8Var.n0.d(true);
-            }
-        }
-        int childCount = getChildCount();
-        int emojiPadding = (ud8Var.e0 == null || ud8Var.a0.getParent() != this || gl.M(20.0f) < 0 || gl.E || gl.P1()) ? 0 : ud8Var.e0.getEmojiPadding();
-        setBottomClip(emojiPadding);
-        for (int i13 = 0; i13 < childCount; i13++) {
-            View childAt = getChildAt(i13);
-            if (childAt.getVisibility() != 8) {
-                FrameLayout.LayoutParams layoutParams = (FrameLayout.LayoutParams) childAt.getLayoutParams();
-                int measuredWidth = childAt.getMeasuredWidth();
-                int measuredHeight3 = childAt.getMeasuredHeight();
-                int i14 = layoutParams.gravity;
-                if (i14 == -1) {
-                    i14 = 51;
-                }
-                int i15 = i14 & or7.w1;
-                int i16 = i14 & 7;
-                if (i16 == 1) {
-                    i5 = ((i12 - measuredWidth) / 2) + layoutParams.leftMargin;
-                    i6 = layoutParams.rightMargin;
-                } else if (i16 != 5) {
-                    i7 = getPaddingLeft() + layoutParams.leftMargin;
-                    if (i15 == 16) {
-                        if (i15 == 48) {
-                            i10 = layoutParams.topMargin + getPaddingTop();
-                        } else if (i15 != 80) {
-                            i10 = layoutParams.topMargin;
-                        } else {
-                            i8 = nf4.f(i4, emojiPadding, i2, measuredHeight3);
-                            i9 = layoutParams.bottomMargin;
-                        }
-                        tv3Var = ud8Var.e0;
-                        if (tv3Var != null && tv3Var.n(childAt)) {
-                            if (gl.P1()) {
-                                measuredHeight = getMeasuredHeight();
-                                measuredHeight2 = childAt.getMeasuredHeight();
-                            } else {
-                                measuredHeight = getMeasuredHeight();
-                                measuredHeight2 = childAt.getMeasuredHeight();
-                            }
-                            i10 = measuredHeight - measuredHeight2;
-                        }
-                        childAt.layout(i7, i10, measuredWidth + i7, measuredHeight3 + i10);
-                    } else {
-                        i8 = ((((i4 - emojiPadding) - i2) - measuredHeight3) / 2) + layoutParams.topMargin;
-                        i9 = layoutParams.bottomMargin;
-                    }
-                    i10 = i8 - i9;
-                    tv3Var = ud8Var.e0;
-                    if (tv3Var != null) {
-                        if (gl.P1()) {
-                        }
-                        i10 = measuredHeight - measuredHeight2;
-                    }
-                    childAt.layout(i7, i10, measuredWidth + i7, measuredHeight3 + i10);
-                } else {
-                    i5 = (i12 - measuredWidth) - layoutParams.rightMargin;
-                    i6 = getPaddingRight();
-                }
-                i7 = i5 - i6;
-                if (i15 == 16) {
-                }
-                i10 = i8 - i9;
-                tv3Var = ud8Var.e0;
-                if (tv3Var != null) {
-                }
-                childAt.layout(i7, i10, measuredWidth + i7, measuredHeight3 + i10);
-            }
-        }
-        R();
-    }
-
-    @Override // android.widget.FrameLayout, android.view.View
-    public final void onMeasure(int i, int i2) {
-        tv3 tv3Var;
-        int size = View.MeasureSpec.getSize(i2);
-        int size2 = View.MeasureSpec.getSize(i);
-        boolean P1 = gl.P1();
-        ud8 ud8Var = this.p0;
-        if (P1) {
-            ud8Var.h0 = (byte) 4;
+    public final void a(int i, boolean z) {
+        od8 od8Var;
+        int i2 = this.h;
+        if (i < i2) {
+            i = i2;
         } else {
-            Point point = gl.q;
-            if (point.x > point.y) {
-                ud8Var.h0 = (byte) 4;
-            } else {
-                ud8Var.h0 = (byte) 3;
+            byte b = this.n;
+            if (i > b) {
+                i = b;
             }
         }
-        this.n0 = true;
-        int M = ((size2 - gl.M(4.0f)) - gl.M(4.0f)) / ud8Var.h0;
-        ud8Var.S = M;
-        if (this.o0 != M) {
-            this.o0 = M;
-            gl.d3(new f58(this, (byte) 14));
-        }
-        boolean z = ud8Var.Z;
-        qd8 qd8Var = ud8Var.N;
-        if (z) {
-            qd8Var.x1(1);
-        } else {
-            qd8Var.x1(Math.max(1, ((ud8Var.h0 - 1) * gl.M(2.0f)) + (ud8Var.S * ud8Var.h0)));
-        }
-        this.n0 = false;
-        int makeMeasureSpec = View.MeasureSpec.makeMeasureSpec(size, TLObject.FLAG_30);
-        int size3 = View.MeasureSpec.getSize(i);
-        int size4 = View.MeasureSpec.getSize(makeMeasureSpec);
-        setMeasuredDimension(size3, size4);
-        int Q = Q();
-        if (gl.M(20.0f) >= 0 && !gl.E && ud8Var.e0 != null && ud8Var.a0.getParent() == this) {
-            size4 -= ud8Var.e0.getEmojiPadding();
-            makeMeasureSpec = View.MeasureSpec.makeMeasureSpec(size4, TLObject.FLAG_30);
-        }
-        int i3 = size4;
-        int i4 = makeMeasureSpec;
-        if (Q > gl.M(20.0f) && (tv3Var = ud8Var.e0) != null) {
-            this.n0 = true;
-            tv3Var.k();
-            this.n0 = false;
-        }
-        tv3 tv3Var2 = ud8Var.e0;
-        if (tv3Var2 != null && tv3Var2.e) {
-            ud8Var.fragmentView.setTranslationY(0.0f);
-            ud8Var.L.setTranslationY(0.0f);
-            ud8Var.O.setTranslationY(0.0f);
-        }
-        int childCount = getChildCount();
-        for (int i5 = 0; i5 < childCount; i5++) {
-            View childAt = getChildAt(i5);
-            if (childAt != null && childAt.getVisibility() != 8) {
-                tv3 tv3Var3 = ud8Var.e0;
-                if (tv3Var3 == null || !tv3Var3.n(childAt)) {
-                    measureChildWithMargins(childAt, i, 0, i4, 0);
-                } else if (!gl.E && !gl.P1()) {
-                    childAt.measure(View.MeasureSpec.makeMeasureSpec(size3, TLObject.FLAG_30), View.MeasureSpec.makeMeasureSpec(childAt.getLayoutParams().height, TLObject.FLAG_30));
-                } else if (gl.P1()) {
-                    childAt.measure(View.MeasureSpec.makeMeasureSpec(size3, TLObject.FLAG_30), View.MeasureSpec.makeMeasureSpec(Math.min(gl.M(gl.P1() ? 200.0f : 320.0f), getPaddingTop() + (i3 - gl.m)), TLObject.FLAG_30));
-                } else {
-                    childAt.measure(View.MeasureSpec.makeMeasureSpec(size3, TLObject.FLAG_30), View.MeasureSpec.makeMeasureSpec(getPaddingTop() + (i3 - gl.m), TLObject.FLAG_30));
-                }
-            }
-        }
-    }
-
-    @Override // android.view.View, android.view.ViewParent
-    public final void requestLayout() {
-        if (this.n0) {
+        this.e = (i - i2) / (this.n - i2);
+        invalidate();
+        if (!z || (od8Var = this.r) == null) {
             return;
         }
-        super.requestLayout();
+        od8Var.k(((Integer) getTag()).intValue(), getProgress());
+    }
+
+    public int getProgress() {
+        return (int) ((this.e * (this.n - r0)) + this.h);
+    }
+
+    @Override // android.view.View
+    public final void onDraw(Canvas canvas) {
+        float f;
+        Paint paint = this.b;
+        int measuredHeight = getMeasuredHeight();
+        int i = this.c;
+        int i2 = (measuredHeight - i) / 2;
+        int measuredWidth = (int) ((getMeasuredWidth() - i) * this.e);
+        float f2 = i / 2;
+        canvas.drawRect(f2, (getMeasuredHeight() / 2) - ol.M(1.0f), getMeasuredWidth() - r9, ol.M(1.0f) + (getMeasuredHeight() / 2), this.a);
+        if (this.h == 0) {
+            canvas.drawRect(f2, (getMeasuredHeight() / 2) - ol.M(1.0f), measuredWidth, ol.M(1.0f) + (getMeasuredHeight() / 2), paint);
+            f = f2;
+        } else {
+            f = f2;
+            if (this.e > 0.5f) {
+                canvas.drawRect((getMeasuredWidth() / 2) - ol.M(1.0f), (getMeasuredHeight() - i) / 2, getMeasuredWidth() / 2, (getMeasuredHeight() + i) / 2, paint);
+                paint = paint;
+                canvas.drawRect(getMeasuredWidth() / 2, (getMeasuredHeight() / 2) - ol.M(1.0f), measuredWidth, ol.M(1.0f) + (getMeasuredHeight() / 2), paint);
+            } else {
+                canvas.drawRect(getMeasuredWidth() / 2, (getMeasuredHeight() - i) / 2, ol.M(1.0f) + (getMeasuredWidth() / 2), (getMeasuredHeight() + i) / 2, paint);
+                paint = paint;
+                canvas.drawRect(measuredWidth, (getMeasuredHeight() / 2) - ol.M(1.0f), getMeasuredWidth() / 2, ol.M(1.0f) + (getMeasuredHeight() / 2), paint);
+            }
+        }
+        canvas.drawCircle(measuredWidth + r9, r9 + i2, f, paint);
+    }
+
+    @Override // android.view.View
+    public final boolean onTouchEvent(MotionEvent motionEvent) {
+        int i = this.c;
+        if (motionEvent != null) {
+            float x = motionEvent.getX();
+            float y = motionEvent.getY();
+            float measuredWidth = (int) ((getMeasuredWidth() - i) * this.e);
+            if (motionEvent.getAction() == 0) {
+                float measuredHeight = (getMeasuredHeight() - i) / 2;
+                if (measuredWidth - measuredHeight <= x && x <= i + measuredWidth + measuredHeight && y >= 0.0f && y <= getMeasuredHeight()) {
+                    this.f = true;
+                    this.d = (int) (x - measuredWidth);
+                    getParent().requestDisallowInterceptTouchEvent(true);
+                    invalidate();
+                    return true;
+                }
+            } else if (motionEvent.getAction() == 1 || motionEvent.getAction() == 3) {
+                if (this.f) {
+                    this.f = false;
+                    invalidate();
+                    return true;
+                }
+            } else if (motionEvent.getAction() == 2 && this.f) {
+                float f = (int) (x - this.d);
+                this.e = (f >= 0.0f ? f > ((float) (getMeasuredWidth() - i)) ? getMeasuredWidth() - i : f : 0.0f) / (getMeasuredWidth() - i);
+                od8 od8Var = this.r;
+                if (od8Var != null) {
+                    od8Var.k(((Integer) getTag()).intValue(), getProgress());
+                }
+                invalidate();
+                return true;
+            }
+        }
+        return false;
+    }
+
+    public void setDelegate(od8 od8Var) {
+        this.r = od8Var;
+    }
+
+    public void setProgress(int i) {
+        a(i, true);
     }
 }

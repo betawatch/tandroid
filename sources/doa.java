@@ -1,33 +1,38 @@
 // default package
 
 import android.content.Context;
+import androidx.recyclerview.widget.RecyclerView;
+import java.util.ArrayList;
 
-/* compiled from: r8-map-id-f62e236920763c998eb624a0ee24bec0d616b5d14d253ce5ce80e1d3a8d76c43 */
+/* compiled from: r8-map-id-a1fbd2bd6d1f506293aad2a8b3024b9d8b92e90e827b38a0958e3a1a37fff2c9 */
 /* loaded from: classes2.dex */
-public final class doa extends coa {
-    public final /* synthetic */ eoa H;
+public final class doa extends mh3 {
+    public final /* synthetic */ eoa b5;
 
     /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
-    public doa(eoa eoaVar, Context context, int i) {
-        super(eoaVar.e, context, i, false);
-        this.H = eoaVar;
+    public doa(eoa eoaVar, Context context) {
+        super(context, true);
+        this.b5 = eoaVar;
     }
 
-    @Override // coa, cc9
-    public final void f() {
-        super.f();
-        eoa eoaVar = this.H;
-        foa foaVar = eoaVar.e;
-        int i = eoaVar.a;
-        int[] iArr = foa.t2;
-        zma P = foaVar.P(i);
-        if (P != null && P.n.getVisibility() == 0) {
-            eoaVar.d.f();
+    @Override // mh3
+    public final boolean Z() {
+        return false;
+    }
+
+    @Override // mh3
+    public final boolean getIsPinned() {
+        eoa eoaVar = this.b5;
+        ArrayList arrayList = eoaVar.f;
+        yla ylaVar = eoaVar.s;
+        if (ylaVar == null || ylaVar.getAdapter() != eoaVar) {
+            return false;
         }
-        if (P != null) {
-            vla vlaVar = P.w;
-            xab xabVar = this.s;
-            vlaVar.e(xabVar != null && (xabVar.k() || (foaVar.d0() && this.s.g() > 0)), true);
+        eoaVar.s.getClass();
+        int S = RecyclerView.S(this);
+        if (S < 0 || S >= arrayList.size()) {
+            return false;
         }
+        return ((wy9) arrayList.get(S)).b;
     }
 }

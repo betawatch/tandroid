@@ -1,109 +1,333 @@
 // default package
 
-import android.content.DialogInterface;
-import java.util.Arrays;
-import org.telegram.tgnet.tl.TL_wallet;
+import android.app.Activity;
+import android.os.SystemClock;
+import android.util.LongSparseArray;
+import java.io.File;
+import java.math.BigInteger;
+import java.util.ArrayList;
+import java.util.HashMap;
+import java.util.regex.Pattern;
+import org.telegram.messenger.Utilities;
+import org.telegram.tgnet.ConnectionsManager;
+import org.telegram.tgnet.RequestDelegate;
+import org.telegram.tgnet.TLObject;
+import org.telegram.tgnet.TLRPC;
+import org.telegram.tgnet.tl.TL_account;
+import org.telegram.tgnet.tl.TL_stars;
+import org.telegram.tgnet.tl.TL_stories;
+import org.telegram.tgnet.tl.TL_update;
+import org.telegram.ui.PrivacyControlActivity;
 
-/* compiled from: r8-map-id-f62e236920763c998eb624a0ee24bec0d616b5d14d253ce5ce80e1d3a8d76c43 */
+/* compiled from: r8-map-id-a1fbd2bd6d1f506293aad2a8b3024b9d8b92e90e827b38a0958e3a1a37fff2c9 */
 /* loaded from: classes2.dex */
-public final /* synthetic */ class yu0 implements DialogInterface.OnDismissListener {
+public final /* synthetic */ class yu0 implements RequestDelegate {
     public final /* synthetic */ byte a;
-    public final /* synthetic */ boolean[] b;
+    public final /* synthetic */ Object b;
     public final /* synthetic */ Object c;
     public final /* synthetic */ Object d;
     public final /* synthetic */ Object e;
 
-    public /* synthetic */ yu0(cw0 cw0Var, boolean[] zArr, aw0 aw0Var, String str) {
-        this.a = (byte) 0;
-        this.c = cw0Var;
-        this.b = zArr;
-        this.d = aw0Var;
-        this.e = str;
+    public /* synthetic */ yu0(sl6 sl6Var, String str, String str2, String str3) {
+        this.a = (byte) 8;
+        this.b = sl6Var;
+        this.c = str;
+        this.d = str2;
+        this.e = str3;
     }
 
-    @Override // android.content.DialogInterface.OnDismissListener
-    public final void onDismiss(DialogInterface dialogInterface) {
+    @Override // org.telegram.tgnet.RequestDelegate
+    public final void run(TLObject tLObject, TLRPC.TL_error tL_error) {
         byte b = this.a;
-        Object obj = this.e;
-        Object obj2 = this.d;
-        boolean[] zArr = this.b;
-        Object obj3 = this.c;
+        TLRPC.TL_messages_exportedChatInvite tL_messages_exportedChatInvite = null;
+        Object obj = this.d;
+        Object obj2 = this.c;
+        Object obj3 = this.e;
+        Object obj4 = this.b;
         switch (b) {
             case 0:
-                cw0 cw0Var = (cw0) obj3;
-                aw0 aw0Var = (aw0) obj2;
-                String str = (String) obj;
-                if (!zArr[0]) {
-                    zArr[0] = true;
-                    cw0Var.u(aw0Var, "requested_chat_failed", cw0.x(str, "req_id"));
-                    break;
-                }
+                ol.d3(new pe7(obj4, (Object) tLObject, obj3, obj2, obj, (byte) 6));
                 break;
             case 1:
-                TL_wallet.inputTonConnectOauthSession[] inputtonconnectoauthsessionArr = (TL_wallet.inputTonConnectOauthSession[]) obj3;
-                yx0[] yx0VarArr = (yx0[]) obj2;
-                yx0[] yx0VarArr2 = (yx0[]) obj;
-                zArr[0] = true;
-                TL_wallet.inputTonConnectOauthSession inputtonconnectoauthsession = inputtonconnectoauthsessionArr[0];
-                if (inputtonconnectoauthsession != null) {
-                    Arrays.fill(inputtonconnectoauthsession.challenge_answer, (byte) 0);
-                    inputtonconnectoauthsessionArr[0] = null;
+                ow0 ow0Var = (ow0) obj4;
+                ow0Var.getClass();
+                ol.d3(new cd7((Object) ow0Var, (Object) tLObject, obj3, (String) obj2, (TLObject) tL_error, obj, (byte) 3));
+                break;
+            case 2:
+                sg1 sg1Var = (sg1) obj4;
+                TLRPC.TL_chatInviteExported tL_chatInviteExported = (TLRPC.TL_chatInviteExported) obj3;
+                boolean[] zArr = (boolean[]) obj2;
+                pd pdVar = (pd) obj;
+                xg1 xg1Var = sg1Var.a.n;
+                if (tL_error == null) {
+                    tL_messages_exportedChatInvite = (TLRPC.TL_messages_exportedChatInvite) tLObject;
+                    for (int i = 0; i < tL_messages_exportedChatInvite.users.size(); i++) {
+                        TLRPC.User user = tL_messages_exportedChatInvite.users.get(i);
+                        if (xg1Var.B0 == null) {
+                            xg1Var.B0 = new HashMap();
+                        }
+                        xg1Var.B0.put(Long.valueOf(user.id), user);
+                    }
                 }
-                yx0 yx0Var = yx0VarArr[0];
-                if (yx0Var != null) {
-                    yx0Var.dismiss();
-                    yx0VarArr[0] = null;
-                }
-                cv7.a = null;
-                yx0 yx0Var2 = yx0VarArr2[0];
-                if (yx0Var2 != null) {
-                    yx0Var2.dismiss();
-                    yx0VarArr2[0] = null;
+                ol.d3(new pe7((Object) sg1Var, (Object) tL_chatInviteExported, (Object) tL_messages_exportedChatInvite, (Object) zArr, (Object) pdVar, (byte) 14));
+                break;
+            case 3:
+                ol.d3(new cp1((cc2) obj4, (pd[]) obj3, (TLRPC.Chat) obj2, (sg5) obj, (byte) 8));
+                break;
+            case 4:
+                ol.d3(new pe7(obj4, tL_error, obj3, obj2, obj, (byte) 23));
+                break;
+            case 5:
+                ol.d3(new pe7(obj4, (Object) tLObject, obj3, obj2, obj, (byte) 28));
+                break;
+            case 6:
+                ol.d3(new cd7(obj4, obj3, (Object) tLObject, obj2, obj, (Object) tL_error, (byte) 10));
+                break;
+            case 7:
+                jh6 jh6Var = (jh6) obj4;
+                ih6 ih6Var = (ih6) obj3;
+                int[] iArr = (int[]) obj2;
+                TLRPC.TL_messages_editMessage tL_messages_editMessage = (TLRPC.TL_messages_editMessage) obj;
+                if (tL_error != null) {
+                    if (tL_error.text.equals("MESSAGE_ID_INVALID")) {
+                        jh6Var.b.remove(ih6Var);
+                        jh6Var.a.l(ih6Var.a);
+                        jh6Var.l(ih6Var, 1);
+                        jh6Var.G.delete(iArr[0]);
+                        ol.d3(new eh6(jh6Var, ih6Var, (byte) 1));
+                        break;
+                    }
+                } else {
+                    if ((tL_messages_editMessage.flags & 8) != 0) {
+                        ih6Var.g = tL_messages_editMessage.media.proximity_notification_radius;
+                    }
+                    TLRPC.Updates updates = (TLRPC.Updates) tLObject;
+                    int i2 = 0;
+                    boolean z = false;
+                    while (i2 < updates.updates.size()) {
+                        TLRPC.Update update = updates.updates.get(i2);
+                        if (update instanceof TL_update.TL_updateEditMessage) {
+                            ih6Var.h.k = ((TL_update.TL_updateEditMessage) update).message;
+                        } else if (update instanceof TL_update.TL_updateEditChannelMessage) {
+                            ih6Var.h.k = ((TL_update.TL_updateEditChannelMessage) update).message;
+                        } else {
+                            i2++;
+                            z = z;
+                        }
+                        z = true;
+                        i2++;
+                        z = z;
+                    }
+                    if (z) {
+                        jh6Var.l(ih6Var, 0);
+                    }
+                    jh6Var.getMessagesController().X3(updates, false);
                     break;
                 }
                 break;
-            case 2:
-                vhc vhcVar = (vhc) obj3;
-                boolean[] zArr2 = (boolean[]) obj2;
-                ohc ohcVar = (ohc) obj;
-                if (vhcVar != null && !zArr[0]) {
-                    vhcVar.a(Boolean.FALSE);
-                    if (!zArr2[0]) {
-                        ohcVar.a("cancelled", 0L);
-                        zArr2[0] = true;
-                        break;
+            case 8:
+                sl6 sl6Var = (sl6) obj4;
+                sl6Var.getClass();
+                ol.d3(new c05((Object) sl6Var, tL_error, obj2, obj, obj3, (byte) 15));
+                break;
+            case 9:
+                ol.d3(new cd7((i57) obj4, (String) obj2, tL_error, tLObject, (zg7) obj3, (pj7) obj));
+                break;
+            case 10:
+                zg7 zg7Var = (zg7) obj4;
+                rtb rtbVar = (rtb) obj3;
+                TLRPC.TL_wallPaperSettings tL_wallPaperSettings = (TLRPC.TL_wallPaperSettings) obj;
+                String str = (String) obj2;
+                TLRPC.WallPaper wallPaper = (TLRPC.WallPaper) tLObject;
+                File e = s1d.e(rtbVar.b);
+                if (wallPaper != null) {
+                    try {
+                        qe4 fileLoader = zg7Var.getFileLoader();
+                        TLRPC.Document document = wallPaper.document;
+                        fileLoader.getClass();
+                        ol.E(e, qe4.L(document, null, true, true));
+                    } catch (Exception unused) {
                     }
                 }
+                ol.d3(new cd7((Object) zg7Var, (Object) wallPaper, (Object) tL_wallPaperSettings, (Object) rtbVar, (Object) e, (Object) str, (byte) 0));
+                break;
+            case 11:
+                zg7 zg7Var2 = (zg7) obj4;
+                TLRPC.Chat chat = (TLRPC.Chat) obj3;
+                TLRPC.User user2 = (TLRPC.User) obj2;
+                TLRPC.Chat chat2 = (TLRPC.Chat) obj;
+                if (tL_error == null) {
+                    TLRPC.TL_messages_affectedHistory tL_messages_affectedHistory = (TLRPC.TL_messages_affectedHistory) tLObject;
+                    int i3 = tL_messages_affectedHistory.offset;
+                    if (i3 > 0) {
+                        zg7Var2.i0(chat, user2, chat2, i3);
+                    }
+                    zg7Var2.U3(tL_messages_affectedHistory.pts, tL_messages_affectedHistory.pts_count, chat.id);
+                    break;
+                }
+                break;
+            case 12:
+                ol.d3(new cd7((b68) obj4, tL_error, (String) obj2, (i58) obj3, tLObject, (TL_account.sendVerifyPhoneCode) obj));
+                break;
+            case 13:
+                ol.d3(new zt7((l58) obj4, tL_error, (of7) obj3, (tp4) obj2, (TL_account.verifyEmail) obj, (byte) 1));
+                break;
+            case 14:
+                ol.d3(new zt7((ob8) obj4, (ieb) obj3, tL_error, (TL_stories.StoryItem) obj2, (qfb) obj, (byte) 4));
+                break;
+            case 15:
+                ol.d3(new zt7((PrivacyControlActivity) obj4, tL_error, (boolean[]) obj3, (TLRPC.GlobalPrivacySettings) obj2, (TL_account.setGlobalPrivacySettings) obj, (byte) 8));
+                break;
+            case 16:
+                ol.d3(new cd7(obj4, (Object) tLObject, obj3, (Object) tL_error, obj, obj2, (byte) 25));
+                break;
+            case 17:
+                h3a h3aVar = (h3a) obj4;
+                Activity activity = (Activity) obj3;
+                pd pdVar2 = (pd) obj2;
+                TLRPC.User user3 = (TLRPC.User) obj;
+                if (tL_error == null) {
+                    TLRPC.messages_DhConfig messages_dhconfig = (TLRPC.messages_DhConfig) tLObject;
+                    if (tLObject instanceof TLRPC.TL_messages_dhConfig) {
+                        byte[] bArr = messages_dhconfig.p;
+                        int i4 = messages_dhconfig.g;
+                        Pattern pattern = Utilities.a;
+                        if (!ConnectionsManager.native_isGoodPrime(bArr, i4)) {
+                            ol.d3(new kf7(activity, pdVar2, (byte) 1));
+                            break;
+                        } else {
+                            pj7 messagesStorage = h3aVar.getMessagesStorage();
+                            byte[] bArr2 = messages_dhconfig.p;
+                            messagesStorage.I();
+                            messagesStorage.y = bArr2;
+                            pj7 messagesStorage2 = h3aVar.getMessagesStorage();
+                            int i5 = messages_dhconfig.g;
+                            messagesStorage2.I();
+                            messagesStorage2.E = i5;
+                            pj7 messagesStorage3 = h3aVar.getMessagesStorage();
+                            int i6 = messages_dhconfig.version;
+                            messagesStorage3.I();
+                            messagesStorage3.x = i6;
+                            pj7 messagesStorage4 = h3aVar.getMessagesStorage();
+                            pj7 messagesStorage5 = h3aVar.getMessagesStorage();
+                            messagesStorage5.I();
+                            int i7 = messagesStorage5.x;
+                            pj7 messagesStorage6 = h3aVar.getMessagesStorage();
+                            messagesStorage6.I();
+                            int i8 = messagesStorage6.E;
+                            pj7 messagesStorage7 = h3aVar.getMessagesStorage();
+                            messagesStorage7.I();
+                            messagesStorage4.a.c(new br1((Object) messagesStorage4, i7, i8, (Object) messagesStorage7.y, (byte) 10));
+                        }
+                    }
+                    byte[] bArr3 = new byte[256];
+                    for (int i9 = 0; i9 < 256; i9++) {
+                        bArr3[i9] = (byte) (((byte) (Utilities.b.nextDouble() * 256.0d)) ^ messages_dhconfig.random[i9]);
+                    }
+                    h3aVar.getMessagesStorage().I();
+                    BigInteger valueOf = BigInteger.valueOf(r0.E);
+                    BigInteger bigInteger = new BigInteger(1, bArr3);
+                    pj7 messagesStorage8 = h3aVar.getMessagesStorage();
+                    messagesStorage8.I();
+                    byte[] byteArray = valueOf.modPow(bigInteger, new BigInteger(1, messagesStorage8.y)).toByteArray();
+                    if (byteArray.length > 256) {
+                        byte[] bArr4 = new byte[256];
+                        System.arraycopy(byteArray, 1, bArr4, 0, 256);
+                        byteArray = bArr4;
+                    }
+                    TLRPC.TL_messages_requestEncryption tL_messages_requestEncryption = new TLRPC.TL_messages_requestEncryption();
+                    tL_messages_requestEncryption.g_a = byteArray;
+                    tL_messages_requestEncryption.user_id = h3aVar.getMessagesController().q1(user3);
+                    tL_messages_requestEncryption.random_id = Utilities.b.nextInt();
+                    h3aVar.getConnectionsManager().sendRequest(tL_messages_requestEncryption, new fo0((Object) h3aVar, (Object) activity, (Object) pdVar2, (Object) bArr3, (Object) user3, (byte) 14), 2);
+                    break;
+                } else {
+                    h3aVar.f.clear();
+                    ol.d3(new e3a(h3aVar, activity, pdVar2, false ? 1 : 0));
+                    break;
+                }
+            case 18:
+                dda ddaVar = (dda) obj4;
+                t87 t87Var = (t87) obj3;
+                String str2 = (String) obj2;
+                Runnable runnable = (Runnable) obj;
+                am6 am6Var = ddaVar.x;
+                if (tL_error == null) {
+                    am6Var.k(t87Var.D1(), 0L);
+                    ddaVar.getMessagesController().X3((TLRPC.Updates) tLObject, false);
+                    am6Var.k(t87Var.D1(), Long.valueOf(SystemClock.elapsedRealtime()));
+                }
+                ol.d3(new is9((Object) ddaVar, (Object) str2, (Object) runnable, (byte) 13));
+                break;
+            case 19:
+                ol.d3(new d7a(obj4, tLObject, obj3, obj2, obj, tL_error, (byte) 5));
+                break;
+            case 20:
+                q0b q0bVar = (q0b) obj4;
+                q0bVar.getClass();
+                ol.d3(new d7a((Object) q0bVar, tLObject, obj3, obj2, obj, tL_error, (byte) 4));
+                break;
+            case 21:
+                ol.d3(new m2b((c3b) obj4, (pd) obj3, tLObject, (TL_stars.InputSavedStarGift) obj2, (qic) obj, (byte) 1));
+                break;
+            case 22:
+                ol.d3(new d7a(obj4, tLObject, obj3, obj2, obj, tL_error, (byte) 9));
+                break;
+            case 23:
+                s2b s2bVar = (s2b) obj4;
+                s2bVar.getClass();
+                ol.d3(new d7a((Object) s2bVar, tLObject, obj3, obj2, obj, tL_error, (byte) 10));
+                break;
+            case 24:
+                hg8 hg8Var = (hg8) obj4;
+                TLRPC.TL_messages_getAttachedStickers tL_messages_getAttachedStickers = (TLRPC.TL_messages_getAttachedStickers) obj2;
+                zxa zxaVar = (zxa) obj;
+                if (tL_error != null && qf4.r(tL_error.text) && obj3 != null) {
+                    qf4.n(hg8Var.a).u(new Object[]{tL_messages_getAttachedStickers, zxaVar}, obj3);
+                    break;
+                } else {
+                    zxaVar.run(tLObject, tL_error);
+                    break;
+                }
+            case 25:
+                ol.d3(new m2b((tab) obj4, (TLRPC.TL_messages_getStickers) obj3, tLObject, (ArrayList) obj2, (LongSparseArray) obj, (byte) 3));
                 break;
             default:
-                vhc vhcVar2 = (vhc) obj3;
-                boolean[] zArr3 = (boolean[]) obj2;
-                vhc vhcVar3 = (vhc) obj;
-                if (vhcVar2 != null && !zArr[0]) {
-                    vhcVar2.a(Boolean.FALSE);
-                    if (!zArr3[0] && vhcVar3 != null) {
-                        vhcVar3.a("cancelled");
-                        zArr3[0] = true;
-                        break;
-                    }
+                wdb wdbVar = (wdb) obj4;
+                TL_stories.StoryItem storyItem = (TL_stories.StoryItem) obj3;
+                TLRPC.TL_messages_getAttachedStickers tL_messages_getAttachedStickers2 = (TLRPC.TL_messages_getAttachedStickers) obj2;
+                iv9 iv9Var = (iv9) obj;
+                if (tL_error != null && qf4.r(tL_error.text) && storyItem != null) {
+                    qf4.n(wdbVar.a).u(new Object[]{tL_messages_getAttachedStickers2, iv9Var}, storyItem);
+                    break;
+                } else {
+                    iv9Var.run(tLObject, tL_error);
+                    break;
                 }
-                break;
         }
     }
 
-    public /* synthetic */ yu0(j2b j2bVar, vhc vhcVar, boolean[] zArr, boolean[] zArr2, Object obj, byte b) {
+    public /* synthetic */ yu0(Object obj, Object obj2, Object obj3, Object obj4, byte b) {
         this.a = b;
-        this.c = vhcVar;
-        this.b = zArr;
-        this.d = zArr2;
-        this.e = obj;
+        this.b = obj;
+        this.e = obj2;
+        this.c = obj3;
+        this.d = obj4;
     }
 
-    public /* synthetic */ yu0(boolean[] zArr, TL_wallet.inputTonConnectOauthSession[] inputtonconnectoauthsessionArr, yx0[] yx0VarArr, yx0[] yx0VarArr2) {
-        this.a = (byte) 1;
-        this.b = zArr;
-        this.c = inputtonconnectoauthsessionArr;
-        this.d = yx0VarArr;
-        this.e = yx0VarArr2;
+    public /* synthetic */ yu0(Object obj, Object obj2, Object obj3, String str, byte b) {
+        this.a = b;
+        this.b = obj;
+        this.e = obj2;
+        this.d = obj3;
+        this.c = str;
+    }
+
+    public /* synthetic */ yu0(Object obj, String str, Object obj2, Object obj3, byte b) {
+        this.a = b;
+        this.b = obj;
+        this.c = str;
+        this.e = obj2;
+        this.d = obj3;
     }
 }

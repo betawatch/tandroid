@@ -1,43 +1,12 @@
 // default package
 
-/* compiled from: r8-map-id-f62e236920763c998eb624a0ee24bec0d616b5d14d253ce5ce80e1d3a8d76c43 */
+/* compiled from: r8-map-id-a1fbd2bd6d1f506293aad2a8b3024b9d8b92e90e827b38a0958e3a1a37fff2c9 */
 /* loaded from: classes.dex */
 public abstract class gze {
-    public static Integer a(String str) {
-        if (str == null) {
-            return null;
+    public static final void a(int i) {
+        if (i >= 1) {
+            return;
         }
-        switch (str.hashCode()) {
-            case -1118317585:
-                return str.equals("REPEAT_ALL_AND_SHUFFLE") ? 3 : null;
-            case -962896020:
-                return str.equals("REPEAT_SINGLE") ? 2 : null;
-            case 1645938909:
-                return str.equals("REPEAT_ALL") ? 1 : null;
-            case 1645952171:
-                return str.equals("REPEAT_OFF") ? 0 : null;
-            default:
-                return null;
-        }
-    }
-
-    public static String b(Integer num) {
-        if (num == null) {
-            return null;
-        }
-        int intValue = num.intValue();
-        if (intValue == 0) {
-            return "REPEAT_OFF";
-        }
-        if (intValue == 1) {
-            return "REPEAT_ALL";
-        }
-        if (intValue == 2) {
-            return "REPEAT_SINGLE";
-        }
-        if (intValue != 3) {
-            return null;
-        }
-        return "REPEAT_ALL_AND_SHUFFLE";
+        cqa.h(dn9.k(i, "Expected positive parallelism level, but got "));
     }
 }

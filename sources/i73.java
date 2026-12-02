@@ -1,28 +1,60 @@
 // default package
 
-/* compiled from: r8-map-id-f62e236920763c998eb624a0ee24bec0d616b5d14d253ce5ce80e1d3a8d76c43 */
-/* loaded from: classes.dex */
-public final class i73 {
-    public final int[] a;
-    public final int b;
-    public final byte c;
-    public final int d;
-    public final int e;
-    public final int f;
-    public final int g;
-    public final int h;
-    public final jq4 i;
+import android.content.Context;
+import android.graphics.Canvas;
+import android.graphics.Rect;
+import android.text.TextPaint;
+import android.view.View;
+import java.util.HashSet;
 
-    /* JADX WARN: Multi-variable type inference failed */
-    public i73(int i, int i2, int[] iArr, int i3, int i4, int i5, int i6, int i7, jq4 jq4Var) {
-        this.b = i;
-        this.a = iArr;
-        this.c = i2;
-        this.e = i3;
-        this.f = i4;
-        this.g = i5;
-        this.h = i6;
-        this.d = i7;
-        this.i = jq4Var;
+/* compiled from: r8-map-id-a1fbd2bd6d1f506293aad2a8b3024b9d8b92e90e827b38a0958e3a1a37fff2c9 */
+/* loaded from: classes2.dex */
+public final class i73 extends View implements ptb {
+    public final TextPaint a;
+    public final TextPaint b;
+    public final String c;
+    public final String d;
+    public final Rect e;
+
+    public i73(Context context, String str, String str2) {
+        super(context);
+        TextPaint textPaint = new TextPaint(1);
+        this.a = textPaint;
+        TextPaint textPaint2 = new TextPaint(1);
+        this.b = textPaint2;
+        this.e = new Rect();
+        this.c = str;
+        this.d = str2;
+        textPaint.setTextSize(ol.M(24.0f));
+        textPaint2.setTextSize(ol.M(14.0f));
+        textPaint.setColor(xtb.w0(null, xtb.G6, false));
+        textPaint2.setColor(xtb.w0(null, xtb.H6, false));
+    }
+
+    @Override // android.view.View
+    public final void onDraw(Canvas canvas) {
+        TextPaint textPaint = this.b;
+        String str = this.d;
+        float measureText = textPaint.measureText(str);
+        TextPaint textPaint2 = this.a;
+        String str2 = this.c;
+        float measureText2 = textPaint2.measureText(str2);
+        int length = str2.length();
+        Rect rect = this.e;
+        textPaint2.getTextBounds(str2, 0, length, rect);
+        textPaint.getTextBounds(str, 0, str.length(), rect);
+        canvas.drawText(str2, (getWidth() * 0.25f) - (measureText2 / 2.0f), (getHeight() / 2.0f) + (rect.height() / 2.0f), textPaint2);
+        canvas.drawText(str, (getWidth() * 0.7f) - (measureText / 2.0f), (getHeight() / 2.0f) + (rect.height() / 2.0f), textPaint);
+    }
+
+    @Override // ptb
+    public final void updateColors() {
+        this.a.setColor(xtb.w0(null, xtb.G6, false));
+        this.b.setColor(xtb.w0(null, xtb.H6, false));
+        invalidate();
+    }
+
+    @Override // ptb
+    public final void addColorKeys(HashSet hashSet) {
     }
 }

@@ -1,147 +1,84 @@
 // default package
 
-import android.content.Context;
 import android.view.View;
-import android.view.ViewGroup;
-import android.widget.TextView;
 import java.util.ArrayList;
+import java.util.concurrent.atomic.AtomicReference;
 import org.telegram.tgnet.TLRPC;
 import org.telegram.ui.ActionBar.a;
 
-/* compiled from: r8-map-id-f62e236920763c998eb624a0ee24bec0d616b5d14d253ce5ce80e1d3a8d76c43 */
+/* compiled from: r8-map-id-a1fbd2bd6d1f506293aad2a8b3024b9d8b92e90e827b38a0958e3a1a37fff2c9 */
 /* loaded from: classes2.dex */
-public final class hja extends tb9 {
-    public final Context c;
-    public boolean d;
-    public boolean e;
-    public ArrayList f;
-    public final /* synthetic */ jja h;
+public final class hja implements as7 {
+    public final /* synthetic */ TLRPC.Dialog a;
+    public final /* synthetic */ AtomicReference b;
+    public final /* synthetic */ View c;
+    public final /* synthetic */ zja d;
 
-    public hja(jja jjaVar, Context context) {
-        this.h = jjaVar;
-        this.c = context;
+    public hja(zja zjaVar, TLRPC.Dialog dialog, AtomicReference atomicReference, View view) {
+        this.d = zjaVar;
+        this.a = dialog;
+        this.b = atomicReference;
+        this.c = view;
     }
 
-    @Override // tb9
-    public final boolean D(zc9 zc9Var) {
-        return zc9Var.f != 1;
-    }
-
-    public final TLRPC.TL_forumTopic E(int i) {
-        int i2 = i - 1;
-        if (this.d) {
-            i2 = i - 2;
-        }
-        ArrayList arrayList = this.f;
-        if (arrayList == null || i2 < 0 || i2 >= arrayList.size()) {
-            return null;
-        }
-        return (TLRPC.TL_forumTopic) this.f.get(i2);
-    }
-
-    @Override // cc9
-    public final int b() {
-        ArrayList arrayList = this.f;
-        return (arrayList != null ? arrayList.size() + 1 : 0) + (this.d ? 1 : 0);
-    }
-
-    @Override // cc9
-    public final int d(int i) {
-        return i == 0 ? 1 : 0;
-    }
-
-    @Override // cc9
-    public final void t(zc9 zc9Var, int i) {
-        long j;
-        if (zc9Var.f == 0) {
-            sja sjaVar = (sja) zc9Var.a;
-            if (i == 1 && this.d) {
-                sjaVar.setAsNewBotForumTopic(this.e);
-                return;
+    @Override // as7
+    public final void didReceivedNotification(int i, int i2, Object... objArr) {
+        zja zjaVar = this.d;
+        mc9 mc9Var = zjaVar.v1;
+        xja xjaVar = zjaVar.C1;
+        a aVar = zjaVar.q2;
+        long longValue = ((Long) objArr[0]).longValue();
+        TLRPC.Dialog dialog = this.a;
+        if (longValue == (-dialog.id)) {
+            ArrayList arrayList = xjaVar.f;
+            AtomicReference atomicReference = this.b;
+            boolean z = (arrayList == null && zg7.s1(zjaVar.a).h4.l(-dialog.id) != null) || atomicReference.get() == null;
+            xjaVar.f = zg7.s1(zjaVar.a).h4.l(-dialog.id);
+            xjaVar.d = mhc.w(zg7.s1(zjaVar.a).X1(Long.valueOf(dialog.id)));
+            xjaVar.e = mhc.x(zg7.s1(zjaVar.a).X1(Long.valueOf(dialog.id)));
+            if (z) {
+                xjaVar.f();
             }
-            if (this.f != null) {
-                TLRPC.TL_forumTopic E = E(i);
-                jja jjaVar = this.h;
-                TLRPC.Dialog dialog = jjaVar.t2;
-                boolean z = E != null && jjaVar.L1.h((long) E.id) >= 0;
-                kja kjaVar = sjaVar.b;
-                int i2 = sjaVar.f;
-                ne0 ne0Var = sjaVar.a;
-                TextView textView = sjaVar.c;
-                if (dialog != null) {
-                    TLRPC.Chat M0 = fg7.s1(i2).M0(Long.valueOf(-dialog.id));
-                    if (dialog.id > 0) {
-                        textView.setText(E.title);
-                        j = 0;
-                    } else if (M0 == null) {
-                        j = 0;
-                        textView.setText("");
-                    } else if (M0.monoforum) {
-                        j = 0;
-                        textView.setText(fg7.s1(i2).A1(bh3.n(E.from_id), false));
-                    } else {
-                        j = 0;
-                        textView.setText(E.title);
-                    }
-                    if (ae2.p0(M0)) {
-                        ne0Var.setAnimatedEmojiDrawable(null);
-                        ne0Var.setImageDrawable(null);
-                        long n = bh3.n(E.from_id);
-                        if (bh3.D(n)) {
-                            TLRPC.User X1 = fg7.s1(i2).X1(Long.valueOf(n));
-                            cub.X(textView, etb.j5, sjaVar.h);
-                            kjaVar.q(X1);
-                            if (X1 != null) {
-                                textView.setText(pw2.m(0, X1.first_name, X1.last_name));
-                            } else {
-                                textView.setText("");
-                            }
-                            ne0Var.g(X1, kjaVar);
-                            ne0Var.setRoundRadius(gl.M(28.0f));
-                        } else {
-                            TLRPC.Chat M02 = fg7.s1(i2).M0(Long.valueOf(n));
-                            if (M02 != null) {
-                                textView.setText(M02.title);
-                            } else {
-                                textView.setText("");
-                            }
-                            kjaVar.p(M02);
-                            ne0Var.g(M0, kjaVar);
-                        }
-                    } else if (E.icon_emoji_id != j) {
-                        ne0Var.setImageDrawable(null);
-                        ne0Var.setAnimatedEmojiDrawable(new vl(13, dgc.t0, E.icon_emoji_id));
-                    } else {
-                        ne0Var.setAnimatedEmojiDrawable(null);
-                        nq4 nq4Var = new nq4(E.icon_color);
-                        u56 u56Var = new u56(1, null);
-                        String upperCase = E.title.trim().toUpperCase();
-                        u56Var.a(upperCase.length() >= 1 ? upperCase.substring(0, 1) : "");
-                        u56Var.i = 1.8f;
-                        co2 co2Var = new co2(nq4Var, u56Var, 0, 0);
-                        co2Var.x = true;
-                        ne0Var.setImageDrawable(co2Var);
-                    }
-                    ne0Var.setRoundRadius((M0 == null || !M0.forum || z) ? gl.M(28.0f) : gl.M(16.0f));
-                    sjaVar.d = dialog.id;
-                    sjaVar.e = E.id;
+            if (xjaVar.f != null) {
+                es7.f(zjaVar.a).n(this, es7.t5);
+            }
+            if (z) {
+                mc9Var.setVisibility(0);
+                mc9Var.setAlpha(0.0f);
+                aVar.setVisibility(0);
+                aVar.setAlpha(0.0f);
+                if (mhc.w(zg7.s1(zjaVar.a).X1(Long.valueOf(dialog.id)))) {
+                    aVar.setTitle(uh3.t(zg7.s1(zjaVar.a).X1(Long.valueOf(dialog.id))));
+                    aVar.setSubtitle(pf6.M0(2131745384, null));
+                } else if (ne2.o0(zjaVar.a, dialog.id)) {
+                    int i3 = zjaVar.a;
+                    aVar.setTitle(kr4.j(i3, zg7.s1(i3).M0(Long.valueOf(-dialog.id)), false));
+                    aVar.setSubtitle(pf6.M0(2131745384, null));
+                } else {
+                    aVar.setTitle(zg7.s1(zjaVar.a).M0(Long.valueOf(-dialog.id)).title);
+                    aVar.setSubtitle(pf6.M0(2131745364, null));
+                }
+                zjaVar.D2 = zjaVar.C2;
+                nva nvaVar = zjaVar.s2;
+                if (nvaVar != null) {
+                    nvaVar.d();
+                }
+                int[] iArr = new int[2];
+                nva nvaVar2 = new nva(new pn4(0.0f));
+                ova ovaVar = new ova(1000.0f);
+                bw1 bw1Var = zjaVar.W1;
+                ovaVar.b((bw1Var == null || !bw1Var.b) ? 800.0f : 10.0f);
+                ovaVar.a(1.0f);
+                nvaVar2.m = ovaVar;
+                zjaVar.s2 = nvaVar2;
+                nvaVar2.b(new ria(this, this.c, iArr, (byte) 1));
+                zjaVar.s2.a(new fx0(this, (byte) 12));
+                zjaVar.s2.h();
+                if (atomicReference.get() != null) {
+                    ol.r((Runnable) atomicReference.get());
+                    atomicReference.set(null);
                 }
             }
         }
-    }
-
-    @Override // cc9
-    public final zc9 x(ViewGroup viewGroup, int i) {
-        View view;
-        Context context = this.c;
-        if (i == 0 || i == 2) {
-            sja sjaVar = new sja(context, this.h.H0);
-            sjaVar.setLayoutParams(new lc9(-1, gl.M(100.0f)));
-            view = sjaVar;
-        } else {
-            view = new View(context);
-            view.setLayoutParams(new lc9(-1, a.getCurrentActionBarHeight()));
-        }
-        return new eb9(view);
     }
 }

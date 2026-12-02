@@ -1,40 +1,29 @@
 // default package
 
-import org.telegram.messenger.beta.R;
+import android.animation.ValueAnimator;
 
-/* compiled from: r8-map-id-f62e236920763c998eb624a0ee24bec0d616b5d14d253ce5ce80e1d3a8d76c43 */
+/* compiled from: r8-map-id-a1fbd2bd6d1f506293aad2a8b3024b9d8b92e90e827b38a0958e3a1a37fff2c9 */
 /* loaded from: classes3.dex */
-public final class sw0 extends d6 {
+public final /* synthetic */ class sw0 implements ValueAnimator.AnimatorUpdateListener {
     public final /* synthetic */ byte a;
-    public final /* synthetic */ ix0 b;
+    public final /* synthetic */ ux0 b;
 
-    public /* synthetic */ sw0(ix0 ix0Var, byte b) {
+    public /* synthetic */ sw0(ux0 ux0Var, byte b) {
         this.a = b;
-        this.b = ix0Var;
+        this.b = ux0Var;
     }
 
-    @Override // d6
-    public final void b(int i) {
+    @Override // android.animation.ValueAnimator.AnimatorUpdateListener
+    public final void onAnimationUpdate(ValueAnimator valueAnimator) {
         byte b = this.a;
-        ix0 ix0Var = this.b;
+        ux0 ux0Var = this.b;
         switch (b) {
             case 0:
-                if (i != -1) {
-                    if (i == R.id.menu_collapse_bot) {
-                        ix0Var.z0 = true;
-                        ix0Var.m(true);
-                        break;
-                    }
-                } else if (!ix0Var.E.A()) {
-                    ix0Var.v();
-                    break;
-                }
+                ux0Var.S0 = ((Float) valueAnimator.getAnimatedValue()).floatValue();
+                ux0Var.i();
                 break;
             default:
-                if (i == -1) {
-                    ix0Var.v();
-                    break;
-                }
+                ux0Var.F.setAlpha(((Float) valueAnimator.getAnimatedValue()).floatValue());
                 break;
         }
     }

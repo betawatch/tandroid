@@ -1,84 +1,43 @@
 // default package
 
-/* compiled from: r8-map-id-f62e236920763c998eb624a0ee24bec0d616b5d14d253ce5ce80e1d3a8d76c43 */
-/* loaded from: classes.dex */
-public final class a93 extends blb implements gu4 {
+import org.telegram.ui.DataSettingsActivity;
+
+/* compiled from: r8-map-id-a1fbd2bd6d1f506293aad2a8b3024b9d8b92e90e827b38a0958e3a1a37fff2c9 */
+/* loaded from: classes2.dex */
+public final /* synthetic */ class a93 implements Runnable {
     public final /* synthetic */ byte a;
-    public boolean b;
-    public final /* synthetic */ Object c;
+    public final /* synthetic */ DataSettingsActivity b;
 
-    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
-    public /* synthetic */ a93(Object obj, dy2 dy2Var, byte b) {
-        super(2, dy2Var);
+    public /* synthetic */ a93(DataSettingsActivity dataSettingsActivity, byte b) {
         this.a = b;
-        this.c = obj;
+        this.b = dataSettingsActivity;
     }
 
-    @Override // ag0
-    public final dy2 create(Object obj, dy2 dy2Var) {
+    /* JADX WARN: Type inference failed for: r9v3, types: [boolean] */
+    @Override // java.lang.Runnable
+    public final void run() {
+        ?? r9;
         byte b = this.a;
-        Object obj2 = this.c;
+        DataSettingsActivity dataSettingsActivity = this.b;
+        byte b2 = 1;
         switch (b) {
             case 0:
-                return new a93((u93) obj2, dy2Var, (byte) 0);
-            default:
-                return new a93((cy5) obj2, dy2Var, (byte) 1);
-        }
-    }
-
-    @Override // gu4
-    public final Object invoke(Object obj, Object obj2) {
-        byte b = this.a;
-        lec lecVar = lec.a;
-        switch (b) {
-            case 0:
-                return ((a93) create((mo4) obj, (dy2) obj2)).invokeSuspend(lecVar);
-            default:
-                return ((a93) create((yy2) obj, (dy2) obj2)).invokeSuspend(lecVar);
-        }
-    }
-
-    @Override // ag0
-    public final Object invokeSuspend(Object obj) {
-        byte b = this.a;
-        Object obj2 = this.c;
-        zy2 zy2Var = zy2.a;
-        switch (b) {
-            case 0:
-                boolean z = this.b;
-                if (!z) {
-                    m3f.b(obj);
-                    this.b = true;
-                    if (((u93) obj2).e(this) == zy2Var) {
-                        return zy2Var;
-                    }
-                } else {
-                    if (!z) {
-                        rmb.g("call to 'resume' before 'invoke' with coroutine");
-                        return null;
-                    }
-                    m3f.b(obj);
+                dataSettingsActivity.getMediaDataController().G(true);
+                break;
+            case 1:
+                dataSettingsActivity.X = true;
+                if (dataSettingsActivity.a != null && (r9 = dataSettingsActivity.s) >= 0) {
+                    dataSettingsActivity.s0(r9 == true ? 1 : 0);
+                    break;
                 }
-                return lec.a;
+                break;
             default:
-                boolean z2 = this.b;
-                if (!z2) {
-                    m3f.b(obj);
-                    lo4 data = ((cy5) obj2).c.a.getData();
-                    this.b = true;
-                    obj = sse.b(data, this);
-                    if (obj == zy2Var) {
-                        return zy2Var;
-                    }
-                } else {
-                    if (!z2) {
-                        rmb.g("call to 'resume' before 'invoke' with coroutine");
-                        return null;
-                    }
-                    m3f.b(obj);
-                }
-                dn7 dn7Var = (dn7) obj;
-                return dn7Var != null ? dn7Var.a() : g44.a;
+                x71.k0 = null;
+                DataSettingsActivity dataSettingsActivity2 = this.b;
+                a93 a93Var = new a93(dataSettingsActivity2, b2);
+                ol.e3(a93Var, 100L);
+                x71.d0(new oac((Object) dataSettingsActivity2, (Object) a93Var, System.currentTimeMillis(), (byte) 1));
+                break;
         }
     }
 }

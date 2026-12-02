@@ -1,32 +1,53 @@
 // default package
 
-/* JADX WARN: Failed to restore enum class, 'enum' modifier and super class removed */
-/* JADX WARN: Unknown enum class pattern. Please report as an issue! */
-/* compiled from: r8-map-id-f62e236920763c998eb624a0ee24bec0d616b5d14d253ce5ce80e1d3a8d76c43 */
+import android.graphics.Canvas;
+import android.graphics.ColorFilter;
+import android.graphics.Paint;
+import android.graphics.Path;
+import android.graphics.RectF;
+import android.graphics.drawable.Drawable;
+import android.view.View;
+
+/* compiled from: r8-map-id-a1fbd2bd6d1f506293aad2a8b3024b9d8b92e90e827b38a0958e3a1a37fff2c9 */
 /* loaded from: classes2.dex */
-public final class sb9 {
-    public static final sb9 a;
-    public static final sb9 b;
-    public static final /* synthetic */ sb9[] c;
+public final class sb9 extends Drawable {
+    public final Paint a = new Paint(1);
+    public final /* synthetic */ View b;
+    final /* synthetic */ Path c;
+    public final /* synthetic */ RectF d;
+    public final /* synthetic */ mc9 e;
 
-    /* JADX INFO: Fake field, exist only in values array */
-    sb9 EF0;
-
-    static {
-        sb9 sb9Var = new sb9("FULL_BACKGROUND", 0);
-        sb9 sb9Var2 = new sb9("SECTION_COLOR_BACKGROUND", 1);
-        sb9 sb9Var3 = new sb9("OPTIMIZED_BACKGROUND", 2);
-        a = sb9Var3;
-        sb9 sb9Var4 = new sb9("DRAW_VERTICES", 3);
-        b = sb9Var4;
-        c = new sb9[]{sb9Var, sb9Var2, sb9Var3, sb9Var4};
+    public sb9(mc9 mc9Var, View view, Path path, RectF rectF) {
+        this.e = mc9Var;
+        this.b = view;
+        this.c = path;
+        this.d = rectF;
     }
 
-    public static sb9 valueOf(String str) {
-        return (sb9) Enum.valueOf(sb9.class, str);
+    @Override // android.graphics.drawable.Drawable
+    public final void draw(Canvas canvas) {
+        canvas.save();
+        View view = this.b;
+        canvas.translate(-view.getX(), -view.getY());
+        canvas.clipPath(this.c);
+        int v0 = xtb.v0(xtb.d6, this.e.o2);
+        Paint paint = this.a;
+        paint.setColor(lo2.o(v0, paint.getAlpha()));
+        canvas.drawRect(this.d, paint);
+        canvas.restore();
     }
 
-    public static sb9[] values() {
-        return (sb9[]) c.clone();
+    @Override // android.graphics.drawable.Drawable
+    public final int getOpacity() {
+        return -2;
+    }
+
+    @Override // android.graphics.drawable.Drawable
+    public final void setAlpha(int i) {
+        this.a.setAlpha(i);
+    }
+
+    @Override // android.graphics.drawable.Drawable
+    public final void setColorFilter(ColorFilter colorFilter) {
     }
 }

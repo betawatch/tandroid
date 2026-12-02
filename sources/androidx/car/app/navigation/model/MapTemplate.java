@@ -6,9 +6,9 @@ import androidx.car.app.model.ItemList;
 import androidx.car.app.model.Pane;
 import j$.util.Objects;
 
-/* compiled from: r8-map-id-f62e236920763c998eb624a0ee24bec0d616b5d14d253ce5ce80e1d3a8d76c43 */
+/* compiled from: r8-map-id-a1fbd2bd6d1f506293aad2a8b3024b9d8b92e90e827b38a0958e3a1a37fff2c9 */
 /* loaded from: classes.dex */
-public final class MapTemplate implements ppb {
+public final class MapTemplate implements iqb {
     private final ActionStrip mActionStrip;
     private final Header mHeader;
     private final ItemList mItemList;
@@ -58,7 +58,7 @@ public final class MapTemplate implements ppb {
         return Objects.hash(this.mMapController, this.mPane, this.mItemList, this.mHeader, this.mActionStrip);
     }
 
-    public MapTemplate(rn6 rn6Var) {
+    public MapTemplate(lo6 lo6Var) {
         throw null;
     }
 }

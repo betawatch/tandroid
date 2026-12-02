@@ -1,65 +1,33 @@
 // default package
 
-import android.content.Context;
+import org.telegram.messenger.voip.VoIPService;
+import org.telegram.tgnet.TLRPC;
 import org.telegram.ui.LaunchActivity;
 
-/* compiled from: r8-map-id-f62e236920763c998eb624a0ee24bec0d616b5d14d253ce5ce80e1d3a8d76c43 */
+/* compiled from: r8-map-id-a1fbd2bd6d1f506293aad2a8b3024b9d8b92e90e827b38a0958e3a1a37fff2c9 */
 /* loaded from: classes2.dex */
-public final class dc5 extends qc5 {
-    public final /* synthetic */ byte h = 0;
-    public final /* synthetic */ tb9 n;
+public final class dc5 implements as7 {
+    public final /* synthetic */ long a;
+    public final /* synthetic */ LaunchActivity b;
+    public final /* synthetic */ k5 c;
 
-    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
-    public dc5(se5 se5Var, Context context) {
-        super(context, true);
-        this.n = se5Var;
+    public dc5(long j, LaunchActivity launchActivity, k5 k5Var) {
+        this.a = j;
+        this.b = launchActivity;
+        this.c = k5Var;
     }
 
-    @Override // qc5, android.view.ViewGroup, android.view.View
-    public final void onAttachedToWindow() {
-        byte b = this.h;
-        tb9 tb9Var = this.n;
-        switch (b) {
-            case 0:
-                super.onAttachedToWindow();
-                jc5 jc5Var = ((ec5) tb9Var).N;
-                if (jc5Var.F1.getVisibility() == 0 && jc5Var.B4) {
-                    jc5Var.z0(this, true);
-                    break;
-                }
-                break;
-            default:
-                super.onAttachedToWindow();
-                se5 se5Var = (se5) tb9Var;
-                if (se5Var.r && getParticipant() != null) {
-                    se5Var.E(this, true);
-                    break;
-                }
-                break;
+    @Override // as7
+    public final void didReceivedNotification(int i, int i2, Object... objArr) {
+        le2 le2Var;
+        TLRPC.GroupCall groupCall;
+        if (VoIPService.getSharedInstance() != null) {
+            es7.e().n(this, es7.u2);
+            VoIPService sharedInstance = VoIPService.getSharedInstance();
+            if (sharedInstance == null || (le2Var = sharedInstance.groupCall) == null || (groupCall = le2Var.b) == null || groupCall.id != this.a || this.b.isFinishing()) {
+                return;
+            }
+            ed5.N0(this.b, this.c, null, null, false, null);
         }
-    }
-
-    @Override // qc5, android.view.ViewGroup, android.view.View
-    public final void onDetachedFromWindow() {
-        byte b = this.h;
-        tb9 tb9Var = this.n;
-        switch (b) {
-            case 0:
-                super.onDetachedFromWindow();
-                jc5 jc5Var = ((ec5) tb9Var).N;
-                jc5 jc5Var2 = jc5.o5;
-                jc5Var.z0(this, false);
-                break;
-            default:
-                super.onDetachedFromWindow();
-                ((se5) tb9Var).E(this, false);
-                break;
-        }
-    }
-
-    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
-    public dc5(ec5 ec5Var, LaunchActivity launchActivity) {
-        super(launchActivity, false);
-        this.n = ec5Var;
     }
 }

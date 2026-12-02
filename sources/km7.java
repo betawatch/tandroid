@@ -1,27 +1,30 @@
 // default package
 
-import org.telegram.tgnet.TLObject;
+/* compiled from: r8-map-id-a1fbd2bd6d1f506293aad2a8b3024b9d8b92e90e827b38a0958e3a1a37fff2c9 */
+/* loaded from: classes2.dex */
+public final /* synthetic */ class km7 implements Runnable {
+    public final /* synthetic */ byte a;
+    public final /* synthetic */ rm7 b;
 
-/* compiled from: r8-map-id-f62e236920763c998eb624a0ee24bec0d616b5d14d253ce5ce80e1d3a8d76c43 */
-/* loaded from: classes.dex */
-public final class km7 extends ey2 {
-    public Object a;
-    public Object b;
-    public Object c;
-    public /* synthetic */ Object d;
-    public final /* synthetic */ mm7 e;
-    public int f;
-
-    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
-    public km7(mm7 mm7Var, dy2 dy2Var) {
-        super(dy2Var);
-        this.e = mm7Var;
+    public /* synthetic */ km7(rm7 rm7Var, byte b) {
+        this.a = b;
+        this.b = rm7Var;
     }
 
-    @Override // ag0
-    public final Object invokeSuspend(Object obj) {
-        this.d = obj;
-        this.f |= TLObject.FLAG_31;
-        return this.e.c(null, this);
+    @Override // java.lang.Runnable
+    public final void run() {
+        byte b = this.a;
+        rm7 rm7Var = this.b;
+        switch (b) {
+            case 0:
+                rm7Var.dismiss();
+                break;
+            case 1:
+                rm7Var.W0(true, false);
+                break;
+            default:
+                rm7Var.W0(true, false);
+                break;
+        }
     }
 }

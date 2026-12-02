@@ -1,170 +1,128 @@
 // default package
 
-import android.text.SpannableStringBuilder;
-import android.text.TextPaint;
-import android.view.View;
-import android.widget.LinearLayout;
-import java.util.ArrayList;
-import java.util.HashMap;
-import org.telegram.tgnet.tl.TL_stars;
+import android.graphics.Bitmap;
+import android.graphics.Canvas;
+import android.graphics.Paint;
+import org.telegram.messenger.Utilities;
 
-/* compiled from: r8-map-id-f62e236920763c998eb624a0ee24bec0d616b5d14d253ce5ce80e1d3a8d76c43 */
+/* compiled from: r8-map-id-a1fbd2bd6d1f506293aad2a8b3024b9d8b92e90e827b38a0958e3a1a37fff2c9 */
 /* loaded from: classes2.dex */
-public final class fy8 extends tnc {
-    public final /* synthetic */ int a;
-    public final /* synthetic */ atb b;
-    public final /* synthetic */ cla c;
+public final /* synthetic */ class fy8 implements Runnable {
+    public final /* synthetic */ byte a;
+    public final /* synthetic */ gy8 b;
 
-    public fy8(cla claVar, int i, atb atbVar) {
-        this.c = claVar;
-        this.a = i;
-        this.b = atbVar;
+    public /* synthetic */ fy8(gy8 gy8Var, byte b) {
+        this.a = b;
+        this.b = gy8Var;
     }
 
-    @Override // tnc
-    public final void a(ArrayList arrayList) {
-        cla claVar = this.c;
-        yx8 yx8Var = claVar.R;
-        z1b z1bVar = claVar.e;
-        ArrayList arrayList2 = new ArrayList();
-        int size = arrayList.size();
-        int i = 0;
-        while (i < size) {
-            Object obj = arrayList.get(i);
-            i++;
-            Integer num = (Integer) obj;
-            int intValue = num.intValue();
-            if (intValue != -1 && intValue != -2) {
-                arrayList2.add(num);
-            }
+    /* JADX WARN: Code restructure failed: missing block: B:28:0x0075, code lost:
+    
+        if (r2.getHeight() == r4.b.getHeight()) goto L41;
+     */
+    @Override // java.lang.Runnable
+    /*
+        Code decompiled incorrectly, please refer to instructions dump.
+    */
+    public final void run() {
+        byte b;
+        b09[] b09VarArr;
+        byte b2 = this.a;
+        gy8 gy8Var = this.b;
+        switch (b2) {
+            case 0:
+                synchronized (gy8Var.b) {
+                    b09[] b09VarArr2 = gy8Var.c;
+                    b09 b09Var = b09VarArr2[0];
+                    b09[] b09VarArr3 = gy8Var.d;
+                    b = 2;
+                    b09VarArr = new b09[]{b09Var, b09VarArr3[0], b09VarArr2[1], b09VarArr3[1], b09VarArr2[2], b09VarArr3[2]};
+                }
+                boolean z = false;
+                for (int i = 0; i < 6; i += 2) {
+                    b09 b09Var2 = b09VarArr[i];
+                    b09 b09Var3 = b09VarArr[i + 1];
+                    if (b09Var2 != null && !b09Var2.c && b09Var2.f) {
+                        b09Var2.e = true;
+                        if (b09Var3 != null) {
+                            Bitmap bitmap = b09Var3.b;
+                            if (!b09Var3.d) {
+                                if (bitmap.getWidth() == b09Var2.b.getWidth()) {
+                                    break;
+                                }
+                            }
+                        }
+                        if (b09Var3 != null) {
+                            b09Var3.a();
+                        }
+                        b09Var3 = new b09();
+                        Bitmap createBitmap = Bitmap.createBitmap(b09Var2.b.getWidth(), b09Var2.b.getHeight(), Bitmap.Config.ARGB_8888);
+                        b09Var3.b = createBitmap;
+                        b09Var3.a = new Canvas(createBitmap);
+                        synchronized (gy8Var.b) {
+                            b09[] b09VarArr4 = gy8Var.d;
+                            int i2 = 0;
+                            while (true) {
+                                b09[] b09VarArr5 = gy8Var.c;
+                                if (i2 >= b09VarArr5.length) {
+                                    i2 = 0;
+                                } else if (b09VarArr5[i2] != b09Var2) {
+                                    i2++;
+                                }
+                            }
+                            b09VarArr4[i2] = b09Var3;
+                        }
+                        Bitmap bitmap2 = b09Var2.b;
+                        Utilities.stackBlurBitmap(bitmap2, Math.max(10, bitmap2.getWidth() / es7.J2));
+                        synchronized (gy8Var.b) {
+                            if (!b09Var3.d) {
+                                b09Var3.f = false;
+                                b09Var3.b.eraseColor(0);
+                            }
+                            b09Var3.a.drawBitmap(bitmap2, 0.0f, 0.0f, (Paint) null);
+                            b09Var3.f = true;
+                            Bitmap bitmap3 = b09Var3.b;
+                            int i3 = 0;
+                            while (true) {
+                                b09[] b09VarArr6 = gy8Var.c;
+                                if (i3 >= b09VarArr6.length) {
+                                    i3 = 0;
+                                } else if (b09VarArr6[i3] != b09Var2) {
+                                    i3++;
+                                }
+                            }
+                            gy8Var.a(i3, bitmap3);
+                        }
+                        if (!b09Var2.d) {
+                            b09Var2.f = false;
+                            b09Var2.b.eraseColor(0);
+                        }
+                        b09Var2.e = false;
+                        if (!b09Var2.d && b09Var2.c) {
+                            b09Var2.d = true;
+                            b09Var2.b.recycle();
+                        }
+                        z = true;
+                    }
+                }
+                if (z && gy8Var.e && gy8Var.h != null) {
+                    gy8Var.postInvalidateOnAnimation();
+                }
+                if (gy8Var.e && (gy8Var.G || gy8Var.I)) {
+                    ol.d3(new fy8(gy8Var, b));
+                    return;
+                } else {
+                    gy8Var.e = false;
+                    return;
+                }
+            case 1:
+                gy8Var.I = true;
+                gy8Var.postInvalidateOnAnimation();
+                return;
+            default:
+                gy8Var.b();
+                c09.a.postRunnable(gy8Var.s);
+                return;
         }
-        z1bVar.getClass();
-        HashMap hashMap = new HashMap();
-        ArrayList arrayList3 = z1bVar.e;
-        int size2 = arrayList3.size();
-        int i2 = 0;
-        while (i2 < size2) {
-            Object obj2 = arrayList3.get(i2);
-            i2++;
-            TL_stars.TL_starGiftCollection tL_starGiftCollection = (TL_stars.TL_starGiftCollection) obj2;
-            hashMap.put(Integer.valueOf(tL_starGiftCollection.collection_id), tL_starGiftCollection);
-        }
-        ArrayList arrayList4 = new ArrayList();
-        int size3 = arrayList2.size();
-        int i3 = 0;
-        while (i3 < size3) {
-            Object obj3 = arrayList2.get(i3);
-            i3++;
-            Integer num2 = (Integer) obj3;
-            num2.getClass();
-            TL_stars.TL_starGiftCollection tL_starGiftCollection2 = (TL_stars.TL_starGiftCollection) hashMap.get(num2);
-            if (tL_starGiftCollection2 != null) {
-                arrayList4.add(tL_starGiftCollection2);
-            }
-        }
-        arrayList3.clear();
-        arrayList3.addAll(arrayList4);
-        z1bVar.j();
-        ty8 currentPage = claVar.getCurrentPage();
-        if (currentPage != null) {
-            int f = currentPage.d ? z1bVar.f(currentPage.e.d) + 1 : 0;
-            claVar.n.f(0.0f, f, f);
-        }
-        gl.r(yx8Var);
-        gl.e3(yx8Var, 1000L);
-    }
-
-    @Override // tnc
-    public final void b(View view, int i, int i2) {
-        a2b a2bVar;
-        boolean z;
-        ty8 ty8Var = (ty8) view;
-        cla claVar = this.c;
-        z1b z1bVar = claVar.e;
-        if (i2 == 0) {
-            a2bVar = claVar.d;
-            z = false;
-        } else {
-            int i3 = i - 1;
-            if (i3 < 0) {
-                z1bVar.getClass();
-            } else if (i3 < z1bVar.d().size()) {
-                a2bVar = z1bVar.e(((TL_stars.TL_starGiftCollection) z1bVar.d().get(i3)).collection_id);
-                z = true;
-            }
-            a2bVar = null;
-            z = true;
-        }
-        ty8Var.d = z;
-        ty8Var.e = a2bVar;
-        if (a2bVar != null) {
-            a2bVar.a();
-        }
-        ty8Var.f(false);
-        LinearLayout linearLayout = ty8Var.E;
-        if (linearLayout != null) {
-            linearLayout.setVisibility(ty8Var.a.e.h() ? 0 : 8);
-        }
-        ty8Var.setVisibleHeight(claVar.U);
-        ty8Var.setHasTabs(!z1bVar.d().isEmpty());
-    }
-
-    @Override // tnc
-    public final boolean c(int i) {
-        return i != 0;
-    }
-
-    @Override // tnc
-    public final View d(int i) {
-        if (i == -1) {
-            return null;
-        }
-        int i2 = this.a;
-        atb atbVar = this.b;
-        cla claVar = this.c;
-        ty8 ty8Var = new ty8(claVar, i2, atbVar);
-        j15 j15Var = claVar.O;
-        if (j15Var != null) {
-            j15Var.b(ty8Var.f);
-        }
-        return ty8Var;
-    }
-
-    @Override // tnc
-    public final int e() {
-        return this.c.e.d().size() + 1;
-    }
-
-    @Override // tnc
-    public final int f(int i) {
-        if (i == 0) {
-            return -2;
-        }
-        return ((TL_stars.TL_starGiftCollection) this.c.e.d().get(i - 1)).collection_id;
-    }
-
-    @Override // tnc
-    public final CharSequence g(int i) {
-        if (i == 0) {
-            return ue6.M0(2131750199, null);
-        }
-        TL_stars.TL_starGiftCollection tL_starGiftCollection = (TL_stars.TL_starGiftCollection) this.c.e.d().get(i - 1);
-        if (tL_starGiftCollection == null) {
-            return null;
-        }
-        SpannableStringBuilder spannableStringBuilder = new SpannableStringBuilder(tL_starGiftCollection.title);
-        if (tL_starGiftCollection.icon != null) {
-            TextPaint textPaint = new TextPaint(1);
-            textPaint.setTextSize(gl.M(16.0f));
-            SpannableStringBuilder spannableStringBuilder2 = new SpannableStringBuilder("e ");
-            spannableStringBuilder2.setSpan(new gm(tL_starGiftCollection.icon, textPaint.getFontMetricsInt()), 0, 1, 33);
-            spannableStringBuilder.insert(0, (CharSequence) spannableStringBuilder2);
-        }
-        return spannableStringBuilder;
-    }
-
-    @Override // tnc
-    public final int h(int i) {
-        return i == 0 ? 0 : 1;
     }
 }

@@ -1,19 +1,67 @@
 // default package
 
-/* compiled from: r8-map-id-f62e236920763c998eb624a0ee24bec0d616b5d14d253ce5ce80e1d3a8d76c43 */
+/* compiled from: r8-map-id-a1fbd2bd6d1f506293aad2a8b3024b9d8b92e90e827b38a0958e3a1a37fff2c9 */
 /* loaded from: classes.dex */
-public final class nte implements hv7 {
-    public static final nte a = new nte();
+public final class nte extends lde {
+    private static final nte zzb;
+    private int zzd;
+    private int zze = 0;
+    private Object zzf;
+    private int zzg;
+    private int zzh;
 
     static {
-        psb.z(psb.q(rsd.class, psb.u(psb.q(rsd.class, new lqd(1)), 2)));
+        nte nteVar = new nte();
+        zzb = nteVar;
+        lde.k(nte.class, nteVar);
     }
 
-    @Override // t44
-    public final /* synthetic */ void a(Object obj, Object obj2) {
-        if (obj != null) {
-            throw new ClassCastException();
+    public static void o(nte nteVar, lve lveVar) {
+        nteVar.zzh = lveVar.a;
+        nteVar.zzd |= 2;
+    }
+
+    public static /* synthetic */ void p(nte nteVar, nze nzeVar) {
+        nteVar.zzf = nzeVar;
+        nteVar.zze = 4;
+    }
+
+    public static /* synthetic */ void q(nte nteVar, l2f l2fVar) {
+        nteVar.zzf = l2fVar;
+        nteVar.zze = 3;
+    }
+
+    public static /* synthetic */ void r(nte nteVar, int i) {
+        nteVar.zzg = i - 1;
+        nteVar.zzd |= 1;
+    }
+
+    public static vse s() {
+        return (vse) zzb.f();
+    }
+
+    @Override // lde
+    public final Object d(int i) {
+        int i2 = i - 1;
+        if (i2 == 0) {
+            return (byte) 1;
+        }
+        if (i2 == 2) {
+            return new dme(zzb, "\u0004\u0005\u0001\u0001\u0001\u0005\u0005\u0000\u0000\u0000\u0001᠌\u0000\u0002<\u0000\u0003<\u0000\u0004<\u0000\u0005᠌\u0001", new Object[]{"zzf", "zze", "zzd", "zzg", h2e.c, txe.class, l2f.class, nze.class, "zzh", h2e.e});
+        }
+        if (i2 == 3) {
+            return new nte();
+        }
+        if (i2 == 4) {
+            return new vse(zzb);
+        }
+        if (i2 == 5) {
+            return zzb;
         }
         throw null;
+    }
+
+    public final nze n() {
+        return this.zze == 4 ? (nze) this.zzf : nze.o();
     }
 }

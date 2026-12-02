@@ -1,16 +1,55 @@
 // default package
 
-import android.util.Base64;
-import java.security.SecureRandom;
+import android.content.ActivityNotFoundException;
+import android.content.DialogInterface;
+import android.content.Intent;
+import android.os.Build;
+import android.util.Log;
+import com.google.android.gms.common.api.GoogleApiActivity;
 
-/* compiled from: r8-map-id-f62e236920763c998eb624a0ee24bec0d616b5d14d253ce5ce80e1d3a8d76c43 */
+/* compiled from: r8-map-id-a1fbd2bd6d1f506293aad2a8b3024b9d8b92e90e827b38a0958e3a1a37fff2c9 */
 /* loaded from: classes.dex */
-public abstract class ced {
-    public static final SecureRandom a = new SecureRandom();
+public final class ced implements DialogInterface.OnClickListener {
+    public final /* synthetic */ byte a;
+    public final /* synthetic */ Intent b;
+    public final /* synthetic */ Object c;
 
-    public static String a() {
-        byte[] bArr = new byte[16];
-        a.nextBytes(bArr);
-        return Base64.encodeToString(bArr, 11);
+    public /* synthetic */ ced(Intent intent, Object obj, byte b) {
+        this.a = b;
+        this.b = intent;
+        this.c = obj;
+    }
+
+    public final void a() {
+        byte b = this.a;
+        Object obj = this.c;
+        Intent intent = this.b;
+        switch (b) {
+            case 0:
+                if (intent != null) {
+                    ((GoogleApiActivity) obj).startActivityForResult(intent, 2);
+                    break;
+                }
+                break;
+            default:
+                if (intent != null) {
+                    ((d76) obj).startActivityForResult(intent, 2);
+                    break;
+                }
+                break;
+        }
+    }
+
+    @Override // android.content.DialogInterface.OnClickListener
+    public final void onClick(DialogInterface dialogInterface, int i) {
+        try {
+            try {
+                a();
+            } catch (ActivityNotFoundException e) {
+                Log.e("DialogRedirect", true == Build.FINGERPRINT.contains("generic") ? "Failed to start resolution intent. This may occur when resolving Google Play services connection issues on emulators with Google APIs but not Google Play Store." : "Failed to start resolution intent.", e);
+            }
+        } finally {
+            dialogInterface.dismiss();
+        }
     }
 }

@@ -1,31 +1,62 @@
 // default package
 
-import android.content.Context;
-import android.view.View;
+import android.graphics.Rect;
+import android.text.Layout;
+import org.telegram.tgnet.tl.TL_iv;
 
-/* compiled from: r8-map-id-f62e236920763c998eb624a0ee24bec0d616b5d14d253ce5ce80e1d3a8d76c43 */
+/* compiled from: r8-map-id-a1fbd2bd6d1f506293aad2a8b3024b9d8b92e90e827b38a0958e3a1a37fff2c9 */
 /* loaded from: classes3.dex */
-public final class cr9 extends gdc {
-    public static final /* synthetic */ int b = 0;
+public final class cr9 implements jsb {
+    public final /* synthetic */ Layout a;
+    public final /* synthetic */ int b;
+    public final /* synthetic */ int c;
+    public final /* synthetic */ hr9 d;
 
-    static {
-        gdc.h(new cr9());
+    public cr9(hr9 hr9Var, Layout layout, int i, int i2) {
+        this.d = hr9Var;
+        this.a = layout;
+        this.b = i;
+        this.c = i2;
     }
 
-    @Override // gdc
-    public final void b(View view, hdc hdcVar, boolean z, qec qecVar, vec vecVar) {
-        ((er9) view).d((xk0) hdcVar.H, (br9) hdcVar.I, hdcVar.s);
+    @Override // jsb
+    public final Layout a() {
+        return this.a;
     }
 
-    @Override // gdc
-    public final View d(Context context, ub9 ub9Var, int i, atb atbVar) {
-        er9 er9Var = new er9(context, atbVar);
-        er9Var.setBackground(new ol9(etb.v0(etb.d6, atbVar)));
-        return er9Var;
+    @Override // jsb
+    public final Rect c() {
+        return null;
     }
 
-    @Override // gdc
-    public final boolean f() {
-        return false;
+    @Override // jsb
+    public final CharSequence getPrefix() {
+        return null;
+    }
+
+    @Override // jsb
+    public final int getRow() {
+        return 0;
+    }
+
+    @Override // jsb
+    public final CharSequence getText() {
+        TL_iv.RichText richText;
+        jl0 jl0Var = this.d.a;
+        if (jl0Var == null) {
+            return "";
+        }
+        TL_iv.PageBlock pageBlock = jl0Var.b;
+        return (!(pageBlock instanceof TL_iv.pageBlockTable) || (richText = ((TL_iv.pageBlockTable) pageBlock).title) == null) ? "" : wr9.r(richText, null, true);
+    }
+
+    @Override // jsb
+    public final int getX() {
+        return this.b;
+    }
+
+    @Override // jsb
+    public final int getY() {
+        return this.c;
     }
 }

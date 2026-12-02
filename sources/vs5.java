@@ -1,56 +1,140 @@
 // default package
 
-import java.util.regex.Pattern;
+import j$.util.Objects;
+import java.util.Arrays;
+import java.util.Collection;
+import java.util.Set;
+import java.util.SortedSet;
+import org.telegram.tgnet.TLObject;
 
-/* compiled from: r8-map-id-f62e236920763c998eb624a0ee24bec0d616b5d14d253ce5ce80e1d3a8d76c43 */
+/* compiled from: r8-map-id-a1fbd2bd6d1f506293aad2a8b3024b9d8b92e90e827b38a0958e3a1a37fff2c9 */
 /* loaded from: classes.dex */
-public abstract class vs5 {
-    public lo6 a;
-    public em6 b;
-    public String c;
-    public int d;
+public abstract class vs5 extends ds5 implements Set, j$.util.Set {
+    public static final /* synthetic */ int c = 0;
+    public transient js5 b;
 
-    public final String a(Pattern pattern) {
-        lo6 lo6Var = this.a;
-        lo6Var.g = this.d;
-        String c = lo6Var.c(pattern);
-        this.d = this.a.g;
-        return c;
-    }
-
-    public em6 b() {
-        String a = a(eb0.e);
-        String str = null;
-        byte b = 1;
-        if (a != null) {
-            String m = et2.m(1, 1, a);
-            dp5 dp5Var = new dp5("mailto:".concat(m), str, b);
-            dp5Var.b(new vpb(m));
-            return dp5Var;
+    public static int o(int i) {
+        int max = Math.max(i, 2);
+        if (max >= 751619276) {
+            w2f.e("collection too large", max < 1073741824);
+            return TLObject.FLAG_30;
         }
-        String a2 = a(eb0.f);
-        if (a2 == null) {
-            return null;
+        int highestOneBit = Integer.highestOneBit(max - 1) << 1;
+        while (highestOneBit * 0.7d < max) {
+            highestOneBit <<= 1;
         }
-        String m2 = et2.m(1, 1, a2);
-        dp5 dp5Var2 = new dp5(m2, str, b);
-        dp5Var2.b(new vpb(m2));
-        return dp5Var2;
+        return highestOneBit;
     }
 
-    public char c() {
-        return '<';
+    public static vs5 p(int i, Object... objArr) {
+        if (i == 0) {
+            return af9.s;
+        }
+        if (i == 1) {
+            Object obj = objArr[0];
+            Objects.requireNonNull(obj);
+            return new esa(obj);
+        }
+        int o = o(i);
+        Object[] objArr2 = new Object[o];
+        int i2 = o - 1;
+        int i3 = 0;
+        int i4 = 0;
+        for (int i5 = 0; i5 < i; i5++) {
+            Object obj2 = objArr[i5];
+            if (obj2 == null) {
+                h7d.j(dn9.k(i5, "at index "));
+                return null;
+            }
+            int hashCode = obj2.hashCode();
+            int a = zue.a(hashCode);
+            while (true) {
+                int i6 = a & i2;
+                Object obj3 = objArr2[i6];
+                if (obj3 == null) {
+                    objArr[i4] = obj2;
+                    objArr2[i6] = obj2;
+                    i3 += hashCode;
+                    i4++;
+                    break;
+                }
+                if (obj3.equals(obj2)) {
+                    break;
+                }
+                a++;
+            }
+        }
+        Arrays.fill(objArr, i4, i, (Object) null);
+        if (i4 == 1) {
+            Object obj4 = objArr[0];
+            Objects.requireNonNull(obj4);
+            return new esa(obj4);
+        }
+        if (o(i4) < o / 2) {
+            return p(i4, objArr);
+        }
+        int length = objArr.length;
+        if (i4 < (length >> 1) + (length >> 2)) {
+            objArr = Arrays.copyOf(objArr, i4);
+        }
+        return new af9(i3, i2, i4, objArr, objArr2);
     }
 
-    public final void d() {
-        lo6 lo6Var = this.a;
-        lo6Var.g = this.d;
-        lo6Var.c(lo6.k);
-        this.d = this.a.g;
+    public static vs5 q(Collection collection) {
+        if ((collection instanceof vs5) && !(collection instanceof SortedSet)) {
+            vs5 vs5Var = (vs5) collection;
+            if (!vs5Var.m()) {
+                return vs5Var;
+            }
+        }
+        Object[] array = collection.toArray();
+        return p(array.length, array);
     }
 
-    public final vpb e(String str) {
-        this.a.getClass();
-        return new vpb(str);
+    public static vs5 s(Object obj, Object obj2, Object obj3, Object obj4, Object obj5, Object obj6, Object... objArr) {
+        w2f.e("the total number of elements must fit in an int", objArr.length <= 2147483641);
+        int length = objArr.length + 6;
+        Object[] objArr2 = new Object[length];
+        objArr2[0] = obj;
+        objArr2[1] = obj2;
+        objArr2[2] = obj3;
+        objArr2[3] = obj4;
+        objArr2[4] = obj5;
+        objArr2[5] = obj6;
+        System.arraycopy(objArr, 0, objArr2, 6, objArr.length);
+        return p(length, objArr2);
+    }
+
+    @Override // java.util.Collection, java.util.Set
+    public final boolean equals(Object obj) {
+        if (obj == this) {
+            return true;
+        }
+        if ((obj instanceof vs5) && (this instanceof af9) && (((vs5) obj) instanceof af9) && ((af9) this).e != obj.hashCode()) {
+            return false;
+        }
+        return m5f.a(this, obj);
+    }
+
+    @Override // ds5
+    public js5 h() {
+        js5 js5Var = this.b;
+        if (js5Var != null) {
+            return js5Var;
+        }
+        js5 r = r();
+        this.b = r;
+        return r;
+    }
+
+    @Override // java.util.Collection, java.util.Set
+    public int hashCode() {
+        return m5f.c(this);
+    }
+
+    public js5 r() {
+        Object[] array = toArray(ds5.a);
+        hs5 hs5Var = js5.b;
+        return js5.o(array.length, array);
     }
 }

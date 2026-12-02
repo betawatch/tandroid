@@ -1,46 +1,18 @@
 // default package
 
-/* compiled from: r8-map-id-f62e236920763c998eb624a0ee24bec0d616b5d14d253ce5ce80e1d3a8d76c43 */
-/* loaded from: classes.dex */
-public final /* synthetic */ class ub4 implements Runnable {
-    public final /* synthetic */ byte a;
-    public final /* synthetic */ String b;
-    public final /* synthetic */ ec4 c;
+import java.util.ArrayList;
+import java.util.HashSet;
 
-    public /* synthetic */ ub4(String str, ec4 ec4Var, byte b) {
-        this.a = b;
-        this.b = str;
-        this.c = ec4Var;
-    }
+/* compiled from: r8-map-id-a1fbd2bd6d1f506293aad2a8b3024b9d8b92e90e827b38a0958e3a1a37fff2c9 */
+/* loaded from: classes2.dex */
+public final class ub4 {
+    public final ArrayList a;
+    public final HashSet b;
+    public final lm7 c;
 
-    @Override // java.lang.Runnable
-    public final void run() {
-        byte b = this.a;
-        ec4 ec4Var = this.c;
-        String str = this.b;
-        switch (b) {
-            case 0:
-                gc4 h = bc4.h(str);
-                h.b();
-                ec4 ec4Var2 = h.l;
-                if (ec4Var2 != null && ec4Var2.c == ec4Var.c) {
-                    h.l = null;
-                }
-                h.b.add(ec4Var);
-                h.c();
-                if (h.h) {
-                    bc4.e.cancelRunnable(h.d);
-                    h.g = false;
-                    h.h = false;
-                }
-                h.d(1000L);
-                break;
-            default:
-                gc4 h2 = bc4.h(str);
-                h2.b();
-                h2.l = ec4Var;
-                h2.c();
-                break;
-        }
+    public ub4(ArrayList arrayList, HashSet hashSet, lm7 lm7Var) {
+        this.a = new ArrayList(arrayList);
+        this.b = new HashSet(hashSet);
+        this.c = lm7Var;
     }
 }

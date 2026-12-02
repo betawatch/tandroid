@@ -1,46 +1,32 @@
 // default package
 
-import org.telegram.ui.Components.l;
+import android.os.Bundle;
+import org.telegram.messenger.beta.R;
+import org.telegram.tgnet.TLRPC;
 
-/* compiled from: r8-map-id-f62e236920763c998eb624a0ee24bec0d616b5d14d253ce5ce80e1d3a8d76c43 */
-/* loaded from: classes2.dex */
-public final /* synthetic */ class nz1 implements Runnable {
-    public final /* synthetic */ byte a;
-    public final /* synthetic */ l b;
-    public final /* synthetic */ rz1 c;
+/* compiled from: r8-map-id-a1fbd2bd6d1f506293aad2a8b3024b9d8b92e90e827b38a0958e3a1a37fff2c9 */
+/* loaded from: classes3.dex */
+public final class nz1 extends bw1 {
+    public boolean Nd;
+    public final /* synthetic */ TLRPC.User Od;
+    public final /* synthetic */ TLRPC.User Pd;
+    public final /* synthetic */ long Qd;
 
-    public /* synthetic */ nz1(l lVar, rz1 rz1Var, byte b) {
-        this.a = b;
-        this.b = lVar;
-        this.c = rz1Var;
+    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
+    public nz1(Bundle bundle, TLRPC.User user, TLRPC.User user2, long j) {
+        super(bundle);
+        this.Od = user;
+        this.Pd = user2;
+        this.Qd = j;
     }
 
-    @Override // java.lang.Runnable
-    public final void run() {
-        byte b = this.a;
-        rz1 rz1Var = this.c;
-        l lVar = this.b;
-        switch (b) {
-            case 0:
-                lVar.removeView(rz1Var);
-                break;
-            case 1:
-                lVar.removeView(rz1Var);
-                break;
-            case 2:
-                lVar.removeView(rz1Var);
-                if (lVar.a == rz1Var) {
-                    lVar.a = null;
-                    break;
-                }
-                break;
-            default:
-                lVar.removeView(rz1Var);
-                if (lVar.b == rz1Var) {
-                    lVar.b = null;
-                    break;
-                }
-                break;
+    @Override // bw1, org.telegram.ui.ActionBar.e
+    public final void onBecomeFullyVisible() {
+        super.onBecomeFullyVisible();
+        if (this.Nd) {
+            return;
         }
+        this.Nd = true;
+        b41.b0(this).I(R.raw.contact_check, pf6.a0(null, null, 2131751696, mhc.r(this.Od)), ol.O2(pf6.a0(null, null, 2131751697, mhc.r(this.Pd)), -1, 0, new vt(this, this.Qd, (byte) 6), null)).j();
     }
 }

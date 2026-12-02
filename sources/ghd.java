@@ -1,51 +1,58 @@
 // default package
 
-/* compiled from: r8-map-id-f62e236920763c998eb624a0ee24bec0d616b5d14d253ce5ce80e1d3a8d76c43 */
+import android.os.Parcel;
+import android.os.Parcelable;
+import java.util.Arrays;
+
+/* compiled from: r8-map-id-a1fbd2bd6d1f506293aad2a8b3024b9d8b92e90e827b38a0958e3a1a37fff2c9 */
 /* loaded from: classes.dex */
-public final class ghd extends mhd {
-    public final transient int r;
-    public final transient int s;
-    public final /* synthetic */ mhd w;
+public final class ghd extends c4 {
+    public static final Parcelable.Creator<ghd> CREATOR = new egd(12);
+    public final int a;
+    public final int b;
+    public final long c;
+    public final long d;
 
-    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
-    public ghd(mhd mhdVar, int i, int i2) {
-        super((byte) 3);
-        this.w = mhdVar;
-        this.r = i;
-        this.s = i2;
+    public ghd(int i, int i2, long j, long j2) {
+        this.a = i;
+        this.b = i2;
+        this.c = j;
+        this.d = j2;
     }
 
-    @Override // java.util.List
-    public final Object get(int i) {
-        ref.a(i, this.s);
-        return this.w.get(i + this.r);
+    public final boolean equals(Object obj) {
+        if (obj instanceof ghd) {
+            ghd ghdVar = (ghd) obj;
+            if (this.a == ghdVar.a && this.b == ghdVar.b && this.c == ghdVar.c && this.d == ghdVar.d) {
+                return true;
+            }
+        }
+        return false;
     }
 
-    @Override // u9d
-    public final Object[] r() {
-        return this.w.r();
+    public final int hashCode() {
+        return Arrays.hashCode(new Object[]{Integer.valueOf(this.b), Integer.valueOf(this.a), Long.valueOf(this.d), Long.valueOf(this.c)});
     }
 
-    @Override // u9d
-    public final int s() {
-        return this.w.s() + this.r;
+    public final String toString() {
+        StringBuilder p = wt2.p("NetworkLocationStatus: Wifi status: ", this.a, " Cell status: ", this.b, " elapsed time NS: ");
+        p.append(this.d);
+        p.append(" system time ms: ");
+        p.append(this.c);
+        return p.toString();
     }
 
-    @Override // java.util.AbstractCollection, java.util.Collection, java.util.List
-    public final int size() {
-        return this.s;
-    }
-
-    @Override // u9d
-    public final int t() {
-        return this.w.s() + this.r + this.s;
-    }
-
-    @Override // mhd, java.util.List
-    /* renamed from: z */
-    public final mhd subList(int i, int i2) {
-        ref.b(i, i2, this.s);
-        int i3 = this.r;
-        return this.w.subList(i + i3, i2 + i3);
+    @Override // android.os.Parcelable
+    public final void writeToParcel(Parcel parcel, int i) {
+        int r = w4f.r(parcel, 20293);
+        w4f.q(parcel, 1, 4);
+        parcel.writeInt(this.a);
+        w4f.q(parcel, 2, 4);
+        parcel.writeInt(this.b);
+        w4f.q(parcel, 3, 8);
+        parcel.writeLong(this.c);
+        w4f.q(parcel, 4, 8);
+        parcel.writeLong(this.d);
+        w4f.s(parcel, r);
     }
 }

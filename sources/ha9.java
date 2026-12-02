@@ -1,22 +1,46 @@
 // default package
 
-import android.content.Context;
-import android.view.View;
+import android.os.Bundle;
+import org.telegram.ui.ActionBar.e;
+import org.telegram.ui.ProfileActivity;
 
-/* compiled from: r8-map-id-f62e236920763c998eb624a0ee24bec0d616b5d14d253ce5ce80e1d3a8d76c43 */
+/* compiled from: r8-map-id-a1fbd2bd6d1f506293aad2a8b3024b9d8b92e90e827b38a0958e3a1a37fff2c9 */
 /* loaded from: classes2.dex */
-public final class ha9 extends gdc {
-    public static final /* synthetic */ int b = 0;
+public final /* synthetic */ class ha9 implements Runnable {
+    public final /* synthetic */ byte a = 1;
+    public final /* synthetic */ long b;
+    public final /* synthetic */ e c;
 
-    static {
-        gdc.h(new ha9());
+    public /* synthetic */ ha9(long j, e eVar) {
+        this.b = j;
+        this.c = eVar;
     }
 
-    @Override // gdc
-    public final View d(Context context, ub9 ub9Var, int i, atb atbVar) {
-        rm4 rm4Var = new rm4(context, null);
-        rm4Var.setViewType(16);
-        rm4Var.setMinimumHeight(gl.M(48.0f));
-        return rm4Var;
+    @Override // java.lang.Runnable
+    public final void run() {
+        byte b = this.a;
+        e eVar = this.c;
+        long j = this.b;
+        switch (b) {
+            case 0:
+                eVar.presentFragment(p7b.e0(eVar.getMessagesController().M0(Long.valueOf(-j)), true));
+                break;
+            default:
+                Bundle bundle = new Bundle();
+                if (j >= 0) {
+                    bundle.putLong("user_id", j);
+                } else {
+                    bundle.putLong("chat_id", -j);
+                }
+                bundle.putBoolean("my_profile", true);
+                bundle.putBoolean("open_gifts", true);
+                eVar.presentFragment(new ProfileActivity(bundle, null));
+                break;
+        }
+    }
+
+    public /* synthetic */ ha9(e eVar, long j) {
+        this.c = eVar;
+        this.b = j;
     }
 }

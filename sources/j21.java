@@ -1,112 +1,114 @@
 // default package
 
-import java.util.LinkedList;
+import android.graphics.Rect;
+import android.view.GestureDetector;
+import android.view.MotionEvent;
+import android.view.View;
+import android.widget.FrameLayout;
 
-/* compiled from: r8-map-id-f62e236920763c998eb624a0ee24bec0d616b5d14d253ce5ce80e1d3a8d76c43 */
+/* compiled from: r8-map-id-a1fbd2bd6d1f506293aad2a8b3024b9d8b92e90e827b38a0958e3a1a37fff2c9 */
 /* loaded from: classes2.dex */
-public final /* synthetic */ class j21 implements xt3 {
-    public final /* synthetic */ byte a;
-    public final /* synthetic */ Object b;
-    public final /* synthetic */ Object c;
+public final class j21 extends FrameLayout {
+    public final /* synthetic */ t31 E;
+    public final x21 a;
+    public final Rect b;
+    public final GestureDetector c;
+    public boolean d;
+    public boolean e;
+    public float f;
+    public float h;
+    public float n;
+    public boolean r;
+    public boolean s;
+    public boolean w;
+    public boolean x;
+    public final /* synthetic */ FrameLayout y;
 
-    public /* synthetic */ j21(Object obj, Object obj2, byte b) {
-        this.a = b;
-        this.b = obj;
-        this.c = obj2;
+    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
+    public j21(t31 t31Var, x21 x21Var, FrameLayout frameLayout) {
+        super(x21Var.getContext());
+        this.E = t31Var;
+        this.y = frameLayout;
+        this.b = new Rect();
+        this.a = x21Var;
+        GestureDetector gestureDetector = new GestureDetector(x21Var.getContext(), new i31(this, x21Var));
+        this.c = gestureDetector;
+        gestureDetector.setIsLongpressEnabled(false);
+        addView(x21Var);
     }
 
-    @Override // xt3
-    public final void a(uua uuaVar, boolean z, float f, float f2) {
-        byte b = this.a;
-        Object obj = this.c;
-        Object obj2 = this.b;
-        switch (b) {
-            case 0:
-                gs0 gs0Var = (gs0) obj;
-                ((l21) obj2).setInOutOffset(0.0f);
-                if (!z) {
-                    gs0Var.run();
-                    break;
-                }
-                break;
-            case 1:
-                j22 j22Var = (j22) obj2;
-                gr0 gr0Var = (gr0) obj;
-                if (j22Var.z2 == uuaVar) {
-                    j22Var.H1.E(1.0f);
-                    j22Var.I1.E(1.0f);
-                    j22Var.H1.t();
-                    j22Var.I1.t();
-                    j22Var.d.invalidate();
-                    gr0Var.run();
-                    break;
-                }
-                break;
-            case 2:
-                d32 d32Var = (d32) obj2;
-                Runnable runnable = (Runnable) obj;
-                if (uuaVar == d32Var.H) {
-                    d32Var.H = null;
-                    if (runnable != null) {
-                        runnable.run();
-                    }
-                    Runnable runnable2 = d32Var.F;
-                    if (runnable2 != null) {
-                        runnable2.run();
-                    }
-                    float f3 = d32Var.h;
-                    if (f3 != -1.0f) {
-                        boolean z2 = d32Var.s;
-                        d32Var.s = true;
-                        d32Var.setOffsetY(f3);
-                        d32Var.h = -1.0f;
-                        d32Var.s = z2;
-                    }
-                    d32Var.n = -2.1474836E9f;
-                    break;
-                }
-                break;
-            case 3:
-                ((ny4) obj2).b(0.0f);
-                ((lj4) obj).run();
-                break;
-            case 4:
-                o38 o38Var = (o38) obj2;
-                tk7 tk7Var = (tk7) obj;
-                LinkedList linkedList = o38Var.V;
-                o38Var.U = null;
-                tk7Var.C = null;
-                tk7Var.x();
-                if (!z) {
-                    tk7Var.h = 1.0f;
-                    tk7Var.x();
-                    if (!linkedList.isEmpty()) {
-                        ((Runnable) linkedList.poll()).run();
-                        o38Var.W.poll();
-                        break;
-                    }
-                }
-                break;
-            case 5:
-                yca ycaVar = (yca) obj2;
-                uua uuaVar2 = (uua) obj;
-                if (!z) {
-                    ycaVar.z.remove(uuaVar2);
-                    uuaVar.d();
-                    break;
-                }
-                break;
-            default:
-                xx1 xx1Var = (xx1) obj2;
-                uua uuaVar3 = (uua) obj;
-                if (!z) {
-                    xx1Var.z.remove(uuaVar3);
-                    uuaVar.d();
-                    break;
-                } else {
-                    xx1Var.getClass();
-                    break;
-                }
+    /* JADX WARN: Removed duplicated region for block: B:47:0x010e  */
+    /* JADX WARN: Removed duplicated region for block: B:50:0x0119  */
+    @Override // android.view.View
+    /*
+        Code decompiled incorrectly, please refer to instructions dump.
+    */
+    public final boolean onTouchEvent(MotionEvent motionEvent) {
+        View.OnClickListener onClickListener;
+        boolean z = this.e;
+        x21 x21Var = this.a;
+        if (!z) {
+            float x = motionEvent.getX();
+            float y = motionEvent.getY();
+            Rect rect = this.b;
+            x21Var.getHitRect(rect);
+            if (!rect.contains((int) x, (int) y)) {
+                return false;
+            }
         }
+        this.c.onTouchEvent(motionEvent);
+        int actionMasked = motionEvent.getActionMasked();
+        FrameLayout frameLayout = this.y;
+        t31 t31Var = this.E;
+        byte b = 1;
+        if (actionMasked == 0) {
+            if (!this.e && !this.s) {
+                x21Var.animate().cancel();
+                this.n = 0.0f;
+                this.h = 0.0f;
+                this.r = false;
+                this.f = x21Var.getTranslationX();
+                System.currentTimeMillis();
+                t31 t31Var2 = x21Var.bulletin;
+                this.d = t31Var2 == null || t31Var2.n;
+                this.e = true;
+                t31Var.i(false);
+                if (frameLayout.getParent() != null) {
+                    frameLayout.getParent().requestDisallowInterceptTouchEvent(true);
+                }
+                if (x21Var.onClickListener != null) {
+                    x21Var.setPressed(true);
+                    return true;
+                }
+            }
+        } else if ((actionMasked == 1 || actionMasked == 3) && this.e) {
+            if (!this.s) {
+                if (Math.abs(this.f) > x21Var.getWidth() / 3.0f) {
+                    float signum = Math.signum(this.f) * x21Var.getWidth();
+                    float f = this.f;
+                    x21Var.animate().translationX(signum).alpha(((f > 0.0f ? 1 : (f == 0.0f ? 0 : -1)) < 0 && this.w) || ((f > 0.0f ? 1 : (f == 0.0f ? 0 : -1)) > 0 && this.x) ? 0.0f : 1.0f).setDuration(200L).setInterpolator(ol.G).withEndAction(new ut(this, signum, b)).start();
+                    this.e = false;
+                    t31Var.i(true);
+                    if (frameLayout.getParent() != null) {
+                        frameLayout.getParent().requestDisallowInterceptTouchEvent(false);
+                    }
+                    if (x21Var.onClickListener != null) {
+                        x21Var.setPressed(false);
+                    }
+                } else {
+                    x21Var.animate().translationX(0.0f).alpha(1.0f).setDuration(200L).start();
+                }
+            }
+            if (actionMasked == 1 && x21Var.isPressed() && (onClickListener = x21Var.onClickListener) != null && !this.r) {
+                onClickListener.onClick(x21Var);
+            }
+            this.e = false;
+            t31Var.i(true);
+            if (frameLayout.getParent() != null) {
+            }
+            if (x21Var.onClickListener != null) {
+            }
+        }
+        return true;
     }
 }

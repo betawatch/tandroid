@@ -1,711 +1,939 @@
 // default package
 
-import android.graphics.Bitmap;
-import android.graphics.BitmapFactory;
-import android.graphics.Canvas;
-import android.graphics.Paint;
-import android.opengl.GLES20;
-import android.util.Size;
+import android.media.AudioRecord;
+import android.media.AudioTimestamp;
+import android.media.MediaCodec;
+import android.media.MediaCodecInfo;
+import android.media.MediaCrypto;
+import android.media.MediaFormat;
+import android.os.Build;
+import android.os.Process;
+import android.os.SystemClock;
+import android.view.Surface;
 import java.io.IOException;
-import java.io.InputStream;
-import java.nio.Buffer;
 import java.nio.ByteBuffer;
-import java.nio.ByteOrder;
-import java.nio.FloatBuffer;
-import org.telegram.messenger.a;
-import org.telegram.messenger.beta.R;
+import java.util.ArrayList;
+import java.util.concurrent.atomic.AtomicBoolean;
 import org.telegram.tgnet.TLObject;
-import org.telegram.ui.Components.RLottieNative;
+import org.webrtc.MediaStreamTrack;
 
-/* compiled from: r8-map-id-f62e236920763c998eb624a0ee24bec0d616b5d14d253ce5ce80e1d3a8d76c43 */
+/* compiled from: r8-map-id-a1fbd2bd6d1f506293aad2a8b3024b9d8b92e90e827b38a0958e3a1a37fff2c9 */
 /* loaded from: classes3.dex */
-public final class dt9 {
-    public static ct9 E;
-    public static ct9 F;
-    public static final String G = k(1.75f, 4);
-    public static final String H = k(4.0f, 9);
-    public long A;
-    public boolean B;
-    public boolean C;
-    public final short a;
-    public final int b;
-    public Size c;
-    public int d;
-    public final boolean e;
-    public final boolean f;
-    public final ys9 g;
-    public final bd0 h;
-    public final at9 i;
-    public final zs9 j;
-    public final bt9 k;
-    public final ys9 l;
-    public final ys9 m;
-    public final bd0 n;
-    public final FloatBuffer o;
-    public final FloatBuffer p;
-    public FloatBuffer q;
-    public FloatBuffer r;
-    public int s;
-    public final int[] u;
-    public int v;
-    public final int[] t = new int[8];
-    public boolean w = false;
-    public boolean x = true;
-    public boolean y = false;
-    public boolean z = true;
-    public float D = -1.0f;
+public final class dt9 implements it9 {
+    public boolean A;
+    public volatile long C;
+    public boolean D;
+    public boolean E;
+    public long F;
+    public long G;
+    public long H;
+    public int I;
+    public int J;
+    public int K;
+    public long L;
+    public long M;
+    public int N;
+    public volatile long O;
+    public long P;
+    public long Q;
+    public long R;
+    public long S;
+    public long T;
+    public int U;
+    public int V;
+    public int W;
+    public int X;
+    public int Y;
+    public int Z;
+    public final nt9 a;
+    public int a0;
+    public final long b;
+    public int b0;
+    public final short c;
+    public boolean c0;
+    public final int d;
+    public long d0;
+    public final byte e;
+    public final et9 f;
+    public final rs9 g;
+    public final rs9 h;
+    public MediaCodec n;
+    public MediaCodec o;
+    public AudioRecord p;
+    public Surface q;
+    public Thread r;
+    public Thread s;
+    public ss9 t;
+    public ss9 u;
+    public volatile boolean v;
+    public volatile boolean w;
+    public volatile boolean x;
+    public boolean y;
+    public int z;
+    public final AtomicBoolean i = new AtomicBoolean();
+    public final ArrayList j = new ArrayList();
+    public final AudioTimestamp k = new AudioTimestamp();
+    public final long[] l = new long[256];
+    public final long[] m = new long[256];
+    public volatile long B = Long.MAX_VALUE;
 
     /* JADX WARN: Multi-variable type inference failed */
-    /* JADX WARN: Removed duplicated region for block: B:65:0x023e A[Catch: all -> 0x0363, TRY_ENTER, TryCatch #2 {, blocks: (B:30:0x0194, B:48:0x01ad, B:50:0x01e0, B:52:0x01f6, B:62:0x022a, B:65:0x023e, B:66:0x025c, B:68:0x0262, B:70:0x0287, B:75:0x028e, B:76:0x0343, B:77:0x0353, B:88:0x0238, B:94:0x0355, B:95:0x0358, B:100:0x0359, B:101:0x0360, B:103:0x0199, B:85:0x0235), top: B:28:0x0192, inners: #3 }] */
-    /* JADX WARN: Removed duplicated region for block: B:68:0x0262 A[Catch: all -> 0x0363, TryCatch #2 {, blocks: (B:30:0x0194, B:48:0x01ad, B:50:0x01e0, B:52:0x01f6, B:62:0x022a, B:65:0x023e, B:66:0x025c, B:68:0x0262, B:70:0x0287, B:75:0x028e, B:76:0x0343, B:77:0x0353, B:88:0x0238, B:94:0x0355, B:95:0x0358, B:100:0x0359, B:101:0x0360, B:103:0x0199, B:85:0x0235), top: B:28:0x0192, inners: #3 }] */
-    /* JADX WARN: Removed duplicated region for block: B:76:0x0343 A[Catch: all -> 0x0363, TRY_ENTER, TryCatch #2 {, blocks: (B:30:0x0194, B:48:0x01ad, B:50:0x01e0, B:52:0x01f6, B:62:0x022a, B:65:0x023e, B:66:0x025c, B:68:0x0262, B:70:0x0287, B:75:0x028e, B:76:0x0343, B:77:0x0353, B:88:0x0238, B:94:0x0355, B:95:0x0358, B:100:0x0359, B:101:0x0360, B:103:0x0199, B:85:0x0235), top: B:28:0x0192, inners: #3 }] */
-    /* JADX WARN: Removed duplicated region for block: B:78:0x025a  */
-    /*
-        Code decompiled incorrectly, please refer to instructions dump.
-    */
-    public dt9(int i, int i2, Size size, boolean z) {
-        zs9 zs9Var;
-        float[] fArr;
-        int i3;
-        int i4;
-        int i5;
-        ct9 ct9Var;
-        InputStream inputStream;
-        boolean z2;
-        Bitmap bitmap;
-        int i6;
-        int[] iArr = new int[10];
-        this.u = iArr;
-        this.a = i;
-        this.b = Math.max(1, i / 2);
-        this.c = size;
+    public dt9(nt9 nt9Var, long j, int i, int i2, int i3, et9 et9Var, rs9 rs9Var, rs9 rs9Var2) {
+        this.a = nt9Var;
+        this.b = j;
+        this.c = i;
         this.d = i2;
-        this.e = z;
-        String glGetString = GLES20.glGetString(7939);
-        boolean z3 = glGetString != null && glGetString.contains("GL_EXT_shader_texture_lod");
-        this.f = z3;
-        this.g = new ys9("#extension GL_OES_EGL_image_external : require\nprecision mediump float;\nvarying vec2 vTextureCoord;\nuniform samplerExternalOES sTexture;\nvoid main() {\n    gl_FragColor = texture2D(sTexture, vTextureCoord);\n}\n", (byte) 0);
-        this.h = new bd0("attribute vec4 aPosition;\nattribute vec4 aTextureCoord;\nvarying vec2 vTextureCoord;\nvoid main() {\n    gl_Position = aPosition;\n    vTextureCoord = aTextureCoord.xy;\n}\n", "precision mediump float;\nvarying vec2 vTextureCoord;\nuniform sampler2D sTexture;\nvoid main() {\n    gl_FragColor = texture2D(sTexture, vTextureCoord);\n}\n");
-        this.i = z ? new at9() : null;
-        if (z) {
-            zs9Var = new zs9("#extension GL_OES_EGL_image_external : require\nprecision mediump float;\nvarying vec2 vTextureCoord;\nvarying vec2 vScreenTextureCoord;\nuniform samplerExternalOES sTexture;\nuniform sampler2D bTexture;\nuniform sampler2D mTexture;\nvoid main() {\n    vec3 sharp = texture2D(sTexture, vTextureCoord).rgb;\n    vec3 blurred = texture2D(bTexture, vScreenTextureCoord).rgb * 0.25;\n    float mask = texture2D(mTexture, vScreenTextureCoord).a;\n    gl_FragColor = vec4(mix(blurred, sharp, mask), 1.0);\n}\n", (byte) 0);
-            int glGetUniformLocation = GLES20.glGetUniformLocation(zs9Var.a, "bTexture");
-            int glGetUniformLocation2 = GLES20.glGetUniformLocation(zs9Var.a, "mTexture");
-            GLES20.glUseProgram(zs9Var.a);
-            GLES20.glUniform1i(glGetUniformLocation, 1);
-            GLES20.glUniform1i(glGetUniformLocation2, 2);
-        } else {
-            zs9Var = null;
-        }
-        this.j = zs9Var;
-        this.k = new bt9(z, z3);
-        this.l = new ys9();
-        this.m = new ys9(H, (byte) 1);
-        this.n = z ? new bd0("attribute vec4 aPosition;\nattribute vec4 aTextureCoord;\nvarying vec2 vTextureCoord;\nvoid main() {\n    gl_Position = aPosition;\n    vTextureCoord = aTextureCoord.xy;\n}\n", "precision mediump float;\nvarying vec2 vTextureCoord;\nuniform sampler2D sTexture;\nvoid main() {\n    gl_FragColor = vec4(1.0, 1.0, 1.0, texture2D(sTexture, vTextureCoord).a);\n}\n") : null;
-        float[] fArr2 = new float[656];
-        fArr2[0] = 0.0f;
-        fArr2[1] = 0.0f;
-        fArr2[2] = 1.0f;
-        fArr2[3] = 0.0f;
-        fArr2[4] = 0.0f;
-        fArr2[5] = 1.0f;
-        fArr2[6] = 1.0f;
-        fArr2[7] = 1.0f;
-        float[] fArr3 = new float[48];
-        fArr3[0] = -1.0f;
-        fArr3[1] = -1.0f;
-        fArr3[2] = 0.0f;
-        fArr3[3] = 1.0f;
-        fArr3[4] = -1.0f;
-        fArr3[5] = 0.0f;
-        fArr3[6] = -1.0f;
-        fArr3[7] = 1.0f;
-        fArr3[8] = 0.0f;
-        fArr3[9] = 1.0f;
-        fArr3[10] = 1.0f;
-        fArr3[11] = 0.0f;
-        v();
-        GLES20.glGenTextures(10, iArr, 0);
-        if (z) {
-            j(0, 48, 48);
-            j(1, 48, 48);
-            g(2);
-            ByteBuffer allocateDirect = ByteBuffer.allocateDirect(i * i);
-            float f = i * 0.5f;
-            float f2 = 2.0f;
-            float f3 = f + 2.0f;
-            int i7 = 0;
-            while (i7 < i) {
-                float f4 = (i7 + 0.5f) - f;
-                float f5 = f2;
-                int i8 = 0;
-                while (i8 < i) {
-                    float f6 = (i8 + 0.5f) - f;
-                    allocateDirect.put((byte) Math.round(Math.max(0.0f, Math.min(1.0f, (f3 + 0.5f) - ((float) Math.sqrt((f4 * f4) + (f6 * f6))))) * 255.0f));
-                    i8++;
-                    fArr3 = fArr3;
-                }
-                i7++;
-                f2 = f5;
-            }
-            float[] fArr4 = fArr3;
-            float f7 = f2;
-            allocateDirect.position(0);
-            GLES20.glPixelStorei(3317, 1);
-            short s = this.a;
-            GLES20.glTexImage2D(3553, 0, 6406, s, s, 0, 6406, 5121, allocateDirect);
-            GLES20.glPixelStorei(3317, 4);
-            g(3);
-            short s2 = this.a;
-            synchronized (dt9.class) {
-                ct9Var = s2 == 360 ? E : s2 == 480 ? F : null;
-                if (ct9Var == null) {
-                    float f8 = s2;
-                    int round = Math.round((372.0f * f8) / 1536.0f);
-                    int round2 = Math.round(0.2f * f8);
-                    int round3 = round2 - (Math.round((f8 * 28.0f) / 1536.0f) << 1);
-                    int i9 = round3 << 2;
-                    int max = Math.max(round3 << 3, round);
-                    int i10 = i9 + round;
-                    RLottieNative b = RLottieNative.b(gl.w2(null, R.raw.plane_logo_plain), null, null, null);
-                    if (b == null) {
-                        throw new IllegalStateException("Unable to load watermark animation");
-                    }
-                    Bitmap createBitmap = Bitmap.createBitmap(round2, round2, Bitmap.Config.ARGB_8888);
-                    Bitmap createBitmap2 = Bitmap.createBitmap(max, i10, Bitmap.Config.ALPHA_8);
-                    Canvas canvas = new Canvas(createBitmap2);
-                    int i11 = 0;
-                    for (int i12 = 27; i11 < i12; i12 = 27) {
-                        b.c(i11 << 1, createBitmap, true);
-                        int i13 = i10;
-                        canvas.drawBitmap(createBitmap, ((i11 % 8) * round3) - r0, ((i11 / 8) * round3) - r0, (Paint) null);
-                        i11++;
-                        i10 = i13;
-                    }
-                    int i14 = i10;
-                    try {
-                        inputStream = a.b.getResources().openRawResource(R.raw.round_blur_overlay_text);
-                    } catch (Throwable th) {
-                        th = th;
-                        inputStream = null;
-                    }
-                    try {
-                        bitmap = BitmapFactory.decodeStream(inputStream);
-                        try {
-                            inputStream.close();
-                        } catch (IOException unused) {
-                        }
-                        z2 = true;
-                    } catch (Throwable th2) {
-                        th = th2;
-                        z2 = true;
-                        try {
-                            zd4.g(th, true);
-                            bitmap = null;
-                            if (bitmap == null) {
-                            }
-                            if (createBitmap2.getRowBytes() == max) {
-                            }
-                        } finally {
-                            try {
-                                inputStream.close();
-                            } catch (IOException unused2) {
-                            }
-                        }
-                    }
-                    if (bitmap == null) {
-                        Bitmap createScaledBitmap = Bitmap.createScaledBitmap(bitmap, round, round, z2);
-                        Bitmap extractAlpha = createScaledBitmap.extractAlpha();
-                        i6 = i9;
-                        canvas.drawBitmap(extractAlpha, 0.0f, i9, (Paint) null);
-                        extractAlpha.recycle();
-                        createScaledBitmap.recycle();
-                        bitmap.recycle();
-                    } else {
-                        i6 = i9;
-                    }
-                    if (createBitmap2.getRowBytes() == max) {
-                        createBitmap2.recycle();
-                        createBitmap.recycle();
-                        b.d();
-                        throw new IllegalStateException("Unexpected watermark atlas stride");
-                    }
-                    ByteBuffer allocateDirect2 = ByteBuffer.allocateDirect(max * i14);
-                    createBitmap2.copyPixelsToBuffer(allocateDirect2);
-                    allocateDirect2.position(0);
-                    ct9 ct9Var2 = new ct9(max, i14, round, round3, i6, allocateDirect2);
-                    createBitmap2.recycle();
-                    createBitmap.recycle();
-                    b.d();
-                    if (s2 == 360) {
-                        E = ct9Var2;
-                    } else if (s2 == 480) {
-                        F = ct9Var2;
-                    }
-                    ct9Var = ct9Var2;
-                }
-            }
-            int i15 = 0;
-            for (int i16 = 27; i15 < i16; i16 = i16) {
-                int i17 = i15 % 8;
-                int i18 = i15 / 8;
-                int i19 = i15 * 24;
-                s(fArr2, i19 + 8, 0.0f, ct9Var.e / ct9Var.b, ct9Var.c / ct9Var.a, 1.0f);
-                int i20 = i19 + 20;
-                int i21 = ct9Var.d;
-                float f9 = ct9Var.a;
-                float f10 = ct9Var.b;
-                s(fArr2, i20, (i21 * i17) / f9, (i21 * i18) / f10, ((i17 + 1) * i21) / f9, ((i18 + 1) * i21) / f10);
-                i15++;
-            }
-            i3 = 3;
-            i4 = 4;
-            float f11 = (ct9Var.c / this.a) * f7;
-            fArr = fArr4;
-            t(fArr, 12, 1.0f - f11, 1.0f, f11 - 1.0f);
-            float B = m00.B(ct9Var.d, this.a, f7, -1.0f);
-            t(fArr, 30, -1.0f, B, B);
-            ByteBuffer duplicate = ((ByteBuffer) ct9Var.f).duplicate();
-            duplicate.position(0);
-            GLES20.glPixelStorei(3317, 1);
-            GLES20.glTexImage2D(3553, 0, 6406, ct9Var.a, ct9Var.b, 0, 6406, 5121, duplicate);
-            GLES20.glPixelStorei(3317, 4);
-            j(8, 48, 48);
-        } else {
-            fArr = fArr3;
-            i3 = 3;
-            i4 = 4;
-        }
-        j(i4, i, i);
-        j(5, 512, 512);
-        j(6, i, i);
-        int i22 = this.b;
-        j(7, i22, i22);
-        int i23 = this.b;
-        j(9, i23, i23);
-        GLES20.glBindTexture(3553, 0);
-        int[] iArr2 = this.t;
-        GLES20.glGenFramebuffers(iArr2.length, iArr2, 0);
-        if (z) {
-            a(0, 0);
-            a(1, 1);
-            i5 = 6;
-            a(6, 8);
-        } else {
-            i5 = 6;
-        }
-        a(2, i4);
-        a(i3, 5);
-        a(i4, i5);
-        a(5, 7);
-        a(7, 9);
-        GLES20.glBindFramebuffer(36160, 0);
-        this.o = h(fArr);
-        this.p = h(fArr2);
-        GLES20.glEnableVertexAttribArray(0);
-        GLES20.glEnableVertexAttribArray(1);
+        this.e = i3;
+        this.f = et9Var;
+        this.g = rs9Var;
+        this.h = rs9Var2;
     }
 
-    public static void c(int i) {
-        GLES20.glActiveTexture(33984);
-        GLES20.glBindTexture(36197, i);
+    public static MediaFormat c(int i, int i2, int i3) {
+        MediaFormat createVideoFormat = MediaFormat.createVideoFormat("video/avc", i, i);
+        createVideoFormat.setInteger("color-format", 2130708361);
+        createVideoFormat.setInteger("bitrate", i2);
+        createVideoFormat.setInteger("frame-rate", i3);
+        createVideoFormat.setInteger("i-frame-interval", 1);
+        return createVideoFormat;
     }
 
-    public static FloatBuffer h(float[] fArr) {
-        FloatBuffer asFloatBuffer = ByteBuffer.allocateDirect(fArr.length << 2).order(ByteOrder.nativeOrder()).asFloatBuffer();
-        asFloatBuffer.put(fArr).position(0);
-        return asFloatBuffer;
-    }
-
-    public static FloatBuffer i(int i, int i2, Size size, boolean z) {
-        int width;
-        int height;
-        int min = Math.min(i, Math.min(size.getWidth(), size.getHeight()));
-        if (z) {
-            width = size.getHeight();
-            height = size.getWidth();
-        } else {
-            width = size.getWidth();
-            height = size.getHeight();
+    public static int f(MediaFormat mediaFormat) {
+        if (!mediaFormat.containsKey("prepend-sps-pps-to-idr-frames") || mediaFormat.getInteger("prepend-sps-pps-to-idr-frames") != 1) {
+            return 0;
         }
-        float f = min;
-        float f2 = f / (width * 2.0f);
-        float f3 = f / (height * 2.0f);
-        float[] fArr = {-1.0f, -1.0f, 1.0f, -1.0f, -1.0f, 1.0f, 1.0f, 1.0f};
-        float[] fArr2 = new float[8];
-        for (int i3 = 0; i3 < 4; i3++) {
-            int i4 = i3 << 1;
-            float f4 = fArr[i4];
-            int i5 = i4 + 1;
-            float f5 = fArr[i5];
-            if (i2 != 90) {
-                if (i2 == 180) {
-                    f4 = -f4;
-                    f5 = -f5;
-                } else if (i2 == 270) {
-                    f5 = -f5;
-                }
-                fArr2[i4] = (f4 * f2) + 0.5f;
-                fArr2[i5] = (f5 * f3) + 0.5f;
-            } else {
-                f4 = -f4;
-            }
-            float f6 = f5;
-            f5 = f4;
-            f4 = f6;
-            fArr2[i4] = (f4 * f2) + 0.5f;
-            fArr2[i5] = (f5 * f3) + 0.5f;
-        }
-        return h(fArr2);
+        ByteBuffer byteBuffer = mediaFormat.getByteBuffer("csd-0");
+        ByteBuffer byteBuffer2 = mediaFormat.getByteBuffer("csd-1");
+        return (byteBuffer == null ? 0 : byteBuffer.remaining()) + (byteBuffer2 != null ? byteBuffer2.remaining() : 0);
     }
 
-    public static String k(float f, int i) {
-        double d;
-        int i2 = -i;
-        double d2 = 0.0d;
+    public static String k(long j, long j2) {
+        if (j == Long.MIN_VALUE) {
+            return "n/a";
+        }
+        return j + ".." + j2;
+    }
+
+    public final void a() {
+        int minBufferSize = AudioRecord.getMinBufferSize(48000, 16, 2);
+        if (minBufferSize <= 0) {
+            knb.g("Unsupported audio recording configuration");
+            return;
+        }
+        int max = Math.max(minBufferSize << 2, TLObject.FLAG_14);
+        MediaFormat createAudioFormat = MediaFormat.createAudioFormat("audio/mp4a-latm", 48000, 1);
+        createAudioFormat.setInteger("aac-profile", 2);
+        createAudioFormat.setInteger("bitrate", 64000);
+        createAudioFormat.setInteger("max-input-size", max);
+        this.o = MediaCodec.createEncoderByType("audio/mp4a-latm");
+        this.f.b("audio encoder configure: codec=" + this.o.getName() + ", format=" + createAudioFormat + ", minBufferSize=" + minBufferSize + ", audioBufferSize=" + max);
+        this.o.configure(createAudioFormat, (Surface) null, (MediaCrypto) null, 1);
+        AudioRecord audioRecord = new AudioRecord(5, 48000, 16, 2, max);
+        this.p = audioRecord;
+        if (audioRecord.getState() == 1) {
+            return;
+        }
+        knb.g("Unable to initialize AudioRecord");
+    }
+
+    public final void b() {
+        short s = this.c;
+        int i = this.d;
+        byte b = this.e;
+        MediaFormat c = c(s, i, b);
+        MediaCodec createEncoderByType = MediaCodec.createEncoderByType("video/avc");
+        this.n = createEncoderByType;
+        MediaCodecInfo.VideoCapabilities videoCapabilities = createEncoderByType.getCodecInfo().getCapabilitiesForType("video/avc").getVideoCapabilities();
+        if (!videoCapabilities.isSizeSupported(s, s) || !videoCapabilities.areSizeAndRateSupported(s, s, b)) {
+            xt3.e(dn9.l(wt2.p("Video encoder does not support ", s, "x", s, " at "), b, " fps"));
+            return;
+        }
+        this.f.b("video encoder configure: codec=" + this.n.getName() + ", format=" + c);
+        this.n.configure(c, (Surface) null, (MediaCrypto) null, 1);
+        this.q = this.n.createInputSurface();
+    }
+
+    public final boolean d(MediaCodec.BufferInfo bufferInfo, long j) {
+        ByteBuffer outputBuffer;
+        int dequeueOutputBuffer = this.o.dequeueOutputBuffer(bufferInfo, j);
+        boolean z = false;
         while (true) {
-            d = 2.0d;
-            if (i2 > i) {
+            boolean z2 = true;
+            if (dequeueOutputBuffer < 0) {
                 break;
             }
-            double d3 = f;
-            d2 += Math.exp((-(i2 * i2)) / ((2.0d * d3) * d3));
-            i2++;
-        }
-        StringBuilder sb = new StringBuilder(TLObject.FLAG_12);
-        sb.append("precision mediump float;\nvarying vec2 vTextureCoord;\nuniform sampler2D sTexture;\nuniform vec2 texOffset;\nvoid main() {\n    vec3 color = texture2D(sTexture, vTextureCoord).rgb * ");
-        sb.append(Float.toString((float) (1.0d / d2)));
-        sb.append(";\n");
-        int i3 = 1;
-        while (i3 <= i) {
-            double d4 = f;
-            double d5 = d4 * d * d4;
-            float exp = (float) (Math.exp((-(i3 * i3)) / d5) / d2);
-            int i4 = i3 + 1;
-            float exp2 = i4 <= i ? (float) (Math.exp((-(i4 * i4)) / d5) / d2) : 0.0f;
-            float f2 = exp + exp2;
-            float z = exp2 == 0.0f ? i3 : m00.z(i4, exp2, i3 * exp, f2);
-            sb.append("    color += (texture2D(sTexture, vTextureCoord + texOffset * ");
-            sb.append(Float.toString(z));
-            sb.append(").rgb + texture2D(sTexture, vTextureCoord - texOffset * ");
-            sb.append(Float.toString(z));
-            sb.append(").rgb) * ");
-            sb.append(Float.toString(f2));
-            sb.append(";\n");
-            i3 += 2;
-            d = 2.0d;
-        }
-        sb.append("    gl_FragColor = vec4(color, 1.0);\n}\n");
-        return sb.toString();
-    }
-
-    public static int l(int i, String str) {
-        int glCreateShader = GLES20.glCreateShader(i);
-        GLES20.glShaderSource(glCreateShader, str);
-        GLES20.glCompileShader(glCreateShader);
-        int[] iArr = new int[1];
-        GLES20.glGetShaderiv(glCreateShader, 35713, iArr, 0);
-        if (iArr[0] != 0) {
-            return glCreateShader;
-        }
-        String glGetShaderInfoLog = GLES20.glGetShaderInfoLog(glCreateShader);
-        GLES20.glDeleteShader(glCreateShader);
-        rmb.g(m00.i("Unable to compile shader: ", glGetShaderInfoLog));
-        return 0;
-    }
-
-    public static void s(float[] fArr, int i, float f, float f2, float f3, float f4) {
-        fArr[i] = f;
-        fArr[i + 1] = f4;
-        fArr[i + 2] = f3;
-        fArr[i + 3] = f4;
-        fArr[i + 4] = f;
-        fArr[i + 5] = f2;
-        fArr[i + 6] = f;
-        fArr[i + 7] = f2;
-        fArr[i + 8] = f3;
-        fArr[i + 9] = f4;
-        fArr[i + 10] = f3;
-        fArr[i + 11] = f2;
-    }
-
-    public static void t(float[] fArr, int i, float f, float f2, float f3) {
-        u(fArr, i, f, -1.0f);
-        u(fArr, i + 3, f2, -1.0f);
-        u(fArr, i + 6, f, f3);
-        u(fArr, i + 9, f, f3);
-        u(fArr, i + 12, f2, -1.0f);
-        u(fArr, i + 15, f2, f3);
-    }
-
-    public static void u(float[] fArr, int i, float f, float f2) {
-        fArr[i] = f;
-        fArr[i + 1] = f2;
-        fArr[i + 2] = 0.0f;
-    }
-
-    public final void a(int i, int i2) {
-        GLES20.glBindFramebuffer(36160, this.t[i]);
-        GLES20.glFramebufferTexture2D(36160, 36064, 3553, this.u[i2], 0);
-        int glCheckFramebufferStatus = GLES20.glCheckFramebufferStatus(36160);
-        if (glCheckFramebufferStatus != 36053) {
-            a95.n(Integer.toHexString(glCheckFramebufferStatus), "Incomplete framebuffer: 0x");
-        } else {
-            GLES20.glClearColor(0.0f, 0.0f, 0.0f, 1.0f);
-            GLES20.glClear(TLObject.FLAG_14);
-        }
-    }
-
-    public final void b(ys9 ys9Var, float[] fArr) {
-        GLES20.glUseProgram(ys9Var.a);
-        this.o.position(0);
-        GLES20.glVertexAttribPointer(0, 3, 5126, false, 12, (Buffer) this.o);
-        FloatBuffer floatBuffer = Math.abs(fArr[1]) > Math.abs(fArr[0]) ? this.r : this.q;
-        floatBuffer.position(0);
-        GLES20.glVertexAttribPointer(1, 2, 5126, false, 8, (Buffer) floatBuffer);
-        GLES20.glUniformMatrix4fv(ys9Var.d, 1, false, fArr, 0);
-    }
-
-    public final void d(bd0 bd0Var, int i, int i2) {
-        GLES20.glUseProgram(bd0Var.a);
-        this.o.position(i2);
-        GLES20.glVertexAttribPointer(0, 3, 5126, false, 12, (Buffer) this.o);
-        this.p.position(i);
-        GLES20.glVertexAttribPointer(1, 2, 5126, false, 8, (Buffer) this.p);
-    }
-
-    public final void e(int i, int i2) {
-        GLES20.glActiveTexture(i + 33984);
-        GLES20.glBindTexture(3553, this.u[i2]);
-    }
-
-    public final void f(float[] fArr, int i, boolean z) {
-        char c;
-        GLES20.glDisable(3042);
-        int[] iArr = this.u;
-        if (z) {
-            c = 4;
-        } else {
-            GLES20.glBindTexture(3553, iArr[5]);
-            GLES20.glTexParameteri(3553, 10241, 9729);
-            c = 2;
-        }
-        int[] iArr2 = this.t;
-        GLES20.glBindFramebuffer(36160, iArr2[c]);
-        short s = this.a;
-        GLES20.glViewport(0, 0, s, s);
-        b(this.g, fArr);
-        c(i);
-        GLES20.glDrawArrays(5, 0, 4);
-        if (z) {
-            boolean z2 = this.x;
-            this.z = z2;
-            if (this.e) {
-                q(i, fArr, z2 ? 1 : 0, 0.0f);
-                boolean z3 = this.z;
-                n(0.020833334f, 0.0f, z3 ? 1 : 0, 6);
-                n(0.0f, 0.020833334f, 8, z3 ? 1 : 0);
-            }
-            this.D = -1.0f;
-            this.C = true;
-            return;
-        }
-        GLES20.glBindFramebuffer(36160, iArr2[3]);
-        GLES20.glViewport(0, 0, 512, 512);
-        d(this.h, 0, 0);
-        e(0, 4);
-        GLES20.glDrawArrays(5, 0, 4);
-        GLES20.glBindFramebuffer(36160, 0);
-        GLES20.glBindTexture(3553, iArr[5]);
-        GLES20.glGenerateMipmap(3553);
-        GLES20.glTexParameteri(3553, 10241, 9987);
-        this.y = this.w;
-        this.z = this.x;
-        this.C = false;
-        this.D = -1.0f;
-    }
-
-    public final void g(int i) {
-        GLES20.glBindTexture(3553, this.u[i]);
-        GLES20.glTexParameteri(3553, 10241, 9729);
-        GLES20.glTexParameteri(3553, 10240, 9729);
-        GLES20.glTexParameteri(3553, 10242, 33071);
-        GLES20.glTexParameteri(3553, 10243, 33071);
-    }
-
-    public final void j(int i, int i2, int i3) {
-        g(i);
-        GLES20.glTexImage2D(3553, 0, 6408, i2, i3, 0, 6408, 5121, null);
-    }
-
-    public final void m(int i, float[] fArr, long j, int i2, int i3) {
-        int i4;
-        float f;
-        GLES20.glDisable(3042);
-        if (this.e) {
-            boolean z = this.x;
-            if (this.B) {
-                long j2 = this.A;
-                if (j2 != 0) {
-                    long j3 = j - j2;
-                    if (j3 > 0 && j3 <= 100000000) {
-                        f = (float) Math.exp((-j3) / 2.8E8d);
-                        i4 = i;
-                        q(i4, fArr, z ? 1 : 0, f);
-                        boolean z2 = this.x;
-                        n(0.020833334f, 0.0f, z2 ? 1 : 0, 6);
-                        n(0.0f, 0.020833334f, 8, z2 ? 1 : 0);
-                        boolean z3 = this.w;
-                        boolean z4 = this.x;
-                        this.w = z4;
-                        this.x = z3;
-                        this.B = true;
-                        this.A = j;
-                        GLES20.glBindFramebuffer(36160, 0);
-                        GLES20.glViewport(0, 0, i2, i3);
-                        b(this.j, fArr);
-                        c(i4);
-                        e(1, z4 ? 1 : 0);
-                        e(2, 2);
-                        GLES20.glDrawArrays(5, 0, 4);
+            if (bufferInfo.size > 0 && (bufferInfo.flags & 2) == 0 && (outputBuffer = this.o.getOutputBuffer(dequeueOutputBuffer)) != null && !this.x) {
+                if (bufferInfo.presentationTimeUs >= this.B) {
+                    this.Z++;
+                    this.a0++;
+                } else if (this.c0) {
+                    this.J++;
+                    this.H += bufferInfo.size;
+                    m(false, bufferInfo);
+                    v(false, outputBuffer, bufferInfo);
+                } else {
+                    ByteBuffer allocateDirect = ByteBuffer.allocateDirect(bufferInfo.size);
+                    int position = outputBuffer.position();
+                    int limit = outputBuffer.limit();
+                    try {
+                        outputBuffer.position(bufferInfo.offset);
+                        outputBuffer.limit(bufferInfo.offset + bufferInfo.size);
+                        allocateDirect.put(outputBuffer).flip();
+                        outputBuffer.limit(limit);
+                        outputBuffer.position(position);
+                        MediaCodec.BufferInfo bufferInfo2 = new MediaCodec.BufferInfo();
+                        bufferInfo2.set(0, bufferInfo.size, bufferInfo.presentationTimeUs, bufferInfo.flags);
+                        this.j.add(new ct9(allocateDirect, bufferInfo2));
+                        long j2 = this.O;
+                        if (j2 != Long.MIN_VALUE && bufferInfo.presentationTimeUs >= j2) {
+                            e(j2, false);
+                        }
+                    } catch (Throwable th) {
+                        outputBuffer.limit(limit);
+                        outputBuffer.position(position);
+                        throw th;
                     }
                 }
             }
-            i4 = i;
-            f = 0.0f;
-            q(i4, fArr, z ? 1 : 0, f);
-            boolean z22 = this.x;
-            n(0.020833334f, 0.0f, z22 ? 1 : 0, 6);
-            n(0.0f, 0.020833334f, 8, z22 ? 1 : 0);
-            boolean z32 = this.w;
-            boolean z42 = this.x;
-            this.w = z42;
-            this.x = z32;
-            this.B = true;
-            this.A = j;
-            GLES20.glBindFramebuffer(36160, 0);
-            GLES20.glViewport(0, 0, i2, i3);
-            b(this.j, fArr);
-            c(i4);
-            e(1, z42 ? 1 : 0);
-            e(2, 2);
-            GLES20.glDrawArrays(5, 0, 4);
-        } else {
-            GLES20.glBindFramebuffer(36160, 0);
-            GLES20.glViewport(0, 0, i2, i3);
-            b(this.g, fArr);
-            c(i);
-            GLES20.glDrawArrays(5, 0, 4);
-        }
-        r();
-    }
-
-    public final void n(float f, float f2, int i, int i2) {
-        GLES20.glBindFramebuffer(36160, this.t[i2]);
-        GLES20.glViewport(0, 0, 48, 48);
-        ys9 ys9Var = this.l;
-        d(ys9Var, 0, 0);
-        e(0, i);
-        GLES20.glUniform2f(ys9Var.d, f, f2);
-        GLES20.glDrawArrays(5, 0, 4);
-    }
-
-    public final void o(float f, float f2, float f3, int i, int i2) {
-        boolean z = this.C;
-        short s = this.a;
-        if (z) {
-            float min = Math.min(f, 9.0f);
-            if (Math.abs(this.D - min) >= 0.2f) {
-                float f4 = min / (s * 9);
-                int i3 = this.b;
-                p(6, f4, 7, i3, 0.0f, i3);
-                int i4 = this.b;
-                p(9, 0.0f, 5, i4, f4, i4);
-                this.D = min;
+            if ((bufferInfo.flags & 4) == 0) {
+                z2 = false;
             }
+            z |= z2;
+            this.o.releaseOutputBuffer(dequeueOutputBuffer, false);
+            dequeueOutputBuffer = this.o.dequeueOutputBuffer(bufferInfo, 0L);
         }
-        GLES20.glBindFramebuffer(36160, 0);
-        GLES20.glViewport(0, 0, i, i2);
-        GLES20.glDisable(3042);
-        bt9 bt9Var = this.k;
-        d(bt9Var, 0, 0);
-        e(0, 4);
-        e(1, 5);
-        e(2, 6);
-        e(3, 7);
-        if (this.e) {
-            e(4, this.y ? 1 : 0);
-            e(5, this.z ? 1 : 0);
-            e(6, 2);
+        if (dequeueOutputBuffer == -2) {
+            s(this.o.getOutputFormat(), false);
         }
-        float max = (Math.max(0.0f, f) * 0.625f) / s;
-        GLES20.glUniform2f(bt9Var.d, max, max);
-        int i5 = bt9Var.e;
-        float min2 = Math.min(8.0f, (float) (Math.log(((Math.max(1.0f, f) * 0.625f) * 512.0f) / r10) / 0.6931471805599453d)) + 1.25f;
-        GLES20.glUniform1f(i5, this.f ? Math.max(0.0f, min2) : Math.max(0.0f, min2 - ((float) (Math.log(512.0d / s) / 0.6931471805599453d))));
-        GLES20.glUniform1f(bt9Var.f, Math.max(0.0f, Math.min(1.0f, f / 2.0f)));
-        GLES20.glUniform1f(bt9Var.g, f2);
-        GLES20.glUniform1f(bt9Var.h, f3);
-        GLES20.glDrawArrays(5, 0, 4);
-        r();
+        if (z && !this.c0 && this.O != Long.MIN_VALUE) {
+            e(this.O, true);
+        }
+        return z;
     }
 
-    public final void p(int i, float f, int i2, int i3, float f2, int i4) {
-        GLES20.glBindFramebuffer(36160, this.t[i2]);
-        GLES20.glViewport(0, 0, i3, i4);
-        ys9 ys9Var = this.m;
-        d(ys9Var, 0, 0);
-        e(0, i);
-        GLES20.glUniform2f(ys9Var.d, f, f2);
-        GLES20.glDrawArrays(5, 0, 4);
-    }
-
-    /* JADX WARN: Multi-variable type inference failed */
-    public final void q(int i, float[] fArr, int i2, float f) {
-        float width;
-        int height;
-        GLES20.glBindFramebuffer(36160, this.t[i2]);
-        GLES20.glViewport(0, 0, 48, 48);
-        at9 at9Var = this.i;
-        b(at9Var, fArr);
-        c(i);
-        e(1, this.w ? 1 : 0);
-        Object[] objArr = Math.abs(fArr[1]) > Math.abs(fArr[0]);
-        int min = Math.min(this.d, Math.min(this.c.getWidth(), this.c.getHeight()));
-        Size size = this.c;
-        if (objArr == true) {
-            width = size.getHeight();
-            height = this.c.getWidth();
-        } else {
-            width = size.getWidth();
-            height = this.c.getHeight();
-        }
-        float f2 = min;
-        float f3 = ((f2 / width) / 48.0f) * 0.45f;
-        float f4 = ((f2 / height) / 48.0f) * 0.45f;
-        GLES20.glUniform2f(at9Var.e, fArr[0] * f3, fArr[1] * f3);
-        GLES20.glUniform2f(at9Var.f, fArr[4] * f4, fArr[5] * f4);
-        GLES20.glUniform1f(at9Var.g, f);
-        GLES20.glDrawArrays(5, 0, 4);
-    }
-
-    public final void r() {
-        bd0 bd0Var;
-        if (!this.e || (bd0Var = this.n) == null) {
+    public final void e(long j, boolean z) {
+        ArrayList arrayList = this.j;
+        if (arrayList.isEmpty()) {
             return;
         }
-        GLES20.glEnable(3042);
-        GLES20.glBlendFunc(770, 771);
-        int i = this.v;
-        this.v = i + 1;
-        d(bd0Var, ((i % 27) * 24) + 8, 12);
-        e(0, 3);
-        GLES20.glDrawArrays(4, 0, 12);
-        GLES20.glDisable(3042);
+        int i = 0;
+        while (true) {
+            if (i >= arrayList.size()) {
+                i = -1;
+                break;
+            } else if (((ct9) arrayList.get(i)).b.presentationTimeUs >= j) {
+                break;
+            } else {
+                i++;
+            }
+        }
+        if (i < 0) {
+            if (!z) {
+                return;
+            } else {
+                i = arrayList.size() - 1;
+            }
+        } else if (i > 0 && j - ((ct9) arrayList.get(i - 1)).b.presentationTimeUs <= ((ct9) arrayList.get(i)).b.presentationTimeUs - j) {
+            i--;
+        }
+        for (int i2 = 0; i2 < i; i2++) {
+            this.Z++;
+        }
+        ct9 ct9Var = (ct9) arrayList.get(i);
+        this.d0 = ct9Var.b.presentationTimeUs - j;
+        while (i < arrayList.size()) {
+            ct9 ct9Var2 = (ct9) arrayList.get(i);
+            ByteBuffer byteBuffer = ct9Var2.a;
+            MediaCodec.BufferInfo bufferInfo = ct9Var2.b;
+            this.J++;
+            this.H += bufferInfo.size;
+            m(false, bufferInfo);
+            v(false, byteBuffer, bufferInfo);
+            i++;
+        }
+        arrayList.clear();
+        this.c0 = true;
+        StringBuilder o = op8.o(j, "A/V start aligned: videoPtsUs=", ", audioPtsUs=");
+        o.append(ct9Var.b.presentationTimeUs);
+        o.append(", deltaUs=");
+        o.append(this.d0);
+        this.f.b(o.toString());
     }
 
-    public final void v() {
-        this.q = i(this.d, this.s, this.c, false);
-        this.r = i(this.d, this.s, this.c, true);
+    public final boolean g() {
+        return (this.O == Long.MIN_VALUE || this.P == Long.MIN_VALUE || this.Q == Long.MIN_VALUE || this.R == Long.MIN_VALUE) ? false : true;
+    }
+
+    public final void h(Thread thread, long j) {
+        if (thread != null) {
+            try {
+                thread.join(j);
+                if (thread.isAlive()) {
+                    this.f.b("encoder thread did not stop: " + thread.getName());
+                }
+            } catch (InterruptedException unused) {
+                Thread.currentThread().interrupt();
+            }
+        }
+    }
+
+    public final void i() {
+        synchronized (this) {
+            if (this.t == null || this.v) {
+                return;
+            }
+            ss9 ss9Var = this.t;
+            this.t = null;
+            this.f.b("audio capture ready; waiting for common A/V start frame");
+            ss9Var.run();
+        }
+    }
+
+    public final void j() {
+        boolean z;
+        synchronized (this) {
+            int i = this.z - 1;
+            this.z = i;
+            z = this.A && i == 0;
+            if (z) {
+                this.A = false;
+            }
+        }
+        if (z) {
+            this.f.b("deferred codec release: encoder threads exited");
+            n();
+        }
+    }
+
+    public final void l(long j) {
+        int i;
+        long j2 = this.C;
+        long max = Math.max(0L, j2 - 256);
+        do {
+            j2--;
+            if (j2 < max) {
+                return;
+            } else {
+                i = (int) (j2 % 256);
+            }
+        } while (this.l[i] != j);
+        long nanoTime = System.nanoTime() - this.m[i];
+        this.K++;
+        this.L += nanoTime;
+        this.M = Math.max(this.M, nanoTime);
+        if (this.K % 30 == 0) {
+            this.f.b("codec latency: average=" + ((this.L / this.K) / 1000000.0f) + " ms, max=" + (this.M / 1000000.0f) + " ms");
+        }
+    }
+
+    public final void m(boolean z, MediaCodec.BufferInfo bufferInfo) {
+        long j = bufferInfo.presentationTimeUs;
+        if (!z) {
+            if (this.Q == Long.MIN_VALUE) {
+                this.Q = j;
+            }
+            long j2 = this.R;
+            if (j2 != Long.MIN_VALUE && j < j2) {
+                this.W++;
+            }
+            this.R = Math.max(j2, j);
+            return;
+        }
+        if (this.O == Long.MIN_VALUE) {
+            this.O = j;
+        }
+        long j3 = this.P;
+        if (j3 != Long.MIN_VALUE && j < j3) {
+            this.V++;
+        }
+        this.P = Math.max(j3, j);
+        if ((bufferInfo.flags & 1) != 0) {
+            this.U++;
+            long j4 = this.S;
+            if (j4 != Long.MIN_VALUE) {
+                this.T = Math.max(this.T, j - j4);
+            }
+            this.S = j;
+        }
+    }
+
+    public final void n() {
+        this.D = false;
+        this.E = false;
+        this.t = null;
+        this.u = null;
+        AudioRecord audioRecord = this.p;
+        if (audioRecord != null) {
+            audioRecord.release();
+            this.p = null;
+        }
+        Surface surface = this.q;
+        if (surface != null) {
+            surface.release();
+            this.q = null;
+        }
+        MediaCodec mediaCodec = this.n;
+        if (mediaCodec != null) {
+            try {
+                mediaCodec.stop();
+            } catch (IllegalStateException unused) {
+            }
+            mediaCodec.release();
+        }
+        MediaCodec mediaCodec2 = this.o;
+        if (mediaCodec2 != null) {
+            try {
+                mediaCodec2.stop();
+            } catch (IllegalStateException unused2) {
+            }
+            mediaCodec2.release();
+        }
+        this.o = null;
+        this.n = null;
+        this.s = null;
+        this.r = null;
+    }
+
+    public final void o(RuntimeException runtimeException) {
+        String str;
+        if (runtimeException instanceof MediaCodec.CodecException) {
+            MediaCodec.CodecException codecException = (MediaCodec.CodecException) runtimeException;
+            str = ": diagnostic=" + codecException.getDiagnosticInfo() + ", recoverable=" + codecException.isRecoverable() + ", transient=" + codecException.isTransient();
+        } else {
+            str = "";
+        }
+        this.f.a("codec error".concat(str), runtimeException);
+        if (this.i.compareAndSet(false, true)) {
+            this.g.a(runtimeException);
+        }
+    }
+
+    public final long p() {
+        synchronized (this) {
+            if (!this.D || !this.E) {
+                return Long.MAX_VALUE;
+            }
+            if (this.v) {
+                return this.B;
+            }
+            this.v = true;
+            long max = Math.max(0L, (SystemClock.elapsedRealtimeNanos() - this.F) / 1000);
+            this.B = max;
+            AudioRecord audioRecord = this.p;
+            if (audioRecord != null) {
+                try {
+                    if (audioRecord.getRecordingState() == 3) {
+                        audioRecord.stop();
+                    }
+                } catch (IllegalStateException e) {
+                    this.f.a("AudioRecord stop failed", e);
+                }
+            }
+            this.f.b("recording stop boundary: presentationTimeUs=" + max);
+            return max;
+        }
+    }
+
+    public final void q() {
+        this.v = false;
+        this.w = false;
+        this.x = false;
+        this.y = false;
+        this.z = 0;
+        this.A = false;
+        this.B = Long.MAX_VALUE;
+        this.F = 0L;
+        this.H = 0L;
+        this.G = 0L;
+        this.J = 0;
+        this.I = 0;
+        this.C = 0L;
+        this.K = 0;
+        this.M = 0L;
+        this.L = 0L;
+        this.P = Long.MIN_VALUE;
+        this.O = Long.MIN_VALUE;
+        this.R = Long.MIN_VALUE;
+        this.Q = Long.MIN_VALUE;
+        this.S = Long.MIN_VALUE;
+        this.T = 0L;
+        this.U = 0;
+        this.W = 0;
+        this.V = 0;
+        this.Y = 0;
+        this.X = 0;
+        this.Z = 0;
+        this.a0 = 0;
+        this.b0 = 0;
+        this.c0 = false;
+        this.d0 = Long.MIN_VALUE;
+        this.t = null;
+        this.u = null;
+        this.j.clear();
+    }
+
+    public final long r(int i) {
+        long max = Math.max(0L, ((SystemClock.elapsedRealtimeNanos() - this.F) / 1000) - ((i * 1000000) / 48000));
+        int i2 = Build.VERSION.SDK_INT;
+        et9 et9Var = this.f;
+        if (i2 >= 24) {
+            AudioRecord audioRecord = this.p;
+            AudioTimestamp audioTimestamp = this.k;
+            if (audioRecord.getTimestamp(audioTimestamp, 1) == 0) {
+                long max2 = Math.max(0L, ((audioTimestamp.nanoTime - this.F) / 1000) - ((audioTimestamp.framePosition * 1000000) / 48000));
+                et9Var.b("audio timestamp alignment: framePosition=" + audioTimestamp.framePosition + ", timestampDeltaUs=" + ((audioTimestamp.nanoTime - this.F) / 1000) + ", timestampBaseUs=" + max2 + ", readCompletionBaseUs=" + max);
+                return max2;
+            }
+        }
+        et9Var.b("audio timestamp unavailable: readCompletionBaseUs=" + max);
+        return max;
+    }
+
+    public final void s(MediaFormat mediaFormat, boolean z) {
+        if (z) {
+            try {
+                this.N = f(mediaFormat);
+                nt9 nt9Var = this.a;
+                byte b = this.e;
+                synchronized (nt9Var) {
+                    try {
+                        nt9Var.t = b;
+                    } finally {
+                    }
+                }
+            } catch (kt9 e) {
+                if (this.x) {
+                    return;
+                }
+                this.x = true;
+                this.f.a("recording segment rejected; earlier segments are kept", e);
+                this.h.a(e);
+                return;
+            } catch (IOException e2) {
+                cqa.k(e2);
+                return;
+            }
+        }
+        et9 et9Var = this.f;
+        StringBuilder sb = new StringBuilder();
+        sb.append(z ? MediaStreamTrack.VIDEO_TRACK_KIND : MediaStreamTrack.AUDIO_TRACK_KIND);
+        sb.append(" output format: ");
+        sb.append(mediaFormat);
+        et9Var.b(sb.toString());
+        this.a.n(mediaFormat, z);
+    }
+
+    public final synchronized void t(ss9 ss9Var, ss9 ss9Var2) {
+        if (this.E) {
+            return;
+        }
+        if (!this.D) {
+            throw new IllegalStateException("Recorder is not prepared");
+        }
+        try {
+            this.o.start();
+            this.p.startRecording();
+            if (this.p.getRecordingState() != 3) {
+                throw new IllegalStateException("Unable to start AudioRecord");
+            }
+            this.F = SystemClock.elapsedRealtimeNanos();
+            this.t = ss9Var;
+            this.u = ss9Var2;
+            final byte b = 1;
+            this.E = true;
+            this.f.b("audio and video recording started: timeOriginNs=" + this.F + ", timelineOffsetUs=" + this.b + ", audioSessionId=" + this.p.getAudioSessionId());
+            final byte b2 = 0;
+            this.r = new Thread(new Runnable(this) { // from class: bt9
+                public final /* synthetic */ dt9 b;
+
+                {
+                    this.b = this;
+                }
+
+                @Override // java.lang.Runnable
+                public final void run() {
+                    dt9 dt9Var;
+                    long j;
+                    boolean z = false;
+                    switch (b2) {
+                        case 0:
+                            dt9Var = this.b;
+                            dt9Var.getClass();
+                            MediaCodec.BufferInfo bufferInfo = new MediaCodec.BufferInfo();
+                            boolean z2 = false;
+                            while (!z2) {
+                                try {
+                                    try {
+                                    } catch (RuntimeException e) {
+                                        if (dt9Var.v) {
+                                            dt9Var.f.a("video drain failed while stopping", e);
+                                        } else {
+                                            dt9Var.o(e);
+                                        }
+                                    }
+                                    if (dt9Var.w) {
+                                        return;
+                                    }
+                                    int dequeueOutputBuffer = dt9Var.n.dequeueOutputBuffer(bufferInfo, 10000L);
+                                    if (dequeueOutputBuffer == -2) {
+                                        dt9Var.s(dt9Var.n.getOutputFormat(), true);
+                                    } else if (dequeueOutputBuffer >= 0) {
+                                        if (bufferInfo.size > 0 && (bufferInfo.flags & 2) == 0) {
+                                            if (bufferInfo.presentationTimeUs < dt9Var.B) {
+                                                dt9Var.I++;
+                                                dt9Var.G += bufferInfo.size;
+                                                dt9Var.m(true, bufferInfo);
+                                                dt9Var.l(bufferInfo.presentationTimeUs);
+                                                dt9Var.v(true, dt9Var.n.getOutputBuffer(dequeueOutputBuffer), bufferInfo);
+                                            } else {
+                                                dt9Var.b0++;
+                                            }
+                                        }
+                                        z2 = (bufferInfo.flags & 4) != 0;
+                                        dt9Var.n.releaseOutputBuffer(dequeueOutputBuffer, false);
+                                    }
+                                } finally {
+                                }
+                            }
+                            return;
+                        default:
+                            dt9Var = this.b;
+                            dt9Var.getClass();
+                            Process.setThreadPriority(-16);
+                            MediaCodec.BufferInfo bufferInfo2 = new MediaCodec.BufferInfo();
+                            long j2 = Long.MIN_VALUE;
+                            boolean z3 = false;
+                            long j3 = Long.MIN_VALUE;
+                            long j4 = 0;
+                            while (!z) {
+                                try {
+                                    try {
+                                        if (!dt9Var.w) {
+                                            z = dt9Var.d(bufferInfo2, z3 ? 10000L : 0L);
+                                            if (!z) {
+                                                int dequeueInputBuffer = dt9Var.o.dequeueInputBuffer(10000L);
+                                                if (dequeueInputBuffer >= 0) {
+                                                    if (dt9Var.v) {
+                                                        dt9Var.o.queueInputBuffer(dequeueInputBuffer, 0, 0, j3 == j2 ? 0L : j3 + ((1000000 * j4) / 48000), 4);
+                                                        z3 = true;
+                                                    } else {
+                                                        ByteBuffer inputBuffer = dt9Var.o.getInputBuffer(dequeueInputBuffer);
+                                                        if (inputBuffer == null) {
+                                                            dt9Var.o.queueInputBuffer(dequeueInputBuffer, 0, 0, 0L, 0);
+                                                        } else {
+                                                            inputBuffer.clear();
+                                                            j = j2;
+                                                            int read = dt9Var.p.read(inputBuffer, Math.min(inputBuffer.remaining(), 2048));
+                                                            if (read <= 0) {
+                                                                if (read < 0) {
+                                                                    int i = dt9Var.X + 1;
+                                                                    dt9Var.X = i;
+                                                                    if (read == -6 || i >= 3) {
+                                                                        throw new IllegalStateException("AudioRecord read failed: " + read);
+                                                                    }
+                                                                } else {
+                                                                    dt9Var.Y++;
+                                                                }
+                                                                dt9Var.o.queueInputBuffer(dequeueInputBuffer, 0, 0, j3 == j ? 0L : j3 + ((1000000 * j4) / 48000), 0);
+                                                            } else {
+                                                                int i2 = read / 2;
+                                                                if (j3 == j) {
+                                                                    long r = dt9Var.r(i2);
+                                                                    et9 et9Var = dt9Var.f;
+                                                                    StringBuilder sb = new StringBuilder();
+                                                                    sb.append("first audio input: basePtsUs=");
+                                                                    sb.append(r);
+                                                                    sb.append(", frames=");
+                                                                    sb.append(i2);
+                                                                    sb.append(", timestampSource=");
+                                                                    sb.append(Build.VERSION.SDK_INT >= 24 ? "AudioTimestamp" : "read completion");
+                                                                    et9Var.b(sb.toString());
+                                                                    j3 = r;
+                                                                }
+                                                                dt9Var.o.queueInputBuffer(dequeueInputBuffer, 0, i2 << 1, j3 + ((1000000 * j4) / 48000), 0);
+                                                                j4 += i2;
+                                                                dt9Var.i();
+                                                            }
+                                                            j2 = j;
+                                                        }
+                                                    }
+                                                }
+                                                j = j2;
+                                                j2 = j;
+                                            }
+                                        }
+                                    } catch (RuntimeException e2) {
+                                        if (dt9Var.v) {
+                                            dt9Var.f.a("audio capture failed while stopping", e2);
+                                        } else {
+                                            dt9Var.o(e2);
+                                        }
+                                    }
+                                    return;
+                                } finally {
+                                }
+                            }
+                            return;
+                    }
+                }
+            }, "RoundVideoVideoEncoder");
+            this.s = new Thread(new Runnable(this) { // from class: bt9
+                public final /* synthetic */ dt9 b;
+
+                {
+                    this.b = this;
+                }
+
+                @Override // java.lang.Runnable
+                public final void run() {
+                    dt9 dt9Var;
+                    long j;
+                    boolean z = false;
+                    switch (b) {
+                        case 0:
+                            dt9Var = this.b;
+                            dt9Var.getClass();
+                            MediaCodec.BufferInfo bufferInfo = new MediaCodec.BufferInfo();
+                            boolean z2 = false;
+                            while (!z2) {
+                                try {
+                                    try {
+                                    } catch (RuntimeException e) {
+                                        if (dt9Var.v) {
+                                            dt9Var.f.a("video drain failed while stopping", e);
+                                        } else {
+                                            dt9Var.o(e);
+                                        }
+                                    }
+                                    if (dt9Var.w) {
+                                        return;
+                                    }
+                                    int dequeueOutputBuffer = dt9Var.n.dequeueOutputBuffer(bufferInfo, 10000L);
+                                    if (dequeueOutputBuffer == -2) {
+                                        dt9Var.s(dt9Var.n.getOutputFormat(), true);
+                                    } else if (dequeueOutputBuffer >= 0) {
+                                        if (bufferInfo.size > 0 && (bufferInfo.flags & 2) == 0) {
+                                            if (bufferInfo.presentationTimeUs < dt9Var.B) {
+                                                dt9Var.I++;
+                                                dt9Var.G += bufferInfo.size;
+                                                dt9Var.m(true, bufferInfo);
+                                                dt9Var.l(bufferInfo.presentationTimeUs);
+                                                dt9Var.v(true, dt9Var.n.getOutputBuffer(dequeueOutputBuffer), bufferInfo);
+                                            } else {
+                                                dt9Var.b0++;
+                                            }
+                                        }
+                                        z2 = (bufferInfo.flags & 4) != 0;
+                                        dt9Var.n.releaseOutputBuffer(dequeueOutputBuffer, false);
+                                    }
+                                } finally {
+                                }
+                            }
+                            return;
+                        default:
+                            dt9Var = this.b;
+                            dt9Var.getClass();
+                            Process.setThreadPriority(-16);
+                            MediaCodec.BufferInfo bufferInfo2 = new MediaCodec.BufferInfo();
+                            long j2 = Long.MIN_VALUE;
+                            boolean z3 = false;
+                            long j3 = Long.MIN_VALUE;
+                            long j4 = 0;
+                            while (!z) {
+                                try {
+                                    try {
+                                        if (!dt9Var.w) {
+                                            z = dt9Var.d(bufferInfo2, z3 ? 10000L : 0L);
+                                            if (!z) {
+                                                int dequeueInputBuffer = dt9Var.o.dequeueInputBuffer(10000L);
+                                                if (dequeueInputBuffer >= 0) {
+                                                    if (dt9Var.v) {
+                                                        dt9Var.o.queueInputBuffer(dequeueInputBuffer, 0, 0, j3 == j2 ? 0L : j3 + ((1000000 * j4) / 48000), 4);
+                                                        z3 = true;
+                                                    } else {
+                                                        ByteBuffer inputBuffer = dt9Var.o.getInputBuffer(dequeueInputBuffer);
+                                                        if (inputBuffer == null) {
+                                                            dt9Var.o.queueInputBuffer(dequeueInputBuffer, 0, 0, 0L, 0);
+                                                        } else {
+                                                            inputBuffer.clear();
+                                                            j = j2;
+                                                            int read = dt9Var.p.read(inputBuffer, Math.min(inputBuffer.remaining(), 2048));
+                                                            if (read <= 0) {
+                                                                if (read < 0) {
+                                                                    int i = dt9Var.X + 1;
+                                                                    dt9Var.X = i;
+                                                                    if (read == -6 || i >= 3) {
+                                                                        throw new IllegalStateException("AudioRecord read failed: " + read);
+                                                                    }
+                                                                } else {
+                                                                    dt9Var.Y++;
+                                                                }
+                                                                dt9Var.o.queueInputBuffer(dequeueInputBuffer, 0, 0, j3 == j ? 0L : j3 + ((1000000 * j4) / 48000), 0);
+                                                            } else {
+                                                                int i2 = read / 2;
+                                                                if (j3 == j) {
+                                                                    long r = dt9Var.r(i2);
+                                                                    et9 et9Var = dt9Var.f;
+                                                                    StringBuilder sb = new StringBuilder();
+                                                                    sb.append("first audio input: basePtsUs=");
+                                                                    sb.append(r);
+                                                                    sb.append(", frames=");
+                                                                    sb.append(i2);
+                                                                    sb.append(", timestampSource=");
+                                                                    sb.append(Build.VERSION.SDK_INT >= 24 ? "AudioTimestamp" : "read completion");
+                                                                    et9Var.b(sb.toString());
+                                                                    j3 = r;
+                                                                }
+                                                                dt9Var.o.queueInputBuffer(dequeueInputBuffer, 0, i2 << 1, j3 + ((1000000 * j4) / 48000), 0);
+                                                                j4 += i2;
+                                                                dt9Var.i();
+                                                            }
+                                                            j2 = j;
+                                                        }
+                                                    }
+                                                }
+                                                j = j2;
+                                                j2 = j;
+                                            }
+                                        }
+                                    } catch (RuntimeException e2) {
+                                        if (dt9Var.v) {
+                                            dt9Var.f.a("audio capture failed while stopping", e2);
+                                        } else {
+                                            dt9Var.o(e2);
+                                        }
+                                    }
+                                    return;
+                                } finally {
+                                }
+                            }
+                            return;
+                    }
+                }
+            }, "RoundVideoAudioEncoder");
+            this.z = 2;
+            this.r.start();
+            this.s.start();
+        } catch (RuntimeException e) {
+            n();
+            throw e;
+        }
+    }
+
+    public final void u() {
+        p();
+        synchronized (this) {
+            if (!this.D || this.y) {
+                return;
+            }
+            if (!this.E) {
+                n();
+                return;
+            }
+            this.y = true;
+            try {
+                this.n.signalEndOfInputStream();
+            } catch (IllegalStateException e) {
+                this.f.a("video encoder EOS failed", e);
+            }
+            h(this.r, 5000L);
+            h(this.s, 5000L);
+            long j = g() ? this.Q - this.O : Long.MIN_VALUE;
+            long j2 = g() ? this.R - this.P : Long.MIN_VALUE;
+            long j3 = this.O;
+            long j4 = this.P;
+            long j5 = (j3 == Long.MIN_VALUE || j4 <= j3) ? 0L : j4 - j3;
+            long j6 = this.Q;
+            long j7 = this.R;
+            long j8 = (j6 == Long.MIN_VALUE || j7 <= j6) ? 0L : j7 - j6;
+            et9 et9Var = this.f;
+            StringBuilder sb = new StringBuilder("codec summary: videoBuffers=");
+            sb.append(this.I);
+            sb.append(", videoBytes=");
+            sb.append(this.G);
+            sb.append(", videoPts=");
+            long j9 = j5;
+            sb.append(k(this.O, this.P));
+            sb.append(", actualVideoBitrate=");
+            sb.append(j9 <= 0 ? "n/a" : String.valueOf((this.G * 8000000) / j9));
+            sb.append(", keyframes=");
+            sb.append(this.U);
+            sb.append(", maxKeyframeIntervalUs=");
+            sb.append(this.T);
+            sb.append(", nonMonotonicVideoPts=");
+            sb.append(this.V);
+            sb.append(", audioBuffers=");
+            sb.append(this.J);
+            sb.append(", audioBytes=");
+            sb.append(this.H);
+            sb.append(", audioPts=");
+            sb.append(k(this.Q, this.R));
+            sb.append(", actualAudioBitrate=");
+            sb.append(j8 <= 0 ? "n/a" : String.valueOf((this.H * 8000000) / j8));
+            sb.append(", nonMonotonicAudioPts=");
+            sb.append(this.W);
+            sb.append(", avStartDeltaUs=");
+            sb.append(j == Long.MIN_VALUE ? "n/a" : String.valueOf(j));
+            sb.append(", avEndDeltaUs=");
+            sb.append(j2 == Long.MIN_VALUE ? "n/a" : String.valueOf(j2));
+            sb.append(", audioReadErrors=");
+            sb.append(this.X);
+            sb.append(", emptyAudioReads=");
+            sb.append(this.Y);
+            sb.append(", droppedAudioBuffers=");
+            sb.append(this.Z);
+            sb.append(", droppedAudioAfterStop=");
+            sb.append(this.a0);
+            sb.append(", droppedVideoAfterStop=");
+            sb.append(this.b0);
+            sb.append(", stopPresentationTimeUs=");
+            sb.append(this.B == Long.MAX_VALUE ? "n/a" : Long.valueOf(this.B));
+            sb.append(", alignedAudioStartDeltaUs=");
+            long j10 = this.d0;
+            sb.append(j10 == Long.MIN_VALUE ? "n/a" : String.valueOf(j10));
+            sb.append(", codecLatencyAvgMs=");
+            int i = this.K;
+            sb.append(i != 0 ? Float.valueOf((this.L / i) / 1000000.0f) : "n/a");
+            sb.append(", codecLatencyMaxMs=");
+            sb.append(this.M / 1000000.0f);
+            et9Var.b(sb.toString());
+            synchronized (this) {
+                if (this.z > 0) {
+                    this.w = true;
+                }
+            }
+            if (this.w) {
+                h(this.r, 1000L);
+                h(this.s, 1000L);
+            }
+            synchronized (this) {
+                if (this.z <= 0) {
+                    n();
+                    return;
+                }
+                this.A = true;
+                this.f.b("codec release deferred until encoder threads exit: running=" + this.z);
+            }
+        }
+    }
+
+    public final void v(boolean z, ByteBuffer byteBuffer, MediaCodec.BufferInfo bufferInfo) {
+        int i;
+        if (byteBuffer == null || this.x) {
+            return;
+        }
+        if (z) {
+            try {
+                int i2 = this.N;
+                if (i2 > 0 && (bufferInfo.flags & 1) != 0 && (i = bufferInfo.size) > i2) {
+                    bufferInfo.offset += i2;
+                    bufferInfo.size = i - i2;
+                }
+            } catch (IOException e) {
+                cqa.k(e);
+                return;
+            }
+        }
+        this.a.q(z, byteBuffer, bufferInfo, this.b);
     }
 }

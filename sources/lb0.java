@@ -1,32 +1,34 @@
 // default package
 
-import android.animation.Animator;
-import android.animation.AnimatorListenerAdapter;
+/* compiled from: r8-map-id-a1fbd2bd6d1f506293aad2a8b3024b9d8b92e90e827b38a0958e3a1a37fff2c9 */
+/* loaded from: classes.dex */
+public final class lb0 {
+    public final mb0 a;
+    public final ob0 b;
+    public final nb0 c;
 
-/* compiled from: r8-map-id-f62e236920763c998eb624a0ee24bec0d616b5d14d253ce5ce80e1d3a8d76c43 */
-/* loaded from: classes2.dex */
-public final class lb0 extends AnimatorListenerAdapter {
-    public final /* synthetic */ byte a;
-    public final /* synthetic */ yb0 b;
-
-    public /* synthetic */ lb0(yb0 yb0Var, byte b) {
-        this.a = b;
-        this.b = yb0Var;
+    public lb0(mb0 mb0Var, ob0 ob0Var, nb0 nb0Var) {
+        this.a = mb0Var;
+        this.b = ob0Var;
+        this.c = nb0Var;
     }
 
-    @Override // android.animation.AnimatorListenerAdapter, android.animation.Animator.AnimatorListener
-    public final void onAnimationEnd(Animator animator) {
-        byte b = this.a;
-        yb0 yb0Var = this.b;
-        switch (b) {
-            case 0:
-                super.onAnimationEnd(animator);
-                yb0Var.f = false;
-                break;
-            default:
-                yb0Var.n0(false, yb0Var.G ? 1.0f : 0.0f);
-                yb0Var.G = false;
-                break;
+    public final boolean equals(Object obj) {
+        if (obj == this) {
+            return true;
         }
+        if (!(obj instanceof lb0)) {
+            return false;
+        }
+        lb0 lb0Var = (lb0) obj;
+        return this.a.equals(lb0Var.a) && this.b.equals(lb0Var.b) && this.c.equals(lb0Var.c);
+    }
+
+    public final int hashCode() {
+        return ((((this.a.hashCode() ^ 1000003) * 1000003) ^ this.b.hashCode()) * 1000003) ^ this.c.hashCode();
+    }
+
+    public final String toString() {
+        return "StaticSessionData{appData=" + this.a + ", osData=" + this.b + ", deviceData=" + this.c + "}";
     }
 }

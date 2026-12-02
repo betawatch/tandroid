@@ -1,54 +1,36 @@
 // default package
 
-/* compiled from: r8-map-id-f62e236920763c998eb624a0ee24bec0d616b5d14d253ce5ce80e1d3a8d76c43 */
+/* compiled from: r8-map-id-a1fbd2bd6d1f506293aad2a8b3024b9d8b92e90e827b38a0958e3a1a37fff2c9 */
 /* loaded from: classes.dex */
-public final class kpd extends ppd {
-    public final transient int c;
-    public final transient int d;
-    public final /* synthetic */ ppd e;
+public final class kpd extends cpd {
+    public final i39 a;
 
-    public kpd(ppd ppdVar, int i, int i2) {
-        this.e = ppdVar;
-        this.c = i;
-        this.d = i2;
+    public kpd(i39 i39Var) {
+        this.a = i39Var;
     }
 
-    @Override // java.util.List
-    public final Object get(int i) {
-        raf.a(i, this.d);
-        return this.e.get(i + this.c);
+    @Override // cpd
+    public final Object a() {
+        return this.a;
     }
 
-    @Override // yod
-    public final int i() {
-        return this.e.j() + this.c + this.d;
-    }
-
-    @Override // yod
-    public final int j() {
-        return this.e.j() + this.c;
-    }
-
-    @Override // yod
-    public final boolean l() {
+    @Override // cpd
+    public final boolean b() {
         return true;
     }
 
-    @Override // yod
-    public final Object[] m() {
-        return this.e.m();
+    public final boolean equals(Object obj) {
+        if (obj instanceof kpd) {
+            return this.a.equals(((kpd) obj).a);
+        }
+        return false;
     }
 
-    @Override // ppd, java.util.List
-    /* renamed from: n, reason: merged with bridge method [inline-methods] */
-    public final ppd subList(int i, int i2) {
-        raf.c(i, i2, this.d);
-        int i3 = this.c;
-        return this.e.subList(i + i3, i2 + i3);
+    public final int hashCode() {
+        return this.a.hashCode() + 1502476572;
     }
 
-    @Override // java.util.AbstractCollection, java.util.Collection, java.util.List
-    public final int size() {
-        return this.d;
+    public final String toString() {
+        return jg4.y("Optional.of(", this.a.toString(), ")");
     }
 }

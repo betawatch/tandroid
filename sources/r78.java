@@ -1,53 +1,42 @@
 // default package
 
-import org.telegram.tgnet.tl.TL_stars;
+import org.telegram.tgnet.TLRPC;
+import org.telegram.tgnet.tl.TL_account;
+import org.telegram.ui.p;
 
-/* compiled from: r8-map-id-f62e236920763c998eb624a0ee24bec0d616b5d14d253ce5ce80e1d3a8d76c43 */
+/* compiled from: r8-map-id-a1fbd2bd6d1f506293aad2a8b3024b9d8b92e90e827b38a0958e3a1a37fff2c9 */
 /* loaded from: classes2.dex */
-public final /* synthetic */ class r78 implements ohc {
-    public final /* synthetic */ byte a;
-    public final /* synthetic */ TL_stars.TL_starGiftUnique b;
-    public final /* synthetic */ long c;
-    public final /* synthetic */ kr7 d;
-    public final /* synthetic */ Object e;
-    public final /* synthetic */ Object f;
+public final class r78 implements z78 {
+    public final /* synthetic */ p a;
 
-    public /* synthetic */ r78(kr7 kr7Var, Object obj, TL_stars.TL_starGiftUnique tL_starGiftUnique, long j, Object obj2, byte b) {
-        this.a = b;
-        this.d = kr7Var;
-        this.e = obj;
-        this.b = tL_starGiftUnique;
-        this.c = j;
-        this.f = obj2;
+    public r78(p pVar) {
+        this.a = pVar;
     }
 
-    @Override // ohc
-    public final void a(Object obj, Object obj2) {
-        byte b = this.a;
-        Object obj3 = this.f;
-        Object obj4 = this.e;
-        kr7 kr7Var = this.d;
-        switch (b) {
-            case 0:
-                ((r88) kr7Var).H0((boolean[]) obj4, this.b, this.c, (o78) obj3, (aza) obj, (x01) obj2);
-                break;
-            default:
-                xza xzaVar = (xza) kr7Var;
-                vy4 vy4Var = (vy4) obj3;
-                ((x01) obj4).b();
-                if (((Boolean) obj).booleanValue()) {
-                    jya jyaVar = xzaVar.I2;
-                    if (jyaVar != null) {
-                        jyaVar.b(this.b, this.c, vy4Var != null);
-                    }
-                    if (vy4Var != null) {
-                        gl.d3(new oy4(vy4Var, (byte) 3));
-                        xzaVar.M0 = true;
-                    }
-                    xzaVar.dismiss();
-                    break;
-                }
-                break;
+    @Override // z78
+    public final void a(TL_account.Password password) {
+        this.a.b0 = password;
+    }
+
+    @Override // z78
+    public final void b() {
+        this.a.g0 = null;
+    }
+
+    @Override // z78
+    public final boolean c(String str, String str2, boolean z, TLRPC.TL_inputPaymentCredentialsGooglePay tL_inputPaymentCredentialsGooglePay, TLRPC.TL_paymentSavedCredentialsCard tL_paymentSavedCredentialsCard) {
+        p pVar = this.a;
+        z78 z78Var = pVar.U;
+        if (z78Var != null) {
+            z78Var.c(str, str2, z, tL_inputPaymentCredentialsGooglePay, tL_paymentSavedCredentialsCard);
         }
+        if (pVar.T0) {
+            pVar.removeSelfFromStack();
+        }
+        return pVar.U != null;
+    }
+
+    @Override // z78
+    public final void d(TLRPC.TL_payments_validateRequestedInfo tL_payments_validateRequestedInfo) {
     }
 }

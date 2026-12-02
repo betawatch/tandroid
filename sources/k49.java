@@ -1,34 +1,90 @@
 // default package
 
-import android.graphics.Outline;
+import android.content.Context;
+import android.graphics.Canvas;
+import android.graphics.PorterDuff;
+import android.graphics.PorterDuffColorFilter;
+import android.graphics.drawable.Drawable;
+import android.view.MotionEvent;
 import android.view.View;
-import android.view.ViewOutlineProvider;
+import org.telegram.messenger.beta.R;
+import org.telegram.tgnet.TLRPC;
 
-/* compiled from: r8-map-id-f62e236920763c998eb624a0ee24bec0d616b5d14d253ce5ce80e1d3a8d76c43 */
+/* compiled from: r8-map-id-a1fbd2bd6d1f506293aad2a8b3024b9d8b92e90e827b38a0958e3a1a37fff2c9 */
 /* loaded from: classes2.dex */
-public final class k49 extends ViewOutlineProvider {
-    public final /* synthetic */ byte a;
-    public final /* synthetic */ l49 b;
+public final class k49 extends View {
+    public final dm a;
+    public final Drawable b;
+    public float c;
+    public boolean d;
 
-    public /* synthetic */ k49(l49 l49Var, byte b) {
-        this.a = b;
-        this.b = l49Var;
+    public k49(a59 a59Var, Context context, int i, TLRPC.Document document) {
+        super(context);
+        if (document != null) {
+            this.a = dm.l(a59Var.a, 5, document);
+            this.b = null;
+        } else {
+            this.a = null;
+            Drawable mutate = context.getDrawable(i == 0 ? R.drawable.emoji_tabs_faves : R.drawable.msg_emoji_recent).mutate();
+            this.b = mutate;
+            mutate.setColorFilter(new PorterDuffColorFilter(-1711276033, PorterDuff.Mode.SRC_IN));
+        }
     }
 
-    @Override // android.view.ViewOutlineProvider
-    public final void getOutline(View view, Outline outline) {
-        byte b = this.a;
-        l49 l49Var = this.b;
-        switch (b) {
-            case 0:
-                float translationY = view.getTranslationY() + view.getTop();
-                float translationX = view.getTranslationX() + view.getLeft();
-                outline.setRoundRect(Math.round(l49Var.n - translationX), Math.round(l49Var.r - translationY), Math.round(l49Var.s - translationX), Math.round(l49Var.w - translationY), l49Var.x);
-                break;
-            default:
-                int height = view.getHeight();
-                outline.setRoundRect(l49Var.b0, l49Var.c0, view.getWidth() - l49Var.b0, view.getHeight() - l49Var.d0, ((height - r3) - l49Var.d0) / 2.0f);
-                break;
+    @Override // android.view.View
+    public final void onAttachedToWindow() {
+        super.onAttachedToWindow();
+        dm dmVar = this.a;
+        if (dmVar != null) {
+            dmVar.b(this);
         }
+    }
+
+    @Override // android.view.View
+    public final void onDetachedFromWindow() {
+        super.onDetachedFromWindow();
+        dm dmVar = this.a;
+        if (dmVar != null) {
+            dmVar.o(this);
+        }
+    }
+
+    @Override // android.view.View
+    public final void onDraw(Canvas canvas) {
+        float f = this.d ? 1.0f : 0.0f;
+        float f2 = this.c;
+        if (f2 != f) {
+            if (Math.abs(f2 - f) >= 0.02f) {
+                float f3 = this.c;
+                f = jg4.A(f, f3, 0.35f, f3);
+            }
+            this.c = f;
+            invalidate();
+        }
+        float interpolation = (1.0f - (j63.g.getInterpolation(this.c) * 0.15f)) * ol.M(26.0f);
+        float f4 = interpolation / 2.0f;
+        int width = (int) ((getWidth() / 2.0f) - f4);
+        int height = (int) ((getHeight() / 2.0f) - f4);
+        Drawable drawable = this.a;
+        if (drawable == null) {
+            drawable = this.b;
+        }
+        if (drawable != null) {
+            drawable.setBounds(width, height, (int) (width + interpolation), (int) (height + interpolation));
+            m49.b(canvas, drawable);
+        }
+    }
+
+    @Override // android.view.View
+    public final boolean onTouchEvent(MotionEvent motionEvent) {
+        int actionMasked = motionEvent.getActionMasked();
+        if (actionMasked == 0) {
+            this.d = true;
+            invalidate();
+        } else if (actionMasked == 1 || actionMasked == 3) {
+            this.d = false;
+            invalidate();
+        }
+        return super.onTouchEvent(motionEvent);
     }
 }

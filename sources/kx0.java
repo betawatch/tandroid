@@ -1,78 +1,36 @@
 // default package
 
-import android.content.Context;
-import android.graphics.Canvas;
-import android.graphics.Paint;
-import android.graphics.RectF;
-import android.view.View;
+import android.animation.Animator;
+import android.animation.AnimatorListenerAdapter;
 
-/* compiled from: r8-map-id-f62e236920763c998eb624a0ee24bec0d616b5d14d253ce5ce80e1d3a8d76c43 */
-/* loaded from: classes2.dex */
-public final class kx0 extends View {
-    public final Paint a;
-    public float b;
-    public int c;
-    public int d;
-    public final RectF e;
-    public final lnc f;
-    public final int h;
-    public int n;
-    public int r;
+/* compiled from: r8-map-id-a1fbd2bd6d1f506293aad2a8b3024b9d8b92e90e827b38a0958e3a1a37fff2c9 */
+/* loaded from: classes3.dex */
+public final class kx0 extends AnimatorListenerAdapter {
+    public final /* synthetic */ int a;
+    public final /* synthetic */ int b;
+    public final /* synthetic */ pw0 c;
+    public final /* synthetic */ ux0 d;
 
-    public kx0(Context context, lnc lncVar, int i) {
-        super(context);
-        this.a = new Paint(1);
-        this.e = new RectF();
-        this.n = -1;
-        this.r = -1;
-        this.f = lncVar;
-        this.h = i;
+    public kx0(ux0 ux0Var, int i, int i2, pw0 pw0Var) {
+        this.d = ux0Var;
+        this.a = i;
+        this.b = i2;
+        this.c = pw0Var;
     }
 
-    @Override // android.view.View
-    public final void onDraw(Canvas canvas) {
-        RectF rectF;
-        gl.M(5.0f);
-        int i = this.n;
-        Paint paint = this.a;
-        if (i >= 0) {
-            paint.setColor((etb.w0(null, i, false) & 16777215) | (-1275068416));
-        } else {
-            paint.setColor(etb.B0().o() ? -11184811 : -4473925);
-        }
-        this.d = this.f.getCurrentItem();
-        int i2 = 0;
-        while (true) {
-            int i3 = this.h;
-            rectF = this.e;
-            if (i2 >= i3) {
-                break;
-            }
-            if (i2 != this.d) {
-                rectF.set(gl.M(11.0f) * i2, 0.0f, gl.M(5.0f) + r5, gl.M(5.0f));
-                canvas.drawRoundRect(rectF, gl.M(2.5f), gl.M(2.5f), paint);
-            }
-            i2++;
-        }
-        int i4 = this.r;
-        if (i4 >= 0) {
-            paint.setColor(etb.w0(null, i4, false));
-        } else {
-            paint.setColor(-14509328);
-        }
-        int M = gl.M(11.0f) * this.d;
-        if (this.b == 0.0f) {
-            rectF.set(M, 0.0f, gl.M(5.0f) + M, gl.M(5.0f));
-        } else if (this.c >= this.d) {
-            rectF.set(M, 0.0f, (gl.M(11.0f) * this.b) + gl.M(5.0f) + M, gl.M(5.0f));
-        } else {
-            rectF.set(rw6.B(1.0f, this.b, gl.M(11.0f), M), 0.0f, gl.M(5.0f) + M, gl.M(5.0f));
-        }
-        canvas.drawRoundRect(rectF, gl.M(2.5f), gl.M(2.5f), paint);
-    }
-
-    public void setCurrentPage(int i) {
-        this.d = i;
-        invalidate();
+    @Override // android.animation.AnimatorListenerAdapter, android.animation.Animator.AnimatorListener
+    public final void onAnimationEnd(Animator animator) {
+        int f = lo2.f(1.0f, this.a, this.b);
+        ux0 ux0Var = this.d;
+        ux0Var.S = f;
+        ux0Var.i();
+        tx0 tx0Var = ux0Var.f;
+        tx0Var.invalidate();
+        rx0 rx0Var = ux0Var.Y;
+        rx0Var.setBackgroundColor(ux0Var.S);
+        pw0 pw0Var = this.c;
+        pw0Var.b(rx0Var, 1.0f);
+        ux0Var.a = pw0Var.a(xtb.zj);
+        tx0Var.invalidate();
     }
 }

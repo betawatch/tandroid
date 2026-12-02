@@ -1,22 +1,32 @@
 // default package
 
 import android.content.Context;
-import android.view.View;
-import org.telegram.tgnet.TLObject;
+import org.telegram.tgnet.tl.TL_stars;
 
-/* compiled from: r8-map-id-f62e236920763c998eb624a0ee24bec0d616b5d14d253ce5ce80e1d3a8d76c43 */
+/* compiled from: r8-map-id-a1fbd2bd6d1f506293aad2a8b3024b9d8b92e90e827b38a0958e3a1a37fff2c9 */
 /* loaded from: classes2.dex */
-public final class wz extends View {
-    public final /* synthetic */ float a;
+public final /* synthetic */ class wz implements Runnable {
+    public final /* synthetic */ byte a;
+    public final /* synthetic */ Context b;
+    public final /* synthetic */ stb c;
+    public final /* synthetic */ TL_stars.StarGift d;
 
-    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
-    public wz(Context context, float f) {
-        super(context);
-        this.a = f;
+    public /* synthetic */ wz(Context context, stb stbVar, TL_stars.StarGift starGift, byte b) {
+        this.a = b;
+        this.b = context;
+        this.c = stbVar;
+        this.d = starGift;
     }
 
-    @Override // android.view.View
-    public final void onMeasure(int i, int i2) {
-        super.onMeasure(View.MeasureSpec.makeMeasureSpec((int) (View.MeasureSpec.getSize(i) * this.a), TLObject.FLAG_30), i2);
+    @Override // java.lang.Runnable
+    public final void run() {
+        switch (this.a) {
+            case 0:
+                d00.W0(this.c, this.b, this.d);
+                break;
+            default:
+                d00.W0(this.c, this.b, this.d);
+                break;
+        }
     }
 }

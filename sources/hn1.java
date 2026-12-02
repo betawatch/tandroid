@@ -1,61 +1,53 @@
 // default package
 
-/* compiled from: r8-map-id-f62e236920763c998eb624a0ee24bec0d616b5d14d253ce5ce80e1d3a8d76c43 */
-/* loaded from: classes2.dex */
-public final /* synthetic */ class hn1 implements su2 {
-    public final /* synthetic */ byte a;
-    public final /* synthetic */ ov1 b;
+import org.telegram.messenger.beta.R;
+import org.telegram.ui.ActionBar.AlertDialog$Builder;
+import org.telegram.ui.ActionBar.e;
 
-    public /* synthetic */ hn1(ov1 ov1Var, byte b) {
-        this.a = b;
-        this.b = ov1Var;
+/* compiled from: r8-map-id-a1fbd2bd6d1f506293aad2a8b3024b9d8b92e90e827b38a0958e3a1a37fff2c9 */
+/* loaded from: classes2.dex */
+public final /* synthetic */ class hn1 implements Runnable {
+    public final /* synthetic */ byte a = 0;
+    public final /* synthetic */ bw1 b;
+    public final /* synthetic */ zg7 c;
+    public final /* synthetic */ CharSequence d;
+    public final /* synthetic */ boolean e;
+
+    public /* synthetic */ hn1(bw1 bw1Var, zg7 zg7Var, CharSequence charSequence, boolean z) {
+        this.b = bw1Var;
+        this.c = zg7Var;
+        this.d = charSequence;
+        this.e = z;
     }
 
-    @Override // su2
-    public final void accept(Object obj) {
+    @Override // java.lang.Runnable
+    public final void run() {
         switch (this.a) {
             case 0:
-                Integer num = (Integer) obj;
-                int intValue = num.intValue();
-                ov1 ov1Var = this.b;
-                if (intValue != 0) {
-                    ov1Var.id(true);
-                    ov1Var.K(num.intValue(), 0, 0, 0, false, true);
-                    break;
-                } else {
-                    ov1Var.A1 = 0;
-                    ov1Var.id(true);
-                    ov1Var.getMessagesController().B3(ov1Var.l6, ov1Var.c());
-                    break;
-                }
-            case 1:
-                Integer num2 = (Integer) obj;
-                int intValue2 = num2.intValue();
-                ov1 ov1Var2 = this.b;
-                if (intValue2 != 0) {
-                    int i = ov1Var2.B1 - 1;
-                    ov1Var2.B1 = i;
-                    if (i <= 0) {
-                        ov1Var2.getMessagesController().A3(ov1Var2.l6, ov1Var2.c());
-                    }
-                    ov1Var2.hd(true);
-                    ov1Var2.K(num2.intValue(), 0, 0, 0, false, true);
-                    break;
-                } else {
-                    ov1Var2.B1 = 0;
-                    ov1Var2.hd(true);
-                    ov1Var2.getMessagesController().A3(ov1Var2.l6, ov1Var2.c());
-                    break;
-                }
+                this.b.B9(this.d, this.c, this.e);
+                break;
             default:
-                boolean booleanValue = ((Boolean) obj).booleanValue();
-                ov1 ov1Var3 = this.b;
-                ov1Var3.x7 = booleanValue;
-                if (!booleanValue) {
-                    ov1Var3.N6();
-                    break;
-                }
+                bw1 bw1Var = this.b;
+                AlertDialog$Builder alertDialog$Builder = new AlertDialog$Builder(0, bw1Var.Da, bw1Var.getParentActivity());
+                String M0 = pf6.M0(R.string.AppName, null);
+                pd pdVar = alertDialog$Builder.a;
+                pdVar.S = M0;
+                String M02 = pf6.M0(2131747545, null);
+                zg7 zg7Var = this.c;
+                alertDialog$Builder.j(M02, new hg((e) bw1Var, (as7) zg7Var, this.d, this.e, (byte) 1));
+                alertDialog$Builder.g(pf6.M0(2131752562, null), null);
+                pdVar.U = pf6.M0(2131745400, null);
+                bw1Var.showDialog(pdVar);
+                zg7Var.z2 = 0;
+                zg7.e1().edit().putInt("secretWebpage2", zg7Var.z2).commit();
                 break;
         }
+    }
+
+    public /* synthetic */ hn1(bw1 bw1Var, CharSequence charSequence, zg7 zg7Var, boolean z) {
+        this.b = bw1Var;
+        this.d = charSequence;
+        this.c = zg7Var;
+        this.e = z;
     }
 }

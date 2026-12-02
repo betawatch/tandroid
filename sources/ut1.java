@@ -1,22 +1,18 @@
 // default package
 
-import android.content.Context;
+import org.telegram.tgnet.TLRPC;
 
-/* compiled from: r8-map-id-f62e236920763c998eb624a0ee24bec0d616b5d14d253ce5ce80e1d3a8d76c43 */
+/* compiled from: r8-map-id-a1fbd2bd6d1f506293aad2a8b3024b9d8b92e90e827b38a0958e3a1a37fff2c9 */
 /* loaded from: classes2.dex */
-public final class ut1 extends zo0 {
-    public final /* synthetic */ xt1 f;
+public final class ut1 extends bi8 {
+    public final /* synthetic */ bw1 a;
 
-    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
-    public ut1(xt1 xt1Var, Context context, int i, atb atbVar) {
-        super(i, atbVar, context);
-        this.f = xt1Var;
+    public ut1(bw1 bw1Var) {
+        this.a = bw1Var;
     }
 
-    @Override // zo0
-    public final int getSideMenuWidth() {
-        ov1 ov1Var = this.f.R;
-        int i = ov1.Ed;
-        return ov1Var.n7();
+    @Override // bi8, hi8
+    public final ii8 M(t87 t87Var, TLRPC.FileLocation fileLocation, int i, boolean z, boolean z2) {
+        return this.a.c7(t87Var, fileLocation, i, z, false);
     }
 }

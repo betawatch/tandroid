@@ -1,52 +1,176 @@
 // default package
 
-import org.telegram.messenger.beta.R;
+import android.media.MediaCodecInfo;
+import android.media.MediaCodecList;
+import android.os.Build;
+import j$.util.Map;
+import j$.util.concurrent.ConcurrentHashMap;
+import java.util.ArrayList;
+import java.util.Arrays;
+import java.util.Collections;
+import java.util.HashMap;
+import java.util.HashSet;
+import java.util.Iterator;
+import java.util.Set;
+import java.util.concurrent.CopyOnWriteArrayList;
+import org.telegram.messenger.voip.NativeInstance;
 
-/* compiled from: r8-map-id-f62e236920763c998eb624a0ee24bec0d616b5d14d253ce5ce80e1d3a8d76c43 */
-/* loaded from: classes2.dex */
-public final class c11 extends h11 {
-    @Override // h11
-    public final float a() {
-        return 0.3f;
+/* compiled from: r8-map-id-a1fbd2bd6d1f506293aad2a8b3024b9d8b92e90e827b38a0958e3a1a37fff2c9 */
+/* loaded from: classes.dex */
+public final class c11 {
+    public final NativeInstance a;
+    public volatile boolean f;
+    public final ConcurrentHashMap b = new ConcurrentHashMap();
+    public final Set c = Collections.newSetFromMap(new ConcurrentHashMap());
+    public volatile Set d = Collections.EMPTY_SET;
+    public final CopyOnWriteArrayList e = new CopyOnWriteArrayList();
+    public final HashMap g = new HashMap();
+    public final HashMap h = new HashMap();
+    public final HashMap i = new HashMap();
+    public final HashSet j = new HashSet();
+
+    public c11(NativeInstance nativeInstance) {
+        this.a = nativeInstance;
     }
 
-    @Override // h11
-    public final int b() {
-        return -10742;
+    /* JADX WARN: Code restructure failed: missing block: B:29:0x005e, code lost:
+    
+        continue;
+     */
+    /*
+        Code decompiled incorrectly, please refer to instructions dump.
+    */
+    public static String c(String str) {
+        boolean z;
+        for (MediaCodecInfo mediaCodecInfo : new MediaCodecList(0).getCodecInfos()) {
+            if (!mediaCodecInfo.isEncoder()) {
+                String[] supportedTypes = mediaCodecInfo.getSupportedTypes();
+                int length = supportedTypes.length;
+                int i = 0;
+                while (true) {
+                    if (i >= length) {
+                        break;
+                    }
+                    if (supportedTypes[i].equalsIgnoreCase(str)) {
+                        if (Build.VERSION.SDK_INT >= 29) {
+                            z = mediaCodecInfo.isHardwareAccelerated();
+                        } else {
+                            String lowerCase = mediaCodecInfo.getName().toLowerCase();
+                            z = (lowerCase.startsWith("omx.google.") || lowerCase.startsWith("c2.android.") || lowerCase.contains(".sw.")) ? false : true;
+                        }
+                        if (z) {
+                            return mediaCodecInfo.getName();
+                        }
+                    } else {
+                        i++;
+                    }
+                }
+            }
+        }
+        return null;
     }
 
-    @Override // h11
-    public final float c() {
-        return 0.5f;
+    /* JADX WARN: Code restructure failed: missing block: B:10:0x0027, code lost:
+    
+        if (r11 < r0.longValue()) goto L31;
+     */
+    /* JADX WARN: Code restructure failed: missing block: B:29:0x004a, code lost:
+    
+        if (r11 <= r2.longValue()) goto L20;
+     */
+    /*
+        Code decompiled incorrectly, please refer to instructions dump.
+    */
+    public final boolean a(long j, u01 u01Var) {
+        if (!this.f) {
+            String str = u01Var.a;
+            if (this.d.contains(str) && !this.c.contains(str)) {
+                Long l = (Long) this.i.get(str);
+                if (l != null) {
+                }
+                od0 a = od0.a(u01Var.e, u01Var.d);
+                if (a == null || a.c <= 0) {
+                    Map.-EL.merge(this.g, u01Var.a, Long.valueOf(j), new w01((byte) 0));
+                    return false;
+                }
+                Map.-EL.merge(this.h, u01Var.a, Long.valueOf(j), new w01((byte) 0));
+                b11 b11Var = (b11) this.b.get(u01Var.a);
+                if (b11Var == null) {
+                    b11Var = new b11(this, u01Var.a);
+                    this.b.put(u01Var.a, b11Var);
+                }
+                b11 b11Var2 = b11Var;
+                byte[] bArr = u01Var.d;
+                int i = a.b;
+                b11Var2.c.post(new ub7((Object) b11Var2, j, (Object) Arrays.copyOfRange(bArr, i, a.c + i), a.a, (byte) 3));
+                return true;
+            }
+            Long l2 = (Long) this.h.get(str);
+            if (this.j.contains(str)) {
+                if (this.b.containsKey(str)) {
+                    if (l2 != null) {
+                    }
+                }
+            }
+        }
+        Map.-EL.merge(this.g, u01Var.a, Long.valueOf(j), new w01((byte) 0));
+        return false;
     }
 
-    @Override // h11
-    public final int d() {
-        return R.raw.photo_marker;
+    public final void b(String str, Throwable th) {
+        if (d21.a) {
+            ve4.e("[BroadcastHwVideo] " + str + " falls back to software", th);
+        }
+        this.c.add(str);
+        HashSet hashSet = new HashSet(this.d);
+        hashSet.remove(str);
+        this.d = hashSet;
+        e(str);
     }
 
-    @Override // h11
-    public final float e() {
-        return 0.45f;
+    public final void d(long j, int i, long j2) {
+        long[] jArr = {j, j2, i};
+        CopyOnWriteArrayList copyOnWriteArrayList = this.e;
+        copyOnWriteArrayList.add(jArr);
+        long nanoTime = System.nanoTime() / 1000000;
+        while (copyOnWriteArrayList.size() > 2 && ((long[]) copyOnWriteArrayList.get(1))[1] <= nanoTime) {
+            copyOnWriteArrayList.remove(0);
+        }
+        Iterator it = copyOnWriteArrayList.iterator();
+        long[] jArr2 = null;
+        while (it.hasNext()) {
+            long[] jArr3 = (long[]) it.next();
+            if (jArr3[1] > nanoTime) {
+                break;
+            } else {
+                jArr2 = jArr3;
+            }
+        }
+        if (jArr2 != null) {
+            HashSet hashSet = this.j;
+            ArrayList arrayList = new ArrayList(hashSet);
+            int size = arrayList.size();
+            int i2 = 0;
+            while (i2 < size) {
+                Object obj = arrayList.get(i2);
+                i2++;
+                String str = (String) obj;
+                HashMap hashMap = this.h;
+                Long l = (Long) hashMap.get(str);
+                if (l == null || jArr2[0] > l.longValue()) {
+                    hashSet.remove(str);
+                    hashMap.remove(str);
+                    this.i.remove(str);
+                    e(str);
+                }
+            }
+        }
     }
 
-    @Override // h11
-    public final float f() {
-        return 0.4f;
-    }
-
-    @Override // h11
-    public final float g() {
-        return 1.5f;
-    }
-
-    @Override // h11
-    public final float j() {
-        return 0.04f;
-    }
-
-    @Override // h11
-    public final int k() {
-        return R.drawable.paint_elliptical_brush;
+    public final void e(String str) {
+        b11 b11Var = (b11) this.b.remove(str);
+        if (b11Var != null) {
+            b11Var.c.post(new z01(b11Var, (byte) 0));
+        }
     }
 }

@@ -1,19 +1,10 @@
 // default package
 
-/* compiled from: r8-map-id-f62e236920763c998eb624a0ee24bec0d616b5d14d253ce5ce80e1d3a8d76c43 */
+/* compiled from: r8-map-id-a1fbd2bd6d1f506293aad2a8b3024b9d8b92e90e827b38a0958e3a1a37fff2c9 */
 /* loaded from: classes.dex */
-public enum tzb extends x1c {
-    public tzb() {
-        super("ScriptDataEscapeStart", 19);
-    }
-
-    @Override // x1c
-    public final void c(hzb hzbVar, wk1 wk1Var) {
-        if (!wk1Var.m('-')) {
-            hzbVar.c = x1c.f;
-        } else {
-            hzbVar.f('-');
-            hzbVar.a(x1c.K);
-        }
+public final class tzb extends vzb {
+    @Override // fy5
+    public final String toString() {
+        return "</" + z() + ">";
     }
 }

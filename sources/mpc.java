@@ -1,22 +1,158 @@
 // default package
 
-import org.webrtc.RendererCommon;
+import android.animation.ValueAnimator;
+import android.graphics.Bitmap;
+import android.graphics.Paint;
+import android.view.View;
+import android.view.animation.LinearInterpolator;
+import java.util.ArrayList;
 
-/* compiled from: r8-map-id-f62e236920763c998eb624a0ee24bec0d616b5d14d253ce5ce80e1d3a8d76c43 */
+/* compiled from: r8-map-id-a1fbd2bd6d1f506293aad2a8b3024b9d8b92e90e827b38a0958e3a1a37fff2c9 */
 /* loaded from: classes2.dex */
-public final class mpc implements RendererCommon.RendererEvents {
-    public final /* synthetic */ vpc a;
+public final class mpc {
+    public final qp a;
+    public final qp b;
+    public qp c;
+    public qp d;
+    public boolean e;
+    public int f;
+    public int g;
+    public int h;
+    public boolean i;
+    public final Paint j;
+    public final Paint k;
+    public final Paint l;
+    public final ArrayList m;
 
-    public mpc(vpc vpcVar) {
-        this.a = vpcVar;
+    public mpc() {
+        qp qpVar = new qp(80, 80);
+        this.a = qpVar;
+        qp qpVar2 = new qp(80, 80);
+        this.b = qpVar2;
+        this.f = 0;
+        this.g = 0;
+        Paint paint = new Paint(1);
+        this.j = paint;
+        Paint paint2 = new Paint(1);
+        this.k = paint2;
+        Paint paint3 = new Paint(1);
+        this.l = paint3;
+        this.m = new ArrayList();
+        qpVar2.j(0.0f, 0.0f, 80.0f, 80.0f);
+        qpVar.j(0.0f, 0.0f, 80.0f, 80.0f);
+        paint.setColor(-1);
+        paint.setAlpha(35);
+        paint2.setColor(-16777216);
+        paint2.setAlpha(es7.m1);
+        paint3.setColor(-16777216);
+        paint3.setAlpha(35);
+        ((Paint) qpVar2.a).setAlpha(es7.J2);
     }
 
-    @Override // org.webrtc.RendererCommon.RendererEvents
-    public final void onFirstFrameRendered() {
-        gl.d3(new lpc(this, (byte) 0));
+    public final void a(View view) {
+        this.m.add(view);
     }
 
-    @Override // org.webrtc.RendererCommon.RendererEvents
-    public final void onFrameResolutionChanged(int i, int i2, int i3) {
+    public final Paint b() {
+        return this.i ? this.k : (Paint) this.b.a;
+    }
+
+    public final void c() {
+        ArrayList arrayList = this.m;
+        int size = arrayList.size();
+        int i = 0;
+        while (i < size) {
+            Object obj = arrayList.get(i);
+            i++;
+            ((View) obj).invalidate();
+        }
+    }
+
+    public final void d(float f, float f2) {
+        float f3 = this.g * 1.12f;
+        float f4 = -f;
+        float f5 = -f2;
+        this.b.l(f4 - ((f3 - this.f) / 2.0f), f5 - ((f3 - this.g) / 2.0f), f3 / ((Bitmap) r1.c).getHeight(), this.h);
+        this.d.j(f4, f5, this.f - f, this.g - f2);
+    }
+
+    public final void e(boolean z) {
+        if (!this.i || z) {
+            this.i = z;
+        } else {
+            ValueAnimator ofFloat = ValueAnimator.ofFloat(1.0f, 0.0f);
+            final byte b = 0;
+            ofFloat.addUpdateListener(new ValueAnimator.AnimatorUpdateListener(this) { // from class: lpc
+                public final /* synthetic */ mpc b;
+
+                {
+                    this.b = this;
+                }
+
+                @Override // android.animation.ValueAnimator.AnimatorUpdateListener
+                public final void onAnimationUpdate(ValueAnimator valueAnimator) {
+                    byte b2 = b;
+                    mpc mpcVar = this.b;
+                    mpcVar.getClass();
+                    switch (b2) {
+                        case 0:
+                            float floatValue = ((Float) valueAnimator.getAnimatedValue()).floatValue();
+                            int i = (int) (35.0f * floatValue);
+                            mpcVar.l.setAlpha(i);
+                            mpcVar.k.setAlpha((int) (floatValue * 102.0f));
+                            mpcVar.j.setAlpha(i);
+                            mpcVar.c();
+                            break;
+                        default:
+                            float floatValue2 = ((Float) valueAnimator.getAnimatedValue()).floatValue();
+                            ((Paint) mpcVar.b.a).setAlpha((int) (180.0f * floatValue2));
+                            ((Paint) mpcVar.a.a).setAlpha((int) (floatValue2 * 255.0f));
+                            mpcVar.c();
+                            break;
+                    }
+                }
+            });
+            ofFloat.setInterpolator(new LinearInterpolator());
+            ofFloat.setDuration(80L);
+            ofFloat.addListener(new kfb(this, (byte) 19));
+            ofFloat.start();
+            ValueAnimator ofFloat2 = ValueAnimator.ofFloat(0.0f, 1.0f);
+            final byte b2 = 1;
+            ofFloat2.addUpdateListener(new ValueAnimator.AnimatorUpdateListener(this) { // from class: lpc
+                public final /* synthetic */ mpc b;
+
+                {
+                    this.b = this;
+                }
+
+                @Override // android.animation.ValueAnimator.AnimatorUpdateListener
+                public final void onAnimationUpdate(ValueAnimator valueAnimator) {
+                    byte b22 = b2;
+                    mpc mpcVar = this.b;
+                    mpcVar.getClass();
+                    switch (b22) {
+                        case 0:
+                            float floatValue = ((Float) valueAnimator.getAnimatedValue()).floatValue();
+                            int i = (int) (35.0f * floatValue);
+                            mpcVar.l.setAlpha(i);
+                            mpcVar.k.setAlpha((int) (floatValue * 102.0f));
+                            mpcVar.j.setAlpha(i);
+                            mpcVar.c();
+                            break;
+                        default:
+                            float floatValue2 = ((Float) valueAnimator.getAnimatedValue()).floatValue();
+                            ((Paint) mpcVar.b.a).setAlpha((int) (180.0f * floatValue2));
+                            ((Paint) mpcVar.a.a).setAlpha((int) (floatValue2 * 255.0f));
+                            mpcVar.c();
+                            break;
+                    }
+                }
+            });
+            ofFloat2.setInterpolator(new LinearInterpolator());
+            ofFloat2.setStartDelay(80L);
+            ofFloat2.setDuration(80L);
+            ofFloat2.start();
+        }
+        c();
     }
 }

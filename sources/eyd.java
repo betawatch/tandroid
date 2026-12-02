@@ -1,36 +1,19 @@
 // default package
 
-import android.os.Build;
+/* compiled from: r8-map-id-a1fbd2bd6d1f506293aad2a8b3024b9d8b92e90e827b38a0958e3a1a37fff2c9 */
+/* loaded from: classes.dex */
+public final class eyd implements xv7 {
+    public static final eyd a = new eyd();
 
-/* compiled from: r8-map-id-f62e236920763c998eb624a0ee24bec0d616b5d14d253ce5ce80e1d3a8d76c43 */
-/* loaded from: classes3.dex */
-public abstract class eyd {
-    public static int a(tj0 tj0Var, sj0 sj0Var) {
-        byte b = tj0Var.d;
-        if (b != 0) {
-            return b;
-        }
-        if (sj0Var != null) {
-            return 15;
-        }
-        return or7.d4;
+    static {
+        utb.y(utb.o(tjd.class, utb.s(utb.o(tjd.class, utb.s(utb.o(tjd.class, new mid(1)), 2)), 3)));
     }
 
-    public static boolean b(int i) {
-        return (i & 32768) != 0;
-    }
-
-    public static boolean c(int i) {
-        if (i == 15 || i == 255) {
-            return true;
+    @Override // o54
+    public final /* synthetic */ void a(Object obj, Object obj2) {
+        if (obj != null) {
+            throw new ClassCastException();
         }
-        if (i == 32768) {
-            return Build.VERSION.SDK_INT >= 30;
-        }
-        if (i != 32783) {
-            return i == 33023 || i == 0;
-        }
-        int i2 = Build.VERSION.SDK_INT;
-        return i2 < 28 || i2 > 29;
+        throw null;
     }
 }

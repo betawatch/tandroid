@@ -1,21 +1,50 @@
 // default package
 
 import android.app.Notification;
-import android.app.RemoteInput;
-import android.os.Bundle;
+import android.content.Context;
+import android.graphics.Bitmap;
+import android.os.Build;
+import androidx.core.graphics.drawable.IconCompat;
 
-/* compiled from: r8-map-id-f62e236920763c998eb624a0ee24bec0d616b5d14d253ce5ce80e1d3a8d76c43 */
+/* compiled from: r8-map-id-a1fbd2bd6d1f506293aad2a8b3024b9d8b92e90e827b38a0958e3a1a37fff2c9 */
 /* loaded from: classes.dex */
-public abstract class ls7 {
-    public static Notification.Action.Builder a(Notification.Action.Builder builder, Bundle bundle) {
-        return builder.addExtras(bundle);
+public final class ls7 extends at7 {
+    public IconCompat e;
+    public IconCompat f;
+    public boolean g;
+
+    @Override // at7
+    public final void b(o41 o41Var) {
+        Notification.Builder builder = (Notification.Builder) o41Var.c;
+        Context context = (Context) o41Var.b;
+        Notification.BigPictureStyle bigContentTitle = new Notification.BigPictureStyle(builder).setBigContentTitle(this.b);
+        IconCompat iconCompat = this.e;
+        if (iconCompat != null) {
+            if (Build.VERSION.SDK_INT >= 31) {
+                ks7.a(bigContentTitle, jwe.a(iconCompat, context));
+            } else if (iconCompat.i() == 1) {
+                bigContentTitle = bigContentTitle.bigPicture(this.e.f());
+            }
+        }
+        if (this.g) {
+            IconCompat iconCompat2 = this.f;
+            if (iconCompat2 == null) {
+                bigContentTitle.bigLargeIcon((Bitmap) null);
+            } else {
+                js7.a(bigContentTitle, jwe.a(iconCompat2, context));
+            }
+        }
+        if (this.d) {
+            bigContentTitle.setSummaryText(this.c);
+        }
+        if (Build.VERSION.SDK_INT >= 31) {
+            ks7.c(bigContentTitle, false);
+            ks7.b(bigContentTitle, null);
+        }
     }
 
-    public static Notification.Action.Builder b(Notification.Action.Builder builder, RemoteInput remoteInput) {
-        return builder.addRemoteInput(remoteInput);
-    }
-
-    public static Notification.Action c(Notification.Action.Builder builder) {
-        return builder.build();
+    @Override // at7
+    public final String c() {
+        return "androidx.core.app.NotificationCompat$BigPictureStyle";
     }
 }

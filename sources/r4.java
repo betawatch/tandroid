@@ -13,7 +13,7 @@ import java.util.Collections;
 import java.util.List;
 import org.telegram.messenger.beta.R;
 
-/* compiled from: r8-map-id-f62e236920763c998eb624a0ee24bec0d616b5d14d253ce5ce80e1d3a8d76c43 */
+/* compiled from: r8-map-id-a1fbd2bd6d1f506293aad2a8b3024b9d8b92e90e827b38a0958e3a1a37fff2c9 */
 /* loaded from: classes.dex */
 public class r4 {
     public static final View.AccessibilityDelegate c = new View.AccessibilityDelegate();
@@ -25,10 +25,10 @@ public class r4 {
         this.b = new q4(this);
     }
 
-    public xl6 a(View view) {
+    public if9 a(View view) {
         AccessibilityNodeProvider accessibilityNodeProvider = this.a.getAccessibilityNodeProvider(view);
         if (accessibilityNodeProvider != null) {
-            return new xl6(accessibilityNodeProvider, (byte) 2);
+            return new if9(accessibilityNodeProvider, (byte) 3);
         }
         return null;
     }
@@ -58,8 +58,8 @@ public class r4 {
             s4 s4Var = (s4) list.get(i2);
             if (s4Var.a() == i) {
                 Class cls = s4Var.c;
-                c54 c54Var = s4Var.d;
-                if (c54Var != null) {
+                x54 x54Var = s4Var.d;
+                if (x54Var != null) {
                     if (cls != null) {
                         try {
                             if (cls.getDeclaredConstructor(null).newInstance(null) == null) {
@@ -70,11 +70,11 @@ public class r4 {
                             Log.e("A11yActionCompat", "Failed to execute command with argument class ViewCommandArgument: ".concat(cls.getName()), e);
                         }
                     }
-                    wp7 wp7Var = (wp7) c54Var.b;
-                    xh7 xh7Var = (xh7) c54Var.c;
-                    if (!wp7Var.y) {
-                        wp7Var.setRefreshing(true);
-                        xh7Var.run();
+                    mq7 mq7Var = (mq7) x54Var.b;
+                    ni7 ni7Var = (ni7) x54Var.c;
+                    if (!mq7Var.y) {
+                        mq7Var.setRefreshing(true);
+                        ni7Var.run();
                     }
                     z = true;
                 }

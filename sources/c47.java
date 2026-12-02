@@ -1,79 +1,133 @@
 // default package
 
-import android.animation.ValueAnimator;
-import android.graphics.drawable.BitmapDrawable;
-import android.view.KeyEvent;
-import android.widget.FrameLayout;
-import org.telegram.ui.ActionBar.ActionBarPopupWindow$ActionBarPopupWindowLayout;
+import android.util.Pair;
+import java.io.IOException;
+import java.io.Serializable;
 
-/* compiled from: r8-map-id-f62e236920763c998eb624a0ee24bec0d616b5d14d253ce5ce80e1d3a8d76c43 */
-/* loaded from: classes2.dex */
-public final /* synthetic */ class c47 implements ValueAnimator.AnimatorUpdateListener {
-    public final /* synthetic */ byte a;
-    public final /* synthetic */ float b;
-    public final /* synthetic */ float c;
-    public final /* synthetic */ float d;
-    public final /* synthetic */ float e;
-    public final /* synthetic */ int f;
-    public final /* synthetic */ KeyEvent.Callback g;
+/* compiled from: r8-map-id-a1fbd2bd6d1f506293aad2a8b3024b9d8b92e90e827b38a0958e3a1a37fff2c9 */
+/* loaded from: classes.dex */
+public final class c47 implements w37, ot3 {
+    public final e47 a;
+    public final /* synthetic */ f47 b;
 
-    public /* synthetic */ c47(KeyEvent.Callback callback, float f, float f2, float f3, float f4, int i, byte b) {
-        this.a = b;
-        this.g = callback;
-        this.b = f;
-        this.c = f2;
-        this.d = f3;
-        this.e = f4;
-        this.f = i;
+    public c47(f47 f47Var, e47 e47Var) {
+        this.b = f47Var;
+        this.a = e47Var;
     }
 
-    @Override // android.animation.ValueAnimator.AnimatorUpdateListener
-    public final void onAnimationUpdate(ValueAnimator valueAnimator) {
-        byte b = this.a;
-        int i = this.f;
-        float f = this.e;
-        float f2 = this.d;
-        float f3 = this.c;
-        float f4 = this.b;
-        KeyEvent.Callback callback = this.g;
-        switch (b) {
-            case 0:
-                h47 h47Var = (h47) callback;
-                float floatValue = ((Float) valueAnimator.getAnimatedValue()).floatValue();
-                h47Var.y = floatValue;
-                float A = nf4.A(1.0f, f4, floatValue, f4);
-                g47 g47Var = h47Var.E;
-                g47Var.setScaleX(A);
-                g47Var.setScaleY(A);
-                g47Var.setTranslationX((1.0f - h47Var.y) * f3);
-                g47Var.setTranslationY((1.0f - h47Var.y) * f2);
-                int i2 = (int) ((1.0f - h47Var.y) * f);
-                h47Var.h.N(i2, i2);
-                float a = bze.a((h47Var.y * 2.0f) - 1.0f, 0.0f, 1.0f);
-                h47Var.c.setAlpha((int) (a * 255.0f));
-                h47Var.d.setAlpha(a);
-                h47Var.e.setAlpha(a);
-                ActionBarPopupWindow$ActionBarPopupWindowLayout actionBarPopupWindow$ActionBarPopupWindowLayout = h47Var.f;
-                actionBarPopupWindow$ActionBarPopupWindowLayout.setTranslationY((1.0f - h47Var.y) * i);
-                actionBarPopupWindow$ActionBarPopupWindowLayout.setAlpha(a);
-                BitmapDrawable bitmapDrawable = h47Var.x;
-                if (bitmapDrawable != null) {
-                    bitmapDrawable.setAlpha((int) (h47Var.y * 255.0f));
+    @Override // ot3
+    public final void I(int i, s37 s37Var) {
+        Pair a = a(i, s37Var);
+        if (a != null) {
+            this.b.j.e(new b47(this, a, (byte) 0));
+        }
+    }
+
+    @Override // ot3
+    public final void N(int i, s37 s37Var, gl2 gl2Var) {
+        Pair a = a(i, s37Var);
+        if (a != null) {
+            this.b.j.e(new jl6((Object) this, (Object) a, (Object) gl2Var, (byte) 12));
+        }
+    }
+
+    @Override // w37
+    public final void O(int i, s37 s37Var, je6 je6Var, gx6 gx6Var, int i2) {
+        Pair a = a(i, s37Var);
+        if (a != null) {
+            this.b.j.e(new ob7((Object) this, (Object) a, (Object) je6Var, (Object) gx6Var, i2, (byte) 22));
+        }
+    }
+
+    public final Pair a(int i, s37 s37Var) {
+        s37 s37Var2;
+        e47 e47Var = this.a;
+        s37 s37Var3 = null;
+        if (s37Var != null) {
+            int i2 = 0;
+            while (true) {
+                if (i2 >= e47Var.c.size()) {
+                    s37Var2 = null;
+                    break;
                 }
-                h47Var.n.setAlpha(a);
-                break;
-            default:
-                ozc ozcVar = (ozc) callback;
-                float floatValue2 = ((Float) valueAnimator.getAnimatedValue()).floatValue();
-                q53 q53Var = q53.h;
-                float interpolation = q53Var.getInterpolation(floatValue2);
-                float interpolation2 = q53Var.getInterpolation(Math.min(1.0f, (floatValue2 * 320.0f) / 120.0f));
-                ozcVar.d.setAlpha(((f3 - f4) * interpolation2) + f4);
-                ozcVar.f.setAlpha(((f - f2) * interpolation2) + f2);
-                FrameLayout frameLayout = ozcVar.e;
-                frameLayout.getLayoutParams().width = Math.round(((ozcVar.E - i) * interpolation) + i);
-                frameLayout.requestLayout();
-                break;
+                if (((s37) e47Var.c.get(i2)).d == s37Var.d) {
+                    Object obj = s37Var.a;
+                    Object obj2 = e47Var.b;
+                    int i3 = xl8.n;
+                    s37Var2 = s37Var.a(Pair.create(obj2, obj));
+                    break;
+                }
+                i2++;
+            }
+            if (s37Var2 == null) {
+                return null;
+            }
+            s37Var3 = s37Var2;
+        }
+        return Pair.create(Integer.valueOf(i + e47Var.d), s37Var3);
+    }
+
+    @Override // ot3
+    public final void h(int i, s37 s37Var, Exception exc) {
+        Pair a = a(i, s37Var);
+        if (a != null) {
+            this.b.j.e(new jl6((Object) this, (Object) a, (Object) exc, (byte) 13));
+        }
+    }
+
+    @Override // w37
+    public final void j(int i, s37 s37Var, gx6 gx6Var) {
+        Pair a = a(i, s37Var);
+        if (a != null) {
+            this.b.j.e(new z37(this, a, gx6Var, (byte) 1));
+        }
+    }
+
+    @Override // w37
+    public final void k(int i, s37 s37Var, gx6 gx6Var) {
+        Pair a = a(i, s37Var);
+        if (a != null) {
+            this.b.j.e(new z37(this, a, gx6Var, (byte) 0));
+        }
+    }
+
+    @Override // ot3
+    public final void n(int i, s37 s37Var, int i2) {
+        Pair a = a(i, s37Var);
+        if (a != null) {
+            this.b.j.e(new le4((Object) this, (Object) a, i2, (byte) 9));
+        }
+    }
+
+    @Override // w37
+    public final void s(int i, s37 s37Var, je6 je6Var, gx6 gx6Var) {
+        Pair a = a(i, s37Var);
+        if (a != null) {
+            this.b.j.e(new a47(this, a, je6Var, gx6Var, (byte) 0));
+        }
+    }
+
+    @Override // w37
+    public final void u(int i, s37 s37Var, je6 je6Var, gx6 gx6Var) {
+        Pair a = a(i, s37Var);
+        if (a != null) {
+            this.b.j.e(new a47(this, a, je6Var, gx6Var, (byte) 1));
+        }
+    }
+
+    @Override // w37
+    public final void w(int i, s37 s37Var, je6 je6Var, gx6 gx6Var, IOException iOException, boolean z) {
+        Pair a = a(i, s37Var);
+        if (a != null) {
+            this.b.j.e(new jca((Object) this, (Object) a, (Object) je6Var, (Object) gx6Var, (Serializable) iOException, z, (byte) 10));
+        }
+    }
+
+    @Override // ot3
+    public final void y(int i, s37 s37Var) {
+        Pair a = a(i, s37Var);
+        if (a != null) {
+            this.b.j.e(new b47(this, a, (byte) 1));
         }
     }
 }

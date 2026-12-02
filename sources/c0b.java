@@ -1,275 +1,83 @@
 // default package
 
-import android.graphics.Bitmap;
-import android.graphics.Canvas;
-import android.graphics.Paint;
-import android.graphics.RectF;
 import java.util.ArrayList;
-import org.telegram.messenger.Utilities;
+import org.telegram.tgnet.tl.TL_stars;
 
-/* compiled from: r8-map-id-f62e236920763c998eb624a0ee24bec0d616b5d14d253ce5ce80e1d3a8d76c43 */
+/* compiled from: r8-map-id-a1fbd2bd6d1f506293aad2a8b3024b9d8b92e90e827b38a0958e3a1a37fff2c9 */
 /* loaded from: classes2.dex */
 public final class c0b {
-    public long a;
-    public final int b;
-    public float d;
-    public float e;
-    public float f;
-    public float g;
-    public float h;
-    public float i;
-    public float j;
-    public float k;
-    public int l;
-    public int m;
-    public float n;
-    public long o;
-    public float p;
-    public float q;
-    public float r;
-    public final /* synthetic */ d0b t;
-    public float c = 1.0f;
-    public boolean s = true;
+    public final m0b a;
+    public h0b b;
+    public h0b c;
+    public h0b d;
+    public yza h;
+    public yza i;
+    public yza j;
+    public yza k;
+    public TL_stars.TL_starGiftUnique l;
+    public long m;
+    public bxa r;
+    public bxa s;
+    public float t;
+    public boolean u;
+    public boolean v;
+    public final ArrayList e = new ArrayList();
+    public final ArrayList f = new ArrayList();
+    public final ArrayList g = new ArrayList();
+    public float n = 0.0f;
+    public boolean o = false;
+    public boolean p = false;
+    public boolean q = false;
 
-    public c0b(d0b d0bVar) {
-        this.t = d0bVar;
-        int i = d0bVar.S;
-        d0bVar.S = i + 1;
-        this.b = i;
+    public c0b(m0b m0bVar) {
+        this.a = m0bVar;
+        m0bVar.c.addOnAttachStateChangeListener(new ed(this, (byte) 21));
     }
 
-    public final void a(Canvas canvas, long j, float f) {
-        float f2;
-        float f3;
-        float f4;
-        float f5;
-        d0b d0bVar = this.t;
-        boolean z = d0bVar.G;
-        RectF rectF = d0bVar.c;
-        float f6 = d0bVar.A;
-        if (z) {
-            int[] iArr = d0bVar.E;
-            int i = this.l;
-            int i2 = iArr[i];
-            float[] fArr = d0bVar.D[i];
-            int i3 = i2 << 1;
-            this.h = fArr[i3];
-            this.i = fArr[i3 + 1];
-            iArr[i] = i2 + 1;
-        } else {
-            this.h = this.d;
-            this.i = this.e;
+    public final void a() {
+        this.o = false;
+        this.a.c.c();
+        yza yzaVar = this.h;
+        if (yzaVar != null) {
+            yzaVar.a();
         }
-        if (rectF.isEmpty() || !rectF.contains(this.h, this.i)) {
-            canvas.save();
-            canvas.translate(this.h, this.i);
-            float f7 = this.n;
-            if (f7 != 0.0f) {
-                f3 = 1000.0f;
-                f2 = 2.0f;
-                canvas.rotate(f7, d0bVar.d[this.l].getWidth() / 2.0f, d0bVar.d[this.l].getHeight() / 2.0f);
-            } else {
-                f2 = 2.0f;
-                f3 = 1000.0f;
-            }
-            long j2 = this.a - j;
-            float i4 = j2 < 200 ? Utilities.i(1.0f - (j2 / 150.0f), 1.0f, 0.0f) : 0.0f;
-            float f8 = this.q;
-            if (f8 < 1.0f || xu4.a != 1.0f) {
-                float interpolation = gl.H.getInterpolation(f8) * xu4.a;
-                canvas.scale(interpolation, interpolation, 0.0f, 0.0f);
-            }
-            if (d0bVar.f[this.l]) {
-                float min = (Math.min(d0bVar.o, 3.5f) * (f6 / f3)) + this.r;
-                this.r = min;
-                canvas.scale((float) Math.cos(min * 3.141592653589793d), 1.0f, 0.0f, 0.0f);
-            }
-            whc whcVar = d0bVar.l;
-            Paint paint = whcVar != null ? (Paint) whcVar.a(Integer.valueOf(this.b)) : d0bVar.i;
-            if (d0bVar.M) {
-                f4 = f6;
-                long j3 = this.o;
-                float i5 = 1.0f - Utilities.i((j - j3) / Math.max(1L, this.a - j3), 1.0f, 0.0f);
-                f5 = psb.A((float) Math.sin((j * 0.011f) + this.p), 0.28f, 0.72f, psb.B(i5, f2, 3.0f, i5 * i5));
-                i4 = 0.0f;
-            } else {
-                f4 = f6;
-                f5 = 1.0f;
-            }
-            float f9 = 1.0f - i4;
-            paint.setAlpha((int) psb.C(this.m, f9, f, f5));
-            Bitmap bitmap = d0bVar.d[this.l];
-            if (d0bVar.m) {
-                float f10 = this.c * f9 * f * this.q * (d0bVar.M ? 0.75f + (f5 * 0.25f) : 1.0f);
-                canvas.scale(f10, f10);
-            }
-            canvas.drawBitmap(bitmap, -(bitmap.getWidth() >> 1), -(bitmap.getHeight() >> 1), paint);
-            canvas.restore();
-        } else {
-            f4 = f6;
-            f3 = 1000.0f;
+        yza yzaVar2 = this.i;
+        if (yzaVar2 != null) {
+            yzaVar2.a();
         }
-        if (d0bVar.g) {
+        yza yzaVar3 = this.j;
+        if (yzaVar3 != null) {
+            yzaVar3.a();
+        }
+        yza yzaVar4 = this.k;
+        if (yzaVar4 != null) {
+            yzaVar4.a();
+        }
+        c();
+    }
+
+    public final void b() {
+        if (!this.o || this.v) {
             return;
         }
-        float M = (f4 / 660.0f) * gl.M(4.0f);
-        boolean z2 = d0bVar.f[this.l];
-        float f11 = d0bVar.o;
-        float min2 = z2 ? Math.min(f11, 3.5f) * 4.0f * M : M * f11;
-        if (d0bVar.M) {
-            long j4 = this.o;
-            float i6 = 1.0f - Utilities.i((j - j4) / Math.max(1L, this.a - j4), 1.0f, 0.0f);
-            min2 *= (2.2f * i6 * i6) + 0.15f;
-            this.e = nm9.x(f4, f3, gl.M(5.0f), this.e);
-        }
-        this.d = (this.j * min2) + this.d;
-        this.e = (this.k * min2) + this.e;
-        float f12 = this.q;
-        if (f12 != 1.0f) {
-            float f13 = (f4 / 200.0f) + f12;
-            this.q = f13;
-            if (f13 > 1.0f) {
-                this.q = 1.0f;
-            }
-        }
+        this.v = true;
+        ol.d3(new wza(this, (byte) 1));
     }
 
-    public final void b(long j) {
-        i9d i9dVar;
-        int abs;
-        float f;
-        float f2;
-        float f3;
-        i9d i9dVar2;
-        int i;
-        float f4;
-        float f5;
-        float f6;
-        d0b d0bVar = this.t;
-        int i2 = d0bVar.N;
-        ArrayList arrayList = d0bVar.n;
-        RectF rectF = d0bVar.a;
-        if (i2 == 28) {
-            i9dVar = Utilities.c;
-            if (i9dVar.nextFloat() < 0.13f) {
-                this.l = 0;
-                abs = 0;
-            } else {
-                abs = (int) Math.floor((r7 * (d0bVar.d.length - 2)) + 1.0f);
-                this.l = abs;
-            }
-        } else {
-            i9dVar = Utilities.c;
-            abs = Math.abs(((int) i9dVar.nextLong()) % d0bVar.d.length);
-            this.l = abs;
+    public final void c() {
+        if (this.o) {
+            return;
         }
-        this.a = i9dVar.nextInt(d0bVar.y * (d0bVar.f[abs] ? (short) 3 : (short) 1)) + d0bVar.x + j;
-        this.o = j;
-        this.p = i9dVar.nextFloat() * 6.28f;
-        float f7 = 0.0f;
-        this.n = 0.0f;
-        float f8 = 0.6f;
-        if (d0bVar.m) {
-            this.c = (i9dVar.nextFloat() * 0.6f) + 0.4f;
+        ArrayList arrayList = this.e;
+        int size = arrayList.size();
+        int i = 0;
+        while (i < size) {
+            Object obj = arrayList.get(i);
+            i++;
+            ((a0b) obj).a();
         }
-        if (d0bVar.B) {
-            float abs2 = Math.abs(((int) i9dVar.nextLong()) % rectF.width()) + rectF.left;
-            float abs3 = Math.abs(((int) i9dVar.nextLong()) % rectF.height()) + rectF.top;
-            float f9 = 0.0f;
-            int i3 = 0;
-            while (i3 < 10) {
-                float f10 = rectF.left;
-                i9d i9dVar3 = Utilities.c;
-                float f11 = f7;
-                int i4 = i3;
-                float abs4 = Math.abs(((int) i9dVar3.nextLong()) % rectF.width()) + f10;
-                float abs5 = Math.abs(((int) i9dVar3.nextLong()) % rectF.height()) + rectF.top;
-                float f12 = 2.1474836E9f;
-                int i5 = 0;
-                while (i5 < arrayList.size()) {
-                    if (d0bVar.h) {
-                        f5 = ((c0b) arrayList.get(i5)).f - abs4;
-                        f4 = f8;
-                        f6 = ((c0b) arrayList.get(i5)).g;
-                    } else {
-                        f4 = f8;
-                        f5 = ((c0b) arrayList.get(i5)).d - abs4;
-                        f6 = ((c0b) arrayList.get(i5)).e;
-                    }
-                    float f13 = f6 - abs5;
-                    float f14 = (f13 * f13) + (f5 * f5);
-                    if (f14 < f12) {
-                        f12 = f14;
-                    }
-                    i5++;
-                    f8 = f4;
-                }
-                float f15 = f8;
-                if (f12 > f9) {
-                    abs2 = abs4;
-                    f9 = f12;
-                    abs3 = abs5;
-                }
-                i3 = i4 + 1;
-                f7 = f11;
-                f8 = f15;
-            }
-            f = f7;
-            f2 = f8;
-            this.d = abs2;
-            this.e = abs3;
-        } else {
-            f = 0.0f;
-            f2 = 0.6f;
-            if (d0bVar.I) {
-                float width = rectF.width();
-                float f16 = d0bVar.j;
-                float A = nf4.A(width, f16, Math.abs(((int) i9dVar.nextLong()) % 1000) / 1000.0f, f16);
-                float abs6 = Math.abs(((int) i9dVar.nextLong()) % 360);
-                if (!d0bVar.f[this.l] || this.s) {
-                    f3 = 0.0f;
-                } else {
-                    A = Math.min(A, gl.M(10.0f));
-                    f3 = gl.M(30.0f) + 0.0f;
-                }
-                double d = A;
-                double d2 = abs6;
-                this.d = rectF.centerX() + 0.0f + ((float) (Math.sin(Math.toRadians(d2)) * d));
-                this.e = rectF.centerY() + f3 + d0bVar.k + ((float) (Math.cos(Math.toRadians(d2)) * d));
-            } else {
-                this.d = Math.abs(((int) i9dVar.nextLong()) % rectF.width()) + rectF.left;
-                this.e = Math.abs(((int) i9dVar.nextLong()) % rectF.height()) + rectF.top;
-            }
-        }
-        if (d0bVar.f[this.l]) {
-            this.r = Math.abs(Utilities.c.nextFloat() * 2.0f);
-        }
-        double radians = d0bVar.f[this.l] ? Math.toRadians(280.0f - (Utilities.c.nextFloat() * 200.0f)) : d0bVar.h ? Utilities.c.nextDouble() * 3.141592653589793d * 2.0d : Math.atan2(this.e - (rectF.centerY() + d0bVar.k), this.d - (rectF.centerX() + f));
-        this.j = (float) Math.cos(radians);
-        this.k = (float) Math.sin(radians);
-        if (d0bVar.e[this.l]) {
-            i9dVar2 = Utilities.c;
-            this.m = (int) (((i9dVar2.nextInt(50) + 50) / 100.0f) * 120.0f);
-        } else {
-            i9dVar2 = Utilities.c;
-            this.m = (int) (((i9dVar2.nextInt(50) + 50) / 100.0f) * 255.0f);
-        }
-        int i6 = d0bVar.N;
-        if ((i6 == 6 && ((i = this.l) == 1 || i == 2)) || i6 == 9 || i6 == 3 || i6 == 7 || i6 == 24 || i6 == 11 || i6 == 22 || i6 == 4) {
-            this.n = (int) (((((int) i9dVar2.nextLong()) % 100) / 100.0f) * 45.0f);
-        }
-        if (d0bVar.N != 101) {
-            this.q = f;
-        }
-        if (d0bVar.h) {
-            float min = (Math.min(rectF.width(), rectF.height()) * ((i9dVar2.nextFloat() * 1.2f) + f2)) / 2.0f;
-            float cos = (((float) Math.cos(radians)) * min) + rectF.centerX() + 0.0f;
-            this.d = cos;
-            this.f = cos;
-            float sin = (((float) Math.sin(radians)) * min) + rectF.centerY() + d0bVar.k;
-            this.e = sin;
-            this.g = sin;
-        }
-        this.s = false;
+        arrayList.clear();
+        this.f.clear();
+        this.g.clear();
     }
 }

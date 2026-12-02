@@ -1,83 +1,72 @@
 // default package
 
+import android.os.Bundle;
 import org.telegram.messenger.MediaController;
+import org.telegram.tgnet.TLRPC;
+import org.telegram.ui.LaunchActivity;
 
-/* compiled from: r8-map-id-f62e236920763c998eb624a0ee24bec0d616b5d14d253ce5ce80e1d3a8d76c43 */
+/* compiled from: r8-map-id-a1fbd2bd6d1f506293aad2a8b3024b9d8b92e90e827b38a0958e3a1a37fff2c9 */
 /* loaded from: classes2.dex */
-public final class w10 implements Runnable {
+public final /* synthetic */ class w10 implements Runnable {
     public final /* synthetic */ byte a;
-    public final /* synthetic */ x10 b;
+    public final /* synthetic */ f30 b;
+    public final /* synthetic */ t87 c;
 
-    public /* synthetic */ w10(x10 x10Var, byte b) {
+    public /* synthetic */ w10(f30 f30Var, t87 t87Var, byte b) {
         this.a = b;
-        this.b = x10Var;
+        this.b = f30Var;
+        this.c = t87Var;
     }
 
     @Override // java.lang.Runnable
     public final void run() {
         byte b = this.a;
-        x10 x10Var = this.b;
+        t87 t87Var = this.c;
+        f30 f30Var = this.b;
         switch (b) {
             case 0:
-                int i = x10Var.w + 1;
-                x10Var.w = i;
-                if (i != 1) {
-                    if (i == 2) {
-                        gl.e3(this, 2000L);
+                ug7 ug7Var = f30Var.l2;
+                if (ug7Var != null) {
+                    TLRPC.Document a = ug7Var.a();
+                    ug7Var.c.remove(t87Var);
+                    if (ug7Var.a() != a) {
+                        ug7Var.e();
+                    }
+                    if (!f30Var.l2.c.isEmpty()) {
+                        es7.f(f30Var.a).k(es7.V3, f30Var.l2);
+                        break;
+                    } else {
+                        MediaController.y().k();
+                        f30Var.dismiss();
                         break;
                     }
-                } else {
-                    s20 s20Var = x10Var.I;
-                    s20Var.w2 = -1;
-                    s20Var.x2 = MediaController.z().v0.b0;
-                    x10Var.x = System.currentTimeMillis();
-                    gl.e3(this, 2000L);
-                    gl.d3(x10Var.F);
-                    break;
                 }
                 break;
             default:
-                s20 s20Var2 = x10Var.I;
-                rkc rkcVar = MediaController.z().j0;
-                long U = rkcVar == null ? 0L : rkcVar.U();
-                if (U != 0 && U != -9223372036854775807L) {
-                    float f = s20Var2.x2;
-                    long currentTimeMillis = System.currentTimeMillis();
-                    long j = currentTimeMillis - x10Var.x;
-                    x10Var.x = currentTimeMillis;
-                    long j2 = currentTimeMillis - x10Var.y;
-                    int i2 = x10Var.w;
-                    float f2 = ((long) ((f * r2) - (j * (i2 == 1 ? 3L : i2 == 2 ? 6L : 12L)))) / U;
-                    if (f2 < 0.0f) {
-                        f2 = 0.0f;
-                    }
-                    s20Var2.x2 = f2;
-                    z77 z77Var = MediaController.z().v0;
-                    if (z77Var != null && z77Var.I3()) {
-                        s20Var2.R0(z77Var, false);
-                    }
-                    if (s20Var2.w2 == -1 && x10Var.w > 0) {
-                        if (j2 > 200 || s20Var2.x2 == 0.0f) {
-                            x10Var.y = currentTimeMillis;
-                            if (s20Var2.x2 == 0.0f) {
-                                MediaController.z().k0(MediaController.z().v0, 0.0f);
-                                rkc rkcVar2 = MediaController.z().j0;
-                                if (rkcVar2 != null) {
-                                    rkcVar2.f0();
-                                }
-                            } else {
-                                MediaController.z().k0(MediaController.z().v0, f2);
-                            }
-                        }
-                        if (x10Var.w > 0 && s20Var2.x2 > 0.0f) {
-                            gl.e3(x10Var.F, 16L);
-                            break;
-                        }
-                    }
-                } else {
-                    x10Var.x = System.currentTimeMillis();
-                    break;
+                LaunchActivity launchActivity = f30Var.v2;
+                int i = ygc.t0;
+                int i2 = f30Var.a;
+                if (i != i2) {
+                    launchActivity.N0(i2);
                 }
+                Bundle bundle = new Bundle();
+                long B0 = t87.B0(t87Var.k);
+                if (uh3.B(B0)) {
+                    bundle.putInt("enc_id", (int) (B0 & 4294967295L));
+                } else if (uh3.D(B0)) {
+                    bundle.putLong("user_id", B0);
+                } else {
+                    TLRPC.Chat M0 = zg7.s1(f30Var.a).M0(Long.valueOf(-B0));
+                    if (M0 != null && M0.migrated_to != null) {
+                        bundle.putLong("migrated_to", B0);
+                        B0 = -M0.migrated_to.channel_id;
+                    }
+                    bundle.putLong("chat_id", -B0);
+                }
+                bundle.putInt("message_id", t87Var.e1());
+                es7.f(f30Var.a).k(4, new Object[0]);
+                launchActivity.u0(new bw1(bundle), false, false);
+                f30Var.dismiss();
                 break;
         }
     }

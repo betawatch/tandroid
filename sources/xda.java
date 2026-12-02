@@ -1,22 +1,26 @@
 // default package
 
-import android.view.View;
-import org.telegram.tgnet.TLRPC;
+import java.util.ArrayList;
+import java.util.Iterator;
+import java.util.List;
 
-/* compiled from: r8-map-id-f62e236920763c998eb624a0ee24bec0d616b5d14d253ce5ce80e1d3a8d76c43 */
-/* loaded from: classes2.dex */
-public final class xda implements View.OnLongClickListener {
-    public final /* synthetic */ TLRPC.TL_authorization a;
-    public final /* synthetic */ dea b;
-
-    public xda(dea deaVar, TLRPC.TL_authorization tL_authorization) {
-        this.b = deaVar;
-        this.a = tL_authorization;
-    }
-
-    @Override // android.view.View.OnLongClickListener
-    public final boolean onLongClick(View view) {
-        this.b.y0(this.a.country);
-        return true;
+/* loaded from: classes.dex */
+public abstract class xda extends zda {
+    public static List a(sda sdaVar) {
+        sdaVar.getClass();
+        Iterator it = sdaVar.iterator();
+        if (!it.hasNext()) {
+            return a54.a;
+        }
+        Object next = it.next();
+        if (!it.hasNext()) {
+            return kn2.a(next);
+        }
+        ArrayList arrayList = new ArrayList();
+        arrayList.add(next);
+        while (it.hasNext()) {
+            arrayList.add(it.next());
+        }
+        return arrayList;
     }
 }

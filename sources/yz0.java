@@ -1,25 +1,35 @@
 // default package
 
-/* compiled from: r8-map-id-f62e236920763c998eb624a0ee24bec0d616b5d14d253ce5ce80e1d3a8d76c43 */
+import android.support.v4.media.session.MediaSessionCompat$Token;
+
+/* compiled from: r8-map-id-a1fbd2bd6d1f506293aad2a8b3024b9d8b92e90e827b38a0958e3a1a37fff2c9 */
 /* loaded from: classes.dex */
-public interface yz0 {
-    void a(float f);
+public final class yz0 {
+    public final boolean a;
+    public final int b;
+    public boolean c;
+    public boolean d;
+    public final Object e;
+    public final Object f;
+    public final Object g;
 
-    void b(f01 f01Var);
+    public yz0(oqb oqbVar, int i, yz0 yz0Var, ng3 ng3Var, boolean z) {
+        this.c = true;
+        this.d = false;
+        this.e = oqbVar;
+        this.b = i;
+        this.a = z;
+        this.f = yz0Var;
+        this.g = ng3Var;
+    }
 
-    void c(String str);
-
-    void d(long j);
-
-    void e(pz0 pz0Var);
-
-    void f();
-
-    void g(long j, int i, long j2);
-
-    long h();
-
-    vg i(c01 c01Var, b01 b01Var);
-
-    xz0 j(Runnable runnable, long j);
+    public yz0(boolean z, int i, String str, String str2, MediaSessionCompat$Token mediaSessionCompat$Token, boolean z2, boolean z3) {
+        this.a = z;
+        this.b = i;
+        this.f = str;
+        this.g = str2;
+        this.e = mediaSessionCompat$Token;
+        this.c = z2;
+        this.d = z3;
+    }
 }

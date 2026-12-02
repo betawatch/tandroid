@@ -1,27 +1,75 @@
 // default package
 
-import android.os.Parcel;
-import android.os.ParcelFileDescriptor;
-import android.os.Parcelable;
-
-/* compiled from: r8-map-id-f62e236920763c998eb624a0ee24bec0d616b5d14d253ce5ce80e1d3a8d76c43 */
-/* loaded from: classes.dex */
-public final class g2e extends c4 {
-    public static final Parcelable.Creator<g2e> CREATOR = new a0e((byte) 8);
-    public final int a;
-    public final ParcelFileDescriptor b;
-
-    public g2e(int i, ParcelFileDescriptor parcelFileDescriptor) {
-        this.a = i;
-        this.b = parcelFileDescriptor;
+/* compiled from: r8-map-id-a1fbd2bd6d1f506293aad2a8b3024b9d8b92e90e827b38a0958e3a1a37fff2c9 */
+/* loaded from: classes2.dex */
+public abstract class g2e {
+    public static void a(long j, d38 d38Var, v7c[] v7cVarArr) {
+        int i;
+        while (true) {
+            if (d38Var.a() <= 1) {
+                return;
+            }
+            int i2 = 0;
+            while (true) {
+                if (d38Var.a() == 0) {
+                    i = -1;
+                    break;
+                }
+                int A = d38Var.A();
+                i2 += A;
+                if (A != 255) {
+                    i = i2;
+                    break;
+                }
+            }
+            int i3 = 0;
+            while (true) {
+                if (d38Var.a() == 0) {
+                    i3 = -1;
+                    break;
+                }
+                int A2 = d38Var.A();
+                i3 += A2;
+                if (A2 != 255) {
+                    break;
+                }
+            }
+            int i4 = d38Var.b + i3;
+            if (i3 == -1 || i3 > d38Var.a()) {
+                bmd.f("CeaUtil", "Skipping remainder of malformed SEI NAL unit.");
+                i4 = d38Var.c;
+            } else if (i == 4 && i3 >= 8) {
+                int A3 = d38Var.A();
+                int H = d38Var.H();
+                int m = H == 49 ? d38Var.m() : 0;
+                int A4 = d38Var.A();
+                if (H == 47) {
+                    d38Var.O(1);
+                }
+                boolean z = A3 == 181 && (H == 49 || H == 47) && A4 == 3;
+                if (H == 49) {
+                    z &= m == 1195456820;
+                }
+                if (z) {
+                    b(j, d38Var, v7cVarArr);
+                }
+            }
+            d38Var.N(i4);
+        }
     }
 
-    @Override // android.os.Parcelable
-    public final void writeToParcel(Parcel parcel, int i) {
-        int r = y3f.r(parcel, 20293);
-        y3f.q(parcel, 2, 4);
-        parcel.writeInt(this.a);
-        y3f.k(parcel, 3, this.b, i);
-        y3f.s(parcel, r);
+    public static void b(long j, d38 d38Var, v7c[] v7cVarArr) {
+        int A = d38Var.A();
+        if ((A & 64) != 0) {
+            d38Var.O(1);
+            int i = (A & 31) * 3;
+            int i2 = d38Var.b;
+            for (v7c v7cVar : v7cVarArr) {
+                d38Var.N(i2);
+                v7cVar.e(i, d38Var);
+                w2f.p(j != -9223372036854775807L);
+                v7cVar.a(j, 1, i, 0, null);
+            }
+        }
     }
 }

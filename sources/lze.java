@@ -1,70 +1,30 @@
 // default package
 
-import android.content.Context;
-import android.content.res.TypedArray;
-import android.graphics.PorterDuff;
-import android.graphics.drawable.Drawable;
-import android.util.TypedValue;
-import android.view.ContextThemeWrapper;
-import android.widget.ProgressBar;
-import org.telegram.messenger.beta.R;
+import android.os.Build;
+import android.util.Log;
 
-/* compiled from: r8-map-id-f62e236920763c998eb624a0ee24bec0d616b5d14d253ce5ce80e1d3a8d76c43 */
+/* compiled from: r8-map-id-a1fbd2bd6d1f506293aad2a8b3024b9d8b92e90e827b38a0958e3a1a37fff2c9 */
 /* loaded from: classes.dex */
 public abstract class lze {
-    public static ContextThemeWrapper a(Context context, boolean z) {
-        ContextThemeWrapper contextThemeWrapper = new ContextThemeWrapper(context, g(context, !z ? R.attr.dialogTheme : R.attr.alertDialogTheme));
-        return g(contextThemeWrapper, R.attr.mediaRouteTheme) != 0 ? new ContextThemeWrapper(contextThemeWrapper, e(contextThemeWrapper)) : contextThemeWrapper;
-    }
-
-    public static int b(Context context) {
-        return yn2.g(-1, f(context, R.attr.colorPrimary)) >= 3.0d ? -1 : -570425344;
-    }
-
-    public static float c(Context context) {
-        TypedValue typedValue = new TypedValue();
-        if (context.getTheme().resolveAttribute(android.R.attr.disabledAlpha, typedValue, true)) {
-            return typedValue.getFloat();
+    public static void a(Object obj, String str, String str2) {
+        String c = c(str);
+        if (Log.isLoggable(c, 3)) {
+            Log.d(c, String.format(str2, obj));
         }
-        return 0.5f;
     }
 
-    public static Drawable d(Context context, int i) {
-        TypedArray obtainStyledAttributes = context.obtainStyledAttributes(new int[]{i});
-        Drawable a = wwd.a(context, obtainStyledAttributes.getResourceId(0, 0));
-        if (h(context)) {
-            a.setTint(context.getColor(R.color.mr_dynamic_dialog_icon_light));
+    public static void b(String str, String str2, Exception exc) {
+        String c = c(str);
+        if (Log.isLoggable(c, 6)) {
+            Log.e(c, str2, exc);
         }
-        obtainStyledAttributes.recycle();
-        return a;
     }
 
-    public static int e(Context context) {
-        return h(context) ? b(context) == -570425344 ? R.style.Theme_MediaRouter_Light : R.style.Theme_MediaRouter_Light_DarkControlPanel : b(context) == -570425344 ? R.style.Theme_MediaRouter_LightControlPanel : R.style.Theme_MediaRouter;
-    }
-
-    public static int f(Context context, int i) {
-        TypedValue typedValue = new TypedValue();
-        context.getTheme().resolveAttribute(i, typedValue, true);
-        return typedValue.resourceId != 0 ? context.getResources().getColor(typedValue.resourceId) : typedValue.data;
-    }
-
-    public static int g(Context context, int i) {
-        TypedValue typedValue = new TypedValue();
-        if (context.getTheme().resolveAttribute(i, typedValue, true)) {
-            return typedValue.resourceId;
+    public static String c(String str) {
+        if (Build.VERSION.SDK_INT >= 26) {
+            return "TRuntime.".concat(str);
         }
-        return 0;
-    }
-
-    public static boolean h(Context context) {
-        TypedValue typedValue = new TypedValue();
-        return context.getTheme().resolveAttribute(R.attr.isLightTheme, typedValue, true) && typedValue.data != 0;
-    }
-
-    public static void i(Context context, ProgressBar progressBar) {
-        if (progressBar.isIndeterminate()) {
-            progressBar.getIndeterminateDrawable().setColorFilter(context.getColor(h(context) ? R.color.mr_cast_progressbar_progress_and_thumb_light : R.color.mr_cast_progressbar_progress_and_thumb_dark), PorterDuff.Mode.SRC_IN);
-        }
+        String concat = "TRuntime.".concat(str);
+        return concat.length() > 23 ? concat.substring(0, 23) : concat;
     }
 }

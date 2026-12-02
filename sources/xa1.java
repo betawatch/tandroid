@@ -1,116 +1,163 @@
 // default package
 
-import android.content.Context;
-import android.graphics.Canvas;
-import android.graphics.Paint;
-import android.text.Layout;
-import android.text.Spannable;
-import android.text.Spanned;
-import android.text.style.CharacterStyle;
-import android.text.style.ClickableSpan;
-import android.view.MotionEvent;
-import android.widget.TextView;
+import android.graphics.Color;
 
-/* compiled from: r8-map-id-f62e236920763c998eb624a0ee24bec0d616b5d14d253ce5ce80e1d3a8d76c43 */
-/* loaded from: classes2.dex */
-public final class xa1 extends TextView {
-    public j96 a;
-    public u96 b;
-    public final q96 c;
-    public final /* synthetic */ Paint d;
+/* compiled from: r8-map-id-a1fbd2bd6d1f506293aad2a8b3024b9d8b92e90e827b38a0958e3a1a37fff2c9 */
+/* loaded from: classes.dex */
+public final class xa1 {
+    public final float a;
+    public final float b;
+    public final float c;
+    public final float d;
+    public final float e;
+    public final float f;
 
-    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
-    public xa1(Context context, Paint paint) {
-        super(context);
-        this.d = paint;
-        this.c = new q96(this);
+    public xa1(float f, float f2, float f3, float f4, float f5, float f6) {
+        this.a = f;
+        this.b = f2;
+        this.c = f3;
+        this.d = f4;
+        this.e = f5;
+        this.f = f6;
     }
 
-    @Override // android.widget.TextView, android.view.View
-    public final void onDraw(Canvas canvas) {
-        j96 j96Var = this.a;
-        if (j96Var != null) {
-            canvas.drawPath(j96Var, this.d);
+    public static xa1 a(int i) {
+        ipc ipcVar = ipc.k;
+        float b = e13.b(Color.red(i));
+        float b2 = e13.b(Color.green(i));
+        float b3 = e13.b(Color.blue(i));
+        float[][] fArr = e13.d;
+        float[] fArr2 = fArr[0];
+        float f = (fArr2[2] * b3) + (fArr2[1] * b2) + (fArr2[0] * b);
+        float[] fArr3 = fArr[1];
+        float f2 = (fArr3[2] * b3) + (fArr3[1] * b2) + (fArr3[0] * b);
+        float[] fArr4 = fArr[2];
+        float f3 = (b3 * fArr4[2]) + (b2 * fArr4[1]) + (b * fArr4[0]);
+        float[][] fArr5 = e13.a;
+        float[] fArr6 = fArr5[0];
+        float f4 = (fArr6[2] * f3) + (fArr6[1] * f2) + (fArr6[0] * f);
+        float[] fArr7 = fArr5[1];
+        float f5 = (fArr7[2] * f3) + (fArr7[1] * f2) + (fArr7[0] * f);
+        float[] fArr8 = fArr5[2];
+        float f6 = (f3 * fArr8[2]) + (f2 * fArr8[1]) + (f * fArr8[0]);
+        float[] fArr9 = ipcVar.g;
+        float f7 = ipcVar.i;
+        float f8 = ipcVar.d;
+        float f9 = ipcVar.a;
+        float f10 = fArr9[0] * f4;
+        float f11 = fArr9[1] * f5;
+        float f12 = fArr9[2] * f6;
+        float f13 = ipcVar.h;
+        float pow = (float) Math.pow((Math.abs(f10) * f13) / 100.0d, 0.42d);
+        float pow2 = (float) Math.pow((Math.abs(f11) * f13) / 100.0d, 0.42d);
+        float pow3 = (float) Math.pow((Math.abs(f12) * f13) / 100.0d, 0.42d);
+        float signum = ((Math.signum(f10) * 400.0f) * pow) / (pow + 27.13f);
+        float signum2 = ((Math.signum(f11) * 400.0f) * pow2) / (pow2 + 27.13f);
+        float signum3 = ((Math.signum(f12) * 400.0f) * pow3) / (pow3 + 27.13f);
+        double d = signum3;
+        float f14 = ((float) (((signum2 * (-12.0d)) + (signum * 11.0d)) + d)) / 11.0f;
+        float f15 = ((float) ((signum + signum2) - (d * 2.0d))) / 9.0f;
+        float f16 = signum2 * 20.0f;
+        float z = z00.z(signum3, 21.0f, (signum * 20.0f) + f16, 20.0f);
+        float f17 = (((signum * 40.0f) + f16) + signum3) / 20.0f;
+        float atan2 = (((float) Math.atan2(f15, f14)) * 180.0f) / 3.1415927f;
+        if (atan2 < 0.0f) {
+            atan2 += 360.0f;
+        } else if (atan2 >= 360.0f) {
+            atan2 -= 360.0f;
         }
-        if (this.c.g(canvas)) {
-            invalidate();
-        }
-        super.onDraw(canvas);
+        float f18 = (3.1415927f * atan2) / 180.0f;
+        float pow4 = ((float) Math.pow((f17 * ipcVar.b) / f9, f8 * ipcVar.j)) * 100.0f;
+        float pow5 = ((float) Math.pow(1.64d - Math.pow(0.29d, ipcVar.f), 0.73d)) * ((float) Math.pow((((((((float) (Math.cos((((((double) atan2) < 20.14d ? atan2 + 360.0f : atan2) * 3.141592653589793d) / 180.0d) + 2.0d) + 3.8d)) * 0.25f) * 3846.1538f) * ipcVar.e) * ipcVar.c) * ((float) Math.sqrt((f15 * f15) + (f14 * f14)))) / (z + 0.305f), 0.9d)) * ((float) Math.sqrt(pow4 / 100.0d));
+        float f19 = (1.7f * pow4) / ((0.007f * pow4) + 1.0f);
+        float log = ((float) Math.log((f7 * pow5 * 0.0228f) + 1.0f)) * 43.85965f;
+        double d2 = f18;
+        return new xa1(atan2, pow5, pow4, f19, log * ((float) Math.cos(d2)), log * ((float) Math.sin(d2)));
     }
 
-    @Override // android.widget.TextView, android.view.View
-    public final void onMeasure(int i, int i2) {
-        super.onMeasure(i, i2);
-        if (getText() instanceof Spanned) {
-            Spanned spanned = (Spanned) getText();
-            ldc[] ldcVarArr = (ldc[]) spanned.getSpans(0, spanned.length(), ldc.class);
-            if (ldcVarArr == null || ldcVarArr.length <= 0) {
-                return;
-            }
-            j96 j96Var = new j96(true);
-            this.a = j96Var;
-            j96Var.n = false;
-            for (int i3 = 0; i3 < ldcVarArr.length; i3++) {
-                int spanStart = spanned.getSpanStart(ldcVarArr[i3]);
-                int spanEnd = spanned.getSpanEnd(ldcVarArr[i3]);
-                this.a.d(getLayout(), spanStart, 0.0f);
-                int i4 = getText() != null ? getPaint().baselineShift : 0;
-                j96 j96Var2 = this.a;
-                j96Var2.o = i4 != 0 ? gl.M(i4 > 0 ? 5.0f : -2.0f) + i4 : 0;
-                getLayout().getSelectionPath(spanStart, spanEnd, this.a);
-            }
-            this.a.n = true;
-        }
+    public static xa1 b(float f, float f2, float f3) {
+        float f4 = ipc.k.d;
+        float f5 = (1.7f * f) / ((0.007f * f) + 1.0f);
+        float log = ((float) Math.log((r0.i * f2 * 0.0228d) + 1.0d)) * 43.85965f;
+        double d = (3.1415927f * f3) / 180.0f;
+        return new xa1(f3, f2, f, f5, log * ((float) Math.cos(d)), log * ((float) Math.sin(d)));
     }
 
-    @Override // android.widget.TextView, android.view.View
-    public final boolean onTouchEvent(MotionEvent motionEvent) {
-        Layout layout = getLayout();
-        int x = (int) (motionEvent.getX() - 0.0f);
-        int y = (int) (motionEvent.getY() - 0.0f);
-        int action = motionEvent.getAction();
-        q96 q96Var = this.c;
-        if (action == 0 || motionEvent.getAction() == 1) {
-            int lineForVertical = layout.getLineForVertical(y);
-            float f = x;
-            int offsetForHorizontal = layout.getOffsetForHorizontal(lineForVertical, f);
-            float lineLeft = layout.getLineLeft(lineForVertical);
-            if (lineLeft <= f && layout.getLineWidth(lineForVertical) + lineLeft >= f && y >= 0 && y <= layout.getHeight()) {
-                Spannable spannable = (Spannable) layout.getText();
-                ClickableSpan[] clickableSpanArr = (ClickableSpan[]) spannable.getSpans(offsetForHorizontal, offsetForHorizontal, ClickableSpan.class);
-                if (clickableSpanArr.length != 0) {
-                    q96Var.e(true);
-                    if (motionEvent.getAction() != 0) {
-                        if (motionEvent.getAction() == 1) {
-                            u96 u96Var = this.b;
-                            if (u96Var != null) {
-                                CharacterStyle characterStyle = u96Var.i;
-                                ClickableSpan clickableSpan = clickableSpanArr[0];
-                                if (characterStyle == clickableSpan) {
-                                    clickableSpan.onClick(this);
-                                }
-                            }
-                            this.b = null;
-                        }
-                        return true;
-                    }
-                    u96 u96Var2 = new u96(clickableSpanArr[0], null, motionEvent.getX(), motionEvent.getY(), 0);
-                    this.b = u96Var2;
-                    u96Var2.d(771751935);
-                    q96Var.a(this.b, null);
-                    int spanStart = spannable.getSpanStart(this.b.i);
-                    int spanEnd = spannable.getSpanEnd(this.b.i);
-                    j96 b = this.b.b();
-                    b.d(layout, spanStart, 0.0f);
-                    layout.getSelectionPath(spanStart, spanEnd, b);
-                    return true;
-                }
+    public final int c(ipc ipcVar) {
+        float f;
+        float f2 = this.b;
+        double d = f2;
+        float f3 = this.c;
+        if (d != 0.0d) {
+            double d2 = f3;
+            if (d2 != 0.0d) {
+                f = f2 / ((float) Math.sqrt(d2 / 100.0d));
+                float f4 = ipcVar.f;
+                float f5 = ipcVar.h;
+                float pow = (float) Math.pow(f / Math.pow(1.64d - Math.pow(0.29d, f4), 0.73d), 1.1111111111111112d);
+                double d3 = (this.a * 3.1415927f) / 180.0f;
+                float cos = ((float) (Math.cos(2.0d + d3) + 3.8d)) * 0.25f;
+                float pow2 = ipcVar.a * ((float) Math.pow(f3 / 100.0d, (1.0d / ipcVar.d) / ipcVar.j));
+                float f6 = cos * 3846.1538f * ipcVar.e * ipcVar.c;
+                float f7 = pow2 / ipcVar.b;
+                float sin = (float) Math.sin(d3);
+                float cos2 = (float) Math.cos(d3);
+                float x = (((0.305f + f7) * 23.0f) * pow) / (((pow * 108.0f) * sin) + z00.x(pow, 11.0f, cos2, f6 * 23.0f));
+                float f8 = cos2 * x;
+                float f9 = x * sin;
+                float f10 = f7 * 460.0f;
+                float z = z00.z(f9, 288.0f, (451.0f * f8) + f10, 1403.0f);
+                float c = z00.c(f9, 261.0f, f10 - (891.0f * f8), 1403.0f);
+                float c2 = z00.c(f9, 6300.0f, f10 - (f8 * 220.0f), 1403.0f);
+                float f11 = 100.0f / f5;
+                float signum = Math.signum(z) * f11 * ((float) Math.pow((float) Math.max(0.0d, (Math.abs(z) * 27.13d) / (400.0d - Math.abs(z))), 2.380952380952381d));
+                float signum2 = Math.signum(c) * f11 * ((float) Math.pow((float) Math.max(0.0d, (Math.abs(c) * 27.13d) / (400.0d - Math.abs(c))), 2.380952380952381d));
+                float signum3 = Math.signum(c2) * f11 * ((float) Math.pow((float) Math.max(0.0d, (Math.abs(c2) * 27.13d) / (400.0d - Math.abs(c2))), 2.380952380952381d));
+                float[] fArr = ipcVar.g;
+                float f12 = signum / fArr[0];
+                float f13 = signum2 / fArr[1];
+                float f14 = signum3 / fArr[2];
+                float[][] fArr2 = e13.b;
+                float[] fArr3 = fArr2[0];
+                float f15 = (fArr3[2] * f14) + (fArr3[1] * f13) + (fArr3[0] * f12);
+                float[] fArr4 = fArr2[1];
+                float f16 = (fArr4[2] * f14) + (fArr4[1] * f13) + (fArr4[0] * f12);
+                float[] fArr5 = fArr2[2];
+                return lo2.e(f15, f16, (f14 * fArr5[2]) + (f13 * fArr5[1]) + (f12 * fArr5[0]));
             }
         }
-        if (motionEvent.getAction() == 1 || motionEvent.getAction() == 3) {
-            q96Var.e(true);
-            this.b = null;
-        }
-        return super.onTouchEvent(motionEvent);
+        f = 0.0f;
+        float f42 = ipcVar.f;
+        float f52 = ipcVar.h;
+        float pow3 = (float) Math.pow(f / Math.pow(1.64d - Math.pow(0.29d, f42), 0.73d), 1.1111111111111112d);
+        double d32 = (this.a * 3.1415927f) / 180.0f;
+        float cos3 = ((float) (Math.cos(2.0d + d32) + 3.8d)) * 0.25f;
+        float pow22 = ipcVar.a * ((float) Math.pow(f3 / 100.0d, (1.0d / ipcVar.d) / ipcVar.j));
+        float f62 = cos3 * 3846.1538f * ipcVar.e * ipcVar.c;
+        float f72 = pow22 / ipcVar.b;
+        float sin2 = (float) Math.sin(d32);
+        float cos22 = (float) Math.cos(d32);
+        float x2 = (((0.305f + f72) * 23.0f) * pow3) / (((pow3 * 108.0f) * sin2) + z00.x(pow3, 11.0f, cos22, f62 * 23.0f));
+        float f82 = cos22 * x2;
+        float f92 = x2 * sin2;
+        float f102 = f72 * 460.0f;
+        float z2 = z00.z(f92, 288.0f, (451.0f * f82) + f102, 1403.0f);
+        float c3 = z00.c(f92, 261.0f, f102 - (891.0f * f82), 1403.0f);
+        float c22 = z00.c(f92, 6300.0f, f102 - (f82 * 220.0f), 1403.0f);
+        float f112 = 100.0f / f52;
+        float signum4 = Math.signum(z2) * f112 * ((float) Math.pow((float) Math.max(0.0d, (Math.abs(z2) * 27.13d) / (400.0d - Math.abs(z2))), 2.380952380952381d));
+        float signum22 = Math.signum(c3) * f112 * ((float) Math.pow((float) Math.max(0.0d, (Math.abs(c3) * 27.13d) / (400.0d - Math.abs(c3))), 2.380952380952381d));
+        float signum32 = Math.signum(c22) * f112 * ((float) Math.pow((float) Math.max(0.0d, (Math.abs(c22) * 27.13d) / (400.0d - Math.abs(c22))), 2.380952380952381d));
+        float[] fArr6 = ipcVar.g;
+        float f122 = signum4 / fArr6[0];
+        float f132 = signum22 / fArr6[1];
+        float f142 = signum32 / fArr6[2];
+        float[][] fArr22 = e13.b;
+        float[] fArr32 = fArr22[0];
+        float f152 = (fArr32[2] * f142) + (fArr32[1] * f132) + (fArr32[0] * f122);
+        float[] fArr42 = fArr22[1];
+        float f162 = (fArr42[2] * f142) + (fArr42[1] * f132) + (fArr42[0] * f122);
+        float[] fArr52 = fArr22[2];
+        return lo2.e(f152, f162, (f142 * fArr52[2]) + (f132 * fArr52[1]) + (f122 * fArr52[0]));
     }
 }

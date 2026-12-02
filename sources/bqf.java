@@ -1,47 +1,41 @@
 // default package
 
-import android.graphics.Bitmap;
-import android.os.Parcel;
-import android.os.Parcelable;
-import java.util.ArrayList;
-
-/* compiled from: r8-map-id-f62e236920763c998eb624a0ee24bec0d616b5d14d253ce5ce80e1d3a8d76c43 */
+/* compiled from: r8-map-id-a1fbd2bd6d1f506293aad2a8b3024b9d8b92e90e827b38a0958e3a1a37fff2c9 */
 /* loaded from: classes.dex */
-public final class bqf extends c4 {
-    public static final Parcelable.Creator<bqf> CREATOR = new laf(29);
-    public final ArrayList a;
-    public final float[] b;
-    public final Bitmap c;
-    public final ArrayList d;
+public final class bqf implements lrf {
+    public static final bqf b = new bqf(0);
+    public final /* synthetic */ byte a;
 
-    public bqf(ArrayList arrayList, float[] fArr, Bitmap bitmap, ArrayList arrayList2) {
-        this.a = arrayList;
-        this.b = fArr;
-        this.c = bitmap;
-        this.d = arrayList2;
+    public /* synthetic */ bqf(byte b2) {
+        this.a = b2;
     }
 
-    @Override // android.os.Parcelable
-    public final void writeToParcel(Parcel parcel, int i) {
-        int r = y3f.r(parcel, 20293);
-        y3f.p(parcel, 1, this.a);
-        float[] fArr = this.b;
-        if (fArr != null) {
-            int r2 = y3f.r(parcel, 2);
-            parcel.writeFloatArray(fArr);
-            y3f.s(parcel, r2);
+    @Override // lrf
+    public final asf zzb(Class cls) {
+        switch (this.a) {
+            case 0:
+                if (!dqf.class.isAssignableFrom(cls)) {
+                    of6.i("Unsupported message type: ".concat(cls.getName()));
+                    return null;
+                }
+                try {
+                    return (asf) dqf.k(cls.asSubclass(dqf.class)).h(3, null);
+                } catch (Exception e) {
+                    rkc.f("Unable to get message info for ".concat(cls.getName()), e);
+                    return null;
+                }
+            default:
+                throw new IllegalStateException("This should never be called.");
         }
-        y3f.k(parcel, 3, this.c, i);
-        ArrayList arrayList = this.d;
-        if (arrayList != null) {
-            int r3 = y3f.r(parcel, 4);
-            int size = arrayList.size();
-            parcel.writeInt(size);
-            for (int i2 = 0; i2 < size; i2++) {
-                parcel.writeFloat(((Float) arrayList.get(i2)).floatValue());
-            }
-            y3f.s(parcel, r3);
+    }
+
+    @Override // lrf
+    public final boolean zzc(Class cls) {
+        switch (this.a) {
+            case 0:
+                return dqf.class.isAssignableFrom(cls);
+            default:
+                return false;
         }
-        y3f.s(parcel, r);
     }
 }

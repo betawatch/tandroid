@@ -1,213 +1,163 @@
 // default package
 
-import android.os.Build;
-import android.util.Log;
-import android.window.OnBackInvokedCallback;
-import android.window.OnBackInvokedDispatcher;
-import java.util.ArrayList;
-import java.util.Collections;
-import java.util.Iterator;
-import java.util.LinkedHashSet;
-import java.util.List;
-import java.util.ListIterator;
+import java.nio.ByteBuffer;
 
-/* compiled from: r8-map-id-f62e236920763c998eb624a0ee24bec0d616b5d14d253ce5ce80e1d3a8d76c43 */
+/* compiled from: r8-map-id-a1fbd2bd6d1f506293aad2a8b3024b9d8b92e90e827b38a0958e3a1a37fff2c9 */
 /* loaded from: classes.dex */
 public final class dw7 {
-    public final Runnable a;
-    public final js b = new js();
-    public as4 c;
-    public final OnBackInvokedCallback d;
-    public OnBackInvokedDispatcher e;
-    public boolean f;
-    public boolean g;
+    public final boolean a;
+    public final boolean b;
+    public final boolean c;
+    public final boolean d;
+    public final boolean e;
+    public final int f;
+    public final int g;
+    public final boolean h;
 
-    public dw7(Runnable runnable) {
-        OnBackInvokedCallback a;
-        this.a = runnable;
-        int i = Build.VERSION.SDK_INT;
-        if (i >= 33) {
-            if (i >= 34) {
-                a = aw7.a.a(new wv7(this, (byte) 0), new wv7(this, (byte) 1), new xv7(this, (byte) 0), new xv7(this, (byte) 1));
-            } else {
-                a = yv7.a.a(new xv7(this, (byte) 2));
-            }
-            this.d = a;
-        }
-    }
-
-    /* JADX WARN: Multi-variable type inference failed */
-    /* JADX WARN: Type inference failed for: r2v6 */
-    /* JADX WARN: Type inference failed for: r2v7 */
-    /* JADX WARN: Type inference failed for: r2v8, types: [java.lang.Object] */
-    public final void a() {
-        as4 as4Var;
-        as4 as4Var2 = this.c;
-        if (as4Var2 == null) {
-            js jsVar = this.b;
-            ListIterator listIterator = jsVar.listIterator(jsVar.c);
-            while (true) {
-                if (listIterator.hasPrevious()) {
-                    as4Var = listIterator.previous();
-                    if (((as4) as4Var).a) {
-                        break;
+    public dw7(cw7 cw7Var) {
+        boolean z;
+        boolean e;
+        byte b;
+        byte b2;
+        byte b3;
+        byte b4 = cw7Var.a;
+        ByteBuffer byteBuffer = cw7Var.b;
+        boolean z2 = true;
+        w2f.f(b4 == 1);
+        int remaining = byteBuffer.remaining();
+        byte[] bArr = new byte[remaining];
+        byteBuffer.asReadOnlyBuffer().get(bArr);
+        ze1 ze1Var = new ze1(remaining, bArr);
+        this.g = ze1Var.f(3);
+        ze1Var.m();
+        boolean e2 = ze1Var.e();
+        this.a = e2;
+        if (e2) {
+            ze1Var.f(5);
+            this.b = false;
+            this.h = false;
+        } else {
+            if (ze1Var.e()) {
+                ze1Var.n(64);
+                if (ze1Var.e()) {
+                    int i = 0;
+                    while (!ze1Var.e()) {
+                        i++;
                     }
-                } else {
-                    as4Var = 0;
-                    break;
+                    if (i < 32) {
+                        ze1Var.n(i);
+                    }
                 }
-            }
-            as4Var2 = as4Var;
-        }
-        this.c = null;
-        if (as4Var2 == null) {
-            this.a.run();
-            return;
-        }
-        is4 is4Var = as4Var2.d;
-        if (is4.K(3)) {
-            Log.d("FragmentManager", "handleOnBackPressed. PREDICTIVE_BACK = true fragment manager " + is4Var);
-        }
-        as4 as4Var3 = is4Var.j;
-        ArrayList arrayList = is4Var.n;
-        is4Var.i = true;
-        is4Var.A(true);
-        int i = 0;
-        is4Var.i = false;
-        if (is4Var.h == null) {
-            if (as4Var3.a) {
-                if (is4.K(3)) {
-                    Log.d("FragmentManager", "Calling popBackStackImmediate via onBackPressed callback");
+                boolean e3 = ze1Var.e();
+                this.b = e3;
+                if (e3) {
+                    ze1Var.n(47);
                 }
-                is4Var.S();
-                return;
             } else {
-                if (is4.K(3)) {
-                    Log.d("FragmentManager", "Calling onBackPressed via onBackPressed callback");
+                this.b = false;
+            }
+            this.h = ze1Var.e();
+            int f = ze1Var.f(5);
+            for (int i2 = 0; i2 <= f; i2++) {
+                ze1Var.n(12);
+                if (i2 == 0) {
+                    if (ze1Var.f(5) > 7) {
+                        ze1Var.e();
+                    }
+                } else if (ze1Var.f(5) > 7) {
+                    ze1Var.m();
                 }
-                is4Var.g.a();
-                return;
-            }
-        }
-        if (!arrayList.isEmpty()) {
-            LinkedHashSet linkedHashSet = new LinkedHashSet(is4.F(is4Var.h));
-            int size = arrayList.size();
-            int i2 = 0;
-            while (i2 < size) {
-                Object obj = arrayList.get(i2);
-                i2++;
-                if (obj != null) {
-                    nic.d();
-                    return;
+                if (this.b) {
+                    ze1Var.m();
                 }
-                Iterator it = linkedHashSet.iterator();
-                if (it.hasNext()) {
-                    throw null;
+                if (this.h && ze1Var.e()) {
+                    if (i2 == 0) {
+                        ze1Var.f(4);
+                    } else {
+                        ze1Var.n(4);
+                    }
                 }
             }
         }
-        ArrayList arrayList2 = is4Var.h.a;
-        int size2 = arrayList2.size();
-        int i3 = 0;
-        while (i3 < size2) {
-            Object obj2 = arrayList2.get(i3);
-            i3++;
-            fr4 fr4Var = ((ys4) obj2).b;
-            if (fr4Var != null) {
-                fr4Var.y = false;
-            }
+        int f2 = ze1Var.f(4);
+        int f3 = ze1Var.f(4);
+        ze1Var.n(f2 + 1);
+        ze1Var.n(f3 + 1);
+        if (this.a) {
+            this.c = false;
+            z = false;
+        } else {
+            z = ze1Var.e();
+            this.c = z;
         }
-        Iterator it2 = is4Var.f(0, 1, new ArrayList(Collections.singletonList(is4Var.h))).iterator();
-        while (it2.hasNext()) {
-            zd3 zd3Var = (zd3) it2.next();
-            ArrayList arrayList3 = zd3Var.c;
-            if (is4.K(3)) {
-                Log.d("FragmentManager", "SpecialEffectsController: Completing Back ");
-            }
-            zd3Var.d(arrayList3);
-            ArrayList arrayList4 = new ArrayList();
-            int size3 = arrayList3.size();
-            int i4 = 0;
-            while (i4 < size3) {
-                Object obj3 = arrayList3.get(i4);
-                i4++;
-                ((pta) obj3).getClass();
-                bn2.d(null, arrayList4);
-            }
-            List k = vm2.k(vm2.m(arrayList4));
-            int size4 = k.size();
-            for (int i5 = 0; i5 < size4; i5++) {
-                ((ota) k.get(i5)).a(zd3Var.a);
-            }
-            int size5 = arrayList3.size();
-            for (int i6 = 0; i6 < size5; i6++) {
-                ((pta) arrayList3.get(i6)).getClass();
-            }
-            List k2 = vm2.k(arrayList3);
-            if (k2.size() > 0) {
-                ((pta) k2.get(0)).getClass();
-                throw null;
-            }
-        }
-        ArrayList arrayList5 = is4Var.h.a;
-        int size6 = arrayList5.size();
-        while (i < size6) {
-            Object obj4 = arrayList5.get(i);
-            i++;
-            fr4 fr4Var2 = ((ys4) obj4).b;
-            if (fr4Var2 != null && fr4Var2.W == null) {
-                is4Var.g(fr4Var2).j();
-            }
-        }
-        is4Var.h = null;
-        is4Var.h0();
-        if (is4.K(3)) {
-            Log.d("FragmentManager", "Op is being set to null");
-            Log.d("FragmentManager", "OnBackPressedCallback enabled=" + as4Var3.a + " for  FragmentManager " + is4Var);
-        }
-    }
-
-    public final void b(boolean z) {
-        OnBackInvokedCallback onBackInvokedCallback;
-        OnBackInvokedDispatcher onBackInvokedDispatcher = this.e;
-        if (onBackInvokedDispatcher == null || (onBackInvokedCallback = this.d) == null) {
-            return;
-        }
-        boolean z2 = this.f;
-        yv7 yv7Var = yv7.a;
         if (z) {
-            if (z2) {
-                return;
+            ze1Var.n(4);
+            ze1Var.n(3);
+        }
+        ze1Var.n(3);
+        if (this.a) {
+            this.e = true;
+            this.d = true;
+            this.f = 0;
+        } else {
+            ze1Var.n(4);
+            boolean e4 = ze1Var.e();
+            if (e4) {
+                ze1Var.n(2);
             }
-            yv7Var.b(onBackInvokedDispatcher, 0, onBackInvokedCallback);
-            this.f = true;
-            return;
-        }
-        if (z2) {
-            yv7Var.c(onBackInvokedDispatcher, onBackInvokedCallback);
-            this.f = false;
-        }
-    }
-
-    public final void c() {
-        boolean z = this.g;
-        boolean z2 = false;
-        js jsVar = this.b;
-        if (jsVar == null || !jsVar.isEmpty()) {
-            Iterator it = jsVar.iterator();
-            while (true) {
-                if (!it.hasNext()) {
-                    break;
-                } else if (((as4) it.next()).a) {
-                    z2 = true;
-                    break;
-                }
+            if (ze1Var.e()) {
+                this.d = true;
+                e = true;
+            } else {
+                e = ze1Var.e();
+                this.d = e;
+            }
+            if (!e) {
+                this.e = true;
+            } else if (ze1Var.e()) {
+                this.e = true;
+            } else {
+                this.e = ze1Var.e();
+            }
+            if (e4) {
+                this.f = ze1Var.f(3) + 1;
+            } else {
+                this.f = 0;
             }
         }
-        this.g = z2;
-        if (z2 == z || Build.VERSION.SDK_INT < 33) {
-            return;
+        ze1Var.n(3);
+        boolean e5 = (this.g == 2 && ze1Var.e()) ? ze1Var.e() : false;
+        boolean e6 = this.g != 1 ? ze1Var.e() : false;
+        if (ze1Var.e()) {
+            b2 = (byte) ze1Var.f(8);
+            b3 = (byte) ze1Var.f(8);
+            b = (byte) ze1Var.f(8);
+        } else {
+            b = 0;
+            b2 = 0;
+            b3 = 0;
         }
-        b(z2);
+        if (e6) {
+            ze1Var.m();
+        } else if (b2 != 1 || b3 != 13 || b != 0) {
+            ze1Var.m();
+            int i3 = this.g;
+            if (i3 == 0) {
+                r1 = true;
+            } else if (i3 == 1) {
+                z2 = false;
+            } else if (e5) {
+                boolean e7 = ze1Var.e();
+                z2 = e7 ? ze1Var.e() : false;
+                r1 = e7;
+            } else {
+                z2 = false;
+                r1 = true;
+            }
+            if (r1 && z2) {
+                ze1Var.f(2);
+            }
+        }
+        ze1Var.m();
     }
 }

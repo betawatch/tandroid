@@ -4,14 +4,14 @@ import java.net.HttpURLConnection;
 import java.net.URL;
 import java.net.URLConnection;
 
-/* compiled from: r8-map-id-f62e236920763c998eb624a0ee24bec0d616b5d14d253ce5ce80e1d3a8d76c43 */
+/* compiled from: r8-map-id-a1fbd2bd6d1f506293aad2a8b3024b9d8b92e90e827b38a0958e3a1a37fff2c9 */
 /* loaded from: classes.dex */
 public final class zzii {
-    private final j56 zza;
+    private final e66 zza;
 
     public zzii() {
         int i = zzby.zza;
-        this.zza = yxe.b(zzih.zza);
+        this.zza = wye.b(zzih.zza);
     }
 
     public final HttpURLConnection zza(String str) {

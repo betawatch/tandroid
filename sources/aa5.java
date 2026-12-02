@@ -1,49 +1,38 @@
 // default package
 
-import android.graphics.Canvas;
-import android.view.View;
-import androidx.recyclerview.widget.RecyclerView;
-import org.telegram.ui.LaunchActivity;
+import org.telegram.tgnet.TLRPC;
 
-/* compiled from: r8-map-id-f62e236920763c998eb624a0ee24bec0d616b5d14d253ce5ce80e1d3a8d76c43 */
+/* compiled from: r8-map-id-a1fbd2bd6d1f506293aad2a8b3024b9d8b92e90e827b38a0958e3a1a37fff2c9 */
 /* loaded from: classes2.dex */
-public final class aa5 extends ub9 {
-    public final /* synthetic */ jc5 f3;
+public final /* synthetic */ class aa5 implements jic {
+    public final /* synthetic */ byte a;
+    public final /* synthetic */ ed5 b;
 
-    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
-    public aa5(jc5 jc5Var, LaunchActivity launchActivity) {
-        super(launchActivity, null);
-        this.f3 = jc5Var;
+    public /* synthetic */ aa5(ed5 ed5Var, byte b) {
+        this.a = b;
+        this.b = ed5Var;
     }
 
-    @Override // ub9, androidx.recyclerview.widget.RecyclerView, android.view.ViewGroup
-    public final boolean drawChild(Canvas canvas, View view, long j) {
-        oc5 oc5Var = (oc5) view;
-        jc5 jc5Var = this.f3;
-        rb5 rb5Var = jc5Var.F1;
-        ea5 ea5Var = jc5Var.P3;
-        if (ea5Var.r == null && !jc5Var.z4.k()) {
-            oc5Var.setAlpha(1.0f);
-            oc5Var.setTranslationX(0.0f);
-            oc5Var.setTranslationY(0.0f);
+    @Override // jic
+    public final void a(Object obj, Object obj2) {
+        byte b = this.a;
+        ed5 ed5Var = this.b;
+        TLRPC.Updates updates = (TLRPC.Updates) obj;
+        switch (b) {
+            case 0:
+                if (updates != null) {
+                    zg7.s1(ed5Var.j1.a).X3(updates, false);
+                } else {
+                    ed5Var.getClass();
+                }
+                ol.d3(new r95(ed5Var, (byte) 8));
+                break;
+            default:
+                if (updates != null) {
+                    zg7.s1(ed5Var.j1.a).X3(updates, false);
+                    break;
+                }
+                break;
         }
-        aa5 aa5Var = jc5Var.a4;
-        oc5Var.getClass();
-        aa5Var.getClass();
-        if (RecyclerView.S(oc5Var) == -1 && oc5Var.getRenderer() != null) {
-            return true;
-        }
-        if (oc5Var.getTranslationY() == 0.0f || oc5Var.getRenderer() == null || oc5Var.getRenderer().c == null) {
-            return super.drawChild(canvas, view, j);
-        }
-        float top = rb5Var.getTop() - getTop();
-        float measuredHeight = rb5Var.getMeasuredHeight() + top;
-        float f = ea5Var.c;
-        canvas.save();
-        float f2 = 1.0f - f;
-        canvas.clipRect(0.0f, top * f2, getMeasuredWidth(), (getMeasuredHeight() * f) + (measuredHeight * f2));
-        boolean drawChild = super.drawChild(canvas, view, j);
-        canvas.restore();
-        return drawChild;
     }
 }

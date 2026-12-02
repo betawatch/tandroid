@@ -1,32 +1,26 @@
 // default package
 
-import android.animation.Animator;
-import android.animation.AnimatorListenerAdapter;
+import android.content.Context;
 
-/* compiled from: r8-map-id-f62e236920763c998eb624a0ee24bec0d616b5d14d253ce5ce80e1d3a8d76c43 */
+/* compiled from: r8-map-id-a1fbd2bd6d1f506293aad2a8b3024b9d8b92e90e827b38a0958e3a1a37fff2c9 */
 /* loaded from: classes2.dex */
-public final class jsc extends AnimatorListenerAdapter {
-    public final /* synthetic */ byte a;
-    public final /* synthetic */ lsc b;
+public final class jsc extends zsb {
+    public final /* synthetic */ ksc M;
 
-    public /* synthetic */ jsc(lsc lscVar, byte b) {
-        this.a = b;
-        this.b = lscVar;
+    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
+    public jsc(ksc kscVar, Context context) {
+        super(context);
+        this.M = kscVar;
     }
 
-    @Override // android.animation.AnimatorListenerAdapter, android.animation.Animator.AnimatorListener
-    public final void onAnimationEnd(Animator animator) {
-        byte b = this.a;
-        lsc lscVar = this.b;
-        switch (b) {
-            case 0:
-                lscVar.r = 0;
-                lscVar.invalidate();
-                break;
-            default:
-                lscVar.s = 0;
-                lscVar.invalidate();
-                break;
-        }
+    @Override // zsb, org.webrtc.RendererCommon.RendererEvents
+    public final void onFirstFrameRendered() {
+        super.onFirstFrameRendered();
+        this.M.b();
+    }
+
+    @Override // android.view.TextureView, android.view.View
+    public final void onSizeChanged(int i, int i2, int i3, int i4) {
+        super.onSizeChanged(i, i2, i3, i4);
     }
 }

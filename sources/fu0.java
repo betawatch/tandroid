@@ -1,91 +1,57 @@
 // default package
 
+import java.util.ArrayList;
 import org.telegram.tgnet.ConnectionsManager;
-import org.telegram.tgnet.TLRPC;
-import org.telegram.tgnet.tl.TL_bots;
-import org.telegram.ui.ActionBar.e;
-import org.telegram.ui.LaunchActivity;
-import org.telegram.ui.TwoStepVerificationActivity;
+import org.telegram.tgnet.tl.TL_payments;
 
-/* compiled from: r8-map-id-f62e236920763c998eb624a0ee24bec0d616b5d14d253ce5ce80e1d3a8d76c43 */
+/* compiled from: r8-map-id-a1fbd2bd6d1f506293aad2a8b3024b9d8b92e90e827b38a0958e3a1a37fff2c9 */
 /* loaded from: classes2.dex */
-public final /* synthetic */ class fu0 implements ed {
-    public final /* synthetic */ byte a = 1;
-    public final /* synthetic */ long b;
-    public final /* synthetic */ int c;
-    public final /* synthetic */ long d;
-    public final /* synthetic */ Object e;
-    public final /* synthetic */ Object f;
+public final class fu0 {
+    public final int a;
+    public final long b;
+    public int c;
+    public boolean d;
+    public final ArrayList e = new ArrayList();
+    public long f;
+    public boolean g;
+    public boolean h;
+    public int i;
 
-    public /* synthetic */ fu0(long j, uwa uwaVar, int i, long j2, x36 x36Var) {
+    public fu0(int i, long j) {
+        this.g = false;
+        this.h = false;
+        this.a = i;
         this.b = j;
-        this.e = uwaVar;
-        this.c = i;
-        this.d = j2;
-        this.f = x36Var;
-    }
-
-    @Override // ed
-    public final void r(hd hdVar, int i) {
-        byte b = this.a;
-        Object obj = this.f;
-        Object obj2 = this.e;
-        switch (b) {
-            case 0:
-                boolean[] zArr = (boolean[]) obj2;
-                cu0 cu0Var = (cu0) obj;
-                if (!zArr[0]) {
-                    zArr[0] = true;
-                    TL_bots.setCustomVerification setcustomverification = new TL_bots.setCustomVerification();
-                    setcustomverification.enabled = false;
-                    setcustomverification.flags |= 1;
-                    int i2 = this.c;
-                    setcustomverification.bot = fg7.s1(i2).o1(this.b);
-                    setcustomverification.peer = fg7.s1(i2).j1(this.d);
-                    ConnectionsManager.getInstance(i2).sendRequest(setcustomverification, new pl(zArr, cu0Var, (byte) 7));
-                    break;
-                }
-                break;
-            default:
-                final uwa uwaVar = (uwa) obj2;
-                final x36 x36Var = (x36) obj;
-                final e S = LaunchActivity.S();
-                if (S != null) {
-                    final TwoStepVerificationActivity twoStepVerificationActivity = new TwoStepVerificationActivity();
-                    final long j = this.b;
-                    final int i3 = this.c;
-                    final long j2 = this.d;
-                    gcc gccVar = new gcc() { // from class: k45
-                        @Override // gcc
-                        public final void g(TLRPC.TL_inputCheckPasswordSRP tL_inputCheckPasswordSRP) {
-                            uwa uwaVar2 = uwaVar;
-                            int i4 = i3;
-                            long j3 = j2;
-                            e eVar = e.this;
-                            hz hzVar = new hz(uwaVar2, i4, j3, eVar, x36Var, (byte) 4);
-                            int currentAccount = eVar.getCurrentAccount();
-                            boolean[] zArr2 = o45.a;
-                            if (zArr2[currentAccount]) {
-                                return;
-                            }
-                            zArr2[currentAccount] = true;
-                            o45.b(eVar, j, tL_inputCheckPasswordSRP, twoStepVerificationActivity, null, hzVar);
-                        }
-                    };
-                    twoStepVerificationActivity.a0 = (byte) 1;
-                    twoStepVerificationActivity.c0 = gccVar;
-                    twoStepVerificationActivity.x0(new e45(S, twoStepVerificationActivity, (byte) 1));
-                    break;
-                }
-                break;
+        if (System.currentTimeMillis() - this.f > 900000) {
+            this.c = 0;
+            this.h = false;
+            this.d = false;
+            if (this.i != 0) {
+                ConnectionsManager.getInstance(i).cancelRequest(this.i, true);
+                this.i = 0;
+            }
+            this.g = false;
+            a();
         }
     }
 
-    public /* synthetic */ fu0(boolean[] zArr, int i, long j, long j2, cu0 cu0Var) {
-        this.e = zArr;
-        this.c = i;
-        this.b = j;
-        this.d = j2;
-        this.f = cu0Var;
+    public final void a() {
+        if (this.g || this.h || this.d) {
+            return;
+        }
+        this.f = System.currentTimeMillis();
+        this.g = true;
+        TL_payments.getConnectedStarRefBots getconnectedstarrefbots = new TL_payments.getConnectedStarRefBots();
+        int i = this.a;
+        getconnectedstarrefbots.peer = zg7.s1(i).j1(this.b);
+        getconnectedstarrefbots.limit = 20;
+        ArrayList arrayList = this.e;
+        if (!arrayList.isEmpty()) {
+            TL_payments.connectedBotStarRef connectedbotstarref = (TL_payments.connectedBotStarRef) z00.g(1, arrayList);
+            getconnectedstarrefbots.flags |= 4;
+            getconnectedstarrefbots.offset_date = connectedbotstarref.date;
+            getconnectedstarrefbots.offset_link = connectedbotstarref.url;
+        }
+        this.i = ConnectionsManager.getInstance(i).sendRequest(getconnectedstarrefbots, new ff(this, (byte) 6));
     }
 }

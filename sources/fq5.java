@@ -1,14 +1,34 @@
 // default package
 
-import java.util.ArrayList;
-import org.telegram.tgnet.TLRPC;
+import java.util.Arrays;
 
-/* compiled from: r8-map-id-f62e236920763c998eb624a0ee24bec0d616b5d14d253ce5ce80e1d3a8d76c43 */
+/* compiled from: r8-map-id-a1fbd2bd6d1f506293aad2a8b3024b9d8b92e90e827b38a0958e3a1a37fff2c9 */
 /* loaded from: classes.dex */
 public final class fq5 {
-    public TLRPC.Document a;
-    public String b;
-    public ArrayList c;
-    public ArrayList d;
-    public boolean e;
+    public static final fq5 b;
+    public final float a;
+
+    static {
+        pn4 pn4Var = new pn4();
+        pn4Var.a = 0.5f;
+        b = new fq5(pn4Var);
+    }
+
+    public fq5(pn4 pn4Var) {
+        this.a = pn4Var.a;
+    }
+
+    public final boolean equals(Object obj) {
+        if (obj == this) {
+            return true;
+        }
+        if (obj instanceof fq5) {
+            return fq5.class.equals(fq5.class) && Float.compare(this.a, ((fq5) obj).a) == 0 && q1f.a(null, null);
+        }
+        return false;
+    }
+
+    public final int hashCode() {
+        return Arrays.hashCode(new Object[]{fq5.class, Float.valueOf(this.a), null});
+    }
 }

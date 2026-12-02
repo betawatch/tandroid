@@ -1,22 +1,23 @@
 // default package
 
-/* compiled from: r8-map-id-f62e236920763c998eb624a0ee24bec0d616b5d14d253ce5ce80e1d3a8d76c43 */
+/* compiled from: r8-map-id-a1fbd2bd6d1f506293aad2a8b3024b9d8b92e90e827b38a0958e3a1a37fff2c9 */
 /* loaded from: classes.dex */
-public final class zl6 {
-    public short a;
+public final class zl6 implements d16 {
+    public static final zl6 a = new zl6();
+    public static final vr8 b = new vr8("kotlin.Long", ur8.e);
 
-    public final void a(byte b) {
-        int i = 128;
-        do {
-            short s = this.a;
-            boolean z = (32768 & s) == 0;
-            short s2 = (short) (s << 1);
-            if (z ^ ((b & i) == 0)) {
-                this.a = (short) (s2 ^ 32773);
-            } else {
-                this.a = s2;
-            }
-            i >>>= 1;
-        } while (i != 0);
+    @Override // d16
+    public final void b(z30 z30Var, Object obj) {
+        z30Var.e(((Number) obj).longValue());
+    }
+
+    @Override // d16
+    public final Object c(qrf qrfVar) {
+        return Long.valueOf(qrfVar.g());
+    }
+
+    @Override // d16
+    public final bea d() {
+        return b;
     }
 }

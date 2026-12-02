@@ -1,29 +1,55 @@
 // default package
 
-import java.util.List;
+import android.os.Bundle;
+import j$.util.Objects;
 
-/* compiled from: r8-map-id-f62e236920763c998eb624a0ee24bec0d616b5d14d253ce5ce80e1d3a8d76c43 */
+/* compiled from: r8-map-id-a1fbd2bd6d1f506293aad2a8b3024b9d8b92e90e827b38a0958e3a1a37fff2c9 */
 /* loaded from: classes.dex */
-public final class pj5 extends bh0 {
-    public final List d;
-    public final long e;
+public final class pj5 extends c89 {
+    public static final String d;
+    public static final String e;
+    public final boolean b;
+    public final boolean c;
 
-    public pj5(long j, List list) {
-        super(0L, list.size() - 1);
-        this.e = j;
-        this.d = list;
+    static {
+        String str = hic.a;
+        d = "1";
+        e = "2";
     }
 
-    @Override // lp6
-    public final long a() {
-        b();
-        return this.e + ((dk5) this.d.get((int) this.c)).e;
+    public pj5() {
+        this.b = false;
+        this.c = false;
     }
 
-    @Override // lp6
-    public final long i() {
-        b();
-        dk5 dk5Var = (dk5) this.d.get((int) this.c);
-        return this.e + dk5Var.e + dk5Var.c;
+    @Override // c89
+    public final boolean b() {
+        return this.b;
+    }
+
+    @Override // c89
+    public final Bundle c() {
+        Bundle bundle = new Bundle();
+        bundle.putInt(c89.a, 0);
+        bundle.putBoolean(d, this.b);
+        bundle.putBoolean(e, this.c);
+        return bundle;
+    }
+
+    public final boolean equals(Object obj) {
+        if (!(obj instanceof pj5)) {
+            return false;
+        }
+        pj5 pj5Var = (pj5) obj;
+        return this.c == pj5Var.c && this.b == pj5Var.b;
+    }
+
+    public final int hashCode() {
+        return Objects.hash(Boolean.valueOf(this.b), Boolean.valueOf(this.c));
+    }
+
+    public pj5(boolean z) {
+        this.b = true;
+        this.c = z;
     }
 }

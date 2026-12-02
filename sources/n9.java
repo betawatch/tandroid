@@ -6,14 +6,14 @@ import android.text.TextUtils;
 import java.util.Arrays;
 import java.util.HashSet;
 
-/* compiled from: r8-map-id-f62e236920763c998eb624a0ee24bec0d616b5d14d253ce5ce80e1d3a8d76c43 */
+/* compiled from: r8-map-id-a1fbd2bd6d1f506293aad2a8b3024b9d8b92e90e827b38a0958e3a1a37fff2c9 */
 /* loaded from: classes.dex */
-public abstract class n9 extends qr {
+public abstract class n9 extends ds {
     public static void v(Activity activity, String[] strArr, int i) {
         HashSet hashSet = new HashSet();
         for (int i2 = 0; i2 < strArr.length; i2++) {
             if (TextUtils.isEmpty(strArr[i2])) {
-                te6.i(m00.k(new StringBuilder("Permission request for permissions "), Arrays.toString(strArr), " must not contain null or empty values"));
+                of6.i(z00.k(new StringBuilder("Permission request for permissions "), Arrays.toString(strArr), " must not contain null or empty values"));
                 return;
             }
             if (Build.VERSION.SDK_INT < 33 && TextUtils.equals(strArr[i2], "android.permission.POST_NOTIFICATIONS")) {

@@ -1,30 +1,24 @@
 // default package
 
-import android.view.View;
-import org.telegram.messenger.beta.R;
+import org.telegram.messenger.ImageReceiver;
+import org.telegram.ui.ActionBar.e;
 
-/* compiled from: r8-map-id-f62e236920763c998eb624a0ee24bec0d616b5d14d253ce5ce80e1d3a8d76c43 */
-/* loaded from: classes2.dex */
-public final /* synthetic */ class mz9 implements View.OnClickListener {
-    public final /* synthetic */ byte a;
-    public final /* synthetic */ rz9 b;
+/* compiled from: r8-map-id-a1fbd2bd6d1f506293aad2a8b3024b9d8b92e90e827b38a0958e3a1a37fff2c9 */
+/* loaded from: classes3.dex */
+public abstract class mz9 {
+    public final String a;
 
-    public /* synthetic */ mz9(rz9 rz9Var, byte b) {
-        this.a = b;
-        this.b = rz9Var;
+    public mz9(String str) {
+        this.a = str;
     }
 
-    @Override // android.view.View.OnClickListener
-    public final void onClick(View view) {
-        byte b = this.a;
-        rz9 rz9Var = this.b;
-        switch (b) {
-            case 0:
-                rz9Var.f.a(((Integer) view.getTag(R.id.index_tag)).intValue());
-                break;
-            default:
-                rz9Var.f.a(((Integer) view.getTag(R.id.index_tag)).intValue());
-                break;
-        }
+    public String a() {
+        return pf6.M0(2131743184, null);
     }
+
+    public abstract String b();
+
+    public abstract void c(e eVar);
+
+    public abstract void d(ImageReceiver imageReceiver);
 }

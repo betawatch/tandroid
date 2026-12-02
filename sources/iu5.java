@@ -1,57 +1,24 @@
 // default package
 
-import java.util.Iterator;
-
-/* compiled from: r8-map-id-f62e236920763c998eb624a0ee24bec0d616b5d14d253ce5ce80e1d3a8d76c43 */
+/* compiled from: r8-map-id-a1fbd2bd6d1f506293aad2a8b3024b9d8b92e90e827b38a0958e3a1a37fff2c9 */
 /* loaded from: classes.dex */
-public final class iu5 implements Iterable {
-    public static final iu5 d = new iu5(1, 0, 1);
-    public final int a;
-    public final int b;
-    public final int c;
+public final class iu5 {
+    public final /* synthetic */ byte a = 0;
+    public String b;
 
-    public iu5(int i, int i2, int i3) {
-        if (i3 == 0) {
-            te6.i("Step must be non-zero.");
-            throw null;
-        }
-        if (i3 == Integer.MIN_VALUE) {
-            te6.i("Step must be greater than Int.MIN_VALUE to avoid overflow on negation.");
-            throw null;
-        }
-        this.a = i;
-        this.b = e2f.a(i, i2, i3);
-        this.c = i3;
-    }
-
-    public final boolean equals(Object obj) {
-        if (!(obj instanceof iu5)) {
-            return false;
-        }
-        if (isEmpty() && ((iu5) obj).isEmpty()) {
-            return true;
-        }
-        iu5 iu5Var = (iu5) obj;
-        return this.a == iu5Var.a && this.b == iu5Var.b;
-    }
-
-    public final int hashCode() {
-        if (isEmpty()) {
-            return -1;
-        }
-        return (this.a * 31) + this.b;
-    }
-
-    public final boolean isEmpty() {
-        return this.a > this.b;
-    }
-
-    @Override // java.lang.Iterable
-    public final Iterator iterator() {
-        return new hu5(this.a, this.b, this.c);
+    public iu5(String str) {
+        this.b = str;
     }
 
     public final String toString() {
-        return this.a + ".." + this.b;
+        switch (this.a) {
+            case 1:
+                return "<" + this.b + '>';
+            default:
+                return super.toString();
+        }
+    }
+
+    public /* synthetic */ iu5() {
     }
 }

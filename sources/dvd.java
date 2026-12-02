@@ -1,19 +1,90 @@
 // default package
 
-/* compiled from: r8-map-id-f62e236920763c998eb624a0ee24bec0d616b5d14d253ce5ce80e1d3a8d76c43 */
+import java.security.AccessController;
+import java.security.PrivilegedActionException;
+import sun.misc.Unsafe;
+
+/* compiled from: r8-map-id-a1fbd2bd6d1f506293aad2a8b3024b9d8b92e90e827b38a0958e3a1a37fff2c9 */
 /* loaded from: classes.dex */
-public final class dvd implements hv7 {
-    public static final dvd a = new dvd();
+public final class dvd extends lcf {
+    public static final Unsafe a;
+    public static final long b;
+    public static final long c;
+    public static final long d;
+    public static final long e;
+    public static final long f;
 
     static {
-        psb.z(psb.o(shd.class, psb.s(psb.o(shd.class, psb.s(psb.o(shd.class, new pgd(1)), 2)), 3)));
+        Unsafe unsafe;
+        try {
+            try {
+                unsafe = Unsafe.getUnsafe();
+            } catch (SecurityException unused) {
+                unsafe = (Unsafe) AccessController.doPrivileged(new r2((byte) 2));
+            }
+            try {
+                c = unsafe.objectFieldOffset(kvd.class.getDeclaredField("c"));
+                b = unsafe.objectFieldOffset(kvd.class.getDeclaredField("b"));
+                d = unsafe.objectFieldOffset(kvd.class.getDeclaredField("a"));
+                e = unsafe.objectFieldOffset(evd.class.getDeclaredField("a"));
+                f = unsafe.objectFieldOffset(evd.class.getDeclaredField("b"));
+                a = unsafe;
+            } catch (NoSuchFieldException e2) {
+                knb.h(e2);
+            }
+        } catch (PrivilegedActionException e3) {
+            rkc.f("Could not initialize intrinsics", e3.getCause());
+        }
     }
 
-    @Override // t44
-    public final /* synthetic */ void a(Object obj, Object obj2) {
-        if (obj != null) {
-            throw new ClassCastException();
-        }
-        throw null;
+    @Override // lcf
+    public final wud a(c0e c0eVar) {
+        wud wudVar;
+        wud wudVar2 = wud.d;
+        do {
+            wudVar = c0eVar.b;
+            if (wudVar2 == wudVar) {
+                break;
+            }
+        } while (!e(c0eVar, wudVar, wudVar2));
+        return wudVar;
+    }
+
+    @Override // lcf
+    public final evd b(c0e c0eVar) {
+        evd evdVar;
+        evd evdVar2 = evd.c;
+        do {
+            evdVar = c0eVar.c;
+            if (evdVar2 == evdVar) {
+                break;
+            }
+        } while (!g(c0eVar, evdVar, evdVar2));
+        return evdVar;
+    }
+
+    @Override // lcf
+    public final void c(evd evdVar, evd evdVar2) {
+        a.putObject(evdVar, f, evdVar2);
+    }
+
+    @Override // lcf
+    public final void d(evd evdVar, Thread thread) {
+        a.putObject(evdVar, e, thread);
+    }
+
+    @Override // lcf
+    public final boolean e(c0e c0eVar, wud wudVar, wud wudVar2) {
+        return pcf.a(a, c0eVar, b, wudVar, wudVar2);
+    }
+
+    @Override // lcf
+    public final boolean f(kvd kvdVar, Object obj, Object obj2) {
+        return pcf.a(a, kvdVar, d, obj, obj2);
+    }
+
+    @Override // lcf
+    public final boolean g(kvd kvdVar, evd evdVar, evd evdVar2) {
+        return pcf.a(a, kvdVar, c, evdVar, evdVar2);
     }
 }

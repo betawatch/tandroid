@@ -1,10 +1,38 @@
 // default package
 
-/* compiled from: r8-map-id-f62e236920763c998eb624a0ee24bec0d616b5d14d253ce5ce80e1d3a8d76c43 */
-/* loaded from: classes3.dex */
-public final class z1c {
-    public int a;
-    public int b;
-    public byte[] c;
-    public int[] d;
+/* compiled from: r8-map-id-a1fbd2bd6d1f506293aad2a8b3024b9d8b92e90e827b38a0958e3a1a37fff2c9 */
+/* loaded from: classes.dex */
+public enum z1c extends q2c {
+    public z1c() {
+        super("BeforeDoctypePublicIdentifier", 55);
+    }
+
+    @Override // q2c
+    public final void c(a0c a0cVar, jl1 jl1Var) {
+        char d = jl1Var.d();
+        if (d == '\t' || d == '\n' || d == '\f' || d == '\r' || d == ' ') {
+            return;
+        }
+        if (d == '\"') {
+            a0cVar.c = q2c.u0;
+            return;
+        }
+        if (d == '\'') {
+            a0cVar.c = q2c.v0;
+            return;
+        }
+        l0c l0cVar = q2c.a;
+        if (d == '>') {
+            a0cVar.m(this);
+            a0cVar.j();
+            a0cVar.c = l0cVar;
+        } else if (d != 65535) {
+            a0cVar.m(this);
+            a0cVar.c = q2c.D0;
+        } else {
+            a0cVar.l(this);
+            a0cVar.j();
+            a0cVar.c = l0cVar;
+        }
+    }
 }

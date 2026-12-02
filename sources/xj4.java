@@ -1,90 +1,36 @@
 // default package
 
-import android.content.res.Configuration;
-import android.content.res.Resources;
-import android.security.keystore.KeyGenParameterSpec;
-import java.security.InvalidAlgorithmParameterException;
-import java.security.KeyPairGenerator;
-import java.util.Iterator;
-import java.util.Locale;
-import org.telegram.messenger.a;
-import org.telegram.messenger.voip.OpusDred;
+import org.telegram.ui.ActionBar.e;
+import org.telegram.ui.FiltersSetupActivity;
+import org.telegram.ui.PremiumPreviewFragment;
 
-/* compiled from: r8-map-id-f62e236920763c998eb624a0ee24bec0d616b5d14d253ce5ce80e1d3a8d76c43 */
-/* loaded from: classes.dex */
+/* compiled from: r8-map-id-a1fbd2bd6d1f506293aad2a8b3024b9d8b92e90e827b38a0958e3a1a37fff2c9 */
+/* loaded from: classes2.dex */
 public final /* synthetic */ class xj4 implements Runnable {
     public final /* synthetic */ byte a;
-    public final /* synthetic */ boolean b;
+    public final /* synthetic */ FiltersSetupActivity b;
 
-    public /* synthetic */ xj4(byte b, boolean z) {
+    public /* synthetic */ xj4(FiltersSetupActivity filtersSetupActivity, byte b) {
         this.a = b;
-        this.b = z;
+        this.b = filtersSetupActivity;
     }
 
     @Override // java.lang.Runnable
     public final void run() {
         byte b = this.a;
-        byte b2 = 1;
-        boolean z = this.b;
+        FiltersSetupActivity filtersSetupActivity = this.b;
         switch (b) {
             case 0:
-                KeyPairGenerator keyPairGenerator = fre.b;
-                if (keyPairGenerator == null) {
-                    try {
-                        keyPairGenerator = KeyPairGenerator.getInstance("RSA", "AndroidKeyStore");
-                        fre.b = keyPairGenerator;
-                    } catch (Exception e) {
-                        zd4.g(e, true);
-                        keyPairGenerator = null;
-                    }
-                }
-                if (keyPairGenerator != null) {
-                    try {
-                        Locale locale = Locale.getDefault();
-                        Locale locale2 = Locale.ENGLISH;
-                        Locale.setDefault(locale2);
-                        Resources resources = a.b.getResources();
-                        Configuration configuration = resources.getConfiguration();
-                        configuration.setLocale(locale2);
-                        resources.updateConfiguration(configuration, resources.getDisplayMetrics());
-                        keyPairGenerator.initialize(new KeyGenParameterSpec.Builder("tmessages_passcode", 3).setDigests("SHA-256", "SHA-512").setEncryptionPaddings("OAEPPadding").setUserAuthenticationRequired(true).build());
-                        keyPairGenerator.generateKeyPair();
-                        Locale.setDefault(locale);
-                        Resources resources2 = a.b.getResources();
-                        Configuration configuration2 = resources2.getConfiguration();
-                        configuration2.setLocale(locale);
-                        resources2.updateConfiguration(configuration2, resources2.getDisplayMetrics());
-                        gl.d3(new xj4(b2, z));
-                        break;
-                    } catch (InvalidAlgorithmParameterException e2) {
-                        zd4.g(e2, true);
-                        return;
-                    } catch (Exception e3) {
-                        if (e3.getClass().getName().equals("android.security.KeyStoreException")) {
-                            return;
-                        }
-                        zd4.g(e3, true);
-                        return;
-                    }
-                }
+                filtersSetupActivity.presentFragment(new PremiumPreviewFragment(0, "settings"));
                 break;
             case 1:
-                or7.e().k(or7.Q1, Boolean.valueOf(z));
+                filtersSetupActivity.a.j1(new iw3(filtersSetupActivity, (byte) 20));
                 break;
             case 2:
-                Iterator it = mb6.n.iterator();
-                while (it.hasNext()) {
-                    vhc vhcVar = (vhc) it.next();
-                    if (vhcVar != null) {
-                        vhcVar.a(Boolean.valueOf(z));
-                    }
-                }
-                break;
-            case 3:
-                OpusDred.lambda$loadDocument$9(z);
+                filtersSetupActivity.showDialog(new dq8((e) filtersSetupActivity, 9, true));
                 break;
             default:
-                or7.e().k(or7.q4, Boolean.FALSE, Boolean.valueOf(z));
+                filtersSetupActivity.getMessagesController().j3(true, null);
                 break;
         }
     }

@@ -1,33 +1,52 @@
 // default package
 
-import org.telegram.tgnet.TLRPC;
+import android.content.Context;
+import android.widget.LinearLayout;
+import java.util.HashSet;
 
-/* compiled from: r8-map-id-f62e236920763c998eb624a0ee24bec0d616b5d14d253ce5ce80e1d3a8d76c43 */
-/* loaded from: classes.dex */
-public final /* synthetic */ class fha implements vhc {
-    public final /* synthetic */ byte a;
-    public final /* synthetic */ ku0 b;
-    public final /* synthetic */ TLRPC.Document c;
+/* compiled from: r8-map-id-a1fbd2bd6d1f506293aad2a8b3024b9d8b92e90e827b38a0958e3a1a37fff2c9 */
+/* loaded from: classes2.dex */
+public final class fha extends LinearLayout implements ptb {
+    public final stb a;
+    public final na6 b;
+    public final na6 c;
+    public final a61 d;
+    public final a61 e;
 
-    public /* synthetic */ fha(ku0 ku0Var, TLRPC.Document document, byte b) {
-        this.a = b;
-        this.b = ku0Var;
-        this.c = document;
+    public fha(Context context, stb stbVar) {
+        super(context);
+        this.a = stbVar;
+        setOrientation(1);
+        int i = xtb.G6;
+        na6 a = u6f.a(context, 15.0f, i, true, stbVar);
+        this.b = a;
+        a.setGravity(17);
+        addView(a, tye.t(-1, -2, 55, 32, 20, 32, 0));
+        na6 a2 = u6f.a(context, 13.0f, i, false, stbVar);
+        this.c = a2;
+        a2.setGravity(17);
+        addView(a2, tye.s(-1, -2, 55, 32.0f, 9.33f, 32.0f, 0.0f));
+        LinearLayout linearLayout = new LinearLayout(context);
+        linearLayout.setOrientation(0);
+        a61 i2 = utb.i(24, stbVar, context, true);
+        this.d = i2;
+        a61 i3 = utb.i(24, stbVar, context, true);
+        this.e = i3;
+        linearLayout.addView(i2, tye.q(0, 42, 1.0f, es7.w1, 0, 0, 12, 0));
+        linearLayout.addView(i3, tye.q(0, 42, 1.0f, es7.w1, 0, 0, 0, 0));
+        addView(linearLayout, tye.t(-1, -2, 55, 24, 18, 24, 16));
     }
 
-    @Override // vhc
-    public final void a(Object obj) {
-        byte b = this.a;
-        TLRPC.Document document = this.c;
-        ku0 ku0Var = this.b;
-        String str = (String) obj;
-        switch (b) {
-            case 0:
-                ku0Var.a(str, document);
-                break;
-            default:
-                ku0Var.a(str, document);
-                break;
-        }
+    @Override // ptb
+    public final void addColorKeys(HashSet hashSet) {
+        hashSet.add(Integer.valueOf(xtb.G6));
+    }
+
+    @Override // ptb
+    public final void updateColors() {
+        int i = xtb.G6;
+        stb stbVar = this.a;
+        this.b.setTextColor(xtb.v0(i, stbVar));
+        this.c.setTextColor(xtb.v0(i, stbVar));
     }
 }

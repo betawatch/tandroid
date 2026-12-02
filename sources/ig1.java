@@ -1,88 +1,62 @@
 // default package
 
 import android.content.Context;
-import android.graphics.Canvas;
-import android.graphics.RectF;
-import android.os.SystemClock;
-import android.view.View;
+import android.view.KeyEvent;
+import android.view.MotionEvent;
+import org.telegram.ui.ActionBar.e;
 
-/* compiled from: r8-map-id-f62e236920763c998eb624a0ee24bec0d616b5d14d253ce5ce80e1d3a8d76c43 */
+/* compiled from: r8-map-id-a1fbd2bd6d1f506293aad2a8b3024b9d8b92e90e827b38a0958e3a1a37fff2c9 */
 /* loaded from: classes2.dex */
-public abstract class ig1 extends wra {
-    public final /* synthetic */ kg1 m0;
+public final class ig1 extends if2 {
+    public final /* synthetic */ byte s;
+    public final /* synthetic */ e w;
 
     /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
-    public ig1(kg1 kg1Var, Context context) {
-        super(context, null);
-        this.m0 = kg1Var;
+    public ig1(e eVar, Context context, byte b) {
+        super(context);
+        this.s = b;
+        this.w = eVar;
+        setOrientation(1);
     }
 
-    public final void X(Canvas canvas, RectF rectF) {
-        boolean z;
-        long uptimeMillis = SystemClock.uptimeMillis();
-        kg1 kg1Var = this.m0;
-        if (kg1Var.w.d1()) {
-            canvas.save();
-            canvas.clipRect(rectF);
-            drawChild(canvas, kg1Var.w, uptimeMillis);
-            canvas.restore();
-            return;
-        }
-        canvas.save();
-        canvas.clipRect(rectF);
-        canvas.translate(0.0f, kg1Var.w.getY());
-        kg1Var.w.getClass();
-        int i = 0;
-        while (true) {
-            int childCount = kg1Var.w.getChildCount();
-            eu euVar = kg1Var.w;
-            if (i >= childCount) {
-                euVar.getClass();
-                canvas.restore();
-                return;
-            }
-            View childAt = euVar.getChildAt(i);
-            RectF rectF2 = kg1Var.Q0;
-            if (rectF == null || kg1Var.w == null || childAt == null) {
-                z = false;
-            } else {
-                rectF2.set(childAt.getX(), kg1Var.w.getY() + childAt.getY(), childAt.getX() + childAt.getWidth(), kg1Var.w.getY() + childAt.getY() + childAt.getHeight());
-                z = !rectF2.intersect(rectF);
-            }
-            if (!z) {
-                if (childAt instanceof yc2) {
-                    canvas.save();
-                    canvas.translate(childAt.getX(), childAt.getY());
-                    yc2 yc2Var = (yc2) childAt;
-                    if (yc2Var.L0()) {
-                        canvas.save();
-                        canvas.translate(0.0f, yc2Var.W);
-                        yc2Var.M0(canvas, true, false);
-                        canvas.restore();
-                    }
-                    canvas.restore();
-                    kg1Var.w.drawChild(canvas, childAt, uptimeMillis);
-                    if (yc2Var.l2()) {
-                        canvas.save();
-                        canvas.translate(yc2Var.getX(), yc2Var.getY());
-                        yc2Var.i1(canvas);
-                        canvas.restore();
-                    }
-                } else {
-                    boolean z2 = childAt instanceof rl1;
-                    eu euVar2 = kg1Var.w;
-                    if (z2) {
-                        euVar2.drawChild(canvas, childAt, uptimeMillis);
-                        canvas.save();
-                        canvas.translate(childAt.getX(), childAt.getY());
-                        ((rl1) childAt).I(canvas);
-                        canvas.restore();
-                    } else {
-                        euVar2.drawChild(canvas, childAt, uptimeMillis);
-                    }
+    @Override // android.view.ViewGroup, android.view.View
+    public final boolean dispatchKeyEvent(KeyEvent keyEvent) {
+        jg1 jg1Var;
+        byte b = this.s;
+        e eVar = this.w;
+        switch (b) {
+            case 0:
+                if (keyEvent.getKeyCode() == 4 && keyEvent.getRepeatCount() == 0 && (jg1Var = ((xg1) eVar).H0) != null) {
+                    jg1Var.dismiss();
                 }
-            }
-            i++;
+                break;
+            default:
+                if (keyEvent.getKeyCode() == 4 && keyEvent.getRepeatCount() == 0) {
+                    ((bw1) eVar).M5(true);
+                }
+                break;
+        }
+        return super.dispatchKeyEvent(keyEvent);
+    }
+
+    @Override // android.view.ViewGroup, android.view.View
+    public final boolean dispatchTouchEvent(MotionEvent motionEvent) {
+        jg1 jg1Var;
+        byte b = this.s;
+        e eVar = this.w;
+        switch (b) {
+            case 0:
+                boolean dispatchTouchEvent = super.dispatchTouchEvent(motionEvent);
+                if (motionEvent.getAction() == 0 && !dispatchTouchEvent && (jg1Var = ((xg1) eVar).H0) != null) {
+                    jg1Var.dismiss();
+                }
+                return dispatchTouchEvent;
+            default:
+                boolean dispatchTouchEvent2 = super.dispatchTouchEvent(motionEvent);
+                if (motionEvent.getAction() == 0 && !dispatchTouchEvent2) {
+                    ((bw1) eVar).M5(true);
+                }
+                return dispatchTouchEvent2;
         }
     }
 }

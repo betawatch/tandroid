@@ -1,51 +1,76 @@
 // default package
 
-import org.json.JSONObject;
-import org.scilab.forge.jlatexmath.TeXSymbolParser;
+import android.webkit.PermissionRequest;
 
-/* compiled from: r8-map-id-f62e236920763c998eb624a0ee24bec0d616b5d14d253ce5ce80e1d3a8d76c43 */
+/* compiled from: r8-map-id-a1fbd2bd6d1f506293aad2a8b3024b9d8b92e90e827b38a0958e3a1a37fff2c9 */
 /* loaded from: classes3.dex */
-public final class zv0 {
-    public final String a;
-    public final String b;
-    public final int c;
+public final /* synthetic */ class zv0 implements lv2 {
+    public final /* synthetic */ byte a;
+    public final /* synthetic */ hw0 b;
+    public final /* synthetic */ PermissionRequest c;
+    public final /* synthetic */ String d;
 
-    /* JADX WARN: Failed to restore switch over string. Please report as a decompilation issue
-    java.lang.NullPointerException
-     */
-    public zv0(JSONObject jSONObject) {
-        this.c = -1;
-        this.a = jSONObject.getString("id");
-        String string = jSONObject.getString(TeXSymbolParser.TYPE_ATTR);
-        switch (string.hashCode()) {
-            case -1829997182:
-                if (string.equals("destructive")) {
-                    this.c = etb.q7;
+    public /* synthetic */ zv0(hw0 hw0Var, PermissionRequest permissionRequest, String str, byte b) {
+        this.a = b;
+        this.b = hw0Var;
+        this.c = permissionRequest;
+        this.d = str;
+    }
+
+    @Override // lv2
+    public final void accept(Object obj) {
+        byte b = this.a;
+        String str = this.d;
+        PermissionRequest permissionRequest = this.c;
+        hw0 hw0Var = this.b;
+        Boolean bool = (Boolean) obj;
+        switch (b) {
+            case 0:
+                if (hw0Var.a != null) {
+                    hw0Var.a = null;
+                    if (!bool.booleanValue()) {
+                        permissionRequest.deny();
+                        break;
+                    } else {
+                        zv0 zv0Var = new zv0(hw0Var, permissionRequest, str, (byte) 2);
+                        boolean z = ow0.R0;
+                        hw0Var.e.R.R(new String[]{"android.permission.RECORD_AUDIO"}, zv0Var);
+                        break;
+                    }
+                }
+                break;
+            case 1:
+                if (hw0Var.a != null) {
+                    hw0Var.a = null;
+                    if (!bool.booleanValue()) {
+                        permissionRequest.deny();
+                        break;
+                    } else {
+                        zv0 zv0Var2 = new zv0(hw0Var, permissionRequest, str, (byte) 3);
+                        boolean z2 = ow0.R0;
+                        hw0Var.e.R.R(new String[]{"android.permission.CAMERA"}, zv0Var2);
+                        break;
+                    }
+                }
+                break;
+            case 2:
+                if (!bool.booleanValue()) {
+                    permissionRequest.deny();
+                    break;
+                } else {
+                    permissionRequest.grant(new String[]{str});
+                    hw0Var.e.R.U = true;
                     break;
                 }
-                break;
-            case -1367724422:
-                if (string.equals("cancel")) {
-                    this.b = ue6.M0(2131752562, null);
-                    return;
+            default:
+                if (!bool.booleanValue()) {
+                    permissionRequest.deny();
+                    break;
+                } else {
+                    permissionRequest.grant(new String[]{str});
+                    hw0Var.e.R.U = true;
+                    break;
                 }
-                break;
-            case 3548:
-                if (string.equals("ok")) {
-                    this.b = ue6.M0(2131747545, null);
-                    return;
-                }
-                break;
-            case 94756344:
-                if (string.equals("close")) {
-                    this.b = ue6.M0(2131751998, null);
-                    return;
-                }
-                break;
-            case 1544803905:
-                string.equals("default");
-                break;
         }
-        this.b = jSONObject.getString("text");
     }
 }

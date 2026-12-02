@@ -1,92 +1,71 @@
 // default package
 
-import android.content.Context;
-import android.view.View;
-import java.util.ArrayList;
-import org.telegram.ui.ActionBar.e;
+import j$.util.Objects;
 
-/* compiled from: r8-map-id-f62e236920763c998eb624a0ee24bec0d616b5d14d253ce5ce80e1d3a8d76c43 */
+/* compiled from: r8-map-id-a1fbd2bd6d1f506293aad2a8b3024b9d8b92e90e827b38a0958e3a1a37fff2c9 */
 /* loaded from: classes2.dex */
-public final class t71 extends tnc {
-    public m8 a;
-    public final /* synthetic */ Context b;
-    public final /* synthetic */ j15 c;
-    public final /* synthetic */ e d;
-    public final /* synthetic */ xpa e;
-    public final /* synthetic */ i81 f;
+public final class t71 extends ka {
+    public final int c;
+    public String d;
+    public String e;
+    public int f;
+    public long g;
+    public int h;
+    public boolean i;
+    public boolean j;
 
-    public t71(i81 i81Var, Context context, j15 j15Var, e eVar, xpa xpaVar) {
-        this.f = i81Var;
-        this.b = context;
-        this.c = j15Var;
-        this.d = eVar;
-        this.e = xpaVar;
+    public t71(int i, String str) {
+        super(i, true);
+        this.c = -1;
+        this.d = str;
     }
 
-    @Override // tnc
-    public final void b(View view, int i, int i2) {
-        i81 i81Var = this.f;
-        ub9 a = i81Var.a(view);
-        ArrayList arrayList = i81Var.f;
-        a.setAdapter(((g81) arrayList.get(i)).c);
-        if (((g81) arrayList.get(i)).b == 1 || ((g81) arrayList.get(i)).b == 4) {
-            view.getContext();
-            a.setLayoutManager(new r85(3));
-        } else {
-            view.getContext();
-            a.setLayoutManager(new a86());
+    public static t71 b(int i, long j, String str, int i2) {
+        t71 t71Var = new t71(11);
+        t71Var.f = i;
+        t71Var.d = str;
+        t71Var.g = j;
+        t71Var.h = i2;
+        t71Var.j = false;
+        return t71Var;
+    }
+
+    public final boolean equals(Object obj) {
+        if (this != obj) {
+            if (obj == null || t71.class != obj.getClass()) {
+                return false;
+            }
+            t71 t71Var = (t71) obj;
+            int i = this.a;
+            if (i != t71Var.a) {
+                return false;
+            }
+            if (i != 9 && i != 10 && i != 8 && i != 4 && i != 2 && i != 0 && i != 13) {
+                if (i == 3) {
+                    return Objects.equals(this.d, t71Var.d);
+                }
+                if (i == 1) {
+                    return Objects.equals(this.e, t71Var.e);
+                }
+                if (i == 11) {
+                    if (this.f != t71Var.f || this.g != t71Var.g) {
+                        return false;
+                    }
+                } else if (i != 7 || this.c != t71Var.c) {
+                    return false;
+                }
+            }
         }
-        a.setTag(Integer.valueOf(((g81) arrayList.get(i)).b));
-        view.setTag(Integer.valueOf(((g81) arrayList.get(i)).b));
-        if (this.e != null) {
-            ((zb9) i81Var.n).L(view);
-        }
+        return true;
     }
 
-    @Override // tnc
-    public final View d(int i) {
-        Context context = this.b;
-        ub9 ub9Var = new ub9(context, null);
-        j15 j15Var = this.c;
-        if (j15Var != null) {
-            j15Var.b(ub9Var);
-        }
-        fd3 fd3Var = (fd3) ub9Var.getItemAnimator();
-        fd3Var.C = false;
-        fd3Var.m = false;
-        ub9Var.setClipToPadding(false);
-        if (i != 1 && i != 4 && j15Var != null) {
-            ub9Var.setSections(false);
-        }
-        ub9Var.setCaptureSectionsDecoratorAllowed(true);
-        i81 i81Var = this.f;
-        if (i == 1) {
-            ub9Var.setPadding(gl.M(2.0f), 0, 0, i81Var.w);
-        } else {
-            ub9Var.setPadding(0, 0, 0, i81Var.w);
-        }
-        ub9Var.setOnItemClickListener(new s71(this, ub9Var));
-        ub9Var.setOnItemLongClickListener(new he((Object) this, (Object) ub9Var, (Object) this.d, (byte) 9));
-        return this.e == null ? ub9Var : new h81(ub9Var, context);
+    public t71(int i, int i2) {
+        super(7, true);
+        this.c = i;
     }
 
-    @Override // tnc
-    public final int e() {
-        return this.f.f.size();
-    }
-
-    @Override // tnc
-    public final int f(int i) {
-        return ((g81) this.f.f.get(i)).b;
-    }
-
-    @Override // tnc
-    public final CharSequence g(int i) {
-        return ((g81) this.f.f.get(i)).a;
-    }
-
-    @Override // tnc
-    public final int h(int i) {
-        return ((g81) this.f.f.get(i)).b;
+    public t71(int i) {
+        super(i, true);
+        this.c = -1;
     }
 }

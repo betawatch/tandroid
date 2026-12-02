@@ -1,15 +1,6 @@
 // default package
 
-import java.io.IOException;
-
-/* compiled from: r8-map-id-f62e236920763c998eb624a0ee24bec0d616b5d14d253ce5ce80e1d3a8d76c43 */
+/* compiled from: r8-map-id-a1fbd2bd6d1f506293aad2a8b3024b9d8b92e90e827b38a0958e3a1a37fff2c9 */
 /* loaded from: classes.dex */
-public interface qd6 {
-    void W0(td6 td6Var, long j, long j2, int i);
-
-    rd6 f2(td6 td6Var, long j, long j2, IOException iOException, int i);
-
-    void g0(td6 td6Var, long j, long j2);
-
-    void w(td6 td6Var, long j, long j2, boolean z);
+public final class qd6 extends sd6 {
 }

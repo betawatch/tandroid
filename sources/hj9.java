@@ -1,32 +1,19 @@
 // default package
 
-import android.os.Bundle;
-import android.os.Parcel;
-import android.os.Parcelable;
+import android.content.res.ColorStateList;
+import android.content.res.Configuration;
+import android.content.res.Resources;
 
-/* compiled from: r8-map-id-f62e236920763c998eb624a0ee24bec0d616b5d14d253ce5ce80e1d3a8d76c43 */
+/* compiled from: r8-map-id-a1fbd2bd6d1f506293aad2a8b3024b9d8b92e90e827b38a0958e3a1a37fff2c9 */
 /* loaded from: classes.dex */
-public class hj9 implements Parcelable {
-    public static final Parcelable.Creator<hj9> CREATOR = new p07(18);
-    public co5 a;
+public final class hj9 {
+    public final ColorStateList a;
+    public final Configuration b;
+    public final int c;
 
-    @Override // android.os.Parcelable
-    public final int describeContents() {
-        return 0;
-    }
-
-    @Override // android.os.Parcelable
-    public final void writeToParcel(Parcel parcel, int i) {
-        synchronized (this) {
-            co5 co5Var = this.a;
-            if (co5Var == null) {
-                co5Var = new gj9(this);
-                this.a = co5Var;
-            }
-            parcel.writeStrongBinder(co5Var.asBinder());
-        }
-    }
-
-    public void a(int i, Bundle bundle) {
+    public hj9(ColorStateList colorStateList, Configuration configuration, Resources.Theme theme) {
+        this.a = colorStateList;
+        this.b = configuration;
+        this.c = theme == null ? 0 : theme.hashCode();
     }
 }

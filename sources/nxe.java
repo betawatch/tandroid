@@ -1,26 +1,15 @@
 // default package
 
-import com.google.android.gms.tasks.Task;
-import java.util.concurrent.Executor;
-
-/* compiled from: r8-map-id-f62e236920763c998eb624a0ee24bec0d616b5d14d253ce5ce80e1d3a8d76c43 */
+/* compiled from: r8-map-id-a1fbd2bd6d1f506293aad2a8b3024b9d8b92e90e827b38a0958e3a1a37fff2c9 */
 /* loaded from: classes.dex */
-public abstract class nxe {
-    public static k26 a() {
-        j26 j26Var = (j26) vj7.c().a(j26.class);
-        oge ogeVar = j26Var.b;
-        ogeVar.getClass();
-        c8f c8fVar = j26Var.a;
-        k26 k26Var = new k26(ogeVar, c8fVar, (Executor) j26Var.c.a.get());
-        sda sdaVar = new sda();
-        sdaVar.c = k26Var.f;
-        nxd nxdVar = new nxd((byte) 7);
-        nxdVar.c = k26.e();
-        sdaVar.d = new rye(nxdVar);
-        px pxVar = new px(sdaVar, 1);
-        Task task = c8fVar.e;
-        psb.c(1, new rd1(c8fVar, pxVar, sre.c, task.isSuccessful() ? (String) task.getResult() : x56.c.a(c8fVar.g), (byte) 3));
-        ((oge) k26Var.d.get()).b.incrementAndGet();
-        return k26Var;
+public final class nxe {
+    public final x7f a;
+    public final cxe b;
+    public final fwe c;
+
+    public /* synthetic */ nxe(nyd nydVar) {
+        this.a = (x7f) nydVar.b;
+        this.b = (cxe) nydVar.c;
+        this.c = (fwe) nydVar.d;
     }
 }

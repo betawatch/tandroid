@@ -1,66 +1,72 @@
 // default package
 
-import android.view.ViewConfiguration;
+import j$.util.Objects;
 
-/* compiled from: r8-map-id-f62e236920763c998eb624a0ee24bec0d616b5d14d253ce5ce80e1d3a8d76c43 */
+/* compiled from: r8-map-id-a1fbd2bd6d1f506293aad2a8b3024b9d8b92e90e827b38a0958e3a1a37fff2c9 */
 /* loaded from: classes2.dex */
-public final class ou7 implements Runnable {
-    public byte a;
-    public byte b;
-    public final /* synthetic */ pu7 c;
+public final class ou7 extends ka {
+    public int c;
+    public int d;
+    public String e;
+    public String f;
+    public tu7 g;
+    public int h;
+    public boolean i;
 
-    public ou7(pu7 pu7Var) {
-        this.c = pu7Var;
+    public static ou7 b(int i, String str, boolean z) {
+        ou7 ou7Var = new ou7(1, true);
+        ou7Var.c = i;
+        ou7Var.e = str;
+        ou7Var.i = z;
+        return ou7Var;
     }
 
-    public final void a() {
-        this.b = (byte) 0;
-        this.a = (byte) 0;
-        pu7 pu7Var = this.c;
-        pu7Var.removeCallbacks(this);
-        if (pu7Var.p0) {
-            pu7Var.p0 = false;
-            pu7Var.invalidate(0, pu7Var.o0, pu7Var.getRight(), pu7Var.getBottom());
-        }
-        pu7Var.q0 = false;
+    public static ou7 c(int i, String str, String str2) {
+        ou7 ou7Var = new ou7(5, true);
+        ou7Var.c = i;
+        ou7Var.e = str;
+        ou7Var.f = str2;
+        return ou7Var;
     }
 
-    @Override // java.lang.Runnable
-    public final void run() {
-        byte b = this.b;
-        pu7 pu7Var = this.c;
-        if (b == 1) {
-            byte b2 = this.a;
-            if (b2 == 1) {
-                pu7Var.p0 = true;
-                pu7Var.invalidate(0, pu7Var.o0, pu7Var.getRight(), pu7Var.getBottom());
-                return;
-            } else {
-                if (b2 != 2) {
-                    return;
-                }
-                pu7Var.q0 = true;
-                pu7Var.invalidate(0, 0, pu7Var.getRight(), pu7Var.n0);
-                return;
+    public static ou7 d(int i, String str) {
+        ou7 ou7Var = new ou7(4, true);
+        ou7Var.c = i;
+        ou7Var.e = str;
+        return ou7Var;
+    }
+
+    @Override // ka
+    public final boolean a(ka kaVar) {
+        if (this == kaVar) {
+            return true;
+        }
+        if (ou7.class != kaVar.getClass()) {
+            return false;
+        }
+        ou7 ou7Var = (ou7) kaVar;
+        return this.c == ou7Var.c && this.d == ou7Var.d && this.h == ou7Var.h && this.i == ou7Var.i && Objects.equals(this.e, ou7Var.e) && Objects.equals(this.f, ou7Var.f) && this.g == ou7Var.g;
+    }
+
+    public final boolean equals(Object obj) {
+        if (this == obj) {
+            return true;
+        }
+        if (obj == null || ou7.class != obj.getClass()) {
+            return false;
+        }
+        ou7 ou7Var = (ou7) obj;
+        if (this.c != ou7Var.c || this.h != ou7Var.h) {
+            return false;
+        }
+        if (this.a != 8) {
+            if (this.d != ou7Var.d || !Objects.equals(this.e, ou7Var.e)) {
+                return false;
+            }
+            if (this.a != 6 && !Objects.equals(this.f, ou7Var.f)) {
+                return false;
             }
         }
-        if (b == 2) {
-            byte b3 = this.a;
-            if (b3 == 1) {
-                if (!pu7Var.p0) {
-                    pu7Var.postDelayed(this, ViewConfiguration.getPressedStateDuration());
-                }
-                pu7Var.p0 = !pu7Var.p0;
-                pu7Var.invalidate(0, pu7Var.o0, pu7Var.getRight(), pu7Var.getBottom());
-                return;
-            }
-            if (b3 == 2) {
-                if (!pu7Var.q0) {
-                    pu7Var.postDelayed(this, ViewConfiguration.getPressedStateDuration());
-                }
-                pu7Var.q0 = !pu7Var.q0;
-                pu7Var.invalidate(0, 0, pu7Var.getRight(), pu7Var.n0);
-            }
-        }
+        return this.g == ou7Var.g;
     }
 }

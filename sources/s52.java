@@ -1,90 +1,82 @@
 // default package
 
-import android.os.Build;
-import org.telegram.ui.ActionBar.ActionBarPopupWindow$ActionBarPopupWindowLayout;
-import org.telegram.ui.Components.ChatAttachAlertPhotoLayout;
+import android.view.MotionEvent;
+import android.view.View;
+import org.telegram.messenger.a;
 
-/* compiled from: r8-map-id-f62e236920763c998eb624a0ee24bec0d616b5d14d253ce5ce80e1d3a8d76c43 */
+/* compiled from: r8-map-id-a1fbd2bd6d1f506293aad2a8b3024b9d8b92e90e827b38a0958e3a1a37fff2c9 */
 /* loaded from: classes2.dex */
-public final /* synthetic */ class s52 implements Runnable {
-    public final /* synthetic */ byte a;
-    public final /* synthetic */ ChatAttachAlertPhotoLayout b;
+public final /* synthetic */ class s52 implements m7, un5, wn5, md, lh0 {
+    public final /* synthetic */ c62 a;
 
-    public /* synthetic */ s52(ChatAttachAlertPhotoLayout chatAttachAlertPhotoLayout, byte b) {
-        this.a = b;
-        this.b = chatAttachAlertPhotoLayout;
+    public /* synthetic */ s52(c62 c62Var) {
+        this.a = c62Var;
     }
 
-    @Override // java.lang.Runnable
-    public final void run() {
-        byte b = this.a;
-        ChatAttachAlertPhotoLayout chatAttachAlertPhotoLayout = this.b;
-        switch (b) {
-            case 0:
-                boolean z = ChatAttachAlertPhotoLayout.J1;
-                chatAttachAlertPhotoLayout.N.setVisibility(8);
-                break;
-            case 1:
-                boolean z2 = ChatAttachAlertPhotoLayout.J1;
-                chatAttachAlertPhotoLayout.M0(false);
-                chatAttachAlertPhotoLayout.z0 = null;
-                break;
-            case 2:
-                boolean z3 = ChatAttachAlertPhotoLayout.J1;
-                chatAttachAlertPhotoLayout.M0(false);
-                chatAttachAlertPhotoLayout.z0 = null;
-                break;
-            case 3:
-                boolean z4 = ChatAttachAlertPhotoLayout.J1;
-                chatAttachAlertPhotoLayout.S.f();
-                break;
-            case 4:
-                boolean z5 = ChatAttachAlertPhotoLayout.J1;
-                chatAttachAlertPhotoLayout.g0();
-                break;
-            case 5:
-                boolean z6 = ChatAttachAlertPhotoLayout.J1;
-                lqa lqaVar = chatAttachAlertPhotoLayout.d.h2;
-                ActionBarPopupWindow$ActionBarPopupWindowLayout popupLayout = chatAttachAlertPhotoLayout.N.getPopupLayout();
-                uqa menuOverlay = lqaVar.getMenuOverlay();
-                if (menuOverlay != null && lqaVar.c.a[0] != null && lqaVar.getTitlesAlpha() > 0.0f) {
-                    if (!menuOverlay.e(lqaVar) || !menuOverlay.I) {
-                        menuOverlay.f(lqaVar, null, popupLayout);
-                        break;
-                    } else {
-                        menuOverlay.a(true);
-                        break;
-                    }
-                }
-                break;
-            case 6:
-                boolean z7 = ChatAttachAlertPhotoLayout.J1;
-                j22 j22Var = chatAttachAlertPhotoLayout.d;
-                if (qr.b(j22Var.k1.getParentActivity(), "android.permission.CAMERA") == 0) {
-                    chatAttachAlertPhotoLayout.B0();
-                    break;
-                } else {
-                    try {
-                        j22Var.k1.getParentActivity().requestPermissions(new String[]{"android.permission.CAMERA"}, 18);
-                        break;
-                    } catch (Exception unused) {
-                        return;
-                    }
-                }
-            default:
-                boolean z8 = ChatAttachAlertPhotoLayout.J1;
-                try {
-                    int i = Build.VERSION.SDK_INT;
-                    j22 j22Var2 = chatAttachAlertPhotoLayout.d;
-                    if (i >= 33) {
-                        j22Var2.k1.getParentActivity().requestPermissions(new String[]{"android.permission.READ_MEDIA_VIDEO", "android.permission.READ_MEDIA_IMAGES"}, 4);
-                    } else {
-                        j22Var2.k1.getParentActivity().requestPermissions(new String[]{"android.permission.READ_EXTERNAL_STORAGE"}, 4);
-                    }
-                    break;
-                } catch (Exception unused2) {
-                    return;
-                }
+    @Override // un5
+    public final boolean a(MotionEvent motionEvent, k45 k45Var) {
+        MotionEvent motionEvent2;
+        c62 c62Var = this.a;
+        if (c62Var.b0 != 0.0f) {
+            motionEvent = MotionEvent.obtain(motionEvent);
+            motionEvent.offsetLocation(0.0f, (-c62Var.b0) / 2.0f);
+            motionEvent2 = motionEvent;
+        } else {
+            motionEvent2 = null;
         }
+        boolean booleanValue = k45Var.a(motionEvent).booleanValue();
+        if (motionEvent2 != null) {
+            motionEvent2.recycle();
+        }
+        return booleanValue;
+    }
+
+    @Override // lh0
+    public final void b() {
+        c62 c62Var = this.a;
+        c62Var.w0 = false;
+        c62Var.x0();
+    }
+
+    @Override // wn5
+    public final void c(int i) {
+        View childAt;
+        c62 c62Var = this.a;
+        ru ruVar = c62Var.g0;
+        c62Var.r0();
+        if (i != 1 || c62Var.c0 || ruVar.getChildCount() <= 0 || (childAt = ruVar.getChildAt(0)) == null) {
+            return;
+        }
+        View G = ruVar.G(childAt);
+        pd9 U = G == null ? null : ruVar.U(G);
+        if (U == null || U.b() != 0) {
+            return;
+        }
+        int M = c62Var.G0 == 0 ? 0 : ol.M(66.0f);
+        int top = childAt.getTop();
+        if (top < (-M)) {
+            g26 d = c62Var.V.d();
+            c62Var.a0 = ((raf) a.j()).newCameraUpdateLatLngZoom((vn5) d.b, d.c);
+            ruVar.A0(0, top + M, null);
+        }
+    }
+
+    @Override // m7
+    public final void k(int i) {
+        h45 h45Var = this.a.V;
+        if (h45Var != null) {
+            if (i == 2) {
+                h45Var.j(0);
+            } else if (i == 3) {
+                h45Var.j(1);
+            } else if (i == 4) {
+                h45Var.j(2);
+            }
+        }
+    }
+
+    @Override // md
+    public final void n(pd pdVar, int i) {
+        this.a.p0();
     }
 }

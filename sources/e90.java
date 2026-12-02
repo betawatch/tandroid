@@ -1,32 +1,35 @@
 // default package
 
-import java.util.List;
-
-/* compiled from: r8-map-id-f62e236920763c998eb624a0ee24bec0d616b5d14d253ce5ce80e1d3a8d76c43 */
+/* compiled from: r8-map-id-a1fbd2bd6d1f506293aad2a8b3024b9d8b92e90e827b38a0958e3a1a37fff2c9 */
 /* loaded from: classes.dex */
-public final class e90 {
-    public g90 a;
-    public List b;
-    public List c;
-    public Boolean d;
-    public u03 e;
-    public List f;
-    public int g;
-    public byte h;
+public final class e90 extends z03 {
+    public final String a;
+    public final String b;
 
-    public final f90 a() {
-        g90 g90Var;
-        if (this.h == 1 && (g90Var = this.a) != null) {
-            return new f90(g90Var, this.b, this.c, this.d, this.e, this.f, this.g);
+    public e90(String str, String str2) {
+        this.a = str;
+        this.b = str2;
+    }
+
+    public final boolean equals(Object obj) {
+        if (obj == this) {
+            return true;
         }
-        StringBuilder sb = new StringBuilder();
-        if (this.a == null) {
-            sb.append(" execution");
+        if (!(obj instanceof z03)) {
+            return false;
         }
-        if ((this.h & 1) == 0) {
-            sb.append(" uiOrientation");
-        }
-        rmb.g(et2.n("Missing required properties:", sb));
-        return null;
+        e90 e90Var = (e90) ((z03) obj);
+        return this.a.equals(e90Var.a) && this.b.equals(e90Var.b);
+    }
+
+    public final int hashCode() {
+        return ((this.a.hashCode() ^ 1000003) * 1000003) ^ this.b.hashCode();
+    }
+
+    public final String toString() {
+        StringBuilder sb = new StringBuilder("CustomAttribute{key=");
+        sb.append(this.a);
+        sb.append(", value=");
+        return z00.k(sb, this.b, "}");
     }
 }

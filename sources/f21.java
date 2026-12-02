@@ -1,42 +1,40 @@
 // default package
 
-/* compiled from: r8-map-id-f62e236920763c998eb624a0ee24bec0d616b5d14d253ce5ce80e1d3a8d76c43 */
+import android.graphics.Canvas;
+import android.graphics.Paint;
+import android.text.Layout;
+import android.text.Spanned;
+import android.text.style.LeadingMarginSpan;
+
+/* compiled from: r8-map-id-a1fbd2bd6d1f506293aad2a8b3024b9d8b92e90e827b38a0958e3a1a37fff2c9 */
 /* loaded from: classes2.dex */
-public final class f21 extends tm4 {
-    public final /* synthetic */ byte a;
+public final class f21 implements LeadingMarginSpan {
+    public final int a;
+    public final int b;
 
-    public /* synthetic */ f21(byte b) {
-        this.a = b;
+    public f21(int i, int i2) {
+        this.a = i;
+        this.b = i2;
     }
 
-    @Override // tm4
-    public final float a(Object obj) {
-        switch (this.a) {
-            case 0:
-                return ((l21) obj).inOutOffset;
-            case 1:
-                return ((nm6) obj).O;
-            default:
-                return ((nm6) obj).N;
+    @Override // android.text.style.LeadingMarginSpan
+    public final void drawLeadingMargin(Canvas canvas, Paint paint, int i, int i2, int i3, int i4, int i5, CharSequence charSequence, int i6, int i7, boolean z, Layout layout) {
+        if (((Spanned) charSequence).getSpanStart(this) == i6) {
+            Paint.Style style = paint.getStyle();
+            int color = paint.getColor();
+            paint.setColor(-11491093);
+            paint.setStyle(Paint.Style.FILL);
+            if (layout != null) {
+                i5 -= layout.getLineForOffset(i6) != layout.getLineCount() + (-1) ? (int) layout.getSpacingAdd() : 0;
+            }
+            canvas.drawCircle((i2 * r0) + i, (i3 + i5) / 2.0f, this.b, paint);
+            paint.setColor(color);
+            paint.setStyle(style);
         }
     }
 
-    @Override // tm4
-    public final void b(Object obj, float f) {
-        switch (this.a) {
-            case 0:
-                ((l21) obj).setInOutOffset(f);
-                break;
-            case 1:
-                nm6 nm6Var = (nm6) obj;
-                nm6Var.O = f;
-                nm6Var.invalidate();
-                break;
-            default:
-                nm6 nm6Var2 = (nm6) obj;
-                nm6Var2.N = f;
-                nm6Var2.invalidate();
-                break;
-        }
+    @Override // android.text.style.LeadingMarginSpan
+    public final int getLeadingMargin(boolean z) {
+        return (this.b << 1) + this.a;
     }
 }

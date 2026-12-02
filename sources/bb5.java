@@ -1,39 +1,21 @@
 // default package
 
-import android.animation.Animator;
-import android.animation.AnimatorListenerAdapter;
+import org.telegram.ui.LaunchActivity;
 
-/* compiled from: r8-map-id-f62e236920763c998eb624a0ee24bec0d616b5d14d253ce5ce80e1d3a8d76c43 */
+/* compiled from: r8-map-id-a1fbd2bd6d1f506293aad2a8b3024b9d8b92e90e827b38a0958e3a1a37fff2c9 */
 /* loaded from: classes2.dex */
-public final class bb5 extends AnimatorListenerAdapter {
-    public final /* synthetic */ byte a;
-    public final /* synthetic */ kd5 b;
-    public final /* synthetic */ jc5 c;
+public final class bb5 extends oy8 {
+    public final /* synthetic */ ed5 t1;
 
-    public /* synthetic */ bb5(jc5 jc5Var, kd5 kd5Var, byte b) {
-        this.a = b;
-        this.c = jc5Var;
-        this.b = kd5Var;
+    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
+    public bb5(ed5 ed5Var, LaunchActivity launchActivity, xb5 xb5Var, mc5 mc5Var, ab5 ab5Var) {
+        super(launchActivity, xb5Var, mc5Var, ab5Var);
+        this.t1 = ed5Var;
     }
 
-    @Override // android.animation.AnimatorListenerAdapter, android.animation.Animator.AnimatorListener
-    public final void onAnimationEnd(Animator animator) {
-        byte b = this.a;
-        jc5 jc5Var = this.c;
-        kd5 kd5Var = this.b;
-        switch (b) {
-            case 0:
-                if (kd5Var.getParent() != null) {
-                    jc5Var.b.removeView(kd5Var);
-                    break;
-                }
-                break;
-            default:
-                if (kd5Var.getParent() != null) {
-                    jc5Var.b.removeView(kd5Var);
-                    break;
-                }
-                break;
-        }
+    @Override // android.view.View
+    public final void invalidate() {
+        super.invalidate();
+        this.t1.b.invalidate();
     }
 }

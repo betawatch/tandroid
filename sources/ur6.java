@@ -1,17 +1,32 @@
 // default package
 
-/* compiled from: r8-map-id-f62e236920763c998eb624a0ee24bec0d616b5d14d253ce5ce80e1d3a8d76c43 */
-/* loaded from: classes.dex */
-public final class ur6 {
-    public final z77 a;
-    public final float b;
-    public final int c;
-    public final int d;
+import java.io.File;
 
-    public ur6(z77 z77Var) {
-        this.a = z77Var;
-        this.b = z77Var.b0;
-        this.c = z77Var.d0;
-        this.d = z77Var.i0;
+/* compiled from: r8-map-id-a1fbd2bd6d1f506293aad2a8b3024b9d8b92e90e827b38a0958e3a1a37fff2c9 */
+/* loaded from: classes.dex */
+public final class ur6 extends File {
+    public final /* synthetic */ byte a;
+
+    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
+    public /* synthetic */ ur6(File file, String str, byte b) {
+        super(file, str);
+        this.a = b;
+    }
+
+    @Override // java.io.File
+    public final boolean delete() {
+        switch (this.a) {
+            case 0:
+                if (d21.a) {
+                    ve4.d("delete voice file (trimmed)");
+                }
+                break;
+            default:
+                if (d21.a) {
+                    ve4.d("delete voice file (from resume)");
+                }
+                break;
+        }
+        return super.delete();
     }
 }

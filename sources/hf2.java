@@ -1,21 +1,36 @@
 // default package
 
-import android.graphics.Bitmap;
+import android.view.ViewGroup;
+import android.widget.FrameLayout;
 
-/* compiled from: r8-map-id-f62e236920763c998eb624a0ee24bec0d616b5d14d253ce5ce80e1d3a8d76c43 */
+/* compiled from: r8-map-id-a1fbd2bd6d1f506293aad2a8b3024b9d8b92e90e827b38a0958e3a1a37fff2c9 */
 /* loaded from: classes2.dex */
-public final class hf2 extends uvb {
-    public final /* synthetic */ byte m2;
+public final /* synthetic */ class hf2 implements lo8 {
+    public final /* synthetic */ byte a;
+    public final /* synthetic */ ViewGroup b;
 
-    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
-    public /* synthetic */ hf2(Object obj, Bitmap bitmap, boolean z, byte b) {
-        super(obj, bitmap, z);
-        this.m2 = b;
+    public /* synthetic */ hf2(ViewGroup viewGroup, byte b) {
+        this.a = b;
+        this.b = viewGroup;
     }
 
-    @Override // uvb
-    public final boolean W0() {
-        byte b = this.m2;
-        return true;
+    @Override // lo8
+    public final void a(float f, float f2) {
+        byte b = this.a;
+        ViewGroup viewGroup = this.b;
+        switch (b) {
+            case 0:
+                if2 if2Var = (if2) viewGroup;
+                FrameLayout frameLayout = if2Var.c;
+                if (frameLayout != null) {
+                    frameLayout.setAlpha(1.0f - f2);
+                }
+                if2Var.f = f2;
+                if2Var.b();
+                break;
+            default:
+                ((kra) viewGroup).invalidate();
+                break;
+        }
     }
 }

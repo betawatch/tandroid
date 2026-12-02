@@ -1,16 +1,21 @@
 // default package
 
-import android.text.Spannable;
-
-/* compiled from: r8-map-id-f62e236920763c998eb624a0ee24bec0d616b5d14d253ce5ce80e1d3a8d76c43 */
+/* compiled from: r8-map-id-a1fbd2bd6d1f506293aad2a8b3024b9d8b92e90e827b38a0958e3a1a37fff2c9 */
 /* loaded from: classes.dex */
-public abstract class x4f {
-    public static void a(Spannable spannable, Object obj, int i, int i2) {
-        for (Object obj2 : spannable.getSpans(i, i2, obj.getClass())) {
-            if (spannable.getSpanStart(obj2) == i && spannable.getSpanEnd(obj2) == i2 && spannable.getSpanFlags(obj2) == 33) {
-                spannable.removeSpan(obj2);
-            }
-        }
-        spannable.setSpan(obj, i, i2, 33);
+public final class x4f {
+    public final mcf a;
+    public final m4f b;
+    public final b4f c;
+    public final j8f d;
+    public final y7f e;
+    public final x0e f;
+
+    public /* synthetic */ x4f(qp qpVar) {
+        this.a = (mcf) qpVar.a;
+        this.b = (m4f) qpVar.b;
+        this.c = (b4f) qpVar.c;
+        this.d = (j8f) qpVar.d;
+        this.e = (y7f) qpVar.e;
+        this.f = (x0e) qpVar.f;
     }
 }

@@ -1,49 +1,25 @@
 // default package
 
-import java.util.HashMap;
-import org.telegram.tgnet.TLObject;
+import android.content.Context;
+import android.graphics.Canvas;
+import android.widget.FrameLayout;
 
-/* compiled from: r8-map-id-f62e236920763c998eb624a0ee24bec0d616b5d14d253ce5ce80e1d3a8d76c43 */
-/* loaded from: classes.dex */
-public final /* synthetic */ class jaa implements Runnable {
-    public final /* synthetic */ byte a;
-    public final /* synthetic */ oca b;
-    public final /* synthetic */ TLObject c;
-    public final /* synthetic */ z77 d;
-    public final /* synthetic */ String e;
-    public final /* synthetic */ aca f;
-    public final /* synthetic */ boolean h;
-    public final /* synthetic */ aca n;
-    public final /* synthetic */ Object r;
-    public final /* synthetic */ HashMap s;
-    public final /* synthetic */ boolean w;
+/* compiled from: r8-map-id-a1fbd2bd6d1f506293aad2a8b3024b9d8b92e90e827b38a0958e3a1a37fff2c9 */
+/* loaded from: classes2.dex */
+public final class jaa extends FrameLayout {
+    public final /* synthetic */ float a;
 
-    public /* synthetic */ jaa(oca ocaVar, TLObject tLObject, z77 z77Var, String str, aca acaVar, boolean z, aca acaVar2, Object obj, HashMap hashMap, boolean z2, byte b) {
-        this.a = b;
-        this.b = ocaVar;
-        this.c = tLObject;
-        this.d = z77Var;
-        this.e = str;
-        this.f = acaVar;
-        this.h = z;
-        this.n = acaVar2;
-        this.r = obj;
-        this.s = hashMap;
-        this.w = z2;
+    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
+    public jaa(Context context, float f) {
+        super(context);
+        this.a = f;
     }
 
-    @Override // java.lang.Runnable
-    public final void run() {
-        switch (this.a) {
-            case 0:
-                this.b.N(this.c, this.d, this.e, this.f, this.h, this.n, this.r, this.s, this.w);
-                break;
-            case 1:
-                this.b.N(this.c, this.d, this.e, this.f, this.h, this.n, this.r, this.s, this.w);
-                break;
-            default:
-                this.b.N(this.c, this.d, this.e, this.f, this.h, this.n, this.r, this.s, this.w);
-                break;
-        }
+    @Override // android.view.ViewGroup, android.view.View
+    public final void dispatchDraw(Canvas canvas) {
+        canvas.save();
+        canvas.clipRect(0.0f, 0.0f, getWidth() * this.a, getHeight());
+        super.dispatchDraw(canvas);
+        canvas.restore();
     }
 }

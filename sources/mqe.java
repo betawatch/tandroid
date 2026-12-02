@@ -1,8 +1,48 @@
 // default package
 
-import java.util.RandomAccess;
+import java.util.concurrent.TimeUnit;
 
-/* compiled from: r8-map-id-f62e236920763c998eb624a0ee24bec0d616b5d14d253ce5ce80e1d3a8d76c43 */
+/* compiled from: r8-map-id-a1fbd2bd6d1f506293aad2a8b3024b9d8b92e90e827b38a0958e3a1a37fff2c9 */
 /* loaded from: classes.dex */
-public abstract class mqe extends xoe implements h6f, RandomAccess {
+public abstract class mqe {
+    public static final long a(long j) {
+        long j2 = (j << 1) + 1;
+        int i = du3.d;
+        int i2 = fu3.a;
+        return j2;
+    }
+
+    public static final long b(long j) {
+        long j2 = j << 1;
+        int i = du3.d;
+        int i2 = fu3.a;
+        return j2;
+    }
+
+    public static final long c(int i, hu3 hu3Var) {
+        if (hu3Var.compareTo(hu3.d) > 0) {
+            return d(i, hu3Var);
+        }
+        return b(TimeUnit.NANOSECONDS.convert(i, hu3Var.a));
+    }
+
+    /* JADX WARN: Code restructure failed: missing block: B:11:0x0035, code lost:
+    
+        if (r5 > 4611686018427387903L) goto L12;
+     */
+    /*
+        Code decompiled incorrectly, please refer to instructions dump.
+    */
+    public static final long d(long j, hu3 hu3Var) {
+        TimeUnit timeUnit = hu3Var.a;
+        TimeUnit timeUnit2 = TimeUnit.NANOSECONDS;
+        long convert = timeUnit.convert(4611686018426999999L, timeUnit2);
+        if ((-convert) <= j && j <= convert) {
+            return b(timeUnit2.convert(j, timeUnit));
+        }
+        long convert2 = TimeUnit.MILLISECONDS.convert(j, timeUnit);
+        long j2 = convert2 >= -4611686018427387903L ? 4611686018427387903L : -4611686018427387903L;
+        convert2 = j2;
+        return a(convert2);
+    }
 }

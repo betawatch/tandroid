@@ -1,23 +1,57 @@
 // default package
 
-import org.telegram.messenger.beta.R;
+import android.content.Context;
+import android.graphics.Typeface;
+import android.widget.ImageView;
+import android.widget.LinearLayout;
 
-/* compiled from: r8-map-id-f62e236920763c998eb624a0ee24bec0d616b5d14d253ce5ce80e1d3a8d76c43 */
+/* compiled from: r8-map-id-a1fbd2bd6d1f506293aad2a8b3024b9d8b92e90e827b38a0958e3a1a37fff2c9 */
 /* loaded from: classes2.dex */
-public enum n31 {
-    d(R.raw.ic_download, 2, "Box", "Arrow"),
-    e(R.raw.ic_save_to_gallery, 0, "Box", "Arrow", "Mask", "Arrow 2", "Splash"),
-    f(R.raw.ic_save_to_music, 2, "Box", "Arrow"),
-    h(R.raw.ic_save_to_gifs, 0, "gif");
+public final class n31 extends o21 {
+    public final o79 a;
+    public final un b;
+    public final un c;
 
-    public final int a;
-    public final String[] b;
-    public final byte c;
+    public n31(Context context, stb stbVar) {
+        super(context, stbVar);
+        int i = xtb.yj;
+        getThemedColor(i);
+        setBackground(getThemedColor(xtb.wj));
+        o79 o79Var = new o79(context);
+        this.a = o79Var;
+        o79Var.setScaleType(ImageView.ScaleType.CENTER);
+        addView(o79Var, tye.h(56.0f, 48.0f, 8388627));
+        getThemedColor(i);
+        getThemedColor(xtb.xj);
+        LinearLayout linearLayout = new LinearLayout(context);
+        linearLayout.setOrientation(1);
+        addView(linearLayout, tye.i(-1.0f, -2.0f, 8388627, 52.0f, 8.0f, 8.0f, 8.0f));
+        un unVar = new un(context, true, true, true);
+        this.b = unVar;
+        unVar.setPadding(ol.M(4.0f), 0, ol.M(4.0f), 0);
+        vub.U(unVar, i, stbVar);
+        unVar.setTextSize(ol.M(14.0f));
+        unVar.setTypeface(ol.o());
+        unVar.setEllipsizeByGradient(true);
+        linearLayout.addView(unVar, tye.o(-1, 20));
+        un unVar2 = new un(context, true, true, true);
+        this.c = unVar2;
+        unVar2.setPadding(ol.M(4.0f), 0, ol.M(4.0f), 0);
+        vub.U(unVar2, i, stbVar);
+        unVar2.setTypeface(Typeface.SANS_SERIF);
+        unVar2.setTextSize(ol.M(13.0f));
+        unVar2.setEllipsizeByGradient(true);
+        linearLayout.addView(unVar2, tye.o(-1, 18));
+    }
 
-    /* JADX WARN: Multi-variable type inference failed */
-    n31(int i, int i2, String... strArr) {
-        this.a = i;
-        this.c = i2;
-        this.b = strArr;
+    @Override // x21
+    public CharSequence getAccessibilityText() {
+        return ((Object) this.b.getText()) + ".\n" + ((Object) this.c.getText());
+    }
+
+    @Override // x21
+    public final void onShow() {
+        super.onShow();
+        this.a.d();
     }
 }

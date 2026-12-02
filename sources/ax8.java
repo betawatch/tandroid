@@ -1,36 +1,16 @@
 // default package
 
 import android.content.Context;
-import android.view.View;
-import android.widget.TextView;
-import java.util.HashSet;
-import org.telegram.tgnet.TLObject;
-import org.telegram.ui.ProfileActivity;
+import org.telegram.ui.ActionBar.e;
 
-/* compiled from: r8-map-id-f62e236920763c998eb624a0ee24bec0d616b5d14d253ce5ce80e1d3a8d76c43 */
+/* compiled from: r8-map-id-a1fbd2bd6d1f506293aad2a8b3024b9d8b92e90e827b38a0958e3a1a37fff2c9 */
 /* loaded from: classes2.dex */
-public final class ax8 extends TextView implements xsb {
-    public final /* synthetic */ ProfileActivity a;
+public final class ax8 extends t1 {
+    public final /* synthetic */ gx8 f0;
 
     /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
-    public ax8(ProfileActivity profileActivity, Context context) {
-        super(context);
-        this.a = profileActivity;
-        updateColors();
-    }
-
-    @Override // xsb
-    public final void addColorKeys(HashSet hashSet) {
-        hashSet.add(Integer.valueOf(etb.G6));
-    }
-
-    @Override // android.widget.TextView, android.view.View
-    public final void onMeasure(int i, int i2) {
-        super.onMeasure(View.MeasureSpec.makeMeasureSpec(View.MeasureSpec.getSize(i), TLObject.FLAG_30), i2);
-    }
-
-    @Override // xsb
-    public final void updateColors() {
-        setTextColor(etb.v0(etb.G6, this.a.A0));
+    public ax8(gx8 gx8Var, Context context, e eVar, stb stbVar) {
+        super(context, eVar, stbVar);
+        this.f0 = gx8Var;
     }
 }

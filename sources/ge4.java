@@ -1,45 +1,41 @@
 // default package
 
-import android.net.Uri;
-import androidx.core.content.FileProvider;
-import java.io.File;
-import java.io.IOException;
-import java.util.HashMap;
+import java.util.ArrayList;
+import org.telegram.messenger.Utilities;
 
-/* compiled from: r8-map-id-f62e236920763c998eb624a0ee24bec0d616b5d14d253ce5ce80e1d3a8d76c43 */
+/* compiled from: r8-map-id-a1fbd2bd6d1f506293aad2a8b3024b9d8b92e90e827b38a0958e3a1a37fff2c9 */
 /* loaded from: classes.dex */
-public final class ge4 {
-    public final String a;
-    public final HashMap b = new HashMap();
+public final /* synthetic */ class ge4 implements Runnable {
+    public final /* synthetic */ byte a;
+    public final /* synthetic */ qe4 b;
+    public final /* synthetic */ String c;
 
-    public ge4(String str) {
-        this.a = str;
+    public /* synthetic */ ge4(qe4 qe4Var, String str, byte b) {
+        this.a = b;
+        this.b = qe4Var;
+        this.c = str;
     }
 
-    public final File a(Uri uri) {
-        String encodedPath = uri.getEncodedPath();
-        int indexOf = encodedPath.indexOf(47, 1);
-        if (indexOf == -1) {
-            te6.h(uri, "Unable to find path from root: ");
-            return null;
-        }
-        String decode = Uri.decode(encodedPath.substring(1, indexOf));
-        String decode2 = Uri.decode(encodedPath.substring(indexOf + 1));
-        File file = (File) this.b.get(decode);
-        if (file == null) {
-            te6.h(uri, "Unable to find configured root for ");
-            return null;
-        }
-        File file2 = new File(file, decode2);
-        try {
-            File canonicalFile = file2.getCanonicalFile();
-            if (FileProvider.e(canonicalFile.getPath()).startsWith(FileProvider.e(file.getPath()).concat("/"))) {
-                return canonicalFile;
-            }
-            throw new SecurityException("Resolved path jumped beyond configured root");
-        } catch (IOException unused) {
-            te6.h(file2, "Failed to resolve canonical path for ");
-            return null;
+    @Override // java.lang.Runnable
+    public final void run() {
+        byte b = 7;
+        switch (this.a) {
+            case 0:
+                qe4 qe4Var = this.b;
+                ae4 ae4Var = (ae4) qe4Var.w.remove(this.c);
+                if (ae4Var != null && ((ArrayList) ae4Var.e1.d).remove(ae4Var)) {
+                    Utilities.d.c(new qd4(ae4Var, b));
+                    break;
+                }
+                break;
+            default:
+                qe4 qe4Var2 = this.b;
+                ae4 ae4Var2 = (ae4) qe4Var2.w.remove(this.c);
+                if (ae4Var2 != null && ((ArrayList) ae4Var2.e1.d).remove(ae4Var2)) {
+                    Utilities.d.c(new qd4(ae4Var2, b));
+                    break;
+                }
+                break;
         }
     }
 }

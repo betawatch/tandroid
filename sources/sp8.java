@@ -1,108 +1,78 @@
 // default package
 
-import android.graphics.Bitmap;
+import android.content.Context;
 import android.graphics.Canvas;
-import android.graphics.Paint;
-import android.graphics.PorterDuff;
-import android.graphics.PorterDuffColorFilter;
-import android.graphics.PorterDuffXfermode;
-import android.graphics.drawable.Drawable;
-import org.telegram.messenger.a;
-import org.telegram.messenger.beta.R;
 
-/* compiled from: r8-map-id-f62e236920763c998eb624a0ee24bec0d616b5d14d253ce5ce80e1d3a8d76c43 */
+/* compiled from: r8-map-id-a1fbd2bd6d1f506293aad2a8b3024b9d8b92e90e827b38a0958e3a1a37fff2c9 */
 /* loaded from: classes2.dex */
-public final class sp8 {
-    public static sp8 j;
-    public final rp8 a;
-    public final Paint b;
-    public Paint c;
-    public final Drawable d;
-    public final Drawable e;
-    public qp8 f;
-    public qp8 g;
-    public final qp8 h;
-    public int i;
+public final class sp8 extends un {
+    public final /* synthetic */ byte s;
+    public final /* synthetic */ up8 w;
 
-    public sp8() {
-        rp8 rp8Var = new rp8(etb.Ck, etb.Dk, etb.Ek, etb.Fk, null);
-        this.a = rp8Var;
-        rp8 rp8Var2 = new rp8(etb.Wk, etb.Xk, -1, -1, null);
-        this.b = rp8Var.f;
-        this.e = a.b.getDrawable(R.drawable.msg_premium_liststar).mutate();
-        this.f = c(a.b.getDrawable(R.drawable.msg_settings_premium), rp8Var);
-        this.h = c(a.b.getDrawable(R.drawable.msg_settings_premium), rp8Var2);
-        this.g = c(a.b.getDrawable(R.drawable.msg_premium_normal), rp8Var);
-        this.d = a.b.getDrawable(R.drawable.msg_premium_liststar).mutate();
-        rp8Var.a();
-        b();
+    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
+    public /* synthetic */ sp8(up8 up8Var, Context context, byte b) {
+        super(context, true, true, true);
+        this.s = b;
+        this.w = up8Var;
     }
 
-    public static qp8 c(Drawable drawable, rp8 rp8Var) {
-        if (drawable == null) {
-            return null;
+    @Override // un, android.view.View
+    public final void onDraw(Canvas canvas) {
+        byte b = this.s;
+        up8 up8Var = this.w;
+        switch (b) {
+            case 0:
+                if (up8Var.P > 0.0f) {
+                    if (up8Var.O == null) {
+                        up8Var.O = new sj2(up8Var.f.getTextColor());
+                    }
+                    int M = (int) ((1.0f - up8Var.P) * ol.M(24.0f));
+                    up8Var.O.setBounds(0, M, getWidth(), getHeight() + M);
+                    up8Var.O.setAlpha((int) (up8Var.P * 255.0f));
+                    up8Var.O.draw(canvas);
+                    invalidate();
+                }
+                float f = up8Var.P;
+                if (f < 1.0f) {
+                    if (f == 0.0f) {
+                        super.onDraw(canvas);
+                        break;
+                    } else {
+                        canvas.save();
+                        canvas.translate(0.0f, (int) (up8Var.P * ol.M(-24.0f)));
+                        canvas.scale(1.0f, 1.0f - (up8Var.P * 0.4f));
+                        super.onDraw(canvas);
+                        canvas.restore();
+                        break;
+                    }
+                }
+                break;
+            default:
+                if (up8Var.P > 0.0f) {
+                    if (up8Var.O == null) {
+                        up8Var.O = new sj2(up8Var.f.getTextColor());
+                    }
+                    int M2 = (int) ((1.0f - up8Var.P) * ol.M(24.0f));
+                    up8Var.O.setBounds(0, M2, getWidth(), getHeight() + M2);
+                    up8Var.O.setAlpha((int) (up8Var.P * 255.0f));
+                    up8Var.O.draw(canvas);
+                    invalidate();
+                }
+                float f2 = up8Var.P;
+                if (f2 < 1.0f) {
+                    if (f2 == 0.0f) {
+                        super.onDraw(canvas);
+                        break;
+                    } else {
+                        canvas.save();
+                        canvas.translate(0.0f, (int) (up8Var.P * ol.M(-24.0f)));
+                        canvas.scale(1.0f, 1.0f - (up8Var.P * 0.4f));
+                        super.onDraw(canvas);
+                        canvas.restore();
+                        break;
+                    }
+                }
+                break;
         }
-        int intrinsicWidth = drawable.getIntrinsicWidth();
-        int minimumHeight = drawable.getMinimumHeight();
-        Bitmap createBitmap = Bitmap.createBitmap(intrinsicWidth, minimumHeight, Bitmap.Config.ARGB_8888);
-        Canvas canvas = new Canvas(createBitmap);
-        drawable.setBounds(0, 0, intrinsicWidth, minimumHeight);
-        drawable.draw(canvas);
-        rp8Var.f.setXfermode(new PorterDuffXfermode(PorterDuff.Mode.SRC_IN));
-        rp8Var.d(0, -intrinsicWidth, 0, intrinsicWidth, 0.0f, minimumHeight);
-        canvas.drawRect(0.0f, 0.0f, intrinsicWidth, minimumHeight, rp8Var.f);
-        rp8Var.f.setXfermode(null);
-        int[] iArr = rp8Var.l;
-        qp8 qp8Var = new qp8(a.b.getResources(), createBitmap);
-        qp8Var.b = drawable;
-        int[] iArr2 = new int[iArr.length];
-        qp8Var.a = iArr2;
-        System.arraycopy(iArr, 0, iArr2, 0, iArr.length);
-        return qp8Var;
-    }
-
-    public static sp8 d() {
-        sp8 sp8Var = j;
-        if (sp8Var != null) {
-            return sp8Var;
-        }
-        sp8 sp8Var2 = new sp8();
-        j = sp8Var2;
-        return sp8Var2;
-    }
-
-    public final qp8 a(qp8 qp8Var) {
-        rp8 rp8Var = this.a;
-        int[] iArr = rp8Var.l;
-        int i = iArr[0];
-        int[] iArr2 = qp8Var.a;
-        return (i == iArr2[0] && iArr[1] == iArr2[1] && iArr[2] == iArr2[2] && iArr[3] == iArr2[3]) ? qp8Var : c(qp8Var.b, rp8Var);
-    }
-
-    public final void b() {
-        int i = etb.z9;
-        if (etb.w0(null, i, false) != this.i) {
-            this.i = etb.w0(null, i, false);
-            this.e.setColorFilter(new PorterDuffColorFilter(this.i, PorterDuff.Mode.MULTIPLY));
-        }
-        this.f = a(this.f);
-        this.g = a(this.g);
-    }
-
-    public final Paint e() {
-        if (!fg7.s1(dgc.t0).M3()) {
-            return this.b;
-        }
-        Paint paint = this.c;
-        if (paint == null) {
-            paint = new Paint(1);
-            this.c = paint;
-        }
-        paint.setColor(etb.w0(null, etb.Fi, false));
-        return this.c;
-    }
-
-    public final void f(float f, float f2, int i, int i2) {
-        this.a.d(0, f, 0, i, f2, i2);
     }
 }

@@ -1,94 +1,15 @@
 // default package
 
-import android.content.SharedPreferences;
-import android.util.Log;
-import java.io.File;
-import java.util.concurrent.CountDownLatch;
-import java.util.concurrent.ExecutorService;
-import java.util.concurrent.TimeUnit;
-import org.telegram.messenger.voip.OpusDred;
-import org.telegram.tgnet.TLRPC;
-import org.telegram.ui.Dictation.DictationAsr;
-import org.telegram.ui.Dictation.DictationLid;
-
-/* compiled from: r8-map-id-f62e236920763c998eb624a0ee24bec0d616b5d14d253ce5ce80e1d3a8d76c43 */
+/* compiled from: r8-map-id-a1fbd2bd6d1f506293aad2a8b3024b9d8b92e90e827b38a0958e3a1a37fff2c9 */
 /* loaded from: classes2.dex */
-public final /* synthetic */ class po3 implements Runnable {
-    public final /* synthetic */ byte a;
-    public final /* synthetic */ File b;
+public final class po3 {
+    public final String a;
+    public final int[] b;
+    public final int c;
 
-    public /* synthetic */ po3(File file, byte b) {
-        this.a = b;
-        this.b = file;
-    }
-
-    @Override // java.lang.Runnable
-    public final void run() {
-        int c;
-        byte b = this.a;
-        File file = this.b;
-        switch (b) {
-            case 0:
-                ExecutorService executorService = DictationLid.a;
-                SharedPreferences e1 = fg7.e1();
-                boolean z = true;
-                long[] jArr = {0};
-                try {
-                    CountDownLatch e = wo3.e();
-                    if (e != null) {
-                        try {
-                            e.await(20000L, TimeUnit.MILLISECONDS);
-                        } catch (InterruptedException unused) {
-                        }
-                    }
-                    TLRPC.TL_transcriptionModel f = wo3.f(wo3.a(), "tinylid");
-                    if (f == null && !file.exists()) {
-                        Log.d("Dictation", "tinylid: not on the server");
-                    }
-                    if (wo3.i(f, file)) {
-                        Log.d("Dictation", "tinylid: a newer model on the server, updating");
-                    }
-                    c = wo3.c(f, file, true, new ku2(jArr, (byte) 27));
-                    if (c >= 0) {
-                        e1.edit().putLong("tinylid_checked", System.currentTimeMillis()).apply();
-                    }
-                } catch (Throwable th) {
-                    th = th;
-                    z = false;
-                }
-                if (c > 0) {
-                    DictationLid.e = true;
-                    DictationLid.g = true;
-                    try {
-                        DictationLid.a.execute(new po3(file, (byte) 2));
-                    } catch (Throwable th2) {
-                        th = th2;
-                        try {
-                            Log.d("Dictation", "tinylid: download failed: " + th);
-                            break;
-                        } finally {
-                            if (!z) {
-                                DictationLid.h = false;
-                            }
-                            DictationLid.f = false;
-                            DictationLid.g();
-                            DictationAsr.K("tinylid.bin");
-                        }
-                    }
-                    return;
-                }
-                return;
-            case 1:
-                DictationLid.f(file);
-                return;
-            case 2:
-                DictationLid.f(file);
-                DictationLid.h = false;
-                DictationLid.g();
-                return;
-            default:
-                OpusDred.lambda$loadDocument$10(file);
-                return;
-        }
+    public po3(int i, String str, int[] iArr) {
+        this.a = str;
+        this.b = iArr;
+        this.c = i;
     }
 }

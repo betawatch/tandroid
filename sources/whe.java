@@ -1,19 +1,36 @@
 // default package
 
-/* compiled from: r8-map-id-f62e236920763c998eb624a0ee24bec0d616b5d14d253ce5ce80e1d3a8d76c43 */
-/* loaded from: classes.dex */
-public final class whe implements hv7 {
-    public static final whe a = new whe();
+import java.util.Iterator;
 
-    static {
-        psb.z(psb.p(uid.class, psb.t(psb.p(uid.class, new nhd(1)), 2)));
+/* compiled from: r8-map-id-a1fbd2bd6d1f506293aad2a8b3024b9d8b92e90e827b38a0958e3a1a37fff2c9 */
+/* loaded from: classes.dex */
+public final class whe extends zfe {
+    public final transient iie s;
+    public final transient cie w;
+
+    public whe(iie iieVar, cie cieVar) {
+        super((byte) 5);
+        this.s = iieVar;
+        this.w = cieVar;
     }
 
-    @Override // t44
-    public final /* synthetic */ void a(Object obj, Object obj2) {
-        if (obj != null) {
-            throw new ClassCastException();
-        }
-        throw null;
+    @Override // java.util.AbstractCollection, java.util.Collection, java.util.Set
+    public final boolean contains(Object obj) {
+        return this.s.get(obj) != null;
+    }
+
+    @Override // java.util.AbstractCollection, java.util.Collection, java.lang.Iterable, java.util.Set
+    public final /* synthetic */ Iterator iterator() {
+        return this.w.listIterator(0);
+    }
+
+    @Override // tad
+    public final int p(Object[] objArr) {
+        return this.w.p(objArr);
+    }
+
+    @Override // java.util.AbstractCollection, java.util.Collection, java.util.Set
+    public final int size() {
+        return this.s.h;
     }
 }

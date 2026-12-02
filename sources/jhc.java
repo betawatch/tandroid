@@ -1,262 +1,251 @@
 // default package
 
-import java.nio.charset.Charset;
-import java.util.Arrays;
+import android.content.Context;
+import android.graphics.Bitmap;
+import android.net.Uri;
+import android.text.TextUtils;
+import java.util.ArrayList;
+import java.util.HashMap;
+import org.telegram.messenger.beta.R;
+import org.telegram.tgnet.ConnectionsManager;
+import org.telegram.tgnet.TLObject;
+import org.telegram.tgnet.TLRPC;
+import org.telegram.tgnet.tl.TL_toncenter;
+import org.telegram.tgnet.tl.TL_wallet;
+import org.telegram.ui.ActionBar.e;
+import org.telegram.ui.LaunchActivity;
+import org.telegram.ui.Wallet.c;
+import org.telegram.ui.WallpapersListActivity;
+import org.telegram.utils.twidget.z;
 
-/* compiled from: r8-map-id-f62e236920763c998eb624a0ee24bec0d616b5d14d253ce5ce80e1d3a8d76c43 */
-/* loaded from: classes.dex */
-public final class jhc {
+/* compiled from: r8-map-id-a1fbd2bd6d1f506293aad2a8b3024b9d8b92e90e827b38a0958e3a1a37fff2c9 */
+/* loaded from: classes2.dex */
+public final /* synthetic */ class jhc implements Runnable {
     public final /* synthetic */ byte a;
+    public final /* synthetic */ int b;
+    public final /* synthetic */ Object c;
+    public final /* synthetic */ Object d;
 
-    public /* synthetic */ jhc(byte b) {
-        this.a = b;
+    public /* synthetic */ jhc(int i, ovc ovcVar, c cVar) {
+        this.a = (byte) 1;
+        this.b = i;
+        this.c = ovcVar;
+        this.d = cVar;
     }
 
-    /* JADX WARN: Removed duplicated region for block: B:21:0x0049  */
-    /*
-        Code decompiled incorrectly, please refer to instructions dump.
-    */
-    public final String a(int i, int i2, byte[] bArr) {
+    /* JADX WARN: Multi-variable type inference failed */
+    @Override // java.lang.Runnable
+    public final void run() {
+        j7d j7dVar;
+        Object[] objArr = 0;
         switch (this.a) {
             case 0:
-                if ((i | i2 | ((bArr.length - i) - i2)) < 0) {
-                    throw new ArrayIndexOutOfBoundsException(String.format("buffer length=%d, index=%d, size=%d", Integer.valueOf(bArr.length), Integer.valueOf(i), Integer.valueOf(i2)));
+                lhc lhcVar = (lhc) this.c;
+                String str = (String) this.d;
+                int i = this.b;
+                lhcVar.c.remove(str);
+                ConnectionsManager.getInstance(lhcVar.a).cancelRequest(i, true);
+                break;
+            case 1:
+                int i2 = this.b;
+                ovc ovcVar = (ovc) this.c;
+                c cVar = (c) this.d;
+                ConnectionsManager connectionsManager = ConnectionsManager.getInstance(i2);
+                connectionsManager.sendRequestTyped(new TL_toncenter.getOnrampProviders(), new pc(objArr == true ? 1 : 0), new p((Object) ovcVar, (Object) cVar, (Object) connectionsManager, (byte) 28));
+                break;
+            case 2:
+                Context context = (Context) this.c;
+                int i3 = this.b;
+                String str2 = ((TL_wallet.walletTransaction[]) this.d)[0].tx_hash;
+                if (!TextUtils.isEmpty(str2)) {
+                    String str3 = zg7.s1(i3).l4.P1.f;
+                    if (TextUtils.isEmpty(str3)) {
+                        str3 = "https://tonviewer.com/";
+                    } else if (!str3.endsWith("/")) {
+                        str3 = str3.concat("/");
+                    }
+                    StringBuilder l = z00.l(str3, "transaction/");
+                    l.append(Uri.encode(str2));
+                    k11.w(context, l.toString(), false);
+                    break;
                 }
-                int i3 = i + i2;
-                char[] cArr = new char[i2];
-                int i4 = 0;
-                while (i < i3) {
-                    byte b = bArr[i];
-                    if (b < 0) {
-                        while (i < i3) {
-                            int i5 = i + 1;
-                            byte b2 = bArr[i];
-                            if (b2 >= 0) {
-                                int i6 = i4 + 1;
-                                cArr[i4] = (char) b2;
-                                while (i5 < i3) {
-                                    byte b3 = bArr[i5];
-                                    if (b3 >= 0) {
-                                        i5++;
-                                        cArr[i6] = (char) b3;
-                                        i6++;
-                                    } else {
-                                        i4 = i6;
-                                        i = i5;
+                break;
+            case 3:
+                bxc bxcVar = (bxc) this.c;
+                int i4 = this.b;
+                Bitmap[] bitmapArr = (Bitmap[]) this.d;
+                if (bxcVar.f0 == i4) {
+                    bxcVar.i(bitmapArr);
+                    bxcVar.a.run();
+                    break;
+                }
+                break;
+            case 4:
+                hzc hzcVar = (hzc) this.c;
+                int i5 = this.b;
+                l1d l1dVar = (l1d) this.d;
+                int i6 = i5 + 1;
+                ArrayList arrayList = hzcVar.w;
+                if (i6 < arrayList.size()) {
+                    ((l1d) arrayList.get(i6)).a.requestFocus();
+                    break;
+                } else {
+                    ol.u1(l1dVar);
+                    break;
+                }
+            case 5:
+                f1d f1dVar = (f1d) this.c;
+                int i7 = this.b;
+                l1d l1dVar2 = (l1d) this.d;
+                int i8 = i7 + 1;
+                ArrayList arrayList2 = f1dVar.d;
+                if (i8 < arrayList2.size()) {
+                    ((l1d) arrayList2.get(i8)).a.requestFocus();
+                    break;
+                } else {
+                    ol.u1(l1dVar2);
+                    break;
+                }
+            case 6:
+                int i9 = this.b;
+                String str4 = (String) this.d;
+                qic qicVar = (qic) this.c;
+                y1d[] y1dVarArr = y1d.f;
+                y1d y1dVar = y1dVarArr[i9];
+                if (y1dVar == null) {
+                    y1dVar = new y1d(i9);
+                    y1dVarArr[i9] = y1dVar;
+                }
+                y1dVar.d(str4, true, null, null, qicVar);
+                break;
+            case 7:
+                s2d s2dVar = (s2d) this.c;
+                int i10 = this.b;
+                TLObject tLObject = (TLObject) this.d;
+                HashMap hashMap = s2dVar.e;
+                WallpapersListActivity wallpapersListActivity = s2dVar.F;
+                ArrayList arrayList3 = s2dVar.d;
+                if (i10 == s2dVar.w) {
+                    s2dVar.s = 0;
+                    int size = arrayList3.size();
+                    if (tLObject != null) {
+                        TLRPC.messages_BotResults messages_botresults = (TLRPC.messages_BotResults) tLObject;
+                        s2dVar.r = messages_botresults.next_offset;
+                        int size2 = messages_botresults.results.size();
+                        for (int i11 = 0; i11 < size2; i11++) {
+                            TLRPC.BotInlineResult botInlineResult = messages_botresults.results.get(i11);
+                            if ("photo".equals(botInlineResult.type) && !hashMap.containsKey(botInlineResult.id)) {
+                                ps6 ps6Var = new ps6();
+                                TLRPC.Photo photo = botInlineResult.photo;
+                                if (photo != null) {
+                                    TLRPC.PhotoSize x = qe4.x(photo.sizes, ol.Z0(false), false, null, false);
+                                    TLRPC.PhotoSize x2 = qe4.x(botInlineResult.photo.sizes, es7.q5, false, null, false);
+                                    if (x != null) {
+                                        ps6Var.E = x.w;
+                                        ps6Var.F = x.h;
+                                        ps6Var.L = x;
+                                        ps6Var.K = botInlineResult.photo;
+                                        ps6Var.G = x.size;
+                                        ps6Var.M = x2;
+                                        ps6Var.B = botInlineResult.id;
+                                        ps6Var.H = false;
+                                        arrayList3.add(ps6Var);
+                                        hashMap.put(ps6Var.B, ps6Var);
                                     }
+                                } else if (botInlineResult.content != null) {
+                                    int i12 = 0;
+                                    while (true) {
+                                        if (i12 < botInlineResult.content.attributes.size()) {
+                                            TLRPC.DocumentAttribute documentAttribute = botInlineResult.content.attributes.get(i12);
+                                            if (documentAttribute instanceof TLRPC.TL_documentAttributeImageSize) {
+                                                ps6Var.E = documentAttribute.w;
+                                                ps6Var.F = documentAttribute.h;
+                                            } else {
+                                                i12++;
+                                            }
+                                        }
+                                    }
+                                    TLRPC.WebDocument webDocument = botInlineResult.thumb;
+                                    if (webDocument != null) {
+                                        ps6Var.D = webDocument.url;
+                                    } else {
+                                        ps6Var.D = null;
+                                    }
+                                    TLRPC.WebDocument webDocument2 = botInlineResult.content;
+                                    ps6Var.C = webDocument2.url;
+                                    ps6Var.G = webDocument2.size;
+                                    ps6Var.B = botInlineResult.id;
+                                    ps6Var.H = false;
+                                    arrayList3.add(ps6Var);
+                                    hashMap.put(ps6Var.B, ps6Var);
                                 }
-                                i4 = i6;
-                                i = i5;
-                            } else if (b2 < -32) {
-                                if (i5 >= i3) {
-                                    throw bv5.a();
-                                }
-                                i += 2;
-                                byte b4 = bArr[i5];
-                                int i7 = i4 + 1;
-                                if (b2 < -62 || d8f.a(b4)) {
-                                    throw bv5.a();
-                                }
-                                cArr[i4] = (char) (((b2 & 31) << 6) | (b4 & 63));
-                                i4 = i7;
-                            } else if (b2 < -16) {
-                                if (i5 >= i3 - 1) {
-                                    throw bv5.a();
-                                }
-                                int i8 = i + 2;
-                                byte b5 = bArr[i5];
-                                i += 3;
-                                byte b6 = bArr[i8];
-                                int i9 = i4 + 1;
-                                if (d8f.a(b5) || ((b2 == -32 && b5 < -96) || ((b2 == -19 && b5 >= -96) || d8f.a(b6)))) {
-                                    throw bv5.a();
-                                }
-                                cArr[i4] = (char) (((b2 & 15) << 12) | ((b5 & 63) << 6) | (b6 & 63));
-                                i4 = i9;
-                            } else {
-                                if (i5 >= i3 - 2) {
-                                    throw bv5.a();
-                                }
-                                byte b7 = bArr[i5];
-                                int i10 = i + 3;
-                                byte b8 = bArr[i + 2];
-                                i += 4;
-                                byte b9 = bArr[i10];
-                                int i11 = i4 + 1;
-                                if (d8f.a(b7) || (((b7 + 112) + (b2 << 28)) >> 30) != 0 || d8f.a(b8) || d8f.a(b9)) {
-                                    throw bv5.a();
-                                }
-                                int i12 = ((b2 & 7) << 18) | ((b7 & 63) << 12) | ((b8 & 63) << 6) | (b9 & 63);
-                                cArr[i4] = (char) ((i12 >>> 10) + 55232);
-                                cArr[i11] = (char) ((i12 & 1023) + 56320);
-                                i4 += 2;
                             }
                         }
-                        return new String(cArr, 0, i4);
+                        s2dVar.f = size == arrayList3.size() || s2dVar.r == null;
                     }
-                    i++;
-                    cArr[i4] = (char) b;
-                    i4++;
-                }
-                while (i < i3) {
-                }
-                return new String(cArr, 0, i4);
-            default:
-                Charset charset = pu5.a;
-                String str = new String(bArr, i, i2, charset);
-                if (str.indexOf(65533) < 0 || Arrays.equals(str.getBytes(charset), Arrays.copyOfRange(bArr, i, i2 + i))) {
-                    return str;
-                }
-                throw bv5.a();
-        }
-    }
-
-    /* JADX WARN: Removed duplicated region for block: B:79:0x017f  */
-    /* JADX WARN: Removed duplicated region for block: B:81:0x0183  */
-    /*
-        Code decompiled incorrectly, please refer to instructions dump.
-    */
-    public final int b(String str, byte[] bArr, int i, int i2) {
-        int i3;
-        char charAt;
-        int i4;
-        int i5;
-        char charAt2;
-        char c = 2048;
-        char c2 = 128;
-        char c3 = 55296;
-        switch (this.a) {
-            case 0:
-                int length = str.length();
-                int i6 = i2 + i;
-                int i7 = 0;
-                while (i7 < length) {
-                    int i8 = i7 + i;
-                    if (i8 < i6 && (charAt = str.charAt(i7)) < 128) {
-                        bArr[i8] = (byte) charAt;
-                        i7++;
-                    }
-                    if (i7 != length) {
-                        return i + length;
-                    }
-                    int i9 = i + i7;
-                    while (i7 < length) {
-                        char charAt3 = str.charAt(i7);
-                        if (charAt3 < 128 && i9 < i6) {
-                            bArr[i9] = (byte) charAt3;
-                            i9++;
-                        } else if (charAt3 < 2048 && i9 <= i6 - 2) {
-                            int i10 = i9 + 1;
-                            bArr[i9] = (byte) ((charAt3 >>> 6) | 960);
-                            i9 += 2;
-                            bArr[i10] = (byte) ((charAt3 & '?') | 128);
-                        } else {
-                            if ((charAt3 >= 55296 && 57343 >= charAt3) || i9 > i6 - 3) {
-                                if (i9 > i6 - 4) {
-                                    if (55296 <= charAt3 && charAt3 <= 57343 && ((i3 = i7 + 1) == str.length() || !Character.isSurrogatePair(charAt3, str.charAt(i3)))) {
-                                        throw new khc(i7, length);
-                                    }
-                                    u5d.m(charAt3, i9);
-                                    return 0;
-                                }
-                                int i11 = i7 + 1;
-                                if (i11 != str.length()) {
-                                    char charAt4 = str.charAt(i11);
-                                    if (Character.isSurrogatePair(charAt3, charAt4)) {
-                                        int codePoint = Character.toCodePoint(charAt3, charAt4);
-                                        bArr[i9] = (byte) ((codePoint >>> 18) | or7.O3);
-                                        bArr[i9 + 1] = (byte) (((codePoint >>> 12) & 63) | 128);
-                                        int i12 = i9 + 3;
-                                        bArr[i9 + 2] = (byte) (((codePoint >>> 6) & 63) | 128);
-                                        i9 += 4;
-                                        bArr[i12] = (byte) ((codePoint & 63) | 128);
-                                        i7 = i11;
-                                    } else {
-                                        i7 = i11;
-                                    }
-                                }
-                                throw new khc(i7 - 1, length);
-                            }
-                            bArr[i9] = (byte) ((charAt3 >>> '\f') | 480);
-                            int i13 = i9 + 2;
-                            bArr[i9 + 1] = (byte) (((charAt3 >>> 6) & 63) | 128);
-                            i9 += 3;
-                            bArr[i13] = (byte) ((charAt3 & '?') | 128);
+                    if (size != arrayList3.size()) {
+                        int i13 = size % wallpapersListActivity.O;
+                        float f = size;
+                        int ceil = (int) Math.ceil(f / r15);
+                        if (i13 != 0) {
+                            s2dVar.g(((int) Math.ceil(f / wallpapersListActivity.O)) - 1);
                         }
-                        i7++;
+                        wallpapersListActivity.I.p(ceil, ((int) Math.ceil(arrayList3.size() / wallpapersListActivity.O)) - ceil);
                     }
-                    return i9;
-                }
-                if (i7 != length) {
+                    wallpapersListActivity.L.c();
+                    break;
                 }
                 break;
             default:
-                long j = i;
-                long j2 = i2 + j;
-                int length2 = str.length();
-                if (length2 > i2 || bArr.length - i2 < i) {
-                    throw new ArrayIndexOutOfBoundsException("Failed writing " + str.charAt(length2 - 1) + " at index " + (i + i2));
-                }
-                int i14 = 0;
-                while (i14 < length2 && (charAt2 = str.charAt(i14)) < 128) {
-                    ifc.j(bArr, j, (byte) charAt2);
-                    i14++;
-                    j++;
-                }
-                if (i14 != length2) {
-                    while (i14 < length2) {
-                        char charAt5 = str.charAt(i14);
-                        if (charAt5 >= c2 || j >= j2) {
-                            if (charAt5 >= c || j > j2 - 2) {
-                                i4 = i14;
-                                if ((charAt5 >= c3 && 57343 >= charAt5) || j > j2 - 3) {
-                                    if (j > j2 - 4) {
-                                        if (55296 <= charAt5 && charAt5 <= 57343 && ((i5 = i4 + 1) == length2 || !Character.isSurrogatePair(charAt5, str.charAt(i5)))) {
-                                            throw new khc(i4, length2);
-                                        }
-                                        throw new ArrayIndexOutOfBoundsException("Failed writing " + charAt5 + " at index " + j);
-                                    }
-                                    i14 = i4 + 1;
-                                    if (i14 != length2) {
-                                        char charAt6 = str.charAt(i14);
-                                        if (Character.isSurrogatePair(charAt5, charAt6)) {
-                                            int codePoint2 = Character.toCodePoint(charAt5, charAt6);
-                                            ifc.j(bArr, j, (byte) ((codePoint2 >>> 18) | or7.O3));
-                                            ifc.j(bArr, j + 1, (byte) (((codePoint2 >>> 12) & 63) | 128));
-                                            long j3 = j + 3;
-                                            ifc.j(bArr, j + 2, (byte) (((codePoint2 >>> 6) & 63) | 128));
-                                            j += 4;
-                                            ifc.j(bArr, j3, (byte) ((codePoint2 & 63) | 128));
-                                        }
-                                    } else {
-                                        i14 = i4;
-                                    }
-                                    throw new khc(i14 - 1, length2);
-                                }
-                                ifc.j(bArr, j, (byte) ((charAt5 >>> '\f') | 480));
-                                long j4 = j + 2;
-                                ifc.j(bArr, j + 1, (byte) (((charAt5 >>> 6) & 63) | c2));
-                                j += 3;
-                                ifc.j(bArr, j4, (byte) ((charAt5 & '?') | 128));
-                            } else {
-                                i4 = i14;
-                                long j5 = j + 1;
-                                ifc.j(bArr, j, (byte) ((charAt5 >>> 6) | 960));
-                                j += 2;
-                                ifc.j(bArr, j5, (byte) ((charAt5 & '?') | c2));
+                z zVar = (z) this.c;
+                int i14 = this.b;
+                String str5 = (String) this.d;
+                if (!zVar.A && (j7dVar = zVar.R) != null) {
+                    if (i14 != 13) {
+                        boolean equals = "1".equals(str5);
+                        if (j7dVar.z != equals) {
+                            j7dVar.z = equals;
+                            raf rafVar = j7dVar.d;
+                            if (rafVar != null) {
+                                rafVar.getClass();
+                                c7d.F();
+                                break;
                             }
-                            i14 = i4;
-                        } else {
-                            ifc.j(bArr, j, (byte) charAt5);
-                            j++;
                         }
-                        i14++;
-                        c = 2048;
-                        c2 = 128;
-                        c3 = 55296;
+                    } else if (j7dVar.d != null && !TextUtils.isEmpty(str5)) {
+                        ol.g(str5);
+                        e S = ol.D3() ? LaunchActivity.S() : null;
+                        if (S != null) {
+                            if (str5.length() > 80) {
+                                str5 = str5.substring(0, 80).concat("…");
+                            }
+                            b41.b0(S).Q(R.raw.copy, 36, pf6.a0(null, null, 2131742410, str5)).j();
+                            break;
+                        }
                     }
                 }
-                return (int) j;
+                break;
         }
+    }
+
+    public /* synthetic */ jhc(int i, String str, qic qicVar) {
+        this.a = (byte) 6;
+        this.b = i;
+        this.d = str;
+        this.c = qicVar;
+    }
+
+    public /* synthetic */ jhc(lhc lhcVar, String str, int i) {
+        this.a = (byte) 0;
+        this.c = lhcVar;
+        this.d = str;
+        this.b = i;
+    }
+
+    public /* synthetic */ jhc(Object obj, int i, Object obj2, byte b) {
+        this.a = b;
+        this.c = obj;
+        this.b = i;
+        this.d = obj2;
     }
 }

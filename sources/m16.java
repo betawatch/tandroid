@@ -1,24 +1,39 @@
 // default package
 
-import android.content.Context;
+import android.view.View;
+import android.view.ViewTreeObserver;
 
-/* compiled from: r8-map-id-f62e236920763c998eb624a0ee24bec0d616b5d14d253ce5ce80e1d3a8d76c43 */
-/* loaded from: classes2.dex */
-public final class m16 extends iy3 {
-    public final /* synthetic */ y16 z1;
+/* compiled from: r8-map-id-a1fbd2bd6d1f506293aad2a8b3024b9d8b92e90e827b38a0958e3a1a37fff2c9 */
+/* loaded from: classes3.dex */
+public final class m16 implements View.OnAttachStateChangeListener {
+    public final /* synthetic */ boolean a;
+    public final /* synthetic */ View b;
+    public final /* synthetic */ n16 c;
 
-    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
-    public m16(y16 y16Var, Context context, z06 z06Var) {
-        super(z06Var, context, false, false);
-        this.z1 = y16Var;
+    public m16(n16 n16Var, boolean z, View view) {
+        this.c = n16Var;
+        this.a = z;
+        this.b = view;
     }
 
-    @Override // iy3
-    public final boolean z0(Integer num) {
-        if (num.intValue() != 6) {
-            return num.intValue() == 2;
+    @Override // android.view.View.OnAttachStateChangeListener
+    public final void onViewAttachedToWindow(View view) {
+        boolean z = this.a;
+        n16 n16Var = this.c;
+        if (z) {
+            n16Var.b = view.getRootView();
         }
-        tc1 tc1Var = this.z1.P1;
-        return tc1Var != null && tc1Var.c();
+        View view2 = this.b;
+        view2.getViewTreeObserver().addOnGlobalLayoutListener(n16Var.j);
+        view2.addOnLayoutChangeListener(n16Var.i);
+    }
+
+    @Override // android.view.View.OnAttachStateChangeListener
+    public final void onViewDetachedFromWindow(View view) {
+        View view2 = this.b;
+        ViewTreeObserver viewTreeObserver = view2.getViewTreeObserver();
+        n16 n16Var = this.c;
+        viewTreeObserver.removeOnGlobalLayoutListener(n16Var.j);
+        view2.removeOnLayoutChangeListener(n16Var.i);
     }
 }

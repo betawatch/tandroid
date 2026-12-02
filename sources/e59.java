@@ -1,57 +1,23 @@
 // default package
 
-import org.telegram.tgnet.TLObject;
+/* compiled from: r8-map-id-a1fbd2bd6d1f506293aad2a8b3024b9d8b92e90e827b38a0958e3a1a37fff2c9 */
+/* loaded from: classes2.dex */
+public final class e59 {
+    public final String a;
+    public final String b;
+    public final boolean c;
+    public final boolean d;
+    public final boolean e;
+    public final long f;
+    public final boolean g;
 
-/* compiled from: r8-map-id-f62e236920763c998eb624a0ee24bec0d616b5d14d253ce5ce80e1d3a8d76c43 */
-/* loaded from: classes.dex */
-public class e59 {
-    public static final e59 d;
-    public final /* synthetic */ byte a;
-    public int b;
-    public int c;
-
-    static {
-        int i = 0;
-        d = new e59(i, i, (byte) 0);
-    }
-
-    public /* synthetic */ e59(int i, int i2, byte b) {
-        this.a = b;
-        this.b = i;
-        this.c = i2;
-    }
-
-    public final int a() {
-        int i = this.c;
-        if (i == 2) {
-            return 10;
-        }
-        if (i == 5) {
-            return 11;
-        }
-        if (i == 29) {
-            return 12;
-        }
-        if (i != 42) {
-            return i != 22 ? i != 23 ? 0 : 15 : TLObject.FLAG_30;
-        }
-        return 16;
-    }
-
-    public final int b() {
-        return this.b | this.c;
-    }
-
-    public final String toString() {
-        switch (this.a) {
-            case 0:
-                StringBuilder sb = new StringBuilder(e59.class.getSimpleName());
-                sb.append("[position = ");
-                sb.append(this.b);
-                sb.append(", length = ");
-                return nm9.k(sb, this.c, "]");
-            default:
-                return super.toString();
-        }
+    public e59(String str, String str2, boolean z, boolean z2, boolean z3, long j, boolean z4) {
+        this.a = str;
+        this.b = str2;
+        this.c = z;
+        this.d = z2;
+        this.e = z3;
+        this.f = j;
+        this.g = z4;
     }
 }

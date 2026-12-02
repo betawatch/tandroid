@@ -1,9 +1,60 @@
 // default package
 
-/* compiled from: r8-map-id-f62e236920763c998eb624a0ee24bec0d616b5d14d253ce5ce80e1d3a8d76c43 */
+import android.content.Context;
+import android.graphics.Canvas;
+import android.graphics.drawable.Drawable;
+import android.view.View;
+
+/* compiled from: r8-map-id-a1fbd2bd6d1f506293aad2a8b3024b9d8b92e90e827b38a0958e3a1a37fff2c9 */
 /* loaded from: classes2.dex */
-public final class lz4 {
-    public String a;
-    public String b;
-    public uq0 c;
+public final class lz4 extends psa {
+    public final /* synthetic */ qz4 q0;
+
+    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
+    public lz4(qz4 qz4Var, Context context) {
+        super(context, null);
+        this.q0 = qz4Var;
+    }
+
+    @Override // psa
+    public final boolean P() {
+        return false;
+    }
+
+    @Override // psa
+    public final boolean Q() {
+        return false;
+    }
+
+    @Override // psa
+    public final void U(Drawable drawable) {
+        qz4 qz4Var = this.q0;
+        qz4Var.j1.a = qz4Var.i1.c(drawable);
+    }
+
+    @Override // android.view.ViewGroup
+    public final boolean drawChild(Canvas canvas, View view, long j) {
+        if (view != this.M) {
+            return super.drawChild(canvas, view, j);
+        }
+        qz4 qz4Var = this.q0;
+        w25 w25Var = qz4Var.j1.a;
+        if (w25Var instanceof x25) {
+            ((x25) w25Var).b(getWidth(), getHeight());
+        }
+        qz4Var.j1.e(0.0f, 0.0f, getWidth(), getHeight(), canvas);
+        return false;
+    }
+
+    @Override // psa
+    public final Drawable getNewDrawable() {
+        Drawable drawable = this.q0.t1;
+        return drawable != null ? drawable : super.getNewDrawable();
+    }
+
+    @Override // psa, android.widget.FrameLayout, android.view.ViewGroup, android.view.View
+    public final void onLayout(boolean z, int i, int i2, int i3, int i4) {
+        super.onLayout(z, i, i2, i3, i4);
+        this.q0.y0();
+    }
 }

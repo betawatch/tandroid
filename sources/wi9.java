@@ -1,6 +1,48 @@
 // default package
 
-/* compiled from: r8-map-id-f62e236920763c998eb624a0ee24bec0d616b5d14d253ce5ce80e1d3a8d76c43 */
-/* loaded from: classes.dex */
-public abstract class wi9 extends s25 {
+/* compiled from: r8-map-id-a1fbd2bd6d1f506293aad2a8b3024b9d8b92e90e827b38a0958e3a1a37fff2c9 */
+/* loaded from: classes2.dex */
+public final class wi9 implements as7 {
+    public final int a;
+    public final t2b b;
+    public final pi9 c;
+    public ui9 d;
+    public boolean e;
+
+    public wi9(int i, long j) {
+        this.a = i;
+        t2b t2bVar = new t2b(i, 0L, false);
+        this.b = t2bVar;
+        t2bVar.p = j;
+        pi9 pi9Var = new pi9(i, j, new lm7(this, (byte) 28));
+        pi9Var.y = true;
+        this.c = pi9Var;
+    }
+
+    public final void a() {
+        if (this.e) {
+            return;
+        }
+        es7.f(this.a).b(this, es7.H3);
+        this.b.a();
+        this.c.o(false);
+        this.e = true;
+    }
+
+    public final void b() {
+        if (this.e) {
+            es7.f(this.a).n(this, es7.H3);
+            this.b.f();
+            this.c.i();
+            this.e = false;
+        }
+    }
+
+    @Override // as7
+    public final void didReceivedNotification(int i, int i2, Object... objArr) {
+        ui9 ui9Var;
+        if (i == es7.H3 && objArr[1] == this.b && (ui9Var = this.d) != null) {
+            ui9Var.run();
+        }
+    }
 }

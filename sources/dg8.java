@@ -1,22 +1,30 @@
 // default package
 
-import android.view.ContextThemeWrapper;
-import org.telegram.ui.PhotoViewer;
-
-/* compiled from: r8-map-id-f62e236920763c998eb624a0ee24bec0d616b5d14d253ce5ce80e1d3a8d76c43 */
+/* compiled from: r8-map-id-a1fbd2bd6d1f506293aad2a8b3024b9d8b92e90e827b38a0958e3a1a37fff2c9 */
 /* loaded from: classes2.dex */
-public final class dg8 extends c8b {
-    public final /* synthetic */ PhotoViewer c;
+public final /* synthetic */ class dg8 implements qic {
+    public final /* synthetic */ byte a;
+    public final /* synthetic */ ig8 b;
+    public final /* synthetic */ boolean c;
 
-    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
-    public dg8(PhotoViewer photoViewer, ContextThemeWrapper contextThemeWrapper) {
-        super(contextThemeWrapper);
-        this.c = photoViewer;
+    public /* synthetic */ dg8(ig8 ig8Var, boolean z, byte b) {
+        this.a = b;
+        this.b = ig8Var;
+        this.c = z;
     }
 
-    @Override // android.view.View
-    public final void setAlpha(float f) {
-        super.setAlpha(f);
-        this.c.h0.invalidate();
+    @Override // qic
+    public final void a(Object obj) {
+        byte b = this.a;
+        boolean z = this.c;
+        ig8 ig8Var = this.b;
+        switch (b) {
+            case 0:
+                b41.F(ig8Var.b.f0, z).j();
+                break;
+            default:
+                b41.F(ig8Var.b.f0, z).j();
+                break;
+        }
     }
 }

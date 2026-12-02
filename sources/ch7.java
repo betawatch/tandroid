@@ -1,174 +1,152 @@
 // default package
 
+import android.animation.ValueAnimator;
+import android.content.Context;
+import android.graphics.Canvas;
+import android.graphics.Paint;
+import android.graphics.PorterDuff;
+import android.text.SpannableStringBuilder;
 import android.text.TextUtils;
+import android.text.style.CharacterStyle;
+import android.view.View;
+import android.widget.FrameLayout;
+import android.widget.ImageView;
+import android.widget.TextView;
 import java.util.ArrayList;
-import org.telegram.SQLite.SQLiteCursor;
-import org.telegram.SQLite.SQLiteDatabase;
-import org.telegram.tgnet.NativeByteBuffer;
-import org.telegram.tgnet.TLRPC;
+import org.telegram.messenger.beta.R;
+import org.telegram.tgnet.TLObject;
 
-/* compiled from: r8-map-id-f62e236920763c998eb624a0ee24bec0d616b5d14d253ce5ce80e1d3a8d76c43 */
+/* compiled from: r8-map-id-a1fbd2bd6d1f506293aad2a8b3024b9d8b92e90e827b38a0958e3a1a37fff2c9 */
 /* loaded from: classes2.dex */
-public final /* synthetic */ class ch7 implements Runnable {
-    public final /* synthetic */ byte a = 2;
-    public final /* synthetic */ vi7 b;
-    public final /* synthetic */ long c;
-    public final /* synthetic */ long d;
-    public final /* synthetic */ int e;
-    public final /* synthetic */ int f;
-    public final /* synthetic */ Object h;
+public final class ch7 extends FrameLayout {
+    public final stb a;
+    public final fd0 b;
+    public final TextView[] c;
+    public final TextView[] d;
+    public float e;
+    public ValueAnimator f;
 
-    public /* synthetic */ ch7(vi7 vi7Var, long j, int i, TLRPC.InputChannel inputChannel, int i2, long j2) {
-        this.b = vi7Var;
-        this.c = j;
-        this.e = i;
-        this.h = inputChannel;
-        this.f = i2;
-        this.d = j2;
+    public ch7(Context context, stb stbVar) {
+        super(context);
+        this.c = new TextView[2];
+        this.d = new TextView[2];
+        this.a = stbVar;
+        setWillNotDraw(false);
+        fd0 fd0Var = new fd0(this, false);
+        this.b = fd0Var;
+        fd0Var.l = true;
+        fd0Var.p = ol.M(75.0f);
+        fd0Var.o = ol.M(48.0f);
+        fd0Var.x = true;
+        fd0Var.s = ol.M(22.0f);
+        int i = 0;
+        while (i < 2) {
+            this.c[i] = new TextView(context);
+            vub.X(this.c[i], xtb.G6, stbVar);
+            this.c[i].setTypeface(ol.o());
+            this.c[i].setTextSize(1, 14.0f);
+            int i2 = 8;
+            this.c[i].setVisibility(i == 0 ? 0 : 8);
+            addView(this.c[i], tye.d(-1, -2.0f, 48, 76.0f, 7.0f, 40.0f, 0.0f));
+            this.d[i] = new TextView(context);
+            vub.X(this.d[i], xtb.z6, stbVar);
+            this.d[i].setTextSize(1, 12.0f);
+            TextView textView = this.d[i];
+            if (i == 0) {
+                i2 = 0;
+            }
+            textView.setVisibility(i2);
+            addView(this.d[i], tye.d(-1, -2.0f, 48, 76.0f, 26.33f, 40.0f, 0.0f));
+            i++;
+        }
+        ImageView k = jg4.k(context, R.drawable.msg_arrowright);
+        vub.s(k, xtb.P5, stbVar, PorterDuff.Mode.SRC_IN);
+        addView(k, tye.d(24, 24.0f, 21, 0.0f, 0.0f, 8.66f, 0.0f));
     }
 
-    /* JADX WARN: Code restructure failed: missing block: B:24:0x00e8, code lost:
-    
-        if (r12 != null) goto L48;
-     */
-    @Override // java.lang.Runnable
-    /*
-        Code decompiled incorrectly, please refer to instructions dump.
-    */
-    public final void run() {
-        SQLiteCursor sQLiteCursor;
-        mx8 mx8Var;
-        SQLiteCursor sQLiteCursor2;
-        boolean z;
-        int i;
-        boolean z2;
-        byte b = this.a;
-        Object obj = this.h;
-        switch (b) {
-            case 0:
-                this.b.getMessagesController().y3(-this.c, this.e, (TLRPC.InputChannel) obj, this.f, this.d, true);
-                return;
-            case 1:
-                this.b.c2(this.c, this.d, (Integer) obj, this.e, this.f, 0, 0);
-                return;
-            default:
-                mx8 mx8Var2 = (mx8) obj;
-                final int i2 = this.e;
-                final vi7 vi7Var = this.b;
-                final long j = this.c;
-                long j2 = this.d;
-                final ArrayList arrayList = new ArrayList();
-                ArrayList arrayList2 = new ArrayList();
-                ArrayList arrayList3 = new ArrayList();
-                try {
-                    try {
-                        SQLiteDatabase sQLiteDatabase = vi7Var.b;
-                        if (i2 <= 0) {
-                            try {
-                                sQLiteCursor2 = sQLiteDatabase.queryFinalized("SELECT data, mid FROM messages_v2 WHERE uid = ? ORDER BY mid DESC LIMIT 10", Long.valueOf(-j));
-                                i = 1;
-                                z2 = false;
-                            } catch (Exception e) {
-                                e = e;
-                                mx8Var = mx8Var2;
-                                z = true;
-                                sQLiteCursor2 = null;
-                                zd4.g(e, z);
-                                break;
-                            } catch (Throwable th) {
-                                th = th;
-                                sQLiteCursor = null;
-                                if (sQLiteCursor != null) {
-                                    sQLiteCursor.dispose();
-                                }
-                                throw th;
-                            }
-                        } else {
-                            z2 = false;
-                            i = 1;
-                            sQLiteCursor2 = sQLiteDatabase.queryFinalized("SELECT data, mid FROM messages_v2 WHERE uid = ? AND mid <= ? ORDER BY mid DESC LIMIT 10", Long.valueOf(-j), Integer.valueOf(i2));
-                        }
-                        try {
-                            ArrayList arrayList4 = new ArrayList();
-                            ArrayList arrayList5 = new ArrayList();
-                            while (sQLiteCursor2.next()) {
-                                boolean z3 = z2;
-                                NativeByteBuffer byteBufferValue = sQLiteCursor2.byteBufferValue(z3 ? 1 : 0);
-                                if (byteBufferValue != null) {
-                                    mx8Var = mx8Var2;
-                                    try {
-                                        TLRPC.Message TLdeserialize = TLRPC.Message.TLdeserialize(byteBufferValue, byteBufferValue.readInt32(z3), z3);
-                                        TLdeserialize.readAttachPath(byteBufferValue, j2);
-                                        byteBufferValue.reuse();
-                                        TLdeserialize.id = sQLiteCursor2.intValue(i);
-                                        TLdeserialize.dialog_id = -j;
-                                        vi7.d(TLdeserialize, arrayList4, arrayList5, null);
-                                        arrayList.add(TLdeserialize);
-                                    } catch (Exception e2) {
-                                        e = e2;
-                                        z = true;
-                                        zd4.g(e, z);
-                                    }
-                                } else {
-                                    mx8Var = mx8Var2;
-                                }
-                                mx8Var2 = mx8Var;
-                                z2 = false;
-                                i = 1;
-                            }
-                            mx8Var = mx8Var2;
-                            sQLiteCursor2.dispose();
-                            if (!arrayList.isEmpty()) {
-                                if (!arrayList4.isEmpty()) {
-                                    vi7Var.m0(arrayList4, arrayList2, false);
-                                }
-                                if (!arrayList5.isEmpty()) {
-                                    vi7Var.R(TextUtils.join(",", arrayList5), arrayList3);
-                                }
-                            }
-                        } catch (Exception e3) {
-                            e = e3;
-                            mx8Var = mx8Var2;
-                        }
-                    } catch (Throwable th2) {
-                        th = th2;
-                    }
-                } catch (Exception e4) {
-                    e = e4;
-                    mx8Var = mx8Var2;
-                    sQLiteCursor2 = null;
-                } catch (Throwable th3) {
-                    th = th3;
-                    sQLiteCursor = null;
-                }
-                sQLiteCursor2.dispose();
-                final int i3 = this.f;
-                final mx8 mx8Var3 = mx8Var;
-                gl.d3(new Runnable() { // from class: lx8
-                    @Override // java.lang.Runnable
-                    public final void run() {
-                        mx8.this.d(i3, i2, j, vi7Var, arrayList);
-                    }
-                });
-                return;
+    public final boolean a(lbb lbbVar) {
+        String str;
+        fd0 fd0Var;
+        int i = 0;
+        int i2 = 0;
+        while (true) {
+            ArrayList arrayList = lbbVar.i;
+            str = lbbVar.D;
+            int size = arrayList.size();
+            fd0Var = this.b;
+            if (i >= size || i2 >= 3) {
+                break;
+            }
+            t87 t87Var = (t87) lbbVar.i.get(i);
+            long j = t87Var.l.dialogId;
+            TextUtils.isEmpty(str);
+            fd0Var.j(i2, lbbVar.c, t87Var.l);
+            i2++;
+            i++;
+        }
+        fd0Var.i(i2);
+        fd0Var.a(false, true);
+        boolean isEmpty = TextUtils.isEmpty(str);
+        TextView[] textViewArr = this.c;
+        if (isEmpty) {
+            textViewArr[0].setText(pf6.H(' ', "HashtagStoriesFound", lbbVar.J));
+        } else {
+            textViewArr[0].setText(c(pf6.K("HashtagStoriesFoundChannel", lbbVar.J, ' ', z00.i("@", str))));
+        }
+        this.d[0].setText(pf6.a0(null, null, 2131749094, lbbVar.C));
+        return i2 > 0;
+    }
+
+    public final void b(int i, String str, String str2) {
+        boolean isEmpty = TextUtils.isEmpty(str2);
+        TextView[] textViewArr = this.c;
+        if (isEmpty) {
+            textViewArr[1].setText(pf6.H(' ', "HashtagMessagesFound", i));
+        } else {
+            textViewArr[1].setText(c(pf6.K("HashtagMessagesFoundChannel", i, ' ', z00.i("@", str2))));
+        }
+        this.d[1].setText(pf6.a0(null, null, 2131749103, str));
+    }
+
+    public final SpannableStringBuilder c(String str) {
+        int i = xtb.Fi;
+        stb stbVar = this.a;
+        SpannableStringBuilder N2 = ol.N2(str, i, stbVar, null, false);
+        try {
+            CharacterStyle[] characterStyleArr = (CharacterStyle[]) N2.getSpans(0, N2.length(), CharacterStyle.class);
+            for (int i2 = 0; i2 < characterStyleArr.length; i2++) {
+                int spanStart = N2.getSpanStart(characterStyleArr[i2]);
+                int spanEnd = N2.getSpanEnd(characterStyleArr[i2]);
+                N2.removeSpan(characterStyleArr[i2]);
+                N2.setSpan(new ar4(xtb.Fi, stbVar), spanStart, spanEnd, 0);
+            }
+            return N2;
+        } catch (Exception e) {
+            ve4.g(e, true);
+            return N2;
         }
     }
 
-    public /* synthetic */ ch7(vi7 vi7Var, long j, long j2, Integer num, int i, int i2) {
-        this.b = vi7Var;
-        this.c = j;
-        this.d = j2;
-        this.h = num;
-        this.e = i;
-        this.f = i2;
+    @Override // android.view.View
+    public final void onDraw(Canvas canvas) {
+        if (this.e > 0.0f) {
+            canvas.saveLayerAlpha(0.0f, 0.0f, getWidth(), getHeight(), (int) ((1.0f - this.e) * 255.0f), 31);
+        } else {
+            canvas.save();
+        }
+        canvas.translate(ol.V1(this.e, 0, -ol.M(62.0f)), 0.0f);
+        this.b.g(canvas);
+        canvas.restore();
+        super.onDraw(canvas);
+        Paint U0 = xtb.U0("paintDivider", this.a);
+        if (U0 == null) {
+            U0 = xtb.j0;
+        }
+        canvas.drawRect(0.0f, getHeight() - 1, getWidth(), getHeight(), U0);
     }
 
-    public /* synthetic */ ch7(mx8 mx8Var, int i, vi7 vi7Var, long j, long j2, int i2) {
-        this.h = mx8Var;
-        this.e = i;
-        this.b = vi7Var;
-        this.c = j;
-        this.d = j2;
-        this.f = i2;
+    @Override // android.widget.FrameLayout, android.view.View
+    public final void onMeasure(int i, int i2) {
+        super.onMeasure(View.MeasureSpec.makeMeasureSpec(View.MeasureSpec.getSize(i), TLObject.FLAG_30), View.MeasureSpec.makeMeasureSpec(ol.M(48.0f), TLObject.FLAG_30));
     }
 }

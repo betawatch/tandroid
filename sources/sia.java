@@ -1,57 +1,98 @@
 // default package
 
-import android.graphics.Rect;
-import android.view.MotionEvent;
 import android.view.View;
+import android.widget.Toast;
+import org.telegram.ui.PhotoViewer;
 
-/* compiled from: r8-map-id-f62e236920763c998eb624a0ee24bec0d616b5d14d253ce5ce80e1d3a8d76c43 */
+/* compiled from: r8-map-id-a1fbd2bd6d1f506293aad2a8b3024b9d8b92e90e827b38a0958e3a1a37fff2c9 */
 /* loaded from: classes2.dex */
-public final class sia implements View.OnTouchListener {
+public final /* synthetic */ class sia implements View.OnClickListener {
     public final /* synthetic */ byte a;
-    public final Rect b;
-    public final /* synthetic */ jja c;
+    public final /* synthetic */ zja b;
 
-    public sia(jja jjaVar, byte b) {
+    public /* synthetic */ sia(zja zjaVar, byte b) {
         this.a = b;
-        switch (b) {
-            case 1:
-                this.c = jjaVar;
-                this.b = new Rect();
-                break;
-            default:
-                this.c = jjaVar;
-                this.b = new Rect();
-                break;
-        }
+        this.b = zjaVar;
     }
 
-    @Override // android.view.View.OnTouchListener
-    public final boolean onTouch(View view, MotionEvent motionEvent) {
-        m8 m8Var;
-        m8 m8Var2;
+    @Override // android.view.View.OnClickListener
+    public final void onClick(View view) {
         byte b = this.a;
-        jja jjaVar = this.c;
-        Rect rect = this.b;
+        zja zjaVar = this.b;
         switch (b) {
             case 0:
-                if (motionEvent.getActionMasked() == 0 && (m8Var = jjaVar.A2) != null && m8Var.isShowing()) {
-                    view.getHitRect(rect);
-                    if (!rect.contains((int) motionEvent.getX(), (int) motionEvent.getY())) {
-                        jjaVar.A2.d(true);
-                        break;
+                zjaVar.K0(true);
+                break;
+            case 1:
+                zjaVar.V1.a(!r6.a.q, true);
+                zjaVar.Q0();
+                break;
+            case 2:
+                m8 m8Var = zjaVar.A2;
+                if (m8Var != null && m8Var.isShowing()) {
+                    zjaVar.A2.d(true);
+                }
+                zjaVar.K0(false);
+                break;
+            case 3:
+                m8 m8Var2 = zjaVar.A2;
+                if (m8Var2 != null && m8Var2.isShowing()) {
+                    zjaVar.A2.d(true);
+                }
+                zjaVar.K0(true);
+                break;
+            case 4:
+                String[] strArr = zjaVar.f2;
+                if (zjaVar.L1.m() == 0) {
+                    if (zjaVar.e2 || strArr[0] != null) {
+                        zjaVar.dismiss();
+                        PhotoViewer.r0().z(true, false);
+                        if (strArr[0] != null || !zjaVar.c2) {
+                            zjaVar.getContext();
+                            zjaVar.A0();
+                            break;
+                        } else {
+                            zjaVar.d2 = true;
+                            Toast.makeText(zjaVar.getContext(), pf6.M0(2131748522, null), 0).show();
+                            break;
+                        }
+                    }
+                }
+                break;
+            case 5:
+                String[] strArr2 = zjaVar.f2;
+                if (zjaVar.L1.m() == 0) {
+                    if (zjaVar.e2 || strArr2[0] != null) {
+                        zjaVar.dismiss();
+                        if (strArr2[0] != null || !zjaVar.c2) {
+                            zjaVar.getContext();
+                            zjaVar.A0();
+                            break;
+                        } else {
+                            zjaVar.d2 = true;
+                            Toast.makeText(zjaVar.getContext(), pf6.M0(2131748522, null), 0).show();
+                            break;
+                        }
                     }
                 }
                 break;
             default:
-                if (motionEvent.getActionMasked() == 0 && (m8Var2 = jjaVar.A2) != null && m8Var2.isShowing()) {
-                    view.getHitRect(rect);
-                    if (!rect.contains((int) motionEvent.getX(), (int) motionEvent.getY())) {
-                        jjaVar.A2.d(true);
-                        break;
+                String[] strArr3 = zjaVar.f2;
+                if (zjaVar.L1.m() == 0) {
+                    if (zjaVar.e2 || strArr3[0] != null) {
+                        zjaVar.dismiss();
+                        if (strArr3[0] != null || !zjaVar.c2) {
+                            zjaVar.getContext();
+                            zjaVar.A0();
+                            break;
+                        } else {
+                            zjaVar.d2 = true;
+                            Toast.makeText(zjaVar.getContext(), pf6.M0(2131748522, null), 0).show();
+                            break;
+                        }
                     }
                 }
                 break;
         }
-        return false;
     }
 }

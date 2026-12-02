@@ -1,16 +1,20 @@
 // default package
 
-import sun.misc.Unsafe;
-
-/* compiled from: r8-map-id-f62e236920763c998eb624a0ee24bec0d616b5d14d253ce5ce80e1d3a8d76c43 */
+/* compiled from: r8-map-id-a1fbd2bd6d1f506293aad2a8b3024b9d8b92e90e827b38a0958e3a1a37fff2c9 */
 /* loaded from: classes.dex */
-public abstract class pbf {
-    public static /* synthetic */ boolean a(Unsafe unsafe, lud ludVar, long j, Object obj, Object obj2) {
-        while (!unsafe.compareAndSwapObject(ludVar, j, obj, obj2)) {
-            if (unsafe.getObject(ludVar, j) != obj && unsafe.getObject(ludVar, j) != obj) {
-                return false;
-            }
-        }
-        return true;
+public final class pbf extends cgc {
+    @Override // cgc
+    public final void m(Object obj, long j, double d) {
+        this.a.putDouble(obj, j, d);
+    }
+
+    @Override // cgc
+    public final void n(Object obj, long j, float f) {
+        this.a.putFloat(obj, j, f);
+    }
+
+    @Override // cgc
+    public final void o(Object obj, long j, boolean z) {
+        this.a.putBoolean(obj, j, z);
     }
 }

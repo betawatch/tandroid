@@ -1,49 +1,41 @@
 // default package
 
-import android.view.View;
-import android.view.ViewTreeObserver;
+import org.telegram.messenger.voip.OpusDred;
 
-/* compiled from: r8-map-id-f62e236920763c998eb624a0ee24bec0d616b5d14d253ce5ce80e1d3a8d76c43 */
-/* loaded from: classes.dex */
-public final class yx7 implements ViewTreeObserver.OnPreDrawListener, View.OnAttachStateChangeListener {
-    public final View a;
-    public ViewTreeObserver b;
-    public final Runnable c;
+/* compiled from: r8-map-id-a1fbd2bd6d1f506293aad2a8b3024b9d8b92e90e827b38a0958e3a1a37fff2c9 */
+/* loaded from: classes2.dex */
+public final /* synthetic */ class yx7 implements Runnable {
+    public final /* synthetic */ byte a = 1;
+    public final /* synthetic */ es7 b;
+    public final /* synthetic */ as7[] c;
 
-    public yx7(View view, Runnable runnable) {
-        this.a = view;
-        this.b = view.getViewTreeObserver();
-        this.c = runnable;
+    public /* synthetic */ yx7(es7 es7Var, as7[] as7VarArr) {
+        this.b = es7Var;
+        this.c = as7VarArr;
     }
 
-    @Override // android.view.ViewTreeObserver.OnPreDrawListener
-    public final boolean onPreDraw() {
-        boolean isAlive = this.b.isAlive();
-        View view = this.a;
-        if (isAlive) {
-            this.b.removeOnPreDrawListener(this);
-        } else {
-            view.getViewTreeObserver().removeOnPreDrawListener(this);
+    @Override // java.lang.Runnable
+    public final void run() {
+        byte b = this.a;
+        as7[] as7VarArr = this.c;
+        es7 es7Var = this.b;
+        switch (b) {
+            case 0:
+                as7 as7Var = as7VarArr[0];
+                if (as7Var != null) {
+                    es7Var.n(as7Var, 1);
+                    as7VarArr[0] = null;
+                    break;
+                }
+                break;
+            default:
+                OpusDred.lambda$loadDocument$12(es7Var, as7VarArr);
+                break;
         }
-        view.removeOnAttachStateChangeListener(this);
-        this.c.run();
-        return true;
     }
 
-    @Override // android.view.View.OnAttachStateChangeListener
-    public final void onViewAttachedToWindow(View view) {
-        this.b = view.getViewTreeObserver();
-    }
-
-    @Override // android.view.View.OnAttachStateChangeListener
-    public final void onViewDetachedFromWindow(View view) {
-        boolean isAlive = this.b.isAlive();
-        View view2 = this.a;
-        if (isAlive) {
-            this.b.removeOnPreDrawListener(this);
-        } else {
-            view2.getViewTreeObserver().removeOnPreDrawListener(this);
-        }
-        view2.removeOnAttachStateChangeListener(this);
+    public /* synthetic */ yx7(as7[] as7VarArr, es7 es7Var) {
+        this.c = as7VarArr;
+        this.b = es7Var;
     }
 }

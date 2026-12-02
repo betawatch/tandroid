@@ -1,280 +1,38 @@
 // default package
 
-import android.animation.ValueAnimator;
-import android.graphics.RectF;
-import android.view.View;
-import androidx.recyclerview.widget.RecyclerView;
-import org.telegram.tgnet.tl.TL_wallet;
-import org.telegram.ui.Components.EditTextBoldCursor;
-
-/* compiled from: r8-map-id-f62e236920763c998eb624a0ee24bec0d616b5d14d253ce5ce80e1d3a8d76c43 */
-/* loaded from: classes3.dex */
-public final /* synthetic */ class a2c implements ValueAnimator.AnimatorUpdateListener {
-    public final /* synthetic */ byte a;
-    public final /* synthetic */ Object b;
-
-    public /* synthetic */ a2c(Object obj, byte b) {
-        this.a = b;
-        this.b = obj;
+/* compiled from: r8-map-id-a1fbd2bd6d1f506293aad2a8b3024b9d8b92e90e827b38a0958e3a1a37fff2c9 */
+/* loaded from: classes.dex */
+public enum a2c extends q2c {
+    public a2c() {
+        super("DoctypePublicIdentifier_doubleQuoted", 56);
     }
 
-    @Override // android.animation.ValueAnimator.AnimatorUpdateListener
-    public final void onAnimationUpdate(ValueAnimator valueAnimator) {
-        byte b = this.a;
-        Object obj = this.b;
-        switch (b) {
-            case 0:
-                h2c h2cVar = (h2c) obj;
-                h2cVar.F = ((Float) valueAnimator.getAnimatedValue()).floatValue();
-                int childCount = h2cVar.a.getChildCount();
-                while (r6 < childCount) {
-                    int S = RecyclerView.S(h2cVar.a.getChildAt(r6));
-                    int i = h2cVar.d.e;
-                    if (S < i || i <= 0) {
-                        h2cVar.a.getChildAt(r6).setAlpha(1.0f);
-                    } else {
-                        h2cVar.a.getChildAt(r6).setAlpha(h2cVar.F);
-                    }
-                    r6++;
-                }
-                break;
-            case 1:
-                b3c b3cVar = (b3c) obj;
-                b3cVar.b = ((Float) valueAnimator.getAnimatedValue()).floatValue();
-                b3cVar.invalidate();
-                break;
-            case 2:
-                y4c y4cVar = (y4c) obj;
-                y4cVar.getClass();
-                y4cVar.W0(((Float) valueAnimator.getAnimatedValue()).floatValue());
-                break;
-            case 3:
-                v4c v4cVar = (v4c) obj;
-                v4cVar.k5 = ((Float) valueAnimator.getAnimatedValue()).floatValue();
-                v4cVar.n0();
-                break;
-            case 4:
-                ((w4c) obj).setViewsOffset(((Float) valueAnimator.getAnimatedValue()).floatValue());
-                break;
-            case 5:
-                q6c q6cVar = (q6c) obj;
-                q6cVar.V = ((Float) valueAnimator.getAnimatedValue()).floatValue();
-                q6cVar.m();
-                break;
-            case 6:
-                ((q7c) obj).g(valueAnimator);
-                break;
-            case 7:
-                tac tacVar = (tac) obj;
-                tacVar.r0 = ((Float) valueAnimator.getAnimatedValue()).floatValue();
-                tacVar.invalidate();
-                break;
-            case 8:
-                dfc dfcVar = (dfc) obj;
-                dfcVar.H = ((Float) valueAnimator.getAnimatedValue()).floatValue();
-                dfcVar.invalidate();
-                break;
-            case 9:
-                bhc bhcVar = (bhc) obj;
-                float floatValue = ((Float) valueAnimator.getAnimatedValue()).floatValue();
-                bhcVar.b = floatValue;
-                bhcVar.setTranslationY(floatValue);
-                break;
-            case 10:
-                aoc aocVar = (aoc) obj;
-                float floatValue2 = ((Float) valueAnimator.getAnimatedValue()).floatValue();
-                aocVar.setAnimationIdicatorProgress(floatValue2);
-                znc zncVar = aocVar.E;
-                if (zncVar != null) {
-                    zncVar.a(floatValue2);
-                    break;
-                }
-                break;
-            case 11:
-                cpc cpcVar = (cpc) obj;
-                cpcVar.L = ((Float) valueAnimator.getAnimatedValue()).floatValue();
-                cpcVar.invalidate();
-                break;
-            case 12:
-                vpc vpcVar = (vpc) obj;
-                vpcVar.y0 = ((Float) valueAnimator.getAnimatedValue()).floatValue();
-                vpcVar.x();
-                break;
-            case 13:
-                mqc mqcVar = (mqc) obj;
-                mqcVar.w = ((Float) valueAnimator.getAnimatedValue()).floatValue();
-                mqcVar.b.invalidate();
-                break;
-            case 14:
-                tvc tvcVar = (tvc) obj;
-                tvcVar.y = ((Float) valueAnimator.getAnimatedValue()).floatValue();
-                tvcVar.invalidate();
-                break;
-            case 15:
-                bwc bwcVar = (bwc) obj;
-                float floatValue3 = ((Float) valueAnimator.getAnimatedValue()).floatValue();
-                bwcVar.c.setRotationY(floatValue3);
-                boolean z = floatValue3 > 90.0f;
-                bwcVar.d.setVisibility(z ? 4 : 0);
-                bwcVar.e.setVisibility(z ? 0 : 4);
-                break;
-            case 16:
-                xwc xwcVar = (xwc) obj;
-                float floatValue4 = ((Float) valueAnimator.getAnimatedValue()).floatValue();
-                vwc vwcVar = xwcVar.q;
-                jxc jxcVar = xwcVar.i;
-                RectF rectF = xwcVar.n;
-                RectF rectF2 = xwcVar.o;
-                if (!xwcVar.v) {
-                    xwcVar.e();
-                    float interpolation = xwcVar.k.getInterpolation(Math.min(1.0f, floatValue4 * 2.0f));
-                    j22 j22Var = xwcVar.c;
-                    if (j22Var != null) {
-                        j22Var.V0(interpolation);
-                    } else {
-                        xwcVar.b.setTranslationY(r12.getHeight() * interpolation);
-                    }
-                    if (xwcVar.p != null && !rectF2.isEmpty()) {
-                        rl1 M6 = xwcVar.e.M6(xwcVar.f);
-                        rl1 rl1Var = xwcVar.p;
-                        if (M6 != rl1Var) {
-                            rl1Var.J0.i(false);
-                            xwcVar.p = M6;
-                        } else {
-                            M6 = rl1Var;
-                        }
-                        if (M6 != null && !xwcVar.s) {
-                            M6.J0.i(true);
-                            huc hucVar = xwcVar.p.J0.m;
-                            if (hucVar != null && hucVar.isAttachedToWindow()) {
-                                rectF2.set(xwcVar.c(hucVar));
-                                xwcVar.r = floatValue4;
-                                float max = Math.max(0.0f, Math.min(1.0f, (floatValue4 - 0.25f) / 0.5f));
-                                float B = psb.B(max, 2.0f, 3.0f, max * max);
-                                jxcVar.setAlpha((1.0f - B) * xwcVar.l);
-                                vwcVar.setAlpha(B);
-                                xwcVar.d();
-                                float f = 1.0f - floatValue4;
-                                float centerX = ((rectF2.centerX() - rectF.centerX()) * 0.35f) + rectF.centerX();
-                                float min = Math.min(rectF.centerY(), rectF2.centerY()) - gl.M(150.0f);
-                                float f2 = f * f;
-                                float f3 = f * 2.0f * floatValue4;
-                                float f4 = floatValue4 * floatValue4;
-                                float centerX2 = (rectF2.centerX() * f4) + (centerX * f3) + (rectF.centerX() * f2);
-                                float centerY = (rectF2.centerY() * f4) + (f3 * min) + (rectF.centerY() * f2);
-                                xwcVar.b(centerX2, centerY, ((rectF2.width() - rectF.width()) * floatValue4) + rectF.width());
-                                if (floatValue4 < 0.92f) {
-                                    xwcVar.j.g(centerX2, centerY);
-                                }
-                                xwcVar.h.invalidate();
-                                break;
-                            } else {
-                                rectF2.setEmpty();
-                                jxcVar.setAlpha(0.0f);
-                                vwcVar.setAlpha(0.0f);
-                                break;
-                            }
-                        } else {
-                            rectF2.setEmpty();
-                            jxcVar.setAlpha(0.0f);
-                            vwcVar.setAlpha(0.0f);
-                            break;
-                        }
-                    }
-                }
-                break;
-            case 17:
-                jxc jxcVar2 = (jxc) obj;
-                jxcVar2.j0 = ((Float) valueAnimator.getAnimatedValue()).floatValue();
-                jxcVar2.b();
-                break;
-            case 18:
-                ((wxc) obj).n(((Float) valueAnimator.getAnimatedValue()).floatValue());
-                break;
-            case 19:
-                wyc wycVar = (wyc) obj;
-                wycVar.x = ((Float) valueAnimator.getAnimatedValue()).floatValue();
-                wycVar.invalidate();
-                break;
-            case 20:
-                yyc yycVar = (yyc) obj;
-                Float f5 = (Float) valueAnimator.getAnimatedValue();
-                yycVar.w = f5.floatValue();
-                yycVar.f.a(f5);
-                View view = yycVar.a;
-                view.setAlpha(1.0f - yyc.c(0.05f, 0.45f, yycVar.w));
-                view.setScaleX(1.0f - (yycVar.w * 0.06f));
-                EditTextBoldCursor editTextBoldCursor = yycVar.b;
-                editTextBoldCursor.setAlpha(yyc.c(0.3f, 0.9f, yycVar.w));
-                editTextBoldCursor.setTranslationX((1.0f - yycVar.w) * m00.d(80.0f, yycVar.getWidth(), 0));
-                yycVar.invalidate();
-                break;
-            case 21:
-                ((pzc) obj).y0(((Float) valueAnimator.getAnimatedValue()).floatValue());
-                break;
-            case 22:
-                ozc ozcVar = (ozc) obj;
-                ozcVar.J = ((Float) valueAnimator.getAnimatedValue()).floatValue();
-                ozcVar.c();
-                break;
-            case 23:
-                b0d b0dVar = (b0d) obj;
-                float floatValue5 = ((Float) valueAnimator.getAnimatedValue()).floatValue();
-                RectF rectF3 = b0dVar.n;
-                RectF rectF4 = b0dVar.o;
-                if (!b0dVar.s) {
-                    b0dVar.e();
-                    float interpolation2 = b0dVar.k.getInterpolation(Math.min(1.0f, floatValue5 * 2.0f));
-                    j22 j22Var2 = b0dVar.a;
-                    if (j22Var2 != null) {
-                        j22Var2.V0(interpolation2);
-                    } else {
-                        b0dVar.c.setTranslationY(r8.getHeight() * interpolation2);
-                    }
-                    if (b0dVar.p != null && !rectF4.isEmpty()) {
-                        jxc pendingDiamond = b0dVar.p.getPendingDiamond();
-                        if (pendingDiamond != null) {
-                            q7c q7cVar = b0dVar.p;
-                            TL_wallet.walletTransaction wallettransaction = b0dVar.f;
-                            TL_wallet.walletTransaction wallettransaction2 = q7cVar.W;
-                            if (wallettransaction2 != null && o7c.j(wallettransaction2, wallettransaction) && pendingDiamond.isAttachedToWindow()) {
-                                rectF4.set(b0dVar.d(pendingDiamond));
-                            }
-                        }
-                        float f6 = 1.0f - floatValue5;
-                        float centerX3 = ((rectF4.centerX() - rectF3.centerX()) * 0.35f) + rectF3.centerX();
-                        float min2 = Math.min(rectF3.centerY(), rectF4.centerY()) - gl.M(150.0f);
-                        float f7 = f6 * f6;
-                        float f8 = f6 * 2.0f * floatValue5;
-                        float f9 = floatValue5 * floatValue5;
-                        float centerX4 = (rectF4.centerX() * f9) + (centerX3 * f8) + (rectF3.centerX() * f7);
-                        float centerY2 = (rectF4.centerY() * f9) + (f8 * min2) + (rectF3.centerY() * f7);
-                        b0dVar.c(centerX4, centerY2, ((rectF4.width() - rectF3.width()) * floatValue5) + rectF3.width());
-                        if (floatValue5 < 0.92f) {
-                            b0dVar.j.g(centerX4, centerY2);
-                        }
-                        b0dVar.h.invalidate();
-                        break;
-                    }
-                }
-                break;
-            case 24:
-                v2d v2dVar = (v2d) obj;
-                float floatValue6 = ((Float) valueAnimator.getAnimatedValue()).floatValue();
-                v2dVar.V = floatValue6;
-                v2dVar.W.setAlpha(floatValue6);
-                v2dVar.invalidate();
-                break;
-            default:
-                vt vtVar = (vt) obj;
-                float floatValue7 = ((Float) valueAnimator.getAnimatedValue()).floatValue();
-                vtVar.b0 = floatValue7;
-                vtVar.j(floatValue7);
-                vtVar.c0.setAlpha(vtVar.b0);
-                vtVar.S.setTranslationX(gl.M(56.0f) * vtVar.b0);
-                vtVar.P.setTranslationX(gl.M(112.0f) * vtVar.b0);
-                vtVar.invalidate();
-                break;
+    @Override // q2c
+    public final void c(a0c a0cVar, jl1 jl1Var) {
+        rzb rzbVar = a0cVar.m;
+        char d = jl1Var.d();
+        if (d == 0) {
+            a0cVar.m(this);
+            rzbVar.f.append((char) 65533);
+            return;
+        }
+        if (d == '\"') {
+            a0cVar.c = q2c.w0;
+            return;
+        }
+        l0c l0cVar = q2c.a;
+        if (d == '>') {
+            a0cVar.m(this);
+            a0cVar.j();
+            a0cVar.c = l0cVar;
+        } else {
+            if (d != 65535) {
+                rzbVar.f.append(d);
+                return;
+            }
+            a0cVar.l(this);
+            a0cVar.j();
+            a0cVar.c = l0cVar;
         }
     }
 }

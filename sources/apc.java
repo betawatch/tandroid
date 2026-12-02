@@ -1,47 +1,72 @@
 // default package
 
+import android.animation.AnimatorSet;
 import android.animation.ValueAnimator;
-import android.view.ViewTreeObserver;
+import android.view.View;
 
-/* compiled from: r8-map-id-f62e236920763c998eb624a0ee24bec0d616b5d14d253ce5ce80e1d3a8d76c43 */
+/* compiled from: r8-map-id-a1fbd2bd6d1f506293aad2a8b3024b9d8b92e90e827b38a0958e3a1a37fff2c9 */
 /* loaded from: classes2.dex */
-public final class apc implements ViewTreeObserver.OnPreDrawListener {
-    public final /* synthetic */ float a;
-    public final /* synthetic */ float b;
-    public final /* synthetic */ cpc c;
+public final /* synthetic */ class apc implements ValueAnimator.AnimatorUpdateListener {
+    public final /* synthetic */ byte a;
+    public final /* synthetic */ Object b;
+    public final /* synthetic */ Object c;
 
-    public apc(cpc cpcVar, float f, float f2) {
-        this.c = cpcVar;
-        this.a = f;
-        this.b = f2;
+    public /* synthetic */ apc(View view, View view2) {
+        this.a = (byte) 1;
+        this.b = view;
+        this.c = view2;
     }
 
-    @Override // android.view.ViewTreeObserver.OnPreDrawListener
-    public final boolean onPreDraw() {
-        cpc cpcVar = this.c;
-        if (cpcVar.Q) {
-            cpcVar.N = false;
-            cpcVar.requestLayout();
-            return false;
+    @Override // android.animation.ValueAnimator.AnimatorUpdateListener
+    public final void onAnimationUpdate(ValueAnimator valueAnimator) {
+        byte b = this.a;
+        Object obj = this.b;
+        Object obj2 = this.c;
+        switch (b) {
+            case 0:
+                ((View) ((i8d) ((yc9) obj2).b).d.getParent()).invalidate();
+                break;
+            case 1:
+                View view = (View) obj;
+                View view2 = (View) obj2;
+                float floatValue = ((Float) valueAnimator.getAnimatedValue()).floatValue();
+                float f = 1.0f - floatValue;
+                view.setTranslationY(ol.M(8.0f) * f);
+                view.setAlpha(floatValue);
+                view2.setTranslationY((-ol.M(6.0f)) * floatValue);
+                view2.setAlpha(f);
+                break;
+            case 2:
+                zsc zscVar = (zsc) obj2;
+                mpc mpcVar = (mpc) obj;
+                mpcVar.h = ((Integer) valueAnimator.getAnimatedValue()).intValue();
+                mpcVar.c();
+                int i = mpcVar.h;
+                if (((i >= 0 && i <= 2) || (i >= 180 && i <= 182)) && zscVar.S) {
+                    zscVar.R.pause();
+                    AnimatorSet animatorSet = zscVar.Q;
+                    if (animatorSet != null) {
+                        animatorSet.pause();
+                        break;
+                    }
+                }
+                break;
+            case 3:
+                ((cuc) obj2).d = ((Float) valueAnimator.getAnimatedValue()).floatValue();
+                ((u77) obj).invalidate();
+                break;
+            default:
+                juc jucVar = (juc) obj2;
+                jucVar.g = (int) ((((Float) valueAnimator.getAnimatedValue()).floatValue() * (jucVar.c - r0)) + jucVar.e);
+                jucVar.h = (int) ((((Float) valueAnimator.getAnimatedValue()).floatValue() * (jucVar.d - r0)) + jucVar.f);
+                ((wsc) obj).invalidate();
+                break;
         }
-        ValueAnimator valueAnimator = cpcVar.e0;
-        if (valueAnimator != null) {
-            valueAnimator.cancel();
-        }
-        ValueAnimator ofFloat = ValueAnimator.ofFloat(cpcVar.K, 0.0f);
-        cpcVar.e0 = ofFloat;
-        ofFloat.addUpdateListener(cpcVar.f0);
-        cpcVar.e0.setDuration(300L);
-        cpcVar.e0.start();
-        float measuredWidth = this.a - ((cpcVar.getMeasuredWidth() - (cpcVar.getMeasuredWidth() * 0.23f)) / 2.0f);
-        float measuredHeight = this.b - ((cpcVar.getMeasuredHeight() - (cpcVar.getMeasuredHeight() * 0.23f)) / 2.0f);
-        cpcVar.getViewTreeObserver().removeOnPreDrawListener(this);
-        cpcVar.setTranslationX(measuredWidth);
-        cpcVar.setTranslationY(measuredHeight);
-        cpcVar.setScaleX(0.23f);
-        cpcVar.setScaleY(0.23f);
-        cpcVar.animate().setListener(null).cancel();
-        cpcVar.animate().setListener(new reb(this, (byte) 20)).scaleX(1.0f).scaleY(1.0f).translationX(0.0f).translationY(0.0f).alpha(1.0f).setDuration(300L).setStartDelay(0L).setInterpolator(q53.f).start();
-        return false;
+    }
+
+    public /* synthetic */ apc(Object obj, Object obj2, byte b) {
+        this.a = b;
+        this.c = obj;
+        this.b = obj2;
     }
 }

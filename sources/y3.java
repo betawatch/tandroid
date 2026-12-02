@@ -1,14 +1,14 @@
 // default package
 
-/* compiled from: r8-map-id-f62e236920763c998eb624a0ee24bec0d616b5d14d253ce5ce80e1d3a8d76c43 */
+/* compiled from: r8-map-id-a1fbd2bd6d1f506293aad2a8b3024b9d8b92e90e827b38a0958e3a1a37fff2c9 */
 /* loaded from: classes.dex */
 public final class y3 implements Runnable {
-    public final ni9 a;
-    public final bb6 b;
+    public final dj9 a;
+    public final vb6 b;
 
-    public y3(ni9 ni9Var, bb6 bb6Var) {
-        this.a = ni9Var;
-        this.b = bb6Var;
+    public y3(dj9 dj9Var, vb6 vb6Var) {
+        this.a = dj9Var;
+        this.b = vb6Var;
     }
 
     @Override // java.lang.Runnable

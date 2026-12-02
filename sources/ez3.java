@@ -1,267 +1,98 @@
 // default package
 
-import android.graphics.Paint;
-import android.text.SpannableStringBuilder;
-import android.view.ViewGroup;
-import android.widget.FrameLayout;
-import org.telegram.messenger.beta.R;
-import org.telegram.tgnet.TLRPC;
-import org.telegram.ui.ActionBar.e;
+import android.view.View;
+import android.view.ViewTreeObserver;
+import android.widget.PopupWindow;
+import java.lang.reflect.Field;
 
-/* compiled from: r8-map-id-f62e236920763c998eb624a0ee24bec0d616b5d14d253ce5ce80e1d3a8d76c43 */
+/* compiled from: r8-map-id-a1fbd2bd6d1f506293aad2a8b3024b9d8b92e90e827b38a0958e3a1a37fff2c9 */
 /* loaded from: classes2.dex */
-public final class ez3 implements tx2 {
-    public final /* synthetic */ tz3 a;
+public final class ez3 extends PopupWindow {
+    public static Field f;
+    public static final e8 g = new e8();
+    public ViewTreeObserver.OnScrollChangedListener a;
+    public ViewTreeObserver b;
+    public final dz3 c;
+    public boolean d;
+    public final int e;
 
-    public ez3(tz3 tz3Var) {
-        this.a = tz3Var;
+    public ez3(dz3 dz3Var) {
+        super(dz3Var);
+        this.e = ol.M(ol.P1() ? 40.0f : 32.0f);
+        this.c = dz3Var;
+        setOutsideTouchable(true);
+        setClippingEnabled(true);
+        setInputMethodMode(2);
+        setSoftInputMode(0);
+        dz3Var.setFocusableInTouchMode(true);
+        dz3Var.setOnKeyListener(new w6(this, (byte) 3));
     }
 
-    @Override // tx2
-    public final boolean A() {
-        return false;
-    }
-
-    @Override // tx2
-    public final boolean B(TLRPC.Document document) {
-        return dgc.h(dgc.t0).p() && z77.H2(document);
-    }
-
-    @Override // tx2
-    public final String D(boolean z) {
-        return null;
-    }
-
-    @Override // tx2
-    public final void F(TLRPC.Document document) {
-        SpannableStringBuilder valueOf = SpannableStringBuilder.valueOf(z77.U(document));
-        valueOf.setSpan(new gm(document, (Paint.FontMetricsInt) null), 0, valueOf.length(), 33);
-        if (gl.g(valueOf)) {
-            tz3 tz3Var = this.a;
-            new p31((FrameLayout) tz3Var.b, tz3Var.H0).i(ue6.M0(2131751141, null)).j();
+    public final void a(View view) {
+        if (this.a != null) {
+            ViewTreeObserver viewTreeObserver = view.getWindowToken() != null ? view.getViewTreeObserver() : null;
+            ViewTreeObserver viewTreeObserver2 = this.b;
+            if (viewTreeObserver != viewTreeObserver2) {
+                if (viewTreeObserver2 != null && viewTreeObserver2.isAlive()) {
+                    this.b.removeOnScrollChangedListener(this.a);
+                }
+                this.b = viewTreeObserver;
+                if (viewTreeObserver != null) {
+                    viewTreeObserver.addOnScrollChangedListener(this.a);
+                }
+            }
         }
     }
 
-    @Override // tx2
-    public final boolean H() {
-        return false;
-    }
-
-    @Override // tx2
-    public final hx5 J(ViewGroup viewGroup) {
-        return null;
-    }
-
-    @Override // tx2
-    public final boolean M() {
-        return false;
-    }
-
-    @Override // tx2
-    public final boolean R(TLRPC.Document document) {
-        return false;
-    }
-
-    @Override // tx2
-    public final Boolean T(TLRPC.Document document) {
-        TLRPC.User f;
-        if (!dgc.h(dgc.t0).p() || !z77.H2(document) || (f = dgc.h(dgc.t0).f()) == null) {
-            return null;
+    @Override // android.widget.PopupWindow
+    public final void dismiss() {
+        ViewTreeObserver viewTreeObserver;
+        setFocusable(false);
+        try {
+            super.dismiss();
+        } catch (Exception unused) {
         }
-        Long i = rgc.i(f);
-        return Boolean.valueOf(document != null && (i == null || i.longValue() != document.id));
-    }
-
-    @Override // tx2
-    public final boolean U() {
-        return true;
-    }
-
-    @Override // tx2
-    public final long a() {
-        return 0L;
-    }
-
-    @Override // tx2
-    public final boolean b() {
-        return false;
-    }
-
-    @Override // tx2
-    public final boolean c() {
-        e eVar = this.a.i1;
-        if (eVar instanceof ov1) {
-            return ((ov1) eVar).W7();
-        }
-        return false;
-    }
-
-    @Override // tx2
-    public final TLRPC.TL_messageMediaPoll d() {
-        return null;
-    }
-
-    @Override // tx2
-    public final boolean e(TLRPC.Document document) {
-        return false;
-    }
-
-    @Override // tx2
-    public final boolean f() {
-        return false;
-    }
-
-    @Override // tx2
-    public final TLRPC.PollAnswer g() {
-        return null;
-    }
-
-    @Override // tx2
-    public final boolean h() {
-        return true;
-    }
-
-    @Override // tx2
-    public final boolean i() {
-        return false;
-    }
-
-    @Override // tx2
-    public final boolean j(int i) {
-        e eVar = this.a.i1;
-        if (!(eVar instanceof ov1) || !((ov1) eVar).N4()) {
-            return false;
-        }
-        if (dgc.h(dgc.t0).p()) {
-            return true;
-        }
-        return ((ov1) eVar).i() != null && rgc.D(((ov1) eVar).i());
-    }
-
-    @Override // tx2
-    public final boolean n() {
-        return false;
-    }
-
-    @Override // tx2
-    public final void r(TLRPC.Document document) {
-        TLRPC.EmojiStatus emojiStatus;
-        if (document == null) {
-            emojiStatus = new TLRPC.TL_emojiStatusEmpty();
-        } else {
-            TLRPC.TL_emojiStatus tL_emojiStatus = new TLRPC.TL_emojiStatus();
-            tL_emojiStatus.document_id = document.id;
-            emojiStatus = tL_emojiStatus;
-        }
-        TLRPC.User f = dgc.h(dgc.t0).f();
-        Object tL_emojiStatusEmpty = f == null ? new TLRPC.TL_emojiStatusEmpty() : f.emoji_status;
-        tz3 tz3Var = this.a;
-        fg7.s1(tz3Var.a).v5(emojiStatus, null);
-        bi3 bi3Var = new bi3(this, tL_emojiStatusEmpty, (byte) 29);
-        if (document != null) {
-            new p31((FrameLayout) tz3Var.b, tz3Var.H0).r(document, ue6.M0(2131745260, null), ue6.M0(2131743527, null), bi3Var).j();
+        if (this.a == null || (viewTreeObserver = this.b) == null) {
             return;
         }
-        z21 z21Var = new z21(tz3Var.getContext(), tz3Var.H0);
-        z21Var.b.setText(ue6.M0(2131746001, null));
-        z21Var.a.setImageResource(R.drawable.msg_settings_premium);
-        f31 f31Var = new f31(tz3Var.H0, tz3Var.getContext(), true);
-        f31Var.b = bi3Var;
-        z21Var.setButton(f31Var);
-        h31.f((FrameLayout) tz3Var.b, z21Var, 1500).j();
-    }
-
-    @Override // tx2
-    public final boolean t() {
-        return true;
-    }
-
-    @Override // tx2
-    public final z77 x() {
-        return null;
-    }
-
-    @Override // tx2
-    public final boolean y() {
-        return false;
-    }
-
-    @Override // tx2
-    public final void z(TLRPC.Document document) {
-        tz3 tz3Var = this.a;
-        e eVar = tz3Var.i1;
-        if (eVar instanceof ov1) {
-            ((ov1) eVar).yb(document);
+        if (viewTreeObserver.isAlive()) {
+            this.b.removeOnScrollChangedListener(this.a);
         }
-        tz3Var.B0();
-        tz3Var.dismiss();
+        this.b = null;
     }
 
-    @Override // tx2
-    public final void N() {
+    @Override // android.widget.PopupWindow
+    public final void showAsDropDown(View view, int i, int i2) {
+        try {
+            super.showAsDropDown(view, i, i2);
+            a(view);
+        } catch (Exception e) {
+            ve4.g(e, true);
+        }
     }
 
-    @Override // tx2
-    public final void P() {
+    @Override // android.widget.PopupWindow
+    public final void showAtLocation(View view, int i, int i2, int i3) {
+        ViewTreeObserver viewTreeObserver;
+        super.showAtLocation(view, i, i2, i3);
+        if (this.a == null || (viewTreeObserver = this.b) == null) {
+            return;
+        }
+        if (viewTreeObserver.isAlive()) {
+            this.b.removeOnScrollChangedListener(this.a);
+        }
+        this.b = null;
     }
 
-    @Override // tx2
-    public final void p() {
+    @Override // android.widget.PopupWindow
+    public final void update(View view, int i, int i2, int i3, int i4) {
+        super.update(view, i, i2, i3, i4);
+        a(view);
     }
 
-    @Override // tx2
-    public final void q() {
-    }
-
-    @Override // tx2
-    public final void C(TLRPC.Document document) {
-    }
-
-    @Override // tx2
-    public final void K(hca hcaVar) {
-    }
-
-    @Override // tx2
-    public final void S(String str) {
-    }
-
-    @Override // tx2
-    public final void l(String str) {
-    }
-
-    @Override // tx2
-    public final void m(TLRPC.Document document) {
-    }
-
-    @Override // tx2
-    public final void o(TLRPC.Document document) {
-    }
-
-    @Override // tx2
-    public final void w(String str) {
-    }
-
-    @Override // tx2
-    public final void L(Object obj, Object obj2) {
-    }
-
-    @Override // tx2
-    public final void Q(TLRPC.InputStickerSet inputStickerSet, boolean z) {
-    }
-
-    @Override // tx2
-    public final void s(TLRPC.StickerSet stickerSet, String str) {
-    }
-
-    @Override // tx2
-    public final void E(CharSequence charSequence, String str, gy1 gy1Var) {
-    }
-
-    @Override // tx2
-    public final void u(Object obj, Object obj2, boolean z, int i, int i2) {
-    }
-
-    @Override // tx2
-    public final void k(TLRPC.Document document, String str, Object obj, boolean z, int i, int i2) {
+    @Override // android.widget.PopupWindow
+    public final void update(View view, int i, int i2) {
+        super.update(view, i, i2);
+        a(view);
     }
 }

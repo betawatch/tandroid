@@ -1,23 +1,13 @@
 // default package
 
-import android.content.Context;
-import android.os.CancellationSignal;
-import android.os.Handler;
-import android.os.Looper;
-import java.util.concurrent.Executor;
+import androidx.recyclerview.widget.RecyclerView;
 
-/* compiled from: r8-map-id-f62e236920763c998eb624a0ee24bec0d616b5d14d253ce5ce80e1d3a8d76c43 */
+/* compiled from: r8-map-id-a1fbd2bd6d1f506293aad2a8b3024b9d8b92e90e827b38a0958e3a1a37fff2c9 */
 /* loaded from: classes.dex */
-public final class kx4 extends v33 {
-    public final Context e;
-    public l33 f;
-    public Executor g;
-    public CancellationSignal h;
-    public final u23 i;
-
-    public kx4(Context context) {
-        context.getClass();
-        this.e = context;
-        this.i = new u23(this, new Handler(Looper.getMainLooper()), (byte) 4);
-    }
+public final class kx4 {
+    public boolean a;
+    public int b;
+    public int c;
+    public RecyclerView d;
+    public int e;
 }

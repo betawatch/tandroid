@@ -1,97 +1,37 @@
 // default package
 
-import android.os.DeadObjectException;
-import android.os.RemoteException;
-import com.google.android.gms.common.api.Status;
-import com.google.android.gms.tasks.TaskCompletionSource;
-import java.util.Map;
+import j$.util.Objects;
+import java.util.Set;
 
-/* compiled from: r8-map-id-f62e236920763c998eb624a0ee24bec0d616b5d14d253ce5ce80e1d3a8d76c43 */
+/* compiled from: r8-map-id-a1fbd2bd6d1f506293aad2a8b3024b9d8b92e90e827b38a0958e3a1a37fff2c9 */
 /* loaded from: classes.dex */
-public final class fdd extends mcd {
-    public final bpb b;
-    public final TaskCompletionSource c;
-    public final mof d;
+public final class fdd implements dh0 {
+    public final n35 a;
+    public final to b;
+    public rm5 c;
+    public Set d;
+    public boolean e;
+    public final /* synthetic */ x35 f;
 
-    public fdd(int i, bpb bpbVar, TaskCompletionSource taskCompletionSource, mof mofVar) {
-        super(i);
-        this.c = taskCompletionSource;
-        this.b = bpbVar;
-        this.d = mofVar;
-        if (i == 2 && bpbVar.b) {
-            te6.i("Best-effort write calls cannot pass methods that should auto-resolve missing features.");
-            throw null;
+    public fdd(x35 x35Var, n35 n35Var, to toVar) {
+        Objects.requireNonNull(x35Var);
+        this.f = x35Var;
+        this.c = null;
+        this.d = null;
+        this.e = false;
+        this.a = n35Var;
+        this.b = toVar;
+    }
+
+    @Override // dh0
+    public final void a(ru2 ru2Var) {
+        this.f.y.post(new dxd((Object) this, (Object) ru2Var, false, (byte) 12));
+    }
+
+    public final void b(ru2 ru2Var) {
+        ddd dddVar = (ddd) this.f.s.get(this.b);
+        if (dddVar != null) {
+            dddVar.k(ru2Var);
         }
-    }
-
-    @Override // hdd
-    public final void a(Status status) {
-        Exception a;
-        switch (this.d.a) {
-            case 13:
-                a = rwd.a(status);
-                break;
-            default:
-                int i = status.a;
-                int i2 = status.a;
-                String str = status.b;
-                if (i != 8) {
-                    if (str == null) {
-                        str = i3e.a(i2);
-                    }
-                    a = new ek4(str);
-                    break;
-                } else {
-                    if (str == null) {
-                        str = i3e.a(i2);
-                    }
-                    a = new f40(str);
-                    break;
-                }
-        }
-        this.c.trySetException(a);
-    }
-
-    @Override // hdd
-    public final void b(RuntimeException runtimeException) {
-        this.c.trySetException(runtimeException);
-    }
-
-    @Override // hdd
-    public final void c(qob qobVar, boolean z) {
-        Boolean valueOf = Boolean.valueOf(z);
-        Map map = (Map) qobVar.c;
-        TaskCompletionSource taskCompletionSource = this.c;
-        map.put(taskCompletionSource, valueOf);
-        taskCompletionSource.getTask().addOnCompleteListener(new xhb(qobVar, taskCompletionSource));
-    }
-
-    @Override // hdd
-    public final void d(ecd ecdVar) {
-        TaskCompletionSource taskCompletionSource = this.c;
-        try {
-            this.b.c(ecdVar.b, taskCompletionSource);
-        } catch (DeadObjectException e) {
-            throw e;
-        } catch (RemoteException e2) {
-            a(hdd.e(e2));
-        } catch (RuntimeException e3) {
-            taskCompletionSource.trySetException(e3);
-        }
-    }
-
-    @Override // mcd
-    public final ga4[] f(ecd ecdVar) {
-        return this.b.a;
-    }
-
-    @Override // mcd
-    public final boolean g(ecd ecdVar) {
-        return this.b.b;
-    }
-
-    @Override // mcd
-    public final int h(ecd ecdVar) {
-        return this.b.c;
     }
 }

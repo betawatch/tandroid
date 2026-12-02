@@ -1,35 +1,57 @@
 // default package
 
-import org.telegram.tgnet.TLRPC;
+import android.app.Activity;
 
-/* compiled from: r8-map-id-f62e236920763c998eb624a0ee24bec0d616b5d14d253ce5ce80e1d3a8d76c43 */
-/* loaded from: classes.dex */
-public final /* synthetic */ class m2a implements Runnable {
-    public final /* synthetic */ byte a;
-    public final /* synthetic */ r2a b;
-    public final /* synthetic */ TLRPC.TL_encryptedChatDiscarded c;
+/* compiled from: r8-map-id-a1fbd2bd6d1f506293aad2a8b3024b9d8b92e90e827b38a0958e3a1a37fff2c9 */
+/* loaded from: classes2.dex */
+public final class m2a extends t8b {
+    public final /* synthetic */ byte L;
+    public final /* synthetic */ yk3 M;
 
-    public /* synthetic */ m2a(r2a r2aVar, TLRPC.TL_encryptedChatDiscarded tL_encryptedChatDiscarded, byte b) {
-        this.a = b;
-        this.b = r2aVar;
-        this.c = tL_encryptedChatDiscarded;
+    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
+    public /* synthetic */ m2a(yk3 yk3Var, Activity activity, ln4 ln4Var, byte b) {
+        super(activity, ln4Var, 1, null);
+        this.L = b;
+        this.M = yk3Var;
     }
 
-    @Override // java.lang.Runnable
-    public final void run() {
-        byte b = this.a;
-        TLRPC.TL_encryptedChatDiscarded tL_encryptedChatDiscarded = this.c;
-        r2a r2aVar = this.b;
+    @Override // t8b, android.view.View
+    public final void setVisibility(int i) {
+        byte b = this.L;
+        yk3 yk3Var = this.M;
         switch (b) {
             case 0:
-                r2aVar.getMessagesController().f4(tL_encryptedChatDiscarded, false);
-                r2aVar.getNotificationCenter().k(36, tL_encryptedChatDiscarded);
-                break;
+                if (yk3Var.P0.getTag() == null) {
+                    super.setVisibility(i);
+                    break;
+                } else {
+                    super.setVisibility(8);
+                    break;
+                }
+            case 1:
+                if (yk3Var.P0.getTag() == null) {
+                    super.setVisibility(i);
+                    break;
+                } else {
+                    super.setVisibility(8);
+                    break;
+                }
+            case 2:
+                if (yk3Var.P0.getTag() == null) {
+                    super.setVisibility(i);
+                    break;
+                } else {
+                    super.setVisibility(8);
+                    break;
+                }
             default:
-                r2aVar.getMessagesController().f4(tL_encryptedChatDiscarded, false);
-                r2aVar.getMessagesStorage().X1(tL_encryptedChatDiscarded);
-                r2aVar.getNotificationCenter().k(36, tL_encryptedChatDiscarded);
-                break;
+                if (yk3Var.P0.getTag() == null) {
+                    super.setVisibility(i);
+                    break;
+                } else {
+                    super.setVisibility(8);
+                    break;
+                }
         }
     }
 }

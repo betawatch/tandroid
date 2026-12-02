@@ -1,106 +1,311 @@
 // default package
 
-import android.content.Context;
-import android.widget.FrameLayout;
-import android.widget.ImageView;
-import org.telegram.ui.ActionBar.a;
+import android.graphics.Bitmap;
+import android.graphics.Canvas;
+import android.graphics.Path;
+import android.graphics.RectF;
+import android.graphics.drawable.Drawable;
+import android.view.ViewGroup;
+import java.io.File;
+import org.telegram.messenger.ImageReceiver;
+import org.telegram.tgnet.TLRPC;
 import org.telegram.ui.PhotoViewer;
-import org.telegram.ui.SecretMediaViewer;
 
-/* compiled from: r8-map-id-f62e236920763c998eb624a0ee24bec0d616b5d14d253ce5ce80e1d3a8d76c43 */
+/* compiled from: r8-map-id-a1fbd2bd6d1f506293aad2a8b3024b9d8b92e90e827b38a0958e3a1a37fff2c9 */
 /* loaded from: classes2.dex */
-public final class vg8 extends gh8 {
-    public final /* synthetic */ byte p0;
-    public final /* synthetic */ kr7 q0;
+public final class vg8 implements my2 {
+    public final /* synthetic */ String a;
+    public final /* synthetic */ pkc b;
+    public final /* synthetic */ ls6 c;
+    public final /* synthetic */ boolean d;
+    public final /* synthetic */ int e;
+    public final /* synthetic */ int f;
+    public final /* synthetic */ boolean h;
+    public final /* synthetic */ PhotoViewer n;
 
-    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
-    public /* synthetic */ vg8(kr7 kr7Var, Context context, jh8 jh8Var, FrameLayout frameLayout, byte b) {
-        super(context, jh8Var, frameLayout);
-        this.p0 = b;
-        this.q0 = kr7Var;
+    public vg8(PhotoViewer photoViewer, String str, pkc pkcVar, ls6 ls6Var, boolean z, int i, int i2, boolean z2) {
+        this.n = photoViewer;
+        this.a = str;
+        this.b = pkcVar;
+        this.c = ls6Var;
+        this.d = z;
+        this.e = i;
+        this.f = i2;
+        this.h = z2;
     }
 
-    @Override // gh8
-    public final boolean D() {
-        switch (this.p0) {
-            case 0:
-                return !((PhotoViewer) this.q0).s;
-            default:
-                return super.D();
+    @Override // my2
+    public final boolean A() {
+        return false;
+    }
+
+    @Override // my2
+    public final boolean B(TLRPC.Document document) {
+        return false;
+    }
+
+    @Override // my2
+    public final String D(boolean z) {
+        return null;
+    }
+
+    @Override // my2
+    public final void E(CharSequence charSequence, String str, ty1 ty1Var) {
+        PhotoViewer photoViewer = this.n;
+        photoViewer.C7 = true;
+        w();
+        photoViewer.o5.p(this.a, this.b, str, charSequence, false, 0L, null, null, photoViewer.t0(), this.c.c, ty1Var, null);
+    }
+
+    @Override // my2
+    public final boolean H() {
+        return false;
+    }
+
+    @Override // my2
+    public final cy5 J(ViewGroup viewGroup) {
+        return null;
+    }
+
+    @Override // my2
+    public final boolean M() {
+        return this.n.z7 != null;
+    }
+
+    @Override // my2
+    public final boolean R(TLRPC.Document document) {
+        return false;
+    }
+
+    @Override // my2
+    public final void S(String str) {
+        PhotoViewer photoViewer = this.n;
+        photoViewer.C7 = true;
+        w();
+        photoViewer.o5.p(this.a, this.b, str, null, true, 0L, null, null, photoViewer.t0(), this.c.c, null, null);
+    }
+
+    @Override // my2
+    public final Boolean T(TLRPC.Document document) {
+        return null;
+    }
+
+    @Override // my2
+    public final boolean U() {
+        return true;
+    }
+
+    @Override // my2
+    public final long a() {
+        return this.n.D5;
+    }
+
+    @Override // my2
+    public final boolean b() {
+        return false;
+    }
+
+    @Override // my2
+    public final boolean c() {
+        return false;
+    }
+
+    @Override // my2
+    public final TLRPC.TL_messageMediaPoll d() {
+        return null;
+    }
+
+    @Override // my2
+    public final boolean e(TLRPC.Document document) {
+        return false;
+    }
+
+    @Override // my2
+    public final boolean f() {
+        return false;
+    }
+
+    @Override // my2
+    public final TLRPC.PollAnswer g() {
+        return null;
+    }
+
+    @Override // my2
+    public final boolean h() {
+        return true;
+    }
+
+    @Override // my2
+    public final boolean i() {
+        return false;
+    }
+
+    @Override // my2
+    public final boolean j(int i) {
+        return false;
+    }
+
+    @Override // my2
+    public final void l(String str) {
+        PhotoViewer photoViewer = this.n;
+        photoViewer.C7 = true;
+        w();
+        photoViewer.o5.p(this.a, this.b, str, null, false, 0L, null, null, photoViewer.t0(), this.c.c, null, photoViewer.D7);
+    }
+
+    @Override // my2
+    public final boolean n() {
+        return true;
+    }
+
+    @Override // my2
+    public final void s(TLRPC.StickerSet stickerSet, String str) {
+        PhotoViewer photoViewer = this.n;
+        photoViewer.C7 = true;
+        w();
+        photoViewer.o5.p(this.a, this.b, str, null, false, 0L, stickerSet, photoViewer.z7, photoViewer.t0(), this.c.c, null, null);
+    }
+
+    @Override // my2
+    public final boolean t() {
+        hi8 hi8Var;
+        TLRPC.Chat chat;
+        PhotoViewer photoViewer = this.n;
+        bw1 bw1Var = photoViewer.k4;
+        if ((bw1Var == null || (chat = bw1Var.e) == null || ne2.t(chat)) && (hi8Var = photoViewer.d) != null) {
+            return (hi8Var.Q() && photoViewer.k4 == null) ? false : true;
         }
+        return false;
     }
 
-    @Override // gh8
-    public final void E() {
-        switch (this.p0) {
-            case 1:
-                SecretMediaViewer secretMediaViewer = (SecretMediaViewer) this.q0;
-                if (secretMediaViewer.K && getScrollY() <= 0) {
-                    gl.e3(secretMediaViewer.q1, 3000L);
-                    break;
+    @Override // my2
+    public final void v(String str) {
+        PhotoViewer photoViewer = this.n;
+        hi8 hi8Var = photoViewer.d;
+        if (hi8Var != null) {
+            boolean Q = hi8Var.Q();
+            ls6 ls6Var = this.c;
+            if (Q) {
+                if (photoViewer.k4 == null) {
+                    return;
                 }
-                break;
+                photoViewer.C7 = true;
+                w();
+                photoViewer.o5.p(this.a, this.b, str, null, false, photoViewer.k4.a(), null, null, photoViewer.t0(), ls6Var.c, null, null);
+                return;
+            }
+            photoViewer.C7 = true;
+            w();
+            ls6Var.h = this.a;
+            photoViewer.d.L(photoViewer.O4, this.b, this.d, this.e, this.f, this.h);
+            es7.f(ygc.t0).m(es7.t3, Boolean.TRUE);
         }
     }
 
-    @Override // gh8
-    public final void F() {
-        switch (this.p0) {
-            case 1:
-                gl.r(((SecretMediaViewer) this.q0).q1);
-                break;
+    public final void w() {
+        oy2 e = oy2.e();
+        ImageReceiver imageReceiver = e.A;
+        ls6 ls6Var = this.c;
+        if (ls6Var.c != null) {
+            try {
+                new File(ls6Var.c).delete();
+            } catch (Exception e2) {
+                ve4.g(e2, true);
+            }
+            ls6Var.c = null;
         }
+        Bitmap createBitmap = Bitmap.createBitmap(512, 512, Bitmap.Config.ARGB_8888);
+        Canvas canvas = new Canvas(createBitmap);
+        imageReceiver.setAlpha(1.0f);
+        imageReceiver.i0(0.0f, 0.0f, createBitmap.getWidth(), createBitmap.getHeight());
+        imageReceiver.h(canvas, null);
+        if (e.C != null) {
+            canvas.save();
+            canvas.scale(createBitmap.getWidth() / e.C.getWidth(), createBitmap.getHeight() / e.C.getHeight());
+            e.C.setAlpha(1.0f);
+            Path path = new Path();
+            path.rewind();
+            RectF rectF = ol.P;
+            rectF.set(0.0f, 0.0f, e.C.getWidth(), e.C.getHeight());
+            path.addRoundRect(rectF, e.C.getWidth() / 8.0f, e.C.getHeight() / 8.0f, Path.Direction.CW);
+            canvas.clipPath(path);
+            e.C.draw(canvas);
+            canvas.restore();
+        }
+        Drawable[] drawableArr = PhotoViewer.e9;
+        PhotoViewer photoViewer = this.n;
+        TLRPC.PhotoSize W = cr5.W(createBitmap, photoViewer.e0(), 512.0f, 512.0f, 83);
+        qe4.H(photoViewer.U);
+        ls6Var.c = qe4.L(W, null, true, true).toString();
     }
 
-    @Override // gh8
-    public final void G() {
-        switch (this.p0) {
-            case 1:
-                SecretMediaViewer secretMediaViewer = (SecretMediaViewer) this.q0;
-                if (secretMediaViewer.J0 == null) {
-                    secretMediaViewer.l(((float) getScrollY()) < ((float) getMeasuredHeight()) / 3.0f && secretMediaViewer.j0, true);
-                    break;
-                }
-                break;
-        }
+    @Override // my2
+    public final t87 x() {
+        return null;
     }
 
-    @Override // android.view.View
-    public final void invalidate() {
-        switch (this.p0) {
-            case 0:
-                super.invalidate();
-                PhotoViewer photoViewer = (PhotoViewer) this.q0;
-                xf8[] xf8VarArr = photoViewer.X0;
-                ImageView[] imageViewArr = photoViewer.y3;
-                if (photoViewer.K) {
-                    int scrollY = getScrollY();
-                    float translationY = photoViewer.R1.getTranslationY();
-                    boolean z = scrollY == 0 && translationY == 0.0f;
-                    boolean z2 = scrollY == 0 && translationY == 0.0f;
-                    if (!z) {
-                        int b = xf8VarArr[0].b() + xf8VarArr[0].j;
-                        int top = (((photoViewer.a2.getTop() + ((int) translationY)) - scrollY) + (a.getCurrentActionBarHeight() + (D() ? gl.m : 0))) - gl.M(12.0f);
-                        boolean z3 = top > gl.M(32.0f) + ((int) imageViewArr[0].getY());
-                        z = top > b;
-                        z2 = z3;
-                    }
-                    if (photoViewer.z3) {
-                        if (imageViewArr[0].getTag() != null && ((Integer) imageViewArr[0].getTag()).intValue() == 3 && z2) {
-                            imageViewArr[0].setTag(2);
-                            imageViewArr[0].animate().alpha(1.0f).setDuration(150L).setListener(new ua8(this, (byte) 8)).start();
-                        } else if (imageViewArr[0].getTag() == null && !z2) {
-                            imageViewArr[0].setTag(3);
-                            imageViewArr[0].animate().alpha(0.0f).setListener(null).setDuration(150L).start();
-                        }
-                    }
-                    xf8VarArr[0].e(2, z ? 1.0f : 0.0f, true);
-                    break;
-                }
-                break;
-            default:
-                super.invalidate();
-                break;
-        }
+    @Override // my2
+    public final boolean y() {
+        return this.n.D7 != null;
+    }
+
+    @Override // my2
+    public final void C(TLRPC.Document document) {
+    }
+
+    @Override // my2
+    public final void G(TLRPC.Document document) {
+    }
+
+    @Override // my2
+    public final void K(wca wcaVar) {
+    }
+
+    @Override // my2
+    public final void N() {
+    }
+
+    @Override // my2
+    public final void P() {
+    }
+
+    @Override // my2
+    public final void m(TLRPC.Document document) {
+    }
+
+    @Override // my2
+    public final void o(TLRPC.Document document) {
+    }
+
+    @Override // my2
+    public final void p() {
+    }
+
+    @Override // my2
+    public final void q() {
+    }
+
+    @Override // my2
+    public final void r(TLRPC.Document document) {
+    }
+
+    @Override // my2
+    public final void z(TLRPC.Document document) {
+    }
+
+    @Override // my2
+    public final void L(Object obj, Object obj2) {
+    }
+
+    @Override // my2
+    public final void Q(TLRPC.InputStickerSet inputStickerSet, boolean z) {
+    }
+
+    @Override // my2
+    public final void u(Object obj, Object obj2, boolean z, int i, int i2) {
+    }
+
+    @Override // my2
+    public final void k(TLRPC.Document document, String str, Object obj, boolean z, int i, int i2) {
     }
 }

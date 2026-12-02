@@ -1,80 +1,14 @@
 // default package
 
-/* compiled from: r8-map-id-f62e236920763c998eb624a0ee24bec0d616b5d14d253ce5ce80e1d3a8d76c43 */
-/* loaded from: classes.dex */
-public final class xi2 implements ux9 {
-    public final yi2 a;
-    public final sx9 b;
-    public final int c;
-    public boolean d;
-    public final /* synthetic */ yi2 e;
+/* compiled from: r8-map-id-a1fbd2bd6d1f506293aad2a8b3024b9d8b92e90e827b38a0958e3a1a37fff2c9 */
+/* loaded from: classes2.dex */
+public final class xi2 {
+    public final long a;
+    public final be9 b = new be9(0, false);
+    public final be9 c = new be9(0, false);
+    public be9 d;
 
-    public xi2(yi2 yi2Var, yi2 yi2Var2, sx9 sx9Var, int i) {
-        this.e = yi2Var;
-        this.a = yi2Var2;
-        this.b = sx9Var;
-        this.c = i;
-    }
-
-    @Override // ux9
-    public final int a() {
-        return 0;
-    }
-
-    public final void b() {
-        if (this.d) {
-            return;
-        }
-        yi2 yi2Var = this.e;
-        jp jpVar = yi2Var.h;
-        int[] iArr = yi2Var.b;
-        int i = this.c;
-        jpVar.i(iArr[i], yi2Var.c[i], 0, null, yi2Var.K);
-        this.d = true;
-    }
-
-    @Override // ux9
-    public final boolean i() {
-        yi2 yi2Var = this.e;
-        return !yi2Var.y() && this.b.A(yi2Var.S);
-    }
-
-    @Override // ux9
-    public final int m(long j) {
-        yi2 yi2Var = this.e;
-        if (yi2Var.y()) {
-            return 0;
-        }
-        boolean z = yi2Var.S;
-        sx9 sx9Var = this.b;
-        int x = sx9Var.x(j, z);
-        ah0 ah0Var = yi2Var.M;
-        if (ah0Var != null) {
-            x = Math.min(x, ah0Var.d(this.c + 1) - sx9Var.v());
-        }
-        sx9Var.L(x);
-        if (x > 0) {
-            b();
-        }
-        return x;
-    }
-
-    @Override // ux9
-    public final int p(jl4 jl4Var, ya3 ya3Var, int i) {
-        yi2 yi2Var = this.e;
-        if (yi2Var.y()) {
-            return -3;
-        }
-        ah0 ah0Var = yi2Var.M;
-        sx9 sx9Var = this.b;
-        if (ah0Var != null && ah0Var.d(this.c + 1) <= sx9Var.v()) {
-            return -3;
-        }
-        b();
-        return sx9Var.F(jl4Var, ya3Var, i, yi2Var.S);
-    }
-
-    @Override // ux9
-    public final void g() {
+    public xi2(long j) {
+        this.a = j;
     }
 }

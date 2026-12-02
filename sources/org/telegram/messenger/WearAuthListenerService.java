@@ -8,18 +8,18 @@ import android.os.IBinder;
 import android.os.Looper;
 import android.util.Log;
 
-/* compiled from: r8-map-id-f62e236920763c998eb624a0ee24bec0d616b5d14d253ce5ce80e1d3a8d76c43 */
+/* compiled from: r8-map-id-a1fbd2bd6d1f506293aad2a8b3024b9d8b92e90e827b38a0958e3a1a37fff2c9 */
 /* loaded from: classes.dex */
-public class WearAuthListenerService extends Service implements ch1 {
+public class WearAuthListenerService extends Service implements ph1 {
     public static final /* synthetic */ int r = 0;
     public ComponentName a;
-    public ddf b;
-    public qfd c;
+    public def b;
+    public pgd c;
     public Intent d;
     public Looper e;
     public boolean h;
     public final Object f = new Object();
-    public final lmd n = new lmd(new djd());
+    public final lnd n = new lnd(new ckd());
 
     /* JADX WARN: Can't fix incorrect switch cases order, some code will duplicate */
     /* JADX WARN: Code restructure failed: missing block: B:10:0x0048, code lost:
@@ -95,11 +95,11 @@ public class WearAuthListenerService extends Service implements ch1 {
             looper = handlerThread.getLooper();
             this.e = looper;
         }
-        this.b = new ddf(this, looper);
+        this.b = new def(this, looper);
         Intent intent = new Intent("com.google.android.gms.wearable.BIND_LISTENER");
         this.d = intent;
         intent.setComponent(this.a);
-        this.c = new qfd(this);
+        this.c = new pgd(this);
     }
 
     @Override // android.app.Service
@@ -109,29 +109,29 @@ public class WearAuthListenerService extends Service implements ch1 {
         }
         synchronized (this.f) {
             this.h = true;
-            ddf ddfVar = this.b;
-            if (ddfVar == null) {
+            def defVar = this.b;
+            if (defVar == null) {
                 throw new IllegalStateException("onDestroy: mServiceHandler not set, did you override onCreate() but forget to call super.onCreate()? component=".concat(String.valueOf(this.a)));
             }
-            ddfVar.getLooper().quit();
-            ddfVar.a("quit");
+            defVar.getLooper().quit();
+            defVar.a("quit");
         }
         super.onDestroy();
     }
 
-    @Override // ch1
-    public final void a(zod zodVar) {
+    @Override // ph1
+    public final void a(zpd zpdVar) {
     }
 
-    @Override // ch1
-    public final void b(zod zodVar) {
+    @Override // ph1
+    public final void b(zpd zpdVar) {
     }
 
-    @Override // ch1
-    public final void c(zod zodVar) {
+    @Override // ph1
+    public final void c(zpd zpdVar) {
     }
 
-    @Override // ch1
-    public final void d(zod zodVar) {
+    @Override // ph1
+    public final void d(zpd zpdVar) {
     }
 }

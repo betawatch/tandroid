@@ -1,132 +1,186 @@
 // default package
 
 import android.content.Context;
-import android.view.View;
-import android.view.ViewGroup;
-import org.telegram.messenger.beta.R;
+import android.text.SpannableStringBuilder;
+import android.text.TextUtils;
+import android.view.KeyEvent;
+import android.widget.FrameLayout;
+import org.telegram.messenger.a;
 import org.telegram.tgnet.TLObject;
-import org.telegram.tgnet.TLRPC;
+import org.telegram.tgnet.tl.TL_account;
+import org.telegram.tgnet.tl.TL_stars;
+import org.telegram.ui.ActionBar.AlertDialog$Builder;
+import org.telegram.ui.ActionBar.e;
+import org.telegram.ui.LaunchActivity;
+import org.telegram.ui.ThemeActivity;
+import org.telegram.ui.Wallet.c;
 
-/* compiled from: r8-map-id-f62e236920763c998eb624a0ee24bec0d616b5d14d253ce5ce80e1d3a8d76c43 */
+/* compiled from: r8-map-id-a1fbd2bd6d1f506293aad2a8b3024b9d8b92e90e827b38a0958e3a1a37fff2c9 */
 /* loaded from: classes2.dex */
-public final class gw5 extends tb9 {
-    public final /* synthetic */ mw5 c;
+public final /* synthetic */ class gw5 implements qic {
+    public final /* synthetic */ byte a;
+    public final /* synthetic */ Object b;
+    public final /* synthetic */ long c;
+    public final /* synthetic */ Object d;
+    public final /* synthetic */ Object e;
+    public final /* synthetic */ Object f;
+    public final /* synthetic */ Object g;
 
-    public gw5(mw5 mw5Var) {
-        this.c = mw5Var;
+    public /* synthetic */ gw5(zg7 zg7Var, pd pdVar, bw1 bw1Var, ho1 ho1Var, long j, lz lzVar) {
+        this.a = (byte) 1;
+        this.d = zg7Var;
+        this.b = pdVar;
+        this.e = bw1Var;
+        this.f = ho1Var;
+        this.c = j;
+        this.g = lzVar;
     }
 
-    @Override // tb9
-    public final boolean D(zc9 zc9Var) {
-        int i = zc9Var.f;
-        return i == 3 || i == 1;
-    }
-
-    public final TLObject E(int i) {
-        mw5 mw5Var = this.c;
-        if (mw5Var.c2 == null) {
-            return (TLObject) mw5Var.U1.get(i - mw5Var.O1);
-        }
-        TLRPC.Dialog dialog = (TLRPC.Dialog) mw5Var.d2.get(i - mw5Var.O1);
-        boolean D = bh3.D(dialog.id);
-        int i2 = mw5Var.a;
-        return D ? fg7.s1(i2).X1(Long.valueOf(dialog.id)) : fg7.s1(i2).M0(Long.valueOf(-dialog.id));
-    }
-
-    @Override // cc9
-    public final int b() {
-        return this.c.S1;
-    }
-
-    @Override // cc9
-    public final int d(int i) {
-        mw5 mw5Var = this.c;
-        if (i == mw5Var.N1) {
-            return 1;
-        }
-        if (i == 0) {
-            return 2;
-        }
-        if (i >= mw5Var.O1 && i < mw5Var.P1) {
-            return 3;
-        }
-        if (i == mw5Var.R1) {
-            return 4;
-        }
-        return i == mw5Var.Q1 ? 5 : 0;
-    }
-
-    @Override // cc9
-    public final void t(zc9 zc9Var, int i) {
-        int i2 = zc9Var.f;
-        View view = zc9Var.a;
-        if (i2 == 2) {
-            view.requestLayout();
-            return;
-        }
-        if (i2 == 3) {
-            ag5 ag5Var = (ag5) view;
-            TLObject E = E(i);
-            Object object = ag5Var.getObject();
-            long j = object instanceof TLRPC.User ? ((TLRPC.User) object).id : object instanceof TLRPC.Chat ? -((TLRPC.Chat) object).id : 0L;
-            mw5 mw5Var = this.c;
-            ag5Var.e(E, null, null, i != mw5Var.P1);
-            long j2 = E instanceof TLRPC.User ? ((TLRPC.User) E).id : E instanceof TLRPC.Chat ? -((TLRPC.Chat) E).id : 0L;
-            if (j2 != 0) {
-                fl6 fl6Var = mw5Var.J1;
-                if (fl6Var == null || fl6Var.h(j2) < 0) {
-                    ag5Var.c(mw5Var.V1.h(j2) >= 0, j == j2);
-                    ag5Var.setCheckBoxEnabled(true);
-                } else {
-                    ag5Var.c(true, false);
-                    ag5Var.setCheckBoxEnabled(false);
+    /* JADX WARN: Removed duplicated region for block: B:51:0x01cd  */
+    /* JADX WARN: Removed duplicated region for block: B:55:0x01e9  */
+    /* JADX WARN: Removed duplicated region for block: B:59:0x0207  */
+    /* JADX WARN: Removed duplicated region for block: B:62:0x01ee  */
+    /* JADX WARN: Removed duplicated region for block: B:63:0x01d2  */
+    @Override // qic
+    /*
+        Code decompiled incorrectly, please refer to instructions dump.
+    */
+    public final void a(Object obj) {
+        int i;
+        switch (this.a) {
+            case 0:
+                ol.d3(new qt6(this.d, this.b, this.e, this.c, this.f, this.g, obj, (byte) 2));
+                break;
+            case 1:
+                final zg7 zg7Var = (zg7) this.d;
+                pd pdVar = (pd) this.b;
+                bw1 bw1Var = (bw1) this.e;
+                ho1 ho1Var = (ho1) this.f;
+                final long j = this.c;
+                final lz lzVar = (lz) this.g;
+                final TL_account.contentSettings contentsettings = (TL_account.contentSettings) obj;
+                if (pdVar != null) {
+                    pdVar.b(200L);
                 }
-            }
-        }
-    }
-
-    @Override // cc9
-    public final zc9 x(ViewGroup viewGroup, int i) {
-        View view;
-        View view2;
-        Context context = viewGroup.getContext();
-        if (i != 2) {
-            mw5 mw5Var = this.c;
-            int i2 = 0;
-            if (i != 3) {
-                if (i != 4) {
-                    View view3 = null;
-                    boolean z = false;
-                    if (i != 5) {
-                        om6 om6Var = new om6(context);
-                        om6Var.b(R.drawable.msg_link, 7, ue6.M0(2131743029, null), true);
-                        int i3 = etb.n5;
-                        om6Var.a(i3, i3);
-                        view2 = om6Var;
-                    } else {
-                        of5 of5Var = new of5(context, view3, i2, z ? 1 : 0, (byte) 1);
-                        of5Var.setLayoutParams(new lc9(-1, -1));
-                        of5Var.e.setVisibility(8);
-                        ov3 ov3Var = mw5Var.c2;
-                        sua suaVar = of5Var.d;
-                        if (ov3Var != null) {
-                            suaVar.setText(ue6.M0(2131750683, null));
-                        } else {
-                            suaVar.setText(ue6.M0(2131747941, null));
+                Context parentActivity = bw1Var.getParentActivity();
+                if (parentActivity == null) {
+                    parentActivity = ol.X(LaunchActivity.H1);
+                }
+                if (parentActivity == null) {
+                    parentActivity = LaunchActivity.H1;
+                }
+                if (parentActivity == null) {
+                    parentActivity = a.b;
+                }
+                final Context context = parentActivity;
+                e S = LaunchActivity.S();
+                final stb resourceProvider = S == null ? null : S.getResourceProvider();
+                final boolean[] zArr = new boolean[1];
+                FrameLayout frameLayout = new FrameLayout(context);
+                boolean z = zg7Var.l4.l.f && !TextUtils.isEmpty(zg7Var.l4.Y2.f);
+                boolean z2 = (contentsettings == null || !contentsettings.sensitive_can_change) && z;
+                if (!z) {
+                    if (contentsettings != null && contentsettings.sensitive_can_change) {
+                        ii2 ii2Var = new ii2(1, resourceProvider, context);
+                        ii2Var.setBackground(xtb.L0(false));
+                        ii2Var.e(pf6.M0(2131748225, null), "", zArr[0], false, false);
+                        ii2Var.setPadding(pf6.a0 ? ol.M(16.0f) : ol.M(8.0f), 0, pf6.a0 ? ol.M(8.0f) : ol.M(16.0f), 0);
+                        frameLayout.addView(ii2Var, tye.d(-1, 48.0f, 51, 0.0f, 0.0f, 0.0f, 0.0f));
+                        ii2Var.setOnClickListener(new ke(zArr, (byte) 10));
+                        i = 1;
+                        final boolean[] zArr2 = new boolean[i];
+                        AlertDialog$Builder alertDialog$Builder = new AlertDialog$Builder(0, resourceProvider, context);
+                        alertDialog$Builder.a.S = pf6.M0(2131748220, null);
+                        alertDialog$Builder.a.U = pf6.M0(!z2 ? 2131748222 : 2131748223, null);
+                        alertDialog$Builder.n(frameLayout);
+                        alertDialog$Builder.a.H = (byte) 9;
+                        alertDialog$Builder.g(pf6.M0(!z2 ? 2131748221 : 2131752562, null), null);
+                        alertDialog$Builder.a.setOnDismissListener(new of(zArr2, ho1Var, (byte) 12));
+                        if (!z2) {
+                            final boolean z3 = z;
+                            alertDialog$Builder.j(pf6.M0(2131748224, null), new md() { // from class: ee7
+                                @Override // md
+                                public final void n(pd pdVar2, int i2) {
+                                    TL_account.contentSettings contentsettings2;
+                                    zg7 zg7Var2 = zg7.this;
+                                    boolean z4 = z3;
+                                    long j2 = j;
+                                    boolean[] zArr3 = zArr2;
+                                    lz lzVar2 = lzVar;
+                                    if (z4 || (zArr[0] && (contentsettings2 = contentsettings) != null && contentsettings2.sensitive_can_change)) {
+                                        ThemeActivity.H0(zg7Var2.currentAccount, resourceProvider, new qac(zg7Var2, j2, zArr3, lzVar2, (byte) 6), context);
+                                        return;
+                                    }
+                                    zg7Var2.L4.add(Long.valueOf(j2));
+                                    zArr3[0] = true;
+                                    lzVar2.run();
+                                }
+                            });
                         }
-                        of5Var.setAnimateLayoutChange(true);
-                        view2 = of5Var;
+                        alertDialog$Builder.o();
+                        break;
                     }
                 } else {
-                    view2 = new View(context);
+                    zArr[0] = true;
                 }
-                return new eb9(view2);
-            }
-            view = new ag5(context, 1, 0, mw5Var.c2 != null);
-        } else {
-            view = new sb((byte) 17, context, this);
+                i = 1;
+                final boolean[] zArr22 = new boolean[i];
+                AlertDialog$Builder alertDialog$Builder2 = new AlertDialog$Builder(0, resourceProvider, context);
+                alertDialog$Builder2.a.S = pf6.M0(2131748220, null);
+                alertDialog$Builder2.a.U = pf6.M0(!z2 ? 2131748222 : 2131748223, null);
+                alertDialog$Builder2.n(frameLayout);
+                alertDialog$Builder2.a.H = (byte) 9;
+                alertDialog$Builder2.g(pf6.M0(!z2 ? 2131748221 : 2131752562, null), null);
+                alertDialog$Builder2.a.setOnDismissListener(new of(zArr22, ho1Var, (byte) 12));
+                if (!z2) {
+                }
+                alertDialog$Builder2.o();
+                break;
+            case 2:
+                q0b q0bVar = (q0b) this.d;
+                boolean[] zArr3 = (boolean[]) this.e;
+                pd pdVar2 = (pd) this.b;
+                k05 k05Var = (k05) this.f;
+                long j2 = this.c;
+                TL_stars.starGiftDepositPayload stargiftdepositpayload = (TL_stars.starGiftDepositPayload) this.g;
+                Long l = (Long) obj;
+                if (!zArr3[0]) {
+                    zArr3[0] = true;
+                    pdVar2.dismiss();
+                    if (q0bVar.isShowing() && k05Var.isShowing()) {
+                        int i2 = q0bVar.a;
+                        SpannableStringBuilder spannableStringBuilder = new SpannableStringBuilder(ol.T2(pf6.a0(null, null, 2131749851, q0bVar.n1(), j2 >= 0 ? mhc.l(zg7.s1(i2).X1(Long.valueOf(j2))) : uh3.r(i2, j2))));
+                        if (l.longValue() > 0) {
+                            spannableStringBuilder.append((CharSequence) "\n\n").append(pf6.V(null, null, 2131742708, c.w(l.longValue(), false)));
+                        }
+                        q0bVar.W1(j2, 0L, spannableStringBuilder, false, new g88(q0bVar, j2, stargiftdepositpayload, l, k05Var));
+                        break;
+                    }
+                }
+                break;
+            default:
+                ol.d3(new qt6(this.d, obj, this.b, this.e, this.c, this.f, this.g, (byte) 6));
+                break;
         }
-        view2 = view;
-        return new eb9(view2);
+    }
+
+    public /* synthetic */ gw5(q0b q0bVar, boolean[] zArr, pd pdVar, k05 k05Var, long j, TL_stars.starGiftDepositPayload stargiftdepositpayload) {
+        this.a = (byte) 2;
+        this.d = q0bVar;
+        this.e = zArr;
+        this.b = pdVar;
+        this.f = k05Var;
+        this.c = j;
+        this.g = stargiftdepositpayload;
+    }
+
+    public /* synthetic */ gw5(KeyEvent.Callback callback, Object obj, Object obj2, long j, TLObject tLObject, TLObject tLObject2, byte b) {
+        this.a = b;
+        this.d = callback;
+        this.b = obj;
+        this.e = obj2;
+        this.c = j;
+        this.f = tLObject;
+        this.g = tLObject2;
     }
 }

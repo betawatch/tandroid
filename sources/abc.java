@@ -1,33 +1,6 @@
 // default package
 
-import android.util.SparseArray;
-import org.telegram.tgnet.TLRPC;
-
-/* compiled from: r8-map-id-f62e236920763c998eb624a0ee24bec0d616b5d14d253ce5ce80e1d3a8d76c43 */
-/* loaded from: classes2.dex */
-public final class abc extends xo {
-    public final /* synthetic */ ibc c;
-
-    public abc(ibc ibcVar) {
-        this.c = ibcVar;
-    }
-
-    @Override // xo
-    public final int i(int i) {
-        ibc ibcVar = this.c;
-        cc9 adapter = ibcVar.n.getAdapter();
-        hbc hbcVar = ibcVar.s;
-        if (adapter == hbcVar) {
-            if ((hbcVar.d.get(i) instanceof Integer) || i >= hbcVar.x) {
-                return hbcVar.w;
-            }
-            return 1;
-        }
-        bab babVar = ibcVar.w;
-        SparseArray sparseArray = babVar.s;
-        if (i == babVar.E || !(sparseArray.get(i) == null || (sparseArray.get(i) instanceof TLRPC.Document))) {
-            return babVar.e.a();
-        }
-        return 1;
-    }
+/* compiled from: r8-map-id-a1fbd2bd6d1f506293aad2a8b3024b9d8b92e90e827b38a0958e3a1a37fff2c9 */
+/* loaded from: classes.dex */
+public final class abc extends Exception {
 }

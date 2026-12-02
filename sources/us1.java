@@ -1,67 +1,101 @@
 // default package
 
-import android.animation.ValueAnimator;
-import android.app.Activity;
+import org.telegram.ui.ActionBar.ActionBarPopupWindow$ActionBarPopupWindowLayout;
 import org.telegram.ui.ActionBar.a;
 import org.telegram.ui.ActionBar.e;
 
-/* compiled from: r8-map-id-f62e236920763c998eb624a0ee24bec0d616b5d14d253ce5ce80e1d3a8d76c43 */
+/* compiled from: r8-map-id-a1fbd2bd6d1f506293aad2a8b3024b9d8b92e90e827b38a0958e3a1a37fff2c9 */
 /* loaded from: classes2.dex */
-public final class us1 extends a99 {
-    public final int[] n1;
-    public ValueAnimator o1;
-    public boolean p1;
-    public final /* synthetic */ ov1 q1;
+public final class us1 extends v6f {
+    public final /* synthetic */ byte a;
+    public final /* synthetic */ Object b;
 
-    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
-    public us1(ov1 ov1Var, ov1 ov1Var2, Activity activity, int i, atb atbVar) {
-        super(3, i, atbVar, activity, ov1Var2);
-        this.q1 = ov1Var;
-        this.n1 = new int[2];
-        this.p1 = true;
+    public /* synthetic */ us1(Object obj, byte b) {
+        this.a = b;
+        this.b = obj;
     }
 
-    @Override // android.widget.FrameLayout, android.view.ViewGroup, android.view.View
-    public final void onLayout(boolean z, int i, int i2, int i3, int i4) {
+    @Override // v6f
+    public final void a(boolean z) {
+        byte b = this.a;
+        Object obj = this.b;
+        switch (b) {
+            case 0:
+                bw1 bw1Var = (bw1) obj;
+                bw1Var.M9 = !z;
+                if (z) {
+                    if (bw1Var.x9 != null) {
+                        bw1Var.Bc(0.0f);
+                        bw1Var.x9 = null;
+                    }
+                    bw1Var.y9 = false;
+                    bw1Var.E9 = false;
+                    tt1 tt1Var = bw1Var.G9;
+                    if (tt1Var != null) {
+                        ol.r(tt1Var.I);
+                        tt1Var.a();
+                    }
+                }
+                bw1Var.dd();
+                break;
+            case 1:
+                p97 p97Var = (p97) obj;
+                j97 j97Var = p97Var.e;
+                ActionBarPopupWindow$ActionBarPopupWindowLayout actionBarPopupWindow$ActionBarPopupWindowLayout = p97Var.s;
+                v97 v97Var = p97Var.d0;
+                if (v97Var.s) {
+                    if (!z) {
+                        if (actionBarPopupWindow$ActionBarPopupWindowLayout.getSwipeBack().b > 0.0f) {
+                            actionBarPopupWindow$ActionBarPopupWindowLayout.getSwipeBack().b(true);
+                            break;
+                        }
+                    } else if (j97Var.v - j97Var.u <= zg7.s1(v97Var.x).l4.W1.f()) {
+                        gsb gsbVar = j97Var.W;
+                        t87 a = p97Var.a(gsbVar != null ? ((ld2) gsbVar).getMessageObject() : null);
+                        x87 x87Var = v97Var.d;
+                        if (x87Var.d == null) {
+                            int i = j97Var.u;
+                            x87Var.e = i;
+                            int i2 = j97Var.v;
+                            x87Var.f = i2;
+                            x87Var.d = qv1.b(i, i2, a);
+                            actionBarPopupWindow$ActionBarPopupWindowLayout.getSwipeBack().e(p97Var.J);
+                            break;
+                        }
+                    } else {
+                        p97Var.f();
+                        break;
+                    }
+                }
+                break;
+            default:
+                ob8 ob8Var = (ob8) obj;
+                jb8 jb8Var = ob8Var.K1;
+                boolean w = ob8Var.E0.W.w();
+                hib hibVar = ((yhb) jb8Var).d;
+                hibVar.j1 = w;
+                hibVar.U();
+                break;
+        }
+    }
+
+    @Override // v6f
+    public final void b() {
         a aVar;
-        super.onLayout(z, i, i2, i3, i4);
-        aVar = ((e) this.q1).actionBar;
-        r7 j = aVar.t(null).j(28);
-        if (j != null) {
-            int[] iArr = this.n1;
-            getLocationInWindow(iArr);
-            float x = getX();
-            float width = getWidth() + x;
-            j.getLocationInWindow(iArr);
-            float width2 = (j.getWidth() / 2.0f) + iArr[0];
-            int M = gl.M(20.0f);
-            boolean z2 = ue6.a0;
-            float f = width2 + (M * (z2 ? -1 : 1));
-            boolean z3 = this.p1;
-            if (z2) {
-                q(!z3, f - x);
-            } else {
-                q(!z3, f - width);
-            }
-            this.p1 = false;
+        a aVar2;
+        switch (this.a) {
+            case 0:
+                bw1 bw1Var = (bw1) this.b;
+                aVar = ((e) bw1Var).actionBar;
+                if (aVar != null) {
+                    aVar2 = ((e) bw1Var).actionBar;
+                    if (aVar2.B()) {
+                        bw1Var.L5(false);
+                    }
+                }
+                bw1Var.i6();
+                bw1Var.N3.j(58, 0L, null);
+                break;
         }
-    }
-
-    public final void q(boolean z, float f) {
-        ValueAnimator valueAnimator = this.o1;
-        if (valueAnimator != null) {
-            valueAnimator.cancel();
-            this.o1 = null;
-        }
-        if (!z) {
-            setBubbleOffset(f);
-            return;
-        }
-        ValueAnimator ofFloat = ValueAnimator.ofFloat(this.V0, f);
-        this.o1 = ofFloat;
-        ofFloat.addUpdateListener(new ts1(this, (byte) 0));
-        this.o1.setInterpolator(q53.h);
-        this.o1.setDuration(420L);
-        this.o1.start();
     }
 }

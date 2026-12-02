@@ -1,87 +1,56 @@
 // default package
 
-/* compiled from: r8-map-id-f62e236920763c998eb624a0ee24bec0d616b5d14d253ce5ce80e1d3a8d76c43 */
+import java.util.concurrent.Executor;
+import java.util.concurrent.TimeUnit;
+import java.util.logging.Level;
+
+/* compiled from: r8-map-id-a1fbd2bd6d1f506293aad2a8b3024b9d8b92e90e827b38a0958e3a1a37fff2c9 */
 /* loaded from: classes.dex */
-public final class xr5 extends as5 {
-    public final /* synthetic */ byte d;
-    public final /* synthetic */ yr5 e;
+public final class xr5 implements vb6 {
+    public static final xr5 b = new xr5(null);
+    public static final g66 c = new g66(xr5.class, (byte) 0);
+    public final Object a;
 
-    public /* synthetic */ xr5(yr5 yr5Var, byte b) {
-        this.d = b;
-        this.e = yr5Var;
+    public xr5(Object obj) {
+        this.a = obj;
     }
 
-    @Override // ir5, java.util.AbstractCollection, java.util.Collection, java.util.Set
-    public final boolean contains(Object obj) {
-        byte b = this.d;
-        yr5 yr5Var = this.e;
-        switch (b) {
-            case 0:
-                if (obj instanceof dv7) {
-                    dv7 dv7Var = (dv7) obj;
-                    if (dv7Var.a() > 0) {
-                        if (((je9) yr5Var).e.b(dv7Var.a) == dv7Var.a()) {
-                            return true;
-                        }
-                    }
-                }
-                return false;
-            default:
-                return ((je9) yr5Var).contains(obj);
+    @Override // vb6
+    public final void b(Runnable runnable, Executor executor) {
+        try {
+            executor.execute(runnable);
+        } catch (Exception e) {
+            c.a().log(Level.SEVERE, "RuntimeException while executing runnable " + runnable + " with executor " + executor, (Throwable) e);
         }
     }
 
-    @Override // as5, java.util.Collection, java.util.Set
-    public final int hashCode() {
-        switch (this.d) {
-            case 0:
-                return this.e.hashCode();
-            default:
-                return super.hashCode();
-        }
+    @Override // java.util.concurrent.Future
+    public final boolean cancel(boolean z) {
+        return false;
     }
 
-    @Override // ir5
-    public final int i(int i, Object[] objArr) {
-        return h().i(i, objArr);
+    @Override // java.util.concurrent.Future
+    public final Object get(long j, TimeUnit timeUnit) {
+        timeUnit.getClass();
+        return this.a;
     }
 
-    @Override // ir5
-    public final boolean m() {
-        switch (this.d) {
-            case 0:
-                return false;
-            default:
-                return true;
-        }
+    @Override // java.util.concurrent.Future
+    public final boolean isCancelled() {
+        return false;
     }
 
-    @Override // java.util.AbstractCollection, java.util.Collection, java.lang.Iterable, java.util.Set
-    /* renamed from: n, reason: merged with bridge method [inline-methods] */
-    public final afc iterator() {
-        return h().listIterator(0);
+    @Override // java.util.concurrent.Future
+    public final boolean isDone() {
+        return true;
     }
 
-    @Override // as5
-    public final or5 r() {
-        return new ms5(this);
+    public final String toString() {
+        return super.toString() + "[status=SUCCESS, result=[" + this.a + "]]";
     }
 
-    @Override // java.util.AbstractCollection, java.util.Collection, java.util.Set
-    public final int size() {
-        byte b = this.d;
-        yr5 yr5Var = this.e;
-        switch (b) {
-            case 0:
-                je9 je9Var = (je9) yr5Var;
-                xr5 xr5Var = je9Var.h;
-                if (xr5Var == null) {
-                    xr5Var = new xr5(je9Var, (byte) 1);
-                    je9Var.h = xr5Var;
-                }
-                return xr5Var.size();
-            default:
-                return ((je9) yr5Var).e.c;
-        }
+    @Override // java.util.concurrent.Future
+    public final Object get() {
+        return this.a;
     }
 }

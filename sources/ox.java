@@ -1,27 +1,106 @@
 // default package
 
-import android.os.HandlerThread;
+import java.io.File;
+import org.telegram.tgnet.TLObject;
+import org.telegram.tgnet.TLRPC;
+import org.telegram.tgnet.tl.TL_iv;
 
-/* compiled from: r8-map-id-f62e236920763c998eb624a0ee24bec0d616b5d14d253ce5ce80e1d3a8d76c43 */
-/* loaded from: classes.dex */
-public final /* synthetic */ class ox implements pkb {
-    public final /* synthetic */ byte a;
-    public final /* synthetic */ int b;
-
-    public /* synthetic */ ox(int i, byte b) {
-        this.a = b;
-        this.b = i;
+/* compiled from: r8-map-id-a1fbd2bd6d1f506293aad2a8b3024b9d8b92e90e827b38a0958e3a1a37fff2c9 */
+/* loaded from: classes2.dex */
+public abstract class ox {
+    public static TLRPC.Document a(TLRPC.WebPage webPage, long j) {
+        if (webPage != null && webPage.cached_page != null) {
+            TLRPC.Document document = webPage.document;
+            if (document != null && document.id == j) {
+                return document;
+            }
+            for (int i = 0; i < webPage.cached_page.documents.size(); i++) {
+                TLRPC.Document document2 = webPage.cached_page.documents.get(i);
+                if (document2.id == j) {
+                    return document2;
+                }
+            }
+        }
+        return null;
     }
 
-    @Override // pkb
-    public final Object get() {
-        byte b = this.a;
-        int i = this.b;
-        switch (b) {
-            case 0:
-                return new HandlerThread(qx.o(i, "ExoPlayer:MediaCodecAsyncAdapter:"));
-            default:
-                return new HandlerThread(qx.o(i, "ExoPlayer:MediaCodecQueueingThread:"));
+    public static TLRPC.Document b(TL_iv.RichMessage richMessage, long j) {
+        if (richMessage == null) {
+            return null;
         }
+        for (int i = 0; i < richMessage.documents.size(); i++) {
+            TLRPC.Document document = richMessage.documents.get(i);
+            if (document.id == j) {
+                return document;
+            }
+        }
+        return null;
+    }
+
+    public static File c(TLObject tLObject) {
+        qe4.H(ygc.t0);
+        File L = qe4.L(tLObject, null, false, true);
+        if (L != null && L.exists()) {
+            return L;
+        }
+        File L2 = qe4.L(tLObject, null, true, true);
+        return (L2 == null || !L2.exists()) ? L != null ? L : L2 : L2;
+    }
+
+    public static TLRPC.Photo d(long j, TLObject tLObject) {
+        if (tLObject instanceof TL_iv.RichMessage) {
+            return f((TL_iv.RichMessage) tLObject, j);
+        }
+        if (!(tLObject instanceof TL_iv.Page)) {
+            if (tLObject instanceof TLRPC.WebPage) {
+                return e((TLRPC.WebPage) tLObject, j);
+            }
+            return null;
+        }
+        TL_iv.Page page = (TL_iv.Page) tLObject;
+        for (int i = 0; i < page.photos.size(); i++) {
+            TLRPC.Photo photo = page.photos.get(i);
+            if (photo.id == j) {
+                return photo;
+            }
+        }
+        return null;
+    }
+
+    public static TLRPC.Photo e(TLRPC.WebPage webPage, long j) {
+        if (webPage != null && webPage.cached_page != null) {
+            TLRPC.Photo photo = webPage.photo;
+            if (photo != null && photo.id == j) {
+                return photo;
+            }
+            for (int i = 0; i < webPage.cached_page.photos.size(); i++) {
+                TLRPC.Photo photo2 = webPage.cached_page.photos.get(i);
+                if (photo2.id == j) {
+                    return photo2;
+                }
+            }
+        }
+        return null;
+    }
+
+    public static TLRPC.Photo f(TL_iv.RichMessage richMessage, long j) {
+        if (richMessage == null) {
+            return null;
+        }
+        for (int i = 0; i < richMessage.photos.size(); i++) {
+            TLRPC.Photo photo = richMessage.photos.get(i);
+            if (photo.id == j) {
+                return photo;
+            }
+        }
+        return null;
+    }
+
+    public static boolean g(TLRPC.WebPage webPage, TL_iv.PageBlock pageBlock) {
+        TLRPC.Document a;
+        if (!(pageBlock instanceof TL_iv.pageBlockVideo) || (a = a(webPage, ((TL_iv.pageBlockVideo) pageBlock).video_id)) == null) {
+            return false;
+        }
+        return t87.J4(a);
     }
 }

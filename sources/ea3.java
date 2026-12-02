@@ -1,66 +1,26 @@
 // default package
 
-import android.content.res.Configuration;
-import android.graphics.Canvas;
-import android.graphics.Paint;
-import android.graphics.Path;
-import android.graphics.RectF;
-import android.view.View;
-import java.util.HashSet;
 import org.telegram.tgnet.TLObject;
 
-/* compiled from: r8-map-id-f62e236920763c998eb624a0ee24bec0d616b5d14d253ce5ce80e1d3a8d76c43 */
-/* loaded from: classes2.dex */
-public final class ea3 extends View implements xsb {
-    Path a;
-    public Paint b;
-    public boolean c;
+/* compiled from: r8-map-id-a1fbd2bd6d1f506293aad2a8b3024b9d8b92e90e827b38a0958e3a1a37fff2c9 */
+/* loaded from: classes.dex */
+public final class ea3 extends xy2 {
+    public na3 a;
+    public int b;
+    public /* synthetic */ Object c;
+    public final /* synthetic */ na3 d;
+    public int e;
 
-    @Override // android.view.View
-    public final void onConfigurationChanged(Configuration configuration) {
-        super.onConfigurationChanged(configuration);
-        requestLayout();
+    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
+    public ea3(na3 na3Var, xy2 xy2Var) {
+        super(xy2Var);
+        this.d = na3Var;
     }
 
-    @Override // android.view.View
-    public final void onDraw(Canvas canvas) {
-        super.onDraw(canvas);
-        canvas.drawPath(this.a, this.b);
-    }
-
-    @Override // android.view.View
-    public final void onMeasure(int i, int i2) {
-        super.onMeasure(i, View.MeasureSpec.makeMeasureSpec(gl.M(13.0f), TLObject.FLAG_30));
-        setTop(this.c);
-    }
-
-    public void setTop(boolean z) {
-        this.a.rewind();
-        this.c = z;
-        if (z) {
-            float M = gl.M(14.0f);
-            RectF rectF = gl.P;
-            rectF.set(0.0f, gl.M(4.0f), getMeasuredWidth(), gl.M(4.0f) + (getMeasuredHeight() << 1));
-            this.a.addRoundRect(rectF, M, M, Path.Direction.CW);
-            return;
-        }
-        float M2 = gl.M(8.0f);
-        RectF rectF2 = gl.P;
-        rectF2.set(0.0f, ((-getMeasuredHeight()) << 1) - gl.M(4.0f), getMeasuredWidth(), getMeasuredHeight() - gl.M(4.0f));
-        this.a.addRoundRect(rectF2, M2, M2, Path.Direction.CW);
-    }
-
-    @Override // xsb
-    public final void updateColors() {
-        try {
-            this.b.setColor(etb.w0(null, etb.d6, false));
-            invalidate();
-        } catch (Exception e) {
-            zd4.g(e, true);
-        }
-    }
-
-    @Override // xsb
-    public final void addColorKeys(HashSet hashSet) {
+    @Override // ng0
+    public final Object invokeSuspend(Object obj) {
+        this.c = obj;
+        this.e |= TLObject.FLAG_31;
+        return this.d.f(this);
     }
 }

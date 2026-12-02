@@ -1,49 +1,146 @@
 // default package
 
-/* compiled from: r8-map-id-f62e236920763c998eb624a0ee24bec0d616b5d14d253ce5ce80e1d3a8d76c43 */
-/* loaded from: classes.dex */
-public final class ux implements g19 {
-    public final byte a;
+import android.content.Context;
+import android.graphics.Matrix;
+import android.view.TextureView;
+import android.view.View;
+import android.widget.FrameLayout;
+import org.telegram.tgnet.TLObject;
 
-    /* JADX WARN: Multi-variable type inference failed */
-    public ux(int i) {
-        this.a = i;
+/* compiled from: r8-map-id-a1fbd2bd6d1f506293aad2a8b3024b9d8b92e90e827b38a0958e3a1a37fff2c9 */
+/* loaded from: classes2.dex */
+public class ux extends FrameLayout {
+    public final tx a;
+    public float b;
+    public int c;
+    public boolean d;
+    public int e;
+    public final Matrix f;
+
+    public ux(Context context) {
+        super(context);
+        this.f = new Matrix();
+        this.c = 0;
+        this.a = new tx(this, (byte) 0);
     }
 
-    @Override // java.lang.annotation.Annotation
-    public final Class annotationType() {
-        return g19.class;
-    }
-
-    @Override // java.lang.annotation.Annotation
-    public final boolean equals(Object obj) {
-        if (this == obj) {
-            return true;
+    public final void a(float f, int i) {
+        if (this.b != f) {
+            this.b = f;
+            this.e = i;
+            requestLayout();
         }
-        if (!(obj instanceof g19)) {
-            return false;
+    }
+
+    public float getAspectRatio() {
+        return this.b;
+    }
+
+    public int getResizeMode() {
+        return this.c;
+    }
+
+    public int getVideoRotation() {
+        return this.e;
+    }
+
+    /* JADX WARN: Code restructure failed: missing block: B:20:0x004b, code lost:
+    
+        if (r4 > 0.0f) goto L31;
+     */
+    /* JADX WARN: Code restructure failed: missing block: B:21:0x0065, code lost:
+    
+        r1 = r1 / r4;
+     */
+    /* JADX WARN: Code restructure failed: missing block: B:23:0x0067, code lost:
+    
+        r2 = r2 * r4;
+     */
+    /* JADX WARN: Code restructure failed: missing block: B:44:0x0052, code lost:
+    
+        if (r4 <= 0.0f) goto L30;
+     */
+    /* JADX WARN: Code restructure failed: missing block: B:48:0x0063, code lost:
+    
+        if (r4 > 0.0f) goto L30;
+     */
+    @Override // android.widget.FrameLayout, android.view.View
+    /*
+        Code decompiled incorrectly, please refer to instructions dump.
+    */
+    public void onMeasure(int i, int i2) {
+        float f;
+        super.onMeasure(i, i2);
+        if (this.b > 0.0f) {
+            int measuredWidth = getMeasuredWidth();
+            int measuredHeight = getMeasuredHeight();
+            float f2 = measuredWidth;
+            float f3 = measuredHeight;
+            float f4 = (this.b / (f2 / f3)) - 1.0f;
+            float abs = Math.abs(f4);
+            tx txVar = this.a;
+            if (abs <= 0.01f) {
+                if (txVar.b) {
+                    return;
+                }
+                txVar.b = true;
+                ((ux) txVar.c).post(txVar);
+                return;
+            }
+            int i3 = this.c;
+            if (i3 == 0) {
+                f = this.b;
+            } else if (i3 == 1) {
+                float f5 = f2 / this.b;
+                measuredHeight = (int) f5;
+            } else if (i3 == 2) {
+                float f6 = f3 * this.b;
+                measuredWidth = (int) f6;
+            } else if (i3 == 3) {
+                f = this.b;
+            } else if (i3 == 4) {
+                f = this.b;
+            }
+            if (!txVar.b) {
+                txVar.b = true;
+                ((ux) txVar.c).post(txVar);
+            }
+            super.onMeasure(View.MeasureSpec.makeMeasureSpec(measuredWidth, TLObject.FLAG_30), View.MeasureSpec.makeMeasureSpec(measuredHeight, TLObject.FLAG_30));
+            int childCount = getChildCount();
+            for (int i4 = 0; i4 < childCount; i4++) {
+                View childAt = getChildAt(i4);
+                if (childAt instanceof TextureView) {
+                    Matrix matrix = this.f;
+                    matrix.reset();
+                    float width = getWidth() / 2;
+                    float height = getHeight() / 2;
+                    matrix.postRotate(this.e, width, height);
+                    int i5 = this.e;
+                    if (i5 == 90 || i5 == 270) {
+                        float height2 = getHeight() / getWidth();
+                        matrix.postScale(1.0f / height2, height2, width, height);
+                    }
+                    ((TextureView) childAt).setTransform(matrix);
+                    return;
+                }
+            }
         }
-        g19 g19Var = (g19) obj;
-        return this.a == g19Var.tag() && f19.a.equals(g19Var.intEncoding());
     }
 
-    @Override // java.lang.annotation.Annotation
-    public final int hashCode() {
-        return (this.a ^ 14552422) + (f19.a.hashCode() ^ 2041407134);
+    public void setDrawingReady(boolean z) {
+        if (this.d == z) {
+            return;
+        }
+        this.d = z;
     }
 
-    @Override // g19
-    public final f19 intEncoding() {
-        return f19.a;
+    public void setResizeMode(int i) {
+        if (this.c != i) {
+            this.c = i;
+            requestLayout();
+        }
     }
 
-    @Override // g19
-    public final int tag() {
-        return this.a;
-    }
-
-    @Override // java.lang.annotation.Annotation
-    public final String toString() {
-        return "@com.google.firebase.encoders.proto.Protobuf(tag=" + ((int) this.a) + "intEncoding=" + f19.a + ')';
+    public void setAspectRatioListener(sx sxVar) {
     }
 }

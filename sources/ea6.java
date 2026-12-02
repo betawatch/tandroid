@@ -1,29 +1,65 @@
 // default package
 
-/* compiled from: r8-map-id-f62e236920763c998eb624a0ee24bec0d616b5d14d253ce5ce80e1d3a8d76c43 */
-/* loaded from: classes.dex */
-public final class ea6 {
-    public final ba6 a;
-    public final gic b = new gic(0.0f);
-    public final gic c = new gic(0.0f);
-    public final gic d = new gic(0.0f);
-    public final gic e = new gic(0.0f);
-    public final gic f = new gic(0.0f);
-    public final gic g = new gic(0.0f);
+import android.text.TextUtils;
+import org.telegram.tgnet.InputSerializedData;
+import org.telegram.tgnet.OutputSerializedData;
+import org.telegram.tgnet.TLObject;
+import org.telegram.tgnet.TLRPC;
 
-    public ea6(fa6 fa6Var, ba6 ba6Var) {
-        this.a = ba6Var;
+/* compiled from: r8-map-id-a1fbd2bd6d1f506293aad2a8b3024b9d8b92e90e827b38a0958e3a1a37fff2c9 */
+/* loaded from: classes2.dex */
+public final class ea6 extends TLObject {
+    public static final /* synthetic */ int j = 0;
+    public int a;
+    public String b;
+    public String c;
+    public TLRPC.WebPage d;
+    public boolean e;
+    public boolean f = true;
+    public int i;
+
+    @Override // org.telegram.tgnet.TLObject
+    public final void readParams(InputSerializedData inputSerializedData, boolean z) {
+        int readInt32 = inputSerializedData.readInt32(z);
+        this.a = readInt32;
+        this.e = (readInt32 & 8) != 0;
+        this.f = (readInt32 & 16) != 0;
+        this.c = inputSerializedData.readString(z);
+        if ((this.a & 1) != 0) {
+            this.d = TLRPC.WebPage.TLdeserialize(inputSerializedData, inputSerializedData.readInt32(z), z);
+        }
+        if ((this.a & 2) != 0) {
+            this.b = inputSerializedData.readString(z);
+        }
+        if ((this.a & 4) != 0) {
+            this.i = inputSerializedData.readInt32(z);
+        }
     }
 
-    public final void a(int i, boolean z) {
-        gic gicVar = this.c;
-        gic gicVar2 = this.b;
-        if (z) {
-            gicVar2.c = i;
-            gicVar.c = i > 0 ? 1.0f : 0.0f;
-        } else {
-            gicVar2.d(i);
-            gicVar.d(i > 0 ? 1.0f : 0.0f);
+    @Override // org.telegram.tgnet.TLObject
+    public final void serializeToStream(OutputSerializedData outputSerializedData) {
+        outputSerializedData.writeInt32(-625858389);
+        TLRPC.WebPage webPage = this.d;
+        int i = this.a;
+        this.a = webPage != null ? i | 1 : i & (-2);
+        boolean isEmpty = TextUtils.isEmpty(this.b);
+        int i2 = this.a;
+        int i3 = !isEmpty ? i2 | 2 : i2 & (-3);
+        this.a = i3;
+        int i4 = this.e ? i3 | 8 : i3 & (-9);
+        this.a = i4;
+        int i5 = this.f ? i4 | 16 : i4 & (-17);
+        this.a = i5;
+        outputSerializedData.writeInt32(i5);
+        outputSerializedData.writeString(this.c);
+        if ((this.a & 1) != 0) {
+            this.d.serializeToStream(outputSerializedData);
+        }
+        if ((this.a & 2) != 0) {
+            outputSerializedData.writeString(this.b);
+        }
+        if ((this.a & 4) != 0) {
+            outputSerializedData.writeInt32(this.i);
         }
     }
 }

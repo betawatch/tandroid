@@ -1,238 +1,213 @@
 // default package
 
-import java.nio.ByteBuffer;
+import android.graphics.Path;
+import android.graphics.RectF;
+import java.util.ArrayList;
 
-/* compiled from: r8-map-id-f62e236920763c998eb624a0ee24bec0d616b5d14d253ce5ce80e1d3a8d76c43 */
-/* loaded from: classes.dex */
-public final class hyb extends of0 {
-    public final /* synthetic */ byte i;
+/* compiled from: r8-map-id-a1fbd2bd6d1f506293aad2a8b3024b9d8b92e90e827b38a0958e3a1a37fff2c9 */
+/* loaded from: classes3.dex */
+public class hyb extends Path {
+    public final int a = ol.M(10.0f);
+    public final float[] b;
+    public ArrayList c;
+    public ArrayList d;
+    public float e;
+    public float f;
+    public float g;
+    public float h;
+    public float i;
+    public float j;
+    public float k;
 
-    public /* synthetic */ hyb(byte b) {
-        this.i = b;
+    public hyb() {
+        this.b = new float[]{r2, r2, r2, r2, 0.0f, 0.0f, 0.0f, 0.0f};
+        float M = ol.M(2.0f);
     }
 
-    public static void m(int i, ByteBuffer byteBuffer) {
-        float f = (float) (i * 4.656612875245797E-10d);
-        byteBuffer.putInt(Float.isNaN(f) ? 0 : Float.floatToIntBits(f));
+    public static int c(ArrayList arrayList) {
+        if (arrayList == null) {
+            return 0;
+        }
+        int i = 0;
+        for (int i2 = 0; i2 < arrayList.size(); i2++) {
+            if (arrayList.get(i2) != null) {
+                i += ((ayb) arrayList.get(i2)).e;
+            }
+        }
+        return i;
     }
 
-    /* JADX WARN: Removed duplicated region for block: B:20:0x0058  */
-    /* JADX WARN: Removed duplicated region for block: B:62:0x0180 A[ADDED_TO_REGION, LOOP:9: B:62:0x0180->B:63:0x0182, LOOP_START, PHI: r2
-      0x0180: PHI (r2v24 int) = (r2v23 int), (r2v25 int) binds: [B:19:0x0056, B:63:0x0182] A[DONT_GENERATE, DONT_INLINE]] */
-    @Override // z20
-    /*
-        Code decompiled incorrectly, please refer to instructions dump.
-    */
-    public final void d(ByteBuffer byteBuffer) {
-        ByteBuffer l;
-        int i;
-        switch (this.i) {
-            case 0:
-                int position = byteBuffer.position();
-                int limit = byteBuffer.limit();
-                int i2 = limit - position;
-                int i3 = this.b.c;
-                if (i3 == 2) {
-                    l = l(i2 << 1);
-                    while (position < limit) {
-                        m(byteBuffer.getShort(position) << 16, l);
-                        position += 2;
-                    }
-                } else if (i3 == 3) {
-                    l = l(i2 << 2);
-                    while (position < limit) {
-                        m(((byteBuffer.get(position) & 255) - 128) << 24, l);
-                        position++;
-                    }
-                } else if (i3 == 21) {
-                    l = l((i2 / 3) << 2);
-                    while (position < limit) {
-                        m(wve.c(byteBuffer.get(position + 2), byteBuffer.get(position + 1), byteBuffer.get(position), (byte) 0), l);
-                        position += 3;
-                    }
-                } else if (i3 == 22) {
-                    l = l(i2);
-                    while (position < limit) {
-                        m(byteBuffer.getInt(position), l);
-                        position += 4;
-                    }
-                } else if (i3 == 268435456) {
-                    l = l(i2 << 1);
-                    while (position < limit) {
-                        m(Short.reverseBytes(byteBuffer.getShort(position)) << 16, l);
-                        position += 2;
-                    }
-                } else if (i3 == 1342177280) {
-                    l = l((i2 / 3) << 2);
-                    while (position < limit) {
-                        m(wve.c(byteBuffer.get(position), byteBuffer.get(position + 1), byteBuffer.get(position + 2), (byte) 0), l);
-                        position += 3;
-                    }
-                } else if (i3 == 1610612736) {
-                    l = l(i2);
-                    while (position < limit) {
-                        m(Integer.reverseBytes(byteBuffer.getInt(position)), l);
-                        position += 4;
-                    }
-                } else if (i3 == 1879048192) {
-                    l = l(i2 / 2);
-                    while (position < limit) {
-                        l.putFloat((float) byteBuffer.getDouble(position));
-                        position += 8;
-                    }
-                } else if (i3 == 1895825408) {
-                    l = l(i2);
-                    while (position < limit) {
-                        l.putFloat(Float.intBitsToFloat(Integer.reverseBytes(byteBuffer.getInt(position))));
-                        position += 4;
-                    }
-                } else if (i3 != 1912602624) {
-                    rmb.c();
-                    break;
-                } else {
-                    l = l(i2 / 2);
-                    while (position < limit) {
-                        l.putFloat((float) Double.longBitsToDouble(Long.reverseBytes(byteBuffer.getLong(position))));
-                        position += 8;
+    public final void a(float f, float f2, float f3, float f4, float f5, float f6, ArrayList arrayList) {
+        float f7;
+        float f8 = f;
+        float f9 = f3;
+        if (arrayList == null || arrayList.isEmpty()) {
+            rewind();
+            return;
+        }
+        float f10 = 0.0f;
+        if (Math.abs(this.e - f4) <= 1.0f && Math.abs(this.f - f5) <= 0.01f && Math.abs(this.g - 0.0f) <= 0.1f && Math.abs(this.h - f6) <= 1.0f && Math.abs(this.i - f8) <= 1.0f && Math.abs(this.j - f2) <= 1.0f && Math.abs(this.k - f9) <= 1.0f) {
+            ArrayList arrayList2 = this.c;
+            if (arrayList2 != null && arrayList2.size() == arrayList.size()) {
+                for (int i = 0; i < arrayList2.size(); i++) {
+                    if (((Integer) arrayList2.get(i)).intValue() == (arrayList.get(i) == null ? 0 : ((ayb) arrayList.get(i)).b)) {
                     }
                 }
-                byteBuffer.position(byteBuffer.limit());
-                l.flip();
-                break;
-            default:
-                int position2 = byteBuffer.position();
-                int limit2 = byteBuffer.limit();
-                int i4 = limit2 - position2;
-                int i5 = this.b.c;
-                if (i5 != 3) {
-                    if (i5 != 4) {
-                        if (i5 != 21) {
-                            if (i5 != 22) {
-                                if (i5 != 268435456) {
-                                    if (i5 != 1342177280) {
-                                        if (i5 != 1610612736) {
-                                            if (i5 != 1879048192) {
-                                                if (i5 != 1895825408) {
-                                                    if (i5 != 1912602624) {
-                                                        rmb.c();
-                                                        break;
-                                                    }
-                                                }
-                                            }
-                                            i4 /= 4;
-                                        }
-                                    }
-                                }
-                                ByteBuffer l2 = l(i4);
-                                i = this.b.c;
-                                if (i == 3) {
-                                    while (position2 < limit2) {
-                                        l2.put((byte) 0);
-                                        l2.put((byte) ((byteBuffer.get(position2) & 255) - 128));
-                                        position2++;
-                                    }
-                                } else if (i == 4) {
-                                    while (position2 < limit2) {
-                                        short h = (short) (mhc.h(byteBuffer.getFloat(position2), -1.0f, 1.0f) * 32767.0f);
-                                        l2.put((byte) (h & 255));
-                                        l2.put((byte) ((h >> 8) & or7.d4));
-                                        position2 += 4;
-                                    }
-                                } else if (i == 21) {
-                                    while (position2 < limit2) {
-                                        l2.put(byteBuffer.get(position2 + 1));
-                                        l2.put(byteBuffer.get(position2 + 2));
-                                        position2 += 3;
-                                    }
-                                } else if (i == 22) {
-                                    while (position2 < limit2) {
-                                        l2.put(byteBuffer.get(position2 + 2));
-                                        l2.put(byteBuffer.get(position2 + 3));
-                                        position2 += 4;
-                                    }
-                                } else if (i == 268435456) {
-                                    while (position2 < limit2) {
-                                        l2.put(byteBuffer.get(position2 + 1));
-                                        l2.put(byteBuffer.get(position2));
-                                        position2 += 2;
-                                    }
-                                } else if (i == 1342177280) {
-                                    while (position2 < limit2) {
-                                        l2.put(byteBuffer.get(position2 + 1));
-                                        l2.put(byteBuffer.get(position2));
-                                        position2 += 3;
-                                    }
-                                } else if (i == 1610612736) {
-                                    while (position2 < limit2) {
-                                        l2.put(byteBuffer.get(position2 + 1));
-                                        l2.put(byteBuffer.get(position2));
-                                        position2 += 4;
-                                    }
-                                } else if (i == 1879048192) {
-                                    while (position2 < limit2) {
-                                        short max = (short) (Math.max(-1.0d, Math.min(byteBuffer.getDouble(position2), 1.0d)) * 32767.0d);
-                                        l2.put((byte) (max & 255));
-                                        l2.put((byte) ((max >> 8) & or7.d4));
-                                        position2 += 8;
-                                    }
-                                } else if (i == 1895825408) {
-                                    while (position2 < limit2) {
-                                        short h2 = (short) (mhc.h(Float.intBitsToFloat(Integer.reverseBytes(byteBuffer.getInt(position2))), -1.0f, 1.0f) * 32767.0f);
-                                        l2.put((byte) (h2 & 255));
-                                        l2.put((byte) ((h2 >> 8) & or7.d4));
-                                        position2 += 4;
-                                    }
-                                } else if (i != 1912602624) {
-                                    rmb.c();
-                                    break;
-                                } else {
-                                    while (position2 < limit2) {
-                                        short max2 = (short) (Math.max(-1.0d, Math.min(Double.longBitsToDouble(Long.reverseBytes(byteBuffer.getLong(position2))), 1.0d)) * 32767.0d);
-                                        l2.put((byte) (max2 & 255));
-                                        l2.put((byte) ((max2 >> 8) & or7.d4));
-                                        position2 += 8;
-                                    }
-                                }
-                                byteBuffer.position(byteBuffer.limit());
-                                l2.flip();
-                                break;
-                            }
-                        }
-                        i4 /= 3;
-                    }
-                    i4 /= 2;
-                    ByteBuffer l22 = l(i4);
-                    i = this.b.c;
-                    if (i == 3) {
-                    }
-                    byteBuffer.position(byteBuffer.limit());
-                    l22.flip();
+            }
+            ArrayList arrayList3 = this.d;
+            if (arrayList3 == null || arrayList3.size() != arrayList.size()) {
+                return;
+            }
+            for (int i2 = 0; i2 < arrayList3.size(); i2++) {
+                if (((Float) arrayList3.get(i2)).floatValue() != (arrayList.get(i2) == null ? 0.0f : ((ayb) arrayList.get(i2)).a.e(false, ((ayb) arrayList.get(i2)).c))) {
+                    return;
                 }
-                i4 <<= 1;
-                ByteBuffer l222 = l(i4);
-                i = this.b.c;
-                if (i == 3) {
+            }
+        }
+        ArrayList arrayList4 = this.c;
+        if (arrayList4 == null) {
+            this.c = new ArrayList();
+        } else {
+            arrayList4.clear();
+        }
+        int i3 = 0;
+        while (i3 < arrayList.size()) {
+            i3 = jg4.g(arrayList.get(i3) == null ? 0 : ((ayb) arrayList.get(i3)).b, i3, 1, this.c);
+        }
+        ArrayList arrayList5 = this.d;
+        if (arrayList5 == null) {
+            this.d = new ArrayList();
+        } else {
+            arrayList5.clear();
+        }
+        for (int i4 = 0; i4 < arrayList.size(); i4++) {
+            this.d.add(Float.valueOf(arrayList.get(i4) == null ? 0.0f : ((ayb) arrayList.get(i4)).a.e(false, ((ayb) arrayList.get(i4)).c)));
+        }
+        this.i = f8;
+        this.j = f2;
+        this.k = f9;
+        this.g = 0.0f;
+        this.f = f5;
+        this.e = f4;
+        this.h = f6;
+        ArrayList arrayList6 = this.d;
+        rewind();
+        float round = Math.round(ol.O(3.3333f));
+        int i5 = 0;
+        for (int i6 = 0; i6 < arrayList.size(); i6++) {
+            if (arrayList.get(i6) != null) {
+                i5 = Math.max(i5, ((ayb) arrayList.get(i6)).b);
+            }
+        }
+        int max = Math.max(0, (int) (((f2 - this.a) - f8) / round));
+        int min = Math.min(i5 - 1, (int) Math.ceil(((f9 + r13) - f8) / round));
+        while (max <= min) {
+            float f11 = max;
+            float M = (f11 * round) + f8 + ol.M(2.0f);
+            float f12 = f10;
+            int i7 = 0;
+            for (int i8 = 0; i8 < arrayList.size(); i8++) {
+                short s = (arrayList.get(i8) == null || max >= ((ayb) arrayList.get(i8)).b) ? (short) 0 : ((ayb) arrayList.get(i8)).d[max];
+                if (f11 < ((Float) arrayList6.get(i8)).floatValue() && max + 1 > ((Float) arrayList6.get(i8)).floatValue()) {
+                    s = (short) ((((Float) arrayList6.get(i8)).floatValue() - f11) * s);
+                } else if (f11 > ((Float) arrayList6.get(i8)).floatValue()) {
+                    s = 0;
                 }
-                byteBuffer.position(byteBuffer.limit());
-                l222.flip();
+                i7 += s;
+            }
+            float f13 = f5 <= f12 ? f12 : (i7 / f5) * f4 * 0.6f;
+            if (M < f2 || M > f9) {
+                f13 *= f12;
+                if (f13 <= f12) {
+                    f7 = f12;
+                    max++;
+                    f8 = f;
+                    f9 = f3;
+                    f10 = f7;
+                }
+            }
+            f7 = f12;
+            float max2 = Math.max(f13, ol.S1(ol.O(0.66f), ol.O(1.5f), f7));
+            RectF rectF = ol.P;
+            rectF.set(M, ol.S1(f6 - max2, wt2.B(f4, max2, 2.0f, f6), f7), ol.O(1.66f) + M, ol.S1(f6, jg4.x(f4, max2, 2.0f, f6), f7));
+            addRoundRect(rectF, this.b, Path.Direction.CW);
+            max++;
+            f8 = f;
+            f9 = f3;
+            f10 = f7;
         }
     }
 
-    @Override // of0
-    public final v20 h(v20 v20Var) {
-        switch (this.i) {
-            case 0:
-                int i = v20Var.c;
-                if (mhc.N(i)) {
-                    return i != 4 ? new v20(v20Var.a, v20Var.b, 4) : v20.e;
+    public final void b(float f, float f2, float f3, float f4, long j, float f5, float f6, float f7, ayb aybVar) {
+        ArrayList arrayList;
+        float f8 = f;
+        float f9 = f2;
+        float f10 = f3;
+        if (aybVar == null) {
+            rewind();
+            return;
+        }
+        int i = aybVar.b;
+        tm tmVar = aybVar.a;
+        float e = tmVar.e(false, aybVar.c);
+        if (0 == j && Math.abs(this.e - f5) <= 1.0f && Math.abs(this.f - f6) <= 0.01f && Math.abs(this.g - f4) <= 0.1f && Math.abs(this.h - f7) <= 1.0f && Math.abs(this.i - f8) <= 1.0f && Math.abs(this.j - f9) <= 1.0f && Math.abs(this.k - f10) <= 1.0f && (arrayList = this.c) != null && arrayList.size() == 1) {
+            ArrayList arrayList2 = this.d;
+            if (Math.abs(((arrayList2 == null || arrayList2.isEmpty()) ? 0.0f : ((Float) this.d.get(0)).floatValue()) - e) <= 0.01f) {
+                return;
+            }
+        }
+        ArrayList arrayList3 = this.c;
+        if (arrayList3 == null) {
+            this.c = new ArrayList();
+        } else {
+            arrayList3.clear();
+        }
+        this.c.add(Integer.valueOf(i));
+        ArrayList arrayList4 = this.d;
+        if (arrayList4 == null) {
+            this.d = new ArrayList();
+        } else {
+            arrayList4.clear();
+        }
+        this.d.add(Float.valueOf(e));
+        this.i = f8;
+        this.j = f9;
+        this.k = f10;
+        this.g = f4;
+        this.f = f6;
+        this.e = f5;
+        this.h = f7;
+        float e2 = tmVar.e(false, aybVar.c);
+        rewind();
+        float round = Math.round(ol.O(3.3333f));
+        int max = Math.max(0, (int) (((f9 - this.a) - f8) / round));
+        int min = Math.min(i - 1, (int) Math.ceil(((r13 + f10) - f8) / round));
+        while (max <= min) {
+            float f11 = max;
+            float M = (f11 * round) + f8 + ol.M(2.0f);
+            float f12 = f6 <= 0.0f ? 0.0f : (aybVar.d[max] / f6) * f5 * 0.6f;
+            if (f11 < e2 && max + 1 > e2) {
+                f12 *= e2 - f11;
+            } else if (f11 > e2) {
+                f12 = 0.0f;
+            }
+            if (M < f9 || M > f10) {
+                f12 *= f4;
+                if (f12 <= 0.0f) {
+                    max++;
+                    f8 = f;
+                    f9 = f2;
+                    f10 = f3;
                 }
-                throw new y20(v20Var);
-            default:
-                int i2 = v20Var.c;
-                if (mhc.N(i2)) {
-                    return i2 != 2 ? new v20(v20Var.a, v20Var.b, 2) : v20.e;
-                }
-                throw new y20(v20Var);
+            }
+            float max2 = Math.max(f12, ol.S1(ol.O(0.66f), ol.O(1.5f), f4));
+            RectF rectF = ol.P;
+            rectF.set(M, ol.S1(f7 - max2, wt2.B(f5, max2, 2.0f, f7), f4), ol.O(1.66f) + M, ol.S1(f7, jg4.x(f5, max2, 2.0f, f7), f4));
+            addRoundRect(rectF, this.b, Path.Direction.CW);
+            max++;
+            f8 = f;
+            f9 = f2;
+            f10 = f3;
         }
     }
 }

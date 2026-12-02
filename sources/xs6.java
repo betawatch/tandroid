@@ -1,72 +1,8 @@
 // default package
 
-import java.util.ArrayList;
-import org.telegram.SQLite.SQLitePreparedStatement;
-import org.telegram.tgnet.NativeByteBuffer;
-import org.telegram.tgnet.TLRPC;
+import android.support.v4.media.session.a;
 
-/* compiled from: r8-map-id-f62e236920763c998eb624a0ee24bec0d616b5d14d253ce5ce80e1d3a8d76c43 */
+/* compiled from: r8-map-id-a1fbd2bd6d1f506293aad2a8b3024b9d8b92e90e827b38a0958e3a1a37fff2c9 */
 /* loaded from: classes.dex */
-public final /* synthetic */ class xs6 implements Runnable {
-    public final /* synthetic */ byte a;
-    public final /* synthetic */ nv6 b;
-    public final /* synthetic */ ArrayList c;
-    public final /* synthetic */ int d;
-    public final /* synthetic */ int e;
-
-    public /* synthetic */ xs6(nv6 nv6Var, ArrayList arrayList, int i, int i2, byte b) {
-        this.a = b;
-        this.b = nv6Var;
-        this.c = arrayList;
-        this.d = i;
-        this.e = i2;
-    }
-
-    @Override // java.lang.Runnable
-    public final void run() {
-        byte b = this.a;
-        int i = this.e;
-        int i2 = this.d;
-        ArrayList arrayList = this.c;
-        nv6 nv6Var = this.b;
-        switch (b) {
-            case 0:
-                nv6Var.z1(i2, i, arrayList, true);
-                break;
-            default:
-                try {
-                    if (arrayList != null) {
-                        nv6Var.getMessagesStorage().b.executeFast("DELETE FROM reactions").stepThis().dispose();
-                        SQLitePreparedStatement executeFast = nv6Var.getMessagesStorage().b.executeFast("REPLACE INTO reactions VALUES(?, ?, ?)");
-                        executeFast.requery();
-                        int i3 = 4;
-                        for (int i4 = 0; i4 < arrayList.size(); i4++) {
-                            i3 += ((TLRPC.TL_availableReaction) arrayList.get(i4)).getObjectSize();
-                        }
-                        NativeByteBuffer nativeByteBuffer = new NativeByteBuffer(i3);
-                        nativeByteBuffer.writeInt32(arrayList.size());
-                        for (int i5 = 0; i5 < arrayList.size(); i5++) {
-                            ((TLRPC.TL_availableReaction) arrayList.get(i5)).serializeToStream(nativeByteBuffer);
-                        }
-                        executeFast.bindByteBuffer(1, nativeByteBuffer);
-                        executeFast.bindInteger(2, i2);
-                        executeFast.bindInteger(3, i);
-                        executeFast.step();
-                        nativeByteBuffer.reuse();
-                        executeFast.dispose();
-                        break;
-                    } else {
-                        SQLitePreparedStatement executeFast2 = nv6Var.getMessagesStorage().b.executeFast("UPDATE reactions SET date = ?");
-                        executeFast2.requery();
-                        executeFast2.bindLong(1, i);
-                        executeFast2.step();
-                        executeFast2.dispose();
-                        break;
-                    }
-                } catch (Exception e) {
-                    zd4.g(e, true);
-                    return;
-                }
-        }
-    }
+public final class xs6 extends a {
 }

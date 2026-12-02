@@ -1,43 +1,30 @@
 // default package
 
-/* compiled from: r8-map-id-f62e236920763c998eb624a0ee24bec0d616b5d14d253ce5ce80e1d3a8d76c43 */
-/* loaded from: classes.dex */
+/* JADX WARN: Failed to restore enum class, 'enum' modifier and super class removed */
+/* JADX WARN: Unknown enum class pattern. Please report as an issue! */
+/* compiled from: r8-map-id-a1fbd2bd6d1f506293aad2a8b3024b9d8b92e90e827b38a0958e3a1a37fff2c9 */
+/* loaded from: classes2.dex */
 public final class f7c {
-    public static final f7c d = new f7c(new i02());
-    public static final String e;
-    public static final String f;
-    public static final String g;
-    public final int a;
-    public final boolean b;
-    public final boolean c;
+    public static final f7c a;
+    public static final f7c b;
+    public static final f7c c;
+    public static final /* synthetic */ f7c[] d;
 
     static {
-        String str = mhc.a;
-        e = "1";
-        f = "2";
-        g = "3";
+        f7c f7cVar = new f7c("TOP", 0);
+        a = f7cVar;
+        f7c f7cVar2 = new f7c("LEFT", 1);
+        b = f7cVar2;
+        f7c f7cVar3 = new f7c("BOTTOM", 2);
+        c = f7cVar3;
+        d = new f7c[]{f7cVar, f7cVar2, f7cVar3};
     }
 
-    public f7c(i02 i02Var) {
-        this.a = i02Var.a;
-        this.b = i02Var.b;
-        this.c = i02Var.c;
+    public static f7c valueOf(String str) {
+        return (f7c) Enum.valueOf(f7c.class, str);
     }
 
-    public final boolean equals(Object obj) {
-        if (this == obj) {
-            return true;
-        }
-        if (obj != null && f7c.class == obj.getClass()) {
-            f7c f7cVar = (f7c) obj;
-            if (this.a == f7cVar.a && this.b == f7cVar.b && this.c == f7cVar.c) {
-                return true;
-            }
-        }
-        return false;
-    }
-
-    public final int hashCode() {
-        return ((((this.a + 31) * 31) + (this.b ? 1 : 0)) * 31) + (this.c ? 1 : 0);
+    public static f7c[] values() {
+        return (f7c[]) d.clone();
     }
 }

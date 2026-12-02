@@ -1,32 +1,30 @@
 // default package
 
-import org.telegram.ui.PrivacyControlActivity;
+/* JADX WARN: Failed to restore enum class, 'enum' modifier and super class removed */
+/* JADX WARN: Unknown enum class pattern. Please report as an issue! */
+/* compiled from: r8-map-id-a1fbd2bd6d1f506293aad2a8b3024b9d8b92e90e827b38a0958e3a1a37fff2c9 */
+/* loaded from: classes.dex */
+public final class wr8 {
+    public static final wr8 a;
+    public static final wr8 b;
+    public static final wr8 c;
+    public static final /* synthetic */ wr8[] d;
 
-/* compiled from: r8-map-id-f62e236920763c998eb624a0ee24bec0d616b5d14d253ce5ce80e1d3a8d76c43 */
-/* loaded from: classes2.dex */
-public final /* synthetic */ class wr8 implements ed {
-    public final /* synthetic */ byte a;
-    public final /* synthetic */ PrivacyControlActivity b;
-
-    public /* synthetic */ wr8(PrivacyControlActivity privacyControlActivity, byte b) {
-        this.a = b;
-        this.b = privacyControlActivity;
+    static {
+        wr8 wr8Var = new wr8("DEFAULT", 0);
+        a = wr8Var;
+        wr8 wr8Var2 = new wr8("VERY_LOW", 1);
+        b = wr8Var2;
+        wr8 wr8Var3 = new wr8("HIGHEST", 2);
+        c = wr8Var3;
+        d = new wr8[]{wr8Var, wr8Var2, wr8Var3};
     }
 
-    @Override // ed
-    public final void r(hd hdVar, int i) {
-        byte b = this.a;
-        PrivacyControlActivity privacyControlActivity = this.b;
-        switch (b) {
-            case 0:
-                privacyControlActivity.J0();
-                break;
-            case 1:
-                privacyControlActivity.finishFragment();
-                break;
-            default:
-                privacyControlActivity.finishFragment();
-                break;
-        }
+    public static wr8 valueOf(String str) {
+        return (wr8) Enum.valueOf(wr8.class, str);
+    }
+
+    public static wr8[] values() {
+        return (wr8[]) d.clone();
     }
 }

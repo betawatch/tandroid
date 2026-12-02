@@ -1,8 +1,10 @@
 // default package
 
-import java.io.Serializable;
+import android.R;
 
-/* compiled from: r8-map-id-f62e236920763c998eb624a0ee24bec0d616b5d14d253ce5ce80e1d3a8d76c43 */
 /* loaded from: classes.dex */
-public final class c79 extends d79 implements Serializable {
+public abstract class c79 {
+    public static final int[] a = {R.attr.dither, R.attr.visible, R.attr.variablePadding, R.attr.constantSize, R.attr.enterFadeDuration, R.attr.exitFadeDuration};
+    public static final int[] b = {R.attr.id, R.attr.drawable};
+    public static final int[] c = {R.attr.drawable, R.attr.toId, R.attr.fromId, R.attr.reversible};
 }

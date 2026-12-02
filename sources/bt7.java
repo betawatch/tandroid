@@ -1,199 +1,21 @@
 // default package
 
-import android.app.NotificationChannel;
-import android.graphics.Bitmap;
-import android.graphics.Typeface;
-import android.graphics.drawable.Drawable;
-import android.graphics.fonts.Font;
-import android.view.View;
-import android.widget.FrameLayout;
-import java.util.ArrayList;
-import org.telegram.messenger.ImageReceiver;
-import org.telegram.ui.ActionBar.e;
-import org.telegram.ui.LaunchActivity;
-import org.webrtc.NativeLifecycleLock;
-import org.webrtc.PeerConnection;
-import org.webrtc.PeerConnectionFactory;
+import android.app.Notification;
+import android.app.RemoteInput;
+import android.os.Bundle;
 
-/* compiled from: r8-map-id-f62e236920763c998eb624a0ee24bec0d616b5d14d253ce5ce80e1d3a8d76c43 */
-/* loaded from: classes2.dex */
-public final /* synthetic */ class bt7 implements ed, xe3, zqa, ara, c08, nq5, lu7, yl0, vv7, NativeLifecycleLock.NativeDisposer, NativeLifecycleLock.NativePointerCallable, NativeLifecycleLock.NativePointerRunnable, lw4 {
-    public final /* synthetic */ byte a;
-
-    public /* synthetic */ bt7(byte b) {
-        this.a = b;
+/* compiled from: r8-map-id-a1fbd2bd6d1f506293aad2a8b3024b9d8b92e90e827b38a0958e3a1a37fff2c9 */
+/* loaded from: classes.dex */
+public abstract class bt7 {
+    public static Notification.Action.Builder a(Notification.Action.Builder builder, Bundle bundle) {
+        return builder.addExtras(bundle);
     }
 
-    public static /* bridge */ /* synthetic */ NotificationChannel e(Object obj) {
-        return (NotificationChannel) obj;
+    public static Notification.Action.Builder b(Notification.Action.Builder builder, RemoteInput remoteInput) {
+        return builder.addRemoteInput(remoteInput);
     }
 
-    public static /* bridge */ /* synthetic */ Font g(Object obj) {
-        return (Font) obj;
-    }
-
-    @Override // c08
-    public final Typeface a() {
-        switch (this.a) {
-            case 12:
-                return gl.o1("fonts/rmedium.ttf");
-            case 13:
-                return gl.o1("fonts/rmediumitalic.ttf");
-            case 14:
-                return Typeface.create("serif", 1);
-            case 15:
-                return gl.o1("fonts/rcondensedbold.ttf");
-            case 16:
-                return gl.o1("fonts/rmono.ttf");
-            default:
-                return gl.o1("fonts/mw_bold.ttf");
-        }
-    }
-
-    @Override // lw4
-    public final void b(Object obj, jw4 jw4Var, int[] iArr) {
-        gc8 gc8Var = (gc8) obj;
-        dp dpVar = gc8Var.e;
-        if (dpVar.q(jw4Var, new cc8(gc8Var, (byte) 1)) || gc8Var.d == null) {
-            byte b = gc8Var.E;
-            gc8Var.d = (b == 1 || b == 2 || b == 10 || !gc8Var.F) ? (ArrayList) dpVar.e : (ArrayList) dpVar.d;
-            FrameLayout frameLayout = gc8Var.w;
-            if (frameLayout != null) {
-                frameLayout.setVisibility(8);
-            }
-            ub9 ub9Var = gc8Var.r;
-            if (ub9Var != null && ub9Var.getEmptyView() == null) {
-                gc8Var.r.setEmptyView(gc8Var.x);
-            }
-            c30 c30Var = gc8Var.s;
-            if (c30Var != null) {
-                c30Var.f();
-            }
-            gc8Var.h = false;
-        }
-    }
-
-    @Override // nq5
-    public final void b0(ImageReceiver imageReceiver, boolean z, boolean z2, boolean z3) {
-        t69 y;
-        if (!z || z2 || (y = imageReceiver.y()) == null) {
-            return;
-        }
-        y.start();
-    }
-
-    @Override // lu7
-    public final String c(int i) {
-        return i == 0 ? ue6.M0(2131753784, null) : i == 1 ? ue6.a0("AutoLockInTime", null, 2131753783, ue6.G(1, "Minutes", new Object[0])) : i == 2 ? ue6.a0("AutoLockInTime", null, 2131753783, ue6.G(5, "Minutes", new Object[0])) : i == 3 ? ue6.a0("AutoLockInTime", null, 2131753783, ue6.G(1, "Hours", new Object[0])) : i == 4 ? ue6.a0("AutoLockInTime", null, 2131753783, ue6.G(5, "Hours", new Object[0])) : "";
-    }
-
-    @Override // org.webrtc.NativeLifecycleLock.NativePointerCallable
-    public final Object call(long j) {
-        Long lambda$getNativePeerConnectionFactory$13;
-        lambda$getNativePeerConnectionFactory$13 = PeerConnectionFactory.lambda$getNativePeerConnectionFactory$13(j);
-        return lambda$getNativePeerConnectionFactory$13;
-    }
-
-    @Override // ara
-    public final void d(Object obj, float f) {
-        sy7 sy7Var = (sy7) obj;
-        switch (this.a) {
-            case 6:
-                sy7Var.f = f;
-                if (!sy7Var.E || sy7Var.G) {
-                    sy7Var.c.setStrokeWidth(gl.S1(sy7Var.w, sy7Var.x, f));
-                    sy7Var.f();
-                }
-                sy7Var.invalidate();
-                break;
-            case 7:
-            default:
-                sy7Var.s = f;
-                sy7Var.f();
-                break;
-            case 8:
-                sy7Var.n = f;
-                if (!sy7Var.E || sy7Var.G) {
-                    sy7Var.f();
-                }
-                sy7Var.invalidate();
-                break;
-        }
-    }
-
-    @Override // org.webrtc.NativeLifecycleLock.NativeDisposer
-    public final void dispose(long j) {
-        switch (this.a) {
-            case 23:
-                PeerConnection.lambda$dispose$48(j);
-                break;
-            default:
-                PeerConnectionFactory.lambda$dispose$12(j);
-                break;
-        }
-    }
-
-    @Override // zqa
-    public final float get(Object obj) {
-        sy7 sy7Var = (sy7) obj;
-        switch (this.a) {
-            case 5:
-                return sy7Var.f;
-            case 6:
-            default:
-                return sy7Var.s;
-            case 7:
-                return sy7Var.n;
-        }
-    }
-
-    @Override // yl0
-    public final int m(atb atbVar, boolean z) {
-        Bitmap bitmap = x39.a;
-        return (((int) rw6.d(end.b[3], 255.0f, 100.0f, 0.5f)) << 24) | 16777215;
-    }
-
-    @Override // vv7
-    public final f8d q0(View view, f8d f8dVar) {
-        return f8d.b;
-    }
-
-    @Override // ed
-    public final void r(hd hdVar, int i) {
-        switch (this.a) {
-            case 2:
-                hdVar.dismiss();
-                break;
-            case 3:
-                e S = LaunchActivity.S();
-                if (S != null) {
-                    S.presentFragment(new dwc());
-                    break;
-                }
-                break;
-            case 27:
-                hdVar.dismiss();
-                break;
-            default:
-                hdVar.dismiss();
-                break;
-        }
-    }
-
-    @Override // org.webrtc.NativeLifecycleLock.NativePointerRunnable
-    public final void run(long j) {
-        PeerConnectionFactory.lambda$stopAecDump$11(j);
-    }
-
-    @Override // nq5
-    public final void L(ImageReceiver imageReceiver) {
-    }
-
-    @Override // xe3
-    public final void i(o19 o19Var) {
-    }
-
-    @Override // nq5
-    public final void B0(int i, Drawable drawable) {
+    public static Notification.Action c(Notification.Action.Builder builder) {
+        return builder.build();
     }
 }

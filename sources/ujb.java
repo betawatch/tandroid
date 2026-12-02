@@ -1,26 +1,48 @@
 // default package
 
-/* compiled from: r8-map-id-f62e236920763c998eb624a0ee24bec0d616b5d14d253ce5ce80e1d3a8d76c43 */
-/* loaded from: classes2.dex */
+import android.os.SystemClock;
+
+/* compiled from: r8-map-id-a1fbd2bd6d1f506293aad2a8b3024b9d8b92e90e827b38a0958e3a1a37fff2c9 */
+/* loaded from: classes.dex */
 public final class ujb {
-    public static final ujb c = new ujb(-9223372036854775807L, false);
-    public long a;
-    public boolean b;
+    public final int a;
+    public int b;
+    public boolean c;
+    public long d;
+    public final /* synthetic */ na0 e;
 
-    public ujb(long j, boolean z) {
-        this.a = j;
-        this.b = z;
+    public ujb(na0 na0Var, int i) {
+        this.e = na0Var;
+        this.a = i;
     }
 
-    public final void a(long j) {
-        this.a = nv6.r(this.a, j);
-    }
-
-    public final void b(boolean z) {
-        a(z ? 1L : 0L);
-    }
-
-    public final void c(float f) {
-        a(Float.floatToIntBits(f));
+    public final void a() {
+        na0 na0Var = this.e;
+        tmb tmbVar = (tmb) na0Var.f;
+        t84 t84Var = (t84) na0Var.a;
+        int v0 = t84Var.v0();
+        if (!t84Var.s() || t84Var.h() == 1 || t84Var.h() == 4 || v0 == 0 || v0 == 1) {
+            if (this.c) {
+                tmbVar.g(4);
+            }
+            this.c = false;
+            return;
+        }
+        ((rmb) na0Var.d).getClass();
+        long elapsedRealtime = SystemClock.elapsedRealtime();
+        boolean z = this.c;
+        int i = this.a;
+        if (z && this.b == v0) {
+            if (elapsedRealtime - this.d >= i) {
+                ((o84) na0Var.c).a.t1(new f84(2, new vjb(4, i), 1003));
+                return;
+            }
+            return;
+        }
+        this.c = true;
+        this.d = elapsedRealtime;
+        this.b = v0;
+        tmbVar.g(4);
+        tmbVar.a.sendEmptyMessageDelayed(4, i);
     }
 }

@@ -1,46 +1,23 @@
 // default package
 
-import android.content.Context;
-import android.view.GestureDetector;
-import android.view.MotionEvent;
-import android.view.ViewGroup;
-import android.widget.ImageView;
+import java.util.List;
 
-/* compiled from: r8-map-id-f62e236920763c998eb624a0ee24bec0d616b5d14d253ce5ce80e1d3a8d76c43 */
-/* loaded from: classes2.dex */
-public final class o63 extends ImageView {
-    public final /* synthetic */ byte a = 1;
-    public Object b;
-    public final /* synthetic */ ViewGroup c;
+/* compiled from: r8-map-id-a1fbd2bd6d1f506293aad2a8b3024b9d8b92e90e827b38a0958e3a1a37fff2c9 */
+/* loaded from: classes.dex */
+public final class o63 {
+    public final js5 a;
+    public final long b;
+    public final long c;
+    public final long d;
 
-    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
-    public o63(q63 q63Var, Context context, sq3 sq3Var) {
-        super(context);
-        this.c = q63Var;
-        this.b = sq3Var;
-    }
-
-    @Override // android.view.View
-    public final boolean onTouchEvent(MotionEvent motionEvent) {
-        switch (this.a) {
-            case 0:
-                q63 q63Var = (q63) this.c;
-                if ((motionEvent.getAction() == 1 || motionEvent.getAction() == 3) && (q63Var.n || q63Var.f)) {
-                    q63Var.n = false;
-                    q63Var.f = false;
-                    removeCallbacks(q63Var.r);
-                    removeCallbacks(q63Var.h);
-                }
-                super.onTouchEvent(motionEvent);
-                return ((GestureDetector) ((sq3) this.b).a).onTouchEvent(motionEvent);
-            default:
-                return super.onTouchEvent(motionEvent);
+    public o63(long j, long j2, List list) {
+        this.a = js5.q(list);
+        this.b = j;
+        this.c = j2;
+        long j3 = -9223372036854775807L;
+        if (j != -9223372036854775807L && j2 != -9223372036854775807L) {
+            j3 = j + j2;
         }
-    }
-
-    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
-    public o63(a99 a99Var, Context context) {
-        super(context);
-        this.c = a99Var;
+        this.d = j3;
     }
 }

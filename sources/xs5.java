@@ -1,32 +1,35 @@
 // default package
 
-/* compiled from: r8-map-id-f62e236920763c998eb624a0ee24bec0d616b5d14d253ce5ce80e1d3a8d76c43 */
-/* loaded from: classes2.dex */
-public final /* synthetic */ class xs5 implements Runnable {
-    public final /* synthetic */ byte a;
-    public final /* synthetic */ at5 b;
+import android.view.View;
+import android.widget.FrameLayout;
+import android.widget.LinearLayout;
+import android.widget.TextView;
+import org.telegram.tgnet.TLObject;
 
-    public /* synthetic */ xs5(at5 at5Var, byte b) {
-        this.a = b;
-        this.b = at5Var;
+/* compiled from: r8-map-id-a1fbd2bd6d1f506293aad2a8b3024b9d8b92e90e827b38a0958e3a1a37fff2c9 */
+/* loaded from: classes2.dex */
+public final class xs5 extends FrameLayout {
+    public View a;
+    public TextView b;
+    public o79 c;
+    public LinearLayout d;
+
+    @Override // android.widget.FrameLayout, android.view.View
+    public final void onMeasure(int i, int i2) {
+        super.onMeasure(i, View.MeasureSpec.makeMeasureSpec(ol.M(80.0f), TLObject.FLAG_30));
     }
 
-    @Override // java.lang.Runnable
-    public final void run() {
-        byte b = this.a;
-        at5 at5Var = this.b;
-        switch (b) {
-            case 0:
-                h11 h11Var = at5Var.A;
-                if (h11Var != null) {
-                    at5Var.a.g(h11Var);
-                    at5Var.A = null;
-                    break;
-                }
-                break;
-            default:
-                at5Var.a(null, true, null);
-                break;
-        }
+    public void setGravity(int i) {
+        this.b.setGravity(i);
+    }
+
+    public void setText(CharSequence charSequence) {
+        this.b.setText(charSequence);
+    }
+
+    public void setTextColor(int i) {
+        TextView textView = this.b;
+        vub.q(textView);
+        textView.setTextColor(i);
     }
 }

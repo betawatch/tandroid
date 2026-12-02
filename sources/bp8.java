@@ -1,32 +1,54 @@
 // default package
 
-import android.graphics.Canvas;
-import android.graphics.Paint;
-import android.graphics.RectF;
+/* JADX WARN: Failed to restore enum class, 'enum' modifier and super class removed */
+/* JADX WARN: Unknown enum class pattern. Please report as an issue! */
+/* compiled from: r8-map-id-a1fbd2bd6d1f506293aad2a8b3024b9d8b92e90e827b38a0958e3a1a37fff2c9 */
+/* loaded from: classes.dex */
+public abstract class bp8 implements vo8 {
+    public static final xo8 a;
+    public static final /* synthetic */ bp8[] b;
 
-/* compiled from: r8-map-id-f62e236920763c998eb624a0ee24bec0d616b5d14d253ce5ce80e1d3a8d76c43 */
-/* loaded from: classes2.dex */
-public final class bp8 extends lr {
-    public d0b e;
-    public Paint f;
-    public float h;
+    static {
+        xo8 xo8Var = new xo8();
+        a = xo8Var;
+        b = new bp8[]{xo8Var, new bp8() { // from class: yo8
+            @Override // vo8
+            public final boolean apply(Object obj) {
+                return false;
+            }
 
-    @Override // lr, android.view.View
-    public final void draw(Canvas canvas) {
-        int M = gl.M(10.0f);
-        d0b d0bVar = this.e;
-        d0bVar.c.set(gl.M(5.0f), gl.M(5.0f), getMeasuredWidth() - gl.M(5.0f), getMeasuredHeight() - gl.M(5.0f));
-        float f = -M;
-        d0bVar.a.set(f, f, getWidth() + M, getHeight() + M);
-        canvas.save();
-        float f2 = 1.0f - this.h;
-        canvas.scale(f2, f2, getMeasuredWidth() / 2.0f, getMeasuredHeight() / 2.0f);
-        d0bVar.d(canvas);
-        canvas.restore();
-        invalidate();
-        RectF rectF = gl.P;
-        rectF.set(0.0f, 0.0f, getWidth(), getHeight());
-        canvas.drawRoundRect(rectF, gl.M(18.0f), gl.M(18.0f), this.f);
-        super.draw(canvas);
+            @Override // java.lang.Enum
+            public final String toString() {
+                return "Predicates.alwaysFalse()";
+            }
+        }, new bp8() { // from class: zo8
+            @Override // vo8
+            public final boolean apply(Object obj) {
+                return obj == null;
+            }
+
+            @Override // java.lang.Enum
+            public final String toString() {
+                return "Predicates.isNull()";
+            }
+        }, new bp8() { // from class: ap8
+            @Override // vo8
+            public final boolean apply(Object obj) {
+                return obj != null;
+            }
+
+            @Override // java.lang.Enum
+            public final String toString() {
+                return "Predicates.notNull()";
+            }
+        }};
+    }
+
+    public static bp8 valueOf(String str) {
+        return (bp8) Enum.valueOf(bp8.class, str);
+    }
+
+    public static bp8[] values() {
+        return (bp8[]) b.clone();
     }
 }

@@ -1,27 +1,46 @@
 // default package
 
+import j$.util.DesugarCollections;
+import java.util.ArrayList;
+import java.util.Collections;
+import java.util.List;
+
 /* loaded from: classes.dex */
-public final class gzd implements y0e {
-    public y0e[] a;
+public final class gzd extends dyd {
+    public static final Class c = DesugarCollections.unmodifiableList(Collections.EMPTY_LIST).getClass();
 
-    @Override // y0e
-    public final boolean zza(Class cls) {
-        for (y0e y0eVar : this.a) {
-            if (y0eVar.zza(cls)) {
-                return true;
+    /* JADX WARN: Multi-variable type inference failed */
+    @Override // dyd
+    public final void b(fud fudVar, fud fudVar2, long j) {
+        ArrayList arrayList;
+        List list = (List) dbe.l(j, fudVar2);
+        int size = list.size();
+        List list2 = (List) dbe.l(j, fudVar);
+        if (list2.isEmpty()) {
+            list2 = list2 instanceof yxd ? new nxd(size) : new ArrayList(size);
+            dbe.d(j, fudVar, list2);
+        } else {
+            if (c.isAssignableFrom(list2.getClass())) {
+                ArrayList arrayList2 = new ArrayList(list2.size() + size);
+                arrayList2.addAll(list2);
+                arrayList = arrayList2;
+            } else if (list2 instanceof nae) {
+                nae naeVar = (nae) list2;
+                nxd nxdVar = new nxd(naeVar.a.size() + size);
+                nxdVar.addAll(naeVar);
+                arrayList = nxdVar;
             }
+            dbe.d(j, fudVar, arrayList);
+            list2 = arrayList;
         }
-        return false;
-    }
-
-    @Override // y0e
-    public final p4e zzb(Class cls) {
-        for (y0e y0eVar : this.a) {
-            if (y0eVar.zza(cls)) {
-                return y0eVar.zzb(cls);
-            }
+        int size2 = list2.size();
+        int size3 = list.size();
+        if (size2 > 0 && size3 > 0) {
+            list2.addAll(list);
         }
-        String name = cls.getName();
-        throw new UnsupportedOperationException(name.length() != 0 ? "No factory is available for message type: ".concat(name) : new String("No factory is available for message type: "));
+        if (size2 > 0) {
+            list = list2;
+        }
+        dbe.d(j, fudVar, list);
     }
 }

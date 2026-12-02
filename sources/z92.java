@@ -1,0 +1,50 @@
+// default package
+
+/* compiled from: r8-map-id-a1fbd2bd6d1f506293aad2a8b3024b9d8b92e90e827b38a0958e3a1a37fff2c9 */
+/* loaded from: classes2.dex */
+public final /* synthetic */ class z92 implements Runnable {
+    public final /* synthetic */ byte a;
+    public final /* synthetic */ ha2 b;
+
+    public /* synthetic */ z92(ha2 ha2Var, byte b) {
+        this.a = b;
+        this.b = ha2Var;
+    }
+
+    @Override // java.lang.Runnable
+    public final void run() {
+        byte b = this.a;
+        ha2 ha2Var = this.b;
+        switch (b) {
+            case 0:
+                ha2Var.h.requestFocus();
+                break;
+            case 1:
+                ha2Var.h.setFocusableInTouchMode(true);
+                break;
+            case 2:
+                ha2Var.finishFragment();
+                break;
+            case 3:
+                if (ha2Var.Q && !ha2Var.P) {
+                    ha2Var.P = true;
+                    es7.e().k(99, 512);
+                    ha2Var.c.setVisibility(0);
+                    ha2Var.c.setLayerType(2, null);
+                    ha2Var.j0(ha2Var.R.e);
+                    ha2Var.R.a(true, true);
+                    break;
+                }
+                break;
+            case 4:
+                k11.u(ha2Var.getParentActivity(), "https://t.me/stickers");
+                break;
+            case 5:
+                k11.u(ha2Var.getParentActivity(), pf6.M0(2131752373, null));
+                break;
+            default:
+                ha2Var.e0(false);
+                break;
+        }
+    }
+}

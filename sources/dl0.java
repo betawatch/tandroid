@@ -1,148 +1,203 @@
 // default package
 
-import android.animation.AnimatorSet;
-import android.animation.ObjectAnimator;
-import android.app.Activity;
 import android.graphics.Canvas;
-import android.graphics.drawable.GradientDrawable;
-import android.util.Property;
-import android.view.View;
-import android.widget.FrameLayout;
-import android.widget.ScrollView;
-import android.widget.TextView;
-import java.util.HashSet;
-import org.telegram.messenger.a;
-import org.telegram.tgnet.TLRPC;
+import android.graphics.Matrix;
+import android.graphics.Paint;
+import android.graphics.Path;
+import java.util.Random;
 
-/* compiled from: r8-map-id-f62e236920763c998eb624a0ee24bec0d616b5d14d253ce5ce80e1d3a8d76c43 */
+/* compiled from: r8-map-id-a1fbd2bd6d1f506293aad2a8b3024b9d8b92e90e827b38a0958e3a1a37fff2c9 */
 /* loaded from: classes2.dex */
-public final class dl0 extends FrameLayout implements kr7, xsb {
-    public boolean E;
-    public int F;
-    public int G;
-    public TextView a;
-    public TextView b;
-    public yc c;
-    public yc d;
-    public y69 e;
-    public ScrollView f;
-    public AnimatorSet h;
-    public TLRPC.TL_help_appUpdate n;
-    public String r;
-    public int s;
-    public int w;
-    public GradientDrawable x;
-    public GradientDrawable y;
+public class dl0 {
+    public float a;
+    public float b;
+    private Path c;
+    public final Paint d;
+    public final float[] e;
+    public final float[] f;
+    public final float[] g;
+    public final float[] h;
+    public final float[] i;
+    public final float[] j;
+    public final float[] k;
+    public final float[] l;
+    public final Random m;
+    public final float n;
+    public final float o;
+    public final float p;
+    public final Matrix q;
+    public final int r;
+    public float s;
+    public float t;
+    public float u;
 
-    public final void a(boolean z) {
-        yc ycVar = this.d;
-        TextView textView = this.b;
-        yc ycVar2 = this.c;
-        AnimatorSet animatorSet = this.h;
-        if (animatorSet != null) {
-            animatorSet.cancel();
+    public dl0(int i, int i2) {
+        this.c = new Path();
+        this.d = new Paint(1);
+        this.k = new float[4];
+        this.l = new float[4];
+        this.m = new Random();
+        this.p = 1.0f;
+        this.q = new Matrix();
+        this.n = i;
+        this.o = (float) (Math.tan(3.141592653589793d / (r0 * 2.0f)) * 1.3333333333333333d);
+        this.e = new float[i];
+        this.f = new float[i];
+        this.g = new float[i];
+        this.h = new float[i];
+        this.i = new float[i];
+        this.j = new float[i];
+        for (int i3 = 0; i3 < this.n; i3++) {
+            c(this.e, this.f, i3);
+            c(this.g, this.h, i3);
+            this.i[i3] = 0.0f;
         }
-        this.h = new AnimatorSet();
-        byte b = 5;
-        Property property = View.ALPHA;
-        Property property2 = View.SCALE_Y;
-        Property property3 = View.SCALE_X;
-        if (z) {
-            ycVar2.setVisibility(0);
-            ycVar.setEnabled(false);
-            this.h.playTogether(ObjectAnimator.ofFloat(textView, (Property<TextView, Float>) property3, 0.1f), ObjectAnimator.ofFloat(textView, (Property<TextView, Float>) property2, 0.1f), ObjectAnimator.ofFloat(textView, (Property<TextView, Float>) property, 0.0f), ObjectAnimator.ofFloat(ycVar2, (Property<yc, Float>) property3, 1.0f), ObjectAnimator.ofFloat(ycVar2, (Property<yc, Float>) property2, 1.0f), ObjectAnimator.ofFloat(ycVar2, (Property<yc, Float>) property, 1.0f));
-        } else {
-            textView.setVisibility(0);
-            ycVar.setEnabled(true);
-            this.h.playTogether(ObjectAnimator.ofFloat(ycVar2, (Property<yc, Float>) property3, 0.1f), ObjectAnimator.ofFloat(ycVar2, (Property<yc, Float>) property2, 0.1f), ObjectAnimator.ofFloat(ycVar2, (Property<yc, Float>) property, 0.0f), ObjectAnimator.ofFloat(textView, (Property<TextView, Float>) property3, 1.0f), ObjectAnimator.ofFloat(textView, (Property<TextView, Float>) property2, 1.0f), ObjectAnimator.ofFloat(textView, (Property<TextView, Float>) property, 1.0f));
-        }
-        this.h.addListener(new y7(b, this, z));
-        this.h.setDuration(150L);
-        this.h.start();
+        this.r = i2;
     }
 
-    @Override // kr7
-    public final void didReceivedNotification(int i, int i2, Object... objArr) {
-        if (i == or7.Y1) {
-            String str = (String) objArr[0];
-            String str2 = this.r;
-            if (str2 == null || !str2.equals(str)) {
-                return;
-            }
-            a(false);
-            a.a.u((Activity) getContext(), this.n.document);
+    public final void a(float f, float f2, Canvas canvas, Paint paint) {
+        int i = this.r;
+        if (i >= 0 && !gc6.e(i)) {
             return;
         }
-        if (i == or7.Z1) {
-            String str3 = (String) objArr[0];
-            String str4 = this.r;
-            if (str4 == null || !str4.equals(str3)) {
+        this.c.reset();
+        int i2 = 0;
+        while (true) {
+            float f3 = i2;
+            float f4 = this.n;
+            if (f3 >= f4) {
+                canvas.save();
+                canvas.drawPath(this.c, paint);
+                canvas.restore();
                 return;
             }
-            a(false);
-            return;
-        }
-        if (i == or7.X1) {
-            String str5 = (String) objArr[0];
-            String str6 = this.r;
-            if (str6 == null || !str6.equals(str5)) {
-                return;
+            float[] fArr = this.i;
+            float f5 = fArr[i2];
+            int i3 = i2 + 1;
+            int i4 = ((float) i3) < f4 ? i3 : 0;
+            float f6 = fArr[i4];
+            float[] fArr2 = this.e;
+            float f7 = 1.0f - f5;
+            float f8 = fArr2[i2] * f7;
+            float[] fArr3 = this.g;
+            float f9 = (fArr3[i2] * f5) + f8;
+            float f10 = 1.0f - f6;
+            float f11 = (fArr3[i4] * f6) + (fArr2[i4] * f10);
+            float[] fArr4 = this.f;
+            float f12 = fArr4[i2] * f7;
+            float[] fArr5 = this.h;
+            float f13 = (fArr5[i2] * f5) + f12;
+            float f14 = (fArr5[i4] * f6) + (fArr4[i4] * f10);
+            float max = (((Math.max(f9, f11) - Math.min(f9, f11)) / 2.0f) + Math.min(f9, f11)) * this.o * this.p;
+            Matrix matrix = this.q;
+            matrix.reset();
+            matrix.setRotate(f13, f, f2);
+            float[] fArr6 = this.k;
+            fArr6[0] = f;
+            float f15 = f2 - f9;
+            fArr6[1] = f15;
+            fArr6[2] = f + max;
+            fArr6[3] = f15;
+            matrix.mapPoints(fArr6);
+            float[] fArr7 = this.l;
+            fArr7[0] = f;
+            float f16 = f2 - f11;
+            fArr7[1] = f16;
+            fArr7[2] = f - max;
+            fArr7[3] = f16;
+            matrix.reset();
+            matrix.setRotate(f14, f, f2);
+            matrix.mapPoints(fArr7);
+            if (i2 == 0) {
+                this.c.moveTo(fArr6[0], fArr6[1]);
             }
-            this.e.e(true, Math.min(1.0f, ((Long) objArr[1]).longValue() / ((Long) objArr[2]).longValue()));
+            this.c.cubicTo(fArr6[2], fArr6[3], fArr7[2], fArr7[3], fArr7[0], fArr7[1]);
+            i2 = i3;
         }
     }
 
-    @Override // android.view.ViewGroup, android.view.View
-    public final void dispatchDraw(Canvas canvas) {
-        super.dispatchDraw(canvas);
-        GradientDrawable gradientDrawable = this.x;
-        ScrollView scrollView = this.f;
-        gradientDrawable.setBounds(scrollView.getLeft(), scrollView.getTop(), scrollView.getRight(), gl.M(16.0f) + scrollView.getTop());
-        gradientDrawable.draw(canvas);
-        GradientDrawable gradientDrawable2 = this.y;
-        gradientDrawable2.setBounds(scrollView.getLeft(), scrollView.getBottom() - gl.M(18.0f), scrollView.getRight(), scrollView.getBottom());
-        gradientDrawable2.draw(canvas);
-    }
-
-    @Override // android.view.View
-    public void setVisibility(int i) {
-        super.setVisibility(i);
-        if (i == 8) {
-            or7.f(this.s).n(this, or7.Y1);
-            or7.f(this.s).n(this, or7.Z1);
-            or7.f(this.s).n(this, or7.X1);
+    public final void b() {
+        for (int i = 0; i < this.n; i++) {
+            c(this.e, this.f, i);
+            c(this.g, this.h, i);
+            this.i[i] = 0.0f;
         }
     }
 
-    @Override // xsb
-    public final void updateColors() {
-        GradientDrawable gradientDrawable = this.y;
-        GradientDrawable gradientDrawable2 = this.x;
-        try {
-            int w0 = etb.w0(null, etb.d6, false);
-            if (!this.E || w0 != this.F) {
-                this.F = w0;
-                if (gradientDrawable2 != null) {
-                    gradientDrawable2.setColors(new int[]{w0, 0});
+    public final void c(float[] fArr, float[] fArr2, int i) {
+        float f = this.n;
+        float f2 = this.b;
+        float f3 = this.a;
+        Random random = this.m;
+        fArr[i] = (Math.abs((random.nextInt() % 100.0f) / 100.0f) * (f2 - f3)) + f3;
+        fArr2[i] = (((random.nextInt() % 100.0f) / 100.0f) * (360.0f / f) * 0.05f) + ((360.0f / f) * i);
+        this.j[i] = (float) (((Math.abs(random.nextInt() % 100.0f) / 100.0f) * 0.003d) + 0.017d);
+    }
+
+    public final void d(boolean z, float f) {
+        this.s = f;
+        int i = this.r;
+        if (i < 0 || gc6.e(i)) {
+            float f2 = this.s;
+            float f3 = this.t;
+            if (z) {
+                float f4 = f2 - f3;
+                if (f2 > f3) {
+                    this.u = f4 / 205.0f;
+                    return;
+                } else {
+                    this.u = f4 / 275.0f;
+                    return;
                 }
-                if (gradientDrawable != null) {
-                    gradientDrawable.setColors(new int[]{w0, 0});
-                }
             }
-            int w02 = etb.w0(null, etb.s8, false);
-            ScrollView scrollView = this.f;
-            if (scrollView != null && (!this.E || w02 != this.G)) {
-                this.G = w02;
-                gl.v3(scrollView, w02);
+            float f5 = f2 - f3;
+            if (f2 > f3) {
+                this.u = f5 / 320.0f;
+            } else {
+                this.u = f5 / 375.0f;
             }
-            this.E = true;
-            invalidate();
-        } catch (Exception e) {
-            zd4.g(e, true);
         }
     }
 
-    @Override // xsb
-    public final void addColorKeys(HashSet hashSet) {
+    public final void e(float f, float f2) {
+        int i = this.r;
+        if (i < 0 || gc6.e(i)) {
+            for (int i2 = 0; i2 < this.n; i2++) {
+                float[] fArr = this.i;
+                float f3 = fArr[i2];
+                float f4 = this.j[i2];
+                float f5 = (f4 * f * 8.2f * f2) + (0.8f * f4) + f3;
+                fArr[i2] = f5;
+                if (f5 >= 1.0f) {
+                    fArr[i2] = 0.0f;
+                    float[] fArr2 = this.g;
+                    this.e[i2] = fArr2[i2];
+                    float[] fArr3 = this.h;
+                    this.f[i2] = fArr3[i2];
+                    c(fArr2, fArr3, i2);
+                }
+            }
+        }
+    }
+
+    public final void f(long j) {
+        float f = this.s;
+        float f2 = this.t;
+        if (f != f2) {
+            float f3 = this.u;
+            float f4 = (j * f3) + f2;
+            this.t = f4;
+            if (f3 > 0.0f) {
+                if (f4 > f) {
+                    this.t = f;
+                }
+            } else if (f4 < f) {
+                this.t = f;
+            }
+        }
+    }
+
+    public dl0(int i) {
+        this(i, 512);
     }
 }

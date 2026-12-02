@@ -1,15 +1,37 @@
 // default package
 
-/* compiled from: r8-map-id-f62e236920763c998eb624a0ee24bec0d616b5d14d253ce5ce80e1d3a8d76c43 */
-/* loaded from: classes.dex */
-public final class b3e {
-    public final r2e a;
-    public final Integer b;
-    public final mdf c;
+import java.io.IOException;
+import java.nio.charset.Charset;
 
-    public /* synthetic */ b3e(nxd nxdVar) {
-        this.a = (r2e) nxdVar.b;
-        this.b = (Integer) nxdVar.c;
-        this.c = (mdf) nxdVar.d;
+/* compiled from: r8-map-id-a1fbd2bd6d1f506293aad2a8b3024b9d8b92e90e827b38a0958e3a1a37fff2c9 */
+/* loaded from: classes.dex */
+public abstract class b3e {
+    protected int zza;
+
+    public final byte[] a() {
+        try {
+            lde ldeVar = (lde) this;
+            int e = ldeVar.e();
+            byte[] bArr = new byte[e];
+            l7e l7eVar = new l7e(e, bArr);
+            jme a = rle.c.a(ldeVar.getClass());
+            hxd hxdVar = l7eVar.a;
+            if (hxdVar == null) {
+                hxdVar = new hxd();
+                Charset charset = qee.a;
+                hxdVar.a = l7eVar;
+                l7eVar.a = hxdVar;
+            }
+            a.f(ldeVar, hxdVar);
+            if (e - l7eVar.d == 0) {
+                return bArr;
+            }
+            throw new IllegalStateException("Did not write as much data as expected.");
+        } catch (IOException e2) {
+            rkc.f(jg4.y("Serializing ", getClass().getName(), " to a byte array threw an IOException (should never happen)."), e2);
+            return null;
+        }
     }
+
+    public abstract int b(jme jmeVar);
 }

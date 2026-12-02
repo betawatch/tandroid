@@ -1,54 +1,33 @@
 // default package
 
-/* compiled from: r8-map-id-f62e236920763c998eb624a0ee24bec0d616b5d14d253ce5ce80e1d3a8d76c43 */
+import j$.util.concurrent.ConcurrentHashMap;
+import java.lang.ref.Reference;
+import java.lang.ref.ReferenceQueue;
+import java.util.List;
+
+/* compiled from: r8-map-id-a1fbd2bd6d1f506293aad2a8b3024b9d8b92e90e827b38a0958e3a1a37fff2c9 */
 /* loaded from: classes.dex */
-public final class ece extends xxe {
-    private static final ece zzf;
-    private static volatile m6f zzg;
-    private int zzc;
-    private int zzd;
-    private int zze;
+public final class ece extends hdf {
+    public final jpb a = new jpb((byte) 14);
 
-    static {
-        ece eceVar = new ece();
-        zzf = eceVar;
-        xxe.g(ece.class, eceVar);
-    }
-
-    /* JADX WARN: Type inference failed for: r2v12, types: [java.lang.Object, m6f] */
-    @Override // xxe
-    public final Object d(int i) {
-        m6f m6fVar;
-        switch (vce.a[i - 1]) {
-            case 1:
-                return new ece();
-            case 2:
-                return new jbe(zzf);
-            case 3:
-                return new b7f(zzf, "\u0001\u0002\u0000\u0001\u0001\u0002\u0002\u0000\u0000\u0000\u0001င\u0000\u0002င\u0001", new Object[]{"zzc", "zzd", "zze"});
-            case 4:
-                return zzf;
-            case 5:
-                m6f m6fVar2 = zzg;
-                if (m6fVar2 != null) {
-                    return m6fVar2;
-                }
-                synchronized (ece.class) {
-                    m6f m6fVar3 = zzg;
-                    m6fVar = m6fVar3;
-                    if (m6fVar3 == null) {
-                        ?? sxeVar = new sxe();
-                        zzg = sxeVar;
-                        m6fVar = sxeVar;
-                    }
-                }
-                return m6fVar;
-            case 6:
-                return (byte) 1;
-            default:
-                u5d.b();
-            case 7:
-                return null;
+    @Override // hdf
+    public final void a(Exception exc) {
+        exc.printStackTrace();
+        jpb jpbVar = this.a;
+        ConcurrentHashMap concurrentHashMap = (ConcurrentHashMap) jpbVar.b;
+        ReferenceQueue referenceQueue = (ReferenceQueue) jpbVar.c;
+        for (Reference poll = referenceQueue.poll(); poll != null; poll = referenceQueue.poll()) {
+            concurrentHashMap.remove(poll);
+        }
+        List<Throwable> list = (List) concurrentHashMap.get(new tbe(exc));
+        if (list == null) {
+            return;
+        }
+        synchronized (list) {
+            for (Throwable th : list) {
+                System.err.print("Suppressed: ");
+                th.printStackTrace();
+            }
         }
     }
 }

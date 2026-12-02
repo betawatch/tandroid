@@ -1,44 +1,112 @@
 // default package
 
-/* compiled from: r8-map-id-f62e236920763c998eb624a0ee24bec0d616b5d14d253ce5ce80e1d3a8d76c43 */
+import android.os.SystemClock;
+import java.util.ArrayList;
+import java.util.Collection;
+import java.util.HashMap;
+
+/* compiled from: r8-map-id-a1fbd2bd6d1f506293aad2a8b3024b9d8b92e90e827b38a0958e3a1a37fff2c9 */
 /* loaded from: classes.dex */
-public abstract class cff {
-    public static void a(int i, int i2) {
-        String a;
-        if (i < 0 || i >= i2) {
-            if (i < 0) {
-                a = fgf.a("%s (%s) must not be negative", "index", Integer.valueOf(i));
-            } else {
-                if (i2 < 0) {
-                    te6.i(nm9.j(i2, "negative size: "));
+public final /* synthetic */ class cff implements Runnable {
+    public final /* synthetic */ byte a = 1;
+    public final /* synthetic */ long b;
+    public final /* synthetic */ Object c;
+    public final /* synthetic */ Object d;
+
+    public /* synthetic */ cff(aqf aqfVar, r3e r3eVar, long j) {
+        ygf ygfVar = ygf.b;
+        this.c = aqfVar;
+        this.d = r3eVar;
+        this.b = j;
+    }
+
+    @Override // java.lang.Runnable
+    public final void run() {
+        byte b = this.a;
+        long j = this.b;
+        Object obj = this.d;
+        Object obj2 = this.c;
+        switch (b) {
+            case 0:
+                iff iffVar = (iff) obj2;
+                l0e l0eVar = (l0e) obj;
+                HashMap hashMap = iffVar.j;
+                m4f m4fVar = m4f.f;
+                if (!hashMap.containsKey(m4fVar)) {
+                    br2 br2Var = new br2((byte) 2);
+                    uid uidVar = new uid();
+                    if (!br2Var.isEmpty()) {
+                        zf8.d();
+                        throw null;
+                    }
+                    uidVar.c = br2Var;
+                    hashMap.put(m4fVar, uidVar);
+                }
+                uid uidVar2 = (uid) hashMap.get(m4fVar);
+                Long valueOf = Long.valueOf(j);
+                br2 br2Var2 = uidVar2.c;
+                Collection collection = (Collection) br2Var2.get(l0eVar);
+                if (collection == null) {
+                    ArrayList arrayList = new ArrayList(3);
+                    if (!arrayList.add(valueOf)) {
+                        b37.c("New Collection violated the Collection spec");
+                        return;
+                    } else {
+                        uidVar2.d++;
+                        br2Var2.put(l0eVar, arrayList);
+                    }
+                } else if (collection.add(valueOf)) {
+                    uidVar2.d++;
+                }
+                long elapsedRealtime = SystemClock.elapsedRealtime();
+                if (iffVar.c(m4fVar, elapsedRealtime)) {
+                    iffVar.i.put(m4fVar, Long.valueOf(elapsedRealtime));
+                    utb.c(1, new aod(iffVar, (byte) 5));
                     return;
                 }
-                a = fgf.a("%s (%s) must be less than size (%s)", "index", Integer.valueOf(i), Integer.valueOf(i2));
-            }
-            throw new IndexOutOfBoundsException(a);
+                return;
+            default:
+                aqf aqfVar = (aqf) obj2;
+                ygf ygfVar = ygf.O1;
+                r3e r3eVar = (r3e) obj;
+                HashMap hashMap2 = aqfVar.j;
+                if (!hashMap2.containsKey(ygfVar)) {
+                    br2 br2Var3 = new br2((byte) 1);
+                    dtf dtfVar = new dtf();
+                    if (!br2Var3.isEmpty()) {
+                        zf8.d();
+                        throw null;
+                    }
+                    dtfVar.c = br2Var3;
+                    hashMap2.put(ygfVar, dtfVar);
+                }
+                dtf dtfVar2 = (dtf) hashMap2.get(ygfVar);
+                Long valueOf2 = Long.valueOf(j);
+                br2 br2Var4 = dtfVar2.c;
+                Collection collection2 = (Collection) br2Var4.get(r3eVar);
+                if (collection2 == null) {
+                    ArrayList arrayList2 = new ArrayList(3);
+                    if (!arrayList2.add(valueOf2)) {
+                        b37.c("New Collection violated the Collection spec");
+                        return;
+                    }
+                    br2Var4.put(r3eVar, arrayList2);
+                } else {
+                    collection2.add(valueOf2);
+                }
+                long elapsedRealtime2 = SystemClock.elapsedRealtime();
+                if (aqfVar.d(ygfVar, elapsedRealtime2)) {
+                    aqfVar.i.put(ygfVar, Long.valueOf(elapsedRealtime2));
+                    utb.c(1, new aod(aqfVar));
+                    return;
+                }
+                return;
         }
     }
 
-    public static void b(int i, int i2) {
-        if (i < 0 || i > i2) {
-            dt3.g(d(i, i2, "index"));
-        }
-    }
-
-    public static void c(int i, int i2, int i3) {
-        if (i < 0 || i2 < i || i2 > i3) {
-            throw new IndexOutOfBoundsException((i < 0 || i > i3) ? d(i, i3, "start index") : (i2 < 0 || i2 > i3) ? d(i2, i3, "end index") : fgf.a("end index (%s) must not be less than start index (%s)", Integer.valueOf(i2), Integer.valueOf(i)));
-        }
-    }
-
-    public static String d(int i, int i2, String str) {
-        if (i < 0) {
-            return fgf.a("%s (%s) must not be negative", str, Integer.valueOf(i));
-        }
-        if (i2 >= 0) {
-            return fgf.a("%s (%s) must not be greater than size (%s)", str, Integer.valueOf(i), Integer.valueOf(i2));
-        }
-        te6.i(nm9.j(i2, "negative size: "));
-        return null;
+    public /* synthetic */ cff(iff iffVar, l0e l0eVar, long j) {
+        this.c = iffVar;
+        this.d = l0eVar;
+        this.b = j;
     }
 }

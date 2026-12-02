@@ -1,30 +1,71 @@
 // default package
 
-import android.content.Context;
-import android.graphics.Bitmap;
+import android.util.Log;
+import j$.util.DesugarCollections;
+import java.util.HashMap;
+import java.util.Map;
 
-/* compiled from: r8-map-id-f62e236920763c998eb624a0ee24bec0d616b5d14d253ce5ce80e1d3a8d76c43 */
-/* loaded from: classes2.dex */
-public final class r16 extends jf9 {
-    public final /* synthetic */ Bitmap F;
-    public final /* synthetic */ ug8 G;
+/* compiled from: r8-map-id-a1fbd2bd6d1f506293aad2a8b3024b9d8b92e90e827b38a0958e3a1a37fff2c9 */
+/* loaded from: classes.dex */
+public final class r16 {
+    public final HashMap a = new HashMap();
+    public final short b;
 
-    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
-    public r16(ug8 ug8Var, Context context, w18 w18Var, Bitmap bitmap, Bitmap bitmap2) {
-        super(context, w18Var, bitmap, null, null);
-        this.G = ug8Var;
-        this.F = bitmap2;
+    /* JADX WARN: Multi-variable type inference failed */
+    public r16(int i) {
+        this.b = i;
     }
 
-    @Override // jf9
-    public final void g(h11 h11Var) {
-        int indexOf = h11.a.indexOf(h11Var);
-        int i = indexOf + 1;
-        if (i <= 1 || this.F != null) {
-            indexOf = i;
+    public static String b(int i, String str) {
+        if (str != null) {
+            str = str.trim();
+            if (str.length() > i) {
+                return str.substring(0, i);
+            }
         }
-        ug8 ug8Var = this.G;
-        ug8Var.j1.b(indexOf);
-        ug8Var.s(h11Var);
+        return str;
+    }
+
+    public final synchronized Map a() {
+        return DesugarCollections.unmodifiableMap(new HashMap(this.a));
+    }
+
+    public final synchronized boolean c(String str, String str2) {
+        String b = b(this.b, str);
+        if (this.a.size() >= 64 && !this.a.containsKey(b)) {
+            Log.w("FirebaseCrashlytics", "Ignored entry \"" + str + "\" when adding custom keys. Maximum allowable: 64", null);
+            return false;
+        }
+        String b2 = b(this.b, str2);
+        String str3 = (String) this.a.get(b);
+        if (str3 == null ? b2 == null : str3.equals(b2)) {
+            return false;
+        }
+        HashMap hashMap = this.a;
+        if (str2 == null) {
+            b2 = "";
+        }
+        hashMap.put(b, b2);
+        return true;
+    }
+
+    public final synchronized void d(Map map) {
+        int i = 0;
+        for (Map.Entry entry : map.entrySet()) {
+            String str = (String) entry.getKey();
+            if (str == null) {
+                throw new IllegalArgumentException("Custom attribute key must not be null.");
+            }
+            String b = b(this.b, str);
+            if (this.a.size() < 64 || this.a.containsKey(b)) {
+                String str2 = (String) entry.getValue();
+                this.a.put(b, str2 == null ? "" : b(this.b, str2));
+            } else {
+                i++;
+            }
+        }
+        if (i > 0) {
+            Log.w("FirebaseCrashlytics", "Ignored " + i + " entries when adding custom keys. Maximum allowable: 64", null);
+        }
     }
 }

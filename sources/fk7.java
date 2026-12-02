@@ -1,266 +1,277 @@
 // default package
 
-import android.content.Context;
-import android.content.Intent;
-import android.graphics.BitmapFactory;
-import android.os.Binder;
-import android.os.DeadObjectException;
-import android.os.Parcel;
-import android.os.PersistableBundle;
-import android.os.Process;
-import android.os.RemoteException;
-import android.text.TextUtils;
-import androidx.sharetarget.ShortcutInfoCompatSaverImpl;
+import android.os.Handler;
+import android.os.Looper;
+import android.os.Message;
+import java.nio.ByteBuffer;
 import java.util.ArrayList;
-import java.util.Arrays;
-import java.util.HashSet;
-import java.util.Iterator;
-import java.util.concurrent.Callable;
 
-/* compiled from: r8-map-id-f62e236920763c998eb624a0ee24bec0d616b5d14d253ce5ce80e1d3a8d76c43 */
+/* compiled from: r8-map-id-a1fbd2bd6d1f506293aad2a8b3024b9d8b92e90e827b38a0958e3a1a37fff2c9 */
 /* loaded from: classes.dex */
-public final class fk7 implements Callable {
-    public final /* synthetic */ byte a;
-    public final /* synthetic */ Object b;
+public final class fk7 extends sh0 implements Handler.Callback {
+    public final raf K;
+    public final o84 L;
+    public final Handler M;
+    public final ck7 N;
+    public t5f O;
+    public boolean P;
+    public boolean Q;
+    public long R;
+    public ak7 S;
+    public long T;
 
-    public /* synthetic */ fk7(Object obj, byte b) {
-        this.a = b;
-        this.b = obj;
+    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
+    public fk7(o84 o84Var, Looper looper) {
+        super(5);
+        Handler handler;
+        raf rafVar = raf.d;
+        this.L = o84Var;
+        if (looper == null) {
+            handler = null;
+        } else {
+            String str = hic.a;
+            handler = new Handler(looper, this);
+        }
+        this.M = handler;
+        this.K = rafVar;
+        this.N = new ck7();
+        this.T = -9223372036854775807L;
     }
 
-    /* JADX WARN: Code restructure failed: missing block: B:183:0x0329, code lost:
+    /* JADX WARN: Code restructure failed: missing block: B:16:0x0036, code lost:
     
-        te6.i("Shortcut must have an intent");
+        if (r12 < (r15.e - 1000000)) goto L39;
      */
-    /* JADX WARN: Code restructure failed: missing block: B:184:?, code lost:
+    /* JADX WARN: Code restructure failed: missing block: B:17:0x0050, code lost:
     
-        return null;
+        r2 = A(r1, r15, 0);
      */
-    @Override // java.util.concurrent.Callable
+    /* JADX WARN: Code restructure failed: missing block: B:18:0x0054, code lost:
+    
+        if (r2 != (-4)) goto L36;
+     */
+    /* JADX WARN: Code restructure failed: missing block: B:20:0x005a, code lost:
+    
+        if (r15.isEndOfStream() == false) goto L29;
+     */
+    /* JADX WARN: Code restructure failed: missing block: B:21:0x005c, code lost:
+    
+        r11.P = true;
+     */
+    /* JADX WARN: Code restructure failed: missing block: B:23:0x0065, code lost:
+    
+        if (r15.e < r11.x) goto L39;
+     */
+    /* JADX WARN: Code restructure failed: missing block: B:24:0x0067, code lost:
+    
+        r15.r = r11.R;
+        r15.e();
+        r1 = r11.O;
+        r2 = hic.a;
+        r1 = r1.a(r15);
+     */
+    /* JADX WARN: Code restructure failed: missing block: B:25:0x0076, code lost:
+    
+        if (r1 == null) goto L39;
+     */
+    /* JADX WARN: Code restructure failed: missing block: B:26:0x0078, code lost:
+    
+        r2 = new java.util.ArrayList(r1.a.length);
+        K(r1, r2);
+     */
+    /* JADX WARN: Code restructure failed: missing block: B:27:0x0087, code lost:
+    
+        if (r2.isEmpty() != false) goto L39;
+     */
+    /* JADX WARN: Code restructure failed: missing block: B:28:0x0089, code lost:
+    
+        r11.S = new ak7(L(r15.e), (yj7[]) r2.toArray(new yj7[0]));
+     */
+    /* JADX WARN: Code restructure failed: missing block: B:30:0x00a0, code lost:
+    
+        if (r2 != (-5)) goto L39;
+     */
+    /* JADX WARN: Code restructure failed: missing block: B:31:0x00a2, code lost:
+    
+        r15 = (dr4) r1.c;
+        r15.getClass();
+        r11.R = r15.y;
+     */
+    /* JADX WARN: Code restructure failed: missing block: B:35:0x004e, code lost:
+    
+        if (r7 >= (r2 - 1000000)) goto L24;
+     */
+    /* JADX WARN: Code restructure failed: missing block: B:36:0x003a, code lost:
+    
+        if (r2 == (-3)) goto L20;
+     */
+    @Override // sh0
     /*
         Code decompiled incorrectly, please refer to instructions dump.
     */
-    public final Object call() {
-        qid qidVar;
-        int i;
-        switch (this.a) {
-            case 0:
-                mx mxVar = (mx) this.b;
-                mxVar.d.set(true);
-                try {
-                    Process.setThreadPriority(10);
-                    mxVar.a();
-                    Binder.flushPendingCommands();
-                    return null;
-                } catch (Throwable th) {
-                    try {
-                        mxVar.c.set(true);
-                        throw th;
-                    } finally {
-                        mxVar.b(null);
-                    }
-                }
-            case 1:
-                ArrayList arrayList = new ArrayList();
-                Iterator it = ((is) ((ShortcutInfoCompatSaverImpl) this.b).b.values()).iterator();
-                while (true) {
-                    ls lsVar = (ls) it;
-                    if (!lsVar.hasNext()) {
-                        return arrayList;
-                    }
-                    ipa ipaVar = ((opa) lsVar.next()).c;
-                    ipa ipaVar2 = new ipa();
-                    ipaVar2.a = ipaVar.a;
-                    ipaVar2.b = ipaVar.b;
-                    Intent[] intentArr = ipaVar.c;
-                    ipaVar2.c = (Intent[]) Arrays.copyOf(intentArr, intentArr.length);
-                    ipaVar2.d = ipaVar.d;
-                    ipaVar2.e = ipaVar.e;
-                    ipaVar2.f = ipaVar.f;
-                    ipaVar2.g = ipaVar.g;
-                    ipaVar2.h = ipaVar.h;
-                    ipaVar2.k = ipaVar.k;
-                    ipaVar2.l = ipaVar.l;
-                    ipaVar2.m = ipaVar.m;
-                    lb8[] lb8VarArr = ipaVar.i;
-                    if (lb8VarArr != null) {
-                        ipaVar2.i = (lb8[]) Arrays.copyOf(lb8VarArr, lb8VarArr.length);
-                    }
-                    if (ipaVar.j != null) {
-                        ipaVar2.j = new HashSet(ipaVar.j);
-                    }
-                    PersistableBundle persistableBundle = ipaVar.n;
-                    if (persistableBundle != null) {
-                        ipaVar2.n = persistableBundle;
-                    }
-                    if (TextUtils.isEmpty(ipaVar2.e)) {
-                        te6.i("Shortcut must have a non-empty label");
-                        return null;
-                    }
-                    Intent[] intentArr2 = ipaVar2.c;
-                    if (intentArr2 != null && intentArr2.length != 0) {
-                        arrayList.add(ipaVar2);
-                    }
-                }
-                break;
-            case 2:
-                return BitmapFactory.decodeFile(((opa) this.b).b);
-            case 3:
-                hnd hndVar = (hnd) this.b;
-                fi0 fi0Var = hndVar.e;
-                synchronized (fi0Var.a) {
-                    if (fi0Var.b != 3) {
-                        boolean z = fi0Var.b == 1;
-                        synchronized (fi0Var.a) {
-                            qidVar = fi0Var.i;
+    public final void B(long j, long j2) {
+        boolean z = true;
+        while (z) {
+            if (!this.P && this.S == null) {
+                ck7 ck7Var = this.N;
+                ck7Var.clear();
+                em4 em4Var = this.c;
+                em4Var.i();
+                int A = A(em4Var, ck7Var, 5);
+                if (A != -3 || ck7Var.isEndOfStream()) {
+                    if (A == -4) {
+                        if (!ck7Var.isEndOfStream()) {
                         }
-                        fi0 fi0Var2 = hndVar.e;
-                        if (qidVar == null) {
-                            fi0Var2.k(0);
-                            int i2 = hndVar.d;
-                            ri0 ri0Var = bud.h;
-                            fi0Var2.j(or7.r1, i2, ri0Var);
-                            hndVar.c(ri0Var);
-                        } else {
-                            String packageName = fi0Var2.g.getPackageName();
-                            int i3 = 25;
-                            int i4 = 3;
-                            int i5 = 25;
-                            while (true) {
-                                if (i5 >= 3) {
-                                    try {
-                                        fid fidVar = (fid) qidVar;
-                                        Parcel X = fidVar.X();
-                                        X.writeInt(i5);
-                                        X.writeString(packageName);
-                                        X.writeString("subs");
-                                        Parcel Y = fidVar.Y(X, 1);
-                                        int readInt = Y.readInt();
-                                        Y.recycle();
-                                        if (readInt == 0) {
-                                            hrd.g("BillingClient", "highestLevelSupportedForSubs: " + i5);
-                                            i4 = readInt;
-                                        } else {
-                                            i5--;
-                                            i4 = readInt;
-                                        }
-                                    } catch (Exception e) {
-                                        hrd.i("BillingClient", "Exception while checking if billing is supported; try to reconnect", e);
-                                        boolean z2 = e instanceof DeadObjectException;
-                                        int i6 = z2 ? 91 : e instanceof RemoteException ? 90 : e instanceof SecurityException ? 92 : 42;
-                                        String a = zo8.c(i6, 42) ? jtd.a(e) : null;
-                                        hndVar.e.k(0);
-                                        hndVar.b(z2 ? bud.h : bud.f, i6, a, z);
-                                        hndVar.c(z2 ? bud.h : bud.f);
-                                    }
-                                } else {
-                                    i5 = 0;
-                                }
-                            }
-                            fi0Var2.k = i5 >= 3;
-                            if (i5 < 3) {
-                                hrd.g("BillingClient", "In-app billing API does not support subscription on this device.");
-                                i = 9;
-                            } else {
-                                i = 1;
-                            }
-                            while (true) {
-                                if (i3 >= 3) {
-                                    fid fidVar2 = (fid) qidVar;
-                                    Parcel X2 = fidVar2.X();
-                                    X2.writeInt(i3);
-                                    X2.writeString(packageName);
-                                    X2.writeString("inapp");
-                                    Parcel Y2 = fidVar2.Y(X2, 1);
-                                    int readInt2 = Y2.readInt();
-                                    Y2.recycle();
-                                    if (readInt2 == 0) {
-                                        fi0Var2.l = i3;
-                                        hrd.g("BillingClient", "mHighestLevelSupportedForInApp: " + i3);
-                                        i4 = readInt2;
-                                    } else {
-                                        i3--;
-                                        i4 = readInt2;
-                                    }
-                                }
-                            }
-                            int i7 = fi0Var2.l;
-                            fi0Var2.l = i7;
-                            fi0Var2.w = i7 >= 26;
-                            fi0Var2.v = i7 >= 24;
-                            fi0Var2.u = i7 >= 21;
-                            fi0Var2.t = i7 >= 20;
-                            fi0Var2.s = i7 >= 19;
-                            fi0Var2.r = i7 >= 17;
-                            fi0Var2.q = i7 >= 16;
-                            fi0Var2.p = i7 >= 15;
-                            fi0Var2.o = i7 >= 14;
-                            fi0Var2.n = i7 >= 9;
-                            fi0Var2.m = i7 >= 6;
-                            if (i7 < 3) {
-                                hrd.h("BillingClient", "In-app billing API version 3 is not supported on this device.");
-                                i = 36;
-                            }
-                            fi0.p(fi0Var2, i4);
-                            if (i4 != 0) {
-                                ri0 ri0Var2 = bud.a;
-                                hndVar.b(ri0Var2, i, null, z);
-                                hndVar.c(ri0Var2);
-                            } else {
-                                try {
-                                    Long a2 = hndVar.a(z);
-                                    if (z) {
-                                        wre s = ose.s();
-                                        s.b();
-                                        ose.r((ose) s.b, 6);
-                                        f1f r = n1f.r();
-                                        int i8 = hndVar.d;
-                                        r.c(i8 > 0);
-                                        r.d(i8);
-                                        if (a2 != null) {
-                                            long longValue = a2.longValue();
-                                            r.b();
-                                            n1f.p((n1f) r.b, longValue);
-                                        }
-                                        fi0 fi0Var3 = hndVar.e;
-                                        s.b();
-                                        ose.q((ose) s.b, (n1f) r.a());
-                                        fi0Var3.i((ose) s.a());
-                                    } else {
-                                        yze p = j0f.p();
-                                        vse s2 = ote.s();
-                                        s2.b();
-                                        ote.r((ote) s2.b, 0);
-                                        p.b();
-                                        j0f.n((j0f) p.b, (ote) s2.a());
-                                        if (a2 != null) {
-                                            long longValue2 = a2.longValue();
-                                            p.b();
-                                            j0f.o((j0f) p.b, longValue2);
-                                        }
-                                        hndVar.e.h.C((j0f) p.a());
-                                    }
-                                } catch (Throwable th2) {
-                                    hrd.i("BillingClient", "Unable to log.", th2);
-                                }
-                                hndVar.c(bud.g);
-                            }
+                        long j3 = this.I;
+                        long j4 = j - this.w;
+                        if (j3 != -9223372036854775807L) {
                         }
                     }
                 }
-                return null;
-            case 4:
-                return ((Context) this.b).getSharedPreferences("google_sdk_flags", 0);
-            case 5:
-                return x56.c.a(((c8f) this.b).g);
-            case 6:
-                return x56.c.a(((obf) this.b).g);
-            case 7:
-                return x56.c.a(((ief) this.b).g);
-            case 8:
-                return x56.c.a(((pnf) this.b).a);
-            default:
-                return x56.c.a(((apf) this.b).g);
+            }
+            ak7 ak7Var = this.S;
+            if (ak7Var == null || ak7Var.b > L(j)) {
+                z = false;
+            } else {
+                ak7 ak7Var2 = this.S;
+                Handler handler = this.M;
+                if (handler != null) {
+                    handler.obtainMessage(1, ak7Var2).sendToTarget();
+                } else {
+                    M(ak7Var2);
+                }
+                this.S = null;
+                z = true;
+            }
+            if (this.P && this.S == null) {
+                this.Q = true;
+            }
         }
+    }
+
+    @Override // sh0
+    public final int G(dr4 dr4Var) {
+        if (this.K.m(dr4Var)) {
+            return ny6.a(dr4Var.X == 0 ? 4 : 2, 0, 0, 0);
+        }
+        return ny6.a(0, 0, 0, 0);
+    }
+
+    public final void K(ak7 ak7Var, ArrayList arrayList) {
+        int i = 0;
+        while (true) {
+            yj7[] yj7VarArr = ak7Var.a;
+            if (i >= yj7VarArr.length) {
+                return;
+            }
+            dr4 a = yj7VarArr[i].a();
+            if (a != null) {
+                raf rafVar = this.K;
+                if (rafVar.m(a)) {
+                    t5f j = rafVar.j(a);
+                    byte[] c = yj7VarArr[i].c();
+                    c.getClass();
+                    ck7 ck7Var = this.N;
+                    ck7Var.clear();
+                    ck7Var.c(c.length);
+                    ByteBuffer byteBuffer = ck7Var.c;
+                    String str = hic.a;
+                    byteBuffer.put(c);
+                    ck7Var.e();
+                    ak7 a2 = j.a(ck7Var);
+                    if (a2 != null) {
+                        K(a2, arrayList);
+                    }
+                    i++;
+                }
+            }
+            arrayList.add(yj7VarArr[i]);
+            i++;
+        }
+    }
+
+    public final long L(long j) {
+        w2f.p(j != -9223372036854775807L);
+        w2f.p(this.T != -9223372036854775807L);
+        return j - this.T;
+    }
+
+    public final void M(ak7 ak7Var) {
+        o84 o84Var = this.L;
+        t84 t84Var = o84Var.a;
+        kx6 kx6Var = t84Var.o0;
+        cc6 cc6Var = t84Var.m;
+        ix6 a = kx6Var.a();
+        int i = 0;
+        while (true) {
+            yj7[] yj7VarArr = ak7Var.a;
+            if (i >= yj7VarArr.length) {
+                break;
+            }
+            yj7VarArr[i].b(a);
+            i++;
+        }
+        t84Var.o0 = new kx6(a);
+        kx6 S0 = t84Var.S0();
+        if (!S0.equals(t84Var.Q)) {
+            t84Var.Q = S0;
+            cc6Var.c(14, new iw3(o84Var, (byte) 12));
+        }
+        cc6Var.c(28, new iw3(ak7Var, (byte) 13));
+        cc6Var.b();
+    }
+
+    @Override // android.os.Handler.Callback
+    public final boolean handleMessage(Message message) {
+        if (message.what == 1) {
+            M((ak7) message.obj);
+            return true;
+        }
+        knb.c();
+        return false;
+    }
+
+    @Override // sh0
+    public final String l() {
+        return "MetadataRenderer";
+    }
+
+    @Override // sh0
+    public final boolean n() {
+        return this.Q;
+    }
+
+    @Override // sh0
+    public final boolean o() {
+        return true;
+    }
+
+    @Override // sh0
+    public final void q() {
+        this.S = null;
+        this.O = null;
+        this.T = -9223372036854775807L;
+    }
+
+    @Override // sh0
+    public final void s(long j, boolean z, boolean z2) {
+        this.S = null;
+        this.P = false;
+        this.Q = false;
+    }
+
+    @Override // sh0
+    public final void y(dr4[] dr4VarArr, long j, long j2, s37 s37Var) {
+        this.O = this.K.j(dr4VarArr[0]);
+        ak7 ak7Var = this.S;
+        if (ak7Var != null) {
+            long j3 = ak7Var.b;
+            long j4 = (this.T + j3) - j2;
+            if (j3 != j4) {
+                ak7Var = new ak7(j4, ak7Var.a);
+            }
+            this.S = ak7Var;
+        }
+        this.T = j2;
     }
 }

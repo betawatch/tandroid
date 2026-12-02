@@ -1,116 +1,72 @@
 // default package
 
-import org.telegram.tgnet.RequestDelegate;
-import org.telegram.tgnet.TLObject;
-import org.telegram.tgnet.TLRPC;
-import org.telegram.tgnet.tl.TL_stats;
+import android.content.Context;
+import android.view.ContextThemeWrapper;
+import org.telegram.ui.Components.RadialProgressView;
+import org.telegram.ui.PhotoViewer;
 
-/* compiled from: r8-map-id-f62e236920763c998eb624a0ee24bec0d616b5d14d253ce5ce80e1d3a8d76c43 */
+/* compiled from: r8-map-id-a1fbd2bd6d1f506293aad2a8b3024b9d8b92e90e827b38a0958e3a1a37fff2c9 */
 /* loaded from: classes2.dex */
-public final /* synthetic */ class fj1 implements RequestDelegate {
-    public final /* synthetic */ byte a;
-    public final /* synthetic */ wj1 b;
+public final class fj1 extends RadialProgressView {
+    public final /* synthetic */ byte O;
+    public final /* synthetic */ Object P;
 
-    public /* synthetic */ fj1(wj1 wj1Var, byte b) {
-        this.a = b;
-        this.b = wj1Var;
+    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
+    public /* synthetic */ fj1(sr5 sr5Var, Context context, byte b) {
+        super(context, null);
+        this.O = b;
+        this.P = sr5Var;
     }
 
-    @Override // org.telegram.tgnet.RequestDelegate
-    public final void run(final TLObject tLObject, TLRPC.TL_error tL_error) {
-        byte b = this.a;
-        final byte b2 = 0;
-        final wj1 wj1Var = this.b;
-        switch (b) {
-            case 0:
-                if (tL_error == null) {
-                    if (tLObject instanceof TLRPC.Updates) {
-                        gl.d3(new bj1(wj1Var, (byte) 3));
-                        fg7.s1(wj1Var.o0).Y3((TLRPC.Updates) tLObject, false);
-                        break;
-                    }
-                } else {
-                    gl.d3(new hj1(tL_error, (byte) 0));
+    @Override // android.view.View
+    public final void invalidate() {
+        switch (this.O) {
+            case 3:
+                super.invalidate();
+                di8 di8Var = ((PhotoViewer) this.P).f0;
+                if (di8Var != null) {
+                    di8Var.invalidate();
                     break;
                 }
                 break;
-            case 1:
-                gl.d3(new Runnable() { // from class: ij1
-                    @Override // java.lang.Runnable
-                    public final void run() {
-                        byte b3 = b2;
-                        TLObject tLObject2 = tLObject;
-                        wj1 wj1Var2 = wj1Var;
-                        switch (b3) {
-                            case 0:
-                                if (tLObject2 instanceof TLRPC.TL_payments_starsRevenueStats) {
-                                    TLRPC.TL_payments_starsRevenueStats tL_payments_starsRevenueStats = (TLRPC.TL_payments_starsRevenueStats) tLObject2;
-                                    wj1Var2.l1 = w6b.g0(tL_payments_starsRevenueStats.top_hours_graph, ue6.M0(2131748145, null), 0, false);
-                                    TL_stats.StatsGraph statsGraph = tL_payments_starsRevenueStats.revenue_graph;
-                                    if (statsGraph != null) {
-                                        statsGraph.rate = (float) (1.0E7d / tL_payments_starsRevenueStats.usd_rate);
-                                    }
-                                    wj1Var2.m1 = w6b.g0(statsGraph, ue6.M0(2131748144, null), 2, false);
-                                    i6b i6bVar = wj1Var2.l1;
-                                    if (i6bVar != null) {
-                                        i6bVar.n = true;
-                                    }
-                                    wj1Var2.g1 = tL_payments_starsRevenueStats.usd_rate;
-                                    wj1Var2.M(true, tL_payments_starsRevenueStats.status);
-                                    wj1Var2.Y0.animate().alpha(0.0f).setDuration(380L).setInterpolator(q53.h).withEndAction(new bj1(wj1Var2, (byte) 5)).start();
-                                    wj1Var2.F();
-                                    break;
-                                }
-                                break;
-                            default:
-                                if (tLObject2 instanceof TLRPC.TL_payments_starsRevenueStats) {
-                                    wj1Var2.E((TLRPC.TL_payments_starsRevenueStats) tLObject2);
-                                    break;
-                                }
-                                break;
-                        }
-                    }
-                });
-                break;
             default:
-                final byte b3 = 1;
-                gl.d3(new Runnable() { // from class: ij1
-                    @Override // java.lang.Runnable
-                    public final void run() {
-                        byte b32 = b3;
-                        TLObject tLObject2 = tLObject;
-                        wj1 wj1Var2 = wj1Var;
-                        switch (b32) {
-                            case 0:
-                                if (tLObject2 instanceof TLRPC.TL_payments_starsRevenueStats) {
-                                    TLRPC.TL_payments_starsRevenueStats tL_payments_starsRevenueStats = (TLRPC.TL_payments_starsRevenueStats) tLObject2;
-                                    wj1Var2.l1 = w6b.g0(tL_payments_starsRevenueStats.top_hours_graph, ue6.M0(2131748145, null), 0, false);
-                                    TL_stats.StatsGraph statsGraph = tL_payments_starsRevenueStats.revenue_graph;
-                                    if (statsGraph != null) {
-                                        statsGraph.rate = (float) (1.0E7d / tL_payments_starsRevenueStats.usd_rate);
-                                    }
-                                    wj1Var2.m1 = w6b.g0(statsGraph, ue6.M0(2131748144, null), 2, false);
-                                    i6b i6bVar = wj1Var2.l1;
-                                    if (i6bVar != null) {
-                                        i6bVar.n = true;
-                                    }
-                                    wj1Var2.g1 = tL_payments_starsRevenueStats.usd_rate;
-                                    wj1Var2.M(true, tL_payments_starsRevenueStats.status);
-                                    wj1Var2.Y0.animate().alpha(0.0f).setDuration(380L).setInterpolator(q53.h).withEndAction(new bj1(wj1Var2, (byte) 5)).start();
-                                    wj1Var2.F();
-                                    break;
-                                }
-                                break;
-                            default:
-                                if (tLObject2 instanceof TLRPC.TL_payments_starsRevenueStats) {
-                                    wj1Var2.E((TLRPC.TL_payments_starsRevenueStats) tLObject2);
-                                    break;
-                                }
-                                break;
-                        }
-                    }
-                });
+                super.invalidate();
                 break;
         }
+    }
+
+    @Override // org.telegram.ui.Components.RadialProgressView, android.view.View
+    public final void setAlpha(float f) {
+        byte b = this.O;
+        Object obj = this.P;
+        switch (b) {
+            case 0:
+                super.setAlpha(f);
+                ((hj1) obj).h.invalidate();
+                break;
+            case 1:
+                super.setAlpha(f);
+                ((sg5) obj).e.invalidate();
+                break;
+            case 2:
+                super.setAlpha(f);
+                ((ek6) obj).h.invalidate();
+                break;
+            default:
+                super.setAlpha(f);
+                di8 di8Var = ((PhotoViewer) obj).f0;
+                if (di8Var != null) {
+                    di8Var.invalidate();
+                    break;
+                }
+                break;
+        }
+    }
+
+    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
+    public fj1(PhotoViewer photoViewer, ContextThemeWrapper contextThemeWrapper, stb stbVar) {
+        super(contextThemeWrapper, stbVar);
+        this.O = (byte) 3;
+        this.P = photoViewer;
     }
 }

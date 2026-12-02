@@ -1,23 +1,23 @@
 // default package
 
-import android.content.Intent;
-import android.os.Bundle;
-import android.view.KeyEvent;
+import android.net.Uri;
+import java.util.Collections;
+import java.util.Map;
 
-/* compiled from: r8-map-id-f62e236920763c998eb624a0ee24bec0d616b5d14d253ce5ce80e1d3a8d76c43 */
+/* compiled from: r8-map-id-a1fbd2bd6d1f506293aad2a8b3024b9d8b92e90e827b38a0958e3a1a37fff2c9 */
 /* loaded from: classes.dex */
 public abstract class vne {
-    public static KeyEvent a(Intent intent) {
-        Bundle extras = intent.getExtras();
-        if (extras != null) {
-            try {
-                if (extras.containsKey("android.intent.extra.KEY_EVENT")) {
-                    return (KeyEvent) extras.getParcelable("android.intent.extra.KEY_EVENT");
-                }
-            } catch (RuntimeException e) {
-                bld.g("DefaultActionFactory", "Failed to get parcelable key event", e);
-            }
+    public static m93 a(fh9 fh9Var, String str, x79 x79Var, int i) {
+        Map map = Collections.EMPTY_MAP;
+        Uri d = a9f.d(str, x79Var.c);
+        long j = x79Var.a;
+        long j2 = x79Var.b;
+        String a = fh9Var.a();
+        if (a == null) {
+            a = a9f.d(((uh0) fh9Var.b.get(0)).a, x79Var.c).toString();
         }
-        return null;
+        String str2 = a;
+        w2f.l(d, "The uri must be set.");
+        return new m93(d, 1, null, ye9.h, j, j2, str2, i);
     }
 }

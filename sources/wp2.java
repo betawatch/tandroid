@@ -1,71 +1,21 @@
 // default package
 
-import android.content.Context;
-import android.graphics.Canvas;
-import android.graphics.Path;
-import android.graphics.RectF;
-import android.view.MotionEvent;
 import android.view.View;
-import android.widget.FrameLayout;
-import org.telegram.messenger.Utilities;
-import org.telegram.tgnet.TLObject;
+import java.io.Serializable;
 
-/* compiled from: r8-map-id-f62e236920763c998eb624a0ee24bec0d616b5d14d253ce5ce80e1d3a8d76c43 */
+/* compiled from: r8-map-id-a1fbd2bd6d1f506293aad2a8b3024b9d8b92e90e827b38a0958e3a1a37fff2c9 */
 /* loaded from: classes3.dex */
-public final class wp2 extends FrameLayout {
-    public final lm a;
-    public float b;
-    private final Path c;
-    public final /* synthetic */ aq2 d;
+public final /* synthetic */ class wp2 implements oic, lw7 {
+    public final /* synthetic */ yp2 a;
 
-    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
-    public wp2(aq2 aq2Var, Context context) {
-        super(context);
-        this.d = aq2Var;
-        this.a = new lm(250L, this, q53.h);
-        this.c = new Path();
+    @Override // oic
+    public final void f(Object obj, Object obj2, Number number, Serializable serializable, Serializable serializable2) {
+        this.a.a0((cec) obj);
     }
 
-    @Override // android.view.ViewGroup, android.view.View
-    public final void dispatchDraw(Canvas canvas) {
-        aq2 aq2Var = this.d;
-        View[] viewPages = aq2Var.j1.getViewPages();
-        this.b = 0.0f;
-        for (View view : viewPages) {
-            if (view != null) {
-                yp2 yp2Var = (yp2) view;
-                this.b = (yp2Var.b() * Utilities.i(1.0f - Math.abs(yp2Var.getTranslationX() / yp2Var.getMeasuredWidth()), 1.0f, 0.0f)) + this.b;
-                if (yp2Var.getVisibility() == 0) {
-                    yp2Var.c();
-                }
-            }
-        }
-        float e = this.a.e(false, this.b <= ((float) gl.m) ? 1.0f : 0.0f);
-        float max = (Math.max(gl.m, this.b) - (gl.m * e)) - (gl.M(10.0f) * Math.max(aq2Var.h1.e, aq2Var.i1.e));
-        this.b = max;
-        RectF rectF = gl.P;
-        rectF.set(aq2Var.s0, max, getWidth() - aq2Var.s0, gl.M(8.0f) + getHeight());
-        float V1 = gl.V1(e, gl.M(14.0f), 0);
-        canvas.drawRoundRect(rectF, V1, V1, aq2Var.F1);
-        canvas.save();
-        this.c.rewind();
-        this.c.addRoundRect(rectF, V1, V1, Path.Direction.CW);
-        canvas.clipPath(this.c);
-        super.dispatchDraw(canvas);
-        canvas.restore();
-    }
-
-    @Override // android.view.ViewGroup, android.view.View
-    public final boolean dispatchTouchEvent(MotionEvent motionEvent) {
-        if (motionEvent.getAction() != 0 || motionEvent.getY() >= this.b) {
-            return super.dispatchTouchEvent(motionEvent);
-        }
-        this.d.dismiss();
-        return true;
-    }
-
-    @Override // android.widget.FrameLayout, android.view.View
-    public final void onMeasure(int i, int i2) {
-        super.onMeasure(View.MeasureSpec.makeMeasureSpec(View.MeasureSpec.getSize(i), TLObject.FLAG_30), View.MeasureSpec.makeMeasureSpec(View.MeasureSpec.getSize(i2), TLObject.FLAG_30));
+    @Override // lw7
+    public final e9d p0(View view, e9d e9dVar) {
+        this.a.Z(e9dVar.a.f(519).d);
+        return e9d.b;
     }
 }

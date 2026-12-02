@@ -1,29 +1,31 @@
 // default package
 
-import java.nio.ByteBuffer;
-import java.nio.channels.WritableByteChannel;
+import android.os.Parcel;
+import android.os.ParcelFileDescriptor;
+import android.os.Parcelable;
+import com.google.android.gms.common.data.DataHolder;
 
-/* compiled from: r8-map-id-f62e236920763c998eb624a0ee24bec0d616b5d14d253ce5ce80e1d3a8d76c43 */
+/* compiled from: r8-map-id-a1fbd2bd6d1f506293aad2a8b3024b9d8b92e90e827b38a0958e3a1a37fff2c9 */
 /* loaded from: classes.dex */
-public final class px9 extends b2 {
-    public px9() {
-        super("stsd");
-    }
+public final class px9 extends c4 {
+    public static final Parcelable.Creator<px9> CREATOR = new zse((byte) 8);
+    public String a;
+    public DataHolder b;
+    public ParcelFileDescriptor c;
+    public long d;
+    public byte[] e;
 
-    @Override // b2, cz0
-    public final void getBox(WritableByteChannel writableByteChannel) {
-        writableByteChannel.write(d());
-        ByteBuffer allocate = ByteBuffer.allocate(8);
-        zve.f(0, allocate);
-        zve.e(0, allocate);
-        allocate.putInt(this.b.size());
-        writableByteChannel.write((ByteBuffer) allocate.rewind());
-        c(writableByteChannel);
-    }
-
-    @Override // b2, cz0
-    public final long getSize() {
-        long b = b();
-        return 8 + b + (b + 16 >= 4294967296L ? 16 : 8);
+    @Override // android.os.Parcelable
+    public final void writeToParcel(Parcel parcel, int i) {
+        int r = w4f.r(parcel, 20293);
+        w4f.l(parcel, 2, this.a);
+        w4f.k(parcel, 3, this.b, i);
+        w4f.k(parcel, 4, this.c, i);
+        long j = this.d;
+        w4f.q(parcel, 5, 8);
+        parcel.writeLong(j);
+        w4f.c(parcel, 6, this.e);
+        w4f.s(parcel, r);
+        this.c = null;
     }
 }

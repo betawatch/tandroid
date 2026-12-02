@@ -1,30 +1,22 @@
 // default package
 
-import android.graphics.drawable.Drawable;
-import org.telegram.messenger.ImageReceiver;
+import org.telegram.tgnet.TLRPC;
+import org.telegram.tgnet.tl.TL_stories;
 
-/* compiled from: r8-map-id-f62e236920763c998eb624a0ee24bec0d616b5d14d253ce5ce80e1d3a8d76c43 */
-/* loaded from: classes3.dex */
-public final class rbb extends ImageReceiver {
-    public final /* synthetic */ Runnable[] K1;
-    public final /* synthetic */ aw0 L1;
+/* compiled from: r8-map-id-a1fbd2bd6d1f506293aad2a8b3024b9d8b92e90e827b38a0958e3a1a37fff2c9 */
+/* loaded from: classes.dex */
+public final class rbb {
+    public int a;
+    public String b;
+    public TLRPC.Photo c;
+    public TLRPC.Document d;
 
-    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
-    public rbb(Runnable[] runnableArr, aw0 aw0Var) {
-        super(null);
-        this.K1 = runnableArr;
-        this.L1 = aw0Var;
-    }
-
-    @Override // org.telegram.messenger.ImageReceiver
-    public final boolean h0(Drawable drawable, String str, int i, boolean z, int i2) {
-        boolean h0 = super.h0(drawable, str, i, z, i2);
-        Runnable runnable = this.K1[0];
-        if (runnable != null) {
-            gl.r(runnable);
-            ((w1b) this.L1.d).run();
-        }
-        gl.d3(new pbb(this, (byte) 1));
-        return h0;
+    public static rbb a(TL_stories.TL_storyAlbum tL_storyAlbum) {
+        rbb rbbVar = new rbb();
+        rbbVar.a = tL_storyAlbum.album_id;
+        rbbVar.b = tL_storyAlbum.title;
+        rbbVar.c = tL_storyAlbum.icon_photo;
+        rbbVar.d = tL_storyAlbum.icon_video;
+        return rbbVar;
     }
 }

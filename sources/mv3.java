@@ -1,135 +1,124 @@
 // default package
 
 import android.content.Context;
+import android.graphics.Bitmap;
+import android.graphics.Canvas;
+import android.graphics.PorterDuff;
+import android.graphics.PorterDuffColorFilter;
 import android.graphics.Rect;
+import android.graphics.RectF;
 import android.graphics.drawable.Drawable;
-import android.view.ActionMode;
-import android.view.Menu;
 import android.view.MotionEvent;
+import android.view.View;
+import org.telegram.messenger.ImageReceiver;
+import org.telegram.messenger.Utilities;
 import org.telegram.messenger.beta.R;
+import org.telegram.tgnet.TLRPC;
 
-/* compiled from: r8-map-id-f62e236920763c998eb624a0ee24bec0d616b5d14d253ce5ce80e1d3a8d76c43 */
+/* compiled from: r8-map-id-a1fbd2bd6d1f506293aad2a8b3024b9d8b92e90e827b38a0958e3a1a37fff2c9 */
 /* loaded from: classes2.dex */
-public final class mv3 extends fv3 {
-    public Drawable f2;
-    public final /* synthetic */ int g2;
-    public final /* synthetic */ tv3 h2;
+public class mv3 extends View {
+    public final nqb a;
+    public final Drawable b;
+    public final ImageReceiver c;
+    public final Rect d;
+    public final RectF e;
+    public gm0 f;
 
-    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
-    public mv3(tv3 tv3Var, Context context, atb atbVar, int i) {
-        super(context, atbVar);
-        this.h2 = tv3Var;
-        this.g2 = i;
-        this.f2 = null;
+    public mv3(Context context, String str) {
+        super(context);
+        this.d = new Rect();
+        this.e = new RectF();
+        ImageReceiver imageReceiver = new ImageReceiver(this);
+        this.c = imageReceiver;
+        imageReceiver.q0(ol.M(22.66f));
+        this.a = new nqb(str, 14.0f, ol.o());
+        Drawable e = z00.e(context, R.drawable.arrow_newchat);
+        this.b = e;
+        e.setColorFilter(new PorterDuffColorFilter(-1711276033, PorterDuff.Mode.SRC_IN));
     }
 
-    @Override // fv3
-    public final void G(int i, int i2) {
-        this.h2.t(i, i2);
-    }
-
-    @Override // jv3
-    public final int e() {
-        return this.h2.i();
-    }
-
-    @Override // org.telegram.ui.Components.EditTextBoldCursor
-    public final int getActionModeStyle() {
-        int i = this.g2;
-        if (i == 2 || i == 3) {
-            return 2;
-        }
-        return super.getActionModeStyle();
-    }
-
-    @Override // org.telegram.ui.Components.EditTextBoldCursor
-    public final void o(ActionMode actionMode, Menu menu) {
-        tv3 tv3Var = this.h2;
-        if (tv3Var.a()) {
-            ov1.E6(menu, null, tv3Var.L == 3, true, true, true);
-        } else {
-            tv3Var.j(actionMode, menu);
-        }
-    }
-
-    @Override // org.telegram.ui.Components.EditTextBoldCursor, android.widget.TextView, android.view.View
-    public final void onFocusChanged(boolean z, int i, Rect rect) {
-        super.onFocusChanged(z, i, rect);
-        tv3 tv3Var = this.h2;
-        sv3 sv3Var = tv3Var.Q;
-        if (sv3Var != null) {
-            tv3Var.w = z && ((j22) ((sed) sv3Var).a).G;
-            if (z) {
-                return;
-            }
-            tv3Var.e();
-        }
-    }
-
-    @Override // jv3, android.widget.TextView
-    public final void onSelectionChanged(int i, int i2) {
-        super.onSelectionChanged(i, i2);
-        tv3 tv3Var = this.h2;
-        sf9 sf9Var = tv3Var.c;
-        if (sf9Var != null) {
-            boolean z = false;
-            boolean z2 = i2 != i;
-            if (tv3Var.a() && z2) {
-                d9f.b();
-                z = true;
-            }
-            if (tv3Var.n != z) {
-                tv3Var.n = z;
-                if (z) {
-                    this.f2 = sf9Var.d;
-                    sf9Var.a(R.drawable.msg_edit, true);
-                } else {
-                    sf9Var.b(this.f2, true);
-                    this.f2 = null;
-                }
-            }
-        }
-    }
-
-    @Override // org.telegram.ui.Components.EditTextBoldCursor, android.widget.TextView, android.view.View
-    public final boolean onTouchEvent(MotionEvent motionEvent) {
-        nv3 nv3Var;
-        tv3 tv3Var = this.h2;
-        if (tv3Var.e && motionEvent.getAction() == 0) {
-            tv3Var.x();
-            if (!tv3Var.y || (nv3Var = tv3Var.d) == null) {
-                tv3Var.B(gl.D ? 0 : 2);
-            } else {
-                nv3Var.r(false);
-                tv3Var.y = false;
-                tv3Var.m(true);
-                gl.F3(this);
-            }
-            tv3Var.z();
-        }
-        if (motionEvent.getAction() == 0) {
-            boolean isFocused = isFocused();
-            requestFocus();
-            if (!gl.F3(this)) {
-                clearFocus();
-                requestFocus();
-            }
-            if (!isFocused) {
-                setSelection(getText().length());
-            }
-        }
-        try {
-            return super.onTouchEvent(motionEvent);
-        } catch (Exception e) {
-            zd4.g(e, true);
-            return false;
-        }
+    public final void a(TLRPC.Photo photo, Object obj) {
+        TLRPC.PhotoSize x = qe4.x(photo.sizes, ol.M(48.0f), false, null, true);
+        TLRPC.PhotoSize x2 = qe4.x(photo.sizes, ol.M(24.0f), false, x, false);
+        this.c.Z(dr5.i(x, photo), "24_24", dr5.i(x2, photo), "24_24", null, 0L, null, obj, 0);
     }
 
     @Override // android.view.View
-    public final void scrollTo(int i, int i2) {
-        if (this.h2.w(i2)) {
-            super.scrollTo(i, i2);
+    public final boolean dispatchTouchEvent(MotionEvent motionEvent) {
+        if (this.d.contains((int) motionEvent.getX(), (int) motionEvent.getY()) || motionEvent.getAction() != 0) {
+            return super.dispatchTouchEvent(motionEvent);
         }
+        return false;
+    }
+
+    @Override // android.view.View
+    public final void onAttachedToWindow() {
+        super.onAttachedToWindow();
+        this.c.I();
+    }
+
+    @Override // android.view.View
+    public final void onDetachedFromWindow() {
+        super.onDetachedFromWindow();
+        this.c.K();
+    }
+
+    @Override // android.view.View
+    public final void onDraw(Canvas canvas) {
+        ImageReceiver imageReceiver = this.c;
+        boolean B = imageReceiver.B();
+        int M = ol.M(19.0f) + ((int) Math.ceil(this.a.c)) + ol.M(B ? 30.33f : 11.33f);
+        int M2 = ol.M(24.0f);
+        int width = (getWidth() - M) / 2;
+        int height = getHeight() / 2;
+        int i = height - (M2 / 2);
+        int i2 = M + width;
+        Rect rect = this.d;
+        rect.set(width, i, i2, M2 + i);
+        rect.inset(-ol.M(4.0f), -ol.M(4.0f));
+        gm0 gm0Var = this.f;
+        if (gm0Var != null) {
+            gm0Var.setBounds(rect);
+            this.f.draw(canvas);
+        }
+        if (B) {
+            float M3 = ol.M(0.66f) + width;
+            float f = height;
+            float M4 = f - (ol.M(22.66f) / 2.0f);
+            float M5 = ol.M(23.32f) + width;
+            float M6 = (ol.M(22.66f) / 2.0f) + f;
+            RectF rectF = this.e;
+            rectF.set(M3, M4, M5, M6);
+            imageReceiver.k0(rectF);
+            imageReceiver.h(canvas, null);
+        }
+        this.a.c(width + r2, height, 1.0f, -1, canvas);
+        int M7 = i2 - ol.M(17.0f);
+        int M8 = height - ol.M(6.0f);
+        int M9 = i2 - ol.M(5.0f);
+        int M10 = ol.M(6.0f) + height;
+        Drawable drawable = this.b;
+        drawable.setBounds(M7, M8, M9, M10);
+        drawable.draw(canvas);
+    }
+
+    public void setBlurredBackgroundDrawable(gm0 gm0Var) {
+        gm0Var.r(ol.M(4.0f));
+        gm0Var.s(ol.M(11.0f));
+        this.f = gm0Var;
+    }
+
+    public void setImage(String str) {
+        if (str == null) {
+            setImage((Bitmap) null);
+        } else {
+            Utilities.e.c(new ui3(this, str, (byte) 22));
+        }
+    }
+
+    public void setImage(Bitmap bitmap) {
+        this.c.f0(bitmap);
+        invalidate();
     }
 }

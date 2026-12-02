@@ -1,36 +1,83 @@
 // default package
 
 import android.content.Context;
-import android.graphics.PorterDuff;
-import android.graphics.Typeface;
-import android.widget.ImageView;
+import android.view.MotionEvent;
+import android.view.View;
+import android.widget.TextView;
+import org.telegram.tgnet.TLObject;
 
-/* compiled from: r8-map-id-f62e236920763c998eb624a0ee24bec0d616b5d14d253ce5ce80e1d3a8d76c43 */
+/* compiled from: r8-map-id-a1fbd2bd6d1f506293aad2a8b3024b9d8b92e90e827b38a0958e3a1a37fff2c9 */
 /* loaded from: classes2.dex */
-public class z21 extends c21 {
-    public final ImageView a;
-    public final t96 b;
+public final class z21 extends na6 {
+    public final /* synthetic */ byte M;
 
-    public z21(Context context, atb atbVar) {
-        super(context, atbVar);
-        int i = etb.yj;
-        getThemedColor(i);
-        ImageView imageView = new ImageView(context);
-        this.a = imageView;
-        cub.s(imageView, i, atbVar, PorterDuff.Mode.MULTIPLY);
-        addView(imageView, vxe.i(24.0f, 24.0f, 8388627, 16.0f, 12.0f, 16.0f, 12.0f));
-        t96 t96Var = new t96(context, null);
-        this.b = t96Var;
-        t96Var.setDisablePaddingsOffsetY(true);
-        t96Var.setSingleLine();
-        cub.X(t96Var, i, atbVar);
-        t96Var.setTypeface(Typeface.SANS_SERIF);
-        t96Var.setTextSize(1, 15.0f);
-        addView(t96Var, vxe.i(-2.0f, -2.0f, 8388627, 56.0f, 0.0f, 16.0f, 0.0f));
+    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
+    public /* synthetic */ z21(Context context, stb stbVar, byte b) {
+        super(context, stbVar);
+        this.M = b;
     }
 
-    @Override // l21
-    public CharSequence getAccessibilityText() {
-        return this.b.getText();
+    @Override // na6
+    public final int a() {
+        switch (this.M) {
+            case 5:
+                return 3;
+            default:
+                return super.a();
+        }
+    }
+
+    @Override // android.view.View
+    public final boolean dispatchTouchEvent(MotionEvent motionEvent) {
+        switch (this.M) {
+            case 3:
+                if (getAlpha() < 0.95f) {
+                    return false;
+                }
+                return super.dispatchTouchEvent(motionEvent);
+            case 4:
+                if (getAlpha() < 0.95f) {
+                    return false;
+                }
+                return super.dispatchTouchEvent(motionEvent);
+            case 5:
+            default:
+                return super.dispatchTouchEvent(motionEvent);
+            case 6:
+                if (getAlpha() < 0.9f) {
+                    return false;
+                }
+                return super.dispatchTouchEvent(motionEvent);
+        }
+    }
+
+    @Override // na6, android.widget.TextView, android.view.View
+    public final void onMeasure(int i, int i2) {
+        switch (this.M) {
+            case 7:
+                super.onMeasure(View.MeasureSpec.makeMeasureSpec(View.MeasureSpec.getSize(i), TLObject.FLAG_30), i2);
+                break;
+            default:
+                super.onMeasure(i, i2);
+                break;
+        }
+    }
+
+    @Override // na6, android.widget.TextView
+    public final void setText(CharSequence charSequence, TextView.BufferType bufferType) {
+        switch (this.M) {
+            case 0:
+                super.setText(sx3.m(charSequence, getPaint().getFontMetricsInt(), false, null, 0), bufferType);
+                break;
+            case 1:
+                super.setText(sx3.m(charSequence, getPaint().getFontMetricsInt(), false, null, 0), bufferType);
+                break;
+            case 2:
+                super.setText(sx3.m(charSequence, getPaint().getFontMetricsInt(), false, null, 0), bufferType);
+                break;
+            default:
+                super.setText(charSequence, bufferType);
+                break;
+        }
     }
 }

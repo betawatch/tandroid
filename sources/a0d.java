@@ -1,35 +1,35 @@
 // default package
 
-import android.animation.Animator;
-import android.animation.AnimatorListenerAdapter;
+import org.telegram.tgnet.tl.TL_wallet;
 
-/* compiled from: r8-map-id-f62e236920763c998eb624a0ee24bec0d616b5d14d253ce5ce80e1d3a8d76c43 */
+/* compiled from: r8-map-id-a1fbd2bd6d1f506293aad2a8b3024b9d8b92e90e827b38a0958e3a1a37fff2c9 */
 /* loaded from: classes3.dex */
-public final class a0d extends AnimatorListenerAdapter {
-    public final /* synthetic */ j22 a;
-    public final /* synthetic */ jxc b;
-    public final /* synthetic */ b0d c;
+public final /* synthetic */ class a0d implements qic {
+    public final /* synthetic */ byte a;
+    public final /* synthetic */ k0d b;
 
-    public a0d(b0d b0dVar, j22 j22Var, jxc jxcVar) {
-        this.c = b0dVar;
-        this.a = j22Var;
-        this.b = jxcVar;
+    public /* synthetic */ a0d(k0d k0dVar, byte b) {
+        this.a = b;
+        this.b = k0dVar;
     }
 
-    @Override // android.animation.AnimatorListenerAdapter, android.animation.Animator.AnimatorListener
-    public final void onAnimationCancel(Animator animator) {
-        this.c.b();
-    }
-
-    @Override // android.animation.AnimatorListenerAdapter, android.animation.Animator.AnimatorListener
-    public final void onAnimationEnd(Animator animator) {
-        this.c.b();
-    }
-
-    @Override // android.animation.AnimatorListenerAdapter, android.animation.Animator.AnimatorListener
-    public final void onAnimationStart(Animator animator) {
-        if (this.a != null) {
-            gl.u1(this.b);
+    @Override // qic
+    public final void a(Object obj) {
+        byte b = this.a;
+        k0d k0dVar = this.b;
+        switch (b) {
+            case 0:
+                k0dVar.r0((String) obj);
+                break;
+            case 1:
+                k0dVar.r0 = (TL_wallet.walletTransaction) obj;
+                break;
+            case 2:
+                k0dVar.r0 = (TL_wallet.walletTransaction) obj;
+                break;
+            default:
+                k0dVar.r0 = (TL_wallet.walletTransaction) obj;
+                break;
         }
     }
 }

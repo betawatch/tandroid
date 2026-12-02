@@ -1,39 +1,32 @@
 // default package
 
-/* compiled from: r8-map-id-f62e236920763c998eb624a0ee24bec0d616b5d14d253ce5ce80e1d3a8d76c43 */
-/* loaded from: classes.dex */
-public final /* synthetic */ class y33 implements Runnable {
-    public final /* synthetic */ byte a;
-    public final /* synthetic */ a43 b;
+import android.content.Context;
 
-    public /* synthetic */ y33(a43 a43Var, byte b) {
+/* compiled from: r8-map-id-a1fbd2bd6d1f506293aad2a8b3024b9d8b92e90e827b38a0958e3a1a37fff2c9 */
+/* loaded from: classes.dex */
+public final class y33 implements e29 {
+    public final /* synthetic */ byte a;
+    public final nz3 b;
+
+    public /* synthetic */ y33(nz3 nz3Var, byte b) {
         this.a = b;
-        this.b = a43Var;
+        this.b = nz3Var;
     }
 
-    @Override // java.lang.Runnable
-    public final void run() {
+    @Override // e29
+    public final Object get() {
         byte b = this.a;
-        a43 a43Var = this.b;
+        nz3 nz3Var = this.b;
         switch (b) {
             case 0:
-                l33 l33Var = a43Var.f;
-                if (l33Var != null) {
-                    l33Var.a(new y13("Failed to launch the selector UI. Hint: ensure the `context` parameter is an Activity-based context.", (byte) 2));
-                    return;
-                } else {
-                    uu5.e("callback");
-                    throw null;
-                }
+                return new o17((Context) nz3Var.b, new lhe(), new rdf((byte) 28), false, (byte) 26);
             default:
-                l33 l33Var2 = a43Var.f;
-                if (l33Var2 != null) {
-                    l33Var2.a(new w23(new i1((byte) 26), "Upon handling create public key credential response, fido module giving null bytes indicating internal error"));
-                    return;
-                } else {
-                    uu5.e("callback");
-                    throw null;
+                String packageName = ((Context) nz3Var.b).getPackageName();
+                if (packageName != null) {
+                    return packageName;
                 }
+                h7d.j("Cannot return null from a non-@Nullable @Provides method");
+                return null;
         }
     }
 }

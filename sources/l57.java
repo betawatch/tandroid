@@ -1,201 +1,52 @@
 // default package
 
-import android.graphics.Canvas;
-import android.graphics.ColorFilter;
-import android.graphics.Paint;
-import android.graphics.drawable.Drawable;
-import android.os.SystemClock;
-import android.view.animation.DecelerateInterpolator;
+import java.util.ArrayList;
+import org.telegram.tgnet.ConnectionsManager;
+import org.telegram.tgnet.TLRPC;
 
-/* compiled from: r8-map-id-f62e236920763c998eb624a0ee24bec0d616b5d14d253ce5ce80e1d3a8d76c43 */
+/* compiled from: r8-map-id-a1fbd2bd6d1f506293aad2a8b3024b9d8b92e90e827b38a0958e3a1a37fff2c9 */
 /* loaded from: classes2.dex */
-public class l57 extends Drawable {
-    public final Paint a;
-    public final Paint b;
-    public boolean c;
-    public long d;
-    public float e;
-    public float f;
-    public int g;
-    public boolean h;
-    public final DecelerateInterpolator i;
-    public int j;
-    public int k;
-    public boolean l;
-    public float m;
-    public boolean n;
-    public int o;
+public final class l57 implements Runnable {
+    public final /* synthetic */ TLRPC.Chat a;
+    public final /* synthetic */ String b;
+    public final /* synthetic */ long c;
+    public final /* synthetic */ ArrayList d;
+    public final /* synthetic */ am6 e;
+    public final /* synthetic */ zg7 f;
+    public final /* synthetic */ p57 h;
 
-    public l57() {
-        Paint paint = new Paint(1);
-        this.a = paint;
-        Paint paint2 = new Paint(1);
-        this.b = paint2;
-        this.h = true;
-        this.i = new DecelerateInterpolator();
-        this.o = or7.d4;
-        paint.setStrokeWidth(gl.M(2.0f));
-        paint2.setStrokeWidth(gl.p * 1.66f);
-        paint2.setStrokeCap(Paint.Cap.ROUND);
-        paint2.setStyle(Paint.Style.STROKE);
-        this.m = 1.0f;
+    public l57(p57 p57Var, TLRPC.Chat chat, String str, long j, ArrayList arrayList, am6 am6Var, zg7 zg7Var) {
+        this.h = p57Var;
+        this.a = chat;
+        this.b = str;
+        this.c = j;
+        this.d = arrayList;
+        this.e = am6Var;
+        this.f = zg7Var;
     }
 
-    public final void a(boolean z, float f) {
-        this.d = 0L;
-        float f2 = this.f;
-        if (f2 == 1.0f) {
-            this.c = true;
-        } else if (f2 == 0.0f) {
-            this.c = false;
+    @Override // java.lang.Runnable
+    public final void run() {
+        p57 p57Var = this.h;
+        if (p57Var.F != this) {
+            return;
         }
-        this.d = 0L;
-        if (z) {
-            if (f2 < f) {
-                this.g = (int) (f2 * 200.0f);
-            } else {
-                this.g = (int) ((1.0f - f2) * 200.0f);
-            }
-            this.d = SystemClock.elapsedRealtime();
-            this.e = f;
-        } else {
-            this.f = f;
-            this.e = f;
+        TLRPC.TL_channels_getParticipants tL_channels_getParticipants = new TLRPC.TL_channels_getParticipants();
+        tL_channels_getParticipants.channel = zg7.i1(this.a);
+        tL_channels_getParticipants.limit = 20;
+        tL_channels_getParticipants.offset = 0;
+        TLRPC.TL_channelParticipantsMentions tL_channelParticipantsMentions = new TLRPC.TL_channelParticipantsMentions();
+        int i = tL_channelParticipantsMentions.flags;
+        tL_channelParticipantsMentions.flags = i | 1;
+        tL_channelParticipantsMentions.q = this.b;
+        long j = this.c;
+        if (j != 0) {
+            tL_channelParticipantsMentions.flags = i | 3;
+            tL_channelParticipantsMentions.top_msg_id = (int) j;
         }
-        invalidateSelf();
-    }
-
-    @Override // android.graphics.drawable.Drawable
-    public final void draw(Canvas canvas) {
-        float abs;
-        float M;
-        float abs2;
-        float abs3;
-        long elapsedRealtime = SystemClock.elapsedRealtime();
-        long j = this.d;
-        long j2 = elapsedRealtime - j;
-        float f = this.f;
-        float f2 = this.e;
-        if (f != f2) {
-            if (j != 0) {
-                int i = (int) (this.g + j2);
-                this.g = i;
-                if (i >= 200) {
-                    this.f = f2;
-                } else {
-                    DecelerateInterpolator decelerateInterpolator = this.i;
-                    float f3 = i / 200.0f;
-                    if (f < f2) {
-                        this.f = decelerateInterpolator.getInterpolation(f3) * this.e;
-                    } else {
-                        this.f = 1.0f - decelerateInterpolator.getInterpolation(f3);
-                    }
-                }
-            }
-            invalidateSelf();
-        }
-        float f4 = this.m;
-        if (f4 < 1.0f) {
-            float f5 = (j2 / 200.0f) + f4;
-            this.m = f5;
-            if (f5 > 1.0f) {
-                this.m = 1.0f;
-            }
-            invalidateSelf();
-        }
-        this.d = elapsedRealtime;
-        canvas.save();
-        canvas.translate(((gl.M(24.0f) / 2) - gl.M(9.0f)) - (gl.M(1.0f) * this.f), gl.M(24.0f) / 2);
-        int i2 = this.j;
-        if (i2 == 0) {
-            i2 = etb.w0(null, etb.v8, false);
-        }
-        int i3 = this.k;
-        if (i3 == 0) {
-            i3 = etb.w0(null, etb.s8, false);
-        }
-        boolean z = this.h;
-        float f6 = this.f;
-        boolean z2 = this.c;
-        Paint paint = this.a;
-        if (z) {
-            canvas.rotate(f6 * (z2 ? -180 : or7.J2), gl.M(9.0f), 0.0f);
-            paint.setColor(i2);
-            paint.setAlpha(this.o);
-            canvas.drawLine(this.l ? nf4.A(1.0f, this.f, paint.getStrokeWidth() / 2.0f, gl.M(0.5f) * this.f) : 0.0f, 0.0f, ((gl.M(18.0f) - (gl.M(3.0f) * this.f)) - 0.0f) - (this.l ? (1.0f - this.f) * (paint.getStrokeWidth() / 2.0f) : 0.0f), 0.0f, paint);
-            abs = ((1.0f - Math.abs(this.f)) * gl.M(5.0f)) - (Math.abs(this.f) * gl.M(0.5f));
-            M = gl.M(18.0f) - (Math.abs(this.f) * gl.M(2.5f));
-            abs2 = (Math.abs(this.f) * gl.M(2.0f)) + gl.M(5.0f);
-            abs3 = Math.abs(this.f) * gl.M(7.5f);
-            if (this.l) {
-                abs3 = nf4.A(1.0f, this.f, paint.getStrokeWidth() / 2.0f, abs3);
-                float M2 = (gl.M(0.5f) * this.f) + abs;
-                M -= ((1.0f - this.f) * (paint.getStrokeWidth() / 2.0f)) + (gl.M(0.5f) * this.f);
-                abs2 -= gl.M(0.25f) * this.f;
-                abs = (gl.M(0.25f) * this.f) + M2;
-            }
-        } else {
-            canvas.rotate(f6 * (z2 ? -225 : 135), gl.M(9.0f), 0.0f);
-            if (this.n) {
-                paint.setColor(i2);
-                paint.setAlpha(this.o);
-                canvas.drawLine((gl.M(1.0f) * this.f) + ((1.0f - Math.abs(this.f)) * gl.O(2.0f)), 0.0f, ((gl.M(17.0f) * this.f) + ((1.0f - this.f) * gl.O(16.0f))) - 0.0f, 0.0f, paint);
-                abs = ((1.0f - Math.abs(this.f)) * gl.O(5.0f)) - (Math.abs(this.f) * gl.O(0.5f));
-                M = (Math.abs(this.f) * gl.O(9.0f)) + ((1.0f - Math.abs(this.f)) * gl.O(16.0f));
-                abs2 = (Math.abs(this.f) * gl.O(3.0f)) + gl.O(5.0f);
-                abs3 = (Math.abs(this.f) * gl.O(7.0f)) + gl.O(2.0f);
-            } else {
-                int w0 = etb.w0(null, etb.y8, false);
-                gl.S0(this.f, 1.0f, i3, etb.w0(null, etb.w8, false));
-                paint.setColor(gl.S0(this.f, 1.0f, i2, w0));
-                paint.setAlpha(this.o);
-                canvas.drawLine(this.f * gl.M(1.0f), 0.0f, (gl.M(18.0f) - (gl.M(1.0f) * this.f)) - 0.0f, 0.0f, paint);
-                abs = ((1.0f - Math.abs(this.f)) * gl.M(5.0f)) - (Math.abs(this.f) * gl.M(0.5f));
-                M = gl.M(18.0f) - (Math.abs(this.f) * gl.M(9.0f));
-                abs2 = (Math.abs(this.f) * gl.M(3.0f)) + gl.M(5.0f);
-                abs3 = Math.abs(this.f) * gl.M(9.0f);
-            }
-        }
-        float f7 = abs3;
-        float f8 = abs2;
-        float f9 = abs;
-        float f10 = M;
-        if (this.n) {
-            canvas.drawLine(f7, -f8, f10, -f9, paint);
-            canvas.drawLine(f7, f8, f10, f9, paint);
-        } else {
-            canvas.drawLine(f7, -f8, f10 - 0.0f, -f9, paint);
-            canvas.drawLine(f7, f8, f10, f9, paint);
-        }
-        canvas.restore();
-    }
-
-    @Override // android.graphics.drawable.Drawable
-    public final int getIntrinsicHeight() {
-        return gl.M(24.0f);
-    }
-
-    @Override // android.graphics.drawable.Drawable
-    public final int getIntrinsicWidth() {
-        return gl.M(24.0f);
-    }
-
-    @Override // android.graphics.drawable.Drawable
-    public final int getOpacity() {
-        return -2;
-    }
-
-    @Override // android.graphics.drawable.Drawable
-    public final void setAlpha(int i) {
-        if (this.o != i) {
-            this.o = i;
-            this.a.setAlpha(i);
-            this.b.setAlpha(i);
-            invalidateSelf();
-        }
-    }
-
-    @Override // android.graphics.drawable.Drawable
-    public final void setColorFilter(ColorFilter colorFilter) {
+        tL_channels_getParticipants.filter = tL_channelParticipantsMentions;
+        int i2 = p57Var.j0 + 1;
+        p57Var.j0 = i2;
+        p57Var.k0 = ConnectionsManager.getInstance(p57Var.f).sendRequest(tL_channels_getParticipants, new cv0((Object) this, i2, (Object) this.d, (Object) this.e, (Object) this.f, (byte) 8));
     }
 }

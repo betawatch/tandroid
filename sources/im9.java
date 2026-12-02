@@ -1,0 +1,18 @@
+// default package
+
+/* compiled from: r8-map-id-a1fbd2bd6d1f506293aad2a8b3024b9d8b92e90e827b38a0958e3a1a37fff2c9 */
+/* loaded from: classes3.dex */
+public final class im9 {
+    public static final im9 e = new im9(-1, 0, 0, -1);
+    public final long a;
+    public final int b;
+    public final int c;
+    public final int d;
+
+    public im9(int i, int i2, int i3, long j) {
+        this.a = j;
+        this.b = i;
+        this.c = i2;
+        this.d = i3;
+    }
+}

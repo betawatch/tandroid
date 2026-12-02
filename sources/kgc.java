@@ -1,18 +1,129 @@
 // default package
 
-import android.graphics.RectF;
+import android.app.Activity;
+import android.view.ViewGroup;
+import android.widget.FrameLayout;
+import java.io.File;
+import org.telegram.messenger.ApplicationLoaderImpl;
+import org.telegram.messenger.a;
+import org.telegram.ui.Components.RadialProgress2;
+import org.telegram.ui.IUpdateLayout;
 
-/* compiled from: r8-map-id-f62e236920763c998eb624a0ee24bec0d616b5d14d253ce5ce80e1d3a8d76c43 */
+/* compiled from: r8-map-id-a1fbd2bd6d1f506293aad2a8b3024b9d8b92e90e827b38a0958e3a1a37fff2c9 */
 /* loaded from: classes2.dex */
-public final class kgc {
-    public final upb a;
-    public upb b;
-    public final boolean c;
-    public final RectF d = new RectF();
+public final class kgc extends IUpdateLayout {
+    public FrameLayout a;
+    public RadialProgress2 b;
+    public gi2 c;
+    public final Activity d;
+    public final ViewGroup e;
 
-    public kgc(CharSequence charSequence, String str, boolean z) {
-        this.a = new upb(str, 12.0f, null);
-        this.b = new upb(charSequence, 12.0f, gl.o());
-        this.c = z;
+    public kgc(Activity activity, ViewGroup viewGroup) {
+        super(activity, viewGroup);
+        this.d = activity;
+        this.e = viewGroup;
+    }
+
+    @Override // org.telegram.ui.IUpdateLayout
+    public final void createUpdateUI(int i) {
+        ViewGroup viewGroup = this.e;
+        if (viewGroup == null || this.a != null) {
+            return;
+        }
+        Activity activity = this.d;
+        FrameLayout frameLayout = new FrameLayout(activity);
+        this.a = frameLayout;
+        frameLayout.setVisibility(4);
+        this.a.setTranslationY(ol.M(44.0f));
+        this.a.setBackground(xtb.f0(1090519039, 2, -1));
+        viewGroup.addView(this.a, tye.e(-1, 44, 83));
+        this.a.setOnClickListener(new w0(this, i, (byte) 28));
+        gi2 gi2Var = new gi2(this, activity);
+        this.c = gi2Var;
+        gi2Var.setTextSize(ol.M(15.0f));
+        this.c.setTypeface(ol.o());
+        this.c.setTextColor(-1);
+        this.c.setGravity(17);
+        this.a.addView(this.c, tye.g());
+        this.c.c(pf6.M0(2131754214, null), false, true);
+        RadialProgress2 radialProgress2 = new RadialProgress2(this.c, null);
+        this.b = radialProgress2;
+        int i2 = xtb.Fi;
+        radialProgress2.setColors(-1, -1, xtb.w0(null, i2, false), xtb.w0(null, i2, false));
+        this.b.p(0, 0, ol.M(22.0f), ol.M(22.0f));
+        this.b.setCircleRadius(ol.M(11.0f));
+        this.b.setAsMini();
+    }
+
+    @Override // org.telegram.ui.IUpdateLayout
+    public final void updateAppUpdateViews(int i, boolean z) {
+        int i2;
+        if (this.e != null) {
+            ((ApplicationLoaderImpl) a.a).getClass();
+            mi0 e = mi0.e();
+            String str = e.a;
+            if (((str == null || (i2 = e.b) == 0) ? null : new ji0(str, i2, e.c)) == null) {
+                FrameLayout frameLayout = this.a;
+                if (frameLayout == null || frameLayout.getTag() == null) {
+                    return;
+                }
+                this.a.setTag(null);
+                FrameLayout frameLayout2 = this.a;
+                if (z) {
+                    frameLayout2.animate().translationY(ol.M(44.0f)).setInterpolator(j63.g).setListener(new kfb(this, (byte) 14)).setDuration(180L).start();
+                    return;
+                } else {
+                    frameLayout2.setTranslationY(ol.M(44.0f));
+                    this.a.setVisibility(4);
+                    return;
+                }
+            }
+            createUpdateUI(i);
+            File g = a.a.g();
+            if (g == null || !g.exists()) {
+                ((ApplicationLoaderImpl) a.a).getClass();
+                boolean z2 = mi0.e().j;
+                RadialProgress2 radialProgress2 = this.b;
+                if (z2) {
+                    radialProgress2.setIcon(3, true, z);
+                    RadialProgress2 radialProgress22 = this.b;
+                    ((ApplicationLoaderImpl) a.a).getClass();
+                    radialProgress22.o(true, mi0.e().k);
+                    ((ApplicationLoaderImpl) a.a).getClass();
+                    this.c.c(pf6.a0(null, null, 2131754211, Integer.valueOf((int) (mi0.e().k * 100.0f))), z, true);
+                } else {
+                    radialProgress2.setIcon(2, true, z);
+                    this.c.c(pf6.M0(2131754214, null), z, true);
+                }
+            } else {
+                this.b.setIcon(15, true, z);
+                this.c.c(pf6.M0(2131754210, null), z, true);
+            }
+            if (this.a.getTag() == null) {
+                this.a.setVisibility(0);
+                this.a.setTag(1);
+                FrameLayout frameLayout3 = this.a;
+                if (z) {
+                    frameLayout3.animate().translationY(0.0f).setInterpolator(j63.g).setListener(null).setDuration(180L).start();
+                } else {
+                    frameLayout3.setTranslationY(0.0f);
+                }
+            }
+        }
+    }
+
+    @Override // org.telegram.ui.IUpdateLayout
+    public final void updateFileProgress(Object[] objArr) {
+        if (this.a == null || this.c == null) {
+            return;
+        }
+        ((ApplicationLoaderImpl) a.a).getClass();
+        if (mi0.e().j) {
+            ((ApplicationLoaderImpl) a.a).getClass();
+            float f = mi0.e().k;
+            this.b.o(true, f);
+            this.c.setText(pf6.a0(null, null, 2131754211, Integer.valueOf((int) (f * 100.0f))));
+            this.a.invalidate();
+        }
     }
 }

@@ -1,40 +1,206 @@
 // default package
 
 import android.content.Context;
+import android.graphics.BitmapShader;
+import android.graphics.Canvas;
+import android.graphics.CornerPathEffect;
+import android.graphics.Matrix;
+import android.graphics.Paint;
+import android.graphics.Path;
+import android.text.Layout;
+import android.text.StaticLayout;
+import android.text.TextPaint;
 import android.view.View;
-import android.widget.FrameLayout;
+import org.telegram.tgnet.TLObject;
+import org.telegram.tgnet.TLRPC;
+import org.telegram.tgnet.tl.TL_stars;
 
-/* compiled from: r8-map-id-f62e236920763c998eb624a0ee24bec0d616b5d14d253ce5ce80e1d3a8d76c43 */
+/* compiled from: r8-map-id-a1fbd2bd6d1f506293aad2a8b3024b9d8b92e90e827b38a0958e3a1a37fff2c9 */
 /* loaded from: classes2.dex */
-public final class bza extends FrameLayout {
-    public final int[] a;
-    public final /* synthetic */ cza b;
+public final class bza extends View {
+    public final TextPaint a;
+    public final da6 b;
+    public final Paint c;
+    public final Paint d;
+    public StaticLayout e;
+    public boolean f;
+    public int h;
+    public int n;
+    public BitmapShader r;
+    public Matrix s;
+    public Matrix w;
+    public CharSequence x;
 
-    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
-    public bza(cza czaVar, Context context) {
+    public bza(Context context) {
         super(context);
-        this.b = czaVar;
-        this.a = new int[2];
+        this.h = ol.M(6.0f);
+        this.n = ol.M(2.0f);
+        TextPaint textPaint = new TextPaint(1);
+        this.a = textPaint;
+        textPaint.setColor(-1);
+        textPaint.setTextSize(ol.M(13.0f));
+        Paint paint = new Paint(1);
+        this.c = paint;
+        paint.setPathEffect(new CornerPathEffect(ol.M(9.66f)));
+        Paint paint2 = new Paint(1);
+        this.d = paint2;
+        paint2.setPathEffect(new CornerPathEffect(ol.M(9.66f)));
+        this.b = new da6(true);
     }
 
-    @Override // android.widget.FrameLayout, android.view.ViewGroup, android.view.View
-    public final void onLayout(boolean z, int i, int i2, int i3, int i4) {
-        FrameLayout frameLayout;
-        super.onLayout(z, i, i2, i3, i4);
-        cza czaVar = this.b;
-        zk5 zk5Var = czaVar.i;
-        if (zk5Var == null || zk5Var.d.getChildCount() < 2 || czaVar.u == null || (frameLayout = czaVar.n) == null) {
+    public final void a(int i, CharSequence charSequence) {
+        if (i <= 0) {
+            this.x = charSequence;
             return;
         }
-        int[] iArr = this.a;
-        frameLayout.getLocationInWindow(iArr);
-        float translationX = iArr[0] - czaVar.n.getTranslationX();
-        float translationY = iArr[1] - czaVar.n.getTranslationY();
-        View childAt = zk5Var.d.getChildAt(1);
-        childAt.getLocationInWindow(iArr);
-        float translationX2 = iArr[0] - childAt.getTranslationX();
-        float translationY2 = iArr[1] - childAt.getTranslationY();
-        czaVar.u.setTranslationY(((translationY2 - translationY) - r8.getMeasuredHeight()) - zk5Var.getMeasuredHeight());
-        czaVar.u.p(0.0f, ((childAt.getMeasuredWidth() / 2.0f) + (translationX2 - translationX)) - gl.M(12.0f));
+        this.e = new StaticLayout(charSequence, this.a, i - ol.M(18.0f), Layout.Alignment.ALIGN_CENTER, 1.0f, 0.0f, false);
+        da6 da6Var = this.b;
+        da6Var.rewind();
+        int i2 = this.h;
+        int i3 = this.n;
+        da6Var.e = i2;
+        da6Var.f = i3;
+        if (this.f) {
+            da6Var.e(null, 0, 0.0f, 0.0f);
+            float width = this.e.getWidth();
+            float f = Float.MIN_VALUE;
+            float f2 = 0.0f;
+            for (int i4 = 0; i4 < this.e.getLineCount(); i4++) {
+                width = Math.min(width, this.e.getLineLeft(i4));
+                f = Math.min(f, this.e.getLineTop(i4));
+                f2 = Math.max(f2, this.e.getLineRight(i4));
+                this.e.getLineBottom(i4);
+            }
+            this.b.addRect(width, f, f2, this.e.getHeight(), Path.Direction.CW);
+        } else {
+            da6Var.e(this.e, 0, 0.0f, 0.0f);
+            StaticLayout staticLayout = this.e;
+            staticLayout.getSelectionPath(0, staticLayout.getText().length(), da6Var);
+            da6Var.a();
+        }
+        invalidate();
+    }
+
+    public final void b(int i, TL_stars.SavedStarGift savedStarGift) {
+        if (savedStarGift == null || savedStarGift.from_id == null || !(savedStarGift.gift instanceof TL_stars.TL_starGiftUnique)) {
+            setVisibility(8);
+            return;
+        }
+        setVisibility(0);
+        long e = ygc.h(i).e();
+        long n = uh3.n(savedStarGift.from_id);
+        long n2 = uh3.n(savedStarGift.gift.owner_id);
+        if (e == n) {
+            set(ol.T2(pf6.a0(null, null, savedStarGift.gift.crafted ? 2131749389 : 2131749390, pf6.r(savedStarGift.date, false))));
+        } else if (e == n2) {
+            set(ol.T2(pf6.a0(null, null, 2131749356, uh3.r(i, n), pf6.r(savedStarGift.date, false))));
+        } else {
+            set(ol.T2(pf6.a0(null, null, 2131749355, uh3.r(i, n), uh3.r(i, n2), pf6.r(savedStarGift.date, false))));
+        }
+    }
+
+    @Override // android.view.View
+    public final void onDraw(Canvas canvas) {
+        Matrix matrix;
+        super.onDraw(canvas);
+        if (this.e != null) {
+            canvas.save();
+            canvas.translate((getWidth() - this.e.getWidth()) / 2.0f, ol.M(16.0f));
+            Matrix matrix2 = this.s;
+            if (matrix2 != null) {
+                matrix2.reset();
+                this.w.reset();
+                View view = this;
+                while (true) {
+                    matrix = this.w;
+                    if (view == null) {
+                        break;
+                    }
+                    matrix.postConcat(view.getMatrix());
+                    view = view.getParent() instanceof View ? (View) view.getParent() : null;
+                }
+                matrix.invert(this.s);
+                this.s.preTranslate((-this.h) / 2, -ol.M(16.0f));
+                this.s.preScale(12.0f, 12.0f);
+                this.r.setLocalMatrix(this.s);
+            }
+            Paint paint = this.c;
+            da6 da6Var = this.b;
+            canvas.drawPath(da6Var, paint);
+            int p1 = xtb.p1(0.35f, -16777216);
+            Paint paint2 = this.d;
+            paint2.setColor(p1);
+            canvas.drawPath(da6Var, paint2);
+            this.e.draw(canvas);
+            canvas.restore();
+        }
+    }
+
+    @Override // android.view.View
+    public final void onMeasure(int i, int i2) {
+        int size = View.MeasureSpec.getSize(i);
+        CharSequence charSequence = this.x;
+        if (charSequence != null) {
+            a(size, charSequence);
+        }
+        int makeMeasureSpec = View.MeasureSpec.makeMeasureSpec(size, TLObject.FLAG_30);
+        StaticLayout staticLayout = this.e;
+        super.onMeasure(makeMeasureSpec, View.MeasureSpec.makeMeasureSpec(staticLayout == null ? 0 : staticLayout.getHeight() + ol.M(32.0f), TLObject.FLAG_30));
+        setPivotX(getMeasuredWidth() / 2.0f);
+        setPivotY(getMeasuredHeight());
+    }
+
+    public void set(t87 t87Var) {
+        TLRPC.Message message;
+        if (t87Var == null || (message = t87Var.k) == null || message.action == null) {
+            setVisibility(8);
+            return;
+        }
+        int i = t87Var.K1;
+        long e = ygc.h(i).e();
+        TLRPC.MessageAction messageAction = t87Var.k.action;
+        if (messageAction instanceof TLRPC.TL_messageActionStarGift) {
+            setVisibility(8);
+            return;
+        }
+        if (!(messageAction instanceof TLRPC.TL_messageActionStarGiftUnique)) {
+            setVisibility(8);
+            return;
+        }
+        TLRPC.TL_messageActionStarGiftUnique tL_messageActionStarGiftUnique = (TLRPC.TL_messageActionStarGiftUnique) messageAction;
+        TLRPC.Peer peer = tL_messageActionStarGiftUnique.from_id;
+        if (peer == null) {
+            setVisibility(8);
+            return;
+        }
+        long n = uh3.n(peer);
+        long n2 = uh3.n(tL_messageActionStarGiftUnique.peer);
+        if (e == n) {
+            set(ol.T2(pf6.a0(null, null, (tL_messageActionStarGiftUnique.craft || tL_messageActionStarGiftUnique.gift.crafted) ? 2131749389 : 2131749390, pf6.r(t87Var.k.date, false))));
+        } else if (e == n2) {
+            set(ol.T2(pf6.a0(null, null, 2131749356, uh3.r(i, n), pf6.r(t87Var.k.date, false))));
+        } else {
+            set(ol.T2(pf6.a0(null, null, 2131749355, uh3.r(i, n), uh3.r(i, n2), pf6.r(t87Var.k.date, false))));
+        }
+        setVisibility(0);
+    }
+
+    public void setFullRect(boolean z) {
+        this.f = z;
+    }
+
+    public void setRoundRadius(float f) {
+        this.c.setPathEffect(new CornerPathEffect(f));
+        this.d.setPathEffect(new CornerPathEffect(f));
+    }
+
+    @Override // android.view.View
+    public void setTranslationY(float f) {
+        super.setTranslationY(f);
+        invalidate();
+    }
+
+    public void set(CharSequence charSequence) {
+        a(getMeasuredWidth(), charSequence);
     }
 }

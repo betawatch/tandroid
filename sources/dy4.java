@@ -1,31 +1,34 @@
 // default package
 
-/* compiled from: r8-map-id-f62e236920763c998eb624a0ee24bec0d616b5d14d253ce5ce80e1d3a8d76c43 */
-/* loaded from: classes2.dex */
-public final /* synthetic */ class dy4 implements Runnable {
-    public final /* synthetic */ byte a;
-    public final /* synthetic */ fy4 b;
+import com.google.android.gms.tasks.TaskCompletionSource;
 
-    public /* synthetic */ dy4(fy4 fy4Var, byte b) {
-        this.a = b;
-        this.b = fy4Var;
+/* compiled from: r8-map-id-a1fbd2bd6d1f506293aad2a8b3024b9d8b92e90e827b38a0958e3a1a37fff2c9 */
+/* loaded from: classes.dex */
+public final class dy4 implements e6b {
+    public final uic a;
+    public final TaskCompletionSource b;
+
+    public dy4(uic uicVar, TaskCompletionSource taskCompletionSource) {
+        this.a = uicVar;
+        this.b = taskCompletionSource;
     }
 
-    @Override // java.lang.Runnable
-    public final void run() {
-        byte b = this.a;
-        fy4 fy4Var = this.b;
-        switch (b) {
-            case 0:
-                fy4Var.E();
-                break;
-            default:
-                String str = "https://t.me/giftcode/" + fy4Var.h;
-                yk3 yk3Var = new yk3(nf4.j(3, "onlySelect", "dialogsType", true));
-                yk3Var.E2 = new c54(fy4Var, str, (byte) 4);
-                fy4Var.e.presentFragment(yk3Var);
-                ((gy4) fy4Var).r.dismiss();
-                break;
+    @Override // e6b
+    public final boolean a(Exception exc) {
+        this.b.trySetException(exc);
+        return true;
+    }
+
+    @Override // e6b
+    public final boolean b(fb0 fb0Var) {
+        if (fb0Var.b == 4 && !this.a.a(fb0Var)) {
+            String str = fb0Var.c;
+            if (str != null) {
+                this.b.setResult(new wa0(fb0Var.e, fb0Var.f, str));
+                return true;
+            }
+            h7d.j("Null token");
         }
+        return false;
     }
 }

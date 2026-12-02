@@ -1,41 +1,71 @@
 // default package
 
-import android.R;
-import android.content.Context;
-import android.os.Build;
-import android.util.Log;
-import android.util.TypedValue;
-import android.view.ViewConfiguration;
-import java.lang.reflect.Method;
+import android.graphics.Bitmap;
+import android.graphics.Canvas;
+import android.graphics.Paint;
+import android.graphics.Rect;
+import android.os.AsyncTask;
 
-/* compiled from: r8-map-id-f62e236920763c998eb624a0ee24bec0d616b5d14d253ce5ce80e1d3a8d76c43 */
-/* loaded from: classes.dex */
-public abstract class qmc {
-    public static final Method a;
+/* compiled from: r8-map-id-a1fbd2bd6d1f506293aad2a8b3024b9d8b92e90e827b38a0958e3a1a37fff2c9 */
+/* loaded from: classes2.dex */
+public final class qmc extends AsyncTask {
+    public int a = 0;
+    public final /* synthetic */ tmc b;
 
-    static {
-        if (Build.VERSION.SDK_INT == 25) {
-            try {
-                a = ViewConfiguration.class.getDeclaredMethod("getScaledScrollFactor", null);
-            } catch (Exception unused) {
-                Log.i("ViewConfigCompat", "Could not find method getScaledScrollFactor() on ViewConfiguration");
-            }
-        }
+    public qmc(tmc tmcVar) {
+        this.b = tmcVar;
     }
 
-    public static float a(ViewConfiguration viewConfiguration, Context context) {
-        Method method;
-        if (Build.VERSION.SDK_INT >= 25 && (method = a) != null) {
+    @Override // android.os.AsyncTask
+    public final Object doInBackground(Object[] objArr) {
+        Bitmap frameAtTime;
+        tmc tmcVar = this.b;
+        this.a = ((Integer[]) objArr)[0].intValue();
+        Bitmap bitmap = null;
+        if (!isCancelled()) {
             try {
-                return ((Integer) method.invoke(viewConfiguration, null)).intValue();
-            } catch (Exception unused) {
-                Log.i("ViewConfigCompat", "Could not find method getScaledScrollFactor() on ViewConfiguration");
+                frameAtTime = tmcVar.r.getFrameAtTime(tmcVar.y * this.a * 1000, 2);
+            } catch (Exception e) {
+                e = e;
+            }
+            try {
+                if (!isCancelled()) {
+                    if (frameAtTime == null) {
+                        return frameAtTime;
+                    }
+                    Bitmap createBitmap = Bitmap.createBitmap(tmcVar.E, tmcVar.F, frameAtTime.getConfig());
+                    Canvas canvas = new Canvas(createBitmap);
+                    float max = Math.max(tmcVar.E / frameAtTime.getWidth(), tmcVar.F / frameAtTime.getHeight());
+                    int width = (int) (frameAtTime.getWidth() * max);
+                    int height = (int) (frameAtTime.getHeight() * max);
+                    canvas.drawBitmap(frameAtTime, new Rect(0, 0, frameAtTime.getWidth(), frameAtTime.getHeight()), new Rect((tmcVar.E - width) / 2, (tmcVar.F - height) / 2, width, height), (Paint) null);
+                    frameAtTime.recycle();
+                    return createBitmap;
+                }
+            } catch (Exception e2) {
+                e = e2;
+                bitmap = frameAtTime;
+                ve4.g(e, true);
+                return bitmap;
             }
         }
-        TypedValue typedValue = new TypedValue();
-        if (context.getTheme().resolveAttribute(R.attr.listPreferredItemHeight, typedValue, true)) {
-            return typedValue.getDimension(context.getResources().getDisplayMetrics());
+        return null;
+    }
+
+    @Override // android.os.AsyncTask
+    public final void onPostExecute(Object obj) {
+        Bitmap bitmap = (Bitmap) obj;
+        if (isCancelled()) {
+            return;
         }
-        return 0.0f;
+        tmc tmcVar = this.b;
+        tmcVar.w.add(bitmap);
+        tmcVar.invalidate();
+        int i = this.a;
+        if (i < tmcVar.G) {
+            tmcVar.b(i + 1);
+        } else {
+            tmcVar.P = true;
+        }
     }
 }

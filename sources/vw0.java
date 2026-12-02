@@ -1,51 +1,59 @@
 // default package
 
-import android.animation.ValueAnimator;
-import org.telegram.ui.ActionBar.a;
+import org.telegram.ui.PasscodeActivity;
 
-/* compiled from: r8-map-id-f62e236920763c998eb624a0ee24bec0d616b5d14d253ce5ce80e1d3a8d76c43 */
-/* loaded from: classes3.dex */
-public final class vw0 implements ValueAnimator.AnimatorUpdateListener {
-    public final /* synthetic */ boolean a;
-    public final /* synthetic */ float b;
-    public final /* synthetic */ float c;
-    public final /* synthetic */ float d;
-    public final /* synthetic */ float e;
-    public final /* synthetic */ ix0 f;
+/* compiled from: r8-map-id-a1fbd2bd6d1f506293aad2a8b3024b9d8b92e90e827b38a0958e3a1a37fff2c9 */
+/* loaded from: classes2.dex */
+public final /* synthetic */ class vw0 implements osa {
+    public final /* synthetic */ byte a;
+    public final /* synthetic */ Object b;
 
-    public vw0(ix0 ix0Var, boolean z, float f, float f2, float f3, float f4) {
-        this.f = ix0Var;
-        this.a = z;
-        this.b = f;
-        this.c = f2;
-        this.d = f3;
-        this.e = f4;
+    public /* synthetic */ vw0(Object obj, byte b) {
+        this.a = b;
+        this.b = obj;
     }
 
-    @Override // android.animation.ValueAnimator.AnimatorUpdateListener
-    public final void onAnimationUpdate(ValueAnimator valueAnimator) {
-        ix0 ix0Var = this.f;
-        ax0 ax0Var = ix0Var.E;
-        fx0 fx0Var = ix0Var.Y;
-        zw0 zw0Var = ix0Var.x;
-        float floatValue = ((Float) valueAnimator.getAnimatedValue()).floatValue();
-        ix0Var.i0 = floatValue;
-        if (!this.a) {
-            floatValue = 1.0f - floatValue;
+    @Override // osa
+    public final void M(int i, boolean z) {
+        gl6 gl6Var;
+        l38 l38Var;
+        byte b = this.a;
+        Object obj = this.b;
+        switch (b) {
+            case 0:
+                lx0 lx0Var = ((ux0) obj).x;
+                if (i > ol.M(20.0f)) {
+                    lx0Var.d(lx0Var.getTopActionBarOffsetY() + (-lx0Var.getOffsetY()));
+                    break;
+                }
+                break;
+            case 1:
+                sl6 sl6Var = (sl6) obj;
+                if (i > ol.M(20.0f) && sl6Var.s1()) {
+                    ol.u1(sl6Var.fragmentView);
+                }
+                if (i <= ol.M(20.0f) && (gl6Var = sl6Var.U) != null) {
+                    gl6Var.run();
+                    sl6Var.U = null;
+                    break;
+                }
+                break;
+            case 2:
+                PasscodeActivity passcodeActivity = (PasscodeActivity) obj;
+                if (i >= ol.M(20.0f) && (l38Var = passcodeActivity.U) != null) {
+                    l38Var.run();
+                    passcodeActivity.U = null;
+                    break;
+                }
+                break;
+            default:
+                f1d f1dVar = (f1d) obj;
+                if (i <= ol.M(20.0f)) {
+                    i = 0;
+                }
+                f1dVar.n = i;
+                f1dVar.onInsets(f1dVar.r, f1dVar.s, f1dVar.w, f1dVar.x);
+                break;
         }
-        ix0Var.h0 = floatValue;
-        fx0Var.setAlpha(1.0f - floatValue);
-        fx0Var.setTranslationY((-a.getCurrentActionBarHeight()) * ix0Var.h0);
-        float f = this.b;
-        float f2 = ix0Var.i0;
-        float f3 = this.c;
-        zw0Var.setTranslationY(gl.S1(f, f3, f2));
-        zw0Var.setTranslationX(gl.S1(this.d, 0.0f, ix0Var.i0));
-        ix0Var.n0.setTranslationX(gl.S1(this.e, 0.0f, ix0Var.i0));
-        ix0Var.o0.setAlpha(ix0Var.h0);
-        ix0Var.f.invalidate();
-        ax0Var.setViewPortHeightOffset(zw0Var.getTranslationY() - f3);
-        ax0Var.l(false, false);
-        ix0Var.H();
     }
 }

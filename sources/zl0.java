@@ -1,104 +1,126 @@
 // default package
 
-/* compiled from: r8-map-id-f62e236920763c998eb624a0ee24bec0d616b5d14d253ce5ce80e1d3a8d76c43 */
+import android.graphics.Color;
+import org.telegram.tgnet.TLObject;
+
+/* compiled from: r8-map-id-a1fbd2bd6d1f506293aad2a8b3024b9d8b92e90e827b38a0958e3a1a37fff2c9 */
 /* loaded from: classes2.dex */
-public class zl0 implements ml0 {
-    public final atb a;
-    public yl0 b;
-    public yl0 c;
-    public yl0 d;
-    public yl0 e;
-    public float f;
-    public float h;
-    public float n;
-    public float r;
+public class zl0 implements yl0 {
+    public final stb a;
+    public final int b;
+    public final float c;
+    public int d;
+    public int e;
+    public int f;
+    public int h;
+    public int n;
+    public int r;
 
-    public zl0(atb atbVar) {
-        this.a = atbVar;
-        float O = gl.O(1.0f);
-        float O2 = gl.O(0.33333334f);
-        this.n = O;
-        this.r = O2;
-        float O3 = gl.O(1.0f);
-        float O4 = gl.O(0.6666667f);
-        this.f = O3;
-        this.h = O4;
+    public zl0(stb stbVar, int i, float f) {
+        this.n = -1;
+        this.r = vub.b;
+        this.a = stbVar;
+        this.b = i;
+        this.c = f;
+        d();
     }
 
-    @Override // ml0
-    public final int K1() {
-        return a(this.e);
+    @Override // yl0
+    public final float B0() {
+        if (b()) {
+            return ol.O(2.25f);
+        }
+        return -1.0f;
     }
 
-    @Override // ml0
+    @Override // yl0
+    public int Q1() {
+        a();
+        return this.d;
+    }
+
+    @Override // yl0
     public int V() {
-        return a(this.c);
-    }
-
-    public final int a(yl0 yl0Var) {
-        boolean z = false;
-        if (yl0Var == null) {
-            return 0;
+        a();
+        if (!b() || Color.alpha(xtb.v0(this.n, this.a)) == 0) {
+            return this.f;
         }
-        atb atbVar = this.a;
-        if ((atbVar instanceof d73) || (atbVar == null ? etb.I.o() : atbVar.b())) {
-            z = true;
-        }
-        return yl0Var.m(atbVar, z);
-    }
-
-    public float b() {
-        return this.r;
-    }
-
-    public float c() {
-        return this.n;
-    }
-
-    public final void d(int i, int i2) {
-        this.b = new xl0(i2, i, (byte) 0);
-    }
-
-    public final void e(int i, int i2) {
-        this.d = new xl0(i2, i, (byte) 0);
-    }
-
-    public final void f(int i, int i2) {
-        this.c = new xl0(i2, i, (byte) 0);
-    }
-
-    @Override // ml0
-    public int g0() {
         return 0;
     }
 
-    @Override // ml0
-    public float g1() {
-        return 0.0f;
+    public final void a() {
+        if (this.r != vub.b) {
+            d();
+        }
     }
 
-    @Override // ml0
-    public int h1() {
+    public final boolean b() {
+        return this.n >= 0 && xtb.g1(this.a);
+    }
+
+    public boolean c() {
+        return ol.B(xtb.v0(this.b, this.a)) < 0.721f;
+    }
+
+    public final void d() {
+        this.r = vub.b;
+        this.d = xtb.p1(this.c, xtb.v0(this.b, this.a));
+        if (c()) {
+            this.f = 687865855;
+            this.h = 352321535;
+            this.e = 0;
+        } else {
+            this.f = -1;
+            this.h = -1;
+            this.e = TLObject.FLAG_29;
+        }
+    }
+
+    @Override // yl0
+    public final int m0() {
+        if (b()) {
+            return xtb.v0(this.n, this.a);
+        }
         return 0;
     }
 
-    @Override // ml0
-    public int r1() {
-        return a(this.b);
+    @Override // yl0
+    public final float m1() {
+        return ol.O(0.6f);
     }
 
-    @Override // ml0
-    public int u0() {
-        return a(this.d);
+    @Override // yl0
+    public final int p1() {
+        if (b()) {
+            return xtb.v0(xtb.ya, this.a);
+        }
+        return 0;
     }
 
-    @Override // ml0
-    public final float w0() {
+    @Override // yl0
+    public int v0() {
+        a();
+        if (!b() || Color.alpha(xtb.v0(this.n, this.a)) == 0) {
+            return this.h;
+        }
+        return 0;
+    }
+
+    @Override // yl0
+    public final float x0() {
+        if (b()) {
+            return ol.O(1.0f);
+        }
         return -1.0f;
     }
 
-    @Override // ml0
-    public final float y0() {
-        return -1.0f;
+    @Override // yl0
+    public int x1() {
+        a();
+        return b() ? xtb.v0(xtb.xa, this.a) : this.e;
+    }
+
+    public zl0(int i, stb stbVar) {
+        this(stbVar, i, gc6.e(262144) ? 0.85f : 0.76f);
     }
 }

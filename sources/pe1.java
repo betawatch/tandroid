@@ -1,23 +1,28 @@
 // default package
 
-/* compiled from: r8-map-id-f62e236920763c998eb624a0ee24bec0d616b5d14d253ce5ce80e1d3a8d76c43 */
-/* loaded from: classes.dex */
-public final class pe1 extends rjb implements Comparable {
-    public long s;
+import android.database.ContentObserver;
+import android.os.Handler;
 
-    @Override // java.lang.Comparable
-    public final int compareTo(Object obj) {
-        pe1 pe1Var = (pe1) obj;
-        if (isEndOfStream() != pe1Var.isEndOfStream()) {
-            return isEndOfStream() ? 1 : -1;
+/* compiled from: r8-map-id-a1fbd2bd6d1f506293aad2a8b3024b9d8b92e90e827b38a0958e3a1a37fff2c9 */
+/* loaded from: classes.dex */
+public final class pe1 extends ContentObserver {
+    public final /* synthetic */ byte a;
+
+    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
+    public /* synthetic */ pe1(Handler handler, byte b) {
+        super(handler);
+        this.a = b;
+    }
+
+    @Override // android.database.ContentObserver
+    public final void onChange(boolean z) {
+        switch (this.a) {
+            case 0:
+                so.C(so.g());
+                break;
+            default:
+                ysf.e.set(true);
+                break;
         }
-        long j = this.e - pe1Var.e;
-        if (j == 0) {
-            j = this.s - pe1Var.s;
-            if (j == 0) {
-                return 0;
-            }
-        }
-        return j > 0 ? 1 : -1;
     }
 }

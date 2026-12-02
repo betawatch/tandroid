@@ -1,38 +1,51 @@
 // default package
 
-import android.content.DialogInterface;
-import org.telegram.ui.Components.EditTextBoldCursor;
+import android.util.SparseIntArray;
+import org.telegram.messenger.a;
+import org.telegram.tgnet.ConnectionsManager;
 
-/* compiled from: r8-map-id-f62e236920763c998eb624a0ee24bec0d616b5d14d253ce5ce80e1d3a8d76c43 */
-/* loaded from: classes2.dex */
-public final /* synthetic */ class cg4 implements DialogInterface.OnShowListener {
+/* compiled from: r8-map-id-a1fbd2bd6d1f506293aad2a8b3024b9d8b92e90e827b38a0958e3a1a37fff2c9 */
+/* loaded from: classes.dex */
+public final /* synthetic */ class cg4 implements Runnable {
     public final /* synthetic */ byte a;
-    public final /* synthetic */ EditTextBoldCursor b;
+    public final /* synthetic */ gg4 b;
 
-    public /* synthetic */ cg4(EditTextBoldCursor editTextBoldCursor, byte b) {
+    public /* synthetic */ cg4(gg4 gg4Var, byte b) {
         this.a = b;
-        this.b = editTextBoldCursor;
+        this.b = gg4Var;
     }
 
-    @Override // android.content.DialogInterface.OnShowListener
-    public final void onShow(DialogInterface dialogInterface) {
+    @Override // java.lang.Runnable
+    public final void run() {
         byte b = this.a;
-        EditTextBoldCursor editTextBoldCursor = this.b;
+        int i = 0;
+        gg4 gg4Var = this.b;
         switch (b) {
             case 0:
-                gl.d3(new l(editTextBoldCursor, (byte) 1));
+                gg4Var.L = a.b.getSharedPreferences("uploadinfo", 0);
+                gg4Var.i = a.p();
+                if (d21.a) {
+                    ve4.b("start upload on slow network = " + gg4Var.i);
+                }
+                int i2 = gg4Var.i ? 1 : 8;
+                while (i < i2) {
+                    gg4Var.d();
+                    i++;
+                }
+                gg4Var.e();
                 break;
             case 1:
-                editTextBoldCursor.requestFocus();
-                gl.F3(editTextBoldCursor);
-                editTextBoldCursor.setSelection(0, editTextBoldCursor.length());
+                SparseIntArray sparseIntArray = gg4Var.p;
+                while (i < sparseIntArray.size()) {
+                    ConnectionsManager.getInstance(gg4Var.a).cancelRequest(sparseIntArray.valueAt(i), true);
+                    i++;
+                }
                 break;
             case 2:
-                editTextBoldCursor.requestFocus();
-                gl.F3(editTextBoldCursor);
+                gg4Var.q.clear();
                 break;
             default:
-                gl.d3(new l(editTextBoldCursor, (byte) 7));
+                gg4Var.e();
                 break;
         }
     }

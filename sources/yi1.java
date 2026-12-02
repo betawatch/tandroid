@@ -1,106 +1,48 @@
 // default package
 
-import java.nio.ByteBuffer;
-import java.nio.ByteOrder;
+/* compiled from: r8-map-id-a1fbd2bd6d1f506293aad2a8b3024b9d8b92e90e827b38a0958e3a1a37fff2c9 */
+/* loaded from: classes2.dex */
+public final /* synthetic */ class yi1 implements Runnable {
+    public final /* synthetic */ byte a;
+    public final /* synthetic */ hj1 b;
 
-/* compiled from: r8-map-id-f62e236920763c998eb624a0ee24bec0d616b5d14d253ce5ce80e1d3a8d76c43 */
-/* loaded from: classes.dex */
-public final class yi1 extends of0 {
-    public kr5 i;
-    public kr5 j;
+    public /* synthetic */ yi1(hj1 hj1Var, byte b) {
+        this.a = b;
+        this.b = hj1Var;
+    }
 
-    @Override // z20
-    public final void d(ByteBuffer byteBuffer) {
-        kr5 kr5Var = this.j;
-        kr5Var.getClass();
-        int position = byteBuffer.position();
-        int limit = byteBuffer.limit();
-        ByteBuffer l = l(((limit - position) / this.b.d) * this.c.d);
-        while (position < limit) {
-            for (int i = 0; i < kr5Var.b; i++) {
-                int u = (mhc.u(this.b.c) * kr5Var.b(i)) + position;
-                int i2 = this.b.c;
-                if (i2 != 2) {
-                    if (i2 != 3) {
-                        if (i2 != 4) {
-                            if (i2 != 21) {
-                                if (i2 != 22) {
-                                    if (i2 != 268435456) {
-                                        if (i2 != 1342177280) {
-                                            if (i2 != 1610612736) {
-                                                if (i2 != 1879048192) {
-                                                    if (i2 != 1895825408) {
-                                                        if (i2 != 1912602624) {
-                                                            u5d.g(this.b.c, "Unexpected encoding: ");
-                                                            return;
-                                                        }
-                                                    }
-                                                }
-                                                l.putDouble(byteBuffer.getDouble(u));
-                                            }
-                                        }
-                                    }
-                                }
-                                l.putInt(byteBuffer.getInt(u));
-                            }
-                            ByteOrder order = byteBuffer.order();
-                            ByteOrder byteOrder = ByteOrder.BIG_ENDIAN;
-                            byte b = byteBuffer.get(order == byteOrder ? u : u + 2);
-                            byte b2 = byteBuffer.get(u + 1);
-                            if (byteBuffer.order() == byteOrder) {
-                                u += 2;
-                            }
-                            int i3 = ((((b << 24) & (-16777216)) | ((b2 << 16) & 16711680)) | ((byteBuffer.get(u) << 8) & 65280)) >> 8;
-                            y1f.h(((-16777216) & i3) == 0 || (i3 & (-8388608)) == -8388608, "Value out of range of 24-bit integer: %s", Integer.toHexString(i3));
-                            y1f.f(l.remaining() >= 3);
-                            l.put((byte) (l.order() == byteOrder ? (i3 & 16711680) >> 16 : i3 & or7.d4)).put((byte) ((65280 & i3) >> 8)).put((byte) (l.order() == byteOrder ? i3 & or7.d4 : (i3 & 16711680) >> 16));
-                        }
-                        l.putFloat(byteBuffer.getFloat(u));
-                    } else {
-                        l.put(byteBuffer.get(u));
-                    }
+    @Override // java.lang.Runnable
+    public final void run() {
+        byte b = this.a;
+        hj1 hj1Var = this.b;
+        switch (b) {
+            case 0:
+                hj1Var.m0(true);
+                break;
+            case 1:
+                hj1Var.l0 = true;
+                hj1Var.n0();
+                break;
+            case 2:
+                hj1Var.E = null;
+                hj1Var.F = null;
+                hj1Var.n0 = null;
+                hj1Var.o0 = null;
+                hj1Var.q0 = null;
+                hj1Var.p0 = null;
+                hj1Var.r0 = 0.0d;
+                hj1Var.j0(false, true);
+                hj1Var.f.n(null, null, hj1Var.w, null);
+                hj1Var.n.setAnimation(hj1Var.L);
+                hj1Var.L.H(0);
+                break;
+            default:
+                hj1Var.l0 = true;
+                if (hj1Var.y.length() > 0) {
+                    hj1Var.e0(hj1Var.y.getText().toString());
                 }
-                l.putShort(byteBuffer.getShort(u));
-            }
-            position += this.b.d;
+                hj1Var.n0();
+                break;
         }
-        byteBuffer.position(limit);
-        l.flip();
-    }
-
-    @Override // of0
-    public final v20 h(v20 v20Var) {
-        int i = v20Var.c;
-        kr5 kr5Var = this.i;
-        if (kr5Var == null) {
-            return v20.e;
-        }
-        int i2 = v20Var.b;
-        if (!mhc.N(i)) {
-            throw new y20(v20Var);
-        }
-        int i3 = kr5Var.b;
-        boolean z = i2 != i3;
-        int i4 = 0;
-        while (i4 < i3) {
-            int b = kr5Var.b(i4);
-            if (b >= i2) {
-                throw new y20("Channel map (" + kr5Var + ") trying to access non-existent input channel.", v20Var);
-            }
-            z |= b != i4;
-            i4++;
-        }
-        return z ? new v20(v20Var.a, i3, i) : v20.e;
-    }
-
-    @Override // of0
-    public final void i() {
-        this.j = this.i;
-    }
-
-    @Override // of0
-    public final void k() {
-        this.j = null;
-        this.i = null;
     }
 }

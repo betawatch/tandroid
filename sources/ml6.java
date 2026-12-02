@@ -1,22 +1,88 @@
 // default package
 
-import android.os.Parcel;
-import android.os.Parcelable;
+import com.google.android.gms.tasks.OnFailureListener;
+import com.google.android.gms.tasks.OnSuccessListener;
+import java.util.concurrent.CancellationException;
+import org.telegram.tgnet.ConnectionsManager;
+import org.telegram.tgnet.TLRPC;
+import org.telegram.tgnet.tl.TL_account;
+import org.telegram.ui.ActionBar.e;
 
-/* compiled from: r8-map-id-f62e236920763c998eb624a0ee24bec0d616b5d14d253ce5ce80e1d3a8d76c43 */
-/* loaded from: classes.dex */
-public final class ml6 extends c4 {
-    public static final Parcelable.Creator<ml6> CREATOR = new ase((byte) 10);
-    public String a;
-    public nl6 b;
-    public twb c;
+/* compiled from: r8-map-id-a1fbd2bd6d1f506293aad2a8b3024b9d8b92e90e827b38a0958e3a1a37fff2c9 */
+/* loaded from: classes2.dex */
+public final /* synthetic */ class ml6 implements g03, OnSuccessListener, OnFailureListener {
+    public final /* synthetic */ rl6 a;
 
-    @Override // android.os.Parcelable
-    public final void writeToParcel(Parcel parcel, int i) {
-        int r = y3f.r(parcel, 20293);
-        y3f.l(parcel, 2, this.a);
-        y3f.k(parcel, 3, this.b, i);
-        y3f.k(parcel, 5, this.c, i);
-        y3f.s(parcel, r);
+    public /* synthetic */ ml6(rl6 rl6Var) {
+        this.a = rl6Var;
+    }
+
+    @Override // g03
+    public final void k(d03 d03Var) {
+        rl6 rl6Var = this.a;
+        rl6Var.L = true;
+        String str = d03Var.c;
+        rl6Var.a.setText(str);
+        rl6Var.u(str, d03Var);
+        rl6Var.G = d03Var;
+        rl6Var.F = (byte) 0;
+        rl6Var.L = false;
+        zg7.e1().edit().putString("phone_code_last_matched_" + d03Var.c, d03Var.d).apply();
+        ol.e3(new gl6(rl6Var, (byte) 4), 300L);
+        ol6 ol6Var = rl6Var.b;
+        ol6Var.requestFocus();
+        ol6Var.setSelection(ol6Var.length());
+    }
+
+    @Override // com.google.android.gms.tasks.OnFailureListener
+    public final void onFailure(Exception exc) {
+        int i;
+        rl6 rl6Var = this.a;
+        sl6 sl6Var = rl6Var.h0;
+        if (rl6Var.a0) {
+            return;
+        }
+        byte b = 1;
+        if (exc instanceof ConnectionsManager.RequestException) {
+            String message = exc.getMessage();
+            if (message != null) {
+                if (message.contains("SESSION_PASSWORD_NEEDED")) {
+                    TL_account.getPassword getpassword = new TL_account.getPassword();
+                    i = ((e) sl6Var).currentAccount;
+                    ConnectionsManager.getInstance(i).sendRequest(getpassword, new ll6(rl6Var, b), 10);
+                    return;
+                }
+                boolean z = d21.a;
+                new b41(sl6Var.a0, null).f0(message, false);
+            }
+        } else if (!(exc instanceof CancellationException)) {
+            ve4.g(exc, true);
+        }
+        if (rl6Var.o()) {
+            rl6Var.t(false);
+        }
+    }
+
+    @Override // com.google.android.gms.tasks.OnSuccessListener
+    public final void onSuccess(Object obj) {
+        TLRPC.auth_Authorization auth_authorization = (TLRPC.auth_Authorization) obj;
+        rl6 rl6Var = this.a;
+        sl6 sl6Var = rl6Var.h0;
+        if (rl6Var.a0) {
+            return;
+        }
+        if (auth_authorization instanceof TLRPC.TL_auth_authorizationSignUpRequired) {
+            TLRPC.TL_help_termsOfService tL_help_termsOfService = ((TLRPC.TL_auth_authorizationSignUpRequired) auth_authorization).terms_of_service;
+            if (tL_help_termsOfService != null) {
+                sl6Var.s0 = tL_help_termsOfService;
+            }
+            sl6Var.J1(5, true, wt2.l("fromFirebasePhoneNumberVerification", true), false);
+            return;
+        }
+        if (auth_authorization instanceof TLRPC.TL_auth_authorization) {
+            sl6Var.C1((TLRPC.TL_auth_authorization) auth_authorization, false);
+        } else {
+            rl6Var.t(false);
+        }
     }
 }

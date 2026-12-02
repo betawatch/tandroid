@@ -1,177 +1,103 @@
 // default package
 
-import android.os.Binder;
-import android.os.Bundle;
-import android.os.Trace;
-import android.util.SparseIntArray;
-import j$.util.concurrent.ConcurrentHashMap;
-import java.util.ArrayList;
-import org.telegram.messenger.MediaController;
-import org.telegram.messenger.Utilities;
-import org.telegram.ui.LaunchActivity;
+import android.app.Activity;
+import android.graphics.Canvas;
+import android.text.StaticLayout;
+import android.text.TextUtils;
+import android.view.MotionEvent;
+import android.view.View;
+import java.util.HashSet;
+import org.telegram.tgnet.tl.TL_iv;
+import org.telegram.ui.o;
 
-/* compiled from: r8-map-id-f62e236920763c998eb624a0ee24bec0d616b5d14d253ce5ce80e1d3a8d76c43 */
+/* compiled from: r8-map-id-a1fbd2bd6d1f506293aad2a8b3024b9d8b92e90e827b38a0958e3a1a37fff2c9 */
 /* loaded from: classes2.dex */
-public final class rv implements Runnable {
-    public static final /* synthetic */ rv b = new rv(14);
-    public final /* synthetic */ byte a;
+public final class rv extends View {
+    public final /* synthetic */ sm5 a;
+    public final /* synthetic */ px b;
+    public final /* synthetic */ sv c;
 
-    public rv(jc9 jc9Var, int i) {
-        this.a = (byte) 1;
+    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
+    public rv(sv svVar, Activity activity, sm5 sm5Var, px pxVar) {
+        super(activity);
+        this.c = svVar;
+        this.a = sm5Var;
+        this.b = pxVar;
     }
 
-    @Override // java.lang.Runnable
-    public final void run() {
-        switch (this.a) {
-            case 0:
-            case 1:
-            case 2:
-            case 3:
-            case 4:
-            case 5:
-                return;
-            case 6:
-                ArrayList arrayList = bq3.j;
-                if (arrayList == null || arrayList.isEmpty()) {
-                    bq3.j = null;
-                    return;
-                }
-                ArrayList arrayList2 = bq3.j;
-                bq3.j = null;
-                if (bq3.k == null) {
-                    int max = Math.max(1, Runtime.getRuntime().availableProcessors());
-                    bq3 bq3Var = new bq3();
-                    bq3Var.a = new ArrayList(10);
-                    bq3Var.b = new SparseIntArray();
-                    bq3Var.c = new ArrayList(10);
-                    bq3Var.i = new p1(bq3Var, (byte) 26);
-                    bq3Var.d = max;
-                    bq3Var.f = Utilities.b.nextInt();
-                    bq3.k = bq3Var;
-                }
-                Utilities.e.c(new re(arrayList2, (byte) 4));
-                return;
-            case 7:
-                try {
-                    int i = s6c.a;
-                    Trace.beginSection("EmojiCompat.EmojiCompatInitializer.run");
-                    if (py3.j != null) {
-                        py3.a().c();
-                    }
-                    Trace.endSection();
-                    return;
-                } catch (Throwable th) {
-                    int i2 = s6c.a;
-                    Trace.endSection();
-                    throw th;
-                }
-            case 8:
-                return;
-            case 9:
-                ConcurrentHashMap concurrentHashMap = MediaController.W1;
-                return;
-            case 10:
-                Utilities.b.nextInt();
-                d45[] d45VarArr = vbb.a;
-                or7.f(dgc.t0).k(2, 0);
-                gl.e3(vbb.o, 1000L);
-                LaunchActivity.Q().getFragmentView();
-                return;
-            case 11:
-                etb.j = false;
-                etb.l(false);
-                return;
-            case 12:
-                etb.k = false;
-                etb.l(true);
-                return;
-            case 13:
-                mqc mqcVar = mqc.U;
-                if (mqcVar != null) {
-                    lqc lqcVar = mqcVar.b;
-                    int i3 = lqc.h;
-                    gl.r(lqcVar.f.O);
-                    return;
-                }
-                return;
-            case 14:
-            case 15:
-            case 16:
-            case 17:
-            case 18:
-            case 19:
-            case 20:
-            case 21:
-            default:
-                return;
+    @Override // android.view.View
+    public final void onDraw(Canvas canvas) {
+        sv svVar = this.c;
+        if (svVar.c != null) {
+            canvas.save();
+            o.s(this.a, canvas, svVar, 0);
+            svVar.c.d(canvas, this);
+            canvas.restore();
+            svVar.c.s = (int) getX();
+            svVar.c.w = (int) getY();
         }
     }
 
-    public /* synthetic */ rv(v63 v63Var, String str, Bundle bundle, byte b2) {
-        this.a = b2;
+    @Override // android.view.View
+    public final void onMeasure(int i, int i2) {
+        int i3;
+        StaticLayout staticLayout;
+        StaticLayout staticLayout2;
+        sv svVar = this.c;
+        TL_iv.pageBlockPreformatted pageblockpreformatted = svVar.f;
+        int i4 = 1;
+        if (pageblockpreformatted != null) {
+            CharSequence charSequence = svVar.h;
+            px pxVar = this.b;
+            sm5 sm5Var = this.a;
+            if (charSequence == null) {
+                TL_iv.RichText richText = pageblockpreformatted.text;
+                int M = ol.M(5000.0f);
+                HashSet hashSet = o.d1;
+                CharSequence z = o.z(sm5Var, pxVar.F, this, richText, richText, pageblockpreformatted, M);
+                svVar.h = z;
+                TL_iv.pageBlockPreformatted pageblockpreformatted2 = svVar.f;
+                boolean z2 = pageblockpreformatted2.diff;
+                String str = pageblockpreformatted2.language;
+                if (z2) {
+                    svVar.h = svVar.a(z, str);
+                } else if (!TextUtils.isEmpty(str)) {
+                    svVar.h = cm2.b(svVar.h, svVar.f.language);
+                }
+            }
+            nw m = o.m(sm5Var, this, svVar.h, null, ol.M(5000.0f), 0, svVar.f, pxVar);
+            svVar.c = m;
+            if (m != null) {
+                i3 = m.d.getHeight();
+                int lineCount = svVar.c.d.getLineCount();
+                int i5 = 1;
+                for (int i6 = 0; i6 < lineCount; i6++) {
+                    i5 = Math.max((int) Math.ceil(svVar.c.d.getLineWidth(i6)), i5);
+                }
+                if (svVar.f.diff && (staticLayout2 = svVar.c.d) != null) {
+                    i5 = Math.max((int) Math.ceil(staticLayout2.getPaint().measureText("m") * svVar.f.diffColumns), i5);
+                }
+                svVar.r = 0;
+                if (svVar.f.continuesNext && (staticLayout = svVar.c.d) != null && staticLayout.getLineCount() > 1) {
+                    StaticLayout staticLayout3 = svVar.c.d;
+                    int lineCount2 = staticLayout3.getLineCount() - 1;
+                    int max = Math.max(0, (staticLayout3.getLineBottom(0) - staticLayout3.getLineTop(0)) - (staticLayout3.getLineBottom(lineCount2) - staticLayout3.getLineTop(lineCount2)));
+                    svVar.r = max;
+                    i3 += max;
+                }
+                i4 = i5;
+            } else {
+                i3 = 0;
+            }
+        } else {
+            i3 = 1;
+        }
+        setMeasuredDimension(ol.M(32.0f) + i4, i3);
     }
 
-    public /* synthetic */ rv(Binder binder, Object obj, byte b2) {
-        this.a = b2;
-    }
-
-    public /* synthetic */ rv(Object obj, byte b2) {
-        this.a = b2;
-    }
-
-    public /* synthetic */ rv(byte b2) {
-        this.a = b2;
-    }
-
-    public rv(v63 v63Var, int i, Bundle bundle) {
-        this.a = (byte) 2;
-    }
-
-    private final void a() {
-    }
-
-    private final void b() {
-    }
-
-    private final void c() {
-    }
-
-    private final void d() {
-    }
-
-    private final void e() {
-    }
-
-    private final void f() {
-    }
-
-    private final void g() {
-    }
-
-    private final /* synthetic */ void h() {
-    }
-
-    private final void i() {
-    }
-
-    private final void j() {
-    }
-
-    private final void k() {
-    }
-
-    private final void l() {
-    }
-
-    private final void m() {
-    }
-
-    private final void n() {
-    }
-
-    private final void o() {
-    }
-
-    private final void p() {
+    @Override // android.view.View
+    public final boolean onTouchEvent(MotionEvent motionEvent) {
+        sv svVar = this.c;
+        return o.i(this.a, this.b, motionEvent, svVar, svVar.c, 0, 0) || super.onTouchEvent(motionEvent);
     }
 }

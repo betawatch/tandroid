@@ -1,32 +1,49 @@
 // default package
 
-import android.os.Build;
-import java.util.HashSet;
+import android.graphics.Paint;
+import android.graphics.drawable.Drawable;
+import android.graphics.drawable.ShapeDrawable;
 
-/* compiled from: r8-map-id-f62e236920763c998eb624a0ee24bec0d616b5d14d253ce5ce80e1d3a8d76c43 */
-/* loaded from: classes.dex */
-public abstract class co {
-    public static final HashSet c = new HashSet();
-    public final String a;
-    public final String b;
+/* compiled from: r8-map-id-a1fbd2bd6d1f506293aad2a8b3024b9d8b92e90e827b38a0958e3a1a37fff2c9 */
+/* loaded from: classes2.dex */
+public final class co extends eo {
+    public final /* synthetic */ byte b;
 
-    public co(String str, String str2) {
-        this.a = str;
-        this.b = str2;
-        c.add(this);
+    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
+    public /* synthetic */ co(String str, byte b) {
+        super(str, (byte) 1);
+        this.b = b;
     }
 
-    public boolean a() {
-        return Build.VERSION.SDK_INT >= 33;
-    }
-
-    public boolean b() {
-        HashSet hashSet = ao.a;
-        String str = this.b;
-        if (hashSet.contains(str)) {
-            return true;
+    @Override // eo
+    public final void a(int i, Object obj) {
+        switch (this.b) {
+            case 0:
+                ((Paint) obj).setAlpha(i);
+                break;
+            case 1:
+                ((Paint) obj).setColor(i);
+                break;
+            case 2:
+                ((Drawable) obj).setAlpha(i);
+                break;
+            default:
+                ((ShapeDrawable) obj).getPaint().setAlpha(i);
+                break;
         }
-        String str2 = Build.TYPE;
-        return ("eng".equals(str2) || "userdebug".equals(str2)) && hashSet.contains(str.concat(":dev"));
+    }
+
+    @Override // android.util.Property
+    public final Object get(Object obj) {
+        switch (this.b) {
+            case 0:
+                return Integer.valueOf(((Paint) obj).getAlpha());
+            case 1:
+                return Integer.valueOf(((Paint) obj).getColor());
+            case 2:
+                return Integer.valueOf(((Drawable) obj).getAlpha());
+            default:
+                return Integer.valueOf(((ShapeDrawable) obj).getPaint().getAlpha());
+        }
     }
 }

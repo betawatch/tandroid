@@ -1,151 +1,141 @@
 // default package
 
-import android.graphics.Bitmap;
+import android.content.Context;
+import android.graphics.Canvas;
+import android.graphics.Path;
+import android.graphics.RectF;
+import android.view.MotionEvent;
 import android.view.View;
-import android.view.animation.BaseInterpolator;
-import java.util.ArrayList;
-import java.util.Arrays;
-import org.telegram.tgnet.ConnectionsManager;
+import android.view.ViewGroup;
 
-/* compiled from: r8-map-id-f62e236920763c998eb624a0ee24bec0d616b5d14d253ce5ce80e1d3a8d76c43 */
-/* loaded from: classes.dex */
-public final class ioc implements yof {
-    public long a;
-    public boolean b;
-    public final Object c;
-    public Object d;
-    public Object e;
-    public final Object f;
+/* compiled from: r8-map-id-a1fbd2bd6d1f506293aad2a8b3024b9d8b92e90e827b38a0958e3a1a37fff2c9 */
+/* loaded from: classes2.dex */
+public final class ioc extends woc {
+    public boolean W;
+    private final Path a0;
+    public final /* synthetic */ joc b0;
 
-    public ioc() {
-        this.a = -1L;
-        this.f = new hoc(this);
-        this.c = new ArrayList();
+    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
+    public ioc(joc jocVar, Context context) {
+        super(context, null);
+        this.b0 = jocVar;
+        this.a0 = new Path();
     }
 
-    public final void a() {
-        if (this.b) {
-            ArrayList arrayList = (ArrayList) this.c;
-            int size = arrayList.size();
-            int i = 0;
-            while (i < size) {
-                Object obj = arrayList.get(i);
-                i++;
-                ((goc) obj).b();
-            }
-            this.b = false;
+    @Override // woc
+    public final boolean d(MotionEvent motionEvent) {
+        Object c0 = ((fn6) this.b0).c0();
+        if (c0 instanceof en6) {
+            return ((en6) c0).X(motionEvent, false);
+        }
+        return false;
+    }
+
+    @Override // android.view.ViewGroup, android.view.View
+    public final void dispatchDraw(Canvas canvas) {
+        if (this.W) {
+            this.a0.rewind();
+            float O = ol.O(24.0f);
+            RectF rectF = ol.P;
+            rectF.set(0.0f, ol.m, getWidth(), getHeight());
+            this.a0.addRoundRect(rectF, O, O, Path.Direction.CW);
+            canvas.save();
+            canvas.clipPath(this.a0);
+        }
+        super.dispatchDraw(canvas);
+        if (this.W) {
+            canvas.restore();
         }
     }
 
-    public final void b() {
-        View view;
-        if (this.b) {
+    @Override // woc
+    public final boolean g(MotionEvent motionEvent) {
+        Object c0 = ((fn6) this.b0).c0();
+        if (c0 instanceof en6) {
+            return ((en6) c0).X(motionEvent, true);
+        }
+        return false;
+    }
+
+    @Override // woc
+    public float getAvailableTranslationX() {
+        return getMeasuredWidth();
+    }
+
+    @Override // woc
+    public long getManualScrollDuration() {
+        return 320L;
+    }
+
+    @Override // android.widget.FrameLayout, android.view.ViewGroup, android.view.View
+    public final void onLayout(boolean z, int i, int i2, int i3, int i4) {
+        super.onLayout(z, i, i2, i3, i4);
+    }
+
+    @Override // woc
+    public final void r(View view, View view2, int i, int i2) {
+        this.b0.Z();
+    }
+
+    @Override // android.view.View
+    public void setLayoutParams(ViewGroup.LayoutParams layoutParams) {
+        super.setLayoutParams(layoutParams);
+    }
+
+    public void setTabletLayout(boolean z) {
+        if (this.W == z) {
             return;
         }
-        ArrayList arrayList = (ArrayList) this.c;
-        int size = arrayList.size();
-        int i = 0;
-        while (i < size) {
-            Object obj = arrayList.get(i);
-            i++;
-            goc gocVar = (goc) obj;
-            long j = this.a;
-            if (j >= 0) {
-                gocVar.c(j);
-            }
-            BaseInterpolator baseInterpolator = (BaseInterpolator) this.d;
-            if (baseInterpolator != null && (view = (View) gocVar.a.get()) != null) {
-                view.animate().setInterpolator(baseInterpolator);
-            }
-            if (((koc) this.e) != null) {
-                gocVar.d((hoc) this.f);
-            }
-            View view2 = (View) gocVar.a.get();
-            if (view2 != null) {
-                view2.animate().start();
-            }
-        }
-        this.b = true;
+        this.W = z;
+        invalidate();
     }
 
-    @Override // yof
-    public final px zza() {
-        fxe fxeVar = (fxe) this.c;
-        long j = this.a;
-        vff vffVar = (vff) this.d;
-        boolean z = this.b;
-        it5 it5Var = (it5) this.e;
-        bqf bqfVar = (bqf) this.f;
-        byte b = 21;
-        boolean z2 = false;
-        dn2 dn2Var = new dn2(b, z2);
-        nxd nxdVar = new nxd((byte) 10);
-        nxdVar.b = Long.valueOf(j & Long.MAX_VALUE);
-        nxdVar.c = vffVar;
-        nxdVar.d = Boolean.valueOf(z);
-        dn2Var.b = new jef(nxdVar);
-        fxe.l.getClass();
-        Bitmap bitmap = it5Var.a;
-        x1f.h(bitmap);
-        int allocationByteCount = bitmap.getAllocationByteCount();
-        qob qobVar = new qob(b, z2);
-        qobVar.b = wdf.b;
-        qobVar.c = Integer.valueOf(allocationByteCount & ConnectionsManager.DEFAULT_DATACENTER_ID);
-        dn2Var.c = new zdf(qobVar);
-        dn2Var.d = fxeVar.e.a();
-        if (bqfVar != null) {
-            ArrayList arrayList = bqfVar.d;
-            wjd wjdVar = mkd.f;
-            Object[] array = arrayList.toArray();
-            int length = array.length;
-            waf.a(length, array);
-            dn2Var.f = mkd.m(length, array);
-            ArrayList arrayList2 = bqfVar.a;
-            if (!arrayList2.isEmpty()) {
-                Object[] objArr = new Object[4];
-                int size = arrayList2.size();
-                int i = 0;
-                int i2 = 0;
-                while (i2 < size) {
-                    Object obj = arrayList2.get(i2);
-                    i2++;
-                    zpf zpfVar = (zpf) obj;
-                    e4d e4dVar = new e4d((byte) 20, z2);
-                    e4dVar.b = Integer.valueOf(zpfVar.c & ConnectionsManager.DEFAULT_DATACENTER_ID);
-                    e4dVar.c = Integer.valueOf(zpfVar.d & ConnectionsManager.DEFAULT_DATACENTER_ID);
-                    e4dVar.d = Integer.valueOf(zpfVar.e & ConnectionsManager.DEFAULT_DATACENTER_ID);
-                    e4dVar.e = Integer.valueOf(zpfVar.f & ConnectionsManager.DEFAULT_DATACENTER_ID);
-                    tmf tmfVar = new tmf(e4dVar);
-                    int i3 = i + 1;
-                    int length2 = objArr.length;
-                    if (length2 < i3) {
-                        int i4 = length2 + (length2 >> 1) + 1;
-                        if (i4 < i3) {
-                            i4 = Integer.highestOneBit(i) << 1;
-                        }
-                        if (i4 < 0) {
-                            i4 = Integer.MAX_VALUE;
-                        }
-                        objArr = Arrays.copyOf(objArr, i4);
-                    }
-                    objArr[i] = tmfVar;
-                    i = i3;
-                }
-                dn2Var.e = mkd.m(i, objArr);
+    @Override // woc
+    public final void t() {
+        rl3 rl3Var;
+        joc jocVar = this.b0;
+        fn6 fn6Var = (fn6) jocVar;
+        if (fn6Var.J != null) {
+            fn6Var.u0(fn6Var.c.getCurrentPosition(), true);
+            fn6Var.v0(false, 0.0f);
+        }
+        fn6Var.d0();
+        ioc iocVar = fn6Var.c;
+        if (iocVar != null) {
+            int currentPosition = iocVar.getCurrentPosition();
+            fn6Var.i0(true);
+            if (currentPosition != 3) {
+                fn6Var.b0(3);
+            }
+            Integer num = fn6Var.M;
+            if (num != null && currentPosition == fn6Var.w && (rl3Var = fn6Var.N) != null) {
+                rl3Var.Q4(num.intValue());
+                fn6Var.M = null;
             }
         }
-        df4 df4Var = new df4();
-        df4Var.c = eff.b;
-        df4Var.f = new rlf(dn2Var);
-        return new px(df4Var, 0);
+        if (fn6Var.y) {
+            fn6Var.y = false;
+            ol.d3(new an6(fn6Var, (byte) 6));
+        }
+        jocVar.Z();
     }
 
-    public /* synthetic */ ioc(fxe fxeVar, long j, vff vffVar, boolean z, it5 it5Var, bqf bqfVar) {
-        this.c = fxeVar;
-        this.a = j;
-        this.d = vffVar;
-        this.b = z;
-        this.e = it5Var;
-        this.f = bqfVar;
+    @Override // woc
+    public final void v(boolean z) {
+        joc jocVar = this.b0;
+        fn6 fn6Var = (fn6) jocVar;
+        boolean z2 = !z;
+        if (fn6Var.J != null) {
+            float positionAnimated = fn6Var.c.getPositionAnimated();
+            fn6Var.v0(z2, positionAnimated);
+            if (!z) {
+                fn6Var.u0(Math.round(positionAnimated), true);
+            }
+        }
+        fn6Var.j0();
+        fn6Var.d0();
+        fn6Var.b.invalidate();
+        jocVar.Z();
+        jocVar.checkSystemBarColors();
     }
 }

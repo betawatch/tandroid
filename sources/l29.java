@@ -1,330 +1,411 @@
 // default package
 
-import android.util.SparseArray;
-import java.util.List;
+import android.animation.AnimatorSet;
+import android.animation.ObjectAnimator;
+import android.graphics.Rect;
+import android.location.Location;
+import android.text.TextUtils;
+import android.util.Property;
+import android.view.MotionEvent;
+import android.view.VelocityTracker;
+import android.view.View;
+import android.widget.FrameLayout;
+import android.widget.TextView;
+import java.util.ArrayList;
+import org.telegram.messenger.a;
 import org.telegram.tgnet.TLObject;
+import org.telegram.tgnet.TLRPC;
 
-/* compiled from: r8-map-id-f62e236920763c998eb624a0ee24bec0d616b5d14d253ce5ce80e1d3a8d76c43 */
-/* loaded from: classes.dex */
-public final class l29 implements k94 {
+/* compiled from: r8-map-id-a1fbd2bd6d1f506293aad2a8b3024b9d8b92e90e827b38a0958e3a1a37fff2c9 */
+/* loaded from: classes2.dex */
+public final class l29 extends FrameLayout {
+    public int E;
+    public boolean F;
+    public j63 G;
+    public fv7 H;
+    public fv7 I;
+    public dg6 J;
+    public j29 K;
+    public TextView L;
+    public boolean M;
+    public TLRPC.User N;
+    public int O;
+    public boolean P;
+    public i29 Q;
+    public eg6 R;
+    public VelocityTracker a;
+    public int b;
+    public int c;
+    public int d;
     public boolean e;
     public boolean f;
-    public boolean g;
-    public long h;
-    public bm4 i;
-    public m94 j;
-    public boolean k;
-    public final zxb a = new zxb(0);
-    public final n28 c = new n28(TLObject.FLAG_12);
-    public final SparseArray b = new SparseArray();
-    public final j29 d = new j29((byte) 0);
+    public AnimatorSet h;
+    public Rect n;
+    public boolean r;
+    public AnimatorSet s;
+    public h29 w;
+    public boolean x;
+    public int y;
 
-    /* JADX WARN: Multi-variable type inference failed */
-    /* JADX WARN: Type inference failed for: r2v1 */
-    /* JADX WARN: Type inference failed for: r2v2, types: [boolean, int] */
-    /* JADX WARN: Type inference failed for: r2v4 */
-    /* JADX WARN: Type inference failed for: r2v7 */
-    /* JADX WARN: Type inference failed for: r3v1 */
-    /* JADX WARN: Type inference failed for: r3v2, types: [boolean, int] */
-    /* JADX WARN: Type inference failed for: r3v4 */
-    /* JADX WARN: Type inference failed for: r3v5 */
-    @Override // k94
-    public final int b(l94 l94Var, h21 h21Var) {
-        long j;
-        ?? r3;
-        ?? r2;
-        long j2;
-        jw3 jw3Var;
-        j29 j29Var = this.d;
-        zxb zxbVar = j29Var.b;
-        this.j.getClass();
-        long j3 = ((ic3) l94Var).c;
-        long j4 = -9223372036854775807L;
-        if (j3 != -1 && !j29Var.d) {
-            n28 n28Var = j29Var.c;
-            if (!j29Var.f) {
-                ic3 ic3Var = (ic3) l94Var;
-                long j5 = ic3Var.c;
-                int min = (int) Math.min(20000L, j5);
-                long j6 = j5 - min;
-                if (ic3Var.d != j6) {
-                    h21Var.a = j6;
-                    return 1;
-                }
-                n28Var.K(min);
-                ic3Var.f = 0;
-                ic3Var.d(n28Var.a, 0, min, false);
-                int i = n28Var.b;
-                int i2 = n28Var.c - 4;
-                while (true) {
-                    if (i2 < i) {
-                        break;
-                    }
-                    if (j29.b(i2, n28Var.a) == 442) {
-                        n28Var.N(i2 + 4);
-                        long c = j29.c(n28Var);
-                        if (c != -9223372036854775807L) {
-                            j4 = c;
-                            break;
-                        }
-                    }
-                    i2--;
-                }
-                j29Var.h = j4;
-                j29Var.f = true;
-                return 0;
-            }
-            if (j29Var.h == -9223372036854775807L) {
-                j29Var.a((ic3) l94Var);
-                return 0;
-            }
-            if (j29Var.e) {
-                long j7 = j29Var.g;
-                if (j7 == -9223372036854775807L) {
-                    j29Var.a((ic3) l94Var);
-                    return 0;
-                }
-                j29Var.i = zxbVar.c(j29Var.h) - zxbVar.b(j7);
-                j29Var.a((ic3) l94Var);
-                return 0;
-            }
-            ic3 ic3Var2 = (ic3) l94Var;
-            int min2 = (int) Math.min(20000L, ic3Var2.c);
-            if (ic3Var2.d != 0) {
-                h21Var.a = 0L;
-                return 1;
-            }
-            n28Var.K(min2);
-            ic3Var2.f = 0;
-            ic3Var2.d(n28Var.a, 0, min2, false);
-            int i3 = n28Var.b;
-            int i4 = n28Var.c;
-            while (true) {
-                if (i3 >= i4 - 3) {
-                    break;
-                }
-                if (j29.b(i3, n28Var.a) == 442) {
-                    n28Var.N(i3 + 4);
-                    long c2 = j29.c(n28Var);
-                    if (c2 != -9223372036854775807L) {
-                        j4 = c2;
-                        break;
-                    }
-                }
-                i3++;
-            }
-            j29Var.g = j4;
-            j29Var.e = true;
-            return 0;
+    public final void a() {
+        h29 h29Var = this.w;
+        if (this.r) {
+            return;
         }
-        if (this.k) {
-            j = 0;
-            r3 = 1;
-            r2 = 0;
+        this.r = true;
+        AnimatorSet animatorSet = this.s;
+        if (animatorSet != null) {
+            animatorSet.cancel();
+            this.s = null;
+        }
+        AnimatorSet animatorSet2 = new AnimatorSet();
+        this.s = animatorSet2;
+        animatorSet2.playTogether(ObjectAnimator.ofFloat(h29Var, (Property<h29, Float>) View.TRANSLATION_Y, ol.M(10.0f) + h29Var.getMeasuredHeight()));
+        if (this.F) {
+            float measuredHeight = h29Var.getMeasuredHeight();
+            this.s.setDuration(Math.max(60, (int) (((measuredHeight - h29Var.getTranslationY()) * 250.0f) / measuredHeight)));
+            this.F = false;
         } else {
-            this.k = true;
-            long j8 = j29Var.i;
-            if (j8 != -9223372036854775807L) {
-                j = 0;
-                r3 = 1;
-                r2 = 0;
-                bm4 bm4Var = new bm4(new nge(), new jl4(zxbVar), j8, 1 + j8, 0L, j3, 188L, 1000);
-                this.i = bm4Var;
-                this.j.f0(bm4Var.a);
-            } else {
-                r3 = 1;
-                r2 = 0;
-                j = 0;
-                this.j.f0(new ad0(j8));
-            }
+            this.s.setDuration(250L);
         }
-        bm4 bm4Var2 = this.i;
-        if (bm4Var2 != null && bm4Var2.c != null) {
-            return bm4Var2.a((ic3) l94Var, h21Var);
-        }
-        ic3 ic3Var3 = (ic3) l94Var;
-        ic3Var3.f = r2;
-        long e = j3 != -1 ? j3 - ic3Var3.e() : -1L;
-        if (e != -1 && e < 4) {
-            g();
-            return -1;
-        }
-        n28 n28Var2 = this.c;
-        if (!ic3Var3.d(n28Var2.a, r2, 4, r3)) {
-            g();
-            return -1;
-        }
-        n28Var2.N(r2);
-        int m = n28Var2.m();
-        if (m == 441) {
-            g();
-            return -1;
-        }
-        if (m == 442) {
-            ic3Var3.d(n28Var2.a, r2, 10, r2);
-            n28Var2.N(9);
-            ic3Var3.l((n28Var2.A() & 7) + 14, r2);
-            return r2;
-        }
-        if (m == 443) {
-            ic3Var3.d(n28Var2.a, r2, 2, r2);
-            n28Var2.N(r2);
-            ic3Var3.l(n28Var2.H() + 6, r2);
-            return r2;
-        }
-        if (((m & (-256)) >> 8) != r3) {
-            ic3Var3.l(r3, r2);
-            return r2;
-        }
-        int i5 = m & or7.d4;
-        SparseArray sparseArray = this.b;
-        k29 k29Var = (k29) sparseArray.get(i5);
-        if (!this.e) {
-            if (k29Var == null) {
-                if (i5 == 189) {
-                    jw3Var = new g4("video/mp2p");
-                    this.f = r3;
-                    this.h = ic3Var3.d;
-                } else if ((m & or7.A3) == 192) {
-                    jw3Var = new ol7(null, r2, "video/mp2p");
-                    this.f = r3;
-                    this.h = ic3Var3.d;
-                } else if ((m & or7.O3) == 224) {
-                    jw3Var = new yg5(null, "video/mp2p");
-                    this.g = r3;
-                    this.h = ic3Var3.d;
-                } else {
-                    jw3Var = null;
-                }
-                if (jw3Var != null) {
-                    jw3Var.h(this.j, new qbc(i5, 256));
-                    k29Var = new k29(jw3Var, this.a);
-                    sparseArray.put(i5, k29Var);
-                }
-            }
-            if (ic3Var3.d > ((this.f && this.g) ? this.h + 8192 : 1048576L)) {
-                this.e = r3;
-                this.j.B();
-            }
-        }
-        ic3Var3.d(n28Var2.a, r2, 2, r2);
-        n28Var2.N(r2);
-        int H = n28Var2.H() + 6;
-        if (k29Var == null) {
-            ic3Var3.l(H, r2);
-            return r2;
-        }
-        n28Var2.K(H);
-        ic3Var3.c(n28Var2.a, r2, H, r2);
-        n28Var2.N(6);
-        jw3 jw3Var2 = k29Var.a;
-        ne1 ne1Var = k29Var.c;
-        n28Var2.k(r2, 3, ne1Var.b);
-        ne1Var.l(r2);
-        ne1Var.n(8);
-        k29Var.d = ne1Var.e();
-        k29Var.e = ne1Var.e();
-        ne1Var.n(6);
-        n28Var2.k(r2, ne1Var.f(8), ne1Var.b);
-        ne1Var.l(r2);
-        zxb zxbVar2 = k29Var.b;
-        if (k29Var.d) {
-            ne1Var.n(4);
-            ne1Var.n(r3);
-            ne1Var.n(r3);
-            long f = (ne1Var.f(3) << 30) | (ne1Var.f(15) << 15) | ne1Var.f(15);
-            ne1Var.n(r3);
-            if (!k29Var.f && k29Var.e) {
-                ne1Var.n(4);
-                ne1Var.n(r3);
-                ne1Var.n(r3);
-                ne1Var.n(r3);
-                zxbVar2.b((ne1Var.f(3) << 30) | (ne1Var.f(15) << 15) | ne1Var.f(15));
-                k29Var.f = r3;
-            }
-            j2 = zxbVar2.b(f);
-        } else {
-            j2 = j;
-        }
-        jw3Var2.g(4, j2);
-        jw3Var2.b(n28Var2);
-        jw3Var2.e();
-        n28Var2.M(n28Var2.a.length);
-        return r2;
+        this.s.setInterpolator(j63.f);
+        this.s.addListener(new k29(this, (byte) 2));
+        es7.e().k(es7.j1, 512);
+        this.s.start();
     }
 
-    @Override // k94
-    public final boolean c(l94 l94Var) {
-        byte[] bArr = new byte[14];
-        ic3 ic3Var = (ic3) l94Var;
-        ic3Var.d(bArr, 0, 14, false);
-        if (442 == (((bArr[0] & 255) << 24) | ((bArr[1] & 255) << 16) | ((bArr[2] & 255) << 8) | (bArr[3] & 255)) && (bArr[4] & 196) == 68 && (bArr[6] & 4) == 4 && (bArr[8] & 4) == 4 && (bArr[9] & 1) == 1 && (bArr[12] & 3) == 3) {
-            ic3Var.a(bArr[13] & 7, false);
-            ic3Var.d(bArr, 0, 3, false);
-            if (1 == (((bArr[0] & 255) << 16) | ((bArr[1] & 255) << 8) | (bArr[2] & 255))) {
+    public final boolean b(MotionEvent motionEvent, boolean z) {
+        h29 h29Var = this.w;
+        byte b = 0;
+        if (!this.r) {
+            if (motionEvent == null || (!(motionEvent.getAction() == 0 || motionEvent.getAction() == 2) || this.f || this.e || motionEvent.getPointerCount() != 1)) {
+                if (motionEvent != null && motionEvent.getAction() == 2 && motionEvent.getPointerId(0) == this.d) {
+                    if (this.a == null) {
+                        this.a = VelocityTracker.obtain();
+                    }
+                    float abs = Math.abs((int) (motionEvent.getX() - this.b));
+                    float y = ((int) motionEvent.getY()) - this.c;
+                    this.a.addMovement(motionEvent);
+                    if (this.e && !this.f && y > 0.0f && y / 3.0f > Math.abs(abs) && Math.abs(y) >= this.E) {
+                        this.c = (int) motionEvent.getY();
+                        this.e = false;
+                        this.f = true;
+                        requestDisallowInterceptTouchEvent(true);
+                    } else if (this.f) {
+                        float translationY = h29Var.getTranslationY() + y;
+                        h29Var.setTranslationY(translationY >= 0.0f ? translationY : 0.0f);
+                        this.c = (int) motionEvent.getY();
+                    }
+                } else if (motionEvent == null || (motionEvent.getPointerId(0) == this.d && (motionEvent.getAction() == 3 || motionEvent.getAction() == 1 || motionEvent.getAction() == 6))) {
+                    VelocityTracker velocityTracker = this.a;
+                    if (velocityTracker == null) {
+                        velocityTracker = VelocityTracker.obtain();
+                        this.a = velocityTracker;
+                    }
+                    velocityTracker.computeCurrentVelocity(1000);
+                    float translationY2 = h29Var.getTranslationY();
+                    if (this.f || translationY2 != 0.0f) {
+                        float xVelocity = this.a.getXVelocity();
+                        float yVelocity = this.a.getYVelocity();
+                        if ((h29Var.getTranslationY() >= ol.a1(false, 0.8f) || (yVelocity >= 3500.0f && Math.abs(yVelocity) >= Math.abs(xVelocity))) && (yVelocity >= 0.0f || Math.abs(yVelocity) < 3500.0f)) {
+                            this.F = true;
+                            a();
+                        } else {
+                            AnimatorSet animatorSet = new AnimatorSet();
+                            this.h = animatorSet;
+                            animatorSet.playTogether(ObjectAnimator.ofFloat(h29Var, (Property<h29, Float>) View.TRANSLATION_Y, 0.0f));
+                            this.h.setDuration((int) ((Math.max(0.0f, r6) / ol.a1(false, 0.8f)) * 150.0f));
+                            this.h.setInterpolator(j63.g);
+                            this.h.addListener(new k29(this, b));
+                            es7.e().k(es7.j1, 512);
+                            this.h.start();
+                        }
+                        this.f = false;
+                    } else {
+                        this.e = false;
+                        this.f = false;
+                    }
+                    VelocityTracker velocityTracker2 = this.a;
+                    if (velocityTracker2 != null) {
+                        velocityTracker2.recycle();
+                        this.a = null;
+                    }
+                    this.d = -1;
+                }
+            } else {
+                this.b = (int) motionEvent.getX();
+                int y2 = (int) motionEvent.getY();
+                this.c = y2;
+                if (y2 < h29Var.getTop() || this.b < h29Var.getLeft() || this.b > h29Var.getRight()) {
+                    requestDisallowInterceptTouchEvent(true);
+                    a();
+                    return true;
+                }
+                this.d = motionEvent.getPointerId(0);
+                this.e = true;
+                AnimatorSet animatorSet2 = this.h;
+                if (animatorSet2 != null) {
+                    animatorSet2.cancel();
+                    this.h = null;
+                }
+                VelocityTracker velocityTracker3 = this.a;
+                if (velocityTracker3 != null) {
+                    velocityTracker3.clear();
+                }
+            }
+            if ((!z && this.e) || this.f) {
                 return true;
             }
         }
         return false;
     }
 
-    @Override // k94
-    public final void d(long j, long j2) {
-        zxb zxbVar = this.a;
-        boolean z = zxbVar.e() == -9223372036854775807L;
-        if (!z) {
-            long d = zxbVar.d();
-            z = (d == -9223372036854775807L || d == 0 || d == j2) ? false : true;
+    /* JADX WARN: Removed duplicated region for block: B:43:0x0158  */
+    /* JADX WARN: Removed duplicated region for block: B:46:0x01c2  */
+    /* JADX WARN: Removed duplicated region for block: B:48:? A[RETURN, SYNTHETIC] */
+    /* JADX WARN: Removed duplicated region for block: B:49:0x016c  */
+    /*
+        Code decompiled incorrectly, please refer to instructions dump.
+    */
+    public final void c(boolean z) {
+        boolean z2;
+        TextView textView = this.L;
+        TLRPC.User user = this.N;
+        j29 j29Var = this.K;
+        float value = getValue();
+        String y = pf6.y(value, 2, Boolean.valueOf(this.P));
+        int i = (int) value;
+        vg6 vg6Var = this.J.b;
+        ArrayList arrayList = vg6Var.o0;
+        em4 em4Var = vg6Var.L;
+        if (em4Var != null) {
+            em4Var.C(i);
+            if (z) {
+                nz3 nz3Var = (nz3) ((raf) a.j()).onCreateLatLngBoundsBuilder();
+                nz3Var.C(new vn5(vg6Var.z0.getLatitude(), vg6Var.z0.getLongitude()));
+                try {
+                    int max = Math.max(i, es7.Y3);
+                    vn5 a = nz3Var.z().a();
+                    double d = max;
+                    vn5 z0 = vg6.z0(a, d, d);
+                    double d2 = -max;
+                    nz3Var.C(vg6.z0(a, d2, d2));
+                    nz3Var.C(z0);
+                    f45 z3 = nz3Var.z();
+                    try {
+                        vg6Var.F.n(ol.M(70.0f), 0, ol.M(70.0f), ((int) ((vg6Var.O.getCustomView().getMeasuredHeight() - ol.M(40.0f)) + vg6Var.P.getTranslationY())) + vg6Var.h0 + vg6Var.c0);
+                        vg6Var.F.c(((raf) a.j()).newCameraUpdateLatLngBounds(z3, 0));
+                    } catch (Exception e) {
+                        ve4.g(e, true);
+                    }
+                } catch (Exception unused) {
+                }
+            }
         }
+        if (!uh3.y(vg6Var.m0)) {
+            int size = arrayList.size();
+            for (int i2 = 0; i2 < size; i2++) {
+                qg6 qg6Var = (qg6) arrayList.get(i2);
+                if (qg6Var.b != null && !mhc.D(qg6Var.c)) {
+                    TLRPC.GeoPoint geoPoint = qg6Var.b.media.geo;
+                    Location location = new Location("network");
+                    location.setLatitude(geoPoint.lat);
+                    location.setLongitude(geoPoint._long);
+                    if (vg6Var.z0.distanceTo(location) > i) {
+                    }
+                }
+            }
+            z2 = false;
+            if (z2 && user != null) {
+                textView.setText(pf6.a0("LocationNotifiationCloser", null, 2131748496, y));
+                if (j29Var.getTag() == null) {
+                    j29Var.setTag(1);
+                    j29Var.animate().setDuration(180L).alpha(0.0f).scaleX(0.5f).scaleY(0.5f).start();
+                    textView.animate().setDuration(180L).alpha(1.0f).scaleX(1.0f).scaleY(1.0f).start();
+                    return;
+                }
+                return;
+            }
+            if (user != null) {
+                j29Var.setText(pf6.a0("LocationNotifiationButtonGroup", null, 2131748498, y));
+            } else {
+                j29Var.setText(pf6.a0("LocationNotifiationButtonUser", null, 2131748497, TextUtils.ellipsize(mhc.k(user, true), j29Var.getPaint(), Math.max(ol.M(10.0f), (int) (((this.O - ol.M(94.0f)) * 1.5f) - ((int) Math.ceil(j29Var.getPaint().measureText(pf6.M0(2131748497, null)))))), TextUtils.TruncateAt.END), y));
+            }
+            if (j29Var.getTag() == null) {
+                j29Var.setTag(null);
+                j29Var.animate().setDuration(180L).alpha(1.0f).scaleX(1.0f).scaleY(1.0f).start();
+                textView.animate().setDuration(180L).alpha(0.0f).scaleX(0.5f).scaleY(0.5f).start();
+                return;
+            }
+            return;
+        }
+        z2 = true;
+        if (z2) {
+        }
+        if (user != null) {
+        }
+        if (j29Var.getTag() == null) {
+        }
+    }
+
+    @Override // android.view.ViewGroup, android.view.View
+    public final boolean dispatchTouchEvent(MotionEvent motionEvent) {
+        if (this.r) {
+            return true;
+        }
+        return super.dispatchTouchEvent(motionEvent);
+    }
+
+    public View getCustomView() {
+        return this.Q;
+    }
+
+    public boolean getRadiusSet() {
+        return this.M;
+    }
+
+    /* JADX WARN: Code restructure failed: missing block: B:11:0x001b, code lost:
+    
+        if (r1 > 1) goto L12;
+     */
+    /* JADX WARN: Code restructure failed: missing block: B:12:0x0027, code lost:
+    
+        r1 = r1 * 100;
+     */
+    /* JADX WARN: Code restructure failed: missing block: B:13:0x0025, code lost:
+    
+        r1 = r1 - 1;
+     */
+    /* JADX WARN: Code restructure failed: missing block: B:16:0x0023, code lost:
+    
+        if (r1 > 1) goto L12;
+     */
+    /*
+        Code decompiled incorrectly, please refer to instructions dump.
+    */
+    public float getValue() {
+        float f;
+        float value = this.H.getValue() * 1000;
+        int value2 = this.I.getValue();
+        boolean z = this.P;
         if (z) {
-            zxbVar.g(j2);
-        }
-        bm4 bm4Var = this.i;
-        if (bm4Var != null) {
-            bm4Var.d(j2);
-        }
-        int i = 0;
-        while (true) {
-            SparseArray sparseArray = this.b;
-            if (i >= sparseArray.size()) {
-                return;
+            if (value2 == 1) {
+                f = 47.349f;
             }
-            k29 k29Var = (k29) sparseArray.valueAt(i);
-            k29Var.f = false;
-            k29Var.a.d();
-            i++;
+        } else if (value2 == 1) {
+            f = 50.0f;
         }
+        float f2 = value + f;
+        return z ? f2 * 1.60934f : f2;
     }
 
-    @Override // k94
-    public final List e() {
-        mr5 mr5Var = or5.b;
-        return de9.e;
+    @Override // android.view.View
+    public final boolean hasOverlappingRendering() {
+        return false;
     }
 
-    @Override // k94
-    public final void f(m94 m94Var) {
-        this.j = m94Var;
+    @Override // android.view.ViewGroup
+    public final boolean onInterceptTouchEvent(MotionEvent motionEvent) {
+        return this.r || b(motionEvent, true);
     }
 
-    public final void g() {
-        int i = 0;
-        while (true) {
-            SparseArray sparseArray = this.b;
-            if (i >= sparseArray.size()) {
-                return;
+    /* JADX WARN: Removed duplicated region for block: B:16:0x006b  */
+    /* JADX WARN: Removed duplicated region for block: B:24:0x0079  */
+    @Override // android.widget.FrameLayout, android.view.ViewGroup, android.view.View
+    /*
+        Code decompiled incorrectly, please refer to instructions dump.
+    */
+    public final void onLayout(boolean z, int i, int i2, int i3, int i4) {
+        int i5;
+        int i6;
+        int i7;
+        int i8;
+        int i9;
+        int i10;
+        int i11 = i4 - i2;
+        h29 h29Var = this.w;
+        int measuredHeight = i11 - h29Var.getMeasuredHeight();
+        int i12 = i3 - i;
+        int measuredWidth = (i12 - h29Var.getMeasuredWidth()) / 2;
+        h29Var.layout(measuredWidth, measuredHeight, h29Var.getMeasuredWidth() + measuredWidth, h29Var.getMeasuredHeight() + measuredHeight);
+        int childCount = getChildCount();
+        for (int i13 = 0; i13 < childCount; i13++) {
+            View childAt = getChildAt(i13);
+            if (childAt.getVisibility() != 8 && childAt != h29Var) {
+                FrameLayout.LayoutParams layoutParams = (FrameLayout.LayoutParams) childAt.getLayoutParams();
+                int measuredWidth2 = childAt.getMeasuredWidth();
+                int measuredHeight2 = childAt.getMeasuredHeight();
+                int i14 = layoutParams.gravity;
+                if (i14 == -1) {
+                    i14 = 51;
+                }
+                int i15 = i14 & es7.w1;
+                int i16 = i14 & 7;
+                if (i16 == 1) {
+                    i5 = ((i12 - measuredWidth2) / 2) + layoutParams.leftMargin;
+                    i6 = layoutParams.rightMargin;
+                } else if (i16 != 5) {
+                    i7 = layoutParams.leftMargin;
+                    if (i15 != 16) {
+                        i8 = ((i11 - measuredHeight2) / 2) + layoutParams.topMargin;
+                        i9 = layoutParams.bottomMargin;
+                    } else if (i15 != 80) {
+                        i10 = layoutParams.topMargin;
+                        childAt.layout(i7, i10, measuredWidth2 + i7, measuredHeight2 + i10);
+                    } else {
+                        i8 = i11 - measuredHeight2;
+                        i9 = layoutParams.bottomMargin;
+                    }
+                    i10 = i8 - i9;
+                    childAt.layout(i7, i10, measuredWidth2 + i7, measuredHeight2 + i10);
+                } else {
+                    i5 = i3 - measuredWidth2;
+                    i6 = layoutParams.rightMargin;
+                }
+                i7 = i5 - i6;
+                if (i15 != 16) {
+                }
+                i10 = i8 - i9;
+                childAt.layout(i7, i10, measuredWidth2 + i7, measuredHeight2 + i10);
             }
-            ((k29) sparseArray.valueAt(i)).a.f();
-            i++;
         }
     }
 
-    @Override // k94
-    public final k94 a() {
-        return this;
+    @Override // android.widget.FrameLayout, android.view.View
+    public final void onMeasure(int i, int i2) {
+        l29 l29Var;
+        int size = View.MeasureSpec.getSize(i);
+        int size2 = View.MeasureSpec.getSize(i2);
+        getRootView();
+        getWindowVisibleDisplayFrame(this.n);
+        setMeasuredDimension(size, size2);
+        h29 h29Var = this.w;
+        h29Var.measure(View.MeasureSpec.makeMeasureSpec((this.y << 1) + size, TLObject.FLAG_30), View.MeasureSpec.makeMeasureSpec(size2, TLObject.FLAG_31));
+        int childCount = getChildCount();
+        int i3 = 0;
+        while (i3 < childCount) {
+            View childAt = this.getChildAt(i3);
+            if (childAt.getVisibility() == 8 || childAt == h29Var) {
+                l29Var = this;
+            } else {
+                l29Var = this;
+                l29Var.measureChildWithMargins(childAt, View.MeasureSpec.makeMeasureSpec(size, TLObject.FLAG_30), 0, View.MeasureSpec.makeMeasureSpec(size2, TLObject.FLAG_30), 0);
+            }
+            i3++;
+            this = l29Var;
+        }
     }
 
-    @Override // k94
-    public final void release() {
+    @Override // android.view.View
+    public final boolean onTouchEvent(MotionEvent motionEvent) {
+        return this.r || b(motionEvent, false);
+    }
+
+    @Override // android.view.ViewGroup, android.view.ViewParent
+    public final void requestDisallowInterceptTouchEvent(boolean z) {
+        if (this.e && !this.f) {
+            onTouchEvent(null);
+        }
+        super.requestDisallowInterceptTouchEvent(z);
     }
 }

@@ -1,45 +1,107 @@
 // default package
 
+import android.view.TextureView;
 import android.view.View;
+import android.view.ViewGroup;
+import java.util.HashMap;
+import org.telegram.messenger.a;
+import org.telegram.ui.j;
 import org.telegram.ui.o;
 
-/* compiled from: r8-map-id-f62e236920763c998eb624a0ee24bec0d616b5d14d253ce5ce80e1d3a8d76c43 */
+/* compiled from: r8-map-id-a1fbd2bd6d1f506293aad2a8b3024b9d8b92e90e827b38a0958e3a1a37fff2c9 */
 /* loaded from: classes2.dex */
-public final /* synthetic */ class cv implements View.OnScrollChangeListener {
-    public final /* synthetic */ byte a;
-    public final /* synthetic */ Object b;
+public final class cv implements w4d {
+    public final /* synthetic */ j a;
 
-    public /* synthetic */ cv(Object obj, byte b) {
-        this.a = b;
-        this.b = obj;
+    public cv(j jVar) {
+        this.a = jVar;
     }
 
-    @Override // android.view.View.OnScrollChangeListener
-    public final void onScrollChange(View view, int i, int i2, int i3, int i4) {
-        byte b = this.a;
-        Object obj = this.b;
-        switch (b) {
-            case 0:
-                grb grbVar = ((o) ((xl5) obj)).Q0;
-                if (grbVar != null && grbVar.w()) {
-                    grbVar.v();
-                    break;
-                }
-                break;
-            default:
-                mb4 mb4Var = (mb4) obj;
-                float f = mb4Var.T;
-                if (f <= 0.0f || f >= 1.0f) {
-                    if (f >= 1.0f) {
-                        for (int i5 = 0; i5 < mb4Var.Q; i5++) {
-                            if (mb4Var.l(i5)) {
-                            }
-                        }
-                        break;
-                    }
-                }
-                mb4Var.requestLayout();
-                break;
+    @Override // w4d
+    public final TextureView b(View view, boolean z, float f, int i, boolean z2) {
+        j jVar = this.a;
+        o oVar = jVar.y;
+        if (z) {
+            oVar.S.addView(oVar.R, tye.c(-1.0f, -1));
+            oVar.S.setVisibility(0);
+            oVar.S.a(f, i);
+            oVar.G0 = jVar.b;
+            oVar.Q.addView(view, tye.c(-1.0f, -1));
+            oVar.Q.setVisibility(0);
+        } else {
+            oVar.S.removeView(oVar.R);
+            oVar.G0 = null;
+            oVar.S.setVisibility(8);
+            oVar.Q.setVisibility(4);
         }
+        return oVar.R;
+    }
+
+    @Override // w4d
+    public final void d(float f) {
+        this.a.y.S.a(f, 0);
+    }
+
+    @Override // w4d
+    public final void e() {
+        this.a.a.setVisibility(0);
+        this.a.b.setVisibility(4);
+        this.a.b.g(null, null, null, null, false);
+        HashMap hashMap = new HashMap();
+        hashMap.put("Referer", a.b.getPackageName());
+        j jVar = this.a;
+        jVar.a.loadUrl(jVar.w.url, hashMap);
+    }
+
+    @Override // w4d
+    public final TextureView f(View view, boolean z, int i, int i2, boolean z2) {
+        return null;
+    }
+
+    @Override // w4d
+    public final void g(z4d z4dVar, boolean z) {
+        o oVar = this.a.y;
+        if (!z) {
+            if (oVar.F0 == z4dVar) {
+                oVar.F0 = null;
+            }
+            try {
+                oVar.M.getWindow().clearFlags(128);
+                return;
+            } catch (Exception e) {
+                ve4.g(e, true);
+                return;
+            }
+        }
+        z4d z4dVar2 = oVar.F0;
+        if (z4dVar2 != null && z4dVar2 != z4dVar) {
+            z4dVar2.a.f0();
+            z4dVar2.n();
+            z4dVar2.g0.d(true, true);
+        }
+        oVar.F0 = z4dVar;
+        try {
+            oVar.M.getWindow().addFlags(128);
+        } catch (Exception e2) {
+            ve4.g(e2, true);
+        }
+    }
+
+    @Override // w4d
+    public final ViewGroup h() {
+        return null;
+    }
+
+    @Override // w4d
+    public final boolean i() {
+        return false;
+    }
+
+    @Override // w4d
+    public final void c() {
+    }
+
+    @Override // w4d
+    public final void a(boolean z, s4d s4dVar, float f, boolean z2) {
     }
 }

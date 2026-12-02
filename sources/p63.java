@@ -1,60 +1,133 @@
 // default package
 
-import android.content.Context;
-import android.graphics.Canvas;
-import android.graphics.Rect;
-import android.text.TextPaint;
-import android.view.View;
-import java.util.HashSet;
+import java.util.ArrayList;
+import java.util.Arrays;
+import java.util.List;
 
-/* compiled from: r8-map-id-f62e236920763c998eb624a0ee24bec0d616b5d14d253ce5ce80e1d3a8d76c43 */
-/* loaded from: classes2.dex */
-public final class p63 extends View implements xsb {
-    public final TextPaint a;
-    public final TextPaint b;
-    public final String c;
-    public final String d;
-    public final Rect e;
+/* compiled from: r8-map-id-a1fbd2bd6d1f506293aad2a8b3024b9d8b92e90e827b38a0958e3a1a37fff2c9 */
+/* loaded from: classes.dex */
+public final class p63 implements ekb {
+    public static final b61 c = new b61(new n41(3), so7.b);
+    public final js5 a;
+    public final long[] b;
 
-    public p63(Context context, String str, String str2) {
-        super(context);
-        TextPaint textPaint = new TextPaint(1);
-        this.a = textPaint;
-        TextPaint textPaint2 = new TextPaint(1);
-        this.b = textPaint2;
-        this.e = new Rect();
-        this.c = str;
-        this.d = str2;
-        textPaint.setTextSize(gl.M(24.0f));
-        textPaint2.setTextSize(gl.M(14.0f));
-        textPaint.setColor(etb.w0(null, etb.G6, false));
-        textPaint2.setColor(etb.w0(null, etb.H6, false));
+    /* JADX WARN: Removed duplicated region for block: B:45:0x0104  */
+    /* JADX WARN: Removed duplicated region for block: B:48:0x0110 A[SYNTHETIC] */
+    /*
+        Code decompiled incorrectly, please refer to instructions dump.
+    */
+    public p63(te9 te9Var) {
+        long j;
+        int i = te9Var.d;
+        long j2 = -9223372036854775807L;
+        int i2 = 0;
+        if (i == 1) {
+            hs5 listIterator = te9Var.listIterator(0);
+            Object next = listIterator.next();
+            if (listIterator.hasNext()) {
+                StringBuilder sb = new StringBuilder("expected one element but was: <");
+                sb.append(next);
+                while (i2 < 4 && listIterator.hasNext()) {
+                    sb.append(", ");
+                    sb.append(listIterator.next());
+                    i2++;
+                }
+                if (listIterator.hasNext()) {
+                    sb.append(", ...");
+                }
+                sb.append('>');
+                throw new IllegalArgumentException(sb.toString());
+            }
+            o63 o63Var = (o63) next;
+            long j3 = o63Var.b;
+            long j4 = o63Var.c;
+            long j5 = j3 == -9223372036854775807L ? 0L : j3;
+            js5 js5Var = o63Var.a;
+            if (j4 == -9223372036854775807L) {
+                this.a = js5.u(js5Var);
+                this.b = new long[]{j5};
+                return;
+            } else {
+                hs5 hs5Var = js5.b;
+                this.a = js5.v(js5Var, te9.e);
+                this.b = new long[]{j5, j4 + j5};
+                return;
+            }
+        }
+        long[] jArr = new long[i << 1];
+        this.b = jArr;
+        Arrays.fill(jArr, Long.MAX_VALUE);
+        ArrayList arrayList = new ArrayList();
+        te9 w = js5.w(c, te9Var);
+        int i3 = 0;
+        while (i2 < w.d) {
+            o63 o63Var2 = (o63) w.get(i2);
+            long j6 = o63Var2.b;
+            long j7 = o63Var2.c;
+            js5 js5Var2 = o63Var2.a;
+            j6 = j6 == j2 ? 0L : j6;
+            long j8 = j6 + j7;
+            if (i3 != 0) {
+                int i4 = i3 - 1;
+                long j9 = this.b[i4];
+                if (j9 >= j6) {
+                    if (j9 == j6 && ((js5) arrayList.get(i4)).isEmpty()) {
+                        arrayList.set(i4, js5Var2);
+                        j = j2;
+                    } else {
+                        j = j2;
+                        bmd.f("CuesWithTimingSubtitle", "Truncating unsupported overlapping cues.");
+                        this.b[i4] = j6;
+                        arrayList.set(i4, js5Var2);
+                    }
+                    if (j7 == j) {
+                        this.b[i3] = j8;
+                        arrayList.add(te9.e);
+                        i3++;
+                    }
+                    i2++;
+                    j2 = j;
+                }
+            }
+            j = j2;
+            this.b[i3] = j6;
+            arrayList.add(js5Var2);
+            i3++;
+            if (j7 == j) {
+            }
+            i2++;
+            j2 = j;
+        }
+        this.a = js5.q(arrayList);
     }
 
-    @Override // android.view.View
-    public final void onDraw(Canvas canvas) {
-        TextPaint textPaint = this.b;
-        String str = this.d;
-        float measureText = textPaint.measureText(str);
-        TextPaint textPaint2 = this.a;
-        String str2 = this.c;
-        float measureText2 = textPaint2.measureText(str2);
-        int length = str2.length();
-        Rect rect = this.e;
-        textPaint2.getTextBounds(str2, 0, length, rect);
-        textPaint.getTextBounds(str, 0, str.length(), rect);
-        canvas.drawText(str2, (getWidth() * 0.25f) - (measureText2 / 2.0f), (getHeight() / 2.0f) + (rect.height() / 2.0f), textPaint2);
-        canvas.drawText(str, (getWidth() * 0.7f) - (measureText / 2.0f), (getHeight() / 2.0f) + (rect.height() / 2.0f), textPaint);
+    @Override // ekb
+    public final int a(long j) {
+        int b = hic.b(this.b, j, false);
+        if (b < this.a.size()) {
+            return b;
+        }
+        return -1;
     }
 
-    @Override // xsb
-    public final void updateColors() {
-        this.a.setColor(etb.w0(null, etb.G6, false));
-        this.b.setColor(etb.w0(null, etb.H6, false));
-        invalidate();
+    @Override // ekb
+    public final long d(int i) {
+        w2f.f(i < this.a.size());
+        return this.b[i];
     }
 
-    @Override // xsb
-    public final void addColorKeys(HashSet hashSet) {
+    @Override // ekb
+    public final List f(long j) {
+        int f = hic.f(this.b, j, false);
+        if (f != -1) {
+            return (js5) this.a.get(f);
+        }
+        hs5 hs5Var = js5.b;
+        return te9.e;
+    }
+
+    @Override // ekb
+    public final int g() {
+        return this.a.size();
     }
 }

@@ -1,47 +1,11 @@
 // default package
 
-import java.util.Locale;
-
-/* compiled from: r8-map-id-f62e236920763c998eb624a0ee24bec0d616b5d14d253ce5ce80e1d3a8d76c43 */
-/* loaded from: classes.dex */
-public final class va3 {
-    public int a;
-    public int b;
-    public int c;
+/* compiled from: r8-map-id-a1fbd2bd6d1f506293aad2a8b3024b9d8b92e90e827b38a0958e3a1a37fff2c9 */
+/* loaded from: classes2.dex */
+public final class va3 extends w61 {
     public int d;
-    public int e;
-    public int f;
+    public long e;
+    public long f;
     public int g;
     public int h;
-    public int i;
-    public int j;
-    public long k;
-    public int l;
-
-    public final String toString() {
-        int i = this.a;
-        int i2 = this.b;
-        int i3 = this.c;
-        int i4 = this.d;
-        int i5 = this.e;
-        int i6 = this.f;
-        int i7 = this.g;
-        int i8 = this.h;
-        int i9 = this.i;
-        int i10 = this.j;
-        long j = this.k;
-        int i11 = this.l;
-        String str = mhc.a;
-        Locale locale = Locale.US;
-        StringBuilder o = et2.o("DecoderCounters {\n decoderInits=", i, ",\n decoderReleases=", i2, "\n queuedInputBuffers=");
-        et2.v(o, i3, "\n skippedInputBuffers=", i4, "\n renderedOutputBuffers=");
-        et2.v(o, i5, "\n skippedOutputBuffers=", i6, "\n droppedBuffers=");
-        et2.v(o, i7, "\n droppedInputBuffers=", i8, "\n maxConsecutiveDroppedBuffers=");
-        et2.v(o, i9, "\n droppedToKeyframeEvents=", i10, "\n totalVideoFrameProcessingOffsetUs=");
-        o.append(j);
-        o.append("\n videoFrameProcessingOffsetCount=");
-        o.append(i11);
-        o.append("\n}");
-        return o.toString();
-    }
 }

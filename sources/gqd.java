@@ -1,37 +1,29 @@
 // default package
 
-import java.util.Iterator;
+import java.io.Serializable;
+import java.util.Arrays;
 
-/* compiled from: r8-map-id-f62e236920763c998eb624a0ee24bec0d616b5d14d253ce5ce80e1d3a8d76c43 */
+/* compiled from: r8-map-id-a1fbd2bd6d1f506293aad2a8b3024b9d8b92e90e827b38a0958e3a1a37fff2c9 */
 /* loaded from: classes.dex */
-public final class gqd extends nnd {
-    public final transient qqd h;
-    public final transient kqd n;
+public final class gqd implements Serializable {
+    public final Object a;
 
-    public gqd(qqd qqdVar, kqd kqdVar) {
-        super((byte) 1);
-        this.h = qqdVar;
-        this.n = kqdVar;
+    public gqd(Object obj) {
+        this.a = obj;
     }
 
-    @Override // java.util.AbstractCollection, java.util.Collection, java.util.Set
-    public final boolean contains(Object obj) {
-        return this.h.get(obj) != null;
+    public final boolean equals(Object obj) {
+        if (obj instanceof gqd) {
+            return vbf.a(this.a, ((gqd) obj).a);
+        }
+        return false;
     }
 
-    @Override // jjd
-    public final int h(Object[] objArr) {
-        return this.n.h(objArr);
+    public final int hashCode() {
+        return Arrays.hashCode(new Object[]{this.a});
     }
 
-    @Override // java.util.AbstractCollection, java.util.Collection, java.lang.Iterable, java.util.Set
-    public final /* synthetic */ Iterator iterator() {
-        return this.n.listIterator(0);
-    }
-
-    @Override // java.util.AbstractCollection, java.util.Collection, java.util.Set
-    public final int size() {
-        this.h.getClass();
-        return 1;
+    public final String toString() {
+        return jg4.y("Suppliers.ofInstance(", this.a.toString(), ")");
     }
 }

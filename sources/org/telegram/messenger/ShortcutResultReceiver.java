@@ -4,17 +4,17 @@ import android.content.BroadcastReceiver;
 import android.content.Context;
 import android.content.Intent;
 
-/* compiled from: r8-map-id-f62e236920763c998eb624a0ee24bec0d616b5d14d253ce5ce80e1d3a8d76c43 */
+/* compiled from: r8-map-id-a1fbd2bd6d1f506293aad2a8b3024b9d8b92e90e827b38a0958e3a1a37fff2c9 */
 /* loaded from: classes.dex */
 public class ShortcutResultReceiver extends BroadcastReceiver {
     public static final /* synthetic */ int a = 0;
 
     @Override // android.content.BroadcastReceiver
     public final void onReceive(Context context, Intent intent) {
-        int intExtra = intent.getIntExtra("account", dgc.t0);
-        vhc vhcVar = (vhc) nv6.d0(intExtra).p1.remove(intent.getStringExtra("req_id"));
-        if (vhcVar != null) {
-            gl.d3(new un0(vhcVar, (byte) 13));
+        int intExtra = intent.getIntExtra("account", ygc.t0);
+        qic qicVar = (qic) hw6.d0(intExtra).p1.remove(intent.getStringExtra("req_id"));
+        if (qicVar != null) {
+            ol.d3(new go0(qicVar, (byte) 13));
         }
     }
 }

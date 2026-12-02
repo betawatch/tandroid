@@ -1,104 +1,143 @@
 // default package
 
-import android.content.ComponentName;
-import android.content.ServiceConnection;
-import android.os.IBinder;
-import android.os.IInterface;
-import android.os.RemoteException;
-import android.os.SystemClock;
-import android.util.Log;
-import org.telegram.utils.twidget.n;
-import org.telegram.utils.twidget.o;
-import org.telegram.utils.twidget.x;
+import android.text.Layout;
+import org.telegram.tgnet.TLObject;
 
-/* compiled from: r8-map-id-f62e236920763c998eb624a0ee24bec0d616b5d14d253ce5ce80e1d3a8d76c43 */
-/* loaded from: classes3.dex */
-public final class h6d implements ServiceConnection, IBinder.DeathRecipient {
-    public final /* synthetic */ x E;
-    public final int a;
-    public final boolean b;
-    public final boolean c;
-    public volatile jo5 d;
-    public int e;
-    public int f;
-    public boolean h;
-    public boolean n;
-    public boolean r;
-    public long s;
-    public volatile int w;
-    public final long x = SystemClock.uptimeMillis();
-    public final g4d y = new g4d(this, (byte) 3);
+/* compiled from: r8-map-id-a1fbd2bd6d1f506293aad2a8b3024b9d8b92e90e827b38a0958e3a1a37fff2c9 */
+/* loaded from: classes.dex */
+public final class h6d {
+    public CharSequence c;
+    public long a = 0;
+    public long b = 0;
+    public byte d = 2;
+    public float e = -3.4028235E38f;
+    public boolean f = true;
+    public int g = 0;
+    public float h = -3.4028235E38f;
+    public int i = TLObject.FLAG_31;
+    public float j = 1.0f;
+    public int k = TLObject.FLAG_31;
 
-    public h6d(x xVar, int i, boolean z, boolean z2) {
-        this.E = xVar;
-        this.a = i;
-        this.b = z;
-        this.c = z2;
-    }
-
-    @Override // android.os.IBinder.DeathRecipient
-    public final void binderDied() {
-        this.E.q(this, "died");
-    }
-
-    @Override // android.content.ServiceConnection
-    public final void onBindingDied(ComponentName componentName) {
-        this.E.q(this, "died");
-    }
-
-    @Override // android.content.ServiceConnection
-    public final void onNullBinding(ComponentName componentName) {
-        this.E.q(this, "no binding");
-    }
-
-    /* JADX WARN: Multi-variable type inference failed */
-    /* JADX WARN: Type inference failed for: r1v7, types: [jo5] */
-    @Override // android.content.ServiceConnection
-    public final void onServiceConnected(ComponentName componentName, IBinder iBinder) {
-        io5 io5Var;
-        synchronized (this.E.a) {
-            if (this.n) {
-                return;
-            }
-            try {
-                iBinder.linkToDeath(this, 0);
-                int i = n.b;
-                IInterface queryLocalInterface = iBinder.queryLocalInterface("org.telegram.utils.twidget.IWidgetEngine");
-                if (queryLocalInterface == null || !(queryLocalInterface instanceof jo5)) {
-                    io5 io5Var2 = new io5();
-                    io5Var2.a = iBinder;
-                    io5Var = io5Var2;
-                } else {
-                    io5Var = (jo5) queryLocalInterface;
-                }
-                try {
-                    io5Var.v(o.b());
-                    this.d = io5Var;
-                    if (r11.a) {
-                        StringBuilder sb = new StringBuilder("process ");
-                        sb.append(this.a);
-                        sb.append(" up in ");
-                        sb.append(SystemClock.uptimeMillis() - this.x);
-                        sb.append(" ms");
-                        sb.append(this.b ? " (app zygote)" : "");
-                        Log.d("WidgetEngine", sb.toString());
-                    }
-                    if (this.r) {
-                        try {
-                            io5Var.L();
-                        } catch (RemoteException unused) {
+    /* JADX WARN: Code restructure failed: missing block: B:52:0x006e, code lost:
+    
+        if (r7 == false) goto L40;
+     */
+    /* JADX WARN: Removed duplicated region for block: B:36:0x0081  */
+    /* JADX WARN: Removed duplicated region for block: B:43:0x00a9  */
+    /* JADX WARN: Removed duplicated region for block: B:49:0x0099  */
+    /* JADX WARN: Removed duplicated region for block: B:51:0x006c  */
+    /* JADX WARN: Removed duplicated region for block: B:52:0x006e  */
+    /*
+        Code decompiled incorrectly, please refer to instructions dump.
+    */
+    public final k63 a() {
+        Layout.Alignment alignment;
+        float f;
+        CharSequence charSequence;
+        float f2 = this.h;
+        float f3 = -3.4028235E38f;
+        if (f2 == -3.4028235E38f) {
+            byte b = this.d;
+            f2 = b != 4 ? b != 5 ? 0.5f : 1.0f : 0.0f;
+        }
+        int i = this.i;
+        if (i == Integer.MIN_VALUE) {
+            byte b2 = this.d;
+            if (b2 != 1) {
+                if (b2 != 3) {
+                    if (b2 != 4) {
+                        if (b2 != 5) {
+                            i = 1;
                         }
                     }
-                    this.E.a.notifyAll();
-                } catch (RemoteException unused2) {
                 }
-            } catch (RemoteException unused3) {
+                i = 2;
             }
+            i = 0;
         }
-    }
-
-    @Override // android.content.ServiceConnection
-    public final void onServiceDisconnected(ComponentName componentName) {
-        this.E.q(this, "died");
+        k63 k63Var = new k63();
+        byte b3 = this.d;
+        if (b3 != 1) {
+            if (b3 != 2) {
+                if (b3 != 3) {
+                    if (b3 != 4) {
+                        if (b3 != 5) {
+                            z00.p(b3, "Unknown textAlignment: ", "WebvttCueParser");
+                            alignment = null;
+                        }
+                    }
+                }
+                alignment = Layout.Alignment.ALIGN_OPPOSITE;
+            } else {
+                alignment = Layout.Alignment.ALIGN_CENTER;
+            }
+            k63Var.c = alignment;
+            f = this.e;
+            boolean z = this.f;
+            if (f != -3.4028235E38f || z || (f >= 0.0f && f <= 1.0f)) {
+                if (f == -3.4028235E38f) {
+                    f3 = f;
+                }
+                k63Var.e = f3;
+                k63Var.f = z ? 1 : 0;
+                k63Var.g = this.g;
+                k63Var.h = f2;
+                k63Var.i = i;
+                float f4 = this.j;
+                if (i == 0) {
+                    f2 = 1.0f - f2;
+                } else if (i == 1) {
+                    f2 = f2 <= 0.5f ? f2 * 2.0f : (1.0f - f2) * 2.0f;
+                } else if (i != 2) {
+                    knb.g(String.valueOf(i));
+                    return null;
+                }
+                k63Var.l = Math.min(f4, f2);
+                k63Var.p = this.k;
+                charSequence = this.c;
+                if (charSequence != null) {
+                    k63Var.a = charSequence;
+                    k63Var.b = null;
+                }
+                return k63Var;
+            }
+            f3 = 1.0f;
+            k63Var.e = f3;
+            k63Var.f = z ? 1 : 0;
+            k63Var.g = this.g;
+            k63Var.h = f2;
+            k63Var.i = i;
+            float f42 = this.j;
+            if (i == 0) {
+            }
+            k63Var.l = Math.min(f42, f2);
+            k63Var.p = this.k;
+            charSequence = this.c;
+            if (charSequence != null) {
+            }
+            return k63Var;
+        }
+        alignment = Layout.Alignment.ALIGN_NORMAL;
+        k63Var.c = alignment;
+        f = this.e;
+        boolean z2 = this.f;
+        if (f != -3.4028235E38f) {
+        }
+        if (f == -3.4028235E38f) {
+        }
+        k63Var.e = f3;
+        k63Var.f = z2 ? 1 : 0;
+        k63Var.g = this.g;
+        k63Var.h = f2;
+        k63Var.i = i;
+        float f422 = this.j;
+        if (i == 0) {
+        }
+        k63Var.l = Math.min(f422, f2);
+        k63Var.p = this.k;
+        charSequence = this.c;
+        if (charSequence != null) {
+        }
+        return k63Var;
     }
 }

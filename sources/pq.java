@@ -1,9 +1,18 @@
 // default package
 
-/* compiled from: r8-map-id-f62e236920763c998eb624a0ee24bec0d616b5d14d253ce5ce80e1d3a8d76c43 */
-/* loaded from: classes.dex */
-public interface pq {
-    void Z(int i);
+import android.os.Parcel;
+import android.os.Parcelable;
+import android.view.View;
 
-    void p0(int i);
+/* compiled from: r8-map-id-a1fbd2bd6d1f506293aad2a8b3024b9d8b92e90e827b38a0958e3a1a37fff2c9 */
+/* loaded from: classes.dex */
+public final class pq extends View.BaseSavedState {
+    public static final Parcelable.Creator<pq> CREATOR = new e41((byte) 3);
+    public boolean a;
+
+    @Override // android.view.View.BaseSavedState, android.view.AbsSavedState, android.os.Parcelable
+    public final void writeToParcel(Parcel parcel, int i) {
+        super.writeToParcel(parcel, i);
+        parcel.writeByte(this.a ? (byte) 1 : (byte) 0);
+    }
 }

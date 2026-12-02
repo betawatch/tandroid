@@ -1,63 +1,49 @@
 // default package
 
-import android.os.Handler;
-import android.os.Looper;
-import android.os.Message;
-import android.util.Log;
-import java.util.ArrayList;
-import java.util.concurrent.atomic.AtomicInteger;
+import android.os.BadParcelableException;
+import android.os.IInterface;
+import android.os.Parcel;
+import android.os.Parcelable;
 
-/* compiled from: r8-map-id-f62e236920763c998eb624a0ee24bec0d616b5d14d253ce5ce80e1d3a8d76c43 */
+/* compiled from: r8-map-id-a1fbd2bd6d1f506293aad2a8b3024b9d8b92e90e827b38a0958e3a1a37fff2c9 */
 /* loaded from: classes.dex */
-public final class ndd implements Handler.Callback {
-    public final xm8 a;
-    public final vd9 n;
-    public final ArrayList b = new ArrayList();
-    public final ArrayList c = new ArrayList();
-    public final ArrayList d = new ArrayList();
-    public volatile boolean e = false;
-    public final AtomicInteger f = new AtomicInteger(0);
-    public boolean h = false;
-    public final Object r = new Object();
-
-    public ndd(Looper looper, xm8 xm8Var) {
-        this.a = xm8Var;
-        this.n = new vd9(looper, this);
+public abstract class ndd {
+    static {
+        ndd.class.getClassLoader();
     }
 
-    public final void a(a35 a35Var) {
-        x1f.h(a35Var);
-        synchronized (this.r) {
-            ArrayList arrayList = this.d;
-            if (arrayList.contains(a35Var)) {
-                String valueOf = String.valueOf(a35Var);
-                StringBuilder sb = new StringBuilder(valueOf.length() + 67);
-                sb.append("registerConnectionFailedListener(): listener ");
-                sb.append(valueOf);
-                sb.append(" is already registered");
-                Log.w("GmsClientEvents", sb.toString());
-            } else {
-                arrayList.add(a35Var);
-            }
+    public static Parcelable a(Parcel parcel, Parcelable.Creator creator) {
+        if (parcel.readInt() == 0) {
+            return null;
+        }
+        return (Parcelable) creator.createFromParcel(parcel);
+    }
+
+    public static void b(Parcel parcel, Parcelable parcelable) {
+        if (parcelable == null) {
+            parcel.writeInt(0);
+        } else {
+            parcel.writeInt(1);
+            parcelable.writeToParcel(parcel, 0);
         }
     }
 
-    @Override // android.os.Handler.Callback
-    public final boolean handleMessage(Message message) {
-        int i = message.what;
-        if (i != 1) {
-            StringBuilder sb = new StringBuilder(String.valueOf(i).length() + 34);
-            sb.append("Don't know how to handle message: ");
-            sb.append(i);
-            Log.wtf("GmsClientEvents", sb.toString(), new Exception());
-            return false;
+    public static void c(Parcel parcel, IInterface iInterface) {
+        if (iInterface == null) {
+            parcel.writeStrongBinder(null);
+        } else {
+            parcel.writeStrongBinder(iInterface.asBinder());
         }
-        z25 z25Var = (z25) message.obj;
-        synchronized (this.r) {
-            if (this.e && this.a.t() && this.b.contains(z25Var)) {
-                z25Var.onConnected(null);
-            }
+    }
+
+    public static void d(Parcel parcel) {
+        int dataAvail = parcel.dataAvail();
+        if (dataAvail <= 0) {
+            return;
         }
-        return true;
+        StringBuilder sb = new StringBuilder(String.valueOf(dataAvail).length() + 45);
+        sb.append("Parcel data not fully consumed, unread size: ");
+        sb.append(dataAvail);
+        throw new BadParcelableException(sb.toString());
     }
 }

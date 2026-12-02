@@ -1,265 +1,580 @@
 // default package
 
-import android.content.Context;
-import android.graphics.Canvas;
-import android.graphics.RectF;
-import android.view.KeyEvent;
-import android.view.MotionEvent;
-import android.view.View;
-import android.view.ViewGroup;
-import android.widget.LinearLayout;
-import androidx.recyclerview.widget.RecyclerView;
+import android.util.Pair;
 import java.util.ArrayList;
-import org.telegram.ui.SessionsActivity;
+import java.util.HashMap;
+import java.util.concurrent.atomic.AtomicInteger;
+import java.util.regex.Matcher;
+import java.util.regex.Pattern;
+import org.telegram.tgnet.ConnectionsManager;
+import org.telegram.tgnet.RequestDelegate;
+import org.telegram.tgnet.TLObject;
+import org.telegram.tgnet.TLRPC;
 
-/* compiled from: r8-map-id-f62e236920763c998eb624a0ee24bec0d616b5d14d253ce5ce80e1d3a8d76c43 */
+/* compiled from: r8-map-id-a1fbd2bd6d1f506293aad2a8b3024b9d8b92e90e827b38a0958e3a1a37fff2c9 */
 /* loaded from: classes2.dex */
-public final class c1a extends ub9 {
-    public final /* synthetic */ byte f3;
-    public final /* synthetic */ Object g3;
+public class c1a {
+    public b1a a;
+    public ArrayList k;
+    public ArrayList l;
+    public String n;
+    public final boolean o;
+    public ArrayList q;
+    public HashMap r;
+    public final ArrayList b = new ArrayList();
+    public String c = null;
+    public final ArrayList d = new ArrayList();
+    public final ArrayList e = new ArrayList();
+    public final am6 f = new am6();
+    public final ArrayList g = new ArrayList();
+    public final am6 h = new am6();
+    public final am6 i = new am6();
+    public final ArrayList j = new ArrayList();
+    public final int m = ygc.t0;
+    public boolean p = true;
+    public boolean s = false;
 
-    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
-    public /* synthetic */ c1a(byte b, Context context, Object obj) {
-        super(context, null);
-        this.f3 = b;
-        this.g3 = obj;
+    public c1a(boolean z) {
+        this.o = z;
     }
 
-    @Override // ub9
-    public final boolean L0(View view, float f, float f2) {
-        switch (this.f3) {
-            case 4:
-                return true;
-            case 7:
-                if (!((aoc) this.g3).n) {
-                    return true;
+    public final void a(CharSequence charSequence) {
+        if (charSequence != null) {
+            Matcher matcher = Pattern.compile("(^|\\s)#[^0-9][\\w@.]+").matcher(charSequence);
+            boolean z = false;
+            while (matcher.find()) {
+                int start = matcher.start();
+                int end = matcher.end();
+                if (charSequence.charAt(start) != '@' && charSequence.charAt(start) != '#') {
+                    start++;
                 }
-                int M = gl.M(6.0f);
-                RectF rectF = ((ync) view).c;
-                float f3 = M;
-                return rectF.left - f3 >= f || rectF.right + f3 <= f;
-            default:
-                return super.L0(view, f, f2);
-        }
-    }
-
-    @Override // ub9
-    public final boolean W0() {
-        switch (this.f3) {
-            case 6:
-                return getAdapter() != null && ((dhc) this.g3).x1 && getAdapter().b() <= 2;
-            default:
-                return super.W0();
-        }
-    }
-
-    @Override // ub9
-    public final Integer a1(int i) {
-        int i2;
-        switch (this.f3) {
-            case 0:
-                return 0;
-            case 1:
-            default:
-                return super.a1(i);
-            case 2:
-                i2 = ((SessionsActivity) this.g3).terminateAllSessionsRow;
-                atb atbVar = this.o2;
-                return i == i2 ? Integer.valueOf(etb.p1(0.1f, etb.v0(etb.p7, atbVar))) : Integer.valueOf(etb.v0(etb.i6, atbVar));
-        }
-    }
-
-    @Override // android.view.ViewGroup
-    public final void addView(View view, int i, ViewGroup.LayoutParams layoutParams) {
-        switch (this.f3) {
-            case 7:
-                super.addView(view, i, layoutParams);
-                if (!((aoc) this.g3).W) {
-                    view.setScaleX(1.0f);
-                    view.setScaleY(1.0f);
-                    view.setAlpha(1.0f);
-                    break;
+                String charSequence2 = charSequence.subSequence(start, end).toString();
+                if (this.r == null) {
+                    this.r = new HashMap();
+                    this.q = new ArrayList();
+                }
+                a1a a1aVar = (a1a) this.r.get(charSequence2);
+                if (a1aVar == null) {
+                    a1aVar = new a1a();
+                    a1aVar.a = charSequence2;
+                    this.r.put(charSequence2, a1aVar);
                 } else {
-                    view.setScaleX(0.3f);
-                    view.setScaleY(0.3f);
-                    view.setAlpha(0.0f);
-                    break;
+                    this.q.remove(a1aVar);
                 }
-            default:
-                super.addView(view, i, layoutParams);
-                break;
+                a1aVar.b = (int) (System.currentTimeMillis() / 1000);
+                this.q.add(0, a1aVar);
+                z = true;
+            }
+            if (z) {
+                pj7.a0(this.m).a.c(new ap9(this, this.q, (byte) 18));
+            }
         }
     }
 
-    @Override // ub9, android.view.ViewGroup, android.view.View
-    public final void dispatchDraw(Canvas canvas) {
-        switch (this.f3) {
-            case 1:
-                fk3 fk3Var = (fk3) this.g3;
-                a86 a86Var = fk3Var.f0;
-                fd3 fd3Var = fk3Var.d0;
-                c2a c2aVar = fk3Var.e0;
-                if (c2aVar != null && fd3Var != null && a86Var != null && c2aVar.n0) {
-                    canvas.save();
-                    invalidate();
-                    int b = c2aVar.b() - 1;
-                    int i = 0;
-                    while (true) {
-                        if (i < getChildCount()) {
-                            View childAt = getChildAt(i);
-                            if (RecyclerView.S(childAt) == b) {
-                                canvas.clipRect(0.0f, 0.0f, getWidth(), childAt.getTranslationY() + childAt.getBottom());
-                            } else {
-                                i++;
+    public final void b() {
+        this.e.clear();
+        this.f.b();
+        this.d.clear();
+    }
+
+    public final void c() {
+        this.q = new ArrayList();
+        this.r = new HashMap();
+        pj7.a0(this.m).a.c(new z0a(this, (byte) 1));
+    }
+
+    public boolean d(TLObject tLObject) {
+        return true;
+    }
+
+    public final boolean e() {
+        return this.b.size() > 0;
+    }
+
+    public final void f(ArrayList arrayList, ArrayList arrayList2) {
+        int size;
+        TLRPC.Chat chat;
+        this.k = arrayList;
+        this.l = arrayList2;
+        am6 am6Var = this.f;
+        if (am6Var.m() != 0) {
+            int i = 0;
+            if (arrayList != null) {
+                size = arrayList.size();
+            } else if (arrayList2 == null) {
+                return;
+            } else {
+                size = 0;
+            }
+            int size2 = (arrayList2 == null ? 0 : arrayList2.size()) + size;
+            while (i < size2) {
+                Object obj = i < size ? arrayList.get(i) : arrayList2.get(i - size);
+                if (obj instanceof pn3) {
+                    obj = ((pn3) obj).a;
+                }
+                if (obj instanceof oja) {
+                    obj = ((oja) obj).b;
+                }
+                boolean z = obj instanceof TLRPC.User;
+                ArrayList arrayList3 = this.d;
+                ArrayList arrayList4 = this.e;
+                if (z) {
+                    TLRPC.User user = (TLRPC.User) obj;
+                    TLRPC.User user2 = (TLRPC.User) am6Var.f(user.id);
+                    if (user2 != null) {
+                        arrayList4.remove(user2);
+                        arrayList3.remove(user2);
+                        am6Var.l(user2.id);
+                    }
+                    long j = user.id;
+                    am6 am6Var2 = this.h;
+                    TLObject tLObject = (TLObject) am6Var2.f(j);
+                    if (tLObject != null) {
+                        this.g.remove(tLObject);
+                        am6Var2.l(user.id);
+                    }
+                    long j2 = user.id;
+                    am6 am6Var3 = this.i;
+                    Object f = am6Var3.f(j2);
+                    if (f != null) {
+                        this.j.remove(f);
+                        am6Var3.l(user.id);
+                    }
+                } else if ((obj instanceof TLRPC.Chat) && (chat = (TLRPC.Chat) am6Var.f(-((TLRPC.Chat) obj).id)) != null) {
+                    arrayList4.remove(chat);
+                    arrayList3.remove(chat);
+                    am6Var.l(-chat.id);
+                }
+                i++;
+            }
+        }
+    }
+
+    public final void g(String str, boolean z, boolean z2, boolean z3, boolean z4, long j, boolean z5, int i, int i2) {
+        h(str, z, z2, z3, z4, false, j, z5, i, i2, 0L, null);
+    }
+
+    /* JADX WARN: Removed duplicated region for block: B:33:0x013d  */
+    /* JADX WARN: Removed duplicated region for block: B:53:0x017d  */
+    /* JADX WARN: Removed duplicated region for block: B:58:0x0198 A[LOOP:2: B:56:0x0192->B:58:0x0198, LOOP_END] */
+    /* JADX WARN: Removed duplicated region for block: B:62:0x01f0  */
+    /* JADX WARN: Removed duplicated region for block: B:64:? A[RETURN, SYNTHETIC] */
+    /*
+        Code decompiled incorrectly, please refer to instructions dump.
+    */
+    public final void h(final String str, boolean z, final boolean z2, final boolean z3, boolean z4, final boolean z5, long j, boolean z6, int i, final int i2, final long j2, final Runnable runnable) {
+        int i3;
+        boolean z7;
+        boolean z8;
+        boolean z9;
+        boolean z10;
+        int i4;
+        int size;
+        int i5;
+        boolean z11;
+        String str2;
+        TLRPC.ChannelParticipantsFilter tL_channelParticipantsSearch;
+        ArrayList arrayList = this.b;
+        int size2 = arrayList.size();
+        int i6 = 0;
+        while (true) {
+            i3 = this.m;
+            if (i6 >= size2) {
+                break;
+            }
+            Object obj = arrayList.get(i6);
+            i6++;
+            ConnectionsManager.getInstance(i3).cancelRequest(((Integer) obj).intValue(), true);
+        }
+        arrayList.clear();
+        ArrayList arrayList2 = this.d;
+        am6 am6Var = this.f;
+        ArrayList arrayList3 = this.e;
+        am6 am6Var2 = this.h;
+        ArrayList arrayList4 = this.g;
+        am6 am6Var3 = this.i;
+        ArrayList arrayList5 = this.j;
+        if (str == null) {
+            arrayList4.clear();
+            am6Var2.b();
+            arrayList3.clear();
+            am6Var.b();
+            arrayList2.clear();
+            arrayList5.clear();
+            am6Var3.b();
+            this.a.o(i2);
+            return;
+        }
+        ArrayList arrayList6 = new ArrayList();
+        if (str.length() > 0) {
+            if (j != 0) {
+                TLRPC.TL_channels_getParticipants tL_channels_getParticipants = new TLRPC.TL_channels_getParticipants();
+                if (i == 1) {
+                    tL_channelParticipantsSearch = new TLRPC.TL_channelParticipantsAdmins();
+                    tL_channels_getParticipants.filter = tL_channelParticipantsSearch;
+                } else if (i == 3) {
+                    tL_channelParticipantsSearch = new TLRPC.TL_channelParticipantsBanned();
+                    tL_channels_getParticipants.filter = tL_channelParticipantsSearch;
+                } else if (i == 0) {
+                    tL_channelParticipantsSearch = new TLRPC.TL_channelParticipantsKicked();
+                    tL_channels_getParticipants.filter = tL_channelParticipantsSearch;
+                } else {
+                    tL_channelParticipantsSearch = new TLRPC.TL_channelParticipantsSearch();
+                    tL_channels_getParticipants.filter = tL_channelParticipantsSearch;
+                }
+                tL_channelParticipantsSearch.q = str;
+                tL_channels_getParticipants.limit = 50;
+                tL_channels_getParticipants.offset = 0;
+                tL_channels_getParticipants.channel = zg7.s1(i3).h1(j);
+                z8 = z4;
+                arrayList6.add(new Pair(tL_channels_getParticipants, new wj1((Object) this, (Object) str, z8, (byte) 12)));
+            } else {
+                z8 = z4;
+                this.n = str.toLowerCase();
+            }
+            z7 = true;
+            z9 = false;
+        } else {
+            z7 = true;
+            z8 = z4;
+            arrayList4.clear();
+            am6Var2.b();
+            z9 = true;
+        }
+        if (z) {
+            if (str.length() <= 0) {
+                arrayList3.clear();
+                am6Var.b();
+                arrayList2.clear();
+                z10 = false;
+                if (!z5 && z6 && str.startsWith("+") && str.length() > 3) {
+                    arrayList5.clear();
+                    am6Var3.b();
+                    String h = fc8.h(str, false);
+                    ArrayList arrayList7 = ix2.r(i3).f0;
+                    size = arrayList7.size();
+                    z11 = false;
+                    for (i5 = 0; i5 < size; i5++) {
+                        TLRPC.User X1 = zg7.s1(i3).X1(Long.valueOf(((TLRPC.TL_contact) arrayList7.get(i5)).user_id));
+                        if (X1 != null && (str2 = X1.phone) != null && str2.startsWith(h)) {
+                            if (!z11) {
+                                z11 = X1.phone.length() == h.length() ? z7 : false;
                             }
+                            arrayList5.add(X1);
+                            am6Var3.k(X1.id, X1);
                         }
                     }
+                    if (!z11) {
+                        arrayList5.add("section");
+                        arrayList5.add(h);
+                    }
+                    z10 = false;
                 }
-                super.dispatchDraw(canvas);
-                if (c2aVar != null && fd3Var != null && a86Var != null && c2aVar.n0) {
-                    canvas.restore();
+                AtomicInteger atomicInteger = new AtomicInteger(0);
+                ArrayList arrayList8 = new ArrayList();
+                i4 = 0;
+                while (i4 < arrayList6.size()) {
+                    TLObject tLObject = (TLObject) ((Pair) arrayList6.get(i4)).first;
+                    arrayList8.add(null);
+                    final AtomicInteger atomicInteger2 = new AtomicInteger();
+                    final AtomicInteger atomicInteger3 = atomicInteger;
+                    final ArrayList arrayList9 = arrayList8;
+                    final int i7 = i4;
+                    final ArrayList arrayList10 = arrayList6;
+                    atomicInteger2.set(ConnectionsManager.getInstance(i3).sendRequest(tLObject, new RequestDelegate() { // from class: x0a
+                        @Override // org.telegram.tgnet.RequestDelegate
+                        public final void run(final TLObject tLObject2, final TLRPC.TL_error tL_error) {
+                            final c1a c1aVar = c1a.this;
+                            final ArrayList arrayList11 = arrayList9;
+                            final int i8 = i7;
+                            final AtomicInteger atomicInteger4 = atomicInteger2;
+                            final AtomicInteger atomicInteger5 = atomicInteger3;
+                            final ArrayList arrayList12 = arrayList10;
+                            final int i9 = i2;
+                            final Runnable runnable2 = runnable;
+                            ol.d3(new Runnable() { // from class: y0a
+                                @Override // java.lang.Runnable
+                                public final void run() {
+                                    Pair pair = new Pair(tLObject2, tL_error);
+                                    ArrayList arrayList13 = arrayList11;
+                                    arrayList13.set(i8, pair);
+                                    Integer valueOf = Integer.valueOf(atomicInteger4.get());
+                                    c1a c1aVar2 = c1a.this;
+                                    ArrayList arrayList14 = c1aVar2.b;
+                                    if (arrayList14.contains(valueOf)) {
+                                        arrayList14.remove(valueOf);
+                                        int incrementAndGet = atomicInteger5.incrementAndGet();
+                                        ArrayList arrayList15 = arrayList12;
+                                        if (incrementAndGet == arrayList15.size()) {
+                                            for (int i10 = 0; i10 < arrayList15.size(); i10++) {
+                                                RequestDelegate requestDelegate = (RequestDelegate) ((Pair) arrayList15.get(i10)).second;
+                                                Pair pair2 = (Pair) arrayList13.get(i10);
+                                                if (pair2 != null) {
+                                                    requestDelegate.run((TLObject) pair2.first, (TLRPC.TL_error) pair2.second);
+                                                }
+                                            }
+                                            c1aVar2.i();
+                                            ArrayList arrayList16 = c1aVar2.k;
+                                            if (arrayList16 != null) {
+                                                c1aVar2.f(arrayList16, c1aVar2.l);
+                                            }
+                                            ArrayList arrayList17 = c1aVar2.d;
+                                            ArrayList arrayList18 = c1aVar2.e;
+                                            am6 am6Var4 = c1aVar2.f;
+                                            b1a b1aVar = c1aVar2.a;
+                                            if (b1aVar != null) {
+                                                am6 a1 = b1aVar.a1();
+                                                if (a1 != null) {
+                                                    int m = a1.m();
+                                                    for (int i11 = 0; i11 < m; i11++) {
+                                                        TLRPC.User user = (TLRPC.User) am6Var4.f(a1.j(i11));
+                                                        if (user != null) {
+                                                            arrayList18.remove(user);
+                                                            arrayList17.remove(user);
+                                                            am6Var4.l(user.id);
+                                                        }
+                                                    }
+                                                }
+                                                am6 D0 = c1aVar2.a.D0();
+                                                if (D0 != null) {
+                                                    int m2 = D0.m();
+                                                    for (int i12 = 0; i12 < m2; i12++) {
+                                                        TLRPC.User user2 = (TLRPC.User) am6Var4.f(D0.j(i12));
+                                                        if (user2 != null) {
+                                                            arrayList18.remove(user2);
+                                                            arrayList17.remove(user2);
+                                                            am6Var4.l(user2.id);
+                                                        }
+                                                    }
+                                                }
+                                            }
+                                            c1aVar2.a.o(i9);
+                                            Runnable runnable3 = runnable2;
+                                            if (runnable3 != null) {
+                                                runnable3.run();
+                                            }
+                                        }
+                                    }
+                                }
+                            });
+                        }
+                    }));
+                    arrayList.add(Integer.valueOf(atomicInteger2.get()));
+                    i4 = i7 + 1;
+                    arrayList6 = arrayList10;
+                    atomicInteger = atomicInteger3;
+                    arrayList8 = arrayList9;
                 }
-                if (c2aVar != null && c2aVar.p0 != null) {
-                    canvas.save();
-                    canvas.translate(c2aVar.p0.getLeft(), c2aVar.p0.getTranslationY() + c2aVar.p0.getTop());
-                    c2aVar.p0.draw(canvas);
-                    canvas.restore();
-                    break;
+                if (z10) {
+                    return;
                 }
-                break;
-            default:
-                super.dispatchDraw(canvas);
-                break;
+                this.a.o(i2);
+                return;
+            }
+            TLRPC.TL_contacts_search tL_contacts_search = new TLRPC.TL_contacts_search();
+            tL_contacts_search.q = str;
+            tL_contacts_search.limit = 20;
+            final boolean z12 = z8;
+            arrayList6.add(new Pair(tL_contacts_search, new RequestDelegate() { // from class: w0a
+                @Override // org.telegram.tgnet.RequestDelegate
+                public final void run(TLObject tLObject2, TLRPC.TL_error tL_error) {
+                    boolean z13;
+                    boolean z14;
+                    boolean z15;
+                    boolean z16;
+                    am6 am6Var4;
+                    TLRPC.Chat chat;
+                    TLRPC.User user;
+                    TLRPC.TL_contacts_found tL_contacts_found;
+                    am6 am6Var5;
+                    ArrayList<TLRPC.Peer> arrayList11;
+                    boolean z17;
+                    TLRPC.Chat chat2;
+                    TLRPC.User user2;
+                    am6 am6Var6;
+                    c1a c1aVar = c1a.this;
+                    boolean z18 = c1aVar.o;
+                    int i8 = c1aVar.m;
+                    ArrayList arrayList12 = c1aVar.d;
+                    ArrayList arrayList13 = c1aVar.e;
+                    am6 am6Var7 = c1aVar.f;
+                    if (c1aVar.a.C1(i2) && tL_error == null) {
+                        TLRPC.TL_contacts_found tL_contacts_found2 = (TLRPC.TL_contacts_found) tLObject2;
+                        arrayList13.clear();
+                        am6Var7.b();
+                        arrayList12.clear();
+                        zg7.s1(i8).b4(tL_contacts_found2.chats, false);
+                        zg7.s1(i8).i4(tL_contacts_found2.users, false);
+                        pj7.a0(i8).n1(tL_contacts_found2.users, tL_contacts_found2.chats, true, true);
+                        am6 am6Var8 = new am6();
+                        am6 am6Var9 = new am6();
+                        for (int i9 = 0; i9 < tL_contacts_found2.chats.size(); i9++) {
+                            TLRPC.Chat chat3 = tL_contacts_found2.chats.get(i9);
+                            am6Var8.k(chat3.id, chat3);
+                        }
+                        for (int i10 = 0; i10 < tL_contacts_found2.users.size(); i10++) {
+                            TLRPC.User user3 = tL_contacts_found2.users.get(i10);
+                            am6Var9.k(user3.id, user3);
+                        }
+                        int i11 = 0;
+                        while (true) {
+                            z13 = z2;
+                            z14 = z5;
+                            z15 = z3;
+                            z16 = z12;
+                            if (i11 >= 2) {
+                                break;
+                            }
+                            if (i11 != 0) {
+                                arrayList11 = tL_contacts_found2.results;
+                            } else if (z18) {
+                                arrayList11 = tL_contacts_found2.my_results;
+                            } else {
+                                z17 = z18;
+                                i11++;
+                                am6Var8 = am6Var8;
+                                z18 = z17;
+                            }
+                            z17 = z18;
+                            int i12 = 0;
+                            while (i12 < arrayList11.size()) {
+                                TLRPC.Peer peer = arrayList11.get(i12);
+                                boolean z19 = z16;
+                                int i13 = i12;
+                                long j3 = peer.user_id;
+                                if (j3 != 0) {
+                                    user2 = (TLRPC.User) am6Var9.f(j3);
+                                    chat2 = null;
+                                } else {
+                                    long j4 = peer.chat_id;
+                                    if (j4 != 0) {
+                                        chat2 = (TLRPC.Chat) am6Var8.f(j4);
+                                    } else {
+                                        long j5 = peer.channel_id;
+                                        if (j5 != 0) {
+                                            chat2 = (TLRPC.Chat) am6Var8.f(j5);
+                                        } else {
+                                            chat2 = null;
+                                            user2 = null;
+                                        }
+                                    }
+                                    user2 = null;
+                                }
+                                if (chat2 != null) {
+                                    if (z13 && ((!z14 || ne2.b(chat2)) && ((c1aVar.p || !ne2.r0(chat2)) && c1aVar.d(chat2)))) {
+                                        arrayList13.add(chat2);
+                                        am6Var7.k(-chat2.id, chat2);
+                                    }
+                                } else if (user2 != null && !z14 && ((z15 || !user2.bot) && ((z19 || !user2.self) && ((c1aVar.p || i11 != 1 || user2.contact) && c1aVar.d(user2))))) {
+                                    arrayList13.add(user2);
+                                    am6Var6 = am6Var8;
+                                    am6Var7.k(user2.id, user2);
+                                    am6Var8 = am6Var6;
+                                    i12 = i13 + 1;
+                                    z16 = z19;
+                                }
+                                am6Var6 = am6Var8;
+                                am6Var8 = am6Var6;
+                                i12 = i13 + 1;
+                                z16 = z19;
+                            }
+                            i11++;
+                            am6Var8 = am6Var8;
+                            z18 = z17;
+                        }
+                        am6 am6Var10 = am6Var8;
+                        if (!z18) {
+                            int i14 = 0;
+                            while (i14 < tL_contacts_found2.my_results.size()) {
+                                TLRPC.Peer peer2 = tL_contacts_found2.my_results.get(i14);
+                                long j6 = peer2.user_id;
+                                if (j6 != 0) {
+                                    am6Var4 = am6Var10;
+                                    user = (TLRPC.User) am6Var9.f(j6);
+                                    chat = null;
+                                } else {
+                                    long j7 = peer2.chat_id;
+                                    if (j7 != 0) {
+                                        am6Var4 = am6Var10;
+                                        chat = (TLRPC.Chat) am6Var4.f(j7);
+                                    } else {
+                                        am6Var4 = am6Var10;
+                                        long j8 = peer2.channel_id;
+                                        if (j8 != 0) {
+                                            chat = (TLRPC.Chat) am6Var4.f(j8);
+                                        } else {
+                                            chat = null;
+                                            user = null;
+                                        }
+                                    }
+                                    user = null;
+                                }
+                                long j9 = j2;
+                                if (chat == null) {
+                                    tL_contacts_found = tL_contacts_found2;
+                                    am6Var5 = am6Var9;
+                                    if (user != null && !z14 && ((z15 || !user.bot) && ((z16 || !user.self) && user.id != j9 && c1aVar.d(user)))) {
+                                        arrayList12.add(user);
+                                        am6Var7.k(user.id, user);
+                                    }
+                                } else if (!z13 || (z14 && !ne2.b(chat))) {
+                                    tL_contacts_found = tL_contacts_found2;
+                                    am6Var5 = am6Var9;
+                                } else {
+                                    tL_contacts_found = tL_contacts_found2;
+                                    am6Var5 = am6Var9;
+                                    if ((-chat.id) != j9 && c1aVar.d(chat)) {
+                                        arrayList12.add(chat);
+                                        am6Var7.k(-chat.id, chat);
+                                    }
+                                }
+                                i14++;
+                                tL_contacts_found2 = tL_contacts_found;
+                                am6Var9 = am6Var5;
+                                am6Var10 = am6Var4;
+                            }
+                        }
+                        c1aVar.c = str.toLowerCase();
+                    }
+                }
+            }));
+        }
+        z10 = z9;
+        if (!z5) {
+            arrayList5.clear();
+            am6Var3.b();
+            String h2 = fc8.h(str, false);
+            ArrayList arrayList72 = ix2.r(i3).f0;
+            size = arrayList72.size();
+            z11 = false;
+            while (i5 < size) {
+            }
+            if (!z11) {
+            }
+            z10 = false;
+        }
+        AtomicInteger atomicInteger4 = new AtomicInteger(0);
+        ArrayList arrayList82 = new ArrayList();
+        i4 = 0;
+        while (i4 < arrayList6.size()) {
+        }
+        if (z10) {
         }
     }
 
-    @Override // ub9, android.view.ViewGroup, android.view.View
-    public final boolean dispatchTouchEvent(MotionEvent motionEvent) {
-        switch (this.f3) {
-            case 0:
-                LinearLayout linearLayout = ((k1a) this.g3).f;
-                if (linearLayout == null || linearLayout.getAlpha() <= 0.5f) {
-                    break;
+    public final void i() {
+        am6 am6Var = this.f;
+        if (am6Var.m() != 0) {
+            am6 am6Var2 = this.h;
+            int m = am6Var2.m();
+            for (int i = 0; i < m; i++) {
+                TLRPC.User user = (TLRPC.User) am6Var.f(am6Var2.j(i));
+                if (user != null) {
+                    this.e.remove(user);
+                    this.d.remove(user);
+                    am6Var.l(user.id);
                 }
-                break;
+            }
         }
-        return super.dispatchTouchEvent(motionEvent);
-    }
-
-    @Override // ub9, androidx.recyclerview.widget.RecyclerView, android.view.ViewGroup
-    public final boolean drawChild(Canvas canvas, View view, long j) {
-        switch (this.f3) {
-            case 5:
-                u9b u9bVar = (u9b) this.g3;
-                dp dpVar = u9bVar.b2;
-                if (!(view instanceof y7b) || !u9bVar.H1) {
-                    break;
-                } else {
-                    int b = u9bVar.i1.U(view).b();
-                    canvas.save();
-                    ArrayList arrayList = (ArrayList) dpVar.d;
-                    canvas.rotate(arrayList.isEmpty() ? 0.0f : ((Float) arrayList.get(b - ((b / 6) * 6))).floatValue(), (view.getMeasuredWidth() / 2.0f) + view.getLeft(), (view.getMeasuredHeight() / 2.0f) + view.getTop());
-                    ArrayList arrayList2 = (ArrayList) dpVar.e;
-                    float floatValue = arrayList2.isEmpty() ? 0.0f : ((Float) arrayList2.get(b - ((b / 6) * 6))).floatValue();
-                    ArrayList arrayList3 = (ArrayList) dpVar.f;
-                    canvas.translate(floatValue, arrayList3.isEmpty() ? 0.0f : ((Float) arrayList3.get(b - ((b / 6) * 6))).floatValue());
-                    boolean drawChild = super.drawChild(canvas, view, j);
-                    canvas.restore();
-                    invalidate();
-                    break;
-                }
-                break;
-        }
-        return super.drawChild(canvas, view, j);
-    }
-
-    @Override // ub9, androidx.recyclerview.widget.RecyclerView, android.view.ViewGroup
-    public final boolean onInterceptTouchEvent(MotionEvent motionEvent) {
-        byte b = this.f3;
-        atb atbVar = this.o2;
-        Object obj = this.g3;
-        switch (b) {
-            case 3:
-                return super.onInterceptTouchEvent(motionEvent) || vx2.e().h(motionEvent, ((epa) obj).h1, null, atbVar);
-            case 4:
-            default:
-                return super.onInterceptTouchEvent(motionEvent);
-            case 5:
-                u9b u9bVar = (u9b) obj;
-                if (u9bVar.H1) {
-                    return super.onInterceptTouchEvent(motionEvent);
-                }
-                return super.onInterceptTouchEvent(motionEvent) || vx2.e().h(motionEvent, u9bVar.i1, u9bVar.c2, atbVar);
-        }
-    }
-
-    @Override // ub9, androidx.recyclerview.widget.RecyclerView, android.view.ViewGroup, android.view.View
-    public final void onLayout(boolean z, int i, int i2, int i3, int i4) {
-        switch (this.f3) {
-            case 4:
-                ((fwa) this.g3).y0();
-                super.onLayout(z, i, i2, i3, i4);
-                break;
-            default:
-                super.onLayout(z, i, i2, i3, i4);
-                break;
-        }
-    }
-
-    @Override // ub9, androidx.recyclerview.widget.RecyclerView, android.view.View, android.view.ViewParent
-    public final void requestLayout() {
-        byte b = this.f3;
-        Object obj = this.g3;
-        switch (b) {
-            case 3:
-                if (!((epa) obj).m1) {
-                    super.requestLayout();
-                    break;
-                }
-                break;
-            case 4:
-            default:
-                super.requestLayout();
-                break;
-            case 5:
-                if (!((u9b) obj).W1) {
-                    super.requestLayout();
-                    break;
-                }
-                break;
-        }
-    }
-
-    @Override // android.view.View
-    public final void setAlpha(float f) {
-        switch (this.f3) {
-            case 7:
-                super.setAlpha(f);
-                ((aoc) this.g3).invalidate();
-                break;
-            default:
-                super.setAlpha(f);
-                break;
-        }
-    }
-
-    @Override // ub9, android.view.View
-    public final void setTranslationY(float f) {
-        switch (this.f3) {
-            case 6:
-                super.setTranslationY(f);
-                getLocationInWindow(new int[2]);
-                break;
-            default:
-                super.setTranslationY(f);
-                break;
-        }
-    }
-
-    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
-    public /* synthetic */ c1a(KeyEvent.Callback callback, Context context, atb atbVar, byte b) {
-        super(context, atbVar);
-        this.f3 = b;
-        this.g3 = callback;
     }
 }

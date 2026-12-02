@@ -1,66 +1,29 @@
 // default package
 
-import android.os.Bundle;
-import java.util.ArrayList;
-import java.util.Arrays;
-import java.util.Collections;
-import java.util.List;
+import android.view.View;
+import android.widget.ImageView;
+import android.widget.ProgressBar;
+import android.widget.TextView;
+import org.telegram.messenger.beta.R;
 
-/* compiled from: r8-map-id-f62e236920763c998eb624a0ee24bec0d616b5d14d253ce5ce80e1d3a8d76c43 */
+/* compiled from: r8-map-id-a1fbd2bd6d1f506293aad2a8b3024b9d8b92e90e827b38a0958e3a1a37fff2c9 */
 /* loaded from: classes.dex */
-public final class gz6 {
-    public static final gz6 c = new gz6(new Bundle(), null);
-    public final Bundle a;
-    public List b;
+public final class gz6 extends pd9 {
+    public final View v;
+    public final ImageView w;
+    public final ProgressBar x;
+    public final TextView y;
+    public final /* synthetic */ hz6 z;
 
-    public gz6(Bundle bundle, ArrayList arrayList) {
-        this.a = bundle;
-        this.b = arrayList;
-    }
-
-    public static gz6 b(Bundle bundle) {
-        if (bundle != null) {
-            return new gz6(bundle, null);
-        }
-        return null;
-    }
-
-    public final void a() {
-        if (this.b == null) {
-            ArrayList<String> stringArrayList = this.a.getStringArrayList("controlCategories");
-            this.b = stringArrayList;
-            if (stringArrayList == null || stringArrayList.isEmpty()) {
-                this.b = Collections.EMPTY_LIST;
-            }
-        }
-    }
-
-    public final ArrayList c() {
-        a();
-        return new ArrayList(this.b);
-    }
-
-    public final boolean d() {
-        a();
-        return this.b.isEmpty();
-    }
-
-    public final boolean equals(Object obj) {
-        if (!(obj instanceof gz6)) {
-            return false;
-        }
-        gz6 gz6Var = (gz6) obj;
-        a();
-        gz6Var.a();
-        return this.b.equals(gz6Var.b);
-    }
-
-    public final int hashCode() {
-        a();
-        return this.b.hashCode();
-    }
-
-    public final String toString() {
-        return "MediaRouteSelector{ controlCategories=" + Arrays.toString(c().toArray()) + " }";
+    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
+    public gz6(hz6 hz6Var, View view) {
+        super(view);
+        this.z = hz6Var;
+        this.v = view;
+        this.w = (ImageView) view.findViewById(R.id.mr_picker_route_icon);
+        ProgressBar progressBar = (ProgressBar) view.findViewById(R.id.mr_picker_route_progress_bar);
+        this.x = progressBar;
+        this.y = (TextView) view.findViewById(R.id.mr_picker_route_name);
+        j0f.i(hz6Var.r.n, progressBar);
     }
 }

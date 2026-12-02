@@ -1,33 +1,44 @@
 // default package
 
-import java.util.concurrent.CountDownLatch;
-import java.util.concurrent.TimeUnit;
+import android.animation.ValueAnimator;
+import org.telegram.ui.Components.ChatActivityEnterView;
+import org.telegram.ui.Components.d;
 
-/* compiled from: r8-map-id-f62e236920763c998eb624a0ee24bec0d616b5d14d253ce5ce80e1d3a8d76c43 */
+/* compiled from: r8-map-id-a1fbd2bd6d1f506293aad2a8b3024b9d8b92e90e827b38a0958e3a1a37fff2c9 */
 /* loaded from: classes2.dex */
-public final /* synthetic */ class to3 implements Runnable {
+public final /* synthetic */ class to3 implements ValueAnimator.AnimatorUpdateListener {
     public final /* synthetic */ byte a;
-    public final /* synthetic */ CountDownLatch b;
+    public final /* synthetic */ cp3 b;
 
-    public /* synthetic */ to3(CountDownLatch countDownLatch, byte b) {
+    public /* synthetic */ to3(cp3 cp3Var, byte b) {
         this.a = b;
-        this.b = countDownLatch;
+        this.b = cp3Var;
     }
 
-    @Override // java.lang.Runnable
-    public final void run() {
+    @Override // android.animation.ValueAnimator.AnimatorUpdateListener
+    public final void onAnimationUpdate(ValueAnimator valueAnimator) {
         byte b = this.a;
-        CountDownLatch countDownLatch = this.b;
+        cp3 cp3Var = this.b;
         switch (b) {
             case 0:
-                try {
-                    countDownLatch.await(20000L, TimeUnit.MILLISECONDS);
-                    break;
-                } catch (InterruptedException unused) {
-                    return;
-                }
+                d dVar = cp3Var.f;
+                float floatValue = ((Float) valueAnimator.getAnimatedValue()).floatValue();
+                ChatActivityEnterView chatActivityEnterView = dVar.a;
+                chatActivityEnterView.A1 = floatValue;
+                chatActivityEnterView.x2();
+                break;
+            case 1:
+                float floatValue2 = ((Float) valueAnimator.getAnimatedValue()).floatValue();
+                cp3Var.c0 = floatValue2;
+                cp3Var.f.e(floatValue2);
+                break;
             default:
-                countDownLatch.countDown();
+                cp3Var.G0 = ((Float) valueAnimator.getAnimatedValue()).floatValue();
+                tu1 tu1Var = cp3Var.F0;
+                if (tu1Var != null && !tu1Var.e0()) {
+                    cp3Var.F0.c0();
+                    break;
+                }
                 break;
         }
     }

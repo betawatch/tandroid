@@ -1,31 +1,68 @@
 // default package
 
+import java.io.File;
+import java.util.ArrayList;
 import org.telegram.tgnet.TLRPC;
-import org.telegram.ui.ActionBar.e;
-import org.telegram.ui.StickersActivity;
 
-/* compiled from: r8-map-id-f62e236920763c998eb624a0ee24bec0d616b5d14d253ce5ce80e1d3a8d76c43 */
+/* compiled from: r8-map-id-a1fbd2bd6d1f506293aad2a8b3024b9d8b92e90e827b38a0958e3a1a37fff2c9 */
 /* loaded from: classes2.dex */
-public final class d9b extends fbc {
-    public final /* synthetic */ StickersActivity b;
+public final class d9b {
+    public String a;
+    public String b;
+    public String c;
+    public CharSequence d;
+    public TLRPC.TL_inputStickerSetItem e;
+    public TLRPC.TL_messageMediaDocument f;
+    public TLRPC.InputFile g;
+    public boolean h;
+    public long i;
+    public TLRPC.StickerSet j;
+    public TLRPC.Document k;
+    public String l;
+    public c m;
+    public ty1 n;
+    public boolean o;
+    public ArrayList p;
+    public ArrayList q;
+    public t87 r;
+    public pkc s;
+    public float t;
+    public float u;
 
-    public d9b(StickersActivity stickersActivity) {
-        this.b = stickersActivity;
+    public final void a() {
+        ArrayList arrayList = this.q;
+        ArrayList arrayList2 = this.p;
+        int size = arrayList2.size();
+        int i = 0;
+        int i2 = 0;
+        while (i2 < size) {
+            Object obj = arrayList2.get(i2);
+            i2++;
+            try {
+                ((File) obj).delete();
+            } catch (Exception e) {
+                ve4.g(e, true);
+            }
+        }
+        arrayList2.clear();
+        int size2 = arrayList.size();
+        while (i < size2) {
+            Object obj2 = arrayList.get(i);
+            i++;
+            try {
+                ((File) obj2).delete();
+            } catch (Exception e2) {
+                ve4.g(e2, true);
+            }
+        }
+        arrayList.clear();
     }
 
-    @Override // fbc
-    public final void g(TLRPC.StickerSetCovered stickerSetCovered, boolean z) {
-        int i;
-        StickersActivity stickersActivity = this.b;
-        i = ((e) stickersActivity).currentAccount;
-        nv6.d0(i).i2(stickersActivity.getParentActivity(), stickerSetCovered, 2, this.b, false, false);
-    }
-
-    @Override // fbc
-    public final void h(TLRPC.StickerSetCovered stickerSetCovered) {
-        int i;
-        StickersActivity stickersActivity = this.b;
-        i = ((e) stickersActivity).currentAccount;
-        nv6.d0(i).i2(stickersActivity.getParentActivity(), stickerSetCovered, 0, this.b, false, false);
+    public final float b() {
+        float f = this.m == null ? 0.9f : 1.0f;
+        if (this.s == null) {
+            return f * this.u;
+        }
+        return utb.z(this.u, 0.5f, this.t * 0.5f, f);
     }
 }

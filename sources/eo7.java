@@ -1,23 +1,19 @@
 // default package
 
-import android.content.Context;
-import android.widget.FrameLayout;
+/* compiled from: r8-map-id-a1fbd2bd6d1f506293aad2a8b3024b9d8b92e90e827b38a0958e3a1a37fff2c9 */
+/* loaded from: classes.dex */
+public final class eo7 {
+    public final int a;
+    public final int b;
+    public final int c;
+    public final int d;
+    public final int e;
 
-/* compiled from: r8-map-id-f62e236920763c998eb624a0ee24bec0d616b5d14d253ce5ce80e1d3a8d76c43 */
-/* loaded from: classes3.dex */
-public final class eo7 extends FrameLayout {
-    public final FrameLayout a;
-
-    public eo7(Context context) {
-        super(context);
-        setClipChildren(false);
-        setClipToPadding(false);
-        FrameLayout frameLayout = new FrameLayout(context);
-        this.a = frameLayout;
-        addView(frameLayout, vxe.e(-1, -2, 80));
-    }
-
-    public FrameLayout getContent() {
-        return this.a;
+    public eo7(int i, int i2, int i3, int i4, int i5) {
+        this.a = i;
+        this.b = i2;
+        this.c = i3;
+        this.d = i4;
+        this.e = i5;
     }
 }

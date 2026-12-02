@@ -1,39 +1,56 @@
 // default package
 
-/* compiled from: r8-map-id-f62e236920763c998eb624a0ee24bec0d616b5d14d253ce5ce80e1d3a8d76c43 */
-/* loaded from: classes2.dex */
-public final /* synthetic */ class jka implements Runnable {
-    public final /* synthetic */ byte a;
-    public final /* synthetic */ foa b;
-    public final /* synthetic */ int c;
+import android.content.Context;
+import android.view.View;
 
-    public /* synthetic */ jka(foa foaVar, int i, byte b) {
-        this.a = b;
-        this.b = foaVar;
-        this.c = i;
+/* compiled from: r8-map-id-a1fbd2bd6d1f506293aad2a8b3024b9d8b92e90e827b38a0958e3a1a37fff2c9 */
+/* loaded from: classes2.dex */
+public final class jka extends bec {
+    public static final /* synthetic */ int b = 0;
+
+    static {
+        bec.h(new jka());
     }
 
-    @Override // java.lang.Runnable
-    public final void run() {
-        byte b = this.a;
-        int i = this.c;
-        foa foaVar = this.b;
-        switch (b) {
-            case 0:
-                foaVar.U0(i, foaVar.m1, foaVar.y1);
-                break;
-            case 1:
-                foaVar.n1(i, false);
-                break;
-            case 2:
-                foaVar.o1(i);
-                break;
-            case 3:
-                foaVar.V0(i, foaVar.m1, foaVar.y1);
-                break;
-            default:
-                foaVar.o1(i);
-                break;
+    public static cec i(cs6 cs6Var, ric ricVar) {
+        cec L = cec.L(jka.class);
+        L.H = cs6Var;
+        L.I = ricVar;
+        return L;
+    }
+
+    @Override // bec
+    public final void b(View view, cec cecVar, boolean z, lfc lfcVar, qfc qfcVar) {
+        kka kkaVar = (kka) view;
+        Object obj = cecVar.H;
+        if (obj instanceof t87) {
+            kkaVar.f((t87) obj, z);
+        } else if (obj instanceof cs6) {
+            cs6 cs6Var = (cs6) obj;
+            kkaVar.setTag(cs6Var);
+            kkaVar.f(cs6Var.e, z);
         }
+        Object obj2 = cecVar.I;
+        if (obj2 instanceof ric) {
+            kkaVar.setNeedPlayMessageListener((ric) obj2);
+        }
+        kkaVar.e(cecVar.e, false);
+    }
+
+    @Override // bec
+    public final boolean c(cec cecVar, cec cecVar2) {
+        return cecVar.d == cecVar2.d && cecVar.H == cecVar2.H;
+    }
+
+    @Override // bec
+    public final View d(Context context, mc9 mc9Var, int i, stb stbVar) {
+        kka kkaVar = new kka(0, stbVar, context);
+        kkaVar.setCheckForButtonPress(true);
+        return kkaVar;
+    }
+
+    @Override // bec
+    public final boolean e(cec cecVar, cec cecVar2) {
+        return cecVar.d == cecVar2.d && cecVar.H == cecVar2.H;
     }
 }

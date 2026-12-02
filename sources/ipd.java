@@ -1,7 +1,33 @@
 // default package
 
-/* compiled from: r8-map-id-f62e236920763c998eb624a0ee24bec0d616b5d14d253ce5ce80e1d3a8d76c43 */
+import java.util.AbstractMap;
+
+/* compiled from: r8-map-id-a1fbd2bd6d1f506293aad2a8b3024b9d8b92e90e827b38a0958e3a1a37fff2c9 */
 /* loaded from: classes.dex */
-public abstract class ipd {
-    public static final ga4[] a = {new ga4("app_client", 4), new ga4("carrier_auth", 1), new ga4("wear3_oem_companion", 1), new ga4("wear_consent", 2), new ga4("wear_consent_recordoptin", 1), new ga4("wear_consent_supervised", 1), new ga4("wear_fast_pair_account_key_sync", 1), new ga4("wear_get_related_configs", 1), new ga4("wear_get_node_id", 1), new ga4("wear_retry_connection", 1), new ga4("wear_set_cloud_sync_setting_by_node", 1), new ga4("wear_update_config", 1), new ga4("wear_update_connection_retry_strategy", 1), new ga4("wearable_services", 1)};
+public final class ipd extends mld {
+    public final /* synthetic */ npd h;
+
+    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
+    public ipd(npd npdVar) {
+        super((byte) 0);
+        this.h = npdVar;
+    }
+
+    @Override // java.util.List
+    public final /* bridge */ /* synthetic */ Object get(int i) {
+        npd npdVar = this.h;
+        aef.a(i, npdVar.r ? 1 : 0);
+        Object[] objArr = npdVar.n;
+        int i2 = i << 1;
+        Object obj = objArr[i2];
+        obj.getClass();
+        Object obj2 = objArr[i2 + 1];
+        obj2.getClass();
+        return new AbstractMap.SimpleImmutableEntry(obj, obj2);
+    }
+
+    @Override // java.util.AbstractCollection, java.util.Collection, java.util.List
+    public final int size() {
+        return this.h.r ? 1 : 0;
+    }
 }

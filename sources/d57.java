@@ -1,40 +1,254 @@
 // default package
 
-import android.graphics.Rect;
+import android.content.Context;
+import android.graphics.Canvas;
+import android.graphics.drawable.Drawable;
+import android.text.TextUtils;
 import android.view.View;
-import androidx.recyclerview.widget.RecyclerView;
+import android.widget.LinearLayout;
+import android.widget.TextView;
+import org.telegram.tgnet.TLObject;
+import org.telegram.tgnet.TLRPC;
 
-/* compiled from: r8-map-id-f62e236920763c998eb624a0ee24bec0d616b5d14d253ce5ce80e1d3a8d76c43 */
+/* compiled from: r8-map-id-a1fbd2bd6d1f506293aad2a8b3024b9d8b92e90e827b38a0958e3a1a37fff2c9 */
 /* loaded from: classes2.dex */
-public final class d57 extends ic9 {
-    public final /* synthetic */ e57 a;
+public final class d57 extends LinearLayout {
+    public final af0 a;
+    public final xb b;
+    public final TextView c;
+    public final oc0 d;
+    public final stb e;
+    public Drawable f;
+    public boolean h;
+    public boolean n;
 
-    public d57(e57 e57Var) {
-        this.a = e57Var;
+    public d57(Context context, stb stbVar) {
+        super(context);
+        this.h = false;
+        this.e = stbVar;
+        setOrientation(0);
+        oc0 oc0Var = new oc0((stb) null);
+        this.d = oc0Var;
+        oc0Var.s(ol.M(18.0f));
+        af0 af0Var = new af0(context);
+        this.a = af0Var;
+        af0Var.setRoundRadius(ol.M(14.0f));
+        addView(af0Var, tye.k(8.0f, 4.0f, 0.0f, 0.0f, 28, 28));
+        xb xbVar = new xb(context, (byte) 26);
+        this.b = xbVar;
+        vub.X(xbVar, xtb.G6, stbVar);
+        xbVar.setTextSize(1, 15.0f);
+        xbVar.setSingleLine(true);
+        xbVar.setGravity(3);
+        TextUtils.TruncateAt truncateAt = TextUtils.TruncateAt.END;
+        xbVar.setEllipsize(truncateAt);
+        addView(xbVar, tye.t(-2, -2, 16, 12, 0, 0, 0));
+        TextView textView = new TextView(context);
+        this.c = textView;
+        vub.X(textView, xtb.A6, stbVar);
+        textView.setTextSize(1, 15.0f);
+        textView.setSingleLine(true);
+        textView.setGravity(3);
+        textView.setEllipsize(truncateAt);
+        addView(textView, tye.t(-2, -2, 16, 12, 0, 8, 0));
     }
 
-    @Override // ic9
-    public final void d(Rect rect, View view, RecyclerView recyclerView, wc9 wc9Var) {
-        int S;
-        rect.left = 0;
-        rect.right = 0;
-        rect.top = 0;
-        rect.bottom = 0;
-        kc9 layoutManager = recyclerView.getLayoutManager();
-        f57 f57Var = this.a.j3;
-        if (layoutManager != f57Var.d || (S = RecyclerView.S(view)) == 0 || f57Var.f.N()) {
+    public final void a() {
+        this.b.setPadding(0, 0, 0, 0);
+        Drawable drawable = this.f;
+        if (drawable != null) {
+            if (drawable instanceof dm) {
+                ((dm) drawable).o(this);
+            }
+            this.f = null;
+            invalidate();
+        }
+    }
+
+    @Override // android.view.ViewGroup, android.view.View
+    public final void dispatchDraw(Canvas canvas) {
+        super.dispatchDraw(canvas);
+        Drawable drawable = this.f;
+        if (drawable != null) {
+            int M = ol.M(drawable instanceof dm ? 24.0f : 20.0f);
+            int M2 = ol.M(this.f instanceof dm ? -2.0f : 0.0f);
+            Drawable drawable2 = this.f;
+            xb xbVar = this.b;
+            drawable2.setBounds(xbVar.getLeft() + M2, ((xbVar.getBottom() + xbVar.getTop()) - M) / 2, xbVar.getLeft() + M2 + M, ((xbVar.getBottom() + xbVar.getTop()) + M) / 2);
+            Drawable drawable3 = this.f;
+            if (drawable3 instanceof dm) {
+                ((dm) drawable3).p(System.currentTimeMillis());
+            }
+            this.f.draw(canvas);
+        }
+    }
+
+    @Override // android.view.View
+    public final void invalidate() {
+        super.invalidate();
+        this.b.invalidate();
+    }
+
+    @Override // android.view.ViewGroup, android.view.View
+    public final void onAttachedToWindow() {
+        super.onAttachedToWindow();
+        this.n = true;
+        Drawable drawable = this.f;
+        if (drawable instanceof dm) {
+            ((dm) drawable).b(this);
+        }
+    }
+
+    @Override // android.view.ViewGroup, android.view.View
+    public final void onDetachedFromWindow() {
+        super.onDetachedFromWindow();
+        this.n = false;
+        Drawable drawable = this.f;
+        if (drawable instanceof dm) {
+            ((dm) drawable).o(this);
+        }
+    }
+
+    @Override // android.widget.LinearLayout, android.view.View
+    public final void onDraw(Canvas canvas) {
+        super.onDraw(canvas);
+        if (this.h) {
+            canvas.drawLine(ol.M(52.0f), getHeight() - 1, getWidth() - ol.M(8.0f), getHeight() - 1, xtb.j0);
+        }
+    }
+
+    @Override // android.widget.LinearLayout, android.view.View
+    public final void onMeasure(int i, int i2) {
+        super.onMeasure(View.MeasureSpec.makeMeasureSpec(View.MeasureSpec.getSize(i), TLObject.FLAG_30), View.MeasureSpec.makeMeasureSpec(ol.M(36.0f), TLObject.FLAG_30));
+    }
+
+    public void setChat(TLRPC.Chat chat) {
+        a();
+        xb xbVar = this.b;
+        TextView textView = this.c;
+        af0 af0Var = this.a;
+        if (chat == null) {
+            xbVar.setText("");
+            textView.setText("");
+            af0Var.setImageDrawable(null);
             return;
         }
-        if (f57Var.f.I() == null && f57Var.f.V == null) {
-            rect.top = gl.M(2.0f);
+        oc0 oc0Var = this.d;
+        oc0Var.p(chat);
+        TLRPC.ChatPhoto chatPhoto = chat.photo;
+        if (chatPhoto == null || chatPhoto.photo_small == null) {
+            af0Var.setImageDrawable(oc0Var);
         } else {
-            S--;
-            y47 y47Var = f57Var.d;
-            y47Var.z1();
-            if (S > y47Var.U) {
-                rect.top = gl.M(2.0f);
+            af0Var.g(chat, oc0Var);
+        }
+        xbVar.setText(chat.title);
+        String K = ne2.K(chat, false);
+        if (K != null) {
+            textView.setText("@".concat(K));
+        } else {
+            textView.setText("");
+        }
+        af0Var.setVisibility(0);
+        textView.setVisibility(0);
+    }
+
+    public void setDivider(boolean z) {
+        if (z != this.h) {
+            this.h = z;
+            setWillNotDraw(!z);
+            invalidate();
+        }
+    }
+
+    public void setEmojiSuggestion(dw6 dw6Var) {
+        this.a.setVisibility(4);
+        this.c.setVisibility(4);
+        String str = dw6Var.a;
+        if (str == null || !str.startsWith("animated_")) {
+            this.f = sx3.g(dw6Var.a);
+        } else {
+            try {
+                Drawable drawable = this.f;
+                if (drawable instanceof dm) {
+                    ((dm) drawable).o(this);
+                    this.f = null;
+                }
+                dm m = dm.m(ygc.t0, Long.parseLong(dw6Var.a.substring(9)), null, 0);
+                this.f = m;
+                if (this.n) {
+                    m.b(this);
+                }
+            } catch (Exception unused) {
+                this.f = sx3.g(dw6Var.a);
             }
         }
-        rect.right = f57Var.d.C1(S) ? 0 : gl.M(2.0f);
+        Drawable drawable2 = this.f;
+        xb xbVar = this.b;
+        if (drawable2 != null) {
+            xbVar.setPadding(ol.M(22.0f), 0, 0, 0);
+            StringBuilder sb = new StringBuilder();
+            sb.append(":  ");
+            sb.append(dw6Var.b);
+            xbVar.setText(sb);
+            return;
+        }
+        xbVar.setPadding(0, 0, 0, 0);
+        StringBuilder sb2 = new StringBuilder();
+        sb2.append(dw6Var.a);
+        sb2.append(":  ");
+        sb2.append(dw6Var.b);
+        xbVar.setText(sb2);
+    }
+
+    public void setIsDarkTheme(boolean z) {
+        TextView textView = this.c;
+        xb xbVar = this.b;
+        if (z) {
+            vub.q(xbVar);
+            vub.q(textView);
+            xbVar.setTextColor(-1);
+            textView.setTextColor(-4473925);
+            return;
+        }
+        int i = xtb.G6;
+        stb stbVar = this.e;
+        vub.X(xbVar, i, stbVar);
+        vub.X(textView, xtb.A6, stbVar);
+    }
+
+    public void setText(String str) {
+        a();
+        this.a.setVisibility(4);
+        this.c.setVisibility(4);
+        this.b.setText(str);
+    }
+
+    public void setUser(TLRPC.User user) {
+        a();
+        xb xbVar = this.b;
+        TextView textView = this.c;
+        af0 af0Var = this.a;
+        if (user == null) {
+            xbVar.setText("");
+            textView.setText("");
+            af0Var.setImageDrawable(null);
+            return;
+        }
+        oc0 oc0Var = this.d;
+        oc0Var.q(user);
+        TLRPC.UserProfilePhoto userProfilePhoto = user.photo;
+        if (userProfilePhoto == null || userProfilePhoto.photo_small == null) {
+            af0Var.setImageDrawable(oc0Var);
+        } else {
+            af0Var.g(user, oc0Var);
+        }
+        xbVar.setText(mhc.r(user));
+        if (mhc.p(user) != null) {
+            textView.setText("@" + mhc.p(user));
+        } else {
+            textView.setText("");
+        }
+        af0Var.setVisibility(0);
+        textView.setVisibility(0);
     }
 }

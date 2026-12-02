@@ -1,79 +1,119 @@
 // default package
 
-import android.os.Bundle;
-import android.os.DeadObjectException;
-import android.os.IBinder;
-import android.os.Message;
-import android.os.Messenger;
-import android.os.RemoteException;
-import android.util.Log;
-import android.util.SparseArray;
+import android.view.MotionEvent;
+import android.view.View;
+import androidx.recyclerview.widget.RecyclerView;
 
-/* compiled from: r8-map-id-f62e236920763c998eb624a0ee24bec0d616b5d14d253ce5ce80e1d3a8d76c43 */
-/* loaded from: classes.dex */
-public final class td9 implements IBinder.DeathRecipient {
-    public final Messenger a;
-    public final qc b;
-    public final Messenger c;
+/* compiled from: r8-map-id-a1fbd2bd6d1f506293aad2a8b3024b9d8b92e90e827b38a0958e3a1a37fff2c9 */
+/* loaded from: classes2.dex */
+public final class td9 implements ed9 {
+    public RecyclerView a;
+    public boolean c;
+    public int d;
+    public int e;
     public int f;
-    public int h;
-    public final /* synthetic */ zd9 r;
-    public int d = 1;
-    public int e = 1;
-    public final SparseArray n = new SparseArray();
+    public boolean g;
+    public boolean h;
+    public int i;
+    public final sd9 k;
+    public int b = -1;
+    public final int j = ol.M(80.0f);
+    public final z87 l = new z87(this, (byte) 16);
 
-    public td9(zd9 zd9Var, Messenger messenger) {
-        this.r = zd9Var;
-        this.a = messenger;
-        qc qcVar = new qc(this);
-        this.b = qcVar;
-        this.c = new Messenger(qcVar);
+    public td9(sd9 sd9Var) {
+        this.k = sd9Var;
     }
 
-    public final void a(int i) {
-        int i2 = this.d;
-        this.d = i2 + 1;
-        b(5, i2, i, null, null);
-    }
-
-    public final boolean b(int i, int i2, int i3, Object obj, Bundle bundle) {
-        Message obtain = Message.obtain();
-        obtain.what = i;
-        obtain.arg1 = i2;
-        obtain.arg2 = i3;
-        obtain.obj = obj;
-        obtain.setData(bundle);
-        obtain.replyTo = this.c;
-        try {
-            this.a.send(obtain);
-            return true;
-        } catch (DeadObjectException unused) {
-            return false;
-        } catch (RemoteException e) {
-            if (i == 2) {
-                return false;
+    @Override // ed9
+    public final void a(RecyclerView recyclerView, MotionEvent motionEvent) {
+        View F = recyclerView.F(motionEvent.getX(), motionEvent.getY());
+        int S = F != null ? RecyclerView.S(F) : -1;
+        float y = motionEvent.getY();
+        int action = motionEvent.getAction();
+        sd9 sd9Var = this.k;
+        z87 z87Var = this.l;
+        if (action == 1) {
+            this.c = false;
+            this.g = false;
+            this.h = false;
+            ol.r(z87Var);
+            sd9Var.q(false);
+            return;
+        }
+        if (action == 2) {
+            if (this.j > -1) {
+                if (y >= 0.0f && y <= this.d) {
+                    this.h = false;
+                    if (!this.g) {
+                        this.g = true;
+                        ol.r(z87Var);
+                        ol.d3(z87Var);
+                    }
+                    this.i = ((int) (this.d - (y - 0.0f))) / 2;
+                } else if (y >= this.e && y <= this.f) {
+                    this.g = false;
+                    if (!this.h) {
+                        this.h = true;
+                        ol.r(z87Var);
+                        ol.d3(z87Var);
+                    }
+                    this.i = ((int) ((y + this.f) - (this.e + r11))) / 2;
+                } else if (this.g || this.h) {
+                    ol.r(z87Var);
+                    this.g = false;
+                    this.h = false;
+                }
             }
-            Log.e("MediaRouteProviderProxy", "Could not send message to service.", e);
-            return false;
+            if (S == -1 || this.b == S) {
+                return;
+            }
+            this.b = S;
+            sd9Var.k0(F, !sd9Var.s0(S));
         }
     }
 
-    @Override // android.os.IBinder.DeathRecipient
-    public final void binderDied() {
-        this.r.s.post(new sd9(this, (byte) 1));
+    @Override // ed9
+    public final boolean b(RecyclerView recyclerView, MotionEvent motionEvent) {
+        boolean z = this.c && !(recyclerView.getAdapter() == null || recyclerView.getAdapter().b() == 0);
+        if (z) {
+            this.a = recyclerView;
+            int i = this.j;
+            if (i > -1) {
+                this.d = i;
+                this.e = recyclerView.getMeasuredHeight() - i;
+                this.f = recyclerView.getMeasuredHeight();
+            }
+        }
+        if (z && motionEvent.getAction() == 1) {
+            this.c = false;
+            this.g = false;
+            this.h = false;
+            ol.r(this.l);
+            this.k.q(false);
+        }
+        return z;
     }
 
-    public final void c(int i, int i2) {
-        Bundle j = rw6.j(i2, "volume");
-        int i3 = this.d;
-        this.d = i3 + 1;
-        b(7, i3, i, null, j);
+    public final void d(int i, View view, boolean z) {
+        if (this.c) {
+            return;
+        }
+        this.b = -1;
+        ol.r(this.l);
+        this.g = false;
+        this.h = false;
+        sd9 sd9Var = this.k;
+        if (!sd9Var.v(i)) {
+            this.c = false;
+            return;
+        }
+        sd9Var.q(true);
+        sd9Var.k0(view, z);
+        this.c = true;
+        this.b = i;
     }
 
-    public final void d(int i, int i2) {
-        Bundle j = rw6.j(i2, "volume");
-        int i3 = this.d;
-        this.d = i3 + 1;
-        b(8, i3, i, null, j);
+    @Override // ed9
+    public final void c(boolean z) {
     }
 }

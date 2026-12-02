@@ -1,91 +1,42 @@
 // default package
 
-import android.net.Uri;
-import j$.util.DesugarCollections;
-import java.util.ArrayList;
-import java.util.Collections;
-import java.util.List;
-import java.util.Map;
+import java.util.Arrays;
+import org.telegram.tgnet.TLObject;
 
-/* compiled from: r8-map-id-f62e236920763c998eb624a0ee24bec0d616b5d14d253ce5ce80e1d3a8d76c43 */
+/* compiled from: r8-map-id-a1fbd2bd6d1f506293aad2a8b3024b9d8b92e90e827b38a0958e3a1a37fff2c9 */
 /* loaded from: classes.dex */
-public final class jk5 extends kk5 {
-    public static final jk5 o;
-    public final List d;
-    public final List e;
-    public final List f;
-    public final List g;
-    public final List h;
-    public final List i;
-    public final jq4 j;
-    public final List k;
-    public final Map l;
-    public final List m;
-    public final jl4 n;
+public final class jk5 extends gj2 {
+    public byte[] s;
+    public volatile boolean w;
+    public byte[] x;
 
-    static {
-        List list = Collections.EMPTY_LIST;
-        o = new jk5("", list, list, list, list, list, list, null, list, false, Collections.EMPTY_MAP, list, null);
-    }
-
-    public jk5(String str, List list, List list2, List list3, List list4, List list5, List list6, jq4 jq4Var, List list7, boolean z, Map map, List list8, jl4 jl4Var) {
-        super(str, list, z);
-        ArrayList arrayList = new ArrayList();
-        for (int i = 0; i < list2.size(); i++) {
-            Uri uri = ((ik5) list2.get(i)).a;
-            if (!arrayList.contains(uri)) {
-                arrayList.add(uri);
-            }
-        }
-        b(arrayList, list3);
-        b(arrayList, list4);
-        b(arrayList, list5);
-        b(arrayList, list6);
-        this.d = DesugarCollections.unmodifiableList(arrayList);
-        this.e = DesugarCollections.unmodifiableList(list2);
-        this.f = DesugarCollections.unmodifiableList(list3);
-        this.g = DesugarCollections.unmodifiableList(list4);
-        this.h = DesugarCollections.unmodifiableList(list5);
-        this.i = DesugarCollections.unmodifiableList(list6);
-        this.j = jq4Var;
-        this.k = list7 != null ? DesugarCollections.unmodifiableList(list7) : null;
-        this.l = DesugarCollections.unmodifiableMap(map);
-        this.m = DesugarCollections.unmodifiableList(list8);
-        this.n = jl4Var;
-    }
-
-    public static void b(ArrayList arrayList, List list) {
-        for (int i = 0; i < list.size(); i++) {
-            Uri uri = ((hk5) list.get(i)).a;
-            if (!arrayList.contains(uri)) {
-                arrayList.add(uri);
-            }
-        }
-    }
-
-    public static ArrayList c(List list, int i, List list2) {
-        ArrayList arrayList = new ArrayList(list2.size());
-        for (int i2 = 0; i2 < list.size(); i2++) {
-            Object obj = list.get(i2);
-            int i3 = 0;
-            while (true) {
-                if (i3 < list2.size()) {
-                    vhb vhbVar = (vhb) list2.get(i3);
-                    if (vhbVar.b == i && vhbVar.c == i2) {
-                        arrayList.add(obj);
-                        break;
-                    }
-                    i3++;
+    @Override // oe6
+    public final void a() {
+        try {
+            this.r.open(this.b);
+            int i = 0;
+            int i2 = 0;
+            while (i != -1 && !this.w) {
+                byte[] bArr = this.s;
+                if (bArr.length < i2 + TLObject.FLAG_14) {
+                    bArr = Arrays.copyOf(bArr, bArr.length + TLObject.FLAG_14);
+                    this.s = bArr;
+                }
+                i = this.r.read(bArr, i2, TLObject.FLAG_14);
+                if (i != -1) {
+                    i2 += i;
                 }
             }
+            if (!this.w) {
+                this.x = Arrays.copyOf(this.s, i2);
+            }
+        } finally {
+            coe.a(this.r);
         }
-        return arrayList;
     }
 
-    @Override // gi4
-    public final Object a(List list) {
-        ArrayList c = c(this.e, 0, list);
-        List list2 = Collections.EMPTY_LIST;
-        return new jk5(this.a, this.b, c, list2, c(this.g, 1, list), c(this.h, 2, list), list2, this.j, this.k, this.c, this.l, this.m, this.n);
+    @Override // oe6
+    public final void e() {
+        this.w = true;
     }
 }

@@ -1,19 +1,19 @@
 // default package
 
-import java.util.ArrayList;
+import android.view.MotionEvent;
 
-/* compiled from: r8-map-id-f62e236920763c998eb624a0ee24bec0d616b5d14d253ce5ce80e1d3a8d76c43 */
+/* compiled from: r8-map-id-a1fbd2bd6d1f506293aad2a8b3024b9d8b92e90e827b38a0958e3a1a37fff2c9 */
 /* loaded from: classes2.dex */
-public final class zx4 {
-    public final long a;
-    public yx4 b;
-    public ArrayList c;
-    public xf2 d;
-    public boolean e;
-    public boolean f;
-    public ArrayList g;
+public interface zx4 {
+    void C();
 
-    public zx4(long j) {
-        this.a = j;
-    }
+    boolean onDown(MotionEvent motionEvent);
+
+    boolean onFling(MotionEvent motionEvent, MotionEvent motionEvent2, float f, float f2);
+
+    void onLongPress(MotionEvent motionEvent);
+
+    boolean onScroll(MotionEvent motionEvent, MotionEvent motionEvent2, float f, float f2);
+
+    boolean onSingleTapUp(MotionEvent motionEvent);
 }

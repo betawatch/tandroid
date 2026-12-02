@@ -1,34 +1,17 @@
 // default package
 
-/* compiled from: r8-map-id-f62e236920763c998eb624a0ee24bec0d616b5d14d253ce5ce80e1d3a8d76c43 */
+/* compiled from: r8-map-id-a1fbd2bd6d1f506293aad2a8b3024b9d8b92e90e827b38a0958e3a1a37fff2c9 */
 /* loaded from: classes.dex */
-public final class j80 extends jk2 {
-    public final g80 a;
+public final class j80 implements xv7 {
+    public static final j80 a = new j80();
+    public static final ld4 b = new ld4("startMs", z00.n(z00.m(x19.class, new iy(1))));
+    public static final ld4 c = new ld4("endMs", z00.n(z00.m(x19.class, new iy(2))));
 
-    public j80(g80 g80Var) {
-        this.a = g80Var;
-    }
-
-    public final boolean equals(Object obj) {
-        if (obj == this) {
-            return true;
-        }
-        if (!(obj instanceof jk2)) {
-            return false;
-        }
-        jk2 jk2Var = (jk2) obj;
-        Object obj2 = ik2.a;
-        if (obj2.equals(obj2)) {
-            return this.a.equals(((j80) jk2Var).a);
-        }
-        return false;
-    }
-
-    public final int hashCode() {
-        return ((ik2.a.hashCode() ^ 1000003) * 1000003) ^ this.a.hashCode();
-    }
-
-    public final String toString() {
-        return "ClientInfo{clientType=" + ik2.a + ", androidClientInfo=" + this.a + "}";
+    @Override // o54
+    public final void a(Object obj, Object obj2) {
+        sxb sxbVar = (sxb) obj;
+        yv7 yv7Var = (yv7) obj2;
+        yv7Var.g(b, sxbVar.a);
+        yv7Var.g(c, sxbVar.b);
     }
 }

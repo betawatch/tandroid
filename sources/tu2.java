@@ -1,34 +1,40 @@
 // default package
 
-/* compiled from: r8-map-id-f62e236920763c998eb624a0ee24bec0d616b5d14d253ce5ce80e1d3a8d76c43 */
-/* loaded from: classes2.dex */
-public final /* synthetic */ class tu2 implements Runnable {
-    public final /* synthetic */ byte a;
-    public final /* synthetic */ fv2 b;
+import android.os.Parcel;
+import android.os.Parcelable;
 
-    public /* synthetic */ tu2(fv2 fv2Var, byte b) {
-        this.a = b;
-        this.b = fv2Var;
+/* compiled from: r8-map-id-a1fbd2bd6d1f506293aad2a8b3024b9d8b92e90e827b38a0958e3a1a37fff2c9 */
+/* loaded from: classes.dex */
+public final class tu2 extends c4 {
+    public static final Parcelable.Creator<tu2> CREATOR = new zse((byte) 24);
+    public final ms9 a;
+    public final boolean b;
+    public final boolean c;
+    public final int[] d;
+    public final int e;
+    public final int[] f;
+
+    public tu2(ms9 ms9Var, boolean z, boolean z2, int[] iArr, int i, int[] iArr2) {
+        this.a = ms9Var;
+        this.b = z;
+        this.c = z2;
+        this.d = iArr;
+        this.e = i;
+        this.f = iArr2;
     }
 
-    @Override // java.lang.Runnable
-    public final void run() {
-        byte b = this.a;
-        fv2 fv2Var = this.b;
-        switch (b) {
-            case 0:
-                fv2Var.e0();
-                break;
-            case 1:
-                if (fv2Var.K) {
-                    fv2Var.d.d.requestFocus();
-                    gl.F3(fv2Var.d.d);
-                    break;
-                }
-                break;
-            default:
-                fv2Var.presentFragment(ov1.ga(fv2Var.I), true);
-                break;
-        }
+    @Override // android.os.Parcelable
+    public final void writeToParcel(Parcel parcel, int i) {
+        int r = w4f.r(parcel, 20293);
+        w4f.k(parcel, 1, this.a, i);
+        w4f.q(parcel, 2, 4);
+        parcel.writeInt(this.b ? 1 : 0);
+        w4f.q(parcel, 3, 4);
+        parcel.writeInt(this.c ? 1 : 0);
+        w4f.g(parcel, 4, this.d);
+        w4f.q(parcel, 5, 4);
+        parcel.writeInt(this.e);
+        w4f.g(parcel, 6, this.f);
+        w4f.s(parcel, r);
     }
 }

@@ -1,71 +1,70 @@
 // default package
 
-import android.os.Parcel;
-import android.os.Parcelable;
-import android.util.Log;
+import org.json.JSONException;
+import org.json.JSONObject;
+import org.scilab.forge.jlatexmath.TeXSymbolParser;
 
-/* compiled from: r8-map-id-f62e236920763c998eb624a0ee24bec0d616b5d14d253ce5ce80e1d3a8d76c43 */
+/* compiled from: r8-map-id-a1fbd2bd6d1f506293aad2a8b3024b9d8b92e90e827b38a0958e3a1a37fff2c9 */
 /* loaded from: classes.dex */
-public final class gnd extends c4 {
-    public static final Parcelable.Creator<gnd> CREATOR = new vjd((byte) 24);
-    public final zod a;
-    public final int b;
-    public final int c;
-    public final int d;
+public final class gnd extends zod {
+    public final /* synthetic */ byte r;
+    public final /* synthetic */ double s;
+    public final /* synthetic */ ff9 t;
 
-    public gnd(zod zodVar, int i, int i2, int i3) {
-        this.a = zodVar;
-        this.b = i;
-        this.c = i2;
-        this.d = i3;
+    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
+    public /* synthetic */ gnd(ff9 ff9Var, double d, byte b) {
+        super(ff9Var, false);
+        this.r = b;
+        this.t = ff9Var;
+        this.s = d;
     }
 
-    public final void b(ch1 ch1Var) {
-        zod zodVar = this.a;
-        int i = this.b;
-        if (i == 1) {
-            ch1Var.a(zodVar);
-            return;
-        }
-        if (i == 2) {
-            ch1Var.b(zodVar);
-            return;
-        }
-        if (i == 3) {
-            ch1Var.c(zodVar);
-        } else {
-            if (i == 4) {
-                ch1Var.d(zodVar);
+    @Override // zod
+    public final void n() {
+        byte b = this.r;
+        double d = this.s;
+        ff9 ff9Var = this.t;
+        switch (b) {
+            case 0:
+                kkd kkdVar = ff9Var.c;
+                rkd o = o();
+                kkdVar.getClass();
+                if (Double.isInfinite(d) || Double.isNaN(d)) {
+                    throw new IllegalArgumentException("Volume cannot be " + d);
+                }
+                JSONObject jSONObject = new JSONObject();
+                long l = kkdVar.l();
+                try {
+                    jSONObject.put("requestId", l);
+                    jSONObject.put(TeXSymbolParser.TYPE_ATTR, "SET_VOLUME");
+                    jSONObject.put("mediaSessionId", kkdVar.p());
+                    JSONObject jSONObject2 = new JSONObject();
+                    jSONObject2.put("level", d);
+                    jSONObject.put("volume", jSONObject2);
+                } catch (JSONException unused) {
+                }
+                kkdVar.n(l, jSONObject.toString());
+                kkdVar.n.a(l, o);
                 return;
-            }
-            Log.w("ChannelEventParcelable", "Unknown type: " + i);
+            default:
+                kkd kkdVar2 = ff9Var.c;
+                rkd o2 = o();
+                if (kkdVar2.f == null) {
+                    throw new xjd();
+                }
+                JSONObject jSONObject3 = new JSONObject();
+                long l2 = kkdVar2.l();
+                try {
+                    jSONObject3.put("requestId", l2);
+                    jSONObject3.put(TeXSymbolParser.TYPE_ATTR, "SET_PLAYBACK_RATE");
+                    jSONObject3.put("playbackRate", d);
+                    v2f.i(kkdVar2.f, "mediaStatus should not be null");
+                    jSONObject3.put("mediaSessionId", kkdVar2.f.b);
+                } catch (JSONException unused2) {
+                }
+                kkdVar2.n(l2, jSONObject3.toString());
+                kkdVar2.u.a(l2, o2);
+                return;
         }
-    }
-
-    public final String toString() {
-        String valueOf = String.valueOf(this.a);
-        int i = this.b;
-        String num = i != 1 ? i != 2 ? i != 3 ? i != 4 ? Integer.toString(i) : "OUTPUT_CLOSED" : "INPUT_CLOSED" : "CHANNEL_CLOSED" : "CHANNEL_OPENED";
-        int i2 = this.c;
-        String num2 = i2 != 0 ? i2 != 1 ? i2 != 2 ? i2 != 3 ? Integer.toString(i2) : "CLOSE_REASON_LOCAL_CLOSE" : "CLOSE_REASON_REMOTE_CLOSE" : "CLOSE_REASON_DISCONNECTED" : "CLOSE_REASON_NORMAL";
-        StringBuilder m = psb.m("ChannelEventParcelable[, channel=", valueOf, ", type=", num, ", closeReason=");
-        m.append(num2);
-        m.append(", appErrorCode=");
-        m.append(this.d);
-        m.append("]");
-        return m.toString();
-    }
-
-    @Override // android.os.Parcelable
-    public final void writeToParcel(Parcel parcel, int i) {
-        int r = y3f.r(parcel, 20293);
-        y3f.k(parcel, 2, this.a, i);
-        y3f.q(parcel, 3, 4);
-        parcel.writeInt(this.b);
-        y3f.q(parcel, 4, 4);
-        parcel.writeInt(this.c);
-        y3f.q(parcel, 5, 4);
-        parcel.writeInt(this.d);
-        y3f.s(parcel, r);
     }
 }

@@ -1,25 +1,16 @@
 // default package
 
-import android.graphics.PointF;
+import java.util.LinkedHashMap;
 
-/* compiled from: r8-map-id-f62e236920763c998eb624a0ee24bec0d616b5d14d253ce5ce80e1d3a8d76c43 */
-/* loaded from: classes3.dex */
-public final class f39 {
-    public final String a;
-    public final PointF[] b;
-    public final float c;
-    public final float d;
+/* compiled from: r8-map-id-a1fbd2bd6d1f506293aad2a8b3024b9d8b92e90e827b38a0958e3a1a37fff2c9 */
+/* loaded from: classes.dex */
+public abstract class f39 {
+    public static final LinkedHashMap a;
 
-    public f39(String str, PointF[] pointFArr) {
-        this.a = str;
-        this.b = pointFArr;
-        float f = 0.0f;
-        float f2 = 0.0f;
-        for (PointF pointF : pointFArr) {
-            f += pointF.x;
-            f2 += pointF.y;
-        }
-        this.c = f / pointFArr.length;
-        this.d = f2 / pointFArr.length;
+    static {
+        q28[] q28VarArr = {new q28(s64.r, new i1((byte) 26)), new q28(s64.f, new i1((byte) 0)), new q28(s64.y, new i1((byte) 16)), new q28(s64.s, new i1((byte) 1)), new q28(s64.w, new i1((byte) 3)), new q28(s64.c, new i1((byte) 10)), new q28(s64.n, new i1((byte) 4)), new q28(s64.e, new i1((byte) 12)), new q28(s64.x, new i1((byte) 14)), new q28(s64.b, new i1((byte) 17)), new q28(s64.d, new i1((byte) 22)), new q28(s64.h, new i1((byte) 24))};
+        LinkedHashMap linkedHashMap = new LinkedHashMap(uo6.b(12));
+        uo6.d(linkedHashMap, q28VarArr);
+        a = linkedHashMap;
     }
 }

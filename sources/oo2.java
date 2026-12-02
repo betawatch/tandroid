@@ -1,69 +1,115 @@
 // default package
 
-import java.util.ArrayList;
-import org.telegram.messenger.beta.R;
-import org.telegram.tgnet.TLRPC;
-import org.telegram.tgnet.tl.TL_communities;
+import java.io.Serializable;
 
-/* compiled from: r8-map-id-f62e236920763c998eb624a0ee24bec0d616b5d14d253ce5ce80e1d3a8d76c43 */
-/* loaded from: classes2.dex */
-public final /* synthetic */ class oo2 implements ohc {
-    public final /* synthetic */ byte a;
-    public final /* synthetic */ to2 b;
+/* compiled from: r8-map-id-a1fbd2bd6d1f506293aad2a8b3024b9d8b92e90e827b38a0958e3a1a37fff2c9 */
+/* loaded from: classes.dex */
+public final class oo2 implements jz2, Serializable {
+    public final jz2 a;
+    public final hz2 b;
 
-    public /* synthetic */ oo2(to2 to2Var, byte b) {
-        this.a = b;
-        this.b = to2Var;
+    public oo2(hz2 hz2Var, jz2 jz2Var) {
+        jz2Var.getClass();
+        this.a = jz2Var;
+        this.b = hz2Var;
     }
 
-    @Override // ohc
-    public final void a(Object obj, Object obj2) {
-        String M0;
-        byte b = this.a;
-        to2 to2Var = this.b;
-        switch (b) {
-            case 0:
-                ArrayList arrayList = (ArrayList) obj;
-                arrayList.add(hdc.l(0, to2Var.h));
-                hdc c = hdc.c(1, R.drawable.msg_groups_create, ue6.M0(2131751896, null));
-                c.r = true;
-                arrayList.add(c);
-                arrayList.add(hdc.F(2, gl.M(14.0f)));
-                ArrayList arrayList2 = to2Var.n;
-                if (arrayList2 != null && !arrayList2.isEmpty()) {
-                    arrayList.add(hdc.u(3, ue6.M0(2131751926, null)));
-                    ArrayList arrayList3 = to2Var.n;
-                    int size = arrayList3.size();
-                    int i = 0;
-                    while (i < size) {
-                        Object obj3 = arrayList3.get(i);
-                        i++;
-                        TLRPC.Chat chat = (TLRPC.Chat) obj3;
-                        TLRPC.ChatFull N0 = to2Var.getMessagesController().N0(chat.id);
-                        hdc x = hdc.x(chat);
-                        long j = chat.id;
-                        x.d = (int) (j ^ (j >>> 32));
-                        if (N0 != null) {
-                            ArrayList<TL_communities.CommunityPeer> arrayList4 = N0.linked_peers;
-                            M0 = ue6.G(arrayList4 != null ? arrayList4.size() : 0, "Chats", new Object[0]);
-                        } else {
-                            M0 = ue6.M0(2131748522, null);
-                        }
-                        x.n = M0;
-                        arrayList.add(x);
-                    }
-                    break;
-                }
-                break;
-            default:
-                TLRPC.TL_error tL_error = (TLRPC.TL_error) obj2;
-                if (tL_error == null) {
-                    jq2.d(0, to2Var.b, to2Var);
-                    break;
-                } else {
-                    p31.b0(to2Var).g0(tL_error, false);
-                    break;
-                }
+    public final boolean equals(Object obj) {
+        boolean z;
+        if (this == obj) {
+            return true;
         }
+        if (obj instanceof oo2) {
+            oo2 oo2Var = (oo2) obj;
+            int i = 2;
+            oo2 oo2Var2 = oo2Var;
+            int i2 = 2;
+            while (true) {
+                jz2 jz2Var = oo2Var2.a;
+                oo2Var2 = jz2Var instanceof oo2 ? (oo2) jz2Var : null;
+                if (oo2Var2 == null) {
+                    break;
+                }
+                i2++;
+            }
+            oo2 oo2Var3 = this;
+            while (true) {
+                jz2 jz2Var2 = oo2Var3.a;
+                oo2Var3 = jz2Var2 instanceof oo2 ? (oo2) jz2Var2 : null;
+                if (oo2Var3 == null) {
+                    break;
+                }
+                i++;
+            }
+            if (i2 == i) {
+                while (true) {
+                    hz2 hz2Var = this.b;
+                    if (!pv5.a(oo2Var.get(hz2Var.getKey()), hz2Var)) {
+                        z = false;
+                        break;
+                    }
+                    jz2 jz2Var3 = this.a;
+                    if (!(jz2Var3 instanceof oo2)) {
+                        jz2Var3.getClass();
+                        hz2 hz2Var2 = (hz2) jz2Var3;
+                        z = pv5.a(oo2Var.get(hz2Var2.getKey()), hz2Var2);
+                        break;
+                    }
+                    this = (oo2) jz2Var3;
+                }
+                if (z) {
+                    return true;
+                }
+            }
+        }
+        return false;
+    }
+
+    @Override // jz2
+    public final Object fold(Object obj, av4 av4Var) {
+        return av4Var.invoke(this.a.fold(obj, av4Var), this.b);
+    }
+
+    @Override // jz2
+    public final hz2 get(iz2 iz2Var) {
+        iz2Var.getClass();
+        while (true) {
+            hz2 hz2Var = this.b.get(iz2Var);
+            if (hz2Var != null) {
+                return hz2Var;
+            }
+            jz2 jz2Var = this.a;
+            if (!(jz2Var instanceof oo2)) {
+                return jz2Var.get(iz2Var);
+            }
+            this = (oo2) jz2Var;
+        }
+    }
+
+    public final int hashCode() {
+        return this.b.hashCode() + this.a.hashCode();
+    }
+
+    @Override // jz2
+    public final jz2 minusKey(iz2 iz2Var) {
+        iz2Var.getClass();
+        hz2 hz2Var = this.b;
+        hz2 hz2Var2 = hz2Var.get(iz2Var);
+        jz2 jz2Var = this.a;
+        if (hz2Var2 != null) {
+            return jz2Var;
+        }
+        jz2 minusKey = jz2Var.minusKey(iz2Var);
+        return minusKey == jz2Var ? this : minusKey == x44.a ? hz2Var : new oo2(hz2Var, minusKey);
+    }
+
+    @Override // jz2
+    public final jz2 plus(jz2 jz2Var) {
+        jz2Var.getClass();
+        return jz2Var == x44.a ? this : (jz2) jz2Var.fold(this, new no2((byte) 1));
+    }
+
+    public final String toString() {
+        return "[" + ((String) fold("", new no2((byte) 0))) + ']';
     }
 }

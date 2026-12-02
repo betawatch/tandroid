@@ -1,53 +1,36 @@
 // default package
 
-import android.view.ViewGroup;
-import android.widget.FrameLayout;
-import android.widget.ImageView;
-import android.widget.LinearLayout;
-import android.widget.TextView;
-import java.util.ArrayList;
-import java.util.HashMap;
-import java.util.HashSet;
-import java.util.IdentityHashMap;
-import org.telegram.messenger.Utilities;
 import org.telegram.tgnet.tl.TL_feed;
 
-/* compiled from: r8-map-id-f62e236920763c998eb624a0ee24bec0d616b5d14d253ce5ce80e1d3a8d76c43 */
+/* compiled from: r8-map-id-a1fbd2bd6d1f506293aad2a8b3024b9d8b92e90e827b38a0958e3a1a37fff2c9 */
 /* loaded from: classes2.dex */
-public final class eq7 {
-    public boolean A;
-    public boolean B;
-    public boolean C;
-    public boolean D;
-    public long E;
-    public TL_feed.FeedPosition F;
-    public TL_feed.FeedPosition G;
-    public op7 H;
-    public dq7 g;
-    public kz6 h;
-    public wp7 i;
-    public FrameLayout j;
-    public bw8 k;
-    public LinearLayout l;
-    public ImageView m;
-    public TextView n;
-    public Boolean o;
-    public ViewGroup p;
-    public rm4 q;
-    public boolean s;
-    public boolean t;
-    public boolean u;
-    public boolean v;
-    public boolean w;
-    public boolean x;
-    public boolean y;
-    public boolean z;
-    public final ArrayList a = new ArrayList();
-    public final HashSet b = new HashSet();
-    public final IdentityHashMap c = new IdentityHashMap();
-    public final HashMap d = new HashMap();
-    public final HashMap e = new HashMap();
-    public final HashSet f = new HashSet();
-    public int r = Utilities.b.nextInt(3);
-    public final HashMap I = new HashMap();
+public final /* synthetic */ class eq7 implements Runnable {
+    public final /* synthetic */ byte a;
+    public final /* synthetic */ xq7 b;
+    public final /* synthetic */ uq7 c;
+
+    public /* synthetic */ eq7(xq7 xq7Var, uq7 uq7Var, byte b) {
+        this.a = b;
+        this.b = xq7Var;
+        this.c = uq7Var;
+    }
+
+    @Override // java.lang.Runnable
+    public final void run() {
+        byte b = this.a;
+        uq7 uq7Var = this.c;
+        xq7 xq7Var = this.b;
+        switch (b) {
+            case 0:
+                xq7Var.T0(uq7Var);
+                break;
+            default:
+                xq7Var.getClass();
+                uq7Var.H = null;
+                TL_feed.TL_feed_readFeed tL_feed_readFeed = new TL_feed.TL_feed_readFeed();
+                tL_feed_readFeed.max_position = uq7Var.G;
+                xq7Var.getConnectionsManager().sendRequest(tL_feed_readFeed, new dq7(xq7Var, (byte) 1));
+                break;
+        }
+    }
 }

@@ -1,43 +1,36 @@
 // default package
 
-import android.content.Context;
-import android.graphics.Canvas;
-import android.graphics.Paint;
-import android.view.View;
+import java.util.concurrent.Executor;
 
-/* compiled from: r8-map-id-f62e236920763c998eb624a0ee24bec0d616b5d14d253ce5ce80e1d3a8d76c43 */
-/* loaded from: classes2.dex */
-public final class nq3 extends View {
-    public boolean a;
-    public final Paint b;
-    public final atb c;
+/* JADX WARN: Failed to restore enum class, 'enum' modifier and super class removed */
+/* JADX WARN: Unknown enum class pattern. Please report as an issue! */
+/* compiled from: r8-map-id-a1fbd2bd6d1f506293aad2a8b3024b9d8b92e90e827b38a0958e3a1a37fff2c9 */
+/* loaded from: classes.dex */
+public final class nq3 implements Executor {
+    public static final nq3 a;
+    public static final /* synthetic */ nq3[] b;
 
-    public nq3(Context context, atb atbVar) {
-        super(context);
-        this.b = new Paint();
-        this.c = atbVar;
-        setPadding(0, gl.M(8.0f), 0, gl.M(8.0f));
+    static {
+        nq3 nq3Var = new nq3("INSTANCE", 0);
+        a = nq3Var;
+        b = new nq3[]{nq3Var};
     }
 
-    @Override // android.view.View
-    public final void onDraw(Canvas canvas) {
-        boolean z = this.a;
-        atb atbVar = this.c;
-        Paint paint = this.b;
-        if (z) {
-            paint.setColor(yn2.f(0.2f, -16777216, etb.v0(etb.lh, atbVar)));
-        } else {
-            paint.setColor(etb.v0(etb.d7, atbVar));
-        }
-        canvas.drawLine(getPaddingLeft(), getPaddingTop(), getWidth() - getPaddingRight(), getPaddingTop(), paint);
+    public static nq3 valueOf(String str) {
+        return (nq3) Enum.valueOf(nq3.class, str);
     }
 
-    @Override // android.view.View
-    public final void onMeasure(int i, int i2) {
-        setMeasuredDimension(View.MeasureSpec.getSize(i), getPaddingBottom() + getPaddingTop() + 1);
+    public static nq3[] values() {
+        return (nq3[]) b.clone();
     }
 
-    public void setForceDarkTheme(boolean z) {
-        this.a = z;
+    @Override // java.util.concurrent.Executor
+    public final void execute(Runnable runnable) {
+        runnable.run();
+    }
+
+    @Override // java.lang.Enum
+    public final String toString() {
+        return "MoreExecutors.directExecutor()";
     }
 }

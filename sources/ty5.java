@@ -1,25 +1,7 @@
 // default package
 
-/* compiled from: r8-map-id-f62e236920763c998eb624a0ee24bec0d616b5d14d253ce5ce80e1d3a8d76c43 */
-/* loaded from: classes.dex */
-public final /* synthetic */ class ty5 extends su4 implements iu4 {
-    public static final ty5 a = new ty5(3, uy5.class, "registerSelectForOnJoin", "registerSelectForOnJoin(Lkotlinx/coroutines/selects/SelectInstance;Ljava/lang/Object;)V", 0);
-
-    @Override // iu4
-    public final Object a(Object obj, Object obj2, Object obj3) {
-        Object v;
-        uy5 uy5Var = (uy5) obj;
-        if (obj2 != null) {
-            throw new ClassCastException();
-        }
-        int i = uy5.c;
-        do {
-            v = uy5Var.v();
-            if (!(v instanceof gs5)) {
-                throw null;
-            }
-        } while (uy5Var.K(v) < 0);
-        fwe.c(uy5Var, true, new py5());
-        throw null;
-    }
+/* compiled from: r8-map-id-a1fbd2bd6d1f506293aad2a8b3024b9d8b92e90e827b38a0958e3a1a37fff2c9 */
+/* loaded from: classes2.dex */
+public final class ty5 extends f73 {
+    public String g;
 }

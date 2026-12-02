@@ -1,87 +1,42 @@
 // default package
 
 import android.content.Context;
-import android.view.MotionEvent;
+import android.text.TextUtils;
 
-/* compiled from: r8-map-id-f62e236920763c998eb624a0ee24bec0d616b5d14d253ce5ce80e1d3a8d76c43 */
+/* compiled from: r8-map-id-a1fbd2bd6d1f506293aad2a8b3024b9d8b92e90e827b38a0958e3a1a37fff2c9 */
 /* loaded from: classes3.dex */
-public final class x8a extends lnc {
-    public boolean x0;
-    public final /* synthetic */ c9a y0;
-    public final /* synthetic */ c9a z0;
+public final class x8a extends n1a {
+    public ap9 f;
+    public final /* synthetic */ k9a h;
 
     /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
-    public x8a(c9a c9aVar, Context context) {
-        super(context);
-        this.z0 = c9aVar;
-        this.y0 = c9aVar;
+    public x8a(k9a k9aVar, Context context, w73 w73Var) {
+        super(context, 13.0f, w73Var);
+        this.h = k9aVar;
     }
 
-    public final boolean A(MotionEvent motionEvent) {
-        if (motionEvent.getAction() == 0) {
-            this.x0 = true;
+    @Override // n1a
+    public final void a(String str) {
+        ap9 ap9Var = this.f;
+        if (ap9Var != null) {
+            ol.r(ap9Var);
         }
-        if (this.x0 && this.y0.y <= 0) {
-            try {
-                return super.onInterceptTouchEvent(motionEvent);
-            } catch (Exception unused) {
+        this.f = new ap9(this, str, (byte) 28);
+        boolean isEmpty = TextUtils.isEmpty(str);
+        ap9 ap9Var2 = this.f;
+        if (isEmpty) {
+            ap9Var2.run();
+        } else {
+            ol.e3(ap9Var2, 300L);
+        }
+        if (this.f != null) {
+            k9a k9aVar = this.h;
+            if (k9aVar.R) {
+                return;
             }
+            k9aVar.R = true;
+            k9aVar.x.E();
+            k9aVar.y.g1(0, -k9aVar.r.getPaddingTop());
         }
-        return false;
-    }
-
-    public final boolean B(MotionEvent motionEvent) {
-        if (motionEvent.getAction() == 0) {
-            this.x0 = true;
-        }
-        if (!this.x0 || this.y0.y > 0) {
-            return false;
-        }
-        return super.onTouchEvent(motionEvent);
-    }
-
-    @Override // android.view.ViewGroup, android.view.View
-    public final boolean dispatchTouchEvent(MotionEvent motionEvent) {
-        float currentTopOffset;
-        float y = motionEvent.getY();
-        currentTopOffset = this.z0.getCurrentTopOffset();
-        if (y >= currentTopOffset || motionEvent.getAction() != 0) {
-            return super.dispatchTouchEvent(motionEvent);
-        }
-        return false;
-    }
-
-    @Override // lnc, android.view.ViewGroup
-    public final boolean onInterceptTouchEvent(MotionEvent motionEvent) {
-        float currentTopOffset;
-        float currentTopOffset2;
-        float y = motionEvent.getY();
-        c9a c9aVar = this.z0;
-        currentTopOffset = c9aVar.getCurrentTopOffset();
-        if (y < currentTopOffset) {
-            return false;
-        }
-        currentTopOffset2 = c9aVar.getCurrentTopOffset();
-        if (Math.abs(currentTopOffset2 - c9aVar.d) > gl.M(1.0f)) {
-            return false;
-        }
-        return A(motionEvent);
-    }
-
-    @Override // lnc, android.view.View
-    public final boolean onTouchEvent(MotionEvent motionEvent) {
-        float currentTopOffset;
-        float currentTopOffset2;
-        float y = motionEvent.getY();
-        c9a c9aVar = this.z0;
-        currentTopOffset = c9aVar.getCurrentTopOffset();
-        if (y < currentTopOffset) {
-            return false;
-        }
-        currentTopOffset2 = c9aVar.getCurrentTopOffset();
-        if (Math.abs(currentTopOffset2 - c9aVar.d) > gl.M(1.0f)) {
-            return false;
-        }
-        return B(motionEvent);
     }
 }

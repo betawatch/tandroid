@@ -1,44 +1,24 @@
 // default package
 
-import android.os.Bundle;
-import java.util.concurrent.locks.ReentrantLock;
+import android.os.Parcel;
+import android.os.Parcelable;
 
-/* compiled from: r8-map-id-f62e236920763c998eb624a0ee24bec0d616b5d14d253ce5ce80e1d3a8d76c43 */
+/* compiled from: r8-map-id-a1fbd2bd6d1f506293aad2a8b3024b9d8b92e90e827b38a0958e3a1a37fff2c9 */
 /* loaded from: classes.dex */
-public final class sbd implements z25, a35 {
-    public final /* synthetic */ tbd a;
+public final class sbd extends c4 {
+    public static final Parcelable.Creator<sbd> CREATOR = new j17((byte) 25);
+    public final String a;
 
-    public /* synthetic */ sbd(tbd tbdVar) {
-        this.a = tbdVar;
+    public sbd(String str) {
+        str.getClass();
+        this.a = str;
     }
 
-    @Override // z25
-    public final void onConnected(Bundle bundle) {
-        tbd tbdVar = this.a;
-        x1f.h(tbdVar.I);
-        ypa ypaVar = tbdVar.w;
-        x1f.h(ypaVar);
-        ypaVar.B(new rbd(tbdVar));
-    }
-
-    @Override // a35
-    public final void onConnectionFailed(zt2 zt2Var) {
-        tbd tbdVar = this.a;
-        ReentrantLock reentrantLock = tbdVar.b;
-        reentrantLock.lock();
-        try {
-            if (tbdVar.x && !zt2Var.b()) {
-                tbdVar.f();
-                tbdVar.b();
-            } else {
-                tbdVar.g(zt2Var);
-            }
-        } finally {
-            reentrantLock.unlock();
-        }
-    }
-
-    @Override // z25
-    public final void onConnectionSuspended(int i) {
+    @Override // android.os.Parcelable
+    public final void writeToParcel(Parcel parcel, int i) {
+        parcel.getClass();
+        int r = w4f.r(parcel, 20293);
+        w4f.l(parcel, 1, this.a);
+        w4f.s(parcel, r);
     }
 }

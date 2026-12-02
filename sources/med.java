@@ -1,55 +1,63 @@
 // default package
 
-import android.os.IInterface;
-import android.os.Parcel;
-import com.google.android.gms.common.api.Status;
+import android.os.Handler;
+import android.os.Looper;
+import android.os.Message;
+import android.util.Log;
+import java.util.ArrayList;
+import java.util.concurrent.atomic.AtomicInteger;
 
-/* compiled from: r8-map-id-f62e236920763c998eb624a0ee24bec0d616b5d14d253ce5ce80e1d3a8d76c43 */
+/* compiled from: r8-map-id-a1fbd2bd6d1f506293aad2a8b3024b9d8b92e90e827b38a0958e3a1a37fff2c9 */
 /* loaded from: classes.dex */
-public final class med extends n9d implements IInterface {
-    public final /* synthetic */ byte b;
-    public final /* synthetic */ ped c;
+public final class med implements Handler.Callback {
+    public final yc9 a;
+    public final le9 n;
+    public final ArrayList b = new ArrayList();
+    public final ArrayList c = new ArrayList();
+    public final ArrayList d = new ArrayList();
+    public volatile boolean e = false;
+    public final AtomicInteger f = new AtomicInteger(0);
+    public boolean h = false;
+    public final Object r = new Object();
 
-    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
-    public med(ped pedVar, byte b) {
-        super("com.google.android.gms.auth.api.signin.internal.ISignInCallbacks", (byte) 2);
-        this.b = b;
-        this.c = pedVar;
+    public med(Looper looper, yc9 yc9Var) {
+        this.a = yc9Var;
+        this.n = new le9(looper, this);
     }
 
-    @Override // n9d
-    public final boolean c(int i, Parcel parcel, Parcel parcel2) {
-        ped pedVar = this.c;
-        byte b = this.b;
-        switch (i) {
-            case 101:
-                ged.b(parcel);
-                u5d.b();
-                return false;
-            case or7.m1 /* 102 */:
-                Status status = (Status) ged.a(parcel, Status.CREATOR);
-                ged.b(parcel);
-                switch (b) {
-                    case 0:
-                        pedVar.a(status);
-                        break;
-                    default:
-                        throw new UnsupportedOperationException();
-                }
-            case or7.n1 /* 103 */:
-                Status status2 = (Status) ged.a(parcel, Status.CREATOR);
-                ged.b(parcel);
-                switch (b) {
-                    case 1:
-                        pedVar.a(status2);
-                        break;
-                    default:
-                        throw new UnsupportedOperationException();
-                }
-            default:
-                return false;
+    public final void a(v35 v35Var) {
+        v2f.h(v35Var);
+        synchronized (this.r) {
+            ArrayList arrayList = this.d;
+            if (arrayList.contains(v35Var)) {
+                String valueOf = String.valueOf(v35Var);
+                StringBuilder sb = new StringBuilder(valueOf.length() + 67);
+                sb.append("registerConnectionFailedListener(): listener ");
+                sb.append(valueOf);
+                sb.append(" is already registered");
+                Log.w("GmsClientEvents", sb.toString());
+            } else {
+                arrayList.add(v35Var);
+            }
         }
-        parcel2.writeNoException();
+    }
+
+    @Override // android.os.Handler.Callback
+    public final boolean handleMessage(Message message) {
+        int i = message.what;
+        if (i != 1) {
+            StringBuilder sb = new StringBuilder(String.valueOf(i).length() + 34);
+            sb.append("Don't know how to handle message: ");
+            sb.append(i);
+            Log.wtf("GmsClientEvents", sb.toString(), new Exception());
+            return false;
+        }
+        u35 u35Var = (u35) message.obj;
+        synchronized (this.r) {
+            if (this.e && this.a.p() && this.b.contains(u35Var)) {
+                u35Var.onConnected(null);
+            }
+        }
         return true;
     }
 }

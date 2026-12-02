@@ -1,37 +1,16 @@
 // default package
 
-import j$.util.Objects;
-import java.util.Set;
+import com.google.android.gms.tasks.TaskCompletionSource;
 
-/* compiled from: r8-map-id-f62e236920763c998eb624a0ee24bec0d616b5d14d253ce5ce80e1d3a8d76c43 */
+/* compiled from: r8-map-id-a1fbd2bd6d1f506293aad2a8b3024b9d8b92e90e827b38a0958e3a1a37fff2c9 */
 /* loaded from: classes.dex */
-public final class gcd implements qg0 {
-    public final s25 a;
-    public final go b;
-    public wl5 c;
-    public Set d;
-    public boolean e;
-    public final /* synthetic */ c35 f;
+public final class gcd extends mad {
+    public final /* synthetic */ TaskCompletionSource b;
 
-    public gcd(c35 c35Var, s25 s25Var, go goVar) {
-        Objects.requireNonNull(c35Var);
-        this.f = c35Var;
-        this.c = null;
-        this.d = null;
-        this.e = false;
-        this.a = s25Var;
-        this.b = goVar;
-    }
-
-    @Override // qg0
-    public final void a(zt2 zt2Var) {
-        this.f.y.post(new ewd((Object) this, (Object) zt2Var, false, (byte) 12));
-    }
-
-    public final void b(zt2 zt2Var) {
-        ecd ecdVar = (ecd) this.f.s.get(this.b);
-        if (ecdVar != null) {
-            ecdVar.k(zt2Var);
-        }
+    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
+    public gcd(TaskCompletionSource taskCompletionSource) {
+        super((byte) 0, false);
+        this.b = taskCompletionSource;
+        attachInterface(this, "com.google.firebase.pnv.internal.IFpnvCallbacks");
     }
 }

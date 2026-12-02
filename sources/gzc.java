@@ -1,89 +1,30 @@
 // default package
 
-import org.telegram.ui.Wallet.c;
+import org.telegram.ui.ActionBar.AlertDialog$Builder;
 
-/* compiled from: r8-map-id-f62e236920763c998eb624a0ee24bec0d616b5d14d253ce5ce80e1d3a8d76c43 */
+/* compiled from: r8-map-id-a1fbd2bd6d1f506293aad2a8b3024b9d8b92e90e827b38a0958e3a1a37fff2c9 */
 /* loaded from: classes3.dex */
-public final /* synthetic */ class gzc implements qhc {
+public final /* synthetic */ class gzc implements Runnable {
     public final /* synthetic */ byte a;
-    public final /* synthetic */ pzc b;
-    public final /* synthetic */ c c;
-    public final /* synthetic */ long d;
+    public final /* synthetic */ hzc b;
 
-    public /* synthetic */ gzc(pzc pzcVar, c cVar, long j, byte b) {
+    public /* synthetic */ gzc(hzc hzcVar, byte b) {
         this.a = b;
-        this.b = pzcVar;
-        this.c = cVar;
-        this.d = j;
+        this.b = hzcVar;
     }
 
-    @Override // qhc
-    public final void a(Object obj, Object obj2, Object obj3) {
+    @Override // java.lang.Runnable
+    public final void run() {
         byte b = this.a;
-        final pzc pzcVar = this.b;
+        hzc hzcVar = this.b;
         switch (b) {
             case 0:
-                final vhc vhcVar = (vhc) obj3;
-                final byte b2 = 0;
-                this.c.q0(pzcVar.f, pzcVar.h, this.d, (String) obj, ((Boolean) obj2).booleanValue() ? pzcVar.n0() : null, null, pzcVar.n, new vhc() { // from class: izc
-                    @Override // vhc
-                    public final void a(Object obj4) {
-                        byte b3 = b2;
-                        byte b4 = 4;
-                        vhc vhcVar2 = vhcVar;
-                        pzc pzcVar2 = pzcVar;
-                        String str = (String) obj4;
-                        pzcVar2.getClass();
-                        switch (b3) {
-                            case 0:
-                                vhcVar2.a(str);
-                                if (!c.N(str) && str == null) {
-                                    pzcVar2.fragmentView.postDelayed(new czc(pzcVar2, b4), 220L);
-                                    break;
-                                }
-                                break;
-                            default:
-                                vhcVar2.a(str);
-                                if (!c.N(str) && str == null) {
-                                    pzcVar2.fragmentView.postDelayed(new czc(pzcVar2, b4), 220L);
-                                    break;
-                                }
-                                break;
-                        }
-                    }
-                }, new fzc(pzcVar, (byte) 2));
+                AlertDialog$Builder alertDialog$Builder = new AlertDialog$Builder(0, hzcVar.getResourceProvider(), hzcVar.getParentActivity());
+                alertDialog$Builder.a.U = pf6.M0(2131742761, null);
+                z00.u(null, 2131747545, alertDialog$Builder, null);
                 break;
             default:
-                String str = (String) obj;
-                final vhc vhcVar2 = (vhc) obj3;
-                final byte b3 = 1;
-                this.c.q0(pzcVar.f, pzcVar.h, this.d, str, ((Boolean) obj2).booleanValue() ? pzcVar.n0() : null, null, pzcVar.n, new vhc() { // from class: izc
-                    @Override // vhc
-                    public final void a(Object obj4) {
-                        byte b32 = b3;
-                        byte b4 = 4;
-                        vhc vhcVar22 = vhcVar2;
-                        pzc pzcVar2 = pzcVar;
-                        String str2 = (String) obj4;
-                        pzcVar2.getClass();
-                        switch (b32) {
-                            case 0:
-                                vhcVar22.a(str2);
-                                if (!c.N(str2) && str2 == null) {
-                                    pzcVar2.fragmentView.postDelayed(new czc(pzcVar2, b4), 220L);
-                                    break;
-                                }
-                                break;
-                            default:
-                                vhcVar22.a(str2);
-                                if (!c.N(str2) && str2 == null) {
-                                    pzcVar2.fragmentView.postDelayed(new czc(pzcVar2, b4), 220L);
-                                    break;
-                                }
-                                break;
-                        }
-                    }
-                }, new fzc(pzcVar, (byte) 3));
+                hzcVar.d0();
                 break;
         }
     }

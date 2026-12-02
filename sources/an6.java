@@ -1,84 +1,77 @@
 // default package
 
-import android.util.SparseIntArray;
-import java.util.ArrayList;
-import org.telegram.tgnet.TLRPC;
+import android.os.Build;
 
-/* compiled from: r8-map-id-f62e236920763c998eb624a0ee24bec0d616b5d14d253ce5ce80e1d3a8d76c43 */
+/* compiled from: r8-map-id-a1fbd2bd6d1f506293aad2a8b3024b9d8b92e90e827b38a0958e3a1a37fff2c9 */
 /* loaded from: classes2.dex */
-public final class an6 extends toe {
-    public int a;
-    public int b;
-    public int c;
-    public int d;
-    public int e;
-    public int f;
-    public int g;
-    public final SparseIntArray h = new SparseIntArray();
-    public final SparseIntArray i = new SparseIntArray();
-    public final ArrayList j = new ArrayList();
-    public final ArrayList k = new ArrayList();
-    public final /* synthetic */ in6 l;
+public final /* synthetic */ class an6 implements Runnable {
+    public final /* synthetic */ byte a;
+    public final /* synthetic */ fn6 b;
 
-    public an6(in6 in6Var) {
-        this.l = in6Var;
+    public /* synthetic */ an6(fn6 fn6Var, byte b) {
+        this.a = b;
+        this.b = fn6Var;
     }
 
-    public static void f(int i, int i2, SparseIntArray sparseIntArray) {
-        if (i2 >= 0) {
-            sparseIntArray.put(i2, i);
+    @Override // java.lang.Runnable
+    public final void run() {
+        b35 b35Var;
+        e35[] e35VarArr;
+        byte b = this.a;
+        fn6 fn6Var = this.b;
+        switch (b) {
+            case 0:
+                if (Build.VERSION.SDK_INT >= 31 && (b35Var = fn6Var.X) != null) {
+                    b35Var.c.d = 0L;
+                    fn6Var.Y.c.d = 0L;
+                    fn6Var.d0();
+                    break;
+                }
+                break;
+            case 1:
+                fn6Var.p0();
+                break;
+            case 2:
+                ia1.k0(fn6Var);
+                break;
+            case 3:
+                fn6Var.q0();
+                break;
+            case 4:
+                new up7(fn6Var, fn6Var.getParentActivity()).show();
+                break;
+            case 5:
+                fn6Var.presentFragment(new ia1(wt2.l("needFinishFragment", false)));
+                break;
+            case 6:
+                fn6Var.h0();
+                break;
+            case 7:
+                fn6Var.i0(false);
+                break;
+            case 8:
+                if (fn6Var.getParentActivity() != null && (e35VarArr = fn6Var.O) != null) {
+                    float width = ((r0.getWidth() / 2.0f) + (fn6Var.b.getWidth() - ((e35VarArr[5].getX() + fn6Var.J.getX()) + r0.getWidth()))) / ol.p;
+                    fk5 fk5Var = new fk5(fn6Var.getParentActivity(), 3);
+                    fn6Var.U = fk5Var;
+                    fk5Var.setTranslationY(ol.M(4.0f) + (-fn6Var.P));
+                    fn6Var.U.setPadding(ol.M(7.33f), 0, ol.M(7.33f), 0);
+                    fn6Var.U.q(false);
+                    fn6Var.U.j(true);
+                    fn6Var.U.u(pf6.M0(2131743940, null));
+                    fn6Var.U.o(1.0f, (-width) + 7.33f);
+                    fn6Var.b.addView(fn6Var.U, tye.d(-1, 100.0f, 87, 0.0f, 0.0f, 0.0f, 72.0f));
+                    fk5 fk5Var2 = fn6Var.U;
+                    fk5Var2.r0 = new an6(fn6Var, (byte) 9);
+                    fk5Var2.d = 8000L;
+                    fk5Var2.w();
+                    hk5.r.b();
+                    break;
+                }
+                break;
+            default:
+                ol.C2(fn6Var.U);
+                break;
         }
-    }
-
-    @Override // toe
-    public final boolean a(int i, int i2) {
-        return b(i, i2);
-    }
-
-    @Override // toe
-    public final boolean b(int i, int i2) {
-        int i3;
-        int i4;
-        int i5 = this.b;
-        in6 in6Var = this.l;
-        if (((i >= i5 && i < this.c) || (i >= this.d && i < this.e)) && ((i2 >= (i4 = in6Var.E) && i2 < in6Var.F) || (i2 >= in6Var.I && i2 < in6Var.J))) {
-            TLRPC.TL_chatInviteExported tL_chatInviteExported = (i2 < i4 || i2 >= in6Var.F) ? (TLRPC.TL_chatInviteExported) in6Var.k0.get(i2 - in6Var.I) : (TLRPC.TL_chatInviteExported) in6Var.j0.get(i2 - i4);
-            int i6 = this.b;
-            return ((i < i6 || i >= this.c) ? (TLRPC.TL_chatInviteExported) this.k.get(i - this.d) : (TLRPC.TL_chatInviteExported) this.j.get(i - i6)).link.equals(tL_chatInviteExported.link);
-        }
-        int i7 = this.f;
-        if (i >= i7 && i < this.g && i2 >= (i3 = in6Var.V) && i2 < in6Var.W) {
-            return i - i7 == i2 - i3;
-        }
-        int i8 = this.h.get(i, -1);
-        return i8 >= 0 && i8 == this.i.get(i2, -1);
-    }
-
-    @Override // toe
-    public final int c() {
-        return this.l.Y;
-    }
-
-    @Override // toe
-    public final int d() {
-        return this.a;
-    }
-
-    public final void e(SparseIntArray sparseIntArray) {
-        sparseIntArray.clear();
-        in6 in6Var = this.l;
-        f(1, in6Var.r, sparseIntArray);
-        f(2, in6Var.s, sparseIntArray);
-        f(3, in6Var.w, sparseIntArray);
-        f(4, in6Var.x, sparseIntArray);
-        f(5, in6Var.y, sparseIntArray);
-        f(6, in6Var.M, sparseIntArray);
-        f(7, in6Var.O, sparseIntArray);
-        f(8, in6Var.P, sparseIntArray);
-        f(9, in6Var.R, sparseIntArray);
-        f(10, in6Var.S, sparseIntArray);
-        f(11, in6Var.T, sparseIntArray);
-        f(12, in6Var.Q, sparseIntArray);
-        f(13, in6Var.G, sparseIntArray);
     }
 }

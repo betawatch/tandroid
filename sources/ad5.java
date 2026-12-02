@@ -1,33 +1,90 @@
 // default package
 
-import android.graphics.RenderNode;
-import android.view.View;
-import android.view.ViewGroup;
+import android.graphics.Canvas;
+import android.graphics.ColorFilter;
+import android.graphics.Paint;
+import android.graphics.drawable.Drawable;
+import android.os.SystemClock;
+import android.widget.ImageView;
 
-/* compiled from: r8-map-id-f62e236920763c998eb624a0ee24bec0d616b5d14d253ce5ce80e1d3a8d76c43 */
+/* compiled from: r8-map-id-a1fbd2bd6d1f506293aad2a8b3024b9d8b92e90e827b38a0958e3a1a37fff2c9 */
 /* loaded from: classes2.dex */
-public final class ad5 extends wc5 {
-    public final /* synthetic */ dd5 h;
+public final class ad5 extends Drawable {
+    public final Paint a;
+    public final Paint b;
+    public long c;
+    public float d;
+    public boolean e;
+    public boolean f;
+    public ImageView g;
 
-    public ad5(dd5 dd5Var) {
-        this.h = dd5Var;
-        this.e = -1;
+    public ad5() {
+        Paint paint = new Paint(1);
+        this.a = paint;
+        this.b = new Paint(1);
+        this.d = 1.0f;
+        paint.setColor(-1);
+        paint.setStyle(Paint.Style.STROKE);
+        paint.setStrokeWidth(ol.M(1.5f));
     }
 
-    @Override // cc9
-    public final zc9 x(ViewGroup viewGroup, int i) {
-        vc5 vc5Var = new vc5(viewGroup.getContext());
-        vc5Var.setPadding(gl.M(22.0f), 0, gl.M(22.0f), 0);
-        uc5 uc5Var = new uc5(vc5Var);
-        dd5 dd5Var = this.h;
-        View view = dd5Var.X0;
-        RenderNode renderNode = dd5Var.V0;
-        float f = dd5Var.W0;
-        vc5 vc5Var2 = uc5Var.v;
-        vc5Var2.H = view;
-        vc5Var2.F = renderNode;
-        vc5Var2.G = f;
-        vc5Var2.setDelegate(dd5Var.Z0);
-        return uc5Var;
+    @Override // android.graphics.drawable.Drawable
+    public final void draw(Canvas canvas) {
+        float centerX = getBounds().centerX();
+        float centerY = getBounds().centerY();
+        canvas.drawCircle(centerX, centerY, ol.M(10.0f), this.a);
+        int i = this.f ? -1147527 : -1;
+        Paint paint = this.b;
+        paint.setColor(i);
+        paint.setAlpha((int) (this.d * 255.0f));
+        canvas.drawCircle(centerX, centerY, ol.M(5.0f), paint);
+        if (this.f) {
+            long elapsedRealtime = SystemClock.elapsedRealtime();
+            long j = elapsedRealtime - this.c;
+            if (j > 17) {
+                j = 17;
+            }
+            this.c = elapsedRealtime;
+            boolean z = this.e;
+            if (!z) {
+                float f = (j / 2000.0f) + this.d;
+                this.d = f;
+                if (f >= 1.0f) {
+                    this.d = 1.0f;
+                    this.e = true;
+                }
+            } else if (z) {
+                float f2 = this.d - (j / 2000.0f);
+                this.d = f2;
+                if (f2 < 0.5f) {
+                    this.d = 0.5f;
+                    this.e = false;
+                }
+            }
+            this.g.invalidate();
+        }
+    }
+
+    @Override // android.graphics.drawable.Drawable
+    public final int getIntrinsicHeight() {
+        return ol.M(24.0f);
+    }
+
+    @Override // android.graphics.drawable.Drawable
+    public final int getIntrinsicWidth() {
+        return ol.M(24.0f);
+    }
+
+    @Override // android.graphics.drawable.Drawable
+    public final int getOpacity() {
+        return -2;
+    }
+
+    @Override // android.graphics.drawable.Drawable
+    public final void setAlpha(int i) {
+    }
+
+    @Override // android.graphics.drawable.Drawable
+    public final void setColorFilter(ColorFilter colorFilter) {
     }
 }

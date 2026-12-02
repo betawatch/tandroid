@@ -1,310 +1,127 @@
 // default package
 
-import android.content.Context;
-import android.graphics.Canvas;
-import android.graphics.LinearGradient;
-import android.graphics.Matrix;
-import android.graphics.Paint;
-import android.graphics.RectF;
-import android.graphics.Shader;
-import android.graphics.drawable.Drawable;
-import android.os.SystemClock;
-import android.text.TextPaint;
-import android.view.MotionEvent;
-import android.widget.FrameLayout;
-import org.telegram.tgnet.TLObject;
+import android.text.SpannableStringBuilder;
+import org.telegram.messenger.beta.R;
+import org.telegram.tgnet.TLRPC;
 import org.telegram.ui.Components.ChatActivityEnterView;
+import org.telegram.ui.Components.c;
 
-/* compiled from: r8-map-id-f62e236920763c998eb624a0ee24bec0d616b5d14d253ce5ce80e1d3a8d76c43 */
-/* loaded from: classes2.dex */
-public final class ktc extends FrameLayout {
-    public boolean E;
-    public float F;
-    public float G;
-    public final RectF H;
-    public boolean I;
-    public String J;
-    public final TextPaint K;
-    public final atb a;
-    public final vx1 b;
-    public final l7 c;
-    public final Paint d;
-    public final Paint e;
-    public final Paint f;
-    public final TextPaint h;
-    public final gn n;
-    public final ck8 r;
-    public LinearGradient s;
-    public final Matrix w;
-    public final lm x;
-    public final lm y;
+/* compiled from: r8-map-id-a1fbd2bd6d1f506293aad2a8b3024b9d8b92e90e827b38a0958e3a1a37fff2c9 */
+/* loaded from: classes3.dex */
+public final /* synthetic */ class ktc implements Runnable {
+    public final /* synthetic */ byte a;
+    public final /* synthetic */ otc b;
 
-    public ktc(Context context, atb atbVar, vx1 vx1Var) {
-        super(context);
-        this.d = new Paint(1);
-        this.e = new Paint(1);
-        this.f = new Paint(1);
-        TextPaint textPaint = new TextPaint(1);
-        this.h = textPaint;
-        this.w = new Matrix();
-        q53 q53Var = q53.h;
-        this.x = new lm(this, 0L, 420L, q53Var);
-        this.y = new lm(this, 0L, 200L, q53Var);
-        this.F = -1.0f;
-        this.G = 1.0f;
-        this.H = new RectF();
-        this.J = "0:01";
-        this.K = new TextPaint(1);
-        this.a = atbVar;
-        this.b = vx1Var;
-        setWillNotDraw(false);
-        setClipChildren(false);
-        setClipToPadding(false);
-        gn gnVar = new gn(false, false, false);
-        this.n = gnVar;
-        gnVar.n(0.35f, 260L, q53Var);
-        gnVar.setCallback(this);
-        gnVar.w(gl.M(14.0f));
-        gnVar.x(gl.o1("fonts/rmedium.ttf"));
-        gnVar.N = gl.q.x;
-        ck8 ck8Var = new ck8(10);
-        this.r = ck8Var;
-        ck8Var.f = this;
-        ck8Var.setCallback(this);
-        ck8Var.h = 260.0f;
-        textPaint.setTextSize(gl.M(15.0f));
-        l7 l7Var = new l7((byte) 11, context, this);
-        this.c = l7Var;
-        l7Var.setBackground(null);
-        l7Var.setPadding(0, 0, 0, 0);
-        l7Var.setTextSize(1, wja.S0);
-        l7Var.setMaxLines(6);
-        l7Var.setGravity(51);
-        l7Var.setImeOptions(TLObject.FLAG_28);
-        l7Var.setInputType(147457);
-        l7Var.setCursorSize(gl.M(20.0f));
-        l7Var.setCursorWidth(1.5f);
-        l7Var.setHint("Nothing recognised — type here");
-        l7Var.setVisibility(8);
-        l7Var.setAlpha(0.0f);
-        addView(l7Var, vxe.d(-1, -2.0f, 51, 10.0f, 40.0f, 6.0f, 11.0f));
-        int v0 = etb.v0(etb.Pe, atbVar);
-        int i = etb.Le;
-        l7Var.setTextColor(etb.v0(i, atbVar));
-        l7Var.setHintTextColor(etb.v0(etb.Me, atbVar));
-        l7Var.setCursorColor(v0);
-        l7Var.setHandlesColor(v0);
-        l7Var.setHighlightColor(etb.p1(0.25f, v0));
-        textPaint.setColor(etb.p1(0.5f, etb.v0(i, atbVar)));
-        this.s = null;
-        invalidate();
-        setMinimumHeight(gl.M(44.0f));
+    public /* synthetic */ ktc(otc otcVar, byte b) {
+        this.a = b;
+        this.b = otcVar;
     }
 
-    public final float a() {
-        vx1 vx1Var = this.b;
-        if (vx1Var != null) {
-            float e1 = vx1Var.a.e1(this);
-            if (!Float.isNaN(e1)) {
-                return e1;
-            }
-        }
-        if (this.F <= 0.0f) {
-            return 0.0f;
-        }
-        return getHeight() - this.F;
-    }
-
-    public final boolean b(MotionEvent motionEvent) {
-        RectF rectF = gl.P;
-        rectF.set(this.H);
-        rectF.inset(-gl.M(6.0f), -gl.M(8.0f));
-        return rectF.contains(motionEvent.getX(), motionEvent.getY());
-    }
-
-    public final void c(int i) {
-        this.J = gl.h0(Math.max(1, i), false, false);
-        float M = gl.M(14.0f);
-        TextPaint textPaint = this.K;
-        textPaint.setTextSize(M);
-        textPaint.setTypeface(gl.o1("fonts/rmedium.ttf"));
-        invalidate();
-    }
-
-    @Override // android.view.ViewGroup, android.view.View
-    public final void dispatchDraw(Canvas canvas) {
-        oa9 oa9Var;
-        int i = etb.Pe;
-        atb atbVar = this.a;
-        int v0 = etb.v0(i, atbVar);
-        lm lmVar = this.x;
-        lmVar.getClass();
-        float e = lmVar.e(false, 0.0f);
-        float a = a();
-        float d = this.y.d(this.I);
-        l7 l7Var = this.c;
-        l7Var.setTranslationY(a);
-        float M = l7Var.getVisibility() == 0 ? gl.M(11.0f) + l7Var.getBottom() : gl.M(44.0f);
-        float max = M > ((float) (gl.M(44.0f) + 1)) ? Math.max(0.0f, Math.min(1.0f, ((getHeight() - a) - gl.M(44.0f)) / (M - gl.M(44.0f)))) : 1.0f;
-        boolean z = this.E;
-        float f = this.G;
-        if (z) {
-            f *= f * f;
-        }
-        l7Var.setAlpha(Math.min(e, max * max) * f);
-        float M2 = gl.M(26.0f);
-        float M3 = gl.M(36.0f);
-        String str = this.J;
-        Paint paint = this.K;
-        float measureText = paint.measureText(str) + M3;
-        float M4 = gl.M(8.0f);
-        float f2 = M2 / 2.0f;
-        float S1 = gl.S1(gl.M(22.0f), gl.M(8.0f) + f2, e) + a;
-        float f3 = measureText + M4;
-        RectF rectF = this.H;
-        rectF.set(M4, S1 - f2, f3, S1 + f2);
-        float S12 = (1.0f - (d * 0.06f)) * gl.S1(0.7f, 1.0f, this.G);
-        canvas.save();
-        canvas.scale(S12, S12, rectF.left, rectF.centerY());
-        boolean z2 = this.E;
-        float f4 = this.G;
-        if (z2) {
-            f4 *= f4;
-        }
-        int p1 = etb.p1(0.12f * f4, v0);
-        Paint paint2 = this.d;
-        paint2.setColor(p1);
-        canvas.drawRoundRect(rectF, f2, f2, paint2);
-        int M5 = gl.M(10.0f);
-        vx1 vx1Var = this.b;
-        boolean z3 = (vx1Var == null || (oa9Var = vx1Var.a.i1) == null || !oa9Var.g()) ? false : true;
-        ck8 ck8Var = this.r;
-        ck8Var.a(z3, true);
-        ck8Var.a.setColor(v0);
-        ck8Var.g = (int) (f4 * 255.0f);
-        float f5 = M5 / 2.0f;
-        ck8Var.setBounds((int) (rectF.left + gl.M(10.0f)), (int) (S1 - f5), ((int) (rectF.left + gl.M(10.0f))) + M5, (int) (f5 + S1));
-        ck8Var.draw(canvas);
-        paint.setColor(etb.p1(f4, v0));
-        canvas.drawText(this.J, rectF.left + gl.M(26.0f), S1 - ((paint.ascent() + paint.descent()) / 2.0f), paint);
-        canvas.restore();
-        float f6 = (1.0f - e) * this.G;
-        if (f6 > 0.0f) {
-            float M6 = f3 + gl.M(12.0f);
-            float width = getWidth() - gl.M(12.0f);
-            float f7 = (-gl.M(6.0f)) * e;
-            Paint paint3 = this.h;
-            paint3.setAlpha((int) (127.5f * f6));
-            int i2 = etb.Le;
-            paint3.setColor(etb.p1(0.5f * f6, etb.v0(i2, atbVar)));
-            canvas.drawText("Transcribing…", M6, gl.M(19.0f) + a + f7, paint3);
-            float M7 = a + gl.M(28.0f) + f7;
-            int v02 = etb.v0(i2, atbVar);
-            int p12 = etb.p1(0.08f * f6, v02);
-            Paint paint4 = this.e;
-            paint4.setColor(p12);
-            RectF rectF2 = gl.P;
-            rectF2.set(M6, M7, width, gl.M(6.0f) + M7);
-            canvas.drawRoundRect(rectF2, gl.M(3.0f), gl.M(3.0f), paint4);
-            float f8 = width - M6;
-            if (f8 > 0.0f) {
-                LinearGradient linearGradient = this.s;
-                Paint paint5 = this.f;
-                if (linearGradient == null) {
-                    LinearGradient linearGradient2 = new LinearGradient(0.0f, 0.0f, gl.M(90.0f), 0.0f, new int[]{0, etb.p1(0.14f, v02), 0}, (float[]) null, Shader.TileMode.CLAMP);
-                    this.s = linearGradient2;
-                    paint5.setShader(linearGradient2);
+    @Override // java.lang.Runnable
+    public final void run() {
+        otc otcVar;
+        byte b = this.a;
+        otc otcVar2 = this.b;
+        switch (b) {
+            case 0:
+                if (!otcVar2.R && otcVar2.W <= 0.0f && (otcVar = ((wtc) otcVar2.a.e).L) != null) {
+                    ol.C2(otcVar);
+                    break;
                 }
-                float interpolation = (q53.j.getInterpolation((SystemClock.elapsedRealtime() % 1300) / 1300.0f) * (f8 + gl.M(90.0f))) + (M6 - gl.M(90.0f));
-                Matrix matrix = this.w;
-                matrix.setTranslate(interpolation, 0.0f);
-                this.s.setLocalMatrix(matrix);
-                paint5.setAlpha((int) (f6 * 255.0f));
-                canvas.drawRoundRect(rectF2, gl.M(3.0f), gl.M(3.0f), paint5);
-                invalidate();
-            }
+                break;
+            default:
+                if (otcVar2.f0 == 0) {
+                    otcVar2.f0 = -1;
+                    otcVar2.invalidate();
+                    byte b2 = 3;
+                    try {
+                        otcVar2.performHapticFeedback(3, 2);
+                    } catch (Exception unused) {
+                    }
+                    wtc wtcVar = (wtc) otcVar2.a.e;
+                    String trim = wtcVar.n.trim();
+                    if (!trim.isEmpty() && wtcVar.c == 4) {
+                        c cVar = wtcVar.b;
+                        ptc ptcVar = new ptc(wtcVar, b2);
+                        otc otcVar3 = wtcVar.L;
+                        ChatActivityEnterView chatActivityEnterView = cVar.a;
+                        int i = ChatActivityEnterView.Y7;
+                        stb stbVar = chatActivityEnterView.K4;
+                        bw1 bw1Var = chatActivityEnterView.E3;
+                        dy1 dy1Var = chatActivityEnterView.K0;
+                        if (dy1Var != null && dy1Var.getWidth() > 0) {
+                            ta7 ta7Var = chatActivityEnterView.M0;
+                            if (ta7Var != null) {
+                                ta7Var.f(false);
+                            }
+                            ol.r(chatActivityEnterView.q6);
+                            az1 az1Var = new az1(chatActivityEnterView, chatActivityEnterView.getContext(), stbVar, otcVar3);
+                            chatActivityEnterView.M0 = az1Var;
+                            az1Var.setOnDismissListener(new cx1(chatActivityEnterView, (byte) 0));
+                            dy dyVar = otcVar3 != null ? new dy(otcVar3) : null;
+                            boolean[] zArr = new boolean[1];
+                            if (dyVar != null) {
+                                ta7 ta7Var2 = chatActivityEnterView.M0;
+                                qk4 qk4Var = new qk4();
+                                qk4Var.c = zArr;
+                                qk4Var.d = dyVar;
+                                qk4Var.b = new float[4];
+                                ta7Var2.m0 = qk4Var;
+                                ta7Var2.n0 = dyVar;
+                            }
+                            TLRPC.TL_message tL_message = new TLRPC.TL_message();
+                            tL_message.out = true;
+                            tL_message.peer_id = zg7.s1(chatActivityEnterView.R).y1(chatActivityEnterView.F3);
+                            tL_message.from_id = zg7.s1(chatActivityEnterView.R).y1(ygc.h(chatActivityEnterView.R).e());
+                            CharSequence[] charSequenceArr = {new SpannableStringBuilder(trim)};
+                            t87.d(charSequenceArr[0], true);
+                            tL_message.entities.addAll(hw6.d0(chatActivityEnterView.R).Y(charSequenceArr, true, true));
+                            tL_message.message = charSequenceArr[0].toString();
+                            t87 t87Var = chatActivityEnterView.I3;
+                            if (t87Var != null && !t87Var.p) {
+                                TLRPC.TL_messageReplyHeader tL_messageReplyHeader = new TLRPC.TL_messageReplyHeader();
+                                t87 t87Var2 = chatActivityEnterView.J3;
+                                if (t87Var2 != null) {
+                                    tL_messageReplyHeader.flags |= 2;
+                                    tL_messageReplyHeader.reply_to_top_id = t87Var2.e1();
+                                }
+                                tL_messageReplyHeader.flags |= 16;
+                                tL_messageReplyHeader.reply_to_msg_id = chatActivityEnterView.I3.e1();
+                                tL_message.reply_to = tL_messageReplyHeader;
+                            }
+                            t87 t87Var3 = new t87(chatActivityEnterView.R, tL_message, false, false);
+                            t87 t87Var4 = chatActivityEnterView.I3;
+                            if (t87Var4 != null && !t87Var4.p) {
+                                t87Var3.C = t87Var4;
+                            }
+                            t87Var3.B0 = true;
+                            t87Var3.W2 = Boolean.TRUE;
+                            t87Var3.D = 0;
+                            t87Var3.n0(null);
+                            t87Var3.w1 = true;
+                            chatActivityEnterView.M0.r(jg4.t(t87Var3));
+                            dx1 dx1Var = new dx1(chatActivityEnterView, zArr, ptcVar, trim, (byte) 0);
+                            chatActivityEnterView.M0.s(dy1Var, true, new r91(dx1Var, (byte) 10));
+                            if (chatActivityEnterView.F3 >= 0) {
+                                chatActivityEnterView.M0.a(bw1Var);
+                                chatActivityEnterView.M0.p(chatActivityEnterView.p7);
+                            }
+                            cy5 I = cy5.I(chatActivityEnterView, stbVar, dy1Var);
+                            boolean z = bw1Var != null && mhc.D(bw1Var.i());
+                            if (bw1Var != null && bw1Var.M4()) {
+                                I.b(R.drawable.msg_calendar2, pf6.M0(z ? 2131745229 : 2131745574, null), new kk1(chatActivityEnterView, dx1Var, (byte) 26), false);
+                            }
+                            if (!z && (chatActivityEnterView.H0 <= 0 || chatActivityEnterView.c())) {
+                                I.b(R.drawable.input_notify_off, pf6.M0(2131745298, null), new ap1(dx1Var, (byte) 13), false);
+                            }
+                            I.b0();
+                            chatActivityEnterView.M0.q(I);
+                            chatActivityEnterView.M0.show();
+                            break;
+                        }
+                    }
+                }
+                break;
         }
-        super.dispatchDraw(canvas);
-    }
-
-    public String getText() {
-        l7 l7Var = this.c;
-        return l7Var.getText() == null ? "" : l7Var.getText().toString();
-    }
-
-    @Override // android.view.ViewGroup
-    public final boolean onInterceptTouchEvent(MotionEvent motionEvent) {
-        if (motionEvent.getAction() == 0 && b(motionEvent)) {
-            return true;
-        }
-        return super.onInterceptTouchEvent(motionEvent);
-    }
-
-    @Override // android.widget.FrameLayout, android.view.ViewGroup, android.view.View
-    public final void onLayout(boolean z, int i, int i2, int i3, int i4) {
-        super.onLayout(z, i, i2, i3, i4);
-        this.c.setTranslationY(a());
-    }
-
-    @Override // android.widget.FrameLayout, android.view.View
-    public final void onMeasure(int i, int i2) {
-        super.onMeasure(i, i2);
-        setMeasuredDimension(getMeasuredWidth(), gl.M(44.0f));
-    }
-
-    @Override // android.view.View
-    public final boolean onTouchEvent(MotionEvent motionEvent) {
-        vx1 vx1Var;
-        int actionMasked = motionEvent.getActionMasked();
-        if (actionMasked == 0) {
-            if (!b(motionEvent)) {
-                return false;
-            }
-            this.I = true;
-            invalidate();
-            return true;
-        }
-        if ((actionMasked != 1 && actionMasked != 3) || !this.I) {
-            return this.I;
-        }
-        this.I = false;
-        if (actionMasked == 1 && (vx1Var = this.b) != null) {
-            ChatActivityEnterView chatActivityEnterView = vx1Var.a;
-            oa9 oa9Var = chatActivityEnterView.i1;
-            if (oa9Var != null) {
-                oa9Var.setPlaying(!oa9Var.g());
-            }
-            ktc ktcVar = chatActivityEnterView.S1;
-            if (ktcVar != null) {
-                ktcVar.invalidate();
-            }
-        }
-        invalidate();
-        return true;
-    }
-
-    public void setCollapsing(boolean z) {
-        if (this.E != z) {
-            this.E = z;
-            requestLayout();
-        }
-    }
-
-    public void setModeProgress(float f) {
-        this.G = f;
-        invalidate();
-    }
-
-    public void setVisibleHeight(float f) {
-        if (this.F != f) {
-            this.F = f;
-            this.c.setTranslationY(a());
-            invalidate();
-        }
-    }
-
-    @Override // android.view.View
-    public final boolean verifyDrawable(Drawable drawable) {
-        return drawable == this.n || drawable == this.r || super.verifyDrawable(drawable);
     }
 }

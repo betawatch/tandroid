@@ -1,61 +1,19 @@
 // default package
 
-import android.os.Parcel;
-import android.os.RemoteException;
-
-/* compiled from: r8-map-id-f62e236920763c998eb624a0ee24bec0d616b5d14d253ce5ce80e1d3a8d76c43 */
+/* compiled from: r8-map-id-a1fbd2bd6d1f506293aad2a8b3024b9d8b92e90e827b38a0958e3a1a37fff2c9 */
 /* loaded from: classes.dex */
-public final class io6 {
-    public final ufd a;
+public abstract class io6 {
+    public static final ho6 a;
+    public static final ho6 b;
 
-    public io6(ufd ufdVar) {
-        x1f.h(ufdVar);
-        this.a = ufdVar;
-    }
-
-    public final void a(vr9 vr9Var) {
-        ufd ufdVar = this.a;
+    static {
+        y19 y19Var = y19.c;
+        ho6 ho6Var = null;
         try {
-            ao5 ao5Var = (ao5) vr9Var.b;
-            zrf zrfVar = (zrf) ufdVar;
-            Parcel R = zrfVar.R();
-            crd.c(R, ao5Var);
-            zrfVar.V(R, 18);
-        } catch (RemoteException e) {
-            u5d.k(e);
+            ho6Var = (ho6) Class.forName("androidx.datastore.preferences.protobuf.MapFieldSchemaFull").getDeclaredConstructor(null).newInstance(null);
+        } catch (Exception unused) {
         }
-    }
-
-    public final boolean equals(Object obj) {
-        if (!(obj instanceof io6)) {
-            return false;
-        }
-        try {
-            ufd ufdVar = this.a;
-            ufd ufdVar2 = ((io6) obj).a;
-            zrf zrfVar = (zrf) ufdVar;
-            Parcel R = zrfVar.R();
-            crd.c(R, ufdVar2);
-            Parcel Q = zrfVar.Q(R, 16);
-            boolean z = Q.readInt() != 0;
-            Q.recycle();
-            return z;
-        } catch (RemoteException e) {
-            u5d.k(e);
-            return false;
-        }
-    }
-
-    public final int hashCode() {
-        try {
-            zrf zrfVar = (zrf) this.a;
-            Parcel Q = zrfVar.Q(zrfVar.R(), 17);
-            int readInt = Q.readInt();
-            Q.recycle();
-            return readInt;
-        } catch (RemoteException e) {
-            u5d.k(e);
-            return 0;
-        }
+        a = ho6Var;
+        b = new ho6();
     }
 }

@@ -1,21 +1,46 @@
 // default package
 
-import org.telegram.ui.ActionBar.ActionBarPopupWindow$ActionBarPopupWindowLayout;
+import android.os.LocaleList;
+import java.util.Locale;
 
-/* compiled from: r8-map-id-f62e236920763c998eb624a0ee24bec0d616b5d14d253ce5ce80e1d3a8d76c43 */
-/* loaded from: classes2.dex */
-public final class uf6 extends m8 {
-    public final /* synthetic */ ag6 o;
+/* compiled from: r8-map-id-a1fbd2bd6d1f506293aad2a8b3024b9d8b92e90e827b38a0958e3a1a37fff2c9 */
+/* loaded from: classes.dex */
+public final class uf6 implements tf6 {
+    public final LocaleList a;
 
-    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
-    public uf6(ag6 ag6Var, ActionBarPopupWindow$ActionBarPopupWindowLayout actionBarPopupWindow$ActionBarPopupWindowLayout) {
-        super(actionBarPopupWindow$ActionBarPopupWindowLayout, -2, -2);
-        this.o = ag6Var;
+    public uf6(Object obj) {
+        this.a = (LocaleList) obj;
     }
 
-    @Override // m8, android.widget.PopupWindow
-    public final void dismiss() {
-        d(true);
-        this.o.P0 = null;
+    @Override // tf6
+    public final String a() {
+        return this.a.toLanguageTags();
+    }
+
+    @Override // tf6
+    public final Object b() {
+        return this.a;
+    }
+
+    public final boolean equals(Object obj) {
+        return this.a.equals(((tf6) obj).b());
+    }
+
+    @Override // tf6
+    public final Locale get(int i) {
+        return this.a.get(i);
+    }
+
+    public final int hashCode() {
+        return this.a.hashCode();
+    }
+
+    @Override // tf6
+    public final int size() {
+        return this.a.size();
+    }
+
+    public final String toString() {
+        return this.a.toString();
     }
 }

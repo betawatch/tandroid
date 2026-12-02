@@ -1,39 +1,49 @@
 // default package
 
-/* compiled from: r8-map-id-f62e236920763c998eb624a0ee24bec0d616b5d14d253ce5ce80e1d3a8d76c43 */
-/* loaded from: classes.dex */
-public final class cj0 implements Runnable {
-    public final /* synthetic */ byte a;
-    public final /* synthetic */ int b;
-    public final /* synthetic */ CharSequence c;
-    public final /* synthetic */ mj0 d;
+import android.os.Parcel;
 
-    public /* synthetic */ cj0(mj0 mj0Var, int i, CharSequence charSequence, byte b) {
-        this.a = b;
-        this.d = mj0Var;
-        this.b = i;
-        this.c = charSequence;
+/* compiled from: r8-map-id-a1fbd2bd6d1f506293aad2a8b3024b9d8b92e90e827b38a0958e3a1a37fff2c9 */
+/* loaded from: classes.dex */
+public final class cj0 {
+    public byte a;
+    public Object b;
+
+    /* JADX WARN: Multi-variable type inference failed */
+    public /* synthetic */ cj0(int i, Object obj) {
+        this.a = i;
+        this.b = obj;
     }
 
-    @Override // java.lang.Runnable
-    public final void run() {
+    public final String a(qif qifVar) {
+        vtd vtdVar = (vtd) this.b;
         byte b = this.a;
-        CharSequence charSequence = this.c;
-        int i = this.b;
-        mj0 mj0Var = this.d;
-        switch (b) {
-            case 0:
-                xj0 xj0Var = mj0Var.m0;
-                wyd wydVar = xj0Var.c;
-                if (wydVar == null) {
-                    wydVar = new uj0();
-                    xj0Var.c = wydVar;
-                }
-                wydVar.a(i, charSequence);
-                break;
-            default:
-                mj0Var.U(i, charSequence);
-                break;
+        try {
+            if (vtdVar.E == null) {
+                throw null;
+            }
+            lld lldVar = vtdVar.E;
+            String packageName = vtdVar.C.getPackageName();
+            String str = b != 2 ? b != 3 ? b != 4 ? b != 5 ? b != 6 ? "QUERY_PRODUCT_DETAILS_ASYNC" : "START_CONNECTION" : "IS_FEATURE_SUPPORTED" : "CONSUME_ASYNC" : "ACKNOWLEDGE_PURCHASE" : "LAUNCH_BILLING_FLOW";
+            ftd ftdVar = new ftd(qifVar);
+            pkd pkdVar = (pkd) lldVar;
+            Parcel X = pkdVar.X();
+            X.writeString(packageName);
+            X.writeString(str);
+            int i = nkd.a;
+            X.writeStrongBinder(ftdVar);
+            try {
+                pkdVar.b.transact(1, X, null, 1);
+                X.recycle();
+                return "billingOverrideService.getBillingOverride";
+            } catch (Throwable th) {
+                X.recycle();
+                throw th;
+            }
+        } catch (Exception e) {
+            vtdVar.F(95, 28, avd.p);
+            hsd.i("BillingClientTesting", "An error occurred while retrieving billing override.", e);
+            qifVar.a(0);
+            return "billingOverrideService.getBillingOverride";
         }
     }
 }

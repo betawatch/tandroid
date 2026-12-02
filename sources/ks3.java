@@ -1,151 +1,15 @@
 // default package
 
-import android.app.Activity;
-import android.graphics.Canvas;
-import android.graphics.Paint;
-import android.graphics.Point;
-import android.view.MotionEvent;
-import android.view.View;
-import android.view.ViewGroup;
-import android.widget.FrameLayout;
-import java.util.WeakHashMap;
-import org.telegram.tgnet.TLObject;
-import org.telegram.ui.ActionBar.ActionBarLayout;
+/* compiled from: r8-map-id-a1fbd2bd6d1f506293aad2a8b3024b9d8b92e90e827b38a0958e3a1a37fff2c9 */
+/* loaded from: classes.dex */
+public interface ks3 {
+    void B(boolean z);
 
-/* compiled from: r8-map-id-f62e236920763c998eb624a0ee24bec0d616b5d14d253ce5ce80e1d3a8d76c43 */
-/* loaded from: classes2.dex */
-public final class ks3 extends FrameLayout {
-    public wn5 a;
-    public ActionBarLayout b;
-    public boolean c;
-    public final Paint d;
-    public f8d e;
-    public kt5 f;
-    public kt5 h;
+    void O(String str);
 
-    public ks3(Activity activity) {
-        super(activity);
-        this.d = new Paint(1);
-        kt5 kt5Var = kt5.e;
-        this.f = kt5Var;
-        this.h = kt5Var;
-        ku2 ku2Var = new ku2(this, (byte) 28);
-        WeakHashMap weakHashMap = pmc.a;
-        hmc.i(this, ku2Var);
-        setSystemUiVisibility(1280);
-    }
+    int getObserverTag();
 
-    @Override // android.view.ViewGroup
-    public final void addView(View view, int i, ViewGroup.LayoutParams layoutParams) {
-        super.addView(view, i, layoutParams);
-        f8d f8dVar = this.e;
-        if (f8dVar != null) {
-            if ((view instanceof ActionBarLayout) || view.getTag() == null) {
-                pmc.b(view, f8dVar);
-            }
-        }
-    }
+    void h(long j, long j2);
 
-    @Override // android.view.ViewGroup, android.view.View
-    public final void dispatchDraw(Canvas canvas) {
-        ActionBarLayout actionBarLayout = this.b;
-        if (actionBarLayout != null && actionBarLayout.getParent() == this) {
-            this.b.P(canvas, this);
-        }
-        super.dispatchDraw(canvas);
-    }
-
-    public Paint getInternalNavbarPaint() {
-        return this.d;
-    }
-
-    @Override // android.view.View
-    public final boolean hasOverlappingRendering() {
-        return false;
-    }
-
-    @Override // android.view.ViewGroup
-    public final boolean onInterceptTouchEvent(MotionEvent motionEvent) {
-        return ((ActionBarLayout) this.a).h();
-    }
-
-    @Override // android.widget.FrameLayout, android.view.ViewGroup, android.view.View
-    public final void onLayout(boolean z, int i, int i2, int i3, int i4) {
-        this.c = true;
-        int childCount = getChildCount();
-        for (int i5 = 0; i5 < childCount; i5++) {
-            View childAt = getChildAt(i5);
-            if (childAt.getVisibility() != 8) {
-                FrameLayout.LayoutParams layoutParams = (FrameLayout.LayoutParams) childAt.getLayoutParams();
-                try {
-                    childAt.layout(layoutParams.leftMargin, layoutParams.topMargin + getPaddingTop(), layoutParams.leftMargin + childAt.getMeasuredWidth(), layoutParams.topMargin + childAt.getMeasuredHeight() + getPaddingTop());
-                } catch (Exception e) {
-                    zd4.g(e, true);
-                    boolean z2 = r11.a;
-                    throw e;
-                }
-            }
-        }
-        this.c = false;
-    }
-
-    @Override // android.widget.FrameLayout, android.view.View
-    public final void onMeasure(int i, int i2) {
-        int size = View.MeasureSpec.getSize(i);
-        int size2 = View.MeasureSpec.getSize(i2);
-        setMeasuredDimension(size, size2);
-        kt5 kt5Var = this.f;
-        int i3 = (size - kt5Var.a) - kt5Var.c;
-        int i4 = (size2 - kt5Var.b) - kt5Var.d;
-        Point point = gl.q;
-        point.x = i3;
-        point.y = i4;
-        int childCount = getChildCount();
-        for (int i5 = 0; i5 < childCount; i5++) {
-            View childAt = getChildAt(i5);
-            if (childAt.getVisibility() != 8) {
-                FrameLayout.LayoutParams layoutParams = (FrameLayout.LayoutParams) childAt.getLayoutParams();
-                int makeMeasureSpec = View.MeasureSpec.makeMeasureSpec((size - layoutParams.leftMargin) - layoutParams.rightMargin, TLObject.FLAG_30);
-                int i6 = layoutParams.height;
-                int makeMeasureSpec2 = i6 > 0 ? View.MeasureSpec.makeMeasureSpec(i6, TLObject.FLAG_30) : View.MeasureSpec.makeMeasureSpec((size2 - layoutParams.topMargin) - layoutParams.bottomMargin, TLObject.FLAG_30);
-                if ((childAt instanceof ActionBarLayout) && ((ActionBarLayout) childAt).h0()) {
-                    childAt.forceLayout();
-                }
-                childAt.measure(makeMeasureSpec, makeMeasureSpec2);
-            }
-        }
-    }
-
-    @Override // android.view.View
-    public final boolean onTouchEvent(MotionEvent motionEvent) {
-        return false;
-    }
-
-    @Override // android.view.View, android.view.ViewParent
-    public final void requestLayout() {
-        if (this.c) {
-            return;
-        }
-        super.requestLayout();
-    }
-
-    public void setActionBarLayout(ActionBarLayout actionBarLayout) {
-        this.b = actionBarLayout;
-    }
-
-    public void setInternalNavigationBarColor(int i) {
-        Paint paint = this.d;
-        if (paint.getColor() != i) {
-            paint.setColor(i);
-            invalidate();
-            int childCount = getChildCount();
-            for (int i2 = 0; i2 < childCount; i2++) {
-                getChildAt(i2).invalidate();
-            }
-        }
-    }
-
-    public void setParentActionBarLayout(wn5 wn5Var) {
-        this.a = wn5Var;
-    }
+    void m(long j, long j2);
 }

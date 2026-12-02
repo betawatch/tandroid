@@ -1,19 +1,11 @@
 // default package
 
-/* compiled from: r8-map-id-f62e236920763c998eb624a0ee24bec0d616b5d14d253ce5ce80e1d3a8d76c43 */
+/* compiled from: r8-map-id-a1fbd2bd6d1f506293aad2a8b3024b9d8b92e90e827b38a0958e3a1a37fff2c9 */
 /* loaded from: classes.dex */
-public final class nud implements hv7 {
-    public static final nud a = new nud();
+public interface nud {
+    public static final /* synthetic */ int D = 0;
 
     static {
-        psb.z(psb.p(uid.class, psb.t(psb.p(uid.class, psb.t(psb.p(uid.class, psb.t(psb.p(uid.class, new nhd(1)), 2)), 3)), 4)));
-    }
-
-    @Override // t44
-    public final /* synthetic */ void a(Object obj, Object obj2) {
-        if (obj != null) {
-            throw new ClassCastException();
-        }
-        throw null;
+        aud.c(3, new Object[]{"com.android.vending.billing.PURCHASES_UPDATED", lve.c, "com.android.vending.billing.LOCAL_BROADCAST_PURCHASES_UPDATED", lve.d, "com.android.vending.billing.ALTERNATIVE_BILLING", lve.e}, null);
     }
 }

@@ -1,34 +1,44 @@
 // default package
 
-import android.text.TextUtils;
-import android.view.View;
 import org.telegram.ui.Components.ChatActivityEnterView;
+import org.telegram.ui.Components.l;
 
-/* compiled from: r8-map-id-f62e236920763c998eb624a0ee24bec0d616b5d14d253ce5ce80e1d3a8d76c43 */
+/* compiled from: r8-map-id-a1fbd2bd6d1f506293aad2a8b3024b9d8b92e90e827b38a0958e3a1a37fff2c9 */
 /* loaded from: classes2.dex */
-public final class hy1 implements ib9 {
+public final class hy1 implements fb9, oj {
     public final /* synthetic */ ChatActivityEnterView a;
 
-    public hy1(ChatActivityEnterView chatActivityEnterView) {
+    public /* synthetic */ hy1(ChatActivityEnterView chatActivityEnterView) {
         this.a = chatActivityEnterView;
     }
 
-    @Override // ib9
-    public final void c(int i, View view) {
-        if (view instanceof np0) {
-            String command = ((np0) view).getCommand();
-            if (TextUtils.isEmpty(command)) {
-                return;
-            }
-            ChatActivityEnterView chatActivityEnterView = this.a;
-            if (chatActivityEnterView.c()) {
-                ij.I(chatActivityEnterView.D3, chatActivityEnterView.F3, new t01(this, command, (byte) 21), chatActivityEnterView.K4);
-                return;
-            }
-            ov1 ov1Var = chatActivityEnterView.E3;
-            if (ov1Var == null || !ov1Var.q5(view)) {
-                ij.X(chatActivityEnterView.R, chatActivityEnterView.F3, 1, new gy1(this, command, (byte) 0));
-            }
+    public final void a(boolean z) {
+        ChatActivityEnterView chatActivityEnterView = this.a;
+        rc rcVar = chatActivityEnterView.W1;
+        l lVar = chatActivityEnterView.D2;
+        if (lVar != null) {
+            lVar.invalidate();
+        }
+        if (z) {
+            return;
+        }
+        fuc fucVar = chatActivityEnterView.S1;
+        if (fucVar != null) {
+            gb9 gb9Var = chatActivityEnterView.i1;
+            fucVar.c(Math.round(Math.max(1.0f, (gb9Var.w - gb9Var.s) * gb9Var.r)));
+        }
+        ol.r(rcVar);
+        ol.e3(rcVar, 300L);
+    }
+
+    @Override // oj
+    public final void y(int i, int i2, boolean z) {
+        ChatActivityEnterView chatActivityEnterView = this.a;
+        chatActivityEnterView.F1(z, i, i2, 0L, true);
+        ta7 ta7Var = chatActivityEnterView.M0;
+        if (ta7Var != null) {
+            ta7Var.g();
+            chatActivityEnterView.M0 = null;
         }
     }
 }

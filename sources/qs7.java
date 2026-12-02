@@ -1,16 +1,27 @@
 // default package
 
-import android.content.ComponentName;
-import android.os.IBinder;
+import android.media.AudioAttributes;
 
-/* compiled from: r8-map-id-f62e236920763c998eb624a0ee24bec0d616b5d14d253ce5ce80e1d3a8d76c43 */
+/* compiled from: r8-map-id-a1fbd2bd6d1f506293aad2a8b3024b9d8b92e90e827b38a0958e3a1a37fff2c9 */
 /* loaded from: classes.dex */
-public final class qs7 {
-    public final ComponentName a;
-    public final IBinder b;
+public abstract class qs7 {
+    public static AudioAttributes a(AudioAttributes.Builder builder) {
+        return builder.build();
+    }
 
-    public qs7(ComponentName componentName, IBinder iBinder) {
-        this.a = componentName;
-        this.b = iBinder;
+    public static AudioAttributes.Builder b() {
+        return new AudioAttributes.Builder();
+    }
+
+    public static AudioAttributes.Builder c(AudioAttributes.Builder builder, int i) {
+        return builder.setContentType(i);
+    }
+
+    public static AudioAttributes.Builder d(AudioAttributes.Builder builder, int i) {
+        return builder.setLegacyStreamType(i);
+    }
+
+    public static AudioAttributes.Builder e(AudioAttributes.Builder builder, int i) {
+        return builder.setUsage(i);
     }
 }

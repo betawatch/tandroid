@@ -1,34 +1,39 @@
 // default package
 
-import android.content.Context;
-import android.graphics.Canvas;
-import android.graphics.Paint;
-import android.graphics.RectF;
+import android.content.DialogInterface;
+import org.telegram.ui.Components.EditTextBoldCursor;
 
-/* compiled from: r8-map-id-f62e236920763c998eb624a0ee24bec0d616b5d14d253ce5ce80e1d3a8d76c43 */
+/* compiled from: r8-map-id-a1fbd2bd6d1f506293aad2a8b3024b9d8b92e90e827b38a0958e3a1a37fff2c9 */
 /* loaded from: classes2.dex */
-public final class yg4 extends hn {
-    public final Paint s;
-    public final /* synthetic */ zg4 w;
+public final /* synthetic */ class yg4 implements DialogInterface.OnShowListener {
+    public final /* synthetic */ byte a;
+    public final /* synthetic */ EditTextBoldCursor b;
 
-    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
-    public yg4(zg4 zg4Var, Context context) {
-        super(context, false, true, true);
-        this.w = zg4Var;
-        this.s = new Paint(1);
+    public /* synthetic */ yg4(EditTextBoldCursor editTextBoldCursor, byte b) {
+        this.a = b;
+        this.b = editTextBoldCursor;
     }
 
-    @Override // android.view.View
-    public final void dispatchDraw(Canvas canvas) {
-        zg4 zg4Var = this.w;
-        int a = zg4Var.x.a(zg4Var.w, false);
-        setTextColor(a);
-        int p1 = etb.p1(etb.I.o() ? 0.2f : 0.1f, a);
-        Paint paint = this.s;
-        paint.setColor(p1);
-        RectF rectF = gl.P;
-        rectF.set((getWidth() - getDrawable().c()) - gl.O(9.32f), (getHeight() - gl.O(14.66f)) / 2.0f, getWidth(), (gl.O(14.66f) + getHeight()) / 2.0f);
-        canvas.drawRoundRect(rectF, gl.M(4.0f), gl.M(4.0f), paint);
-        super.dispatchDraw(canvas);
+    @Override // android.content.DialogInterface.OnShowListener
+    public final void onShow(DialogInterface dialogInterface) {
+        byte b = this.a;
+        EditTextBoldCursor editTextBoldCursor = this.b;
+        switch (b) {
+            case 0:
+                ol.d3(new l(editTextBoldCursor, (byte) 1));
+                break;
+            case 1:
+                editTextBoldCursor.requestFocus();
+                ol.F3(editTextBoldCursor);
+                editTextBoldCursor.setSelection(0, editTextBoldCursor.length());
+                break;
+            case 2:
+                editTextBoldCursor.requestFocus();
+                ol.F3(editTextBoldCursor);
+                break;
+            default:
+                ol.d3(new l(editTextBoldCursor, (byte) 7));
+                break;
+        }
     }
 }

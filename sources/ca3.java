@@ -1,11 +1,26 @@
 // default package
 
-/* compiled from: r8-map-id-f62e236920763c998eb624a0ee24bec0d616b5d14d253ce5ce80e1d3a8d76c43 */
-/* loaded from: classes2.dex */
-public final class ca3 extends k61 {
-    public int d;
-    public long e;
-    public long f;
-    public int g;
-    public int h;
+import org.telegram.tgnet.TLObject;
+
+/* compiled from: r8-map-id-a1fbd2bd6d1f506293aad2a8b3024b9d8b92e90e827b38a0958e3a1a37fff2c9 */
+/* loaded from: classes.dex */
+public final class ca3 extends xy2 {
+    public na3 a;
+    public zn7 b;
+    public /* synthetic */ Object c;
+    public final /* synthetic */ na3 d;
+    public int e;
+
+    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
+    public ca3(na3 na3Var, xy2 xy2Var) {
+        super(xy2Var);
+        this.d = na3Var;
+    }
+
+    @Override // ng0
+    public final Object invokeSuspend(Object obj) {
+        this.c = obj;
+        this.e |= TLObject.FLAG_31;
+        return this.d.e(this);
+    }
 }

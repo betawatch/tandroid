@@ -1,36 +1,56 @@
 // default package
 
-import android.animation.Animator;
-import android.animation.AnimatorListenerAdapter;
+import android.graphics.PointF;
+import java.nio.ByteBuffer;
 
-/* compiled from: r8-map-id-f62e236920763c998eb624a0ee24bec0d616b5d14d253ce5ce80e1d3a8d76c43 */
+/* compiled from: r8-map-id-a1fbd2bd6d1f506293aad2a8b3024b9d8b92e90e827b38a0958e3a1a37fff2c9 */
 /* loaded from: classes2.dex */
-public final class oi4 extends AnimatorListenerAdapter {
-    public final /* synthetic */ byte a = 0;
-    public final /* synthetic */ m42 b;
+public interface oi4 {
+    ByteBuffer g();
 
-    public oi4(m42 m42Var) {
-        this.b = m42Var;
-    }
+    float getBlurAngle();
 
-    @Override // android.animation.AnimatorListenerAdapter, android.animation.Animator.AnimatorListener
-    public final void onAnimationEnd(Animator animator) {
-        byte b = this.a;
-        m42 m42Var = this.b;
-        switch (b) {
-            case 0:
-                ((zi4) m42Var.d).m0.e();
-                break;
-            default:
-                rm4 rm4Var = m42Var.b;
-                rm4Var.setAlpha(1.0f);
-                kc9.w0(rm4Var);
-                ((zi4) m42Var.d).b.removeView(rm4Var);
-                break;
-        }
-    }
+    float getBlurExcludeBlurSize();
 
-    public oi4(m42 m42Var, kc9 kc9Var) {
-        this.b = m42Var;
-    }
+    PointF getBlurExcludePoint();
+
+    float getBlurExcludeSize();
+
+    int getBlurType();
+
+    float getContrastValue();
+
+    float getEnhanceValue();
+
+    float getExposureValue();
+
+    float getFadeValue();
+
+    float getGrainValue();
+
+    float getHighlightsValue();
+
+    float getSaturationValue();
+
+    float getShadowsValue();
+
+    float getSharpenValue();
+
+    float getSoftenSkinValue();
+
+    int getTintHighlightsColor();
+
+    float getTintHighlightsIntensityValue();
+
+    int getTintShadowsColor();
+
+    float getTintShadowsIntensityValue();
+
+    float getVignetteValue();
+
+    float getWarmthValue();
+
+    boolean l();
+
+    boolean r();
 }

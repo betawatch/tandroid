@@ -1,79 +1,54 @@
 // default package
 
-import java.util.ArrayList;
-import java.util.Collections;
-import java.util.Map;
+import android.content.Context;
 
-/* compiled from: r8-map-id-f62e236920763c998eb624a0ee24bec0d616b5d14d253ce5ce80e1d3a8d76c43 */
-/* loaded from: classes.dex */
-public abstract class cg0 implements n83 {
-    private t83 dataSpec;
-    private final boolean isNetwork;
-    private int listenerCount;
-    private final ArrayList<a8c> listeners = new ArrayList<>(1);
+/* compiled from: r8-map-id-a1fbd2bd6d1f506293aad2a8b3024b9d8b92e90e827b38a0958e3a1a37fff2c9 */
+/* loaded from: classes2.dex */
+public final class cg0 extends ura {
+    public final /* synthetic */ byte N0;
 
-    public cg0(boolean z) {
-        this.isNetwork = z;
+    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
+    public /* synthetic */ cg0(Context context, byte b) {
+        super(context);
+        this.N0 = b;
     }
 
-    @Override // n83
-    public final void addTransferListener(a8c a8cVar) {
-        a8cVar.getClass();
-        if (this.listeners.contains(a8cVar)) {
-            return;
-        }
-        this.listeners.add(a8cVar);
-        this.listenerCount++;
-    }
-
-    /* JADX WARN: Code restructure failed: missing block: B:14:0x001f, code lost:
-    
-        if ((r0.h & 8) != 8) goto L11;
-     */
-    /*
-        Code decompiled incorrectly, please refer to instructions dump.
-    */
-    public final void bytesTransferred(int i) {
-        t83 t83Var = this.dataSpec;
-        String str = mhc.a;
-        for (int i2 = 0; i2 < this.listenerCount; i2++) {
-            a8c a8cVar = this.listeners.get(i2);
-            boolean z = this.isNetwork;
-            rb3 rb3Var = (rb3) a8cVar;
-            synchronized (rb3Var) {
-                if (z) {
-                    if (t83Var != null) {
-                    }
-                    rb3Var.i += i;
-                }
-            }
+    @Override // ura
+    public final boolean k(CharSequence charSequence) {
+        switch (this.N0) {
+            case 0:
+                return l(sx3.m(charSequence, getPaint().getFontMetricsInt(), false, null, 0), false);
+            case 4:
+                return l(sx3.m(charSequence, getPaint().getFontMetricsInt(), false, null, 0), false);
+            case 5:
+                return l(sx3.m(charSequence, getPaint().getFontMetricsInt(), false, null, 0), false);
+            default:
+                return super.k(charSequence);
         }
     }
 
-    @Override // n83
-    public Map getResponseHeaders() {
-        return Collections.EMPTY_MAP;
-    }
-
-    public final void transferEnded() {
-        t83 t83Var = this.dataSpec;
-        String str = mhc.a;
-        for (int i = 0; i < this.listenerCount; i++) {
-            ((rb3) this.listeners.get(i)).g(t83Var, this.isNetwork);
-        }
-        this.dataSpec = null;
-    }
-
-    public final void transferInitializing(t83 t83Var) {
-        for (int i = 0; i < this.listenerCount; i++) {
-            this.listeners.get(i).getClass();
+    @Override // ura
+    public final boolean l(CharSequence charSequence, boolean z) {
+        switch (this.N0) {
+            case 1:
+                return super.l(sx3.m(charSequence, getPaint().getFontMetricsInt(), false, null, 0), false);
+            case 2:
+                return super.l(sx3.m(charSequence, getPaint().getFontMetricsInt(), false, null, 0), z);
+            default:
+                return super.l(charSequence, z);
         }
     }
 
-    public final void transferStarted(t83 t83Var) {
-        this.dataSpec = t83Var;
-        for (int i = 0; i < this.listenerCount; i++) {
-            ((rb3) this.listeners.get(i)).h(t83Var, this.isNetwork);
+    @Override // ura, android.view.View
+    public final void onMeasure(int i, int i2) {
+        switch (this.N0) {
+            case 3:
+                super.onMeasure(i, i2);
+                setPivotY(getMeasuredHeight() / 2.0f);
+                break;
+            default:
+                super.onMeasure(i, i2);
+                break;
         }
     }
 }

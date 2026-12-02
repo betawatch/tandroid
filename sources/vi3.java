@@ -1,83 +1,198 @@
 // default package
 
-import org.telegram.tgnet.RequestDelegate;
-import org.telegram.tgnet.TLObject;
-import org.telegram.tgnet.TLRPC;
-import org.telegram.tgnet.tl.TL_stars;
+import android.os.Bundle;
+import android.view.View;
+import java.util.ArrayList;
+import java.util.Arrays;
 import org.telegram.ui.ActionBar.e;
+import org.telegram.ui.Components.CheckBox;
+import org.telegram.ui.PhotoViewer;
+import org.telegram.ui.PremiumPreviewFragment;
 
-/* compiled from: r8-map-id-f62e236920763c998eb624a0ee24bec0d616b5d14d253ce5ce80e1d3a8d76c43 */
+/* compiled from: r8-map-id-a1fbd2bd6d1f506293aad2a8b3024b9d8b92e90e827b38a0958e3a1a37fff2c9 */
 /* loaded from: classes2.dex */
-public final /* synthetic */ class vi3 implements RequestDelegate {
-    public final /* synthetic */ byte a = 1;
-    public final /* synthetic */ long b;
-    public final /* synthetic */ kr7 c;
-    public final /* synthetic */ Object d;
-    public final /* synthetic */ Object e;
-    public final /* synthetic */ TLObject f;
-    public final /* synthetic */ Object g;
+public final /* synthetic */ class vi3 implements View.OnClickListener {
+    public final /* synthetic */ byte a;
+    public final /* synthetic */ rl3 b;
 
-    public /* synthetic */ vi3(yk3 yk3Var, hd hdVar, TLRPC.User user, TLRPC.Chat chat, long j, TLRPC.TL_messages_checkHistoryImportPeer tL_messages_checkHistoryImportPeer) {
-        this.c = yk3Var;
-        this.d = hdVar;
-        this.e = user;
-        this.f = chat;
-        this.b = j;
-        this.g = tL_messages_checkHistoryImportPeer;
+    public /* synthetic */ vi3(rl3 rl3Var, byte b) {
+        this.a = b;
+        this.b = rl3Var;
     }
 
-    @Override // org.telegram.tgnet.RequestDelegate
-    public final void run(TLObject tLObject, TLRPC.TL_error tL_error) {
-        byte b = this.a;
-        Object obj = this.g;
-        TLObject tLObject2 = this.f;
-        Object obj2 = this.d;
-        Object obj3 = this.e;
-        kr7 kr7Var = this.c;
-        switch (b) {
+    @Override // android.view.View.OnClickListener
+    public final void onClick(View view) {
+        gk3 gk3Var;
+        gk3 gk3Var2;
+        ArrayList arrayList;
+        int i = 0;
+        byte b = 1;
+        switch (this.a) {
             case 0:
-                gl.d3(new ji3((yk3) kr7Var, (hd) obj2, tLObject, (TLRPC.User) obj3, (TLRPC.Chat) tLObject2, this.b, tL_error, (TLRPC.TL_messages_checkHistoryImportPeer) obj));
+                rl3 rl3Var = this.b;
+                rl3Var.k5(true, false, true, false);
+                rl3Var.Z.b(true);
+                ol.e3(new pi3(rl3Var, (byte) 24), 100L);
                 break;
             case 1:
-                fg7 fg7Var = (fg7) kr7Var;
-                Runnable runnable = (Runnable) obj2;
-                e eVar = (e) obj3;
-                TLRPC.TL_messages_editChatAdmin tL_messages_editChatAdmin = (TLRPC.TL_messages_editChatAdmin) tLObject2;
-                rf7 rf7Var = (rf7) obj;
-                if (tL_error != null) {
-                    gl.d3(new yc7(fg7Var, tL_error, eVar, tL_messages_editChatAdmin, (byte) 3));
-                    if (rf7Var != null) {
-                        gl.d3(new yd7(rf7Var, tL_error, (byte) 1));
-                        break;
-                    }
+                rl3 rl3Var2 = this.b;
+                if (rl3Var2.H0 && (gk3Var = rl3Var2.F0) != null && !gk3Var.g()) {
+                    rl3Var2.R4(true, true);
+                    break;
                 } else {
-                    gl.e3(new vd7(fg7Var, this.b, runnable, (byte) 1), 1000L);
+                    rl3Var2.l5();
                     break;
                 }
                 break;
+            case 2:
+                rl3 rl3Var3 = this.b;
+                if (rl3Var3.H0 && (gk3Var2 = rl3Var3.F0) != null && !gk3Var2.g()) {
+                    rl3Var3.R4(true, true);
+                    break;
+                } else {
+                    rl3Var3.l5();
+                    break;
+                }
+                break;
+            case 3:
+                rl3 rl3Var4 = this.b;
+                Bundle bundle = new Bundle();
+                bundle.putLong("community_id", rl3Var4.a3);
+                rl3Var4.presentFragment(new yp2(bundle));
+                break;
+            case 4:
+                rl3 rl3Var5 = this.b;
+                ArrayList arrayList2 = rl3Var5.K2;
+                if (rl3Var5.E2 != null && !arrayList2.isEmpty()) {
+                    rl3Var5.O2 = false;
+                    ArrayList arrayList3 = new ArrayList();
+                    while (i < arrayList2.size()) {
+                        arrayList3.add(oj7.a(((Long) arrayList2.get(i)).longValue(), 0L));
+                        i++;
+                    }
+                    rl3Var5.E2.r(rl3Var5, arrayList3, rl3Var5.D1.getFieldText(), false, rl3Var5.L2, rl3Var5.M2, rl3Var5.N2, null);
+                    break;
+                }
+                break;
+            case 5:
+                this.b.A3(true);
+                break;
+            case 6:
+                this.b.finishPreviewFragment();
+                break;
+            case 7:
+                rl3 rl3Var6 = this.b;
+                rl3Var6.A0.setIsEditing(false);
+                rl3Var6.d5(false);
+                break;
+            case 8:
+                rl3 rl3Var7 = this.b;
+                rl3Var7.showDialog(new dq8((e) rl3Var7, 2, true));
+                break;
+            case 9:
+                rl3 rl3Var8 = this.b;
+                rl3Var8.getContactsController().B();
+                rl3Var8.f5();
+                break;
+            case 10:
+                this.b.E4(view);
+                break;
+            case 11:
+                rl3 rl3Var9 = this.b;
+                if (rl3Var9.z3() && (arrayList = rl3Var9.F2) != null && !arrayList.isEmpty() && rl3Var9.getParentActivity() != null) {
+                    ls6 ls6Var = (ls6) rl3Var9.F2.get(0);
+                    zj3 zj3Var = rl3Var9.D1;
+                    CharSequence fieldText = zj3Var != null ? zj3Var.getFieldText() : ls6Var.a;
+                    ArrayList arrayList4 = rl3Var9.F2;
+                    int size = arrayList4.size();
+                    while (i < size) {
+                        Object obj = arrayList4.get(i);
+                        i++;
+                        ((ls6) obj).a = fieldText;
+                    }
+                    PhotoViewer.r0().T1(null, rl3Var9, rl3Var9.getResourceProvider());
+                    PhotoViewer.r0().v7 = true;
+                    PhotoViewer.r0().w7 = fieldText;
+                    ArrayList arrayList5 = new ArrayList(rl3Var9.F2);
+                    boolean[] zArr = new boolean[rl3Var9.F2.size()];
+                    Arrays.fill(zArr, true);
+                    PhotoViewer.r0().o1(arrayList5, 0, 0, false, new uk3(rl3Var9, zArr), null);
+                    PhotoViewer r0 = PhotoViewer.r0();
+                    r0.f4 = true;
+                    CheckBox checkBox = r0.O0;
+                    if (checkBox != null) {
+                        checkBox.setVisibility(8);
+                    }
+                    PhotoViewer.CounterView counterView = r0.P0;
+                    if (counterView != null) {
+                        counterView.setVisibility(8);
+                        break;
+                    }
+                }
+                break;
+            case 12:
+                this.b.h4();
+                break;
+            case 13:
+                this.b.m4();
+                break;
+            case 14:
+                this.b.o4();
+                break;
+            case 15:
+                rl3 rl3Var10 = this.b;
+                rl3Var10.showDialog((ky0) qj.l(rl3Var10.getParentActivity(), pf6.M0(2131751195, null), pf6.M0(2131751200, null), null, new qi3(rl3Var10, (byte) 1), new pi3(rl3Var10, (byte) 6), false, false, rl3Var10.getResourceProvider()).a);
+                break;
+            case 16:
+                this.b.r4();
+                break;
+            case 17:
+                this.b.s4();
+                break;
+            case 18:
+                rl3 rl3Var11 = this.b;
+                PremiumPreviewFragment premiumPreviewFragment = new PremiumPreviewFragment(0, "dialogs_hint");
+                premiumPreviewFragment.k0 = true;
+                rl3Var11.presentFragment(premiumPreviewFragment);
+                ol.e3(new pi3(rl3Var11, (byte) 20), 250L);
+                break;
+            case 19:
+                this.b.i4();
+                break;
+            case 20:
+                this.b.G4();
+                break;
+            case 21:
+                rl3 rl3Var12 = this.b;
+                PremiumPreviewFragment premiumPreviewFragment2 = new PremiumPreviewFragment(0, "dialogs_hint");
+                premiumPreviewFragment2.k0 = true;
+                rl3Var12.presentFragment(premiumPreviewFragment2);
+                ol.e3(new pi3(rl3Var12, (byte) 3), 250L);
+                break;
+            case 22:
+                rl3 rl3Var13 = this.b;
+                rl3Var13.presentFragment(new x71());
+                ol.e3(new pi3(rl3Var13, b), 250L);
+                break;
+            case 23:
+                this.b.F4();
+                break;
+            case 24:
+                this.b.v4();
+                break;
+            case 25:
+                this.b.j4();
+                break;
+            case 26:
+                rl3 rl3Var14 = this.b;
+                k11.u(rl3Var14.getParentActivity(), rl3Var14.getMessagesController().l4.x2.f);
+                break;
+            case 27:
+                this.b.k4();
+                break;
             default:
-                xza xzaVar = (xza) kr7Var;
-                xzaVar.getClass();
-                gl.d3(new ji3(xzaVar, (x01) obj3, (hd) obj2, tLObject, (TL_stars.TL_starGiftUnique) tLObject2, tL_error, this.b, (CharSequence) obj));
+                this.b.P3();
                 break;
         }
-    }
-
-    public /* synthetic */ vi3(fg7 fg7Var, long j, Runnable runnable, e eVar, TLRPC.TL_messages_editChatAdmin tL_messages_editChatAdmin, rf7 rf7Var) {
-        this.c = fg7Var;
-        this.b = j;
-        this.d = runnable;
-        this.e = eVar;
-        this.f = tL_messages_editChatAdmin;
-        this.g = rf7Var;
-    }
-
-    public /* synthetic */ vi3(xza xzaVar, x01 x01Var, hd hdVar, TL_stars.TL_starGiftUnique tL_starGiftUnique, long j, CharSequence charSequence) {
-        this.c = xzaVar;
-        this.e = x01Var;
-        this.d = hdVar;
-        this.f = tL_starGiftUnique;
-        this.b = j;
-        this.g = charSequence;
     }
 }

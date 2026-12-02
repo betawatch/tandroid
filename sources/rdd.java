@@ -1,42 +1,55 @@
 // default package
 
+import android.content.Context;
 import android.os.Bundle;
+import java.util.Set;
 
-/* compiled from: r8-map-id-f62e236920763c998eb624a0ee24bec0d616b5d14d253ce5ce80e1d3a8d76c43 */
+/* compiled from: r8-map-id-a1fbd2bd6d1f506293aad2a8b3024b9d8b92e90e827b38a0958e3a1a37fff2c9 */
 /* loaded from: classes.dex */
-public final class rdd implements z25, a35 {
-    public final yn a;
-    public final boolean b;
-    public bcd c;
+public final class rdd extends icd implements u35, v35 {
+    public static final mv5 l = wdd.a;
+    public final Context c;
+    public final le9 d;
+    public final mv5 e;
+    public final Set f;
+    public final zf4 i;
+    public oqa j;
+    public fdd k;
 
-    public rdd(yn ynVar, boolean z) {
-        this.a = ynVar;
-        this.b = z;
+    public rdd(Context context, le9 le9Var, zf4 zf4Var) {
+        super((byte) 1);
+        this.c = context;
+        this.d = le9Var;
+        this.i = zf4Var;
+        this.f = (Set) zf4Var.b;
+        this.e = l;
     }
 
-    @Override // z25
+    @Override // icd
+    public final void U(led ledVar) {
+        this.d.post(new dxd((Object) this, (Object) ledVar, false, (byte) 13));
+    }
+
+    @Override // u35
     public final void onConnected(Bundle bundle) {
-        x1f.i(this.c, "Callbacks must be attached to a ClientConnectionHelper instance before connecting the client.");
-        this.c.onConnected(bundle);
+        this.j.B(this);
     }
 
-    @Override // a35
-    public final void onConnectionFailed(zt2 zt2Var) {
-        yn ynVar = this.a;
-        boolean z = this.b;
-        x1f.i(this.c, "Callbacks must be attached to a ClientConnectionHelper instance before connecting the client.");
-        bcd bcdVar = this.c;
-        bcdVar.a.lock();
-        try {
-            bcdVar.m.A1(zt2Var, ynVar, z);
-        } finally {
-            bcdVar.a.unlock();
-        }
+    @Override // v35
+    public final void onConnectionFailed(ru2 ru2Var) {
+        this.k.b(ru2Var);
     }
 
-    @Override // z25
+    @Override // u35
     public final void onConnectionSuspended(int i) {
-        x1f.i(this.c, "Callbacks must be attached to a ClientConnectionHelper instance before connecting the client.");
-        this.c.onConnectionSuspended(i);
+        fdd fddVar = this.k;
+        ddd dddVar = (ddd) fddVar.f.s.get(fddVar.b);
+        if (dddVar != null) {
+            if (dddVar.k) {
+                dddVar.k(new ru2(17, null, null));
+            } else {
+                dddVar.onConnectionSuspended(i);
+            }
+        }
     }
 }

@@ -1,31 +1,55 @@
 // default package
 
-/* compiled from: r8-map-id-f62e236920763c998eb624a0ee24bec0d616b5d14d253ce5ce80e1d3a8d76c43 */
-/* loaded from: classes.dex */
-public final class hd0 implements fb1 {
-    public final gd0[] a;
+import android.view.View;
+import org.telegram.messenger.ImageReceiver;
 
-    public hd0(gd0[] gd0VarArr) {
-        this.a = gd0VarArr;
+/* compiled from: r8-map-id-a1fbd2bd6d1f506293aad2a8b3024b9d8b92e90e827b38a0958e3a1a37fff2c9 */
+/* loaded from: classes2.dex */
+public final class hd0 implements xa6, ug3 {
+    public final ImageReceiver a;
+    public final oc0 b;
+    public long c;
+    public boolean d;
+    public final /* synthetic */ id0 e;
+
+    public hd0(id0 id0Var, View view) {
+        this.e = id0Var;
+        ImageReceiver imageReceiver = new ImageReceiver(view);
+        this.a = imageReceiver;
+        imageReceiver.q0(id0Var.e / 2);
+        oc0 oc0Var = new oc0((stb) null);
+        this.b = oc0Var;
+        oc0Var.s(ol.M(22.0f));
     }
 
-    @Override // fb1
-    public final void a(Throwable th) {
-        b();
-    }
-
-    public final void b() {
-        for (gd0 gd0Var : this.a) {
-            kq3 kq3Var = gd0Var.f;
-            if (kq3Var == null) {
-                uu5.e("handle");
-                throw null;
-            }
-            kq3Var.dispose();
+    @Override // ug3
+    public final void a() {
+        if (this.d) {
+            this.d = false;
+            this.a.K();
         }
+        this.c = 0L;
     }
 
-    public final String toString() {
-        return "DisposeHandlersOnCancel[" + this.a + ']';
+    @Override // xa6
+    public final int b(boolean z) {
+        if (z) {
+            return 0;
+        }
+        return -this.e.f;
+    }
+
+    public final boolean equals(Object obj) {
+        return (obj instanceof hd0) && this.c == ((hd0) obj).c;
+    }
+
+    @Override // xa6
+    public final int getHeight() {
+        return this.e.e;
+    }
+
+    @Override // xa6
+    public final int getWidth() {
+        return this.e.e;
     }
 }

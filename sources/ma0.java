@@ -1,46 +1,38 @@
 // default package
 
-import java.util.Arrays;
-
-/* compiled from: r8-map-id-f62e236920763c998eb624a0ee24bec0d616b5d14d253ce5ce80e1d3a8d76c43 */
+/* compiled from: r8-map-id-a1fbd2bd6d1f506293aad2a8b3024b9d8b92e90e827b38a0958e3a1a37fff2c9 */
 /* loaded from: classes.dex */
-public final class ma0 extends hh6 {
-    public final long a;
-    public final Integer b;
-    public final k80 c;
-    public final long d;
-    public final byte[] e;
-    public final String f;
-    public final long g;
-    public final pa0 h;
-    public final da0 i;
+public final class ma0 {
+    public final Integer a;
+    public final Object b;
+    public final wr8 c;
+    public final gb0 d;
 
-    public ma0(long j, Integer num, k80 k80Var, long j2, byte[] bArr, String str, long j3, pa0 pa0Var, da0 da0Var) {
-        this.a = j;
-        this.b = num;
-        this.c = k80Var;
-        this.d = j2;
-        this.e = bArr;
-        this.f = str;
-        this.g = j3;
-        this.h = pa0Var;
-        this.i = da0Var;
+    public ma0(Integer num, Object obj, wr8 wr8Var, gb0 gb0Var) {
+        this.a = num;
+        if (obj == null) {
+            h7d.j("Null payload");
+            throw null;
+        }
+        this.b = obj;
+        this.c = wr8Var;
+        this.d = gb0Var;
+    }
+
+    public static ma0 a(Object obj) {
+        return new ma0(null, obj, wr8.a, null);
     }
 
     public final boolean equals(Object obj) {
         if (obj == this) {
             return true;
         }
-        if (!(obj instanceof hh6)) {
+        if (!(obj instanceof ma0)) {
             return false;
         }
-        hh6 hh6Var = (hh6) obj;
-        ma0 ma0Var = (ma0) hh6Var;
-        if (this.a != ma0Var.a) {
-            return false;
-        }
-        Integer num = ma0Var.b;
-        Integer num2 = this.b;
+        ma0 ma0Var = (ma0) obj;
+        Integer num = ma0Var.a;
+        Integer num2 = this.a;
         if (num2 == null) {
             if (num != null) {
                 return false;
@@ -48,67 +40,22 @@ public final class ma0 extends hh6 {
         } else if (!num2.equals(num)) {
             return false;
         }
-        k80 k80Var = ma0Var.c;
-        k80 k80Var2 = this.c;
-        if (k80Var2 == null) {
-            if (k80Var != null) {
-                return false;
-            }
-        } else if (!k80Var2.equals(k80Var)) {
+        if (!this.b.equals(ma0Var.b) || !this.c.equals(ma0Var.c)) {
             return false;
         }
-        if (this.d != ma0Var.d) {
-            return false;
-        }
-        if (!Arrays.equals(this.e, (hh6Var instanceof ma0 ? (ma0) hh6Var : ma0Var).e)) {
-            return false;
-        }
-        String str = ma0Var.f;
-        String str2 = this.f;
-        if (str2 == null) {
-            if (str != null) {
-                return false;
-            }
-        } else if (!str2.equals(str)) {
-            return false;
-        }
-        if (this.g != ma0Var.g) {
-            return false;
-        }
-        pa0 pa0Var = ma0Var.h;
-        pa0 pa0Var2 = this.h;
-        if (pa0Var2 == null) {
-            if (pa0Var != null) {
-                return false;
-            }
-        } else if (!pa0Var2.equals(pa0Var)) {
-            return false;
-        }
-        da0 da0Var = ma0Var.i;
-        da0 da0Var2 = this.i;
-        return da0Var2 == null ? da0Var == null : da0Var2.equals(da0Var);
+        gb0 gb0Var = ma0Var.d;
+        gb0 gb0Var2 = this.d;
+        return gb0Var2 == null ? gb0Var == null : gb0Var2.equals(gb0Var);
     }
 
     public final int hashCode() {
-        long j = this.a;
-        int i = (((int) ((j >>> 32) ^ j)) ^ 1000003) * 1000003;
-        Integer num = this.b;
-        int hashCode = (i ^ (num == null ? 0 : num.hashCode())) * 1000003;
-        k80 k80Var = this.c;
-        int hashCode2 = (hashCode ^ (k80Var == null ? 0 : k80Var.hashCode())) * 1000003;
-        long j2 = this.d;
-        int hashCode3 = (((hashCode2 ^ ((int) ((j2 >>> 32) ^ j2))) * 1000003) ^ Arrays.hashCode(this.e)) * 1000003;
-        String str = this.f;
-        int hashCode4 = (hashCode3 ^ (str == null ? 0 : str.hashCode())) * 1000003;
-        long j3 = this.g;
-        int i2 = (hashCode4 ^ ((int) ((j3 >>> 32) ^ j3))) * 1000003;
-        pa0 pa0Var = this.h;
-        int hashCode5 = (i2 ^ (pa0Var == null ? 0 : pa0Var.hashCode())) * 1000003;
-        da0 da0Var = this.i;
-        return hashCode5 ^ (da0Var != null ? da0Var.hashCode() : 0);
+        Integer num = this.a;
+        int hashCode = ((((((num == null ? 0 : num.hashCode()) ^ 1000003) * 1000003) ^ this.b.hashCode()) * 1000003) ^ this.c.hashCode()) * 1000003;
+        gb0 gb0Var = this.d;
+        return (hashCode ^ (gb0Var != null ? gb0Var.hashCode() : 0)) * 1000003;
     }
 
     public final String toString() {
-        return "LogEvent{eventTimeMs=" + this.a + ", eventCode=" + this.b + ", complianceData=" + this.c + ", eventUptimeMs=" + this.d + ", sourceExtension=" + Arrays.toString(this.e) + ", sourceExtensionJsonProto3=" + this.f + ", timezoneOffsetSeconds=" + this.g + ", networkConnectionInfo=" + this.h + ", experimentIds=" + this.i + "}";
+        return "Event{code=" + this.a + ", payload=" + this.b + ", priority=" + this.c + ", productData=" + this.d + ", eventContext=null}";
     }
 }

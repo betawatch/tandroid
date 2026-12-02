@@ -1,22 +1,58 @@
 // default package
 
-import java.util.concurrent.TimeUnit;
+import java.util.Iterator;
+import java.util.concurrent.CopyOnWriteArrayList;
 
-/* compiled from: r8-map-id-f62e236920763c998eb624a0ee24bec0d616b5d14d253ce5ce80e1d3a8d76c43 */
+/* compiled from: r8-map-id-a1fbd2bd6d1f506293aad2a8b3024b9d8b92e90e827b38a0958e3a1a37fff2c9 */
 /* loaded from: classes.dex */
-public enum nt3 {
-    b(TimeUnit.NANOSECONDS),
-    /* JADX INFO: Fake field, exist only in values array */
-    EF1(TimeUnit.MICROSECONDS),
-    c(TimeUnit.MILLISECONDS),
-    d(TimeUnit.SECONDS),
-    e(TimeUnit.MINUTES),
-    f(TimeUnit.HOURS),
-    h(TimeUnit.DAYS);
+public final class nt3 {
+    public final int a;
+    public final s37 b;
+    public final CopyOnWriteArrayList c;
 
-    public final TimeUnit a;
+    public nt3(CopyOnWriteArrayList copyOnWriteArrayList, int i, s37 s37Var) {
+        this.c = copyOnWriteArrayList;
+        this.a = i;
+        this.b = s37Var;
+    }
 
-    nt3(TimeUnit timeUnit) {
-        this.a = timeUnit;
+    public final void a(gl2 gl2Var) {
+        Iterator it = this.c.iterator();
+        while (it.hasNext()) {
+            mt3 mt3Var = (mt3) it.next();
+            hic.X(mt3Var.a, new dx2(this, mt3Var.b, gl2Var, (byte) 15));
+        }
+    }
+
+    public final void b() {
+        Iterator it = this.c.iterator();
+        while (it.hasNext()) {
+            mt3 mt3Var = (mt3) it.next();
+            hic.X(mt3Var.a, new lt3(this, mt3Var.b, (byte) 1));
+        }
+    }
+
+    public final void c(int i) {
+        Iterator it = this.c.iterator();
+        while (it.hasNext()) {
+            mt3 mt3Var = (mt3) it.next();
+            hic.X(mt3Var.a, new le4((Object) this, (Object) mt3Var.b, i, (byte) 2));
+        }
+    }
+
+    public final void d(Exception exc) {
+        Iterator it = this.c.iterator();
+        while (it.hasNext()) {
+            mt3 mt3Var = (mt3) it.next();
+            hic.X(mt3Var.a, new dx2(this, mt3Var.b, exc, (byte) 14));
+        }
+    }
+
+    public final void e() {
+        Iterator it = this.c.iterator();
+        while (it.hasNext()) {
+            mt3 mt3Var = (mt3) it.next();
+            hic.X(mt3Var.a, new lt3(this, mt3Var.b, (byte) 0));
+        }
     }
 }

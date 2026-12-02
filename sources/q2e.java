@@ -1,22 +1,19 @@
 // default package
 
-/* compiled from: r8-map-id-f62e236920763c998eb624a0ee24bec0d616b5d14d253ce5ce80e1d3a8d76c43 */
+/* compiled from: r8-map-id-a1fbd2bd6d1f506293aad2a8b3024b9d8b92e90e827b38a0958e3a1a37fff2c9 */
 /* loaded from: classes.dex */
-public abstract class q2e {
-    public static int a(int i) {
-        if (i == 0) {
-            return 0;
+public final class q2e implements xv7 {
+    public static final q2e a = new q2e();
+
+    static {
+        utb.y(utb.o(tjd.class, utb.s(utb.o(tjd.class, utb.s(utb.o(tjd.class, new mid(1)), 2)), 3)));
+    }
+
+    @Override // o54
+    public final /* synthetic */ void a(Object obj, Object obj2) {
+        if (obj != null) {
+            throw new ClassCastException();
         }
-        if (i == 90) {
-            return 1;
-        }
-        if (i == 180) {
-            return 2;
-        }
-        if (i == 270) {
-            return 3;
-        }
-        te6.i(nm9.j(i, "Invalid rotation: "));
-        return 0;
+        throw null;
     }
 }

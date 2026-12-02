@@ -1,27 +1,39 @@
 // default package
 
-import org.telegram.tgnet.TLObject;
+import android.content.Context;
+import android.net.Uri;
 
-/* compiled from: r8-map-id-f62e236920763c998eb624a0ee24bec0d616b5d14d253ce5ce80e1d3a8d76c43 */
+/* compiled from: r8-map-id-a1fbd2bd6d1f506293aad2a8b3024b9d8b92e90e827b38a0958e3a1a37fff2c9 */
 /* loaded from: classes.dex */
-public final class i93 extends ey2 {
-    public Object a;
-    public u93 b;
-    public yq2 c;
-    public /* synthetic */ Object d;
-    public final /* synthetic */ u93 e;
-    public int f;
+public final class i93 implements vk0 {
+    public static final ilb d = j6f.a(new i50((byte) 1));
+    public final fl7 a;
+    public final n17 b;
+    public final int c;
 
-    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
-    public i93(u93 u93Var, ey2 ey2Var) {
-        super(ey2Var);
-        this.e = u93Var;
+    public i93(ld ldVar) {
+        this.b = new n17((Context) ldVar.c, (byte) 20);
+        fl7 fl7Var = (fl7) d.get();
+        fl7Var.getClass();
+        this.a = fl7Var;
+        this.c = ldVar.b;
     }
 
-    @Override // ag0
-    public final Object invokeSuspend(Object obj) {
-        this.d = obj;
-        this.f |= TLObject.FLAG_31;
-        return this.e.d(null, this);
+    @Override // vk0
+    public final vb6 F(kx6 kx6Var) {
+        byte[] bArr = kx6Var.k;
+        if (bArr != null) {
+            return O(bArr);
+        }
+        Uri uri = kx6Var.n;
+        if (uri == null) {
+            return null;
+        }
+        return this.a.a(new h93(this, uri, (byte) 1));
+    }
+
+    @Override // vk0
+    public final vb6 O(byte[] bArr) {
+        return this.a.a(new h93(this, bArr, (byte) 0));
     }
 }

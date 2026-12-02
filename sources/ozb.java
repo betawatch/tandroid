@@ -1,14 +1,10 @@
 // default package
 
-/* compiled from: r8-map-id-f62e236920763c998eb624a0ee24bec0d616b5d14d253ce5ce80e1d3a8d76c43 */
+/* compiled from: r8-map-id-a1fbd2bd6d1f506293aad2a8b3024b9d8b92e90e827b38a0958e3a1a37fff2c9 */
 /* loaded from: classes.dex */
-public enum ozb extends x1c {
-    public ozb() {
-        super("RawtextEndTagName", 15);
-    }
-
-    @Override // x1c
-    public final void c(hzb hzbVar, wk1 wk1Var) {
-        x1c.b(hzbVar, wk1Var, x1c.e);
+public final class ozb extends pzb {
+    @Override // pzb, fy5
+    public final String toString() {
+        return z00.k(new StringBuilder("<![CDATA["), this.e, "]]>");
     }
 }

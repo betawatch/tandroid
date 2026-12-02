@@ -1,30 +1,31 @@
 // default package
 
-/* compiled from: r8-map-id-f62e236920763c998eb624a0ee24bec0d616b5d14d253ce5ce80e1d3a8d76c43 */
+import android.animation.ValueAnimator;
+
+/* compiled from: r8-map-id-a1fbd2bd6d1f506293aad2a8b3024b9d8b92e90e827b38a0958e3a1a37fff2c9 */
 /* loaded from: classes2.dex */
-public final class ri4 {
-    public long a;
-    public int b;
+public final /* synthetic */ class ri4 implements ValueAnimator.AnimatorUpdateListener {
+    public final /* synthetic */ byte a;
+    public final /* synthetic */ yi4 b;
 
-    public ri4(int i, long j) {
-        this.a = j;
-        this.b = i;
+    public /* synthetic */ ri4(yi4 yi4Var, byte b) {
+        this.a = b;
+        this.b = yi4Var;
     }
 
-    public final boolean equals(Object obj) {
-        if (this == obj) {
-            return true;
+    @Override // android.animation.ValueAnimator.AnimatorUpdateListener
+    public final void onAnimationUpdate(ValueAnimator valueAnimator) {
+        byte b = this.a;
+        yi4 yi4Var = this.b;
+        switch (b) {
+            case 0:
+                yi4Var.y = ((Float) valueAnimator.getAnimatedValue()).floatValue();
+                yi4Var.invalidate();
+                break;
+            default:
+                yi4Var.E = ((Float) valueAnimator.getAnimatedValue()).floatValue();
+                yi4Var.invalidate();
+                break;
         }
-        if (obj != null && ri4.class == obj.getClass()) {
-            ri4 ri4Var = (ri4) obj;
-            if (this.a == ri4Var.a && this.b == ri4Var.b) {
-                return true;
-            }
-        }
-        return false;
-    }
-
-    public final int hashCode() {
-        return this.b;
     }
 }

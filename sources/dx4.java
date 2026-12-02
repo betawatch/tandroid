@@ -1,6 +1,31 @@
 // default package
 
-/* compiled from: r8-map-id-f62e236920763c998eb624a0ee24bec0d616b5d14d253ce5ce80e1d3a8d76c43 */
-/* loaded from: classes2.dex */
-public interface dx4 {
+/* compiled from: r8-map-id-a1fbd2bd6d1f506293aad2a8b3024b9d8b92e90e827b38a0958e3a1a37fff2c9 */
+/* loaded from: classes.dex */
+public final class dx4 {
+    public final String a;
+    public final String b;
+    public final String c;
+    public final String d;
+    public final oi2 e;
+
+    public dx4(String str, String str2, String str3, String str4, oi2 oi2Var) {
+        this.a = str;
+        this.b = str2;
+        this.c = str3;
+        this.d = str4;
+        this.e = oi2Var;
+    }
+
+    public final boolean equals(Object obj) {
+        if (!(obj instanceof dx4)) {
+            return false;
+        }
+        dx4 dx4Var = (dx4) obj;
+        return this.a.equals(dx4Var.a) && this.b.equals(dx4Var.b) && this.c.equals(dx4Var.c) && this.d.equals(dx4Var.d) && this.e == dx4Var.e;
+    }
+
+    public final int hashCode() {
+        return this.b.hashCode() + (this.a.hashCode() * 31);
+    }
 }

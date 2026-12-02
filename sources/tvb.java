@@ -1,9 +1,20 @@
 // default package
 
-import org.telegram.tgnet.TLRPC;
+import android.animation.Animator;
+import android.animation.AnimatorListenerAdapter;
 
-/* compiled from: r8-map-id-f62e236920763c998eb624a0ee24bec0d616b5d14d253ce5ce80e1d3a8d76c43 */
+/* compiled from: r8-map-id-a1fbd2bd6d1f506293aad2a8b3024b9d8b92e90e827b38a0958e3a1a37fff2c9 */
 /* loaded from: classes2.dex */
-public interface tvb {
-    void a(TLRPC.WallPaper wallPaper);
+public final class tvb extends AnimatorListenerAdapter {
+    public final /* synthetic */ nwb a;
+
+    public tvb(nwb nwbVar) {
+        this.a = nwbVar;
+    }
+
+    @Override // android.animation.AnimatorListenerAdapter, android.animation.Animator.AnimatorListener
+    public final void onAnimationEnd(Animator animator) {
+        nwb nwbVar = this.a;
+        nwbVar.L0[nwbVar.Y0 != null ? (char) 0 : (char) 2].setVisibility(4);
+    }
 }

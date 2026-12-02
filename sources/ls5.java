@@ -1,62 +1,65 @@
 // default package
 
-/* compiled from: r8-map-id-f62e236920763c998eb624a0ee24bec0d616b5d14d253ce5ce80e1d3a8d76c43 */
+import java.io.Serializable;
+
+/* compiled from: r8-map-id-a1fbd2bd6d1f506293aad2a8b3024b9d8b92e90e827b38a0958e3a1a37fff2c9 */
 /* loaded from: classes.dex */
-public final class ls5 implements z3a {
-    public final long a;
-    public final long b;
-    public final int c;
-    public final ks5 d;
+public final class ls5 implements Serializable {
+    public static final ls5 c = new ls5(0, new long[0]);
+    public final long[] a;
+    public final int b;
 
-    public ls5(long j, long j2, long j3) {
-        this.d = new ks5(j, new long[]{j2}, new long[]{0});
-        this.a = j2;
-        this.b = j3;
-        this.c = b0f.a(j3 - j2, j);
+    public ls5(int i, long[] jArr) {
+        this.a = jArr;
+        this.b = i;
     }
 
-    @Override // z3a
-    public final long a() {
-        return this.b;
+    public final long a(int i) {
+        w2f.j(i, this.b);
+        return this.a[i];
     }
 
-    @Override // z3a
-    public final long b() {
-        return this.a;
-    }
-
-    @Override // u3a
-    public final boolean c() {
-        return this.d.c();
-    }
-
-    @Override // u3a
-    public final boolean d() {
+    public final boolean equals(Object obj) {
+        if (obj == this) {
+            return true;
+        }
+        if (obj instanceof ls5) {
+            ls5 ls5Var = (ls5) obj;
+            int i = ls5Var.b;
+            int i2 = this.b;
+            if (i2 == i) {
+                for (int i3 = 0; i3 < i2; i3++) {
+                    if (a(i3) == ls5Var.a(i3)) {
+                    }
+                }
+                return true;
+            }
+        }
         return false;
     }
 
-    @Override // u3a
-    public final t3a e(long j) {
-        return this.d.e(j);
-    }
-
-    @Override // z3a
-    public final long f(long j) {
-        ks5 ks5Var = this.d;
-        dd ddVar = ks5Var.b;
-        if (ddVar.b == 0) {
-            return -9223372036854775807L;
+    public final int hashCode() {
+        int i = 1;
+        for (int i2 = 0; i2 < this.b; i2++) {
+            i = (i * 31) + rze.b(this.a[i2]);
         }
-        return ddVar.h0(mhc.c(ks5Var.a, j));
+        return i;
     }
 
-    @Override // z3a
-    public final int g() {
-        return this.c;
-    }
-
-    @Override // u3a
-    public final long h() {
-        return this.d.c;
+    public final String toString() {
+        int i = this.b;
+        if (i == 0) {
+            return "[]";
+        }
+        StringBuilder sb = new StringBuilder(i * 5);
+        sb.append('[');
+        long[] jArr = this.a;
+        sb.append(jArr[0]);
+        for (int i2 = 1; i2 < i; i2++) {
+            sb.append(", ");
+            sb.append(jArr[i2]);
+        }
+        sb.append(']');
+        return sb.toString();
     }
 }

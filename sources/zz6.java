@@ -1,23 +1,54 @@
 // default package
 
-/* compiled from: r8-map-id-f62e236920763c998eb624a0ee24bec0d616b5d14d253ce5ce80e1d3a8d76c43 */
+import android.os.Bundle;
+import java.util.ArrayList;
+
+/* compiled from: r8-map-id-a1fbd2bd6d1f506293aad2a8b3024b9d8b92e90e827b38a0958e3a1a37fff2c9 */
 /* loaded from: classes.dex */
-public interface zz6 {
-    void a(int i, fea feaVar);
+public final class zz6 {
+    public ArrayList a = new ArrayList();
 
-    void b(int i);
+    public final void a(ArrayList arrayList) {
+        if (arrayList.isEmpty()) {
+            return;
+        }
+        int size = arrayList.size();
+        int i = 0;
+        while (i < size) {
+            Object obj = arrayList.get(i);
+            i++;
+            String str = (String) obj;
+            if (str == null) {
+                of6.i("category must not be null");
+                return;
+            }
+            ArrayList arrayList2 = this.a;
+            if (arrayList2 == null) {
+                arrayList2 = new ArrayList();
+                this.a = arrayList2;
+            }
+            if (!arrayList2.contains(str)) {
+                this.a.add(str);
+            }
+        }
+    }
 
-    void c(int i, int i2, int i3);
+    public final a07 b() {
+        if (this.a == null) {
+            return a07.c;
+        }
+        Bundle bundle = new Bundle();
+        bundle.putStringArrayList("controlCategories", this.a);
+        return new a07(bundle, this.a);
+    }
 
-    void d(int i, w56 w56Var);
+    public final void c(StringBuilder sb) {
+        sb.append(((Boolean) jg4.l(1, this.a)).booleanValue() ? "</ol>" : "</ul>");
+    }
 
-    void e();
-
-    void f(int i, pk8 pk8Var);
-
-    void g(int i, efa efaVar);
-
-    void h(int i, al8 al8Var, pk8 pk8Var, boolean z, boolean z2);
-
-    void i(int i, bfa bfaVar, boolean z, boolean z2, int i2);
+    public final void d(StringBuilder sb) {
+        while (!this.a.isEmpty()) {
+            c(sb);
+        }
+    }
 }

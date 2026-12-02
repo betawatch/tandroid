@@ -1,32 +1,21 @@
 // default package
 
-import java.util.Arrays;
+import android.util.Base64;
 
-/* compiled from: r8-map-id-f62e236920763c998eb624a0ee24bec0d616b5d14d253ce5ce80e1d3a8d76c43 */
+/* compiled from: r8-map-id-a1fbd2bd6d1f506293aad2a8b3024b9d8b92e90e827b38a0958e3a1a37fff2c9 */
 /* loaded from: classes.dex */
-public final class lzd {
-    public final i3f a;
-    public final Boolean b;
-    public final t7f c;
-
-    public /* synthetic */ lzd(nxd nxdVar) {
-        this.a = (i3f) nxdVar.b;
-        this.b = (Boolean) nxdVar.c;
-        this.c = (t7f) nxdVar.d;
+public abstract class lzd {
+    public static byte[] a(String str) {
+        if (str == null) {
+            return null;
+        }
+        return Base64.decode(str, 11);
     }
 
-    public final boolean equals(Object obj) {
-        if (obj == this) {
-            return true;
+    public static String b(byte[] bArr) {
+        if (bArr == null) {
+            return null;
         }
-        if (!(obj instanceof lzd)) {
-            return false;
-        }
-        lzd lzdVar = (lzd) obj;
-        return s0f.a(this.a, lzdVar.a) && s0f.a(this.b, lzdVar.b) && s0f.a(null, null) && s0f.a(this.c, lzdVar.c);
-    }
-
-    public final int hashCode() {
-        return Arrays.hashCode(new Object[]{this.a, this.b, null, this.c});
+        return Base64.encodeToString(bArr, 11);
     }
 }

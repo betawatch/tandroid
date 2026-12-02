@@ -1,23 +1,65 @@
 // default package
 
-import java.util.UUID;
+import android.os.SystemClock;
+import org.telegram.messenger.a;
 
-/* compiled from: r8-map-id-f62e236920763c998eb624a0ee24bec0d616b5d14d253ce5ce80e1d3a8d76c43 */
+/* compiled from: r8-map-id-a1fbd2bd6d1f506293aad2a8b3024b9d8b92e90e827b38a0958e3a1a37fff2c9 */
 /* loaded from: classes.dex */
-public interface qs3 {
-    UUID a();
+public abstract class qs3 {
+    public static double a;
+    public static long b;
+    public static final int[] c = new int[0];
+    public static final long[] d = new long[0];
+    public static final Object[] e = new Object[0];
 
-    boolean b();
+    public static final int a(int i, int i2, int[] iArr) {
+        iArr.getClass();
+        int i3 = i - 1;
+        int i4 = 0;
+        while (i4 <= i3) {
+            int i5 = (i4 + i3) >>> 1;
+            int i6 = iArr[i5];
+            if (i6 < i2) {
+                i4 = i5 + 1;
+            } else {
+                if (i6 <= i2) {
+                    return i5;
+                }
+                i3 = i5 - 1;
+            }
+        }
+        return ~i4;
+    }
 
-    void c(ts3 ts3Var);
+    public static final int b(long[] jArr, int i, long j) {
+        jArr.getClass();
+        int i2 = i - 1;
+        int i3 = 0;
+        while (i3 <= i2) {
+            int i4 = (i3 + i2) >>> 1;
+            long j2 = jArr[i4];
+            if (j2 < j) {
+                i3 = i4 + 1;
+            } else {
+                if (j2 <= j) {
+                    return i4;
+                }
+                i2 = i4 - 1;
+            }
+        }
+        return ~i3;
+    }
 
-    void d(ts3 ts3Var);
+    public static synchronized long c() {
+        synchronized (qs3.class) {
+            if (b == 0 || SystemClock.elapsedRealtime() - b > 60000) {
+                return kc3.d(a.b).b();
+            }
+            return (long) a;
+        }
+    }
 
-    int e();
-
-    boolean f(String str);
-
-    ps3 g();
-
-    mt4 h();
+    public static boolean d() {
+        return c() >= 3000000;
+    }
 }

@@ -1,42 +1,39 @@
 // default package
 
 import android.content.Context;
-import android.text.TextUtils;
+import android.view.View;
+import android.widget.FrameLayout;
+import android.widget.TextView;
+import org.telegram.tgnet.TLObject;
 
-/* compiled from: r8-map-id-f62e236920763c998eb624a0ee24bec0d616b5d14d253ce5ce80e1d3a8d76c43 */
-/* loaded from: classes3.dex */
-public final class i8a extends x0a {
-    public ko9 f;
-    public final /* synthetic */ v8a h;
+/* compiled from: r8-map-id-a1fbd2bd6d1f506293aad2a8b3024b9d8b92e90e827b38a0958e3a1a37fff2c9 */
+/* loaded from: classes2.dex */
+public final class i8a extends FrameLayout {
+    public final stb a;
+    public final TextView b;
 
-    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
-    public i8a(v8a v8aVar, Context context, d73 d73Var) {
-        super(context, 13.0f, d73Var);
-        this.h = v8aVar;
+    public i8a(Context context, stb stbVar) {
+        super(context);
+        this.a = stbVar;
+        vub.h(xtb.e7, stbVar, this);
+        TextView textView = new TextView(getContext());
+        this.b = textView;
+        wt2.t(textView, 1, 14.0f);
+        vub.X(textView, xtb.f7, stbVar);
+        textView.setGravity((pf6.a0 ? 5 : 3) | 16);
+        addView(textView, tye.d(-1, -1.0f, (pf6.a0 ? 5 : 3) | 48, 16.0f, 0.0f, 16.0f, 0.0f));
     }
 
-    @Override // x0a
-    public final void a(String str) {
-        ko9 ko9Var = this.f;
-        if (ko9Var != null) {
-            gl.r(ko9Var);
-        }
-        this.f = new ko9(this, str, (byte) 28);
-        boolean isEmpty = TextUtils.isEmpty(str);
-        ko9 ko9Var2 = this.f;
-        if (isEmpty) {
-            ko9Var2.run();
-        } else {
-            gl.e3(ko9Var2, 300L);
-        }
-        if (this.f != null) {
-            v8a v8aVar = this.h;
-            if (v8aVar.R) {
-                return;
-            }
-            v8aVar.R = true;
-            v8aVar.x.E();
-            v8aVar.y.g1(0, -v8aVar.r.getPaddingTop());
-        }
+    @Override // android.widget.FrameLayout, android.view.View
+    public final void onMeasure(int i, int i2) {
+        super.onMeasure(View.MeasureSpec.makeMeasureSpec(View.MeasureSpec.getSize(i), TLObject.FLAG_30), View.MeasureSpec.makeMeasureSpec(ol.M(32.0f), TLObject.FLAG_30));
+    }
+
+    public void setLetter(CharSequence charSequence) {
+        this.b.setText(charSequence);
+    }
+
+    public void setTextColor(int i) {
+        vub.X(this.b, i, this.a);
     }
 }

@@ -1,40 +1,19 @@
 // default package
 
-import java.util.Iterator;
+import android.os.IBinder;
+import android.os.IInterface;
 
-/* compiled from: r8-map-id-f62e236920763c998eb624a0ee24bec0d616b5d14d253ce5ce80e1d3a8d76c43 */
+/* compiled from: r8-map-id-a1fbd2bd6d1f506293aad2a8b3024b9d8b92e90e827b38a0958e3a1a37fff2c9 */
 /* loaded from: classes.dex */
-public final class ssd extends hqd {
-    public final transient btd c;
-    public final transient vsd d;
+public final class ssd implements k4e, IInterface {
+    public final IBinder a;
 
-    public ssd(btd btdVar, vsd vsdVar) {
-        this.c = btdVar;
-        this.d = vsdVar;
+    public ssd(IBinder iBinder) {
+        this.a = iBinder;
     }
 
-    @Override // java.util.AbstractCollection, java.util.Collection, java.util.Set
-    public final boolean contains(Object obj) {
-        return this.c.get(obj) != null;
-    }
-
-    @Override // yod
-    public final int h(Object[] objArr) {
-        return this.d.h(objArr);
-    }
-
-    @Override // java.util.AbstractCollection, java.util.Collection, java.lang.Iterable, java.util.Set
-    public final /* synthetic */ Iterator iterator() {
-        return this.d.listIterator(0);
-    }
-
-    @Override // hqd, yod
-    public final ppd k() {
-        return this.d;
-    }
-
-    @Override // java.util.AbstractCollection, java.util.Collection, java.util.Set
-    public final int size() {
-        return this.c.h;
+    @Override // android.os.IInterface
+    public final IBinder asBinder() {
+        return this.a;
     }
 }

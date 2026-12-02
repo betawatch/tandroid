@@ -1,20 +1,6 @@
 // default package
 
-/* compiled from: r8-map-id-f62e236920763c998eb624a0ee24bec0d616b5d14d253ce5ce80e1d3a8d76c43 */
+/* compiled from: r8-map-id-a1fbd2bd6d1f506293aad2a8b3024b9d8b92e90e827b38a0958e3a1a37fff2c9 */
 /* loaded from: classes.dex */
-public final class l66 {
-    public b66 a;
-    public h66 b;
-
-    public final void a(k66 k66Var, a66 a66Var) {
-        b66 a = a66Var.a();
-        b66 b66Var = this.a;
-        b66Var.getClass();
-        if (a.compareTo(b66Var) < 0) {
-            b66Var = a;
-        }
-        this.a = b66Var;
-        this.b.b(k66Var, a66Var);
-        this.a = a;
-    }
+public final class l66 implements dz9 {
 }

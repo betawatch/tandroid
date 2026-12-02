@@ -1,16 +1,13 @@
 // default package
 
-/* compiled from: r8-map-id-f62e236920763c998eb624a0ee24bec0d616b5d14d253ce5ce80e1d3a8d76c43 */
-/* loaded from: classes2.dex */
-public final class mkb {
-    public final float a;
-    public final float b;
-    public final float c;
-    public float d;
+/* compiled from: r8-map-id-a1fbd2bd6d1f506293aad2a8b3024b9d8b92e90e827b38a0958e3a1a37fff2c9 */
+/* loaded from: classes.dex */
+public interface mkb {
+    public static final kqf B = new kqf(26);
 
-    public mkb(float f, float f2, float f3) {
-        this.a = f;
-        this.b = f2;
-        this.c = f3;
-    }
+    int B(dr4 dr4Var);
+
+    boolean k(dr4 dr4Var);
+
+    okb w(dr4 dr4Var);
 }

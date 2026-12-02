@@ -1,58 +1,15 @@
 // default package
 
-import android.os.Parcel;
-import android.os.Parcelable;
-import java.util.Arrays;
+import android.view.animation.DecelerateInterpolator;
+import android.view.animation.OvershootInterpolator;
 
-/* compiled from: r8-map-id-f62e236920763c998eb624a0ee24bec0d616b5d14d253ce5ce80e1d3a8d76c43 */
-/* loaded from: classes.dex */
-public final class ho extends c4 {
-    public static final Parcelable.Creator<ho> CREATOR = s31.b;
-    public static final ho d;
-    public final fr2 a;
-    public final boolean b;
-    public boolean c;
+/* compiled from: r8-map-id-a1fbd2bd6d1f506293aad2a8b3024b9d8b92e90e827b38a0958e3a1a37fff2c9 */
+/* loaded from: classes2.dex */
+public abstract class ho {
+    public static final DecelerateInterpolator a = new DecelerateInterpolator();
 
     static {
-        ho hoVar = new ho(null, false);
-        hoVar.c = false;
-        d = hoVar;
-    }
-
-    public ho(fr2 fr2Var, boolean z) {
-        this.a = fr2Var;
-        this.b = z;
-    }
-
-    public final boolean equals(Object obj) {
-        if (!(obj instanceof ho)) {
-            return false;
-        }
-        ho hoVar = (ho) obj;
-        return s0f.a(this.a, hoVar.a) && this.c == hoVar.c && this.b == hoVar.b;
-    }
-
-    public final int hashCode() {
-        return Arrays.hashCode(new Object[]{this.a, Boolean.valueOf(this.c), Boolean.valueOf(this.b)});
-    }
-
-    public final String toString() {
-        String valueOf = String.valueOf(this.a);
-        return rw6.p("ApiMetadata(complianceOptions=", valueOf, ")", new StringBuilder(valueOf.length() + 31));
-    }
-
-    @Override // android.os.Parcelable
-    public final void writeToParcel(Parcel parcel, int i) {
-        if (this.c) {
-            parcel.setDataPosition(parcel.dataPosition() - 4);
-            parcel.setDataSize(parcel.dataSize() - 4);
-            return;
-        }
-        parcel.writeInt(-204102970);
-        int r = y3f.r(parcel, 20293);
-        y3f.k(parcel, 1, this.a, i);
-        y3f.q(parcel, 2, 4);
-        parcel.writeInt(this.b ? 1 : 0);
-        y3f.s(parcel, r);
+        new DecelerateInterpolator(1.78f);
+        new OvershootInterpolator(3.2f);
     }
 }

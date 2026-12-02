@@ -1,24 +1,35 @@
 // default package
 
-/* compiled from: r8-map-id-f62e236920763c998eb624a0ee24bec0d616b5d14d253ce5ce80e1d3a8d76c43 */
+/* compiled from: r8-map-id-a1fbd2bd6d1f506293aad2a8b3024b9d8b92e90e827b38a0958e3a1a37fff2c9 */
 /* loaded from: classes.dex */
-public abstract class md9 {
-    public static final nd9 a;
+public final class md9 {
+    public int a;
+    public int b;
+    public int c;
+    public byte d;
+    public int e;
+    public boolean f;
+    public boolean g;
+    public boolean h;
+    public boolean i;
+    public boolean j;
+    public boolean k;
+    public int l;
+    public long m;
+    public int n;
 
-    static {
-        nd9 nd9Var = null;
-        try {
-            nd9Var = (nd9) Class.forName("kotlin.reflect.jvm.internal.ReflectionFactoryImpl").newInstance();
-        } catch (ClassCastException | ClassNotFoundException | IllegalAccessException | InstantiationException unused) {
+    public final void a(int i) {
+        if ((this.d & i) != 0) {
+            return;
         }
-        if (nd9Var == null) {
-            nd9Var = new nd9();
-        }
-        a = nd9Var;
+        throw new IllegalStateException("Layout state should be one of " + Integer.toBinaryString(i) + " but it is " + Integer.toBinaryString(this.d));
     }
 
-    public static mj2 a(Class cls) {
-        a.getClass();
-        return new mj2(cls);
+    public final int b() {
+        return this.g ? this.b - this.c : this.e;
+    }
+
+    public final String toString() {
+        return "State{mTargetPosition=" + this.a + ", mData=null, mItemCount=" + this.e + ", mIsMeasuring=" + this.i + ", mPreviousLayoutItemCount=" + this.b + ", mDeletedInvisibleItemCountSincePreviousLayout=" + this.c + ", mStructureChanged=" + this.f + ", mInPreLayout=" + this.g + ", mRunSimpleAnimations=" + this.j + ", mRunPredictiveAnimations=" + this.k + '}';
     }
 }

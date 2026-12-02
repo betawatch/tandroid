@@ -1,43 +1,56 @@
 // default package
 
-import android.view.View;
+import java.util.Arrays;
 
-/* compiled from: r8-map-id-f62e236920763c998eb624a0ee24bec0d616b5d14d253ce5ce80e1d3a8d76c43 */
-/* loaded from: classes2.dex */
-public final class ym4 implements Runnable {
-    public final /* synthetic */ byte a;
-    public final /* synthetic */ an4 b;
+/* compiled from: r8-map-id-a1fbd2bd6d1f506293aad2a8b3024b9d8b92e90e827b38a0958e3a1a37fff2c9 */
+/* loaded from: classes.dex */
+public final class ym4 extends rib {
+    public zm4 n;
+    public rz0 o;
 
-    public /* synthetic */ ym4(an4 an4Var, byte b) {
-        this.a = b;
-        this.b = an4Var;
+    @Override // rib
+    public final boolean c(d38 d38Var, long j, qib qibVar) {
+        byte[] bArr = d38Var.a;
+        zm4 zm4Var = this.n;
+        if (zm4Var == null) {
+            zm4 zm4Var2 = new zm4(17, bArr);
+            this.n = zm4Var2;
+            cr4 a = zm4Var2.c(Arrays.copyOfRange(bArr, 9, d38Var.c), null).a();
+            a.r = jk7.n("audio/ogg");
+            qibVar.b = new dr4(a);
+            return true;
+        }
+        byte b = bArr[0];
+        if ((b & Byte.MAX_VALUE) != 3) {
+            if (b != -1) {
+                return true;
+            }
+            rz0 rz0Var = this.o;
+            if (rz0Var != null) {
+                rz0Var.a = j;
+                qibVar.c = rz0Var;
+            }
+            ((dr4) qibVar.b).getClass();
+            return false;
+        }
+        n17 b2 = ose.b(d38Var);
+        zm4 zm4Var3 = new zm4(zm4Var.a, zm4Var.b, zm4Var.c, zm4Var.d, zm4Var.e, zm4Var.g, zm4Var.h, zm4Var.j, b2, zm4Var.l);
+        this.n = zm4Var3;
+        rz0 rz0Var2 = new rz0();
+        rz0Var2.c = zm4Var3;
+        rz0Var2.d = b2;
+        rz0Var2.a = -1L;
+        rz0Var2.b = -1L;
+        this.o = rz0Var2;
+        return true;
     }
 
-    @Override // java.lang.Runnable
-    public final void run() {
-        byte b = this.a;
-        an4 an4Var = this.b;
-        switch (b) {
-            case 0:
-                View view = an4Var.m;
-                if (view.getWindowVisibility() == 0 && view.isShown()) {
-                    zm4 zm4Var = an4Var.s;
-                    zm4Var.getClass();
-                    System.currentTimeMillis();
-                    zm4Var.c = false;
-                    an4Var.s.a();
-                    break;
-                }
-                break;
-            default:
-                View view2 = an4Var.m;
-                if (view2.getWindowVisibility() == 0 && view2.isShown()) {
-                    zm4 zm4Var2 = an4Var.s;
-                    zm4Var2.b = false;
-                    zm4Var2.a();
-                    break;
-                }
-                break;
+    @Override // rib
+    public final void d(boolean z) {
+        super.d(z);
+        if (z) {
+            this.n = null;
+            this.o = null;
         }
     }
 }

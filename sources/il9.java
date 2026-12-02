@@ -1,87 +1,40 @@
 // default package
 
-import android.text.Editable;
-import java.util.ArrayList;
-import java.util.HashMap;
-import org.telegram.tgnet.TLRPC;
-import org.telegram.ui.Components.ChatAttachAlertPhotoLayout;
-
-/* compiled from: r8-map-id-f62e236920763c998eb624a0ee24bec0d616b5d14d253ce5ce80e1d3a8d76c43 */
+/* compiled from: r8-map-id-a1fbd2bd6d1f506293aad2a8b3024b9d8b92e90e827b38a0958e3a1a37fff2c9 */
 /* loaded from: classes3.dex */
-public final class il9 implements d22 {
-    public final /* synthetic */ j22 a;
-    public final /* synthetic */ rl9 b;
+public final /* synthetic */ class il9 implements Runnable {
+    public final /* synthetic */ byte a;
+    public final /* synthetic */ nl9 b;
 
-    public il9(rl9 rl9Var, j22 j22Var) {
-        this.b = rl9Var;
-        this.a = j22Var;
+    public /* synthetic */ il9(nl9 nl9Var, byte b) {
+        this.a = b;
+        this.b = nl9Var;
     }
 
-    @Override // d22
-    public final boolean B0() {
-        return false;
-    }
-
-    @Override // d22
-    public final void p(p1 p1Var) {
-        or7.f(this.b.getCurrentAccount()).d(p1Var);
-    }
-
-    @Override // d22
-    public final boolean x() {
-        return false;
-    }
-
-    @Override // d22
-    public final void z0(int i, boolean z, boolean z2, int i2, int i3, long j, boolean z3, boolean z4, long j2) {
-        j22 j22Var = this.a;
-        ChatAttachAlertPhotoLayout chatAttachAlertPhotoLayout = j22Var.p1;
-        rl9 rl9Var = this.b;
-        if (i == 7 || i == 8) {
-            HashMap<Object, Object> selectedPhotos = chatAttachAlertPhotoLayout.getSelectedPhotos();
-            ArrayList<Object> selectedPhotosOrder = chatAttachAlertPhotoLayout.getSelectedPhotosOrder();
-            in9 in9Var = rl9Var.Q;
-            xk0 xk0Var = in9Var.j4;
-            in9Var.j4 = null;
-            int i4 = 0;
-            while (true) {
-                if (i4 >= selectedPhotosOrder.size()) {
+    @Override // java.lang.Runnable
+    public final void run() {
+        byte b = this.a;
+        nl9 nl9Var = this.b;
+        switch (b) {
+            case 0:
+                mo9 mo9Var = nl9Var.M2;
+                if (mo9Var != null && nl9Var.g2 != null) {
+                    nl9Var.N2 = true;
+                    mo9Var.b().a.m(false);
+                    try {
+                        nl9Var.performHapticFeedback(0);
+                    } catch (Exception unused) {
+                    }
+                    ((xm9) nl9Var.g2).a(nl9Var, nl9Var.M2, true);
                     break;
                 }
-                Object obj = selectedPhotos.get(selectedPhotosOrder.get(i4));
-                if (obj instanceof rr6) {
-                    in9 in9Var2 = rl9Var.Q;
-                    if (xk0Var != null) {
-                        in9Var2.V1(xk0Var, (rr6) obj);
-                    } else {
-                        in9Var2.g2((rr6) obj);
-                    }
-                } else {
-                    i4++;
-                }
-            }
+                break;
+            case 1:
+                nl9Var.L();
+                break;
+            default:
+                nl9Var.Q();
+                break;
         }
-        rl9Var.Q.j4 = null;
-        j22Var.W(true);
-    }
-
-    @Override // d22
-    public final void L() {
-    }
-
-    @Override // d22
-    public final void b0() {
-    }
-
-    @Override // d22
-    public final void f0(Object obj) {
-    }
-
-    @Override // d22
-    public final void q0(TLRPC.User user) {
-    }
-
-    @Override // d22
-    public final void n0(ArrayList arrayList, Editable editable, boolean z, int i, int i2, long j, boolean z2, long j2) {
     }
 }

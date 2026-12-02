@@ -4,21 +4,21 @@ import android.os.Looper;
 import android.util.Log;
 import android.util.Pair;
 import com.google.android.gms.common.api.Status;
-import dj9;
 import java.lang.ref.WeakReference;
 import java.util.ArrayList;
 import java.util.Set;
 import java.util.concurrent.CountDownLatch;
 import java.util.concurrent.atomic.AtomicReference;
+import tj9;
 
-/* compiled from: r8-map-id-f62e236920763c998eb624a0ee24bec0d616b5d14d253ce5ce80e1d3a8d76c43 */
+/* compiled from: r8-map-id-a1fbd2bd6d1f506293aad2a8b3024b9d8b92e90e827b38a0958e3a1a37fff2c9 */
 /* loaded from: classes.dex */
-public abstract class BasePendingResult<R extends dj9> {
-    public static final ba4 n = new ba4((byte) 3);
-    public final dh0 b;
+public abstract class BasePendingResult<R extends tj9> {
+    public static final wa4 n = new wa4((byte) 3);
+    public final qh0 b;
     public final WeakReference c;
-    public tff f;
-    public dj9 h;
+    public tgf f;
+    public tj9 h;
     public Status i;
     public volatile boolean j;
     public boolean k;
@@ -29,28 +29,28 @@ public abstract class BasePendingResult<R extends dj9> {
     public final AtomicReference g = new AtomicReference();
     public boolean m = false;
 
-    public BasePendingResult(hcd hcdVar) {
-        this.b = new dh0(hcdVar != null ? hcdVar.b.g : Looper.getMainLooper(), (byte) 1);
-        this.c = new WeakReference(hcdVar);
+    public BasePendingResult(gdd gddVar) {
+        this.b = new qh0(gddVar != null ? gddVar.b.g : Looper.getMainLooper(), (byte) 1);
+        this.c = new WeakReference(gddVar);
     }
 
     /* JADX WARN: Multi-variable type inference failed */
-    public static void m(dj9 dj9Var) {
-        if (dj9Var instanceof e2) {
+    public static void m(tj9 tj9Var) {
+        if (tj9Var instanceof e2) {
             try {
-                ((e2) dj9Var).h();
+                ((e2) tj9Var).h();
             } catch (RuntimeException e) {
-                Log.w("BasePendingResult", "Unable to release ".concat(String.valueOf(dj9Var)), e);
+                Log.w("BasePendingResult", "Unable to release ".concat(String.valueOf(tj9Var)), e);
             }
         }
     }
 
-    public final void b(bb8 bb8Var) {
+    public final void b(rb8 rb8Var) {
         synchronized (this.a) {
             if (g()) {
-                bb8Var.a(this.i);
+                rb8Var.a(this.i);
             } else {
-                this.e.add(bb8Var);
+                this.e.add(rb8Var);
             }
         }
     }
@@ -87,72 +87,72 @@ public abstract class BasePendingResult<R extends dj9> {
         return this.d.getCount() == 0;
     }
 
-    @Override // vg0
+    @Override // ih0
     /* renamed from: h, reason: merged with bridge method [inline-methods] */
-    public final void a(dj9 dj9Var) {
+    public final void a(tj9 tj9Var) {
         synchronized (this.a) {
             if (this.l || this.k) {
-                m(dj9Var);
+                m(tj9Var);
                 return;
             }
             g();
-            x1f.j("Results have already been set", !g());
-            x1f.j("Result has already been consumed", !this.j);
-            k(dj9Var);
+            v2f.j("Results have already been set", !g());
+            v2f.j("Result has already been consumed", !this.j);
+            k(tj9Var);
         }
     }
 
-    public final void i(tff tffVar) {
+    public final void i(tgf tgfVar) {
         synchronized (this.a) {
-            x1f.j("Result has already been consumed.", !this.j);
+            v2f.j("Result has already been consumed.", !this.j);
             if (f()) {
                 return;
             }
             if (g()) {
-                dh0 dh0Var = this.b;
-                dh0Var.sendMessage(dh0Var.obtainMessage(1, new Pair(tffVar, j())));
+                qh0 qh0Var = this.b;
+                qh0Var.sendMessage(qh0Var.obtainMessage(1, new Pair(tgfVar, j())));
             } else {
-                this.f = tffVar;
+                this.f = tgfVar;
             }
         }
     }
 
-    public final dj9 j() {
-        dj9 dj9Var;
+    public final tj9 j() {
+        tj9 tj9Var;
         synchronized (this.a) {
-            x1f.j("Result has already been consumed.", !this.j);
-            x1f.j("Result is not ready.", g());
-            dj9Var = this.h;
+            v2f.j("Result has already been consumed.", !this.j);
+            v2f.j("Result is not ready.", g());
+            tj9Var = this.h;
             this.h = null;
             this.f = null;
             this.j = true;
         }
-        ucd ucdVar = (ucd) this.g.getAndSet(null);
-        if (ucdVar != null) {
-            ((Set) ucdVar.a.b).remove(this);
+        tdd tddVar = (tdd) this.g.getAndSet(null);
+        if (tddVar != null) {
+            ((Set) tddVar.a.b).remove(this);
         }
-        x1f.h(dj9Var);
-        return dj9Var;
+        v2f.h(tj9Var);
+        return tj9Var;
     }
 
-    public final void k(dj9 dj9Var) {
-        this.h = dj9Var;
-        this.i = dj9Var.a();
+    public final void k(tj9 tj9Var) {
+        this.h = tj9Var;
+        this.i = tj9Var.a();
         this.d.countDown();
         if (this.k) {
             this.f = null;
         } else {
-            tff tffVar = this.f;
-            if (tffVar != null) {
-                dh0 dh0Var = this.b;
-                dh0Var.removeMessages(2);
-                dh0Var.sendMessage(dh0Var.obtainMessage(1, new Pair(tffVar, j())));
+            tgf tgfVar = this.f;
+            if (tgfVar != null) {
+                qh0 qh0Var = this.b;
+                qh0Var.removeMessages(2);
+                qh0Var.sendMessage(qh0Var.obtainMessage(1, new Pair(tgfVar, j())));
             }
         }
         ArrayList arrayList = this.e;
         int size = arrayList.size();
         for (int i = 0; i < size; i++) {
-            ((bb8) arrayList.get(i)).a(this.i);
+            ((rb8) arrayList.get(i)).a(this.i);
         }
         arrayList.clear();
     }
@@ -165,7 +165,7 @@ public abstract class BasePendingResult<R extends dj9> {
         this.m = z;
     }
 
-    public /* synthetic */ dj9 d(Status status) {
+    public /* synthetic */ tj9 d(Status status) {
         return status;
     }
 }

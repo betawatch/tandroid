@@ -1,48 +1,57 @@
 // default package
 
-/* compiled from: r8-map-id-f62e236920763c998eb624a0ee24bec0d616b5d14d253ce5ce80e1d3a8d76c43 */
-/* loaded from: classes2.dex */
-public final /* synthetic */ class f24 implements Runnable {
-    public final /* synthetic */ byte a;
-    public final /* synthetic */ float b;
-    public final /* synthetic */ int c;
-    public final /* synthetic */ Object d;
+import android.content.Context;
+import android.graphics.Canvas;
+import android.graphics.Paint;
+import android.widget.FrameLayout;
 
-    public /* synthetic */ f24(Object obj, float f, int i, byte b) {
-        this.a = b;
-        this.d = obj;
-        this.b = f;
-        this.c = i;
+/* compiled from: r8-map-id-a1fbd2bd6d1f506293aad2a8b3024b9d8b92e90e827b38a0958e3a1a37fff2c9 */
+/* loaded from: classes2.dex */
+public final class f24 extends FrameLayout {
+    public final Paint a;
+    public final /* synthetic */ r44 b;
+
+    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
+    public f24(r44 r44Var, Context context) {
+        super(context);
+        this.b = r44Var;
+        this.a = new Paint();
     }
 
-    @Override // java.lang.Runnable
-    public final void run() {
-        byte b = this.a;
-        int i = this.c;
-        float f = this.b;
-        Object obj = this.d;
-        switch (b) {
-            case 0:
-                w34 w34Var = ((g24) obj).G;
-                try {
-                    c86 c86Var = new c86(w34Var.Q.getContext(), 0, f);
-                    c86Var.a = i;
-                    w34Var.R.v0(c86Var);
-                    break;
-                } catch (Exception e) {
-                    zd4.g(e, true);
-                    return;
-                }
-            default:
-                i6a i6aVar = (i6a) obj;
-                try {
-                    c86 c86Var2 = new c86(i6aVar.i0.getContext(), 0, f);
-                    c86Var2.a = i;
-                    i6aVar.s0.v0(c86Var2);
-                    break;
-                } catch (Exception e2) {
-                    zd4.g(e2, true);
-                }
+    @Override // android.view.ViewGroup, android.view.View
+    public final void dispatchDraw(Canvas canvas) {
+        r44 r44Var = this.b;
+        e24 e24Var = r44Var.C0;
+        float M = ol.M(50.0f) * r44Var.u1.o();
+        if (M > getMeasuredHeight()) {
+            return;
         }
+        canvas.save();
+        if (M != 0.0f) {
+            canvas.clipRect(0.0f, M, getMeasuredWidth(), getMeasuredHeight());
+        }
+        int x = r44Var.x(xtb.zf);
+        Paint paint = this.a;
+        paint.setColor(x);
+        canvas.drawRect(0.0f, 0.0f, getMeasuredWidth(), e24Var.getExpandedOffset() + ol.M(36.0f), paint);
+        super.dispatchDraw(canvas);
+        if (e24Var.s != null) {
+            canvas.save();
+            float f = e24Var.d0 - e24Var.e0;
+            float f2 = e24Var.w;
+            if (f2 > 0.0f) {
+                f = ((e24Var.s.getX() - e24Var.getScrollX()) * e24Var.w) + ((1.0f - f2) * f);
+            }
+            canvas.translate(f, 0.0f);
+            e24Var.s.draw(canvas);
+            canvas.restore();
+        }
+        canvas.restore();
+    }
+
+    @Override // android.widget.FrameLayout, android.view.ViewGroup, android.view.View
+    public final void onLayout(boolean z, int i, int i2, int i3, int i4) {
+        super.onLayout(z, i, i2, i3, i4);
+        this.b.Z();
     }
 }

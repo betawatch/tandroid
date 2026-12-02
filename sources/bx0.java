@@ -1,49 +1,31 @@
 // default package
 
-import org.telegram.tgnet.ConnectionsManager;
-import org.telegram.tgnet.tl.TL_bots;
-import org.telegram.ui.ActionBar.e;
-import org.telegram.ui.LaunchActivity;
-import org.telegram.ui.ProfileActivity;
+import android.view.View;
+import android.view.WindowInsets;
+import org.telegram.ui.SecretMediaViewer;
 
-/* compiled from: r8-map-id-f62e236920763c998eb624a0ee24bec0d616b5d14d253ce5ce80e1d3a8d76c43 */
+/* compiled from: r8-map-id-a1fbd2bd6d1f506293aad2a8b3024b9d8b92e90e827b38a0958e3a1a37fff2c9 */
 /* loaded from: classes2.dex */
-public final /* synthetic */ class bx0 implements Runnable {
+public final /* synthetic */ class bx0 implements View.OnApplyWindowInsetsListener {
     public final /* synthetic */ byte a;
-    public final /* synthetic */ dx0 b;
+    public final /* synthetic */ Object b;
 
-    public /* synthetic */ bx0(dx0 dx0Var, byte b) {
+    public /* synthetic */ bx0(Object obj, byte b) {
         this.a = b;
-        this.b = dx0Var;
+        this.b = obj;
     }
 
-    @Override // java.lang.Runnable
-    public final void run() {
+    @Override // android.view.View.OnApplyWindowInsetsListener
+    public final WindowInsets onApplyWindowInsets(View view, WindowInsets windowInsets) {
         byte b = this.a;
-        dx0 dx0Var = this.b;
+        Object obj = this.b;
         switch (b) {
             case 0:
-                TL_bots.toggleUserEmojiStatusPermission toggleuseremojistatuspermission = new TL_bots.toggleUserEmojiStatusPermission();
-                ix0 ix0Var = dx0Var.d;
-                toggleuseremojistatuspermission.bot = fg7.s1(ix0Var.I).o1(ix0Var.J);
-                toggleuseremojistatuspermission.enabled = false;
-                ConnectionsManager.getInstance(ix0Var.I).sendRequest(toggleuseremojistatuspermission, new cx0(dx0Var, (byte) 1));
-                break;
+                return ((ux0) obj).r(view, windowInsets);
             case 1:
-                ix0 ix0Var2 = dx0Var.d;
-                er0.d(ix0Var2.getContext(), ix0Var2.I, ix0Var2.J).k(false, null);
-                break;
+                return ((ky0) obj).S(windowInsets);
             default:
-                ix0 ix0Var3 = dx0Var.d;
-                e S = LaunchActivity.S();
-                if (S != null && S.getParentLayout() != null) {
-                    wn5 parentLayout = S.getParentLayout();
-                    S.presentFragment(ProfileActivity.Q2(ix0Var3.J));
-                    gl.g3(parentLayout, "botPermissionLocation");
-                    ix0Var3.m(true);
-                    break;
-                }
-                break;
+                return ((SecretMediaViewer) obj).f(windowInsets);
         }
     }
 }

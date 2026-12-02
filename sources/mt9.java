@@ -1,15 +1,22 @@
 // default package
 
-/* compiled from: r8-map-id-f62e236920763c998eb624a0ee24bec0d616b5d14d253ce5ce80e1d3a8d76c43 */
-/* loaded from: classes2.dex */
+/* compiled from: r8-map-id-a1fbd2bd6d1f506293aad2a8b3024b9d8b92e90e827b38a0958e3a1a37fff2c9 */
+/* loaded from: classes3.dex */
 public final class mt9 {
-    public final long a;
-    public final long b;
-    public final String c;
+    public long a = Long.MIN_VALUE;
+    public long b = Long.MIN_VALUE;
+    public long c = Long.MIN_VALUE;
+    public long d;
 
-    public mt9(long j, long j2, String str) {
-        this.a = j;
-        this.b = j2;
-        this.c = str;
+    public mt9(long j) {
+        this.d = j;
+    }
+
+    public final long a() {
+        long j = this.c;
+        if (j == Long.MIN_VALUE) {
+            return 0L;
+        }
+        return Math.max(1L, this.d) + j;
     }
 }

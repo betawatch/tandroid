@@ -1,39 +1,32 @@
 // default package
 
-import android.animation.Animator;
-import android.animation.AnimatorListenerAdapter;
+import android.content.Context;
+import android.graphics.Canvas;
+import android.view.View;
+import android.widget.FrameLayout;
 
-/* compiled from: r8-map-id-f62e236920763c998eb624a0ee24bec0d616b5d14d253ce5ce80e1d3a8d76c43 */
+/* compiled from: r8-map-id-a1fbd2bd6d1f506293aad2a8b3024b9d8b92e90e827b38a0958e3a1a37fff2c9 */
 /* loaded from: classes2.dex */
-public final class t14 extends AnimatorListenerAdapter {
-    public final /* synthetic */ byte a;
-    public final /* synthetic */ boolean b;
-    public final /* synthetic */ w34 c;
+public final class t14 extends FrameLayout {
+    public final /* synthetic */ r44 a;
 
-    public /* synthetic */ t14(w34 w34Var, boolean z, byte b) {
-        this.a = b;
-        this.c = w34Var;
-        this.b = z;
+    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
+    public t14(r44 r44Var, Context context) {
+        super(context);
+        this.a = r44Var;
     }
 
-    @Override // android.animation.AnimatorListenerAdapter, android.animation.Animator.AnimatorListener
-    public final void onAnimationEnd(Animator animator) {
-        byte b = this.a;
-        w34 w34Var = this.c;
-        boolean z = this.b;
-        switch (b) {
-            case 0:
-                if (!z) {
-                    w34Var.y.setVisibility(4);
-                    break;
-                }
-                break;
-            default:
-                if (!z) {
-                    w34Var.E.setVisibility(4);
-                    break;
-                }
-                break;
+    @Override // android.view.ViewGroup
+    public final boolean drawChild(Canvas canvas, View view, long j) {
+        r44 r44Var = this.a;
+        w14 w14Var = r44Var.p0;
+        if (view != r44Var.i0) {
+            return super.drawChild(canvas, view, j);
         }
+        canvas.save();
+        canvas.clipRect(0.0f, w14Var.getY() + w14Var.getMeasuredHeight(), getMeasuredWidth(), getMeasuredHeight());
+        boolean drawChild = super.drawChild(canvas, view, j);
+        canvas.restore();
+        return drawChild;
     }
 }

@@ -1,54 +1,65 @@
 // default package
 
+import android.text.SpannableStringBuilder;
 import java.util.ArrayList;
-import java.util.HashSet;
-import org.telegram.messenger.voip.VoIPService;
+import org.telegram.messenger.beta.R;
+import org.telegram.tgnet.TLRPC;
+import org.telegram.tgnet.tl.TL_bots;
 
-/* compiled from: r8-map-id-f62e236920763c998eb624a0ee24bec0d616b5d14d253ce5ce80e1d3a8d76c43 */
-/* loaded from: classes.dex */
-public final /* synthetic */ class aq0 implements ohc {
-    public final /* synthetic */ byte a;
+/* compiled from: r8-map-id-a1fbd2bd6d1f506293aad2a8b3024b9d8b92e90e827b38a0958e3a1a37fff2c9 */
+/* loaded from: classes2.dex */
+public final class aq0 extends lc9 {
+    public ArrayList c;
+    public ArrayList d;
+    public ArrayList e;
 
-    public /* synthetic */ aq0(byte b) {
-        this.a = b;
+    @Override // lc9
+    public final boolean D(pd9 pd9Var) {
+        return true;
     }
 
-    @Override // ohc
-    public final void a(Object obj, Object obj2) {
-        switch (this.a) {
-            case 0:
-                break;
-            case 1:
-                ArrayList arrayList = (ArrayList) obj;
-                ArrayList m = gac.m();
-                int size = m.size();
-                int i = 0;
-                while (i < size) {
-                    Object obj3 = m.get(i);
-                    i++;
-                    int i2 = sr0.b;
-                    hdc L = hdc.L(sr0.class);
-                    L.H = (z9c) obj3;
-                    arrayList.add(L);
+    public final void E(am6 am6Var) {
+        ArrayList arrayList = this.c;
+        arrayList.clear();
+        ArrayList arrayList2 = this.d;
+        arrayList2.clear();
+        ArrayList arrayList3 = this.e;
+        arrayList3.clear();
+        for (int i = 0; i < am6Var.m(); i++) {
+            TL_bots.BotInfo botInfo = (TL_bots.BotInfo) am6Var.n(i);
+            for (int i2 = 0; i2 < botInfo.commands.size(); i2++) {
+                TLRPC.BotCommand botCommand = botInfo.commands.get(i2);
+                if (botCommand != null && botCommand.command != null) {
+                    arrayList.add("/" + botCommand.command);
+                    arrayList2.add(botCommand.description);
+                    arrayList3.add(Boolean.valueOf(botCommand.ephemeral));
                 }
-                break;
-            case 2:
-                break;
-            case 3:
-                break;
-            default:
-                Boolean bool = (Boolean) obj;
-                HashSet<Long> hashSet = (HashSet) obj2;
-                VoIPService sharedInstance = VoIPService.getSharedInstance();
-                if (sharedInstance != null) {
-                    sharedInstance.convertToConferenceCall(bool.booleanValue(), hashSet);
-                    break;
-                }
-                break;
+            }
         }
+        f();
     }
 
-    public /* synthetic */ aq0(Object obj, byte b) {
-        this.a = b;
+    @Override // sc9
+    public final int b() {
+        return this.c.size();
+    }
+
+    @Override // sc9
+    public final void t(pd9 pd9Var, int i) {
+        zp0 zp0Var = (zp0) pd9Var.a;
+        String str = (String) this.c.get(i);
+        if (((Boolean) this.e.get(i)).booleanValue()) {
+            mo2 mo2Var = new mo2(R.drawable.mini_ephemeral_hidden_14, 0);
+            mo2Var.a(xtb.A6);
+            mo2Var.n = 1;
+            SpannableStringBuilder spannableStringBuilder = new SpannableStringBuilder(str);
+            spannableStringBuilder.append((CharSequence) " *");
+            spannableStringBuilder.setSpan(mo2Var, spannableStringBuilder.length() - 1, spannableStringBuilder.length(), 33);
+            zp0Var.a.setText(spannableStringBuilder);
+        } else {
+            zp0Var.a.setText(str);
+        }
+        zp0Var.b.setText((CharSequence) this.d.get(i));
+        zp0Var.c = str;
     }
 }

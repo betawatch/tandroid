@@ -1,42 +1,53 @@
 // default package
 
-import android.util.Property;
+import android.graphics.Canvas;
+import android.text.StaticLayout;
+import android.text.TextPaint;
+import android.view.View;
 
-/* compiled from: r8-map-id-f62e236920763c998eb624a0ee24bec0d616b5d14d253ce5ce80e1d3a8d76c43 */
+/* compiled from: r8-map-id-a1fbd2bd6d1f506293aad2a8b3024b9d8b92e90e827b38a0958e3a1a37fff2c9 */
 /* loaded from: classes2.dex */
-public abstract class qn extends Property {
-    public final /* synthetic */ byte a;
+public final class qn {
+    public final km a;
+    public final StaticLayout b;
+    public final float c;
+    public final int d;
+    public final float e;
+    public final float f;
+    public final float g;
+    public final float h;
+    public final /* synthetic */ tn i;
 
-    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
-    public qn(String str, byte b) {
-        super(Float.class, str);
-        this.a = b;
-        switch (b) {
-            case 1:
-                super(Integer.class, str);
-                break;
-            default:
-                break;
+    public qn(tn tnVar, StaticLayout staticLayout, float f, int i) {
+        this.i = tnVar;
+        this.b = staticLayout;
+        this.d = i;
+        this.c = f;
+        this.e = (staticLayout == null || staticLayout.getLineCount() <= 0) ? 0.0f : staticLayout.getLineLeft(0);
+        this.f = (staticLayout == null || staticLayout.getLineCount() <= 0) ? 0.0f : staticLayout.getLineWidth(0);
+        this.g = (staticLayout == null || staticLayout.getLineCount() <= 0) ? 0.0f : staticLayout.getLineBaseline(0);
+        this.h = staticLayout != null ? staticLayout.getHeight() - this.g : 0.0f;
+        if (tnVar.getCallback() instanceof View) {
+            this.a = om.update(tnVar.p, (View) tnVar.getCallback(), this.a, staticLayout);
         }
     }
 
-    public final void a(Object obj, Float f) {
-        c(obj, f.floatValue());
-    }
-
-    public abstract void b(int i, Object obj);
-
-    public abstract void c(Object obj, float f);
-
-    @Override // android.util.Property
-    public final void set(Object obj, Object obj2) {
-        switch (this.a) {
-            case 0:
-                c(obj, ((Float) obj2).floatValue());
-                break;
-            default:
-                b(((Integer) obj2).intValue(), obj);
-                break;
+    public final void a(Canvas canvas, float f) {
+        tn tnVar = this.i;
+        int i = tnVar.C;
+        TextPaint textPaint = tnVar.a;
+        int max = Math.max(0, Math.min(es7.d4, (int) (i * f)));
+        if (max != 0) {
+            textPaint.setAlpha(es7.d4);
+            if (tnVar.V) {
+                textPaint.setShadowLayer(tnVar.W, 0.0f, tnVar.X, tnVar.Y);
+            }
+            int saveLayerAlpha = max < 255 ? canvas.saveLayerAlpha(null, max, 31) : -1;
+            this.b.draw(canvas);
+            om.drawAnimatedEmojis(canvas, this.b, this.a, 0.0f, null, 0.0f, 0.0f, 0.0f, 1.0f, tnVar.b0);
+            if (saveLayerAlpha != -1) {
+                canvas.restoreToCount(saveLayerAlpha);
+            }
         }
     }
 }

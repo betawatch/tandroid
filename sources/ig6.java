@@ -1,33 +1,50 @@
 // default package
 
-/* compiled from: r8-map-id-f62e236920763c998eb624a0ee24bec0d616b5d14d253ce5ce80e1d3a8d76c43 */
-/* loaded from: classes.dex */
-public final /* synthetic */ class ig6 implements Runnable {
-    public final /* synthetic */ byte a;
-    public final /* synthetic */ og6 b;
-    public final /* synthetic */ Integer c;
+import androidx.recyclerview.widget.RecyclerView;
 
-    public /* synthetic */ ig6(og6 og6Var, Integer num, byte b) {
+/* compiled from: r8-map-id-a1fbd2bd6d1f506293aad2a8b3024b9d8b92e90e827b38a0958e3a1a37fff2c9 */
+/* loaded from: classes2.dex */
+public final class ig6 extends fd9 {
+    public final /* synthetic */ byte a;
+    public final /* synthetic */ vg6 b;
+
+    public /* synthetic */ ig6(vg6 vg6Var, byte b) {
         this.a = b;
-        this.b = og6Var;
-        this.c = num;
+        this.b = vg6Var;
     }
 
-    @Override // java.lang.Runnable
-    public final void run() {
+    @Override // fd9
+    public final void a(RecyclerView recyclerView, int i) {
         byte b = this.a;
-        byte b2 = 1;
-        Integer num = this.c;
-        og6 og6Var = this.b;
+        vg6 vg6Var = this.b;
         switch (b) {
             case 0:
-                if (!og6Var.b.isEmpty()) {
-                    gl.d3(new ig6(og6Var, num, b2));
+                if (i == 1 && vg6Var.u0 && vg6Var.v0) {
+                    ol.u1(vg6Var.getParentActivity().getCurrentFocus());
                     break;
                 }
                 break;
             default:
-                og6Var.getNotificationCenter().k(77, num);
+                boolean z = i != 0;
+                vg6Var.N = z;
+                if (!z && vg6Var.I != null) {
+                    vg6Var.I = null;
+                    break;
+                }
+                break;
+        }
+    }
+
+    @Override // fd9
+    public final void b(RecyclerView recyclerView, int i, int i2) {
+        switch (this.a) {
+            case 1:
+                vg6 vg6Var = this.b;
+                vg6Var.N0(false);
+                if (vg6Var.I != null) {
+                    vg6Var.K += i2;
+                    break;
+                }
                 break;
         }
     }

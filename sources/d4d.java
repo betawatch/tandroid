@@ -1,18 +1,83 @@
 // default package
 
-import org.telegram.tgnet.RequestTimeDelegate;
+import android.webkit.ValueCallback;
+import android.webkit.WebView;
+import java.io.File;
+import java.util.ArrayList;
+import org.telegram.messenger.beta.R;
+import org.telegram.ui.web.a;
 
-/* compiled from: r8-map-id-f62e236920763c998eb624a0ee24bec0d616b5d14d253ce5ce80e1d3a8d76c43 */
-/* loaded from: classes.dex */
-public final class d4d {
-    public final ku2 a;
-    public final c29 b;
-    public final RequestTimeDelegate c;
-    public int d;
+/* compiled from: r8-map-id-a1fbd2bd6d1f506293aad2a8b3024b9d8b92e90e827b38a0958e3a1a37fff2c9 */
+/* loaded from: classes3.dex */
+public final /* synthetic */ class d4d implements ValueCallback {
+    public final /* synthetic */ byte a;
+    public final /* synthetic */ Object b;
+    public final /* synthetic */ Object c;
+    public final /* synthetic */ Object d;
+    public final /* synthetic */ Object e;
 
-    public d4d(ku2 ku2Var, c29 c29Var, RequestTimeDelegate requestTimeDelegate) {
-        this.a = ku2Var;
-        this.b = c29Var;
-        this.c = requestTimeDelegate;
+    public /* synthetic */ d4d(Object obj, Object obj2, Object obj3, Object obj4, byte b) {
+        this.a = b;
+        this.b = obj;
+        this.c = obj2;
+        this.d = obj3;
+        this.e = obj4;
+    }
+
+    @Override // android.webkit.ValueCallback
+    public final void onReceiveValue(Object obj) {
+        switch (this.a) {
+            case 0:
+                j4d j4dVar = (j4d) this.b;
+                kw0 kw0Var = (kw0) this.c;
+                File file = (File) this.d;
+                kw0Var.saveWebArchive(file.getAbsolutePath(), false, new d4d(j4dVar, kw0Var, file, (a) this.e, (byte) 1));
+                return;
+            case 1:
+                j4d j4dVar2 = (j4d) this.b;
+                kw0 kw0Var2 = (kw0) this.c;
+                File file2 = (File) this.d;
+                a aVar = (a) this.e;
+                kw0Var2.evaluateJavascript(ol.w2(null, R.raw.open_collapsed).replace("$OPEN$", "false"), new tv0());
+                try {
+                    d5d d5dVar = new d5d(file2);
+                    j4dVar2.b = d5dVar;
+                    if (!((ArrayList) d5dVar.c).isEmpty()) {
+                        aVar.a(((om6) ((ArrayList) j4dVar2.b.c).get(0)).a());
+                        return;
+                    }
+                } catch (Exception e) {
+                    ve4.g(e, true);
+                }
+                aVar.a(null);
+                return;
+            default:
+                h5d h5dVar = (h5d) this.b;
+                lyc lycVar = (lyc) this.c;
+                WebView webView = (WebView) this.d;
+                zy5 zy5Var = (zy5) this.e;
+                String str = (String) obj;
+                ol.r(lycVar);
+                synchronized (h5dVar.a) {
+                    if (h5dVar.u || h5dVar.o != webView || h5dVar.p != zy5Var || h5dVar.r) {
+                        return;
+                    }
+                    if (!"true".equals(str)) {
+                        ve4.d("WEB proxy: Base64 bridge installation failed; transport stopped");
+                        h5dVar.q();
+                        return;
+                    } else {
+                        if (!h5dVar.j(webView)) {
+                            h5dVar.h();
+                            return;
+                        }
+                        h5dVar.s = false;
+                        h5dVar.r = true;
+                        ve4.b("WEB proxy: Base64 bridge ready");
+                        h5dVar.n(16, 0, new byte[]{1});
+                        return;
+                    }
+                }
+        }
     }
 }

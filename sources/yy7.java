@@ -1,11 +1,43 @@
 // default package
 
-import android.content.pm.PackageManager;
-
-/* compiled from: r8-map-id-f62e236920763c998eb624a0ee24bec0d616b5d14d253ce5ce80e1d3a8d76c43 */
+/* compiled from: r8-map-id-a1fbd2bd6d1f506293aad2a8b3024b9d8b92e90e827b38a0958e3a1a37fff2c9 */
 /* loaded from: classes.dex */
-public abstract class yy7 {
-    public static boolean a(PackageManager packageManager) {
-        return packageManager.hasSystemFeature("android.hardware.fingerprint");
+public final class yy7 implements f29 {
+    public static final rt7 c = new rt7(3);
+    public static final ls2 d = new ls2(6);
+    public qf3 a;
+    public volatile f29 b;
+
+    public yy7(rt7 rt7Var, f29 f29Var) {
+        this.a = rt7Var;
+        this.b = f29Var;
+    }
+
+    public final void a(qf3 qf3Var) {
+        f29 f29Var;
+        f29 f29Var2;
+        f29 f29Var3 = this.b;
+        ls2 ls2Var = d;
+        if (f29Var3 != ls2Var) {
+            qf3Var.i(f29Var3);
+            return;
+        }
+        synchronized (this) {
+            f29Var = this.b;
+            if (f29Var != ls2Var) {
+                f29Var2 = f29Var;
+            } else {
+                this.a = new qq6(this.a, qf3Var, (byte) 11);
+                f29Var2 = null;
+            }
+        }
+        if (f29Var2 != null) {
+            qf3Var.i(f29Var);
+        }
+    }
+
+    @Override // f29
+    public final Object get() {
+        return this.b.get();
     }
 }

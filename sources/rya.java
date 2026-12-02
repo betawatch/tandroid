@@ -1,49 +1,114 @@
 // default package
 
-import android.content.Context;
-import android.graphics.Canvas;
-import android.graphics.Paint;
-import android.graphics.RectF;
-import android.view.View;
+import org.telegram.tgnet.RequestDelegate;
+import org.telegram.tgnet.TLObject;
+import org.telegram.tgnet.TLRPC;
 
-/* compiled from: r8-map-id-f62e236920763c998eb624a0ee24bec0d616b5d14d253ce5ce80e1d3a8d76c43 */
+/* compiled from: r8-map-id-a1fbd2bd6d1f506293aad2a8b3024b9d8b92e90e827b38a0958e3a1a37fff2c9 */
 /* loaded from: classes2.dex */
-public final class rya extends View {
-    public final Paint a;
-    public final lm b;
-    public final lm c;
-    public float d;
-    public float e;
+public final /* synthetic */ class rya implements RequestDelegate {
+    public final /* synthetic */ byte a;
+    public final /* synthetic */ q0b b;
 
-    public rya(Context context) {
-        super(context);
-        Paint paint = new Paint(1);
-        this.a = paint;
-        ona onaVar = new ona(this, (byte) 13);
-        q53 q53Var = q53.h;
-        this.b = new lm(onaVar, 420L, q53Var, 0);
-        this.c = new lm(new ona(this, (byte) 13), 420L, q53Var, 0);
-        paint.setStyle(Paint.Style.STROKE);
-        paint.setStrokeCap(Paint.Cap.ROUND);
-        paint.setStrokeJoin(Paint.Join.ROUND);
+    public /* synthetic */ rya(q0b q0bVar, byte b) {
+        this.a = b;
+        this.b = q0bVar;
     }
 
-    @Override // android.view.View
-    public final void dispatchDraw(Canvas canvas) {
-        float e = this.b.e(false, this.d);
-        float d = this.c.d(this.d > 0.0f);
-        float width = getWidth() / 2.0f;
-        float height = getHeight() / 2.0f;
-        float f = this.e;
-        RectF rectF = gl.P;
-        rectF.set(width - f, height - f, width + f, height + f);
-        int p1 = etb.p1(0.25f, -1);
-        Paint paint = this.a;
-        paint.setColor(p1);
-        canvas.drawArc(rectF, 135.0f, 270.0f, false, paint);
-        if (d > 0.0f) {
-            paint.setColor(etb.p1(d, -1));
-            canvas.drawArc(rectF, 135.0f, e * 270.0f, false, paint);
+    @Override // org.telegram.tgnet.RequestDelegate
+    public final void run(final TLObject tLObject, final TLRPC.TL_error tL_error) {
+        byte b = this.a;
+        final q0b q0bVar = this.b;
+        switch (b) {
+            case 0:
+                q0bVar.getClass();
+                final byte b2 = 1;
+                ol.d3(new Runnable() { // from class: ixa
+                    @Override // java.lang.Runnable
+                    public final void run() {
+                        byte b3 = b2;
+                        TLRPC.TL_error tL_error2 = tL_error;
+                        TLObject tLObject2 = tLObject;
+                        q0b q0bVar2 = q0bVar;
+                        switch (b3) {
+                            case 0:
+                                bxa bxaVar = q0bVar2.o3;
+                                q0bVar2.l3 = false;
+                                if (!(tLObject2 instanceof TLRPC.PaymentForm)) {
+                                    t31 Z = q0bVar2.j().Z(tL_error2);
+                                    Z.u = true;
+                                    Z.j();
+                                    break;
+                                } else {
+                                    TLRPC.PaymentForm paymentForm = (TLRPC.PaymentForm) tLObject2;
+                                    zg7.s1(q0bVar2.a).i4(paymentForm.users, false);
+                                    q0bVar2.m3 = paymentForm;
+                                    ol.r(bxaVar);
+                                    ol.d3(bxaVar);
+                                    break;
+                                }
+                            default:
+                                q0bVar2.l3 = false;
+                                if (!(tLObject2 instanceof TLRPC.PaymentForm)) {
+                                    t31 Z2 = q0bVar2.j().Z(tL_error2);
+                                    Z2.u = true;
+                                    Z2.j();
+                                    break;
+                                } else {
+                                    TLRPC.PaymentForm paymentForm2 = (TLRPC.PaymentForm) tLObject2;
+                                    zg7.s1(q0bVar2.a).i4(paymentForm2.users, false);
+                                    q0bVar2.m3 = paymentForm2;
+                                    q0bVar2.Z1();
+                                    break;
+                                }
+                        }
+                    }
+                });
+                break;
+            default:
+                final byte b3 = 0;
+                ol.d3(new Runnable() { // from class: ixa
+                    @Override // java.lang.Runnable
+                    public final void run() {
+                        byte b32 = b3;
+                        TLRPC.TL_error tL_error2 = tL_error;
+                        TLObject tLObject2 = tLObject;
+                        q0b q0bVar2 = q0bVar;
+                        switch (b32) {
+                            case 0:
+                                bxa bxaVar = q0bVar2.o3;
+                                q0bVar2.l3 = false;
+                                if (!(tLObject2 instanceof TLRPC.PaymentForm)) {
+                                    t31 Z = q0bVar2.j().Z(tL_error2);
+                                    Z.u = true;
+                                    Z.j();
+                                    break;
+                                } else {
+                                    TLRPC.PaymentForm paymentForm = (TLRPC.PaymentForm) tLObject2;
+                                    zg7.s1(q0bVar2.a).i4(paymentForm.users, false);
+                                    q0bVar2.m3 = paymentForm;
+                                    ol.r(bxaVar);
+                                    ol.d3(bxaVar);
+                                    break;
+                                }
+                            default:
+                                q0bVar2.l3 = false;
+                                if (!(tLObject2 instanceof TLRPC.PaymentForm)) {
+                                    t31 Z2 = q0bVar2.j().Z(tL_error2);
+                                    Z2.u = true;
+                                    Z2.j();
+                                    break;
+                                } else {
+                                    TLRPC.PaymentForm paymentForm2 = (TLRPC.PaymentForm) tLObject2;
+                                    zg7.s1(q0bVar2.a).i4(paymentForm2.users, false);
+                                    q0bVar2.m3 = paymentForm2;
+                                    q0bVar2.Z1();
+                                    break;
+                                }
+                        }
+                    }
+                });
+                break;
         }
     }
 }

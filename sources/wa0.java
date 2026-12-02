@@ -1,18 +1,16 @@
 // default package
 
-import java.util.Set;
-
-/* compiled from: r8-map-id-f62e236920763c998eb624a0ee24bec0d616b5d14d253ce5ce80e1d3a8d76c43 */
+/* compiled from: r8-map-id-a1fbd2bd6d1f506293aad2a8b3024b9d8b92e90e827b38a0958e3a1a37fff2c9 */
 /* loaded from: classes.dex */
 public final class wa0 {
-    public final long a;
+    public final String a;
     public final long b;
-    public final Set c;
+    public final long c;
 
-    public wa0(long j, long j2, Set set) {
-        this.a = j;
-        this.b = j2;
-        this.c = set;
+    public wa0(long j, long j2, String str) {
+        this.a = str;
+        this.b = j;
+        this.c = j2;
     }
 
     public final boolean equals(Object obj) {
@@ -21,7 +19,7 @@ public final class wa0 {
         }
         if (obj instanceof wa0) {
             wa0 wa0Var = (wa0) obj;
-            if (this.a == wa0Var.a && this.b == wa0Var.b && this.c.equals(wa0Var.c)) {
+            if (this.a.equals(wa0Var.a) && this.b == wa0Var.b && this.c == wa0Var.c) {
                 return true;
             }
         }
@@ -29,13 +27,18 @@ public final class wa0 {
     }
 
     public final int hashCode() {
-        long j = this.a;
-        int i = (((int) ((j >>> 32) ^ j)) ^ 1000003) * 1000003;
-        long j2 = this.b;
-        return ((i ^ ((int) ((j2 >>> 32) ^ j2))) * 1000003) ^ this.c.hashCode();
+        int hashCode = (this.a.hashCode() ^ 1000003) * 1000003;
+        long j = this.b;
+        long j2 = this.c;
+        return ((hashCode ^ ((int) ((j >>> 32) ^ j))) * 1000003) ^ ((int) ((j2 >>> 32) ^ j2));
     }
 
     public final String toString() {
-        return "ConfigValue{delta=" + this.a + ", maxAllowedDelay=" + this.b + ", flags=" + this.c + "}";
+        StringBuilder sb = new StringBuilder("InstallationTokenResult{token=");
+        sb.append(this.a);
+        sb.append(", tokenExpirationTimestamp=");
+        sb.append(this.b);
+        sb.append(", tokenCreationTimestamp=");
+        return ny6.p(sb, this.c, "}");
     }
 }

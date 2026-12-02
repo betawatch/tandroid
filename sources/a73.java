@@ -1,19 +1,37 @@
 // default package
 
-import java.io.Closeable;
+import android.graphics.Outline;
+import android.graphics.Rect;
+import android.graphics.RectF;
+import android.view.View;
+import android.view.ViewOutlineProvider;
 
-/* compiled from: r8-map-id-f62e236920763c998eb624a0ee24bec0d616b5d14d253ce5ce80e1d3a8d76c43 */
-/* loaded from: classes.dex */
-public final class a73 implements Closeable {
-    public n19 a;
-    public ot5 b;
-    public n19 c;
-    public f33 d;
-    public n19 e;
-    public n19 f;
+/* compiled from: r8-map-id-a1fbd2bd6d1f506293aad2a8b3024b9d8b92e90e827b38a0958e3a1a37fff2c9 */
+/* loaded from: classes2.dex */
+public final class a73 extends ViewOutlineProvider {
+    public final Rect a = new Rect();
+    public final RectF b = new RectF();
+    public final RectF c = new RectF();
+    public final /* synthetic */ d73 d;
 
-    @Override // java.io.Closeable, java.lang.AutoCloseable
-    public final void close() {
-        ((xw9) this.e.get()).close();
+    public a73(d73 d73Var) {
+        this.d = d73Var;
+    }
+
+    @Override // android.view.ViewOutlineProvider
+    public final void getOutline(View view, Outline outline) {
+        d73 d73Var = this.d;
+        float S1 = ol.S1(d73Var.e, ol.M(8.0f), d73Var.j);
+        float measuredWidth = view.getMeasuredWidth();
+        float measuredHeight = view.getMeasuredHeight();
+        RectF rectF = this.b;
+        rectF.set(0.0f, 0.0f, measuredWidth, measuredHeight);
+        RectF rectF2 = d73Var.f;
+        float f = d73Var.j;
+        RectF rectF3 = this.c;
+        ol.W1(f, rectF2, rectF, rectF3);
+        Rect rect = this.a;
+        rectF3.round(rect);
+        outline.setRoundRect(rect, S1);
     }
 }

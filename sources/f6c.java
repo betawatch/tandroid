@@ -1,35 +1,53 @@
 // default package
 
+import android.widget.EditText;
 import androidx.recyclerview.widget.RecyclerView;
 
-/* compiled from: r8-map-id-f62e236920763c998eb624a0ee24bec0d616b5d14d253ce5ce80e1d3a8d76c43 */
+/* compiled from: r8-map-id-a1fbd2bd6d1f506293aad2a8b3024b9d8b92e90e827b38a0958e3a1a37fff2c9 */
 /* loaded from: classes2.dex */
-public final class f6c extends pc9 {
-    public final /* synthetic */ byte a;
-    public final /* synthetic */ q6c b;
+public final class f6c extends fd9 {
+    public final /* synthetic */ int a;
+    public final /* synthetic */ long b;
+    public final /* synthetic */ l6c c;
 
-    public /* synthetic */ f6c(q6c q6cVar, byte b) {
-        this.a = b;
-        this.b = q6cVar;
+    public f6c(l6c l6cVar, int i, long j) {
+        this.c = l6cVar;
+        this.a = i;
+        this.b = j;
     }
 
-    @Override // pc9
-    public final void b(RecyclerView recyclerView, int i, int i2) {
-        byte b = this.a;
-        q6c q6cVar = this.b;
-        switch (b) {
-            case 0:
-                if (q6cVar.i()) {
-                    q6cVar.j();
-                    break;
-                }
-                break;
-            default:
-                if (q6cVar.i()) {
-                    q6cVar.j();
-                    break;
-                }
-                break;
+    @Override // fd9
+    public final void a(RecyclerView recyclerView, int i) {
+        EditText editText = this.c.w;
+        if (i == 1 && editText.hasFocus()) {
+            ol.u1(editText);
+            editText.clearFocus();
         }
+    }
+
+    @Override // fd9
+    public final void b(RecyclerView recyclerView, int i, int i2) {
+        l6c l6cVar = this.c;
+        l6cVar.o();
+        v86 v86Var = (v86) recyclerView.getLayoutManager();
+        if (v86Var == null || v86Var.M0() < l6cVar.s.c.size() - 3) {
+            return;
+        }
+        if (l6cVar.i()) {
+            l6cVar.j();
+            return;
+        }
+        boolean z = l6cVar.d;
+        int i3 = this.a;
+        if (z) {
+            zg7.s1(i3).F1().g(false);
+            return;
+        }
+        q4c q4cVar = zg7.s1(i3).h4;
+        long j = -this.b;
+        if (q4cVar.e(j)) {
+            return;
+        }
+        q4cVar.o(j);
     }
 }

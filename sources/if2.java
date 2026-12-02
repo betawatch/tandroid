@@ -1,118 +1,256 @@
 // default package
 
-import android.graphics.Bitmap;
-import android.graphics.Point;
-import android.text.Editable;
-import java.io.File;
-import java.io.FileOutputStream;
-import java.util.ArrayList;
-import java.util.HashMap;
-import org.telegram.messenger.Utilities;
-import org.telegram.tgnet.TLRPC;
-import org.telegram.tgnet.tl.TL_stories;
+import android.text.Layout;
+import android.text.StaticLayout;
+import android.view.View;
+import android.widget.FrameLayout;
+import android.widget.LinearLayout;
+import org.telegram.tgnet.TLObject;
+import org.telegram.ui.ActionBar.ActionBarPopupWindow$ActionBarPopupWindowLayout;
 
-/* compiled from: r8-map-id-f62e236920763c998eb624a0ee24bec0d616b5d14d253ce5ce80e1d3a8d76c43 */
+/* compiled from: r8-map-id-a1fbd2bd6d1f506293aad2a8b3024b9d8b92e90e827b38a0958e3a1a37fff2c9 */
 /* loaded from: classes2.dex */
-public final class if2 implements d22 {
-    public final /* synthetic */ j22 a;
-    public final /* synthetic */ TL_stories.TL_premium_boostsStatus b;
-    public final /* synthetic */ atb c;
-    public final /* synthetic */ l25 d;
-    public final /* synthetic */ long e;
-    public final /* synthetic */ oh1 f;
-    public final /* synthetic */ ki1 h;
+public abstract class if2 extends LinearLayout {
+    public r99 a;
+    public ActionBarPopupWindow$ActionBarPopupWindowLayout b;
+    public FrameLayout c;
+    public int d;
+    public float e;
+    public float f;
+    public float h;
+    public float n;
+    public float r;
 
-    public if2(j22 j22Var, TL_stories.TL_premium_boostsStatus tL_premium_boostsStatus, atb atbVar, l25 l25Var, long j, oh1 oh1Var, ki1 ki1Var) {
-        this.a = j22Var;
-        this.b = tL_premium_boostsStatus;
-        this.c = atbVar;
-        this.d = l25Var;
-        this.e = j;
-        this.f = oh1Var;
-        this.h = ki1Var;
-    }
-
-    @Override // d22
-    public final boolean B0() {
-        System.currentTimeMillis();
-        return true;
-    }
-
-    @Override // d22
-    public final void f0(Object obj) {
-        hf2 hf2Var = new hf2(obj, null, true, (byte) 1);
-        hf2Var.X1 = this.b;
-        hf2Var.a.a = this.c;
-        hf2Var.r1 = this.d;
-        hf2Var.h1(this.e);
-        hf2Var.K1 = new gf2(this.a, this.f, (byte) 1);
-        lg0 lg0Var = new lg0();
-        lg0Var.a = true;
-        lg0Var.e = true;
-        this.h.showAsSheet(hf2Var, lg0Var);
-    }
-
-    @Override // d22
-    public final void p(p1 p1Var) {
-        p1Var.run();
-    }
-
-    @Override // d22
-    public final boolean x() {
-        return false;
-    }
-
-    @Override // d22
-    public final void z0(int i, boolean z, boolean z2, int i2, int i3, long j, boolean z3, boolean z4, long j2) {
-        j22 j22Var = this.a;
-        try {
-            HashMap<Object, Object> selectedPhotos = j22Var.p1.getSelectedPhotos();
-            if (selectedPhotos.isEmpty()) {
-                return;
-            }
-            rr6 rr6Var = (rr6) selectedPhotos.values().iterator().next();
-            String str = rr6Var.h;
-            if (str == null) {
-                str = rr6Var.I;
-            }
-            if (str != null) {
-                File file = new File(ud4.A(4), Utilities.b.nextInt() + ".jpg");
-                Point c1 = gl.c1();
-                Bitmap G = hq5.G(str, null, (float) c1.x, (float) c1.y, true);
-                G.compress(Bitmap.CompressFormat.JPEG, 87, new FileOutputStream(file));
-                hf2 hf2Var = new hf2(new q1d(file, file, ""), G, false, (byte) 0);
-                hf2Var.X1 = this.b;
-                hf2Var.a.a = this.c;
-                hf2Var.r1 = this.d;
-                hf2Var.H1 = false;
-                hf2Var.G1 = false;
-                hf2Var.p1 = 0.2f;
-                hf2Var.h1(this.e);
-                hf2Var.K1 = new gf2(j22Var, this.f, (byte) 0);
-                lg0 lg0Var = new lg0();
-                lg0Var.a = true;
-                lg0Var.e = true;
-                this.h.showAsSheet(hf2Var, lg0Var);
-                j22Var.dismiss();
-            }
-        } catch (Throwable th) {
-            zd4.g(th, true);
+    public final void a() {
+        FrameLayout frameLayout = this.c;
+        if (frameLayout != null) {
+            frameLayout.setTranslationY(this.h + this.n + this.r);
         }
     }
 
-    @Override // d22
-    public final void L() {
+    public final void b() {
+        float f = (1.0f - this.f) * this.e;
+        this.b.setTranslationX(f);
+        FrameLayout frameLayout = this.c;
+        if (frameLayout != null) {
+            frameLayout.setTranslationX(f);
+        }
     }
 
-    @Override // d22
-    public final void b0() {
+    @Override // android.widget.LinearLayout, android.view.ViewGroup, android.view.View
+    public final void onLayout(boolean z, int i, int i2, int i3, int i4) {
+        super.onLayout(z, i, i2, i3, i4);
     }
 
-    @Override // d22
-    public final void q0(TLRPC.User user) {
+    /* JADX WARN: Removed duplicated region for block: B:82:0x0379  */
+    @Override // android.widget.LinearLayout, android.view.View
+    /*
+        Code decompiled incorrectly, please refer to instructions dump.
+    */
+    public final void onMeasure(int i, int i2) {
+        boolean z;
+        r99 r99Var;
+        float f;
+        float f2;
+        int i3 = i;
+        int i4 = this.d;
+        int makeMeasureSpec = i4 != 0 ? View.MeasureSpec.makeMeasureSpec(i4, TLObject.FLAG_31) : i2;
+        if (this.b != null && View.MeasureSpec.getMode(i3) == Integer.MIN_VALUE) {
+            this.b.measure(0, makeMeasureSpec);
+            LinearLayout.LayoutParams layoutParams = (LinearLayout.LayoutParams) this.b.getLayoutParams();
+            if (this.b.getMeasuredWidth() + layoutParams.leftMargin + layoutParams.rightMargin > View.MeasureSpec.getSize(i3)) {
+                z = true;
+                r99Var = this.a;
+                if (r99Var != null || this.b == null) {
+                    super.onMeasure(i3, makeMeasureSpec);
+                } else {
+                    r99Var.getLayoutParams().width = -2;
+                    ((LinearLayout.LayoutParams) this.a.getLayoutParams()).rightMargin = 0;
+                    this.e = 0.0f;
+                    super.onMeasure(i3, makeMeasureSpec);
+                    int measuredWidth = this.a.getMeasuredWidth();
+                    if (this.b.getSwipeBack() != null && this.b.getSwipeBack().getMeasuredWidth() > measuredWidth) {
+                        measuredWidth = this.b.getSwipeBack().getMeasuredWidth();
+                    }
+                    LinearLayout.LayoutParams layoutParams2 = (LinearLayout.LayoutParams) this.b.getLayoutParams();
+                    int measuredWidth2 = this.b.getMeasuredWidth() + layoutParams2.leftMargin + layoutParams2.rightMargin;
+                    if (measuredWidth2 > measuredWidth) {
+                        measuredWidth = measuredWidth2;
+                    }
+                    if (this.a.n()) {
+                        i3 = View.MeasureSpec.makeMeasureSpec(measuredWidth, TLObject.FLAG_30);
+                    }
+                    r99 r99Var2 = this.a;
+                    float f3 = 16.0f;
+                    if (r99Var2.g1 || !r99Var2.R0 || r99Var2.getMeasuredWidth() <= 0) {
+                        f = 16.0f;
+                        f2 = 24.0f;
+                    } else {
+                        int y = z00.y(16.0f, r99Var2.getMeasuredWidth(), ol.M(320.0f));
+                        StaticLayout staticLayout = new StaticLayout(r99Var2.S0.getText(), r99Var2.S0.getPaint(), y, Layout.Alignment.ALIGN_NORMAL, 1.0f, 0.0f, false);
+                        r99Var2.U0 = staticLayout.getHeight();
+                        r99Var2.T0 = 0;
+                        int i5 = 0;
+                        while (i5 < staticLayout.getLineCount()) {
+                            r99Var2.T0 = Math.max(r99Var2.T0, (int) Math.ceil(staticLayout.getLineWidth(i5)));
+                            i5++;
+                            f3 = f3;
+                        }
+                        f = f3;
+                        f2 = 24.0f;
+                        if (staticLayout.getLineCount() <= 1 || r99Var2.S0.getText().toString().contains("\n")) {
+                            r99Var2.S0.setWidth(ol.M(f) + y);
+                        } else {
+                            int a = fk5.a(r99Var2.S0.getText(), r99Var2.S0.getPaint());
+                            StaticLayout staticLayout2 = new StaticLayout(r99Var2.S0.getText(), r99Var2.S0.getPaint(), a, Layout.Alignment.ALIGN_NORMAL, 1.0f, 0.0f, false);
+                            r99Var2.U0 = staticLayout2.getHeight();
+                            r99Var2.T0 = 0;
+                            for (int i6 = 0; i6 < staticLayout2.getLineCount(); i6++) {
+                                r99Var2.T0 = Math.max(r99Var2.T0, (int) Math.ceil(staticLayout2.getLineWidth(i6)));
+                            }
+                            r99Var2.S0.setPadding(ol.M(24.0f), 0, ol.M(24.0f), 0);
+                            r99Var2.S0.setWidth(ol.M(48.0f) + a);
+                        }
+                        int max = Math.max(ol.M(20.0f), ol.M(7.0f) + r99Var2.U0);
+                        byte b = r99Var2.N0;
+                        if (b == 1 || b == 2) {
+                            max = ol.M(20.0f);
+                        } else {
+                            r99Var2.getLayoutParams().height = ol.M(22.0f) + ol.M(52.0f) + max;
+                        }
+                        ((FrameLayout.LayoutParams) r99Var2.A0.getLayoutParams()).topMargin = max;
+                        ((FrameLayout.LayoutParams) r99Var2.b.getLayoutParams()).topMargin = max;
+                        r99Var2.g1 = true;
+                    }
+                    int totalWidth = this.a.getTotalWidth();
+                    mo8 swipeBack = this.b.getSwipeBack();
+                    ActionBarPopupWindow$ActionBarPopupWindowLayout actionBarPopupWindow$ActionBarPopupWindowLayout = this.b;
+                    View childAt = swipeBack != null ? actionBarPopupWindow$ActionBarPopupWindowLayout.getSwipeBack().getChildAt(0) : actionBarPopupWindow$ActionBarPopupWindowLayout.getChildAt(0);
+                    int M = ol.M(36.0f) + ol.M(f) + ol.M(f) + childAt.getMeasuredWidth();
+                    int hintTextWidth = this.a.getHintTextWidth();
+                    if (hintTextWidth > M) {
+                        M = hintTextWidth;
+                    } else if (M > measuredWidth) {
+                        M = measuredWidth;
+                    }
+                    this.a.H = ol.M(36.0f);
+                    if (this.a.n()) {
+                        this.a.getLayoutParams().width = totalWidth;
+                        this.a.H = Math.max((totalWidth - childAt.getMeasuredWidth()) - ol.M(36.0f), ol.M(36.0f));
+                    } else if (totalWidth > M) {
+                        int M2 = ((M - ol.M(f)) / ol.M(36.0f)) + 1;
+                        int M3 = ol.M(8.0f) + (ol.M(36.0f) * M2);
+                        if (ol.M(f2) + hintTextWidth > M3) {
+                            M3 = ol.M(f2) + hintTextWidth;
+                        }
+                        if (M3 <= totalWidth && M2 != this.a.getItemsCount()) {
+                            totalWidth = M3;
+                        }
+                        this.a.getLayoutParams().width = totalWidth;
+                    } else {
+                        this.a.getLayoutParams().width = -2;
+                    }
+                    if (this.a.getMeasuredWidth() == measuredWidth && this.a.n()) {
+                        float measuredWidth3 = (measuredWidth - childAt.getMeasuredWidth()) * 0.25f;
+                        this.e = measuredWidth3;
+                        int i7 = (int) (r7.H - measuredWidth3);
+                        this.a.H = i7;
+                        if (i7 < ol.M(36.0f)) {
+                            this.e = 0.0f;
+                            this.a.H = ol.M(36.0f);
+                        }
+                        b();
+                    } else {
+                        int measuredWidth4 = this.b.getSwipeBack() != null ? this.b.getSwipeBack().getMeasuredWidth() - this.b.getSwipeBack().getChildAt(0).getMeasuredWidth() : 0;
+                        if (this.a.getLayoutParams().width != -2 && this.a.getLayoutParams().width + measuredWidth4 > measuredWidth) {
+                            measuredWidth4 = ol.M(8.0f) + (measuredWidth - this.a.getLayoutParams().width);
+                        }
+                        r6 = measuredWidth4 >= 0 ? measuredWidth4 : 0;
+                        ((LinearLayout.LayoutParams) this.a.getLayoutParams()).rightMargin = r6;
+                        this.e = 0.0f;
+                        b();
+                    }
+                    if (this.c != null) {
+                        boolean n = this.a.n();
+                        FrameLayout frameLayout = this.c;
+                        if (n) {
+                            frameLayout.getLayoutParams().width = ol.M(f) + childAt.getMeasuredWidth();
+                            b();
+                        } else {
+                            frameLayout.getLayoutParams().width = -1;
+                        }
+                        mo8 swipeBack2 = this.b.getSwipeBack();
+                        FrameLayout frameLayout2 = this.c;
+                        if (swipeBack2 != null) {
+                            ((LinearLayout.LayoutParams) frameLayout2.getLayoutParams()).rightMargin = ol.M(36.0f) + r6;
+                        } else {
+                            ((LinearLayout.LayoutParams) frameLayout2.getLayoutParams()).rightMargin = ol.M(36.0f);
+                        }
+                    }
+                    super.onMeasure(i3, makeMeasureSpec);
+                }
+                if (z) {
+                    setMeasuredDimension(getMeasuredWidthAndState() | 16777216, getMeasuredHeightAndState());
+                }
+                this.d = getMeasuredHeight();
+            }
+        }
+        z = false;
+        r99Var = this.a;
+        if (r99Var != null) {
+        }
+        super.onMeasure(i3, makeMeasureSpec);
+        if (z) {
+        }
+        this.d = getMeasuredHeight();
     }
 
-    @Override // d22
-    public final void n0(ArrayList arrayList, Editable editable, boolean z, int i, int i2, long j, boolean z2, long j2) {
+    public void setExpandSize(float f) {
+        this.b.setTranslationY(f);
+        this.n = f;
+        a();
+    }
+
+    public void setMaxHeight(int i) {
+        this.d = i;
+    }
+
+    public void setPopupAlpha(float f) {
+        this.b.setAlpha(f);
+        FrameLayout frameLayout = this.c;
+        if (frameLayout != null) {
+            frameLayout.setAlpha(f);
+        }
+    }
+
+    public void setPopupWindowLayout(ActionBarPopupWindow$ActionBarPopupWindowLayout actionBarPopupWindow$ActionBarPopupWindowLayout) {
+        this.b = actionBarPopupWindow$ActionBarPopupWindowLayout;
+        actionBarPopupWindow$ActionBarPopupWindowLayout.setOnSizeChangedListener(new e92((Object) this, (Object) actionBarPopupWindow$ActionBarPopupWindowLayout, (byte) 6));
+        if (actionBarPopupWindow$ActionBarPopupWindowLayout.getSwipeBack() != null) {
+            mo8 swipeBack = actionBarPopupWindow$ActionBarPopupWindowLayout.getSwipeBack();
+            swipeBack.y.add(new hf2(this, (byte) 0));
+        }
+    }
+
+    public void setReactionsLayout(r99 r99Var) {
+        this.a = r99Var;
+        if (r99Var != null) {
+            r99Var.setChatScrimView(this);
+        }
+    }
+
+    public void setReactionsTransitionProgress(float f) {
+        this.b.setReactionsTransitionProgress(f);
+        FrameLayout frameLayout = this.c;
+        if (frameLayout != null) {
+            frameLayout.setAlpha(f);
+            float f2 = (f * 0.5f) + 0.5f;
+            this.c.setPivotX(r0.getMeasuredWidth());
+            this.c.setPivotY(0.0f);
+            this.r = (1.0f - f) * (-this.b.getMeasuredHeight());
+            a();
+            this.c.setScaleX(f2);
+            this.c.setScaleY(f2);
+        }
     }
 }

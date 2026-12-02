@@ -1,49 +1,43 @@
 // default package
 
-/* compiled from: r8-map-id-f62e236920763c998eb624a0ee24bec0d616b5d14d253ce5ce80e1d3a8d76c43 */
+/* compiled from: r8-map-id-a1fbd2bd6d1f506293aad2a8b3024b9d8b92e90e827b38a0958e3a1a37fff2c9 */
 /* loaded from: classes.dex */
-public final class nhd implements uid {
-    public final byte a;
+public final class nhd extends qid {
+    public final transient Object[] e;
 
-    /* JADX WARN: Multi-variable type inference failed */
-    public nhd(int i) {
-        this.a = i;
+    public nhd(Object[] objArr) {
+        super((byte) 6);
+        this.e = objArr;
     }
 
-    @Override // java.lang.annotation.Annotation
-    public final Class annotationType() {
-        return uid.class;
-    }
-
-    @Override // java.lang.annotation.Annotation
-    public final boolean equals(Object obj) {
-        if (this == obj) {
-            return true;
+    /* JADX WARN: Removed duplicated region for block: B:7:0x001b A[RETURN] */
+    /* JADX WARN: Removed duplicated region for block: B:9:0x001c A[RETURN] */
+    @Override // qid, java.util.Map
+    /*
+        Code decompiled incorrectly, please refer to instructions dump.
+    */
+    public final Object get(Object obj) {
+        Object obj2;
+        if (obj != null) {
+            Object[] objArr = this.e;
+            Object obj3 = objArr[0];
+            obj3.getClass();
+            if (obj3.equals(obj)) {
+                obj2 = objArr[1];
+                obj2.getClass();
+                if (obj2 != null) {
+                    return null;
+                }
+                return obj2;
+            }
         }
-        if (!(obj instanceof uid)) {
-            return false;
+        obj2 = null;
+        if (obj2 != null) {
         }
-        uid uidVar = (uid) obj;
-        return this.a == uidVar.zza() && oid.a.equals(uidVar.zzb());
     }
 
-    @Override // java.lang.annotation.Annotation
-    public final int hashCode() {
-        return (this.a ^ 14552422) + (oid.a.hashCode() ^ 2041407134);
-    }
-
-    @Override // java.lang.annotation.Annotation
-    public final String toString() {
-        return "@com.google.firebase.encoders.proto.Protobuf(tag=" + ((int) this.a) + "intEncoding=" + oid.a + ')';
-    }
-
-    @Override // uid
-    public final int zza() {
-        return this.a;
-    }
-
-    @Override // uid
-    public final oid zzb() {
-        return oid.a;
+    @Override // java.util.Map
+    public final int size() {
+        return 1;
     }
 }

@@ -1,178 +1,167 @@
 // default package
 
-import android.graphics.ColorFilter;
-import android.graphics.Paint;
-import android.graphics.drawable.Drawable;
-import android.text.TextPaint;
+import android.util.LongSparseArray;
+import java.nio.ByteBuffer;
+import java.util.List;
+import org.telegram.tgnet.TLObject;
 
-/* compiled from: r8-map-id-f62e236920763c998eb624a0ee24bec0d616b5d14d253ce5ce80e1d3a8d76c43 */
-/* loaded from: classes2.dex */
-public final class h77 implements atb {
-    public final TextPaint a;
-    public final TextPaint b;
-    public final TextPaint c;
-    public final Paint d;
-    public final Paint e;
-    public final /* synthetic */ d18 f;
+/* compiled from: r8-map-id-a1fbd2bd6d1f506293aad2a8b3024b9d8b92e90e827b38a0958e3a1a37fff2c9 */
+/* loaded from: classes.dex */
+public final class h77 implements ky9 {
+    public final k19 a;
+    public final k19 b;
+    public final em4 c = new em4((byte) 3, false);
+    public final rb3 d = new rb3(1, 0);
+    public final LongSparseArray e = new LongSparseArray();
+    public final int f;
+    public byte[] h;
+    public long n;
+    public boolean r;
+    public boolean s;
 
-    public h77(d18 d18Var) {
-        this.f = d18Var;
-        TextPaint textPaint = new TextPaint();
-        this.a = textPaint;
-        TextPaint textPaint2 = new TextPaint();
-        this.b = textPaint2;
-        TextPaint textPaint3 = new TextPaint();
-        this.c = textPaint3;
-        new Paint(3);
-        this.d = new Paint(3);
-        Paint paint = new Paint(3);
-        this.e = paint;
-        textPaint.setTextSize(gl.M(Math.max(16, wja.S0) - 2));
-        textPaint2.setTextSize(gl.M(Math.max(16, wja.S0) - 2));
-        textPaint3.setTextSize(gl.M(15.0f));
-        textPaint3.setTypeface(gl.o());
-        paint.setColor(352321536);
+    public h77(k19 k19Var, k19 k19Var2, dr4 dr4Var) {
+        this.a = k19Var;
+        this.b = k19Var2;
+        int i = dr4Var.v;
+        this.f = i != -1 ? i + 2 : 18;
+        this.n = -9223372036854775807L;
     }
 
-    @Override // atb
-    public final boolean b() {
-        return this.f.D0;
+    @Override // ky9
+    public final int a() {
+        return this.a.a();
     }
 
-    @Override // atb
-    public final void c(float f, float f2, int i, int i2) {
-        etb.q(f, f2, i, i2);
-    }
-
-    @Override // atb
-    public final ColorFilter d() {
-        return etb.v3;
-    }
-
-    @Override // atb
-    public final Paint e(String str) {
-        str.getClass();
-        switch (str) {
-            case "paintChatActionText2":
-                return this.b;
-            case "paintChatBotButton":
-                return this.c;
-            case "paintChatActionBackgroundDarken":
-                return this.e;
-            case "paintChatActionBackgroundSelected":
-                return this.d;
-            case "paintChatActionText":
-                return this.a;
-            default:
-                return etb.T0(str);
+    @Override // ky9
+    public final void g() {
+        this.a.g();
+        if (this.r) {
+            return;
         }
+        this.b.g();
     }
 
-    @Override // atb
-    public final boolean f() {
-        return wja.D0;
+    @Override // ky9
+    public final boolean i() {
+        return this.a.i();
     }
 
-    @Override // atb
-    public final int g(int i) {
-        return i(i);
+    @Override // ky9
+    public final int m(long j) {
+        return this.a.m(j);
     }
 
-    @Override // atb
-    public final Drawable getDrawable(String str) {
-        d18 d18Var = this.f;
-        h77 h77Var = d18Var.F0;
-        if (str.equals("drawableMsgIn")) {
-            y67 y67Var = d18Var.G0;
-            if (y67Var != null) {
-                return y67Var;
+    @Override // ky9
+    public final int p(em4 em4Var, rb3 rb3Var, int i) {
+        byte[] bArr;
+        boolean z;
+        int i2;
+        int i3;
+        int p = this.a.p(em4Var, rb3Var, i);
+        if (p == -4 && !rb3Var.isEndOfStream() && (i & 4) == 0) {
+            boolean z2 = true;
+            if ((i & 1) == 0 && !this.r) {
+                long j = rb3Var.e;
+                boolean z3 = this.s;
+                byte[] bArr2 = null;
+                LongSparseArray longSparseArray = this.e;
+                if (!z3) {
+                    while (true) {
+                        rb3 rb3Var2 = this.d;
+                        rb3Var2.clear();
+                        k19 k19Var = this.b;
+                        em4 em4Var2 = this.c;
+                        int p2 = k19Var.p(em4Var2, rb3Var2, 0);
+                        if (p2 == -3) {
+                            break;
+                        }
+                        if (p2 != -5) {
+                            if (rb3Var2.isEndOfStream()) {
+                                this.s = z2;
+                                break;
+                            }
+                            long j2 = rb3Var2.e;
+                            long j3 = this.n;
+                            if (j3 != -9223372036854775807L && j2 < j3) {
+                                this.r = z2;
+                                longSparseArray.clear();
+                                this.h = bArr2;
+                            }
+                            this.n = j2;
+                            ByteBuffer byteBuffer = rb3Var2.c;
+                            if (this.r || byteBuffer == null) {
+                                z = z2;
+                            } else {
+                                rb3Var2.e();
+                                dr4 dr4Var = (dr4) em4Var2.c;
+                                if (dr4Var != null) {
+                                    List list = dr4Var.w;
+                                    z = z2;
+                                    i2 = 0;
+                                    for (int i4 = 0; i4 < list.size(); i4++) {
+                                        i2 += ((byte[]) list.get(i4)).length;
+                                    }
+                                } else {
+                                    z = z2;
+                                    i2 = 0;
+                                }
+                                byte[] bArr3 = new byte[byteBuffer.remaining() + i2];
+                                if (dr4Var != null) {
+                                    List list2 = dr4Var.w;
+                                    i3 = 0;
+                                    for (int i5 = 0; i5 < list2.size(); i5++) {
+                                        byte[] bArr4 = (byte[]) list2.get(i5);
+                                        System.arraycopy(bArr4, 0, bArr3, i3, bArr4.length);
+                                        i3 += bArr4.length;
+                                    }
+                                } else {
+                                    i3 = 0;
+                                }
+                                byteBuffer.get(bArr3, i3, byteBuffer.remaining());
+                                longSparseArray.put(j2, bArr3);
+                                while (longSparseArray.size() > this.f) {
+                                    longSparseArray.removeAt(0);
+                                }
+                            }
+                            if (j2 > j) {
+                                break;
+                            }
+                            z2 = z;
+                            bArr2 = null;
+                        }
+                    }
+                }
+                long j4 = rb3Var.e;
+                int size = longSparseArray.size() - 1;
+                while (true) {
+                    if (size < 0) {
+                        bArr = null;
+                        break;
+                    }
+                    if (longSparseArray.keyAt(size) <= j4) {
+                        bArr = (byte[]) longSparseArray.valueAt(size);
+                        break;
+                    }
+                    size--;
+                }
+                if (bArr != null) {
+                    this.h = bArr;
+                }
+                byte[] bArr5 = this.h;
+                if (bArr5 != null) {
+                    int length = bArr5.length;
+                    ByteBuffer byteBuffer2 = rb3Var.f;
+                    if (byteBuffer2 == null || byteBuffer2.capacity() < length) {
+                        rb3Var.f = ByteBuffer.allocate(length);
+                    } else {
+                        rb3Var.f.clear();
+                    }
+                    rb3Var.f.put(bArr5);
+                    rb3Var.addFlag(TLObject.FLAG_28);
+                    return p;
+                }
             }
-            y67 y67Var2 = new y67(0, false, false, h77Var);
-            d18Var.G0 = y67Var2;
-            return y67Var2;
         }
-        if (str.equals("drawableMsgInSelected")) {
-            y67 y67Var3 = d18Var.H0;
-            if (y67Var3 != null) {
-                return y67Var3;
-            }
-            y67 y67Var4 = new y67(0, false, true, h77Var);
-            d18Var.H0 = y67Var4;
-            return y67Var4;
-        }
-        if (str.equals("drawableMsgOut")) {
-            y67 y67Var5 = d18Var.I0;
-            if (y67Var5 != null) {
-                return y67Var5;
-            }
-            y67 y67Var6 = new y67(0, true, false, h77Var);
-            d18Var.I0 = y67Var6;
-            return y67Var6;
-        }
-        if (str.equals("drawableMsgOutSelected")) {
-            y67 y67Var7 = d18Var.J0;
-            if (y67Var7 != null) {
-                return y67Var7;
-            }
-            y67 y67Var8 = new y67(0, true, true, h77Var);
-            d18Var.J0 = y67Var8;
-            return y67Var8;
-        }
-        if (str.equals("drawableMsgInMedia")) {
-            y67 y67Var9 = d18Var.K0;
-            if (y67Var9 == null) {
-                y67Var9 = new y67(1, false, false, h77Var);
-                d18Var.K0 = y67Var9;
-            }
-            y67Var9.invalidateSelf();
-            return d18Var.K0;
-        }
-        if (str.equals("drawableMsgInMediaSelected")) {
-            y67 y67Var10 = d18Var.L0;
-            if (y67Var10 != null) {
-                return y67Var10;
-            }
-            y67 y67Var11 = new y67(1, false, true, h77Var);
-            d18Var.L0 = y67Var11;
-            return y67Var11;
-        }
-        if (str.equals("drawableMsgOutMedia")) {
-            y67 y67Var12 = d18Var.M0;
-            if (y67Var12 != null) {
-                return y67Var12;
-            }
-            y67 y67Var13 = new y67(1, true, false, h77Var);
-            d18Var.M0 = y67Var13;
-            return y67Var13;
-        }
-        if (!str.equals("drawableMsgOutMediaSelected")) {
-            return etb.P0(str);
-        }
-        y67 y67Var14 = d18Var.N0;
-        if (y67Var14 != null) {
-            return y67Var14;
-        }
-        y67 y67Var15 = new y67(1, true, true, h77Var);
-        d18Var.N0 = y67Var15;
-        return y67Var15;
-    }
-
-    @Override // atb
-    public final boolean h() {
-        return false;
-    }
-
-    @Override // atb
-    public final int i(int i) {
-        return this.f.E0.get(i, etb.w0(null, i, false));
-    }
-
-    @Override // atb
-    public final int k(int i) {
-        return i(i);
-    }
-
-    @Override // atb
-    public final void j(int i, int i2) {
+        return p;
     }
 }

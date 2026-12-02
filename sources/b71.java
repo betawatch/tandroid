@@ -1,41 +1,111 @@
 // default package
 
-/* compiled from: r8-map-id-f62e236920763c998eb624a0ee24bec0d616b5d14d253ce5ce80e1d3a8d76c43 */
-/* loaded from: classes3.dex */
-public final /* synthetic */ class b71 implements Runnable {
-    public final /* synthetic */ byte a;
-    public final /* synthetic */ boolean[] b;
-    public final /* synthetic */ rt c;
-    public final /* synthetic */ long[] d;
-    public final /* synthetic */ c71 e;
+import android.content.Context;
+import android.os.Bundle;
+import android.view.View;
+import android.widget.FrameLayout;
+import java.util.ArrayList;
+import org.scilab.forge.jlatexmath.TeXSymbolParser;
+import org.telegram.ui.ActionBar.e;
 
-    public /* synthetic */ b71(boolean[] zArr, rt rtVar, long[] jArr, c71 c71Var, byte b) {
-        this.a = b;
-        this.b = zArr;
-        this.c = rtVar;
-        this.d = jArr;
-        this.e = c71Var;
+/* compiled from: r8-map-id-a1fbd2bd6d1f506293aad2a8b3024b9d8b92e90e827b38a0958e3a1a37fff2c9 */
+/* loaded from: classes2.dex */
+public class b71 extends e {
+    public z61 a;
+    public mc9 b;
+    public final ArrayList c;
+    public ArrayList d;
+    public int e;
+
+    public b71(Bundle bundle) {
+        super(bundle);
+        this.c = new ArrayList();
+        this.d = new ArrayList();
     }
 
-    @Override // java.lang.Runnable
-    public final void run() {
-        switch (this.a) {
-            case 0:
-                gl.d3(new b71(this.b, this.c, this.d, this.e, (byte) 1));
-                break;
-            default:
-                this.b[0] = true;
-                this.c.f(1.0f);
-                long[] jArr = this.d;
-                long j = jArr[0];
-                c71 c71Var = this.e;
-                if (j <= 0) {
-                    c71Var.dismiss();
-                    break;
-                } else {
-                    gl.e3(new gs0(c71Var, (byte) 15), Math.max(0L, 1000 - (System.currentTimeMillis() - jArr[0])));
-                    break;
-                }
+    public final void Z() {
+        ArrayList arrayList;
+        boolean z = this.isPaused;
+        ArrayList arrayList2 = this.c;
+        if (z || this.a == null) {
+            arrayList = null;
+        } else {
+            arrayList = new ArrayList();
+            arrayList.addAll(arrayList2);
         }
+        arrayList2.clear();
+        arrayList2.add(new a71(1, null));
+        ArrayList arrayList3 = this.d;
+        int size = arrayList3.size();
+        boolean z2 = false;
+        int i = 0;
+        while (i < size) {
+            Object obj = arrayList3.get(i);
+            i++;
+            arrayList2.add(new a71(2, (s61) obj));
+            z2 = true;
+        }
+        if (z2) {
+            arrayList2.add(new a71(3, null));
+            arrayList2.add(new a71(4, null));
+        }
+        arrayList2.add(new a71(3, null));
+        z61 z61Var = this.a;
+        if (z61Var != null) {
+            if (arrayList != null) {
+                z61Var.E(arrayList, arrayList2);
+            } else {
+                z61Var.f();
+            }
+        }
+    }
+
+    @Override // org.telegram.ui.ActionBar.e
+    public final View createView(Context context) {
+        setHasOwnBackground(true);
+        FrameLayout frameLayout = new FrameLayout(context);
+        this.fragmentView = frameLayout;
+        this.simpleActionBar.setBackButtonDrawable(new de0(false));
+        this.simpleActionBar.setActionBarMenuOnItemClick(new r8(this, (byte) 13));
+        this.simpleActionBar.setTitle(pf6.M0(2131747626, null));
+        mc9 mc9Var = new mc9(context, null);
+        this.b = mc9Var;
+        mc9Var.y1();
+        this.b.setSectionsDrawBackground(true);
+        yd3 yd3Var = new yd3();
+        yd3Var.C = false;
+        yd3Var.m = false;
+        this.b.setItemAnimator(yd3Var);
+        this.b.setLayoutManager(new v86());
+        mc9 mc9Var2 = this.b;
+        z61 z61Var = new z61(this);
+        this.a = z61Var;
+        mc9Var2.setAdapter(z61Var);
+        this.b.setOnItemClickListener(new ah0(this, (byte) 20));
+        frameLayout.addView(this.b);
+        Z();
+        return this.fragmentView;
+    }
+
+    @Override // org.telegram.ui.ActionBar.e
+    public final mc9 getListViewForSimpleGlass() {
+        return this.b;
+    }
+
+    @Override // org.telegram.ui.ActionBar.e
+    public final boolean isSupportEdgeToEdge() {
+        return true;
+    }
+
+    @Override // org.telegram.ui.ActionBar.e
+    public final boolean onFragmentCreate() {
+        this.e = getArguments().getInt(TeXSymbolParser.TYPE_ATTR);
+        Z();
+        return super.onFragmentCreate();
+    }
+
+    @Override // org.telegram.ui.ActionBar.e
+    public final boolean useSimpleActionBar() {
+        return true;
     }
 }

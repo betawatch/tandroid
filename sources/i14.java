@@ -1,23 +1,40 @@
 // default package
 
-import android.content.Context;
+import android.graphics.Rect;
+import android.text.method.TransformationMethod;
+import android.view.View;
 
-/* compiled from: r8-map-id-f62e236920763c998eb624a0ee24bec0d616b5d14d253ce5ce80e1d3a8d76c43 */
-/* loaded from: classes2.dex */
-public final class i14 extends k34 {
-    public final /* synthetic */ w34 I;
+/* compiled from: r8-map-id-a1fbd2bd6d1f506293aad2a8b3024b9d8b92e90e827b38a0958e3a1a37fff2c9 */
+/* loaded from: classes.dex */
+public final class i14 implements TransformationMethod {
+    public final TransformationMethod a;
 
-    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
-    public i14(w34 w34Var, Context context) {
-        super(w34Var, context, 0);
-        this.I = w34Var;
+    public i14(TransformationMethod transformationMethod) {
+        this.a = transformationMethod;
     }
 
-    @Override // android.view.View
-    public final void setTranslationY(float f) {
-        if (f != getTranslationY()) {
-            super.setTranslationY(f);
-            this.I.y0.invalidate();
+    @Override // android.text.method.TransformationMethod
+    public final CharSequence getTransformation(CharSequence charSequence, View view) {
+        if (view.isInEditMode()) {
+            return charSequence;
+        }
+        TransformationMethod transformationMethod = this.a;
+        if (transformationMethod != null) {
+            charSequence = transformationMethod.getTransformation(charSequence, view);
+        }
+        if (charSequence == null || jz3.a().b() != 1) {
+            return charSequence;
+        }
+        jz3 a = jz3.a();
+        a.getClass();
+        return a.e(0, charSequence.length(), charSequence);
+    }
+
+    @Override // android.text.method.TransformationMethod
+    public final void onFocusChanged(View view, CharSequence charSequence, boolean z, int i, Rect rect) {
+        TransformationMethod transformationMethod = this.a;
+        if (transformationMethod != null) {
+            transformationMethod.onFocusChanged(view, charSequence, z, i, rect);
         }
     }
 }

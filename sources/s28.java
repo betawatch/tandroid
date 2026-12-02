@@ -1,59 +1,6 @@
 // default package
 
-import android.net.Uri;
-import java.io.IOException;
-
-/* compiled from: r8-map-id-f62e236920763c998eb624a0ee24bec0d616b5d14d253ce5ce80e1d3a8d76c43 */
+/* compiled from: r8-map-id-a1fbd2bd6d1f506293aad2a8b3024b9d8b92e90e827b38a0958e3a1a37fff2c9 */
 /* loaded from: classes.dex */
-public final class s28 implements td6 {
-    public final long a;
-    public final t83 b;
-    public final byte c;
-    public final b7b d;
-    public final r28 e;
-    public volatile Object f;
-
-    public s28(e4d e4dVar) {
-        this.d = new b7b((n83) e4dVar.b);
-        this.b = (t83) e4dVar.c;
-        this.c = (byte) 4;
-        this.e = (r28) e4dVar.d;
-        this.a = od6.h.getAndIncrement();
-    }
-
-    @Override // td6
-    public final void a() {
-        this.d.b = 0L;
-        r83 r83Var = new r83(this.d, this.b);
-        try {
-            r83Var.a.open(r83Var.b);
-            r83Var.d = true;
-            Uri uri = this.d.a.getUri();
-            uri.getClass();
-            this.f = this.e.y(uri, r83Var);
-            try {
-                r83Var.close();
-            } catch (IOException unused) {
-            }
-        } finally {
-            String str = mhc.a;
-            try {
-                r83Var.close();
-            } catch (IOException unused2) {
-            }
-        }
-    }
-
-    @Override // td6
-    public final void e() {
-    }
-
-    /* JADX WARN: Multi-variable type inference failed */
-    public s28(n83 n83Var, t83 t83Var, int i, r28 r28Var) {
-        this.d = new b7b(n83Var);
-        this.b = t83Var;
-        this.c = i;
-        this.e = r28Var;
-        this.a = od6.h.getAndIncrement();
-    }
+public final class s28 {
 }

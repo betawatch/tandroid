@@ -1,38 +1,56 @@
 // default package
 
-import android.net.Uri;
-import android.text.TextPaint;
-import android.text.style.URLSpan;
+import android.content.Context;
 import android.view.View;
-import org.telegram.ui.LaunchActivity;
+import android.view.ViewGroup;
+import org.telegram.tgnet.TLObject;
+import org.telegram.ui.ActionBar.a;
+import org.telegram.ui.ActionBar.e;
 
-/* compiled from: r8-map-id-f62e236920763c998eb624a0ee24bec0d616b5d14d253ce5ce80e1d3a8d76c43 */
+/* compiled from: r8-map-id-a1fbd2bd6d1f506293aad2a8b3024b9d8b92e90e827b38a0958e3a1a37fff2c9 */
 /* loaded from: classes2.dex */
-public final class ndc extends URLSpan {
-    public final wrb a;
-    public boolean b;
+public final class ndc extends ViewGroup {
+    public final /* synthetic */ n38 a;
+    public final /* synthetic */ pdc b;
 
-    public ndc(String str, wrb wrbVar) {
-        super(str != null ? str.replace((char) 8238, ' ') : str);
-        this.a = wrbVar;
+    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
+    public ndc(pdc pdcVar, Context context, n38 n38Var) {
+        super(context);
+        this.b = pdcVar;
+        this.a = n38Var;
     }
 
-    @Override // android.text.style.URLSpan, android.text.style.ClickableSpan
-    public final void onClick(View view) {
-        if (this.b && (view.getContext() instanceof LaunchActivity)) {
-            ((LaunchActivity) view.getContext()).X0 = true;
-        }
-        y01.r(view.getContext(), Uri.parse(getURL()), true, true);
+    @Override // android.view.ViewGroup, android.view.View
+    public final void onLayout(boolean z, int i, int i2, int i3, int i4) {
+        a aVar;
+        a aVar2;
+        a aVar3;
+        pdc pdcVar = this.b;
+        aVar = ((e) pdcVar).actionBar;
+        aVar2 = ((e) pdcVar).actionBar;
+        int measuredWidth = aVar2.getMeasuredWidth();
+        aVar3 = ((e) pdcVar).actionBar;
+        aVar.layout(0, 0, measuredWidth, aVar3.getMeasuredHeight());
+        y81 y81Var = pdcVar.E;
+        y81Var.layout(0, 0, y81Var.getMeasuredWidth(), pdcVar.E.getMeasuredHeight());
+        n38 n38Var = this.a;
+        n38Var.layout(0, 0, n38Var.getMeasuredWidth(), n38Var.getMeasuredHeight());
     }
 
-    @Override // android.text.style.ClickableSpan, android.text.style.CharacterStyle
-    public final void updateDrawState(TextPaint textPaint) {
-        int color = textPaint.getColor();
-        super.updateDrawState(textPaint);
-        wrb wrbVar = this.a;
-        if (wrbVar != null) {
-            wrbVar.a(textPaint);
-            textPaint.setUnderlineText(textPaint.linkColor == color);
-        }
+    @Override // android.view.View
+    public final void onMeasure(int i, int i2) {
+        a aVar;
+        a aVar2;
+        int size = View.MeasureSpec.getSize(i);
+        int size2 = View.MeasureSpec.getSize(i2);
+        pdc pdcVar = this.b;
+        aVar = ((e) pdcVar).actionBar;
+        aVar.measure(View.MeasureSpec.makeMeasureSpec(size, TLObject.FLAG_30), i2);
+        y81 y81Var = pdcVar.E;
+        int makeMeasureSpec = View.MeasureSpec.makeMeasureSpec(size, TLObject.FLAG_30);
+        aVar2 = ((e) pdcVar).actionBar;
+        y81Var.measure(makeMeasureSpec, View.MeasureSpec.makeMeasureSpec(ol.M(3.0f) + aVar2.getMeasuredHeight(), TLObject.FLAG_30));
+        this.a.measure(View.MeasureSpec.makeMeasureSpec(size, TLObject.FLAG_30), i2);
+        setMeasuredDimension(size, size2);
     }
 }

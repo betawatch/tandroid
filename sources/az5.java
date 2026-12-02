@@ -1,18 +1,24 @@
 // default package
 
-import androidx.recyclerview.widget.RecyclerView;
+import java.io.Serializable;
 
-/* compiled from: r8-map-id-f62e236920763c998eb624a0ee24bec0d616b5d14d253ce5ce80e1d3a8d76c43 */
-/* loaded from: classes2.dex */
-public final class az5 extends pc9 {
-    public final /* synthetic */ dz5 a;
+/* compiled from: r8-map-id-a1fbd2bd6d1f506293aad2a8b3024b9d8b92e90e827b38a0958e3a1a37fff2c9 */
+/* loaded from: classes.dex */
+public enum az5 {
+    b(Void.class, null),
+    c(Integer.class, 0),
+    d(Long.class, 0L),
+    e(Float.class, Float.valueOf(0.0f)),
+    f(Double.class, Double.valueOf(0.0d)),
+    h(Boolean.class, Boolean.FALSE),
+    n(String.class, ""),
+    r(l61.class, l61.c),
+    s(Integer.class, null),
+    w(Object.class, null);
 
-    public az5(dz5 dz5Var) {
-        this.a = dz5Var;
-    }
+    public final Class a;
 
-    @Override // pc9
-    public final void b(RecyclerView recyclerView, int i, int i2) {
-        this.a.C0();
+    az5(Class cls, Serializable serializable) {
+        this.a = cls;
     }
 }

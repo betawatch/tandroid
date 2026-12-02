@@ -1,91 +1,51 @@
 // default package
 
-import android.util.Log;
+import android.animation.ValueAnimator;
 
-/* compiled from: r8-map-id-f62e236920763c998eb624a0ee24bec0d616b5d14d253ce5ce80e1d3a8d76c43 */
-/* loaded from: classes3.dex */
-public final class xsc implements Runnable {
+/* compiled from: r8-map-id-a1fbd2bd6d1f506293aad2a8b3024b9d8b92e90e827b38a0958e3a1a37fff2c9 */
+/* loaded from: classes2.dex */
+public final /* synthetic */ class xsc implements ValueAnimator.AnimatorUpdateListener {
     public final /* synthetic */ byte a;
-    public final /* synthetic */ btc b;
+    public final /* synthetic */ zsc b;
 
-    public /* synthetic */ xsc(btc btcVar, byte b) {
+    public /* synthetic */ xsc(zsc zscVar, byte b) {
         this.a = b;
-        this.b = btcVar;
+        this.b = zscVar;
     }
 
-    @Override // java.lang.Runnable
-    public final void run() {
+    @Override // android.animation.ValueAnimator.AnimatorUpdateListener
+    public final void onAnimationUpdate(ValueAnimator valueAnimator) {
         byte b = this.a;
-        btc btcVar = this.b;
+        zsc zscVar = this.b;
         switch (b) {
             case 0:
-                if (btcVar.c == 3) {
-                    if (btcVar.b.c()) {
-                        gl.e3(this, 300L);
-                        break;
-                    } else {
-                        btcVar.k("draft gone", true);
-                        break;
-                    }
-                }
+                zscVar.getClass();
+                zscVar.I = ((Integer) valueAnimator.getAnimatedValue()).intValue();
+                zscVar.invalidate();
+                zscVar.U.c();
                 break;
             case 1:
-                float[] fArr = btcVar.W;
-                if (btcVar.c == 4) {
-                    if (btcVar.b.b(fArr)) {
-                        float f = fArr[0];
-                        float f2 = fArr[1];
-                        boolean z = fArr[2] > 0.5f;
-                        if (Math.abs(f - btcVar.Q) > 5.0E-4f || Math.abs(f2 - btcVar.R) > 5.0E-4f || z != btcVar.U) {
-                            if (z && !btcVar.U) {
-                                btcVar.S = btcVar.Q;
-                                btcVar.T = btcVar.R;
-                            }
-                            if (z != btcVar.U) {
-                                StringBuilder sb = new StringBuilder("field: trim ");
-                                sb.append(z ? "drag" : "release");
-                                sb.append(" l=");
-                                sb.append(f);
-                                sb.append(" r=");
-                                sb.append(f2);
-                                sb.append(" total=");
-                                sb.append(btcVar.P);
-                                sb.append(" frozen=");
-                                sb.append(btcVar.g0 != null);
-                                Log.d("VoiceLive", sb.toString());
-                            }
-                            btcVar.Q = f;
-                            btcVar.R = f2;
-                            btcVar.U = z;
-                            btcVar.q();
-                            if (!z) {
-                                int i = 0;
-                                for (boolean z2 : btcVar.j(btcVar.b(), btcVar.Q, btcVar.R)) {
-                                    if (z2) {
-                                        i++;
-                                    }
-                                }
-                                StringBuilder l = nm9.l(i, "field: trim applied, ", " of ");
-                                l.append(btcVar.b().size());
-                                l.append(" words cut, text ");
-                                l.append(btcVar.n.length());
-                                l.append(" chars");
-                                Log.d("VoiceLive", l.toString());
-                            }
-                        }
-                    }
-                    gl.e3(this, 50L);
-                    break;
-                }
+                zscVar.J = ((Float) valueAnimator.getAnimatedValue()).floatValue();
+                zscVar.invalidate();
+                zscVar.U.c();
+                break;
+            case 2:
+                zscVar.getClass();
+                zscVar.I = ((Integer) valueAnimator.getAnimatedValue()).intValue();
+                zscVar.invalidate();
+                zscVar.U.c();
+                break;
+            case 3:
+                zscVar.F = ((Integer) valueAnimator.getAnimatedValue()).intValue();
+                zscVar.invalidate();
+                break;
+            case 4:
+                zscVar.G = ((Integer) valueAnimator.getAnimatedValue()).intValue();
+                zscVar.invalidate();
                 break;
             default:
-                if (btcVar.c != 0) {
-                    btcVar.u();
-                    if (btcVar.c != 0) {
-                        gl.e3(this, 250L);
-                        break;
-                    }
-                }
+                zscVar.F = ((Integer) valueAnimator.getAnimatedValue()).intValue();
+                zscVar.invalidate();
                 break;
         }
     }

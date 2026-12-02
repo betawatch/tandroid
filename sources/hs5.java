@@ -1,11 +1,17 @@
 // default package
 
-/* compiled from: r8-map-id-f62e236920763c998eb624a0ee24bec0d616b5d14d253ce5ce80e1d3a8d76c43 */
+/* compiled from: r8-map-id-a1fbd2bd6d1f506293aad2a8b3024b9d8b92e90e827b38a0958e3a1a37fff2c9 */
 /* loaded from: classes.dex */
-public final class hs5 {
-    public final gs5 a;
+public final class hs5 extends v2 {
+    public final js5 d;
 
-    public hs5(gs5 gs5Var) {
-        this.a = gs5Var;
+    public hs5(js5 js5Var, int i) {
+        super(js5Var.size(), i);
+        this.d = js5Var;
+    }
+
+    @Override // v2
+    public final Object a(int i) {
+        return this.d.get(i);
     }
 }

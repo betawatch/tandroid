@@ -1,248 +1,245 @@
 // default package
 
-import android.graphics.Canvas;
-import android.graphics.Rect;
-import android.view.View;
+import android.app.Activity;
+import android.content.SharedPreferences;
+import android.text.TextUtils;
 import java.util.ArrayList;
-import org.telegram.messenger.ImageReceiver;
+import java.util.Calendar;
+import java.util.concurrent.Executor;
 import org.telegram.messenger.Utilities;
-import org.telegram.messenger.beta.R;
+import org.telegram.tgnet.ConnectionsManager;
+import org.telegram.tgnet.RequestDelegate;
+import org.telegram.tgnet.TLObject;
 import org.telegram.tgnet.TLRPC;
+import org.telegram.tgnet.Vector;
+import org.telegram.tgnet.tl.TL_account;
+import org.telegram.tgnet.tl.TL_bots;
+import org.telegram.ui.TwoStepVerificationActivity;
 
-/* compiled from: r8-map-id-f62e236920763c998eb624a0ee24bec0d616b5d14d253ce5ce80e1d3a8d76c43 */
+/* compiled from: r8-map-id-a1fbd2bd6d1f506293aad2a8b3024b9d8b92e90e827b38a0958e3a1a37fff2c9 */
 /* loaded from: classes2.dex */
-public final class xl {
-    public static int m;
-    public vl a;
-    public Rect b;
-    public ArrayList c;
-    public View d;
-    public long e;
-    public boolean f;
-    public boolean g;
-    public int h;
-    public boolean i;
-    public ImageReceiver j;
-    public int k;
-    public long l;
+public final /* synthetic */ class xl implements RequestDelegate {
+    public final /* synthetic */ byte a;
+    public final /* synthetic */ Object b;
+    public final /* synthetic */ Object c;
 
-    public static xl a(vl vlVar, boolean z, boolean z2) {
-        int i = dgc.t0;
-        xl xlVar = new xl();
-        xlVar.b = new Rect();
-        xlVar.c = new ArrayList();
-        xlVar.g = true;
-        xlVar.k = -1;
-        xlVar.a = vlVar;
-        xlVar.f = z;
-        xlVar.h = i;
-        xlVar.i = z2;
-        xlVar.e = System.currentTimeMillis();
-        if (z2 && mb6.e(4112)) {
-            ImageReceiver imageReceiver = new ImageReceiver(null);
-            xlVar.j = imageReceiver;
-            if (z) {
-                imageReceiver.b = true;
-            }
-        }
-        return xlVar;
+    public /* synthetic */ xl(String str, ArrayList arrayList) {
+        this.a = (byte) 4;
+        this.c = arrayList;
+        this.b = str;
     }
 
-    /* JADX WARN: Removed duplicated region for block: B:35:0x0145  */
-    /* JADX WARN: Removed duplicated region for block: B:38:0x0185  */
-    /* JADX WARN: Removed duplicated region for block: B:41:0x018a A[SYNTHETIC] */
-    /*
-        Code decompiled incorrectly, please refer to instructions dump.
-    */
-    public final void b(Canvas canvas) {
-        float f;
-        Rect rect = this.b;
-        ImageReceiver imageReceiver = this.j;
-        ArrayList arrayList = this.c;
-        boolean z = this.f;
-        if (z) {
-            long currentTimeMillis = System.currentTimeMillis();
-            if (arrayList.size() < 12) {
-                long j = currentTimeMillis - this.e;
-                if (j < 1500 && j > 200 && currentTimeMillis - this.l > 50 && ((int) Utilities.c.nextLong()) % 6 == 0) {
-                    wl wlVar = new wl(this);
-                    wlVar.a();
-                    arrayList.add(wlVar);
-                    this.l = currentTimeMillis;
-                }
-            }
-        } else if (this.g) {
-            for (int i = 0; i < 7; i++) {
-                wl wlVar2 = new wl(this);
-                wlVar2.a();
-                arrayList.add(wlVar2);
-            }
-        }
-        if (imageReceiver != null && this.i && (imageReceiver.y() == null || !imageReceiver.y().v())) {
-            if (z) {
-                canvas.save();
-                canvas.translate(rect.width() / 3.0f, 0.0f);
-                imageReceiver.h(canvas, null);
-                canvas.restore();
-            } else {
-                imageReceiver.h(canvas, null);
-            }
-        }
-        canvas.save();
-        canvas.translate(rect.left, rect.top);
-        int i2 = 0;
-        while (i2 < arrayList.size()) {
-            wl wlVar3 = (wl) arrayList.get(i2);
-            float min = (Math.min(40.0f, 1000.0f / gl.r) / wlVar3.i) + wlVar3.h;
-            wlVar3.h = min;
-            float i3 = Utilities.i(min, 1.0f, 0.0f);
-            wlVar3.h = i3;
-            q53 q53Var = q53.g;
-            float interpolation = q53Var.getInterpolation(i3);
-            float S1 = gl.S1(wlVar3.a, wlVar3.c, interpolation);
-            xl xlVar = wlVar3.l;
-            vl vlVar = xlVar.a;
-            float f2 = wlVar3.h;
-            float S12 = f2 < 0.3f ? gl.S1(wlVar3.b, wlVar3.d, q53Var.getInterpolation(f2 / 0.3f)) : gl.S1(wlVar3.d, wlVar3.e, q53.i.getInterpolation((f2 - 0.3f) / 0.7f));
-            float S13 = gl.S1(wlVar3.f, wlVar3.g, interpolation);
-            if (!xlVar.f) {
-                float height = xlVar.b.height() * 0.8f;
-                if (S12 > height) {
-                    f = 1.0f - Utilities.i((S12 - height) / gl.M(16.0f), 1.0f, 0.0f);
-                    float f3 = (S13 / 2.0f) * f;
-                    canvas.save();
-                    if (wlVar3.j) {
-                        canvas.scale(-1.0f, 1.0f, S1, S12);
+    /* JADX WARN: Multi-variable type inference failed */
+    @Override // org.telegram.tgnet.RequestDelegate
+    public final void run(TLObject tLObject, TLRPC.TL_error tL_error) {
+        int indexOf;
+        byte b = 11;
+        byte b2 = 7;
+        byte b3 = 28;
+        byte b4 = 18;
+        switch (this.a) {
+            case 0:
+                zl zlVar = (zl) this.b;
+                es7.f(zlVar.e).d(new yl(zlVar, (ArrayList) this.c, tLObject, null == true ? 1 : 0));
+                break;
+            case 1:
+                ol.d3(new aw6(this.b, this.c, (Object) tLObject, (byte) 10));
+                break;
+            case 2:
+                ol.d3(new aw6(tLObject, (zg7) this.b, (c8a) this.c));
+                break;
+            case 3:
+                zg7 zg7Var = (zg7) this.b;
+                u65 u65Var = (u65) this.c;
+                if (tLObject instanceof TLRPC.TL_contacts_found) {
+                    TLRPC.TL_contacts_found tL_contacts_found = (TLRPC.TL_contacts_found) tLObject;
+                    zg7Var.i4(tL_contacts_found.users, false);
+                    ArrayList arrayList = new ArrayList();
+                    for (int i = 0; i < tL_contacts_found.users.size(); i++) {
+                        TLRPC.User user = tL_contacts_found.users.get(i);
+                        if (!user.self && !mhc.z(user) && !mhc.C(user.id)) {
+                            arrayList.add(user);
+                        }
                     }
-                    canvas.rotate(wlVar3.k, S1, S12);
-                    vlVar.setAlpha((int) (Utilities.i(wlVar3.h / 0.2f, 1.0f, 0.0f) * f * 255.0f));
-                    vlVar.setBounds((int) (S1 - f3), (int) (S12 - f3), (int) (S1 + f3), (int) (S12 + f3));
-                    vlVar.draw(canvas);
-                    vlVar.setAlpha(or7.d4);
-                    canvas.restore();
-                    if (((wl) arrayList.get(i2)).h < 1.0f) {
-                        arrayList.remove(i2);
-                        i2--;
-                    }
-                    i2++;
+                    ol.d3(new w30(u65Var, arrayList, b));
+                    break;
                 }
-            }
-            f = 1.0f;
-            float f32 = (S13 / 2.0f) * f;
-            canvas.save();
-            if (wlVar3.j) {
-            }
-            canvas.rotate(wlVar3.k, S1, S12);
-            vlVar.setAlpha((int) (Utilities.i(wlVar3.h / 0.2f, 1.0f, 0.0f) * f * 255.0f));
-            vlVar.setBounds((int) (S1 - f32), (int) (S12 - f32), (int) (S1 + f32), (int) (S12 + f32));
-            vlVar.draw(canvas);
-            vlVar.setAlpha(or7.d4);
-            canvas.restore();
-            if (((wl) arrayList.get(i2)).h < 1.0f) {
-            }
-            i2++;
-        }
-        canvas.restore();
-        View view = this.d;
-        if (view != null) {
-            view.invalidate();
-        }
-        this.g = false;
-    }
-
-    public final boolean c() {
-        return System.currentTimeMillis() - this.e > 2500;
-    }
-
-    public final void d(View view) {
-        this.a.o(view);
-        ImageReceiver imageReceiver = this.j;
-        if (imageReceiver != null) {
-            imageReceiver.K();
-            imageReceiver.f();
-        }
-    }
-
-    public final void e(int i, int i2, int i3, int i4) {
-        Rect rect = this.b;
-        rect.set(i, i2, i3, i4);
-        ImageReceiver imageReceiver = this.j;
-        if (imageReceiver != null) {
-            imageReceiver.j0(rect);
-        }
-    }
-
-    public final void f(View view) {
-        boolean z;
-        boolean z2;
-        TLRPC.TL_availableReaction tL_availableReaction;
-        TLRPC.Document document;
-        boolean z3 = this.f;
-        int i = this.h;
-        vl vlVar = this.a;
-        vlVar.b(view);
-        this.d = view;
-        ImageReceiver imageReceiver = this.j;
-        if (imageReceiver == null || !this.i) {
-            return;
-        }
-        imageReceiver.I();
-        TLRPC.Document document2 = vlVar.e;
-        TLRPC.TL_messages_stickerSet tL_messages_stickerSet = null;
-        String V = z77.V(document2, null, null);
-        if (V == null || (tL_availableReaction = (TLRPC.TL_availableReaction) nv6.d0(i).r.get(V)) == null || (document = tL_availableReaction.around_animation) == null) {
-            z = true;
-            z2 = false;
-        } else {
-            if (z3) {
-                StringBuilder sb = new StringBuilder();
-                int i2 = m;
-                m = i2 + 1;
-                imageReceiver.w1 = nm9.k(sb, i2, " ");
-                int f = dx3.f();
-                TLRPC.Document document3 = tL_availableReaction.around_animation;
-                z = true;
-                imageReceiver.d0(iq5.b(tL_availableReaction.around_animation), f + "_" + f + "_pcache_compress", null, null, document3, 0);
-            } else {
-                iq5 b = iq5.b(document);
-                String a = k99.a();
-                TLRPC.Document document4 = tL_availableReaction.around_animation;
-                z = true;
-                imageReceiver.d0(b, a, null, null, document4, 0);
-            }
-            z2 = z;
-        }
-        if (!z2) {
-            String str = dgc.h(i).e0;
-            if (str != null && (tL_messages_stickerSet = nv6.d0(i).q0(str)) == null) {
-                tL_messages_stickerSet = nv6.d0(i).o0(str);
-            }
-            if (tL_messages_stickerSet != null) {
-                int i3 = this.k;
-                if (i3 < 0) {
-                    i3 = Math.abs(((int) Utilities.c.nextLong()) % tL_messages_stickerSet.documents.size());
-                    this.k = i3;
+                break;
+            case 4:
+                ol.d3(new rd7(tLObject, (ArrayList) this.c, (String) this.b, tL_error, (byte) 12));
+                break;
+            case 5:
+                ol.d3(new aw6((byte) 26, this.b, this.c, tLObject));
+                break;
+            case 6:
+                ol.d3(new rd7((xt0) this.b, tLObject, (String) this.c, tL_error, (byte) 13));
+                break;
+            case 7:
+                ol.d3(new aw6((byte) 27, this.b, this.c, tLObject));
+                break;
+            case 8:
+                ol.d3(new rv0((p51) this.b, tLObject, (TL_account.TL_businessChatLink) this.c, b2));
+                break;
+            case 9:
+                ol.d3(new rd7((j91) this.b, tL_error, tLObject, (Calendar) this.c, (byte) 19));
+                break;
+            case 10:
+                oh1 oh1Var = (oh1) this.b;
+                pd pdVar = (pd) this.c;
+                oh1Var.getClass();
+                ol.d3(new rv0(oh1Var, tLObject, pdVar, b4));
+                break;
+            case 11:
+                ol.d3(new rv0((vi1) this.b, tLObject, (wtb) this.c, (byte) 19));
+                break;
+            case 12:
+                ol.d3(new rv0((jk1) this.b, tLObject, (Activity) this.c, (byte) 22));
+                break;
+            case 13:
+                bw1 bw1Var = (bw1) this.b;
+                TLObject tLObject2 = (TLObject) this.c;
+                bw1Var.getClass();
+                if (tLObject instanceof TLRPC.messages_Messages) {
+                    TLRPC.messages_Messages messages_messages = (TLRPC.messages_Messages) tLObject;
+                    ol.d3(new vm1(bw1Var, !messages_messages.messages.isEmpty() ? ((TLRPC.messages_Messages) tLObject2).offset_id_offset - messages_messages.offset_id_offset : ((TLRPC.messages_Messages) tLObject2).offset_id_offset, (byte) 4));
+                    break;
                 }
-                if (z3) {
-                    StringBuilder sb2 = new StringBuilder();
-                    int i4 = m;
-                    m = i4 + 1;
-                    imageReceiver.w1 = nm9.k(sb2, i4, " ");
-                    int f2 = dx3.f();
-                    imageReceiver.d0(iq5.b(tL_messages_stickerSet.documents.get(this.k)), f2 + "_" + f2 + "_pcache_compress", null, null, tL_messages_stickerSet.documents.get(this.k), 0);
+                break;
+            case 14:
+                ol.d3(new po1((bw1) this.b, tLObject, (TLRPC.User) this.c, null == true ? 1 : 0));
+                break;
+            case 15:
+                ol.d3(new cp1((bw1) this.b, tLObject, tL_error, (pj7) this.c, (byte) 0));
+                break;
+            case 16:
+                bw1 bw1Var2 = (bw1) this.b;
+                TLRPC.TL_messages_sendScheduledMessages tL_messages_sendScheduledMessages = (TLRPC.TL_messages_sendScheduledMessages) this.c;
+                bw1Var2.getClass();
+                if (tL_error == null) {
+                    bw1Var2.getMessagesController().X3((TLRPC.Updates) tLObject, false);
+                    ol.d3(new kk1(bw1Var2, tL_messages_sendScheduledMessages, b));
+                    break;
+                } else if (tL_error.text != null) {
+                    ol.d3(new kk1(bw1Var2, tL_error, (byte) 12));
+                    break;
+                }
+                break;
+            case 17:
+                ol.d3(new po1((eu1) this.b, tLObject, (t87) this.c, (byte) 5));
+                break;
+            case 18:
+                ol.d3(new fz1((w22) this.b, (l22) this.c, b2));
+                break;
+            case 19:
+                ol.d3(new fz1((w22) this.b, (TLRPC.TL_attachMenuBot) this.c, (byte) 8));
+                break;
+            case 20:
+                ua2 ua2Var = (ua2) this.b;
+                TL_bots.setBotInfo setbotinfo = (TL_bots.setBotInfo) this.c;
+                TLRPC.UserFull userFull = ua2Var.E0;
+                if (userFull != null) {
+                    userFull.about = setbotinfo.about;
+                    ua2Var.getMessagesStorage().l2(ua2Var.E0, false);
+                }
+                ol.d3(new pa2(ua2Var, (byte) 2));
+                break;
+            case 21:
+                ol.d3(new fz1((cc2) this.b, (pd[]) this.c, b3));
+                break;
+            case 22:
+                gf2 gf2Var = (gf2) this.b;
+                TwoStepVerificationActivity twoStepVerificationActivity = (TwoStepVerificationActivity) this.c;
+                gf2Var.getClass();
+                ol.d3(new cp1(gf2Var, tL_error, tLObject, twoStepVerificationActivity, false, (byte) 9));
+                break;
+            case 23:
+                ol.d3(new po1((cg2) this.b, tLObject, (wtb) this.c, (byte) 21));
+                break;
+            case 24:
+                ol.d3(new xb2((th2) this.b, (ni7) this.c, (byte) 16));
+                break;
+            case 25:
+                ConnectionsManager.lambda$sendRequestTyped$3((Executor) this.b, (jic) this.c, tLObject, tL_error);
+                break;
+            case 26:
+                ix2 ix2Var = (ix2) this.b;
+                ws8 ws8Var = (ws8) this.c;
+                if (tL_error == null) {
+                    ix2Var.a0.clear();
+                    ix2Var.Z.clear();
+                    ix2Var.n0 = 0;
+                    ix2Var.s = false;
+                    ix2Var.e = false;
+                    ix2Var.h = false;
+                    ix2Var.b = false;
+                    ix2Var.r = false;
+                    ix2Var.w = "";
+                    ol.d3(new xb2(ix2Var, ws8Var, b3));
+                    break;
                 } else {
-                    imageReceiver.d0(iq5.b(tL_messages_stickerSet.documents.get(i3)), "60_60", null, null, tL_messages_stickerSet.documents.get(this.k), 0);
+                    ol.d3(ws8Var);
+                    break;
                 }
-                z2 = z;
-            }
+            case 27:
+                ix2 ix2Var2 = (ix2) this.b;
+                TLRPC.User user2 = (TLRPC.User) this.c;
+                if (tL_error == null) {
+                    TLRPC.Updates updates = (TLRPC.Updates) tLObject;
+                    TLRPC.UserProfilePhoto userProfilePhoto = user2.photo;
+                    if (userProfilePhoto != null && userProfilePhoto.personal) {
+                        for (int i2 = 0; i2 < updates.users.size(); i2++) {
+                            if (updates.users.get(i2).id == user2.id) {
+                                updates.users.get(i2).photo = user2.photo;
+                            }
+                        }
+                    }
+                    ix2Var2.getMessagesController().X3(updates, false);
+                    int i3 = 0;
+                    while (true) {
+                        byte b5 = 29;
+                        if (i3 >= updates.users.size()) {
+                            ol.d3(new po1(ix2Var2, updates, user2, b5));
+                            break;
+                        } else {
+                            TLRPC.User user3 = updates.users.get(i3);
+                            if (user3.id == user2.id) {
+                                Utilities.h.c(new xb2(ix2Var2, user3, b5));
+                                TLRPC.TL_contact tL_contact = new TLRPC.TL_contact();
+                                tL_contact.user_id = user3.id;
+                                ArrayList arrayList2 = new ArrayList();
+                                arrayList2.add(tL_contact);
+                                ix2Var2.getMessagesStorage().d1(arrayList2, false);
+                                if (!TextUtils.isEmpty(user3.phone)) {
+                                    ix2.m(0, user3.first_name, user3.last_name);
+                                    ix2Var2.getMessagesStorage().e(user3.phone, "");
+                                    fx2 fx2Var = (fx2) ix2Var2.a0.get(user3.phone);
+                                    if (fx2Var != null && (indexOf = fx2Var.g.indexOf(user3.phone)) != -1) {
+                                        fx2Var.h.set(indexOf, 0);
+                                    }
+                                }
+                            }
+                            i3++;
+                        }
+                    }
+                }
+                break;
+            case 28:
+                ix2 ix2Var3 = (ix2) this.b;
+                SharedPreferences.Editor editor = (SharedPreferences.Editor) this.c;
+                if (tLObject instanceof Vector) {
+                    ol.d3(new dx2(ix2Var3, editor, (Vector) tLObject, null == true ? 1 : 0));
+                    break;
+                }
+                break;
+            default:
+                ol.d3(new dx2((wx3) this.b, tLObject, (t87) this.c, b4));
+                break;
         }
-        if (!z2) {
-            imageReceiver.g0(new t69(R.raw.custom_emoji_reaction, gl.M(60.0f), gl.M(60.0f), false, null));
-            return;
-        }
-        if (imageReceiver.y() != null) {
-            imageReceiver.y().I(0, false, z);
-        }
-        imageReceiver.M(0);
+    }
+
+    public /* synthetic */ xl(Object obj, Object obj2, byte b) {
+        this.a = b;
+        this.b = obj;
+        this.c = obj2;
     }
 }

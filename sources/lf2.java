@@ -1,44 +1,50 @@
 // default package
 
-import org.telegram.tgnet.TLRPC;
+import android.graphics.Canvas;
+import android.graphics.RectF;
 
-/* compiled from: r8-map-id-f62e236920763c998eb624a0ee24bec0d616b5d14d253ce5ce80e1d3a8d76c43 */
+/* compiled from: r8-map-id-a1fbd2bd6d1f506293aad2a8b3024b9d8b92e90e827b38a0958e3a1a37fff2c9 */
 /* loaded from: classes2.dex */
-public final class lf2 implements mvb {
-    public final /* synthetic */ rf2 a;
+public final class lf2 extends r99 {
+    public float n1;
+    public long o1;
 
-    public lf2(rf2 rf2Var) {
-        this.a = rf2Var;
-    }
-
-    @Override // mvb
-    public final boolean A() {
-        return true;
-    }
-
-    @Override // mvb
-    public final void K(boolean z) {
-        rf2 rf2Var = this.a;
-        ov1 ov1Var = rf2Var.q1;
-        rf2Var.C1 = !rf2Var.C1;
-        if (rf2Var.B1 != null) {
-            rf2Var.E1 = true;
-            ov1Var.w7 = true;
-            TLRPC.WallPaper wallPaper = rf2Var.E0() ? null : rf2Var.n1.g;
-            m04 m04Var = rf2Var.B1.a;
-            boolean z2 = m04Var.a;
-            mv1 mv1Var = rf2Var.n1;
-            if (z2) {
-                mv1Var.q(null, wallPaper, z, Boolean.valueOf(rf2Var.C1), false);
-            } else {
-                mv1Var.q(m04Var, wallPaper, z, Boolean.valueOf(rf2Var.C1), false);
+    @Override // android.view.View
+    public final void draw(Canvas canvas) {
+        long min = Math.min(16L, System.currentTimeMillis() - this.o1);
+        this.o1 = System.currentTimeMillis();
+        RectF rectF = ol.P;
+        rectF.set(0.0f, 0.0f, getWidth(), getHeight());
+        canvas.saveLayerAlpha(rectF, (int) (this.n1 * 255.0f), 31);
+        super.draw(canvas);
+        canvas.restore();
+        if (!isEnabled()) {
+            float f = this.n1;
+            if (f != 0.0f) {
+                this.n1 = cq1.x(min, 150.0f, f, 0.0f);
+                invalidate();
+                if (this.n1 == 0.0f) {
+                    setVisibility(8);
+                    return;
+                }
+                return;
             }
-            ov1Var.w7 = false;
+        }
+        if (isEnabled()) {
+            float f2 = this.n1;
+            if (f2 != 1.0f) {
+                this.n1 = ny6.z(min, 150.0f, f2, 1.0f);
+                invalidate();
+            }
         }
     }
 
-    @Override // mvb
-    public final boolean b() {
-        return this.a.C1;
+    @Override // android.view.View
+    public final void setVisibility(int i) {
+        super.setVisibility(i);
+        if (i != 8 || this.n1 == 0.0f) {
+            return;
+        }
+        this.n1 = 0.0f;
     }
 }

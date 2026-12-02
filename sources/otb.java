@@ -1,109 +1,99 @@
 // default package
 
-import android.content.SharedPreferences;
-import android.widget.TextView;
-import org.telegram.messenger.a;
-import org.telegram.tgnet.TLRPC;
-import org.telegram.ui.ActionBar.AlertDialog$Builder;
-import org.telegram.ui.ThemeActivity;
+import android.content.res.ColorStateList;
+import android.graphics.Color;
+import android.graphics.Paint;
+import android.graphics.drawable.ColorDrawable;
+import android.graphics.drawable.ShapeDrawable;
+import android.graphics.drawable.shapes.RectShape;
+import android.graphics.drawable.shapes.RoundRectShape;
+import android.util.StateSet;
 
-/* compiled from: r8-map-id-f62e236920763c998eb624a0ee24bec0d616b5d14d253ce5ce80e1d3a8d76c43 */
+/* compiled from: r8-map-id-a1fbd2bd6d1f506293aad2a8b3024b9d8b92e90e827b38a0958e3a1a37fff2c9 */
 /* loaded from: classes2.dex */
-public final class otb extends d6 {
-    public final /* synthetic */ ThemeActivity a;
+public abstract class otb {
+    public static final int a = xtb.d6;
+    public static float[] b;
 
-    public otb(ThemeActivity themeActivity) {
-        this.a = themeActivity;
+    public static float[] a(float... fArr) {
+        return fArr.length == 0 ? new float[]{0.0f, 0.0f, 0.0f, 0.0f, 0.0f, 0.0f, 0.0f, 0.0f} : fArr.length == 1 ? new float[]{ol.M(fArr[0]), ol.M(fArr[0]), ol.M(fArr[0]), ol.M(fArr[0]), ol.M(fArr[0]), ol.M(fArr[0]), ol.M(fArr[0]), ol.M(fArr[0])} : fArr.length == 2 ? new float[]{ol.M(fArr[0]), ol.M(fArr[0]), ol.M(fArr[0]), ol.M(fArr[0]), ol.M(fArr[1]), ol.M(fArr[1]), ol.M(fArr[1]), ol.M(fArr[1])} : fArr.length == 3 ? new float[]{ol.M(fArr[0]), ol.M(fArr[0]), ol.M(fArr[1]), ol.M(fArr[1]), ol.M(fArr[2]), ol.M(fArr[2]), ol.M(fArr[2]), ol.M(fArr[2])} : fArr.length < 8 ? new float[]{ol.M(fArr[0]), ol.M(fArr[0]), ol.M(fArr[1]), ol.M(fArr[1]), ol.M(fArr[2]), ol.M(fArr[2]), ol.M(fArr[3]), ol.M(fArr[3])} : new float[]{ol.M(fArr[0]), ol.M(fArr[1]), ol.M(fArr[2]), ol.M(fArr[3]), ol.M(fArr[4]), ol.M(fArr[5]), ol.M(fArr[6]), ol.M(fArr[7])};
     }
 
-    /* JADX WARN: Removed duplicated region for block: B:53:0x014c  */
-    /* JADX WARN: Removed duplicated region for block: B:56:0x0151  */
-    @Override // d6
-    /*
-        Code decompiled incorrectly, please refer to instructions dump.
-    */
-    public final void b(int i) {
-        if (i == -1) {
-            this.a.finishFragment();
-            return;
+    public static int b(int i) {
+        float[] fArr = b;
+        if (fArr == null) {
+            fArr = new float[3];
+            b = fArr;
         }
-        if (i == 1) {
-            this.a.v0();
-            return;
+        Color.colorToHSV(i, fArr);
+        float[] fArr2 = b;
+        float f = fArr2[1];
+        if (f > 0.01f) {
+            fArr2[1] = Math.min(1.0f, Math.max(0.0f, f + (xtb.I.o() ? 0.25f : -0.25f)));
+            float[] fArr3 = b;
+            fArr3[2] = Math.min(1.0f, Math.max(0.0f, fArr3[2] + (xtb.I.o() ? 0.05f : -0.05f)));
+        } else {
+            fArr2[2] = Math.min(1.0f, Math.max(0.0f, fArr2[2] + (xtb.I.o() ? 0.1f : -0.1f)));
         }
-        if (i == 2) {
-            ctb i2 = etb.B0().i(false);
-            TLRPC.TL_theme tL_theme = i2.r;
-            ThemeActivity themeActivity = this.a;
-            if (tL_theme == null) {
-                themeActivity.getMessagesController().J4(i2.b, i2);
-                or7.e().k(or7.v4, i2.b, i2);
-                return;
-            }
-            String str = "https://" + themeActivity.getMessagesController().N2 + "/addtheme/" + i2.r.slug;
-            this.a.showDialog(new jja(this.a.getParentActivity(), null, str, false, str, false, null));
-            return;
+        return Color.HSVToColor(es7.K1, b);
+    }
+
+    public static eg0 c(vu9 vu9Var, int i) {
+        ColorStateList colorStateList = new ColorStateList(new int[][]{StateSet.WILD_CARD}, new int[]{i});
+        vu9 vu9Var2 = new vu9((byte) 1);
+        if (vu9.c == null) {
+            Paint paint = new Paint(1);
+            vu9.c = paint;
+            paint.setColor(-1);
         }
-        if (i == 3) {
-            this.a.w0();
-            return;
-        }
-        if (i == 4) {
-            if (this.a.getParentActivity() != null) {
-                AlertDialog$Builder alertDialog$Builder = new AlertDialog$Builder(this.a.getParentActivity());
-                alertDialog$Builder.a.S = ue6.M0(2131743786, "ThemeResetToDefaultsTitle");
-                alertDialog$Builder.a.U = ue6.M0(2131743787, "ThemeResetToDefaultsText");
-                alertDialog$Builder.j(ue6.M0(2131745832, "Reset"), new ioa(this, (byte) 27));
-                alertDialog$Builder.g(ue6.M0(2131752562, "Cancel"), null);
-                hd hdVar = alertDialog$Builder.a;
-                this.a.showDialog(hdVar);
-                TextView textView = (TextView) hdVar.c(-1);
-                if (textView != null) {
-                    cub.X(textView, etb.q7, null);
-                    return;
+        vu9Var2.b = vu9.c;
+        return new eg0(colorStateList, vu9Var, vu9Var2);
+    }
+
+    /* JADX WARN: Multi-variable type inference failed */
+    public static eg0 d(int i, int i2, float... fArr) {
+        ColorDrawable colorDrawable;
+        ShapeDrawable shapeDrawable;
+        if (i != 0) {
+            int i3 = 0;
+            while (true) {
+                if (i3 >= Math.min(8, fArr.length)) {
+                    colorDrawable = new ColorDrawable(i);
+                    break;
                 }
-                return;
+                if (fArr[i3] > 0.0f) {
+                    ShapeDrawable shapeDrawable2 = new ShapeDrawable(new RoundRectShape(a(fArr), null, null));
+                    shapeDrawable2.getPaint().setColor(i);
+                    colorDrawable = shapeDrawable2;
+                    break;
+                }
+                i3++;
             }
-            return;
+        } else {
+            colorDrawable = null;
         }
-        if (i == 5) {
-            SharedPreferences sharedPreferences = a.b.getSharedPreferences("themeconfig", 0);
-            String str2 = "Blue";
-            String string = sharedPreferences.getString("lastDayTheme", "Blue");
-            if (etb.O0(string) == null || etb.O0(string).o()) {
-                string = "Blue";
+        int i4 = 0;
+        while (true) {
+            if (i4 >= Math.min(8, fArr.length)) {
+                shapeDrawable = new ShapeDrawable(new RectShape());
+                shapeDrawable.getPaint().setColor(-1);
+                break;
             }
-            String str3 = "Dark Blue";
-            String string2 = sharedPreferences.getString("lastDarkTheme", "Dark Blue");
-            if (etb.O0(string2) == null || !etb.O0(string2).o()) {
-                string2 = "Dark Blue";
+            if (fArr[i4] > 0.0f) {
+                shapeDrawable = new ShapeDrawable(new RoundRectShape(a(fArr), null, null));
+                shapeDrawable.getPaint().setColor(-1);
+                break;
             }
-            dtb dtbVar = etb.I;
-            if (!string.equals(string2)) {
-                str3 = string2;
-            } else if (dtbVar.o() || string.equals("Dark Blue") || string.equals("Night")) {
-                str3 = string2;
-                boolean equals = str2.equals(dtbVar.k());
-                dtb O0 = !equals ? etb.O0(str3) : etb.O0(str2);
-                int[] iArr = {(this.a.s.getIconView().getMeasuredWidth() / 2) + r9, (this.a.s.getIconView().getMeasuredHeight() / 2) + r9};
-                this.a.s.getIconView().getLocationInWindow(iArr);
-                int i3 = iArr[0];
-                int i4 = iArr[1];
-                or7.e().k(or7.w4, O0, Boolean.FALSE, iArr, -1, Boolean.valueOf(equals), this.a.s.getIconView());
-                this.a.F0(true);
-                etb.K1(this.a);
-            }
-            str2 = string;
-            boolean equals2 = str2.equals(dtbVar.k());
-            if (!equals2) {
-            }
-            int[] iArr2 = {(this.a.s.getIconView().getMeasuredWidth() / 2) + i3, (this.a.s.getIconView().getMeasuredHeight() / 2) + i4};
-            this.a.s.getIconView().getLocationInWindow(iArr2);
-            int i32 = iArr2[0];
-            int i42 = iArr2[1];
-            or7.e().k(or7.w4, O0, Boolean.FALSE, iArr2, -1, Boolean.valueOf(equals2), this.a.s.getIconView());
-            this.a.F0(true);
-            etb.K1(this.a);
+            i4++;
         }
+        return new eg0(new ColorStateList(new int[][]{StateSet.WILD_CARD}, new int[]{i2}), colorDrawable, shapeDrawable);
+    }
+
+    public static eg0 e(int i, float... fArr) {
+        return d(i, b(i), fArr);
+    }
+
+    public static eg0 f(int i, float... fArr) {
+        return e(xtb.w0(null, i, false), fArr);
     }
 }

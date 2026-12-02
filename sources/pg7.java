@@ -1,218 +1,190 @@
 // default package
 
 import java.util.ArrayList;
-import org.telegram.SQLite.SQLiteDatabase;
-import org.telegram.SQLite.SQLitePreparedStatement;
+import java.util.Arrays;
 import org.telegram.tgnet.TLRPC;
 
-/* compiled from: r8-map-id-f62e236920763c998eb624a0ee24bec0d616b5d14d253ce5ce80e1d3a8d76c43 */
+/* compiled from: r8-map-id-a1fbd2bd6d1f506293aad2a8b3024b9d8b92e90e827b38a0958e3a1a37fff2c9 */
 /* loaded from: classes.dex */
-public final /* synthetic */ class pg7 implements Runnable {
-    public final /* synthetic */ byte a;
-    public final /* synthetic */ vi7 b;
-    public final /* synthetic */ ArrayList c;
-    public final /* synthetic */ boolean d;
+public final class pg7 {
+    public boolean b;
+    public int c;
+    public boolean d;
+    public int e;
+    public int f;
+    public int a = 0;
+    public final int[] g = new int[6];
+    public final int[] h = new int[6];
 
-    public /* synthetic */ pg7(vi7 vi7Var, boolean z, ArrayList arrayList) {
-        this.a = (byte) 2;
-        this.b = vi7Var;
-        this.d = z;
-        this.c = arrayList;
-    }
-
-    /* JADX WARN: Removed duplicated region for block: B:100:0x0067  */
-    /* JADX WARN: Removed duplicated region for block: B:103:? A[RETURN, SYNTHETIC] */
-    @Override // java.lang.Runnable
-    /*
-        Code decompiled incorrectly, please refer to instructions dump.
-    */
-    public final void run() {
-        Exception e;
-        SQLiteDatabase sQLiteDatabase;
-        byte b = this.a;
-        int i = 0;
-        SQLitePreparedStatement sQLitePreparedStatement = null;
-        ArrayList arrayList = this.c;
-        boolean z = this.d;
-        vi7 vi7Var = this.b;
-        switch (b) {
-            case 0:
-                vi7Var.getClass();
-                try {
-                    try {
-                        if (z) {
-                            vi7Var.b.beginTransaction();
-                            SQLitePreparedStatement executeFast = vi7Var.b.executeFast("UPDATE users SET status = ? WHERE uid = ?");
-                            try {
-                                int size = arrayList.size();
-                                for (int i2 = 0; i2 < size; i2++) {
-                                    TLRPC.User user = (TLRPC.User) arrayList.get(i2);
-                                    executeFast.requery();
-                                    TLRPC.UserStatus userStatus = user.status;
-                                    if (userStatus != null) {
-                                        executeFast.bindInteger(1, userStatus.expires);
-                                    } else {
-                                        executeFast.bindInteger(1, 0);
-                                    }
-                                    executeFast.bindLong(2, user.id);
-                                    executeFast.step();
-                                }
-                                executeFast.dispose();
-                                vi7Var.b.commitTransaction();
-                            } catch (Exception e2) {
-                                e = e2;
-                                sQLitePreparedStatement = executeFast;
-                                vi7Var.p(e, true);
-                                SQLiteDatabase sQLiteDatabase2 = vi7Var.b;
-                                if (sQLiteDatabase2 != null) {
-                                    sQLiteDatabase2.commitTransaction();
-                                }
-                                if (sQLitePreparedStatement != null) {
-                                    sQLitePreparedStatement.dispose();
-                                    return;
-                                }
-                                return;
-                            } catch (Throwable th) {
-                                th = th;
-                                sQLitePreparedStatement = executeFast;
-                                SQLiteDatabase sQLiteDatabase3 = vi7Var.b;
-                                if (sQLiteDatabase3 != null) {
-                                    sQLiteDatabase3.commitTransaction();
-                                }
-                                if (sQLitePreparedStatement != null) {
-                                    sQLitePreparedStatement.dispose();
-                                }
-                                throw th;
-                            }
-                        } else {
-                            ArrayList arrayList2 = new ArrayList();
-                            fl6 fl6Var = new fl6();
-                            int size2 = arrayList.size();
-                            for (int i3 = 0; i3 < size2; i3++) {
-                                TLRPC.User user2 = (TLRPC.User) arrayList.get(i3);
-                                arrayList2.add(Long.valueOf(user2.id));
-                                fl6Var.k(user2.id, user2);
-                            }
-                            ArrayList arrayList3 = new ArrayList();
-                            vi7Var.m0(arrayList2, arrayList3, false);
-                            int size3 = arrayList3.size();
-                            while (i < size3) {
-                                TLRPC.User user3 = (TLRPC.User) arrayList3.get(i);
-                                TLRPC.User user4 = (TLRPC.User) fl6Var.f(user3.id);
-                                if (user4 != null) {
-                                    if (user4.first_name == null || user4.last_name == null) {
-                                        TLRPC.UserProfilePhoto userProfilePhoto = user4.photo;
-                                        if (userProfilePhoto != null) {
-                                            user3.photo = userProfilePhoto;
-                                        } else {
-                                            String str = user4.phone;
-                                            if (str != null) {
-                                                user3.phone = str;
-                                            }
-                                        }
-                                    } else {
-                                        if (!rgc.y(user3)) {
-                                            user3.first_name = user4.first_name;
-                                            user3.last_name = user4.last_name;
-                                        }
-                                        user3.username = user4.username;
-                                    }
-                                }
-                                i++;
-                            }
-                            if (!arrayList3.isEmpty()) {
-                                vi7Var.b.beginTransaction();
-                                vi7Var.p1(arrayList3);
-                                vi7Var.b.commitTransaction();
-                            }
-                        }
-                        SQLiteDatabase sQLiteDatabase4 = vi7Var.b;
-                        if (sQLiteDatabase4 != null) {
-                            sQLiteDatabase4.commitTransaction();
-                            return;
-                        }
-                        return;
-                    } catch (Exception e3) {
-                        e = e3;
-                    }
-                } catch (Throwable th2) {
-                    th = th2;
-                }
-                break;
-            case 1:
-                vi7Var.h1(arrayList, z);
-                return;
-            default:
-                try {
-                    if (z) {
-                        try {
-                            vi7Var.b.executeFast("DELETE FROM contacts WHERE 1").stepThis().dispose();
-                        } catch (Exception e4) {
-                            e = e4;
-                            vi7Var.p(e, true);
-                            if (sQLitePreparedStatement != null) {
-                                sQLitePreparedStatement.dispose();
-                            }
-                            sQLiteDatabase = vi7Var.b;
-                            if (sQLiteDatabase == null) {
-                                return;
-                            }
-                            sQLiteDatabase.commitTransaction();
-                            return;
-                        }
-                    }
-                    vi7Var.b.beginTransaction();
-                    SQLitePreparedStatement executeFast2 = vi7Var.b.executeFast("REPLACE INTO contacts VALUES(?, ?)");
-                    while (i < arrayList.size()) {
-                        try {
-                            TLRPC.TL_contact tL_contact = (TLRPC.TL_contact) arrayList.get(i);
-                            executeFast2.requery();
-                            executeFast2.bindLong(1, tL_contact.user_id);
-                            executeFast2.bindInteger(2, tL_contact.mutual ? 1 : 0);
-                            executeFast2.step();
-                            i++;
-                        } catch (Exception e5) {
-                            sQLitePreparedStatement = executeFast2;
-                            e = e5;
-                            vi7Var.p(e, true);
-                            if (sQLitePreparedStatement != null) {
-                            }
-                            sQLiteDatabase = vi7Var.b;
-                            if (sQLiteDatabase == null) {
-                            }
-                            sQLiteDatabase.commitTransaction();
-                            return;
-                        } catch (Throwable th3) {
-                            sQLitePreparedStatement = executeFast2;
-                            th = th3;
-                            if (sQLitePreparedStatement != null) {
-                                sQLitePreparedStatement.dispose();
-                            }
-                            SQLiteDatabase sQLiteDatabase5 = vi7Var.b;
-                            if (sQLiteDatabase5 != null) {
-                                sQLiteDatabase5.commitTransaction();
-                            }
-                            throw th;
-                        }
-                    }
-                    executeFast2.dispose();
-                    vi7Var.b.commitTransaction();
-                    sQLiteDatabase = vi7Var.b;
-                    if (sQLiteDatabase == null) {
-                        return;
-                    }
-                    sQLiteDatabase.commitTransaction();
-                    return;
-                } catch (Throwable th4) {
-                    th = th4;
-                }
+    public static pg7 a(TLRPC.EmojiStatus emojiStatus) {
+        if (!(emojiStatus instanceof TLRPC.TL_emojiStatusCollectible)) {
+            return null;
         }
+        TLRPC.TL_emojiStatusCollectible tL_emojiStatusCollectible = (TLRPC.TL_emojiStatusCollectible) emojiStatus;
+        pg7 pg7Var = new pg7();
+        pg7Var.c = -1;
+        pg7Var.d = true;
+        int i = tL_emojiStatusCollectible.edge_color | (-16777216);
+        int[] iArr = pg7Var.g;
+        iArr[0] = i;
+        int i2 = tL_emojiStatusCollectible.center_color | (-16777216);
+        iArr[1] = i2;
+        iArr[2] = i;
+        iArr[3] = i2;
+        int i3 = tL_emojiStatusCollectible.text_color | (-16777216);
+        iArr[4] = i3;
+        iArr[5] = i3;
+        System.arraycopy(iArr, 0, pg7Var.h, 0, 6);
+        pg7Var.a = tL_emojiStatusCollectible.pattern_color | (-16777216);
+        return pg7Var;
     }
 
-    public /* synthetic */ pg7(vi7 vi7Var, ArrayList arrayList, boolean z, byte b) {
-        this.a = b;
-        this.b = vi7Var;
-        this.c = arrayList;
-        this.d = z;
+    public static pg7 b(TLRPC.TL_help_peerColorOption tL_help_peerColorOption) {
+        if (tL_help_peerColorOption == null) {
+            return null;
+        }
+        pg7 pg7Var = new pg7();
+        pg7Var.c = tL_help_peerColorOption.color_id;
+        pg7Var.d = tL_help_peerColorOption.hidden;
+        int i = tL_help_peerColorOption.flags;
+        if ((i & 8) != 0) {
+            pg7Var.e = tL_help_peerColorOption.channel_min_level;
+        }
+        if ((i & 16) != 0) {
+            pg7Var.f = tL_help_peerColorOption.group_min_level;
+        }
+        System.arraycopy(p(tL_help_peerColorOption.colors), 0, pg7Var.g, 0, 6);
+        System.arraycopy(p(tL_help_peerColorOption.dark_colors), 0, pg7Var.h, 0, 6);
+        return pg7Var;
+    }
+
+    public static int[] p(TLRPC.help_PeerColorSet help_peercolorset) {
+        ArrayList<Integer> arrayList;
+        int[] iArr = new int[6];
+        iArr[0] = 0;
+        iArr[1] = 0;
+        iArr[2] = 0;
+        iArr[3] = 0;
+        iArr[4] = 0;
+        iArr[5] = 0;
+        if (help_peercolorset instanceof TLRPC.TL_help_peerColorSet) {
+            arrayList = ((TLRPC.TL_help_peerColorSet) help_peercolorset).colors;
+        } else if (help_peercolorset instanceof TLRPC.TL_help_peerColorProfileSet) {
+            TLRPC.TL_help_peerColorProfileSet tL_help_peerColorProfileSet = (TLRPC.TL_help_peerColorProfileSet) help_peercolorset;
+            ArrayList<Integer> arrayList2 = tL_help_peerColorProfileSet.palette_colors;
+            ArrayList<Integer> arrayList3 = tL_help_peerColorProfileSet.bg_colors;
+            ArrayList<Integer> arrayList4 = tL_help_peerColorProfileSet.story_colors;
+            ArrayList<Integer> arrayList5 = new ArrayList<>();
+            if (arrayList2 != null) {
+                for (int i = 0; i < Math.min(2, arrayList2.size()); i++) {
+                    arrayList5.add(arrayList2.get(i));
+                }
+            }
+            if (arrayList3 != null) {
+                for (int i2 = 0; i2 < Math.min(2, arrayList3.size()); i2++) {
+                    arrayList5.add(arrayList3.get(i2));
+                }
+            }
+            if (arrayList4 != null) {
+                for (int i3 = 0; i3 < Math.min(2, arrayList4.size()); i3++) {
+                    arrayList5.add(arrayList4.get(i3));
+                }
+            }
+            arrayList = arrayList5;
+        } else {
+            arrayList = null;
+        }
+        if (arrayList != null) {
+            if (arrayList.size() > 0) {
+                Arrays.fill(iArr, arrayList.get(0).intValue() | (-16777216));
+            }
+            for (int i4 = 0; i4 < Math.min(6, arrayList.size()); i4++) {
+                iArr[i4] = arrayList.get(i4).intValue() | (-16777216);
+            }
+        }
+        return iArr;
+    }
+
+    public final int c(boolean z) {
+        return o(z) ? j(z) : h(z);
+    }
+
+    public final int d(boolean z) {
+        if (o(z)) {
+            return (z ? this.h : this.g)[3];
+        }
+        return h(z);
+    }
+
+    public final int e(int i, stb stbVar) {
+        int i2;
+        if (i < 0 || i > 5) {
+            return 0;
+        }
+        if (!this.b || (i2 = this.c) < 0 || i2 >= 7) {
+            return (stbVar != null ? stbVar.b() : xtb.I.o() ? this.h : this.g)[i];
+        }
+        return xtb.v0(xtb.r8[i2], stbVar);
+    }
+
+    public final int f() {
+        return (xtb.I.o() ? this.h : this.g)[0];
+    }
+
+    public final int g() {
+        return (xtb.I.o() ? this.h : this.g)[1];
+    }
+
+    public final int h(boolean z) {
+        return (z ? this.h : this.g)[1];
+    }
+
+    public final int i() {
+        return (xtb.I.o() ? this.h : this.g)[2];
+    }
+
+    public final int j(boolean z) {
+        return (z ? this.h : this.g)[2];
+    }
+
+    public final int k() {
+        return (xtb.I.o() ? this.h : this.g)[4];
+    }
+
+    public final int l(boolean z) {
+        return z ? this.f : this.e;
+    }
+
+    public final int m(boolean z) {
+        if (o(z)) {
+            return (z ? this.h : this.g)[4];
+        }
+        return j(z);
+    }
+
+    public final int n(boolean z) {
+        boolean o = o(z);
+        int[] iArr = this.g;
+        int[] iArr2 = this.h;
+        if (o) {
+            if (z) {
+                iArr = iArr2;
+            }
+            return iArr[5];
+        }
+        if (z) {
+            iArr = iArr2;
+        }
+        return iArr[3];
+    }
+
+    public final boolean o(boolean z) {
+        int[] iArr = this.g;
+        int[] iArr2 = this.h;
+        int i = (z ? iArr2 : iArr)[5];
+        if (z) {
+            iArr = iArr2;
+        }
+        return i != iArr[0];
     }
 }

@@ -1,75 +1,47 @@
 // default package
 
-import android.hardware.Sensor;
-import android.hardware.SensorEvent;
-import android.hardware.SensorEventListener;
-import android.hardware.SensorManager;
-import org.json.JSONObject;
+import android.content.Context;
+import android.graphics.Canvas;
+import android.view.View;
+import android.widget.LinearLayout;
+import android.widget.TextView;
+import org.telegram.tgnet.TLObject;
 
-/* compiled from: r8-map-id-f62e236920763c998eb624a0ee24bec0d616b5d14d253ce5ce80e1d3a8d76c43 */
+/* compiled from: r8-map-id-a1fbd2bd6d1f506293aad2a8b3024b9d8b92e90e827b38a0958e3a1a37fff2c9 */
 /* loaded from: classes3.dex */
-public final class fs0 implements SensorEventListener {
-    public long a;
-    public float[] b;
-    public float[] c;
-    public final /* synthetic */ is0 d;
+public final class fs0 extends LinearLayout {
+    public final TextView a;
+    public final TextView b;
+    public boolean c;
 
-    public fs0(is0 is0Var) {
-        this.d = is0Var;
+    public fs0(Context context) {
+        super(context);
+        setPadding(ol.M(22.0f), 0, ol.M(22.0f), 0);
+        setOrientation(1);
+        TextView textView = new TextView(context);
+        this.a = textView;
+        textView.setTextSize(1, 16.0f);
+        vub.X(textView, xtb.j5, null);
+        textView.setGravity(pf6.a0 ? 5 : 3);
+        addView(textView, tye.t(-1, -2, 51, 0, 7, 0, 0));
+        TextView textView2 = new TextView(context);
+        this.b = textView2;
+        textView2.setTextSize(1, 13.0f);
+        vub.X(textView2, xtb.q5, null);
+        textView2.setGravity(pf6.a0 ? 5 : 3);
+        addView(textView2, tye.t(-1, -2, 51, 0, 4, 0, 0));
     }
 
-    public final void a() {
-        if (this.b == null || this.c == null) {
-            return;
-        }
-        is0 is0Var = this.d;
-        if (is0Var.k != null) {
-            this.a = System.currentTimeMillis();
-            float[] fArr = new float[9];
-            if (SensorManager.getRotationMatrix(fArr, new float[9], this.b, this.c)) {
-                SensorManager.getOrientation(fArr, new float[3]);
-                try {
-                    JSONObject jSONObject = new JSONObject();
-                    jSONObject.put("absolute", true);
-                    jSONObject.put("alpha", -r7[0]);
-                    jSONObject.put("beta", -r7[1]);
-                    jSONObject.put("gamma", r7[2]);
-                    is0Var.k.c("window.Telegram.WebView.receiveEvent('device_orientation_changed', " + jSONObject + ");");
-                } catch (Exception unused) {
-                }
-            }
+    @Override // android.widget.LinearLayout, android.view.View
+    public final void onDraw(Canvas canvas) {
+        super.onDraw(canvas);
+        if (this.c) {
+            canvas.drawRect(getPaddingLeft(), getHeight() - 1, getWidth(), getHeight(), xtb.j0);
         }
     }
 
-    @Override // android.hardware.SensorEventListener
-    public final void onSensorChanged(SensorEvent sensorEvent) {
-        is0 is0Var = this.d;
-        rz rzVar = is0Var.q;
-        if (rzVar != null) {
-            gl.r(rzVar);
-            is0Var.q = null;
-        }
-        if (is0Var.l || is0Var.k == null) {
-            return;
-        }
-        long currentTimeMillis = System.currentTimeMillis() - this.a;
-        if (sensorEvent.sensor.getType() == 1) {
-            this.b = sensorEvent.values;
-        }
-        if (sensorEvent.sensor.getType() == 2) {
-            this.c = sensorEvent.values;
-        }
-        long j = is0Var.h;
-        if (currentTimeMillis >= j) {
-            a();
-            return;
-        }
-        rz rzVar2 = new rz(this, (byte) 29);
-        is0Var.q = rzVar2;
-        gl.e3(rzVar2, j - currentTimeMillis);
-    }
-
-    @Override // android.hardware.SensorEventListener
-    public final void onAccuracyChanged(Sensor sensor, int i) {
+    @Override // android.widget.LinearLayout, android.view.View
+    public final void onMeasure(int i, int i2) {
+        super.onMeasure(View.MeasureSpec.makeMeasureSpec(View.MeasureSpec.getSize(i), TLObject.FLAG_30), View.MeasureSpec.makeMeasureSpec(ol.M(56.0f), TLObject.FLAG_30));
     }
 }

@@ -1,10 +1,38 @@
 // default package
 
-/* compiled from: r8-map-id-f62e236920763c998eb624a0ee24bec0d616b5d14d253ce5ce80e1d3a8d76c43 */
+/* compiled from: r8-map-id-a1fbd2bd6d1f506293aad2a8b3024b9d8b92e90e827b38a0958e3a1a37fff2c9 */
 /* loaded from: classes.dex */
-public final class j40 extends i33 {
-    public static final int[] e = {5512, 11025, 22050, 44100};
-    public boolean b;
-    public boolean c;
-    public int d;
+public final /* synthetic */ class j40 implements Runnable {
+    public final /* synthetic */ byte a;
+    public final /* synthetic */ aj2 b;
+    public final /* synthetic */ kj5 c;
+
+    public /* synthetic */ j40(aj2 aj2Var, kj5 kj5Var, byte b) {
+        this.a = b;
+        this.b = aj2Var;
+        this.c = kj5Var;
+    }
+
+    @Override // java.lang.Runnable
+    public final void run() {
+        byte b = this.a;
+        kj5 kj5Var = this.c;
+        aj2 aj2Var = this.b;
+        switch (b) {
+            case 0:
+                l40 l40Var = (l40) aj2Var.c;
+                String str = hic.a;
+                dc3 dc3Var = ((o84) l40Var).a.s;
+                bk U = dc3Var.U();
+                dc3Var.V(U, 1032, new cc3(U, kj5Var, (byte) 7));
+                break;
+            default:
+                l40 l40Var2 = (l40) aj2Var.c;
+                String str2 = hic.a;
+                dc3 dc3Var2 = ((o84) l40Var2).a.s;
+                bk U2 = dc3Var2.U();
+                dc3Var2.V(U2, 1031, new zb3(U2, kj5Var, (byte) 20));
+                break;
+        }
+    }
 }

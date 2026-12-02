@@ -1,125 +1,33 @@
 // default package
 
-/* compiled from: r8-map-id-f62e236920763c998eb624a0ee24bec0d616b5d14d253ce5ce80e1d3a8d76c43 */
+import java.nio.ByteBuffer;
+import java.nio.ByteOrder;
+import java.util.ArrayList;
+
+/* compiled from: r8-map-id-a1fbd2bd6d1f506293aad2a8b3024b9d8b92e90e827b38a0958e3a1a37fff2c9 */
 /* loaded from: classes.dex */
 public abstract class y1f {
-    public static String a(int i, int i2, String str) {
-        if (i < 0) {
-            return c5f.a("%s (%s) must not be negative", str, Integer.valueOf(i));
-        }
-        if (i2 >= 0) {
-            return c5f.a("%s (%s) must not be greater than size (%s)", str, Integer.valueOf(i), Integer.valueOf(i2));
-        }
-        te6.i(nm9.j(i2, "negative size: "));
-        return null;
+    public static ArrayList a(byte[] bArr) {
+        ArrayList arrayList = new ArrayList(3);
+        arrayList.add(bArr);
+        arrayList.add(ByteBuffer.allocate(8).order(ByteOrder.nativeOrder()).putLong(((((bArr[11] & 255) << 8) | (bArr[10] & 255)) * 1000000000) / 48000).array());
+        arrayList.add(ByteBuffer.allocate(8).order(ByteOrder.nativeOrder()).putLong(80000000L).array());
+        return arrayList;
     }
 
-    public static void b(int i, int i2, String str, boolean z) {
-        if (z) {
-            return;
-        }
-        te6.i(c5f.a(str, Integer.valueOf(i), Integer.valueOf(i2)));
-    }
-
-    public static void c(int i, String str, boolean z) {
-        if (z) {
-            return;
-        }
-        te6.i(c5f.a(str, Integer.valueOf(i)));
-    }
-
-    public static void d(long j, String str, boolean z) {
-        if (z) {
-            return;
-        }
-        te6.i(c5f.a(str, Long.valueOf(j)));
-    }
-
-    public static void e(String str, boolean z) {
-        if (z) {
-            return;
-        }
-        te6.i(str);
-    }
-
-    public static void f(boolean z) {
-        if (z) {
-            return;
-        }
-        af8.d();
-    }
-
-    public static void g(boolean z, String str, long j, long j2) {
-        if (z) {
-            return;
-        }
-        te6.i(c5f.a(str, Long.valueOf(j), Long.valueOf(j2)));
-    }
-
-    public static void h(boolean z, String str, Comparable comparable) {
-        if (z) {
-            return;
-        }
-        te6.i(c5f.a(str, comparable));
-    }
-
-    public static void i(boolean z, String str, Object obj, Comparable comparable) {
-        if (z) {
-            return;
-        }
-        te6.i(c5f.a(str, obj, comparable));
-    }
-
-    public static void j(int i, int i2) {
-        String a;
-        if (i < 0 || i >= i2) {
-            if (i < 0) {
-                a = c5f.a("%s (%s) must not be negative", "index", Integer.valueOf(i));
-            } else {
-                if (i2 < 0) {
-                    te6.i(nm9.j(i2, "negative size: "));
-                    return;
-                }
-                a = c5f.a("%s (%s) must be less than size (%s)", "index", Integer.valueOf(i), Integer.valueOf(i2));
+    public static long b(byte b, byte b2) {
+        int i;
+        int i2 = b & 255;
+        int i3 = b & 3;
+        if (i3 != 0) {
+            i = 2;
+            if (i3 != 1 && i3 != 2) {
+                i = b2 & 63;
             }
-            throw new IndexOutOfBoundsException(a);
+        } else {
+            i = 1;
         }
-    }
-
-    public static void k(Object obj) {
-        obj.getClass();
-    }
-
-    public static void l(Object obj, String str) {
-        if (obj != null) {
-            return;
-        }
-        u5d.j(str);
-    }
-
-    public static void m(int i, int i2) {
-        if (i < 0 || i > i2) {
-            dt3.g(a(i, i2, "index"));
-        }
-    }
-
-    public static void n(int i, int i2, int i3) {
-        if (i < 0 || i2 < i || i2 > i3) {
-            throw new IndexOutOfBoundsException((i < 0 || i > i3) ? a(i, i3, "start index") : (i2 < 0 || i2 > i3) ? a(i2, i3, "end index") : c5f.a("end index (%s) must not be less than start index (%s)", Integer.valueOf(i2), Integer.valueOf(i)));
-        }
-    }
-
-    public static void o(String str, boolean z) {
-        if (z) {
-            return;
-        }
-        rmb.g(str);
-    }
-
-    public static void p(boolean z) {
-        if (z) {
-            return;
-        }
-        rmb.c();
+        int i4 = i2 >> 3;
+        return i * (i4 >= 16 ? 2500 << r5 : i4 >= 12 ? 10000 << (i4 & 1) : (i4 & 3) == 3 ? 60000 : 10000 << r5);
     }
 }

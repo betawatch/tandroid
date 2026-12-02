@@ -1,13 +1,24 @@
 // default package
 
-/* compiled from: r8-map-id-f62e236920763c998eb624a0ee24bec0d616b5d14d253ce5ce80e1d3a8d76c43 */
-/* loaded from: classes2.dex */
-public interface kn2 {
-    void a(boolean z);
+import java.util.Arrays;
+import java.util.Collections;
+import java.util.List;
 
-    void b();
+/* compiled from: r8-map-id-a1fbd2bd6d1f506293aad2a8b3024b9d8b92e90e827b38a0958e3a1a37fff2c9 */
+/* loaded from: classes.dex */
+public abstract class kn2 {
+    public static List a(Object obj) {
+        List singletonList = Collections.singletonList(obj);
+        singletonList.getClass();
+        return singletonList;
+    }
 
-    void c(int i, int i2, boolean z);
-
-    int d(int i);
+    public static List b(Object... objArr) {
+        if (objArr.length <= 0) {
+            return a54.a;
+        }
+        List asList = Arrays.asList(objArr);
+        asList.getClass();
+        return asList;
+    }
 }

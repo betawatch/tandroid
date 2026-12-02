@@ -1,42 +1,54 @@
 // default package
 
-import j$.util.Objects;
 import java.util.Arrays;
 
-/* compiled from: r8-map-id-f62e236920763c998eb624a0ee24bec0d616b5d14d253ce5ce80e1d3a8d76c43 */
+/* compiled from: r8-map-id-a1fbd2bd6d1f506293aad2a8b3024b9d8b92e90e827b38a0958e3a1a37fff2c9 */
 /* loaded from: classes.dex */
-public final class cx4 extends wo5 {
-    public final String b;
+public final class cx4 {
+    public final byte a;
+    public final int b;
     public final String c;
-    public final String d;
-    public final byte[] e;
+    public final ew4 d;
+    public ew4[] e;
+    public int f;
+    public int g = -1;
 
-    public cx4(String str, byte[] bArr, String str2, String str3) {
-        super("GEOB");
-        this.b = str;
-        this.c = str2;
-        this.d = str3;
-        this.e = bArr;
+    /* JADX WARN: Multi-variable type inference failed */
+    public cx4(int i, int i2, String str, ew4 ew4Var, int i3) {
+        this.a = i;
+        this.b = i2;
+        this.c = str;
+        this.d = ew4Var;
+        this.e = new ew4[Math.max(1, i3)];
     }
 
-    public final boolean equals(Object obj) {
-        if (this == obj) {
-            return true;
+    public final void a(ew4 ew4Var) {
+        if (ew4Var.c && this.g < 0) {
+            this.g = this.f;
         }
-        if (obj == null || cx4.class != obj.getClass()) {
-            return false;
+        int i = this.f;
+        ew4[] ew4VarArr = this.e;
+        if (i == ew4VarArr.length) {
+            ew4VarArr = (ew4[]) Arrays.copyOf(ew4VarArr, i << 1);
+            this.e = ew4VarArr;
         }
-        cx4 cx4Var = (cx4) obj;
-        return Objects.equals(this.b, cx4Var.b) && this.c.equals(cx4Var.c) && this.d.equals(cx4Var.d) && Arrays.equals(this.e, cx4Var.e);
+        int i2 = this.f;
+        this.f = i2 + 1;
+        ew4VarArr[i2] = ew4Var;
     }
 
-    public final int hashCode() {
-        String str = this.b;
-        return Arrays.hashCode(this.e) + et2.j(et2.j((527 + (str != null ? str.hashCode() : 0)) * 31, 31, this.c), 31, this.d);
-    }
-
-    @Override // wo5
-    public final String toString() {
-        return this.a + ": mimeType=" + this.b + ", filename=" + this.c + ", description=" + this.d;
+    public final bw4 b(boolean z) {
+        ew4[] ew4VarArr;
+        int i;
+        int i2;
+        if (!z || (i = this.g) <= 0 || i >= (i2 = this.f)) {
+            int i3 = this.f;
+            ew4[] ew4VarArr2 = this.e;
+            ew4VarArr = i3 == ew4VarArr2.length ? ew4VarArr2 : (ew4[]) Arrays.copyOf(ew4VarArr2, i3);
+        } else {
+            ew4[] ew4VarArr3 = this.e;
+            ew4VarArr = ex4.e(ew4VarArr3, i, ew4VarArr3, i, i2);
+        }
+        return new bw4(this.a, this.b, this.c, this.d, ew4VarArr);
     }
 }

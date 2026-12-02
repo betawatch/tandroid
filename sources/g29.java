@@ -1,13 +1,53 @@
 // default package
 
-import android.graphics.Canvas;
+import java.util.Locale;
 
-/* compiled from: r8-map-id-f62e236920763c998eb624a0ee24bec0d616b5d14d253ce5ce80e1d3a8d76c43 */
+/* compiled from: r8-map-id-a1fbd2bd6d1f506293aad2a8b3024b9d8b92e90e827b38a0958e3a1a37fff2c9 */
 /* loaded from: classes2.dex */
-public final class g29 extends i3a {
-    @Override // i3a, android.view.ViewGroup, android.view.View
-    public final void dispatchDraw(Canvas canvas) {
-        super.dispatchDraw(canvas);
-        invalidate();
+public final /* synthetic */ class g29 implements bv7, dv7 {
+    public final /* synthetic */ byte a;
+    public final /* synthetic */ l29 b;
+
+    public /* synthetic */ g29(l29 l29Var, byte b) {
+        this.a = b;
+        this.b = l29Var;
+    }
+
+    @Override // bv7
+    public final String c(int i) {
+        byte b = this.a;
+        l29 l29Var = this.b;
+        switch (b) {
+            case 0:
+                return l29Var.P ? pf6.a0("MilesShort", null, 2131748170, Integer.valueOf(i)) : pf6.a0("KMetersShort", null, 2131748807, Integer.valueOf(i));
+            default:
+                if (!l29Var.P) {
+                    if (i == 1) {
+                        return pf6.a0("MetersShort", null, 2131748185, 50);
+                    }
+                    if (i > 1) {
+                        i--;
+                    }
+                    return pf6.a0("MetersShort", null, 2131748185, Integer.valueOf(i * 100));
+                }
+                if (i == 1) {
+                    return pf6.a0("FootsShort", null, 2131750553, Integer.valueOf(es7.Y3));
+                }
+                if (i > 1) {
+                    i--;
+                }
+                Locale locale = Locale.US;
+                return dn9.k(i, ".");
+        }
+    }
+
+    @Override // dv7
+    public final void e(fv7 fv7Var, int i) {
+        l29 l29Var = this.b;
+        try {
+            l29Var.performHapticFeedback(3, 2);
+        } catch (Exception unused) {
+        }
+        l29Var.c(true);
     }
 }

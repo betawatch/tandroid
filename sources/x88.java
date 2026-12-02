@@ -1,38 +1,19 @@
 // default package
 
-import org.webrtc.NativeLifecycleLock;
-import org.webrtc.PeerConnection;
-import org.webrtc.SdpObserver;
-import org.webrtc.SessionDescription;
+/* compiled from: r8-map-id-a1fbd2bd6d1f506293aad2a8b3024b9d8b92e90e827b38a0958e3a1a37fff2c9 */
+/* loaded from: classes2.dex */
+public final class x88 extends o6a {
+    public final /* synthetic */ a98 e;
 
-/* compiled from: r8-map-id-f62e236920763c998eb624a0ee24bec0d616b5d14d253ce5ce80e1d3a8d76c43 */
-/* loaded from: classes3.dex */
-public final /* synthetic */ class x88 implements NativeLifecycleLock.NativeRunnable {
-    public final /* synthetic */ byte a;
-    public final /* synthetic */ PeerConnection b;
-    public final /* synthetic */ SdpObserver c;
-    public final /* synthetic */ SessionDescription d;
-
-    public /* synthetic */ x88(PeerConnection peerConnection, SdpObserver sdpObserver, SessionDescription sessionDescription, byte b) {
-        this.a = b;
-        this.b = peerConnection;
-        this.c = sdpObserver;
-        this.d = sessionDescription;
+    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
+    public x88(a98 a98Var, w88 w88Var) {
+        super(w88Var);
+        this.e = a98Var;
     }
 
-    @Override // org.webrtc.NativeLifecycleLock.NativeRunnable
-    public final void run() {
-        byte b = this.a;
-        SessionDescription sessionDescription = this.d;
-        SdpObserver sdpObserver = this.c;
-        PeerConnection peerConnection = this.b;
-        switch (b) {
-            case 0:
-                peerConnection.lambda$setLocalDescription$7(sdpObserver, sessionDescription);
-                break;
-            default:
-                peerConnection.lambda$setRemoteDescription$8(sdpObserver, sessionDescription);
-                break;
-        }
+    @Override // o6a, android.widget.PopupWindow
+    public final void dismiss() {
+        super.dismiss();
+        this.e.p0 = null;
     }
 }

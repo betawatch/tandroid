@@ -1,36 +1,91 @@
 // default package
 
-import java.nio.ByteBuffer;
-import java.nio.charset.Charset;
+import android.content.Context;
+import android.graphics.Matrix;
+import android.os.SystemClock;
+import android.view.TextureView;
+import android.view.View;
+import org.telegram.ui.Components.r;
 
-/* compiled from: r8-map-id-f62e236920763c998eb624a0ee24bec0d616b5d14d253ce5ce80e1d3a8d76c43 */
-/* loaded from: classes.dex */
-public abstract class pu5 {
-    public static final Charset a;
-    public static final byte[] b;
+/* compiled from: r8-map-id-a1fbd2bd6d1f506293aad2a8b3024b9d8b92e90e827b38a0958e3a1a37fff2c9 */
+/* loaded from: classes2.dex */
+public final class pu5 extends TextureView {
+    public final /* synthetic */ byte a;
+    public final /* synthetic */ Object b;
 
-    static {
-        Charset.forName("US-ASCII");
-        a = Charset.forName("UTF-8");
-        Charset.forName("ISO-8859-1");
-        byte[] bArr = new byte[0];
-        b = bArr;
-        ByteBuffer.wrap(bArr);
-        try {
-            new wl2(bArr, 0, 0, false).e(0);
-        } catch (bv5 e) {
-            throw new IllegalArgumentException(e);
+    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
+    public /* synthetic */ pu5(byte b, Context context, Object obj) {
+        super(context);
+        this.a = b;
+        this.b = obj;
+    }
+
+    @Override // android.view.View
+    public final void invalidate() {
+        su9 su9Var;
+        switch (this.a) {
+            case 0:
+                r rVar = (r) this.b;
+                if (!rVar.K0 && (su9Var = rVar.S) != null && su9Var.a == 3) {
+                    rVar.K0 = true;
+                    try {
+                        rVar.I0 = SystemClock.elapsedRealtimeNanos();
+                        rVar.B();
+                    } finally {
+                        rVar.K0 = false;
+                    }
+                }
+                super.invalidate();
+                return;
+            default:
+                super.invalidate();
+                return;
         }
     }
 
-    public static void a(Object obj, String str) {
-        if (obj != null) {
-            return;
+    @Override // android.view.View
+    public final void onMeasure(int i, int i2) {
+        switch (this.a) {
+            case 1:
+                View.MeasureSpec.getSize(i);
+                super.onMeasure(i, i2);
+                break;
+            case 2:
+                eva evaVar = (eva) this.b;
+                setMeasuredDimension(evaVar.g, evaVar.h);
+                break;
+            default:
+                super.onMeasure(i, i2);
+                break;
         }
-        u5d.j(str);
     }
 
-    public static int b(long j) {
-        return (int) (j ^ (j >>> 32));
+    @Override // android.view.TextureView
+    public final void setTransform(Matrix matrix) {
+        switch (this.a) {
+            case 1:
+                super.setTransform(matrix);
+                mi4 mi4Var = ((ce8) this.b).m0;
+                if (mi4Var != null) {
+                    int width = getWidth();
+                    int height = getHeight();
+                    vm0 vm0Var = mi4Var.J;
+                    if (vm0Var != null) {
+                        Matrix matrix2 = vm0Var.v;
+                        matrix.invert(matrix2);
+                        float f = width;
+                        float f2 = height;
+                        matrix2.preScale(f, f2);
+                        matrix2.postScale(1.0f / f, 1.0f / f2);
+                        vm0Var.c(matrix2);
+                        mi4Var.b(false, false, false);
+                        break;
+                    }
+                }
+                break;
+            default:
+                super.setTransform(matrix);
+                break;
+        }
     }
 }

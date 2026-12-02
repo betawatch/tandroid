@@ -1,35 +1,26 @@
 // default package
 
-/* compiled from: r8-map-id-f62e236920763c998eb624a0ee24bec0d616b5d14d253ce5ce80e1d3a8d76c43 */
+import java.util.ArrayDeque;
+
+/* compiled from: r8-map-id-a1fbd2bd6d1f506293aad2a8b3024b9d8b92e90e827b38a0958e3a1a37fff2c9 */
 /* loaded from: classes.dex */
 public final class pu2 {
-    public String a;
+    public final Object a;
+    public final tz0 b;
+    public vea d;
+    public fl8 e;
+    public boolean f;
+    public xxb h;
+    public d8c i;
+    public final ArrayDeque c = new ArrayDeque();
+    public fl8 g = fl8.b;
 
-    public /* synthetic */ pu2(String str) {
-        this.a = str;
-    }
-
-    public static pu2 a(n28 n28Var) {
-        String str;
-        n28Var.O(2);
-        int A = n28Var.A();
-        int i = A >> 1;
-        int A2 = ((A & 1) << 5) | ((n28Var.A() >> 3) & 31);
-        if (i == 4 || i == 5 || i == 7 || i == 8) {
-            str = "dvhe";
-        } else if (i == 9) {
-            str = "dvav";
-        } else {
-            if (i != 10) {
-                return null;
-            }
-            str = "dav1";
-        }
-        StringBuilder sb = new StringBuilder(str);
-        sb.append(i < 10 ? ".0" : ".");
-        sb.append(i);
-        sb.append(A2 < 10 ? ".0" : ".");
-        sb.append(A2);
-        return new pu2(sb.toString());
+    public pu2(Object obj, tz0 tz0Var, vea veaVar, fl8 fl8Var, xxb xxbVar, d8c d8cVar) {
+        this.a = obj;
+        this.b = tz0Var;
+        this.d = veaVar;
+        this.e = fl8Var;
+        this.h = xxbVar;
+        this.i = d8cVar;
     }
 }

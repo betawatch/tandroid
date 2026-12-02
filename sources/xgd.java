@@ -1,166 +1,67 @@
 // default package
 
-import android.os.Bundle;
 import android.os.Parcel;
+import android.os.Parcelable;
+import java.util.Arrays;
+import java.util.Locale;
 
-/* compiled from: r8-map-id-f62e236920763c998eb624a0ee24bec0d616b5d14d253ce5ce80e1d3a8d76c43 */
+/* compiled from: r8-map-id-a1fbd2bd6d1f506293aad2a8b3024b9d8b92e90e827b38a0958e3a1a37fff2c9 */
 /* loaded from: classes.dex */
-public abstract class xgd extends n9d {
-    public final /* synthetic */ byte b;
+public final class xgd extends c4 {
+    public static final Parcelable.Creator<xgd> CREATOR = new egd(10);
+    public double a;
+    public boolean b;
+    public int c;
+    public is d;
+    public int e;
+    public nld f;
+    public double h;
 
-    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
-    public xgd(byte b) {
-        super("com.google.android.gms.cast.internal.IBundleCallback", (byte) 4);
-        this.b = b;
-        switch (b) {
-            case 1:
-                super("com.google.android.gms.cast.internal.ICastDeviceControllerListener", (byte) 4);
-                break;
-            default:
-                break;
+    public final boolean equals(Object obj) {
+        if (obj == this) {
+            return true;
         }
-    }
-
-    public abstract void T(vr vrVar, String str, String str2, boolean z);
-
-    public abstract void U(Bundle bundle);
-
-    public abstract void V(int i);
-
-    public abstract void W(int i);
-
-    public abstract void X(int i);
-
-    public abstract void Y(mfd mfdVar);
-
-    public abstract void Z(int i);
-
-    public void a0(String str, byte[] bArr) {
-        lpd.H.b("IGNORING: Receive (type=binary, ns=%s) <%d bytes>", str, Integer.valueOf(bArr.length));
-    }
-
-    public abstract void c0(yfd yfdVar);
-
-    @Override // n9d
-    public final boolean d(int i, Parcel parcel, Parcel parcel2) {
-        switch (this.b) {
-            case 0:
-                if (i == 1) {
-                    Bundle bundle = (Bundle) tqd.a(parcel, Bundle.CREATOR);
-                    tqd.b(parcel);
-                    U(bundle);
-                    break;
-                }
-                break;
-            default:
-                switch (i) {
-                    case 1:
-                        int readInt = parcel.readInt();
-                        tqd.b(parcel);
-                        d0(readInt);
-                        break;
-                    case 2:
-                        vr vrVar = (vr) tqd.a(parcel, vr.CREATOR);
-                        String readString = parcel.readString();
-                        String readString2 = parcel.readString();
-                        boolean z = parcel.readInt() != 0;
-                        tqd.b(parcel);
-                        T(vrVar, readString, readString2, z);
-                        break;
-                    case 3:
-                        int readInt2 = parcel.readInt();
-                        tqd.b(parcel);
-                        V(readInt2);
-                        break;
-                    case 4:
-                        parcel.readString();
-                        parcel.readDouble();
-                        int i2 = tqd.a;
-                        parcel.readInt();
-                        tqd.b(parcel);
-                        g0();
-                        break;
-                    case 5:
-                        String readString3 = parcel.readString();
-                        String readString4 = parcel.readString();
-                        tqd.b(parcel);
-                        i0(readString3, readString4);
-                        break;
-                    case 6:
-                        String readString5 = parcel.readString();
-                        byte[] createByteArray = parcel.createByteArray();
-                        tqd.b(parcel);
-                        a0(readString5, createByteArray);
-                        break;
-                    case 7:
-                        int readInt3 = parcel.readInt();
-                        tqd.b(parcel);
-                        X(readInt3);
-                        break;
-                    case 8:
-                        int readInt4 = parcel.readInt();
-                        tqd.b(parcel);
-                        Z(readInt4);
-                        break;
-                    case 9:
-                        int readInt5 = parcel.readInt();
-                        tqd.b(parcel);
-                        W(readInt5);
-                        break;
-                    case 10:
-                        parcel.readString();
-                        long readLong = parcel.readLong();
-                        int readInt6 = parcel.readInt();
-                        tqd.b(parcel);
-                        f0(readInt6, readLong);
-                        break;
-                    case 11:
-                        parcel.readString();
-                        long readLong2 = parcel.readLong();
-                        tqd.b(parcel);
-                        e0(readLong2);
-                        break;
-                    case 12:
-                        mfd mfdVar = (mfd) tqd.a(parcel, mfd.CREATOR);
-                        tqd.b(parcel);
-                        Y(mfdVar);
-                        break;
-                    case 13:
-                        yfd yfdVar = (yfd) tqd.a(parcel, yfd.CREATOR);
-                        tqd.b(parcel);
-                        c0(yfdVar);
-                        break;
-                    case 14:
-                        int readInt7 = parcel.readInt();
-                        tqd.b(parcel);
-                        b0(readInt7);
-                        break;
-                    case 15:
-                        int readInt8 = parcel.readInt();
-                        tqd.b(parcel);
-                        h0(readInt8);
-                        break;
-                }
-                break;
+        if (!(obj instanceof xgd)) {
+            return false;
         }
-        return true;
+        xgd xgdVar = (xgd) obj;
+        if (this.a == xgdVar.a && this.b == xgdVar.b && this.c == xgdVar.c && qe1.d(this.d, xgdVar.d) && this.e == xgdVar.e) {
+            nld nldVar = this.f;
+            if (qe1.d(nldVar, nldVar) && this.h == xgdVar.h) {
+                return true;
+            }
+        }
+        return false;
     }
 
-    public abstract void d0(int i);
-
-    public abstract void e0(long j);
-
-    public abstract void f0(int i, long j);
-
-    public void g0() {
-        lpd.H.b("Deprecated callback: \"onStatusReceived\"", new Object[0]);
+    public final int hashCode() {
+        return Arrays.hashCode(new Object[]{Double.valueOf(this.a), Boolean.valueOf(this.b), Integer.valueOf(this.c), this.d, Integer.valueOf(this.e), this.f, Double.valueOf(this.h)});
     }
 
-    public abstract void i0(String str, String str2);
-
-    public void b0(int i) {
+    public final String toString() {
+        return String.format(Locale.ROOT, "volume=%f", Double.valueOf(this.a));
     }
 
-    public void h0(int i) {
+    @Override // android.os.Parcelable
+    public final void writeToParcel(Parcel parcel, int i) {
+        int r = w4f.r(parcel, 20293);
+        double d = this.a;
+        w4f.q(parcel, 2, 8);
+        parcel.writeDouble(d);
+        boolean z = this.b;
+        w4f.q(parcel, 3, 4);
+        parcel.writeInt(z ? 1 : 0);
+        int i2 = this.c;
+        w4f.q(parcel, 4, 4);
+        parcel.writeInt(i2);
+        w4f.k(parcel, 5, this.d, i);
+        int i3 = this.e;
+        w4f.q(parcel, 6, 4);
+        parcel.writeInt(i3);
+        w4f.k(parcel, 7, this.f, i);
+        double d2 = this.h;
+        w4f.q(parcel, 8, 8);
+        parcel.writeDouble(d2);
+        w4f.s(parcel, r);
     }
 }

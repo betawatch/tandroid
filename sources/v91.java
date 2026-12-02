@@ -1,60 +1,37 @@
 // default package
 
-import android.content.Context;
-import android.graphics.drawable.Drawable;
-import android.widget.FrameLayout;
-import java.util.HashSet;
-import org.telegram.tgnet.TLRPC;
+import android.view.View;
+import java.io.Serializable;
 
-/* compiled from: r8-map-id-f62e236920763c998eb624a0ee24bec0d616b5d14d253ce5ce80e1d3a8d76c43 */
+/* compiled from: r8-map-id-a1fbd2bd6d1f506293aad2a8b3024b9d8b92e90e827b38a0958e3a1a37fff2c9 */
 /* loaded from: classes2.dex */
-public final class v91 extends FrameLayout implements xsb {
-    public final uz8 a;
-    public final n09 b;
-    public TLRPC.Chat c;
+public final /* synthetic */ class v91 implements oic, pic, lw7 {
+    public final /* synthetic */ ia1 a;
 
-    public v91(Context context) {
-        super(context);
-        String M0 = ue6.M0(2131743081, null);
-        n09 n09Var = new n09(context);
-        this.b = n09Var;
-        int ceil = (int) Math.ceil(n09Var.getPaint().measureText(M0));
-        uz8 uz8Var = new uz8(context, null);
-        this.a = uz8Var;
-        uz8Var.O0 = true;
-        uz8Var.G0 = true;
-        uz8Var.setPadding(ue6.a0 ? gl.M(44.0f) + ceil : 0, 0, ue6.a0 ? 0 : gl.M(44.0f) + ceil, 0);
-        int i = -gl.M(4.0f);
-        uz8Var.c0 = 0;
-        uz8Var.d0 = i;
-        addView(uz8Var, vxe.c(-1.0f, -1));
-        n09Var.setText(M0);
-        n09Var.setTextSize(1, 14.0f);
-        cub.X(n09Var, etb.Ji, null);
-        n09Var.setProgressColor(etb.w0(null, etb.Ei, false));
-        int i2 = etb.Yl;
-        int w0 = etb.w0(null, i2, false);
-        etb.w0(null, etb.Hi, false);
-        n09Var.setBackground(wsb.e(w0, 16.0f));
-        Drawable background = n09Var.getBackground();
-        ytb M = cub.M(i2);
-        n09Var.setBackground(background);
-        cub.j(n09Var, background, M, null, null);
-        n09Var.setPadding(gl.M(14.0f), 0, gl.M(14.0f), 0);
-        addView(n09Var, vxe.i(-2.0f, 28.0f, 8388661, 0.0f, 16.0f, 14.0f, 0.0f));
+    public /* synthetic */ v91(ia1 ia1Var) {
+        this.a = ia1Var;
     }
 
-    @Override // xsb
-    public final void updateColors() {
-        try {
-            this.b.setProgressColor(etb.w0(null, etb.Ei, false));
-            invalidate();
-        } catch (Exception e) {
-            zd4.g(e, true);
+    @Override // pic
+    public final Boolean e(cec cecVar, View view, Integer num, Float f, Float f2) {
+        boolean z;
+        Object obj = cecVar.H;
+        if (obj instanceof fa1) {
+            this.a.a0(((fa1) obj).c, (ea1) view);
+            z = true;
+        } else {
+            z = false;
         }
+        return Boolean.valueOf(z);
     }
 
-    @Override // xsb
-    public final void addColorKeys(HashSet hashSet) {
+    @Override // oic
+    public final void f(Object obj, Object obj2, Number number, Serializable serializable, Serializable serializable2) {
+        this.a.j0((cec) obj, (View) obj2);
+    }
+
+    @Override // lw7
+    public final e9d p0(View view, e9d e9dVar) {
+        return this.a.onInsetsInternal(view, e9dVar);
     }
 }

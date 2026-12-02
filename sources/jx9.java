@@ -1,65 +1,29 @@
 // default package
 
-import android.os.Process;
-import java.util.ArrayDeque;
-import java.util.Deque;
+import java.nio.ByteBuffer;
 
-/* compiled from: r8-map-id-f62e236920763c998eb624a0ee24bec0d616b5d14d253ce5ce80e1d3a8d76c43 */
+/* compiled from: r8-map-id-a1fbd2bd6d1f506293aad2a8b3024b9d8b92e90e827b38a0958e3a1a37fff2c9 */
 /* loaded from: classes.dex */
-public final class jx9 implements Runnable {
-    public final /* synthetic */ byte a;
-    public final Runnable b;
+public final class jx9 extends qg0 {
+    public int d;
 
-    public /* synthetic */ jx9(Runnable runnable, byte b) {
-        this.a = b;
-        this.b = runnable;
+    @Override // qg0
+    public final void b(ByteBuffer byteBuffer) {
+        this.d = vwe.a(byteBuffer.get());
     }
 
-    @Override // java.lang.Runnable
-    public final void run() {
-        byte b = this.a;
-        Runnable runnable = this.b;
-        switch (b) {
-            case 0:
-                try {
-                    runnable.run();
-                    break;
-                } catch (Exception e) {
-                    nye.b("Executor", "Background execution failure.", e);
-                    return;
-                }
-            case 1:
-                runnable.run();
-                break;
-            case 2:
-                Process.setThreadPriority(0);
-                runnable.run();
-                break;
-            case 3:
-                Deque deque = (Deque) xj7.b.get();
-                x1f.h(deque);
-                deque.add(runnable);
-                if (deque.size() <= 1) {
-                    do {
-                        runnable.run();
-                        deque.removeFirst();
-                        runnable = (Runnable) deque.peekFirst();
-                    } while (runnable != null);
-                }
-                break;
-            default:
-                xj7.b.set(new ArrayDeque());
-                runnable.run();
-                break;
+    public final boolean equals(Object obj) {
+        if (this == obj) {
+            return true;
         }
+        return obj != null && jx9.class == obj.getClass() && this.d == ((jx9) obj).d;
+    }
+
+    public final int hashCode() {
+        return this.d;
     }
 
     public final String toString() {
-        switch (this.a) {
-            case 1:
-                return this.b.toString();
-            default:
-                return super.toString();
-        }
+        return "SLConfigDescriptor{predefined=" + this.d + '}';
     }
 }

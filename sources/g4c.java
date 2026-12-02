@@ -1,268 +1,120 @@
 // default package
 
-import android.content.Context;
-import android.graphics.Canvas;
-import android.graphics.Paint;
-import android.graphics.Rect;
-import android.os.Build;
-import android.view.Gravity;
-import android.view.View;
-import android.view.ViewGroup;
-import android.widget.FrameLayout;
+import android.text.TextUtils;
 import java.util.ArrayList;
-import org.telegram.ui.ActionBar.ActionBarLayout;
-import org.telegram.ui.ActionBar.a;
-import org.telegram.ui.ActionBar.e;
+import java.util.Locale;
+import org.telegram.SQLite.SQLiteCursor;
+import org.telegram.SQLite.SQLiteDatabase;
+import org.telegram.tgnet.NativeByteBuffer;
+import org.telegram.tgnet.TLRPC;
 
-/* compiled from: r8-map-id-f62e236920763c998eb624a0ee24bec0d616b5d14d253ce5ce80e1d3a8d76c43 */
-/* loaded from: classes2.dex */
-public final class g4c extends wra {
-    public boolean m0;
-    public final Paint n0;
-    public final /* synthetic */ y4c o0;
+/* compiled from: r8-map-id-a1fbd2bd6d1f506293aad2a8b3024b9d8b92e90e827b38a0958e3a1a37fff2c9 */
+/* loaded from: classes.dex */
+public final /* synthetic */ class g4c implements Runnable {
+    public final /* synthetic */ byte a;
+    public final /* synthetic */ q4c b;
+    public final /* synthetic */ long c;
+    public final /* synthetic */ ArrayList d;
+    public final /* synthetic */ boolean e;
+    public final /* synthetic */ long f;
 
-    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
-    public g4c(y4c y4cVar, Context context) {
-        super(context, null);
-        this.o0 = y4cVar;
-        setWillNotDraw(false);
-        this.n0 = new Paint();
+    public /* synthetic */ g4c(q4c q4cVar, long j, ArrayList arrayList, boolean z, long j2, byte b) {
+        this.a = b;
+        this.b = q4cVar;
+        this.c = j;
+        this.d = arrayList;
+        this.e = z;
+        this.f = j2;
     }
 
-    @Override // wra
-    public final void H(Canvas canvas, float f, Rect rect, Paint paint, boolean z) {
-        if (Build.VERSION.SDK_INT >= 29 && wja.f()) {
-            y4c y4cVar = this.o0;
-            if (y4cVar.j1 != null) {
-                canvas.save();
-                canvas.translate(0.0f, -f);
-                y4cVar.j1.e(rect.left, rect.top + f, rect.right, rect.bottom + f, canvas);
-                canvas.restore();
-                int alpha = paint.getAlpha();
-                paint.setAlpha(or7.H2);
-                canvas.drawRect(rect, paint);
-                paint.setAlpha(alpha);
-                return;
-            }
-        }
-        canvas.drawRect(rect, paint);
-    }
-
-    /* JADX WARN: Multi-variable type inference failed */
-    @Override // wra
-    public final void J(Canvas canvas, ArrayList arrayList) {
-        int i = 0;
-        while (true) {
-            y4c y4cVar = this.o0;
-            if (i >= y4cVar.O.getChildCount()) {
-                return;
-            }
-            View childAt = y4cVar.O.getChildAt(i);
-            if (childAt.getY() < gl.M(100.0f) && childAt.getVisibility() == 0) {
-                int save = canvas.save();
-                canvas.translate(childAt.getX() + y4cVar.O.getX(), childAt.getY() + y4cVar.O.getY() + getY());
-                if (arrayList != null && (childAt instanceof tra)) {
-                    arrayList.add((tra) childAt);
-                }
-                childAt.draw(canvas);
-                canvas.restoreToCount(save);
-            }
-            i++;
-        }
-    }
-
-    @Override // wra, android.view.ViewGroup, android.view.View
-    public final void dispatchDraw(Canvas canvas) {
-        Canvas canvas2;
-        y4c y4cVar = this.o0;
-        g25 g25Var = y4cVar.k1;
-        g25 g25Var2 = y4cVar.j1;
-        as3 as3Var = y4cVar.i1;
-        if (Build.VERSION.SDK_INT >= 31 && as3Var != null) {
-            y4cVar.y0();
-            yk3 yk3Var = y4cVar.N0;
-            int measuredWidth = yk3Var != null ? yk3Var.fragmentView.getMeasuredWidth() : getMeasuredWidth();
-            yk3 yk3Var2 = y4cVar.N0;
-            int measuredHeight = yk3Var2 != null ? yk3Var2.fragmentView.getMeasuredHeight() : getMeasuredHeight();
-            if (g25Var2 != null && !g25Var2.r && g25Var2.k(measuredWidth, measuredHeight)) {
-                as3Var.b(g25Var2.i(measuredWidth, measuredHeight), -3);
-                g25Var2.j();
-            }
-            if (g25Var != null && !g25Var.r && g25Var.k(measuredWidth, measuredHeight)) {
-                as3Var.b(g25Var.i(measuredWidth, measuredHeight), -2);
-                g25Var.j();
-            }
-        }
-        super.dispatchDraw(canvas);
-        if (y4cVar.isInPreviewMode()) {
-            int themedColor = y4cVar.getThemedColor(etb.d6);
-            Paint paint = this.n0;
-            paint.setColor(themedColor);
-            paint.setAlpha((int) (y4cVar.X * 255.0f));
-            canvas2 = canvas;
-            canvas2.drawRect(0.0f, 0.0f, getWidth(), gl.m, paint);
-            canvas2.drawLine(0.0f, 0.0f, 0.0f, getHeight(), etb.j0);
-        } else {
-            canvas2 = canvas;
-        }
-        if (y4cVar.N0 == null) {
-            gl.P(canvas2, this, y4cVar.getThemedColor(etb.d6), y4cVar.h1, 1.0f);
-        }
-    }
-
-    @Override // android.view.ViewGroup
-    public final boolean drawChild(Canvas canvas, View view, long j) {
-        a aVar;
-        a aVar2;
-        a aVar3;
-        y4c y4cVar = this.o0;
-        aVar = ((e) y4cVar).actionBar;
-        if (view == aVar && !y4cVar.isInPreviewMode()) {
-            aVar2 = ((e) y4cVar).actionBar;
-            float y = aVar2.getY();
-            aVar3 = ((e) y4cVar).actionBar;
-            float height = aVar3.getHeight();
-            aoc aocVar = y4cVar.b1;
-            int measuredHeight = (int) (y + ((int) ((((aocVar == null || aocVar.getVisibility() == 8) ? 0.0f : y4cVar.b1.getMeasuredHeight()) * y4cVar.X) + height)));
-            ((ActionBarLayout) y4cVar.getParentLayout()).n(canvas, (int) ((1.0f - y4cVar.X) * 255.0f), measuredHeight);
-            float f = y4cVar.X;
-            if (f > 0.0f) {
-                if (f < 1.0f) {
-                    int alpha = etb.j0.getAlpha();
-                    etb.j0.setAlpha((int) (alpha * y4cVar.X));
-                    float f2 = measuredHeight;
-                    canvas.drawLine(0.0f, f2, getMeasuredWidth(), f2, etb.j0);
-                    etb.j0.setAlpha(alpha);
-                } else {
-                    float f3 = measuredHeight;
-                    canvas.drawLine(0.0f, f3, getMeasuredWidth(), f3, etb.j0);
-                }
-            }
-        }
-        return super.drawChild(canvas, view, j);
-    }
-
-    /* JADX WARN: Removed duplicated region for block: B:15:0x0068  */
-    /* JADX WARN: Removed duplicated region for block: B:27:0x0095  */
-    @Override // wra, android.widget.FrameLayout, android.view.ViewGroup, android.view.View
+    /* JADX WARN: Removed duplicated region for block: B:46:0x0173  */
+    @Override // java.lang.Runnable
     /*
         Code decompiled incorrectly, please refer to instructions dump.
     */
-    public final void onLayout(boolean z, int i, int i2, int i3, int i4) {
-        int i5;
-        int i6;
-        int i7;
-        int i8;
-        int i9;
-        int i10;
-        a aVar;
-        a aVar2;
-        int childCount = getChildCount();
-        int paddingLeft = getPaddingLeft();
-        int paddingRight = (i3 - i) - getPaddingRight();
-        int paddingTop = getPaddingTop();
-        int paddingBottom = (i4 - i2) - getPaddingBottom();
-        for (int i11 = 0; i11 < childCount; i11++) {
-            View childAt = getChildAt(i11);
-            if (childAt.getVisibility() != 8) {
-                FrameLayout.LayoutParams layoutParams = (FrameLayout.LayoutParams) childAt.getLayoutParams();
-                int measuredWidth = childAt.getMeasuredWidth();
-                int measuredHeight = childAt.getMeasuredHeight();
-                int i12 = layoutParams.gravity;
-                if (i12 == -1) {
-                    i12 = 0;
-                }
-                int absoluteGravity = Gravity.getAbsoluteGravity(i12, getLayoutDirection());
-                int i13 = i12 & or7.w1;
-                int i14 = absoluteGravity & 7;
-                if (i14 == 1) {
-                    i5 = (((paddingRight - paddingLeft) - measuredWidth) / 2) + paddingLeft + layoutParams.leftMargin;
-                    i6 = layoutParams.rightMargin;
-                } else if (i14 != 5) {
-                    i7 = layoutParams.leftMargin + paddingLeft;
-                    if (i13 != 16) {
-                        i8 = (((paddingBottom - paddingTop) - measuredHeight) / 2) + paddingTop + layoutParams.topMargin;
-                        i9 = layoutParams.bottomMargin;
-                    } else if (i13 != 80) {
-                        i10 = layoutParams.topMargin + paddingTop;
-                        if (!(childAt instanceof a)) {
-                            y4c y4cVar = this.o0;
-                            if (!y4cVar.isInPreviewMode()) {
-                                aVar = ((e) y4cVar).actionBar;
-                                int top = aVar.getTop();
-                                aVar2 = ((e) y4cVar).actionBar;
-                                i10 += aVar2.getMeasuredHeight() + top;
+    public final void run() {
+        ArrayList arrayList;
+        ArrayList arrayList2;
+        NativeByteBuffer byteBufferValue;
+        switch (this.a) {
+            case 0:
+                q4c q4cVar = this.b;
+                q4cVar.getMessagesStorage().a.c(new g4c(q4cVar, this.c, this.d, this.e, this.f, (byte) 1));
+                break;
+            default:
+                long j = this.c;
+                ArrayList arrayList3 = this.d;
+                long j2 = this.f;
+                q4c q4cVar2 = this.b;
+                am6 am6Var = q4cVar2.e;
+                try {
+                    SQLiteDatabase sQLiteDatabase = q4cVar2.getMessagesStorage().b;
+                    Locale locale = Locale.US;
+                    SQLiteCursor queryFinalized = sQLiteDatabase.queryFinalized("SELECT topic_id, top_message FROM topics WHERE did = " + j + " AND top_message IN (" + TextUtils.join(",", arrayList3) + ")", new Object[0]);
+                    ArrayList arrayList4 = null;
+                    while (queryFinalized.next()) {
+                        try {
+                            if (arrayList4 == null) {
+                                arrayList4 = new ArrayList();
+                            }
+                            TLRPC.TL_forumTopic tL_forumTopic = new TLRPC.TL_forumTopic();
+                            tL_forumTopic.id = queryFinalized.intValue(0);
+                            tL_forumTopic.top_message = queryFinalized.intValue(1);
+                            if (this.e) {
+                                tL_forumTopic.from_id = q4cVar2.getMessagesController().y1(tL_forumTopic.id);
+                            } else {
+                                tL_forumTopic.from_id = q4cVar2.getMessagesController().y1(q4cVar2.getUserConfig().e());
+                            }
+                            tL_forumTopic.notify_settings = new TLRPC.TL_peerNotifySettings();
+                            arrayList4.add(tL_forumTopic);
+                        } catch (Exception e) {
+                            e = e;
+                            arrayList = arrayList4;
+                            e.printStackTrace();
+                            arrayList2 = arrayList;
+                            q4cVar2.getMessagesStorage().J0(arrayList2, j);
+                            if (arrayList2 == null) {
+                                return;
                             }
                         }
-                        childAt.layout(i7, i10, measuredWidth + i7, measuredHeight + i10);
-                    } else {
-                        i8 = paddingBottom - measuredHeight;
-                        i9 = layoutParams.bottomMargin;
                     }
-                    i10 = i8 - i9;
-                    childAt.layout(i7, i10, measuredWidth + i7, measuredHeight + i10);
-                } else {
-                    i5 = paddingRight - measuredWidth;
-                    i6 = layoutParams.rightMargin;
+                    queryFinalized.dispose();
+                    if (arrayList4 != null) {
+                        for (int i = 0; i < arrayList4.size(); i++) {
+                            TLRPC.TL_forumTopic tL_forumTopic2 = (TLRPC.TL_forumTopic) arrayList4.get(i);
+                            SQLiteDatabase sQLiteDatabase2 = q4cVar2.getMessagesStorage().b;
+                            Locale locale2 = Locale.US;
+                            SQLiteCursor queryFinalized2 = sQLiteDatabase2.queryFinalized("SELECT mid, data FROM messages_topics WHERE uid = " + j + " AND topic_id = " + tL_forumTopic2.id + " ORDER BY mid DESC LIMIT 1", new Object[0]);
+                            if (queryFinalized2.next() && (byteBufferValue = queryFinalized2.byteBufferValue(1)) != null) {
+                                TLRPC.Message TLdeserialize = TLRPC.Message.TLdeserialize(byteBufferValue, byteBufferValue.readInt32(false), false);
+                                TLdeserialize.readAttachPath(byteBufferValue, q4cVar2.getUserConfig().n);
+                                byteBufferValue.reuse();
+                                am6Var.l(q4c.p(tL_forumTopic2.top_message, j2));
+                                int i2 = TLdeserialize.id;
+                                tL_forumTopic2.top_message = i2;
+                                tL_forumTopic2.topMessage = TLdeserialize;
+                                tL_forumTopic2.groupedMessages = null;
+                                am6Var.k(q4c.p(i2, j2), tL_forumTopic2);
+                            }
+                            queryFinalized2.dispose();
+                        }
+                        for (int i3 = 0; i3 < arrayList4.size(); i3++) {
+                            SQLiteDatabase sQLiteDatabase3 = q4cVar2.getMessagesStorage().b;
+                            Locale locale3 = Locale.US;
+                            sQLiteDatabase3.executeFast("UPDATE topics SET top_message = " + ((TLRPC.TL_forumTopic) arrayList4.get(i3)).top_message + " WHERE did = " + j + " AND topic_id = " + ((TLRPC.TL_forumTopic) arrayList4.get(i3)).id).stepThis().dispose();
+                        }
+                    }
+                    arrayList2 = arrayList4;
+                } catch (Exception e2) {
+                    e = e2;
+                    arrayList = null;
                 }
-                i7 = i5 - i6;
-                if (i13 != 16) {
+                q4cVar2.getMessagesStorage().J0(arrayList2, j);
+                if (arrayList2 == null) {
+                    ol.d3(new ebb(q4cVar2, arrayList2, j2, (byte) 8));
+                    break;
                 }
-                i10 = i8 - i9;
-                childAt.layout(i7, i10, measuredWidth + i7, measuredHeight + i10);
-            }
+                break;
         }
-    }
-
-    @Override // android.widget.FrameLayout, android.view.View
-    public final void onMeasure(int i, int i2) {
-        int i3;
-        int size = View.MeasureSpec.getSize(i);
-        int size2 = View.MeasureSpec.getSize(i2);
-        y4c y4cVar = this.o0;
-        bw8 bw8Var = y4cVar.p0;
-        if (bw8Var != null) {
-            this.m0 = true;
-            ViewGroup.LayoutParams layoutParams = bw8Var.getLayoutParams();
-            int M = gl.M(51.0f);
-            int i4 = y4cVar.h1;
-            layoutParams.height = M + i4;
-            y4cVar.p0.setPadding(0, 0, 0, i4);
-            this.m0 = false;
-        }
-        int i5 = 0;
-        for (int i6 = 0; i6 < getChildCount(); i6++) {
-            View childAt = getChildAt(i6);
-            if (childAt instanceof a) {
-                childAt.measure(i, 0);
-                i5 = childAt.getMeasuredHeight();
-            }
-        }
-        int i7 = 0;
-        while (i7 < getChildCount()) {
-            View childAt2 = getChildAt(i7);
-            if (!(childAt2 instanceof a)) {
-                if (childAt2.getFitsSystemWindows()) {
-                    measureChildWithMargins(childAt2, i, 0, i2, 0);
-                } else {
-                    i3 = i5;
-                    measureChildWithMargins(childAt2, i, 0, i2, i3);
-                    i7++;
-                    i5 = i3;
-                }
-            }
-            i3 = i5;
-            i7++;
-            i5 = i3;
-        }
-        setMeasuredDimension(size, size2);
-    }
-
-    @Override // android.view.View, android.view.ViewParent
-    public final void requestLayout() {
-        if (this.m0) {
-            return;
-        }
-        super.requestLayout();
     }
 }

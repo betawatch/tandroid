@@ -1,136 +1,309 @@
 // default package
 
-import android.view.View;
-import android.view.ViewTreeObserver;
-import android.view.animation.AlphaAnimation;
-import java.util.ArrayList;
-import java.util.HashSet;
-import java.util.WeakHashMap;
-import org.telegram.ui.ActionBar.ActionBarLayout;
-import org.telegram.ui.ExternalActionActivity;
+import android.app.Activity;
+import android.content.ClipData;
+import android.content.ClipboardManager;
+import android.content.Context;
+import android.content.ContextWrapper;
+import android.content.res.ColorStateList;
+import android.graphics.PorterDuff;
+import android.graphics.drawable.Drawable;
+import android.os.Build;
+import android.text.Editable;
+import android.text.method.KeyListener;
+import android.text.method.NumberKeyListener;
+import android.util.AttributeSet;
+import android.util.Log;
+import android.view.ActionMode;
+import android.view.DragEvent;
+import android.view.inputmethod.EditorInfo;
+import android.view.inputmethod.InputConnection;
+import android.view.textclassifier.TextClassifier;
+import android.widget.EditText;
+import org.telegram.messenger.beta.R;
 
-/* compiled from: r8-map-id-f62e236920763c998eb624a0ee24bec0d616b5d14d253ce5ce80e1d3a8d76c43 */
+/* compiled from: r8-map-id-a1fbd2bd6d1f506293aad2a8b3024b9d8b92e90e827b38a0958e3a1a37fff2c9 */
 /* loaded from: classes.dex */
-public final class tp implements ViewTreeObserver.OnGlobalLayoutListener {
-    public final /* synthetic */ byte a;
-    public final /* synthetic */ Object b;
+public final class tp extends EditText implements dx7, yyb {
+    public final jx4 a;
+    public final br b;
+    public final tq c;
+    public final tsb d;
+    public final n17 e;
+    public sp f;
 
-    public /* synthetic */ tp(Object obj, byte b) {
-        this.a = b;
-        this.b = obj;
+    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
+    public tp(Context context, AttributeSet attributeSet) {
+        super(context, attributeSet, R.attr.editTextStyle);
+        wyb.a(context);
+        zwb.a(getContext(), this);
+        jx4 jx4Var = new jx4(this);
+        this.a = jx4Var;
+        jx4Var.h(attributeSet, R.attr.editTextStyle);
+        br brVar = new br(this);
+        this.b = brVar;
+        brVar.f(attributeSet, R.attr.editTextStyle);
+        brVar.b();
+        tq tqVar = new tq();
+        tqVar.a = this;
+        this.c = tqVar;
+        this.d = new tsb();
+        n17 n17Var = new n17(this, (byte) 4);
+        this.e = n17Var;
+        n17Var.G(attributeSet, R.attr.editTextStyle);
+        KeyListener keyListener = getKeyListener();
+        if (keyListener instanceof NumberKeyListener) {
+            return;
+        }
+        boolean isFocusable = isFocusable();
+        boolean isClickable = isClickable();
+        boolean isLongClickable = isLongClickable();
+        int inputType = getInputType();
+        KeyListener F = n17Var.F(keyListener);
+        if (F != keyListener) {
+            super.setKeyListener(F);
+            setRawInputType(inputType);
+            setFocusable(isFocusable);
+            setClickable(isClickable);
+            setLongClickable(isLongClickable);
+        }
     }
 
-    /* JADX WARN: Multi-variable type inference failed */
-    @Override // android.view.ViewTreeObserver.OnGlobalLayoutListener
-    public final void onGlobalLayout() {
-        byte b = this.a;
-        byte b2 = 0;
-        int i = 0;
-        Object obj = this.b;
-        switch (b) {
-            case 0:
-                eq eqVar = (eq) obj;
-                if (!eqVar.getInternalPopup().a()) {
-                    eqVar.f.m(vp.b(eqVar), vp.a(eqVar));
-                }
-                ViewTreeObserver viewTreeObserver = eqVar.getViewTreeObserver();
-                if (viewTreeObserver != null) {
-                    up.a(viewTreeObserver, this);
+    private sp getSuperCaller() {
+        sp spVar = this.f;
+        if (spVar != null) {
+            return spVar;
+        }
+        sp spVar2 = new sp(this);
+        this.f = spVar2;
+        return spVar2;
+    }
+
+    @Override // dx7
+    public final yx2 a(yx2 yx2Var) {
+        this.d.getClass();
+        return tsb.a(this, yx2Var);
+    }
+
+    @Override // android.widget.TextView, android.view.View
+    public final void drawableStateChanged() {
+        super.drawableStateChanged();
+        jx4 jx4Var = this.a;
+        if (jx4Var != null) {
+            jx4Var.b();
+        }
+        br brVar = this.b;
+        if (brVar != null) {
+            brVar.b();
+        }
+    }
+
+    @Override // android.widget.TextView
+    public ActionMode.Callback getCustomSelectionActionModeCallback() {
+        return y6f.d(super.getCustomSelectionActionModeCallback());
+    }
+
+    public ColorStateList getSupportBackgroundTintList() {
+        jx4 jx4Var = this.a;
+        if (jx4Var != null) {
+            return jx4Var.f();
+        }
+        return null;
+    }
+
+    public PorterDuff.Mode getSupportBackgroundTintMode() {
+        jx4 jx4Var = this.a;
+        if (jx4Var != null) {
+            return jx4Var.g();
+        }
+        return null;
+    }
+
+    public ColorStateList getSupportCompoundDrawablesTintList() {
+        return this.b.d();
+    }
+
+    public PorterDuff.Mode getSupportCompoundDrawablesTintMode() {
+        return this.b.e();
+    }
+
+    @Override // android.widget.EditText, android.widget.TextView
+    public Editable getText() {
+        return Build.VERSION.SDK_INT >= 28 ? super.getText() : getEditableText();
+    }
+
+    @Override // android.widget.TextView
+    public TextClassifier getTextClassifier() {
+        tq tqVar;
+        if (Build.VERSION.SDK_INT >= 28 || (tqVar = this.c) == null) {
+            return super.getTextClassifier();
+        }
+        TextClassifier textClassifier = tqVar.b;
+        return textClassifier == null ? sq.a(tqVar.a) : textClassifier;
+    }
+
+    @Override // android.widget.TextView, android.view.View
+    public final InputConnection onCreateInputConnection(EditorInfo editorInfo) {
+        String[] g;
+        InputConnection onCreateInputConnection = super.onCreateInputConnection(editorInfo);
+        this.b.getClass();
+        br.h(editorInfo, onCreateInputConnection, this);
+        vxd.a(editorInfo, onCreateInputConnection, this);
+        if (onCreateInputConnection != null && Build.VERSION.SDK_INT <= 30 && (g = knc.g(this)) != null) {
+            ww3.b(editorInfo, g);
+            onCreateInputConnection = pwe.a(onCreateInputConnection, editorInfo, new o35((Object) this, (byte) 12));
+        }
+        return this.e.H(onCreateInputConnection, editorInfo);
+    }
+
+    @Override // android.widget.TextView, android.view.View
+    public final boolean onDragEvent(DragEvent dragEvent) {
+        Activity activity;
+        int i = Build.VERSION.SDK_INT;
+        boolean z = false;
+        if (i < 31 && i >= 24 && dragEvent.getLocalState() == null && knc.g(this) != null) {
+            Context context = getContext();
+            while (true) {
+                if (!(context instanceof ContextWrapper)) {
+                    activity = null;
                     break;
                 }
-                break;
-            case 1:
-                bq bqVar = (bq) obj;
-                eq eqVar2 = bqVar.X;
-                WeakHashMap weakHashMap = pmc.a;
-                if (!eqVar2.isAttachedToWindow() || !eqVar2.getGlobalVisibleRect(bqVar.V)) {
-                    bqVar.dismiss();
-                    break;
-                } else {
-                    bqVar.s();
-                    bqVar.h();
+                if (context instanceof Activity) {
+                    activity = (Activity) context;
                     break;
                 }
-                break;
-            case 2:
-                td1 td1Var = (td1) obj;
-                ArrayList arrayList = td1Var.n;
-                if (td1Var.a() && arrayList.size() > 0 && !((sd1) arrayList.get(0)).a.O) {
-                    View view = td1Var.F;
-                    if (view != null && view.isShown()) {
-                        int size = arrayList.size();
-                        while (b2 < size) {
-                            ((sd1) arrayList.get(b2)).a.h();
-                            b2++;
-                        }
-                        break;
-                    } else {
-                        td1Var.dismiss();
-                        break;
-                    }
-                }
-                break;
-            case 3:
-                ExternalActionActivity externalActionActivity = (ExternalActionActivity) obj;
-                externalActionActivity.f();
-                ActionBarLayout actionBarLayout = externalActionActivity.c;
-                if (actionBarLayout != null) {
-                    actionBarLayout.getView().getViewTreeObserver().removeOnGlobalLayoutListener(this);
-                    break;
-                }
-                break;
-            case 4:
-                ey6 ey6Var = (ey6) obj;
-                ey6Var.V.getViewTreeObserver().removeGlobalOnLayoutListener(this);
-                HashSet hashSet = ey6Var.Y;
-                if (hashSet != null && hashSet.size() != 0) {
-                    ux6 ux6Var = new ux6(ey6Var, b2);
-                    int firstVisiblePosition = ey6Var.V.getFirstVisiblePosition();
-                    boolean z = false;
-                    while (i < ey6Var.V.getChildCount()) {
-                        View childAt = ey6Var.V.getChildAt(i);
-                        if (ey6Var.Y.contains((mz6) ey6Var.W.getItem(firstVisiblePosition + i))) {
-                            AlphaAnimation alphaAnimation = new AlphaAnimation(0.0f, 1.0f);
-                            alphaAnimation.setDuration(ey6Var.z0);
-                            alphaAnimation.setFillEnabled(true);
-                            alphaAnimation.setFillAfter(true);
-                            z = z;
-                            if (!z) {
-                                alphaAnimation.setAnimationListener(ux6Var);
-                                z = true;
-                            }
-                            childAt.clearAnimation();
-                            childAt.startAnimation(alphaAnimation);
-                        }
-                        i++;
-                        z = z;
-                    }
-                    break;
-                } else {
-                    ey6Var.j(true);
-                    break;
-                }
-            case 5:
-                gz7 gz7Var = (gz7) obj;
-                gz7Var.getViewTreeObserver().removeOnGlobalLayoutListener(this);
-                int currentItem = gz7Var.e.getCurrentItem();
-                gz7Var.h = currentItem;
-                gz7Var.d(currentItem, 0);
-                break;
-            default:
-                uva uvaVar = (uva) obj;
-                b67 b67Var = uvaVar.n;
-                if (uvaVar.a() && !b67Var.O) {
-                    View view2 = uvaVar.y;
-                    if (view2 != null && view2.isShown()) {
-                        b67Var.h();
-                        break;
-                    } else {
-                        uvaVar.dismiss();
-                        break;
-                    }
-                }
-                break;
+                context = ((ContextWrapper) context).getBaseContext();
+            }
+            if (activity == null) {
+                Log.i("ReceiveContent", "Can't handle drop: no activity: view=" + this);
+            } else if (dragEvent.getAction() != 1 && dragEvent.getAction() == 3) {
+                z = cq.a(dragEvent, this, activity);
+            }
+        }
+        if (z) {
+            return true;
+        }
+        return super.onDragEvent(dragEvent);
+    }
+
+    @Override // android.widget.EditText, android.widget.TextView
+    public final boolean onTextContextMenuItem(int i) {
+        ux2 ux2Var;
+        int i2 = Build.VERSION.SDK_INT;
+        if (i2 >= 31 || knc.g(this) == null || !(i == 16908322 || i == 16908337)) {
+            return super.onTextContextMenuItem(i);
+        }
+        ClipboardManager clipboardManager = (ClipboardManager) getContext().getSystemService("clipboard");
+        ClipData primaryClip = clipboardManager == null ? null : clipboardManager.getPrimaryClip();
+        if (primaryClip != null && primaryClip.getItemCount() > 0) {
+            if (i2 >= 31) {
+                ux2Var = new tx2(primaryClip, 1);
+            } else {
+                vx2 vx2Var = new vx2();
+                vx2Var.b = primaryClip;
+                vx2Var.c = (byte) 1;
+                ux2Var = vx2Var;
+            }
+            ux2Var.d(i == 16908322 ? 0 : 1);
+            knc.j(this, ux2Var.build());
+        }
+        return true;
+    }
+
+    @Override // android.view.View
+    public void setBackgroundDrawable(Drawable drawable) {
+        super.setBackgroundDrawable(drawable);
+        jx4 jx4Var = this.a;
+        if (jx4Var != null) {
+            jx4Var.i();
+        }
+    }
+
+    @Override // android.view.View
+    public void setBackgroundResource(int i) {
+        super.setBackgroundResource(i);
+        jx4 jx4Var = this.a;
+        if (jx4Var != null) {
+            jx4Var.j(i);
+        }
+    }
+
+    @Override // android.widget.TextView
+    public final void setCompoundDrawables(Drawable drawable, Drawable drawable2, Drawable drawable3, Drawable drawable4) {
+        super.setCompoundDrawables(drawable, drawable2, drawable3, drawable4);
+        br brVar = this.b;
+        if (brVar != null) {
+            brVar.b();
+        }
+    }
+
+    @Override // android.widget.TextView
+    public final void setCompoundDrawablesRelative(Drawable drawable, Drawable drawable2, Drawable drawable3, Drawable drawable4) {
+        super.setCompoundDrawablesRelative(drawable, drawable2, drawable3, drawable4);
+        br brVar = this.b;
+        if (brVar != null) {
+            brVar.b();
+        }
+    }
+
+    @Override // android.widget.TextView
+    public void setCustomSelectionActionModeCallback(ActionMode.Callback callback) {
+        super.setCustomSelectionActionModeCallback(y6f.e(callback, this));
+    }
+
+    public void setEmojiCompatEnabled(boolean z) {
+        this.e.R(z);
+    }
+
+    @Override // android.widget.TextView
+    public void setKeyListener(KeyListener keyListener) {
+        super.setKeyListener(this.e.F(keyListener));
+    }
+
+    public void setSupportBackgroundTintList(ColorStateList colorStateList) {
+        jx4 jx4Var = this.a;
+        if (jx4Var != null) {
+            jx4Var.p(colorStateList);
+        }
+    }
+
+    public void setSupportBackgroundTintMode(PorterDuff.Mode mode) {
+        jx4 jx4Var = this.a;
+        if (jx4Var != null) {
+            jx4Var.q(mode);
+        }
+    }
+
+    @Override // yyb
+    public void setSupportCompoundDrawablesTintList(ColorStateList colorStateList) {
+        br brVar = this.b;
+        brVar.l(colorStateList);
+        brVar.b();
+    }
+
+    @Override // yyb
+    public void setSupportCompoundDrawablesTintMode(PorterDuff.Mode mode) {
+        br brVar = this.b;
+        brVar.m(mode);
+        brVar.b();
+    }
+
+    @Override // android.widget.TextView
+    public final void setTextAppearance(Context context, int i) {
+        super.setTextAppearance(context, i);
+        br brVar = this.b;
+        if (brVar != null) {
+            brVar.g(context, i);
+        }
+    }
+
+    @Override // android.widget.TextView
+    public void setTextClassifier(TextClassifier textClassifier) {
+        tq tqVar;
+        if (Build.VERSION.SDK_INT >= 28 || (tqVar = this.c) == null) {
+            super.setTextClassifier(textClassifier);
+        } else {
+            tqVar.b = textClassifier;
         }
     }
 }

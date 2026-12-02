@@ -1,199 +1,38 @@
 // default package
 
-import android.animation.ValueAnimator;
-import android.app.Activity;
-import android.view.MotionEvent;
-import android.view.View;
-import android.widget.FrameLayout;
-import android.widget.TextView;
+/* compiled from: r8-map-id-a1fbd2bd6d1f506293aad2a8b3024b9d8b92e90e827b38a0958e3a1a37fff2c9 */
+/* loaded from: classes2.dex */
+public final /* synthetic */ class zdb implements Runnable {
+    public final /* synthetic */ byte a;
+    public final /* synthetic */ feb b;
 
-/* compiled from: r8-map-id-f62e236920763c998eb624a0ee24bec0d616b5d14d253ce5ce80e1d3a8d76c43 */
-/* loaded from: classes3.dex */
-public abstract class zdb extends FrameLayout implements om4 {
-    public final ydb a;
-    public final FrameLayout b;
-    public final TextView c;
-    public final FrameLayout d;
-    public final TextView e;
-    public final FrameLayout f;
-    public final TextView h;
-    public float n;
-    public float r;
-    public int s;
-    public ValueAnimator w;
-    public vhc x;
-    public vhc y;
+    public /* synthetic */ zdb(feb febVar, byte b) {
+        this.a = b;
+        this.b = febVar;
+    }
 
-    public zdb(Activity activity) {
-        super(activity);
-        ydb ydbVar = new ydb(this, activity);
-        this.a = ydbVar;
-        final byte b = 0;
-        ydbVar.setOrientation(0);
-        FrameLayout frameLayout = new FrameLayout(activity);
-        this.b = frameLayout;
-        TextView textView = new TextView(activity);
-        this.c = textView;
-        final byte b2 = 1;
-        textView.setTextSize(1, 14.0f);
-        textView.setTypeface(gl.o());
-        textView.setTextColor(-1);
-        textView.setText(ue6.M0(2131744272, null));
-        frameLayout.addView(textView, vxe.d(-2, -2.0f, 80, 16.0f, 0.0f, 16.0f, 7.0f));
-        ydbVar.addView(frameLayout, vxe.s(-2, -1, or7.w1, 0.0f, 0.0f, 6.66f, 0.0f));
-        frameLayout.setOnClickListener(new View.OnClickListener(this) { // from class: xdb
-            public final /* synthetic */ zdb b;
-
-            {
-                this.b = this;
-            }
-
-            @Override // android.view.View.OnClickListener
-            public final void onClick(View view) {
-                byte b3 = b;
-                zdb zdbVar = this.b;
-                switch (b3) {
-                    case 0:
-                        zdbVar.b(-1);
-                        break;
-                    case 1:
-                        zdbVar.b(0);
-                        break;
-                    default:
-                        zdbVar.b(1);
-                        break;
+    @Override // java.lang.Runnable
+    public final void run() {
+        byte b = this.a;
+        feb febVar = this.b;
+        switch (b) {
+            case 0:
+                febVar.b();
+                break;
+            case 1:
+                ol.d3(new zdb(febVar, (byte) 0));
+                break;
+            case 2:
+                febVar.dismiss();
+                break;
+            default:
+                bn9 bn9Var = febVar.I;
+                if (bn9Var != null) {
+                    bn9Var.a(null);
+                    febVar.I = null;
                 }
-            }
-        });
-        g4f.a(frameLayout);
-        FrameLayout frameLayout2 = new FrameLayout(activity);
-        this.d = frameLayout2;
-        TextView textView2 = new TextView(activity);
-        this.e = textView2;
-        textView2.setTextSize(1, 14.0f);
-        textView2.setTypeface(gl.o());
-        textView2.setTextColor(-1);
-        textView2.setText(ue6.M0(2131744226, null));
-        frameLayout2.addView(textView2, vxe.d(-2, -2.0f, 80, 16.0f, 0.0f, 16.0f, 7.0f));
-        ydbVar.addView(frameLayout2, vxe.s(-2, -1, or7.w1, 0.0f, 0.0f, 6.66f, 0.0f));
-        frameLayout2.setOnClickListener(new View.OnClickListener(this) { // from class: xdb
-            public final /* synthetic */ zdb b;
-
-            {
-                this.b = this;
-            }
-
-            @Override // android.view.View.OnClickListener
-            public final void onClick(View view) {
-                byte b3 = b2;
-                zdb zdbVar = this.b;
-                switch (b3) {
-                    case 0:
-                        zdbVar.b(-1);
-                        break;
-                    case 1:
-                        zdbVar.b(0);
-                        break;
-                    default:
-                        zdbVar.b(1);
-                        break;
-                }
-            }
-        });
-        g4f.a(frameLayout2);
-        FrameLayout frameLayout3 = new FrameLayout(activity);
-        this.f = frameLayout3;
-        TextView textView3 = new TextView(activity);
-        this.h = textView3;
-        textView3.setTextSize(1, 14.0f);
-        textView3.setTypeface(gl.o());
-        textView3.setTextColor(-1);
-        textView3.setText(ue6.M0(2131744091, null));
-        frameLayout3.addView(textView3, vxe.d(-2, -2.0f, 80, 16.0f, 0.0f, 16.0f, 7.0f));
-        ydbVar.addView(frameLayout3, vxe.t(-2, -1, or7.w1, 0, 0, 0, 0));
-        final byte b3 = 2;
-        frameLayout3.setOnClickListener(new View.OnClickListener(this) { // from class: xdb
-            public final /* synthetic */ zdb b;
-
-            {
-                this.b = this;
-            }
-
-            @Override // android.view.View.OnClickListener
-            public final void onClick(View view) {
-                byte b32 = b3;
-                zdb zdbVar = this.b;
-                switch (b32) {
-                    case 0:
-                        zdbVar.b(-1);
-                        break;
-                    case 1:
-                        zdbVar.b(0);
-                        break;
-                    default:
-                        zdbVar.b(1);
-                        break;
-                }
-            }
-        });
-        g4f.a(frameLayout3);
-        addView(ydbVar, vxe.e(-2, -1, or7.x1));
-    }
-
-    public final void a(int i) {
-        if (this.s == i) {
-            return;
+                febVar.dismiss();
+                break;
         }
-        this.s = i;
-        ValueAnimator valueAnimator = this.w;
-        if (valueAnimator != null) {
-            valueAnimator.cancel();
-        }
-        ValueAnimator ofFloat = ValueAnimator.ofFloat(this.r, i);
-        this.w = ofFloat;
-        ofFloat.addUpdateListener(new nia(this, (byte) 21));
-        this.w.setDuration(320L);
-        this.w.setInterpolator(q53.h);
-        this.w.start();
-    }
-
-    public final void b(int i) {
-        if (this.s != i) {
-            a(i);
-            vhc vhcVar = this.x;
-            if (vhcVar != null) {
-                vhcVar.a(Integer.valueOf(i));
-            }
-        }
-    }
-
-    @Override // android.view.ViewGroup, android.view.View
-    public final boolean dispatchTouchEvent(MotionEvent motionEvent) {
-        if (((sfb) this).E.H()) {
-            return false;
-        }
-        return super.dispatchTouchEvent(motionEvent);
-    }
-
-    @Override // android.view.View, om4
-    public final void invalidate() {
-        super.invalidate();
-        this.a.invalidate();
-    }
-
-    @Override // om4
-    public void setInvert(float f) {
-        this.n = f;
-        this.c.setTextColor(yn2.f(f, -1, -16777216));
-        this.e.setTextColor(yn2.f(f, -1, -16777216));
-        this.h.setTextColor(yn2.f(f, -1, -16777216));
-    }
-
-    public void setOnSwitchModeListener(vhc vhcVar) {
-        this.x = vhcVar;
-    }
-
-    public void setOnSwitchingModeListener(vhc vhcVar) {
-        this.y = vhcVar;
     }
 }

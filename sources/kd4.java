@@ -1,41 +1,39 @@
 // default package
 
-import java.util.ArrayList;
-import org.telegram.messenger.Utilities;
+import android.os.Parcel;
+import android.os.Parcelable;
+import java.util.Arrays;
 
-/* compiled from: r8-map-id-f62e236920763c998eb624a0ee24bec0d616b5d14d253ce5ce80e1d3a8d76c43 */
+/* compiled from: r8-map-id-a1fbd2bd6d1f506293aad2a8b3024b9d8b92e90e827b38a0958e3a1a37fff2c9 */
 /* loaded from: classes.dex */
-public final /* synthetic */ class kd4 implements Runnable {
-    public final /* synthetic */ byte a;
-    public final /* synthetic */ ud4 b;
-    public final /* synthetic */ String c;
+public final class kd4 extends c4 {
+    public static final Parcelable.Creator<kd4> CREATOR = new frf((byte) 11);
+    public final String a;
 
-    public /* synthetic */ kd4(ud4 ud4Var, String str, byte b) {
-        this.a = b;
-        this.b = ud4Var;
-        this.c = str;
+    public kd4(String str) {
+        v2f.h(str);
+        this.a = str;
     }
 
-    @Override // java.lang.Runnable
-    public final void run() {
-        byte b = 7;
-        switch (this.a) {
-            case 0:
-                ud4 ud4Var = this.b;
-                ed4 ed4Var = (ed4) ud4Var.w.remove(this.c);
-                if (ed4Var != null && ((ArrayList) ed4Var.e1.d).remove(ed4Var)) {
-                    Utilities.d.c(new uc4(ed4Var, b));
-                    break;
-                }
-                break;
-            default:
-                ud4 ud4Var2 = this.b;
-                ed4 ed4Var2 = (ed4) ud4Var2.w.remove(this.c);
-                if (ed4Var2 != null && ((ArrayList) ed4Var2.e1.d).remove(ed4Var2)) {
-                    Utilities.d.c(new uc4(ed4Var2, b));
-                    break;
-                }
-                break;
+    public final boolean equals(Object obj) {
+        if (obj instanceof kd4) {
+            return this.a.equals(((kd4) obj).a);
         }
+        return false;
+    }
+
+    public final int hashCode() {
+        return Arrays.hashCode(new Object[]{this.a});
+    }
+
+    public final String toString() {
+        return z00.k(new StringBuilder("FidoAppIdExtension{appid='"), this.a, "'}");
+    }
+
+    @Override // android.os.Parcelable
+    public final void writeToParcel(Parcel parcel, int i) {
+        int r = w4f.r(parcel, 20293);
+        w4f.l(parcel, 2, this.a);
+        w4f.s(parcel, r);
     }
 }

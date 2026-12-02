@@ -1,43 +1,135 @@
 // default package
 
-import android.content.DialogInterface;
+import java.util.ArrayList;
+import org.telegram.ui.ActionBar.e;
 import org.telegram.ui.Components.ChatActivityEnterView;
+import org.telegram.ui.DataSettingsActivity;
+import org.telegram.ui.LaunchActivity;
+import org.telegram.ui.NotificationsCustomSettingsActivity;
+import org.telegram.ui.NotificationsSettingsActivity;
+import org.telegram.ui.PremiumPreviewFragment;
+import org.telegram.ui.StickersActivity;
+import org.telegram.ui.ThemeActivity;
+import org.telegram.ui.WallpapersListActivity;
 
-/* compiled from: r8-map-id-f62e236920763c998eb624a0ee24bec0d616b5d14d253ce5ce80e1d3a8d76c43 */
+/* compiled from: r8-map-id-a1fbd2bd6d1f506293aad2a8b3024b9d8b92e90e827b38a0958e3a1a37fff2c9 */
 /* loaded from: classes2.dex */
-public final /* synthetic */ class ax1 implements DialogInterface.OnDismissListener {
+public final /* synthetic */ class ax1 implements Runnable {
     public final /* synthetic */ byte a;
-    public final /* synthetic */ boolean b;
-    public final /* synthetic */ kr7 c;
+    public final /* synthetic */ e b;
 
-    public /* synthetic */ ax1(kr7 kr7Var, boolean z, byte b) {
+    public /* synthetic */ ax1(e eVar, byte b) {
         this.a = b;
-        this.c = kr7Var;
-        this.b = z;
+        this.b = eVar;
     }
 
-    @Override // android.content.DialogInterface.OnDismissListener
-    public final void onDismiss(DialogInterface dialogInterface) {
+    @Override // java.lang.Runnable
+    public final void run() {
         byte b = this.a;
-        boolean z = this.b;
-        kr7 kr7Var = this.c;
+        e eVar = this.b;
         switch (b) {
             case 0:
-                ChatActivityEnterView chatActivityEnterView = (ChatActivityEnterView) kr7Var;
-                int i = ChatActivityEnterView.X7;
-                boolean z2 = ec.b(chatActivityEnterView.R, chatActivityEnterView.l()) != null;
-                if (z2 || z) {
-                    gl.e3(new kw1(chatActivityEnterView, z2, (byte) 0), 180L);
+                int i = ChatActivityEnterView.Y7;
+                if (eVar == null) {
+                    if (eVar.getContext() instanceof LaunchActivity) {
+                        ((LaunchActivity) eVar.getContext()).t0(new PremiumPreviewFragment(0, null));
+                        break;
+                    }
+                } else {
+                    new dq8(eVar, 11, false).show();
                     break;
                 }
+                break;
+            case 1:
+                eVar.presentFragment(new StickersActivity(0, null));
+                break;
+            case 2:
+                eVar.presentFragment(new ywc());
+                break;
+            case 3:
+                yg0 yg0Var = new yg0();
+                yg0Var.a = true;
+                eVar.showAsSheet(new PremiumPreviewFragment(0, "effect"), yg0Var);
+                break;
+            case 4:
+                ThemeActivity themeActivity = new ThemeActivity(0);
+                themeActivity.V0 = true;
+                eVar.presentFragment(themeActivity);
+                break;
+            case 5:
+                if (eVar instanceof PremiumPreviewFragment) {
+                    PremiumPreviewFragment premiumPreviewFragment = (PremiumPreviewFragment) eVar;
+                    premiumPreviewFragment.q0 = true;
+                    premiumPreviewFragment.getMediaDataController().U0(false);
+                    premiumPreviewFragment.a.C0(0);
+                } else {
+                    PremiumPreviewFragment premiumPreviewFragment2 = new PremiumPreviewFragment(0, null);
+                    premiumPreviewFragment2.q0 = true;
+                    if (eVar != null) {
+                        eVar.presentFragment(premiumPreviewFragment2);
+                    } else {
+                        e S = LaunchActivity.S();
+                        if (S != null) {
+                            S.presentFragment(premiumPreviewFragment2);
+                        }
+                    }
+                }
+                if (eVar != null && (eVar.getParentActivity() instanceof LaunchActivity)) {
+                    try {
+                        eVar.getFragmentView().performHapticFeedback(3, 2);
+                    } catch (Exception unused) {
+                    }
+                    ((LaunchActivity) eVar.getParentActivity()).w0.c(false);
+                    break;
+                }
+                break;
+            case 6:
+                eVar.presentFragment(new DataSettingsActivity());
+                break;
+            case 7:
+            case 8:
+            case 13:
+            case 17:
+            case 18:
+            case 19:
+            case 20:
+            case 22:
+            case 24:
+            case 25:
+            case 26:
+            case 28:
             default:
-                vgb vgbVar = (vgb) kr7Var;
-                vgbVar.B2 = false;
-                vgbVar.Y0.x(7, true);
-                if (z) {
-                    vgbVar.p(true);
-                    break;
-                }
+                dn9.o(0, eVar);
+                break;
+            case 9:
+                eVar.presentFragment(new WallpapersListActivity(0));
+                break;
+            case 10:
+                eVar.presentFragment(new WallpapersListActivity(1));
+                break;
+            case 11:
+                eVar.presentFragment(new NotificationsCustomSettingsActivity(2, new ArrayList(), null, true));
+                break;
+            case 12:
+                eVar.presentFragment(new WallpapersListActivity(0));
+                break;
+            case 14:
+            case 15:
+                dn9.o(3, eVar);
+                break;
+            case 16:
+                dq8 dq8Var = new dq8(eVar, 5, false);
+                dq8Var.A0();
+                eVar.showDialog(dq8Var);
+                break;
+            case 21:
+                dn9.o(1, eVar);
+                break;
+            case 23:
+                eVar.presentFragment(new NotificationsSettingsActivity());
+                break;
+            case 27:
+                eVar.presentFragment(new NotificationsSettingsActivity());
                 break;
         }
     }

@@ -1,97 +1,29 @@
 // default package
 
-import android.content.Context;
-import android.graphics.Canvas;
-import android.graphics.PorterDuff;
-import android.graphics.drawable.Drawable;
-import android.view.View;
-import org.telegram.messenger.beta.R;
+import android.media.metrics.LogSessionId;
+import android.os.Build;
 
-/* compiled from: r8-map-id-f62e236920763c998eb624a0ee24bec0d616b5d14d253ce5ce80e1d3a8d76c43 */
-/* loaded from: classes2.dex */
-public final class ol8 extends View {
-    public final Drawable a;
-    public final qm0 b;
-    public final byte c;
-    public pl8 d;
+/* compiled from: r8-map-id-a1fbd2bd6d1f506293aad2a8b3024b9d8b92e90e827b38a0958e3a1a37fff2c9 */
+/* loaded from: classes.dex */
+public final class ol8 {
+    public static final ol8 c;
+    public final String a;
+    public final nl8 b;
 
-    /* JADX WARN: Multi-variable type inference failed */
-    public ol8(Context context, int i) {
-        super(context);
-        this.b = new qm0(380L, this, q53.h);
-        this.c = i;
-        Drawable e = m00.e(context, R.drawable.outline_poll_attach_24);
-        this.a = e;
-        cub.x(this, e, etb.o7, null, PorterDuff.Mode.SRC_IN);
+    static {
+        new ol8("");
+        c = new ol8("preload");
     }
 
-    public final void a(pl8 pl8Var, boolean z) {
-        pl8 pl8Var2;
-        pl8 pl8Var3;
-        this.b.a(pl8Var != null, z);
-        if (isAttachedToWindow() && (pl8Var3 = this.d) != null) {
-            pl8Var3.b();
-        }
-        this.d = pl8Var;
-        if (!isAttachedToWindow() || (pl8Var2 = this.d) == null) {
-            return;
-        }
-        pl8Var2.a(this);
+    public ol8(String str) {
+        this.a = str;
+        this.b = Build.VERSION.SDK_INT >= 31 ? new nl8() : null;
     }
 
-    @Override // android.view.View
-    public final void onAttachedToWindow() {
-        super.onAttachedToWindow();
-        pl8 pl8Var = this.d;
-        if (pl8Var != null) {
-            pl8Var.a(this);
-        }
-    }
-
-    @Override // android.view.View
-    public final void onDetachedFromWindow() {
-        super.onDetachedFromWindow();
-        pl8 pl8Var = this.d;
-        if (pl8Var != null) {
-            pl8Var.b();
-        }
-    }
-
-    @Override // android.view.View
-    public final void onDraw(Canvas canvas) {
-        super.onDraw(canvas);
-        float width = getWidth() / 2.0f;
-        float height = getHeight() / 2.0f;
-        float f = this.b.e;
-        if (f < 1.0f) {
-            canvas.save();
-            float f2 = 1.0f - f;
-            canvas.scale(f2, f2, width, height);
-            this.a.draw(canvas);
-            canvas.restore();
-        }
-        if (f > 0.0f) {
-            float f3 = this.c;
-            int M = gl.M(f3);
-            int width2 = (getWidth() - M) / 2;
-            int height2 = (getHeight() - M) / 2;
-            canvas.save();
-            canvas.translate(width2, height2);
-            canvas.scale(f, f, gl.M(f3) / 2.0f, gl.M(f3) / 2.0f);
-            pl8 pl8Var = this.d;
-            if (pl8Var != null) {
-                pl8Var.c(canvas, gl.M(f3), gl.M(f3));
-            }
-            canvas.restore();
-        }
-    }
-
-    @Override // android.view.View
-    public final void onSizeChanged(int i, int i2, int i3, int i4) {
-        super.onSizeChanged(i, i2, i3, i4);
-        int M = gl.M(24.0f);
-        int i5 = (i - M) / 2;
-        int i6 = (i2 - M) / 2;
-        this.a.setBounds(i5, i6, i5 + M, M + i6);
+    public final synchronized LogSessionId a() {
+        nl8 nl8Var;
+        nl8Var = this.b;
+        nl8Var.getClass();
+        return nl8Var.a;
     }
 }

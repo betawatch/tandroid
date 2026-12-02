@@ -1,6 +1,36 @@
 // default package
 
-/* compiled from: r8-map-id-f62e236920763c998eb624a0ee24bec0d616b5d14d253ce5ce80e1d3a8d76c43 */
-/* loaded from: classes.dex */
-public final class ep5 extends wa3 {
+import android.os.IBinder;
+import android.os.IInterface;
+
+/* compiled from: r8-map-id-a1fbd2bd6d1f506293aad2a8b3024b9d8b92e90e827b38a0958e3a1a37fff2c9 */
+/* loaded from: classes3.dex */
+public interface ep5 extends IInterface {
+    void A(long j, boolean z);
+
+    void D(long j, float f);
+
+    long G(byte[] bArr, byte[] bArr2, float f, float f2, int i, byte[] bArr3, byte[] bArr4, byte[] bArr5, byte[] bArr6, boolean z, gp5 gp5Var);
+
+    void H(long j);
+
+    void K(long j, int i, float f, float f2, int i2);
+
+    void L();
+
+    void M(long j, byte[] bArr);
+
+    void k(long j, float f, boolean z, boolean z2, boolean z3);
+
+    void l(long j, long j2, int i, byte[] bArr);
+
+    void r(long j);
+
+    void s(long j, byte[] bArr);
+
+    void u(long j, byte[] bArr);
+
+    void v(IBinder iBinder);
+
+    void x(long j, int i, float f, float f2, int i2, boolean z, boolean z2, int i3, int i4);
 }

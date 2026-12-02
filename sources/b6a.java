@@ -1,52 +1,25 @@
 // default package
 
+import android.animation.ValueAnimator;
 import android.view.View;
-import java.util.List;
-import org.telegram.tgnet.TLRPC;
+import android.widget.FrameLayout;
+import org.telegram.tgnet.TLObject;
 
-/* compiled from: r8-map-id-f62e236920763c998eb624a0ee24bec0d616b5d14d253ce5ce80e1d3a8d76c43 */
+/* compiled from: r8-map-id-a1fbd2bd6d1f506293aad2a8b3024b9d8b92e90e827b38a0958e3a1a37fff2c9 */
 /* loaded from: classes2.dex */
-public final /* synthetic */ class b6a implements Runnable {
-    public final /* synthetic */ byte a;
-    public final /* synthetic */ e6a b;
-    public final /* synthetic */ Integer c;
+public final class b6a extends FrameLayout {
+    public FrameLayout a;
+    public zi b;
+    public up8 c;
+    public String d;
+    public ValueAnimator e;
+    public float f;
+    public Boolean h;
+    public ValueAnimator n;
 
-    public /* synthetic */ b6a(e6a e6aVar, Integer num, byte b) {
-        this.a = b;
-        this.b = e6aVar;
-        this.c = num;
-    }
-
-    @Override // java.lang.Runnable
-    public final void run() {
-        byte b = this.a;
-        e6a e6aVar = this.b;
-        switch (b) {
-            case 0:
-                e6aVar.d(this.c);
-                break;
-            default:
-                Integer num = this.c;
-                if (num != null) {
-                    try {
-                        e6aVar.Q.performHapticFeedback(0, 1);
-                    } catch (Exception unused) {
-                    }
-                    x4a x4aVar = (x4a) e6aVar;
-                    i6a i6aVar = x4aVar.T.e;
-                    List list = i6a.b2;
-                    i6aVar.k();
-                    TLRPC.TL_emojiStatus tL_emojiStatus = new TLRPC.TL_emojiStatus();
-                    View view = x4aVar.R;
-                    long j = ((r5a) view).e.documentId;
-                    tL_emojiStatus.document_id = j;
-                    i6aVar.o(view, Long.valueOf(j), ((r5a) x4aVar.R).e.document, x4aVar.S, num);
-                    if (x4aVar.S == null) {
-                        nv6.d0(i6aVar.W).F1(tL_emojiStatus);
-                        break;
-                    }
-                }
-                break;
-        }
+    @Override // android.widget.FrameLayout, android.view.View
+    public final void onMeasure(int i, int i2) {
+        setPadding(ol.M(5.0f), ol.M(8.0f), ol.M(5.0f), ol.M(8.0f));
+        super.onMeasure(i, View.MeasureSpec.makeMeasureSpec(getPaddingBottom() + getPaddingTop() + ol.M(44.0f), TLObject.FLAG_30));
     }
 }

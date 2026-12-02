@@ -1,90 +1,82 @@
 // default package
 
-import android.graphics.Rect;
-import android.util.Log;
-import android.view.WindowInsets;
-import java.lang.reflect.Constructor;
-import java.lang.reflect.Field;
+import android.os.SystemClock;
+import org.telegram.utils.twidget.z;
 
-/* compiled from: r8-map-id-f62e236920763c998eb624a0ee24bec0d616b5d14d253ce5ce80e1d3a8d76c43 */
-/* loaded from: classes.dex */
-public final class r7d extends v7d {
-    public static Field e = null;
-    public static boolean f = false;
-    public static Constructor g = null;
-    public static boolean h = false;
-    public WindowInsets c;
-    public kt5 d;
+/* compiled from: r8-map-id-a1fbd2bd6d1f506293aad2a8b3024b9d8b92e90e827b38a0958e3a1a37fff2c9 */
+/* loaded from: classes3.dex */
+public final /* synthetic */ class r7d implements Runnable {
+    public final /* synthetic */ byte a;
+    public final /* synthetic */ boolean b;
+    public final /* synthetic */ Object c;
 
-    public r7d() {
-        this.c = j();
+    public /* synthetic */ r7d(byte b, Object obj, boolean z) {
+        this.a = b;
+        this.c = obj;
+        this.b = z;
     }
 
-    private static WindowInsets j() {
-        if (!f) {
-            try {
-                e = WindowInsets.class.getDeclaredField("CONSUMED");
-            } catch (ReflectiveOperationException e2) {
-                Log.i("WindowInsetsCompat", "Could not retrieve WindowInsets.CONSUMED field", e2);
-            }
-            f = true;
-        }
-        Field field = e;
-        if (field != null) {
-            try {
-                WindowInsets windowInsets = (WindowInsets) field.get(null);
-                if (windowInsets != null) {
-                    return new WindowInsets(windowInsets);
+    @Override // java.lang.Runnable
+    public final void run() {
+        switch (this.a) {
+            case 0:
+                z zVar = (z) this.c;
+                boolean z = this.b;
+                if (!zVar.A && zVar.v != 0) {
+                    zVar.v = 0L;
+                    boolean z2 = false;
+                    zVar.o.set(false);
+                    zVar.U = "Widget engine stopped";
+                    j7d j7dVar = zVar.R;
+                    if (j7dVar != null) {
+                        if (!z) {
+                            long elapsedRealtime = SystemClock.elapsedRealtime();
+                            if (elapsedRealtime - j7dVar.C > 60000) {
+                                j7dVar.C = elapsedRealtime;
+                                j7dVar.B = 0;
+                            }
+                            if (j7dVar.n) {
+                                int i = j7dVar.B;
+                                j7dVar.B = i + 1;
+                                if (i < 2) {
+                                    z2 = true;
+                                }
+                            }
+                            j7dVar.n();
+                            if (j7dVar.d != null) {
+                                raf.k(j7dVar, z2);
+                            } else if (z2) {
+                                j7dVar.a();
+                            }
+                            if (!z2) {
+                                j7dVar.g("Widget engine stopped");
+                                break;
+                            }
+                        } else {
+                            if (j7dVar.n && j7dVar.m && !j7dVar.o) {
+                                z2 = true;
+                            }
+                            j7dVar.n();
+                            if (z2) {
+                                if (j7dVar.d == null) {
+                                    j7dVar.a();
+                                    break;
+                                } else {
+                                    raf.k(j7dVar, true);
+                                    break;
+                                }
+                            }
+                        }
+                    }
                 }
-            } catch (ReflectiveOperationException e3) {
-                Log.i("WindowInsetsCompat", "Could not get value from WindowInsets.CONSUMED field", e3);
-            }
+                break;
+            default:
+                c28 c28Var = (c28) this.c;
+                if (!this.b) {
+                    c28Var.R0.setVisibility(8);
+                    break;
+                }
+                break;
         }
-        if (!h) {
-            try {
-                g = WindowInsets.class.getConstructor(Rect.class);
-            } catch (ReflectiveOperationException e4) {
-                Log.i("WindowInsetsCompat", "Could not retrieve WindowInsets(Rect) constructor", e4);
-            }
-            h = true;
-        }
-        Constructor constructor = g;
-        if (constructor != null) {
-            try {
-                return (WindowInsets) constructor.newInstance(new Rect());
-            } catch (ReflectiveOperationException e5) {
-                Log.i("WindowInsetsCompat", "Could not invoke WindowInsets(Rect) constructor", e5);
-            }
-        }
-        return null;
-    }
-
-    @Override // v7d
-    public f8d b() {
-        a();
-        f8d h2 = f8d.h(null, this.c);
-        kt5[] kt5VarArr = this.b;
-        c8d c8dVar = h2.a;
-        c8dVar.q(kt5VarArr);
-        c8dVar.s(this.d);
-        return h2;
-    }
-
-    @Override // v7d
-    public void e(kt5 kt5Var) {
-        this.d = kt5Var;
-    }
-
-    @Override // v7d
-    public void g(kt5 kt5Var) {
-        WindowInsets windowInsets = this.c;
-        if (windowInsets != null) {
-            this.c = windowInsets.replaceSystemWindowInsets(kt5Var.a, kt5Var.b, kt5Var.c, kt5Var.d);
-        }
-    }
-
-    public r7d(f8d f8dVar) {
-        super(f8dVar);
-        this.c = f8dVar.g();
     }
 }

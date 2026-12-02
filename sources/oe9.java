@@ -1,53 +1,123 @@
 // default package
 
-import com.google.android.gms.cast.MediaError;
-import java.util.ArrayList;
+import android.os.Bundle;
 
-/* compiled from: r8-map-id-f62e236920763c998eb624a0ee24bec0d616b5d14d253ce5ce80e1d3a8d76c43 */
+/* compiled from: r8-map-id-a1fbd2bd6d1f506293aad2a8b3024b9d8b92e90e827b38a0958e3a1a37fff2c9 */
 /* loaded from: classes.dex */
-public abstract class oe9 {
-    public void a() {
+public final class oe9 extends xz6 implements ke9 {
+    public final String a;
+    public final String b;
+    public boolean c;
+    public int d = -1;
+    public int e;
+    public je9 f;
+    public int g;
+    public final /* synthetic */ pe9 h;
+
+    public oe9(pe9 pe9Var, String str, String str2) {
+        this.h = pe9Var;
+        this.a = str;
+        this.b = str2;
     }
 
-    public void c() {
+    @Override // ke9
+    public final int a() {
+        return this.g;
     }
 
-    public void d() {
+    @Override // ke9
+    public final void b(je9 je9Var) {
+        this.f = je9Var;
+        int i = je9Var.e;
+        je9Var.e = i + 1;
+        Bundle bundle = new Bundle();
+        bundle.putString("routeId", this.a);
+        bundle.putString("routeGroupId", this.b);
+        int i2 = je9Var.d;
+        je9Var.d = i2 + 1;
+        je9Var.b(3, i2, i, null, bundle);
+        this.g = i;
+        if (this.c) {
+            je9Var.a(i);
+            int i3 = this.d;
+            if (i3 >= 0) {
+                je9Var.c(this.g, i3);
+                this.d = -1;
+            }
+            int i4 = this.e;
+            if (i4 != 0) {
+                je9Var.d(this.g, i4);
+                this.e = 0;
+            }
+        }
     }
 
-    public void e() {
+    @Override // ke9
+    public final void c() {
+        je9 je9Var = this.f;
+        if (je9Var != null) {
+            int i = this.g;
+            int i2 = je9Var.d;
+            je9Var.d = i2 + 1;
+            je9Var.b(4, i2, i, null, null);
+            this.f = null;
+            this.g = 0;
+        }
     }
 
-    public void f() {
+    @Override // xz6
+    public final void d() {
+        pe9 pe9Var = this.h;
+        pe9Var.w.remove(this);
+        c();
+        pe9Var.r();
     }
 
-    public void g() {
+    @Override // xz6
+    public final void e() {
+        this.c = true;
+        je9 je9Var = this.f;
+        if (je9Var != null) {
+            je9Var.a(this.g);
+        }
     }
 
-    public void o() {
+    @Override // xz6
+    public final void f(int i) {
+        je9 je9Var = this.f;
+        if (je9Var != null) {
+            je9Var.c(this.g, i);
+        } else {
+            this.d = i;
+            this.e = 0;
+        }
     }
 
-    public void b(MediaError mediaError) {
+    @Override // xz6
+    public final void g() {
+        h(0);
     }
 
-    public void i(int[] iArr) {
+    @Override // xz6
+    public final void h(int i) {
+        this.c = false;
+        je9 je9Var = this.f;
+        if (je9Var != null) {
+            int i2 = this.g;
+            Bundle j = ny6.j(i, "unselectReason");
+            int i3 = je9Var.d;
+            je9Var.d = i3 + 1;
+            je9Var.b(6, i3, i2, null, j);
+        }
     }
 
-    public void k(ix6[] ix6VarArr) {
-    }
-
-    public void l(int[] iArr) {
-    }
-
-    public void n(int[] iArr) {
-    }
-
-    public void j(int[] iArr, int i) {
-    }
-
-    public void m(ArrayList arrayList, ArrayList arrayList2, int i) {
-    }
-
-    public void h(String str, long j, int i, long j2, long j3) {
+    @Override // xz6
+    public final void i(int i) {
+        je9 je9Var = this.f;
+        if (je9Var != null) {
+            je9Var.d(this.g, i);
+        } else {
+            this.e += i;
+        }
     }
 }

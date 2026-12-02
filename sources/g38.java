@@ -1,48 +1,43 @@
 // default package
 
-import android.animation.Animator;
-import android.animation.AnimatorListenerAdapter;
-import org.telegram.ui.Components.EditTextBoldCursor;
+import java.io.IOException;
 
-/* compiled from: r8-map-id-f62e236920763c998eb624a0ee24bec0d616b5d14d253ce5ce80e1d3a8d76c43 */
-/* loaded from: classes2.dex */
-public final class g38 extends AnimatorListenerAdapter {
-    public final /* synthetic */ byte a;
-    public final /* synthetic */ h38 b;
+/* compiled from: r8-map-id-a1fbd2bd6d1f506293aad2a8b3024b9d8b92e90e827b38a0958e3a1a37fff2c9 */
+/* loaded from: classes.dex */
+public class g38 extends IOException {
+    public final boolean a;
+    public final byte b;
 
-    public /* synthetic */ g38(h38 h38Var, byte b) {
-        this.a = b;
-        this.b = h38Var;
+    /* JADX WARN: Multi-variable type inference failed */
+    public g38(String str, Exception exc, boolean z, int i) {
+        super(str, exc);
+        this.a = z;
+        this.b = i;
     }
 
-    @Override // android.animation.AnimatorListenerAdapter, android.animation.Animator.AnimatorListener
-    public final void onAnimationEnd(Animator animator) {
-        EditTextBoldCursor editTextBoldCursor;
-        byte b = this.a;
-        h38 h38Var = this.b;
-        switch (b) {
-            case 0:
-                o38 o38Var = h38Var.d;
-                if (!o38Var.Q) {
-                    o38Var.b0 = 1.0f;
-                    o38Var.h(1.0f);
-                    break;
-                }
-                break;
-            default:
-                o38 o38Var2 = h38Var.d;
-                if (!o38Var2.Q) {
-                    tj5 tj5Var = h38Var.c;
-                    if (tj5Var != null) {
-                        tj5Var.run();
-                    }
-                    if (wja.q == 1 && o38Var2.y.getVisibility() != 0 && (editTextBoldCursor = o38Var2.r) != null) {
-                        editTextBoldCursor.requestFocus();
-                        gl.F3(o38Var2.r);
-                        break;
-                    }
-                }
-                break;
-        }
+    public static g38 a(String str, Exception exc) {
+        return new g38(str, exc, true, 1);
+    }
+
+    public static g38 b(String str, Exception exc) {
+        return new g38(str, exc, true, 4);
+    }
+
+    public static g38 c(String str) {
+        return new g38(str, null, true, 8);
+    }
+
+    public static g38 d(String str) {
+        return new g38(str, null, false, 1);
+    }
+
+    @Override // java.lang.Throwable
+    public String getMessage() {
+        String message = super.getMessage();
+        StringBuilder sb = new StringBuilder(message != null ? message.concat(" ") : "");
+        sb.append("{contentIsMalformed=");
+        sb.append(this.a);
+        sb.append(", dataType=");
+        return dn9.l(sb, this.b, "}");
     }
 }

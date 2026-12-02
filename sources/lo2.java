@@ -1,242 +1,238 @@
 // default package
 
-import android.app.ActivityManager;
-import android.content.Context;
-import android.content.res.Resources;
-import android.os.Build;
-import android.os.Debug;
-import android.util.Log;
-import java.io.Closeable;
-import java.io.File;
-import java.io.FileInputStream;
-import java.io.IOException;
-import java.security.MessageDigest;
-import java.security.NoSuchAlgorithmException;
-import java.util.Scanner;
+import android.graphics.Color;
 
-/* compiled from: r8-map-id-f62e236920763c998eb624a0ee24bec0d616b5d14d253ce5ce80e1d3a8d76c43 */
-/* loaded from: classes.dex */
+/* compiled from: r8-map-id-a1fbd2bd6d1f506293aad2a8b3024b9d8b92e90e827b38a0958e3a1a37fff2c9 */
+/* loaded from: classes2.dex */
 public abstract class lo2 {
-    public static final char[] a = {'0', '1', '2', '3', '4', '5', '6', '7', '8', '9', 'a', 'b', 'c', 'd', 'e', 'f'};
-    public static final int[] b = {96000, 88200, 64000, 48000, 44100, 32000, 24000, 22050, cd1.AUDIO_CONTENT_SAMPLING_RATE, 12000, 11025, 8000, 7350};
-    public static final int[] c = {0, 1, 2, 3, 4, 5, 6, 8, -1, -1, -1, 7, 8, -1, 8, -1};
+    public static final ThreadLocal a = new ThreadLocal();
 
-    public static synchronized long a(Context context) {
-        long j;
-        synchronized (lo2.class) {
-            ActivityManager.MemoryInfo memoryInfo = new ActivityManager.MemoryInfo();
-            ((ActivityManager) context.getSystemService("activity")).getMemoryInfo(memoryInfo);
-            j = memoryInfo.totalMem;
+    public static int a(float[] fArr) {
+        int round;
+        int round2;
+        int i = 0;
+        float f = fArr[0];
+        float f2 = fArr[1];
+        float f3 = fArr[2];
+        float abs = (1.0f - Math.abs((f3 * 2.0f) - 1.0f)) * f2;
+        float f4 = f3 - (0.5f * abs);
+        float abs2 = (1.0f - Math.abs(((f / 60.0f) % 2.0f) - 1.0f)) * abs;
+        switch (((int) f) / 60) {
+            case 0:
+                i = Math.round((abs + f4) * 255.0f);
+                round = Math.round((abs2 + f4) * 255.0f);
+                round2 = Math.round(f4 * 255.0f);
+                break;
+            case 1:
+                i = Math.round((abs2 + f4) * 255.0f);
+                round = Math.round((abs + f4) * 255.0f);
+                round2 = Math.round(f4 * 255.0f);
+                break;
+            case 2:
+                i = Math.round(f4 * 255.0f);
+                round = Math.round((abs + f4) * 255.0f);
+                round2 = Math.round((abs2 + f4) * 255.0f);
+                break;
+            case 3:
+                i = Math.round(f4 * 255.0f);
+                round = Math.round((abs2 + f4) * 255.0f);
+                round2 = Math.round((abs + f4) * 255.0f);
+                break;
+            case 4:
+                i = Math.round((abs2 + f4) * 255.0f);
+                round = Math.round(f4 * 255.0f);
+                round2 = Math.round((abs + f4) * 255.0f);
+                break;
+            case 5:
+            case 6:
+                i = Math.round((abs + f4) * 255.0f);
+                round = Math.round(f4 * 255.0f);
+                round2 = Math.round((abs2 + f4) * 255.0f);
+                break;
+            default:
+                round2 = 0;
+                round = 0;
+                break;
         }
-        return j;
+        return Color.rgb(m(i), m(round), m(round2));
     }
 
-    public static void b(Closeable closeable, String str) {
-        if (closeable != null) {
-            try {
-                closeable.close();
-            } catch (IOException e) {
-                Log.e("FirebaseCrashlytics", str, e);
-            }
+    public static int b(double d, double d2, double d3) {
+        ThreadLocal threadLocal = a;
+        double[] dArr = (double[]) threadLocal.get();
+        if (dArr == null) {
+            dArr = new double[3];
+            threadLocal.set(dArr);
         }
+        double d4 = (d + 16.0d) / 116.0d;
+        double d5 = (d2 / 500.0d) + d4;
+        double d6 = d4 - (d3 / 200.0d);
+        double pow = Math.pow(d5, 3.0d);
+        if (pow <= 0.008856d) {
+            pow = ((d5 * 116.0d) - 16.0d) / 903.3d;
+        }
+        double pow2 = d > 7.9996247999999985d ? Math.pow(d4, 3.0d) : d / 903.3d;
+        double pow3 = Math.pow(d6, 3.0d);
+        if (pow3 <= 0.008856d) {
+            pow3 = ((d6 * 116.0d) - 16.0d) / 903.3d;
+        }
+        double d7 = pow * 95.047d;
+        dArr[0] = d7;
+        double d8 = pow2 * 100.0d;
+        dArr[1] = d8;
+        double d9 = pow3 * 108.883d;
+        dArr[2] = d9;
+        return e(d7, d8, d9);
     }
 
-    public static boolean c(Context context, String str, boolean z) {
-        Resources resources;
-        if (context != null && (resources = context.getResources()) != null) {
-            int e = e(context, str, "bool");
-            if (e > 0) {
-                return resources.getBoolean(e);
-            }
-            int e2 = e(context, str, "string");
-            if (e2 > 0) {
-                return Boolean.parseBoolean(context.getString(e2));
-            }
-        }
-        return z;
-    }
-
-    /* JADX WARN: Multi-variable type inference failed */
-    /* JADX WARN: Type inference failed for: r0v1, types: [int] */
-    /* JADX WARN: Type inference failed for: r0v5 */
-    /* JADX WARN: Type inference failed for: r0v6 */
-    public static int d() {
-        boolean h = h();
-        ?? r0 = h;
-        if (i()) {
-            r0 = (h ? 1 : 0) | 2;
-        }
-        return (Debug.isDebuggerConnected() || Debug.waitingForDebugger()) ? r0 | 4 : r0;
-    }
-
-    public static int e(Context context, String str, String str2) {
-        String packageName;
-        Resources resources = context.getResources();
-        int i = context.getApplicationContext().getApplicationInfo().icon;
-        if (i > 0) {
-            try {
-                packageName = context.getResources().getResourcePackageName(i);
-                if ("android".equals(packageName)) {
-                    packageName = context.getPackageName();
-                }
-            } catch (Resources.NotFoundException unused) {
-                packageName = context.getPackageName();
-            }
+    public static void c(int i, int i2, int i3, float[] fArr) {
+        float z;
+        float abs;
+        float f = i / 255.0f;
+        float f2 = i2 / 255.0f;
+        float f3 = i3 / 255.0f;
+        float max = Math.max(f, Math.max(f2, f3));
+        float min = Math.min(f, Math.min(f2, f3));
+        float f4 = max - min;
+        float f5 = (max + min) / 2.0f;
+        if (max == min) {
+            z = 0.0f;
+            abs = 0.0f;
         } else {
-            packageName = context.getPackageName();
+            z = max == f ? ((f2 - f3) / f4) % 6.0f : max == f2 ? cq1.z(f3, f, f4, 2.0f) : cq1.z(f, f2, f4, 4.0f);
+            abs = f4 / (1.0f - Math.abs((2.0f * f5) - 1.0f));
         }
-        return resources.getIdentifier(str, str2, packageName);
+        float f6 = (z * 60.0f) % 360.0f;
+        if (f6 < 0.0f) {
+            f6 += 360.0f;
+        }
+        fArr[0] = f6 < 0.0f ? 0.0f : Math.min(f6, 360.0f);
+        fArr[1] = abs < 0.0f ? 0.0f : Math.min(abs, 1.0f);
+        fArr[2] = f5 >= 0.0f ? Math.min(f5, 1.0f) : 0.0f;
     }
 
-    public static int f(ne1 ne1Var) {
-        int f = ne1Var.f(4);
-        if (f == 15) {
-            if (ne1Var.b() >= 24) {
-                return ne1Var.f(24);
-            }
-            throw q28.a("AAC header insufficient data", null);
+    public static void d(int i, int i2, int i3, double[] dArr) {
+        if (dArr.length != 3) {
+            of6.i("outXyz must have a length of 3.");
+            return;
         }
-        if (f < 13) {
-            return b[f];
-        }
-        throw q28.a("AAC header wrong Sampling Frequency Index", null);
+        double d = i / 255.0d;
+        double pow = d < 0.04045d ? d / 12.92d : Math.pow((d + 0.055d) / 1.055d, 2.4d);
+        double d2 = i2 / 255.0d;
+        double pow2 = d2 < 0.04045d ? d2 / 12.92d : Math.pow((d2 + 0.055d) / 1.055d, 2.4d);
+        double d3 = i3 / 255.0d;
+        double pow3 = d3 < 0.04045d ? d3 / 12.92d : Math.pow((d3 + 0.055d) / 1.055d, 2.4d);
+        dArr[0] = ((0.1805d * pow3) + (0.3576d * pow2) + (0.4124d * pow)) * 100.0d;
+        dArr[1] = ((0.0722d * pow3) + (0.7152d * pow2) + (0.2126d * pow)) * 100.0d;
+        dArr[2] = ((pow3 * 0.9505d) + (pow2 * 0.1192d) + (pow * 0.0193d)) * 100.0d;
     }
 
-    public static String g(byte[] bArr) {
-        char[] cArr = new char[bArr.length << 1];
-        for (int i = 0; i < bArr.length; i++) {
-            byte b2 = bArr[i];
-            int i2 = i << 1;
-            char[] cArr2 = a;
-            cArr[i2] = cArr2[(b2 & 255) >>> 4];
-            cArr[i2 + 1] = cArr2[b2 & 15];
-        }
-        return new String(cArr);
+    public static int e(double d, double d2, double d3) {
+        double d4 = (((-0.4986d) * d3) + (((-1.5372d) * d2) + (3.2406d * d))) / 100.0d;
+        double d5 = ((0.0415d * d3) + ((1.8758d * d2) + ((-0.9689d) * d))) / 100.0d;
+        double d6 = ((1.057d * d3) + (((-0.204d) * d2) + (0.0557d * d))) / 100.0d;
+        return Color.rgb(m((int) Math.round((d4 > 0.0031308d ? (Math.pow(d4, 0.4166666666666667d) * 1.055d) - 0.055d : d4 * 12.92d) * 255.0d)), m((int) Math.round((d5 > 0.0031308d ? (Math.pow(d5, 0.4166666666666667d) * 1.055d) - 0.055d : d5 * 12.92d) * 255.0d)), m((int) Math.round((d6 > 0.0031308d ? (Math.pow(d6, 0.4166666666666667d) * 1.055d) - 0.055d : d6 * 12.92d) * 255.0d)));
     }
 
-    public static boolean h() {
-        if (Build.PRODUCT.contains("sdk")) {
-            return true;
-        }
-        String str = Build.HARDWARE;
-        return str.contains("goldfish") || str.contains("ranchu");
+    public static int f(float f, int i, int i2) {
+        float f2 = 1.0f - f;
+        return Color.argb((int) ((Color.alpha(i2) * f) + (Color.alpha(i) * f2)), (int) ((Color.red(i2) * f) + (Color.red(i) * f2)), (int) ((Color.green(i2) * f) + (Color.green(i) * f2)), (int) ((Color.blue(i2) * f) + (Color.blue(i) * f2)));
     }
 
-    public static boolean i() {
-        boolean h = h();
-        String str = Build.TAGS;
-        if ((h || str == null || !str.contains("test-keys")) && !pp1.t("/system/app/Superuser.apk")) {
-            return !h && new File("/system/xbin/su").exists();
+    public static double g(int i, int i2) {
+        if (Color.alpha(i2) != 255) {
+            k32.b(Integer.toHexString(i2), "background can not be translucent: #");
+            return 0.0d;
         }
-        return true;
+        if (Color.alpha(i) < 255) {
+            i = k(i, i2);
+        }
+        double h = h(i) + 0.05d;
+        double h2 = h(i2) + 0.05d;
+        return Math.max(h, h2) / Math.min(h, h2);
     }
 
-    public static h1 j(ne1 ne1Var, boolean z) {
-        int f = ne1Var.f(5);
-        if (f == 31) {
-            f = ne1Var.f(6) + 32;
+    public static double h(int i) {
+        ThreadLocal threadLocal = a;
+        double[] dArr = (double[]) threadLocal.get();
+        if (dArr == null) {
+            dArr = new double[3];
+            threadLocal.set(dArr);
         }
-        int f2 = f(ne1Var);
-        int f3 = ne1Var.f(4);
-        String j = nm9.j(f, "mp4a.40.");
-        if (f == 5 || f == 29) {
-            f2 = f(ne1Var);
-            int f4 = ne1Var.f(5);
-            if (f4 == 31) {
-                f4 = ne1Var.f(6) + 32;
-            }
-            f = f4;
-            if (f == 22) {
-                f3 = ne1Var.f(4);
-            }
-        }
-        if (z) {
-            if (f != 1 && f != 2 && f != 3 && f != 4 && f != 6 && f != 7 && f != 17) {
-                switch (f) {
-                    case 19:
-                    case 20:
-                    case 21:
-                    case 22:
-                    case 23:
-                        break;
-                    default:
-                        throw q28.d("Unsupported audio object type: " + f);
-                }
-            }
-            if (ne1Var.e()) {
-                bld.f("AacUtil", "Unexpected frameLengthFlag = 1");
-            }
-            if (ne1Var.e()) {
-                ne1Var.n(14);
-            }
-            boolean e = ne1Var.e();
-            if (f3 == 0) {
-                u5d.b();
-                return null;
-            }
-            if (f == 6 || f == 20) {
-                ne1Var.n(3);
-            }
-            if (e) {
-                if (f == 22) {
-                    ne1Var.n(16);
-                }
-                if (f == 17 || f == 19 || f == 20 || f == 23) {
-                    ne1Var.n(3);
-                }
-                ne1Var.n(1);
-            }
-            switch (f) {
-                case 17:
-                case 19:
-                case 20:
-                case 21:
-                case 22:
-                case 23:
-                    int f5 = ne1Var.f(2);
-                    if (f5 == 2 || f5 == 3) {
-                        throw q28.d("Unsupported epConfig: " + f5);
-                    }
-            }
-        }
-        int i = c[f3];
-        if (i == -1) {
-            throw q28.a(null, null);
-        }
-        h1 h1Var = new h1();
-        h1Var.a = f2;
-        h1Var.b = i;
-        h1Var.c = j;
-        return h1Var;
+        d(Color.red(i), Color.green(i), Color.blue(i), dArr);
+        return dArr[1] / 100.0d;
     }
 
-    public static String k(String str) {
-        byte[] bytes = str.getBytes();
-        try {
-            MessageDigest messageDigest = MessageDigest.getInstance("SHA-1");
-            messageDigest.update(bytes);
-            return g(messageDigest.digest());
-        } catch (NoSuchAlgorithmException e) {
-            Log.e("FirebaseCrashlytics", "Could not create hashing algorithm: SHA-1, returning empty string.", e);
-            return "";
+    public static int i(float f, int i, int i2) {
+        int alpha = Color.alpha(i2);
+        int i3 = es7.d4;
+        if (alpha != 255) {
+            k32.b(Integer.toHexString(i2), "background can not be translucent: #");
+            return 0;
         }
+        double d = f;
+        if (g(o(i, es7.d4), i2) < d) {
+            return -1;
+        }
+        int i4 = 0;
+        for (int i5 = 0; i5 <= 10 && i3 - i4 > 1; i5++) {
+            int i6 = (i4 + i3) / 2;
+            if (g(o(i, i6), i2) < d) {
+                i4 = i6;
+            } else {
+                i3 = i6;
+            }
+        }
+        return i3;
     }
 
-    public static String l(FileInputStream fileInputStream) {
-        Scanner useDelimiter = new Scanner(fileInputStream).useDelimiter("\\A");
-        try {
-            String next = useDelimiter.hasNext() ? useDelimiter.next() : "";
-            useDelimiter.close();
-            return next;
-        } catch (Throwable th) {
-            if (useDelimiter != null) {
-                try {
-                    useDelimiter.close();
-                } catch (Throwable th2) {
-                    th.addSuppressed(th2);
-                }
-            }
-            throw th;
+    public static void j(int i, double[] dArr) {
+        d(Color.red(i), Color.green(i), Color.blue(i), dArr);
+        double d = dArr[0];
+        double d2 = dArr[1];
+        double d3 = dArr[2];
+        if (dArr.length != 3) {
+            of6.i("outLab must have a length of 3.");
+            return;
         }
+        double n = n(d / 95.047d);
+        double n2 = n(d2 / 100.0d);
+        double n3 = n(d3 / 108.883d);
+        dArr[0] = Math.max(0.0d, (116.0d * n2) - 16.0d);
+        dArr[1] = (n - n2) * 500.0d;
+        dArr[2] = (n2 - n3) * 200.0d;
+    }
+
+    public static int k(int i, int i2) {
+        int alpha = Color.alpha(i2);
+        int alpha2 = Color.alpha(i);
+        int i3 = 255 - (((255 - alpha2) * (255 - alpha)) / es7.d4);
+        return Color.argb(i3, l(Color.red(i), alpha2, Color.red(i2), alpha, i3), l(Color.green(i), alpha2, Color.green(i2), alpha, i3), l(Color.blue(i), alpha2, Color.blue(i2), alpha, i3));
+    }
+
+    public static int l(int i, int i2, int i3, int i4, int i5) {
+        if (i5 == 0) {
+            return 0;
+        }
+        return cq1.h(es7.d4, i2, i3 * i4, (i * es7.d4) * i2) / (i5 * es7.d4);
+    }
+
+    public static int m(int i) {
+        if (i < 0) {
+            return 0;
+        }
+        return Math.min(i, es7.d4);
+    }
+
+    public static double n(double d) {
+        return d > 0.008856d ? Math.pow(d, 0.3333333333333333d) : ((d * 903.3d) + 16.0d) / 116.0d;
+    }
+
+    public static int o(int i, int i2) {
+        if (i2 >= 0 && i2 <= 255) {
+            return (i & 16777215) | (i2 << 24);
+        }
+        of6.i("alpha must be between 0 and 255.");
+        return 0;
     }
 }

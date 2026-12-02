@@ -1,41 +1,23 @@
 // default package
 
+import android.os.Bundle;
 import android.os.Parcel;
 import android.os.Parcelable;
-import java.util.Arrays;
 
-/* compiled from: r8-map-id-f62e236920763c998eb624a0ee24bec0d616b5d14d253ce5ce80e1d3a8d76c43 */
+/* compiled from: r8-map-id-a1fbd2bd6d1f506293aad2a8b3024b9d8b92e90e827b38a0958e3a1a37fff2c9 */
 /* loaded from: classes.dex */
-public final class nkd extends c4 {
-    public static final Parcelable.Creator<nkd> CREATOR = new vjd(6);
-    public final yjd a;
-    public final yjd b;
+public abstract class nkd {
+    public static final /* synthetic */ int a = 0;
 
-    public nkd(yjd yjdVar, yjd yjdVar2) {
-        this.a = yjdVar;
-        this.b = yjdVar2;
+    static {
+        nkd.class.getClassLoader();
     }
 
-    public final boolean equals(Object obj) {
-        if (this == obj) {
-            return true;
+    public static Parcelable a(Parcel parcel) {
+        Parcelable.Creator creator = Bundle.CREATOR;
+        if (parcel.readInt() == 0) {
+            return null;
         }
-        if (!(obj instanceof nkd)) {
-            return false;
-        }
-        nkd nkdVar = (nkd) obj;
-        return ee1.d(this.a, nkdVar.a) && ee1.d(this.b, nkdVar.b);
-    }
-
-    public final int hashCode() {
-        return Arrays.hashCode(new Object[]{this.a, this.b});
-    }
-
-    @Override // android.os.Parcelable
-    public final void writeToParcel(Parcel parcel, int i) {
-        int r = y3f.r(parcel, 20293);
-        y3f.k(parcel, 2, this.a, i);
-        y3f.k(parcel, 3, this.b, i);
-        y3f.s(parcel, r);
+        return (Parcelable) creator.createFromParcel(parcel);
     }
 }

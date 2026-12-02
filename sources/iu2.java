@@ -1,32 +1,50 @@
 // default package
 
-import com.google.android.gms.tasks.OnFailureListener;
-import com.google.android.gms.tasks.OnSuccessListener;
-import com.google.android.play.core.integrity.IntegrityTokenResponse;
-import org.telegram.tgnet.ConnectionsManager;
+import java.util.concurrent.TimeUnit;
+import java.util.function.LongSupplier;
 
-/* compiled from: r8-map-id-f62e236920763c998eb624a0ee24bec0d616b5d14d253ce5ce80e1d3a8d76c43 */
-/* loaded from: classes.dex */
-public final /* synthetic */ class iu2 implements OnSuccessListener, OnFailureListener {
-    public final /* synthetic */ int a;
-    public final /* synthetic */ long b;
-    public final /* synthetic */ int c;
-    public final /* synthetic */ String d;
+/* compiled from: r8-map-id-a1fbd2bd6d1f506293aad2a8b3024b9d8b92e90e827b38a0958e3a1a37fff2c9 */
+/* loaded from: classes3.dex */
+public final class iu2 extends qt2 {
+    public int d;
+    public rr e;
+    public TimeUnit f;
 
-    public /* synthetic */ iu2(int i, long j, String str, int i2) {
-        this.a = i;
-        this.b = j;
-        this.c = i2;
-        this.d = str;
+    /* JADX WARN: Multi-variable type inference failed */
+    /* JADX WARN: Type inference failed for: r4v1, types: [hu2] */
+    /* JADX WARN: Type inference failed for: r5v0, types: [iu2, qt2] */
+    public final ju2 u(eu2 eu2Var) {
+        if (this.e == null) {
+            long j = this.d;
+            r(j >= 0 && j <= Long.MAX_VALUE, Long.valueOf(j));
+        }
+        if (this.f == null) {
+            throw new IllegalStateException("ConfigTime " + s() + " without a unit");
+        }
+        String s = s();
+        rr rrVar = this.e;
+        if (rrVar == null) {
+            final long j2 = this.d;
+            rrVar = new LongSupplier(j2) { // from class: hu2
+                public final /* synthetic */ int a;
+
+                {
+                    this.a = (int) j2;
+                }
+
+                @Override // java.util.function.LongSupplier
+                public final long getAsLong() {
+                    return this.a;
+                }
+            };
+        }
+        ju2 ju2Var = new ju2(s, rrVar, this.f, this.a);
+        q(eu2Var, ju2Var);
+        return ju2Var;
     }
 
-    @Override // com.google.android.gms.tasks.OnFailureListener
-    public final void onFailure(Exception exc) {
-        ConnectionsManager.lambda$onIntegrityCheckClassic$26(this.a, this.b, this.c, this.d, exc);
-    }
-
-    @Override // com.google.android.gms.tasks.OnSuccessListener
-    public final void onSuccess(Object obj) {
-        ConnectionsManager.lambda$onIntegrityCheckClassic$25(this.a, this.b, this.c, this.d, (IntegrityTokenResponse) obj);
+    public final void v(long j) {
+        this.d = (int) j;
+        this.e = null;
     }
 }

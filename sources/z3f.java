@@ -1,21 +1,18 @@
 // default package
 
-/* compiled from: r8-map-id-f62e236920763c998eb624a0ee24bec0d616b5d14d253ce5ce80e1d3a8d76c43 */
-/* loaded from: classes.dex */
-public final class z3f {
-    public final mbf a;
-    public final o3f b;
-    public final d3f c;
-    public final k7f d;
-    public final z6f e;
-    public final xzd f;
+import java.lang.ref.Reference;
+import java.util.ArrayList;
 
-    public /* synthetic */ z3f(dp dpVar) {
-        this.a = (mbf) dpVar.a;
-        this.b = (o3f) dpVar.b;
-        this.c = (d3f) dpVar.c;
-        this.d = (k7f) dpVar.d;
-        this.e = (z6f) dpVar.e;
-        this.f = (xzd) dpVar.f;
+/* compiled from: r8-map-id-a1fbd2bd6d1f506293aad2a8b3024b9d8b92e90e827b38a0958e3a1a37fff2c9 */
+/* loaded from: classes.dex */
+public abstract class z3f {
+    public static void a(ArrayList arrayList, Object obj) {
+        for (int size = arrayList.size() - 1; size >= 0; size--) {
+            Object obj2 = ((Reference) arrayList.get(size)).get();
+            if (obj2 == null || obj2 == obj) {
+                arrayList.remove(size);
+                return;
+            }
+        }
     }
 }

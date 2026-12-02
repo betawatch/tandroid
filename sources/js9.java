@@ -1,111 +1,50 @@
 // default package
 
-import android.hardware.camera2.CameraDevice;
-import android.os.HandlerThread;
+import java.io.File;
+import org.telegram.tgnet.ConnectionsManager;
+import org.telegram.tgnet.TLRPC;
+import org.telegram.tgnet.tl.TL_account;
 
-/* compiled from: r8-map-id-f62e236920763c998eb624a0ee24bec0d616b5d14d253ce5ce80e1d3a8d76c43 */
-/* loaded from: classes3.dex */
-public final class js9 extends CameraDevice.StateCallback {
-    public final CameraDevice.StateCallback a;
-    public final boolean b;
+/* compiled from: r8-map-id-a1fbd2bd6d1f506293aad2a8b3024b9d8b92e90e827b38a0958e3a1a37fff2c9 */
+/* loaded from: classes2.dex */
+public final class js9 implements as7 {
+    public final int a;
+    public final String b;
     public boolean c;
-    public boolean d;
-    public boolean e;
-    public final /* synthetic */ ks9 f;
 
-    public js9(ks9 ks9Var, CameraDevice.StateCallback stateCallback, boolean z) {
-        this.f = ks9Var;
-        this.a = stateCallback;
-        this.b = z;
-        ks9Var.w0++;
+    public js9(String str, int i) {
+        this.a = i;
+        this.b = str;
+        es7.f(i).a(this, es7.U1);
+        es7.f(i).a(this, es7.V1);
+        qe4.H(i).j0(false, ConnectionsManager.FileTypeAudio, str, true);
     }
 
     public final void a() {
-        boolean z = this.b;
-        ks9 ks9Var = this.f;
-        if (z) {
-            if (ks9Var.v0 == this) {
-                ks9Var.v0 = null;
+        int i = this.a;
+        es7.f(i).n(this, es7.U1);
+        es7.f(i).n(this, es7.V1);
+    }
+
+    @Override // as7
+    public final void didReceivedNotification(int i, int i2, Object... objArr) {
+        if (i == es7.U1) {
+            String str = (String) objArr[0];
+            if (this.c || !str.equals(this.b)) {
+                return;
             }
-        } else if (ks9Var.u0 == this) {
-            ks9Var.u0 = null;
+            TLRPC.InputFile inputFile = (TLRPC.InputFile) objArr[1];
+            TL_account.uploadRingtone uploadringtone = new TL_account.uploadRingtone();
+            uploadringtone.file = inputFile;
+            uploadringtone.file_name = inputFile.name;
+            String E = qe4.E(new File(inputFile.name));
+            uploadringtone.mime_type = E;
+            if ("ogg".equals(E)) {
+                uploadringtone.mime_type = "audio/ogg";
+            } else {
+                uploadringtone.mime_type = "audio/mpeg";
+            }
+            ConnectionsManager.getInstance(this.a).sendRequest(uploadringtone, new g55(this, (byte) 29));
         }
-    }
-
-    public final boolean b() {
-        if (this.f.t0) {
-            return false;
-        }
-        boolean z = this.b;
-        ks9 ks9Var = this.f;
-        return (z ? ks9Var.v0 : ks9Var.u0) == this;
-    }
-
-    public final void c() {
-        if (this.c) {
-            return;
-        }
-        this.c = true;
-        ks9 ks9Var = this.f;
-        int i = ks9Var.w0 - 1;
-        ks9Var.w0 = i;
-        HandlerThread handlerThread = ks9Var.x0;
-        if (i > 0 || handlerThread == null) {
-            return;
-        }
-        ks9Var.x0 = null;
-        ks9Var.j.b("camera open results settled after release; quitting thread");
-        handlerThread.quitSafely();
-    }
-
-    @Override // android.hardware.camera2.CameraDevice.StateCallback
-    public final void onClosed(CameraDevice cameraDevice) {
-        if (!this.e || this.f.t0) {
-            return;
-        }
-        this.a.onClosed(cameraDevice);
-    }
-
-    @Override // android.hardware.camera2.CameraDevice.StateCallback
-    public final void onDisconnected(CameraDevice cameraDevice) {
-        boolean b = b();
-        c();
-        if (this.f.t0 || !(this.d || b)) {
-            cameraDevice.close();
-            return;
-        }
-        a();
-        this.e = true;
-        this.a.onDisconnected(cameraDevice);
-    }
-
-    @Override // android.hardware.camera2.CameraDevice.StateCallback
-    public final void onError(CameraDevice cameraDevice, int i) {
-        boolean b = b();
-        c();
-        if (!this.f.t0 && (this.d || b)) {
-            a();
-            this.e = true;
-            this.a.onError(cameraDevice, i);
-            return;
-        }
-        this.f.j.b("stale camera error ignored: id=" + cameraDevice.getId() + ", error=" + ks9.e(i) + ", warm=" + this.b);
-        cameraDevice.close();
-    }
-
-    @Override // android.hardware.camera2.CameraDevice.StateCallback
-    public final void onOpened(CameraDevice cameraDevice) {
-        boolean b = b();
-        a();
-        c();
-        if (b) {
-            this.d = true;
-            this.e = true;
-            this.f.r0.add(cameraDevice);
-            this.a.onOpened(cameraDevice);
-            return;
-        }
-        this.f.j.b("stale camera open closed: id=" + cameraDevice.getId() + ", warm=" + this.b + ", released=" + this.f.t0);
-        cameraDevice.close();
     }
 }

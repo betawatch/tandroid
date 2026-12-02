@@ -1,15 +1,17 @@
 // default package
 
-/* compiled from: r8-map-id-f62e236920763c998eb624a0ee24bec0d616b5d14d253ce5ce80e1d3a8d76c43 */
-/* loaded from: classes.dex */
-public final class pwe {
-    public final y6f a;
-    public final ewe b;
-    public final hve c;
+import android.os.Build;
+import android.view.inputmethod.EditorInfo;
+import android.view.inputmethod.InputConnection;
 
-    public /* synthetic */ pwe(nxd nxdVar) {
-        this.a = (y6f) nxdVar.b;
-        this.b = (ewe) nxdVar.c;
-        this.c = (hve) nxdVar.d;
+/* compiled from: r8-map-id-a1fbd2bd6d1f506293aad2a8b3024b9d8b92e90e827b38a0958e3a1a37fff2c9 */
+/* loaded from: classes.dex */
+public abstract class pwe {
+    public static InputConnection a(InputConnection inputConnection, EditorInfo editorInfo, au5 au5Var) {
+        if (editorInfo != null) {
+            return Build.VERSION.SDK_INT >= 25 ? new yt5(inputConnection, au5Var) : ww3.a(editorInfo).length == 0 ? inputConnection : new zt5(inputConnection, au5Var);
+        }
+        h7d.j("editorInfo must be non-null");
+        return null;
     }
 }

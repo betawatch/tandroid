@@ -1,46 +1,62 @@
 // default package
 
-import android.content.res.Resources;
-import android.graphics.drawable.Drawable;
-import android.graphics.drawable.VectorDrawable;
+import android.os.Parcel;
+import android.os.Parcelable;
+import java.util.ArrayList;
+import java.util.Arrays;
+import java.util.HashSet;
+import org.json.JSONArray;
+import org.json.JSONException;
 
-/* compiled from: r8-map-id-f62e236920763c998eb624a0ee24bec0d616b5d14d253ce5ce80e1d3a8d76c43 */
+/* compiled from: r8-map-id-a1fbd2bd6d1f506293aad2a8b3024b9d8b92e90e827b38a0958e3a1a37fff2c9 */
 /* loaded from: classes.dex */
-public final class xic extends Drawable.ConstantState {
-    public final Drawable.ConstantState a;
+public final class xic extends c4 {
+    public static final Parcelable.Creator<xic> CREATOR = new vkd((byte) 22);
+    public final ArrayList a;
 
-    public xic(Drawable.ConstantState constantState) {
-        this.a = constantState;
+    public xic(ArrayList arrayList) {
+        this.a = arrayList;
     }
 
-    @Override // android.graphics.drawable.Drawable.ConstantState
-    public final boolean canApplyTheme() {
-        return this.a.canApplyTheme();
+    public final JSONArray b() {
+        try {
+            JSONArray jSONArray = new JSONArray();
+            ArrayList arrayList = this.a;
+            if (arrayList != null) {
+                for (int i = 0; i < arrayList.size(); i++) {
+                    yic yicVar = (yic) arrayList.get(i);
+                    JSONArray jSONArray2 = new JSONArray();
+                    jSONArray2.put((int) yicVar.c);
+                    jSONArray2.put((int) yicVar.b);
+                    jSONArray2.put((int) yicVar.c);
+                    jSONArray.put(i, jSONArray2);
+                }
+            }
+            return jSONArray;
+        } catch (JSONException e) {
+            rkc.f("Error encoding UvmEntries to JSON object", e);
+            return null;
+        }
     }
 
-    @Override // android.graphics.drawable.Drawable.ConstantState
-    public int getChangingConfigurations() {
-        return this.a.getChangingConfigurations();
+    public final boolean equals(Object obj) {
+        if (!(obj instanceof xic)) {
+            return false;
+        }
+        ArrayList arrayList = ((xic) obj).a;
+        ArrayList arrayList2 = this.a;
+        return arrayList2 == null ? arrayList == null : arrayList != null && arrayList2.containsAll(arrayList) && arrayList.containsAll(arrayList2);
     }
 
-    @Override // android.graphics.drawable.Drawable.ConstantState
-    public final Drawable newDrawable() {
-        yic yicVar = new yic();
-        yicVar.b = (VectorDrawable) this.a.newDrawable();
-        return yicVar;
+    public final int hashCode() {
+        ArrayList arrayList = this.a;
+        return Arrays.hashCode(new Object[]{arrayList == null ? null : new HashSet(arrayList)});
     }
 
-    @Override // android.graphics.drawable.Drawable.ConstantState
-    public final Drawable newDrawable(Resources resources) {
-        yic yicVar = new yic();
-        yicVar.b = (VectorDrawable) this.a.newDrawable(resources);
-        return yicVar;
-    }
-
-    @Override // android.graphics.drawable.Drawable.ConstantState
-    public final Drawable newDrawable(Resources resources, Resources.Theme theme) {
-        yic yicVar = new yic();
-        yicVar.b = (VectorDrawable) this.a.newDrawable(resources, theme);
-        return yicVar;
+    @Override // android.os.Parcelable
+    public final void writeToParcel(Parcel parcel, int i) {
+        int r = w4f.r(parcel, 20293);
+        w4f.p(parcel, 1, this.a);
+        w4f.s(parcel, r);
     }
 }

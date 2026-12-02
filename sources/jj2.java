@@ -1,32 +1,67 @@
 // default package
 
-import android.content.Context;
+import java.math.RoundingMode;
 
-/* compiled from: r8-map-id-f62e236920763c998eb624a0ee24bec0d616b5d14d253ce5ce80e1d3a8d76c43 */
-/* loaded from: classes2.dex */
-public abstract class jj2 extends lnc {
-    public ij2 x0;
+/* compiled from: r8-map-id-a1fbd2bd6d1f506293aad2a8b3024b9d8b92e90e827b38a0958e3a1a37fff2c9 */
+/* loaded from: classes.dex */
+public final class jj2 {
+    public final rd0 a;
+    public final v7c b;
+    public final int c;
+    public final int d;
+    public final long e;
+    public final boolean f;
+    public int g;
+    public int h;
+    public int i;
+    public int j;
+    public int k;
+    public int l;
+    public long m;
+    public long[] n;
+    public int[] o;
 
-    public jj2(Context context) {
-        super(context);
-        b(new hj2((xx8) this, (byte) 0));
+    public jj2(int i, rd0 rd0Var, v7c v7cVar, boolean z) {
+        int i2 = rd0Var.d;
+        this.a = rd0Var;
+        this.f = z;
+        int a = rd0Var.a();
+        boolean z2 = true;
+        if (a != 1 && a != 2) {
+            z2 = false;
+        }
+        w2f.f(z2);
+        int i3 = (((i % 10) + 48) << 8) | ((i / 10) + 48);
+        this.c = (a == 2 ? 1667497984 : 1651965952) | i3;
+        long j = rd0Var.b * 1000000;
+        long j2 = rd0Var.c;
+        String str = hic.a;
+        this.e = hic.b0(i2, j, j2, RoundingMode.DOWN);
+        this.b = v7cVar;
+        this.d = a == 2 ? i3 | 1650720768 : -1;
+        this.m = -1L;
+        this.n = new long[512];
+        this.o = new int[512];
+        this.g = i2;
     }
 
-    public void setAdapter(ij2 ij2Var) {
-        this.x0 = ij2Var;
-        super.setAdapter((dz7) ij2Var);
-        if (ij2Var != null) {
-            x(ij2Var.j(), false);
-        }
+    public final m4a a(int i) {
+        return new m4a((this.e / this.g) * this.o[i], this.n[i]);
     }
 
-    @Override // lnc
-    @Deprecated
-    public void setAdapter(dz7 dz7Var) {
-        if (dz7Var instanceof ij2) {
-            setAdapter((ij2) dz7Var);
-        } else {
-            af8.d();
+    public final j4a b(long j) {
+        if (this.l == 0) {
+            m4a m4aVar = new m4a(0L, this.m);
+            return new j4a(m4aVar, m4aVar);
         }
+        int i = (int) (j / (this.e / this.g));
+        int e = hic.e(this.o, i, true, true);
+        if (this.o[e] == i) {
+            m4a a = a(e);
+            return new j4a(a, a);
+        }
+        m4a a2 = a(e);
+        int i2 = e + 1;
+        return i2 < this.n.length ? new j4a(a2, a(i2)) : new j4a(a2, a2);
     }
 }

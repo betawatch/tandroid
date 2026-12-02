@@ -1,86 +1,111 @@
 // default package
 
-import java.util.regex.Matcher;
-import java.util.regex.Pattern;
+import android.graphics.drawable.ColorDrawable;
+import android.text.TextUtils;
+import android.view.ViewGroup;
+import java.util.ArrayList;
+import org.telegram.tgnet.ConnectionsManager;
+import org.telegram.tgnet.TLObject;
+import org.telegram.tgnet.TLRPC;
 
-/* compiled from: r8-map-id-f62e236920763c998eb624a0ee24bec0d616b5d14d253ce5ce80e1d3a8d76c43 */
-/* loaded from: classes.dex */
-public final class rw4 {
-    public static final Pattern c = Pattern.compile("^ [0-9a-fA-F]{8} ([0-9a-fA-F]{8}) ([0-9a-fA-F]{8})");
-    public int a = -1;
-    public int b = -1;
+/* compiled from: r8-map-id-a1fbd2bd6d1f506293aad2a8b3024b9d8b92e90e827b38a0958e3a1a37fff2c9 */
+/* loaded from: classes2.dex */
+public abstract class rw4 extends lc9 {
+    public boolean d;
+    public String f;
+    public String h;
+    public TLRPC.User n;
+    public boolean r;
+    public final /* synthetic */ sw4 x;
+    public final ArrayList c = new ArrayList();
+    public int e = -1;
+    public final ColorDrawable s = new ColorDrawable(285212671);
+    public final vl4 w = new vl4(this, (byte) 11);
 
-    public final boolean a(String str) {
-        Matcher matcher = c.matcher(str);
-        if (!matcher.find()) {
-            return false;
+    public rw4(sw4 sw4Var) {
+        this.x = sw4Var;
+    }
+
+    @Override // lc9
+    public final boolean D(pd9 pd9Var) {
+        return true;
+    }
+
+    public final void E() {
+        int i = this.x.a;
+        if (this.d) {
+            return;
         }
-        try {
-            String group = matcher.group(1);
-            String str2 = mhc.a;
-            int parseInt = Integer.parseInt(group, 16);
-            int parseInt2 = Integer.parseInt(matcher.group(2), 16);
-            if (parseInt <= 0 && parseInt2 <= 0) {
-                return false;
+        this.d = true;
+        F(true);
+        zg7 s1 = zg7.s1(i);
+        String str = s1.q3;
+        if (this.n == null) {
+            TLObject c2 = s1.c2(str);
+            if (c2 instanceof TLRPC.User) {
+                this.n = (TLRPC.User) c2;
             }
-            this.a = parseInt;
-            this.b = parseInt2;
-            return true;
-        } catch (NumberFormatException unused) {
-            return false;
+        }
+        if (this.n == null) {
+            if (this.r) {
+                return;
+            }
+            TLRPC.TL_contacts_resolveUsername tL_contacts_resolveUsername = new TLRPC.TL_contacts_resolveUsername();
+            tL_contacts_resolveUsername.username = str;
+            this.e = ConnectionsManager.getInstance(i).sendRequest(tL_contacts_resolveUsername, new py3(this, s1, (byte) 7));
+            return;
+        }
+        TLRPC.TL_messages_getInlineBotResults tL_messages_getInlineBotResults = new TLRPC.TL_messages_getInlineBotResults();
+        tL_messages_getInlineBotResults.bot = s1.q1(this.n);
+        String str2 = this.f;
+        if (str2 == null) {
+            str2 = "";
+        }
+        tL_messages_getInlineBotResults.query = str2;
+        tL_messages_getInlineBotResults.peer = new TLRPC.TL_inputPeerEmpty();
+        String str3 = this.h;
+        String str4 = str3 != null ? str3 : "";
+        tL_messages_getInlineBotResults.offset = str4;
+        this.e = ConnectionsManager.getInstance(i).sendRequest(tL_messages_getInlineBotResults, new q91((byte) 4, this, TextUtils.isEmpty(str4)));
+    }
+
+    public abstract void F(boolean z);
+
+    @Override // sc9
+    public final int b() {
+        return this.c.size();
+    }
+
+    @Override // sc9
+    public final void t(pd9 pd9Var, int i) {
+        af0 af0Var = (af0) pd9Var.a;
+        TLObject tLObject = (TLObject) this.c.get(i);
+        boolean z = tLObject instanceof TLRPC.Document;
+        ColorDrawable colorDrawable = this.s;
+        if (z) {
+            af0Var.n(dr5.b((TLRPC.Document) tLObject), "200_200", colorDrawable, null);
+            return;
+        }
+        if (tLObject instanceof TLRPC.Photo) {
+            TLRPC.Photo photo = (TLRPC.Photo) tLObject;
+            af0Var.n(dr5.i(qe4.x(photo.sizes, es7.q5, false, null, false), photo), "200_200", colorDrawable, null);
+        } else {
+            if (!(tLObject instanceof TLRPC.BotInlineResult)) {
+                af0Var.b();
+                return;
+            }
+            TLRPC.BotInlineResult botInlineResult = (TLRPC.BotInlineResult) tLObject;
+            TLRPC.WebDocument webDocument = botInlineResult.thumb;
+            if (webDocument != null) {
+                af0Var.n(dr5.g(webDocument.url), "200_200", colorDrawable, botInlineResult);
+            } else {
+                af0Var.b();
+            }
         }
     }
 
-    /* JADX WARN: Code restructure failed: missing block: B:30:0x007e, code lost:
-    
-        if (r0.apply(r6) == false) goto L25;
-     */
-    /*
-        Code decompiled incorrectly, please refer to instructions dump.
-    */
-    public final void b(gj7 gj7Var) {
-        ej7 ej7Var;
-        gj7Var.getClass();
-        lr5 p = or5.p();
-        ej7[] ej7VarArr = gj7Var.a;
-        int length = ej7VarArr.length;
-        int i = 0;
-        while (true) {
-            ej7 ej7Var2 = null;
-            if (i >= length) {
-                break;
-            }
-            ej7 ej7Var3 = ej7VarArr[i];
-            if (go2.class.isAssignableFrom(ej7Var3.getClass())) {
-                ej7 ej7Var4 = (ej7) go2.class.cast(ej7Var3);
-                if (((go2) ej7Var4).c.equals("iTunSMPB")) {
-                    ej7Var2 = ej7Var4;
-                }
-            }
-            if (ej7Var2 != null) {
-                p.c(ej7Var2);
-            }
-            i++;
-        }
-        mr5 listIterator = p.f().listIterator(0);
-        while (listIterator.hasNext()) {
-            if (a(((go2) listIterator.next()).d)) {
-                return;
-            }
-        }
-        tc3 tc3Var = new tc3((byte) 2);
-        lr5 p2 = or5.p();
-        for (ej7 ej7Var5 : gj7Var.a) {
-            if (qu5.class.isAssignableFrom(ej7Var5.getClass())) {
-                ej7Var = (ej7) qu5.class.cast(ej7Var5);
-            }
-            ej7Var = null;
-            if (ej7Var != null) {
-                p2.c(ej7Var);
-            }
-        }
-        mr5 listIterator2 = p2.f().listIterator(0);
-        while (listIterator2.hasNext() && !a(((qu5) listIterator2.next()).d)) {
-        }
+    @Override // sc9
+    public final pd9 x(ViewGroup viewGroup, int i) {
+        return new wb9(new qw4(this.x.getContext(), (byte) 0));
     }
 }

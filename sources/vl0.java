@@ -1,9 +1,12 @@
 // default package
 
-/* compiled from: r8-map-id-f62e236920763c998eb624a0ee24bec0d616b5d14d253ce5ce80e1d3a8d76c43 */
-/* loaded from: classes2.dex */
-public interface vl0 {
-    ul0 b();
+import android.graphics.Color;
 
-    void c(ul0 ul0Var);
+/* compiled from: r8-map-id-a1fbd2bd6d1f506293aad2a8b3024b9d8b92e90e827b38a0958e3a1a37fff2c9 */
+/* loaded from: classes2.dex */
+public final class vl0 extends ky0 {
+    public static float i1 = 1.0f;
+    public static float j1 = 1.0f;
+    public static float k1 = 1.0f - (Color.alpha(xtb.w0(null, xtb.og, false)) / 255.0f);
+    public psa h1;
 }

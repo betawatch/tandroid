@@ -1,20 +1,21 @@
 // default package
 
-/* JADX WARN: Failed to restore enum class, 'enum' modifier and super class removed */
-/* JADX WARN: Unknown enum class pattern. Please report as an issue! */
-/* compiled from: r8-map-id-f62e236920763c998eb624a0ee24bec0d616b5d14d253ce5ce80e1d3a8d76c43 */
+import android.os.Parcel;
+import android.os.Parcelable;
+
+/* compiled from: r8-map-id-a1fbd2bd6d1f506293aad2a8b3024b9d8b92e90e827b38a0958e3a1a37fff2c9 */
 /* loaded from: classes.dex */
-public final class ksd {
-    public static final ksd a;
-    public static final /* synthetic */ ksd[] b;
+public abstract class ksd {
+    public static final /* synthetic */ int a = 0;
 
     static {
-        ksd ksdVar = new ksd("DEFAULT", 0);
-        a = ksdVar;
-        b = new ksd[]{ksdVar, new ksd("SIGNED", 1), new ksd("FIXED", 2)};
+        ksd.class.getClassLoader();
     }
 
-    public static ksd[] values() {
-        return (ksd[]) b.clone();
+    public static Parcelable a(Parcel parcel, Parcelable.Creator creator) {
+        if (parcel.readInt() == 0) {
+            return null;
+        }
+        return (Parcelable) creator.createFromParcel(parcel);
     }
 }

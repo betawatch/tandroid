@@ -1,29 +1,48 @@
 // default package
 
-import java.util.concurrent.atomic.AtomicBoolean;
+import android.content.SharedPreferences;
 
-/* compiled from: r8-map-id-f62e236920763c998eb624a0ee24bec0d616b5d14d253ce5ce80e1d3a8d76c43 */
+/* compiled from: r8-map-id-a1fbd2bd6d1f506293aad2a8b3024b9d8b92e90e827b38a0958e3a1a37fff2c9 */
 /* loaded from: classes2.dex */
-public final /* synthetic */ class fn0 implements Runnable {
-    public final /* synthetic */ byte a;
-    public final /* synthetic */ AtomicBoolean b;
+public final class fn0 {
+    public final String a;
+    public final boolean b;
+    public volatile boolean c;
+    public volatile boolean d;
+    public volatile boolean e;
 
-    public /* synthetic */ fn0(AtomicBoolean atomicBoolean, byte b) {
-        this.a = b;
-        this.b = atomicBoolean;
+    public fn0(String str, boolean z) {
+        this.a = str;
+        this.b = z;
     }
 
-    @Override // java.lang.Runnable
-    public final void run() {
-        byte b = this.a;
-        AtomicBoolean atomicBoolean = this.b;
-        switch (b) {
-            case 0:
-                atomicBoolean.set(true);
-                break;
-            default:
-                atomicBoolean.set(true);
-                break;
+    public final void a() {
+        if (this.c) {
+            return;
         }
+        synchronized (this) {
+            if (!this.c) {
+                SharedPreferences sharedPreferences = mha.a;
+                this.d = sharedPreferences.contains(this.a);
+                this.e = sharedPreferences.getBoolean(this.a, this.b);
+                this.c = true;
+            }
+        }
+    }
+
+    public final synchronized boolean b() {
+        boolean z;
+        if (!this.c) {
+            SharedPreferences sharedPreferences = mha.a;
+            this.d = sharedPreferences.contains(this.a);
+            this.e = sharedPreferences.getBoolean(this.a, this.b);
+            this.c = true;
+        }
+        z = !this.e;
+        this.e = z;
+        this.d = true;
+        this.c = true;
+        mha.a.edit().putBoolean(this.a, z).apply();
+        return z;
     }
 }

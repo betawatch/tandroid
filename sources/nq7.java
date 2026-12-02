@@ -1,48 +1,38 @@
 // default package
 
-/* compiled from: r8-map-id-f62e236920763c998eb624a0ee24bec0d616b5d14d253ce5ce80e1d3a8d76c43 */
-/* loaded from: classes2.dex */
-public final /* synthetic */ class nq7 implements Runnable {
-    public final /* synthetic */ byte a;
-    public final /* synthetic */ qq7 b;
-    public final /* synthetic */ gz9 c;
-    public final /* synthetic */ String d;
+import android.content.Context;
+import android.graphics.Canvas;
+import android.graphics.Color;
+import android.graphics.LinearGradient;
+import android.graphics.Paint;
+import android.graphics.Shader;
+import android.view.View;
 
-    public /* synthetic */ nq7(qq7 qq7Var, gz9 gz9Var, String str, byte b) {
-        this.a = b;
-        this.b = qq7Var;
-        this.c = gz9Var;
-        this.d = str;
+/* compiled from: r8-map-id-a1fbd2bd6d1f506293aad2a8b3024b9d8b92e90e827b38a0958e3a1a37fff2c9 */
+/* loaded from: classes2.dex */
+public final class nq7 extends View implements ay5 {
+    public final Paint a;
+    public int b;
+    public int c;
+    public final /* synthetic */ xq7 d;
+
+    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
+    public nq7(xq7 xq7Var, Context context) {
+        super(context);
+        this.d = xq7Var;
+        this.a = new Paint();
     }
 
-    @Override // java.lang.Runnable
-    public final void run() {
-        byte b = this.a;
-        String str = this.d;
-        gz9 gz9Var = this.c;
-        qq7 qq7Var = this.b;
-        switch (b) {
-            case 0:
-                gz9Var.dismiss();
-                gl.g(str);
-                p31.b0(qq7Var.a).i(ue6.M0(2131742839, null)).j();
-                break;
-            case 1:
-                qq7Var.getClass();
-                gz9Var.dismiss();
-                gl.g("@".concat(str));
-                p31.b0(qq7Var.a).i(ue6.M0(2131743307, null)).j();
-                break;
-            case 2:
-                gz9Var.dismiss();
-                gl.g(str);
-                p31.b0(qq7Var.a).i(ue6.M0(2131752526, null)).j();
-                break;
-            default:
-                gz9Var.dismiss();
-                gl.g(str);
-                p31.b0(qq7Var.a).i(ue6.M0(2131746049, null)).j();
-                break;
+    @Override // android.view.View
+    public final void onDraw(Canvas canvas) {
+        int themedColor = this.d.getThemedColor(xtb.d6);
+        Paint paint = this.a;
+        if (paint.getShader() == null || this.b != themedColor || this.c != getHeight()) {
+            this.b = themedColor;
+            this.c = getHeight();
+            int alpha = Color.alpha(themedColor);
+            paint.setShader(new LinearGradient(0.0f, z00.d(60.0f, getHeight(), 0), 0.0f, getHeight(), new int[]{lo2.o(themedColor, (alpha * es7.H3) / es7.H4), lo2.o(themedColor, (alpha * es7.F2) / es7.H4), lo2.o(themedColor, (alpha * 96) / es7.H4), lo2.o(themedColor, 0)}, (float[]) null, Shader.TileMode.CLAMP));
         }
+        canvas.drawRect(0.0f, 0.0f, getWidth(), getHeight(), paint);
     }
 }

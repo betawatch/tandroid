@@ -1,53 +1,28 @@
 // default package
 
-import java.util.List;
-
-/* compiled from: r8-map-id-f62e236920763c998eb624a0ee24bec0d616b5d14d253ce5ce80e1d3a8d76c43 */
+/* compiled from: r8-map-id-a1fbd2bd6d1f506293aad2a8b3024b9d8b92e90e827b38a0958e3a1a37fff2c9 */
 /* loaded from: classes.dex */
-public interface k84 {
-    boolean a(int i, long j);
+public final /* synthetic */ class k84 implements zb6 {
+    public final /* synthetic */ byte a;
+    public final /* synthetic */ t84 b;
 
-    void b(long j, long j2, long j3, List list, lp6[] lp6VarArr);
+    public /* synthetic */ k84(t84 t84Var, byte b) {
+        this.a = b;
+        this.b = t84Var;
+    }
 
-    y6c c();
-
-    int d();
-
-    int e(jq4 jq4Var);
-
-    void enable();
-
-    void f();
-
-    boolean g(long j, ti2 ti2Var, List list);
-
-    void h(boolean z);
-
-    jq4 i(int i);
-
-    int j(int i);
-
-    int k(long j, List list);
-
-    void l();
-
-    int length();
-
-    int m();
-
-    jq4 n();
-
-    int o();
-
-    boolean p(int i, long j);
-
-    void q(float f);
-
-    Object r();
-
-    void s();
-
-    void t();
-
-    int u(int i);
+    @Override // zb6
+    public final void invoke(Object obj) {
+        byte b = this.a;
+        t84 t84Var = this.b;
+        hl8 hl8Var = (hl8) obj;
+        switch (b) {
+            case 2:
+                hl8Var.K(t84Var.P);
+                break;
+            default:
+                hl8Var.C(t84Var.R);
+                break;
+        }
+    }
 }

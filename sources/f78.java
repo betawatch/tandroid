@@ -1,164 +1,201 @@
 // default package
 
 import android.text.Editable;
+import android.text.TextUtils;
 import android.text.TextWatcher;
+import org.telegram.messenger.Utilities;
 import org.telegram.ui.Components.EditTextBoldCursor;
 import org.telegram.ui.p;
 
-/* compiled from: r8-map-id-f62e236920763c998eb624a0ee24bec0d616b5d14d253ce5ce80e1d3a8d76c43 */
-/* loaded from: classes.dex */
+/* compiled from: r8-map-id-a1fbd2bd6d1f506293aad2a8b3024b9d8b92e90e827b38a0958e3a1a37fff2c9 */
+/* loaded from: classes2.dex */
 public final class f78 implements TextWatcher {
-    public final String[] a = {"34", "37"};
-    public final String[] b = {"300", "301", "302", "303", "304", "305", "309", "36", "38", "39"};
-    public final String[] c = {"2221", "2222", "2223", "2224", "2225", "2226", "2227", "2228", "2229", "2200", "2201", "2202", "2203", "2204", "8600", "9860", "223", "224", "225", "226", "227", "228", "229", "23", "24", "25", "26", "270", "271", "2720", "50", "51", "52", "53", "54", "55", "4", "60", "62", "64", "65", "35"};
-    public int d = -1;
+    public boolean a;
+    public String b;
+    public boolean c;
+    public int d;
     public int e;
-    public final /* synthetic */ p f;
+    public boolean f;
+    public final char[] h = {',', '.', 1643, 12289, 11841, 65040, 65041, 65104, 65105, 65292, 65380, 699};
+    public final /* synthetic */ p n;
 
     public f78(p pVar) {
-        this.f = pVar;
+        this.n = pVar;
+    }
+
+    public final int a(String str) {
+        int i = 0;
+        while (true) {
+            char[] cArr = this.h;
+            if (i >= cArr.length) {
+                return -1;
+            }
+            int indexOf = str.indexOf(cArr[i]);
+            if (indexOf >= 0) {
+                return indexOf;
+            }
+            i++;
+        }
     }
 
     @Override // android.text.TextWatcher
     public final void afterTextChanged(Editable editable) {
         int i;
-        boolean z;
-        int i2;
-        int i3;
-        String[] strArr;
-        int i4;
         String str;
-        p pVar = this.f;
-        if (pVar.p0) {
+        String str2;
+        p pVar = this.n;
+        if (pVar.n0) {
             return;
         }
-        int i5 = 0;
-        EditTextBoldCursor editTextBoldCursor = pVar.f[0];
-        int selectionStart = editTextBoldCursor.getSelectionStart();
-        String obj = editTextBoldCursor.getText().toString();
-        int i6 = 3;
-        int i7 = 1;
-        if (this.d == 3) {
-            obj = obj.substring(0, this.e).concat(obj.substring(this.e + 1));
-            selectionStart--;
+        Long l = pVar.I0;
+        long longValue = l != null ? l.longValue() : 0L;
+        String str3 = this.b;
+        if (str3 == null) {
+            str3 = pf6.n(editable.toString());
         }
-        StringBuilder sb = new StringBuilder(obj.length());
-        int i8 = 0;
-        while (i8 < obj.length()) {
-            int i9 = i8 + 1;
-            String substring = obj.substring(i8, i9);
-            if ("0123456789".contains(substring)) {
-                sb.append(substring);
-            }
-            i8 = i9;
+        int a = a(str3);
+        boolean z = a >= 0;
+        String str4 = pVar.D0.invoice.currency;
+        str4.getClass();
+        i = 10;
+        switch (str4) {
+            case "BHD":
+            case "IQD":
+            case "JOD":
+            case "KWD":
+            case "LYD":
+            case "OMR":
+            case "TND":
+                i = 1000;
+                break;
+            case "BIF":
+            case "BYR":
+            case "CLP":
+            case "CVE":
+            case "DJF":
+            case "GNF":
+            case "ISK":
+            case "JPY":
+            case "KMF":
+            case "KRW":
+            case "MGA":
+            case "PYG":
+            case "RWF":
+            case "UGX":
+            case "UYI":
+            case "VND":
+            case "VUV":
+            case "XAF":
+            case "XOF":
+            case "XPF":
+                i = 1;
+                break;
+            case "CLF":
+                i = 10000;
+                break;
+            case "MRO":
+                break;
+            default:
+                i = 100;
+                break;
         }
-        pVar.p0 = true;
-        String str2 = null;
-        int i10 = 100;
-        if (sb.length() > 0) {
-            String sb2 = sb.toString();
-            int i11 = 0;
-            while (true) {
-                if (i11 >= i6) {
-                    i = i7;
-                    break;
-                }
-                if (i11 == 0) {
-                    strArr = this.c;
-                    i4 = 16;
-                    str = "xxxx xxxx xxxx xxxx";
-                } else if (i11 != i7) {
-                    strArr = this.b;
-                    i4 = 14;
-                    str = "xxxx xxxx xxxx xx";
-                } else {
-                    strArr = this.a;
-                    i4 = 15;
-                    str = "xxxx xxxx xxxx xxx";
-                }
-                i = i7;
-                for (int i12 = i5; i12 < strArr.length; i12++) {
-                    String str3 = strArr[i12];
-                    if (sb2.length() <= str3.length()) {
-                        if (str3.startsWith(sb2)) {
-                            i10 = i4;
-                            str2 = str;
-                            break;
-                        }
-                    } else {
-                        if (sb2.startsWith(str3)) {
-                            i10 = i4;
-                            str2 = str;
-                            break;
-                        }
-                    }
-                }
-                if (str2 != null) {
-                    break;
-                }
-                i11++;
-                i7 = i;
-                i5 = 0;
-                i6 = 3;
-            }
-            if (sb.length() > i10) {
-                sb.setLength(i10);
-            }
+        String str5 = "";
+        if (a >= 0) {
+            str = str3.substring(0, a);
+            str2 = str3.substring(a + 1);
         } else {
-            i = 1;
+            str = str3;
+            str2 = "";
         }
-        if (str2 != null) {
-            if (sb.length() == i10) {
-                pVar.f[i].requestFocus();
-            }
-            cub.X(editTextBoldCursor, etb.G6, pVar.Z0);
-            int i13 = 0;
-            while (true) {
-                if (i13 >= sb.length()) {
-                    break;
-                }
-                if (i13 < str2.length()) {
-                    if (str2.charAt(i13) == ' ') {
-                        sb.insert(i13, ' ');
-                        i13++;
-                        if (selectionStart == i13 && (i3 = this.d) != 2 && i3 != 3) {
-                            selectionStart++;
-                        }
-                    }
-                    i13++;
-                } else {
-                    sb.insert(i13, ' ');
-                    if (selectionStart == i13 + 1 && (i2 = this.d) != 2 && i2 != 3) {
-                        selectionStart++;
-                    }
-                }
+        long longValue2 = Utilities.A(fc8.h(str, false)).longValue() * i;
+        long longValue3 = Utilities.A(fc8.h(str2, false)).longValue();
+        String valueOf = String.valueOf(longValue3);
+        String valueOf2 = String.valueOf(i - 1);
+        if (a > 0 && valueOf.length() > valueOf2.length()) {
+            longValue3 = Utilities.A(this.e - a < valueOf.length() ? valueOf.substring(0, valueOf2.length()) : valueOf.substring(valueOf.length() - valueOf2.length())).longValue();
+        }
+        Long valueOf3 = Long.valueOf(longValue2 + longValue3);
+        pVar.I0 = valueOf3;
+        if (pVar.D0.invoice.max_tip_amount != 0) {
+            long longValue4 = valueOf3.longValue();
+            long j = pVar.D0.invoice.max_tip_amount;
+            if (longValue4 > j) {
+                pVar.I0 = Long.valueOf(j);
             }
         }
-        if (sb.toString().equals(editable.toString())) {
-            z = false;
+        int selectionStart = pVar.f[0].getSelectionStart();
+        pVar.n0 = true;
+        long longValue5 = pVar.I0.longValue();
+        EditTextBoldCursor[] editTextBoldCursorArr = pVar.f;
+        if (longValue5 == 0) {
+            editTextBoldCursorArr[0].setText("");
         } else {
-            z = false;
-            editable.replace(0, editable.length(), sb);
+            EditTextBoldCursor editTextBoldCursor = editTextBoldCursorArr[0];
+            str5 = pf6.D0().q(pVar.I0.longValue(), false, z, true, pVar.D0.invoice.currency);
+            editTextBoldCursor.setText(str5);
         }
-        if (selectionStart >= 0) {
-            editTextBoldCursor.setSelection(Math.min(selectionStart, editTextBoldCursor.length()));
+        if (longValue < pVar.I0.longValue() && longValue != 0 && this.a && selectionStart >= 0) {
+            EditTextBoldCursor editTextBoldCursor2 = pVar.f[0];
+            editTextBoldCursor2.setSelection(Math.min(selectionStart, editTextBoldCursor2.length()));
+        } else if (this.c && this.d != pVar.f[0].length()) {
+            EditTextBoldCursor editTextBoldCursor3 = pVar.f[0];
+            editTextBoldCursor3.setSelection(Math.max(0, Math.min(selectionStart, editTextBoldCursor3.length())));
+        } else if (this.f || !z || a < 0) {
+            EditTextBoldCursor editTextBoldCursor4 = pVar.f[0];
+            editTextBoldCursor4.setSelection(editTextBoldCursor4.length());
+        } else {
+            int a2 = a(str5);
+            EditTextBoldCursor[] editTextBoldCursorArr2 = pVar.f;
+            if (a2 > 0) {
+                editTextBoldCursorArr2[0].setSelection(a2 + 1);
+            } else {
+                EditTextBoldCursor editTextBoldCursor5 = editTextBoldCursorArr2[0];
+                editTextBoldCursor5.setSelection(editTextBoldCursor5.length());
+            }
         }
-        pVar.p0 = z;
+        this.f = z;
+        pVar.R0();
+        this.b = null;
+        pVar.n0 = false;
     }
 
     @Override // android.text.TextWatcher
     public final void beforeTextChanged(CharSequence charSequence, int i, int i2, int i3) {
-        if (i2 == 0 && i3 == 1) {
-            this.d = 1;
+        if (this.n.n0) {
             return;
         }
-        if (i2 != 1 || i3 != 0) {
-            this.d = -1;
-        } else if (charSequence.charAt(i) != ' ' || i <= 0) {
-            this.d = 2;
-        } else {
-            this.d = 3;
-            this.e = i - 1;
+        this.a = !TextUtils.isEmpty(charSequence);
+        this.b = null;
+        this.d = charSequence == null ? 0 : charSequence.length();
+        this.e = i;
+        boolean z = i2 == 1 && i3 == 0;
+        this.c = z;
+        if (!z) {
+            return;
+        }
+        String n = pf6.n(charSequence);
+        char charAt = n.charAt(i);
+        int a = a(n);
+        String substring = a >= 0 ? n.substring(a + 1) : "";
+        long longValue = Utilities.A(fc8.h(substring, false)).longValue();
+        if ((charAt >= '0' && charAt <= '9') || (substring.length() != 0 && longValue == 0)) {
+            if (a <= 0 || i <= a || longValue != 0) {
+                return;
+            }
+            this.b = n.substring(0, a - 1);
+            return;
+        }
+        while (true) {
+            int i4 = i - 1;
+            if (i4 < 0) {
+                return;
+            }
+            char charAt2 = n.charAt(i4);
+            if (charAt2 >= '0' && charAt2 <= '9') {
+                this.b = n.substring(0, i4).concat(n.substring(i));
+                return;
+            }
+            i = i4;
         }
     }
 

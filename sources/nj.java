@@ -1,181 +1,81 @@
 // default package
 
-import java.math.BigDecimal;
-import java.math.BigInteger;
-import java.math.MathContext;
-import org.telegram.tgnet.tl.TL_stars;
-
-/* compiled from: r8-map-id-f62e236920763c998eb624a0ee24bec0d616b5d14d253ce5ce80e1d3a8d76c43 */
+/* compiled from: r8-map-id-a1fbd2bd6d1f506293aad2a8b3024b9d8b92e90e827b38a0958e3a1a37fff2c9 */
 /* loaded from: classes2.dex */
 public final class nj {
-    public final oj a;
-    public final long b;
+    public final int a;
+    public final int b;
+    public final int c;
+    public final int d;
+    public final int e;
+    public final int f;
+    public final int g;
+    public final int h;
 
-    public nj(long j, oj ojVar) {
-        this.a = ojVar;
-        this.b = j;
+    /* JADX WARN: Illegal instructions before constructor call */
+    /*
+        Code decompiled incorrectly, please refer to instructions dump.
+    */
+    public nj(stb stbVar) {
+        this(r11, r12, r13, r14, r15, r16, r17, r18, r19);
+        int i;
+        int w0;
+        int i2;
+        int i3;
+        int i4;
+        int i5;
+        int i6;
+        int i7;
+        int i8;
+        if (stbVar != null) {
+            int g = stbVar.g(xtb.j5);
+            int g2 = stbVar.g(xtb.h5);
+            stbVar.g(xtb.Aj);
+            int g3 = stbVar.g(xtb.Ej);
+            int g4 = stbVar.g(xtb.E8);
+            int g5 = stbVar.g(xtb.G8);
+            int g6 = stbVar.g(xtb.i6);
+            int g7 = stbVar.g(xtb.Ji);
+            int g8 = stbVar.g(xtb.Fi);
+            w0 = stbVar.g(xtb.Hi);
+            i = g;
+            i2 = g2;
+            i3 = g3;
+            i4 = g4;
+            i5 = g5;
+            i6 = g6;
+            i7 = g7;
+            i8 = g8;
+        } else {
+            int w02 = xtb.w0(null, xtb.j5, false);
+            int w03 = xtb.w0(null, xtb.h5, false);
+            xtb.w0(null, xtb.Aj, false);
+            int w04 = xtb.w0(null, xtb.Ej, false);
+            int w05 = xtb.w0(null, xtb.E8, false);
+            int w06 = xtb.w0(null, xtb.G8, false);
+            int w07 = xtb.w0(null, xtb.i6, false);
+            int w08 = xtb.w0(null, xtb.Ji, false);
+            int w09 = xtb.w0(null, xtb.Fi, false);
+            i = w02;
+            w0 = xtb.w0(null, xtb.Hi, false);
+            i2 = w03;
+            i3 = w04;
+            i4 = w05;
+            i5 = w06;
+            i6 = w07;
+            i7 = w08;
+            i8 = w09;
+        }
     }
 
-    public static nj h(long j, oj ojVar) {
-        if (ojVar == null) {
-            return null;
-        }
-        return new nj(j * 1000000000, ojVar);
-    }
-
-    public static nj i(String str, oj ojVar) {
-        try {
-            BigDecimal multiply = new BigDecimal(str).multiply(BigDecimal.valueOf(1000000000L));
-            if (multiply.compareTo(BigDecimal.valueOf(Long.MAX_VALUE)) > 0) {
-                return null;
-            }
-            return j(multiply.longValue(), ojVar);
-        } catch (NumberFormatException unused) {
-            return null;
-        }
-    }
-
-    public static nj j(long j, oj ojVar) {
-        if (ojVar == null) {
-            return null;
-        }
-        return new nj(j, ojVar);
-    }
-
-    public static nj k(double d, oj ojVar) {
-        oj ojVar2 = oj.b;
-        if (ojVar == ojVar2) {
-            return new nj((long) ((d / fg7.s1(dgc.t0).l4.k.i) * 1.0E9d), ojVar2).o(2);
-        }
-        oj ojVar3 = oj.a;
-        return ojVar == ojVar3 ? new nj((long) (((d * 100000.0d) / fg7.s1(dgc.t0).l4.A3.i) * 1.0E9d), ojVar3).o(0) : h(0L, ojVar);
-    }
-
-    public static nj m(TL_stars.StarsAmount starsAmount) {
-        if (starsAmount instanceof TL_stars.TL_starsAmount) {
-            return j((starsAmount.amount * 1000000000) + starsAmount.nanos, oj.a);
-        }
-        if (starsAmount instanceof TL_stars.TL_starsTonAmount) {
-            return j(starsAmount.amount, oj.b);
-        }
-        return null;
-    }
-
-    public static nj n(TL_stars.StarsAmount starsAmount) {
-        nj m = m(starsAmount);
-        return m != null ? m : j(0L, oj.a);
-    }
-
-    public final long a() {
-        return this.b / 1000000000;
-    }
-
-    public final String b() {
-        BigDecimal divide = new BigDecimal(this.b).divide(BigDecimal.valueOf(1000000000L), MathContext.UNLIMITED);
-        return (divide.signum() == 0 ? new BigDecimal(BigInteger.ZERO, 0) : divide.stripTrailingZeros()).toPlainString();
-    }
-
-    public final double c() {
-        return this.b / 1.0E9d;
-    }
-
-    public final String d() {
-        StringBuilder sb = new StringBuilder(ue6.E(a(), ','));
-        long j = this.b % 1000000000;
-        if (j == 0) {
-            return sb.toString();
-        }
-        sb.append('.');
-        String l = Long.toString(j);
-        int length = 9 - l.length();
-        for (int i = 0; i < length; i++) {
-            sb.append('0');
-        }
-        int length2 = l.length();
-        while (length2 > 0 && l.charAt(length2 - 1) == '0') {
-            length2--;
-        }
-        sb.append((CharSequence) l, 0, length2);
-        return sb.toString();
-    }
-
-    public final nj e(oj ojVar) {
-        return this.a == ojVar ? this : k(f(), ojVar);
-    }
-
-    public final boolean equals(Object obj) {
-        nj njVar;
-        if (this == obj) {
-            return true;
-        }
-        return (obj instanceof nj) && (this == (njVar = (nj) obj) || (this.a == njVar.a && this.b == njVar.b));
-    }
-
-    public final double f() {
-        oj ojVar = this.a;
-        if (ojVar == oj.a) {
-            return ((c() / 1000.0d) * fg7.s1(dgc.t0).l4.A3.i) / 100.0d;
-        }
-        if (ojVar == oj.b) {
-            return c() * fg7.s1(dgc.t0).l4.k.i;
-        }
-        return 0.0d;
-    }
-
-    public final String g() {
-        long j = this.b % 1000000000;
-        oj ojVar = this.a;
-        if (j == 0) {
-            int ordinal = ojVar.ordinal();
-            return ordinal != 0 ? ordinal == 1 ? ue6.H(' ', "TonCount", (int) a()) : "" : ue6.H(' ', "StarsCount", (int) a());
-        }
-        int ordinal2 = ojVar.ordinal();
-        return ordinal2 != 0 ? ordinal2 != 1 ? "" : ue6.a0(null, null, 2131743690, b()) : ue6.a0(null, null, 2131744757, b());
-    }
-
-    public final boolean l() {
-        return this.b == 0;
-    }
-
-    public final nj o(int i) {
-        long j = 9 - i;
-        if (j <= 0) {
-            return this;
-        }
-        long j2 = 1;
-        for (int i2 = 0; i2 < j; i2++) {
-            j2 *= 10;
-        }
-        return j((this.b / j2) * j2, this.a);
-    }
-
-    public final nj p() {
-        nj o = o(2);
-        if (o.b == this.b) {
-            return this;
-        }
-        long j = 1;
-        for (int i = 0; i < 7; i++) {
-            j *= 10;
-        }
-        return j(o.b + j, this.a);
-    }
-
-    public final TL_stars.StarsAmount q() {
-        oj ojVar = oj.a;
-        long j = this.b;
-        oj ojVar2 = this.a;
-        if (ojVar2 == ojVar) {
-            TL_stars.TL_starsAmount tL_starsAmount = new TL_stars.TL_starsAmount();
-            tL_starsAmount.amount = j / 1000000000;
-            tL_starsAmount.nanos = (int) (j % 1000000000);
-            return tL_starsAmount;
-        }
-        if (ojVar2 != oj.b) {
-            return null;
-        }
-        TL_stars.TL_starsTonAmount tL_starsTonAmount = new TL_stars.TL_starsTonAmount();
-        tL_starsTonAmount.amount = j;
-        return tL_starsTonAmount;
+    public nj(int i, int i2, int i3, int i4, int i5, int i6, int i7, int i8, int i9) {
+        this.a = i;
+        this.b = i2;
+        this.c = i3;
+        this.d = i4;
+        this.e = i5;
+        this.f = i6;
+        this.g = i7;
+        this.h = i8;
     }
 }

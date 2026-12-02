@@ -1,40 +1,94 @@
 // default package
 
+import android.content.Context;
+import org.telegram.messenger.voip.VoIPGroupNotification;
+import org.telegram.tgnet.RequestDelegate;
+import org.telegram.tgnet.TLObject;
 import org.telegram.tgnet.TLRPC;
 
-/* compiled from: r8-map-id-f62e236920763c998eb624a0ee24bec0d616b5d14d253ce5ce80e1d3a8d76c43 */
+/* compiled from: r8-map-id-a1fbd2bd6d1f506293aad2a8b3024b9d8b92e90e827b38a0958e3a1a37fff2c9 */
 /* loaded from: classes.dex */
-public final class ff7 extends n71 {
-    public final /* synthetic */ fg7 e;
+public final /* synthetic */ class ff7 implements RequestDelegate {
+    public final /* synthetic */ byte a = 2;
+    public final /* synthetic */ Object b;
+    public final /* synthetic */ long c;
+    public final /* synthetic */ int d;
+    public final /* synthetic */ int e;
+    public final /* synthetic */ long f;
+    public final /* synthetic */ boolean g;
+    public final /* synthetic */ Object h;
 
-    public ff7(fg7 fg7Var) {
-        this.e = fg7Var;
+    public /* synthetic */ ff7(zg7 zg7Var, long j, int i, int i2, long j2, boolean z, ho1 ho1Var) {
+        this.b = zg7Var;
+        this.c = j;
+        this.d = i;
+        this.e = i2;
+        this.f = j2;
+        this.g = z;
+        this.h = ho1Var;
     }
 
-    @Override // n71
-    public final boolean b(Object obj) {
-        return true;
+    @Override // org.telegram.tgnet.RequestDelegate
+    public final void run(TLObject tLObject, TLRPC.TL_error tL_error) {
+        byte b = this.a;
+        Object obj = this.h;
+        Object obj2 = this.b;
+        switch (b) {
+            case 0:
+                zg7 zg7Var = (zg7) obj2;
+                TLRPC.InputPeer inputPeer = (TLRPC.InputPeer) obj;
+                long j = this.c;
+                if (j != 0) {
+                    zg7Var.getMessagesStorage().r1(j);
+                }
+                if (tL_error == null) {
+                    TLRPC.TL_messages_affectedHistory tL_messages_affectedHistory = (TLRPC.TL_messages_affectedHistory) tLObject;
+                    int i = tL_messages_affectedHistory.offset;
+                    long j2 = this.f;
+                    if (i > 0) {
+                        zg7Var.W(j2, 0, this.d, this.e, this.g, inputPeer, 0L);
+                    }
+                    zg7Var.V3(tL_messages_affectedHistory.pts, -1, tL_messages_affectedHistory.pts_count);
+                    pj7 messagesStorage = zg7Var.getMessagesStorage();
+                    messagesStorage.a.c(new ri7(messagesStorage, j2, (byte) 4));
+                    break;
+                }
+                break;
+            case 1:
+                zg7 zg7Var2 = (zg7) obj2;
+                ho1 ho1Var = (ho1) obj;
+                if (tL_error != null) {
+                    ol.d3(new of7(ho1Var, (byte) 0));
+                    break;
+                } else {
+                    TLRPC.TL_messages_affectedHistory tL_messages_affectedHistory2 = (TLRPC.TL_messages_affectedHistory) tLObject;
+                    zg7Var2.V3(tL_messages_affectedHistory2.pts, -1, tL_messages_affectedHistory2.pts_count);
+                    zg7Var2.getMessagesStorage().a.c(new nf7(zg7Var2, this.c, this.d, this.e, this.f, tL_messages_affectedHistory2, this.g, ho1Var));
+                    break;
+                }
+            default:
+                VoIPGroupNotification.lambda$request$1(this.d, this.c, this.f, this.e, this.g, (Context) obj2, (String) obj, tLObject, tL_error);
+                break;
+        }
     }
 
-    @Override // n71
-    public final void e(int i, Object obj, ohc ohcVar) {
-        this.e.getMessagesStorage().a.c(new bf7(i, (f) ohcVar, (byte) 1));
+    public /* synthetic */ ff7(zg7 zg7Var, long j, long j2, int i, int i2, boolean z, TLRPC.InputPeer inputPeer) {
+        this.b = zg7Var;
+        this.c = j;
+        this.f = j2;
+        this.d = i;
+        this.e = i2;
+        this.g = z;
+        this.h = inputPeer;
     }
 
-    @Override // n71
-    public final void f(int i, Object obj, long j, m71 m71Var) {
-        TLRPC.TL_messages_getAvailableEffects tL_messages_getAvailableEffects = new TLRPC.TL_messages_getAvailableEffects();
-        tL_messages_getAvailableEffects.hash = (int) j;
-        this.e.getConnectionsManager().sendRequest(tL_messages_getAvailableEffects, new cf7(m71Var, (byte) 1));
-    }
-
-    @Override // n71
-    public final void g(int i, Object obj, Object obj2) {
-        vi7.a0(i).a.c(new lm3(i, obj2, (byte) 26));
-    }
-
-    @Override // n71
-    public final void h(int i, long j) {
-        this.e.Y3.edit().putLong("effects_last_" + i, j).apply();
+    public /* synthetic */ ff7(Context context, int i, long j, String str, long j2, int i2, boolean z) {
+        this.d = i;
+        this.c = j;
+        this.f = j2;
+        this.e = i2;
+        this.g = z;
+        this.b = context;
+        this.h = str;
     }
 }

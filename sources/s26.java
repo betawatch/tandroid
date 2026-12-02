@@ -1,62 +1,17 @@
 // default package
 
-import android.graphics.Bitmap;
-import android.graphics.Canvas;
-import org.telegram.messenger.a;
-import ru.noties.jlatexmath.JLatexMathAndroid;
-import ru.noties.jlatexmath.JLatexMathDrawable;
+import android.graphics.PointF;
 
-/* compiled from: r8-map-id-f62e236920763c998eb624a0ee24bec0d616b5d14d253ce5ce80e1d3a8d76c43 */
-/* loaded from: classes3.dex */
+/* compiled from: r8-map-id-a1fbd2bd6d1f506293aad2a8b3024b9d8b92e90e827b38a0958e3a1a37fff2c9 */
+/* loaded from: classes2.dex */
 public final class s26 {
-    public static volatile boolean e = false;
-    public final Bitmap a;
-    public final int b;
-    public final int c;
-    public final int d;
+    public final PointF a;
+    public final float b;
+    public final float c;
 
-    public s26(Bitmap bitmap, int i, int i2, int i3) {
-        this.a = bitmap;
-        this.b = i;
-        this.c = i2;
-        this.d = i3;
-    }
-
-    public static s26 a(String str, float f, boolean z) {
-        if (str != null && !str.isEmpty()) {
-            try {
-                if (!e) {
-                    synchronized (s26.class) {
-                        try {
-                            if (!e) {
-                                JLatexMathAndroid.init(a.b);
-                                e = true;
-                            }
-                        } finally {
-                        }
-                    }
-                }
-                JLatexMathDrawable build = JLatexMathDrawable.builder(str).textSize(f).build();
-                int intrinsicWidth = build.getIntrinsicWidth();
-                int intrinsicHeight = build.getIntrinsicHeight();
-                if (intrinsicWidth > 0 && intrinsicHeight > 0) {
-                    Bitmap createBitmap = Bitmap.createBitmap(intrinsicWidth, intrinsicHeight, Bitmap.Config.ALPHA_8);
-                    int i = 0;
-                    build.setBounds(0, 0, intrinsicWidth, intrinsicHeight);
-                    build.draw(new Canvas(createBitmap));
-                    if (z) {
-                        try {
-                            i = build.icon().getIconDepth();
-                        } catch (Throwable th) {
-                            zd4.g(th, true);
-                        }
-                    }
-                    return new s26(createBitmap, intrinsicWidth, intrinsicHeight, i);
-                }
-            } catch (Throwable th2) {
-                zd4.g(th2, true);
-            }
-        }
-        return null;
+    public /* synthetic */ s26(PointF pointF, float f, float f2) {
+        this.a = pointF;
+        this.b = f;
+        this.c = f2;
     }
 }

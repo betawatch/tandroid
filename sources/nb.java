@@ -1,34 +1,85 @@
 // default package
 
-import org.telegram.tgnet.TLRPC;
+import android.net.Uri;
+import java.security.InvalidAlgorithmParameterException;
+import java.security.InvalidKeyException;
+import java.security.NoSuchAlgorithmException;
+import java.util.Map;
+import javax.crypto.Cipher;
+import javax.crypto.CipherInputStream;
+import javax.crypto.NoSuchPaddingException;
+import javax.crypto.spec.IvParameterSpec;
+import javax.crypto.spec.SecretKeySpec;
 
-/* compiled from: r8-map-id-f62e236920763c998eb624a0ee24bec0d616b5d14d253ce5ce80e1d3a8d76c43 */
-/* loaded from: classes2.dex */
-public final /* synthetic */ class nb implements vhc {
-    public final /* synthetic */ byte a;
-    public final /* synthetic */ bc b;
+/* compiled from: r8-map-id-a1fbd2bd6d1f506293aad2a8b3024b9d8b92e90e827b38a0958e3a1a37fff2c9 */
+/* loaded from: classes.dex */
+public final class nb implements g93 {
+    public final g93 a;
+    public final byte[] b;
+    public final byte[] c;
+    public CipherInputStream d;
 
-    public /* synthetic */ nb(bc bcVar, byte b) {
-        this.a = b;
-        this.b = bcVar;
+    public nb(g93 g93Var, byte[] bArr, byte[] bArr2) {
+        this.a = g93Var;
+        this.b = bArr;
+        this.c = bArr2;
     }
 
-    @Override // vhc
-    public final void a(Object obj) {
-        byte b = this.a;
-        bc bcVar = this.b;
-        switch (b) {
-            case 0:
-                gl.d3(new yf2(bcVar, (TLRPC.UserFull) obj, (byte) 22));
-                break;
-            case 1:
-                bcVar.b0.commission_permille = ((Integer) obj).intValue();
-                bcVar.L0();
-                break;
-            default:
-                bcVar.b0.duration_months = ((Integer) bcVar.d0.get(((Integer) obj).intValue())).intValue();
-                bcVar.L0();
-                break;
+    @Override // g93
+    public final void addTransferListener(t8c t8cVar) {
+        t8cVar.getClass();
+        this.a.addTransferListener(t8cVar);
+    }
+
+    @Override // g93
+    public final void close() {
+        if (this.d != null) {
+            this.d = null;
+            this.a.close();
         }
+    }
+
+    @Override // g93
+    public final Map getResponseHeaders() {
+        return this.a.getResponseHeaders();
+    }
+
+    @Override // g93
+    public final Uri getUri() {
+        return this.a.getUri();
+    }
+
+    @Override // g93
+    public final long open(m93 m93Var) {
+        try {
+            Cipher cipher = Cipher.getInstance("AES/CBC/PKCS7Padding");
+            try {
+                cipher.init(2, new SecretKeySpec(this.b, "AES"), new IvParameterSpec(this.c));
+                k93 k93Var = new k93(this.a, m93Var);
+                this.d = new CipherInputStream(k93Var, cipher);
+                if (k93Var.d) {
+                    return -1L;
+                }
+                k93Var.a.open(k93Var.b);
+                k93Var.d = true;
+                return -1L;
+            } catch (InvalidAlgorithmParameterException | InvalidKeyException e) {
+                knb.h(e);
+                return 0L;
+            }
+        } catch (NoSuchAlgorithmException | NoSuchPaddingException e2) {
+            knb.h(e2);
+            return 0L;
+        }
+    }
+
+    @Override // y83
+    public final int read(byte[] bArr, int i, int i2) {
+        this.d.getClass();
+        int read = this.d.read(bArr, i, i2);
+        if (read < 0) {
+            return -1;
+        }
+        return read;
     }
 }

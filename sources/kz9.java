@@ -1,18 +1,45 @@
 // default package
 
-import android.os.Build;
-import androidx.core.widget.NestedScrollView;
+import android.os.Bundle;
+import org.telegram.messenger.ImageReceiver;
+import org.telegram.tgnet.TLRPC;
+import org.telegram.ui.ActionBar.e;
+import org.telegram.ui.ProfileActivity;
 
-/* compiled from: r8-map-id-f62e236920763c998eb624a0ee24bec0d616b5d14d253ce5ce80e1d3a8d76c43 */
-/* loaded from: classes.dex */
-public final class kz9 {
-    public final jz9 a;
+/* compiled from: r8-map-id-a1fbd2bd6d1f506293aad2a8b3024b9d8b92e90e827b38a0958e3a1a37fff2c9 */
+/* loaded from: classes3.dex */
+public final class kz9 extends mz9 {
+    public final /* synthetic */ TLRPC.User b;
 
-    public kz9(NestedScrollView nestedScrollView) {
-        if (Build.VERSION.SDK_INT >= 35) {
-            this.a = new iz9(nestedScrollView);
-        } else {
-            this.a = new xff((byte) 25);
+    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
+    public kz9(String str, TLRPC.User user) {
+        super(str);
+        this.b = user;
+    }
+
+    @Override // mz9
+    public final String b() {
+        return mhc.r(this.b);
+    }
+
+    @Override // mz9
+    public final void c(e eVar) {
+        TLRPC.User user = this.b;
+        if (user.id != ygc.h(ygc.t0).e()) {
+            eVar.presentFragment(ProfileActivity.Q2(user.id));
+            return;
         }
+        Bundle bundle = new Bundle();
+        bundle.putLong("user_id", user.id);
+        bundle.putBoolean("my_profile", true);
+        eVar.presentFragment(new ProfileActivity(bundle, null));
+    }
+
+    @Override // mz9
+    public final void d(ImageReceiver imageReceiver) {
+        oc0 oc0Var = new oc0((stb) null);
+        TLRPC.User user = this.b;
+        oc0Var.q(user);
+        imageReceiver.U(user, oc0Var, null);
     }
 }

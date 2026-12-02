@@ -5,7 +5,7 @@ import java.util.Iterator;
 import java.util.List;
 import java.util.Set;
 
-/* compiled from: r8-map-id-f62e236920763c998eb624a0ee24bec0d616b5d14d253ce5ce80e1d3a8d76c43 */
+/* compiled from: r8-map-id-a1fbd2bd6d1f506293aad2a8b3024b9d8b92e90e827b38a0958e3a1a37fff2c9 */
 /* loaded from: classes.dex */
 public final class zziq {
     private Set zza;
@@ -17,19 +17,19 @@ public final class zziq {
         List list;
         str.getClass();
         String valueOf = String.valueOf(new char[]{'.'}[0]);
-        int e = hib.e(0, str, valueOf, false);
+        int e = ajb.e(0, str, valueOf, false);
         if (e != -1) {
             ArrayList arrayList = new ArrayList(10);
             int i = 0;
             do {
                 arrayList.add(str.subSequence(i, e).toString());
                 i = valueOf.length() + e;
-                e = hib.e(i, str, valueOf, false);
+                e = ajb.e(i, str, valueOf, false);
             } while (e != -1);
             arrayList.add(str.subSequence(i, str.length()).toString());
             list = arrayList;
         } else {
-            list = wm2.a(str.toString());
+            list = kn2.a(str.toString());
         }
         Iterator it = list.iterator();
         String str2 = "";
@@ -44,8 +44,8 @@ public final class zziq {
     }
 
     public final void zza(zzxg zzxgVar) {
-        this.zza = vm2.m(zzxgVar.zzf().zzi());
-        this.zzb = vm2.m(zzxgVar.zzg().zzi());
+        this.zza = jn2.m(zzxgVar.zzf().zzi());
+        this.zzb = jn2.m(zzxgVar.zzg().zzi());
     }
 
     public final boolean zzb(String str) {

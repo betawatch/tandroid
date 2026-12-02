@@ -1,84 +1,77 @@
 // default package
 
-import org.telegram.tgnet.InputSerializedData;
-import org.telegram.tgnet.TLObject;
-import org.telegram.tgnet.TLRPC;
-import org.telegram.tgnet.Vector;
-import org.telegram.tgnet.tl.TL_iv;
-import org.telegram.tgnet.tl.TL_keyboard;
+import android.content.BroadcastReceiver;
+import android.content.Context;
+import android.content.Intent;
+import android.content.IntentFilter;
+import android.net.Uri;
+import android.os.Build;
+import android.util.Log;
+import com.google.firebase.messaging.FirebaseMessaging;
 
-/* compiled from: r8-map-id-f62e236920763c998eb624a0ee24bec0d616b5d14d253ce5ce80e1d3a8d76c43 */
+/* compiled from: r8-map-id-a1fbd2bd6d1f506293aad2a8b3024b9d8b92e90e827b38a0958e3a1a37fff2c9 */
 /* loaded from: classes.dex */
-public final /* synthetic */ class mmb implements Vector.TLDeserializer {
-    public final /* synthetic */ byte a;
+public final class mmb extends BroadcastReceiver {
+    public final /* synthetic */ byte a = 0;
+    public Context b;
+    public Object c;
 
-    public /* synthetic */ mmb(byte b) {
-        this.a = b;
+    public mmb(laf lafVar) {
+        this.c = lafVar;
     }
 
-    @Override // org.telegram.tgnet.Vector.TLDeserializer
-    public final TLObject deserialize(InputSerializedData inputSerializedData, int i, boolean z) {
+    public final void a() {
+        if (Log.isLoggable("FirebaseMessaging", 3) || (Build.VERSION.SDK_INT == 23 && Log.isLoggable("FirebaseMessaging", 3))) {
+            Log.d("FirebaseMessaging", "Connectivity change received registered");
+        }
+        IntentFilter intentFilter = new IntentFilter("android.net.conn.CONNECTIVITY_CHANGE");
+        ms0 ms0Var = (ms0) this.c;
+        if (ms0Var != null) {
+            Context context = ((FirebaseMessaging) ms0Var.d).b;
+            this.b = context;
+            context.registerReceiver(this, intentFilter);
+        }
+    }
+
+    public final synchronized void b() {
+        Context context = this.b;
+        if (context != null) {
+            context.unregisterReceiver(this);
+        }
+        this.b = null;
+    }
+
+    @Override // android.content.BroadcastReceiver
+    public final void onReceive(Context context, Intent intent) {
         switch (this.a) {
             case 0:
-                return TLRPC.DialogPeer.TLdeserialize(inputSerializedData, i, z);
-            case 1:
-                return TLRPC.TL_emojiLanguage.TLdeserialize(inputSerializedData, i, z);
-            case 2:
-                return TLRPC.TL_readParticipantDate.TLdeserialize(inputSerializedData, i, z);
-            case 3:
-                return TLRPC.TL_messages_searchCounter.TLdeserialize(inputSerializedData, i, z);
-            case 4:
-                return TLRPC.TL_dialogFilterSuggested.TLdeserialize(inputSerializedData, i, z);
-            case 5:
-                return TLRPC.TL_transcriptionModel.TLdeserialize(inputSerializedData, i, z);
-            case 6:
-                return TLRPC.TL_voipModel.TLdeserialize(inputSerializedData, i, z);
-            case 7:
-                return TLRPC.TL_highScore.TLdeserialize(inputSerializedData, i, z);
-            case 8:
-                return TLRPC.TL_missingInvitee.TLdeserialize(inputSerializedData, i, z);
-            case 9:
-                return TLRPC.TL_messageViews.TLdeserialize(inputSerializedData, i, z);
-            case 10:
-                return TLRPC.InlineQueryPeerType.TLdeserialize(inputSerializedData, i, z);
-            case 11:
-                return TLRPC.TL_quickReply.TLdeserialize(inputSerializedData, i, z);
-            case 12:
-                return TLRPC.savedDialog.TLdeserialize(inputSerializedData, i, z);
-            case 13:
-                return TLRPC.TL_savedReactionTag.TLdeserialize(inputSerializedData, i, z);
-            case 14:
-                return TLRPC.TL_searchResultsCalendarPeriod.TLdeserialize(inputSerializedData, i, z);
-            case 15:
-                return TLRPC.TL_searchResultPosition.TLdeserialize(inputSerializedData, i, z);
-            case 16:
-                return TLRPC.TL_sponsoredMessage.TLdeserialize(inputSerializedData, i, z);
-            case 17:
-                return TLRPC.TL_stickerKeyword.TLdeserialize(inputSerializedData, i, z);
-            case 18:
-                return TLRPC.TL_textWithEntities.TLdeserialize(inputSerializedData, i, z);
-            case 19:
-                return TL_iv.RichMessage.TLdeserialize(inputSerializedData, i, z);
-            case 20:
-                return TLRPC.MessagePeerVote.TLdeserialize(inputSerializedData, i, z);
-            case 21:
-                return TLRPC.TL_bankCardOpenUrl.TLdeserialize(inputSerializedData, i, z);
-            case 22:
-                return TLRPC.TL_premiumGiftCodeOption.TLdeserialize(inputSerializedData, i, z);
-            case 23:
-                return TLRPC.TL_paymentFormMethod.TLdeserialize(inputSerializedData, i, z);
-            case 24:
-                return TLRPC.TL_paymentSavedCredentialsCard.TLdeserialize(inputSerializedData, i, z);
-            case 25:
-                return TLRPC.TL_shippingOption.TLdeserialize(inputSerializedData, i, z);
-            case 26:
-                return TLRPC.Photo.TLdeserialize(inputSerializedData, i, z);
-            case 27:
-                return TLRPC.PollAnswerVoters.TLdeserialize(inputSerializedData, i, z);
-            case 28:
-                return TL_keyboard.KeyboardInlineButtonRow.TLdeserialize(inputSerializedData, i, z);
+                ms0 ms0Var = (ms0) this.c;
+                if (ms0Var != null && ms0Var.a()) {
+                    if (Log.isLoggable("FirebaseMessaging", 3) || (Build.VERSION.SDK_INT == 23 && Log.isLoggable("FirebaseMessaging", 3))) {
+                        Log.d("FirebaseMessaging", "Connectivity changed. Starting background sync.");
+                    }
+                    ms0 ms0Var2 = (ms0) this.c;
+                    Object obj = ms0Var2.d;
+                    FirebaseMessaging.b(ms0Var2, 0L);
+                    Context context2 = this.b;
+                    if (context2 != null) {
+                        context2.unregisterReceiver(this);
+                    }
+                    this.c = null;
+                    break;
+                }
+                break;
             default:
-                return TL_keyboard.KeyboardButtonRow.TLdeserialize(inputSerializedData, i, z);
+                Uri data = intent.getData();
+                if ("com.google.android.gms".equals(data != null ? data.getSchemeSpecificPart() : null)) {
+                    ((laf) this.c).a();
+                    b();
+                    break;
+                }
+                break;
         }
+    }
+
+    public /* synthetic */ mmb() {
     }
 }

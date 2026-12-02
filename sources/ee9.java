@@ -1,38 +1,22 @@
 // default package
 
-import j$.util.Objects;
-import java.util.AbstractMap;
+import java.io.Serializable;
+import java.util.regex.Pattern;
 
-/* compiled from: r8-map-id-f62e236920763c998eb624a0ee24bec0d616b5d14d253ce5ce80e1d3a8d76c43 */
+/* compiled from: r8-map-id-a1fbd2bd6d1f506293aad2a8b3024b9d8b92e90e827b38a0958e3a1a37fff2c9 */
 /* loaded from: classes.dex */
-public final class ee9 extends or5 {
-    public final /* synthetic */ fe9 c;
+public final class ee9 implements Serializable {
+    public final Pattern a;
 
-    public ee9(fe9 fe9Var) {
-        this.c = fe9Var;
+    public ee9(String str) {
+        Pattern compile = Pattern.compile(str);
+        compile.getClass();
+        this.a = compile;
     }
 
-    @Override // java.util.List
-    public final Object get(int i) {
-        fe9 fe9Var = this.c;
-        y1f.j(i, fe9Var.h);
-        Object[] objArr = fe9Var.e;
-        int i2 = i << 1;
-        boolean z = fe9Var.f;
-        Object obj = objArr[i2 + (z ? 1 : 0)];
-        Objects.requireNonNull(obj);
-        Object obj2 = objArr[i2 + (!z ? 1 : 0)];
-        Objects.requireNonNull(obj2);
-        return new AbstractMap.SimpleImmutableEntry(obj, obj2);
-    }
-
-    @Override // ir5
-    public final boolean m() {
-        return true;
-    }
-
-    @Override // java.util.AbstractCollection, java.util.Collection, java.util.List
-    public final int size() {
-        return this.c.h;
+    public final String toString() {
+        String pattern = this.a.toString();
+        pattern.getClass();
+        return pattern;
     }
 }

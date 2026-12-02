@@ -1,35 +1,27 @@
 // default package
 
-import android.animation.ValueAnimator;
+/* compiled from: r8-map-id-a1fbd2bd6d1f506293aad2a8b3024b9d8b92e90e827b38a0958e3a1a37fff2c9 */
+/* loaded from: classes.dex */
+public final class r66 {
+    public static final String d;
+    public static final String e;
+    public static final String f;
+    public static final String g;
+    public final int a;
+    public final long b;
+    public final gfa c;
 
-/* compiled from: r8-map-id-f62e236920763c998eb624a0ee24bec0d616b5d14d253ce5ce80e1d3a8d76c43 */
-/* loaded from: classes2.dex */
-public final /* synthetic */ class r66 implements ValueAnimator.AnimatorUpdateListener {
-    public final /* synthetic */ byte a;
-    public final /* synthetic */ u66 b;
-    public final /* synthetic */ t66 c;
-
-    public /* synthetic */ r66(u66 u66Var, t66 t66Var, byte b) {
-        this.a = b;
-        this.b = u66Var;
-        this.c = t66Var;
+    static {
+        String str = hic.a;
+        d = "0";
+        e = "1";
+        f = "4";
+        g = "5";
     }
 
-    @Override // android.animation.ValueAnimator.AnimatorUpdateListener
-    public final void onAnimationUpdate(ValueAnimator valueAnimator) {
-        byte b = this.a;
-        t66 t66Var = this.c;
-        u66 u66Var = this.b;
-        switch (b) {
-            case 0:
-                t66Var.c = ((Float) valueAnimator.getAnimatedValue()).floatValue();
-                u66Var.invalidate();
-                break;
-            default:
-                u66Var.getClass();
-                t66Var.c = ((Float) valueAnimator.getAnimatedValue()).floatValue();
-                u66Var.invalidate();
-                break;
-        }
+    public r66(int i, long j, gfa gfaVar) {
+        this.a = i;
+        this.b = j;
+        this.c = gfaVar;
     }
 }

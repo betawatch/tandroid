@@ -1,19 +1,23 @@
 // default package
 
-import java.nio.charset.Charset;
-import java.nio.charset.StandardCharsets;
-
-/* compiled from: r8-map-id-f62e236920763c998eb624a0ee24bec0d616b5d14d253ce5ce80e1d3a8d76c43 */
+/* compiled from: r8-map-id-a1fbd2bd6d1f506293aad2a8b3024b9d8b92e90e827b38a0958e3a1a37fff2c9 */
 /* loaded from: classes.dex */
-public abstract class zk1 {
-    public static final Charset a;
+public final class zk1 extends gl1 {
+    public final gl1 a;
+    public final gl1 b;
 
-    static {
-        Charset charset = StandardCharsets.US_ASCII;
-        Charset charset2 = StandardCharsets.ISO_8859_1;
-        a = StandardCharsets.UTF_8;
-        Charset charset3 = StandardCharsets.UTF_16BE;
-        Charset charset4 = StandardCharsets.UTF_16LE;
-        Charset charset5 = StandardCharsets.UTF_16;
+    public zk1(gl1 gl1Var, gl1 gl1Var2) {
+        this.a = gl1Var;
+        gl1Var2.getClass();
+        this.b = gl1Var2;
+    }
+
+    @Override // gl1
+    public final boolean b(char c) {
+        return this.a.b(c) && this.b.b(c);
+    }
+
+    public final String toString() {
+        return "CharMatcher.and(" + this.a + ", " + this.b + ")";
     }
 }

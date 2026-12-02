@@ -1,68 +1,179 @@
 // default package
 
-import java.util.ArrayList;
+import j$.util.Objects;
+import java.util.HashMap;
 
-/* compiled from: r8-map-id-f62e236920763c998eb624a0ee24bec0d616b5d14d253ce5ce80e1d3a8d76c43 */
+/* compiled from: r8-map-id-a1fbd2bd6d1f506293aad2a8b3024b9d8b92e90e827b38a0958e3a1a37fff2c9 */
 /* loaded from: classes.dex */
-public final class vxb {
-    public final String b;
-    public int a = 0;
-    public final ArrayList d = new ArrayList();
-    public final long c = System.currentTimeMillis();
+public final class vxb extends xxb {
+    public final te9 e;
+    public final te9 f;
+    public final int[] g;
+    public final int[] h;
+    public final ns5 i;
 
-    public vxb(String str) {
-        this.b = str;
-    }
-
-    public static void a(uxb uxbVar) {
-        if (uxbVar != null) {
-            if (uxbVar.b < 0) {
-                vxb vxbVar = uxbVar.e;
-                int i = vxbVar.a;
-                vxbVar.a = i - 1;
-                uxbVar.d = i;
+    public vxb(te9 te9Var, te9 te9Var2, int[] iArr) {
+        int i;
+        int i2;
+        te9 te9Var3 = te9Var;
+        int i3 = te9Var3.d;
+        int i4 = te9Var3.d;
+        int i5 = 1;
+        w2f.f(i3 == iArr.length);
+        this.g = iArr;
+        this.h = new int[iArr.length];
+        for (int i6 = 0; i6 < iArr.length; i6++) {
+            this.h[iArr[i6]] = i6;
+        }
+        gs5 p = js5.p();
+        int i7 = 0;
+        while (i7 < i4) {
+            wxb wxbVar = (wxb) te9Var3.get(i7);
+            if (i4 <= i5 || !Objects.equals(wxbVar.a, wxb.p)) {
+                i = i7;
+                i2 = i4;
+            } else {
+                wxb wxbVar2 = new wxb();
+                i = i7;
+                i2 = i4;
+                wxbVar2.b(new Object(), wxbVar.b, wxbVar.c, wxbVar.d, wxbVar.e, wxbVar.f, wxbVar.g, wxbVar.h, wxbVar.i, wxbVar.k, wxbVar.l, wxbVar.m, wxbVar.n, wxbVar.o);
+                wxbVar2.j = wxbVar.j;
+                wxbVar = wxbVar2;
             }
-            uxbVar.b = System.currentTimeMillis();
+            p.c(wxbVar);
+            i7 = i + 1;
+            te9Var3 = te9Var;
+            i4 = i2;
+            i5 = 1;
         }
-    }
-
-    public static void b(vxb vxbVar) {
-        if (vxbVar != null) {
-            ArrayList arrayList = vxbVar.d;
-            long currentTimeMillis = System.currentTimeMillis() - vxbVar.c;
-            StringBuilder sb = new StringBuilder(vxbVar.b);
-            sb.append(" total=");
-            sb.append(currentTimeMillis);
-            sb.append("ms\n");
-            for (int i = 0; i < arrayList.size(); i++) {
-                if (arrayList.get(i) != null) {
-                    sb.append("#");
-                    sb.append(i);
-                    int i2 = ((uxb) arrayList.get(i)).d;
-                    for (int i3 = 0; i3 < i2; i3++) {
-                        sb.append(" ");
-                    }
-                    sb.append(" ");
-                    sb.append(arrayList.get(i));
-                    sb.append("\n");
-                }
+        this.e = p.f();
+        gs5 p2 = js5.p();
+        HashMap hashMap = new HashMap(uze.a(te9Var2.d));
+        for (int i8 = 0; i8 < te9Var2.d; i8++) {
+            uxb uxbVar = (uxb) te9Var2.get(i8);
+            if (uxbVar.b == null) {
+                uxb uxbVar2 = new uxb();
+                Object obj = uxbVar.a;
+                Object obj2 = new Object();
+                int i9 = uxbVar.c;
+                long j = uxbVar.d;
+                long j2 = uxbVar.e;
+                ea eaVar = ea.c;
+                uxbVar2.h(obj, obj2, i9, j, j2, uxbVar.f);
+                uxbVar = uxbVar2;
             }
-            zd4.b(sb.toString());
+            p2.c(uxbVar);
+            Object obj3 = uxbVar.b;
+            obj3.getClass();
+            if (!hashMap.containsKey(obj3)) {
+                hashMap.put(obj3, Integer.valueOf(i8));
+            }
         }
+        this.f = p2.f();
+        this.i = ns5.b(hashMap);
     }
 
-    public static void c(vxb vxbVar, String str) {
-        if (vxbVar != null) {
-            vxbVar.d.add(new txb(vxbVar, str));
+    @Override // xxb
+    public final int a(boolean z) {
+        if (p()) {
+            return -1;
         }
+        if (z) {
+            return this.g[0];
+        }
+        return 0;
     }
 
-    public static uxb d(vxb vxbVar, String str) {
-        if (vxbVar == null) {
-            return null;
+    @Override // xxb
+    public final int b(Object obj) {
+        Integer num = (Integer) this.i.get(obj);
+        if (num == null) {
+            return -1;
         }
-        uxb uxbVar = new uxb(vxbVar, str);
-        vxbVar.d.add(uxbVar);
+        return num.intValue();
+    }
+
+    @Override // xxb
+    public final int c(boolean z) {
+        if (p()) {
+            return -1;
+        }
+        te9 te9Var = this.e;
+        if (!z) {
+            return te9Var.d - 1;
+        }
+        return this.g[te9Var.d - 1];
+    }
+
+    @Override // xxb
+    public final int e(int i, int i2, boolean z) {
+        if (i2 == 1) {
+            return i;
+        }
+        if (i == c(z)) {
+            if (i2 == 2) {
+                return a(z);
+            }
+            return -1;
+        }
+        if (!z) {
+            return i + 1;
+        }
+        return this.g[this.h[i] + 1];
+    }
+
+    @Override // xxb
+    public final uxb f(int i, uxb uxbVar, boolean z) {
+        uxb uxbVar2 = (uxb) this.f.get(i);
+        Object obj = uxbVar2.a;
+        Object obj2 = uxbVar2.b;
+        int i2 = uxbVar2.c;
+        long j = uxbVar2.d;
+        long j2 = uxbVar2.e;
+        ea eaVar = ea.c;
+        uxbVar.h(obj, obj2, i2, j, j2, uxbVar2.f);
         return uxbVar;
+    }
+
+    @Override // xxb
+    public final int h() {
+        return this.f.d;
+    }
+
+    @Override // xxb
+    public final int k(int i, int i2, boolean z) {
+        if (i2 == 1) {
+            return i;
+        }
+        if (i == a(z)) {
+            if (i2 == 2) {
+                return c(z);
+            }
+            return -1;
+        }
+        if (!z) {
+            return i - 1;
+        }
+        return this.g[this.h[i] - 1];
+    }
+
+    @Override // xxb
+    public final Object l(int i) {
+        Object obj = ((uxb) this.f.get(i)).b;
+        obj.getClass();
+        return obj;
+    }
+
+    @Override // xxb
+    public final wxb m(int i, wxb wxbVar, long j) {
+        wxb wxbVar2 = (wxb) this.e.get(i);
+        wxbVar.b(wxbVar2.a, wxbVar2.b, wxbVar2.c, wxbVar2.d, wxbVar2.e, wxbVar2.f, wxbVar2.g, wxbVar2.h, wxbVar2.i, wxbVar2.k, wxbVar2.l, wxbVar2.m, wxbVar2.n, wxbVar2.o);
+        wxbVar.j = wxbVar2.j;
+        return wxbVar;
+    }
+
+    @Override // xxb
+    public final int o() {
+        return this.e.d;
     }
 }

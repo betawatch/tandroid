@@ -1,52 +1,26 @@
 // default package
 
-/* compiled from: r8-map-id-f62e236920763c998eb624a0ee24bec0d616b5d14d253ce5ce80e1d3a8d76c43 */
-/* loaded from: classes.dex */
-public final class fc4 {
-    public long a;
-    public int b;
-    public final long c;
-    public final long d;
-    public final int e;
-    public final int f;
-    public final int g;
-    public final int h;
-    public final int i;
-    public final cc4 j;
-    public final String k;
-    public int l;
+import android.graphics.Paint;
+import android.text.style.LineHeightSpan;
 
-    public fc4(long j, int i, long j2, int i2, int i3, int i4, int i5, cc4 cc4Var, String str) {
-        this.c = j;
-        this.e = i;
-        this.d = j2;
-        this.f = i2;
-        this.g = i3;
-        this.h = i4;
-        this.i = i5;
-        this.j = cc4Var;
-        this.k = str;
+/* compiled from: r8-map-id-a1fbd2bd6d1f506293aad2a8b3024b9d8b92e90e827b38a0958e3a1a37fff2c9 */
+/* loaded from: classes2.dex */
+public final class fc4 implements LineHeightSpan {
+    public final int a;
+    public final int b;
+
+    public fc4(Paint.FontMetricsInt fontMetricsInt, int i) {
+        this.a = fontMetricsInt.ascent - i;
+        this.b = fontMetricsInt.top - i;
     }
 
-    public final String toString() {
-        StringBuilder sb = new StringBuilder();
-        sb.append(this.e);
-        sb.append(" ");
-        sb.append(this.f);
-        sb.append("/");
-        sb.append(this.g);
-        sb.append("ms ");
-        sb.append(this.h);
-        sb.append("/");
-        sb.append(this.i);
-        sb.append("‰ ");
-        sb.append(this.k);
-        sb.append(" ");
-        Object obj = this.j;
-        if (obj == null) {
-            obj = "-#0 -";
+    @Override // android.text.style.LineHeightSpan
+    public final void chooseHeight(CharSequence charSequence, int i, int i2, int i3, int i4, Paint.FontMetricsInt fontMetricsInt) {
+        if (i4 == i3) {
+            return;
         }
-        sb.append(obj);
-        return sb.toString();
+        int i5 = this.a;
+        fontMetricsInt.ascent = i5;
+        fontMetricsInt.top = Math.min(this.b, i5);
     }
 }

@@ -1,13 +1,23 @@
 // default package
 
-import android.content.Context;
-import android.media.session.MediaSession;
+import android.media.MediaRouter;
 
-/* compiled from: r8-map-id-f62e236920763c998eb624a0ee24bec0d616b5d14d253ce5ce80e1d3a8d76c43 */
+/* compiled from: r8-map-id-a1fbd2bd6d1f506293aad2a8b3024b9d8b92e90e827b38a0958e3a1a37fff2c9 */
 /* loaded from: classes.dex */
-public final class n07 extends l07 {
-    @Override // h07
-    public final MediaSession a(Context context, String str) {
-        return jl1.e(context, str);
+public final class n07 extends MediaRouter.VolumeCallback {
+    public final m07 a;
+
+    public n07(m07 m07Var) {
+        this.a = m07Var;
+    }
+
+    @Override // android.media.MediaRouter.VolumeCallback
+    public final void onVolumeSetRequest(MediaRouter.RouteInfo routeInfo, int i) {
+        this.a.a(routeInfo, i);
+    }
+
+    @Override // android.media.MediaRouter.VolumeCallback
+    public final void onVolumeUpdateRequest(MediaRouter.RouteInfo routeInfo, int i) {
+        this.a.b(routeInfo, i);
     }
 }

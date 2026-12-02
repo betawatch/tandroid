@@ -1,36 +1,42 @@
 // default package
 
-import android.widget.Toast;
-import java.util.ArrayList;
-import org.telegram.tgnet.ResultCallback;
-import org.telegram.tgnet.TLRPC;
+import org.telegram.tgnet.tl.TL_stories;
 
-/* compiled from: r8-map-id-f62e236920763c998eb624a0ee24bec0d616b5d14d253ce5ce80e1d3a8d76c43 */
+/* compiled from: r8-map-id-a1fbd2bd6d1f506293aad2a8b3024b9d8b92e90e827b38a0958e3a1a37fff2c9 */
 /* loaded from: classes2.dex */
-public final class of2 implements ResultCallback {
-    public final /* synthetic */ dg2 a;
-    public final /* synthetic */ rf2 b;
+public final /* synthetic */ class of2 implements qic {
+    public final /* synthetic */ byte a;
+    public final /* synthetic */ eg2 b;
 
-    public of2(rf2 rf2Var, dg2 dg2Var) {
-        this.b = rf2Var;
-        this.a = dg2Var;
+    public /* synthetic */ of2(eg2 eg2Var, byte b) {
+        this.a = b;
+        this.b = eg2Var;
     }
 
-    @Override // org.telegram.tgnet.ResultCallback
-    public final void onComplete(Object obj) {
-        dg2 dg2Var = this.a;
-        ArrayList d = dg2Var.d((dg2Var.f.c ? 2 : 0) | 5);
-        rf2 rf2Var = this.b;
-        or7.f(rf2Var.a).d(new kb2(this, d, (byte) 9));
-        rf2Var.Q1 = false;
-    }
-
-    @Override // org.telegram.tgnet.ResultCallback
-    public final void onError(TLRPC.TL_error tL_error) {
-        Toast.makeText(this.b.getContext(), tL_error.text, 0).show();
-    }
-
-    @Override // org.telegram.tgnet.ResultCallback
-    public final void onError(Throwable th) {
+    @Override // qic
+    public final void a(Object obj) {
+        byte b = this.a;
+        eg2 eg2Var = this.b;
+        switch (b) {
+            case 0:
+                eg2Var.U1 = (TL_stories.TL_premium_boostsStatus) obj;
+                eg2Var.T1 = true;
+                eg2Var.P0(true);
+                eg2Var.S1 = false;
+                break;
+            default:
+                xh1 xh1Var = (xh1) obj;
+                if (eg2Var.getContext() != null) {
+                    bw1 bw1Var = eg2Var.q1;
+                    j86 j86Var = new j86(22, eg2Var.a, eg2Var.H0, eg2Var.getContext(), bw1Var);
+                    j86Var.m1(xh1Var);
+                    j86Var.l1(eg2Var.U1, true);
+                    j86Var.n1(eg2Var.q1.a());
+                    j86Var.H2 = new nf2(eg2Var, (byte) 2);
+                    j86Var.show();
+                    break;
+                }
+                break;
+        }
     }
 }

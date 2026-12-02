@@ -1,76 +1,63 @@
 // default package
 
-import android.webkit.PermissionRequest;
+import android.util.SparseIntArray;
 
-/* compiled from: r8-map-id-f62e236920763c998eb624a0ee24bec0d616b5d14d253ce5ce80e1d3a8d76c43 */
-/* loaded from: classes3.dex */
-public final /* synthetic */ class nv0 implements su2 {
-    public final /* synthetic */ byte a;
-    public final /* synthetic */ vv0 b;
-    public final /* synthetic */ PermissionRequest c;
-    public final /* synthetic */ String d;
+/* compiled from: r8-map-id-a1fbd2bd6d1f506293aad2a8b3024b9d8b92e90e827b38a0958e3a1a37fff2c9 */
+/* loaded from: classes2.dex */
+public final class nv0 extends po5 {
+    public final /* synthetic */ byte d;
 
-    public /* synthetic */ nv0(vv0 vv0Var, PermissionRequest permissionRequest, String str, byte b) {
-        this.a = b;
-        this.b = vv0Var;
-        this.c = permissionRequest;
-        this.d = str;
+    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
+    public /* synthetic */ nv0(stb stbVar, byte b) {
+        super(stbVar);
+        this.d = b;
     }
 
-    @Override // su2
-    public final void accept(Object obj) {
-        byte b = this.a;
-        String str = this.d;
-        PermissionRequest permissionRequest = this.c;
-        vv0 vv0Var = this.b;
-        Boolean bool = (Boolean) obj;
-        switch (b) {
+    @Override // po5
+    public final void a() {
+        switch (this.d) {
             case 0:
-                if (vv0Var.a != null) {
-                    vv0Var.a = null;
-                    if (!bool.booleanValue()) {
-                        permissionRequest.deny();
-                        break;
-                    } else {
-                        nv0 nv0Var = new nv0(vv0Var, permissionRequest, str, (byte) 2);
-                        boolean z = cw0.R0;
-                        vv0Var.e.R.R(new String[]{"android.permission.RECORD_AUDIO"}, nv0Var);
-                        break;
-                    }
-                }
+                SparseIntArray sparseIntArray = (SparseIntArray) this.b;
+                sparseIntArray.append(xtb.h5, -14803426);
+                sparseIntArray.append(xtb.a7, -16777216);
                 break;
             case 1:
-                if (vv0Var.a != null) {
-                    vv0Var.a = null;
-                    if (!bool.booleanValue()) {
-                        permissionRequest.deny();
-                        break;
-                    } else {
-                        nv0 nv0Var2 = new nv0(vv0Var, permissionRequest, str, (byte) 3);
-                        boolean z2 = cw0.R0;
-                        vv0Var.e.R.R(new String[]{"android.permission.CAMERA"}, nv0Var2);
-                        break;
-                    }
-                }
+                SparseIntArray sparseIntArray2 = (SparseIntArray) this.b;
+                sparseIntArray2.append(xtb.h5, -14803426);
+                sparseIntArray2.append(xtb.a7, -16777216);
                 break;
             case 2:
-                if (!bool.booleanValue()) {
-                    permissionRequest.deny();
-                    break;
-                } else {
-                    permissionRequest.grant(new String[]{str});
-                    vv0Var.e.R.U = true;
-                    break;
-                }
+                ((SparseIntArray) this.b).put(xtb.zf, lo2.o(-1, 30));
+                break;
+            case 3:
+                SparseIntArray sparseIntArray3 = (SparseIntArray) this.b;
+                sparseIntArray3.append(xtb.h5, -14737633);
+                sparseIntArray3.append(xtb.a7, -13421773);
+                break;
+            case 4:
+                ((SparseIntArray) this.b).put(xtb.zf, -1071635414);
+                break;
+            case 5:
+                SparseIntArray sparseIntArray4 = (SparseIntArray) this.b;
+                sparseIntArray4.put(xtb.zf, lo2.f(0.2f, -16777216, -1));
+                sparseIntArray4.put(xtb.Oe, lo2.f(0.5f, -16777216, -1));
+                break;
+            case 6:
+                ((SparseIntArray) this.b).put(xtb.zf, lo2.o(-1, 30));
+                break;
+            case 7:
+                ((SparseIntArray) this.b).put(xtb.zf, lo2.o(-1, 30));
+                break;
+            case 8:
+                SparseIntArray sparseIntArray5 = (SparseIntArray) this.b;
+                sparseIntArray5.append(xtb.h5, -14737633);
+                sparseIntArray5.append(xtb.a7, -13421773);
+                break;
             default:
-                if (!bool.booleanValue()) {
-                    permissionRequest.deny();
-                    break;
-                } else {
-                    permissionRequest.grant(new String[]{str});
-                    vv0Var.e.R.U = true;
-                    break;
-                }
+                SparseIntArray sparseIntArray6 = (SparseIntArray) this.b;
+                sparseIntArray6.append(xtb.h5, -14803426);
+                sparseIntArray6.append(xtb.a7, -16777216);
+                break;
         }
     }
 }

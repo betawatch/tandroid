@@ -1,63 +1,39 @@
 // default package
 
-import android.os.Bundle;
-import j$.util.Objects;
+import android.view.View;
+import android.widget.TextView;
+import org.telegram.tgnet.TLRPC;
+import org.telegram.ui.ActionBar.AlertDialog$Builder;
+import org.telegram.ui.SessionsActivity;
 
-/* compiled from: r8-map-id-f62e236920763c998eb624a0ee24bec0d616b5d14d253ce5ce80e1d3a8d76c43 */
-/* loaded from: classes.dex */
-public final class rea {
-    public static final String d;
-    public static final String e;
-    public static final String f;
-    public final int a;
-    public final String b;
-    public final Bundle c;
+/* compiled from: r8-map-id-a1fbd2bd6d1f506293aad2a8b3024b9d8b92e90e827b38a0958e3a1a37fff2c9 */
+/* loaded from: classes2.dex */
+public final class rea implements View.OnClickListener {
+    public final /* synthetic */ hga a;
+    public final /* synthetic */ TLRPC.TL_authorization b;
+    public final /* synthetic */ SessionsActivity c;
+    public final /* synthetic */ sea d;
 
-    static {
-        String str = mhc.a;
-        d = "0";
-        e = "1";
-        f = "2";
+    public rea(sea seaVar, hga hgaVar, TLRPC.TL_authorization tL_authorization, SessionsActivity sessionsActivity) {
+        this.d = seaVar;
+        this.a = hgaVar;
+        this.b = tL_authorization;
+        this.c = sessionsActivity;
     }
 
-    public rea(String str, int i, Bundle bundle) {
-        boolean z = true;
-        if (i >= 0 && i != 1) {
-            z = false;
+    @Override // android.view.View.OnClickListener
+    public final void onClick(View view) {
+        AlertDialog$Builder alertDialog$Builder = new AlertDialog$Builder(this.d.i1.getParentActivity());
+        String M0 = pf6.M0(2131743843, null);
+        pd pdVar = alertDialog$Builder.a;
+        pdVar.U = M0;
+        pdVar.S = pf6.M0(2131754058, null);
+        alertDialog$Builder.j(pf6.M0(2131743848, null), new o98((Object) this, (Object) this.a, (Object) this.b, (byte) 12));
+        alertDialog$Builder.g(pf6.M0(2131752562, null), null);
+        this.c.showDialog(pdVar);
+        TextView textView = (TextView) pdVar.c(-1);
+        if (textView != null) {
+            vub.X(textView, xtb.q7, null);
         }
-        y1f.f(z);
-        this.a = i;
-        this.b = str;
-        this.c = bundle;
-    }
-
-    public final Bundle a() {
-        Bundle bundle = new Bundle();
-        bundle.putInt(d, this.a);
-        bundle.putString(e, this.b);
-        Bundle bundle2 = this.c;
-        if (!bundle2.isEmpty()) {
-            bundle.putBundle(f, bundle2);
-        }
-        return bundle;
-    }
-
-    public final boolean equals(Object obj) {
-        if (this == obj) {
-            return true;
-        }
-        if (!(obj instanceof rea)) {
-            return false;
-        }
-        rea reaVar = (rea) obj;
-        return this.a == reaVar.a && Objects.equals(this.b, reaVar.b);
-    }
-
-    public final int hashCode() {
-        return Objects.hash(Integer.valueOf(this.a), this.b);
-    }
-
-    public rea(int i) {
-        this("no error message provided", i, Bundle.EMPTY);
     }
 }

@@ -1,90 +1,110 @@
 // default package
 
-import android.content.Context;
-import android.graphics.drawable.Drawable;
-import android.view.KeyEvent;
-import android.view.MotionEvent;
-import android.widget.HeaderViewListAdapter;
-import android.widget.ListAdapter;
+import android.view.LayoutInflater;
+import android.view.View;
+import android.view.ViewGroup;
+import android.widget.BaseAdapter;
 import androidx.appcompat.view.menu.ListMenuItemView;
+import java.util.ArrayList;
 
-/* compiled from: r8-map-id-f62e236920763c998eb624a0ee24bec0d616b5d14d253ce5ce80e1d3a8d76c43 */
+/* compiled from: r8-map-id-a1fbd2bd6d1f506293aad2a8b3024b9d8b92e90e827b38a0958e3a1a37fff2c9 */
 /* loaded from: classes.dex */
-public final class a67 extends ct3 {
-    public final byte E;
-    public m57 F;
-    public n57 G;
-    public final byte y;
+public final class a67 extends BaseAdapter {
+    public final d67 a;
+    public int b = -1;
+    public boolean c;
+    public final boolean d;
+    public final LayoutInflater e;
+    public final int f;
 
-    public a67(Context context, boolean z) {
-        super(context, z);
-        if (1 == z57.a(context.getResources().getConfiguration())) {
-            this.y = (byte) 21;
-            this.E = (byte) 22;
+    public a67(d67 d67Var, LayoutInflater layoutInflater, boolean z, int i) {
+        this.d = z;
+        this.e = layoutInflater;
+        this.a = d67Var;
+        this.f = i;
+        a();
+    }
+
+    public final void a() {
+        d67 d67Var = this.a;
+        h67 h67Var = d67Var.v;
+        if (h67Var != null) {
+            d67Var.i();
+            ArrayList arrayList = d67Var.j;
+            int size = arrayList.size();
+            for (int i = 0; i < size; i++) {
+                if (((h67) arrayList.get(i)) == h67Var) {
+                    this.b = i;
+                    return;
+                }
+            }
+        }
+        this.b = -1;
+    }
+
+    @Override // android.widget.Adapter
+    /* renamed from: b, reason: merged with bridge method [inline-methods] */
+    public final h67 getItem(int i) {
+        ArrayList l;
+        boolean z = this.d;
+        d67 d67Var = this.a;
+        if (z) {
+            d67Var.i();
+            l = d67Var.j;
         } else {
-            this.y = (byte) 22;
-            this.E = (byte) 21;
+            l = d67Var.l();
         }
-    }
-
-    @Override // ct3, android.view.View
-    public final boolean onHoverEvent(MotionEvent motionEvent) {
-        g57 g57Var;
-        int i;
-        int pointToPosition;
-        int i2;
-        if (this.F != null) {
-            ListAdapter adapter = getAdapter();
-            if (adapter instanceof HeaderViewListAdapter) {
-                HeaderViewListAdapter headerViewListAdapter = (HeaderViewListAdapter) adapter;
-                i = headerViewListAdapter.getHeadersCount();
-                g57Var = (g57) headerViewListAdapter.getWrappedAdapter();
-            } else {
-                g57Var = (g57) adapter;
-                i = 0;
-            }
-            n57 item = (motionEvent.getAction() == 10 || (pointToPosition = pointToPosition((int) motionEvent.getX(), (int) motionEvent.getY())) == -1 || (i2 = pointToPosition - i) < 0 || i2 >= g57Var.getCount()) ? null : g57Var.getItem(i2);
-            n57 n57Var = this.G;
-            if (n57Var != item) {
-                j57 j57Var = g57Var.a;
-                if (n57Var != null) {
-                    this.F.g(j57Var, n57Var);
-                }
-                this.G = item;
-                if (item != null) {
-                    this.F.o(j57Var, item);
-                }
-            }
+        int i2 = this.b;
+        if (i2 >= 0 && i >= i2) {
+            i++;
         }
-        return super.onHoverEvent(motionEvent);
+        return (h67) l.get(i);
     }
 
-    @Override // android.widget.ListView, android.widget.AbsListView, android.view.View, android.view.KeyEvent.Callback
-    public final boolean onKeyDown(int i, KeyEvent keyEvent) {
-        ListMenuItemView listMenuItemView = (ListMenuItemView) getSelectedView();
-        if (listMenuItemView != null) {
-            if (i == this.y) {
-                if (listMenuItemView.isEnabled() && listMenuItemView.getItemData().hasSubMenu()) {
-                    performItemClick(listMenuItemView, getSelectedItemPosition(), getSelectedItemId());
-                }
-                return true;
-            }
-            if (i == this.E) {
-                setSelection(-1);
-                ListAdapter adapter = getAdapter();
-                (adapter instanceof HeaderViewListAdapter ? (g57) ((HeaderViewListAdapter) adapter).getWrappedAdapter() : (g57) adapter).a.c(false);
-                return true;
-            }
+    @Override // android.widget.Adapter
+    public final int getCount() {
+        ArrayList l;
+        boolean z = this.d;
+        d67 d67Var = this.a;
+        if (z) {
+            d67Var.i();
+            l = d67Var.j;
+        } else {
+            l = d67Var.l();
         }
-        return super.onKeyDown(i, keyEvent);
+        return this.b < 0 ? l.size() : l.size() - 1;
     }
 
-    public void setHoverListener(m57 m57Var) {
-        this.F = m57Var;
+    @Override // android.widget.Adapter
+    public final long getItemId(int i) {
+        return i;
     }
 
-    @Override // ct3, android.widget.AbsListView
-    public /* bridge */ /* synthetic */ void setSelector(Drawable drawable) {
-        super.setSelector(drawable);
+    @Override // android.widget.Adapter
+    public final View getView(int i, View view, ViewGroup viewGroup) {
+        boolean z = false;
+        if (view == null) {
+            view = this.e.inflate(this.f, viewGroup, false);
+        }
+        int i2 = getItem(i).b;
+        int i3 = i - 1;
+        int i4 = i3 >= 0 ? getItem(i3).b : i2;
+        ListMenuItemView listMenuItemView = (ListMenuItemView) view;
+        if (this.a.m() && i2 != i4) {
+            z = true;
+        }
+        listMenuItemView.setGroupDividerEnabled(z);
+        z67 z67Var = (z67) view;
+        if (this.c) {
+            listMenuItemView.setForceShowIcon(true);
+        }
+        z67Var.a(getItem(i));
+        return view;
+    }
+
+    @Override // android.widget.BaseAdapter
+    public final void notifyDataSetChanged() {
+        a();
+        super.notifyDataSetChanged();
     }
 }

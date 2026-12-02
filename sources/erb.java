@@ -1,31 +1,25 @@
 // default package
 
-import android.view.Menu;
+/* compiled from: r8-map-id-a1fbd2bd6d1f506293aad2a8b3024b9d8b92e90e827b38a0958e3a1a37fff2c9 */
+/* loaded from: classes.dex */
+public final class erb {
+    public static final String d;
+    public static final String e;
+    public static final String f;
+    public final int a;
+    public final int b;
+    public final int c;
 
-/* compiled from: r8-map-id-f62e236920763c998eb624a0ee24bec0d616b5d14d253ce5ce80e1d3a8d76c43 */
-/* loaded from: classes2.dex */
-public final /* synthetic */ class erb implements g26, f26 {
-    public final /* synthetic */ cv3 a;
-    public final /* synthetic */ Menu b;
-
-    public /* synthetic */ erb(cv3 cv3Var, Menu menu) {
-        this.a = cv3Var;
-        this.b = menu;
+    static {
+        String str = hic.a;
+        d = "0";
+        e = "1";
+        f = "2";
     }
 
-    @Override // g26
-    public final void a(String str) {
-        cv3 cv3Var = this.a;
-        cv3Var.b = str;
-        cv3Var.b(this.b);
-    }
-
-    @Override // f26
-    public final void l(Exception exc) {
-        zd4.d("mlkit: failed to detect language in selection");
-        zd4.g(exc, true);
-        cv3 cv3Var = this.a;
-        cv3Var.b = null;
-        cv3Var.b(this.b);
+    public erb(int i, int i2, int i3) {
+        this.a = i;
+        this.b = i2;
+        this.c = i3;
     }
 }

@@ -1,136 +1,117 @@
 // default package
 
 import android.content.Context;
-import android.net.ConnectivityManager;
-import android.net.NetworkInfo;
-import android.os.PowerManager;
-import android.util.Log;
-import java.io.IOException;
+import android.view.View;
+import android.widget.FrameLayout;
+import java.util.ArrayList;
+import java.util.HashSet;
+import org.telegram.tgnet.TLRPC;
+import org.telegram.tgnet.tl.TL_account;
+import org.telegram.ui.ActionBar.e;
 
-/* compiled from: r8-map-id-f62e236920763c998eb624a0ee24bec0d616b5d14d253ce5ce80e1d3a8d76c43 */
-/* loaded from: classes.dex */
-public final class x5c implements Runnable {
-    public static final Object f = new Object();
-    public static Boolean h;
-    public static Boolean n;
-    public final Context a;
-    public final fj7 b;
-    public final PowerManager.WakeLock c;
-    public final v5c d;
-    public final long e;
+/* compiled from: r8-map-id-a1fbd2bd6d1f506293aad2a8b3024b9d8b92e90e827b38a0958e3a1a37fff2c9 */
+/* loaded from: classes2.dex */
+public final class x5c extends e {
+    public v5c a;
+    public mc9 b;
+    public long c;
+    public ArrayList d;
+    public HashSet e;
 
-    public x5c(v5c v5cVar, Context context, fj7 fj7Var, long j) {
-        this.d = v5cVar;
-        this.a = context;
-        this.e = j;
-        this.b = fj7Var;
-        this.c = ((PowerManager) context.getSystemService("power")).newWakeLock(1, "wake:com.google.firebase.messaging");
+    public final void Z(int i) {
+        uu7 uu7Var = getNotificationsController().h0;
+        uu7Var.getClass();
+        String p = fu7.p(this.c, i, true);
+        uu7Var.b().edit().remove("notify2_" + p).remove("custom_" + p).remove("notifyuntil_" + p).remove("content_preview_" + p).remove("silent_" + p).remove("stories_" + p).apply();
+        TL_account.updateNotifySettings updatenotifysettings = new TL_account.updateNotifySettings();
+        updatenotifysettings.settings = new TLRPC.TL_inputPeerNotifySettings();
+        TLRPC.TL_inputNotifyForumTopic tL_inputNotifyForumTopic = new TLRPC.TL_inputNotifyForumTopic();
+        tL_inputNotifyForumTopic.peer = getMessagesController().j1(this.c);
+        tL_inputNotifyForumTopic.top_msg_id = i;
+        updatenotifysettings.peer = tL_inputNotifyForumTopic;
+        getConnectionsManager().sendRequest(updatenotifysettings, new ng2((byte) 0));
     }
 
-    public static boolean a(Context context) {
-        boolean booleanValue;
-        synchronized (f) {
-            Boolean bool = n;
-            Boolean valueOf = Boolean.valueOf(bool == null ? b(context, "android.permission.ACCESS_NETWORK_STATE", bool) : bool.booleanValue());
-            n = valueOf;
-            booleanValue = valueOf.booleanValue();
+    public final void a0() {
+        ArrayList arrayList;
+        ArrayList arrayList2 = this.d;
+        if (this.isPaused || this.a == null) {
+            arrayList = null;
+        } else {
+            arrayList = new ArrayList();
+            arrayList.addAll(arrayList2);
         }
-        return booleanValue;
-    }
-
-    public static boolean b(Context context, String str, Boolean bool) {
-        if (bool != null) {
-            return bool.booleanValue();
-        }
-        boolean z = context.checkCallingOrSelfPermission(str) == 0;
-        if (!z && Log.isLoggable("FirebaseMessaging", 3)) {
-            Log.d("FirebaseMessaging", "Missing Permission: " + str + ". This permission should normally be included by the manifest merger, but may needed to be manually added to your manifest");
-        }
-        return z;
-    }
-
-    public static boolean c(Context context) {
-        boolean booleanValue;
-        synchronized (f) {
-            Boolean bool = h;
-            Boolean valueOf = Boolean.valueOf(bool == null ? b(context, "android.permission.WAKE_LOCK", bool) : bool.booleanValue());
-            h = valueOf;
-            booleanValue = valueOf.booleanValue();
-        }
-        return booleanValue;
-    }
-
-    public final synchronized boolean d() {
-        boolean z;
-        ConnectivityManager connectivityManager = (ConnectivityManager) this.a.getSystemService("connectivity");
-        NetworkInfo activeNetworkInfo = connectivityManager != null ? connectivityManager.getActiveNetworkInfo() : null;
-        if (activeNetworkInfo != null) {
-            z = activeNetworkInfo.isConnected();
-        }
-        return z;
-    }
-
-    /* JADX WARN: Finally extract failed */
-    @Override // java.lang.Runnable
-    public final void run() {
-        v5c v5cVar = this.d;
-        Context context = this.a;
-        boolean c = c(context);
-        PowerManager.WakeLock wakeLock = this.c;
-        if (c) {
-            wakeLock.acquire(180000L);
-        }
-        try {
-            try {
-                try {
-                    v5cVar.c(true);
-                    if (!this.b.e()) {
-                        v5cVar.c(false);
-                        if (!c(context)) {
-                            return;
-                        }
-                    } else {
-                        if (!a(context) || d()) {
-                            if (v5cVar.d()) {
-                                v5cVar.c(false);
-                            } else {
-                                v5cVar.e(this.e);
-                            }
-                            if (c(context)) {
-                                wakeLock.release();
-                                return;
-                            }
-                            return;
-                        }
-                        new w5c(this, this).a();
-                        if (!c(context)) {
-                            return;
-                        }
-                    }
-                    try {
-                        wakeLock.release();
-                    } catch (RuntimeException unused) {
-                        Log.i("FirebaseMessaging", "TopicsSyncTask's wakelock was already released due to timeout.");
-                    }
-                } catch (IOException e) {
-                    Log.e("FirebaseMessaging", "Failed to sync topics. Won't retry sync. " + e.getMessage());
-                    v5cVar.c(false);
-                    if (c(context)) {
-                        wakeLock.release();
-                    }
+        arrayList2.clear();
+        arrayList2.add(new w5c(1, null));
+        ArrayList l = getMessagesController().h4.l(-this.c);
+        int i = 0;
+        if (l != null) {
+            int i2 = 0;
+            while (i < l.size()) {
+                if (this.e.contains(Integer.valueOf(((TLRPC.TL_forumTopic) l.get(i)).id))) {
+                    arrayList2.add(new w5c(2, (TLRPC.TL_forumTopic) l.get(i)));
+                    i2 = 1;
                 }
-            } catch (Throwable th) {
-                if (c(context)) {
-                    try {
-                        wakeLock.release();
-                    } catch (RuntimeException unused2) {
-                        Log.i("FirebaseMessaging", "TopicsSyncTask's wakelock was already released due to timeout.");
-                    }
-                }
-                throw th;
+                i++;
             }
-        } catch (RuntimeException unused3) {
-            Log.i("FirebaseMessaging", "TopicsSyncTask's wakelock was already released due to timeout.");
+            i = i2;
         }
+        if (i != 0) {
+            arrayList2.add(new w5c(3, null));
+            arrayList2.add(new w5c(4, null));
+        }
+        arrayList2.add(new w5c(3, null));
+        v5c v5cVar = this.a;
+        if (v5cVar != null) {
+            v5cVar.E(arrayList, arrayList2);
+        }
+    }
+
+    @Override // org.telegram.ui.ActionBar.e
+    public final View createView(Context context) {
+        setHasOwnBackground(true);
+        FrameLayout frameLayout = new FrameLayout(context);
+        this.fragmentView = frameLayout;
+        this.simpleActionBar.setBackButtonDrawable(new de0(false));
+        this.simpleActionBar.setActionBarMenuOnItemClick(new bt8(this, (byte) 22));
+        this.simpleActionBar.setTitle(pf6.M0(2131747626, null));
+        mc9 mc9Var = new mc9(context, null);
+        this.b = mc9Var;
+        mc9Var.y1();
+        this.b.setSectionsDrawBackground(true);
+        yd3 yd3Var = new yd3();
+        yd3Var.C = false;
+        yd3Var.m = false;
+        this.b.setItemAnimator(yd3Var);
+        this.b.setLayoutManager(new v86());
+        mc9 mc9Var2 = this.b;
+        v5c v5cVar = new v5c(this);
+        this.a = v5cVar;
+        mc9Var2.setAdapter(v5cVar);
+        this.b.setOnItemClickListener(new u5c(this));
+        frameLayout.addView(this.b);
+        return this.fragmentView;
+    }
+
+    @Override // org.telegram.ui.ActionBar.e
+    public final mc9 getListViewForSimpleGlass() {
+        return this.b;
+    }
+
+    @Override // org.telegram.ui.ActionBar.e
+    public final boolean isSupportEdgeToEdge() {
+        return true;
+    }
+
+    @Override // org.telegram.ui.ActionBar.e
+    public final boolean onFragmentCreate() {
+        this.c = this.arguments.getLong("dialog_id");
+        a0();
+        return super.onFragmentCreate();
+    }
+
+    @Override // org.telegram.ui.ActionBar.e
+    public final boolean useSimpleActionBar() {
+        return true;
     }
 }

@@ -1,83 +1,73 @@
 // default package
 
+import android.animation.Animator;
+import android.animation.AnimatorListenerAdapter;
+import android.animation.AnimatorSet;
+import android.animation.ObjectAnimator;
+import android.util.Property;
 import android.view.View;
-import org.telegram.tgnet.TLRPC;
-import org.telegram.ui.ActionBar.a;
-import org.telegram.ui.ActionBar.e;
+import java.util.ArrayList;
 
-/* compiled from: r8-map-id-f62e236920763c998eb624a0ee24bec0d616b5d14d253ce5ce80e1d3a8d76c43 */
+/* compiled from: r8-map-id-a1fbd2bd6d1f506293aad2a8b3024b9d8b92e90e827b38a0958e3a1a37fff2c9 */
 /* loaded from: classes2.dex */
-public final class eq1 implements lb9 {
-    public final /* synthetic */ ov1 a;
+public final class eq1 extends AnimatorListenerAdapter {
+    public final /* synthetic */ boolean a;
+    public final /* synthetic */ boolean b;
+    public final /* synthetic */ af0 c;
+    public final /* synthetic */ aw1 d;
+    public final /* synthetic */ ura e;
+    public final /* synthetic */ boolean f;
+    public final /* synthetic */ pv1 h;
+    public final /* synthetic */ bw1 n;
 
-    public eq1(ov1 ov1Var) {
-        this.a = ov1Var;
+    public eq1(bw1 bw1Var, boolean z, boolean z2, af0 af0Var, aw1 aw1Var, ura uraVar, boolean z3, pv1 pv1Var) {
+        this.n = bw1Var;
+        this.a = z;
+        this.b = z2;
+        this.c = af0Var;
+        this.d = aw1Var;
+        this.e = uraVar;
+        this.f = z3;
+        this.h = pv1Var;
     }
 
-    /* JADX WARN: Removed duplicated region for block: B:34:0x008c  */
-    /* JADX WARN: Removed duplicated region for block: B:43:0x007b  */
-    @Override // lb9
-    /*
-        Code decompiled incorrectly, please refer to instructions dump.
-    */
-    public final boolean h(float f, float f2, int i, View view) {
-        boolean z;
-        boolean z2;
-        a aVar;
-        View view2;
-        boolean z3;
-        ov1 ov1Var = this.a;
-        du1 du1Var = ov1Var.w9;
-        if ((du1Var == null || !du1Var.z) && !ov1Var.A7()) {
-            z = ((e) ov1Var).inPreviewMode;
-            if (!z && !ov1Var.ob) {
-                ov1Var.R4 = true;
-                if (view instanceof rl1) {
-                    rl1 rl1Var = (rl1) view;
-                    z77 messageObject = rl1Var.getMessageObject();
-                    if (messageObject != null) {
-                        if (!(messageObject.k.action instanceof TLRPC.TL_messageActionSetMessagesTTL) && rl1Var.getMessageObject().D != 21 && !rl1Var.getMessageObject().W4() && rl1Var.getMessageObject().D != 30) {
-                            z2 = false;
-                            aVar = ((e) ov1Var).actionBar;
-                            if (!aVar.C() || (ov1Var.b8() && !z2)) {
-                                view2 = view;
-                                ov1Var.Ra(view2, f, f2, view2 instanceof yc2 ? !((yc2) view2).E2(f) : false);
-                                z3 = true;
-                            } else {
-                                z3 = ov1Var.Y5(view, false, true, f, f2, true, true, false);
-                                view2 = view;
-                            }
-                            if (view2 instanceof yc2) {
-                                yc2 yc2Var = (yc2) view2;
-                                if (yc2Var.getMessageObject() != null && yc2Var.getMessageObject().D != 27) {
-                                    ov1Var.Ec(i);
-                                    return true;
-                                }
-                            }
-                            return z3;
-                        }
-                    }
-                }
-                z2 = true;
-                aVar = ((e) ov1Var).actionBar;
-                if (aVar.C()) {
-                }
-                view2 = view;
-                ov1Var.Ra(view2, f, f2, view2 instanceof yc2 ? !((yc2) view2).E2(f) : false);
-                z3 = true;
-                if (view2 instanceof yc2) {
-                }
-                return z3;
+    @Override // android.animation.AnimatorListenerAdapter, android.animation.Animator.AnimatorListener
+    public final void onAnimationCancel(Animator animator) {
+        bw1 bw1Var = this.n;
+        bw1Var.W2[1] = null;
+        bw1Var.Q2[1].setTranslationY(0.0f);
+    }
+
+    @Override // android.animation.AnimatorListenerAdapter, android.animation.Animator.AnimatorListener
+    public final void onAnimationEnd(Animator animator) {
+        AnimatorSet[] animatorSetArr = this.n.W2;
+        if (animator.equals(animatorSetArr[1])) {
+            af0 af0Var = this.c;
+            boolean z = this.b;
+            boolean z2 = this.a;
+            if (!z2 && !z && af0Var == null) {
+                animatorSetArr[1] = null;
+                return;
             }
+            animatorSetArr[1] = new AnimatorSet();
+            animatorSetArr[1].setInterpolator(j63.h);
+            animatorSetArr[1].setDuration(360L);
+            ArrayList arrayList = new ArrayList();
+            if (z2) {
+                arrayList.add(ObjectAnimator.ofFloat(this.d, (Property<aw1, Float>) View.TRANSLATION_Y, 0.0f));
+            }
+            if (z) {
+                arrayList.add(ObjectAnimator.ofFloat(this.e, (Property<ura, Float>) View.TRANSLATION_Y, 0.0f));
+            }
+            if (this.f) {
+                arrayList.add(ObjectAnimator.ofFloat(this.h, (Property<pv1, Float>) View.TRANSLATION_Y, 0.0f));
+            }
+            if (af0Var != null) {
+                arrayList.add(ObjectAnimator.ofFloat(af0Var, (Property<af0, Float>) View.TRANSLATION_Y, 0.0f));
+            }
+            animatorSetArr[1].addListener(new z81((Object) this, (byte) 7));
+            animatorSetArr[1].playTogether(arrayList);
+            animatorSetArr[1].start();
         }
-        return false;
-    }
-
-    @Override // lb9
-    public final void g() {
-    }
-
-    @Override // lb9
-    public final void l(float f) {
     }
 }

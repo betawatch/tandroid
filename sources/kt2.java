@@ -1,27 +1,43 @@
 // default package
 
-import java.util.Set;
+import org.telegram.messenger.voip.ConferenceCall;
+import org.telegram.tgnet.TLObject;
+import org.telegram.tgnet.TLRPC;
 
-/* compiled from: r8-map-id-f62e236920763c998eb624a0ee24bec0d616b5d14d253ce5ce80e1d3a8d76c43 */
-/* loaded from: classes3.dex */
-public final class kt2 extends ys2 {
-    public Object d;
+/* compiled from: r8-map-id-a1fbd2bd6d1f506293aad2a8b3024b9d8b92e90e827b38a0958e3a1a37fff2c9 */
+/* loaded from: classes.dex */
+public final /* synthetic */ class kt2 implements Runnable {
+    public final /* synthetic */ byte a;
+    public final /* synthetic */ ConferenceCall b;
+    public final /* synthetic */ long c;
+    public final /* synthetic */ TLObject d;
+    public final /* synthetic */ TLRPC.TL_error e;
 
-    public final lt2 u(mt2 mt2Var) {
-        lt2 lt2Var = new lt2(s(), (Set) this.d, this.a);
-        q(mt2Var, lt2Var);
-        return lt2Var;
+    public /* synthetic */ kt2(ConferenceCall conferenceCall, long j, TLObject tLObject, TLRPC.TL_error tL_error, byte b) {
+        this.a = b;
+        this.b = conferenceCall;
+        this.c = j;
+        this.d = tLObject;
+        this.e = tL_error;
     }
 
-    public final nt2 v(mt2 mt2Var) {
-        nt2 nt2Var = new nt2(this.a, s(), (String) this.d);
-        q(mt2Var, nt2Var);
-        return nt2Var;
-    }
-
-    public final ot2 w(mt2 mt2Var) {
-        ot2 ot2Var = new ot2(s(), (Set) this.d, this.a);
-        q(mt2Var, ot2Var);
-        return ot2Var;
+    @Override // java.lang.Runnable
+    public final void run() {
+        byte b = this.a;
+        TLRPC.TL_error tL_error = this.e;
+        TLObject tLObject = this.d;
+        long j = this.c;
+        ConferenceCall conferenceCall = this.b;
+        switch (b) {
+            case 0:
+                conferenceCall.lambda$pull_outbound$5(j, tLObject, tL_error);
+                break;
+            case 1:
+                conferenceCall.lambda$kick$12(j, tLObject, tL_error);
+                break;
+            default:
+                conferenceCall.lambda$updateParticipants$10(j, tLObject, tL_error);
+                break;
+        }
     }
 }

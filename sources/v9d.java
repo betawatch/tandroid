@@ -1,80 +1,32 @@
 // default package
 
-import java.util.ListIterator;
+import android.content.Intent;
+import android.os.Binder;
+import android.os.Process;
+import android.util.Log;
+import com.google.android.gms.tasks.TaskCompletionSource;
+import com.google.firebase.messaging.FirebaseMessagingService;
 
-/* compiled from: r8-map-id-f62e236920763c998eb624a0ee24bec0d616b5d14d253ce5ce80e1d3a8d76c43 */
+/* compiled from: r8-map-id-a1fbd2bd6d1f506293aad2a8b3024b9d8b92e90e827b38a0958e3a1a37fff2c9 */
 /* loaded from: classes.dex */
-public final class v9d extends afc implements ListIterator {
-    public final int b;
-    public int c;
-    public final x9d d;
+public final class v9d extends Binder {
+    public final if9 a;
 
-    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
-    public v9d(x9d x9dVar, int i) {
-        super((byte) 1);
-        int size = x9dVar.size();
-        if (i < 0 || i > size) {
-            dt3.g(h9f.c(i, size, "index"));
-            throw null;
+    public v9d(if9 if9Var) {
+        this.a = if9Var;
+    }
+
+    public final void a(w9d w9dVar) {
+        if (Binder.getCallingUid() != Process.myUid()) {
+            throw new SecurityException("Binding only allowed within app");
         }
-        this.b = size;
-        this.c = i;
-        this.d = x9dVar;
-    }
-
-    public final Object a(int i) {
-        return this.d.get(i);
-    }
-
-    @Override // java.util.ListIterator
-    public final void add(Object obj) {
-        throw new UnsupportedOperationException();
-    }
-
-    @Override // java.util.Iterator, java.util.ListIterator
-    public final boolean hasNext() {
-        return this.c < this.b;
-    }
-
-    @Override // java.util.ListIterator
-    public final boolean hasPrevious() {
-        return this.c > 0;
-    }
-
-    @Override // java.util.Iterator, java.util.ListIterator
-    public final Object next() {
-        if (!hasNext()) {
-            a95.m();
-            return null;
+        if (Log.isLoggable("FirebaseMessaging", 3)) {
+            Log.d("FirebaseMessaging", "service received new intent via bind strategy");
         }
-        int i = this.c;
-        this.c = i + 1;
-        return a(i);
-    }
-
-    @Override // java.util.ListIterator
-    public final int nextIndex() {
-        return this.c;
-    }
-
-    @Override // java.util.ListIterator
-    public final Object previous() {
-        if (!hasPrevious()) {
-            a95.m();
-            return null;
-        }
-        int i = this.c - 1;
-        this.c = i;
-        return a(i);
-    }
-
-    @Override // java.util.ListIterator
-    public final int previousIndex() {
-        return this.c - 1;
-    }
-
-    @Override // java.util.ListIterator
-    public final void set(Object obj) {
-        throw new UnsupportedOperationException();
+        Intent intent = w9dVar.a;
+        FirebaseMessagingService firebaseMessagingService = (FirebaseMessagingService) this.a.b;
+        TaskCompletionSource taskCompletionSource = new TaskCompletionSource();
+        firebaseMessagingService.a.execute(new dx2(firebaseMessagingService, intent, taskCompletionSource, (byte) 21));
+        taskCompletionSource.getTask().addOnCompleteListener(new pc((byte) 1), new ezb(w9dVar, (byte) 25));
     }
 }

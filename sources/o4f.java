@@ -1,65 +1,23 @@
 // default package
 
-import java.util.Arrays;
-import java.util.Iterator;
-import java.util.Set;
-import java.util.SortedSet;
+import android.graphics.Rect;
+import android.text.Layout;
+import android.text.StaticLayout;
+import android.text.TextPaint;
 
-/* compiled from: r8-map-id-f62e236920763c998eb624a0ee24bec0d616b5d14d253ce5ce80e1d3a8d76c43 */
-/* loaded from: classes.dex */
+/* compiled from: r8-map-id-a1fbd2bd6d1f506293aad2a8b3024b9d8b92e90e827b38a0958e3a1a37fff2c9 */
+/* loaded from: classes3.dex */
 public abstract class o4f {
-    public static boolean a(Set set, Object obj) {
-        if (set == obj) {
-            return true;
-        }
-        if (!(obj instanceof Set)) {
-            return false;
-        }
-        Set set2 = (Set) obj;
-        try {
-            if (set.size() == set2.size()) {
-                return set.containsAll(set2);
-            }
-            return false;
-        } catch (ClassCastException | NullPointerException unused) {
-            return false;
-        }
-    }
+    public static StaticLayout a;
 
-    public static bga b(Set set, go8 go8Var) {
-        if (set instanceof SortedSet) {
-            Set set2 = (SortedSet) set;
-            if (!(set2 instanceof bga)) {
-                return new cga(set2, go8Var);
-            }
-            bga bgaVar = (bga) set2;
-            go8 go8Var2 = bgaVar.b;
-            go8Var2.getClass();
-            return new cga((SortedSet) bgaVar.a, new ho8(Arrays.asList(go8Var2, go8Var)));
+    public static lk9 a(int i, int i2, int i3, int i4) {
+        Rect rect = new Rect(i, i2, i3, i4);
+        StaticLayout staticLayout = a;
+        if (staticLayout == null) {
+            StaticLayout staticLayout2 = new StaticLayout(" ", new TextPaint(), 1, Layout.Alignment.ALIGN_NORMAL, 1.0f, 0.0f, false);
+            a = staticLayout2;
+            staticLayout = staticLayout2;
         }
-        if (!(set instanceof bga)) {
-            set.getClass();
-            return new bga(set, go8Var);
-        }
-        bga bgaVar2 = (bga) set;
-        go8 go8Var3 = bgaVar2.b;
-        go8Var3.getClass();
-        return new bga(bgaVar2.a, new ho8(Arrays.asList(go8Var3, go8Var)));
-    }
-
-    public static int c(Set set) {
-        Iterator it = set.iterator();
-        int i = 0;
-        while (it.hasNext()) {
-            Object next = it.next();
-            i = ~(~(i + (next != null ? next.hashCode() : 0)));
-        }
-        return i;
-    }
-
-    public static aga d(as5 as5Var, as5 as5Var2) {
-        y1f.l(as5Var, "set1");
-        y1f.l(as5Var2, "set2");
-        return new aga(as5Var, as5Var2);
+        return new lk9(staticLayout, rect);
     }
 }

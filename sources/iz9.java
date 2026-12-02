@@ -1,24 +1,91 @@
 // default package
 
-import android.view.ScrollFeedbackProvider;
-import androidx.core.widget.NestedScrollView;
+import android.graphics.Canvas;
+import android.graphics.Color;
+import android.graphics.ColorFilter;
+import android.graphics.Paint;
+import android.graphics.Rect;
+import android.graphics.RectF;
+import android.graphics.drawable.Drawable;
+import android.text.TextPaint;
 
-/* compiled from: r8-map-id-f62e236920763c998eb624a0ee24bec0d616b5d14d253ce5ce80e1d3a8d76c43 */
-/* loaded from: classes.dex */
-public final class iz9 implements jz9 {
-    public final ScrollFeedbackProvider a;
+/* compiled from: r8-map-id-a1fbd2bd6d1f506293aad2a8b3024b9d8b92e90e827b38a0958e3a1a37fff2c9 */
+/* loaded from: classes2.dex */
+public final class iz9 extends Drawable {
+    public final RectF a = new RectF();
+    public final Paint b;
+    public final TextPaint c;
+    public int d;
+    public String e;
+    public final int f;
+    public int g;
+    public final short h;
 
-    public iz9(NestedScrollView nestedScrollView) {
-        this.a = ScrollFeedbackProvider.createProvider(nestedScrollView);
+    public iz9(int i) {
+        Paint paint = new Paint(1);
+        this.b = paint;
+        TextPaint textPaint = new TextPaint(1);
+        this.c = textPaint;
+        this.g = es7.d4;
+        this.h = (short) 255;
+        this.f = i;
+        dn9.p(textPaint, ol.M(11.0f));
+        paint.setStyle(Paint.Style.STROKE);
+        paint.setStrokeWidth(ol.M(1.0f));
+        this.e = i != 0 ? i != 2 ? pf6.M0(2131750800, null) : pf6.M0(2131744987, null) : pf6.M0(2131745577, null);
+        this.d = (int) Math.ceil(textPaint.measureText(r4));
     }
 
-    @Override // jz9
-    public final void onScrollLimit(int i, int i2, int i3, boolean z) {
-        this.a.onScrollLimit(i, i2, i3, z);
+    public final void a() {
+        int i = this.f;
+        String M0 = i != 0 ? i != 2 ? pf6.M0(2131750800, null) : pf6.M0(2131744987, null) : pf6.M0(2131745577, null);
+        if (M0.equals(this.e)) {
+            return;
+        }
+        this.e = M0;
+        this.d = (int) Math.ceil(this.c.measureText(M0));
     }
 
-    @Override // jz9
-    public final void onScrollProgress(int i, int i2, int i3, int i4) {
-        this.a.onScrollProgress(i, i2, i3, i4);
+    public final void b(int i) {
+        this.c.setColor(i);
+        this.b.setColor(i);
+        this.g = Color.alpha(i);
+    }
+
+    @Override // android.graphics.drawable.Drawable
+    public final void draw(Canvas canvas) {
+        Rect bounds = getBounds();
+        RectF rectF = this.a;
+        rectF.set(bounds);
+        canvas.drawRoundRect(rectF, ol.M(2.0f), ol.M(2.0f), this.b);
+        canvas.drawText(this.e, rectF.left + ol.M(5.0f), rectF.top + ol.M(12.0f), this.c);
+    }
+
+    @Override // android.graphics.drawable.Drawable
+    public final int getIntrinsicHeight() {
+        return ol.M(16.0f);
+    }
+
+    @Override // android.graphics.drawable.Drawable
+    public final int getIntrinsicWidth() {
+        return ol.M(10.0f) + this.d;
+    }
+
+    @Override // android.graphics.drawable.Drawable
+    public final int getOpacity() {
+        return -2;
+    }
+
+    @Override // android.graphics.drawable.Drawable
+    public final void setAlpha(int i) {
+        if (this.h != i) {
+            int i2 = (int) ((i / 255.0f) * this.g);
+            this.b.setAlpha(i2);
+            this.c.setAlpha(i2);
+        }
+    }
+
+    @Override // android.graphics.drawable.Drawable
+    public final void setColorFilter(ColorFilter colorFilter) {
     }
 }

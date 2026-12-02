@@ -1,13 +1,7 @@
 // default package
 
-import android.content.pm.PackageManager;
-import android.content.pm.Signature;
-
-/* compiled from: r8-map-id-f62e236920763c998eb624a0ee24bec0d616b5d14d253ce5ce80e1d3a8d76c43 */
+/* compiled from: r8-map-id-a1fbd2bd6d1f506293aad2a8b3024b9d8b92e90e827b38a0958e3a1a37fff2c9 */
 /* loaded from: classes.dex */
-public final class fc3 extends nge {
-    @Override // nge
-    public final Signature[] i(PackageManager packageManager, String str) {
-        return packageManager.getPackageInfo(str, 64).signatures;
-    }
+public final /* synthetic */ class fc3 {
+    public final /* synthetic */ ic3 a;
 }

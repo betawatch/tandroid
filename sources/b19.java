@@ -1,57 +1,37 @@
 // default package
 
-/* compiled from: r8-map-id-f62e236920763c998eb624a0ee24bec0d616b5d14d253ce5ce80e1d3a8d76c43 */
-/* loaded from: classes.dex */
-public abstract class b19 extends ga1 implements h06 {
-    public final boolean a;
+import android.content.Context;
+import android.graphics.Bitmap;
+import android.graphics.Canvas;
+import android.graphics.Rect;
+import android.graphics.RectF;
+import android.view.View;
 
-    public b19(Object obj, Class cls, String str, String str2, int i) {
-        super(obj, cls, str, str2, (i & 1) == 1);
-        this.a = false;
+/* compiled from: r8-map-id-a1fbd2bd6d1f506293aad2a8b3024b9d8b92e90e827b38a0958e3a1a37fff2c9 */
+/* loaded from: classes3.dex */
+public final class b19 extends View {
+    public final /* synthetic */ c19 a;
+
+    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
+    public b19(c19 c19Var, Context context) {
+        super(context);
+        this.a = c19Var;
     }
 
-    @Override // ga1
-    /* renamed from: b, reason: merged with bridge method [inline-methods] */
-    public final h06 getReflected() {
-        if (this.a) {
-            nic.f("Kotlin reflection is not yet supported for synthetic Java properties. Please follow/upvote https://youtrack.jetbrains.com/issue/KT-55980");
-            return null;
-        }
-        e06 compute = compute();
-        if (compute != this) {
-            return (h06) compute;
-        }
-        throw new cz2("Kotlin reflection implementation is not found at runtime. Make sure you have kotlin-reflect.jar in the classpath");
-    }
-
-    @Override // ga1
-    public final e06 compute() {
-        return this.a ? this : super.compute();
-    }
-
-    public final boolean equals(Object obj) {
-        if (obj == this) {
-            return true;
-        }
-        if (obj instanceof b19) {
-            b19 b19Var = (b19) obj;
-            return getOwner().equals(b19Var.getOwner()) && getName().equals(b19Var.getName()) && getSignature().equals(b19Var.getSignature()) && uu5.a(getBoundReceiver(), b19Var.getBoundReceiver());
-        }
-        if (obj instanceof h06) {
-            return obj.equals(compute());
-        }
+    @Override // android.view.View
+    public final boolean hasOverlappingRendering() {
         return false;
     }
 
-    public final int hashCode() {
-        return getSignature().hashCode() + ((getName().hashCode() + (getOwner().hashCode() * 31)) * 31);
-    }
-
-    public final String toString() {
-        e06 compute = compute();
-        if (compute != this) {
-            return compute.toString();
+    @Override // android.view.View
+    public final void onDraw(Canvas canvas) {
+        c19 c19Var = this.a;
+        RectF rectF = c19Var.E;
+        Bitmap bitmap = c19Var.H;
+        if (bitmap == null || bitmap.isRecycled()) {
+            return;
         }
-        return "property " + getName() + " (Kotlin reflection is not available)";
+        rectF.set(0.0f, 0.0f, getWidth(), getHeight());
+        canvas.drawBitmap(c19Var.H, (Rect) null, rectF, c19Var.y);
     }
 }

@@ -1,92 +1,192 @@
 // default package
 
-import android.content.Context;
+import android.R;
+import android.content.res.ColorStateList;
 import android.graphics.Canvas;
+import android.graphics.CornerPathEffect;
 import android.graphics.Paint;
-import android.graphics.Rect;
+import android.graphics.Path;
 import android.graphics.RectF;
-import android.view.KeyEvent;
-import org.telegram.ui.ActionBar.e;
-import org.telegram.ui.Components.ChatAttachAlertPhotoLayout;
+import android.util.StateSet;
+import android.view.MotionEvent;
+import android.view.View;
+import android.view.ViewConfiguration;
+import java.util.ArrayList;
 
-/* compiled from: r8-map-id-f62e236920763c998eb624a0ee24bec0d616b5d14d253ce5ce80e1d3a8d76c43 */
+/* compiled from: r8-map-id-a1fbd2bd6d1f506293aad2a8b3024b9d8b92e90e827b38a0958e3a1a37fff2c9 */
 /* loaded from: classes2.dex */
-public final class zb1 extends f57 {
-    public final /* synthetic */ byte W;
-    public final /* synthetic */ KeyEvent.Callback a0;
+public final class zb1 {
+    public static final int[] p = {R.attr.state_enabled, R.attr.state_pressed};
+    public gz2 a;
+    public final ArrayList b = new ArrayList();
+    public int c;
+    public boolean d;
+    public final eg0 e;
+    public final View f;
+    public final Paint g;
+    public Runnable h;
+    public boolean i;
+    public Runnable j;
+    public final p1 k;
+    public boolean l;
+    public final CornerPathEffect m;
+    public boolean n;
+    public final Paint o;
 
-    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
-    public /* synthetic */ zb1(KeyEvent.Callback callback, Context context, long j, e eVar, atb atbVar, byte b) {
-        super(context, j, 0L, eVar, atbVar);
-        this.W = b;
-        this.a0 = callback;
+    public zb1(View view) {
+        Paint paint = new Paint(1);
+        this.g = paint;
+        this.k = new p1(this, (byte) 13);
+        float M = ol.M(12.0f);
+        this.f = view;
+        CornerPathEffect cornerPathEffect = new CornerPathEffect(M);
+        this.m = cornerPathEffect;
+        paint.setPathEffect(cornerPathEffect);
+        Paint paint2 = new Paint(1);
+        this.o = paint2;
+        paint2.setFilterBitmap(true);
+        paint2.setPathEffect(new CornerPathEffect(ol.M(12.0f)));
+        paint2.setColor(-1);
+        Paint paint3 = new Paint(1);
+        paint3.setFilterBitmap(true);
+        paint3.setColor(-1);
+        eg0 eg0Var = new eg0(new ColorStateList(new int[][]{StateSet.WILD_CARD}, new int[]{xtb.w0(null, xtb.i6, false) & 436207615}), null, new yb1(this, paint3));
+        this.e = eg0Var;
+        eg0Var.setCallback(view);
     }
 
-    @Override // f57
-    public final void f(Canvas canvas, Rect rect, float f) {
-        switch (this.W) {
-            case 0:
-                dc1 dc1Var = (dc1) this.a0;
-                Paint paint = dc1Var.e;
-                RectF rectF = dc1Var.z0;
-                rectF.set(rect);
-                boolean g = dc1Var.g();
-                im0 im0Var = dc1Var.U;
-                if (!g) {
-                    Paint c = im0Var.c(1.0f);
-                    if (c != null) {
-                        canvas.drawRoundRect(rectF, f, f, c);
-                        paint.setAlpha(80);
-                        canvas.drawRoundRect(rectF, f, f, paint);
-                        break;
-                    } else {
-                        paint.setAlpha(128);
-                        canvas.drawRoundRect(rectF, f, f, paint);
-                        break;
+    public final void a(RectF rectF) {
+        int i = this.c + 1;
+        this.c = i;
+        ArrayList arrayList = this.b;
+        if (i > arrayList.size()) {
+            arrayList.add(new RectF());
+        }
+        ((RectF) arrayList.get(this.c - 1)).set(rectF);
+    }
+
+    public final boolean b(MotionEvent motionEvent) {
+        Runnable runnable;
+        int x = (int) motionEvent.getX();
+        int y = (int) motionEvent.getY();
+        int action = motionEvent.getAction();
+        View view = this.f;
+        p1 p1Var = this.k;
+        eg0 eg0Var = this.e;
+        if (action == 0) {
+            for (int i = 0; i < this.c; i++) {
+                float f = x;
+                float f2 = y;
+                if (((RectF) this.b.get(i)).contains(f, f2)) {
+                    this.d = true;
+                    if (eg0Var != null) {
+                        eg0Var.setHotspot(f, f2);
+                        eg0Var.setState(p);
                     }
+                    ol.r(p1Var);
+                    if (this.l) {
+                        ol.e3(p1Var, ViewConfiguration.getLongPressTimeout());
+                    }
+                    view.invalidate();
+                    return true;
+                }
+            }
+        } else if (motionEvent.getAction() == 1 || motionEvent.getAction() == 3) {
+            if (this.d) {
+                if (motionEvent.getAction() == 1 && (runnable = this.h) != null) {
+                    runnable.run();
+                }
+                view.playSoundEffect(0);
+                if (eg0Var != null) {
+                    eg0Var.setState(StateSet.NOTHING);
+                }
+                this.d = false;
+                view.invalidate();
+            }
+            ol.r(p1Var);
+        } else if (motionEvent.getAction() == 2 && this.d && eg0Var != null) {
+            eg0Var.setHotspot(x, y);
+        }
+        return this.d;
+    }
+
+    public final void c(Canvas canvas, Paint paint) {
+        int i = this.c;
+        CornerPathEffect cornerPathEffect = this.m;
+        eg0 eg0Var = this.e;
+        int i2 = 0;
+        ArrayList arrayList = this.b;
+        if (i <= 1) {
+            if (i == 1) {
+                if (eg0Var != null) {
+                    eg0Var.setBounds((int) ((RectF) arrayList.get(0)).left, (int) ((RectF) arrayList.get(0)).top, (int) ((RectF) arrayList.get(0)).right, (int) ((RectF) arrayList.get(0)).bottom);
+                }
+                if (!this.n) {
+                    paint.setPathEffect(cornerPathEffect);
+                    canvas.drawRoundRect((RectF) arrayList.get(0), 0.0f, 0.0f, paint);
+                    return;
                 } else {
-                    dc1Var.h(im0Var, canvas, dc1Var.z0, f, false, -dc1Var.N.getX(), -dc1Var.N.getY(), false);
+                    paint.setPathEffect(null);
+                    float min = Math.min(((RectF) arrayList.get(0)).width(), ((RectF) arrayList.get(0)).height()) / 2.0f;
+                    canvas.drawRoundRect((RectF) arrayList.get(0), min, min, paint);
+                    return;
+                }
+            }
+            return;
+        }
+        if (!this.i) {
+            gz2 gz2Var = this.a;
+            if (gz2Var == null) {
+                this.a = new gz2(2);
+            } else {
+                gz2Var.rewind();
+            }
+            int i3 = 0;
+            int i4 = 0;
+            int i5 = 0;
+            int i6 = 0;
+            while (true) {
+                int i7 = this.c;
+                if (i2 >= i7) {
                     break;
                 }
-            default:
-                super.f(canvas, rect, f);
-                break;
-        }
-    }
-
-    @Override // f57
-    public final boolean h() {
-        switch (this.W) {
-            case 0:
-                return true;
-            default:
-                return super.h();
-        }
-    }
-
-    @Override // f57
-    public final void i() {
-        switch (this.W) {
-            case 1:
-                ChatAttachAlertPhotoLayout chatAttachAlertPhotoLayout = ((j22) this.a0).p1;
-                if (chatAttachAlertPhotoLayout != null) {
-                    chatAttachAlertPhotoLayout.k0();
-                    break;
+                int i8 = i2 + 1;
+                if (i8 < i7) {
+                    float f = ((RectF) arrayList.get(i2)).right;
+                    float f2 = ((RectF) arrayList.get(i8)).right;
+                    if (Math.abs(f - f2) < ol.M(4.0f)) {
+                        RectF rectF = (RectF) arrayList.get(i8);
+                        RectF rectF2 = (RectF) arrayList.get(i2);
+                        float max = Math.max(f, f2);
+                        rectF2.right = max;
+                        rectF.right = max;
+                    }
                 }
-                break;
-        }
-    }
-
-    @Override // f57
-    public final void n(boolean z) {
-        switch (this.W) {
-            case 1:
-                ChatAttachAlertPhotoLayout chatAttachAlertPhotoLayout = ((j22) this.a0).p1;
-                if (chatAttachAlertPhotoLayout != null) {
-                    chatAttachAlertPhotoLayout.k0();
-                    break;
+                if (i2 == 0 || ((RectF) arrayList.get(i2)).bottom > i3) {
+                    i3 = (int) ((RectF) arrayList.get(i2)).bottom;
                 }
-                break;
+                if (i2 == 0 || ((RectF) arrayList.get(i2)).right > i4) {
+                    i4 = (int) ((RectF) arrayList.get(i2)).right;
+                }
+                if (i2 == 0 || ((RectF) arrayList.get(i2)).left < i5) {
+                    i5 = (int) ((RectF) arrayList.get(i2)).left;
+                }
+                if (i2 == 0 || ((RectF) arrayList.get(i2)).top < i6) {
+                    i6 = (int) ((RectF) arrayList.get(i2)).top;
+                }
+                this.a.addRect((RectF) arrayList.get(i2), Path.Direction.CCW);
+                if (eg0Var != null) {
+                    eg0Var.setBounds(i5, i6, i4, i3);
+                }
+                i2 = i8;
+            }
+            this.a.a();
+            this.i = true;
+        }
+        paint.setPathEffect(cornerPathEffect);
+        gz2 gz2Var2 = this.a;
+        if (gz2Var2 != null) {
+            canvas.drawPath(gz2Var2, paint);
         }
     }
 }

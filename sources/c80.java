@@ -1,19 +1,17 @@
 // default package
 
-/* compiled from: r8-map-id-f62e236920763c998eb624a0ee24bec0d616b5d14d253ce5ce80e1d3a8d76c43 */
+/* compiled from: r8-map-id-a1fbd2bd6d1f506293aad2a8b3024b9d8b92e90e827b38a0958e3a1a37fff2c9 */
 /* loaded from: classes.dex */
-public final class c80 implements hv7 {
+public final class c80 implements xv7 {
     public static final c80 a = new c80();
-    public static final pc4 b = pc4.c("performance");
-    public static final pc4 c = pc4.c("crashlytics");
-    public static final pc4 d = pc4.c("sessionSamplingRate");
+    public static final ld4 b = new ld4("eventsDroppedCount", z00.n(z00.m(x19.class, new iy(1))));
+    public static final ld4 c = new ld4("reason", z00.n(z00.m(x19.class, new iy(3))));
 
-    @Override // t44
+    @Override // o54
     public final void a(Object obj, Object obj2) {
-        z73 z73Var = (z73) obj;
-        iv7 iv7Var = (iv7) obj2;
-        iv7Var.a(b, z73Var.a);
-        iv7Var.a(c, z73Var.b);
-        iv7Var.f(d, z73Var.c);
+        ei6 ei6Var = (ei6) obj;
+        yv7 yv7Var = (yv7) obj2;
+        yv7Var.g(b, ei6Var.a);
+        yv7Var.a(c, ei6Var.b);
     }
 }

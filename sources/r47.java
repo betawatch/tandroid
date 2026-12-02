@@ -1,52 +1,58 @@
 // default package
 
-import java.util.ArrayList;
-import org.telegram.tgnet.ConnectionsManager;
-import org.telegram.tgnet.TLRPC;
+import android.widget.FrameLayout;
+import org.telegram.ui.ActionBar.a;
+import org.telegram.ui.ActionBar.e;
 
-/* compiled from: r8-map-id-f62e236920763c998eb624a0ee24bec0d616b5d14d253ce5ce80e1d3a8d76c43 */
+/* compiled from: r8-map-id-a1fbd2bd6d1f506293aad2a8b3024b9d8b92e90e827b38a0958e3a1a37fff2c9 */
 /* loaded from: classes2.dex */
-public final class r47 implements Runnable {
-    public final /* synthetic */ TLRPC.Chat a;
-    public final /* synthetic */ String b;
-    public final /* synthetic */ long c;
-    public final /* synthetic */ ArrayList d;
-    public final /* synthetic */ fl6 e;
-    public final /* synthetic */ fg7 f;
-    public final /* synthetic */ v47 h;
+public final class r47 extends c57 {
+    public final /* synthetic */ byte E = 1;
+    public final /* synthetic */ Object F;
 
-    public r47(v47 v47Var, TLRPC.Chat chat, String str, long j, ArrayList arrayList, fl6 fl6Var, fg7 fg7Var) {
-        this.h = v47Var;
-        this.a = chat;
-        this.b = str;
-        this.c = j;
-        this.d = arrayList;
-        this.e = fl6Var;
-        this.f = fg7Var;
+    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
+    public r47(ov0 ov0Var, ov0 ov0Var2, FrameLayout frameLayout, long j) {
+        super(ov0Var2, frameLayout, j, true);
+        this.F = ov0Var;
     }
 
-    @Override // java.lang.Runnable
-    public final void run() {
-        v47 v47Var = this.h;
-        if (v47Var.F != this) {
-            return;
+    @Override // c57
+    public final void f(String str, boolean z, boolean z2) {
+        a aVar;
+        byte b = this.E;
+        Object obj = this.F;
+        switch (b) {
+            case 0:
+                if (!z2) {
+                    super.f(str, z, z2);
+                    break;
+                } else {
+                    aVar = ((e) ((ov0) obj)).actionBar;
+                    aVar.setSearchFieldText("");
+                    break;
+                }
+            default:
+                o02 o02Var = (o02) obj;
+                t8b t8bVar = o02Var.M1;
+                if (!this.e.isEmpty()) {
+                    if (!z2) {
+                        super.f(str, z, z2);
+                        break;
+                    } else {
+                        o02Var.r1.L.setText("");
+                        break;
+                    }
+                } else if (t8bVar.getVisibility() != 4) {
+                    t8bVar.setVisibility(4);
+                    break;
+                }
+                break;
         }
-        TLRPC.TL_channels_getParticipants tL_channels_getParticipants = new TLRPC.TL_channels_getParticipants();
-        tL_channels_getParticipants.channel = fg7.i1(this.a);
-        tL_channels_getParticipants.limit = 20;
-        tL_channels_getParticipants.offset = 0;
-        TLRPC.TL_channelParticipantsMentions tL_channelParticipantsMentions = new TLRPC.TL_channelParticipantsMentions();
-        int i = tL_channelParticipantsMentions.flags;
-        tL_channelParticipantsMentions.flags = i | 1;
-        tL_channelParticipantsMentions.q = this.b;
-        long j = this.c;
-        if (j != 0) {
-            tL_channelParticipantsMentions.flags = i | 3;
-            tL_channelParticipantsMentions.top_msg_id = (int) j;
-        }
-        tL_channels_getParticipants.filter = tL_channelParticipantsMentions;
-        int i2 = v47Var.j0 + 1;
-        v47Var.j0 = i2;
-        v47Var.k0 = ConnectionsManager.getInstance(v47Var.f).sendRequest(tL_channels_getParticipants, new qu0((Object) this, i2, (Object) this.d, (Object) this.e, (Object) this.f, (byte) 8));
+    }
+
+    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
+    public r47(o02 o02Var, e eVar, by0 by0Var, long j) {
+        super(eVar, by0Var, j, false);
+        this.F = o02Var;
     }
 }

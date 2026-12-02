@@ -1,151 +1,28 @@
 // default package
 
-import java.util.List;
+import android.view.CollapsibleActionView;
+import android.view.View;
+import android.widget.FrameLayout;
 
-/* compiled from: r8-map-id-f62e236920763c998eb624a0ee24bec0d616b5d14d253ce5ce80e1d3a8d76c43 */
+/* compiled from: r8-map-id-a1fbd2bd6d1f506293aad2a8b3024b9d8b92e90e827b38a0958e3a1a37fff2c9 */
 /* loaded from: classes.dex */
-public final class j67 implements k84 {
-    public final k84 a;
-    public final y6c b;
+public final class j67 extends FrameLayout implements dn2 {
+    public final CollapsibleActionView a;
 
-    public j67(k84 k84Var, y6c y6cVar) {
-        this.a = k84Var;
-        this.b = y6cVar;
+    /* JADX WARN: Multi-variable type inference failed */
+    public j67(View view) {
+        super(view.getContext());
+        this.a = (CollapsibleActionView) view;
+        addView(view);
     }
 
-    @Override // k84
-    public final boolean a(int i, long j) {
-        return this.a.a(i, j);
+    @Override // dn2
+    public final void onActionViewCollapsed() {
+        this.a.onActionViewCollapsed();
     }
 
-    @Override // k84
-    public final void b(long j, long j2, long j3, List list, lp6[] lp6VarArr) {
-        this.a.b(j, j2, j3, list, lp6VarArr);
-    }
-
-    @Override // k84
-    public final y6c c() {
-        return this.b;
-    }
-
-    @Override // k84
-    public final int d() {
-        return this.a.d();
-    }
-
-    @Override // k84
-    public final int e(jq4 jq4Var) {
-        return this.a.u(this.b.a(jq4Var));
-    }
-
-    @Override // k84
-    public final void enable() {
-        this.a.enable();
-    }
-
-    public final boolean equals(Object obj) {
-        if (v(obj) && (obj instanceof j67)) {
-            return this.b.equals(((j67) obj).b);
-        }
-        return false;
-    }
-
-    @Override // k84
-    public final void f() {
-        this.a.f();
-    }
-
-    @Override // k84
-    public final boolean g(long j, ti2 ti2Var, List list) {
-        return this.a.g(j, ti2Var, list);
-    }
-
-    @Override // k84
-    public final void h(boolean z) {
-        this.a.h(z);
-    }
-
-    public final int hashCode() {
-        return this.b.hashCode() + (this.a.hashCode() * 31);
-    }
-
-    @Override // k84
-    public final jq4 i(int i) {
-        return this.b.d[this.a.j(i)];
-    }
-
-    @Override // k84
-    public final int j(int i) {
-        return this.a.j(i);
-    }
-
-    @Override // k84
-    public final int k(long j, List list) {
-        return this.a.k(j, list);
-    }
-
-    @Override // k84
-    public final void l() {
-        this.a.l();
-    }
-
-    @Override // k84
-    public final int length() {
-        return this.a.length();
-    }
-
-    @Override // k84
-    public final int m() {
-        return this.a.m();
-    }
-
-    @Override // k84
-    public final jq4 n() {
-        return this.b.d[this.a.m()];
-    }
-
-    @Override // k84
-    public final int o() {
-        return this.a.o();
-    }
-
-    @Override // k84
-    public final boolean p(int i, long j) {
-        return this.a.p(i, j);
-    }
-
-    @Override // k84
-    public final void q(float f) {
-        this.a.q(f);
-    }
-
-    @Override // k84
-    public final Object r() {
-        return this.a.r();
-    }
-
-    @Override // k84
-    public final void s() {
-        this.a.s();
-    }
-
-    @Override // k84
-    public final void t() {
-        this.a.t();
-    }
-
-    @Override // k84
-    public final int u(int i) {
-        return this.a.u(i);
-    }
-
-    public final boolean v(Object obj) {
-        if (this == obj) {
-            return true;
-        }
-        if (obj instanceof j67) {
-            return this.a.equals(((j67) obj).a);
-        }
-        return false;
+    @Override // dn2
+    public final void onActionViewExpanded() {
+        this.a.onActionViewExpanded();
     }
 }

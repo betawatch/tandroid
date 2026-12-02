@@ -1,28 +1,35 @@
 // default package
 
-/* compiled from: r8-map-id-f62e236920763c998eb624a0ee24bec0d616b5d14d253ce5ce80e1d3a8d76c43 */
-/* loaded from: classes.dex */
-public final class h2f extends j1f {
-    @Override // j1f
-    public final void a(xxe xxeVar, xxe xxeVar2, long j) {
-        uze uzeVar = (uze) saf.l(xxeVar, j);
-        uze uzeVar2 = (uze) saf.l(xxeVar2, j);
-        int size = uzeVar.size();
-        int size2 = uzeVar2.size();
-        if (size > 0 && size2 > 0) {
-            if (!uzeVar.zza()) {
-                uzeVar = uzeVar.zza(size2 + size);
-            }
-            uzeVar.addAll(uzeVar2);
-        }
-        if (size > 0) {
-            uzeVar2 = uzeVar;
-        }
-        saf.d(j, xxeVar, uzeVar2);
-    }
+import j$.util.DesugarCollections;
+import java.util.List;
 
-    @Override // j1f
-    public final void b(long j, Object obj) {
-        ((uze) saf.l(obj, j)).zzb();
+/* compiled from: r8-map-id-a1fbd2bd6d1f506293aad2a8b3024b9d8b92e90e827b38a0958e3a1a37fff2c9 */
+/* loaded from: classes.dex */
+public abstract class h2f {
+    public static final r2f a = new r2f();
+    public static final f3f b = new f3f();
+
+    public abstract void a(vye vyeVar, vye vyeVar2, long j);
+
+    public void b(long j, Object obj) {
+        Object unmodifiableList;
+        List list = (List) sbf.l(obj, j);
+        if (list instanceof m2f) {
+            unmodifiableList = ((m2f) list).zze();
+        } else {
+            if (r2f.c.isAssignableFrom(list.getClass())) {
+                return;
+            }
+            if ((list instanceof g7f) && (list instanceof s0f)) {
+                s0f s0fVar = (s0f) list;
+                if (s0fVar.zza()) {
+                    s0fVar.zzb();
+                    return;
+                }
+                return;
+            }
+            unmodifiableList = DesugarCollections.unmodifiableList(list);
+        }
+        sbf.d(j, obj, unmodifiableList);
     }
 }

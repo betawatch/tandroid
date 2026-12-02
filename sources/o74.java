@@ -1,33 +1,33 @@
 // default package
 
-/* compiled from: r8-map-id-f62e236920763c998eb624a0ee24bec0d616b5d14d253ce5ce80e1d3a8d76c43 */
+import android.os.Parcel;
+import android.os.Parcelable;
+import java.util.Arrays;
+
+/* compiled from: r8-map-id-a1fbd2bd6d1f506293aad2a8b3024b9d8b92e90e827b38a0958e3a1a37fff2c9 */
 /* loaded from: classes.dex */
-public final /* synthetic */ class o74 implements fb6, ru2 {
-    public final /* synthetic */ byte a;
-    public final /* synthetic */ float b;
+public final class o74 extends c4 {
+    public static final Parcelable.Creator<o74> CREATOR = new srd((byte) 19);
+    public String a;
 
-    public /* synthetic */ o74(float f, byte b) {
-        this.a = b;
-        this.b = f;
-    }
-
-    @Override // ru2
-    public final void accept(Object obj) {
-        byte b = this.a;
-        float f = this.b;
-        el8 el8Var = (el8) obj;
-        switch (b) {
-            case 1:
-                el8Var.e(f);
-                break;
-            default:
-                el8Var.R(f);
-                break;
+    public final boolean equals(Object obj) {
+        if (this == obj) {
+            return true;
         }
+        if (obj instanceof o74) {
+            return q1f.a(this.a, ((o74) obj).a);
+        }
+        return false;
     }
 
-    @Override // fb6
-    public final void invoke(Object obj) {
-        ((rk8) obj).q(this.b);
+    public final int hashCode() {
+        return Arrays.hashCode(new Object[]{this.a});
+    }
+
+    @Override // android.os.Parcelable
+    public final void writeToParcel(Parcel parcel, int i) {
+        int r = w4f.r(parcel, 20293);
+        w4f.l(parcel, 1, this.a);
+        w4f.s(parcel, r);
     }
 }

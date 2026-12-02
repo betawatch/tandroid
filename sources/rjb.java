@@ -1,11 +1,71 @@
 // default package
 
-/* compiled from: r8-map-id-f62e236920763c998eb624a0ee24bec0d616b5d14d253ce5ce80e1d3a8d76c43 */
-/* loaded from: classes.dex */
-public class rjb extends ya3 {
-    public long r;
+import android.os.SystemClock;
+import j$.util.Objects;
 
-    public rjb() {
-        super(1, 0);
+/* compiled from: r8-map-id-a1fbd2bd6d1f506293aad2a8b3024b9d8b92e90e827b38a0958e3a1a37fff2c9 */
+/* loaded from: classes.dex */
+public final class rjb {
+    public final int a;
+    public Object b;
+    public int c;
+    public int d;
+    public long e;
+    public long f;
+    public boolean g;
+    public long h;
+    public final /* synthetic */ na0 i;
+
+    public rjb(na0 na0Var, int i) {
+        this.i = na0Var;
+        this.a = i;
+    }
+
+    public final void a() {
+        Object obj;
+        na0 na0Var = this.i;
+        tmb tmbVar = (tmb) na0Var.f;
+        t84 t84Var = (t84) na0Var.a;
+        if (t84Var.h() != 2 || !t84Var.s() || t84Var.v0() != 0) {
+            if (this.g) {
+                tmbVar.g(1);
+            }
+            this.g = false;
+            return;
+        }
+        xxb y0 = t84Var.y0();
+        Object l = y0.p() ? null : y0.l(t84Var.A());
+        int k0 = t84Var.k0();
+        int L = t84Var.L();
+        long b0 = t84Var.b0();
+        long max = Math.max(0L, t84Var.o() - Math.max(0L, b0 - t84Var.k()));
+        if (l != null && k0 == -1) {
+            b0 -= hic.i0(y0.g(l, (uxb) na0Var.e).e);
+        }
+        ((rmb) na0Var.d).getClass();
+        long elapsedRealtime = SystemClock.elapsedRealtime();
+        boolean z = this.g;
+        int i = this.a;
+        if (z && Objects.equals(l, this.b) && k0 == this.c && L == this.d) {
+            obj = l;
+            if (b0 == this.e && max == this.f) {
+                if (elapsedRealtime - this.h >= i) {
+                    ((o84) na0Var.c).a.t1(new f84(2, new vjb(1, i), 1003));
+                    return;
+                }
+                return;
+            }
+        } else {
+            obj = l;
+        }
+        this.g = true;
+        this.h = elapsedRealtime;
+        this.b = obj;
+        this.c = k0;
+        this.d = L;
+        this.e = b0;
+        this.f = max;
+        tmbVar.g(1);
+        tmbVar.a.sendEmptyMessageDelayed(1, i);
     }
 }

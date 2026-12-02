@@ -1,93 +1,63 @@
 // default package
 
-import android.app.Activity;
-import android.view.MotionEvent;
-import android.view.accessibility.AccessibilityNodeInfo;
-import org.telegram.messenger.MediaController;
+import android.widget.FrameLayout;
+import java.io.File;
+import org.telegram.tgnet.ConnectionsManager;
+import org.telegram.tgnet.TLRPC;
 
-/* compiled from: r8-map-id-f62e236920763c998eb624a0ee24bec0d616b5d14d253ce5ce80e1d3a8d76c43 */
+/* compiled from: r8-map-id-a1fbd2bd6d1f506293aad2a8b3024b9d8b92e90e827b38a0958e3a1a37fff2c9 */
 /* loaded from: classes2.dex */
-public final class y10 extends w69 {
-    public final /* synthetic */ s20 E;
-    public float r;
-    public float s;
-    public boolean w;
-    public final p1 x;
-    public final /* synthetic */ float y;
+public final /* synthetic */ class y10 implements qic {
+    public final /* synthetic */ byte a;
+    public final /* synthetic */ f30 b;
 
-    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
-    public y10(s20 s20Var, Activity activity, float f) {
-        super(activity);
-        this.E = s20Var;
-        this.y = f;
-        this.x = new p1(this, (byte) 4);
+    public /* synthetic */ y10(f30 f30Var, byte b) {
+        this.a = b;
+        this.b = f30Var;
     }
 
-    @Override // android.view.View
-    public final void onInitializeAccessibilityNodeInfo(AccessibilityNodeInfo accessibilityNodeInfo) {
-        super.onInitializeAccessibilityNodeInfo(accessibilityNodeInfo);
-        accessibilityNodeInfo.addAction(16);
-    }
-
-    /* JADX WARN: Code restructure failed: missing block: B:11:0x0027, code lost:
-    
-        if (r5 != 3) goto L19;
-     */
-    @Override // android.view.View
-    /*
-        Code decompiled incorrectly, please refer to instructions dump.
-    */
-    public final boolean onTouchEvent(MotionEvent motionEvent) {
-        s20 s20Var = this.E;
-        y10 y10Var = s20Var.A1;
-        if (s20Var.I1.x || s20Var.w2 == -1) {
-            return false;
-        }
-        float rawX = motionEvent.getRawX();
-        float rawY = motionEvent.getRawY();
-        int action = motionEvent.getAction();
-        p1 p1Var = this.x;
-        if (action == 0) {
-            this.w = false;
-            this.r = rawX;
-            this.s = rawY;
-            gl.e3(p1Var, 300L);
-            if (getBackground() != null) {
-                getBackground().setHotspot(this.r, this.s);
-            }
-            setPressed(true);
-            return true;
-        }
-        if (action != 1) {
-            if (action == 2) {
-                float f = rawX - this.r;
-                float f2 = rawY - this.s;
-                float f3 = (f2 * f2) + (f * f);
-                float f4 = this.y;
-                if (f3 > f4 * f4 && !this.w) {
-                    gl.r(p1Var);
-                    setPressed(false);
+    @Override // qic
+    public final void a(Object obj) {
+        TLRPC.Document F0;
+        byte b = this.a;
+        f30 f30Var = this.b;
+        switch (b) {
+            case 0:
+                t87 t87Var = (t87) obj;
+                if (t87Var != null && f30Var.l2 != null && (F0 = t87Var.F0()) != null) {
+                    if (F0.id == 0) {
+                        pd pdVar = new pd(3, null, f30Var.getContext());
+                        pdVar.q(180L);
+                        File file = new File(t87Var.k.attachPath);
+                        if (file.exists()) {
+                            qe4.H(f30Var.a).h0(new st(f30Var, pdVar, F0, (byte) 4), file.getAbsolutePath());
+                            break;
+                        }
+                    } else {
+                        TLRPC.TL_account_saveMusic tL_account_saveMusic = new TLRPC.TL_account_saveMusic();
+                        TLRPC.TL_inputDocument tL_inputDocument = new TLRPC.TL_inputDocument();
+                        tL_account_saveMusic.id = tL_inputDocument;
+                        tL_inputDocument.id = F0.id;
+                        tL_inputDocument.access_hash = F0.access_hash;
+                        tL_inputDocument.file_reference = F0.file_reference;
+                        ug7 ug7Var = f30Var.l2;
+                        if (ug7Var != null) {
+                            ug7Var.c.add(0, ug7Var.d(F0));
+                            ug7Var.e();
+                        }
+                        f30Var.m2.clear();
+                        f30Var.m2.addAll(f30Var.l2.c);
+                        f30Var.p1.f();
+                        ConnectionsManager.getInstance(f30Var.a).sendRequest(tL_account_saveMusic, null);
+                        break;
+                    }
                 }
-            }
-            return true;
+                break;
+            default:
+                FrameLayout frameLayout = (FrameLayout) f30Var.b;
+                stb stbVar = f30Var.H0;
+                new b41(frameLayout, stbVar).o(a41.G, stbVar).j();
+                break;
         }
-        if (!this.w && motionEvent.getAction() == 1 && isPressed()) {
-            MediaController.z().X(false);
-            y10Var.setProgress(0.0f);
-            y10Var.d();
-        }
-        gl.r(p1Var);
-        if (s20Var.y2 > 0) {
-            MediaController.z().o0(true, 1.0f);
-            if (MediaController.z().G()) {
-                s20Var.A2 = 0L;
-                s20Var.D2.run();
-            }
-        }
-        s20Var.w2 = 0;
-        setPressed(false);
-        s20Var.y2 = 0;
-        s20Var.x2 = -1.0f;
-        return true;
     }
 }

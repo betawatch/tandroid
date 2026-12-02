@@ -1,73 +1,25 @@
 // default package
 
-import org.telegram.SQLite.SQLiteCursor;
-import org.telegram.tgnet.NativeByteBuffer;
-import org.telegram.tgnet.TLRPC;
+import android.content.Context;
+import android.media.session.MediaController;
+import java.util.ArrayList;
+import java.util.HashMap;
 
-/* compiled from: r8-map-id-f62e236920763c998eb624a0ee24bec0d616b5d14d253ce5ce80e1d3a8d76c43 */
+/* compiled from: r8-map-id-a1fbd2bd6d1f506293aad2a8b3024b9d8b92e90e827b38a0958e3a1a37fff2c9 */
 /* loaded from: classes.dex */
-public final /* synthetic */ class vs6 implements Runnable {
-    public final /* synthetic */ byte a;
-    public final /* synthetic */ nv6 b;
-    public final /* synthetic */ String c;
-    public final /* synthetic */ boolean d;
+public class vs6 {
+    public final MediaController a;
+    public final Object b = new Object();
+    public final ArrayList c = new ArrayList();
+    public final HashMap d = new HashMap();
+    public final m17 e;
 
-    public /* synthetic */ vs6(nv6 nv6Var, String str, boolean z, byte b) {
-        this.a = b;
-        this.b = nv6Var;
-        this.c = str;
-        this.d = z;
-    }
-
-    @Override // java.lang.Runnable
-    public final void run() {
-        TLRPC.TL_messages_stickerSet tL_messages_stickerSet;
-        SQLiteCursor queryFinalized;
-        int i = 0;
-        switch (this.a) {
-            case 0:
-                this.b.e1(this.c, this.d, false);
-                return;
-            default:
-                nv6 nv6Var = this.b;
-                String str = this.c;
-                SQLiteCursor sQLiteCursor = null;
-                r5 = null;
-                r5 = null;
-                TLRPC.TL_messages_stickerSet tL_messages_stickerSet2 = null;
-                try {
-                    queryFinalized = nv6Var.getMessagesStorage().b.queryFinalized("SELECT data, date FROM stickers_dice WHERE emoji = ?", str);
-                } catch (Throwable th) {
-                    th = th;
-                    tL_messages_stickerSet = null;
-                }
-                try {
-                    if (queryFinalized.next()) {
-                        NativeByteBuffer byteBufferValue = queryFinalized.byteBufferValue(0);
-                        if (byteBufferValue != null) {
-                            tL_messages_stickerSet2 = TLRPC.messages_StickerSet.TLdeserialize(byteBufferValue, byteBufferValue.readInt32(false), false);
-                            byteBufferValue.reuse();
-                        }
-                        i = queryFinalized.intValue(1);
-                    }
-                    queryFinalized.dispose();
-                } catch (Throwable th2) {
-                    th = th2;
-                    tL_messages_stickerSet = tL_messages_stickerSet2;
-                    sQLiteCursor = queryFinalized;
-                    try {
-                        zd4.g(th, true);
-                        if (sQLiteCursor != null) {
-                            sQLiteCursor.dispose();
-                        }
-                        tL_messages_stickerSet2 = tL_messages_stickerSet;
-                        nv6Var.u1(str, this.d, tL_messages_stickerSet2, true, i);
-                        return;
-                    } finally {
-                    }
-                }
-                nv6Var.u1(str, this.d, tL_messages_stickerSet2, true, i);
-                return;
+    public vs6(Context context, m17 m17Var) {
+        this.e = m17Var;
+        MediaController mediaController = new MediaController(context, m17Var.b);
+        this.a = mediaController;
+        if (m17Var.a() == null) {
+            mediaController.sendCommand("android.support.v4.media.session.command.GET_EXTRA_BINDER", null, new n33(this));
         }
     }
 }

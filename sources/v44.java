@@ -1,34 +1,16 @@
 // default package
 
-/* compiled from: r8-map-id-f62e236920763c998eb624a0ee24bec0d616b5d14d253ce5ce80e1d3a8d76c43 */
-/* loaded from: classes.dex */
-public final class v44 {
-    public final String a;
+import android.content.Context;
+import android.view.View;
+import org.telegram.ui.ActionBar.e;
 
-    public v44(String str) {
-        if (str != null) {
-            this.a = str;
-        } else {
-            u5d.j("name is null");
-            throw null;
-        }
-    }
-
-    public final boolean equals(Object obj) {
-        if (this == obj) {
-            return true;
-        }
-        if (!(obj instanceof v44)) {
-            return false;
-        }
-        return this.a.equals(((v44) obj).a);
-    }
-
-    public final int hashCode() {
-        return this.a.hashCode() ^ 1000003;
-    }
-
-    public final String toString() {
-        return m00.k(new StringBuilder("Encoding{name=\""), this.a, "\"}");
+/* compiled from: r8-map-id-a1fbd2bd6d1f506293aad2a8b3024b9d8b92e90e827b38a0958e3a1a37fff2c9 */
+/* loaded from: classes2.dex */
+public abstract class v44 extends e {
+    @Override // org.telegram.ui.ActionBar.e
+    public final View createView(Context context) {
+        psa psaVar = new psa(context, null);
+        this.fragmentView = psaVar;
+        return psaVar;
     }
 }

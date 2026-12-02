@@ -1,67 +1,17 @@
 // default package
 
-import android.app.Application;
-import java.lang.reflect.InvocationTargetException;
+import android.view.View;
 
-/* compiled from: r8-map-id-f62e236920763c998eb624a0ee24bec0d616b5d14d253ce5ce80e1d3a8d76c43 */
-/* loaded from: classes.dex */
-public final class wmc extends pi5 {
-    public static wmc H;
-    public static final tk2 I = new tk2(29);
-    public final Application G;
+/* compiled from: r8-map-id-a1fbd2bd6d1f506293aad2a8b3024b9d8b92e90e827b38a0958e3a1a37fff2c9 */
+/* loaded from: classes2.dex */
+public interface wmc {
+    int A();
 
-    public wmc(Application application) {
-        super((byte) 29);
-        this.G = application;
-    }
+    int K();
 
-    @Override // pi5, xmc
-    public final umc c(Class cls, i33 i33Var) {
-        i33Var.getClass();
-        if (this.G != null) {
-            return i(cls);
-        }
-        Application application = (Application) i33Var.b(I);
-        if (application != null) {
-            return k(cls, application);
-        }
-        if (!hl.class.isAssignableFrom(cls)) {
-            return qwe.a(cls);
-        }
-        te6.i("CreationExtras must have an application by `APPLICATION_KEY`");
-        return null;
-    }
+    View R(int i);
 
-    @Override // pi5
-    public final umc i(Class cls) {
-        Application application = this.G;
-        if (application != null) {
-            return k(cls, application);
-        }
-        nic.f("AndroidViewModelFactory constructed with empty constructor works only with create(modelClass: Class<T>, extras: CreationExtras).");
-        return null;
-    }
+    int T(View view);
 
-    public final umc k(Class cls, Application application) {
-        if (!hl.class.isAssignableFrom(cls)) {
-            return qwe.a(cls);
-        }
-        try {
-            umc umcVar = (umc) cls.getConstructor(Application.class).newInstance(application);
-            umcVar.getClass();
-            return umcVar;
-        } catch (IllegalAccessException e) {
-            ew9.g("Cannot create an instance of ", cls, e);
-            return null;
-        } catch (InstantiationException e2) {
-            ew9.g("Cannot create an instance of ", cls, e2);
-            return null;
-        } catch (NoSuchMethodException e3) {
-            ew9.g("Cannot create an instance of ", cls, e3);
-            return null;
-        } catch (InvocationTargetException e4) {
-            ew9.g("Cannot create an instance of ", cls, e4);
-            return null;
-        }
-    }
+    int r(View view);
 }

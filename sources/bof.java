@@ -1,26 +1,38 @@
 // default package
 
-/* compiled from: r8-map-id-f62e236920763c998eb624a0ee24bec0d616b5d14d253ce5ce80e1d3a8d76c43 */
+import java.util.Iterator;
+import java.util.Set;
+
+/* compiled from: r8-map-id-a1fbd2bd6d1f506293aad2a8b3024b9d8b92e90e827b38a0958e3a1a37fff2c9 */
 /* loaded from: classes.dex */
-public final class bof extends fof {
-    @Override // fof
-    public final byte h(int i) {
-        if (((47 - (i + 1)) | i) >= 0) {
-            return this.b[i];
+public abstract class bof extends jkd implements Set {
+    public transient oif f;
+
+    @Override // java.util.Collection, java.util.Set
+    public final boolean equals(Object obj) {
+        if (obj == this || obj == this) {
+            return true;
         }
-        if (i < 0) {
-            throw new ArrayIndexOutOfBoundsException(nm9.j(i, "Index < 0: "));
+        if (obj instanceof Set) {
+            Set set = (Set) obj;
+            try {
+                if (size() == set.size()) {
+                    return containsAll(set);
+                }
+            } catch (ClassCastException | NullPointerException unused) {
+            }
         }
-        throw new ArrayIndexOutOfBoundsException(nf4.o(i, "Index > length: ", ", 47"));
+        return false;
     }
 
-    @Override // fof
-    public final byte i(int i) {
-        return this.b[i];
-    }
-
-    @Override // fof
-    public final int j() {
-        return 47;
+    @Override // java.util.Collection, java.util.Set
+    public final int hashCode() {
+        Iterator it = iterator();
+        int i = 0;
+        while (it.hasNext()) {
+            Object next = it.next();
+            i += next != null ? next.hashCode() : 0;
+        }
+        return i;
     }
 }

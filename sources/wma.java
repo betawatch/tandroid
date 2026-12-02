@@ -1,47 +1,62 @@
 // default package
 
-import java.util.ArrayList;
-import org.telegram.messenger.Utilities;
+import android.animation.AnimatorSet;
+import android.animation.ObjectAnimator;
+import android.util.Property;
+import android.view.KeyEvent;
+import android.view.View;
+import android.view.ViewTreeObserver;
+import androidx.recyclerview.widget.RecyclerView;
 
-/* compiled from: r8-map-id-f62e236920763c998eb624a0ee24bec0d616b5d14d253ce5ce80e1d3a8d76c43 */
+/* compiled from: r8-map-id-a1fbd2bd6d1f506293aad2a8b3024b9d8b92e90e827b38a0958e3a1a37fff2c9 */
 /* loaded from: classes2.dex */
-public final /* synthetic */ class wma implements Runnable {
+public final class wma implements ViewTreeObserver.OnPreDrawListener {
     public final /* synthetic */ byte a;
-    public final /* synthetic */ xma b;
-    public final /* synthetic */ String c;
+    public final /* synthetic */ int b;
+    public final /* synthetic */ KeyEvent.Callback c;
 
-    public /* synthetic */ wma(xma xmaVar, String str, byte b) {
+    public /* synthetic */ wma(KeyEvent.Callback callback, int i, byte b) {
         this.a = b;
-        this.b = xmaVar;
-        this.c = str;
+        this.c = callback;
+        this.b = i;
     }
 
-    @Override // java.lang.Runnable
-    public final void run() {
-        byte b = 1;
-        switch (this.a) {
+    @Override // android.view.ViewTreeObserver.OnPreDrawListener
+    public final boolean onPreDraw() {
+        byte b = this.a;
+        int i = this.b;
+        KeyEvent.Callback callback = this.c;
+        switch (b) {
             case 0:
-                xma xmaVar = this.b;
-                String str = this.c;
-                xmaVar.getClass();
-                gl.d3(new wma(xmaVar, str, b));
+                uoa uoaVar = (uoa) callback;
+                uoaVar.n0[i].getViewTreeObserver().removeOnPreDrawListener(this);
+                uoaVar.N(i);
                 break;
             default:
-                xma xmaVar2 = this.b;
-                String str2 = this.c;
-                ArrayList arrayList = null;
-                xmaVar2.f = null;
-                if (!ae2.T(xmaVar2.n) && xmaVar2.s.g1 != null) {
-                    arrayList = new ArrayList(xmaVar2.s.g1.participants.participants);
+                yhc yhcVar = (yhc) callback;
+                s1a s1aVar = yhcVar.j1;
+                s1aVar.getViewTreeObserver().removeOnPreDrawListener(this);
+                int childCount = s1aVar.getChildCount();
+                AnimatorSet animatorSet = new AnimatorSet();
+                for (int i2 = 0; i2 < childCount; i2++) {
+                    View childAt = s1aVar.getChildAt(i2);
+                    s1aVar.getClass();
+                    int S = RecyclerView.S(childAt);
+                    if (S >= i) {
+                        if (S == 1 && s1aVar.getAdapter() == yhcVar.k1 && (childAt instanceof h95)) {
+                            childAt = ((h95) childAt).getTextView();
+                        }
+                        childAt.setAlpha(0.0f);
+                        int min = (int) ((Math.min(s1aVar.getMeasuredHeight(), Math.max(0, childAt.getTop())) / s1aVar.getMeasuredHeight()) * 100.0f);
+                        ObjectAnimator ofFloat = ObjectAnimator.ofFloat(childAt, (Property<View, Float>) View.ALPHA, 0.0f, 1.0f);
+                        ofFloat.setStartDelay(min);
+                        ofFloat.setDuration(200L);
+                        animatorSet.playTogether(ofFloat);
+                    }
                 }
-                xmaVar2.r = 2;
-                if (arrayList != null) {
-                    Utilities.g.c(new sr9(xmaVar2, str2, arrayList, (byte) 22));
-                } else {
-                    xmaVar2.r = 1;
-                }
-                xmaVar2.e.g(str2, false, false, true, false, ae2.T(xmaVar2.n) ? xmaVar2.n.id : 0L, false, 2, 1);
+                animatorSet.start();
                 break;
         }
+        return true;
     }
 }

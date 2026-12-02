@@ -1,65 +1,29 @@
 // default package
 
-import android.net.Uri;
-import android.text.TextUtils;
-import android.widget.FrameLayout;
-import org.telegram.ui.o;
+import android.view.MotionEvent;
+import android.view.View;
+import org.telegram.tgnet.TLObject;
 
-/* compiled from: r8-map-id-f62e236920763c998eb624a0ee24bec0d616b5d14d253ce5ce80e1d3a8d76c43 */
+/* compiled from: r8-map-id-a1fbd2bd6d1f506293aad2a8b3024b9d8b92e90e827b38a0958e3a1a37fff2c9 */
 /* loaded from: classes2.dex */
-public final /* synthetic */ class lq7 implements Runnable {
-    public final /* synthetic */ byte a;
-    public final /* synthetic */ qq7 b;
-    public final /* synthetic */ String c;
-
-    public /* synthetic */ lq7(qq7 qq7Var, String str, byte b) {
-        this.a = b;
-        this.b = qq7Var;
-        this.c = str;
+public final class lq7 extends aj4 {
+    @Override // android.view.ViewGroup
+    public final boolean onInterceptTouchEvent(MotionEvent motionEvent) {
+        getParent().requestDisallowInterceptTouchEvent(true);
+        return super.onInterceptTouchEvent(motionEvent);
     }
 
-    @Override // java.lang.Runnable
-    public final void run() {
-        switch (this.a) {
-            case 0:
-                y01.u(this.b.a.getParentActivity(), "tel:".concat(this.c));
-                break;
-            case 1:
-                qq7 qq7Var = this.b;
-                gl.g(this.c);
-                p31.b0(qq7Var.a).i(ue6.M0(2131747009, null)).j();
-                break;
-            case 2:
-                y01.u(this.b.a.getParentActivity(), "tel:".concat(this.c));
-                break;
-            case 3:
-                qq7 qq7Var2 = this.b;
-                gl.g(this.c);
-                p31.b0(qq7Var2.a).i(ue6.M0(2131747009, null)).j();
-                break;
-            case 4:
-                this.b.a.presentFragment(new pzc(this.c));
-                break;
-            case 5:
-                qq7 qq7Var3 = this.b;
-                String str = this.c;
-                String str2 = qq7Var3.a().l4.P1.f;
-                if (TextUtils.isEmpty(str2)) {
-                    str2 = "https://tonviewer.com/";
-                } else if (!str2.endsWith("/")) {
-                    str2 = str2.concat("/");
-                }
-                y01.w(qq7Var3.a.getParentActivity(), str2 + Uri.encode(str), false);
-                break;
-            case 6:
-                y01.u(this.b.a.getParentActivity(), "https://fragment.com/username/".concat(this.c));
-                break;
-            default:
-                qq7 qq7Var4 = this.b;
-                String str3 = this.c;
-                hq7 hq7Var = qq7Var4.a;
-                o.c(str3, hq7Var.getCurrentAccount(), (FrameLayout) hq7Var.getFragmentView(), null, qq7Var4.b);
-                break;
+    @Override // aj4, android.widget.FrameLayout, android.view.View
+    public final void onMeasure(int i, int i2) {
+        int paddingRight = getPaddingRight() + getPaddingLeft() + (ol.M(11.5f) << 1);
+        int i3 = 0;
+        int i4 = 0;
+        while (i3 < getTabsCount()) {
+            i4 = dn9.w(24.0f, ((i3 < 0 || i3 >= getTabsCount()) ? null : (wi4) this.h.get(i3)).a(false), i4);
+            i3++;
         }
+        int round = getTabsCount() > 0 ? Math.round((i4 * 0.25f) / getTabsCount()) : 0;
+        setExtraTabWidth(round);
+        super.onMeasure(View.MeasureSpec.makeMeasureSpec((getTabsCount() * round) + i4 + paddingRight, TLObject.FLAG_30), i2);
     }
 }

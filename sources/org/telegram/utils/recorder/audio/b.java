@@ -3,17 +3,17 @@ package org.telegram.utils.recorder.audio;
 import java.io.File;
 import java.nio.ByteBuffer;
 
-/* compiled from: r8-map-id-f62e236920763c998eb624a0ee24bec0d616b5d14d253ce5ce80e1d3a8d76c43 */
+/* compiled from: r8-map-id-a1fbd2bd6d1f506293aad2a8b3024b9d8b92e90e827b38a0958e3a1a37fff2c9 */
 /* loaded from: classes3.dex */
 public final /* synthetic */ class b implements Runnable {
-    public final /* synthetic */ byte a = 0;
+    public final /* synthetic */ byte a = 1;
     public final /* synthetic */ long b;
     public final /* synthetic */ Object c;
     public final /* synthetic */ Object d;
 
-    public /* synthetic */ b(r30 r30Var, p30 p30Var, long j) {
-        this.c = r30Var;
-        this.d = p30Var;
+    public /* synthetic */ b(e40 e40Var, c40 c40Var, long j) {
+        this.c = e40Var;
+        this.d = c40Var;
         this.b = j;
     }
 
@@ -31,7 +31,7 @@ public final /* synthetic */ class b implements Runnable {
             case 0:
                 d dVar = (d) obj2;
                 Exception exc = (Exception) obj;
-                a30 a30Var = dVar.f;
+                n30 n30Var = dVar.f;
                 File file = dVar.a;
                 ByteBuffer byteBuffer = dVar.s;
                 if (dVar.w) {
@@ -90,36 +90,36 @@ public final /* synthetic */ class b implements Runnable {
                 Exception exc3 = exc;
                 long length = file.isFile() ? file.length() : 0L;
                 if (dVar.z > 0) {
-                    a30Var.b("RNNoise summary: frames=" + dVar.z + ", averageMs=" + ((dVar.A / dVar.z) / 1000000.0d) + ", maxMs=" + (dVar.B / 1000000.0d));
+                    n30Var.b("RNNoise summary: frames=" + dVar.z + ", averageMs=" + ((dVar.A / dVar.z) / 1000000.0d) + ", maxMs=" + (dVar.B / 1000000.0d));
                 }
                 long j = this.b;
-                StringBuilder o = zo8.o(j, "capture stopped: samples=", ", durationMs=");
+                StringBuilder o = op8.o(j, "capture stopped: samples=", ", durationMs=");
                 o.append((1000 * j) / 48000);
                 o.append(", bytes=");
                 o.append(length);
                 o.append(", maxQueuedChunks=");
                 o.append(dVar.y);
-                a30Var.b(o.toString());
-                w20 w20Var = dVar.g;
-                r30 r30Var = (r30) w20Var.c;
+                n30Var.b(o.toString());
+                j30 j30Var = dVar.g;
+                e40 e40Var = (e40) j30Var.c;
                 if (exc3 == null) {
-                    r30Var.a((p30) w20Var.b, length);
-                    r30Var.i.post(new g30(w20Var, w20Var.a, j, (byte) 1));
+                    e40Var.a((c40) j30Var.b, length);
+                    e40Var.i.post(new t30(j30Var, j30Var.a, j, (byte) 1));
                 } else {
-                    r30Var.i.post(new xf2(w20Var, w20Var.a, exc3, (byte) 11));
+                    e40Var.i.post(new kg2(j30Var, j30Var.a, exc3, (byte) 11));
                 }
                 dVar.j.quitSafely();
                 dVar.l.clear();
                 return;
             default:
-                r30 r30Var2 = (r30) obj2;
-                p30 p30Var = (p30) obj;
+                e40 e40Var2 = (e40) obj2;
+                c40 c40Var = (c40) obj;
                 try {
-                    bArr = AudioRecorderNative.e(p30Var.b.getAbsolutePath());
+                    bArr = AudioRecorderNative.e(c40Var.b.getAbsolutePath());
                 } catch (Throwable th3) {
-                    r30Var2.h.a("final waveform extraction failed", th3);
+                    e40Var2.h.a("final waveform extraction failed", th3);
                 }
-                r30Var2.i.post(new md7((Object) r30Var2, (Object) p30Var, this.b, (Object) bArr, (byte) 2));
+                e40Var2.i.post(new fe7((Object) e40Var2, (Object) c40Var, this.b, (Object) bArr, (byte) 2));
                 return;
         }
     }

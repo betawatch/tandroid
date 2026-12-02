@@ -1,45 +1,38 @@
 // default package
 
-import android.content.DialogInterface;
-import android.view.View;
+import org.telegram.tgnet.ConnectionsManager;
+import org.telegram.tgnet.tl.TL_account;
 
-/* compiled from: r8-map-id-f62e236920763c998eb624a0ee24bec0d616b5d14d253ce5ce80e1d3a8d76c43 */
+/* compiled from: r8-map-id-a1fbd2bd6d1f506293aad2a8b3024b9d8b92e90e827b38a0958e3a1a37fff2c9 */
 /* loaded from: classes2.dex */
-public final /* synthetic */ class u41 implements DialogInterface.OnDismissListener {
+public final /* synthetic */ class u41 implements Runnable {
     public final /* synthetic */ byte a;
-    public final /* synthetic */ View b;
+    public final /* synthetic */ v41 b;
 
-    public /* synthetic */ u41(View view, byte b) {
+    public /* synthetic */ u41(v41 v41Var, byte b) {
         this.a = b;
-        this.b = view;
+        this.b = v41Var;
     }
 
-    @Override // android.content.DialogInterface.OnDismissListener
-    public final void onDismiss(DialogInterface dialogInterface) {
+    @Override // java.lang.Runnable
+    public final void run() {
         byte b = this.a;
-        View view = this.b;
+        v41 v41Var = this.b;
         switch (b) {
             case 0:
-                z41.e = null;
-                if (view != null) {
-                    view.requestFocus();
-                    break;
-                }
+                v41Var.b();
                 break;
             case 1:
-                w94.i = null;
-                view.requestFocus();
-                break;
-            case 2:
-                p59.f = null;
-                if (view != null) {
-                    view.requestFocus();
-                    break;
-                }
+                TL_account.disablePeerConnectedBot disablepeerconnectedbot = new TL_account.disablePeerConnectedBot();
+                int i = v41Var.a;
+                disablepeerconnectedbot.peer = zg7.s1(i).j1(v41Var.s);
+                ConnectionsManager.getInstance(i).sendRequest(disablepeerconnectedbot, null);
+                zg7.s1(i).X3.edit().remove("dialog_botid" + v41Var.s).remove("dialog_boturl" + v41Var.s).remove("dialog_botflags" + v41Var.s).apply();
+                es7.f(i).k(80, Long.valueOf(v41Var.s));
+                w41.a(i).f = false;
                 break;
             default:
-                k1a.I = null;
-                view.requestFocus();
+                k11.u(v41Var.getContext(), v41Var.y);
                 break;
         }
     }

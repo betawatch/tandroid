@@ -1,25 +1,27 @@
 // default package
 
-/* compiled from: r8-map-id-f62e236920763c998eb624a0ee24bec0d616b5d14d253ce5ce80e1d3a8d76c43 */
+/* compiled from: r8-map-id-a1fbd2bd6d1f506293aad2a8b3024b9d8b92e90e827b38a0958e3a1a37fff2c9 */
 /* loaded from: classes.dex */
-public final class ja0 {
-    public final String a;
-    public final long b;
-    public final long c;
+public final class ja0 extends v13 {
+    public final int a;
+    public final String b;
+    public final String c;
+    public final boolean d;
 
-    public ja0(long j, long j2, String str) {
-        this.a = str;
-        this.b = j;
-        this.c = j2;
+    public ja0(int i, String str, String str2, boolean z) {
+        this.a = i;
+        this.b = str;
+        this.c = str2;
+        this.d = z;
     }
 
     public final boolean equals(Object obj) {
         if (obj == this) {
             return true;
         }
-        if (obj instanceof ja0) {
-            ja0 ja0Var = (ja0) obj;
-            if (this.a.equals(ja0Var.a) && this.b == ja0Var.b && this.c == ja0Var.c) {
+        if (obj instanceof v13) {
+            ja0 ja0Var = (ja0) ((v13) obj);
+            if (this.a == ja0Var.a && this.b.equals(ja0Var.b) && this.c.equals(ja0Var.c) && this.d == ja0Var.d) {
                 return true;
             }
         }
@@ -27,18 +29,10 @@ public final class ja0 {
     }
 
     public final int hashCode() {
-        int hashCode = (this.a.hashCode() ^ 1000003) * 1000003;
-        long j = this.b;
-        long j2 = this.c;
-        return ((hashCode ^ ((int) ((j >>> 32) ^ j))) * 1000003) ^ ((int) ((j2 >>> 32) ^ j2));
+        return ((((((this.a ^ 1000003) * 1000003) ^ this.b.hashCode()) * 1000003) ^ this.c.hashCode()) * 1000003) ^ (this.d ? 1231 : 1237);
     }
 
     public final String toString() {
-        StringBuilder sb = new StringBuilder("InstallationTokenResult{token=");
-        sb.append(this.a);
-        sb.append(", tokenExpirationTimestamp=");
-        sb.append(this.b);
-        sb.append(", tokenCreationTimestamp=");
-        return rw6.q(sb, this.c, "}");
+        return "OperatingSystem{platform=" + this.a + ", version=" + this.b + ", buildVersion=" + this.c + ", jailbroken=" + this.d + "}";
     }
 }

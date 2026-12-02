@@ -1,34 +1,29 @@
 // default package
 
-import androidx.appcompat.widget.Toolbar;
-
-/* compiled from: r8-map-id-f62e236920763c998eb624a0ee24bec0d616b5d14d253ce5ce80e1d3a8d76c43 */
+/* compiled from: r8-map-id-a1fbd2bd6d1f506293aad2a8b3024b9d8b92e90e827b38a0958e3a1a37fff2c9 */
 /* loaded from: classes.dex */
-public final /* synthetic */ class j2c implements Runnable {
-    public final /* synthetic */ byte a;
-    public final /* synthetic */ Toolbar b;
-
-    public /* synthetic */ j2c(Toolbar toolbar, byte b) {
-        this.a = b;
-        this.b = toolbar;
+public enum j2c extends q2c {
+    public j2c() {
+        super("AfterDoctypeSystemIdentifier", 64);
     }
 
-    @Override // java.lang.Runnable
-    public final void run() {
-        byte b = this.a;
-        Toolbar toolbar = this.b;
-        switch (b) {
-            case 0:
-                l2c l2cVar = toolbar.f0;
-                n57 n57Var = l2cVar == null ? null : l2cVar.b;
-                if (n57Var != null) {
-                    n57Var.collapseActionView();
-                    break;
-                }
-                break;
-            default:
-                toolbar.m();
-                break;
+    @Override // q2c
+    public final void c(a0c a0cVar, jl1 jl1Var) {
+        char d = jl1Var.d();
+        if (d == '\t' || d == '\n' || d == '\f' || d == '\r' || d == ' ') {
+            return;
+        }
+        l0c l0cVar = q2c.a;
+        if (d == '>') {
+            a0cVar.j();
+            a0cVar.c = l0cVar;
+        } else if (d != 65535) {
+            a0cVar.m(this);
+            a0cVar.c = q2c.D0;
+        } else {
+            a0cVar.l(this);
+            a0cVar.j();
+            a0cVar.c = l0cVar;
         }
     }
 }

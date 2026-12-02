@@ -1,91 +1,112 @@
 // default package
 
-import org.telegram.tgnet.ConnectionsManager;
+import java.nio.ByteBuffer;
+import java.nio.ByteOrder;
 
-/* compiled from: r8-map-id-f62e236920763c998eb624a0ee24bec0d616b5d14d253ce5ce80e1d3a8d76c43 */
+/* compiled from: r8-map-id-a1fbd2bd6d1f506293aad2a8b3024b9d8b92e90e827b38a0958e3a1a37fff2c9 */
 /* loaded from: classes.dex */
-public abstract class bg0 {
-    protected final int currentAccount;
-    private k5 parentAccountInstance;
+public abstract class bg0 implements m30 {
+    public i30 b;
+    public i30 c;
+    public i30 d;
+    public i30 e;
+    public ByteBuffer f;
+    public ByteBuffer g;
+    public boolean h;
 
-    public bg0(int i) {
-        this.parentAccountInstance = k5.a(i);
-        this.currentAccount = i;
+    public bg0() {
+        ByteBuffer byteBuffer = m30.a;
+        this.f = byteBuffer;
+        this.g = byteBuffer;
+        i30 i30Var = i30.e;
+        this.d = i30Var;
+        this.e = i30Var;
+        this.b = i30Var;
+        this.c = i30Var;
     }
 
-    public final k5 getAccountInstance() {
-        return this.parentAccountInstance;
+    @Override // m30
+    public boolean a() {
+        return this.h && this.g == m30.a;
     }
 
-    public final fr getAppGlobalConfig() {
-        return getMessagesController().l4;
+    @Override // m30
+    public ByteBuffer b() {
+        ByteBuffer byteBuffer = this.g;
+        this.g = m30.a;
+        return byteBuffer;
     }
 
-    public final kb8 getColorPalette() {
-        return kb8.e(this.parentAccountInstance.a);
+    @Override // m30
+    public final void c(k30 k30Var) {
+        this.g = m30.a;
+        this.h = false;
+        this.b = this.d;
+        this.c = this.e;
+        i();
     }
 
-    public final ConnectionsManager getConnectionsManager() {
-        return ConnectionsManager.getInstance(this.parentAccountInstance.a);
+    @Override // m30
+    public final i30 e(i30 i30Var) {
+        this.d = i30Var;
+        this.e = h(i30Var);
+        return isActive() ? this.e : i30.e;
     }
 
-    public final pw2 getContactsController() {
-        return pw2.r(this.parentAccountInstance.a);
+    @Override // m30
+    public final void f() {
+        this.h = true;
+        j();
     }
 
-    public final sr3 getDownloadController() {
-        return sr3.q(this.parentAccountInstance.a);
+    public i30 h(i30 i30Var) {
+        if (i30Var.c == 2) {
+            return i30Var.a == -1 ? i30.e : i30Var;
+        }
+        throw new l30(i30Var);
     }
 
-    public final ud4 getFileLoader() {
-        return ud4.H(this.parentAccountInstance.a);
+    @Override // m30
+    public boolean isActive() {
+        return this.e != i30.e;
     }
 
-    public final ue4 getFileRefController() {
-        return ue4.n(this.parentAccountInstance.a);
+    public final ByteBuffer l(int i) {
+        if (this.f.capacity() < i) {
+            this.f = ByteBuffer.allocateDirect(i).order(ByteOrder.nativeOrder());
+        } else {
+            this.f.clear();
+        }
+        ByteBuffer byteBuffer = this.f;
+        this.g = byteBuffer;
+        return byteBuffer;
     }
 
-    public final og6 getLocationController() {
-        return og6.f(this.parentAccountInstance.a);
+    @Override // m30
+    public final void reset() {
+        ByteBuffer byteBuffer = m30.a;
+        this.g = byteBuffer;
+        this.h = false;
+        this.f = byteBuffer;
+        i30 i30Var = i30.e;
+        this.d = i30Var;
+        this.e = i30Var;
+        this.b = i30Var;
+        this.c = i30Var;
+        k();
     }
 
-    public final nv6 getMediaDataController() {
-        return nv6.d0(this.parentAccountInstance.a);
+    public void i() {
     }
 
-    public final y37 getMemberRequestsController() {
-        return y37.a(this.parentAccountInstance.a);
+    public void j() {
     }
 
-    public final fg7 getMessagesController() {
-        return fg7.s1(this.parentAccountInstance.a);
+    public void k() {
     }
 
-    public final vi7 getMessagesStorage() {
-        return vi7.a0(this.parentAccountInstance.a);
-    }
-
-    public final or7 getNotificationCenter() {
-        return or7.f(this.parentAccountInstance.a);
-    }
-
-    public final pt7 getNotificationsController() {
-        return pt7.n(this.parentAccountInstance.a);
-    }
-
-    public final r2a getSecretChatHelper() {
-        return r2a.i(this.parentAccountInstance.a);
-    }
-
-    public final oca getSendMessagesHelper() {
-        return oca.B(this.parentAccountInstance.a);
-    }
-
-    public final a7b getStatsController() {
-        return a7b.c(this.parentAccountInstance.a);
-    }
-
-    public final dgc getUserConfig() {
-        return dgc.h(this.parentAccountInstance.a);
+    @Override // m30
+    public long g(long j) {
+        return j;
     }
 }

@@ -1,233 +1,112 @@
 // default package
 
-/* compiled from: r8-map-id-f62e236920763c998eb624a0ee24bec0d616b5d14d253ce5ce80e1d3a8d76c43 */
-/* loaded from: classes.dex */
-public abstract class lqe {
-    public static final /* synthetic */ int a = 0;
+import java.io.IOException;
+import java.util.Arrays;
+import java.util.LinkedHashMap;
+import java.util.Map;
 
-    static {
-        if (wpe.e && wpe.d) {
-            int i = n2e.a;
+/* compiled from: r8-map-id-a1fbd2bd6d1f506293aad2a8b3024b9d8b92e90e827b38a0958e3a1a37fff2c9 */
+/* loaded from: classes.dex */
+public final class lqe extends are {
+    public final int a;
+    public final xud b;
+
+    public lqe(xud xudVar) {
+        xudVar.getClass();
+        this.b = xudVar;
+        vfc u = xudVar.entrySet().u();
+        int i = 0;
+        while (u.hasNext()) {
+            Map.Entry entry = (Map.Entry) u.next();
+            int a = ((are) entry.getKey()).a();
+            i = i < a ? a : i;
+            int a2 = ((are) entry.getValue()).a();
+            if (i < a2) {
+                i = a2;
+            }
+        }
+        int i2 = i + 1;
+        this.a = i2;
+        if (i2 > 8) {
+            throw new nm2("Exceeded cutoff limit for max depth of cbor value");
         }
     }
 
-    public static /* bridge */ /* synthetic */ int a(byte[] bArr, int i, int i2) {
-        int i3;
-        int i4 = i2 - i;
-        int i5 = bArr[i - 1];
-        if (i4 == 0) {
-            if (i5 <= -12) {
-                return i5;
-            }
-            return -1;
+    @Override // are
+    public final int a() {
+        return this.a;
+    }
+
+    @Override // java.lang.Comparable
+    public final int compareTo(Object obj) {
+        int compareTo;
+        are areVar = (are) obj;
+        int zza = areVar.zza();
+        int c = are.c((byte) -96);
+        if (c != zza) {
+            return c - areVar.zza();
         }
-        if (i4 == 1) {
-            int i6 = bArr[i];
-            if (i5 > -12 || i6 > -65) {
-                return -1;
-            }
-            i3 = i6 << 8;
-        } else {
-            if (i4 != 2) {
-                a95.g();
+        xud xudVar = ((lqe) areVar).b;
+        xud xudVar2 = this.b;
+        if (xudVar2.d.size() != xudVar.d.size()) {
+            return xudVar2.d.size() - xudVar.d.size();
+        }
+        vfc u = xudVar2.entrySet().u();
+        vfc u2 = xudVar.entrySet().u();
+        do {
+            if (!u.hasNext() && !u2.hasNext()) {
                 return 0;
             }
-            int i7 = bArr[i];
-            int i8 = bArr[i + 1];
-            if (i5 > -12 || i7 > -65 || i8 > -65) {
-                return -1;
+            Map.Entry entry = (Map.Entry) u.next();
+            Map.Entry entry2 = (Map.Entry) u2.next();
+            int compareTo2 = ((are) entry.getKey()).compareTo((are) entry2.getKey());
+            if (compareTo2 != 0) {
+                return compareTo2;
             }
-            i3 = i8 << 16;
-            i5 ^= i7 << 8;
-        }
-        return i5 ^ i3;
+            compareTo = ((are) entry.getValue()).compareTo((are) entry2.getValue());
+        } while (compareTo == 0);
+        return compareTo;
     }
 
-    /* JADX WARN: Code restructure failed: missing block: B:12:0x001f, code lost:
-    
-        return r11 + r0;
-     */
-    /*
-        Code decompiled incorrectly, please refer to instructions dump.
-    */
-    public static int b(String str, byte[] bArr, int i, int i2) {
-        int i3;
-        int i4;
-        int i5;
-        char charAt;
-        int length = str.length();
-        int i6 = 0;
-        while (true) {
-            i3 = i + i2;
-            if (i6 >= length || (i5 = i6 + i) >= i3 || (charAt = str.charAt(i6)) >= 128) {
-                break;
-            }
-            bArr[i5] = (byte) charAt;
-            i6++;
+    public final boolean equals(Object obj) {
+        if (this == obj) {
+            return true;
         }
-        int i7 = i + i6;
-        while (i6 < length) {
-            char charAt2 = str.charAt(i6);
-            if (charAt2 < 128 && i7 < i3) {
-                bArr[i7] = (byte) charAt2;
-                i7++;
-            } else if (charAt2 < 2048 && i7 <= i3 - 2) {
-                bArr[i7] = (byte) ((charAt2 >>> 6) | 960);
-                bArr[i7 + 1] = (byte) ((charAt2 & '?') | 128);
-                i7 += 2;
-            } else {
-                if ((charAt2 >= 55296 && charAt2 <= 57343) || i7 > i3 - 3) {
-                    if (i7 > i3 - 4) {
-                        if (charAt2 >= 55296 && charAt2 <= 57343 && ((i4 = i6 + 1) == str.length() || !Character.isSurrogatePair(charAt2, str.charAt(i4)))) {
-                            throw new gqe(i6, length);
-                        }
-                        u5d.m(charAt2, i7);
-                        return 0;
-                    }
-                    int i8 = i6 + 1;
-                    if (i8 != str.length()) {
-                        char charAt3 = str.charAt(i8);
-                        if (Character.isSurrogatePair(charAt2, charAt3)) {
-                            int i9 = i7 + 3;
-                            int codePoint = Character.toCodePoint(charAt2, charAt3);
-                            bArr[i7] = (byte) ((codePoint >>> 18) | or7.O3);
-                            bArr[i7 + 1] = (byte) (((codePoint >>> 12) & 63) | 128);
-                            bArr[i7 + 2] = (byte) (((codePoint >>> 6) & 63) | 128);
-                            i7 += 4;
-                            bArr[i9] = (byte) ((codePoint & 63) | 128);
-                            i6 = i8;
-                        } else {
-                            i6 = i8;
-                        }
-                    }
-                    throw new gqe(i6 - 1, length);
-                }
-                bArr[i7] = (byte) ((charAt2 >>> '\f') | 480);
-                bArr[i7 + 1] = (byte) (((charAt2 >>> 6) & 63) | 128);
-                bArr[i7 + 2] = (byte) ((charAt2 & '?') | 128);
-                i7 += 3;
-            }
-            i6++;
+        if (obj != null && lqe.class == obj.getClass()) {
+            return this.b.equals(((lqe) obj).b);
         }
-        return i7;
+        return false;
     }
 
-    public static int c(String str) {
-        int length = str.length();
-        int i = 0;
-        while (i < length && str.charAt(i) < 128) {
-            i++;
-        }
-        int i2 = length;
-        while (true) {
-            if (i >= length) {
-                break;
-            }
-            char charAt = str.charAt(i);
-            if (charAt < 2048) {
-                i2 += (127 - charAt) >>> 31;
-                i++;
-            } else {
-                int length2 = str.length();
-                int i3 = 0;
-                while (i < length2) {
-                    char charAt2 = str.charAt(i);
-                    if (charAt2 < 2048) {
-                        i3 += (127 - charAt2) >>> 31;
-                    } else {
-                        i3 += 2;
-                        if (charAt2 >= 55296 && charAt2 <= 57343) {
-                            if (Character.codePointAt(str, i) < 65536) {
-                                throw new gqe(i, length2);
-                            }
-                            i++;
-                        }
-                    }
-                    i++;
-                }
-                i2 += i3;
-            }
-        }
-        if (i2 >= length) {
-            return i2;
-        }
-        u5d.i(i2 + 4294967296L);
-        return 0;
+    public final int hashCode() {
+        return Arrays.hashCode(new Object[]{Integer.valueOf(are.c((byte) -96)), this.b});
     }
 
-    /* JADX WARN: Removed duplicated region for block: B:43:0x0074 A[ORIG_RETURN, RETURN] */
-    /* JADX WARN: Removed duplicated region for block: B:44:0x0070 A[ORIG_RETURN, RETURN] */
-    /*
-        Code decompiled incorrectly, please refer to instructions dump.
-    */
-    public static boolean d(int i, int i2, byte[] bArr) {
-        while (i < i2) {
-            if (bArr[i] < 0) {
-                while (i < i2) {
-                    int i3 = i + 1;
-                    int i4 = bArr[i];
-                    if (i4 >= 0) {
-                        i = i3;
-                    } else if (i4 < -32) {
-                        if (i3 >= i2) {
-                            return i4 == 0;
-                        }
-                        if (i4 < -62) {
-                            return false;
-                        }
-                        i += 2;
-                        if (bArr[i3] > 65471) {
-                            return false;
-                        }
-                    } else if (i4 < -16) {
-                        if (i3 >= i2 - 1) {
-                            i4 = a(bArr, i3, i2);
-                            if (i4 == 0) {
-                            }
-                        } else {
-                            int i5 = i + 2;
-                            char c = bArr[i3];
-                            if (c > 65471) {
-                                return false;
-                            }
-                            if (i4 == -32 && c < 65440) {
-                                return false;
-                            }
-                            if (i4 == -19 && c >= 65440) {
-                                return false;
-                            }
-                            i += 3;
-                            if (bArr[i5] > 65471) {
-                                return false;
-                            }
-                        }
-                    } else if (i3 >= i2 - 2) {
-                        i4 = a(bArr, i3, i2);
-                        if (i4 == 0) {
-                        }
-                    } else {
-                        int i6 = i + 2;
-                        int i7 = bArr[i3];
-                        if (i7 > -65) {
-                            return false;
-                        }
-                        if ((((i7 + or7.w1) + (i4 << 28)) >> 30) != 0) {
-                            return false;
-                        }
-                        int i8 = i + 3;
-                        if (bArr[i6] > 65471) {
-                            return false;
-                        }
-                        i += 4;
-                        if (bArr[i8] > 65471) {
-                            return false;
-                        }
-                    }
-                }
-                return true;
-            }
-            i++;
+    public final String toString() {
+        xud xudVar = this.b;
+        if (xudVar.isEmpty()) {
+            return "{}";
         }
-        return true;
+        LinkedHashMap linkedHashMap = new LinkedHashMap();
+        vfc u = xudVar.entrySet().u();
+        while (u.hasNext()) {
+            Map.Entry entry = (Map.Entry) u.next();
+            linkedHashMap.put(((are) entry.getKey()).toString().replace("\n", "\n  "), ((are) entry.getValue()).toString().replace("\n", "\n  "));
+        }
+        tnd tndVar = new tnd();
+        StringBuilder sb = new StringBuilder("{\n  ");
+        try {
+            qbf.a(sb, linkedHashMap.entrySet().iterator(), tndVar);
+            sb.append("\n}");
+            return sb.toString();
+        } catch (IOException e) {
+            b37.c(e);
+            return null;
+        }
+    }
+
+    @Override // are
+    public final int zza() {
+        return are.c((byte) -96);
     }
 }

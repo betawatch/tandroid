@@ -1,13 +1,19 @@
 // default package
 
-/* compiled from: r8-map-id-f62e236920763c998eb624a0ee24bec0d616b5d14d253ce5ce80e1d3a8d76c43 */
+/* compiled from: r8-map-id-a1fbd2bd6d1f506293aad2a8b3024b9d8b92e90e827b38a0958e3a1a37fff2c9 */
 /* loaded from: classes.dex */
-public final class w60 implements hv7 {
+public final class w60 implements xv7 {
     public static final w60 a = new w60();
-    public static final pc4 b = pc4.c("content");
 
-    @Override // t44
+    static {
+        ld4.c("clsId");
+    }
+
+    @Override // o54
     public final void a(Object obj, Object obj2) {
-        ((iv7) obj2).a(b, ((q90) ((x03) obj)).a);
+        if (obj != null) {
+            throw new ClassCastException();
+        }
+        throw null;
     }
 }

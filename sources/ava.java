@@ -1,81 +1,126 @@
 // default package
 
-import android.graphics.Color;
+import android.animation.ValueAnimator;
+import android.graphics.Path;
+import android.text.Layout;
+import android.view.View;
+import java.util.ArrayList;
+import java.util.List;
+import java.util.Stack;
 
-/* compiled from: r8-map-id-f62e236920763c998eb624a0ee24bec0d616b5d14d253ce5ce80e1d3a8d76c43 */
-/* loaded from: classes.dex */
-public final class ava {
-    public final String a;
-    public final int b;
-    public final Integer c;
-    public final Integer d;
-    public final float e;
-    public final boolean f;
-    public final boolean g;
-    public final boolean h;
-    public final boolean i;
-    public final int j;
+/* compiled from: r8-map-id-a1fbd2bd6d1f506293aad2a8b3024b9d8b92e90e827b38a0958e3a1a37fff2c9 */
+/* loaded from: classes2.dex */
+public class ava extends Path {
+    public final /* synthetic */ View a;
+    public final /* synthetic */ Layout b;
+    public final /* synthetic */ Stack c;
+    public final /* synthetic */ List d;
+    public final /* synthetic */ int e;
+    public final /* synthetic */ int f;
+    public final /* synthetic */ ArrayList g;
 
-    public ava(String str, int i, Integer num, Integer num2, float f, boolean z, boolean z2, boolean z3, boolean z4, int i2) {
-        this.a = str;
-        this.b = i;
-        this.c = num;
-        this.d = num2;
-        this.e = f;
-        this.f = z;
-        this.g = z2;
-        this.h = z3;
-        this.i = z4;
-        this.j = i2;
+    public ava(View view, Layout layout, Stack stack, List list, int i, int i2, ArrayList arrayList) {
+        this.a = view;
+        this.b = layout;
+        this.c = stack;
+        this.d = list;
+        this.e = i;
+        this.f = i2;
+        this.g = arrayList;
     }
 
-    public static int a(String str) {
-        boolean z;
-        try {
-            int parseInt = Integer.parseInt(str.trim());
-            switch (parseInt) {
-                case 1:
-                case 2:
-                case 3:
-                case 4:
-                case 5:
-                case 6:
-                case 7:
-                case 8:
-                case 9:
-                    z = true;
-                    break;
-                default:
-                    z = false;
-                    break;
+    /* JADX WARN: Removed duplicated region for block: B:23:0x004d  */
+    /* JADX WARN: Removed duplicated region for block: B:26:0x005f  */
+    /* JADX WARN: Removed duplicated region for block: B:30:0x00a6 A[LOOP:1: B:28:0x0099->B:30:0x00a6, LOOP_END] */
+    /* JADX WARN: Removed duplicated region for block: B:34:0x00b3  */
+    /* JADX WARN: Removed duplicated region for block: B:38:0x0062  */
+    /* JADX WARN: Removed duplicated region for block: B:8:0x0020  */
+    @Override // android.graphics.Path
+    /*
+        Code decompiled incorrectly, please refer to instructions dump.
+    */
+    public final void addRect(float f, float f2, float f3, float f4, Path.Direction direction) {
+        fva fvaVar;
+        ArrayList arrayList;
+        ValueAnimator valueAnimator;
+        int b;
+        Stack stack;
+        View view;
+        Stack stack2 = this.c;
+        int i = 0;
+        if (stack2 != null) {
+            short s = fva.A;
+            if (!stack2.isEmpty()) {
+                fvaVar = (fva) stack2.remove(0);
+                fvaVar.y = false;
+                arrayList = this.g;
+                if (arrayList != null) {
+                    float f5 = (f2 + f4) / 2.0f;
+                    while (true) {
+                        if (i >= arrayList.size()) {
+                            break;
+                        }
+                        x69 x69Var = (x69) arrayList.get(i);
+                        if (f5 >= x69Var.b && f5 <= x69Var.c) {
+                            fvaVar.y = true;
+                            break;
+                        }
+                        i++;
+                    }
+                }
+                fvaVar.n = -1.0f;
+                valueAnimator = fvaVar.r;
+                if (valueAnimator != null) {
+                    valueAnimator.cancel();
+                }
+                fvaVar.p = true;
+                int max = (int) Math.max(f, this.e);
+                int i2 = (int) f2;
+                int i3 = this.f;
+                fvaVar.setBounds(max, i2, (int) Math.min(f3, i3 > 0 ? 2.1474836E9f : i3), (int) f4);
+                fvaVar.i(this.b.getPaint().getColor());
+                fvaVar.t = fv3.c;
+                int width = fvaVar.getBounds().width() / ol.M(6.0f);
+                byte b2 = fva.B;
+                b = zze.b(width * b2, b2, fva.A);
+                stack = fvaVar.c;
+                fvaVar.d = b;
+                while (fvaVar.h.size() + stack.size() < b) {
+                    stack.push(new bva());
+                }
+                view = this.a;
+                if (view != null) {
+                    fvaVar.i = view;
+                }
+                this.d.add(fvaVar);
             }
-            if (z) {
-                return parseInt;
-            }
-        } catch (NumberFormatException unused) {
         }
-        pp1.s("Ignoring unknown alignment: ", str, "SsaStyle");
-        return -1;
-    }
-
-    public static boolean b(String str) {
-        try {
-            int parseInt = Integer.parseInt(str);
-            return parseInt == 1 || parseInt == -1;
-        } catch (NumberFormatException e) {
-            bld.g("SsaStyle", "Failed to parse boolean value: '" + str + "'", e);
-            return false;
+        fvaVar = new fva();
+        fvaVar.y = false;
+        arrayList = this.g;
+        if (arrayList != null) {
         }
-    }
-
-    public static Integer c(String str) {
-        try {
-            long parseLong = str.startsWith("&H") ? Long.parseLong(str.substring(2), 16) : Long.parseLong(str);
-            y1f.f(parseLong <= 4294967295L);
-            return Integer.valueOf(Color.argb(wve.b(((parseLong >> 24) & 255) ^ 255), wve.b(parseLong & 255), wve.b((parseLong >> 8) & 255), wve.b((parseLong >> 16) & 255)));
-        } catch (IllegalArgumentException e) {
-            bld.g("SsaStyle", "Failed to parse color expression: '" + str + "'", e);
-            return null;
+        fvaVar.n = -1.0f;
+        valueAnimator = fvaVar.r;
+        if (valueAnimator != null) {
         }
+        fvaVar.p = true;
+        int max2 = (int) Math.max(f, this.e);
+        int i22 = (int) f2;
+        int i32 = this.f;
+        fvaVar.setBounds(max2, i22, (int) Math.min(f3, i32 > 0 ? 2.1474836E9f : i32), (int) f4);
+        fvaVar.i(this.b.getPaint().getColor());
+        fvaVar.t = fv3.c;
+        int width2 = fvaVar.getBounds().width() / ol.M(6.0f);
+        byte b22 = fva.B;
+        b = zze.b(width2 * b22, b22, fva.A);
+        stack = fvaVar.c;
+        fvaVar.d = b;
+        while (fvaVar.h.size() + stack.size() < b) {
+        }
+        view = this.a;
+        if (view != null) {
+        }
+        this.d.add(fvaVar);
     }
 }

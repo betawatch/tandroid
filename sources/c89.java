@@ -1,56 +1,48 @@
 // default package
 
-import android.view.View;
-import android.widget.LinearLayout;
-import org.telegram.tgnet.TLObject;
+import android.os.Bundle;
 
-/* compiled from: r8-map-id-f62e236920763c998eb624a0ee24bec0d616b5d14d253ce5ce80e1d3a8d76c43 */
-/* loaded from: classes2.dex */
-public final class c89 extends LinearLayout {
-    public boolean a;
+/* compiled from: r8-map-id-a1fbd2bd6d1f506293aad2a8b3024b9d8b92e90e827b38a0958e3a1a37fff2c9 */
+/* loaded from: classes.dex */
+public abstract class c89 {
+    public static final String a;
 
-    @Override // android.widget.LinearLayout, android.view.View
-    public final void onMeasure(int i, int i2) {
-        int i3;
-        y79 y79Var = null;
-        if (this.a) {
-            i3 = 0;
-        } else {
-            i3 = 0;
-            for (int i4 = 0; i4 < getChildCount(); i4++) {
-                if (getChildAt(i4) instanceof g89) {
-                    y79Var = ((g89) getChildAt(i4)).e;
-                    if (y79Var.getAdapter().b() == y79Var.getChildCount()) {
-                        int childCount = y79Var.getChildCount();
-                        for (int i5 = 0; i5 < childCount; i5++) {
-                            y79Var.getChildAt(i5).measure(View.MeasureSpec.makeMeasureSpec(gl.M(1000.0f), 0), i2);
-                            if (y79Var.getChildAt(i5).getMeasuredWidth() > i3) {
-                                i3 = y79Var.getChildAt(i5).getMeasuredWidth();
-                            }
-                        }
-                        i3 += gl.M(16.0f);
-                    }
-                }
-            }
-        }
-        int size = View.MeasureSpec.getSize(i);
-        if (size < gl.M(240.0f)) {
-            size = gl.M(240.0f);
-        }
-        if (size > gl.M(280.0f)) {
-            size = gl.M(280.0f);
-        }
-        if (size < 0) {
-            size = 0;
-        }
-        if (i3 == 0 || i3 >= size) {
-            i3 = size;
-        }
-        if (y79Var != null) {
-            for (int i6 = 0; i6 < y79Var.getChildCount(); i6++) {
-                y79Var.getChildAt(i6).measure(View.MeasureSpec.makeMeasureSpec(i3, TLObject.FLAG_30), i2);
-            }
-        }
-        super.onMeasure(View.MeasureSpec.makeMeasureSpec(i3, TLObject.FLAG_30), i2);
+    static {
+        String str = hic.a;
+        a = "0";
     }
+
+    public static c89 a(Bundle bundle) {
+        String str = a;
+        int i = bundle.getInt(str, -1);
+        if (i == 0) {
+            String str2 = pj5.d;
+            w2f.f(bundle.getInt(str, -1) == 0);
+            return bundle.getBoolean(pj5.d, false) ? new pj5(bundle.getBoolean(pj5.e, false)) : new pj5();
+        }
+        if (i == 1) {
+            String str3 = ub8.c;
+            w2f.f(bundle.getInt(str, -1) == 1);
+            float f = bundle.getFloat(ub8.c, -1.0f);
+            return f == -1.0f ? new ub8() : new ub8(f);
+        }
+        if (i == 2) {
+            String str4 = y0b.d;
+            w2f.f(bundle.getInt(str, -1) == 2);
+            int i2 = bundle.getInt(y0b.d, 5);
+            float f2 = bundle.getFloat(y0b.e, -1.0f);
+            return f2 == -1.0f ? new y0b(i2) : new y0b(i2, f2);
+        }
+        if (i != 3) {
+            of6.i(dn9.k(i, "Unknown RatingType: "));
+            return null;
+        }
+        String str5 = hxb.d;
+        w2f.f(bundle.getInt(str, -1) == 3);
+        return bundle.getBoolean(hxb.d, false) ? new hxb(bundle.getBoolean(hxb.e, false)) : new hxb();
+    }
+
+    public abstract boolean b();
+
+    public abstract Bundle c();
 }

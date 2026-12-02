@@ -1,173 +1,101 @@
 // default package
 
-import j$.util.Objects;
-import java.util.HashMap;
-import org.telegram.messenger.support.LongSparseIntArray;
-import org.telegram.tgnet.TLRPC;
-import org.telegram.tgnet.tl.TL_chatlists;
+import android.graphics.Canvas;
+import android.graphics.ColorFilter;
+import android.graphics.Paint;
+import android.graphics.RectF;
+import android.graphics.drawable.Drawable;
 
-/* compiled from: r8-map-id-f62e236920763c998eb624a0ee24bec0d616b5d14d253ce5ce80e1d3a8d76c43 */
+/* compiled from: r8-map-id-a1fbd2bd6d1f506293aad2a8b3024b9d8b92e90e827b38a0958e3a1a37fff2c9 */
 /* loaded from: classes2.dex */
-public final class hl3 extends ja {
-    public final TLRPC.Dialog c;
-    public final TLRPC.RecentMeUrl d;
-    public final TLRPC.TL_contact e;
-    public final boolean f;
-    public final boolean g;
-    public final boolean h;
-    public final TL_chatlists.TL_chatlists_chatlistUpdates i;
-    public final int j;
-    public final int k;
-    public final String l;
-    public final TLRPC.Chat m;
-    public final TLRPC.User n;
+public final class hl3 extends Drawable {
+    public final /* synthetic */ byte a;
+    public Paint b;
+    public RectF c;
 
-    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
-    public hl3(jl3 jl3Var, int i, TLRPC.Dialog dialog) {
-        super(i, true);
-        LongSparseIntArray longSparseIntArray = jl3Var.Y;
-        this.c = dialog;
-        if (dialog != null) {
-            int i2 = longSparseIntArray.get(dialog.id, -1);
-            if (i2 >= 0) {
-                this.k = i2;
-            } else {
-                int i3 = jl3Var.X;
-                jl3Var.X = i3 + 1;
-                this.k = i3;
-                longSparseIntArray.put(dialog.id, i3);
-            }
-        } else if (i == 19) {
-            this.k = 5;
-        } else {
-            int i4 = jl3Var.X;
-            jl3Var.X = i4 + 1;
-            this.k = i4;
-        }
-        if (dialog != null) {
-            int i5 = jl3Var.h;
-            int i6 = jl3Var.G;
-            if (i5 == 7 || i5 == 8) {
-                lf7 lf7Var = fg7.s1(i6).N[jl3Var.h == 8 ? (char) 1 : (char) 0];
-                this.g = lf7Var != null && lf7Var.j.indexOfKey(dialog.id) >= 0;
-            } else {
-                this.g = dialog.pinned;
-            }
-            this.h = dialog.isFolder;
-            this.f = fg7.s1(i6).v2(dialog.id);
+    public hl3(byte b) {
+        this.a = b;
+        switch (b) {
+            case 2:
+                this.c = new RectF();
+                this.b = new Paint(1);
+                break;
         }
     }
 
-    public final int hashCode() {
-        return Objects.hash(this.c, this.m, this.d, this.e, this.l);
-    }
-
-    public hl3(jl3 jl3Var, String str) {
-        super(22, false);
-        HashMap hashMap = jl3Var.Z;
-        Integer num = (Integer) hashMap.get(str);
-        if (num != null) {
-            this.k = num.intValue();
-        } else {
-            int i = jl3Var.X;
-            jl3Var.X = i + 1;
-            this.k = i;
-            hashMap.put(str, Integer.valueOf(i));
-        }
-        this.l = str;
-    }
-
-    public hl3(jl3 jl3Var, TLRPC.User user) {
-        super(23, false);
-        this.n = user;
-        long j = user.id;
-        LongSparseIntArray longSparseIntArray = jl3Var.Y;
-        int i = longSparseIntArray.get(j, -1);
-        if (i >= 0) {
-            this.k = i;
-            return;
-        }
-        int i2 = jl3Var.X;
-        jl3Var.X = i2 + 1;
-        this.k = i2;
-        longSparseIntArray.put(user.id, i2);
-    }
-
-    public hl3(jl3 jl3Var, TLRPC.Chat chat) {
-        super(23, false);
-        this.m = chat;
-        long j = chat.id;
-        LongSparseIntArray longSparseIntArray = jl3Var.Y;
-        int i = longSparseIntArray.get(-j, -1);
-        if (i >= 0) {
-            this.k = i;
-            return;
-        }
-        int i2 = jl3Var.X;
-        jl3Var.X = i2 + 1;
-        this.k = i2;
-        longSparseIntArray.put(-chat.id, i2);
-    }
-
-    public hl3(jl3 jl3Var, TL_chatlists.TL_chatlists_chatlistUpdates tL_chatlists_chatlistUpdates) {
-        super(17, true);
-        this.i = tL_chatlists_chatlistUpdates;
-        int i = jl3Var.X;
-        jl3Var.X = i + 1;
-        this.k = i;
-    }
-
-    public hl3(jl3 jl3Var, TLRPC.RecentMeUrl recentMeUrl) {
-        super(4, true);
-        this.d = recentMeUrl;
-        int i = jl3Var.X;
-        jl3Var.X = i + 1;
-        this.k = i;
-    }
-
-    public hl3(jl3 jl3Var, int i) {
-        super(i, true);
-        this.j = i;
-        if (i == 10) {
-            this.k = 1;
-        } else {
-            if (i == 19) {
-                this.k = 5;
-                return;
-            }
-            int i2 = jl3Var.X;
-            jl3Var.X = i2 + 1;
-            this.k = i2;
+    @Override // android.graphics.drawable.Drawable
+    public final void draw(Canvas canvas) {
+        switch (this.a) {
+            case 0:
+                RectF rectF = this.c;
+                rectF.set(getBounds());
+                rectF.inset(0.0f, (rectF.height() - ol.M(28.0f)) / 2.0f);
+                canvas.drawRoundRect(rectF, ol.M(14.0f), ol.M(14.0f), this.b);
+                break;
+            case 1:
+                RectF rectF2 = this.c;
+                rectF2.set(0.0f, 0.0f, ol.M(30.0f), ol.M(30.0f));
+                canvas.drawRoundRect(rectF2, ol.O(8.0f), ol.O(8.0f), this.b);
+                break;
+            default:
+                RectF rectF3 = this.c;
+                rectF3.set(getBounds());
+                float height = rectF3.height() * 0.2f;
+                canvas.drawRoundRect(rectF3, height, height, this.b);
+                break;
         }
     }
 
-    public hl3(jl3 jl3Var, int i, int i2) {
-        super(5, true);
-        this.j = i;
-        int i3 = jl3Var.X;
-        jl3Var.X = i3 + 1;
-        this.k = i3;
+    @Override // android.graphics.drawable.Drawable
+    public final int getOpacity() {
+        switch (this.a) {
+            case 0:
+                return -2;
+            case 1:
+            default:
+                return -3;
+        }
     }
 
-    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
-    public hl3(jl3 jl3Var, TLRPC.TL_contact tL_contact) {
-        super(6, true);
-        LongSparseIntArray longSparseIntArray = jl3Var.Y;
-        this.e = tL_contact;
-        if (tL_contact != null) {
-            int i = longSparseIntArray.get(tL_contact.user_id, -1);
-            if (i > 0) {
-                this.k = i;
-                return;
-            }
-            int i2 = jl3Var.X;
-            jl3Var.X = i2 + 1;
-            this.k = i2;
-            longSparseIntArray.put(tL_contact.user_id, i2);
-            return;
+    @Override // android.graphics.drawable.Drawable
+    public final void setAlpha(int i) {
+        switch (this.a) {
+            case 0:
+                this.b.setAlpha(i);
+                break;
+            case 1:
+                this.b.setAlpha(i);
+                break;
+            default:
+                this.b.setAlpha(i);
+                break;
         }
-        int i3 = jl3Var.X;
-        jl3Var.X = i3 + 1;
-        this.k = i3;
+    }
+
+    @Override // android.graphics.drawable.Drawable
+    public final void setColorFilter(ColorFilter colorFilter) {
+        switch (this.a) {
+            case 0:
+            case 1:
+                break;
+            default:
+                this.b.setColorFilter(colorFilter);
+                break;
+        }
+    }
+
+    private final void a(ColorFilter colorFilter) {
+    }
+
+    private final void b(ColorFilter colorFilter) {
+    }
+
+    public hl3(int i) {
+        this.a = (byte) 1;
+        Paint paint = new Paint();
+        this.b = paint;
+        this.c = new RectF();
+        paint.setAlpha(45);
+        paint.setColor(i);
     }
 }

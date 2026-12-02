@@ -1,35 +1,70 @@
 // default package
 
-import android.content.Context;
+import android.animation.TimeAnimator;
+import android.animation.ValueAnimator;
 
-/* compiled from: r8-map-id-f62e236920763c998eb624a0ee24bec0d616b5d14d253ce5ce80e1d3a8d76c43 */
+/* compiled from: r8-map-id-a1fbd2bd6d1f506293aad2a8b3024b9d8b92e90e827b38a0958e3a1a37fff2c9 */
 /* loaded from: classes2.dex */
-public final class vva extends zy0 {
-    public ql3 O1;
+public final class vva extends TimeAnimator {
+    public int a;
+    public int b;
+    public ValueAnimator.AnimatorUpdateListener c;
+    public Float d;
+    public float[] e;
 
-    public vva(Context context) {
-        super(context, null, true, false, null);
-        G();
-        this.u1 = true;
-        this.t1 = true;
-        O0();
-        ub9 ub9Var = this.j1;
-        int i = this.s0;
-        ub9Var.setPadding(i, 0, i, 0);
-        this.j1.j(new wt7(this, (byte) 25));
-        this.j1.setOnItemClickListener(new l89(this, (byte) 10));
+    @Override // android.animation.ValueAnimator
+    public final void addUpdateListener(ValueAnimator.AnimatorUpdateListener animatorUpdateListener) {
+        this.c = animatorUpdateListener;
     }
 
-    @Override // zy0
-    public final tb9 B0(ub9 ub9Var) {
-        ql3 ql3Var = new ql3(ub9Var, getContext(), this.a, 0, true, this.H0);
-        this.O1 = ql3Var;
-        ql3Var.r = false;
-        return ql3Var;
+    @Override // android.animation.ValueAnimator, android.animation.Animator
+    public final void end() {
+        this.c = null;
+        super.end();
     }
 
-    @Override // zy0
-    public final CharSequence E0() {
-        return ue6.M0(2131745536, null);
+    @Override // android.animation.ValueAnimator
+    public final Object getAnimatedValue() {
+        return this.d;
+    }
+
+    @Override // android.animation.ValueAnimator
+    public final void setFloatValues(float[] fArr) {
+        super.setFloatValues(fArr);
+        this.e = fArr;
+    }
+
+    @Override // android.animation.TimeAnimator, android.animation.ValueAnimator, android.animation.Animator
+    public final void start() {
+        setTimeListener(new TimeAnimator.TimeListener() { // from class: uva
+            @Override // android.animation.TimeAnimator.TimeListener
+            public final void onTimeUpdate(TimeAnimator timeAnimator, long j, long j2) {
+                int i;
+                vva vvaVar = vva.this;
+                int i2 = vvaVar.a;
+                if (i2 <= 0 || (i = vvaVar.b) <= 0) {
+                    vvaVar.end();
+                    return;
+                }
+                int i3 = i2 - 1;
+                vvaVar.a = i3;
+                if (vvaVar.c != null) {
+                    float[] fArr = vvaVar.e;
+                    if (fArr == null || fArr.length != 2) {
+                        vvaVar.end();
+                        return;
+                    }
+                    float interpolation = vvaVar.getInterpolator().getInterpolation(1.0f - (i3 / i));
+                    float[] fArr2 = vvaVar.e;
+                    float f = fArr2[0];
+                    vvaVar.d = Float.valueOf(((fArr2[1] - f) * interpolation) + f);
+                    vvaVar.c.onAnimationUpdate(vvaVar);
+                }
+            }
+        });
+        int duration = (int) (getDuration() / ol.t);
+        this.a = duration;
+        this.b = duration;
+        super.start();
     }
 }

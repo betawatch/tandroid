@@ -1,29 +1,10 @@
 // default package
 
-import java.lang.ref.WeakReference;
+import java.util.Arrays;
+import java.util.HashSet;
 
-/* compiled from: r8-map-id-f62e236920763c998eb624a0ee24bec0d616b5d14d253ce5ce80e1d3a8d76c43 */
+/* compiled from: r8-map-id-a1fbd2bd6d1f506293aad2a8b3024b9d8b92e90e827b38a0958e3a1a37fff2c9 */
 /* loaded from: classes.dex */
 public abstract class oo {
-    public static final int a = -100;
-    public static final qs b = new qs(0);
-    public static final Object c = new Object();
-
-    public static void b(ap apVar) {
-        synchronized (c) {
-            qs qsVar = b;
-            qsVar.getClass();
-            ls lsVar = new ls(qsVar);
-            while (lsVar.hasNext()) {
-                oo ooVar = (oo) ((WeakReference) lsVar.next()).get();
-                if (ooVar == apVar || ooVar == null) {
-                    lsVar.remove();
-                }
-            }
-        }
-    }
-
-    public abstract void a();
-
-    public abstract boolean c(int i);
+    public static final HashSet a = new HashSet(Arrays.asList(u5d.a.O0()));
 }

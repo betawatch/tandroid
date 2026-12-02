@@ -1,64 +1,20 @@
 // default package
 
-import android.content.Context;
-import android.os.Bundle;
-import android.os.IBinder;
-import android.os.IInterface;
-import android.os.Looper;
+import com.google.android.gms.tasks.TaskCompletionSource;
 
-/* compiled from: r8-map-id-f62e236920763c998eb624a0ee24bec0d616b5d14d253ce5ce80e1d3a8d76c43 */
+/* compiled from: r8-map-id-a1fbd2bd6d1f506293aad2a8b3024b9d8b92e90e827b38a0958e3a1a37fff2c9 */
 /* loaded from: classes.dex */
-public final class sdd extends s25 {
-    public final opb F;
+public final class sdd extends upb {
+    public final /* synthetic */ tpb d;
 
-    public sdd(Context context, Looper looper, df4 df4Var, opb opbVar, z25 z25Var, a35 a35Var) {
-        super(or7.s4, df4Var, z25Var, a35Var, context, looper);
-        this.F = opbVar;
+    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
+    public sdd(tpb tpbVar, bb4[] bb4VarArr, boolean z, int i) {
+        super(bb4VarArr, z, i);
+        this.d = tpbVar;
     }
 
-    @Override // sg0
-    public final IInterface b(IBinder iBinder) {
-        if (iBinder == null) {
-            return null;
-        }
-        IInterface queryLocalInterface = iBinder.queryLocalInterface("com.google.android.gms.common.internal.service.IClientTelemetryService");
-        return queryLocalInterface instanceof kdd ? (kdd) queryLocalInterface : new kdd(iBinder, "com.google.android.gms.common.internal.service.IClientTelemetryService", (byte) 1);
-    }
-
-    @Override // sg0
-    public final ga4[] f() {
-        return lod.c;
-    }
-
-    @Override // sg0
-    public final Bundle h() {
-        opb opbVar = this.F;
-        opbVar.getClass();
-        Bundle bundle = new Bundle();
-        String str = opbVar.a;
-        if (str != null) {
-            bundle.putString("api", str);
-        }
-        return bundle;
-    }
-
-    @Override // sg0
-    public final int i() {
-        return 203400000;
-    }
-
-    @Override // sg0
-    public final String l() {
-        return "com.google.android.gms.common.internal.service.IClientTelemetryService";
-    }
-
-    @Override // sg0
-    public final String n() {
-        return "com.google.android.gms.common.telemetry.service.START";
-    }
-
-    @Override // sg0
-    public final boolean p() {
-        return true;
+    @Override // upb
+    public final void c(n35 n35Var, TaskCompletionSource taskCompletionSource) {
+        this.d.a.accept(n35Var, taskCompletionSource);
     }
 }

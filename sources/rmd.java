@@ -1,72 +1,92 @@
 // default package
 
-import android.os.Parcel;
-import android.os.RemoteException;
-import com.google.android.gms.tasks.TaskCompletionSource;
-import java.util.HashMap;
+import java.util.Arrays;
+import org.telegram.tgnet.ConnectionsManager;
 
-/* compiled from: r8-map-id-f62e236920763c998eb624a0ee24bec0d616b5d14d253ce5ce80e1d3a8d76c43 */
+/* compiled from: r8-map-id-a1fbd2bd6d1f506293aad2a8b3024b9d8b92e90e827b38a0958e3a1a37fff2c9 */
 /* loaded from: classes.dex */
-public final /* synthetic */ class rmd implements me9 {
-    public final /* synthetic */ byte a;
-    public final /* synthetic */ lpd b;
-    public final /* synthetic */ String c;
-    public final /* synthetic */ String d;
+public enum rmd {
+    b(-999),
+    /* JADX INFO: Fake field, exist only in values array */
+    EF18(-3),
+    /* JADX INFO: Fake field, exist only in values array */
+    EF27(-2),
+    /* JADX INFO: Fake field, exist only in values array */
+    EF36(-1),
+    /* JADX INFO: Fake field, exist only in values array */
+    EF44(0),
+    /* JADX INFO: Fake field, exist only in values array */
+    EF52(1),
+    /* JADX INFO: Fake field, exist only in values array */
+    EF60(2),
+    /* JADX INFO: Fake field, exist only in values array */
+    EF70(3),
+    /* JADX INFO: Fake field, exist only in values array */
+    EF83(4),
+    /* JADX INFO: Fake field, exist only in values array */
+    EF96(5),
+    /* JADX INFO: Fake field, exist only in values array */
+    EF109(6),
+    /* JADX INFO: Fake field, exist only in values array */
+    EF122(7),
+    /* JADX INFO: Fake field, exist only in values array */
+    EF133(8),
+    /* JADX INFO: Fake field, exist only in values array */
+    EF148(11),
+    /* JADX INFO: Fake field, exist only in values array */
+    EF163(12);
 
-    public /* synthetic */ rmd(lpd lpdVar, String str, String str2, byte b) {
-        this.a = b;
-        this.b = lpdVar;
-        this.c = str;
-        this.d = str2;
+    public static final aud c;
+    public final int a;
+
+    /* JADX WARN: Multi-variable type inference failed */
+    /* JADX WARN: Type inference failed for: r2v4, types: [int] */
+    /* JADX WARN: Type inference failed for: r2v8 */
+    /* JADX WARN: Type inference failed for: r2v9 */
+    static {
+        boolean z = false;
+        wp wpVar = new wp((byte) 19, z);
+        wpVar.c = new Object[8];
+        wpVar.b = 0;
+        rmd[] values = values();
+        int length = values.length;
+        for (?? r2 = z; r2 < length; r2++) {
+            rmd rmdVar = values[r2];
+            Integer valueOf = Integer.valueOf(rmdVar.a);
+            int i = wpVar.b + 1;
+            Object[] objArr = (Object[]) wpVar.c;
+            int length2 = objArr.length;
+            int i2 = i << 1;
+            if (i2 > length2) {
+                if (i2 > length2) {
+                    length2 = length2 + (length2 >> 1) + 1;
+                    length2 = length2 < i2 ? Integer.highestOneBit(i2 - 1) << 1 : length2;
+                    if (length2 < 0) {
+                        length2 = ConnectionsManager.DEFAULT_DATACENTER_ID;
+                    }
+                }
+                objArr = Arrays.copyOf(objArr, length2);
+                wpVar.c = objArr;
+            }
+            int i3 = wpVar.b;
+            int i4 = i3 << 1;
+            objArr[i4] = valueOf;
+            objArr[i4 + 1] = rmdVar;
+            wpVar.b = i3 + 1;
+        }
+        tqd tqdVar = (tqd) wpVar.d;
+        if (tqdVar != null) {
+            throw tqdVar.a();
+        }
+        aud c2 = aud.c(wpVar.b, (Object[]) wpVar.c, wpVar);
+        tqd tqdVar2 = (tqd) wpVar.d;
+        if (tqdVar2 != null) {
+            throw tqdVar2.a();
+        }
+        c = c2;
     }
 
-    @Override // me9
-    public final void accept(Object obj, Object obj2) {
-        switch (this.a) {
-            case 0:
-                lpd lpdVar = this.b;
-                String str = this.c;
-                String str2 = this.d;
-                trf trfVar = (trf) obj;
-                TaskCompletionSource taskCompletionSource = (TaskCompletionSource) obj2;
-                x1f.j("Not connected to device", lpdVar.G == 2);
-                jhd jhdVar = (jhd) trfVar.k();
-                Parcel R = jhdVar.R();
-                R.writeString(str);
-                R.writeString(str2);
-                int i = tqd.a;
-                R.writeInt(0);
-                jhdVar.W(R, 14);
-                synchronized (lpdVar.s) {
-                    if (lpdVar.p != null) {
-                        lpdVar.i(2477);
-                    }
-                    lpdVar.p = taskCompletionSource;
-                }
-                return;
-            default:
-                lpd lpdVar2 = this.b;
-                String str3 = this.c;
-                String str4 = this.d;
-                trf trfVar2 = (trf) obj;
-                TaskCompletionSource taskCompletionSource2 = (TaskCompletionSource) obj2;
-                HashMap hashMap = lpdVar2.C;
-                long incrementAndGet = lpdVar2.r.incrementAndGet();
-                x1f.j("Not connected to device", lpdVar2.G == 2);
-                try {
-                    hashMap.put(Long.valueOf(incrementAndGet), taskCompletionSource2);
-                    jhd jhdVar2 = (jhd) trfVar2.k();
-                    Parcel R2 = jhdVar2.R();
-                    R2.writeString(str3);
-                    R2.writeString(str4);
-                    R2.writeLong(incrementAndGet);
-                    jhdVar2.W(R2, 9);
-                    return;
-                } catch (RemoteException e) {
-                    hashMap.remove(Long.valueOf(incrementAndGet));
-                    taskCompletionSource2.setException(e);
-                    return;
-                }
-        }
+    rmd(int i) {
+        this.a = i;
     }
 }

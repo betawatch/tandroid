@@ -1,42 +1,73 @@
 // default package
 
-import android.content.Context;
-import android.view.MotionEvent;
-import org.telegram.ui.ActionBar.a;
+import android.graphics.Bitmap;
+import android.text.TextUtils;
+import org.telegram.ui.m;
+import org.telegram.ui.o;
 
-/* compiled from: r8-map-id-f62e236920763c998eb624a0ee24bec0d616b5d14d253ce5ce80e1d3a8d76c43 */
+/* compiled from: r8-map-id-a1fbd2bd6d1f506293aad2a8b3024b9d8b92e90e827b38a0958e3a1a37fff2c9 */
 /* loaded from: classes2.dex */
-public final class vy0 extends a {
-    public final /* synthetic */ wra I1;
-    public final /* synthetic */ zy0 J1;
+public class vy0 {
+    public boolean A;
+    public boolean B;
+    public boolean C;
+    public boolean D;
+    public String E;
+    public Bitmap F;
+    public boolean G;
+    public String H;
+    public float I;
+    public o J;
+    public us0 K;
+    public boolean L;
+    public x5d a;
+    public kw0 b;
+    public m c;
+    public Object d;
+    public boolean e;
+    public String f;
+    public int g;
+    public int h;
+    public int i;
+    public boolean j;
+    public float k = Float.MAX_VALUE;
+    public boolean l = true;
+    public Bitmap m;
+    public boolean n;
+    public boolean o;
+    public int p;
+    public int q;
+    public int r;
+    public int s;
+    public boolean t;
+    public boolean u;
+    public boolean v;
+    public wp w;
+    public String x;
+    public boolean y;
+    public boolean z;
 
-    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
-    public vy0(zy0 zy0Var, Context context, wra wraVar) {
-        super(context, null);
-        this.J1 = zy0Var;
-        this.I1 = wraVar;
-    }
-
-    @Override // org.telegram.ui.ActionBar.a, android.view.ViewGroup, android.view.View
-    public final boolean dispatchTouchEvent(MotionEvent motionEvent) {
-        zy0 zy0Var = this.J1;
-        if (zy0Var.B1 && zy0Var.C1) {
-            return false;
+    public final void a() {
+        try {
+            kw0 kw0Var = this.b;
+            if (kw0Var != null) {
+                kw0Var.destroy();
+                this.b = null;
+            }
+            o oVar = this.J;
+            if (oVar != null) {
+                oVar.p();
+            }
+        } catch (Exception e) {
+            ve4.g(e, true);
         }
-        return super.dispatchTouchEvent(motionEvent);
     }
 
-    @Override // android.view.View
-    public final void setAlpha(float f) {
-        if (getAlpha() != f) {
-            super.setAlpha(f);
-            this.I1.invalidate();
+    public String b() {
+        if (this.J != null) {
+            return TextUtils.isEmpty(this.E) ? pf6.M0(2131742470, null) : this.E;
         }
-    }
-
-    @Override // android.view.View
-    public final void setTag(Object obj) {
-        super.setTag(obj);
-        this.J1.Q0();
+        x5d x5dVar = this.a;
+        return x5dVar == null ? "" : x5dVar.g == 6 ? x5dVar.e : mhc.r(zg7.s1(x5dVar.a).X1(Long.valueOf(this.a.c)));
     }
 }

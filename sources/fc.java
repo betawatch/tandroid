@@ -1,28 +1,36 @@
 // default package
 
-/* compiled from: r8-map-id-f62e236920763c998eb624a0ee24bec0d616b5d14d253ce5ce80e1d3a8d76c43 */
-/* loaded from: classes2.dex */
-public final /* synthetic */ class fc implements Runnable {
-    public final /* synthetic */ byte a;
-    public final /* synthetic */ gc b;
+import android.graphics.Bitmap;
+import android.graphics.Canvas;
+import android.graphics.Matrix;
+import android.graphics.Shader;
 
-    public /* synthetic */ fc(gc gcVar, byte b) {
-        this.a = b;
-        this.b = gcVar;
+/* compiled from: r8-map-id-a1fbd2bd6d1f506293aad2a8b3024b9d8b92e90e827b38a0958e3a1a37fff2c9 */
+/* loaded from: classes3.dex */
+public final class fc extends ec {
+    public final dia n;
+
+    public fc() {
+        super("uniform shader shaderPattern;\nuniform shader shaderGradient;\nhalf4 main(float2 p) {\n    return half4(shaderGradient.eval(p).rgb * shaderPattern.eval(p).a, 1.0);\n}\n");
+        this.n = new dia(Shader.TileMode.CLAMP);
     }
 
-    @Override // java.lang.Runnable
-    public final void run() {
-        byte b = this.a;
-        gc gcVar = this.b;
-        switch (b) {
-            case 0:
-                gcVar.invalidateSelf();
-                break;
-            case 1:
-            default:
-                gcVar.a();
-                break;
+    @Override // f2d
+    public final void F(Canvas canvas, t1d t1dVar) {
+        boolean z;
+        c(t1dVar);
+        Bitmap a = t1dVar.a();
+        Matrix matrix = t1dVar.c;
+        boolean z2 = this.h;
+        Matrix matrix2 = this.f;
+        if (z2 && matrix2.equals(matrix)) {
+            z = false;
+        } else {
+            z = true;
+            this.h = true;
+            matrix2.set(matrix);
         }
+        b("shaderGradient", this.n, a, matrix, z);
+        a(canvas, t1dVar);
     }
 }

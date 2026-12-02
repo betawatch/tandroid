@@ -1,13 +1,15 @@
 // default package
 
-/* compiled from: r8-map-id-f62e236920763c998eb624a0ee24bec0d616b5d14d253ce5ce80e1d3a8d76c43 */
-/* loaded from: classes3.dex */
-public final class ws2 extends ys2 {
-    public boolean d;
+/* compiled from: r8-map-id-a1fbd2bd6d1f506293aad2a8b3024b9d8b92e90e827b38a0958e3a1a37fff2c9 */
+/* loaded from: classes.dex */
+public final class ws2 {
+    public final ph0 a;
+    public final us2 b;
+    public final vs2 c;
 
-    public final xs2 u(mt2 mt2Var) {
-        xs2 xs2Var = new xs2(this.a, s(), this.d);
-        q(mt2Var, xs2Var);
-        return xs2Var;
+    public ws2(ph0 ph0Var, us2 us2Var, vs2 vs2Var) {
+        this.a = ph0Var;
+        this.b = us2Var;
+        this.c = vs2Var;
     }
 }

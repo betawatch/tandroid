@@ -1,33 +1,43 @@
 // default package
 
-import java.util.AbstractMap;
-
-/* compiled from: r8-map-id-f62e236920763c998eb624a0ee24bec0d616b5d14d253ce5ce80e1d3a8d76c43 */
+/* compiled from: r8-map-id-a1fbd2bd6d1f506293aad2a8b3024b9d8b92e90e827b38a0958e3a1a37fff2c9 */
 /* loaded from: classes.dex */
-public final class xpd extends zmd {
-    public final /* synthetic */ bqd h;
+public final class xpd extends qid {
+    public final transient Object[] e;
 
-    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
-    public xpd(bqd bqdVar) {
+    public xpd(Object[] objArr) {
         super((byte) 1);
-        this.h = bqdVar;
+        this.e = objArr;
     }
 
-    @Override // java.util.List
-    public final /* synthetic */ Object get(int i) {
-        bqd bqdVar = this.h;
-        aff.a(i, bqdVar.r ? 1 : 0);
-        int i2 = i << 1;
-        Object[] objArr = bqdVar.n;
-        Object obj = objArr[i2];
-        obj.getClass();
-        Object obj2 = objArr[i2 + 1];
-        obj2.getClass();
-        return new AbstractMap.SimpleImmutableEntry(obj, obj2);
+    /* JADX WARN: Removed duplicated region for block: B:7:0x001b A[RETURN] */
+    /* JADX WARN: Removed duplicated region for block: B:9:0x001c A[RETURN] */
+    @Override // qid, java.util.Map
+    /*
+        Code decompiled incorrectly, please refer to instructions dump.
+    */
+    public final Object get(Object obj) {
+        Object obj2;
+        if (obj != null) {
+            Object[] objArr = this.e;
+            Object obj3 = objArr[0];
+            obj3.getClass();
+            if (obj3.equals(obj)) {
+                obj2 = objArr[1];
+                obj2.getClass();
+                if (obj2 != null) {
+                    return null;
+                }
+                return obj2;
+            }
+        }
+        obj2 = null;
+        if (obj2 != null) {
+        }
     }
 
-    @Override // java.util.AbstractCollection, java.util.Collection, java.util.List
+    @Override // java.util.Map
     public final int size() {
-        return this.h.r ? 1 : 0;
+        return 1;
     }
 }

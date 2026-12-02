@@ -1,84 +1,246 @@
 // default package
 
-import android.net.Uri;
-import android.text.TextUtils;
+import android.animation.ValueAnimator;
+import android.graphics.Rect;
+import android.view.MotionEvent;
 
-/* compiled from: r8-map-id-f62e236920763c998eb624a0ee24bec0d616b5d14d253ce5ce80e1d3a8d76c43 */
+/* compiled from: r8-map-id-a1fbd2bd6d1f506293aad2a8b3024b9d8b92e90e827b38a0958e3a1a37fff2c9 */
 /* loaded from: classes2.dex */
-public final /* synthetic */ class vl1 implements Runnable {
-    public final /* synthetic */ byte a;
-    public final /* synthetic */ ov1 b;
-    public final /* synthetic */ String c;
+public final class vl1 {
+    public mg0 a;
+    public float b;
+    public boolean c;
+    public float d;
+    public float e;
+    public long f;
+    public ValueAnimator g;
+    public Rect h;
+    public Rect i;
+    public Rect j;
+    public float k;
+    public float l;
+    public float m;
+    public tl1[] n;
 
-    public /* synthetic */ vl1(ov1 ov1Var, String str, byte b) {
-        this.a = b;
-        this.b = ov1Var;
-        this.c = str;
+    public final boolean a(int i, int i2, int i3) {
+        tl1 tl1Var;
+        Rect rect = this.i;
+        Rect rect2 = this.h;
+        tl1[] tl1VarArr = this.n;
+        if (i3 != 0) {
+            if (i3 == 1 && (tl1Var = tl1VarArr[0]) != null && tl1Var.a != 4) {
+                if (rect2.contains(i, i2) && tl1VarArr[0].a != 1) {
+                    tl1 tl1Var2 = new tl1(this, 1);
+                    tl1VarArr[1] = tl1Var2;
+                    tl1Var2.c = this.k;
+                    tl1Var2.b = i;
+                    tl1Var2.a();
+                    ValueAnimator valueAnimator = this.g;
+                    if (valueAnimator != null) {
+                        valueAnimator.cancel();
+                        return true;
+                    }
+                } else if (rect.contains(i, i2) && tl1VarArr[0].a != 2) {
+                    tl1 tl1Var3 = new tl1(this, 2);
+                    tl1VarArr[1] = tl1Var3;
+                    tl1Var3.d = this.l;
+                    tl1Var3.b = i;
+                    tl1Var3.a();
+                    ValueAnimator valueAnimator2 = this.g;
+                    if (valueAnimator2 != null) {
+                        valueAnimator2.cancel();
+                    }
+                }
+                return true;
+            }
+            return false;
+        }
+        if (rect2.contains(i, i2)) {
+            tl1 tl1Var4 = tl1VarArr[0];
+            if (tl1Var4 != null) {
+                tl1VarArr[1] = tl1Var4;
+            }
+            tl1 tl1Var5 = new tl1(this, 1);
+            tl1VarArr[0] = tl1Var5;
+            tl1Var5.c = this.k;
+            tl1Var5.b = i;
+            tl1Var5.a();
+            ValueAnimator valueAnimator3 = this.g;
+            if (valueAnimator3 != null) {
+                valueAnimator3.cancel();
+                return true;
+            }
+        } else if (rect.contains(i, i2)) {
+            tl1 tl1Var6 = tl1VarArr[0];
+            if (tl1Var6 != null) {
+                tl1VarArr[1] = tl1Var6;
+            }
+            tl1 tl1Var7 = new tl1(this, 2);
+            tl1VarArr[0] = tl1Var7;
+            tl1Var7.d = this.l;
+            tl1Var7.b = i;
+            tl1Var7.a();
+            ValueAnimator valueAnimator4 = this.g;
+            if (valueAnimator4 != null) {
+                valueAnimator4.cancel();
+                return true;
+            }
+        } else {
+            if (!this.j.contains(i, i2)) {
+                if (i2 < rect2.bottom && i2 > rect2.top) {
+                    this.c = true;
+                    this.d = i;
+                    this.e = i2;
+                    this.f = System.currentTimeMillis();
+                    ValueAnimator valueAnimator5 = this.g;
+                    if (valueAnimator5 != null) {
+                        if (valueAnimator5.isRunning()) {
+                            this.a.a(this.k, this.l, true);
+                        }
+                        this.g.cancel();
+                        return true;
+                    }
+                }
+                return false;
+            }
+            tl1 tl1Var8 = new tl1(this, 4);
+            tl1VarArr[0] = tl1Var8;
+            tl1Var8.d = this.l;
+            tl1Var8.c = this.k;
+            tl1Var8.b = i;
+            tl1Var8.a();
+            ValueAnimator valueAnimator6 = this.g;
+            if (valueAnimator6 != null) {
+                valueAnimator6.cancel();
+                return true;
+            }
+        }
+        return true;
     }
 
-    @Override // java.lang.Runnable
-    public final void run() {
-        switch (this.a) {
-            case 0:
-                ov1 ov1Var = this.b;
-                String str = this.c;
-                ov1Var.getClass();
-                if (str != null && str.length() != 0) {
-                    ov1Var.getMessagesController().M4(str, ov1Var.f);
-                    break;
-                } else {
-                    ov1Var.getSendMessagesHelper().q0(mca.b("/start", ov1Var.l6, null, null, null, false, null, null, null, true, 0, 0, null, false));
-                    break;
-                }
-                break;
-            case 1:
-                this.b.Ba(this.c);
-                break;
-            case 2:
-                this.b.V8(this.c);
-                break;
-            case 3:
-                this.b.sa(this.c, false);
-                break;
-            case 4:
-                ov1 ov1Var2 = this.b;
-                String str2 = this.c;
-                ov1Var2.getClass();
-                ov1Var2.presentFragment(new pzc(str2));
-                break;
-            case 5:
-                ov1 ov1Var3 = this.b;
-                String str3 = this.c;
-                String str4 = ov1Var3.getMessagesController().l4.P1.f;
-                if (TextUtils.isEmpty(str4)) {
-                    str4 = "https://tonviewer.com/";
-                } else if (!str4.endsWith("/")) {
-                    str4 = str4.concat("/");
-                }
-                y01.w(ov1Var3.getParentActivity(), str4 + Uri.encode(str3), false);
-                break;
-            case 6:
-                y01.u(this.b.getParentActivity(), "tel:".concat(this.c));
-                break;
-            case 7:
-                ov1 ov1Var4 = this.b;
-                gl.g(this.c);
-                p31.b0(ov1Var4).i(ue6.M0(2131747009, null)).j();
-                break;
-            case 8:
-                this.b.W8(this.c);
-                break;
-            case 9:
-                y01.u(this.b.getParentActivity(), "tel:".concat(this.c));
-                break;
-            case 10:
-                ov1 ov1Var5 = this.b;
-                gl.g(this.c);
-                p31.b0(ov1Var5).i(ue6.M0(2131747009, null)).j();
-                break;
-            default:
-                y01.u(this.b.getParentActivity(), "https://fragment.com/username/".concat(this.c));
-                break;
+    public final boolean b(int i, int i2) {
+        tl1 tl1Var;
+        boolean z;
+        if (this.c || (tl1Var = this.n[i2]) == null) {
+            return false;
         }
+        byte b = tl1Var.a;
+        float f = tl1Var.c;
+        float f2 = tl1Var.d;
+        int i3 = tl1Var.b;
+        if (b == 1) {
+            float f3 = f - ((i3 - i) / this.b);
+            this.k = f3;
+            if (f3 < 0.0f) {
+                this.k = 0.0f;
+                f3 = 0.0f;
+            }
+            float f4 = this.l;
+            float f5 = f4 - f3;
+            float f6 = this.m;
+            if (f5 < f6) {
+                this.k = f4 - f6;
+            }
+            z = true;
+        } else {
+            z = false;
+        }
+        if (b == 2) {
+            float f7 = f2 - ((i3 - i) / this.b);
+            this.l = f7;
+            if (f7 > 1.0f) {
+                this.l = 1.0f;
+                f7 = 1.0f;
+            }
+            float f8 = this.k;
+            float f9 = f7 - f8;
+            float f10 = this.m;
+            if (f9 < f10) {
+                this.l = f8 + f10;
+            }
+            z = true;
+        }
+        if (b == 4) {
+            float f11 = (i3 - i) / this.b;
+            float f12 = f - f11;
+            this.k = f12;
+            float f13 = f2 - f11;
+            this.l = f13;
+            if (f12 < 0.0f) {
+                this.k = 0.0f;
+                f13 = f2 - f;
+                this.l = f13;
+            }
+            if (f13 > 1.0f) {
+                this.l = 1.0f;
+                this.k = 1.0f - (f2 - f);
+            }
+            z = true;
+        }
+        if (z) {
+            this.a.A(true, false, false);
+        }
+        return true;
+    }
+
+    public final boolean c(int i, MotionEvent motionEvent) {
+        ValueAnimator valueAnimator;
+        ValueAnimator valueAnimator2;
+        float f;
+        float f2;
+        tl1[] tl1VarArr = this.n;
+        if (i != 0) {
+            tl1 tl1Var = tl1VarArr[1];
+            if (tl1Var != null && (valueAnimator = tl1Var.e) != null) {
+                valueAnimator.cancel();
+            }
+            tl1VarArr[1] = null;
+            return false;
+        }
+        if (!this.c) {
+            tl1 tl1Var2 = tl1VarArr[0];
+            if (tl1Var2 != null && (valueAnimator2 = tl1Var2.e) != null) {
+                valueAnimator2.cancel();
+            }
+            tl1VarArr[0] = null;
+            tl1 tl1Var3 = tl1VarArr[1];
+            if (tl1Var3 != null) {
+                tl1VarArr[0] = tl1Var3;
+                tl1VarArr[1] = null;
+            }
+            return false;
+        }
+        this.c = false;
+        float x = this.d - motionEvent.getX();
+        float y = this.e - motionEvent.getY();
+        if (motionEvent.getAction() == 1 && System.currentTimeMillis() - this.f < 300) {
+            if (Math.sqrt((y * y) + (x * x)) < ol.M(10.0f)) {
+                float f3 = (this.d - mg0.l1) / this.b;
+                float f4 = this.l;
+                float f5 = this.k;
+                float f6 = f4 - f5;
+                float f7 = f6 / 2.0f;
+                float f8 = f3 - f7;
+                float f9 = f3 + f7;
+                if (f8 < 0.0f) {
+                    f = f6;
+                    f2 = 0.0f;
+                } else {
+                    if (f9 > 1.0f) {
+                        f8 = 1.0f - f6;
+                        f = 1.0f;
+                    } else {
+                        f = f9;
+                    }
+                    f2 = f8;
+                }
+                this.g = ValueAnimator.ofFloat(0.0f, 1.0f);
+                this.a.a(f2, f, true);
+                this.g.addUpdateListener(new hm(this, f5, f2, f4, f, (byte) 1));
+                this.g.setInterpolator(mg0.D1);
+                this.g.start();
+            }
+        }
+        return true;
     }
 }

@@ -1,125 +1,278 @@
 // default package
 
-import java.io.IOException;
-import java.nio.charset.StandardCharsets;
-import java.util.TreeMap;
-
-/* compiled from: r8-map-id-f62e236920763c998eb624a0ee24bec0d616b5d14d253ce5ce80e1d3a8d76c43 */
+/* compiled from: r8-map-id-a1fbd2bd6d1f506293aad2a8b3024b9d8b92e90e827b38a0958e3a1a37fff2c9 */
 /* loaded from: classes.dex */
 public abstract class ycf {
-    /* JADX WARN: Multi-variable type inference failed */
-    /* JADX WARN: Type inference failed for: r6v0, types: [boolean] */
-    /* JADX WARN: Type inference failed for: r6v1, types: [int] */
-    /* JADX WARN: Type inference failed for: r6v6 */
-    public static final bqe a(qqe qqeVar) {
-        try {
-            djc d = qqeVar.d();
-            if (d == null) {
-                throw new yoe("Parser being asked to parse an empty input stream");
+    public static int a(byte[] bArr, int i, op6 op6Var) {
+        int f = f(bArr, i, op6Var);
+        int i2 = op6Var.b;
+        if (i2 < 0) {
+            h7d.n("CodedInputStream encountered an embedded string or message which claimed to have negative size.");
+            return 0;
+        }
+        if (i2 > bArr.length - f) {
+            h7d.n("While parsing a protocol message, the input ended unexpectedly in the middle of a field.  This could mean either that the input has been truncated or that an embedded message misreported its own length.");
+            return 0;
+        }
+        if (i2 == 0) {
+            op6Var.d = i6e.c;
+            return f;
+        }
+        op6Var.d = i6e.l(f, i2, bArr);
+        return f + i2;
+    }
+
+    public static int b(byte[] bArr, int i) {
+        return (bArr[i] & 255) | ((bArr[i + 1] & 255) << 8) | ((bArr[i + 2] & 255) << 16) | ((bArr[i + 3] & 255) << 24);
+    }
+
+    public static int c(jme jmeVar, int i, byte[] bArr, int i2, int i3, jee jeeVar, op6 op6Var) {
+        lde zze = jmeVar.zze();
+        jme jmeVar2 = jmeVar;
+        byte[] bArr2 = bArr;
+        int i4 = i3;
+        op6 op6Var2 = op6Var;
+        int k = k(zze, jmeVar2, bArr2, i2, i4, op6Var2);
+        jmeVar2.zzf(zze);
+        op6Var2.d = zze;
+        jeeVar.add(zze);
+        while (k < i4) {
+            op6 op6Var3 = op6Var2;
+            int i5 = i4;
+            int f = f(bArr2, k, op6Var3);
+            if (i != op6Var3.b) {
+                break;
             }
-            try {
-                byte b = d.b;
-                byte b2 = d.a;
-                ?? r6 = 0;
-                if (b2 == Byte.MIN_VALUE) {
-                    long a = qqeVar.a();
-                    if (a > 1000) {
-                        throw new yoe("Parser being asked to read a large CBOR array");
-                    }
-                    b(b, a);
-                    bqe[] bqeVarArr = new bqe[(int) a];
-                    while (((long) r6) < a) {
-                        bqeVarArr[r6] = a(qqeVar);
-                        r6++;
-                    }
-                    return new goe(hsd.B(bqeVarArr));
-                }
-                if (b2 != -96) {
-                    if (b2 == -64) {
-                        throw new yoe("Tags are currently unsupported");
-                    }
-                    if (b2 == -32) {
-                        return new loe(qqeVar.e());
-                    }
-                    if (b2 == 0 || b2 == 32) {
-                        long b3 = qqeVar.b();
-                        b(b, b3 > 0 ? b3 : ~b3);
-                        return new dpe(b3);
-                    }
-                    if (b2 == 64) {
-                        qqeVar.h((byte) 64);
-                        byte[] j = qqeVar.j();
-                        int length = j.length;
-                        b(b, length);
-                        return new moe(zke.o(length, j));
-                    }
-                    if (b2 != 96) {
-                        throw new yoe("Unidentifiable major type: " + ((b2 >> 5) & 7));
-                    }
-                    qqeVar.h((byte) 96);
-                    String str = new String(qqeVar.j(), StandardCharsets.UTF_8);
-                    b(b, str.length());
-                    return new qpe(str);
-                }
-                long c = qqeVar.c();
-                if (c > 1000) {
-                    throw new yoe("Parser being asked to read a large CBOR map");
-                }
-                b(b, c);
-                int i = (int) c;
-                qob[] qobVarArr = new qob[i];
-                bqe bqeVar = null;
-                int i2 = 0;
-                while (i2 < c) {
-                    bqe a2 = a(qqeVar);
-                    if (bqeVar != null && a2.compareTo(bqeVar) <= 0) {
-                        throw new zl2("Keys in CBOR Map not in strictly ascending natural order:\nPrevious key: " + bqeVar.toString() + "\nCurrent key: " + a2.toString());
-                    }
-                    qobVarArr[i2] = new qob(a2, a(qqeVar), r6, (byte) 17);
-                    i2++;
-                    bqeVar = a2;
-                }
-                TreeMap treeMap = new TreeMap();
-                for (int i3 = 0; i3 < i; i3++) {
-                    qob qobVar = qobVarArr[i3];
-                    if (treeMap.containsKey((bqe) qobVar.b)) {
-                        throw new zl2("Attempted to add duplicate key to canonical CBOR Map.");
-                    }
-                    treeMap.put((bqe) qobVar.b, (bqe) qobVar.c);
-                }
-                return new mpe(ytd.c(treeMap));
-            } catch (IOException | RuntimeException e) {
-                throw new yoe(e);
+            byte[] bArr3 = bArr2;
+            jme jmeVar3 = jmeVar2;
+            lde zze2 = jmeVar3.zze();
+            k = k(zze2, jmeVar3, bArr3, f, i5, op6Var3);
+            jmeVar2 = jmeVar3;
+            bArr2 = bArr3;
+            i4 = i5;
+            op6Var2 = op6Var3;
+            jmeVar2.zzf(zze2);
+            op6Var2.d = zze2;
+            jeeVar.add(zze2);
+        }
+        return k;
+    }
+
+    public static int d(byte[] bArr, int i, jee jeeVar, op6 op6Var) {
+        qde qdeVar = (qde) jeeVar;
+        int f = f(bArr, i, op6Var);
+        int i2 = op6Var.b + f;
+        while (f < i2) {
+            f = f(bArr, f, op6Var);
+            qdeVar.j(op6Var.b);
+        }
+        if (f == i2) {
+            return f;
+        }
+        h7d.n("While parsing a protocol message, the input ended unexpectedly in the middle of a field.  This could mean either that the input has been truncated or that an embedded message misreported its own length.");
+        return 0;
+    }
+
+    public static int e(int i, byte[] bArr, int i2, int i3, qpe qpeVar, op6 op6Var) {
+        if ((i >>> 3) == 0) {
+            h7d.n("Protocol message contained an invalid tag (zero).");
+            return 0;
+        }
+        int i4 = i & 7;
+        if (i4 == 0) {
+            int i5 = i(bArr, i2, op6Var);
+            qpeVar.c(i, Long.valueOf(op6Var.a));
+            return i5;
+        }
+        if (i4 == 1) {
+            qpeVar.c(i, Long.valueOf(l(i2, bArr)));
+            return i2 + 8;
+        }
+        if (i4 == 2) {
+            int f = f(bArr, i2, op6Var);
+            int i6 = op6Var.b;
+            if (i6 < 0) {
+                h7d.n("CodedInputStream encountered an embedded string or message which claimed to have negative size.");
+                return 0;
             }
-        } catch (IOException e2) {
-            throw new yoe(e2);
+            if (i6 > bArr.length - f) {
+                h7d.n("While parsing a protocol message, the input ended unexpectedly in the middle of a field.  This could mean either that the input has been truncated or that an embedded message misreported its own length.");
+                return 0;
+            }
+            if (i6 == 0) {
+                qpeVar.c(i, i6e.c);
+            } else {
+                qpeVar.c(i, i6e.l(f, i6, bArr));
+            }
+            return f + i6;
+        }
+        if (i4 != 3) {
+            if (i4 == 5) {
+                qpeVar.c(i, Integer.valueOf(b(bArr, i2)));
+                return i2 + 4;
+            }
+            h7d.n("Protocol message contained an invalid tag (zero).");
+            return 0;
+        }
+        int i7 = (i & (-8)) | 4;
+        qpe b = qpe.b();
+        int i8 = op6Var.c + 1;
+        op6Var.c = i8;
+        if (i8 >= 100) {
+            h7d.n("Protocol message had too many levels of nesting.  May be malicious.  Use setRecursionLimit() to increase the recursion depth limit.");
+            return 0;
+        }
+        int i9 = 0;
+        while (true) {
+            if (i2 >= i3) {
+                break;
+            }
+            int f2 = f(bArr, i2, op6Var);
+            int i10 = op6Var.b;
+            if (i10 == i7) {
+                i9 = i10;
+                i2 = f2;
+                break;
+            }
+            i2 = e(i10, bArr, f2, i3, b, op6Var);
+            i9 = i10;
+        }
+        op6Var.c--;
+        if (i2 > i3 || i9 != i7) {
+            h7d.n("Failed to parse the message.");
+            return 0;
+        }
+        qpeVar.c(i, b);
+        return i2;
+    }
+
+    public static int f(byte[] bArr, int i, op6 op6Var) {
+        int i2 = i + 1;
+        byte b = bArr[i];
+        if (b < 0) {
+            return g(b, bArr, i2, op6Var);
+        }
+        op6Var.b = b;
+        return i2;
+    }
+
+    public static int g(int i, byte[] bArr, int i2, op6 op6Var) {
+        byte b = bArr[i2];
+        int i3 = i2 + 1;
+        int i4 = i & es7.K1;
+        if (b >= 0) {
+            op6Var.b = i4 | (b << 7);
+            return i3;
+        }
+        int i5 = i4 | ((b & Byte.MAX_VALUE) << 7);
+        int i6 = i2 + 2;
+        byte b2 = bArr[i3];
+        if (b2 >= 0) {
+            op6Var.b = i5 | (b2 << 14);
+            return i6;
+        }
+        int i7 = i5 | ((b2 & Byte.MAX_VALUE) << 14);
+        int i8 = i2 + 3;
+        byte b3 = bArr[i6];
+        if (b3 >= 0) {
+            op6Var.b = i7 | (b3 << 21);
+            return i8;
+        }
+        int i9 = i7 | ((b3 & Byte.MAX_VALUE) << 21);
+        int i10 = i2 + 4;
+        byte b4 = bArr[i8];
+        if (b4 >= 0) {
+            op6Var.b = i9 | (b4 << 28);
+            return i10;
+        }
+        int i11 = i9 | ((b4 & Byte.MAX_VALUE) << 28);
+        while (true) {
+            int i12 = i10 + 1;
+            if (bArr[i10] >= 0) {
+                op6Var.b = i11;
+                return i12;
+            }
+            i10 = i12;
         }
     }
 
-    public static final void b(byte b, long j) {
-        switch (b) {
-            case 24:
-                if (j < 24) {
-                    throw new zl2(zo8.n(j, "Integer value ", " after add info could have been represented in 0 additional bytes, but used 1"));
-                }
-                return;
-            case 25:
-                if (j < 256) {
-                    throw new zl2(zo8.n(j, "Integer value ", " after add info could have been represented in 0-1 additional bytes, but used 2"));
-                }
-                return;
-            case 26:
-                if (j < 65536) {
-                    throw new zl2(zo8.n(j, "Integer value ", " after add info could have been represented in 0-2 additional bytes, but used 4"));
-                }
-                return;
-            case 27:
-                if (j < 4294967296L) {
-                    throw new zl2(zo8.n(j, "Integer value ", " after add info could have been represented in 0-4 additional bytes, but used 8"));
-                }
-                return;
-            default:
-                return;
+    public static int h(int i, byte[] bArr, int i2, int i3, jee jeeVar, op6 op6Var) {
+        qde qdeVar = (qde) jeeVar;
+        int f = f(bArr, i2, op6Var);
+        qdeVar.j(op6Var.b);
+        while (f < i3) {
+            int f2 = f(bArr, f, op6Var);
+            if (i != op6Var.b) {
+                break;
+            }
+            f = f(bArr, f2, op6Var);
+            qdeVar.j(op6Var.b);
         }
+        return f;
+    }
+
+    public static int i(byte[] bArr, int i, op6 op6Var) {
+        long j = bArr[i];
+        int i2 = i + 1;
+        if (j >= 0) {
+            op6Var.a = j;
+            return i2;
+        }
+        int i3 = i + 2;
+        byte b = bArr[i2];
+        long j2 = (j & 127) | ((b & Byte.MAX_VALUE) << 7);
+        int i4 = 7;
+        while (b < 0) {
+            int i5 = i3 + 1;
+            i4 += 7;
+            j2 |= (r10 & Byte.MAX_VALUE) << i4;
+            b = bArr[i3];
+            i3 = i5;
+        }
+        op6Var.a = j2;
+        return i3;
+    }
+
+    public static int j(Object obj, jme jmeVar, byte[] bArr, int i, int i2, int i3, op6 op6Var) {
+        tke tkeVar = (tke) jmeVar;
+        int i4 = op6Var.c + 1;
+        op6Var.c = i4;
+        if (i4 >= 100) {
+            h7d.n("Protocol message had too many levels of nesting.  May be malicious.  Use setRecursionLimit() to increase the recursion depth limit.");
+            return 0;
+        }
+        int o = tkeVar.o(obj, bArr, i, i2, i3, op6Var);
+        op6Var.c--;
+        op6Var.d = obj;
+        return o;
+    }
+
+    public static int k(Object obj, jme jmeVar, byte[] bArr, int i, int i2, op6 op6Var) {
+        int i3 = i + 1;
+        int i4 = bArr[i];
+        if (i4 < 0) {
+            i3 = g(i4, bArr, i3, op6Var);
+            i4 = op6Var.b;
+        }
+        int i5 = i3;
+        if (i4 < 0 || i4 > i2 - i5) {
+            h7d.n("While parsing a protocol message, the input ended unexpectedly in the middle of a field.  This could mean either that the input has been truncated or that an embedded message misreported its own length.");
+            return 0;
+        }
+        int i6 = op6Var.c + 1;
+        op6Var.c = i6;
+        if (i6 >= 100) {
+            h7d.n("Protocol message had too many levels of nesting.  May be malicious.  Use setRecursionLimit() to increase the recursion depth limit.");
+            return 0;
+        }
+        int i7 = i5 + i4;
+        jmeVar.a(obj, bArr, i5, i7, op6Var);
+        op6Var.c--;
+        op6Var.d = obj;
+        return i7;
+    }
+
+    public static long l(int i, byte[] bArr) {
+        return (bArr[i] & 255) | ((bArr[i + 1] & 255) << 8) | ((bArr[i + 2] & 255) << 16) | ((bArr[i + 3] & 255) << 24) | ((bArr[i + 4] & 255) << 32) | ((bArr[i + 5] & 255) << 40) | ((bArr[i + 6] & 255) << 48) | ((bArr[i + 7] & 255) << 56);
     }
 }

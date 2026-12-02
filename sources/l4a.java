@@ -1,64 +1,70 @@
 // default package
 
-import java.util.ArrayList;
-import java.util.HashSet;
-import java.util.concurrent.CountDownLatch;
+/* compiled from: r8-map-id-a1fbd2bd6d1f506293aad2a8b3024b9d8b92e90e827b38a0958e3a1a37fff2c9 */
+/* loaded from: classes.dex */
+public final class l4a {
+    public static final l4a c;
+    public static final l4a d;
+    public static final l4a e;
+    public static final l4a f;
+    public final long a;
+    public final long b;
 
-/* compiled from: r8-map-id-f62e236920763c998eb624a0ee24bec0d616b5d14d253ce5ce80e1d3a8d76c43 */
-/* loaded from: classes2.dex */
-public final /* synthetic */ class l4a implements Runnable {
-    public final /* synthetic */ byte a;
-    public final /* synthetic */ i6a b;
-
-    public /* synthetic */ l4a(i6a i6aVar, byte b) {
-        this.a = b;
-        this.b = i6aVar;
+    static {
+        l4a l4aVar = new l4a(0L, 0L);
+        c = l4aVar;
+        d = new l4a(Long.MAX_VALUE, Long.MAX_VALUE);
+        e = new l4a(Long.MAX_VALUE, 0L);
+        new l4a(0L, Long.MAX_VALUE);
+        f = l4aVar;
     }
 
-    @Override // java.lang.Runnable
-    public final void run() {
-        byte b = this.a;
-        i6a i6aVar = this.b;
-        switch (b) {
-            case 0:
-                i6aVar.getClass();
-                HashSet hashSet = rl5.a;
-                wx2 wx2Var = hq5.z().p;
-                if (((CountDownLatch) wx2Var.c) == null) {
-                    wx2Var.c = new CountDownLatch(1);
-                }
-                rl5.b = true;
-                rl5.e = false;
-                rl5.g = false;
-                gl.e3(new l4a(i6aVar, (byte) 2), 0L);
-                break;
-            case 1:
-                ArrayList arrayList = i6aVar.C1;
-                if (arrayList != null) {
-                    arrayList.clear();
-                }
-                ArrayList arrayList2 = i6aVar.D1;
-                if (arrayList2 != null) {
-                    arrayList2.clear();
-                }
-                ArrayList arrayList3 = i6aVar.F1;
-                if (arrayList3 != null) {
-                    arrayList3.clear();
-                }
-                i6aVar.r0.E(true);
-                break;
-            case 2:
-                i6aVar.W1.start();
-                break;
-            case 3:
-                i6aVar.B(true, true, true);
-                break;
-            default:
-                or7 e = or7.e();
-                l4a l4aVar = i6aVar.T1;
-                e.e.remove(l4aVar);
-                or7.e().d(l4aVar);
-                break;
+    public l4a(long j, long j2) {
+        w2f.f(j >= 0);
+        w2f.f(j2 >= 0);
+        this.a = j;
+        this.b = j2;
+    }
+
+    public final long a(long j, long j2, long j3) {
+        long j4 = this.a;
+        long j5 = this.b;
+        if (j4 == 0 && j5 == 0) {
+            return j;
         }
+        String str = hic.a;
+        long j6 = j - j4;
+        long j7 = (((j4 ^ j) > 0L ? 1 : ((j4 ^ j) == 0L ? 0 : -1)) >= 0) | (((j ^ j6) > 0L ? 1 : ((j ^ j6) == 0L ? 0 : -1)) >= 0) ? j6 : ((j6 >>> 63) ^ 1) + Long.MAX_VALUE;
+        if ((j7 == Long.MIN_VALUE && j6 != Long.MIN_VALUE) || (j7 == Long.MAX_VALUE && j6 != Long.MAX_VALUE)) {
+            j7 = Long.MIN_VALUE;
+        }
+        long a = hic.a(j, j5);
+        boolean z = j7 <= j2 && j2 <= a;
+        boolean z2 = j7 <= j3 && j3 <= a;
+        if (z) {
+            if (!z2 || Math.abs(j2 - j) <= Math.abs(j3 - j)) {
+                return j2;
+            }
+        } else if (!z2) {
+            return j7;
+        }
+        return j3;
+    }
+
+    public final boolean equals(Object obj) {
+        if (this == obj) {
+            return true;
+        }
+        if (obj != null && l4a.class == obj.getClass()) {
+            l4a l4aVar = (l4a) obj;
+            if (this.a == l4aVar.a && this.b == l4aVar.b) {
+                return true;
+            }
+        }
+        return false;
+    }
+
+    public final int hashCode() {
+        return (((int) this.a) * 31) + ((int) this.b);
     }
 }

@@ -1,119 +1,87 @@
 // default package
 
-import android.util.Log;
-import java.util.Collection;
-import java.util.Iterator;
-import java.util.Map;
-import org.telegram.tgnet.TLObject;
-
-/* compiled from: r8-map-id-f62e236920763c998eb624a0ee24bec0d616b5d14d253ce5ce80e1d3a8d76c43 */
+/* compiled from: r8-map-id-a1fbd2bd6d1f506293aad2a8b3024b9d8b92e90e827b38a0958e3a1a37fff2c9 */
 /* loaded from: classes.dex */
-public final class wea {
-    public static final double f = Math.random();
-    public static final /* synthetic */ int g = 0;
-    public final ik4 a;
-    public final rk4 b;
-    public final zfa c;
-    public final e64 d;
-    public final qy2 e;
+public final /* synthetic */ class wea implements tx4 {
+    public static final wea a;
+    private static final bea descriptor;
 
-    public wea(ik4 ik4Var, rk4 rk4Var, zfa zfaVar, e64 e64Var, qy2 qy2Var) {
-        ik4Var.getClass();
-        rk4Var.getClass();
-        zfaVar.getClass();
-        e64Var.getClass();
-        qy2Var.getClass();
-        this.a = ik4Var;
-        this.b = rk4Var;
-        this.c = zfaVar;
-        this.d = e64Var;
-        this.e = qy2Var;
+    static {
+        wea weaVar = new wea();
+        a = weaVar;
+        am8 am8Var = new am8("com.google.firebase.sessions.settings.SessionConfigs", weaVar, 5);
+        am8Var.j("sessionsEnabled", false);
+        am8Var.j("sessionSamplingRate", false);
+        am8Var.j("sessionTimeoutSeconds", false);
+        am8Var.j("cacheDurationSeconds", false);
+        am8Var.j("cacheUpdatedTimeSeconds", false);
+        descriptor = am8Var;
     }
 
-    /* JADX WARN: Code restructure failed: missing block: B:42:0x0079, code lost:
-    
-        if (r6.b(r0) == r5) goto L29;
-     */
-    /* JADX WARN: Code restructure failed: missing block: B:43:0x007b, code lost:
-    
-        return r5;
-     */
-    /* JADX WARN: Code restructure failed: missing block: B:47:0x0044, code lost:
-    
-        if (r7 != r5) goto L18;
-     */
-    /* JADX WARN: Removed duplicated region for block: B:38:0x0065  */
-    /* JADX WARN: Removed duplicated region for block: B:46:0x0039  */
-    /* JADX WARN: Removed duplicated region for block: B:8:0x0026  */
-    /*
-        Code decompiled incorrectly, please refer to instructions dump.
-    */
-    public final Object a(ey2 ey2Var) {
-        vea veaVar;
-        int i;
-        Collection values;
-        Iterator it;
-        if (ey2Var instanceof vea) {
-            veaVar = (vea) ey2Var;
-            int i2 = veaVar.c;
-            if ((i2 & TLObject.FLAG_31) != 0) {
-                veaVar.c = i2 - TLObject.FLAG_31;
-                Object obj = veaVar.a;
-                i = veaVar.c;
-                zfa zfaVar = this.c;
-                zy2 zy2Var = zy2.a;
-                if (i != 0) {
-                    m3f.b(obj);
-                    ml4 ml4Var = ml4.a;
-                    veaVar.c = 1;
-                    obj = ml4Var.b(veaVar);
-                } else {
-                    if (i != 1) {
-                        if (i != 2) {
-                            rmb.g("call to 'resume' before 'invoke' with coroutine");
-                            return null;
-                        }
-                        m3f.b(obj);
-                        Boolean b = zfaVar.a.b();
-                        if (!((b == null && (b = zfaVar.b.b()) == null) ? true : b.booleanValue())) {
-                            Log.d("FirebaseSessions", "Sessions SDK disabled through settings API. Events will not be sent.");
-                            return Boolean.FALSE;
-                        }
-                        if (f <= zfaVar.a()) {
-                            return Boolean.TRUE;
-                        }
-                        Log.d("FirebaseSessions", "Sessions SDK has dropped this session due to sampling.");
-                        return Boolean.FALSE;
-                    }
-                    m3f.b(obj);
+    @Override // tx4
+    public final d16[] a() {
+        d16 a2 = l1e.a(en0.a);
+        d16 a3 = l1e.a(wr3.a);
+        ev5 ev5Var = ev5.a;
+        return new d16[]{a2, a3, l1e.a(ev5Var), l1e.a(ev5Var), l1e.a(zl6.a)};
+    }
+
+    @Override // d16
+    public final void b(z30 z30Var, Object obj) {
+        yea yeaVar = (yea) obj;
+        yeaVar.getClass();
+        bea beaVar = descriptor;
+        z30 a2 = z30Var.a(beaVar);
+        a2.h(beaVar, 0, en0.a, yeaVar.a);
+        a2.h(beaVar, 1, wr3.a, yeaVar.b);
+        ev5 ev5Var = ev5.a;
+        a2.h(beaVar, 2, ev5Var, yeaVar.c);
+        a2.h(beaVar, 3, ev5Var, yeaVar.d);
+        a2.h(beaVar, 4, zl6.a, yeaVar.e);
+        a2.l(beaVar);
+    }
+
+    @Override // d16
+    public final Object c(qrf qrfVar) {
+        bea beaVar = descriptor;
+        qrf a2 = qrfVar.a(beaVar);
+        int i = 0;
+        Boolean bool = null;
+        Double d = null;
+        Integer num = null;
+        Integer num2 = null;
+        Long l = null;
+        boolean z = true;
+        while (z) {
+            int b = a2.b(beaVar);
+            if (b == -1) {
+                z = false;
+            } else if (b == 0) {
+                bool = (Boolean) a2.j(beaVar, 0, en0.a, bool);
+                i |= 1;
+            } else if (b == 1) {
+                d = (Double) a2.j(beaVar, 1, wr3.a, d);
+                i |= 2;
+            } else if (b == 2) {
+                num = (Integer) a2.j(beaVar, 2, ev5.a, num);
+                i |= 4;
+            } else if (b == 3) {
+                num2 = (Integer) a2.j(beaVar, 3, ev5.a, num2);
+                i |= 8;
+            } else {
+                if (b != 4) {
+                    throw new u06(b);
                 }
-                values = ((Map) obj).values();
-                if ((values instanceof Collection) || !values.isEmpty()) {
-                    it = values.iterator();
-                    while (it.hasNext()) {
-                        if (((xz2) it.next()).a.a()) {
-                            veaVar.c = 2;
-                        }
-                    }
-                }
-                Log.d("FirebaseSessions", "Sessions SDK disabled through data collection. Events will not be sent.");
-                return Boolean.FALSE;
+                l = (Long) a2.j(beaVar, 4, zl6.a, l);
+                i |= 16;
             }
         }
-        veaVar = new vea(this, ey2Var);
-        Object obj2 = veaVar.a;
-        i = veaVar.c;
-        zfa zfaVar2 = this.c;
-        zy2 zy2Var2 = zy2.a;
-        if (i != 0) {
-        }
-        values = ((Map) obj2).values();
-        if (values instanceof Collection) {
-        }
-        it = values.iterator();
-        while (it.hasNext()) {
-        }
-        Log.d("FirebaseSessions", "Sessions SDK disabled through data collection. Events will not be sent.");
-        return Boolean.FALSE;
+        a2.o(beaVar);
+        return new yea(i, bool, d, num, num2, l);
+    }
+
+    @Override // d16
+    public final bea d() {
+        return descriptor;
     }
 }

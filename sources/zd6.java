@@ -1,30 +1,40 @@
 // default package
 
-import android.content.Context;
-import android.view.View;
-import android.widget.FrameLayout;
-import org.telegram.tgnet.TLObject;
-import org.telegram.ui.Components.RadialProgressView;
+import android.provider.Settings;
+import org.telegram.ui.LaunchActivity;
 
-/* compiled from: r8-map-id-f62e236920763c998eb624a0ee24bec0d616b5d14d253ce5ce80e1d3a8d76c43 */
-/* loaded from: classes2.dex */
-public final class zd6 extends FrameLayout {
-    public final int a;
+/* compiled from: r8-map-id-a1fbd2bd6d1f506293aad2a8b3024b9d8b92e90e827b38a0958e3a1a37fff2c9 */
+/* loaded from: classes3.dex */
+public final /* synthetic */ class zd6 implements Runnable {
+    public final /* synthetic */ byte a;
+    public final /* synthetic */ be6 b;
 
-    public zd6(Context context, int i, int i2) {
-        super(context);
-        this.a = i2;
-        RadialProgressView radialProgressView = new RadialProgressView(context, null);
-        radialProgressView.setSize(i);
-        addView(radialProgressView, vxe.e(-2, -2, 17));
+    public /* synthetic */ zd6(be6 be6Var, byte b) {
+        this.a = b;
+        this.b = be6Var;
     }
 
-    @Override // android.widget.FrameLayout, android.view.View
-    public final void onMeasure(int i, int i2) {
-        super.onMeasure(View.MeasureSpec.makeMeasureSpec(View.MeasureSpec.getSize(i), TLObject.FLAG_30), View.MeasureSpec.makeMeasureSpec(this.a, TLObject.FLAG_30));
-    }
-
-    public zd6(Context context) {
-        this(context, gl.M(40.0f), gl.M(54.0f));
+    @Override // java.lang.Runnable
+    public final void run() {
+        sj8 sj8Var;
+        LaunchActivity launchActivity;
+        byte b = this.a;
+        be6 be6Var = this.b;
+        switch (b) {
+            case 0:
+                sj8 sj8Var2 = be6Var.a;
+                if (sj8Var2 != null) {
+                    sj8Var2.e();
+                    break;
+                }
+                break;
+            default:
+                hib hibVar = be6Var.c;
+                if (hibVar != null && be6Var.N() && (sj8Var = be6Var.a) != null && sj8Var.c == 0 && (launchActivity = LaunchActivity.H1) != null && Settings.canDrawOverlays(launchActivity)) {
+                    hibVar.S();
+                    break;
+                }
+                break;
+        }
     }
 }

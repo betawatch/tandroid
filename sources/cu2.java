@@ -1,50 +1,27 @@
 // default package
 
-import j$.util.concurrent.ConcurrentHashMap;
-import org.telegram.messenger.MediaController;
-import org.telegram.tgnet.ConnectionsManager;
+import java.util.Set;
 
-/* compiled from: r8-map-id-f62e236920763c998eb624a0ee24bec0d616b5d14d253ce5ce80e1d3a8d76c43 */
-/* loaded from: classes.dex */
-public final /* synthetic */ class cu2 implements Runnable {
-    public final /* synthetic */ byte a;
-    public final /* synthetic */ int b;
-    public final /* synthetic */ int c;
+/* compiled from: r8-map-id-a1fbd2bd6d1f506293aad2a8b3024b9d8b92e90e827b38a0958e3a1a37fff2c9 */
+/* loaded from: classes3.dex */
+public final class cu2 extends qt2 {
+    public Object d;
 
-    public /* synthetic */ cu2(int i, int i2, byte b) {
-        this.a = b;
-        this.b = i;
-        this.c = i2;
+    public final du2 u(eu2 eu2Var) {
+        du2 du2Var = new du2(s(), (Set) this.d, this.a);
+        q(eu2Var, du2Var);
+        return du2Var;
     }
 
-    @Override // java.lang.Runnable
-    public final void run() {
-        byte b = this.a;
-        int i = this.c;
-        int i2 = this.b;
-        switch (b) {
-            case 0:
-                ConnectionsManager.lambda$onConnectionStateChanged$15(i2, i);
-                break;
-            case 1:
-                ConnectionsManager.lambda$onRequestNewServerIpAndPort$18(i2, i);
-                break;
-            case 2:
-                ConnectionsManager.getInstance(i2).cancelRequest(i, true);
-                break;
-            case 3:
-                ConnectionsManager.getInstance(i2).cancelRequest(i, true);
-                break;
-            case 4:
-                ConnectionsManager.getInstance(i2).cancelRequest(i, true);
-                break;
-            case 5:
-                ConcurrentHashMap concurrentHashMap = MediaController.W1;
-                or7.f(i2).k(or7.m2, Integer.valueOf(i));
-                break;
-            default:
-                ConnectionsManager.getInstance(i2).cancelRequest(i, true);
-                break;
-        }
+    public final fu2 v(eu2 eu2Var) {
+        fu2 fu2Var = new fu2(this.a, s(), (String) this.d);
+        q(eu2Var, fu2Var);
+        return fu2Var;
+    }
+
+    public final gu2 w(eu2 eu2Var) {
+        gu2 gu2Var = new gu2(s(), (Set) this.d, this.a);
+        q(eu2Var, gu2Var);
+        return gu2Var;
     }
 }

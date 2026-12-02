@@ -1,50 +1,36 @@
 // default package
 
-import android.os.Parcel;
-import android.os.Parcelable;
-import j$.util.Objects;
-import java.util.Arrays;
+import android.os.Message;
+import android.util.Log;
+import android.util.Pair;
+import com.google.android.gms.common.api.Status;
+import com.google.android.gms.common.api.internal.BasePendingResult;
 
-/* compiled from: r8-map-id-f62e236920763c998eb624a0ee24bec0d616b5d14d253ce5ce80e1d3a8d76c43 */
+/* compiled from: r8-map-id-a1fbd2bd6d1f506293aad2a8b3024b9d8b92e90e827b38a0958e3a1a37fff2c9 */
 /* loaded from: classes.dex */
-public final class qh0 extends c4 {
-    public static final Parcelable.Creator<qh0> CREATOR = new lbd((byte) 21);
-    public final boolean a;
-    public final byte[] b;
-    public final String c;
-
-    public qh0(boolean z, byte[] bArr, String str) {
-        if (z) {
-            x1f.h(bArr);
-            x1f.h(str);
+public final class qh0 extends le9 {
+    @Override // android.os.Handler
+    public final void handleMessage(Message message) {
+        int i = message.what;
+        if (i != 1) {
+            if (i == 2) {
+                ((BasePendingResult) message.obj).e(Status.n);
+                return;
+            }
+            StringBuilder sb = new StringBuilder(String.valueOf(i).length() + 34);
+            sb.append("Don't know how to handle message: ");
+            sb.append(i);
+            Log.wtf("BasePendingResult", sb.toString(), new Exception());
+            return;
         }
-        this.a = z;
-        this.b = bArr;
-        this.c = str;
-    }
-
-    public final boolean equals(Object obj) {
-        if (this == obj) {
-            return true;
+        Pair pair = (Pair) message.obj;
+        tgf tgfVar = (tgf) pair.first;
+        tj9 tj9Var = (tj9) pair.second;
+        try {
+            tgfVar.a(tj9Var);
+        } catch (RuntimeException e) {
+            BasePendingResult.m(tj9Var);
+            throw e;
         }
-        if (!(obj instanceof qh0)) {
-            return false;
-        }
-        qh0 qh0Var = (qh0) obj;
-        return this.a == qh0Var.a && Arrays.equals(this.b, qh0Var.b) && Objects.equals(this.c, qh0Var.c);
-    }
-
-    public final int hashCode() {
-        return Arrays.hashCode(this.b) + (Objects.hash(Boolean.valueOf(this.a), this.c) * 31);
-    }
-
-    @Override // android.os.Parcelable
-    public final void writeToParcel(Parcel parcel, int i) {
-        int r = y3f.r(parcel, 20293);
-        y3f.q(parcel, 1, 4);
-        parcel.writeInt(this.a ? 1 : 0);
-        y3f.c(parcel, 2, this.b);
-        y3f.l(parcel, 3, this.c);
-        y3f.s(parcel, r);
     }
 }

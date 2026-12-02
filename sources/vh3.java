@@ -1,31 +1,43 @@
 // default package
 
-/* compiled from: r8-map-id-f62e236920763c998eb624a0ee24bec0d616b5d14d253ce5ce80e1d3a8d76c43 */
-/* loaded from: classes2.dex */
-public final /* synthetic */ class vh3 implements oi7 {
-    public final /* synthetic */ byte a;
-    public final /* synthetic */ yk3 b;
+import java.util.ArrayList;
+import org.telegram.tgnet.TLRPC;
 
-    public /* synthetic */ vh3(yk3 yk3Var, byte b) {
-        this.a = b;
-        this.b = yk3Var;
+/* compiled from: r8-map-id-a1fbd2bd6d1f506293aad2a8b3024b9d8b92e90e827b38a0958e3a1a37fff2c9 */
+/* loaded from: classes2.dex */
+public final /* synthetic */ class vh3 implements ll3, iw2 {
+    public final /* synthetic */ zh3 a;
+
+    public /* synthetic */ vh3(zh3 zh3Var) {
+        this.a = zh3Var;
     }
 
-    @Override // oi7
-    public final void a(int i) {
-        byte b = this.a;
-        yk3 yk3Var = this.b;
-        switch (b) {
-            case 0:
-                yk3Var.W1 = i != 0;
-                fg7.f1().edit().putBoolean("askAboutContacts", yk3Var.W1).apply();
-                yk3Var.C2(false);
-                break;
-            default:
-                yk3Var.W1 = i != 0;
-                fg7.f1().edit().putBoolean("askAboutContacts", yk3Var.W1).commit();
-                yk3Var.C2(false);
-                break;
+    @Override // ll3
+    public final boolean F() {
+        return false;
+    }
+
+    @Override // iw2
+    public final void b(TLRPC.User user) {
+        this.a.q0(user);
+    }
+
+    @Override // ll3
+    public final boolean r(rl3 rl3Var, ArrayList arrayList, CharSequence charSequence, boolean z, boolean z2, int i, int i2, r5c r5cVar) {
+        if (arrayList.isEmpty()) {
+            return true;
         }
+        long j = ((oj7) arrayList.get(0)).a;
+        if (!uh3.D(j)) {
+            return true;
+        }
+        zh3 zh3Var = this.a;
+        zh3Var.q0(zh3Var.getMessagesController().X1(Long.valueOf(j)));
+        return true;
+    }
+
+    @Override // ll3
+    public final boolean t(rl3 rl3Var) {
+        return false;
     }
 }

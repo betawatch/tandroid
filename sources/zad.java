@@ -1,23 +1,43 @@
 // default package
 
-import android.os.Bundle;
-import android.os.Parcel;
-import android.os.Parcelable;
-
-/* compiled from: r8-map-id-f62e236920763c998eb624a0ee24bec0d616b5d14d253ce5ce80e1d3a8d76c43 */
+/* compiled from: r8-map-id-a1fbd2bd6d1f506293aad2a8b3024b9d8b92e90e827b38a0958e3a1a37fff2c9 */
 /* loaded from: classes.dex */
-public abstract class zad extends dad {
-    @Override // dad
-    public final boolean a(int i, Parcel parcel, Parcel parcel2, int i2) {
-        if (i != 2) {
-            return false;
+public final class zad implements dbd {
+    public static final Object c = new Object();
+    public volatile abd a;
+    public volatile Object b;
+
+    /* JADX WARN: Multi-variable type inference failed */
+    public static zad b(abd abdVar) {
+        if (abdVar instanceof zad) {
+            return (zad) abdVar;
         }
-        Parcelable.Creator creator = Bundle.CREATOR;
-        Bundle bundle = (Bundle) iad.a(parcel);
-        iad.b(parcel);
-        b(bundle);
-        return true;
+        zad zadVar = new zad();
+        zadVar.b = c;
+        zadVar.a = abdVar;
+        return zadVar;
     }
 
-    public abstract void b(Bundle bundle);
+    @Override // ebd
+    public final Object a() {
+        Object obj;
+        Object obj2 = this.b;
+        Object obj3 = c;
+        if (obj2 != obj3) {
+            return obj2;
+        }
+        synchronized (this) {
+            obj = this.b;
+            if (obj == obj3) {
+                obj = this.a.a();
+                Object obj4 = this.b;
+                if (obj4 != obj3 && obj4 != obj) {
+                    throw new IllegalStateException("Scoped provider was invoked recursively returning different results: " + obj4 + " & " + obj + ". This is likely due to a circular dependency.");
+                }
+                this.b = obj;
+                this.a = null;
+            }
+        }
+        return obj;
+    }
 }

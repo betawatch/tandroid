@@ -1,23 +1,19 @@
 // default package
 
-import java.util.concurrent.Executor;
-import java.util.logging.Logger;
-
-/* compiled from: r8-map-id-f62e236920763c998eb624a0ee24bec0d616b5d14d253ce5ce80e1d3a8d76c43 */
+/* compiled from: r8-map-id-a1fbd2bd6d1f506293aad2a8b3024b9d8b92e90e827b38a0958e3a1a37fff2c9 */
 /* loaded from: classes.dex */
-public final class xd3 {
-    public static final Logger f = Logger.getLogger(nac.class.getName());
-    public final un3 a;
-    public final Executor b;
-    public final hj7 c;
-    public final xw9 d;
-    public final xw9 e;
+public class xd3 {
+    public final pd9 a;
+    public final int b;
+    public final int c;
+    public final int d;
+    public final int e;
 
-    public xd3(Executor executor, hj7 hj7Var, un3 un3Var, xw9 xw9Var, xw9 xw9Var2) {
-        this.b = executor;
-        this.c = hj7Var;
-        this.a = un3Var;
-        this.d = xw9Var;
-        this.e = xw9Var2;
+    public xd3(pd9 pd9Var, int i, int i2, int i3, int i4) {
+        this.a = pd9Var;
+        this.b = i;
+        this.c = i2;
+        this.d = i3;
+        this.e = i4;
     }
 }

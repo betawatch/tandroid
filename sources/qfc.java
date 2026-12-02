@@ -4,81 +4,223 @@ import android.content.Context;
 import android.graphics.Canvas;
 import android.graphics.Paint;
 import android.view.View;
-import android.view.ViewGroup;
-import java.util.WeakHashMap;
+import androidx.recyclerview.widget.RecyclerView;
+import java.util.ArrayList;
+import org.telegram.tgnet.ConnectionsManager;
 import org.telegram.tgnet.TLObject;
+import org.telegram.ui.ActionBar.e;
 
-/* compiled from: r8-map-id-f62e236920763c998eb624a0ee24bec0d616b5d14d253ce5ce80e1d3a8d76c43 */
+/* compiled from: r8-map-id-a1fbd2bd6d1f506293aad2a8b3024b9d8b92e90e827b38a0958e3a1a37fff2c9 */
 /* loaded from: classes2.dex */
-public final class qfc extends ViewGroup {
-    public final Paint a;
-    public View b;
-    public boolean c;
+public class qfc extends mc9 {
+    public v86 f3;
+    public final lfc g3;
+    public iy5 h3;
+    public boolean i3;
+    public boolean j3;
+    public boolean k3;
+    public pd9 l3;
+    public boolean m3;
 
-    public qfc(Context context) {
-        super(context);
-        this.a = new Paint(1);
-        setClipToPadding(false);
+    public qfc(Context context, int i, int i2, boolean z, jic jicVar, oic oicVar, pic picVar, stb stbVar, int i3, int i4) {
+        super(context, stbVar);
+        byte b = 1;
+        this.m3 = true;
+        byte b2 = 0;
+        if (i3 == -1) {
+            eh2 eh2Var = new eh2(this, i4);
+            this.f3 = eh2Var;
+            setLayoutManager(eh2Var);
+        } else {
+            ofc ofcVar = new ofc(this, i3, b2);
+            ofcVar.O = new oma(this, ofcVar, b);
+            this.f3 = ofcVar;
+            setLayoutManager(ofcVar);
+        }
+        lfc lfcVar = new lfc(this, context, i, i2, z, jicVar, stbVar);
+        this.g3 = lfcVar;
+        setAdapter(lfcVar);
+        if (oicVar != null) {
+            setOnItemClickListener(new k2a(this, oicVar, (byte) 18));
+        }
+        if (picVar != null) {
+            setOnItemLongClickListener(new k2a(this, picVar, (byte) 19));
+        }
+        pfc pfcVar = new pfc(this);
+        pfcVar.m = false;
+        pfcVar.C = false;
+        pfcVar.o(j63.h);
+        pfcVar.n(350L);
+        setItemAnimator(pfcVar);
     }
 
-    public final boolean a() {
-        View view = this.b;
-        return view != null && view.getVisibility() == 0;
+    public final void G1(boolean z) {
+        if (this.k3 == z) {
+            return;
+        }
+        this.k3 = z;
+        this.g3.O = z;
+        ol.e0(this, new bn9(this, (byte) 23));
     }
 
-    @Override // android.view.ViewGroup, android.view.View
-    public final void dispatchDraw(Canvas canvas) {
-        float S1 = gl.S1(0.1f, 0.75f, gl.R0(getPaddingBottom()));
-        int w0 = etb.w0(null, etb.Fi, false);
-        int k = yn2.k(etb.p1(S1, etb.w0(null, etb.d6, false)), w0);
-        Paint paint = this.a;
-        paint.setColor(w0);
-        canvas.drawRect(0.0f, 0.0f, getMeasuredWidth(), getMeasuredHeight() - r0, paint);
-        paint.setColor(k);
-        canvas.drawRect(0.0f, getMeasuredHeight() - r0, getMeasuredWidth(), getMeasuredHeight(), paint);
+    public final int H1(int i) {
+        int i2 = 0;
+        while (true) {
+            lfc lfcVar = this.g3;
+            if (i2 >= lfcVar.E.size()) {
+                return -1;
+            }
+            cec G = lfcVar.G(i2);
+            if (G != null && G.d == i) {
+                return i2;
+            }
+            i2++;
+        }
+    }
+
+    public final View I1(int i) {
+        int i2 = 0;
+        while (true) {
+            lfc lfcVar = this.g3;
+            if (i2 >= lfcVar.E.size()) {
+                i2 = -1;
+                break;
+            }
+            cec G = lfcVar.G(i2);
+            if (G != null && G.d == i) {
+                break;
+            }
+            i2++;
+        }
+        return Y0(i2);
+    }
+
+    public final View J1(Object obj) {
+        int i = 0;
+        while (true) {
+            lfc lfcVar = this.g3;
+            if (i >= lfcVar.E.size()) {
+                i = -1;
+                break;
+            }
+            cec G = lfcVar.G(i);
+            if (G != null && G.H == obj) {
+                break;
+            }
+            i++;
+        }
+        return Y0(i);
+    }
+
+    public boolean K1() {
+        return false;
+    }
+
+    public final void L1(jic jicVar, boolean z) {
+        this.j3 = z;
+        iy5 iy5Var = new iy5(new p20(this, (byte) 8));
+        this.h3 = iy5Var;
+        iy5Var.h(this);
+        this.g3.N = jicVar;
+    }
+
+    @Override // mc9, android.view.ViewGroup, android.view.View
+    public void dispatchDraw(Canvas canvas) {
+        if (!g1()) {
+            lfc lfcVar = this.g3;
+            ArrayList arrayList = lfcVar.H;
+            for (int i = 0; i < arrayList.size(); i++) {
+                ifc ifcVar = (ifc) arrayList.get(i);
+                int i2 = ifcVar.b;
+                if (i2 >= 0) {
+                    int i3 = ifcVar.a;
+                    int v0 = xtb.v0(lfcVar.n ? xtb.h5 : xtb.d6, lfcVar.x);
+                    if (i2 >= i3 && i3 >= 0 && i2 >= 0) {
+                        int i4 = ConnectionsManager.DEFAULT_DATACENTER_ID;
+                        int i5 = TLObject.FLAG_31;
+                        for (int i6 = 0; i6 < getChildCount(); i6++) {
+                            View childAt = getChildAt(i6);
+                            if (childAt != null) {
+                                int S = RecyclerView.S(childAt);
+                                int top = childAt.getTop();
+                                if (S >= i3 && S <= i2) {
+                                    i4 = Math.min(top, i4);
+                                    i5 = Math.max((int) ((childAt.getAlpha() * childAt.getHeight()) + top), i5);
+                                }
+                            }
+                        }
+                        if (i4 < i5) {
+                            Paint paint = this.t2;
+                            if (paint == null) {
+                                paint = new Paint(1);
+                                this.t2 = paint;
+                            }
+                            paint.setColor(v0);
+                            canvas.drawRect(0.0f, i4, getWidth(), i5, this.t2);
+                        }
+                    }
+                }
+            }
+        }
         super.dispatchDraw(canvas);
     }
 
-    @Override // android.view.ViewGroup, android.view.View
-    public final void onLayout(boolean z, int i, int i2, int i3, int i4) {
-        int childCount = getChildCount();
-        for (int i5 = 0; i5 < childCount; i5++) {
-            View childAt = getChildAt(i5);
-            childAt.layout(0, 0, childAt.getMeasuredWidth(), childAt.getMeasuredHeight());
+    public int getSpanCount() {
+        v86 v86Var = this.f3;
+        if (v86Var instanceof r94) {
+            return ((r94) v86Var).J;
         }
+        return -1;
     }
 
-    @Override // android.view.View
-    public final void onMeasure(int i, int i2) {
-        boolean a = a();
-        int size = View.MeasureSpec.getSize(i);
-        int paddingBottom = a ? getPaddingBottom() + gl.M(44.0f) : 0;
-        setMeasuredDimension(size, paddingBottom);
-        int makeMeasureSpec = View.MeasureSpec.makeMeasureSpec(size, TLObject.FLAG_30);
-        int makeMeasureSpec2 = View.MeasureSpec.makeMeasureSpec(paddingBottom, TLObject.FLAG_30);
-        int childCount = getChildCount();
-        for (int i3 = 0; i3 < childCount; i3++) {
-            getChildAt(i3).measure(makeMeasureSpec, makeMeasureSpec2);
-        }
-        if (this.c != a) {
-            this.c = a;
-            WeakHashMap weakHashMap = pmc.a;
-            fmc.c(this);
-        }
+    public void setReorderLongPressEnabled(boolean z) {
+        this.m3 = z;
     }
 
-    @Override // android.view.ViewGroup
-    public final void onViewAdded(View view) {
-        super.onViewAdded(view);
-        this.b = view;
+    public void setSpanCount(int i) {
+        v86 v86Var = this.f3;
+        if (v86Var instanceof r94) {
+            ((r94) v86Var).x1(i);
+            return;
+        }
+        if (v86Var == null || i == -1) {
+            return;
+        }
+        getContext();
+        ofc ofcVar = new ofc(this, i, (byte) 1);
+        ofcVar.O = new oma(this, ofcVar, (byte) 2);
+        this.f3 = ofcVar;
+        setLayoutManager(ofcVar);
     }
 
-    @Override // android.view.View
-    public final void setPadding(int i, int i2, int i3, int i4) {
-        super.setPadding(i, i2, i3, i4);
-        int childCount = getChildCount();
-        for (int i5 = 0; i5 < childCount; i5++) {
-            getChildAt(i5).setPadding(i, i2, i3, i4);
-        }
+    @Override // mc9
+    public final void z1(int i, float f, boolean z) {
+        A1(new y22(this, (byte) 11), new sb((byte) 13), i, f, z);
+    }
+
+    public void M1() {
+    }
+
+    public void N1() {
+    }
+
+    public void O1(pd9 pd9Var) {
+    }
+
+    public void P1(pd9 pd9Var) {
+    }
+
+    public void Q1(pd9 pd9Var) {
+    }
+
+    public void R1() {
+    }
+
+    public qfc(Context context, int i, int i2, boolean z, jic jicVar, oic oicVar, pic picVar, stb stbVar) {
+        this(context, i, i2, z, jicVar, oicVar, picVar, stbVar, -1, 1);
+    }
+
+    public qfc(e eVar, jic jicVar, oic oicVar, pic picVar) {
+        this(eVar.getContext(), eVar.getCurrentAccount(), eVar.getClassGuid(), false, jicVar, oicVar, picVar, eVar.getResourceProvider());
     }
 }

@@ -1,12 +1,16 @@
 // default package
 
-import android.app.Notification;
-import android.graphics.drawable.Icon;
+import android.content.AsyncQueryHandler;
+import android.os.Message;
 
-/* compiled from: r8-map-id-f62e236920763c998eb624a0ee24bec0d616b5d14d253ce5ce80e1d3a8d76c43 */
+/* compiled from: r8-map-id-a1fbd2bd6d1f506293aad2a8b3024b9d8b92e90e827b38a0958e3a1a37fff2c9 */
 /* loaded from: classes.dex */
-public abstract class tr7 {
-    public static void a(Notification.BigPictureStyle bigPictureStyle, Icon icon) {
-        bigPictureStyle.bigLargeIcon(icon);
+public final class tr7 extends AsyncQueryHandler {
+    @Override // android.content.AsyncQueryHandler, android.os.Handler
+    public final void handleMessage(Message message) {
+        try {
+            super.handleMessage(message);
+        } catch (Throwable unused) {
+        }
     }
 }

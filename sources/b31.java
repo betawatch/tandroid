@@ -1,57 +1,84 @@
 // default package
 
 import android.content.Context;
-import android.graphics.Typeface;
-import android.widget.ImageView;
-import android.widget.LinearLayout;
+import android.view.MotionEvent;
+import android.view.WindowManager;
+import org.telegram.ui.ActionBar.e;
 
-/* compiled from: r8-map-id-f62e236920763c998eb624a0ee24bec0d616b5d14d253ce5ce80e1d3a8d76c43 */
+/* compiled from: r8-map-id-a1fbd2bd6d1f506293aad2a8b3024b9d8b92e90e827b38a0958e3a1a37fff2c9 */
 /* loaded from: classes2.dex */
-public final class b31 extends c21 {
-    public final w69 a;
-    public final hn b;
-    public final hn c;
+public final class b31 extends r99 {
+    public final /* synthetic */ byte n1 = 0;
+    public final /* synthetic */ Object o1;
 
-    public b31(Context context, atb atbVar) {
-        super(context, atbVar);
-        int i = etb.yj;
-        getThemedColor(i);
-        setBackground(getThemedColor(etb.wj));
-        w69 w69Var = new w69(context);
-        this.a = w69Var;
-        w69Var.setScaleType(ImageView.ScaleType.CENTER);
-        addView(w69Var, vxe.h(56.0f, 48.0f, 8388627));
-        getThemedColor(i);
-        getThemedColor(etb.xj);
-        LinearLayout linearLayout = new LinearLayout(context);
-        linearLayout.setOrientation(1);
-        addView(linearLayout, vxe.i(-1.0f, -2.0f, 8388627, 52.0f, 8.0f, 8.0f, 8.0f));
-        hn hnVar = new hn(context, true, true, true);
-        this.b = hnVar;
-        hnVar.setPadding(gl.M(4.0f), 0, gl.M(4.0f), 0);
-        cub.U(hnVar, i, atbVar);
-        hnVar.setTextSize(gl.M(14.0f));
-        hnVar.setTypeface(gl.o());
-        hnVar.setEllipsizeByGradient(true);
-        linearLayout.addView(hnVar, vxe.o(-1, 20));
-        hn hnVar2 = new hn(context, true, true, true);
-        this.c = hnVar2;
-        hnVar2.setPadding(gl.M(4.0f), 0, gl.M(4.0f), 0);
-        cub.U(hnVar2, i, atbVar);
-        hnVar2.setTypeface(Typeface.SANS_SERIF);
-        hnVar2.setTextSize(gl.M(13.0f));
-        hnVar2.setEllipsizeByGradient(true);
-        linearLayout.addView(hnVar2, vxe.o(-1, 18));
+    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
+    public b31(oy2 oy2Var, Context context, int i, stb stbVar) {
+        super(4, i, stbVar, context, null);
+        this.o1 = oy2Var;
     }
 
-    @Override // l21
-    public CharSequence getAccessibilityText() {
-        return ((Object) this.b.getText()) + ".\n" + ((Object) this.c.getText());
+    @Override // r99, android.view.ViewGroup, android.view.View
+    public final boolean dispatchTouchEvent(MotionEvent motionEvent) {
+        t31 t31Var;
+        switch (this.n1) {
+            case 0:
+                e31 e31Var = (e31) this.o1;
+                if (motionEvent.getAction() == 0) {
+                    t31 t31Var2 = e31Var.n;
+                    if (t31Var2 != null) {
+                        t31Var2.i(false);
+                    }
+                } else if (motionEvent.getAction() == 1 && (t31Var = e31Var.n) != null) {
+                    t31Var.i(true);
+                }
+                break;
+        }
+        return super.dispatchTouchEvent(motionEvent);
     }
 
-    @Override // l21
-    public final void onShow() {
-        super.onShow();
-        this.a.d();
+    @Override // r99
+    public final void g() {
+        switch (this.n1) {
+            case 1:
+                super.g();
+                oy2 oy2Var = (oy2) this.o1;
+                boolean z = getReactionsWindow() != null;
+                WindowManager.LayoutParams layoutParams = oy2Var.x;
+                if (z) {
+                    layoutParams.flags &= -131073;
+                    layoutParams.softInputMode = 16;
+                } else {
+                    layoutParams.flags |= 131072;
+                }
+                try {
+                    ((WindowManager) oy2Var.w.getSystemService("window")).updateViewLayout(oy2Var.y, oy2Var.x);
+                    break;
+                } catch (Exception e) {
+                    ve4.g(e, true);
+                    return;
+                }
+            default:
+                super.g();
+                break;
+        }
+    }
+
+    @Override // r99
+    public final void j() {
+        switch (this.n1) {
+            case 0:
+                t31 t31Var = t31.x;
+                if (t31Var != null) {
+                    t31Var.i(false);
+                }
+                ((e31) this.o1).d.getReactionsWindow().c.setOnClickListener(new k1(this, (byte) 23));
+                break;
+        }
+    }
+
+    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
+    public b31(e31 e31Var, e eVar, Context context, int i, stb stbVar) {
+        super(3, i, stbVar, context, eVar);
+        this.o1 = e31Var;
     }
 }

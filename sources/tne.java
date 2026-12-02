@@ -1,19 +1,70 @@
 // default package
 
-/* compiled from: r8-map-id-f62e236920763c998eb624a0ee24bec0d616b5d14d253ce5ce80e1d3a8d76c43 */
-/* loaded from: classes.dex */
-public final class tne implements hv7 {
-    public static final tne a = new tne();
+import android.os.Parcel;
+import android.os.Parcelable;
+import android.util.Base64;
+import java.util.Arrays;
+import org.json.JSONException;
+import org.json.JSONObject;
 
-    static {
-        psb.z(psb.r(vud.class, psb.v(psb.r(vud.class, new ntd(1)), 2)));
+/* compiled from: r8-map-id-a1fbd2bd6d1f506293aad2a8b3024b9d8b92e90e827b38a0958e3a1a37fff2c9 */
+/* loaded from: classes.dex */
+public final class tne extends c4 {
+    public static final Parcelable.Creator<tne> CREATOR = new zse((byte) 4);
+    public final boolean a;
+    public final yle b;
+
+    public tne(boolean z, yle yleVar) {
+        this.a = z;
+        this.b = yleVar;
     }
 
-    @Override // t44
-    public final /* synthetic */ void a(Object obj, Object obj2) {
-        if (obj != null) {
-            throw new ClassCastException();
+    public final JSONObject b() {
+        try {
+            JSONObject jSONObject = new JSONObject();
+            if (this.a) {
+                jSONObject.put("enabled", true);
+            }
+            yle yleVar = this.b;
+            byte[] p = yleVar == null ? null : yleVar.p();
+            if (p != null) {
+                JSONObject jSONObject2 = new JSONObject();
+                jSONObject2.put("first", Base64.encodeToString(Arrays.copyOf(p, 32), 11));
+                if (p.length == 64) {
+                    jSONObject2.put("second", Base64.encodeToString(Arrays.copyOfRange(p, 32, 64), 11));
+                }
+                jSONObject.put("results", jSONObject2);
+            }
+            return jSONObject;
+        } catch (JSONException e) {
+            rkc.f("Error encoding AuthenticationExtensionsPrfOutputs to JSON object", e);
+            return null;
         }
-        throw null;
+    }
+
+    public final boolean equals(Object obj) {
+        if (!(obj instanceof tne)) {
+            return false;
+        }
+        tne tneVar = (tne) obj;
+        return this.a == tneVar.a && q1f.a(this.b, tneVar.b);
+    }
+
+    public final int hashCode() {
+        return Arrays.hashCode(new Object[]{Boolean.valueOf(this.a), this.b});
+    }
+
+    public final String toString() {
+        return jg4.y("AuthenticationExtensionsPrfOutputs{", b().toString(), "}");
+    }
+
+    @Override // android.os.Parcelable
+    public final void writeToParcel(Parcel parcel, int i) {
+        int r = w4f.r(parcel, 20293);
+        w4f.q(parcel, 1, 4);
+        parcel.writeInt(this.a ? 1 : 0);
+        yle yleVar = this.b;
+        w4f.c(parcel, 2, yleVar == null ? null : yleVar.p());
+        w4f.s(parcel, r);
     }
 }

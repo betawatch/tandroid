@@ -1,28 +1,34 @@
 // default package
 
-import android.content.Context;
-import android.graphics.Bitmap;
+import android.view.KeyEvent;
+import org.telegram.tgnet.TLRPC;
 
-/* compiled from: r8-map-id-f62e236920763c998eb624a0ee24bec0d616b5d14d253ce5ce80e1d3a8d76c43 */
+/* compiled from: r8-map-id-a1fbd2bd6d1f506293aad2a8b3024b9d8b92e90e827b38a0958e3a1a37fff2c9 */
 /* loaded from: classes2.dex */
-public final class g18 extends jf9 {
-    public final /* synthetic */ zfb F;
+public final /* synthetic */ class g18 implements k8, mic {
+    public final /* synthetic */ c28 a;
 
-    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
-    public g18(zfb zfbVar, Context context, w18 w18Var, Bitmap bitmap, Bitmap bitmap2, em0 em0Var) {
-        super(context, w18Var, bitmap, bitmap2, em0Var);
-        this.F = zfbVar;
+    public /* synthetic */ g18(c28 c28Var) {
+        this.a = c28Var;
     }
 
-    @Override // jf9
-    public final void g(h11 h11Var) {
-        int indexOf = h11.a.indexOf(h11Var);
-        int i = indexOf + 1;
-        if (i <= 1) {
-            indexOf = i;
+    @Override // mic
+    public final void g(Object obj, TLRPC.Document document, Boolean bool) {
+        c28 c28Var = this.a;
+        c28Var.j2 = true;
+        u18 m0 = c28Var.m0(obj, document);
+        if (bool.booleanValue()) {
+            m0.setScale(1.5f);
         }
-        zfb zfbVar = this.F;
-        zfbVar.a1.b(indexOf);
-        zfbVar.s(h11Var);
+        c28Var.c0(m0);
+    }
+
+    @Override // k8
+    public final void j(KeyEvent keyEvent) {
+        c28 c28Var;
+        m8 m8Var;
+        if (keyEvent.getKeyCode() == 4 && keyEvent.getRepeatCount() == 0 && (m8Var = (c28Var = this.a).B1) != null && m8Var.isShowing()) {
+            c28Var.B1.d(true);
+        }
     }
 }

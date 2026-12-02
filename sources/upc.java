@@ -1,56 +1,77 @@
 // default package
 
-import android.app.Activity;
 import android.graphics.Canvas;
 import android.graphics.Paint;
-import android.graphics.RectF;
+import android.os.SystemClock;
+import android.text.TextPaint;
+import android.text.style.ReplacementSpan;
 import android.view.View;
 
-/* compiled from: r8-map-id-f62e236920763c998eb624a0ee24bec0d616b5d14d253ce5ce80e1d3a8d76c43 */
+/* compiled from: r8-map-id-a1fbd2bd6d1f506293aad2a8b3024b9d8b92e90e827b38a0958e3a1a37fff2c9 */
 /* loaded from: classes2.dex */
-public final class upc extends View {
-    public final Paint a;
-    public final sc0 b;
-    public upb c;
+public final class upc extends ReplacementSpan {
+    public final /* synthetic */ byte a;
+    public final Object b;
+    public final Object c;
 
-    public upc(Activity activity) {
-        super(activity);
-        Paint paint = new Paint(1);
-        this.a = paint;
-        paint.setColor(-14538189);
-        sc0 sc0Var = new sc0(this, false);
-        this.b = sc0Var;
-        sc0Var.p = gl.M(100.0f);
-        sc0Var.o = gl.M(30.0f);
-        sc0Var.x = false;
-        sc0Var.s = gl.M(24.0f);
-        sc0Var.h(gl.M(18.0f));
-        sc0Var.t = 0.58f;
+    public upc(View[] viewArr) {
+        this.a = (byte) 0;
+        this.b = new j63(0.33d, 0.0d, 0.67d, 1.0d);
+        this.c = viewArr;
     }
 
-    @Override // android.view.View
-    public final void onDraw(Canvas canvas) {
-        if (this.c == null) {
-            return;
+    @Override // android.text.style.ReplacementSpan
+    public final void draw(Canvas canvas, CharSequence charSequence, int i, int i2, float f, int i3, int i4, int i5, Paint paint) {
+        byte b = this.a;
+        Object obj = this.b;
+        Object obj2 = this.c;
+        switch (b) {
+            case 0:
+                j63 j63Var = (j63) obj;
+                canvas.save();
+                canvas.translate(f + ol.M(4.0f), i4 / 2.0f);
+                long uptimeMillis = (SystemClock.uptimeMillis() % 250) + 500;
+                for (int i6 = 0; i6 < 3; i6++) {
+                    float min = Math.min(1.0f, (((i6 * 250) + uptimeMillis) % 750) / 667.0f);
+                    canvas.drawCircle(ol.O((j63Var.getInterpolation(min) * 16.0f) + 1.667f), ol.M(3.0f), ol.O((min <= 0.425f ? j63Var.getInterpolation(min / 0.425f) : 1.0f - j63Var.getInterpolation((min - 0.425f) / 0.575f)) * 2.0f), paint);
+                }
+                canvas.restore();
+                for (View view : (View[]) obj2) {
+                    view.invalidate();
+                }
+                break;
+            default:
+                Paint.FontMetrics fontMetrics = paint.getFontMetrics();
+                float e = jg4.e(fontMetrics.ascent, fontMetrics.descent, 2.0f, i4);
+                float M = f + ol.M(8.0f);
+                Paint paint2 = (Paint) obj2;
+                paint2.setStyle(Paint.Style.STROKE);
+                paint2.setStrokeWidth(ol.M(1.1f));
+                paint2.setColor(paint.getColor());
+                canvas.drawCircle(M, e, ol.M(7.5f), paint2);
+                TextPaint textPaint = (TextPaint) obj;
+                textPaint.setColor(paint.getColor());
+                textPaint.setTextSize(ol.M(10.5f));
+                textPaint.setTextAlign(Paint.Align.CENTER);
+                Paint.FontMetrics fontMetrics2 = textPaint.getFontMetrics();
+                canvas.drawText(charSequence, i, i2, M, wt2.B(fontMetrics2.ascent, fontMetrics2.descent, 2.0f, e), textPaint);
+                break;
         }
-        float M = gl.M(4.0f);
-        sc0 sc0Var = this.b;
-        float c = sc0Var.c() + M + gl.M(7.0f) + this.c.c + gl.M(13.0f);
-        float M2 = gl.M(30.0f);
-        RectF rectF = gl.P;
-        rectF.set((getWidth() - c) / 2.0f, 0.0f, (getWidth() + c) / 2.0f, getHeight());
-        float f = M2 / 2.0f;
-        canvas.drawRoundRect(rectF, f, f, this.a);
-        canvas.save();
-        canvas.translate(rectF.left + gl.M(4.0f), 0.0f);
-        sc0Var.g(canvas);
-        canvas.translate(sc0Var.A + gl.M(7.0f), 0.0f);
-        this.c.c(0.0f, f, 1.0f, -1, canvas);
-        canvas.restore();
     }
 
-    @Override // android.view.View
-    public final void onMeasure(int i, int i2) {
-        setMeasuredDimension(View.MeasureSpec.getSize(i), gl.M(30.0f));
+    @Override // android.text.style.ReplacementSpan
+    public final int getSize(Paint paint, CharSequence charSequence, int i, int i2, Paint.FontMetricsInt fontMetricsInt) {
+        switch (this.a) {
+            case 0:
+                return ol.M(20.0f);
+            default:
+                return ol.M(18.0f);
+        }
+    }
+
+    public upc() {
+        this.a = (byte) 1;
+        this.b = new TextPaint(1);
+        this.c = new Paint(1);
     }
 }

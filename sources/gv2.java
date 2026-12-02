@@ -1,33 +1,55 @@
 // default package
 
-import org.telegram.ui.ContactsActivity;
+/* compiled from: r8-map-id-a1fbd2bd6d1f506293aad2a8b3024b9d8b92e90e827b38a0958e3a1a37fff2c9 */
+/* loaded from: classes.dex */
+public final class gv2 extends fv2 implements p4a {
+    public final long i;
+    public final long j;
 
-/* compiled from: r8-map-id-f62e236920763c998eb624a0ee24bec0d616b5d14d253ce5ce80e1d3a8d76c43 */
-/* loaded from: classes2.dex */
-public final /* synthetic */ class gv2 implements oi7 {
-    public final /* synthetic */ byte a;
-    public final /* synthetic */ ContactsActivity b;
-
-    public /* synthetic */ gv2(ContactsActivity contactsActivity, byte b) {
-        this.a = b;
-        this.b = contactsActivity;
+    public gv2(long j, long j2, int i, int i2, boolean z, boolean z2, long j3) {
+        super(j, j2, i, i2, z, z2);
+        this.i = j3;
+        this.j = j == -1 ? -1L : j;
     }
 
-    @Override // oi7
-    public final void a(int i) {
-        byte b = this.a;
-        ContactsActivity contactsActivity = this.b;
-        switch (b) {
-            case 0:
-                contactsActivity.Y = i != 0;
-                if (i != 0) {
-                    contactsActivity.c0(false);
-                    break;
-                }
-                break;
-            default:
-                contactsActivity.j0(i);
-                break;
+    @Override // p4a
+    public final long a() {
+        return this.j;
+    }
+
+    @Override // p4a
+    public final long b() {
+        return this.b;
+    }
+
+    @Override // fv2, k4a
+    public final j4a e(long j) {
+        long j2 = this.i;
+        if (j2 != -9223372036854775807L && j >= j2) {
+            long j3 = this.j;
+            if (j3 != -1) {
+                long j4 = this.c;
+                long j5 = this.b;
+                m4a m4aVar = new m4a(Math.max(0L, j2 - (((Math.max(0L, (j4 + j5) - j5) << 3) * 1000000) / this.e)), Math.max(j5, j3 - j4));
+                return new j4a(m4aVar, m4aVar);
+            }
         }
+        return super.e(j);
+    }
+
+    @Override // p4a
+    public final long f(long j) {
+        return ((Math.max(0L, j - this.b) << 3) * 1000000) / this.e;
+    }
+
+    @Override // p4a
+    public final int g() {
+        return this.e;
+    }
+
+    @Override // fv2, k4a
+    public final long h() {
+        long j = this.i;
+        return j != -9223372036854775807L ? j : this.f;
     }
 }

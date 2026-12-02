@@ -1,125 +1,142 @@
 // default package
 
-import android.os.Bundle;
-import android.view.View;
-import java.util.ArrayList;
-import org.scilab.forge.jlatexmath.TeXSymbolParser;
-import org.telegram.messenger.beta.R;
-import org.telegram.ui.ActionBar.ActionBarPopupWindow$ActionBarPopupWindowLayout;
-import org.telegram.ui.SaveToGallerySettingsActivity;
+import java.util.Iterator;
+import java.util.Map;
+import java.util.WeakHashMap;
 
-/* compiled from: r8-map-id-f62e236920763c998eb624a0ee24bec0d616b5d14d253ce5ce80e1d3a8d76c43 */
-/* loaded from: classes2.dex */
-public final /* synthetic */ class yx9 implements jb9, lb9, sk3 {
-    public final /* synthetic */ SaveToGallerySettingsActivity a;
+/* compiled from: r8-map-id-a1fbd2bd6d1f506293aad2a8b3024b9d8b92e90e827b38a0958e3a1a37fff2c9 */
+/* loaded from: classes.dex */
+public class yx9 implements Iterable {
+    public vx9 a;
+    public vx9 b;
+    public final WeakHashMap c = new WeakHashMap();
+    public int d = 0;
 
-    public /* synthetic */ yx9(SaveToGallerySettingsActivity saveToGallerySettingsActivity) {
-        this.a = saveToGallerySettingsActivity;
-    }
-
-    @Override // sk3
-    public final boolean F() {
-        return false;
-    }
-
-    @Override // jb9
-    public final boolean f0(View view) {
-        return false;
-    }
-
-    @Override // jb9
-    public final void h(float f, float f2, int i, View view) {
-        SaveToGallerySettingsActivity saveToGallerySettingsActivity = this.a;
-        ArrayList arrayList = saveToGallerySettingsActivity.s;
-        if (i == saveToGallerySettingsActivity.e) {
-            saveToGallerySettingsActivity.c0().a = !r9.a;
-            saveToGallerySettingsActivity.d0();
-            saveToGallerySettingsActivity.e0();
-            return;
-        }
-        if (i == saveToGallerySettingsActivity.f) {
-            saveToGallerySettingsActivity.c0().b = !r9.b;
-            saveToGallerySettingsActivity.d0();
-            saveToGallerySettingsActivity.e0();
-            return;
-        }
-        if (((ay9) arrayList.get(i)).a != 1) {
-            if (((ay9) arrayList.get(i)).a == 2) {
-                Bundle bundle = new Bundle();
-                bundle.putLong("dialog_id", ((ay9) arrayList.get(i)).c.d);
-                bundle.putInt(TeXSymbolParser.TYPE_ATTR, saveToGallerySettingsActivity.a);
-                saveToGallerySettingsActivity.presentFragment(new SaveToGallerySettingsActivity(bundle));
-                return;
-            }
-            if (((ay9) arrayList.get(i)).a == 4) {
-                hd hdVar = ij.L(saveToGallerySettingsActivity.getParentActivity(), ue6.M0(2131747627, null), ue6.M0(2131747628, null), ue6.M0(2131751555, null), new v89(saveToGallerySettingsActivity, (byte) 28), null).a;
-                hdVar.show();
-                hdVar.h();
-                return;
-            }
-            return;
-        }
-        Bundle bundle2 = new Bundle();
-        bundle2.putBoolean("onlySelect", true);
-        bundle2.putBoolean("checkCanWrite", false);
-        int i2 = saveToGallerySettingsActivity.a;
-        if (i2 == 2) {
-            bundle2.putInt("dialogsType", 6);
-        } else if (i2 == 4) {
-            bundle2.putInt("dialogsType", 5);
-        } else {
-            bundle2.putInt("dialogsType", 4);
-        }
-        bundle2.putBoolean("allowGlobalSearch", false);
-        yk3 yk3Var = new yk3(bundle2);
-        yk3Var.E2 = new yx9(saveToGallerySettingsActivity);
-        saveToGallerySettingsActivity.presentFragment(yk3Var);
-    }
-
-    @Override // sk3
-    public final boolean q(yk3 yk3Var, ArrayList arrayList, CharSequence charSequence, boolean z, boolean z2, int i, int i2, y4c y4cVar) {
-        Bundle bundle = new Bundle();
-        bundle.putLong("dialog_id", ((ui7) arrayList.get(0)).a);
-        SaveToGallerySettingsActivity saveToGallerySettingsActivity = this.a;
-        bundle.putInt(TeXSymbolParser.TYPE_ATTR, saveToGallerySettingsActivity.a);
-        saveToGallerySettingsActivity.presentFragment(new SaveToGallerySettingsActivity(bundle), true);
+    /* JADX WARN: Code restructure failed: missing block: B:31:0x0047, code lost:
+    
+        if (r1.hasNext() != false) goto L28;
+     */
+    /* JADX WARN: Code restructure failed: missing block: B:33:0x004f, code lost:
+    
+        if (((ux9) r6).hasNext() != false) goto L28;
+     */
+    /* JADX WARN: Code restructure failed: missing block: B:34:0x0051, code lost:
+    
         return true;
-    }
-
-    @Override // sk3
-    public final boolean s(yk3 yk3Var) {
+     */
+    /* JADX WARN: Code restructure failed: missing block: B:35:0x0052, code lost:
+    
         return false;
-    }
-
-    @Override // lb9
-    public final void g() {
-    }
-
-    @Override // lb9
-    public final void l(float f) {
-    }
-
-    @Override // jb9
-    public final void H(View view, float f, float f2) {
-    }
-
-    @Override // lb9
-    public final boolean h(float f, float f2, int i, View view) {
-        SaveToGallerySettingsActivity saveToGallerySettingsActivity = this.a;
-        ArrayList arrayList = saveToGallerySettingsActivity.s;
-        if (((ay9) arrayList.get(i)).a != 2) {
+     */
+    /*
+        Code decompiled incorrectly, please refer to instructions dump.
+    */
+    public final boolean equals(Object obj) {
+        if (obj == this) {
+            return true;
+        }
+        if (!(obj instanceof yx9)) {
             return false;
         }
-        cy9 cy9Var = ((ay9) arrayList.get(i)).c;
-        ActionBarPopupWindow$ActionBarPopupWindowLayout actionBarPopupWindow$ActionBarPopupWindowLayout = new ActionBarPopupWindow$ActionBarPopupWindowLayout(saveToGallerySettingsActivity.getParentActivity(), null);
-        a8 c = r7.c(false, false, actionBarPopupWindow$ActionBarPopupWindowLayout, R.drawable.msg_customize, ue6.M0(2131751237, null), false, null);
-        a8 c2 = r7.c(false, false, actionBarPopupWindow$ActionBarPopupWindowLayout, R.drawable.msg_delete, ue6.M0(2131751499, null), false, null);
-        int i2 = etb.p7;
-        c2.d(etb.w0(null, i2, false), etb.w0(null, i2, false));
-        m8 N = ij.N(saveToGallerySettingsActivity, actionBarPopupWindow$ActionBarPopupWindowLayout, view, f, f2);
-        actionBarPopupWindow$ActionBarPopupWindowLayout.setParentWindow(N);
-        c.setOnClickListener(new zd((Object) saveToGallerySettingsActivity, (Object) N, i, (byte) 14));
-        c2.setOnClickListener(new zy4(saveToGallerySettingsActivity, N, cy9Var, (byte) 19));
-        return true;
+        yx9 yx9Var = (yx9) obj;
+        if (this.d != yx9Var.d) {
+            return false;
+        }
+        Iterator it = iterator();
+        Iterator it2 = yx9Var.iterator();
+        while (true) {
+            ux9 ux9Var = (ux9) it;
+            if (!ux9Var.hasNext()) {
+                break;
+            }
+            ux9 ux9Var2 = (ux9) it2;
+            if (!ux9Var2.hasNext()) {
+                break;
+            }
+            Map.Entry entry = (Map.Entry) ux9Var.next();
+            Object next = ux9Var2.next();
+            if (entry == null) {
+                if (next != null) {
+                    break;
+                }
+            } else if (!entry.equals(next)) {
+                break;
+            }
+        }
+        return false;
+    }
+
+    public vx9 h(Object obj) {
+        vx9 vx9Var = this.a;
+        while (vx9Var != null && !vx9Var.a.equals(obj)) {
+            vx9Var = vx9Var.c;
+        }
+        return vx9Var;
+    }
+
+    public final int hashCode() {
+        Iterator it = iterator();
+        int i = 0;
+        while (true) {
+            ux9 ux9Var = (ux9) it;
+            if (!ux9Var.hasNext()) {
+                return i;
+            }
+            i += ((Map.Entry) ux9Var.next()).hashCode();
+        }
+    }
+
+    public Object i(Object obj) {
+        vx9 h = h(obj);
+        if (h == null) {
+            return null;
+        }
+        this.d--;
+        WeakHashMap weakHashMap = this.c;
+        if (!weakHashMap.isEmpty()) {
+            Iterator it = weakHashMap.keySet().iterator();
+            while (it.hasNext()) {
+                ((xx9) it.next()).a(h);
+            }
+        }
+        vx9 vx9Var = h.d;
+        vx9 vx9Var2 = h.c;
+        if (vx9Var != null) {
+            vx9Var.c = vx9Var2;
+        } else {
+            this.a = vx9Var2;
+        }
+        vx9 vx9Var3 = h.c;
+        if (vx9Var3 != null) {
+            vx9Var3.d = vx9Var;
+        } else {
+            this.b = vx9Var;
+        }
+        h.c = null;
+        h.d = null;
+        return h.b;
+    }
+
+    @Override // java.lang.Iterable
+    public final Iterator iterator() {
+        ux9 ux9Var = new ux9(this.a, this.b, (byte) 0);
+        this.c.put(ux9Var, Boolean.FALSE);
+        return ux9Var;
+    }
+
+    public final String toString() {
+        StringBuilder sb = new StringBuilder("[");
+        Iterator it = iterator();
+        while (true) {
+            ux9 ux9Var = (ux9) it;
+            if (!ux9Var.hasNext()) {
+                sb.append("]");
+                return sb.toString();
+            }
+            sb.append(((Map.Entry) ux9Var.next()).toString());
+            if (ux9Var.hasNext()) {
+                sb.append(", ");
+            }
+        }
     }
 }

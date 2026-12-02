@@ -1,161 +1,114 @@
 // default package
 
-import android.animation.AnimatorSet;
-import android.animation.ObjectAnimator;
 import android.content.Context;
-import android.graphics.Point;
-import android.util.Property;
+import android.content.res.TypedArray;
+import android.util.AttributeSet;
+import android.util.Log;
+import android.view.LayoutInflater;
 import android.view.View;
 import android.view.ViewGroup;
-import java.util.ArrayList;
-import org.telegram.tgnet.TLObject;
 
-/* compiled from: r8-map-id-f62e236920763c998eb624a0ee24bec0d616b5d14d253ce5ce80e1d3a8d76c43 */
-/* loaded from: classes2.dex */
-public final class ss4 extends ViewGroup {
-    public AnimatorSet a;
-    public boolean b;
-    public final ArrayList c;
-    public zf5 d;
-    public final ArrayList e;
-    public int f;
-    public int h;
-    public int n;
-    public final /* synthetic */ ts4 r;
+/* compiled from: r8-map-id-a1fbd2bd6d1f506293aad2a8b3024b9d8b92e90e827b38a0958e3a1a37fff2c9 */
+/* loaded from: classes.dex */
+public final class ss4 implements LayoutInflater.Factory2 {
+    public final ct4 a;
 
-    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
-    public ss4(ts4 ts4Var, Context context) {
-        super(context);
-        this.r = ts4Var;
-        this.c = new ArrayList();
-        this.e = new ArrayList();
-        this.f = -1;
+    public ss4(ct4 ct4Var) {
+        this.a = ct4Var;
     }
 
-    @Override // android.view.ViewGroup, android.view.View
-    public final void onLayout(boolean z, int i, int i2, int i3, int i4) {
-        int childCount = getChildCount();
-        for (int i5 = 0; i5 < childCount; i5++) {
-            View childAt = getChildAt(i5);
-            childAt.layout(0, 0, childAt.getMeasuredWidth(), childAt.getMeasuredHeight());
+    @Override // android.view.LayoutInflater.Factory2
+    public final View onCreateView(View view, String str, Context context, AttributeSet attributeSet) {
+        boolean z;
+        pt4 g;
+        boolean equals = ds4.class.getName().equals(str);
+        ct4 ct4Var = this.a;
+        if (equals) {
+            return new ds4(context, attributeSet, ct4Var);
         }
-    }
-
-    @Override // android.view.View
-    public final void onMeasure(int i, int i2) {
-        ArrayList arrayList;
-        int D;
-        byte b;
-        byte b2;
-        int childCount = getChildCount();
-        int size = View.MeasureSpec.getSize(i);
-        int M = size - gl.M(26.0f);
-        int M2 = gl.M(10.0f);
-        int M3 = gl.M(10.0f);
-        byte b3 = 0;
-        if (!this.b) {
-            this.n = 0;
-        }
-        int i3 = 0;
-        int i4 = 0;
-        int i5 = 0;
-        while (true) {
-            arrayList = this.c;
-            if (i3 >= childCount) {
-                break;
+        if ("fragment".equals(str)) {
+            String attributeValue = attributeSet.getAttributeValue(null, "class");
+            TypedArray obtainStyledAttributes = context.obtainStyledAttributes(attributeSet, e79.a);
+            if (attributeValue == null) {
+                attributeValue = obtainStyledAttributes.getString(0);
             }
-            View childAt = getChildAt(i3);
-            if (childAt instanceof zf5) {
-                childAt.measure(View.MeasureSpec.makeMeasureSpec(size, TLObject.FLAG_31), View.MeasureSpec.makeMeasureSpec(gl.M(32.0f), TLObject.FLAG_30));
-                ArrayList arrayList2 = this.e;
-                boolean contains = arrayList2.contains(childAt);
-                if (contains) {
-                    b2 = b3;
-                } else {
-                    b2 = b3;
-                    if (childAt.getMeasuredWidth() + i4 > M) {
-                        M2 = nm9.v(8.0f, childAt.getMeasuredHeight(), M2);
-                        i4 = b2;
+            int resourceId = obtainStyledAttributes.getResourceId(1, -1);
+            String string = obtainStyledAttributes.getString(2);
+            obtainStyledAttributes.recycle();
+            if (attributeValue != null) {
+                try {
+                    z = zr4.class.isAssignableFrom(ws4.b(context.getClassLoader(), attributeValue));
+                } catch (ClassNotFoundException unused) {
+                    z = false;
+                }
+                if (z) {
+                    int id = view != null ? view.getId() : 0;
+                    if (id == -1 && resourceId == -1 && string == null) {
+                        throw new IllegalArgumentException(attributeSet.getPositionDescription() + ": Must specify unique android:id, android:tag, or have a parent with an id for " + attributeValue);
                     }
-                }
-                if (childAt.getMeasuredWidth() + i5 > M) {
-                    M3 = nm9.v(8.0f, childAt.getMeasuredHeight(), M3);
-                    i5 = b2;
-                }
-                int M4 = gl.M(13.0f) + i4;
-                if (!this.b) {
-                    if (contains) {
-                        childAt.setTranslationX(gl.M(13.0f) + i5);
-                        childAt.setTranslationY(M3);
-                    } else if (arrayList2.isEmpty()) {
-                        childAt.setTranslationX(M4);
-                        childAt.setTranslationY(M2);
-                        this.n = Math.max(this.n, M2);
+                    zr4 C = resourceId != -1 ? ct4Var.C(resourceId) : null;
+                    if (C == null && string != null) {
+                        C = ct4Var.D(string);
+                    }
+                    if (C == null && id != -1) {
+                        C = ct4Var.C(id);
+                    }
+                    if (C == null) {
+                        ws4 H = ct4Var.H();
+                        context.getClassLoader();
+                        C = H.a(attributeValue);
+                        C.E = true;
+                        C.O = resourceId != 0 ? resourceId : id;
+                        C.P = id;
+                        C.Q = string;
+                        C.F = true;
+                        C.K = ct4Var;
+                        bs4 bs4Var = ct4Var.w;
+                        C.L = bs4Var;
+                        Context context2 = bs4Var.b;
+                        C.V = true;
+                        if ((bs4Var == null ? null : bs4Var.a) != null) {
+                            C.V = true;
+                        }
+                        g = ct4Var.a(C);
+                        if (ct4.K(2)) {
+                            Log.v("FragmentManager", "Fragment " + C + " has been inflated via the <fragment> tag: id=0x" + Integer.toHexString(resourceId));
+                        }
                     } else {
-                        float f = M4;
-                        if (childAt.getTranslationX() != f) {
-                            float[] fArr = new float[1];
-                            fArr[b2] = f;
-                            arrayList.add(ObjectAnimator.ofFloat(childAt, (Property<View, Float>) View.TRANSLATION_X, fArr));
+                        if (C.F) {
+                            throw new IllegalArgumentException(attributeSet.getPositionDescription() + ": Duplicate id 0x" + Integer.toHexString(resourceId) + ", tag " + string + ", or parent id 0x" + Integer.toHexString(id) + " with another fragment for " + attributeValue);
                         }
-                        float f2 = M2;
-                        if (childAt.getTranslationY() != f2) {
-                            float[] fArr2 = new float[1];
-                            fArr2[b2] = f2;
-                            arrayList.add(ObjectAnimator.ofFloat(childAt, (Property<View, Float>) View.TRANSLATION_Y, fArr2));
+                        C.F = true;
+                        C.K = ct4Var;
+                        bs4 bs4Var2 = ct4Var.w;
+                        C.L = bs4Var2;
+                        Context context3 = bs4Var2.b;
+                        C.V = true;
+                        if ((bs4Var2 == null ? null : bs4Var2.a) != null) {
+                            C.V = true;
                         }
-                        this.n = Math.max(this.n, M2);
+                        g = ct4Var.g(C);
+                        if (ct4.K(2)) {
+                            Log.v("FragmentManager", "Retained Fragment " + C + " has been re-attached via the <fragment> tag: id=0x" + Integer.toHexString(resourceId));
+                        }
                     }
+                    ViewGroup viewGroup = (ViewGroup) view;
+                    qt4 qt4Var = rt4.a;
+                    rt4.b(new ht4(C, "Attempting to use <fragment> tag to add fragment " + C + " to container " + viewGroup));
+                    rt4.a(C).getClass();
+                    C.W = viewGroup;
+                    g.j();
+                    g.i();
+                    knb.g(jg4.y("Fragment ", attributeValue, " did not create a view."));
+                    return null;
                 }
-                if (!contains) {
-                    i4 = nm9.v(9.0f, childAt.getMeasuredWidth(), i4);
-                }
-                i5 = nm9.v(9.0f, childAt.getMeasuredWidth(), i5);
-            } else {
-                b2 = b3;
-            }
-            i3++;
-            b3 = b2;
-        }
-        byte b4 = b3;
-        if (gl.P1()) {
-            D = gl.M(372.0f) / 3;
-        } else {
-            Point point = gl.q;
-            D = zo8.D(158.0f, Math.min(point.x, point.y), 3);
-        }
-        if (M - i4 < D) {
-            M2 += gl.M(40.0f);
-        }
-        if (M - i5 < D) {
-            M3 += gl.M(40.0f);
-        }
-        boolean z = this.b;
-        ts4 ts4Var = this.r;
-        if (z) {
-            b = b4;
-        } else {
-            int M5 = gl.M(42.0f) + M3;
-            ts4Var.n = M2;
-            if (this.a != null) {
-                this.h = gl.M(42.0f) + M2;
-                this.a.playTogether(arrayList);
-                b = b4;
-                this.a.addListener(new rs4(this, b));
-                this.f = or7.f(ts4Var.a).p(null, this.f, true);
-                this.a.start();
-                this.b = true;
-            } else {
-                b = b4;
-                this.h = M5;
             }
         }
-        int i6 = this.n;
-        ts4Var.e = i6 > 0 ? gl.M(40.0f) + i6 : b;
-        setMeasuredDimension(size, this.h);
-        qs4 qs4Var = ts4Var.f;
-        if (qs4Var != null) {
-            qs4Var.a(ts4Var.e);
-        }
+        return null;
+    }
+
+    @Override // android.view.LayoutInflater.Factory
+    public final View onCreateView(String str, Context context, AttributeSet attributeSet) {
+        return onCreateView(null, str, context, attributeSet);
     }
 }

@@ -1,112 +1,122 @@
 // default package
 
-import android.content.ComponentName;
-import android.content.ServiceConnection;
-import android.os.IBinder;
-import android.os.IInterface;
-import android.os.RemoteException;
-import j$.util.Objects;
-import java.lang.ref.WeakReference;
+import android.graphics.Canvas;
+import android.graphics.ColorFilter;
+import android.graphics.Paint;
 
-/* compiled from: r8-map-id-f62e236920763c998eb624a0ee24bec0d616b5d14d253ce5ce80e1d3a8d76c43 */
-/* loaded from: classes.dex */
-public final class rda implements ServiceConnection {
-    public final /* synthetic */ byte a;
-    public Object b;
+/* compiled from: r8-map-id-a1fbd2bd6d1f506293aad2a8b3024b9d8b92e90e827b38a0958e3a1a37fff2c9 */
+/* loaded from: classes2.dex */
+public final class rda extends w7b {
+    public boolean a = false;
+    public long b = 0;
+    public boolean c = false;
+    public float d;
+    public final Paint e;
 
-    public /* synthetic */ rda(Object obj, byte b) {
-        this.a = b;
-        this.b = obj;
-    }
-
-    @Override // android.content.ServiceConnection
-    public final void onServiceConnected(ComponentName componentName, IBinder iBinder) {
-        ni2 ni2Var;
-        bm5 bm5Var = null;
-        lkd lkdVar = null;
-        switch (this.a) {
-            case 0:
-                int i = am5.a;
-                if (iBinder != null) {
-                    IInterface queryLocalInterface = iBinder.queryLocalInterface("android.support.customtabs.ICustomTabsService");
-                    if (queryLocalInterface == null || !(queryLocalInterface instanceof bm5)) {
-                        zl5 zl5Var = new zl5();
-                        zl5Var.a = iBinder;
-                        bm5Var = zl5Var;
-                    } else {
-                        bm5Var = (bm5) queryLocalInterface;
-                    }
-                }
-                ni2 ni2Var2 = new ni2((Object) bm5Var, (Object) componentName, (byte) 19);
-                if (((w01) ((WeakReference) this.b).get()) != null) {
-                    y01.b = ni2Var2;
-                    if (fg7.s1(dgc.t0).U2() && (ni2Var = y01.b) != null) {
-                        try {
-                            ((zl5) ((bm5) ni2Var.b)).b();
-                            break;
-                        } catch (RemoteException unused) {
-                            return;
-                        } catch (Exception e) {
-                            zd4.g(e, true);
-                            return;
-                        }
-                    }
-                }
-                break;
-            case 1:
-                r9d r9dVar = (r9d) this.b;
-                r9dVar.b.b("ServiceConnectionImpl.onServiceConnected(%s)", componentName);
-                r9dVar.a().post(new p9d(this, iBinder));
-                break;
-            default:
-                hrd.g("BillingClientTesting", "Billing Override Service connected.");
-                wsd wsdVar = (wsd) this.b;
-                int i2 = xjd.b;
-                if (iBinder != null) {
-                    IInterface queryLocalInterface2 = iBinder.queryLocalInterface("com.google.android.apps.play.billingtestcompanion.aidl.IBillingOverrideService");
-                    lkdVar = queryLocalInterface2 instanceof lkd ? (lkd) queryLocalInterface2 : new pjd(iBinder, "com.google.android.apps.play.billingtestcompanion.aidl.IBillingOverrideService", (byte) 10);
-                }
-                wsdVar.E = lkdVar;
-                wsdVar.D = (byte) 2;
-                int i3 = jtd.a;
-                ose c = jtd.c(26, nue.b);
-                Objects.requireNonNull(c, "ApiSuccess should not be null");
-                qob qobVar = wsdVar.h;
-                qobVar.getClass();
-                try {
-                    qobVar.V(c, (vve) qobVar.b);
-                    break;
-                } catch (Throwable th) {
-                    hrd.i("BillingLogger", "Unable to log.", th);
-                }
+    public rda(boolean z) {
+        if (z) {
+            Paint paint = new Paint(1);
+            this.e = paint;
+            paint.setStyle(Paint.Style.STROKE);
+            paint.setStrokeCap(Paint.Cap.ROUND);
+            paint.setStrokeWidth(ol.M(2.0f));
         }
     }
 
-    @Override // android.content.ServiceConnection
-    public final void onServiceDisconnected(ComponentName componentName) {
-        byte b = 0;
-        switch (this.a) {
-            case 0:
-                if (((w01) ((WeakReference) this.b).get()) != null) {
-                    y01.b = null;
-                    break;
-                }
-                break;
-            case 1:
-                r9d r9dVar = (r9d) this.b;
-                r9dVar.b.b("ServiceConnectionImpl.onServiceDisconnected(%s)", componentName);
-                r9dVar.a().post(new q9d(this, b));
-                break;
-            default:
-                hrd.h("BillingClientTesting", "Billing Override Service disconnected.");
-                wsd wsdVar = (wsd) this.b;
-                wsdVar.E = null;
-                wsdVar.D = (byte) 0;
-                break;
+    @Override // w7b
+    public final void b(int i) {
+        Paint paint = this.e;
+        if (paint != null) {
+            paint.setColor(i);
         }
     }
 
-    public /* synthetic */ rda() {
-        this.a = (byte) 0;
+    @Override // w7b
+    public final void c(boolean z) {
+        this.a = z;
+    }
+
+    @Override // w7b
+    public final void d() {
+        this.b = System.currentTimeMillis();
+        this.c = true;
+        invalidateSelf();
+    }
+
+    @Override // android.graphics.drawable.Drawable
+    public final void draw(Canvas canvas) {
+        Paint paint = this.e;
+        if (paint == null) {
+            paint = xtb.d2;
+        }
+        Paint paint2 = paint;
+        int i = 0;
+        while (i < 3) {
+            if (i == 0) {
+                paint2.setAlpha((int) (this.d * 255.0f));
+            } else if (i == 2) {
+                paint2.setAlpha((int) ((1.0f - this.d) * 255.0f));
+            } else {
+                paint2.setAlpha(es7.d4);
+            }
+            float M = (ol.M(5.0f) * i) + (ol.M(5.0f) * this.d);
+            float f = 8.0f;
+            Canvas canvas2 = canvas;
+            canvas2.drawLine(M, ol.M(this.a ? 3.0f : 4.0f), M + ol.M(4.0f), ol.M(this.a ? 7.0f : 8.0f), paint2);
+            float M2 = ol.M(this.a ? 11.0f : 12.0f);
+            float M3 = M + ol.M(4.0f);
+            if (this.a) {
+                f = 7.0f;
+            }
+            canvas2.drawLine(M, M2, M3, ol.M(f), paint2);
+            i++;
+            canvas = canvas2;
+        }
+        if (!this.c) {
+            return;
+        }
+        long currentTimeMillis = System.currentTimeMillis();
+        long j = currentTimeMillis - this.b;
+        this.b = currentTimeMillis;
+        if (j > 50) {
+            j = 50;
+        }
+        this.d = (j / 500.0f) + this.d;
+        while (true) {
+            float f2 = this.d;
+            if (f2 <= 1.0f) {
+                a();
+                return;
+            }
+            this.d = f2 - 1.0f;
+        }
+    }
+
+    @Override // w7b
+    public final void e() {
+        this.c = false;
+    }
+
+    @Override // android.graphics.drawable.Drawable
+    public final int getIntrinsicHeight() {
+        return ol.M(14.0f);
+    }
+
+    @Override // android.graphics.drawable.Drawable
+    public final int getIntrinsicWidth() {
+        return ol.M(18.0f);
+    }
+
+    @Override // android.graphics.drawable.Drawable
+    public final int getOpacity() {
+        return 0;
+    }
+
+    @Override // android.graphics.drawable.Drawable
+    public final void setAlpha(int i) {
+    }
+
+    @Override // android.graphics.drawable.Drawable
+    public final void setColorFilter(ColorFilter colorFilter) {
     }
 }

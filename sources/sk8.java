@@ -1,146 +1,157 @@
 // default package
 
-import android.os.Bundle;
-import j$.util.Objects;
+import android.graphics.Canvas;
+import android.graphics.ColorFilter;
+import android.graphics.Paint;
+import android.graphics.Rect;
+import android.graphics.drawable.Drawable;
+import android.view.View;
+import android.view.animation.AnimationUtils;
 
-/* compiled from: r8-map-id-f62e236920763c998eb624a0ee24bec0d616b5d14d253ce5ce80e1d3a8d76c43 */
-/* loaded from: classes.dex */
-public final class sk8 {
-    public static final String j;
-    public static final String k;
-    public static final String l;
-    public static final String m;
-    public static final String n;
-    public static final String o;
-    public static final String p;
-    public final Object a;
+/* compiled from: r8-map-id-a1fbd2bd6d1f506293aad2a8b3024b9d8b92e90e827b38a0958e3a1a37fff2c9 */
+/* loaded from: classes2.dex */
+public final class sk8 extends Drawable {
+    public final Paint a;
     public final int b;
-    public final iw6 c;
-    public final Object d;
-    public final int e;
-    public final long f;
-    public final long g;
-    public final int h;
-    public final int i;
+    public boolean c;
+    public float d;
+    public long e;
+    public View f;
+    public int g = es7.d4;
+    public float h = 300.0f;
 
-    static {
-        String str = mhc.a;
-        j = "0";
-        k = "1";
-        l = "2";
-        m = "3";
-        n = "4";
-        o = "5";
-        p = "6";
+    public sk8(int i) {
+        this.b = ol.M(i);
+        Paint paint = new Paint(1);
+        this.a = paint;
+        paint.setColor(-1);
     }
 
-    public sk8(Object obj, int i, iw6 iw6Var, Object obj2, int i2, long j2, long j3, int i3, int i4) {
-        y1f.f(i >= 0);
-        y1f.f(i2 >= 0);
-        this.a = obj;
-        this.b = i;
-        this.c = iw6Var;
-        this.d = obj2;
-        this.e = i2;
-        this.f = j2;
-        this.g = j3;
-        this.h = i3;
-        this.i = i4;
+    public final void a(boolean z, boolean z2) {
+        if (this.c != z) {
+            this.c = z;
+            if (!z2) {
+                this.d = z ? 1.0f : 0.0f;
+            }
+            this.e = AnimationUtils.currentAnimationTimeMillis();
+            invalidateSelf();
+        }
     }
 
-    public final boolean a(sk8 sk8Var) {
-        return this.b == sk8Var.b && this.e == sk8Var.e && this.f == sk8Var.f && this.g == sk8Var.g && this.h == sk8Var.h && this.i == sk8Var.i && Objects.equals(this.c, sk8Var.c);
-    }
-
-    public final sk8 b(boolean z, boolean z2) {
-        long j2;
-        long j3;
+    /* JADX WARN: Removed duplicated region for block: B:13:0x0062  */
+    /* JADX WARN: Removed duplicated region for block: B:16:0x009e  */
+    /* JADX WARN: Removed duplicated region for block: B:19:0x00e3  */
+    /* JADX WARN: Removed duplicated region for block: B:23:0x00a8  */
+    /* JADX WARN: Removed duplicated region for block: B:27:0x0067  */
+    @Override // android.graphics.drawable.Drawable
+    /*
+        Code decompiled incorrectly, please refer to instructions dump.
+    */
+    public final void draw(Canvas canvas) {
         int i;
-        int i2;
-        if (z && z2) {
-            return this;
+        Canvas canvas2;
+        p68 p68Var;
+        long currentAnimationTimeMillis = AnimationUtils.currentAnimationTimeMillis();
+        long j = currentAnimationTimeMillis - this.e;
+        this.e = currentAnimationTimeMillis;
+        if (j > 18) {
+            j = 16;
         }
-        int i3 = z2 ? this.b : 0;
-        iw6 iw6Var = z ? this.c : null;
-        int i4 = z2 ? this.e : 0;
+        boolean z = this.c;
         if (z) {
-            long j4 = this.f;
-            long j5 = this.g;
-            i = this.h;
-            i2 = this.i;
-            j3 = j5;
-            j2 = j4;
-        } else {
-            j2 = 0;
-            j3 = 0;
-            i = -1;
-            i2 = -1;
-        }
-        return new sk8(this.a, i3, iw6Var, this.d, i4, j2, j3, i, i2);
-    }
-
-    public final Bundle c(int i) {
-        Bundle bundle = new Bundle();
-        int i2 = this.b;
-        if (i < 3 || i2 != 0) {
-            bundle.putInt(j, i2);
-        }
-        iw6 iw6Var = this.c;
-        if (iw6Var != null) {
-            bundle.putBundle(k, iw6Var.b(i, false));
-        }
-        int i3 = this.e;
-        if (i < 3 || i3 != 0) {
-            bundle.putInt(l, i3);
-        }
-        long j2 = this.f;
-        if (i < 3 || j2 != 0) {
-            bundle.putLong(m, j2);
-        }
-        long j3 = this.g;
-        if (i < 3 || j3 != 0) {
-            bundle.putLong(n, j3);
-        }
-        int i4 = this.h;
-        if (i4 != -1) {
-            bundle.putInt(o, i4);
-        }
-        int i5 = this.i;
-        if (i5 != -1) {
-            bundle.putInt(p, i5);
-        }
-        return bundle;
-    }
-
-    public final boolean equals(Object obj) {
-        if (this == obj) {
-            return true;
-        }
-        if (obj != null && sk8.class == obj.getClass()) {
-            sk8 sk8Var = (sk8) obj;
-            if (a(sk8Var) && Objects.equals(this.a, sk8Var.a) && Objects.equals(this.d, sk8Var.d)) {
-                return true;
+            float f = this.d;
+            if (f < 1.0f) {
+                float f2 = (j / this.h) + f;
+                this.d = f2;
+                if (f2 >= 1.0f) {
+                    this.d = 1.0f;
+                } else {
+                    View view = this.f;
+                    if (view != null) {
+                        view.invalidate();
+                    }
+                    invalidateSelf();
+                }
+                Rect bounds = getBounds();
+                i = this.g;
+                if (i != 255) {
+                    canvas.save();
+                    canvas2 = canvas;
+                } else {
+                    canvas2 = canvas;
+                    canvas2.saveLayerAlpha(bounds.left, bounds.top, bounds.right, bounds.bottom, i, 31);
+                }
+                canvas2.translate(jg4.A(1.0f, this.d, ol.M(1.0f), bounds.centerX()), bounds.centerY());
+                float f3 = this.d * 500.0f;
+                float interpolation = f3 >= 100.0f ? j63.j.getInterpolation(f3 / 100.0f) * (-5.0f) : f3 < 484.0f ? (j63.j.getInterpolation((f3 - 100.0f) / 384.0f) * 95.0f) - 5.0f : 90.0f;
+                int i2 = this.b;
+                canvas2.scale((i2 * 1.45f) / ol.M(28.0f), (i2 * 1.5f) / ol.M(28.0f));
+                canvas2.rotate(interpolation);
+                p68Var = xtb.x3;
+                if (p68Var != null) {
+                    Paint paint = this.a;
+                    p68Var.b(canvas2, paint, f3);
+                    canvas2.scale(1.0f, -1.0f);
+                    xtb.x3.b(canvas2, paint, f3);
+                }
+                canvas2.restore();
             }
         }
-        return false;
-    }
-
-    public final int hashCode() {
-        return Objects.hash(this.a, Integer.valueOf(this.b), this.c, this.d, Integer.valueOf(this.e), Long.valueOf(this.f), Long.valueOf(this.g), Integer.valueOf(this.h), Integer.valueOf(this.i));
-    }
-
-    public final String toString() {
-        String str = "mediaItem=" + this.b + ", period=" + this.e + ", pos=" + this.f;
-        int i = this.h;
-        if (i == -1) {
-            return str;
+        if (!z) {
+            float f4 = this.d;
+            if (f4 > 0.0f) {
+                float f5 = f4 - (j / this.h);
+                this.d = f5;
+                if (f5 <= 0.0f) {
+                    this.d = 0.0f;
+                } else {
+                    View view2 = this.f;
+                    if (view2 != null) {
+                        view2.invalidate();
+                    }
+                    invalidateSelf();
+                }
+            }
         }
-        StringBuilder l2 = m00.l(str, ", contentPos=");
-        l2.append(this.g);
-        l2.append(", adGroup=");
-        l2.append(i);
-        l2.append(", ad=");
-        l2.append(this.i);
-        return l2.toString();
+        Rect bounds2 = getBounds();
+        i = this.g;
+        if (i != 255) {
+        }
+        canvas2.translate(jg4.A(1.0f, this.d, ol.M(1.0f), bounds2.centerX()), bounds2.centerY());
+        float f32 = this.d * 500.0f;
+        if (f32 >= 100.0f) {
+        }
+        int i22 = this.b;
+        canvas2.scale((i22 * 1.45f) / ol.M(28.0f), (i22 * 1.5f) / ol.M(28.0f));
+        canvas2.rotate(interpolation);
+        p68Var = xtb.x3;
+        if (p68Var != null) {
+        }
+        canvas2.restore();
+    }
+
+    @Override // android.graphics.drawable.Drawable
+    public final int getIntrinsicHeight() {
+        return this.b;
+    }
+
+    @Override // android.graphics.drawable.Drawable
+    public final int getIntrinsicWidth() {
+        return this.b;
+    }
+
+    @Override // android.graphics.drawable.Drawable
+    public final int getOpacity() {
+        return -2;
+    }
+
+    @Override // android.graphics.drawable.Drawable
+    public final void setAlpha(int i) {
+        this.g = i;
+    }
+
+    @Override // android.graphics.drawable.Drawable
+    public final void setColorFilter(ColorFilter colorFilter) {
+        this.a.setColorFilter(colorFilter);
     }
 }

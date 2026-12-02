@@ -1,96 +1,36 @@
 // default package
 
-import android.content.SharedPreferences;
-import java.lang.reflect.Array;
-import org.telegram.messenger.a;
-
-/* compiled from: r8-map-id-f62e236920763c998eb624a0ee24bec0d616b5d14d253ce5ce80e1d3a8d76c43 */
+/* compiled from: r8-map-id-a1fbd2bd6d1f506293aad2a8b3024b9d8b92e90e827b38a0958e3a1a37fff2c9 */
 /* loaded from: classes3.dex */
-public abstract class gu9 {
-    public static final String[] a = {"round_video_switch_back_to_front_ms", "round_video_switch_front_to_back_ms"};
-    public static final int[][] b = (int[][]) Array.newInstance((Class<?>) Integer.TYPE, 2, 8);
-    public static final int[] c = new int[2];
-    public static final int[] d = new int[2];
-    public static boolean e;
+public final /* synthetic */ class gu9 implements Runnable {
+    public final /* synthetic */ byte a;
+    public final /* synthetic */ tu9 b;
+    public final /* synthetic */ Exception c;
 
-    public static int a(int i) {
-        int i2 = c[i];
-        if (i2 == 0) {
-            return i == 0 ? 680 : 630;
-        }
-        int i3 = 0;
-        for (int i4 = 0; i4 < i2; i4++) {
-            i3 += b[i][i4];
-        }
-        return Math.round(i3 / i2);
+    public /* synthetic */ gu9(tu9 tu9Var, Exception exc, byte b) {
+        this.a = b;
+        this.b = tu9Var;
+        this.c = exc;
     }
 
-    public static void b() {
-        int[] iArr = c;
-        if (e) {
-            return;
+    @Override // java.lang.Runnable
+    public final void run() {
+        byte b = this.a;
+        Exception exc = this.c;
+        tu9 tu9Var = this.b;
+        switch (b) {
+            case 0:
+                tu9Var.h(exc);
+                break;
+            case 1:
+                tu9Var.h(exc);
+                break;
+            case 2:
+                tu9Var.h(exc);
+                break;
+            default:
+                tu9Var.h(exc);
+                break;
         }
-        e = true;
-        SharedPreferences sharedPreferences = a.b.getSharedPreferences("mainconfig", 0);
-        int i = 0;
-        while (true) {
-            String[] strArr = a;
-            if (i >= 2) {
-                return;
-            }
-            String string = sharedPreferences.getString(strArr[i], null);
-            if (string != null && !string.isEmpty()) {
-                String[] split = string.split(",");
-                for (int max = Math.max(0, split.length - 8); max < split.length; max++) {
-                    try {
-                        int max2 = Math.max(or7.d3, Math.min(2000, Integer.parseInt(split[max])));
-                        int[] iArr2 = b[i];
-                        int i2 = iArr[i];
-                        iArr[i] = i2 + 1;
-                        iArr2[i2] = max2;
-                    } catch (NumberFormatException unused) {
-                    }
-                }
-                d[i] = iArr[i] % 8;
-            }
-            i++;
-        }
-    }
-
-    public static void c(int i) {
-        int i2 = c[i];
-        int i3 = i2 == 8 ? d[i] : 0;
-        StringBuilder sb = new StringBuilder(i2 * 5);
-        for (int i4 = 0; i4 < i2; i4++) {
-            if (i4 > 0) {
-                sb.append(',');
-            }
-            sb.append(b[i][(i3 + i4) % 8]);
-        }
-        a.b.getSharedPreferences("mainconfig", 0).edit().putString(a[i], sb.toString()).apply();
-    }
-
-    public static synchronized int d(wt9 wt9Var, wt9 wt9Var2, int i) {
-        int a2;
-        synchronized (gu9.class) {
-            b();
-            if (wt9Var == wt9Var2) {
-                throw new IllegalArgumentException("Camera switch direction must change");
-            }
-            int i2 = wt9Var == wt9.b ? 0 : 1;
-            int max = Math.max(or7.d3, Math.min(2000, i));
-            int[] iArr = b[i2];
-            int[] iArr2 = d;
-            iArr[iArr2[i2]] = max;
-            iArr2[i2] = (iArr2[i2] + 1) % 8;
-            int[] iArr3 = c;
-            int i3 = iArr3[i2];
-            if (i3 < 8) {
-                iArr3[i2] = i3 + 1;
-            }
-            c(i2);
-            a2 = a(i2);
-        }
-        return a2;
     }
 }

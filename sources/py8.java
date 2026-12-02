@@ -1,31 +1,51 @@
 // default package
 
-/* compiled from: r8-map-id-f62e236920763c998eb624a0ee24bec0d616b5d14d253ce5ce80e1d3a8d76c43 */
+import java.util.ArrayList;
+import org.telegram.tgnet.ConnectionsManager;
+import org.telegram.tgnet.tl.TL_stars;
+
+/* compiled from: r8-map-id-a1fbd2bd6d1f506293aad2a8b3024b9d8b92e90e827b38a0958e3a1a37fff2c9 */
 /* loaded from: classes2.dex */
-public final class py8 extends fd3 {
-    public final /* synthetic */ cla F;
+public final /* synthetic */ class py8 implements Runnable {
+    public final /* synthetic */ byte a;
+    public final /* synthetic */ rla b;
 
-    public py8(cla claVar) {
-        this.F = claVar;
+    public /* synthetic */ py8(rla rlaVar, byte b) {
+        this.a = b;
+        this.b = rlaVar;
     }
 
-    @Override // fd3
-    public final void M() {
-        this.F.p();
-    }
-
-    @Override // fd3
-    public final void O() {
-        this.F.p();
-    }
-
-    @Override // fd3
-    public final void P(zc9 zc9Var) {
-        this.F.p();
-    }
-
-    @Override // fd3
-    public final void Q() {
-        this.F.p();
+    @Override // java.lang.Runnable
+    public final void run() {
+        byte b = this.a;
+        rla rlaVar = this.b;
+        switch (b) {
+            case 0:
+                s2b s2bVar = rlaVar.e;
+                s2bVar.getClass();
+                TL_stars.reorderStarGiftCollections reorderstargiftcollections = new TL_stars.reorderStarGiftCollections();
+                int i = s2bVar.a;
+                reorderstargiftcollections.peer = zg7.s1(i).j1(s2bVar.b);
+                ArrayList arrayList = s2bVar.e;
+                int size = arrayList.size();
+                int i2 = 0;
+                while (i2 < size) {
+                    Object obj = arrayList.get(i2);
+                    i2++;
+                    reorderstargiftcollections.order.add(Integer.valueOf(((TL_stars.TL_starGiftCollection) obj).collection_id));
+                }
+                ConnectionsManager.getInstance(i).sendRequest(reorderstargiftcollections, null);
+                s2bVar.j();
+                break;
+            case 1:
+                rlaVar.setReorderingCollections(true);
+                break;
+            case 2:
+                rlaVar.a();
+                break;
+            default:
+                rlaVar.p();
+                break;
+        }
     }
 }

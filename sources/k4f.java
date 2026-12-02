@@ -1,27 +1,16 @@
 // default package
 
-/* compiled from: r8-map-id-f62e236920763c998eb624a0ee24bec0d616b5d14d253ce5ce80e1d3a8d76c43 */
+/* compiled from: r8-map-id-a1fbd2bd6d1f506293aad2a8b3024b9d8b92e90e827b38a0958e3a1a37fff2c9 */
 /* loaded from: classes.dex */
 public abstract class k4f {
-    public final /* synthetic */ byte a = 1;
-
-    public final int hashCode() {
-        switch (this.a) {
-            case 1:
-                return toString().hashCode();
-            default:
-                return super.hashCode();
-        }
+    public static final rj9 a(Throwable th) {
+        th.getClass();
+        return new rj9(th);
     }
 
-    public final String toString() {
-        switch (this.a) {
-            case 1:
-                String b = md9.a(getClass()).b();
-                b.getClass();
-                return b;
-            default:
-                return super.toString();
+    public static final void b(Object obj) {
+        if (obj instanceof rj9) {
+            throw ((rj9) obj).a;
         }
     }
 }

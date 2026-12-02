@@ -1,18 +1,20 @@
 // default package
 
-import android.webkit.JavascriptInterface;
+import org.telegram.tgnet.RequestTimeDelegate;
 
-/* compiled from: r8-map-id-f62e236920763c998eb624a0ee24bec0d616b5d14d253ce5ce80e1d3a8d76c43 */
-/* loaded from: classes2.dex */
-public final class b5d {
-    public final /* synthetic */ c5d a;
+/* compiled from: r8-map-id-a1fbd2bd6d1f506293aad2a8b3024b9d8b92e90e827b38a0958e3a1a37fff2c9 */
+/* loaded from: classes.dex */
+public final /* synthetic */ class b5d implements RequestTimeDelegate {
+    public final /* synthetic */ d5d a;
+    public final /* synthetic */ c5d b;
 
-    public b5d(c5d c5dVar) {
-        this.a = c5dVar;
+    public /* synthetic */ b5d(d5d d5dVar, c5d c5dVar) {
+        this.a = d5dVar;
+        this.b = c5dVar;
     }
 
-    @JavascriptInterface
-    public void postEvent(String str, String str2) {
-        gl.d3(new vyc(this, str, (byte) 15));
+    @Override // org.telegram.tgnet.RequestTimeDelegate
+    public final void run(long j) {
+        ol.d3(new ebb(this.a, this.b, j, (byte) 15));
     }
 }

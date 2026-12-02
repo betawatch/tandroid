@@ -1,19 +1,12 @@
 // default package
 
-/* compiled from: r8-map-id-f62e236920763c998eb624a0ee24bec0d616b5d14d253ce5ce80e1d3a8d76c43 */
 /* loaded from: classes.dex */
-public final class o5e implements hv7 {
-    public static final o5e a = new o5e();
+public final class o5e {
+    public final fud a;
+    public final p5e b;
 
-    static {
-        psb.z(psb.q(rsd.class, psb.u(psb.q(rsd.class, psb.u(psb.q(rsd.class, new lqd(1)), 2)), 3)));
-    }
-
-    @Override // t44
-    public final /* synthetic */ void a(Object obj, Object obj2) {
-        if (obj != null) {
-            throw new ClassCastException();
-        }
-        throw null;
+    public o5e(fud fudVar, String str, Object[] objArr) {
+        this.a = fudVar;
+        this.b = new p5e(fudVar.getClass(), str, objArr);
     }
 }

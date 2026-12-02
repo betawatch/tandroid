@@ -1,16 +1,27 @@
 // default package
 
-/* compiled from: r8-map-id-f62e236920763c998eb624a0ee24bec0d616b5d14d253ce5ce80e1d3a8d76c43 */
+import java.util.ArrayList;
+
+/* compiled from: r8-map-id-a1fbd2bd6d1f506293aad2a8b3024b9d8b92e90e827b38a0958e3a1a37fff2c9 */
 /* loaded from: classes2.dex */
-public final class g81 {
-    public final String a;
-    public final byte b;
-    public final u71 c;
+public abstract class g81 extends la {
+    public final byte d;
+    public final ArrayList e = new ArrayList();
 
     /* JADX WARN: Multi-variable type inference failed */
-    public g81(String str, int i, u71 u71Var) {
-        this.a = str;
-        this.b = i;
-        this.c = u71Var;
+    public g81(int i) {
+        this.d = i;
+    }
+
+    public abstract void F();
+
+    @Override // sc9
+    public final int b() {
+        return this.e.size();
+    }
+
+    @Override // sc9
+    public final int d(int i) {
+        return ((n81) this.e.get(i)).a;
     }
 }

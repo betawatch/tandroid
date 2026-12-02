@@ -1,55 +1,33 @@
 // default package
 
-import java.util.ArrayList;
-import java.util.List;
-import org.telegram.messenger.voip.GroupCallMessage;
-import org.telegram.messenger.voip.GroupCallMessagesController;
-import org.telegram.tgnet.TLRPC;
+import android.view.View;
+import org.telegram.tgnet.TLObject;
+import org.telegram.ui.LaunchActivity;
 
-/* compiled from: r8-map-id-f62e236920763c998eb624a0ee24bec0d616b5d14d253ce5ce80e1d3a8d76c43 */
+/* compiled from: r8-map-id-a1fbd2bd6d1f506293aad2a8b3024b9d8b92e90e827b38a0958e3a1a37fff2c9 */
 /* loaded from: classes2.dex */
-public abstract class wc5 extends cc9 implements GroupCallMessagesController.CallMessageListener {
-    public List c;
-    public boolean d;
-    public int e;
-    public TLRPC.InputGroupCall f;
+public final class wc5 extends uf5 {
+    public final /* synthetic */ zc5 h0;
 
-    @Override // cc9
-    public final int b() {
-        List list = this.c;
-        if (list != null) {
-            return list.size();
-        }
-        return 0;
+    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
+    public wc5(zc5 zc5Var, LaunchActivity launchActivity) {
+        super(launchActivity);
+        this.h0 = zc5Var;
     }
 
-    @Override // org.telegram.messenger.voip.GroupCallMessagesController.CallMessageListener
-    public final void onNewGroupCallMessage(long j, GroupCallMessage groupCallMessage) {
-        if (this.c == null) {
-            this.c = new ArrayList();
-        }
-        this.c.add(0, groupCallMessage);
-        i(0);
+    @Override // uf5
+    public final void d(uf5 uf5Var) {
+        ed5 ed5Var = this.h0.N;
+        ed5 ed5Var2 = ed5.o5;
+        ed5Var.v1(uf5Var);
     }
 
-    @Override // org.telegram.messenger.voip.GroupCallMessagesController.CallMessageListener
-    public final void onPopGroupCallMessage() {
-        List list = this.c;
-        if (list == null || list.isEmpty()) {
-            return;
+    @Override // uf5, android.widget.FrameLayout, android.view.View
+    public final void onMeasure(int i, int i2) {
+        if (ol.P1()) {
+            super.onMeasure(View.MeasureSpec.makeMeasureSpec(Math.min(ol.M(420.0f), View.MeasureSpec.getSize(i)), TLObject.FLAG_30), i2);
+        } else {
+            super.onMeasure(i, i2);
         }
-        int size = this.c.size() - 1;
-        this.c.remove(size);
-        s(size);
-    }
-
-    @Override // cc9
-    public final void t(zc9 zc9Var, int i) {
-        uc5 uc5Var = (uc5) zc9Var;
-        List list = this.c;
-        if (list == null || list.size() <= i) {
-            return;
-        }
-        ((vc5) uc5Var.a).set((GroupCallMessage) this.c.get(i));
     }
 }

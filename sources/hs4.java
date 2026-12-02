@@ -1,71 +1,32 @@
 // default package
 
-import android.util.Log;
-import java.util.ArrayList;
-import java.util.Iterator;
-import java.util.LinkedHashSet;
+import org.telegram.ui.Components.FragmentContextView;
 
-/* compiled from: r8-map-id-f62e236920763c998eb624a0ee24bec0d616b5d14d253ce5ce80e1d3a8d76c43 */
-/* loaded from: classes.dex */
-public final class hs4 implements fs4 {
-    public final /* synthetic */ is4 a;
+/* compiled from: r8-map-id-a1fbd2bd6d1f506293aad2a8b3024b9d8b92e90e827b38a0958e3a1a37fff2c9 */
+/* loaded from: classes2.dex */
+public final /* synthetic */ class hs4 implements Runnable {
+    public final /* synthetic */ byte a;
+    public final /* synthetic */ FragmentContextView b;
 
-    public hs4(is4 is4Var) {
-        this.a = is4Var;
+    public /* synthetic */ hs4(FragmentContextView fragmentContextView, byte b) {
+        this.a = b;
+        this.b = fragmentContextView;
     }
 
-    @Override // fs4
-    public final boolean a(ArrayList arrayList, ArrayList arrayList2) {
-        boolean U;
-        is4 is4Var = this.a;
-        ArrayList arrayList3 = is4Var.n;
-        if (is4.K(2)) {
-            Log.v("FragmentManager", "FragmentManager has the following pending actions inside of prepareBackStackState: " + is4Var.a);
+    @Override // java.lang.Runnable
+    public final void run() {
+        byte b = this.a;
+        FragmentContextView fragmentContextView = this.b;
+        switch (b) {
+            case 0:
+                float[] fArr = FragmentContextView.W0;
+                fragmentContextView.O.g = 0.0f;
+                fragmentContextView.M.invalidate();
+                break;
+            default:
+                float[] fArr2 = FragmentContextView.W0;
+                fragmentContextView.o(true);
+                break;
         }
-        if (is4Var.d.isEmpty()) {
-            Log.i("FragmentManager", "Ignoring call to start back stack pop because the back stack is empty.");
-            U = false;
-        } else {
-            ud0 ud0Var = (ud0) m00.g(1, is4Var.d);
-            is4Var.h = ud0Var;
-            ArrayList arrayList4 = ud0Var.a;
-            int size = arrayList4.size();
-            int i = 0;
-            while (i < size) {
-                Object obj = arrayList4.get(i);
-                i++;
-                fr4 fr4Var = ((ys4) obj).b;
-                if (fr4Var != null) {
-                    fr4Var.y = true;
-                }
-            }
-            U = is4Var.U(arrayList, arrayList2, -1, 0);
-        }
-        if (!arrayList3.isEmpty() && arrayList.size() > 0) {
-            ((Boolean) arrayList2.get(arrayList.size() - 1)).getClass();
-            LinkedHashSet linkedHashSet = new LinkedHashSet();
-            int size2 = arrayList.size();
-            int i2 = 0;
-            while (i2 < size2) {
-                Object obj2 = arrayList.get(i2);
-                i2++;
-                linkedHashSet.addAll(is4.F((ud0) obj2));
-            }
-            int size3 = arrayList3.size();
-            int i3 = 0;
-            while (i3 < size3) {
-                Object obj3 = arrayList3.get(i3);
-                i3++;
-                if (obj3 != null) {
-                    nic.d();
-                    return false;
-                }
-                Iterator it = linkedHashSet.iterator();
-                if (it.hasNext()) {
-                    throw null;
-                }
-            }
-        }
-        return U;
     }
 }

@@ -1,71 +1,29 @@
 // default package
 
+import j$.util.function.Consumer$-CC;
 import java.util.ArrayList;
-import org.telegram.tgnet.RequestDelegate;
-import org.telegram.tgnet.TLObject;
-import org.telegram.tgnet.TLRPC;
-import org.telegram.ui.ActionBar.e;
+import java.util.function.Consumer;
 
-/* compiled from: r8-map-id-f62e236920763c998eb624a0ee24bec0d616b5d14d253ce5ce80e1d3a8d76c43 */
-/* loaded from: classes2.dex */
-public final /* synthetic */ class be7 implements RequestDelegate {
-    public final /* synthetic */ byte a = 0;
-    public final /* synthetic */ int b;
-    public final /* synthetic */ boolean c;
-    public final /* synthetic */ kr7 d;
-    public final /* synthetic */ Object e;
-    public final /* synthetic */ Object f;
+/* compiled from: r8-map-id-a1fbd2bd6d1f506293aad2a8b3024b9d8b92e90e827b38a0958e3a1a37fff2c9 */
+/* loaded from: classes.dex */
+public final /* synthetic */ class be7 implements Consumer {
+    public final /* synthetic */ zg7 a;
+    public final /* synthetic */ long b;
 
-    public /* synthetic */ be7(fg7 fg7Var, int i, TLRPC.Chat chat, TLRPC.User user, boolean z) {
-        this.d = fg7Var;
-        this.b = i;
-        this.e = chat;
-        this.f = user;
-        this.c = z;
+    public /* synthetic */ be7(zg7 zg7Var, long j) {
+        this.a = zg7Var;
+        this.b = j;
     }
 
-    @Override // org.telegram.tgnet.RequestDelegate
-    public final void run(TLObject tLObject, TLRPC.TL_error tL_error) {
-        byte b = this.a;
-        Object obj = this.f;
-        Object obj2 = this.e;
-        kr7 kr7Var = this.d;
-        switch (b) {
-            case 0:
-                fg7 fg7Var = (fg7) kr7Var;
-                TLRPC.Chat chat = (TLRPC.Chat) obj2;
-                TLRPC.User user = (TLRPC.User) obj;
-                fg7Var.getClass();
-                if (tL_error == null) {
-                    ArrayList arrayList = new ArrayList();
-                    arrayList.add(Integer.valueOf(this.b));
-                    fg7Var.getMessagesStorage().e2(chat != null ? -chat.id : user.id, arrayList, !this.c, -1, 0, false, null);
-                    fg7Var.Y3((TLRPC.Updates) tLObject, false);
-                    break;
-                }
-                break;
-            case 1:
-                gl.d3(new f55((e) kr7Var, obj2, this.b, obj, this.c, tLObject, (byte) 1));
-                break;
-            default:
-                gl.d3(new f55((e) kr7Var, obj2, this.b, (Object) tLObject, this.c, (TLObject) obj, (byte) 2));
-                break;
-        }
+    @Override // java.util.function.Consumer
+    /* renamed from: accept */
+    public final void x(Object obj) {
+        zg7 zg7Var = this.a;
+        zg7Var.getClass();
+        ol.d3(new sb7(zg7Var, (ArrayList) obj, this.b, (byte) 2));
     }
 
-    public /* synthetic */ be7(hq7 hq7Var, eq7 eq7Var, int i, String str, boolean z) {
-        this.d = hq7Var;
-        this.e = eq7Var;
-        this.b = i;
-        this.f = str;
-        this.c = z;
-    }
-
-    public /* synthetic */ be7(ud8 ud8Var, String str, int i, boolean z, TLRPC.User user) {
-        this.d = ud8Var;
-        this.e = str;
-        this.b = i;
-        this.c = z;
-        this.f = user;
+    public final /* synthetic */ Consumer andThen(Consumer consumer) {
+        return Consumer$-CC.$default$andThen(this, consumer);
     }
 }

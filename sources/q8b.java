@@ -1,79 +1,40 @@
 // default package
 
-import android.content.Context;
-import android.view.View;
-import org.telegram.tgnet.TLRPC;
+import android.graphics.drawable.BitmapDrawable;
+import android.graphics.drawable.Drawable;
+import android.widget.ImageView;
+import org.telegram.messenger.ImageReceiver;
 
-/* compiled from: r8-map-id-f62e236920763c998eb624a0ee24bec0d616b5d14d253ce5ce80e1d3a8d76c43 */
+/* compiled from: r8-map-id-a1fbd2bd6d1f506293aad2a8b3024b9d8b92e90e827b38a0958e3a1a37fff2c9 */
 /* loaded from: classes2.dex */
-public final class q8b extends gdc {
-    public static final /* synthetic */ int b = 0;
+public final class q8b extends ImageReceiver {
+    public final /* synthetic */ stb K1;
+    public final /* synthetic */ r8b L1;
 
-    static {
-        gdc.h(new q8b());
+    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
+    public q8b(r8b r8bVar, stb stbVar) {
+        super(null);
+        this.L1 = r8bVar;
+        this.K1 = stbVar;
     }
 
-    @Override // gdc
-    public final void a(ub9 ub9Var, View view, hdc hdcVar) {
-        r8b r8bVar = (r8b) view;
-        boolean z = false;
-        r8bVar.b(hdcVar != null && hdcVar.e, true);
-        if ((ub9Var instanceof vec) && ((vec) ub9Var).k3) {
-            z = true;
-        }
-        r8bVar.c(z);
-    }
-
-    /* JADX WARN: Removed duplicated region for block: B:16:0x006e  */
-    /* JADX WARN: Removed duplicated region for block: B:23:0x0078  */
-    @Override // gdc
-    /*
-        Code decompiled incorrectly, please refer to instructions dump.
-    */
-    public final void b(View view, hdc hdcVar, boolean z, qec qecVar, vec vecVar) {
-        int i = qecVar.f;
-        r8b r8bVar = (r8b) view;
-        TLRPC.TL_messages_stickerSet tL_messages_stickerSet = (TLRPC.TL_messages_stickerSet) hdcVar.H;
-        boolean z2 = false;
-        r8bVar.d(tL_messages_stickerSet, z, false);
-        r8bVar.b(hdcVar.e, false);
-        r8bVar.c(vecVar.k3);
-        r8bVar.setOnOptionsClick(hdcVar.E);
-        r8bVar.E.setOnClickListener(hdcVar.F);
-        r8bVar.F.setOnClickListener(hdcVar.F);
-        r8bVar.G.setOnClickListener(hdcVar.F);
-        TLRPC.StickerSet stickerSet = tL_messages_stickerSet.set;
-        if (stickerSet == null || !stickerSet.emojis) {
-            return;
-        }
-        int i2 = 1;
-        boolean D0 = nv6.d0(i).D0(tL_messages_stickerSet.set.id, true);
-        boolean p = dgc.h(i).p();
-        boolean z3 = !p;
-        if (!p) {
-            for (int i3 = 0; i3 < tL_messages_stickerSet.documents.size(); i3++) {
-                if (z77.m3(tL_messages_stickerSet.documents.get(i3))) {
-                }
+    @Override // org.telegram.messenger.ImageReceiver
+    public final boolean h0(Drawable drawable, String str, int i, boolean z, int i2) {
+        r8b r8bVar = this.L1;
+        ImageView imageView = r8bVar.K;
+        if ((drawable instanceof BitmapDrawable) && r8bVar.L == 0) {
+            int J0 = ol.J0(((BitmapDrawable) drawable).getBitmap());
+            r8bVar.L = J0;
+            if (J0 == -1 || J0 == 0) {
+                int i3 = xtb.q5;
+                stb stbVar = this.K1;
+                r8bVar.L = xtb.v0(i3, stbVar);
+                vub.B(imageView, xtb.b0(ol.M(12.0f), r8bVar.L), vub.M(i3), stbVar);
+            } else {
+                imageView.setBackground(xtb.b0(ol.M(12.0f), r8bVar.L));
             }
-            if (z2) {
-                i2 = D0 ? 4 : 3;
-            } else if (D0 && !tL_messages_stickerSet.set.official) {
-                i2 = 2;
-            }
-            r8bVar.e(i2);
+            invalidate();
         }
-        z2 = z3;
-        if (z2) {
-        }
-        r8bVar.e(i2);
-    }
-
-    @Override // gdc
-    public final View d(Context context, ub9 ub9Var, int i, atb atbVar) {
-        r8b r8bVar = new r8b(context, 1);
-        if (ub9Var instanceof vec) {
-            r8bVar.setOnReorderButtonTouchListener(new f8((vec) ub9Var, r8bVar, (byte) 7));
-        }
-        return r8bVar;
+        return super.h0(drawable, str, i, z, i2);
     }
 }

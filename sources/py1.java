@@ -1,70 +1,22 @@
 // default package
 
-import android.graphics.Canvas;
-import android.graphics.drawable.Drawable;
-import android.widget.FrameLayout;
+import org.telegram.ui.ActionBar.ActionBarPopupWindow$ActionBarPopupWindowLayout;
 import org.telegram.ui.Components.ChatActivityEnterView;
-import org.telegram.ui.Components.c;
 
-/* compiled from: r8-map-id-f62e236920763c998eb624a0ee24bec0d616b5d14d253ce5ce80e1d3a8d76c43 */
+/* compiled from: r8-map-id-a1fbd2bd6d1f506293aad2a8b3024b9d8b92e90e827b38a0958e3a1a37fff2c9 */
 /* loaded from: classes2.dex */
-public final /* synthetic */ class py1 implements my4 {
-    public final /* synthetic */ byte a;
-    public final /* synthetic */ c b;
-    public final /* synthetic */ FrameLayout c;
+public final class py1 extends m8 {
+    public final /* synthetic */ ChatActivityEnterView o;
 
-    public /* synthetic */ py1(c cVar, FrameLayout frameLayout, byte b) {
-        this.a = b;
-        this.b = cVar;
-        this.c = frameLayout;
+    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
+    public py1(ChatActivityEnterView chatActivityEnterView, ActionBarPopupWindow$ActionBarPopupWindowLayout actionBarPopupWindow$ActionBarPopupWindowLayout) {
+        super(actionBarPopupWindow$ActionBarPopupWindowLayout, -2, -2);
+        this.o = chatActivityEnterView;
     }
 
-    @Override // my4
-    public final void a(Canvas canvas) {
-        jr1 jr1Var;
-        byte b = this.a;
-        FrameLayout frameLayout = this.c;
-        c cVar = this.b;
-        cVar.getClass();
-        switch (b) {
-            case 0:
-                frameLayout.getLocationInWindow(new int[2]);
-                ChatActivityEnterView chatActivityEnterView = cVar.a;
-                wra wraVar = chatActivityEnterView.b2;
-                wraVar.getLocationInWindow(new int[2]);
-                canvas.save();
-                canvas.translate(r4[0] - r0[0], r4[1] - r0[1]);
-                Drawable backgroundImage = wraVar.getBackgroundImage();
-                if (backgroundImage != null) {
-                    backgroundImage.draw(canvas);
-                }
-                ov1 ov1Var = chatActivityEnterView.E3;
-                jr1Var = ov1Var != null ? ov1Var.A0 : null;
-                if (jr1Var != null && jr1Var.getWidth() > 0) {
-                    canvas.translate(jr1Var.getX(), jr1Var.getY());
-                    jr1Var.draw(canvas);
-                }
-                canvas.restore();
-                break;
-            default:
-                frameLayout.getLocationInWindow(new int[2]);
-                ChatActivityEnterView chatActivityEnterView2 = cVar.a;
-                wra wraVar2 = chatActivityEnterView2.b2;
-                wraVar2.getLocationInWindow(new int[2]);
-                canvas.save();
-                canvas.translate(r4[0] - r0[0], r4[1] - r0[1]);
-                Drawable backgroundImage2 = wraVar2.getBackgroundImage();
-                if (backgroundImage2 != null) {
-                    backgroundImage2.draw(canvas);
-                }
-                ov1 ov1Var2 = chatActivityEnterView2.E3;
-                jr1Var = ov1Var2 != null ? ov1Var2.A0 : null;
-                if (jr1Var != null && jr1Var.getWidth() > 0) {
-                    canvas.translate(jr1Var.getX(), jr1Var.getY());
-                    jr1Var.draw(canvas);
-                }
-                canvas.restore();
-                break;
-        }
+    @Override // m8, android.widget.PopupWindow
+    public final void dismiss() {
+        d(true);
+        this.o.K0.invalidate();
     }
 }

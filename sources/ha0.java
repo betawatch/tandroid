@@ -1,57 +1,31 @@
 // default package
 
-/* compiled from: r8-map-id-f62e236920763c998eb624a0ee24bec0d616b5d14d253ce5ce80e1d3a8d76c43 */
-/* loaded from: classes.dex */
-public final class ha0 {
-    public final String a;
-    public final String b;
-    public final String c;
+import java.util.List;
 
-    public ha0(String str, String str2, String str3) {
-        if (str == null) {
-            u5d.j("Null crashlyticsInstallId");
-            throw null;
-        }
-        this.a = str;
-        this.b = str2;
-        this.c = str3;
+/* compiled from: r8-map-id-a1fbd2bd6d1f506293aad2a8b3024b9d8b92e90e827b38a0958e3a1a37fff2c9 */
+/* loaded from: classes.dex */
+public final class ha0 extends t13 {
+    public final List a;
+
+    public ha0(List list) {
+        this.a = list;
     }
 
     public final boolean equals(Object obj) {
         if (obj == this) {
             return true;
         }
-        if (obj instanceof ha0) {
-            ha0 ha0Var = (ha0) obj;
-            if (this.a.equals(ha0Var.a)) {
-                String str = ha0Var.b;
-                String str2 = this.b;
-                if (str2 != null ? str2.equals(str) : str == null) {
-                    String str3 = ha0Var.c;
-                    String str4 = this.c;
-                    if (str4 != null ? str4.equals(str3) : str3 == null) {
-                        return true;
-                    }
-                }
-            }
+        if (!(obj instanceof t13)) {
+            return false;
         }
-        return false;
+        return this.a.equals(((ha0) ((t13) obj)).a);
     }
 
     public final int hashCode() {
-        int hashCode = (this.a.hashCode() ^ 1000003) * 1000003;
-        String str = this.b;
-        int hashCode2 = (hashCode ^ (str == null ? 0 : str.hashCode())) * 1000003;
-        String str2 = this.c;
-        return hashCode2 ^ (str2 != null ? str2.hashCode() : 0);
+        return 1000003 ^ this.a.hashCode();
     }
 
     public final String toString() {
-        StringBuilder sb = new StringBuilder("InstallIds{crashlyticsInstallId=");
-        sb.append(this.a);
-        sb.append(", firebaseInstallationId=");
-        sb.append(this.b);
-        sb.append(", firebaseAuthenticationToken=");
-        return m00.k(sb, this.c, "}");
+        return "RolloutsState{rolloutAssignments=" + this.a + "}";
     }
 }

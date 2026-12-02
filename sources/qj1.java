@@ -1,46 +1,36 @@
 // default package
 
-import android.app.Activity;
-import android.widget.FrameLayout;
+import org.telegram.tgnet.TLRPC;
+import org.telegram.ui.TwoStepVerificationActivity;
 
-/* compiled from: r8-map-id-f62e236920763c998eb624a0ee24bec0d616b5d14d253ce5ce80e1d3a8d76c43 */
+/* compiled from: r8-map-id-a1fbd2bd6d1f506293aad2a8b3024b9d8b92e90e827b38a0958e3a1a37fff2c9 */
 /* loaded from: classes2.dex */
-public final class qj1 extends FrameLayout {
-    public final vec a;
-    public final atb b;
-    public final int c;
-    public final int d;
-    public final yd e;
-    public final /* synthetic */ sj1 f;
+public final /* synthetic */ class qj1 implements bdc {
+    public final /* synthetic */ byte a;
+    public final /* synthetic */ jk1 b;
+    public final /* synthetic */ TwoStepVerificationActivity c;
 
-    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
-    public qj1(sj1 sj1Var, Activity activity, int i, int i2, int i3, yd ydVar, atb atbVar) {
-        super(activity);
-        this.f = sj1Var;
-        this.d = i;
-        this.c = i2;
-        this.b = atbVar;
-        this.e = ydVar;
-        vec vecVar = new vec(activity, i2, i3, true, new c(this, (byte) 25), new fe1((Object) this, (byte) 3), null, atbVar);
-        this.a = vecVar;
-        setClipChildren(false);
-        setClipToPadding(false);
-        vecVar.setClipToPadding(false);
-        vecVar.y1(gl.M(12.0f), gl.M(16.0f), false);
-        vecVar.g3.r = false;
-        vecVar.setCaptureSectionsDecoratorAllowed(true);
-        vecVar.setOverScrollMode(0);
-        addView(vecVar, vxe.c(-1.0f, -1));
-        vecVar.setOnScrollListener(new pj1(this, ydVar, (byte) 0));
-        j15 j15Var = sj1Var.x.d1;
-        if (j15Var != null) {
-            j15Var.b(vecVar);
-        }
+    public /* synthetic */ qj1(jk1 jk1Var, TwoStepVerificationActivity twoStepVerificationActivity, byte b) {
+        this.a = b;
+        this.b = jk1Var;
+        this.c = twoStepVerificationActivity;
     }
 
-    @Override // android.view.ViewGroup, android.view.View
-    public final void onAttachedToWindow() {
-        super.onAttachedToWindow();
-        this.a.g3.O(false);
+    @Override // bdc
+    public final void g(TLRPC.TL_inputCheckPasswordSRP tL_inputCheckPasswordSRP) {
+        byte b = this.a;
+        TwoStepVerificationActivity twoStepVerificationActivity = this.c;
+        jk1 jk1Var = this.b;
+        switch (b) {
+            case 0:
+                jk1Var.G(false, tL_inputCheckPasswordSRP, twoStepVerificationActivity);
+                break;
+            case 1:
+                jk1Var.G(true, tL_inputCheckPasswordSRP, twoStepVerificationActivity);
+                break;
+            default:
+                jk1Var.G(true, tL_inputCheckPasswordSRP, twoStepVerificationActivity);
+                break;
+        }
     }
 }

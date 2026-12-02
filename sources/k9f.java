@@ -1,24 +1,40 @@
 // default package
 
-import android.os.Bundle;
-import java.util.ArrayList;
+import android.view.View;
+import android.view.ViewGroup;
+import android.widget.FrameLayout;
+import org.telegram.messenger.beta.R;
 
-/* compiled from: r8-map-id-f62e236920763c998eb624a0ee24bec0d616b5d14d253ce5ce80e1d3a8d76c43 */
-/* loaded from: classes.dex */
+/* compiled from: r8-map-id-a1fbd2bd6d1f506293aad2a8b3024b9d8b92e90e827b38a0958e3a1a37fff2c9 */
+/* loaded from: classes3.dex */
 public abstract class k9f {
-    public static final ArrayList a(ArrayList arrayList) {
-        ArrayList arrayList2 = new ArrayList();
-        int size = arrayList.size();
-        int i = 0;
-        while (i < size) {
-            Object obj = arrayList.get(i);
-            i++;
-            jad jadVar = (jad) obj;
-            Bundle bundle = new Bundle();
-            bundle.putInt("event_type", jadVar.a);
-            bundle.putLong("event_timestamp", jadVar.b);
-            arrayList2.add(bundle);
+    public static vnc a(View view, xnc xncVar) {
+        vnc vncVar = xncVar.b;
+        if (vncVar != null) {
+            return vncVar;
         }
-        return arrayList2;
+        View rootView = view.getRootView();
+        if (view == rootView) {
+            of6.i("Cannot add OnPostDrawListener to root view");
+            return null;
+        }
+        if (!(rootView instanceof ViewGroup)) {
+            return null;
+        }
+        ViewGroup viewGroup = (ViewGroup) rootView;
+        vnc vncVar2 = (vnc) viewGroup.getTag(R.id.tag_view_on_post_draw_root_state);
+        if (vncVar2 == null) {
+            oo4 oo4Var = new oo4(viewGroup.getContext());
+            vnc vncVar3 = new vnc(oo4Var);
+            viewGroup.setTag(R.id.tag_view_on_post_draw_root_state, vncVar3);
+            if (viewGroup instanceof FrameLayout) {
+                viewGroup.addView(oo4Var, new FrameLayout.LayoutParams(1, 1, 17));
+            } else {
+                viewGroup.addView(oo4Var, new ViewGroup.LayoutParams(1, 1));
+            }
+            vncVar2 = vncVar3;
+        }
+        xncVar.b = vncVar2;
+        return vncVar2;
     }
 }

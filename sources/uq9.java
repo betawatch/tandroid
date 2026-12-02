@@ -1,98 +1,120 @@
 // default package
 
-import android.content.Context;
-import android.view.MotionEvent;
-import android.widget.FrameLayout;
+import android.text.SpannableStringBuilder;
+import android.text.Spanned;
+import android.text.TextUtils;
+import java.util.ArrayList;
+import java.util.IdentityHashMap;
+import org.telegram.tgnet.TLObject;
 import org.telegram.tgnet.tl.TL_iv;
 
-/* compiled from: r8-map-id-f62e236920763c998eb624a0ee24bec0d616b5d14d253ce5ce80e1d3a8d76c43 */
-/* loaded from: classes3.dex */
-public final class uq9 extends FrameLayout {
-    public final xk9 a;
-    public TL_iv.pageTableCell b;
+/* compiled from: r8-map-id-a1fbd2bd6d1f506293aad2a8b3024b9d8b92e90e827b38a0958e3a1a37fff2c9 */
+/* loaded from: classes.dex */
+public final class uq9 {
+    public final TL_iv.RichText a;
+    public final IdentityHashMap b;
+    public final int c;
+    public final int d;
 
-    public uq9(Context context, atb atbVar) {
-        super(context);
-        xk9 xk9Var = new xk9(context, atbVar);
-        this.a = xk9Var;
-        xk9Var.setTextSize(1, Math.max(8, wja.S0 - 2));
-        xk9Var.setAllowNewlines(true);
-        setCompact(false);
-        addView(xk9Var, vxe.e(-1, -2, 51));
+    public uq9(TL_iv.RichText richText, IdentityHashMap identityHashMap, int i, int i2) {
+        this.a = richText;
+        this.b = identityHashMap;
+        this.c = i;
+        this.d = i2;
     }
 
-    public final void a() {
-        xk9 xk9Var = this.a;
-        FrameLayout.LayoutParams layoutParams = (FrameLayout.LayoutParams) xk9Var.getLayoutParams();
-        TL_iv.pageTableCell pagetablecell = this.b;
-        int i = pagetablecell.align_right ? 5 : pagetablecell.align_center ? 1 : 3;
-        layoutParams.gravity = pagetablecell.valign_middle ? i | 16 : pagetablecell.valign_bottom ? i | 80 : i | 48;
-        xk9Var.setLayoutParams(layoutParams);
-        TL_iv.pageTableCell pagetablecell2 = this.b;
-        xk9Var.setGravity(pagetablecell2.align_right ? 53 : pagetablecell2.align_center ? 49 : 51);
-        xk9Var.setTypeface(null);
+    public static uq9 a(rq9 rq9Var, uq uqVar) {
+        IdentityHashMap identityHashMap = new IdentityHashMap();
+        lp9 lp9Var = (lp9) uqVar.c;
+        SpannableStringBuilder o = rq9Var.o(lp9Var.a, lp9Var.b, identityHashMap);
+        Spanned spanned = (Spanned) uqVar.d;
+        int spanEnd = spanned.getSpanEnd(lp9Var);
+        int i = uqVar.b;
+        int i2 = spanEnd - i;
+        if (o.length() == i2 && TextUtils.regionMatches(o, 0, spanned, i, i2)) {
+            return new uq9(lp9Var.a, identityHashMap, o.length(), lp9Var.b);
+        }
+        ve4.d("RichQuote: laid out text doesn't match the formatted one");
+        return null;
     }
 
-    /* JADX WARN: Code restructure failed: missing block: B:6:0x001e, code lost:
-    
-        if ((gr9.q(0, r0.length(), r0) & 1) == 0) goto L8;
-     */
-    /*
-        Code decompiled incorrectly, please refer to instructions dump.
-    */
-    public final void b(TL_iv.pageTableCell pagetablecell) {
-        boolean z;
-        this.b = pagetablecell;
-        a();
-        CharSequence h = eob.h(pagetablecell);
-        if (pagetablecell.header) {
-            z = true;
-            if (h.length() != 0) {
+    public final TL_iv.RichText b(int i, int i2) {
+        int max = Math.max(0, i);
+        int i3 = this.c;
+        int min = Math.min(i3, i2);
+        if (max >= min) {
+            return null;
+        }
+        TL_iv.RichText richText = this.a;
+        return (max == 0 && min == i3) ? richText : c(richText, max, min);
+    }
+
+    public final TL_iv.RichText c(TL_iv.RichText richText, int i, int i2) {
+        int[] iArr;
+        int i3;
+        int i4;
+        if (richText != null && (iArr = (int[]) this.b.get(richText)) != null && (i3 = iArr[0]) != (i4 = iArr[1]) && i4 > i && i3 < i2) {
+            if (i > i3 || i4 > i2) {
+                if (richText instanceof TL_iv.textPlain) {
+                    String str = ((TL_iv.textPlain) richText).text;
+                    if (str != null && str.length() == i4 - i3) {
+                        int max = Math.max(i, i3) - i3;
+                        int min = Math.min(i2, i4) - i3;
+                        if (max > 0 && max < str.length() && Character.isLowSurrogate(str.charAt(max))) {
+                            max--;
+                        }
+                        if (min > 0 && min < str.length() && Character.isLowSurrogate(str.charAt(min))) {
+                            min++;
+                        }
+                        TL_iv.textPlain textplain = new TL_iv.textPlain();
+                        textplain.text = str.substring(max, min);
+                        return textplain;
+                    }
+                } else {
+                    if (!(richText instanceof TL_iv.textConcat)) {
+                        if (!(richText instanceof TL_iv.textMath) && !(richText instanceof TL_iv.textCustomEmoji) && !(richText instanceof TL_iv.textDate) && !(richText instanceof TL_iv.textDiff) && !(richText instanceof TL_iv.textButton)) {
+                            TL_iv.RichText richText2 = richText.text;
+                            if (richText2 != null) {
+                                TL_iv.RichText c = c(richText2, i, i2);
+                                if (c != null) {
+                                    try {
+                                        richText = (TL_iv.RichText) TLObject.deepCopy(richText, new zf8((byte) 21));
+                                    } catch (Exception e) {
+                                        ve4.g(e, true);
+                                        richText = null;
+                                    }
+                                    if (richText != null) {
+                                        richText.text = c;
+                                    }
+                                }
+                            }
+                        }
+                        return richText;
+                    }
+                    ArrayList<TL_iv.RichText> arrayList = new ArrayList<>();
+                    ArrayList<TL_iv.RichText> arrayList2 = richText.texts;
+                    int size = arrayList2.size();
+                    int i5 = 0;
+                    while (i5 < size) {
+                        TL_iv.RichText richText3 = arrayList2.get(i5);
+                        i5++;
+                        TL_iv.RichText c2 = c(richText3, i, i2);
+                        if (c2 != null) {
+                            arrayList.add(c2);
+                        }
+                    }
+                    if (!arrayList.isEmpty()) {
+                        if (arrayList.size() == 1) {
+                            return arrayList.get(0);
+                        }
+                        TL_iv.textConcat textconcat = new TL_iv.textConcat();
+                        textconcat.texts = arrayList;
+                        return textconcat;
+                    }
+                }
             }
-            xk9 xk9Var = this.a;
-            xk9Var.setAutoBold(z);
-            xk9Var.setTextSilently(yw3.m(h, xk9Var.getPaint().getFontMetricsInt(), false, null, 0));
-            xk9Var.f();
+            return richText;
         }
-        z = false;
-        xk9 xk9Var2 = this.a;
-        xk9Var2.setAutoBold(z);
-        xk9Var2.setTextSilently(yw3.m(h, xk9Var2.getPaint().getFontMetricsInt(), false, null, 0));
-        xk9Var2.f();
-    }
-
-    @Override // android.view.ViewGroup, android.view.View
-    public final boolean dispatchTouchEvent(MotionEvent motionEvent) {
-        xk9 xk9Var = this.a;
-        if (xk9Var.getVisibility() == 0 && motionEvent.getActionMasked() != 3) {
-            float x = motionEvent.getX();
-            float y = motionEvent.getY();
-            boolean z = x >= ((float) xk9Var.getLeft()) && x < ((float) xk9Var.getRight());
-            boolean z2 = y < ((float) xk9Var.getTop()) || y >= ((float) xk9Var.getBottom());
-            if (z && z2 && xk9Var.getHeight() > 0) {
-                float max = Math.max(0.0f, Math.min(y - xk9Var.getTop(), xk9Var.getHeight() - 1));
-                MotionEvent obtain = MotionEvent.obtain(motionEvent);
-                obtain.setLocation(x - xk9Var.getLeft(), max);
-                boolean onTouchEvent = xk9Var.onTouchEvent(obtain);
-                obtain.recycle();
-                return onTouchEvent;
-            }
-        }
-        return super.dispatchTouchEvent(motionEvent);
-    }
-
-    public void setCompact(boolean z) {
-        xk9 xk9Var = this.a;
-        if (z) {
-            xk9Var.setPadding(gl.M(5.0f), gl.M(5.0f), gl.M(5.0f), gl.M(5.0f));
-            xk9Var.setMinHeight(gl.M(18.0f));
-        } else {
-            xk9Var.setPadding(gl.M(12.0f), gl.M(8.0f), gl.M(12.0f), gl.M(9.0f));
-            xk9Var.setMinHeight(gl.M(36.0f));
-        }
-    }
-
-    public void setLocked(boolean z) {
-        this.a.setLocked(z);
+        return null;
     }
 }

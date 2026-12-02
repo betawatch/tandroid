@@ -1,72 +1,81 @@
 // default package
 
-import android.content.Context;
-import android.graphics.drawable.Drawable;
-import android.graphics.drawable.ShapeDrawable;
-import android.os.Build;
+import android.os.Bundle;
+import j$.util.DesugarCollections;
+import java.util.ArrayList;
+import java.util.Arrays;
+import java.util.Collections;
+import java.util.List;
 
-/* compiled from: r8-map-id-f62e236920763c998eb624a0ee24bec0d616b5d14d253ce5ce80e1d3a8d76c43 */
-/* loaded from: classes2.dex */
-public final class yq4 extends o51 implements y94 {
-    public final qm0 m0;
-    public final atb n0;
-    public boolean o0;
+/* compiled from: r8-map-id-a1fbd2bd6d1f506293aad2a8b3024b9d8b92e90e827b38a0958e3a1a37fff2c9 */
+/* loaded from: classes.dex */
+public final class yq4 {
+    public final /* synthetic */ byte a;
+    public final List b;
+    public final boolean c;
 
-    public yq4(Context context, atb atbVar) {
-        super(atbVar, context, true);
-        this.m0 = new qm0(0, this, q53.h, 320L, true);
-        this.n0 = atbVar;
-        f();
-        setOutlineProvider(fnc.b);
-    }
-
-    public final int m(int i) {
-        atb atbVar = this.n0;
-        return atbVar != null ? atbVar.i(i) : etb.w0(null, i, false);
-    }
-
-    @Override // o51, xsb
-    public final void updateColors() {
-        super.updateColors();
-        qm0 qm0Var = this.m0;
-        if (qm0Var == null || !this.o0) {
-            return;
+    public yq4(ArrayList arrayList, boolean z) {
+        this.a = (byte) 1;
+        if (arrayList.isEmpty()) {
+            this.b = Collections.EMPTY_LIST;
+        } else {
+            this.b = DesugarCollections.unmodifiableList(new ArrayList(arrayList));
         }
-        try {
-            float f = qm0Var.e;
-            int f2 = yn2.f(f, m(etb.d6), m(etb.Fi));
-            Drawable background = getBackground();
-            if ((background instanceof ShapeDrawable) && ((ShapeDrawable) background).getPaint().getColor() != f2) {
-                ((ShapeDrawable) background).getPaint().setColor(f2);
-                background.invalidateSelf();
-            }
-            setTextColor(yn2.f(f, m(etb.q7), m(etb.Ji)));
-        } catch (Exception e) {
-            zd4.g(e, true);
-        }
+        this.c = z;
     }
 
-    @Override // y94
-    public final void v(int i, float f, float f2, z94 z94Var) {
-        this.o0 = true;
-        atb atbVar = this.n0;
-        boolean b = atbVar != null ? atbVar.b() : etb.I.o();
-        float f3 = this.m0.e;
-        setElevation((1.0f - f3) * gl.M(1.0f));
-        setColor(yn2.f(f3, m(etb.d6), m(etb.Fi)));
-        setTextColor(yn2.f(f3, m(etb.q7), m(etb.Ji)));
-        if (Build.VERSION.SDK_INT >= 28) {
-            if (b) {
-                setOutlineAmbientShadowColor(553648127);
-                setOutlineSpotShadowColor(553648127);
-            } else {
-                setOutlineAmbientShadowColor(1610612736);
-                setOutlineSpotShadowColor(1610612736);
+    public static yq4 a(Bundle bundle) {
+        if (bundle == null) {
+            return null;
+        }
+        ArrayList arrayList = new ArrayList();
+        ArrayList parcelableArrayList = bundle.getParcelableArrayList("routes");
+        if (parcelableArrayList != null) {
+            for (int i = 0; i < parcelableArrayList.size(); i++) {
+                Bundle bundle2 = (Bundle) parcelableArrayList.get(i);
+                arrayList.add(bundle2 != null ? new bz6(bundle2) : null);
             }
         }
+        return new yq4(arrayList, bundle.getBoolean("supportsDynamicGroupRoute", false));
     }
 
-    @Override // y94
-    public final void D(float f, int i) {
+    public final String toString() {
+        switch (this.a) {
+            case 1:
+                StringBuilder sb = new StringBuilder("MediaRouteProviderDescriptor{ routes=");
+                List list = this.b;
+                sb.append(Arrays.toString(list.toArray()));
+                sb.append(", isValid=");
+                int size = list.size();
+                boolean z = false;
+                int i = 0;
+                while (true) {
+                    if (i >= size) {
+                        z = true;
+                    } else {
+                        bz6 bz6Var = (bz6) list.get(i);
+                        if (bz6Var != null && bz6Var.e()) {
+                            i++;
+                        }
+                    }
+                }
+                sb.append(z);
+                sb.append(" }");
+                return sb.toString();
+            default:
+                return super.toString();
+        }
+    }
+
+    public yq4() {
+        this.a = (byte) 0;
+        this.c = true;
+        this.b = Collections.singletonList(null);
+    }
+
+    public yq4(ArrayList arrayList) {
+        this.a = (byte) 0;
+        this.c = false;
+        this.b = arrayList;
     }
 }

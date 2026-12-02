@@ -1,82 +1,40 @@
 // default package
 
-import android.graphics.Canvas;
-import android.graphics.Paint;
-import android.graphics.Path;
+import android.content.Context;
+import android.view.View;
+import android.widget.FrameLayout;
 
-/* compiled from: r8-map-id-f62e236920763c998eb624a0ee24bec0d616b5d14d253ce5ce80e1d3a8d76c43 */
+/* compiled from: r8-map-id-a1fbd2bd6d1f506293aad2a8b3024b9d8b92e90e827b38a0958e3a1a37fff2c9 */
 /* loaded from: classes2.dex */
-public final class uza extends uq2 {
-    public final o51 c;
-    public final Paint d;
-    private final Path e;
-    public final long f;
-    public float h;
+public final class uza extends FrameLayout {
+    public final int[] a;
+    public final /* synthetic */ vza b;
 
-    public uza(o51 o51Var, int i) {
-        super(o51Var);
-        Paint paint = new Paint(1);
-        this.d = paint;
-        Path path = new Path();
-        this.e = path;
-        this.f = System.currentTimeMillis();
-        this.h = 1.0f;
-        this.c = o51Var;
-        ((Paint) this.b).setColor(-1);
-        paint.setStyle(Paint.Style.STROKE);
-        paint.setStrokeJoin(Paint.Join.ROUND);
-        paint.setStrokeCap(Paint.Cap.ROUND);
-        paint.setColor(i);
-        path.rewind();
-        path.moveTo(-gl.O(2.91f), gl.O(1.08f));
-        path.lineTo(0.0f, -gl.O(1.08f));
-        path.lineTo(gl.O(2.91f), gl.O(1.08f));
+    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
+    public uza(vza vzaVar, Context context) {
+        super(context);
+        this.b = vzaVar;
+        this.a = new int[2];
     }
 
-    @Override // android.graphics.drawable.Drawable
-    public final void draw(Canvas canvas) {
-        Paint paint = (Paint) this.b;
-        paint.setAlpha((int) (this.h * 255.0f));
-        canvas.drawCircle(getBounds().centerX(), getBounds().centerY(), getBounds().width() / 2.0f, paint);
-        float currentTimeMillis = ((System.currentTimeMillis() - this.f) % 400) / 400.0f;
-        Paint paint2 = this.d;
-        int alpha = paint2.getAlpha();
-        paint2.setAlpha((int) (alpha * this.h));
-        paint2.setStrokeWidth(gl.O(1.33f));
-        canvas.save();
-        nm9.m(pp1.e(1.166f, 2.0f, gl.O(2.16f) * 3.0f), 2.0f, getBounds().centerY(), getBounds().centerX(), canvas);
-        int i = 0;
-        while (i < 4) {
-            float f = i == 0 ? 1.0f - currentTimeMillis : i == 3 ? currentTimeMillis : 1.0f;
-            paint2.setAlpha((int) (f * 255.0f * this.h));
-            canvas.save();
-            float S1 = gl.S1(0.5f, 1.0f, f);
-            canvas.scale(S1, S1);
-            canvas.drawPath(this.e, paint2);
-            canvas.restore();
-            canvas.translate(0.0f, gl.O(3.3260002f) * f);
-            i++;
+    @Override // android.widget.FrameLayout, android.view.ViewGroup, android.view.View
+    public final void onLayout(boolean z, int i, int i2, int i3, int i4) {
+        FrameLayout frameLayout;
+        super.onLayout(z, i, i2, i3, i4);
+        vza vzaVar = this.b;
+        ul5 ul5Var = vzaVar.i;
+        if (ul5Var == null || ul5Var.d.getChildCount() < 2 || vzaVar.u == null || (frameLayout = vzaVar.n) == null) {
+            return;
         }
-        canvas.restore();
-        paint2.setAlpha(alpha);
-        o51 o51Var = this.c;
-        if (o51Var != null) {
-            o51Var.invalidate();
-        }
-    }
-
-    @Override // android.graphics.drawable.Drawable
-    public final int getIntrinsicHeight() {
-        return gl.M(18.0f);
-    }
-
-    @Override // android.graphics.drawable.Drawable
-    public final int getIntrinsicWidth() {
-        return gl.M(18.0f);
-    }
-
-    @Override // uq2, android.graphics.drawable.Drawable
-    public final void setAlpha(int i) {
-        this.h = i / 255.0f;
+        int[] iArr = this.a;
+        frameLayout.getLocationInWindow(iArr);
+        float translationX = iArr[0] - vzaVar.n.getTranslationX();
+        float translationY = iArr[1] - vzaVar.n.getTranslationY();
+        View childAt = ul5Var.d.getChildAt(1);
+        childAt.getLocationInWindow(iArr);
+        float translationX2 = iArr[0] - childAt.getTranslationX();
+        float translationY2 = iArr[1] - childAt.getTranslationY();
+        vzaVar.u.setTranslationY(((translationY2 - translationY) - r8.getMeasuredHeight()) - ul5Var.getMeasuredHeight());
+        vzaVar.u.p(0.0f, ((childAt.getMeasuredWidth() / 2.0f) + (translationX2 - translationX)) - ol.M(12.0f));
     }
 }

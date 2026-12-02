@@ -1,32 +1,30 @@
 // default package
 
-import android.graphics.Canvas;
-import org.telegram.messenger.ImageReceiver;
-import org.telegram.tgnet.TLRPC;
+/* compiled from: r8-map-id-a1fbd2bd6d1f506293aad2a8b3024b9d8b92e90e827b38a0958e3a1a37fff2c9 */
+/* loaded from: classes.dex */
+public final class wl8 extends qr4 {
+    public final wxb f;
 
-/* compiled from: r8-map-id-f62e236920763c998eb624a0ee24bec0d616b5d14d253ce5ce80e1d3a8d76c43 */
-/* loaded from: classes2.dex */
-public final class wl8 extends pl8 {
-    public final TLRPC.MessageMedia b;
-
-    public wl8(TLRPC.MessageMedia messageMedia) {
-        this.b = messageMedia;
-        this.a.q0(gl.M(7.0f));
-        ImageReceiver imageReceiver = this.a;
-        TLRPC.GeoPoint geoPoint = messageMedia.geo;
-        if (geoPoint == null) {
-            imageReceiver.f();
-            return;
-        }
-        int min = Math.min(2, (int) Math.ceil(gl.p));
-        int i = c3d.i;
-        imageReceiver.a0(iq5.p(c3d.a(geoPoint.lat, geoPoint._long, geoPoint.access_hash, 38, 38, 13, min)), null, null, null, null, null, 0);
+    public wl8(xxb xxbVar) {
+        super(xxbVar);
+        this.f = new wxb();
     }
 
-    @Override // pl8
-    public final void c(Canvas canvas, int i, int i2) {
-        ImageReceiver imageReceiver = this.a;
-        imageReceiver.i0(0.0f, 0.0f, i, i2);
-        imageReceiver.h(canvas, null);
+    @Override // qr4, xxb
+    public final uxb f(int i, uxb uxbVar, boolean z) {
+        xxb xxbVar = this.e;
+        uxb f = xxbVar.f(i, uxbVar, z);
+        if (!xxbVar.m(f.c, this.f, 0L).a()) {
+            f.f = true;
+            return f;
+        }
+        Object obj = uxbVar.a;
+        Object obj2 = uxbVar.b;
+        int i2 = uxbVar.c;
+        long j = uxbVar.d;
+        long j2 = uxbVar.e;
+        ea eaVar = ea.c;
+        f.h(obj, obj2, i2, j, j2, true);
+        return f;
     }
 }

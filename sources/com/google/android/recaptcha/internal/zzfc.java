@@ -1,8 +1,8 @@
 package com.google.android.recaptcha.internal;
 
-/* compiled from: r8-map-id-f62e236920763c998eb624a0ee24bec0d616b5d14d253ce5ce80e1d3a8d76c43 */
+/* compiled from: r8-map-id-a1fbd2bd6d1f506293aad2a8b3024b9d8b92e90e827b38a0958e3a1a37fff2c9 */
 /* loaded from: classes.dex */
-final class zzfc extends blb implements gu4 {
+final class zzfc extends ulb implements av4 {
     Object zza;
     int zzb;
     final /* synthetic */ zzhk zzc;
@@ -11,22 +11,22 @@ final class zzfc extends blb implements gu4 {
     final /* synthetic */ long zzf;
 
     /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
-    public zzfc(zzhk zzhkVar, zzfp zzfpVar, zzxn zzxnVar, long j, dy2 dy2Var) {
-        super(2, dy2Var);
+    public zzfc(zzhk zzhkVar, zzfp zzfpVar, zzxn zzxnVar, long j, wy2 wy2Var) {
+        super(2, wy2Var);
         this.zzc = zzhkVar;
         this.zzd = zzfpVar;
         this.zze = zzxnVar;
         this.zzf = j;
     }
 
-    @Override // ag0
-    public final dy2 create(Object obj, dy2 dy2Var) {
-        return new zzfc(this.zzc, this.zzd, this.zze, this.zzf, dy2Var);
+    @Override // ng0
+    public final wy2 create(Object obj, wy2 wy2Var) {
+        return new zzfc(this.zzc, this.zzd, this.zze, this.zzf, wy2Var);
     }
 
-    @Override // gu4
+    @Override // av4
     public final /* bridge */ /* synthetic */ Object invoke(Object obj, Object obj2) {
-        return ((zzfc) create((yy2) obj, (dy2) obj2)).invokeSuspend(lec.a);
+        return ((zzfc) create((rz2) obj, (wy2) obj2)).invokeSuspend(gfc.a);
     }
 
     /* JADX WARN: Code restructure failed: missing block: B:10:0x003d, code lost:
@@ -41,16 +41,16 @@ final class zzfc extends blb implements gu4 {
     
         if (r10 != r2) goto L9;
      */
-    @Override // ag0
+    @Override // ng0
     /*
         Code decompiled incorrectly, please refer to instructions dump.
     */
     public final Object invokeSuspend(Object obj) {
         zzhk zzhkVar;
         int i = this.zzb;
-        zy2 zy2Var = zy2.a;
+        sz2 sz2Var = sz2.a;
         if (i == 0) {
-            m3f.b(obj);
+            k4f.b(obj);
             zzhkVar = this.zzc;
             zzfp zzfpVar = this.zzd;
             zzxn zzxnVar = this.zze;
@@ -60,11 +60,11 @@ final class zzfc extends blb implements gu4 {
             obj = new zzhg(new zzfb(zzfpVar, zzxnVar, j, null));
         } else {
             if (i != 1) {
-                m3f.b(obj);
-                return lec.a;
+                k4f.b(obj);
+                return gfc.a;
             }
             zzhkVar = (zzhk) this.zza;
-            m3f.b(obj);
+            k4f.b(obj);
         }
         this.zza = null;
         this.zzb = 2;

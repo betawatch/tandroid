@@ -1,55 +1,39 @@
 // default package
 
-import android.util.Property;
-import android.view.View;
+import android.content.Context;
+import android.widget.ImageView;
+import org.telegram.ui.Components.ChatActivityEnterView;
 
-/* compiled from: r8-map-id-f62e236920763c998eb624a0ee24bec0d616b5d14d253ce5ce80e1d3a8d76c43 */
+/* compiled from: r8-map-id-a1fbd2bd6d1f506293aad2a8b3024b9d8b92e90e827b38a0958e3a1a37fff2c9 */
 /* loaded from: classes2.dex */
-public final class ey1 extends Property {
-    public final /* synthetic */ byte a;
+public final class ey1 extends ImageView {
+    public float a;
+    public final /* synthetic */ ChatActivityEnterView b;
 
     /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
-    public /* synthetic */ ey1(Class cls, String str, byte b) {
-        super(cls, str);
-        this.a = b;
+    public ey1(ChatActivityEnterView chatActivityEnterView, Context context) {
+        super(context);
+        this.b = chatActivityEnterView;
     }
 
-    @Override // android.util.Property
-    public final Object get(Object obj) {
-        switch (this.a) {
-            case 0:
-                return Integer.valueOf(Math.round(((View) obj).getTranslationY()));
-            case 1:
-                return Float.valueOf(((yc2) obj).xd);
-            case 2:
-                return Float.valueOf(((xh8) obj).a);
-            case 3:
-                return Float.valueOf(((a99) obj).w);
-            default:
-                return Float.valueOf(((yvb) obj).h);
-        }
+    @Override // android.view.View
+    public final float getTranslationX() {
+        return this.a;
     }
 
-    @Override // android.util.Property
-    public final void set(Object obj, Object obj2) {
-        switch (this.a) {
-            case 0:
-                ((View) obj).setTranslationY(((Integer) obj2).intValue());
-                break;
-            case 1:
-                ((yc2) obj).setAnimationOffsetX(((Float) obj2).floatValue());
-                break;
-            case 2:
-                ((xh8) obj).b(((Float) obj2).floatValue());
-                break;
-            case 3:
-                ((a99) obj).setTransitionProgress(((Float) obj2).floatValue());
-                break;
-            default:
-                yvb yvbVar = (yvb) obj;
-                yvbVar.h = ((Float) obj2).floatValue();
-                yvbVar.invalidate();
-                break;
-        }
+    @Override // android.view.View
+    public final void setTranslationX(float f) {
+        this.a = f;
+        float M = ol.M(-44.0f) + this.a;
+        ChatActivityEnterView chatActivityEnterView = this.b;
+        float f2 = M + chatActivityEnterView.E + chatActivityEnterView.y;
+        xx1 xx1Var = chatActivityEnterView.z2;
+        float M2 = ol.M((xx1Var == null || xx1Var.getVisibility() != 0) ? 0.0f : -44.0f);
+        xx1 xx1Var2 = chatActivityEnterView.z2;
+        float alpha = (M2 * (xx1Var2 == null ? 0.0f : xx1Var2.getAlpha())) + f2;
+        xx1 xx1Var3 = chatActivityEnterView.m2;
+        float M3 = ol.M((xx1Var3 == null || xx1Var3.getVisibility() != 0) ? 0.0f : -44.0f);
+        xx1 xx1Var4 = chatActivityEnterView.m2;
+        super.setTranslationX((M3 * (xx1Var4 != null ? xx1Var4.getAlpha() : 0.0f)) + alpha);
     }
 }

@@ -1,42 +1,33 @@
 // default package
 
-/* compiled from: r8-map-id-f62e236920763c998eb624a0ee24bec0d616b5d14d253ce5ce80e1d3a8d76c43 */
+import android.graphics.Canvas;
+
+/* compiled from: r8-map-id-a1fbd2bd6d1f506293aad2a8b3024b9d8b92e90e827b38a0958e3a1a37fff2c9 */
 /* loaded from: classes2.dex */
-public final /* synthetic */ class h49 implements Runnable {
-    public final /* synthetic */ byte a;
-    public final /* synthetic */ l49 b;
+public final class h49 extends mc9 {
+    public r03 f3;
+    public w49 g3;
 
-    public /* synthetic */ h49(l49 l49Var, byte b) {
-        this.a = b;
-        this.b = l49Var;
-    }
-
-    @Override // java.lang.Runnable
-    public final void run() {
-        byte b = this.a;
-        l49 l49Var = this.b;
-        switch (b) {
-            case 0:
-                if (l49Var.h == null && l49Var.d != null && !l49Var.isFinished && l49Var.getParentActivity() != null) {
-                    l49Var.g0(l49Var.d.H0(), 0.0f, true);
-                    l49Var.h.setVisibility(4);
-                    vz3 vz3Var = l49Var.y;
-                    if (vz3Var != null) {
-                        vz3Var.setVisibility(4);
-                        break;
-                    }
-                }
-                break;
-            case 1:
-                vz3 vz3Var2 = l49Var.y;
-                if (vz3Var2 != null) {
-                    vz3Var2.invalidate();
-                }
-                l49Var.n0();
-                break;
-            default:
-                l49Var.l0();
-                break;
+    @Override // mc9, android.view.ViewGroup, android.view.View
+    public final void dispatchDraw(Canvas canvas) {
+        Canvas canvas2;
+        int i;
+        if (this.g3 != null) {
+            canvas2 = canvas;
+            i = canvas2.saveLayer(0.0f, 0.0f, getWidth(), getHeight(), null);
+        } else {
+            canvas2 = canvas;
+            i = -1;
+        }
+        r03 r03Var = this.f3;
+        if (r03Var != null) {
+            r03Var.x(canvas2);
+        }
+        super.dispatchDraw(canvas2);
+        w49 w49Var = this.g3;
+        if (w49Var != null) {
+            w49Var.x(canvas2);
+            canvas2.restoreToCount(i);
         }
     }
 }

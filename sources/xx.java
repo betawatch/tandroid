@@ -1,90 +1,74 @@
 // default package
 
-import android.graphics.Canvas;
-import android.graphics.Color;
-import android.graphics.Paint;
-import android.graphics.Path;
-import android.graphics.RectF;
-import android.graphics.drawable.Drawable;
+/* compiled from: r8-map-id-a1fbd2bd6d1f506293aad2a8b3024b9d8b92e90e827b38a0958e3a1a37fff2c9 */
+/* loaded from: classes.dex */
+public final class xx implements og3 {
+    public final char a;
 
-/* compiled from: r8-map-id-f62e236920763c998eb624a0ee24bec0d616b5d14d253ce5ce80e1d3a8d76c43 */
-/* loaded from: classes2.dex */
-public final class xx {
-    public final Drawable a;
-    public final int b;
-    public final Paint c = new Paint();
-    public final Paint d = new Paint(1);
-    public final RectF e = new RectF();
-    private final Path f = new Path();
-    public final float[] g = new float[8];
-    public float h = Float.NaN;
-    public float i;
-    public float j;
-    public float k;
-    public float l;
-
-    public xx(int i, Drawable drawable) {
-        this.a = drawable;
-        this.b = i;
-    }
-
-    public final void a(Canvas canvas, ky kyVar) {
-        float M = gl.M(12.0f) * kyVar.v;
-        float M2 = gl.M(45.0f) + kyVar.e;
-        if (M < 1.0f) {
-            canvas.clipRect(kyVar.h, kyVar.u, kyVar.i, M2);
-            return;
-        }
-        float f = this.h;
-        float f2 = kyVar.u;
-        if (f != f2 || this.i != M || this.j != kyVar.h || this.k != kyVar.i || this.l != M2) {
-            this.h = f2;
-            this.i = M;
-            this.j = kyVar.h;
-            this.k = kyVar.i;
-            this.l = M2;
-            this.f.rewind();
-            float f3 = kyVar.h;
-            float f4 = kyVar.u;
-            float f5 = kyVar.i;
-            RectF rectF = this.e;
-            rectF.set(f3, f4, f5, M2);
-            float[] fArr = this.g;
-            fArr[3] = M;
-            fArr[2] = M;
-            fArr[1] = M;
-            fArr[0] = M;
-            this.f.addRoundRect(rectF, fArr, Path.Direction.CW);
-        }
-        canvas.clipPath(this.f);
-    }
-
-    public final void b(Canvas canvas, ky kyVar, int i, int i2) {
-        Drawable drawable = this.a;
-        drawable.setAlpha(or7.d4);
-        int i3 = this.b;
-        drawable.setBounds(0, i2 - i3, i, nm9.v(45.0f, kyVar.e, i3));
-        drawable.draw(canvas);
-        if (kyVar.v < 1.0f) {
-            int i4 = kyVar.w;
-            Paint paint = this.c;
-            paint.setColor(i4);
-            paint.setAlpha((int) ((1.0f - kyVar.v) * Color.alpha(kyVar.w)));
-            int M = gl.M(24.0f);
-            float f = i2;
-            float f2 = i2 + M;
-            canvas.drawRect(kyVar.h, f, r10 + M, f2, paint);
-            canvas.drawRect(r8 - M, f, kyVar.i, f2, paint);
+    /* JADX WARN: 'this' call moved to the top of the method (can break code semantics) */
+    public xx(byte b) {
+        this('*');
+        switch (b) {
+            case 1:
+                this('_');
+                break;
+            default:
+                break;
         }
     }
 
-    public final void c(Canvas canvas, ky kyVar, int i, int i2, float f, float f2, float f3, float f4) {
-        if (f3 <= f || f4 <= f2) {
-            return;
+    @Override // og3
+    public final void a(oqb oqbVar, oqb oqbVar2, int i) {
+        String.valueOf(this.a);
+        s44 s44Var = i == 1 ? new s44((byte) 0) : new s44((byte) 3);
+        ym6 ym6Var = (ym6) oqbVar.f;
+        while (ym6Var != null && ym6Var != oqbVar2) {
+            ym6 ym6Var2 = (ym6) ym6Var.f;
+            s44Var.b(ym6Var);
+            ym6Var = ym6Var2;
         }
-        canvas.save();
-        canvas.clipRect(f, f2, f3, f4);
-        b(canvas, kyVar, i, i2);
-        canvas.restore();
+        s44Var.g();
+        ym6 ym6Var3 = (ym6) oqbVar.f;
+        s44Var.f = ym6Var3;
+        if (ym6Var3 != null) {
+            ym6Var3.e = s44Var;
+        }
+        s44Var.e = oqbVar;
+        oqbVar.f = s44Var;
+        ym6 ym6Var4 = (ym6) oqbVar.b;
+        s44Var.b = ym6Var4;
+        if (((ym6) s44Var.f) == null) {
+            ym6Var4.d = s44Var;
+        }
+    }
+
+    @Override // og3
+    public final char b() {
+        return this.a;
+    }
+
+    @Override // og3
+    public final int c() {
+        return 1;
+    }
+
+    @Override // og3
+    public final int d(ng3 ng3Var, ng3 ng3Var2) {
+        if (ng3Var.d || ng3Var2.c) {
+            int i = ng3Var2.h;
+            if (i % 3 != 0 && (ng3Var.h + i) % 3 == 0) {
+                return 0;
+            }
+        }
+        return (ng3Var.g < 2 || ng3Var2.g < 2) ? 1 : 2;
+    }
+
+    @Override // og3
+    public final char e() {
+        return this.a;
+    }
+
+    public xx(char c) {
+        this.a = c;
     }
 }

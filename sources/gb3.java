@@ -1,120 +1,35 @@
 // default package
 
-/* compiled from: r8-map-id-f62e236920763c998eb624a0ee24bec0d616b5d14d253ce5ce80e1d3a8d76c43 */
-/* loaded from: classes.dex */
-public final /* synthetic */ class gb3 implements fb6 {
-    public final /* synthetic */ byte a;
+import org.telegram.tgnet.RequestDelegate;
+import org.telegram.tgnet.TLObject;
+import org.telegram.tgnet.TLRPC;
 
-    @Override // fb6
-    public final void invoke(Object obj) {
-        uj ujVar = (uj) obj;
-        switch (this.a) {
+/* compiled from: r8-map-id-a1fbd2bd6d1f506293aad2a8b3024b9d8b92e90e827b38a0958e3a1a37fff2c9 */
+/* loaded from: classes2.dex */
+public final /* synthetic */ class gb3 implements RequestDelegate {
+    public final /* synthetic */ byte a;
+    public final /* synthetic */ jb3 b;
+
+    public /* synthetic */ gb3(jb3 jb3Var, byte b) {
+        this.a = b;
+        this.b = jb3Var;
+    }
+
+    @Override // org.telegram.tgnet.RequestDelegate
+    public final void run(TLObject tLObject, TLRPC.TL_error tL_error) {
+        byte b = this.a;
+        byte b2 = 1;
+        jb3 jb3Var = this.b;
+        switch (b) {
             case 0:
-                ujVar.getClass();
-                break;
-            case 1:
-                ujVar.getClass();
-                break;
-            case 2:
-                ujVar.getClass();
-                break;
-            case 3:
-                ujVar.getClass();
-                break;
-            case 4:
-                ujVar.getClass();
-                break;
-            case 5:
-                ujVar.getClass();
-                break;
-            case 6:
-                ujVar.getClass();
-                break;
-            case 7:
-                ujVar.getClass();
-                break;
-            case 8:
-                ujVar.getClass();
-                break;
-            case 9:
-                ujVar.getClass();
-                break;
-            case 10:
-                ujVar.getClass();
-                break;
-            case 11:
-                ujVar.getClass();
-                break;
-            case 12:
-                ujVar.getClass();
-                break;
-            case 13:
-                ujVar.getClass();
-                break;
-            case 14:
-                ujVar.getClass();
-                break;
-            case 15:
-                ujVar.getClass();
-                break;
-            case 16:
-                ujVar.getClass();
-                break;
-            case 17:
-                ujVar.getClass();
-                break;
-            case 18:
-                ujVar.getClass();
-                break;
-            case 19:
-                ujVar.getClass();
-                break;
-            case 20:
-                ujVar.getClass();
-                break;
-            case 21:
-                ujVar.getClass();
-                break;
-            case 22:
-                ujVar.getClass();
-                break;
-            case 23:
-                ujVar.getClass();
-                break;
-            case 24:
-                ujVar.getClass();
-                break;
-            case 25:
-                ujVar.getClass();
-                break;
-            case 26:
-                ujVar.getClass();
-                break;
-            case 27:
-                ujVar.getClass();
-                break;
-            case 28:
-                ujVar.getClass();
+                TLRPC.TL_help_dismissSuggestion tL_help_dismissSuggestion = new TLRPC.TL_help_dismissSuggestion();
+                tL_help_dismissSuggestion.suggestion = "VALIDATE_PASSWORD";
+                tL_help_dismissSuggestion.peer = new TLRPC.TL_inputPeerEmpty();
+                jb3Var.getConnectionsManager().sendRequest(tL_help_dismissSuggestion, new gb3(jb3Var, b2));
                 break;
             default:
-                ujVar.getClass();
+                jb3Var.getMessagesController().Z2(true);
                 break;
         }
-    }
-
-    public /* synthetic */ gb3(tj tjVar, int i, byte b) {
-        this.a = b;
-    }
-
-    public /* synthetic */ gb3(tj tjVar, byte b) {
-        this.a = b;
-    }
-
-    public /* synthetic */ gb3(tj tjVar, Object obj, Object obj2, byte b) {
-        this.a = b;
-    }
-
-    public /* synthetic */ gb3(tj tjVar, String str, long j, long j2) {
-        this.a = (byte) 6;
     }
 }

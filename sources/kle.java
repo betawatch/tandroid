@@ -1,23 +1,19 @@
 // default package
 
-/* compiled from: r8-map-id-f62e236920763c998eb624a0ee24bec0d616b5d14d253ce5ce80e1d3a8d76c43 */
+/* compiled from: r8-map-id-a1fbd2bd6d1f506293aad2a8b3024b9d8b92e90e827b38a0958e3a1a37fff2c9 */
 /* loaded from: classes.dex */
-public interface kle {
-    void a(Object obj, byte[] bArr, int i, int i2, uo6 uo6Var);
+public final class kle implements xv7 {
+    public static final kle a = new kle();
 
-    boolean b(mce mceVar, mce mceVar2);
+    static {
+        utb.y(utb.q(uvd.class, utb.u(utb.q(uvd.class, utb.u(utb.q(uvd.class, utb.u(utb.q(uvd.class, new mud(1)), 2)), 3)), 4)));
+    }
 
-    void c(Object obj, bc9 bc9Var);
-
-    int d(mce mceVar);
-
-    boolean e(Object obj);
-
-    int f(mce mceVar);
-
-    mce zze();
-
-    void zzf(Object obj);
-
-    void zzg(Object obj, Object obj2);
+    @Override // o54
+    public final /* synthetic */ void a(Object obj, Object obj2) {
+        if (obj != null) {
+            throw new ClassCastException();
+        }
+        throw null;
+    }
 }

@@ -1,36 +1,46 @@
 // default package
 
-import android.view.ViewTreeObserver;
-import android.widget.TextView;
+import org.telegram.tgnet.RequestDelegate;
+import org.telegram.tgnet.TLObject;
+import org.telegram.tgnet.TLRPC;
+import org.telegram.tgnet.tl.TL_stories;
+import org.telegram.ui.TwoStepVerificationActivity;
 
-/* compiled from: r8-map-id-f62e236920763c998eb624a0ee24bec0d616b5d14d253ce5ce80e1d3a8d76c43 */
+/* compiled from: r8-map-id-a1fbd2bd6d1f506293aad2a8b3024b9d8b92e90e827b38a0958e3a1a37fff2c9 */
 /* loaded from: classes3.dex */
-public final class gbb implements ViewTreeObserver.OnGlobalLayoutListener {
-    public final /* synthetic */ TextView a;
-    public final /* synthetic */ chb b;
-    public final /* synthetic */ TextView c;
-    public final /* synthetic */ mj9 d;
+public final /* synthetic */ class gbb implements RequestDelegate {
+    public final /* synthetic */ byte a = 1;
+    public final /* synthetic */ boolean b;
+    public final /* synthetic */ boolean c;
+    public final /* synthetic */ Object d;
+    public final /* synthetic */ Object e;
 
-    public gbb(mj9 mj9Var, TextView textView, chb chbVar, TextView textView2) {
-        this.d = mj9Var;
-        this.a = textView;
-        this.b = chbVar;
-        this.c = textView2;
+    public /* synthetic */ gbb(xbb xbbVar, boolean z, TL_stories.TL_stories_getAllStories tL_stories_getAllStories, boolean z2) {
+        this.d = xbbVar;
+        this.b = z;
+        this.e = tL_stories_getAllStories;
+        this.c = z2;
     }
 
-    @Override // android.view.ViewTreeObserver.OnGlobalLayoutListener
-    public final void onGlobalLayout() {
-        int[] iArr = new int[2];
-        TextView textView = this.a;
-        textView.getLocationOnScreen(iArr);
-        int M = gl.M(24.0f) + iArr[1];
-        int measuredHeight = this.b.getMeasuredHeight();
-        mj9 mj9Var = this.d;
-        if (M > measuredHeight) {
-            textView.setLayoutParams(vxe.k(0.0f, 13.0f, 0.0f, 0.0f, -2, -2));
-            this.c.setLayoutParams(vxe.k(68.0f, 8.0f, 68.0f, 13.0f, -2, -2));
-            mj9Var.requestLayout();
+    @Override // org.telegram.tgnet.RequestDelegate
+    public final void run(TLObject tLObject, TLRPC.TL_error tL_error) {
+        byte b = this.a;
+        Object obj = this.e;
+        Object obj2 = this.d;
+        switch (b) {
+            case 0:
+                ol.d3(new j27((xbb) obj2, this.b, (TL_stories.TL_stories_getAllStories) obj, tLObject, this.c));
+                break;
+            default:
+                ol.d3(new qe7((TwoStepVerificationActivity) obj2, tL_error, tLObject, this.b, this.c, (Runnable) obj, (byte) 3));
+                break;
         }
-        mj9Var.getViewTreeObserver().removeOnGlobalLayoutListener(this);
+    }
+
+    public /* synthetic */ gbb(TwoStepVerificationActivity twoStepVerificationActivity, boolean z, boolean z2, Runnable runnable) {
+        this.d = twoStepVerificationActivity;
+        this.b = z;
+        this.c = z2;
+        this.e = runnable;
     }
 }

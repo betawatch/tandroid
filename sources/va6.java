@@ -1,29 +1,17 @@
 // default package
 
-import android.widget.AbsListView;
-
-/* compiled from: r8-map-id-f62e236920763c998eb624a0ee24bec0d616b5d14d253ce5ce80e1d3a8d76c43 */
+/* compiled from: r8-map-id-a1fbd2bd6d1f506293aad2a8b3024b9d8b92e90e827b38a0958e3a1a37fff2c9 */
 /* loaded from: classes.dex */
-public final class va6 implements AbsListView.OnScrollListener {
-    public final /* synthetic */ wa6 a;
+public interface va6 {
+    void K();
 
-    public va6(wa6 wa6Var) {
-        this.a = wa6Var;
-    }
+    void d();
 
-    @Override // android.widget.AbsListView.OnScrollListener
-    public final void onScrollStateChanged(AbsListView absListView, int i) {
-        wa6 wa6Var = this.a;
-        ua6 ua6Var = wa6Var.H;
-        mp mpVar = wa6Var.P;
-        if (i != 1 || mpVar.getInputMethodMode() == 2 || mpVar.getContentView() == null) {
-            return;
-        }
-        wa6Var.L.removeCallbacks(ua6Var);
-        ua6Var.run();
-    }
+    void l(boolean z);
 
-    @Override // android.widget.AbsListView.OnScrollListener
-    public final void onScroll(AbsListView absListView, int i, int i2, int i3) {
-    }
+    boolean q();
+
+    boolean r(float f);
+
+    void u();
 }

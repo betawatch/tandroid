@@ -1,65 +1,71 @@
 // default package
 
-import android.graphics.Bitmap;
-import android.graphics.Canvas;
-import android.graphics.Paint;
-import android.view.MotionEvent;
-import android.view.View;
-import android.widget.TextView;
+import android.os.Parcel;
+import android.os.Parcelable;
+import java.util.ArrayList;
+import java.util.Arrays;
+import java.util.Collections;
 
-/* compiled from: r8-map-id-f62e236920763c998eb624a0ee24bec0d616b5d14d253ce5ce80e1d3a8d76c43 */
-/* loaded from: classes2.dex */
-public final class bi0 extends View {
-    public Bitmap a;
-    public Bitmap b;
-    public Paint c;
-    public byte d;
-    public int e;
-    public ai0 f;
+/* compiled from: r8-map-id-a1fbd2bd6d1f506293aad2a8b3024b9d8b92e90e827b38a0958e3a1a37fff2c9 */
+/* loaded from: classes.dex */
+public final class bi0 extends c4 {
+    public static final Parcelable.Creator<bi0> CREATOR = new kcd((byte) 19);
+    public final boolean a;
+    public final String b;
+    public final String c;
+    public final boolean d;
+    public final String e;
+    public final ArrayList f;
+    public final boolean h;
 
-    public int getRating() {
-        return this.e;
-    }
-
-    @Override // android.view.View
-    public final void onDraw(Canvas canvas) {
-        Paint paint = this.c;
-        int i = 0;
-        while (i < this.d) {
-            paint.setColor(etb.w0(null, i < this.e ? etb.m5 : etb.t5, false));
-            canvas.drawBitmap(i < this.e ? this.a : this.b, gl.M(48.0f) * i, 0.0f, paint);
-            i++;
+    public bi0(boolean z, String str, String str2, boolean z2, String str3, ArrayList arrayList, boolean z3) {
+        boolean z4 = true;
+        if (z2 && z3) {
+            z4 = false;
         }
-    }
-
-    @Override // android.view.View
-    public final void onMeasure(int i, int i2) {
-        byte b = this.d;
-        setMeasuredDimension(nm9.y(16.0f, b - 1, gl.M(32.0f) * b), gl.M(32.0f));
-    }
-
-    @Override // android.view.View
-    public final boolean onTouchEvent(MotionEvent motionEvent) {
-        int i;
-        float M = gl.M(-8.0f);
-        for (int i2 = 0; i2 < this.d; i2++) {
-            if (motionEvent.getX() > M && motionEvent.getX() < gl.M(48.0f) + M && this.e != (i = i2 + 1)) {
-                this.e = i;
-                ai0 ai0Var = this.f;
-                if (ai0Var != null) {
-                    View view = ((pm0) ai0Var).a;
-                    view.setEnabled(i > 0);
-                    ((TextView) view).setText(ue6.M0(i < 4 ? 2131747968 : 2131745355, null).toUpperCase());
-                }
-                invalidate();
-                return true;
-            }
-            M += gl.M(48.0f);
+        v2f.a("filterByAuthorizedAccounts and requestVerifiedPhoneNumber must not both be true; the Verified Phone Number feature only works in sign-ups.", z4);
+        this.a = z;
+        if (z) {
+            v2f.i(str, "serverClientId must be provided if Google ID tokens are requested");
         }
-        return true;
+        this.b = str;
+        this.c = str2;
+        this.d = z2;
+        ArrayList arrayList2 = null;
+        if (arrayList != null && !arrayList.isEmpty()) {
+            arrayList2 = new ArrayList(arrayList);
+            Collections.sort(arrayList2);
+        }
+        this.f = arrayList2;
+        this.e = str3;
+        this.h = z3;
     }
 
-    public void setOnRatingChangeListener(ai0 ai0Var) {
-        this.f = ai0Var;
+    public final boolean equals(Object obj) {
+        if (!(obj instanceof bi0)) {
+            return false;
+        }
+        bi0 bi0Var = (bi0) obj;
+        return this.a == bi0Var.a && q1f.a(this.b, bi0Var.b) && q1f.a(this.c, bi0Var.c) && this.d == bi0Var.d && q1f.a(this.e, bi0Var.e) && q1f.a(this.f, bi0Var.f) && this.h == bi0Var.h;
+    }
+
+    public final int hashCode() {
+        return Arrays.hashCode(new Object[]{Boolean.valueOf(this.a), this.b, this.c, Boolean.valueOf(this.d), this.e, this.f, Boolean.valueOf(this.h)});
+    }
+
+    @Override // android.os.Parcelable
+    public final void writeToParcel(Parcel parcel, int i) {
+        int r = w4f.r(parcel, 20293);
+        w4f.q(parcel, 1, 4);
+        parcel.writeInt(this.a ? 1 : 0);
+        w4f.l(parcel, 2, this.b);
+        w4f.l(parcel, 3, this.c);
+        w4f.q(parcel, 4, 4);
+        parcel.writeInt(this.d ? 1 : 0);
+        w4f.l(parcel, 5, this.e);
+        w4f.n(parcel, 6, this.f);
+        w4f.q(parcel, 7, 4);
+        parcel.writeInt(this.h ? 1 : 0);
+        w4f.s(parcel, r);
     }
 }

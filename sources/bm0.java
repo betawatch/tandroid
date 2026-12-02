@@ -1,74 +1,72 @@
 // default package
 
+import android.graphics.Bitmap;
+import android.graphics.BitmapShader;
+import android.graphics.Canvas;
 import android.graphics.Color;
+import android.graphics.Matrix;
+import android.graphics.Paint;
+import android.graphics.Shader;
+import java.lang.ref.WeakReference;
 
-/* compiled from: r8-map-id-f62e236920763c998eb624a0ee24bec0d616b5d14d253ce5ce80e1d3a8d76c43 */
+/* compiled from: r8-map-id-a1fbd2bd6d1f506293aad2a8b3024b9d8b92e90e827b38a0958e3a1a37fff2c9 */
 /* loaded from: classes2.dex */
-public final class bm0 extends zl0 {
-    public final /* synthetic */ atb s;
+public final class bm0 extends f0e {
+    public final Paint a;
+    public final Paint b;
+    public final Matrix c;
+    public WeakReference d;
+    public BitmapShader e;
+    public final /* synthetic */ gm0 f;
 
-    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
-    public bm0(atb atbVar, atb atbVar2) {
-        super(atbVar);
-        this.s = atbVar2;
+    public bm0(gm0 gm0Var) {
+        this.f = gm0Var;
+        Paint paint = new Paint(1);
+        this.a = paint;
+        this.b = new Paint(1);
+        this.c = new Matrix();
+        this.d = new WeakReference(null);
+        paint.setFilterBitmap(true);
     }
 
-    @Override // zl0, ml0
-    public final int V() {
-        int a = a(this.c);
-        atb atbVar = this.s;
-        if (!etb.g1(atbVar) || Color.alpha(etb.v0(etb.wa, atbVar)) == 0) {
-            return a;
+    @Override // f0e
+    public final void b(Canvas canvas, w25 w25Var) {
+        x25 x25Var = (x25) gm0.w(w25Var);
+        gm0 gm0Var = this.f;
+        fm0 fm0Var = gm0Var.S;
+        int i = gm0Var.c;
+        Bitmap bitmap = x25Var.d;
+        Object obj = this.d.get();
+        Paint paint = this.a;
+        if (bitmap != obj) {
+            this.d = new WeakReference(bitmap);
+            if (bitmap == null || bitmap.isRecycled()) {
+                this.e = null;
+                paint.setShader(null);
+            } else {
+                Shader.TileMode tileMode = Shader.TileMode.CLAMP;
+                BitmapShader bitmapShader = new BitmapShader(bitmap, tileMode, tileMode);
+                this.e = bitmapShader;
+                paint.setShader(bitmapShader);
+            }
         }
-        return 0;
-    }
-
-    @Override // zl0
-    public final float b() {
-        return etb.g1(this.s) ? gl.O(1.0f) : this.r;
-    }
-
-    @Override // zl0
-    public final float c() {
-        return etb.g1(this.s) ? gl.O(2.25f) : this.n;
-    }
-
-    @Override // zl0, ml0
-    public final int g0() {
-        atb atbVar = this.s;
-        if (etb.g1(atbVar)) {
-            return etb.v0(etb.wa, atbVar);
+        if (Color.alpha(gm0Var.x) > 0) {
+            gm0Var.e0.c(canvas, 0);
         }
-        return 0;
-    }
-
-    @Override // zl0, ml0
-    public final float g1() {
-        return gl.O(0.6f);
-    }
-
-    @Override // zl0, ml0
-    public final int h1() {
-        atb atbVar = this.s;
-        if (etb.g1(atbVar)) {
-            return etb.v0(etb.ya, atbVar);
+        if (this.e != null && bitmap != null && !bitmap.isRecycled() && i > 0) {
+            Matrix matrix = x25Var.b;
+            Matrix matrix2 = this.c;
+            matrix2.set(matrix);
+            matrix2.postTranslate(-gm0Var.d, -gm0Var.e);
+            this.e.setLocalMatrix(matrix2);
+            paint.setAlpha(i);
+            fm0Var.c(canvas, paint);
         }
-        return 0;
-    }
-
-    @Override // zl0, ml0
-    public final int r1() {
-        atb atbVar = this.s;
-        return etb.g1(atbVar) ? etb.v0(etb.xa, atbVar) : a(this.b);
-    }
-
-    @Override // zl0, ml0
-    public final int u0() {
-        int a = a(this.d);
-        atb atbVar = this.s;
-        if (!etb.g1(atbVar) || Color.alpha(etb.v0(etb.wa, atbVar)) == 0) {
-            return a;
+        int p1 = xtb.p1(i / 255.0f, gm0Var.y);
+        if (Color.alpha(p1) > 0) {
+            Paint paint2 = this.b;
+            paint2.setColor(p1);
+            fm0Var.c(canvas, paint2);
         }
-        return 0;
     }
 }

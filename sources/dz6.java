@@ -1,22 +1,68 @@
 // default package
 
-/* compiled from: r8-map-id-f62e236920763c998eb624a0ee24bec0d616b5d14d253ce5ce80e1d3a8d76c43 */
+import android.os.Bundle;
+
+/* compiled from: r8-map-id-a1fbd2bd6d1f506293aad2a8b3024b9d8b92e90e827b38a0958e3a1a37fff2c9 */
 /* loaded from: classes.dex */
-public abstract class dz6 {
-    public abstract void f(int i);
+public final class dz6 {
+    public final Bundle a;
+    public a07 b;
 
-    public void h(int i) {
-        g();
+    public dz6(a07 a07Var, boolean z) {
+        if (a07Var == null) {
+            of6.i("selector must not be null");
+            throw null;
+        }
+        Bundle bundle = new Bundle();
+        this.a = bundle;
+        this.b = a07Var;
+        bundle.putBundle("selector", a07Var.a);
+        bundle.putBoolean("activeScan", z);
     }
 
-    public abstract void i(int i);
-
-    public void d() {
+    public final void a() {
+        if (this.b == null) {
+            a07 b = a07.b(this.a.getBundle("selector"));
+            this.b = b;
+            if (b == null) {
+                this.b = a07.c;
+            }
+        }
     }
 
-    public void e() {
+    public final boolean b() {
+        return this.a.getBoolean("activeScan");
     }
 
-    public void g() {
+    public final boolean equals(Object obj) {
+        if (obj instanceof dz6) {
+            dz6 dz6Var = (dz6) obj;
+            a();
+            a07 a07Var = this.b;
+            dz6Var.a();
+            if (a07Var.equals(dz6Var.b) && b() == dz6Var.b()) {
+                return true;
+            }
+        }
+        return false;
+    }
+
+    public final int hashCode() {
+        a();
+        return this.b.hashCode() ^ (b() ? 1 : 0);
+    }
+
+    public final String toString() {
+        StringBuilder sb = new StringBuilder("DiscoveryRequest{ selector=");
+        a();
+        sb.append(this.b);
+        sb.append(", activeScan=");
+        sb.append(b());
+        sb.append(", isValid=");
+        a();
+        this.b.a();
+        sb.append(!r2.b.contains(null));
+        sb.append(" }");
+        return sb.toString();
     }
 }

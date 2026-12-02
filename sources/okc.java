@@ -1,107 +1,100 @@
 // default package
 
+import android.graphics.SurfaceTexture;
+import java.nio.FloatBuffer;
 import java.util.ArrayList;
+import org.telegram.messenger.video.MediaCodecPlayer;
+import org.telegram.tgnet.InputSerializedData;
+import org.telegram.tgnet.OutputSerializedData;
+import org.telegram.tgnet.TLObject;
 
-/* compiled from: r8-map-id-f62e236920763c998eb624a0ee24bec0d616b5d14d253ce5ce80e1d3a8d76c43 */
-/* loaded from: classes.dex */
-public final class okc {
-    public final boolean a;
-    public final int b;
-    public final int c;
-    public final ArrayList d;
+/* compiled from: r8-map-id-a1fbd2bd6d1f506293aad2a8b3024b9d8b92e90e827b38a0958e3a1a37fff2c9 */
+/* loaded from: classes3.dex */
+public final class okc extends TLObject {
+    public static final /* synthetic */ int C = 0;
+    public MediaCodecPlayer B;
+    public int a;
+    public boolean b;
+    public boolean c;
+    public String d;
+    public float e = 1.0f;
+    public long f = 0;
+    public boolean i = true;
+    public float j;
+    public float k;
+    public int l;
+    public int m;
+    public long o;
+    public qm2 r;
+    public FloatBuffer s;
+    public FloatBuffer t;
+    public sm u;
+    public float v;
+    public SurfaceTexture z;
 
-    public okc(qkc qkcVar) {
-        ArrayList arrayList = new ArrayList();
-        this.d = arrayList;
-        this.a = qkcVar.b;
-        this.b = qkcVar.i;
-        this.c = qkcVar.j;
-        arrayList.add(qkcVar);
-    }
-
-    public final qkc a() {
-        ArrayList arrayList = this.d;
-        qkc qkcVar = null;
-        if (arrayList.isEmpty()) {
+    public static ArrayList a(wdb wdbVar) {
+        if (wdbVar == null || wdbVar.T == null) {
             return null;
         }
-        int size = arrayList.size();
-        int i = 0;
-        while (i < size) {
-            Object obj = arrayList.get(i);
-            i++;
-            qkc qkcVar2 = (qkc) obj;
-            if (qkcVar2.b()) {
-                return qkcVar2;
-            }
+        ArrayList arrayList = new ArrayList();
+        for (int i = 0; i < wdbVar.T.size(); i++) {
+            wdb wdbVar2 = (wdb) wdbVar.T.get(i);
+            okc okcVar = new okc();
+            okcVar.e = 1.0f;
+            okcVar.f = 0L;
+            okcVar.i = true;
+            okcVar.b = wdbVar2.K;
+            okcVar.c = wdbVar2.Y;
+            okcVar.d = wdbVar2.L.getAbsolutePath();
+            okcVar.e = wdbVar2.P;
+            okcVar.i = wdbVar2.U;
+            okcVar.f = wdbVar2.X;
+            okcVar.j = wdbVar2.V;
+            okcVar.k = wdbVar2.W;
+            okcVar.l = wdbVar2.k0;
+            okcVar.m = wdbVar2.l0;
+            okcVar.o = wdbVar2.h0;
+            okcVar.r = (qm2) wdbVar.S.e.get(i);
+            arrayList.add(okcVar);
         }
-        long j = Long.MAX_VALUE;
-        for (int i2 = 0; i2 < arrayList.size(); i2++) {
-            qkc qkcVar3 = (qkc) arrayList.get(i2);
-            if (qkcVar3.k < j && rkc.C0(qkcVar3.m)) {
-                j = qkcVar3.k;
-                qkcVar = qkcVar3;
-            }
-        }
-        return qkcVar != null ? qkcVar : (qkc) arrayList.get(0);
+        return arrayList;
     }
 
-    public final int b() {
-        int min = Math.min(this.b, this.c);
-        if (Math.abs(min - 2160) < 55) {
-            return 2160;
-        }
-        if (Math.abs(min - 1440) < 55) {
-            return 1440;
-        }
-        if (Math.abs(min - 1080) < 55) {
-            return 1080;
-        }
-        if (Math.abs(min - 720) < 55) {
-            return 720;
-        }
-        if (Math.abs(min - 480) < 55) {
-            return 480;
-        }
-        if (Math.abs(min - 360) < 55) {
-            return 360;
-        }
-        return Math.abs(min + (-240)) < 55 ? or7.O3 : Math.abs(min + (-144)) < 55 ? or7.Z1 : min;
+    @Override // org.telegram.tgnet.TLObject
+    public final void readParams(InputSerializedData inputSerializedData, boolean z) {
+        int readInt32 = inputSerializedData.readInt32(z);
+        this.a = readInt32;
+        this.b = (readInt32 & 1) != 0;
+        this.i = (readInt32 & 2) != 0;
+        this.c = (readInt32 & 4) != 0;
+        this.d = inputSerializedData.readString(z);
+        this.e = inputSerializedData.readFloat(z);
+        this.f = inputSerializedData.readInt64(z);
+        this.j = inputSerializedData.readFloat(z);
+        this.k = inputSerializedData.readFloat(z);
+        this.l = inputSerializedData.readInt32(z);
+        this.m = inputSerializedData.readInt32(z);
+        this.o = inputSerializedData.readInt64(z);
     }
 
-    public final String toString() {
-        String str;
-        boolean z = wja.N0;
-        boolean z2 = this.a;
-        String str2 = "";
-        if (!z) {
-            StringBuilder sb = new StringBuilder();
-            sb.append(b());
-            sb.append("p");
-            if (z2) {
-                str2 = " (" + ue6.M0(2131746164, null) + ")";
-            }
-            sb.append(str2);
-            return sb.toString();
-        }
-        StringBuilder sb2 = new StringBuilder();
-        sb2.append(this.b);
-        sb2.append("x");
-        sb2.append(this.c);
-        if (z2) {
-            str = " (" + ue6.M0(2131746164, null) + ")";
-        } else {
-            str = "";
-        }
-        sb2.append(str);
-        sb2.append("\n");
-        ArrayList arrayList = this.d;
-        sb2.append(gl.j0((long) ((qkc) arrayList.get(0)).l, false, false).replace(" ", ""));
-        sb2.append("/s");
-        if (((qkc) arrayList.get(0)).m != null) {
-            str2 = ", " + ((qkc) arrayList.get(0)).m;
-        }
-        sb2.append(str2);
-        return sb2.toString();
+    @Override // org.telegram.tgnet.TLObject
+    public final void serializeToStream(OutputSerializedData outputSerializedData) {
+        boolean z = this.b;
+        int i = this.a;
+        int i2 = z ? i | 1 : i & (-2);
+        this.a = i2;
+        int i3 = this.i ? i2 | 2 : i2 & (-3);
+        this.a = i3;
+        int i4 = this.c ? i3 | 4 : i3 & (-5);
+        this.a = i4;
+        outputSerializedData.writeInt32(i4);
+        outputSerializedData.writeString(this.d);
+        outputSerializedData.writeFloat(this.e);
+        outputSerializedData.writeInt64(this.f);
+        outputSerializedData.writeFloat(this.j);
+        outputSerializedData.writeFloat(this.k);
+        outputSerializedData.writeInt32(this.l);
+        outputSerializedData.writeInt32(this.m);
+        outputSerializedData.writeInt64(this.o);
     }
 }

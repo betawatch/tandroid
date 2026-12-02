@@ -1,16 +1,36 @@
 // default package
 
-import android.graphics.Canvas;
+/* compiled from: r8-map-id-a1fbd2bd6d1f506293aad2a8b3024b9d8b92e90e827b38a0958e3a1a37fff2c9 */
+/* loaded from: classes3.dex */
+public final /* synthetic */ class d9c implements Runnable {
+    public final /* synthetic */ byte a;
+    public final /* synthetic */ jic b;
+    public final /* synthetic */ String c;
 
-/* compiled from: r8-map-id-f62e236920763c998eb624a0ee24bec0d616b5d14d253ce5ce80e1d3a8d76c43 */
-/* loaded from: classes2.dex */
-public final class d9c extends sua {
-    @Override // sua, android.widget.TextView, android.view.View
-    public final void onDraw(Canvas canvas) {
-        super.onDraw(canvas);
-        canvas.save();
-        canvas.translate(getPaddingLeft(), getPaddingTop());
-        wua.a(canvas, getLayout());
-        canvas.restore();
+    public /* synthetic */ d9c(jic jicVar, String str, byte b) {
+        this.a = b;
+        this.b = jicVar;
+        this.c = str;
+    }
+
+    @Override // java.lang.Runnable
+    public final void run() {
+        byte b = this.a;
+        String str = this.c;
+        jic jicVar = this.b;
+        switch (b) {
+            case 0:
+                jicVar.a(str, Boolean.FALSE);
+                break;
+            case 1:
+                jicVar.a(null, str);
+                break;
+            case 2:
+                jicVar.a(null, str);
+                break;
+            default:
+                jicVar.a(null, str);
+                break;
+        }
     }
 }

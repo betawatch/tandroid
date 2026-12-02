@@ -1,288 +1,273 @@
 // default package
 
-import android.content.Context;
-import android.graphics.Canvas;
-import android.graphics.Paint;
-import android.graphics.Path;
-import android.graphics.RectF;
-import android.view.MotionEvent;
+import android.graphics.Bitmap;
+import android.os.Build;
+import android.view.Surface;
+import android.view.SurfaceView;
+import android.view.TextureView;
 import android.view.View;
-import org.telegram.messenger.Utilities;
-import org.telegram.ui.ActionBar.a;
+import android.view.ViewGroup;
+import java.util.List;
+import org.telegram.messenger.ImageReceiver;
+import org.telegram.messenger.video.VideoPlayerHolderBase;
+import org.telegram.tgnet.TLRPC;
+import org.telegram.tgnet.tl.TL_iv;
+import org.telegram.ui.PhotoViewer;
+import org.telegram.ui.m;
 import org.telegram.ui.o;
 
-/* compiled from: r8-map-id-f62e236920763c998eb624a0ee24bec0d616b5d14d253ce5ce80e1d3a8d76c43 */
+/* compiled from: r8-map-id-a1fbd2bd6d1f506293aad2a8b3024b9d8b92e90e827b38a0958e3a1a37fff2c9 */
 /* loaded from: classes2.dex */
-public final class qw extends wra implements qy0 {
-    public final Paint m0;
-    public final Paint n0;
-    public final Paint o0;
-    public final Paint p0;
-    public final lm q0;
-    public boolean r0;
-    private final Path s0;
-    public final RectF t0;
-    public final RectF u0;
-    private Path v0;
-    public boolean w0;
-    public final /* synthetic */ rw x0;
+public final class qw extends bi8 {
+    public final int[] a = new int[2];
+    public final List b;
+    public final /* synthetic */ o c;
 
-    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
-    public qw(rw rwVar, Context context) {
-        super(context, null);
-        this.x0 = rwVar;
-        this.m0 = new Paint(1);
-        this.n0 = new Paint(1);
-        this.o0 = new Paint(1);
-        this.p0 = new Paint(1);
-        new Paint(1);
-        this.q0 = new lm(this, 0L, 420L, q53.h);
-        this.s0 = new Path();
-        this.t0 = new RectF();
-        this.u0 = new RectF();
-        this.v0 = new Path();
+    public qw(o oVar, List list) {
+        this.c = oVar;
+        this.b = list;
     }
 
-    /* JADX WARN: Multi-variable type inference failed */
-    /* JADX WARN: Type inference failed for: r20v0 */
-    /* JADX WARN: Type inference failed for: r20v1 */
-    /* JADX WARN: Type inference failed for: r20v3 */
-    @Override // wra, android.view.ViewGroup, android.view.View
-    public final void dispatchDraw(Canvas canvas) {
-        boolean z;
-        int i;
-        float f;
-        rw rwVar = this.x0;
-        o oVar = rwVar.L;
-        if (this.r0) {
-            return;
-        }
-        float min = Math.min(rwVar.x, 1.0f - rwVar.y);
-        Paint paint = this.m0;
-        paint.setColor(-16777216);
-        paint.setAlpha((int) ((1.0f - rwVar.J) * 96.0f * min));
-        canvas.drawRect(0.0f, 0.0f, getWidth(), getHeight(), paint);
-        int y = rwVar.y() - gl.M(20.0f);
-        boolean z2 = y < a.getCurrentActionBarHeight() + gl.m && min > 0.95f;
-        if (rwVar.G != z2) {
-            rwVar.G = z2;
-            rwVar.u();
-        }
-        float d = this.q0.d(z2);
-        if (rwVar.H != (d >= 0.999f)) {
-            rwVar.H = d >= 0.999f;
-            rwVar.r();
-        }
-        int V1 = gl.V1(Utilities.l(d), y, 0);
-        float max = Math.max(1.0f - rwVar.x, rwVar.y) * rwVar.w();
-        canvas.save();
-        canvas.translate(getWidth() * rwVar.J, max);
-        float f2 = V1;
-        float width = getWidth();
-        float M = gl.M(16.0f) + getHeight();
-        RectF rectF = this.t0;
-        rectF.set(0.0f, f2, width, M);
-        float f3 = 1.0f - d;
-        float M2 = gl.M(24.0f) * f3;
-        if (d < 1.0f) {
-            Paint paint2 = this.n0;
-            paint2.setColor(0);
-            i = 0;
-            z = z2;
-            f = 0.0f;
-            paint2.setShadowLayer(gl.M(18.0f), 0.0f, -gl.M(3.0f), etb.p1(min * 0.26f, -16777216));
-            canvas.drawRoundRect(rectF, M2, M2, paint2);
-        } else {
-            z = z2;
-            i = 0;
-            f = 0.0f;
-        }
-        if (M2 <= f) {
-            canvas.clipRect(rectF);
-        } else {
-            this.s0.rewind();
-            this.s0.addRoundRect(rectF, M2, M2, Path.Direction.CW);
-            canvas.clipPath(this.s0);
-        }
-        int backgroundColor = oVar.v0[1].getBackgroundColor();
-        Paint paint3 = this.o0;
-        paint3.setColor(backgroundColor);
-        canvas.drawRect(rectF, paint3);
-        paint3.setColor(oVar.v0[i].getBackgroundColor());
-        RectF rectF2 = gl.P;
-        rectF2.set(rectF);
-        rectF2.left = oVar.v0[i].getX();
-        canvas.drawRect(rectF2, paint3);
-        oVar.i0.t0 = (!z || gl.M(20.0f) + y > gl.m + oVar.K0) ? i : true;
-        if (d > 0.0f) {
-            canvas.save();
-            float V12 = gl.V1(d, gl.M(20.0f) + y + 1, i);
-            canvas.translate(0.0f, V12);
-            oVar.i0.a(nm9.v(20.0f, y, 1) - V12, d, canvas, true);
-            canvas.restore();
-        }
-        canvas.translate(0.0f, -max);
-        if (!gl.m0 && (!oVar.v0[0].e() || canvas.isHardwareAccelerated())) {
-            super.dispatchDraw(canvas);
-        }
-        canvas.translate(0.0f, max);
-        if (d < 1.0f) {
-            int f4 = yn2.f(d, etb.p1(0.15f, gl.B(rwVar.v()) < 0.721f ? -1 : -16777216), -16777216);
-            Paint paint4 = this.p0;
-            paint4.setColor(f4);
-            paint4.setAlpha((int) (paint4.getAlpha() * f3));
-            float width2 = getWidth() / 2.0f;
-            float M3 = ((gl.M(20.0f) / 2.0f) + f2) - (gl.M(8.0f) * d);
-            float V13 = gl.V1(d, gl.M(32.0f), gl.M(48.0f)) / 2.0f;
-            rectF.set(width2 - V13, M3 - gl.M(2.0f), width2 + V13, M3 + gl.M(2.0f));
-            canvas.drawRoundRect(rectF, rectF.height() / 2.0f, rectF.height() / 2.0f, paint4);
-        }
-        canvas.restore();
+    @Override // bi8, hi8
+    public final void C() {
+        this.c.k();
     }
 
-    @Override // android.view.ViewGroup, android.view.View
-    public final boolean dispatchTouchEvent(MotionEvent motionEvent) {
-        if (motionEvent.getAction() == 0) {
-            float y = motionEvent.getY();
-            rw rwVar = this.x0;
-            if (y < (rwVar.G ? 0 : rwVar.y())) {
-                rwVar.a(true);
-                return true;
+    @Override // bi8, hi8
+    public final ii8 M(t87 t87Var, TLRPC.FileLocation fileLocation, int i, boolean z, boolean z2) {
+        if (i < 0) {
+            return null;
+        }
+        List list = this.b;
+        if (i >= list.size()) {
+            return null;
+        }
+        o oVar = this.c;
+        tw twVar = oVar.v0[0].b;
+        TL_iv.PageBlock pageBlock = (TL_iv.PageBlock) list.get(i);
+        int[] iArr = this.a;
+        ImageReceiver e0 = e0(twVar, pageBlock, iArr);
+        if (e0 == null) {
+            return null;
+        }
+        ii8 ii8Var = new ii8();
+        ii8Var.b = iArr[0];
+        ii8Var.c = iArr[1];
+        ii8Var.d = oVar.v0[0].b;
+        ii8Var.a = e0;
+        ii8Var.e = e0.p();
+        ii8Var.h = e0.z();
+        ii8Var.j = oVar.K0;
+        return ii8Var;
+    }
+
+    /* JADX WARN: Removed duplicated region for block: B:20:0x0067  */
+    /* JADX WARN: Removed duplicated region for block: B:34:0x00c2  */
+    /* JADX WARN: Removed duplicated region for block: B:46:0x0049 A[EDGE_INSN: B:46:0x0049->B:14:0x0049 BREAK  A[LOOP:0: B:7:0x0034->B:44:0x0046], SYNTHETIC] */
+    /* JADX WARN: Removed duplicated region for block: B:8:0x0036  */
+    @Override // bi8, hi8
+    /*
+        Code decompiled incorrectly, please refer to instructions dump.
+    */
+    public final void Z(int i) {
+        TL_iv.PageBlock pageBlock;
+        mlc mlcVar;
+        TextureView textureView;
+        am6 am6Var;
+        int i2;
+        int childCount;
+        kw kwVar;
+        Bitmap bitmap;
+        kw kwVar2;
+        Bitmap bitmap2;
+        jw jwVar = null;
+        if (i >= 0) {
+            List list = this.b;
+            if (i < list.size()) {
+                pageBlock = (TL_iv.PageBlock) list.get(i);
+                mlcVar = PhotoViewer.r0().G2;
+                textureView = PhotoViewer.r0().C2;
+                SurfaceView surfaceView = PhotoViewer.r0().D2;
+                o oVar = this.c;
+                m[] mVarArr = oVar.v0;
+                am6Var = oVar.E;
+                i2 = 0;
+                tw twVar = mVarArr[0].b;
+                childCount = twVar.getChildCount();
+                while (true) {
+                    if (i2 < childCount) {
+                        break;
+                    }
+                    View childAt = twVar.getChildAt(i2);
+                    if (childAt instanceof jw) {
+                        jw jwVar2 = (jw) childAt;
+                        if (jwVar2.M == pageBlock) {
+                            jwVar = jwVar2;
+                            break;
+                        }
+                    }
+                    i2++;
+                }
+                if (jwVar != null && mlcVar != null && textureView != null) {
+                    long j = jwVar.M.video_id;
+                    kw kwVar3 = new kw();
+                    kwVar3.a = mlcVar.S();
+                    if (textureView.getSurfaceTexture() != null) {
+                        if (Build.VERSION.SDK_INT >= 24) {
+                            Surface surface = new Surface(textureView.getSurfaceTexture());
+                            Bitmap createBitmap = Bitmap.createBitmap(textureView.getMeasuredWidth(), textureView.getMeasuredHeight(), Bitmap.Config.ARGB_8888);
+                            ol.y0(surface, createBitmap);
+                            surface.release();
+                            kwVar3.b = createBitmap;
+                        } else {
+                            kwVar3.b = textureView.getBitmap();
+                        }
+                    }
+                    jwVar.c(kwVar3);
+                    am6Var.k(j, kwVar3);
+                    jwVar.n.setAlpha(0.0f);
+                    kwVar2 = jwVar.N;
+                    if (kwVar2 != null && (bitmap2 = kwVar2.b) != null) {
+                        jwVar.e.f0(bitmap2);
+                    }
+                }
+                if (jwVar != null && mlcVar != null && surfaceView != null) {
+                    long j2 = jwVar.M.video_id;
+                    kw kwVar4 = new kw();
+                    kwVar4.a = mlcVar.S();
+                    if (Build.VERSION.SDK_INT >= 24) {
+                        Bitmap createBitmap2 = Bitmap.createBitmap(surfaceView.getMeasuredWidth(), surfaceView.getMeasuredHeight(), Bitmap.Config.ARGB_8888);
+                        ol.z0(surfaceView, createBitmap2);
+                        kwVar4.b = createBitmap2;
+                    }
+                    jwVar.c(kwVar4);
+                    am6Var.k(j2, kwVar4);
+                    jwVar.n.setAlpha(0.0f);
+                    kwVar = jwVar.N;
+                    if (kwVar != null && (bitmap = kwVar.b) != null) {
+                        jwVar.e.f0(bitmap);
+                    }
+                }
+                oVar.k();
             }
         }
-        return super.dispatchTouchEvent(motionEvent);
-    }
-
-    @Override // qy0
-    public RectF getRect() {
-        rw rwVar = this.x0;
-        float max = (Math.max(1.0f - rwVar.x, rwVar.y) * rwVar.w()) + (rwVar.G ? 0 : rwVar.y() - gl.M(20.0f));
-        float width = getWidth();
-        float height = getHeight();
-        RectF rectF = this.u0;
-        rectF.set(0.0f, max, width, height);
-        return rectF;
-    }
-
-    @Override // android.widget.FrameLayout, android.view.View
-    public final void onMeasure(int i, int i2) {
-        super.onMeasure(i, i2);
-        this.x0.A();
-    }
-
-    @Override // android.view.ViewGroup, android.view.ViewParent
-    public final boolean onNestedPreFling(View view, float f, float f2) {
-        boolean onNestedPreFling = super.onNestedPreFling(view, f, f2);
-        rw rwVar = this.x0;
-        o oVar = rwVar.L;
-        if (!oVar.Q0.w()) {
-            if (!(oVar.v0[0].b() ? !r2.b.canScrollVertically(-1) : false) || f2 >= -1000.0f) {
-                rwVar.m(false, null);
-            } else {
-                rwVar.a(true);
+        pageBlock = null;
+        mlcVar = PhotoViewer.r0().G2;
+        textureView = PhotoViewer.r0().C2;
+        SurfaceView surfaceView2 = PhotoViewer.r0().D2;
+        o oVar2 = this.c;
+        m[] mVarArr2 = oVar2.v0;
+        am6Var = oVar2.E;
+        i2 = 0;
+        tw twVar2 = mVarArr2[0].b;
+        childCount = twVar2.getChildCount();
+        while (true) {
+            if (i2 < childCount) {
+            }
+            i2++;
+        }
+        if (jwVar != null) {
+            long j3 = jwVar.M.video_id;
+            kw kwVar32 = new kw();
+            kwVar32.a = mlcVar.S();
+            if (textureView.getSurfaceTexture() != null) {
+            }
+            jwVar.c(kwVar32);
+            am6Var.k(j3, kwVar32);
+            jwVar.n.setAlpha(0.0f);
+            kwVar2 = jwVar.N;
+            if (kwVar2 != null) {
+                jwVar.e.f0(bitmap2);
             }
         }
-        if (f != 0.0f || f2 != 0.0f) {
-            grb grbVar = oVar.Q0;
-            gl.r(grbVar.f0);
-            grbVar.z = false;
-        }
-        this.w0 = true;
-        return onNestedPreFling;
-    }
-
-    @Override // android.view.ViewGroup, android.view.ViewParent
-    public final void onNestedPreScroll(View view, int i, int i2, int[] iArr) {
-        rw rwVar = this.x0;
-        o oVar = rwVar.L;
-        if (!rwVar.I) {
-            rwVar.I = i2 != 0;
-        }
-        if ((oVar.v0[0].b() ? !r0.b.canScrollVertically(-1) : false) && !oVar.Q0.w()) {
-            iArr[1] = Math.min((int) (rwVar.w() * rwVar.y), i2);
-            rwVar.y = Utilities.i(rwVar.y - (i2 / rwVar.w()), 1.0f, 0.0f);
-            rwVar.A();
-            rwVar.r();
-        }
-        if (i == 0 && i2 == 0) {
-            return;
-        }
-        grb grbVar = oVar.Q0;
-        gl.r(grbVar.f0);
-        grbVar.z = false;
-    }
-
-    @Override // android.view.ViewGroup, android.view.ViewParent
-    public final boolean onStartNestedScroll(View view, View view2, int i) {
-        this.w0 = false;
-        return i == 2;
-    }
-
-    @Override // android.view.ViewGroup, android.view.ViewParent
-    public final void onStopNestedScroll(View view) {
-        rw rwVar = this.x0;
-        rwVar.I = false;
-        if (!this.w0 && !rwVar.L.Q0.w()) {
-            if (rwVar.y > 0.25f) {
-                rwVar.a(true);
-            } else {
-                rwVar.m(false, null);
+        if (jwVar != null) {
+            long j22 = jwVar.M.video_id;
+            kw kwVar42 = new kw();
+            kwVar42.a = mlcVar.S();
+            if (Build.VERSION.SDK_INT >= 24) {
+            }
+            jwVar.c(kwVar42);
+            am6Var.k(j22, kwVar42);
+            jwVar.n.setAlpha(0.0f);
+            kwVar = jwVar.N;
+            if (kwVar != null) {
+                jwVar.e.f0(bitmap);
             }
         }
-        super.onStopNestedScroll(view);
+        oVar2.k();
     }
 
-    @Override // qy0
-    public void setDrawingFromOverlay(boolean z) {
-        if (this.r0 != z) {
-            this.r0 = z;
-            invalidate();
+    public final ImageReceiver e0(ViewGroup viewGroup, TL_iv.PageBlock pageBlock, int[] iArr) {
+        int childCount = viewGroup.getChildCount();
+        for (int i = 0; i < childCount; i++) {
+            ImageReceiver f0 = f0(viewGroup.getChildAt(i), pageBlock, iArr);
+            if (f0 != null) {
+                return f0;
+            }
         }
+        return null;
     }
 
-    @Override // qy0
-    public final float y(Canvas canvas, RectF rectF, float f, RectF rectF2, float f2) {
-        rectF2.set(getRect());
-        gl.W1(f, rectF2, rectF, rectF2);
-        rw rwVar = this.x0;
-        o oVar = rwVar.L;
-        float min = Math.min(rwVar.x, 1.0f - rwVar.y);
-        float f3 = 1.0f - f;
-        Paint paint = this.m0;
-        paint.setColor(-16777216);
-        paint.setAlpha((int) ((1.0f - rwVar.J) * min * f3 * 96.0f));
-        canvas.drawRect(0.0f, 0.0f, getWidth(), getHeight(), paint);
-        float V1 = gl.V1(f, gl.M(16.0f), gl.M(18.0f));
-        int w0 = etb.w0(null, etb.d6, false);
-        Paint paint2 = this.o0;
-        paint2.setColor(w0);
-        this.v0.rewind();
-        this.v0.addRoundRect(rectF2, V1, V1, Path.Direction.CW);
-        canvas.drawPath(this.v0, paint2);
-        if (getChildCount() == 1) {
-            if (rwVar.G) {
-                canvas.save();
-                canvas.clipPath(this.v0);
-                canvas.translate(0.0f, rectF2.top);
-                oVar.i0.draw(canvas);
-                canvas.restore();
+    public final ImageReceiver f0(View view, TL_iv.PageBlock pageBlock, int[] iArr) {
+        wb9 wb9Var;
+        ImageReceiver f0;
+        ImageReceiver f02;
+        VideoPlayerHolderBase videoPlayerHolderBase;
+        if (view instanceof ov) {
+            ov ovVar = (ov) view;
+            if (ovVar.O != pageBlock) {
+                return null;
             }
-            View childAt = getChildAt(0);
-            canvas.save();
-            float S1 = gl.S1(1.0f, 0.99f, f);
-            float f4 = S1 - 1.0f;
-            if (Math.abs(f4) > 0.01f) {
-                canvas.scale(S1, S1, rectF2.centerX(), rectF2.centerY());
-            }
-            canvas.clipPath(this.v0);
-            if (Math.abs(f4) > 0.01f) {
-                float f5 = 1.0f / S1;
-                canvas.scale(f5, f5, rectF2.centerX(), rectF2.centerY());
-            }
-            canvas.translate(0.0f, ((rwVar.G ? oVar.i0.getMeasuredHeight() : 0) * f3) + (-rwVar.y()) + rectF2.top);
-            childAt.draw(canvas);
-            canvas.restore();
+            view.getLocationInWindow(iArr);
+            return ovVar.e;
         }
-        return V1;
+        if (view instanceof jw) {
+            jw jwVar = (jw) view;
+            ImageReceiver imageReceiver = jwVar.e;
+            TextureView textureView = jwVar.n;
+            if (jwVar.M != pageBlock) {
+                return null;
+            }
+            view.getLocationInWindow(iArr);
+            o oVar = this.c;
+            if (jwVar == oVar.y && (videoPlayerHolderBase = oVar.x) != null && videoPlayerHolderBase.firstFrameRendered && textureView.getSurfaceTexture() != null) {
+                if (Build.VERSION.SDK_INT >= 24) {
+                    Surface surface = new Surface(textureView.getSurfaceTexture());
+                    Bitmap createBitmap = Bitmap.createBitmap(textureView.getMeasuredWidth(), textureView.getMeasuredHeight(), Bitmap.Config.ARGB_8888);
+                    ol.y0(surface, createBitmap);
+                    surface.release();
+                    imageReceiver.f0(createBitmap);
+                } else {
+                    imageReceiver.f0(textureView.getBitmap());
+                }
+                textureView.setAlpha(0.0f);
+            }
+            return imageReceiver;
+        }
+        if (view instanceof yu) {
+            ImageReceiver e0 = e0(((yu) view).a, pageBlock, iArr);
+            if (e0 != null) {
+                return e0;
+            }
+            return null;
+        }
+        if (view instanceof bw) {
+            ImageReceiver e02 = e0(((bw) view).b, pageBlock, iArr);
+            if (e02 != null) {
+                return e02;
+            }
+            return null;
+        }
+        if (view instanceof jv) {
+            wb9 wb9Var2 = ((jv) view).d;
+            if (wb9Var2 == null || (f02 = f0(wb9Var2.a, pageBlock, iArr)) == null) {
+                return null;
+            }
+            return f02;
+        }
+        if (!(view instanceof mv) || (wb9Var = ((mv) view).d) == null || (f0 = f0(wb9Var.a, pageBlock, iArr)) == null) {
+            return null;
+        }
+        return f0;
     }
 }

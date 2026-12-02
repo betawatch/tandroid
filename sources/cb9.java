@@ -1,31 +1,77 @@
 // default package
 
-/* compiled from: r8-map-id-f62e236920763c998eb624a0ee24bec0d616b5d14d253ce5ce80e1d3a8d76c43 */
-/* loaded from: classes2.dex */
-public abstract class cb9 extends tb9 {
-    public boolean E(ub9 ub9Var) {
-        return true;
+import android.os.SystemClock;
+
+/* compiled from: r8-map-id-a1fbd2bd6d1f506293aad2a8b3024b9d8b92e90e827b38a0958e3a1a37fff2c9 */
+/* loaded from: classes3.dex */
+public final /* synthetic */ class cb9 implements Runnable {
+    public final /* synthetic */ byte a;
+    public final /* synthetic */ eb9 b;
+
+    public /* synthetic */ cb9(eb9 eb9Var, byte b) {
+        this.a = b;
+        this.b = eb9Var;
     }
 
-    public String F(int i) {
-        return null;
-    }
-
-    public void G(ub9 ub9Var, float f, int[] iArr) {
-        iArr[0] = 0;
-        iArr[1] = 0;
-    }
-
-    public float H(ub9 ub9Var) {
-        return ub9Var.computeVerticalScrollOffset() / ((e() * ub9Var.getChildAt(0).getMeasuredHeight()) - ub9Var.getMeasuredHeight());
-    }
-
-    public void I() {
-    }
-
-    public void K() {
-    }
-
-    public void J(ub9 ub9Var) {
+    @Override // java.lang.Runnable
+    public final void run() {
+        byte b = this.a;
+        eb9 eb9Var = this.b;
+        switch (b) {
+            case 0:
+                eb9Var.s0 = false;
+                eb9Var.A0 = false;
+                eb9Var.w0 = SystemClock.elapsedRealtime();
+                eb9Var.v0 = true;
+                eb9Var.x0 = false;
+                eb9Var.K.c(false);
+                eb9Var.L.c(false);
+                eb9Var.M.c(false);
+                ((ogb) eb9Var.a).e(true);
+                break;
+            case 1:
+                eb9Var.R = System.currentTimeMillis();
+                eb9Var.S = 0L;
+                eb9Var.s0 = true;
+                ((ogb) eb9Var.a).a.K0.a(0L, true);
+                break;
+            case 2:
+                if (!eb9Var.s0 && !eb9Var.b()) {
+                    if (!((ogb) eb9Var.a).a.Z()) {
+                        eb9Var.x0 = false;
+                        eb9Var.K.c(false);
+                        eb9Var.L.c(false);
+                        eb9Var.M.c(false);
+                        break;
+                    } else {
+                        eb9Var.A0 = true;
+                        eb9Var.B0 = true;
+                        ((ogb) eb9Var.a).f(new cb9(eb9Var, (byte) 4), true);
+                        break;
+                    }
+                }
+                break;
+            case 3:
+                if (!eb9Var.s0 && !eb9Var.b()) {
+                    tgb tgbVar = ((ogb) eb9Var.a).a.C0;
+                    if (tgbVar != null) {
+                        tgbVar.toggleDual();
+                    }
+                    eb9Var.d(360.0f);
+                    eb9Var.x0 = false;
+                    eb9Var.K.c(false);
+                    eb9Var.L.c(false);
+                    eb9Var.M.c(false);
+                    break;
+                }
+                break;
+            default:
+                eb9Var.R = System.currentTimeMillis();
+                eb9Var.s0 = true;
+                db9 db9Var = eb9Var.a;
+                eb9Var.S = 0L;
+                ((ogb) db9Var).a.K0.a(0L, true);
+                break;
+        }
     }
 }

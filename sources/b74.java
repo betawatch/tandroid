@@ -1,26 +1,25 @@
 // default package
 
-/* compiled from: r8-map-id-f62e236920763c998eb624a0ee24bec0d616b5d14d253ce5ce80e1d3a8d76c43 */
+/* compiled from: r8-map-id-a1fbd2bd6d1f506293aad2a8b3024b9d8b92e90e827b38a0958e3a1a37fff2c9 */
 /* loaded from: classes.dex */
-public final class b74 {
-    public final char a;
-    public final String b;
-    public final byte c;
-    public final int d;
+public final class b74 extends d74 {
+    public final vb1 c;
+    public final /* synthetic */ f74 d;
 
-    /* JADX WARN: Multi-variable type inference failed */
-    public b74(String str, int i, int i2) {
-        this.b = str;
-        this.a = i;
-        this.c = i2;
-        this.d = -1;
+    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
+    public b74(f74 f74Var, long j, vb1 vb1Var) {
+        super(j);
+        this.d = f74Var;
+        this.c = vb1Var;
     }
 
-    /* JADX WARN: Multi-variable type inference failed */
-    public b74(int i, int i2, int i3, String str) {
-        this.b = str;
-        this.a = i;
-        this.c = i2;
-        this.d = i3;
+    @Override // java.lang.Runnable
+    public final void run() {
+        this.c.C(this.d);
+    }
+
+    @Override // d74
+    public final String toString() {
+        return super.toString() + this.c;
     }
 }

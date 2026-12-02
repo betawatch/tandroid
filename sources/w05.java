@@ -1,52 +1,29 @@
 // default package
 
-import android.graphics.Canvas;
-import android.graphics.RectF;
+import android.view.ViewTreeObserver;
 
-/* compiled from: r8-map-id-f62e236920763c998eb624a0ee24bec0d616b5d14d253ce5ce80e1d3a8d76c43 */
-/* loaded from: classes3.dex */
-public final class w05 implements b25, k15 {
-    public final int a;
-    public final /* synthetic */ x05 b;
+/* compiled from: r8-map-id-a1fbd2bd6d1f506293aad2a8b3024b9d8b92e90e827b38a0958e3a1a37fff2c9 */
+/* loaded from: classes2.dex */
+public final class w05 extends yi9 {
+    public final /* synthetic */ ViewTreeObserver d0;
+    public final /* synthetic */ o05 e0;
 
-    public w05(x05 x05Var, int i) {
-        this.b = x05Var;
-        this.a = i;
+    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
+    public w05(long j, String str, long j2, stb stbVar, ViewTreeObserver viewTreeObserver, o05 o05Var) {
+        super(j, str, j2, stbVar);
+        this.d0 = viewTreeObserver;
+        this.e0 = o05Var;
     }
 
-    @Override // k15
-    public final int a() {
-        boolean c = nf4.c(this.a);
-        x05 x05Var = this.b;
-        return c ? x05Var.s : x05Var.q;
+    @Override // org.telegram.ui.ActionBar.e
+    public final void onPause() {
+        super.onPause();
+        this.d0.removeOnPreDrawListener(this.e0);
     }
 
-    @Override // k15
-    public final void d(float f, float f2, int i, Canvas canvas, RectF rectF) {
-        this.b.b(this.a, canvas, rectF, i, f, f2);
-    }
-
-    @Override // b25
-    public final void e(float f, float f2, float f3, float f4, Canvas canvas) {
-        this.b.c(canvas, this.a, f, f2, f3, f4);
-    }
-
-    @Override // k15
-    public final int f() {
-        boolean c = nf4.c(this.a);
-        x05 x05Var = this.b;
-        return c ? x05Var.n : x05Var.m;
-    }
-
-    @Override // k15
-    public final int g() {
-        boolean c = nf4.c(this.a);
-        x05 x05Var = this.b;
-        return c ? x05Var.r : x05Var.p;
-    }
-
-    @Override // k15
-    public final boolean h() {
-        return true;
+    @Override // org.telegram.ui.ActionBar.e
+    public final void onResume() {
+        super.onResume();
+        this.d0.addOnPreDrawListener(this.e0);
     }
 }

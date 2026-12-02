@@ -1,86 +1,47 @@
 // default package
 
-import android.app.Activity;
-import android.app.Fragment;
-import android.os.Build;
-import android.os.Bundle;
-import android.os.Handler;
+import android.animation.ValueAnimator;
 
-/* compiled from: r8-map-id-f62e236920763c998eb624a0ee24bec0d616b5d14d253ce5ce80e1d3a8d76c43 */
-/* loaded from: classes.dex */
-public final class it8 extends z34 {
-    final /* synthetic */ jt8 this$0;
+/* compiled from: r8-map-id-a1fbd2bd6d1f506293aad2a8b3024b9d8b92e90e827b38a0958e3a1a37fff2c9 */
+/* loaded from: classes2.dex */
+public final /* synthetic */ class it8 implements ValueAnimator.AnimatorUpdateListener {
+    public final /* synthetic */ byte a;
+    public final /* synthetic */ nt8 b;
 
-    /* compiled from: r8-map-id-f62e236920763c998eb624a0ee24bec0d616b5d14d253ce5ce80e1d3a8d76c43 */
-    public static final class a extends z34 {
-        final /* synthetic */ jt8 this$0;
-
-        public a(jt8 jt8Var) {
-            this.this$0 = jt8Var;
-        }
-
-        @Override // android.app.Application.ActivityLifecycleCallbacks
-        public void onActivityPostResumed(Activity activity) {
-            activity.getClass();
-            this.this$0.a();
-        }
-
-        @Override // android.app.Application.ActivityLifecycleCallbacks
-        public void onActivityPostStarted(Activity activity) {
-            activity.getClass();
-            jt8 jt8Var = this.this$0;
-            int i = jt8Var.a + 1;
-            jt8Var.a = i;
-            if (i == 1 && jt8Var.d) {
-                jt8Var.f.e(a66.ON_START);
-                jt8Var.d = false;
-            }
-        }
+    public /* synthetic */ it8(nt8 nt8Var, byte b) {
+        this.a = b;
+        this.b = nt8Var;
     }
 
-    public it8(jt8 jt8Var) {
-        this.this$0 = jt8Var;
-    }
-
-    @Override // z34, android.app.Application.ActivityLifecycleCallbacks
-    public void onActivityCreated(Activity activity, Bundle bundle) {
-        activity.getClass();
-        if (Build.VERSION.SDK_INT < 29) {
-            int i = lg9.b;
-            Fragment findFragmentByTag = activity.getFragmentManager().findFragmentByTag("androidx.lifecycle.LifecycleDispatcher.report_fragment_tag");
-            findFragmentByTag.getClass();
-            ((lg9) findFragmentByTag).a = this.this$0.n;
-        }
-    }
-
-    @Override // z34, android.app.Application.ActivityLifecycleCallbacks
-    public void onActivityPaused(Activity activity) {
-        activity.getClass();
-        jt8 jt8Var = this.this$0;
-        int i = jt8Var.b - 1;
-        jt8Var.b = i;
-        if (i == 0) {
-            Handler handler = jt8Var.e;
-            handler.getClass();
-            handler.postDelayed(jt8Var.h, 700L);
-        }
-    }
-
-    @Override // android.app.Application.ActivityLifecycleCallbacks
-    public void onActivityPreCreated(Activity activity, Bundle bundle) {
-        activity.getClass();
-        ht8.a(activity, new a(this.this$0));
-    }
-
-    @Override // z34, android.app.Application.ActivityLifecycleCallbacks
-    public void onActivityStopped(Activity activity) {
-        activity.getClass();
-        jt8 jt8Var = this.this$0;
-        int i = jt8Var.a - 1;
-        jt8Var.a = i;
-        if (i == 0 && jt8Var.c) {
-            jt8Var.f.e(a66.ON_STOP);
-            jt8Var.d = true;
+    @Override // android.animation.ValueAnimator.AnimatorUpdateListener
+    public final void onAnimationUpdate(ValueAnimator valueAnimator) {
+        byte b = this.a;
+        nt8 nt8Var = this.b;
+        switch (b) {
+            case 0:
+                nt8Var.G = ((Float) valueAnimator.getAnimatedValue()).floatValue();
+                nt8Var.invalidate();
+                break;
+            case 1:
+                nt8Var.E = ((Float) valueAnimator.getAnimatedValue()).floatValue();
+                float M = nt8Var.J + ol.M(28.0f);
+                float M2 = nt8Var.K + ol.M(52.0f);
+                float f = nt8Var.E;
+                nt8Var.H = M - (M * f);
+                nt8Var.I = M2 - (f * M2);
+                nt8Var.invalidate();
+                break;
+            case 2:
+                nt8Var.F = ((Float) valueAnimator.getAnimatedValue()).floatValue();
+                int M3 = (ol.q.x - ol.M(36.0f)) - ol.M(52.0f);
+                lt8 lt8Var = nt8Var.c;
+                lt8Var.getLayoutParams().width = ol.M(52.0f) + ((int) (M3 * nt8Var.F));
+                lt8Var.requestLayout();
+                break;
+            default:
+                nt8Var.s = ((Float) valueAnimator.getAnimatedValue()).floatValue();
+                nt8Var.e();
+                break;
         }
     }
 }

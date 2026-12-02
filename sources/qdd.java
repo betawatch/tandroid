@@ -1,40 +1,20 @@
 // default package
 
-import com.google.android.gms.common.api.Status;
-import com.google.android.gms.common.api.internal.BasePendingResult;
-import com.google.android.gms.tasks.TaskCompletionSource;
-import java.util.concurrent.TimeUnit;
-
-/* compiled from: r8-map-id-f62e236920763c998eb624a0ee24bec0d616b5d14d253ce5ce80e1d3a8d76c43 */
+/* compiled from: r8-map-id-a1fbd2bd6d1f506293aad2a8b3024b9d8b92e90e827b38a0958e3a1a37fff2c9 */
 /* loaded from: classes.dex */
-public final class qdd implements bb8 {
-    public final /* synthetic */ BasePendingResult a;
-    public final /* synthetic */ TaskCompletionSource b;
-    public final /* synthetic */ cb8 c;
+public final class qdd {
+    public final yb6 a;
+    public final bb4[] b;
+    public final boolean c;
+    public final short d;
+    public final /* synthetic */ qe9 e;
 
-    public qdd(BasePendingResult basePendingResult, TaskCompletionSource taskCompletionSource, cb8 cb8Var) {
-        this.a = basePendingResult;
-        this.b = taskCompletionSource;
-        this.c = cb8Var;
-    }
-
-    @Override // bb8
-    public final void a(Status status) {
-        if (!status.b()) {
-            this.b.setException(rwd.a(status));
-            return;
-        }
-        BasePendingResult basePendingResult = this.a;
-        TimeUnit timeUnit = TimeUnit.MILLISECONDS;
-        x1f.j("Result has already been consumed.", !basePendingResult.j);
-        try {
-            if (!basePendingResult.d.await(0L, timeUnit)) {
-                basePendingResult.e(Status.n);
-            }
-        } catch (InterruptedException unused) {
-            basePendingResult.e(Status.f);
-        }
-        x1f.j("Result is not ready.", basePendingResult.g());
-        this.b.setResult(this.c.J(basePendingResult.j()));
+    /* JADX WARN: Multi-variable type inference failed */
+    public qdd(qe9 qe9Var, yb6 yb6Var, bb4[] bb4VarArr, boolean z, int i) {
+        this.e = qe9Var;
+        this.a = yb6Var;
+        this.b = bb4VarArr;
+        this.c = z;
+        this.d = i;
     }
 }

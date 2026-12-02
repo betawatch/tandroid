@@ -1,136 +1,189 @@
 // default package
 
-import android.content.Context;
-import android.view.View;
-import android.widget.FrameLayout;
-import org.telegram.tgnet.TLRPC;
+import android.graphics.Canvas;
+import android.graphics.Color;
+import android.graphics.Paint;
+import android.graphics.PorterDuff;
+import android.graphics.PorterDuffColorFilter;
+import android.graphics.drawable.Drawable;
+import android.text.TextPaint;
+import android.text.style.ReplacementSpan;
+import org.telegram.messenger.a;
 
-/* compiled from: r8-map-id-f62e236920763c998eb624a0ee24bec0d616b5d14d253ce5ce80e1d3a8d76c43 */
+/* compiled from: r8-map-id-a1fbd2bd6d1f506293aad2a8b3024b9d8b92e90e827b38a0958e3a1a37fff2c9 */
 /* loaded from: classes2.dex */
-public final class mo2 extends zy0 {
-    public qec O1;
-    public boolean P1;
-    public final FrameLayout Q1;
-    public final boolean R1;
-    public final boolean S1;
-    public int T1;
+public class mo2 extends ReplacementSpan {
+    public int E;
+    public int F;
+    public final byte G;
+    public float H;
+    public float I;
+    public float J;
+    public boolean K;
+    public Paint.FontMetricsInt L;
+    public boolean a;
+    public int b;
+    public Drawable c;
+    public boolean d;
+    public boolean e;
+    public boolean f;
+    public int h;
+    public int n;
+    public float r;
+    public float s;
+    public float w;
+    public float x;
+    public int y;
 
-    /* JADX WARN: Removed duplicated region for block: B:15:0x00f2  */
-    /* JADX WARN: Removed duplicated region for block: B:7:0x00db  */
+    /* JADX WARN: Multi-variable type inference failed */
+    public mo2(int i, Drawable drawable) {
+        this.a = true;
+        this.d = true;
+        this.e = true;
+        this.f = false;
+        this.n = 0;
+        this.x = 1.0f;
+        this.H = 1.0f;
+        this.I = 1.0f;
+        this.J = 1.0f;
+        this.c = drawable;
+        if (drawable != null) {
+            drawable.setBounds(0, 0, drawable.getIntrinsicWidth(), drawable.getIntrinsicHeight());
+        }
+        this.G = i;
+    }
+
+    public final void a(int i) {
+        this.h = i;
+        this.e = i < 0;
+    }
+
+    public final void b(Paint.FontMetricsInt fontMetricsInt) {
+        this.K = true;
+        this.L = fontMetricsInt;
+        if (fontMetricsInt != null) {
+            c(Math.abs(this.L.ascent) + Math.abs(fontMetricsInt.descent));
+            if (this.E == 0) {
+                c(ol.M(20.0f));
+            }
+        }
+    }
+
+    public final void c(int i) {
+        this.E = i;
+        this.c.setBounds(0, 0, i, i);
+    }
+
+    public final void d(float f) {
+        this.r = 0.0f;
+        this.s = f;
+    }
+
+    /* JADX WARN: Removed duplicated region for block: B:12:0x0035  */
+    @Override // android.text.style.ReplacementSpan
     /*
         Code decompiled incorrectly, please refer to instructions dump.
     */
-    public mo2(Context context, TLRPC.Chat chat, long j, vhc vhcVar) {
-        super((atb) null, context, false);
-        uz8 uz8Var;
-        int i;
-        int i2;
-        uz8 uz8Var2;
-        TLRPC.User X1 = fg7.s1(this.a).X1(Long.valueOf(j));
-        TLRPC.Chat M0 = fg7.s1(this.a).M0(Long.valueOf(-j));
-        this.S1 = rgc.v(X1);
-        this.R1 = ae2.V(M0);
-        this.B1 = false;
-        this.A1 = gl.M(12.0f);
-        this.k1.setTitle(E0());
-        p0(etb.a7);
-        FrameLayout frameLayout = new FrameLayout(context);
-        this.Q1 = frameLayout;
-        frameLayout.setPadding(0, gl.M(3.0f), 0, gl.M(3.0f));
-        frameLayout.setLayoutParams(new lc9(-1, -2));
-        uz8 uz8Var3 = new uz8(context, null);
-        if (M0 != null) {
-            uz8Var = uz8Var3;
-            i = -1;
-            uz8Var.y(M0, null, M0.title, ue6.H(' ', "Members", M0.participants_count), false, false);
-        } else {
-            uz8Var = uz8Var3;
-            i = -1;
-            if (X1 != null) {
-                i2 = -1;
-                uz8Var2 = uz8Var;
-                uz8Var2.y(X1, null, bh3.l(X1), ue6.M0(2131753141, null), false, false);
-                frameLayout.addView(uz8Var2, vxe.c(-2.0f, i2));
-                ub9 ub9Var = this.j1;
-                int i3 = this.s0;
-                ub9Var.setPadding(i3, 0, i3, gl.M(64.0f) + gl.n);
-                this.j1.x1();
-                this.j1.setClipToPadding(false);
-                this.j1.setOnItemClickListener(new u(this, (byte) 15));
-                o51 o51Var = new o51(this.H0, context, true);
-                if (chat == null) {
-                    o51Var.setText(ue6.M0(ae2.w(27, chat) ? 2131751931 : 2131751928, null));
-                } else {
-                    o51Var.setText(ue6.M0(2131751896, null));
+    public void draw(Canvas canvas, CharSequence charSequence, int i, int i2, float f, int i3, int i4, int i5, Paint paint) {
+        boolean z;
+        if (this.a) {
+            if (this.d) {
+                int i6 = this.y;
+                if (i6 == 0) {
+                    if (this.f && (paint instanceof TextPaint)) {
+                        i6 = ((TextPaint) paint).linkColor;
+                    } else if (this.e) {
+                        i6 = paint.getColor();
+                        z = true;
+                        if (this.b != i6) {
+                            this.b = i6;
+                            this.c.setColorFilter(new PorterDuffColorFilter(this.b, PorterDuff.Mode.SRC_IN));
+                        }
+                    } else {
+                        i6 = xtb.w0(null, this.h, false);
+                    }
                 }
-                o51Var.f();
-                o51Var.setOnClickListener(new c0(this, vhcVar, chat, (byte) 25));
-                this.b.addView(o51Var, vxe.f(48.0f, -1, 80, gl.M(12.0f) + this.s0, 0, gl.M(12.0f) + this.s0, gl.M(12.0f) + gl.n));
-                this.O1.O(false);
-            }
-        }
-        i2 = i;
-        uz8Var2 = uz8Var;
-        frameLayout.addView(uz8Var2, vxe.c(-2.0f, i2));
-        ub9 ub9Var2 = this.j1;
-        int i32 = this.s0;
-        ub9Var2.setPadding(i32, 0, i32, gl.M(64.0f) + gl.n);
-        this.j1.x1();
-        this.j1.setClipToPadding(false);
-        this.j1.setOnItemClickListener(new u(this, (byte) 15));
-        o51 o51Var2 = new o51(this.H0, context, true);
-        if (chat == null) {
-        }
-        o51Var2.f();
-        o51Var2.setOnClickListener(new c0(this, vhcVar, chat, (byte) 25));
-        this.b.addView(o51Var2, vxe.f(48.0f, -1, 80, gl.M(12.0f) + this.s0, 0, gl.M(12.0f) + this.s0, gl.M(12.0f) + gl.n));
-        this.O1.O(false);
-    }
-
-    @Override // zy0
-    public final tb9 B0(ub9 ub9Var) {
-        qec qecVar = new qec(this.j1, getContext(), this.a, 0, false, new o92(this, (byte) 7), this.H0);
-        this.O1 = qecVar;
-        qecVar.r = false;
-        return qecVar;
-    }
-
-    @Override // zy0
-    public final CharSequence E0() {
-        return ue6.M0(this.S1 ? 2131751939 : 2131751934, null);
-    }
-
-    public final void T0(vhc vhcVar, boolean z, boolean z2) {
-        if (z2 && !z && !this.S1) {
-            ij.M(getContext(), this.H0, ue6.M0(2131751927, null), ue6.M0(this.R1 ? 2131751930 : 2131751929, null), ue6.M0(2131754479, null), new kd7((Object) this, (Object) vhcVar, z, (byte) 15)).show();
-        } else {
-            vhcVar.a(Boolean.valueOf(z));
-            dismiss();
-        }
-    }
-
-    public final void U0(boolean z) {
-        boolean z2;
-        if (this.P1 != z) {
-            this.P1 = z;
-            int i = this.T1 + 1;
-            ub9 ub9Var = this.j1;
-            View Y0 = ub9Var.Y0(i);
-            if (Y0 instanceof z69) {
-                ((z69) Y0).a(!z);
-                z2 = false;
+                z = false;
+                if (this.b != i6) {
+                }
             } else {
-                z2 = true;
+                z = false;
             }
-            View Y02 = ub9Var.Y0(this.T1 + 2);
-            if (Y02 instanceof z69) {
-                ((z69) Y02).a(z);
-            } else {
-                z2 = true;
+            canvas.save();
+            Drawable drawable = this.c;
+            int i7 = i5 - (drawable != null ? drawable.getBounds().bottom : i5);
+            byte b = this.G;
+            if (b != 1) {
+                if (b == 2) {
+                    int g = op8.g(i5, i3, 2, i3);
+                    Drawable drawable2 = this.c;
+                    i7 = g - (drawable2 != null ? drawable2.getBounds().height() / 2 : 0);
+                } else if (b == 0) {
+                    int i8 = i5 - i3;
+                    int i9 = this.E;
+                    if (i9 == 0) {
+                        i9 = this.c.getIntrinsicHeight();
+                    }
+                    i7 = op8.g(i8, i9, 2, i3) + ol.M(this.n);
+                }
             }
-            if (z2) {
-                this.O1.O(true);
+            canvas.translate(f + this.r, i7 + this.s);
+            if (this.c != null) {
+                float f2 = this.I;
+                if (f2 != 1.0f || this.J != 1.0f) {
+                    canvas.scale(f2, this.J, 0.0f, r5.getBounds().centerY());
+                }
+                float f3 = this.w;
+                if (f3 != 1.0f) {
+                    canvas.rotate(f3, this.c.getBounds().centerX(), this.c.getBounds().centerY());
+                }
+                Drawable drawable3 = this.c;
+                if (z) {
+                    drawable3.setAlpha((int) ((paint.getAlpha() / Color.alpha(this.b)) * this.x * 255.0f));
+                } else {
+                    drawable3.setAlpha((int) (paint.getAlpha() * this.x));
+                }
+                this.c.draw(canvas);
             }
+            canvas.restore();
         }
+    }
+
+    @Override // android.text.style.ReplacementSpan
+    public final int getSize(Paint paint, CharSequence charSequence, int i, int i2, Paint.FontMetricsInt fontMetricsInt) {
+        if (this.K && this.L != null) {
+            if (fontMetricsInt == null) {
+                fontMetricsInt = new Paint.FontMetricsInt();
+            }
+            Paint.FontMetricsInt fontMetricsInt2 = this.L;
+            fontMetricsInt.ascent = fontMetricsInt2.ascent;
+            fontMetricsInt.descent = fontMetricsInt2.descent;
+            fontMetricsInt.top = fontMetricsInt2.top;
+            fontMetricsInt.bottom = fontMetricsInt2.bottom;
+            return (int) (Math.abs(this.H) * Math.abs(this.I) * this.E);
+        }
+        int i3 = this.F;
+        float f = this.I;
+        if (i3 != 0) {
+            return (int) (Math.abs(f) * this.F);
+        }
+        float abs = Math.abs(this.H) * Math.abs(f);
+        int i4 = this.E;
+        if (i4 == 0) {
+            i4 = this.c.getIntrinsicWidth();
+        }
+        return (int) (abs * i4);
+    }
+
+    public mo2(Drawable drawable) {
+        this(0, drawable);
+    }
+
+    public mo2(int i, int i2) {
+        this(i2, a.b.getDrawable(i).mutate());
+    }
+
+    public mo2(int i) {
+        this(i, 0);
     }
 }

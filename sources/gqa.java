@@ -1,61 +1,85 @@
 // default package
 
-import android.view.View;
+import java.util.Arrays;
+import java.util.Random;
 
-/* compiled from: r8-map-id-f62e236920763c998eb624a0ee24bec0d616b5d14d253ce5ce80e1d3a8d76c43 */
-/* loaded from: classes2.dex */
-public final /* synthetic */ class gqa implements View.OnClickListener {
-    public final /* synthetic */ byte a;
-    public final /* synthetic */ lqa b;
+/* compiled from: r8-map-id-a1fbd2bd6d1f506293aad2a8b3024b9d8b92e90e827b38a0958e3a1a37fff2c9 */
+/* loaded from: classes.dex */
+public final class gqa {
+    public final Random a;
+    public final int[] b;
+    public final int[] c;
 
-    public /* synthetic */ gqa(lqa lqaVar, byte b) {
-        this.a = b;
-        this.b = lqaVar;
+    public gqa(int[] iArr, Random random) {
+        this.b = iArr;
+        this.a = random;
+        this.c = new int[iArr.length];
+        for (int i = 0; i < iArr.length; i++) {
+            this.c[iArr[i]] = i;
+        }
     }
 
-    @Override // android.view.View.OnClickListener
-    public final void onClick(View view) {
-        byte b = this.a;
-        lqa lqaVar = this.b;
-        switch (b) {
-            case 0:
-                if (!lqaVar.O && lqaVar.N) {
-                    lqaVar.x(true);
-                    break;
-                } else {
-                    d6 d6Var = lqaVar.k0;
-                    if (d6Var != null) {
-                        d6Var.b(-1);
-                        break;
-                    }
-                }
+    public final gqa a() {
+        return new gqa(new Random(this.a.nextLong()));
+    }
+
+    public final gqa b(int i, int i2) {
+        int[] iArr;
+        Random random;
+        int[] iArr2 = new int[i2];
+        int[] iArr3 = new int[i2];
+        int i3 = 0;
+        while (true) {
+            iArr = this.b;
+            random = this.a;
+            if (i3 >= i2) {
                 break;
-            case 1:
-                if (lqaVar.s.length() != 0) {
-                    lqaVar.s.setText("");
-                } else if (lqaVar.L()) {
-                    while (lqaVar.L()) {
-                        lqaVar.W();
-                    }
-                } else if (lqaVar.Q()) {
-                    lqaVar.t();
-                }
-                lqaVar.s.requestFocus();
-                gl.F3(lqaVar.s);
-                break;
-            default:
-                if (lqaVar.s.length() == 0) {
-                    if (!lqaVar.Q()) {
-                        lqaVar.x(true);
-                        break;
-                    } else {
-                        lqaVar.t();
-                        break;
-                    }
-                } else {
-                    lqaVar.s.setText("");
-                    break;
-                }
+            }
+            iArr2[i3] = random.nextInt(iArr.length + 1);
+            int i4 = i3 + 1;
+            int nextInt = random.nextInt(i4);
+            iArr3[i3] = iArr3[nextInt];
+            iArr3[nextInt] = i3 + i;
+            i3 = i4;
         }
+        Arrays.sort(iArr2);
+        int[] iArr4 = new int[iArr.length + i2];
+        int i5 = 0;
+        int i6 = 0;
+        for (int i7 = 0; i7 < iArr.length + i2; i7++) {
+            if (i5 >= i2 || i6 != iArr2[i5]) {
+                int i8 = i6 + 1;
+                int i9 = iArr[i6];
+                iArr4[i7] = i9;
+                if (i9 >= i) {
+                    iArr4[i7] = i9 + i2;
+                }
+                i6 = i8;
+            } else {
+                iArr4[i7] = iArr3[i5];
+                i5++;
+            }
+        }
+        return new gqa(iArr4, new Random(random.nextLong()));
+    }
+
+    public final int c() {
+        return this.b.length;
+    }
+
+    public final int d(int i) {
+        int i2 = this.c[i] - 1;
+        if (i2 >= 0) {
+            return this.b[i2];
+        }
+        return -1;
+    }
+
+    public gqa() {
+        this(new Random());
+    }
+
+    public gqa(Random random) {
+        this(new int[0], random);
     }
 }

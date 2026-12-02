@@ -1,29 +1,63 @@
 // default package
 
-import android.content.DialogInterface;
-
-/* compiled from: r8-map-id-f62e236920763c998eb624a0ee24bec0d616b5d14d253ce5ce80e1d3a8d76c43 */
+/* compiled from: r8-map-id-a1fbd2bd6d1f506293aad2a8b3024b9d8b92e90e827b38a0958e3a1a37fff2c9 */
 /* loaded from: classes2.dex */
-public final /* synthetic */ class vj6 implements DialogInterface.OnDismissListener {
+public final /* synthetic */ class vj6 implements Runnable {
     public final /* synthetic */ byte a;
-    public final /* synthetic */ ak6 b;
+    public final /* synthetic */ xj6 b;
 
-    public /* synthetic */ vj6(ak6 ak6Var, byte b) {
+    public /* synthetic */ vj6(xj6 xj6Var, byte b) {
         this.a = b;
-        this.b = ak6Var;
+        this.b = xj6Var;
     }
 
-    @Override // android.content.DialogInterface.OnDismissListener
-    public final void onDismiss(DialogInterface dialogInterface) {
+    @Override // java.lang.Runnable
+    public final void run() {
         byte b = this.a;
-        ak6 ak6Var = this.b;
+        int i = 0;
+        xj6 xj6Var = this.b;
         switch (b) {
             case 0:
-                ak6Var.v0.finishFragment();
+                o79 o79Var = xj6Var.e;
+                o79Var.getAnimatedDrawable().I(0, false, false);
+                o79Var.d();
+                dj6 dj6Var = xj6Var.a;
+                if (dj6Var != null) {
+                    dj6Var.f[0].requestFocus();
+                    break;
+                }
+                break;
+            case 1:
+                xj6Var.x = false;
+                while (true) {
+                    em2[] em2VarArr = xj6Var.a.f;
+                    if (i >= em2VarArr.length) {
+                        break;
+                    } else {
+                        em2VarArr[i].B(0.0f);
+                        i++;
+                    }
+                }
+            case 2:
+                xj6Var.postDelayed(new vj6(xj6Var, (byte) 3), 150L);
+                vj6 vj6Var = xj6Var.y;
+                xj6Var.removeCallbacks(vj6Var);
+                xj6Var.postDelayed(vj6Var, 3000L);
+                xj6Var.x = true;
                 break;
             default:
-                ak6Var.v0.finishFragment();
-                break;
+                dj6 dj6Var2 = xj6Var.a;
+                dj6Var2.e = false;
+                dj6Var2.f[0].requestFocus();
+                while (true) {
+                    em2[] em2VarArr2 = dj6Var2.f;
+                    if (i >= em2VarArr2.length) {
+                        break;
+                    } else {
+                        em2VarArr2[i].B(0.0f);
+                        i++;
+                    }
+                }
         }
     }
 }

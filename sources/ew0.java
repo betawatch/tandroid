@@ -1,297 +1,40 @@
 // default package
 
-import org.telegram.tgnet.RequestDelegate;
-import org.telegram.tgnet.TLObject;
-import org.telegram.tgnet.TLRPC;
+import android.content.DialogInterface;
+import android.webkit.JsResult;
 
-/* compiled from: r8-map-id-f62e236920763c998eb624a0ee24bec0d616b5d14d253ce5ce80e1d3a8d76c43 */
+/* compiled from: r8-map-id-a1fbd2bd6d1f506293aad2a8b3024b9d8b92e90e827b38a0958e3a1a37fff2c9 */
 /* loaded from: classes3.dex */
-public final /* synthetic */ class ew0 implements RequestDelegate {
+public final /* synthetic */ class ew0 implements DialogInterface.OnDismissListener {
     public final /* synthetic */ byte a;
-    public final /* synthetic */ ix0 b;
+    public final /* synthetic */ boolean[] b;
+    public final /* synthetic */ JsResult c;
 
-    public /* synthetic */ ew0(ix0 ix0Var, byte b) {
+    public /* synthetic */ ew0(boolean[] zArr, JsResult jsResult, byte b) {
         this.a = b;
-        this.b = ix0Var;
+        this.b = zArr;
+        this.c = jsResult;
     }
 
-    @Override // org.telegram.tgnet.RequestDelegate
-    public final void run(final TLObject tLObject, final TLRPC.TL_error tL_error) {
+    @Override // android.content.DialogInterface.OnDismissListener
+    public final void onDismiss(DialogInterface dialogInterface) {
         byte b = this.a;
-        final ix0 ix0Var = this.b;
+        JsResult jsResult = this.c;
+        boolean[] zArr = this.b;
         switch (b) {
             case 0:
-                final byte b2 = 3;
-                gl.d3(new Runnable() { // from class: ow0
-                    @Override // java.lang.Runnable
-                    public final void run() {
-                        z4d z4dVar;
-                        z4d z4dVar2;
-                        z4d z4dVar3;
-                        z4d z4dVar4;
-                        z4d z4dVar5;
-                        byte b3 = b2;
-                        TLObject tLObject2 = tLObject;
-                        TLRPC.TL_error tL_error2 = tL_error;
-                        ix0 ix0Var2 = ix0Var;
-                        switch (b3) {
-                            case 0:
-                                if (tL_error2 == null && (z4dVar = ix0Var2.x0) != null) {
-                                    z4dVar.a(tLObject2);
-                                    ix0Var2.s();
-                                    break;
-                                }
-                                break;
-                            case 1:
-                                if (tL_error2 == null && (z4dVar2 = ix0Var2.x0) != null) {
-                                    z4dVar2.a(tLObject2);
-                                    ix0Var2.s();
-                                    break;
-                                }
-                                break;
-                            case 2:
-                                if (tL_error2 == null && (z4dVar3 = ix0Var2.x0) != null) {
-                                    z4dVar3.a(tLObject2);
-                                    ix0Var2.s();
-                                    break;
-                                }
-                                break;
-                            case 3:
-                                if (tL_error2 == null && (z4dVar4 = ix0Var2.x0) != null) {
-                                    z4dVar4.a(tLObject2);
-                                    ix0Var2.s();
-                                    break;
-                                }
-                                break;
-                            default:
-                                if (tL_error2 == null && (z4dVar5 = ix0Var2.x0) != null) {
-                                    z4dVar5.a(tLObject2);
-                                    ix0Var2.s();
-                                    break;
-                                }
-                                break;
-                        }
-                    }
-                });
-                break;
-            case 1:
-                gl.d3(new j30(ix0Var, tL_error, (byte) 21));
-                break;
-            case 2:
-                final byte b3 = 1;
-                gl.d3(new Runnable() { // from class: ow0
-                    @Override // java.lang.Runnable
-                    public final void run() {
-                        z4d z4dVar;
-                        z4d z4dVar2;
-                        z4d z4dVar3;
-                        z4d z4dVar4;
-                        z4d z4dVar5;
-                        byte b32 = b3;
-                        TLObject tLObject2 = tLObject;
-                        TLRPC.TL_error tL_error2 = tL_error;
-                        ix0 ix0Var2 = ix0Var;
-                        switch (b32) {
-                            case 0:
-                                if (tL_error2 == null && (z4dVar = ix0Var2.x0) != null) {
-                                    z4dVar.a(tLObject2);
-                                    ix0Var2.s();
-                                    break;
-                                }
-                                break;
-                            case 1:
-                                if (tL_error2 == null && (z4dVar2 = ix0Var2.x0) != null) {
-                                    z4dVar2.a(tLObject2);
-                                    ix0Var2.s();
-                                    break;
-                                }
-                                break;
-                            case 2:
-                                if (tL_error2 == null && (z4dVar3 = ix0Var2.x0) != null) {
-                                    z4dVar3.a(tLObject2);
-                                    ix0Var2.s();
-                                    break;
-                                }
-                                break;
-                            case 3:
-                                if (tL_error2 == null && (z4dVar4 = ix0Var2.x0) != null) {
-                                    z4dVar4.a(tLObject2);
-                                    ix0Var2.s();
-                                    break;
-                                }
-                                break;
-                            default:
-                                if (tL_error2 == null && (z4dVar5 = ix0Var2.x0) != null) {
-                                    z4dVar5.a(tLObject2);
-                                    ix0Var2.s();
-                                    break;
-                                }
-                                break;
-                        }
-                    }
-                });
-                break;
-            case 3:
-                final byte b4 = 4;
-                gl.d3(new Runnable() { // from class: ow0
-                    @Override // java.lang.Runnable
-                    public final void run() {
-                        z4d z4dVar;
-                        z4d z4dVar2;
-                        z4d z4dVar3;
-                        z4d z4dVar4;
-                        z4d z4dVar5;
-                        byte b32 = b4;
-                        TLObject tLObject2 = tLObject;
-                        TLRPC.TL_error tL_error2 = tL_error;
-                        ix0 ix0Var2 = ix0Var;
-                        switch (b32) {
-                            case 0:
-                                if (tL_error2 == null && (z4dVar = ix0Var2.x0) != null) {
-                                    z4dVar.a(tLObject2);
-                                    ix0Var2.s();
-                                    break;
-                                }
-                                break;
-                            case 1:
-                                if (tL_error2 == null && (z4dVar2 = ix0Var2.x0) != null) {
-                                    z4dVar2.a(tLObject2);
-                                    ix0Var2.s();
-                                    break;
-                                }
-                                break;
-                            case 2:
-                                if (tL_error2 == null && (z4dVar3 = ix0Var2.x0) != null) {
-                                    z4dVar3.a(tLObject2);
-                                    ix0Var2.s();
-                                    break;
-                                }
-                                break;
-                            case 3:
-                                if (tL_error2 == null && (z4dVar4 = ix0Var2.x0) != null) {
-                                    z4dVar4.a(tLObject2);
-                                    ix0Var2.s();
-                                    break;
-                                }
-                                break;
-                            default:
-                                if (tL_error2 == null && (z4dVar5 = ix0Var2.x0) != null) {
-                                    z4dVar5.a(tLObject2);
-                                    ix0Var2.s();
-                                    break;
-                                }
-                                break;
-                        }
-                    }
-                });
-                break;
-            case 4:
-                final byte b5 = 0;
-                gl.d3(new Runnable() { // from class: ow0
-                    @Override // java.lang.Runnable
-                    public final void run() {
-                        z4d z4dVar;
-                        z4d z4dVar2;
-                        z4d z4dVar3;
-                        z4d z4dVar4;
-                        z4d z4dVar5;
-                        byte b32 = b5;
-                        TLObject tLObject2 = tLObject;
-                        TLRPC.TL_error tL_error2 = tL_error;
-                        ix0 ix0Var2 = ix0Var;
-                        switch (b32) {
-                            case 0:
-                                if (tL_error2 == null && (z4dVar = ix0Var2.x0) != null) {
-                                    z4dVar.a(tLObject2);
-                                    ix0Var2.s();
-                                    break;
-                                }
-                                break;
-                            case 1:
-                                if (tL_error2 == null && (z4dVar2 = ix0Var2.x0) != null) {
-                                    z4dVar2.a(tLObject2);
-                                    ix0Var2.s();
-                                    break;
-                                }
-                                break;
-                            case 2:
-                                if (tL_error2 == null && (z4dVar3 = ix0Var2.x0) != null) {
-                                    z4dVar3.a(tLObject2);
-                                    ix0Var2.s();
-                                    break;
-                                }
-                                break;
-                            case 3:
-                                if (tL_error2 == null && (z4dVar4 = ix0Var2.x0) != null) {
-                                    z4dVar4.a(tLObject2);
-                                    ix0Var2.s();
-                                    break;
-                                }
-                                break;
-                            default:
-                                if (tL_error2 == null && (z4dVar5 = ix0Var2.x0) != null) {
-                                    z4dVar5.a(tLObject2);
-                                    ix0Var2.s();
-                                    break;
-                                }
-                                break;
-                        }
-                    }
-                });
+                if (!zArr[0]) {
+                    zArr[0] = true;
+                    jsResult.cancel();
+                    break;
+                }
                 break;
             default:
-                final byte b6 = 2;
-                gl.d3(new Runnable() { // from class: ow0
-                    @Override // java.lang.Runnable
-                    public final void run() {
-                        z4d z4dVar;
-                        z4d z4dVar2;
-                        z4d z4dVar3;
-                        z4d z4dVar4;
-                        z4d z4dVar5;
-                        byte b32 = b6;
-                        TLObject tLObject2 = tLObject;
-                        TLRPC.TL_error tL_error2 = tL_error;
-                        ix0 ix0Var2 = ix0Var;
-                        switch (b32) {
-                            case 0:
-                                if (tL_error2 == null && (z4dVar = ix0Var2.x0) != null) {
-                                    z4dVar.a(tLObject2);
-                                    ix0Var2.s();
-                                    break;
-                                }
-                                break;
-                            case 1:
-                                if (tL_error2 == null && (z4dVar2 = ix0Var2.x0) != null) {
-                                    z4dVar2.a(tLObject2);
-                                    ix0Var2.s();
-                                    break;
-                                }
-                                break;
-                            case 2:
-                                if (tL_error2 == null && (z4dVar3 = ix0Var2.x0) != null) {
-                                    z4dVar3.a(tLObject2);
-                                    ix0Var2.s();
-                                    break;
-                                }
-                                break;
-                            case 3:
-                                if (tL_error2 == null && (z4dVar4 = ix0Var2.x0) != null) {
-                                    z4dVar4.a(tLObject2);
-                                    ix0Var2.s();
-                                    break;
-                                }
-                                break;
-                            default:
-                                if (tL_error2 == null && (z4dVar5 = ix0Var2.x0) != null) {
-                                    z4dVar5.a(tLObject2);
-                                    ix0Var2.s();
-                                    break;
-                                }
-                                break;
-                        }
-                    }
-                });
+                if (!zArr[0]) {
+                    zArr[0] = true;
+                    jsResult.cancel();
+                    break;
+                }
                 break;
         }
     }

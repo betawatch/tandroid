@@ -1,12 +1,26 @@
 // default package
 
-/* compiled from: r8-map-id-f62e236920763c998eb624a0ee24bec0d616b5d14d253ce5ce80e1d3a8d76c43 */
+import android.os.Parcel;
+
+/* compiled from: r8-map-id-a1fbd2bd6d1f506293aad2a8b3024b9d8b92e90e827b38a0958e3a1a37fff2c9 */
 /* loaded from: classes.dex */
-public abstract class iye {
-    public static final void a(int i) {
-        if (i >= 1) {
-            return;
+public abstract class iye extends mad implements o3f {
+    public iye() {
+        super("com.google.android.gms.location.internal.IFusedLocationProviderCallback", (byte) 8);
+    }
+
+    @Override // mad
+    public final boolean e(Parcel parcel, int i) {
+        if (i != 1) {
+            if (i != 2) {
+                return false;
+            }
+            zze();
+            return true;
         }
-        wka.h(nm9.j(i, "Expected positive parallelism level, but got "));
+        fhe fheVar = (fhe) bsd.a(parcel, fhe.CREATOR);
+        bsd.b(parcel);
+        t(fheVar);
+        return true;
     }
 }

@@ -1,103 +1,41 @@
 // default package
 
-import android.app.Activity;
-import android.graphics.Canvas;
-import android.graphics.CornerPathEffect;
-import android.graphics.Paint;
-import android.graphics.drawable.Drawable;
-import android.text.Layout;
-import android.text.SpannableStringBuilder;
-import org.telegram.messenger.beta.R;
+import org.telegram.messenger.voip.VoIPService;
 
-/* compiled from: r8-map-id-f62e236920763c998eb624a0ee24bec0d616b5d14d253ce5ce80e1d3a8d76c43 */
-/* loaded from: classes2.dex */
-public final class fsc extends kj5 {
-    public final /* synthetic */ byte X0 = 1;
-    public final Object Y0;
-    public final Object Z0;
+/* compiled from: r8-map-id-a1fbd2bd6d1f506293aad2a8b3024b9d8b92e90e827b38a0958e3a1a37fff2c9 */
+/* loaded from: classes.dex */
+public final /* synthetic */ class fsc implements Runnable {
+    public final /* synthetic */ byte a;
+    public final /* synthetic */ VoIPService b;
 
-    public fsc(Activity activity) {
-        super(activity, 3);
-        this.Y0 = new t69[2];
-        this.Z0 = new int[2];
-        q(true);
-        this.L = Layout.Alignment.ALIGN_NORMAL;
-        this.d = 3200L;
-        this.U = true;
-        this.e = true;
-        n(8.0f, 6.0f, 10.0f, 6.0f);
-        this.v0 = 0.0f;
-        SpannableStringBuilder spannableStringBuilder = new SpannableStringBuilder();
-        int i = 0;
-        while (i < 2) {
-            ((t69[]) this.Y0)[i] = new t69(i == 0 ? R.raw.ticks_single : R.raw.ticks_double, gl.M(24.0f), gl.M(24.0f));
-            ((t69[]) this.Y0)[i].setCallback(this);
-            if (i > 0) {
-                spannableStringBuilder.append((CharSequence) "\n");
-            }
-            int length = spannableStringBuilder.length();
-            spannableStringBuilder.append((CharSequence) "x");
-            spannableStringBuilder.setSpan(new wh2(((t69[]) this.Y0)[i]), length, spannableStringBuilder.length(), 33);
-            spannableStringBuilder.append((CharSequence) ue6.M0(i == 0 ? 2131749044 : 2131749045, null));
-            i++;
-        }
-        u(spannableStringBuilder);
+    public /* synthetic */ fsc(VoIPService voIPService, byte b) {
+        this.a = b;
+        this.b = voIPService;
     }
 
-    @Override // kj5
-    public final void c(Canvas canvas, float f) {
-        switch (this.X0) {
+    @Override // java.lang.Runnable
+    public final void run() {
+        byte b = this.a;
+        VoIPService voIPService = this.b;
+        switch (b) {
             case 0:
-                Paint paint = (Paint) this.Y0;
-                roc rocVar = (roc) this.Z0;
-                paint.setShader(rocVar.b().getShader());
-                canvas.saveLayerAlpha(0.0f, 0.0f, getMeasuredWidth(), getMeasuredHeight(), (int) (Math.min(this.G.getAlpha(), rocVar.b().getAlpha()) * f), 31);
-                canvas.drawPath(this.F0, paint);
-                if (rocVar.e) {
-                    paint.setShader(((Paint) rocVar.d.a).getShader());
-                    canvas.drawPath(this.F0, paint);
-                }
-                canvas.restore();
+                voIPService.destroyConverting();
                 break;
-            default:
-                super.c(canvas, f);
-                break;
-        }
-    }
-
-    @Override // kj5, android.view.View
-    public final void dispatchDraw(Canvas canvas) {
-        switch (this.X0) {
-            case 0:
-                ((roc) this.Z0).d(getX(), getY());
-                super.dispatchDraw(canvas);
-                break;
-            default:
-                super.dispatchDraw(canvas);
-                break;
-        }
-    }
-
-    @Override // kj5, android.view.View
-    public final boolean verifyDrawable(Drawable drawable) {
-        switch (this.X0) {
             case 1:
-                t69[] t69VarArr = (t69[]) this.Y0;
-                return (t69VarArr != null && (drawable == t69VarArr[0] || drawable == t69VarArr[1])) || super.verifyDrawable(drawable);
+                voIPService.lambda$updateConnectionState$79();
+                break;
+            case 2:
+                voIPService.lambda$updateConnectionState$80();
+                break;
+            case 3:
+                voIPService.lambda$playConnectedSound$85();
+                break;
+            case 4:
+                voIPService.lambda$onConnectionStateChanged$114();
+                break;
             default:
-                return super.verifyDrawable(drawable);
-        }
-    }
-
-    public fsc(Activity activity, int i, roc rocVar, boolean z) {
-        super(activity, i);
-        Paint paint = new Paint(1);
-        this.Y0 = paint;
-        this.Z0 = rocVar;
-        rocVar.a(this);
-        paint.setPathEffect(new CornerPathEffect(this.w));
-        if (z) {
-            j(true);
+                voIPService.lambda$onConnectionStateChanged$115();
+                break;
         }
     }
 }

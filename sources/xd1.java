@@ -1,67 +1,46 @@
 // default package
 
-import android.os.IBinder;
-import android.os.IInterface;
-import android.os.Parcel;
-import android.os.Parcelable;
-import android.os.RemoteException;
+import androidx.car.app.model.CarIconSpan;
+import androidx.car.app.model.CarText;
+import androidx.car.app.model.ClickableSpan;
+import androidx.car.app.model.DistanceSpan;
+import androidx.car.app.model.DurationSpan;
+import androidx.car.app.model.ForegroundCarColorSpan;
+import java.util.Arrays;
+import java.util.Collections;
+import java.util.HashSet;
+import java.util.Iterator;
+import java.util.List;
 
-/* compiled from: r8-map-id-f62e236920763c998eb624a0ee24bec0d616b5d14d253ce5ce80e1d3a8d76c43 */
+/* compiled from: r8-map-id-a1fbd2bd6d1f506293aad2a8b3024b9d8b92e90e827b38a0958e3a1a37fff2c9 */
 /* loaded from: classes.dex */
-public final class xd1 extends c4 {
-    public final String a;
-    public final String b;
-    public final old c;
-    public final us7 d;
-    public final boolean e;
-    public final boolean f;
-    public static final oh6 h = new oh6("CastMediaOptions", null);
-    public static final Parcelable.Creator<xd1> CREATOR = new lbd((byte) 28);
+public final class xd1 {
+    public static final xd1 b;
+    public final HashSet a;
 
-    public xd1(String str, String str2, IBinder iBinder, us7 us7Var, boolean z, boolean z2) {
-        old oldVar;
-        this.a = str;
-        this.b = str2;
-        if (iBinder == null) {
-            oldVar = null;
-        } else {
-            IInterface queryLocalInterface = iBinder.queryLocalInterface("com.google.android.gms.cast.framework.media.IImagePicker");
-            oldVar = queryLocalInterface instanceof old ? (old) queryLocalInterface : new old(iBinder, "com.google.android.gms.cast.framework.media.IImagePicker", (byte) 3);
-        }
-        this.c = oldVar;
-        this.d = us7Var;
-        this.e = z;
-        this.f = z2;
+    static {
+        new xd1(Collections.EMPTY_LIST);
+        new xd1(Arrays.asList(CarIconSpan.class, ClickableSpan.class, DistanceSpan.class, DurationSpan.class, ForegroundCarColorSpan.class));
+        new xd1(Arrays.asList(ClickableSpan.class, DistanceSpan.class, DurationSpan.class));
+        new xd1(Arrays.asList(ForegroundCarColorSpan.class));
+        b = new xd1(Arrays.asList(DistanceSpan.class, DurationSpan.class));
+        new xd1(Arrays.asList(DistanceSpan.class, DurationSpan.class, CarIconSpan.class));
+        new xd1(Arrays.asList(DistanceSpan.class, DurationSpan.class, ForegroundCarColorSpan.class));
+        new xd1(Arrays.asList(DistanceSpan.class, DurationSpan.class, ForegroundCarColorSpan.class, CarIconSpan.class));
     }
 
-    public final void b() {
-        old oldVar = this.c;
-        if (oldVar != null) {
-            try {
-                Parcel T = oldVar.T(oldVar.R(), 2);
-                ao5 T2 = jv7.T(T.readStrongBinder());
-                T.recycle();
-                if (jv7.U(T2) != null) {
-                    throw new ClassCastException();
-                }
-            } catch (RemoteException e) {
-                h.a(e, "Unable to call %s on %s.", "getWrappedClientObject", old.class.getSimpleName());
+    public xd1(List list) {
+        this.a = new HashSet(list);
+    }
+
+    public final void a(List list) {
+        Iterator it = list.iterator();
+        while (it.hasNext()) {
+            Class<?> cls = ((CarText.SpanWrapper) it.next()).getCarSpan().getClass();
+            if (!this.a.contains(cls)) {
+                of6.i("CarSpan type is not allowed: ".concat(cls.getSimpleName()));
+                return;
             }
         }
-    }
-
-    @Override // android.os.Parcelable
-    public final void writeToParcel(Parcel parcel, int i) {
-        int r = y3f.r(parcel, 20293);
-        y3f.l(parcel, 2, this.a);
-        y3f.l(parcel, 3, this.b);
-        old oldVar = this.c;
-        y3f.f(parcel, 4, oldVar == null ? null : oldVar.b);
-        y3f.k(parcel, 5, this.d, i);
-        y3f.q(parcel, 6, 4);
-        parcel.writeInt(this.e ? 1 : 0);
-        y3f.q(parcel, 7, 4);
-        parcel.writeInt(this.f ? 1 : 0);
-        y3f.s(parcel, r);
     }
 }

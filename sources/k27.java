@@ -1,29 +1,63 @@
 // default package
 
-/* compiled from: r8-map-id-f62e236920763c998eb624a0ee24bec0d616b5d14d253ce5ce80e1d3a8d76c43 */
-/* loaded from: classes.dex */
-public final /* synthetic */ class k27 implements s27 {
-    public final /* synthetic */ byte a;
-    public final /* synthetic */ s27 b;
+import j$.util.Objects;
 
-    public /* synthetic */ k27(s27 s27Var, byte b) {
-        this.a = b;
-        this.b = s27Var;
+/* compiled from: r8-map-id-a1fbd2bd6d1f506293aad2a8b3024b9d8b92e90e827b38a0958e3a1a37fff2c9 */
+/* loaded from: classes.dex */
+public final class k27 implements t07 {
+    public final o27 a;
+
+    public k27(o27 o27Var) {
+        this.a = o27Var;
     }
 
-    @Override // s27
-    public final Object m(b17 b17Var, a07 a07Var, int i) {
-        byte b = this.a;
-        s27 s27Var = this.b;
-        switch (b) {
-            case 0:
-                if (b17Var != null) {
-                    throw new ClassCastException();
-                }
-                v27.e(null, a07Var, i, s27Var, new vg((Object) a07Var, i, (byte) 14));
-                throw null;
-            default:
-                return v27.e(b17Var, a07Var, i, s27Var, new af(b17Var, a07Var, i, (byte) 9));
+    public final boolean equals(Object obj) {
+        if (this == obj) {
+            return true;
         }
+        if (obj == null || obj.getClass() != k27.class) {
+            return false;
+        }
+        return Objects.equals(this.a, ((k27) obj).a);
+    }
+
+    public final int hashCode() {
+        return Objects.hash(this.a);
+    }
+
+    @Override // t07
+    public final void e() {
+    }
+
+    @Override // t07
+    public final void b(int i) {
+    }
+
+    @Override // t07
+    public final void a(int i, uea ueaVar) {
+    }
+
+    @Override // t07
+    public final void d(int i, r66 r66Var) {
+    }
+
+    @Override // t07
+    public final void f(int i, fl8 fl8Var) {
+    }
+
+    @Override // t07
+    public final void g(int i, tfa tfaVar) {
+    }
+
+    @Override // t07
+    public final void c(int i, int i2, int i3) {
+    }
+
+    @Override // t07
+    public final void h(int i, ql8 ql8Var, fl8 fl8Var, boolean z, boolean z2) {
+    }
+
+    @Override // t07
+    public final void i(int i, qfa qfaVar, boolean z, boolean z2, int i2) {
     }
 }

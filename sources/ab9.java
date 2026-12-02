@@ -1,53 +1,45 @@
 // default package
 
-import android.graphics.Canvas;
-import android.graphics.ColorFilter;
-import android.graphics.Paint;
-import android.graphics.Path;
-import android.graphics.RectF;
-import android.graphics.drawable.Drawable;
-import android.view.View;
+import java.util.ArrayList;
+import org.telegram.tgnet.ConnectionsManager;
+import org.telegram.tgnet.TLRPC;
 
-/* compiled from: r8-map-id-f62e236920763c998eb624a0ee24bec0d616b5d14d253ce5ce80e1d3a8d76c43 */
+/* compiled from: r8-map-id-a1fbd2bd6d1f506293aad2a8b3024b9d8b92e90e827b38a0958e3a1a37fff2c9 */
 /* loaded from: classes2.dex */
-public final class ab9 extends Drawable {
-    public final Paint a = new Paint(1);
-    public final /* synthetic */ View b;
-    final /* synthetic */ Path c;
-    public final /* synthetic */ RectF d;
-    public final /* synthetic */ ub9 e;
+public final class ab9 {
+    public final int a;
+    public final TLRPC.InputPeer b;
+    public final int c;
+    public final byte[] d;
+    public final ua9 e;
+    public final qic f;
+    public String g;
+    public boolean h;
+    public boolean i;
+    public final ArrayList j = new ArrayList();
 
-    public ab9(ub9 ub9Var, View view, Path path, RectF rectF) {
-        this.e = ub9Var;
-        this.b = view;
-        this.c = path;
-        this.d = rectF;
+    public ab9(int i, TLRPC.InputPeer inputPeer, int i2, byte[] bArr, ua9 ua9Var, qic qicVar) {
+        this.a = i;
+        this.b = inputPeer;
+        this.c = i2;
+        this.d = bArr;
+        this.e = ua9Var;
+        this.f = qicVar;
     }
 
-    @Override // android.graphics.drawable.Drawable
-    public final void draw(Canvas canvas) {
-        canvas.save();
-        View view = this.b;
-        canvas.translate(-view.getX(), -view.getY());
-        canvas.clipPath(this.c);
-        int v0 = etb.v0(etb.d6, this.e.o2);
-        Paint paint = this.a;
-        paint.setColor(yn2.o(v0, paint.getAlpha()));
-        canvas.drawRect(this.d, paint);
-        canvas.restore();
-    }
-
-    @Override // android.graphics.drawable.Drawable
-    public final int getOpacity() {
-        return -2;
-    }
-
-    @Override // android.graphics.drawable.Drawable
-    public final void setAlpha(int i) {
-        this.a.setAlpha(i);
-    }
-
-    @Override // android.graphics.drawable.Drawable
-    public final void setColorFilter(ColorFilter colorFilter) {
+    public final void a() {
+        if (this.h || this.i) {
+            return;
+        }
+        byte b = 1;
+        this.i = true;
+        TLRPC.TL_messages_getPollVotes tL_messages_getPollVotes = new TLRPC.TL_messages_getPollVotes();
+        String str = this.g;
+        tL_messages_getPollVotes.limit = str != null ? 10 : 15;
+        tL_messages_getPollVotes.peer = this.b;
+        tL_messages_getPollVotes.id = this.c;
+        tL_messages_getPollVotes.option = this.d;
+        tL_messages_getPollVotes.offset = str;
+        ConnectionsManager.getInstance(this.a).sendRequestTyped(tL_messages_getPollVotes, new pc((byte) 0), new va9(this, b));
     }
 }

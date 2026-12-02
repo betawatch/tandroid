@@ -1,114 +1,182 @@
 // default package
 
-import java.util.ArrayList;
-import org.telegram.tgnet.RequestDelegate;
-import org.telegram.tgnet.TLObject;
-import org.telegram.tgnet.TLRPC;
-import org.telegram.ui.ActionBar.e;
+import android.text.TextUtils;
+import android.view.View;
+import android.widget.EditText;
+import org.telegram.ui.Components.EditTextBoldCursor;
+import org.telegram.ui.PasscodeActivity;
+import org.telegram.ui.TwoStepVerificationActivity;
 
-/* compiled from: r8-map-id-f62e236920763c998eb624a0ee24bec0d616b5d14d253ce5ce80e1d3a8d76c43 */
+/* compiled from: r8-map-id-a1fbd2bd6d1f506293aad2a8b3024b9d8b92e90e827b38a0958e3a1a37fff2c9 */
 /* loaded from: classes2.dex */
-public final /* synthetic */ class rt0 implements RequestDelegate {
+public final /* synthetic */ class rt0 implements View.OnFocusChangeListener {
     public final /* synthetic */ byte a;
-    public final /* synthetic */ long b;
-    public final /* synthetic */ Object c;
-    public final /* synthetic */ Object d;
-    public final /* synthetic */ Object e;
+    public final /* synthetic */ Object b;
 
-    public /* synthetic */ rt0(hd hdVar, long j, k5 k5Var, mi7 mi7Var) {
-        this.a = (byte) 2;
-        this.d = hdVar;
-        this.b = j;
-        this.c = k5Var;
-        this.e = mi7Var;
+    public /* synthetic */ rt0(Object obj, byte b) {
+        this.a = b;
+        this.b = obj;
     }
 
-    @Override // org.telegram.tgnet.RequestDelegate
-    public final void run(TLObject tLObject, TLRPC.TL_error tL_error) {
+    @Override // android.view.View.OnFocusChangeListener
+    public final void onFocusChange(View view, boolean z) {
+        float f;
         byte b = this.a;
-        Object obj = this.e;
-        Object obj2 = this.d;
-        Object obj3 = this.c;
+        Object obj = this.b;
         switch (b) {
             case 0:
-                gl.d3(new od7((wt0) obj3, (hd) obj2, tLObject, this.b, (vhc) obj));
+                ut0 ut0Var = ((yt0) obj).W;
+                f = z ? 1.0f : 0.0f;
+                ut0Var.b(f, f, true);
                 break;
             case 1:
-                gl.d3(new bn1(obj3, (Object) tLObject, obj2, (TLObject) tL_error, obj, this.b, (byte) 2));
+                ut0 ut0Var2 = ((jk1) obj).K0;
+                f = z ? 1.0f : 0.0f;
+                ut0Var2.b(f, f, true);
                 break;
             case 2:
-                gl.d3(new od7(obj2, (Object) tLObject, this.b, obj3, obj, (byte) 8));
-                break;
-            case 3:
-                gl.d3(new od7(obj3, (Object) tLObject, this.b, obj2, obj, (byte) 11));
-                break;
-            case 4:
-                fg7 fg7Var = (fg7) obj3;
-                int[] iArr = (int[]) obj2;
-                TLRPC.InputPeer inputPeer = (TLRPC.InputPeer) obj;
-                if (tL_error == null) {
-                    TLRPC.TL_messages_affectedHistory tL_messages_affectedHistory = (TLRPC.TL_messages_affectedHistory) tLObject;
-                    int i = tL_messages_affectedHistory.offset;
-                    long j = this.b;
-                    if (i > 0) {
-                        fg7Var.g0(j, iArr[0], inputPeer);
-                    }
-                    fg7Var.W3(tL_messages_affectedHistory.pts, -1, tL_messages_affectedHistory.pts_count);
-                    vi7 messagesStorage = fg7Var.getMessagesStorage();
-                    messagesStorage.a.c(new wh7(messagesStorage, j, (byte) 4));
+                EditTextBoldCursor editTextBoldCursor = ((ho2) obj).c;
+                if (!z && TextUtils.isEmpty(editTextBoldCursor.getText())) {
+                    editTextBoldCursor.setText("0");
                     break;
                 }
                 break;
-            case 5:
-                gl.d3(new bn1(obj3, (Object) tLObject, obj2, (TLObject) obj, (Object) tL_error, this.b, (byte) 4));
+            case 3:
+                EditTextBoldCursor editTextBoldCursor2 = ((io2) obj).d;
+                if (!z && TextUtils.isEmpty(editTextBoldCursor2.getText())) {
+                    editTextBoldCursor2.setText("0");
+                    break;
+                }
                 break;
-            case 6:
-                gl.d3(new od7(obj3, (Object) tLObject, obj2, this.b, obj, (byte) 17));
-                break;
-            default:
-                x3c x3cVar = (x3c) obj3;
-                e eVar = (e) obj2;
-                ArrayList arrayList = (ArrayList) obj;
-                x3cVar.getClass();
-                if (tL_error != null) {
-                    boolean equals = "PINNED_TOO_MUCH".equals(tL_error.text);
-                    long j2 = this.b;
-                    if (!equals) {
-                        if ("PINNED_TOPIC_NOT_MODIFIED".equals(tL_error.text)) {
-                            gl.d3(new gq2((Object) x3cVar, j2, false, (byte) 4));
-                            break;
-                        }
-                    } else if (eVar != null) {
-                        x3cVar.a(j2, arrayList, true);
-                        gl.d3(new yf2(x3cVar, eVar, (byte) 14));
+            case 4:
+                ea2 ea2Var = (ea2) obj;
+                if (!z) {
+                    ea2Var.K();
+                    break;
+                } else {
+                    ea2Var.L(true);
+                    Runnable runnable = ea2Var.h2;
+                    if (runnable != null) {
+                        runnable.run();
                         break;
                     }
                 }
                 break;
+            case 5:
+                rl3 rl3Var = (rl3) obj;
+                if (z) {
+                    rl3Var.Z.b(true);
+                    break;
+                }
+                break;
+            case 6:
+                sl6 sl6Var = ((fj6) obj).a0;
+                if (z) {
+                    sl6Var.c.setEditText((EditText) view);
+                    sl6Var.c.setDispatchBackWhenEmpty(true);
+                    break;
+                }
+                break;
+            case 7:
+                iz7 iz7Var = (iz7) obj;
+                f = z ? 1.0f : 0.0f;
+                iz7Var.b(f, f, true);
+                break;
+            case 8:
+                iz7 iz7Var2 = ((nj6) obj).y;
+                f = z ? 1.0f : 0.0f;
+                iz7Var2.b(f, f, true);
+                break;
+            case 9:
+                iz7 iz7Var3 = ((uj6) obj).b;
+                f = z ? 1.0f : 0.0f;
+                iz7Var3.b(f, f, true);
+                break;
+            case 10:
+                sl6 sl6Var2 = ((xj6) obj).E;
+                if (z) {
+                    sl6Var2.c.setEditText((EditText) view);
+                    sl6Var2.c.setDispatchBackWhenEmpty(true);
+                    break;
+                }
+                break;
+            case 11:
+                iz7 iz7Var4 = ((hk6) obj).a;
+                f = z ? 1.0f : 0.0f;
+                iz7Var4.b(f, f, true);
+                break;
+            case 12:
+                sl6 sl6Var3 = ((vk6) obj).v0;
+                if (z) {
+                    sl6Var3.c.setEditText((EditText) view);
+                    sl6Var3.c.setDispatchBackWhenEmpty(true);
+                    break;
+                }
+                break;
+            case 13:
+                iz7 iz7Var5 = ((rl6) obj).e;
+                f = z ? 1.0f : 0.0f;
+                iz7Var5.b(f, f, true);
+                break;
+            case 14:
+                ((db7) obj).k1.c(z, !TextUtils.isEmpty(r5.l1.getText()));
+                break;
+            case 15:
+                xq7 xq7Var = (xq7) obj;
+                if (z && xq7Var.E != null) {
+                    xq7Var.n1(true);
+                    xq7Var.E.setCloseButtonVisible(true);
+                    if (!xq7Var.E.r.isFocused()) {
+                        xq7Var.E.r.requestFocus();
+                    }
+                    ol.F3(xq7Var.E.r);
+                    break;
+                }
+                break;
+            case 16:
+                iz7 iz7Var6 = ((PasscodeActivity) obj).f;
+                f = z ? 1.0f : 0.0f;
+                iz7Var6.b(f, f, true);
+                break;
+            case 17:
+                ((ur9) obj).o(z);
+                break;
+            case 18:
+                ((s9a) obj).h1.c(z, !TextUtils.isEmpty(r5.i1.getText()));
+                break;
+            case 19:
+                grb grbVar = ((vwb) obj).d;
+                if (!z) {
+                    grbVar.setText(ol.T2(pf6.M0(2131743824, null)));
+                    break;
+                } else {
+                    grbVar.setText(ol.T2(pf6.M0(2131743823, null)));
+                    break;
+                }
+            case 20:
+                iz7 iz7Var7 = ((TwoStepVerificationActivity) obj).w;
+                f = z ? 1.0f : 0.0f;
+                iz7Var7.b(f, f, true);
+                break;
+            default:
+                l1d l1dVar = (l1d) obj;
+                if (z) {
+                    l1dVar.setError(false);
+                    l1dVar.e();
+                    String lowerCase = l1dVar.a.getText().toString().trim().toLowerCase();
+                    if (lowerCase.isEmpty()) {
+                        l1dVar.a();
+                    } else {
+                        l1dVar.f(lowerCase);
+                    }
+                } else {
+                    l1dVar.a();
+                    if (!l1dVar.w && !l1dVar.b()) {
+                        l1dVar.setError(true);
+                    }
+                }
+                l1dVar.d();
+                break;
         }
-    }
-
-    public /* synthetic */ rt0(fg7 fg7Var, long j, Object obj, TLObject tLObject, byte b) {
-        this.a = b;
-        this.c = fg7Var;
-        this.b = j;
-        this.d = obj;
-        this.e = tLObject;
-    }
-
-    public /* synthetic */ rt0(Object obj, Object obj2, long j, Object obj3, byte b) {
-        this.a = b;
-        this.c = obj;
-        this.d = obj2;
-        this.b = j;
-        this.e = obj3;
-    }
-
-    public /* synthetic */ rt0(Object obj, Object obj2, Object obj3, long j, byte b) {
-        this.a = b;
-        this.c = obj;
-        this.d = obj2;
-        this.e = obj3;
-        this.b = j;
     }
 }

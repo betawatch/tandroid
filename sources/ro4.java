@@ -1,26 +1,12 @@
 // default package
 
-import org.telegram.tgnet.TLObject;
+import android.view.MenuItem;
 
-/* loaded from: classes.dex */
-public final class ro4 extends ey2 {
-    public /* synthetic */ Object a;
-    public int b;
-    public final /* synthetic */ jl4 c;
-    public jl4 d;
-    public mo4 e;
-    public ax9 f;
-
-    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
-    public ro4(jl4 jl4Var, dy2 dy2Var) {
-        super(dy2Var);
-        this.c = jl4Var;
-    }
-
-    @Override // ag0
-    public final Object invokeSuspend(Object obj) {
-        this.a = obj;
-        this.b |= TLObject.FLAG_31;
-        return this.c.k(null, this);
+/* compiled from: r8-map-id-a1fbd2bd6d1f506293aad2a8b3024b9d8b92e90e827b38a0958e3a1a37fff2c9 */
+/* loaded from: classes2.dex */
+public final /* synthetic */ class ro4 implements MenuItem.OnMenuItemClickListener {
+    @Override // android.view.MenuItem.OnMenuItemClickListener
+    public final boolean onMenuItemClick(MenuItem menuItem) {
+        return false;
     }
 }

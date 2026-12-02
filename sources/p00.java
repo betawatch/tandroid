@@ -1,24 +1,67 @@
 // default package
 
-import android.media.AudioManager;
-import android.os.Handler;
-import android.os.Looper;
+import android.os.Build;
+import j$.util.Objects;
+import java.util.Set;
 
-/* compiled from: r8-map-id-f62e236920763c998eb624a0ee24bec0d616b5d14d253ce5ce80e1d3a8d76c43 */
+/* compiled from: r8-map-id-a1fbd2bd6d1f506293aad2a8b3024b9d8b92e90e827b38a0958e3a1a37fff2c9 */
 /* loaded from: classes.dex */
-public final class p00 implements AudioManager.OnAudioFocusChangeListener {
-    public final Handler a;
-    public final AudioManager.OnAudioFocusChangeListener b;
+public final class p00 {
+    public static final p00 d;
+    public final int a;
+    public final int b;
+    public final vs5 c;
 
-    public p00(AudioManager.OnAudioFocusChangeListener onAudioFocusChangeListener, Handler handler) {
-        this.b = onAudioFocusChangeListener;
-        Looper looper = handler.getLooper();
-        String str = mhc.a;
-        this.a = new Handler(looper, null);
+    static {
+        p00 p00Var;
+        if (Build.VERSION.SDK_INT >= 33) {
+            us5 us5Var = new us5(4);
+            for (int i = 1; i <= 10; i++) {
+                us5Var.c(Integer.valueOf(hic.t(i)));
+            }
+            p00Var = new p00(2, us5Var.g());
+        } else {
+            p00Var = new p00(2, 10);
+        }
+        d = p00Var;
     }
 
-    @Override // android.media.AudioManager.OnAudioFocusChangeListener
-    public final void onAudioFocusChange(int i) {
-        mhc.X(this.a, new yd((Object) this, i, (byte) 3));
+    public p00(int i, Set set) {
+        this.a = i;
+        vs5 q = vs5.q(set);
+        this.c = q;
+        vfc it = q.iterator();
+        int i2 = 0;
+        while (it.hasNext()) {
+            i2 = Math.max(i2, Integer.bitCount(((Integer) it.next()).intValue()));
+        }
+        this.b = i2;
+    }
+
+    public final boolean equals(Object obj) {
+        if (this == obj) {
+            return true;
+        }
+        if (!(obj instanceof p00)) {
+            return false;
+        }
+        p00 p00Var = (p00) obj;
+        return this.a == p00Var.a && this.b == p00Var.b && Objects.equals(this.c, p00Var.c);
+    }
+
+    public final int hashCode() {
+        int i = ((this.a * 31) + this.b) * 31;
+        vs5 vs5Var = this.c;
+        return i + (vs5Var == null ? 0 : vs5Var.hashCode());
+    }
+
+    public final String toString() {
+        return "AudioProfile[format=" + this.a + ", maxChannelCount=" + this.b + ", channelMasks=" + this.c + "]";
+    }
+
+    public p00(int i, int i2) {
+        this.a = i;
+        this.b = i2;
+        this.c = null;
     }
 }

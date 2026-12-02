@@ -1,148 +1,79 @@
 // default package
 
-import android.media.AudioDescriptor;
-import android.os.SystemClock;
+import android.content.Context;
+import android.graphics.Canvas;
+import android.graphics.Path;
+import android.graphics.RectF;
+import android.view.MotionEvent;
 import android.view.View;
-import org.telegram.tgnet.TLObject;
+import android.widget.FrameLayout;
 
-/* compiled from: r8-map-id-f62e236920763c998eb624a0ee24bec0d616b5d14d253ce5ce80e1d3a8d76c43 */
-/* loaded from: classes.dex */
-public final /* synthetic */ class i00 implements fb6, ed, ztb, aub, yl0, lu7 {
-    public final /* synthetic */ byte a;
+/* compiled from: r8-map-id-a1fbd2bd6d1f506293aad2a8b3024b9d8b92e90e827b38a0958e3a1a37fff2c9 */
+/* loaded from: classes2.dex */
+public final class i00 extends b15 {
+    public final /* synthetic */ l00 A0;
+    public final RectF x0;
+    public final RectF y0;
+    Path z0;
 
-    public /* synthetic */ i00(byte b) {
-        this.a = b;
+    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
+    public i00(l00 l00Var, Context context, int i, stb stbVar) {
+        super(i, stbVar, context);
+        this.A0 = l00Var;
+        this.x0 = new RectF();
+        this.y0 = new RectF();
+        this.z0 = new Path();
     }
 
-    public static /* bridge */ /* synthetic */ AudioDescriptor b(Object obj) {
-        return (AudioDescriptor) obj;
+    @Override // android.view.ViewGroup, android.view.View
+    public final boolean dispatchTouchEvent(MotionEvent motionEvent) {
+        return false;
     }
 
-    @Override // aub
-    public final void a(int i, View view) {
-        ((a8) view).d(i, i);
-    }
-
-    @Override // lu7
-    public final String c(int i) {
-        return String.valueOf(i);
-    }
-
-    @Override // ztb
-    public final int e(View view) {
-        a8 a8Var = (a8) view;
-        if (a8Var.getTextView() != null) {
-            return a8Var.getTextView().getCurrentTextColor();
+    @Override // android.view.ViewGroup
+    public final boolean drawChild(Canvas canvas, View view, long j) {
+        l00 l00Var = this.A0;
+        g00 g00Var = l00Var.R1;
+        boolean drawChild = super.drawChild(canvas, view, j);
+        FrameLayout frameLayout = this.d;
+        if (view == frameLayout) {
+            FrameLayout frameLayout2 = g00Var.b;
+            f00 f00Var = l00Var.P1;
+            RectF rectF = this.x0;
+            if (!zoc.c(frameLayout2, f00Var, rectF)) {
+                return true;
+            }
+            RectF rectF2 = this.y0;
+            if (!zoc.c(frameLayout, this, rectF2)) {
+                return true;
+            }
+            float centerX = rectF2.centerX() - ol.M(40.0f);
+            float centerY = rectF2.centerY() - ol.M(40.0f);
+            if (!rectF.isEmpty()) {
+                canvas.save();
+                canvas.clipPath(this.z0);
+                canvas.scale(0.6f, 0.6f, rectF2.centerX(), rectF2.centerY());
+                dn9.n(g00Var.getHeight(), 2.0f, rectF2.centerY(), rectF2.centerX() - (g00Var.getWidth() / 2.0f), canvas);
+                g00Var.b(g00Var.getWidth() / 2.0f, ol.M(104.0f), g00Var.getWidth(), g00Var.getHeight(), canvas);
+                g00Var.c(g00Var.getWidth() / 2.0f, ol.M(104.0f), g00Var.getWidth(), g00Var.getHeight(), canvas);
+                canvas.restore();
+                canvas.save();
+                canvas.translate(centerX, centerY);
+                canvas.scale(ol.M(80.0f) / rectF.width(), ol.M(80.0f) / rectF.height());
+                g00Var.b.draw(canvas);
+                canvas.restore();
+            }
         }
-        return 0;
+        return drawChild;
     }
 
-    @Override // fb6
-    public final void invoke(Object obj) {
-        long j;
-        e40 e40Var;
-        switch (this.a) {
-            case 2:
-                nb3 nb3Var = (nb3) obj;
-                pb3 pb3Var = nb3Var.a;
-                if (nb3Var == pb3Var.j && pb3Var.n != null) {
-                    qi2 qi2Var = pb3Var.p;
-                    int i = qi2Var.b;
-                    if (i != -1) {
-                        long j2 = ((c10) qi2Var.e).f / i;
-                        u40 u40Var = pb3Var.t;
-                        u40Var.getClass();
-                        j = mhc.Z(u40Var.a.getSampleRate(), j2);
-                    } else {
-                        j = -9223372036854775807L;
-                    }
-                    pb3Var.n.A0(mhc.i0(j), ((c10) pb3Var.p.e).f, SystemClock.elapsedRealtime() - pb3Var.Z);
-                    break;
-                }
-                break;
-            case 3:
-                e40 e40Var2 = ((nb3) obj).a.n;
-                if (e40Var2 != null) {
-                    e40Var2.t(new pi5((byte) 14));
-                    break;
-                }
-                break;
-            case 4:
-                nb3 nb3Var2 = (nb3) obj;
-                pb3 pb3Var2 = nb3Var2.a;
-                if (nb3Var2 == pb3Var2.j && (e40Var = pb3Var2.n) != null && pb3Var2.R) {
-                    e40Var.v0();
-                    break;
-                }
-                break;
-            case 5:
-                nb3 nb3Var3 = (nb3) obj;
-                pb3 pb3Var3 = nb3Var3.a;
-                if (nb3Var3 == pb3Var3.j && pb3Var3.P) {
-                    pb3Var3.Q = true;
-                    break;
-                }
-                break;
-            default:
-                e40 e40Var3 = ((mb3) obj).a.n;
-                if (e40Var3 != null) {
-                    e40Var3.W();
-                    break;
-                }
-                break;
-        }
-    }
-
-    @Override // yl0
-    public final int m(atb atbVar, boolean z) {
-        switch (this.a) {
-            case 10:
-                return z ? etb.p1(0.9f, -15658735) : izd.m(mb6.e(262144) ? 0.82f : 0.76f, etb.v0(etb.d6, atbVar), -14145496);
-            case 11:
-                return etb.p1(mb6.e(262144) ? 0.85f : 0.76f, etb.v0(etb.d6, atbVar));
-            case 12:
-                if (!mb6.e(256)) {
-                    return etb.w0(null, etb.G8, false);
-                }
-                return etb.p1(z ? 0.85f : 0.825f, etb.w0(null, etb.G8, false));
-            case 13:
-                return izd.m(mb6.e(262144) ? 0.85f : 0.76f, etb.v0(etb.d6, atbVar), etb.v0(etb.Je, atbVar));
-            case 14:
-                return izd.m(mb6.e(262144) ? 0.85f : 0.8f, etb.v0(etb.a7, atbVar), etb.v0(etb.d6, atbVar));
-            case 15:
-                return izd.m(mb6.e(262144) ? 0.85f : 0.76f, etb.v0(etb.d6, atbVar), etb.v0(etb.Ql, atbVar));
-            case 16:
-                return izd.m(mb6.e(262144) ? 0.85f : 0.76f, etb.v0(etb.d6, atbVar), etb.v0(etb.Ql, atbVar));
-            case 17:
-                return 855638016;
-            case 18:
-                return TLObject.FLAG_30;
-            case 19:
-                return etb.p1(0.88f, etb.v0(etb.d6, atbVar));
-            case 20:
-                return etb.p1(mb6.e(262144) ? 0.85f : 0.76f, etb.v0(etb.wj, atbVar));
-            case 21:
-                return etb.p1(z ? 0.82f : 0.78f, etb.v0(etb.h5, atbVar));
-            case 22:
-                return etb.p1(0.075f, -16777216);
-            case 23:
-                return etb.p1(z ? 0.85f : 0.825f, etb.v0(etb.G8, atbVar));
-            case 24:
-                return izd.m(mb6.e(262144) ? 0.85f : 0.76f, etb.v0(etb.d6, atbVar), etb.v0(etb.Pl, atbVar));
-            case 25:
-                return etb.p1(mb6.e(262144) ? 0.85f : 0.76f, etb.v0(etb.d6, atbVar));
-            case 26:
-                return etb.p1(0.78f, etb.v0(etb.h5, atbVar));
-            case 27:
-                return etb.p1(0.7f, etb.v0(etb.d6, atbVar));
-            default:
-                mb6.e(262144);
-                return 0;
-        }
-    }
-
-    @Override // ed
-    public final void r(hd hdVar, int i) {
-        hdVar.dismiss();
+    @Override // android.view.View
+    public final void onSizeChanged(int i, int i2, int i3, int i4) {
+        super.onSizeChanged(i, i2, i3, i4);
+        this.z0.rewind();
+        RectF rectF = this.x0;
+        rectF.set(0.0f, 0.0f, i, i2);
+        rectF.inset(ol.M(3.33f), ol.M(4.0f));
+        this.z0.addRoundRect(rectF, ol.M(11.0f), ol.M(11.0f), Path.Direction.CW);
     }
 }

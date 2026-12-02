@@ -1,27 +1,38 @@
 // default package
 
 import android.content.Context;
+import android.graphics.Canvas;
 import android.view.View;
+import android.widget.FrameLayout;
 
-/* compiled from: r8-map-id-f62e236920763c998eb624a0ee24bec0d616b5d14d253ce5ce80e1d3a8d76c43 */
+/* compiled from: r8-map-id-a1fbd2bd6d1f506293aad2a8b3024b9d8b92e90e827b38a0958e3a1a37fff2c9 */
 /* loaded from: classes2.dex */
-public final class r24 extends vec {
-    public r24(Context context, int i, ohc ohcVar, thc thcVar, atb atbVar) {
-        super(context, i, -1, false, ohcVar, thcVar, null, atbVar, -1, 0);
-        this.z2 = true;
-        setOverScrollMode(2);
+public final class r24 extends FrameLayout {
+    public final /* synthetic */ r44 a;
+
+    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
+    public r24(r44 r44Var, Context context) {
+        super(context);
+        this.a = r44Var;
     }
 
-    public final void R1(View view) {
-        if (view != null) {
-            float M = gl.M(92.0f);
-            float width = getWidth() - M;
-            float x = view.getX();
-            float width2 = view.getWidth() + x;
-            int i = x < M ? (int) (x - M) : width2 > width ? (int) (width2 - width) : 0;
-            if (i != 0) {
-                gl.K(this, new li7((Object) this, (Object) view, i, (byte) 28));
-            }
+    @Override // android.view.ViewGroup
+    public final boolean drawChild(Canvas canvas, View view, long j) {
+        r44 r44Var = this.a;
+        w24 w24Var = r44Var.J;
+        r14 r14Var = r44Var.W;
+        e34 e34Var = r44Var.Q;
+        if (view != e34Var && view != r14Var) {
+            return super.drawChild(canvas, view, j);
         }
+        canvas.save();
+        float y = w24Var.getY() + w24Var.getMeasuredHeight() + 1.0f;
+        if (view == e34Var && r14Var != null) {
+            y = Math.max(y, r14Var.getY() + r14Var.getMeasuredHeight() + 1.0f);
+        }
+        canvas.clipRect(0.0f, y - (ol.M(16.0f) * r44Var.b.e), getMeasuredWidth(), getMeasuredHeight());
+        boolean drawChild = super.drawChild(canvas, view, j);
+        canvas.restore();
+        return drawChild;
     }
 }

@@ -1,32 +1,57 @@
 // default package
 
-import j$.util.Objects;
+import android.graphics.SurfaceTexture;
+import android.view.Surface;
 
-/* compiled from: r8-map-id-f62e236920763c998eb624a0ee24bec0d616b5d14d253ce5ce80e1d3a8d76c43 */
-/* loaded from: classes.dex */
-public final class ce6 {
-    public final long a;
-    public final float b;
-    public final long c;
+/* compiled from: r8-map-id-a1fbd2bd6d1f506293aad2a8b3024b9d8b92e90e827b38a0958e3a1a37fff2c9 */
+/* loaded from: classes2.dex */
+public final /* synthetic */ class ce6 implements Runnable {
+    public final /* synthetic */ byte a;
+    public final /* synthetic */ Surface b;
+    public final /* synthetic */ SurfaceTexture c;
 
-    public ce6(be6 be6Var) {
-        this.a = be6Var.a;
-        this.b = be6Var.b;
-        this.c = be6Var.c;
+    public /* synthetic */ ce6(Surface surface, SurfaceTexture surfaceTexture, byte b) {
+        this.a = b;
+        this.b = surface;
+        this.c = surfaceTexture;
     }
 
-    public final boolean equals(Object obj) {
-        if (this == obj) {
-            return true;
+    @Override // java.lang.Runnable
+    public final void run() {
+        byte b = this.a;
+        SurfaceTexture surfaceTexture = this.c;
+        Surface surface = this.b;
+        switch (b) {
+            case 0:
+                if (surface != null) {
+                    surface.release();
+                }
+                surfaceTexture.release();
+                break;
+            case 1:
+                if (surface != null) {
+                    surface.release();
+                }
+                if (surfaceTexture != null) {
+                    surfaceTexture.release();
+                    break;
+                }
+                break;
+            case 2:
+                if (surface != null) {
+                    surface.release();
+                }
+                surfaceTexture.release();
+                break;
+            case 3:
+                ol.d3(new ce6(surface, surfaceTexture, (byte) 4));
+                break;
+            default:
+                if (surface != null) {
+                    surface.release();
+                }
+                surfaceTexture.release();
+                break;
         }
-        if (!(obj instanceof ce6)) {
-            return false;
-        }
-        ce6 ce6Var = (ce6) obj;
-        return this.a == ce6Var.a && this.b == ce6Var.b && this.c == ce6Var.c;
-    }
-
-    public final int hashCode() {
-        return Objects.hash(Long.valueOf(this.a), Float.valueOf(this.b), Long.valueOf(this.c));
     }
 }

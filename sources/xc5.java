@@ -1,39 +1,17 @@
 // default package
 
-import org.telegram.messenger.voip.GroupCallMessage;
-import org.telegram.messenger.voip.GroupCallMessagesController;
+import android.view.View;
+import org.telegram.tgnet.TLObject;
 
-/* compiled from: r8-map-id-f62e236920763c998eb624a0ee24bec0d616b5d14d253ce5ce80e1d3a8d76c43 */
-/* loaded from: classes.dex */
-public final /* synthetic */ class xc5 implements Runnable {
-    public final /* synthetic */ byte a;
-    public final /* synthetic */ GroupCallMessagesController b;
-    public final /* synthetic */ long c;
-    public final /* synthetic */ GroupCallMessage d;
-
-    public /* synthetic */ xc5(GroupCallMessagesController groupCallMessagesController, long j, GroupCallMessage groupCallMessage, byte b) {
-        this.a = b;
-        this.b = groupCallMessagesController;
-        this.c = j;
-        this.d = groupCallMessage;
-    }
-
-    @Override // java.lang.Runnable
-    public final void run() {
-        byte b = this.a;
-        GroupCallMessage groupCallMessage = this.d;
-        long j = this.c;
-        GroupCallMessagesController groupCallMessagesController = this.b;
-        switch (b) {
-            case 0:
-                groupCallMessagesController.lambda$processUpdate$0(j, groupCallMessage);
-                break;
-            case 1:
-                groupCallMessagesController.lambda$processUpdate$1(j, groupCallMessage);
-                break;
-            default:
-                groupCallMessagesController.lambda$processUpdate$2(j, groupCallMessage);
-                break;
+/* compiled from: r8-map-id-a1fbd2bd6d1f506293aad2a8b3024b9d8b92e90e827b38a0958e3a1a37fff2c9 */
+/* loaded from: classes2.dex */
+public final class xc5 extends md5 {
+    @Override // md5, android.widget.FrameLayout, android.view.View
+    public final void onMeasure(int i, int i2) {
+        if (ol.P1()) {
+            super.onMeasure(View.MeasureSpec.makeMeasureSpec(Math.min(ol.M(420.0f), View.MeasureSpec.getSize(i)), TLObject.FLAG_30), i2);
+        } else {
+            super.onMeasure(i, i2);
         }
     }
 }

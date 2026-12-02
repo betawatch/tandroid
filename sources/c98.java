@@ -1,197 +1,144 @@
 // default package
 
-import java.util.ArrayList;
-import java.util.Arrays;
-import org.telegram.tgnet.ConnectionsManager;
-import org.telegram.tgnet.TLRPC;
-import org.telegram.tgnet.tl.TL_stories;
+import android.graphics.Canvas;
+import android.graphics.Paint;
+import android.graphics.Path;
+import android.graphics.PorterDuff;
+import android.graphics.PorterDuffColorFilter;
+import android.graphics.RectF;
+import android.graphics.drawable.Drawable;
+import org.telegram.messenger.beta.R;
 
-/* compiled from: r8-map-id-f62e236920763c998eb624a0ee24bec0d616b5d14d253ce5ce80e1d3a8d76c43 */
-/* loaded from: classes3.dex */
-public final /* synthetic */ class c98 implements ed, i51 {
-    public final /* synthetic */ byte a;
-    public final /* synthetic */ ya8 b;
+/* compiled from: r8-map-id-a1fbd2bd6d1f506293aad2a8b3024b9d8b92e90e827b38a0958e3a1a37fff2c9 */
+/* loaded from: classes2.dex */
+public final class c98 {
+    public boolean f;
+    public boolean g;
+    public boolean h;
+    private Path i;
+    public Paint j;
+    public Drawable k;
+    public final t51 l;
+    public boolean m;
+    public final tm n;
+    public int o;
+    public final /* synthetic */ d98 r;
+    public final Paint a = new Paint(1);
+    public final Paint b = new Paint(1);
+    public final Paint c = new Paint(1);
+    private final Path d = new Path();
+    private final Path e = new Path();
+    public final RectF p = new RectF();
+    public final RectF q = new RectF();
 
-    public /* synthetic */ c98(ya8 ya8Var, byte b) {
-        this.a = b;
-        this.b = ya8Var;
+    public c98(d98 d98Var) {
+        this.r = d98Var;
+        this.l = new t51(d98Var);
+        this.n = new tm(d98Var, 0L, 320L, j63.h);
     }
 
-    @Override // i51
-    public final void h(int i) {
-        if (i == 0) {
-            this.b.J0();
+    public final void a(Canvas canvas) {
+        d98 d98Var = this.r;
+        Paint paint = d98Var.b;
+        canvas.save();
+        float a = this.l.a(0.05f);
+        RectF rectF = this.p;
+        canvas.scale(a, a, rectF.centerX(), rectF.centerY());
+        canvas.save();
+        this.d.rewind();
+        this.d.addCircle(rectF.centerX(), rectF.centerY(), Math.min(rectF.height() / 2.0f, rectF.width() / 2.0f), Path.Direction.CW);
+        canvas.clipPath(this.d);
+        canvas.drawPaint(this.a);
+        if (this.f) {
+            this.e.rewind();
+            this.e.moveTo(rectF.right, rectF.top);
+            this.e.lineTo(rectF.right, rectF.bottom);
+            this.e.lineTo(rectF.left, rectF.bottom);
+            this.e.close();
+            canvas.drawPath(this.e, this.b);
         }
+        canvas.restore();
+        if (this.g) {
+            canvas.save();
+            float width = rectF.width() * 0.315f;
+            RectF rectF2 = ol.P;
+            float f = width / 2.0f;
+            rectF2.set(rectF.centerX() - f, rectF.centerY() - f, rectF.centerX() + f, rectF.centerY() + f);
+            canvas.rotate(45.0f, rectF.centerX(), rectF.centerY());
+            canvas.drawRoundRect(rectF2, ol.M(2.33f), ol.M(2.33f), this.c);
+            canvas.restore();
+        }
+        float d = this.n.d(this.m);
+        if (d > 0.0f) {
+            paint.setStrokeWidth(ol.O(2.0f));
+            paint.setColor(xtb.v0(xtb.d6, d98Var.a));
+            canvas.drawCircle(rectF.centerX(), rectF.centerY(), (ol.S1(0.5f, -2.0f, d) * paint.getStrokeWidth()) + Math.min(rectF.height() / 2.0f, rectF.width() / 2.0f), paint);
+        }
+        if (this.h) {
+            if (d98Var.e) {
+                if (this.k == null) {
+                    Drawable drawable = d98Var.getContext().getResources().getDrawable(R.drawable.msg_mini_lock3);
+                    this.k = drawable;
+                    drawable.setColorFilter(new PorterDuffColorFilter(-1, PorterDuff.Mode.SRC_IN));
+                }
+                this.k.setBounds((int) dn9.x(this.k.getIntrinsicWidth(), 2.0f, 1.2f, rectF.centerX()), (int) dn9.x(this.k.getIntrinsicHeight(), 2.0f, 1.2f, rectF.centerY()), (int) z00.B(this.k.getIntrinsicWidth(), 2.0f, 1.2f, rectF.centerX()), (int) z00.B(this.k.getIntrinsicHeight(), 2.0f, 1.2f, rectF.centerY()));
+                this.k.draw(canvas);
+            } else {
+                if (this.i == null) {
+                    this.i = new Path();
+                }
+                if (this.j == null) {
+                    Paint paint2 = new Paint(1);
+                    this.j = paint2;
+                    paint2.setColor(-1);
+                    this.j.setStyle(Paint.Style.STROKE);
+                    this.j.setStrokeCap(Paint.Cap.ROUND);
+                }
+                this.j.setStrokeWidth(ol.M(2.0f));
+                this.i.rewind();
+                float V1 = ol.V1(d, ol.M(5.0f), ol.M(4.0f));
+                this.i.moveTo(rectF.centerX() - V1, rectF.centerY() - V1);
+                this.i.lineTo(rectF.centerX() + V1, rectF.centerY() + V1);
+                this.i.moveTo(rectF.centerX() + V1, rectF.centerY() - V1);
+                this.i.lineTo(rectF.centerX() - V1, rectF.centerY() + V1);
+                canvas.drawPath(this.i, this.j);
+            }
+        }
+        canvas.restore();
     }
 
-    /* JADX WARN: Multi-variable type inference failed */
-    /* JADX WARN: Type inference failed for: r14v10 */
-    /* JADX WARN: Type inference failed for: r14v3 */
-    /* JADX WARN: Type inference failed for: r14v4 */
-    /* JADX WARN: Type inference failed for: r14v6 */
-    /* JADX WARN: Type inference failed for: r14v7, types: [org.telegram.tgnet.TLRPC$UserFull] */
-    /* JADX WARN: Type inference failed for: r14v9 */
-    /* JADX WARN: Type inference failed for: r5v20, types: [java.util.ArrayList] */
-    /* JADX WARN: Type inference failed for: r5v21, types: [java.util.ArrayList] */
-    /* JADX WARN: Type inference failed for: r5v8, types: [vi7] */
-    /* JADX WARN: Type inference failed for: r8v10 */
-    /* JADX WARN: Type inference failed for: r8v11 */
-    /* JADX WARN: Type inference failed for: r8v12, types: [java.lang.Object, org.telegram.tgnet.tl.TL_stories$PeerStories] */
-    /* JADX WARN: Type inference failed for: r8v17 */
-    /* JADX WARN: Type inference failed for: r8v6 */
-    /* JADX WARN: Type inference failed for: r8v7 */
-    @Override // ed
-    public final void r(hd hdVar, int i) {
-        TLRPC.ChatFull chatFull;
-        ?? r8;
-        ?? r14;
-        TL_stories.StoryItem storyItem;
-        byte b = this.a;
-        ya8 ya8Var = this.b;
-        switch (b) {
-            case 0:
-                xa8 xa8Var = ya8Var.E1;
-                TLRPC.ChatFull chatFull2 = null;
-                if (xa8Var.f && (storyItem = xa8Var.a) != null) {
-                    TLRPC.MessageMedia messageMedia = storyItem.media;
-                    if (messageMedia instanceof TLRPC.TL_messageMediaVideoStream) {
-                        TLRPC.InputGroupCall inputGroupCall = ((TLRPC.TL_messageMediaVideoStream) messageMedia).call;
-                        cd6 cd6Var = cd6.N;
-                        if (cd6Var != null && cd6Var.i(inputGroupCall)) {
-                            cd6.N.h();
-                            if (cd6.N != null) {
-                                cd6.N = null;
-                                or7.f(ya8Var.s2).k(or7.F2, Long.valueOf(cd6.N.j()));
-                            }
-                        }
-                    }
-                }
-                TL_stories.StoryItem storyItem2 = xa8Var.a;
-                if (storyItem2 instanceof qab) {
-                    rab rabVar = ((qab) storyItem2).a;
-                    TLRPC.MessageMedia messageMedia2 = storyItem2.media;
-                    rabVar.getClass();
-                    rabVar.F(new ArrayList(Arrays.asList(messageMedia2)));
-                } else if (storyItem2 != null) {
-                    ya8 ya8Var2 = xa8Var.k;
-                    ebb ebbVar = ya8Var2.I1;
-                    long j = ya8Var2.r1;
-                    fl6 fl6Var = ebbVar.i;
-                    int i2 = ebbVar.a;
-                    if (!(storyItem2 instanceof TL_stories.TL_storyItemDeleted)) {
-                        int i3 = 0;
-                        while (i3 < 2) {
-                            if (i3 == 0) {
-                                TLRPC.ChatFull chatFull3 = chatFull2;
-                                chatFull = chatFull3;
-                                r8 = (TL_stories.PeerStories) fl6Var.f(j);
-                                r14 = chatFull3;
-                            } else if (j >= 0) {
-                                TLRPC.UserFull Y1 = fg7.s1(i2).Y1(j);
-                                if (Y1 != null) {
-                                    r14 = Y1;
-                                    r8 = Y1.stories;
-                                    chatFull = chatFull2;
-                                } else {
-                                    chatFull = chatFull2;
-                                    r14 = Y1;
-                                    r8 = chatFull;
-                                }
-                            } else {
-                                TLRPC.ChatFull N0 = fg7.s1(i2).N0(-j);
-                                if (N0 != null) {
-                                    chatFull = N0;
-                                    r8 = N0.stories;
-                                    r14 = chatFull2;
-                                } else {
-                                    TLRPC.ChatFull chatFull4 = chatFull2;
-                                    chatFull = N0;
-                                    r8 = chatFull4;
-                                    r14 = chatFull4;
-                                }
-                            }
-                            if (r8 != 0) {
-                                int i4 = 0;
-                                while (true) {
-                                    if (i4 < r8.stories.size()) {
-                                        if (r8.stories.get(i4).id == storyItem2.id) {
-                                            r8.stories.remove(i4);
-                                            if (r8.stories.size() == 0) {
-                                                if (!ebbVar.L(j)) {
-                                                    fl6Var.l(j);
-                                                    ebbVar.g.remove(r8);
-                                                    ebbVar.h.remove(r8);
-                                                }
-                                                if (j > 0) {
-                                                    TLRPC.User X1 = fg7.s1(i2).X1(Long.valueOf(j));
-                                                    if (X1 != null) {
-                                                        X1.stories_unavailable = true;
-                                                    }
-                                                } else {
-                                                    TLRPC.Chat M0 = fg7.s1(i2).M0(Long.valueOf(-j));
-                                                    if (M0 != null) {
-                                                        M0.stories_unavailable = true;
-                                                    }
-                                                }
-                                            }
-                                        } else {
-                                            i4++;
-                                        }
-                                    }
-                                }
-                            }
-                            if (chatFull != null) {
-                                vi7.a0(i2).P1(chatFull, false);
-                            }
-                            if (r14 != 0) {
-                                vi7.a0(i2).l2(r14, false);
-                            }
-                            i3++;
-                            chatFull2 = null;
-                        }
-                        TL_stories.TL_stories_deleteStories tL_stories_deleteStories = new TL_stories.TL_stories_deleteStories();
-                        tL_stories_deleteStories.peer = fg7.s1(i2).j1(j);
-                        tL_stories_deleteStories.id.add(Integer.valueOf(storyItem2.id));
-                        ConnectionsManager.getInstance(i2).sendRequest(tL_stories_deleteStories, new iab(ebbVar, (byte) 3));
-                        qbb qbbVar = ebbVar.k;
-                        qbbVar.b.a.c(new nbb(qbbVar, j, storyItem2.id, (byte) 0));
-                        or7.f(i2).k(or7.y5, new Object[0]);
-                        fg7.s1(i2).B();
-                        ebbVar.n0(j, Arrays.asList(storyItem2));
-                    }
-                } else {
-                    dbb dbbVar = xa8Var.b;
-                    if (dbbVar != null) {
-                        dbbVar.a();
-                    }
-                }
-                ya8Var.h1();
-                if (!ya8Var.A1 || ya8Var.q1 != 0) {
-                    int i5 = ya8Var.z1;
-                    int i6 = ya8Var.q1;
-                    if (i5 >= i6) {
-                        ya8Var.z1 = i6 - 1;
-                    } else if (i5 < 0) {
-                        ya8Var.z1 = 0;
-                    }
-                    ya8Var.c1(false);
-                    ohb ohbVar = ya8Var.z0;
-                    if (ohbVar != null) {
-                        ohbVar.m();
-                        break;
-                    }
-                } else {
-                    ((fhb) ya8Var.G1).j();
-                    break;
-                }
-                break;
-            default:
-                q98 q98Var = ya8Var.R1;
-                if (q98Var != null) {
-                    q98Var.H();
-                    break;
-                }
-                break;
+    public final void b(pg7 pg7Var) {
+        d98 d98Var = this.r;
+        stb stbVar = d98Var.a;
+        if (pg7Var == null) {
+            return;
         }
+        int[] iArr = pg7Var.g;
+        int[] iArr2 = pg7Var.h;
+        boolean o = stbVar == null ? xtb.I.o() : stbVar.b();
+        byte b = d98Var.c;
+        Paint paint = this.b;
+        Paint paint2 = this.a;
+        if (b != 1) {
+            paint2.setColor(pg7Var.e(0, stbVar));
+            paint.setColor(pg7Var.o(o) ? pg7Var.e(1, stbVar) : pg7Var.e(0, stbVar));
+            this.f = pg7Var.o(o);
+            this.g = false;
+            return;
+        }
+        if (o && pg7Var.g() != pg7Var.f() && pg7Var.i() == pg7Var.f()) {
+            paint2.setColor(pg7Var.e(1, stbVar));
+            paint.setColor(pg7Var.e(0, stbVar));
+        } else {
+            paint2.setColor(pg7Var.e(0, stbVar));
+            paint.setColor(pg7Var.e(1, stbVar));
+        }
+        this.c.setColor(pg7Var.e(2, stbVar));
+        this.f = pg7Var.h(o) != (o ? iArr2 : iArr)[0];
+        int j = pg7Var.j(o);
+        if (o) {
+            iArr = iArr2;
+        }
+        this.g = j != iArr[0];
     }
 }

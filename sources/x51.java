@@ -1,47 +1,65 @@
 // default package
 
-/* compiled from: r8-map-id-f62e236920763c998eb624a0ee24bec0d616b5d14d253ce5ce80e1d3a8d76c43 */
-/* loaded from: classes.dex */
-public final class x51 extends z51 {
-    public final int e;
-    public final int f;
+import android.graphics.Canvas;
+import android.graphics.Paint;
+import android.graphics.RectF;
+import android.text.SpannableString;
+import android.text.style.ReplacementSpan;
 
-    public x51(byte[] bArr, int i, int i2) {
-        super(bArr);
-        z51.i(i, i + i2, bArr.length);
-        this.e = i;
-        this.f = i2;
+/* compiled from: r8-map-id-a1fbd2bd6d1f506293aad2a8b3024b9d8b92e90e827b38a0958e3a1a37fff2c9 */
+/* loaded from: classes2.dex */
+public final class x51 extends ReplacementSpan {
+    public final stb a;
+    public final Paint b = new Paint(1);
+    public final nqb c;
+    public final Runnable d;
+    public t51 e;
+    public Integer f;
+
+    public x51(String str, Runnable runnable, stb stbVar) {
+        this.a = stbVar;
+        this.d = runnable;
+        this.c = new nqb(str, 12.0f, null);
     }
 
-    @Override // z51
-    public final byte h(int i) {
-        int i2 = this.f;
-        if (((i2 - (i + 1)) | i) >= 0) {
-            return this.b[this.e + i];
+    public static SpannableString b(String str, Runnable runnable, stb stbVar, Integer num) {
+        SpannableString spannableString = new SpannableString("btn");
+        x51 x51Var = new x51(str, runnable, stbVar);
+        spannableString.setSpan(x51Var, 0, spannableString.length(), 33);
+        x51Var.f = num;
+        return spannableString;
+    }
+
+    public final int a() {
+        return (int) (this.c.c + ol.M(14.0f));
+    }
+
+    @Override // android.text.style.ReplacementSpan
+    public final void draw(Canvas canvas, CharSequence charSequence, int i, int i2, float f, int i3, int i4, int i5, Paint paint) {
+        float O = ol.O(17.0f);
+        float f2 = (i3 + i5) / 2.0f;
+        RectF rectF = ol.P;
+        float f3 = O / 2.0f;
+        rectF.set(f, f2 - f3, a() + f, f2 + f3);
+        t51 t51Var = this.e;
+        float a = t51Var == null ? 1.0f : t51Var.a(0.025f);
+        canvas.save();
+        canvas.scale(a, a, rectF.centerX(), rectF.centerY());
+        Integer num = this.f;
+        int intValue = num != null ? num.intValue() : xtb.v0(xtb.Fi, this.a);
+        int p1 = xtb.p1(0.15f, intValue);
+        Paint paint2 = this.b;
+        paint2.setColor(p1);
+        canvas.drawRoundRect(rectF, f3, f3, paint2);
+        this.c.c(f + ol.M(7.0f), f2, 1.0f, intValue, canvas);
+        canvas.restore();
+    }
+
+    @Override // android.text.style.ReplacementSpan
+    public final int getSize(Paint paint, CharSequence charSequence, int i, int i2, Paint.FontMetricsInt fontMetricsInt) {
+        if (fontMetricsInt != null) {
+            paint.getFontMetricsInt(fontMetricsInt);
         }
-        if (i < 0) {
-            throw new ArrayIndexOutOfBoundsException(nm9.j(i, "Index < 0: "));
-        }
-        throw new ArrayIndexOutOfBoundsException(m00.h(i, i2, "Index > length: ", ", "));
-    }
-
-    @Override // z51
-    public final void k(int i, byte[] bArr) {
-        System.arraycopy(this.b, this.e, bArr, 0, i);
-    }
-
-    @Override // z51
-    public final int l() {
-        return this.e;
-    }
-
-    @Override // z51
-    public final byte m(int i) {
-        return this.b[this.e + i];
-    }
-
-    @Override // z51
-    public final int size() {
-        return this.f;
+        return a();
     }
 }

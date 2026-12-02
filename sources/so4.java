@@ -1,25 +1,32 @@
 // default package
 
-import org.telegram.tgnet.TLObject;
+import android.view.View;
 
-/* loaded from: classes.dex */
-public final class so4 extends ey2 {
-    public /* synthetic */ Object a;
-    public int b;
-    public final /* synthetic */ t07 c;
-    public t07 d;
-    public mo4 e;
+/* compiled from: r8-map-id-a1fbd2bd6d1f506293aad2a8b3024b9d8b92e90e827b38a0958e3a1a37fff2c9 */
+/* loaded from: classes2.dex */
+public final /* synthetic */ class so4 implements View.OnClickListener {
+    public final /* synthetic */ byte a;
+    public final /* synthetic */ cp4 b;
 
-    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
-    public so4(t07 t07Var, dy2 dy2Var) {
-        super(dy2Var);
-        this.c = t07Var;
+    public /* synthetic */ so4(cp4 cp4Var, byte b) {
+        this.a = b;
+        this.b = cp4Var;
     }
 
-    @Override // ag0
-    public final Object invokeSuspend(Object obj) {
-        this.a = obj;
-        this.b |= TLObject.FLAG_31;
-        return this.c.k(null, this);
+    @Override // android.view.View.OnClickListener
+    public final void onClick(View view) {
+        byte b = this.a;
+        cp4 cp4Var = this.b;
+        switch (b) {
+            case 0:
+                cp4Var.f();
+                break;
+            case 1:
+                cp4Var.f();
+                break;
+            default:
+                cp4Var.f();
+                break;
+        }
     }
 }

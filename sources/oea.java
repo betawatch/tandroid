@@ -1,86 +1,22 @@
 // default package
 
-/* compiled from: r8-map-id-f62e236920763c998eb624a0ee24bec0d616b5d14d253ce5ce80e1d3a8d76c43 */
-/* loaded from: classes.dex */
-public final /* synthetic */ class oea implements yw4 {
-    public static final oea a;
-    private static final mda descriptor;
+import android.view.View;
+import org.telegram.tgnet.TLRPC;
 
-    static {
-        oea oeaVar = new oea();
-        a = oeaVar;
-        kl8 kl8Var = new kl8("com.google.firebase.sessions.SessionDetails", oeaVar, 4);
-        kl8Var.j("sessionId", false);
-        kl8Var.j("firstSessionId", false);
-        kl8Var.j("sessionIndex", false);
-        kl8Var.j("sessionStartTimestampUs", false);
-        descriptor = kl8Var;
+/* compiled from: r8-map-id-a1fbd2bd6d1f506293aad2a8b3024b9d8b92e90e827b38a0958e3a1a37fff2c9 */
+/* loaded from: classes2.dex */
+public final class oea implements View.OnLongClickListener {
+    public final /* synthetic */ TLRPC.TL_authorization a;
+    public final /* synthetic */ sea b;
+
+    public oea(sea seaVar, TLRPC.TL_authorization tL_authorization) {
+        this.b = seaVar;
+        this.a = tL_authorization;
     }
 
-    @Override // yw4
-    public final i06[] a() {
-        eib eibVar = eib.a;
-        return new i06[]{eibVar, eibVar, ju5.a, el6.a};
-    }
-
-    @Override // i06
-    public final void b(m30 m30Var, Object obj) {
-        qea qeaVar = (qea) obj;
-        qeaVar.getClass();
-        mda mdaVar = descriptor;
-        m30 a2 = m30Var.a(mdaVar);
-        String str = qeaVar.a;
-        str.getClass();
-        a2.c(mdaVar, 0);
-        a2.k(str);
-        String str2 = qeaVar.b;
-        str2.getClass();
-        a2.c(mdaVar, 1);
-        a2.k(str2);
-        int i = qeaVar.c;
-        a2.c(mdaVar, 2);
-        a2.d(i);
-        a2.f(mdaVar, 3, qeaVar.d);
-        a2.l(mdaVar);
-    }
-
-    @Override // i06
-    public final Object c(qqf qqfVar) {
-        mda mdaVar = descriptor;
-        qqf a2 = qqfVar.a(mdaVar);
-        int i = 0;
-        int i2 = 0;
-        String str = null;
-        String str2 = null;
-        long j = 0;
-        boolean z = true;
-        while (z) {
-            int b = a2.b(mdaVar);
-            if (b == -1) {
-                z = false;
-            } else if (b == 0) {
-                str = a2.n(mdaVar, 0);
-                i |= 1;
-            } else if (b == 1) {
-                str2 = a2.n(mdaVar, 1);
-                i |= 2;
-            } else if (b == 2) {
-                i2 = a2.f(mdaVar, 2);
-                i |= 4;
-            } else {
-                if (b != 3) {
-                    throw new zz5(b);
-                }
-                j = a2.h(mdaVar, 3);
-                i |= 8;
-            }
-        }
-        a2.o(mdaVar);
-        return new qea(i, str, str2, i2, j);
-    }
-
-    @Override // i06
-    public final mda d() {
-        return descriptor;
+    @Override // android.view.View.OnLongClickListener
+    public final boolean onLongClick(View view) {
+        this.b.y0(this.a.country);
+        return true;
     }
 }

@@ -1,170 +1,177 @@
 // default package
 
-import android.animation.ValueAnimator;
-import android.content.SharedPreferences;
-import java.io.File;
-import java.util.ArrayList;
-import org.telegram.tgnet.TLRPC;
-import org.telegram.ui.ActionBar.e;
-import org.telegram.ui.PhotoViewer;
+import android.content.Context;
+import android.graphics.Canvas;
+import android.view.MotionEvent;
+import android.view.View;
+import org.telegram.messenger.ImageReceiver;
 
-/* compiled from: r8-map-id-f62e236920763c998eb624a0ee24bec0d616b5d14d253ce5ce80e1d3a8d76c43 */
+/* compiled from: r8-map-id-a1fbd2bd6d1f506293aad2a8b3024b9d8b92e90e827b38a0958e3a1a37fff2c9 */
 /* loaded from: classes2.dex */
-public final class jvb extends d6 {
-    public final /* synthetic */ uvb a;
+public final class jvb extends mc9 {
+    public boolean f3;
+    public float g3;
+    public final /* synthetic */ nwb h3;
 
-    public jvb(uvb uvbVar) {
-        this.a = uvbVar;
+    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
+    public jvb(nwb nwbVar, Context context) {
+        super(context, null);
+        this.h3 = nwbVar;
     }
 
-    @Override // d6
-    public final void b(int i) {
-        File file;
-        String b;
-        int i2;
-        uvb uvbVar = this.a;
-        if (i == -1) {
-            if (uvbVar.R0(true)) {
-                uvbVar.P0(false);
-                return;
-            }
-            return;
-        }
-        if (i >= 1 && i <= 3) {
-            uvbVar.d1(i, true);
-            return;
-        }
-        if (i == 4) {
-            if (uvbVar.x) {
-                etb.t1(false);
-            }
-            ctb ctbVar = uvbVar.w;
-            TLRPC.TL_wallPaper tL_wallPaper = uvbVar.Y0;
-            ctbVar.o = tL_wallPaper != null ? tL_wallPaper.slug : "";
-            ctbVar.p = uvbVar.n1;
-            ctbVar.q = uvbVar.G1;
-            if (((int) ctbVar.j) == 0) {
-                ctbVar.j = 4294967296L;
-            }
-            if (((int) ctbVar.k) == 0) {
-                ctbVar.k = 4294967296L;
-            }
-            if (((int) ctbVar.l) == 0) {
-                ctbVar.l = 4294967296L;
-            }
-            if (((int) ctbVar.m) == 0) {
-                ctbVar.m = 4294967296L;
-            }
-            uvbVar.b1();
-            or7.e().n(uvbVar, or7.h4);
-            etb.x1(uvbVar.g0, true, false, false, true, false);
-            etb.o();
-            or7.e().k(or7.w4, uvbVar.g0, Boolean.valueOf(uvbVar.h0), null, -1);
-            uvbVar.finishFragment();
-            return;
-        }
-        if (i == 5) {
-            if (uvbVar.getParentActivity() != null) {
-                StringBuilder sb = new StringBuilder();
-                if (uvbVar.H1) {
-                    sb.append("blur");
-                }
-                if (uvbVar.G1) {
-                    if (sb.length() > 0) {
-                        sb.append("+");
+    @Override // mc9
+    public final boolean J0(View view) {
+        jvb jvbVar = this.h3.w0;
+        View G = jvbVar.G(view);
+        pd9 U = G == null ? null : jvbVar.U(G);
+        return U == null || U.f != 2;
+    }
+
+    @Override // mc9, androidx.recyclerview.widget.RecyclerView, android.view.ViewGroup
+    public final boolean drawChild(Canvas canvas, View view, long j) {
+        pd9 U;
+        boolean drawChild = super.drawChild(canvas, view, j);
+        if (view instanceof ld2) {
+            ld2 ld2Var = (ld2) view;
+            ld2Var.getMessageObject();
+            ImageReceiver avatarImage = ld2Var.getAvatarImage();
+            if (avatarImage != null) {
+                int top = view.getTop();
+                boolean K2 = ld2Var.K2();
+                nwb nwbVar = this.h3;
+                if (K2 && (U = nwbVar.w0.U(view)) != null) {
+                    if (nwbVar.w0.L(U.b() - 1) != null) {
+                        avatarImage.M0 = -ol.M(1000.0f);
+                        avatarImage.h(canvas, null);
+                        return drawChild;
                     }
-                    sb.append("motion");
                 }
-                Object obj = uvbVar.D1;
-                if (obj instanceof TLRPC.TL_wallPaper) {
-                    StringBuilder sb2 = new StringBuilder("https://");
-                    i2 = ((e) uvbVar).currentAccount;
-                    sb2.append(fg7.s1(i2).N2);
-                    sb2.append("/bg/");
-                    sb2.append(((TLRPC.TL_wallPaper) obj).slug);
-                    b = sb2.toString();
-                    if (sb.length() > 0) {
-                        StringBuilder l = m00.l(b, "?mode=");
-                        l.append(sb.toString());
-                        b = l.toString();
-                    }
-                } else {
-                    if (!(obj instanceof p1d)) {
-                        boolean z = r11.a;
-                        return;
-                    }
-                    TLRPC.TL_wallPaper tL_wallPaper2 = uvbVar.Y0;
-                    p1d p1dVar = new p1d(tL_wallPaper2 != null ? tL_wallPaper2.slug : "c", uvbVar.b1, uvbVar.d1, uvbVar.e1, uvbVar.f1, uvbVar.j1, uvbVar.n1, uvbVar.G1);
-                    p1dVar.g = tL_wallPaper2;
-                    b = p1dVar.b();
+                float translationX = ld2Var.getTranslationX();
+                int layoutHeight = ld2Var.getLayoutHeight() + view.getTop();
+                int measuredHeight = nwbVar.w0.getMeasuredHeight() - nwbVar.w0.getPaddingBottom();
+                if (layoutHeight > measuredHeight) {
+                    layoutHeight = measuredHeight;
                 }
-                uvbVar.showDialog(new hvb(this, uvbVar.getParentActivity(), b, b));
-                return;
+                if (ld2Var.L2() && (r11 = nwbVar.w0.U(view)) != null) {
+                    int i = 0;
+                    while (i < 20) {
+                        i++;
+                        pd9 U2 = nwbVar.w0.L(U2.b() + 1);
+                        if (U2 == null) {
+                            break;
+                        }
+                        View view2 = U2.a;
+                        int top2 = view2.getTop();
+                        if (layoutHeight - ol.M(48.0f) < view2.getBottom()) {
+                            translationX = Math.min(view2.getTranslationX(), translationX);
+                        }
+                        if (!(view2 instanceof ld2) || !((ld2) view2).L2()) {
+                            top = top2;
+                            break;
+                        }
+                        top = top2;
+                    }
+                }
+                if (layoutHeight - ol.M(48.0f) < top) {
+                    layoutHeight = ol.M(48.0f) + top;
+                }
+                if (translationX != 0.0f) {
+                    canvas.save();
+                    canvas.translate(translationX, 0.0f);
+                }
+                avatarImage.M0 = layoutHeight - ol.M(44.0f);
+                avatarImage.h(canvas, null);
+                if (translationX != 0.0f) {
+                    canvas.restore();
+                }
             }
+        }
+        return drawChild;
+    }
+
+    @Override // mc9, androidx.recyclerview.widget.RecyclerView, android.view.ViewGroup, android.view.View
+    public final void onLayout(boolean z, int i, int i2, int i3, int i4) {
+        super.onLayout(z, i, i2, i3, i4);
+        this.h3.X0();
+    }
+
+    @Override // mc9, androidx.recyclerview.widget.RecyclerView, android.view.View
+    public final boolean onTouchEvent(MotionEvent motionEvent) {
+        int action = motionEvent.getAction();
+        nwb nwbVar = this.h3;
+        if (action == 1) {
+            if (!nwbVar.t0 && (nwbVar.D1 instanceof o2d) && nwbVar.N0[0].getVisibility() == 0) {
+                nwbVar.k1(0, false, true);
+            }
+            nwbVar.t0 = false;
+        }
+        if (nwbVar.c2) {
+            if (motionEvent.getAction() == 0) {
+                this.g3 = motionEvent.getX();
+                motionEvent.getY();
+                if (getParent() != null) {
+                    getParent().requestDisallowInterceptTouchEvent(true);
+                }
+                this.f3 = true;
+            } else if (motionEvent.getAction() == 2) {
+                if (!this.f3 && Math.abs(this.g3 - motionEvent.getX()) > ol.e) {
+                    if (getParent() != null) {
+                        getParent().requestDisallowInterceptTouchEvent(true);
+                    }
+                    this.f3 = true;
+                }
+            } else if (motionEvent.getAction() == 3 || motionEvent.getAction() == 1) {
+                this.f3 = false;
+                if (getParent() != null) {
+                    getParent().requestDisallowInterceptTouchEvent(false);
+                }
+            }
+            nwbVar.U1.a(motionEvent);
+        }
+        return this.f3 || super.onTouchEvent(motionEvent);
+    }
+
+    @Override // mc9
+    public final void r1(View view, float f, float f2, boolean z) {
+        if (z && (view instanceof ld2) && !((ld2) view).E2(f)) {
             return;
         }
-        if (i != 6) {
-            if (i == 7) {
-                Object obj2 = uvbVar.D1;
-                if (!(obj2 instanceof q1d) || (file = ((q1d) obj2).e) == null) {
-                    return;
+        super.r1(view, f, f2, z);
+    }
+
+    @Override // mc9, android.view.View
+    public final void setTranslationY(float f) {
+        super.setTranslationY(f);
+        nwb nwbVar = this.h3;
+        int i = 0;
+        if (nwbVar.L0 != null) {
+            int i2 = 0;
+            while (true) {
+                r1d[] r1dVarArr = nwbVar.L0;
+                if (i2 >= r1dVarArr.length) {
+                    break;
                 }
-                rr6 rr6Var = new rr6(0, file.getAbsolutePath(), 0, false, 0, 0);
-                rr6Var.b = false;
-                rr6Var.c = null;
-                ArrayList arrayList = new ArrayList();
-                arrayList.add(rr6Var);
-                PhotoViewer.r0().T1(uvbVar.getParentActivity(), null, null);
-                PhotoViewer.r0().o1(arrayList, 0, 3, false, new ivb(this, rr6Var), null);
-                return;
+                r1dVarArr[i2].invalidate();
+                i2++;
             }
-            return;
         }
-        if (wja.R <= 3) {
-            wja.R = 10;
-            SharedPreferences.Editor edit = fg7.e1().edit();
-            int i3 = wja.R + 1;
-            wja.R = i3;
-            edit.putInt("dayNightWallpaperSwitchHint", i3);
-            edit.apply();
+        if (nwbVar.M0 != null) {
+            while (true) {
+                r1d[] r1dVarArr2 = nwbVar.M0;
+                if (i >= r1dVarArr2.length) {
+                    break;
+                }
+                r1dVarArr2[i].invalidate();
+                i++;
+            }
         }
-        boolean b2 = uvbVar.r1.b();
-        mvb mvbVar = uvbVar.r1;
+        mvb mvbVar = nwbVar.F0;
         if (mvbVar != null) {
-            if (!mvbVar.A()) {
-                uvbVar.l1();
-                return;
-            }
-            uvbVar.r1.K(true);
-            t69 t69Var = uvbVar.P1;
-            t69Var.h = true;
-            if (b2) {
-                t69Var.K(0);
-            } else {
-                t69Var.K(36);
-            }
-            uvbVar.P1.start();
-            if (uvbVar.O1) {
-                mvb mvbVar2 = uvbVar.r1;
-                if (mvbVar2 == null || !mvbVar2.b()) {
-                    uvbVar.T1.a(0.0f);
-                } else {
-                    uvbVar.T1.setVisibility(0);
-                    uvbVar.T1.a(uvbVar.p1);
-                }
-                ValueAnimator valueAnimator = uvbVar.R1;
-                if (valueAnimator != null) {
-                    valueAnimator.removeAllListeners();
-                    uvbVar.R1.cancel();
-                }
-                ValueAnimator ofFloat = ValueAnimator.ofFloat(uvbVar.q1, uvbVar.r1.b() ? 1.0f : 0.0f);
-                uvbVar.R1 = ofFloat;
-                ofFloat.addUpdateListener(new nia(this, (byte) 27));
-                uvbVar.R1.addListener(new reb(this, (byte) 3));
-                uvbVar.R1.setDuration(250L);
-                uvbVar.R1.setInterpolator(q53.f);
-                uvbVar.R1.start();
-            }
+            mvbVar.invalidate();
+        }
+        mvb mvbVar2 = nwbVar.G0;
+        if (mvbVar2 != null) {
+            mvbVar2.invalidate();
         }
     }
 }

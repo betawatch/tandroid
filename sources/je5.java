@@ -1,38 +1,32 @@
 // default package
 
-import android.animation.ValueAnimator;
+import org.telegram.messenger.voip.VoIPService;
+import org.telegram.tgnet.TLRPC;
 
-/* compiled from: r8-map-id-f62e236920763c998eb624a0ee24bec0d616b5d14d253ce5ce80e1d3a8d76c43 */
+/* compiled from: r8-map-id-a1fbd2bd6d1f506293aad2a8b3024b9d8b92e90e827b38a0958e3a1a37fff2c9 */
 /* loaded from: classes2.dex */
-public final /* synthetic */ class je5 implements ValueAnimator.AnimatorUpdateListener {
-    public final /* synthetic */ byte a;
-    public final /* synthetic */ me5 b;
+public final class je5 implements Runnable {
+    public final /* synthetic */ ke5 a;
 
-    public /* synthetic */ je5(me5 me5Var, byte b) {
-        this.a = b;
-        this.b = me5Var;
+    public je5(ke5 ke5Var) {
+        this.a = ke5Var;
     }
 
-    @Override // android.animation.ValueAnimator.AnimatorUpdateListener
-    public final void onAnimationUpdate(ValueAnimator valueAnimator) {
-        byte b = this.a;
-        me5 me5Var = this.b;
-        switch (b) {
-            case 0:
-                me5Var.J0 = ((Float) valueAnimator.getAnimatedValue()).floatValue();
-                me5Var.invalidate();
-                break;
-            default:
-                me5Var.getClass();
-                float floatValue = ((Float) valueAnimator.getAnimatedValue()).floatValue();
-                me5Var.c = floatValue;
-                jc5 jc5Var = me5Var.k0;
-                jc5Var.q3.setAlpha(1.0f - floatValue);
-                cb5 cb5Var = jc5Var.D1;
-                cb5Var.setAlpha((1.0f - jc5Var.P3.c) * (cb5Var.getTag() != null ? 1.0f : 0.0f));
-                jc5Var.t1(jc5Var.o2);
-                me5Var.j();
-                break;
+    @Override // java.lang.Runnable
+    public final void run() {
+        VoIPService sharedInstance = VoIPService.getSharedInstance();
+        if (sharedInstance == null || !sharedInstance.isMicMute()) {
+            return;
+        }
+        TLRPC.GroupCallParticipant groupCallParticipant = (TLRPC.GroupCallParticipant) sharedInstance.groupCall.d.f(sharedInstance.getSelfId());
+        if (groupCallParticipant == null || groupCallParticipant.can_self_unmute || !groupCallParticipant.muted || ne2.w(14, sharedInstance.getChat())) {
+            ke5 ke5Var = this.a;
+            ol.e3(ke5Var.f, 90L);
+            try {
+                ke5Var.performHapticFeedback(3, 2);
+            } catch (Exception unused) {
+            }
+            ke5Var.c = true;
         }
     }
 }

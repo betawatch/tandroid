@@ -1,237 +1,43 @@
 // default package
 
-import android.graphics.Bitmap;
-import java.lang.ref.WeakReference;
-import org.telegram.messenger.Utilities;
-import org.telegram.ui.Components.RLottieNative;
+import android.content.Context;
+import android.widget.FrameLayout;
 
-/* compiled from: r8-map-id-f62e236920763c998eb624a0ee24bec0d616b5d14d253ce5ce80e1d3a8d76c43 */
+/* compiled from: r8-map-id-a1fbd2bd6d1f506293aad2a8b3024b9d8b92e90e827b38a0958e3a1a37fff2c9 */
 /* loaded from: classes2.dex */
-public final class lsa extends s69 {
-    public int c1;
-    public int d1;
-    public int e1;
-    public Bitmap f1;
-    public final RLottieNative[] g1;
-    public final int[] h1;
-    public final int[] i1;
-    public final RLottieNative[] j1;
-    public final int[] k1;
-    public final int[] l1;
-    public boolean m1;
+public final class lsa extends FrameLayout {
+    public final jsa a;
+    public float b;
+    public float c;
+    public boolean d;
+    public final /* synthetic */ psa e;
 
-    public lsa(String str, int i, int i2) {
-        super(str, i, i2);
-        this.g1 = new RLottieNative[5];
-        this.h1 = new int[5];
-        this.i1 = new int[5];
-        this.j1 = new RLottieNative[3];
-        this.k1 = new int[3];
-        this.l1 = new int[3];
+    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
+    public lsa(psa psaVar, Context context) {
+        super(context);
+        this.e = psaVar;
+        setVisibility(4);
+        jsa jsaVar = new jsa(psaVar, context, (byte) 1);
+        this.a = jsaVar;
+        addView(jsaVar, new FrameLayout.LayoutParams(0, 0, 51));
     }
 
-    public static int S(int i) {
-        if (i == 0) {
-            return 1;
-        }
-        if (i != 1) {
-            return i != 2 ? 4 : 3;
-        }
-        return 2;
-    }
-
-    public final void R(boolean z) {
-        int i = 0;
-        int i2 = 0;
-        while (true) {
-            RLottieNative[] rLottieNativeArr = this.g1;
-            if (i2 >= rLottieNativeArr.length) {
-                break;
-            }
-            RLottieNative rLottieNative = rLottieNativeArr[i2];
-            if (rLottieNative != null) {
-                if (z && rLottieNative == this.n0) {
-                    this.n0 = null;
-                }
-                this.g1[i2].d();
-                this.g1[i2] = null;
-            }
-            i2++;
-        }
-        while (true) {
-            RLottieNative[] rLottieNativeArr2 = this.j1;
-            if (i >= rLottieNativeArr2.length) {
-                return;
-            }
-            RLottieNative rLottieNative2 = rLottieNativeArr2[i];
-            if (rLottieNative2 != null) {
-                if (z && rLottieNative2 == this.V0) {
-                    this.V0 = null;
-                }
-                this.j1[i].d();
-                this.j1[i] = null;
-            }
-            i++;
-        }
-    }
-
-    @Override // s69, t69
-    public final int e() {
-        if (this.m0) {
-            return 3;
-        }
-        return (this.n0 == null || (this.K == 2 && this.V0 == null)) ? 2 : 1;
-    }
-
-    @Override // s69, t69
-    public final void k() {
-        if (this.W) {
-            i();
-            if (this.Q == null) {
-                R(false);
-            }
-        }
-        if (this.n0 == null && this.V0 == null) {
-            z();
+    public final void a() {
+        if (this.e.M == null) {
             return;
         }
-        this.U = true;
-        if (!q()) {
-            stop();
-        }
-        D();
+        setTranslationX((r1.getLeft() + this.b) - ((getWidth() / 2.0f) + getLeft()));
+        setTranslationY((r0.M.getTop() + this.c) - ((getHeight() / 2.0f) + getTop()));
     }
 
-    @Override // s69, t69
-    public final int w(Bitmap bitmap, boolean z) {
-        if (this.f1 == null) {
-            try {
-                this.f1 = Bitmap.createBitmap(this.b, this.c, Bitmap.Config.ARGB_8888);
-            } catch (Throwable th) {
-                zd4.g(th, true);
-                return 2;
-            }
-        }
-        int i = -1;
-        if (this.K == 1) {
-            int i2 = 0;
-            while (true) {
-                RLottieNative[] rLottieNativeArr = this.g1;
-                if (i2 >= rLottieNativeArr.length) {
-                    break;
-                }
-                i = rLottieNativeArr[i2].c(this.i1[i2], this.f1, i2 == 0);
-                if (i2 != 0) {
-                    int[] iArr = this.i1;
-                    int i3 = iArr[i2] + 1;
-                    if (i3 < this.h1[i2]) {
-                        iArr[i2] = i3;
-                    } else if (i2 != 4) {
-                        iArr[i2] = 0;
-                        this.O = false;
-                        if (this.V0 != null) {
-                            this.K = (byte) 2;
-                        }
-                    }
-                }
-                i2++;
-            }
-        } else {
-            if (this.Y0) {
-                int i4 = 0;
-                while (true) {
-                    int[] iArr2 = this.l1;
-                    if (i4 >= iArr2.length) {
-                        break;
-                    }
-                    iArr2[i4] = this.k1[i4] - 1;
-                    i4++;
-                }
-            }
-            if (this.m1) {
-                int[] iArr3 = this.i1;
-                int i5 = iArr3[0] + 1;
-                if (i5 < this.h1[0]) {
-                    iArr3[0] = i5;
-                } else {
-                    iArr3[0] = -1;
-                }
-            }
-            this.g1[0].c(Math.max(this.i1[0], 0), this.f1, true);
-            int i6 = 0;
-            while (true) {
-                RLottieNative[] rLottieNativeArr2 = this.j1;
-                if (i6 >= rLottieNativeArr2.length) {
-                    break;
-                }
-                RLottieNative rLottieNative = rLottieNativeArr2[i6];
-                int i7 = this.l1[i6];
-                if (i7 < 0) {
-                    i7 = this.k1[i6] - 1;
-                }
-                rLottieNative.c(i7, this.f1, false);
-                if (!this.O) {
-                    int[] iArr4 = this.l1;
-                    int i8 = iArr4[i6] + 1;
-                    if (i8 < this.k1[i6]) {
-                        iArr4[i6] = i8;
-                    } else {
-                        iArr4[i6] = -1;
-                    }
-                }
-                i6++;
-            }
-            int c = this.g1[4].c(this.i1[4], this.f1, false);
-            int[] iArr5 = this.i1;
-            int i9 = iArr5[4] + 1;
-            if (i9 < this.h1[4]) {
-                iArr5[4] = i9;
-            }
-            int[] iArr6 = this.l1;
-            if (iArr6[0] == -1 && iArr6[1] == -1 && iArr6[2] == -1) {
-                this.O = true;
-                this.N++;
-            }
-            int i10 = this.c1;
-            int i11 = this.e1;
-            if (i10 != i11 || i11 != this.d1) {
-                this.i1[0] = -1;
-            } else if (this.l1[0] == this.k1[0] - 100) {
-                this.m1 = true;
-                if (i10 == 5) {
-                    WeakReference weakReference = this.I;
-                    Runnable runnable = weakReference == null ? null : (Runnable) weakReference.get();
-                    if (runnable != null) {
-                        gl.d3(runnable);
-                    }
-                }
-            }
-            i = c;
-        }
-        if (i < 0) {
-            return 2;
-        }
-        Utilities.copyBitmaps(this.f1, bitmap);
-        return 1;
+    public final void b() {
+        jsa jsaVar;
+        setVisibility(((!this.d || (jsaVar = this.e.M) == null) ? 4 : jsaVar.getVisibility()) == 0 ? 0 : 4);
     }
 
-    @Override // s69, t69
-    public final void x(boolean z) {
-        this.l0 = false;
-        this.m0 = true;
-        i();
-        g();
-        if (this.Z0 || this.W0) {
-            this.X0 = true;
-        } else if (this.Q != null) {
-            this.W = true;
-        } else {
-            R(true);
-            z();
-        }
-    }
-
-    @Override // s69, t69
-    public final void d() {
+    @Override // android.widget.FrameLayout, android.view.ViewGroup, android.view.View
+    public final void onLayout(boolean z, int i, int i2, int i3, int i4) {
+        super.onLayout(z, i, i2, i3, i4);
+        a();
     }
 }

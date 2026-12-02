@@ -1,25 +1,27 @@
 // default package
 
-import android.app.Notification;
-import android.app.PendingIntent;
-import androidx.core.graphics.drawable.IconCompat;
+import android.view.View;
 
-/* compiled from: r8-map-id-f62e236920763c998eb624a0ee24bec0d616b5d14d253ce5ce80e1d3a8d76c43 */
+/* compiled from: r8-map-id-a1fbd2bd6d1f506293aad2a8b3024b9d8b92e90e827b38a0958e3a1a37fff2c9 */
 /* loaded from: classes.dex */
-public abstract class xr7 {
-    public static Notification.BubbleMetadata a(zr7 zr7Var) {
-        PendingIntent pendingIntent;
-        if (zr7Var == null || (pendingIntent = zr7Var.a) == null) {
-            return null;
-        }
-        Notification.BubbleMetadata.Builder builder = new Notification.BubbleMetadata.Builder();
-        IconCompat iconCompat = zr7Var.b;
-        iconCompat.getClass();
-        Notification.BubbleMetadata.Builder suppressNotification = builder.setIcon(lve.a(iconCompat, null)).setIntent(pendingIntent).setDeleteIntent(null).setAutoExpandBubble((zr7Var.d & 1) != 0).setSuppressNotification((zr7Var.d & 2) != 0);
-        int i = zr7Var.c;
-        if (i != 0) {
-            suppressNotification.setDesiredHeight(i);
-        }
-        return suppressNotification.build();
+public final class xr7 implements View.OnAttachStateChangeListener {
+    public final /* synthetic */ wr7 a;
+    public final /* synthetic */ int b;
+    public final /* synthetic */ es7 c;
+
+    public xr7(es7 es7Var, wr7 wr7Var, int i) {
+        this.c = es7Var;
+        this.a = wr7Var;
+        this.b = i;
+    }
+
+    @Override // android.view.View.OnAttachStateChangeListener
+    public final void onViewAttachedToWindow(View view) {
+        this.c.a(this.a, this.b);
+    }
+
+    @Override // android.view.View.OnAttachStateChangeListener
+    public final void onViewDetachedFromWindow(View view) {
+        this.c.n(this.a, this.b);
     }
 }

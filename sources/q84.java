@@ -1,57 +1,25 @@
 // default package
 
-import android.content.Context;
-import android.graphics.PorterDuff;
-import android.widget.ImageView;
-import android.widget.LinearLayout;
+/* compiled from: r8-map-id-a1fbd2bd6d1f506293aad2a8b3024b9d8b92e90e827b38a0958e3a1a37fff2c9 */
+/* loaded from: classes.dex */
+public final class q84 implements x37 {
+    public final Object a;
+    public final lp6 b;
+    public xxb c;
 
-/* compiled from: r8-map-id-f62e236920763c998eb624a0ee24bec0d616b5d14d253ce5ce80e1d3a8d76c43 */
-/* loaded from: classes2.dex */
-public final class q84 extends LinearLayout {
-    public final ImageView a;
-    public final t96 b;
-    public final t96 c;
-
-    public q84(int i, atb atbVar, Context context) {
-        super(context);
-        setOrientation(0);
-        setPadding(gl.M(i == 1 ? 11.0f : 32.0f), 0, gl.M(i == 1 ? 11.0f : 32.0f), gl.M(i == 1 ? 8.0f : 12.0f));
-        ImageView imageView = new ImageView(context);
-        this.a = imageView;
-        int i2 = etb.G6;
-        cub.s(imageView, i2, null, PorterDuff.Mode.SRC_IN);
-        imageView.setScaleType(ImageView.ScaleType.CENTER);
-        addView(imageView, vxe.t(24, 24, 51, 0, 6, 16, 0));
-        LinearLayout linearLayout = new LinearLayout(context);
-        linearLayout.setOrientation(1);
-        t96 t96Var = new t96(context, null);
-        this.b = t96Var;
-        t96Var.setTypeface(gl.o());
-        t96Var.setTextSize(1, 14.0f);
-        cub.X(t96Var, i2, atbVar);
-        int i3 = etb.Xc;
-        cub.G(t96Var, i3, atbVar);
-        linearLayout.addView(t96Var, vxe.t(-1, -2, 7, 0, 0, 0, 3));
-        t96 t96Var2 = new t96(context, null);
-        this.c = t96Var2;
-        t96Var2.setTextSize(1, 14.0f);
-        cub.X(t96Var2, etb.z6, atbVar);
-        cub.G(t96Var2, i3, atbVar);
-        linearLayout.addView(t96Var2, vxe.r(-1, -2, 7));
-        addView(linearLayout, vxe.q(-1, -2, 1.0f, 55, 0, 0, 0, 0));
+    public q84(Object obj, lp6 lp6Var) {
+        this.a = obj;
+        this.b = lp6Var;
+        this.c = lp6Var.o;
     }
 
-    public final void a(int i, CharSequence charSequence, CharSequence charSequence2) {
-        this.a.setImageResource(i);
-        this.b.setText(charSequence);
-        this.c.setText(charSequence2);
+    @Override // x37
+    public final Object a() {
+        return this.a;
     }
 
-    public void setSubtitle(CharSequence charSequence) {
-        this.c.setText(charSequence);
-    }
-
-    public void setTitle(CharSequence charSequence) {
-        this.b.setText(charSequence);
+    @Override // x37
+    public final xxb b() {
+        return this.c;
     }
 }

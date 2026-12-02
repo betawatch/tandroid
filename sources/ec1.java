@@ -1,34 +1,45 @@
 // default package
 
-import android.graphics.drawable.Drawable;
-import org.telegram.ui.PhotoViewer;
+import com.google.android.gms.tasks.OnFailureListener;
 
-/* compiled from: r8-map-id-f62e236920763c998eb624a0ee24bec0d616b5d14d253ce5ce80e1d3a8d76c43 */
-/* loaded from: classes2.dex */
-public final /* synthetic */ class ec1 implements Runnable {
+/* compiled from: r8-map-id-a1fbd2bd6d1f506293aad2a8b3024b9d8b92e90e827b38a0958e3a1a37fff2c9 */
+/* loaded from: classes.dex */
+public final /* synthetic */ class ec1 implements OnFailureListener {
     public final /* synthetic */ byte a;
-    public final /* synthetic */ hc1 b;
+    public final /* synthetic */ gc1 b;
 
-    public /* synthetic */ ec1(hc1 hc1Var, byte b) {
+    public /* synthetic */ ec1(gc1 gc1Var, byte b) {
         this.a = b;
-        this.b = hc1Var;
+        this.b = gc1Var;
     }
 
-    @Override // java.lang.Runnable
-    public final void run() {
+    @Override // com.google.android.gms.tasks.OnFailureListener
+    public final void onFailure(Exception exc) {
         byte b = this.a;
-        hc1 hc1Var = this.b;
+        String str = "MSG_NULL";
+        gc1 gc1Var = this.b;
         switch (b) {
             case 0:
-                if (hc1Var.o1) {
-                    hc1Var.o1 = false;
-                    hc1Var.invalidate();
-                    break;
+                ve4.e("CaptchaController: getTasksClient failure", exc);
+                StringBuilder sb = new StringBuilder("RECAPTCHA_FAILED_GETCLIENT_EXCEPTION_");
+                if (exc == null) {
+                    str = "NULL";
+                } else if (exc.getMessage() != null) {
+                    str = exc.getMessage().replaceAll(" ", "_").toUpperCase();
                 }
+                sb.append(str);
+                gc1Var.a(sb.toString());
                 break;
             default:
-                Drawable[] drawableArr = PhotoViewer.e9;
-                hc1Var.setVisibility(8);
+                ve4.e("CaptchaController: executeTask failure", exc);
+                StringBuilder sb2 = new StringBuilder("RECAPTCHA_FAILED_TASK_EXCEPTION_");
+                if (exc == null) {
+                    str = "NULL";
+                } else if (exc.getMessage() != null) {
+                    str = exc.getMessage().replaceAll(" ", "_").toUpperCase();
+                }
+                sb2.append(str);
+                gc1Var.a(sb2.toString());
                 break;
         }
     }

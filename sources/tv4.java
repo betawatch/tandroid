@@ -1,46 +1,55 @@
 // default package
 
-import android.graphics.Bitmap;
-import android.util.LruCache;
+import android.animation.ValueAnimator;
 
-/* compiled from: r8-map-id-f62e236920763c998eb624a0ee24bec0d616b5d14d253ce5ce80e1d3a8d76c43 */
-/* loaded from: classes3.dex */
-public final class tv4 extends LruCache {
+/* compiled from: r8-map-id-a1fbd2bd6d1f506293aad2a8b3024b9d8b92e90e827b38a0958e3a1a37fff2c9 */
+/* loaded from: classes2.dex */
+public final /* synthetic */ class tv4 implements ValueAnimator.AnimatorUpdateListener {
     public final /* synthetic */ byte a;
+    public final /* synthetic */ float b;
+    public final /* synthetic */ float c;
+    public final /* synthetic */ float d;
+    public final /* synthetic */ Object e;
 
-    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
-    public /* synthetic */ tv4(int i, byte b) {
-        super(i);
+    public /* synthetic */ tv4(Object obj, float f, float f2, float f3, byte b) {
         this.a = b;
+        this.e = obj;
+        this.b = f;
+        this.c = f2;
+        this.d = f3;
     }
 
-    @Override // android.util.LruCache
-    public final void entryRemoved(boolean z, Object obj, Object obj2, Object obj3) {
-        switch (this.a) {
+    @Override // android.animation.ValueAnimator.AnimatorUpdateListener
+    public final void onAnimationUpdate(ValueAnimator valueAnimator) {
+        byte b = this.a;
+        float f = this.d;
+        float f2 = this.c;
+        float f3 = this.b;
+        Object obj = this.e;
+        switch (b) {
             case 0:
-                String str = (String) obj;
-                Bitmap bitmap = (Bitmap) obj2;
-                if (!bitmap.isRecycled() && !uv4.f0.containsKey(str)) {
-                    bitmap.recycle();
-                    break;
-                }
+                float floatValue = ((Float) valueAnimator.getAnimatedValue()).floatValue();
+                qv4 qv4Var = ((aw4) obj).b;
+                qv4Var.d = f3 * floatValue;
+                qv4Var.e = f2 * floatValue;
+                qv4Var.i = floatValue * f;
                 break;
-            default:
-                super.entryRemoved(z, obj, obj2, obj3);
-                break;
-        }
-    }
-
-    @Override // android.util.LruCache
-    public final int sizeOf(Object obj, Object obj2) {
-        switch (this.a) {
             case 1:
-                return ((x15) obj2).d;
-            case 2:
-                gj8 gj8Var = (gj8) obj2;
-                return Math.max(1, lj8.a(gj8Var.q) + lj8.a(gj8Var.o) + lj8.a(gj8Var.n) + lj8.a(gj8Var.m) + lj8.a(gj8Var.l) + lj8.a(gj8Var.k) + lj8.a(gj8Var.j));
+                hf5 hf5Var = (hf5) obj;
+                float floatValue2 = ((Float) valueAnimator.getAnimatedValue()).floatValue();
+                hf5Var.z0 = jg4.A(1.0f, floatValue2, 1.0f, f3 * floatValue2);
+                hf5Var.s0 = f2 * floatValue2;
+                hf5Var.t0 = f * floatValue2;
+                hf5Var.invalidate();
+                break;
             default:
-                return super.sizeOf(obj, obj2);
+                qqc qqcVar = (qqc) obj;
+                float floatValue3 = ((Float) valueAnimator.getAnimatedValue()).floatValue();
+                qqcVar.f1 = jg4.A(1.0f, floatValue3, 1.0f, f3 * floatValue3);
+                qqcVar.Y0 = f2 * floatValue3;
+                qqcVar.Z0 = f * floatValue3;
+                qqcVar.s.invalidate();
+                break;
         }
     }
 }

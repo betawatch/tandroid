@@ -1,29 +1,92 @@
 // default package
 
-import android.app.Activity;
+import org.telegram.tgnet.RequestDelegate;
+import org.telegram.tgnet.TLObject;
 import org.telegram.tgnet.TLRPC;
 
-/* compiled from: r8-map-id-f62e236920763c998eb624a0ee24bec0d616b5d14d253ce5ce80e1d3a8d76c43 */
+/* compiled from: r8-map-id-a1fbd2bd6d1f506293aad2a8b3024b9d8b92e90e827b38a0958e3a1a37fff2c9 */
 /* loaded from: classes2.dex */
-public final class hvb extends jja {
-    public final /* synthetic */ jvb Q2;
+public final /* synthetic */ class hvb implements RequestDelegate {
+    public final /* synthetic */ byte a;
+    public final /* synthetic */ nwb b;
 
-    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
-    public hvb(jvb jvbVar, Activity activity, String str, String str2) {
-        super(activity, null, str, false, str2, false, null);
-        this.Q2 = jvbVar;
+    public /* synthetic */ hvb(nwb nwbVar, byte b) {
+        this.a = b;
+        this.b = nwbVar;
     }
 
-    @Override // jja
-    public final void G0(fl6 fl6Var, int i, TLRPC.TL_forumTopic tL_forumTopic, boolean z) {
-        if (z) {
-            int m = fl6Var.m();
-            uvb uvbVar = this.Q2.a;
-            if (m == 1) {
-                uvbVar.n0.m(((TLRPC.Dialog) fl6Var.n(0)).id, Integer.valueOf(i), 61);
-            } else {
-                uvbVar.n0.k(0L, 61, Integer.valueOf(i), Integer.valueOf(fl6Var.m()), null, null);
-            }
+    @Override // org.telegram.tgnet.RequestDelegate
+    public final void run(final TLObject tLObject, TLRPC.TL_error tL_error) {
+        byte b = this.a;
+        final nwb nwbVar = this.b;
+        switch (b) {
+            case 0:
+                nwbVar.getClass();
+                final byte b2 = 1;
+                ol.d3(new Runnable() { // from class: gvb
+                    @Override // java.lang.Runnable
+                    public final void run() {
+                        byte b3 = b2;
+                        TLObject tLObject2 = tLObject;
+                        nwb nwbVar2 = nwbVar;
+                        switch (b3) {
+                            case 0:
+                                nwbVar2.a1(tLObject2);
+                                break;
+                            default:
+                                nwbVar2.getClass();
+                                if (tLObject2 instanceof TLRPC.TL_wallPaper) {
+                                    TLRPC.TL_wallPaper tL_wallPaper = (TLRPC.TL_wallPaper) tLObject2;
+                                    if (tL_wallPaper.pattern) {
+                                        nwbVar2.Y0 = tL_wallPaper;
+                                        nwbVar2.g1(false);
+                                        nwbVar2.o1();
+                                        nwbVar2.W0.add(0, nwbVar2.Y0);
+                                        lwb lwbVar = nwbVar2.S0;
+                                        if (lwbVar != null) {
+                                            lwbVar.f();
+                                            break;
+                                        }
+                                    }
+                                }
+                                break;
+                        }
+                    }
+                });
+                break;
+            default:
+                final byte b3 = 0;
+                ol.d3(new Runnable() { // from class: gvb
+                    @Override // java.lang.Runnable
+                    public final void run() {
+                        byte b32 = b3;
+                        TLObject tLObject2 = tLObject;
+                        nwb nwbVar2 = nwbVar;
+                        switch (b32) {
+                            case 0:
+                                nwbVar2.a1(tLObject2);
+                                break;
+                            default:
+                                nwbVar2.getClass();
+                                if (tLObject2 instanceof TLRPC.TL_wallPaper) {
+                                    TLRPC.TL_wallPaper tL_wallPaper = (TLRPC.TL_wallPaper) tLObject2;
+                                    if (tL_wallPaper.pattern) {
+                                        nwbVar2.Y0 = tL_wallPaper;
+                                        nwbVar2.g1(false);
+                                        nwbVar2.o1();
+                                        nwbVar2.W0.add(0, nwbVar2.Y0);
+                                        lwb lwbVar = nwbVar2.S0;
+                                        if (lwbVar != null) {
+                                            lwbVar.f();
+                                            break;
+                                        }
+                                    }
+                                }
+                                break;
+                        }
+                    }
+                });
+                break;
         }
     }
 }

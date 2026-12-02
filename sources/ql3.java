@@ -1,137 +1,99 @@
 // default package
 
 import android.content.Context;
-import android.text.SpannableStringBuilder;
-import android.text.TextUtils;
-import java.util.ArrayList;
-import org.telegram.tgnet.ConnectionsManager;
-import org.telegram.tgnet.TLRPC;
+import android.widget.FrameLayout;
+import org.telegram.ui.ActionBar.e;
 
-/* compiled from: r8-map-id-f62e236920763c998eb624a0ee24bec0d616b5d14d253ce5ce80e1d3a8d76c43 */
+/* compiled from: r8-map-id-a1fbd2bd6d1f506293aad2a8b3024b9d8b92e90e827b38a0958e3a1a37fff2c9 */
 /* loaded from: classes2.dex */
-public class ql3 extends qec {
-    public final int Q;
-    public final int R;
-    public final boolean S;
-    public final pl3 T;
-    public final ArrayList U;
-    public final ArrayList V;
-    public final ArrayList W;
-    public boolean X;
-    public boolean Y;
-    public final SpannableStringBuilder Z;
-    public int a0;
-    public int b0;
-    public boolean c0;
-    public boolean d0;
-    public boolean e0;
-    public int f0;
-    public int g0;
-    public String h0;
-    public final ll3 i0;
-    public boolean j0;
-    public final dl3 k0;
+public final class ql3 extends FrameLayout {
+    public static final /* synthetic */ int M = 0;
+    public qb9 E;
+    public boolean F;
+    public hk3 G;
+    public cm3 H;
+    public boolean I;
+    public final rj3 J;
+    public final rj3 K;
+    public final /* synthetic */ rl3 L;
+    public nl3 a;
+    public wp b;
+    public sj3 c;
+    public wj3 d;
+    public iy5 e;
+    public pl3 f;
+    public int h;
+    public vj3 n;
+    public e07 r;
+    public int s;
+    public byte w;
+    public ln4 x;
+    public qj3 y;
 
-    public ql3(ub9 ub9Var, Context context, int i, int i2, boolean z, atb atbVar) {
-        super(ub9Var, context, i, 0, true, null, atbVar);
-        this.U = new ArrayList();
-        this.V = new ArrayList();
-        this.W = new ArrayList();
-        this.i0 = new ll3(this, (byte) 0);
-        this.j0 = true;
-        this.k0 = new dl3(this, (byte) 1);
-        this.w = new o92(this, (byte) 19);
-        this.Q = i;
-        this.R = i2;
-        this.S = z;
-        this.T = new pl3(i, new ll3(this, (byte) 1));
-        this.Z = gl.E2(gl.O2(ue6.M0(2131754162, null), -1, 0, new re0(this, atbVar, context), null), true);
-        O(false);
-        nv6.d0(i).P0(true);
+    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
+    public ql3(rl3 rl3Var, Context context) {
+        super(context);
+        this.L = rl3Var;
+        this.J = new rj3(this, (byte) 1);
+        this.K = new rj3(this, (byte) 2);
     }
 
-    public final void W() {
-        boolean isEmpty = TextUtils.isEmpty(this.h0);
-        ub9 ub9Var = this.d;
-        if (isEmpty) {
-            if (!this.j0) {
-                if (ub9Var != null) {
-                    for (int i = 0; i < ub9Var.getChildCount(); i++) {
-                        if (!(ub9Var.getChildAt(i) instanceof rm4)) {
-                        }
-                    }
-                }
-            }
-            this.T.a();
-            break;
-        }
-        if (this.e0 && !this.c0 && ub9Var != null) {
-            int i2 = 0;
-            while (true) {
-                if (i2 >= ub9Var.getChildCount()) {
-                    break;
-                }
-                if (!(ub9Var.getChildAt(i2) instanceof rm4)) {
-                    i2++;
-                } else if (this.e0 && !this.c0 && !TextUtils.isEmpty(this.h0)) {
-                    X(true);
-                }
-            }
-        }
-        this.j0 = false;
+    public final boolean a() {
+        int i = this.s;
+        return i == 0 || i == 7 || i == 8;
     }
 
-    /* JADX WARN: Removed duplicated region for block: B:13:0x0079  */
-    /* JADX WARN: Removed duplicated region for block: B:16:0x0083  */
-    /* JADX WARN: Removed duplicated region for block: B:19:? A[RETURN, SYNTHETIC] */
-    /* JADX WARN: Removed duplicated region for block: B:20:0x007c  */
-    /*
-        Code decompiled incorrectly, please refer to instructions dump.
-    */
-    public final void X(boolean z) {
-        this.c0 = true;
-        int i = this.g0 + 1;
-        this.g0 = i;
-        TLRPC.TL_messages_searchGlobal tL_messages_searchGlobal = new TLRPC.TL_messages_searchGlobal();
-        tL_messages_searchGlobal.broadcasts_only = false;
-        int i2 = this.R;
-        if (i2 != 0) {
-            tL_messages_searchGlobal.flags |= 1;
-            tL_messages_searchGlobal.folder_id = i2;
+    public final void b(boolean z) {
+        boolean z2;
+        z2 = ((e) this.L).isPaused;
+        if (z2) {
+            return;
         }
-        tL_messages_searchGlobal.q = this.h0;
-        tL_messages_searchGlobal.limit = 25;
-        tL_messages_searchGlobal.filter = new TLRPC.TL_inputMessagesFilterEmpty();
-        int i3 = this.Q;
+        rj3 rj3Var = this.K;
         if (z) {
-            ArrayList arrayList = this.W;
-            if (!arrayList.isEmpty()) {
-                z77 z77Var = (z77) m00.g(1, arrayList);
-                tL_messages_searchGlobal.offset_rate = this.f0;
-                tL_messages_searchGlobal.offset_id = z77Var.e1();
-                if (z77Var.k.peer_id == null) {
-                    tL_messages_searchGlobal.offset_peer = new TLRPC.TL_inputPeerEmpty();
-                } else {
-                    tL_messages_searchGlobal.offset_peer = fg7.s1(i3).m1(z77Var.k.peer_id);
-                }
-                gl.e3(new dt1(this, i, tL_messages_searchGlobal, z, (byte) 3), !z ? 800L : 0L);
-                if (z) {
-                    this.d0 = true;
-                    TLRPC.TL_contacts_search tL_contacts_search = new TLRPC.TL_contacts_search();
-                    tL_contacts_search.limit = 30;
-                    tL_contacts_search.bots = true;
-                    tL_contacts_search.q = this.h0;
-                    ConnectionsManager.getInstance(i3).sendRequestTyped(tL_contacts_search, new hc((byte) 0), new tf2(this, tL_contacts_search, (byte) 11));
-                    return;
-                }
+            ol.r(rj3Var);
+            this.a.setItemAnimator(this.y);
+            rj3Var.run();
+        } else {
+            if (this.I) {
                 return;
             }
+            this.I = true;
+            if (!this.y.k()) {
+                this.a.setItemAnimator(null);
+            }
+            ol.e3(rj3Var, 36L);
         }
-        tL_messages_searchGlobal.offset_rate = 0;
-        tL_messages_searchGlobal.offset_id = 0;
-        tL_messages_searchGlobal.offset_peer = new TLRPC.TL_inputPeerEmpty();
-        gl.e3(new dt1(this, i, tL_messages_searchGlobal, z, (byte) 3), !z ? 800L : 0L);
-        if (z) {
+    }
+
+    @Override // android.widget.FrameLayout, android.view.View
+    public final void onMeasure(int i, int i2) {
+        ((FrameLayout.LayoutParams) this.a.getLayoutParams()).bottomMargin = 0;
+        super.onMeasure(i, i2);
+    }
+
+    @Override // android.view.View
+    public void setTranslationX(float f) {
+        e25 e25Var;
+        ql3 ql3Var;
+        if (getTranslationX() != f) {
+            super.setTranslationX(f);
+            rl3 rl3Var = this.L;
+            if (rl3Var.j3 && (ql3Var = rl3Var.f0[0]) == this) {
+                rl3Var.A0.j(Math.abs(ql3Var.getTranslationX()) / rl3Var.f0[0].getMeasuredWidth(), rl3Var.f0[1].h);
+            }
+            e25Var = ((e) rl3Var).glassEngine;
+            e25Var.g();
         }
+    }
+
+    @Override // android.view.View
+    public void setTranslationY(float f) {
+        e25 e25Var;
+        if (getTranslationY() != f) {
+            e25Var = ((e) this.L).glassEngine;
+            e25Var.g();
+        }
+        super.setTranslationY(f);
     }
 }

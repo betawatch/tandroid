@@ -1,40 +1,64 @@
 // default package
 
-import android.graphics.Canvas;
-import android.graphics.Paint;
-import android.text.Layout;
-import android.text.Spanned;
-import android.text.style.LeadingMarginSpan;
+import java.util.Arrays;
+import java.util.List;
+import org.telegram.messenger.beta.R;
 
-/* compiled from: r8-map-id-f62e236920763c998eb624a0ee24bec0d616b5d14d253ce5ce80e1d3a8d76c43 */
+/* compiled from: r8-map-id-a1fbd2bd6d1f506293aad2a8b3024b9d8b92e90e827b38a0958e3a1a37fff2c9 */
 /* loaded from: classes2.dex */
-public final class t11 implements LeadingMarginSpan {
-    public final int a;
-    public final int b;
+public abstract class t11 {
+    public static final List a = Arrays.asList(new r11(), new m11(), new o11(), new q11(), new n11(), new p11());
 
-    public t11(int i, int i2) {
-        this.a = i;
-        this.b = i2;
+    public float a() {
+        return 0.85f;
     }
 
-    @Override // android.text.style.LeadingMarginSpan
-    public final void drawLeadingMargin(Canvas canvas, Paint paint, int i, int i2, int i3, int i4, int i5, CharSequence charSequence, int i6, int i7, boolean z, Layout layout) {
-        if (((Spanned) charSequence).getSpanStart(this) == i6) {
-            Paint.Style style = paint.getStyle();
-            int color = paint.getColor();
-            paint.setColor(-11491093);
-            paint.setStyle(Paint.Style.FILL);
-            if (layout != null) {
-                i5 -= layout.getLineForOffset(i6) != layout.getLineCount() + (-1) ? (int) layout.getSpacingAdd() : 0;
-            }
-            canvas.drawCircle((i2 * r0) + i, (i3 + i5) / 2.0f, this.b, paint);
-            paint.setColor(color);
-            paint.setStyle(style);
+    public int b() {
+        return -16777216;
+    }
+
+    public float c() {
+        return 0.25f;
+    }
+
+    public int d() {
+        return R.raw.photo_arrow;
+    }
+
+    public float e() {
+        return 1.0f;
+    }
+
+    public float f() {
+        return 0.4f;
+    }
+
+    public float g() {
+        return 1.0f;
+    }
+
+    public String h(int i) {
+        if (i == 0) {
+            return "blitWithMask";
         }
+        if (i == 1) {
+            return "compositeWithMask";
+        }
+        if (i != 2) {
+            return null;
+        }
+        return "brush";
     }
 
-    @Override // android.text.style.LeadingMarginSpan
-    public final int getLeadingMargin(boolean z) {
-        return (this.b << 1) + this.a;
+    public float i() {
+        return 1.0f;
+    }
+
+    public float j() {
+        return 0.15f;
+    }
+
+    public int k() {
+        return R.drawable.paint_radial_brush;
     }
 }

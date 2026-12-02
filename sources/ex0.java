@@ -1,27 +1,41 @@
 // default package
 
-import android.content.Context;
-import android.graphics.Point;
-import android.view.View;
-import org.telegram.tgnet.TLObject;
+import org.telegram.messenger.beta.R;
 
-/* compiled from: r8-map-id-f62e236920763c998eb624a0ee24bec0d616b5d14d253ce5ce80e1d3a8d76c43 */
+/* compiled from: r8-map-id-a1fbd2bd6d1f506293aad2a8b3024b9d8b92e90e827b38a0958e3a1a37fff2c9 */
 /* loaded from: classes3.dex */
-public final class ex0 extends kp0 {
-    public final /* synthetic */ ix0 s;
+public final class ex0 extends d6 {
+    public final /* synthetic */ byte a;
+    public final /* synthetic */ ux0 b;
 
-    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
-    public ex0(ix0 ix0Var, Context context, atb atbVar) {
-        super(context, atbVar);
-        this.s = ix0Var;
+    public /* synthetic */ ex0(ux0 ux0Var, byte b) {
+        this.a = b;
+        this.b = ux0Var;
     }
 
-    @Override // kp0, android.widget.FrameLayout, android.view.View
-    public final void onMeasure(int i, int i2) {
-        if (!this.s.f0 && gl.P1() && !gl.E && !gl.O1()) {
-            Point point = gl.q;
-            i = View.MeasureSpec.makeMeasureSpec((int) (Math.min(point.x, point.y) * 0.8f), TLObject.FLAG_30);
+    @Override // d6
+    public final void b(int i) {
+        byte b = this.a;
+        ux0 ux0Var = this.b;
+        switch (b) {
+            case 0:
+                if (i != -1) {
+                    if (i == R.id.menu_collapse_bot) {
+                        ux0Var.z0 = true;
+                        ux0Var.m(true);
+                        break;
+                    }
+                } else if (!ux0Var.E.A()) {
+                    ux0Var.v();
+                    break;
+                }
+                break;
+            default:
+                if (i == -1) {
+                    ux0Var.v();
+                    break;
+                }
+                break;
         }
-        super.onMeasure(i, i2);
     }
 }

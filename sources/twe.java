@@ -1,116 +1,100 @@
 // default package
 
-import android.app.ActionBar;
-import android.app.Activity;
-import android.app.Dialog;
-import android.content.DialogInterface;
-import android.os.Build;
-import android.view.KeyEvent;
-import android.view.View;
-import android.view.Window;
-import java.lang.reflect.Field;
-import java.lang.reflect.InvocationTargetException;
-import java.lang.reflect.Method;
-
-/* compiled from: r8-map-id-f62e236920763c998eb624a0ee24bec0d616b5d14d253ce5ce80e1d3a8d76c43 */
+/* compiled from: r8-map-id-a1fbd2bd6d1f506293aad2a8b3024b9d8b92e90e827b38a0958e3a1a37fff2c9 */
 /* loaded from: classes.dex */
-public abstract class twe {
-    public static boolean a = false;
-    public static Method b = null;
-    public static boolean c = false;
-    public static Field d;
+public final class twe extends lde {
+    private static final twe zzb;
+    private int zzd;
+    private String zze = "";
+    private String zzf = "";
+    private String zzg = "";
+    private int zzh;
+    private long zzi;
+    private long zzj;
+    private boolean zzk;
+    private int zzl;
+    private int zzm;
+    private long zzn;
 
-    /* JADX WARN: Removed duplicated region for block: B:55:0x00b7  */
-    /* JADX WARN: Removed duplicated region for block: B:62:? A[RETURN, SYNTHETIC] */
-    /*
-        Code decompiled incorrectly, please refer to instructions dump.
-    */
-    public static boolean a(q06 q06Var, View view, Window.Callback callback, KeyEvent keyEvent) {
-        DialogInterface.OnKeyListener onKeyListener;
-        Window window;
-        boolean z = false;
-        if (q06Var != null) {
-            if (Build.VERSION.SDK_INT >= 28) {
-                return q06Var.i(keyEvent);
-            }
-            if (callback instanceof Activity) {
-                Activity activity = (Activity) callback;
-                activity.onUserInteraction();
-                Window window2 = activity.getWindow();
-                if (window2.hasFeature(8)) {
-                    ActionBar actionBar = activity.getActionBar();
-                    if (keyEvent.getKeyCode() == 82 && actionBar != null) {
-                        if (!a) {
-                            try {
-                                b = actionBar.getClass().getMethod("onMenuKeyEvent", KeyEvent.class);
-                            } catch (NoSuchMethodException unused) {
-                            }
-                            a = true;
-                        }
-                        Method method = b;
-                        if (method != null) {
-                            try {
-                                Object invoke = method.invoke(actionBar, keyEvent);
-                                if (invoke != null) {
-                                    z = ((Boolean) invoke).booleanValue();
-                                }
-                            } catch (IllegalAccessException | InvocationTargetException unused2) {
-                            }
-                        }
-                        if (z) {
-                            return true;
-                        }
-                    }
-                }
-                if (window2.superDispatchKeyEvent(keyEvent)) {
-                    return true;
-                }
-                View decorView = window2.getDecorView();
-                if (pmc.c(decorView, keyEvent)) {
-                    return true;
-                }
-                return keyEvent.dispatch(activity, decorView != null ? decorView.getKeyDispatcherState() : null, activity);
-            }
-            if (callback instanceof Dialog) {
-                Dialog dialog = (Dialog) callback;
-                if (!c) {
-                    try {
-                        Field declaredField = Dialog.class.getDeclaredField("mOnKeyListener");
-                        d = declaredField;
-                        declaredField.setAccessible(true);
-                    } catch (NoSuchFieldException unused3) {
-                    }
-                    c = true;
-                }
-                Field field = d;
-                if (field != null) {
-                    try {
-                        onKeyListener = (DialogInterface.OnKeyListener) field.get(dialog);
-                    } catch (IllegalAccessException unused4) {
-                    }
-                    if (onKeyListener == null && onKeyListener.onKey(dialog, keyEvent.getKeyCode(), keyEvent)) {
-                        return true;
-                    }
-                    window = dialog.getWindow();
-                    if (!window.superDispatchKeyEvent(keyEvent)) {
-                        return true;
-                    }
-                    View decorView2 = window.getDecorView();
-                    if (pmc.c(decorView2, keyEvent)) {
-                        return true;
-                    }
-                    return keyEvent.dispatch(dialog, decorView2 != null ? decorView2.getKeyDispatcherState() : null, dialog);
-                }
-                onKeyListener = null;
-                if (onKeyListener == null) {
-                }
-                window = dialog.getWindow();
-                if (!window.superDispatchKeyEvent(keyEvent)) {
-                }
-            } else if ((view != null && pmc.c(view, keyEvent)) || q06Var.i(keyEvent)) {
-                return true;
-            }
+    static {
+        twe tweVar = new twe();
+        zzb = tweVar;
+        lde.k(twe.class, tweVar);
+    }
+
+    public static /* synthetic */ void n(twe tweVar, int i) {
+        tweVar.zzd |= 128;
+        tweVar.zzl = i;
+    }
+
+    public static /* synthetic */ void o(twe tweVar, int i) {
+        tweVar.zzd |= 256;
+        tweVar.zzm = i;
+    }
+
+    public static /* synthetic */ void p(twe tweVar, int i) {
+        tweVar.zzd |= 8;
+        tweVar.zzh = i;
+    }
+
+    public static /* synthetic */ void q(twe tweVar, long j) {
+        tweVar.zzd |= 16;
+        tweVar.zzi = j;
+    }
+
+    public static /* synthetic */ void r(twe tweVar, long j) {
+        tweVar.zzd |= 32;
+        tweVar.zzj = j;
+    }
+
+    public static /* synthetic */ void s(twe tweVar) {
+        tweVar.zzd |= 512;
+        tweVar.zzn = 772604006L;
+    }
+
+    public static /* synthetic */ void t(twe tweVar, String str) {
+        str.getClass();
+        tweVar.zzd |= 4;
+        tweVar.zzg = str;
+    }
+
+    public static /* synthetic */ void u(twe tweVar) {
+        tweVar.zzd |= 64;
+        tweVar.zzk = false;
+    }
+
+    public static /* synthetic */ void v(twe tweVar) {
+        tweVar.zzd |= 1;
+        tweVar.zze = "8.0.0";
+    }
+
+    public static /* synthetic */ void w(twe tweVar, String str) {
+        tweVar.zzd |= 2;
+        tweVar.zzf = str;
+    }
+
+    public static iwe x() {
+        return (iwe) zzb.f();
+    }
+
+    @Override // lde
+    public final Object d(int i) {
+        int i2 = i - 1;
+        if (i2 == 0) {
+            return (byte) 1;
         }
-        return false;
+        if (i2 == 2) {
+            return new dme(zzb, "\u0004\n\u0000\u0001\u0001\n\n\u0000\u0000\u0000\u0001ဈ\u0000\u0002ဈ\u0002\u0003င\u0003\u0004ဂ\u0004\u0005ဈ\u0001\u0006ဂ\u0005\u0007ဇ\u0006\bင\u0007\tင\b\nဂ\t", new Object[]{"zzd", "zze", "zzg", "zzh", "zzi", "zzf", "zzj", "zzk", "zzl", "zzm", "zzn"});
+        }
+        if (i2 == 3) {
+            return new twe();
+        }
+        if (i2 == 4) {
+            return new iwe(zzb);
+        }
+        if (i2 == 5) {
+            return zzb;
+        }
+        throw null;
     }
 }

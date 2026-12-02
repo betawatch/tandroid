@@ -1,33 +1,62 @@
 // default package
 
-import org.telegram.tgnet.TLRPC;
+import android.animation.ValueAnimator;
+import android.widget.FrameLayout;
 
-/* compiled from: r8-map-id-f62e236920763c998eb624a0ee24bec0d616b5d14d253ce5ce80e1d3a8d76c43 */
+/* compiled from: r8-map-id-a1fbd2bd6d1f506293aad2a8b3024b9d8b92e90e827b38a0958e3a1a37fff2c9 */
 /* loaded from: classes2.dex */
-public final /* synthetic */ class jf2 implements tvb {
-    public final /* synthetic */ byte a;
-    public final /* synthetic */ kf2 b;
+public abstract class jf2 extends FrameLayout {
+    public voc a;
+    public float b;
+    public boolean c;
+    public float d;
+    public ValueAnimator e;
 
-    public /* synthetic */ jf2(kf2 kf2Var, byte b) {
-        this.a = b;
-        this.b = kf2Var;
+    public abstract void a(boolean z);
+
+    public final void b(boolean z) {
+        this.c = z;
+        ValueAnimator valueAnimator = this.e;
+        if (valueAnimator != null) {
+            this.e = null;
+            valueAnimator.cancel();
+        }
+        if (z) {
+            setVisibility(0);
+        }
+        ValueAnimator ofFloat = ValueAnimator.ofFloat(this.d, z ? 1.0f : 0.0f);
+        this.e = ofFloat;
+        ofFloat.addUpdateListener(new gt1(this, (byte) 11));
+        this.e.setInterpolator(j63.h);
+        this.e.setDuration(320L);
+        this.e.addListener(new y7((byte) 19, (Object) this, z));
+        this.e.start();
     }
 
-    @Override // tvb
-    public final void a(TLRPC.WallPaper wallPaper) {
-        byte b = this.a;
-        kf2 kf2Var = this.b;
-        switch (b) {
-            case 0:
-                rf2 rf2Var = kf2Var.a;
-                rf2Var.N1.d();
-                rf2Var.dismiss();
-                break;
-            default:
-                rf2 rf2Var2 = kf2Var.a;
-                rf2Var2.N1.d();
-                rf2Var2.dismiss();
-                break;
+    public int getCurrentHeight() {
+        return (int) (getMeasuredHeight() * this.b);
+    }
+
+    @Override // android.view.View
+    public final boolean isShown() {
+        return this.c;
+    }
+
+    public void setShown(float f) {
+        this.b = f;
+        voc vocVar = this.a;
+        if (vocVar != null) {
+            vocVar.setPivotX(vocVar.getWidth() / 2.0f);
+            this.a.setPivotY(0.0f);
+            this.a.setScaleX(ol.S1(0.8f, 1.0f, f));
+            this.a.setScaleY(ol.S1(0.8f, 1.0f, f));
         }
+        setAlpha(f);
+        invalidate();
+    }
+
+    public void setTabs(voc vocVar) {
+        this.a = vocVar;
+        addView(vocVar, tye.c(-1.0f, -1));
     }
 }

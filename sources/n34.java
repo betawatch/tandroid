@@ -1,35 +1,78 @@
 // default package
 
-import android.content.Context;
+import android.os.Handler;
+import android.view.MotionEvent;
 import android.view.View;
-import org.telegram.tgnet.TLObject;
 
-/* compiled from: r8-map-id-f62e236920763c998eb624a0ee24bec0d616b5d14d253ce5ce80e1d3a8d76c43 */
+/* compiled from: r8-map-id-a1fbd2bd6d1f506293aad2a8b3024b9d8b92e90e827b38a0958e3a1a37fff2c9 */
 /* loaded from: classes2.dex */
-public final class n34 extends y7b {
-    public final /* synthetic */ byte P;
+public final class n34 implements View.OnTouchListener {
+    public final /* synthetic */ byte a;
+    public final /* synthetic */ Object b;
 
-    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
-    public /* synthetic */ n34(Context context, boolean z, atb atbVar, byte b) {
-        super(atbVar, context, z);
-        this.P = b;
+    public /* synthetic */ n34(Object obj, byte b) {
+        this.a = b;
+        this.b = obj;
     }
 
-    @Override // android.widget.FrameLayout, android.view.View
-    public final void onMeasure(int i, int i2) {
-        switch (this.P) {
+    @Override // android.view.View.OnTouchListener
+    public final boolean onTouch(View view, MotionEvent motionEvent) {
+        byte b = this.a;
+        Object obj = this.b;
+        switch (b) {
             case 0:
-                super.onMeasure(i, View.MeasureSpec.makeMeasureSpec(gl.M(82.0f), TLObject.FLAG_30));
+                r44 r44Var = ((r34) obj).G;
+                if (motionEvent.getAction() != 0) {
+                    if (motionEvent.getAction() == 1 || motionEvent.getAction() == 3) {
+                        r44Var.f = false;
+                        break;
+                    }
+                } else {
+                    r44Var.f = true;
+                    break;
+                }
                 break;
             case 1:
-                super.onMeasure(i, View.MeasureSpec.makeMeasureSpec(gl.M(82.0f), TLObject.FLAG_30));
+                r44 r44Var2 = ((f44) obj).H;
+                if (motionEvent.getAction() != 0) {
+                    if (motionEvent.getAction() == 1 || motionEvent.getAction() == 3) {
+                        r44Var2.f = false;
+                        break;
+                    }
+                } else {
+                    r44Var2.f = true;
+                    break;
+                }
                 break;
             case 2:
-                super.onMeasure(i, View.MeasureSpec.makeMeasureSpec(gl.M(82.0f), TLObject.FLAG_30));
+                r44 r44Var3 = ((m44) obj).R;
+                if (motionEvent.getAction() != 0) {
+                    if (motionEvent.getAction() == 1 || motionEvent.getAction() == 3) {
+                        r44Var3.f = false;
+                        break;
+                    }
+                } else {
+                    r44Var3.f = true;
+                    break;
+                }
                 break;
             default:
-                super.onMeasure(i, View.MeasureSpec.makeMeasureSpec(gl.M(82.0f), TLObject.FLAG_30));
+                qb6 qb6Var = (qb6) obj;
+                ob6 ob6Var = qb6Var.H;
+                Handler handler = qb6Var.L;
+                zp zpVar = qb6Var.P;
+                int action = motionEvent.getAction();
+                int x = (int) motionEvent.getX();
+                int y = (int) motionEvent.getY();
+                if (action == 0 && zpVar != null && zpVar.isShowing() && x >= 0 && x < zpVar.getWidth() && y >= 0 && y < zpVar.getHeight()) {
+                    handler.postDelayed(ob6Var, 250L);
+                    break;
+                } else if (action == 1) {
+                    handler.removeCallbacks(ob6Var);
+                    break;
+                }
                 break;
         }
+        return false;
     }
 }

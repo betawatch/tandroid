@@ -1,61 +1,20 @@
 // default package
 
-import android.view.View;
-import org.telegram.tgnet.TLRPC;
-import org.telegram.tgnet.tl.TL_stars;
+import android.content.Context;
 
-/* compiled from: r8-map-id-f62e236920763c998eb624a0ee24bec0d616b5d14d253ce5ce80e1d3a8d76c43 */
-/* loaded from: classes2.dex */
-public final /* synthetic */ class nh1 implements qhc {
-    public final /* synthetic */ ki1 a;
-    public final /* synthetic */ int b;
-    public final /* synthetic */ View c;
+/* compiled from: r8-map-id-a1fbd2bd6d1f506293aad2a8b3024b9d8b92e90e827b38a0958e3a1a37fff2c9 */
+/* loaded from: classes3.dex */
+public final class nh1 extends gj5 {
+    public final na6 r;
 
-    public /* synthetic */ nh1(ki1 ki1Var, int i, View view) {
-        this.a = ki1Var;
-        this.b = i;
-        this.c = view;
-    }
-
-    @Override // qhc
-    public final void a(Object obj, Object obj2, Object obj3) {
-        Long l = (Long) obj;
-        Integer num = (Integer) obj2;
-        TL_stars.TL_starGiftUnique tL_starGiftUnique = (TL_stars.TL_starGiftUnique) obj3;
-        ki1 ki1Var = this.a;
-        int i = ki1Var.V;
-        int i2 = this.b;
-        if (i2 == i) {
-            ki1Var.n = l.longValue();
-            ki1Var.h1(true);
-        } else if (i2 == ki1Var.d0) {
-            ki1Var.x = l.longValue();
-            ki1Var.i1();
-        } else if (i2 == ki1Var.g0) {
-            if (l.longValue() == 0) {
-                ki1Var.E = null;
-            } else if (tL_starGiftUnique != null) {
-                TLRPC.TL_emojiStatusCollectible p0 = fg7.p0(tL_starGiftUnique);
-                if (num != null) {
-                    p0.flags |= 1;
-                    p0.until = num.intValue();
-                }
-                ki1Var.E = p0;
-                ki1Var.s = -1;
-                ki1Var.x = 0L;
-            } else {
-                TLRPC.TL_emojiStatus tL_emojiStatus = new TLRPC.TL_emojiStatus();
-                tL_emojiStatus.document_id = l.longValue();
-                if (num != null) {
-                    tL_emojiStatus.flags |= 1;
-                    tL_emojiStatus.until = num.intValue();
-                }
-                ki1Var.E = tL_emojiStatus;
-            }
-            ki1Var.i1();
-        }
-        ki1Var.e1(true);
-        ((yh1) this.c).c(l.longValue(), tL_starGiftUnique != null, true);
-        ki1Var.g1(true);
+    public nh1(Context context, stb stbVar) {
+        super(context, stbVar);
+        na6 na6Var = new na6(context, stbVar);
+        this.r = na6Var;
+        na6Var.setTextSize(1, 14.0f);
+        vub.X(na6Var, xtb.z6, stbVar);
+        vub.G(na6Var, xtb.L6, stbVar);
+        na6Var.setPadding(ol.M(4.0f), 0, ol.M(4.0f), 0);
+        addView(na6Var, tye.d(-2, -2.0f, (pf6.a0 ? 3 : 5) | 48, 10.0f, 14.0f, 10.0f, 0.0f));
     }
 }

@@ -1,39 +1,23 @@
 // default package
 
-import android.content.Intent;
-import android.net.Uri;
-import org.telegram.messenger.a;
-import org.telegram.ui.SessionsActivity;
+/* compiled from: r8-map-id-a1fbd2bd6d1f506293aad2a8b3024b9d8b92e90e827b38a0958e3a1a37fff2c9 */
+/* loaded from: classes.dex */
+public interface pfa {
+    void a(iea ieaVar, int i);
 
-/* compiled from: r8-map-id-f62e236920763c998eb624a0ee24bec0d616b5d14d253ce5ce80e1d3a8d76c43 */
-/* loaded from: classes2.dex */
-public final /* synthetic */ class pfa implements ed {
-    public final /* synthetic */ byte a;
-    public final /* synthetic */ SessionsActivity b;
+    void b(iea ieaVar);
 
-    public /* synthetic */ pfa(SessionsActivity sessionsActivity, byte b) {
-        this.a = b;
-        this.b = sessionsActivity;
-    }
+    void c(iea ieaVar, int i);
 
-    @Override // ed
-    public final void r(hd hdVar, int i) {
-        byte b = this.a;
-        SessionsActivity sessionsActivity = this.b;
-        switch (b) {
-            case 0:
-                try {
-                    Intent intent = new Intent("android.settings.APPLICATION_DETAILS_SETTINGS");
-                    intent.setData(Uri.parse("package:" + a.b.getPackageName()));
-                    sessionsActivity.getParentActivity().startActivity(intent);
-                    break;
-                } catch (Exception e) {
-                    zd4.g(e, true);
-                    return;
-                }
-            default:
-                sessionsActivity.j0();
-                break;
-        }
-    }
+    void d(iea ieaVar);
+
+    void f(iea ieaVar, boolean z);
+
+    void j(iea ieaVar, int i);
+
+    void k(iea ieaVar, int i);
+
+    void m(iea ieaVar, String str);
+
+    void o(iea ieaVar, String str);
 }

@@ -1,19 +1,19 @@
 package com.google.android.recaptcha.internal;
 
-/* compiled from: r8-map-id-f62e236920763c998eb624a0ee24bec0d616b5d14d253ce5ce80e1d3a8d76c43 */
+/* compiled from: r8-map-id-a1fbd2bd6d1f506293aad2a8b3024b9d8b92e90e827b38a0958e3a1a37fff2c9 */
 /* loaded from: classes.dex */
 public final class zzsm extends zzrw {
     final zzsl zza;
 
     public zzsm(zzts zztsVar, Object obj, zzts zztsVar2, zzsl zzslVar, Class cls) {
         if (zztsVar == null) {
-            te6.i("Null containingTypeDefaultInstance");
+            of6.i("Null containingTypeDefaultInstance");
             throw null;
         }
         if (zzslVar.zzb != zzvg.zzk) {
             this.zza = zzslVar;
         } else {
-            te6.i("Null messageDefaultInstance");
+            of6.i("Null messageDefaultInstance");
             throw null;
         }
     }

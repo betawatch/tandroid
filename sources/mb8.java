@@ -1,43 +1,89 @@
 // default package
 
-/* compiled from: r8-map-id-f62e236920763c998eb624a0ee24bec0d616b5d14d253ce5ce80e1d3a8d76c43 */
-/* loaded from: classes2.dex */
-public final class mb8 {
-    public final float a;
-    public final float b;
-    public final float c;
-    public final float d;
-    public final float e;
-    public final float f;
-    public final float g;
-    public final float h;
-    public final float i;
+import android.content.Context;
+import android.graphics.Paint;
+import android.graphics.PorterDuff;
+import android.graphics.PorterDuffColorFilter;
+import android.graphics.RectF;
+import android.graphics.drawable.ColorDrawable;
+import android.graphics.drawable.Drawable;
+import org.telegram.messenger.beta.R;
 
-    public mb8(float f, float f2, float f3, float f4, float f5, float f6, float f7, float f8, float f9) {
-        this.a = f;
-        this.b = f4;
-        this.c = f7;
-        this.d = f2;
-        this.e = f5;
-        this.f = f8;
-        this.g = f3;
-        this.h = f6;
-        this.i = f9;
+/* compiled from: r8-map-id-a1fbd2bd6d1f506293aad2a8b3024b9d8b92e90e827b38a0958e3a1a37fff2c9 */
+/* loaded from: classes3.dex */
+public final class mb8 {
+    public final Paint a;
+    public final Paint b;
+    public final Paint c;
+    public final Drawable d;
+    public final Drawable e;
+    public final ColorDrawable f;
+    public final qp g = new qp((byte) 1);
+    public final RectF h = new RectF();
+    public final RectF i = new RectF();
+    public final RectF j = new RectF();
+    public final RectF k = new RectF();
+    public final Paint l = new Paint();
+    public final Drawable m;
+    public final Drawable n;
+    public final Drawable o;
+    public final Drawable p;
+    public final Drawable q;
+    public final Drawable r;
+    public final Drawable s;
+    public final l79 t;
+    public final l79 u;
+
+    public mb8(Context context) {
+        this.m = context.getDrawable(R.drawable.media_share);
+        this.o = context.getDrawable(R.drawable.media_like);
+        this.n = context.getDrawable(R.drawable.media_repost);
+        Drawable drawable = context.getDrawable(R.drawable.media_like_active);
+        this.p = drawable;
+        drawable.setColorFilter(new PorterDuffColorFilter(-53704, PorterDuff.Mode.MULTIPLY));
+        this.q = context.getDrawable(R.drawable.media_more);
+        this.r = context.getDrawable(R.drawable.menu_stream_pip);
+        this.s = context.getDrawable(R.drawable.msg_delete);
+        this.u = new l79(R.raw.media_mute_unmute, ol.M(28.0f), ol.M(28.0f), true, null);
+        l79 l79Var = new l79(R.raw.media_mute_unmute, ol.M(28.0f), ol.M(28.0f), true, null);
+        this.t = l79Var;
+        l79Var.I(20, false, true);
+        l79Var.stop();
+        Paint paint = new Paint(1);
+        this.a = paint;
+        paint.setColor(1442840575);
+        Paint paint2 = new Paint(1);
+        this.b = paint2;
+        paint2.setColor(-1);
+        int o = lo2.o(-16777216, es7.m1);
+        this.d = context.getDrawable(R.drawable.shadow_story_top);
+        this.e = context.getDrawable(R.drawable.shadow_story_bottom);
+        Paint paint3 = new Paint();
+        this.c = paint3;
+        paint3.setColor(o);
+        this.f = new ColorDrawable(lo2.f(0.1f, -16777216, -1));
     }
 
-    public static mb8 a(float f, float f2, float f3, float f4, float f5, float f6, float f7, float f8) {
-        float f9 = ((f - f3) + f5) - f7;
-        float f10 = ((f2 - f4) + f6) - f8;
-        if (f9 == 0.0f && f10 == 0.0f) {
-            return new mb8(f3 - f, f5 - f3, f, f4 - f2, f6 - f4, f2, 0.0f, 0.0f, 1.0f);
+    public final void a(boolean z, boolean z2) {
+        l79 l79Var = this.u;
+        if (!z2) {
+            l79Var.I(z ? 20 : 0, false, false);
+            l79Var.K(z ? 20 : 0);
+            return;
         }
-        float f11 = f3 - f5;
-        float f12 = f7 - f5;
-        float f13 = f4 - f6;
-        float f14 = f8 - f6;
-        float f15 = (f11 * f14) - (f12 * f13);
-        float c = m00.c(f12, f10, f14 * f9, f15);
-        float c2 = m00.c(f9, f13, f11 * f10, f15);
-        return new mb8((c * f3) + (f3 - f), (c2 * f7) + (f7 - f), f, (c * f4) + (f4 - f2), (c2 * f8) + (f8 - f2), f2, c, c2, 1.0f);
+        if (z) {
+            if (l79Var.b0 > 20) {
+                l79Var.I(0, false, false);
+            }
+            l79Var.K(20);
+            l79Var.start();
+            return;
+        }
+        int i = l79Var.b0;
+        if (i == 0 || i >= 43) {
+            return;
+        }
+        l79Var.K(43);
+        l79Var.start();
     }
 }

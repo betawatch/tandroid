@@ -1,51 +1,53 @@
 // default package
 
-import android.app.Activity;
-import android.graphics.drawable.Drawable;
-import android.text.TextUtils;
-import android.view.View;
-import android.widget.FrameLayout;
-import android.widget.TextView;
-import org.telegram.tgnet.TLObject;
+import java.lang.reflect.InvocationTargetException;
+import java.lang.reflect.Method;
+import java.util.ArrayList;
+import java.util.HashMap;
+import java.util.List;
+import java.util.Map;
 
-/* compiled from: r8-map-id-f62e236920763c998eb624a0ee24bec0d616b5d14d253ce5ce80e1d3a8d76c43 */
-/* loaded from: classes2.dex */
-public final class ak2 extends FrameLayout {
-    public final View a;
-    public final TextView b;
+/* compiled from: r8-map-id-a1fbd2bd6d1f506293aad2a8b3024b9d8b92e90e827b38a0958e3a1a37fff2c9 */
+/* loaded from: classes.dex */
+public final class ak2 {
+    public final HashMap a = new HashMap();
+    public final HashMap b;
 
-    public ak2(Activity activity) {
-        super(activity);
-        View view = new View(activity);
-        this.a = view;
-        int M = gl.M(4.0f);
-        int i = etb.Fi;
-        int w0 = etb.w0(null, i, false);
-        int i2 = etb.Hi;
-        int w02 = etb.w0(null, i2, false);
-        Drawable i0 = etb.i0(M, M, M, M, w0, w02, w02);
-        ytb M2 = cub.M(i);
-        ytb M3 = cub.M(i2);
-        view.setBackground(i0);
-        cub.j(view, i0, M2, M3, null);
-        addView(view, vxe.d(-1, -1.0f, 0, 16.0f, 16.0f, 16.0f, 16.0f));
-        TextView textView = new TextView(activity);
-        this.b = textView;
-        textView.setLines(1);
-        textView.setSingleLine(true);
-        textView.setGravity(1);
-        textView.setEllipsize(TextUtils.TruncateAt.END);
-        textView.setGravity(17);
-        nf4.x(textView, etb.Ji, null, 1, 14.0f);
-        addView(textView, vxe.e(-2, -2, 17));
+    public ak2(HashMap hashMap) {
+        this.b = hashMap;
+        for (Map.Entry entry : hashMap.entrySet()) {
+            v66 v66Var = (v66) entry.getValue();
+            List list = (List) this.a.get(v66Var);
+            if (list == null) {
+                list = new ArrayList();
+                this.a.put(v66Var, list);
+            }
+            list.add((bk2) entry.getKey());
+        }
     }
 
-    @Override // android.widget.FrameLayout, android.view.View
-    public final void onMeasure(int i, int i2) {
-        super.onMeasure(i, View.MeasureSpec.makeMeasureSpec(gl.M(80.0f), TLObject.FLAG_30));
-    }
-
-    public void setText(CharSequence charSequence) {
-        this.b.setText(charSequence);
+    public static void a(List list, f76 f76Var, v66 v66Var, Object obj) {
+        if (list != null) {
+            for (int size = list.size() - 1; size >= 0; size--) {
+                bk2 bk2Var = (bk2) list.get(size);
+                Method method = bk2Var.b;
+                try {
+                    byte b = bk2Var.a;
+                    if (b == 0) {
+                        method.invoke(obj, null);
+                    } else if (b == 1) {
+                        method.invoke(obj, f76Var);
+                    } else if (b == 2) {
+                        method.invoke(obj, f76Var, v66Var);
+                    }
+                } catch (IllegalAccessException e) {
+                    knb.h(e);
+                    return;
+                } catch (InvocationTargetException e2) {
+                    rkc.f("Failed to call observer method", e2.getCause());
+                    return;
+                }
+            }
+        }
     }
 }

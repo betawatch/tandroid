@@ -1,43 +1,43 @@
 package com.google.android.recaptcha.internal;
 
-/* compiled from: r8-map-id-f62e236920763c998eb624a0ee24bec0d616b5d14d253ce5ce80e1d3a8d76c43 */
+/* compiled from: r8-map-id-a1fbd2bd6d1f506293aad2a8b3024b9d8b92e90e827b38a0958e3a1a37fff2c9 */
 /* loaded from: classes.dex */
-final class zzft extends blb implements st4 {
+final class zzft extends ulb implements mu4 {
     int zza;
     final /* synthetic */ long zzb;
     final /* synthetic */ zzgb zzc;
 
     /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
-    public zzft(long j, zzgb zzgbVar, dy2 dy2Var) {
-        super(1, dy2Var);
+    public zzft(long j, zzgb zzgbVar, wy2 wy2Var) {
+        super(1, wy2Var);
         this.zzb = j;
         this.zzc = zzgbVar;
     }
 
-    @Override // ag0
-    public final dy2 create(dy2 dy2Var) {
-        return new zzft(this.zzb, this.zzc, dy2Var);
+    @Override // ng0
+    public final wy2 create(wy2 wy2Var) {
+        return new zzft(this.zzb, this.zzc, wy2Var);
     }
 
-    @Override // st4
+    @Override // mu4
     public final /* bridge */ /* synthetic */ Object invoke(Object obj) {
-        return ((zzft) create((dy2) obj)).invokeSuspend(lec.a);
+        return ((zzft) create((wy2) obj)).invokeSuspend(gfc.a);
     }
 
-    @Override // ag0
+    @Override // ng0
     public final Object invokeSuspend(Object obj) {
         int i = this.zza;
-        m3f.b(obj);
+        k4f.b(obj);
         if (i == 0) {
             long j = this.zzb;
             zzfs zzfsVar = new zzfs(this.zzc, null);
             this.zza = 1;
-            Object a = d6f.a(j, zzfsVar, this);
-            zy2 zy2Var = zy2.a;
-            if (a == zy2Var) {
-                return zy2Var;
+            Object a = c7f.a(j, zzfsVar, this);
+            sz2 sz2Var = sz2.a;
+            if (a == sz2Var) {
+                return sz2Var;
             }
         }
-        return lec.a;
+        return gfc.a;
     }
 }

@@ -1,81 +1,33 @@
 // default package
 
-import sun.misc.Unsafe;
+import android.graphics.Bitmap;
+import android.graphics.Canvas;
+import android.graphics.ComposeShader;
+import android.graphics.Paint;
+import android.graphics.PorterDuff;
+import android.graphics.Shader;
 
-/* compiled from: r8-map-id-f62e236920763c998eb624a0ee24bec0d616b5d14d253ce5ce80e1d3a8d76c43 */
-/* loaded from: classes.dex */
-public abstract class qs2 {
-    public static final /* synthetic */ long a;
-    public static final /* synthetic */ long b;
-    public static final /* synthetic */ int c = 0;
-    private volatile /* synthetic */ Object _next$volatile;
-    private volatile /* synthetic */ Object _prev$volatile;
+/* compiled from: r8-map-id-a1fbd2bd6d1f506293aad2a8b3024b9d8b92e90e827b38a0958e3a1a37fff2c9 */
+/* loaded from: classes3.dex */
+public final class qs2 extends ps2 {
+    public final dia d;
 
-    static {
-        Unsafe unsafe = dx.a;
-        a = unsafe.objectFieldOffset(qs2.class.getDeclaredField("_next$volatile"));
-        b = unsafe.objectFieldOffset(qs2.class.getDeclaredField("_prev$volatile"));
+    public qs2() {
+        super((byte) 0);
+        this.d = new dia(Shader.TileMode.CLAMP);
     }
 
-    public qs2(c4a c4aVar) {
-        this._prev$volatile = c4aVar;
-    }
-
-    public final void b() {
-        dx.a.putObjectVolatile(this, b, (Object) null);
-    }
-
-    public final qs2 c() {
-        Object objectVolatile = dx.a.getObjectVolatile(this, a);
-        if (objectVolatile == af3.a) {
-            return null;
+    @Override // f2d
+    public final void F(Canvas canvas, t1d t1dVar) {
+        Paint paint = (Paint) this.a;
+        boolean f = f(t1dVar.c(), t1dVar);
+        Bitmap a = t1dVar.a();
+        dia diaVar = this.d;
+        boolean c = f | diaVar.c(a);
+        diaVar.d.setLocalMatrix(t1dVar.c);
+        if (c || paint.getShader() == null) {
+            paint.setShader(new ComposeShader(diaVar.d, ((dia) this.b).d, PorterDuff.Mode.SRC_OVER));
         }
-        return (qs2) objectVolatile;
-    }
-
-    public abstract boolean d();
-
-    public final void e() {
-        qs2 qs2Var;
-        Unsafe unsafe;
-        if (c() == null) {
-            return;
-        }
-        while (true) {
-            Unsafe unsafe2 = dx.a;
-            long j = b;
-            qs2 qs2Var2 = (qs2) unsafe2.getObjectVolatile(this, j);
-            while (qs2Var2 != null && qs2Var2.d()) {
-                qs2Var2 = (qs2) dx.a.getObjectVolatile(qs2Var2, j);
-            }
-            qs2 c2 = c();
-            c2.getClass();
-            do {
-                qs2Var = c2;
-                if (!qs2Var.d()) {
-                    break;
-                } else {
-                    c2 = qs2Var.c();
-                }
-            } while (c2 != null);
-            while (true) {
-                Object objectVolatile = dx.a.getObjectVolatile(qs2Var, j);
-                qs2 qs2Var3 = ((qs2) objectVolatile) == null ? null : qs2Var2;
-                do {
-                    unsafe = dx.a;
-                    if (unsafe.compareAndSwapObject(qs2Var, b, objectVolatile, qs2Var3)) {
-                        break;
-                    }
-                } while (unsafe.getObjectVolatile(qs2Var, j) == objectVolatile);
-            }
-            if (qs2Var2 != null) {
-                unsafe.putObjectVolatile(qs2Var2, a, qs2Var);
-            }
-            if (!qs2Var.d() || qs2Var.c() == null) {
-                if (qs2Var2 == null || !qs2Var2.d()) {
-                    return;
-                }
-            }
-        }
+        c(canvas, t1dVar);
     }
 }

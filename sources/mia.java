@@ -1,116 +1,177 @@
 // default package
 
-import android.animation.ValueAnimator;
-import android.content.Context;
-import android.graphics.Canvas;
-import android.view.accessibility.AccessibilityNodeInfo;
-import android.widget.Button;
-import android.widget.FrameLayout;
-
-/* compiled from: r8-map-id-f62e236920763c998eb624a0ee24bec0d616b5d14d253ce5ce80e1d3a8d76c43 */
+/* compiled from: r8-map-id-a1fbd2bd6d1f506293aad2a8b3024b9d8b92e90e827b38a0958e3a1a37fff2c9 */
 /* loaded from: classes2.dex */
-public final class mia extends FrameLayout {
-    public final /* synthetic */ byte a;
-    public final /* synthetic */ jja b;
+public final class mia extends pia {
+    public final /* synthetic */ byte f;
+    public final /* synthetic */ qia g;
 
     /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
-    public /* synthetic */ mia(jja jjaVar, Context context, byte b) {
-        super(context);
-        this.a = b;
-        this.b = jjaVar;
+    public /* synthetic */ mia(qia qiaVar, byte b, boolean z) {
+        super(0);
+        this.f = b;
+        this.g = qiaVar;
     }
 
-    @Override // android.view.ViewGroup, android.view.View
-    public final void dispatchDraw(Canvas canvas) {
-        switch (this.a) {
+    @Override // pia
+    public final void a() {
+        byte b = this.f;
+        qia qiaVar = this.g;
+        switch (b) {
             case 0:
-                jja jjaVar = this.b;
-                ul0 ul0Var = jjaVar.N2;
-                ul0Var.setBounds(0, (int) jjaVar.l2, getMeasuredWidth(), getMeasuredHeight());
-                ul0Var.draw(canvas);
-                canvas.save();
-                canvas.clipRect(0.0f, jjaVar.l2, getMeasuredWidth(), getMeasuredHeight());
-                super.dispatchDraw(canvas);
-                canvas.restore();
+                hia hiaVar = qiaVar.h;
+                double atan2 = Math.atan2(hiaVar.c - hiaVar.j, hiaVar.b - hiaVar.i) + 3.141592653589793d;
+                hia hiaVar2 = qiaVar.h;
+                double d = hiaVar2.k / 5.5f;
+                float cos = hiaVar2.b + ((float) (Math.cos(atan2) * d));
+                float sin = qiaVar.h.c + ((float) (Math.sin(atan2) * d));
+                this.d = cos;
+                this.e = sin;
                 break;
-            default:
-                super.dispatchDraw(canvas);
-                break;
-        }
-    }
-
-    @Override // android.view.View
-    public final void onDraw(Canvas canvas) {
-        switch (this.a) {
-            case 0:
-                jja jjaVar = this.b;
-                mia miaVar = jjaVar.i1;
-                float f = jjaVar.m2;
-                if (f != 0.0f && f != miaVar.getTop() + jjaVar.m2) {
-                    ValueAnimator valueAnimator = jjaVar.n2;
-                    if (valueAnimator != null) {
-                        valueAnimator.cancel();
-                    }
-                    float top = jjaVar.m2 - (miaVar.getTop() + jjaVar.l2);
-                    jjaVar.l2 = top;
-                    ValueAnimator ofFloat = ValueAnimator.ofFloat(top, 0.0f);
-                    jjaVar.n2 = ofFloat;
-                    ofFloat.addUpdateListener(new x79(this, (byte) 29));
-                    jjaVar.n2.setInterpolator(q53.f);
-                    jjaVar.n2.setDuration(200L);
-                    jjaVar.n2.start();
-                    jjaVar.m2 = 0.0f;
-                }
-                jjaVar.J1[1].setTranslationY((-(miaVar.getMeasuredHeight() - gl.M(48.0f))) + jjaVar.l2 + jjaVar.k2 + ((1.0f - getAlpha()) * (miaVar.getMeasuredHeight() - gl.M(48.0f))));
-                break;
-            default:
-                super.onDraw(canvas);
-                break;
-        }
-    }
-
-    @Override // android.view.View
-    public final void onInitializeAccessibilityNodeInfo(AccessibilityNodeInfo accessibilityNodeInfo) {
-        switch (this.a) {
             case 1:
-                super.onInitializeAccessibilityNodeInfo(accessibilityNodeInfo);
-                accessibilityNodeInfo.setText(ue6.G(this.b.L1.m(), "AccDescrShareInChats", new Object[0]));
-                accessibilityNodeInfo.setClassName(Button.class.getName());
-                accessibilityNodeInfo.setLongClickable(true);
-                accessibilityNodeInfo.setClickable(true);
+                hia hiaVar3 = qiaVar.h;
+                float f = hiaVar3.b + hiaVar3.d;
+                float f2 = hiaVar3.c;
+                this.d = f;
+                this.e = f2;
+                break;
+            case 2:
+                hia hiaVar4 = qiaVar.h;
+                float min = Math.min(hiaVar4.d, hiaVar4.e);
+                hia hiaVar5 = qiaVar.h;
+                float f3 = (0.95105654f * min) + hiaVar5.b;
+                float f4 = ((-0.309017f) * min) + hiaVar5.c;
+                this.d = f3;
+                this.e = f4;
+                break;
+            case 3:
+                hia hiaVar6 = qiaVar.h;
+                float f5 = hiaVar6.b;
+                float abs = hiaVar6.c - Math.abs(hiaVar6.e);
+                this.d = f5;
+                this.e = abs;
+                break;
+            case 4:
+                hia hiaVar7 = qiaVar.h;
+                float f6 = hiaVar7.i;
+                float f7 = hiaVar7.j;
+                hiaVar7.i = f6;
+                hiaVar7.j = f7;
+                this.d = f6;
+                this.e = f7;
                 break;
             default:
-                super.onInitializeAccessibilityNodeInfo(accessibilityNodeInfo);
+                hia hiaVar8 = qiaVar.h;
+                this.d = hiaVar8.b;
+                this.e = hiaVar8.c;
                 break;
         }
     }
 
-    @Override // android.view.View
-    public final void setAlpha(float f) {
-        switch (this.a) {
+    @Override // pia
+    public final void b(float f, float f2) {
+        byte b = this.f;
+        int i = 0;
+        qia qiaVar = this.g;
+        switch (b) {
             case 0:
-                super.setAlpha(f);
-                invalidate();
-                break;
-            default:
-                super.setAlpha(f);
-                break;
-        }
-    }
-
-    @Override // android.view.View
-    public final void setVisibility(int i) {
-        switch (this.a) {
-            case 0:
-                super.setVisibility(i);
-                if (i != 0) {
-                    this.b.J1[1].setTranslationY(0.0f);
-                    break;
+                hia hiaVar = qiaVar.h;
+                double atan2 = Math.atan2(hiaVar.c - hiaVar.j, hiaVar.b - hiaVar.i) + 1.5707963267948966d;
+                hia hiaVar2 = qiaVar.h;
+                float a = (yze.a(hiaVar2.b, hiaVar2.c, hiaVar2.i, hiaVar2.j) * 5.5f) / 2.0f;
+                hia hiaVar3 = qiaVar.h;
+                float f3 = hiaVar3.b;
+                float f4 = hiaVar3.c;
+                qiaVar.getClass();
+                hiaVar3.k = Math.min(a, Math.max(100.0f, (-((float) ((Math.cos(atan2) * (f4 - f2)) - (Math.sin(atan2) * (f3 - f))))) * 5.5f));
+                a();
+                return;
+            case 1:
+                this.d = f;
+                this.e = f2;
+                hia hiaVar4 = qiaVar.h;
+                float a2 = yze.a(hiaVar4.b, hiaVar4.c, f, f2);
+                hiaVar4.e = a2;
+                hiaVar4.d = a2;
+                return;
+            case 2:
+                hia hiaVar5 = qiaVar.h;
+                float a3 = yze.a(hiaVar5.b, hiaVar5.c, f, f2);
+                hiaVar5.e = a3;
+                hiaVar5.d = a3;
+                qiaVar.h.h = (float) ((((float) Math.atan2(r0.c - f2, f - r0.b)) - 0.3141592653589793d) + r0.h);
+                a();
+                return;
+            case 3:
+                qiaVar.h.h = (float) ((((float) Math.atan2(r12.c - f2, f - r12.b)) - 1.5707963267948966d) + r12.h);
+                while (i < qiaVar.m.size()) {
+                    pia piaVar = (pia) qiaVar.m.get(i);
+                    if (piaVar instanceof oia) {
+                        piaVar.a();
+                    }
+                    i++;
                 }
-                break;
-            default:
-                super.setVisibility(i);
-                break;
+                return;
+            case 4:
+                hia hiaVar6 = qiaVar.h;
+                hiaVar6.i = f;
+                hiaVar6.j = f2;
+                this.d = f;
+                this.e = f2;
+                float f5 = hiaVar6.c;
+                float f6 = hiaVar6.e;
+                float f7 = f5 - f6;
+                if (f2 > f7 && f2 < f5 + f6) {
+                    float f8 = hiaVar6.b;
+                    if (f <= f8) {
+                        float f9 = f8 - hiaVar6.d;
+                        if (f > f9) {
+                            this.d = f9;
+                            f = f9;
+                        }
+                    }
+                    if (f > f5) {
+                        float f10 = f8 + hiaVar6.d;
+                        if (f < f10) {
+                            this.d = f10;
+                            f = f10;
+                        }
+                    }
+                }
+                float f11 = hiaVar6.b;
+                float f12 = hiaVar6.d;
+                if (f > f11 - f12 && f < f11 + f12) {
+                    if (f2 <= f5 && f2 > f7) {
+                        this.e = f7;
+                        f2 = f7;
+                    } else if (f2 > f5) {
+                        float f13 = f5 + f6;
+                        if (f2 < f13) {
+                            this.e = f13;
+                            f2 = f13;
+                        }
+                    }
+                }
+                hiaVar6.i = f;
+                hiaVar6.j = f2;
+                return;
         }
+        while (i < qiaVar.m.size()) {
+            pia piaVar2 = (pia) qiaVar.m.get(i);
+            if (piaVar2 != this) {
+                piaVar2.a();
+            }
+            i++;
+        }
+        hia hiaVar7 = qiaVar.h;
+        hiaVar7.b = f;
+        hiaVar7.c = f2;
+        this.d = f;
+        this.e = f2;
+    }
+
+    public /* synthetic */ mia(qia qiaVar, byte b) {
+        this.f = b;
+        this.g = qiaVar;
     }
 }

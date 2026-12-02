@@ -1,22 +1,21 @@
 // default package
 
-import android.content.Context;
+import android.graphics.Bitmap;
 
-/* compiled from: r8-map-id-f62e236920763c998eb624a0ee24bec0d616b5d14d253ce5ce80e1d3a8d76c43 */
+/* compiled from: r8-map-id-a1fbd2bd6d1f506293aad2a8b3024b9d8b92e90e827b38a0958e3a1a37fff2c9 */
 /* loaded from: classes2.dex */
-public final class xjb extends li5 {
-    public final hn r;
+public final class xjb {
+    public final Bitmap a;
+    public final int b;
+    public final int c;
+    public final int d;
+    public final int e;
 
-    public xjb(Context context, atb atbVar) {
-        super(context, atbVar);
-        hn hnVar = new hn(context, true, true, true);
-        this.r = hnVar;
-        hnVar.b(0.45f, 240L, q53.h);
-        hnVar.setGravity(ue6.a0 ? 3 : 5);
-        hnVar.setTextSize(gl.M(15.0f));
-        hnVar.setTypeface(gl.o());
-        cub.U(hnVar, etb.L6, atbVar);
-        addView(hnVar, vxe.d(-2, 24.0f, (ue6.a0 ? 3 : 5) | 80, 24.0f, 0.0f, 24.0f, 0.0f));
-        cub.h(etb.h5, atbVar, this);
+    public xjb(Bitmap bitmap, int i, int i2, int i3, int i4) {
+        this.a = bitmap;
+        this.b = i;
+        this.c = i2;
+        this.d = i3;
+        this.e = i4;
     }
 }

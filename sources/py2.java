@@ -1,6 +1,50 @@
 // default package
 
-/* compiled from: r8-map-id-f62e236920763c998eb624a0ee24bec0d616b5d14d253ce5ce80e1d3a8d76c43 */
+import java.util.concurrent.CopyOnWriteArraySet;
+
+/* compiled from: r8-map-id-a1fbd2bd6d1f506293aad2a8b3024b9d8b92e90e827b38a0958e3a1a37fff2c9 */
 /* loaded from: classes.dex */
-public interface py2 {
+public final class py2 implements abe {
+    public final /* synthetic */ byte a;
+    public Object b;
+    public volatile Object c;
+
+    public py2() {
+        this.a = (byte) 0;
+        this.b = new CopyOnWriteArraySet();
+    }
+
+    public final String toString() {
+        switch (this.a) {
+            case 2:
+                Object obj = (abe) this.c;
+                if (obj == gl2.f) {
+                    obj = jg4.y("<supplier that returned ", String.valueOf(this.b), ">");
+                }
+                return jg4.y("Suppliers.memoize(", String.valueOf(obj), ")");
+            default:
+                return super.toString();
+        }
+    }
+
+    @Override // abe
+    public final Object zza() {
+        abe abeVar = (abe) this.c;
+        gl2 gl2Var = gl2.f;
+        if (abeVar != gl2Var) {
+            synchronized (this) {
+                if (((abe) this.c) != gl2Var) {
+                    Object zza = ((abe) this.c).zza();
+                    this.b = zza;
+                    this.c = gl2Var;
+                    return zza;
+                }
+            }
+        }
+        return this.b;
+    }
+
+    public /* synthetic */ py2(byte b) {
+        this.a = b;
+    }
 }

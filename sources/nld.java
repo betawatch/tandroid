@@ -1,122 +1,41 @@
 // default package
 
-import android.os.Looper;
-import android.util.Log;
+import android.os.Parcel;
+import android.os.Parcelable;
+import java.util.Arrays;
 
-/* compiled from: r8-map-id-f62e236920763c998eb624a0ee24bec0d616b5d14d253ce5ce80e1d3a8d76c43 */
+/* compiled from: r8-map-id-a1fbd2bd6d1f506293aad2a8b3024b9d8b92e90e827b38a0958e3a1a37fff2c9 */
 /* loaded from: classes.dex */
-public abstract class nld {
-    public static ClassLoader a;
-    public static Thread b;
-    public static final String[] c = {"Ad", "what's this?", "Ad · what's this?", "Sponsored"};
-    public static long d = 1;
+public final class nld extends c4 {
+    public static final Parcelable.Creator<nld> CREATOR = new vkd(6);
+    public final ykd a;
+    public final ykd b;
 
-    /* JADX WARN: Code restructure failed: missing block: B:12:0x00aa, code lost:
-    
-        if (r2 == null) goto L54;
-     */
-    /*
-        Code decompiled incorrectly, please refer to instructions dump.
-    */
-    public static synchronized ClassLoader a() {
-        ClassLoader classLoader;
-        SecurityException e;
-        Thread thread;
-        ThreadGroup threadGroup;
-        synchronized (nld.class) {
-            classLoader = a;
-            if (classLoader == null) {
-                Thread thread2 = b;
-                ClassLoader classLoader2 = null;
-                if (thread2 == null) {
-                    ThreadGroup threadGroup2 = Looper.getMainLooper().getThread().getThreadGroup();
-                    if (threadGroup2 == null) {
-                        thread2 = null;
-                    } else {
-                        synchronized (Void.class) {
-                            try {
-                                try {
-                                    int activeGroupCount = threadGroup2.activeGroupCount();
-                                    ThreadGroup[] threadGroupArr = new ThreadGroup[activeGroupCount];
-                                    threadGroup2.enumerate(threadGroupArr);
-                                    int i = 0;
-                                    int i2 = 0;
-                                    while (true) {
-                                        if (i2 >= activeGroupCount) {
-                                            threadGroup = null;
-                                            break;
-                                        }
-                                        threadGroup = threadGroupArr[i2];
-                                        if ("dynamiteLoader".equals(threadGroup.getName())) {
-                                            break;
-                                        }
-                                        i2++;
-                                    }
-                                    if (threadGroup == null) {
-                                        threadGroup = new ThreadGroup(threadGroup2, "dynamiteLoader");
-                                    }
-                                    int activeCount = threadGroup.activeCount();
-                                    Thread[] threadArr = new Thread[activeCount];
-                                    threadGroup.enumerate(threadArr);
-                                    while (true) {
-                                        if (i >= activeCount) {
-                                            thread = null;
-                                            break;
-                                        }
-                                        thread = threadArr[i];
-                                        if ("GmsDynamite".equals(thread.getName())) {
-                                            break;
-                                        }
-                                        i++;
-                                    }
-                                    if (thread == null) {
-                                        try {
-                                            yed yedVar = new yed(threadGroup, "GmsDynamite");
-                                            try {
-                                                yedVar.setContextClassLoader(null);
-                                                yedVar.start();
-                                                thread = yedVar;
-                                            } catch (SecurityException e2) {
-                                                e = e2;
-                                                thread = yedVar;
-                                                String message = e.getMessage();
-                                                StringBuilder sb = new StringBuilder(String.valueOf(message).length() + 39);
-                                                sb.append("Failed to enumerate thread/threadgroup ");
-                                                sb.append(message);
-                                                Log.w("DynamiteLoaderV2CL", sb.toString());
-                                                thread2 = thread;
-                                                b = thread2;
-                                            }
-                                        } catch (SecurityException e3) {
-                                            e = e3;
-                                        }
-                                    }
-                                } catch (SecurityException e4) {
-                                    e = e4;
-                                    thread = null;
-                                }
-                            } finally {
-                            }
-                        }
-                        thread2 = thread;
-                    }
-                    b = thread2;
-                }
-                synchronized (thread2) {
-                    try {
-                        classLoader2 = b.getContextClassLoader();
-                    } catch (SecurityException e5) {
-                        String message2 = e5.getMessage();
-                        StringBuilder sb2 = new StringBuilder(String.valueOf(message2).length() + 41);
-                        sb2.append("Failed to get thread context classloader ");
-                        sb2.append(message2);
-                        Log.w("DynamiteLoaderV2CL", sb2.toString());
-                    }
-                }
-                classLoader = classLoader2;
-                a = classLoader;
-            }
+    public nld(ykd ykdVar, ykd ykdVar2) {
+        this.a = ykdVar;
+        this.b = ykdVar2;
+    }
+
+    public final boolean equals(Object obj) {
+        if (this == obj) {
+            return true;
         }
-        return classLoader;
+        if (!(obj instanceof nld)) {
+            return false;
+        }
+        nld nldVar = (nld) obj;
+        return qe1.d(this.a, nldVar.a) && qe1.d(this.b, nldVar.b);
+    }
+
+    public final int hashCode() {
+        return Arrays.hashCode(new Object[]{this.a, this.b});
+    }
+
+    @Override // android.os.Parcelable
+    public final void writeToParcel(Parcel parcel, int i) {
+        int r = w4f.r(parcel, 20293);
+        w4f.k(parcel, 2, this.a, i);
+        w4f.k(parcel, 3, this.b, i);
+        w4f.s(parcel, r);
     }
 }

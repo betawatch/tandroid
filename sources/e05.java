@@ -1,36 +1,30 @@
 // default package
 
-/* compiled from: r8-map-id-f62e236920763c998eb624a0ee24bec0d616b5d14d253ce5ce80e1d3a8d76c43 */
-/* loaded from: classes2.dex */
-public final /* synthetic */ class e05 implements Runnable {
-    public final /* synthetic */ byte a;
-    public final /* synthetic */ g05 b;
-    public final /* synthetic */ boolean c;
+import android.content.Context;
+import android.view.View;
+import org.telegram.tgnet.TLRPC;
 
-    public /* synthetic */ e05(g05 g05Var, boolean z, byte b) {
-        this.a = b;
-        this.b = g05Var;
-        this.c = z;
+/* compiled from: r8-map-id-a1fbd2bd6d1f506293aad2a8b3024b9d8b92e90e827b38a0958e3a1a37fff2c9 */
+/* loaded from: classes2.dex */
+public final class e05 extends bec {
+    public static final /* synthetic */ int b = 0;
+
+    static {
+        bec.h(new e05());
     }
 
-    @Override // java.lang.Runnable
-    public final void run() {
-        byte b = this.a;
-        boolean z = this.c;
-        g05 g05Var = this.b;
-        switch (b) {
-            case 0:
-                if (!z) {
-                    g05Var.H.setVisibility(8);
-                    break;
-                }
-                break;
-            default:
-                if (!z) {
-                    g05Var.w.setVisibility(8);
-                    break;
-                }
-                break;
-        }
+    @Override // bec
+    public final void b(View view, cec cecVar, boolean z, lfc lfcVar, qfc qfcVar) {
+        p8a p8aVar = (p8a) view;
+        TLRPC.Chat chat = (TLRPC.Chat) cecVar.H;
+        p8aVar.h(chat.participants_count, chat);
+        p8aVar.setDivider(z);
+    }
+
+    @Override // bec
+    public final View d(Context context, mc9 mc9Var, int i, stb stbVar) {
+        p8a p8aVar = new p8a(context, false, false, stbVar, false);
+        p8aVar.setCellBackgroundVisible(false);
+        return p8aVar;
     }
 }

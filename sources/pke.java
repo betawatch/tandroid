@@ -1,19 +1,48 @@
 // default package
 
-/* compiled from: r8-map-id-f62e236920763c998eb624a0ee24bec0d616b5d14d253ce5ce80e1d3a8d76c43 */
+/* compiled from: r8-map-id-a1fbd2bd6d1f506293aad2a8b3024b9d8b92e90e827b38a0958e3a1a37fff2c9 */
 /* loaded from: classes.dex */
-public final class pke implements hv7 {
-    public static final pke a = new pke();
-
-    static {
-        psb.z(psb.o(shd.class, new pgd(1)));
+public abstract class pke {
+    public static final jz2 a(jz2 jz2Var, jz2 jz2Var2, boolean z) {
+        Boolean bool = Boolean.FALSE;
+        boolean booleanValue = ((Boolean) jz2Var.fold(bool, new no2((byte) 2))).booleanValue();
+        boolean booleanValue2 = ((Boolean) jz2Var2.fold(bool, new no2((byte) 2))).booleanValue();
+        if (!booleanValue && !booleanValue2) {
+            return jz2Var.plus(jz2Var2);
+        }
+        no2 no2Var = new no2((byte) 3);
+        x44 x44Var = x44.a;
+        jz2 jz2Var3 = (jz2) jz2Var.fold(x44Var, no2Var);
+        Object obj = jz2Var2;
+        if (booleanValue2) {
+            obj = jz2Var2.fold(x44Var, new no2((byte) 4));
+        }
+        return jz2Var3.plus((jz2) obj);
     }
 
-    @Override // t44
-    public final /* synthetic */ void a(Object obj, Object obj2) {
-        if (obj != null) {
-            throw new ClassCastException();
+    public static final jz2 b(rz2 rz2Var, jz2 jz2Var) {
+        jz2 a = a(rz2Var.c(), jz2Var, true);
+        pe3 pe3Var = cr3.a;
+        return (a == pe3Var || a.get(gl2.b) != null) ? a : a.plus(pe3Var);
+    }
+
+    public static final yec c(wy2 wy2Var, jz2 jz2Var, Object obj) {
+        yec yecVar = null;
+        if ((wy2Var instanceof tz2) && jz2Var.get(zec.a) != null) {
+            tz2 tz2Var = (tz2) wy2Var;
+            while (true) {
+                if ((tz2Var instanceof ar3) || (tz2Var = tz2Var.getCallerFrame()) == null) {
+                    break;
+                }
+                if (tz2Var instanceof yec) {
+                    yecVar = (yec) tz2Var;
+                    break;
+                }
+            }
+            if (yecVar != null) {
+                yecVar.T(jz2Var, obj);
+            }
         }
-        throw null;
+        return yecVar;
     }
 }

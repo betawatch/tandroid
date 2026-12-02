@@ -1,11 +1,49 @@
 // default package
 
-import android.content.DialogInterface;
+import android.graphics.Bitmap;
+import android.graphics.Point;
+import java.io.File;
+import java.io.FileNotFoundException;
+import java.io.FileOutputStream;
+import org.telegram.messenger.Utilities;
 
-/* compiled from: r8-map-id-f62e236920763c998eb624a0ee24bec0d616b5d14d253ce5ce80e1d3a8d76c43 */
+/* compiled from: r8-map-id-a1fbd2bd6d1f506293aad2a8b3024b9d8b92e90e827b38a0958e3a1a37fff2c9 */
 /* loaded from: classes2.dex */
-public final /* synthetic */ class bwb implements DialogInterface.OnCancelListener {
-    @Override // android.content.DialogInterface.OnCancelListener
-    public final void onCancel(DialogInterface dialogInterface) {
+public final class bwb extends bi8 {
+    public final /* synthetic */ ls6 a;
+    public final /* synthetic */ cwb b;
+
+    public bwb(cwb cwbVar, ls6 ls6Var) {
+        this.b = cwbVar;
+        this.a = ls6Var;
+    }
+
+    @Override // bi8, hi8
+    public final void L(int i, pkc pkcVar, boolean z, int i2, int i3, boolean z2) {
+        nwb nwbVar = this.b.a;
+        ls6 ls6Var = this.a;
+        if (ls6Var.h != null) {
+            File file = new File(qe4.A(4), Utilities.b.nextInt() + ".jpg");
+            Point c1 = ol.c1();
+            Bitmap H = cr5.H(ls6Var.h, null, (float) c1.x, (float) c1.y, true);
+            try {
+                H.compress(Bitmap.CompressFormat.JPEG, 87, new FileOutputStream(file));
+            } catch (FileNotFoundException e) {
+                e.printStackTrace();
+            }
+            File file2 = new File(ls6Var.h);
+            nwbVar.D1 = new p2d(file2, file2, "");
+            nwbVar.E1 = H;
+            nwbVar.d2 = 0;
+            nwbVar.z0.requestLayout();
+            nwbVar.g1(false);
+            nwbVar.y1 = null;
+            nwbVar.n1();
+        }
+    }
+
+    @Override // bi8, hi8
+    public final boolean y() {
+        return false;
     }
 }

@@ -1,22 +1,46 @@
 // default package
 
-/* compiled from: r8-map-id-f62e236920763c998eb624a0ee24bec0d616b5d14d253ce5ce80e1d3a8d76c43 */
-/* loaded from: classes2.dex */
-public final class ql4 {
-    public byte a;
-    public byte b;
-    public byte c;
-    public byte d;
-    public byte e;
-    public byte f;
-    public float g;
-    public float h;
-    public short i;
-    public float j;
-    public float k;
-    public final /* synthetic */ rl4 l;
+import com.google.android.gms.tasks.OnSuccessListener;
+import com.google.firebase.messaging.FirebaseMessaging;
 
-    public ql4(rl4 rl4Var) {
-        this.l = rl4Var;
+/* compiled from: r8-map-id-a1fbd2bd6d1f506293aad2a8b3024b9d8b92e90e827b38a0958e3a1a37fff2c9 */
+/* loaded from: classes.dex */
+public final /* synthetic */ class ql4 implements OnSuccessListener {
+    public final /* synthetic */ byte a;
+    public final /* synthetic */ FirebaseMessaging b;
+
+    public /* synthetic */ ql4(FirebaseMessaging firebaseMessaging, byte b) {
+        this.a = b;
+        this.b = firebaseMessaging;
+    }
+
+    @Override // com.google.android.gms.tasks.OnSuccessListener
+    public final void onSuccess(Object obj) {
+        boolean z;
+        byte b = this.a;
+        FirebaseMessaging firebaseMessaging = this.b;
+        switch (b) {
+            case 0:
+                o6c o6cVar = (o6c) obj;
+                if (!firebaseMessaging.f.z() || o6cVar.g.a() == null) {
+                    return;
+                }
+                synchronized (o6cVar) {
+                    z = o6cVar.f;
+                }
+                if (z) {
+                    return;
+                }
+                o6cVar.e(0L);
+                return;
+            default:
+                ll2 ll2Var = (ll2) obj;
+                if (ll2Var != null) {
+                    l0f.b(ll2Var.a);
+                    firebaseMessaging.e();
+                    return;
+                }
+                return;
+        }
     }
 }

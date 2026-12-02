@@ -1,47 +1,162 @@
 // default package
 
-import java.util.Comparator;
+import android.animation.ValueAnimator;
+import android.graphics.Paint;
+import androidx.recyclerview.widget.RecyclerView;
 
-/* compiled from: r8-map-id-f62e236920763c998eb624a0ee24bec0d616b5d14d253ce5ce80e1d3a8d76c43 */
+/* compiled from: r8-map-id-a1fbd2bd6d1f506293aad2a8b3024b9d8b92e90e827b38a0958e3a1a37fff2c9 */
 /* loaded from: classes2.dex */
-public final class l99 implements Comparator {
-    public long a;
+public final class l99 extends fd9 {
+    public boolean a;
+    public boolean b;
+    public ValueAnimator c;
+    public ValueAnimator d;
+    public final /* synthetic */ r99 e;
 
-    @Override // java.util.Comparator
-    public final int compare(Object obj, Object obj2) {
-        int i;
-        int i2;
-        int i3;
-        int i4;
-        m99 m99Var = (m99) obj;
-        m99 m99Var2 = (m99) obj2;
-        if (this.a >= 0) {
-            boolean z = m99Var.l;
-            if (z != m99Var2.l) {
-                return z ? -1 : 1;
+    public l99(r99 r99Var) {
+        this.e = r99Var;
+    }
+
+    public static ValueAnimator c(float f, float f2, lv2 lv2Var, Runnable runnable) {
+        ValueAnimator duration = ValueAnimator.ofFloat(f, f2).setDuration((long) (Math.abs(f2 - f) * 150.0f));
+        duration.addUpdateListener(new p89(lv2Var, (byte) 3));
+        duration.addListener(new kb8(runnable, (byte) 28));
+        duration.start();
+        return duration;
+    }
+
+    /* JADX WARN: Multi-variable type inference failed */
+    @Override // fd9
+    public final void b(RecyclerView recyclerView, int i, int i2) {
+        r99 r99Var = this.e;
+        eh2 eh2Var = r99Var.a0;
+        Object[] objArr = 0;
+        Object[] objArr2 = 0;
+        final byte b = 1;
+        boolean z = eh2Var.K0() != 0;
+        if (z != this.a) {
+            ValueAnimator valueAnimator = this.c;
+            if (valueAnimator != null) {
+                valueAnimator.cancel();
             }
-            boolean z2 = m99Var.P;
-            if (z2 != m99Var2.P) {
-                return z2 ? -1 : 1;
-            }
-            if (z2 && (i3 = m99Var.j) != (i4 = m99Var2.j)) {
-                return i3 - i4;
-            }
-            i = m99Var.a.lastDrawnPosition;
-            i2 = m99Var2.a.lastDrawnPosition;
-        } else {
-            boolean z3 = m99Var.l;
-            if (z3 != m99Var2.l) {
-                return z3 ? -1 : 1;
-            }
-            int i5 = m99Var.i;
-            int i6 = m99Var2.i;
-            if (i5 != i6) {
-                return i6 - i5;
-            }
-            i = m99Var.a.lastDrawnPosition;
-            i2 = m99Var2.a.lastDrawnPosition;
+            float f = r99Var.r;
+            float f2 = z ? 1.0f : 0.0f;
+            final Object[] objArr3 = objArr2 == true ? 1 : 0;
+            lv2 lv2Var = new lv2(this) { // from class: j99
+                public final /* synthetic */ l99 b;
+
+                {
+                    this.b = this;
+                }
+
+                @Override // lv2
+                public final void accept(Object obj) {
+                    byte b2 = objArr3;
+                    l99 l99Var = this.b;
+                    Float f3 = (Float) obj;
+                    switch (b2) {
+                        case 0:
+                            r99 r99Var2 = l99Var.e;
+                            Paint paint = r99Var2.h;
+                            float floatValue = f3.floatValue();
+                            r99Var2.r = floatValue;
+                            paint.setAlpha((int) (floatValue * 255.0f));
+                            r99Var2.invalidate();
+                            break;
+                        default:
+                            r99 r99Var3 = l99Var.e;
+                            Paint paint2 = r99Var3.n;
+                            float floatValue2 = f3.floatValue();
+                            r99Var3.s = floatValue2;
+                            paint2.setAlpha((int) (floatValue2 * 255.0f));
+                            r99Var3.invalidate();
+                            break;
+                    }
+                }
+            };
+            final Object[] objArr4 = objArr == true ? 1 : 0;
+            this.c = c(f, f2, lv2Var, new Runnable(this) { // from class: k99
+                public final /* synthetic */ l99 b;
+
+                {
+                    this.b = this;
+                }
+
+                @Override // java.lang.Runnable
+                public final void run() {
+                    byte b2 = objArr4;
+                    l99 l99Var = this.b;
+                    switch (b2) {
+                        case 0:
+                            l99Var.c = null;
+                            break;
+                        default:
+                            l99Var.d = null;
+                            break;
+                    }
+                }
+            });
+            this.a = z;
         }
-        return i - i2;
+        boolean z2 = eh2Var.M0() != r99Var.b0.b() - 1;
+        if (z2 != this.b) {
+            ValueAnimator valueAnimator2 = this.d;
+            if (valueAnimator2 != null) {
+                valueAnimator2.cancel();
+            }
+            this.d = c(r99Var.s, z2 ? 1.0f : 0.0f, new lv2(this) { // from class: j99
+                public final /* synthetic */ l99 b;
+
+                {
+                    this.b = this;
+                }
+
+                @Override // lv2
+                public final void accept(Object obj) {
+                    byte b2 = b;
+                    l99 l99Var = this.b;
+                    Float f3 = (Float) obj;
+                    switch (b2) {
+                        case 0:
+                            r99 r99Var2 = l99Var.e;
+                            Paint paint = r99Var2.h;
+                            float floatValue = f3.floatValue();
+                            r99Var2.r = floatValue;
+                            paint.setAlpha((int) (floatValue * 255.0f));
+                            r99Var2.invalidate();
+                            break;
+                        default:
+                            r99 r99Var3 = l99Var.e;
+                            Paint paint2 = r99Var3.n;
+                            float floatValue2 = f3.floatValue();
+                            r99Var3.s = floatValue2;
+                            paint2.setAlpha((int) (floatValue2 * 255.0f));
+                            r99Var3.invalidate();
+                            break;
+                    }
+                }
+            }, new Runnable(this) { // from class: k99
+                public final /* synthetic */ l99 b;
+
+                {
+                    this.b = this;
+                }
+
+                @Override // java.lang.Runnable
+                public final void run() {
+                    byte b2 = b;
+                    l99 l99Var = this.b;
+                    switch (b2) {
+                        case 0:
+                            l99Var.c = null;
+                            break;
+                        default:
+                            l99Var.d = null;
+                            break;
+                    }
+                }
+            });
+            this.b = z2;
+        }
     }
 }

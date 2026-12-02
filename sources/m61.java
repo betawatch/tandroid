@@ -1,39 +1,25 @@
 // default package
 
-/* compiled from: r8-map-id-f62e236920763c998eb624a0ee24bec0d616b5d14d253ce5ce80e1d3a8d76c43 */
-/* loaded from: classes2.dex */
-public final /* synthetic */ class m61 implements m06 {
-    public final /* synthetic */ byte a;
-    public final /* synthetic */ p61 b;
-    public final /* synthetic */ g61 c;
+import android.os.Build;
+import android.os.IBinder;
+import java.util.UUID;
 
-    public /* synthetic */ m61(p61 p61Var, g61 g61Var, byte b) {
-        this.a = b;
-        this.b = p61Var;
-        this.c = g61Var;
-    }
+/* compiled from: r8-map-id-a1fbd2bd6d1f506293aad2a8b3024b9d8b92e90e827b38a0958e3a1a37fff2c9 */
+/* loaded from: classes.dex */
+public abstract class m61 {
+    public static final int a;
+    public static final UUID b;
+    public static final UUID c;
+    public static final UUID d;
+    public static final UUID e;
+    public static final UUID f;
 
-    @Override // m06
-    public final void a(int i) {
-        byte b = this.a;
-        g61 g61Var = this.c;
-        p61 p61Var = this.b;
-        switch (b) {
-            case 0:
-                g61Var.b = i;
-                p61Var.getMessagesController().i4.h(p61Var.e, p61Var.d);
-                gl.W3(p61Var.b);
-                break;
-            default:
-                if (i == 4) {
-                    p61Var.d.remove(g61Var);
-                    p61Var.Z();
-                } else {
-                    g61Var.b = i;
-                    gl.W3(p61Var.b);
-                }
-                p61Var.getMessagesController().i4.h(p61Var.e, p61Var.d);
-                break;
-        }
+    static {
+        a = Build.VERSION.SDK_INT >= 30 ? IBinder.getSuggestedMaxIpcSizeBytes() : 65536;
+        b = new UUID(0L, 0L);
+        c = new UUID(1186680826959645954L, -5988876978535335093L);
+        d = new UUID(-2129748144642739255L, 8654423357094679310L);
+        e = new UUID(-1301668207276963122L, -6645017420763422227L);
+        f = new UUID(-7348484286925749626L, -6083546864340672619L);
     }
 }

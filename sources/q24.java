@@ -1,50 +1,16 @@
 // default package
 
-import android.view.View;
-import android.widget.FrameLayout;
-
-/* compiled from: r8-map-id-f62e236920763c998eb624a0ee24bec0d616b5d14d253ce5ce80e1d3a8d76c43 */
+/* compiled from: r8-map-id-a1fbd2bd6d1f506293aad2a8b3024b9d8b92e90e827b38a0958e3a1a37fff2c9 */
 /* loaded from: classes2.dex */
-public final class q24 extends dz7 {
-    public final /* synthetic */ w34 c;
-
-    public q24(w34 w34Var) {
-        this.c = w34Var;
-    }
-
-    @Override // dz7
-    public final void a(lnc lncVar, Object obj) {
-        lncVar.removeView((View) obj);
-    }
-
-    @Override // dz7
-    public final int b() {
-        return this.c.e.size();
-    }
-
-    @Override // dz7
-    public final CharSequence d(int i) {
-        if (i == 0) {
-            return ue6.M0(2131751153, null);
+public final class q24 extends bw1 {
+    @Override // bw1, org.telegram.ui.ActionBar.e
+    public final void onTransitionAnimationEnd(boolean z, boolean z2) {
+        ns1 ns1Var;
+        super.onTransitionAnimationEnd(z, z2);
+        if (!z || (ns1Var = this.a0) == null) {
+            return;
         }
-        if (i == 1) {
-            return ue6.M0(2131754875, null);
-        }
-        if (i != 2) {
-            return null;
-        }
-        return ue6.M0(2131754751, null);
-    }
-
-    @Override // dz7
-    public final Object e(lnc lncVar, int i) {
-        FrameLayout frameLayout = ((s34) this.c.e.get(i)).b;
-        lncVar.addView(frameLayout);
-        return frameLayout;
-    }
-
-    @Override // dz7
-    public final boolean f(View view, Object obj) {
-        return view == obj;
+        ns1Var.h2();
+        this.a0.postDelayed(new xx3(this, (byte) 6), 100L);
     }
 }

@@ -1,31 +1,87 @@
 // default package
 
-import android.text.Editable;
-import android.text.TextWatcher;
-import org.telegram.ui.Components.NumberTextView;
+import android.content.Context;
+import android.widget.FrameLayout;
+import org.telegram.tgnet.TLRPC;
+import org.telegram.ui.ActionBar.e;
 
-/* compiled from: r8-map-id-f62e236920763c998eb624a0ee24bec0d616b5d14d253ce5ce80e1d3a8d76c43 */
+/* compiled from: r8-map-id-a1fbd2bd6d1f506293aad2a8b3024b9d8b92e90e827b38a0958e3a1a37fff2c9 */
 /* loaded from: classes2.dex */
-public final class y9b implements TextWatcher {
-    public final /* synthetic */ NumberTextView a;
-    public final /* synthetic */ x9b b;
+public final /* synthetic */ class y9b implements m7, nj7 {
+    public final /* synthetic */ nab a;
 
-    public y9b(NumberTextView numberTextView, x9b x9bVar) {
-        this.a = numberTextView;
-        this.b = x9bVar;
+    public /* synthetic */ y9b(nab nabVar) {
+        this.a = nabVar;
     }
 
-    @Override // android.text.TextWatcher
-    public final void afterTextChanged(Editable editable) {
-        this.a.a(50 - Character.codePointCount(editable, 0, editable.length()), true);
-        this.b.setErrorText(null);
+    @Override // nj7
+    public final void a(String str) {
+        nab nabVar = this.a;
+        new ys5(nabVar.getContext(), nabVar.e2, null, nabVar.H0).show();
     }
 
-    @Override // android.text.TextWatcher
-    public final void beforeTextChanged(CharSequence charSequence, int i, int i2, int i3) {
-    }
-
-    @Override // android.text.TextWatcher
-    public final void onTextChanged(CharSequence charSequence, int i, int i2, int i3) {
+    @Override // m7
+    public final void k(int i) {
+        String str;
+        nab nabVar = this.a;
+        e eVar = nabVar.B1;
+        TLRPC.TL_messages_stickerSet tL_messages_stickerSet = nabVar.I1;
+        if (tL_messages_stickerSet != null) {
+            TLRPC.StickerSet stickerSet = tL_messages_stickerSet.set;
+            if (stickerSet == null || !stickerSet.emojis) {
+                str = "https://" + zg7.s1(nabVar.a).N2 + "/addstickers/" + nabVar.I1.set.short_name;
+            } else {
+                str = "https://" + zg7.s1(nabVar.a).N2 + "/addemoji/" + nabVar.I1.set.short_name;
+            }
+            String str2 = str;
+            if (i == 1) {
+                Context context = nabVar.D1;
+                if (context == null && eVar != null) {
+                    context = eVar.getParentActivity();
+                }
+                if (context == null) {
+                    context = nabVar.getContext();
+                }
+                bab babVar = new bab(nabVar, context, str2, str2, nabVar.H0);
+                if (eVar == null) {
+                    babVar.show();
+                    return;
+                }
+                eVar.showDialog(babVar);
+                if (eVar instanceof bw1) {
+                    boolean X7 = ((bw1) eVar).X7();
+                    babVar.g0 = X7;
+                    babVar.h = X7;
+                    return;
+                }
+                return;
+            }
+            byte b = 0;
+            byte b2 = 2;
+            if (i == 2) {
+                try {
+                    ol.g(str2);
+                    new b41((FrameLayout) nabVar.b, nabVar.H0).k(false).j();
+                    return;
+                } catch (Exception e) {
+                    ve4.g(e, true);
+                    return;
+                }
+            }
+            if (i == 3) {
+                if (nabVar.H1) {
+                    nabVar.A0();
+                    return;
+                } else {
+                    nabVar.C0();
+                    return;
+                }
+            }
+            if (i == 4) {
+                sab.c(nabVar.I1.set, nabVar.H0, nabVar.getContext(), new aab(nabVar, b));
+            } else if (i == 5) {
+                sab.b(nabVar.I1.set, nabVar.H0, nabVar.getContext(), new z9b(nabVar, b2));
+            }
+        }
     }
 }

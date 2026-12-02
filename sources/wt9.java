@@ -1,27 +1,62 @@
 // default package
 
-/* JADX WARN: Failed to restore enum class, 'enum' modifier and super class removed */
-/* JADX WARN: Unknown enum class pattern. Please report as an issue! */
-/* compiled from: r8-map-id-f62e236920763c998eb624a0ee24bec0d616b5d14d253ce5ce80e1d3a8d76c43 */
+import android.content.Context;
+import android.graphics.Canvas;
+import android.graphics.Paint;
+import android.graphics.RectF;
+import android.widget.FrameLayout;
+
+/* compiled from: r8-map-id-a1fbd2bd6d1f506293aad2a8b3024b9d8b92e90e827b38a0958e3a1a37fff2c9 */
 /* loaded from: classes2.dex */
-public final class wt9 {
-    public static final wt9 a;
-    public static final wt9 b;
-    public static final /* synthetic */ wt9[] c;
+public final class wt9 extends FrameLayout {
+    public final Paint a;
+    public final qv8 b;
+    public final RectF c;
+    public final float d;
+    public float e;
 
-    static {
-        wt9 wt9Var = new wt9("FRONT", 0);
-        a = wt9Var;
-        wt9 wt9Var2 = new wt9("BACK", 1);
-        b = wt9Var2;
-        c = new wt9[]{wt9Var, wt9Var2};
+    public wt9(Context context) {
+        super(context);
+        Paint paint = new Paint(1);
+        this.a = paint;
+        qv8 qv8Var = new qv8(this, (byte) 1);
+        this.b = qv8Var;
+        this.c = new RectF();
+        this.d = (ol.M(3.0f) * 0.5f) + ol.M(5.0f);
+        a(paint, 0.2f);
+        a(qv8Var, 1.0f);
+        setWillNotDraw(false);
     }
 
-    public static wt9 valueOf(String str) {
-        return (wt9) Enum.valueOf(wt9.class, str);
+    public static void a(Paint paint, float f) {
+        paint.setColor(-1);
+        paint.setAlpha(Math.round(f * 255.0f));
+        paint.setStyle(Paint.Style.STROKE);
+        paint.setStrokeWidth(ol.M(3.0f));
+        paint.setStrokeCap(Paint.Cap.ROUND);
     }
 
-    public static wt9[] values() {
-        return (wt9[]) c.clone();
+    @Override // android.view.ViewGroup, android.view.View
+    public final void dispatchDraw(Canvas canvas) {
+        super.dispatchDraw(canvas);
+        float width = getWidth();
+        float f = this.d;
+        RectF rectF = this.c;
+        rectF.set(f, f, width - f, getHeight() - f);
+        canvas.drawOval(rectF, this.a);
+        canvas.drawArc(rectF, -90.0f, this.e * 360.0f, false, this.b);
+    }
+
+    public Paint getPaint() {
+        return this.b;
+    }
+
+    public void setProgress(float f) {
+        float max = Math.max(0.0f, Math.min(1.0f, f));
+        if (this.e == max) {
+            return;
+        }
+        this.e = max;
+        invalidate();
     }
 }

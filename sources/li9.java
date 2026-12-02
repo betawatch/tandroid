@@ -1,45 +1,15 @@
 // default package
 
-import java.util.concurrent.atomic.AtomicReferenceArray;
-
-/* compiled from: r8-map-id-f62e236920763c998eb624a0ee24bec0d616b5d14d253ce5ce80e1d3a8d76c43 */
-/* loaded from: classes.dex */
-public final class li9 {
-    private volatile AtomicReferenceArray<Object> array;
-
-    public li9(int i) {
-        this.array = new AtomicReferenceArray<>(i);
+/* compiled from: r8-map-id-a1fbd2bd6d1f506293aad2a8b3024b9d8b92e90e827b38a0958e3a1a37fff2c9 */
+/* loaded from: classes2.dex */
+public final class li9 extends dm {
+    @Override // dm, android.graphics.drawable.Drawable
+    public final int getIntrinsicHeight() {
+        return ol.M(24.0f);
     }
 
-    public final int a() {
-        return this.array.length();
-    }
-
-    public final Object b(int i) {
-        AtomicReferenceArray<Object> atomicReferenceArray = this.array;
-        if (i < atomicReferenceArray.length()) {
-            return atomicReferenceArray.get(i);
-        }
-        return null;
-    }
-
-    public final void c(int i, vy2 vy2Var) {
-        AtomicReferenceArray<Object> atomicReferenceArray = this.array;
-        int length = atomicReferenceArray.length();
-        if (i < length) {
-            atomicReferenceArray.set(i, vy2Var);
-            return;
-        }
-        int i2 = i + 1;
-        int i3 = length << 1;
-        if (i2 < i3) {
-            i2 = i3;
-        }
-        AtomicReferenceArray<Object> atomicReferenceArray2 = new AtomicReferenceArray<>(i2);
-        for (int i4 = 0; i4 < length; i4++) {
-            atomicReferenceArray2.set(i4, atomicReferenceArray.get(i4));
-        }
-        atomicReferenceArray2.set(i, vy2Var);
-        this.array = atomicReferenceArray2;
+    @Override // dm, android.graphics.drawable.Drawable
+    public final int getIntrinsicWidth() {
+        return ol.M(24.0f);
     }
 }

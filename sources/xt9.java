@@ -1,30 +1,34 @@
 // default package
 
-/* JADX WARN: Failed to restore enum class, 'enum' modifier and super class removed */
-/* JADX WARN: Unknown enum class pattern. Please report as an issue! */
-/* compiled from: r8-map-id-f62e236920763c998eb624a0ee24bec0d616b5d14d253ce5ce80e1d3a8d76c43 */
-/* loaded from: classes2.dex */
-public final class xt9 {
-    public static final xt9 a;
-    public static final xt9 b;
-    public static final xt9 c;
-    public static final /* synthetic */ xt9[] d;
+/* compiled from: r8-map-id-a1fbd2bd6d1f506293aad2a8b3024b9d8b92e90e827b38a0958e3a1a37fff2c9 */
+/* loaded from: classes3.dex */
+public final /* synthetic */ class xt9 implements Runnable {
+    public final /* synthetic */ byte a;
+    public final /* synthetic */ au9 b;
 
-    static {
-        xt9 xt9Var = new xt9("HIGH", 0);
-        a = xt9Var;
-        xt9 xt9Var2 = new xt9("MEDIUM", 1);
-        b = xt9Var2;
-        xt9 xt9Var3 = new xt9("LOW", 2);
-        c = xt9Var3;
-        d = new xt9[]{xt9Var, xt9Var2, xt9Var3};
+    public /* synthetic */ xt9(au9 au9Var, byte b) {
+        this.a = b;
+        this.b = au9Var;
     }
 
-    public static xt9 valueOf(String str) {
-        return (xt9) Enum.valueOf(xt9.class, str);
-    }
-
-    public static xt9[] values() {
-        return (xt9[]) d.clone();
+    @Override // java.lang.Runnable
+    public final void run() {
+        byte b = this.a;
+        au9 au9Var = this.b;
+        switch (b) {
+            case 0:
+                au9Var.c();
+                break;
+            default:
+                au9Var.a.animate().scaleX(1.0f).scaleY(1.0f).setInterpolator(j63.h).setDuration(280L).start();
+                au9Var.c = System.currentTimeMillis();
+                au9Var.invalidate();
+                try {
+                    au9Var.performHapticFeedback(3);
+                } catch (Exception unused) {
+                }
+                ol.e3(au9Var.h, 59500L);
+                break;
+        }
     }
 }

@@ -1,21 +1,85 @@
 // default package
 
-import android.view.View;
-import java.io.Serializable;
+import java.util.ArrayList;
+import org.telegram.messenger.beta.R;
+import org.telegram.tgnet.TLRPC;
+import org.telegram.tgnet.tl.TL_communities;
 
-/* compiled from: r8-map-id-f62e236920763c998eb624a0ee24bec0d616b5d14d253ce5ce80e1d3a8d76c43 */
-/* loaded from: classes3.dex */
-public final /* synthetic */ class jp2 implements thc, vv7 {
-    public final /* synthetic */ lp2 a;
+/* compiled from: r8-map-id-a1fbd2bd6d1f506293aad2a8b3024b9d8b92e90e827b38a0958e3a1a37fff2c9 */
+/* loaded from: classes2.dex */
+public final /* synthetic */ class jp2 implements jic {
+    public final /* synthetic */ byte a;
+    public final /* synthetic */ np2 b;
 
-    @Override // thc
-    public final void f(Object obj, Object obj2, Number number, Serializable serializable, Serializable serializable2) {
-        this.a.a0((hdc) obj);
+    public /* synthetic */ jp2(np2 np2Var, byte b) {
+        this.a = b;
+        this.b = np2Var;
     }
 
-    @Override // vv7
-    public final f8d q0(View view, f8d f8dVar) {
-        this.a.Z(f8dVar.a.f(519).d);
-        return f8d.b;
+    @Override // jic
+    public final void a(Object obj, Object obj2) {
+        ArrayList<TL_communities.CommunityPeer> arrayList;
+        TLRPC.ChatPhoto chatPhoto;
+        byte b = this.a;
+        int i = 0;
+        np2 np2Var = this.b;
+        switch (b) {
+            case 0:
+                TLRPC.TL_error tL_error = (TLRPC.TL_error) obj2;
+                if (tL_error != null) {
+                    b41.b0(np2Var).g0(tL_error, false);
+                    break;
+                }
+                break;
+            default:
+                ArrayList arrayList2 = (ArrayList) obj;
+                arrayList2.add(cec.l(es7.V1, np2Var.s));
+                if (ne2.y(1, np2Var.J)) {
+                    TLRPC.Chat chat = np2Var.J;
+                    cec c = cec.c(es7.W1, R.drawable.outline_profile_photo, pf6.M0((chat == null || (chatPhoto = chat.photo) == null || (chatPhoto instanceof TLRPC.TL_chatPhotoEmpty)) ? 2131751808 : 2131751809, null));
+                    c.r = true;
+                    arrayList2.add(c);
+                    arrayList2.add(cec.F(2, ol.M(14.0f)));
+                    arrayList2.add(cec.u(0, pf6.M0(2131751831, null)));
+                    arrayList2.add(cec.j(7, np2Var.r));
+                    arrayList2.add(cec.F(1, ol.M(14.0f)));
+                }
+                if (ne2.w(2, np2Var.J)) {
+                    arrayList2.add(cec.u(3, pf6.M0(2131751829, null)));
+                    cec z = cec.z(es7.f2, pf6.M0(2131751800, null), pf6.M0(2131751799, null));
+                    z.M(np2Var.n);
+                    arrayList2.add(z);
+                    cec z2 = cec.z(es7.g2, pf6.M0(2131751798, null), pf6.M0(2131751797, null));
+                    z2.M(!np2Var.n);
+                    arrayList2.add(z2);
+                    arrayList2.add(cec.F(4, ol.M(14.0f)));
+                }
+                if (ne2.N(np2Var.J)) {
+                    String M0 = pf6.M0(2131751922, null);
+                    TLRPC.ChatFull chatFull = np2Var.K;
+                    arrayList2.add(cec.d(es7.X1, R.drawable.msg_admins, M0, chatFull != null ? Integer.toString(chatFull.admins_count) : ""));
+                    String M02 = pf6.M0(2131751852, null);
+                    TLRPC.ChatFull chatFull2 = np2Var.K;
+                    arrayList2.add(cec.d(es7.Y1, R.drawable.community_requests_outline_24, M02, chatFull2 != null ? Integer.toString(chatFull2.requests_pending) : ""));
+                    String M03 = pf6.M0(2131751838, null);
+                    TLRPC.ChatFull chatFull3 = np2Var.K;
+                    arrayList2.add(cec.d(es7.Z1, R.drawable.msg_user_remove, M03, chatFull3 != null ? Integer.toString(chatFull3.kicked_count) : ""));
+                }
+                arrayList2.add(cec.F(5, ol.M(14.0f)));
+                cec c2 = cec.c(es7.b2, R.drawable.msg_groups_create, pf6.M0(2131751875, null));
+                c2.r = true;
+                arrayList2.add(c2);
+                TLRPC.ChatFull chatFull4 = np2Var.K;
+                if (chatFull4 != null && (arrayList = chatFull4.linked_peers) != null) {
+                    int size = arrayList.size();
+                    while (i < size) {
+                        TL_communities.CommunityPeer communityPeer = arrayList.get(i);
+                        i++;
+                        arrayList2.add(cec.x(np2Var.getMessagesController().b2(uh3.n(communityPeer.peer))));
+                    }
+                    break;
+                }
+                break;
+        }
     }
 }

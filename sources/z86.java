@@ -1,57 +1,44 @@
 // default package
 
-/* compiled from: r8-map-id-f62e236920763c998eb624a0ee24bec0d616b5d14d253ce5ce80e1d3a8d76c43 */
-/* loaded from: classes2.dex */
-public final /* synthetic */ class z86 implements Runnable {
-    public final /* synthetic */ byte a;
-    public final /* synthetic */ i96 b;
-    public final /* synthetic */ String c;
+import android.view.KeyEvent;
 
-    public /* synthetic */ z86(i96 i96Var, String str, byte b) {
+/* compiled from: r8-map-id-a1fbd2bd6d1f506293aad2a8b3024b9d8b92e90e827b38a0958e3a1a37fff2c9 */
+/* loaded from: classes2.dex */
+public final /* synthetic */ class z86 implements md, k8 {
+    public final /* synthetic */ byte a;
+    public final /* synthetic */ g96 b;
+
+    public /* synthetic */ z86(g96 g96Var, byte b) {
         this.a = b;
-        this.b = i96Var;
-        this.c = str;
+        this.b = g96Var;
     }
 
-    @Override // java.lang.Runnable
-    public final void run() {
+    @Override // k8
+    public final void j(KeyEvent keyEvent) {
+        if (keyEvent.getKeyCode() == 4 && keyEvent.getRepeatCount() == 0) {
+            g96 g96Var = this.b;
+            if (g96Var.s.isShowing()) {
+                g96Var.s.d(true);
+            }
+        }
+    }
+
+    @Override // md
+    public final void n(pd pdVar, int i) {
         byte b = this.a;
-        String str = this.c;
-        i96 i96Var = this.b;
+        g96 g96Var = this.b;
         switch (b) {
             case 0:
-                if ("disable".equalsIgnoreCase(str)) {
-                    i96Var.x("disablePasscodeRow");
-                }
-                if ("change".equalsIgnoreCase(str)) {
-                    i96Var.x("changePasscodeRow");
-                }
-                if ("auto-lock".equalsIgnoreCase(str)) {
-                    i96Var.x("autoLockRow");
-                }
-                if ("fingerprint".equalsIgnoreCase(str)) {
-                    i96Var.x("fingerprintRow");
-                    break;
-                }
-                break;
-            case 1:
-                i96Var.w(str);
-                break;
-            case 2:
-                if ("disable".equalsIgnoreCase(str)) {
-                    i96Var.x("turnPasswordOffRow");
-                }
-                if ("change".equalsIgnoreCase(str)) {
-                    i96Var.x("changePasswordRow");
-                }
-                if ("change-email".equalsIgnoreCase(str)) {
-                    i96Var.x("emailRow");
+                f96 f96Var = g96Var.r;
+                if (f96Var != null) {
+                    f96Var.i();
                     break;
                 }
                 break;
             default:
-                if (i96Var.a()) {
-                    i96Var.w(str);
+                f96 f96Var2 = g96Var.r;
+                if (f96Var2 != null) {
+                    f96Var2.e();
                     break;
                 }
                 break;

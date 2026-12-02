@@ -1,23 +1,19 @@
 // default package
 
+/* compiled from: r8-map-id-a1fbd2bd6d1f506293aad2a8b3024b9d8b92e90e827b38a0958e3a1a37fff2c9 */
 /* loaded from: classes.dex */
-public abstract class hke {
-    public static qhe a(int i) {
-        if (i == 0) {
-            return qhe.b;
+public final class hke implements xv7 {
+    public static final hke a = new hke();
+
+    static {
+        utb.y(utb.p(qtd.class, utb.t(utb.p(qtd.class, new lrd(1)), 2)));
+    }
+
+    @Override // o54
+    public final /* synthetic */ void a(Object obj, Object obj2) {
+        if (obj != null) {
+            throw new ClassCastException();
         }
-        if (i == 1) {
-            return qhe.c;
-        }
-        if (i == 2) {
-            return qhe.d;
-        }
-        if (i == 3) {
-            return qhe.e;
-        }
-        if (i != 4) {
-            return null;
-        }
-        return qhe.f;
+        throw null;
     }
 }

@@ -1,177 +1,79 @@
 // default package
 
-import java.util.ArrayList;
-import org.telegram.messenger.beta.R;
-import org.telegram.tgnet.RequestDelegate;
-import org.telegram.tgnet.TLObject;
-import org.telegram.tgnet.TLRPC;
+/* compiled from: r8-map-id-a1fbd2bd6d1f506293aad2a8b3024b9d8b92e90e827b38a0958e3a1a37fff2c9 */
+/* loaded from: classes.dex */
+public final class um6 {
+    public static final int[][] h = {new int[]{11025, -1, 22050, 44100}, new int[]{12000, -1, 24000, 48000}, new int[]{8000, -1, od1.AUDIO_CONTENT_SAMPLING_RATE, 32000}, new int[]{-1, -1, -1, -1}};
+    public static final int[][] i = {new int[]{0, 0, 0, 0, 0}, new int[]{32000, 32000, 32000, 32000, 8000}, new int[]{64000, 48000, 40000, 48000, od1.AUDIO_CONTENT_SAMPLING_RATE}, new int[]{96000, 56000, 48000, 56000, 24000}, new int[]{128000, 64000, 56000, 64000, 32000}, new int[]{160000, 80000, 64000, 80000, 40000}, new int[]{192000, 96000, 80000, 96000, 48000}, new int[]{224000, 112000, 96000, 112000, 56000}, new int[]{256000, 128000, 112000, 128000, 64000}, new int[]{288000, 160000, 128000, 144000, 80000}, new int[]{320000, 192000, 160000, 160000, 96000}, new int[]{352000, 224000, 192000, 176000, 112000}, new int[]{384000, 256000, 224000, 192000, 128000}, new int[]{416000, 320000, 256000, 224000, 144000}, new int[]{448000, 384000, 320000, 256000, 160000}, new int[]{-1, -1, -1, -1, -1}};
+    public static final int[][] j = {new int[]{-1, 4, 4, 3}, new int[]{-1, -1, -1, -1}, new int[]{-1, 4, 4, 3}, new int[]{-1, 2, 1, 0}};
+    public static final int[][] k = {new int[]{-1, 72, es7.Z1, 12}, new int[]{-1, -1, -1, -1}, new int[]{-1, 72, es7.Z1, 12}, new int[]{-1, es7.Z1, es7.Z1, 12}};
+    public static final int[] l = {-1, 1, 1, 4};
+    public static final int[][] m = {new int[]{17, -1, 17, 32}, new int[]{17, -1, 17, 32}, new int[]{17, -1, 17, 32}, new int[]{9, -1, 9, 17}};
+    public final int a;
+    public final int b;
+    public final int c;
+    public final int d;
+    public final int e;
+    public final int f;
+    public final int g;
 
-/* compiled from: r8-map-id-f62e236920763c998eb624a0ee24bec0d616b5d14d253ce5ce80e1d3a8d76c43 */
-/* loaded from: classes2.dex */
-public final /* synthetic */ class um6 implements RequestDelegate {
-    public final /* synthetic */ byte a;
-    public final /* synthetic */ in6 b;
-    public final /* synthetic */ TLRPC.TL_chatInviteExported c;
-
-    public /* synthetic */ um6(in6 in6Var, TLRPC.TL_chatInviteExported tL_chatInviteExported, byte b) {
-        this.a = b;
-        this.b = in6Var;
-        this.c = tL_chatInviteExported;
+    public um6(int i2, int i3, int i4) {
+        int i5 = (i2 >> 3) & 3;
+        this.a = i5;
+        if (i5 == 1) {
+            throw new sm6("Reserved version");
+        }
+        int i6 = (i2 >> 1) & 3;
+        this.b = i6;
+        if (i6 == 0) {
+            throw new sm6("Reserved layer");
+        }
+        int i7 = (i3 >> 4) & 15;
+        this.d = i7;
+        if (i7 == 15) {
+            throw new sm6("Reserved bitrate");
+        }
+        if (i7 == 0) {
+            throw new sm6("Free bitrate");
+        }
+        int i8 = (i3 >> 2) & 3;
+        this.c = i8;
+        if (i8 == 3) {
+            throw new sm6("Reserved frequency");
+        }
+        int i9 = (i4 >> 6) & 3;
+        this.e = i9;
+        this.f = (i3 >> 1) & 1;
+        int i10 = i2 & 1;
+        this.g = i10;
+        int i11 = i10 != 0 ? 4 : 6;
+        i11 = i6 == 1 ? i11 + m[i9][i5] : i11;
+        if (b() < i11) {
+            throw new sm6(dn9.k(i11, "Frame size must be at least "));
+        }
     }
 
-    @Override // org.telegram.tgnet.RequestDelegate
-    public final void run(final TLObject tLObject, final TLRPC.TL_error tL_error) {
-        switch (this.a) {
-            case 0:
-                final in6 in6Var = this.b;
-                in6Var.getClass();
-                final byte b = 0;
-                final TLRPC.TL_chatInviteExported tL_chatInviteExported = this.c;
-                gl.d3(new Runnable() { // from class: vm6
-                    @Override // java.lang.Runnable
-                    public final void run() {
-                        byte b2 = b;
-                        TLRPC.TL_chatInviteExported tL_chatInviteExported2 = tL_chatInviteExported;
-                        TLObject tLObject2 = tLObject;
-                        TLRPC.TL_error tL_error2 = tL_error;
-                        in6 in6Var2 = in6Var;
-                        switch (b2) {
-                            case 0:
-                                in6Var2.getClass();
-                                if (tL_error2 == null) {
-                                    TLRPC.TL_chatInviteExported tL_chatInviteExported3 = (TLRPC.TL_chatInviteExported) tLObject2;
-                                    in6Var2.e = tL_chatInviteExported3;
-                                    TLRPC.ChatFull chatFull = in6Var2.d;
-                                    if (chatFull != null) {
-                                        chatFull.exported_invite = tL_chatInviteExported3;
-                                    }
-                                    if (in6Var2.getParentActivity() != null) {
-                                        tL_chatInviteExported2.revoked = true;
-                                        an6 l0 = in6Var2.l0();
-                                        in6Var2.k0.add(0, tL_chatInviteExported2);
-                                        in6Var2.n0(l0);
-                                        et2.u(null, 2131748863, p31.b0(in6Var2), R.raw.linkbroken, 36);
-                                        break;
-                                    }
-                                }
-                                break;
-                            default:
-                                ArrayList arrayList = in6Var2.j0;
-                                if (tL_error2 == null) {
-                                    if (tLObject2 instanceof TLRPC.TL_messages_exportedChatInviteReplaced) {
-                                        TLRPC.TL_messages_exportedChatInviteReplaced tL_messages_exportedChatInviteReplaced = (TLRPC.TL_messages_exportedChatInviteReplaced) tLObject2;
-                                        if (!in6Var2.p0) {
-                                            in6Var2.e = (TLRPC.TL_chatInviteExported) tL_messages_exportedChatInviteReplaced.new_invite;
-                                        }
-                                        tL_chatInviteExported2.revoked = true;
-                                        an6 l02 = in6Var2.l0();
-                                        if (in6Var2.p0 && in6Var2.f == dgc.h(in6Var2.getAccountInstance().a).e()) {
-                                            arrayList.remove(tL_chatInviteExported2);
-                                            arrayList.add(0, (TLRPC.TL_chatInviteExported) tL_messages_exportedChatInviteReplaced.new_invite);
-                                        } else if (in6Var2.e != null) {
-                                            in6Var2.e = (TLRPC.TL_chatInviteExported) tL_messages_exportedChatInviteReplaced.new_invite;
-                                        }
-                                        in6Var2.k0.add(0, tL_chatInviteExported2);
-                                        in6Var2.n0(l02);
-                                    } else {
-                                        in6Var2.t0.b(tL_chatInviteExported2, tLObject2);
-                                        TLRPC.ChatFull chatFull2 = in6Var2.d;
-                                        if (chatFull2 != null) {
-                                            int i = chatFull2.invitesCount - 1;
-                                            chatFull2.invitesCount = i;
-                                            if (i < 0) {
-                                                chatFull2.invitesCount = 0;
-                                            }
-                                            in6Var2.getMessagesStorage().x1(in6Var2.d.invitesCount, in6Var2.n);
-                                        }
-                                    }
-                                    if (in6Var2.getParentActivity() != null) {
-                                        et2.u(null, 2131748863, p31.b0(in6Var2), R.raw.linkbroken, 36);
-                                        break;
-                                    }
-                                }
-                                break;
-                        }
-                    }
-                });
-                break;
-            case 1:
-                final byte b2 = 1;
-                final in6 in6Var2 = this.b;
-                final TLRPC.TL_chatInviteExported tL_chatInviteExported2 = this.c;
-                gl.d3(new Runnable() { // from class: vm6
-                    @Override // java.lang.Runnable
-                    public final void run() {
-                        byte b22 = b2;
-                        TLRPC.TL_chatInviteExported tL_chatInviteExported22 = tL_chatInviteExported2;
-                        TLObject tLObject2 = tLObject;
-                        TLRPC.TL_error tL_error2 = tL_error;
-                        in6 in6Var22 = in6Var2;
-                        switch (b22) {
-                            case 0:
-                                in6Var22.getClass();
-                                if (tL_error2 == null) {
-                                    TLRPC.TL_chatInviteExported tL_chatInviteExported3 = (TLRPC.TL_chatInviteExported) tLObject2;
-                                    in6Var22.e = tL_chatInviteExported3;
-                                    TLRPC.ChatFull chatFull = in6Var22.d;
-                                    if (chatFull != null) {
-                                        chatFull.exported_invite = tL_chatInviteExported3;
-                                    }
-                                    if (in6Var22.getParentActivity() != null) {
-                                        tL_chatInviteExported22.revoked = true;
-                                        an6 l0 = in6Var22.l0();
-                                        in6Var22.k0.add(0, tL_chatInviteExported22);
-                                        in6Var22.n0(l0);
-                                        et2.u(null, 2131748863, p31.b0(in6Var22), R.raw.linkbroken, 36);
-                                        break;
-                                    }
-                                }
-                                break;
-                            default:
-                                ArrayList arrayList = in6Var22.j0;
-                                if (tL_error2 == null) {
-                                    if (tLObject2 instanceof TLRPC.TL_messages_exportedChatInviteReplaced) {
-                                        TLRPC.TL_messages_exportedChatInviteReplaced tL_messages_exportedChatInviteReplaced = (TLRPC.TL_messages_exportedChatInviteReplaced) tLObject2;
-                                        if (!in6Var22.p0) {
-                                            in6Var22.e = (TLRPC.TL_chatInviteExported) tL_messages_exportedChatInviteReplaced.new_invite;
-                                        }
-                                        tL_chatInviteExported22.revoked = true;
-                                        an6 l02 = in6Var22.l0();
-                                        if (in6Var22.p0 && in6Var22.f == dgc.h(in6Var22.getAccountInstance().a).e()) {
-                                            arrayList.remove(tL_chatInviteExported22);
-                                            arrayList.add(0, (TLRPC.TL_chatInviteExported) tL_messages_exportedChatInviteReplaced.new_invite);
-                                        } else if (in6Var22.e != null) {
-                                            in6Var22.e = (TLRPC.TL_chatInviteExported) tL_messages_exportedChatInviteReplaced.new_invite;
-                                        }
-                                        in6Var22.k0.add(0, tL_chatInviteExported22);
-                                        in6Var22.n0(l02);
-                                    } else {
-                                        in6Var22.t0.b(tL_chatInviteExported22, tLObject2);
-                                        TLRPC.ChatFull chatFull2 = in6Var22.d;
-                                        if (chatFull2 != null) {
-                                            int i = chatFull2.invitesCount - 1;
-                                            chatFull2.invitesCount = i;
-                                            if (i < 0) {
-                                                chatFull2.invitesCount = 0;
-                                            }
-                                            in6Var22.getMessagesStorage().x1(in6Var22.d.invitesCount, in6Var22.n);
-                                        }
-                                    }
-                                    if (in6Var22.getParentActivity() != null) {
-                                        et2.u(null, 2131748863, p31.b0(in6Var22), R.raw.linkbroken, 36);
-                                        break;
-                                    }
-                                }
-                                break;
-                        }
-                    }
-                });
-                break;
-            default:
-                in6 in6Var3 = this.b;
-                in6Var3.getClass();
-                gl.d3(new ok6((Object) in6Var3, (Object) tL_error, (Object) this.c, (byte) 1));
-                break;
-        }
+    public final int a() {
+        return i[this.d][j[this.a][this.b]];
+    }
+
+    public final int b() {
+        int[][] iArr = k;
+        int i2 = this.a;
+        int[] iArr2 = iArr[i2];
+        int i3 = this.b;
+        return (((a() * iArr2[i3]) / h[this.c][i2]) + this.f) * l[i3];
+    }
+
+    public final long c(long j2) {
+        long j3 = (this.b == 3 ? 384 : 1152) * j2 * 1000;
+        int b = b();
+        int[] iArr = h[this.c];
+        long j4 = j3 / (iArr[r0] * b);
+        return (this.a == 3 || this.e != 3) ? j4 : j4 / 2;
+    }
+
+    public final boolean d(um6 um6Var) {
+        return this.b == um6Var.b && this.a == um6Var.a && this.c == um6Var.c && this.e == um6Var.e;
     }
 }

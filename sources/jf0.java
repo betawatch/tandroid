@@ -1,55 +1,30 @@
 // default package
 
-import android.graphics.Point;
-import android.os.Parcel;
-import android.os.Parcelable;
+import android.graphics.Paint;
 
-/* compiled from: r8-map-id-f62e236920763c998eb624a0ee24bec0d616b5d14d253ce5ce80e1d3a8d76c43 */
-/* loaded from: classes.dex */
-public final class jf0 extends c4 {
-    public static final Parcelable.Creator<jf0> CREATOR = new vjd((byte) 14);
-    public bf0 E;
-    public byte[] F;
-    public boolean G;
-    public int a;
-    public String b;
-    public String c;
-    public int d;
-    public Point[] e;
-    public cf0 f;
-    public ff0 h;
-    public gf0 n;
-    public if0 r;
-    public hf0 s;
-    public df0 w;
-    public ze0 x;
-    public af0 y;
+/* compiled from: r8-map-id-a1fbd2bd6d1f506293aad2a8b3024b9d8b92e90e827b38a0958e3a1a37fff2c9 */
+/* loaded from: classes2.dex */
+public final class jf0 extends m86 {
+    public final stb q;
+    public final Paint r;
+    public int s;
 
-    @Override // android.os.Parcelable
-    public final void writeToParcel(Parcel parcel, int i) {
-        int r = y3f.r(parcel, 20293);
-        int i2 = this.a;
-        y3f.q(parcel, 2, 4);
-        parcel.writeInt(i2);
-        y3f.l(parcel, 3, this.b);
-        y3f.l(parcel, 4, this.c);
-        int i3 = this.d;
-        y3f.q(parcel, 5, 4);
-        parcel.writeInt(i3);
-        y3f.o(parcel, 6, this.e, i);
-        y3f.k(parcel, 7, this.f, i);
-        y3f.k(parcel, 8, this.h, i);
-        y3f.k(parcel, 9, this.n, i);
-        y3f.k(parcel, 10, this.r, i);
-        y3f.k(parcel, 11, this.s, i);
-        y3f.k(parcel, 12, this.w, i);
-        y3f.k(parcel, 13, this.x, i);
-        y3f.k(parcel, 14, this.y, i);
-        y3f.k(parcel, 15, this.E, i);
-        y3f.c(parcel, 16, this.F);
-        boolean z = this.G;
-        y3f.q(parcel, 17, 4);
-        parcel.writeInt(z ? 1 : 0);
-        y3f.s(parcel, r);
+    public jf0(ol1 ol1Var, stb stbVar) {
+        super(ol1Var, false, null);
+        Paint paint = new Paint();
+        this.r = paint;
+        this.s = 0;
+        this.q = stbVar;
+        Paint paint2 = this.c;
+        Paint.Style style = Paint.Style.STROKE;
+        paint2.setStyle(style);
+        paint.setStyle(style);
+        this.c.setAntiAlias(false);
+    }
+
+    @Override // m86
+    public final void a() {
+        super.a();
+        this.s = lo2.f(0.3f, xtb.v0(xtb.d6, this.q), this.m);
     }
 }

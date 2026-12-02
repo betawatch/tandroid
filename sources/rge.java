@@ -1,38 +1,51 @@
 // default package
 
-import java.io.Serializable;
-import java.security.MessageDigest;
-import java.security.NoSuchAlgorithmException;
-
-/* compiled from: r8-map-id-f62e236920763c998eb624a0ee24bec0d616b5d14d253ce5ce80e1d3a8d76c43 */
+/* compiled from: r8-map-id-a1fbd2bd6d1f506293aad2a8b3024b9d8b92e90e827b38a0958e3a1a37fff2c9 */
 /* loaded from: classes.dex */
-public final class rge extends lcf implements Serializable {
-    public final MessageDigest a;
-    public final int b;
-    public final boolean c;
-    public final String d;
+public final class rge extends dfe {
+    public static final rge w = new rge(0, new Object[0]);
+    public final transient Object[] r;
+    public final transient int s;
 
-    public rge() {
-        boolean z;
-        try {
-            MessageDigest messageDigest = MessageDigest.getInstance("SHA-256");
-            this.a = messageDigest;
-            this.b = messageDigest.getDigestLength();
-            this.d = "Hashing.sha256()";
-            try {
-                messageDigest.clone();
-                z = true;
-            } catch (CloneNotSupportedException unused) {
-                z = false;
-            }
-            this.c = z;
-        } catch (NoSuchAlgorithmException e) {
-            h27.c(e);
-            throw null;
-        }
+    public rge(int i, Object[] objArr) {
+        super((byte) 5);
+        this.r = objArr;
+        this.s = i;
     }
 
-    public final String toString() {
-        return this.d;
+    @Override // java.util.List
+    public final Object get(int i) {
+        ddf.a(i, this.s);
+        Object obj = this.r[i];
+        obj.getClass();
+        return obj;
+    }
+
+    @Override // dfe, tad
+    public final int p(Object[] objArr) {
+        Object[] objArr2 = this.r;
+        int i = this.s;
+        System.arraycopy(objArr2, 0, objArr, 0, i);
+        return i;
+    }
+
+    @Override // tad
+    public final int q() {
+        return this.s;
+    }
+
+    @Override // tad
+    public final int s() {
+        return 0;
+    }
+
+    @Override // java.util.AbstractCollection, java.util.Collection, java.util.List
+    public final int size() {
+        return this.s;
+    }
+
+    @Override // tad
+    public final Object[] x() {
+        return this.r;
     }
 }

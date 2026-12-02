@@ -1,55 +1,67 @@
 // default package
 
-import android.content.Context;
-import android.graphics.Canvas;
-import android.graphics.Paint;
-import android.graphics.RectF;
-import android.view.View;
+/* compiled from: r8-map-id-a1fbd2bd6d1f506293aad2a8b3024b9d8b92e90e827b38a0958e3a1a37fff2c9 */
+/* loaded from: classes.dex */
+public final /* synthetic */ class no2 implements av4 {
+    public final /* synthetic */ byte a;
 
-/* compiled from: r8-map-id-f62e236920763c998eb624a0ee24bec0d616b5d14d253ce5ce80e1d3a8d76c43 */
-/* loaded from: classes2.dex */
-public final class no2 extends View {
-    public final Paint a;
-    public final Paint b;
-    public final Paint c;
-    public final RectF d;
-    public final /* synthetic */ atb e;
-
-    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
-    public no2(Context context, atb atbVar) {
-        super(context);
-        this.e = atbVar;
-        Paint paint = new Paint(1);
-        this.a = paint;
-        Paint paint2 = new Paint(1);
-        this.b = paint2;
-        Paint paint3 = new Paint(1);
-        this.c = paint3;
-        this.d = new RectF();
-        paint2.setColor(-1);
-        paint.setColor(etb.v0(etb.d6, atbVar));
-        paint3.setColor(etb.v0(etb.nk, atbVar));
+    public /* synthetic */ no2(byte b) {
+        this.a = b;
     }
 
-    @Override // android.view.View
-    public final void onDraw(Canvas canvas) {
-        super.onDraw(canvas);
-        int i = etb.d6;
-        atb atbVar = this.e;
-        int v0 = etb.v0(i, atbVar);
-        Paint paint = this.a;
-        paint.setColor(v0);
-        int v02 = etb.v0(etb.nk, atbVar);
-        Paint paint2 = this.c;
-        paint2.setColor(v02);
-        float width = getWidth();
-        float height = getHeight();
-        RectF rectF = this.d;
-        rectF.set(0.0f, 0.0f, width, height);
-        canvas.drawRoundRect(rectF, rectF.width() / 2.0f, rectF.height() / 2.0f, paint);
-        rectF.inset(gl.M(1.33f), gl.M(1.33f));
-        canvas.drawRoundRect(rectF, rectF.width() / 2.0f, rectF.height() / 2.0f, paint2);
-        rectF.inset(gl.O(4.67f), gl.O(9.066f));
-        canvas.drawRoundRect(rectF, rectF.height() / 2.0f, rectF.height() / 2.0f, this.b);
+    @Override // av4
+    public final Object invoke(Object obj, Object obj2) {
+        oo2 oo2Var;
+        switch (this.a) {
+            case 0:
+                String str = (String) obj;
+                hz2 hz2Var = (hz2) obj2;
+                str.getClass();
+                hz2Var.getClass();
+                if (str.length() == 0) {
+                    return hz2Var.toString();
+                }
+                return str + ", " + hz2Var;
+            case 1:
+                jz2 jz2Var = (jz2) obj;
+                hz2 hz2Var2 = (hz2) obj2;
+                jz2Var.getClass();
+                hz2Var2.getClass();
+                jz2 minusKey = jz2Var.minusKey(hz2Var2.getKey());
+                x44 x44Var = x44.a;
+                if (minusKey == x44Var) {
+                    return hz2Var2;
+                }
+                gl2 gl2Var = gl2.b;
+                mz2 mz2Var = (mz2) minusKey.get(gl2Var);
+                if (mz2Var == null) {
+                    oo2Var = new oo2(hz2Var2, minusKey);
+                } else {
+                    jz2 minusKey2 = minusKey.minusKey(gl2Var);
+                    if (minusKey2 == x44Var) {
+                        return new oo2(mz2Var, hz2Var2);
+                    }
+                    oo2Var = new oo2(mz2Var, new oo2(hz2Var2, minusKey2));
+                }
+                return oo2Var;
+            case 2:
+                return Boolean.valueOf(((Boolean) obj).booleanValue());
+            case 3:
+                return ((jz2) obj).plus((hz2) obj2);
+            case 4:
+                return ((jz2) obj).plus((hz2) obj2);
+            case 5:
+                return Integer.valueOf(((Integer) obj).intValue() + 1);
+            case 6:
+                return obj;
+            case 7:
+                if (obj == null) {
+                    return null;
+                }
+                rkc.c();
+                return null;
+            default:
+                return (cxb) obj;
+        }
     }
 }

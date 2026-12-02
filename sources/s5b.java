@@ -1,100 +1,34 @@
 // default package
 
-import android.os.Bundle;
-import android.view.View;
-import org.telegram.messenger.beta.R;
+import android.animation.Animator;
+import android.animation.AnimatorListenerAdapter;
+import android.graphics.LinearGradient;
+import android.graphics.Shader;
 
-/* compiled from: r8-map-id-f62e236920763c998eb624a0ee24bec0d616b5d14d253ce5ce80e1d3a8d76c43 */
+/* compiled from: r8-map-id-a1fbd2bd6d1f506293aad2a8b3024b9d8b92e90e827b38a0958e3a1a37fff2c9 */
 /* loaded from: classes2.dex */
-public final /* synthetic */ class s5b implements kb9, y94 {
-    public final /* synthetic */ w6b a;
+public final class s5b extends AnimatorListenerAdapter {
+    public final /* synthetic */ int a;
+    public final /* synthetic */ int b;
+    public final /* synthetic */ int c;
+    public final /* synthetic */ int d;
+    public final /* synthetic */ t5b e;
 
-    public /* synthetic */ s5b(w6b w6bVar) {
-        this.a = w6bVar;
+    public s5b(t5b t5bVar, int i, int i2, int i3, int i4) {
+        this.e = t5bVar;
+        this.a = i;
+        this.b = i2;
+        this.c = i3;
+        this.d = i4;
     }
 
-    @Override // kb9
-    public final boolean c(int i, View view) {
-        final w6b w6bVar = this.a;
-        hd[] hdVarArr = w6bVar.h0;
-        b6b b6bVar = w6bVar.X;
-        int i2 = b6bVar.J;
-        final byte b = 0;
-        final byte b2 = 1;
-        if (i < i2 || i > b6bVar.K) {
-            int i3 = b6bVar.V;
-            if (i >= i3 && i <= b6bVar.W) {
-                ((p6b) w6bVar.R.get(i - i3)).c(w6bVar.a, w6bVar, hdVarArr, true);
-                return true;
-            }
-            int i4 = b6bVar.S;
-            if (i >= i4 && i <= b6bVar.T) {
-                ((p6b) w6bVar.P.get(i - i4)).c(w6bVar.a, w6bVar, hdVarArr, true);
-                return true;
-            }
-            int i5 = b6bVar.Y;
-            if (i >= i5 && i <= b6bVar.Z) {
-                ((p6b) w6bVar.Q.get(i - i5)).c(w6bVar.a, w6bVar, hdVarArr, true);
-                return true;
-            }
-        } else {
-            final z77 z77Var = ((t6b) w6bVar.z0.get(i - i2)).b;
-            if (!z77Var.w4()) {
-                hx5 K = hx5.K(w6bVar, view);
-                K.b(R.drawable.msg_stats, ue6.M0(2131743188, null), new Runnable() { // from class: r5b
-                    @Override // java.lang.Runnable
-                    public final void run() {
-                        byte b3 = b;
-                        z77 z77Var2 = z77Var;
-                        w6b w6bVar2 = w6bVar;
-                        switch (b3) {
-                            case 0:
-                                w6bVar2.presentFragment(new ia7(z77Var2));
-                                break;
-                            default:
-                                Bundle bundle = new Bundle();
-                                bundle.putLong("chat_id", w6bVar2.b);
-                                bundle.putInt("message_id", z77Var2.e1());
-                                bundle.putBoolean("need_remove_previous_same_chat_activity", false);
-                                w6bVar2.presentFragment(new ov1(bundle), false);
-                                break;
-                        }
-                    }
-                }, false);
-                K.b(R.drawable.msg_msgbubble3, ue6.M0(2131743189, null), new Runnable() { // from class: r5b
-                    @Override // java.lang.Runnable
-                    public final void run() {
-                        byte b3 = b2;
-                        z77 z77Var2 = z77Var;
-                        w6b w6bVar2 = w6bVar;
-                        switch (b3) {
-                            case 0:
-                                w6bVar2.presentFragment(new ia7(z77Var2));
-                                break;
-                            default:
-                                Bundle bundle = new Bundle();
-                                bundle.putLong("chat_id", w6bVar2.b);
-                                bundle.putInt("message_id", z77Var2.e1());
-                                bundle.putBoolean("need_remove_previous_same_chat_activity", false);
-                                w6bVar2.presentFragment(new ov1(bundle), false);
-                                break;
-                        }
-                    }
-                }, false);
-                K.Z(w6bVar.T.Z0(view, false));
-                K.c0();
-                return true;
-            }
-        }
-        return false;
-    }
-
-    @Override // y94
-    public final void v(int i, float f, float f2, z94 z94Var) {
-        this.a.t0();
-    }
-
-    @Override // y94
-    public final void D(float f, int i) {
+    @Override // android.animation.AnimatorListenerAdapter, android.animation.Animator.AnimatorListener
+    public final void onAnimationEnd(Animator animator) {
+        int f = lo2.f(1.0f, this.a, this.b);
+        t5b t5bVar = this.e;
+        t5bVar.r = f;
+        t5bVar.s = lo2.f(1.0f, this.c, this.d);
+        t5bVar.E = new LinearGradient(0.0f, 0.0f, 255.0f, 0.0f, new int[]{t5bVar.r, t5bVar.s}, new float[]{0.0f, 1.0f}, Shader.TileMode.CLAMP);
+        t5bVar.invalidate();
     }
 }

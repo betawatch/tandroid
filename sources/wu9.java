@@ -1,23 +1,96 @@
 // default package
 
-import java.util.ArrayList;
+import android.content.SharedPreferences;
+import java.lang.reflect.Array;
+import org.telegram.messenger.a;
 
-/* compiled from: r8-map-id-f62e236920763c998eb624a0ee24bec0d616b5d14d253ce5ce80e1d3a8d76c43 */
-/* loaded from: classes.dex */
-public final class wu9 implements gw9 {
-    public final /* synthetic */ xu9 a;
+/* compiled from: r8-map-id-a1fbd2bd6d1f506293aad2a8b3024b9d8b92e90e827b38a0958e3a1a37fff2c9 */
+/* loaded from: classes3.dex */
+public abstract class wu9 {
+    public static final String[] a = {"round_video_switch_back_to_front_ms", "round_video_switch_front_to_back_ms"};
+    public static final int[][] b = (int[][]) Array.newInstance((Class<?>) Integer.TYPE, 2, 8);
+    public static final int[] c = new int[2];
+    public static final int[] d = new int[2];
+    public static boolean e;
 
-    public wu9(xu9 xu9Var) {
-        this.a = xu9Var;
+    public static int a(int i) {
+        int i2 = c[i];
+        if (i2 == 0) {
+            return i == 0 ? 680 : 630;
+        }
+        int i3 = 0;
+        for (int i4 = 0; i4 < i2; i4++) {
+            i3 += b[i][i4];
+        }
+        return Math.round(i3 / i2);
     }
 
-    @Override // gw9
-    public final void onRejoinRequested() {
-        gl.d3(new v89(this, (byte) 24));
+    public static void b() {
+        int[] iArr = c;
+        if (e) {
+            return;
+        }
+        e = true;
+        SharedPreferences sharedPreferences = a.b.getSharedPreferences("mainconfig", 0);
+        int i = 0;
+        while (true) {
+            String[] strArr = a;
+            if (i >= 2) {
+                return;
+            }
+            String string = sharedPreferences.getString(strArr[i], null);
+            if (string != null && !string.isEmpty()) {
+                String[] split = string.split(",");
+                for (int max = Math.max(0, split.length - 8); max < split.length; max++) {
+                    try {
+                        int max2 = Math.max(es7.d3, Math.min(2000, Integer.parseInt(split[max])));
+                        int[] iArr2 = b[i];
+                        int i2 = iArr[i];
+                        iArr[i] = i2 + 1;
+                        iArr2[i2] = max2;
+                    } catch (NumberFormatException unused) {
+                    }
+                }
+                d[i] = iArr[i] % 8;
+            }
+            i++;
+        }
     }
 
-    @Override // gw9
-    public final void onStreamChannels(ArrayList arrayList) {
-        gl.d3(new ko9(this, arrayList, (byte) 13));
+    public static void c(int i) {
+        int i2 = c[i];
+        int i3 = i2 == 8 ? d[i] : 0;
+        StringBuilder sb = new StringBuilder(i2 * 5);
+        for (int i4 = 0; i4 < i2; i4++) {
+            if (i4 > 0) {
+                sb.append(',');
+            }
+            sb.append(b[i][(i3 + i4) % 8]);
+        }
+        a.b.getSharedPreferences("mainconfig", 0).edit().putString(a[i], sb.toString()).apply();
+    }
+
+    public static synchronized int d(mu9 mu9Var, mu9 mu9Var2, int i) {
+        int a2;
+        synchronized (wu9.class) {
+            b();
+            if (mu9Var == mu9Var2) {
+                throw new IllegalArgumentException("Camera switch direction must change");
+            }
+            int i2 = mu9Var == mu9.b ? 0 : 1;
+            int max = Math.max(es7.d3, Math.min(2000, i));
+            int[] iArr = b[i2];
+            int[] iArr2 = d;
+            iArr[iArr2[i2]] = max;
+            iArr2[i2] = (iArr2[i2] + 1) % 8;
+            int[] iArr3 = c;
+            int i3 = iArr3[i2];
+            if (i3 < 8) {
+                iArr3[i2] = i3 + 1;
+            }
+            c(i2);
+            a2 = a(i2);
+        }
+        return a2;
     }
 }

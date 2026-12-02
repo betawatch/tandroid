@@ -1,36 +1,44 @@
 // default package
 
-import android.util.Log;
-import java.util.ArrayList;
-import java.util.Iterator;
-import java.util.concurrent.atomic.AtomicReference;
+import android.view.View;
+import android.view.ViewPropertyAnimator;
 
-/* compiled from: r8-map-id-f62e236920763c998eb624a0ee24bec0d616b5d14d253ce5ce80e1d3a8d76c43 */
-/* loaded from: classes.dex */
-public final class gk4 implements zd0 {
-    public static final AtomicReference a = new AtomicReference();
+/* compiled from: r8-map-id-a1fbd2bd6d1f506293aad2a8b3024b9d8b92e90e827b38a0958e3a1a37fff2c9 */
+/* loaded from: classes2.dex */
+public final class gk4 extends yd3 {
+    @Override // yd3
+    public final void D(pd9 pd9Var) {
+        View view = pd9Var.a;
+        ViewPropertyAnimator animate = view.animate();
+        this.A.add(pd9Var);
+        animate.setDuration(this.d).alpha(0.0f).scaleX(0.0f).scaleY(0.0f).setListener(new b22(this, pd9Var, animate, view, (byte) 3)).start();
+    }
 
-    @Override // zd0
-    public final void a(boolean z) {
-        synchronized (ik4.k) {
-            ArrayList arrayList = new ArrayList(ik4.l.values());
-            int size = arrayList.size();
-            int i = 0;
-            while (i < size) {
-                Object obj = arrayList.get(i);
-                i++;
-                ik4 ik4Var = (ik4) obj;
-                if (ik4Var.e.get()) {
-                    Log.d("FirebaseApp", "Notifying background state change listeners.");
-                    Iterator it = ik4Var.i.iterator();
-                    while (it.hasNext()) {
-                        ik4 ik4Var2 = ((fk4) it.next()).a;
-                        if (!z) {
-                            ((nc3) ik4Var2.h.get()).c();
-                        }
-                    }
-                }
-            }
-        }
+    @Override // yd3
+    public final long K(long j, long j2, long j3) {
+        return 0L;
+    }
+
+    @Override // yd3
+    public final long L() {
+        return 0L;
+    }
+
+    @Override // xc9
+    public final long h() {
+        return 220L;
+    }
+
+    @Override // xc9
+    public final long j() {
+        return 220L;
+    }
+
+    @Override // yd3, sra
+    public final void p(pd9 pd9Var) {
+        super.p(pd9Var);
+        View view = pd9Var.a;
+        view.setScaleX(0.0f);
+        view.setScaleY(0.0f);
     }
 }

@@ -1,100 +1,95 @@
 // default package
 
-import android.content.Context;
-import android.graphics.Canvas;
-import android.graphics.Path;
-import android.graphics.RectF;
-import android.graphics.drawable.Drawable;
-import android.view.MotionEvent;
-import android.view.View;
-import android.widget.FrameLayout;
-import android.widget.ScrollView;
-import org.telegram.tgnet.TLObject;
+import java.nio.charset.Charset;
+import java.util.ArrayList;
+import java.util.Set;
 
-/* compiled from: r8-map-id-f62e236920763c998eb624a0ee24bec0d616b5d14d253ce5ce80e1d3a8d76c43 */
-/* loaded from: classes2.dex */
-public final class mp8 extends FrameLayout {
-    private final Path a;
-    public final /* synthetic */ ScrollView b;
-    public final /* synthetic */ Drawable c;
-    public final /* synthetic */ op8 d;
+/* compiled from: r8-map-id-a1fbd2bd6d1f506293aad2a8b3024b9d8b92e90e827b38a0958e3a1a37fff2c9 */
+/* loaded from: classes.dex */
+public final class mp8 extends sx4 {
+    private static final mp8 DEFAULT_INSTANCE;
+    private static volatile f38 PARSER = null;
+    public static final int STRINGS_FIELD_NUMBER = 1;
+    private jv5 strings_ = z19.d;
 
-    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
-    public mp8(op8 op8Var, Context context, ScrollView scrollView, Drawable drawable) {
-        super(context);
-        this.d = op8Var;
-        this.b = scrollView;
-        this.c = drawable;
-        this.a = new Path();
+    static {
+        mp8 mp8Var = new mp8();
+        DEFAULT_INSTANCE = mp8Var;
+        sx4.j(mp8.class, mp8Var);
     }
 
-    @Override // android.view.ViewGroup, android.view.View
-    public final void dispatchDraw(Canvas canvas) {
-        op8 op8Var = this.d;
-        op8Var.q0.setBounds(0, m00.A(2.0f, op8Var.C1 + op8Var.r0, 1), getMeasuredWidth(), getMeasuredHeight());
-        op8Var.q0.draw(canvas);
-        super.dispatchDraw(canvas);
-        h20 h20Var = op8Var.D1;
-        if (h20Var == null || h20Var.getVisibility() != 0 || op8Var.D1.getAlpha() == 0.0f) {
-            return;
+    public static mp8 m() {
+        return DEFAULT_INSTANCE;
+    }
+
+    public static lp8 o() {
+        return (lp8) ((qx4) DEFAULT_INSTANCE.c(5));
+    }
+
+    @Override // sx4
+    public final Object c(int i) {
+        f38 f38Var;
+        switch (op8.F(i)) {
+            case 0:
+                return (byte) 1;
+            case 1:
+                return null;
+            case 2:
+                return new f89(DEFAULT_INSTANCE, "\u0001\u0001\u0000\u0000\u0001\u0001\u0001\u0000\u0001\u0000\u0001\u001a", new Object[]{"strings_"});
+            case 3:
+                return new mp8();
+            case 4:
+                return new lp8(DEFAULT_INSTANCE);
+            case 5:
+                return DEFAULT_INSTANCE;
+            case 6:
+                f38 f38Var2 = PARSER;
+                if (f38Var2 != null) {
+                    return f38Var2;
+                }
+                synchronized (mp8.class) {
+                    f38Var = PARSER;
+                    if (f38Var == null) {
+                        f38Var = new rx4();
+                        PARSER = f38Var;
+                    }
+                }
+                return f38Var;
+            default:
+                h7d.b();
+                return null;
         }
-        int bottom = op8Var.D1.getBottom();
-        int measuredWidth = getMeasuredWidth();
-        int bottom2 = op8Var.D1.getBottom();
-        Drawable drawable = this.c;
-        drawable.setBounds(0, bottom, measuredWidth, drawable.getIntrinsicHeight() + bottom2);
-        drawable.setAlpha((int) (op8Var.D1.getAlpha() * 255.0f));
-        drawable.draw(canvas);
     }
 
-    @Override // android.view.ViewGroup, android.view.View
-    public final boolean dispatchTouchEvent(MotionEvent motionEvent) {
-        if (motionEvent.getAction() == 0) {
-            float y = motionEvent.getY();
-            op8 op8Var = this.d;
-            if (y < gl.M(2.0f) + (op8Var.C1 - op8Var.r0)) {
-                op8Var.dismiss();
+    public final void l(Set set) {
+        jv5 jv5Var = this.strings_;
+        boolean z = ((t3) jv5Var).a;
+        jv5 jv5Var2 = jv5Var;
+        if (!z) {
+            int size = jv5Var.size();
+            z19 j = ((z19) jv5Var).j(size == 0 ? 10 : size << 1);
+            this.strings_ = j;
+            jv5Var2 = j;
+        }
+        Charset charset = kv5.a;
+        if (jv5Var2 instanceof ArrayList) {
+            ((ArrayList) jv5Var2).ensureCapacity(set.size() + jv5Var2.size());
+        }
+        int size2 = jv5Var2.size();
+        for (Object obj : set) {
+            if (obj == null) {
+                String str = "Element at index " + (jv5Var2.size() - size2) + " is null.";
+                for (int size3 = jv5Var2.size() - 1; size3 >= size2; size3--) {
+                    jv5Var2.remove(size3);
+                }
+                h7d.j(str);
+                return;
             }
+            jv5Var2.add(obj);
         }
-        return super.dispatchTouchEvent(motionEvent);
     }
 
-    @Override // android.view.ViewGroup
-    public final boolean drawChild(Canvas canvas, View view, long j) {
-        if (view != this.b) {
-            return super.drawChild(canvas, view, j);
-        }
-        canvas.save();
-        this.a.rewind();
-        RectF rectF = gl.P;
-        rectF.set(getPaddingLeft(), gl.M(18.0f) + this.d.C1, getMeasuredWidth() - getPaddingRight(), getMeasuredHeight());
-        this.a.addRoundRect(rectF, gl.M(18.0f), gl.M(18.0f), Path.Direction.CW);
-        canvas.clipPath(this.a);
-        super.drawChild(canvas, view, j);
-        canvas.restore();
-        return true;
-    }
-
-    @Override // android.view.View
-    public final boolean hasOverlappingRendering() {
-        return false;
-    }
-
-    @Override // android.widget.FrameLayout, android.view.View
-    public final void onMeasure(int i, int i2) {
-        op8 op8Var = this.d;
-        op8Var.B1 = 0;
-        int makeMeasureSpec = View.MeasureSpec.makeMeasureSpec(View.MeasureSpec.getSize(i2), TLObject.FLAG_31);
-        ScrollView scrollView = this.b;
-        scrollView.measure(i, makeMeasureSpec);
-        op8Var.B1 = (View.MeasureSpec.getSize(i2) - scrollView.getMeasuredHeight()) + op8Var.r0;
-        super.onMeasure(i, i2);
-        op8Var.y0();
-    }
-
-    @Override // android.view.View
-    public final void setTranslationY(float f) {
-        super.setTranslationY(f);
-        this.d.a0(f);
+    public final jv5 n() {
+        return this.strings_;
     }
 }

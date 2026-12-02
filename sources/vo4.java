@@ -1,166 +1,48 @@
 // default package
 
-import java.io.Serializable;
-import org.telegram.tgnet.TLObject;
+import android.view.animation.Animation;
+import android.view.animation.Transformation;
 
-/* compiled from: r8-map-id-f62e236920763c998eb624a0ee24bec0d616b5d14d253ce5ce80e1d3a8d76c43 */
-/* loaded from: classes.dex */
-public final class vo4 implements mo4 {
-    public final /* synthetic */ byte a = 1;
-    public final /* synthetic */ mo4 b;
-    public final /* synthetic */ Serializable c;
+/* compiled from: r8-map-id-a1fbd2bd6d1f506293aad2a8b3024b9d8b92e90e827b38a0958e3a1a37fff2c9 */
+/* loaded from: classes2.dex */
+public final class vo4 extends Animation {
+    public final /* synthetic */ byte a;
+    public final /* synthetic */ float b;
+    public final /* synthetic */ float c;
+    public final /* synthetic */ int d;
+    public final /* synthetic */ cp4 e;
 
-    public vo4(mo4 mo4Var, jd9 jd9Var) {
-        this.b = mo4Var;
-        this.c = jd9Var;
+    public /* synthetic */ vo4(cp4 cp4Var, float f, float f2, int i, byte b) {
+        this.a = b;
+        this.e = cp4Var;
+        this.b = f;
+        this.c = f2;
+        this.d = i;
     }
 
-    /* JADX WARN: Code restructure failed: missing block: B:24:0x006a, code lost:
-    
-        if (r11.c(r10, r0) == r3) goto L23;
-     */
-    /* JADX WARN: Code restructure failed: missing block: B:26:?, code lost:
-    
-        return r3;
-     */
-    /* JADX WARN: Code restructure failed: missing block: B:29:0x0054, code lost:
-    
-        if (r11 != r3) goto L19;
-     */
-    /* JADX WARN: Multi-variable type inference failed */
-    /* JADX WARN: Removed duplicated region for block: B:10:0x002c  */
-    /* JADX WARN: Removed duplicated region for block: B:14:0x0072  */
-    /* JADX WARN: Removed duplicated region for block: B:17:? A[RETURN, SYNTHETIC] */
-    /* JADX WARN: Removed duplicated region for block: B:23:0x005e  */
-    /* JADX WARN: Removed duplicated region for block: B:27:0x006e  */
-    /* JADX WARN: Removed duplicated region for block: B:28:0x0043  */
-    /* JADX WARN: Removed duplicated region for block: B:39:0x0094  */
-    /* JADX WARN: Removed duplicated region for block: B:47:0x00a1  */
-    /* JADX WARN: Type inference failed for: r9v14 */
-    @Override // mo4
-    /*
-        Code decompiled incorrectly, please refer to instructions dump.
-    */
-    public final Object c(Object obj, dy2 dy2Var) {
-        uo4 uo4Var;
-        int i;
-        ap4 ap4Var;
-        Object obj2;
-        int i2;
-        ?? r9;
-        vo4 vo4Var;
+    @Override // android.view.animation.Animation
+    public final void applyTransformation(float f, Transformation transformation) {
         byte b = this.a;
-        Object obj3 = lec.a;
-        Object obj4 = zy2.a;
-        boolean z = true;
+        int i = this.d;
+        cp4 cp4Var = this.e;
+        float f2 = this.c;
+        float f3 = this.b;
         switch (b) {
             case 0:
-                try {
-                    if (dy2Var instanceof uo4) {
-                        uo4Var = (uo4) dy2Var;
-                        int i3 = uo4Var.d;
-                        if ((i3 & TLObject.FLAG_31) != 0) {
-                            uo4Var.d = i3 - TLObject.FLAG_31;
-                            Object obj5 = uo4Var.b;
-                            i = uo4Var.d;
-                            if (i != 0) {
-                                m3f.b(obj5);
-                                mo4 mo4Var = this.b;
-                                uo4Var.a = this;
-                                uo4Var.d = 1;
-                                Object c = mo4Var.c(obj, uo4Var);
-                                this = c;
-                                if (c == obj4) {
-                                    obj3 = obj4;
-                                    this = c;
-                                }
-                            } else {
-                                if (i != 1) {
-                                    rmb.g("call to 'resume' before 'invoke' with coroutine");
-                                    return null;
-                                }
-                                vo4 vo4Var2 = uo4Var.a;
-                                m3f.b(obj5);
-                                this = vo4Var2;
-                            }
-                            return obj3;
-                        }
-                    }
-                    if (i != 0) {
-                    }
-                    return obj3;
-                } catch (Throwable th) {
-                    ((jd9) this.c).a = th;
-                    throw th;
-                }
-                uo4Var = new uo4(this, dy2Var);
-                Object obj52 = uo4Var.b;
-                i = uo4Var.d;
+                float A = jg4.A(f2, f3, f, f3);
+                cp4Var.getClass();
+                cp4Var.i.setX(A + (cp4Var.f.getWidth() - i));
+                float f4 = 1.0f - f;
+                cp4Var.l.setAlpha(f4);
+                cp4Var.j.setAlpha(f4);
+                break;
             default:
-                if (dy2Var instanceof ap4) {
-                    ap4Var = (ap4) dy2Var;
-                    int i4 = ap4Var.c;
-                    if ((i4 & TLObject.FLAG_31) != 0) {
-                        ap4Var.c = i4 - TLObject.FLAG_31;
-                        obj2 = ap4Var.b;
-                        i2 = ap4Var.c;
-                        if (i2 != 0) {
-                            m3f.b(obj2);
-                            b93 b93Var = (b93) this.c;
-                            ap4Var.a = this;
-                            ap4Var.e = obj;
-                            ap4Var.c = 1;
-                            obj2 = b93Var.invoke(obj, ap4Var);
-                            this = this;
-                            break;
-                        } else {
-                            if (i2 != 1) {
-                                if (i2 != 2) {
-                                    rmb.g("call to 'resume' before 'invoke' with coroutine");
-                                    return null;
-                                }
-                                vo4 vo4Var3 = ap4Var.a;
-                                m3f.b(obj2);
-                                vo4Var = vo4Var3;
-                                if (z) {
-                                    return obj3;
-                                }
-                                throw new j1(vo4Var);
-                            }
-                            obj = ap4Var.e;
-                            vo4 vo4Var4 = ap4Var.a;
-                            m3f.b(obj2);
-                            r9 = vo4Var4;
-                        }
-                        if (!((Boolean) obj2).booleanValue()) {
-                            mo4 mo4Var2 = r9.b;
-                            ap4Var.a = r9;
-                            ap4Var.e = null;
-                            ap4Var.c = 2;
-                            vo4Var = r9;
-                            break;
-                        } else {
-                            z = false;
-                            vo4Var = r9;
-                        }
-                        if (z) {
-                        }
-                    }
-                }
-                ap4Var = new ap4(this, dy2Var);
-                obj2 = ap4Var.b;
-                i2 = ap4Var.c;
-                if (i2 != 0) {
-                }
-                if (!((Boolean) obj2).booleanValue()) {
-                }
-                if (z) {
-                }
+                float A2 = jg4.A(f2, f3, f, f3);
+                cp4Var.getClass();
+                cp4Var.i.setX(A2 + (cp4Var.f.getWidth() - i));
+                cp4Var.l.setAlpha(f);
+                cp4Var.j.setAlpha(f);
+                break;
         }
-    }
-
-    public vo4(b93 b93Var, mo4 mo4Var) {
-        this.c = b93Var;
-        this.b = mo4Var;
     }
 }

@@ -1,161 +1,60 @@
 // default package
 
-import android.app.Activity;
-import android.graphics.Canvas;
-import android.text.Layout;
-import android.view.MotionEvent;
 import android.view.View;
-import android.view.accessibility.AccessibilityNodeInfo;
+import android.view.ViewGroup;
 import java.util.ArrayList;
 import org.telegram.tgnet.tl.TL_iv;
 import org.telegram.ui.o;
 
-/* compiled from: r8-map-id-f62e236920763c998eb624a0ee24bec0d616b5d14d253ce5ce80e1d3a8d76c43 */
+/* compiled from: r8-map-id-a1fbd2bd6d1f506293aad2a8b3024b9d8b92e90e827b38a0958e3a1a37fff2c9 */
 /* loaded from: classes2.dex */
-public final class vu extends View implements frb, cw {
-    public final xl5 a;
-    public final cx b;
-    public aw c;
-    public TL_iv.pageBlockKicker d;
-    public int e;
-    public int f;
+public final class vu extends sc9 {
+    public final /* synthetic */ yu c;
 
-    public vu(Activity activity, xl5 xl5Var, cx cxVar) {
-        super(activity);
-        this.a = xl5Var;
-        this.b = cxVar;
+    public vu(yu yuVar) {
+        this.c = yuVar;
     }
 
-    @Override // cw
-    public int getBoundLeft() {
-        aw awVar = this.c;
-        if (awVar == null) {
-            return -1;
+    @Override // sc9
+    public final int b() {
+        TL_iv.pageBlockCollage pageblockcollage = this.c.s;
+        if (pageblockcollage == null) {
+            return 0;
         }
-        return zo8.h(this.a, 18.0f, awVar.m() + awVar.s);
+        return pageblockcollage.items.size();
     }
 
-    @Override // cw
-    public int getBoundRight() {
-        aw awVar = this.c;
-        if (awVar == null) {
-            return -1;
-        }
-        return zo8.C(this.a, 18.0f, awVar.n() + awVar.s);
+    @Override // sc9
+    public final int d(int i) {
+        ArrayList<TL_iv.PageBlock> arrayList = this.c.s.items;
+        return arrayList.get((arrayList.size() - i) - 1) instanceof TL_iv.pageBlockPhoto ? 0 : 1;
     }
 
-    @Override // cw
-    public int getLastLineBoundRight() {
-        aw awVar = this.c;
-        if (awVar == null) {
-            return -1;
-        }
-        return zo8.C(this.a, 18.0f, awVar.o() + awVar.s);
-    }
-
-    public /* bridge */ /* synthetic */ int getMinWidth() {
-        return zo8.a(this);
-    }
-
-    @Override // frb
-    public final void k(ArrayList arrayList) {
-        aw awVar = this.c;
-        if (awVar != null) {
-            arrayList.add(awVar);
-        }
-    }
-
-    @Override // android.view.View
-    public final void onAttachedToWindow() {
-        super.onAttachedToWindow();
-        aw awVar = this.c;
-        if (awVar != null) {
-            awVar.k(this);
-        }
-    }
-
-    @Override // android.view.View
-    public final void onDetachedFromWindow() {
-        super.onDetachedFromWindow();
-        aw awVar = this.c;
-        if (awVar != null) {
-            awVar.h(this);
-        }
-    }
-
-    @Override // android.view.View
-    public final void onDraw(Canvas canvas) {
-        if (this.d == null || this.c == null) {
-            return;
-        }
-        canvas.save();
-        canvas.translate(this.e, this.f);
-        o.s(this.a, canvas, this, 0);
-        this.c.d(canvas, this);
-        canvas.restore();
-    }
-
-    @Override // android.view.View
-    public final void onInitializeAccessibilityNodeInfo(AccessibilityNodeInfo accessibilityNodeInfo) {
-        super.onInitializeAccessibilityNodeInfo(accessibilityNodeInfo);
-        accessibilityNodeInfo.setClassName("android.widget.TextView");
-        accessibilityNodeInfo.setEnabled(true);
-        accessibilityNodeInfo.setClickable(false);
-        accessibilityNodeInfo.setLongClickable(false);
-        aw awVar = this.c;
-        if (awVar == null) {
-            return;
-        }
-        accessibilityNodeInfo.setText(o.f(2131754856, o.g(this.a, this.b, awVar)));
-    }
-
-    @Override // android.view.View
-    public final void onMeasure(int i, int i2) {
-        vu vuVar;
-        int i3;
-        int size = View.MeasureSpec.getSize(i);
-        xl5 xl5Var = this.a;
-        xl5Var.getClass();
-        this.e = gl.M(18.0f);
-        TL_iv.pageBlockKicker pageblockkicker = this.d;
-        if (pageblockkicker != null) {
-            if (pageblockkicker.first) {
-                this.f = gl.M(16.0f);
-                i3 = gl.M(8.0f);
-            } else {
-                this.f = gl.M(8.0f);
-                i3 = 0;
-            }
-            TL_iv.RichText richText = this.d.text;
-            xl5 xl5Var2 = this.a;
-            int h = zo8.h(xl5Var2, 36.0f, size);
-            int i4 = this.f;
-            TL_iv.pageBlockKicker pageblockkicker2 = this.d;
-            cx cxVar = this.b;
-            vuVar = this;
-            aw n = o.n(xl5Var2, vuVar, null, richText, h, i4, pageblockkicker2, (cxVar == null || !cxVar.H) ? Layout.Alignment.ALIGN_NORMAL : n5b.a(), 0, this.b);
-            vuVar.c = n;
-            if (n != null) {
-                xl5Var.getClass();
-                i3 += vuVar.c.d.getHeight() + gl.M(16.0f);
-                aw awVar = vuVar.c;
-                awVar.s = vuVar.e;
-                awVar.w = vuVar.f;
-            }
+    @Override // sc9
+    public final void t(pd9 pd9Var, int i) {
+        yu yuVar = this.c;
+        xu xuVar = yuVar.w;
+        ArrayList<TL_iv.PageBlock> arrayList = yuVar.s.items;
+        TL_iv.PageBlock pageBlock = arrayList.get((arrayList.size() - i) - 1);
+        int i2 = pd9Var.f;
+        View view = pd9Var.a;
+        if (i2 == 0) {
+            ov ovVar = (ov) view;
+            ovVar.S = (l87) xuVar.b.get(pageBlock);
+            ovVar.a((TL_iv.pageBlockPhoto) pageBlock, yuVar.x.F.cached_page, false, true);
         } else {
-            vuVar = this;
-            i3 = 1;
+            jw jwVar = (jw) view;
+            jwVar.U = (l87) xuVar.b.get(pageBlock);
+            TL_iv.pageBlockVideo pageblockvideo = (TL_iv.pageBlockVideo) pageBlock;
+            jwVar.b(pageblockvideo, (kw) yuVar.y.E.f(pageblockvideo.video_id), false, true);
         }
-        vuVar.setMeasuredDimension(size, i3);
     }
 
-    @Override // android.view.View
-    public final boolean onTouchEvent(MotionEvent motionEvent) {
-        return o.i(this.a, this.b, motionEvent, this, this.c, this.e, this.f) || super.onTouchEvent(motionEvent);
-    }
-
-    public void setBlock(TL_iv.pageBlockKicker pageblockkicker) {
-        this.d = pageblockkicker;
-        requestLayout();
+    @Override // sc9
+    public final pd9 x(ViewGroup viewGroup, int i) {
+        yu yuVar = this.c;
+        px pxVar = yuVar.x;
+        o oVar = yuVar.y;
+        return new wb9(i != 0 ? new jw(yuVar.getContext(), oVar, pxVar, 2) : new ov(yuVar.getContext(), oVar, pxVar, 2));
     }
 }

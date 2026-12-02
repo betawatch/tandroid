@@ -1,88 +1,17 @@
 // default package
 
-/* compiled from: r8-map-id-f62e236920763c998eb624a0ee24bec0d616b5d14d253ce5ce80e1d3a8d76c43 */
+/* compiled from: r8-map-id-a1fbd2bd6d1f506293aad2a8b3024b9d8b92e90e827b38a0958e3a1a37fff2c9 */
 /* loaded from: classes.dex */
-public final class h5f implements g7f {
-    public final zne a;
-    public final v9f b;
-    public final gve c;
-
-    public h5f(v9f v9fVar, gve gveVar, zne zneVar) {
-        this.b = v9fVar;
-        gveVar.getClass();
-        this.c = gveVar;
-        this.a = zneVar;
-    }
-
-    @Override // g7f
-    public final boolean a(Object obj) {
-        this.c.getClass();
-        et2.t(obj);
-        throw null;
-    }
-
-    @Override // g7f
-    public final void b(Object obj) {
-        this.b.getClass();
-        ((xxe) obj).zzb.e = false;
-        this.c.getClass();
-        et2.t(obj);
-        throw null;
-    }
-
-    @Override // g7f
-    public final void c(Object obj, byte[] bArr, int i, int i2, eld eldVar) {
-        xxe xxeVar = (xxe) obj;
-        if (xxeVar.zzb == z9f.f) {
-            xxeVar.zzb = z9f.b();
+public abstract class h5f {
+    public static final s4a a(Object obj) {
+        if (obj != tf3.a) {
+            return (s4a) obj;
         }
-        obj.getClass();
-        throw new ClassCastException();
+        knb.g("Does not contain segment");
+        return null;
     }
 
-    @Override // g7f
-    public final void d(xxe xxeVar, xxe xxeVar2) {
-        o7f.h(this.b, xxeVar, xxeVar2);
-    }
-
-    @Override // g7f
-    public final void e(Object obj, zed zedVar) {
-        this.c.getClass();
-        et2.t(obj);
-        throw null;
-    }
-
-    @Override // g7f
-    public final boolean f(xxe xxeVar, xxe xxeVar2) {
-        this.b.getClass();
-        return xxeVar.zzb.equals(xxeVar2.zzb);
-    }
-
-    @Override // g7f
-    public final int g(xxe xxeVar) {
-        this.b.getClass();
-        return xxeVar.zzb.hashCode();
-    }
-
-    @Override // g7f
-    public final Object zza() {
-        return ((txe) ((xxe) this.a).d(5)).e();
-    }
-
-    @Override // g7f
-    public final int zzb(Object obj) {
-        this.b.getClass();
-        z9f z9fVar = ((xxe) obj).zzb;
-        int i = z9fVar.d;
-        if (i != -1) {
-            return i;
-        }
-        int i2 = 0;
-        for (int i3 = 0; i3 < z9fVar.a; i3++) {
-            int i4 = z9fVar.b[i3] >>> 3;
-            i2 += vte.i(3, (bte) z9fVar.c[i3]) + vte.s(2, i4) + (vte.t(8) << 1);
-        }
-        z9fVar.d = i2;
-        return i2;
+    public static final boolean b(Object obj) {
+        return obj == tf3.a;
     }
 }

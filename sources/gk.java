@@ -1,74 +1,32 @@
 // default package
 
-import android.content.Intent;
-import android.text.TextUtils;
-import org.telegram.messenger.Utilities;
-import org.telegram.messenger.a;
-import org.telegram.tgnet.TLRPC;
+import android.net.Uri;
 
-/* compiled from: r8-map-id-f62e236920763c998eb624a0ee24bec0d616b5d14d253ce5ce80e1d3a8d76c43 */
+/* compiled from: r8-map-id-a1fbd2bd6d1f506293aad2a8b3024b9d8b92e90e827b38a0958e3a1a37fff2c9 */
 /* loaded from: classes.dex */
 public final /* synthetic */ class gk implements Runnable {
     public final /* synthetic */ byte a;
-    public final /* synthetic */ Intent b;
+    public final /* synthetic */ ik b;
 
-    public /* synthetic */ gk(Intent intent, byte b) {
+    public /* synthetic */ gk(ik ikVar, byte b) {
         this.a = b;
-        this.b = intent;
+        this.b = ikVar;
     }
 
     @Override // java.lang.Runnable
     public final void run() {
         byte b = this.a;
-        Intent intent = this.b;
+        ik ikVar = this.b;
         switch (b) {
             case 0:
-                try {
-                    int i = dgc.t0;
-                    a.v();
-                    byte b2 = 0;
-                    if (!gl.o2(false) && !wja.B) {
-                        String stringExtra = intent.getStringExtra("android.intent.extra.TEXT");
-                        if (!TextUtils.isEmpty(stringExtra)) {
-                            String stringExtra2 = intent.getStringExtra("com.google.android.voicesearch.extra.RECIPIENT_CONTACT_URI");
-                            long parseLong = Long.parseLong(intent.getStringExtra("com.google.android.voicesearch.extra.RECIPIENT_CONTACT_CHAT_ID"));
-                            TLRPC.User X1 = fg7.s1(i).X1(Long.valueOf(parseLong));
-                            if (X1 == null && (X1 = vi7.a0(i).j0(parseLong)) != null) {
-                                fg7.s1(i).i4(X1, true, false);
-                            }
-                            if (X1 != null) {
-                                pw2.r(i);
-                                if (stringExtra2 != null) {
-                                    Utilities.h.c(new uv2(stringExtra2, b2));
-                                }
-                                oca.B(i).q0(mca.b(stringExtra, X1.id, null, null, null, true, null, null, null, true, 0, 0, null, false));
-                                break;
-                            }
-                        }
-                    }
-                } catch (Exception e) {
-                    zd4.g(e, true);
-                    return;
-                }
+                ikVar.a.unregisterReceiver(ikVar.d);
                 break;
             case 1:
-                a.b.sendBroadcast(intent);
+                ikVar.a();
                 break;
-            case 2:
-                a.b.sendBroadcast(intent);
-                break;
-            case 3:
-                a.b.sendBroadcast(intent);
-                break;
-            case 4:
-                try {
-                    a.b.sendBroadcast(intent);
-                    break;
-                } catch (Exception unused) {
-                    return;
-                }
             default:
-                a.b.sendBroadcast(intent);
+                Uri uri = ik.g;
+                ikVar.b();
                 break;
         }
     }

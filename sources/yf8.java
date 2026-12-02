@@ -1,51 +1,27 @@
 // default package
 
-import android.content.Context;
-import android.graphics.Canvas;
-import android.graphics.Path;
-import android.graphics.RectF;
-import org.telegram.ui.PhotoViewer;
-
-/* compiled from: r8-map-id-f62e236920763c998eb624a0ee24bec0d616b5d14d253ce5ce80e1d3a8d76c43 */
+/* compiled from: r8-map-id-a1fbd2bd6d1f506293aad2a8b3024b9d8b92e90e827b38a0958e3a1a37fff2c9 */
 /* loaded from: classes2.dex */
-public final class yf8 extends ulc {
-    private final Path h0;
-    public final im0 i0;
-    public final /* synthetic */ PhotoViewer j0;
+public final /* synthetic */ class yf8 implements qic {
+    public final /* synthetic */ byte a;
+    public final /* synthetic */ ig8 b;
 
-    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
-    public yf8(Context context, PhotoViewer photoViewer) {
-        super(context);
-        this.j0 = photoViewer;
-        this.h0 = new Path();
-        this.i0 = new im0(photoViewer.c0, this, 0, false);
+    public /* synthetic */ yf8(ig8 ig8Var, byte b) {
+        this.a = b;
+        this.b = ig8Var;
     }
 
-    @Override // ulc
-    public final void b(Canvas canvas, RectF rectF) {
-        canvas.save();
-        canvas.clipRect(rectF);
-        float f = -getX();
-        PhotoViewer photoViewer = this.j0;
-        canvas.translate(f - photoViewer.X7.getX(), (-getY()) - photoViewer.X7.getY());
-        photoViewer.Q(canvas, this.i0, -14803426, 855638016, false, true, false);
-        canvas.restore();
-    }
-
-    @Override // android.view.View
-    public final void invalidate() {
-        byte b;
-        if (wja.Z && ((b = this.j0.m4) == 1 || b == 2 || b == 3)) {
-            return;
-        }
-        super.invalidate();
-    }
-
-    @Override // android.view.View
-    public final void setTranslationY(float f) {
-        if (getTranslationY() != f) {
-            super.setTranslationY(f);
-            this.j0.f0.invalidate();
+    @Override // qic
+    public final void a(Object obj) {
+        byte b = this.a;
+        ig8 ig8Var = this.b;
+        switch (b) {
+            case 0:
+                new b41(ig8Var.b.f0, null).m(a41.r, 1, -115203550, -1, null).j();
+                break;
+            default:
+                new b41(ig8Var.b.f0, null).m(a41.r, 1, -115203550, -1, null).j();
+                break;
         }
     }
 }

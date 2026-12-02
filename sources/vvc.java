@@ -1,34 +1,121 @@
 // default package
 
 import android.content.Context;
+import android.graphics.Canvas;
 import android.view.View;
+import android.view.ViewGroup;
+import android.widget.FrameLayout;
+import org.telegram.tgnet.TLObject;
 
-/* compiled from: r8-map-id-f62e236920763c998eb624a0ee24bec0d616b5d14d253ce5ce80e1d3a8d76c43 */
+/* compiled from: r8-map-id-a1fbd2bd6d1f506293aad2a8b3024b9d8b92e90e827b38a0958e3a1a37fff2c9 */
 /* loaded from: classes3.dex */
-public final class vvc extends gdc {
-    public static final /* synthetic */ int b = 0;
+public final class vvc extends FrameLayout {
+    public final /* synthetic */ byte a;
+    public final /* synthetic */ ywc b;
 
-    static {
-        gdc.h(new vvc());
+    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
+    public /* synthetic */ vvc(ywc ywcVar, Context context, byte b) {
+        super(context);
+        this.a = b;
+        this.b = ywcVar;
     }
 
-    @Override // gdc
-    public final void b(View view, hdc hdcVar, boolean z, qec qecVar, vec vecVar) {
-        ((wvc) view).a(hdcVar.k, hdcVar.m, hdcVar.n);
+    @Override // android.view.ViewGroup, android.view.View
+    public final void dispatchSetPressed(boolean z) {
+        switch (this.a) {
+            case 0:
+                break;
+            default:
+                super.dispatchSetPressed(z);
+                break;
+        }
     }
 
-    @Override // gdc
-    public final View d(Context context, ub9 ub9Var, int i, atb atbVar) {
-        return new wvc(context, atbVar);
+    @Override // android.view.ViewGroup
+    public final boolean drawChild(Canvas canvas, View view, long j) {
+        int i;
+        switch (this.a) {
+            case 0:
+                ywc ywcVar = this.b;
+                if (ywcVar.v0) {
+                    wa waVar = ywcVar.a;
+                    i = -(waVar != null ? waVar.getPaddingTop() : 0);
+                } else {
+                    i = 0;
+                }
+                canvas.save();
+                int width = getWidth();
+                int height = getHeight();
+                wa waVar2 = ywcVar.a;
+                canvas.clipRect(0, i, width, (waVar2 != null ? waVar2.getPaddingBottom() : 0) + height);
+                boolean drawChild = super.drawChild(canvas, view, j);
+                canvas.restore();
+                return drawChild;
+            default:
+                return super.drawChild(canvas, view, j);
+        }
     }
 
-    @Override // gdc
-    public final boolean f() {
-        return false;
+    @Override // android.view.ViewGroup, android.view.View
+    public final void onAttachedToWindow() {
+        switch (this.a) {
+            case 0:
+                super.onAttachedToWindow();
+                if (getParent() instanceof ViewGroup) {
+                    ((ViewGroup) getParent()).setClipChildren(false);
+                    break;
+                }
+                break;
+            default:
+                super.onAttachedToWindow();
+                break;
+        }
     }
 
-    @Override // gdc
-    public final boolean g() {
-        return true;
+    @Override // android.widget.FrameLayout, android.view.ViewGroup, android.view.View
+    public final void onLayout(boolean z, int i, int i2, int i3, int i4) {
+        switch (this.a) {
+            case 0:
+                ywc ywcVar = this.b;
+                is1 is1Var = ywcVar.x0;
+                wa waVar = ywcVar.a;
+                int i5 = -(waVar != null ? waVar.getPaddingTop() : 0);
+                int i6 = i3 - i;
+                int i7 = i4 - i2;
+                wa waVar2 = ywcVar.a;
+                is1Var.layout(0, i5, i6, (waVar2 != null ? waVar2.getPaddingBottom() : 0) + i7);
+                break;
+            default:
+                super.onLayout(z, i, i2, i3, i4);
+                break;
+        }
+    }
+
+    @Override // android.widget.FrameLayout, android.view.View
+    public final void onMeasure(int i, int i2) {
+        byte b = this.a;
+        ywc ywcVar = this.b;
+        switch (b) {
+            case 0:
+                int size = View.MeasureSpec.getSize(i);
+                int size2 = View.MeasureSpec.getSize(i2);
+                setMeasuredDimension(size, size2);
+                ywcVar.h1(0);
+                ywcVar.h1(1);
+                is1 is1Var = ywcVar.x0;
+                int makeMeasureSpec = View.MeasureSpec.makeMeasureSpec(size, TLObject.FLAG_30);
+                wa waVar = ywcVar.a;
+                int paddingTop = (waVar != null ? waVar.getPaddingTop() : 0) + size2;
+                wa waVar2 = ywcVar.a;
+                is1Var.measure(makeMeasureSpec, View.MeasureSpec.makeMeasureSpec((waVar2 != null ? waVar2.getPaddingBottom() : 0) + paddingTop, TLObject.FLAG_30));
+                break;
+            default:
+                super.onMeasure(i, i2);
+                setMeasuredDimension(getMeasuredWidth(), (int) Math.ceil(ywcVar.T.c(ol.M(4.0f))));
+                break;
+        }
+    }
+
+    private final void a(boolean z) {
     }
 }

@@ -1,24 +1,23 @@
 // default package
 
-/* JADX WARN: Failed to restore enum class, 'enum' modifier and super class removed */
-/* JADX WARN: Unknown enum class pattern. Please report as an issue! */
-/* compiled from: r8-map-id-f62e236920763c998eb624a0ee24bec0d616b5d14d253ce5ce80e1d3a8d76c43 */
-/* loaded from: classes.dex */
+import android.graphics.Paint;
+
+/* compiled from: r8-map-id-a1fbd2bd6d1f506293aad2a8b3024b9d8b92e90e827b38a0958e3a1a37fff2c9 */
+/* loaded from: classes2.dex */
 public final class f19 {
-    public static final f19 a;
-    public static final /* synthetic */ f19[] b;
+    public Paint a;
+    public Paint b;
+    public float c;
+    public int d;
+    public int e;
+    public float f;
 
-    static {
-        f19 f19Var = new f19("DEFAULT", 0);
-        a = f19Var;
-        b = new f19[]{f19Var, new f19("SIGNED", 1), new f19("FIXED", 2)};
-    }
-
-    public static f19 valueOf(String str) {
-        return (f19) Enum.valueOf(f19.class, str);
-    }
-
-    public static f19[] values() {
-        return (f19[]) b.clone();
+    public final void a(float f) {
+        this.c = f;
+        if (f < 0.0f) {
+            this.c = 0.0f;
+        } else if (f > 1.0f) {
+            this.c = 1.0f;
+        }
     }
 }

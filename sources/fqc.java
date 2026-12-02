@@ -1,43 +1,88 @@
 // default package
 
-import android.app.Activity;
-import android.content.Context;
-import org.telegram.tgnet.TLRPC;
-import org.telegram.ui.ActionBar.e;
+import android.animation.Animator;
+import android.animation.AnimatorListenerAdapter;
 
-/* compiled from: r8-map-id-f62e236920763c998eb624a0ee24bec0d616b5d14d253ce5ce80e1d3a8d76c43 */
+/* compiled from: r8-map-id-a1fbd2bd6d1f506293aad2a8b3024b9d8b92e90e827b38a0958e3a1a37fff2c9 */
 /* loaded from: classes2.dex */
-public final class fqc extends fz5 {
-    public final /* synthetic */ TLRPC.User i1;
-    public final /* synthetic */ TLRPC.Chat j1;
-    public final /* synthetic */ String k1;
-    public final /* synthetic */ TLRPC.InputPeer l1;
-    public final /* synthetic */ boolean m1;
-    public final /* synthetic */ boolean n1;
-    public final /* synthetic */ boolean o1;
-    public final /* synthetic */ Activity p1;
-    public final /* synthetic */ e q1;
-    public final /* synthetic */ k5 r1;
-    public final /* synthetic */ boolean s1;
+public final class fqc extends AnimatorListenerAdapter {
+    public final /* synthetic */ byte a;
+    public final /* synthetic */ qqc b;
 
-    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
-    public fqc(Context context, TLRPC.Chat chat, TLRPC.User user, TLRPC.Chat chat2, String str, TLRPC.InputPeer inputPeer, boolean z, boolean z2, boolean z3, Activity activity, e eVar, k5 k5Var, boolean z4) {
-        super(context, chat);
-        this.i1 = user;
-        this.j1 = chat2;
-        this.k1 = str;
-        this.l1 = inputPeer;
-        this.m1 = z;
-        this.n1 = z2;
-        this.o1 = z3;
-        this.p1 = activity;
-        this.q1 = eVar;
-        this.r1 = k5Var;
-        this.s1 = z4;
+    public /* synthetic */ fqc(qqc qqcVar, byte b) {
+        this.a = b;
+        this.b = qqcVar;
     }
 
-    @Override // fz5
-    public final void y0() {
-        gqc.b(this.i1, this.j1, this.k1, this.l1, false, this.m1, this.n1, this.o1, this.p1, this.q1, this.r1, false, true, this.s1);
+    @Override // android.animation.AnimatorListenerAdapter, android.animation.Animator.AnimatorListener
+    public final void onAnimationEnd(Animator animator) {
+        ul ulVar;
+        ul ulVar2;
+        byte b = this.a;
+        qqc qqcVar = this.b;
+        switch (b) {
+            case 0:
+                qqcVar.i1 = null;
+                qqcVar.f1 = 1.0f;
+                qqcVar.Y0 = 0.0f;
+                qqcVar.Z0 = 0.0f;
+                qqcVar.s.invalidate();
+                break;
+            case 1:
+                hrc.d().a.setAlpha(1.0f);
+                ol.e3(new iqc(this, (byte) 0), 200L);
+                break;
+            case 2:
+                qqcVar.L0.e();
+                qqcVar.Z.setCornerRadius(-1.0f);
+                qqcVar.E0 = false;
+                qqcVar.Z.c0 = false;
+                qqcVar.q0 = qqcVar.p0;
+                qqcVar.y();
+                break;
+            case 3:
+                for (af0 af0Var : qqcVar.W) {
+                    dm dmVar = af0Var.e;
+                    if (dmVar != null && (ulVar = dmVar.k) != null) {
+                        ulVar.u0 = true;
+                        ulVar.w0(false);
+                    }
+                }
+                break;
+            case 4:
+                qqcVar.s();
+                for (af0 af0Var2 : qqcVar.W) {
+                    dm dmVar2 = af0Var2.e;
+                    if (dmVar2 != null && (ulVar2 = dmVar2.k) != null) {
+                        ulVar2.u0 = false;
+                        ulVar2.x0();
+                    }
+                }
+                qqcVar.S.setVisibility(8);
+                break;
+            case 5:
+                qqcVar.F.setText(pf6.M0(2131743128, null));
+                qqcVar.F.animate().alpha(1.0f).setDuration(70L).setListener(null).start();
+                break;
+            case 6:
+                if (qqcVar.a0.getTag() == null) {
+                    qqcVar.a0.setVisibility(8);
+                    break;
+                }
+                break;
+            case 7:
+                qqcVar.Z.setTranslationX(0.0f);
+                qqcVar.Z.setTranslationY(0.0f);
+                qqcVar.Z.setScaleY(1.0f);
+                qqcVar.Z.setScaleX(1.0f);
+                qqcVar.Z.setVisibility(8);
+                break;
+            case 8:
+                qqcVar.E.setVisibility(8);
+                break;
+            default:
+                qqcVar.f0.setVisibility(8);
+                break;
+        }
     }
 }

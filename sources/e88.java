@@ -1,35 +1,39 @@
 // default package
 
-import androidx.recyclerview.widget.RecyclerView;
-
-/* compiled from: r8-map-id-f62e236920763c998eb624a0ee24bec0d616b5d14d253ce5ce80e1d3a8d76c43 */
+/* compiled from: r8-map-id-a1fbd2bd6d1f506293aad2a8b3024b9d8b92e90e827b38a0958e3a1a37fff2c9 */
 /* loaded from: classes2.dex */
-public final class e88 extends pc9 {
-    public final /* synthetic */ boolean a;
-    public final /* synthetic */ k88 b;
+public final /* synthetic */ class e88 implements qic {
+    public final /* synthetic */ byte a;
+    public final /* synthetic */ h98 b;
 
-    /* JADX WARN: Multi-variable type inference failed */
-    public e88(k88 k88Var, int i) {
-        this.b = k88Var;
-        this.a = i;
+    public /* synthetic */ e88(h98 h98Var, byte b) {
+        this.a = b;
+        this.b = h98Var;
     }
 
-    @Override // pc9
-    public final void b(RecyclerView recyclerView, int i, int i2) {
-        k88 k88Var = this.b;
-        k88Var.h();
-        if (k88Var.L != null) {
-            if (k88Var.K == null || !k88Var.b()) {
-                return;
-            }
-            k88Var.K.o(false);
-            return;
+    @Override // qic
+    public final void a(Object obj) {
+        byte b = this.a;
+        h98 h98Var = this.b;
+        switch (b) {
+            case 0:
+                Integer num = (Integer) obj;
+                is1 is1Var = h98Var.J;
+                if (is1Var != null) {
+                    is1Var.D(num.intValue());
+                    break;
+                }
+                break;
+            default:
+                h98Var.r = false;
+                h98Var.R.setLoading(false);
+                if (((Boolean) obj).booleanValue()) {
+                    h98Var.A0();
+                    h98Var.finishFragment();
+                    h98Var.I0();
+                    break;
+                }
+                break;
         }
-        r88 r88Var = k88Var.q0;
-        a2b a2bVar = this.a ? r88Var.c : r88Var.b;
-        if (a2bVar == null || !k88Var.b()) {
-            return;
-        }
-        a2bVar.a();
     }
 }

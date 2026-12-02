@@ -1,82 +1,39 @@
 // default package
 
-import android.app.Activity;
-import android.view.MotionEvent;
-import android.view.ViewParent;
-import android.widget.FrameLayout;
-import java.util.ArrayList;
-import java.util.HashSet;
+import org.telegram.tgnet.TLRPC;
+import org.telegram.tgnet.tl.TL_stories;
 
-/* compiled from: r8-map-id-f62e236920763c998eb624a0ee24bec0d616b5d14d253ce5ce80e1d3a8d76c43 */
+/* compiled from: r8-map-id-a1fbd2bd6d1f506293aad2a8b3024b9d8b92e90e827b38a0958e3a1a37fff2c9 */
 /* loaded from: classes2.dex */
-public final class bi1 extends FrameLayout implements xsb {
-    public final atb a;
-    public final utb b;
-    public final a86 c;
-    public final int d;
-    public int e;
+public final /* synthetic */ class bi1 implements qic {
+    public final /* synthetic */ byte a;
+    public final /* synthetic */ xi1 b;
 
-    public bi1(int i, atb atbVar, Activity activity) {
-        super(activity);
-        this.d = i;
-        this.a = atbVar;
-        utb utbVar = new utb(activity, atbVar, (byte) 1);
-        this.b = utbVar;
-        utbVar.setPadding(gl.M(6.0f), gl.M(5.0f), gl.M(6.0f), 0);
-        utbVar.setClipToPadding(false);
-        utbVar.setAdapter(new zh1(this, activity, atbVar, i));
-        a86 a86Var = new a86();
-        this.c = a86Var;
-        a86Var.i1(0);
-        utbVar.setLayoutManager(a86Var);
-        addView(utbVar, vxe.c(-1.0f, -1));
+    public /* synthetic */ bi1(xi1 xi1Var, byte b) {
+        this.a = b;
+        this.b = xi1Var;
     }
 
-    public final void a(int i, boolean z) {
-        wf7 wf7Var = fg7.s1(this.d).F3;
-        int i2 = 0;
-        if (wf7Var != null) {
-            ArrayList arrayList = wf7Var.c;
-            int i3 = 0;
-            while (true) {
-                if (i3 >= arrayList.size()) {
-                    break;
-                }
-                if (((vf7) arrayList.get(i3)).c == i) {
-                    i2 = i3;
-                    break;
-                }
-                i3++;
-            }
+    @Override // qic
+    public final void a(Object obj) {
+        byte b = this.a;
+        xi1 xi1Var = this.b;
+        switch (b) {
+            case 0:
+                TLRPC.WallPaper wallPaper = (TLRPC.WallPaper) obj;
+                xi1Var.F = wallPaper;
+                xi1Var.G = wallPaper;
+                xi1Var.H = wallPaper;
+                xi1Var.e1(false);
+                xi1Var.h1(false);
+                ol.e3(new ci1(xi1Var, (byte) 0), 350L);
+                break;
+            case 1:
+                xi1Var.X0((xh1) obj);
+                break;
+            default:
+                xi1Var.d1((TL_stories.TL_premium_boostsStatus) obj);
+                break;
         }
-        if (i2 != this.e) {
-            this.e = i2;
-            if (!z) {
-                this.c.g1(i2, (gl.q.x - gl.M(56.0f)) / 2);
-            }
-            gl.e0(this.b, new ra((byte) 1, this, z));
-        }
-    }
-
-    @Override // android.view.ViewGroup
-    public final boolean onInterceptTouchEvent(MotionEvent motionEvent) {
-        if (getParent() != null) {
-            ViewParent parent = getParent();
-            boolean z = true;
-            if (!canScrollHorizontally(-1) && !canScrollHorizontally(1)) {
-                z = false;
-            }
-            parent.requestDisallowInterceptTouchEvent(z);
-        }
-        return super.onInterceptTouchEvent(motionEvent);
-    }
-
-    @Override // xsb
-    public final void updateColors() {
-        gl.e0(this.b, new y0(this, fg7.s1(this.d).F3, (byte) 15));
-    }
-
-    @Override // xsb
-    public final void addColorKeys(HashSet hashSet) {
     }
 }

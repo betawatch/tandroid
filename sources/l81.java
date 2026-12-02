@@ -1,83 +1,62 @@
 // default package
 
 import android.content.Context;
-import android.graphics.Point;
+import android.graphics.Canvas;
+import android.view.View;
 import android.widget.FrameLayout;
+import android.widget.TextView;
 
-/* compiled from: r8-map-id-f62e236920763c998eb624a0ee24bec0d616b5d14d253ce5ce80e1d3a8d76c43 */
+/* compiled from: r8-map-id-a1fbd2bd6d1f506293aad2a8b3024b9d8b92e90e827b38a0958e3a1a37fff2c9 */
 /* loaded from: classes2.dex */
 public final class l81 extends FrameLayout {
-    public final /* synthetic */ byte a;
-    public int b;
-    public final /* synthetic */ kr7 c;
+    public final di2 a;
+    public final FrameLayout b;
+    public final TextView c;
+    public boolean d;
+    public byte e;
+    public final /* synthetic */ byte f;
+    public final /* synthetic */ h81 h;
 
     /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
-    public /* synthetic */ l81(kr7 kr7Var, Context context, byte b) {
+    public l81(h81 h81Var, Context context, byte b) {
         super(context);
-        this.a = b;
-        this.c = kr7Var;
-        this.b = -1;
-    }
-
-    @Override // android.widget.FrameLayout, android.view.ViewGroup, android.view.View
-    public final void onLayout(boolean z, int i, int i2, int i3, int i4) {
-        byte b = this.a;
-        kr7 kr7Var = this.c;
-        switch (b) {
-            case 0:
-                super.onLayout(z, i, i2, i3, i4);
-                int measuredWidth = (getMeasuredWidth() + getMeasuredHeight()) << 16;
-                if (this.b != measuredWidth) {
-                    this.b = measuredWidth;
-                    ((x81) kr7Var).M.f();
-                    break;
-                }
-                break;
-            case 1:
-                super.onLayout(z, i, i2, i3, i4);
-                int i5 = i4 - i2;
-                int i6 = this.b;
-                if (i6 != -1 && Math.abs(i6 - i5) > gl.M(20.0f)) {
-                    ((te2) kr7Var).b.C0(r1.W - 1);
-                }
-                this.b = i5;
-                break;
-            default:
-                super.onLayout(z, i, i2, i3, i4);
-                Point point = gl.q;
-                int i7 = point.x + point.y;
-                int i8 = this.b;
-                if (i8 > 0 && i8 != i7) {
-                    setVisibility(8);
-                    rd5 rd5Var = (rd5) kr7Var;
-                    rd5Var.y = false;
-                    rd5Var.a();
-                }
-                this.b = i7;
-                break;
+        this.f = b;
+        this.h = h81Var;
+        di2 di2Var = new di2(21, null, context);
+        this.a = di2Var;
+        di2Var.setDrawBackgroundAsArc(14);
+        di2Var.b(xtb.i7, xtb.g7, xtb.k7);
+        View view = new View(getContext());
+        view.setOnClickListener(new v3d(this, (byte) 1));
+        FrameLayout frameLayout = new FrameLayout(context);
+        this.b = frameLayout;
+        TextView textView = new TextView(context);
+        this.c = textView;
+        textView.setTextSize(1, 16.0f);
+        textView.setGravity(5);
+        vub.X(textView, xtb.n6, null);
+        if (pf6.a0) {
+            addView(di2Var, tye.d(24, 24.0f, 21, 0.0f, 0.0f, 18.0f, 0.0f));
+            addView(view, tye.d(40, 40.0f, 21, 0.0f, 0.0f, 0.0f, 0.0f));
+            addView(frameLayout, tye.d(-1, -2.0f, 0, 90.0f, 0.0f, 40.0f, 0.0f));
+            addView(textView, tye.d(69, -2.0f, 19, 0.0f, 0.0f, 0.0f, 0.0f));
+            return;
         }
+        addView(di2Var, tye.d(24, 24.0f, 19, 18.0f, 0.0f, 0.0f, 0.0f));
+        addView(view, tye.d(40, 40.0f, 19, 0.0f, 0.0f, 0.0f, 0.0f));
+        addView(frameLayout, tye.d(-1, -2.0f, 0, 48.0f, 0.0f, 90.0f, 0.0f));
+        addView(textView, tye.d(69, -2.0f, 21, 0.0f, 0.0f, 21.0f, 0.0f));
     }
 
-    @Override // android.view.View
-    public final void setVisibility(int i) {
-        switch (this.a) {
-            case 2:
-                super.setVisibility(i);
-                if (i == 8) {
-                    this.b = -1;
-                    break;
-                }
-                break;
-            default:
-                super.setVisibility(i);
-                break;
+    @Override // android.view.ViewGroup, android.view.View
+    public final void dispatchDraw(Canvas canvas) {
+        super.dispatchDraw(canvas);
+        if (this.d) {
+            if (pf6.a0) {
+                canvas.drawLine(0.0f, getMeasuredHeight() - 1, getMeasuredWidth() - ol.M(48.0f), getMeasuredHeight() - 1, xtb.j0);
+            } else {
+                canvas.drawLine(getMeasuredWidth() - ol.M(90.0f), getMeasuredHeight() - 1, getMeasuredWidth(), getMeasuredHeight() - 1, xtb.j0);
+            }
         }
-    }
-
-    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
-    public l81(x81 x81Var, Context context) {
-        super(context);
-        this.a = (byte) 0;
-        this.c = x81Var;
     }
 }

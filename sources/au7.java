@@ -1,117 +1,27 @@
 // default package
 
-import android.content.Context;
-import android.view.View;
-import android.view.ViewGroup;
-import java.util.ArrayList;
-import org.telegram.messenger.Utilities;
-import org.telegram.tgnet.TLObject;
-import org.telegram.ui.NotificationsCustomSettingsActivity;
+import android.graphics.Canvas;
+import android.graphics.Paint;
+import android.graphics.Path;
+import android.graphics.PorterDuff;
+import android.graphics.PorterDuffXfermode;
+import android.graphics.PostProcessor;
 
-/* compiled from: r8-map-id-f62e236920763c998eb624a0ee24bec0d616b5d14d253ce5ce80e1d3a8d76c43 */
-/* loaded from: classes2.dex */
-public final class au7 extends tb9 {
-    public final Context c;
-    public ArrayList d = new ArrayList();
-    public ArrayList e = new ArrayList();
-    public zt7 f;
-    public final m0a h;
-    public final /* synthetic */ NotificationsCustomSettingsActivity n;
-
-    public au7(NotificationsCustomSettingsActivity notificationsCustomSettingsActivity, Context context) {
-        this.n = notificationsCustomSettingsActivity;
-        this.c = context;
-        m0a m0aVar = new m0a(true);
-        this.h = m0aVar;
-        m0aVar.a = new gp6(this, (byte) 19);
-    }
-
-    @Override // tb9
-    public final boolean D(zc9 zc9Var) {
-        return true;
-    }
-
-    public final Object E(int i) {
-        ArrayList arrayList = this.h.e;
-        if (i >= 0 && i < this.d.size()) {
-            return this.d.get(i);
-        }
-        int k = et2.k(1, i, this.d);
-        if (k < 0 || k >= arrayList.size()) {
-            return null;
-        }
-        return arrayList.get(k);
-    }
-
-    public final void F(String str) {
-        if (this.f != null) {
-            Utilities.g.a(this.f);
-            this.f = null;
-        }
-        byte b = 0;
-        if (str != null) {
-            zp3 zp3Var = Utilities.g;
-            zt7 zt7Var = new zt7(this, str, b);
-            this.f = zt7Var;
-            zp3Var.d(zt7Var, 300L);
-            return;
-        }
-        this.d.clear();
-        this.e.clear();
-        this.h.f(null, null);
-        m0a m0aVar = this.h;
-        int i = this.n.s;
-        m0aVar.g(null, true, (i == 1 || i == 3) ? false : true, true, false, 0L, false, 0, 0);
-        f();
-    }
-
-    @Override // cc9
-    public final int b() {
-        int size = this.d.size();
-        ArrayList arrayList = this.h.e;
-        return !arrayList.isEmpty() ? arrayList.size() + 1 + size : size;
-    }
-
-    @Override // cc9
-    public final int d(int i) {
-        return i == this.d.size() ? 1 : 0;
-    }
-
-    @Override // cc9
-    public final void t(zc9 zc9Var, int i) {
-        int i2 = zc9Var.f;
-        View view = zc9Var.a;
-        if (i2 != 0) {
-            if (i2 != 1) {
-                return;
-            }
-            ((m85) view).setText(ue6.M0(2131754369, "AddToExceptions"));
-            return;
-        }
-        agc agcVar = (agc) view;
-        int size = this.d.size();
-        ArrayList arrayList = this.d;
-        if (i < size) {
-            agcVar.f((du7) arrayList.get(i), (CharSequence) this.e.get(i), i != this.d.size() - 1);
-            agcVar.setAddButtonVisible(false);
-        } else {
-            int k = et2.k(1, i, arrayList);
-            ArrayList arrayList2 = this.h.e;
-            agcVar.d((TLObject) arrayList2.get(k), null, ue6.M0(2131747606, "NotificationsOn"), k != arrayList2.size() - 1);
-            agcVar.setAddButtonVisible(true);
-        }
-    }
-
-    @Override // cc9
-    public final zc9 x(ViewGroup viewGroup, int i) {
-        View agcVar;
-        if (i != 0) {
-            agcVar = new m85(this.c, null);
-            agcVar.setBackgroundColor(0);
-            agcVar.setTag(-33024);
-        } else {
-            agcVar = new agc(4, 0, null, this.c, false, true);
-        }
-        return new eb9(agcVar);
+/* compiled from: r8-map-id-a1fbd2bd6d1f506293aad2a8b3024b9d8b92e90e827b38a0958e3a1a37fff2c9 */
+/* loaded from: classes.dex */
+public final /* synthetic */ class au7 implements PostProcessor {
+    @Override // android.graphics.PostProcessor
+    public final int onPostProcess(Canvas canvas) {
+        Path path = new Path();
+        path.setFillType(Path.FillType.INVERSE_EVEN_ODD);
+        int width = canvas.getWidth();
+        float f = width / 2;
+        path.addRoundRect(0.0f, 0.0f, width, canvas.getHeight(), f, f, Path.Direction.CW);
+        Paint paint = new Paint();
+        paint.setAntiAlias(true);
+        paint.setColor(0);
+        paint.setXfermode(new PorterDuffXfermode(PorterDuff.Mode.SRC));
+        canvas.drawPath(path, paint);
+        return -3;
     }
 }

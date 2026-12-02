@@ -1,64 +1,7 @@
 // default package
 
-/* compiled from: r8-map-id-f62e236920763c998eb624a0ee24bec0d616b5d14d253ce5ce80e1d3a8d76c43 */
-/* loaded from: classes.dex */
-public final class n1f extends mce {
-    private static final n1f zzb;
-    private int zzd;
-    private int zze;
-    private boolean zzf;
-    private long zzg;
-    private boolean zzh;
-    private int zzi;
-
-    static {
-        n1f n1fVar = new n1f();
-        zzb = n1fVar;
-        mce.k(n1f.class, n1fVar);
-    }
-
-    public static /* synthetic */ void n(n1f n1fVar, boolean z) {
-        n1fVar.zzd |= 8;
-        n1fVar.zzh = z;
-    }
-
-    public static /* synthetic */ void o(n1f n1fVar, int i) {
-        n1fVar.zzd |= 16;
-        n1fVar.zzi = i;
-    }
-
-    public static /* synthetic */ void p(n1f n1fVar, long j) {
-        n1fVar.zzd |= 4;
-        n1fVar.zzg = j;
-    }
-
-    public static /* synthetic */ void q(n1f n1fVar) {
-        n1fVar.zzd |= 2;
-        n1fVar.zzf = true;
-    }
-
-    public static f1f r() {
-        return (f1f) zzb.f();
-    }
-
-    @Override // mce
-    public final Object d(int i) {
-        int i2 = i - 1;
-        if (i2 == 0) {
-            return (byte) 1;
-        }
-        if (i2 == 2) {
-            return new ele(zzb, "\u0004\u0005\u0000\u0001\u0001\u0005\u0005\u0000\u0000\u0000\u0001င\u0000\u0002ဇ\u0001\u0003ဂ\u0002\u0004ဇ\u0003\u0005င\u0004", new Object[]{"zzd", "zze", "zzf", "zzg", "zzh", "zzi"});
-        }
-        if (i2 == 3) {
-            return new n1f();
-        }
-        if (i2 == 4) {
-            return new f1f(zzb);
-        }
-        if (i2 == 5) {
-            return zzb;
-        }
-        throw null;
-    }
+/* compiled from: r8-map-id-a1fbd2bd6d1f506293aad2a8b3024b9d8b92e90e827b38a0958e3a1a37fff2c9 */
+/* loaded from: classes2.dex */
+public abstract class n1f {
+    public static String[] a;
 }

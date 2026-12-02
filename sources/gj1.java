@@ -1,84 +1,60 @@
 // default package
 
-import android.view.KeyEvent;
-import java.util.HashSet;
-import org.telegram.tgnet.RequestDelegate;
-import org.telegram.tgnet.TLObject;
-import org.telegram.tgnet.TLRPC;
-import org.telegram.ui.TwoStepVerificationActivity;
+import android.text.Editable;
+import android.text.TextWatcher;
 
-/* compiled from: r8-map-id-f62e236920763c998eb624a0ee24bec0d616b5d14d253ce5ce80e1d3a8d76c43 */
+/* compiled from: r8-map-id-a1fbd2bd6d1f506293aad2a8b3024b9d8b92e90e827b38a0958e3a1a37fff2c9 */
 /* loaded from: classes2.dex */
-public final /* synthetic */ class gj1 implements RequestDelegate {
+public final class gj1 implements TextWatcher {
     public final /* synthetic */ byte a;
-    public final /* synthetic */ boolean b;
-    public final /* synthetic */ Object c;
-    public final /* synthetic */ Object d;
-    public final /* synthetic */ Object e;
 
-    public /* synthetic */ gj1(px3 px3Var, boolean z, TLRPC.TL_messages_getInlineBotResults tL_messages_getInlineBotResults, String str) {
-        this.a = (byte) 4;
-        this.c = px3Var;
-        this.b = z;
-        this.d = tL_messages_getInlineBotResults;
-        this.e = str;
+    public gj1(pdc pdcVar) {
+        this.a = (byte) 2;
     }
 
-    @Override // org.telegram.tgnet.RequestDelegate
-    public final void run(TLObject tLObject, TLRPC.TL_error tL_error) {
+    @Override // android.text.TextWatcher
+    public final void afterTextChanged(Editable editable) {
         byte b = this.a;
-        Object obj = this.d;
-        Object obj2 = this.e;
-        Object obj3 = this.c;
-        switch (b) {
-            case 0:
-                gl.d3(new uba((KeyEvent.Callback) obj3, tL_error, obj, obj2, this.b, tLObject, (byte) 2));
-                break;
-            case 1:
-                gl.d3(new ge7(obj3, obj, (Object) tLObject, obj2, this.b, (byte) 7));
-                break;
-            case 2:
-                gl.d3(new uba((ta2) obj3, (TLRPC.TL_channels_toggleUsername) obj, tLObject, (TLRPC.TL_username) obj2, this.b, tL_error));
-                break;
-            case 3:
-                gl.d3(new uba((n23) obj3, tLObject, (o51) obj, this.b, (HashSet) obj2, tL_error));
-                break;
-            case 4:
-                gl.d3(new ge7(obj3, (Object) tLObject, this.b, obj, obj2, (byte) 11));
-                break;
-            case 5:
-                gl.d3(new ge7(obj3, obj, this.b, obj2, (Object) tLObject, (byte) 12));
-                break;
-            case 6:
-                gl.d3(new ge7(obj3, (Object) tLObject, obj, this.b, obj2, (byte) 13));
-                break;
-            default:
-                gl.d3(new uba((KeyEvent.Callback) obj3, tL_error, obj2, obj, this.b, tLObject, (byte) 13));
-                break;
-        }
     }
 
-    public /* synthetic */ gj1(xza xzaVar, p75 p75Var, TwoStepVerificationActivity twoStepVerificationActivity, boolean z) {
-        this.a = (byte) 7;
-        this.c = xzaVar;
-        this.e = p75Var;
-        this.d = twoStepVerificationActivity;
-        this.b = z;
+    @Override // android.text.TextWatcher
+    public final void beforeTextChanged(CharSequence charSequence, int i, int i2, int i3) {
+        byte b = this.a;
     }
 
-    public /* synthetic */ gj1(Object obj, Object obj2, Object obj3, boolean z, byte b) {
+    @Override // android.text.TextWatcher
+    public final void onTextChanged(CharSequence charSequence, int i, int i2, int i3) {
+        byte b = this.a;
+    }
+
+    public /* synthetic */ gj1(byte b) {
         this.a = b;
-        this.c = obj;
-        this.d = obj2;
-        this.e = obj3;
-        this.b = z;
     }
 
-    public /* synthetic */ gj1(Object obj, Object obj2, boolean z, Object obj3, byte b) {
-        this.a = b;
-        this.c = obj;
-        this.d = obj2;
-        this.b = z;
-        this.e = obj3;
+    private final void a(Editable editable) {
+    }
+
+    private final void b(Editable editable) {
+    }
+
+    private final void c(Editable editable) {
+    }
+
+    private final void d(int i, int i2, int i3, CharSequence charSequence) {
+    }
+
+    private final void e(int i, int i2, int i3, CharSequence charSequence) {
+    }
+
+    private final void f(int i, int i2, int i3, CharSequence charSequence) {
+    }
+
+    private final void g(int i, int i2, int i3, CharSequence charSequence) {
+    }
+
+    private final void h(int i, int i2, int i3, CharSequence charSequence) {
+    }
+
+    private final void i(int i, int i2, int i3, CharSequence charSequence) {
     }
 }

@@ -1,16 +1,46 @@
 // default package
 
-import android.app.Notification;
-import android.net.Uri;
+import android.app.PendingIntent;
+import android.os.Bundle;
+import androidx.core.graphics.drawable.IconCompat;
 
-/* compiled from: r8-map-id-f62e236920763c998eb624a0ee24bec0d616b5d14d253ce5ce80e1d3a8d76c43 */
+/* compiled from: r8-map-id-a1fbd2bd6d1f506293aad2a8b3024b9d8b92e90e827b38a0958e3a1a37fff2c9 */
 /* loaded from: classes.dex */
-public abstract class gs7 {
-    public static Notification.MessagingStyle.Message a(CharSequence charSequence, long j, CharSequence charSequence2) {
-        return new Notification.MessagingStyle.Message(charSequence, j, charSequence2);
+public final class gs7 {
+    public final Bundle a;
+    public IconCompat b;
+    public final df9[] c;
+    public final boolean d;
+    public final boolean e;
+    public final byte f;
+    public final int g;
+    public final CharSequence h;
+    public final PendingIntent i;
+
+    /* JADX WARN: Multi-variable type inference failed */
+    public gs7(IconCompat iconCompat, CharSequence charSequence, PendingIntent pendingIntent, Bundle bundle, df9[] df9VarArr, boolean z, int i, boolean z2) {
+        this.e = true;
+        this.b = iconCompat;
+        if (iconCompat != null && iconCompat.i() == 2) {
+            this.g = iconCompat.g();
+        }
+        this.h = rs7.c(charSequence);
+        this.i = pendingIntent;
+        this.a = bundle;
+        this.c = df9VarArr;
+        this.d = z;
+        this.f = i;
+        this.e = z2;
     }
 
-    public static Notification.MessagingStyle.Message b(Notification.MessagingStyle.Message message, String str, Uri uri) {
-        return message.setData(str, uri);
+    public final IconCompat a() {
+        int i;
+        IconCompat iconCompat = this.b;
+        if (iconCompat != null || (i = this.g) == 0) {
+            return iconCompat;
+        }
+        IconCompat e = IconCompat.e(null, "", i);
+        this.b = e;
+        return e;
     }
 }

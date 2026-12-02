@@ -1,50 +1,25 @@
 // default package
 
-import android.content.Context;
-import android.view.View;
-import org.telegram.tgnet.TLObject;
+import java.util.concurrent.locks.AbstractOwnableSynchronizer;
 
-/* compiled from: r8-map-id-f62e236920763c998eb624a0ee24bec0d616b5d14d253ce5ce80e1d3a8d76c43 */
-/* loaded from: classes2.dex */
-public final class ov5 extends ub9 {
-    public int f3;
-    public final /* synthetic */ cw5 g3;
+/* compiled from: r8-map-id-a1fbd2bd6d1f506293aad2a8b3024b9d8b92e90e827b38a0958e3a1a37fff2c9 */
+/* loaded from: classes.dex */
+public final class ov5 extends AbstractOwnableSynchronizer implements Runnable {
+    public final fcc a;
 
-    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
-    public ov5(cw5 cw5Var, Context context) {
-        super(context, null);
-        this.g3 = cw5Var;
+    public ov5(fcc fccVar) {
+        this.a = fccVar;
     }
 
-    @Override // ub9, androidx.recyclerview.widget.RecyclerView, android.view.View
-    public final void onMeasure(int i, int i2) {
-        cw5 cw5Var = this.g3;
-        ov5 ov5Var = cw5Var.L1;
-        if (this.f3 != View.MeasureSpec.getSize(i2)) {
-            this.f3 = View.MeasureSpec.getSize(i2);
-            cw5Var.Q1 = true;
-            ov5Var.setPadding(0, 0, 0, 0);
-            cw5Var.Q1 = false;
-            measure(i, View.MeasureSpec.makeMeasureSpec(i2, TLObject.FLAG_31));
-            int measuredHeight = getMeasuredHeight();
-            int i3 = this.f3;
-            int i4 = (int) ((i3 / 5.0f) * 2.0f);
-            if (i4 < gl.M(60.0f) + (i3 - measuredHeight)) {
-                i4 = this.f3 - measuredHeight;
-            }
-            cw5Var.Q1 = true;
-            ov5Var.setPadding(0, i4, 0, 0);
-            cw5Var.Q1 = false;
-            measure(i, View.MeasureSpec.makeMeasureSpec(i2, TLObject.FLAG_31));
-        }
-        super.onMeasure(i, i2);
+    public final void a(Thread thread) {
+        setExclusiveOwnerThread(thread);
     }
 
-    @Override // ub9, androidx.recyclerview.widget.RecyclerView, android.view.View, android.view.ViewParent
-    public final void requestLayout() {
-        if (this.g3.Q1) {
-            return;
-        }
-        super.requestLayout();
+    public final String toString() {
+        return this.a.toString();
+    }
+
+    @Override // java.lang.Runnable
+    public final void run() {
     }
 }

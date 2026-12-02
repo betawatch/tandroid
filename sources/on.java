@@ -1,184 +1,75 @@
 // default package
 
-import androidx.recyclerview.widget.RecyclerView;
-import java.util.Arrays;
+import android.animation.ValueAnimator;
+import android.graphics.PorterDuff;
+import android.graphics.PorterDuffColorFilter;
+import org.telegram.ui.Components.ScrollSlidingTextTabStrip;
 
-/* compiled from: r8-map-id-f62e236920763c998eb624a0ee24bec0d616b5d14d253ce5ce80e1d3a8d76c43 */
-/* loaded from: classes.dex */
-public final class on {
+/* compiled from: r8-map-id-a1fbd2bd6d1f506293aad2a8b3024b9d8b92e90e827b38a0958e3a1a37fff2c9 */
+/* loaded from: classes2.dex */
+public final /* synthetic */ class on implements ValueAnimator.AnimatorUpdateListener {
     public final /* synthetic */ byte a;
-    public int[] b;
-    public int c;
-    public int d;
-    public int e;
+    public final /* synthetic */ int b;
+    public final /* synthetic */ int c;
+    public final /* synthetic */ Object d;
 
-    public on(byte b) {
+    public /* synthetic */ on(Object obj, int i, int i2, byte b) {
         this.a = b;
+        this.d = obj;
+        this.b = i;
+        this.c = i2;
+    }
+
+    @Override // android.animation.ValueAnimator.AnimatorUpdateListener
+    public final void onAnimationUpdate(ValueAnimator valueAnimator) {
+        byte b = this.a;
+        int i = this.c;
+        int i2 = this.b;
+        Object obj = this.d;
         switch (b) {
-            case 3:
+            case 0:
+                tn tnVar = (tn) obj;
+                tnVar.getClass();
+                tnVar.u(lo2.f(((Float) valueAnimator.getAnimatedValue()).floatValue(), i2, i));
+                tnVar.invalidateSelf();
                 break;
-            default:
-                this.e = 7;
-                this.b = new int[8];
+            case 1:
+                int S0 = ol.S0(valueAnimator.getAnimatedFraction(), 1.0f, i2, i);
+                o79 o79Var = ((uf5) obj).f;
+                o79Var.setColorFilter(new PorterDuffColorFilter(S0, PorterDuff.Mode.SRC_IN));
+                xtb.F1(o79Var.getDrawable(), S0 & 620756991, true);
                 break;
-        }
-    }
-
-    public final void a(int i) {
-        int[] iArr = this.b;
-        int i2 = this.d;
-        iArr[i2] = i;
-        int i3 = (i2 + 1) & this.e;
-        this.d = i3;
-        int i4 = this.c;
-        if (i3 == i4) {
-            int length = iArr.length;
-            int i5 = length - i4;
-            int i6 = length << 1;
-            int[] iArr2 = new int[i6];
-            System.arraycopy(iArr, i4, iArr2, 0, i5);
-            System.arraycopy(this.b, 0, iArr2, i5, this.c);
-            this.b = iArr2;
-            this.c = 0;
-            this.d = length;
-            this.e = i6 - 1;
-        }
-    }
-
-    public final void b(int i, int i2) {
-        if (i < 0) {
-            te6.i("Layout positions must be non-negative");
-            return;
-        }
-        if (i2 < 0) {
-            te6.i("Pixel distance must be non-negative");
-            return;
-        }
-        int i3 = this.e;
-        int i4 = i3 << 1;
-        int[] iArr = this.b;
-        if (iArr == null) {
-            int[] iArr2 = new int[4];
-            this.b = iArr2;
-            Arrays.fill(iArr2, -1);
-        } else if (i4 >= iArr.length) {
-            int[] iArr3 = new int[i3 << 2];
-            this.b = iArr3;
-            System.arraycopy(iArr, 0, iArr3, 0, iArr.length);
-        }
-        int[] iArr4 = this.b;
-        iArr4[i4] = i;
-        iArr4[i4 + 1] = i2;
-        this.e++;
-    }
-
-    public final void c(RecyclerView recyclerView, boolean z) {
-        boolean z2;
-        int i;
-        this.e = 0;
-        int[] iArr = this.b;
-        if (iArr != null) {
-            Arrays.fill(iArr, -1);
-        }
-        kc9 kc9Var = recyclerView.y;
-        if (recyclerView.x == null || kc9Var == null || !kc9Var.h) {
-            return;
-        }
-        if (z) {
-            if (!recyclerView.d.g()) {
-                int b = recyclerView.x.b();
-                a86 a86Var = (a86) kc9Var;
-                z76 z76Var = a86Var.B;
-                if (z76Var == null || (i = z76Var.a) < 0) {
-                    a86Var.e1();
-                    z2 = a86Var.v;
-                    i = a86Var.y;
-                    if (i == -1) {
-                        i = z2 ? b - 1 : 0;
-                    }
-                } else {
-                    z2 = z76Var.c;
-                }
-                int i2 = z2 ? -1 : 1;
-                for (int i3 = 0; i3 < a86Var.E && i >= 0 && i < b; i3++) {
-                    b(i, 0);
-                    i += i2;
-                }
-            }
-        } else if (!recyclerView.b0()) {
-            int i4 = this.c;
-            int i5 = this.d;
-            wc9 wc9Var = recyclerView.v0;
-            a86 a86Var2 = (a86) kc9Var;
-            if (a86Var2.o) {
-                i4 = i5;
-            }
-            if (a86Var2.r() != 0 && i4 != 0) {
-                a86Var2.F0();
-                a86Var2.l1(i4 > 0 ? 1 : -1, Math.abs(i4), true, wc9Var);
-                a86Var2.z0(wc9Var, a86Var2.p, this);
-            }
-        }
-        int i6 = this.e;
-        if (i6 > kc9Var.i) {
-            kc9Var.i = i6;
-            kc9Var.j = z;
-            recyclerView.b.m();
-        }
-    }
-
-    public final void d() {
-        int[] iArr = this.b;
-        int i = dgc.t0;
-        if (this.c != i) {
-            or7.f(i).j(this.d);
-            this.d = -1;
-            this.c = i;
-        }
-        this.d = or7.f(i).p(iArr, this.d, true);
-        this.e = or7.e().p(iArr, this.e, true);
-    }
-
-    public final void e() {
-        or7.f(this.c).j(this.d);
-        or7.e().j(this.e);
-    }
-
-    public final String toString() {
-        switch (this.a) {
             case 2:
-                int[] iArr = this.b;
-                StringBuilder sb = new StringBuilder("GalleryDiff[");
-                for (int i = 0; i < this.c; i++) {
-                    if (i > 0) {
-                        sb.append(", ");
-                    }
-                    int i2 = i * 3;
-                    sb.append("RIC".charAt(iArr[i2]));
-                    sb.append(iArr[i2 + 1]);
-                    sb.append('x');
-                    sb.append(iArr[i2 + 2]);
-                }
-                sb.append(']');
-                return sb.toString();
+                t26 t26Var = (t26) obj;
+                t26Var.E1.a = lo2.f(((Float) valueAnimator.getAnimatedValue()).floatValue(), i2, i);
+                t26Var.W0.invalidate();
+                break;
+            case 3:
+                c28 c28Var = (c28) obj;
+                c28Var.u1.a = lo2.f(((Float) valueAnimator.getAnimatedValue()).floatValue(), i2, i);
+                c28Var.N0.invalidate();
+                break;
+            case 4:
+                ScrollSlidingTextTabStrip scrollSlidingTextTabStrip = (ScrollSlidingTextTabStrip) obj;
+                int i3 = ScrollSlidingTextTabStrip.p0;
+                float floatValue = ((Float) valueAnimator.getAnimatedValue()).floatValue();
+                scrollSlidingTextTabStrip.a0 = i2 * floatValue;
+                scrollSlidingTextTabStrip.b0 = i * floatValue;
+                scrollSlidingTextTabStrip.a.invalidate();
+                scrollSlidingTextTabStrip.invalidate();
+                break;
             default:
-                return super.toString();
+                float animatedFraction = valueAnimator.getAnimatedFraction();
+                nab nabVar = (nab) ((oh8) obj).b;
+                nabVar.i1.setAlpha(animatedFraction);
+                nabVar.m1.setAlpha(animatedFraction);
+                if (i2 != 0) {
+                    int i4 = (int) ((1.0f - animatedFraction) * i2);
+                    nabVar.L0(i + i4);
+                    nabVar.i1.setTranslationY(i4);
+                    break;
+                }
+                break;
         }
-    }
-
-    public on(int i, int i2, int i3, int[] iArr) {
-        this.a = (byte) 2;
-        this.b = iArr;
-        this.c = i;
-        this.d = i2;
-        this.e = i3;
-    }
-
-    public on(int[] iArr) {
-        this.a = (byte) 0;
-        this.c = dgc.t0;
-        this.d = -1;
-        this.e = -1;
-        this.b = iArr;
     }
 }

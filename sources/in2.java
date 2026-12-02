@@ -1,44 +1,76 @@
 // default package
 
-import android.animation.Animator;
-import android.animation.AnimatorListenerAdapter;
-import org.telegram.messenger.beta.R;
-import org.telegram.ui.Components.ColorPicker$RadioButton;
-import org.telegram.ui.Components.p;
+import android.content.Context;
+import android.view.View;
+import android.view.ViewGroup;
 
-/* compiled from: r8-map-id-f62e236920763c998eb624a0ee24bec0d616b5d14d253ce5ce80e1d3a8d76c43 */
+/* compiled from: r8-map-id-a1fbd2bd6d1f506293aad2a8b3024b9d8b92e90e827b38a0958e3a1a37fff2c9 */
 /* loaded from: classes2.dex */
-public final class in2 extends AnimatorListenerAdapter {
-    public final /* synthetic */ byte a;
-    public final /* synthetic */ p b;
+public final class in2 extends ln4 {
+    public static int W;
+    public final /* synthetic */ byte V;
 
-    public /* synthetic */ in2(p pVar, byte b) {
-        this.a = b;
-        this.b = pVar;
+    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
+    public /* synthetic */ in2(Context context, stb stbVar, byte b) {
+        super(context, stbVar);
+        this.V = b;
     }
 
-    @Override // android.animation.AnimatorListenerAdapter, android.animation.Animator.AnimatorListener
-    public final void onAnimationEnd(Animator animator) {
-        byte b = this.a;
-        p pVar = this.b;
-        switch (b) {
-            case 0:
-                if (pVar.L == pVar.M) {
-                    pVar.H.setVisibility(4);
-                }
-                pVar.E = null;
-                break;
+    @Override // ln4
+    public final int getColumnsCount() {
+        switch (this.V) {
+            case 1:
+            case 3:
+                return 3;
+            case 2:
             default:
-                ColorPicker$RadioButton[] colorPicker$RadioButtonArr = pVar.w;
-                if (pVar.L == 1) {
-                    pVar.G.setVisibility(4);
-                }
-                for (int i = 0; i < colorPicker$RadioButtonArr.length; i++) {
-                    if (colorPicker$RadioButtonArr[i].getTag(R.id.index_tag) == null) {
-                        colorPicker$RadioButtonArr[i].setVisibility(4);
+                return super.getColumnsCount();
+        }
+    }
+
+    @Override // ln4
+    public final int getViewType() {
+        switch (this.V) {
+            case 3:
+                return 2;
+            default:
+                return super.getViewType();
+        }
+    }
+
+    @Override // ln4, android.view.View
+    public final void onMeasure(int i, int i2) {
+        switch (this.V) {
+            case 0:
+                int i3 = 0;
+                if (getParent() instanceof ViewGroup) {
+                    ViewGroup viewGroup = (ViewGroup) getParent();
+                    int i4 = 0;
+                    while (i3 < viewGroup.getChildCount()) {
+                        View childAt = viewGroup.getChildAt(i3);
+                        if ((childAt instanceof syc) && childAt.getMeasuredHeight() > 0) {
+                            i4 = Math.max(i4, childAt.getMeasuredHeight());
+                        }
+                        i3++;
                     }
+                    i3 = i4;
                 }
-                pVar.E = null;
+                if (i3 <= 0) {
+                    i3 = W;
+                }
+                if (i3 > 0) {
+                    setMeasuredDimension(View.MeasureSpec.getSize(i), i3);
+                    break;
+                } else {
+                    super.onMeasure(i, i2);
+                    break;
+                }
+            case 1:
+            default:
+                super.onMeasure(i, i2);
+                break;
+            case 2:
+                setMeasuredDimension(View.MeasureSpec.getSize(i), ol.M(104.0f));
                 break;
         }
     }

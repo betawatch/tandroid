@@ -1,28 +1,34 @@
 // default package
 
-import android.os.Parcel;
+import java.io.Serializable;
 
-/* compiled from: r8-map-id-f62e236920763c998eb624a0ee24bec0d616b5d14d253ce5ce80e1d3a8d76c43 */
+/* compiled from: r8-map-id-a1fbd2bd6d1f506293aad2a8b3024b9d8b92e90e827b38a0958e3a1a37fff2c9 */
 /* loaded from: classes.dex */
-public class cr2 extends RuntimeException {
-    /* JADX WARN: Illegal instructions before constructor call */
-    /*
-        Code decompiled incorrectly, please refer to instructions dump.
-    */
-    public cr2(String str, Parcel parcel) {
-        super(r2.toString());
-        int dataPosition = parcel.dataPosition();
-        int dataSize = parcel.dataSize();
-        int length = str.length();
-        StringBuilder sb = new StringBuilder(length + 13 + String.valueOf(dataPosition).length() + 6 + String.valueOf(dataSize).length());
-        sb.append(str);
-        sb.append(" Parcel: pos=");
-        sb.append(dataPosition);
-        sb.append(" size=");
-        sb.append(dataSize);
+public final class cr2 extends cz7 implements Serializable {
+    public final b23 a;
+
+    public cr2(b23 b23Var) {
+        this.a = b23Var;
     }
 
-    public cr2() {
-        super("Message was missing required fields.  (Lite runtime could not determine which fields were missing).");
+    @Override // java.util.Comparator
+    public final int compare(Object obj, Object obj2) {
+        return this.a.compare(obj, obj2);
+    }
+
+    @Override // java.util.Comparator
+    public final boolean equals(Object obj) {
+        if (obj == this) {
+            return true;
+        }
+        return (obj instanceof cr2) && this.a == ((cr2) obj).a;
+    }
+
+    public final int hashCode() {
+        return this.a.hashCode();
+    }
+
+    public final String toString() {
+        return this.a.toString();
     }
 }

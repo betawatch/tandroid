@@ -1,195 +1,110 @@
 // default package
 
-import android.app.Activity;
-import android.content.Context;
-import android.graphics.Canvas;
-import android.graphics.drawable.Drawable;
-import android.view.View;
-import java.nio.charset.StandardCharsets;
-import org.telegram.tgnet.TLObject;
-import org.telegram.ui.Components.EditTextBoldCursor;
+import android.view.ViewGroup;
+import android.view.ViewTreeObserver;
 
-/* compiled from: r8-map-id-f62e236920763c998eb624a0ee24bec0d616b5d14d253ce5ce80e1d3a8d76c43 */
+/* compiled from: r8-map-id-a1fbd2bd6d1f506293aad2a8b3024b9d8b92e90e827b38a0958e3a1a37fff2c9 */
 /* loaded from: classes2.dex */
-public final class a52 extends EditTextBoldCursor {
-    public final /* synthetic */ byte N1 = 2;
-    public final kl O1;
-    public int P1;
-    public final gn Q1;
-    public final /* synthetic */ Object R1;
+public final class a52 implements ViewTreeObserver.OnPreDrawListener {
+    public final /* synthetic */ byte a;
+    public final /* synthetic */ t87 b;
+    public final /* synthetic */ boolean c;
+    public final /* synthetic */ ViewGroup d;
+    public final /* synthetic */ lc9 e;
 
-    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
-    public a52(pzc pzcVar, Activity activity) {
-        super(activity);
-        this.R1 = pzcVar;
-        this.P1 = 960;
-        this.O1 = new kl(this);
-        gn gnVar = new gn(false, true, true);
-        this.Q1 = gnVar;
-        gnVar.n(0.2f, 160L, q53.h);
-        gnVar.w(gl.M(15.33f));
-        gnVar.b = 5;
-        gnVar.setCallback(this);
+    public /* synthetic */ a52(lc9 lc9Var, ViewGroup viewGroup, t87 t87Var, boolean z, byte b) {
+        this.a = b;
+        this.e = lc9Var;
+        this.d = viewGroup;
+        this.b = t87Var;
+        this.c = z;
     }
 
-    @Override // android.view.View
-    public final void dispatchDraw(Canvas canvas) {
-        byte b = this.N1;
-        Object obj = this.R1;
-        kl klVar = this.O1;
-        gn gnVar = this.Q1;
+    @Override // android.view.ViewTreeObserver.OnPreDrawListener
+    public final boolean onPreDraw() {
+        byte b = this.a;
+        lc9 lc9Var = this.e;
+        ViewGroup viewGroup = this.d;
+        t87 t87Var = this.b;
+        boolean z = this.c;
         switch (b) {
             case 0:
-                super.dispatchDraw(canvas);
-                gnVar.u(klVar.a(etb.v0(this.P1 <= 0 ? etb.p7 : etb.P5, ((c52) obj).c), false));
-                int M = gl.M(48.0f) + ((getWidth() + getScrollX()) - getPaddingRight());
-                int height = getHeight() + getScrollY();
-                gnVar.setBounds(M - gl.M(48.0f), height - Math.min(gl.M(44.0f), getHeight()), M, height);
-                gnVar.draw(canvas);
-                break;
+                oka okaVar = (oka) viewGroup;
+                okaVar.getViewTreeObserver().removeOnPreDrawListener(this);
+                b52 b52Var = (b52) lc9Var;
+                mj4 mj4Var = b52Var.I;
+                c52 c52Var = b52Var.Y;
+                if (!c52Var.d.h2.N()) {
+                    okaVar.b(false, z);
+                    break;
+                } else {
+                    int e1 = t87Var.e1();
+                    mj4Var.a = t87.B0(t87Var.k);
+                    mj4Var.b = e1;
+                    okaVar.b(c52Var.i0.containsKey(mj4Var), z);
+                    break;
+                }
             case 1:
-                super.dispatchDraw(canvas);
-                gnVar.u(klVar.a(etb.v0(this.P1 < 0 ? etb.p7 : etb.P5, ((zf6) obj).getResourceProvider()), false));
-                gnVar.setBounds(getScrollX(), 0, getWidth() + getScrollX(), getHeight());
-                gnVar.draw(canvas);
-                break;
-            case 2:
-                super.dispatchDraw(canvas);
-                gnVar.u(klVar.a(etb.v0(this.P1 < 0 ? etb.p7 : etb.P5, (atb) obj), false));
-                gnVar.setBounds(getScrollX(), 0, getWidth() + getScrollX(), getHeight());
-                gnVar.draw(canvas);
-                break;
-            default:
-                super.dispatchDraw(canvas);
-                gnVar.u(klVar.a(etb.v0(this.P1 <= 0 ? etb.p7 : etb.P5, ((pzc) obj).getResourceProvider()), false));
-                int M2 = gl.M(48.0f) + ((getWidth() + getScrollX()) - getPaddingRight());
-                int height2 = getHeight() + getScrollY();
-                gnVar.setBounds(M2 - gl.M(48.0f), height2 - Math.min(gl.M(44.0f), getHeight()), M2, height2);
-                gnVar.draw(canvas);
-                break;
-        }
-    }
-
-    @Override // org.telegram.ui.Components.EditTextBoldCursor, android.widget.TextView, android.view.View
-    public final void onMeasure(int i, int i2) {
-        switch (this.N1) {
-            case 2:
-                super.onMeasure(i, View.MeasureSpec.makeMeasureSpec(gl.M(36.0f), TLObject.FLAG_30));
-                break;
-            default:
-                super.onMeasure(i, i2);
-                break;
-        }
-    }
-
-    @Override // org.telegram.ui.Components.EditTextBoldCursor, jv3, android.widget.TextView
-    public final void onTextChanged(CharSequence charSequence, int i, int i2, int i3) {
-        byte b = this.N1;
-        gn gnVar = this.Q1;
-        switch (b) {
-            case 0:
-                super.onTextChanged(charSequence, i, i2, i3);
-                if (gnVar != null) {
-                    this.P1 = 960 - charSequence.toString().getBytes(StandardCharsets.UTF_8).length;
-                    gnVar.a();
-                    int i4 = this.P1;
-                    gnVar.t(i4 <= 100 ? Integer.toString(i4) : "", isAttachedToWindow(), true);
-                    invalidate();
+                mh3 mh3Var = (mh3) viewGroup;
+                mh3Var.getViewTreeObserver().removeOnPreDrawListener(this);
+                uj4 uj4Var = ((nj4) lc9Var).c;
+                if (!uj4Var.p0.x0()) {
+                    mh3Var.e0(false, z);
+                    break;
+                } else {
+                    mj4 mj4Var2 = uj4Var.T;
+                    int e12 = t87Var.e1();
+                    mj4Var2.a = t87.B0(t87Var.k);
+                    mj4Var2.b = e12;
+                    mh3Var.e0(uj4Var.p0.f(uj4Var.T), z);
                     break;
                 }
-                break;
-            case 1:
-                super.onTextChanged(charSequence, i, i2, i3);
-                if (gnVar != null) {
-                    this.P1 = 96 - charSequence.length();
-                    gnVar.a();
-                    gnVar.t(this.P1 <= 12 ? String.valueOf(this.P1) : "", true, true);
-                    break;
-                }
-                break;
             case 2:
-                super.onTextChanged(charSequence, i, i2, i3);
-                if (gnVar != null) {
-                    this.P1 = 32 - charSequence.length();
-                    gnVar.a();
-                    gnVar.t(this.P1 <= 4 ? String.valueOf(this.P1) : "", true, true);
+                oka okaVar2 = (oka) viewGroup;
+                okaVar2.getViewTreeObserver().removeOnPreDrawListener(this);
+                uj4 uj4Var2 = ((pj4) lc9Var).w;
+                if (!uj4Var2.p0.x0()) {
+                    okaVar2.b(false, z);
+                    break;
+                } else {
+                    mj4 mj4Var3 = uj4Var2.T;
+                    int e13 = t87Var.e1();
+                    mj4Var3.a = t87.B0(t87Var.k);
+                    mj4Var3.b = e13;
+                    okaVar2.b(uj4Var2.p0.f(uj4Var2.T), z);
                     break;
                 }
-                break;
-            default:
-                super.onTextChanged(charSequence, i, i2, i3);
-                if (gnVar != null) {
-                    this.P1 = 960 - charSequence.toString().getBytes(StandardCharsets.UTF_8).length;
-                    gnVar.a();
-                    int i5 = this.P1;
-                    gnVar.t(i5 <= 100 ? Integer.toString(i5) : "", isAttachedToWindow(), true);
-                    invalidate();
+            case 3:
+                kka kkaVar = (kka) viewGroup;
+                kkaVar.getViewTreeObserver().removeOnPreDrawListener(this);
+                uj4 uj4Var3 = ((pj4) lc9Var).w;
+                if (!uj4Var3.p0.x0()) {
+                    kkaVar.e(false, z);
+                    break;
+                } else {
+                    mj4 mj4Var4 = uj4Var3.T;
+                    int e14 = t87Var.e1();
+                    mj4Var4.a = t87.B0(t87Var.k);
+                    mj4Var4.b = e14;
+                    kkaVar.e(uj4Var3.p0.f(uj4Var3.T), z);
                     break;
                 }
-                break;
-        }
-    }
-
-    @Override // android.widget.TextView, android.view.View
-    public final boolean verifyDrawable(Drawable drawable) {
-        switch (this.N1) {
-            case 0:
-                if (drawable == this.Q1 || super.verifyDrawable(drawable)) {
-                }
-                break;
-            case 1:
-                if (drawable == this.Q1 || super.verifyDrawable(drawable)) {
-                }
-                break;
-            case 2:
-                if (drawable == this.Q1 || super.verifyDrawable(drawable)) {
-                }
-                break;
             default:
-                if (drawable == this.Q1 || super.verifyDrawable(drawable)) {
+                rka rkaVar = (rka) viewGroup;
+                rkaVar.getViewTreeObserver().removeOnPreDrawListener(this);
+                uj4 uj4Var4 = ((rj4) lc9Var).w;
+                if (!uj4Var4.p0.x0()) {
+                    rkaVar.f(false, z);
+                    break;
+                } else {
+                    mj4 mj4Var5 = uj4Var4.T;
+                    int e15 = t87Var.e1();
+                    mj4Var5.a = t87.B0(t87Var.k);
+                    mj4Var5.b = e15;
+                    rkaVar.f(uj4Var4.p0.f(uj4Var4.T), z);
+                    break;
                 }
-                break;
         }
         return true;
-    }
-
-    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
-    public a52(Activity activity, atb atbVar) {
-        super(activity);
-        this.R1 = atbVar;
-        this.O1 = new kl(this);
-        gn gnVar = new gn(false, true, true);
-        this.Q1 = gnVar;
-        gnVar.n(0.2f, 160L, q53.h);
-        gnVar.w(gl.M(15.33f));
-        gnVar.setCallback(this);
-        gnVar.b = 5;
-    }
-
-    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
-    public a52(c52 c52Var, Context context) {
-        super(context);
-        this.R1 = c52Var;
-        this.P1 = 960;
-        this.O1 = new kl(this);
-        gn gnVar = new gn(false, true, true);
-        this.Q1 = gnVar;
-        gnVar.n(0.2f, 160L, q53.h);
-        gnVar.w(gl.M(15.33f));
-        gnVar.b = 5;
-        gnVar.setCallback(this);
-    }
-
-    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
-    public a52(zf6 zf6Var, Activity activity) {
-        super(activity);
-        this.R1 = zf6Var;
-        this.O1 = new kl(this);
-        gn gnVar = new gn(false, true, true);
-        this.Q1 = gnVar;
-        gnVar.n(0.2f, 160L, q53.h);
-        gnVar.w(gl.M(15.33f));
-        gnVar.setCallback(this);
-        gnVar.b = 5;
     }
 }

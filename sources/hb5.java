@@ -1,32 +1,48 @@
 // default package
 
-import android.animation.Animator;
-import android.animation.AnimatorListenerAdapter;
+import android.os.Bundle;
+import org.telegram.messenger.voip.GroupCallMessage;
+import org.telegram.ui.ActionBar.e;
+import org.telegram.ui.LaunchActivity;
+import org.telegram.ui.ProfileActivity;
 
-/* compiled from: r8-map-id-f62e236920763c998eb624a0ee24bec0d616b5d14d253ce5ce80e1d3a8d76c43 */
+/* compiled from: r8-map-id-a1fbd2bd6d1f506293aad2a8b3024b9d8b92e90e827b38a0958e3a1a37fff2c9 */
 /* loaded from: classes2.dex */
-public final class hb5 extends AnimatorListenerAdapter {
-    public final /* synthetic */ byte a;
-    public final /* synthetic */ jc5 b;
+public final class hb5 implements nd5 {
+    public final /* synthetic */ ed5 a;
 
-    public /* synthetic */ hb5(jc5 jc5Var, byte b) {
-        this.a = b;
-        this.b = jc5Var;
+    public hb5(ed5 ed5Var) {
+        this.a = ed5Var;
     }
 
-    @Override // android.animation.AnimatorListenerAdapter, android.animation.Animator.AnimatorListener
-    public final void onAnimationEnd(Animator animator) {
-        byte b = this.a;
-        jc5 jc5Var = this.b;
-        switch (b) {
-            case 0:
-                jc5Var.K1.setVisibility(4);
-                jc5Var.L1.setVisibility(4);
-                jc5Var.J1.setVisibility(4);
-                break;
-            default:
-                jc5Var.W1 = null;
-                break;
+    public final void a(GroupCallMessage groupCallMessage) {
+        e Q = LaunchActivity.Q();
+        if (Q == null) {
+            return;
         }
+        boolean z = Q instanceof ProfileActivity;
+        ed5 ed5Var = this.a;
+        if (z && ((ProfileActivity) Q).a() == groupCallMessage.fromId) {
+            ed5Var.dismiss();
+            return;
+        }
+        int A0 = ed5Var.A0();
+        Bundle bundle = new Bundle();
+        long j = groupCallMessage.fromId;
+        if (j > 0) {
+            bundle.putLong("user_id", j);
+        } else {
+            bundle.putLong("chat_id", -j);
+        }
+        boolean z2 = true;
+        if (groupCallMessage.fromId == ygc.h(ed5Var.j1.a).e()) {
+            bundle.putBoolean("my_profile", true);
+        }
+        ProfileActivity profileActivity = new ProfileActivity(bundle, null);
+        if (A0 > 0 && A0 != Integer.MAX_VALUE) {
+            z2 = false;
+        }
+        Q.presentFragment(profileActivity, false, z2);
+        ed5Var.dismiss();
     }
 }

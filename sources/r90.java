@@ -1,35 +1,32 @@
 // default package
 
-/* compiled from: r8-map-id-f62e236920763c998eb624a0ee24bec0d616b5d14d253ce5ce80e1d3a8d76c43 */
+import java.util.List;
+
+/* compiled from: r8-map-id-a1fbd2bd6d1f506293aad2a8b3024b9d8b92e90e827b38a0958e3a1a37fff2c9 */
 /* loaded from: classes.dex */
 public final class r90 {
     public t90 a;
-    public String b;
-    public String c;
-    public long d;
-    public byte e;
+    public List b;
+    public List c;
+    public Boolean d;
+    public n13 e;
+    public List f;
+    public int g;
+    public byte h;
 
     public final s90 a() {
         t90 t90Var;
-        String str;
-        String str2;
-        if (this.e == 1 && (t90Var = this.a) != null && (str = this.b) != null && (str2 = this.c) != null) {
-            return new s90(t90Var, str, str2, this.d);
+        if (this.h == 1 && (t90Var = this.a) != null) {
+            return new s90(t90Var, this.b, this.c, this.d, this.e, this.f, this.g);
         }
         StringBuilder sb = new StringBuilder();
         if (this.a == null) {
-            sb.append(" rolloutVariant");
+            sb.append(" execution");
         }
-        if (this.b == null) {
-            sb.append(" parameterKey");
+        if ((this.h & 1) == 0) {
+            sb.append(" uiOrientation");
         }
-        if (this.c == null) {
-            sb.append(" parameterValue");
-        }
-        if ((this.e & 1) == 0) {
-            sb.append(" templateVersion");
-        }
-        rmb.g(et2.n("Missing required properties:", sb));
+        knb.g(wt2.o("Missing required properties:", sb));
         return null;
     }
 }

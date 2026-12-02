@@ -1,65 +1,60 @@
 // default package
 
-import android.app.Activity;
-import android.graphics.Canvas;
-import android.graphics.drawable.Drawable;
+import android.graphics.RectF;
 import android.view.View;
-import java.util.HashSet;
 
-/* compiled from: r8-map-id-f62e236920763c998eb624a0ee24bec0d616b5d14d253ce5ce80e1d3a8d76c43 */
+/* compiled from: r8-map-id-a1fbd2bd6d1f506293aad2a8b3024b9d8b92e90e827b38a0958e3a1a37fff2c9 */
 /* loaded from: classes2.dex */
-public final class qi4 extends View implements xsb {
-    public final gn a;
-    public ul0 b;
-    public String c;
+public final /* synthetic */ class qi4 implements bc9, cc9 {
+    public final /* synthetic */ aj4 a;
 
-    public qi4(Activity activity) {
-        super(activity);
-        gn gnVar = new gn(true, false, false);
-        this.a = gnVar;
-        gnVar.u(-1);
-        gnVar.b = 17;
-        gnVar.x(gl.o());
-        gnVar.w(gl.M(14.0f));
-        gnVar.setCallback(this);
+    public /* synthetic */ qi4(aj4 aj4Var) {
+        this.a = aj4Var;
     }
 
-    @Override // android.view.View
-    public final void onDraw(Canvas canvas) {
-        super.onDraw(canvas);
-        gn gnVar = this.a;
-        int O = (int) (gl.O(30.0f) + gnVar.c());
-        int width = (getWidth() - O) / 2;
-        int i = O + width;
-        ul0 ul0Var = this.b;
-        if (ul0Var != null) {
-            ul0Var.setBounds(width, 0, i, getHeight());
-            this.b.draw(canvas);
+    @Override // cc9
+    public final boolean c(int i, View view) {
+        aj4 aj4Var = this.a;
+        if (!aj4Var.K.b() || aj4Var.n || !aj4Var.K.k((yi4) view)) {
+            return false;
         }
-        gnVar.draw(canvas);
+        aj4Var.G.i1(true);
+        return true;
     }
 
-    @Override // android.view.View
-    public final void onSizeChanged(int i, int i2, int i3, int i4) {
-        super.onSizeChanged(i, i2, i3, i4);
-        this.a.setBounds(0, 0, i, i2);
+    @Override // bc9
+    public final boolean f0(View view) {
+        return false;
     }
 
-    @Override // xsb
-    public final void updateColors() {
-        ul0 ul0Var = this.b;
-        if (ul0Var != null) {
-            ul0Var.updateColors();
-            invalidate();
+    @Override // bc9
+    public final void h(float f, float f2, int i, View view) {
+        vi4 vi4Var;
+        aj4 aj4Var = this.a;
+        if (aj4Var.K.b()) {
+            yi4 yi4Var = (yi4) view;
+            if (!aj4Var.n) {
+                if (i != aj4Var.L || (vi4Var = aj4Var.K) == null) {
+                    aj4Var.i(yi4Var.b, i);
+                    return;
+                } else {
+                    vi4Var.e();
+                    return;
+                }
+            }
+            if (i != 0) {
+                int M = ol.M(6.0f);
+                RectF rectF = yi4Var.f;
+                float f3 = M;
+                if (rectF.left - f3 >= f || rectF.right + f3 <= f) {
+                    return;
+                }
+                aj4Var.K.p(yi4Var.b.a);
+            }
         }
     }
 
-    @Override // android.view.View
-    public final boolean verifyDrawable(Drawable drawable) {
-        return super.verifyDrawable(drawable) || drawable == this.a;
-    }
-
-    @Override // xsb
-    public final void addColorKeys(HashSet hashSet) {
+    @Override // bc9
+    public final void J(View view, float f, float f2) {
     }
 }

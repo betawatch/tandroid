@@ -1,49 +1,42 @@
 // default package
 
-import android.graphics.Canvas;
-import android.graphics.RectF;
-import android.view.View;
+import android.graphics.ColorFilter;
+import android.graphics.drawable.Drawable;
 
-/* compiled from: r8-map-id-f62e236920763c998eb624a0ee24bec0d616b5d14d253ce5ce80e1d3a8d76c43 */
-/* loaded from: classes2.dex */
-public final class ca8 implements z89 {
-    public final /* synthetic */ ya8 a;
+/* compiled from: r8-map-id-a1fbd2bd6d1f506293aad2a8b3024b9d8b92e90e827b38a0958e3a1a37fff2c9 */
+/* loaded from: classes3.dex */
+public final class ca8 extends po2 {
+    public final /* synthetic */ byte E;
 
-    public ca8(ya8 ya8Var) {
-        this.a = ya8Var;
+    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
+    public /* synthetic */ ca8(Drawable drawable, Drawable drawable2, int i, int i2) {
+        super(drawable, drawable2, i, i2);
+        this.E = (byte) 3;
     }
 
-    @Override // z89
-    public final void j(View view, o99 o99Var, boolean z, boolean z2) {
-        ah7 ah7Var = new ah7(this, o99Var, view, (byte) 29);
-        if (z) {
-            ah7Var.run();
-        } else {
-            this.a.d0(ah7Var);
-        }
+    @Override // po2, android.graphics.drawable.Drawable
+    public final void setColorFilter(ColorFilter colorFilter) {
+        byte b = this.E;
     }
 
-    @Override // z89
-    public final boolean k() {
-        return true;
+    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
+    public /* synthetic */ ca8(Drawable drawable, Drawable drawable2, byte b) {
+        super(drawable, drawable2);
+        this.E = b;
     }
 
-    @Override // z89
-    public final boolean l() {
-        ((fhb) this.a.G1).b(false);
-        return false;
+    private final void a(ColorFilter colorFilter) {
     }
 
-    @Override // z89
-    public final boolean t() {
-        return false;
+    private final void b(ColorFilter colorFilter) {
     }
 
-    @Override // z89
-    public final void r() {
+    private final void c(ColorFilter colorFilter) {
     }
 
-    @Override // z89
-    public final void q(Canvas canvas, RectF rectF, float f, float f2, float f3, int i, boolean z) {
+    private final void d(ColorFilter colorFilter) {
+    }
+
+    private final void e(ColorFilter colorFilter) {
     }
 }

@@ -1,108 +1,50 @@
 // default package
 
-import android.content.Context;
-import android.view.View;
-import android.view.ViewGroup;
+import android.content.Intent;
 import java.util.ArrayList;
+import org.telegram.ui.ActionBar.e;
 
-/* compiled from: r8-map-id-f62e236920763c998eb624a0ee24bec0d616b5d14d253ce5ce80e1d3a8d76c43 */
+/* compiled from: r8-map-id-a1fbd2bd6d1f506293aad2a8b3024b9d8b92e90e827b38a0958e3a1a37fff2c9 */
 /* loaded from: classes2.dex */
-public final class d82 extends pb9 {
-    public final ArrayList r;
-    public final int s;
-    public final Context w;
-    public final /* synthetic */ g82 x;
+public final class d82 implements s42 {
+    public final /* synthetic */ qic a;
+    public final /* synthetic */ d51 b;
+    public final /* synthetic */ e c;
 
-    public d82(g82 g82Var, Context context) {
-        this.x = g82Var;
-        ArrayList arrayList = new ArrayList();
-        this.r = arrayList;
-        int i = dgc.t0;
-        this.s = i;
-        this.w = context;
-        arrayList.addAll(t59.f(i).e());
+    public d82(d51 d51Var, qic qicVar, e eVar) {
+        this.a = qicVar;
+        this.b = d51Var;
+        this.c = eVar;
     }
 
-    @Override // cb9
-    public final String F(int i) {
-        return null;
-    }
-
-    @Override // cb9
-    public final void G(ub9 ub9Var, float f, int[] iArr) {
-        iArr[0] = 0;
-        iArr[1] = 0;
-    }
-
-    @Override // pb9
-    public final int M(int i) {
-        if (i == 0 || i == 2) {
-            return 1;
+    @Override // s42
+    public final void l(ArrayList arrayList, String str, ArrayList arrayList2, ArrayList arrayList3, boolean z, int i, long j, boolean z2, long j2) {
+        if (!arrayList.isEmpty()) {
+            this.a.a(new im8((String) arrayList.get(0)));
         }
-        return this.r.size();
+        this.b.W(true);
     }
 
-    @Override // pb9
-    public final Object O(int i, int i2) {
-        if (i != 0 && i2 >= 0) {
-            ArrayList arrayList = this.r;
-            if (i2 < arrayList.size()) {
-                return arrayList.get(i2);
-            }
+    @Override // s42
+    public final void n(ArrayList arrayList, boolean z, int i, long j) {
+        if (!arrayList.isEmpty()) {
+            this.a.a(new jm8((cda) arrayList.get(0)));
         }
-        return null;
+        this.b.W(true);
     }
 
-    @Override // pb9
-    public final View T(int i, View view) {
-        return null;
-    }
-
-    @Override // pb9
-    public final boolean V(int i, int i2, zc9 zc9Var) {
-        return (i == 0 || i == 2 || i2 >= this.r.size()) ? false : true;
-    }
-
-    @Override // pb9
-    public final void W(int i, int i2, zc9 zc9Var) {
-        if (zc9Var.f == 0) {
-            o59 o59Var = (o59) zc9Var.a;
-            Object O = O(i, i2);
-            boolean z = true;
-            if (i == 1 && i2 == M(i) - 1) {
-                z = false;
-            }
-            if (O instanceof s59) {
-                s59 s59Var = (s59) O;
-                o59Var.a(s59Var, null, z);
-                o59Var.d.a(this.x.N.contains(Integer.valueOf(s59Var.a)), false);
-            }
+    @Override // s42
+    public final void z() {
+        try {
+            Intent intent = new Intent("android.intent.action.GET_CONTENT");
+            intent.setType("*/*");
+            this.c.getParentActivity().startActivityForResult(intent, 28);
+        } catch (Exception e) {
+            ve4.g(e, true);
         }
     }
 
-    @Override // pb9, cc9
-    public final void f() {
-        ArrayList arrayList = this.r;
-        arrayList.clear();
-        arrayList.addAll(t59.f(this.s).e());
-        X(false);
-        this.x.d0();
-    }
-
-    @Override // cc9
-    public final zc9 x(ViewGroup viewGroup, int i) {
-        View o59Var;
-        Context context = this.w;
-        if (i == 0) {
-            o59Var = new o59(this.x.c, context, false);
-        } else if (i != 1) {
-            o59Var = new View(context);
-            o59Var.setTag(-33024);
-        } else {
-            o59Var = new View(context);
-            o59Var.setLayoutParams(new lc9(-1, gl.M(56.0f)));
-            o59Var.setTag(-33024);
-        }
-        return new eb9(o59Var);
+    @Override // s42
+    public final void T() {
     }
 }

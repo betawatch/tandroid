@@ -1,11 +1,155 @@
 // default package
 
-/* compiled from: r8-map-id-f62e236920763c998eb624a0ee24bec0d616b5d14d253ce5ce80e1d3a8d76c43 */
+import android.app.Activity;
+import android.graphics.Canvas;
+import android.text.Layout;
+import android.view.MotionEvent;
+import android.view.View;
+import android.view.accessibility.AccessibilityNodeInfo;
+import java.util.ArrayList;
+import org.telegram.tgnet.tl.TL_iv;
+import org.telegram.ui.o;
+
+/* compiled from: r8-map-id-a1fbd2bd6d1f506293aad2a8b3024b9d8b92e90e827b38a0958e3a1a37fff2c9 */
 /* loaded from: classes2.dex */
-public interface cw {
-    int getBoundLeft();
+public final class cw extends View implements yrb, pw {
+    public final sm5 a;
+    public final px b;
+    public nw c;
+    public int d;
+    public int e;
+    public TL_iv.pageBlockSubheader f;
 
-    int getBoundRight();
+    public cw(Activity activity, sm5 sm5Var, px pxVar) {
+        super(activity);
+        this.a = sm5Var;
+        this.b = pxVar;
+    }
 
-    int getLastLineBoundRight();
+    @Override // pw
+    public int getBoundLeft() {
+        nw nwVar = this.c;
+        if (nwVar == null) {
+            return -1;
+        }
+        return op8.h(this.a, 18.0f, nwVar.m() + nwVar.s);
+    }
+
+    @Override // pw
+    public int getBoundRight() {
+        nw nwVar = this.c;
+        if (nwVar == null) {
+            return -1;
+        }
+        return op8.C(this.a, 18.0f, nwVar.n() + nwVar.s);
+    }
+
+    @Override // pw
+    public int getLastLineBoundRight() {
+        nw nwVar = this.c;
+        if (nwVar == null) {
+            return -1;
+        }
+        return op8.C(this.a, 18.0f, nwVar.o() + nwVar.s);
+    }
+
+    public /* bridge */ /* synthetic */ int getMinWidth() {
+        return op8.a(this);
+    }
+
+    @Override // yrb
+    public final void k(ArrayList arrayList) {
+        nw nwVar = this.c;
+        if (nwVar != null) {
+            arrayList.add(nwVar);
+        }
+    }
+
+    @Override // android.view.View
+    public final void onAttachedToWindow() {
+        super.onAttachedToWindow();
+        nw nwVar = this.c;
+        if (nwVar != null) {
+            nwVar.k(this);
+        }
+    }
+
+    @Override // android.view.View
+    public final void onDetachedFromWindow() {
+        super.onDetachedFromWindow();
+        nw nwVar = this.c;
+        if (nwVar != null) {
+            nwVar.h(this);
+        }
+    }
+
+    @Override // android.view.View
+    public final void onDraw(Canvas canvas) {
+        if (this.f == null || this.c == null) {
+            return;
+        }
+        canvas.save();
+        canvas.translate(this.d, this.e);
+        o.s(this.a, canvas, this, 0);
+        this.c.d(canvas, this);
+        canvas.restore();
+    }
+
+    @Override // android.view.View
+    public final void onInitializeAccessibilityNodeInfo(AccessibilityNodeInfo accessibilityNodeInfo) {
+        super.onInitializeAccessibilityNodeInfo(accessibilityNodeInfo);
+        accessibilityNodeInfo.setEnabled(true);
+        nw nwVar = this.c;
+        if (nwVar == null) {
+            return;
+        }
+        accessibilityNodeInfo.setText(o.f(2131754858, o.g(this.a, this.b, nwVar)));
+    }
+
+    @Override // android.view.View
+    public final void onMeasure(int i, int i2) {
+        cw cwVar;
+        int i3;
+        int size = View.MeasureSpec.getSize(i);
+        sm5 sm5Var = this.a;
+        sm5Var.getClass();
+        this.d = ol.M(18.0f);
+        sm5Var.getClass();
+        this.e = ol.M(8.0f);
+        TL_iv.pageBlockSubheader pageblocksubheader = this.f;
+        if (pageblocksubheader != null) {
+            TL_iv.RichText richText = pageblocksubheader.text;
+            sm5 sm5Var2 = this.a;
+            int h = op8.h(sm5Var2, 36.0f, size);
+            TL_iv.pageBlockSubheader pageblocksubheader2 = this.f;
+            px pxVar = this.b;
+            cwVar = this;
+            nw n = o.n(sm5Var2, cwVar, null, richText, h, 0, pageblocksubheader2, (pxVar == null || !pxVar.H) ? Layout.Alignment.ALIGN_NORMAL : g6b.a(), 0, this.b);
+            cwVar.c = n;
+            if (n != null) {
+                int height = n.d.getHeight() + cwVar.e;
+                int i4 = cwVar.e;
+                i3 = height + i4;
+                nw nwVar = cwVar.c;
+                nwVar.s = cwVar.d;
+                nwVar.w = i4;
+            } else {
+                i3 = 0;
+            }
+        } else {
+            cwVar = this;
+            i3 = 1;
+        }
+        cwVar.setMeasuredDimension(size, i3);
+    }
+
+    @Override // android.view.View
+    public final boolean onTouchEvent(MotionEvent motionEvent) {
+        return o.i(this.a, this.b, motionEvent, this, this.c, this.d, this.e) || super.onTouchEvent(motionEvent);
+    }
+
+    public void setBlock(TL_iv.pageBlockSubheader pageblocksubheader) {
+        this.f = pageblocksubheader;
+        requestLayout();
+    }
 }

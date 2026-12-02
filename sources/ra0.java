@@ -1,32 +1,32 @@
 // default package
 
-/* compiled from: r8-map-id-f62e236920763c998eb624a0ee24bec0d616b5d14d253ce5ce80e1d3a8d76c43 */
+/* compiled from: r8-map-id-a1fbd2bd6d1f506293aad2a8b3024b9d8b92e90e827b38a0958e3a1a37fff2c9 */
 /* loaded from: classes.dex */
-public final class ra0 {
-    public String a;
-    public int b;
-    public String c;
-    public String d;
-    public long e;
-    public long f;
-    public String g;
-    public byte h;
+public final class ra0 extends da4 {
+    public final Integer a;
 
-    public final sa0 a() {
-        if (this.h == 3 && this.b != 0) {
-            return new sa0(this.a, this.b, this.c, this.d, this.e, this.f, this.g);
+    public ra0(Integer num) {
+        this.a = num;
+    }
+
+    public final boolean equals(Object obj) {
+        if (obj == this) {
+            return true;
         }
-        StringBuilder sb = new StringBuilder();
-        if (this.b == 0) {
-            sb.append(" registrationStatus");
+        if (!(obj instanceof da4)) {
+            return false;
         }
-        if ((this.h & 1) == 0) {
-            sb.append(" expiresInSecs");
-        }
-        if ((this.h & 2) == 0) {
-            sb.append(" tokenCreationEpochInSecs");
-        }
-        rmb.g(et2.n("Missing required properties:", sb));
-        return null;
+        Integer num = this.a;
+        ra0 ra0Var = (ra0) ((da4) obj);
+        return num == null ? ra0Var.a == null : num.equals(ra0Var.a);
+    }
+
+    public final int hashCode() {
+        Integer num = this.a;
+        return 1000003 ^ (num == null ? 0 : num.hashCode());
+    }
+
+    public final String toString() {
+        return "ExternalPRequestContext{originAssociatedProductId=" + this.a + "}";
     }
 }

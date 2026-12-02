@@ -1,154 +1,53 @@
 // default package
 
 import android.app.Activity;
-import android.graphics.Canvas;
-import android.text.Layout;
-import android.view.MotionEvent;
 import android.view.View;
-import android.view.accessibility.AccessibilityNodeInfo;
-import java.util.ArrayList;
+import android.view.ViewGroup;
+import android.widget.HorizontalScrollView;
 import org.telegram.tgnet.tl.TL_iv;
-import org.telegram.ui.o;
 
-/* compiled from: r8-map-id-f62e236920763c998eb624a0ee24bec0d616b5d14d253ce5ce80e1d3a8d76c43 */
+/* compiled from: r8-map-id-a1fbd2bd6d1f506293aad2a8b3024b9d8b92e90e827b38a0958e3a1a37fff2c9 */
 /* loaded from: classes2.dex */
-public final class qv extends View implements frb, cw {
-    public final xl5 a;
-    public final cx b;
-    public aw c;
-    public int d;
-    public int e;
-    public TL_iv.pageBlockSubtitle f;
+public final class qv extends HorizontalScrollView {
+    public final /* synthetic */ sm5 a;
+    public final /* synthetic */ sv b;
 
-    public qv(Activity activity, xl5 xl5Var, cx cxVar) {
+    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
+    public qv(sv svVar, Activity activity, sm5 sm5Var) {
         super(activity);
-        this.a = xl5Var;
-        this.b = cxVar;
-    }
-
-    @Override // cw
-    public int getBoundLeft() {
-        aw awVar = this.c;
-        if (awVar == null) {
-            return -1;
-        }
-        return zo8.h(this.a, 18.0f, awVar.m() + awVar.s);
-    }
-
-    @Override // cw
-    public int getBoundRight() {
-        aw awVar = this.c;
-        if (awVar == null) {
-            return -1;
-        }
-        return zo8.C(this.a, 18.0f, awVar.n() + awVar.s);
-    }
-
-    @Override // cw
-    public int getLastLineBoundRight() {
-        aw awVar = this.c;
-        if (awVar == null) {
-            return -1;
-        }
-        return zo8.C(this.a, 18.0f, awVar.o() + awVar.s);
-    }
-
-    public /* bridge */ /* synthetic */ int getMinWidth() {
-        return zo8.a(this);
-    }
-
-    @Override // frb
-    public final void k(ArrayList arrayList) {
-        aw awVar = this.c;
-        if (awVar != null) {
-            arrayList.add(awVar);
-        }
+        this.b = svVar;
+        this.a = sm5Var;
     }
 
     @Override // android.view.View
-    public final void onAttachedToWindow() {
-        super.onAttachedToWindow();
-        aw awVar = this.c;
-        if (awVar != null) {
-            awVar.k(this);
+    public final void onScrollChanged(int i, int i2, int i3, int i4) {
+        sv svVar;
+        TL_iv.pageBlockPreformatted pageblockpreformatted;
+        super.onScrollChanged(i, i2, i3, i4);
+        sm5 sm5Var = this.a;
+        if (sm5Var.d != null) {
+            sm5Var.d = null;
+            sm5Var.f = null;
         }
-    }
-
-    @Override // android.view.View
-    public final void onDetachedFromWindow() {
-        super.onDetachedFromWindow();
-        aw awVar = this.c;
-        if (awVar != null) {
-            awVar.h(this);
-        }
-    }
-
-    @Override // android.view.View
-    public final void onDraw(Canvas canvas) {
-        if (this.f == null || this.c == null) {
+        sv svVar2 = this.b;
+        TL_iv.pageBlockPreformatted pageblockpreformatted2 = svVar2.f;
+        if (pageblockpreformatted2 == null || !pageblockpreformatted2.diff || svVar2.n) {
             return;
         }
-        canvas.save();
-        canvas.translate(this.d, this.e);
-        o.s(this.a, canvas, this, 0);
-        this.c.d(canvas, this);
-        canvas.restore();
-    }
-
-    @Override // android.view.View
-    public final void onInitializeAccessibilityNodeInfo(AccessibilityNodeInfo accessibilityNodeInfo) {
-        super.onInitializeAccessibilityNodeInfo(accessibilityNodeInfo);
-        accessibilityNodeInfo.setEnabled(true);
-        aw awVar = this.c;
-        if (awVar == null) {
-            return;
+        px pxVar = svVar2.b;
+        if (pxVar != null) {
+            pxVar.I = i;
         }
-        accessibilityNodeInfo.setText(o.f(2131754858, o.g(this.a, this.b, awVar)));
-    }
-
-    @Override // android.view.View
-    public final void onMeasure(int i, int i2) {
-        qv qvVar;
-        int i3;
-        int size = View.MeasureSpec.getSize(i);
-        xl5 xl5Var = this.a;
-        xl5Var.getClass();
-        this.d = gl.M(18.0f);
-        xl5Var.getClass();
-        this.e = gl.M(8.0f);
-        TL_iv.pageBlockSubtitle pageblocksubtitle = this.f;
-        if (pageblocksubtitle != null) {
-            TL_iv.RichText richText = pageblocksubtitle.text;
-            xl5 xl5Var2 = this.a;
-            int h = zo8.h(xl5Var2, 36.0f, size);
-            TL_iv.pageBlockSubtitle pageblocksubtitle2 = this.f;
-            cx cxVar = this.b;
-            qvVar = this;
-            aw n = o.n(xl5Var2, qvVar, null, richText, h, 0, pageblocksubtitle2, (cxVar == null || !cxVar.H) ? Layout.Alignment.ALIGN_NORMAL : n5b.a(), 0, this.b);
-            qvVar.c = n;
-            if (n != null) {
-                xl5Var.getClass();
-                i3 = qvVar.c.d.getHeight() + gl.M(16.0f);
-                aw awVar = qvVar.c;
-                awVar.s = qvVar.d;
-                awVar.w = qvVar.e;
-            } else {
-                i3 = 0;
+        if (svVar2.getParent() instanceof ViewGroup) {
+            ViewGroup viewGroup = (ViewGroup) svVar2.getParent();
+            for (int i5 = 0; i5 < viewGroup.getChildCount(); i5++) {
+                View childAt = viewGroup.getChildAt(i5);
+                if (childAt != svVar2 && (childAt instanceof sv) && (pageblockpreformatted = (svVar = (sv) childAt).f) != null && pageblockpreformatted.diff) {
+                    svVar.n = true;
+                    svVar.d.scrollTo(i, 0);
+                    svVar.n = false;
+                }
             }
-        } else {
-            qvVar = this;
-            i3 = 1;
         }
-        qvVar.setMeasuredDimension(size, i3);
-    }
-
-    @Override // android.view.View
-    public final boolean onTouchEvent(MotionEvent motionEvent) {
-        return o.i(this.a, this.b, motionEvent, this, this.c, this.d, this.e) || super.onTouchEvent(motionEvent);
-    }
-
-    public void setBlock(TL_iv.pageBlockSubtitle pageblocksubtitle) {
-        this.f = pageblocksubtitle;
-        requestLayout();
     }
 }

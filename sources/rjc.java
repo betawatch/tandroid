@@ -1,162 +1,46 @@
 // default package
 
-import android.content.Context;
-import android.graphics.Bitmap;
-import android.graphics.Matrix;
-import android.graphics.SurfaceTexture;
-import android.view.TextureView;
+import android.content.res.Resources;
+import android.graphics.drawable.Drawable;
+import android.graphics.drawable.VectorDrawable;
 
-/* compiled from: r8-map-id-f62e236920763c998eb624a0ee24bec0d616b5d14d253ce5ce80e1d3a8d76c43 */
-/* loaded from: classes2.dex */
-public final class rjc extends TextureView implements TextureView.SurfaceTextureListener {
-    public rkc a;
-    public qh4 b;
-    public final ra9 c;
-    public int d;
-    public int e;
-    public cdb f;
-    public qjc h;
-    public int n;
-    public int r;
-    public em0 s;
+/* compiled from: r8-map-id-a1fbd2bd6d1f506293aad2a8b3024b9d8b92e90e827b38a0958e3a1a37fff2c9 */
+/* loaded from: classes.dex */
+public final class rjc extends Drawable.ConstantState {
+    public final Drawable.ConstantState a;
 
-    public rjc(rkc rkcVar, Context context) {
-        super(context);
-        this.c = new ra9();
-        this.a = rkcVar;
-        setSurfaceTextureListener(this);
+    public rjc(Drawable.ConstantState constantState) {
+        this.a = constantState;
     }
 
-    public final void a(float f, float f2, float f3, float f4) {
-        ra9 ra9Var = this.c;
-        ra9Var.a = f;
-        ra9Var.b = f2;
-        ra9Var.c = f3;
-        ra9Var.d = f4;
+    @Override // android.graphics.drawable.Drawable.ConstantState
+    public final boolean canApplyTheme() {
+        return this.a.canApplyTheme();
     }
 
-    public Bitmap getUiBlurBitmap() {
-        jm0 jm0Var;
-        qh4 qh4Var = this.b;
-        if (qh4Var == null || (jm0Var = qh4Var.J) == null) {
-            return null;
-        }
-        synchronized (jm0Var.n) {
-            if (jm0Var.q) {
-                return jm0Var.p;
-            }
-            return null;
-        }
+    @Override // android.graphics.drawable.Drawable.ConstantState
+    public int getChangingConfigurations() {
+        return this.a.getChangingConfigurations();
     }
 
-    public int getVideoHeight() {
-        return this.e;
+    @Override // android.graphics.drawable.Drawable.ConstantState
+    public final Drawable newDrawable() {
+        sjc sjcVar = new sjc();
+        sjcVar.b = (VectorDrawable) this.a.newDrawable();
+        return sjcVar;
     }
 
-    public int getVideoWidth() {
-        return this.d;
+    @Override // android.graphics.drawable.Drawable.ConstantState
+    public final Drawable newDrawable(Resources resources) {
+        sjc sjcVar = new sjc();
+        sjcVar.b = (VectorDrawable) this.a.newDrawable(resources);
+        return sjcVar;
     }
 
-    @Override // android.view.TextureView.SurfaceTextureListener
-    public final void onSurfaceTextureAvailable(SurfaceTexture surfaceTexture, int i, int i2) {
-        int i3;
-        if (this.b != null || surfaceTexture == null || this.a == null) {
-            return;
-        }
-        qh4 qh4Var = new qh4(surfaceTexture, new lyb(this, (byte) 9), this.f, this.s, i, i2);
-        this.b = qh4Var;
-        qh4Var.f(this.n, this.r);
-        qh4 qh4Var2 = this.b;
-        em0 em0Var = this.s;
-        jm0 jm0Var = qh4Var2.J;
-        if (jm0Var != null) {
-            em0 em0Var2 = jm0Var.t;
-            if (em0Var2 != null && em0Var2.m != null) {
-                em0Var2.m = null;
-            }
-            jm0Var.t = em0Var;
-            if (em0Var != null && em0Var.m != jm0Var) {
-                em0Var.m = jm0Var;
-                em0Var.d();
-            }
-        }
-        int i4 = this.d;
-        byte b = 0;
-        if (i4 != 0 && (i3 = this.e) != 0) {
-            qh4 qh4Var3 = this.b;
-            qh4Var3.getClass();
-            qh4Var3.postRunnable(new mh4(qh4Var3, i4, i3, b));
-        }
-        this.b.b(true, true, false);
-        qjc qjcVar = this.h;
-        if (qjcVar != null) {
-            qjcVar.a(this.b);
-        }
-    }
-
-    @Override // android.view.TextureView.SurfaceTextureListener
-    public final boolean onSurfaceTextureDestroyed(SurfaceTexture surfaceTexture) {
-        qh4 qh4Var = this.b;
-        if (qh4Var == null) {
-            return true;
-        }
-        qh4Var.postRunnable(new oh4(qh4Var, (byte) 0));
-        this.b = null;
-        return true;
-    }
-
-    @Override // android.view.TextureView.SurfaceTextureListener
-    public final void onSurfaceTextureSizeChanged(SurfaceTexture surfaceTexture, int i, int i2) {
-        qh4 qh4Var = this.b;
-        if (qh4Var != null) {
-            qh4Var.postRunnable(new mh4(qh4Var, i, i2, (byte) 1));
-            this.b.b(false, true, false);
-            this.b.postRunnable(new hxb(this, (byte) 19));
-        }
-    }
-
-    public void setDelegate(qjc qjcVar) {
-        this.h = qjcVar;
-        qh4 qh4Var = this.b;
-        if (qh4Var != null) {
-            if (qjcVar == null) {
-                qh4Var.c(null);
-            } else {
-                qjcVar.a(qh4Var);
-            }
-        }
-    }
-
-    public void setHDRInfo(cdb cdbVar) {
-        this.f = cdbVar;
-        qh4 qh4Var = this.b;
-        if (qh4Var != null) {
-            qh4Var.postRunnable(new nh4(qh4Var, cdbVar, (byte) 0));
-        }
-    }
-
-    @Override // android.view.TextureView
-    public void setTransform(Matrix matrix) {
-        super.setTransform(matrix);
-        qh4 qh4Var = this.b;
-        if (qh4Var != null) {
-            int width = getWidth();
-            int height = getHeight();
-            jm0 jm0Var = qh4Var.J;
-            if (jm0Var != null) {
-                Matrix matrix2 = jm0Var.v;
-                matrix.invert(matrix2);
-                float f = width;
-                float f2 = height;
-                matrix2.preScale(f, f2);
-                matrix2.postScale(1.0f / f, 1.0f / f2);
-                jm0Var.c(matrix2);
-                qh4Var.b(false, false, false);
-            }
-        }
-    }
-
-    @Override // android.view.TextureView.SurfaceTextureListener
-    public final void onSurfaceTextureUpdated(SurfaceTexture surfaceTexture) {
+    @Override // android.graphics.drawable.Drawable.ConstantState
+    public final Drawable newDrawable(Resources resources, Resources.Theme theme) {
+        sjc sjcVar = new sjc();
+        sjcVar.b = (VectorDrawable) this.a.newDrawable(resources, theme);
+        return sjcVar;
     }
 }

@@ -1,31 +1,48 @@
 // default package
 
-import android.content.Context;
-import android.view.View;
+import android.media.MediaFormat;
 
-/* compiled from: r8-map-id-f62e236920763c998eb624a0ee24bec0d616b5d14d253ce5ce80e1d3a8d76c43 */
-/* loaded from: classes2.dex */
-public final class p84 extends gdc {
-    static {
-        gdc.h(new p84());
+/* compiled from: r8-map-id-a1fbd2bd6d1f506293aad2a8b3024b9d8b92e90e827b38a0958e3a1a37fff2c9 */
+/* loaded from: classes.dex */
+public final class p84 implements ukc, rl8 {
+    public ukc a;
+    public p84 b;
+
+    public final void a() {
+        p84 p84Var = this.b;
+        if (p84Var != null) {
+            p84Var.a();
+        }
     }
 
-    public static hdc i(String str, CharSequence charSequence, int i) {
-        hdc L = hdc.L(p84.class);
-        L.b = false;
-        L.A = i;
-        L.m = str;
-        L.n = charSequence;
-        return L;
+    @Override // ukc
+    public final void b(long j, long j2, dr4 dr4Var, MediaFormat mediaFormat) {
+        ukc ukcVar = this.a;
+        if (ukcVar != null) {
+            ukcVar.b(j, j2, dr4Var, mediaFormat);
+        }
     }
 
-    @Override // gdc
-    public final void b(View view, hdc hdcVar, boolean z, qec qecVar, vec vecVar) {
-        ((q84) view).a(hdcVar.A, hdcVar.m, hdcVar.n);
+    public final void c() {
+        p84 p84Var = this.b;
+        if (p84Var != null) {
+            p84Var.c();
+        }
     }
 
-    @Override // gdc
-    public final View d(Context context, ub9 ub9Var, int i, atb atbVar) {
-        return new q84(0, atbVar, context);
+    @Override // rl8
+    public final void d(int i, Object obj) {
+        if (i == 7) {
+            this.a = (ukc) obj;
+            return;
+        }
+        if (i == 8) {
+            this.b = (p84) obj;
+        } else {
+            if (i != 10000 || obj == null) {
+                return;
+            }
+            rkc.c();
+        }
     }
 }

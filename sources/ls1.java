@@ -1,20 +1,23 @@
 // default package
 
-import android.widget.FrameLayout;
-
-/* compiled from: r8-map-id-f62e236920763c998eb624a0ee24bec0d616b5d14d253ce5ce80e1d3a8d76c43 */
+/* compiled from: r8-map-id-a1fbd2bd6d1f506293aad2a8b3024b9d8b92e90e827b38a0958e3a1a37fff2c9 */
 /* loaded from: classes2.dex */
-public final class ls1 extends dx3 {
-    public final /* synthetic */ ov1 O;
+public final class ls1 implements Runnable {
+    public final /* synthetic */ bw1 a;
 
-    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
-    public ls1(ov1 ov1Var, ov1 ov1Var2, FrameLayout frameLayout, jr1 jr1Var, int i, long j, long j2) {
-        super(ov1Var2, frameLayout, jr1Var, i, j, j2);
-        this.O = ov1Var;
+    public ls1(bw1 bw1Var) {
+        this.a = bw1Var;
     }
 
-    @Override // dx3
-    public final void h() {
-        this.O.bd();
+    @Override // java.lang.Runnable
+    public final void run() {
+        bw1 bw1Var = this.a;
+        t87 t87Var = bw1Var.v5;
+        if (t87Var == null || bw1Var.n9 == null) {
+            return;
+        }
+        int max = Math.max(0, t87Var.k.ttl_period - (bw1Var.getConnectionsManager().getCurrentTime() - bw1Var.v5.k.date));
+        bw1Var.n9.setSubtext(pf6.a0(null, null, 2131753838, max < 86400 ? ol.h0(max, false, true) : pf6.G(Math.round(max / 86400.0f), "Days", new Object[0])));
+        ol.e3(bw1Var.o9, 1000L);
     }
 }

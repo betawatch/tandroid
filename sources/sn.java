@@ -1,44 +1,115 @@
 // default package
 
-import android.animation.TypeEvaluator;
+import android.os.Build;
+import android.text.TextUtils;
+import j$.util.stream.IntStream;
+import java.util.Arrays;
 
-/* compiled from: r8-map-id-f62e236920763c998eb624a0ee24bec0d616b5d14d253ce5ce80e1d3a8d76c43 */
+/* compiled from: r8-map-id-a1fbd2bd6d1f506293aad2a8b3024b9d8b92e90e827b38a0958e3a1a37fff2c9 */
 /* loaded from: classes.dex */
-public final class sn implements TypeEvaluator {
-    public a68[] a;
+public final class sn implements CharSequence {
+    public final CharSequence[] a;
+    public final int b;
 
-    @Override // android.animation.TypeEvaluator
-    public final Object evaluate(float f, Object obj, Object obj2) {
-        a68[] a68VarArr = (a68[]) obj;
-        a68[] a68VarArr2 = (a68[]) obj2;
-        if (!g1f.a(a68VarArr, a68VarArr2)) {
-            te6.i("Can't interpolate between two incompatible pathData");
+    public sn(CharSequence charSequence) {
+        if (charSequence == null) {
+            this.a = new CharSequence[0];
+            this.b = 0;
+            return;
+        }
+        this.b = charSequence.length();
+        int i = 0;
+        for (int i2 = 0; i2 < this.b; i2++) {
+            if (charSequence.charAt(i2) == ' ') {
+                i++;
+            }
+        }
+        this.a = new CharSequence[i + 1];
+        int i3 = 0;
+        int i4 = 0;
+        int i5 = 0;
+        while (true) {
+            int i6 = this.b;
+            if (i3 > i6) {
+                return;
+            }
+            if (i3 == i6 || charSequence.charAt(i3) == ' ') {
+                int i7 = i4 + 1;
+                this.a[i4] = charSequence.subSequence(i5, (i3 < this.b ? 1 : 0) + i3);
+                i5 = i3 + 1;
+                i4 = i7;
+            }
+            i3++;
+        }
+    }
+
+    @Override // java.lang.CharSequence
+    public final char charAt(int i) {
+        int i2 = 0;
+        while (true) {
+            CharSequence[] charSequenceArr = this.a;
+            if (i2 >= charSequenceArr.length) {
+                return (char) 0;
+            }
+            if (i < charSequenceArr[i2].length()) {
+                return charSequenceArr[i2].charAt(i);
+            }
+            i -= charSequenceArr[i2].length();
+            i2++;
+        }
+    }
+
+    @Override // java.lang.CharSequence
+    public final IntStream chars() {
+        IntStream convert;
+        if (Build.VERSION.SDK_INT < 24) {
             return null;
         }
-        if (!g1f.a(this.a, a68VarArr)) {
-            this.a = g1f.e(a68VarArr);
+        convert = IntStream.VivifiedWrapper.convert(TextUtils.concat(this.a).chars());
+        return convert;
+    }
+
+    @Override // java.lang.CharSequence
+    public final IntStream codePoints() {
+        IntStream convert;
+        if (Build.VERSION.SDK_INT < 24) {
+            return null;
         }
+        convert = IntStream.VivifiedWrapper.convert(TextUtils.concat(this.a).codePoints());
+        return convert;
+    }
+
+    @Override // java.lang.CharSequence
+    public final int length() {
+        return this.a.length;
+    }
+
+    @Override // java.lang.CharSequence
+    public final CharSequence subSequence(int i, int i2) {
+        return TextUtils.concat((CharSequence[]) Arrays.copyOfRange(this.a, i, i2));
+    }
+
+    @Override // java.lang.CharSequence
+    public final String toString() {
+        StringBuilder sb = new StringBuilder();
         int i = 0;
         while (true) {
-            int length = a68VarArr.length;
-            a68[] a68VarArr3 = this.a;
-            if (i >= length) {
-                return a68VarArr3;
+            CharSequence[] charSequenceArr = this.a;
+            if (i >= charSequenceArr.length) {
+                return sb.toString();
             }
-            a68 a68Var = a68VarArr3[i];
-            a68 a68Var2 = a68VarArr[i];
-            a68 a68Var3 = a68VarArr2[i];
-            a68Var.getClass();
-            a68Var.a = a68Var2.a;
-            int i2 = 0;
-            while (true) {
-                float[] fArr = a68Var2.b;
-                if (i2 < fArr.length) {
-                    a68Var.b[i2] = (a68Var3.b[i2] * f) + ((1.0f - f) * fArr[i2]);
-                    i2++;
-                }
-            }
+            sb.append(charSequenceArr[i]);
             i++;
         }
+    }
+
+    @Override // java.lang.CharSequence
+    public final /* synthetic */ java.util.stream.IntStream chars() {
+        return IntStream.Wrapper.convert(chars());
+    }
+
+    @Override // java.lang.CharSequence
+    public final /* synthetic */ java.util.stream.IntStream codePoints() {
+        return IntStream.Wrapper.convert(codePoints());
     }
 }

@@ -1,56 +1,18 @@
 // default package
 
-import android.content.Context;
-import android.graphics.Canvas;
-import android.widget.TextView;
+import android.graphics.Path;
 
-/* compiled from: r8-map-id-f62e236920763c998eb624a0ee24bec0d616b5d14d253ce5ce80e1d3a8d76c43 */
+/* compiled from: r8-map-id-a1fbd2bd6d1f506293aad2a8b3024b9d8b92e90e827b38a0958e3a1a37fff2c9 */
 /* loaded from: classes2.dex */
-public abstract class csb extends TextView {
-    public boolean a;
-    public final lm b;
-    public final fj2 c;
+public class csb extends Path {
+    private Path a;
 
-    public csb(Context context) {
-        super(context);
-        this.a = false;
-        this.b = new lm(320L, this, q53.h);
-        this.c = new fj2(-1);
+    public csb(Path path) {
+        this.a = path;
     }
 
-    @Override // android.widget.TextView, android.view.View
-    public final void onDraw(Canvas canvas) {
-        Canvas canvas2;
-        float d = this.b.d(this.a);
-        if (d < 1.0f) {
-            if (d <= 0.0f) {
-                canvas.save();
-                canvas2 = canvas;
-            } else {
-                canvas2 = canvas;
-                canvas2.saveLayerAlpha(0.0f, 0.0f, getWidth(), getHeight(), (int) ((1.0f - d) * 255.0f), 31);
-            }
-            canvas2.translate(0.0f, gl.M(6.0f) * d);
-            super.onDraw(canvas2);
-            canvas2.restore();
-        } else {
-            canvas2 = canvas;
-        }
-        if (d > 0.0f) {
-            int width = getWidth() / 2;
-            int height = getHeight() / 2;
-            int M = width - ((int) ((1.0f - d) * gl.M(6.0f)));
-            fj2 fj2Var = this.c;
-            fj2Var.setAlpha((int) (d * 255.0f));
-            fj2Var.setBounds(M - (fj2Var.getIntrinsicWidth() / 2), height - (fj2Var.getIntrinsicWidth() / 2), (fj2Var.getIntrinsicWidth() / 2) + M, (fj2Var.getIntrinsicHeight() / 2) + height);
-            fj2Var.draw(canvas2);
-            invalidate();
-        }
-    }
-
-    @Override // android.widget.TextView
-    public void setTextColor(int i) {
-        super.setTextColor(i);
-        this.c.b(i);
+    @Override // android.graphics.Path
+    public final void addRect(float f, float f2, float f3, float f4, Path.Direction direction) {
+        this.a.addRect(f, f2, f3, f4, direction);
     }
 }

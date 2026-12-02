@@ -1,41 +1,24 @@
 // default package
 
-import android.content.DialogInterface;
-import org.telegram.ui.ActionBar.e;
-import org.telegram.ui.LaunchActivity;
+import android.content.Context;
+import android.view.View;
+import android.widget.ScrollView;
+import org.telegram.tgnet.TLObject;
 
-/* compiled from: r8-map-id-f62e236920763c998eb624a0ee24bec0d616b5d14d253ce5ce80e1d3a8d76c43 */
-/* loaded from: classes2.dex */
-public final /* synthetic */ class c95 implements DialogInterface.OnDismissListener {
-    public final /* synthetic */ byte a;
-    public final /* synthetic */ jc5 b;
+/* compiled from: r8-map-id-a1fbd2bd6d1f506293aad2a8b3024b9d8b92e90e827b38a0958e3a1a37fff2c9 */
+/* loaded from: classes3.dex */
+public final class c95 extends ScrollView {
+    public final /* synthetic */ short a;
 
-    public /* synthetic */ c95(jc5 jc5Var, byte b) {
-        this.a = b;
-        this.b = jc5Var;
+    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
+    /* JADX WARN: Multi-variable type inference failed */
+    public c95(Context context, int i) {
+        super(context);
+        this.a = i;
     }
 
-    @Override // android.content.DialogInterface.OnDismissListener
-    public final void onDismiss(DialogInterface dialogInterface) {
-        byte b = this.a;
-        jc5 jc5Var = this.b;
-        switch (b) {
-            case 0:
-                e S = LaunchActivity.S();
-                if (jc5Var.n2 && (S instanceof ov1)) {
-                    ((ov1) S).ia(true, true);
-                    break;
-                }
-                break;
-            case 1:
-                jc5Var.dismiss();
-                break;
-            case 2:
-                jc5Var.g2 = null;
-                break;
-            default:
-                jc5Var.u3 = null;
-                break;
-        }
+    @Override // android.widget.ScrollView, android.widget.FrameLayout, android.view.View
+    public final void onMeasure(int i, int i2) {
+        super.onMeasure(i, View.MeasureSpec.makeMeasureSpec(Math.min(View.MeasureSpec.getSize(i2), ol.M(this.a)), TLObject.FLAG_31));
     }
 }

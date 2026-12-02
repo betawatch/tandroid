@@ -1,45 +1,57 @@
 // default package
 
-import android.app.Activity;
-import android.content.Context;
-import android.graphics.Canvas;
-import android.view.View;
+import java.util.ArrayList;
+import java.util.List;
+import org.telegram.tgnet.TLRPC;
 
-/* compiled from: r8-map-id-f62e236920763c998eb624a0ee24bec0d616b5d14d253ce5ce80e1d3a8d76c43 */
+/* compiled from: r8-map-id-a1fbd2bd6d1f506293aad2a8b3024b9d8b92e90e827b38a0958e3a1a37fff2c9 */
 /* loaded from: classes2.dex */
-public final class qo0 extends View {
-    public final /* synthetic */ byte a = 0;
-    public final fj2 b;
+public final /* synthetic */ class qo0 implements qic {
+    public final /* synthetic */ byte a;
+    public final /* synthetic */ xo0 b;
 
-    public qo0(Activity activity) {
-        super(activity);
-        this.b = new fj2(gl.M(30.0f), gl.M(3.0f), etb.w0(null, etb.m5, false));
+    public /* synthetic */ qo0(xo0 xo0Var, byte b) {
+        this.a = b;
+        this.b = xo0Var;
     }
 
-    @Override // android.view.View
-    public final void onDraw(Canvas canvas) {
+    @Override // qic
+    public final void a(Object obj) {
         byte b = this.a;
-        fj2 fj2Var = this.b;
+        byte b2 = 1;
+        xo0 xo0Var = this.b;
         switch (b) {
             case 0:
-                fj2Var.setBounds(0, 0, getWidth(), getHeight());
-                fj2Var.b(etb.w0(null, etb.m5, false));
-                fj2Var.setAlpha(or7.d4);
-                fj2Var.draw(canvas);
-                invalidate();
-                super.onDraw(canvas);
+                xo0Var.dismiss();
+                ol.e3(new oo0(xo0Var, (byte) 2), 220L);
+                break;
+            case 1:
+                xo0Var.h2.b(false);
+                vn0.j(xo0Var.getContext(), (TLRPC.TL_error) obj);
+                break;
+            case 2:
+                xo0Var.e2 = xo0Var.P1.indexOf(Integer.valueOf(((TLRPC.TL_premiumGiftCodeOption) obj).users));
+                xo0Var.a1(true, true);
+                xo0Var.Z0(true);
+                break;
+            case 3:
+                xo0Var.dismiss();
+                ol.e3(new oo0(xo0Var, b2), 220L);
+                break;
+            case 4:
+                xo0Var.h2.b(false);
+                vn0.j(xo0Var.getContext(), (TLRPC.TL_error) obj);
+                break;
+            case 5:
+                ArrayList arrayList = xo0Var.W1;
+                arrayList.clear();
+                arrayList.addAll((List) obj);
+                xo0Var.a1(true, true);
                 break;
             default:
-                int M = gl.M(1.0f);
-                fj2Var.setBounds(M, M, (getWidth() - M) - M, (getHeight() - M) - M);
-                fj2Var.draw(canvas);
-                invalidate();
+                xo0Var.h2.b(false);
+                vn0.j(xo0Var.getContext(), (TLRPC.TL_error) obj);
                 break;
         }
-    }
-
-    public qo0(Context context) {
-        super(context);
-        this.b = new fj2(gl.M(36.0f), gl.M(2.0f), -13522392);
     }
 }

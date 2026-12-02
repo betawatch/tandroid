@@ -1,44 +1,22 @@
 // default package
 
-import java.io.Serializable;
+import android.content.Context;
 
-/* compiled from: r8-map-id-f62e236920763c998eb624a0ee24bec0d616b5d14d253ce5ce80e1d3a8d76c43 */
-/* loaded from: classes.dex */
-public final class qkb implements pkb, Serializable {
-    public final transient Object a = new Object();
-    public final pkb b;
-    public volatile transient boolean c;
-    public transient Object d;
+/* compiled from: r8-map-id-a1fbd2bd6d1f506293aad2a8b3024b9d8b92e90e827b38a0958e3a1a37fff2c9 */
+/* loaded from: classes2.dex */
+public final class qkb extends gj5 {
+    public final un r;
 
-    public qkb(pkb pkbVar) {
-        this.b = pkbVar;
-    }
-
-    @Override // pkb
-    public final Object get() {
-        if (!this.c) {
-            synchronized (this.a) {
-                if (!this.c) {
-                    Object obj = this.b.get();
-                    this.d = obj;
-                    this.c = true;
-                    return obj;
-                }
-            }
-        }
-        return this.d;
-    }
-
-    public final String toString() {
-        Object obj;
-        StringBuilder sb = new StringBuilder("Suppliers.memoize(");
-        if (this.c) {
-            obj = "<supplier that returned " + this.d + ">";
-        } else {
-            obj = this.b;
-        }
-        sb.append(obj);
-        sb.append(")");
-        return sb.toString();
+    public qkb(Context context, stb stbVar) {
+        super(context, stbVar);
+        un unVar = new un(context, true, true, true);
+        this.r = unVar;
+        unVar.b(0.45f, 240L, j63.h);
+        unVar.setGravity(pf6.a0 ? 3 : 5);
+        unVar.setTextSize(ol.M(15.0f));
+        unVar.setTypeface(ol.o());
+        vub.U(unVar, xtb.L6, stbVar);
+        addView(unVar, tye.d(-2, 24.0f, (pf6.a0 ? 3 : 5) | 80, 24.0f, 0.0f, 24.0f, 0.0f));
+        vub.h(xtb.h5, stbVar, this);
     }
 }

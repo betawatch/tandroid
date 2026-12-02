@@ -1,55 +1,51 @@
 // default package
 
-import java.nio.ByteBuffer;
-import org.telegram.tgnet.TLObject;
+import java.util.Locale;
+import org.telegram.messenger.Utilities;
 
-/* compiled from: r8-map-id-f62e236920763c998eb624a0ee24bec0d616b5d14d253ce5ce80e1d3a8d76c43 */
-/* loaded from: classes.dex */
-public final class kh0 extends ya3 {
-    public long r;
-    public int s;
-    public byte w;
+/* compiled from: r8-map-id-a1fbd2bd6d1f506293aad2a8b3024b9d8b92e90e827b38a0958e3a1a37fff2c9 */
+/* loaded from: classes2.dex */
+public final /* synthetic */ class kh0 implements Runnable {
+    public final /* synthetic */ byte a;
+    public final /* synthetic */ xg6 b;
+    public final /* synthetic */ String c;
 
-    @Override // ya3, i11
-    public final void clear() {
-        super.clear();
-        this.s = 0;
+    public /* synthetic */ kh0(xg6 xg6Var, String str, byte b) {
+        this.a = b;
+        this.b = xg6Var;
+        this.c = str;
     }
 
-    public final boolean d(ya3 ya3Var) {
-        ByteBuffer byteBuffer;
-        y1f.f(!ya3Var.getFlag(TLObject.FLAG_30));
-        y1f.f(!ya3Var.hasSupplementalData());
-        y1f.f(!ya3Var.isEndOfStream());
-        if (e()) {
-            if (this.s >= this.w) {
-                return false;
-            }
-            ByteBuffer byteBuffer2 = ya3Var.c;
-            if (byteBuffer2 != null && (byteBuffer = this.c) != null) {
-                if (byteBuffer2.remaining() + byteBuffer.position() > 3072000) {
-                    return false;
+    @Override // java.lang.Runnable
+    public final void run() {
+        Locale locale;
+        byte b = 1;
+        switch (this.a) {
+            case 0:
+                xg6 xg6Var = this.b;
+                String str = this.c;
+                xg6Var.getClass();
+                ol.d3(new kh0(xg6Var, str, b));
+                break;
+            default:
+                xg6 xg6Var2 = this.b;
+                String str2 = this.c;
+                Locale locale2 = null;
+                xg6Var2.r = null;
+                int i = xg6Var2.s + 1;
+                xg6Var2.s = i;
+                Locale locale3 = pf6.D0().y;
+                if (xg6Var2.d) {
+                    if (locale3.getLanguage().contains("en")) {
+                        locale = locale3;
+                        Utilities.e.c(new ob7((Object) xg6Var2, (Object) locale3, (Object) str2, (Object) locale, i, (byte) 5));
+                        break;
+                    } else {
+                        locale2 = Locale.US;
+                    }
                 }
-            }
+                locale = locale2;
+                Utilities.e.c(new ob7((Object) xg6Var2, (Object) locale3, (Object) str2, (Object) locale, i, (byte) 5));
         }
-        int i = this.s;
-        this.s = i + 1;
-        if (i == 0) {
-            this.e = ya3Var.e;
-            if (ya3Var.isKeyFrame()) {
-                setFlags(1);
-            }
-        }
-        ByteBuffer byteBuffer3 = ya3Var.c;
-        if (byteBuffer3 != null) {
-            b(byteBuffer3.remaining());
-            this.c.put(byteBuffer3);
-        }
-        this.r = ya3Var.e;
-        return true;
-    }
-
-    public final boolean e() {
-        return this.s > 0;
     }
 }

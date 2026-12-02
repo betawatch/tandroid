@@ -1,42 +1,22 @@
 // default package
 
-import android.content.Context;
-import android.view.MotionEvent;
-import android.view.View;
-import android.widget.FrameLayout;
+import org.telegram.tgnet.RequestDelegate;
+import org.telegram.tgnet.TLObject;
+import org.telegram.tgnet.TLRPC;
 
-/* compiled from: r8-map-id-f62e236920763c998eb624a0ee24bec0d616b5d14d253ce5ce80e1d3a8d76c43 */
-/* loaded from: classes2.dex */
-public final class vca extends FrameLayout {
-    public final /* synthetic */ yca a;
+/* compiled from: r8-map-id-a1fbd2bd6d1f506293aad2a8b3024b9d8b92e90e827b38a0958e3a1a37fff2c9 */
+/* loaded from: classes.dex */
+public final class vca implements RequestDelegate {
+    public final /* synthetic */ Runnable a;
+    public final /* synthetic */ wca b;
 
-    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
-    public vca(yca ycaVar, Context context) {
-        super(context);
-        this.a = ycaVar;
+    public vca(wca wcaVar, Runnable runnable) {
+        this.b = wcaVar;
+        this.a = runnable;
     }
 
-    @Override // android.view.View
-    public final boolean onTouchEvent(MotionEvent motionEvent) {
-        yca ycaVar = this.a;
-        View contentView = ycaVar.getContentView();
-        int[] iArr = new int[2];
-        contentView.getLocationInWindow(iArr);
-        iArr[0] = iArr[0] + ycaVar.E;
-        iArr[1] = iArr[1] + ycaVar.F;
-        getLocationInWindow(new int[2]);
-        if (motionEvent.getAction() != 0 || motionEvent.getX() > iArr[0]) {
-            if (motionEvent.getX() < contentView.getWidth() + iArr[0] && motionEvent.getY() > iArr[1]) {
-                if (motionEvent.getY() < contentView.getHeight() + iArr[1]) {
-                    motionEvent.offsetLocation(r2[0] - iArr[0], (gl.m + r2[1]) - iArr[1]);
-                    return contentView.dispatchTouchEvent(motionEvent);
-                }
-            }
-        }
-        if (!ycaVar.A && !ycaVar.D) {
-            ycaVar.D = true;
-            ycaVar.l(new uua[0]);
-        }
-        return true;
+    @Override // org.telegram.tgnet.RequestDelegate
+    public final void run(TLObject tLObject, TLRPC.TL_error tL_error) {
+        ol.d3(new is9((Object) this, (Object) tLObject, (Object) this.a, (byte) 15));
     }
 }

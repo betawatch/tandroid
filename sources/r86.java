@@ -1,32 +1,76 @@
 // default package
 
-/* compiled from: r8-map-id-f62e236920763c998eb624a0ee24bec0d616b5d14d253ce5ce80e1d3a8d76c43 */
-/* loaded from: classes2.dex */
-public final /* synthetic */ class r86 implements Runnable {
-    public final /* synthetic */ byte a;
-    public final /* synthetic */ y86 b;
+import android.view.View;
+import org.telegram.tgnet.TLObject;
 
-    public /* synthetic */ r86(y86 y86Var, byte b) {
-        this.a = b;
-        this.b = y86Var;
+/* compiled from: r8-map-id-a1fbd2bd6d1f506293aad2a8b3024b9d8b92e90e827b38a0958e3a1a37fff2c9 */
+/* loaded from: classes.dex */
+public final class r86 {
+    public qt2 a;
+    public int b;
+    public int c;
+    public boolean d;
+    public boolean e;
+
+    public final void a() {
+        boolean z = this.d;
+        qt2 qt2Var = this.a;
+        this.c = z ? qt2Var.f() : qt2Var.j();
     }
 
-    @Override // java.lang.Runnable
-    public final void run() {
-        byte b = this.a;
-        y86 y86Var = this.b;
-        switch (b) {
-            case 0:
-                y01.u(y86Var.getParentActivity(), ue6.M0(2131745870, null));
-                break;
-            case 1:
-                y86Var.r.d.requestFocus();
-                gl.F3(y86Var.r.d);
-                break;
-            default:
-                y86Var.r.d.clearFocus();
-                gl.u1(y86Var.r.d);
-                break;
+    public final void b(int i, View view) {
+        qt2 qt2Var = this.a;
+        int k = Integer.MIN_VALUE == qt2Var.a ? 0 : qt2Var.k() - qt2Var.a;
+        if (k >= 0) {
+            boolean z = this.d;
+            qt2 qt2Var2 = this.a;
+            if (z) {
+                int a = qt2Var2.a(view);
+                qt2 qt2Var3 = this.a;
+                this.c = (Integer.MIN_VALUE != qt2Var3.a ? qt2Var3.k() - qt2Var3.a : 0) + a;
+            } else {
+                this.c = qt2Var2.d(view);
+            }
+            this.b = i;
+            return;
         }
+        this.b = i;
+        boolean z2 = this.d;
+        qt2 qt2Var4 = this.a;
+        if (!z2) {
+            int d = qt2Var4.d(view);
+            int j = d - this.a.j();
+            this.c = d;
+            if (j > 0) {
+                int f = (this.a.f() - Math.min(0, (this.a.f() - k) - this.a.a(view))) - (this.a.b(view) + d);
+                if (f < 0) {
+                    this.c -= Math.min(j, -f);
+                    return;
+                }
+                return;
+            }
+            return;
+        }
+        int f2 = (qt2Var4.f() - k) - this.a.a(view);
+        this.c = this.a.f() - f2;
+        if (f2 > 0) {
+            int b = this.c - this.a.b(view);
+            int j2 = this.a.j();
+            int min = b - (Math.min(this.a.d(view) - j2, 0) + j2);
+            if (min < 0) {
+                this.c = Math.min(f2, -min) + this.c;
+            }
+        }
+    }
+
+    public final void c() {
+        this.b = -1;
+        this.c = TLObject.FLAG_31;
+        this.d = false;
+        this.e = false;
+    }
+
+    public final String toString() {
+        return "AnchorInfo{mPosition=" + this.b + ", mCoordinate=" + this.c + ", mLayoutFromEnd=" + this.d + ", mValid=" + this.e + '}';
     }
 }

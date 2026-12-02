@@ -1,278 +1,325 @@
 // default package
 
-import android.animation.ValueAnimator;
-import android.content.Context;
-import android.graphics.PorterDuff;
-import android.os.Bundle;
-import android.text.TextUtils;
-import android.view.View;
-import android.view.ViewPropertyAnimator;
-import android.widget.FrameLayout;
-import android.widget.TextView;
-import java.util.ArrayList;
-import org.telegram.messenger.beta.R;
-import org.telegram.ui.ActionBar.a;
-import org.telegram.ui.ActionBar.e;
+import android.util.Pair;
+import java.util.Arrays;
+import java.util.Collections;
 
-/* compiled from: r8-map-id-f62e236920763c998eb624a0ee24bec0d616b5d14d253ce5ce80e1d3a8d76c43 */
-/* loaded from: classes2.dex */
-public final class th5 extends e implements kr7 {
-    public boolean E;
-    public float F;
-    public ValueAnimator G;
-    public final String a;
-    public final String b;
-    public final String c;
-    public final sab d;
-    public b6 e;
-    public wr1 f;
-    public FrameLayout h;
-    public qh5 n;
-    public ig7 r;
-    public FrameLayout s;
-    public TextView w;
-    public float x;
-    public ValueAnimator y;
+/* compiled from: r8-map-id-a1fbd2bd6d1f506293aad2a8b3024b9d8b92e90e827b38a0958e3a1a37fff2c9 */
+/* loaded from: classes.dex */
+public final class th5 implements dx3 {
+    public static final double[] r = {23.976023976023978d, 24.0d, 25.0d, 29.97002997002997d, 30.0d, 50.0d, 59.94005994005994d, 60.0d};
+    public String a;
+    public v7c b;
+    public final z4a c;
+    public final String d;
+    public final d38 e;
+    public final ao7 f;
+    public final boolean[] g = new boolean[4];
+    public final sh5 h;
+    public long i;
+    public boolean j;
+    public boolean k;
+    public long l;
+    public long m;
+    public long n;
+    public long o;
+    public boolean p;
+    public boolean q;
 
-    public th5(String str, atb atbVar) {
-        super(null);
-        setResourceProvider(atbVar);
-        String str2 = "";
-        String trim = (str == null ? "" : str).trim();
-        if (!trim.startsWith("#") && !trim.startsWith("$")) {
-            trim = "#".concat(trim);
-        }
-        int indexOf = trim.indexOf("@");
-        if (indexOf > 0) {
-            String substring = trim.substring(0, indexOf);
-            this.b = substring;
-            this.c = trim.substring(indexOf + 1);
-            trim = substring;
+    public th5(z4a z4aVar, String str) {
+        this.c = z4aVar;
+        this.d = str;
+        sh5 sh5Var = new sh5();
+        sh5Var.a = new byte[128];
+        this.h = sh5Var;
+        if (z4aVar != null) {
+            this.f = new ao7(es7.H2);
+            this.e = new d38();
         } else {
-            this.b = trim;
-            this.c = null;
+            this.f = null;
+            this.e = null;
         }
-        if (!TextUtils.isEmpty(this.c)) {
-            str2 = "@" + this.c;
-        }
-        this.a = trim.concat(str2);
-        this.d = new sab(this.currentAccount, this.c, trim);
+        this.m = -9223372036854775807L;
+        this.o = -9223372036854775807L;
     }
 
-    public final int Z() {
-        return a.getCurrentActionBarHeight() + (this.simpleActionBar.getOccupyStatusBar() ? gl.m : 0);
-    }
-
-    public final void a0(boolean z, boolean z2) {
-        vv1 vv1Var;
-        eu euVar;
-        ValueAnimator valueAnimator = this.G;
-        if (valueAnimator != null) {
-            valueAnimator.cancel();
-        }
-        if (z2) {
-            if (this.E == z) {
-                return;
+    /* JADX WARN: Removed duplicated region for block: B:44:0x01b1  */
+    /* JADX WARN: Removed duplicated region for block: B:47:0x01cb  */
+    /* JADX WARN: Removed duplicated region for block: B:51:0x01f8  */
+    /* JADX WARN: Removed duplicated region for block: B:54:0x01fa  */
+    /* JADX WARN: Removed duplicated region for block: B:57:0x01de  */
+    @Override // dx3
+    /*
+        Code decompiled incorrectly, please refer to instructions dump.
+    */
+    public final void b(d38 d38Var) {
+        sh5 sh5Var;
+        ao7 ao7Var;
+        int i;
+        boolean z;
+        long j;
+        long j2;
+        boolean z2;
+        boolean z3;
+        long j3;
+        int i2;
+        float f;
+        int i3;
+        float f2;
+        int i4;
+        long j4;
+        this.b.getClass();
+        int i5 = d38Var.b;
+        int i6 = d38Var.c;
+        byte[] bArr = d38Var.a;
+        this.i += d38Var.a();
+        this.b.e(d38Var.a(), d38Var);
+        while (true) {
+            int b = lmd.b(bArr, i5, i6, this.g);
+            sh5Var = this.h;
+            ao7Var = this.f;
+            if (b == i6) {
+                break;
             }
-            this.E = z;
-            this.h.setVisibility(0);
-            byte b = 1;
-            ValueAnimator ofFloat = ValueAnimator.ofFloat(this.F, z ? 1.0f : 0.0f);
-            this.G = ofFloat;
-            ofFloat.addUpdateListener(new rh5(this, b));
-            this.G.addListener(new sh5(this, z, b));
-            this.G.setDuration(320L);
-            this.G.setInterpolator(q53.h);
-            this.G.start();
-            return;
-        }
-        this.E = z;
-        this.F = z ? 1.0f : 0.0f;
-        this.n.setScaleX(z ? 1.0f : 0.95f);
-        this.n.setScaleY(z ? 1.0f : 0.95f);
-        this.h.setAlpha(z ? 1.0f : 0.0f);
-        this.h.setVisibility(z ? 0 : 8);
-        wr1 wr1Var = this.f;
-        if (wr1Var == null || (vv1Var = wr1Var.a) == null || (euVar = vv1Var.a4) == null) {
-            return;
-        }
-        euVar.setScaleX(gl.S1(1.0f, 0.95f, this.F));
-        this.f.a.a4.setScaleY(gl.S1(1.0f, 0.95f, this.F));
-    }
-
-    public final void b0(boolean z, boolean z2) {
-        this.r.animate().cancel();
-        ValueAnimator valueAnimator = this.y;
-        if (valueAnimator != null) {
-            valueAnimator.cancel();
-        }
-        ig7 ig7Var = this.r;
-        byte b = 0;
-        if (!z2) {
-            ig7Var.setVisibility(z ? 0 : 8);
-            this.r.setTranslationY(z ? 0.0f : -gl.M(48.0f));
-            this.e.setTranslationY(z ? gl.M(48.0f) : 0.0f);
-            this.e.setPadding(0, 0, 0, z ? gl.M(48.0f) : 0);
-            return;
-        }
-        ig7Var.setVisibility(0);
-        ViewPropertyAnimator duration = this.r.animate().translationY(z ? 0.0f : -gl.M(48.0f)).withEndAction(new cgc((byte) 22, this, z)).setDuration(320L);
-        q53 q53Var = q53.h;
-        duration.setInterpolator(q53Var).start();
-        ValueAnimator ofFloat = ValueAnimator.ofFloat(this.x, z ? 1.0f : 0.0f);
-        this.y = ofFloat;
-        ofFloat.addUpdateListener(new rh5(this, b));
-        this.y.addListener(new sh5(this, z, b));
-        this.y.setDuration(320L);
-        this.y.setInterpolator(q53Var);
-        this.y.start();
-    }
-
-    @Override // org.telegram.ui.ActionBar.e
-    public final View createView(Context context) {
-        this.simpleActionBar.setBackButtonImage(R.drawable.ic_ab_back);
-        lqa lqaVar = this.simpleActionBar;
-        String str = this.a;
-        lqaVar.setTitle(str);
-        this.simpleActionBar.setActionBarMenuOnItemClick(new ro2(this, (byte) 27));
-        FrameLayout frameLayout = new FrameLayout(context);
-        this.fragmentView = frameLayout;
-        int i = etb.d6;
-        cub.h(i, getResourceProvider(), frameLayout);
-        frameLayout.setClipChildren(false);
-        b6 b6Var = new b6(context, (byte) 17);
-        this.e = b6Var;
-        b6Var.setClipChildren(false);
-        frameLayout.addView(this.e, vxe.e(-1, -1, or7.D1));
-        gl.w3(this.e, 0, Z(), 0, 0);
-        ci5.a(this.currentAccount).b(3).a();
-        Bundle bundle = new Bundle();
-        bundle.putInt("chatMode", 7);
-        bundle.putInt("searchType", 3);
-        bundle.putString("searchHashtag", str);
-        wr1 wr1Var = new wr1(context, getParentLayout(), bundle, (byte) 1);
-        wr1Var.h = false;
-        this.f = wr1Var;
-        this.e.addView(wr1Var, vxe.e(-1, -1, or7.D1));
-        qh5 qh5Var = new qh5(this, context, new xna(null), this, new ph5(), this.resourceProvider);
-        this.n = qh5Var;
-        if (qh5Var.getSearchOptionsItem() != null) {
-            cub.s(this.n.getSearchOptionsItem(), etb.G6, this.resourceProvider, PorterDuff.Mode.SRC_IN);
-        }
-        this.n.setPinnedToTop(true);
-        this.n.u0.setTranslationY(0.0f);
-        if (this.n.getSearchOptionsItem() != null) {
-            this.n.getSearchOptionsItem().setTranslationY(0.0f);
-        }
-        qh5 qh5Var2 = this.n;
-        sab sabVar = this.d;
-        qh5Var2.X1 = sabVar;
-        oma omaVar = qh5Var2.f0;
-        omaVar.s = sabVar;
-        omaVar.f();
-        coa coaVar = qh5Var2.g0;
-        coaVar.s = sabVar;
-        coaVar.f();
-        this.n.i1(0, pg0.g(gl.m) + gl.M(48.0f) + Z(), gl.M(8.0f), 0);
-        FrameLayout frameLayout2 = new FrameLayout(context);
-        this.h = frameLayout2;
-        frameLayout2.setClipChildren(false);
-        this.h.addView(this.n, vxe.d(-1, -1.0f, or7.D1, 0.0f, 0.0f, 0.0f, 49.0f));
-        FrameLayout frameLayout3 = new FrameLayout(context);
-        this.s = frameLayout3;
-        cub.h(i, getResourceProvider(), frameLayout3);
-        TextView textView = new TextView(context);
-        this.w = textView;
-        textView.setTypeface(gl.o());
-        this.w.setTextSize(1, 15.0f);
-        cub.X(this.w, etb.qf, getResourceProvider());
-        this.w.setText(ue6.G(sabVar.J, "FoundStories", new Object[0]));
-        this.s.addView(this.w, vxe.d(-1, -2.0f, 19, 18.0f, 0.0f, 18.0f, 0.0f));
-        View view = new View(context);
-        cub.h(etb.d7, this.resourceProvider, view);
-        this.s.addView(view, vxe.a(-1.0f, 1.0f / gl.p, 55));
-        this.h.addView(this.s, vxe.e(-1, 49, 87));
-        this.e.addView(this.h, vxe.e(-1, -1, or7.D1));
-        ig7 ig7Var = new ig7(context, this.resourceProvider);
-        this.r = ig7Var;
-        int themedColor = getThemedColor(i);
-        int i2 = etb.i6;
-        rf0 g0 = etb.g0(themedColor, getThemedColor(i2));
-        ytb M = cub.M(i);
-        ytb M2 = cub.M(i2);
-        atb resourceProvider = getResourceProvider();
-        ig7Var.setBackground(g0);
-        cub.j(ig7Var, g0, M, M2, resourceProvider);
-        this.r.setOnClickListener(new sd5(this, (byte) 8));
-        b0(this.r.a(sabVar), false);
-        this.r.b(ci5.a(this.currentAccount).d.m, this.b, this.c);
-        frameLayout.addView(this.r, vxe.e(-1, 48, 55));
-        gl.w3(this.r, 0, Z(), 0, 0);
-        pg0 baseSimpleGlass = getBaseSimpleGlass();
-        baseSimpleGlass.k(frameLayout, this.simpleActionBar, getResourceProvider());
-        baseSimpleGlass.o = new og0(this, frameLayout, (byte) 5);
-        this.n.setPagesGlassEngine(this.glassEngine);
-        lqa lqaVar2 = this.simpleActionBar;
-        lqaVar2.setBackground(baseSimpleGlass.b(lqaVar2));
-        a0(false, false);
-        return this.fragmentView;
-    }
-
-    @Override // kr7
-    public final void didReceivedNotification(int i, int i2, Object... objArr) {
-        wr1 wr1Var;
-        if (i != or7.A5) {
-            if (i != or7.I0 || (wr1Var = this.f) == null || wr1Var.a == null || ((Integer) objArr[0]).intValue() != this.f.a.getClassGuid()) {
-                return;
+            int i7 = b + 3;
+            int i8 = d38Var.a[i7] & 255;
+            int i9 = b - i5;
+            if (this.k) {
+                i = i6;
+            } else {
+                if (i9 > 0) {
+                    sh5Var.a(i5, b, bArr);
+                }
+                int i10 = i9 < 0 ? -i9 : 0;
+                if (sh5Var.d) {
+                    int i11 = sh5Var.b - i10;
+                    sh5Var.b = i11;
+                    if (sh5Var.c == 0 && i8 == 181) {
+                        sh5Var.c = i11;
+                        i = i6;
+                    } else {
+                        sh5Var.d = false;
+                        String str = this.a;
+                        str.getClass();
+                        byte[] copyOf = Arrays.copyOf(sh5Var.a, sh5Var.b);
+                        int i12 = copyOf[4] & 255;
+                        byte b2 = copyOf[5];
+                        i = i6;
+                        int i13 = (i12 << 4) | ((b2 & 255) >> 4);
+                        int i14 = ((b2 & 15) << 8) | (copyOf[6] & 255);
+                        int i15 = (copyOf[7] & 240) >> 4;
+                        if (i15 == 2) {
+                            f = i14 << 2;
+                            i3 = i13 * 3;
+                        } else if (i15 == 3) {
+                            f = i14 << 4;
+                            i3 = i13 * 9;
+                        } else if (i15 != 4) {
+                            f2 = 1.0f;
+                            cr4 cr4Var = new cr4();
+                            cr4Var.a = str;
+                            cr4Var.r = jk7.n(this.d);
+                            cr4Var.s = jk7.n("video/mpeg2");
+                            cr4Var.z = i13;
+                            cr4Var.A = i14;
+                            cr4Var.H = f2;
+                            cr4Var.v = Collections.singletonList(copyOf);
+                            dr4 dr4Var = new dr4(cr4Var);
+                            i4 = (copyOf[7] & 15) - 1;
+                            if (i4 >= 0 || i4 >= 8) {
+                                j4 = 0;
+                            } else {
+                                double d = r[i4];
+                                byte b3 = copyOf[sh5Var.c + 9];
+                                int i16 = (b3 & 96) >> 5;
+                                if (i16 != (b3 & 31)) {
+                                    d = ((i16 + 1.0d) / (r6 + 1)) * d;
+                                }
+                                j4 = (long) (1000000.0d / d);
+                            }
+                            Pair create = Pair.create(dr4Var, Long.valueOf(j4));
+                            this.b.g((dr4) create.first);
+                            this.l = ((Long) create.second).longValue();
+                            this.k = true;
+                        } else {
+                            f = i14 * 121;
+                            i3 = i13 * 100;
+                        }
+                        f2 = f / i3;
+                        cr4 cr4Var2 = new cr4();
+                        cr4Var2.a = str;
+                        cr4Var2.r = jk7.n(this.d);
+                        cr4Var2.s = jk7.n("video/mpeg2");
+                        cr4Var2.z = i13;
+                        cr4Var2.A = i14;
+                        cr4Var2.H = f2;
+                        cr4Var2.v = Collections.singletonList(copyOf);
+                        dr4 dr4Var2 = new dr4(cr4Var2);
+                        i4 = (copyOf[7] & 15) - 1;
+                        if (i4 >= 0) {
+                        }
+                        j4 = 0;
+                        Pair create2 = Pair.create(dr4Var2, Long.valueOf(j4));
+                        this.b.g((dr4) create2.first);
+                        this.l = ((Long) create2.second).longValue();
+                        this.k = true;
+                    }
+                } else {
+                    i = i6;
+                    if (i8 == 179) {
+                        sh5Var.d = true;
+                    }
+                }
+                sh5Var.a(0, 3, sh5.e);
             }
-            int intValue = ((Integer) objArr[1]).intValue();
-            ig7 ig7Var = this.r;
-            if (ig7Var != null) {
-                ig7Var.b(intValue, this.b, this.c);
-                return;
+            if (ao7Var != null) {
+                if (i9 > 0) {
+                    ao7Var.a(i5, b, bArr);
+                    i2 = 0;
+                } else {
+                    i2 = -i9;
+                }
+                if (ao7Var.b(i2)) {
+                    int m = lmd.m(ao7Var.e, ao7Var.d);
+                    String str2 = hic.a;
+                    byte[] bArr2 = ao7Var.d;
+                    d38 d38Var2 = this.e;
+                    d38Var2.L(m, bArr2);
+                    this.c.a(this.o, d38Var2);
+                }
+                if (i8 == 178) {
+                    z = true;
+                    if (d38Var.a[b + 2] == 1) {
+                        ao7Var.d(i8);
+                    }
+                    if (i8 != 0 || i8 == 179) {
+                        int i17 = i - b;
+                        if (this.q && this.k) {
+                            j3 = this.o;
+                            if (j3 != -9223372036854775807L) {
+                                j = -9223372036854775807L;
+                                this.b.a(j3, this.p ? 1 : 0, ((int) (this.i - this.n)) - i17, i17, null);
+                                if (this.j || this.q) {
+                                    this.n = this.i - i17;
+                                    j2 = this.m;
+                                    if (j2 == j) {
+                                        long j5 = this.o;
+                                        j2 = j5 != j ? j5 + this.l : j;
+                                    }
+                                    this.o = j2;
+                                    z2 = false;
+                                    this.p = false;
+                                    this.m = j;
+                                    z3 = true;
+                                    this.j = true;
+                                } else {
+                                    z3 = true;
+                                    z2 = false;
+                                }
+                                this.q = i8 == 0 ? z3 : z2;
+                            }
+                        }
+                        j = -9223372036854775807L;
+                        if (this.j) {
+                        }
+                        this.n = this.i - i17;
+                        j2 = this.m;
+                        if (j2 == j) {
+                        }
+                        this.o = j2;
+                        z2 = false;
+                        this.p = false;
+                        this.m = j;
+                        z3 = true;
+                        this.j = true;
+                        this.q = i8 == 0 ? z3 : z2;
+                    } else if (i8 == 184) {
+                        this.p = z;
+                    }
+                    i5 = i7;
+                    i6 = i;
+                }
             }
-            return;
+            z = true;
+            if (i8 != 0) {
+            }
+            int i172 = i - b;
+            if (this.q) {
+                j3 = this.o;
+                if (j3 != -9223372036854775807L) {
+                }
+            }
+            j = -9223372036854775807L;
+            if (this.j) {
+            }
+            this.n = this.i - i172;
+            j2 = this.m;
+            if (j2 == j) {
+            }
+            this.o = j2;
+            z2 = false;
+            this.p = false;
+            this.m = j;
+            z3 = true;
+            this.j = true;
+            this.q = i8 == 0 ? z3 : z2;
+            i5 = i7;
+            i6 = i;
         }
-        Object obj = objArr[0];
-        sab sabVar = this.d;
-        if (obj == sabVar) {
-            ig7 ig7Var2 = this.r;
-            if (ig7Var2 != null) {
-                b0(ig7Var2.a(sabVar), true);
-            }
-            TextView textView = this.w;
-            if (textView != null) {
-                textView.setText(ue6.G(sabVar.J, "FoundStories", new Object[0]));
-            }
+        if (!this.k) {
+            sh5Var.a(i5, i6, bArr);
+        }
+        if (ao7Var != null) {
+            ao7Var.a(i5, i6, bArr);
         }
     }
 
-    @Override // org.telegram.ui.ActionBar.e
-    public final boolean isLightStatusBar() {
-        return yn2.h(etb.w0(null, etb.d6, true)) > 0.699999988079071d;
+    @Override // dx3
+    public final void d() {
+        lmd.a(this.g);
+        sh5 sh5Var = this.h;
+        sh5Var.d = false;
+        sh5Var.b = 0;
+        sh5Var.c = 0;
+        ao7 ao7Var = this.f;
+        if (ao7Var != null) {
+            ao7Var.c();
+        }
+        this.i = 0L;
+        this.j = false;
+        this.m = -9223372036854775807L;
+        this.o = -9223372036854775807L;
     }
 
-    @Override // org.telegram.ui.ActionBar.e
-    public final boolean onFragmentCreate() {
-        ArrayList arrayList = getMessagesController().O1().I;
-        sab sabVar = this.d;
-        arrayList.add(sabVar);
-        or7.f(this.currentAccount).b(this, or7.A5);
-        or7.f(this.currentAccount).b(this, or7.I0);
-        sabVar.p(18, true);
-        return super.onFragmentCreate();
+    @Override // dx3
+    public final void f() {
+        this.b.getClass();
+        long j = this.o;
+        if (j != -9223372036854775807L) {
+            boolean z = this.p;
+            this.b.a(j, z ? 1 : 0, (int) (this.i - this.n), 0, null);
+        }
     }
 
-    @Override // org.telegram.ui.ActionBar.e
-    public final void onFragmentDestroy() {
-        getMessagesController().O1().I.remove(this.d);
-        or7.f(this.currentAccount).n(this, or7.A5);
-        or7.f(this.currentAccount).n(this, or7.I0);
-        super.onFragmentDestroy();
+    @Override // dx3
+    public final void g(int i, long j) {
+        this.m = j;
     }
 
-    @Override // org.telegram.ui.ActionBar.e
-    public final boolean useSimpleActionBar() {
-        return true;
+    @Override // dx3
+    public final void h(ha4 ha4Var, jcc jccVar) {
+        jccVar.a();
+        jccVar.b();
+        this.a = jccVar.e;
+        jccVar.b();
+        this.b = ha4Var.e0(jccVar.d, 2);
+        z4a z4aVar = this.c;
+        if (z4aVar != null) {
+            z4aVar.b(ha4Var, jccVar);
+        }
+    }
+
+    @Override // dx3
+    public final void e() {
     }
 }

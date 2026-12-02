@@ -1,163 +1,237 @@
 // default package
 
-import java.io.BufferedInputStream;
-import java.io.FilterInputStream;
-import java.io.IOException;
+import android.app.Dialog;
+import android.content.Context;
+import android.view.View;
+import android.widget.FrameLayout;
+import java.util.ArrayList;
+import java.util.HashSet;
+import org.telegram.messenger.beta.R;
+import org.telegram.tgnet.tl.TL_wallet;
+import org.telegram.ui.ActionBar.ActionBarLayout;
+import org.telegram.ui.ActionBar.AlertDialog$Builder;
+import org.telegram.ui.ActionBar.e;
+import org.telegram.ui.PasscodeActivity;
+import org.telegram.ui.Wallet.c;
 
-/* compiled from: r8-map-id-f62e236920763c998eb624a0ee24bec0d616b5d14d253ce5ce80e1d3a8d76c43 */
-/* loaded from: classes.dex */
-public final class vl6 extends FilterInputStream {
-    public final /* synthetic */ byte a;
+/* compiled from: r8-map-id-a1fbd2bd6d1f506293aad2a8b3024b9d8b92e90e827b38a0958e3a1a37fff2c9 */
+/* loaded from: classes2.dex */
+public final class vl6 extends e {
+    public p30 a;
+    public mc9 b;
+    public int c;
+    public int d;
+    public int e;
+    public int f;
+    public int h;
+    public int n;
+    public int r;
+    public int s;
+    public int w;
 
-    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
-    public /* synthetic */ vl6(BufferedInputStream bufferedInputStream, byte b) {
-        super(bufferedInputStream);
-        this.a = b;
-    }
-
-    public static int a(int i) {
-        if (i >= 48 && i <= 57) {
-            return i - 48;
-        }
-        if (i >= 65 && i <= 70) {
-            return i - 55;
-        }
-        if (i < 97 || i > 102) {
-            return 0;
-        }
-        return i - 87;
-    }
-
-    public final void b(int i, byte[] bArr) {
-        int i2 = 0;
-        while (i2 < i) {
-            int read = read(bArr, i2, i - i2);
-            if (read <= 0) {
-                throw new eu5(i2);
-            }
-            i2 += read;
-        }
-    }
-
-    public final o4d c() {
-        byte[] bArr;
-        byte[] bArr2 = new byte[8];
-        try {
-            b(2, bArr2);
-            byte b = bArr2[0];
-            boolean z = (b & 128) != 0;
-            boolean z2 = (b & 64) != 0;
-            boolean z3 = (b & 32) != 0;
-            boolean z4 = (b & 16) != 0;
-            int i = b & 15;
-            byte b2 = bArr2[1];
-            boolean z5 = (b2 & 128) != 0;
-            long j = b2 & Byte.MAX_VALUE;
-            if (j == 126) {
-                b(2, bArr2);
-                j = ((bArr2[0] & 255) << 8) | (bArr2[1] & 255);
-            } else if (j == 127) {
-                b(8, bArr2);
-                byte b3 = bArr2[0];
-                if ((b3 & 128) != 0) {
-                    throw new l4d(21, "The payload length of a frame is invalid.");
+    public final void Z(int i) {
+        Integer num = null;
+        if (i == this.c) {
+            int i2 = 0;
+            for (int i3 = 3; i3 >= 0; i3--) {
+                if (!ygc.h(i3).o()) {
+                    i2++;
+                    if (num == null) {
+                        num = Integer.valueOf(i3);
+                    }
                 }
-                j = ((b3 & 255) << 56) | ((bArr2[1] & 255) << 48) | ((bArr2[2] & 255) << 40) | ((bArr2[3] & 255) << 32) | ((bArr2[4] & 255) << 24) | ((bArr2[5] & 255) << 16) | ((bArr2[6] & 255) << 8) | (bArr2[7] & 255);
             }
-            byte[] bArr3 = null;
-            if (z5) {
-                bArr = new byte[4];
-                b(4, bArr);
+            if (!ygc.n()) {
+                i2--;
+            }
+            if (i2 > 0 && num != null) {
+                presentFragment(new sl6(num.intValue()));
+                return;
             } else {
-                bArr = null;
-            }
-            if (2147483647L < j) {
-                try {
-                    skip(j);
-                } catch (IOException unused) {
+                if (ygc.n()) {
+                    return;
                 }
-                throw new l4d(22, "The payload length of a frame exceeds the maximum array size in Java.");
+                showDialog(new j86(7, this.currentAccount, null, getParentActivity(), this));
+                return;
             }
-            if (j != 0) {
-                int i2 = (int) j;
-                try {
-                    byte[] bArr4 = new byte[i2];
-                    b(i2, bArr4);
-                    if (z5 && bArr != null && bArr.length >= 4) {
-                        for (int i3 = 0; i3 < i2; i3++) {
-                            bArr4[i3] = (byte) (bArr4[i3] ^ bArr[i3 % 4]);
-                        }
-                    }
-                    bArr3 = bArr4;
-                } catch (OutOfMemoryError e) {
-                    try {
-                        skip(j);
-                    } catch (IOException unused2) {
-                    }
-                    throw new l4d(23, "OutOfMemoryError occurred during a trial to allocate a memory area for a frame's payload: " + e.getMessage(), e);
-                }
-            }
-            o4d o4dVar = new o4d();
-            o4dVar.a = z;
-            o4dVar.b = z2;
-            o4dVar.c = z3;
-            o4dVar.d = z4;
-            o4dVar.e = i;
-            o4dVar.f = z5;
-            o4dVar.c(bArr3);
-            return o4dVar;
-        } catch (eu5 e2) {
-            if (e2.b == 0) {
-                throw new uq7(48, "No more WebSocket frame from the server.");
-            }
-            throw e2;
+        }
+        if (i == this.d) {
+            presentFragment(PasscodeActivity.n0());
+            return;
+        }
+        if (i == this.e) {
+            presentFragment(new x71());
+            return;
+        }
+        if (i == this.f) {
+            presentFragment(new u8(3));
+            return;
+        }
+        if (i == this.h) {
+            showDialog(qj.R(this, null));
+            return;
+        }
+        if (i != this.r || getParentActivity() == null) {
+            return;
+        }
+        pd pdVar = new pd(3, null, getParentActivity());
+        pdVar.q(500L);
+        int i4 = this.currentAccount;
+        x96 x96Var = new x96(this, pdVar, (byte) 25);
+        c[] cVarArr = c.T;
+        if (zg7.s1(i4).l4.v0.f) {
+            ol.d3(new en3(i4, x96Var, (byte) 12));
+        } else {
+            x96Var.run();
         }
     }
 
-    @Override // java.io.FilterInputStream, java.io.InputStream
-    public final int read() {
-        switch (this.a) {
-            case 0:
-                int read = ((FilterInputStream) this).in.read();
-                if (read != 61) {
-                    return read;
+    /* JADX WARN: Removed duplicated region for block: B:15:0x0048  */
+    /*
+        Code decompiled incorrectly, please refer to instructions dump.
+    */
+    public final void a0(pd pdVar) {
+        long j;
+        pdVar.dismiss();
+        if (zg7.s1(this.currentAccount).l4.v0.f) {
+            c D = c.D(this.currentAccount);
+            if (D.A() > 0) {
+                TL_wallet.WalletState walletState = D.e;
+                if (!(!(walletState instanceof TL_wallet.TL_walletState) ? false : ((TL_wallet.TL_walletState) walletState).backup_enabled) && !D.f()) {
+                    j = D.A();
+                    for (l65 l65Var : D.K) {
+                        if (!l65Var.e && !l65Var.d) {
+                            long j2 = l65Var.c;
+                            if (j2 > 0) {
+                                j += j2;
+                            }
+                        }
+                    }
                 }
-                int read2 = ((FilterInputStream) this).in.read();
-                int read3 = ((FilterInputStream) this).in.read();
-                if (read2 == -1 || read3 == -1) {
-                    return -1;
-                }
-                if (read2 == 13 && read3 == 10) {
-                    return read();
-                }
-                if (read2 == 10 || read3 == 10) {
-                    return read3;
-                }
-                return a(read3) | (a(read2) << 4);
-            default:
-                return super.read();
+            }
+            j = 0;
+            while (r10.hasNext()) {
+            }
+        } else {
+            j = 0;
+        }
+        AlertDialog$Builder alertDialog$Builder = new AlertDialog$Builder(getParentActivity());
+        alertDialog$Builder.a.S = pf6.M0(2131748486, null);
+        alertDialog$Builder.a.U = ol.T2(j > 0 ? pf6.a0(null, null, 2131754066, c.w(j, false)) : pf6.M0(2131754067, null));
+        alertDialog$Builder.j(pf6.M0(2131748486, null), new ul6(this));
+        alertDialog$Builder.g(pf6.M0(2131752562, null), null);
+        alertDialog$Builder.c(-1);
+        alertDialog$Builder.o();
+    }
+
+    @Override // org.telegram.ui.ActionBar.e
+    public final void addThemeColorKeys(HashSet hashSet) {
+        super.addThemeColorKeys(hashSet);
+        hashSet.add(Integer.valueOf(xtb.m6));
+        hashSet.add(Integer.valueOf(xtb.z6));
+        hashSet.add(Integer.valueOf(xtb.G6));
+        hashSet.add(Integer.valueOf(xtb.B6));
+        hashSet.add(Integer.valueOf(xtb.b7));
+        hashSet.add(Integer.valueOf(xtb.L6));
+        hashSet.add(Integer.valueOf(xtb.p7));
+        hashSet.add(Integer.valueOf(xtb.d7));
+        hashSet.add(Integer.valueOf(xtb.i6));
+        hashSet.add(Integer.valueOf(xtb.t8));
+        hashSet.add(Integer.valueOf(xtb.A8));
+        hashSet.add(Integer.valueOf(xtb.v8));
+        hashSet.add(Integer.valueOf(xtb.s8));
+        hashSet.add(Integer.valueOf(xtb.d6));
+    }
+
+    public final /* synthetic */ void b0() {
+        zg7.s1(this.currentAccount).I3(1);
+    }
+
+    @Override // org.telegram.ui.ActionBar.e
+    public final View createView(Context context) {
+        setHasOwnBackground(true);
+        this.simpleActionBar.setBackButtonImage(R.drawable.ic_ab_back);
+        this.simpleActionBar.setTitle(pf6.M0(2131748484, null));
+        ro5 ro5Var = this.parentLayout;
+        if (ro5Var != null && ((ActionBarLayout) ro5Var).T0) {
+            this.simpleActionBar.setOccupyStatusBar(false);
+        }
+        this.simpleActionBar.setActionBarMenuOnItemClick(new yv5(this, (byte) 6));
+        this.a = new p30(this, context, (byte) 7);
+        FrameLayout frameLayout = new FrameLayout(context);
+        this.fragmentView = frameLayout;
+        mc9 mc9Var = new mc9(context, null);
+        this.b = mc9Var;
+        mc9Var.setVerticalScrollBarEnabled(false);
+        this.b.setLayoutManager(new v86(1, false));
+        frameLayout.addView(this.b, tye.e(-1, -1, 51));
+        this.b.setAdapter(this.a);
+        this.b.setOnItemClickListener(new ul6(this));
+        this.b.y1();
+        this.b.setSectionsDrawBackground(true);
+        return this.fragmentView;
+    }
+
+    @Override // org.telegram.ui.ActionBar.e
+    public final mc9 getListViewForSimpleGlass() {
+        return this.b;
+    }
+
+    @Override // org.telegram.ui.ActionBar.e
+    public final ArrayList getThemeDescriptions() {
+        return new ArrayList();
+    }
+
+    @Override // org.telegram.ui.ActionBar.e
+    public final boolean isSupportEdgeToEdge() {
+        return true;
+    }
+
+    @Override // org.telegram.ui.ActionBar.e
+    public final void onDialogDismiss(Dialog dialog) {
+        ms3.q(this.currentAccount).g();
+    }
+
+    @Override // org.telegram.ui.ActionBar.e
+    public final boolean onFragmentCreate() {
+        super.onFragmentCreate();
+        this.w = 1;
+        if (ygc.c() < 4) {
+            int i = this.w;
+            this.w = i + 1;
+            this.c = i;
+        } else {
+            this.c = -1;
+        }
+        if (mka.q.length() <= 0) {
+            int i2 = this.w;
+            this.w = i2 + 1;
+            this.d = i2;
+        } else {
+            this.d = -1;
+        }
+        int i3 = this.w;
+        this.e = i3;
+        this.f = i3 + 1;
+        this.h = i3 + 2;
+        this.n = i3 + 3;
+        this.r = i3 + 4;
+        this.w = i3 + 6;
+        this.s = i3 + 5;
+        return true;
+    }
+
+    @Override // org.telegram.ui.ActionBar.e
+    public final void onResume() {
+        super.onResume();
+        p30 p30Var = this.a;
+        if (p30Var != null) {
+            p30Var.f();
         }
     }
 
-    @Override // java.io.FilterInputStream, java.io.InputStream
-    public final int read(byte[] bArr, int i, int i2) {
-        switch (this.a) {
-            case 0:
-                int i3 = 0;
-                for (int i4 = 0; i4 < i2; i4++) {
-                    int read = read();
-                    if (read == -1) {
-                        if (i3 == 0) {
-                            return -1;
-                        }
-                        return i3;
-                    }
-                    bArr[i + i4] = (byte) read;
-                    i3++;
-                }
-                return i3;
-            default:
-                return super.read(bArr, i, i2);
-        }
+    @Override // org.telegram.ui.ActionBar.e
+    public final boolean useSimpleActionBar() {
+        return true;
     }
 }

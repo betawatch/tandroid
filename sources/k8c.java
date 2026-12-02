@@ -1,36 +1,24 @@
 // default package
 
-/* compiled from: r8-map-id-f62e236920763c998eb624a0ee24bec0d616b5d14d253ce5ce80e1d3a8d76c43 */
-/* loaded from: classes3.dex */
-public final /* synthetic */ class k8c implements Runnable {
-    public final /* synthetic */ byte a;
-    public final /* synthetic */ ohc b;
-    public final /* synthetic */ String c;
+import android.os.Parcel;
+import android.os.Parcelable;
 
-    public /* synthetic */ k8c(ohc ohcVar, String str, byte b) {
-        this.a = b;
-        this.b = ohcVar;
-        this.c = str;
-    }
+/* compiled from: r8-map-id-a1fbd2bd6d1f506293aad2a8b3024b9d8b92e90e827b38a0958e3a1a37fff2c9 */
+/* loaded from: classes.dex */
+public final class k8c extends c4 {
+    public static final Parcelable.Creator<k8c> CREATOR = new egd((byte) 25);
+    public int a;
+    public String b;
+    public String c;
 
-    @Override // java.lang.Runnable
-    public final void run() {
-        byte b = this.a;
-        String str = this.c;
-        ohc ohcVar = this.b;
-        switch (b) {
-            case 0:
-                ohcVar.a(str, Boolean.FALSE);
-                break;
-            case 1:
-                ohcVar.a(null, str);
-                break;
-            case 2:
-                ohcVar.a(null, str);
-                break;
-            default:
-                ohcVar.a(null, str);
-                break;
-        }
+    @Override // android.os.Parcelable
+    public final void writeToParcel(Parcel parcel, int i) {
+        int r = w4f.r(parcel, 20293);
+        int i2 = this.a;
+        w4f.q(parcel, 1, 4);
+        parcel.writeInt(i2);
+        w4f.l(parcel, 2, this.b);
+        w4f.l(parcel, 3, this.c);
+        w4f.s(parcel, r);
     }
 }

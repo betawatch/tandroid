@@ -1,27 +1,22 @@
 // default package
 
-import java.io.FileOutputStream;
-import org.telegram.tgnet.TLObject;
-
-/* compiled from: r8-map-id-f62e236920763c998eb624a0ee24bec0d616b5d14d253ce5ce80e1d3a8d76c43 */
+/* compiled from: r8-map-id-a1fbd2bd6d1f506293aad2a8b3024b9d8b92e90e827b38a0958e3a1a37fff2c9 */
 /* loaded from: classes.dex */
-public final class hm7 extends ey2 {
-    public FileOutputStream a;
-    public long b;
-    public /* synthetic */ Object c;
-    public final /* synthetic */ nge d;
-    public int e;
-
-    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
-    public hm7(nge ngeVar, dy2 dy2Var) {
-        super(dy2Var);
-        this.d = ngeVar;
-    }
-
-    @Override // ag0
-    public final Object invokeSuspend(Object obj) {
-        this.c = obj;
-        this.e |= TLObject.FLAG_31;
-        return this.d.h(null, this);
-    }
+public final class hm7 {
+    public byte a;
+    public String b;
+    public String c;
+    public String d;
+    public String e;
+    public int f;
+    public int g;
+    public int h;
+    public int i;
+    public int j;
+    public int k;
+    public String l;
+    public String m;
+    public int n;
+    public boolean o;
+    public String p;
 }

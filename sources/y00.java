@@ -1,36 +1,35 @@
 // default package
 
-import android.view.TextureView;
-import android.view.ViewGroup;
-import android.view.ViewParent;
+import android.content.Context;
 
-/* compiled from: r8-map-id-f62e236920763c998eb624a0ee24bec0d616b5d14d253ce5ce80e1d3a8d76c43 */
-/* loaded from: classes2.dex */
-public final class y00 {
-    public Object a;
-    public Object b;
-    public Object c;
-    public boolean d;
-    public int e;
-    public int f;
-    public boolean g;
+/* compiled from: r8-map-id-a1fbd2bd6d1f506293aad2a8b3024b9d8b92e90e827b38a0958e3a1a37fff2c9 */
+/* loaded from: classes.dex */
+public final /* synthetic */ class y00 implements ilb {
+    public final /* synthetic */ byte a;
+    public final /* synthetic */ Context b;
 
-    public final void a(TextureView textureView) {
-        TextureView textureView2 = (TextureView) this.a;
-        if (textureView2 != textureView) {
-            if (textureView2 != null) {
-                ViewParent parent = textureView2.getParent();
-                if (parent instanceof ViewGroup) {
-                    ((ViewGroup) parent).removeView((TextureView) this.a);
-                }
-                this.a = null;
-            }
-            this.d = false;
-            this.a = textureView;
-            dl3 dl3Var = (dl3) this.b;
-            if (dl3Var != null) {
-                dl3Var.a(textureView);
-            }
+    public /* synthetic */ y00(Context context, byte b) {
+        this.a = b;
+        this.b = context;
+    }
+
+    @Override // ilb
+    public final Object get() {
+        byte b = this.a;
+        Context context = this.b;
+        switch (b) {
+            case 0:
+                return g10.e(context);
+            case 1:
+                return new ie3(context, new cd3());
+            case 2:
+                return new ne3(context);
+            case 3:
+                return new ie3(context, new cd3());
+            case 4:
+                return new lf3(context, new xgf((byte) 13));
+            default:
+                return kc3.d(context);
         }
     }
 }

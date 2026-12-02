@@ -1,26 +1,13 @@
 // default package
 
-/* compiled from: r8-map-id-f62e236920763c998eb624a0ee24bec0d616b5d14d253ce5ce80e1d3a8d76c43 */
+/* compiled from: r8-map-id-a1fbd2bd6d1f506293aad2a8b3024b9d8b92e90e827b38a0958e3a1a37fff2c9 */
 /* loaded from: classes.dex */
-public final class u60 implements hv7 {
+public final class u60 implements xv7 {
     public static final u60 a = new u60();
-    public static final pc4 b = pc4.c("batteryLevel");
-    public static final pc4 c = pc4.c("batteryVelocity");
-    public static final pc4 d = pc4.c("proximityOn");
-    public static final pc4 e = pc4.c("orientation");
-    public static final pc4 f = pc4.c("ramUsed");
-    public static final pc4 g = pc4.c("diskUsed");
+    public static final ld4 b = ld4.c("trigger");
 
-    @Override // t44
+    @Override // o54
     public final void a(Object obj, Object obj2) {
-        w03 w03Var = (w03) obj;
-        iv7 iv7Var = (iv7) obj2;
-        iv7Var.a(b, ((p90) w03Var).a);
-        p90 p90Var = (p90) w03Var;
-        iv7Var.e(c, p90Var.b);
-        iv7Var.d(d, p90Var.c);
-        iv7Var.e(e, p90Var.d);
-        iv7Var.g(f, p90Var.e);
-        iv7Var.g(g, p90Var.f);
+        ((yv7) obj2).e(b, ((i90) ((c13) obj)).a);
     }
 }

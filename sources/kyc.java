@@ -1,30 +1,38 @@
 // default package
 
-import org.telegram.ui.ActionBar.AlertDialog$Builder;
+import org.telegram.tgnet.tl.TL_wallet;
+import org.telegram.ui.Wallet.WalletEngine2;
 
-/* compiled from: r8-map-id-f62e236920763c998eb624a0ee24bec0d616b5d14d253ce5ce80e1d3a8d76c43 */
+/* compiled from: r8-map-id-a1fbd2bd6d1f506293aad2a8b3024b9d8b92e90e827b38a0958e3a1a37fff2c9 */
 /* loaded from: classes3.dex */
 public final /* synthetic */ class kyc implements Runnable {
     public final /* synthetic */ byte a;
-    public final /* synthetic */ myc b;
+    public final /* synthetic */ WalletEngine2 b;
+    public final /* synthetic */ jic c;
+    public final /* synthetic */ TL_wallet.walletTransaction d;
+    public final /* synthetic */ String e;
 
-    public /* synthetic */ kyc(myc mycVar, byte b) {
+    public /* synthetic */ kyc(WalletEngine2 walletEngine2, jic jicVar, TL_wallet.walletTransaction wallettransaction, String str, byte b) {
         this.a = b;
-        this.b = mycVar;
+        this.b = walletEngine2;
+        this.c = jicVar;
+        this.d = wallettransaction;
+        this.e = str;
     }
 
     @Override // java.lang.Runnable
     public final void run() {
         byte b = this.a;
-        myc mycVar = this.b;
+        String str = this.e;
+        TL_wallet.walletTransaction wallettransaction = this.d;
+        jic jicVar = this.c;
+        WalletEngine2 walletEngine2 = this.b;
         switch (b) {
             case 0:
-                AlertDialog$Builder alertDialog$Builder = new AlertDialog$Builder(0, mycVar.getResourceProvider(), mycVar.getParentActivity());
-                alertDialog$Builder.a.U = ue6.M0(2131742762, null);
-                m00.u(null, 2131747545, alertDialog$Builder, null);
+                walletEngine2.lambda$emulateRotateKey$32(jicVar, wallettransaction, str);
                 break;
             default:
-                mycVar.d0();
+                walletEngine2.lambda$previewTonConnect$1(jicVar, wallettransaction, str);
                 break;
         }
     }

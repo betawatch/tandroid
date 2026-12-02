@@ -1,67 +1,54 @@
 // default package
 
-import android.util.SparseArray;
+import java.io.Serializable;
 
-/* JADX WARN: Failed to restore enum class, 'enum' modifier and super class removed */
-/* JADX WARN: Unknown enum class pattern. Please report as an issue! */
-/* compiled from: r8-map-id-f62e236920763c998eb624a0ee24bec0d616b5d14d253ce5ce80e1d3a8d76c43 */
+/* compiled from: r8-map-id-a1fbd2bd6d1f506293aad2a8b3024b9d8b92e90e827b38a0958e3a1a37fff2c9 */
 /* loaded from: classes.dex */
-public final class so7 {
-    public static final SparseArray a;
-    public static final /* synthetic */ so7[] b;
+public final class so7 extends cz7 implements Serializable {
+    public static final so7 b = new so7(0);
+    public static final so7 c = new so7(1);
+    public final /* synthetic */ byte a;
 
-    /* JADX INFO: Fake field, exist only in values array */
-    so7 EF0;
-
-    static {
-        so7 so7Var = new so7("MOBILE", 0);
-        so7 so7Var2 = new so7("WIFI", 1);
-        so7 so7Var3 = new so7("MOBILE_MMS", 2);
-        so7 so7Var4 = new so7("MOBILE_SUPL", 3);
-        so7 so7Var5 = new so7("MOBILE_DUN", 4);
-        so7 so7Var6 = new so7("MOBILE_HIPRI", 5);
-        so7 so7Var7 = new so7("WIMAX", 6);
-        so7 so7Var8 = new so7("BLUETOOTH", 7);
-        so7 so7Var9 = new so7("DUMMY", 8);
-        so7 so7Var10 = new so7("ETHERNET", 9);
-        so7 so7Var11 = new so7("MOBILE_FOTA", 10);
-        so7 so7Var12 = new so7("MOBILE_IMS", 11);
-        so7 so7Var13 = new so7("MOBILE_CBS", 12);
-        so7 so7Var14 = new so7("WIFI_P2P", 13);
-        so7 so7Var15 = new so7("MOBILE_IA", 14);
-        so7 so7Var16 = new so7("MOBILE_EMERGENCY", 15);
-        so7 so7Var17 = new so7("PROXY", 16);
-        so7 so7Var18 = new so7("VPN", 17);
-        so7 so7Var19 = new so7("NONE", 18);
-        b = new so7[]{so7Var, so7Var2, so7Var3, so7Var4, so7Var5, so7Var6, so7Var7, so7Var8, so7Var9, so7Var10, so7Var11, so7Var12, so7Var13, so7Var14, so7Var15, so7Var16, so7Var17, so7Var18, so7Var19};
-        SparseArray sparseArray = new SparseArray();
-        a = sparseArray;
-        sparseArray.put(0, so7Var);
-        sparseArray.put(1, so7Var2);
-        sparseArray.put(2, so7Var3);
-        sparseArray.put(3, so7Var4);
-        sparseArray.put(4, so7Var5);
-        sparseArray.put(5, so7Var6);
-        sparseArray.put(6, so7Var7);
-        sparseArray.put(7, so7Var8);
-        sparseArray.put(8, so7Var9);
-        sparseArray.put(9, so7Var10);
-        sparseArray.put(10, so7Var11);
-        sparseArray.put(11, so7Var12);
-        sparseArray.put(12, so7Var13);
-        sparseArray.put(13, so7Var14);
-        sparseArray.put(14, so7Var15);
-        sparseArray.put(15, so7Var16);
-        sparseArray.put(16, so7Var17);
-        sparseArray.put(17, so7Var18);
-        sparseArray.put(-1, so7Var19);
+    public /* synthetic */ so7(byte b2) {
+        this.a = b2;
     }
 
-    public static so7 valueOf(String str) {
-        return (so7) Enum.valueOf(so7.class, str);
+    @Override // cz7
+    public final cz7 a() {
+        switch (this.a) {
+            case 0:
+                return c;
+            default:
+                return b;
+        }
     }
 
-    public static so7[] values() {
-        return (so7[]) b.clone();
+    @Override // java.util.Comparator
+    public final int compare(Object obj, Object obj2) {
+        switch (this.a) {
+            case 0:
+                Comparable comparable = (Comparable) obj;
+                Comparable comparable2 = (Comparable) obj2;
+                comparable.getClass();
+                comparable2.getClass();
+                return comparable.compareTo(comparable2);
+            default:
+                Comparable comparable3 = (Comparable) obj;
+                Comparable comparable4 = (Comparable) obj2;
+                comparable3.getClass();
+                if (comparable3 == comparable4) {
+                    return 0;
+                }
+                return comparable4.compareTo(comparable3);
+        }
+    }
+
+    public final String toString() {
+        switch (this.a) {
+            case 0:
+                return "Ordering.natural()";
+            default:
+                return "Ordering.natural().reverse()";
+        }
     }
 }

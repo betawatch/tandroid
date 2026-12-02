@@ -1,20 +1,13 @@
 // default package
 
-/* JADX WARN: Failed to restore enum class, 'enum' modifier and super class removed */
-/* JADX WARN: Unknown enum class pattern. Please report as an issue! */
-/* compiled from: r8-map-id-f62e236920763c998eb624a0ee24bec0d616b5d14d253ce5ce80e1d3a8d76c43 */
-/* loaded from: classes.dex */
-public final class o56 {
-    public static final /* synthetic */ o56[] a = {new o56("SYNCHRONIZED", 0), new o56("PUBLICATION", 1), new o56("NONE", 2)};
+import org.telegram.ui.LaunchActivity;
 
-    /* JADX INFO: Fake field, exist only in values array */
-    o56 EF5;
+/* compiled from: r8-map-id-a1fbd2bd6d1f506293aad2a8b3024b9d8b92e90e827b38a0958e3a1a37fff2c9 */
+/* loaded from: classes2.dex */
+public final class o56 implements lqb {
+    public final /* synthetic */ LaunchActivity a;
 
-    public static o56 valueOf(String str) {
-        return (o56) Enum.valueOf(o56.class, str);
-    }
-
-    public static o56[] values() {
-        return (o56[]) a.clone();
+    public o56(LaunchActivity launchActivity) {
+        this.a = launchActivity;
     }
 }

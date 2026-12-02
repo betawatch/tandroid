@@ -1,27 +1,6 @@
 // default package
 
-/* compiled from: r8-map-id-f62e236920763c998eb624a0ee24bec0d616b5d14d253ce5ce80e1d3a8d76c43 */
-/* loaded from: classes3.dex */
-public final class mr8 {
-    public final String a;
-    public final String b;
-    public final int c;
-
-    public mr8(String str, String str2) {
-        this.a = str;
-        this.b = str2;
-        this.c = str2.hashCode() + (str.hashCode() * 31);
-    }
-
-    public final boolean equals(Object obj) {
-        if (!(obj instanceof mr8)) {
-            return false;
-        }
-        mr8 mr8Var = (mr8) obj;
-        return this.a.equals(mr8Var.a) && this.b.equals(mr8Var.b);
-    }
-
-    public final int hashCode() {
-        return this.c;
-    }
+/* compiled from: r8-map-id-a1fbd2bd6d1f506293aad2a8b3024b9d8b92e90e827b38a0958e3a1a37fff2c9 */
+/* loaded from: classes.dex */
+public abstract class mr8 {
 }

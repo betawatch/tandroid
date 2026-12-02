@@ -1,33 +1,35 @@
 // default package
 
-import org.webrtc.NativeLifecycleLock;
-import org.webrtc.PeerConnection;
+import androidx.recyclerview.widget.RecyclerView;
 
-/* compiled from: r8-map-id-f62e236920763c998eb624a0ee24bec0d616b5d14d253ce5ce80e1d3a8d76c43 */
-/* loaded from: classes3.dex */
-public final /* synthetic */ class u88 implements NativeLifecycleLock.NativeRunnable {
-    public final /* synthetic */ byte a;
-    public final /* synthetic */ PeerConnection b;
-    public final /* synthetic */ boolean c;
+/* compiled from: r8-map-id-a1fbd2bd6d1f506293aad2a8b3024b9d8b92e90e827b38a0958e3a1a37fff2c9 */
+/* loaded from: classes2.dex */
+public final class u88 extends fd9 {
+    public final /* synthetic */ boolean a;
+    public final /* synthetic */ a98 b;
 
-    public /* synthetic */ u88(PeerConnection peerConnection, boolean z, byte b) {
-        this.a = b;
-        this.b = peerConnection;
-        this.c = z;
+    /* JADX WARN: Multi-variable type inference failed */
+    public u88(a98 a98Var, int i) {
+        this.b = a98Var;
+        this.a = i;
     }
 
-    @Override // org.webrtc.NativeLifecycleLock.NativeRunnable
-    public final void run() {
-        byte b = this.a;
-        boolean z = this.c;
-        PeerConnection peerConnection = this.b;
-        switch (b) {
-            case 0:
-                peerConnection.lambda$setAudioRecording$11(z);
-                break;
-            default:
-                peerConnection.lambda$setAudioPlayout$10(z);
-                break;
+    @Override // fd9
+    public final void b(RecyclerView recyclerView, int i, int i2) {
+        a98 a98Var = this.b;
+        a98Var.h();
+        if (a98Var.L != null) {
+            if (a98Var.K == null || !a98Var.b()) {
+                return;
+            }
+            a98Var.K.o(false);
+            return;
         }
+        h98 h98Var = a98Var.q0;
+        t2b t2bVar = this.a ? h98Var.c : h98Var.b;
+        if (t2bVar == null || !a98Var.b()) {
+            return;
+        }
+        t2bVar.a();
     }
 }

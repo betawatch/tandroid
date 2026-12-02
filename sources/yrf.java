@@ -1,141 +1,80 @@
 // default package
 
-import android.content.ContentResolver;
-import android.database.Cursor;
-import android.net.Uri;
-import java.util.HashMap;
-import java.util.TreeMap;
-import java.util.concurrent.atomic.AtomicBoolean;
-import java.util.regex.Pattern;
+import j$.util.concurrent.ConcurrentHashMap;
+import java.nio.charset.Charset;
 
+/* compiled from: r8-map-id-a1fbd2bd6d1f506293aad2a8b3024b9d8b92e90e827b38a0958e3a1a37fff2c9 */
 /* loaded from: classes.dex */
-public abstract class yrf {
-    public static HashMap f;
-    public static Object k;
-    public static boolean l;
-    public static final Uri a = Uri.parse("content://com.google.android.gsf.gservices");
-    public static final Uri b = Uri.parse("content://com.google.android.gsf.gservices/prefix");
-    public static final Pattern c = Pattern.compile("^(1|true|t|on|yes|y)$", 2);
-    public static final Pattern d = Pattern.compile("^(0|false|f|off|no|n)$", 2);
-    public static final AtomicBoolean e = new AtomicBoolean();
-    public static final HashMap g = new HashMap();
-    public static final HashMap h = new HashMap();
-    public static final HashMap i = new HashMap();
-    public static final HashMap j = new HashMap();
-    public static final String[] m = new String[0];
+public final class yrf {
+    public static final yrf c = new yrf();
+    public final ConcurrentHashMap b = new ConcurrentHashMap();
+    public final sfd a = new sfd((byte) 2);
 
-    public static Object a(HashMap hashMap, String str, Object obj) {
-        synchronized (yrf.class) {
-            if (!hashMap.containsKey(str)) {
+    public final bsf a(Class cls) {
+        bsf j;
+        Class cls2;
+        Charset charset = mqf.a;
+        if (cls == null) {
+            h7d.j("messageType");
+            return null;
+        }
+        ConcurrentHashMap concurrentHashMap = this.b;
+        bsf bsfVar = (bsf) concurrentHashMap.get(cls);
+        if (bsfVar != null) {
+            return bsfVar;
+        }
+        Class cls3 = csf.a;
+        if (!dqf.class.isAssignableFrom(cls) && (cls2 = csf.a) != null && !cls2.isAssignableFrom(cls)) {
+            of6.i("Message classes must extend GeneratedMessage or GeneratedMessageLite");
+            return null;
+        }
+        asf zzb = ((irf) this.a.a).zzb(cls);
+        if ((zzb.d & 2) == 2) {
+            if (dqf.class.isAssignableFrom(cls)) {
+                j = new urf(csf.c, xpf.a, zzb.a);
+            } else {
+                lsf lsfVar = csf.b;
+                wpf wpfVar = xpf.b;
+                if (wpfVar == null) {
+                    knb.g("Protobuf runtime is not correctly loaded.");
+                    return null;
+                }
+                j = new urf(lsfVar, wpfVar, zzb.a);
+            }
+        } else if (dqf.class.isAssignableFrom(cls)) {
+            if (zzb.a() - 1 != 1) {
+                int i = wrf.a;
+                erf erfVar = grf.b;
+                lsf lsfVar2 = csf.c;
+                wpf wpfVar2 = xpf.a;
+                int i2 = krf.a;
+                j = trf.j(zzb, erfVar, lsfVar2, wpfVar2);
+            } else {
+                int i3 = wrf.a;
+                erf erfVar2 = grf.b;
+                lsf lsfVar3 = csf.c;
+                int i4 = krf.a;
+                j = trf.j(zzb, erfVar2, lsfVar3, null);
+            }
+        } else if (zzb.a() - 1 != 1) {
+            int i5 = wrf.a;
+            crf crfVar = grf.a;
+            lsf lsfVar4 = csf.b;
+            wpf wpfVar3 = xpf.b;
+            if (wpfVar3 == null) {
+                knb.g("Protobuf runtime is not correctly loaded.");
                 return null;
             }
-            Object obj2 = hashMap.get(str);
-            if (obj2 != null) {
-                obj = obj2;
-            }
-            return obj;
+            int i6 = krf.a;
+            j = trf.j(zzb, crfVar, lsfVar4, wpfVar3);
+        } else {
+            int i7 = wrf.a;
+            crf crfVar2 = grf.a;
+            lsf lsfVar5 = csf.b;
+            int i8 = krf.a;
+            j = trf.j(zzb, crfVar2, lsfVar5, null);
         }
-    }
-
-    /* JADX WARN: Code restructure failed: missing block: B:48:0x00b5, code lost:
-    
-        if (r14 != null) goto L54;
-     */
-    /*
-        Code decompiled incorrectly, please refer to instructions dump.
-    */
-    public static String b(ContentResolver contentResolver, String str) {
-        Cursor query;
-        String str2;
-        synchronized (yrf.class) {
-            c(contentResolver);
-            Object obj = k;
-            if (f.containsKey(str)) {
-                String str3 = (String) f.get(str);
-                return str3 != null ? str3 : null;
-            }
-            for (String str4 : m) {
-                if (str.startsWith(str4)) {
-                    if (!l || f.isEmpty()) {
-                        String[] strArr = m;
-                        HashMap hashMap = f;
-                        query = contentResolver.query(b, null, null, strArr, null);
-                        TreeMap treeMap = new TreeMap();
-                        if (query != null) {
-                            while (query.moveToNext()) {
-                                try {
-                                    treeMap.put(query.getString(0), query.getString(1));
-                                } finally {
-                                    query.close();
-                                }
-                            }
-                        }
-                        hashMap.putAll(treeMap);
-                        l = true;
-                        if (f.containsKey(str) && (str2 = (String) f.get(str)) != null) {
-                            r3 = str2;
-                        }
-                    }
-                    return r3;
-                }
-            }
-            query = contentResolver.query(a, null, null, new String[]{str}, null);
-            if (query != null) {
-                try {
-                    if (query.moveToFirst()) {
-                        String string = query.getString(1);
-                        if (string != null && string.equals(null)) {
-                            string = null;
-                        }
-                        d(obj, str, string);
-                        if (string != null) {
-                            r3 = string;
-                        }
-                        return r3;
-                    }
-                } finally {
-                }
-            }
-            d(obj, str, null);
-        }
-    }
-
-    public static void c(ContentResolver contentResolver) {
-        HashMap hashMap = f;
-        AtomicBoolean atomicBoolean = e;
-        if (hashMap == null) {
-            atomicBoolean.set(false);
-            f = new HashMap();
-            k = new Object();
-            l = false;
-            contentResolver.registerContentObserver(a, true, new de1(null, (byte) 1));
-            return;
-        }
-        if (atomicBoolean.getAndSet(false)) {
-            f.clear();
-            g.clear();
-            h.clear();
-            i.clear();
-            j.clear();
-            k = new Object();
-            l = false;
-        }
-    }
-
-    public static void d(Object obj, String str, String str2) {
-        synchronized (yrf.class) {
-            if (obj == k) {
-                f.put(str, str2);
-            }
-        }
-    }
-
-    public static void e(Object obj, HashMap hashMap, String str, Object obj2) {
-        synchronized (yrf.class) {
-            if (obj == k) {
-                hashMap.put(str, obj2);
-                f.remove(str);
-            }
-        }
+        bsf bsfVar2 = (bsf) concurrentHashMap.putIfAbsent(cls, j);
+        return bsfVar2 == null ? j : bsfVar2;
     }
 }

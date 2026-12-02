@@ -1,73 +1,83 @@
 // default package
 
-import java.io.ByteArrayOutputStream;
-import java.util.HashMap;
+import java.io.IOException;
 
-/* compiled from: r8-map-id-f62e236920763c998eb624a0ee24bec0d616b5d14d253ce5ce80e1d3a8d76c43 */
+/* compiled from: r8-map-id-a1fbd2bd6d1f506293aad2a8b3024b9d8b92e90e827b38a0958e3a1a37fff2c9 */
 /* loaded from: classes.dex */
-public final class k19 implements u44 {
-    public final /* synthetic */ byte a;
-    public final HashMap b;
-    public final HashMap c;
+public final class k19 implements ky9 {
+    public final int a;
+    public final boolean b;
+    public final /* synthetic */ m19 c;
 
-    public k19(byte b) {
-        this.a = b;
-        switch (b) {
-            case 2:
-                this.b = new HashMap();
-                this.c = new HashMap();
-                break;
-            case 3:
-                this.b = new HashMap();
-                this.c = new HashMap();
-                break;
-            default:
-                this.b = new HashMap();
-                this.c = new HashMap();
-                break;
+    public k19(m19 m19Var, int i, boolean z) {
+        this.c = m19Var;
+        this.a = i;
+        this.b = z;
+    }
+
+    @Override // ky9
+    public final int a() {
+        return this.b ? 4 : 0;
+    }
+
+    @Override // ky9
+    public final void g() {
+        int i = this.a;
+        m19 m19Var = this.c;
+        m19Var.M[i].C();
+        o17 o17Var = m19Var.y;
+        int v3 = m19Var.d.v3(m19Var.W);
+        IOException iOException = (IOException) o17Var.d;
+        if (iOException != null) {
+            throw iOException;
+        }
+        ne6 ne6Var = (ne6) o17Var.c;
+        if (ne6Var != null) {
+            if (v3 == Integer.MIN_VALUE) {
+                v3 = ne6Var.a;
+            }
+            IOException iOException2 = ne6Var.e;
+            if (iOException2 != null && ne6Var.f > v3) {
+                throw iOException2;
+            }
         }
     }
 
-    @Override // u44
-    public final /* bridge */ /* synthetic */ u44 a(Class cls, hv7 hv7Var) {
-        byte b = this.a;
-        HashMap hashMap = this.c;
-        HashMap hashMap2 = this.b;
-        switch (b) {
-            case 1:
-                hashMap2.put(cls, hv7Var);
-                hashMap.remove(cls);
-                break;
-            case 2:
-                hashMap2.put(cls, hv7Var);
-                hashMap.remove(cls);
-                break;
-            default:
-                hashMap2.put(cls, hv7Var);
-                hashMap.remove(cls);
-                break;
-        }
-        return this;
+    @Override // ky9
+    public final boolean i() {
+        m19 m19Var = this.c;
+        return !m19Var.C() && m19Var.M[this.a].A(m19Var.j0);
     }
 
-    public final void b(Object obj, ByteArrayOutputStream byteArrayOutputStream) {
-        HashMap hashMap = this.c;
-        HashMap hashMap2 = this.b;
-        j19 j19Var = new j19(byteArrayOutputStream, hashMap2, hashMap);
-        if (obj == null) {
-            return;
+    @Override // ky9
+    public final int m(long j) {
+        m19 m19Var = this.c;
+        if (m19Var.C()) {
+            return 0;
         }
-        hv7 hv7Var = (hv7) hashMap2.get(obj.getClass());
-        if (hv7Var != null) {
-            hv7Var.a(obj, j19Var);
-            return;
+        int i = this.a;
+        m19Var.v(i);
+        iy9 iy9Var = m19Var.M[i];
+        int x = iy9Var.x(j, m19Var.j0);
+        iy9Var.L(x);
+        if (x == 0) {
+            m19Var.x(i);
         }
-        throw new w44("No encoder for " + obj.getClass());
+        return x;
     }
 
-    public k19(HashMap hashMap, HashMap hashMap2) {
-        this.a = (byte) 0;
-        this.b = hashMap;
-        this.c = hashMap2;
+    @Override // ky9
+    public final int p(em4 em4Var, rb3 rb3Var, int i) {
+        m19 m19Var = this.c;
+        if (m19Var.C()) {
+            return -3;
+        }
+        int i2 = this.a;
+        m19Var.v(i2);
+        int F = m19Var.M[i2].F(em4Var, rb3Var, i, m19Var.j0);
+        if (F == -3) {
+            m19Var.x(i2);
+        }
+        return F;
     }
 }

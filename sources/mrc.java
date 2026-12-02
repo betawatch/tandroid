@@ -1,149 +1,53 @@
 // default package
 
-import android.animation.ValueAnimator;
-import android.text.SpannableString;
-import android.text.SpannableStringBuilder;
-import android.text.TextUtils;
-import android.view.View;
-import android.widget.FrameLayout;
-import android.widget.TextView;
+import org.telegram.messenger.voip.VoIPService;
+import org.telegram.tgnet.RequestDelegate;
+import org.telegram.tgnet.TLObject;
+import org.telegram.tgnet.TLRPC;
 
-/* compiled from: r8-map-id-f62e236920763c998eb624a0ee24bec0d616b5d14d253ce5ce80e1d3a8d76c43 */
-/* loaded from: classes2.dex */
-public final class mrc extends FrameLayout {
-    public TextView[] a;
-    public TextView b;
-    public FrameLayout c;
-    public qrc d;
-    public CharSequence e;
-    public boolean f;
-    public ValueAnimator h;
-    public boolean n;
+/* compiled from: r8-map-id-a1fbd2bd6d1f506293aad2a8b3024b9d8b92e90e827b38a0958e3a1a37fff2c9 */
+/* loaded from: classes.dex */
+public final /* synthetic */ class mrc implements RequestDelegate {
+    public final /* synthetic */ byte a;
+    public final /* synthetic */ VoIPService b;
 
-    public final void a(View view, View view2, Runnable runnable) {
-        view.setVisibility(0);
-        view2.setVisibility(0);
-        view2.setTranslationY(gl.M(15.0f));
-        view2.setAlpha(0.0f);
-        this.f = true;
-        ValueAnimator ofFloat = ValueAnimator.ofFloat(0.0f, 1.0f);
-        this.h = ofFloat;
-        ofFloat.addUpdateListener(new foc(view2, view));
-        this.h.addListener(new o12(this, view, view2, runnable, (byte) 6));
-        this.h.setDuration(250L).setInterpolator(q53.f);
-        this.h.start();
+    public /* synthetic */ mrc(VoIPService voIPService, byte b) {
+        this.a = b;
+        this.b = voIPService;
     }
 
-    /* JADX WARN: Multi-variable type inference failed */
-    public final void b(String str, boolean z, boolean z2) {
-        View view = this.d;
-        TextView[] textViewArr = this.a;
-        if (z) {
-            SpannableStringBuilder spannableStringBuilder = new SpannableStringBuilder(str);
-            SpannableString spannableString = new SpannableString(".");
-            spannableString.setSpan(new zoc(textViewArr), 0, 1, 33);
-            spannableStringBuilder.append((CharSequence) spannableString);
-            str = spannableStringBuilder;
+    @Override // org.telegram.tgnet.RequestDelegate
+    public final void run(TLObject tLObject, TLRPC.TL_error tL_error) {
+        byte b = this.a;
+        VoIPService voIPService = this.b;
+        switch (b) {
+            case 0:
+                voIPService.lambda$startGroupCheckShortpoll$65(tLObject, tL_error);
+                break;
+            case 1:
+                voIPService.lambda$startOutgoingCall$7(tLObject, tL_error);
+                break;
+            case 2:
+                voIPService.lambda$acceptIncomingCall$99(tLObject, tL_error);
+                break;
+            case 3:
+                voIPService.lambda$declineIncomingCall$102(tLObject, tL_error);
+                break;
+            case 4:
+                voIPService.lambda$processAcceptedCall$23(tLObject, tL_error);
+                break;
+            case 5:
+                voIPService.lambda$startGroupCall$26(tLObject, tL_error);
+                break;
+            case 6:
+                voIPService.lambda$stopScreenCapture$15(tLObject, tL_error);
+                break;
+            case 7:
+                voIPService.lambda$hangUp$4(tLObject, tL_error);
+                break;
+            default:
+                voIPService.lambda$hangUp$5(tLObject, tL_error);
+                break;
         }
-        if (TextUtils.isEmpty(textViewArr[0].getText())) {
-            z2 = false;
-        }
-        if (!z2) {
-            ValueAnimator valueAnimator = this.h;
-            if (valueAnimator != null) {
-                valueAnimator.cancel();
-            }
-            this.f = false;
-            textViewArr[0].setText(str);
-            textViewArr[0].setVisibility(0);
-            textViewArr[1].setVisibility(8);
-            view.setVisibility(8);
-            return;
-        }
-        if (this.f) {
-            this.e = str;
-            return;
-        }
-        if (this.n) {
-            textViewArr[0].setText(str);
-            a(view, textViewArr[0], null);
-        } else {
-            if (textViewArr[0].getText().equals(str)) {
-                return;
-            }
-            textViewArr[1].setText(str);
-            a(textViewArr[0], textViewArr[1], new lpc(this, (byte) 9));
-        }
-    }
-
-    public final void c(boolean z) {
-        FrameLayout frameLayout = this.c;
-        if (!z) {
-            if (frameLayout.getVisibility() == 8) {
-                return;
-            }
-            frameLayout.animate().alpha(0.0f).scaleX(0.6f).scaleY(0.6f).setInterpolator(q53.f).setListener(new lrc(this, (byte) 1)).setDuration(300L).start();
-        } else if (frameLayout.getVisibility() != 0) {
-            frameLayout.setVisibility(0);
-            frameLayout.setAlpha(0.0f);
-            frameLayout.setScaleY(0.6f);
-            frameLayout.setScaleX(0.6f);
-            frameLayout.animate().setListener(null).cancel();
-            zo8.t(frameLayout.animate().alpha(1.0f).scaleX(1.0f).scaleY(1.0f), q53.k, 300L);
-        }
-    }
-
-    public final void d(boolean z, boolean z2) {
-        TextView textView = this.b;
-        if (!z2) {
-            textView.animate().setListener(null).cancel();
-            textView.setVisibility(z ? 0 : 8);
-        } else {
-            if (!z) {
-                textView.animate().alpha(0.0f).setListener(new lrc(this, (byte) 0)).setDuration(150L).start();
-                return;
-            }
-            if (textView.getVisibility() != 0) {
-                textView.setVisibility(0);
-                textView.setAlpha(0.0f);
-            }
-            textView.animate().setListener(null).cancel();
-            textView.animate().alpha(1.0f).setDuration(150L).start();
-        }
-    }
-
-    public final void e(boolean z) {
-        qrc qrcVar = this.d;
-        TextView[] textViewArr = this.a;
-        if (TextUtils.isEmpty(textViewArr[0].getText())) {
-            z = false;
-        }
-        if (this.n) {
-            return;
-        }
-        qrcVar.a();
-        if (z) {
-            if (this.f) {
-                this.e = "timer";
-                return;
-            } else {
-                this.n = true;
-                a(textViewArr[0], qrcVar, null);
-                return;
-            }
-        }
-        ValueAnimator valueAnimator = this.h;
-        if (valueAnimator != null) {
-            valueAnimator.cancel();
-        }
-        this.n = true;
-        this.f = false;
-        textViewArr[0].setVisibility(8);
-        textViewArr[1].setVisibility(8);
-        qrcVar.setVisibility(0);
-    }
-
-    public void setSignalBarCount(int i) {
-        this.d.setSignalBarCount(i);
     }
 }

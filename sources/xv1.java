@@ -1,34 +1,20 @@
 // default package
 
-/* compiled from: r8-map-id-f62e236920763c998eb624a0ee24bec0d616b5d14d253ce5ce80e1d3a8d76c43 */
-/* loaded from: classes2.dex */
-public final class xv1 {
-    public jr1 a;
-    public int b;
-    public long c;
-    public int d;
-    public boolean e;
+import android.animation.Animator;
+import android.animation.AnimatorListenerAdapter;
 
-    public final boolean a(z77 z77Var) {
-        if (z77Var == null) {
-            return false;
-        }
-        if (z77Var.e1() != this.b) {
-            return this.c != 0 && z77Var.c1() == this.c;
-        }
-        return true;
+/* compiled from: r8-map-id-a1fbd2bd6d1f506293aad2a8b3024b9d8b92e90e827b38a0958e3a1a37fff2c9 */
+/* loaded from: classes2.dex */
+public final class xv1 extends AnimatorListenerAdapter {
+    public final /* synthetic */ nl7 a;
+
+    public xv1(nl7 nl7Var) {
+        this.a = nl7Var;
     }
 
-    public final boolean b(int i, long j) {
-        if (this.b == i && this.c == j) {
-            return false;
-        }
-        this.b = i;
-        this.c = j;
-        if (i != 0) {
-            return true;
-        }
-        this.e = false;
-        return true;
+    @Override // android.animation.AnimatorListenerAdapter, android.animation.Animator.AnimatorListener
+    public final void onAnimationEnd(Animator animator) {
+        super.onAnimationEnd(animator);
+        this.a.t(1.0f);
     }
 }

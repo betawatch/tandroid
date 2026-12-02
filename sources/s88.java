@@ -1,113 +1,80 @@
 // default package
 
-import java.util.List;
-import org.webrtc.NativeLifecycleLock;
-import org.webrtc.PeerConnection;
-import org.webrtc.RtcCertificatePem;
-import org.webrtc.SessionDescription;
+import org.telegram.tgnet.tl.TL_stars;
+import org.telegram.ui.ActionBar.e;
 
-/* compiled from: r8-map-id-f62e236920763c998eb624a0ee24bec0d616b5d14d253ce5ce80e1d3a8d76c43 */
-/* loaded from: classes3.dex */
-public final /* synthetic */ class s88 implements NativeLifecycleLock.NativeCallable, NativeLifecycleLock.NativeRunnable, NativeLifecycleLock.NativePointerCallable, NativeLifecycleLock.NativePointerRunnable {
+/* compiled from: r8-map-id-a1fbd2bd6d1f506293aad2a8b3024b9d8b92e90e827b38a0958e3a1a37fff2c9 */
+/* loaded from: classes2.dex */
+public final /* synthetic */ class s88 implements qic {
     public final /* synthetic */ byte a;
-    public final /* synthetic */ PeerConnection b;
+    public final /* synthetic */ t88 b;
 
-    public /* synthetic */ s88(PeerConnection peerConnection, byte b) {
+    public /* synthetic */ s88(t88 t88Var, byte b) {
         this.a = b;
-        this.b = peerConnection;
+        this.b = t88Var;
     }
 
-    @Override // org.webrtc.NativeLifecycleLock.NativeCallable
-    public final Object call() {
-        PeerConnection.PeerConnectionState lambda$connectionState$43;
-        PeerConnection.IceConnectionState lambda$iceConnectionState$42;
-        SessionDescription lambda$getRemoteDescription$1;
-        Long lambda$getNativePeerConnection$49;
-        List lambda$getSenders$21;
-        PeerConnection.SignalingState lambda$signalingState$41;
-        List lambda$getTransceivers$23;
-        PeerConnection.IceGatheringState lambda$iceGatheringState$44;
-        List lambda$getReceivers$22;
-        SessionDescription lambda$getLocalDescription$0;
-        RtcCertificatePem lambda$getCertificate$2;
+    /* JADX WARN: Code restructure failed: missing block: B:35:0x0077, code lost:
+    
+        if (r4.b.contains(java.lang.Long.valueOf(r9.id)) == false) goto L28;
+     */
+    @Override // qic
+    /*
+        Code decompiled incorrectly, please refer to instructions dump.
+    */
+    public final void a(Object obj) {
+        int i;
+        f98 f98Var;
+        a98 a98Var;
         byte b = this.a;
-        PeerConnection peerConnection = this.b;
+        t88 t88Var = this.b;
         switch (b) {
             case 0:
-                lambda$connectionState$43 = peerConnection.lambda$connectionState$43();
-                return lambda$connectionState$43;
+                Integer num = (Integer) obj;
+                a98 a98Var2 = t88Var.e;
+                TL_stars.StarGift starGift = num.intValue() == 0 ? null : (TL_stars.StarGift) a98Var2.N.get(num);
+                a98Var2.L = starGift;
+                h98 h98Var = a98Var2.q0;
+                pi9 pi9Var = a98Var2.K;
+                if (starGift != null) {
+                    if (pi9Var != null) {
+                        break;
+                    }
+                    i = ((e) h98Var).currentAccount;
+                    pi9 pi9Var2 = new pi9(i, a98Var2.L.id, new s88(t88Var, (byte) 2));
+                    pi9Var2.x = true;
+                    a98Var2.K = pi9Var2;
+                    pi9Var2.o(false);
+                } else if (pi9Var != null) {
+                    pi9Var.i();
+                    a98Var2.K = null;
+                }
+                a98Var2.e();
+                (h98Var.J.getCurrentPosition() == 1 ? h98Var.n : h98Var.h).d();
+                break;
             case 1:
-            case 2:
-            case 6:
-            case 7:
-            default:
-                lambda$getCertificate$2 = peerConnection.lambda$getCertificate$2();
-                return lambda$getCertificate$2;
-            case 3:
-                lambda$iceConnectionState$42 = peerConnection.lambda$iceConnectionState$42();
-                return lambda$iceConnectionState$42;
-            case 4:
-                lambda$getRemoteDescription$1 = peerConnection.lambda$getRemoteDescription$1();
-                return lambda$getRemoteDescription$1;
-            case 5:
-                lambda$getNativePeerConnection$49 = peerConnection.lambda$getNativePeerConnection$49();
-                return lambda$getNativePeerConnection$49;
-            case 8:
-                lambda$getSenders$21 = peerConnection.lambda$getSenders$21();
-                return lambda$getSenders$21;
-            case 9:
-                lambda$signalingState$41 = peerConnection.lambda$signalingState$41();
-                return lambda$signalingState$41;
-            case 10:
-                lambda$getTransceivers$23 = peerConnection.lambda$getTransceivers$23();
-                return lambda$getTransceivers$23;
-            case 11:
-                lambda$iceGatheringState$44 = peerConnection.lambda$iceGatheringState$44();
-                return lambda$iceGatheringState$44;
-            case 12:
-                lambda$getReceivers$22 = peerConnection.lambda$getReceivers$22();
-                return lambda$getReceivers$22;
-            case 13:
-                lambda$getLocalDescription$0 = peerConnection.lambda$getLocalDescription$0();
-                return lambda$getLocalDescription$0;
-        }
-    }
-
-    @Override // org.webrtc.NativeLifecycleLock.NativeRunnable
-    public final void run() {
-        byte b = this.a;
-        PeerConnection peerConnection = this.b;
-        switch (b) {
-            case 1:
-                peerConnection.lambda$stopRtcEventLog$40();
-                break;
-            case 6:
-                peerConnection.lambda$close$45();
+                a98 a98Var3 = t88Var.e;
+                a98Var3.h = ((Integer) obj).intValue();
+                a98Var3.r = null;
+                a98Var3.s = null;
+                a98Var3.J = null;
+                a98Var3.j(true);
+                a98Var3.i();
+                a98Var3.f(true);
+                z88 z88Var = a98Var3.E;
+                if (z88Var != null) {
+                    z88Var.invalidate();
+                }
+                h98 h98Var2 = a98Var3.q0;
+                a98 a98Var4 = h98Var2.n;
+                if (a98Var4 != null && (f98Var = a98Var4.a) != null && (a98Var = h98Var2.h) != null) {
+                    f98Var.a(a98Var.h);
+                    break;
+                }
                 break;
             default:
-                peerConnection.lambda$restartIce$9();
+                t88Var.e.d();
                 break;
         }
-    }
-
-    @Override // org.webrtc.NativeLifecycleLock.NativePointerRunnable
-    public final void run(long j) {
-        byte b = this.a;
-        PeerConnection peerConnection = this.b;
-        switch (b) {
-            case 14:
-                peerConnection.lambda$dispose$46(j);
-                break;
-            default:
-                peerConnection.lambda$removeStream$18(j);
-                break;
-        }
-    }
-
-    @Override // org.webrtc.NativeLifecycleLock.NativePointerCallable
-    public final Object call(long j) {
-        Boolean lambda$removeTrack$26;
-        lambda$removeTrack$26 = this.b.lambda$removeTrack$26(j);
-        return lambda$removeTrack$26;
     }
 }

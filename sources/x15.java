@@ -1,20 +1,23 @@
 // default package
 
-import android.graphics.Bitmap;
-import android.graphics.NinePatch;
+import android.view.View;
 
-/* compiled from: r8-map-id-f62e236920763c998eb624a0ee24bec0d616b5d14d253ce5ce80e1d3a8d76c43 */
-/* loaded from: classes2.dex */
-public final class x15 {
-    public final NinePatch a;
-    public final Bitmap b;
-    public final int c;
-    public final int d;
+/* compiled from: r8-map-id-a1fbd2bd6d1f506293aad2a8b3024b9d8b92e90e827b38a0958e3a1a37fff2c9 */
+/* loaded from: classes3.dex */
+public final class x15 implements cd9 {
+    public final /* synthetic */ e25 a;
 
-    public x15(NinePatch ninePatch, Bitmap bitmap, int i, int i2) {
-        this.a = ninePatch;
-        this.b = bitmap;
-        this.c = i;
-        this.d = i2;
+    public x15(e25 e25Var) {
+        this.a = e25Var;
+    }
+
+    @Override // cd9
+    public final void b(View view) {
+        this.a.i++;
+    }
+
+    @Override // cd9
+    public final void c() {
+        this.a.i++;
     }
 }

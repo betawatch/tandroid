@@ -1,55 +1,60 @@
 // default package
 
-import android.app.Dialog;
-import android.content.res.Configuration;
+import android.media.MediaRouter2$RouteCallback;
+import java.util.List;
 
-/* compiled from: r8-map-id-f62e236920763c998eb624a0ee24bec0d616b5d14d253ce5ce80e1d3a8d76c43 */
+/* compiled from: r8-map-id-a1fbd2bd6d1f506293aad2a8b3024b9d8b92e90e827b38a0958e3a1a37fff2c9 */
 /* loaded from: classes.dex */
-public class fy6 extends yg3 {
-    public boolean B0 = false;
-    public cp C0;
-    public gz6 D0;
+public final class fy6 extends MediaRouter2$RouteCallback {
+    public final /* synthetic */ byte a;
+    public final /* synthetic */ hy6 b;
 
-    public fy6() {
-        this.r0 = true;
-        Dialog dialog = this.w0;
-        if (dialog != null) {
-            dialog.setCancelable(true);
+    public /* synthetic */ fy6(hy6 hy6Var, byte b) {
+        this.a = b;
+        this.b = hy6Var;
+    }
+
+    public final void onRoutesAdded(List list) {
+        switch (this.a) {
+            case 0:
+                this.b.q();
+                break;
+            default:
+                super.onRoutesAdded(list);
+                break;
         }
     }
 
-    @Override // yg3, fr4
-    public final void I() {
-        super.I();
-        cp cpVar = this.C0;
-        if (cpVar == null || this.B0) {
-            return;
+    public final void onRoutesChanged(List list) {
+        switch (this.a) {
+            case 0:
+                this.b.q();
+                break;
+            default:
+                super.onRoutesChanged(list);
+                break;
         }
-        ((ey6) cpVar).i(false);
     }
 
-    @Override // yg3
-    public final Dialog P() {
-        if (this.B0) {
-            zy6 zy6Var = new zy6(n());
-            this.C0 = zy6Var;
-            zy6Var.i(this.D0);
-        } else {
-            this.C0 = new ey6(n());
+    public final void onRoutesRemoved(List list) {
+        switch (this.a) {
+            case 0:
+                this.b.q();
+                break;
+            default:
+                super.onRoutesRemoved(list);
+                break;
         }
-        return this.C0;
     }
 
-    @Override // fr4, android.content.ComponentCallbacks
-    public final void onConfigurationChanged(Configuration configuration) {
-        this.V = true;
-        cp cpVar = this.C0;
-        if (cpVar != null) {
-            if (this.B0) {
-                ((zy6) cpVar).j();
-            } else {
-                ((ey6) cpVar).s();
-            }
+    public final void onRoutesUpdated(List list) {
+        switch (this.a) {
+            case 1:
+                this.b.q();
+                break;
+            default:
+                super.onRoutesUpdated(list);
+                break;
         }
     }
 }

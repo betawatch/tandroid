@@ -1,48 +1,35 @@
 // default package
 
-import android.view.View;
-import android.widget.FrameLayout;
-import org.telegram.tgnet.TLObject;
+import android.os.Handler;
+import android.os.Looper;
+import java.util.concurrent.Executor;
 
-/* compiled from: r8-map-id-f62e236920763c998eb624a0ee24bec0d616b5d14d253ce5ce80e1d3a8d76c43 */
-/* loaded from: classes2.dex */
-public final class mec extends FrameLayout {
-    public int a;
-    public boolean b;
+/* JADX WARN: Failed to restore enum class, 'enum' modifier and super class removed */
+/* JADX WARN: Unknown enum class pattern. Please report as an issue! */
+/* compiled from: r8-map-id-a1fbd2bd6d1f506293aad2a8b3024b9d8b92e90e827b38a0958e3a1a37fff2c9 */
+/* loaded from: classes.dex */
+public final class mec implements Executor {
+    public static final mec a;
+    public static final Handler b;
+    public static final /* synthetic */ mec[] c;
 
-    @Override // android.widget.FrameLayout, android.view.View
-    public final void onMeasure(int i, int i2) {
-        int i3 = this.a;
-        View view = getParent() instanceof View ? (View) getParent() : null;
-        if (this.b && view != null) {
-            i3 = view.getPaddingBottom() + view.getPaddingTop() + i3;
-        }
-        if (view != null && view.getMeasuredHeight() > 0) {
-            super.onMeasure(View.MeasureSpec.makeMeasureSpec(View.MeasureSpec.getSize(i), TLObject.FLAG_30), View.MeasureSpec.makeMeasureSpec(view.getMeasuredHeight() - i3, TLObject.FLAG_30));
-            return;
-        }
-        if (View.MeasureSpec.getMode(i2) != 0) {
-            super.onMeasure(View.MeasureSpec.makeMeasureSpec(View.MeasureSpec.getSize(i), TLObject.FLAG_30), View.MeasureSpec.makeMeasureSpec(View.MeasureSpec.getSize(i2) - i3, TLObject.FLAG_30));
-            return;
-        }
-        int size = View.MeasureSpec.getSize(i2);
-        int makeMeasureSpec = View.MeasureSpec.makeMeasureSpec(View.MeasureSpec.getSize(i), TLObject.FLAG_30);
-        measureChildren(makeMeasureSpec, i2);
-        int i4 = 0;
-        for (int i5 = 0; i5 < getChildCount(); i5++) {
-            i4 = Math.max(i4, getChildAt(i5).getMeasuredHeight());
-        }
-        if (size > 0) {
-            i4 = Math.min(i4, size - i3);
-        }
-        super.onMeasure(makeMeasureSpec, View.MeasureSpec.makeMeasureSpec(i4, TLObject.FLAG_30));
+    static {
+        mec mecVar = new mec("INSTANCE", 0);
+        a = mecVar;
+        c = new mec[]{mecVar};
+        b = new Handler(Looper.getMainLooper());
     }
 
-    public void setMinusHeight(int i) {
-        this.a = i;
+    public static mec valueOf(String str) {
+        return (mec) Enum.valueOf(mec.class, str);
     }
 
-    public void setMinusPadding(boolean z) {
-        this.b = z;
+    public static mec[] values() {
+        return (mec[]) c.clone();
+    }
+
+    @Override // java.util.concurrent.Executor
+    public final void execute(Runnable runnable) {
+        b.post(runnable);
     }
 }

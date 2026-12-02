@@ -1,25 +1,30 @@
 // default package
 
 import android.content.Context;
-import android.os.Handler;
-import java.util.ArrayList;
+import org.telegram.tgnet.TLRPC;
+import org.telegram.ui.Components.UndoView;
 
-/* compiled from: r8-map-id-f62e236920763c998eb624a0ee24bec0d616b5d14d253ce5ce80e1d3a8d76c43 */
-/* loaded from: classes.dex */
-public final class jw9 extends ud3 {
-    @Override // ud3
-    public final void a(Context context, int i, h40 h40Var, Handler handler, t74 t74Var, ArrayList arrayList) {
-        arrayList.add(new iw9(context, this.b, handler, t74Var, h40Var));
+/* compiled from: r8-map-id-a1fbd2bd6d1f506293aad2a8b3024b9d8b92e90e827b38a0958e3a1a37fff2c9 */
+/* loaded from: classes2.dex */
+public final class jw9 extends zja {
+    public final /* synthetic */ ow9 Q2;
+
+    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
+    public jw9(ow9 ow9Var, Context context, String str, String str2) {
+        super(context, null, str, null, false, str2, null, true);
+        this.Q2 = ow9Var;
     }
 
-    @Override // ud3
-    public final void c(Context context, int i, Handler handler, t74 t74Var, ArrayList arrayList) {
-        eq6 eq6Var = new eq6(context);
-        eq6Var.c = this.b;
-        eq6Var.d = (short) 5000;
-        eq6Var.e = handler;
-        eq6Var.f = t74Var;
-        eq6Var.g = (byte) 50;
-        arrayList.add(new kw9(eq6Var));
+    @Override // zja
+    public final void G0(am6 am6Var, int i, TLRPC.TL_forumTopic tL_forumTopic, boolean z) {
+        if (z) {
+            int m = am6Var.m();
+            UndoView undoView = this.Q2.J;
+            if (m == 1) {
+                undoView.m(((TLRPC.Dialog) am6Var.n(0)).id, Integer.valueOf(i), 41);
+            } else {
+                undoView.k(0L, 41, Integer.valueOf(i), Integer.valueOf(am6Var.m()), null, null);
+            }
+        }
     }
 }

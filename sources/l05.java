@@ -1,108 +1,69 @@
 // default package
 
-import android.graphics.Canvas;
-import android.graphics.ColorFilter;
-import android.graphics.Paint;
-import android.graphics.Path;
-import android.graphics.Rect;
-import android.graphics.RectF;
-import android.graphics.drawable.Drawable;
-import android.os.Build;
+import java.util.ArrayList;
+import java.util.Iterator;
+import java.util.List;
 
-/* compiled from: r8-map-id-f62e236920763c998eb624a0ee24bec0d616b5d14d253ce5ce80e1d3a8d76c43 */
+/* compiled from: r8-map-id-a1fbd2bd6d1f506293aad2a8b3024b9d8b92e90e827b38a0958e3a1a37fff2c9 */
 /* loaded from: classes2.dex */
-public final class l05 extends Drawable {
-    public final int a;
-    public final RectF b;
-    public final Path c;
-    public final Paint d;
-    public final x4b e;
-    public boolean f;
-    public lj4 g;
-    public dl3 h;
-    public boolean i;
+public final /* synthetic */ class l05 implements ta4, b25, zi0 {
+    public final /* synthetic */ h15 a;
 
-    public l05(int i, int i2) {
-        this.b = new RectF();
-        this.c = new Path();
-        Paint paint = new Paint(1);
-        this.d = paint;
-        this.a = i;
-        paint.setColor(i2);
-        if (Build.VERSION.SDK_INT >= 29) {
-            this.e = new x4b(1, 25);
-        } else {
-            this.e = null;
+    public /* synthetic */ l05(h15 h15Var) {
+        this.a = h15Var;
+    }
+
+    @Override // ta4
+    public final void D(int i, float f, float f2, ua4 ua4Var) {
+        bra braVar = this.a.q2;
+        if (braVar != null) {
+            braVar.setTitlesAlpha(f);
         }
     }
 
-    public final void a() {
-        boolean z = this.e != null && this.i && mb6.e(131072);
-        if (this.f == z) {
-            return;
-        }
-        this.f = z;
-        if (z) {
-            li2 d = li2.d();
-            lj4 lj4Var = new lj4(this, (byte) 22);
-            this.g = lj4Var;
-            d.a(15, lj4Var);
-        } else {
-            li2.d().g(this.g);
-        }
-        invalidateSelf();
-    }
-
-    @Override // android.graphics.drawable.Drawable
-    public final void draw(Canvas canvas) {
-        canvas.drawPath(this.c, this.d);
-        x4b x4bVar = this.e;
-        if (x4bVar != null) {
-            if (this.f || !this.i) {
-                canvas.save();
-                canvas.clipPath(this.c);
-                if (this.g == null) {
-                    x4bVar.d();
-                }
-                x4bVar.a(canvas, this.a);
-                canvas.restore();
-                if (this.g == null) {
-                    invalidateSelf();
+    @Override // zi0
+    public final void f(ej0 ej0Var, List list) {
+        int i;
+        h15 h15Var = this.a;
+        ArrayList arrayList = h15Var.c2;
+        Iterator it = list.iterator();
+        long j = 0;
+        while (true) {
+            i = 0;
+            if (!it.hasNext()) {
+                break;
+            }
+            gu8 gu8Var = (gu8) it.next();
+            int size = arrayList.size();
+            while (true) {
+                if (i < size) {
+                    Object obj = arrayList.get(i);
+                    i++;
+                    yz4 yz4Var = (yz4) obj;
+                    if (yz4Var.h() != null && yz4Var.h().equals(gu8Var.c)) {
+                        yz4Var.h = gu8Var;
+                        if (yz4Var.f() > j) {
+                            j = yz4Var.f();
+                        }
+                    }
                 }
             }
         }
-    }
-
-    @Override // android.graphics.drawable.Drawable
-    public final int getOpacity() {
-        return -2;
-    }
-
-    @Override // android.graphics.drawable.Drawable
-    public final void onBoundsChange(Rect rect) {
-        super.onBoundsChange(rect);
-        float min = Math.min(rect.width(), rect.height()) / 2.0f;
-        RectF rectF = this.b;
-        rectF.set(rect);
-        this.c.rewind();
-        this.c.addRoundRect(rectF, min, min, Path.Direction.CW);
-        x4b x4bVar = this.e;
-        if (x4bVar != null) {
-            x4bVar.g(rectF);
+        int size2 = arrayList.size();
+        while (i < size2) {
+            Object obj2 = arrayList.get(i);
+            i++;
+            ((yz4) obj2).g = j;
         }
+        ol.d3(new vl4(h15Var, (byte) 18));
     }
 
-    @Override // android.graphics.drawable.Drawable
-    public final void setAlpha(int i) {
-        this.d.setAlpha(i);
+    @Override // b25
+    public final int g() {
+        return xtb.v0(xtb.b6, this.a.H0);
     }
 
-    @Override // android.graphics.drawable.Drawable
-    public final void setColorFilter(ColorFilter colorFilter) {
-        this.d.setColorFilter(colorFilter);
-    }
-
-    public l05(int i) {
-        this(yn2.o(i, 128), i);
+    @Override // ta4
+    public final void G(float f, int i) {
     }
 }

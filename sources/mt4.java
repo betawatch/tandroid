@@ -1,30 +1,161 @@
 // default package
 
-import android.os.Build;
-import java.util.UUID;
+import android.animation.AnimatorSet;
+import android.animation.ObjectAnimator;
+import android.content.Context;
+import android.graphics.Point;
+import android.util.Property;
+import android.view.View;
+import android.view.ViewGroup;
+import java.util.ArrayList;
+import org.telegram.tgnet.TLObject;
 
-/* compiled from: r8-map-id-f62e236920763c998eb624a0ee24bec0d616b5d14d253ce5ce80e1d3a8d76c43 */
-/* loaded from: classes.dex */
-public final class mt4 {
-    public static final boolean c;
-    public final UUID a;
-    public final byte[] b;
+/* compiled from: r8-map-id-a1fbd2bd6d1f506293aad2a8b3024b9d8b92e90e827b38a0958e3a1a37fff2c9 */
+/* loaded from: classes2.dex */
+public final class mt4 extends ViewGroup {
+    public AnimatorSet a;
+    public boolean b;
+    public final ArrayList c;
+    public ug5 d;
+    public final ArrayList e;
+    public int f;
+    public int h;
+    public int n;
+    public final /* synthetic */ nt4 r;
 
-    static {
-        boolean z;
-        if ("Amazon".equals(Build.MANUFACTURER)) {
-            String str = Build.MODEL;
-            if ("AFTM".equals(str) || "AFTB".equals(str)) {
-                z = true;
-                c = z;
-            }
-        }
-        z = false;
-        c = z;
+    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
+    public mt4(nt4 nt4Var, Context context) {
+        super(context);
+        this.r = nt4Var;
+        this.c = new ArrayList();
+        this.e = new ArrayList();
+        this.f = -1;
     }
 
-    public mt4(UUID uuid, byte[] bArr) {
-        this.a = uuid;
-        this.b = bArr;
+    @Override // android.view.ViewGroup, android.view.View
+    public final void onLayout(boolean z, int i, int i2, int i3, int i4) {
+        int childCount = getChildCount();
+        for (int i5 = 0; i5 < childCount; i5++) {
+            View childAt = getChildAt(i5);
+            childAt.layout(0, 0, childAt.getMeasuredWidth(), childAt.getMeasuredHeight());
+        }
+    }
+
+    @Override // android.view.View
+    public final void onMeasure(int i, int i2) {
+        ArrayList arrayList;
+        int D;
+        byte b;
+        byte b2;
+        int childCount = getChildCount();
+        int size = View.MeasureSpec.getSize(i);
+        int M = size - ol.M(26.0f);
+        int M2 = ol.M(10.0f);
+        int M3 = ol.M(10.0f);
+        byte b3 = 0;
+        if (!this.b) {
+            this.n = 0;
+        }
+        int i3 = 0;
+        int i4 = 0;
+        int i5 = 0;
+        while (true) {
+            arrayList = this.c;
+            if (i3 >= childCount) {
+                break;
+            }
+            View childAt = getChildAt(i3);
+            if (childAt instanceof ug5) {
+                childAt.measure(View.MeasureSpec.makeMeasureSpec(size, TLObject.FLAG_31), View.MeasureSpec.makeMeasureSpec(ol.M(32.0f), TLObject.FLAG_30));
+                ArrayList arrayList2 = this.e;
+                boolean contains = arrayList2.contains(childAt);
+                if (contains) {
+                    b2 = b3;
+                } else {
+                    b2 = b3;
+                    if (childAt.getMeasuredWidth() + i4 > M) {
+                        M2 = dn9.w(8.0f, childAt.getMeasuredHeight(), M2);
+                        i4 = b2;
+                    }
+                }
+                if (childAt.getMeasuredWidth() + i5 > M) {
+                    M3 = dn9.w(8.0f, childAt.getMeasuredHeight(), M3);
+                    i5 = b2;
+                }
+                int M4 = ol.M(13.0f) + i4;
+                if (!this.b) {
+                    if (contains) {
+                        childAt.setTranslationX(ol.M(13.0f) + i5);
+                        childAt.setTranslationY(M3);
+                    } else if (arrayList2.isEmpty()) {
+                        childAt.setTranslationX(M4);
+                        childAt.setTranslationY(M2);
+                        this.n = Math.max(this.n, M2);
+                    } else {
+                        float f = M4;
+                        if (childAt.getTranslationX() != f) {
+                            float[] fArr = new float[1];
+                            fArr[b2] = f;
+                            arrayList.add(ObjectAnimator.ofFloat(childAt, (Property<View, Float>) View.TRANSLATION_X, fArr));
+                        }
+                        float f2 = M2;
+                        if (childAt.getTranslationY() != f2) {
+                            float[] fArr2 = new float[1];
+                            fArr2[b2] = f2;
+                            arrayList.add(ObjectAnimator.ofFloat(childAt, (Property<View, Float>) View.TRANSLATION_Y, fArr2));
+                        }
+                        this.n = Math.max(this.n, M2);
+                    }
+                }
+                if (!contains) {
+                    i4 = dn9.w(9.0f, childAt.getMeasuredWidth(), i4);
+                }
+                i5 = dn9.w(9.0f, childAt.getMeasuredWidth(), i5);
+            } else {
+                b2 = b3;
+            }
+            i3++;
+            b3 = b2;
+        }
+        byte b4 = b3;
+        if (ol.P1()) {
+            D = ol.M(372.0f) / 3;
+        } else {
+            Point point = ol.q;
+            D = op8.D(158.0f, Math.min(point.x, point.y), 3);
+        }
+        if (M - i4 < D) {
+            M2 += ol.M(40.0f);
+        }
+        if (M - i5 < D) {
+            M3 += ol.M(40.0f);
+        }
+        boolean z = this.b;
+        nt4 nt4Var = this.r;
+        if (z) {
+            b = b4;
+        } else {
+            int M5 = ol.M(42.0f) + M3;
+            nt4Var.n = M2;
+            if (this.a != null) {
+                this.h = ol.M(42.0f) + M2;
+                this.a.playTogether(arrayList);
+                b = b4;
+                this.a.addListener(new lt4(this, b));
+                this.f = es7.f(nt4Var.a).p(null, this.f, true);
+                this.a.start();
+                this.b = true;
+            } else {
+                b = b4;
+                this.h = M5;
+            }
+        }
+        int i6 = this.n;
+        nt4Var.e = i6 > 0 ? ol.M(40.0f) + i6 : b;
+        setMeasuredDimension(size, this.h);
+        kt4 kt4Var = nt4Var.f;
+        if (kt4Var != null) {
+            kt4Var.a(nt4Var.e);
+        }
     }
 }

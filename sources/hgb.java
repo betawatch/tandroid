@@ -1,15 +1,34 @@
 // default package
 
-import android.content.Context;
+import android.content.DialogInterface;
 
-/* compiled from: r8-map-id-f62e236920763c998eb624a0ee24bec0d616b5d14d253ce5ce80e1d3a8d76c43 */
+/* compiled from: r8-map-id-a1fbd2bd6d1f506293aad2a8b3024b9d8b92e90e827b38a0958e3a1a37fff2c9 */
 /* loaded from: classes3.dex */
-public final class hgb extends w43 {
-    public final /* synthetic */ vgb G;
+public final /* synthetic */ class hgb implements DialogInterface.OnDismissListener {
+    public final /* synthetic */ byte a;
+    public final /* synthetic */ ohb b;
 
-    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
-    public hgb(vgb vgbVar, Context context, kgb kgbVar) {
-        super(context, kgbVar);
-        this.G = vgbVar;
+    public /* synthetic */ hgb(ohb ohbVar, byte b) {
+        this.a = b;
+        this.b = ohbVar;
+    }
+
+    @Override // android.content.DialogInterface.OnDismissListener
+    public final void onDismiss(DialogInterface dialogInterface) {
+        byte b = this.a;
+        ohb ohbVar = this.b;
+        switch (b) {
+            case 0:
+                ohbVar.Y0.x(3, false);
+                ohbVar.r0 = null;
+                break;
+            default:
+                dhb dhbVar = ohbVar.Y0;
+                if (dhbVar != null) {
+                    dhbVar.x(4, false);
+                    break;
+                }
+                break;
+        }
     }
 }

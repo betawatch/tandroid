@@ -1,36 +1,108 @@
 // default package
 
-/* compiled from: r8-map-id-f62e236920763c998eb624a0ee24bec0d616b5d14d253ce5ce80e1d3a8d76c43 */
-/* loaded from: classes2.dex */
-public final /* synthetic */ class rua implements Runnable {
-    public final /* synthetic */ byte a;
-    public final /* synthetic */ sua b;
-    public final /* synthetic */ int c;
+import android.graphics.Canvas;
+import android.graphics.ColorFilter;
+import android.graphics.Paint;
+import android.graphics.RectF;
+import android.graphics.drawable.Drawable;
+import android.text.TextPaint;
+import android.text.TextUtils;
 
-    public /* synthetic */ rua(sua suaVar, int i, byte b) {
-        this.a = b;
-        this.b = suaVar;
-        this.c = i;
+/* compiled from: r8-map-id-a1fbd2bd6d1f506293aad2a8b3024b9d8b92e90e827b38a0958e3a1a37fff2c9 */
+/* loaded from: classes2.dex */
+public final class rua extends Drawable implements Drawable.Callback {
+    public final tn a;
+    public final Paint b;
+
+    public rua() {
+        tn tnVar = new tn(false, true, true);
+        this.a = tnVar;
+        tnVar.setCallback(this);
+        tnVar.n(0.3f, 165L, j63.h);
+        tnVar.b = 1;
+        tnVar.x(ol.o());
+        tnVar.w(ol.M(10.0f));
+        Paint.Style style = Paint.Style.FILL_AND_STROKE;
+        TextPaint textPaint = tnVar.a;
+        textPaint.setStyle(style);
+        textPaint.setStrokeWidth(ol.O(0.6f));
+        Paint paint = new Paint(1);
+        this.b = paint;
+        paint.setStyle(Paint.Style.STROKE);
     }
 
-    @Override // java.lang.Runnable
-    public final void run() {
-        byte b = this.a;
-        byte b2 = 1;
-        int i = this.c;
-        sua suaVar = this.b;
-        switch (b) {
-            case 0:
-                suaVar.post(new rua(suaVar, i, b2));
-                break;
-            default:
-                if (i == suaVar.h) {
-                    suaVar.f = false;
-                    suaVar.d = true;
-                    suaVar.b();
-                    break;
-                }
-                break;
+    public static String a(float f) {
+        float round = Math.round(f * 10.0f) / 10.0f;
+        long j = (long) round;
+        return round == ((float) j) ? String.valueOf(j) : String.valueOf(round);
+    }
+
+    public final void b(boolean z, float f) {
+        String concat = a(f).concat("X");
+        tn tnVar = this.a;
+        if (z && TextUtils.equals(tnVar.i, concat)) {
+            return;
         }
+        tnVar.a();
+        tnVar.t(concat, z, true);
+        invalidateSelf();
+    }
+
+    @Override // android.graphics.drawable.Drawable
+    public final void draw(Canvas canvas) {
+        tn tnVar = this.a;
+        Paint paint = this.b;
+        if (paint != null) {
+            paint.setStrokeWidth(ol.O(1.6f));
+            RectF rectF = ol.P;
+            rectF.set(((ol.M(24.0f) - tnVar.c()) / 2.0f) - ol.O(3.0f), ol.O(0.2f) + ((ol.M(24.0f) - tnVar.e) / 2.0f), ol.O(3.0f) + ((tnVar.c() + ol.M(24.0f)) / 2.0f), (ol.M(24.0f) + tnVar.e) / 2.0f);
+            canvas.drawRoundRect(rectF, ol.O(3.0f), ol.O(3.0f), paint);
+        }
+        tnVar.a.setStrokeWidth(ol.O(0.3f));
+        tnVar.setBounds(0, (int) ((ol.M(24.0f) - tnVar.e) / 2.0f), ol.M(24.0f), (int) ((ol.M(24.0f) + tnVar.e) / 2.0f));
+        tnVar.draw(canvas);
+    }
+
+    @Override // android.graphics.drawable.Drawable
+    public final int getIntrinsicHeight() {
+        return ol.M(24.0f);
+    }
+
+    @Override // android.graphics.drawable.Drawable
+    public final int getIntrinsicWidth() {
+        return ol.M(24.0f);
+    }
+
+    @Override // android.graphics.drawable.Drawable
+    public final int getOpacity() {
+        return -2;
+    }
+
+    @Override // android.graphics.drawable.Drawable.Callback
+    public final void invalidateDrawable(Drawable drawable) {
+        invalidateSelf();
+    }
+
+    @Override // android.graphics.drawable.Drawable.Callback
+    public final void scheduleDrawable(Drawable drawable, Runnable runnable, long j) {
+        scheduleSelf(runnable, j);
+    }
+
+    @Override // android.graphics.drawable.Drawable
+    public final void setAlpha(int i) {
+        this.a.C = i;
+        Paint paint = this.b;
+        if (paint != null) {
+            paint.setAlpha(i);
+        }
+    }
+
+    @Override // android.graphics.drawable.Drawable.Callback
+    public final void unscheduleDrawable(Drawable drawable, Runnable runnable) {
+        unscheduleSelf(runnable);
+    }
+
+    @Override // android.graphics.drawable.Drawable
+    public final void setColorFilter(ColorFilter colorFilter) {
     }
 }

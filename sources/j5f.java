@@ -1,23 +1,25 @@
 // default package
 
-import java.util.concurrent.Executor;
+import android.os.Parcel;
+import android.os.RemoteException;
 
-/* compiled from: r8-map-id-f62e236920763c998eb624a0ee24bec0d616b5d14d253ce5ce80e1d3a8d76c43 */
+/* compiled from: r8-map-id-a1fbd2bd6d1f506293aad2a8b3024b9d8b92e90e827b38a0958e3a1a37fff2c9 */
 /* loaded from: classes.dex */
 public abstract class j5f {
-    public static vxd a(hjb hjbVar) {
-        qrd qrdVar = (qrd) vj7.c().a(qrd.class);
-        fxe fxeVar = (fxe) qrdVar.a.c(hjbVar);
-        Executor executor = (Executor) qrdVar.b.a.get();
-        apf b = ipf.b();
-        vxd vxdVar = new vxd(fxeVar, executor);
-        df4 df4Var = new df4();
-        df4Var.c = eff.b;
-        xhb xhbVar = new xhb((byte) 20, false);
-        xhbVar.c = hjbVar.a();
-        xhbVar.b = vff.b;
-        df4Var.d = new glf(xhbVar);
-        psb.c(1, new rd1(b, new px(df4Var, 1), yff.O4, b.c(), (byte) 5));
-        return vxdVar;
+    public static void a(bo5 bo5Var) {
+        if (bo5Var != null) {
+            try {
+                ao5 ao5Var = (ao5) bo5Var;
+                Parcel obtain = Parcel.obtain();
+                try {
+                    obtain.writeInterfaceToken("androidx.media3.session.IMediaController");
+                    obtain.writeInt(0);
+                    ao5Var.a.transact(3006, obtain, null, 1);
+                } finally {
+                    obtain.recycle();
+                }
+            } catch (RemoteException unused) {
+            }
+        }
     }
 }

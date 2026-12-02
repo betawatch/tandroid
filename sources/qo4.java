@@ -1,130 +1,372 @@
 // default package
 
+import android.animation.AnimatorSet;
+import android.animation.ValueAnimator;
+import android.app.Activity;
+import android.content.SharedPreferences;
+import android.graphics.Point;
+import android.graphics.RectF;
+import android.graphics.SurfaceTexture;
+import android.os.Build;
+import android.provider.Settings;
+import android.view.ScaleGestureDetector;
+import android.view.View;
+import android.view.WindowManager;
+import android.widget.ImageView;
+import org.telegram.messenger.a;
+import org.telegram.messenger.beta.R;
 import org.telegram.tgnet.TLObject;
 
-/* compiled from: r8-map-id-f62e236920763c998eb624a0ee24bec0d616b5d14d253ce5ce80e1d3a8d76c43 */
-/* loaded from: classes.dex */
-public final class qo4 implements lo4 {
-    public final /* synthetic */ sed a;
-    public final /* synthetic */ d93 b;
+/* compiled from: r8-map-id-a1fbd2bd6d1f506293aad2a8b3024b9d8b92e90e827b38a0958e3a1a37fff2c9 */
+/* loaded from: classes3.dex */
+public final class qo4 {
+    public static final rra W = new rra(new el4((byte) 8), new el4((byte) 9));
+    public static final rra X = new rra(new el4((byte) 10), new el4((byte) 11));
+    public int A;
+    public int B;
+    public float E;
+    public float F;
+    public nva G;
+    public nva H;
+    public n4a J;
+    public boolean K;
+    public float L;
+    public float M;
+    public boolean N;
+    public boolean O;
+    public boolean P;
+    public AnimatorSet Q;
+    public boolean R;
+    public final sj8 a;
+    public final oj8 b;
+    public final Activity c;
+    public final boolean d;
+    public WindowManager e;
+    public boolean g;
+    public boolean h;
+    public boolean i;
+    public po4 j;
+    public io4 k;
+    public tj8 l;
+    public View m;
+    public ImageView n;
+    public io4 o;
+    public ImageView p;
+    public oo4 q;
+    public no4 r;
+    public ScaleGestureDetector s;
+    public co4 t;
+    public boolean u;
+    public boolean v;
+    public View w;
+    public boolean x;
+    public ValueAnimator y;
+    public boolean z;
+    public final WindowManager.LayoutParams f = new WindowManager.LayoutParams();
+    public float C = 1.0f;
+    public float D = 1.4f;
+    public final tkc I = new tkc(false);
+    public final float[] S = new float[2];
+    public final go4 T = new go4(this, 2);
+    public final jo4 U = new jo4(this, 0 == true ? 1 : 0);
+    public final jo4 V = new jo4(this, 1);
 
-    public qo4(sed sedVar, d93 d93Var) {
-        this.a = sedVar;
-        this.b = d93Var;
+    /* JADX WARN: Multi-variable type inference failed */
+    public qo4(sj8 sj8Var, Activity activity) {
+        this.a = sj8Var;
+        oj8 oj8Var = sj8Var.a;
+        this.b = oj8Var;
+        this.c = activity;
+        this.d = oj8Var.P() == 1;
     }
 
-    /* JADX WARN: Can't wrap try/catch for region: R(9:0|1|(5:(2:3|(9:5|6|7|(1:(1:(1:(5:12|13|14|15|16)(2:22|23))(2:24|25))(2:26|27))(2:38|39)|28|30|31|(3:33|15|16)|34))|30|31|(0)|34)|45|6|7|(0)(0)|28|(1:(0))) */
-    /* JADX WARN: Code restructure failed: missing block: B:40:0x005b, code lost:
-    
-        if (r10.k(r9, r0) != r6) goto L27;
-     */
-    /* JADX WARN: Code restructure failed: missing block: B:41:0x0081, code lost:
-    
-        r9 = move-exception;
-     */
-    /* JADX WARN: Code restructure failed: missing block: B:42:0x0082, code lost:
-    
-        r10 = new mwb(r9);
-        r9 = r8.b;
-        r0.d = r9;
-        r0.e = null;
-        r0.b = 2;
-     */
-    /* JADX WARN: Code restructure failed: missing block: B:43:0x0096, code lost:
-    
-        if (lse.a(r10, r9, r9, r0) == r6) goto L40;
-     */
-    /* JADX WARN: Code restructure failed: missing block: B:44:?, code lost:
-    
-        throw r9;
-     */
-    /* JADX WARN: Removed duplicated region for block: B:33:0x0074  */
-    /* JADX WARN: Removed duplicated region for block: B:38:0x004c  */
-    /* JADX WARN: Removed duplicated region for block: B:9:0x0024  */
-    @Override // lo4
-    /*
-        Code decompiled incorrectly, please refer to instructions dump.
-    */
-    public final Object k(mo4 mo4Var, dy2 dy2Var) {
-        po4 po4Var;
-        int i;
-        zy2 zy2Var;
-        ax9 ax9Var;
-        ax9 ax9Var2;
-        d93 d93Var;
+    public static float e(float f, float f2) {
+        return zze.a(f, n(), (ol.q.y - f2) - n());
+    }
+
+    public static int j(float f) {
+        Point point = ol.q;
+        return (int) (Math.min(point.x, point.y) * (f >= 1.0f ? 0.35f : 0.6f));
+    }
+
+    public static void k(RectF rectF, int i, int i2) {
+        float f = (i <= 0 || i2 <= 0) ? 0.5625f : i2 / i;
+        SharedPreferences sharedPreferences = (SharedPreferences) zo3.F(false).b;
+        float f2 = sharedPreferences.getFloat("scale_factor", 1.0f);
+        float j = j(f) * f2;
+        float j2 = ((int) (j(f) * f)) * f2;
+        float f3 = sharedPreferences.getFloat("x", -1.0f);
+        float f4 = sharedPreferences.getFloat("y", -1.0f);
+        float p = f3 != -1.0f ? p(f3, j) : (ol.q.x - j) - n();
+        float e = (f4 != -1.0f ? e(f4, j2) : n()) + ol.m;
+        rectF.set(p, e, j + p, j2 + e);
+    }
+
+    public static float n() {
+        return ol.M(16.0f);
+    }
+
+    public static float p(float f, float f2) {
+        float f3 = (f2 / 2.0f) + f;
+        int i = ol.q.x;
+        return f3 >= ((float) i) / 2.0f ? (i - f2) - n() : n();
+    }
+
+    public final void a() {
+        if (this.h) {
+            return;
+        }
+        boolean z = !this.d && this.b.B() && Settings.canDrawOverlays(this.c);
+        this.g = z;
+        this.e = (WindowManager) (z ? a.b : this.c).getSystemService("window");
+        WindowManager.LayoutParams layoutParams = this.f;
+        layoutParams.token = null;
+        layoutParams.gravity = 51;
+        layoutParams.format = -3;
+        if (this.g) {
+            layoutParams.type = Build.VERSION.SDK_INT >= 26 ? 2038 : 2002;
+        } else {
+            layoutParams.type = 2;
+        }
+        boolean u = this.b.u();
+        this.i = u;
+        WindowManager.LayoutParams layoutParams2 = this.f;
+        layoutParams2.flags = 520;
+        if (u) {
+            layoutParams2.flags = 8712;
+        }
+        layoutParams2.dimAmount = 0.0f;
+        layoutParams2.width = this.A;
+        layoutParams2.height = this.B;
+        layoutParams2.x = (int) this.E;
+        layoutParams2.y = (int) this.F;
         try {
-            if (dy2Var instanceof po4) {
-                po4Var = (po4) dy2Var;
-                int i2 = po4Var.b;
-                if ((i2 & TLObject.FLAG_31) != 0) {
-                    po4Var.b = i2 - TLObject.FLAG_31;
-                    Object obj = po4Var.a;
-                    i = po4Var.b;
-                    zy2Var = zy2.a;
-                    if (i != 0) {
-                        m3f.b(obj);
-                        sed sedVar = this.a;
-                        po4Var.d = this;
-                        po4Var.e = mo4Var;
-                        po4Var.b = 1;
-                    } else {
-                        if (i != 1) {
-                            if (i == 2) {
-                                Throwable th = (Throwable) po4Var.d;
-                                m3f.b(obj);
-                                throw th;
-                            }
-                            if (i != 3) {
-                                rmb.g("call to 'resume' before 'invoke' with coroutine");
-                                return null;
-                            }
-                            ax9Var2 = (ax9) po4Var.d;
-                            try {
-                                m3f.b(obj);
-                                ax9Var2.releaseIntercepted();
-                                return lec.a;
-                            } catch (Throwable th2) {
-                                th = th2;
-                                ax9Var2.releaseIntercepted();
-                                throw th;
-                            }
-                        }
-                        mo4Var = po4Var.e;
-                        this = (qo4) po4Var.d;
-                        m3f.b(obj);
-                    }
-                    ax9Var = new ax9(mo4Var, po4Var.getContext());
-                    d93Var = this.b;
-                    po4Var.d = ax9Var;
-                    po4Var.e = null;
-                    po4Var.b = 3;
-                    if (d93Var.a(ax9Var, null, po4Var) != zy2Var) {
-                        ax9Var2 = ax9Var;
-                        ax9Var2.releaseIntercepted();
-                        return lec.a;
-                    }
-                    return zy2Var;
+            ol.t3(this.e, this.j, layoutParams2);
+            this.e.addView(this.j, this.f);
+            this.h = true;
+            ee3.e("floating window added, overlay=" + this.g);
+        } catch (Exception e) {
+            ve4.g(e, true);
+        }
+    }
+
+    public final boolean b() {
+        return (this.N || this.K || this.u || this.s.isInProgress() || !this.R) ? false : true;
+    }
+
+    public final boolean c() {
+        oj8 oj8Var = this.b;
+        if (oj8Var.B0()) {
+            return oj8Var.k() != -9223372036854775807L && oj8Var.getDuration() >= 15000;
+        }
+        return false;
+    }
+
+    public final void d() {
+        ValueAnimator valueAnimator = this.y;
+        if (valueAnimator != null) {
+            valueAnimator.cancel();
+        }
+        if (this.z) {
+            ol.r(this.V);
+            this.z = false;
+        }
+        ol.r(this.U);
+        ol.r(this.T);
+        no4 no4Var = this.r;
+        if (no4Var != null) {
+            no4Var.removeCallbacks(no4Var.b);
+        }
+        this.R = false;
+        this.u = false;
+        this.w = null;
+        this.b.R();
+    }
+
+    public final void f(v58 v58Var) {
+        m();
+        tj8 tj8Var = this.l;
+        this.l = null;
+        if (tj8Var != null) {
+            ol.C2(tj8Var);
+        }
+        View view = this.m;
+        if (view != null) {
+            ol.C2(view);
+            this.m = null;
+        }
+        v58Var.run();
+        if (tj8Var != null) {
+            SurfaceTexture surfaceTexture = tj8Var.a;
+            tj8Var.a = null;
+            if (surfaceTexture != null) {
+                surfaceTexture.release();
+            }
+        }
+    }
+
+    public final void g(RectF rectF) {
+        po4 po4Var = this.j;
+        if (po4Var == null || !po4Var.isAttachedToWindow()) {
+            float f = this.E;
+            float f2 = this.F + ol.m;
+            rectF.set(f, f2, this.A + f, this.B + f2);
+        } else {
+            int[] iArr = new int[2];
+            this.j.getLocationOnScreen(iArr);
+            rectF.set(iArr[0], iArr[1], r1 + this.A, r0 + this.B);
+        }
+    }
+
+    public final float h() {
+        return Math.max(Math.max(0.0f, -this.E), (this.E + this.A) - ol.q.x);
+    }
+
+    public final int i() {
+        oj8 oj8Var = this.b;
+        int S = oj8Var.S();
+        int o0 = oj8Var.o0();
+        return j((S <= 0 || o0 <= 0) ? 0.5625f : o0 / S);
+    }
+
+    public final void l() {
+        if (this.b.g()) {
+            this.K = false;
+        }
+        u();
+        s();
+        t();
+        no4 no4Var = this.r;
+        if (no4Var != null) {
+            no4Var.invalidate();
+        }
+    }
+
+    public final void m() {
+        if (this.h) {
+            this.h = false;
+            try {
+                this.e.removeViewImmediate(this.j);
+            } catch (Exception e) {
+                ve4.g(e, true);
+            }
+        }
+    }
+
+    public final void o() {
+        this.O = true;
+        d();
+        this.G.d();
+        this.H.d();
+        float f = this.E;
+        int i = this.A;
+        float f2 = (i / 2.0f) + f;
+        float f3 = ol.q.x;
+        if (f2 < f3 / 2.0f) {
+            f3 = -i;
+        }
+        ValueAnimator ofFloat = ValueAnimator.ofFloat(f, f3);
+        ofFloat.addUpdateListener(new rn1(this, this.j.getAlpha(), (byte) 5));
+        ofFloat.addListener(new ko4(this, (byte) 0));
+        ofFloat.setDuration(150L);
+        ofFloat.setInterpolator(j63.f);
+        ofFloat.start();
+    }
+
+    public final void q(boolean z) {
+        if (this.o == null) {
+            return;
+        }
+        float f = 1.0f;
+        float f2 = 0.0f;
+        if (!z) {
+            f2 = 1.0f;
+            f = 0.0f;
+        }
+        ValueAnimator duration = ValueAnimator.ofFloat(f2, f).setDuration(200L);
+        this.y = duration;
+        duration.setInterpolator(j63.f);
+        this.y.addUpdateListener(new yh4((Object) this, (byte) 6));
+        this.y.addListener(new ko4(this, (byte) 1));
+        this.y.start();
+    }
+
+    public final void r() {
+        oj8 oj8Var = this.b;
+        if (oj8Var.g()) {
+            oj8Var.b();
+        } else {
+            if (this.K) {
+                oj8Var.d(0L);
+                this.K = false;
+            }
+            oj8Var.j();
+        }
+        l();
+        this.a.b.d();
+    }
+
+    public final void s() {
+        if (this.p == null) {
+            return;
+        }
+        jo4 jo4Var = this.U;
+        ol.r(jo4Var);
+        if (this.b.g()) {
+            this.p.setImageResource(R.drawable.pip_pause_large);
+            ol.e3(jo4Var, 500L);
+            return;
+        }
+        boolean z = this.K;
+        ImageView imageView = this.p;
+        if (z) {
+            imageView.setImageResource(R.drawable.pip_replay_large);
+        } else {
+            imageView.setImageResource(R.drawable.pip_play_large);
+        }
+    }
+
+    public final void t() {
+        if (this.q == null || this.K) {
+            return;
+        }
+        oj8 oj8Var = this.b;
+        long duration = oj8Var.getDuration();
+        if (duration > 0) {
+            this.L = oj8Var.k() / duration;
+        }
+        this.M = Math.max(this.M, oj8Var.q0());
+        this.q.invalidate();
+    }
+
+    public final void u() {
+        if (this.h) {
+            boolean u = this.b.u();
+            boolean z = this.i;
+            if (u != z) {
+                this.i = !z;
+                WindowManager.LayoutParams layoutParams = this.f;
+                if (z) {
+                    layoutParams.flags &= -8193;
+                } else {
+                    layoutParams.flags |= TLObject.FLAG_13;
+                }
+                v();
+            }
+        }
+    }
+
+    public final void v() {
+        if (this.h) {
+            try {
+                this.e.updateViewLayout(this.j, this.f);
+            } catch (IllegalArgumentException unused) {
+                nva nvaVar = this.G;
+                if (nvaVar != null) {
+                    nvaVar.d();
+                    this.H.d();
                 }
             }
-            d93Var = this.b;
-            po4Var.d = ax9Var;
-            po4Var.e = null;
-            po4Var.b = 3;
-            if (d93Var.a(ax9Var, null, po4Var) != zy2Var) {
-            }
-            return zy2Var;
-        } catch (Throwable th3) {
-            th = th3;
-            ax9Var2 = ax9Var;
-            ax9Var2.releaseIntercepted();
-            throw th;
         }
-        po4Var = new po4(this, dy2Var);
-        Object obj2 = po4Var.a;
-        i = po4Var.b;
-        zy2Var = zy2.a;
-        if (i != 0) {
-        }
-        ax9Var = new ax9(mo4Var, po4Var.getContext());
     }
 }

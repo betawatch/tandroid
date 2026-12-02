@@ -1,20 +1,58 @@
 // default package
 
-/* compiled from: r8-map-id-f62e236920763c998eb624a0ee24bec0d616b5d14d253ce5ce80e1d3a8d76c43 */
-/* loaded from: classes.dex */
-public final class by2 implements yy2 {
-    public final qy2 a;
+import android.app.Activity;
+import android.view.View;
+import org.telegram.ui.LaunchActivity;
+import org.telegram.ui.PremiumPreviewFragment;
 
-    public by2(qy2 qy2Var) {
-        this.a = qy2Var;
+/* compiled from: r8-map-id-a1fbd2bd6d1f506293aad2a8b3024b9d8b92e90e827b38a0958e3a1a37fff2c9 */
+/* loaded from: classes2.dex */
+public final /* synthetic */ class by2 implements View.OnClickListener {
+    public final /* synthetic */ byte a;
+    public final /* synthetic */ oy2 b;
+
+    public /* synthetic */ by2(oy2 oy2Var, byte b) {
+        this.a = b;
+        this.b = oy2Var;
     }
 
-    @Override // yy2
-    public final qy2 c() {
-        return this.a;
-    }
-
-    public final String toString() {
-        return "CoroutineScope(coroutineContext=" + this.a + ')';
+    @Override // android.view.View.OnClickListener
+    public final void onClick(View view) {
+        byte b = this.a;
+        oy2 oy2Var = this.b;
+        switch (b) {
+            case 0:
+                oy2Var.K = false;
+                oy2Var.z.invalidate();
+                oy2Var.b();
+                break;
+            case 1:
+                Activity activity = oy2Var.w;
+                if (activity instanceof LaunchActivity) {
+                    LaunchActivity launchActivity = (LaunchActivity) activity;
+                    if (launchActivity.N() != null && launchActivity.N().getLastFragment() != null) {
+                        launchActivity.N().getLastFragment().dismissCurrentDialog();
+                    }
+                    launchActivity.t0(new PremiumPreviewFragment(0, PremiumPreviewFragment.p0(5)));
+                }
+                oy2Var.K = false;
+                oy2Var.z.invalidate();
+                oy2Var.b();
+                break;
+            case 2:
+                my2 my2Var = oy2Var.l;
+                if (my2Var != null) {
+                    my2Var.N();
+                }
+                oy2Var.d();
+                break;
+            default:
+                my2 my2Var2 = oy2Var.l;
+                if (my2Var2 != null) {
+                    my2Var2.p();
+                }
+                oy2Var.d();
+                break;
+        }
     }
 }

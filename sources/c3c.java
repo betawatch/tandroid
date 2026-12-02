@@ -1,49 +1,34 @@
 // default package
 
-import android.app.Activity;
-import android.text.TextUtils;
-import android.view.View;
-import org.telegram.tgnet.TLRPC;
-import org.telegram.tgnet.tl.TL_stars;
-import org.telegram.ui.ActionBar.e;
+import androidx.appcompat.widget.Toolbar;
 
-/* compiled from: r8-map-id-f62e236920763c998eb624a0ee24bec0d616b5d14d253ce5ce80e1d3a8d76c43 */
-/* loaded from: classes2.dex */
-public final class c3c extends i6a {
-    public boolean f2;
-    public final /* synthetic */ d3c g2;
+/* compiled from: r8-map-id-a1fbd2bd6d1f506293aad2a8b3024b9d8b92e90e827b38a0958e3a1a37fff2c9 */
+/* loaded from: classes.dex */
+public final /* synthetic */ class c3c implements Runnable {
+    public final /* synthetic */ byte a;
+    public final /* synthetic */ Toolbar b;
 
-    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
-    public c3c(d3c d3cVar, d3c d3cVar2, Activity activity) {
-        super(d3cVar2, activity, false, null, 3, null);
-        this.g2 = d3cVar;
-        this.f2 = true;
+    public /* synthetic */ c3c(Toolbar toolbar, byte b) {
+        this.a = b;
+        this.b = toolbar;
     }
 
-    @Override // i6a
-    public final void o(View view, Long l, TLRPC.Document document, TL_stars.TL_starGiftUnique tL_starGiftUnique, Integer num) {
-        int i;
-        int i2;
-        d3c d3cVar = this.g2;
-        i = ((e) d3cVar).currentAccount;
-        boolean z = false;
-        if (!TextUtils.isEmpty(dgc.h(i).f0)) {
-            nv6 mediaDataController = d3cVar.getMediaDataController();
-            i2 = ((e) d3cVar).currentAccount;
-            TLRPC.TL_messages_stickerSet o0 = mediaDataController.o0(dgc.h(i2).f0);
-            if ((o0 == null ? 0L : o0.set.id) == nv6.r0(document)) {
-                z = true;
-            }
-        }
-        d3cVar.g0(l, z);
-    }
-
-    @Override // i6a, android.widget.FrameLayout, android.view.ViewGroup, android.view.View
-    public final void onLayout(boolean z, int i, int i2, int i3, int i4) {
-        super.onLayout(z, i, i2, i3, i4);
-        if (this.f2) {
-            this.f2 = false;
-            this.g2.f.r(null);
+    @Override // java.lang.Runnable
+    public final void run() {
+        byte b = this.a;
+        Toolbar toolbar = this.b;
+        switch (b) {
+            case 0:
+                e3c e3cVar = toolbar.f0;
+                h67 h67Var = e3cVar == null ? null : e3cVar.b;
+                if (h67Var != null) {
+                    h67Var.collapseActionView();
+                    break;
+                }
+                break;
+            default:
+                toolbar.m();
+                break;
         }
     }
 }

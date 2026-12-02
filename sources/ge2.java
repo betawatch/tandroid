@@ -1,90 +1,145 @@
 // default package
 
-import android.content.Context;
-import android.view.View;
-import android.view.ViewGroup;
-import android.widget.FrameLayout;
+import android.os.SystemClock;
+import java.util.ArrayList;
+import org.telegram.tgnet.RequestDelegate;
+import org.telegram.tgnet.TLObject;
 import org.telegram.tgnet.TLRPC;
-import org.telegram.ui.ActionBar.e;
+import org.telegram.tgnet.tl.TL_phone;
 
-/* compiled from: r8-map-id-f62e236920763c998eb624a0ee24bec0d616b5d14d253ce5ce80e1d3a8d76c43 */
-/* loaded from: classes2.dex */
-public final class ge2 extends cc9 {
-    public final /* synthetic */ Context c;
-    public final /* synthetic */ he2 d;
+/* compiled from: r8-map-id-a1fbd2bd6d1f506293aad2a8b3024b9d8b92e90e827b38a0958e3a1a37fff2c9 */
+/* loaded from: classes.dex */
+public final /* synthetic */ class ge2 implements RequestDelegate {
+    public final /* synthetic */ byte a;
+    public final /* synthetic */ le2 b;
 
-    public ge2(he2 he2Var, Context context) {
-        this.d = he2Var;
-        this.c = context;
+    public /* synthetic */ ge2(le2 le2Var, byte b) {
+        this.a = b;
+        this.b = le2Var;
     }
 
-    @Override // cc9
-    public final int b() {
-        he2 he2Var = this.d;
-        return (!he2Var.d.isEmpty() ? he2Var.n.size() + 1 : 0) + 2;
-    }
-
-    @Override // cc9
-    public final int d(int i) {
-        if (i == 0) {
-            return 3;
-        }
-        if (i == 1) {
-            return 0;
-        }
-        return i == 2 ? 1 : 2;
-    }
-
-    @Override // cc9
-    public final void t(zc9 zc9Var, int i) {
-        int i2;
-        View view = zc9Var.a;
-        int d = d(i);
-        he2 he2Var = this.d;
-        if (d != 0) {
-            if (d == 1) {
-                ((li5) view).setText(ue6.M0(2131747536, null));
-                return;
-            } else {
-                if (d == 2) {
-                    TLRPC.TL_availableReaction tL_availableReaction = (TLRPC.TL_availableReaction) he2Var.n.get(i - 3);
-                    boolean contains = he2Var.d.contains(tL_availableReaction.reaction);
-                    i2 = ((e) he2Var).currentAccount;
-                    ((hb0) view).a(tL_availableReaction, contains, i2);
-                    return;
+    @Override // org.telegram.tgnet.RequestDelegate
+    public final void run(final TLObject tLObject, TLRPC.TL_error tL_error) {
+        byte b = this.a;
+        final byte b2 = 0;
+        final le2 le2Var = this.b;
+        switch (b) {
+            case 0:
+                ol.d3(new Runnable() { // from class: he2
+                    @Override // java.lang.Runnable
+                    public final void run() {
+                        byte b3 = b2;
+                        TLObject tLObject2 = tLObject;
+                        switch (b3) {
+                            case 0:
+                                long elapsedRealtime = SystemClock.elapsedRealtime();
+                                le2 le2Var2 = le2Var;
+                                le2Var2.N = elapsedRealtime;
+                                le2Var2.O = false;
+                                if (tLObject2 != null) {
+                                    TL_phone.groupParticipants groupparticipants = (TL_phone.groupParticipants) tLObject2;
+                                    zg7.s1(le2Var2.C.a).i4(groupparticipants.users, false);
+                                    zg7.s1(le2Var2.C.a).b4(groupparticipants.chats, false);
+                                    TLRPC.GroupCall groupCall = le2Var2.b;
+                                    int i = groupCall.participants_count;
+                                    int i2 = groupparticipants.count;
+                                    if (i != i2) {
+                                        groupCall.participants_count = i2;
+                                        if (d21.a) {
+                                            z00.q(le2Var2.b.participants_count, new StringBuilder("new participants reload count "));
+                                        }
+                                        es7.f(le2Var2.C.a).k(es7.v2, Long.valueOf(le2Var2.c), Long.valueOf(le2Var2.b.id), Boolean.FALSE);
+                                        break;
+                                    }
+                                }
+                                break;
+                            default:
+                                boolean z = tLObject2 instanceof TL_phone.groupCall;
+                                le2 le2Var3 = le2Var;
+                                if (!z) {
+                                    le2Var3.getClass();
+                                    break;
+                                } else {
+                                    TL_phone.groupCall groupcall = (TL_phone.groupCall) tLObject2;
+                                    le2Var3.b = groupcall.call;
+                                    zg7.s1(le2Var3.C.a).i4(groupcall.users, false);
+                                    zg7.s1(le2Var3.C.a).b4(groupcall.chats, false);
+                                    ArrayList<TLRPC.GroupCallParticipant> arrayList = groupcall.participants;
+                                    String str = groupcall.participants_next_offset;
+                                    TLRPC.GroupCall groupCall2 = groupcall.call;
+                                    le2Var3.n(arrayList, true, "", str, groupCall2.version, groupCall2.participants_count);
+                                    break;
+                                }
+                        }
+                    }
+                });
+                break;
+            case 1:
+                le2Var.getClass();
+                if (tLObject != null) {
+                    zg7.s1(le2Var.C.a).X3((TLRPC.Updates) tLObject, false);
+                    break;
                 }
-                return;
-            }
+                break;
+            case 2:
+                le2Var.getClass();
+                if (tLObject != null) {
+                    zg7.s1(le2Var.C.a).X3((TLRPC.Updates) tLObject, false);
+                    break;
+                }
+                break;
+            default:
+                le2Var.getClass();
+                final byte b3 = 1;
+                ol.d3(new Runnable() { // from class: he2
+                    @Override // java.lang.Runnable
+                    public final void run() {
+                        byte b32 = b3;
+                        TLObject tLObject2 = tLObject;
+                        switch (b32) {
+                            case 0:
+                                long elapsedRealtime = SystemClock.elapsedRealtime();
+                                le2 le2Var2 = le2Var;
+                                le2Var2.N = elapsedRealtime;
+                                le2Var2.O = false;
+                                if (tLObject2 != null) {
+                                    TL_phone.groupParticipants groupparticipants = (TL_phone.groupParticipants) tLObject2;
+                                    zg7.s1(le2Var2.C.a).i4(groupparticipants.users, false);
+                                    zg7.s1(le2Var2.C.a).b4(groupparticipants.chats, false);
+                                    TLRPC.GroupCall groupCall = le2Var2.b;
+                                    int i = groupCall.participants_count;
+                                    int i2 = groupparticipants.count;
+                                    if (i != i2) {
+                                        groupCall.participants_count = i2;
+                                        if (d21.a) {
+                                            z00.q(le2Var2.b.participants_count, new StringBuilder("new participants reload count "));
+                                        }
+                                        es7.f(le2Var2.C.a).k(es7.v2, Long.valueOf(le2Var2.c), Long.valueOf(le2Var2.b.id), Boolean.FALSE);
+                                        break;
+                                    }
+                                }
+                                break;
+                            default:
+                                boolean z = tLObject2 instanceof TL_phone.groupCall;
+                                le2 le2Var3 = le2Var;
+                                if (!z) {
+                                    le2Var3.getClass();
+                                    break;
+                                } else {
+                                    TL_phone.groupCall groupcall = (TL_phone.groupCall) tLObject2;
+                                    le2Var3.b = groupcall.call;
+                                    zg7.s1(le2Var3.C.a).i4(groupcall.users, false);
+                                    zg7.s1(le2Var3.C.a).b4(groupcall.chats, false);
+                                    ArrayList<TLRPC.GroupCallParticipant> arrayList = groupcall.participants;
+                                    String str = groupcall.participants_next_offset;
+                                    TLRPC.GroupCall groupCall2 = groupcall.call;
+                                    le2Var3.n(arrayList, true, "", str, groupCall2.version, groupCall2.participants_count);
+                                    break;
+                                }
+                        }
+                    }
+                });
+                break;
         }
-        nqb nqbVar = (nqb) view;
-        cub.X(nqbVar.getTextView(), etb.B6, null);
-        int i3 = he2Var.s;
-        if (i3 == 1) {
-            nqbVar.setText(ue6.M0(2131751104, null));
-        } else if (i3 == 0) {
-            nqbVar.setText(ue6.M0(2131751116, null));
-        } else if (i3 == 2) {
-            nqbVar.setText(ue6.M0(2131751386, null));
-        }
-    }
-
-    @Override // cc9
-    public final zc9 x(ViewGroup viewGroup, int i) {
-        Context context = this.c;
-        if (i == 0) {
-            return new eb9(new nqb(context));
-        }
-        if (i == 1) {
-            return new eb9(new li5(context, 23));
-        }
-        if (i != 3) {
-            return new eb9(new hb0(context, false, false));
-        }
-        FrameLayout frameLayout = new FrameLayout(context);
-        he2 he2Var = this.d;
-        gl.C2(he2Var.r);
-        frameLayout.addView(he2Var.r);
-        frameLayout.setLayoutParams(new lc9(-1, -2));
-        return new eb9(frameLayout);
     }
 }

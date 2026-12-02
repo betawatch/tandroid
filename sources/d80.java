@@ -1,21 +1,17 @@
 // default package
 
-/* compiled from: r8-map-id-f62e236920763c998eb624a0ee24bec0d616b5d14d253ce5ce80e1d3a8d76c43 */
+/* compiled from: r8-map-id-a1fbd2bd6d1f506293aad2a8b3024b9d8b92e90e827b38a0958e3a1a37fff2c9 */
 /* loaded from: classes.dex */
-public final class d80 implements hv7 {
+public final class d80 implements xv7 {
     public static final d80 a = new d80();
-    public static final pc4 b = pc4.c("processName");
-    public static final pc4 c = pc4.c("pid");
-    public static final pc4 d = pc4.c("importance");
-    public static final pc4 e = pc4.c("defaultProcess");
+    public static final ld4 b = new ld4("logSource", z00.n(z00.m(x19.class, new iy(1))));
+    public static final ld4 c = new ld4("logEventDropped", z00.n(z00.m(x19.class, new iy(2))));
 
-    @Override // t44
+    @Override // o54
     public final void a(Object obj, Object obj2) {
-        ft8 ft8Var = (ft8) obj;
-        iv7 iv7Var = (iv7) obj2;
-        iv7Var.a(b, ft8Var.a);
-        iv7Var.e(c, ft8Var.b);
-        iv7Var.e(d, ft8Var.c);
-        iv7Var.d(e, ft8Var.d);
+        gi6 gi6Var = (gi6) obj;
+        yv7 yv7Var = (yv7) obj2;
+        yv7Var.a(b, gi6Var.a);
+        yv7Var.a(c, gi6Var.b);
     }
 }

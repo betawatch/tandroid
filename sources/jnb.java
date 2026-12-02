@@ -1,53 +1,86 @@
 // default package
 
-import android.content.Context;
-import android.graphics.Canvas;
-import android.graphics.Paint;
-import android.graphics.Path;
-import android.graphics.RectF;
-import android.widget.TableLayout;
-import android.widget.TextView;
+import org.telegram.tgnet.InputSerializedData;
+import org.telegram.tgnet.TLObject;
+import org.telegram.tgnet.TLRPC;
+import org.telegram.tgnet.Vector;
+import org.telegram.tgnet.tl.TL_stars;
+import org.telegram.tgnet.tl.TL_stats;
+import org.telegram.tgnet.tl.TL_stories;
+import org.telegram.tgnet.tl.TL_toncenter;
 
-/* compiled from: r8-map-id-f62e236920763c998eb624a0ee24bec0d616b5d14d253ce5ce80e1d3a8d76c43 */
+/* compiled from: r8-map-id-a1fbd2bd6d1f506293aad2a8b3024b9d8b92e90e827b38a0958e3a1a37fff2c9 */
 /* loaded from: classes2.dex */
-public final class jnb extends TableLayout {
-    public final /* synthetic */ atb a;
-    public final /* synthetic */ lnb b;
+public final /* synthetic */ class jnb implements Vector.TLDeserializer {
+    public final /* synthetic */ byte a;
 
-    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
-    public jnb(lnb lnbVar, Context context, atb atbVar) {
-        super(context);
-        this.b = lnbVar;
-        this.a = atbVar;
+    public /* synthetic */ jnb(byte b) {
+        this.a = b;
     }
 
-    @Override // android.view.ViewGroup, android.view.View
-    public final void dispatchDraw(Canvas canvas) {
-        Path path;
-        Path path2;
-        Path path3;
-        lnb lnbVar = this.b;
-        RectF rectF = lnbVar.w;
-        rectF.set(0.0f, 0.0f, getWidth(), getHeight());
-        path = lnbVar.s;
-        path.rewind();
-        path2 = lnbVar.s;
-        path2.addRoundRect(rectF, gl.M(6.0f), gl.M(6.0f), Path.Direction.CW);
-        super.dispatchDraw(canvas);
-        Paint paint = lnbVar.r;
-        paint.setColor(yn2.f(0.1f, etb.v0(etb.d7, this.a), -1));
-        paint.setStrokeWidth(gl.M(1.0f));
-        float height = getHeight() / (lnbVar.E.getVisibility() == 0 ? 5.0f : 4.0f);
-        for (int i = 1; i <= 4; i++) {
-            float f = height * i;
-            canvas.drawLine(0.0f, f, getWidth(), f, paint);
+    @Override // org.telegram.tgnet.Vector.TLDeserializer
+    public final TLObject deserialize(InputSerializedData inputSerializedData, int i, boolean z) {
+        switch (this.a) {
+            case 0:
+                return TL_stars.TL_starGiftCollection.TLdeserialize(inputSerializedData, i, z);
+            case 1:
+                return TL_stars.StarGiftAttribute.TLdeserialize(inputSerializedData, i, z);
+            case 2:
+                return TL_stars.StarsAmount.TLdeserialize(inputSerializedData, i, z);
+            case 3:
+                return TL_stars.StarGift.TLdeserialize(inputSerializedData, i, z);
+            case 4:
+                return TL_stars.TL_starsGiveawayWinnersOption.TLdeserialize(inputSerializedData, i, z);
+            case 5:
+                return TLRPC.MessageMedia.TLdeserialize(inputSerializedData, i, z);
+            case 6:
+                return TL_stars.starGiftAttributeCounter.TLdeserialize(inputSerializedData, i, z);
+            case 7:
+                return TL_stars.StarGiftUpgradePrice.TLdeserialize(inputSerializedData, i, z);
+            case 8:
+                return TL_stats.BroadcastRevenueTransaction.TLdeserialize(inputSerializedData, i, z);
+            case 9:
+                return TL_stats.PostInteractionCounters.TLdeserialize(inputSerializedData, i, z);
+            case 10:
+                return TL_stats.TL_statsGroupTopPoster.TLdeserialize(inputSerializedData, i, z);
+            case 11:
+                return TL_stats.TL_statsGroupTopAdmin.TLdeserialize(inputSerializedData, i, z);
+            case 12:
+                return TL_stats.TL_statsGroupTopInviter.TLdeserialize(inputSerializedData, i, z);
+            case 13:
+                return TL_stats.PublicForward.TLdeserialize(inputSerializedData, i, z);
+            case 14:
+                return TL_stories.TL_storyAlbum.TLdeserialize(inputSerializedData, i, z);
+            case 15:
+                return TL_stories.TL_foundStory.TLdeserialize(inputSerializedData, i, z);
+            case 16:
+                return TL_stories.StoryItem.TLdeserialize(inputSerializedData, i, z);
+            case 17:
+                return TL_stories.Boost.TLdeserialize(inputSerializedData, i, z);
+            case 18:
+                return TL_stories.PrepaidGiveaway.TLdeserialize(inputSerializedData, i, z);
+            case 19:
+                return TL_stories.TL_myBoost.TLdeserialize(inputSerializedData, i, z);
+            case 20:
+                return TL_stories.PeerStories.TLdeserialize(inputSerializedData, i, z);
+            case 21:
+                return TLRPC.TL_recentStory.TLdeserialize(inputSerializedData, i, z);
+            case 22:
+                return TL_stories.StoryViews.TLdeserialize(inputSerializedData, i, z);
+            case 23:
+                return TL_stories.MediaArea.TLdeserialize(inputSerializedData, i, z);
+            case 24:
+                return TL_stories.StoryReaction.TLdeserialize(inputSerializedData, i, z);
+            case 25:
+                return TL_stories.StoryView.TLdeserialize(inputSerializedData, i, z);
+            case 26:
+                return TL_toncenter.onrampProviderInfo.TLdeserialize(inputSerializedData, i, z);
+            case 27:
+                return TL_toncenter.onrampMethodAvailability.TLdeserialize(inputSerializedData, i, z);
+            case 28:
+                return TLRPC.TL_folderPeer.TLdeserialize(inputSerializedData, i, z);
+            default:
+                return TLRPC.PeerLocated.TLdeserialize(inputSerializedData, i, z);
         }
-        boolean z = ue6.a0;
-        TextView textView = lnbVar.e;
-        float right = z ? textView.getRight() : textView.getLeft();
-        canvas.drawLine(right, 0.0f, right, getHeight(), paint);
-        paint.setStrokeWidth(gl.M(2.0f));
-        path3 = lnbVar.s;
-        canvas.drawPath(path3, paint);
     }
 }

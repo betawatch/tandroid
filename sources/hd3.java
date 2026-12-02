@@ -1,67 +1,68 @@
 // default package
 
-import android.os.Build;
-import android.os.Handler;
-import android.os.Looper;
-import java.util.HashMap;
-import java.util.List;
+import androidx.appcompat.widget.ActionBarContextView;
+import java.util.ArrayList;
 
-/* compiled from: r8-map-id-f62e236920763c998eb624a0ee24bec0d616b5d14d253ce5ce80e1d3a8d76c43 */
+/* compiled from: r8-map-id-a1fbd2bd6d1f506293aad2a8b3024b9d8b92e90e827b38a0958e3a1a37fff2c9 */
 /* loaded from: classes.dex */
-public final class hd3 implements h66 {
-    public final /* synthetic */ byte a;
-    public final Object b;
-    public final Object c;
+public final class hd3 implements epc {
+    public static final int[] d = {8, 13, 11, 2, 0, 1, 7};
+    public boolean a;
+    public byte b;
+    public Object c;
 
-    public hd3(Object obj) {
-        this.a = (byte) 2;
-        this.b = obj;
-        pj2 pj2Var = pj2.c;
-        Class<?> cls = obj.getClass();
-        nj2 nj2Var = (nj2) pj2Var.a.get(cls);
-        this.c = nj2Var == null ? pj2Var.a(cls, null) : nj2Var;
-    }
-
-    @Override // h66
-    public final void b(k66 k66Var, a66 a66Var) {
-        byte b = this.a;
-        Object obj = this.b;
-        Object obj2 = this.c;
-        switch (b) {
-            case 0:
-                qy3 qy3Var = (qy3) obj;
-                int i = gd3.a[a66Var.ordinal()];
-                if (i == 3) {
-                    (Build.VERSION.SDK_INT >= 28 ? ps2.a(Looper.getMainLooper()) : new Handler(Looper.getMainLooper())).postDelayed(new rv((byte) 7), 500L);
-                    qy3Var.a.b(qy3Var);
-                } else if (i == 7) {
-                    te6.i("ON_ANY must not been send by anybody");
-                    break;
-                }
-                h66 h66Var = (h66) obj2;
-                if (h66Var != null) {
-                    h66Var.b(k66Var, a66Var);
-                    break;
-                }
+    public static void d(int i, ArrayList arrayList) {
+        int i2 = 0;
+        while (true) {
+            if (i2 >= 7) {
+                i2 = -1;
                 break;
-            case 1:
-                if (a66Var == a66.ON_START) {
-                    ((c66) obj).b(this);
-                    ((no) obj2).g();
-                    break;
-                }
+            } else if (d[i2] == i) {
                 break;
-            default:
-                HashMap hashMap = ((nj2) obj2).a;
-                nj2.a((List) hashMap.get(a66Var), k66Var, a66Var, obj);
-                nj2.a((List) hashMap.get(a66.ON_ANY), k66Var, a66Var, obj);
-                break;
+            } else {
+                i2++;
+            }
         }
+        if (i2 == -1 || arrayList.contains(Integer.valueOf(i))) {
+            return;
+        }
+        arrayList.add(Integer.valueOf(i));
     }
 
-    public /* synthetic */ hd3(Object obj, Object obj2, byte b) {
-        this.a = b;
-        this.b = obj;
-        this.c = obj2;
+    @Override // epc
+    public final void a() {
+        this.a = true;
+    }
+
+    @Override // epc
+    public final void b() {
+        super/*android.view.ViewGroup*/.setVisibility(0);
+        this.a = false;
+    }
+
+    @Override // epc
+    public final void c() {
+        if (this.a) {
+            return;
+        }
+        ActionBarContextView actionBarContextView = (ActionBarContextView) this.c;
+        actionBarContextView.f = null;
+        super/*android.view.ViewGroup*/.setVisibility(this.b);
+    }
+
+    public final dr4 e(dr4 dr4Var) {
+        if (!this.a || !((mpf) this.c).k(dr4Var)) {
+            return dr4Var;
+        }
+        cr4 a = dr4Var.a();
+        String str = dr4Var.l;
+        a.s = jk7.n("application/x-media3-cues");
+        a.T = ((mpf) this.c).B(dr4Var);
+        StringBuilder sb = new StringBuilder();
+        sb.append(dr4Var.t);
+        sb.append(str != null ? " ".concat(str) : "");
+        a.k = sb.toString();
+        a.x = Long.MAX_VALUE;
+        return new dr4(a);
     }
 }

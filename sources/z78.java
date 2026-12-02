@@ -1,34 +1,16 @@
 // default package
 
-/* compiled from: r8-map-id-f62e236920763c998eb624a0ee24bec0d616b5d14d253ce5ce80e1d3a8d76c43 */
+import org.telegram.tgnet.TLRPC;
+import org.telegram.tgnet.tl.TL_account;
+
+/* compiled from: r8-map-id-a1fbd2bd6d1f506293aad2a8b3024b9d8b92e90e827b38a0958e3a1a37fff2c9 */
 /* loaded from: classes2.dex */
-public final /* synthetic */ class z78 implements Runnable {
-    public final /* synthetic */ byte a;
-    public final /* synthetic */ k88 b;
+public interface z78 {
+    void a(TL_account.Password password);
 
-    public /* synthetic */ z78(k88 k88Var, byte b) {
-        this.a = b;
-        this.b = k88Var;
-    }
+    void b();
 
-    @Override // java.lang.Runnable
-    public final void run() {
-        byte b = this.a;
-        k88 k88Var = this.b;
-        switch (b) {
-            case 0:
-                if (k88Var.H) {
-                    k88Var.b.invalidate();
-                    break;
-                }
-                break;
-            case 1:
-                k88Var.h();
-                break;
-            default:
-                int i = k88.r0;
-                k88Var.h();
-                break;
-        }
-    }
+    boolean c(String str, String str2, boolean z, TLRPC.TL_inputPaymentCredentialsGooglePay tL_inputPaymentCredentialsGooglePay, TLRPC.TL_paymentSavedCredentialsCard tL_paymentSavedCredentialsCard);
+
+    void d(TLRPC.TL_payments_validateRequestedInfo tL_payments_validateRequestedInfo);
 }

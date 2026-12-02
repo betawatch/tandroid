@@ -1,209 +1,211 @@
 // default package
 
+import android.graphics.Bitmap;
+import android.graphics.BitmapShader;
+import android.graphics.ColorMatrix;
+import android.graphics.ColorMatrixColorFilter;
+import android.graphics.Matrix;
+import android.graphics.Paint;
+import android.graphics.Shader;
 import android.text.TextUtils;
-import android.util.LongSparseArray;
+import android.widget.FrameLayout;
 import java.util.ArrayList;
-import java.util.Arrays;
-import java.util.HashMap;
 import org.telegram.tgnet.ConnectionsManager;
 import org.telegram.tgnet.TLRPC;
+import org.telegram.tgnet.tl.TL_account;
+import org.telegram.tgnet.tl.TL_toncenter;
+import org.telegram.ui.ActionBar.e;
+import org.telegram.ui.LaunchActivity;
+import org.telegram.ui.Wallet.WalletEngine2;
 
-/* compiled from: r8-map-id-f62e236920763c998eb624a0ee24bec0d616b5d14d253ce5ce80e1d3a8d76c43 */
+/* compiled from: r8-map-id-a1fbd2bd6d1f506293aad2a8b3024b9d8b92e90e827b38a0958e3a1a37fff2c9 */
 /* loaded from: classes2.dex */
-public final class aab implements Runnable {
-    public final /* synthetic */ bab a;
+public final /* synthetic */ class aab implements jic {
+    public final /* synthetic */ byte a;
+    public final /* synthetic */ Object b;
 
-    public aab(bab babVar) {
-        this.a = babVar;
+    public /* synthetic */ aab(Object obj, byte b) {
+        this.a = b;
+        this.b = obj;
     }
 
-    public final void a() {
-        bab babVar = this.a;
-        if (babVar.R) {
-            return;
-        }
-        babVar.R = true;
-        babVar.J.clear();
-        babVar.K.clear();
-        babVar.G.clear();
-        babVar.F.clear();
-        babVar.H.clear();
-        babVar.I.clear();
-    }
-
-    /* JADX WARN: Code restructure failed: missing block: B:16:0x007d, code lost:
-    
-        if (r14.charAt(r7) <= 57343) goto L25;
-     */
-    /* JADX WARN: Code restructure failed: missing block: B:26:0x009a, code lost:
-    
-        if (r14.charAt(r7) != 9794) goto L28;
-     */
-    /* JADX WARN: Multi-variable type inference failed */
-    /* JADX WARN: Type inference failed for: r7v27, types: [java.lang.CharSequence] */
-    /* JADX WARN: Type inference failed for: r7v37, types: [java.lang.CharSequence] */
-    @Override // java.lang.Runnable
-    /*
-        Code decompiled incorrectly, please refer to instructions dump.
-    */
-    public final void run() {
-        int i;
-        int i2;
-        int z1;
-        HashMap hashMap;
-        int z12;
-        int i3;
+    @Override // jic
+    public final void a(Object obj, Object obj2) {
+        lfc lfcVar;
         String str;
-        bab babVar = this.a;
-        HashMap hashMap2 = babVar.H;
-        HashMap hashMap3 = babVar.I;
-        HashMap hashMap4 = babVar.J;
-        ArrayList arrayList = babVar.G;
-        wac wacVar = babVar.e;
-        int i4 = babVar.c;
-        if (TextUtils.isEmpty(babVar.S)) {
-            return;
-        }
-        uk2 progressDrawable = wacVar.b.h.getProgressDrawable();
-        progressDrawable.e = true;
-        progressDrawable.b = System.currentTimeMillis();
-        progressDrawable.invalidateSelf();
-        babVar.R = false;
-        int i5 = babVar.Q + 1;
-        babVar.Q = i5;
-        ArrayList arrayList2 = new ArrayList(0);
-        LongSparseArray longSparseArray = new LongSparseArray(0);
-        HashMap hashMap5 = nv6.d0(i4).e0;
-        if (babVar.S.length() <= 14) {
-            String str2 = babVar.S;
-            int length = str2.length();
-            i2 = 1;
-            int i6 = 0;
-            while (i6 < length) {
-                int i7 = i4;
-                if (i6 < length - 1) {
-                    if (str2.charAt(i6) == 55356) {
-                        int i8 = i6 + 1;
-                        i3 = length;
-                        if (str2.charAt(i8) >= 57339) {
+        byte b = this.a;
+        byte b2 = 3;
+        Object obj3 = this.b;
+        switch (b) {
+            case 0:
+                nab nabVar = (nab) obj3;
+                CharSequence charSequence = (CharSequence) obj;
+                nabVar.m1.setText(charSequence);
+                TLRPC.TL_stickers_renameStickerSet tL_stickers_renameStickerSet = new TLRPC.TL_stickers_renameStickerSet();
+                tL_stickers_renameStickerSet.stickerset = hw6.b0(nabVar.I1.set);
+                tL_stickers_renameStickerSet.title = charSequence.toString();
+                ConnectionsManager.getInstance(ygc.t0).sendRequest(tL_stickers_renameStickerSet, new vh1((qic) obj2, b2));
+                break;
+            case 1:
+                meb mebVar = (meb) obj3;
+                ArrayList arrayList = (ArrayList) obj;
+                if (mebVar.Y1 || mebVar.X1 != null) {
+                    TLRPC.WebPage webPage = mebVar.X1;
+                    geb gebVar = new geb(mebVar, (byte) 0);
+                    int i = keb.b;
+                    cec L = cec.L(keb.class);
+                    L.H = webPage;
+                    L.E = gebVar;
+                    arrayList.add(L);
+                }
+                arrayList.add(cec.k(mebVar.P1));
+                arrayList.add(cec.C(1, null));
+                cec i2 = cec.i(2, pf6.M0(2131744277, null));
+                i2.M(mebVar.d2);
+                arrayList.add(i2);
+                if (mebVar.d2) {
+                    arrayList.add(cec.k(mebVar.Q1));
+                }
+                arrayList.add(cec.C(3, null));
+                arrayList.add(cec.k(mebVar.R1));
+                break;
+            case 2:
+                ohb ohbVar = (ohb) obj3;
+                Float f = (Float) obj2;
+                long duration = ohbVar.Y0.getDuration() < 100 ? ohbVar.L1.h0 : ohbVar.Y0.getDuration();
+                float floatValue = ((f.floatValue() / 0.96f) * 0.04f) + f.floatValue();
+                wdb wdbVar = ohbVar.L1;
+                float f2 = wdbVar.a0;
+                float f3 = wdbVar.Z;
+                float f4 = (f2 - f3) * floatValue;
+                float f5 = duration;
+                long j = (long) (f4 * f5);
+                dhb dhbVar = ohbVar.Y0;
+                long j2 = (long) ((f3 * f5) + j);
+                ohbVar.N1 = j2;
+                dhbVar.m(j2);
+                sgb sgbVar = ohbVar.w1;
+                if (sgbVar != null) {
+                    sgbVar.setCoverTime(ohbVar.N1);
+                }
+                wdb wdbVar2 = ohbVar.L1;
+                if (wdbVar2 != null && wdbVar2.g) {
+                    wdbVar2.j = true;
+                    break;
+                }
+                break;
+            case 3:
+                ((xkb) obj3).Z((ArrayList) obj, (lfc) obj2);
+                break;
+            case 4:
+                ((pnb) obj3).D0((ArrayList) obj, (lfc) obj2);
+                break;
+            case 5:
+                onb onbVar = (onb) obj3;
+                ArrayList arrayList2 = (ArrayList) obj;
+                arrayList2.add(cec.k(onbVar.P1));
+                arrayList2.add(cec.k(onbVar.Q1));
+                break;
+            case 6:
+                ((ayb) obj3).b((short[]) obj, ((Integer) obj2).intValue());
+                break;
+            case 7:
+                ((tyb) obj3).Z((ArrayList) obj, (lfc) obj2);
+                break;
+            case 8:
+                jzb jzbVar = (jzb) obj3;
+                x25 x25Var = jzbVar.F;
+                Bitmap bitmap = (Bitmap) obj2;
+                jzbVar.r = (Bitmap) obj;
+                Paint paint = new Paint(1);
+                jzbVar.w = paint;
+                Bitmap bitmap2 = jzbVar.r;
+                Shader.TileMode tileMode = Shader.TileMode.CLAMP;
+                BitmapShader bitmapShader = new BitmapShader(bitmap2, tileMode, tileMode);
+                jzbVar.s = bitmapShader;
+                paint.setShader(bitmapShader);
+                ColorMatrix colorMatrix = new ColorMatrix();
+                ol.i(colorMatrix, xtb.I.o() ? 0.05f : 0.25f);
+                ol.h(colorMatrix, xtb.I.o() ? -0.02f : -0.04f);
+                jzbVar.w.setColorFilter(new ColorMatrixColorFilter(colorMatrix));
+                jzbVar.x = new Matrix();
+                x25Var.a(bitmap);
+                rl0.d(x25Var, jzbVar.b);
+                jzbVar.G.d();
+                break;
+            case 9:
+                p9c p9cVar = (p9c) obj3;
+                String str2 = (String) obj;
+                Boolean bool = (Boolean) obj2;
+                z8c z8cVar = p9cVar.u1;
+                o9c o9cVar = p9cVar.D1;
+                if (str2 == null) {
+                    if (!p9cVar.I) {
+                        if (!p9cVar.K1) {
+                            utb.x(null, bool.booleanValue() ? 2131743588 : 2131743587, new b41((FrameLayout) p9cVar.b, p9cVar.H0), null);
+                            k9c k9cVar = p9cVar.s1.e;
+                            String str3 = p9cVar.r1;
+                            p9cVar.q1 = str3;
+                            k9cVar.setText(p9c.E0(str3, null, null));
+                            o9cVar.D(z8cVar);
+                            break;
+                        } else {
+                            p9cVar.dismiss();
+                            es7.e().k(es7.S4, 1, pf6.M0(bool.booleanValue() ? 2131743588 : 2131743587, null));
+                            break;
                         }
-                    } else {
-                        i3 = length;
-                    }
-                    if (str2.charAt(i6) == 8205) {
-                        int i9 = i6 + 1;
-                        if (str2.charAt(i9) != 9792) {
-                        }
-                        length = i3 - 2;
-                        str = TextUtils.concat(str2.subSequence(0, i6), str2.subSequence(i6 + 2, str2.length()));
-                        i6--;
-                        str2 = str;
-                        i6++;
-                        i4 = i7;
                     }
                 } else {
-                    i3 = length;
+                    p9cVar.K1 = false;
+                    p9cVar.v1.setText(p9cVar.H0(str2));
+                    o9cVar.D(z8cVar);
+                    break;
                 }
-                if (str2.charAt(i6) == 65039) {
-                    length = i3 - 1;
-                    str = TextUtils.concat(str2.subSequence(0, i6), str2.subSequence(i6 + 1, str2.length()));
-                    i6--;
-                    str2 = str;
-                    i6++;
-                    i4 = i7;
-                } else {
-                    length = i3;
-                    i6++;
-                    i4 = i7;
+                break;
+            case 10:
+                ((nfc) obj3).Z((ArrayList) obj, (lfc) obj2);
+                break;
+            case 11:
+                ywc ywcVar = (ywc) obj3;
+                TL_account.Password password = (TL_account.Password) obj;
+                if (password != null) {
+                    ywcVar.a1 = true;
+                    ywcVar.b1 = password.has_password;
+                    wa waVar = ywcVar.a;
+                    if (waVar != null && (lfcVar = waVar.g3) != null) {
+                        lfcVar.O(true);
+                        break;
+                    }
                 }
-            }
-            i = i4;
-            ArrayList arrayList3 = hashMap5 != null ? (ArrayList) hashMap5.get(str2.toString()) : null;
-            if (arrayList3 != null && !arrayList3.isEmpty()) {
-                a();
-                arrayList2.addAll(arrayList3);
-                int i10 = 0;
-                for (int size = arrayList3.size(); i10 < size; size = size) {
-                    TLRPC.Document document = (TLRPC.Document) arrayList3.get(i10);
-                    longSparseArray.put(document.id, document);
-                    i10++;
-                    arrayList3 = arrayList3;
-                }
-                hashMap4.put(arrayList2, babVar.S);
-                babVar.K.add(arrayList2);
-            }
-        } else {
-            i = i4;
-            i2 = 1;
-        }
-        if (hashMap5 != null && !hashMap5.isEmpty() && babVar.S.length() > i2) {
-            String[] G0 = gl.G0();
-            if (!Arrays.equals(wacVar.a.b(), G0)) {
-                nv6.d0(i).O(G0, false);
-            }
-            wacVar.a.i(G0);
-            nv6.d0(i).W(wacVar.a.b(), babVar.S, false, new af(this, i5, hashMap5, (byte) 19), false);
-        }
-        ArrayList t0 = nv6.d0(i).t0(0);
-        int size2 = t0.size();
-        int i11 = 0;
-        while (i11 < size2) {
-            TLRPC.TL_messages_stickerSet tL_messages_stickerSet = (TLRPC.TL_messages_stickerSet) t0.get(i11);
-            int z13 = gl.z1(tL_messages_stickerSet.set.title, babVar.S);
-            if (z13 >= 0) {
-                if (z13 != 0) {
-                    hashMap = hashMap4;
-                    if (tL_messages_stickerSet.set.title.charAt(z13 - 1) != ' ') {
+                break;
+            case 12:
+                ovc ovcVar = (ovc) obj3;
+                TL_toncenter.onrampSession onrampsession = (TL_toncenter.onrampSession) obj;
+                TLRPC.TL_error tL_error = (TLRPC.TL_error) obj2;
+                if (onrampsession != null && !TextUtils.isEmpty(onrampsession.url)) {
+                    ovcVar.a(null);
+                    e S = LaunchActivity.S();
+                    if (S != null) {
+                        k11.u(S.getContext(), onrampsession.url);
+                        break;
                     }
                 } else {
-                    hashMap = hashMap4;
+                    if (tL_error == null || (str = tL_error.text) == null) {
+                        str = "NO_SESSION";
+                    }
+                    ovcVar.a(str);
+                    break;
                 }
-                a();
-                arrayList.add(tL_messages_stickerSet);
-                hashMap3.put(tL_messages_stickerSet, Integer.valueOf(z13));
-            } else {
-                hashMap = hashMap4;
-                String str3 = tL_messages_stickerSet.set.short_name;
-                if (str3 != null && (z12 = gl.z1(str3, babVar.S)) >= 0 && (z12 == 0 || tL_messages_stickerSet.set.short_name.charAt(z12 - 1) == ' ')) {
-                    a();
-                    arrayList.add(tL_messages_stickerSet);
-                    hashMap2.put(tL_messages_stickerSet, Boolean.TRUE);
-                }
-            }
-            i11++;
-            hashMap4 = hashMap;
+                break;
+            case 13:
+                WalletEngine2.HttpTransport.lambda$execute$0((org.telegram.ui.Wallet.e) obj3, (TL_toncenter.apiResponse) obj, (TLRPC.TL_error) obj2);
+                break;
+            case 14:
+                ((s0d) obj3).h = false;
+                break;
+            default:
+                ((xn3) obj3).a((TLRPC.TL_messages_botWidgetQueryAnswer) obj, (TLRPC.TL_error) obj2);
+                break;
         }
-        HashMap hashMap6 = hashMap4;
-        ArrayList t02 = nv6.d0(i).t0(3);
-        int size3 = t02.size();
-        for (int i12 = 0; i12 < size3; i12++) {
-            TLRPC.TL_messages_stickerSet tL_messages_stickerSet2 = (TLRPC.TL_messages_stickerSet) t02.get(i12);
-            int z14 = gl.z1(tL_messages_stickerSet2.set.title, babVar.S);
-            if (z14 < 0) {
-                String str4 = tL_messages_stickerSet2.set.short_name;
-                if (str4 != null && (z1 = gl.z1(str4, babVar.S)) >= 0 && (z1 == 0 || tL_messages_stickerSet2.set.short_name.charAt(z1 - 1) == ' ')) {
-                    a();
-                    arrayList.add(tL_messages_stickerSet2);
-                    hashMap2.put(tL_messages_stickerSet2, Boolean.TRUE);
-                }
-            } else if (z14 == 0 || tL_messages_stickerSet2.set.title.charAt(z14 - 1) == ' ') {
-                a();
-                arrayList.add(tL_messages_stickerSet2);
-                hashMap3.put(tL_messages_stickerSet2, Integer.valueOf(z14));
-            }
-        }
-        if (!arrayList.isEmpty() || !hashMap6.isEmpty()) {
-            wacVar.b(true);
-        }
-        TLRPC.TL_messages_searchStickerSets tL_messages_searchStickerSets = new TLRPC.TL_messages_searchStickerSets();
-        tL_messages_searchStickerSets.q = babVar.S;
-        babVar.O = ConnectionsManager.getInstance(i).sendRequest(tL_messages_searchStickerSets, new gxa(this, tL_messages_searchStickerSets, (byte) 8));
-        if (yw3.h(babVar.S)) {
-            TLRPC.TL_messages_getStickers tL_messages_getStickers = new TLRPC.TL_messages_getStickers();
-            tL_messages_getStickers.emoticon = babVar.S;
-            tL_messages_getStickers.hash = 0L;
-            babVar.P = ConnectionsManager.getInstance(i).sendRequest(tL_messages_getStickers, new mu0((Object) this, (Object) tL_messages_getStickers, (Object) arrayList2, (Object) longSparseArray, (byte) 25));
-        }
-        babVar.f();
     }
 }

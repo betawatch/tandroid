@@ -1,201 +1,130 @@
 // default package
 
-import android.animation.ValueAnimator;
-import android.graphics.Canvas;
-import android.graphics.Paint;
-import android.graphics.Rect;
-import android.graphics.RectF;
-import android.graphics.drawable.Drawable;
-import android.graphics.drawable.ShapeDrawable;
-import android.view.View;
-import android.view.accessibility.AccessibilityNodeInfo;
-import android.widget.FrameLayout;
-import java.util.HashSet;
+import org.telegram.tgnet.TLObject;
 
-/* compiled from: r8-map-id-f62e236920763c998eb624a0ee24bec0d616b5d14d253ce5ce80e1d3a8d76c43 */
-/* loaded from: classes2.dex */
-public final class kp4 extends FrameLayout implements xsb {
-    public float E;
-    public boolean F;
-    public ValueAnimator G;
-    public fj2 H;
-    public int I;
-    public boolean J;
-    public Paint a;
-    public gn b;
-    public gn c;
-    public float d;
-    public lm e;
-    public View f;
-    public ShapeDrawable h;
-    public float n;
-    public boolean r;
-    public ValueAnimator s;
-    public float w;
-    public ValueAnimator x;
-    public int y;
+/* compiled from: r8-map-id-a1fbd2bd6d1f506293aad2a8b3024b9d8b92e90e827b38a0958e3a1a37fff2c9 */
+/* loaded from: classes.dex */
+public final class kp4 implements fp4 {
+    public final /* synthetic */ sfd a;
+    public final /* synthetic */ w93 b;
 
-    public final void a(boolean z) {
-        if (this.r != z) {
-            ValueAnimator valueAnimator = this.s;
-            if (valueAnimator != null) {
-                valueAnimator.cancel();
-                this.s = null;
-            }
-            float f = this.n;
-            this.r = z;
-            ValueAnimator ofFloat = ValueAnimator.ofFloat(f, z ? 1.0f : 0.0f);
-            this.s = ofFloat;
-            ofFloat.addUpdateListener(new ip4(this, (byte) 2));
-            this.s.addListener(new eh4((byte) 2, this, z));
-            this.s.setDuration(320L);
-            this.s.setInterpolator(q53.h);
-            this.s.start();
-        }
+    public kp4(sfd sfdVar, w93 w93Var) {
+        this.a = sfdVar;
+        this.b = w93Var;
     }
 
-    public final void b(CharSequence charSequence, boolean z) {
-        gn gnVar = this.b;
-        if (z) {
-            gnVar.a();
-        }
-        gnVar.t(charSequence, z, true);
-        invalidate();
-    }
-
-    @Override // android.view.ViewGroup
-    public final boolean drawChild(Canvas canvas, View view, long j) {
-        return false;
-    }
-
-    @Override // android.view.View
-    public final void onDraw(Canvas canvas) {
-        boolean z;
-        Paint paint = this.a;
-        gn gnVar = this.c;
-        gn gnVar2 = this.b;
-        this.f.draw(canvas);
-        if (this.n > 0.0f) {
-            if (this.H == null) {
-                this.H = new fj2(gnVar2.a.getColor());
-            }
-            int M = (int) ((1.0f - this.n) * gl.M(24.0f));
-            this.H.setBounds(0, M, getWidth(), getHeight() + M);
-            this.H.setAlpha((int) (this.n * 255.0f));
-            this.H.draw(canvas);
-            invalidate();
-        }
-        float f = this.n;
-        if (f < 1.0f) {
-            if (f != 0.0f) {
-                canvas.save();
-                canvas.translate(0.0f, (int) (this.n * gl.M(-24.0f)));
-                canvas.scale(1.0f, 1.0f - (this.n * 0.4f));
-                z = true;
-            } else {
-                z = false;
-            }
-            float c = gnVar2.c();
-            float e = this.e.e(false, this.d);
-            float c2 = ((gnVar.c() + gl.M(15.66f)) * e) + c;
-            Rect rect = gl.Q;
-            rect.set((int) (((getMeasuredWidth() - c2) - getWidth()) / 2.0f), (int) (((getMeasuredHeight() - gnVar2.e) / 2.0f) - gl.M(1.0f)), (int) nf4.e(getMeasuredWidth() - c2, getWidth(), 2.0f, c), (int) (((getMeasuredHeight() + gnVar2.e) / 2.0f) - gl.M(1.0f)));
-            gnVar2.C = (int) (gl.S1(0.5f, 1.0f, this.E) * (1.0f - this.n) * 255.0f);
-            gnVar2.setBounds(rect);
-            gnVar2.draw(canvas);
-            rect.set((int) (pp1.z(getMeasuredWidth(), c2, 2.0f, c) + gl.M(5.0f)), (int) ((getMeasuredHeight() - gl.M(18.0f)) / 2.0f), (int) (Math.max(gl.M(9.0f), gnVar.c()) + pp1.z(getMeasuredWidth(), c2, 2.0f, c) + gl.M(13.0f)), (int) ((gl.M(18.0f) + getMeasuredHeight()) / 2.0f));
-            RectF rectF = gl.P;
-            rectF.set(rect);
-            if (this.w != 1.0f) {
-                canvas.save();
-                float f2 = this.w;
-                canvas.scale(f2, f2, rect.centerX(), rect.centerY());
-            }
-            paint.setAlpha((int) ((1.0f - this.n) * 255.0f * e * e));
-            canvas.drawRoundRect(rectF, gl.M(10.0f), gl.M(10.0f), paint);
-            rect.offset(-gl.M(0.3f), -gl.M(0.4f));
-            gnVar.C = (int) nf4.z(1.0f, this.n, 255.0f, e);
-            gnVar.setBounds(rect);
-            gnVar.draw(canvas);
-            if (this.w != 1.0f) {
-                canvas.restore();
-            }
-            if (z) {
-                canvas.restore();
-            }
-        }
-    }
-
-    @Override // android.view.View
-    public final void onInitializeAccessibilityNodeInfo(AccessibilityNodeInfo accessibilityNodeInfo) {
-        super.onInitializeAccessibilityNodeInfo(accessibilityNodeInfo);
-        accessibilityNodeInfo.setClassName("android.widget.Button");
-        StringBuilder sb = new StringBuilder();
-        sb.append((Object) this.b.i);
-        sb.append(this.y > 0 ? ", ".concat(ue6.G(this.y, "Chats", new Object[0])) : "");
-        accessibilityNodeInfo.setContentDescription(sb.toString());
-    }
-
-    @Override // android.view.View
-    public final void setEnabled(boolean z) {
-        if (this.F != z) {
-            ValueAnimator valueAnimator = this.G;
-            if (valueAnimator != null) {
-                valueAnimator.cancel();
-                this.G = null;
-            }
-            float f = this.E;
-            this.F = z;
-            ValueAnimator ofFloat = ValueAnimator.ofFloat(f, z ? 1.0f : 0.0f);
-            this.G = ofFloat;
-            ofFloat.addUpdateListener(new ip4(this, (byte) 0));
-            this.G.addListener(new jp4());
-            this.G.start();
-        }
-    }
-
-    @Override // xsb
-    public final void updateColors() {
-        ShapeDrawable shapeDrawable = this.h;
-        gn gnVar = this.b;
-        Paint paint = this.a;
-        if (paint == null || gnVar == null) {
-            return;
-        }
-        int i = etb.Fi;
-        int w0 = etb.w0(null, i, false);
-        if (w0 != this.I || this.J != etb.I.o()) {
-            this.I = w0;
-            this.J = etb.I.o();
-            View view = this.f;
-            if (view != null) {
-                view.setBackground(wsb.d(0, wsb.b(w0), 8.0f));
-            }
-            if (shapeDrawable != null) {
-                shapeDrawable.getPaint().setColor(w0);
-                shapeDrawable.invalidateSelf();
-            }
-        }
-        int i2 = etb.Ji;
-        paint.setColor(etb.w0(null, i2, false));
-        gnVar.u(etb.w0(null, i2, false));
+    /* JADX WARN: Can't wrap try/catch for region: R(9:0|1|(5:(2:3|(9:5|6|7|(1:(1:(1:(5:12|13|14|15|16)(2:22|23))(2:24|25))(2:26|27))(2:38|39)|28|30|31|(3:33|15|16)|34))|30|31|(0)|34)|45|6|7|(0)(0)|28|(1:(0))) */
+    /* JADX WARN: Code restructure failed: missing block: B:40:0x005b, code lost:
+    
+        if (r10.k(r9, r0) != r6) goto L27;
+     */
+    /* JADX WARN: Code restructure failed: missing block: B:41:0x0081, code lost:
+    
+        r9 = move-exception;
+     */
+    /* JADX WARN: Code restructure failed: missing block: B:42:0x0082, code lost:
+    
+        r10 = new fxb(r9);
+        r9 = r8.b;
+        r0.d = r9;
+        r0.e = null;
+        r0.b = 2;
+     */
+    /* JADX WARN: Code restructure failed: missing block: B:43:0x0096, code lost:
+    
+        if (kte.a(r10, r9, r9, r0) == r6) goto L40;
+     */
+    /* JADX WARN: Code restructure failed: missing block: B:44:?, code lost:
+    
+        throw r9;
+     */
+    /* JADX WARN: Removed duplicated region for block: B:33:0x0074  */
+    /* JADX WARN: Removed duplicated region for block: B:38:0x004c  */
+    /* JADX WARN: Removed duplicated region for block: B:9:0x0024  */
+    @Override // fp4
+    /*
+        Code decompiled incorrectly, please refer to instructions dump.
+    */
+    public final Object k(gp4 gp4Var, wy2 wy2Var) {
+        jp4 jp4Var;
+        int i;
+        sz2 sz2Var;
+        qx9 qx9Var;
+        qx9 qx9Var2;
+        w93 w93Var;
         try {
-            gn gnVar2 = this.c;
-            if (gnVar2 != null) {
-                gnVar2.u(etb.w0(null, i, false));
+            if (wy2Var instanceof jp4) {
+                jp4Var = (jp4) wy2Var;
+                int i2 = jp4Var.b;
+                if ((i2 & TLObject.FLAG_31) != 0) {
+                    jp4Var.b = i2 - TLObject.FLAG_31;
+                    Object obj = jp4Var.a;
+                    i = jp4Var.b;
+                    sz2Var = sz2.a;
+                    if (i != 0) {
+                        k4f.b(obj);
+                        sfd sfdVar = this.a;
+                        jp4Var.d = this;
+                        jp4Var.e = gp4Var;
+                        jp4Var.b = 1;
+                    } else {
+                        if (i != 1) {
+                            if (i == 2) {
+                                Throwable th = (Throwable) jp4Var.d;
+                                k4f.b(obj);
+                                throw th;
+                            }
+                            if (i != 3) {
+                                knb.g("call to 'resume' before 'invoke' with coroutine");
+                                return null;
+                            }
+                            qx9Var2 = (qx9) jp4Var.d;
+                            try {
+                                k4f.b(obj);
+                                qx9Var2.releaseIntercepted();
+                                return gfc.a;
+                            } catch (Throwable th2) {
+                                th = th2;
+                                qx9Var2.releaseIntercepted();
+                                throw th;
+                            }
+                        }
+                        gp4Var = jp4Var.e;
+                        this = (kp4) jp4Var.d;
+                        k4f.b(obj);
+                    }
+                    qx9Var = new qx9(gp4Var, jp4Var.getContext());
+                    w93Var = this.b;
+                    jp4Var.d = qx9Var;
+                    jp4Var.e = null;
+                    jp4Var.b = 3;
+                    if (w93Var.a(qx9Var, null, jp4Var) != sz2Var) {
+                        qx9Var2 = qx9Var;
+                        qx9Var2.releaseIntercepted();
+                        return gfc.a;
+                    }
+                    return sz2Var;
+                }
             }
-        } catch (Exception e) {
-            zd4.g(e, true);
+            w93Var = this.b;
+            jp4Var.d = qx9Var;
+            jp4Var.e = null;
+            jp4Var.b = 3;
+            if (w93Var.a(qx9Var, null, jp4Var) != sz2Var) {
+            }
+            return sz2Var;
+        } catch (Throwable th3) {
+            th = th3;
+            qx9Var2 = qx9Var;
+            qx9Var2.releaseIntercepted();
+            throw th;
         }
-        invalidate();
-    }
-
-    @Override // android.view.View
-    public final boolean verifyDrawable(Drawable drawable) {
-        return this.b == drawable || this.c == drawable || super.verifyDrawable(drawable);
-    }
-
-    @Override // xsb
-    public final void addColorKeys(HashSet hashSet) {
+        jp4Var = new jp4(this, wy2Var);
+        Object obj2 = jp4Var.a;
+        i = jp4Var.b;
+        sz2Var = sz2.a;
+        if (i != 0) {
+        }
+        qx9Var = new qx9(gp4Var, jp4Var.getContext());
     }
 }

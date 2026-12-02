@@ -1,40 +1,82 @@
 // default package
 
-import org.telegram.tgnet.ConnectionsManager;
-import org.telegram.tgnet.tl.TL_stats;
+import java.util.ArrayList;
 
-/* compiled from: r8-map-id-f62e236920763c998eb624a0ee24bec0d616b5d14d253ce5ce80e1d3a8d76c43 */
+/* compiled from: r8-map-id-a1fbd2bd6d1f506293aad2a8b3024b9d8b92e90e827b38a0958e3a1a37fff2c9 */
 /* loaded from: classes2.dex */
-public final class i6b {
-    public boolean a;
-    public String b;
-    public long c;
-    public cl1 d;
-    public cl1 e;
-    public String f;
-    public String g;
-    public boolean h;
-    public final byte i;
-    public final String j;
-    public boolean k;
-    public boolean l;
-    public boolean m;
-    public boolean n;
-    public boolean o;
+public final /* synthetic */ class i6b implements Runnable {
+    public final /* synthetic */ byte a;
+    public final /* synthetic */ p7b b;
+    public final /* synthetic */ ArrayList c;
 
-    /* JADX WARN: Multi-variable type inference failed */
-    public i6b(String str, int i) {
-        this.j = str;
-        this.i = i;
+    public /* synthetic */ i6b(p7b p7bVar, ArrayList arrayList, byte b) {
+        this.a = b;
+        this.b = p7bVar;
+        this.c = arrayList;
     }
 
-    public final void a(int i, int i2, int i3, nhc nhcVar) {
-        if (this.k) {
-            return;
+    @Override // java.lang.Runnable
+    public final void run() {
+        boolean z;
+        byte b = this.a;
+        int i = 0;
+        ArrayList arrayList = this.c;
+        p7b p7bVar = this.b;
+        switch (b) {
+            case 0:
+                qbb qbbVar = p7bVar.D0;
+                qbbVar.getClass();
+                int size = arrayList.size();
+                int i2 = 0;
+                while (true) {
+                    if (i2 < size) {
+                        Object obj = arrayList.get(i2);
+                        i2++;
+                        if (!qbbVar.j.containsKey((Integer) obj)) {
+                            z = true;
+                        }
+                    } else {
+                        z = false;
+                    }
+                }
+                if (!qbbVar.q(0, arrayList, z)) {
+                    p7bVar.m0();
+                    p7bVar.r0();
+                    break;
+                }
+                break;
+            default:
+                ArrayList arrayList2 = p7bVar.w0;
+                ArrayList arrayList3 = p7bVar.v0;
+                p7bVar.A0 = false;
+                if (!arrayList.isEmpty()) {
+                    int size2 = arrayList.size();
+                    for (int i3 = 0; i3 < size2; i3++) {
+                        t87 t87Var = (t87) arrayList.get(i3);
+                        int i4 = p7bVar.t0.get(t87Var.e1(), -1);
+                        if (i4 >= 0 && ((m7b) arrayList3.get(i4)).b() == t87Var.e1()) {
+                            ((m7b) arrayList3.get(i4)).b = t87Var;
+                        }
+                    }
+                    arrayList2.clear();
+                    int size3 = arrayList3.size();
+                    while (true) {
+                        if (i < size3) {
+                            m7b m7bVar = (m7b) arrayList3.get(i);
+                            if (m7bVar.b == null) {
+                                p7bVar.s0 = m7bVar.b();
+                            } else {
+                                arrayList2.add(m7bVar);
+                                i++;
+                            }
+                        }
+                    }
+                    p7bVar.r0();
+                    p7bVar.T.setItemAnimator(null);
+                    p7bVar.C0.e();
+                    break;
+                }
+                break;
         }
-        this.k = true;
-        TL_stats.TL_loadAsyncGraph tL_loadAsyncGraph = new TL_stats.TL_loadAsyncGraph();
-        tL_loadAsyncGraph.token = this.f;
-        ConnectionsManager.getInstance(i).bindRequestToGuid(ConnectionsManager.getInstance(i).sendRequest(tL_loadAsyncGraph, new gxa(this, nhcVar, (byte) 4), null, null, 0, i3, 1, true), i2);
     }
 }

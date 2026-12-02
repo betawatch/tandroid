@@ -1,71 +1,58 @@
 // default package
 
-import android.app.Activity;
-import android.text.TextUtils;
-import android.view.MotionEvent;
-import java.util.ArrayList;
-import org.telegram.ui.ActionBar.e;
-import org.telegram.ui.Components.ChatActivityEnterView;
+import java.util.Collections;
+import org.telegram.tgnet.TLRPC;
 
-/* compiled from: r8-map-id-f62e236920763c998eb624a0ee24bec0d616b5d14d253ce5ce80e1d3a8d76c43 */
+/* compiled from: r8-map-id-a1fbd2bd6d1f506293aad2a8b3024b9d8b92e90e827b38a0958e3a1a37fff2c9 */
 /* loaded from: classes2.dex */
-public final class gj3 extends ChatActivityEnterView {
-    public final /* synthetic */ yk3 Y7;
+public final /* synthetic */ class gj3 implements Runnable {
+    public final /* synthetic */ byte a;
+    public final /* synthetic */ rl3 b;
+    public final /* synthetic */ long c;
+    public final /* synthetic */ boolean d;
 
-    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
-    public gj3(yk3 yk3Var, Activity activity, rk3 rk3Var) {
-        super(activity, rk3Var, null, false, null);
-        this.Y7 = yk3Var;
+    public /* synthetic */ gj3(rl3 rl3Var, long j, boolean z, byte b) {
+        this.a = b;
+        this.b = rl3Var;
+        this.c = j;
+        this.d = z;
     }
 
-    @Override // android.view.ViewGroup, android.view.View
-    public final boolean dispatchTouchEvent(MotionEvent motionEvent) {
-        int i;
-        if (motionEvent.getAction() == 0) {
-            yk3 yk3Var = this.Y7;
-            Activity parentActivity = yk3Var.getParentActivity();
-            i = ((e) yk3Var).classGuid;
-            gl.W2(parentActivity, i);
+    @Override // java.lang.Runnable
+    public final void run() {
+        String str;
+        TLRPC.Chat chat;
+        byte b = this.a;
+        boolean z = this.d;
+        long j = this.c;
+        rl3 rl3Var = this.b;
+        switch (b) {
+            case 0:
+                rl3 rl3Var2 = this.b;
+                xbb O1 = rl3Var2.getMessagesController().O1();
+                long j2 = this.c;
+                boolean z2 = this.d;
+                O1.l0(j2, z2, false);
+                n17 n17Var = new n17((byte) 10, false);
+                n17Var.b = new gj3(rl3Var2, j2, z2, (byte) 1);
+                n17Var.c = new gj3(rl3Var2, j2, z2, (byte) 2);
+                if (j2 >= 0) {
+                    TLRPC.User X1 = rl3Var2.getMessagesController().X1(Long.valueOf(j2));
+                    str = ix2.m(15, X1.first_name, null);
+                    chat = X1;
+                } else {
+                    TLRPC.Chat M0 = rl3Var2.getMessagesController().M0(Long.valueOf(-j2));
+                    str = M0.title;
+                    chat = M0;
+                }
+                rl3Var2.T = b41.Y().V(Collections.singletonList(chat), rl3Var2.F3() ? ol.T2(pf6.a0("StoriesMovedToDialogs", null, 2131744401, str)) : ol.T2(pf6.a0("StoriesMovedToContacts", null, 2131744402, ix2.m(15, str, null))), null, n17Var).j();
+                break;
+            case 1:
+                rl3Var.getMessagesController().O1().l0(j, !z, false);
+                break;
+            default:
+                rl3Var.getMessagesController().O1().l0(j, z, true);
+                break;
         }
-        return super.dispatchTouchEvent(motionEvent);
-    }
-
-    @Override // org.telegram.ui.Components.ChatActivityEnterView
-    public final void f1(float f) {
-        yk3 yk3Var = this.Y7;
-        yk3Var.A1.setInputBubbleHeight(f);
-        yk3Var.O2();
-        yk3Var.P2();
-    }
-
-    @Override // org.telegram.ui.Components.ChatActivityEnterView
-    public final int getMessagesCount() {
-        yk3 yk3Var = this.Y7;
-        int i = yk3Var.U0;
-        gj3 gj3Var = yk3Var.D1;
-        return Math.max(1, i + (!TextUtils.isEmpty(gj3Var == null ? "" : gj3Var.getFieldText()) ? 1 : 0));
-    }
-
-    @Override // org.telegram.ui.Components.ChatActivityEnterView
-    public final long getStarsPrice() {
-        yk3 yk3Var = this.Y7;
-        ArrayList arrayList = yk3Var.K2;
-        if (arrayList == null) {
-            return 0L;
-        }
-        int size = arrayList.size();
-        int i = 0;
-        long j = 0;
-        while (i < size) {
-            Object obj = arrayList.get(i);
-            i++;
-            long longValue = ((Long) obj).longValue();
-            long M1 = yk3Var.getMessagesController().M1(longValue);
-            if (M1 <= 0 && longValue > 0) {
-                M1 = bh3.j(yk3Var.getMessagesController().P2(longValue));
-            }
-            j += M1;
-        }
-        return j;
     }
 }

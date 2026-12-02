@@ -1,124 +1,206 @@
 // default package
 
-import android.content.DialogInterface;
+import android.content.Context;
+import android.content.res.ColorStateList;
+import android.graphics.Bitmap;
+import android.graphics.PorterDuff;
 import android.graphics.drawable.Drawable;
-import android.util.Log;
-import android.widget.ListAdapter;
-import androidx.appcompat.app.AlertController$RecycleListView;
+import android.graphics.drawable.RippleDrawable;
+import android.net.Uri;
+import android.util.AttributeSet;
+import android.widget.ImageView;
 
-/* compiled from: r8-map-id-f62e236920763c998eb624a0ee24bec0d616b5d14d253ce5ce80e1d3a8d76c43 */
+/* compiled from: r8-map-id-a1fbd2bd6d1f506293aad2a8b3024b9d8b92e90e827b38a0958e3a1a37fff2c9 */
 /* loaded from: classes.dex */
-public final class xp implements dq, DialogInterface.OnClickListener {
-    public id a;
-    public yp b;
-    public CharSequence c;
-    public final /* synthetic */ eq d;
+public class xp extends ImageView {
+    public final jx4 a;
+    public final wp b;
+    public boolean c;
 
-    public xp(eq eqVar) {
-        this.d = eqVar;
+    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
+    public xp(Context context, AttributeSet attributeSet, int i) {
+        super(context, attributeSet, i);
+        wyb.a(context);
+        this.c = false;
+        zwb.a(getContext(), this);
+        jx4 jx4Var = new jx4(this);
+        this.a = jx4Var;
+        jx4Var.h(attributeSet, i);
+        wp wpVar = new wp(this);
+        this.b = wpVar;
+        wpVar.t(attributeSet, i);
     }
 
-    @Override // dq
-    public final boolean a() {
-        id idVar = this.a;
-        if (idVar != null) {
-            return idVar.isShowing();
+    @Override // android.widget.ImageView, android.view.View
+    public final void drawableStateChanged() {
+        super.drawableStateChanged();
+        jx4 jx4Var = this.a;
+        if (jx4Var != null) {
+            jx4Var.b();
         }
-        return false;
-    }
-
-    @Override // dq
-    public final int b() {
-        return 0;
-    }
-
-    @Override // dq
-    public final void c(int i) {
-        Log.e("AppCompatSpinner", "Cannot set horizontal offset for MODE_DIALOG, ignoring");
-    }
-
-    @Override // dq
-    public final CharSequence d() {
-        return this.c;
-    }
-
-    @Override // dq
-    public final void dismiss() {
-        id idVar = this.a;
-        if (idVar != null) {
-            idVar.dismiss();
-            this.a = null;
+        wp wpVar = this.b;
+        if (wpVar != null) {
+            wpVar.c();
         }
     }
 
-    @Override // dq
-    public final Drawable f() {
+    public ColorStateList getSupportBackgroundTintList() {
+        jx4 jx4Var = this.a;
+        if (jx4Var != null) {
+            return jx4Var.f();
+        }
         return null;
     }
 
-    @Override // dq
-    public final void i(CharSequence charSequence) {
-        this.c = charSequence;
-    }
-
-    @Override // dq
-    public final void j(Drawable drawable) {
-        Log.e("AppCompatSpinner", "Cannot set popup background for MODE_DIALOG, ignoring");
-    }
-
-    @Override // dq
-    public final void k(int i) {
-        Log.e("AppCompatSpinner", "Cannot set vertical offset for MODE_DIALOG, ignoring");
-    }
-
-    @Override // dq
-    public final void l(int i) {
-        Log.e("AppCompatSpinner", "Cannot set horizontal (original) offset for MODE_DIALOG, ignoring");
-    }
-
-    @Override // dq
-    public final void m(int i, int i2) {
-        if (this.b == null) {
-            return;
+    public PorterDuff.Mode getSupportBackgroundTintMode() {
+        jx4 jx4Var = this.a;
+        if (jx4Var != null) {
+            return jx4Var.g();
         }
-        eq eqVar = this.d;
-        dd ddVar = new dd(eqVar.getPopupContext(), (byte) 0);
-        pc pcVar = (pc) ddVar.c;
-        CharSequence charSequence = this.c;
-        if (charSequence != null) {
-            pcVar.d = charSequence;
+        return null;
+    }
+
+    public ColorStateList getSupportImageTintList() {
+        f54 f54Var;
+        wp wpVar = this.b;
+        if (wpVar == null || (f54Var = (f54) wpVar.d) == null) {
+            return null;
         }
-        yp ypVar = this.b;
-        int selectedItemPosition = eqVar.getSelectedItemPosition();
-        pcVar.i = ypVar;
-        pcVar.j = this;
-        pcVar.m = selectedItemPosition;
-        pcVar.l = true;
-        id b0 = ddVar.b0();
-        this.a = b0;
-        AlertController$RecycleListView alertController$RecycleListView = b0.f.e;
-        vp.d(alertController$RecycleListView, i);
-        vp.c(alertController$RecycleListView, i2);
-        this.a.show();
+        return (ColorStateList) f54Var.c;
     }
 
-    @Override // dq
-    public final int n() {
-        return 0;
-    }
-
-    @Override // android.content.DialogInterface.OnClickListener
-    public final void onClick(DialogInterface dialogInterface, int i) {
-        eq eqVar = this.d;
-        eqVar.setSelection(i);
-        if (eqVar.getOnItemClickListener() != null) {
-            eqVar.performItemClick(null, i, this.b.getItemId(i));
+    public PorterDuff.Mode getSupportImageTintMode() {
+        f54 f54Var;
+        wp wpVar = this.b;
+        if (wpVar == null || (f54Var = (f54) wpVar.d) == null) {
+            return null;
         }
-        dismiss();
+        return (PorterDuff.Mode) f54Var.d;
     }
 
-    @Override // dq
-    public final void p(ListAdapter listAdapter) {
-        this.b = (yp) listAdapter;
+    @Override // android.widget.ImageView, android.view.View
+    public final boolean hasOverlappingRendering() {
+        return !(((ImageView) this.b.c).getBackground() instanceof RippleDrawable) && super.hasOverlappingRendering();
+    }
+
+    @Override // android.view.View
+    public void setBackgroundDrawable(Drawable drawable) {
+        super.setBackgroundDrawable(drawable);
+        jx4 jx4Var = this.a;
+        if (jx4Var != null) {
+            jx4Var.i();
+        }
+    }
+
+    @Override // android.view.View
+    public void setBackgroundResource(int i) {
+        super.setBackgroundResource(i);
+        jx4 jx4Var = this.a;
+        if (jx4Var != null) {
+            jx4Var.j(i);
+        }
+    }
+
+    @Override // android.widget.ImageView
+    public void setImageBitmap(Bitmap bitmap) {
+        super.setImageBitmap(bitmap);
+        wp wpVar = this.b;
+        if (wpVar != null) {
+            wpVar.c();
+        }
+    }
+
+    @Override // android.widget.ImageView
+    public void setImageDrawable(Drawable drawable) {
+        wp wpVar = this.b;
+        if (wpVar != null && drawable != null && !this.c) {
+            wpVar.b = drawable.getLevel();
+        }
+        super.setImageDrawable(drawable);
+        if (wpVar != null) {
+            wpVar.c();
+            if (this.c) {
+                return;
+            }
+            ImageView imageView = (ImageView) wpVar.c;
+            if (imageView.getDrawable() != null) {
+                imageView.getDrawable().setLevel(wpVar.b);
+            }
+        }
+    }
+
+    @Override // android.widget.ImageView
+    public void setImageLevel(int i) {
+        super.setImageLevel(i);
+        this.c = true;
+    }
+
+    @Override // android.widget.ImageView
+    public void setImageResource(int i) {
+        wp wpVar = this.b;
+        if (wpVar != null) {
+            ImageView imageView = (ImageView) wpVar.c;
+            if (i != 0) {
+                Drawable a = wxd.a(imageView.getContext(), i);
+                if (a != null) {
+                    dt3.a(a);
+                }
+                imageView.setImageDrawable(a);
+            } else {
+                imageView.setImageDrawable(null);
+            }
+            wpVar.c();
+        }
+    }
+
+    @Override // android.widget.ImageView
+    public void setImageURI(Uri uri) {
+        super.setImageURI(uri);
+        wp wpVar = this.b;
+        if (wpVar != null) {
+            wpVar.c();
+        }
+    }
+
+    public void setSupportBackgroundTintList(ColorStateList colorStateList) {
+        jx4 jx4Var = this.a;
+        if (jx4Var != null) {
+            jx4Var.p(colorStateList);
+        }
+    }
+
+    public void setSupportBackgroundTintMode(PorterDuff.Mode mode) {
+        jx4 jx4Var = this.a;
+        if (jx4Var != null) {
+            jx4Var.q(mode);
+        }
+    }
+
+    public void setSupportImageTintList(ColorStateList colorStateList) {
+        wp wpVar = this.b;
+        if (wpVar != null) {
+            f54 f54Var = (f54) wpVar.d;
+            if (f54Var == null) {
+                f54Var = new f54();
+                wpVar.d = f54Var;
+            }
+            f54Var.c = colorStateList;
+            f54Var.b = true;
+            wpVar.c();
+        }
+    }
+
+    public void setSupportImageTintMode(PorterDuff.Mode mode) {
+        wp wpVar = this.b;
+        if (wpVar != null) {
+            f54 f54Var = (f54) wpVar.d;
+            if (f54Var == null) {
+                f54Var = new f54();
+                wpVar.d = f54Var;
+            }
+            f54Var.d = mode;
+            f54Var.a = true;
+            wpVar.c();
+        }
     }
 }

@@ -1,116 +1,95 @@
 // default package
 
-import android.util.SparseArray;
-
-/* compiled from: r8-map-id-f62e236920763c998eb624a0ee24bec0d616b5d14d253ce5ce80e1d3a8d76c43 */
-/* loaded from: classes.dex */
-public final class a41 implements m94 {
-    public static final h21 s = new h21();
-    public final k94 a;
+/* JADX WARN: Enum visitor error
+jadx.core.utils.exceptions.JadxRuntimeException: Init of enum field 'e' uses external variables
+	at jadx.core.dex.visitors.EnumVisitor.createEnumFieldByConstructor(EnumVisitor.java:451)
+	at jadx.core.dex.visitors.EnumVisitor.processEnumFieldByRegister(EnumVisitor.java:395)
+	at jadx.core.dex.visitors.EnumVisitor.extractEnumFieldsFromFilledArray(EnumVisitor.java:324)
+	at jadx.core.dex.visitors.EnumVisitor.extractEnumFieldsFromInsn(EnumVisitor.java:262)
+	at jadx.core.dex.visitors.EnumVisitor.convertToEnum(EnumVisitor.java:151)
+	at jadx.core.dex.visitors.EnumVisitor.visit(EnumVisitor.java:100)
+ */
+/* JADX WARN: Failed to restore enum class, 'enum' modifier and super class removed */
+/* compiled from: r8-map-id-a1fbd2bd6d1f506293aad2a8b3024b9d8b92e90e827b38a0958e3a1a37fff2c9 */
+/* loaded from: classes2.dex */
+public final class a41 {
+    public static final a41 E;
+    public static final a41 F;
+    public static final a41 G;
+    public static final a41 H;
+    public static final a41 I;
+    public static final a41 J;
+    public static final /* synthetic */ a41[] K;
+    public static final a41 e;
+    public static final a41 f;
+    public static final a41 h;
+    public static final a41 n;
+    public static final a41 r;
+    public static final a41 s;
+    public static final a41 w;
+    public static final a41 x;
+    public static final a41 y;
+    public final String a;
     public final int b;
-    public final jq4 c;
-    public final SparseArray d = new SparseArray();
-    public boolean e;
-    public ni2 f;
-    public long h;
-    public u3a n;
-    public jq4[] r;
+    public final boolean c;
+    public final z31 d;
 
-    public a41(k94 k94Var, int i, jq4 jq4Var) {
-        this.a = k94Var;
-        this.b = i;
-        this.c = jq4Var;
+    static {
+        z31 z31Var = z31.e;
+        a41 a41Var = new a41("PHOTO", 0, "PhotoSavedHint", 2131746978, z31Var);
+        e = a41Var;
+        a41 a41Var2 = new a41("PHOTOS", 1, "PhotosSavedHint", z31Var);
+        f = a41Var2;
+        a41 a41Var3 = new a41("VIDEO", 2, "VideoSavedHint", 2131743223, z31Var);
+        h = a41Var3;
+        a41 a41Var4 = new a41("VIDEOS", 3, "VideosSavedHint", z31Var);
+        n = a41Var4;
+        a41 a41Var5 = new a41("LIVEPHOTO", 4, "LivePhotoSavedHint", 2131748577, z31Var);
+        r = a41Var5;
+        a41 a41Var6 = new a41("LIVEPHOTOS", 5, "LivePhotosSavedHint", z31Var);
+        s = a41Var6;
+        a41 a41Var7 = new a41("MEDIA", 6, "MediaSavedHint", z31Var);
+        w = a41Var7;
+        z31 z31Var2 = z31.d;
+        a41 a41Var8 = new a41("PHOTO_TO_DOWNLOADS", 7, "PhotoSavedToDownloadsHintLinked", 2131746977, z31Var2);
+        x = a41Var8;
+        a41 a41Var9 = new a41("VIDEO_TO_DOWNLOADS", 8, "VideoSavedToDownloadsHintLinked", 2131743222, z31Var2);
+        y = a41Var9;
+        a41 a41Var10 = new a41("GIF", 9, "GifSavedHint", 2131750423, z31.h);
+        E = a41Var10;
+        a41 a41Var11 = new a41("GIF_TO_DOWNLOADS", 10, "GifSavedToDownloadsHintLinked", 2131750422, z31Var2);
+        F = a41Var11;
+        z31 z31Var3 = z31.f;
+        a41 a41Var12 = new a41("AUDIO", 11, "AudioSavedHint", 2131753893, z31Var3);
+        G = a41Var12;
+        a41 a41Var13 = new a41("AUDIOS", 12, "AudiosSavedHint", z31Var3);
+        H = a41Var13;
+        a41 a41Var14 = new a41("UNKNOWN", 13, "FileSavedHintLinked", 2131750785, z31Var2);
+        I = a41Var14;
+        a41 a41Var15 = new a41("UNKNOWNS", 14, "FilesSavedHintLinked", z31Var2);
+        J = a41Var15;
+        K = new a41[]{a41Var, a41Var2, a41Var3, a41Var4, a41Var5, a41Var6, a41Var7, a41Var8, a41Var9, a41Var10, a41Var11, a41Var12, a41Var13, a41Var14, a41Var15};
     }
 
-    @Override // m94
-    public final void B() {
-        SparseArray sparseArray = this.d;
-        jq4[] jq4VarArr = new jq4[sparseArray.size()];
-        for (int i = 0; i < sparseArray.size(); i++) {
-            jq4 jq4Var = ((y31) sparseArray.valueAt(i)).d;
-            jq4Var.getClass();
-            jq4VarArr[i] = jq4Var;
-        }
-        this.r = jq4VarArr;
+    public a41(String str, int i, String str2, z31 z31Var) {
+        this.a = str2;
+        this.d = z31Var;
+        this.b = 0;
+        this.c = true;
     }
 
-    public final ui2 a() {
-        u3a u3aVar = this.n;
-        if (u3aVar instanceof ui2) {
-            return (ui2) u3aVar;
-        }
-        if (u3aVar instanceof yo6) {
-            return ((yo6) u3aVar).a;
-        }
-        return null;
+    public static a41 valueOf(String str) {
+        return (a41) Enum.valueOf(a41.class, str);
     }
 
-    public final void b(ni2 ni2Var, long j, long j2) {
-        this.f = ni2Var;
-        this.h = j2;
-        boolean z = this.e;
-        k94 k94Var = this.a;
-        if (!z) {
-            k94Var.f(this);
-            if (j != -9223372036854775807L) {
-                k94Var.d(0L, j);
-            }
-            this.e = true;
-            return;
-        }
-        if (j == -9223372036854775807L) {
-            j = 0;
-        }
-        k94Var.d(0L, j);
-        int i = 0;
-        while (true) {
-            SparseArray sparseArray = this.d;
-            if (i >= sparseArray.size()) {
-                return;
-            }
-            y31 y31Var = (y31) sparseArray.valueAt(i);
-            if (ni2Var == null) {
-                y31Var.e = y31Var.c;
-            } else {
-                y31Var.f = j2;
-                c7c R = ni2Var.R(y31Var.a);
-                y31Var.e = R;
-                jq4 jq4Var = y31Var.d;
-                if (jq4Var != null) {
-                    R.g(jq4Var);
-                }
-            }
-            i++;
-        }
+    public static a41[] values() {
+        return (a41[]) K.clone();
     }
 
-    @Override // m94
-    public final c7c c0(int i, int i2) {
-        SparseArray sparseArray = this.d;
-        y31 y31Var = (y31) sparseArray.get(i);
-        if (y31Var == null) {
-            y1f.p(this.r == null);
-            y31Var = new y31(i, i2, i2 == this.b ? this.c : null);
-            ni2 ni2Var = this.f;
-            long j = this.h;
-            if (ni2Var == null) {
-                y31Var.e = y31Var.c;
-            } else {
-                y31Var.f = j;
-                c7c R = ni2Var.R(i2);
-                y31Var.e = R;
-                jq4 jq4Var = y31Var.d;
-                if (jq4Var != null) {
-                    R.g(jq4Var);
-                }
-            }
-            sparseArray.put(i, y31Var);
-        }
-        return y31Var;
-    }
-
-    @Override // m94
-    public final void f0(u3a u3aVar) {
-        this.n = u3aVar;
+    public a41(String str, int i, String str2, int i2, z31 z31Var) {
+        this.a = str2;
+        this.b = i2;
+        this.d = z31Var;
+        this.c = false;
     }
 }

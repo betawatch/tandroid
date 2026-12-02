@@ -1,27 +1,11 @@
 // default package
 
-/* compiled from: r8-map-id-f62e236920763c998eb624a0ee24bec0d616b5d14d253ce5ce80e1d3a8d76c43 */
+/* compiled from: r8-map-id-a1fbd2bd6d1f506293aad2a8b3024b9d8b92e90e827b38a0958e3a1a37fff2c9 */
 /* loaded from: classes3.dex */
-public final /* synthetic */ class qn9 implements ed {
-    public final /* synthetic */ byte a;
-    public final /* synthetic */ fn9 b;
+public final class qn9 implements ok9 {
+    public final /* synthetic */ yn9 a;
 
-    public /* synthetic */ qn9(fn9 fn9Var, byte b) {
-        this.a = b;
-        this.b = fn9Var;
-    }
-
-    @Override // ed
-    public final void r(hd hdVar, int i) {
-        byte b = this.a;
-        fn9 fn9Var = this.b;
-        switch (b) {
-            case 1:
-                fn9Var.b();
-                break;
-            default:
-                fn9Var.b();
-                break;
-        }
+    public qn9(yn9 yn9Var) {
+        this.a = yn9Var;
     }
 }

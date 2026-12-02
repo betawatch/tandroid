@@ -1,42 +1,20 @@
 // default package
 
-import android.content.Context;
-import android.os.Looper;
-import com.google.android.gms.common.api.Scope;
-import java.util.Iterator;
-import java.util.Set;
+import android.graphics.Bitmap;
+import android.graphics.NinePatch;
 
-/* compiled from: r8-map-id-f62e236920763c998eb624a0ee24bec0d616b5d14d253ce5ce80e1d3a8d76c43 */
-/* loaded from: classes.dex */
-public abstract class s25 extends sg0 {
-    public final Set E;
+/* compiled from: r8-map-id-a1fbd2bd6d1f506293aad2a8b3024b9d8b92e90e827b38a0958e3a1a37fff2c9 */
+/* loaded from: classes2.dex */
+public final class s25 {
+    public final NinePatch a;
+    public final Bitmap b;
+    public final int c;
+    public final int d;
 
-    /* JADX WARN: Illegal instructions before constructor call */
-    /*
-        Code decompiled incorrectly, please refer to instructions dump.
-    */
-    public s25(int i, df4 df4Var, z25 z25Var, a35 a35Var, Context context, Looper looper) {
-        super(context, looper, r5, i, new bc9((Object) z25Var, (byte) 23), new ru8(a35Var, (byte) 25), (String) df4Var.e);
-        sjf sjfVar;
-        synchronized (sjf.g) {
-            sjf sjfVar2 = sjf.h;
-            if (sjfVar2 == null) {
-                sjfVar2 = new sjf(context.getApplicationContext(), context.getMainLooper());
-                sjf.h = sjfVar2;
-            }
-            sjfVar = sjfVar2;
-        }
-        Object obj = x25.d;
-        x1f.h(z25Var);
-        x1f.h(a35Var);
-        Set set = (Set) df4Var.c;
-        Iterator it = set.iterator();
-        while (it.hasNext()) {
-            if (!set.contains((Scope) it.next())) {
-                rmb.g("Expanding scopes is not permitted, use implied scopes instead");
-                throw null;
-            }
-        }
-        this.E = set;
+    public s25(NinePatch ninePatch, Bitmap bitmap, int i, int i2) {
+        this.a = ninePatch;
+        this.b = bitmap;
+        this.c = i;
+        this.d = i2;
     }
 }

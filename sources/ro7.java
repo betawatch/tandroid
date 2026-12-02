@@ -1,101 +1,384 @@
 // default package
 
-import android.util.SparseArray;
+import android.content.Context;
+import android.os.Build;
+import java.io.File;
+import java.io.FileOutputStream;
+import java.io.InputStream;
+import java.util.zip.ZipEntry;
+import java.util.zip.ZipFile;
+import org.telegram.tgnet.TLObject;
 
-/* JADX WARN: Enum visitor error
-jadx.core.utils.exceptions.JadxRuntimeException: Can't remove SSA var: r0v0 ro7, still in use, count: 1, list:
-  (r0v0 ro7) from 0x0128: INVOKE (r2v11 android.util.SparseArray), (0 int), (r0v0 ro7) VIRTUAL call: android.util.SparseArray.put(int, java.lang.Object):void A[MD:(int, E):void (c)] (LINE:297)
-	at jadx.core.utils.InsnRemover.removeSsaVar(InsnRemover.java:162)
-	at jadx.core.utils.InsnRemover.unbindResult(InsnRemover.java:127)
-	at jadx.core.utils.InsnRemover.lambda$unbindInsns$1(InsnRemover.java:99)
-	at java.base/java.util.ArrayList.forEach(ArrayList.java:1604)
-	at jadx.core.utils.InsnRemover.unbindInsns(InsnRemover.java:98)
-	at jadx.core.utils.InsnRemover.removeAllAndUnbind(InsnRemover.java:252)
-	at jadx.core.dex.visitors.EnumVisitor.convertToEnum(EnumVisitor.java:180)
-	at jadx.core.dex.visitors.EnumVisitor.visit(EnumVisitor.java:100)
- */
-/* JADX WARN: Failed to restore enum class, 'enum' modifier and super class removed */
-/* compiled from: r8-map-id-f62e236920763c998eb624a0ee24bec0d616b5d14d253ce5ce80e1d3a8d76c43 */
+/* compiled from: r8-map-id-a1fbd2bd6d1f506293aad2a8b3024b9d8b92e90e827b38a0958e3a1a37fff2c9 */
 /* loaded from: classes.dex */
-public final class ro7 {
-    /* JADX INFO: Fake field, exist only in values array */
-    EF0(0),
-    /* JADX INFO: Fake field, exist only in values array */
-    EF1(1),
-    /* JADX INFO: Fake field, exist only in values array */
-    EF3(2),
-    /* JADX INFO: Fake field, exist only in values array */
-    EF5(3),
-    /* JADX INFO: Fake field, exist only in values array */
-    EF7(4),
-    /* JADX INFO: Fake field, exist only in values array */
-    EF9(5),
-    /* JADX INFO: Fake field, exist only in values array */
-    EF11(6),
-    /* JADX INFO: Fake field, exist only in values array */
-    EF13(7),
-    /* JADX INFO: Fake field, exist only in values array */
-    EF15(8),
-    /* JADX INFO: Fake field, exist only in values array */
-    EF14(9),
-    /* JADX INFO: Fake field, exist only in values array */
-    EF12(10),
-    /* JADX INFO: Fake field, exist only in values array */
-    EF10(11),
-    /* JADX INFO: Fake field, exist only in values array */
-    EF8(12),
-    /* JADX INFO: Fake field, exist only in values array */
-    EF6(13),
-    /* JADX INFO: Fake field, exist only in values array */
-    EF4(14),
-    /* JADX INFO: Fake field, exist only in values array */
-    EF2(15),
-    /* JADX INFO: Fake field, exist only in values array */
-    EF6(16),
-    /* JADX INFO: Fake field, exist only in values array */
-    EF4(17),
-    /* JADX INFO: Fake field, exist only in values array */
-    EF2(18),
-    /* JADX INFO: Fake field, exist only in values array */
-    EF6(19),
-    /* JADX INFO: Fake field, exist only in values array */
-    EF236(100);
+public abstract class ro7 {
+    public static volatile boolean a = false;
+    public static final StringBuilder b = new StringBuilder();
+    public static final int[] c = {2002, 2000, 1920, 1601, 1600, 1001, 1000, 960, 800, 800, 480, 400, 400, 2048};
 
-    public static final SparseArray a;
-
-    static {
-        SparseArray sparseArray = new SparseArray();
-        a = sparseArray;
-        sparseArray.put(0, r0);
-        sparseArray.put(1, r1);
-        sparseArray.put(2, r3);
-        sparseArray.put(3, r5);
-        sparseArray.put(4, r7);
-        sparseArray.put(5, r9);
-        sparseArray.put(6, r11);
-        sparseArray.put(7, r13);
-        sparseArray.put(8, r15);
-        sparseArray.put(9, r14);
-        sparseArray.put(10, r12);
-        sparseArray.put(11, r10);
-        sparseArray.put(12, r8);
-        sparseArray.put(13, r6);
-        sparseArray.put(14, r4);
-        sparseArray.put(15, r2);
-        sparseArray.put(16, r6);
-        sparseArray.put(17, r4);
-        sparseArray.put(18, r2);
-        sparseArray.put(19, r6);
+    public static String a() {
+        String str = "mips";
+        String str2 = "armeabi";
+        try {
+            String str3 = Build.CPU_ABI;
+            if (str3.equalsIgnoreCase("x86_64")) {
+                str = "x86_64";
+            } else if (str3.equalsIgnoreCase("arm64-v8a")) {
+                str = "arm64-v8a";
+            } else if (str3.equalsIgnoreCase("armeabi-v7a")) {
+                str = "armeabi-v7a";
+            } else {
+                if (!str3.equalsIgnoreCase("armeabi")) {
+                    if (str3.equalsIgnoreCase("x86")) {
+                        str = "x86";
+                    } else if (!str3.equalsIgnoreCase("mips")) {
+                        if (d21.a) {
+                            ve4.d("Unsupported arch: ".concat(str3));
+                        }
+                    }
+                }
+                str = "armeabi";
+            }
+            str2 = str;
+        } catch (Exception e) {
+            ve4.g(e, true);
+        }
+        String property = System.getProperty("os.arch");
+        return (property == null || !property.contains("686")) ? str2 : "x86";
     }
 
-    public ro7(int i) {
+    public static void b(int i, d38 d38Var) {
+        d38Var.K(7);
+        byte[] bArr = d38Var.a;
+        bArr[0] = -84;
+        bArr[1] = 64;
+        bArr[2] = -1;
+        bArr[3] = -1;
+        bArr[4] = (byte) ((i >> 16) & es7.d4);
+        bArr[5] = (byte) ((i >> 8) & es7.d4);
+        bArr[6] = (byte) (i & es7.d4);
     }
 
-    public static ro7 valueOf(String str) {
-        return (ro7) Enum.valueOf(ro7.class, str);
+    /* JADX WARN: Removed duplicated region for block: B:31:0x007d A[Catch: all -> 0x0098, TryCatch #1 {all -> 0x0098, blocks: (B:11:0x0010, B:13:0x001b, B:27:0x0023, B:36:0x0054, B:38:0x0058, B:39:0x005d, B:29:0x0079, B:31:0x007d, B:32:0x0090, B:43:0x0069), top: B:10:0x0010, outer: #2, inners: #0, #3 }] */
+    /* JADX WARN: Removed duplicated region for block: B:34:0x0097 A[RETURN] */
+    /*
+        Code decompiled incorrectly, please refer to instructions dump.
+    */
+    public static synchronized void c(Context context) {
+        StringBuilder sb = b;
+        synchronized (ro7.class) {
+            if (a) {
+                return;
+            }
+            try {
+                try {
+                    System.loadLibrary("tmessages.49");
+                    a = true;
+                    if (d21.a) {
+                        ve4.b("loaded normal lib");
+                    }
+                } catch (Error e) {
+                    ve4.g(e, true);
+                    StringBuilder sb2 = b;
+                    sb2.append("128: ");
+                    sb2.append(e);
+                    sb2.append("\n");
+                    String a2 = a();
+                    File file = new File(context.getFilesDir(), "lib");
+                    file.mkdirs();
+                    File file2 = new File(file, "libtmessages.49loc.so");
+                    if (file2.exists()) {
+                        try {
+                            if (d21.a) {
+                                ve4.b("Load local lib");
+                            }
+                            System.load(file2.getAbsolutePath());
+                            a = true;
+                            return;
+                        } catch (Error e2) {
+                            StringBuilder sb3 = b;
+                            sb3.append(e2);
+                            sb3.append("\n");
+                            ve4.g(e2, true);
+                            file2.delete();
+                            if (d21.a) {
+                                ve4.d("Library not found, arch = ".concat(a2));
+                                sb.append("Library not found, arch = ".concat(a2));
+                                sb.append("\n");
+                            }
+                            if (d(context, file, file2, a2)) {
+                                return;
+                            }
+                            System.loadLibrary("tmessages.49");
+                            a = true;
+                        }
+                    }
+                    if (d21.a) {
+                    }
+                    if (d(context, file, file2, a2)) {
+                    }
+                    try {
+                        System.loadLibrary("tmessages.49");
+                        a = true;
+                    } catch (Error e3) {
+                        ve4.g(e3, true);
+                        StringBuilder sb4 = b;
+                        sb4.append("184: ");
+                        sb4.append(e3);
+                        sb4.append("\n");
+                    }
+                }
+            } catch (Throwable th) {
+                th.printStackTrace();
+                StringBuilder sb5 = b;
+                sb5.append("176: ");
+                sb5.append(th);
+                sb5.append("\n");
+                System.loadLibrary("tmessages.49");
+                a = true;
+            }
+        }
     }
 
-    public static ro7[] values() {
-        return (ro7[]) b.clone();
+    /* JADX WARN: Multi-variable type inference failed */
+    /* JADX WARN: Removed duplicated region for block: B:59:0x00d3 A[EXC_TOP_SPLITTER, SYNTHETIC] */
+    /* JADX WARN: Removed duplicated region for block: B:66:? A[SYNTHETIC] */
+    /* JADX WARN: Removed duplicated region for block: B:67:0x00c9 A[EXC_TOP_SPLITTER, SYNTHETIC] */
+    /* JADX WARN: Type inference failed for: r3v2 */
+    /* JADX WARN: Type inference failed for: r3v4, types: [java.util.zip.ZipFile] */
+    /* JADX WARN: Type inference failed for: r3v7, types: [int] */
+    /*
+        Code decompiled incorrectly, please refer to instructions dump.
+    */
+    public static boolean d(Context context, File file, File file2, String str) {
+        ?? r3;
+        ZipFile zipFile;
+        try {
+            for (File file3 : file.listFiles()) {
+                file3.delete();
+            }
+        } catch (Exception e) {
+            ve4.g(e, true);
+        }
+        InputStream inputStream = null;
+        try {
+            try {
+                zipFile = new ZipFile(context.getApplicationInfo().sourceDir);
+                try {
+                    ZipEntry entry = zipFile.getEntry("lib/" + str + "/libtmessages.49.so");
+                    if (entry == null) {
+                        throw new Exception("Unable to find file in apk:lib/" + str + "/tmessages.49");
+                    }
+                    InputStream inputStream2 = zipFile.getInputStream(entry);
+                    FileOutputStream fileOutputStream = new FileOutputStream(file2);
+                    byte[] bArr = new byte[TLObject.FLAG_12];
+                    while (true) {
+                        int read = inputStream2.read(bArr);
+                        if (read <= 0) {
+                            break;
+                        }
+                        Thread.yield();
+                        fileOutputStream.write(bArr, 0, read);
+                    }
+                    fileOutputStream.close();
+                    file2.setReadable(true, false);
+                    file2.setExecutable(true, false);
+                    file2.setWritable(true);
+                    try {
+                        System.load(file2.getAbsolutePath());
+                        a = true;
+                    } catch (Error e2) {
+                        ve4.g(e2, true);
+                    }
+                    try {
+                        inputStream2.close();
+                    } catch (Exception e3) {
+                        ve4.g(e3, true);
+                    }
+                    try {
+                        zipFile.close();
+                    } catch (Exception e4) {
+                        ve4.g(e4, true);
+                    }
+                    return true;
+                } catch (Exception e5) {
+                    e = e5;
+                    ve4.g(e, true);
+                    if (0 != 0) {
+                        try {
+                            inputStream.close();
+                        } catch (Exception e6) {
+                            ve4.g(e6, true);
+                        }
+                    }
+                    if (zipFile != null) {
+                        try {
+                            zipFile.close();
+                        } catch (Exception e7) {
+                            ve4.g(e7, true);
+                        }
+                    }
+                    return false;
+                }
+            } catch (Throwable th) {
+                th = th;
+                if (0 != 0) {
+                    try {
+                        inputStream.close();
+                    } catch (Exception e8) {
+                        ve4.g(e8, true);
+                    }
+                }
+                if (r3 != 0) {
+                    throw th;
+                }
+                try {
+                    r3.close();
+                    throw th;
+                } catch (Exception e9) {
+                    ve4.g(e9, true);
+                    throw th;
+                }
+            }
+        } catch (Exception e10) {
+            e = e10;
+            zipFile = null;
+        } catch (Throwable th2) {
+            th = th2;
+            r3 = 0;
+            if (0 != 0) {
+            }
+            if (r3 != 0) {
+            }
+        }
+    }
+
+    /* JADX WARN: Code restructure failed: missing block: B:40:0x0080, code lost:
+    
+        if (r9 == 11) goto L46;
+     */
+    /* JADX WARN: Code restructure failed: missing block: B:44:0x0085, code lost:
+    
+        if (r9 != 11) goto L45;
+     */
+    /* JADX WARN: Code restructure failed: missing block: B:46:0x008a, code lost:
+    
+        if (r9 != 8) goto L45;
+     */
+    /*
+        Code decompiled incorrectly, please refer to instructions dump.
+    */
+    public static j4 e(ze1 ze1Var) {
+        int i;
+        int i2;
+        int f = ze1Var.f(16);
+        int f2 = ze1Var.f(16);
+        if (f2 == 65535) {
+            f2 = ze1Var.f(24);
+            i = 7;
+        } else {
+            i = 4;
+        }
+        int i3 = f2 + i;
+        if (f == 44097) {
+            i3 += 2;
+        }
+        if (ze1Var.f(2) == 3) {
+            do {
+                ze1Var.f(2);
+            } while (ze1Var.e());
+        }
+        int f3 = ze1Var.f(10);
+        if (ze1Var.e() && ze1Var.f(3) > 0) {
+            ze1Var.n(2);
+        }
+        int i4 = ze1Var.e() ? 48000 : 44100;
+        int f4 = ze1Var.f(4);
+        int[] iArr = c;
+        if (i4 == 44100 && f4 == 13) {
+            i2 = iArr[f4];
+        } else if (i4 != 48000 || f4 >= 14) {
+            i2 = 0;
+        } else {
+            int i5 = iArr[f4];
+            int i6 = f3 % 5;
+            if (i6 != 1) {
+                if (i6 == 2) {
+                    if (f4 != 8) {
+                    }
+                    i2 = i5 + 1;
+                } else if (i6 != 3) {
+                    if (i6 == 4) {
+                        if (f4 != 3) {
+                            if (f4 != 8) {
+                            }
+                        }
+                        i2 = i5 + 1;
+                    }
+                    i2 = i5;
+                }
+            }
+            if (f4 != 3) {
+            }
+            i2 = i5 + 1;
+        }
+        return new j4(i4, i3, i2);
+    }
+
+    public static void f(ze1 ze1Var, i4 i4Var) {
+        int f = ze1Var.f(5);
+        ze1Var.n(2);
+        if (ze1Var.e()) {
+            ze1Var.n(5);
+        }
+        if (f >= 7 && f <= 10) {
+            ze1Var.m();
+        }
+        if (ze1Var.e()) {
+            int f2 = ze1Var.f(3);
+            if (i4Var.b == -1 && f >= 0 && f <= 15 && (f2 == 0 || f2 == 1)) {
+                i4Var.b = f;
+            }
+            if (ze1Var.e()) {
+                h(ze1Var);
+            }
+        }
+    }
+
+    public static void g(ze1 ze1Var, i4 i4Var) {
+        ze1Var.n(2);
+        boolean e = ze1Var.e();
+        int f = ze1Var.f(8);
+        for (int i = 0; i < f; i++) {
+            ze1Var.n(2);
+            if (ze1Var.e()) {
+                ze1Var.n(5);
+            }
+            if (e) {
+                ze1Var.n(24);
+            } else {
+                if (ze1Var.e()) {
+                    if (!ze1Var.e()) {
+                        ze1Var.n(4);
+                    }
+                    i4Var.c = ze1Var.f(6) + 1;
+                }
+                ze1Var.n(4);
+            }
+        }
+        if (ze1Var.e()) {
+            ze1Var.n(3);
+            if (ze1Var.e()) {
+                h(ze1Var);
+            }
+        }
+    }
+
+    public static void h(ze1 ze1Var) {
+        int f = ze1Var.f(6);
+        if (f < 2 || f > 42) {
+            throw g38.d(String.format("Invalid language tag bytes number: %d. Must be between 2 and 42.", Integer.valueOf(f)));
+        }
+        ze1Var.n(f << 3);
     }
 }

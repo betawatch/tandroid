@@ -1,115 +1,420 @@
 // default package
 
 import android.content.Context;
-import android.content.Intent;
-import android.content.pm.PackageInfo;
-import android.content.pm.PackageManager;
-import android.content.pm.ResolveInfo;
-import android.util.Log;
-import java.util.List;
+import android.graphics.SurfaceTexture;
+import android.net.Uri;
+import android.text.Editable;
+import android.view.View;
+import java.util.ArrayList;
+import java.util.HashMap;
+import java.util.Locale;
+import org.telegram.SQLite.SQLiteDatabase;
+import org.telegram.messenger.Utilities;
+import org.telegram.messenger.camera.CameraView;
+import org.telegram.tgnet.ConnectionsManager;
+import org.telegram.tgnet.TLObject;
+import org.telegram.tgnet.TLRPC;
+import org.telegram.tgnet.tl.TL_account;
+import org.telegram.tgnet.tl.TL_chatlists;
+import org.telegram.ui.ActionBar.e;
+import org.telegram.ui.Components.UndoView;
+import org.telegram.ui.LaunchActivity;
+import org.telegram.ui.ProfileActivity;
+import org.telegram.ui.Stories.recorder.FfmpegAudioWaveformLoader;
+import org.telegram.ui.o;
 
-/* compiled from: r8-map-id-f62e236920763c998eb624a0ee24bec0d616b5d14d253ce5ce80e1d3a8d76c43 */
-/* loaded from: classes.dex */
-public final class fj7 {
-    public byte a;
-    public int b;
-    public String c;
-    public Object d;
-    public Object e;
+/* compiled from: r8-map-id-a1fbd2bd6d1f506293aad2a8b3024b9d8b92e90e827b38a0958e3a1a37fff2c9 */
+/* loaded from: classes2.dex */
+public final /* synthetic */ class fj7 implements Runnable {
+    public final /* synthetic */ byte a;
+    public final /* synthetic */ int b;
+    public final /* synthetic */ Object c;
+    public final /* synthetic */ Object d;
 
-    public static String b(ik4 ik4Var) {
-        ik4Var.a();
-        xk4 xk4Var = ik4Var.c;
-        String str = xk4Var.e;
-        if (str != null) {
-            return str;
-        }
-        ik4Var.a();
-        String str2 = xk4Var.b;
-        if (!str2.startsWith("1:")) {
-            return str2;
-        }
-        String[] split = str2.split(":");
-        if (split.length < 2) {
-            return null;
-        }
-        String str3 = split[1];
-        if (str3.isEmpty()) {
-            return null;
-        }
-        return str3;
+    public /* synthetic */ fj7(px pxVar, int i, int[] iArr, int[] iArr2) {
+        this.a = (byte) 6;
+        this.c = pxVar;
+        this.b = i;
+        this.d = iArr2;
     }
 
-    public final synchronized String a() {
-        if (this.c == null) {
-            f();
-        }
-        return this.c;
-    }
-
-    public final synchronized int c() {
-        PackageInfo d;
-        if (this.b == 0 && (d = d("com.google.android.gms")) != null) {
-            this.b = d.versionCode;
-        }
-        return this.b;
-    }
-
-    public final PackageInfo d(String str) {
-        try {
-            return ((Context) this.d).getPackageManager().getPackageInfo(str, 0);
-        } catch (PackageManager.NameNotFoundException e) {
-            Log.w("FirebaseMessaging", "Failed to find package " + e);
-            return null;
-        }
-    }
-
-    public final boolean e() {
-        byte b;
-        synchronized (this) {
-            b = this.a;
-            if (b == 0) {
-                PackageManager packageManager = ((Context) this.d).getPackageManager();
-                if (packageManager.checkPermission("com.google.android.c2dm.permission.SEND", "com.google.android.gms") == -1) {
-                    Log.e("FirebaseMessaging", "Google Play services missing or without correct permission.");
-                    b = 0;
+    /* JADX WARN: Multi-variable type inference failed */
+    @Override // java.lang.Runnable
+    public final void run() {
+        byte b = 5;
+        UndoView undoView = null;
+        switch (this.a) {
+            case 0:
+                pj7 pj7Var = (pj7) this.c;
+                int i = this.b;
+                TLRPC.Message message = (TLRPC.Message) this.d;
+                try {
+                    long j = message.id;
+                    if (t87.a4(message)) {
+                        i = 5;
+                    } else if (t87.c5(message)) {
+                        i = 9;
+                    }
+                    SQLiteDatabase sQLiteDatabase = pj7Var.b;
+                    if (i == 9) {
+                        Locale locale = Locale.US;
+                        sQLiteDatabase.executeFast("UPDATE welcome_messages SET send_state = 2 WHERE mid = " + j + " AND dialog_id = " + t87.B0(message)).stepThis().dispose();
+                        break;
+                    } else if (i == 5) {
+                        Locale locale2 = Locale.US;
+                        sQLiteDatabase.executeFast("UPDATE quick_replies_messages SET send_state = 2 WHERE mid = " + j + " AND topic_id = " + t87.H1(pj7Var.currentAccount, message)).stepThis().dispose();
+                        break;
+                    } else if (i == 1) {
+                        Locale locale3 = Locale.US;
+                        sQLiteDatabase.executeFast("UPDATE scheduled_messages_v2 SET send_state = 2 WHERE mid = " + j + " AND uid = " + t87.B0(message)).stepThis().dispose();
+                        break;
+                    } else {
+                        Locale locale4 = Locale.US;
+                        sQLiteDatabase.executeFast("UPDATE messages_v2 SET send_state = 2 WHERE mid = " + j + " AND uid = " + t87.B0(message)).stepThis().dispose();
+                        pj7Var.b.executeFast("UPDATE messages_topics SET send_state = 2 WHERE mid = " + j + " AND uid = " + t87.B0(message)).stepThis().dispose();
+                        break;
+                    }
+                } catch (Exception e) {
+                    pj7Var.p(e, true);
+                    return;
+                }
+            case 1:
+                int i2 = this.b;
+                Context context = (Context) this.c;
+                ky0[] ky0VarArr = (ky0[]) this.d;
+                String str = zg7.s1(i2).l4.i3.f;
+                if (!str.startsWith("http://") && !str.startsWith("https://")) {
+                    str = "https://".concat(str);
+                }
+                k11.u(context, str);
+                ky0VarArr[0].dismiss();
+                break;
+            case 2:
+                int[] iArr = (int[]) this.c;
+                int i3 = this.b;
+                rd7 rd7Var = (rd7) this.d;
+                iArr[0] = i3;
+                rd7Var.run();
+                break;
+            case 3:
+                o oVar = (o) this.c;
+                String str2 = (String) this.d;
+                int i4 = this.b;
+                HashMap hashMap = new HashMap(oVar.v0[0].c.x);
+                ArrayList arrayList = new ArrayList(oVar.v0[0].c.y);
+                oVar.X0 = null;
+                Utilities.g.c(new ob7((Object) oVar, (Object) arrayList, (Object) hashMap, (Object) str2, i4, (byte) 4));
+                break;
+            case 4:
+                int i5 = this.b;
+                TLRPC.TL_chatInviteJoinResultWebView tL_chatInviteJoinResultWebView = (TLRPC.TL_chatInviteJoinResultWebView) this.c;
+                TLRPC.Chat chat = (TLRPC.Chat) this.d;
+                zg7.s1(i5).i4(tL_chatInviteJoinResultWebView.users, false);
+                yq0.b(i5).c(-chat.id, tL_chatInviteJoinResultWebView.bot_id, tL_chatInviteJoinResultWebView.query_id, false);
+                break;
+            case 5:
+                o oVar2 = (o) this.c;
+                int i6 = this.b;
+                hu huVar = (hu) this.d;
+                if (oVar2.J0 == i6 && oVar2.H0 != 0) {
+                    ConnectionsManager.getInstance(oVar2.Y).cancelRequest(oVar2.H0, false);
+                    oVar2.H0 = 0;
+                }
+                if (oVar2.O0 == huVar) {
+                    oVar2.O0 = null;
+                    break;
+                }
+                break;
+            case 6:
+                px pxVar = (px) this.c;
+                int i7 = this.b;
+                int[] iArr2 = (int[]) this.d;
+                pxVar.L = i7;
+                pxVar.K = iArr2;
+                pxVar.N.d0();
+                break;
+            case 7:
+                int[] iArr3 = (int[]) this.c;
+                int i8 = this.b;
+                as7[] as7VarArr = (as7[]) this.d;
+                if (iArr3[0] >= 0) {
+                    ConnectionsManager.getInstance(i8).cancelRequest(iArr3[0], true);
+                    iArr3[0] = -1;
+                }
+                if (as7VarArr[0] != null) {
+                    es7.f(i8).n(as7VarArr[0], 60);
+                    as7VarArr[0] = null;
+                    break;
+                }
+                break;
+            case 8:
+                p51 p51Var = (p51) this.c;
+                p51Var.b.add(this.b, (TL_account.TL_businessChatLink) this.d);
+                es7.f(p51Var.a).k(es7.J1, new Object[0]);
+                break;
+            case 9:
+                String str3 = (String) this.c;
+                int i9 = this.b;
+                ky0[] ky0VarArr2 = (ky0[]) this.d;
+                TLRPC.TL_inputGroupCallSlug tL_inputGroupCallSlug = new TLRPC.TL_inputGroupCallSlug();
+                Uri parse = Uri.parse(str3);
+                tL_inputGroupCallSlug.slug = parse.getPathSegments().get(parse.getPathSegments().size() - 1);
+                brc.g(LaunchActivity.H1, i9, tL_inputGroupCallSlug, false, null, null);
+                ky0VarArr2[0].dismiss();
+                break;
+            case 10:
+                ((CameraView) this.c).lambda$createCamera$11(this.b, (SurfaceTexture) this.d);
+                break;
+            case 11:
+                ((CameraView) this.c).lambda$createCamera$10((CameraView.CameraGLThread) this.d, this.b);
+                break;
+            case 12:
+                bw1 bw1Var = (bw1) this.c;
+                int i10 = this.b;
+                oz ozVar = (oz) this.d;
+                bw1Var.A0.A0(0, i10, null);
+                if (!ol.F3(ozVar)) {
+                    ozVar.clearFocus();
+                    ozVar.requestFocus();
+                }
+                ol.e3(new mp1(ozVar, null == true ? 1 : 0), 100L);
+                break;
+            case 13:
+                fu1 fu1Var = (fu1) this.c;
+                em1 em1Var = (em1) this.d;
+                int i11 = this.b;
+                t87 messageObject = em1Var.getMessageObject();
+                bw1 bw1Var2 = fu1Var.a.R;
+                bw1Var2.k(i11, messageObject.e1(), true, t87.B0(messageObject.k) == bw1Var2.d7 ? 1 : 0, true, 0);
+                break;
+            case 14:
+                r32 r32Var = (r32) this.c;
+                TLObject tLObject = (TLObject) this.d;
+                int i12 = this.b;
+                if (tLObject instanceof TLRPC.TL_webViewResultUrl) {
+                    TLRPC.TL_webViewResultUrl tL_webViewResultUrl = (TLRPC.TL_webViewResultUrl) tLObject;
+                    r32Var.N = tL_webViewResultUrl.query_id;
+                    r32Var.J.q(i12, tL_webViewResultUrl.url, tL_webViewResultUrl.same_origin);
+                    ol.d3(r32Var.h0);
+                    break;
+                }
+                break;
+            case 15:
+                ywc.O0(this.b, (stb) this.d, ((p52) this.c).getContext());
+                break;
+            case 16:
+                o82 o82Var = (o82) this.c;
+                int i13 = this.b;
+                View view = (View) this.d;
+                o82Var.k0 = 0;
+                o82Var.j0 = i13;
+                if (view instanceof qqb) {
+                    o82Var.i0((qqb) view, true);
+                    break;
                 } else {
-                    if (!q1f.a()) {
-                        Intent intent = new Intent("com.google.android.c2dm.intent.REGISTER");
-                        intent.setPackage("com.google.android.gms");
-                        List<ResolveInfo> queryIntentServices = packageManager.queryIntentServices(intent, 0);
-                        if (queryIntentServices != null && queryIntentServices.size() > 0) {
-                            this.a = (byte) 1;
-                            b = 1;
+                    o82Var.K.g(o82Var.U0);
+                    break;
+                }
+            case 17:
+                ha2 ha2Var = (ha2) this.c;
+                om omVar = (om) this.d;
+                int i14 = this.b;
+                Editable text = ha2Var.h.getText();
+                int spanStart = text.getSpanStart(omVar);
+                int spanEnd = text.getSpanEnd(omVar);
+                int i15 = spanEnd - spanStart;
+                if (spanStart != -1 && spanEnd != -1) {
+                    ha2Var.h.getText().delete(spanStart, spanEnd);
+                    ea2 ea2Var = ha2Var.h;
+                    ea2Var.setSelection(Math.min(i14 - i15, ea2Var.getText().length()));
+                    break;
+                }
+                break;
+            case 18:
+                tk3 tk3Var = (tk3) this.c;
+                int i16 = this.b;
+                TLRPC.Dialog dialog = (TLRPC.Dialog) this.d;
+                rl3 rl3Var = tk3Var.k0;
+                ArrayList arrayList2 = rl3Var.T1;
+                if (arrayList2 != null && i16 >= 0 && i16 < arrayList2.size()) {
+                    rl3Var.T1.add(i16, dialog);
+                    rl3Var.f0[0].b(true);
+                    break;
+                }
+                break;
+            case 19:
+                pl3 pl3Var = (pl3) this.c;
+                TLRPC.Dialog dialog2 = (TLRPC.Dialog) this.d;
+                int i17 = this.b;
+                ql3 ql3Var = pl3Var.h;
+                rl3 rl3Var2 = pl3Var.i;
+                rl3Var2.U1 = true;
+                rl3Var2.getMessagesController().b(0, i17, dialog2.id);
+                rl3Var2.U1 = false;
+                ArrayList W0 = rl3Var2.getMessagesController().W0(0);
+                int indexOf = W0.indexOf(dialog2);
+                if (indexOf >= 0) {
+                    ArrayList W02 = rl3Var2.getMessagesController().W0(1);
+                    if (!W02.isEmpty() || indexOf != 1) {
+                        rl3Var2.U4(true, true);
+                        ql3Var.y.D();
+                        ql3Var.b(true);
+                        rl3Var2.I2();
+                    }
+                    if (W02.isEmpty()) {
+                        W0.remove(0);
+                        if (indexOf == 1) {
+                            rl3Var2.U4(true, true);
+                            ql3Var.b(true);
+                            rl3Var2.I2();
+                            break;
+                        } else {
+                            if (!rl3Var2.T1.isEmpty()) {
+                                rl3Var2.T1.remove(0);
+                            }
+                            ql3Var.y.D();
+                            ql3Var.b(true);
+                            break;
                         }
                     }
-                    Intent intent2 = new Intent("com.google.iid.TOKEN_REQUEST");
-                    intent2.setPackage("com.google.android.gms");
-                    List<ResolveInfo> queryBroadcastReceivers = packageManager.queryBroadcastReceivers(intent2, 0);
-                    if (queryBroadcastReceivers == null || queryBroadcastReceivers.size() <= 0) {
-                        Log.w("FirebaseMessaging", "Failed to resolve IID implementation package, falling back");
-                        if (q1f.a()) {
-                            this.a = (byte) 2;
-                            b = 2;
-                        } else {
-                            this.a = (byte) 1;
-                            b = 1;
+                } else {
+                    ql3Var.b(false);
+                    break;
+                }
+                break;
+            case 20:
+                s2a s2aVar = (s2a) this.c;
+                int i18 = this.b;
+                String str4 = (String) this.d;
+                int i19 = s2aVar.t0;
+                s2aVar.r = null;
+                if (i18 == s2aVar.e0) {
+                    if (s2aVar.n >= 0) {
+                        ConnectionsManager.getInstance(i19).cancelRequest(s2aVar.n, true);
+                    }
+                    TLRPC.TL_channels_searchPosts tL_channels_searchPosts = new TLRPC.TL_channels_searchPosts();
+                    tL_channels_searchPosts.flags |= 1;
+                    tL_channels_searchPosts.hashtag = str4;
+                    tL_channels_searchPosts.limit = 3;
+                    tL_channels_searchPosts.offset_peer = new TLRPC.TL_inputPeerEmpty();
+                    s2aVar.n = ConnectionsManager.getInstance(i19).sendRequest(tL_channels_searchPosts, new lf7((Object) s2aVar, i18, (Object) str4, (byte) 4));
+                    break;
+                }
+                break;
+            case 21:
+                int i20 = this.b;
+                int[] iArr4 = (int[]) this.c;
+                op3 op3Var = (op3) this.d;
+                es7 f = es7.f(i20);
+                for (int i21 : iArr4) {
+                    f.n(op3Var, i21);
+                }
+                break;
+            case 22:
+                ms3 ms3Var = (ms3) this.c;
+                t87 t87Var = (t87) this.d;
+                int i22 = this.b;
+                ArrayList arrayList3 = ms3Var.H;
+                TLRPC.Document F0 = t87Var.F0();
+                for (int i23 = 0; i23 < arrayList3.size(); i23++) {
+                    TLRPC.Document F02 = ((t87) arrayList3.get(i23)).F0();
+                    if (F02 == null || (F0 != null && F02.id == F0.id)) {
+                        arrayList3.remove(i23);
+                        ms3Var.getNotificationCenter().k(es7.e5, new Object[0]);
+                        if (i22 == 0) {
+                            es7.e().k(es7.S4, 1, pf6.a0("MessageNotFound", null, 2131748295, new Object[0]));
+                            break;
+                        } else if (i22 == -1) {
+                            LaunchActivity.E(2);
+                            break;
                         }
-                    } else {
-                        this.a = (byte) 2;
-                        b = 2;
                     }
                 }
-            }
+                break;
+            case 23:
+                d04 d04Var = (d04) this.c;
+                am6 am6Var = (am6) this.d;
+                int i24 = this.b;
+                e eVar = d04Var.Q2.i1;
+                if (eVar instanceof bw1) {
+                    bw1 bw1Var3 = (bw1) eVar;
+                    bw1Var3.i6();
+                    undoView = bw1Var3.N3;
+                } else if (eVar instanceof ProfileActivity) {
+                    undoView = ((ProfileActivity) eVar).M;
+                }
+                UndoView undoView2 = undoView;
+                if (undoView2 != null) {
+                    if (am6Var.m() == 1) {
+                        undoView2.m(((TLRPC.Dialog) am6Var.n(0)).id, Integer.valueOf(i24), 53);
+                        break;
+                    } else {
+                        undoView2.k(0L, 53, Integer.valueOf(i24), Integer.valueOf(am6Var.m()), null, null);
+                        break;
+                    }
+                }
+                break;
+            case 24:
+                o34 o34Var = (o34) this.c;
+                pd[] pdVarArr = (pd[]) this.d;
+                int i25 = this.b;
+                pd pdVar = pdVarArr[0];
+                if (pdVar != null) {
+                    pdVar.setOnCancelListener(new eu0(o34Var, i25, b));
+                    pdVarArr[0].show();
+                    break;
+                }
+                break;
+            case 25:
+                ((FfmpegAudioWaveformLoader) this.c).lambda$new$0((String) this.d, this.b);
+                break;
+            case 26:
+                ((FfmpegAudioWaveformLoader) this.c).lambda$receiveChunk$1((short[]) this.d, this.b);
+                break;
+            case 27:
+                int i26 = this.b;
+                e eVar2 = (e) this.c;
+                qic qicVar = (qic) this.d;
+                TL_chatlists.TL_chatlists_getLeaveChatlistSuggestions tL_chatlists_getLeaveChatlistSuggestions = new TL_chatlists.TL_chatlists_getLeaveChatlistSuggestions();
+                TL_chatlists.TL_inputChatlistDialogFilter tL_inputChatlistDialogFilter = new TL_chatlists.TL_inputChatlistDialogFilter();
+                tL_chatlists_getLeaveChatlistSuggestions.chatlist = tL_inputChatlistDialogFilter;
+                tL_inputChatlistDialogFilter.filter_id = i26;
+                eVar2.getConnectionsManager().sendRequest(tL_chatlists_getLeaveChatlistSuggestions, new lf7((Object) eVar2, i26, (Object) qicVar, (byte) 7));
+                break;
+            case 28:
+                ((View) this.d).postOnAnimation(new en3(this.c, this.b, (byte) 10));
+                break;
+            default:
+                l75 l75Var = (l75) this.c;
+                i5d i5dVar = (i5d) this.d;
+                int i27 = this.b;
+                m75 m75Var = l75Var.c;
+                if (m75Var.c(i5dVar, i27)) {
+                    m75Var.f("invalid streaming JSON");
+                    break;
+                }
+                break;
         }
-        return b != 0;
     }
 
-    public final synchronized void f() {
-        PackageInfo d = d(((Context) this.d).getPackageName());
-        if (d != null) {
-            this.c = Integer.toString(d.versionCode);
-            this.e = d.versionName;
-        }
+    public /* synthetic */ fj7(int i, Object obj, Object obj2, byte b) {
+        this.a = b;
+        this.b = i;
+        this.c = obj;
+        this.d = obj2;
+    }
+
+    public /* synthetic */ fj7(Object obj, int i, Object obj2, byte b) {
+        this.a = b;
+        this.c = obj;
+        this.b = i;
+        this.d = obj2;
+    }
+
+    public /* synthetic */ fj7(Object obj, Object obj2, int i, byte b) {
+        this.a = b;
+        this.c = obj;
+        this.d = obj2;
+        this.b = i;
     }
 }

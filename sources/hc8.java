@@ -1,19 +1,18 @@
 // default package
 
-import android.view.View;
-import org.telegram.tgnet.TLObject;
-
-/* compiled from: r8-map-id-f62e236920763c998eb624a0ee24bec0d616b5d14d253ce5ce80e1d3a8d76c43 */
+/* compiled from: r8-map-id-a1fbd2bd6d1f506293aad2a8b3024b9d8b92e90e827b38a0958e3a1a37fff2c9 */
 /* loaded from: classes2.dex */
-public final class hc8 extends View {
-    public int a;
+public final /* synthetic */ class hc8 implements ap7, oj {
+    public final /* synthetic */ rc8 a;
 
-    @Override // android.view.View
-    public final void onMeasure(int i, int i2) {
-        super.onMeasure(zo8.E(2.0f, this.a, TLObject.FLAG_30), zo8.E(2.0f, this.a, TLObject.FLAG_30));
+    public /* synthetic */ hc8(rc8 rc8Var) {
+        this.a = rc8Var;
     }
 
-    public void setItemSize(int i) {
-        this.a = i;
+    @Override // oj
+    public final void y(int i, int i2, boolean z) {
+        rc8 rc8Var = this.a;
+        rc8Var.A1.b(rc8Var.D1, z, i, 0L);
+        rc8Var.dismiss();
     }
 }

@@ -1,30 +1,111 @@
 // default package
 
-import android.text.TextUtils;
-import android.widget.TextView;
+import android.graphics.Bitmap;
+import android.graphics.BlendMode;
+import android.graphics.Canvas;
+import android.graphics.Paint;
+import android.graphics.PorterDuff;
+import android.graphics.PorterDuffXfermode;
+import java.util.NoSuchElementException;
+import java.util.concurrent.ExecutorService;
 import org.telegram.ui.LaunchActivity;
 
-/* compiled from: r8-map-id-f62e236920763c998eb624a0ee24bec0d616b5d14d253ce5ce80e1d3a8d76c43 */
-/* loaded from: classes2.dex */
-public final class v95 extends m20 {
-    public final /* synthetic */ LaunchActivity E;
-    public final /* synthetic */ jc5 F;
+/* compiled from: r8-map-id-a1fbd2bd6d1f506293aad2a8b3024b9d8b92e90e827b38a0958e3a1a37fff2c9 */
+/* loaded from: classes.dex */
+public final /* synthetic */ class v95 implements bv7, op5, wx4, cn4, md, kv2 {
+    public final /* synthetic */ byte a;
 
-    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
-    public v95(jc5 jc5Var, LaunchActivity launchActivity, LaunchActivity launchActivity2) {
-        super(launchActivity);
-        this.F = jc5Var;
-        this.E = launchActivity2;
+    public /* synthetic */ v95(byte b) {
+        this.a = b;
     }
 
-    @Override // m20
-    public final TextView a() {
-        TextView textView = new TextView(this.E);
-        nf4.x(textView, etb.Yg, null, 1, 20.0f);
-        textView.setGravity(51);
-        textView.setSingleLine(true);
-        textView.setEllipsize(TextUtils.TruncateAt.END);
-        textView.setOnClickListener(new pf3(this, textView, (byte) 23));
-        return textView;
+    public static /* bridge */ /* synthetic */ BlendMode e(Object obj) {
+        return (BlendMode) obj;
+    }
+
+    public static /* synthetic */ void g() {
+        throw new AssertionError();
+    }
+
+    public static /* synthetic */ void h(Object obj, String str) {
+        throw new IllegalStateException((str + obj).toString());
+    }
+
+    public static /* synthetic */ void i(String str, int i, Object obj, int i2) {
+        throw new IndexOutOfBoundsException(str + i + obj + i2);
+    }
+
+    public static /* synthetic */ void m() {
+        throw new NoSuchElementException();
+    }
+
+    public static /* synthetic */ void o(Object obj, String str) {
+        throw new IllegalStateException(str + obj);
+    }
+
+    @Override // op5
+    public final boolean a(int i, int i2, int i3, int i4, int i5) {
+        switch (this.a) {
+            case 2:
+                return false;
+            default:
+                return i != 2 ? !(i2 == 65 && i3 == 80 && i4 == 73 && i5 == 67) : !(i2 == 80 && i3 == 73 && i4 == 67);
+        }
+    }
+
+    @Override // kv2
+    public final void accept(Object obj) {
+        ((ExecutorService) obj).shutdown();
+    }
+
+    @Override // bv7
+    public final String c(int i) {
+        switch (this.a) {
+        }
+        return String.format("%02d", Integer.valueOf(i));
+    }
+
+    @Override // wx4
+    public final Object j(Object obj) {
+        switch (this.a) {
+            case 13:
+                int M = ol.M(150.0f);
+                Bitmap createBitmap = Bitmap.createBitmap(ol.M(200.0f), M, Bitmap.Config.ARGB_8888);
+                Canvas canvas = new Canvas(createBitmap);
+                canvas.drawColor(xtb.w0(null, xtb.d6, false));
+                Paint paint = new Paint(1);
+                paint.setXfermode(new PorterDuffXfermode(PorterDuff.Mode.CLEAR));
+                canvas.drawCircle(createBitmap.getWidth() / 2.0f, createBitmap.getHeight() / 2.0f, M / 2.0f, paint);
+                return createBitmap;
+            case 14:
+                Paint paint2 = new Paint(1);
+                paint2.setColor(-14509328);
+                int M2 = ol.M(150.0f);
+                Bitmap createBitmap2 = Bitmap.createBitmap(M2, M2, Bitmap.Config.ARGB_8888);
+                float f = M2 / 2.0f;
+                new Canvas(createBitmap2).drawCircle(f, f, f, paint2);
+                return createBitmap2;
+            default:
+                String str = LaunchActivity.C1;
+                return new fn6();
+        }
+    }
+
+    @Override // md
+    public final void n(pd pdVar, int i) {
+        switch (this.a) {
+            case 20:
+                pdVar.dismiss();
+                break;
+            default:
+                pdVar.dismiss();
+                break;
+        }
+    }
+
+    @Override // cn4
+    public final boolean run() {
+        String str = LaunchActivity.C1;
+        return mka.q.length() > 0 && !mka.y;
     }
 }

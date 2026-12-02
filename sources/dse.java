@@ -1,13 +1,25 @@
 // default package
 
+/* compiled from: r8-map-id-a1fbd2bd6d1f506293aad2a8b3024b9d8b92e90e827b38a0958e3a1a37fff2c9 */
 /* loaded from: classes.dex */
-public final class dse extends n9d {
-    public final /* synthetic */ kme b;
+public enum dse implements ijd {
+    /* JADX INFO: Fake field, exist only in values array */
+    EF0(0),
+    /* JADX INFO: Fake field, exist only in values array */
+    EF1(1),
+    b(2),
+    /* JADX INFO: Fake field, exist only in values array */
+    EF31(3);
 
-    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
-    public dse(kme kmeVar) {
-        super((byte) 5, false);
-        this.b = kmeVar;
-        attachInterface(this, "com.google.android.gms.clearcut.internal.IClearcutLoggerCallbacks");
+    public final byte a;
+
+    /* JADX WARN: Multi-variable type inference failed */
+    dse(int i) {
+        this.a = i;
+    }
+
+    @Override // ijd
+    public final int zza() {
+        return this.a;
     }
 }

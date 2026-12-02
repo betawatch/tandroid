@@ -1,48 +1,21 @@
 // default package
 
-/* compiled from: r8-map-id-f62e236920763c998eb624a0ee24bec0d616b5d14d253ce5ce80e1d3a8d76c43 */
+import java.util.ArrayList;
+import java.util.HashSet;
+import java.util.function.Supplier;
+
+/* compiled from: r8-map-id-a1fbd2bd6d1f506293aad2a8b3024b9d8b92e90e827b38a0958e3a1a37fff2c9 */
 /* loaded from: classes2.dex */
-public final /* synthetic */ class an1 implements Runnable {
+public final /* synthetic */ class an1 implements Supplier {
     public final /* synthetic */ byte a;
-    public final /* synthetic */ ov1 b;
-    public final /* synthetic */ gz9 c;
-    public final /* synthetic */ String d;
 
-    public /* synthetic */ an1(ov1 ov1Var, gz9 gz9Var, String str, byte b) {
-        this.a = b;
-        this.b = ov1Var;
-        this.c = gz9Var;
-        this.d = str;
-    }
-
-    @Override // java.lang.Runnable
-    public final void run() {
-        byte b = this.a;
-        String str = this.d;
-        gz9 gz9Var = this.c;
-        ov1 ov1Var = this.b;
-        switch (b) {
+    @Override // java.util.function.Supplier
+    public final Object get() {
+        switch (this.a) {
             case 0:
-                gz9Var.dismiss();
-                gl.g(str);
-                p31.b0(ov1Var).i(ue6.M0(2131746049, null)).j();
-                break;
-            case 1:
-                ov1Var.getClass();
-                gz9Var.dismiss();
-                gl.g(str);
-                p31.b0(ov1Var).i(ue6.M0(2131742839, null)).j();
-                break;
-            case 2:
-                gz9Var.dismiss();
-                gl.g(str);
-                p31.b0(ov1Var).i(ue6.M0(2131752526, null)).j();
-                break;
+                return new ArrayList();
             default:
-                gz9Var.dismiss();
-                gl.g("@".concat(str));
-                p31.b0(ov1Var).i(ue6.M0(2131743307, null)).j();
-                break;
+                return new HashSet();
         }
     }
 }

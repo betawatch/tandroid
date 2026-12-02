@@ -1,35 +1,46 @@
 // default package
 
-/* compiled from: r8-map-id-f62e236920763c998eb624a0ee24bec0d616b5d14d253ce5ce80e1d3a8d76c43 */
-/* loaded from: classes.dex */
-public final class cc4 {
-    public final Long a;
-    public final int b;
-    public final String c;
+import android.content.Context;
+import android.view.View;
+import j$.util.Objects;
+import java.util.ArrayList;
 
-    public cc4(Long l, int i, String str) {
-        this.a = l;
-        this.b = i;
-        this.c = str;
+/* compiled from: r8-map-id-a1fbd2bd6d1f506293aad2a8b3024b9d8b92e90e827b38a0958e3a1a37fff2c9 */
+/* loaded from: classes2.dex */
+public final class cc4 extends bec {
+    public static final /* synthetic */ int b = 0;
+
+    static {
+        bec.h(new cc4());
     }
 
-    public final boolean equals(Object obj) {
-        return (obj instanceof cc4) && obj.toString().equals(toString());
+    /* JADX WARN: Multi-variable type inference failed */
+    @Override // bec
+    public final void b(View view, cec cecVar, boolean z, lfc lfcVar, qfc qfcVar) {
+        hc4 hc4Var = (hc4) view;
+        hc4Var.R = z;
+        hc4Var.setHost(qfcVar instanceof ec4 ? (ec4) qfcVar : null);
+        if (hc4Var.k0 != 0.0f) {
+            hc4Var.k0 = 0.0f;
+            hc4Var.invalidate();
+        }
+        hc4Var.setScrimHidden(false);
+        hc4Var.r((t87) cecVar.H, (ArrayList) cecVar.I);
+        hc4Var.invalidate();
     }
 
-    public final int hashCode() {
-        return toString().hashCode();
+    @Override // bec
+    public final boolean c(cec cecVar, cec cecVar2) {
+        return cecVar.H == cecVar2.H && Objects.equals(cecVar.I, cecVar2.I) && cecVar.j == cecVar2.j;
     }
 
-    public final String toString() {
-        StringBuilder sb = new StringBuilder();
-        Long l = this.a;
-        sb.append(l == null ? "-" : l.toString());
-        sb.append("#");
-        sb.append(this.b);
-        sb.append(" ");
-        String str = this.c;
-        sb.append(str != null ? str : "-");
-        return sb.toString();
+    @Override // bec
+    public final View d(Context context, mc9 mc9Var, int i, stb stbVar) {
+        return new hc4(i, stbVar, context);
+    }
+
+    @Override // bec
+    public final boolean e(cec cecVar, cec cecVar2) {
+        return cecVar.d == cecVar2.d && cecVar.C == cecVar2.C;
     }
 }

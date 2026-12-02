@@ -1,24 +1,28 @@
 // default package
 
-import android.util.Log;
-import java.util.logging.Level;
-import java.util.logging.Logger;
-
-/* compiled from: r8-map-id-f62e236920763c998eb624a0ee24bec0d616b5d14d253ce5ce80e1d3a8d76c43 */
+/* compiled from: r8-map-id-a1fbd2bd6d1f506293aad2a8b3024b9d8b92e90e827b38a0958e3a1a37fff2c9 */
 /* loaded from: classes.dex */
-public final class ek extends nh6 {
-    public final /* synthetic */ byte a;
-    public Object b;
+public abstract class ek {
+    public static final Class a;
+    public static final boolean b;
 
-    @Override // nh6
-    public final void b(String str) {
-        switch (this.a) {
-            case 0:
-                Log.d("isoparser", ((String) this.b) + ":" + str);
-                break;
-            default:
-                ((Logger) this.b).log(Level.FINE, str);
-                break;
+    static {
+        Class<?> cls;
+        Class<?> cls2 = null;
+        try {
+            cls = Class.forName("libcore.io.Memory");
+        } catch (Throwable unused) {
+            cls = null;
         }
+        a = cls;
+        try {
+            cls2 = Class.forName("org.robolectric.Robolectric");
+        } catch (Throwable unused2) {
+        }
+        b = cls2 != null;
+    }
+
+    public static boolean a() {
+        return (a == null || b) ? false : true;
     }
 }

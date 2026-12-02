@@ -1,33 +1,29 @@
 // default package
 
-/* compiled from: r8-map-id-f62e236920763c998eb624a0ee24bec0d616b5d14d253ce5ce80e1d3a8d76c43 */
+/* compiled from: r8-map-id-a1fbd2bd6d1f506293aad2a8b3024b9d8b92e90e827b38a0958e3a1a37fff2c9 */
 /* loaded from: classes.dex */
-public final class p2c extends koc {
-    public boolean a = false;
-    public final /* synthetic */ byte b;
-    public final /* synthetic */ q2c c;
-
-    /* JADX WARN: Multi-variable type inference failed */
-    public p2c(q2c q2cVar, int i) {
-        this.c = q2cVar;
-        this.b = i;
+public enum p2c extends q2c {
+    public p2c() {
+        super("EndTagOpen", 8);
     }
 
-    @Override // koc, joc
-    public final void a() {
-        this.a = true;
-    }
-
-    @Override // koc, joc
-    public final void b() {
-        this.c.a.setVisibility(0);
-    }
-
-    @Override // joc
-    public final void c() {
-        if (this.a) {
-            return;
+    @Override // q2c
+    public final void c(a0c a0cVar, jl1 jl1Var) {
+        boolean j = jl1Var.j();
+        l0c l0cVar = q2c.a;
+        if (j) {
+            a0cVar.l(this);
+            a0cVar.h("</");
+            a0cVar.c = l0cVar;
+        } else if (jl1Var.o()) {
+            a0cVar.d(false);
+            a0cVar.c = q2c.r;
+        } else if (jl1Var.m('>')) {
+            a0cVar.m(this);
+            a0cVar.a(l0cVar);
+        } else {
+            a0cVar.m(this);
+            a0cVar.a(q2c.g0);
         }
-        this.c.a.setVisibility(this.b);
     }
 }

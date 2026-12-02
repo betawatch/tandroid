@@ -1,34 +1,29 @@
 // default package
 
-/* compiled from: r8-map-id-f62e236920763c998eb624a0ee24bec0d616b5d14d253ce5ce80e1d3a8d76c43 */
-/* loaded from: classes.dex */
-public final /* synthetic */ class e17 implements s17 {
-    public final /* synthetic */ byte a;
-    public final /* synthetic */ t17 b;
-    public final /* synthetic */ long c;
+import android.media.session.MediaSessionManager;
+import android.text.TextUtils;
 
-    public /* synthetic */ e17(t17 t17Var, long j, byte b) {
-        this.a = b;
-        this.b = t17Var;
-        this.c = j;
+/* compiled from: r8-map-id-a1fbd2bd6d1f506293aad2a8b3024b9d8b92e90e827b38a0958e3a1a37fff2c9 */
+/* loaded from: classes.dex */
+public class e17 extends d17 {
+    @Override // d17
+    public final o27 c() {
+        MediaSessionManager.RemoteUserInfo currentControllerInfo = this.a.getCurrentControllerInfo();
+        o27 o27Var = new o27();
+        String packageName = currentControllerInfo.getPackageName();
+        if (packageName == null) {
+            h7d.j("package shouldn't be null");
+            return null;
+        }
+        if (TextUtils.isEmpty(packageName)) {
+            of6.i("packageName should be nonempty");
+            return null;
+        }
+        o27Var.a = new q27(currentControllerInfo.getPackageName(), currentControllerInfo.getPid(), currentControllerInfo.getUid());
+        return o27Var;
     }
 
-    @Override // s17
-    public final void a(a07 a07Var) {
-        byte b = this.a;
-        long j = this.c;
-        t17 t17Var = this.b;
-        switch (b) {
-            case 0:
-                b17 b17Var = t17Var.j;
-                b17Var.t();
-                b17Var.t.W((int) j);
-                break;
-            default:
-                b17 b17Var2 = t17Var.j;
-                b17Var2.t();
-                b17Var2.t.d(j);
-                break;
-        }
+    @Override // d17
+    public final void d(o27 o27Var) {
     }
 }

@@ -1,89 +1,24 @@
 // default package
 
-import java.util.ArrayList;
+import android.view.View;
+import org.telegram.tgnet.TLObject;
+import org.telegram.ui.ActionBar.e;
 
-/* compiled from: r8-map-id-f62e236920763c998eb624a0ee24bec0d616b5d14d253ce5ce80e1d3a8d76c43 */
+/* compiled from: r8-map-id-a1fbd2bd6d1f506293aad2a8b3024b9d8b92e90e827b38a0958e3a1a37fff2c9 */
 /* loaded from: classes2.dex */
-public abstract class wa9 extends tb9 {
-    public boolean c;
-    public boolean d;
-    public ArrayList e;
-    public ArrayList f;
+public final class wa9 extends qfc {
+    public final /* synthetic */ int n3;
 
-    public final void E() {
-        this.c = false;
-        if (!this.d && this.e.isEmpty() && this.f.isEmpty()) {
-            return;
-        }
-        ((xt1) this).J(false);
+    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
+    public wa9(e eVar, va9 va9Var, int i) {
+        super(eVar, va9Var, null, null);
+        this.n3 = i;
     }
 
-    @Override // cc9
-    public void f() {
-        if (this.c) {
-            this.d = true;
-        } else {
-            super.f();
-        }
-    }
-
-    @Override // cc9
-    public void g(int i) {
-        if (this.c) {
-            return;
-        }
-        super.g(i);
-    }
-
-    @Override // cc9
-    public void i(int i) {
-        ArrayList arrayList = this.e;
-        if (!this.c) {
-            super.i(i);
-        } else {
-            arrayList.add(Integer.valueOf(i));
-            arrayList.add(1);
-        }
-    }
-
-    @Override // cc9
-    public void l(int i, int i2) {
-        if (this.c) {
-            return;
-        }
-        super.l(i, i2);
-    }
-
-    @Override // cc9
-    public void p(int i, int i2) {
-        ArrayList arrayList = this.e;
-        if (!this.c) {
-            super.p(i, i2);
-        } else {
-            arrayList.add(Integer.valueOf(i));
-            arrayList.add(Integer.valueOf(i2));
-        }
-    }
-
-    @Override // cc9
-    public void q(int i, int i2) {
-        ArrayList arrayList = this.f;
-        if (!this.c) {
-            super.q(i, i2);
-        } else {
-            arrayList.add(Integer.valueOf(i));
-            arrayList.add(Integer.valueOf(i2));
-        }
-    }
-
-    @Override // cc9
-    public void s(int i) {
-        ArrayList arrayList = this.f;
-        if (!this.c) {
-            super.s(i);
-        } else {
-            arrayList.add(Integer.valueOf(i));
-            arrayList.add(1);
-        }
+    @Override // mc9, androidx.recyclerview.widget.RecyclerView, android.view.View
+    public final void onMeasure(int i, int i2) {
+        int min = Math.min(ol.M(220.0f), View.MeasureSpec.getSize(i));
+        View.MeasureSpec.getSize(i2);
+        super.onMeasure(View.MeasureSpec.makeMeasureSpec(min, TLObject.FLAG_30), View.MeasureSpec.makeMeasureSpec(ol.M(zze.b(this.n3, 1, 5) * 48), TLObject.FLAG_30));
     }
 }

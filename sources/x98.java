@@ -1,13 +1,40 @@
 // default package
 
-import org.telegram.tgnet.RequestDelegate;
-import org.telegram.tgnet.TLObject;
-import org.telegram.tgnet.TLRPC;
+import android.view.View;
+import org.telegram.messenger.beta.R;
 
-/* compiled from: r8-map-id-f62e236920763c998eb624a0ee24bec0d616b5d14d253ce5ce80e1d3a8d76c43 */
+/* compiled from: r8-map-id-a1fbd2bd6d1f506293aad2a8b3024b9d8b92e90e827b38a0958e3a1a37fff2c9 */
 /* loaded from: classes3.dex */
-public final class x98 implements RequestDelegate {
-    @Override // org.telegram.tgnet.RequestDelegate
-    public final void run(TLObject tLObject, TLRPC.TL_error tL_error) {
+public final /* synthetic */ class x98 implements View.OnLongClickListener {
+    public final /* synthetic */ byte a;
+    public final /* synthetic */ ob8 b;
+
+    public /* synthetic */ x98(ob8 ob8Var, byte b) {
+        this.a = b;
+        this.b = ob8Var;
+    }
+
+    @Override // android.view.View.OnLongClickListener
+    public final boolean onLongClick(View view) {
+        byte b = this.a;
+        ob8 ob8Var = this.b;
+        switch (b) {
+            case 0:
+                if (!ob8Var.x0(true)) {
+                    cy5 I = cy5.I(ob8Var.D0.w, ob8Var.v0, view);
+                    I.b(R.drawable.msg_edit, pf6.M0(2131748553, null), new u98(ob8Var, (byte) 6), false);
+                    I.l(R.drawable.menu_delete_paid, pf6.M0(2131748552, null), new u98(ob8Var, (byte) 7), ob8Var.E3 > 0);
+                    I.Y(5);
+                    I.f0 = true;
+                    I.c0();
+                    break;
+                } else {
+                    break;
+                }
+            default:
+                ob8Var.F0.j(ob8Var.x0(false));
+                break;
+        }
+        return true;
     }
 }

@@ -1,46 +1,13 @@
 // default package
 
-import android.view.WindowInsets;
+import java.util.ArrayList;
 
-/* compiled from: r8-map-id-f62e236920763c998eb624a0ee24bec0d616b5d14d253ce5ce80e1d3a8d76c43 */
-/* loaded from: classes.dex */
-public class x7d extends w7d {
-    public kt5 n;
-
-    public x7d(f8d f8dVar, WindowInsets windowInsets) {
-        super(f8dVar, windowInsets);
-        this.n = null;
-    }
-
-    @Override // c8d
-    public f8d b() {
-        return f8d.h(null, this.c.consumeStableInsets());
-    }
-
-    @Override // c8d
-    public f8d c() {
-        return f8d.h(null, this.c.consumeSystemWindowInsets());
-    }
-
-    @Override // c8d
-    public final kt5 i() {
-        kt5 kt5Var = this.n;
-        if (kt5Var != null) {
-            return kt5Var;
-        }
-        WindowInsets windowInsets = this.c;
-        kt5 b = kt5.b(windowInsets.getStableInsetLeft(), windowInsets.getStableInsetTop(), windowInsets.getStableInsetRight(), windowInsets.getStableInsetBottom());
-        this.n = b;
-        return b;
-    }
-
-    @Override // c8d
-    public boolean n() {
-        return this.c.isConsumed();
-    }
-
-    @Override // c8d
-    public void s(kt5 kt5Var) {
-        this.n = kt5Var;
-    }
+/* compiled from: r8-map-id-a1fbd2bd6d1f506293aad2a8b3024b9d8b92e90e827b38a0958e3a1a37fff2c9 */
+/* loaded from: classes3.dex */
+public final class x7d {
+    public float c;
+    public float a = Float.MAX_VALUE;
+    public float b = -3.4028235E38f;
+    public final StringBuilder d = new StringBuilder();
+    public final ArrayList e = new ArrayList();
 }

@@ -1,6 +1,78 @@
 // default package
 
-/* compiled from: r8-map-id-f62e236920763c998eb624a0ee24bec0d616b5d14d253ce5ce80e1d3a8d76c43 */
-/* loaded from: classes.dex */
-public @interface r56 {
+import android.os.Bundle;
+import org.telegram.ui.ActionBar.ActionBarLayout;
+import org.telegram.ui.ActionBar.a;
+import org.telegram.ui.ActionBar.e;
+import org.telegram.ui.LaunchActivity;
+
+/* compiled from: r8-map-id-a1fbd2bd6d1f506293aad2a8b3024b9d8b92e90e827b38a0958e3a1a37fff2c9 */
+/* loaded from: classes2.dex */
+public final class r56 implements og7 {
+    public final /* synthetic */ ok5 a;
+    public final /* synthetic */ String b;
+    public final /* synthetic */ e c;
+    public final /* synthetic */ long d;
+    public final /* synthetic */ Integer e;
+    public final /* synthetic */ Bundle f;
+    public final /* synthetic */ LaunchActivity h;
+
+    public r56(LaunchActivity launchActivity, ok5 ok5Var, String str, e eVar, long j, Integer num, Bundle bundle) {
+        this.h = launchActivity;
+        this.a = ok5Var;
+        this.b = str;
+        this.c = eVar;
+        this.d = j;
+        this.e = num;
+        this.f = bundle;
+    }
+
+    @Override // og7
+    public final void a() {
+        LaunchActivity launchActivity = this.h;
+        if (!launchActivity.isFinishing()) {
+            qj.r0((e) z00.g(1, launchActivity.e0), null, pf6.M0(2131748821, null), null);
+        }
+        try {
+            this.a.run();
+        } catch (Exception e) {
+            ve4.g(e, true);
+        }
+    }
+
+    @Override // og7
+    public final void m(boolean z) {
+        try {
+            this.a.run();
+        } catch (Exception e) {
+            ve4.g(e, true);
+        }
+        LaunchActivity launchActivity = this.h;
+        if (launchActivity.isFinishing()) {
+            return;
+        }
+        String str = this.b;
+        long j = this.d;
+        e eVar = this.c;
+        if (str == null || !(eVar instanceof bw1) || ((bw1) eVar).a() != j) {
+            if (eVar instanceof bw1) {
+                bw1 bw1Var = (bw1) eVar;
+                if (bw1Var.a() == j && this.e == null) {
+                    ol.B3(5.0f, bw1Var.A0, null);
+                    vx0.E.a();
+                    ns1 ns1Var = bw1Var.a0;
+                    for (int i = 0; i < ns1Var.getChildCount(); i++) {
+                        ol.B3(5.0f, ns1Var.getChildAt(i), null);
+                    }
+                    a actionBar = bw1Var.getActionBar();
+                    for (int i2 = 0; i2 < actionBar.getChildCount(); i2++) {
+                        ol.B3(5.0f, actionBar.getChildAt(i2), null);
+                    }
+                }
+            }
+            eVar = new bw1(this.f);
+            ((ActionBarLayout) launchActivity.N()).S(eVar);
+        }
+        ol.e3(new fe7(this, this.b, this.d, eVar, (byte) 13), 150L);
+    }
 }

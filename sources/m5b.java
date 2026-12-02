@@ -1,41 +1,27 @@
 // default package
 
-import java.nio.ByteBuffer;
+import android.os.Bundle;
+import org.telegram.ui.ProfileActivity;
 
-/* compiled from: r8-map-id-f62e236920763c998eb624a0ee24bec0d616b5d14d253ce5ce80e1d3a8d76c43 */
-/* loaded from: classes.dex */
-public final class m5b extends vi2 {
-    public static final /* synthetic */ li4 h;
-    public static final /* synthetic */ li4 n;
-    public long[] f;
+/* compiled from: r8-map-id-a1fbd2bd6d1f506293aad2a8b3024b9d8b92e90e827b38a0958e3a1a37fff2c9 */
+/* loaded from: classes2.dex */
+public final class m5b extends ProfileActivity {
+    public final /* synthetic */ boolean b7;
+    public final /* synthetic */ w5b c7;
 
-    static {
-        aa4 aa4Var = new aa4(m5b.class, "StaticChunkOffsetBox.java");
-        h = aa4Var.e(aa4Var.d("getChunkOffsets", "com.coremedia.iso.boxes.StaticChunkOffsetBox", "", "", "[J"));
-        n = aa4Var.e(aa4Var.d("setChunkOffsets", "com.coremedia.iso.boxes.StaticChunkOffsetBox", "[J", "chunkOffsets", "void"));
+    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
+    public m5b(w5b w5bVar, Bundle bundle, boolean z) {
+        super(bundle, null);
+        this.c7 = w5bVar;
+        this.b7 = z;
     }
 
-    @Override // h2, z1
-    public final void _parseDetails(ByteBuffer byteBuffer) {
-        f(byteBuffer);
-        int a = f1e.a(xve.g(byteBuffer));
-        this.f = new long[a];
-        for (int i = 0; i < a; i++) {
-            this.f[i] = xve.g(byteBuffer);
+    @Override // org.telegram.ui.ProfileActivity, org.telegram.ui.ActionBar.e
+    public final void onFragmentDestroy() {
+        super.onFragmentDestroy();
+        if (this.b7) {
+            return;
         }
-    }
-
-    @Override // h2, z1
-    public final void getContent(ByteBuffer byteBuffer) {
-        i(byteBuffer);
-        byteBuffer.putInt(this.f.length);
-        for (long j : this.f) {
-            byteBuffer.putInt((int) j);
-        }
-    }
-
-    @Override // z1
-    public final long getContentSize() {
-        return (this.f.length << 2) + 8;
+        this.c7.show();
     }
 }

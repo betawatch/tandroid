@@ -1,11 +1,21 @@
 // default package
 
-/* compiled from: r8-map-id-f62e236920763c998eb624a0ee24bec0d616b5d14d253ce5ce80e1d3a8d76c43 */
-/* loaded from: classes3.dex */
-public final class anc {
-    public final un4 a;
+import android.view.View;
+import android.view.WindowInsets;
 
-    public anc(un4 un4Var) {
-        this.a = un4Var;
+/* compiled from: r8-map-id-a1fbd2bd6d1f506293aad2a8b3024b9d8b92e90e827b38a0958e3a1a37fff2c9 */
+/* loaded from: classes.dex */
+public abstract class anc {
+    public static WindowInsets a(View view, WindowInsets windowInsets) {
+        int i = mnc.a;
+        return view.dispatchApplyWindowInsets(windowInsets);
+    }
+
+    public static WindowInsets b(View view, WindowInsets windowInsets) {
+        return view.onApplyWindowInsets(windowInsets);
+    }
+
+    public static void c(View view) {
+        view.requestApplyInsets();
     }
 }

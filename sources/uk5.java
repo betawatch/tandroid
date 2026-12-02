@@ -1,73 +1,69 @@
 // default package
 
-import java.util.Map;
+import android.net.Uri;
+import j$.util.Objects;
+import java.util.ArrayList;
 
-/* compiled from: r8-map-id-f62e236920763c998eb624a0ee24bec0d616b5d14d253ce5ce80e1d3a8d76c43 */
+/* compiled from: r8-map-id-a1fbd2bd6d1f506293aad2a8b3024b9d8b92e90e827b38a0958e3a1a37fff2c9 */
 /* loaded from: classes.dex */
-public final class uk5 extends sx9 {
-    public final Map K;
-    public os3 L;
+public final class uk5 {
+    public final String a;
+    public final Uri b;
+    public final Uri c;
+    public final long d;
+    public final long e;
+    public final long f;
+    public final long g;
+    public final ArrayList h;
+    public final boolean i;
+    public final long j;
+    public final long k;
+    public final js5 l;
+    public final js5 m;
+    public final te9 n;
+    public final boolean o;
+    public final String p;
+    public final String q;
+    public final long r;
+    public final long s;
+    public final String t;
 
-    public uk5(u07 u07Var, ws3 ws3Var, ts3 ts3Var, Map map) {
-        super(u07Var, ws3Var, ts3Var);
-        this.K = map;
+    public uk5(String str, Uri uri, Uri uri2, long j, long j2, long j3, long j4, ArrayList arrayList, boolean z, long j5, long j6, ArrayList arrayList2, ArrayList arrayList3, ArrayList arrayList4, boolean z2, String str2, String str3, long j7, long j8, String str4) {
+        w2f.f(uri == null ? uri2 != null : uri2 == null);
+        this.a = str;
+        this.b = uri;
+        this.c = uri2;
+        this.d = j;
+        this.e = j2;
+        this.f = j3;
+        this.g = j4;
+        this.h = arrayList;
+        this.i = z;
+        this.j = j5;
+        this.k = j6;
+        this.l = js5.q(arrayList2);
+        this.m = js5.q(arrayList3);
+        this.n = js5.w(new b23((byte) 25), arrayList4);
+        this.o = z2;
+        this.p = str2;
+        this.q = str3;
+        this.r = j7;
+        this.s = j8;
+        this.t = str4;
     }
 
-    @Override // sx9
-    public final jq4 q(jq4 jq4Var) {
-        os3 os3Var;
-        os3 os3Var2 = this.L;
-        if (os3Var2 == null) {
-            os3Var2 = jq4Var.x;
+    public final boolean equals(Object obj) {
+        if (this == obj) {
+            return true;
         }
-        if (os3Var2 != null && (os3Var = (os3) this.K.get(os3Var2.c)) != null) {
-            os3Var2 = os3Var;
+        if (!(obj instanceof uk5)) {
+            return false;
         }
-        gj7 gj7Var = jq4Var.m;
-        gj7 gj7Var2 = null;
-        if (gj7Var != null) {
-            ej7[] ej7VarArr = gj7Var.a;
-            int length = ej7VarArr.length;
-            int i = 0;
-            int i2 = 0;
-            while (true) {
-                if (i2 >= length) {
-                    i2 = -1;
-                    break;
-                }
-                ej7 ej7Var = ej7VarArr[i2];
-                if ((ej7Var instanceof qr8) && "com.apple.streaming.transportStreamTimestamp".equals(((qr8) ej7Var).b)) {
-                    break;
-                }
-                i2++;
-            }
-            if (i2 != -1) {
-                if (length != 1) {
-                    ej7[] ej7VarArr2 = new ej7[length - 1];
-                    while (i < length) {
-                        if (i != i2) {
-                            ej7VarArr2[i < i2 ? i : i - 1] = ej7VarArr[i];
-                        }
-                        i++;
-                    }
-                    gj7Var2 = new gj7(ej7VarArr2);
-                }
-            }
-            if (os3Var2 == jq4Var.x || gj7Var != jq4Var.m) {
-                iq4 a = jq4Var.a();
-                a.w = os3Var2;
-                a.l = gj7Var;
-                jq4Var = new jq4(a);
-            }
-            return super.q(jq4Var);
-        }
-        gj7Var = gj7Var2;
-        if (os3Var2 == jq4Var.x) {
-        }
-        iq4 a2 = jq4Var.a();
-        a2.w = os3Var2;
-        a2.l = gj7Var;
-        jq4Var = new jq4(a2);
-        return super.q(jq4Var);
+        uk5 uk5Var = (uk5) obj;
+        return this.d == uk5Var.d && this.e == uk5Var.e && this.f == uk5Var.f && this.g == uk5Var.g && this.i == uk5Var.i && this.j == uk5Var.j && this.k == uk5Var.k && this.o == uk5Var.o && this.r == uk5Var.r && this.s == uk5Var.s && this.a.equals(uk5Var.a) && Objects.equals(this.b, uk5Var.b) && Objects.equals(this.c, uk5Var.c) && this.h.equals(uk5Var.h) && Objects.equals(this.l, uk5Var.l) && Objects.equals(this.m, uk5Var.m) && Objects.equals(this.n, uk5Var.n) && Objects.equals(this.p, uk5Var.p) && Objects.equals(this.q, uk5Var.q) && Objects.equals(this.t, uk5Var.t);
+    }
+
+    public final int hashCode() {
+        return Objects.hash(this.a, this.b, this.c, Long.valueOf(this.d), Long.valueOf(this.e), Long.valueOf(this.f), Long.valueOf(this.g), this.h, Boolean.valueOf(this.i), Long.valueOf(this.j), Long.valueOf(this.k), this.l, this.m, this.n, Boolean.valueOf(this.o), this.p, this.q, Long.valueOf(this.r), Long.valueOf(this.s), this.t);
     }
 }

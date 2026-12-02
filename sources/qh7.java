@@ -1,68 +1,36 @@
 // default package
 
-import org.telegram.messenger.Utilities;
+import org.telegram.tgnet.TLRPC;
 
-/* compiled from: r8-map-id-f62e236920763c998eb624a0ee24bec0d616b5d14d253ce5ce80e1d3a8d76c43 */
+/* compiled from: r8-map-id-a1fbd2bd6d1f506293aad2a8b3024b9d8b92e90e827b38a0958e3a1a37fff2c9 */
 /* loaded from: classes.dex */
 public final /* synthetic */ class qh7 implements Runnable {
-    public final /* synthetic */ int E;
-    public final /* synthetic */ boolean F;
-    public final /* synthetic */ boolean G;
-    public final /* synthetic */ vi7 a;
-    public final /* synthetic */ uxb b;
-    public final /* synthetic */ vxb c;
-    public final /* synthetic */ long d;
-    public final /* synthetic */ long e;
-    public final /* synthetic */ int f;
-    public final /* synthetic */ int h;
-    public final /* synthetic */ int n;
-    public final /* synthetic */ int r;
-    public final /* synthetic */ int s;
-    public final /* synthetic */ int w;
-    public final /* synthetic */ int x;
-    public final /* synthetic */ long y;
+    public final /* synthetic */ byte a;
+    public final /* synthetic */ pj7 b;
+    public final /* synthetic */ TLRPC.TL_chatFull c;
 
-    public /* synthetic */ qh7(vi7 vi7Var, uxb uxbVar, vxb vxbVar, long j, long j2, int i, int i2, int i3, int i4, int i5, int i6, int i7, long j3, int i8, boolean z, boolean z2) {
-        this.a = vi7Var;
-        this.b = uxbVar;
-        this.c = vxbVar;
-        this.d = j;
-        this.e = j2;
-        this.f = i;
-        this.h = i2;
-        this.n = i3;
-        this.r = i4;
-        this.s = i5;
-        this.w = i6;
-        this.x = i7;
-        this.y = j3;
-        this.E = i8;
-        this.F = z;
-        this.G = z2;
+    public /* synthetic */ qh7(pj7 pj7Var, TLRPC.TL_chatFull tL_chatFull, byte b) {
+        this.a = b;
+        this.b = pj7Var;
+        this.c = tL_chatFull;
     }
 
     @Override // java.lang.Runnable
     public final void run() {
-        vi7 vi7Var = this.a;
-        uxb uxbVar = this.b;
-        vxb vxbVar = this.c;
-        long j = this.d;
-        long j2 = this.e;
-        int i = this.f;
-        int i2 = this.h;
-        int i3 = this.n;
-        int i4 = this.r;
-        int i5 = this.s;
-        int i6 = this.w;
-        int i7 = this.x;
-        long j3 = this.y;
-        int i8 = this.E;
-        boolean z = this.F;
-        boolean z2 = this.G;
-        vxb.a(uxbVar);
-        uxb d = vxb.d(vxbVar, "MessagesStorage.getMessages");
-        yh7 f0 = vi7Var.f0(j, j2, i, i2, i3, i4, i5, i6, i7, j3, i8, z, z2, vxbVar);
-        vxb.a(d);
-        Utilities.d.c(new dc7(vxb.d(vxbVar, "MessagesStorage.getMessages: stageQueue.postRunnable"), f0, (byte) 19));
+        byte b = this.a;
+        TLRPC.TL_chatFull tL_chatFull = this.c;
+        pj7 pj7Var = this.b;
+        switch (b) {
+            case 0:
+                es7 notificationCenter = pj7Var.getNotificationCenter();
+                Boolean bool = Boolean.FALSE;
+                notificationCenter.k(31, tL_chatFull, 0, bool, bool);
+                break;
+            default:
+                es7 notificationCenter2 = pj7Var.getNotificationCenter();
+                Boolean bool2 = Boolean.FALSE;
+                notificationCenter2.k(31, tL_chatFull, 0, bool2, bool2);
+                break;
+        }
     }
 }

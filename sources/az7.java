@@ -1,160 +1,76 @@
 // default package
 
-import android.graphics.Canvas;
-import android.graphics.Paint;
-import android.graphics.Path;
-import android.graphics.RectF;
-import android.view.View;
+import java.util.ArrayList;
+import java.util.Arrays;
 
-/* compiled from: r8-map-id-f62e236920763c998eb624a0ee24bec0d616b5d14d253ce5ce80e1d3a8d76c43 */
-/* loaded from: classes2.dex */
-public final class az7 {
-    public Paint a;
-    public Paint b;
-    public View c;
-    public oq1 d;
-    public long e;
-    public RectF f;
-    public float g;
-    public float h;
-    public float i;
-    private Path j;
-    public boolean k;
-    public boolean l;
+/* compiled from: r8-map-id-a1fbd2bd6d1f506293aad2a8b3024b9d8b92e90e827b38a0958e3a1a37fff2c9 */
+/* loaded from: classes.dex */
+public final class az7 extends rib {
+    public static final byte[] o = {79, 112, 117, 115, 72, 101, 97, 100};
+    public static final byte[] p = {79, 112, 117, 115, 84, 97, 103, 115};
+    public boolean n;
 
-    /* JADX WARN: Code restructure failed: missing block: B:14:0x00e3, code lost:
-    
-        if (r27.k != r27.l) goto L20;
-     */
-    /*
-        Code decompiled incorrectly, please refer to instructions dump.
-    */
-    public final void a(Canvas canvas, int i) {
-        float f;
-        Paint paint = this.b;
-        View view = this.c;
-        RectF rectF = this.f;
-        Paint paint2 = this.a;
-        int M = gl.M(110.0f);
-        int M2 = gl.M(wja.l1 ? 78.0f : 72.0f);
-        float measuredWidth = ((view.getMeasuredWidth() + r2) * this.h) - nm9.y(62.0f, 3, M);
-        int i2 = M / 2;
-        paint2.setColor(etb.w0(null, etb.d6, false));
-        int i3 = M2 / 2;
-        float f2 = measuredWidth + i2;
-        canvas.drawRect(0.0f, i - i3, f2, i + i3 + 1, paint2);
-        paint2.setColor(-69120);
-        float f3 = M + measuredWidth;
-        rectF.set(measuredWidth, i - i2, f3, r14 + M);
-        float f4 = this.g;
-        int e = (int) (f4 < 0.5f ? nm9.e(f4, 0.5f, 1.0f, 35.0f) : ((f4 - 0.5f) * 35.0f) / 0.5f);
-        float f5 = e;
-        float f6 = 360 - (e << 1);
-        canvas.drawArc(rectF, f5, f6, true, paint);
-        canvas.drawArc(rectF, f5, f6, true, paint2);
-        int i4 = -16777216;
-        paint2.setColor(-16777216);
-        float f7 = 8.0f;
-        canvas.drawCircle(f2 - gl.M(8.0f), (M / 4) + r14, gl.M(8.0f), paint2);
-        canvas.save();
-        float f8 = 20.0f;
-        canvas.translate(f3 + gl.M(20.0f), i - gl.M(25.0f));
-        int i5 = 0;
-        for (int i6 = 3; i5 < i6; i6 = 3) {
-            Path path = this.j;
-            float f9 = f7;
-            if (path != null) {
-                f = f8;
-            } else {
-                f = f8;
-                path = new Path();
-                this.j = path;
+    public static boolean e(d38 d38Var, byte[] bArr) {
+        if (d38Var.a() < bArr.length) {
+            return false;
+        }
+        int i = d38Var.b;
+        byte[] bArr2 = new byte[bArr.length];
+        d38Var.k(0, bArr.length, bArr2);
+        d38Var.N(i);
+        return Arrays.equals(bArr2, bArr);
+    }
+
+    @Override // rib
+    public final long b(d38 d38Var) {
+        byte[] bArr = d38Var.a;
+        return (this.i * y1f.b(bArr[0], bArr.length > 1 ? bArr[1] : (byte) 0)) / 1000000;
+    }
+
+    @Override // rib
+    public final boolean c(d38 d38Var, long j, qib qibVar) {
+        if (e(d38Var, o)) {
+            byte[] copyOf = Arrays.copyOf(d38Var.a, d38Var.c);
+            int i = copyOf[9] & 255;
+            ArrayList a = y1f.a(copyOf);
+            if (((dr4) qibVar.b) == null) {
+                cr4 cr4Var = new cr4();
+                cr4Var.r = jk7.n("audio/ogg");
+                cr4Var.s = jk7.n("audio/opus");
+                cr4Var.M = i;
+                cr4Var.O = 48000;
+                cr4Var.v = a;
+                qibVar.b = new dr4(cr4Var);
+                return true;
             }
-            path.reset();
-            boolean z = this.k;
-            this.l = z;
-            Path path2 = this.j;
-            if (z) {
-                path2.moveTo(0.0f, gl.M(50.0f));
-                this.j.lineTo(0.0f, gl.M(24.0f));
-                rectF.set(0.0f, 0.0f, gl.M(42.0f), gl.M(24.0f));
-                this.j.arcTo(rectF, 180.0f, 180.0f, false);
-                this.j.lineTo(gl.M(42.0f), gl.M(50.0f));
-                this.j.lineTo(gl.M(35.0f), gl.M(43.0f));
-                this.j.lineTo(gl.M(28.0f), gl.M(50.0f));
-                this.j.lineTo(gl.M(21.0f), gl.M(43.0f));
-                this.j.lineTo(gl.M(14.0f), gl.M(50.0f));
-                this.j.lineTo(gl.M(7.0f), gl.M(43.0f));
-            } else {
-                path2.moveTo(0.0f, gl.M(43.0f));
-                this.j.lineTo(0.0f, gl.M(24.0f));
-                rectF.set(0.0f, 0.0f, gl.M(42.0f), gl.M(24.0f));
-                this.j.arcTo(rectF, 180.0f, 180.0f, false);
-                this.j.lineTo(gl.M(42.0f), gl.M(43.0f));
-                this.j.lineTo(gl.M(35.0f), gl.M(50.0f));
-                this.j.lineTo(gl.M(28.0f), gl.M(43.0f));
-                this.j.lineTo(gl.M(21.0f), gl.M(50.0f));
-                this.j.lineTo(gl.M(14.0f), gl.M(43.0f));
-                this.j.lineTo(gl.M(7.0f), gl.M(50.0f));
+        } else {
+            boolean e = e(d38Var, p);
+            dr4 dr4Var = (dr4) qibVar.b;
+            if (!e) {
+                dr4Var.getClass();
+                return false;
             }
-            this.j.close();
-            canvas.drawPath(this.j, paint);
-            if (i5 == 0) {
-                paint2.setColor(-90112);
-            } else if (i5 == 1) {
-                paint2.setColor(-85326);
-            } else {
-                paint2.setColor(-16720161);
+            dr4Var.getClass();
+            if (!this.n) {
+                this.n = true;
+                d38Var.O(8);
+                ak7 a2 = quc.a(js5.r((String[]) p9f.b(d38Var, false, false).b));
+                if (a2 != null) {
+                    cr4 a3 = ((dr4) qibVar.b).a();
+                    a3.l = a2.b(((dr4) qibVar.b).m);
+                    qibVar.b = new dr4(a3);
+                    return true;
+                }
             }
-            canvas.drawPath(this.j, paint2);
-            paint2.setColor(-1);
-            rectF.set(gl.M(f9), gl.M(14.0f), gl.M(f), gl.M(28.0f));
-            canvas.drawOval(rectF, paint2);
-            rectF.set(gl.M(24.0f), gl.M(14.0f), gl.M(36.0f), gl.M(28.0f));
-            canvas.drawOval(rectF, paint2);
-            paint2.setColor(i4);
-            rectF.set(gl.M(14.0f), gl.M(18.0f), gl.M(19.0f), gl.M(24.0f));
-            canvas.drawOval(rectF, paint2);
-            rectF.set(gl.M(30.0f), gl.M(18.0f), gl.M(35.0f), gl.M(24.0f));
-            canvas.drawOval(rectF, paint2);
-            canvas.translate(gl.M(62.0f), 0.0f);
-            i5++;
-            f7 = f9;
-            f8 = f;
-            i4 = -16777216;
         }
-        canvas.restore();
-        if (this.h >= 1.0f) {
-            this.d.run();
+        return true;
+    }
+
+    @Override // rib
+    public final void d(boolean z) {
+        super.d(z);
+        if (z) {
+            this.n = false;
         }
-        long currentTimeMillis = System.currentTimeMillis();
-        long j = currentTimeMillis - this.e;
-        this.e = currentTimeMillis;
-        if (j > 17) {
-            j = 17;
-        }
-        float f10 = this.g;
-        if (f10 >= 1.0f) {
-            this.g = 0.0f;
-            f10 = 0.0f;
-        }
-        float f11 = j;
-        float f12 = (f11 / 400.0f) + f10;
-        this.g = f12;
-        if (f12 > 1.0f) {
-            this.g = 1.0f;
-        }
-        float f13 = (f11 / 2000.0f) + this.h;
-        this.h = f13;
-        if (f13 > 1.0f) {
-            this.h = 1.0f;
-        }
-        float f14 = (f11 / 200.0f) + this.i;
-        this.i = f14;
-        if (f14 >= 1.0f) {
-            this.k = !this.k;
-            this.i = 0.0f;
-        }
-        view.invalidate();
     }
 }

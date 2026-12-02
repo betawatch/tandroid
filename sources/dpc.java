@@ -1,43 +1,150 @@
 // default package
 
+import android.graphics.Bitmap;
 import android.view.View;
-import org.telegram.messenger.voip.VoIPService;
+import android.view.animation.BaseInterpolator;
+import java.util.ArrayList;
+import java.util.Arrays;
+import org.telegram.tgnet.ConnectionsManager;
 
-/* compiled from: r8-map-id-f62e236920763c998eb624a0ee24bec0d616b5d14d253ce5ce80e1d3a8d76c43 */
-/* loaded from: classes2.dex */
-public final /* synthetic */ class dpc implements View.OnClickListener {
-    public final /* synthetic */ byte a;
-    public final /* synthetic */ vpc b;
-    public final /* synthetic */ VoIPService c;
+/* compiled from: r8-map-id-a1fbd2bd6d1f506293aad2a8b3024b9d8b92e90e827b38a0958e3a1a37fff2c9 */
+/* loaded from: classes.dex */
+public final class dpc implements ypf {
+    public long a;
+    public boolean b;
+    public final Object c;
+    public Object d;
+    public Object e;
+    public final Object f;
 
-    public /* synthetic */ dpc(vpc vpcVar, VoIPService voIPService, byte b) {
-        this.a = b;
-        this.b = vpcVar;
-        this.c = voIPService;
+    public dpc() {
+        this.a = -1L;
+        this.f = new cpc(this);
+        this.c = new ArrayList();
     }
 
-    @Override // android.view.View.OnClickListener
-    public final void onClick(View view) {
-        byte b = this.a;
-        VoIPService voIPService = this.c;
-        vpc vpcVar = this.b;
-        switch (b) {
-            case 0:
-                gl.d3(new fpc(vpcVar, (byte) 8));
-                int i = vpcVar.M;
-                if (i > 0) {
-                    voIPService.sendCallRating(i);
-                    break;
-                }
-                break;
-            default:
-                gl.d3(new fpc(vpcVar, (byte) 10));
-                int i2 = vpcVar.M;
-                if (i2 > 0) {
-                    voIPService.sendCallRating(i2);
-                    break;
-                }
-                break;
+    public final void a() {
+        if (this.b) {
+            ArrayList arrayList = (ArrayList) this.c;
+            int size = arrayList.size();
+            int i = 0;
+            while (i < size) {
+                Object obj = arrayList.get(i);
+                i++;
+                ((bpc) obj).b();
+            }
+            this.b = false;
         }
+    }
+
+    public final void b() {
+        View view;
+        if (this.b) {
+            return;
+        }
+        ArrayList arrayList = (ArrayList) this.c;
+        int size = arrayList.size();
+        int i = 0;
+        while (i < size) {
+            Object obj = arrayList.get(i);
+            i++;
+            bpc bpcVar = (bpc) obj;
+            long j = this.a;
+            if (j >= 0) {
+                bpcVar.c(j);
+            }
+            BaseInterpolator baseInterpolator = (BaseInterpolator) this.d;
+            if (baseInterpolator != null && (view = (View) bpcVar.a.get()) != null) {
+                view.animate().setInterpolator(baseInterpolator);
+            }
+            if (((fpc) this.e) != null) {
+                bpcVar.d((cpc) this.f);
+            }
+            View view2 = (View) bpcVar.a.get();
+            if (view2 != null) {
+                view2.animate().start();
+            }
+        }
+        this.b = true;
+    }
+
+    @Override // ypf
+    public final dy zza() {
+        dye dyeVar = (dye) this.c;
+        long j = this.a;
+        vgf vgfVar = (vgf) this.d;
+        boolean z = this.b;
+        du5 du5Var = (du5) this.e;
+        brf brfVar = (brf) this.f;
+        boolean z2 = false;
+        rn2 rn2Var = new rn2((byte) 21, z2);
+        nyd nydVar = new nyd((byte) 10);
+        nydVar.b = Long.valueOf(j & Long.MAX_VALUE);
+        nydVar.c = vgfVar;
+        nydVar.d = Boolean.valueOf(z);
+        rn2Var.b = new jff(nydVar);
+        dye.x.getClass();
+        Bitmap bitmap = du5Var.a;
+        v2f.h(bitmap);
+        int allocationByteCount = bitmap.getAllocationByteCount();
+        qib qibVar = new qib((byte) 23, z2);
+        qibVar.b = wef.b;
+        qibVar.c = Integer.valueOf(allocationByteCount & ConnectionsManager.DEFAULT_DATACENTER_ID);
+        rn2Var.c = new zef(qibVar);
+        rn2Var.d = dyeVar.e.a();
+        if (brfVar != null) {
+            ArrayList arrayList = brfVar.d;
+            wkd wkdVar = mld.f;
+            Object[] array = arrayList.toArray();
+            int length = array.length;
+            wbf.a(length, array);
+            rn2Var.f = mld.m(length, array);
+            ArrayList arrayList2 = brfVar.a;
+            if (!arrayList2.isEmpty()) {
+                Object[] objArr = new Object[4];
+                int size = arrayList2.size();
+                int i = 0;
+                int i2 = 0;
+                while (i2 < size) {
+                    Object obj = arrayList2.get(i2);
+                    i2++;
+                    zqf zqfVar = (zqf) obj;
+                    d5d d5dVar = new d5d((byte) 20, z2);
+                    d5dVar.b = Integer.valueOf(zqfVar.c & ConnectionsManager.DEFAULT_DATACENTER_ID);
+                    d5dVar.c = Integer.valueOf(zqfVar.d & ConnectionsManager.DEFAULT_DATACENTER_ID);
+                    d5dVar.d = Integer.valueOf(zqfVar.e & ConnectionsManager.DEFAULT_DATACENTER_ID);
+                    d5dVar.e = Integer.valueOf(zqfVar.f & ConnectionsManager.DEFAULT_DATACENTER_ID);
+                    tnf tnfVar = new tnf(d5dVar);
+                    int i3 = i + 1;
+                    int length2 = objArr.length;
+                    if (length2 < i3) {
+                        int i4 = length2 + (length2 >> 1) + 1;
+                        if (i4 < i3) {
+                            i4 = Integer.highestOneBit(i) << 1;
+                        }
+                        if (i4 < 0) {
+                            i4 = Integer.MAX_VALUE;
+                        }
+                        objArr = Arrays.copyOf(objArr, i4);
+                    }
+                    objArr[i] = tnfVar;
+                    i = i3;
+                }
+                rn2Var.e = mld.m(i, objArr);
+            }
+        }
+        zf4 zf4Var = new zf4();
+        zf4Var.c = egf.b;
+        zf4Var.f = new rmf(rn2Var);
+        return new dy(zf4Var, 0);
+    }
+
+    public /* synthetic */ dpc(dye dyeVar, long j, vgf vgfVar, boolean z, du5 du5Var, brf brfVar) {
+        this.c = dyeVar;
+        this.a = j;
+        this.d = vgfVar;
+        this.b = z;
+        this.e = du5Var;
+        this.f = brfVar;
     }
 }

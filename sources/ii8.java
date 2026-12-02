@@ -1,24 +1,28 @@
 // default package
 
-import android.widget.TextView;
+import android.view.View;
+import org.telegram.messenger.ImageReceiver;
 
-/* compiled from: r8-map-id-f62e236920763c998eb624a0ee24bec0d616b5d14d253ce5ce80e1d3a8d76c43 */
+/* compiled from: r8-map-id-a1fbd2bd6d1f506293aad2a8b3024b9d8b92e90e827b38a0958e3a1a37fff2c9 */
 /* loaded from: classes2.dex */
-public final class ii8 extends s56 {
-    public TextView N;
-    public TextView O;
-
-    @Override // s56
-    public final void b() {
-        TextView textView = this.N;
-        if (textView == null) {
-            return;
-        }
-        super.b();
-        cub.X(textView, etb.j5, null);
-    }
-
-    @Override // s56
-    public void setSize(int i) {
-    }
+public final class ii8 {
+    public ImageReceiver a;
+    public int b;
+    public int c;
+    public View d;
+    public gr5 e;
+    public long f;
+    public long g;
+    public int[] h;
+    public int i;
+    public int j;
+    public boolean l;
+    public hma m;
+    public int n;
+    public boolean p;
+    public int q;
+    public boolean r;
+    public boolean s;
+    public float k = 1.0f;
+    public boolean o = true;
 }

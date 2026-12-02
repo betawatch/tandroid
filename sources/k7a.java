@@ -1,47 +1,22 @@
 // default package
 
-/* compiled from: r8-map-id-f62e236920763c998eb624a0ee24bec0d616b5d14d253ce5ce80e1d3a8d76c43 */
-/* loaded from: classes2.dex */
-public final /* synthetic */ class k7a implements Runnable {
-    public final /* synthetic */ byte a;
-    public final /* synthetic */ p7a b;
+import androidx.recyclerview.widget.RecyclerView;
 
-    public /* synthetic */ k7a(p7a p7aVar, byte b) {
-        this.a = b;
-        this.b = p7aVar;
+/* compiled from: r8-map-id-a1fbd2bd6d1f506293aad2a8b3024b9d8b92e90e827b38a0958e3a1a37fff2c9 */
+/* loaded from: classes2.dex */
+public final class k7a extends fd9 {
+    public final /* synthetic */ n7a a;
+
+    public k7a(n7a n7aVar) {
+        this.a = n7aVar;
     }
 
-    @Override // java.lang.Runnable
-    public final void run() {
-        byte b = this.a;
-        p7a p7aVar = this.b;
-        switch (b) {
-            case 0:
-                p7aVar.Y0(true);
-                break;
-            case 1:
-                p7aVar.d1(true, false);
-                break;
-            case 2:
-                p7aVar.T0();
-                break;
-            case 3:
-                p7aVar.d1(true, false);
-                break;
-            case 4:
-                p7aVar.d1(true, false);
-                break;
-            case 5:
-                p7aVar.d1(true, false);
-                break;
-            case 6:
-                p7aVar.V1.clear();
-                p7aVar.W1.clear();
-                p7aVar.dismiss();
-                break;
-            default:
-                p7aVar.dismiss();
-                break;
+    @Override // fd9
+    public final void b(RecyclerView recyclerView, int i, int i2) {
+        n7a n7aVar = this.a;
+        if (n7aVar.j1.J1) {
+            ol.u1(n7aVar.T1);
         }
+        n7aVar.V0();
     }
 }

@@ -1,36 +1,28 @@
 // default package
 
-import android.graphics.Canvas;
-import android.graphics.ColorFilter;
-import android.graphics.Paint;
-import android.graphics.RectF;
-import android.graphics.drawable.Drawable;
+import org.telegram.tgnet.TLRPC;
 
-/* compiled from: r8-map-id-f62e236920763c998eb624a0ee24bec0d616b5d14d253ce5ce80e1d3a8d76c43 */
+/* compiled from: r8-map-id-a1fbd2bd6d1f506293aad2a8b3024b9d8b92e90e827b38a0958e3a1a37fff2c9 */
 /* loaded from: classes2.dex */
-public final class h6c extends Drawable {
-    public Paint a;
-    public RectF b;
+public final class h6c {
+    public TLRPC.TL_forumTopic a;
+    public wy9 b;
+    public final /* synthetic */ l6c c;
 
-    @Override // android.graphics.drawable.Drawable
-    public final void draw(Canvas canvas) {
-        RectF rectF = this.b;
-        rectF.set(getBounds());
-        rectF.inset(gl.M(1.0f), (rectF.height() - gl.M(28.0f)) / 2.0f);
-        canvas.drawRoundRect(rectF, gl.M(14.0f), gl.M(14.0f), this.a);
+    public h6c(l6c l6cVar) {
+        this.c = l6cVar;
     }
 
-    @Override // android.graphics.drawable.Drawable
-    public final int getOpacity() {
-        return -2;
-    }
-
-    @Override // android.graphics.drawable.Drawable
-    public final void setAlpha(int i) {
-        this.a.setAlpha(i);
-    }
-
-    @Override // android.graphics.drawable.Drawable
-    public final void setColorFilter(ColorFilter colorFilter) {
+    public final long a() {
+        wy9 wy9Var = this.b;
+        if (wy9Var != null) {
+            return wy9Var.a;
+        }
+        TLRPC.TL_forumTopic tL_forumTopic = this.a;
+        if (tL_forumTopic == null) {
+            return 0L;
+        }
+        int i = l6c.r0;
+        return this.c.c ? uh3.n(tL_forumTopic.from_id) : tL_forumTopic.id;
     }
 }

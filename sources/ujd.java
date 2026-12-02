@@ -1,82 +1,33 @@
 // default package
 
-import java.util.Map;
-
-/* compiled from: r8-map-id-f62e236920763c998eb624a0ee24bec0d616b5d14d253ce5ce80e1d3a8d76c43 */
+/* compiled from: r8-map-id-a1fbd2bd6d1f506293aad2a8b3024b9d8b92e90e827b38a0958e3a1a37fff2c9 */
 /* loaded from: classes.dex */
-public final class ujd extends n3 {
-    public final Object b;
-    public int c;
-    public final /* synthetic */ oq2 d;
+public final class ujd extends zq2 {
+    public final /* synthetic */ byte f;
+    public final /* synthetic */ br2 h;
 
-    public ujd(oq2 oq2Var, int i) {
-        super((byte) 1, false);
-        this.d = oq2Var;
-        Object[] objArr = oq2Var.d;
-        objArr.getClass();
-        this.b = objArr[i];
-        this.c = i;
+    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
+    public /* synthetic */ ujd(br2 br2Var, byte b) {
+        super(br2Var, (char) 0);
+        this.f = b;
+        this.h = br2Var;
     }
 
-    public final void a() {
-        int i = this.c;
-        Object obj = this.b;
-        oq2 oq2Var = this.d;
-        if (i != -1 && i < oq2Var.size()) {
-            int i2 = this.c;
-            Object[] objArr = oq2Var.d;
-            objArr.getClass();
-            if (pef.a(obj, objArr[i2])) {
-                return;
-            }
+    @Override // zq2
+    public final Object b(int i) {
+        byte b = this.f;
+        br2 br2Var = this.h;
+        switch (b) {
+            case 0:
+                Object[] objArr = br2Var.d;
+                objArr.getClass();
+                return objArr[i];
+            case 1:
+                return new ukd(br2Var, i);
+            default:
+                Object[] objArr2 = br2Var.e;
+                objArr2.getClass();
+                return objArr2[i];
         }
-        Object obj2 = oq2.w;
-        this.c = oq2Var.x(obj);
-    }
-
-    @Override // java.util.Map.Entry
-    public final Object getKey() {
-        return this.b;
-    }
-
-    @Override // java.util.Map.Entry
-    public final Object getValue() {
-        oq2 oq2Var = this.d;
-        Map n = oq2Var.n();
-        if (n != null) {
-            return n.get(this.b);
-        }
-        a();
-        int i = this.c;
-        if (i == -1) {
-            return null;
-        }
-        Object[] objArr = oq2Var.e;
-        objArr.getClass();
-        return objArr[i];
-    }
-
-    @Override // n3, java.util.Map.Entry
-    public final Object setValue(Object obj) {
-        oq2 oq2Var = this.d;
-        Map n = oq2Var.n();
-        Object obj2 = this.b;
-        if (n != null) {
-            return n.put(obj2, obj);
-        }
-        a();
-        int i = this.c;
-        if (i == -1) {
-            oq2Var.put(obj2, obj);
-            return null;
-        }
-        Object[] objArr = oq2Var.e;
-        objArr.getClass();
-        Object obj3 = objArr[i];
-        int i2 = this.c;
-        Object[] objArr2 = oq2Var.e;
-        objArr2.getClass();
-        objArr2[i2] = obj;
-        return obj3;
     }
 }

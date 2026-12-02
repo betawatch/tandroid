@@ -1,24 +1,35 @@
 // default package
 
-import org.telegram.tgnet.TLObject;
+import j$.util.Objects;
+import java.util.HashSet;
 
-/* compiled from: r8-map-id-f62e236920763c998eb624a0ee24bec0d616b5d14d253ce5ce80e1d3a8d76c43 */
+/* compiled from: r8-map-id-a1fbd2bd6d1f506293aad2a8b3024b9d8b92e90e827b38a0958e3a1a37fff2c9 */
 /* loaded from: classes.dex */
-public final class vea extends ey2 {
-    public /* synthetic */ Object a;
-    public final /* synthetic */ wea b;
-    public int c;
+public final class vea {
+    public static final vea b = new vea(new HashSet());
+    public static final String c;
+    public final vs5 a;
 
-    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
-    public vea(wea weaVar, ey2 ey2Var) {
-        super(ey2Var);
-        this.b = weaVar;
+    static {
+        String str = hic.a;
+        c = "0";
     }
 
-    @Override // ag0
-    public final Object invokeSuspend(Object obj) {
-        this.a = obj;
-        this.c |= TLObject.FLAG_31;
-        return this.b.a(this);
+    public vea(HashSet hashSet) {
+        this.a = vs5.q(hashSet);
+    }
+
+    public final boolean equals(Object obj) {
+        if (this == obj) {
+            return true;
+        }
+        if (obj instanceof vea) {
+            return this.a.equals(((vea) obj).a);
+        }
+        return false;
+    }
+
+    public final int hashCode() {
+        return Objects.hash(this.a);
     }
 }

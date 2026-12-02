@@ -1,49 +1,44 @@
 // default package
 
-import android.content.LocusId;
-import android.os.Build;
-import android.text.TextUtils;
+import java.util.ArrayList;
 
-/* compiled from: r8-map-id-f62e236920763c998eb624a0ee24bec0d616b5d14d253ce5ce80e1d3a8d76c43 */
-/* loaded from: classes.dex */
-public final class fh6 {
-    public final String a;
-    public final LocusId b;
+/* compiled from: r8-map-id-a1fbd2bd6d1f506293aad2a8b3024b9d8b92e90e827b38a0958e3a1a37fff2c9 */
+/* loaded from: classes2.dex */
+public final /* synthetic */ class fh6 implements Runnable {
+    public final /* synthetic */ byte a;
+    public final /* synthetic */ jh6 b;
+    public final /* synthetic */ ArrayList c;
 
-    public fh6(String str) {
-        if (TextUtils.isEmpty(str)) {
-            te6.i("id cannot be empty");
-            throw null;
-        }
-        this.a = str;
-        if (Build.VERSION.SDK_INT >= 29) {
-            this.b = qr.c(str);
-        } else {
-            this.b = null;
-        }
+    public /* synthetic */ fh6(jh6 jh6Var, ArrayList arrayList, byte b) {
+        this.a = b;
+        this.b = jh6Var;
+        this.c = arrayList;
     }
 
-    public final boolean equals(Object obj) {
-        if (this == obj) {
-            return true;
+    @Override // java.lang.Runnable
+    public final void run() {
+        byte b = this.a;
+        ArrayList arrayList = this.c;
+        jh6 jh6Var = this.b;
+        switch (b) {
+            case 0:
+                ArrayList arrayList2 = jh6Var.b;
+                arrayList2.addAll(arrayList);
+                for (int i = 0; i < arrayList2.size(); i++) {
+                    ih6 ih6Var = (ih6) arrayList2.get(i);
+                    jh6Var.a.k(ih6Var.a, ih6Var);
+                }
+                ol.d3(new fh6(jh6Var, arrayList, (byte) 1));
+                break;
+            default:
+                jh6Var.J.addAll(arrayList);
+                for (int i2 = 0; i2 < arrayList.size(); i2++) {
+                    ih6 ih6Var2 = (ih6) arrayList.get(i2);
+                    jh6Var.K.k(ih6Var2.a, ih6Var2);
+                }
+                jh6.q();
+                es7.e().k(es7.G4, new Object[0]);
+                break;
         }
-        if (obj == null || fh6.class != obj.getClass()) {
-            return false;
-        }
-        String str = ((fh6) obj).a;
-        String str2 = this.a;
-        return str2 == null ? str == null : str2.equals(str);
-    }
-
-    public final int hashCode() {
-        String str = this.a;
-        return 31 + (str == null ? 0 : str.hashCode());
-    }
-
-    public final String toString() {
-        StringBuilder sb = new StringBuilder("LocusIdCompat[");
-        sb.append(this.a.length() + "_chars");
-        sb.append("]");
-        return sb.toString();
     }
 }

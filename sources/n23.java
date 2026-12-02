@@ -1,208 +1,30 @@
 // default package
 
-import android.app.Activity;
-import android.graphics.PorterDuff;
-import android.graphics.PorterDuffColorFilter;
-import android.graphics.drawable.ShapeDrawable;
-import android.text.SpannableStringBuilder;
-import android.view.View;
-import android.widget.FrameLayout;
-import android.widget.ImageView;
-import android.widget.LinearLayout;
-import java.util.ArrayList;
-import java.util.HashSet;
-import org.telegram.messenger.Utilities;
-import org.telegram.messenger.beta.R;
-import org.telegram.tgnet.ConnectionsManager;
-import org.telegram.tgnet.tl.TL_phone;
+import android.text.Editable;
+import android.text.TextWatcher;
 
-/* compiled from: r8-map-id-f62e236920763c998eb624a0ee24bec0d616b5d14d253ce5ce80e1d3a8d76c43 */
+/* compiled from: r8-map-id-a1fbd2bd6d1f506293aad2a8b3024b9d8b92e90e827b38a0958e3a1a37fff2c9 */
 /* loaded from: classes2.dex */
-public final class n23 extends zy0 {
-    public final FrameLayout O1;
-    public final o51 P1;
-    public final o51 Q1;
-    public final ArrayList R1;
-    public final HashSet S1;
-    public boolean T1;
-    public qec U1;
+public final class n23 implements TextWatcher {
+    public final /* synthetic */ yw2 a;
+    public final /* synthetic */ l23 b;
 
-    public n23(Activity activity, HashSet hashSet) {
-        super(activity, null, false, false, new d73());
-        ArrayList arrayList = new ArrayList();
-        this.R1 = arrayList;
-        HashSet hashSet2 = new HashSet();
-        this.S1 = hashSet2;
-        arrayList.addAll(hashSet);
-        hashSet2.addAll(hashSet);
-        I(etb.h5);
-        final byte b = 0;
-        this.r = false;
-        FrameLayout frameLayout = new FrameLayout(activity);
-        this.O1 = frameLayout;
-        final byte b2 = 1;
-        LinearLayout l = nf4.l(activity, 1);
-        frameLayout.addView(l, vxe.e(-1, -1, or7.D1));
-        ImageView imageView = new ImageView(activity);
-        imageView.setImageResource(R.drawable.ic_close_white);
-        imageView.setColorFilter(new PorterDuffColorFilter(-8090220, PorterDuff.Mode.SRC_IN));
-        frameLayout.addView(imageView, vxe.d(24, 24.0f, 53, 0.0f, 14.0f, 14.0f, 0.0f));
-        g4f.a(imageView);
-        imageView.setOnClickListener(new View.OnClickListener(this) { // from class: m23
-            public final /* synthetic */ n23 b;
-
-            {
-                this.b = this;
-            }
-
-            @Override // android.view.View.OnClickListener
-            public final void onClick(View view) {
-                byte b3 = b;
-                n23 n23Var = this.b;
-                switch (b3) {
-                    case 0:
-                        n23Var.dismiss();
-                        break;
-                    case 1:
-                        n23Var.T0(false);
-                        break;
-                    default:
-                        n23Var.T0(true);
-                        break;
-                }
-            }
-        });
-        FrameLayout frameLayout2 = new FrameLayout(activity);
-        int M = gl.M(80.0f);
-        int i = etb.Fi;
-        ShapeDrawable K = etb.K(M, etb.v0(i, this.H0));
-        ytb M2 = cub.M(i);
-        atb atbVar = this.H0;
-        frameLayout2.setBackground(K);
-        cub.j(frameLayout2, K, M2, null, atbVar);
-        ImageView imageView2 = new ImageView(activity);
-        imageView2.setImageResource(R.drawable.filled_calls_users);
-        frameLayout2.addView(imageView2, vxe.e(56, 56, 17));
-        l.addView(frameLayout2, vxe.t(80, 80, 1, 2, 21, 2, 13));
-        int i2 = etb.G6;
-        t96 a = v5f.a(activity, 20.0f, i2, true, this.H0);
-        a.setText(ue6.M0(2131749229, null));
-        a.setGravity(17);
-        l.addView(a, vxe.t(-1, -2, 1, 2, 0, 2, 4));
-        t96 a2 = v5f.a(activity, 14.0f, i2, false, this.H0);
-        a2.setText(gl.T2(ue6.M0(2131749230, null)));
-        a2.setGravity(17);
-        a2.setMaxWidth(kj5.a(a2.getText(), a2.getPaint()));
-        l.addView(a2, vxe.t(-1, -2, 1, 2, 0, 2, 23));
-        qec qecVar = this.U1;
-        if (qecVar != null) {
-            qecVar.O(false);
-        }
-        fd3 fd3Var = new fd3();
-        fd3Var.m = false;
-        fd3Var.C = false;
-        fd3Var.o(q53.h);
-        fd3Var.n(350L);
-        this.j1.setItemAnimator(fd3Var);
-        this.j1.setOnItemClickListener(new ku2(this, (byte) 6));
-        FrameLayout frameLayout3 = new FrameLayout(activity);
-        LinearLayout l2 = nf4.l(activity, 0);
-        l2.setPadding(gl.M(14.0f) + this.s0, gl.M(14.0f), gl.M(14.0f) + this.s0, gl.M(14.0f));
-        frameLayout3.addView(l2, vxe.e(-1, -2, 87));
-        o51 o51Var = new o51(this.H0, activity, true);
-        this.P1 = o51Var;
-        SpannableStringBuilder spannableStringBuilder = new SpannableStringBuilder();
-        spannableStringBuilder.append((CharSequence) "x  ");
-        spannableStringBuilder.setSpan(new zn2(R.drawable.profile_phone, 0), 0, 1, 33);
-        spannableStringBuilder.append((CharSequence) ue6.M0(2131749227, null));
-        o51Var.i(spannableStringBuilder, false, true);
-        l2.addView(o51Var, vxe.q(-1, 48, 1.0f, or7.D1, 0, 0, 6, 0));
-        o51Var.setOnClickListener(new View.OnClickListener(this) { // from class: m23
-            public final /* synthetic */ n23 b;
-
-            {
-                this.b = this;
-            }
-
-            @Override // android.view.View.OnClickListener
-            public final void onClick(View view) {
-                byte b3 = b2;
-                n23 n23Var = this.b;
-                switch (b3) {
-                    case 0:
-                        n23Var.dismiss();
-                        break;
-                    case 1:
-                        n23Var.T0(false);
-                        break;
-                    default:
-                        n23Var.T0(true);
-                        break;
-                }
-            }
-        });
-        o51 o51Var2 = new o51(this.H0, activity, true);
-        this.Q1 = o51Var2;
-        SpannableStringBuilder spannableStringBuilder2 = new SpannableStringBuilder();
-        spannableStringBuilder2.append((CharSequence) "x  ");
-        spannableStringBuilder2.setSpan(new zn2(R.drawable.profile_video, 0), 0, 1, 33);
-        spannableStringBuilder2.append((CharSequence) ue6.M0(2131749228, null));
-        o51Var2.i(spannableStringBuilder2, false, true);
-        l2.addView(o51Var2, vxe.q(-1, 48, 1.0f, or7.D1, 6, 0, 0, 0));
-        final byte b3 = 2;
-        o51Var2.setOnClickListener(new View.OnClickListener(this) { // from class: m23
-            public final /* synthetic */ n23 b;
-
-            {
-                this.b = this;
-            }
-
-            @Override // android.view.View.OnClickListener
-            public final void onClick(View view) {
-                byte b32 = b3;
-                n23 n23Var = this.b;
-                switch (b32) {
-                    case 0:
-                        n23Var.dismiss();
-                        break;
-                    case 1:
-                        n23Var.T0(false);
-                        break;
-                    default:
-                        n23Var.T0(true);
-                        break;
-                }
-            }
-        });
-        this.b.addView(frameLayout3, vxe.e(-1, -2, 87));
-        ub9 ub9Var = this.j1;
-        int i3 = this.s0;
-        ub9Var.setPadding(i3, 0, i3, gl.M(76.0f));
+    public n23(yw2 yw2Var, l23 l23Var) {
+        this.a = yw2Var;
+        this.b = l23Var;
     }
 
-    @Override // zy0
-    public final tb9 B0(ub9 ub9Var) {
-        qec qecVar = new qec(ub9Var, getContext(), this.a, 0, true, new o92(this, (byte) 14), this.H0);
-        this.U1 = qecVar;
-        return qecVar;
+    @Override // android.text.TextWatcher
+    public final void afterTextChanged(Editable editable) {
+        this.a.run();
+        this.b.run();
     }
 
-    @Override // zy0
-    public final CharSequence E0() {
-        return ue6.M0(2131749229, null);
+    @Override // android.text.TextWatcher
+    public final void beforeTextChanged(CharSequence charSequence, int i, int i2, int i3) {
     }
 
-    public final void T0(boolean z) {
-        if (this.T1) {
-            return;
-        }
-        this.T1 = true;
-        o51 o51Var = z ? this.Q1 : this.P1;
-        o51Var.setLoading(true);
-        HashSet hashSet = new HashSet();
-        hashSet.addAll(this.S1);
-        TL_phone.createConferenceCall createconferencecall = new TL_phone.createConferenceCall();
-        createconferencecall.random_id = Utilities.b.nextInt();
-        ConnectionsManager.getInstance(this.a).sendRequest(createconferencecall, new gj1((Object) this, (Object) o51Var, z, (Object) hashSet, (byte) 3));
+    @Override // android.text.TextWatcher
+    public final void onTextChanged(CharSequence charSequence, int i, int i2, int i3) {
     }
 }

@@ -1,50 +1,24 @@
 // default package
 
-import android.view.ViewPropertyAnimator;
-import java.util.ArrayList;
-import org.telegram.ui.ContactsActivity;
+import java.util.Iterator;
+import java.util.concurrent.atomic.AtomicReference;
 
-/* compiled from: r8-map-id-f62e236920763c998eb624a0ee24bec0d616b5d14d253ce5ce80e1d3a8d76c43 */
-/* loaded from: classes2.dex */
-public final /* synthetic */ class hv2 implements Runnable {
-    public final /* synthetic */ byte a;
-    public final /* synthetic */ ContactsActivity b;
+/* compiled from: r8-map-id-a1fbd2bd6d1f506293aad2a8b3024b9d8b92e90e827b38a0958e3a1a37fff2c9 */
+/* loaded from: classes.dex */
+public final class hv2 implements sda {
+    public final AtomicReference a;
 
-    public /* synthetic */ hv2(ContactsActivity contactsActivity, byte b) {
-        this.a = b;
-        this.b = contactsActivity;
+    public hv2(yda ydaVar) {
+        this.a = new AtomicReference(ydaVar);
     }
 
-    @Override // java.lang.Runnable
-    public final void run() {
-        byte b = this.a;
-        ContactsActivity contactsActivity = this.b;
-        switch (b) {
-            case 0:
-                contactsActivity.f0 = null;
-                break;
-            default:
-                z94 z94Var = contactsActivity.a;
-                z94Var.c(contactsActivity.r ? 0.0f : 1.0f);
-                mv2 mv2Var = contactsActivity.b;
-                float f = z94Var.f;
-                ArrayList arrayList = mv2Var.O;
-                mv2Var.M = f;
-                byte b2 = 0;
-                for (int i = 0; i < arrayList.size(); i++) {
-                    ((v56) arrayList.get(i)).setLetterProgress(f);
-                }
-                contactsActivity.b.Y(contactsActivity.r ? 1 : 2, false);
-                contactsActivity.d.z0(0);
-                ViewPropertyAnimator withEndAction = contactsActivity.d.animate().alpha(1.0f).setDuration(220L).setInterpolator(q53.h).withEndAction(new hv2(contactsActivity, b2));
-                contactsActivity.f0 = withEndAction;
-                withEndAction.start();
-                if (contactsActivity.r) {
-                    z94Var.e = (byte) 80;
-                    z94Var.a(1.0f);
-                    break;
-                }
-                break;
+    @Override // sda
+    public final Iterator iterator() {
+        sda sdaVar = (sda) this.a.getAndSet(null);
+        if (sdaVar != null) {
+            return sdaVar.iterator();
         }
+        knb.g("This sequence can be consumed only once.");
+        return null;
     }
 }

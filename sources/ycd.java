@@ -1,66 +1,21 @@
 // default package
 
-import android.os.DeadObjectException;
-import android.os.RemoteException;
-import android.util.Log;
-import com.google.android.gms.common.api.Status;
-import java.util.Map;
+import android.os.Bundle;
 
-/* compiled from: r8-map-id-f62e236920763c998eb624a0ee24bec0d616b5d14d253ce5ce80e1d3a8d76c43 */
+/* compiled from: r8-map-id-a1fbd2bd6d1f506293aad2a8b3024b9d8b92e90e827b38a0958e3a1a37fff2c9 */
 /* loaded from: classes.dex */
-public final class ycd extends hdd {
-    public final ug0 b;
+public interface ycd {
+    void F0(int i);
 
-    public ycd(int i, ug0 ug0Var) {
-        super(i);
-        this.b = ug0Var;
-    }
+    void H1();
 
-    @Override // hdd
-    public final void a(Status status) {
-        try {
-            this.b.o(status);
-        } catch (IllegalStateException e) {
-            Log.w("ApiCallRunner", "Exception reporting failure", e);
-        }
-    }
+    void J(Bundle bundle);
 
-    @Override // hdd
-    public final void b(RuntimeException runtimeException) {
-        String simpleName = runtimeException.getClass().getSimpleName();
-        String localizedMessage = runtimeException.getLocalizedMessage();
-        try {
-            this.b.o(new Status(10, rw6.p(simpleName, ": ", localizedMessage, new StringBuilder(simpleName.length() + 2 + String.valueOf(localizedMessage).length())), null, null));
-        } catch (IllegalStateException e) {
-            Log.w("ApiCallRunner", "Exception reporting failure", e);
-        }
-    }
+    void a();
 
-    @Override // hdd
-    public final void c(qob qobVar, boolean z) {
-        Boolean valueOf = Boolean.valueOf(z);
-        Map map = (Map) qobVar.b;
-        ug0 ug0Var = this.b;
-        map.put(ug0Var, valueOf);
-        ug0Var.b(new wdd(qobVar, ug0Var));
-    }
+    hh0 c(hh0 hh0Var);
 
-    @Override // hdd
-    public final void d(ecd ecdVar) {
-        try {
-            ug0 ug0Var = this.b;
-            try {
-                try {
-                    ug0Var.n(ecdVar.b);
-                } catch (DeadObjectException e) {
-                    ug0Var.o(new Status(8, e.getLocalizedMessage(), null, null));
-                    throw e;
-                }
-            } catch (RemoteException e2) {
-                ug0Var.o(new Status(8, e2.getLocalizedMessage(), null, null));
-            }
-        } catch (RuntimeException e3) {
-            b(e3);
-        }
-    }
+    boolean m1();
+
+    void x1(ru2 ru2Var, mo moVar, boolean z);
 }

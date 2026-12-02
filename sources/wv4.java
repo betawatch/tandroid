@@ -1,41 +1,37 @@
 // default package
 
-import android.content.Context;
-import android.view.View;
+import android.animation.AnimatorSet;
+import android.animation.ValueAnimator;
 
-/* compiled from: r8-map-id-f62e236920763c998eb624a0ee24bec0d616b5d14d253ce5ce80e1d3a8d76c43 */
+/* compiled from: r8-map-id-a1fbd2bd6d1f506293aad2a8b3024b9d8b92e90e827b38a0958e3a1a37fff2c9 */
 /* loaded from: classes2.dex */
-public final class wv4 extends ne0 {
-    public final /* synthetic */ byte H;
+public final class wv4 implements Runnable {
+    public final /* synthetic */ byte a;
+    public final /* synthetic */ aw4 b;
 
-    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
-    public /* synthetic */ wv4(Context context, byte b) {
-        super(context);
-        this.H = b;
+    public /* synthetic */ wv4(aw4 aw4Var, byte b) {
+        this.a = b;
+        this.b = aw4Var;
     }
 
-    @Override // android.view.View
-    public final void onMeasure(int i, int i2) {
-        switch (this.H) {
+    @Override // java.lang.Runnable
+    public final void run() {
+        ValueAnimator valueAnimator;
+        byte b = this.a;
+        aw4 aw4Var = this.b;
+        switch (b) {
             case 0:
-                int size = View.MeasureSpec.getSize(i);
-                setMeasuredDimension(size, size);
+                AnimatorSet animatorSet = aw4Var.e0;
+                if ((animatorSet != null && animatorSet.isRunning()) || ((valueAnimator = aw4Var.d0) != null && valueAnimator.isRunning())) {
+                    aw4Var.j(aw4Var.M);
+                    break;
+                } else {
+                    aw4Var.n();
+                    break;
+                }
                 break;
             default:
-                super.onMeasure(i, i2);
-                break;
-        }
-    }
-
-    @Override // android.view.View
-    public final void setAlpha(float f) {
-        switch (this.H) {
-            case 1:
-                super.setAlpha(f);
-                setVisibility(f > 0.0f ? 0 : 4);
-                break;
-            default:
-                super.setAlpha(f);
+                aw4Var.l();
                 break;
         }
     }

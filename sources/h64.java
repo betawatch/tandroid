@@ -1,22 +1,33 @@
 // default package
 
-/* compiled from: r8-map-id-f62e236920763c998eb624a0ee24bec0d616b5d14d253ce5ce80e1d3a8d76c43 */
-/* loaded from: classes.dex */
-public final class h64 extends i64 {
-    public final sxb c;
+/* compiled from: r8-map-id-a1fbd2bd6d1f506293aad2a8b3024b9d8b92e90e827b38a0958e3a1a37fff2c9 */
+/* loaded from: classes2.dex */
+public interface h64 {
+    void A(j64 j64Var);
 
-    public h64(long j, sxb sxbVar) {
-        super(j);
-        this.c = sxbVar;
-    }
+    void B(boolean z);
 
-    @Override // java.lang.Runnable
-    public final void run() {
-        this.c.run();
-    }
+    void C();
 
-    @Override // i64
-    public final String toString() {
-        return super.toString() + this.c;
-    }
+    void d(boolean z);
+
+    void e(boolean z);
+
+    void f();
+
+    void g();
+
+    boolean i(j64 j64Var);
+
+    void j(boolean z);
+
+    boolean o();
+
+    boolean p();
+
+    void u(float f, float f2, float[] fArr);
+
+    int[] v(j64 j64Var);
+
+    void x();
 }

@@ -1,163 +1,76 @@
 // default package
 
 import android.content.Context;
-import android.graphics.Bitmap;
-import android.graphics.Color;
-import android.graphics.Path;
-import android.graphics.PorterDuff;
-import android.graphics.PorterDuffColorFilter;
-import android.graphics.drawable.Drawable;
-import android.view.View;
-import android.widget.ImageView;
-import android.widget.LinearLayout;
-import org.telegram.messenger.beta.R;
+import android.graphics.Point;
+import android.graphics.Rect;
+import android.view.MotionEvent;
 import org.telegram.ui.Components.EditTextBoldCursor;
+import org.telegram.ui.Components.p;
 
-/* compiled from: r8-map-id-f62e236920763c998eb624a0ee24bec0d616b5d14d253ce5ce80e1d3a8d76c43 */
+/* compiled from: r8-map-id-a1fbd2bd6d1f506293aad2a8b3024b9d8b92e90e827b38a0958e3a1a37fff2c9 */
 /* loaded from: classes2.dex */
-public final class vn2 extends yx0 {
-    public static final /* synthetic */ int p1 = 0;
-    public final uh2 h1;
-    public final ImageView i1;
-    public final nn2 j1;
-    private Path k1;
-    public int l1;
-    public su2 m1;
-    public px n1;
-    public boolean o1;
+public final class vn2 extends EditTextBoldCursor {
+    public final /* synthetic */ byte N1;
+    public final /* synthetic */ int O1;
+    public final /* synthetic */ p P1;
 
-    public vn2(Context context, atb atbVar) {
-        super(1, atbVar, context, true);
-        this.k1 = new Path();
-        H(-14342875);
-        Drawable mutate = context.getResources().getDrawable(R.drawable.sheet_shadow_round).mutate();
-        this.q0 = mutate;
-        mutate.setColorFilter(new PorterDuffColorFilter(-14342875, PorterDuff.Mode.MULTIPLY));
-        LinearLayout linearLayout = new LinearLayout(context);
-        linearLayout.setOrientation(1);
-        linearLayout.setPadding(0, gl.M(16.0f), 0, 0);
-        ImageView imageView = new ImageView(context);
-        this.i1 = imageView;
-        imageView.setImageResource(R.drawable.picker);
-        PorterDuff.Mode mode = PorterDuff.Mode.SRC_IN;
-        imageView.setColorFilter(new PorterDuffColorFilter(-1, mode));
-        imageView.setBackground(etb.f0(1090519039, 1, -1));
-        imageView.setOnClickListener(new fc1((Object) this, (Object) context, (byte) 22));
-        ImageView imageView2 = new ImageView(context);
-        imageView2.setImageResource(R.drawable.ic_ab_done);
-        imageView2.setColorFilter(new PorterDuffColorFilter(-1, mode));
-        imageView2.setBackground(etb.f0(1090519039, 1, -1));
-        imageView2.setOnClickListener(new f91(this, (byte) 16));
-        nn2 nn2Var = new nn2(this, context);
-        this.j1 = nn2Var;
-        nn2Var.c = 1.0f;
-        nn2Var.a();
-        nn2Var.invalidate();
-        uh2 uh2Var = new uh2(context, (byte) 2);
-        uh2Var.setOrientation(1);
-        sn2 sn2Var = new sn2(this, context);
-        uh2Var.b = sn2Var;
-        sn2Var.a(this.l1);
-        uh2Var.c = new rn2(this, context);
-        uh2Var.d = new un2(this, context);
-        on2 on2Var = new on2(context, this.H0);
-        on2Var.setAdapter(new pn2(uh2Var, (byte) 0));
-        uh2Var.addView(on2Var, vxe.l(1.0f, -1, 0));
-        uh2Var.addView(nn2Var, vxe.k(12.0f, 0.0f, 12.0f, 0.0f, -1, 48));
-        LinearLayout linearLayout2 = new LinearLayout(context);
-        linearLayout2.setOrientation(0);
-        linearLayout2.setGravity(16);
-        linearLayout2.addView(imageView, vxe.o(28, 28));
-        linearLayout2.addView(on2Var.k(8, false), vxe.q(-1, 40, 1.0f, 16, 12, 0, 12, 0));
-        linearLayout2.addView(imageView2, vxe.o(28, 28));
-        uh2Var.addView(linearLayout2, vxe.k(14.0f, 0.0f, 14.0f, 0.0f, -1, 48));
-        this.h1 = uh2Var;
-        linearLayout.addView(uh2Var, vxe.o(-1, 0));
-        mn2 mn2Var = new mn2(this, context, linearLayout);
-        mn2Var.addView(linearLayout);
-        this.N = mn2Var;
+    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
+    public /* synthetic */ vn2(p pVar, Context context, int i, byte b) {
+        super(context);
+        this.N1 = b;
+        this.P1 = pVar;
+        this.O1 = i;
     }
 
-    @Override // yx0, android.app.Dialog, android.content.DialogInterface, kg0
-    public final void dismiss() {
-        super.dismiss();
-        su2 su2Var = this.m1;
-        if (su2Var != null) {
-            su2Var.accept(Integer.valueOf(this.l1));
+    @Override // android.view.View
+    public final boolean getGlobalVisibleRect(Rect rect, Point point) {
+        switch (this.N1) {
+            case 1:
+                boolean globalVisibleRect = super.getGlobalVisibleRect(rect, point);
+                rect.bottom = ol.M(40.0f) + rect.bottom;
+                return globalVisibleRect;
+            default:
+                return super.getGlobalVisibleRect(rect, point);
         }
     }
 
-    @Override // yx0, android.app.Dialog
-    public final void show() {
-        px pxVar = this.n1;
-        boolean z = false;
-        switch (pxVar.a) {
-            case 6:
-                if (((Bitmap) pxVar.c) != null) {
-                    z = true;
-                    break;
-                }
+    @Override // android.view.View
+    public final void invalidate() {
+        switch (this.N1) {
+            case 1:
+                super.invalidate();
+                this.P1.F[this.O1 - 1].invalidate();
+                break;
+            default:
+                super.invalidate();
                 break;
         }
-        if (!z) {
-            this.i1.setVisibility(8);
-        }
-        super.show();
     }
 
-    public final void z0(int i, int i2) {
-        View findFocus;
-        if (!this.o1) {
-            if (i2 != 2) {
-                return;
-            } else {
-                this.o1 = true;
-            }
+    @Override // org.telegram.ui.Components.EditTextBoldCursor, android.widget.TextView, android.view.View
+    public final boolean onTouchEvent(MotionEvent motionEvent) {
+        switch (this.N1) {
+            case 0:
+                EditTextBoldCursor[] editTextBoldCursorArr = this.P1.F;
+                if (getAlpha() == 1.0f && motionEvent.getAction() == 0) {
+                    int i = this.O1 + 1;
+                    if (editTextBoldCursorArr[i].isFocused()) {
+                        ol.F3(editTextBoldCursorArr[i]);
+                    } else {
+                        editTextBoldCursorArr[i].requestFocus();
+                    }
+                }
+                return false;
+            default:
+                if (getAlpha() != 1.0f) {
+                    return false;
+                }
+                if (isFocused()) {
+                    ol.F3(this);
+                    return super.onTouchEvent(motionEvent);
+                }
+                requestFocus();
+                return false;
         }
-        uh2 uh2Var = this.h1;
-        if (i2 != 5 && (findFocus = uh2Var.findFocus()) != null) {
-            findFocus.clearFocus();
-            gl.u1(findFocus);
-        }
-        if (i2 != 3) {
-            ((sn2) uh2Var.b).a(i);
-        }
-        if (i2 != 0) {
-            rn2 rn2Var = (rn2) uh2Var.c;
-            boolean z = i2 != 1;
-            rn2Var.n.l1 = i;
-            float[] fArr = rn2Var.h;
-            Color.colorToHSV(i, fArr);
-            if (z) {
-                float f = (fArr[1] * 0.5f) + 1.0f;
-                float f2 = fArr[2];
-                rn2Var.d = f - (f2 <= 0.5f ? 1.0f - (((1.0f - f2) * 0.22000003f) + 0.78f) : rw6.B(1.0f, f2, 0.22f, 1.0f));
-                rn2Var.e = fArr[0] / 360.0f;
-            }
-            rn2Var.invalidate();
-        }
-        if (i2 != 1) {
-            nn2 nn2Var = this.j1;
-            nn2Var.c = Color.alpha(i) / 255.0f;
-            nn2Var.a();
-            nn2Var.invalidate();
-        }
-        un2 un2Var = (un2) uh2Var.d;
-        un2Var.e = true;
-        un2Var.a.b();
-        un2Var.b.b();
-        un2Var.c.b();
-        EditTextBoldCursor editTextBoldCursor = un2Var.d;
-        if (!editTextBoldCursor.isFocused()) {
-            int selectionStart = editTextBoldCursor.getSelectionStart();
-            int selectionEnd = editTextBoldCursor.getSelectionEnd();
-            StringBuilder sb = new StringBuilder(Integer.toHexString(un2Var.f.l1));
-            while (sb.length() < 8) {
-                sb.insert(0, "0");
-            }
-            editTextBoldCursor.setText(sb.toString().toUpperCase().substring(2));
-            editTextBoldCursor.setSelection(selectionStart, selectionEnd);
-        }
-        un2Var.e = false;
     }
 }

@@ -1,30 +1,25 @@
 // default package
 
-/* compiled from: r8-map-id-f62e236920763c998eb624a0ee24bec0d616b5d14d253ce5ce80e1d3a8d76c43 */
+/* compiled from: r8-map-id-a1fbd2bd6d1f506293aad2a8b3024b9d8b92e90e827b38a0958e3a1a37fff2c9 */
 /* loaded from: classes.dex */
-public final class gl8 extends wq4 {
-    public final dxb f;
+public final class gl8 {
+    public final dn4 a;
 
-    public gl8(exb exbVar) {
-        super(exbVar);
-        this.f = new dxb();
+    public gl8(dn4 dn4Var) {
+        this.a = dn4Var;
     }
 
-    @Override // wq4, exb
-    public final bxb f(int i, bxb bxbVar, boolean z) {
-        exb exbVar = this.e;
-        bxb f = exbVar.f(i, bxbVar, z);
-        if (!exbVar.m(f.c, this.f, 0L).a()) {
-            f.f = true;
-            return f;
+    public final boolean equals(Object obj) {
+        if (this == obj) {
+            return true;
         }
-        Object obj = bxbVar.a;
-        Object obj2 = bxbVar.b;
-        int i2 = bxbVar.c;
-        long j = bxbVar.d;
-        long j2 = bxbVar.e;
-        da daVar = da.c;
-        f.h(obj, obj2, i2, j, j2, true);
-        return f;
+        if (obj instanceof gl8) {
+            return this.a.equals(((gl8) obj).a);
+        }
+        return false;
+    }
+
+    public final int hashCode() {
+        return this.a.hashCode();
     }
 }

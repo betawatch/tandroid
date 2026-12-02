@@ -1,134 +1,112 @@
 // default package
 
-import android.app.Activity;
-import android.content.Context;
-import android.os.Trace;
-import java.util.Locale;
-import org.telegram.SQLite.SQLiteDatabase;
-import org.telegram.messenger.beta.R;
-import org.telegram.messenger.video.VideoPlayerHolderBase;
-import org.telegram.ui.ActionBar.e;
-import org.telegram.ui.LaunchActivity;
-import org.telegram.utils.twidget.z;
+/* compiled from: r8-map-id-a1fbd2bd6d1f506293aad2a8b3024b9d8b92e90e827b38a0958e3a1a37fff2c9 */
+/* loaded from: classes.dex */
+public final class ova {
+    public double a;
+    public double b;
+    public boolean c;
+    public double d;
+    public double e;
+    public double f;
+    public double g;
+    public double h;
+    public double i;
+    public final s1 j;
 
-/* compiled from: r8-map-id-f62e236920763c998eb624a0ee24bec0d616b5d14d253ce5ce80e1d3a8d76c43 */
-/* loaded from: classes2.dex */
-public final /* synthetic */ class ova implements Runnable {
-    public final /* synthetic */ byte a;
-    public final /* synthetic */ long b;
-    public final /* synthetic */ Object c;
-
-    public /* synthetic */ ova(Object obj, long j, byte b) {
-        this.a = b;
-        this.c = obj;
-        this.b = j;
+    public ova() {
+        this.a = 38.72983346207417d;
+        this.b = 0.5d;
+        this.c = false;
+        this.i = Double.MAX_VALUE;
+        this.j = new s1();
     }
 
-    @Override // java.lang.Runnable
-    public final void run() {
-        byte b = this.a;
-        int i = 0;
-        long j = this.b;
-        Object obj = this.c;
-        switch (b) {
-            case 0:
-                ((y0) obj).a(Long.valueOf(j));
-                return;
-            case 1:
-                p31.b0((m4b) obj).I(R.raw.stars_topup, ue6.M0(2131750172, null), ue6.H(',', "Gift2Converted", (int) j)).k(true);
-                return;
-            case 2:
-                p31.b0((w6b) obj).I(R.raw.stars_topup, ue6.M0(2131750172, null), ue6.H(',', "Gift2ConvertedChannel", (int) j)).k(true);
-                return;
-            case 3:
-                e e0 = w6b.e0(fg7.s1(((ebb) obj).a).M0(Long.valueOf(-j)), true);
-                e Q = LaunchActivity.Q();
-                if (Q != null) {
-                    vgb vgbVar = vgb.H2;
-                    if (vgbVar == null || !vgbVar.d) {
-                        Q.presentFragment(e0);
-                        return;
-                    }
-                    lg0 lg0Var = new lg0();
-                    lg0Var.a = true;
-                    Q.showAsSheet(e0, lg0Var);
-                    return;
-                }
-                return;
-            case 4:
-                vi7 vi7Var = ((qbb) obj).b;
-                SQLiteDatabase sQLiteDatabase = vi7Var.b;
-                try {
-                    Locale locale = Locale.US;
-                    sQLiteDatabase.executeFast("DELETE FROM stories WHERE dialog_id = " + j).stepThis().dispose();
-                    return;
-                } catch (Throwable th) {
-                    vi7Var.p(th, true);
-                    return;
-                }
-            case 5:
-                ueb uebVar = (ueb) obj;
-                Context context = uebVar.getContext();
-                zeb zebVar = uebVar.a0;
-                e eVar = zebVar.f1;
-                int i2 = zeb.T1;
-                ij.P(context, eVar, zebVar.H0, new u02((Object) uebVar, j, (byte) 11));
-                return;
-            case 6:
-                vgb vgbVar2 = (vgb) obj;
-                qgb qgbVar = vgbVar2.G;
-                if (qgbVar != null) {
-                    qgbVar.f(true);
-                    vgbVar2.G = null;
-                }
-                mgb mgbVar = vgbVar2.y;
-                qgb b2 = mgbVar != null ? mgbVar.b(j) : null;
-                vgbVar2.G = b2;
-                if (b2 != null) {
-                    vgbVar2.K = b2.a;
-                    vgbVar2.r.c();
-                    igb igbVar = vgbVar2.i0;
-                    boolean z = vgbVar2.K;
-                    if (!z && z) {
-                        i = -14737633;
-                    }
-                    igbVar.setBackgroundColor(i);
-                    vgbVar2.I.set(vgbVar2.G.c);
-                    qgb qgbVar2 = vgbVar2.G;
-                    vgbVar2.H = qgbVar2.b;
-                    qgbVar2.e();
-                    if (wja.o() > 1) {
-                        mb6.e(360928);
-                    }
-                }
-                vgbVar2.y = null;
-                Activity activity = vgbVar2.b;
-                if (activity instanceof LaunchActivity) {
-                    ((LaunchActivity) activity).y0.post(new efb(vgbVar2, (byte) 6));
-                    return;
-                } else {
-                    vgbVar2.p(true);
-                    return;
-                }
-            case 7:
-                jxb jxbVar = ((pxb) obj).a;
-                if (jxbVar != null) {
-                    jxbVar.C(j, false);
-                    return;
-                }
-                return;
-            case 8:
-                ((VideoPlayerHolderBase) obj).lambda$seekTo$11(j);
-                return;
-            default:
-                z zVar = (z) obj;
-                Trace.beginSection("WidgetSandbox:Destroy");
-                try {
-                    zVar.c.d(j);
-                    return;
-                } finally {
-                    Trace.endSection();
-                }
+    public final void a(float f) {
+        if (f < 0.0f) {
+            of6.i("Damping ratio must be non-negative");
+        } else {
+            this.b = f;
+            this.c = false;
         }
+    }
+
+    public final void b(float f) {
+        if (f <= 0.0f) {
+            of6.i("Spring stiffness constant must be positive.");
+        } else {
+            this.a = Math.sqrt(f);
+            this.c = false;
+        }
+    }
+
+    public final s1 c(double d, double d2, long j) {
+        double sin;
+        double cos;
+        if (!this.c) {
+            if (this.i == Double.MAX_VALUE) {
+                knb.g("Error: Final position of the spring must be set before the animation starts");
+                return null;
+            }
+            double d3 = this.b;
+            if (d3 > 1.0d) {
+                double d4 = this.a;
+                this.f = (Math.sqrt((d3 * d3) - 1.0d) * d4) + ((-d3) * d4);
+                double d5 = this.b;
+                double d6 = this.a;
+                this.g = ((-d5) * d6) - (Math.sqrt((d5 * d5) - 1.0d) * d6);
+            } else if (d3 >= 0.0d && d3 < 1.0d) {
+                this.h = Math.sqrt(1.0d - (d3 * d3)) * this.a;
+            }
+            this.c = true;
+        }
+        double d7 = j / 1000.0d;
+        double d8 = d - this.i;
+        double d9 = this.b;
+        if (d9 > 1.0d) {
+            double d10 = this.g;
+            double d11 = ((d10 * d8) - d2) / (d10 - this.f);
+            double d12 = d8 - d11;
+            sin = (Math.pow(2.718281828459045d, this.f * d7) * d11) + (Math.pow(2.718281828459045d, d10 * d7) * d12);
+            double d13 = this.g;
+            double pow = Math.pow(2.718281828459045d, d13 * d7) * d12 * d13;
+            double d14 = this.f;
+            cos = (Math.pow(2.718281828459045d, d14 * d7) * d11 * d14) + pow;
+        } else if (d9 == 1.0d) {
+            double d15 = this.a;
+            double d16 = (d15 * d8) + d2;
+            double d17 = (d16 * d7) + d8;
+            double pow2 = Math.pow(2.718281828459045d, (-d15) * d7) * d17;
+            double pow3 = Math.pow(2.718281828459045d, (-this.a) * d7) * d17;
+            double d18 = -this.a;
+            cos = (Math.pow(2.718281828459045d, d18 * d7) * d16) + (pow3 * d18);
+            sin = pow2;
+        } else {
+            double d19 = 1.0d / this.h;
+            double d20 = this.a;
+            double d21 = ((d9 * d20 * d8) + d2) * d19;
+            sin = ((Math.sin(this.h * d7) * d21) + (Math.cos(this.h * d7) * d8)) * Math.pow(2.718281828459045d, (-d9) * d20 * d7);
+            double d22 = this.a;
+            double d23 = this.b;
+            double d24 = (-d22) * sin * d23;
+            double pow4 = Math.pow(2.718281828459045d, (-d23) * d22 * d7);
+            double d25 = this.h;
+            double sin2 = Math.sin(d25 * d7) * (-d25) * d8;
+            double d26 = this.h;
+            cos = (((Math.cos(d26 * d7) * d21 * d26) + sin2) * pow4) + d24;
+        }
+        float f = (float) (sin + this.i);
+        s1 s1Var = this.j;
+        s1Var.a = f;
+        s1Var.b = (float) cos;
+        return s1Var;
+    }
+
+    public ova(float f) {
+        this.a = 38.72983346207417d;
+        this.b = 0.5d;
+        this.c = false;
+        this.j = new s1();
+        this.i = f;
     }
 }

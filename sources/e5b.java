@@ -1,27 +1,150 @@
 // default package
 
-/* compiled from: r8-map-id-f62e236920763c998eb624a0ee24bec0d616b5d14d253ce5ce80e1d3a8d76c43 */
-/* loaded from: classes.dex */
-public final class e5b extends vq4 {
-    public final /* synthetic */ u3a b;
-    public final /* synthetic */ bi2 c;
+import android.content.Context;
+import android.view.View;
+import android.widget.FrameLayout;
+import android.widget.LinearLayout;
+import java.util.ArrayList;
 
-    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
-    public e5b(bi2 bi2Var, u3a u3aVar, u3a u3aVar2) {
-        super(u3aVar);
-        this.c = bi2Var;
-        this.b = u3aVar2;
+/* compiled from: r8-map-id-a1fbd2bd6d1f506293aad2a8b3024b9d8b92e90e827b38a0958e3a1a37fff2c9 */
+/* loaded from: classes2.dex */
+public final class e5b extends LinearLayout implements as7 {
+    public final int a;
+    public final woc b;
+    public final d5b c;
+    public final FrameLayout d;
+    public final nqa e;
+    public final long f;
+
+    public e5b(Context context, int i, boolean z, long j, int i2, stb stbVar, nqa nqaVar) {
+        super(context);
+        this.e = nqaVar;
+        this.a = i;
+        this.f = j;
+        setOrientation(1);
+        woc wocVar = nqaVar == null ? new woc(context, null) : new qc9(context, stbVar, nqaVar);
+        this.b = wocVar;
+        d5b d5bVar = new d5b(context, i, z, j, i2, stbVar);
+        this.c = d5bVar;
+        d5bVar.g = nqaVar == null ? null : (qc9) wocVar;
+        wocVar.setAdapter(d5bVar);
+        View k = wocVar.k(nqaVar == null ? 3 : -2, true);
+        View view = new View(context);
+        vub.h(xtb.d7, stbVar, view);
+        if (nqaVar == null) {
+            this.d = null;
+            addView(k, tye.o(-1, 48));
+            addView(view, new LinearLayout.LayoutParams(tye.z(-1.0f), tye.z(1.0f / ol.p)));
+            setBackgroundColor(xtb.v0(xtb.h5, stbVar));
+        } else {
+            setClipChildren(false);
+            setClipToPadding(false);
+            FrameLayout frameLayout = new FrameLayout(context);
+            this.d = frameLayout;
+            frameLayout.setPadding(ol.M(4.0f), ol.M(4.0f), ol.M(4.0f), ol.M(4.0f));
+            frameLayout.addView(k, tye.e(-1, 48, 48));
+        }
+        addView(wocVar, tye.o(-1, -1));
     }
 
-    @Override // vq4, u3a
-    public final t3a e(long j) {
-        t3a e = this.b.e(j);
-        w3a w3aVar = e.a;
-        long j2 = w3aVar.a;
-        long j3 = w3aVar.b;
-        long j4 = this.c.b;
-        w3a w3aVar2 = new w3a(j2, j3 + j4);
-        w3a w3aVar3 = e.b;
-        return new t3a(w3aVar2, new w3a(w3aVar3.a, w3aVar3.b + j4));
+    public final void a(boolean z) {
+        woc wocVar = this.b;
+        nqa nqaVar = this.e;
+        d5b d5bVar = this.c;
+        if (nqaVar == null) {
+            d5bVar.i();
+            wocVar.l(z);
+            return;
+        }
+        ArrayList arrayList = d5bVar.i;
+        ArrayList arrayList2 = d5bVar.i;
+        int i = 0;
+        for (int i2 = 0; i2 < arrayList.size(); i2++) {
+            i |= 1 << ((cec) arrayList.get(i2)).A;
+        }
+        View currentView = wocVar.getCurrentView();
+        int i3 = currentView instanceof c5b ? ((c5b) currentView).d : 0;
+        d5bVar.i();
+        int i4 = 0;
+        for (int i5 = 0; i5 < arrayList2.size(); i5++) {
+            i4 |= 1 << ((cec) arrayList2.get(i5)).A;
+        }
+        if (i == i4) {
+            if (z) {
+                return;
+            }
+            wocVar.l(false);
+            return;
+        }
+        wocVar.onTouchEvent(null);
+        int i6 = 0;
+        while (true) {
+            if (i6 >= arrayList2.size()) {
+                i6 = 0;
+                break;
+            } else if (((cec) arrayList2.get(i6)).A == i3) {
+                break;
+            } else {
+                i6++;
+            }
+        }
+        wocVar.setPosition(i6);
+        wocVar.I();
+        wocVar.l(false);
+        nqaVar.s();
+    }
+
+    @Override // as7
+    public final void didReceivedNotification(int i, int i2, Object... objArr) {
+        int i3 = es7.A3;
+        long j = this.f;
+        if ((i == i3 && j == 0) || (i == es7.E3 && j != 0 && ((Long) objArr[0]).longValue() == j)) {
+            a(true);
+        }
+    }
+
+    public mc9 getCurrentListView() {
+        View currentView = this.b.getCurrentView();
+        if (currentView instanceof c5b) {
+            return ((c5b) currentView).a;
+        }
+        return null;
+    }
+
+    public FrameLayout getTabsContainer() {
+        return this.d;
+    }
+
+    public woc getViewPager() {
+        return this.b;
+    }
+
+    @Override // android.view.ViewGroup, android.view.View
+    public final void onAttachedToWindow() {
+        a(false);
+        es7.f(this.a).b(this, this.f == 0 ? es7.A3 : es7.E3);
+        super.onAttachedToWindow();
+    }
+
+    @Override // android.view.ViewGroup, android.view.View
+    public final void onDetachedFromWindow() {
+        es7.f(this.a).n(this, this.f == 0 ? es7.A3 : es7.E3);
+        super.onDetachedFromWindow();
+    }
+
+    public void setGlassEngine(e25 e25Var) {
+        if (e25Var != null) {
+            d5b d5bVar = this.c;
+            if (d5bVar.h != e25Var) {
+                d5bVar.h = e25Var;
+                woc wocVar = this.b;
+                e25Var.c(wocVar);
+                for (View view : wocVar.getViewPages()) {
+                    if (view instanceof c5b) {
+                        e25Var.b(((c5b) view).a);
+                    }
+                }
+            }
+        }
     }
 }

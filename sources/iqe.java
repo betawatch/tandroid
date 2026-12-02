@@ -1,23 +1,98 @@
 // default package
 
-import java.lang.reflect.Method;
+import android.net.Uri;
+import android.os.Build;
+import android.os.SystemClock;
+import java.io.IOException;
+import java.util.Collections;
+import java.util.List;
+import java.util.Map;
 
-/* compiled from: r8-map-id-f62e236920763c998eb624a0ee24bec0d616b5d14d253ce5ce80e1d3a8d76c43 */
+/* compiled from: r8-map-id-a1fbd2bd6d1f506293aad2a8b3024b9d8b92e90e827b38a0958e3a1a37fff2c9 */
 /* loaded from: classes.dex */
 public abstract class iqe {
-    public static void a(Throwable th, Throwable th2) {
-        th.getClass();
-        th2.getClass();
-        if (th != th2) {
-            Integer num = tx5.a;
-            if (num == null || num.intValue() >= 19) {
-                th.addSuppressed(th2);
-                return;
-            }
-            Method method = vj8.a;
-            if (method != null) {
-                method.invoke(th, th2);
+    public static lw6 a(g93 g93Var, String str, byte[] bArr, Map map) {
+        Map map2;
+        List list;
+        byte[] b;
+        m93 m93Var;
+        u7b u7bVar = new u7b(g93Var);
+        Map map3 = Collections.EMPTY_MAP;
+        Uri parse = Uri.parse(str);
+        w2f.l(parse, "The uri must be set.");
+        m93 m93Var2 = new m93(parse, 2, bArr, map, 0L, -1L, null, 1);
+        int i = 0;
+        m93 m93Var3 = m93Var2;
+        while (true) {
+            try {
+                k93 k93Var = new k93(u7bVar, m93Var3);
+                try {
+                    try {
+                        b = h61.b(k93Var);
+                        m93Var = m93Var2;
+                    } catch (im5 e) {
+                        e = e;
+                    }
+                } catch (Throwable th) {
+                    th = th;
+                }
+                try {
+                    ie6 ie6Var = new ie6(-1L, m93Var, SystemClock.elapsedRealtime());
+                    ie6Var.d = u7bVar.c;
+                    ie6Var.e = u7bVar.d;
+                    ie6Var.g = b.length;
+                    je6 je6Var = new je6(ie6Var);
+                    em4 em4Var = new em4(b);
+                    em4Var.c = je6Var;
+                    lw6 lw6Var = new lw6(em4Var);
+                    String str2 = hic.a;
+                    try {
+                        k93Var.close();
+                    } catch (IOException unused) {
+                    }
+                    return lw6Var;
+                } catch (im5 e2) {
+                    e = e2;
+                    m93Var2 = m93Var;
+                    int i2 = e.c;
+                    String str3 = null;
+                    if ((i2 == 307 || i2 == 308) && i < 5 && (map2 = e.d) != null && (list = (List) map2.get("Location")) != null && !list.isEmpty()) {
+                        str3 = (String) list.get(0);
+                    }
+                    if (str3 == null) {
+                        throw e;
+                    }
+                    i++;
+                    l93 a = m93Var3.a();
+                    a.a = Uri.parse(str3);
+                    m93Var3 = a.a();
+                    String str4 = hic.a;
+                    try {
+                        k93Var.close();
+                    } catch (IOException unused2) {
+                    }
+                } catch (Throwable th2) {
+                    th = th2;
+                    Throwable th3 = th;
+                    String str5 = hic.a;
+                    try {
+                        k93Var.close();
+                        throw th3;
+                    } catch (IOException unused3) {
+                        throw th3;
+                    }
+                }
+            } catch (Exception e3) {
+                throw new mw6(m93Var2, u7bVar.c, u7bVar.a.getResponseHeaders(), u7bVar.b, e3);
             }
         }
+    }
+
+    public static boolean b(Throwable th) {
+        return Build.VERSION.SDK_INT == 34 && (th instanceof NoSuchMethodError) && th.getMessage() != null && th.getMessage().contains("Landroid/media/NotProvisionedException;.<init>(");
+    }
+
+    public static boolean c(Throwable th) {
+        return Build.VERSION.SDK_INT == 34 && (th instanceof NoSuchMethodError) && th.getMessage() != null && th.getMessage().contains("Landroid/media/ResourceBusyException;.<init>(");
     }
 }

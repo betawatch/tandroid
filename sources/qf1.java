@@ -1,70 +1,90 @@
 // default package
 
-import j$.util.function.Function$-CC;
-import java.util.List;
-import java.util.function.Function;
-import org.telegram.tgnet.TLRPC;
+import android.app.Activity;
+import android.view.View;
+import android.widget.FrameLayout;
+import android.widget.LinearLayout;
+import android.widget.TextView;
+import java.util.HashSet;
+import org.telegram.tgnet.TLObject;
+import org.telegram.ui.Components.EditTextBoldCursor;
 
-/* compiled from: r8-map-id-f62e236920763c998eb624a0ee24bec0d616b5d14d253ce5ce80e1d3a8d76c43 */
-/* loaded from: classes.dex */
-public final /* synthetic */ class qf1 implements Function {
-    public final /* synthetic */ byte a;
-    public final /* synthetic */ Object b;
+/* compiled from: r8-map-id-a1fbd2bd6d1f506293aad2a8b3024b9d8b92e90e827b38a0958e3a1a37fff2c9 */
+/* loaded from: classes2.dex */
+public final class qf1 extends FrameLayout implements ptb {
+    public final EditTextBoldCursor a;
+    public final TextView b;
+    public final /* synthetic */ wf1 c;
 
-    public /* synthetic */ qf1(Object obj, byte b) {
-        this.a = b;
-        this.b = obj;
-    }
-
-    public final /* synthetic */ Function andThen(Function function) {
-        byte b = this.a;
-        return Function$-CC.$default$andThen(this, function);
-    }
-
-    @Override // java.util.function.Function
-    public final Object apply(Object obj) {
-        byte b = this.a;
-        Object obj2 = this.b;
-        switch (b) {
-            case 0:
-                kg1 kg1Var = (kg1) obj2;
-                Long l = (Long) obj;
-                if (l.longValue() >= 0) {
-                    return rgc.l(kg1Var.getMessagesController().X1(l));
-                }
-                TLRPC.Chat M0 = kg1Var.getMessagesController().M0(Long.valueOf(-l.longValue()));
-                if (M0 != null) {
-                    return M0.title;
-                }
-                return null;
-            default:
-                d90 d90Var = (d90) obj2;
-                k03 k03Var = (k03) obj;
-                c90 a = d90Var.a();
-                f90 f90Var = d90Var.c;
-                e90 a2 = f90Var.a();
-                g90 g90Var = f90Var.a;
-                List list = g90Var.a;
-                i90 i90Var = g90Var.b;
-                f03 f03Var = g90Var.c;
-                j90 j90Var = g90Var.e;
-                List list2 = g90Var.f;
-                if (list2 != null) {
-                    a2.a = new g90(list, i90Var, f03Var, k03Var, j90Var, list2);
-                    a.c = a2.a();
-                    return a.a();
-                }
-                StringBuilder sb = new StringBuilder();
-                if (list2 == null) {
-                    sb.append(" binaries");
-                }
-                rmb.g(et2.n("Missing required properties:", sb));
-                return null;
+    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
+    public qf1(wf1 wf1Var, Activity activity) {
+        super(activity);
+        this.c = wf1Var;
+        LinearLayout linearLayout = new LinearLayout(getContext());
+        linearLayout.setOrientation(0);
+        EditTextBoldCursor editTextBoldCursor = new EditTextBoldCursor(getContext());
+        this.a = editTextBoldCursor;
+        editTextBoldCursor.setTextSize(1, 17.0f);
+        vub.D(editTextBoldCursor, xtb.H6, null);
+        int i = xtb.G6;
+        vub.X(editTextBoldCursor, i, null);
+        editTextBoldCursor.setBackgroundDrawable(null);
+        editTextBoldCursor.setMaxLines(1);
+        editTextBoldCursor.setLines(1);
+        editTextBoldCursor.setPadding(0, 0, 0, 0);
+        editTextBoldCursor.setSingleLine(true);
+        byte b = 5;
+        editTextBoldCursor.setGravity((pf6.a0 ? 5 : 3) | 48);
+        editTextBoldCursor.setInputType(180224);
+        editTextBoldCursor.setImeOptions(6);
+        editTextBoldCursor.setHint(pf6.M0(2131743289, null));
+        vub.l(editTextBoldCursor, 30, i, null);
+        editTextBoldCursor.setCursorSize(ol.M(19.0f));
+        editTextBoldCursor.setCursorWidth(1.5f);
+        editTextBoldCursor.setOnEditorActionListener(new j(this, (byte) 4));
+        String str = wf1Var.r;
+        long j = wf1Var.y;
+        editTextBoldCursor.setText(str);
+        editTextBoldCursor.addTextChangedListener(new b7(this, b));
+        if (j != 0) {
+            editTextBoldCursor.setEnabled(false);
+        }
+        TextView textView = new TextView(getContext());
+        this.b = textView;
+        textView.setMaxLines(1);
+        textView.setLines(1);
+        textView.setPadding(0, 0, 0, 0);
+        textView.setSingleLine(true);
+        textView.setText(wf1Var.getMessagesController().N2 + "/");
+        textView.setTextSize(1, 17.0f);
+        vub.X(textView, i, null);
+        textView.setGravity((pf6.a0 ? 5 : 3) | 48);
+        textView.setTranslationY(-ol.M(3.0f));
+        linearLayout.addView(textView, tye.q(-2, -2, 0.0f, 16, 21, 15, 0, 15));
+        linearLayout.addView(editTextBoldCursor, tye.q(-2, -2, 1.0f, 16, 0, 15, 21, 15));
+        addView(linearLayout, tye.e(-1, -1, 48));
+        if (j != 0) {
+            editTextBoldCursor.setAlpha(0.6f);
+            textView.setAlpha(0.6f);
         }
     }
 
-    public final /* synthetic */ Function compose(Function function) {
-        byte b = this.a;
-        return Function$-CC.$default$compose(this, function);
+    @Override // android.widget.FrameLayout, android.view.View
+    public final void onMeasure(int i, int i2) {
+        super.onMeasure(View.MeasureSpec.makeMeasureSpec(View.MeasureSpec.getSize(i), TLObject.FLAG_30), View.MeasureSpec.makeMeasureSpec(ol.M(50.0f), TLObject.FLAG_30));
+    }
+
+    @Override // ptb
+    public final void updateColors() {
+        try {
+            this.a.setCursorColor(xtb.w0(null, xtb.G6, false));
+            invalidate();
+        } catch (Exception e) {
+            ve4.g(e, true);
+        }
+    }
+
+    @Override // ptb
+    public final void addColorKeys(HashSet hashSet) {
     }
 }

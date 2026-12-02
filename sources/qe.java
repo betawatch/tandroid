@@ -1,34 +1,40 @@
 // default package
 
-import org.telegram.ui.ActionBar.e;
+import android.graphics.RectF;
+import android.view.View;
+import org.telegram.ui.ProfileActivity;
 
-/* compiled from: r8-map-id-f62e236920763c998eb624a0ee24bec0d616b5d14d253ce5ce80e1d3a8d76c43 */
+/* compiled from: r8-map-id-a1fbd2bd6d1f506293aad2a8b3024b9d8b92e90e827b38a0958e3a1a37fff2c9 */
 /* loaded from: classes2.dex */
-public final /* synthetic */ class qe implements Runnable {
+public final /* synthetic */ class qe implements View.OnClickListener {
     public final /* synthetic */ byte a;
-    public final /* synthetic */ hj b;
-    public final /* synthetic */ hd c;
-    public final /* synthetic */ e d;
+    public final /* synthetic */ ii2[] b;
 
-    public /* synthetic */ qe(hj hjVar, hd hdVar, e eVar, byte b) {
+    public /* synthetic */ qe(ii2[] ii2VarArr, byte b) {
         this.a = b;
-        this.b = hjVar;
-        this.c = hdVar;
-        this.d = eVar;
+        this.b = ii2VarArr;
     }
 
-    @Override // java.lang.Runnable
-    public final void run() {
+    @Override // android.view.View.OnClickListener
+    public final void onClick(View view) {
         byte b = this.a;
-        e eVar = this.d;
-        hd hdVar = this.c;
-        hj hjVar = this.b;
+        ii2[] ii2VarArr = this.b;
         switch (b) {
             case 0:
-                gl.d3(new qe(hjVar, hdVar, eVar, (byte) 1));
+                ii2VarArr[((Integer) view.getTag()).intValue()].c(!ii2VarArr[r4.intValue()].b(), true);
+                break;
+            case 1:
+                ii2VarArr[((Integer) view.getTag()).intValue()].c(!ii2VarArr[r4.intValue()].b(), true);
+                break;
+            case 2:
+                ii2VarArr[((Integer) view.getTag()).intValue()].c(!ii2VarArr[r4.intValue()].b(), true);
+                break;
+            case 3:
+                ii2VarArr[0].c(!r3.b(), true);
                 break;
             default:
-                ij.b0(hjVar, hdVar, eVar);
+                RectF rectF = ProfileActivity.Z6;
+                ii2VarArr[0].c(!r3.b(), true);
                 break;
         }
     }

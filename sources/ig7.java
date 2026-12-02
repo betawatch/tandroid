@@ -1,152 +1,271 @@
 // default package
 
-import android.animation.ValueAnimator;
-import android.content.Context;
-import android.graphics.Canvas;
-import android.graphics.Paint;
-import android.graphics.PorterDuff;
-import android.text.SpannableStringBuilder;
-import android.text.TextUtils;
-import android.text.style.CharacterStyle;
-import android.view.View;
-import android.widget.FrameLayout;
-import android.widget.ImageView;
-import android.widget.TextView;
 import java.util.ArrayList;
-import org.telegram.messenger.beta.R;
+import org.telegram.tgnet.RequestDelegate;
 import org.telegram.tgnet.TLObject;
+import org.telegram.tgnet.TLRPC;
 
-/* compiled from: r8-map-id-f62e236920763c998eb624a0ee24bec0d616b5d14d253ce5ce80e1d3a8d76c43 */
-/* loaded from: classes2.dex */
-public final class ig7 extends FrameLayout {
-    public final atb a;
-    public final sc0 b;
-    public final TextView[] c;
-    public final TextView[] d;
-    public float e;
-    public ValueAnimator f;
+/* compiled from: r8-map-id-a1fbd2bd6d1f506293aad2a8b3024b9d8b92e90e827b38a0958e3a1a37fff2c9 */
+/* loaded from: classes.dex */
+public final class ig7 {
+    public final long a;
+    public boolean e;
+    public final /* synthetic */ zg7 h;
+    public final ArrayList b = new ArrayList();
+    public boolean c = true;
+    public boolean d = false;
+    public int f = -1;
+    public int g = -1;
 
-    public ig7(Context context, atb atbVar) {
-        super(context);
-        this.c = new TextView[2];
-        this.d = new TextView[2];
-        this.a = atbVar;
-        setWillNotDraw(false);
-        sc0 sc0Var = new sc0(this, false);
-        this.b = sc0Var;
-        sc0Var.l = true;
-        sc0Var.p = gl.M(75.0f);
-        sc0Var.o = gl.M(48.0f);
-        sc0Var.x = true;
-        sc0Var.s = gl.M(22.0f);
-        int i = 0;
-        while (i < 2) {
-            this.c[i] = new TextView(context);
-            cub.X(this.c[i], etb.G6, atbVar);
-            this.c[i].setTypeface(gl.o());
-            this.c[i].setTextSize(1, 14.0f);
-            int i2 = 8;
-            this.c[i].setVisibility(i == 0 ? 0 : 8);
-            addView(this.c[i], vxe.d(-1, -2.0f, 48, 76.0f, 7.0f, 40.0f, 0.0f));
-            this.d[i] = new TextView(context);
-            cub.X(this.d[i], etb.z6, atbVar);
-            this.d[i].setTextSize(1, 12.0f);
-            TextView textView = this.d[i];
-            if (i == 0) {
-                i2 = 0;
-            }
-            textView.setVisibility(i2);
-            addView(this.d[i], vxe.d(-1, -2.0f, 48, 76.0f, 26.33f, 40.0f, 0.0f));
-            i++;
-        }
-        ImageView k = nf4.k(context, R.drawable.msg_arrowright);
-        cub.s(k, etb.P5, atbVar, PorterDuff.Mode.SRC_IN);
-        addView(k, vxe.d(24, 24.0f, 21, 0.0f, 0.0f, 8.66f, 0.0f));
+    public ig7(zg7 zg7Var, long j) {
+        this.h = zg7Var;
+        this.a = j;
     }
 
-    public final boolean a(sab sabVar) {
-        String str;
-        sc0 sc0Var;
-        int i = 0;
+    public final void a(final int i, final int i2) {
+        if (this.e || i2 <= 0 || i < 0) {
+            return;
+        }
+        if (i2 == this.g && i == this.f) {
+            return;
+        }
+        final byte b = 1;
+        this.e = true;
+        this.f = i;
+        this.g = i2;
+        long j = this.a;
+        final byte b2 = 0;
+        zg7 zg7Var = this.h;
+        if (j < 0) {
+            TLRPC.TL_messages_search tL_messages_search = new TLRPC.TL_messages_search();
+            tL_messages_search.filter = new TLRPC.TL_inputMessagesFilterChatPhotos();
+            tL_messages_search.add_offset = i;
+            tL_messages_search.limit = i2;
+            tL_messages_search.offset_id = 0;
+            tL_messages_search.q = "";
+            tL_messages_search.peer = zg7Var.j1(j);
+            zg7Var.getConnectionsManager().sendRequest(tL_messages_search, new RequestDelegate(this) { // from class: hg7
+                public final /* synthetic */ ig7 b;
+
+                {
+                    this.b = this;
+                }
+
+                @Override // org.telegram.tgnet.RequestDelegate
+                public final void run(TLObject tLObject, TLRPC.TL_error tL_error) {
+                    switch (b) {
+                        case 0:
+                            if (tL_error == null) {
+                                TLRPC.photos_Photos photos_photos = (TLRPC.photos_Photos) tLObject;
+                                ig7 ig7Var = this.b;
+                                ig7Var.h.getMessagesStorage().n1(photos_photos.users, null, true, true);
+                                ol.d3(new br1(ig7Var, photos_photos, i, i2, (byte) 8));
+                                break;
+                            }
+                            break;
+                        default:
+                            if (tL_error == null) {
+                                TLRPC.messages_Messages messages_messages = (TLRPC.messages_Messages) tLObject;
+                                ig7 ig7Var2 = this.b;
+                                ig7Var2.h.getMessagesStorage().n1(messages_messages.users, messages_messages.chats, true, true);
+                                ol.d3(new br1(ig7Var2, messages_messages, i, i2, (byte) 9));
+                                break;
+                            }
+                            break;
+                    }
+                }
+            });
+            return;
+        }
+        TLRPC.User X1 = zg7Var.X1(Long.valueOf(j));
+        if (X1 == null) {
+            this.e = false;
+            return;
+        }
+        TLRPC.TL_photos_getUserPhotos tL_photos_getUserPhotos = new TLRPC.TL_photos_getUserPhotos();
+        tL_photos_getUserPhotos.offset = i;
+        tL_photos_getUserPhotos.limit = i2;
+        tL_photos_getUserPhotos.max_id = 0L;
+        tL_photos_getUserPhotos.user_id = zg7Var.q1(X1);
+        zg7Var.getConnectionsManager().sendRequest(tL_photos_getUserPhotos, new RequestDelegate(this) { // from class: hg7
+            public final /* synthetic */ ig7 b;
+
+            {
+                this.b = this;
+            }
+
+            @Override // org.telegram.tgnet.RequestDelegate
+            public final void run(TLObject tLObject, TLRPC.TL_error tL_error) {
+                switch (b2) {
+                    case 0:
+                        if (tL_error == null) {
+                            TLRPC.photos_Photos photos_photos = (TLRPC.photos_Photos) tLObject;
+                            ig7 ig7Var = this.b;
+                            ig7Var.h.getMessagesStorage().n1(photos_photos.users, null, true, true);
+                            ol.d3(new br1(ig7Var, photos_photos, i, i2, (byte) 8));
+                            break;
+                        }
+                        break;
+                    default:
+                        if (tL_error == null) {
+                            TLRPC.messages_Messages messages_messages = (TLRPC.messages_Messages) tLObject;
+                            ig7 ig7Var2 = this.b;
+                            ig7Var2.h.getMessagesStorage().n1(messages_messages.users, messages_messages.chats, true, true);
+                            ol.d3(new br1(ig7Var2, messages_messages, i, i2, (byte) 9));
+                            break;
+                        }
+                        break;
+                }
+            }
+        });
+    }
+
+    public final void b(int i, boolean z) {
+        ArrayList arrayList = this.b;
         int i2 = 0;
+        if (arrayList.isEmpty()) {
+            a(0, 80);
+            return;
+        }
+        if (i < 0) {
+            i += arrayList.size();
+        }
+        if (i >= arrayList.size()) {
+            i -= arrayList.size();
+        }
+        if (i < 0 || i >= arrayList.size()) {
+            return;
+        }
+        for (int i3 = 0; i3 < arrayList.size(); i3++) {
+            if (arrayList.get(i3) == null) {
+                if (z) {
+                    while (arrayList.get(i) != null) {
+                        i++;
+                        if (i >= arrayList.size()) {
+                            i = 0;
+                        }
+                    }
+                    while (i2 <= 80) {
+                        int i4 = i + i2;
+                        if (i4 >= arrayList.size() || arrayList.get(i4) != null) {
+                            break;
+                        } else {
+                            i2++;
+                        }
+                    }
+                    if (i2 > 0) {
+                        a(i, i2);
+                        return;
+                    }
+                    return;
+                }
+                while (arrayList.get(i) != null) {
+                    i--;
+                    if (i < 0) {
+                        i = arrayList.size() - 1;
+                    }
+                }
+                while (i2 <= 80) {
+                    int i5 = i - i2;
+                    if (i5 < 0 || arrayList.get(i5) != null) {
+                        break;
+                    } else {
+                        i2++;
+                    }
+                }
+                if (i2 > 0) {
+                    a(i - i2, i2);
+                    return;
+                }
+                return;
+            }
+        }
+    }
+
+    public final void c(int i) {
+        if (i >= 0) {
+            ArrayList arrayList = this.b;
+            if (i < arrayList.size()) {
+                arrayList.add(0, (TLRPC.Photo) arrayList.remove(i));
+                g();
+                this.h.getNotificationCenter().k(es7.f3, this);
+            }
+        }
+    }
+
+    public final void d(int i, int i2, TLRPC.photos_Photos photos_photos) {
+        boolean z = this.d;
+        this.e = false;
+        this.d = true;
+        this.c = false;
+        int max = Math.max(photos_photos.count, photos_photos.photos.size());
+        photos_photos.count = max;
+        ArrayList arrayList = this.b;
+        boolean z2 = max != arrayList.size() || i + i2 > arrayList.size();
+        if (!z2) {
+            int i3 = 0;
+            while (true) {
+                if (i3 >= photos_photos.photos.size()) {
+                    break;
+                }
+                int i4 = i + i3;
+                if (arrayList.get(i4) != null && ((TLRPC.Photo) arrayList.get(i4)).id != photos_photos.photos.get(i3).id) {
+                    z2 = true;
+                    break;
+                }
+                i3++;
+            }
+        }
+        if (z2) {
+            arrayList.clear();
+            for (int i5 = 0; i5 < photos_photos.count; i5++) {
+                int i6 = i5 - i;
+                arrayList.add((i6 < 0 || i6 >= photos_photos.photos.size()) ? null : photos_photos.photos.get(i6));
+            }
+        } else {
+            for (int i7 = 0; i7 < photos_photos.photos.size(); i7++) {
+                arrayList.set(i + i7, photos_photos.photos.get(i7));
+            }
+        }
+        g();
+        this.h.getNotificationCenter().k(es7.f3, this);
+        if (z || i != 0 || i2 >= arrayList.size() || arrayList.size() - i2 <= 80) {
+            return;
+        }
+        a(arrayList.size() - 80, 80);
+    }
+
+    public final void e(long j) {
+        int i = 0;
+        boolean z = false;
         while (true) {
-            ArrayList arrayList = sabVar.i;
-            str = sabVar.D;
-            int size = arrayList.size();
-            sc0Var = this.b;
-            if (i >= size || i2 >= 3) {
+            ArrayList arrayList = this.b;
+            if (i >= arrayList.size()) {
                 break;
             }
-            z77 z77Var = (z77) sabVar.i.get(i);
-            long j = z77Var.l.dialogId;
-            TextUtils.isEmpty(str);
-            sc0Var.j(i2, sabVar.c, z77Var.l);
-            i2++;
+            TLRPC.Photo photo = (TLRPC.Photo) arrayList.get(i);
+            if (photo != null && photo.id == j) {
+                arrayList.remove(i);
+                i--;
+                z = true;
+            }
             i++;
         }
-        sc0Var.i(i2);
-        sc0Var.a(false, true);
-        boolean isEmpty = TextUtils.isEmpty(str);
-        TextView[] textViewArr = this.c;
-        if (isEmpty) {
-            textViewArr[0].setText(ue6.H(' ', "HashtagStoriesFound", sabVar.J));
-        } else {
-            textViewArr[0].setText(c(ue6.K("HashtagStoriesFoundChannel", sabVar.J, ' ', m00.i("@", str))));
-        }
-        this.d[0].setText(ue6.a0(null, null, 2131749094, sabVar.C));
-        return i2 > 0;
-    }
-
-    public final void b(int i, String str, String str2) {
-        boolean isEmpty = TextUtils.isEmpty(str2);
-        TextView[] textViewArr = this.c;
-        if (isEmpty) {
-            textViewArr[1].setText(ue6.H(' ', "HashtagMessagesFound", i));
-        } else {
-            textViewArr[1].setText(c(ue6.K("HashtagMessagesFoundChannel", i, ' ', m00.i("@", str2))));
-        }
-        this.d[1].setText(ue6.a0(null, null, 2131749103, str));
-    }
-
-    public final SpannableStringBuilder c(String str) {
-        int i = etb.Fi;
-        atb atbVar = this.a;
-        SpannableStringBuilder N2 = gl.N2(str, i, atbVar, null, false);
-        try {
-            CharacterStyle[] characterStyleArr = (CharacterStyle[]) N2.getSpans(0, N2.length(), CharacterStyle.class);
-            for (int i2 = 0; i2 < characterStyleArr.length; i2++) {
-                int spanStart = N2.getSpanStart(characterStyleArr[i2]);
-                int spanEnd = N2.getSpanEnd(characterStyleArr[i2]);
-                N2.removeSpan(characterStyleArr[i2]);
-                N2.setSpan(new gq4(etb.Fi, atbVar), spanStart, spanEnd, 0);
-            }
-            return N2;
-        } catch (Exception e) {
-            zd4.g(e, true);
-            return N2;
+        if (z) {
+            g();
+            this.h.getNotificationCenter().k(es7.f3, this);
         }
     }
 
-    @Override // android.view.View
-    public final void onDraw(Canvas canvas) {
-        if (this.e > 0.0f) {
-            canvas.saveLayerAlpha(0.0f, 0.0f, getWidth(), getHeight(), (int) ((1.0f - this.e) * 255.0f), 31);
-        } else {
-            canvas.save();
-        }
-        canvas.translate(gl.V1(this.e, 0, -gl.M(62.0f)), 0.0f);
-        this.b.g(canvas);
-        canvas.restore();
-        super.onDraw(canvas);
-        Paint U0 = etb.U0("paintDivider", this.a);
-        if (U0 == null) {
-            U0 = etb.j0;
-        }
-        canvas.drawRect(0.0f, getHeight() - 1, getWidth(), getHeight(), U0);
+    public final void f() {
+        this.b.clear();
+        this.f = -1;
+        this.g = -1;
+        this.c = true;
+        g();
     }
 
-    @Override // android.widget.FrameLayout, android.view.View
-    public final void onMeasure(int i, int i2) {
-        super.onMeasure(View.MeasureSpec.makeMeasureSpec(View.MeasureSpec.getSize(i), TLObject.FLAG_30), View.MeasureSpec.makeMeasureSpec(gl.M(48.0f), TLObject.FLAG_30));
+    public final void g() {
+        this.h.getMessagesStorage().a.c(new gg7(this, (byte) 1));
     }
 }

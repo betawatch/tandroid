@@ -1,156 +1,168 @@
 // default package
 
-import android.content.Context;
-import android.graphics.Canvas;
-import android.graphics.Paint;
-import android.graphics.RadialGradient;
-import android.graphics.Shader;
-import android.graphics.Typeface;
-import android.view.View;
-import org.telegram.tgnet.TLObject;
+import android.text.Editable;
+import android.text.TextWatcher;
+import org.telegram.ui.Components.EditTextBoldCursor;
+import org.telegram.ui.p;
 
-/* compiled from: r8-map-id-f62e236920763c998eb624a0ee24bec0d616b5d14d253ce5ce80e1d3a8d76c43 */
-/* loaded from: classes2.dex */
-public class v78 extends View {
-    public final Paint E;
-    public boolean F;
-    public boolean G;
-    public int a;
-    public final atb b;
-    public float c;
-    public boolean d;
+/* compiled from: r8-map-id-a1fbd2bd6d1f506293aad2a8b3024b9d8b92e90e827b38a0958e3a1a37fff2c9 */
+/* loaded from: classes.dex */
+public final class v78 implements TextWatcher {
+    public final String[] a = {"34", "37"};
+    public final String[] b = {"300", "301", "302", "303", "304", "305", "309", "36", "38", "39"};
+    public final String[] c = {"2221", "2222", "2223", "2224", "2225", "2226", "2227", "2228", "2229", "2200", "2201", "2202", "2203", "2204", "8600", "9860", "223", "224", "225", "226", "227", "228", "229", "23", "24", "25", "26", "270", "271", "2720", "50", "51", "52", "53", "54", "55", "4", "60", "62", "64", "65", "35"};
+    public int d = -1;
     public int e;
-    public int f;
-    public final kl h;
-    public final kl n;
-    public int r;
-    public int s;
-    public int w;
-    public int x;
-    public RadialGradient y;
+    public final /* synthetic */ p f;
 
-    public v78(Context context, atb atbVar) {
-        super(context);
-        this.c = 0.0f;
-        q53 q53Var = q53.h;
-        this.h = new kl(this, 350L, q53Var);
-        this.n = new kl(this, 350L, q53Var);
-        this.E = new Paint(1);
-        this.b = atbVar;
-        this.a = etb.v0(etb.s8, atbVar);
-        b(-1, -1, false);
+    public v78(p pVar) {
+        this.f = pVar;
     }
 
-    public final void b(int i, int i2, boolean z) {
-        wf7 wf7Var;
-        vf7 vf7Var = null;
-        if (i2 >= 0 && i >= 0 && (wf7Var = fg7.s1(i).G3) != null) {
-            vf7Var = wf7Var.d(i2);
+    @Override // android.text.TextWatcher
+    public final void afterTextChanged(Editable editable) {
+        int i;
+        boolean z;
+        int i2;
+        int i3;
+        String[] strArr;
+        int i4;
+        String str;
+        p pVar = this.f;
+        if (pVar.p0) {
+            return;
         }
-        c(vf7Var, z);
-    }
-
-    public final void c(vf7 vf7Var, boolean z) {
-        this.d = false;
-        atb atbVar = this.b;
-        if (vf7Var == null) {
-            this.d = true;
-            int v0 = etb.v0(etb.s8, atbVar);
-            this.f = v0;
-            this.e = v0;
+        int i5 = 0;
+        EditTextBoldCursor editTextBoldCursor = pVar.f[0];
+        int selectionStart = editTextBoldCursor.getSelectionStart();
+        String obj = editTextBoldCursor.getText().toString();
+        int i6 = 3;
+        int i7 = 1;
+        if (this.d == 3) {
+            obj = obj.substring(0, this.e).concat(obj.substring(this.e + 1));
+            selectionStart--;
+        }
+        StringBuilder sb = new StringBuilder(obj.length());
+        int i8 = 0;
+        while (i8 < obj.length()) {
+            int i9 = i8 + 1;
+            String substring = obj.substring(i8, i9);
+            if ("0123456789".contains(substring)) {
+                sb.append(substring);
+            }
+            i8 = i9;
+        }
+        pVar.p0 = true;
+        String str2 = null;
+        int i10 = 100;
+        if (sb.length() > 0) {
+            String sb2 = sb.toString();
+            int i11 = 0;
+            while (true) {
+                if (i11 >= i6) {
+                    i = i7;
+                    break;
+                }
+                if (i11 == 0) {
+                    strArr = this.c;
+                    i4 = 16;
+                    str = "xxxx xxxx xxxx xxxx";
+                } else if (i11 != i7) {
+                    strArr = this.b;
+                    i4 = 14;
+                    str = "xxxx xxxx xxxx xx";
+                } else {
+                    strArr = this.a;
+                    i4 = 15;
+                    str = "xxxx xxxx xxxx xxx";
+                }
+                i = i7;
+                for (int i12 = i5; i12 < strArr.length; i12++) {
+                    String str3 = strArr[i12];
+                    if (sb2.length() <= str3.length()) {
+                        if (str3.startsWith(sb2)) {
+                            i10 = i4;
+                            str2 = str;
+                            break;
+                        }
+                    } else {
+                        if (sb2.startsWith(str3)) {
+                            i10 = i4;
+                            str2 = str;
+                            break;
+                        }
+                    }
+                }
+                if (str2 != null) {
+                    break;
+                }
+                i11++;
+                i7 = i;
+                i5 = 0;
+                i6 = 3;
+            }
+            if (sb.length() > i10) {
+                sb.setLength(i10);
+            }
         } else {
-            boolean b = atbVar != null ? atbVar.b() : etb.I.o();
-            this.e = vf7Var.c(b);
-            this.f = vf7Var.d(b);
+            i = 1;
         }
-        if (!z) {
-            this.h.a(this.e, true);
-            this.n.a(this.f, true);
+        if (str2 != null) {
+            if (sb.length() == i10) {
+                pVar.f[i].requestFocus();
+            }
+            vub.X(editTextBoldCursor, xtb.G6, pVar.Z0);
+            int i13 = 0;
+            while (true) {
+                if (i13 >= sb.length()) {
+                    break;
+                }
+                if (i13 < str2.length()) {
+                    if (str2.charAt(i13) == ' ') {
+                        sb.insert(i13, ' ');
+                        i13++;
+                        if (selectionStart == i13 && (i3 = this.d) != 2 && i3 != 3) {
+                            selectionStart++;
+                        }
+                    }
+                    i13++;
+                } else {
+                    sb.insert(i13, ' ');
+                    if (selectionStart == i13 + 1 && (i2 = this.d) != 2 && i2 != 3) {
+                        selectionStart++;
+                    }
+                }
+            }
         }
-        invalidate();
-    }
-
-    @Override // android.view.View
-    public final void dispatchDraw(Canvas canvas) {
-        Canvas canvas2;
-        int v0;
-        boolean z = this.d;
-        kl klVar = this.n;
-        kl klVar2 = this.h;
-        if (z && (this.e != (v0 = etb.v0(etb.s8, this.b)) || this.f != v0)) {
-            this.f = v0;
-            this.e = v0;
-            klVar2.a(v0, true);
-            klVar.a(v0, true);
-        }
-        int a = klVar2.a(this.e, false);
-        int a2 = klVar.a(this.f, false);
-        RadialGradient radialGradient = this.y;
-        Paint paint = this.E;
-        if (radialGradient == null || this.r != a || this.s != a2 || this.w != getWidth() || this.x != getHeight()) {
-            this.w = getWidth();
-            this.x = getHeight();
-            float f = this.w;
-            float f2 = f / 2.0f;
-            float f3 = this.x;
-            float f4 = f3 * 0.4f;
-            Typeface typeface = gl.a;
-            float f5 = f - 0.0f;
-            float f6 = f3 - 0.0f;
-            float sqrt = ((float) Math.sqrt((f6 * f6) + (f5 * f5))) * 0.75f;
-            this.s = a2;
-            this.r = a;
-            RadialGradient radialGradient2 = new RadialGradient(f2, f4, sqrt, new int[]{a2, a}, new float[]{0.0f, 1.0f}, Shader.TileMode.CLAMP);
-            this.y = radialGradient2;
-            paint.setShader(radialGradient2);
-            a();
-        }
-        if (this.c >= 1.0f || this.F) {
-            canvas2 = canvas;
+        if (sb.toString().equals(editable.toString())) {
+            z = false;
         } else {
-            canvas2 = canvas;
-            canvas2.drawColor(this.a);
+            z = false;
+            editable.replace(0, editable.length(), sb);
         }
-        paint.setAlpha(this.F ? or7.d4 : (int) (this.c * 255.0f));
-        canvas2.drawRect(0.0f, 0.0f, getWidth(), getHeight(), paint);
-    }
-
-    public int getActionBarButtonColor() {
-        int i = etb.v8;
-        atb atbVar = this.b;
-        return yn2.f(this.c, etb.v0(i, atbVar), this.d ? etb.v0(i, atbVar) : -1);
-    }
-
-    public int getColor() {
-        return yn2.f(this.c, etb.v0(etb.s8, this.b), yn2.f(0.75f, this.h.c, this.n.c));
-    }
-
-    public int getTabsViewBackgroundColor() {
-        int i = etb.s8;
-        atb atbVar = this.b;
-        int v0 = gl.B(etb.v0(i, atbVar)) > 0.721f ? etb.v0(etb.v8, atbVar) : etb.a(0.08f, -0.08f, etb.v0(i, atbVar));
-        kl klVar = this.h;
-        int i2 = klVar.c;
-        kl klVar2 = this.n;
-        return yn2.f(this.c, v0, gl.B(yn2.f(0.75f, i2, klVar2.c)) > 0.721f ? etb.v0(etb.v6, atbVar) : etb.a(0.08f, -0.08f, yn2.f(0.75f, klVar.c, klVar2.c)));
-    }
-
-    @Override // android.view.View
-    public final void onMeasure(int i, int i2) {
-        if (!this.G) {
-            i2 = zo8.E(230.0f, gl.m, TLObject.FLAG_30);
+        if (selectionStart >= 0) {
+            editTextBoldCursor.setSelection(Math.min(selectionStart, editTextBoldCursor.length()));
         }
-        super.onMeasure(i, i2);
+        pVar.p0 = z;
     }
 
-    public void setProgressToGradient(float f) {
-        if (Math.abs(this.c - f) > 0.001f) {
-            this.c = f;
-            a();
-            invalidate();
+    @Override // android.text.TextWatcher
+    public final void beforeTextChanged(CharSequence charSequence, int i, int i2, int i3) {
+        if (i2 == 0 && i3 == 1) {
+            this.d = 1;
+            return;
+        }
+        if (i2 != 1 || i3 != 0) {
+            this.d = -1;
+        } else if (charSequence.charAt(i) != ' ' || i <= 0) {
+            this.d = 2;
+        } else {
+            this.d = 3;
+            this.e = i - 1;
         }
     }
 
-    public void a() {
+    @Override // android.text.TextWatcher
+    public final void onTextChanged(CharSequence charSequence, int i, int i2, int i3) {
     }
 }

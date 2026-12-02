@@ -1,73 +1,39 @@
 // default package
 
-import java.util.concurrent.atomic.AtomicIntegerFieldUpdater;
-import java.util.concurrent.atomic.AtomicReferenceArray;
-import sun.misc.Unsafe;
+import android.view.View;
+import android.view.WindowInsets;
 
-/* compiled from: r8-map-id-f62e236920763c998eb624a0ee24bec0d616b5d14d253ce5ce80e1d3a8d76c43 */
+/* compiled from: r8-map-id-a1fbd2bd6d1f506293aad2a8b3024b9d8b92e90e827b38a0958e3a1a37fff2c9 */
 /* loaded from: classes.dex */
-public final class z8d {
-    public static final /* synthetic */ AtomicIntegerFieldUpdater b;
-    public static final /* synthetic */ AtomicIntegerFieldUpdater c;
-    public static final /* synthetic */ long d;
-    public static final /* synthetic */ long e;
-    public static final /* synthetic */ long f;
-    public static final /* synthetic */ long g;
-    public final AtomicReferenceArray a = new AtomicReferenceArray(128);
-    private volatile /* synthetic */ int blockingTasksInBuffer$volatile;
-    private volatile /* synthetic */ int consumerIndex$volatile;
-    private volatile /* synthetic */ Object lastScheduledTask$volatile;
-    private volatile /* synthetic */ int producerIndex$volatile;
+public class z8d extends y8d {
+    public static final e9d r;
 
     static {
-        Unsafe unsafe = dx.a;
-        f = unsafe.objectFieldOffset(z8d.class.getDeclaredField("lastScheduledTask$volatile"));
-        b = AtomicIntegerFieldUpdater.newUpdater(z8d.class, "producerIndex$volatile");
-        g = unsafe.objectFieldOffset(z8d.class.getDeclaredField("producerIndex$volatile"));
-        e = unsafe.objectFieldOffset(z8d.class.getDeclaredField("consumerIndex$volatile"));
-        c = AtomicIntegerFieldUpdater.newUpdater(z8d.class, "blockingTasksInBuffer$volatile");
-        d = unsafe.objectFieldOffset(z8d.class.getDeclaredField("blockingTasksInBuffer$volatile"));
+        WindowInsets windowInsets;
+        windowInsets = WindowInsets.CONSUMED;
+        r = e9d.h(null, windowInsets);
     }
 
-    public final int a() {
-        return dx.a.getIntVolatile(this, g) - dx.a.getIntVolatile(this, e);
+    public z8d(e9d e9dVar, WindowInsets windowInsets) {
+        super(e9dVar, windowInsets);
     }
 
-    public final zob b() {
-        zob zobVar;
-        while (true) {
-            Unsafe unsafe = dx.a;
-            long j = e;
-            int intVolatile = unsafe.getIntVolatile(this, j);
-            if (intVolatile - unsafe.getIntVolatile(this, g) == 0) {
-                return null;
-            }
-            int i = intVolatile & or7.K1;
-            z8d z8dVar = this;
-            if (unsafe.compareAndSwapInt(z8dVar, j, intVolatile, intVolatile + 1) && (zobVar = (zob) z8dVar.a.getAndSet(i, null)) != null) {
-                if (zobVar.b) {
-                    c.decrementAndGet(z8dVar);
-                }
-                return zobVar;
-            }
-            this = z8dVar;
-        }
+    @Override // v8d, b9d
+    public fu5 f(int i) {
+        return fu5.c(this.c.getInsets(c9d.a(i)));
     }
 
-    public final zob c(int i, boolean z) {
-        int i2 = i & or7.K1;
-        AtomicReferenceArray atomicReferenceArray = this.a;
-        zob zobVar = (zob) atomicReferenceArray.get(i2);
-        if (zobVar != null && zobVar.b == z) {
-            while (!atomicReferenceArray.compareAndSet(i2, zobVar, null)) {
-                if (atomicReferenceArray.get(i2) != zobVar) {
-                }
-            }
-            if (z) {
-                c.decrementAndGet(this);
-            }
-            return zobVar;
-        }
-        return null;
+    @Override // v8d, b9d
+    public fu5 g(int i) {
+        return fu5.c(this.c.getInsetsIgnoringVisibility(c9d.a(i)));
+    }
+
+    @Override // v8d, b9d
+    public boolean p(int i) {
+        return this.c.isVisible(c9d.a(i));
+    }
+
+    @Override // v8d, b9d
+    public final void d(View view) {
     }
 }

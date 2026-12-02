@@ -1,74 +1,52 @@
 // default package
 
-/* compiled from: r8-map-id-f62e236920763c998eb624a0ee24bec0d616b5d14d253ce5ce80e1d3a8d76c43 */
 /* loaded from: classes.dex */
-public final class dud extends lbf {
-    @Override // lbf
-    public final xtd a(czd czdVar) {
-        xtd xtdVar;
-        xtd xtdVar2 = xtd.d;
-        synchronized (czdVar) {
-            xtdVar = czdVar.b;
-            if (xtdVar != xtdVar2) {
-                czdVar.b = xtdVar2;
-            }
-        }
-        return xtdVar;
+public abstract class dud implements Cloneable {
+    public final fud a;
+    public fud b;
+    public boolean c = false;
+
+    public dud(fud fudVar) {
+        this.a = fudVar;
+        this.b = (fud) fudVar.a(4);
     }
 
-    @Override // lbf
-    public final fud b(czd czdVar) {
-        fud fudVar;
-        fud fudVar2 = fud.c;
-        synchronized (czdVar) {
-            fudVar = czdVar.c;
-            if (fudVar != fudVar2) {
-                czdVar.c = fudVar2;
-            }
-        }
-        return fudVar;
+    public final void a(fud fudVar) {
+        b();
+        fud fudVar2 = this.b;
+        c5e c5eVar = c5e.c;
+        c5eVar.getClass();
+        c5eVar.a(fudVar2.getClass()).d(fudVar2, fudVar);
     }
 
-    @Override // lbf
-    public final void c(fud fudVar, fud fudVar2) {
-        fudVar.b = fudVar2;
-    }
-
-    @Override // lbf
-    public final void d(fud fudVar, Thread thread) {
-        fudVar.a = thread;
-    }
-
-    @Override // lbf
-    public final boolean e(czd czdVar, xtd xtdVar, xtd xtdVar2) {
-        synchronized (czdVar) {
-            if (czdVar.b != xtdVar) {
-                return false;
-            }
-            czdVar.b = xtdVar2;
-            return true;
+    public final void b() {
+        if (this.c) {
+            fud fudVar = (fud) this.b.a(4);
+            fud fudVar2 = this.b;
+            c5e c5eVar = c5e.c;
+            c5eVar.getClass();
+            c5eVar.a(fudVar.getClass()).d(fudVar, fudVar2);
+            this.b = fudVar;
+            this.c = false;
         }
     }
 
-    @Override // lbf
-    public final boolean f(lud ludVar, Object obj, Object obj2) {
-        synchronized (ludVar) {
-            if (ludVar.a != obj) {
-                return false;
-            }
-            ludVar.a = obj2;
-            return true;
+    public final fud c() {
+        boolean z = this.c;
+        fud fudVar = this.b;
+        if (z) {
+            return fudVar;
         }
+        c5e c5eVar = c5e.c;
+        c5eVar.getClass();
+        c5eVar.a(fudVar.getClass()).b(fudVar);
+        this.c = true;
+        return this.b;
     }
 
-    @Override // lbf
-    public final boolean g(lud ludVar, fud fudVar, fud fudVar2) {
-        synchronized (ludVar) {
-            if (ludVar.c != fudVar) {
-                return false;
-            }
-            ludVar.c = fudVar2;
-            return true;
-        }
+    public final /* synthetic */ Object clone() {
+        dud dudVar = (dud) this.a.a(5);
+        dudVar.a(c());
+        return dudVar;
     }
 }

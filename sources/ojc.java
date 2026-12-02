@@ -1,29 +1,48 @@
 // default package
 
-import org.telegram.messenger.voip.VideoCapturerDevice;
-
-/* compiled from: r8-map-id-f62e236920763c998eb624a0ee24bec0d616b5d14d253ce5ce80e1d3a8d76c43 */
+/* compiled from: r8-map-id-a1fbd2bd6d1f506293aad2a8b3024b9d8b92e90e827b38a0958e3a1a37fff2c9 */
 /* loaded from: classes.dex */
-public final /* synthetic */ class ojc implements Runnable {
-    public final /* synthetic */ byte a;
-    public final /* synthetic */ VideoCapturerDevice b;
+public abstract class ojc extends njc {
+    public q68[] a;
+    public String b;
+    public int c;
 
-    public /* synthetic */ ojc(VideoCapturerDevice videoCapturerDevice, byte b) {
-        this.a = b;
-        this.b = videoCapturerDevice;
+    public ojc(ojc ojcVar) {
+        this.a = null;
+        this.c = 0;
+        this.b = ojcVar.b;
+        this.a = e2f.e(ojcVar.a);
     }
 
-    @Override // java.lang.Runnable
-    public final void run() {
-        byte b = this.a;
-        VideoCapturerDevice videoCapturerDevice = this.b;
-        switch (b) {
-            case 0:
-                videoCapturerDevice.lambda$onDestroy$8();
-                break;
-            default:
-                videoCapturerDevice.lambda$onDestroy$9();
-                break;
+    public q68[] getPathData() {
+        return this.a;
+    }
+
+    public String getPathName() {
+        return this.b;
+    }
+
+    public void setPathData(q68[] q68VarArr) {
+        if (!e2f.a(this.a, q68VarArr)) {
+            this.a = e2f.e(q68VarArr);
+            return;
         }
+        q68[] q68VarArr2 = this.a;
+        for (int i = 0; i < q68VarArr.length; i++) {
+            q68VarArr2[i].a = q68VarArr[i].a;
+            int i2 = 0;
+            while (true) {
+                float[] fArr = q68VarArr[i].b;
+                if (i2 < fArr.length) {
+                    q68VarArr2[i].b[i2] = fArr[i2];
+                    i2++;
+                }
+            }
+        }
+    }
+
+    public ojc() {
+        this.a = null;
+        this.c = 0;
     }
 }

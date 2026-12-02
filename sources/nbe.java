@@ -1,22 +1,56 @@
 // default package
 
-/* compiled from: r8-map-id-f62e236920763c998eb624a0ee24bec0d616b5d14d253ce5ce80e1d3a8d76c43 */
+/* compiled from: r8-map-id-a1fbd2bd6d1f506293aad2a8b3024b9d8b92e90e827b38a0958e3a1a37fff2c9 */
 /* loaded from: classes.dex */
-public enum nbe implements lye {
-    b(0),
-    c(1),
-    d(2),
-    e(3);
+public abstract class nbe implements Cloneable {
+    public final lde a;
+    public lde b;
 
-    public final byte a;
-
-    /* JADX WARN: Multi-variable type inference failed */
-    nbe(int i) {
-        this.a = i;
+    public nbe(lde ldeVar) {
+        this.a = ldeVar;
+        if (ldeVar.m()) {
+            of6.i("Default instance must be immutable.");
+            throw null;
+        }
+        this.b = (lde) ldeVar.d(4);
     }
 
-    @Override // java.lang.Enum
-    public final String toString() {
-        return "<" + nbe.class.getName() + '@' + Integer.toHexString(System.identityHashCode(this)) + " number=" + ((int) this.a) + " name=" + name() + '>';
+    public final lde a() {
+        boolean m = this.b.m();
+        lde ldeVar = this.b;
+        if (m) {
+            ldeVar.getClass();
+            rle.c.a(ldeVar.getClass()).zzf(ldeVar);
+            ldeVar.j();
+            ldeVar = this.b;
+        }
+        ldeVar.getClass();
+        if (lde.c(ldeVar, true)) {
+            return ldeVar;
+        }
+        throw new dpe();
+    }
+
+    public final void b() {
+        if (this.b.m()) {
+            return;
+        }
+        lde ldeVar = (lde) this.a.d(4);
+        rle.c.a(ldeVar.getClass()).zzg(ldeVar, this.b);
+        this.b = ldeVar;
+    }
+
+    public final Object clone() {
+        nbe nbeVar = (nbe) this.a.d(5);
+        boolean m = this.b.m();
+        lde ldeVar = this.b;
+        if (m) {
+            ldeVar.getClass();
+            rle.c.a(ldeVar.getClass()).zzf(ldeVar);
+            ldeVar.j();
+            ldeVar = this.b;
+        }
+        nbeVar.b = ldeVar;
+        return nbeVar;
     }
 }

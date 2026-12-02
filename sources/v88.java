@@ -1,39 +1,52 @@
 // default package
 
-import org.webrtc.NativeLifecycleLock;
-import org.webrtc.PeerConnection;
-import org.webrtc.RTCStatsCollectorCallback;
+import android.content.Context;
+import android.graphics.Canvas;
+import android.view.MotionEvent;
 
-/* compiled from: r8-map-id-f62e236920763c998eb624a0ee24bec0d616b5d14d253ce5ce80e1d3a8d76c43 */
-/* loaded from: classes3.dex */
-public final /* synthetic */ class v88 implements NativeLifecycleLock.NativePointerRunnable, NativeLifecycleLock.NativeRunnable {
-    public final /* synthetic */ byte a;
-    public final /* synthetic */ PeerConnection b;
-    public final /* synthetic */ RTCStatsCollectorCallback c;
+/* compiled from: r8-map-id-a1fbd2bd6d1f506293aad2a8b3024b9d8b92e90e827b38a0958e3a1a37fff2c9 */
+/* loaded from: classes2.dex */
+public final class v88 extends qwb {
+    public final /* synthetic */ byte I = 1;
 
-    public /* synthetic */ v88(PeerConnection peerConnection, RTCStatsCollectorCallback rTCStatsCollectorCallback, byte b) {
-        this.a = b;
-        this.b = peerConnection;
-        this.c = rTCStatsCollectorCallback;
+    public /* synthetic */ v88(Context context, ro5 ro5Var, int i) {
+        super(context, ro5Var, i);
     }
 
-    @Override // org.webrtc.NativeLifecycleLock.NativePointerRunnable
-    public final void run(long j) {
-        byte b = this.a;
-        RTCStatsCollectorCallback rTCStatsCollectorCallback = this.c;
-        PeerConnection peerConnection = this.b;
-        switch (b) {
+    public final /* synthetic */ void b(Canvas canvas) {
+        super.draw(canvas);
+    }
+
+    @Override // android.view.View
+    public final void draw(Canvas canvas) {
+        switch (this.I) {
             case 0:
-                peerConnection.lambda$getStats$36(rTCStatsCollectorCallback, j);
-                break;
+                if (!canvas.isHardwareAccelerated()) {
+                    aoc.a(canvas, this, new lm7(this, (byte) 11));
+                    break;
+                } else {
+                    super.draw(canvas);
+                    break;
+                }
             default:
-                peerConnection.lambda$getStats$34(rTCStatsCollectorCallback, j);
+                super.draw(canvas);
                 break;
         }
     }
 
-    @Override // org.webrtc.NativeLifecycleLock.NativeRunnable
-    public final void run() {
-        this.b.lambda$getStats$33(this.c);
+    @Override // qwb, android.view.ViewGroup
+    public final boolean onInterceptTouchEvent(MotionEvent motionEvent) {
+        switch (this.I) {
+            case 1:
+                if (getParent() != null && getParent().getParent() != null) {
+                    getParent().getParent().requestDisallowInterceptTouchEvent(canScrollHorizontally(-1));
+                }
+                break;
+        }
+        return super.onInterceptTouchEvent(motionEvent);
+    }
+
+    public /* synthetic */ v88(Context context, ro5 ro5Var, int i, long j, stb stbVar) {
+        super(context, ro5Var, i, j, stbVar);
     }
 }

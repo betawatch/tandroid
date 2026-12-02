@@ -1,36 +1,25 @@
 // default package
 
-/* compiled from: r8-map-id-f62e236920763c998eb624a0ee24bec0d616b5d14d253ce5ce80e1d3a8d76c43 */
+import android.os.Parcel;
+import android.os.Parcelable;
+import android.widget.RemoteViews;
+
+/* compiled from: r8-map-id-a1fbd2bd6d1f506293aad2a8b3024b9d8b92e90e827b38a0958e3a1a37fff2c9 */
 /* loaded from: classes.dex */
-public final class okf extends dpf {
-    private static final okf zzb;
-    private int zzd;
-    private kdf zze;
+public final class okf extends c4 {
+    public static final Parcelable.Creator<okf> CREATOR = new lbf((byte) 17);
+    public String[] a;
+    public int[] b;
+    public RemoteViews c;
+    public byte[] d;
 
-    static {
-        okf okfVar = new okf();
-        zzb = okfVar;
-        dpf.e(okf.class, okfVar);
-    }
-
-    @Override // dpf
-    public final Object h(int i, dpf dpfVar) {
-        int i2 = i - 1;
-        if (i2 == 0) {
-            return (byte) 1;
-        }
-        if (i2 == 2) {
-            return new arf(zzb, "\u0001\u0001\u0000\u0001\u0001\u0001\u0001\u0000\u0000\u0000\u0001ဉ\u0000", new Object[]{"zzd", "zze"});
-        }
-        if (i2 == 3) {
-            return new okf();
-        }
-        if (i2 == 4) {
-            return new ejf(zzb);
-        }
-        if (i2 != 5) {
-            return null;
-        }
-        return zzb;
+    @Override // android.os.Parcelable
+    public final void writeToParcel(Parcel parcel, int i) {
+        int r = w4f.r(parcel, 20293);
+        w4f.m(parcel, 1, this.a);
+        w4f.g(parcel, 2, this.b);
+        w4f.k(parcel, 3, this.c, i);
+        w4f.c(parcel, 4, this.d);
+        w4f.s(parcel, r);
     }
 }

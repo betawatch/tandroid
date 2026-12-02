@@ -1,121 +1,61 @@
 // default package
 
-import android.content.Context;
-import org.telegram.messenger.beta.R;
-import org.telegram.tgnet.tl.TL_chatlists;
+import android.animation.ValueAnimator;
+import android.view.View;
+import android.view.ViewGroup;
+import android.widget.FrameLayout;
+import android.widget.ImageView;
+import android.widget.ScrollView;
+import android.widget.TextView;
+import org.telegram.tgnet.TLObject;
+import org.telegram.ui.ActionBar.e;
 
-/* compiled from: r8-map-id-f62e236920763c998eb624a0ee24bec0d616b5d14d253ce5ce80e1d3a8d76c43 */
+/* compiled from: r8-map-id-a1fbd2bd6d1f506293aad2a8b3024b9d8b92e90e827b38a0958e3a1a37fff2c9 */
 /* loaded from: classes2.dex */
-public final class vg4 extends fh4 {
-    public final /* synthetic */ wg4 F;
+public abstract class vg4 extends FrameLayout {
+    public float[] E;
+    public FrameLayout a;
+    public ura b;
+    public ura c;
+    public ImageView d;
+    public ug4 e;
+    public xb f;
+    public xb h;
+    public TextView n;
+    public e r;
+    public String s;
+    public float w;
+    public ValueAnimator x;
+    public m8 y;
 
-    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
-    public vg4(wg4 wg4Var, Context context, int i, int i2) {
-        super(context, null, i, i2);
-        this.F = wg4Var;
-    }
-
-    @Override // fh4
-    public final void b(TL_chatlists.TL_exportedChatlistInvite tL_exportedChatlistInvite) {
-        xg4 xg4Var = this.F.d;
-        xg4Var.Q1.remove(tL_exportedChatlistInvite);
-        xg4Var.W0();
-        xg4Var.X0(true);
-    }
-
-    @Override // fh4
-    public final void c() {
-        hx5 I = hx5.I(this.F.d.c, null, this);
-        final byte b = 0;
-        I.b(R.drawable.msg_copy, ue6.M0(2131751719, null), new Runnable(this) { // from class: ug4
-            public final /* synthetic */ vg4 b;
-
-            {
-                this.b = this;
+    /* JADX WARN: Multi-variable type inference failed */
+    /* JADX WARN: Type inference failed for: r3v0, types: [android.widget.FrameLayout] */
+    /* JADX WARN: Type inference failed for: r3v1, types: [android.view.View] */
+    /* JADX WARN: Type inference failed for: r3v9, types: [android.view.View] */
+    public static void a(FrameLayout frameLayout, FrameLayout frameLayout2, float[] fArr) {
+        float f = 0.0f;
+        float f2 = 0.0f;
+        while (frameLayout != frameLayout2) {
+            float y = frameLayout.getY() + f;
+            f2 += frameLayout.getX();
+            if (frameLayout instanceof ScrollView) {
+                y -= frameLayout.getScrollY();
             }
-
-            @Override // java.lang.Runnable
-            public final void run() {
-                byte b2 = b;
-                vg4 vg4Var = this.b;
-                switch (b2) {
-                    case 0:
-                        String str = vg4Var.y;
-                        if (str != null && gl.g(str)) {
-                            new p31(vg4Var.F.d.R1, null).k(false).j();
-                            break;
-                        }
-                        break;
-                    case 1:
-                        vg4Var.d();
-                        break;
-                    default:
-                        vg4Var.a();
-                        break;
-                }
+            f = y;
+            if (!(frameLayout.getParent() instanceof View)) {
+                break;
             }
-        }, false);
-        final byte b2 = 1;
-        I.b(R.drawable.msg_qrcode, ue6.M0(2131750425, null), new Runnable(this) { // from class: ug4
-            public final /* synthetic */ vg4 b;
-
-            {
-                this.b = this;
+            frameLayout = (View) frameLayout.getParent();
+            if (!(frameLayout instanceof ViewGroup)) {
+                return;
             }
-
-            @Override // java.lang.Runnable
-            public final void run() {
-                byte b22 = b2;
-                vg4 vg4Var = this.b;
-                switch (b22) {
-                    case 0:
-                        String str = vg4Var.y;
-                        if (str != null && gl.g(str)) {
-                            new p31(vg4Var.F.d.R1, null).k(false).j();
-                            break;
-                        }
-                        break;
-                    case 1:
-                        vg4Var.d();
-                        break;
-                    default:
-                        vg4Var.a();
-                        break;
-                }
-            }
-        }, false);
-        final byte b3 = 2;
-        I.b(R.drawable.msg_delete, ue6.M0(2131751491, null), new Runnable(this) { // from class: ug4
-            public final /* synthetic */ vg4 b;
-
-            {
-                this.b = this;
-            }
-
-            @Override // java.lang.Runnable
-            public final void run() {
-                byte b22 = b3;
-                vg4 vg4Var = this.b;
-                switch (b22) {
-                    case 0:
-                        String str = vg4Var.y;
-                        if (str != null && gl.g(str)) {
-                            new p31(vg4Var.F.d.R1, null).k(false).j();
-                            break;
-                        }
-                        break;
-                    case 1:
-                        vg4Var.d();
-                        break;
-                    default:
-                        vg4Var.a();
-                        break;
-                }
-            }
-        }, true);
-        if (ue6.a0) {
-            I.i = (byte) 3;
         }
-        I.c0();
+        fArr[0] = f2 - frameLayout2.getPaddingLeft();
+        fArr[1] = f - frameLayout2.getPaddingTop();
+    }
+
+    @Override // android.widget.FrameLayout, android.view.View
+    public final void onMeasure(int i, int i2) {
+        super.onMeasure(View.MeasureSpec.makeMeasureSpec(View.MeasureSpec.getSize(i), TLObject.FLAG_30), View.MeasureSpec.makeMeasureSpec(ol.M(127.0f), TLObject.FLAG_30));
     }
 }

@@ -1,264 +1,41 @@
 // default package
 
-import android.content.ClipData;
-import android.content.ClipboardManager;
-import org.telegram.messenger.a;
-import org.telegram.messenger.beta.R;
-import org.telegram.tgnet.RequestDelegate;
-import org.telegram.tgnet.TLObject;
-import org.telegram.tgnet.TLRPC;
-import org.telegram.ui.ActionBar.AlertDialog$Builder;
+import android.view.View;
+import java.util.ArrayList;
 
-/* compiled from: r8-map-id-f62e236920763c998eb624a0ee24bec0d616b5d14d253ce5ce80e1d3a8d76c43 */
+/* compiled from: r8-map-id-a1fbd2bd6d1f506293aad2a8b3024b9d8b92e90e827b38a0958e3a1a37fff2c9 */
 /* loaded from: classes2.dex */
-public final /* synthetic */ class mn1 implements RequestDelegate {
+public final /* synthetic */ class mn1 implements View.OnClickListener {
     public final /* synthetic */ byte a;
-    public final /* synthetic */ ov1 b;
+    public final /* synthetic */ bw1 b;
+    public final /* synthetic */ ArrayList c;
 
-    public /* synthetic */ mn1(ov1 ov1Var, byte b) {
+    public /* synthetic */ mn1(bw1 bw1Var, ArrayList arrayList, byte b) {
         this.a = b;
-        this.b = ov1Var;
+        this.b = bw1Var;
+        this.c = arrayList;
     }
 
-    @Override // org.telegram.tgnet.RequestDelegate
-    public final void run(final TLObject tLObject, TLRPC.TL_error tL_error) {
-        byte b = this.a;
-        final byte b2 = 0;
-        final ov1 ov1Var = this.b;
-        switch (b) {
+    @Override // android.view.View.OnClickListener
+    public final void onClick(View view) {
+        switch (this.a) {
             case 0:
-                final byte b3 = 2;
-                gl.d3(new Runnable() { // from class: xl1
-                    @Override // java.lang.Runnable
-                    public final void run() {
-                        boolean z = false;
-                        switch (b3) {
-                            case 0:
-                                ov1Var.n9(tLObject);
-                                break;
-                            case 1:
-                                ov1 ov1Var2 = ov1Var;
-                                TLObject tLObject2 = tLObject;
-                                ov1Var2.G5 = 0;
-                                if (tLObject2 == null && ov1Var2.getParentActivity() != null) {
-                                    AlertDialog$Builder alertDialog$Builder = new AlertDialog$Builder(0, ov1Var2.Da, ov1Var2.getParentActivity());
-                                    alertDialog$Builder.a.S = ue6.M0(R.string.AppName, null);
-                                    alertDialog$Builder.a.U = ue6.M0(2131751228, null);
-                                    alertDialog$Builder.j(ue6.M0(2131747545, null), null);
-                                    ov1Var2.showDialog(alertDialog$Builder.a);
-                                    as1 as1Var = ov1Var2.a0;
-                                    if (as1Var != null) {
-                                        as1Var.N1(null, null, false);
-                                        ov1Var2.D7(true);
-                                        break;
-                                    }
-                                }
-                                break;
-                            case 2:
-                                ov1 ov1Var3 = ov1Var;
-                                TLObject tLObject3 = tLObject;
-                                if (tLObject3 != null) {
-                                    TLRPC.TL_exportedMessageLink tL_exportedMessageLink = (TLRPC.TL_exportedMessageLink) tLObject3;
-                                    try {
-                                        ((ClipboardManager) a.b.getSystemService("clipboard")).setPrimaryClip(ClipData.newPlainText("label", tL_exportedMessageLink.link));
-                                        if (p31.a(ov1Var3)) {
-                                            p31 b0 = p31.b0(ov1Var3);
-                                            if (!ov1Var3.j8() && tL_exportedMessageLink.link.contains("/c/")) {
-                                                z = true;
-                                            }
-                                            b0.k(z).j();
-                                            break;
-                                        }
-                                    } catch (Exception e) {
-                                        zd4.g(e, true);
-                                        return;
-                                    }
-                                }
-                                break;
-                            default:
-                                ov1Var.t8(tLObject);
-                                break;
-                        }
-                    }
-                });
-                break;
-            case 1:
-                final byte b4 = 1;
-                gl.d3(new Runnable() { // from class: xl1
-                    @Override // java.lang.Runnable
-                    public final void run() {
-                        boolean z = false;
-                        switch (b4) {
-                            case 0:
-                                ov1Var.n9(tLObject);
-                                break;
-                            case 1:
-                                ov1 ov1Var2 = ov1Var;
-                                TLObject tLObject2 = tLObject;
-                                ov1Var2.G5 = 0;
-                                if (tLObject2 == null && ov1Var2.getParentActivity() != null) {
-                                    AlertDialog$Builder alertDialog$Builder = new AlertDialog$Builder(0, ov1Var2.Da, ov1Var2.getParentActivity());
-                                    alertDialog$Builder.a.S = ue6.M0(R.string.AppName, null);
-                                    alertDialog$Builder.a.U = ue6.M0(2131751228, null);
-                                    alertDialog$Builder.j(ue6.M0(2131747545, null), null);
-                                    ov1Var2.showDialog(alertDialog$Builder.a);
-                                    as1 as1Var = ov1Var2.a0;
-                                    if (as1Var != null) {
-                                        as1Var.N1(null, null, false);
-                                        ov1Var2.D7(true);
-                                        break;
-                                    }
-                                }
-                                break;
-                            case 2:
-                                ov1 ov1Var3 = ov1Var;
-                                TLObject tLObject3 = tLObject;
-                                if (tLObject3 != null) {
-                                    TLRPC.TL_exportedMessageLink tL_exportedMessageLink = (TLRPC.TL_exportedMessageLink) tLObject3;
-                                    try {
-                                        ((ClipboardManager) a.b.getSystemService("clipboard")).setPrimaryClip(ClipData.newPlainText("label", tL_exportedMessageLink.link));
-                                        if (p31.a(ov1Var3)) {
-                                            p31 b0 = p31.b0(ov1Var3);
-                                            if (!ov1Var3.j8() && tL_exportedMessageLink.link.contains("/c/")) {
-                                                z = true;
-                                            }
-                                            b0.k(z).j();
-                                            break;
-                                        }
-                                    } catch (Exception e) {
-                                        zd4.g(e, true);
-                                        return;
-                                    }
-                                }
-                                break;
-                            default:
-                                ov1Var.t8(tLObject);
-                                break;
-                        }
-                    }
-                });
-                break;
-            case 2:
-                if (tL_error == null) {
-                    ov1Var.getMessagesController().Y3((TLRPC.Updates) tLObject, false);
-                    break;
-                } else {
-                    ov1Var.getClass();
+                bw1 bw1Var = this.b;
+                if (bw1Var.getParentActivity() != null && bw1Var.getParentActivity() != null) {
+                    new o04(bw1Var, bw1Var.getParentActivity(), bw1Var.Da, this.c).show();
+                    bw1Var.M5(true);
                     break;
                 }
-            case 3:
-                final byte b5 = 3;
-                gl.d3(new Runnable() { // from class: xl1
-                    @Override // java.lang.Runnable
-                    public final void run() {
-                        boolean z = false;
-                        switch (b5) {
-                            case 0:
-                                ov1Var.n9(tLObject);
-                                break;
-                            case 1:
-                                ov1 ov1Var2 = ov1Var;
-                                TLObject tLObject2 = tLObject;
-                                ov1Var2.G5 = 0;
-                                if (tLObject2 == null && ov1Var2.getParentActivity() != null) {
-                                    AlertDialog$Builder alertDialog$Builder = new AlertDialog$Builder(0, ov1Var2.Da, ov1Var2.getParentActivity());
-                                    alertDialog$Builder.a.S = ue6.M0(R.string.AppName, null);
-                                    alertDialog$Builder.a.U = ue6.M0(2131751228, null);
-                                    alertDialog$Builder.j(ue6.M0(2131747545, null), null);
-                                    ov1Var2.showDialog(alertDialog$Builder.a);
-                                    as1 as1Var = ov1Var2.a0;
-                                    if (as1Var != null) {
-                                        as1Var.N1(null, null, false);
-                                        ov1Var2.D7(true);
-                                        break;
-                                    }
-                                }
-                                break;
-                            case 2:
-                                ov1 ov1Var3 = ov1Var;
-                                TLObject tLObject3 = tLObject;
-                                if (tLObject3 != null) {
-                                    TLRPC.TL_exportedMessageLink tL_exportedMessageLink = (TLRPC.TL_exportedMessageLink) tLObject3;
-                                    try {
-                                        ((ClipboardManager) a.b.getSystemService("clipboard")).setPrimaryClip(ClipData.newPlainText("label", tL_exportedMessageLink.link));
-                                        if (p31.a(ov1Var3)) {
-                                            p31 b0 = p31.b0(ov1Var3);
-                                            if (!ov1Var3.j8() && tL_exportedMessageLink.link.contains("/c/")) {
-                                                z = true;
-                                            }
-                                            b0.k(z).j();
-                                            break;
-                                        }
-                                    } catch (Exception e) {
-                                        zd4.g(e, true);
-                                        return;
-                                    }
-                                }
-                                break;
-                            default:
-                                ov1Var.t8(tLObject);
-                                break;
-                        }
-                    }
-                });
-                break;
-            case 4:
-                ov1Var.D8(tLObject);
                 break;
             default:
-                gl.d3(new Runnable() { // from class: xl1
-                    @Override // java.lang.Runnable
-                    public final void run() {
-                        boolean z = false;
-                        switch (b2) {
-                            case 0:
-                                ov1Var.n9(tLObject);
-                                break;
-                            case 1:
-                                ov1 ov1Var2 = ov1Var;
-                                TLObject tLObject2 = tLObject;
-                                ov1Var2.G5 = 0;
-                                if (tLObject2 == null && ov1Var2.getParentActivity() != null) {
-                                    AlertDialog$Builder alertDialog$Builder = new AlertDialog$Builder(0, ov1Var2.Da, ov1Var2.getParentActivity());
-                                    alertDialog$Builder.a.S = ue6.M0(R.string.AppName, null);
-                                    alertDialog$Builder.a.U = ue6.M0(2131751228, null);
-                                    alertDialog$Builder.j(ue6.M0(2131747545, null), null);
-                                    ov1Var2.showDialog(alertDialog$Builder.a);
-                                    as1 as1Var = ov1Var2.a0;
-                                    if (as1Var != null) {
-                                        as1Var.N1(null, null, false);
-                                        ov1Var2.D7(true);
-                                        break;
-                                    }
-                                }
-                                break;
-                            case 2:
-                                ov1 ov1Var3 = ov1Var;
-                                TLObject tLObject3 = tLObject;
-                                if (tLObject3 != null) {
-                                    TLRPC.TL_exportedMessageLink tL_exportedMessageLink = (TLRPC.TL_exportedMessageLink) tLObject3;
-                                    try {
-                                        ((ClipboardManager) a.b.getSystemService("clipboard")).setPrimaryClip(ClipData.newPlainText("label", tL_exportedMessageLink.link));
-                                        if (p31.a(ov1Var3)) {
-                                            p31 b0 = p31.b0(ov1Var3);
-                                            if (!ov1Var3.j8() && tL_exportedMessageLink.link.contains("/c/")) {
-                                                z = true;
-                                            }
-                                            b0.k(z).j();
-                                            break;
-                                        }
-                                    } catch (Exception e) {
-                                        zd4.g(e, true);
-                                        return;
-                                    }
-                                }
-                                break;
-                            default:
-                                ov1Var.t8(tLObject);
-                                break;
-                        }
-                    }
-                });
+                bw1 bw1Var2 = this.b;
+                tq1 tq1Var = new tq1(bw1Var2, bw1Var2, bw1Var2.getParentActivity(), bw1Var2.Da, this.c);
+                boolean X7 = bw1Var2.X7();
+                tq1Var.g0 = X7;
+                tq1Var.h = X7;
+                tq1Var.n0 = false;
+                bw1Var2.M5(false);
+                bw1Var2.showDialog(tq1Var);
                 break;
         }
     }

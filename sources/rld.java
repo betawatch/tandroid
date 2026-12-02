@@ -1,92 +1,26 @@
 // default package
 
-import java.util.Arrays;
-import org.telegram.tgnet.ConnectionsManager;
-
-/* compiled from: r8-map-id-f62e236920763c998eb624a0ee24bec0d616b5d14d253ce5ce80e1d3a8d76c43 */
+/* compiled from: r8-map-id-a1fbd2bd6d1f506293aad2a8b3024b9d8b92e90e827b38a0958e3a1a37fff2c9 */
 /* loaded from: classes.dex */
-public enum rld {
-    b(-999),
-    /* JADX INFO: Fake field, exist only in values array */
-    EF18(-3),
-    /* JADX INFO: Fake field, exist only in values array */
-    EF27(-2),
-    /* JADX INFO: Fake field, exist only in values array */
-    EF36(-1),
-    /* JADX INFO: Fake field, exist only in values array */
-    EF44(0),
-    /* JADX INFO: Fake field, exist only in values array */
-    EF52(1),
-    /* JADX INFO: Fake field, exist only in values array */
-    EF60(2),
-    /* JADX INFO: Fake field, exist only in values array */
-    EF70(3),
-    /* JADX INFO: Fake field, exist only in values array */
-    EF83(4),
-    /* JADX INFO: Fake field, exist only in values array */
-    EF96(5),
-    /* JADX INFO: Fake field, exist only in values array */
-    EF109(6),
-    /* JADX INFO: Fake field, exist only in values array */
-    EF122(7),
-    /* JADX INFO: Fake field, exist only in values array */
-    EF133(8),
-    /* JADX INFO: Fake field, exist only in values array */
-    EF148(11),
-    /* JADX INFO: Fake field, exist only in values array */
-    EF163(12);
+public abstract class rld {
+    public static final char[] a = {'0', '1', '2', '3', '4', '5', '6', '7', '8', '9', 'A', 'B', 'C', 'D', 'E', 'F'};
 
-    public static final btd c;
-    public final int a;
-
-    /* JADX WARN: Multi-variable type inference failed */
-    /* JADX WARN: Type inference failed for: r2v4, types: [int] */
-    /* JADX WARN: Type inference failed for: r2v8 */
-    /* JADX WARN: Type inference failed for: r2v9 */
-    static {
-        boolean z = false;
-        jp jpVar = new jp((byte) 20, z);
-        jpVar.c = new Object[8];
-        jpVar.b = 0;
-        rld[] values = values();
-        int length = values.length;
-        for (?? r2 = z; r2 < length; r2++) {
-            rld rldVar = values[r2];
-            Integer valueOf = Integer.valueOf(rldVar.a);
-            int i = jpVar.b + 1;
-            Object[] objArr = (Object[]) jpVar.c;
-            int length2 = objArr.length;
-            int i2 = i << 1;
-            if (i2 > length2) {
-                if (i2 > length2) {
-                    length2 = length2 + (length2 >> 1) + 1;
-                    length2 = length2 < i2 ? Integer.highestOneBit(i2 - 1) << 1 : length2;
-                    if (length2 < 0) {
-                        length2 = ConnectionsManager.DEFAULT_DATACENTER_ID;
-                    }
-                }
-                objArr = Arrays.copyOf(objArr, length2);
-                jpVar.c = objArr;
+    public static String a(int i, byte[] bArr) {
+        int length = bArr.length;
+        char[] cArr = new char[(length << 1) + (i > 0 ? length / i : 0)];
+        int i2 = 0;
+        for (int i3 = 0; i3 < length; i3++) {
+            if (i > 0 && i3 % i == 0 && i2 > 0) {
+                cArr[i2] = '-';
+                i2++;
             }
-            int i3 = jpVar.b;
-            int i4 = i3 << 1;
-            objArr[i4] = valueOf;
-            objArr[i4 + 1] = rldVar;
-            jpVar.b = i3 + 1;
+            int i4 = i2 + 1;
+            byte b = bArr[i3];
+            char[] cArr2 = a;
+            cArr[i2] = cArr2[(b & 240) >>> 4];
+            i2 += 2;
+            cArr[i4] = cArr2[b & 15];
         }
-        tpd tpdVar = (tpd) jpVar.d;
-        if (tpdVar != null) {
-            throw tpdVar.a();
-        }
-        btd c2 = btd.c(jpVar.b, (Object[]) jpVar.c, jpVar);
-        tpd tpdVar2 = (tpd) jpVar.d;
-        if (tpdVar2 != null) {
-            throw tpdVar2.a();
-        }
-        c = c2;
-    }
-
-    rld(int i) {
-        this.a = i;
+        return new String(cArr);
     }
 }

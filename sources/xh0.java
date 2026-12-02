@@ -1,27 +1,55 @@
 // default package
 
-/* compiled from: r8-map-id-f62e236920763c998eb624a0ee24bec0d616b5d14d253ce5ce80e1d3a8d76c43 */
-/* loaded from: classes.dex */
-public final /* synthetic */ class xh0 implements Runnable {
-    public final /* synthetic */ byte a;
-    public final /* synthetic */ zh0 b;
+import java.nio.ByteBuffer;
+import org.telegram.tgnet.TLObject;
 
-    public /* synthetic */ xh0(zh0 zh0Var, byte b) {
-        this.a = b;
-        this.b = zh0Var;
+/* compiled from: r8-map-id-a1fbd2bd6d1f506293aad2a8b3024b9d8b92e90e827b38a0958e3a1a37fff2c9 */
+/* loaded from: classes.dex */
+public final class xh0 extends rb3 {
+    public long r;
+    public int s;
+    public byte w;
+
+    @Override // rb3, u11
+    public final void clear() {
+        super.clear();
+        this.s = 0;
     }
 
-    @Override // java.lang.Runnable
-    public final void run() {
-        byte b = this.a;
-        zh0 zh0Var = this.b;
-        switch (b) {
-            case 0:
-                zh0Var.a(null, false);
-                break;
-            default:
-                zh0Var.b(true);
-                break;
+    public final boolean h(rb3 rb3Var) {
+        ByteBuffer byteBuffer;
+        w2f.f(!rb3Var.getFlag(TLObject.FLAG_30));
+        w2f.f(!rb3Var.hasSupplementalData());
+        w2f.f(!rb3Var.isEndOfStream());
+        if (i()) {
+            if (this.s >= this.w) {
+                return false;
+            }
+            ByteBuffer byteBuffer2 = rb3Var.c;
+            if (byteBuffer2 != null && (byteBuffer = this.c) != null) {
+                if (byteBuffer2.remaining() + byteBuffer.position() > 3072000) {
+                    return false;
+                }
+            }
         }
+        int i = this.s;
+        this.s = i + 1;
+        if (i == 0) {
+            this.e = rb3Var.e;
+            if (rb3Var.isKeyFrame()) {
+                setFlags(1);
+            }
+        }
+        ByteBuffer byteBuffer3 = rb3Var.c;
+        if (byteBuffer3 != null) {
+            c(byteBuffer3.remaining());
+            this.c.put(byteBuffer3);
+        }
+        this.r = rb3Var.e;
+        return true;
+    }
+
+    public final boolean i() {
+        return this.s > 0;
     }
 }

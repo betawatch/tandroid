@@ -1,37 +1,68 @@
 // default package
 
-/* compiled from: r8-map-id-f62e236920763c998eb624a0ee24bec0d616b5d14d253ce5ce80e1d3a8d76c43 */
-/* loaded from: classes.dex */
-public final class c90 {
-    public long a;
-    public String b;
-    public f90 c;
-    public p90 d;
-    public q90 e;
-    public u90 f;
-    public byte g;
+import java.util.List;
 
-    public final d90 a() {
-        String str;
-        f90 f90Var;
-        p90 p90Var;
-        if (this.g == 1 && (str = this.b) != null && (f90Var = this.c) != null && (p90Var = this.d) != null) {
-            return new d90(this.a, str, f90Var, p90Var, this.e, this.f);
+/* compiled from: r8-map-id-a1fbd2bd6d1f506293aad2a8b3024b9d8b92e90e827b38a0958e3a1a37fff2c9 */
+/* loaded from: classes.dex */
+public final class c90 extends y03 {
+    public final int a;
+    public final String b;
+    public final int c;
+    public final int d;
+    public final long e;
+    public final long f;
+    public final long g;
+    public final String h;
+    public final List i;
+
+    public c90(int i, String str, int i2, int i3, long j, long j2, long j3, String str2, List list) {
+        this.a = i;
+        this.b = str;
+        this.c = i2;
+        this.d = i3;
+        this.e = j;
+        this.f = j2;
+        this.g = j3;
+        this.h = str2;
+        this.i = list;
+    }
+
+    public final boolean equals(Object obj) {
+        if (obj == this) {
+            return true;
         }
-        StringBuilder sb = new StringBuilder();
-        if ((this.g & 1) == 0) {
-            sb.append(" timestamp");
+        if (obj instanceof y03) {
+            c90 c90Var = (c90) ((y03) obj);
+            if (this.a == c90Var.a && this.b.equals(c90Var.b) && this.c == c90Var.c && this.d == c90Var.d && this.e == c90Var.e && this.f == c90Var.f && this.g == c90Var.g) {
+                String str = c90Var.h;
+                String str2 = this.h;
+                if (str2 != null ? str2.equals(str) : str == null) {
+                    List list = c90Var.i;
+                    List list2 = this.i;
+                    if (list2 != null ? list2.equals(list) : list == null) {
+                        return true;
+                    }
+                }
+            }
         }
-        if (this.b == null) {
-            sb.append(" type");
-        }
-        if (this.c == null) {
-            sb.append(" app");
-        }
-        if (this.d == null) {
-            sb.append(" device");
-        }
-        rmb.g(et2.n("Missing required properties:", sb));
-        return null;
+        return false;
+    }
+
+    public final int hashCode() {
+        int hashCode = (((((((this.a ^ 1000003) * 1000003) ^ this.b.hashCode()) * 1000003) ^ this.c) * 1000003) ^ this.d) * 1000003;
+        long j = this.e;
+        int i = (hashCode ^ ((int) ((j >>> 32) ^ j))) * 1000003;
+        long j2 = this.f;
+        int i2 = (i ^ ((int) ((j2 >>> 32) ^ j2))) * 1000003;
+        long j3 = this.g;
+        int i3 = (i2 ^ ((int) ((j3 >>> 32) ^ j3))) * 1000003;
+        String str = this.h;
+        int hashCode2 = (i3 ^ (str == null ? 0 : str.hashCode())) * 1000003;
+        List list = this.i;
+        return hashCode2 ^ (list != null ? list.hashCode() : 0);
+    }
+
+    public final String toString() {
+        return "ApplicationExitInfo{pid=" + this.a + ", processName=" + this.b + ", reasonCode=" + this.c + ", importance=" + this.d + ", pss=" + this.e + ", rss=" + this.f + ", timestamp=" + this.g + ", traceFile=" + this.h + ", buildIdMappingForArch=" + this.i + "}";
     }
 }

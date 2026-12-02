@@ -1,17 +1,58 @@
 // default package
 
 import android.view.View;
-import android.widget.FrameLayout;
-import org.telegram.tgnet.TLObject;
 
-/* compiled from: r8-map-id-f62e236920763c998eb624a0ee24bec0d616b5d14d253ce5ce80e1d3a8d76c43 */
+/* compiled from: r8-map-id-a1fbd2bd6d1f506293aad2a8b3024b9d8b92e90e827b38a0958e3a1a37fff2c9 */
 /* loaded from: classes2.dex */
-public final class tx3 extends FrameLayout {
-    public ne0 a;
-    public int b;
+public final class tx3 implements Runnable {
+    public final /* synthetic */ int a;
+    public final /* synthetic */ int b;
+    public final /* synthetic */ wx3 c;
 
-    @Override // android.widget.FrameLayout, android.view.View
-    public final void onMeasure(int i, int i2) {
-        super.onMeasure(View.MeasureSpec.makeMeasureSpec(View.MeasureSpec.getSize(i), TLObject.FLAG_30), View.MeasureSpec.makeMeasureSpec((int) Math.max(gl.M(170.0f), (gl.q.y * 0.34999996f) - gl.M(142.0f)), TLObject.FLAG_30));
+    public tx3(wx3 wx3Var, int i, int i2) {
+        this.c = wx3Var;
+        this.a = i;
+        this.b = i2;
+    }
+
+    @Override // java.lang.Runnable
+    public final void run() {
+        ld2 ld2Var;
+        bw1 bw1Var;
+        wx3 wx3Var = this.c;
+        wr1 wr1Var = wx3Var.I;
+        if (wx3Var.n) {
+            int i = 0;
+            while (true) {
+                if (i >= wr1Var.getChildCount()) {
+                    ld2Var = null;
+                    break;
+                }
+                View childAt = wr1Var.getChildAt(i);
+                if (childAt instanceof ld2) {
+                    ld2Var = (ld2) childAt;
+                    String V1 = ld2Var.getMessageObject().V1();
+                    if (V1 == null) {
+                        V1 = ld2Var.getMessageObject().k.message;
+                    }
+                    if (ld2Var.getPhotoImage().E() && V1 != null && ld2Var.getMessageObject().e1() == this.a) {
+                        break;
+                    }
+                }
+                i++;
+            }
+            if (ld2Var == null || (bw1Var = wx3Var.a) == null) {
+                return;
+            }
+            bw1Var.ib(ld2Var);
+            String V12 = ld2Var.getMessageObject().V1();
+            if (!mz3.a(V12) && !"🍑".equals(V12) && !"⚰".equals(V12) && !ld2Var.getMessageObject().V3() && !ld2Var.getMessageObject().F2()) {
+                try {
+                    ld2Var.performHapticFeedback(3);
+                } catch (Exception unused) {
+                }
+            }
+            wx3Var.n(ld2Var, this.b, false, true);
+        }
     }
 }

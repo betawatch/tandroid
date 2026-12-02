@@ -4,7 +4,7 @@ import android.animation.Animator;
 import android.animation.AnimatorListenerAdapter;
 import org.telegram.tgnet.TLRPC;
 
-/* compiled from: r8-map-id-f62e236920763c998eb624a0ee24bec0d616b5d14d253ce5ce80e1d3a8d76c43 */
+/* compiled from: r8-map-id-a1fbd2bd6d1f506293aad2a8b3024b9d8b92e90e827b38a0958e3a1a37fff2c9 */
 /* loaded from: classes2.dex */
 public final class n extends AnimatorListenerAdapter {
     public final /* synthetic */ boolean a;
@@ -32,30 +32,30 @@ public final class n extends AnimatorListenerAdapter {
                 oVar.i0.i();
                 oVar.b1.a(oVar.v0[0].getBackgroundColor(), true);
                 oVar.c1.a(oVar.v0[1].getBackgroundColor(), true);
-                rw rwVar = oVar.L;
-                if (rwVar != null) {
-                    rwVar.z();
+                ex exVar = oVar.L;
+                if (exVar != null) {
+                    exVar.z();
                 }
-                obj = nf4.m(1, oVar.e0);
+                obj = jg4.l(1, oVar.e0);
                 oVar.Q0.Q(oVar.v0[0].b);
-                grb grbVar = oVar.Q0;
-                grbVar.z0 = oVar.v0[0].d;
-                grbVar.e(true);
+                zrb zrbVar = oVar.Q0;
+                zrbVar.z0 = oVar.v0[0].d;
+                zrbVar.e(true);
                 oVar.g0(false);
                 oVar.d0();
             }
             oVar.v0[1].a();
             oVar.v0[1].setVisibility(8);
-            if (obj instanceof yv) {
-                ((yv) obj).a();
+            if (obj instanceof lw) {
+                ((lw) obj).a();
             }
             if (obj instanceof TLRPC.WebPage) {
-                k3d.o((TLRPC.WebPage) obj);
+                j4d.o((TLRPC.WebPage) obj);
             }
         } else if (!z2) {
-            rw rwVar2 = oVar.L;
-            if (rwVar2 != null) {
-                rwVar2.release();
+            ex exVar2 = oVar.L;
+            if (exVar2 != null) {
+                exVar2.release();
                 oVar.p();
             } else {
                 oVar.S();

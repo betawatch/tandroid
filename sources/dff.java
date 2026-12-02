@@ -1,51 +1,35 @@
 // default package
 
-/* compiled from: r8-map-id-f62e236920763c998eb624a0ee24bec0d616b5d14d253ce5ce80e1d3a8d76c43 */
+/* compiled from: r8-map-id-a1fbd2bd6d1f506293aad2a8b3024b9d8b92e90e827b38a0958e3a1a37fff2c9 */
 /* loaded from: classes.dex */
-public final class dff extends dpf {
-    private static final dff zzb;
-    private int zzd;
-    private int zze;
-    private int zzf;
-
-    static {
-        dff dffVar = new dff();
-        zzb = dffVar;
-        dpf.e(dff.class, dffVar);
+public abstract class dff {
+    public static void a(byte b, byte b2, byte b3, byte b4, char[] cArr, int i) {
+        if (!d(b2)) {
+            if ((((b2 + 112) + (b << 28)) >> 30) == 0 && !d(b3) && !d(b4)) {
+                int i2 = ((b & 7) << 18) | ((b2 & 63) << 12) | ((b3 & 63) << 6) | (b4 & 63);
+                cArr[i] = (char) ((i2 >>> 10) + 55232);
+                cArr[i + 1] = (char) ((i2 & 1023) + 56320);
+                return;
+            }
+        }
+        throw n0f.c();
     }
 
-    public static bff l() {
-        return (bff) zzb.j();
+    public static void b(byte b, byte b2, byte b3, char[] cArr, int i) {
+        if (d(b2) || ((b == -32 && b2 < -96) || ((b == -19 && b2 >= -96) || d(b3)))) {
+            throw n0f.c();
+        }
+        cArr[i] = (char) (((b & 15) << 12) | ((b2 & 63) << 6) | (b3 & 63));
     }
 
-    public static /* synthetic */ void m(dff dffVar, int i) {
-        dffVar.zzd |= 2;
-        dffVar.zzf = i;
+    public static void c(byte b, byte b2, char[] cArr, int i) {
+        if (b < -62 || d(b2)) {
+            throw n0f.c();
+        }
+        cArr[i] = (char) (((b & 31) << 6) | (b2 & 63));
     }
 
-    public static /* synthetic */ void n(dff dffVar, int i) {
-        dffVar.zze = i - 1;
-        dffVar.zzd |= 1;
-    }
-
-    @Override // dpf
-    public final Object h(int i, dpf dpfVar) {
-        int i2 = i - 1;
-        if (i2 == 0) {
-            return (byte) 1;
-        }
-        if (i2 == 2) {
-            return new arf(zzb, "\u0001\u0002\u0000\u0001\u0001\u0002\u0002\u0000\u0000\u0000\u0001᠌\u0000\u0002င\u0001", new Object[]{"zzd", "zze", xff.y, "zzf"});
-        }
-        if (i2 == 3) {
-            return new dff();
-        }
-        if (i2 == 4) {
-            return new bff(zzb);
-        }
-        if (i2 != 5) {
-            return null;
-        }
-        return zzb;
+    public static boolean d(byte b) {
+        return b > -65;
     }
 }

@@ -1,247 +1,100 @@
 // default package
 
-import android.animation.ValueAnimator;
-import android.view.ViewGroup;
-import androidx.recyclerview.widget.RecyclerView;
-import org.telegram.ui.StickersActivity;
+import android.content.Context;
+import android.graphics.PorterDuff;
+import android.graphics.PorterDuffColorFilter;
+import android.graphics.drawable.Drawable;
+import android.view.View;
+import android.widget.FrameLayout;
+import android.widget.ImageView;
+import android.widget.TextView;
+import java.util.HashSet;
+import org.telegram.messenger.beta.R;
+import org.telegram.tgnet.TLObject;
 
-/* compiled from: r8-map-id-f62e236920763c998eb624a0ee24bec0d616b5d14d253ce5ce80e1d3a8d76c43 */
+/* compiled from: r8-map-id-a1fbd2bd6d1f506293aad2a8b3024b9d8b92e90e827b38a0958e3a1a37fff2c9 */
 /* loaded from: classes2.dex */
-public final class rg2 extends a86 {
-    public final /* synthetic */ byte I;
-    public final /* synthetic */ Object J;
+public final class rg2 extends FrameLayout implements ptb {
+    public final TextView a;
+    public final ImageView b;
+    public final FrameLayout c;
+    public final stb d;
+    public int e;
 
-    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
-    public /* synthetic */ rg2(ViewGroup viewGroup, byte b) {
-        super(0, false);
-        this.I = b;
-        this.J = viewGroup;
-    }
-
-    @Override // kc9
-    public final void R(qi2 qi2Var, wc9 wc9Var, v4 v4Var) {
-        byte b = this.I;
-        Object obj = this.J;
-        switch (b) {
-            case 2:
-                super.R(qi2Var, wc9Var, v4Var);
-                if (!((sj4) obj).isEnabled()) {
-                    v4Var.p(false);
-                    break;
-                }
-                break;
-            case 9:
-                super.R(qi2Var, wc9Var, v4Var);
-                if (((aoc) obj).W) {
-                    v4Var.p(false);
-                    break;
-                }
-                break;
-            default:
-                super.R(qi2Var, wc9Var, v4Var);
-                break;
+    public rg2(Context context, stb stbVar) {
+        super(context);
+        this.d = stbVar;
+        FrameLayout frameLayout = new FrameLayout(context);
+        this.c = frameLayout;
+        frameLayout.setBackgroundResource(R.drawable.newmsg_divider);
+        Drawable background = frameLayout.getBackground();
+        int i = xtb.xf;
+        PorterDuff.Mode mode = PorterDuff.Mode.MULTIPLY;
+        vub.x(frameLayout, background, i, stbVar, mode);
+        addView(frameLayout, tye.d(-1, 27.0f, 51, 0.0f, 7.0f, 0.0f, 0.0f));
+        ImageView imageView = new ImageView(context);
+        this.b = imageView;
+        imageView.setImageResource(R.drawable.ic_ab_new);
+        imageView.setColorFilter(new PorterDuffColorFilter(a(xtb.vf), mode));
+        imageView.setPadding(0, ol.M(2.0f), 0, 0);
+        frameLayout.addView(imageView, tye.d(-2, -2.0f, 21, 0.0f, 0.0f, 10.0f, 0.0f));
+        TextView textView = new TextView(context);
+        this.a = textView;
+        textView.setPadding(0, 0, 0, ol.M(1.0f));
+        textView.setTextSize(1, 14.0f);
+        vub.X(textView, xtb.g1(stbVar) ? xtb.Fa : xtb.wf, stbVar);
+        textView.setTypeface(ol.o());
+        addView(textView, tye.d(-2, -2.0f, 17, 32.0f, 0.0f, 32.0f, 0.0f));
+        if (xtb.g1(stbVar)) {
+            int i2 = xtb.Ea;
+            vub.B(frameLayout, xtb.b0(0, a(i2)), vub.M(i2), stbVar);
+            imageView.setVisibility(8);
         }
     }
 
-    @Override // a86
-    public final int V0(wc9 wc9Var) {
-        byte b = this.I;
-        Object obj = this.J;
-        switch (b) {
-            case 7:
-                if (!((vec) obj).i3) {
-                    break;
-                } else {
-                    break;
-                }
-            case 8:
-                if (!((e6c) obj).i3) {
-                    break;
-                } else {
-                    break;
-                }
-        }
-        return super.V0(wc9Var);
+    public final int a(int i) {
+        stb stbVar = this.d;
+        Integer valueOf = stbVar != null ? Integer.valueOf(stbVar.i(i)) : null;
+        return valueOf != null ? valueOf.intValue() : xtb.w0(null, i, false);
     }
 
-    @Override // a86
-    public final void j1(boolean z) {
-        switch (this.I) {
-            case 3:
-                super.j1(z);
-                ((f57) this.J).b.setTranslationY(gl.M(6.0f) * (z ? -1 : 1));
-                break;
-            default:
-                super.j1(z);
-                break;
-        }
+    public FrameLayout getBackgroundLayout() {
+        return this.c;
     }
 
-    @Override // a86, kc9
-    public final int l0(int i, qi2 qi2Var, wc9 wc9Var) {
-        byte b = this.I;
-        Object obj = this.J;
-        switch (b) {
-            case 1:
-                if (((fi4) obj).K.o()) {
-                    i = 0;
-                }
-                return super.l0(i, qi2Var, wc9Var);
-            case 4:
-                a99 a99Var = (a99) obj;
-                eu euVar = a99Var.b;
-                if (i < 0 && a99Var.C0 != 0.0f) {
-                    float pullingLeftProgress = a99Var.getPullingLeftProgress();
-                    a99Var.C0 += i;
-                    if ((pullingLeftProgress > 1.0f) != (a99Var.getPullingLeftProgress() > 1.0f)) {
-                        try {
-                            euVar.performHapticFeedback(3);
-                        } catch (Exception unused) {
-                        }
-                    }
-                    float f = a99Var.C0;
-                    if (f < 0.0f) {
-                        i = (int) f;
-                        a99Var.C0 = 0.0f;
-                    } else {
-                        i = 0;
-                    }
-                    rt rtVar = a99Var.T;
-                    if (rtVar != null) {
-                        rtVar.invalidate();
-                    }
-                    euVar.invalidate();
-                }
-                int l0 = super.l0(i, qi2Var, wc9Var);
-                if (i > 0 && l0 == 0 && euVar.getScrollState() == 1 && a99Var.n()) {
-                    ValueAnimator valueAnimator = a99Var.z0;
-                    if (valueAnimator != null) {
-                        valueAnimator.removeAllListeners();
-                        a99Var.z0.cancel();
-                    }
-                    float pullingLeftProgress2 = a99Var.getPullingLeftProgress();
-                    a99Var.C0 = (i * (pullingLeftProgress2 > 1.0f ? 0.05f : 0.6f)) + a99Var.C0;
-                    if ((pullingLeftProgress2 > 1.0f) != (a99Var.getPullingLeftProgress() > 1.0f)) {
-                        try {
-                            euVar.performHapticFeedback(3);
-                        } catch (Exception unused2) {
-                        }
-                    }
-                    rt rtVar2 = a99Var.T;
-                    if (rtVar2 != null) {
-                        rtVar2.invalidate();
-                    }
-                    euVar.invalidate();
-                }
-                return l0;
-            default:
-                return super.l0(i, qi2Var, wc9Var);
+    public ImageView getImageView() {
+        return this.b;
+    }
+
+    public TextView getTextView() {
+        return this.a;
+    }
+
+    @Override // android.widget.FrameLayout, android.view.View
+    public final void onMeasure(int i, int i2) {
+        super.onMeasure(View.MeasureSpec.makeMeasureSpec(View.MeasureSpec.getSize(i), TLObject.FLAG_30), View.MeasureSpec.makeMeasureSpec(ol.M(40.0f), TLObject.FLAG_30));
+    }
+
+    public void setText(String str) {
+        this.a.setText(str);
+    }
+
+    @Override // ptb
+    public final void updateColors() {
+        try {
+            int a = a(xtb.vf);
+            ImageView imageView = this.b;
+            if (imageView != null && a != this.e) {
+                this.e = a;
+                imageView.setColorFilter(new PorterDuffColorFilter(a, PorterDuff.Mode.MULTIPLY));
+            }
+            invalidate();
+        } catch (Exception e) {
+            ve4.g(e, true);
         }
     }
 
-    @Override // a86, kc9
-    public final int n0(int i, qi2 qi2Var, wc9 wc9Var) {
-        byte b = this.I;
-        Object obj = this.J;
-        switch (b) {
-            case 0:
-                eh2 eh2Var = (eh2) obj;
-                if (eh2Var.R || eh2Var.O != 0 || eh2Var.F.size() != 0) {
-                    break;
-                }
-                break;
-            case 5:
-                xpa xpaVar = (xpa) obj;
-                if (i > 0 && xpaVar.O != null) {
-                    int i2 = 0;
-                    while (i2 < i) {
-                        int min = Math.min(i - i2, Math.max(1, Math.round((xpaVar.getHeight() - xpaVar.V) * 0.5f)));
-                        float p = xpaVar.p();
-                        if (!Float.isInfinite(p)) {
-                            min = Math.min(min, Math.max(0, Math.round(p - xpaVar.V)));
-                        }
-                        if (min == 0) {
-                            break;
-                        } else {
-                            int n0 = super.n0(min, qi2Var, wc9Var);
-                            i2 += n0;
-                            if (n0 < min) {
-                                break;
-                            }
-                        }
-                    }
-                    break;
-                } else {
-                    break;
-                }
-                break;
-        }
-        return super.n0(i, qi2Var, wc9Var);
-    }
-
-    @Override // kc9
-    public final void u0(RecyclerView recyclerView, wc9 wc9Var, int i) {
-        switch (this.I) {
-            case 1:
-                yh4 yh4Var = new yh4(this, recyclerView.getContext());
-                yh4Var.a = i;
-                v0(yh4Var);
-                break;
-            case 9:
-                vnc vncVar = new vnc(this, recyclerView.getContext());
-                vncVar.a = i;
-                v0(vncVar);
-                break;
-            default:
-                super.u0(recyclerView, wc9Var, i);
-                break;
-        }
-    }
-
-    @Override // a86, kc9
-    public final boolean x0() {
-        switch (this.I) {
-            case 1:
-                return true;
-            case 2:
-            case 3:
-            case 6:
-                return false;
-            case 4:
-            case 5:
-            default:
-                return super.x0();
-        }
-    }
-
-    @Override // a86
-    public final void y0(wc9 wc9Var, int[] iArr) {
-        switch (this.I) {
-            case 6:
-                iArr[1] = ((StickersActivity) this.J).a.getHeight();
-                break;
-            default:
-                super.y0(wc9Var, iArr);
-                break;
-        }
-    }
-
-    public /* synthetic */ rg2(byte b, Object obj, boolean z) {
-        this.I = b;
-        this.J = obj;
-    }
-
-    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
-    public /* synthetic */ rg2(Object obj, byte b) {
-        super(1, false);
-        this.I = b;
-        this.J = obj;
-    }
-
-    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
-    public rg2(vec vecVar, int i) {
-        super(i, false);
-        this.I = (byte) 7;
-        this.J = vecVar;
+    @Override // ptb
+    public final void addColorKeys(HashSet hashSet) {
     }
 }

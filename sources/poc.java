@@ -1,56 +1,46 @@
 // default package
 
-import java.nio.ByteBuffer;
-import java.nio.channels.WritableByteChannel;
+import android.view.View;
 
-/* compiled from: r8-map-id-f62e236920763c998eb624a0ee24bec0d616b5d14d253ce5ce80e1d3a8d76c43 */
-/* loaded from: classes.dex */
-public final class poc extends d4 {
-    public int f;
-    public int h;
-    public String n;
-    public final long[] r;
+/* compiled from: r8-map-id-a1fbd2bd6d1f506293aad2a8b3024b9d8b92e90e827b38a0958e3a1a37fff2c9 */
+/* loaded from: classes2.dex */
+public final /* synthetic */ class poc implements bc9, cc9 {
+    public final /* synthetic */ voc a;
 
-    public poc(String str) {
-        super(str);
-        this.n = "";
-        this.r = new long[3];
+    public /* synthetic */ poc(voc vocVar) {
+        this.a = vocVar;
     }
 
-    @Override // b2, cz0
-    public final void getBox(WritableByteChannel writableByteChannel) {
-        writableByteChannel.write(d());
-        ByteBuffer allocate = ByteBuffer.allocate(78);
-        allocate.position(6);
-        zve.d(1, allocate);
-        zve.d(0, allocate);
-        zve.d(0, allocate);
-        long[] jArr = this.r;
-        allocate.putInt((int) jArr[0]);
-        allocate.putInt((int) jArr[1]);
-        allocate.putInt((int) jArr[2]);
-        zve.d(this.f, allocate);
-        zve.d(this.h, allocate);
-        zve.b(allocate, 72.0d);
-        zve.b(allocate, 72.0d);
-        allocate.putInt(0);
-        zve.d(1, allocate);
-        allocate.put((byte) (f8f.b(this.n) & or7.d4));
-        allocate.put(f8f.a(this.n));
-        int b = f8f.b(this.n);
-        while (b < 31) {
-            b++;
-            allocate.put((byte) 0);
+    @Override // cc9
+    public final boolean c(int i, View view) {
+        kic kicVar = this.a.b;
+        if (kicVar == null) {
+            return false;
         }
-        zve.d(24, allocate);
-        zve.d(65535, allocate);
-        writableByteChannel.write((ByteBuffer) allocate.rewind());
-        c(writableByteChannel);
+        return ((Boolean) kicVar.g(Integer.valueOf(((toc) view).a.a), view)).booleanValue();
     }
 
-    @Override // b2, cz0
-    public final long getSize() {
-        long b = b();
-        return 78 + b + (b + 86 >= 4294967296L ? 16 : 8);
+    @Override // bc9
+    public final boolean f0(View view) {
+        return false;
+    }
+
+    @Override // bc9
+    public final void h(float f, float f2, int i, View view) {
+        voc vocVar = this.a;
+        uoc uocVar = vocVar.E;
+        if (uocVar == null || uocVar.b()) {
+            toc tocVar = (toc) view;
+            if (i != vocVar.G || vocVar.E == null) {
+                kic kicVar = vocVar.m0;
+                if (kicVar == null || !((Boolean) kicVar.g(Integer.valueOf(tocVar.a.a), Integer.valueOf(i))).booleanValue()) {
+                    vocVar.e(tocVar.a.a, i);
+                }
+            }
+        }
+    }
+
+    @Override // bc9
+    public final void J(View view, float f, float f2) {
     }
 }

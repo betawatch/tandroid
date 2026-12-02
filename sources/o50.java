@@ -1,84 +1,75 @@
 // default package
 
-import android.os.Parcel;
-import android.os.Parcelable;
-import java.util.Arrays;
+import android.hardware.biometrics.BiometricPrompt;
+import android.hardware.biometrics.BiometricPrompt$AuthenticationCallback;
+import android.os.Build;
+import android.security.identity.IdentityCredential;
+import java.lang.ref.WeakReference;
+import java.security.Signature;
+import javax.crypto.Cipher;
+import javax.crypto.Mac;
 
-/* compiled from: r8-map-id-f62e236920763c998eb624a0ee24bec0d616b5d14d253ce5ce80e1d3a8d76c43 */
+/* compiled from: r8-map-id-a1fbd2bd6d1f506293aad2a8b3024b9d8b92e90e827b38a0958e3a1a37fff2c9 */
 /* loaded from: classes.dex */
-public final class o50 extends c4 {
-    public static final Parcelable.Creator<o50> CREATOR = new laf(2);
-    public final ny a;
-    public final Boolean b;
-    public final ahc c;
-    public final ki9 d;
+public final class o50 extends BiometricPrompt$AuthenticationCallback {
+    public final /* synthetic */ r50 a;
 
-    public o50(String str, Boolean bool, String str2, String str3) {
-        ny a;
-        if (str == null) {
-            a = null;
-        } else {
-            try {
-                a = ny.a(str);
-            } catch (ji9 | my | qmd e) {
-                throw new IllegalArgumentException(e);
-            }
-        }
-        this.a = a;
-        this.b = bool;
-        this.c = str2 == null ? null : ahc.a(str2);
-        this.d = str3 != null ? ki9.a(str3) : null;
+    public o50(r50 r50Var) {
+        this.a = r50Var;
     }
 
-    public final ki9 b() {
-        ki9 ki9Var = this.d;
-        if (ki9Var == null) {
-            ki9Var = null;
-            Boolean bool = this.b;
-            if (bool != null) {
-                if (bool.booleanValue()) {
-                    return ki9.b;
+    public void onAuthenticationError(int i, CharSequence charSequence) {
+        this.a.a(i, charSequence);
+    }
+
+    public void onAuthenticationFailed() {
+        WeakReference weakReference = ((ik0) this.a).a;
+        if (weakReference.get() == null || !((kk0) weakReference.get()).l) {
+            return;
+        }
+        kk0 kk0Var = (kk0) weakReference.get();
+        sn7 sn7Var = kk0Var.s;
+        if (sn7Var == null) {
+            sn7Var = new sn7();
+            kk0Var.s = sn7Var;
+        }
+        kk0.f(sn7Var, Boolean.TRUE);
+    }
+
+    public void onAuthenticationSucceeded(BiometricPrompt.AuthenticationResult authenticationResult) {
+        BiometricPrompt.CryptoObject cryptoObject;
+        IdentityCredential b;
+        fk0 fk0Var = null;
+        if (authenticationResult != null && (cryptoObject = authenticationResult.getCryptoObject()) != null) {
+            Cipher d = h63.d(cryptoObject);
+            if (d != null) {
+                fk0Var = new fk0(d);
+            } else {
+                Signature f = h63.f(cryptoObject);
+                if (f != null) {
+                    fk0Var = new fk0(f);
+                } else {
+                    Mac e = h63.e(cryptoObject);
+                    if (e != null) {
+                        fk0Var = new fk0(e);
+                    } else if (Build.VERSION.SDK_INT >= 30 && (b = i63.b(cryptoObject)) != null) {
+                        fk0Var = new fk0(b);
+                    }
                 }
-                return null;
             }
         }
-        return ki9Var;
-    }
-
-    public final boolean equals(Object obj) {
-        if (!(obj instanceof o50)) {
-            return false;
+        int i = Build.VERSION.SDK_INT;
+        int i2 = -1;
+        if (i >= 30) {
+            if (authenticationResult != null) {
+                i2 = q50.a(authenticationResult);
+            }
+        } else if (i != 29) {
+            i2 = 2;
         }
-        o50 o50Var = (o50) obj;
-        return s0f.a(this.a, o50Var.a) && s0f.a(this.b, o50Var.b) && s0f.a(this.c, o50Var.c) && s0f.a(b(), o50Var.b());
+        this.a.b(new ek0(fk0Var, i2));
     }
 
-    public final int hashCode() {
-        return Arrays.hashCode(new Object[]{this.a, this.b, this.c, b()});
-    }
-
-    public final String toString() {
-        String valueOf = String.valueOf(this.a);
-        String valueOf2 = String.valueOf(this.c);
-        String valueOf3 = String.valueOf(this.d);
-        StringBuilder p = zo8.p("AuthenticatorSelectionCriteria{\n attachment=", valueOf, ", \n requireResidentKey=");
-        p.append(this.b);
-        p.append(", \n requireUserVerification=");
-        p.append(valueOf2);
-        p.append(", \n residentKeyRequirement=");
-        return m00.k(p, valueOf3, "\n }");
-    }
-
-    @Override // android.os.Parcelable
-    public final void writeToParcel(Parcel parcel, int i) {
-        int r = y3f.r(parcel, 20293);
-        ny nyVar = this.a;
-        y3f.l(parcel, 2, nyVar == null ? null : nyVar.a);
-        y3f.a(parcel, 3, this.b);
-        ahc ahcVar = this.c;
-        y3f.l(parcel, 4, ahcVar == null ? null : ahcVar.a);
-        ki9 b = b();
-        y3f.l(parcel, 5, b != null ? b.a : null);
-        y3f.s(parcel, r);
+    public void onAuthenticationHelp(int i, CharSequence charSequence) {
     }
 }

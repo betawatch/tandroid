@@ -1,65 +1,31 @@
 // default package
 
-import android.graphics.Canvas;
-import android.graphics.Outline;
-import android.graphics.Path;
-import android.graphics.Rect;
-import android.os.Build;
-import android.os.Looper;
-import android.view.ViewOutlineProvider;
+import android.view.View;
 
-/* compiled from: r8-map-id-f62e236920763c998eb624a0ee24bec0d616b5d14d253ce5ce80e1d3a8d76c43 */
-/* loaded from: classes2.dex */
+/* compiled from: r8-map-id-a1fbd2bd6d1f506293aad2a8b3024b9d8b92e90e827b38a0958e3a1a37fff2c9 */
+/* loaded from: classes.dex */
 public abstract class fnc {
-    public static final xi a = new xi(20);
-    public static final xi b = new xi(21);
-    private static Path c;
-    public static Outline d;
-    public static Rect e;
+    public static CharSequence a(View view) {
+        return view.getAccessibilityPaneTitle();
+    }
 
-    public static void a(Canvas canvas, f88 f88Var, vl7 vl7Var) {
-        Path path;
-        Outline outline;
-        Rect rect;
-        ViewOutlineProvider outlineProvider = f88Var.getOutlineProvider();
-        if (canvas.isHardwareAccelerated() || Build.VERSION.SDK_INT < 24 || !f88Var.getClipToOutline() || outlineProvider == null) {
-            vl7Var.a(canvas);
-            return;
-        }
-        if (Looper.myLooper() == Looper.getMainLooper()) {
-            if (c == null) {
-                c = new Path();
-                d = new Outline();
-                e = new Rect();
-            }
-            path = c;
-            outline = d;
-            rect = e;
-            outline.setEmpty();
-            rect.setEmpty();
-        } else {
-            path = new Path();
-            outline = new Outline();
-            rect = new Rect();
-        }
-        Path path2 = path;
-        outlineProvider.getOutline(f88Var, outline);
-        path2.rewind();
-        if (outline.isEmpty() || !outline.getRect(rect)) {
-            vl7Var.a(canvas);
-            return;
-        }
-        float radius = outline.getRadius();
-        float f = rect.left;
-        float f2 = rect.top;
-        if (radius > 0.0f) {
-            path2.addRoundRect(f, f2, rect.right, rect.bottom, radius, radius, Path.Direction.CW);
-        } else {
-            path2.addRect(f, f2, rect.right, rect.bottom, Path.Direction.CW);
-        }
-        int save = canvas.save();
-        canvas.clipPath(path2);
-        vl7Var.a(canvas);
-        canvas.restoreToCount(save);
+    public static boolean b(View view) {
+        return view.isAccessibilityHeading();
+    }
+
+    public static boolean c(View view) {
+        return view.isScreenReaderFocusable();
+    }
+
+    public static void d(View view, boolean z) {
+        view.setAccessibilityHeading(z);
+    }
+
+    public static void e(View view, CharSequence charSequence) {
+        view.setAccessibilityPaneTitle(charSequence);
+    }
+
+    public static void f(View view, boolean z) {
+        view.setScreenReaderFocusable(z);
     }
 }

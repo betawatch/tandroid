@@ -1,35 +1,20 @@
 // default package
 
-/* compiled from: r8-map-id-f62e236920763c998eb624a0ee24bec0d616b5d14d253ce5ce80e1d3a8d76c43 */
+/* compiled from: r8-map-id-a1fbd2bd6d1f506293aad2a8b3024b9d8b92e90e827b38a0958e3a1a37fff2c9 */
 /* loaded from: classes.dex */
-public enum s1c extends x1c {
+public enum s1c extends q2c {
     public s1c() {
-        super("CdataSection", 66);
+        super("CharacterReferenceInRcdata", 3);
     }
 
-    @Override // x1c
-    public final void c(hzb hzbVar, wk1 wk1Var) {
-        String c;
-        StringBuilder sb = hzbVar.h;
-        String[] strArr = wk1Var.h;
-        char[] cArr = wk1Var.a;
-        int p = wk1Var.p("]]>");
-        if (p != -1) {
-            c = wk1.c(cArr, strArr, wk1Var.e, p);
-            wk1Var.e += p;
+    @Override // q2c
+    public final void c(a0c a0cVar, jl1 jl1Var) {
+        int[] c = a0cVar.c(null, false);
+        if (c == null) {
+            a0cVar.f('&');
         } else {
-            wk1Var.b();
-            int i = wk1Var.e;
-            c = wk1.c(cArr, strArr, i, wk1Var.c - i);
-            wk1Var.e = wk1Var.c;
+            a0cVar.h(new String(c, 0, c.length));
         }
-        sb.append(c);
-        if (wk1Var.k("]]>") || wk1Var.j()) {
-            String sb2 = sb.toString();
-            vyb vybVar = new vyb(5, (byte) 2);
-            vybVar.e = sb2;
-            hzbVar.g(vybVar);
-            hzbVar.c = x1c.a;
-        }
+        a0cVar.c = q2c.c;
     }
 }

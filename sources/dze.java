@@ -1,71 +1,33 @@
 // default package
 
-/* compiled from: r8-map-id-f62e236920763c998eb624a0ee24bec0d616b5d14d253ce5ce80e1d3a8d76c43 */
+/* compiled from: r8-map-id-a1fbd2bd6d1f506293aad2a8b3024b9d8b92e90e827b38a0958e3a1a37fff2c9 */
 /* loaded from: classes.dex */
-public final class dze extends mce {
+public final class dze extends lde {
     private static final dze zzb;
     private int zzd;
-    private int zze = 0;
-    private Object zzf;
-    private vve zzg;
-    private hwe zzh;
+    private int zze;
+    private String zzf = "";
 
     static {
         dze dzeVar = new dze();
         zzb = dzeVar;
-        mce.k(dze.class, dzeVar);
+        lde.k(dze.class, dzeVar);
     }
 
-    public static /* synthetic */ void n(dze dzeVar, ore oreVar) {
-        dzeVar.zzf = oreVar;
-        dzeVar.zze = 2;
-    }
-
-    public static /* synthetic */ void o(dze dzeVar, ose oseVar) {
-        dzeVar.zzf = oseVar;
-        dzeVar.zze = 3;
-    }
-
-    public static /* synthetic */ void p(dze dzeVar, fue fueVar) {
-        fueVar.getClass();
-        dzeVar.zzf = fueVar;
-        dzeVar.zze = 7;
-    }
-
-    public static /* synthetic */ void q(dze dzeVar, vve vveVar) {
-        vveVar.getClass();
-        dzeVar.zzg = vveVar;
-        dzeVar.zzd |= 1;
-    }
-
-    public static /* synthetic */ void r(dze dzeVar, j0f j0fVar) {
-        dzeVar.zzf = j0fVar;
-        dzeVar.zze = 8;
-    }
-
-    public static /* synthetic */ void s(dze dzeVar, y0f y0fVar) {
-        dzeVar.zzf = y0fVar;
-        dzeVar.zze = 4;
-    }
-
-    public static vye t() {
-        return (vye) zzb.f();
-    }
-
-    @Override // mce
+    @Override // lde
     public final Object d(int i) {
         int i2 = i - 1;
         if (i2 == 0) {
             return (byte) 1;
         }
         if (i2 == 2) {
-            return new ele(zzb, "\u0004\b\u0001\u0001\u0001\b\b\u0000\u0000\u0000\u0001ဉ\u0000\u0002<\u0000\u0003<\u0000\u0004<\u0000\u0005<\u0000\u0006ဉ\u0001\u0007<\u0000\b<\u0000", new Object[]{"zzf", "zze", "zzd", "zzg", ore.class, ose.class, y0f.class, fve.class, "zzh", fue.class, j0f.class});
+            return new dme(zzb, "\u0004\u0002\u0000\u0001\u0001\u0002\u0002\u0000\u0000\u0000\u0001᠌\u0000\u0002ဈ\u0001", new Object[]{"zzd", "zze", h2e.h, "zzf"});
         }
         if (i2 == 3) {
             return new dze();
         }
         if (i2 == 4) {
-            return new vye(zzb);
+            return new n0e(zzb);
         }
         if (i2 == 5) {
             return zzb;

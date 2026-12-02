@@ -1,54 +1,64 @@
 // default package
 
-import android.os.Bundle;
-import android.widget.LinearLayout;
+import org.telegram.tgnet.ConnectionsManager;
 
-/* compiled from: r8-map-id-f62e236920763c998eb624a0ee24bec0d616b5d14d253ce5ce80e1d3a8d76c43 */
-/* loaded from: classes2.dex */
-public abstract class csa extends LinearLayout {
-    public boolean a() {
-        return this instanceof ki6;
+/* compiled from: r8-map-id-a1fbd2bd6d1f506293aad2a8b3024b9d8b92e90e827b38a0958e3a1a37fff2c9 */
+/* loaded from: classes.dex */
+public final class csa extends nh0 {
+    public final int F;
+    public final dr4 G;
+    public long H;
+    public boolean I;
+
+    public csa(g93 g93Var, m93 m93Var, dr4 dr4Var, int i, Object obj, long j, long j2, long j3, int i2, dr4 dr4Var2) {
+        super(g93Var, m93Var, dr4Var, i, obj, j, j2, -9223372036854775807L, -9223372036854775807L, j3);
+        this.F = i2;
+        this.G = dr4Var2;
     }
 
-    public boolean b() {
-        return this instanceof ki6;
+    @Override // oe6
+    public final void a() {
+        u7b u7bVar = this.r;
+        aj2 aj2Var = this.y;
+        aj2Var.getClass();
+        int i = 0;
+        for (iy9 iy9Var : (iy9[]) aj2Var.c) {
+            if (iy9Var.I != 0) {
+                iy9Var.I = 0L;
+                iy9Var.C = true;
+            }
+        }
+        v7c R = aj2Var.R(this.F);
+        R.g(this.G);
+        try {
+            long open = u7bVar.open(this.b.b(this.H));
+            if (open != -1) {
+                open += this.H;
+            }
+            bd3 bd3Var = new bd3(u7bVar, this.H, open);
+            while (true) {
+                long j = this.H;
+                if (i == -1) {
+                    R.a(this.h, 1, (int) j, 0, null);
+                    coe.a(u7bVar);
+                    this.I = true;
+                    return;
+                }
+                this.H = j + i;
+                i = R.f(bd3Var, ConnectionsManager.DEFAULT_DATACENTER_ID, true);
+            }
+        } catch (Throwable th) {
+            coe.a(u7bVar);
+            throw th;
+        }
     }
 
-    public boolean c(boolean z) {
-        return true;
+    @Override // eq6
+    public final boolean c() {
+        return this.I;
     }
 
-    public String getHeaderName() {
-        return "";
-    }
-
-    public void e() {
-    }
-
-    public void f() {
-    }
-
-    public void g() {
-    }
-
-    public void i() {
-    }
-
-    public void j() {
-    }
-
-    public void updateColors() {
-    }
-
-    public void h(String str) {
-    }
-
-    public void k(Bundle bundle) {
-    }
-
-    public void l(Bundle bundle) {
-    }
-
-    public void m(Bundle bundle, boolean z) {
+    @Override // oe6
+    public final void e() {
     }
 }

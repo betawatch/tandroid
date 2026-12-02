@@ -1,10 +1,42 @@
 // default package
 
-import android.widget.FrameLayout;
-import android.widget.TextView;
+import androidx.recyclerview.widget.RecyclerView;
 
-/* compiled from: r8-map-id-f62e236920763c998eb624a0ee24bec0d616b5d14d253ce5ce80e1d3a8d76c43 */
+/* compiled from: r8-map-id-a1fbd2bd6d1f506293aad2a8b3024b9d8b92e90e827b38a0958e3a1a37fff2c9 */
 /* loaded from: classes2.dex */
-public final class m5a extends FrameLayout {
-    public TextView a;
+public final class m5a extends m95 {
+    public final /* synthetic */ byte Q;
+    public final /* synthetic */ y6a R;
+
+    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
+    public /* synthetic */ m5a(y6a y6aVar, byte b) {
+        super(40);
+        this.Q = b;
+        this.R = y6aVar;
+    }
+
+    @Override // ad9
+    public final void u0(RecyclerView recyclerView, md9 md9Var, int i) {
+        switch (this.Q) {
+            case 0:
+                try {
+                    ey3 ey3Var = new ey3((byte) 3, recyclerView.getContext(), this);
+                    ey3Var.a = i;
+                    v0(ey3Var);
+                    break;
+                } catch (Exception e) {
+                    ve4.g(e, true);
+                }
+            default:
+                try {
+                    ey3 ey3Var2 = new ey3((byte) 5, recyclerView.getContext(), this);
+                    ey3Var2.a = i;
+                    v0(ey3Var2);
+                    break;
+                } catch (Exception e2) {
+                    ve4.g(e2, true);
+                    return;
+                }
+        }
+    }
 }

@@ -1,32 +1,38 @@
 // default package
 
-import android.content.DialogInterface;
+/* compiled from: r8-map-id-a1fbd2bd6d1f506293aad2a8b3024b9d8b92e90e827b38a0958e3a1a37fff2c9 */
+/* loaded from: classes.dex */
+public final class hz5 extends fz5 {
+    public final pz5 e;
+    public final iz5 f;
+    public final ni2 h;
+    public final Object n;
 
-/* compiled from: r8-map-id-f62e236920763c998eb624a0ee24bec0d616b5d14d253ce5ce80e1d3a8d76c43 */
-/* loaded from: classes2.dex */
-public final /* synthetic */ class hz5 implements DialogInterface.OnDismissListener {
-    public final /* synthetic */ byte a;
-    public final /* synthetic */ lz5 b;
-    public final /* synthetic */ boolean c;
-
-    public /* synthetic */ hz5(lz5 lz5Var, boolean z, byte b) {
-        this.a = b;
-        this.b = lz5Var;
-        this.c = z;
+    public hz5(pz5 pz5Var, iz5 iz5Var, ni2 ni2Var, Object obj) {
+        this.e = pz5Var;
+        this.f = iz5Var;
+        this.h = ni2Var;
+        this.n = obj;
     }
 
-    @Override // android.content.DialogInterface.OnDismissListener
-    public final void onDismiss(DialogInterface dialogInterface) {
-        byte b = this.a;
-        boolean z = this.c;
-        lz5 lz5Var = this.b;
-        switch (b) {
-            case 0:
-                lz5.z0(lz5Var.getContext(), lz5Var.j1, lz5Var.o1, z);
-                break;
-            default:
-                lz5.z0(lz5Var.getContext(), lz5Var.j1, lz5Var.o1, z);
-                break;
+    @Override // fz5
+    public final boolean k() {
+        return false;
+    }
+
+    @Override // fz5
+    public final void l(Throwable th) {
+        ni2 ni2Var = this.h;
+        ni2 E = pz5.E(ni2Var);
+        pz5 pz5Var = this.e;
+        iz5 iz5Var = this.f;
+        Object obj = this.n;
+        if (E == null || !pz5Var.O(iz5Var, E, obj)) {
+            iz5Var.a.c(new eb6(2), 2);
+            ni2 E2 = pz5.E(ni2Var);
+            if (E2 == null || !pz5Var.O(iz5Var, E2, obj)) {
+                pz5Var.f(pz5Var.p(iz5Var, obj));
+            }
         }
     }
 }

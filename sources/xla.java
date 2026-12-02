@@ -1,23 +1,55 @@
 // default package
 
-import android.content.Context;
-import org.telegram.ui.ActionBar.e;
-import org.telegram.ui.Components.FragmentContextView;
-
-/* compiled from: r8-map-id-f62e236920763c998eb624a0ee24bec0d616b5d14d253ce5ce80e1d3a8d76c43 */
+/* compiled from: r8-map-id-a1fbd2bd6d1f506293aad2a8b3024b9d8b92e90e827b38a0958e3a1a37fff2c9 */
 /* loaded from: classes2.dex */
-public final class xla extends FragmentContextView {
-    public final /* synthetic */ foa X0;
+public final class xla extends kp {
+    public final /* synthetic */ vla c;
+    public final /* synthetic */ uoa d;
 
-    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
-    public xla(foa foaVar, Context context, e eVar, foa foaVar2, atb atbVar) {
-        super(context, eVar, foaVar2, false, atbVar);
-        this.X0 = foaVar;
+    public xla(uoa uoaVar, vla vlaVar) {
+        this.d = uoaVar;
+        this.c = vlaVar;
     }
 
-    @Override // org.telegram.ui.Components.FragmentContextView, android.view.View
-    public final void setVisibility(int i) {
-        foa foaVar = this.X0;
-        foaVar.S0.j(foaVar.T0, i == 0, true);
+    /* JADX WARN: Code restructure failed: missing block: B:12:0x003a, code lost:
+    
+        if (r4.getAdapter().d(r9) != 2) goto L11;
+     */
+    /* JADX WARN: Code restructure failed: missing block: B:4:0x0020, code lost:
+    
+        if (r4.d(r9) == 2) goto L21;
+     */
+    /* JADX WARN: Code restructure failed: missing block: B:5:0x003c, code lost:
+    
+        r1 = 1;
+     */
+    @Override // kp
+    /*
+        Code decompiled incorrectly, please refer to instructions dump.
+    */
+    public final int i(int i) {
+        uoa uoaVar = this.d;
+        int[] iArr = uoaVar.p1;
+        jna jnaVar = uoaVar.R;
+        vla vlaVar = this.c;
+        int i2 = iArr[uoa.j0(vlaVar.F) ? 1 : 0];
+        sc9 adapter = vlaVar.h.getAdapter();
+        ana anaVar = uoaVar.K;
+        if (adapter != anaVar) {
+            int x1 = uoaVar.x1(vlaVar.h.getAdapter());
+            yla ylaVar = vlaVar.h;
+            if (x1 == -1) {
+                if (ylaVar.getAdapter() != jnaVar) {
+                    i2 = vlaVar.x.J;
+                } else if (vlaVar.h.getAdapter() == jnaVar && uoaVar.w1[5].a.isEmpty()) {
+                    i2 = vlaVar.x.J;
+                } else {
+                    wla wlaVar = vlaVar.x;
+                    wlaVar.z1();
+                    i2 = wlaVar.R.get(i);
+                }
+            }
+        }
+        return Math.min(i2, vlaVar.x.J);
     }
 }

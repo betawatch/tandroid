@@ -1,51 +1,26 @@
 // default package
 
-/* compiled from: r8-map-id-f62e236920763c998eb624a0ee24bec0d616b5d14d253ce5ce80e1d3a8d76c43 */
-/* loaded from: classes.dex */
-public final class qea {
-    public static final pea Companion = new pea();
-    public final String a;
-    public final String b;
-    public final int c;
-    public final long d;
+import android.view.View;
+import org.telegram.tgnet.TLRPC;
+import org.telegram.ui.Components.Switch;
 
-    public /* synthetic */ qea(int i, String str, String str2, int i2, long j) {
-        if (15 != (i & 15)) {
-            r1f.a(i, 15, oea.a.d());
-            throw null;
-        }
-        this.a = str;
-        this.b = str2;
-        this.c = i2;
-        this.d = j;
+/* compiled from: r8-map-id-a1fbd2bd6d1f506293aad2a8b3024b9d8b92e90e827b38a0958e3a1a37fff2c9 */
+/* loaded from: classes2.dex */
+public final class qea implements View.OnClickListener {
+    public final /* synthetic */ d02 a;
+    public final /* synthetic */ TLRPC.TL_authorization b;
+    public final /* synthetic */ sea c;
+
+    public qea(sea seaVar, d02 d02Var, TLRPC.TL_authorization tL_authorization) {
+        this.c = seaVar;
+        this.a = d02Var;
+        this.b = tL_authorization;
     }
 
-    public final boolean equals(Object obj) {
-        if (this == obj) {
-            return true;
-        }
-        if (!(obj instanceof qea)) {
-            return false;
-        }
-        qea qeaVar = (qea) obj;
-        return uu5.a(this.a, qeaVar.a) && uu5.a(this.b, qeaVar.b) && this.c == qeaVar.c && this.d == qeaVar.d;
-    }
-
-    public final int hashCode() {
-        int j = (et2.j(this.a.hashCode() * 31, 31, this.b) + this.c) * 31;
-        long j2 = this.d;
-        return j + ((int) (j2 ^ (j2 >>> 32)));
-    }
-
-    public final String toString() {
-        return "SessionDetails(sessionId=" + this.a + ", firstSessionId=" + this.b + ", sessionIndex=" + this.c + ", sessionStartTimestampUs=" + this.d + ')';
-    }
-
-    public qea(long j, String str, String str2, int i) {
-        str2.getClass();
-        this.a = str;
-        this.b = str2;
-        this.c = i;
-        this.d = j;
+    @Override // android.view.View.OnClickListener
+    public final void onClick(View view) {
+        ((Switch) this.a.f).c(!r3.h, true);
+        this.b.call_requests_disabled = !r3.h;
+        this.c.z0();
     }
 }

@@ -1,38 +1,38 @@
 // default package
 
-import j$.util.concurrent.ConcurrentHashMap;
-
-/* compiled from: r8-map-id-f62e236920763c998eb624a0ee24bec0d616b5d14d253ce5ce80e1d3a8d76c43 */
+/* compiled from: r8-map-id-a1fbd2bd6d1f506293aad2a8b3024b9d8b92e90e827b38a0958e3a1a37fff2c9 */
 /* loaded from: classes.dex */
-public final /* synthetic */ class xp5 implements Runnable {
-    public final /* synthetic */ byte a;
-    public final /* synthetic */ yp5 b;
-    public final /* synthetic */ long c;
-    public final /* synthetic */ long d;
+public final class xp5 {
+    public static final fp8 c = new fp8("|S||P|");
+    public static final fp8 d = new fp8("|S|id");
+    public static final String[] e = {"*", "FCM", "GCM", ""};
+    public final xy5 a;
+    public final String b;
 
-    public /* synthetic */ xp5(yp5 yp5Var, long j, long j2, byte b) {
-        this.a = b;
-        this.b = yp5Var;
-        this.c = j;
-        this.d = j2;
-    }
-
-    @Override // java.lang.Runnable
-    public final void run() {
-        switch (this.a) {
-            case 0:
-                yp5 yp5Var = this.b;
-                ConcurrentHashMap concurrentHashMap = yp5Var.i.u;
-                String str = yp5Var.a;
-                long j = this.c;
-                long j2 = this.d;
-                concurrentHashMap.put(str, new long[]{j, j2});
-                gl.d3(new xp5(yp5Var, j, j2, (byte) 1));
-                break;
-            default:
-                yp5 yp5Var2 = this.b;
-                or7.f(yp5Var2.h).k(or7.X1, yp5Var2.a, Long.valueOf(this.c), Long.valueOf(this.d));
-                break;
+    /* JADX WARN: Code restructure failed: missing block: B:10:0x0041, code lost:
+    
+        if (r1.isEmpty() != false) goto L12;
+     */
+    /*
+        Code decompiled incorrectly, please refer to instructions dump.
+    */
+    public xp5(cl4 cl4Var) {
+        cl4Var.a();
+        this.a = new xy5(cl4Var.a, "com.google.android.gms.appid");
+        cl4Var.a();
+        rl4 rl4Var = cl4Var.c;
+        String str = rl4Var.e;
+        if (str == null) {
+            cl4Var.a();
+            str = rl4Var.b;
+            if (str.startsWith("1:") || str.startsWith("2:")) {
+                String[] split = str.split(":");
+                if (split.length == 4) {
+                    str = split[1];
+                }
+                str = null;
+            }
         }
+        this.b = str;
     }
 }

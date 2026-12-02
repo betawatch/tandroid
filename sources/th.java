@@ -1,25 +1,59 @@
 // default package
 
-import android.app.Activity;
-import android.widget.FrameLayout;
+import android.view.KeyEvent;
+import android.widget.TextView;
 
-/* compiled from: r8-map-id-f62e236920763c998eb624a0ee24bec0d616b5d14d253ce5ce80e1d3a8d76c43 */
+/* compiled from: r8-map-id-a1fbd2bd6d1f506293aad2a8b3024b9d8b92e90e827b38a0958e3a1a37fff2c9 */
 /* loaded from: classes2.dex */
-public final class th extends FrameLayout {
-    public final /* synthetic */ vh2[] a;
+public final /* synthetic */ class th implements TextView.OnEditorActionListener {
+    public final /* synthetic */ byte a;
 
-    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
-    public th(Activity activity, vh2[] vh2VarArr) {
-        super(activity);
-        this.a = vh2VarArr;
+    public /* synthetic */ th(byte b) {
+        this.a = b;
     }
 
-    @Override // android.widget.FrameLayout, android.view.View
-    public final void onMeasure(int i, int i2) {
-        super.onMeasure(i, i2);
-        vh2[] vh2VarArr = this.a;
-        if (vh2VarArr[0] != null) {
-            setMeasuredDimension(getMeasuredWidth(), vh2VarArr[0].getMeasuredHeight() + getMeasuredHeight());
+    @Override // android.widget.TextView.OnEditorActionListener
+    public final boolean onEditorAction(TextView textView, int i, KeyEvent keyEvent) {
+        switch (this.a) {
+            case 0:
+                ol.u1(textView);
+                break;
+            case 1:
+                if (i != 6) {
+                    break;
+                } else {
+                    ol.u1(textView);
+                    break;
+                }
+            case 2:
+                if (i == 6) {
+                    textView.clearFocus();
+                    ol.u1(textView);
+                    break;
+                }
+                break;
+            case 3:
+                if (i == 6) {
+                    textView.clearFocus();
+                    ol.u1(textView);
+                    break;
+                }
+                break;
+            case 4:
+                if (i != 6) {
+                    break;
+                } else {
+                    ol.u1(textView);
+                    break;
+                }
+            default:
+                if (i != 6) {
+                    break;
+                } else {
+                    ol.u1(textView);
+                    break;
+                }
         }
+        return false;
     }
 }

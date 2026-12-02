@@ -1,15 +1,26 @@
 // default package
 
-import android.os.IBinder;
+import android.content.Intent;
+import android.os.Bundle;
+import com.google.android.gms.tasks.Continuation;
+import com.google.android.gms.tasks.Task;
 
-/* compiled from: r8-map-id-f62e236920763c998eb624a0ee24bec0d616b5d14d253ce5ce80e1d3a8d76c43 */
+/* compiled from: r8-map-id-a1fbd2bd6d1f506293aad2a8b3024b9d8b92e90e827b38a0958e3a1a37fff2c9 */
 /* loaded from: classes.dex */
-public final class jhd extends o9d {
-    public jhd(IBinder iBinder) {
-        super(iBinder, "com.google.android.gms.cast.internal.ICastDeviceController", (byte) 3);
+public final /* synthetic */ class jhd implements Continuation, w8c, hqf {
+    public static final /* synthetic */ jhd a = new jhd();
+
+    @Override // w8c
+    public final Object apply(Object obj) {
+        return ((b0f) obj).a();
     }
 
-    public final void Z() {
-        W(R(), 1);
+    @Override // com.google.android.gms.tasks.Continuation
+    public final /* synthetic */ Object then(Task task) {
+        Intent intent = (Intent) ((Bundle) task.getResult()).getParcelable("notification_data");
+        if (intent != null) {
+            return new ll2(intent);
+        }
+        return null;
     }
 }

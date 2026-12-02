@@ -1,25 +1,19 @@
 // default package
 
-/* compiled from: r8-map-id-f62e236920763c998eb624a0ee24bec0d616b5d14d253ce5ce80e1d3a8d76c43 */
+/* compiled from: r8-map-id-a1fbd2bd6d1f506293aad2a8b3024b9d8b92e90e827b38a0958e3a1a37fff2c9 */
 /* loaded from: classes.dex */
-public final class yee implements hv7 {
+public final class yee implements xv7 {
     public static final yee a = new yee();
-    public static final pc4 b = new pc4("maxMs", m00.n(psb.r(vud.class, new ntd(1))));
-    public static final pc4 c = new pc4("minMs", m00.n(psb.r(vud.class, new ntd(2))));
-    public static final pc4 d = new pc4("avgMs", m00.n(psb.r(vud.class, new ntd(3))));
-    public static final pc4 e = new pc4("firstQuartileMs", m00.n(psb.r(vud.class, new ntd(4))));
-    public static final pc4 f = new pc4("medianMs", m00.n(psb.r(vud.class, new ntd(5))));
-    public static final pc4 g = new pc4("thirdQuartileMs", m00.n(psb.r(vud.class, new ntd(6))));
 
-    @Override // t44
-    public final void a(Object obj, Object obj2) {
-        d0f d0fVar = (d0f) obj;
-        iv7 iv7Var = (iv7) obj2;
-        iv7Var.a(b, d0fVar.a);
-        iv7Var.a(c, d0fVar.b);
-        iv7Var.a(d, d0fVar.c);
-        iv7Var.a(e, d0fVar.d);
-        iv7Var.a(f, d0fVar.e);
-        iv7Var.a(g, d0fVar.f);
+    static {
+        utb.y(utb.o(tjd.class, new mid(1)));
+    }
+
+    @Override // o54
+    public final /* synthetic */ void a(Object obj, Object obj2) {
+        if (obj != null) {
+            throw new ClassCastException();
+        }
+        throw null;
     }
 }

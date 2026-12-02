@@ -1,90 +1,113 @@
 // default package
 
-import android.content.Context;
-import android.view.MotionEvent;
-import android.view.View;
-import android.view.ViewConfiguration;
-import java.lang.reflect.Field;
-import org.telegram.tgnet.TLObject;
+import j$.util.DesugarCollections;
+import java.io.FileInputStream;
+import java.io.IOException;
+import java.util.Map;
 
-/* compiled from: r8-map-id-f62e236920763c998eb624a0ee24bec0d616b5d14d253ce5ce80e1d3a8d76c43 */
-/* loaded from: classes2.dex */
-public final class kp8 extends lnc {
-    public final /* synthetic */ op8 A0;
-    public long x0;
-    public boolean y0;
-    public final jp8 z0;
+/* compiled from: r8-map-id-a1fbd2bd6d1f506293aad2a8b3024b9d8b92e90e827b38a0958e3a1a37fff2c9 */
+/* loaded from: classes.dex */
+public final class kp8 extends sx4 {
+    private static final kp8 DEFAULT_INSTANCE;
+    private static volatile f38 PARSER = null;
+    public static final int PREFERENCES_FIELD_NUMBER = 1;
+    private go6 preferences_ = go6.b;
 
-    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
-    public kp8(op8 op8Var, Context context) {
-        super(context);
-        this.A0 = op8Var;
-        try {
-            Field declaredField = lnc.class.getDeclaredField("r");
-            declaredField.setAccessible(true);
-            jp8 jp8Var = new jp8(this, getContext());
-            this.z0 = jp8Var;
-            declaredField.set(this, jp8Var);
-        } catch (Exception e) {
-            zd4.g(e, true);
-        }
+    static {
+        kp8 kp8Var = new kp8();
+        DEFAULT_INSTANCE = kp8Var;
+        sx4.j(kp8.class, kp8Var);
     }
 
-    public final boolean A(MotionEvent motionEvent) {
-        jp8 jp8Var;
-        if (motionEvent.getAction() == 0) {
-            this.x0 = System.currentTimeMillis();
-            return true;
-        }
-        if (motionEvent.getAction() == 1) {
-            if (System.currentTimeMillis() - this.x0 <= ViewConfiguration.getTapTimeout() && (jp8Var = this.z0) != null && jp8Var.isFinished()) {
-                this.y0 = true;
-                float x = motionEvent.getX();
-                float width = getWidth() * 0.45f;
-                op8 op8Var = this.A0;
-                int i = op8Var.w1;
-                if (x <= width) {
-                    int i2 = i - 1;
-                    if (i2 >= 0) {
-                        x(i2, true);
-                    }
-                } else if (i + 1 < op8Var.j1.size()) {
-                    x(op8Var.w1 + 1, true);
-                }
-                this.y0 = false;
-                return false;
+    public static ip8 n() {
+        return (ip8) ((qx4) DEFAULT_INSTANCE.c(5));
+    }
+
+    public static kp8 o(FileInputStream fileInputStream) {
+        kp8 kp8Var = DEFAULT_INSTANCE;
+        lm2 lm2Var = new lm2(fileInputStream);
+        w94 a = w94.a();
+        sx4 i = kp8Var.i();
+        try {
+            y19 y19Var = y19.c;
+            y19Var.getClass();
+            pz9 a2 = y19Var.a(i.getClass());
+            zf0 zf0Var = lm2Var.b;
+            if (zf0Var == null) {
+                zf0Var = new zf0(lm2Var);
             }
-        } else if (motionEvent.getAction() == 3) {
-            this.x0 = -1L;
+            a2.h(i, zf0Var, a);
+            a2.c(i);
+            if (sx4.f(i, true)) {
+                return (kp8) i;
+            }
+            throw new wv5(new ffc().getMessage());
+        } catch (ffc e) {
+            throw new wv5(e.getMessage());
+        } catch (RuntimeException e2) {
+            if (e2.getCause() instanceof wv5) {
+                throw ((wv5) e2.getCause());
+            }
+            throw e2;
+        } catch (wv5 e3) {
+            if (e3.a) {
+                throw new wv5(e3.getMessage(), e3);
+            }
+            throw e3;
+        } catch (IOException e4) {
+            if (e4.getCause() instanceof wv5) {
+                throw ((wv5) e4.getCause());
+            }
+            throw new wv5(e4.getMessage(), e4);
         }
-        return false;
     }
 
-    @Override // lnc, android.view.ViewGroup
-    public final boolean onInterceptTouchEvent(MotionEvent motionEvent) {
-        try {
-            A(motionEvent);
-            return super.onInterceptTouchEvent(motionEvent);
-        } catch (Exception unused) {
-            return false;
+    @Override // sx4
+    public final Object c(int i) {
+        f38 f38Var;
+        switch (op8.F(i)) {
+            case 0:
+                return (byte) 1;
+            case 1:
+                return null;
+            case 2:
+                return new f89(DEFAULT_INSTANCE, "\u0001\u0001\u0000\u0000\u0001\u0001\u0001\u0001\u0000\u0000\u00012", new Object[]{"preferences_", jp8.a});
+            case 3:
+                return new kp8();
+            case 4:
+                return new ip8(DEFAULT_INSTANCE);
+            case 5:
+                return DEFAULT_INSTANCE;
+            case 6:
+                f38 f38Var2 = PARSER;
+                if (f38Var2 != null) {
+                    return f38Var2;
+                }
+                synchronized (kp8.class) {
+                    f38Var = PARSER;
+                    if (f38Var == null) {
+                        f38Var = new rx4();
+                        PARSER = f38Var;
+                    }
+                }
+                return f38Var;
+            default:
+                h7d.b();
+                return null;
         }
     }
 
-    @Override // lnc, android.view.View
-    public final void onMeasure(int i, int i2) {
-        int M = gl.M(100.0f);
-        if (getChildCount() > 0) {
-            getChildAt(0).measure(i, 0);
-            M = getChildAt(0).getMeasuredHeight();
-        }
-        super.onMeasure(i, View.MeasureSpec.makeMeasureSpec(M + this.A0.B1, TLObject.FLAG_30));
+    public final Map l() {
+        return DesugarCollections.unmodifiableMap(this.preferences_);
     }
 
-    @Override // lnc, android.view.View
-    public final boolean onTouchEvent(MotionEvent motionEvent) {
-        if (this.A0.r1) {
-            return false;
+    public final go6 m() {
+        go6 go6Var = this.preferences_;
+        if (go6Var.a) {
+            return go6Var;
         }
-        return super.onTouchEvent(motionEvent) || A(motionEvent);
+        go6 c = go6Var.c();
+        this.preferences_ = c;
+        return c;
     }
 }

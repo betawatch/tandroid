@@ -1,73 +1,38 @@
 // default package
 
-import android.os.Parcel;
-import com.google.android.gms.common.api.Status;
-import com.google.android.gms.tasks.TaskCompletionSource;
-
-/* compiled from: r8-map-id-f62e236920763c998eb624a0ee24bec0d616b5d14d253ce5ce80e1d3a8d76c43 */
+/* compiled from: r8-map-id-a1fbd2bd6d1f506293aad2a8b3024b9d8b92e90e827b38a0958e3a1a37fff2c9 */
 /* loaded from: classes.dex */
-public final class qjf extends bpb implements vg0 {
-    public TaskCompletionSource d;
-    public final /* synthetic */ prd[] e;
+public final class qjf extends dqf {
+    private static final qjf zzb;
+    private int zzd;
+    private int zze;
+    private long zzf;
+    private int zzg;
 
-    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
-    public qjf(prd[] prdVarArr) {
-        super(null, false, 9004);
-        this.e = prdVarArr;
+    static {
+        qjf qjfVar = new qjf();
+        zzb = qjfVar;
+        dqf.e(qjf.class, qjfVar);
     }
 
-    @Override // vg0
-    public final void a(dj9 dj9Var) {
-        Exception jk4Var;
-        Status status = (Status) dj9Var;
-        boolean b = status.b();
-        TaskCompletionSource taskCompletionSource = this.d;
-        if (b) {
-            taskCompletionSource.setResult(null);
-            return;
+    @Override // dqf
+    public final Object h(int i, dqf dqfVar) {
+        int i2 = i - 1;
+        if (i2 == 0) {
+            return (byte) 1;
         }
-        String str = status.b;
-        if (str == null || str.isEmpty()) {
-            str = "User Action indexing error, please try again.";
+        if (i2 == 2) {
+            return new asf(zzb, "\u0001\u0003\u0000\u0001\u0001\u0003\u0003\u0000\u0000\u0000\u0001᠌\u0000\u0002ဂ\u0001\u0003᠌\u0002", new Object[]{"zzd", "zze", xk7.s, "zzf", "zzg", mpf.h});
         }
-        switch (status.a) {
-            case 17510:
-                jk4Var = new jk4(str);
-                break;
-            case 17511:
-                jk4Var = new jk4(str);
-                break;
-            case 17512:
-            default:
-                jk4Var = new ek4(str);
-                break;
-            case 17513:
-                jk4Var = new jk4(str);
-                break;
-            case 17514:
-                jk4Var = new kfd(str);
-                break;
+        if (i2 == 3) {
+            return new qjf();
         }
-        taskCompletionSource.setException(jk4Var);
-    }
-
-    @Override // bpb
-    public final void c(s25 s25Var, TaskCompletionSource taskCompletionSource) {
-        this.d = taskCompletionSource;
-        tfd tfdVar = (tfd) ((ugd) s25Var).k();
-        v63 v63Var = new v63(this);
-        Parcel obtain = Parcel.obtain();
-        obtain.writeInterfaceToken("com.google.android.gms.appdatasearch.internal.ILightweightAppDataSearch");
-        int i = zqd.a;
-        obtain.writeStrongBinder(v63Var);
-        obtain.writeTypedArray(this.e, 0);
-        Parcel obtain2 = Parcel.obtain();
-        try {
-            tfdVar.a.transact(7, obtain, obtain2, 0);
-            obtain2.readException();
-        } finally {
-            obtain.recycle();
-            obtain2.recycle();
+        if (i2 == 4) {
+            return new dke(zzb);
         }
+        if (i2 != 5) {
+            return null;
+        }
+        return zzb;
     }
 }

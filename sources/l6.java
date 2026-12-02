@@ -4,7 +4,7 @@ import org.telegram.ui.ActionBar.ActionBarLayout;
 import org.telegram.ui.ActionBar.b;
 import org.telegram.ui.ActionBar.e;
 
-/* compiled from: r8-map-id-f62e236920763c998eb624a0ee24bec0d616b5d14d253ce5ce80e1d3a8d76c43 */
+/* compiled from: r8-map-id-a1fbd2bd6d1f506293aad2a8b3024b9d8b92e90e827b38a0958e3a1a37fff2c9 */
 /* loaded from: classes2.dex */
 public final class l6 implements Runnable {
     public final /* synthetic */ boolean a;
@@ -67,21 +67,21 @@ public final class l6 implements Runnable {
             valueOf2 = valueOf;
         }
         if (actionBarLayout.I != null && valueOf != null && valueOf2 != null) {
-            int f2 = yn2.f(bze.a(actionBarLayout.L0 * 4.0f, 0.0f, 1.0f), valueOf.intValue(), valueOf2.intValue());
+            int f2 = lo2.f(zze.a(actionBarLayout.L0 * 4.0f, 0.0f, 1.0f), valueOf.intValue(), valueOf2.intValue());
             k6 k6Var = actionBarLayout.H;
             if (k6Var != null && k6Var.sheetsStack != null) {
                 for (int i = 0; i < actionBarLayout.H.sheetsStack.size(); i++) {
-                    kg0 kg0Var = actionBarLayout.H.sheetsStack.get(i);
-                    if (kg0Var.x()) {
-                        f2 = kg0Var.e(f2);
+                    xg0 xg0Var = actionBarLayout.H.sheetsStack.get(i);
+                    if (xg0Var.w()) {
+                        f2 = xg0Var.e(f2);
                     }
                 }
             }
             actionBarLayout.I.setNavigationBarColor(f2);
         }
-        float interpolation = z3 ? z2 ? actionBarLayout.N.getInterpolation(actionBarLayout.L0) : q53.h.getInterpolation(actionBarLayout.L0) : actionBarLayout.M.getInterpolation(actionBarLayout.L0);
+        float interpolation = z3 ? z2 ? actionBarLayout.N.getInterpolation(actionBarLayout.L0) : j63.h.getInterpolation(actionBarLayout.L0) : actionBarLayout.M.getInterpolation(actionBarLayout.L0);
         if (z2) {
-            float a = bze.a(interpolation, 0.0f, 1.0f);
+            float a = zze.a(interpolation, 0.0f, 1.0f);
             actionBarLayout.s.setAlpha(a);
             b bVar = actionBarLayout.s;
             if (z3) {
@@ -90,22 +90,22 @@ public final class l6 implements Runnable {
                 actionBarLayout.s.setScaleY(f3);
                 if (actionBarLayout.K != null) {
                     float f4 = 1.0f - interpolation;
-                    actionBarLayout.s.setTranslationY(gl.M(40.0f) * f4);
-                    actionBarLayout.K.setTranslationY((-gl.M(70.0f)) * f4);
+                    actionBarLayout.s.setTranslationY(ol.M(40.0f) * f4);
+                    actionBarLayout.K.setTranslationY((-ol.M(70.0f)) * f4);
                     float f5 = (interpolation * 0.05f) + 0.95f;
                     actionBarLayout.K.setScaleX(f5);
                     actionBarLayout.K.setScaleY(f5);
                 }
                 actionBarLayout.r.setAlpha((int) (46.0f * a));
-                etb.r0.setAlpha((int) (a * 255.0f));
+                xtb.r0.setAlpha((int) (a * 255.0f));
                 actionBarLayout.s.invalidate();
                 actionBarLayout.invalidate();
             } else {
-                bVar.setTranslationX((1.0f - interpolation) * gl.M(48.0f));
+                bVar.setTranslationX((1.0f - interpolation) * ol.M(48.0f));
             }
         } else {
             float f6 = 1.0f - interpolation;
-            float a2 = bze.a(f6, 0.0f, 1.0f);
+            float a2 = zze.a(f6, 0.0f, 1.0f);
             actionBarLayout.w.setAlpha(a2);
             b bVar2 = actionBarLayout.w;
             if (z3) {
@@ -114,12 +114,12 @@ public final class l6 implements Runnable {
                 actionBarLayout.w.setScaleY(f7);
                 actionBarLayout.r.setAlpha((int) (46.0f * a2));
                 if (actionBarLayout.K == null) {
-                    etb.r0.setAlpha((int) (a2 * 255.0f));
+                    xtb.r0.setAlpha((int) (a2 * 255.0f));
                 }
                 actionBarLayout.s.invalidate();
                 actionBarLayout.invalidate();
             } else {
-                bVar2.setTranslationX(gl.M(48.0f) * interpolation);
+                bVar2.setTranslationX(ol.M(48.0f) * interpolation);
             }
         }
         if (actionBarLayout.L0 < 1.0f) {

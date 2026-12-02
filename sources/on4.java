@@ -1,38 +1,71 @@
 // default package
 
-/* compiled from: r8-map-id-f62e236920763c998eb624a0ee24bec0d616b5d14d253ce5ce80e1d3a8d76c43 */
-/* loaded from: classes3.dex */
-public final class on4 implements Runnable {
-    public final /* synthetic */ byte a;
-    public final /* synthetic */ wn4 b;
+import android.os.Bundle;
+import android.view.View;
+import android.view.accessibility.AccessibilityNodeInfo;
 
-    public /* synthetic */ on4(wn4 wn4Var, byte b) {
-        this.a = b;
-        this.b = wn4Var;
+/* compiled from: r8-map-id-a1fbd2bd6d1f506293aad2a8b3024b9d8b92e90e827b38a0958e3a1a37fff2c9 */
+/* loaded from: classes2.dex */
+public abstract class on4 extends d4a {
+    public final boolean d;
+
+    public on4(boolean z) {
+        this.d = z;
     }
 
-    @Override // java.lang.Runnable
-    public final void run() {
-        byte b = this.a;
-        wn4 wn4Var = this.b;
-        switch (b) {
-            case 0:
-                wn4Var.t();
-                if (wn4Var.b.g()) {
-                    gl.e3(this, 500L);
-                    break;
-                }
-                break;
-            default:
-                if (!wn4Var.b.D()) {
-                    wn4Var.x = false;
-                    wn4Var.q(false);
-                    wn4Var.z = false;
-                    break;
-                } else {
-                    gl.e3(this, 1500L);
-                    break;
-                }
+    @Override // d4a
+    public final boolean a() {
+        return k() > j();
+    }
+
+    @Override // d4a
+    public final boolean b() {
+        return k() < i();
+    }
+
+    @Override // d4a
+    public final void c(boolean z) {
+        float h = h();
+        if (z) {
+            h *= -1.0f;
+        }
+        l(Math.min(i(), Math.max(j(), k() + h)));
+    }
+
+    @Override // d4a
+    public final void e(View view, AccessibilityNodeInfo accessibilityNodeInfo) {
+        super.e(view, accessibilityNodeInfo);
+        if (this.d) {
+            accessibilityNodeInfo.addAction((AccessibilityNodeInfo.AccessibilityAction) s4.j.a);
+            accessibilityNodeInfo.setRangeInfo(AccessibilityNodeInfo.RangeInfo.obtain(1, j(), i(), k()));
         }
     }
+
+    @Override // d4a
+    public final boolean g(View view, int i, Bundle bundle) {
+        if (super.g(view, i, bundle)) {
+            return true;
+        }
+        if (i != s4.j.a()) {
+            return false;
+        }
+        l(bundle.getFloat("android.view.accessibility.action.ARGUMENT_PROGRESS_VALUE"));
+        return true;
+    }
+
+    public float h() {
+        return 0.05f;
+    }
+
+    public float i() {
+        return 1.0f;
+    }
+
+    public float j() {
+        return 0.0f;
+    }
+
+    public abstract float k();
+
+    public abstract void l(float f);
 }

@@ -4,7 +4,7 @@ import android.view.View;
 import org.telegram.tgnet.ConnectionsManager;
 import org.telegram.tgnet.tl.TL_aicompose;
 
-/* compiled from: r8-map-id-f62e236920763c998eb624a0ee24bec0d616b5d14d253ce5ce80e1d3a8d76c43 */
+/* compiled from: r8-map-id-a1fbd2bd6d1f506293aad2a8b3024b9d8b92e90e827b38a0958e3a1a37fff2c9 */
 /* loaded from: classes2.dex */
 public final /* synthetic */ class b0 implements View.OnClickListener {
     public final /* synthetic */ byte a;
@@ -38,7 +38,7 @@ public final /* synthetic */ class b0 implements View.OnClickListener {
                         TL_aicompose.getToneExample gettoneexample = new TL_aicompose.getToneExample();
                         gettoneexample.tone = TL_aicompose.InputAiComposeTone.from(aiComposeTone);
                         gettoneexample.num = i;
-                        ConnectionsManager.getInstance(f0Var.a).sendRequestTyped(gettoneexample, new hc((byte) 0), new d0(f0Var, i, b2));
+                        ConnectionsManager.getInstance(f0Var.a).sendRequestTyped(gettoneexample, new pc(b2), new d0(f0Var, i, b2));
                     }
                     f0Var.X1.O(true);
                     break;

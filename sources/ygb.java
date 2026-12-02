@@ -1,171 +1,62 @@
 // default package
 
-import android.view.GestureDetector;
-import android.view.MotionEvent;
-import org.telegram.messenger.Utilities;
+import android.content.Context;
+import android.graphics.Bitmap;
+import android.graphics.Canvas;
+import android.graphics.Paint;
+import android.view.View;
 
-/* compiled from: r8-map-id-f62e236920763c998eb624a0ee24bec0d616b5d14d253ce5ce80e1d3a8d76c43 */
+/* compiled from: r8-map-id-a1fbd2bd6d1f506293aad2a8b3024b9d8b92e90e827b38a0958e3a1a37fff2c9 */
 /* loaded from: classes3.dex */
-public final class ygb implements GestureDetector.OnGestureListener {
-    public final /* synthetic */ ohb a;
+public final class ygb extends View {
+    public final /* synthetic */ boolean a;
+    public final /* synthetic */ Canvas b;
+    public final /* synthetic */ float c;
+    public final /* synthetic */ float d;
+    public final /* synthetic */ float e;
+    public final /* synthetic */ Paint f;
+    public final /* synthetic */ Bitmap h;
+    public final /* synthetic */ Paint n;
+    public final /* synthetic */ float r;
+    public final /* synthetic */ float s;
+    public final /* synthetic */ ohb w;
 
-    public ygb(ohb ohbVar) {
-        this.a = ohbVar;
+    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
+    public ygb(ohb ohbVar, Context context, boolean z, Canvas canvas, float f, float f2, float f3, Paint paint, Bitmap bitmap, Paint paint2, float f4, float f5) {
+        super(context);
+        this.w = ohbVar;
+        this.a = z;
+        this.b = canvas;
+        this.c = f;
+        this.d = f2;
+        this.e = f3;
+        this.f = paint;
+        this.h = bitmap;
+        this.n = paint2;
+        this.r = f4;
+        this.s = f5;
     }
 
-    @Override // android.view.GestureDetector.OnGestureListener
-    public final boolean onDown(MotionEvent motionEvent) {
-        ohb ohbVar = this.a;
-        ohbVar.g1 = false;
-        return !ohbVar.v(ohbVar.s, motionEvent.getX(), motionEvent.getY(), false);
-    }
-
-    @Override // android.view.GestureDetector.OnGestureListener
-    public final boolean onFling(MotionEvent motionEvent, MotionEvent motionEvent2, float f, float f2) {
-        ohb ohbVar = this.a;
-        if (ohbVar.a0 != 0.0f && ohbVar.u1 == null && f2 < -1000.0f && !ohbVar.b0) {
-            ohbVar.b0 = true;
-            try {
-                ohbVar.s.performHapticFeedback(3);
-            } catch (Exception unused) {
+    @Override // android.view.View
+    public final void onDraw(Canvas canvas) {
+        super.onDraw(canvas);
+        ohb ohbVar = this.w;
+        float f = ohbVar.F2;
+        Paint paint = this.n;
+        float f2 = this.e;
+        float f3 = this.d;
+        float f4 = this.c;
+        if (this.a) {
+            if (f > 0.0f) {
+                this.b.drawCircle(f4, f3, f2 * f, this.f);
             }
-            ohbVar.R();
+            canvas.drawBitmap(this.h, 0.0f, 0.0f, paint);
+        } else {
+            canvas.drawCircle(f4, f3, (1.0f - f) * f2, paint);
         }
-        if (ohbVar.f0 != 0.0f) {
-            if (f2 < -1000.0f) {
-                ohbVar.k(true);
-            } else if (f2 > 1000.0f) {
-                ohbVar.k(false);
-            } else {
-                ohbVar.k(ohbVar.x.f > 0.5f);
-            }
-        }
-        ohbVar.g1 = true;
-        return false;
-    }
-
-    @Override // android.view.GestureDetector.OnGestureListener
-    public final boolean onScroll(MotionEvent motionEvent, MotionEvent motionEvent2, float f, float f2) {
-        float f3;
-        h31 h31Var;
-        ohb ohbVar = this.a;
-        if (!ohbVar.k0) {
-            return false;
-        }
-        if (ohbVar.m0) {
-            ohbVar.a0 += f2;
-            float M = gl.M(200.0f);
-            if (ohbVar.a0 > M && !ohbVar.b0) {
-                ohbVar.b0 = true;
-                ohbVar.R();
-                try {
-                    ohbVar.s.performHapticFeedback(3);
-                } catch (Exception unused) {
-                }
-            }
-            ohbVar.e0 = Utilities.i(ohbVar.a0 / M, 1.0f, 0.0f);
-            if (ohbVar.o0.getCurrentPeerView() != null) {
-                ohbVar.o0.getCurrentPeerView().invalidate();
-            }
-            if (ohbVar.a0 < 0.0f) {
-                ohbVar.a0 = 0.0f;
-                ohbVar.m0 = false;
-            }
-            return true;
-        }
-        if (ohbVar.d0) {
-            float f4 = ohbVar.f0;
-            if (f4 <= ohbVar.x.c || f2 <= 0.0f) {
-                ohbVar.f0 = f4 + f2;
-            } else {
-                ohbVar.f0 = (0.05f * f2) + f4;
-            }
-            chb chbVar = ohbVar.s;
-            h31 h31Var2 = h31.x;
-            if (h31Var2 != null && h31Var2.h == chbVar) {
-                h31Var2.b();
-            }
-            if (ohbVar.o0.getCurrentPeerView() != null) {
-                ohbVar.o0.getCurrentPeerView().invalidate();
-            }
-            ohbVar.w.invalidate();
-            if (ohbVar.f0 < 0.0f) {
-                ohbVar.f0 = 0.0f;
-                ohbVar.d0 = false;
-            }
-            return true;
-        }
-        if (ohbVar.W > 0.8f) {
-            float f5 = -f2;
-            if ((f5 > 0.0f && ohbVar.X > 0.0f) || (f5 < 0.0f && ohbVar.X < 0.0f)) {
-                f3 = 0.3f;
-                ohbVar.X -= f2 * f3;
-                chb chbVar2 = ohbVar.s;
-                h31Var = h31.x;
-                if (h31Var != null && h31Var.h == chbVar2) {
-                    h31Var.b();
-                }
-                ohbVar.V();
-                return true;
-            }
-        }
-        f3 = 0.6f;
-        ohbVar.X -= f2 * f3;
-        chb chbVar22 = ohbVar.s;
-        h31Var = h31.x;
-        if (h31Var != null) {
-            h31Var.b();
-        }
-        ohbVar.V();
-        return true;
-    }
-
-    @Override // android.view.GestureDetector.OnGestureListener
-    public final boolean onSingleTapUp(MotionEvent motionEvent) {
-        ya8 currentPeerView;
-        ohb ohbVar = this.a;
-        if (ohbVar.f0 == 0.0f && ohbVar.g0) {
-            if (ohbVar.y || ohbVar.L0 || ohbVar.m1 || ohbVar.i1 || ohbVar.j1) {
-                ehb ehbVar = ohbVar.o0;
-                if (ehbVar != null && (currentPeerView = ehbVar.getCurrentPeerView()) != null) {
-                    currentPeerView.i0();
-                }
-            } else {
-                ya8 w = ohbVar.w();
-                if (w == null || !w.E1.f) {
-                    boolean z = motionEvent.getX() > ((float) ohbVar.w.getMeasuredWidth()) * 0.33f;
-                    ya8 currentPeerView2 = ohbVar.o0.getCurrentPeerView();
-                    if (currentPeerView2 != null && !currentPeerView2.Z0(z)) {
-                        if (ohbVar.o0.E(z)) {
-                            ehb ehbVar2 = ohbVar.o0;
-                            ehbVar2.M0 = true;
-                            ehbVar2.onTouchEvent(MotionEvent.obtain(0L, 0L, 3, 0.0f, 0.0f, 0));
-                            apa apaVar = ehbVar2.N0;
-                            gl.r(apaVar);
-                            gl.e3(apaVar, 150L);
-                            return false;
-                        }
-                        if (z) {
-                            ohbVar.o(true);
-                            return false;
-                        }
-                        nhb nhbVar = ohbVar.A0;
-                        if (nhbVar != null) {
-                            nhbVar.loopBack();
-                            return false;
-                        }
-                    }
-                }
-            }
-        }
-        return false;
-    }
-
-    @Override // android.view.GestureDetector.OnGestureListener
-    public final void onLongPress(MotionEvent motionEvent) {
-    }
-
-    @Override // android.view.GestureDetector.OnGestureListener
-    public final void onShowPress(MotionEvent motionEvent) {
+        canvas.save();
+        canvas.translate(this.r, this.s);
+        ohbVar.j1.draw(canvas);
+        canvas.restore();
     }
 }

@@ -1,19 +1,23 @@
 // default package
 
-/* compiled from: r8-map-id-f62e236920763c998eb624a0ee24bec0d616b5d14d253ce5ce80e1d3a8d76c43 */
+/* compiled from: r8-map-id-a1fbd2bd6d1f506293aad2a8b3024b9d8b92e90e827b38a0958e3a1a37fff2c9 */
 /* loaded from: classes.dex */
-public final class kke implements hv7 {
-    public static final kke a = new kke();
-
-    static {
-        psb.z(psb.o(shd.class, psb.s(psb.o(shd.class, psb.s(psb.o(shd.class, psb.s(psb.o(shd.class, psb.s(psb.o(shd.class, new pgd(1)), 2)), 3)), 4)), 5)));
+public abstract class kke {
+    public static hz2 a(hz2 hz2Var, iz2 iz2Var) {
+        iz2Var.getClass();
+        if (pv5.a(hz2Var.getKey(), iz2Var)) {
+            return hz2Var;
+        }
+        return null;
     }
 
-    @Override // t44
-    public final /* synthetic */ void a(Object obj, Object obj2) {
-        if (obj != null) {
-            throw new ClassCastException();
-        }
-        throw null;
+    public static jz2 b(hz2 hz2Var, iz2 iz2Var) {
+        iz2Var.getClass();
+        return pv5.a(hz2Var.getKey(), iz2Var) ? x44.a : hz2Var;
+    }
+
+    public static jz2 c(hz2 hz2Var, jz2 jz2Var) {
+        jz2Var.getClass();
+        return jz2Var == x44.a ? hz2Var : (jz2) jz2Var.fold(hz2Var, new no2((byte) 1));
     }
 }

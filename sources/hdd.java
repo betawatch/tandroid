@@ -1,27 +1,13 @@
 // default package
 
-import android.os.RemoteException;
-import com.google.android.gms.common.api.Status;
+import android.os.Bundle;
 
-/* compiled from: r8-map-id-f62e236920763c998eb624a0ee24bec0d616b5d14d253ce5ce80e1d3a8d76c43 */
+/* compiled from: r8-map-id-a1fbd2bd6d1f506293aad2a8b3024b9d8b92e90e827b38a0958e3a1a37fff2c9 */
 /* loaded from: classes.dex */
-public abstract class hdd {
-    public final byte a;
+public interface hdd {
+    void f(ru2 ru2Var);
 
-    /* JADX WARN: Multi-variable type inference failed */
-    public hdd(int i) {
-        this.a = i;
-    }
+    void g1(Bundle bundle);
 
-    public static Status e(RemoteException remoteException) {
-        return new Status(19, remoteException.getClass().getSimpleName() + ": " + remoteException.getLocalizedMessage(), null, null);
-    }
-
-    public abstract void a(Status status);
-
-    public abstract void b(RuntimeException runtimeException);
-
-    public abstract void c(qob qobVar, boolean z);
-
-    public abstract void d(ecd ecdVar);
+    void z0(int i);
 }

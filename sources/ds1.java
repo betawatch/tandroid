@@ -1,69 +1,40 @@
 // default package
 
 import android.content.Context;
-import android.view.View;
-import android.view.ViewGroup;
-import android.widget.FrameLayout;
-import android.widget.ImageView;
+import android.view.MotionEvent;
+import org.telegram.ui.ActionBar.a;
+import org.telegram.ui.ActionBar.e;
 
-/* compiled from: r8-map-id-f62e236920763c998eb624a0ee24bec0d616b5d14d253ce5ce80e1d3a8d76c43 */
+/* compiled from: r8-map-id-a1fbd2bd6d1f506293aad2a8b3024b9d8b92e90e827b38a0958e3a1a37fff2c9 */
 /* loaded from: classes2.dex */
-public final class ds1 extends FrameLayout {
-    public final /* synthetic */ byte a;
-    public final /* synthetic */ ov1 b;
+public final class ds1 extends a4c {
+    public final /* synthetic */ bw1 e;
 
     /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
-    public /* synthetic */ ds1(ov1 ov1Var, Context context, byte b) {
-        super(context);
-        this.a = b;
-        this.b = ov1Var;
+    public ds1(bw1 bw1Var, Context context, int i, stb stbVar) {
+        super(i, stbVar, context);
+        this.e = bw1Var;
     }
 
-    @Override // android.view.ViewGroup
-    public final void measureChildWithMargins(View view, int i, int i2, int i3, int i4) {
-        switch (this.a) {
-            case 1:
-                ov1 ov1Var = this.b;
-                if (view == ov1Var.j3) {
-                    ImageView imageView = ov1Var.h3;
-                    int i5 = (imageView == null || imageView.getVisibility() == 8) ? 18 : 66;
-                    ImageView imageView2 = ov1Var.i3;
-                    if (imageView2 != null && imageView2.getVisibility() != 8) {
-                        i5 += 48;
-                    }
-                    ((ViewGroup.MarginLayoutParams) view.getLayoutParams()).leftMargin = gl.M(i5);
-                }
-                super.measureChildWithMargins(view, i, i2, i3, i4);
-                break;
-            default:
-                super.measureChildWithMargins(view, i, i2, i3, i4);
-                break;
+    @Override // a4c, android.view.View
+    public final boolean onTouchEvent(MotionEvent motionEvent) {
+        a aVar;
+        if (getAlpha() == 0.0f) {
+            return false;
         }
+        bw1 bw1Var = this.e;
+        aVar = ((e) bw1Var).actionBar;
+        if (aVar.B() || bw1Var.b8()) {
+            return false;
+        }
+        return super.onTouchEvent(motionEvent);
     }
 
     @Override // android.view.View
     public final void setTranslationY(float f) {
-        switch (this.a) {
-            case 2:
-                super.setTranslationY(f);
-                this.b.m1.invalidate();
-                break;
-            default:
-                super.setTranslationY(f);
-                break;
+        if (getTranslationY() != f) {
+            invalidate();
         }
-    }
-
-    @Override // android.view.View
-    public final void setVisibility(int i) {
-        switch (this.a) {
-            case 0:
-                super.setVisibility(i);
-                this.b.Bd.s(2, i == 0, getMeasuredWidth() > 0);
-                break;
-            default:
-                super.setVisibility(i);
-                break;
-        }
+        super.setTranslationY(f);
     }
 }

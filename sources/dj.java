@@ -1,25 +1,21 @@
 // default package
 
 import android.content.Context;
-import android.widget.FrameLayout;
 
-/* compiled from: r8-map-id-f62e236920763c998eb624a0ee24bec0d616b5d14d253ce5ce80e1d3a8d76c43 */
+/* compiled from: r8-map-id-a1fbd2bd6d1f506293aad2a8b3024b9d8b92e90e827b38a0958e3a1a37fff2c9 */
 /* loaded from: classes2.dex */
-public final class dj extends FrameLayout {
-    public final /* synthetic */ vh2[] a;
+public final class dj extends fv7 {
+    public final /* synthetic */ int[] z0;
 
     /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
-    public dj(Context context, vh2[] vh2VarArr) {
-        super(context);
-        this.a = vh2VarArr;
+    public dj(Context context, stb stbVar, int[] iArr) {
+        super(context, stbVar);
+        this.z0 = iArr;
     }
 
-    @Override // android.widget.FrameLayout, android.view.View
-    public final void onMeasure(int i, int i2) {
-        super.onMeasure(i, i2);
-        vh2[] vh2VarArr = this.a;
-        if (vh2VarArr[0] != null) {
-            setMeasuredDimension(getMeasuredWidth(), gl.M(7.0f) + vh2VarArr[0].getMeasuredHeight() + getMeasuredHeight());
-        }
+    @Override // fv7
+    public final CharSequence d(int i) {
+        int i2 = this.z0[i];
+        return i2 == 0 ? pf6.M0(2131748050, null) : i2 < 60 ? pf6.G(i2, "Minutes", new Object[0]) : i2 < 1440 ? pf6.G(i2 / 60, "Hours", new Object[0]) : i2 < 10080 ? pf6.G(i2 / 1440, "Days", new Object[0]) : i2 < 44640 ? pf6.G(i2 / 10080, "Weeks", new Object[0]) : i2 < 525600 ? pf6.G(i2 / 44640, "Months", new Object[0]) : pf6.G(i2 / 525600, "Years", new Object[0]);
     }
 }

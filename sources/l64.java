@@ -1,91 +1,72 @@
 // default package
 
-import j$.util.Objects;
-import java.util.Arrays;
+import java.io.Serializable;
 
-/* compiled from: r8-map-id-f62e236920763c998eb624a0ee24bec0d616b5d14d253ce5ce80e1d3a8d76c43 */
+/* compiled from: r8-map-id-a1fbd2bd6d1f506293aad2a8b3024b9d8b92e90e827b38a0958e3a1a37fff2c9 */
 /* loaded from: classes.dex */
-public final class l64 implements ej7 {
-    public static final jq4 g;
-    public static final jq4 h;
-    public final String a;
-    public final String b;
-    public final long c;
-    public final long d;
-    public final byte[] e;
-    public int f;
+public final class l64 extends z2 implements k64, Serializable {
+    public final Enum[] a;
 
-    static {
-        iq4 iq4Var = new iq4();
-        iq4Var.s = pj7.n("application/id3");
-        g = new jq4(iq4Var);
-        iq4 iq4Var2 = new iq4();
-        iq4Var2.s = pj7.n("application/x-scte35");
-        h = new jq4(iq4Var2);
+    public l64(Enum[] enumArr) {
+        enumArr.getClass();
+        this.a = enumArr;
     }
 
-    public l64(String str, String str2, long j, long j2, byte[] bArr) {
-        this.a = str;
-        this.b = str2;
-        this.c = j;
-        this.d = j2;
-        this.e = bArr;
-    }
-
-    @Override // ej7
-    public final jq4 a() {
-        String str = this.a;
-        str.getClass();
-        switch (str) {
-            case "urn:scte:scte35:2014:bin":
-                return h;
-            case "https://aomedia.org/emsg/ID3":
-            case "https://developer.apple.com/streaming/emsg-id3":
-                return g;
-            default:
-                return null;
+    @Override // z2, java.util.List, java.util.Collection
+    public final boolean contains(Object obj) {
+        if (!(obj instanceof Enum)) {
+            return false;
         }
+        Enum r3 = (Enum) obj;
+        int ordinal = r3.ordinal();
+        Enum[] enumArr = this.a;
+        enumArr.getClass();
+        return ((ordinal < 0 || ordinal >= enumArr.length) ? null : enumArr[ordinal]) == r3;
     }
 
-    @Override // ej7
-    public final byte[] c() {
-        if (a() != null) {
-            return this.e;
+    @Override // java.util.List
+    public final Object get(int i) {
+        Enum[] enumArr = this.a;
+        int length = enumArr.length;
+        if (i >= 0 && i < length) {
+            return enumArr[i];
         }
+        xt3.g(z00.h(i, length, "index: ", ", size: "));
         return null;
     }
 
-    public final boolean equals(Object obj) {
-        if (this == obj) {
-            return true;
-        }
-        if (obj == null || l64.class != obj.getClass()) {
-            return false;
-        }
-        l64 l64Var = (l64) obj;
-        return this.c == l64Var.c && this.d == l64Var.d && Objects.equals(this.a, l64Var.a) && this.b.equals(l64Var.b) && Arrays.equals(this.e, l64Var.e);
+    @Override // z2
+    public final int h() {
+        return this.a.length;
     }
 
-    public final int hashCode() {
-        int i = this.f;
-        if (i != 0) {
-            return i;
+    @Override // z2, java.util.List
+    public final int indexOf(Object obj) {
+        if (!(obj instanceof Enum)) {
+            return -1;
         }
-        String str = this.a;
-        int j = et2.j((527 + (str != null ? str.hashCode() : 0)) * 31, 31, this.b);
-        long j2 = this.c;
-        int i2 = (j + ((int) (j2 ^ (j2 >>> 32)))) * 31;
-        long j3 = this.d;
-        int hashCode = Arrays.hashCode(this.e) + ((i2 + ((int) (j3 ^ (j3 >>> 32)))) * 31);
-        this.f = hashCode;
-        return hashCode;
+        Enum r4 = (Enum) obj;
+        int ordinal = r4.ordinal();
+        Enum[] enumArr = this.a;
+        enumArr.getClass();
+        if (((ordinal < 0 || ordinal >= enumArr.length) ? null : enumArr[ordinal]) == r4) {
+            return ordinal;
+        }
+        return -1;
     }
 
-    public final String toString() {
-        return "EMSG: scheme=" + this.a + ", id=" + this.d + ", durationMs=" + this.c + ", value=" + this.b;
-    }
-
-    @Override // ej7
-    public final void b(ow6 ow6Var) {
+    @Override // z2, java.util.List
+    public final int lastIndexOf(Object obj) {
+        if (!(obj instanceof Enum)) {
+            return -1;
+        }
+        Enum r4 = (Enum) obj;
+        int ordinal = r4.ordinal();
+        Enum[] enumArr = this.a;
+        enumArr.getClass();
+        if (((ordinal < 0 || ordinal >= enumArr.length) ? null : enumArr[ordinal]) == r4) {
+            return ordinal;
+        }
+        return -1;
     }
 }

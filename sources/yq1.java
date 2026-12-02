@@ -2,79 +2,46 @@
 
 import org.telegram.ui.ActionBar.e;
 
-/* compiled from: r8-map-id-f62e236920763c998eb624a0ee24bec0d616b5d14d253ce5ce80e1d3a8d76c43 */
+/* compiled from: r8-map-id-a1fbd2bd6d1f506293aad2a8b3024b9d8b92e90e827b38a0958e3a1a37fff2c9 */
 /* loaded from: classes2.dex */
-public final class yq1 extends nl0 {
-    public final /* synthetic */ byte s;
-    public final /* synthetic */ ov1 w;
+public final /* synthetic */ class yq1 implements Runnable {
+    public final /* synthetic */ byte a;
+    public final /* synthetic */ zq1 b;
+    public final /* synthetic */ int c;
+    public final /* synthetic */ boolean d;
+    public final /* synthetic */ r99 e;
+    public final /* synthetic */ float f;
+    public final /* synthetic */ float h;
+    public final /* synthetic */ fa9 n;
 
-    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
-    public /* synthetic */ yq1(ov1 ov1Var, atb atbVar, int i, byte b) {
-        super(i, atbVar);
-        this.s = b;
-        this.w = ov1Var;
+    public /* synthetic */ yq1(zq1 zq1Var, int i, boolean z, r99 r99Var, float f, float f2, fa9 fa9Var, byte b) {
+        this.a = b;
+        this.b = zq1Var;
+        this.c = i;
+        this.d = z;
+        this.e = r99Var;
+        this.f = f;
+        this.h = f2;
+        this.n = fa9Var;
     }
 
-    @Override // nl0, ml0
-    public final int K1() {
+    @Override // java.lang.Runnable
+    public final void run() {
         int i;
-        int i2;
-        byte b = this.s;
-        ov1 ov1Var = this.w;
-        switch (b) {
+        switch (this.a) {
             case 0:
-                i = ((e) ov1Var).currentAccount;
-                if (!izd.d(i, ov1Var.Da)) {
-                    return yn2.o(ov1Var.getThemedColor(etb.Je), or7.d4);
-                }
-                mv1 mv1Var = ov1Var.Da;
-                if (mv1Var == null || mv1Var.b()) {
-                    a();
-                    return this.d;
-                }
-                a();
-                return yn2.o(this.d, or7.s3);
-            case 1:
-                return ov1Var.x.K1();
+                ol.e3(new yq1(this.b, this.c, this.d, this.e, this.f, this.h, this.n, (byte) 1), 50L);
+                break;
             default:
-                i2 = ((e) ov1Var).currentAccount;
-                if (!izd.d(i2, ov1Var.Da)) {
-                    return yn2.o(ov1Var.getThemedColor(etb.d6), or7.d4);
+                bw1 bw1Var = this.b.s;
+                gg0 L6 = bw1Var.L6(this.c, true);
+                if (this.d) {
+                    i = ((e) bw1Var).currentAccount;
+                    ba9.d(bw1Var, this.e, L6, null, this.f, this.h, this.n, i, 1);
+                    ba9.f();
+                    break;
                 }
-                mv1 mv1Var2 = ov1Var.Da;
-                if (mv1Var2 == null || mv1Var2.b()) {
-                    a();
-                    return this.d;
-                }
-                a();
-                return yn2.o(this.d, or7.s3);
-        }
-    }
-
-    @Override // nl0, ml0
-    public final int V() {
-        mv1 mv1Var;
-        switch (this.s) {
-            case 0:
-                int V = super.V();
-                if (V == 0 || (mv1Var = this.w.Da) == null || !mv1Var.b()) {
-                    return V;
-                }
-                return 385875967;
-            case 1:
-                return 0;
-            default:
-                return super.V();
-        }
-    }
-
-    @Override // nl0, ml0
-    public final int u0() {
-        switch (this.s) {
-            case 1:
-                return 0;
-            default:
-                return super.u0();
+                break;
         }
     }
 }

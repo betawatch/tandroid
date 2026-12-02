@@ -1,52 +1,30 @@
 // default package
 
-import android.view.WindowInsets;
+import android.content.Context;
+import org.telegram.messenger.Utilities;
+import org.telegram.utils.twidget.x;
 
-/* compiled from: r8-map-id-f62e236920763c998eb624a0ee24bec0d616b5d14d253ce5ce80e1d3a8d76c43 */
-/* loaded from: classes.dex */
-public class s7d extends v7d {
-    public final WindowInsets.Builder c;
+/* compiled from: r8-map-id-a1fbd2bd6d1f506293aad2a8b3024b9d8b92e90e827b38a0958e3a1a37fff2c9 */
+/* loaded from: classes3.dex */
+public final class s7d implements br4 {
+    public final /* synthetic */ Context a;
 
-    public s7d(f8d f8dVar) {
-        super(f8dVar);
-        WindowInsets g = f8dVar.g();
-        this.c = g != null ? jl1.i(g) : jl1.h();
+    public s7d(Context context) {
+        this.a = context;
     }
 
-    @Override // v7d
-    public f8d b() {
-        a();
-        f8d h = f8d.h(null, this.c.build());
-        h.a.q(this.b);
-        return h;
+    @Override // br4
+    public final void a() {
+        x xVar = x.v;
+        synchronized (xVar.a) {
+            xVar.l = false;
+        }
+        xVar.b.removeCallbacks(xVar.u);
+        xVar.b.postDelayed(xVar.u, 30000L);
     }
 
-    @Override // v7d
-    public void d(kt5 kt5Var) {
-        this.c.setMandatorySystemGestureInsets(kt5Var.d());
-    }
-
-    @Override // v7d
-    public void e(kt5 kt5Var) {
-        this.c.setStableInsets(kt5Var.d());
-    }
-
-    @Override // v7d
-    public void f(kt5 kt5Var) {
-        this.c.setSystemGestureInsets(kt5Var.d());
-    }
-
-    @Override // v7d
-    public void g(kt5 kt5Var) {
-        this.c.setSystemWindowInsets(kt5Var.d());
-    }
-
-    @Override // v7d
-    public void h(kt5 kt5Var) {
-        this.c.setTappableElementInsets(kt5Var.d());
-    }
-
-    public s7d() {
-        this.c = jl1.h();
+    @Override // br4
+    public final void b() {
+        Utilities.e.c(new yg1(this.a, (byte) 29));
     }
 }

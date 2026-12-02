@@ -1,70 +1,78 @@
 // default package
 
-import android.content.DialogInterface;
-import org.telegram.tgnet.ConnectionsManager;
+import java.util.Collections;
+import org.telegram.tgnet.TLObject;
+import org.telegram.tgnet.TLRPC;
 
-/* compiled from: r8-map-id-f62e236920763c998eb624a0ee24bec0d616b5d14d253ce5ce80e1d3a8d76c43 */
+/* compiled from: r8-map-id-a1fbd2bd6d1f506293aad2a8b3024b9d8b92e90e827b38a0958e3a1a37fff2c9 */
 /* loaded from: classes2.dex */
 public final /* synthetic */ class xka implements Runnable {
     public final /* synthetic */ byte a;
-    public final /* synthetic */ hd[] b;
-    public final /* synthetic */ int c;
+    public final /* synthetic */ uoa b;
+    public final /* synthetic */ TLRPC.TL_error c;
     public final /* synthetic */ int d;
+    public final /* synthetic */ int e;
+    public final /* synthetic */ TLObject f;
 
-    public /* synthetic */ xka(hd[] hdVarArr, int i, int i2, byte b) {
+    public /* synthetic */ xka(uoa uoaVar, TLRPC.TL_error tL_error, int i, int i2, TLObject tLObject, byte b) {
         this.a = b;
-        this.b = hdVarArr;
-        this.c = i;
-        this.d = i2;
+        this.b = uoaVar;
+        this.c = tL_error;
+        this.d = i;
+        this.e = i2;
+        this.f = tLObject;
     }
 
     @Override // java.lang.Runnable
     public final void run() {
-        byte b = this.a;
-        final int i = this.d;
-        final int i2 = this.c;
-        hd[] hdVarArr = this.b;
-        final byte b2 = 0;
-        switch (b) {
+        switch (this.a) {
             case 0:
-                hd hdVar = hdVarArr[0];
-                if (hdVar != null) {
-                    hdVar.setOnCancelListener(new DialogInterface.OnCancelListener() { // from class: zka
-                        @Override // android.content.DialogInterface.OnCancelListener
-                        public final void onCancel(DialogInterface dialogInterface) {
-                            switch (b2) {
-                                case 0:
-                                    ConnectionsManager.getInstance(i2).cancelRequest(i, true);
-                                    break;
-                                default:
-                                    ConnectionsManager.getInstance(i2).cancelRequest(i, true);
-                                    break;
-                            }
-                        }
-                    });
-                    hdVarArr[0].show();
-                    break;
-                }
+                uoa uoaVar = this.b;
+                es7.f(uoaVar.y1.getCurrentAccount()).d(new xka(uoaVar, this.c, this.d, this.e, this.f, (byte) 1));
                 break;
             default:
-                hd hdVar2 = hdVarArr[0];
-                if (hdVar2 != null) {
-                    final byte b3 = 1;
-                    hdVar2.setOnCancelListener(new DialogInterface.OnCancelListener() { // from class: zka
-                        @Override // android.content.DialogInterface.OnCancelListener
-                        public final void onCancel(DialogInterface dialogInterface) {
-                            switch (b3) {
-                                case 0:
-                                    ConnectionsManager.getInstance(i2).cancelRequest(i, true);
-                                    break;
-                                default:
-                                    ConnectionsManager.getInstance(i2).cancelRequest(i, true);
-                                    break;
+                uoa uoaVar2 = this.b;
+                joa[] joaVarArr = uoaVar2.w1;
+                if (this.c == null) {
+                    int i = this.e;
+                    joa joaVar = joaVarArr[i];
+                    if (this.d == joaVar.p) {
+                        TLRPC.TL_messages_searchResultsPositions tL_messages_searchResultsPositions = (TLRPC.TL_messages_searchResultsPositions) this.f;
+                        joaVar.e.clear();
+                        int size = tL_messages_searchResultsPositions.positions.size();
+                        int i2 = 0;
+                        for (int i3 = 0; i3 < size; i3++) {
+                            TLRPC.TL_searchResultPosition tL_searchResultPosition = tL_messages_searchResultsPositions.positions.get(i3);
+                            int i4 = tL_searchResultPosition.date;
+                            if (i4 != 0) {
+                                tna tnaVar = new tna();
+                                tnaVar.c = i4;
+                                tnaVar.d = tL_searchResultPosition.msg_id;
+                                tnaVar.b = tL_searchResultPosition.offset;
+                                tnaVar.a = pf6.e0(i4, true);
+                                joaVarArr[i].e.add(tnaVar);
                             }
                         }
-                    });
-                    hdVarArr[0].show();
-                    break;
+                        Collections.sort(joaVarArr[i].e, new pq7((byte) 29));
+                        joa joaVar2 = joaVarArr[i];
+                        joaVar2.f[0] = tL_messages_searchResultsPositions.count;
+                        joaVar2.h = true;
+                        if (!joaVar2.e.isEmpty()) {
+                            while (true) {
+                                ona[] onaVarArr = uoaVar2.n0;
+                                if (i2 < onaVarArr.length) {
+                                    ona onaVar = onaVarArr[i2];
+                                    if (onaVar.F == i) {
+                                        onaVar.b = true;
+                                        uoaVar2.D1(onaVar, true);
+                                    }
+                                    i2++;
+                                }
+                            }
+                        }
+                        uoaVar2.K.f();
+                        break;
+                    }
                 }
                 break;
         }

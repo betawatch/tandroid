@@ -1,68 +1,23 @@
 // default package
 
-import android.view.animation.Animation;
-import androidx.mediarouter.app.OverlayListView;
-import java.util.ArrayList;
-
-/* compiled from: r8-map-id-f62e236920763c998eb624a0ee24bec0d616b5d14d253ce5ce80e1d3a8d76c43 */
+/* compiled from: r8-map-id-a1fbd2bd6d1f506293aad2a8b3024b9d8b92e90e827b38a0958e3a1a37fff2c9 */
 /* loaded from: classes.dex */
-public final class ux6 implements Animation.AnimationListener {
-    public final /* synthetic */ byte a;
-    public final /* synthetic */ ey6 b;
+public interface ux6 extends vda {
+    long c(f94[] f94VarArr, boolean[] zArr, ky9[] ky9VarArr, boolean[] zArr2, long j);
 
-    public /* synthetic */ ux6(ey6 ey6Var, byte b) {
-        this.a = b;
-        this.b = ey6Var;
-    }
+    void d();
 
-    @Override // android.view.animation.Animation.AnimationListener
-    public final void onAnimationEnd(Animation animation) {
-        switch (this.a) {
-            case 0:
-                this.b.j(true);
-                break;
-        }
-    }
+    long h(long j, l4a l4aVar);
 
-    @Override // android.view.animation.Animation.AnimationListener
-    public final void onAnimationRepeat(Animation animation) {
-        byte b = this.a;
-    }
+    void j();
 
-    @Override // android.view.animation.Animation.AnimationListener
-    public final void onAnimationStart(Animation animation) {
-        switch (this.a) {
-            case 0:
-                break;
-            default:
-                ey6 ey6Var = this.b;
-                OverlayListView overlayListView = ey6Var.V;
-                ArrayList arrayList = overlayListView.a;
-                int size = arrayList.size();
-                int i = 0;
-                while (i < size) {
-                    Object obj = arrayList.get(i);
-                    i++;
-                    uy7 uy7Var = (uy7) obj;
-                    if (!uy7Var.j) {
-                        uy7Var.i = overlayListView.getDrawingTime();
-                        uy7Var.j = true;
-                    }
-                }
-                ey6Var.V.postDelayed(ey6Var.F0, ey6Var.y0);
-                break;
-        }
-    }
+    long k(long j);
 
-    private final void a(Animation animation) {
-    }
+    void l(long j);
 
-    private final void b(Animation animation) {
-    }
+    long n();
 
-    private final void c(Animation animation) {
-    }
+    void o(tx6 tx6Var, long j);
 
-    private final void d(Animation animation) {
-    }
+    s7c q();
 }

@@ -1,32 +1,33 @@
 // default package
 
-import java.util.ArrayList;
+import android.graphics.drawable.Drawable;
+import org.telegram.messenger.ImageReceiver;
 
-/* compiled from: r8-map-id-f62e236920763c998eb624a0ee24bec0d616b5d14d253ce5ce80e1d3a8d76c43 */
+/* compiled from: r8-map-id-a1fbd2bd6d1f506293aad2a8b3024b9d8b92e90e827b38a0958e3a1a37fff2c9 */
 /* loaded from: classes2.dex */
-public final /* synthetic */ class yb4 implements Runnable {
-    public final /* synthetic */ byte a;
-    public final /* synthetic */ af b;
+public final /* synthetic */ class yb4 implements lc4, ir5 {
+    public final /* synthetic */ hc4 a;
 
-    public /* synthetic */ yb4(af afVar, byte b) {
-        this.a = b;
-        this.b = afVar;
+    public /* synthetic */ yb4(hc4 hc4Var) {
+        this.a = hc4Var;
     }
 
-    @Override // java.lang.Runnable
-    public final void run() {
-        byte b = this.a;
-        af afVar = this.b;
-        switch (b) {
-            case 0:
-                ((gc4) afVar.c).a(afVar.b, -4, (ArrayList) afVar.d);
-                break;
-            case 1:
-                ((gc4) afVar.c).a(afVar.b, -3, (ArrayList) afVar.d);
-                break;
-            default:
-                ((gc4) afVar.c).a(afVar.b, -4, (ArrayList) afVar.d);
-                break;
+    @Override // ir5
+    public final void E(ImageReceiver imageReceiver, boolean z, boolean z2, boolean z3) {
+        if (!z || z2) {
+            return;
         }
+        hc4 hc4Var = this.a;
+        if (hc4Var.T >= 1.0f) {
+            hc4Var.post(new xb4(hc4Var, (byte) 1));
+        }
+    }
+
+    @Override // ir5
+    public final void w(ImageReceiver imageReceiver) {
+    }
+
+    @Override // ir5
+    public final void H(int i, Drawable drawable) {
     }
 }

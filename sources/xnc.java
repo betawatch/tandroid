@@ -1,17 +1,11 @@
 // default package
 
-import android.text.TextPaint;
+import java.util.ArrayList;
 
-/* compiled from: r8-map-id-f62e236920763c998eb624a0ee24bec0d616b5d14d253ce5ce80e1d3a8d76c43 */
-/* loaded from: classes2.dex */
+/* compiled from: r8-map-id-a1fbd2bd6d1f506293aad2a8b3024b9d8b92e90e827b38a0958e3a1a37fff2c9 */
+/* loaded from: classes3.dex */
 public final class xnc {
-    public int a;
-    public CharSequence b;
-    public int c;
-
-    public final int a(TextPaint textPaint) {
-        int ceil = (int) Math.ceil(kj5.h(this.b, textPaint));
-        this.c = ceil;
-        return Math.max(0, ceil);
-    }
+    public vnc b;
+    public final ArrayList a = new ArrayList();
+    public final wnc c = new wnc();
 }

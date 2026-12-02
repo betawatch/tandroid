@@ -1,53 +1,61 @@
 // default package
 
-/* compiled from: r8-map-id-f62e236920763c998eb624a0ee24bec0d616b5d14d253ce5ce80e1d3a8d76c43 */
+/* compiled from: r8-map-id-a1fbd2bd6d1f506293aad2a8b3024b9d8b92e90e827b38a0958e3a1a37fff2c9 */
 /* loaded from: classes.dex */
-public final class ca0 {
-    public static final ca0 f = new ca0(10485760, or7.d3, 10000, 81920, 604800000);
-    public final long a;
+public final class ca0 extends p13 {
+    public final Double a;
     public final int b;
-    public final int c;
-    public final long d;
-    public final int e;
+    public final boolean c;
+    public final int d;
+    public final long e;
+    public final long f;
 
-    public ca0(long j, int i, int i2, int i3, long j2) {
-        this.a = j;
+    public ca0(Double d, int i, boolean z, int i2, long j, long j2) {
+        this.a = d;
         this.b = i;
-        this.c = i2;
-        this.d = j2;
-        this.e = i3;
+        this.c = z;
+        this.d = i2;
+        this.e = j;
+        this.f = j2;
     }
 
     public final boolean equals(Object obj) {
         if (obj == this) {
             return true;
         }
-        if (obj instanceof ca0) {
-            ca0 ca0Var = (ca0) obj;
-            if (this.a == ca0Var.a && this.b == ca0Var.b && this.c == ca0Var.c && this.d == ca0Var.d && this.e == ca0Var.e) {
-                return true;
+        if (obj instanceof p13) {
+            p13 p13Var = (p13) obj;
+            Double d = this.a;
+            if (d != null ? d.equals(((ca0) p13Var).a) : ((ca0) p13Var).a == null) {
+                ca0 ca0Var = (ca0) p13Var;
+                if (this.b == ca0Var.b && this.c == ca0Var.c && this.d == ca0Var.d && this.e == ca0Var.e && this.f == ca0Var.f) {
+                    return true;
+                }
             }
         }
         return false;
     }
 
     public final int hashCode() {
-        long j = this.a;
-        int i = (((((((int) ((j >>> 32) ^ j)) ^ 1000003) * 1000003) ^ this.b) * 1000003) ^ this.c) * 1000003;
-        long j2 = this.d;
-        return ((i ^ ((int) ((j2 >>> 32) ^ j2))) * 1000003) ^ this.e;
+        Double d = this.a;
+        int hashCode = ((((((((d == null ? 0 : d.hashCode()) ^ 1000003) * 1000003) ^ this.b) * 1000003) ^ (this.c ? 1231 : 1237)) * 1000003) ^ this.d) * 1000003;
+        long j = this.e;
+        long j2 = this.f;
+        return ((hashCode ^ ((int) ((j >>> 32) ^ j))) * 1000003) ^ ((int) ((j2 >>> 32) ^ j2));
     }
 
     public final String toString() {
-        StringBuilder sb = new StringBuilder("EventStoreConfig{maxStorageSizeInBytes=");
+        StringBuilder sb = new StringBuilder("Device{batteryLevel=");
         sb.append(this.a);
-        sb.append(", loadBatchSize=");
+        sb.append(", batteryVelocity=");
         sb.append(this.b);
-        sb.append(", criticalSectionEnterTimeoutMs=");
+        sb.append(", proximityOn=");
         sb.append(this.c);
-        sb.append(", eventCleanUpAge=");
+        sb.append(", orientation=");
         sb.append(this.d);
-        sb.append(", maxBlobByteSizePerRow=");
-        return nm9.k(sb, this.e, "}");
+        sb.append(", ramUsed=");
+        sb.append(this.e);
+        sb.append(", diskUsed=");
+        return ny6.p(sb, this.f, "}");
     }
 }

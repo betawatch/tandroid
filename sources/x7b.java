@@ -1,40 +1,26 @@
 // default package
 
-import android.graphics.drawable.BitmapDrawable;
-import android.graphics.drawable.Drawable;
-import android.widget.ImageView;
-import org.telegram.messenger.ImageReceiver;
+import com.google.android.gms.common.api.Status;
+import com.google.android.gms.common.api.internal.BasePendingResult;
 
-/* compiled from: r8-map-id-f62e236920763c998eb624a0ee24bec0d616b5d14d253ce5ce80e1d3a8d76c43 */
-/* loaded from: classes2.dex */
-public final class x7b extends ImageReceiver {
-    public final /* synthetic */ atb K1;
-    public final /* synthetic */ y7b L1;
+/* compiled from: r8-map-id-a1fbd2bd6d1f506293aad2a8b3024b9d8b92e90e827b38a0958e3a1a37fff2c9 */
+/* loaded from: classes.dex */
+public final class x7b extends BasePendingResult {
+    public final /* synthetic */ byte o;
 
     /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
-    public x7b(y7b y7bVar, atb atbVar) {
-        super(null);
-        this.L1 = y7bVar;
-        this.K1 = atbVar;
+    public /* synthetic */ x7b(gdd gddVar, byte b) {
+        super(gddVar);
+        this.o = b;
     }
 
-    @Override // org.telegram.messenger.ImageReceiver
-    public final boolean h0(Drawable drawable, String str, int i, boolean z, int i2) {
-        y7b y7bVar = this.L1;
-        ImageView imageView = y7bVar.K;
-        if ((drawable instanceof BitmapDrawable) && y7bVar.L == 0) {
-            int J0 = gl.J0(((BitmapDrawable) drawable).getBitmap());
-            y7bVar.L = J0;
-            if (J0 == -1 || J0 == 0) {
-                int i3 = etb.q5;
-                atb atbVar = this.K1;
-                y7bVar.L = etb.v0(i3, atbVar);
-                cub.B(imageView, etb.b0(gl.M(12.0f), y7bVar.L), cub.M(i3), atbVar);
-            } else {
-                imageView.setBackground(etb.b0(gl.M(12.0f), y7bVar.L));
-            }
-            invalidate();
+    @Override // com.google.android.gms.common.api.internal.BasePendingResult
+    public final /* synthetic */ tj9 d(Status status) {
+        switch (this.o) {
+            case 0:
+                return status;
+            default:
+                return new iod(status, (byte) 0);
         }
-        return super.h0(drawable, str, i, z, i2);
     }
 }

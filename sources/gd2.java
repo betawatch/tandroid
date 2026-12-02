@@ -1,109 +1,93 @@
 // default package
 
-import android.content.Context;
-import android.graphics.Canvas;
-import android.graphics.Paint;
-import android.graphics.drawable.Drawable;
-import android.view.MotionEvent;
-import android.view.View;
-import java.util.HashSet;
+import android.graphics.RectF;
+import android.text.SpannableStringBuilder;
+import android.text.StaticLayout;
+import android.text.TextPaint;
+import org.telegram.messenger.ImageReceiver;
+import org.telegram.tgnet.TLObject;
+import org.telegram.tgnet.TLRPC;
 
-/* compiled from: r8-map-id-f62e236920763c998eb624a0ee24bec0d616b5d14d253ce5ce80e1d3a8d76c43 */
+/* compiled from: r8-map-id-a1fbd2bd6d1f506293aad2a8b3024b9d8b92e90e827b38a0958e3a1a37fff2c9 */
 /* loaded from: classes2.dex */
-public final class gd2 extends View implements xsb {
-    public final kfc a;
-    public final atb b;
-    public int c;
-    public int d;
-    public sc2 e;
-    public float f;
-    public int h;
+public final class gd2 {
+    public final boolean a;
+    public final ImageReceiver b;
+    public final oc0 c;
+    public final RectF d;
+    public final t51 e;
+    public StaticLayout f;
+    public StaticLayout g;
+    public StaticLayout h;
+    public boolean i;
+    public int j;
+    public eg0 k;
+    public int l;
+    public ve6 m;
+    public boolean n;
+    public final float[] o;
 
-    public gd2(Context context, atb atbVar) {
-        super(context);
-        this.b = atbVar;
-        kfc kfcVar = new kfc();
-        this.a = kfcVar;
-        kfcVar.setCallback(this);
-        kfcVar.n = ue6.M0(2131743469, null);
-        kfcVar.o = ue6.M0(2131743470, null);
-        kfcVar.p = ue6.M0(2131743468, null);
-        kfcVar.j = new no1(this, (byte) 29);
+    public gd2(ld2 ld2Var, boolean z) {
+        ImageReceiver imageReceiver = new ImageReceiver(ld2Var);
+        this.b = imageReceiver;
+        this.c = new oc0((stb) null);
+        this.d = new RectF();
+        this.e = new t51(ld2Var);
+        this.o = new float[8];
+        this.a = z;
+        imageReceiver.q0(ol.M(16.0f) / 2);
+        if (ld2Var.O0) {
+            imageReceiver.I();
+        }
     }
 
-    public final void a(Canvas canvas) {
-        atb atbVar = this.b;
-        if (atbVar != null) {
-            atbVar.c(0.0f, this.f, getMeasuredWidth(), this.h);
+    public final void a(String str, TLObject tLObject, CharSequence charSequence, TextPaint textPaint, CharSequence charSequence2, int i) {
+        TLRPC.ChatPhoto chatPhoto;
+        TLRPC.UserProfilePhoto userProfilePhoto;
+        int M = i - ol.M(22.0f);
+        this.j = ol.M(16.0f);
+        StaticLayout X2 = ld2.X2(M, ld2.Nd, str);
+        this.f = X2;
+        if (X2 != null) {
+            int M2 = ol.M(4.0f) + ld2.N1(X2);
+            M -= M2;
+            this.j = dn9.w(6.0f, M2, this.j);
+        }
+        int i2 = 0;
+        boolean z = tLObject != null && (!(tLObject instanceof TLRPC.User) ? !(tLObject instanceof TLRPC.Chat) || (chatPhoto = ((TLRPC.Chat) tLObject).photo) == null || chatPhoto.photo_small == null : (userProfilePhoto = ((TLRPC.User) tLObject).photo) == null || userProfilePhoto.photo_small == null);
+        this.i = z;
+        ImageReceiver imageReceiver = this.b;
+        if (z) {
+            oc0 oc0Var = this.c;
+            oc0Var.o(tLObject);
+            imageReceiver.U(tLObject, oc0Var, null);
+            M -= ol.M(21.0f);
+            this.j = dn9.w(21.0f, this.f == null ? ol.M(6.0f) : 0, this.j);
         } else {
-            etb.q(0.0f, this.f, getMeasuredWidth(), this.h);
+            imageReceiver.f();
         }
-        float M = gl.M(18.0f);
-        float M2 = gl.M(6.0f);
-        float M3 = gl.M(18.0f) + this.c;
-        float M4 = gl.M(6.0f) + this.d;
-        float M5 = gl.M(18.0f);
-        float M6 = gl.M(18.0f);
-        Paint e = atbVar != null ? atbVar.e("paintChatActionBackground") : null;
-        if (e == null) {
-            e = etb.T0("paintChatActionBackground");
+        SpannableStringBuilder P3 = ld2.P3(charSequence2);
+        int i3 = i / 2;
+        StaticLayout X22 = ld2.X2(M - (P3 == null ? 0 : ol.M(4.0f) + Math.min(i3, (int) Math.ceil(ld2.Od.measureText(P3, 0, P3.length())))), textPaint, charSequence);
+        this.g = X22;
+        if (X22 != null) {
+            int M3 = ol.M(4.0f) + ld2.N1(X22);
+            M -= M3;
+            this.j = ((this.f != null || this.i) ? 0 : ol.M(6.0f)) + M3 + this.j;
         }
-        canvas.drawRoundRect(M, M2, M3, M4, M5, M6, e);
-        if (atbVar != null ? atbVar.h() : etb.b1()) {
-            canvas.drawRoundRect(gl.M(18.0f), gl.M(6.0f), gl.M(18.0f) + this.c, gl.M(6.0f) + this.d, gl.M(18.0f), gl.M(18.0f), etb.h2);
+        StaticLayout X23 = M > ol.M(24.0f) ? ld2.X2(Math.min(i3, M), ld2.Od, P3) : null;
+        this.h = X23;
+        if (X23 == null) {
+            if (this.g == null && this.f == null) {
+                return;
+            }
+            this.j -= ol.M(4.0f);
+            return;
         }
-    }
-
-    public final void b(float f, int i) {
-        this.f = f;
-        this.h = i;
-    }
-
-    @Override // android.view.View
-    public final void onDraw(Canvas canvas) {
-        int M = gl.M(18.0f);
-        int M2 = gl.M(6.0f);
-        int M3 = gl.M(18.0f) + this.c;
-        int M4 = gl.M(6.0f) + this.d;
-        kfc kfcVar = this.a;
-        kfcVar.setBounds(M, M2, M3, M4);
-        kfcVar.draw(canvas);
-    }
-
-    @Override // android.view.View
-    public final void onMeasure(int i, int i2) {
-        int size = View.MeasureSpec.getSize(i);
-        int M = size - gl.M(36.0f);
-        this.c = M;
-        int a = this.a.a(M);
-        this.d = a;
-        setMeasuredDimension(size, gl.M(12.0f) + a);
-    }
-
-    @Override // android.view.View
-    public final boolean onTouchEvent(MotionEvent motionEvent) {
-        return this.a.i.a(this, motionEvent);
-    }
-
-    public void setDelegate(sc2 sc2Var) {
-        this.e = sc2Var;
-    }
-
-    @Override // xsb
-    public final void updateColors() {
-        this.a.b();
-    }
-
-    @Override // android.view.View
-    public final boolean verifyDrawable(Drawable drawable) {
-        return super.verifyDrawable(drawable) || drawable == this.a;
-    }
-
-    @Override // xsb
-    public final void addColorKeys(HashSet hashSet) {
-    }
-
-    @Override // android.view.View
-    public final void onLayout(boolean z, int i, int i2, int i3, int i4) {
+        int i4 = this.j;
+        if (this.f == null && !this.i && this.g == null) {
+            i2 = ol.M(6.0f);
+        }
+        this.j = ld2.N1(this.h) + i2 + i4;
     }
 }

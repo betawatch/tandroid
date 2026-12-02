@@ -1,21 +1,17 @@
 // default package
 
-/* compiled from: r8-map-id-f62e236920763c998eb624a0ee24bec0d616b5d14d253ce5ce80e1d3a8d76c43 */
+/* compiled from: r8-map-id-a1fbd2bd6d1f506293aad2a8b3024b9d8b92e90e827b38a0958e3a1a37fff2c9 */
 /* loaded from: classes.dex */
-public final class qxb extends wq4 {
-    public final iw6 f;
+public final class qxb {
+    public long a;
+    public final long b;
 
-    public qxb(exb exbVar, iw6 iw6Var) {
-        super(exbVar);
-        this.f = iw6Var;
+    public qxb(long j, long j2) {
+        this.a = j;
+        this.b = j2;
     }
 
-    @Override // wq4, exb
-    public final dxb m(int i, dxb dxbVar, long j) {
-        super.m(i, dxbVar, j);
-        iw6 iw6Var = this.f;
-        dxbVar.b = iw6Var;
-        dw6 dw6Var = iw6Var.b;
-        return dxbVar;
+    public final String toString() {
+        return "Entry{count=" + this.a + ", delta=" + this.b + '}';
     }
 }

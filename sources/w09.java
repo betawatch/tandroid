@@ -1,46 +1,33 @@
 // default package
 
-import org.telegram.tgnet.TLObject;
+import org.telegram.tgnet.tl.TL_wallet;
+import org.telegram.ui.ActionBar.e;
 
-/* compiled from: r8-map-id-f62e236920763c998eb624a0ee24bec0d616b5d14d253ce5ce80e1d3a8d76c43 */
-/* loaded from: classes.dex */
-public final class w09 implements x27 {
-    public final l83 a;
-    public final s38 b;
-    public final u07 c;
-    public final rcf d;
-    public final int e;
+/* compiled from: r8-map-id-a1fbd2bd6d1f506293aad2a8b3024b9d8b92e90e827b38a0958e3a1a37fff2c9 */
+/* loaded from: classes3.dex */
+public final /* synthetic */ class w09 implements Runnable {
+    public final /* synthetic */ byte a;
+    public final /* synthetic */ e b;
+    public final /* synthetic */ TL_wallet.card c;
 
-    public w09(l83 l83Var, jc3 jc3Var) {
-        s38 s38Var = new s38(jc3Var, (byte) 21);
-        u07 u07Var = new u07();
-        rcf rcfVar = new rcf((byte) 17);
-        this.a = l83Var;
-        this.b = s38Var;
-        this.c = u07Var;
-        this.d = rcfVar;
-        this.e = TLObject.FLAG_20;
+    public /* synthetic */ w09(e eVar, TL_wallet.card cardVar, byte b) {
+        this.a = b;
+        this.b = eVar;
+        this.c = cardVar;
     }
 
-    @Override // x27
-    /* renamed from: e, reason: merged with bridge method [inline-methods] */
-    public final x09 d(iw6 iw6Var) {
-        iw6Var.b.getClass();
-        return new x09(iw6Var, this.a, this.b, this.c.H(iw6Var), this.d, this.e, null);
-    }
-
-    @Override // x27
-    public final x27 a() {
-        return this;
-    }
-
-    @Override // x27
-    public final x27 b() {
-        return this;
-    }
-
-    @Override // x27
-    public final x27 c(mof mofVar) {
-        return this;
+    @Override // java.lang.Runnable
+    public final void run() {
+        byte b = this.a;
+        TL_wallet.card cardVar = this.c;
+        e eVar = this.b;
+        switch (b) {
+            case 0:
+                eVar.presentFragment(new k0d(eVar.getCurrentAccount(), cardVar.address));
+                break;
+            default:
+                eVar.presentFragment(new k0d(eVar.getCurrentAccount(), cardVar.address));
+                break;
+        }
     }
 }

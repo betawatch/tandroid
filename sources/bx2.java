@@ -1,16 +1,43 @@
 // default package
 
-import android.net.Uri;
-import android.os.Bundle;
+import java.util.HashMap;
+import org.telegram.messenger.Utilities;
 
-/* compiled from: r8-map-id-f62e236920763c998eb624a0ee24bec0d616b5d14d253ce5ce80e1d3a8d76c43 */
-/* loaded from: classes2.dex */
-public interface bx2 {
-    fx2 build();
+/* compiled from: r8-map-id-a1fbd2bd6d1f506293aad2a8b3024b9d8b92e90e827b38a0958e3a1a37fff2c9 */
+/* loaded from: classes.dex */
+public final /* synthetic */ class bx2 implements Runnable {
+    public final /* synthetic */ byte a;
+    public final /* synthetic */ ix2 b;
+    public final /* synthetic */ HashMap c;
+    public final /* synthetic */ HashMap d;
 
-    void c(Uri uri);
+    public /* synthetic */ bx2(ix2 ix2Var, HashMap hashMap, HashMap hashMap2, byte b) {
+        this.a = b;
+        this.b = ix2Var;
+        this.c = hashMap;
+        this.d = hashMap2;
+    }
 
-    void d(int i);
-
-    void setExtras(Bundle bundle);
+    @Override // java.lang.Runnable
+    public final void run() {
+        switch (this.a) {
+            case 0:
+                ix2 ix2Var = this.b;
+                Utilities.e.c(new bx2(ix2Var, this.c, this.d, (byte) 1));
+                if (!ix2Var.e) {
+                    ix2Var.e = true;
+                    pj7 messagesStorage = ix2Var.getMessagesStorage();
+                    messagesStorage.a.c(new pi7(messagesStorage, false, (byte) 0));
+                    break;
+                }
+                break;
+            default:
+                ix2 ix2Var2 = this.b;
+                HashMap hashMap = this.c;
+                HashMap hashMap2 = this.d;
+                ix2Var2.l0 = hashMap;
+                ix2Var2.m0 = hashMap2;
+                break;
+        }
+    }
 }

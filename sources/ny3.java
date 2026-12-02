@@ -1,36 +1,17 @@
 // default package
 
-import java.util.ArrayList;
-import java.util.List;
+import android.view.View;
+import android.widget.FrameLayout;
+import org.telegram.tgnet.TLObject;
 
-/* compiled from: r8-map-id-f62e236920763c998eb624a0ee24bec0d616b5d14d253ce5ce80e1d3a8d76c43 */
-/* loaded from: classes.dex */
-public final class ny3 implements Runnable {
-    public final ArrayList a;
-    public final byte b;
+/* compiled from: r8-map-id-a1fbd2bd6d1f506293aad2a8b3024b9d8b92e90e827b38a0958e3a1a37fff2c9 */
+/* loaded from: classes2.dex */
+public final class ny3 extends FrameLayout {
+    public af0 a;
+    public int b;
 
-    /* JADX WARN: Multi-variable type inference failed */
-    public ny3(List list, int i, Throwable th) {
-        c2f.a(list, "initCallbacks cannot be null");
-        this.a = new ArrayList(list);
-        this.b = i;
-    }
-
-    @Override // java.lang.Runnable
-    public final void run() {
-        ArrayList arrayList = this.a;
-        int size = arrayList.size();
-        int i = 0;
-        if (this.b != 1) {
-            while (i < size) {
-                ((my3) arrayList.get(i)).getClass();
-                i++;
-            }
-        } else {
-            while (i < size) {
-                ((my3) arrayList.get(i)).a();
-                i++;
-            }
-        }
+    @Override // android.widget.FrameLayout, android.view.View
+    public final void onMeasure(int i, int i2) {
+        super.onMeasure(View.MeasureSpec.makeMeasureSpec(View.MeasureSpec.getSize(i), TLObject.FLAG_30), View.MeasureSpec.makeMeasureSpec((int) Math.max(ol.M(170.0f), (ol.q.y * 0.34999996f) - ol.M(142.0f)), TLObject.FLAG_30));
     }
 }

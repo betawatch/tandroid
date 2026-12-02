@@ -1,51 +1,67 @@
 // default package
 
-import java.util.UUID;
+import android.content.Context;
+import android.text.InputFilter;
+import android.view.View;
+import android.widget.LinearLayout;
+import android.widget.TextView;
+import org.telegram.tgnet.TLObject;
 
-/* compiled from: r8-map-id-f62e236920763c998eb624a0ee24bec0d616b5d14d253ce5ce80e1d3a8d76c43 */
-/* loaded from: classes.dex */
-public final class a64 implements qs3 {
-    public final ps3 a;
+/* compiled from: r8-map-id-a1fbd2bd6d1f506293aad2a8b3024b9d8b92e90e827b38a0958e3a1a37fff2c9 */
+/* loaded from: classes2.dex */
+public final class a64 extends LinearLayout {
+    public final zv3 a;
+    public final TextView b;
+    public z54 c;
 
-    public a64(ps3 ps3Var) {
-        this.a = ps3Var;
+    public a64(Context context, stb stbVar) {
+        super(context);
+        setOrientation(0);
+        zv3 zv3Var = new zv3(context, stbVar);
+        this.a = zv3Var;
+        zv3Var.setLines(1);
+        zv3Var.setSingleLine(true);
+        InputFilter[] inputFilterArr = {new y54(this)};
+        zv3Var.setInputType(TLObject.FLAG_14);
+        zv3Var.setFilters(inputFilterArr);
+        zv3Var.setTextSize(1, 16.0f);
+        vub.X(zv3Var, xtb.Le, stbVar);
+        vub.G(zv3Var, xtb.Yc, stbVar);
+        vub.C(zv3Var, xtb.lg, stbVar);
+        int i = xtb.Me;
+        vub.l(zv3Var, 34, i, stbVar);
+        vub.D(zv3Var, i, stbVar);
+        vub.l(zv3Var, 30, xtb.Ne, stbVar);
+        vub.l(zv3Var, 36, xtb.mg, stbVar);
+        zv3Var.setBackground(null);
+        zv3Var.setHint(pf6.M0(2131753462, null));
+        zv3Var.addTextChangedListener(new b7(this, (byte) 22));
+        zv3Var.setImeOptions(6);
+        TextView textView = new TextView(context);
+        this.b = textView;
+        textView.setTextSize(1, 16.0f);
+        vub.X(textView, xtb.j5, stbVar);
+        if (!pf6.a0) {
+            addView(textView, tye.t(-2, -2, 16, 20, 0, 0, 0));
+            addView(zv3Var, tye.t(-1, -2, 16, 36, 0, 20, 0));
+        } else {
+            LinearLayout.LayoutParams t = tye.t(-1, -2, 16, 20, 0, 36, 0);
+            t.weight = 1.0f;
+            addView(zv3Var, t);
+            addView(textView, tye.t(-2, -2, 16, 0, 0, 20, 0));
+        }
     }
 
-    @Override // qs3
-    public final UUID a() {
-        return a61.b;
+    @Override // android.widget.LinearLayout, android.view.View
+    public final void onMeasure(int i, int i2) {
+        super.onMeasure(View.MeasureSpec.makeMeasureSpec(View.MeasureSpec.getSize(i), TLObject.FLAG_30), View.MeasureSpec.makeMeasureSpec(ol.M(50.0f), TLObject.FLAG_30));
     }
 
-    @Override // qs3
-    public final boolean b() {
-        return false;
+    public void setAfterTextChangedListener(z54 z54Var) {
+        this.c = z54Var;
     }
 
-    @Override // qs3
-    public final int e() {
-        return 1;
-    }
-
-    @Override // qs3
-    public final boolean f(String str) {
-        return false;
-    }
-
-    @Override // qs3
-    public final ps3 g() {
-        return this.a;
-    }
-
-    @Override // qs3
-    public final mt4 h() {
-        return null;
-    }
-
-    @Override // qs3
-    public final void c(ts3 ts3Var) {
-    }
-
-    @Override // qs3
-    public final void d(ts3 ts3Var) {
+    public void setCount(int i) {
+        this.b.setText(String.valueOf(i));
     }
 }

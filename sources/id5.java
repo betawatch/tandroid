@@ -1,51 +1,69 @@
 // default package
 
-import android.animation.Animator;
-import android.animation.AnimatorListenerAdapter;
+import android.animation.ValueAnimator;
+import android.graphics.LinearGradient;
+import android.graphics.PorterDuff;
+import android.graphics.PorterDuffColorFilter;
+import android.graphics.Shader;
+import android.view.View;
 
-/* compiled from: r8-map-id-f62e236920763c998eb624a0ee24bec0d616b5d14d253ce5ce80e1d3a8d76c43 */
+/* compiled from: r8-map-id-a1fbd2bd6d1f506293aad2a8b3024b9d8b92e90e827b38a0958e3a1a37fff2c9 */
 /* loaded from: classes2.dex */
-public final class id5 extends AnimatorListenerAdapter {
+public final /* synthetic */ class id5 implements ValueAnimator.AnimatorUpdateListener {
     public final /* synthetic */ byte a;
-    public final /* synthetic */ kd5 b;
+    public final /* synthetic */ int b;
+    public final /* synthetic */ int c;
+    public final /* synthetic */ int d;
+    public final /* synthetic */ int e;
+    public final /* synthetic */ View f;
 
-    public /* synthetic */ id5(kd5 kd5Var, byte b) {
+    public /* synthetic */ id5(View view, int i, int i2, int i3, int i4, byte b) {
         this.a = b;
-        this.b = kd5Var;
+        this.f = view;
+        this.b = i;
+        this.c = i2;
+        this.d = i3;
+        this.e = i4;
     }
 
-    @Override // android.animation.AnimatorListenerAdapter, android.animation.Animator.AnimatorListener
-    public final void onAnimationEnd(Animator animator) {
+    @Override // android.animation.ValueAnimator.AnimatorUpdateListener
+    public final void onAnimationUpdate(ValueAnimator valueAnimator) {
         byte b = this.a;
-        kd5 kd5Var = this.b;
+        int i = this.e;
+        int i2 = this.d;
+        int i3 = this.c;
+        int i4 = this.b;
+        View view = this.f;
         switch (b) {
             case 0:
-                kd5Var.F = false;
-                kd5Var.invalidate();
+                jd5 jd5Var = (jd5) view;
+                jd5Var.M = lo2.f(((Float) valueAnimator.getAnimatedValue()).floatValue(), i4, i3);
+                jd5Var.N = lo2.f(((Float) valueAnimator.getAnimatedValue()).floatValue(), i2, i);
+                jd5Var.G.setColorFilter(new PorterDuffColorFilter(jd5Var.M, PorterDuff.Mode.MULTIPLY));
+                jd5Var.F.setColor(jd5Var.M);
+                jd5Var.r.setColor(jd5Var.N);
+                jd5Var.K.d(lo2.o(jd5Var.N, 38));
+                jd5Var.invalidate();
                 break;
             case 1:
-                jd5 jd5Var = kd5Var.b0;
-                float f = kd5Var.W ? 0.0f : 1.0f;
-                kd5Var.a0 = f;
-                jd5Var.setAlpha(f);
-                jd5Var.setVisibility(kd5Var.W ? 8 : 0);
-                kd5Var.a.invalidate();
-                break;
-            case 2:
-                super.onAnimationEnd(animator);
-                kd5Var.H0 = null;
-                gd5 gd5Var = kd5Var.a;
-                gd5Var.setRotationY(0.0f);
-                if (!kd5Var.I0) {
-                    gd5Var.d.a();
+                fe5 fe5Var = (fe5) view;
+                float floatValue = ((Float) valueAnimator.getAnimatedValue()).floatValue();
+                fe5Var.B0 = lo2.f(floatValue, i4, i3);
+                int f = lo2.f(floatValue, i2, i);
+                fe5Var.D0 = f;
+                fe5Var.T.setColor(f);
+                if (fe5Var.S > 0.0f) {
+                    fe5Var.invalidate();
                     break;
                 }
                 break;
-            case 3:
-                kd5Var.F = false;
-                break;
             default:
-                kd5Var.F = false;
+                t5b t5bVar = (t5b) view;
+                float floatValue2 = ((Float) valueAnimator.getAnimatedValue()).floatValue();
+                t5bVar.r = lo2.f(floatValue2, i4, i3);
+                t5bVar.s = lo2.f(floatValue2, i2, i);
+                t5bVar.E = new LinearGradient(0.0f, 0.0f, 255.0f, 0.0f, new int[]{t5bVar.r, t5bVar.s}, new float[]{0.0f, 1.0f}, Shader.TileMode.CLAMP);
+                t5bVar.invalidate();
                 break;
         }
     }

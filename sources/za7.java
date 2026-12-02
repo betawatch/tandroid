@@ -1,102 +1,85 @@
 // default package
 
-import java.util.ArrayList;
-import org.telegram.tgnet.TLRPC;
+import android.content.Context;
+import android.view.View;
+import androidx.recyclerview.widget.RecyclerView;
+import org.telegram.tgnet.ConnectionsManager;
+import org.telegram.tgnet.tl.TL_stats;
+import org.telegram.ui.ActionBar.e;
 
-/* compiled from: r8-map-id-f62e236920763c998eb624a0ee24bec0d616b5d14d253ce5ce80e1d3a8d76c43 */
-/* loaded from: classes.dex */
-public final /* synthetic */ class za7 implements Runnable {
-    public final /* synthetic */ byte a;
-    public final /* synthetic */ fg7 b;
-    public final /* synthetic */ ArrayList c;
-    public final /* synthetic */ long d;
+/* compiled from: r8-map-id-a1fbd2bd6d1f506293aad2a8b3024b9d8b92e90e827b38a0958e3a1a37fff2c9 */
+/* loaded from: classes2.dex */
+public final class za7 extends z6b {
+    public final /* synthetic */ ab7 w;
 
-    public /* synthetic */ za7(fg7 fg7Var, long j, ArrayList arrayList, byte b) {
-        this.a = b;
-        this.b = fg7Var;
-        this.d = j;
-        this.c = arrayList;
+    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
+    public za7(ab7 ab7Var, Context context, int i, lg0 lg0Var, stb stbVar) {
+        super(context, i, lg0Var, stbVar);
+        this.w = ab7Var;
     }
 
-    @Override // java.lang.Runnable
-    public final void run() {
-        byte b = this.a;
-        long j = this.d;
-        ArrayList arrayList = this.c;
-        fg7 fg7Var = this.b;
-        switch (b) {
-            case 0:
-                vi7 messagesStorage = fg7Var.getMessagesStorage();
-                long j2 = this.d;
-                ArrayList arrayList2 = this.c;
-                fg7Var.getMessagesStorage().T1(j2, -j2, arrayList2, messagesStorage.P0(j2, arrayList2, false, true, 0, 0));
-                break;
-            case 1:
-                fg7Var.getNotificationCenter().k(7, arrayList, Long.valueOf(j), Boolean.FALSE);
-                if (j == 0) {
-                    int size = arrayList.size();
-                    for (int i = 0; i < size; i++) {
-                        z77 z77Var = (z77) fg7Var.V.get(((Integer) arrayList.get(i)).intValue());
-                        if (z77Var != null) {
-                            z77Var.Z = true;
-                        }
-                    }
-                    break;
-                } else {
-                    ArrayList arrayList3 = (ArrayList) fg7Var.S.f(-j);
-                    if (arrayList3 != null) {
-                        for (int i2 = 0; i2 < arrayList3.size(); i2++) {
-                            z77 z77Var2 = (z77) arrayList3.get(i2);
-                            int size2 = arrayList.size();
-                            int i3 = 0;
-                            while (true) {
-                                if (i3 >= size2) {
-                                    break;
-                                } else if (z77Var2.e1() == ((Integer) arrayList.get(i3)).intValue()) {
-                                    z77Var2.Z = true;
-                                } else {
-                                    i3++;
-                                }
-                            }
-                        }
-                        break;
-                    }
+    @Override // z6b
+    public final void c() {
+        int i;
+        int i2;
+        int i3;
+        cb7 cb7Var = this.w.d;
+        if (this.r.c <= 0) {
+            performClick();
+            mg0 mg0Var = this.b;
+            if (mg0Var.u0.H) {
+                long selectedDate = mg0Var.getSelectedDate();
+                b7b b7bVar = this.r;
+                if (this.s == 4) {
+                    b7bVar.e = new awa(b7bVar.d, selectedDate);
+                    g(false);
+                    return;
                 }
-                break;
-            case 2:
-                if (arrayList != null) {
-                    fg7Var.getClass();
-                    for (int i4 = 0; i4 < arrayList.size(); i4++) {
-                        TLRPC.TL_forumTopic tL_forumTopic = (TLRPC.TL_forumTopic) arrayList.get(i4);
-                        fg7 messagesController = fg7Var.getMessagesController();
-                        int i5 = tL_forumTopic.top_message;
-                        TLRPC.Message message = tL_forumTopic.topMessage;
-                        int i6 = message != null ? message.date : 0;
-                        long j3 = this.d;
-                        messagesController.r3(j3, i5, 0, i6, false, fg7Var.B2(j3) ? bh3.n(tL_forumTopic.from_id) : tL_forumTopic.id, 0, true, 0);
-                        fg7Var.getMessagesStorage().f2(tL_forumTopic.top_message, 0, -j3, fg7Var.B2(j3) ? bh3.n(tL_forumTopic.from_id) : tL_forumTopic.id);
-                    }
+                if (b7bVar.g == null) {
+                    return;
                 }
-                fg7Var.getMessagesStorage().a.c(new ae7(fg7Var, (byte) 2));
-                break;
-            case 3:
-                fg7Var.z5(0, -j, arrayList);
-                fg7Var.getNotificationCenter().k(3, new Object[0]);
-                break;
-            case 4:
-                gl.d3(new za7(this.b, this.d, this.c, (byte) 5));
-                break;
-            default:
-                fg7Var.z5(0, j, arrayList);
-                fg7Var.getNotificationCenter().k(3, new Object[0]);
-                break;
+                f();
+                String str = this.r.g + "_" + selectedDate;
+                pl1 pl1Var = (pl1) cb7Var.w.i(str);
+                if (pl1Var != null) {
+                    this.r.e = pl1Var;
+                    g(false);
+                    return;
+                }
+                TL_stats.TL_loadAsyncGraph tL_loadAsyncGraph = new TL_stats.TL_loadAsyncGraph();
+                tL_loadAsyncGraph.token = this.r.g;
+                if (selectedDate != 0) {
+                    tL_loadAsyncGraph.x = selectedDate;
+                    tL_loadAsyncGraph.flags |= 1;
+                }
+                o7b o7bVar = new o7b();
+                cb7Var.x = o7bVar;
+                cb7Var.f.getClass();
+                o7bVar.a = RecyclerView.S(this);
+                mg0Var.u0.d(true, false);
+                i = ((e) cb7Var).currentAccount;
+                int sendRequest = ConnectionsManager.getInstance(i).sendRequest(tL_loadAsyncGraph, new fa5(this, str, o7bVar, (byte) 15), null, null, 0, cb7Var.a.stats_dc, 1, true);
+                i2 = ((e) cb7Var).currentAccount;
+                ConnectionsManager connectionsManager = ConnectionsManager.getInstance(i2);
+                i3 = ((e) cb7Var).classGuid;
+                connectionsManager.bindRequestToGuid(sendRequest, i3);
+            }
         }
     }
 
-    public /* synthetic */ za7(fg7 fg7Var, ArrayList arrayList, long j, byte b) {
-        this.a = b;
-        this.b = fg7Var;
-        this.c = arrayList;
-        this.d = j;
+    @Override // z6b
+    public final void f() {
+        cb7 cb7Var = this.w.d;
+        o7b o7bVar = cb7Var.x;
+        if (o7bVar != null) {
+            o7bVar.b = true;
+        }
+        int childCount = cb7Var.f.getChildCount();
+        for (int i = 0; i < childCount; i++) {
+            View childAt = cb7Var.f.getChildAt(i);
+            if (childAt instanceof z6b) {
+                ((z6b) childAt).b.u0.d(false, true);
+            }
+        }
     }
 }

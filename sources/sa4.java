@@ -1,79 +1,74 @@
 // default package
 
-import android.content.Context;
-import android.graphics.Bitmap;
-import android.graphics.Canvas;
-import android.graphics.LinearGradient;
-import android.graphics.Paint;
-import android.graphics.Shader;
-import android.util.SparseIntArray;
-import java.util.ArrayList;
-import java.util.Collections;
-import org.telegram.messenger.beta.R;
+import android.animation.Animator;
+import android.animation.AnimatorListenerAdapter;
 
-/* compiled from: r8-map-id-f62e236920763c998eb624a0ee24bec0d616b5d14d253ce5ce80e1d3a8d76c43 */
+/* compiled from: r8-map-id-a1fbd2bd6d1f506293aad2a8b3024b9d8b92e90e827b38a0958e3a1a37fff2c9 */
 /* loaded from: classes2.dex */
-public final class sa4 extends wg0 {
-    public final ArrayList d;
-    public final Bitmap e;
-    public final boolean f;
+public final class sa4 extends AnimatorListenerAdapter {
+    public final /* synthetic */ byte a;
+    public final /* synthetic */ float b;
+    public final /* synthetic */ float c;
+    public final /* synthetic */ Object d;
 
-    /* JADX WARN: Multi-variable type inference failed */
-    /* JADX WARN: Removed duplicated region for block: B:6:0x01dd  */
-    /*
-        Code decompiled incorrectly, please refer to instructions dump.
-    */
-    public sa4(int i, atb atbVar, Context context) {
-        super(context, atbVar);
-        SparseIntArray sparseIntArray;
-        ArrayList arrayList = new ArrayList();
-        this.d = arrayList;
-        this.f = i;
-        ArrayList arrayList2 = new ArrayList();
-        fg7 s1 = fg7.s1(dgc.t0);
-        if (i == 0) {
-            arrayList2.add(new qa4(R.drawable.msg_stories_order, 20, ue6.M0(2131746655, null), ue6.M0(2131746654, null)));
-            arrayList2.add(new qa4(R.drawable.msg_stories_stealth, 15, ue6.M0(2131746649, null), ue6.M0(2131746648, null)));
-            arrayList2.add(new qa4(R.drawable.menu_quality_hd, 25, ue6.M0(2131746653, null), ue6.M0(2131746652, null)));
-            arrayList2.add(new qa4(R.drawable.msg_stories_views, 16, ue6.M0(2131746647, null), ue6.M0(2131746646, null)));
-            arrayList2.add(new qa4(R.drawable.msg_stories_timer, 17, ue6.M0(2131746659, null), ue6.M0(2131746658, null)));
-            arrayList2.add(new qa4(R.drawable.msg_stories_save, 18, ue6.M0(2131746651, null), ue6.M0(2131746650, null)));
-            arrayList2.add(new qa4(R.drawable.msg_stories_caption, 21, ue6.M0(2131746661, null), ue6.M0(2131746660, null)));
-            arrayList2.add(new qa4(R.drawable.msg_stories_link, 19, ue6.M0(2131746657, null), ue6.M0(2131746656, null)));
-        } else if (i == 1) {
-            sparseIntArray = s1.F0;
-            arrayList2.add(new qa4(R.drawable.menu_premium_location, 29, ue6.M0(2131746769, null), ue6.M0(2131746768, null)));
-            arrayList2.add(new qa4(R.drawable.menu_premium_clock, 30, ue6.M0(2131746767, null), ue6.M0(2131746766, null)));
-            arrayList2.add(new qa4(R.drawable.menu_quickreply, 31, ue6.M0(2131746765, null), ue6.M0(2131746764, null)));
-            arrayList2.add(new qa4(R.drawable.menu_feature_status, 32, ue6.M0(2131746773, null), ue6.M0(2131746772, null)));
-            arrayList2.add(new qa4(R.drawable.menu_premium_away, 33, ue6.M0(2131746780, null), ue6.M0(2131746779, null)));
-            arrayList2.add(new qa4(R.drawable.menu_premium_chatbot, 34, ue6.M0(2131746775, null), ue6.M0(2131746774, null)));
-            arrayList2.add(new qa4(R.drawable.menu_feature_intro, 36, ue6.M0(2131746771, null), ue6.M0(2131746770, null)));
-            arrayList2.add(new qa4(R.drawable.menu_premium_chatlink, 37, ue6.M0(2131746778, null), ue6.M0(2131746777, null)));
-            if (sparseIntArray != null) {
-                Collections.sort(arrayList2, new vz0(sparseIntArray, (byte) 5));
+    public /* synthetic */ sa4(Object obj, float f, float f2, byte b) {
+        this.a = b;
+        this.d = obj;
+        this.b = f;
+        this.c = f2;
+    }
+
+    public final void a() {
+        ua4 ua4Var = (ua4) this.d;
+        if (ua4Var.h) {
+            ua4Var.d(this.b + this.c, 1.0f);
+            if (ua4Var.h) {
+                ua4Var.h = false;
             }
-            arrayList.add(new qa4(0));
-            arrayList.addAll(arrayList2);
-            arrayList.add(new qa4(2));
-            Bitmap createBitmap = Bitmap.createBitmap(arrayList.size(), 1, Bitmap.Config.ARGB_8888);
-            this.e = createBitmap;
-            Canvas canvas = new Canvas(createBitmap);
-            Paint paint = new Paint();
-            paint.setShader(new LinearGradient(0.0f, 0.0f, createBitmap.getWidth(), 0.0f, new int[]{etb.w0(null, etb.Ck, false), etb.w0(null, etb.Dk, false), etb.w0(null, etb.Ek, false), etb.w0(null, etb.Fk, false)}, (float[]) null, Shader.TileMode.CLAMP));
-            canvas.drawRect(0.0f, 0.0f, createBitmap.getWidth(), createBitmap.getHeight(), paint);
+            ua4Var.b.G(ua4Var.f, ua4Var.a);
         }
-        sparseIntArray = null;
-        if (sparseIntArray != null) {
+    }
+
+    @Override // android.animation.AnimatorListenerAdapter, android.animation.Animator.AnimatorListener
+    public final void onAnimationCancel(Animator animator) {
+        switch (this.a) {
+            case 0:
+                a();
+                break;
+            default:
+                super.onAnimationCancel(animator);
+                break;
         }
-        arrayList.add(new qa4(0));
-        arrayList.addAll(arrayList2);
-        arrayList.add(new qa4(2));
-        Bitmap createBitmap2 = Bitmap.createBitmap(arrayList.size(), 1, Bitmap.Config.ARGB_8888);
-        this.e = createBitmap2;
-        Canvas canvas2 = new Canvas(createBitmap2);
-        Paint paint2 = new Paint();
-        paint2.setShader(new LinearGradient(0.0f, 0.0f, createBitmap2.getWidth(), 0.0f, new int[]{etb.w0(null, etb.Ck, false), etb.w0(null, etb.Dk, false), etb.w0(null, etb.Ek, false), etb.w0(null, etb.Fk, false)}, (float[]) null, Shader.TileMode.CLAMP));
-        canvas2.drawRect(0.0f, 0.0f, createBitmap2.getWidth(), createBitmap2.getHeight(), paint2);
+    }
+
+    @Override // android.animation.AnimatorListenerAdapter, android.animation.Animator.AnimatorListener
+    public final void onAnimationEnd(Animator animator) {
+        switch (this.a) {
+            case 0:
+                a();
+                break;
+            default:
+                xpc xpcVar = (xpc) this.d;
+                xpcVar.P = false;
+                xpcVar.N = true;
+                xpcVar.a0 = this.b;
+                xpcVar.b0 = this.c;
+                xpcVar.requestLayout();
+                break;
+        }
+    }
+
+    @Override // android.animation.AnimatorListenerAdapter, android.animation.Animator.AnimatorListener
+    public final void onAnimationStart(Animator animator) {
+        switch (this.a) {
+            case 0:
+                break;
+            default:
+                super.onAnimationStart(animator);
+                break;
+        }
+    }
+
+    private final void b(Animator animator) {
     }
 }

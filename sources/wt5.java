@@ -1,19 +1,6 @@
 // default package
 
-/* compiled from: r8-map-id-f62e236920763c998eb624a0ee24bec0d616b5d14d253ce5ce80e1d3a8d76c43 */
-/* loaded from: classes3.dex */
-public final class wt5 {
-    public final boolean a;
-    public final int b;
-    public final int c;
-    public final long d;
-    public final long e;
-
-    public wt5(int i, int i2, long j, long j2, boolean z) {
-        this.a = z;
-        this.b = i;
-        this.c = i2;
-        this.d = j;
-        this.e = j2;
-    }
+/* compiled from: r8-map-id-a1fbd2bd6d1f506293aad2a8b3024b9d8b92e90e827b38a0958e3a1a37fff2c9 */
+/* loaded from: classes.dex */
+public interface wt5 {
 }

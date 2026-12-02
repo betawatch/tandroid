@@ -1,64 +1,24 @@
 // default package
 
-import j$.util.Objects;
+import android.media.AudioManager;
+import android.os.Handler;
+import android.os.Looper;
 
-/* compiled from: r8-map-id-f62e236920763c998eb624a0ee24bec0d616b5d14d253ce5ce80e1d3a8d76c43 */
+/* compiled from: r8-map-id-a1fbd2bd6d1f506293aad2a8b3024b9d8b92e90e827b38a0958e3a1a37fff2c9 */
 /* loaded from: classes.dex */
-public final class c10 {
-    public final int a;
-    public final int b;
-    public final int c;
-    public final boolean d;
-    public final boolean e;
-    public final int f;
-    public final a00 g;
-    public final int h;
-    public final int i;
-    public final boolean j;
-    public final boolean k;
+public final class c10 implements AudioManager.OnAudioFocusChangeListener {
+    public final Handler a;
+    public final AudioManager.OnAudioFocusChangeListener b;
 
-    public c10(b10 b10Var) {
-        this.a = b10Var.a;
-        this.b = b10Var.b;
-        this.c = b10Var.c;
-        this.d = b10Var.d;
-        this.e = b10Var.e;
-        this.f = b10Var.f;
-        this.g = b10Var.g;
-        this.h = b10Var.h;
-        this.i = b10Var.i;
-        this.j = b10Var.j;
-        this.k = b10Var.k;
+    public c10(AudioManager.OnAudioFocusChangeListener onAudioFocusChangeListener, Handler handler) {
+        this.b = onAudioFocusChangeListener;
+        Looper looper = handler.getLooper();
+        String str = hic.a;
+        this.a = new Handler(looper, null);
     }
 
-    public final b10 a() {
-        b10 b10Var = new b10();
-        b10Var.a = this.a;
-        b10Var.b = this.b;
-        b10Var.c = this.c;
-        b10Var.d = this.d;
-        b10Var.e = this.e;
-        b10Var.f = this.f;
-        b10Var.g = this.g;
-        b10Var.h = this.h;
-        b10Var.i = this.i;
-        b10Var.j = this.j;
-        b10Var.k = this.k;
-        return b10Var;
-    }
-
-    public final boolean equals(Object obj) {
-        if (this == obj) {
-            return true;
-        }
-        if (obj == null || c10.class != obj.getClass()) {
-            return false;
-        }
-        c10 c10Var = (c10) obj;
-        return this.a == c10Var.a && this.b == c10Var.b && this.c == c10Var.c && this.d == c10Var.d && this.e == c10Var.e && this.f == c10Var.f && this.h == c10Var.h && this.i == c10Var.i && this.j == c10Var.j && this.k == c10Var.k && this.g.equals(c10Var.g);
-    }
-
-    public final int hashCode() {
-        return Objects.hash(Integer.valueOf(this.a), Integer.valueOf(this.b), Integer.valueOf(this.c), Boolean.valueOf(this.d), Boolean.valueOf(this.e), Integer.valueOf(this.f), this.g, Integer.valueOf(this.h), Integer.valueOf(this.i), Boolean.valueOf(this.k), Boolean.valueOf(this.j));
+    @Override // android.media.AudioManager.OnAudioFocusChangeListener
+    public final void onAudioFocusChange(int i) {
+        hic.X(this.a, new ge((Object) this, i, (byte) 3));
     }
 }

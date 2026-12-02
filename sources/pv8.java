@@ -1,24 +1,48 @@
 // default package
 
-import android.content.Context;
-import android.graphics.RectF;
+import org.telegram.tgnet.TLRPC;
+import org.telegram.ui.ActionBar.e;
 import org.telegram.ui.ProfileActivity;
 
-/* compiled from: r8-map-id-f62e236920763c998eb624a0ee24bec0d616b5d14d253ce5ce80e1d3a8d76c43 */
+/* compiled from: r8-map-id-a1fbd2bd6d1f506293aad2a8b3024b9d8b92e90e827b38a0958e3a1a37fff2c9 */
 /* loaded from: classes2.dex */
-public final class pv8 extends lqa {
-    public final /* synthetic */ ProfileActivity Q0;
+public final class pv8 implements df2 {
+    public final /* synthetic */ TLRPC.Chat a;
+    public final /* synthetic */ gf2 b;
+    public final /* synthetic */ ProfileActivity c;
 
-    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
-    public pv8(ProfileActivity profileActivity, Context context, atb atbVar) {
-        super(context, atbVar);
-        this.Q0 = profileActivity;
+    public pv8(ProfileActivity profileActivity, TLRPC.Chat chat, gf2 gf2Var) {
+        this.c = profileActivity;
+        this.a = chat;
+        this.b = gf2Var;
     }
 
-    @Override // lqa, y94
-    public final void v(int i, float f, float f2, z94 z94Var) {
-        super.v(i, f, f2, z94Var);
-        RectF rectF = ProfileActivity.Z6;
-        this.Q0.S3();
+    @Override // df2
+    public final void a(TLRPC.User user) {
+        ProfileActivity profileActivity = this.c;
+        profileActivity.M.m(-profileActivity.f1, user, profileActivity.F2.megagroup ? 10 : 9);
+    }
+
+    @Override // df2
+    public final void b(int i, TLRPC.TL_chatAdminRights tL_chatAdminRights, TLRPC.TL_chatBannedRights tL_chatBannedRights, String str) {
+        TLRPC.Chat chat;
+        ProfileActivity profileActivity = this.c;
+        profileActivity.removeSelfFromStack();
+        TLRPC.User X1 = profileActivity.getMessagesController().X1(Long.valueOf(profileActivity.e1));
+        if (X1 == null || (chat = this.a) == null || profileActivity.e1 == 0) {
+            return;
+        }
+        gf2 gf2Var = this.b;
+        if (!gf2Var.R || gf2Var.getParentLayout() == null) {
+            return;
+        }
+        for (e eVar : gf2Var.getParentLayout().getFragmentStack()) {
+            if (eVar instanceof xg1) {
+                xg1 xg1Var = (xg1) eVar;
+                xg1Var.Z0();
+                ol.d3(new bb8(xg1Var, X1, chat, (byte) 14));
+                return;
+            }
+        }
     }
 }

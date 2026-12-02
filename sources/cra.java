@@ -1,63 +1,27 @@
 // default package
 
-import java.util.ArrayList;
+/* JADX WARN: Failed to restore enum class, 'enum' modifier and super class removed */
+/* JADX WARN: Unknown enum class pattern. Please report as an issue! */
+/* compiled from: r8-map-id-a1fbd2bd6d1f506293aad2a8b3024b9d8b92e90e827b38a0958e3a1a37fff2c9 */
+/* loaded from: classes2.dex */
+public final class cra {
+    public static final cra a;
+    public static final cra b;
+    public static final /* synthetic */ cra[] c;
 
-/* compiled from: r8-map-id-f62e236920763c998eb624a0ee24bec0d616b5d14d253ce5ce80e1d3a8d76c43 */
-/* loaded from: classes.dex */
-public abstract class cra extends hc9 {
-    public boolean m;
-    public boolean n;
-
-    public cra() {
-        this.a = null;
-        this.b = new ArrayList();
-        this.c = (short) 120;
-        this.d = (short) 120;
-        this.e = (short) 250;
-        this.f = (short) 250;
-        this.g = (short) 250;
-        this.l = (short) 0;
-        this.m = true;
+    static {
+        cra craVar = new cra("ICON", 0);
+        a = craVar;
+        cra craVar2 = new cra("TEXT", 1);
+        b = craVar2;
+        c = new cra[]{craVar, craVar2};
     }
 
-    @Override // hc9
-    public boolean a(zc9 zc9Var, e59 e59Var, e59 e59Var2) {
-        int i;
-        int i2;
-        if (e59Var != null && ((i = e59Var.b) != (i2 = e59Var2.b) || e59Var.c != e59Var2.c || this.n)) {
-            return r(zc9Var, e59Var, i, e59Var.c, i2, e59Var2.c);
-        }
-        p(zc9Var);
-        return true;
+    public static cra valueOf(String str) {
+        return (cra) Enum.valueOf(cra.class, str);
     }
 
-    public abstract void p(zc9 zc9Var);
-
-    public abstract boolean q(zc9 zc9Var, zc9 zc9Var2, e59 e59Var, int i, int i2, int i3, int i4);
-
-    public abstract boolean r(zc9 zc9Var, e59 e59Var, int i, int i2, int i3, int i4);
-
-    public abstract void s(zc9 zc9Var, e59 e59Var);
-
-    public boolean t(zc9 zc9Var) {
-        return !this.m || zc9Var.h();
-    }
-
-    public final void u(zc9 zc9Var) {
-        w(zc9Var);
-        d(zc9Var);
-    }
-
-    public final void v(zc9 zc9Var) {
-        x(zc9Var);
-        d(zc9Var);
-    }
-
-    public abstract void y();
-
-    public void w(zc9 zc9Var) {
-    }
-
-    public void x(zc9 zc9Var) {
+    public static cra[] values() {
+        return (cra[]) c.clone();
     }
 }

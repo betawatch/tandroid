@@ -1,60 +1,33 @@
 // default package
 
-import android.graphics.Canvas;
-import android.graphics.ColorFilter;
-import android.graphics.Path;
-import android.graphics.Rect;
-import android.graphics.RectF;
-import android.graphics.drawable.Drawable;
-
-/* compiled from: r8-map-id-f62e236920763c998eb624a0ee24bec0d616b5d14d253ce5ce80e1d3a8d76c43 */
+/* compiled from: r8-map-id-a1fbd2bd6d1f506293aad2a8b3024b9d8b92e90e827b38a0958e3a1a37fff2c9 */
 /* loaded from: classes2.dex */
-public final class btb extends Drawable {
-    public final float[] b;
-    private Path a = new Path();
-    public boolean c = true;
+public final /* synthetic */ class btb implements Runnable {
+    public final /* synthetic */ byte a;
+    public final /* synthetic */ dtb b;
+    public final /* synthetic */ ctb c;
 
-    public btb(float f, float f2, float f3, float f4) {
-        this.b = new float[]{r2, r2, r2, r2, r2, r2, r2, r2};
-        float M = gl.M(f);
-        float M2 = gl.M(f2);
-        float M3 = gl.M(f3);
-        float M4 = gl.M(f4);
+    public /* synthetic */ btb(dtb dtbVar, ctb ctbVar, byte b) {
+        this.a = b;
+        this.b = dtbVar;
+        this.c = ctbVar;
     }
 
-    @Override // android.graphics.drawable.Drawable
-    public final void draw(Canvas canvas) {
-        if (this.c) {
-            this.c = false;
-            this.a.reset();
-            RectF rectF = gl.P;
-            rectF.set(getBounds());
-            this.a.addRoundRect(rectF, this.b, Path.Direction.CW);
+    @Override // java.lang.Runnable
+    public final void run() {
+        byte b = this.a;
+        ctb ctbVar = this.c;
+        dtb dtbVar = this.b;
+        switch (b) {
+            case 0:
+                dtbVar.a(ctbVar);
+                break;
+            case 1:
+                dtbVar.a(ctbVar);
+                break;
+            default:
+                dtbVar.a(ctbVar);
+                break;
         }
-        canvas.drawPath(this.a, etb.z);
-    }
-
-    @Override // android.graphics.drawable.Drawable
-    public final int getOpacity() {
-        return 0;
-    }
-
-    @Override // android.graphics.drawable.Drawable
-    public final void onBoundsChange(Rect rect) {
-        this.c = true;
-    }
-
-    @Override // android.graphics.drawable.Drawable
-    public final void setAlpha(int i) {
-    }
-
-    @Override // android.graphics.drawable.Drawable
-    public final void setColorFilter(ColorFilter colorFilter) {
-    }
-
-    public btb(float f, float f2) {
-        this.b = new float[]{r2, r2, r2, r2, r2, r2, r2, r2};
-        float M = gl.M(f);
-        float M2 = gl.M(f2);
     }
 }

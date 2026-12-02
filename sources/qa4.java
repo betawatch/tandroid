@@ -1,25 +1,18 @@
 // default package
 
-/* compiled from: r8-map-id-f62e236920763c998eb624a0ee24bec0d616b5d14d253ce5ce80e1d3a8d76c43 */
+/* compiled from: r8-map-id-a1fbd2bd6d1f506293aad2a8b3024b9d8b92e90e827b38a0958e3a1a37fff2c9 */
 /* loaded from: classes2.dex */
 public final class qa4 {
-    public final byte a;
-    public final int b;
-    public final String c;
-    public final String d;
-    public final byte e;
+    public final int a;
+    public final long b;
 
-    /* JADX WARN: Multi-variable type inference failed */
-    public qa4(int i, int i2, String str, String str2) {
-        this.a = (byte) 1;
-        this.b = i;
-        this.c = str;
-        this.d = str2;
-        this.e = i2;
+    public qa4(long j, int i, long j2) {
+        this.a = i;
+        this.b = j2;
     }
 
-    /* JADX WARN: Multi-variable type inference failed */
-    public qa4(int i) {
-        this.a = i;
+    public final int hashCode() {
+        long j = this.b;
+        return (int) (j ^ (j >>> 32));
     }
 }

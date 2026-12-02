@@ -1,57 +1,45 @@
 // default package
 
-import android.text.TextUtils;
+import org.telegram.ui.ActionBar.e;
 
-/* compiled from: r8-map-id-f62e236920763c998eb624a0ee24bec0d616b5d14d253ce5ce80e1d3a8d76c43 */
+/* compiled from: r8-map-id-a1fbd2bd6d1f506293aad2a8b3024b9d8b92e90e827b38a0958e3a1a37fff2c9 */
 /* loaded from: classes2.dex */
-public final /* synthetic */ class r49 implements vhc {
-    public final /* synthetic */ byte a;
-    public final /* synthetic */ z49 b;
-    public final /* synthetic */ String c;
+public final /* synthetic */ class r49 implements Runnable {
+    public final /* synthetic */ byte a = 1;
+    public final /* synthetic */ String b;
+    public final /* synthetic */ qic c;
+    public final /* synthetic */ e d;
 
-    public /* synthetic */ r49(z49 z49Var, String str, byte b) {
-        this.a = b;
-        this.b = z49Var;
-        this.c = str;
+    public /* synthetic */ r49(String str, qic qicVar, e eVar) {
+        this.b = str;
+        this.c = qicVar;
+        this.d = eVar;
     }
 
-    @Override // vhc
-    public final void a(Object obj) {
+    @Override // java.lang.Runnable
+    public final void run() {
         byte b = this.a;
-        String str = this.c;
-        z49 z49Var = this.b;
-        j39 j39Var = (j39) obj;
+        e eVar = this.d;
+        qic qicVar = this.c;
+        String str = this.b;
         switch (b) {
             case 0:
-                if (TextUtils.equals(z49Var.d, str)) {
-                    boolean z = z49Var.u0 == null;
-                    z49Var.u0 = j39Var;
-                    if (!z49Var.w0) {
-                        if (!z) {
-                            z49Var.i1(j39Var);
-                            break;
-                        } else {
-                            z49Var.t0.a(j39Var);
-                            z49Var.invalidate();
-                            break;
-                        }
-                    }
-                }
+                u49.p(eVar, 0, new r49(str, qicVar, eVar));
                 break;
             default:
-                if (TextUtils.equals(z49Var.e, str)) {
-                    z49Var.v0 = j39Var;
-                    if (z49Var.w0 && z49Var.x0 && z49Var.B0) {
-                        z49Var.B0 = false;
-                        z49Var.A0 = System.currentTimeMillis() + 60000;
-                        z49Var.C2 = -1;
-                    }
-                    if (z49Var.w0) {
-                        z49Var.i1(j39Var);
-                        break;
-                    }
+                if (str == null) {
+                    b41.b0(eVar).N(pf6.M0(2131745576, null), pf6.M0(2131751062, null)).j();
+                    break;
+                } else {
+                    qicVar.a(str);
+                    break;
                 }
-                break;
         }
+    }
+
+    public /* synthetic */ r49(e eVar, String str, qic qicVar) {
+        this.d = eVar;
+        this.b = str;
+        this.c = qicVar;
     }
 }

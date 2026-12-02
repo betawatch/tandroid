@@ -1,71 +1,82 @@
 // default package
 
-import android.util.Base64OutputStream;
-import java.io.ByteArrayOutputStream;
-import java.util.ArrayList;
-import java.util.Collection;
-import java.util.concurrent.Callable;
-import java.util.zip.GZIPOutputStream;
-import org.json.JSONArray;
-import org.json.JSONObject;
-
-/* compiled from: r8-map-id-f62e236920763c998eb624a0ee24bec0d616b5d14d253ce5ce80e1d3a8d76c43 */
+/* compiled from: r8-map-id-a1fbd2bd6d1f506293aad2a8b3024b9d8b92e90e827b38a0958e3a1a37fff2c9 */
 /* loaded from: classes.dex */
-public final /* synthetic */ class mc3 implements Callable {
-    public final /* synthetic */ byte a;
-    public final /* synthetic */ nc3 b;
+public final class mc3 {
+    public final m41 a;
+    public final fh9 b;
+    public final uh0 c;
+    public final i83 d;
+    public final long e;
+    public final long f;
 
-    public /* synthetic */ mc3(nc3 nc3Var, byte b) {
-        this.a = b;
-        this.b = nc3Var;
+    public mc3(long j, fh9 fh9Var, uh0 uh0Var, m41 m41Var, long j2, i83 i83Var) {
+        this.e = j;
+        this.b = fh9Var;
+        this.c = uh0Var;
+        this.f = j2;
+        this.a = m41Var;
+        this.d = i83Var;
     }
 
-    private final Object a() {
-        String byteArrayOutputStream;
-        nc3 nc3Var = this.b;
-        synchronized (nc3Var) {
-            ti5 ti5Var = (ti5) nc3Var.a.get();
-            ArrayList b = ti5Var.b();
-            ti5Var.a();
-            JSONArray jSONArray = new JSONArray();
-            for (int i = 0; i < b.size(); i++) {
-                ga0 ga0Var = (ga0) b.get(i);
-                JSONObject jSONObject = new JSONObject();
-                jSONObject.put("agent", ga0Var.a);
-                jSONObject.put("dates", new JSONArray((Collection) ga0Var.b));
-                jSONArray.put(jSONObject);
-            }
-            JSONObject jSONObject2 = new JSONObject();
-            jSONObject2.put("heartbeats", jSONArray);
-            jSONObject2.put("version", "2");
-            ByteArrayOutputStream byteArrayOutputStream2 = new ByteArrayOutputStream();
-            Base64OutputStream base64OutputStream = new Base64OutputStream(byteArrayOutputStream2, 11);
-            try {
-                GZIPOutputStream gZIPOutputStream = new GZIPOutputStream(base64OutputStream);
-                try {
-                    gZIPOutputStream.write(jSONObject2.toString().getBytes("UTF-8"));
-                    gZIPOutputStream.close();
-                    base64OutputStream.close();
-                    byteArrayOutputStream = byteArrayOutputStream2.toString("UTF-8");
-                } finally {
-                }
-            } finally {
-            }
+    public final mc3 a(long j, fh9 fh9Var) {
+        long w;
+        i83 b = this.b.b();
+        i83 b2 = fh9Var.b();
+        if (b == null || b2 == null || !b.H() || b.W(j) == 0 || b2.W(j) == 0) {
+            return new mc3(j, fh9Var, this.c, this.a, this.f, b2);
         }
-        return byteArrayOutputStream;
+        long W = b.W(j);
+        long Q = b.Q();
+        long f = b.f(Q);
+        long j2 = W + Q;
+        long j3 = j2 - 1;
+        long k = b.k(j3, j) + b.f(j3);
+        long Q2 = b2.Q();
+        long f2 = b2.f(Q2);
+        long j4 = this.f;
+        if (k == f2) {
+            w = (j2 - Q2) + j4;
+        } else {
+            if (k < f2) {
+                throw new hi0();
+            }
+            w = f2 < f ? j4 - (b2.w(f, j) - Q) : (b.w(f2, j) - Q2) + j4;
+        }
+        return new mc3(j, fh9Var, this.c, this.a, w, b2);
     }
 
-    @Override // java.util.concurrent.Callable
-    public final Object call() {
-        switch (this.a) {
-            case 0:
-                return a();
-            default:
-                nc3 nc3Var = this.b;
-                synchronized (nc3Var) {
-                    ((ti5) nc3Var.a.get()).i(System.currentTimeMillis(), ((te3) nc3Var.c.get()).a());
-                }
-                return null;
-        }
+    public final long b(long j) {
+        i83 i83Var = this.d;
+        i83Var.getClass();
+        long j2 = this.e;
+        long l = i83Var.l(j2, j) + this.f;
+        i83Var.getClass();
+        return (i83Var.Y(j2, j) + l) - 1;
+    }
+
+    public final long c() {
+        i83 i83Var = this.d;
+        i83Var.getClass();
+        return i83Var.W(this.e);
+    }
+
+    public final long d(long j) {
+        long e = e(j);
+        i83 i83Var = this.d;
+        i83Var.getClass();
+        return i83Var.k(j - this.f, this.e) + e;
+    }
+
+    public final long e(long j) {
+        i83 i83Var = this.d;
+        i83Var.getClass();
+        return i83Var.f(j - this.f);
+    }
+
+    public final boolean f(long j, long j2) {
+        i83 i83Var = this.d;
+        i83Var.getClass();
+        return i83Var.H() || j2 == -9223372036854775807L || d(j) <= j2;
     }
 }

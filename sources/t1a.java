@@ -1,82 +1,41 @@
 // default package
 
-import android.graphics.Rect;
-import android.view.MotionEvent;
-import android.view.TouchDelegate;
 import android.view.View;
-import android.view.ViewConfiguration;
 
-/* compiled from: r8-map-id-f62e236920763c998eb624a0ee24bec0d616b5d14d253ce5ce80e1d3a8d76c43 */
-/* loaded from: classes.dex */
-public final class t1a extends TouchDelegate {
-    public final View a;
-    public final Rect b;
-    public final Rect c;
-    public final Rect d;
-    public final int e;
-    public boolean f;
-
-    public t1a(Rect rect, Rect rect2, View view) {
-        super(rect, view);
-        int scaledTouchSlop = ViewConfiguration.get(view.getContext()).getScaledTouchSlop();
-        this.e = scaledTouchSlop;
-        Rect rect3 = new Rect();
-        this.b = rect3;
-        Rect rect4 = new Rect();
-        this.d = rect4;
-        Rect rect5 = new Rect();
-        this.c = rect5;
-        rect3.set(rect);
-        rect4.set(rect);
-        int i = -scaledTouchSlop;
-        rect4.inset(i, i);
-        rect5.set(rect2);
-        this.a = view;
-    }
-
-    @Override // android.view.TouchDelegate
-    public final boolean onTouchEvent(MotionEvent motionEvent) {
-        boolean z;
-        boolean z2;
-        int x = (int) motionEvent.getX();
-        int y = (int) motionEvent.getY();
-        int action = motionEvent.getAction();
-        boolean z3 = true;
-        if (action != 0) {
-            if (action == 1 || action == 2) {
-                z2 = this.f;
-                if (z2 && !this.d.contains(x, y)) {
-                    z3 = z2;
-                    z = false;
-                }
-            } else {
-                if (action == 3) {
-                    z2 = this.f;
-                    this.f = false;
-                }
-                z = true;
-                z3 = false;
-            }
-            z3 = z2;
-            z = true;
-        } else {
-            if (this.b.contains(x, y)) {
-                this.f = true;
-                z = true;
-            }
-            z = true;
-            z3 = false;
+/* compiled from: r8-map-id-a1fbd2bd6d1f506293aad2a8b3024b9d8b92e90e827b38a0958e3a1a37fff2c9 */
+/* loaded from: classes2.dex */
+public final class t1a extends yd3 {
+    @Override // yd3, sra
+    public final boolean r(pd9 pd9Var, w59 w59Var, int i, int i2, int i3, int i4) {
+        z1a z1aVar;
+        y1a y1aVar;
+        View view = pd9Var.a;
+        if ((view instanceof z1a) && (y1aVar = (z1aVar = (z1a) view).a) != null) {
+            y1aVar.h = y1aVar.M;
+            y1aVar.f = y1aVar.N;
+            y1aVar.g = y1aVar.O;
+            z1aVar.b.e(true, 0.0f);
+            z1aVar.invalidate();
         }
-        if (!z3) {
+        int translationX = i + ((int) view.getTranslationX());
+        int translationY = i2 + ((int) view.getTranslationY());
+        R(pd9Var);
+        int i5 = i4 - translationY;
+        if (i3 - translationX != 0) {
+            view.setTranslationX(-r11);
+        } else if (i5 == 0) {
+            v(pd9Var);
             return false;
         }
-        Rect rect = this.c;
-        View view = this.a;
-        if (!z || rect.contains(x, y)) {
-            motionEvent.setLocation(x - rect.left, y - rect.top);
-        } else {
-            motionEvent.setLocation(view.getWidth() / 2, view.getHeight() / 2);
+        if (i5 != 0) {
+            view.setTranslationY(-i5);
         }
-        return view.dispatchTouchEvent(motionEvent);
+        this.r.add(new xd3(pd9Var, translationX, translationY, i3, i4));
+        return true;
+    }
+
+    @Override // sra
+    public final boolean t(pd9 pd9Var) {
+        return true;
     }
 }

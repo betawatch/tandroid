@@ -1,51 +1,45 @@
 // default package
 
-import android.view.ViewGroup;
+import android.app.Dialog;
+import android.view.View;
 
-/* compiled from: r8-map-id-f62e236920763c998eb624a0ee24bec0d616b5d14d253ce5ce80e1d3a8d76c43 */
-/* loaded from: classes2.dex */
-public final class qh3 extends ka {
-    public final boolean d;
-    public final /* synthetic */ nj3 e;
+/* compiled from: r8-map-id-a1fbd2bd6d1f506293aad2a8b3024b9d8b92e90e827b38a0958e3a1a37fff2c9 */
+/* loaded from: classes.dex */
+public final class qh3 extends bue {
+    public final /* synthetic */ byte a = 0;
+    public final /* synthetic */ zr4 b;
 
-    public qh3(nj3 nj3Var, boolean z) {
-        this.e = nj3Var;
-        this.d = z;
+    public qh3(rh3 rh3Var, qh3 qh3Var) {
+        this.b = rh3Var;
     }
 
-    @Override // tb9
-    public final boolean D(zc9 zc9Var) {
-        return false;
-    }
-
-    @Override // cc9
-    public final int b() {
-        boolean z = this.d;
-        nj3 nj3Var = this.e;
-        return (z ? nj3Var.E : nj3Var.y).size();
-    }
-
-    @Override // cc9
-    public final void t(zc9 zc9Var, int i) {
-        th3 th3Var = (th3) zc9Var.a;
-        th3Var.b = i;
-        boolean z = this.d;
-        nj3 nj3Var = this.e;
-        if (z) {
-            th3Var.setDialogId(((rh3) nj3Var.E.get(i)).c);
-        } else {
-            th3Var.setDialogId(((rh3) nj3Var.y.get(i)).c);
+    @Override // bue
+    public final View b(int i) {
+        byte b = this.a;
+        zr4 zr4Var = this.b;
+        switch (b) {
+            case 0:
+                Dialog dialog = ((rh3) zr4Var).w0;
+                if (dialog != null) {
+                    return dialog.findViewById(i);
+                }
+                return null;
+            default:
+                throw new IllegalStateException("Fragment " + zr4Var + " does not have a view");
         }
     }
 
-    @Override // cc9
-    public final zc9 x(ViewGroup viewGroup, int i) {
-        th3 th3Var = new th3(this.e, viewGroup.getContext());
-        boolean z = this.d;
-        th3Var.O = z;
-        if (z) {
-            th3Var.d(1.0f, 1.0f, 0.0f, false);
+    @Override // bue
+    public final boolean c() {
+        switch (this.a) {
+            case 0:
+                return ((rh3) this.b).A0;
+            default:
+                return false;
         }
-        return new eb9(th3Var);
+    }
+
+    public qh3(zr4 zr4Var) {
+        this.b = zr4Var;
     }
 }

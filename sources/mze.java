@@ -1,47 +1,19 @@
 // default package
 
-/* compiled from: r8-map-id-f62e236920763c998eb624a0ee24bec0d616b5d14d253ce5ce80e1d3a8d76c43 */
+/* compiled from: r8-map-id-a1fbd2bd6d1f506293aad2a8b3024b9d8b92e90e827b38a0958e3a1a37fff2c9 */
 /* loaded from: classes.dex */
-public abstract class mze {
-    public static pk8 a(pk8 pk8Var, pk8 pk8Var2) {
-        if (pk8Var != null) {
-            jm4 jm4Var = pk8Var.a;
-            if (pk8Var2 != null) {
-                ok8 ok8Var = new ok8();
-                for (int i = 0; i < jm4Var.a.size(); i++) {
-                    if (pk8Var2.a(jm4Var.a(i))) {
-                        ok8Var.a.b(jm4Var.a(i));
-                    }
-                }
-                return ok8Var.b();
-            }
-        }
-        return pk8.b;
+public final class mze implements xv7 {
+    public static final mze a = new mze();
+
+    static {
+        utb.y(utb.p(qtd.class, utb.t(utb.p(qtd.class, new lrd(1)), 2)));
     }
 
-    public static void b(tk8 tk8Var, b07 b07Var) {
-        int i = b07Var.b;
-        long j = b07Var.c;
-        or5 or5Var = b07Var.a;
-        if (i == -1) {
-            if (tk8Var.m0(20)) {
-                tk8Var.N0(or5Var);
-                return;
-            } else {
-                if (or5Var.isEmpty()) {
-                    return;
-                }
-                tk8Var.D0((iw6) or5Var.get(0));
-                return;
-            }
+    @Override // o54
+    public final /* synthetic */ void a(Object obj, Object obj2) {
+        if (obj != null) {
+            throw new ClassCastException();
         }
-        if (tk8Var.m0(20)) {
-            tk8Var.T(or5Var, b07Var.b, j);
-        } else {
-            if (or5Var.isEmpty()) {
-                return;
-            }
-            tk8Var.r((iw6) or5Var.get(0), j);
-        }
+        throw null;
     }
 }

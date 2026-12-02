@@ -1,123 +1,107 @@
 // default package
 
-import android.content.Context;
-import android.graphics.drawable.Drawable;
-import android.view.accessibility.AccessibilityNodeInfo;
-import android.widget.Button;
-import org.telegram.messenger.beta.R;
-import org.telegram.ui.PhotoViewer;
+import android.graphics.Canvas;
+import android.graphics.PointF;
+import android.graphics.RectF;
+import android.widget.FrameLayout;
+import org.telegram.ui.ActionBar.e;
 
-/* compiled from: r8-map-id-f62e236920763c998eb624a0ee24bec0d616b5d14d253ce5ce80e1d3a8d76c43 */
+/* compiled from: r8-map-id-a1fbd2bd6d1f506293aad2a8b3024b9d8b92e90e827b38a0958e3a1a37fff2c9 */
 /* loaded from: classes2.dex */
-public final class ij3 extends pz1 {
-    public final /* synthetic */ Object A0;
-    public final /* synthetic */ byte z0 = 4;
+public final /* synthetic */ class ij3 implements tm5 {
+    public final /* synthetic */ byte a;
+    public final /* synthetic */ e b;
+    public final /* synthetic */ FrameLayout c;
+    public final /* synthetic */ Object d;
 
-    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
-    public ij3(nn9 nn9Var, Context context, atb atbVar) {
-        super(R.drawable.send_plane_24, atbVar, context, true);
-        this.A0 = nn9Var;
+    public /* synthetic */ ij3(e eVar, FrameLayout frameLayout, Object obj, byte b) {
+        this.a = b;
+        this.b = eVar;
+        this.c = frameLayout;
+        this.d = obj;
     }
 
-    @Override // pz1
-    public final boolean b() {
-        switch (this.z0) {
-            case 0:
-            case 1:
-                return false;
-            case 2:
-                return ((rl9) this.A0).i0();
-            default:
-                return super.b();
-        }
+    @Override // tm5
+    public final void a(nkb nkbVar, RectF rectF) {
+        byte b = this.a;
+        nkbVar.b = true;
     }
 
-    @Override // pz1
-    public final boolean d() {
-        byte b = this.z0;
-        Object obj = this.A0;
+    @Override // tm5
+    public final void e(Canvas canvas, RectF rectF) {
+        Canvas canvas2;
+        RectF rectF2;
+        byte b = this.a;
+        Object obj = this.d;
+        FrameLayout frameLayout = this.c;
+        e eVar = this.b;
         switch (b) {
-            case 2:
-                if (((rl9) obj).M0 || this.w > 0) {
+            case 0:
+                rl3 rl3Var = (rl3) eVar;
+                kl3 kl3Var = (kl3) frameLayout;
+                PointF pointF = (PointF) obj;
+                yk3 yk3Var = rl3Var.D0;
+                int i = 0;
+                int alpha = yk3Var != null ? (int) (yk3Var.getAlpha() * 255.0f) : 0;
+                ql3[] ql3VarArr = rl3Var.f0;
+                int length = ql3VarArr.length;
+                while (i < length) {
+                    ql3 ql3Var = ql3VarArr[i];
+                    if (ql3Var != null && ql3Var.getVisibility() == 0 && ql3Var.getAlpha() > 0.0f) {
+                        float t3 = rl3Var.t3();
+                        if (ql3Var.G != null && t3 > 0.0f) {
+                            if (!zoc.b(ql3Var.a, kl3Var, pointF)) {
+                                break;
+                            } else {
+                                canvas.save();
+                                canvas.clipRect(rectF);
+                                canvas.translate(pointF.x, pointF.y);
+                                ql3Var.a.dispatchDraw(canvas);
+                                canvas.restore();
+                            }
+                        } else {
+                            nl3 nl3Var = ql3Var.a;
+                            canvas2 = canvas;
+                            rectF2 = rectF;
+                            rl0.b(nl3Var, canvas2, rectF2, nl3Var, kl3Var, 255 - alpha);
+                            i++;
+                            canvas = canvas2;
+                            rectF = rectF2;
+                        }
+                    }
+                    canvas2 = canvas;
+                    rectF2 = rectF;
+                    i++;
+                    canvas = canvas2;
+                    rectF = rectF2;
+                }
+                Canvas canvas3 = canvas;
+                RectF rectF3 = rectF;
+                yk3 yk3Var2 = rl3Var.D0;
+                if (yk3Var2 != null && yk3Var2.getVisibility() == 0 && rl3Var.D0.getAlpha() > 0.0f) {
+                    yk3 yk3Var3 = rl3Var.D0;
+                    rl0.b(yk3Var3, canvas3, rectF3, yk3Var3, kl3Var, alpha);
                     break;
                 }
                 break;
-            case 3:
-                if (((nn9) obj).a0 || this.w > 0) {
+            default:
+                p7b p7bVar = (p7b) eVar;
+                rd rdVar = (rd) obj;
+                o6b o6bVar = p7bVar.T;
+                if (o6bVar != null) {
+                    rl0.a(o6bVar, canvas, rectF, o6bVar, frameLayout);
+                }
+                uh1 uh1Var = p7bVar.j0;
+                if (uh1Var != null) {
+                    mc9 mc9Var = uh1Var.G;
+                    rl0.a(mc9Var, canvas, rectF, mc9Var, frameLayout);
+                }
+                jk1 jk1Var = p7bVar.k0;
+                if (jk1Var != null && jk1Var.getParent() == p7bVar.i0 && p7bVar.k0.getVisibility() == 0) {
+                    p7bVar.k0.d(canvas, rectF, rdVar);
                     break;
                 }
                 break;
         }
-        return true;
-    }
-
-    @Override // pz1
-    public final int getFillColor() {
-        byte b = this.z0;
-        Object obj = this.A0;
-        switch (b) {
-            case 1:
-                int i = etb.qg;
-                Drawable[] drawableArr = PhotoViewer.e9;
-                return ((PhotoViewer) obj).y0(i);
-            case 4:
-                return etb.v0(etb.S5, ((jja) obj).H0);
-            default:
-                return super.getFillColor();
-        }
-    }
-
-    @Override // pz1
-    public final boolean j() {
-        switch (this.z0) {
-            case 0:
-            case 1:
-            case 4:
-                return true;
-            case 2:
-            case 3:
-            default:
-                return super.j();
-        }
-    }
-
-    @Override // android.view.View
-    public final void onInitializeAccessibilityNodeInfo(AccessibilityNodeInfo accessibilityNodeInfo) {
-        switch (this.z0) {
-            case 0:
-                super.onInitializeAccessibilityNodeInfo(accessibilityNodeInfo);
-                accessibilityNodeInfo.setText(ue6.G(((yk3) this.A0).K2.size(), "AccDescrShareInChats", new Object[0]));
-                accessibilityNodeInfo.setClassName(Button.class.getName());
-                accessibilityNodeInfo.setLongClickable(true);
-                accessibilityNodeInfo.setClickable(true);
-                break;
-            default:
-                super.onInitializeAccessibilityNodeInfo(accessibilityNodeInfo);
-                break;
-        }
-    }
-
-    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
-    public ij3(rl9 rl9Var, Context context, int i, atb atbVar) {
-        super(i, atbVar, context, true);
-        this.A0 = rl9Var;
-    }
-
-    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
-    public ij3(jja jjaVar, Context context, atb atbVar) {
-        super(R.drawable.send_plane_24, atbVar, context, false);
-        this.A0 = jjaVar;
-    }
-
-    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
-    public ij3(yk3 yk3Var, Context context, atb atbVar) {
-        super(R.drawable.send_plane_24, atbVar, context, false);
-        this.A0 = yk3Var;
-    }
-
-    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
-    public ij3(PhotoViewer photoViewer, Context context, atb atbVar) {
-        super(R.drawable.send_plane_24, atbVar, context, false);
-        this.A0 = photoViewer;
     }
 }

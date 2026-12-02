@@ -1,45 +1,59 @@
 // default package
 
-import android.os.Bundle;
-import org.telegram.messenger.ImageReceiver;
-import org.telegram.tgnet.TLRPC;
-import org.telegram.ui.ActionBar.e;
-import org.telegram.ui.ProfileActivity;
+import android.content.SharedPreferences;
+import android.util.LongSparseArray;
 
-/* compiled from: r8-map-id-f62e236920763c998eb624a0ee24bec0d616b5d14d253ce5ce80e1d3a8d76c43 */
-/* loaded from: classes3.dex */
-public final class uy9 extends wy9 {
-    public final /* synthetic */ TLRPC.User b;
+/* compiled from: r8-map-id-a1fbd2bd6d1f506293aad2a8b3024b9d8b92e90e827b38a0958e3a1a37fff2c9 */
+/* loaded from: classes.dex */
+public final class uy9 extends ty9 {
+    public byte d;
 
-    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
-    public uy9(String str, TLRPC.User user) {
-        super(str);
-        this.b = user;
+    public static uy9 d(String str, SharedPreferences sharedPreferences) {
+        uy9 uy9Var = new uy9();
+        uy9Var.a = sharedPreferences.getBoolean(str.concat("_save_gallery_photo"), false);
+        uy9Var.b = sharedPreferences.getBoolean(str.concat("_save_gallery_video"), false);
+        uy9Var.c = sharedPreferences.getLong(str.concat("_save_gallery_limitVideo"), 104857600L);
+        return uy9Var;
     }
 
-    @Override // wy9
-    public final String b() {
-        return rgc.r(this.b);
+    @Override // ty9
+    public final void b() {
+        super.b();
+        a5f.f(this.d);
     }
 
-    @Override // wy9
-    public final void c(e eVar) {
-        TLRPC.User user = this.b;
-        if (user.id != dgc.h(dgc.t0).e()) {
-            eVar.presentFragment(ProfileActivity.Q2(user.id));
-            return;
+    public final CharSequence c(int i) {
+        StringBuilder sb = new StringBuilder();
+        if (a()) {
+            if (this.a) {
+                sb.append(pf6.M0(2131745635, null));
+            }
+            if (this.b) {
+                if (sb.length() != 0) {
+                    sb.append(", ");
+                }
+                sb.append(pf6.M0(2131745628, null));
+                long j = this.c;
+                if (j > 0 && j < 4194304000L) {
+                    sb.append(" (");
+                    sb.append(ol.j0(this.c, true, false));
+                    sb.append(")");
+                }
+            }
+        } else {
+            sb.append(pf6.M0(2131745636, null));
         }
-        Bundle bundle = new Bundle();
-        bundle.putLong("user_id", user.id);
-        bundle.putBoolean("my_profile", true);
-        eVar.presentFragment(new ProfileActivity(bundle, null));
+        LongSparseArray l = ygc.h(i).l(this.d);
+        if (l.size() != 0) {
+            if (sb.length() != 0) {
+                sb.append(", ");
+            }
+            sb.append(pf6.G(l.size(), "Exception", Integer.valueOf(l.size())));
+        }
+        return sb;
     }
 
-    @Override // wy9
-    public final void d(ImageReceiver imageReceiver) {
-        bc0 bc0Var = new bc0((atb) null);
-        TLRPC.User user = this.b;
-        bc0Var.q(user);
-        imageReceiver.U(user, bc0Var, null);
+    public final void e(String str, SharedPreferences sharedPreferences) {
+        sharedPreferences.edit().putBoolean(str.concat("_save_gallery_photo"), this.a).putBoolean(str.concat("_save_gallery_video"), this.b).putLong(str.concat("_save_gallery_limitVideo"), this.c).apply();
     }
 }

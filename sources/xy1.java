@@ -1,92 +1,57 @@
 // default package
 
-import android.animation.Animator;
-import android.animation.AnimatorListenerAdapter;
+import android.view.KeyEvent;
+import android.widget.TextView;
+import androidx.appcompat.widget.SearchView;
 import org.telegram.ui.Components.ChatActivityEnterView;
 
-/* compiled from: r8-map-id-f62e236920763c998eb624a0ee24bec0d616b5d14d253ce5ce80e1d3a8d76c43 */
+/* compiled from: r8-map-id-a1fbd2bd6d1f506293aad2a8b3024b9d8b92e90e827b38a0958e3a1a37fff2c9 */
 /* loaded from: classes2.dex */
-public final class xy1 extends AnimatorListenerAdapter {
-    public final /* synthetic */ boolean a;
-    public final /* synthetic */ float b;
-    public final /* synthetic */ float c;
-    public final /* synthetic */ float d;
-    public final /* synthetic */ float e;
-    public final /* synthetic */ ChatActivityEnterView f;
+public final class xy1 implements TextView.OnEditorActionListener {
+    public final /* synthetic */ byte a;
+    public final /* synthetic */ Object b;
 
-    public xy1(ChatActivityEnterView chatActivityEnterView, boolean z, float f, float f2, float f3, float f4) {
-        this.f = chatActivityEnterView;
-        this.a = z;
-        this.b = f;
-        this.c = f2;
-        this.d = f3;
-        this.e = f4;
+    public /* synthetic */ xy1(Object obj, byte b) {
+        this.a = b;
+        this.b = obj;
     }
 
-    @Override // android.animation.AnimatorListenerAdapter, android.animation.Animator.AnimatorListener
-    public final void onAnimationCancel(Animator animator) {
-        float f;
-        ChatActivityEnterView chatActivityEnterView = this.f;
-        boolean z = this.a;
-        if (z) {
-            int i = ChatActivityEnterView.X7;
-            chatActivityEnterView.i0();
+    @Override // android.widget.TextView.OnEditorActionListener
+    public final boolean onEditorAction(TextView textView, int i, KeyEvent keyEvent) {
+        byte b = this.a;
+        Object obj = this.b;
+        switch (b) {
+            case 0:
+                ChatActivityEnterView chatActivityEnterView = (ChatActivityEnterView) obj;
+                if (i == 4) {
+                    chatActivityEnterView.E1();
+                } else if (keyEvent != null && i == 0 && !keyEvent.isShiftPressed()) {
+                    if (chatActivityEnterView.q3) {
+                        if (keyEvent.isCtrlPressed()) {
+                        }
+                    } else if (!keyEvent.isCtrlPressed()) {
+                    }
+                    if (keyEvent.getAction() == 0 && chatActivityEnterView.O2 == null) {
+                        chatActivityEnterView.E1();
+                    }
+                }
+                break;
+            case 1:
+                if (i == 6) {
+                    ((bf3) obj).run();
+                    break;
+                }
+                break;
+            case 2:
+                if (i == 6) {
+                    ((Runnable) obj).run();
+                    break;
+                }
+                break;
+            default:
+                ((SearchView) obj).p();
+                break;
         }
-        ada adaVar = chatActivityEnterView.q0;
-        if (adaVar != null) {
-            adaVar.setVisibility(z ? 0 : 8);
-            chatActivityEnterView.q0.setAlpha(this.d);
-            chatActivityEnterView.q0.setTranslationX(this.e);
-            f = chatActivityEnterView.q0.getTranslationX();
-        } else {
-            f = 0.0f;
-        }
-        chatActivityEnterView.R0.setTranslationX(f);
-        chatActivityEnterView.H = f;
-        chatActivityEnterView.C2();
-        chatActivityEnterView.requestLayout();
-    }
-
-    @Override // android.animation.AnimatorListenerAdapter, android.animation.Animator.AnimatorListener
-    public final void onAnimationEnd(Animator animator) {
-        if (this.a) {
-            return;
-        }
-        ChatActivityEnterView chatActivityEnterView = this.f;
-        ada adaVar = chatActivityEnterView.q0;
-        if (adaVar != null) {
-            adaVar.setVisibility(8);
-        }
-        chatActivityEnterView.R0.setTranslationX(0.0f);
-        chatActivityEnterView.H = 0.0f;
-        chatActivityEnterView.C2();
-    }
-
-    @Override // android.animation.AnimatorListenerAdapter, android.animation.Animator.AnimatorListener
-    public final void onAnimationStart(Animator animator) {
-        float f;
-        boolean z = this.a;
-        ChatActivityEnterView chatActivityEnterView = this.f;
-        if (z) {
-            int i = ChatActivityEnterView.X7;
-            chatActivityEnterView.i0();
-            chatActivityEnterView.q0.setVisibility(0);
-        }
-        ada adaVar = chatActivityEnterView.q0;
-        if (adaVar != null) {
-            adaVar.setAlpha(this.b);
-            chatActivityEnterView.q0.setTranslationX(this.c);
-            f = chatActivityEnterView.q0.getTranslationX();
-        } else {
-            f = 0.0f;
-        }
-        chatActivityEnterView.R0.setTranslationX(f);
-        chatActivityEnterView.H = f;
-        chatActivityEnterView.C2();
-        pp0 pp0Var = chatActivityEnterView.m0;
-        if (pp0Var == null || pp0Var.getTag() != null) {
-            return;
-        }
-        chatActivityEnterView.C0.clear();
+        return true;
     }
 }

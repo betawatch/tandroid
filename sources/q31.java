@@ -1,79 +1,68 @@
 // default package
 
-import android.os.Bundle;
-import java.util.ArrayList;
-import java.util.Collection;
-import java.util.Iterator;
+import android.content.Context;
+import android.graphics.Typeface;
+import android.widget.ImageView;
+import android.widget.LinearLayout;
 
-/* compiled from: r8-map-id-f62e236920763c998eb624a0ee24bec0d616b5d14d253ce5ce80e1d3a8d76c43 */
-/* loaded from: classes.dex */
-public abstract class q31 {
-    public static final byte[] a = {65, 66, 67, 68, 69, 70, 71, 72, 73, 74, 75, 76, 77, 78, 79, 80, 81, 82, 83, 84, 85, 86, 87, 88, 89, 90, 97, 98, 99, 100, 101, 102, 103, 104, 105, 106, 107, 108, 109, 110, 111, 112, 113, 114, 115, 116, 117, 118, 119, 120, 121, 122, 48, 49, 50, 51, 52, 53, 54, 55, 56, 57, 43, 47};
+/* compiled from: r8-map-id-a1fbd2bd6d1f506293aad2a8b3024b9d8b92e90e827b38a0958e3a1a37fff2c9 */
+/* loaded from: classes2.dex */
+public final class q31 extends o21 {
+    public final o79 a;
+    public final na6 b;
+    public final na6 c;
+    public final LinearLayout d;
+    public final int e;
 
-    public static String a(byte[] bArr) {
-        int i;
-        int i2;
-        int i3;
-        int i4;
-        if (bArr == 0) {
-            return null;
-        }
-        int length = (((((bArr.length << 3) + 5) / 6) + 3) / 4) << 2;
-        StringBuilder sb = new StringBuilder(length);
-        int i5 = 0;
-        while (true) {
-            int i6 = i5 / 8;
-            if (bArr.length <= i6) {
-                i2 = -1;
-            } else {
-                int i7 = bArr.length - 1 == i6 ? 0 : bArr[i6 + 1];
-                int i8 = (i5 % 24) / 6;
-                if (i8 != 0) {
-                    if (i8 == 1) {
-                        i3 = (bArr[i6] << 4) & 48;
-                        i4 = (i7 >> 4) & 15;
-                    } else if (i8 == 2) {
-                        i3 = (bArr[i6] << 2) & 60;
-                        i4 = (i7 >> 6) & 3;
-                    } else if (i8 != 3) {
-                        i2 = 0;
-                    } else {
-                        i = bArr[i6];
-                    }
-                    i2 = i3 | i4;
-                } else {
-                    i = bArr[i6] >> 2;
-                }
-                i2 = i & 63;
-            }
-            if (i2 < 0) {
-                break;
-            }
-            sb.append((char) a[i2]);
-            i5 += 6;
-        }
-        for (int length2 = sb.length(); length2 < length; length2++) {
-            sb.append('=');
-        }
-        return sb.toString();
+    public q31(Context context, stb stbVar) {
+        super(context, stbVar);
+        int i = xtb.yj;
+        this.e = getThemedColor(i);
+        setBackground(getThemedColor(xtb.wj));
+        o79 o79Var = new o79(context);
+        this.a = o79Var;
+        o79Var.setScaleType(ImageView.ScaleType.CENTER);
+        addView(o79Var, tye.h(56.0f, 48.0f, 8388627));
+        getThemedColor(i);
+        int i2 = xtb.xj;
+        getThemedColor(i2);
+        LinearLayout linearLayout = new LinearLayout(context);
+        this.d = linearLayout;
+        linearLayout.setOrientation(1);
+        addView(linearLayout, tye.i(-2.0f, -2.0f, 8388627, 52.0f, 8.0f, 8.0f, 8.0f));
+        na6 na6Var = new na6(context, null);
+        this.b = na6Var;
+        na6Var.setPadding(ol.M(4.0f), 0, ol.M(4.0f), 0);
+        vub.X(na6Var, i, stbVar);
+        na6Var.setTextSize(1, 14.0f);
+        na6Var.setTypeface(ol.o());
+        linearLayout.addView(na6Var);
+        na6 na6Var2 = new na6(context, null);
+        this.c = na6Var2;
+        na6Var2.setPadding(ol.M(4.0f), 0, ol.M(4.0f), 0);
+        vub.X(na6Var2, i, stbVar);
+        vub.G(na6Var2, i2, stbVar);
+        na6Var2.setTypeface(Typeface.SANS_SERIF);
+        na6Var2.setTextSize(1, 13.0f);
+        linearLayout.addView(na6Var2);
     }
 
-    public static de9 b(cu4 cu4Var, ArrayList arrayList) {
-        lr5 p = or5.p();
-        for (int i = 0; i < arrayList.size(); i++) {
-            Bundle bundle = (Bundle) arrayList.get(i);
-            bundle.getClass();
-            p.c(cu4Var.apply(bundle));
+    public final void g(int i, int i2, int i3, String... strArr) {
+        o79 o79Var = this.a;
+        o79Var.f(i, i2, i3, null);
+        for (String str : strArr) {
+            o79Var.h(this.e, str);
         }
-        return p.f();
     }
 
-    public static ArrayList c(Collection collection, cu4 cu4Var) {
-        ArrayList arrayList = new ArrayList(collection.size());
-        Iterator it = collection.iterator();
-        while (it.hasNext()) {
-            arrayList.add((Bundle) cu4Var.apply(it.next()));
-        }
-        return arrayList;
+    @Override // x21
+    public CharSequence getAccessibilityText() {
+        return ((Object) this.b.getText()) + ".\n" + ((Object) this.c.getText());
+    }
+
+    @Override // x21
+    public final void onShow() {
+        super.onShow();
+        this.a.d();
     }
 }

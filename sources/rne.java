@@ -1,15 +1,7 @@
 // default package
 
-import java.util.Date;
-
-/* compiled from: r8-map-id-f62e236920763c998eb624a0ee24bec0d616b5d14d253ce5ce80e1d3a8d76c43 */
+/* compiled from: r8-map-id-a1fbd2bd6d1f506293aad2a8b3024b9d8b92e90e827b38a0958e3a1a37fff2c9 */
 /* loaded from: classes.dex */
-public abstract class rne {
-    public static long a(Date date) {
-        return (date.getTime() / 1000) + 2082844800;
-    }
-
-    public static Date b(long j) {
-        return new Date((j - 2082844800) * 1000);
-    }
+public abstract class rne extends mad implements fte {
+    public static final /* synthetic */ int b = 0;
 }

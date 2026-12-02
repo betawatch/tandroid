@@ -1,49 +1,62 @@
 // default package
 
-import android.content.ClipDescription;
-import android.net.Uri;
-import android.view.inputmethod.InputContentInfo;
-
-/* compiled from: r8-map-id-f62e236920763c998eb624a0ee24bec0d616b5d14d253ce5ce80e1d3a8d76c43 */
+/* compiled from: r8-map-id-a1fbd2bd6d1f506293aad2a8b3024b9d8b92e90e827b38a0958e3a1a37fff2c9 */
 /* loaded from: classes.dex */
-public final class gt5 implements ht5 {
-    public final InputContentInfo a;
+public final class gt5 implements p4a {
+    public final long a;
+    public final long b;
+    public final int c;
+    public final ft5 d;
 
-    public gt5(Uri uri, ClipDescription clipDescription, Uri uri2) {
-        this.a = new InputContentInfo(uri, clipDescription, uri2);
+    public gt5(long j, long j2, long j3) {
+        this.d = new ft5(j, new long[]{j2}, new long[]{0});
+        this.a = j2;
+        this.b = j3;
+        this.c = z0f.a(j3 - j2, j);
     }
 
-    @Override // ht5
-    public final Uri f() {
-        return this.a.getContentUri();
+    @Override // p4a
+    public final long a() {
+        return this.b;
     }
 
-    @Override // ht5
-    public final ClipDescription getDescription() {
-        return this.a.getDescription();
-    }
-
-    @Override // ht5
-    public final void h() {
-        this.a.requestPermission();
-    }
-
-    @Override // ht5
-    public final Uri i() {
-        return this.a.getLinkUri();
-    }
-
-    @Override // ht5
-    public final Object k() {
+    @Override // p4a
+    public final long b() {
         return this.a;
     }
 
-    @Override // ht5
-    public final void n() {
-        this.a.releasePermission();
+    @Override // k4a
+    public final boolean c() {
+        return this.d.c();
     }
 
-    public gt5(Object obj) {
-        this.a = (InputContentInfo) obj;
+    @Override // k4a
+    public final boolean d() {
+        return false;
+    }
+
+    @Override // k4a
+    public final j4a e(long j) {
+        return this.d.e(j);
+    }
+
+    @Override // p4a
+    public final long f(long j) {
+        ft5 ft5Var = this.d;
+        ld ldVar = ft5Var.b;
+        if (ldVar.b == 0) {
+            return -9223372036854775807L;
+        }
+        return ldVar.i0(hic.c(ft5Var.a, j));
+    }
+
+    @Override // p4a
+    public final int g() {
+        return this.c;
+    }
+
+    @Override // k4a
+    public final long h() {
+        return this.d.c;
     }
 }

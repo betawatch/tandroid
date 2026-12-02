@@ -1,90 +1,155 @@
 // default package
 
-import android.app.Activity;
-import android.view.View;
-import android.widget.FrameLayout;
-import android.widget.LinearLayout;
-import android.widget.TextView;
-import java.util.HashSet;
-import org.telegram.tgnet.TLObject;
-import org.telegram.ui.Components.EditTextBoldCursor;
+import java.util.ArrayDeque;
 
-/* compiled from: r8-map-id-f62e236920763c998eb624a0ee24bec0d616b5d14d253ce5ce80e1d3a8d76c43 */
-/* loaded from: classes2.dex */
-public final class df1 extends FrameLayout implements xsb {
-    public final EditTextBoldCursor a;
-    public final TextView b;
-    public final /* synthetic */ jf1 c;
+/* compiled from: r8-map-id-a1fbd2bd6d1f506293aad2a8b3024b9d8b92e90e827b38a0958e3a1a37fff2c9 */
+/* loaded from: classes.dex */
+public abstract class df1 implements fkb {
+    public final ArrayDeque a = new ArrayDeque();
+    public final ArrayDeque b;
+    public final ArrayDeque c;
+    public bf1 d;
+    public long e;
+    public long f;
+    public long g;
 
-    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
-    public df1(jf1 jf1Var, Activity activity) {
-        super(activity);
-        this.c = jf1Var;
-        LinearLayout linearLayout = new LinearLayout(getContext());
-        linearLayout.setOrientation(0);
-        EditTextBoldCursor editTextBoldCursor = new EditTextBoldCursor(getContext());
-        this.a = editTextBoldCursor;
-        editTextBoldCursor.setTextSize(1, 17.0f);
-        cub.D(editTextBoldCursor, etb.H6, null);
-        int i = etb.G6;
-        cub.X(editTextBoldCursor, i, null);
-        editTextBoldCursor.setBackgroundDrawable(null);
-        editTextBoldCursor.setMaxLines(1);
-        editTextBoldCursor.setLines(1);
-        editTextBoldCursor.setPadding(0, 0, 0, 0);
-        editTextBoldCursor.setSingleLine(true);
-        byte b = 5;
-        editTextBoldCursor.setGravity((ue6.a0 ? 5 : 3) | 48);
-        editTextBoldCursor.setInputType(180224);
-        editTextBoldCursor.setImeOptions(6);
-        editTextBoldCursor.setHint(ue6.M0(2131743290, null));
-        cub.l(editTextBoldCursor, 30, i, null);
-        editTextBoldCursor.setCursorSize(gl.M(19.0f));
-        editTextBoldCursor.setCursorWidth(1.5f);
-        editTextBoldCursor.setOnEditorActionListener(new j(this, (byte) 4));
-        String str = jf1Var.r;
-        long j = jf1Var.y;
-        editTextBoldCursor.setText(str);
-        editTextBoldCursor.addTextChangedListener(new b7(this, b));
-        if (j != 0) {
-            editTextBoldCursor.setEnabled(false);
+    public df1() {
+        for (int i = 0; i < 10; i++) {
+            this.a.add(new bf1());
         }
-        TextView textView = new TextView(getContext());
-        this.b = textView;
-        textView.setMaxLines(1);
-        textView.setLines(1);
-        textView.setPadding(0, 0, 0, 0);
-        textView.setSingleLine(true);
-        textView.setText(jf1Var.getMessagesController().N2 + "/");
-        textView.setTextSize(1, 17.0f);
-        cub.X(textView, i, null);
-        textView.setGravity((ue6.a0 ? 5 : 3) | 48);
-        textView.setTranslationY(-gl.M(3.0f));
-        linearLayout.addView(textView, vxe.q(-2, -2, 0.0f, 16, 21, 15, 0, 15));
-        linearLayout.addView(editTextBoldCursor, vxe.q(-2, -2, 1.0f, 16, 0, 15, 21, 15));
-        addView(linearLayout, vxe.e(-1, -1, 48));
-        if (j != 0) {
-            editTextBoldCursor.setAlpha(0.6f);
-            textView.setAlpha(0.6f);
+        this.b = new ArrayDeque();
+        for (int i2 = 0; i2 < 2; i2++) {
+            ArrayDeque arrayDeque = this.b;
+            re1 re1Var = new re1((Object) this, (byte) 1);
+            cf1 cf1Var = new cf1();
+            cf1Var.c = re1Var;
+            arrayDeque.add(cf1Var);
+        }
+        this.c = new ArrayDeque();
+        this.g = -9223372036854775807L;
+    }
+
+    @Override // mb3
+    public final void a(long j) {
+        this.g = j;
+    }
+
+    @Override // fkb
+    public final void b(long j) {
+        this.e = j;
+    }
+
+    @Override // mb3
+    public final Object d() {
+        w2f.p(this.d == null);
+        ArrayDeque arrayDeque = this.a;
+        if (arrayDeque.isEmpty()) {
+            return null;
+        }
+        bf1 bf1Var = (bf1) arrayDeque.pollFirst();
+        this.d = bf1Var;
+        return bf1Var;
+    }
+
+    @Override // mb3
+    public final void e(Object obj) {
+        kkb kkbVar = (kkb) obj;
+        w2f.f(kkbVar == this.d);
+        bf1 bf1Var = (bf1) kkbVar;
+        if (!bf1Var.isEndOfStream()) {
+            long j = bf1Var.e;
+            if (j != Long.MIN_VALUE) {
+                long j2 = this.g;
+                if (j2 != -9223372036854775807L && j < j2) {
+                    bf1Var.clear();
+                    this.a.add(bf1Var);
+                    this.d = null;
+                }
+            }
+        }
+        long j3 = this.f;
+        this.f = 1 + j3;
+        bf1Var.s = j3;
+        this.c.add(bf1Var);
+        this.d = null;
+    }
+
+    public abstract ef1 f();
+
+    @Override // mb3
+    public void flush() {
+        ArrayDeque arrayDeque;
+        this.f = 0L;
+        this.e = 0L;
+        while (true) {
+            ArrayDeque arrayDeque2 = this.c;
+            boolean isEmpty = arrayDeque2.isEmpty();
+            arrayDeque = this.a;
+            if (isEmpty) {
+                break;
+            }
+            bf1 bf1Var = (bf1) arrayDeque2.poll();
+            String str = hic.a;
+            bf1Var.clear();
+            arrayDeque.add(bf1Var);
+        }
+        bf1 bf1Var2 = this.d;
+        if (bf1Var2 != null) {
+            bf1Var2.clear();
+            arrayDeque.add(bf1Var2);
+            this.d = null;
         }
     }
 
-    @Override // android.widget.FrameLayout, android.view.View
-    public final void onMeasure(int i, int i2) {
-        super.onMeasure(View.MeasureSpec.makeMeasureSpec(View.MeasureSpec.getSize(i), TLObject.FLAG_30), View.MeasureSpec.makeMeasureSpec(gl.M(50.0f), TLObject.FLAG_30));
-    }
+    public abstract void g(bf1 bf1Var);
 
-    @Override // xsb
-    public final void updateColors() {
-        try {
-            this.a.setCursorColor(etb.w0(null, etb.G6, false));
-            invalidate();
-        } catch (Exception e) {
-            zd4.g(e, true);
+    @Override // mb3
+    /* renamed from: h, reason: merged with bridge method [inline-methods] */
+    public lkb c() {
+        ArrayDeque arrayDeque = this.b;
+        if (arrayDeque.isEmpty()) {
+            return null;
+        }
+        while (true) {
+            ArrayDeque arrayDeque2 = this.c;
+            if (arrayDeque2.isEmpty()) {
+                return null;
+            }
+            bf1 bf1Var = (bf1) arrayDeque2.peek();
+            String str = hic.a;
+            if (bf1Var.e > this.e) {
+                return null;
+            }
+            bf1 bf1Var2 = (bf1) arrayDeque2.poll();
+            boolean isEndOfStream = bf1Var2.isEndOfStream();
+            ArrayDeque arrayDeque3 = this.a;
+            if (isEndOfStream) {
+                lkb lkbVar = (lkb) arrayDeque.pollFirst();
+                lkbVar.addFlag(4);
+                bf1Var2.clear();
+                arrayDeque3.add(bf1Var2);
+                return lkbVar;
+            }
+            g(bf1Var2);
+            if (i()) {
+                ef1 f = f();
+                lkb lkbVar2 = (lkb) arrayDeque.pollFirst();
+                long j = bf1Var2.e;
+                lkbVar2.timeUs = j;
+                lkbVar2.a = f;
+                lkbVar2.b = j;
+                bf1Var2.clear();
+                arrayDeque3.add(bf1Var2);
+                return lkbVar2;
+            }
+            bf1Var2.clear();
+            arrayDeque3.add(bf1Var2);
         }
     }
 
-    @Override // xsb
-    public final void addColorKeys(HashSet hashSet) {
+    public abstract boolean i();
+
+    @Override // mb3
+    public void release() {
     }
 }

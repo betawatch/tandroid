@@ -1,46 +1,111 @@
 // default package
 
-import android.os.LocaleList;
-import java.util.Locale;
+import android.graphics.Bitmap;
+import android.graphics.BitmapShader;
+import android.graphics.Canvas;
+import android.graphics.ColorFilter;
+import android.graphics.ComposeShader;
+import android.graphics.LinearGradient;
+import android.graphics.Matrix;
+import android.graphics.Paint;
+import android.graphics.Path;
+import android.graphics.PorterDuff;
+import android.graphics.Rect;
+import android.graphics.Shader;
+import android.graphics.drawable.Drawable;
+import android.os.SystemClock;
 
-/* compiled from: r8-map-id-f62e236920763c998eb624a0ee24bec0d616b5d14d253ce5ce80e1d3a8d76c43 */
-/* loaded from: classes.dex */
-public final class ze6 implements ye6 {
-    public final LocaleList a;
+/* compiled from: r8-map-id-a1fbd2bd6d1f506293aad2a8b3024b9d8b92e90e827b38a0958e3a1a37fff2c9 */
+/* loaded from: classes2.dex */
+public final class ze6 extends Drawable {
+    public final Bitmap a;
+    public final Paint b = new Paint(2);
+    public long c;
+    public LinearGradient d;
+    public final Matrix e;
+    public float f;
+    public float g;
+    public final af0 h;
+    public int i;
+    public int j;
 
-    public ze6(Object obj) {
-        this.a = (LocaleList) obj;
+    public ze6(af0 af0Var, String str, int i, int i2) {
+        Bitmap bitmap;
+        try {
+            Path b = dmb.b(str);
+            bitmap = Bitmap.createBitmap(i, i2, Bitmap.Config.ARGB_8888);
+            Canvas canvas = new Canvas(bitmap);
+            canvas.scale(i / 512.0f, i2 / 512.0f);
+            Paint paint = new Paint();
+            paint.setColor(-1);
+            canvas.drawPath(b, paint);
+        } catch (Exception e) {
+            ve4.g(e, true);
+            bitmap = null;
+        }
+        this.a = bitmap;
+        this.h = af0Var;
+        this.e = new Matrix();
     }
 
-    @Override // ye6
-    public final String a() {
-        return this.a.toLanguageTags();
+    @Override // android.graphics.drawable.Drawable
+    public final void draw(Canvas canvas) {
+        Bitmap bitmap = this.a;
+        if (bitmap == null) {
+            return;
+        }
+        int i = xtb.h5;
+        int i2 = xtb.i5;
+        int w0 = xtb.w0(null, i, false);
+        int w02 = xtb.w0(null, i2, false);
+        int i3 = this.i;
+        Paint paint = this.b;
+        Matrix matrix = this.e;
+        if (i3 != w0 || this.j != w02) {
+            this.i = w0;
+            this.j = w02;
+            int x0 = ol.x0(w02, w0);
+            paint.setColor(w02);
+            float M = ol.M(500.0f);
+            this.g = M;
+            LinearGradient linearGradient = new LinearGradient(0.0f, 0.0f, M, 0.0f, new int[]{w02, x0, w02}, new float[]{0.0f, 0.18f, 0.36f}, Shader.TileMode.REPEAT);
+            this.d = linearGradient;
+            linearGradient.setLocalMatrix(matrix);
+            Shader.TileMode tileMode = Shader.TileMode.CLAMP;
+            paint.setShader(new ComposeShader(this.d, new BitmapShader(bitmap, tileMode, tileMode), PorterDuff.Mode.MULTIPLY));
+        }
+        Rect bounds = getBounds();
+        canvas.drawRect(bounds.left, bounds.top, bounds.right, bounds.bottom, paint);
+        long elapsedRealtime = SystemClock.elapsedRealtime();
+        long abs = Math.abs(this.c - elapsedRealtime);
+        if (abs > 17) {
+            abs = 16;
+        }
+        this.c = elapsedRealtime;
+        this.f = ny6.d(abs, this.g, 1800.0f, this.f);
+        while (true) {
+            float f = this.f;
+            float f2 = this.g * 2.0f;
+            if (f < f2) {
+                matrix.setTranslate(f, 0.0f);
+                this.d.setLocalMatrix(matrix);
+                this.h.invalidate();
+                return;
+            }
+            this.f = f - f2;
+        }
     }
 
-    @Override // ye6
-    public final Object b() {
-        return this.a;
+    @Override // android.graphics.drawable.Drawable
+    public final int getOpacity() {
+        return -2;
     }
 
-    public final boolean equals(Object obj) {
-        return this.a.equals(((ye6) obj).b());
+    @Override // android.graphics.drawable.Drawable
+    public final void setAlpha(int i) {
     }
 
-    @Override // ye6
-    public final Locale get(int i) {
-        return this.a.get(i);
-    }
-
-    public final int hashCode() {
-        return this.a.hashCode();
-    }
-
-    @Override // ye6
-    public final int size() {
-        return this.a.size();
-    }
-
-    public final String toString() {
-        return this.a.toString();
+    @Override // android.graphics.drawable.Drawable
+    public final void setColorFilter(ColorFilter colorFilter) {
     }
 }

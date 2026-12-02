@@ -1,36 +1,121 @@
 // default package
 
-import org.telegram.tgnet.RequestDelegate;
-import org.telegram.tgnet.TLObject;
+import android.os.Vibrator;
+import android.text.TextUtils;
+import org.telegram.messenger.Utilities;
+import org.telegram.tgnet.ConnectionsManager;
 import org.telegram.tgnet.TLRPC;
+import org.telegram.tgnet.tl.TL_forum;
+import org.telegram.ui.ActionBar.e;
 
-/* compiled from: r8-map-id-f62e236920763c998eb624a0ee24bec0d616b5d14d253ce5ce80e1d3a8d76c43 */
-/* loaded from: classes.dex */
-public final class s3c implements RequestDelegate {
-    public final /* synthetic */ long a;
-    public final /* synthetic */ int b;
-    public final /* synthetic */ x3c c;
+/* compiled from: r8-map-id-a1fbd2bd6d1f506293aad2a8b3024b9d8b92e90e827b38a0958e3a1a37fff2c9 */
+/* loaded from: classes2.dex */
+public final class s3c extends d6 {
+    public final /* synthetic */ w3c a;
 
-    public s3c(x3c x3cVar, long j, int i) {
-        this.c = x3cVar;
-        this.a = j;
-        this.b = i;
+    public s3c(w3c w3cVar) {
+        this.a = w3cVar;
     }
 
-    @Override // org.telegram.tgnet.RequestDelegate
-    public final void run(TLObject tLObject, TLRPC.TL_error tL_error) {
-        if (tL_error == null) {
-            TLRPC.TL_messages_affectedHistory tL_messages_affectedHistory = (TLRPC.TL_messages_affectedHistory) tLObject;
-            x3c x3cVar = this.c;
-            fg7 messagesController = x3cVar.getMessagesController();
-            int i = tL_messages_affectedHistory.pts;
-            int i2 = tL_messages_affectedHistory.pts_count;
-            long j = this.a;
-            messagesController.V3(i, i2, j);
-            int i3 = tL_messages_affectedHistory.offset;
-            if (i3 > 0) {
-                x3cVar.c(this.b, i3, j);
+    @Override // d6
+    public final void b(int i) {
+        int i2;
+        int i3;
+        int i4;
+        w3c w3cVar = this.a;
+        if (i == -1) {
+            w3cVar.finishFragment();
+            return;
+        }
+        if (i == 1) {
+            String obj = w3cVar.e.getText() == null ? null : w3cVar.e.getText().toString();
+            if (TextUtils.isEmpty(obj)) {
+                Vibrator vibrator = (Vibrator) w3cVar.getParentActivity().getSystemService("vibrator");
+                if (vibrator != null) {
+                    vibrator.vibrate(200L);
+                }
+                ol.A3(w3cVar.e);
+                return;
             }
+            if (w3cVar.r) {
+                return;
+            }
+            pd pdVar = new pd(3, null, w3cVar.getParentActivity());
+            pdVar.q(500L);
+            w3cVar.r = true;
+            TL_forum.TL_messages_createForumTopic tL_messages_createForumTopic = new TL_forum.TL_messages_createForumTopic();
+            tL_messages_createForumTopic.peer = w3cVar.getMessagesController().j1(w3cVar.a);
+            tL_messages_createForumTopic.title = obj;
+            long j = w3cVar.b;
+            if (j != 0) {
+                tL_messages_createForumTopic.icon_emoji_id = j;
+                tL_messages_createForumTopic.flags |= 8;
+            }
+            tL_messages_createForumTopic.random_id = Utilities.b.nextLong();
+            tL_messages_createForumTopic.icon_color = w3cVar.F;
+            tL_messages_createForumTopic.flags |= 1;
+            i4 = ((e) w3cVar).currentAccount;
+            ConnectionsManager.getInstance(i4).sendRequest(tL_messages_createForumTopic, new ts8(this, obj, pdVar, (byte) 26));
+            return;
+        }
+        if (i == 2) {
+            String obj2 = w3cVar.e.getText() != null ? w3cVar.e.getText().toString() : null;
+            if (TextUtils.isEmpty(obj2)) {
+                Vibrator vibrator2 = (Vibrator) w3cVar.getParentActivity().getSystemService("vibrator");
+                if (vibrator2 != null) {
+                    vibrator2.vibrate(200L);
+                }
+                ol.A3(w3cVar.e);
+                return;
+            }
+            if (!w3cVar.x.title.equals(obj2) || w3cVar.x.icon_emoji_id != w3cVar.b) {
+                TL_forum.TL_messages_editForumTopic tL_messages_editForumTopic = new TL_forum.TL_messages_editForumTopic();
+                tL_messages_editForumTopic.peer = w3cVar.getMessagesController().j1(w3cVar.a);
+                TLRPC.TL_forumTopic tL_forumTopic = w3cVar.x;
+                tL_messages_editForumTopic.topic_id = tL_forumTopic.id;
+                if (!tL_forumTopic.title.equals(obj2)) {
+                    tL_messages_editForumTopic.title = obj2;
+                    tL_messages_editForumTopic.flags |= 1;
+                }
+                long j2 = w3cVar.x.icon_emoji_id;
+                long j3 = w3cVar.b;
+                if (j2 != j3) {
+                    tL_messages_editForumTopic.icon_emoji_id = j3;
+                    tL_messages_editForumTopic.flags |= 2;
+                }
+                i2 = ((e) w3cVar).currentAccount;
+                ConnectionsManager.getInstance(i2).sendRequest(tL_messages_editForumTopic, new ng2((byte) 0));
+            }
+            if (w3cVar.d != null) {
+                TLRPC.TL_forumTopic tL_forumTopic2 = w3cVar.x;
+                if (tL_forumTopic2.id == 1 && (!r10.d.h) != tL_forumTopic2.hidden) {
+                    TL_forum.TL_messages_editForumTopic tL_messages_editForumTopic2 = new TL_forum.TL_messages_editForumTopic();
+                    tL_messages_editForumTopic2.peer = w3cVar.getMessagesController().j1(w3cVar.a);
+                    tL_messages_editForumTopic2.topic_id = w3cVar.x.id;
+                    tL_messages_editForumTopic2.hidden = !w3cVar.d.d.h;
+                    tL_messages_editForumTopic2.flags |= 8;
+                    i3 = ((e) w3cVar).currentAccount;
+                    ConnectionsManager.getInstance(i3).sendRequest(tL_messages_editForumTopic2, new ng2((byte) 0));
+                }
+            }
+            TLRPC.TL_forumTopic tL_forumTopic3 = w3cVar.x;
+            long j4 = w3cVar.b;
+            tL_forumTopic3.icon_emoji_id = j4;
+            int i5 = tL_forumTopic3.flags;
+            if (j4 != 0) {
+                tL_forumTopic3.flags = i5 | 1;
+            } else {
+                tL_forumTopic3.flags = i5 & (-2);
+            }
+            tL_forumTopic3.title = obj2;
+            if (w3cVar.d != null) {
+                tL_forumTopic3.hidden = !r11.d.h;
+            }
+            q4c q4cVar = w3cVar.getMessagesController().h4;
+            long j5 = w3cVar.a;
+            q4cVar.getMessagesStorage().h2(j5, w3cVar.x, 35);
+            q4cVar.y(-j5, true);
+            w3cVar.finishFragment();
         }
     }
 }

@@ -1,11 +1,46 @@
 // default package
 
-/* compiled from: r8-map-id-f62e236920763c998eb624a0ee24bec0d616b5d14d253ce5ce80e1d3a8d76c43 */
-/* loaded from: classes.dex */
-public final class w64 {
-    public final o19 a;
+import java.util.regex.Matcher;
+import java.util.regex.Pattern;
 
-    public w64(o19 o19Var) {
-        this.a = o19Var;
+/* compiled from: r8-map-id-a1fbd2bd6d1f506293aad2a8b3024b9d8b92e90e827b38a0958e3a1a37fff2c9 */
+/* loaded from: classes.dex */
+public abstract class w64 {
+    public static final Pattern a = Pattern.compile("[\\\\&]");
+    public static final Pattern b = Pattern.compile("\\\\[!\"#$%&'()*+,./:;<=>?@\\[\\\\\\]^_`{|}~-]|&(?:#x[a-f0-9]{1,6}|#[0-9]{1,7}|[a-z][a-z0-9]{1,31});", 2);
+    public static final Pattern c;
+    public static final lhe d;
+
+    static {
+        Pattern.compile("(%[a-fA-F0-9]{0,2}|[^:/?#@!$&'()*+,;=a-zA-Z0-9\\-._~])");
+        c = Pattern.compile("[ \t\r\n]+");
+        d = new lhe();
+    }
+
+    public static String a(String str) {
+        if (!a.matcher(str).find()) {
+            return str;
+        }
+        Matcher matcher = b.matcher(str);
+        if (!matcher.find()) {
+            return str;
+        }
+        StringBuilder sb = new StringBuilder(str.length() + 16);
+        int i = 0;
+        do {
+            sb.append((CharSequence) str, i, matcher.start());
+            String group = matcher.group();
+            d.getClass();
+            if (group.charAt(0) == '\\') {
+                sb.append((CharSequence) group, 1, group.length());
+            } else {
+                sb.append(yl5.a(group));
+            }
+            i = matcher.end();
+        } while (matcher.find());
+        if (i != str.length()) {
+            sb.append((CharSequence) str, i, str.length());
+        }
+        return sb.toString();
     }
 }

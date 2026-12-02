@@ -1,53 +1,24 @@
 // default package
 
-import android.widget.EditText;
 import androidx.recyclerview.widget.RecyclerView;
 
-/* compiled from: r8-map-id-f62e236920763c998eb624a0ee24bec0d616b5d14d253ce5ce80e1d3a8d76c43 */
+/* compiled from: r8-map-id-a1fbd2bd6d1f506293aad2a8b3024b9d8b92e90e827b38a0958e3a1a37fff2c9 */
 /* loaded from: classes2.dex */
-public final class m5c extends pc9 {
-    public final /* synthetic */ int a;
-    public final /* synthetic */ long b;
-    public final /* synthetic */ s5c c;
+public final class m5c extends fd9 {
+    public final /* synthetic */ byte a;
 
-    public m5c(s5c s5cVar, int i, long j) {
-        this.c = s5cVar;
-        this.a = i;
-        this.b = j;
+    public /* synthetic */ m5c(byte b) {
+        this.a = b;
     }
 
-    @Override // pc9
-    public final void a(RecyclerView recyclerView, int i) {
-        EditText editText = this.c.w;
-        if (i == 1 && editText.hasFocus()) {
-            gl.u1(editText);
-            editText.clearFocus();
-        }
-    }
-
-    @Override // pc9
+    @Override // fd9
     public final void b(RecyclerView recyclerView, int i, int i2) {
-        s5c s5cVar = this.c;
-        s5cVar.o();
-        a86 a86Var = (a86) recyclerView.getLayoutManager();
-        if (a86Var == null || a86Var.M0() < s5cVar.s.c.size() - 3) {
-            return;
-        }
-        if (s5cVar.i()) {
-            s5cVar.j();
-            return;
-        }
-        boolean z = s5cVar.d;
-        int i3 = this.a;
-        if (z) {
-            fg7.s1(i3).F1().g(false);
-            return;
-        }
-        x3c x3cVar = fg7.s1(i3).h4;
-        long j = -this.b;
-        if (x3cVar.e(j)) {
-            return;
-        }
-        x3cVar.o(j);
+        byte b = this.a;
+    }
+
+    private final void c(RecyclerView recyclerView, int i, int i2) {
+    }
+
+    private final void d(RecyclerView recyclerView, int i, int i2) {
     }
 }

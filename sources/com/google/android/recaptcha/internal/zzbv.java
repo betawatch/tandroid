@@ -6,13 +6,13 @@ import com.google.android.gms.tasks.Task;
 import com.google.android.gms.tasks.TaskCompletionSource;
 import java.util.concurrent.CancellationException;
 
-/* compiled from: r8-map-id-f62e236920763c998eb624a0ee24bec0d616b5d14d253ce5ce80e1d3a8d76c43 */
+/* compiled from: r8-map-id-a1fbd2bd6d1f506293aad2a8b3024b9d8b92e90e827b38a0958e3a1a37fff2c9 */
 /* loaded from: classes.dex */
 public final class zzbv {
-    public static final Task zza(final ye3 ye3Var) {
+    public static final Task zza(final rf3 rf3Var) {
         final TaskCompletionSource taskCompletionSource = new TaskCompletionSource(new CancellationTokenSource().getToken());
-        ye3Var.invokeOnCompletion(new st4() { // from class: com.google.android.recaptcha.internal.zzbu
-            @Override // st4
+        rf3Var.invokeOnCompletion(new mu4() { // from class: com.google.android.recaptcha.internal.zzbu
+            @Override // mu4
             public final Object invoke(Object obj) {
                 Throwable th = (Throwable) obj;
                 boolean z = th instanceof CancellationException;
@@ -20,10 +20,10 @@ public final class zzbv {
                 if (z) {
                     taskCompletionSource2.setException((Exception) th);
                 } else {
-                    ye3 ye3Var2 = ye3Var;
-                    Throwable completionExceptionOrNull = ye3Var2.getCompletionExceptionOrNull();
+                    rf3 rf3Var2 = rf3Var;
+                    Throwable completionExceptionOrNull = rf3Var2.getCompletionExceptionOrNull();
                     if (completionExceptionOrNull == null) {
-                        taskCompletionSource2.setResult(ye3Var2.getCompleted());
+                        taskCompletionSource2.setResult(rf3Var2.getCompleted());
                     } else {
                         Exception exc = completionExceptionOrNull instanceof Exception ? (Exception) completionExceptionOrNull : null;
                         if (exc == null) {
@@ -32,7 +32,7 @@ public final class zzbv {
                         taskCompletionSource2.setException(exc);
                     }
                 }
-                return lec.a;
+                return gfc.a;
             }
         });
         return taskCompletionSource.getTask();

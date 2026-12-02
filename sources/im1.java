@@ -1,53 +1,83 @@
 // default package
 
-/* compiled from: r8-map-id-f62e236920763c998eb624a0ee24bec0d616b5d14d253ce5ce80e1d3a8d76c43 */
+import android.net.Uri;
+import android.text.TextUtils;
+
+/* compiled from: r8-map-id-a1fbd2bd6d1f506293aad2a8b3024b9d8b92e90e827b38a0958e3a1a37fff2c9 */
 /* loaded from: classes2.dex */
 public final /* synthetic */ class im1 implements Runnable {
     public final /* synthetic */ byte a;
-    public final /* synthetic */ ov1 b;
-    public final /* synthetic */ int c;
+    public final /* synthetic */ bw1 b;
+    public final /* synthetic */ String c;
 
-    public /* synthetic */ im1(ov1 ov1Var, int i, byte b) {
+    public /* synthetic */ im1(bw1 bw1Var, String str, byte b) {
         this.a = b;
-        this.b = ov1Var;
-        this.c = i;
+        this.b = bw1Var;
+        this.c = str;
     }
 
     @Override // java.lang.Runnable
     public final void run() {
-        byte b = this.a;
-        int i = this.c;
-        ov1 ov1Var = this.b;
-        switch (b) {
+        switch (this.a) {
             case 0:
-                ov1Var.a9(i);
+                bw1 bw1Var = this.b;
+                String str = this.c;
+                bw1Var.getClass();
+                if (str != null && str.length() != 0) {
+                    bw1Var.getMessagesController().L4(str, bw1Var.f);
+                    break;
+                } else {
+                    bw1Var.getSendMessagesHelper().q0(bda.b("/start", bw1Var.l6, null, null, null, false, null, null, null, true, 0, 0, null, false));
+                    break;
+                }
                 break;
             case 1:
-                ov1Var.b9(i);
+                this.b.Ba(this.c);
                 break;
             case 2:
-                ov1Var.getConnectionsManager().cancelRequest(i, true);
+                this.b.V8(this.c);
                 break;
             case 3:
-                this.b.K(this.c, 0, 0, 0, false, true);
+                this.b.sa(this.c, false);
                 break;
             case 4:
-                ov1Var.C8(i);
+                bw1 bw1Var2 = this.b;
+                String str2 = this.c;
+                bw1Var2.getClass();
+                bw1Var2.presentFragment(new k0d(str2));
                 break;
             case 5:
-                ov1Var.getConnectionsManager().cancelRequest(i, true);
+                bw1 bw1Var3 = this.b;
+                String str3 = this.c;
+                String str4 = bw1Var3.getMessagesController().l4.P1.f;
+                if (TextUtils.isEmpty(str4)) {
+                    str4 = "https://tonviewer.com/";
+                } else if (!str4.endsWith("/")) {
+                    str4 = str4.concat("/");
+                }
+                k11.w(bw1Var3.getParentActivity(), str4 + Uri.encode(str3), false);
                 break;
             case 6:
-                ov1Var.getConnectionsManager().cancelRequest(i, true);
+                k11.u(this.b.getParentActivity(), "tel:".concat(this.c));
                 break;
             case 7:
-                ov1Var.B8(i);
+                bw1 bw1Var4 = this.b;
+                ol.g(this.c);
+                b41.b0(bw1Var4).i(pf6.M0(2131747009, null)).j();
                 break;
             case 8:
-                ov1Var.G9(i);
+                this.b.W8(this.c);
+                break;
+            case 9:
+                k11.u(this.b.getParentActivity(), "tel:".concat(this.c));
+                break;
+            case 10:
+                bw1 bw1Var5 = this.b;
+                ol.g(this.c);
+                b41.b0(bw1Var5).i(pf6.M0(2131747009, null)).j();
                 break;
             default:
-                ov1Var.getConnectionsManager().cancelRequest(i, true);
+                k11.u(this.b.getParentActivity(), "https://fragment.com/username/".concat(this.c));
                 break;
         }
     }

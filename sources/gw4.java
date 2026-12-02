@@ -1,84 +1,86 @@
 // default package
 
-import android.animation.ValueAnimator;
-import android.content.Context;
-import android.view.MotionEvent;
+import java.util.ArrayList;
+import java.util.Comparator;
+import org.telegram.tgnet.ConnectionsManager;
+import org.telegram.tgnet.TLRPC;
 
-/* compiled from: r8-map-id-f62e236920763c998eb624a0ee24bec0d616b5d14d253ce5ce80e1d3a8d76c43 */
-/* loaded from: classes3.dex */
-public final class gw4 extends yx0 {
-    public final fw4 h1;
-    public ValueAnimator i1;
-    public uua j1;
-    public Boolean k1;
-    public vhc l1;
+/* compiled from: r8-map-id-a1fbd2bd6d1f506293aad2a8b3024b9d8b92e90e827b38a0958e3a1a37fff2c9 */
+/* loaded from: classes.dex */
+public final /* synthetic */ class gw4 implements Comparator {
+    public final /* synthetic */ byte a;
+    public final /* synthetic */ ArrayList b;
 
-    public gw4(Context context, atb atbVar, String str, float f) {
-        super(1, atbVar, context, false);
-        H(-14737633);
-        fw4 fw4Var = new fw4(dgc.t0, context, new d73(), f, str);
-        this.h1 = fw4Var;
-        fw4Var.H.setVisibility(8);
-        fw4Var.setMultipleOnClick(false);
-        fw4Var.setOnBackClickListener(new dw4(this, (byte) 0));
-        fw4Var.setOnSelectListener(new ew4((Object) this, (byte) 0));
-        wra wraVar = new wra(context, null);
-        this.b = wraVar;
-        int i = this.s0;
-        wraVar.setPadding(i, 0, i, 0);
-        this.b.addView(fw4Var);
+    public /* synthetic */ gw4(ArrayList arrayList, byte b) {
+        this.a = b;
+        this.b = arrayList;
     }
 
-    @Override // yx0
-    public final boolean A() {
-        return !this.h1.x;
-    }
-
-    @Override // yx0, android.app.Dialog, android.content.DialogInterface, kg0
-    public final void dismiss() {
-        y0(false, new dw4(this, (byte) 1));
-        super.dismiss();
-    }
-
-    @Override // yx0, android.app.Dialog, android.view.Window.Callback
-    public final boolean dispatchTouchEvent(MotionEvent motionEvent) {
-        if (motionEvent.getAction() != 0 || motionEvent.getY() >= this.h1.h()) {
-            return super.dispatchTouchEvent(motionEvent);
+    /* JADX WARN: Code restructure failed: missing block: B:31:0x0069, code lost:
+    
+        if (r8.a != 0) goto L35;
+     */
+    /* JADX WARN: Code restructure failed: missing block: B:41:0x006e, code lost:
+    
+        if (r8.a != 0) goto L31;
+     */
+    @Override // java.util.Comparator
+    /*
+        Code decompiled incorrectly, please refer to instructions dump.
+    */
+    public final int compare(Object obj, Object obj2) {
+        byte b = this.a;
+        ArrayList arrayList = this.b;
+        switch (b) {
+            case 0:
+                bs6 bs6Var = (bs6) obj;
+                bs6 bs6Var2 = (bs6) obj2;
+                if (bs6Var.a != 0) {
+                    break;
+                } else {
+                    break;
+                }
+                int indexOf = arrayList.indexOf(bs6Var);
+                int indexOf2 = arrayList.indexOf(bs6Var2);
+                if (indexOf <= indexOf2) {
+                    if (indexOf >= indexOf2) {
+                        return 0;
+                    }
+                    return -1;
+                }
+                return 1;
+            case 1:
+                int indexOf3 = arrayList.indexOf(Long.valueOf(((TLRPC.TL_messages_stickerSet) obj).set.id));
+                int indexOf4 = arrayList.indexOf(Long.valueOf(((TLRPC.TL_messages_stickerSet) obj2).set.id));
+                if (indexOf3 > indexOf4) {
+                    return 1;
+                }
+                return indexOf3 < indexOf4 ? -1 : 0;
+            default:
+                dw6 dw6Var = (dw6) obj;
+                dw6 dw6Var2 = (dw6) obj2;
+                int indexOf5 = arrayList.indexOf(dw6Var.a);
+                int i = ConnectionsManager.DEFAULT_DATACENTER_ID;
+                if (indexOf5 < 0) {
+                    indexOf5 = Integer.MAX_VALUE;
+                }
+                int indexOf6 = arrayList.indexOf(dw6Var2.a);
+                if (indexOf6 >= 0) {
+                    i = indexOf6;
+                }
+                if (indexOf5 >= i) {
+                    if (indexOf5 <= i) {
+                        int length = dw6Var.b.length();
+                        int length2 = dw6Var2.b.length();
+                        if (length >= length2) {
+                            if (length <= length2) {
+                                return 0;
+                            }
+                        }
+                    }
+                    return 1;
+                }
+                return -1;
         }
-        dismiss();
-        return true;
-    }
-
-    @Override // yx0, android.app.Dialog
-    public final void show() {
-        super.show();
-        y0(true, null);
-    }
-
-    public final void y0(boolean z, dw4 dw4Var) {
-        fw4 fw4Var = this.h1;
-        float translationY = fw4Var.getTranslationY();
-        float height = z ? 0.0f : (this.b.getHeight() - fw4Var.h()) + (gl.n * 2.5f);
-        this.k1 = Boolean.valueOf(z);
-        if (z) {
-            uua uuaVar = new uua(fw4Var, uua.p, height);
-            this.j1 = uuaVar;
-            uuaVar.m.a(0.75f);
-            this.j1.m.b(350.0f);
-            this.j1.a(new jk(this, height, dw4Var));
-            this.j1.h();
-            return;
-        }
-        ValueAnimator ofFloat = ValueAnimator.ofFloat(translationY, height);
-        this.i1 = ofFloat;
-        ofFloat.addUpdateListener(new ch4((Object) this, (byte) 7));
-        this.i1.addListener(new v5(this, dw4Var, (byte) 25));
-        this.i1.setDuration(450L);
-        this.i1.setInterpolator(q53.h);
-        this.i1.start();
-    }
-
-    public final /* synthetic */ void z0() {
-        super.dismiss();
     }
 }

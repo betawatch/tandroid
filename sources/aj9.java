@@ -1,37 +1,45 @@
 // default package
 
-/* compiled from: r8-map-id-f62e236920763c998eb624a0ee24bec0d616b5d14d253ce5ce80e1d3a8d76c43 */
-/* loaded from: classes.dex */
-public abstract class aj9 extends ag0 implements qu4 {
-    public final byte a;
+import android.os.Parcel;
+import android.os.Parcelable;
 
-    /* JADX WARN: Multi-variable type inference failed */
-    public aj9(int i, dy2 dy2Var) {
-        super(dy2Var);
-        if (dy2Var == null || dy2Var.getContext() == c44.a) {
-            this.a = i;
-        } else {
-            te6.i("Coroutines with restricted suspension must have EmptyCoroutineContext");
-            throw null;
-        }
+/* compiled from: r8-map-id-a1fbd2bd6d1f506293aad2a8b3024b9d8b92e90e827b38a0958e3a1a37fff2c9 */
+/* loaded from: classes.dex */
+public enum aj9 implements Parcelable {
+    /* JADX INFO: Fake field, exist only in values array */
+    EF0("discouraged"),
+    /* JADX INFO: Fake field, exist only in values array */
+    EF1("preferred"),
+    b("required");
+
+    public static final Parcelable.Creator<aj9> CREATOR = new vkd((byte) 5);
+    public final String a;
+
+    aj9(String str) {
+        this.a = str;
     }
 
-    @Override // qu4
-    public final int getArity() {
+    public static aj9 a(String str) {
+        for (aj9 aj9Var : values()) {
+            if (str.equals(aj9Var.a)) {
+                return aj9Var;
+            }
+        }
+        throw new zi9(jg4.y("Resident key requirement ", str, " not supported"));
+    }
+
+    @Override // android.os.Parcelable
+    public final int describeContents() {
+        return 0;
+    }
+
+    @Override // java.lang.Enum
+    public final String toString() {
         return this.a;
     }
 
-    @Override // dy2
-    public final qy2 getContext() {
-        return c44.a;
-    }
-
-    @Override // ag0
-    public final String toString() {
-        if (getCompletion() != null) {
-            return super.toString();
-        }
-        md9.a.getClass();
-        return nd9.a(this);
+    @Override // android.os.Parcelable
+    public final void writeToParcel(Parcel parcel, int i) {
+        parcel.writeString(this.a);
     }
 }

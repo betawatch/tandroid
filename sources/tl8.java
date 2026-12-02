@@ -1,48 +1,55 @@
 // default package
 
-import org.telegram.messenger.ImageReceiver;
+/* compiled from: r8-map-id-a1fbd2bd6d1f506293aad2a8b3024b9d8b92e90e827b38a0958e3a1a37fff2c9 */
+/* loaded from: classes.dex */
+public final class tl8 extends xxb {
+    public static final Object j = new Object();
+    public final cx6 e;
+    public final boolean f;
+    public final boolean g;
+    public final ww6 h;
+    public final long i;
 
-/* compiled from: r8-map-id-f62e236920763c998eb624a0ee24bec0d616b5d14d253ce5ce80e1d3a8d76c43 */
-/* loaded from: classes2.dex */
-public final class tl8 extends pl8 {
-    public final rr6 b;
-    public final nca c;
+    public tl8(ul8 ul8Var) {
+        this.e = ul8Var.u();
+        this.f = ul8Var.c0();
+        this.g = ul8Var.u0();
+        this.h = ul8Var.P0() ? ww6.f : null;
+        this.i = hic.T(ul8Var.z());
+    }
 
-    public tl8(nca ncaVar) {
-        iq5 iq5Var;
-        this.c = ncaVar;
-        rr6 rr6Var = ncaVar.y;
-        this.b = rr6Var;
-        this.a.q0(gl.M(7.0f));
-        ImageReceiver imageReceiver = this.a;
-        imageReceiver.o0(0, 0, true);
-        String str = rr6Var.g;
-        int i = rr6Var.C;
-        if (str != null) {
-            iq5Var = iq5.g(str);
-        } else {
-            String str2 = rr6Var.c;
-            if (str2 != null) {
-                iq5Var = iq5.g(str2);
-            } else if (rr6Var.I == null) {
-                imageReceiver.f();
-                iq5Var = null;
-            } else if (!rr6Var.b || rr6Var.d()) {
-                StringBuilder l = nm9.l(i, "thumb://", ":");
-                l.append(rr6Var.I);
-                iq5Var = iq5.g(l.toString());
-                imageReceiver.o0(rr6Var.J, rr6Var.K, true);
-            } else {
-                StringBuilder l2 = nm9.l(i, "vthumb://", ":");
-                l2.append(rr6Var.I);
-                iq5Var = iq5.g(l2.toString());
-            }
-        }
-        iq5 iq5Var2 = iq5Var;
-        if (iq5Var2 != null) {
-            imageReceiver.d0(iq5Var2, null, null, null, null, 0);
-        } else {
-            imageReceiver.f();
-        }
+    @Override // xxb
+    public final int b(Object obj) {
+        return j != obj ? -1 : 0;
+    }
+
+    @Override // xxb
+    public final uxb f(int i, uxb uxbVar, boolean z) {
+        ea eaVar = ea.c;
+        Object obj = j;
+        uxbVar.h(obj, obj, 0, this.i, 0L, false);
+        return uxbVar;
+    }
+
+    @Override // xxb
+    public final int h() {
+        return 1;
+    }
+
+    @Override // xxb
+    public final Object l(int i) {
+        return j;
+    }
+
+    @Override // xxb
+    public final wxb m(int i, wxb wxbVar, long j2) {
+        wxbVar.b(j, this.e, null, -9223372036854775807L, -9223372036854775807L, -9223372036854775807L, this.f, this.g, this.h, 0L, this.i, 0, 0, 0L);
+        wxbVar.j = false;
+        return wxbVar;
+    }
+
+    @Override // xxb
+    public final int o() {
+        return 1;
     }
 }

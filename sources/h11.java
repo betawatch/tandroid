@@ -1,64 +1,45 @@
 // default package
 
-import java.util.Arrays;
-import java.util.List;
-import org.telegram.messenger.beta.R;
+import android.content.DialogInterface;
+import java.util.Iterator;
+import java.util.Map;
+import org.telegram.tgnet.ConnectionsManager;
 
-/* compiled from: r8-map-id-f62e236920763c998eb624a0ee24bec0d616b5d14d253ce5ce80e1d3a8d76c43 */
-/* loaded from: classes2.dex */
-public abstract class h11 {
-    public static final List a = Arrays.asList(new f11(), new a11(), new c11(), new e11(), new b11(), new d11());
+/* compiled from: r8-map-id-a1fbd2bd6d1f506293aad2a8b3024b9d8b92e90e827b38a0958e3a1a37fff2c9 */
+/* loaded from: classes.dex */
+public final /* synthetic */ class h11 implements DialogInterface.OnCancelListener {
+    public final /* synthetic */ byte a;
+    public final /* synthetic */ int b;
 
-    public float a() {
-        return 0.85f;
+    public /* synthetic */ h11(int i, byte b) {
+        this.a = b;
+        this.b = i;
     }
 
-    public int b() {
-        return -16777216;
-    }
-
-    public float c() {
-        return 0.25f;
-    }
-
-    public int d() {
-        return R.raw.photo_arrow;
-    }
-
-    public float e() {
-        return 1.0f;
-    }
-
-    public float f() {
-        return 0.4f;
-    }
-
-    public float g() {
-        return 1.0f;
-    }
-
-    public String h(int i) {
-        if (i == 0) {
-            return "blitWithMask";
+    @Override // android.content.DialogInterface.OnCancelListener
+    public final void onCancel(DialogInterface dialogInterface) {
+        byte b = this.a;
+        int i = this.b;
+        switch (b) {
+            case 0:
+                ConnectionsManager.getInstance(ygc.t0).cancelRequest(i, true);
+                break;
+            default:
+                pf6 D0 = pf6.D0();
+                if (i != 0) {
+                    Iterator it = D0.T.entrySet().iterator();
+                    while (it.hasNext()) {
+                        lf6 lf6Var = (lf6) ((Map.Entry) it.next()).getValue();
+                        if (lf6Var.c == i) {
+                            ConnectionsManager.getInstance(lf6Var.d).cancelRequest(i, true);
+                            it.remove();
+                            lf6Var.a();
+                            break;
+                        }
+                    }
+                    break;
+                }
+                break;
         }
-        if (i == 1) {
-            return "compositeWithMask";
-        }
-        if (i != 2) {
-            return null;
-        }
-        return "brush";
-    }
-
-    public float i() {
-        return 1.0f;
-    }
-
-    public float j() {
-        return 0.15f;
-    }
-
-    public int k() {
-        return R.drawable.paint_radial_brush;
     }
 }

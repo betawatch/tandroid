@@ -1,42 +1,28 @@
 // default package
 
-import java.util.Collections;
-import java.util.Map;
-
-/* compiled from: r8-map-id-f62e236920763c998eb624a0ee24bec0d616b5d14d253ce5ce80e1d3a8d76c43 */
+/* compiled from: r8-map-id-a1fbd2bd6d1f506293aad2a8b3024b9d8b92e90e827b38a0958e3a1a37fff2c9 */
 /* loaded from: classes.dex */
 public final class b94 {
-    public static volatile b94 a;
-    public static final b94 b;
+    public final s37 a;
+    public final long b;
+    public final long c;
+    public final boolean d;
+    public final boolean e;
+    public final boolean f;
+    public final boolean g;
+    public final boolean h;
+    public final byte i;
 
-    static {
-        b94 b94Var = new b94();
-        Map map = Collections.EMPTY_MAP;
-        b = b94Var;
-    }
-
-    public static b94 a() {
-        b94 b94Var;
-        h19 h19Var = h19.c;
-        b94 b94Var2 = a;
-        if (b94Var2 != null) {
-            return b94Var2;
-        }
-        synchronized (b94.class) {
-            b94Var = a;
-            if (b94Var == null) {
-                Class cls = a94.a;
-                b94 b94Var3 = null;
-                if (cls != null) {
-                    try {
-                        b94Var3 = (b94) cls.getDeclaredMethod("getEmptyRegistry", null).invoke(null, null);
-                    } catch (Exception unused) {
-                    }
-                }
-                b94Var = b94Var3 != null ? b94Var3 : b;
-                a = b94Var;
-            }
-        }
-        return b94Var;
+    /* JADX WARN: Multi-variable type inference failed */
+    public b94(s37 s37Var, long j, long j2, boolean z, boolean z2, boolean z3, boolean z4, boolean z5, int i) {
+        this.a = s37Var;
+        this.b = j;
+        this.c = j2;
+        this.d = z;
+        this.e = z2;
+        this.f = z3;
+        this.g = z4;
+        this.h = z5;
+        this.i = i;
     }
 }

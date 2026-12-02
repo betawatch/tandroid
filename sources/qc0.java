@@ -1,130 +1,15 @@
 // default package
 
-import android.graphics.Canvas;
-import android.graphics.Paint;
-import android.text.Spannable;
-import android.text.style.ReplacementSpan;
-import android.view.View;
-import org.telegram.messenger.ImageReceiver;
-import org.telegram.tgnet.TLRPC;
+import android.content.Context;
 
-/* compiled from: r8-map-id-f62e236920763c998eb624a0ee24bec0d616b5d14d253ce5ce80e1d3a8d76c43 */
+/* compiled from: r8-map-id-a1fbd2bd6d1f506293aad2a8b3024b9d8b92e90e827b38a0958e3a1a37fff2c9 */
 /* loaded from: classes2.dex */
-public final class qc0 extends ReplacementSpan {
-    public final Paint a;
-    public final ImageReceiver b;
-    public final bc0 c;
-    public float d;
-    public final int e;
-    public View f;
-    public boolean h;
-    public final wc n;
-    public float r;
-    public int s;
-    public boolean w;
+public final class qc0 extends ad0 {
+    public final /* synthetic */ qk4 H;
 
-    public qc0(float f, int i, View view) {
-        this.h = true;
-        this.n = new wc(this, (byte) 2);
-        this.s = or7.d4;
-        this.w = true;
-        this.e = i;
-        ImageReceiver imageReceiver = new ImageReceiver(view);
-        this.b = imageReceiver;
-        imageReceiver.K0 = true;
-        this.c = new bc0((atb) null);
-        imageReceiver.q0(gl.M(f));
-        this.d = f;
-        Paint paint = new Paint(1);
-        this.a = paint;
-        paint.setShadowLayer(gl.M(1.0f), 0.0f, gl.M(0.66f), 855638016);
-        d(view);
-    }
-
-    public static void a(CharSequence charSequence, bqb bqbVar) {
-        if (charSequence == null || !(charSequence instanceof Spannable)) {
-            return;
-        }
-        Spannable spannable = (Spannable) charSequence;
-        for (qc0 qc0Var : (qc0[]) spannable.getSpans(0, spannable.length(), qc0.class)) {
-            qc0Var.d(bqbVar);
-        }
-    }
-
-    public final void b(TLRPC.Chat chat) {
-        bc0 bc0Var = this.c;
-        bc0Var.p(chat);
-        this.b.U(chat, bc0Var, null);
-    }
-
-    public final void c(long j) {
-        int i = this.e;
-        if (j >= 0) {
-            e(fg7.s1(i).X1(Long.valueOf(j)));
-        } else {
-            b(fg7.s1(i).M0(Long.valueOf(-j)));
-        }
-    }
-
-    public final void d(View view) {
-        View view2 = this.f;
-        if (view2 != view) {
-            wc wcVar = this.n;
-            ImageReceiver imageReceiver = this.b;
-            if (view2 != null) {
-                view2.removeOnAttachStateChangeListener(wcVar);
-                if (this.f.isAttachedToWindow() && !view.isAttachedToWindow()) {
-                    imageReceiver.K();
-                }
-            }
-            View view3 = this.f;
-            if ((view3 == null || !view3.isAttachedToWindow()) && view != null && view.isAttachedToWindow()) {
-                imageReceiver.I();
-            }
-            this.f = view;
-            imageReceiver.p0(view);
-            if (view != null) {
-                view.addOnAttachStateChangeListener(wcVar);
-            }
-        }
-    }
-
-    @Override // android.text.style.ReplacementSpan
-    public final void draw(Canvas canvas, CharSequence charSequence, int i, int i2, float f, int i3, int i4, int i5, Paint paint) {
-        if (this.h) {
-            int i6 = this.s;
-            int alpha = paint.getAlpha();
-            Paint paint2 = this.a;
-            if (i6 != alpha) {
-                int alpha2 = paint.getAlpha();
-                this.s = alpha2;
-                paint2.setAlpha(alpha2);
-                paint2.setShadowLayer(gl.M(1.0f), 0.0f, gl.M(0.66f), etb.p1(this.s / 255.0f, 855638016));
-            }
-            canvas.drawCircle((gl.M(this.d) / 2.0f) + 0.0f + f, ((i3 + i5) / 2.0f) + this.r, gl.M(this.d) / 2.0f, paint2);
-        }
-        float f2 = 0.0f + f;
-        float M = (((i3 + i5) / 2.0f) + this.r) - (gl.M(this.d) / 2.0f);
-        float M2 = gl.M(this.d);
-        float M3 = gl.M(this.d);
-        ImageReceiver imageReceiver = this.b;
-        imageReceiver.i0(f2, M, M2, M3);
-        imageReceiver.setAlpha(this.w ? paint.getAlpha() / 255.0f : 1.0f);
-        imageReceiver.h(canvas, null);
-    }
-
-    public final void e(TLRPC.User user) {
-        bc0 bc0Var = this.c;
-        bc0Var.q(user);
-        this.b.U(user, bc0Var, null);
-    }
-
-    @Override // android.text.style.ReplacementSpan
-    public final int getSize(Paint paint, CharSequence charSequence, int i, int i2, Paint.FontMetricsInt fontMetricsInt) {
-        return gl.M(this.d);
-    }
-
-    public qc0(int i, View view) {
-        this(18.0f, i, view);
+    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
+    public qc0(qk4 qk4Var, Context context, stb stbVar, tc0 tc0Var) {
+        super(context, stbVar, tc0Var);
+        this.H = qk4Var;
     }
 }

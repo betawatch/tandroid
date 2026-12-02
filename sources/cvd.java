@@ -1,19 +1,74 @@
 // default package
 
-/* compiled from: r8-map-id-f62e236920763c998eb624a0ee24bec0d616b5d14d253ce5ce80e1d3a8d76c43 */
+/* compiled from: r8-map-id-a1fbd2bd6d1f506293aad2a8b3024b9d8b92e90e827b38a0958e3a1a37fff2c9 */
 /* loaded from: classes.dex */
-public final class cvd implements hv7 {
-    public static final cvd a = new cvd();
-
-    static {
-        psb.z(psb.p(uid.class, psb.t(psb.p(uid.class, psb.t(psb.p(uid.class, new nhd(1)), 2)), 3)));
+public final class cvd extends lcf {
+    @Override // lcf
+    public final wud a(c0e c0eVar) {
+        wud wudVar;
+        wud wudVar2 = wud.d;
+        synchronized (c0eVar) {
+            wudVar = c0eVar.b;
+            if (wudVar != wudVar2) {
+                c0eVar.b = wudVar2;
+            }
+        }
+        return wudVar;
     }
 
-    @Override // t44
-    public final /* synthetic */ void a(Object obj, Object obj2) {
-        if (obj != null) {
-            throw new ClassCastException();
+    @Override // lcf
+    public final evd b(c0e c0eVar) {
+        evd evdVar;
+        evd evdVar2 = evd.c;
+        synchronized (c0eVar) {
+            evdVar = c0eVar.c;
+            if (evdVar != evdVar2) {
+                c0eVar.c = evdVar2;
+            }
         }
-        throw null;
+        return evdVar;
+    }
+
+    @Override // lcf
+    public final void c(evd evdVar, evd evdVar2) {
+        evdVar.b = evdVar2;
+    }
+
+    @Override // lcf
+    public final void d(evd evdVar, Thread thread) {
+        evdVar.a = thread;
+    }
+
+    @Override // lcf
+    public final boolean e(c0e c0eVar, wud wudVar, wud wudVar2) {
+        synchronized (c0eVar) {
+            if (c0eVar.b != wudVar) {
+                return false;
+            }
+            c0eVar.b = wudVar2;
+            return true;
+        }
+    }
+
+    @Override // lcf
+    public final boolean f(kvd kvdVar, Object obj, Object obj2) {
+        synchronized (kvdVar) {
+            if (kvdVar.a != obj) {
+                return false;
+            }
+            kvdVar.a = obj2;
+            return true;
+        }
+    }
+
+    @Override // lcf
+    public final boolean g(kvd kvdVar, evd evdVar, evd evdVar2) {
+        synchronized (kvdVar) {
+            if (kvdVar.c != evdVar) {
+                return false;
+            }
+            kvdVar.c = evdVar2;
+            return true;
+        }
     }
 }

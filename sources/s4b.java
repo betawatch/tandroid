@@ -1,46 +1,78 @@
 // default package
 
 import android.content.Context;
+import android.text.SpannableString;
+import android.text.TextUtils;
+import android.view.View;
+import android.widget.TextView;
+import org.telegram.tgnet.tl.TL_stars;
 
-/* compiled from: r8-map-id-f62e236920763c998eb624a0ee24bec0d616b5d14d253ce5ce80e1d3a8d76c43 */
+/* compiled from: r8-map-id-a1fbd2bd6d1f506293aad2a8b3024b9d8b92e90e827b38a0958e3a1a37fff2c9 */
 /* loaded from: classes2.dex */
-public final class s4b extends a5b {
-    public final /* synthetic */ boolean n0;
-    public final /* synthetic */ int o0;
-    public final /* synthetic */ d5b p0;
+public final class s4b extends bec {
+    public static final /* synthetic */ int b = 0;
 
-    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
-    public s4b(d5b d5bVar, Context context, atb atbVar, boolean z, int i) {
-        super(context, atbVar);
-        this.p0 = d5bVar;
-        this.n0 = z;
-        this.o0 = i;
+    static {
+        bec.h(new s4b());
     }
 
-    @Override // a5b
-    public final void e(int i) {
-        long j = i;
-        d5b d5bVar = this.p0;
-        d5bVar.D0(j);
-        o51 o51Var = d5bVar.s1;
-        if (o51Var != null) {
-            o51Var.i(m4b.Z0(false, ue6.a0(null, null, 2131744691, ue6.E(j, ',')), d5bVar.I1), true, true);
-        }
-        if (this.n0) {
-            sc6 sc6Var = d5bVar.w1;
-            sc6Var.g = j;
-            d5bVar.x1.set(sc6Var);
-            int i2 = this.o0;
-            f(dj5.b(i2, i, 3), dj5.b(i2, i, 4), true);
-        }
+    public static cec i(int i, int i2, TL_stars.TL_starsTopupOption tL_starsTopupOption) {
+        cec L = cec.L(s4b.class);
+        L.d = i;
+        L.A = i2;
+        long j = tL_starsTopupOption.stars;
+        L.C = j;
+        L.m = pf6.H(' ', "StarsCount", (int) j);
+        L.n = tL_starsTopupOption.loadingStorePrice ? null : aj0.h().e(tL_starsTopupOption.amount, tL_starsTopupOption.currency);
+        L.H = tL_starsTopupOption;
+        return L;
     }
 
-    @Override // a5b
-    public final void setValue(int i) {
-        super.setValue(i);
-        if (this.n0) {
-            int i2 = this.o0;
-            f(dj5.b(i2, i, 3), dj5.b(i2, i, 4), true);
+    @Override // bec
+    public final void b(View view, cec cecVar, boolean z, lfc lfcVar, qfc qfcVar) {
+        t4b t4bVar = (t4b) view;
+        int i = cecVar.A;
+        CharSequence charSequence = cecVar.m;
+        CharSequence charSequence2 = cecVar.n;
+        un unVar = t4bVar.e;
+        TextView textView = t4bVar.d;
+        boolean equals = TextUtils.equals(textView.getText(), charSequence);
+        t4bVar.n = i;
+        if (!equals) {
+            t4bVar.r.e(true, i);
         }
+        textView.setText(charSequence);
+        if (charSequence2 == null) {
+            if (t4bVar.f == null) {
+                SpannableString spannableString = new SpannableString("x");
+                t4bVar.f = spannableString;
+                spannableString.setSpan(new ye6(ol.M(55.0f), unVar), 0, t4bVar.f.length(), 33);
+            }
+            charSequence2 = t4bVar.f;
+        }
+        unVar.setText(charSequence2);
+        float f = pf6.a0 ? -1.0f : 1.0f;
+        if (equals) {
+            textView.animate().translationX(f * (i - 1) * ol.M(2.66f)).setDuration(320L).setInterpolator(j63.h).start();
+        } else {
+            textView.setTranslationX(f * (i - 1) * ol.M(2.66f));
+        }
+        t4bVar.h = z;
+        t4bVar.invalidate();
+    }
+
+    @Override // bec
+    public final boolean c(cec cecVar, cec cecVar2) {
+        return cecVar.A == cecVar2.A && cecVar.d == cecVar2.d && TextUtils.equals(cecVar.n, cecVar2.n);
+    }
+
+    @Override // bec
+    public final View d(Context context, mc9 mc9Var, int i, stb stbVar) {
+        return new t4b(context, stbVar);
+    }
+
+    @Override // bec
+    public final boolean e(cec cecVar, cec cecVar2) {
+        return cecVar.d == cecVar2.d;
     }
 }

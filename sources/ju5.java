@@ -1,23 +1,33 @@
 // default package
 
-/* compiled from: r8-map-id-f62e236920763c998eb624a0ee24bec0d616b5d14d253ce5ce80e1d3a8d76c43 */
+/* compiled from: r8-map-id-a1fbd2bd6d1f506293aad2a8b3024b9d8b92e90e827b38a0958e3a1a37fff2c9 */
 /* loaded from: classes.dex */
-public final class ju5 implements i06 {
-    public static final ju5 a = new ju5();
-    public static final gr8 b = new gr8("kotlin.Int", fr8.d);
+public final class ju5 implements d29, p7a {
+    public final Object a;
 
-    @Override // i06
-    public final void b(m30 m30Var, Object obj) {
-        m30Var.d(((Number) obj).intValue());
+    public /* synthetic */ ju5(Object obj) {
+        this.a = obj;
     }
 
-    @Override // i06
-    public final Object c(qqf qqfVar) {
-        return Integer.valueOf(qqfVar.c());
+    public static ju5 a(Object obj) {
+        if (obj != null) {
+            return new ju5(obj);
+        }
+        h7d.j("instance cannot be null");
+        return null;
     }
 
-    @Override // i06
-    public final mda d() {
-        return b;
+    public final Object b() {
+        if (vpd.b == null) {
+            vpd.b = new s40();
+        }
+        synchronized (vpd.a) {
+        }
+        throw new IllegalStateException("Must call PhenotypeContext.setContext() first");
+    }
+
+    @Override // e29
+    public final Object get() {
+        return this.a;
     }
 }

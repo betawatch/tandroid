@@ -1,105 +1,20 @@
 // default package
 
-import android.content.Context;
-import android.graphics.drawable.Drawable;
-import android.view.ViewConfiguration;
-import android.view.ViewGroup;
+import android.os.Parcel;
+import android.os.Parcelable;
 
-/* compiled from: r8-map-id-f62e236920763c998eb624a0ee24bec0d616b5d14d253ce5ce80e1d3a8d76c43 */
-/* loaded from: classes2.dex */
-public abstract class tf0 extends ViewGroup implements tra {
-    public boolean a;
-    public qf0 b;
-    public int c;
-    public p1 d;
-    public Runnable e;
+/* compiled from: r8-map-id-a1fbd2bd6d1f506293aad2a8b3024b9d8b92e90e827b38a0958e3a1a37fff2c9 */
+/* loaded from: classes.dex */
+public final class tf0 extends c4 {
+    public static final Parcelable.Creator<tf0> CREATOR = new zse((byte) 15);
+    public String a;
+    public String b;
 
-    public tf0(Context context) {
-        super(context);
-        this.a = false;
-        this.b = null;
-        this.c = 0;
-        this.d = null;
-        setWillNotDraw(false);
-        setFocusable(true);
-        setHapticFeedbackEnabled(true);
-    }
-
-    public static float r(Drawable drawable, float f, float f2, float f3) {
-        float intrinsicWidth = (drawable.getIntrinsicWidth() * f3) / drawable.getIntrinsicHeight();
-        int i = (int) f;
-        int i2 = (int) f2;
-        drawable.setBounds(i, i2, ((int) intrinsicWidth) + i, ((int) f3) + i2);
-        return intrinsicWidth;
-    }
-
-    public static void s(int i, int i2, Drawable drawable) {
-        drawable.setBounds(i, i2, drawable.getIntrinsicWidth() + i, drawable.getIntrinsicHeight() + i2);
-    }
-
-    public static void t(Drawable drawable, float f, float f2) {
-        int i = (int) f;
-        int i2 = (int) f2;
-        drawable.setBounds(i, i2, drawable.getIntrinsicWidth() + i, drawable.getIntrinsicHeight() + i2);
-    }
-
-    @Override // tra
-    public final void d(Runnable runnable) {
-        this.e = runnable;
-    }
-
-    public int getBoundsLeft() {
-        return 0;
-    }
-
-    public int getBoundsRight() {
-        return getWidth();
-    }
-
-    @Override // android.view.View
-    public final boolean hasOverlappingRendering() {
-        return false;
-    }
-
-    @Override // android.view.View
-    public void invalidate() {
-        Runnable runnable = this.e;
-        if (runnable != null) {
-            runnable.run();
-        }
-        super.invalidate();
-    }
-
-    public final void o() {
-        this.a = false;
-        qf0 qf0Var = this.b;
-        if (qf0Var != null) {
-            removeCallbacks(qf0Var);
-        }
-        p1 p1Var = this.d;
-        if (p1Var != null) {
-            removeCallbacks(p1Var);
-        }
-    }
-
-    public void p() {
-        super.invalidate();
-    }
-
-    public boolean q() {
-        return true;
-    }
-
-    public final void u() {
-        if (this.a) {
-            return;
-        }
-        this.a = true;
-        p1 p1Var = this.d;
-        if (p1Var == null) {
-            p1Var = new p1(this, (byte) 8);
-            this.d = p1Var;
-        }
-        postDelayed(p1Var, ViewConfiguration.getTapTimeout());
+    @Override // android.os.Parcelable
+    public final void writeToParcel(Parcel parcel, int i) {
+        int r = w4f.r(parcel, 20293);
+        w4f.l(parcel, 2, this.a);
+        w4f.l(parcel, 3, this.b);
+        w4f.s(parcel, r);
     }
 }

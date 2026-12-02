@@ -1,59 +1,24 @@
 // default package
 
-import android.graphics.Canvas;
-import android.graphics.Path;
+import android.media.MediaFormat;
 import org.telegram.ui.PhotoViewer;
 
-/* compiled from: r8-map-id-f62e236920763c998eb624a0ee24bec0d616b5d14d253ce5ce80e1d3a8d76c43 */
+/* compiled from: r8-map-id-a1fbd2bd6d1f506293aad2a8b3024b9d8b92e90e827b38a0958e3a1a37fff2c9 */
 /* loaded from: classes2.dex */
-public final class fh8 extends w7b {
-    private final Path t0;
-    public boolean u0;
-    public final lm v0;
-    public final /* synthetic */ PhotoViewer w0;
+public final class fh8 implements ukc {
+    public final /* synthetic */ PhotoViewer a;
 
-    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
     public fh8(PhotoViewer photoViewer) {
-        super(photoViewer.o5, photoViewer.F, photoViewer.w2, photoViewer.c0);
-        this.w0 = photoViewer;
-        this.t0 = new Path();
-        this.v0 = new lm(this, 0L, 420L, q53.h);
+        this.a = photoViewer;
     }
 
-    public final void m(boolean z, boolean z2) {
-        this.u0 = z;
-        if (!z2) {
-            this.v0.f(z, true);
+    @Override // ukc
+    public final void b(long j, long j2, dr4 dr4Var, MediaFormat mediaFormat) {
+        mlc mlcVar;
+        PhotoViewer photoViewer = this.a;
+        if (!photoViewer.I4 || (mlcVar = photoViewer.G2) == null) {
+            return;
         }
-        invalidate();
-    }
-
-    @Override // w7b, o51, android.view.View
-    public final void onDraw(Canvas canvas) {
-        canvas.save();
-        this.t0.rewind();
-        this.t0.addRoundRect(this.n0, gl.M(this.r0), gl.M(this.r0), Path.Direction.CW);
-        canvas.clipPath(this.t0);
-        canvas.translate(-getX(), -getY());
-        PhotoViewer photoViewer = this.w0;
-        if (this == photoViewer.u5 || this == photoViewer.v5) {
-            canvas.translate(-photoViewer.t5.getX(), -photoViewer.t5.getY());
-        }
-        photoViewer.Q(canvas, this.m0, -13948117, 855638016, false, true, false);
-        float d = this.v0.d(this.u0);
-        if (d > 0.0f) {
-            canvas.drawColor(etb.p1(d, -1));
-        }
-        setTextColor(yn2.f(d, -1, -16777216));
-        canvas.restore();
-        super.onDraw(canvas);
-    }
-
-    @Override // android.view.View
-    public final void onDrawForeground(Canvas canvas) {
-        canvas.save();
-        canvas.clipPath(this.t0);
-        super.onDrawForeground(canvas);
-        canvas.restore();
+        ol.d3(new d78(this, mlcVar, (byte) 14));
     }
 }

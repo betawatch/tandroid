@@ -1,246 +1,78 @@
 // default package
 
 import android.content.Context;
-import android.content.IntentFilter;
-import android.graphics.RectF;
-import android.media.AudioDeviceInfo;
-import android.net.Uri;
-import android.os.Build;
-import android.os.Handler;
-import android.provider.Settings;
+import android.graphics.Canvas;
+import android.graphics.Path;
 import android.view.View;
-import java.util.List;
-import org.telegram.ui.ActionBar.ActionBarPopupWindow$ActionBarPopupWindowLayout;
 
-/* compiled from: r8-map-id-f62e236920763c998eb624a0ee24bec0d616b5d14d253ce5ce80e1d3a8d76c43 */
-/* loaded from: classes.dex */
-public final class g00 implements s57 {
-    public boolean a;
-    public final Object b;
-    public final Object c;
-    public final Object d;
-    public final Object e;
-    public final Object f;
-    public final Object h;
-    public Object n;
-    public Object r;
-    public Object s;
-    public Object w;
+/* compiled from: r8-map-id-a1fbd2bd6d1f506293aad2a8b3024b9d8b92e90e827b38a0958e3a1a37fff2c9 */
+/* loaded from: classes2.dex */
+public final class g00 extends m0b {
+    Path H0;
+    public final float[] I0;
+    public final /* synthetic */ short J0;
+    public final /* synthetic */ l00 K0;
 
-    public g00(Context context, m0 m0Var, a00 a00Var, AudioDeviceInfo audioDeviceInfo) {
-        Context applicationContext = context.getApplicationContext();
-        this.b = applicationContext;
-        this.c = m0Var;
-        this.w = a00Var;
-        this.s = audioDeviceInfo;
-        Handler handler = new Handler(mhc.z(), null);
-        this.d = handler;
-        this.e = new e00(this);
-        this.f = new zj(this, (byte) 2);
-        de9 de9Var = d00.e;
-        String str = Build.MANUFACTURER;
-        Uri uriFor = (str.equals("Amazon") || str.equals("Xiaomi")) ? Settings.Global.getUriFor("external_surround_sound_enabled") : null;
-        this.h = uriFor != null ? new f00(this, handler, applicationContext.getContentResolver(), uriFor) : null;
+    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
+    /* JADX WARN: Multi-variable type inference failed */
+    public g00(l00 l00Var, Context context, stb stbVar, e00 e00Var, v10 v10Var, v10 v10Var2, v10 v10Var3, v10 v10Var4, v10 v10Var5, v10 v10Var6, int i) {
+        super(context, stbVar, e00Var, v10Var, null, v10Var2, v10Var3, v10Var4, v10Var5, v10Var6);
+        this.K0 = l00Var;
+        this.J0 = i;
+        this.H0 = new Path();
+        this.I0 = new float[8];
     }
 
-    @Override // s57
-    public final boolean a() {
-        return false;
+    @Override // m0b, android.view.ViewGroup, android.view.View
+    public final void dispatchDraw(Canvas canvas) {
+        canvas.save();
+        canvas.clipPath(this.H0);
+        super.dispatchDraw(canvas);
+        canvas.restore();
     }
 
-    @Override // s57
-    public final void b(uqa uqaVar, r7 r7Var) {
-        boolean z = uqaVar != null;
-        this.a = z;
-        ((es1) this.b).setCenterMenuVisible(z);
-        ((ks1) this.c).E(this.a);
-    }
-
-    @Override // s57
-    public final boolean c(r7 r7Var, RectF rectF) {
-        ((ks1) this.c).G(rectF);
-        return true;
-    }
-
-    @Override // s57
-    public final boolean d() {
-        return true;
-    }
-
-    @Override // s57
-    public final boolean e(r7 r7Var) {
-        return false;
-    }
-
-    public final void f(int i, String str, boolean z, Runnable runnable) {
-        int i2;
-        int i3;
-        a8 a8Var = new a8(0, (atb) this.r, ((es1) this.b).getContext(), false, false);
-        a8Var.setPadding(gl.M(18.0f), 0, gl.M(18.0f), 0);
-        a8Var.setMinimumWidth(gl.M(232.0f));
-        a8Var.j(str, i, null);
-        if (z) {
-            i3 = etb.p7;
-            i2 = i3;
-        } else {
-            i2 = etb.E8;
-            i3 = etb.F8;
+    @Override // android.view.ViewGroup
+    public final boolean drawChild(Canvas canvas, View view, long j) {
+        if (view == this.b) {
+            return true;
         }
-        a8Var.c(i2, i3);
-        a8Var.h(0.12f, z ? etb.p7 : etb.E8);
-        a8Var.setOnClickListener(new fc1((Object) this, (Object) runnable, (byte) 2));
-        ((ActionBarPopupWindow$ActionBarPopupWindowLayout) this.s).a(a8Var, vxe.o(-1, 48));
+        return super.drawChild(canvas, view, j);
     }
 
-    @Override // s57
-    public final boolean g() {
-        return true;
+    @Override // m0b
+    public final int getFinalHeight() {
+        return ol.M(this.J0);
     }
 
-    @Override // s57
-    public final int getButtonsGlassBackgroundColor() {
-        return ((yq1) this.n).K1();
+    @Override // m0b
+    public final float getRealHeight() {
+        return ol.M(this.J0);
     }
 
-    @Override // s57
-    public final ml0 getButtonsGlassColorProvider() {
-        return (yq1) this.n;
-    }
-
-    @Override // s57
-    public final int getMenuAnchorTint() {
-        return 0;
-    }
-
-    @Override // s57
-    public final int getMenuDimAlpha() {
-        return -1;
-    }
-
-    @Override // s57
-    public final int getMenuExtraBelow() {
-        return 0;
-    }
-
-    @Override // s57
-    public final ml0 getMenuGlassColorProvider() {
-        return (ml0) this.h;
-    }
-
-    @Override // s57
-    public final View getMenuHostView() {
-        return ((ks1) this.c).a.U;
-    }
-
-    @Override // s57
-    public final int getMenuMaxHeight() {
-        return 0;
-    }
-
-    @Override // s57
-    public final atb getMenuResourcesProvider() {
-        return (atb) this.r;
-    }
-
-    @Override // s57
-    public final int getMenuRise() {
-        return 0;
-    }
-
-    @Override // s57
-    public final View getMenuView() {
-        return ((es1) this.b).getContainer();
-    }
-
-    @Override // s57
-    public final uqa getOpenMenuOverlay() {
-        if (this.a) {
-            return (uqa) this.d;
-        }
-        return null;
-    }
-
-    @Override // s57
-    public final boolean h() {
-        return false;
-    }
-
-    @Override // s57
-    public final boolean i() {
-        return true;
-    }
-
-    @Override // s57
-    public final boolean j(r7 r7Var) {
-        return true;
-    }
-
-    @Override // s57
-    public final ul0 k(uqa uqaVar) {
-        ul0 c = ((wl0) this.e).c(uqaVar, null, false);
-        c.q((ml0) this.h);
-        zo8.r(c, gl.M(22.0f), 6.0f);
-        return c;
-    }
-
-    @Override // s57
-    public final boolean l() {
-        return false;
-    }
-
-    public final List m() {
-        mta mtaVar;
-        if (Build.VERSION.SDK_INT >= 32 && (mtaVar = (mta) this.n) != null) {
-            return mtaVar.b();
-        }
-        mr5 mr5Var = or5.b;
-        return de9.e;
-    }
-
-    public final void n(d00 d00Var) {
-        if (!this.a || d00Var.equals((d00) this.r)) {
-            return;
-        }
-        this.r = d00Var;
-        w40 w40Var = (w40) ((m0) this.c).b;
-        w40Var.f();
-        d00 d00Var2 = w40Var.g;
-        if (d00Var2 == null || d00Var.equals(d00Var2)) {
-            return;
-        }
-        w40Var.g = d00Var;
-        ib6 ib6Var = w40Var.e;
-        if (ib6Var != null) {
-            ib6Var.e(-1, new i00((byte) 6));
+    @Override // android.view.View
+    public final void invalidate() {
+        super.invalidate();
+        i00 i00Var = this.K0.T1;
+        if (i00Var != null) {
+            i00Var.invalidate();
         }
     }
 
-    public final void o() {
-        List m = m();
-        Context context = (Context) this.b;
-        a00 a00Var = (a00) this.w;
-        AudioDeviceInfo audioDeviceInfo = (AudioDeviceInfo) this.s;
-        de9 de9Var = d00.e;
-        n(d00.b(context, context.registerReceiver(null, new IntentFilter("android.media.action.HDMI_AUDIO_PLUG")), a00Var, audioDeviceInfo, m));
+    @Override // m0b
+    public final void k(int i) {
+        this.K0.T1.setRibbonColor(i);
     }
 
-    @Override // s57
-    public final void setMenuGlassFrostedProgress(float f) {
-        e25 e25Var = (e25) this.f;
-        if (e25Var != null) {
-            e25Var.k(f);
-        }
-    }
-
-    public g00(es1 es1Var, ks1 ks1Var, uqa uqaVar, wl0 wl0Var, e25 e25Var, ml0 ml0Var, yq1 yq1Var, atb atbVar) {
-        this.b = es1Var;
-        this.c = ks1Var;
-        this.d = uqaVar;
-        this.e = wl0Var;
-        this.f = e25Var;
-        this.h = ml0Var;
-        this.n = yq1Var;
-        this.r = atbVar;
-        this.s = new ActionBarPopupWindow$ActionBarPopupWindowLayout(es1Var.getContext(), atbVar);
+    @Override // android.view.View
+    public final void onSizeChanged(int i, int i2, int i3, int i4) {
+        super.onSizeChanged(i, i2, i3, i4);
+        float M = ol.M(12.0f);
+        float[] fArr = this.I0;
+        fArr[3] = M;
+        fArr[2] = M;
+        fArr[1] = M;
+        fArr[0] = M;
+        this.H0.rewind();
+        this.H0.addRoundRect(0.0f, 0.0f, i, i2, this.I0, Path.Direction.CW);
     }
 }

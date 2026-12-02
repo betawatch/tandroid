@@ -1,16 +1,29 @@
 // default package
 
-import sun.misc.Unsafe;
+import android.content.Context;
+import java.util.ArrayList;
 
-/* compiled from: r8-map-id-f62e236920763c998eb624a0ee24bec0d616b5d14d253ce5ce80e1d3a8d76c43 */
+/* compiled from: r8-map-id-a1fbd2bd6d1f506293aad2a8b3024b9d8b92e90e827b38a0958e3a1a37fff2c9 */
 /* loaded from: classes.dex */
-public abstract class xef {
-    public static /* synthetic */ boolean a(Unsafe unsafe, dmf dmfVar, long j, Object obj, Object obj2) {
-        while (!unsafe.compareAndSwapObject(dmfVar, j, obj, obj2)) {
-            if (unsafe.getObject(dmfVar, j) != obj && unsafe.getObject(dmfVar, j) != obj) {
-                return false;
-            }
+public final class xef implements gff {
+    public final ArrayList a;
+
+    public xef(Context context, qef qefVar) {
+        ArrayList arrayList = new ArrayList();
+        this.a = arrayList;
+        qefVar.getClass();
+        arrayList.add(new zff(context, qefVar));
+    }
+
+    @Override // gff
+    public final void a(dy dyVar) {
+        ArrayList arrayList = this.a;
+        int size = arrayList.size();
+        int i = 0;
+        while (i < size) {
+            Object obj = arrayList.get(i);
+            i++;
+            ((gff) obj).a(dyVar);
         }
-        return true;
     }
 }

@@ -1,29 +1,30 @@
 // default package
 
-import android.view.View;
+import android.os.Bundle;
+import org.json.JSONObject;
 
-/* compiled from: r8-map-id-f62e236920763c998eb624a0ee24bec0d616b5d14d253ce5ce80e1d3a8d76c43 */
-/* loaded from: classes2.dex */
-public final /* synthetic */ class ly4 implements View.OnClickListener {
-    public final /* synthetic */ byte a;
-    public final /* synthetic */ ny4 b;
+/* compiled from: r8-map-id-a1fbd2bd6d1f506293aad2a8b3024b9d8b92e90e827b38a0958e3a1a37fff2c9 */
+/* loaded from: classes.dex */
+public final class ly4 extends h43 {
+    public final String e;
 
-    public /* synthetic */ ly4(ny4 ny4Var, byte b) {
-        this.a = b;
-        this.b = ny4Var;
-    }
-
-    @Override // android.view.View.OnClickListener
-    public final void onClick(View view) {
-        byte b = this.a;
-        ny4 ny4Var = this.b;
-        switch (b) {
-            case 0:
-                ny4Var.c(null);
-                break;
-            default:
-                ny4Var.d();
-                break;
+    /* JADX WARN: Illegal instructions before constructor call */
+    /*
+        Code decompiled incorrectly, please refer to instructions dump.
+    */
+    public ly4(String str) {
+        super("androidx.credentials.TYPE_DIGITAL_CREDENTIAL", r2, new Bundle(), false, d54.a);
+        Bundle bundle = new Bundle();
+        bundle.putString("androidx.credentials.BUNDLE_KEY_REQUEST_JSON", str);
+        this.e = str;
+        if (str.length() != 0) {
+            try {
+                new JSONObject(str);
+                return;
+            } catch (Exception unused) {
+            }
         }
+        of6.i("credentialJson must not be empty, and must be a valid JSON");
+        throw null;
     }
 }

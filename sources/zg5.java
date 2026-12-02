@@ -1,55 +1,27 @@
 // default package
 
-import java.io.Serializable;
-import java.util.Arrays;
+import java.util.ArrayList;
+import java.util.HashMap;
 
-/* compiled from: r8-map-id-f62e236920763c998eb624a0ee24bec0d616b5d14d253ce5ce80e1d3a8d76c43 */
-/* loaded from: classes.dex */
+/* compiled from: r8-map-id-a1fbd2bd6d1f506293aad2a8b3024b9d8b92e90e827b38a0958e3a1a37fff2c9 */
+/* loaded from: classes2.dex */
 public final class zg5 {
-    public static final byte[] f = {0, 0, 1};
-    public int a;
-    public int b;
-    public boolean c;
-    public byte d;
-    public Serializable e;
+    public ArrayList a;
+    public ArrayList b;
+    public HashMap c;
+    public int d;
+    public int e;
+    public int f;
+    public float g;
+    public short h;
+    public float i;
 
-    public final n90 a() {
-        String str;
-        if (this.d == 7 && (str = (String) this.e) != null) {
-            return new n90(this.a, this.b, str, this.c);
+    public final float a(int i, int i2, float[] fArr) {
+        float f = 0.0f;
+        while (i < i2) {
+            f += fArr[i];
+            i++;
         }
-        StringBuilder sb = new StringBuilder();
-        if (((String) this.e) == null) {
-            sb.append(" processName");
-        }
-        if ((this.d & 1) == 0) {
-            sb.append(" pid");
-        }
-        if ((this.d & 2) == 0) {
-            sb.append(" importance");
-        }
-        if ((this.d & 4) == 0) {
-            sb.append(" defaultProcess");
-        }
-        rmb.g(et2.n("Missing required properties:", sb));
-        return null;
-    }
-
-    /* JADX WARN: Type inference failed for: r0v4, types: [byte[], java.io.Serializable] */
-    public final void b(int i, int i2, byte[] bArr) {
-        if (this.c) {
-            int i3 = i2 - i;
-            byte[] bArr2 = (byte[]) this.e;
-            int length = bArr2.length;
-            int i4 = this.a + i3;
-            byte[] bArr3 = bArr2;
-            if (length < i4) {
-                ?? copyOf = Arrays.copyOf(bArr2, i4 << 1);
-                this.e = copyOf;
-                bArr3 = copyOf;
-            }
-            System.arraycopy(bArr, i, bArr3, this.a, i3);
-            this.a += i3;
-        }
+        return this.h / f;
     }
 }

@@ -1,15 +1,7 @@
 // default package
 
-/* compiled from: r8-map-id-f62e236920763c998eb624a0ee24bec0d616b5d14d253ce5ce80e1d3a8d76c43 */
-/* loaded from: classes.dex */
-public final class j37 {
-    public final ch0 a;
-    public final e37 b;
-    public final i37 c;
-
-    public j37(ch0 ch0Var, e37 e37Var, i37 i37Var) {
-        this.a = ch0Var;
-        this.b = e37Var;
-        this.c = i37Var;
-    }
+/* compiled from: r8-map-id-a1fbd2bd6d1f506293aad2a8b3024b9d8b92e90e827b38a0958e3a1a37fff2c9 */
+/* loaded from: classes2.dex */
+public interface j37 {
+    void e(ul8 ul8Var, u07 u07Var);
 }

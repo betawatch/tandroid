@@ -1,46 +1,29 @@
 // default package
 
-import android.app.PendingIntent;
-import android.os.Bundle;
-import androidx.core.graphics.drawable.IconCompat;
+import android.os.Parcel;
+import android.os.Parcelable;
 
-/* compiled from: r8-map-id-f62e236920763c998eb624a0ee24bec0d616b5d14d253ce5ce80e1d3a8d76c43 */
+/* compiled from: r8-map-id-a1fbd2bd6d1f506293aad2a8b3024b9d8b92e90e827b38a0958e3a1a37fff2c9 */
 /* loaded from: classes.dex */
-public final class qr7 {
-    public final Bundle a;
-    public IconCompat b;
-    public final ne9[] c;
-    public final boolean d;
-    public final boolean e;
-    public final byte f;
-    public final int g;
-    public final CharSequence h;
-    public final PendingIntent i;
+public final class qr7 extends c4 {
+    public static final Parcelable.Creator<qr7> CREATOR = new frf((byte) 9);
+    public final String a;
+    public final int b;
+    public final String c;
 
-    /* JADX WARN: Multi-variable type inference failed */
-    public qr7(IconCompat iconCompat, CharSequence charSequence, PendingIntent pendingIntent, Bundle bundle, ne9[] ne9VarArr, boolean z, int i, boolean z2) {
-        this.e = true;
-        this.b = iconCompat;
-        if (iconCompat != null && iconCompat.i() == 2) {
-            this.g = iconCompat.g();
-        }
-        this.h = bs7.c(charSequence);
-        this.i = pendingIntent;
-        this.a = bundle;
-        this.c = ne9VarArr;
-        this.d = z;
-        this.f = i;
-        this.e = z2;
+    public qr7(String str, int i, String str2) {
+        this.a = str;
+        this.b = i;
+        this.c = str2;
     }
 
-    public final IconCompat a() {
-        int i;
-        IconCompat iconCompat = this.b;
-        if (iconCompat != null || (i = this.g) == 0) {
-            return iconCompat;
-        }
-        IconCompat e = IconCompat.e(null, "", i);
-        this.b = e;
-        return e;
+    @Override // android.os.Parcelable
+    public final void writeToParcel(Parcel parcel, int i) {
+        int r = w4f.r(parcel, 20293);
+        w4f.l(parcel, 2, this.a);
+        w4f.q(parcel, 3, 4);
+        parcel.writeInt(this.b);
+        w4f.l(parcel, 4, this.c);
+        w4f.s(parcel, r);
     }
 }

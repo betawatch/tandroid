@@ -1,43 +1,19 @@
 // default package
 
-/* compiled from: r8-map-id-f62e236920763c998eb624a0ee24bec0d616b5d14d253ce5ce80e1d3a8d76c43 */
+/* compiled from: r8-map-id-a1fbd2bd6d1f506293aad2a8b3024b9d8b92e90e827b38a0958e3a1a37fff2c9 */
 /* loaded from: classes.dex */
-public abstract class yvd {
-    public boolean a(b4 b4Var, w3 w3Var, w3 w3Var2) {
-        synchronized (b4Var) {
-            if (b4Var.b != w3Var) {
-                return false;
-            }
-            b4Var.b = w3Var2;
-            return true;
+public final class yvd implements xv7 {
+    public static final yvd a = new yvd();
+
+    static {
+        utb.y(utb.o(tjd.class, utb.s(utb.o(tjd.class, utb.s(utb.o(tjd.class, utb.s(utb.o(tjd.class, new mid(1)), 2)), 3)), 4)));
+    }
+
+    @Override // o54
+    public final /* synthetic */ void a(Object obj, Object obj2) {
+        if (obj != null) {
+            throw new ClassCastException();
         }
-    }
-
-    public boolean b(b4 b4Var, Object obj, Object obj2) {
-        synchronized (b4Var) {
-            if (b4Var.a != obj) {
-                return false;
-            }
-            b4Var.a = obj2;
-            return true;
-        }
-    }
-
-    public boolean c(b4 b4Var, a4 a4Var, a4 a4Var2) {
-        synchronized (b4Var) {
-            if (b4Var.c != a4Var) {
-                return false;
-            }
-            b4Var.c = a4Var2;
-            return true;
-        }
-    }
-
-    public void d(a4 a4Var, a4 a4Var2) {
-        a4Var.b = a4Var2;
-    }
-
-    public void e(a4 a4Var, Thread thread) {
-        a4Var.a = thread;
+        throw null;
     }
 }

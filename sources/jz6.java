@@ -1,19 +1,33 @@
 // default package
 
-/* compiled from: r8-map-id-f62e236920763c998eb624a0ee24bec0d616b5d14d253ce5ce80e1d3a8d76c43 */
-/* loaded from: classes.dex */
-public final /* synthetic */ class jz6 implements Runnable {
-    public final /* synthetic */ byte a;
-    public final /* synthetic */ kz6 b;
+import android.view.View;
 
-    public /* synthetic */ jz6(kz6 kz6Var, byte b) {
+/* compiled from: r8-map-id-a1fbd2bd6d1f506293aad2a8b3024b9d8b92e90e827b38a0958e3a1a37fff2c9 */
+/* loaded from: classes.dex */
+public final class jz6 implements View.OnClickListener {
+    public final /* synthetic */ byte a;
+    public final /* synthetic */ tz6 b;
+
+    public /* synthetic */ jz6(tz6 tz6Var, byte b) {
         this.a = b;
-        this.b = kz6Var;
+        this.b = tz6Var;
     }
 
-    @Override // java.lang.Runnable
-    public final void run() {
+    @Override // android.view.View.OnClickListener
+    public final void onClick(View view) {
         byte b = this.a;
-        this.b.m();
+        tz6 tz6Var = this.b;
+        switch (b) {
+            case 0:
+                tz6Var.dismiss();
+                break;
+            default:
+                if (tz6Var.r.g()) {
+                    tz6Var.f.getClass();
+                    i07.j(2);
+                }
+                tz6Var.dismiss();
+                break;
+        }
     }
 }

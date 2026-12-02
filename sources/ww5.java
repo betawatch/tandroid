@@ -1,37 +1,34 @@
 // default package
 
-import android.view.KeyEvent;
+import android.content.Context;
 
-/* compiled from: r8-map-id-f62e236920763c998eb624a0ee24bec0d616b5d14d253ce5ce80e1d3a8d76c43 */
+/* compiled from: r8-map-id-a1fbd2bd6d1f506293aad2a8b3024b9d8b92e90e827b38a0958e3a1a37fff2c9 */
 /* loaded from: classes2.dex */
-public final /* synthetic */ class ww5 implements k8 {
-    public final /* synthetic */ byte a;
-    public final /* synthetic */ hx5 b;
+public final class ww5 extends grb {
+    public final /* synthetic */ xw5 E;
+    public final fw3 x;
+    public boolean y;
 
-    public /* synthetic */ ww5(hx5 hx5Var, byte b) {
-        this.a = b;
-        this.b = hx5Var;
+    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
+    public ww5(xw5 xw5Var, Context context) {
+        super(context);
+        this.E = xw5Var;
+        this.x = new fw3(this, (byte) 18);
     }
 
-    @Override // k8
-    public final void m(KeyEvent keyEvent) {
-        bx5 bx5Var;
-        bx5 bx5Var2;
-        byte b = this.a;
-        hx5 hx5Var = this.b;
-        switch (b) {
-            case 0:
-                if (keyEvent.getKeyCode() == 4 && keyEvent.getRepeatCount() == 0 && (bx5Var = hx5Var.m) != null && bx5Var.isShowing()) {
-                    hx5Var.v();
-                    break;
-                }
-                break;
-            default:
-                if (keyEvent.getKeyCode() == 4 && keyEvent.getRepeatCount() == 0 && (bx5Var2 = hx5Var.m) != null && bx5Var2.isShowing()) {
-                    hx5Var.v();
-                    break;
-                }
-                break;
+    @Override // android.view.ViewGroup, android.view.View
+    public final void onAttachedToWindow() {
+        super.onAttachedToWindow();
+        fw3 fw3Var = this.x;
+        ol.r(fw3Var);
+        if (this.y) {
+            ol.e3(fw3Var, 500L);
         }
+    }
+
+    @Override // android.view.ViewGroup, android.view.View
+    public final void onDetachedFromWindow() {
+        super.onDetachedFromWindow();
+        ol.r(this.x);
     }
 }

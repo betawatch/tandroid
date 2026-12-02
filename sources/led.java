@@ -1,80 +1,29 @@
 // default package
 
-import java.util.ListIterator;
+import android.os.Parcel;
+import android.os.Parcelable;
 
-/* compiled from: r8-map-id-f62e236920763c998eb624a0ee24bec0d616b5d14d253ce5ce80e1d3a8d76c43 */
+/* compiled from: r8-map-id-a1fbd2bd6d1f506293aad2a8b3024b9d8b92e90e827b38a0958e3a1a37fff2c9 */
 /* loaded from: classes.dex */
-public final class led extends afc implements ListIterator {
-    public final int b;
-    public int c;
-    public final oed d;
+public final class led extends c4 {
+    public static final Parcelable.Creator<led> CREATOR = new kcd((byte) 12);
+    public final int a;
+    public final ru2 b;
+    public final ued c;
 
-    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
-    public led(oed oedVar, int i) {
-        super((byte) 2);
-        int size = oedVar.size();
-        if (i < 0 || i > size) {
-            dt3.g(n9f.c(i, size, "index"));
-            throw null;
-        }
-        this.b = size;
-        this.c = i;
-        this.d = oedVar;
+    public led(int i, ru2 ru2Var, ued uedVar) {
+        this.a = i;
+        this.b = ru2Var;
+        this.c = uedVar;
     }
 
-    public final Object a(int i) {
-        return this.d.get(i);
-    }
-
-    @Override // java.util.ListIterator
-    public final void add(Object obj) {
-        throw new UnsupportedOperationException();
-    }
-
-    @Override // java.util.Iterator, java.util.ListIterator
-    public final boolean hasNext() {
-        return this.c < this.b;
-    }
-
-    @Override // java.util.ListIterator
-    public final boolean hasPrevious() {
-        return this.c > 0;
-    }
-
-    @Override // java.util.Iterator, java.util.ListIterator
-    public final Object next() {
-        if (!hasNext()) {
-            a95.m();
-            return null;
-        }
-        int i = this.c;
-        this.c = i + 1;
-        return a(i);
-    }
-
-    @Override // java.util.ListIterator
-    public final int nextIndex() {
-        return this.c;
-    }
-
-    @Override // java.util.ListIterator
-    public final Object previous() {
-        if (!hasPrevious()) {
-            a95.m();
-            return null;
-        }
-        int i = this.c - 1;
-        this.c = i;
-        return a(i);
-    }
-
-    @Override // java.util.ListIterator
-    public final int previousIndex() {
-        return this.c - 1;
-    }
-
-    @Override // java.util.ListIterator
-    public final void set(Object obj) {
-        throw new UnsupportedOperationException();
+    @Override // android.os.Parcelable
+    public final void writeToParcel(Parcel parcel, int i) {
+        int r = w4f.r(parcel, 20293);
+        w4f.q(parcel, 1, 4);
+        parcel.writeInt(this.a);
+        w4f.k(parcel, 2, this.b, i);
+        w4f.k(parcel, 3, this.c, i);
+        w4f.s(parcel, r);
     }
 }

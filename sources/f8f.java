@@ -1,29 +1,23 @@
 // default package
 
-import java.io.UnsupportedEncodingException;
-
-/* compiled from: r8-map-id-f62e236920763c998eb624a0ee24bec0d616b5d14d253ce5ce80e1d3a8d76c43 */
+/* compiled from: r8-map-id-a1fbd2bd6d1f506293aad2a8b3024b9d8b92e90e827b38a0958e3a1a37fff2c9 */
 /* loaded from: classes.dex */
-public abstract class f8f {
-    public static byte[] a(String str) {
-        if (str == null) {
-            return null;
-        }
-        try {
-            return str.getBytes("UTF-8");
-        } catch (UnsupportedEncodingException e) {
-            throw new Error(e);
-        }
-    }
+public interface f8f {
+    boolean a(Object obj);
 
-    public static int b(String str) {
-        if (str == null) {
-            return 0;
-        }
-        try {
-            return str.getBytes("UTF-8").length;
-        } catch (UnsupportedEncodingException unused) {
-            throw new RuntimeException();
-        }
-    }
+    void b(Object obj);
+
+    void c(Object obj, byte[] bArr, int i, int i2, emd emdVar);
+
+    void d(Object obj, yc9 yc9Var);
+
+    void e(vye vyeVar, vye vyeVar2);
+
+    boolean f(vye vyeVar, vye vyeVar2);
+
+    int g(vye vyeVar);
+
+    Object zza();
+
+    int zzb(Object obj);
 }

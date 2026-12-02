@@ -1,39 +1,29 @@
 // default package
 
-import android.animation.Animator;
-import android.animation.AnimatorListenerAdapter;
-
-/* compiled from: r8-map-id-f62e236920763c998eb624a0ee24bec0d616b5d14d253ce5ce80e1d3a8d76c43 */
+/* compiled from: r8-map-id-a1fbd2bd6d1f506293aad2a8b3024b9d8b92e90e827b38a0958e3a1a37fff2c9 */
 /* loaded from: classes2.dex */
-public final class zh4 extends AnimatorListenerAdapter {
+public final /* synthetic */ class zh4 implements Runnable {
     public final /* synthetic */ byte a;
-    public final /* synthetic */ fi4 b;
+    public final /* synthetic */ bi4 b;
 
-    public /* synthetic */ zh4(fi4 fi4Var, byte b) {
+    public /* synthetic */ zh4(bi4 bi4Var, byte b) {
         this.a = b;
-        this.b = fi4Var;
+        this.b = bi4Var;
     }
 
-    @Override // android.animation.AnimatorListenerAdapter, android.animation.Animator.AnimatorListener
-    public final void onAnimationEnd(Animator animator) {
+    @Override // java.lang.Runnable
+    public final void run() {
         byte b = this.a;
-        fi4 fi4Var = this.b;
+        bi4 bi4Var = this.b;
         switch (b) {
             case 0:
-                if (fi4Var.D0 == animator) {
-                    fi4Var.D0 = null;
-                    break;
-                }
+                bi4Var.d();
+                break;
+            case 1:
+                bi4Var.a();
                 break;
             default:
-                fi4Var.W = fi4Var.e0;
-                fi4Var.d0 = fi4Var.h0;
-                fi4Var.a0 = fi4Var.f0;
-                fi4Var.b0 = fi4Var.g0;
-                fi4Var.e0 = -1;
-                fi4Var.f0 = -1;
-                fi4Var.g0 = -1;
-                fi4Var.h0 = -1;
+                bi4Var.b(bi4Var.E);
                 break;
         }
     }

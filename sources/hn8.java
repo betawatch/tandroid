@@ -1,15 +1,51 @@
 // default package
 
-import android.content.Context;
-
-/* compiled from: r8-map-id-f62e236920763c998eb624a0ee24bec0d616b5d14d253ce5ce80e1d3a8d76c43 */
+/* compiled from: r8-map-id-a1fbd2bd6d1f506293aad2a8b3024b9d8b92e90e827b38a0958e3a1a37fff2c9 */
 /* loaded from: classes2.dex */
-public final class hn8 extends kn8 {
-    public final /* synthetic */ in8 e;
+public final /* synthetic */ class hn8 implements Runnable {
+    public final /* synthetic */ byte a;
+    public final /* synthetic */ pn8 b;
 
-    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
-    public hn8(in8 in8Var, Context context) {
-        super(in8Var.s, context);
-        this.e = in8Var;
+    public /* synthetic */ hn8(pn8 pn8Var, boolean z) {
+        this.a = (byte) 0;
+        this.b = pn8Var;
+    }
+
+    @Override // java.lang.Runnable
+    public final void run() {
+        byte b = this.a;
+        pn8 pn8Var = this.b;
+        switch (b) {
+            case 0:
+                ol.d3(new hn8(pn8Var, (byte) 3));
+                ld2 ld2Var = pn8Var.M;
+                if (ld2Var != null) {
+                    ld2Var.setVisibility(0);
+                    ld2 ld2Var2 = pn8Var.M;
+                    ld2Var2.g6 = null;
+                    ld2Var2.invalidate();
+                }
+                uu1 uu1Var = pn8Var.f0;
+                if (uu1Var != null) {
+                    ol.d3(uu1Var);
+                    pn8Var.f0 = null;
+                    break;
+                }
+                break;
+            case 1:
+                pn8Var.b(false);
+                break;
+            case 2:
+                pn8Var.b(false);
+                break;
+            default:
+                pn8Var.c();
+                break;
+        }
+    }
+
+    public /* synthetic */ hn8(pn8 pn8Var, byte b) {
+        this.a = b;
+        this.b = pn8Var;
     }
 }

@@ -1,53 +1,29 @@
 // default package
 
-import java.util.Map;
+import java.util.List;
+import org.webrtc.NativeLifecycleLock;
+import org.webrtc.RtcError;
+import org.webrtc.RtpSender;
+import org.webrtc.RtpTransceiver;
 
-/* compiled from: r8-map-id-f62e236920763c998eb624a0ee24bec0d616b5d14d253ce5ce80e1d3a8d76c43 */
-/* loaded from: classes.dex */
-public final class fx9 implements Map.Entry {
-    public final Object a;
-    public final Object b;
-    public fx9 c;
-    public fx9 d;
+/* compiled from: r8-map-id-a1fbd2bd6d1f506293aad2a8b3024b9d8b92e90e827b38a0958e3a1a37fff2c9 */
+/* loaded from: classes3.dex */
+public final /* synthetic */ class fx9 implements NativeLifecycleLock.NativePointerRunnable, NativeLifecycleLock.NativePointerCallable {
+    public final /* synthetic */ List a;
 
-    public fx9(Object obj, Object obj2) {
-        this.a = obj;
-        this.b = obj2;
+    public /* synthetic */ fx9(List list) {
+        this.a = list;
     }
 
-    @Override // java.util.Map.Entry
-    public final boolean equals(Object obj) {
-        if (obj == this) {
-            return true;
-        }
-        if (!(obj instanceof fx9)) {
-            return false;
-        }
-        fx9 fx9Var = (fx9) obj;
-        return this.a.equals(fx9Var.a) && this.b.equals(fx9Var.b);
+    @Override // org.webrtc.NativeLifecycleLock.NativePointerCallable
+    public final Object call(long j) {
+        RtcError lambda$setCodecPreferences$7;
+        lambda$setCodecPreferences$7 = RtpTransceiver.lambda$setCodecPreferences$7(this.a, j);
+        return lambda$setCodecPreferences$7;
     }
 
-    @Override // java.util.Map.Entry
-    public final Object getKey() {
-        return this.a;
-    }
-
-    @Override // java.util.Map.Entry
-    public final Object getValue() {
-        return this.b;
-    }
-
-    @Override // java.util.Map.Entry
-    public final int hashCode() {
-        return this.a.hashCode() ^ this.b.hashCode();
-    }
-
-    @Override // java.util.Map.Entry
-    public final Object setValue(Object obj) {
-        throw new UnsupportedOperationException("An entry modification is not supported");
-    }
-
-    public final String toString() {
-        return this.a + "=" + this.b;
+    @Override // org.webrtc.NativeLifecycleLock.NativePointerRunnable
+    public final void run(long j) {
+        RtpSender.lambda$setStreams$2(this.a, j);
     }
 }

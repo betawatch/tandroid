@@ -1,21 +1,49 @@
 // default package
 
 import android.content.Context;
+import android.graphics.Point;
+import android.widget.LinearLayout;
 
-/* compiled from: r8-map-id-f62e236920763c998eb624a0ee24bec0d616b5d14d253ce5ce80e1d3a8d76c43 */
+/* compiled from: r8-map-id-a1fbd2bd6d1f506293aad2a8b3024b9d8b92e90e827b38a0958e3a1a37fff2c9 */
 /* loaded from: classes2.dex */
-public final class pi extends pu7 {
-    public final /* synthetic */ int[] z0;
+public final class pi extends LinearLayout {
+    public boolean a;
+    public final /* synthetic */ fv7 b;
+    public final /* synthetic */ fv7 c;
+    public final /* synthetic */ fv7 d;
 
     /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
-    public pi(Context context, atb atbVar, int[] iArr) {
-        super(context, atbVar);
-        this.z0 = iArr;
+    public pi(Context context, fv7 fv7Var, fv7 fv7Var2, fv7 fv7Var3) {
+        super(context);
+        this.b = fv7Var;
+        this.c = fv7Var2;
+        this.d = fv7Var3;
+        this.a = false;
     }
 
-    @Override // pu7
-    public final CharSequence d(int i) {
-        int i2 = this.z0[i];
-        return i2 == 0 ? ue6.M0(2131753834, null) : i2 < 10080 ? ue6.G(i2 / 1440, "Days", new Object[0]) : i2 < 44640 ? ue6.G(i2 / 1440, "Weeks", new Object[0]) : i2 < 525600 ? ue6.G(i2 / 10080, "Months", new Object[0]) : ue6.G(((i2 * 5) / 31) * 1440, "Years", new Object[0]);
+    @Override // android.widget.LinearLayout, android.view.View
+    public final void onMeasure(int i, int i2) {
+        this.a = true;
+        Point point = ol.q;
+        int i3 = point.x > point.y ? 3 : 5;
+        fv7 fv7Var = this.b;
+        fv7Var.setItemCount(i3);
+        fv7 fv7Var2 = this.c;
+        fv7Var2.setItemCount(i3);
+        fv7 fv7Var3 = this.d;
+        fv7Var3.setItemCount(i3);
+        fv7Var.getLayoutParams().height = ol.M(42.0f) * i3;
+        fv7Var2.getLayoutParams().height = ol.M(42.0f) * i3;
+        fv7Var3.getLayoutParams().height = ol.M(42.0f) * i3;
+        this.a = false;
+        super.onMeasure(i, i2);
+    }
+
+    @Override // android.view.View, android.view.ViewParent
+    public final void requestLayout() {
+        if (this.a) {
+            return;
+        }
+        super.requestLayout();
     }
 }

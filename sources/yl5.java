@@ -1,12 +1,57 @@
 // default package
 
-import android.graphics.Canvas;
-import android.graphics.RectF;
+import java.io.BufferedReader;
+import java.io.IOException;
+import java.io.InputStreamReader;
+import java.nio.charset.Charset;
+import java.util.HashMap;
+import java.util.Map;
+import java.util.regex.Matcher;
+import java.util.regex.Pattern;
 
-/* compiled from: r8-map-id-f62e236920763c998eb624a0ee24bec0d616b5d14d253ce5ce80e1d3a8d76c43 */
-/* loaded from: classes2.dex */
-public interface yl5 {
-    void a(ujb ujbVar, RectF rectF);
+/* compiled from: r8-map-id-a1fbd2bd6d1f506293aad2a8b3024b9d8b92e90e827b38a0958e3a1a37fff2c9 */
+/* loaded from: classes.dex */
+public abstract class yl5 {
+    public static final Map a;
+    public static final Pattern b;
 
-    void e(Canvas canvas, RectF rectF);
+    static {
+        HashMap hashMap = new HashMap();
+        try {
+            BufferedReader bufferedReader = new BufferedReader(new InputStreamReader(yl5.class.getResourceAsStream("/org/commonmark/internal/util/entities.properties"), Charset.forName("UTF-8")));
+            while (true) {
+                try {
+                    String readLine = bufferedReader.readLine();
+                    if (readLine == null) {
+                        bufferedReader.close();
+                        hashMap.put("NewLine", "\n");
+                        a = hashMap;
+                        b = Pattern.compile("^&#[Xx]?");
+                        return;
+                    }
+                    if (readLine.length() != 0) {
+                        int indexOf = readLine.indexOf("=");
+                        hashMap.put(readLine.substring(0, indexOf), readLine.substring(indexOf + 1));
+                    }
+                } finally {
+                }
+            }
+        } catch (IOException e) {
+            xt3.f("Failed reading data for HTML named character references", e);
+        }
+    }
+
+    public static String a(String str) {
+        Matcher matcher = b.matcher(str);
+        if (!matcher.find()) {
+            String str2 = (String) a.get(wt2.n(1, 1, str));
+            return str2 != null ? str2 : str;
+        }
+        try {
+            int parseInt = Integer.parseInt(str.substring(matcher.end(), str.length() - 1), matcher.end() == 2 ? 10 : 16);
+            return parseInt == 0 ? "�" : new String(Character.toChars(parseInt));
+        } catch (IllegalArgumentException unused) {
+            return "�";
+        }
+    }
 }

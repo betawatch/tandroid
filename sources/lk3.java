@@ -1,33 +1,19 @@
 // default package
 
-import android.content.Context;
-import android.view.MotionEvent;
-
-/* compiled from: r8-map-id-f62e236920763c998eb624a0ee24bec0d616b5d14d253ce5ce80e1d3a8d76c43 */
+/* compiled from: r8-map-id-a1fbd2bd6d1f506293aad2a8b3024b9d8b92e90e827b38a0958e3a1a37fff2c9 */
 /* loaded from: classes2.dex */
-public final class lk3 extends ps4 {
-    public final /* synthetic */ byte L;
+public final class lk3 extends o6a {
+    public final /* synthetic */ rl3 e;
 
     /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
-    public /* synthetic */ lk3(Context context, atb atbVar, byte b) {
-        super(context, atbVar);
-        this.L = b;
+    public lk3(rl3 rl3Var, kk3 kk3Var) {
+        super(kk3Var);
+        this.e = rl3Var;
     }
 
-    @Override // android.view.ViewGroup, android.view.View
-    public final boolean dispatchTouchEvent(MotionEvent motionEvent) {
-        switch (this.L) {
-            case 0:
-                if (motionEvent.getAction() != 0 || getAlpha() >= 0.25f) {
-                    break;
-                }
-                break;
-            default:
-                if (motionEvent.getAction() != 0 || getAlpha() >= 0.25f) {
-                    break;
-                }
-                break;
-        }
-        return super.dispatchTouchEvent(motionEvent);
+    @Override // o6a, android.widget.PopupWindow
+    public final void dismiss() {
+        super.dismiss();
+        this.e.N0 = null;
     }
 }

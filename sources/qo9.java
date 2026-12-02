@@ -1,28 +1,29 @@
 // default package
 
-import android.graphics.drawable.Drawable;
-import org.telegram.messenger.ImageReceiver;
+import android.content.Context;
+import android.view.View;
 
-/* compiled from: r8-map-id-f62e236920763c998eb624a0ee24bec0d616b5d14d253ce5ce80e1d3a8d76c43 */
-/* loaded from: classes.dex */
-public final class qo9 implements nq5 {
-    public final /* synthetic */ ro9 a;
+/* compiled from: r8-map-id-a1fbd2bd6d1f506293aad2a8b3024b9d8b92e90e827b38a0958e3a1a37fff2c9 */
+/* loaded from: classes3.dex */
+public final class qo9 extends bec {
+    public static final /* synthetic */ int b = 0;
 
-    public qo9(ro9 ro9Var) {
-        this.a = ro9Var;
+    static {
+        bec.h(new qo9());
     }
 
-    @Override // nq5
-    public final void L(ImageReceiver imageReceiver) {
-        ro9 ro9Var = this.a;
-        ro9Var.n(ro9Var.T, true);
+    @Override // bec
+    public final void b(View view, cec cecVar, boolean z, lfc lfcVar, qfc qfcVar) {
+        ((ro9) view).g((jl0) cecVar.H, (en9) cecVar.I);
     }
 
-    @Override // nq5
-    public final void B0(int i, Drawable drawable) {
+    @Override // bec
+    public final View d(Context context, mc9 mc9Var, int i, stb stbVar) {
+        return new ro9(context, stbVar);
     }
 
-    @Override // nq5
-    public final void b0(ImageReceiver imageReceiver, boolean z, boolean z2, boolean z3) {
+    @Override // bec
+    public final boolean f() {
+        return false;
     }
 }

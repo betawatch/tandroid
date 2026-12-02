@@ -1,136 +1,263 @@
 // default package
 
-import android.app.Activity;
-import android.content.DialogInterface;
-import android.content.Intent;
-import android.net.Uri;
-import android.os.Build;
-import android.widget.TextView;
-import androidx.core.content.FileProvider;
+import android.os.AsyncTask;
+import android.os.SystemClock;
+import android.text.TextUtils;
 import java.io.File;
-import java.util.ArrayList;
+import java.io.FileNotFoundException;
+import java.io.InputStream;
+import java.io.RandomAccessFile;
+import java.net.HttpURLConnection;
+import java.net.SocketException;
+import java.net.SocketTimeoutException;
+import java.net.URL;
+import java.net.URLConnection;
+import java.net.UnknownHostException;
+import java.util.List;
+import java.util.Map;
+import org.telegram.messenger.Utilities;
 import org.telegram.messenger.a;
-import org.telegram.ui.ActionBar.AlertDialog$Builder;
-import org.telegram.ui.ActionBar.e;
-import org.telegram.ui.ThemeActivity;
-import org.telegram.ui.f0;
-import org.telegram.ui.g0;
 
-/* compiled from: r8-map-id-f62e236920763c998eb624a0ee24bec0d616b5d14d253ce5ce80e1d3a8d76c43 */
-/* loaded from: classes2.dex */
-public final /* synthetic */ class tq5 implements DialogInterface.OnClickListener {
-    public final /* synthetic */ byte a;
-    public final /* synthetic */ Object b;
-    public final /* synthetic */ Object c;
-    public final /* synthetic */ Object d;
+/* compiled from: r8-map-id-a1fbd2bd6d1f506293aad2a8b3024b9d8b92e90e827b38a0958e3a1a37fff2c9 */
+/* loaded from: classes.dex */
+public final class tq5 extends AsyncTask {
+    public final String a;
+    public final File b;
+    public final String c;
+    public int d;
+    public RandomAccessFile e = null;
+    public boolean f = true;
+    public long g;
+    public final int h;
+    public final /* synthetic */ cr5 i;
 
-    public /* synthetic */ tq5(Object obj, Object obj2, Object obj3, byte b) {
-        this.a = b;
-        this.b = obj;
-        this.c = obj2;
-        this.d = obj3;
+    public tq5(cr5 cr5Var, String str, File file, String str2, int i) {
+        this.i = cr5Var;
+        this.a = str;
+        this.b = file;
+        this.c = str2;
+        this.h = i;
     }
 
-    @Override // android.content.DialogInterface.OnClickListener
-    public final void onClick(DialogInterface dialogInterface, int i) {
-        e eVar;
-        byte b = this.a;
-        Object obj = this.d;
-        Object obj2 = this.c;
-        Object obj3 = this.b;
-        switch (b) {
-            case 0:
-                yq5 yq5Var = (yq5) obj3;
-                Runnable runnable = (Runnable) obj;
-                int intValue = ((Integer) ((ArrayList) obj2).get(i)).intValue();
-                if (intValue == 0) {
-                    yq5Var.l();
-                    break;
-                } else if (intValue == 1) {
-                    yq5Var.m();
-                    break;
-                } else if (intValue == 2) {
-                    yq5Var.q();
-                    break;
-                } else if (intValue == 3) {
-                    runnable.run();
-                    break;
-                } else if (intValue == 4 && (eVar = yq5Var.a) != null && eVar.getParentActivity() != null) {
-                    try {
-                        if (yq5Var.a.getParentActivity().checkSelfPermission("android.permission.CAMERA") == 0) {
-                            Intent intent = new Intent("android.media.action.VIDEO_CAPTURE");
-                            File t0 = gl.t0(false);
-                            if (t0 != null) {
-                                if (Build.VERSION.SDK_INT >= 24) {
-                                    Activity parentActivity = yq5Var.a.getParentActivity();
-                                    a.d();
-                                    intent.putExtra("output", FileProvider.c(parentActivity, "org.telegram.messenger.beta.provider", t0));
-                                    intent.addFlags(2);
-                                    intent.addFlags(1);
-                                } else {
-                                    intent.putExtra("output", Uri.fromFile(t0));
-                                }
-                                intent.putExtra("android.intent.extras.CAMERA_FACING", 1);
-                                intent.putExtra("android.intent.extras.LENS_FACING_FRONT", 1);
-                                intent.putExtra("android.intent.extra.USE_FRONT_CAMERA", true);
-                                intent.putExtra("android.intent.extra.durationLimit", 10);
-                                yq5Var.f = t0.getAbsolutePath();
-                            }
-                            yq5Var.a.startActivityForResult(intent, 15);
-                            break;
-                        } else {
-                            yq5Var.a.getParentActivity().requestPermissions(new String[]{"android.permission.CAMERA"}, 19);
-                            break;
-                        }
-                    } catch (Exception e) {
-                        zd4.g(e, true);
-                        return;
-                    }
-                }
-                break;
-            default:
-                f0 f0Var = (f0) obj3;
-                ctb ctbVar = (ctb) obj2;
-                g0 g0Var = (g0) obj;
-                ThemeActivity themeActivity = f0Var.e;
-                if (themeActivity.getParentActivity() != null) {
-                    if (i != 0) {
-                        if (i != 1) {
-                            if (i != 2) {
-                                if (i == 3 && themeActivity.getParentActivity() != null) {
-                                    AlertDialog$Builder alertDialog$Builder = new AlertDialog$Builder(themeActivity.getParentActivity());
-                                    String M0 = ue6.M0(2131751441, "DeleteThemeTitle");
-                                    hd hdVar = alertDialog$Builder.a;
-                                    hdVar.S = M0;
-                                    hdVar.U = ue6.M0(2131751442, "DeleteThemeAlert");
-                                    alertDialog$Builder.j(ue6.M0(2131751555, "Delete"), new y88((Object) f0Var, (Object) g0Var, (Object) ctbVar, (byte) 17));
-                                    alertDialog$Builder.g(ue6.M0(2131752562, "Cancel"), null);
-                                    themeActivity.showDialog(hdVar);
-                                    TextView textView = (TextView) hdVar.c(-1);
-                                    if (textView != null) {
-                                        cub.X(textView, etb.q7, null);
-                                        break;
-                                    }
-                                }
-                            } else {
-                                themeActivity.presentFragment(new cwb(ctbVar.b, ctbVar, false));
-                                break;
-                            }
-                        } else if (ctbVar.r != null) {
-                            String str = "https://" + themeActivity.getMessagesController().N2 + "/addtheme/" + ctbVar.r.slug;
-                            themeActivity.showDialog(new jja(themeActivity.getParentActivity(), null, str, false, str, false, null));
-                            break;
-                        } else {
-                            themeActivity.getMessagesController().J4(ctbVar.b, ctbVar);
-                            or7.e().k(or7.v4, ctbVar.b, ctbVar);
-                            break;
-                        }
-                    } else {
-                        ij.T(themeActivity, i == 1 ? 2 : 1, ctbVar.b, ctbVar);
-                        break;
-                    }
-                }
-                break;
+    public final void a(long j, long j2) {
+        long elapsedRealtime = SystemClock.elapsedRealtime();
+        if (j != j2) {
+            long j3 = this.g;
+            if (j3 != 0 && j3 >= elapsedRealtime - 100) {
+                return;
+            }
         }
+        this.g = elapsedRealtime;
+        Utilities.d.c(new sq5(this, j, j2, (byte) 0));
+    }
+
+    /* JADX WARN: Removed duplicated region for block: B:31:0x00f8  */
+    /* JADX WARN: Removed duplicated region for block: B:73:0x0189 A[Catch: all -> 0x018f, TRY_LEAVE, TryCatch #10 {all -> 0x018f, blocks: (B:71:0x0185, B:73:0x0189), top: B:70:0x0185 }] */
+    /* JADX WARN: Removed duplicated region for block: B:76:0x0195 A[EXC_TOP_SPLITTER, SYNTHETIC] */
+    @Override // android.os.AsyncTask
+    /*
+        Code decompiled incorrectly, please refer to instructions dump.
+    */
+    public final Object doInBackground(Object[] objArr) {
+        InputStream inputStream;
+        HttpURLConnection httpURLConnection;
+        List<String> list;
+        String str;
+        RandomAccessFile randomAccessFile;
+        URL url;
+        String str2;
+        int i;
+        URLConnection openConnection;
+        int responseCode;
+        boolean z = false;
+        try {
+            url = new URL(this.a);
+            str2 = null;
+            httpURLConnection = null;
+            i = 0;
+        } catch (Throwable th) {
+            th = th;
+            inputStream = null;
+            httpURLConnection = null;
+        }
+        while (cr5.G(url)) {
+            try {
+                openConnection = url.openConnection();
+            } catch (Throwable th2) {
+                th = th2;
+                inputStream = null;
+            }
+            if (!(openConnection instanceof HttpURLConnection)) {
+                this.f = false;
+                return Boolean.FALSE;
+            }
+            HttpURLConnection httpURLConnection2 = (HttpURLConnection) openConnection;
+            try {
+                httpURLConnection2.setInstanceFollowRedirects(false);
+                httpURLConnection2.addRequestProperty("User-Agent", "Mozilla/5.0 (iPhone; CPU iPhone OS 10_0 like Mac OS X) AppleWebKit/602.1.38 (KHTML, like Gecko) Version/10.0 Mobile/14A5297c Safari/602.1");
+                if (str2 != null) {
+                    httpURLConnection2.setRequestProperty("Cookie", str2);
+                }
+                httpURLConnection2.setConnectTimeout(5000);
+                httpURLConnection2.setReadTimeout(5000);
+                responseCode = httpURLConnection2.getResponseCode();
+            } catch (Throwable th3) {
+                th = th3;
+                inputStream = null;
+            }
+            if (responseCode != 302 && responseCode != 301 && responseCode != 303 && responseCode != 307 && responseCode != 308) {
+                InputStream inputStream2 = httpURLConnection2.getInputStream();
+                try {
+                    this.e = new RandomAccessFile(this.b, "rws");
+                } catch (Throwable th4) {
+                    inputStream = inputStream2;
+                    th = th4;
+                    httpURLConnection = httpURLConnection2;
+                    if (th instanceof SocketTimeoutException) {
+                        if (a.r()) {
+                            this.f = false;
+                        }
+                    } else if (th instanceof UnknownHostException) {
+                        this.f = false;
+                    } else if (th instanceof SocketException) {
+                        if (th.getMessage() != null && th.getMessage().contains("ECONNRESET")) {
+                            this.f = false;
+                        }
+                    } else if (th instanceof FileNotFoundException) {
+                        this.f = false;
+                    }
+                    ve4.g(th, true);
+                    inputStream2 = inputStream;
+                    httpURLConnection2 = httpURLConnection;
+                    if (this.f) {
+                    }
+                    return Boolean.valueOf(z);
+                }
+                if (this.f) {
+                    if (httpURLConnection2 != null) {
+                        try {
+                            int responseCode2 = httpURLConnection2.getResponseCode();
+                            if (responseCode2 != 200 && responseCode2 != 202 && responseCode2 != 304) {
+                                this.f = false;
+                            }
+                        } catch (Exception e) {
+                            ve4.g(e, true);
+                        }
+                    }
+                    if (httpURLConnection2 != null) {
+                        try {
+                            Map<String, List<String>> headerFields = httpURLConnection2.getHeaderFields();
+                            if (headerFields != null && (list = headerFields.get("content-Length")) != null && !list.isEmpty() && (str = list.get(0)) != null) {
+                                this.d = Utilities.z(str).intValue();
+                            }
+                        } catch (Exception e2) {
+                            ve4.g(e2, true);
+                        }
+                    }
+                    if (inputStream2 != null) {
+                        try {
+                            byte[] bArr = new byte[32768];
+                            int i2 = 0;
+                            while (!isCancelled()) {
+                                try {
+                                    int read = inputStream2.read(bArr);
+                                    if (read > 0) {
+                                        this.e.write(bArr, 0, read);
+                                        i2 += read;
+                                        int i3 = this.d;
+                                        if (i3 > 0) {
+                                            a(i2, i3);
+                                        }
+                                    } else if (read == -1) {
+                                        try {
+                                            int i4 = this.d;
+                                            if (i4 != 0) {
+                                                long j = i4;
+                                                a(j, j);
+                                            }
+                                            z = true;
+                                        } catch (Exception e3) {
+                                            e = e3;
+                                            z = true;
+                                            ve4.g(e, true);
+                                            randomAccessFile = this.e;
+                                            if (randomAccessFile != null) {
+                                            }
+                                            if (inputStream2 != null) {
+                                            }
+                                            return Boolean.valueOf(z);
+                                        } catch (Throwable th5) {
+                                            th = th5;
+                                            z = true;
+                                            ve4.g(th, true);
+                                            randomAccessFile = this.e;
+                                            if (randomAccessFile != null) {
+                                            }
+                                            if (inputStream2 != null) {
+                                            }
+                                            return Boolean.valueOf(z);
+                                        }
+                                    }
+                                } catch (Exception e4) {
+                                    e = e4;
+                                }
+                            }
+                        } catch (Throwable th6) {
+                            th = th6;
+                        }
+                    }
+                    try {
+                        randomAccessFile = this.e;
+                        if (randomAccessFile != null) {
+                            randomAccessFile.close();
+                            this.e = null;
+                        }
+                    } catch (Throwable th7) {
+                        ve4.g(th7, true);
+                    }
+                    if (inputStream2 != null) {
+                        try {
+                            inputStream2.close();
+                        } catch (Throwable th8) {
+                            ve4.g(th8, true);
+                        }
+                    }
+                }
+                return Boolean.valueOf(z);
+            }
+            i++;
+            if (i > 5) {
+                this.f = false;
+                httpURLConnection2.disconnect();
+                return Boolean.FALSE;
+            }
+            String headerField = httpURLConnection2.getHeaderField("Location");
+            String headerField2 = httpURLConnection2.getHeaderField("Set-Cookie");
+            httpURLConnection2.disconnect();
+            if (TextUtils.isEmpty(headerField)) {
+                this.f = false;
+                return Boolean.FALSE;
+            }
+            URL url2 = new URL(url, headerField);
+            if (!url.getHost().equalsIgnoreCase(url2.getHost())) {
+                str2 = null;
+            } else if (headerField2 != null) {
+                str2 = headerField2;
+            }
+            httpURLConnection = httpURLConnection2;
+            url = url2;
+        }
+        this.f = false;
+        return Boolean.FALSE;
+    }
+
+    @Override // android.os.AsyncTask
+    public final void onCancelled() {
+        ol.d3(new le4((Object) this.i, (Object) this, 2, (byte) 4));
+    }
+
+    @Override // android.os.AsyncTask
+    public final void onPostExecute(Object obj) {
+        ol.d3(new le4((Object) this.i, (Object) this, ((Boolean) obj).booleanValue() ? 2 : 1, (byte) 4));
     }
 }

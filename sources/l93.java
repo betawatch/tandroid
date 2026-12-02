@@ -1,26 +1,22 @@
 // default package
 
-import org.telegram.tgnet.TLObject;
+import android.net.Uri;
+import java.util.Map;
 
-/* compiled from: r8-map-id-f62e236920763c998eb624a0ee24bec0d616b5d14d253ce5ce80e1d3a8d76c43 */
+/* compiled from: r8-map-id-a1fbd2bd6d1f506293aad2a8b3024b9d8b92e90e827b38a0958e3a1a37fff2c9 */
 /* loaded from: classes.dex */
-public final class l93 extends ey2 {
-    public u93 a;
-    public int b;
-    public /* synthetic */ Object c;
-    public final /* synthetic */ u93 d;
-    public int e;
+public final class l93 {
+    public Uri a;
+    public byte b;
+    public byte[] c;
+    public Map d;
+    public long e;
+    public long f;
+    public String g;
+    public byte h;
 
-    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
-    public l93(u93 u93Var, ey2 ey2Var) {
-        super(ey2Var);
-        this.d = u93Var;
-    }
-
-    @Override // ag0
-    public final Object invokeSuspend(Object obj) {
-        this.c = obj;
-        this.e |= TLObject.FLAG_31;
-        return this.d.f(this);
+    public final m93 a() {
+        w2f.l(this.a, "The uri must be set.");
+        return new m93(this.a, this.b, this.c, this.d, this.e, this.f, this.g, this.h);
     }
 }

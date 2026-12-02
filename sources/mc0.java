@@ -2,73 +2,48 @@
 
 import org.telegram.tgnet.TLRPC;
 
-/* compiled from: r8-map-id-f62e236920763c998eb624a0ee24bec0d616b5d14d253ce5ce80e1d3a8d76c43 */
+/* compiled from: r8-map-id-a1fbd2bd6d1f506293aad2a8b3024b9d8b92e90e827b38a0958e3a1a37fff2c9 */
 /* loaded from: classes2.dex */
-public final /* synthetic */ class mc0 implements su2 {
-    public final /* synthetic */ byte a;
-    public final /* synthetic */ Object b;
-    public final /* synthetic */ Object c;
+public final class mc0 implements Runnable {
+    public final /* synthetic */ g72 a;
 
-    public /* synthetic */ mc0(Object obj, Object obj2, byte b) {
-        this.a = b;
-        this.b = obj;
-        this.c = obj2;
+    public mc0(g72 g72Var) {
+        this.a = g72Var;
     }
 
-    @Override // su2
-    public final void accept(Object obj) {
-        boolean z;
-        byte b = this.a;
-        byte b2 = 0;
-        Object obj2 = this.c;
-        Object obj3 = this.b;
-        switch (b) {
-            case 0:
-                nc0 nc0Var = (nc0) obj3;
-                ic0 ic0Var = (ic0) obj2;
-                oc0[] oc0VarArr = ic0Var.i;
-                kc0 kc0Var = ic0Var.j;
-                if (!nc0Var.F) {
-                    if (!(obj instanceof TLRPC.UserFull)) {
-                        if (obj instanceof TLRPC.ChatFull) {
-                            nc0Var.a(ic0.a((TLRPC.Chat) kc0Var.c, (TLRPC.ChatFull) obj, oc0VarArr));
-                            break;
-                        }
-                    } else {
-                        nc0Var.a(ic0.c((TLRPC.User) kc0Var.c, (TLRPC.UserFull) obj, oc0VarArr));
-                        break;
-                    }
-                }
-                break;
-            case 1:
-                vhc vhcVar = (vhc) obj2;
-                if (((ri0) obj3).a == 0) {
-                    gl.d3(new un0(vhcVar, b2));
-                    break;
-                }
-                break;
-            case 2:
-                eo0 eo0Var = (eo0) obj2;
-                if (((ri0) obj3).a == 0) {
-                    gl.d3(new rz(eo0Var, (byte) 17));
-                    break;
-                }
-                break;
-            case 3:
-                ((zfb) obj3).v0((kb8) obj2, (Integer) obj);
-                break;
-            case 4:
-                wx4 wx4Var = (wx4) obj2;
-                int i = ((ri0) obj3).a;
-                z = i == 0;
-                gl.d3(new yu6((Object) wx4Var, z, (Object) (z ? null : ni0.i(i)), (byte) 24));
-                break;
-            default:
-                tf2 tf2Var = (tf2) obj2;
-                int i2 = ((ri0) obj3).a;
-                z = i2 == 0;
-                gl.d3(new yu6((Object) tf2Var, z, (Object) (z ? null : ni0.i(i2)), (byte) 25));
-                break;
+    @Override // java.lang.Runnable
+    public final void run() {
+        ul ulVar;
+        g72 g72Var = this.a;
+        ol.e3(g72Var.E, 1000L);
+        TLRPC.TL_emojiList tL_emojiList = g72Var.n;
+        if (tL_emojiList == null || tL_emojiList.document_id.isEmpty() || g72Var.x != 1.0f) {
+            return;
+        }
+        if (g72Var.y || ((ulVar = g72Var.b.k) != null && ulVar.C())) {
+            int i = g72Var.w + 1;
+            g72Var.w = i;
+            g72Var.s++;
+            if (i > tL_emojiList.document_id.size() - 1) {
+                g72Var.w = 0;
+            }
+            if (g72Var.s > 6) {
+                g72Var.s = 0;
+            }
+            dm dmVar = new dm(4, g72Var.r, tL_emojiList.document_id.get(g72Var.w).longValue());
+            g72Var.a = dmVar;
+            g72Var.d.setAnimatedEmojiDrawable(dmVar);
+            int[] iArr = lc0.d0[g72Var.s];
+            int i2 = iArr[0];
+            int i3 = iArr[1];
+            int i4 = iArr[2];
+            int i5 = iArr[3];
+            y45 y45Var = new y45();
+            g72Var.f = y45Var;
+            y45Var.d(i2, i3, i4, i5);
+            g72Var.x = 0.0f;
+            g72Var.b();
+            g72Var.invalidate();
         }
     }
 }

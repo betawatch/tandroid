@@ -1,89 +1,68 @@
 // default package
 
-import android.content.Context;
-import android.graphics.Paint;
-import android.graphics.PorterDuff;
-import android.graphics.PorterDuffColorFilter;
-import android.graphics.RectF;
-import android.graphics.drawable.ColorDrawable;
-import android.graphics.drawable.Drawable;
-import org.telegram.messenger.beta.R;
+import org.telegram.messenger.ImageReceiver;
 
-/* compiled from: r8-map-id-f62e236920763c998eb624a0ee24bec0d616b5d14d253ce5ce80e1d3a8d76c43 */
+/* compiled from: r8-map-id-a1fbd2bd6d1f506293aad2a8b3024b9d8b92e90e827b38a0958e3a1a37fff2c9 */
 /* loaded from: classes3.dex */
-public final class wa8 {
-    public final Paint a;
-    public final Paint b;
-    public final Paint c;
-    public final Drawable d;
-    public final Drawable e;
-    public final ColorDrawable f;
-    public final dp g = new dp((byte) 1);
-    public final RectF h = new RectF();
-    public final RectF i = new RectF();
-    public final RectF j = new RectF();
-    public final RectF k = new RectF();
-    public final Paint l = new Paint();
-    public final Drawable m;
-    public final Drawable n;
-    public final Drawable o;
-    public final Drawable p;
-    public final Drawable q;
-    public final Drawable r;
-    public final Drawable s;
-    public final t69 t;
-    public final t69 u;
+public final /* synthetic */ class wa8 implements Runnable {
+    public final /* synthetic */ byte a;
+    public final /* synthetic */ hib b;
 
-    public wa8(Context context) {
-        this.m = context.getDrawable(R.drawable.media_share);
-        this.o = context.getDrawable(R.drawable.media_like);
-        this.n = context.getDrawable(R.drawable.media_repost);
-        Drawable drawable = context.getDrawable(R.drawable.media_like_active);
-        this.p = drawable;
-        drawable.setColorFilter(new PorterDuffColorFilter(-53704, PorterDuff.Mode.MULTIPLY));
-        this.q = context.getDrawable(R.drawable.media_more);
-        this.r = context.getDrawable(R.drawable.menu_stream_pip);
-        this.s = context.getDrawable(R.drawable.msg_delete);
-        this.u = new t69(R.raw.media_mute_unmute, gl.M(28.0f), gl.M(28.0f), true, null);
-        t69 t69Var = new t69(R.raw.media_mute_unmute, gl.M(28.0f), gl.M(28.0f), true, null);
-        this.t = t69Var;
-        t69Var.I(20, false, true);
-        t69Var.stop();
-        Paint paint = new Paint(1);
-        this.a = paint;
-        paint.setColor(1442840575);
-        Paint paint2 = new Paint(1);
-        this.b = paint2;
-        paint2.setColor(-1);
-        int o = yn2.o(-16777216, or7.m1);
-        this.d = context.getDrawable(R.drawable.shadow_story_top);
-        this.e = context.getDrawable(R.drawable.shadow_story_bottom);
-        Paint paint3 = new Paint();
-        this.c = paint3;
-        paint3.setColor(o);
-        this.f = new ColorDrawable(yn2.f(0.1f, -16777216, -1));
+    public /* synthetic */ wa8(hib hibVar, byte b) {
+        this.a = b;
+        this.b = hibVar;
     }
 
-    public final void a(boolean z, boolean z2) {
-        t69 t69Var = this.u;
-        if (!z2) {
-            t69Var.I(z ? 20 : 0, false, false);
-            t69Var.K(z ? 20 : 0);
-            return;
+    @Override // java.lang.Runnable
+    public final void run() {
+        byte b = this.a;
+        byte b2 = 0;
+        hib hibVar = this.b;
+        switch (b) {
+            case 0:
+                hibVar.U();
+                break;
+            case 1:
+                hibVar.d0 = true;
+                hibVar.k(true);
+                break;
+            case 2:
+                if (hibVar.G != null) {
+                    whb whbVar = hibVar.w;
+                    if (whbVar != null) {
+                        nm5.c = true;
+                        whbVar.setLayerType(2, null);
+                    }
+                    hibVar.G.addListener(new qhb(hibVar, b2));
+                    hibVar.G.setDuration(320L);
+                    hibVar.G.setInterpolator(j63.h);
+                    hibVar.G.start();
+                    break;
+                }
+                break;
+            case 3:
+                hibVar.w0 = null;
+                hibVar.U();
+                break;
+            case 4:
+                hibVar.P(true);
+                break;
+            case 5:
+                hibVar.W();
+                eib eibVar = hibVar.t0;
+                ImageReceiver imageReceiver = eibVar.b;
+                if (imageReceiver != null) {
+                    imageReceiver.v0(false, true);
+                }
+                ImageReceiver imageReceiver2 = eibVar.c;
+                if (imageReceiver2 != null) {
+                    imageReceiver2.v0(false, true);
+                    break;
+                }
+                break;
+            default:
+                hibVar.h();
+                break;
         }
-        if (z) {
-            if (t69Var.b0 > 20) {
-                t69Var.I(0, false, false);
-            }
-            t69Var.K(20);
-            t69Var.start();
-            return;
-        }
-        int i = t69Var.b0;
-        if (i == 0 || i >= 43) {
-            return;
-        }
-        t69Var.K(43);
-        t69Var.start();
     }
 }

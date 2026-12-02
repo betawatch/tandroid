@@ -1,115 +1,166 @@
 // default package
 
-import android.content.Context;
-import android.graphics.Canvas;
-import android.graphics.ColorFilter;
-import android.graphics.CornerPathEffect;
-import android.graphics.Paint;
-import android.graphics.Path;
-import android.graphics.PorterDuff;
-import android.graphics.PorterDuffXfermode;
-import android.graphics.drawable.Drawable;
+import java.io.Serializable;
+import org.telegram.tgnet.TLObject;
 
-/* compiled from: r8-map-id-f62e236920763c998eb624a0ee24bec0d616b5d14d253ce5ce80e1d3a8d76c43 */
-/* loaded from: classes2.dex */
-public final class pp4 extends Drawable {
-    public final Drawable a;
-    private final Path b;
-    public boolean c = true;
-    public final Paint d;
-    public final Paint e;
+/* compiled from: r8-map-id-a1fbd2bd6d1f506293aad2a8b3024b9d8b92e90e827b38a0958e3a1a37fff2c9 */
+/* loaded from: classes.dex */
+public final class pp4 implements gp4 {
+    public final /* synthetic */ byte a = 0;
+    public final /* synthetic */ gp4 b;
+    public final /* synthetic */ Serializable c;
 
-    public pp4(Context context, int i, int i2) {
-        this.a = context.getResources().getDrawable(i);
-        if (i2 < 0) {
-            this.b = null;
-            this.d = null;
-            this.e = null;
-            return;
+    public pp4(gp4 gp4Var, zd9 zd9Var) {
+        this.b = gp4Var;
+        this.c = zd9Var;
+    }
+
+    /* JADX WARN: Code restructure failed: missing block: B:24:0x006a, code lost:
+    
+        if (r11.c(r10, r0) == r3) goto L23;
+     */
+    /* JADX WARN: Code restructure failed: missing block: B:26:?, code lost:
+    
+        return r3;
+     */
+    /* JADX WARN: Code restructure failed: missing block: B:29:0x0054, code lost:
+    
+        if (r11 != r3) goto L19;
+     */
+    /* JADX WARN: Multi-variable type inference failed */
+    /* JADX WARN: Removed duplicated region for block: B:10:0x002c  */
+    /* JADX WARN: Removed duplicated region for block: B:14:0x0072  */
+    /* JADX WARN: Removed duplicated region for block: B:17:? A[RETURN, SYNTHETIC] */
+    /* JADX WARN: Removed duplicated region for block: B:23:0x005e  */
+    /* JADX WARN: Removed duplicated region for block: B:27:0x006e  */
+    /* JADX WARN: Removed duplicated region for block: B:28:0x0043  */
+    /* JADX WARN: Removed duplicated region for block: B:39:0x0094  */
+    /* JADX WARN: Removed duplicated region for block: B:47:0x00a1  */
+    /* JADX WARN: Type inference failed for: r9v14 */
+    @Override // gp4
+    /*
+        Code decompiled incorrectly, please refer to instructions dump.
+    */
+    public final Object c(Object obj, wy2 wy2Var) {
+        op4 op4Var;
+        int i;
+        up4 up4Var;
+        Object obj2;
+        int i2;
+        ?? r9;
+        pp4 pp4Var;
+        byte b = this.a;
+        Object obj3 = gfc.a;
+        Object obj4 = sz2.a;
+        boolean z = true;
+        switch (b) {
+            case 0:
+                try {
+                    if (wy2Var instanceof op4) {
+                        op4Var = (op4) wy2Var;
+                        int i3 = op4Var.d;
+                        if ((i3 & TLObject.FLAG_31) != 0) {
+                            op4Var.d = i3 - TLObject.FLAG_31;
+                            Object obj5 = op4Var.b;
+                            i = op4Var.d;
+                            if (i != 0) {
+                                k4f.b(obj5);
+                                gp4 gp4Var = this.b;
+                                op4Var.a = this;
+                                op4Var.d = 1;
+                                Object c = gp4Var.c(obj, op4Var);
+                                this = c;
+                                if (c == obj4) {
+                                    obj3 = obj4;
+                                    this = c;
+                                }
+                            } else {
+                                if (i != 1) {
+                                    knb.g("call to 'resume' before 'invoke' with coroutine");
+                                    return null;
+                                }
+                                pp4 pp4Var2 = op4Var.a;
+                                k4f.b(obj5);
+                                this = pp4Var2;
+                            }
+                            return obj3;
+                        }
+                    }
+                    if (i != 0) {
+                    }
+                    return obj3;
+                } catch (Throwable th) {
+                    ((zd9) this.c).a = th;
+                    throw th;
+                }
+                op4Var = new op4(this, wy2Var);
+                Object obj52 = op4Var.b;
+                i = op4Var.d;
+            default:
+                if (wy2Var instanceof up4) {
+                    up4Var = (up4) wy2Var;
+                    int i4 = up4Var.c;
+                    if ((i4 & TLObject.FLAG_31) != 0) {
+                        up4Var.c = i4 - TLObject.FLAG_31;
+                        obj2 = up4Var.b;
+                        i2 = up4Var.c;
+                        if (i2 != 0) {
+                            k4f.b(obj2);
+                            u93 u93Var = (u93) this.c;
+                            up4Var.a = this;
+                            up4Var.e = obj;
+                            up4Var.c = 1;
+                            obj2 = u93Var.invoke(obj, up4Var);
+                            this = this;
+                            break;
+                        } else {
+                            if (i2 != 1) {
+                                if (i2 != 2) {
+                                    knb.g("call to 'resume' before 'invoke' with coroutine");
+                                    return null;
+                                }
+                                pp4 pp4Var3 = up4Var.a;
+                                k4f.b(obj2);
+                                pp4Var = pp4Var3;
+                                if (z) {
+                                    return obj3;
+                                }
+                                throw new j1(pp4Var);
+                            }
+                            obj = up4Var.e;
+                            pp4 pp4Var4 = up4Var.a;
+                            k4f.b(obj2);
+                            r9 = pp4Var4;
+                        }
+                        if (!((Boolean) obj2).booleanValue()) {
+                            gp4 gp4Var2 = r9.b;
+                            up4Var.a = r9;
+                            up4Var.e = null;
+                            up4Var.c = 2;
+                            pp4Var = r9;
+                            break;
+                        } else {
+                            z = false;
+                            pp4Var = r9;
+                        }
+                        if (z) {
+                        }
+                    }
+                }
+                up4Var = new up4(this, wy2Var);
+                obj2 = up4Var.b;
+                i2 = up4Var.c;
+                if (i2 != 0) {
+                }
+                if (!((Boolean) obj2).booleanValue()) {
+                }
+                if (z) {
+                }
         }
-        this.b = new Path();
-        Paint paint = new Paint(1);
-        this.d = paint;
-        paint.setStyle(Paint.Style.STROKE);
-        paint.setColor(-16777216);
-        paint.setXfermode(new PorterDuffXfermode(PorterDuff.Mode.CLEAR));
-        paint.setPathEffect(new CornerPathEffect(gl.M(1.0f)));
-        paint.setStrokeCap(Paint.Cap.ROUND);
-        paint.setStrokeJoin(Paint.Join.ROUND);
-        Paint paint2 = new Paint(1);
-        this.e = paint2;
-        paint2.setStyle(Paint.Style.FILL);
-        int[] iArr = etb.r8;
-        paint2.setColor(etb.w0(null, iArr[i2 % iArr.length], false));
-        paint2.setPathEffect(new CornerPathEffect(gl.M(1.0f)));
     }
 
-    public final int a(float f) {
-        return gl.V1(f, getBounds().left, getBounds().right);
-    }
-
-    public final int b(float f) {
-        return gl.V1(f, getBounds().top, getBounds().bottom);
-    }
-
-    @Override // android.graphics.drawable.Drawable
-    public final void draw(Canvas canvas) {
-        Path path = this.b;
-        Drawable drawable = this.a;
-        if (path == null) {
-            drawable.setBounds(getBounds());
-            drawable.draw(canvas);
-            return;
-        }
-        canvas.saveLayerAlpha(getBounds().left, getBounds().top, getBounds().right, getBounds().bottom, or7.d4);
-        drawable.setBounds(getBounds());
-        drawable.draw(canvas);
-        boolean z = this.c;
-        Paint paint = this.d;
-        if (z) {
-            this.b.rewind();
-            this.b.moveTo(a(0.4871f), b(0.6025f));
-            this.b.lineTo(a(0.8974f), b(0.6025f));
-            this.b.lineTo(a(1.0f), b(0.7564f));
-            this.b.lineTo(a(0.8974f), b(0.9102f));
-            this.b.lineTo(a(0.4871f), b(0.9102f));
-            this.b.close();
-            this.c = false;
-            paint.setStrokeWidth(gl.M(3.0f));
-        }
-        canvas.drawPath(this.b, paint);
-        canvas.drawPath(this.b, this.e);
-        canvas.restore();
-    }
-
-    @Override // android.graphics.drawable.Drawable
-    public final int getIntrinsicHeight() {
-        return this.a.getIntrinsicHeight();
-    }
-
-    @Override // android.graphics.drawable.Drawable
-    public final int getIntrinsicWidth() {
-        return this.a.getIntrinsicWidth();
-    }
-
-    @Override // android.graphics.drawable.Drawable
-    public final int getOpacity() {
-        return this.a.getOpacity();
-    }
-
-    @Override // android.graphics.drawable.Drawable
-    public final void setAlpha(int i) {
-        this.a.setAlpha(i);
-    }
-
-    @Override // android.graphics.drawable.Drawable
-    public final void setBounds(int i, int i2, int i3, int i4) {
-        super.setBounds(i, i2, i3, i4);
-        this.c = true;
-    }
-
-    @Override // android.graphics.drawable.Drawable
-    public final void setColorFilter(ColorFilter colorFilter) {
-        this.a.setColorFilter(colorFilter);
+    public pp4(u93 u93Var, gp4 gp4Var) {
+        this.c = u93Var;
+        this.b = gp4Var;
     }
 }

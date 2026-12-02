@@ -1,38 +1,53 @@
 // default package
 
-/* compiled from: r8-map-id-f62e236920763c998eb624a0ee24bec0d616b5d14d253ce5ce80e1d3a8d76c43 */
+/* compiled from: r8-map-id-a1fbd2bd6d1f506293aad2a8b3024b9d8b92e90e827b38a0958e3a1a37fff2c9 */
 /* loaded from: classes3.dex */
-public final /* synthetic */ class hfb implements Runnable {
-    public final /* synthetic */ byte a;
-    public final /* synthetic */ vgb b;
-    public final /* synthetic */ boolean c;
+public final class hfb extends yd3 {
+    public final /* synthetic */ nfb F;
 
-    public /* synthetic */ hfb(vgb vgbVar, boolean z, byte b) {
-        this.a = b;
-        this.b = vgbVar;
-        this.c = z;
+    public hfb(nfb nfbVar) {
+        this.F = nfbVar;
     }
 
-    @Override // java.lang.Runnable
-    public final void run() {
-        byte b = this.a;
-        boolean z = this.c;
-        vgb vgbVar = this.b;
-        switch (b) {
-            case 0:
-                vgbVar.S = null;
-                vgbVar.e = false;
-                vgbVar.p(z);
-                break;
-            case 1:
-                vgbVar.d(z);
-                break;
-            default:
-                if (!z) {
-                    vgbVar.K0.b(false, false);
-                    break;
-                }
-                break;
-        }
+    @Override // yd3
+    public final void M() {
+        nfb nfbVar = this.F;
+        sfb sfbVar = nfbVar.a0;
+        int i = sfb.T1;
+        sfbVar.b.invalidate();
+        nfbVar.e.invalidate();
+    }
+
+    @Override // yd3
+    public final void O() {
+        nfb nfbVar = this.F;
+        sfb sfbVar = nfbVar.a0;
+        int i = sfb.T1;
+        sfbVar.b.invalidate();
+        nfbVar.e.invalidate();
+    }
+
+    @Override // yd3
+    public final void P(pd9 pd9Var) {
+        nfb nfbVar = this.F;
+        sfb sfbVar = nfbVar.a0;
+        int i = sfb.T1;
+        sfbVar.b.invalidate();
+        nfbVar.e.invalidate();
+        nfbVar.f.invalidate();
+    }
+
+    @Override // yd3
+    public final void Q() {
+        nfb nfbVar = this.F;
+        sfb sfbVar = nfbVar.a0;
+        int i = sfb.T1;
+        sfbVar.b.invalidate();
+        nfbVar.e.invalidate();
+    }
+
+    @Override // sra
+    public final boolean t(pd9 pd9Var) {
+        return true;
     }
 }

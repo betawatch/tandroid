@@ -1,32 +1,26 @@
 // default package
 
-/* compiled from: r8-map-id-f62e236920763c998eb624a0ee24bec0d616b5d14d253ce5ce80e1d3a8d76c43 */
-/* loaded from: classes.dex */
-public final class wi0 {
-    public final long a;
-    public final long b;
-    public final long c;
-    public long d = 0;
-    public long e;
-    public long f;
-    public long g;
-    public long h;
+import java.util.List;
 
-    public wi0(long j, long j2, long j3, long j4, long j5, long j6) {
-        this.a = j;
-        this.b = j2;
-        this.e = j3;
-        this.f = j4;
-        this.g = j5;
-        this.c = j6;
-        this.h = a(j2, 0L, j3, j4, j5, j6);
+/* compiled from: r8-map-id-a1fbd2bd6d1f506293aad2a8b3024b9d8b92e90e827b38a0958e3a1a37fff2c9 */
+/* loaded from: classes.dex */
+public final /* synthetic */ class wi0 implements zi0, r39 {
+    public final /* synthetic */ byte a;
+    public final /* synthetic */ aj0 b;
+
+    public /* synthetic */ wi0(aj0 aj0Var, byte b) {
+        this.a = b;
+        this.b = aj0Var;
     }
 
-    public static long a(long j, long j2, long j3, long j4, long j5, long j6) {
-        if (j4 + 1 >= j5 || j2 + 1 >= j3) {
-            return j4;
-        }
-        long j7 = (long) ((j - j2) * ((j5 - j4) / (j3 - j2)));
-        return mhc.j(((j7 + j4) - j6) - (j7 / 20), j4, j5 - 1);
+    @Override // r39
+    public final void a(ej0 ej0Var, List list) {
+        this.b.m(ej0Var, list, null);
+    }
+
+    @Override // zi0
+    public final void f(ej0 ej0Var, List list) {
+        byte b = this.a;
+        this.b.n(ej0Var, list);
     }
 }

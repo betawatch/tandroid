@@ -1,90 +1,25 @@
 // default package
 
-import android.animation.Animator;
-import android.animation.ValueAnimator;
-import android.view.View;
-
-/* compiled from: r8-map-id-f62e236920763c998eb624a0ee24bec0d616b5d14d253ce5ce80e1d3a8d76c43 */
+/* compiled from: r8-map-id-a1fbd2bd6d1f506293aad2a8b3024b9d8b92e90e827b38a0958e3a1a37fff2c9 */
 /* loaded from: classes.dex */
-public final class jx5 implements Animator.AnimatorListener {
-    public final /* synthetic */ int E;
-    public final /* synthetic */ zc9 F;
-    public final /* synthetic */ nx5 G;
-    public final float a;
-    public final float b;
-    public final float c;
-    public final float d;
-    public final zc9 e;
-    public final byte f;
-    public final ValueAnimator h;
-    public boolean n;
-    public float r;
-    public float s;
-    public boolean w = false;
-    public boolean x = false;
-    public float y;
+public final class jx5 extends fz5 {
+    public static final /* synthetic */ long f = qx.a.objectFieldOffset(jx5.class.getDeclaredField("_invoked$volatile"));
+    private volatile /* synthetic */ int _invoked$volatile = 0;
+    public final mu4 e;
 
-    /* JADX WARN: Multi-variable type inference failed */
-    public jx5(nx5 nx5Var, zc9 zc9Var, int i, float f, float f2, float f3, float f4, int i2, zc9 zc9Var2) {
-        this.G = nx5Var;
-        this.E = i2;
-        this.F = zc9Var2;
-        this.f = i;
-        this.e = zc9Var;
-        this.a = f;
-        this.b = f2;
-        this.c = f3;
-        this.d = f4;
-        ValueAnimator ofFloat = ValueAnimator.ofFloat(0.0f, 1.0f);
-        this.h = ofFloat;
-        ofFloat.addUpdateListener(new me0(this, (byte) 7));
-        ofFloat.setTarget(zc9Var.a);
-        ofFloat.addListener(this);
-        this.y = 0.0f;
+    public jx5(mu4 mu4Var) {
+        this.e = mu4Var;
     }
 
-    public final void a(Animator animator) {
-        if (!this.x) {
-            this.e.q(true);
+    @Override // fz5
+    public final boolean k() {
+        return true;
+    }
+
+    @Override // fz5
+    public final void l(Throwable th) {
+        if (qx.a.compareAndSwapInt(this, f, 0, 1)) {
+            this.e.invoke(th);
         }
-        this.x = true;
-    }
-
-    @Override // android.animation.Animator.AnimatorListener
-    public final void onAnimationCancel(Animator animator) {
-        this.y = 1.0f;
-    }
-
-    @Override // android.animation.Animator.AnimatorListener
-    public final void onAnimationEnd(Animator animator) {
-        a(animator);
-        if (this.w) {
-            return;
-        }
-        int i = this.E;
-        zc9 zc9Var = this.F;
-        nx5 nx5Var = this.G;
-        if (i <= 0) {
-            nx5Var.y.a(nx5Var.I, zc9Var);
-        } else {
-            nx5Var.a.add(zc9Var.a);
-            this.n = true;
-            if (i > 0) {
-                nx5Var.I.post(new vu4(nx5Var, this, i));
-            }
-        }
-        View view = nx5Var.N;
-        View view2 = zc9Var.a;
-        if (view == view2 && view2 == view) {
-            nx5Var.N = null;
-        }
-    }
-
-    @Override // android.animation.Animator.AnimatorListener
-    public final void onAnimationRepeat(Animator animator) {
-    }
-
-    @Override // android.animation.Animator.AnimatorListener
-    public final void onAnimationStart(Animator animator) {
     }
 }

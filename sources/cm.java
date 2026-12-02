@@ -1,40 +1,66 @@
 // default package
 
-import java.util.ArrayList;
-import java.util.HashMap;
+import android.graphics.Canvas;
+import android.graphics.ColorFilter;
+import android.graphics.drawable.Drawable;
 
-/* compiled from: r8-map-id-f62e236920763c998eb624a0ee24bec0d616b5d14d253ce5ce80e1d3a8d76c43 */
+/* compiled from: r8-map-id-a1fbd2bd6d1f506293aad2a8b3024b9d8b92e90e827b38a0958e3a1a37fff2c9 */
 /* loaded from: classes2.dex */
-public final class cm {
-    public ArrayList a;
-    public HashMap b;
-    public ArrayList c;
+public class cm extends Drawable {
+    public final Drawable a;
+    public final int b;
+    public final int c;
+    public int d = es7.d4;
 
-    public final void a() {
-        ArrayList arrayList = this.a;
-        for (int i = 0; i < arrayList.size(); i++) {
-            ((bm) arrayList.get(i)).d.spanDrawn = false;
+    public cm(int i, int i2, Drawable drawable) {
+        this.a = drawable;
+        this.b = i;
+        this.c = i2;
+    }
+
+    @Override // android.graphics.drawable.Drawable
+    public void draw(Canvas canvas) {
+        Drawable drawable = this.a;
+        if (drawable != null) {
+            drawable.setBounds(getBounds());
+            drawable.setAlpha(this.d);
+            drawable.draw(canvas);
         }
     }
 
-    public final void b(int i) {
-        bm bmVar = (bm) this.a.remove(i);
-        HashMap hashMap = this.b;
-        em emVar = (em) hashMap.get(bmVar.c);
-        if (emVar == null) {
-            kk4.i("!!!");
-            return;
+    @Override // android.graphics.drawable.Drawable
+    public final int getIntrinsicHeight() {
+        return this.c;
+    }
+
+    @Override // android.graphics.drawable.Drawable
+    public final int getIntrinsicWidth() {
+        return this.b;
+    }
+
+    @Override // android.graphics.drawable.Drawable
+    public final int getOpacity() {
+        Drawable drawable = this.a;
+        if (drawable != null) {
+            return drawable.getOpacity();
         }
-        ArrayList arrayList = emVar.b;
-        arrayList.remove(bmVar);
-        emVar.a();
-        if (arrayList.isEmpty()) {
-            hashMap.remove(bmVar.c);
-            this.c.remove(emVar);
+        return -2;
+    }
+
+    @Override // android.graphics.drawable.Drawable
+    public final void setAlpha(int i) {
+        this.d = i;
+        Drawable drawable = this.a;
+        if (drawable != null) {
+            drawable.setAlpha(i);
         }
-        vl vlVar = bmVar.f;
-        if (vlVar != null) {
-            vlVar.n(bmVar);
+    }
+
+    @Override // android.graphics.drawable.Drawable
+    public final void setColorFilter(ColorFilter colorFilter) {
+        Drawable drawable = this.a;
+        if (drawable != null) {
+            drawable.setColorFilter(colorFilter);
         }
     }
 }

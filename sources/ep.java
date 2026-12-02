@@ -1,39 +1,11 @@
 // default package
 
-import android.content.Context;
-import android.graphics.PorterDuff;
-import android.graphics.drawable.Drawable;
+import java.util.Locale;
 
-/* compiled from: r8-map-id-f62e236920763c998eb624a0ee24bec0d616b5d14d253ce5ce80e1d3a8d76c43 */
+/* compiled from: r8-map-id-a1fbd2bd6d1f506293aad2a8b3024b9d8b92e90e827b38a0958e3a1a37fff2c9 */
 /* loaded from: classes.dex */
-public final class ep {
-    public static final PorterDuff.Mode b = PorterDuff.Mode.SRC_IN;
-    public static ep c;
-    public qi9 a;
-
-    public static synchronized ep a() {
-        ep epVar;
-        synchronized (ep.class) {
-            if (c == null) {
-                c();
-            }
-            epVar = c;
-        }
-        return epVar;
-    }
-
-    public static synchronized void c() {
-        synchronized (ep.class) {
-            if (c == null) {
-                ep epVar = new ep();
-                c = epVar;
-                epVar.a = qi9.d();
-                c.a.l(new dp((byte) 0));
-            }
-        }
-    }
-
-    public final synchronized Drawable b(Context context, int i) {
-        return this.a.g(context, i);
+public abstract class ep {
+    public static String a(Locale locale) {
+        return locale.toLanguageTag();
     }
 }

@@ -1,15 +1,41 @@
 // default package
 
-/* compiled from: r8-map-id-f62e236920763c998eb624a0ee24bec0d616b5d14d253ce5ce80e1d3a8d76c43 */
-/* loaded from: classes.dex */
-public final class p11 {
-    public final String a;
-    public final String b;
-    public final String c;
+import org.telegram.messenger.beta.R;
 
-    public p11(String str, String str2, String str3) {
-        this.a = str;
-        this.b = str2;
-        this.c = str3;
+/* compiled from: r8-map-id-a1fbd2bd6d1f506293aad2a8b3024b9d8b92e90e827b38a0958e3a1a37fff2c9 */
+/* loaded from: classes2.dex */
+public final class p11 extends t11 {
+    @Override // t11
+    public final float a() {
+        return 1.0f;
+    }
+
+    @Override // t11
+    public final float c() {
+        return 1.0f;
+    }
+
+    @Override // t11
+    public final int d() {
+        return R.raw.photo_eraser;
+    }
+
+    @Override // t11
+    public final float f() {
+        return 0.35f;
+    }
+
+    @Override // t11
+    public final String h(int i) {
+        if (i == 0) {
+            return "blitWithMaskEraser";
+        }
+        if (i == 1) {
+            return "compositeWithMaskEraser";
+        }
+        if (i != 2) {
+            return null;
+        }
+        return "brush";
     }
 }

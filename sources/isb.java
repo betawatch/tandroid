@@ -1,33 +1,73 @@
 // default package
 
-/* compiled from: r8-map-id-f62e236920763c998eb624a0ee24bec0d616b5d14d253ce5ce80e1d3a8d76c43 */
-/* loaded from: classes2.dex */
-public final /* synthetic */ class isb implements Runnable {
-    public final /* synthetic */ byte a;
-    public final /* synthetic */ ksb b;
-    public final /* synthetic */ jsb c;
+import android.graphics.Canvas;
+import android.text.Layout;
 
-    public /* synthetic */ isb(ksb ksbVar, jsb jsbVar, byte b) {
-        this.a = b;
-        this.b = ksbVar;
-        this.c = jsbVar;
+/* compiled from: r8-map-id-a1fbd2bd6d1f506293aad2a8b3024b9d8b92e90e827b38a0958e3a1a37fff2c9 */
+/* loaded from: classes2.dex */
+public class isb extends lsb {
+    public final adb p0;
+
+    public isb(adb adbVar, w73 w73Var) {
+        this.p0 = adbVar;
+        this.g0 = w73Var;
     }
 
-    @Override // java.lang.Runnable
-    public final void run() {
-        byte b = this.a;
-        jsb jsbVar = this.c;
-        ksb ksbVar = this.b;
-        switch (b) {
-            case 0:
-                ksbVar.a(jsbVar);
-                break;
-            case 1:
-                ksbVar.a(jsbVar);
-                break;
-            default:
-                ksbVar.a(jsbVar);
-                break;
+    public final void V(Canvas canvas) {
+        Layout staticTextLayout = this.p0.getStaticTextLayout();
+        int v0 = xtb.v0(xtb.De, this.g0);
+        this.o.setColor(v0);
+        this.p.setColor(v0);
+        g(canvas, staticTextLayout, this.u, this.v, true, true, 0.0f);
+    }
+
+    @Override // lsb
+    public final void h(int i, sk2 sk2Var, boolean z) {
+        sk2Var.d = this.p0.getStaticTextLayout();
+        sk2Var.b = 0.0f;
+        sk2Var.c = 0.0f;
+        sk2Var.a = 0;
+    }
+
+    @Override // lsb
+    public final int j(int i, int i2, int i3, int i4, gsb gsbVar, boolean z) {
+        hsb hsbVar = (hsb) gsbVar;
+        if (i2 < 0) {
+            i2 = 1;
         }
+        Layout staticTextLayout = hsbVar.getStaticTextLayout();
+        if (i2 > staticTextLayout.getLineBottom(staticTextLayout.getLineCount() - 1) + 0.0f) {
+            i2 = (int) ((staticTextLayout.getLineBottom(staticTextLayout.getLineCount() - 1) + 0.0f) - 1.0f);
+        }
+        sk2 sk2Var = this.a0;
+        Layout layout = (Layout) sk2Var.d;
+        if (layout != null) {
+            int i5 = (int) (i - sk2Var.c);
+            int i6 = 0;
+            while (true) {
+                if (i6 >= layout.getLineCount()) {
+                    i6 = -1;
+                    break;
+                }
+                if (i2 > layout.getLineTop(i6) + i4 && i2 < layout.getLineBottom(i6) + i4) {
+                    break;
+                }
+                i6++;
+            }
+            if (i6 >= 0) {
+                try {
+                    return sk2Var.a + layout.getOffsetForHorizontal(i6, i5);
+                } catch (Exception e) {
+                    ve4.g(e, true);
+                }
+            }
+        }
+        return -1;
+    }
+
+    @Override // lsb
+    public final int l() {
+        Layout staticTextLayout = this.p0.getStaticTextLayout();
+        return staticTextLayout.getLineBottom(0) - staticTextLayout.getLineTop(0);
     }
 }

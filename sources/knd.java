@@ -1,100 +1,61 @@
 // default package
 
-import android.content.Context;
-import android.content.Intent;
-import android.content.pm.ActivityInfo;
-import android.content.pm.ResolveInfo;
-import android.content.res.XmlResourceParser;
-import android.os.Bundle;
-import android.util.Log;
-import java.util.ArrayList;
-import java.util.Iterator;
-import java.util.List;
+import android.os.Parcel;
+import com.google.android.gms.tasks.TaskCompletionSource;
 
-/* compiled from: r8-map-id-f62e236920763c998eb624a0ee24bec0d616b5d14d253ce5ce80e1d3a8d76c43 */
+/* compiled from: r8-map-id-a1fbd2bd6d1f506293aad2a8b3024b9d8b92e90e827b38a0958e3a1a37fff2c9 */
 /* loaded from: classes.dex */
-public abstract class knd {
-    public static volatile ArrayList a;
-    public static final Object b = new Object();
+public final /* synthetic */ class knd implements cf9 {
+    public final /* synthetic */ byte a = 0;
+    public final /* synthetic */ lqd b;
+    public final /* synthetic */ String c;
+    public final /* synthetic */ ff9 d;
 
-    public static String a(XmlResourceParser xmlResourceParser, String str) {
-        String attributeValue = xmlResourceParser.getAttributeValue("http://schemas.android.com/apk/res/android", str);
-        return attributeValue == null ? xmlResourceParser.getAttributeValue(null, str) : attributeValue;
+    public /* synthetic */ knd(lqd lqdVar, ff9 ff9Var, String str) {
+        this.b = lqdVar;
+        this.d = ff9Var;
+        this.c = str;
     }
 
-    public static pja b(XmlResourceParser xmlResourceParser) {
-        String a2 = a(xmlResourceParser, "targetClass");
-        ArrayList arrayList = new ArrayList();
-        ArrayList arrayList2 = new ArrayList();
-        while (true) {
-            int next = xmlResourceParser.next();
-            if (next != 1) {
-                if (next != 2) {
-                    if (next == 3 && xmlResourceParser.getName().equals("share-target")) {
-                        break;
-                    }
-                } else {
-                    String name = xmlResourceParser.getName();
-                    name.getClass();
-                    if (name.equals("data")) {
-                        a(xmlResourceParser, "scheme");
-                        a(xmlResourceParser, "host");
-                        a(xmlResourceParser, "port");
-                        a(xmlResourceParser, "path");
-                        a(xmlResourceParser, "pathPattern");
-                        a(xmlResourceParser, "pathPrefix");
-                        arrayList.add(new oja(a(xmlResourceParser, "mimeType")));
-                    } else if (name.equals("category")) {
-                        arrayList2.add(a(xmlResourceParser, "name"));
-                    }
+    @Override // cf9
+    public final void accept(Object obj, Object obj2) {
+        byte b = this.a;
+        ff9 ff9Var = this.d;
+        String str = this.c;
+        lqd lqdVar = this.b;
+        tsf tsfVar = (tsf) obj;
+        TaskCompletionSource taskCompletionSource = (TaskCompletionSource) obj2;
+        switch (b) {
+            case 0:
+                v2f.j("Not active connection", lqdVar.G != 1);
+                if (ff9Var != null) {
+                    iid iidVar = (iid) tsfVar.k();
+                    Parcel R = iidVar.R();
+                    R.writeString(str);
+                    iidVar.W(R, 12);
                 }
-            } else {
+                taskCompletionSource.setResult(null);
                 break;
-            }
+            default:
+                v2f.j("Not active connection", lqdVar.G != 1);
+                iid iidVar2 = (iid) tsfVar.k();
+                Parcel R2 = iidVar2.R();
+                R2.writeString(str);
+                iidVar2.W(R2, 12);
+                if (ff9Var != null) {
+                    iid iidVar3 = (iid) tsfVar.k();
+                    Parcel R3 = iidVar3.R();
+                    R3.writeString(str);
+                    iidVar3.W(R3, 11);
+                }
+                taskCompletionSource.setResult(null);
+                break;
         }
-        if (arrayList.isEmpty() || a2 == null || arrayList2.isEmpty()) {
-            return null;
-        }
-        return new pja((oja[]) arrayList.toArray(new oja[arrayList.size()]), a2, (String[]) arrayList2.toArray(new String[arrayList2.size()]));
     }
 
-    public static ArrayList c(Context context) {
-        pja b2;
-        ArrayList arrayList = new ArrayList();
-        Intent intent = new Intent("android.intent.action.MAIN");
-        intent.addCategory("android.intent.category.LAUNCHER");
-        intent.setPackage(context.getPackageName());
-        List<ResolveInfo> queryIntentActivities = context.getPackageManager().queryIntentActivities(intent, 128);
-        if (queryIntentActivities != null) {
-            Iterator<ResolveInfo> it = queryIntentActivities.iterator();
-            while (it.hasNext()) {
-                ActivityInfo activityInfo = it.next().activityInfo;
-                Bundle bundle = activityInfo.metaData;
-                if (bundle != null && bundle.containsKey("android.app.shortcuts")) {
-                    ArrayList arrayList2 = new ArrayList();
-                    XmlResourceParser loadXmlMetaData = activityInfo.loadXmlMetaData(context.getPackageManager(), "android.app.shortcuts");
-                    if (loadXmlMetaData == null) {
-                        x22.b(activityInfo.name, "Failed to open android.app.shortcuts meta-data resource of ");
-                        return null;
-                    }
-                    while (true) {
-                        try {
-                            int next = loadXmlMetaData.next();
-                            if (next == 1) {
-                                break;
-                            }
-                            if (next == 2 && loadXmlMetaData.getName().equals("share-target") && (b2 = b(loadXmlMetaData)) != null) {
-                                arrayList2.add(b2);
-                            }
-                        } catch (Exception e) {
-                            Log.e("ShareTargetXmlParser", "Failed to parse the Xml resource: ", e);
-                        }
-                    }
-                    loadXmlMetaData.close();
-                    arrayList.addAll(arrayList2);
-                }
-            }
-        }
-        return arrayList;
+    public /* synthetic */ knd(lqd lqdVar, String str, ff9 ff9Var) {
+        this.b = lqdVar;
+        this.c = str;
+        this.d = ff9Var;
     }
 }

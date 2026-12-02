@@ -12,56 +12,56 @@ import org.telegram.tgnet.ConnectionsManager;
 import org.telegram.tgnet.TLRPC;
 import org.telegram.tgnet.tl.TL_aicompose;
 
-/* compiled from: r8-map-id-f62e236920763c998eb624a0ee24bec0d616b5d14d253ce5ce80e1d3a8d76c43 */
+/* compiled from: r8-map-id-a1fbd2bd6d1f506293aad2a8b3024b9d8b92e90e827b38a0958e3a1a37fff2c9 */
 /* loaded from: classes2.dex */
-public final class z0 extends FrameLayout implements xsb {
+public final class z0 extends FrameLayout implements ptb {
     public final int a;
-    public final atb b;
+    public final stb b;
     public int c;
     public boolean d;
     public TL_aicompose.AiComposeTone e;
     public boolean f;
-    public final ne0 h;
+    public final af0 h;
     public final TextView n;
     public float r;
 
-    public z0(int i, atb atbVar, Context context) {
+    public z0(int i, stb stbVar, Context context) {
         super(context);
         this.d = true;
         this.a = i;
-        this.b = atbVar;
+        this.b = stbVar;
         LinearLayout linearLayout = new LinearLayout(context);
         linearLayout.setClipToPadding(false);
         linearLayout.setOrientation(1);
-        addView(linearLayout, vxe.d(-2, -2.0f, 17, 0.0f, 2.0f, 0.0f, 2.0f));
-        ne0 ne0Var = new ne0(context);
-        this.h = ne0Var;
-        or7.i(ne0Var);
-        linearLayout.addView(ne0Var, vxe.t(24, 24, 49, 0, 4, 0, 0));
+        addView(linearLayout, tye.d(-2, -2.0f, 17, 0.0f, 2.0f, 0.0f, 2.0f));
+        af0 af0Var = new af0(context);
+        this.h = af0Var;
+        es7.i(af0Var);
+        linearLayout.addView(af0Var, tye.t(24, 24, 49, 0, 4, 0, 0));
         TextView textView = new TextView(context);
         this.n = textView;
-        textView.setTypeface(gl.o());
+        textView.setTypeface(ol.o());
         textView.setTextSize(1, 12.0f);
         textView.setGravity(17);
         textView.setSingleLine();
-        linearLayout.addView(textView, vxe.t(-2, -2, 49, 0, 2, 0, 0));
-        g4f.b(this, 0.05f, 1.5f);
+        linearLayout.addView(textView, tye.t(-2, -2, 49, 0, 2, 0, 0));
+        e5f.b(this, 0.05f, 1.5f);
         b(true, 0.0f);
     }
 
     public final void a(String str, CharSequence charSequence, Long l) {
         int i;
         this.f = true;
-        ne0 ne0Var = this.h;
-        ne0Var.setColorFilter(null);
-        ne0Var.setImageDrawable(yw3.g(str));
+        af0 af0Var = this.h;
+        af0Var.setColorFilter(null);
+        af0Var.setImageDrawable(sx3.g(str));
         this.n.setText(charSequence);
         int i2 = this.a;
         byte b = 0;
         if (ConnectionsManager.getInstance(i2).isTestBackend()) {
             i = 0;
             while (i < 4) {
-                if (dgc.h(i).o() && !ConnectionsManager.getInstance(i).isTestBackend()) {
+                if (ygc.h(i).o() && !ConnectionsManager.getInstance(i).isTestBackend()) {
                     break;
                 } else {
                     i++;
@@ -70,49 +70,49 @@ public final class z0 extends FrameLayout implements xsb {
         }
         i = i2;
         if (l != null) {
-            ne0Var.setAnimatedEmojiDrawable(new vl(9, i2, l.longValue()));
+            af0Var.setAnimatedEmojiDrawable(new dm(9, i2, l.longValue()));
         } else {
             if (TextUtils.isEmpty(str)) {
                 return;
             }
             TLRPC.TL_inputStickerSetShortName tL_inputStickerSetShortName = new TLRPC.TL_inputStickerSetShortName();
             tL_inputStickerSetShortName.short_name = "RestrictedEmoji";
-            nv6.d0(i).m0(tL_inputStickerSetShortName, null, false, false, new y0(this, str, b));
+            hw6.d0(i).m0(tL_inputStickerSetShortName, null, false, false, new y0(this, str, b));
         }
     }
 
-    @Override // xsb
+    @Override // ptb
     public final void addColorKeys(HashSet hashSet) {
-        hashSet.add(Integer.valueOf(etb.G6));
-        hashSet.add(Integer.valueOf(etb.Fi));
-        hashSet.add(Integer.valueOf(etb.i6));
+        hashSet.add(Integer.valueOf(xtb.G6));
+        hashSet.add(Integer.valueOf(xtb.Fi));
+        hashSet.add(Integer.valueOf(xtb.i6));
     }
 
     public final void b(boolean z, float f) {
         if (z || Math.abs(f - this.r) >= 0.01f) {
             this.r = f;
-            int i = etb.G6;
-            atb atbVar = this.b;
-            int v0 = etb.v0(i, atbVar);
-            int i2 = etb.Fi;
-            int f2 = yn2.f(f, v0, etb.v0(i2, atbVar));
-            int f3 = yn2.f(f, etb.v0(i, atbVar), etb.v0(i2, atbVar));
+            int i = xtb.G6;
+            stb stbVar = this.b;
+            int v0 = xtb.v0(i, stbVar);
+            int i2 = xtb.Fi;
+            int f2 = lo2.f(f, v0, xtb.v0(i2, stbVar));
+            int f3 = lo2.f(f, xtb.v0(i, stbVar), xtb.v0(i2, stbVar));
             PorterDuffColorFilter porterDuffColorFilter = !this.f ? new PorterDuffColorFilter(f2, PorterDuff.Mode.SRC_IN) : null;
-            ne0 ne0Var = this.h;
-            ne0Var.setColorFilter(porterDuffColorFilter);
-            ne0Var.setEmojiColorFilter(new PorterDuffColorFilter(f2, PorterDuff.Mode.SRC_IN));
-            ne0Var.invalidate();
+            af0 af0Var = this.h;
+            af0Var.setColorFilter(porterDuffColorFilter);
+            af0Var.setEmojiColorFilter(new PorterDuffColorFilter(f2, PorterDuff.Mode.SRC_IN));
+            af0Var.invalidate();
             this.n.setTextColor(f3);
         }
     }
 
-    @Override // xsb
+    @Override // ptb
     public final void updateColors() {
         b(true, this.r);
         boolean z = this.d;
-        atb atbVar = this.b;
-        int p1 = z ? etb.p1(0.1f, etb.v0(etb.Fi, atbVar)) : etb.v0(etb.i6, atbVar);
+        stb stbVar = this.b;
+        int p1 = z ? xtb.p1(0.1f, xtb.v0(xtb.Fi, stbVar)) : xtb.v0(xtb.i6, stbVar);
         int i = this.c;
-        setBackground(etb.Y(p1, i, i));
+        setBackground(xtb.Y(p1, i, i));
     }
 }

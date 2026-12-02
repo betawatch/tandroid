@@ -1,33 +1,23 @@
 // default package
 
-import android.animation.Animator;
-import android.animation.AnimatorListenerAdapter;
+import java.util.ArrayList;
 
-/* compiled from: r8-map-id-f62e236920763c998eb624a0ee24bec0d616b5d14d253ce5ce80e1d3a8d76c43 */
-/* loaded from: classes2.dex */
-public final class sv9 extends AnimatorListenerAdapter {
-    public final /* synthetic */ byte a;
-    public final /* synthetic */ yv9 b;
+/* compiled from: r8-map-id-a1fbd2bd6d1f506293aad2a8b3024b9d8b92e90e827b38a0958e3a1a37fff2c9 */
+/* loaded from: classes.dex */
+public final class sv9 implements vw9 {
+    public final /* synthetic */ uv9 a;
 
-    public /* synthetic */ sv9(yv9 yv9Var, byte b) {
-        this.a = b;
-        this.b = yv9Var;
+    public sv9(uv9 uv9Var) {
+        this.a = uv9Var;
     }
 
-    @Override // android.animation.AnimatorListenerAdapter, android.animation.Animator.AnimatorListener
-    public final void onAnimationEnd(Animator animator) {
-        byte b = this.a;
-        yv9 yv9Var = this.b;
-        switch (b) {
-            case 0:
-                yv9Var.Y = null;
-                break;
-            case 1:
-                yv9Var.V = null;
-                break;
-            default:
-                yv9Var.p0 = null;
-                break;
-        }
+    @Override // vw9
+    public final void onRejoinRequested() {
+        ol.d3(new ua9(this, (byte) 24));
+    }
+
+    @Override // vw9
+    public final void onStreamChannels(ArrayList arrayList) {
+        ol.d3(new ap9(this, arrayList, (byte) 15));
     }
 }

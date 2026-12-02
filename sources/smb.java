@@ -1,49 +1,27 @@
 // default package
 
-/* compiled from: r8-map-id-f62e236920763c998eb624a0ee24bec0d616b5d14d253ce5ce80e1d3a8d76c43 */
-/* loaded from: classes3.dex */
-public final /* synthetic */ class smb implements tpa, y94 {
-    public final /* synthetic */ byte a;
-    public final /* synthetic */ wmb b;
+import android.os.Message;
+import java.util.ArrayList;
 
-    public /* synthetic */ smb(wmb wmbVar, byte b) {
-        this.a = b;
-        this.b = wmbVar;
-    }
+/* compiled from: r8-map-id-a1fbd2bd6d1f506293aad2a8b3024b9d8b92e90e827b38a0958e3a1a37fff2c9 */
+/* loaded from: classes.dex */
+public final class smb {
+    public Message a;
 
-    @Override // y94
-    public final void D(float f, int i) {
-        byte b = this.a;
-    }
-
-    @Override // tpa
-    public final int c() {
-        return this.b.b0;
-    }
-
-    @Override // y94
-    public final void v(int i, float f, float f2, z94 z94Var) {
-        byte b = this.a;
-        wmb wmbVar = this.b;
-        switch (b) {
-            case 1:
-                wmbVar.H0();
-                break;
-            case 2:
-                wmbVar.H0();
-                break;
-            default:
-                wmbVar.X.setAlpha(f);
-                break;
+    public final void a() {
+        this.a = null;
+        ArrayList arrayList = tmb.b;
+        synchronized (arrayList) {
+            if (arrayList.size() < 50) {
+                arrayList.add(this);
+            }
         }
     }
 
-    private final void a(float f, int i) {
-    }
-
-    private final void b(float f, int i) {
-    }
-
-    private final void d(float f, int i) {
+    public final void b() {
+        Message message = this.a;
+        message.getClass();
+        message.sendToTarget();
+        a();
     }
 }

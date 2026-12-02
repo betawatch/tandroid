@@ -1,36 +1,95 @@
 // default package
 
+import android.app.Activity;
 import org.telegram.messenger.voip.VoIPService;
 import org.telegram.tgnet.TLRPC;
+import org.telegram.ui.ActionBar.e;
+import org.telegram.ui.LaunchActivity;
 
-/* compiled from: r8-map-id-f62e236920763c998eb624a0ee24bec0d616b5d14d253ce5ce80e1d3a8d76c43 */
-/* loaded from: classes.dex */
-public final /* synthetic */ class uqc implements Runnable {
-    public final /* synthetic */ byte a;
-    public final /* synthetic */ VoIPService b;
-    public final /* synthetic */ TLRPC.TL_error c;
+/* compiled from: r8-map-id-a1fbd2bd6d1f506293aad2a8b3024b9d8b92e90e827b38a0958e3a1a37fff2c9 */
+/* loaded from: classes2.dex */
+public final /* synthetic */ class uqc implements wz5, md {
+    public final /* synthetic */ TLRPC.User a;
+    public final /* synthetic */ TLRPC.Chat b;
+    public final /* synthetic */ String c;
+    public final /* synthetic */ boolean d;
+    public final /* synthetic */ boolean e;
+    public final /* synthetic */ boolean f;
+    public final /* synthetic */ Activity h;
+    public final /* synthetic */ e n;
+    public final /* synthetic */ k5 r;
 
-    public /* synthetic */ uqc(VoIPService voIPService, TLRPC.TL_error tL_error, byte b) {
-        this.a = b;
-        this.b = voIPService;
-        this.c = tL_error;
+    public /* synthetic */ uqc(TLRPC.User user, TLRPC.Chat chat, String str, boolean z, boolean z2, boolean z3, Activity activity, e eVar, k5 k5Var) {
+        this.a = user;
+        this.b = chat;
+        this.c = str;
+        this.d = z;
+        this.e = z2;
+        this.f = z3;
+        this.h = activity;
+        this.n = eVar;
+        this.r = k5Var;
     }
 
-    @Override // java.lang.Runnable
-    public final void run() {
-        byte b = this.a;
-        TLRPC.TL_error tL_error = this.c;
-        VoIPService voIPService = this.b;
-        switch (b) {
-            case 0:
-                voIPService.lambda$startGroupCall$31(tL_error);
-                break;
-            case 1:
-                voIPService.lambda$startScreenCapture$62(tL_error);
-                break;
-            default:
-                voIPService.lambda$startGroupCall$25(tL_error);
-                break;
+    @Override // wz5
+    public final void a(TLRPC.InputPeer inputPeer, boolean z, boolean z2, boolean z3) {
+        boolean z4 = this.d;
+        Activity activity = this.h;
+        k5 k5Var = this.r;
+        TLRPC.Chat chat = this.b;
+        String str = this.c;
+        if (z4 && z2) {
+            ed5.N0((LaunchActivity) activity, k5Var, chat, inputPeer, z, str);
+            return;
         }
+        TLRPC.User user = this.a;
+        boolean z5 = this.e;
+        boolean z6 = this.f;
+        e eVar = this.n;
+        if (z || str == null) {
+            brc.b(user, chat, str, inputPeer, z, z5, z6, z4, activity, eVar, k5Var, false, true, z3);
+            return;
+        }
+        arc arcVar = new arc(activity, chat, user, chat, str, inputPeer, z5, z6, z4, activity, eVar, k5Var, z3);
+        if (eVar != null) {
+            eVar.showDialog(arcVar);
+        }
+    }
+
+    @Override // md
+    public final void n(pd pdVar, int i) {
+        VoIPService sharedInstance = VoIPService.getSharedInstance();
+        final TLRPC.User user = this.a;
+        final TLRPC.Chat chat = this.b;
+        final String str = this.c;
+        final boolean z = this.d;
+        final boolean z2 = this.e;
+        final boolean z3 = this.f;
+        final Activity activity = this.h;
+        final e eVar = this.n;
+        final k5 k5Var = this.r;
+        if (sharedInstance != null) {
+            VoIPService.getSharedInstance().hangUp(new Runnable() { // from class: wqc
+                @Override // java.lang.Runnable
+                public final void run() {
+                    brc.a = 0L;
+                    brc.b(TLRPC.User.this, chat, str, null, false, z, z2, z3, activity, eVar, k5Var, true, true, false);
+                }
+            });
+        } else {
+            brc.b(user, chat, str, null, false, z, z2, z3, activity, eVar, k5Var, true, true, false);
+        }
+    }
+
+    public /* synthetic */ uqc(boolean z, Activity activity, k5 k5Var, TLRPC.Chat chat, String str, TLRPC.User user, boolean z2, boolean z3, e eVar) {
+        this.d = z;
+        this.h = activity;
+        this.r = k5Var;
+        this.b = chat;
+        this.c = str;
+        this.a = user;
+        this.e = z2;
+        this.f = z3;
+        this.n = eVar;
     }
 }

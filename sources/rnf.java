@@ -1,9 +1,21 @@
 // default package
 
-/* compiled from: r8-map-id-f62e236920763c998eb624a0ee24bec0d616b5d14d253ce5ce80e1d3a8d76c43 */
-/* loaded from: classes.dex */
-public abstract class rnf {
-    protected int zza;
+import java.util.concurrent.locks.AbstractOwnableSynchronizer;
 
-    public abstract int a(brf brfVar);
+/* compiled from: r8-map-id-a1fbd2bd6d1f506293aad2a8b3024b9d8b92e90e827b38a0958e3a1a37fff2c9 */
+/* loaded from: classes.dex */
+public final class rnf extends AbstractOwnableSynchronizer implements Runnable {
+    public final fcc a;
+
+    public /* synthetic */ rnf(fcc fccVar) {
+        this.a = fccVar;
+    }
+
+    public final String toString() {
+        return this.a.toString();
+    }
+
+    @Override // java.lang.Runnable
+    public final void run() {
+    }
 }

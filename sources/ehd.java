@@ -1,35 +1,33 @@
 // default package
 
-import android.os.Parcel;
-import android.os.Parcelable;
-import java.util.Arrays;
-
-/* compiled from: r8-map-id-f62e236920763c998eb624a0ee24bec0d616b5d14d253ce5ce80e1d3a8d76c43 */
+/* compiled from: r8-map-id-a1fbd2bd6d1f506293aad2a8b3024b9d8b92e90e827b38a0958e3a1a37fff2c9 */
 /* loaded from: classes.dex */
-public final class ehd extends c4 {
-    public static final Parcelable.Creator<ehd> CREATOR = new ffd((byte) 18);
-    public final String a;
+public final class ehd extends zq2 {
+    public final /* synthetic */ byte f;
+    public final /* synthetic */ br2 h;
 
-    public ehd(String str) {
-        x1f.h(str);
-        this.a = str;
+    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
+    public /* synthetic */ ehd(br2 br2Var, byte b) {
+        super(br2Var, (byte) 0);
+        this.f = b;
+        this.h = br2Var;
     }
 
-    public final boolean equals(Object obj) {
-        if (obj instanceof ehd) {
-            return this.a.equals(((ehd) obj).a);
+    @Override // zq2
+    public final Object b(int i) {
+        byte b = this.f;
+        br2 br2Var = this.h;
+        switch (b) {
+            case 0:
+                Object[] objArr = br2Var.d;
+                objArr.getClass();
+                return objArr[i];
+            case 1:
+                return new vid(br2Var, i);
+            default:
+                Object[] objArr2 = br2Var.e;
+                objArr2.getClass();
+                return objArr2[i];
         }
-        return false;
-    }
-
-    public final int hashCode() {
-        return Arrays.hashCode(new Object[]{this.a});
-    }
-
-    @Override // android.os.Parcelable
-    public final void writeToParcel(Parcel parcel, int i) {
-        int r = y3f.r(parcel, 20293);
-        y3f.l(parcel, 1, this.a);
-        y3f.s(parcel, r);
     }
 }

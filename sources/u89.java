@@ -1,36 +1,56 @@
 // default package
 
-/* compiled from: r8-map-id-f62e236920763c998eb624a0ee24bec0d616b5d14d253ce5ce80e1d3a8d76c43 */
+import android.view.View;
+import android.widget.LinearLayout;
+import org.telegram.tgnet.TLObject;
+
+/* compiled from: r8-map-id-a1fbd2bd6d1f506293aad2a8b3024b9d8b92e90e827b38a0958e3a1a37fff2c9 */
 /* loaded from: classes2.dex */
-public final class u89 implements Runnable {
-    public final /* synthetic */ byte a;
-    public final /* synthetic */ y89 b;
+public final class u89 extends LinearLayout {
+    public boolean a;
 
-    public /* synthetic */ u89(y89 y89Var, byte b) {
-        this.a = b;
-        this.b = y89Var;
-    }
-
-    @Override // java.lang.Runnable
-    public final void run() {
-        switch (this.a) {
-            case 0:
-                if (this.b.a.getImageReceiver().y() != null && !this.b.a.getImageReceiver().y().l0 && !this.b.a.getImageReceiver().y().t()) {
-                    this.b.a.getImageReceiver().y().start();
+    @Override // android.widget.LinearLayout, android.view.View
+    public final void onMeasure(int i, int i2) {
+        int i3;
+        q89 q89Var = null;
+        if (this.a) {
+            i3 = 0;
+        } else {
+            i3 = 0;
+            for (int i4 = 0; i4 < getChildCount(); i4++) {
+                if (getChildAt(i4) instanceof y89) {
+                    q89Var = ((y89) getChildAt(i4)).e;
+                    if (q89Var.getAdapter().b() == q89Var.getChildCount()) {
+                        int childCount = q89Var.getChildCount();
+                        for (int i5 = 0; i5 < childCount; i5++) {
+                            q89Var.getChildAt(i5).measure(View.MeasureSpec.makeMeasureSpec(ol.M(1000.0f), 0), i2);
+                            if (q89Var.getChildAt(i5).getMeasuredWidth() > i3) {
+                                i3 = q89Var.getChildAt(i5).getMeasuredWidth();
+                            }
+                        }
+                        i3 += ol.M(16.0f);
+                    }
                 }
-                this.b.F = false;
-                break;
-            default:
-                y89 y89Var = this.b;
-                a99 a99Var = y89Var.Q;
-                try {
-                    y89Var.performHapticFeedback(0);
-                } catch (Exception unused) {
-                }
-                a99Var.n0 = a99Var.U.indexOf(y89Var.e);
-                a99Var.m0 = y89Var.e;
-                a99Var.invalidate();
-                break;
+            }
         }
+        int size = View.MeasureSpec.getSize(i);
+        if (size < ol.M(240.0f)) {
+            size = ol.M(240.0f);
+        }
+        if (size > ol.M(280.0f)) {
+            size = ol.M(280.0f);
+        }
+        if (size < 0) {
+            size = 0;
+        }
+        if (i3 == 0 || i3 >= size) {
+            i3 = size;
+        }
+        if (q89Var != null) {
+            for (int i6 = 0; i6 < q89Var.getChildCount(); i6++) {
+                q89Var.getChildAt(i6).measure(View.MeasureSpec.makeMeasureSpec(i3, TLObject.FLAG_30), i2);
+            }
+        }
+        super.onMeasure(View.MeasureSpec.makeMeasureSpec(i3, TLObject.FLAG_30), i2);
     }
 }

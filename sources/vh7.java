@@ -1,115 +1,147 @@
 // default package
 
+import android.util.Pair;
+import java.util.ArrayList;
 import java.util.Locale;
 import org.telegram.SQLite.SQLiteCursor;
 import org.telegram.SQLite.SQLiteDatabase;
+import org.telegram.SQLite.SQLitePreparedStatement;
+import org.telegram.tgnet.NativeByteBuffer;
+import org.telegram.tgnet.TLObject;
+import org.telegram.tgnet.TLRPC;
 
-/* compiled from: r8-map-id-f62e236920763c998eb624a0ee24bec0d616b5d14d253ce5ce80e1d3a8d76c43 */
+/* compiled from: r8-map-id-a1fbd2bd6d1f506293aad2a8b3024b9d8b92e90e827b38a0958e3a1a37fff2c9 */
 /* loaded from: classes.dex */
 public final /* synthetic */ class vh7 implements Runnable {
     public final /* synthetic */ byte a;
-    public final /* synthetic */ vi7 b;
+    public final /* synthetic */ pj7 b;
     public final /* synthetic */ long c;
-    public final /* synthetic */ oi7 d;
+    public final /* synthetic */ long d;
+    public final /* synthetic */ String e;
 
-    public /* synthetic */ vh7(vi7 vi7Var, long j, oi7 oi7Var, byte b) {
+    public /* synthetic */ vh7(pj7 pj7Var, long j, long j2, String str, byte b) {
         this.a = b;
-        this.b = vi7Var;
+        this.b = pj7Var;
         this.c = j;
-        this.d = oi7Var;
+        this.d = j2;
+        this.e = str;
     }
 
+    /* JADX WARN: Code restructure failed: missing block: B:27:0x0122, code lost:
+    
+        if (r12 != 0) goto L33;
+     */
     /* JADX WARN: Multi-variable type inference failed */
+    /* JADX WARN: Type inference failed for: r5v0 */
+    /* JADX WARN: Type inference failed for: r5v2, types: [boolean, int] */
+    /* JADX WARN: Type inference failed for: r5v9 */
     @Override // java.lang.Runnable
+    /*
+        Code decompiled incorrectly, please refer to instructions dump.
+    */
     public final void run() {
-        byte b = this.a;
-        SQLiteCursor sQLiteCursor = null;
-        final oi7 oi7Var = this.d;
-        long j = this.c;
-        vi7 vi7Var = this.b;
-        Object[] objArr = 0;
-        final byte b2 = 1;
-        switch (b) {
+        long j;
+        SQLiteCursor sQLiteCursor;
+        long j2;
+        ?? r5 = 0;
+        switch (this.a) {
             case 0:
+                pj7 pj7Var = this.b;
+                long j3 = this.c;
+                long j4 = this.d;
+                String str = this.e;
+                ArrayList arrayList = new ArrayList();
+                SQLiteCursor sQLiteCursor2 = 0;
+                sQLiteCursor2 = 0;
                 try {
                     try {
-                        SQLiteDatabase sQLiteDatabase = vi7Var.b;
+                        SQLiteDatabase sQLiteDatabase = pj7Var.b;
                         Locale locale = Locale.US;
-                        sQLiteCursor = sQLiteDatabase.queryFinalized("SELECT COUNT(mid) FROM messages_v2 WHERE uid = " + j, new Object[0]);
-                        final int intValue = sQLiteCursor.next() ? sQLiteCursor.intValue(0) : 0;
-                        sQLiteCursor.dispose();
-                        gl.d3(new Runnable() { // from class: sh7
-                            @Override // java.lang.Runnable
-                            public final void run() {
-                                byte b3 = b2;
-                                int i = intValue;
-                                oi7 oi7Var2 = oi7Var;
-                                switch (b3) {
-                                    case 0:
-                                        oi7Var2.a(i);
+                        sQLiteCursor2 = sQLiteDatabase.queryFinalized("SELECT mid, data FROM messages_v2 WHERE uid = " + j3 + " ORDER BY date DESC LIMIT 20", new Object[0]);
+                        while (sQLiteCursor2.next()) {
+                            try {
+                                int intValue = sQLiteCursor2.intValue(r5);
+                                NativeByteBuffer byteBufferValue = sQLiteCursor2.byteBufferValue(1);
+                                TLRPC.Message TLdeserialize = TLRPC.Message.TLdeserialize(byteBufferValue, byteBufferValue.readInt32(r5), r5);
+                                if (TLdeserialize != null) {
+                                    j2 = j3;
+                                    try {
+                                        TLdeserialize.readAttachPath(byteBufferValue, ygc.h(pj7Var.currentAccount).n);
+                                    } catch (Exception e) {
+                                        e = e;
+                                        j = j2;
+                                        ve4.g(e, true);
+                                        sQLiteCursor = sQLiteCursor2;
                                         break;
-                                    default:
-                                        oi7Var2.a(i);
-                                        break;
+                                    }
+                                } else {
+                                    j2 = j3;
                                 }
+                                if (uh3.n(TLdeserialize.from_id) == j4) {
+                                    TLdeserialize.flags2 |= TLObject.FLAG_12;
+                                    TLdeserialize.from_rank = str;
+                                    arrayList.add(new Pair(Integer.valueOf(intValue), TLdeserialize));
+                                }
+                                j3 = j2;
+                                r5 = 0;
+                            } catch (Exception e2) {
+                                e = e2;
+                                j2 = j3;
+                                j = j2;
+                                ve4.g(e, true);
+                                sQLiteCursor = sQLiteCursor2;
                             }
-                        });
-                    } catch (Exception e) {
-                        vi7Var.p(e, true);
-                        if (sQLiteCursor == null) {
-                            return;
                         }
+                        j2 = j3;
+                        sQLiteCursor2.dispose();
+                        int i = 0;
+                        while (i < arrayList.size()) {
+                            int intValue2 = ((Integer) ((Pair) arrayList.get(i)).first).intValue();
+                            TLRPC.Message message = (TLRPC.Message) ((Pair) arrayList.get(i)).second;
+                            SQLitePreparedStatement executeFast = pj7Var.b.executeFast("UPDATE messages_v2 SET data = ? WHERE mid = ? AND uid = ?");
+                            executeFast.requery();
+                            NativeByteBuffer nativeByteBuffer = new NativeByteBuffer(message.getObjectSize());
+                            t87.q5(message);
+                            message.serializeToStream(nativeByteBuffer);
+                            executeFast.bindByteBuffer(1, nativeByteBuffer);
+                            executeFast.bindInteger(2, intValue2);
+                            j = j2;
+                            try {
+                                executeFast.bindLong(3, j);
+                                executeFast.step();
+                                executeFast.dispose();
+                                nativeByteBuffer.reuse();
+                                i++;
+                                j2 = j;
+                            } catch (Exception e3) {
+                                e = e3;
+                                ve4.g(e, true);
+                                sQLiteCursor = sQLiteCursor2;
+                            }
+                        }
+                        j = j2;
+                        sQLiteCursor = sQLiteCursor2;
+                    } catch (Exception e4) {
+                        e = e4;
+                        j = j3;
                     }
                     sQLiteCursor.dispose();
+                    if (arrayList.size() > 0) {
+                        ol.d3(new vh7(pj7Var, j, j4, str, (byte) 1));
+                        return;
+                    }
                     return;
                 } catch (Throwable th) {
-                    if (sQLiteCursor != null) {
-                        sQLiteCursor.dispose();
+                    if (sQLiteCursor2 != 0) {
+                        sQLiteCursor2.dispose();
                     }
                     throw th;
                 }
             default:
-                try {
-                    try {
-                        if (vi7Var.K.f(j) == null) {
-                            sQLiteCursor = vi7Var.b.queryFinalized("SELECT folder_id FROM dialogs WHERE did = ?", Long.valueOf(j));
-                            r7 = sQLiteCursor.next() ? sQLiteCursor.intValue(0) : -1;
-                            sQLiteCursor.dispose();
-                        }
-                        final Object[] objArr2 = objArr == true ? 1 : 0;
-                        gl.d3(new Runnable() { // from class: sh7
-                            @Override // java.lang.Runnable
-                            public final void run() {
-                                byte b3 = objArr2;
-                                int i = r2;
-                                oi7 oi7Var2 = oi7Var;
-                                switch (b3) {
-                                    case 0:
-                                        oi7Var2.a(i);
-                                        break;
-                                    default:
-                                        oi7Var2.a(i);
-                                        break;
-                                }
-                            }
-                        });
-                        if (sQLiteCursor == null) {
-                            return;
-                        }
-                    } catch (Exception e2) {
-                        vi7Var.p(e2, true);
-                        if (sQLiteCursor == null) {
-                            return;
-                        }
-                    }
-                    sQLiteCursor.dispose();
-                    return;
-                } catch (Throwable th2) {
-                    if (sQLiteCursor != null) {
-                        sQLiteCursor.dispose();
-                    }
-                    throw th2;
-                }
+                pj7 pj7Var2 = this.b;
+                es7.f(pj7Var2.currentAccount).k(2, 0);
+                es7.f(pj7Var2.currentAccount).k(es7.Y3, Long.valueOf(-this.c), Long.valueOf(this.d), this.e);
+                return;
         }
     }
 }

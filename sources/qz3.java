@@ -1,35 +1,69 @@
 // default package
 
-import org.telegram.ui.ActionBar.e;
+import android.text.InputFilter;
+import android.text.Selection;
+import android.text.Spannable;
+import android.widget.TextView;
+import java.lang.ref.WeakReference;
 
-/* compiled from: r8-map-id-f62e236920763c998eb624a0ee24bec0d616b5d14d253ce5ce80e1d3a8d76c43 */
-/* loaded from: classes2.dex */
-public final /* synthetic */ class qz3 implements Runnable {
-    public final /* synthetic */ byte a;
-    public final /* synthetic */ rz3 b;
+/* compiled from: r8-map-id-a1fbd2bd6d1f506293aad2a8b3024b9d8b92e90e827b38a0958e3a1a37fff2c9 */
+/* loaded from: classes.dex */
+public final class qz3 extends gz3 {
+    public final WeakReference a;
+    public final WeakReference b;
 
-    public /* synthetic */ qz3(rz3 rz3Var, byte b) {
-        this.a = b;
-        this.b = rz3Var;
+    public qz3(TextView textView, rz3 rz3Var) {
+        this.a = new WeakReference(textView);
+        this.b = new WeakReference(rz3Var);
     }
 
-    @Override // java.lang.Runnable
-    public final void run() {
-        byte b = this.a;
-        rz3 rz3Var = this.b;
-        switch (b) {
-            case 0:
-                rz3Var.f.dismiss();
-                break;
-            default:
-                tz3 tz3Var = rz3Var.f;
-                tz3Var.dismiss();
-                e eVar = tz3Var.i1;
-                if (eVar != null && eVar.getParentActivity() != null) {
-                    psb.y(null, 2131754428, p31.b0(eVar), null);
-                    break;
+    @Override // gz3
+    public final void a() {
+        InputFilter[] filters;
+        int length;
+        TextView textView = (TextView) this.a.get();
+        InputFilter inputFilter = (InputFilter) this.b.get();
+        if (inputFilter == null || textView == null || (filters = textView.getFilters()) == null) {
+            return;
+        }
+        for (InputFilter inputFilter2 : filters) {
+            if (inputFilter2 == inputFilter) {
+                if (textView.isAttachedToWindow()) {
+                    CharSequence text = textView.getText();
+                    jz3 a = jz3.a();
+                    if (text == null) {
+                        length = 0;
+                    } else {
+                        a.getClass();
+                        length = text.length();
+                    }
+                    CharSequence e = a.e(0, length, text);
+                    if (text != e) {
+                        int selectionStart = Selection.getSelectionStart(e);
+                        int selectionEnd = Selection.getSelectionEnd(e);
+                        textView.setText(e);
+                        if (e instanceof Spannable) {
+                            Spannable spannable = (Spannable) e;
+                            if (selectionStart < 0) {
+                                if (selectionEnd >= 0) {
+                                    Selection.setSelection(spannable, selectionEnd);
+                                    return;
+                                }
+                                return;
+                            } else if (selectionEnd >= 0) {
+                                Selection.setSelection(spannable, selectionStart, selectionEnd);
+                                return;
+                            } else {
+                                Selection.setSelection(spannable, selectionStart);
+                                return;
+                            }
+                        }
+                        return;
+                    }
+                    return;
                 }
-                break;
+                return;
+            }
         }
     }
 }

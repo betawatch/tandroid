@@ -1,94 +1,40 @@
 // default package
 
-import java.util.ArrayList;
-import org.telegram.tgnet.RequestDelegate;
-import org.telegram.tgnet.TLObject;
-import org.telegram.tgnet.TLRPC;
-import org.telegram.tgnet.Vector;
+import android.app.Activity;
+import android.content.Context;
 
-/* compiled from: r8-map-id-f62e236920763c998eb624a0ee24bec0d616b5d14d253ce5ce80e1d3a8d76c43 */
+/* compiled from: r8-map-id-a1fbd2bd6d1f506293aad2a8b3024b9d8b92e90e827b38a0958e3a1a37fff2c9 */
 /* loaded from: classes2.dex */
-public final /* synthetic */ class of1 implements RequestDelegate {
-    public final /* synthetic */ byte a;
-    public final /* synthetic */ kg1 b;
+public final class of1 extends sf1 {
+    public final /* synthetic */ byte K = 1;
+    public final /* synthetic */ lc9 L;
 
-    public /* synthetic */ of1(kg1 kg1Var, byte b) {
-        this.a = b;
-        this.b = kg1Var;
+    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
+    public of1(pf1 pf1Var, Activity activity, stb stbVar) {
+        super(activity, stbVar);
+        this.L = pf1Var;
+        this.a = true;
     }
 
-    @Override // org.telegram.tgnet.RequestDelegate
-    public final void run(TLObject tLObject, TLRPC.TL_error tL_error) {
-        byte b = this.a;
-        final byte b2 = 0;
-        final kg1 kg1Var = this.b;
+    @Override // sf1
+    public final String getUsernameEditable() {
+        byte b = this.K;
+        lc9 lc9Var = this.L;
         switch (b) {
             case 0:
-                if (tLObject != null) {
-                    final TLRPC.TL_channels_adminLogResults tL_channels_adminLogResults = (TLRPC.TL_channels_adminLogResults) tLObject;
-                    final byte b3 = 1;
-                    gl.d3(new Runnable() { // from class: mf1
-                        @Override // java.lang.Runnable
-                        public final void run() {
-                            byte b4 = b3;
-                            TLRPC.TL_channels_adminLogResults tL_channels_adminLogResults2 = tL_channels_adminLogResults;
-                            kg1 kg1Var2 = kg1Var;
-                            switch (b4) {
-                                case 0:
-                                    kg1Var2.V0(tL_channels_adminLogResults2);
-                                    break;
-                                default:
-                                    kg1Var2.W0(tL_channels_adminLogResults2);
-                                    break;
-                            }
-                        }
-                    });
-                    break;
-                }
-                break;
-            case 1:
-                kg1Var.getClass();
-                if (tLObject instanceof Vector) {
-                    ArrayList<T> arrayList = ((Vector) tLObject).objects;
-                    ArrayList arrayList2 = new ArrayList();
-                    for (int i = 0; i < arrayList.size(); i++) {
-                        if (arrayList.get(i) instanceof TLRPC.User) {
-                            arrayList2.add((TLRPC.User) arrayList.get(i));
-                        }
-                    }
-                    kg1Var.getMessagesController().j4(arrayList2, false);
-                    break;
-                }
-                break;
-            case 2:
-                kg1Var.getClass();
-                gl.d3(new l31(kg1Var, tLObject, (byte) 19));
-                break;
-            case 3:
-                if (tLObject != null) {
-                    final TLRPC.TL_channels_adminLogResults tL_channels_adminLogResults2 = (TLRPC.TL_channels_adminLogResults) tLObject;
-                    gl.d3(new Runnable() { // from class: mf1
-                        @Override // java.lang.Runnable
-                        public final void run() {
-                            byte b4 = b2;
-                            TLRPC.TL_channels_adminLogResults tL_channels_adminLogResults22 = tL_channels_adminLogResults2;
-                            kg1 kg1Var2 = kg1Var;
-                            switch (b4) {
-                                case 0:
-                                    kg1Var2.V0(tL_channels_adminLogResults22);
-                                    break;
-                                default:
-                                    kg1Var2.W0(tL_channels_adminLogResults22);
-                                    break;
-                            }
-                        }
-                    });
-                    break;
-                }
-                break;
+                return ((pf1) lc9Var).c.r;
             default:
-                gl.d3(new fv0(kg1Var, tL_error, tLObject, (byte) 16));
-                break;
+                l7 l7Var = ((hb2) lc9Var).c.i3.b;
+                if (l7Var == null) {
+                    return null;
+                }
+                return l7Var.getText().toString();
         }
+    }
+
+    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
+    public of1(hb2 hb2Var, Context context, stb stbVar) {
+        super(context, stbVar);
+        this.L = hb2Var;
     }
 }

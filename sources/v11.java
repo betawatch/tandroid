@@ -1,34 +1,30 @@
 // default package
 
-/* compiled from: r8-map-id-f62e236920763c998eb624a0ee24bec0d616b5d14d253ce5ce80e1d3a8d76c43 */
-/* loaded from: classes2.dex */
-public final /* synthetic */ class v11 implements Runnable {
-    public final /* synthetic */ byte a;
-    public final /* synthetic */ l21 b;
+/* JADX WARN: Failed to restore enum class, 'enum' modifier and super class removed */
+/* JADX WARN: Unknown enum class pattern. Please report as an issue! */
+/* compiled from: r8-map-id-a1fbd2bd6d1f506293aad2a8b3024b9d8b92e90e827b38a0958e3a1a37fff2c9 */
+/* loaded from: classes.dex */
+public final class v11 {
+    public static final v11 a;
+    public static final v11 b;
+    public static final v11 c;
+    public static final /* synthetic */ v11[] d;
 
-    public /* synthetic */ v11(l21 l21Var, byte b) {
-        this.a = b;
-        this.b = l21Var;
+    static {
+        v11 v11Var = new v11("SUSPEND", 0);
+        a = v11Var;
+        v11 v11Var2 = new v11("DROP_OLDEST", 1);
+        b = v11Var2;
+        v11 v11Var3 = new v11("DROP_LATEST", 2);
+        c = v11Var3;
+        d = new v11[]{v11Var, v11Var2, v11Var3};
     }
 
-    @Override // java.lang.Runnable
-    public final void run() {
-        byte b = this.a;
-        l21 l21Var = this.b;
-        switch (b) {
-            case 0:
-                l21Var.onExitTransitionStart();
-                break;
-            case 1:
-                l21Var.onEnterTransitionStart();
-                break;
-            default:
-                try {
-                    l21Var.performHapticFeedback(3, 2);
-                    break;
-                } catch (Exception unused) {
-                    return;
-                }
-        }
+    public static v11 valueOf(String str) {
+        return (v11) Enum.valueOf(v11.class, str);
+    }
+
+    public static v11[] values() {
+        return (v11[]) d.clone();
     }
 }

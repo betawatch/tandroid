@@ -1,364 +1,255 @@
 // default package
 
-import android.graphics.Canvas;
-import android.graphics.Paint;
-import android.graphics.Point;
-import android.graphics.Rect;
-import android.view.MotionEvent;
-import android.view.View;
+import android.graphics.BitmapFactory;
+import android.text.TextUtils;
 import java.util.ArrayList;
-import org.telegram.messenger.ImageReceiver;
-import org.telegram.tgnet.tl.TL_iv;
+import org.telegram.messenger.Utilities;
+import org.telegram.tgnet.ConnectionsManager;
+import org.telegram.tgnet.TLRPC;
 
-/* compiled from: r8-map-id-f62e236920763c998eb624a0ee24bec0d616b5d14d253ce5ce80e1d3a8d76c43 */
+/* compiled from: r8-map-id-a1fbd2bd6d1f506293aad2a8b3024b9d8b92e90e827b38a0958e3a1a37fff2c9 */
 /* loaded from: classes.dex */
-public final class cp9 extends xo9 {
-    public static Paint e0;
-    public final boolean Z;
-    public final ArrayList a0;
-    public final int[] b0;
-    public final int c0;
-    public ro9 d0;
+public final class cp9 implements as7 {
+    public int E;
+    public volatile String F;
+    public String G;
+    public TLRPC.InputFile H;
+    public boolean I;
+    public final int a;
+    public final String b;
+    public final boolean c;
+    public final boolean d;
+    public final boolean e;
+    public final int f;
+    public final int h;
+    public final int n;
+    public final TLRPC.Document r;
+    public final bp9 s;
+    public boolean w;
+    public boolean x;
+    public boolean y;
 
-    public cp9(bq9 bq9Var, Rect rect, int i, TL_iv.pageBlockCollage pageblockcollage, boolean z) {
-        super(bq9Var, rect, i);
-        float f;
-        int round;
-        float f2;
-        int i2;
-        this.a0 = new ArrayList();
-        this.Z = z;
-        int i3 = 0;
-        for (int i4 = 0; i4 < pageblockcollage.items.size(); i4++) {
-            TL_iv.PageBlock pageBlock = pageblockcollage.items.get(i4);
-            ro9 ro9Var = pageBlock instanceof TL_iv.pageBlockPhoto ? new ro9(bq9Var, (TL_iv.pageBlockPhoto) pageBlock) : pageBlock instanceof TL_iv.pageBlockVideo ? new ro9(bq9Var, (TL_iv.pageBlockVideo) pageBlock) : null;
-            if (ro9Var != null) {
-                this.a0.add(ro9Var);
-            }
-        }
-        int i5 = this.c;
-        ArrayList arrayList = this.a0;
-        this.b0 = new int[arrayList.size()];
-        if (arrayList.isEmpty()) {
-            this.c0 = 0;
+    public cp9(int i, String str, boolean z, int i2, int i3, int i4, ln9 ln9Var) {
+        this.a = i;
+        this.b = str;
+        this.c = z;
+        this.d = false;
+        this.e = false;
+        this.f = i2;
+        this.h = i3;
+        this.n = i4;
+        this.r = null;
+        this.s = ln9Var;
+    }
+
+    public final void a(String str) {
+        if (this.x || this.y) {
             return;
         }
-        int i6 = 1;
-        if (arrayList.size() == 1) {
-            ro9 ro9Var2 = (ro9) arrayList.get(0);
-            float f3 = ro9Var2.F;
-            f3 = f3 <= 0.0f ? 1.0f : f3;
-            int i7 = (int) (i5 / f3);
-            Point point = gl.q;
-            int max = (int) (Math.max(point.x, point.y) * 0.55f);
-            if (i7 > max) {
-                i5 = (int) (max * f3);
-                i7 = max;
-            }
-            ro9Var2.m(0, 0, i5, i7);
-            this.b0[0] = 15;
-            this.c0 = i7;
+        this.F = str;
+        es7 f = es7.f(this.a);
+        f.a(this, es7.U1);
+        f.a(this, es7.V1);
+        f.a(this, es7.W1);
+        qe4.H(this.a).j0(false, this.c ? 33554432 : this.d ? ConnectionsManager.FileTypeAudio : this.e ? 67108864 : 16777216, this.F, (this.c || this.d || this.e) ? false : true);
+    }
+
+    public final void b() {
+        if (this.y || this.x) {
             return;
         }
-        float[] fArr = new float[arrayList.size()];
-        for (int i8 = 0; i8 < arrayList.size(); i8++) {
-            fArr[i8] = ((ro9) arrayList.get(i8)).F;
-        }
-        r77[] e = bq9.e(fArr);
-        int i9 = 0;
-        for (r77 r77Var : e) {
-            i9 = Math.max(i9, (int) r77Var.d);
-        }
-        int i10 = i9 + 1;
-        float[] fArr2 = new float[i10];
-        for (r77 r77Var2 : e) {
-            byte b = r77Var2.c;
-            if (b == r77Var2.d) {
-                fArr2[b] = Math.max(fArr2[b], r77Var2.f);
+        this.x = true;
+        try {
+            if (this.F != null) {
+                qe4.H(this.a).b(this.F, false);
             }
+        } catch (Throwable unused) {
         }
-        int length = e.length;
-        int i11 = 0;
-        while (i11 < length) {
-            r77 r77Var3 = e[i11];
-            int i12 = r77Var3.c;
-            byte b2 = r77Var3.d;
-            if (i12 != b2) {
-                int i13 = (b2 - i12) + i6;
-                float[] fArr3 = r77Var3.m;
-                if (fArr3 == null || fArr3.length != i13) {
-                    i2 = i6;
-                    float f4 = r77Var3.f / i13;
-                    while (i12 <= r77Var3.d) {
-                        fArr2[i12] = Math.max(fArr2[i12], f4);
-                        i12++;
-                    }
-                    i11++;
-                    i6 = i2;
-                } else {
-                    int i14 = 0;
-                    while (i14 < i13) {
-                        int i15 = r77Var3.c + i14;
-                        fArr2[i15] = Math.max(fArr2[i15], r77Var3.m[i14]);
-                        i14++;
-                        i6 = i6;
-                    }
+        if (this.E != 0) {
+            ConnectionsManager.getInstance(this.a).cancelRequest(this.E, true);
+            this.E = 0;
+        }
+        e();
+    }
+
+    public final void c(TLRPC.InputFile inputFile, TLRPC.InputFile inputFile2) {
+        String str;
+        TLRPC.TL_messages_uploadMedia tL_messages_uploadMedia = new TLRPC.TL_messages_uploadMedia();
+        tL_messages_uploadMedia.peer = new TLRPC.TL_inputPeerSelf();
+        if (this.c) {
+            TLRPC.TL_inputMediaUploadedDocument tL_inputMediaUploadedDocument = new TLRPC.TL_inputMediaUploadedDocument();
+            tL_inputMediaUploadedDocument.file = inputFile;
+            tL_inputMediaUploadedDocument.mime_type = "video/mp4";
+            TLRPC.TL_documentAttributeVideo tL_documentAttributeVideo = new TLRPC.TL_documentAttributeVideo();
+            tL_documentAttributeVideo.supports_streaming = true;
+            tL_documentAttributeVideo.duration = this.n;
+            tL_documentAttributeVideo.w = this.f;
+            tL_documentAttributeVideo.h = this.h;
+            tL_inputMediaUploadedDocument.attributes.add(tL_documentAttributeVideo);
+            tL_messages_uploadMedia.media = tL_inputMediaUploadedDocument;
+        } else {
+            boolean z = this.d;
+            boolean z2 = this.e;
+            if (z || z2) {
+                TLRPC.TL_inputMediaUploadedDocument tL_inputMediaUploadedDocument2 = new TLRPC.TL_inputMediaUploadedDocument();
+                tL_inputMediaUploadedDocument2.file = inputFile;
+                TLRPC.Document document = this.r;
+                if (z2) {
+                    str = "application/octet-stream";
+                } else if (document == null || (str = document.mime_type) == null) {
+                    str = "audio/mpeg";
                 }
-            }
-            i2 = i6;
-            i11++;
-            i6 = i2;
-        }
-        Point point2 = gl.q;
-        float max2 = Math.max(point2.x, point2.y) * 0.5f;
-        int[] iArr = new int[i9 + 2];
-        float f5 = 0.0f;
-        for (int i16 = 0; i16 <= i9; i16++) {
-            iArr[i16] = Math.round(f5 * max2);
-            f5 += fArr2[i16];
-        }
-        iArr[i10] = Math.round(f5 * max2);
-        int M = gl.M(this.a.C() ? 3.0f : 2.0f);
-        int i17 = 0;
-        while (i17 < e.length) {
-            r77 r77Var4 = e[i17];
-            int i18 = iArr[r77Var4.c];
-            int i19 = iArr[r77Var4.d + 1] - i18;
-            float f6 = 1000.0f;
-            if (r77Var4.j > 0) {
-                round = Math.round((r12 * i5) / 1000.0f);
-                f = 1000.0f;
-            } else {
-                int i20 = i3;
-                int i21 = i20;
-                while (i20 < e.length) {
-                    if (i20 == i17) {
-                        f2 = f6;
-                    } else {
-                        r77 r77Var5 = e[i20];
-                        f2 = f6;
-                        byte b3 = r77Var5.c;
-                        byte b4 = r77Var4.c;
-                        if (b3 <= b4 && r77Var5.d >= b4 && r77Var5.a < r77Var4.a) {
-                            i21 += r77Var5.e;
+                tL_inputMediaUploadedDocument2.mime_type = str;
+                if (document != null) {
+                    if (z2) {
+                        ArrayList<TLRPC.DocumentAttribute> arrayList = document.attributes;
+                        int size = arrayList.size();
+                        int i = 0;
+                        while (i < size) {
+                            TLRPC.DocumentAttribute documentAttribute = arrayList.get(i);
+                            i++;
+                            TLRPC.DocumentAttribute documentAttribute2 = documentAttribute;
+                            if (documentAttribute2 instanceof TLRPC.TL_documentAttributeFilename) {
+                                tL_inputMediaUploadedDocument2.attributes.add(documentAttribute2);
+                            }
                         }
+                    } else {
+                        tL_inputMediaUploadedDocument2.attributes.addAll(document.attributes);
                     }
-                    i20++;
-                    f6 = f2;
                 }
-                f = f6;
-                round = Math.round((i21 * i5) / f);
-            }
-            int round2 = (r77Var4.l & 2) != 0 ? i5 - round : Math.round((r77Var4.e * i5) / f) - M;
-            if ((r77Var4.l & 8) == 0) {
-                i19 -= M;
-            }
-            ((ro9) arrayList.get(i17)).m(round, i18, Math.max(0, round2), Math.max(0, i19));
-            this.b0[i17] = r77Var4.l;
-            i17++;
-            i3 = 0;
-        }
-        this.c0 = iArr[i10];
-    }
-
-    @Override // xo9
-    public final void C(int i, Rect rect) {
-        if (i >= 0) {
-            ArrayList arrayList = this.a0;
-            if (i < arrayList.size()) {
-                ro9 ro9Var = (ro9) arrayList.get(i);
-                Rect rect2 = this.b;
-                int i2 = rect2.left + ro9Var.G;
-                int i3 = ((int) this.P) + rect2.top + ro9Var.H;
-                rect.set(i2, i3, ro9Var.I + i2, ro9Var.J + i3);
+                if (z2) {
+                    tL_inputMediaUploadedDocument2.force_file = true;
+                    if (inputFile2 != null) {
+                        tL_inputMediaUploadedDocument2.thumb = inputFile2;
+                        tL_inputMediaUploadedDocument2.flags |= 4;
+                    }
+                }
+                tL_messages_uploadMedia.media = tL_inputMediaUploadedDocument2;
+            } else {
+                TLRPC.TL_inputMediaUploadedPhoto tL_inputMediaUploadedPhoto = new TLRPC.TL_inputMediaUploadedPhoto();
+                tL_inputMediaUploadedPhoto.file = inputFile;
+                tL_messages_uploadMedia.media = tL_inputMediaUploadedPhoto;
             }
         }
+        this.E = ConnectionsManager.getInstance(this.a).sendRequest(tL_messages_uploadMedia, new g55(this, (byte) 27));
     }
 
-    @Override // xo9
-    public final int D() {
-        return this.a0.size();
-    }
-
-    @Override // xo9
-    public final CharSequence F(int i) {
-        if (i < 0) {
-            return null;
+    public final void d() {
+        int i;
+        int i2;
+        if (this.w || this.x || this.y) {
+            return;
         }
-        ArrayList arrayList = this.a0;
-        if (i < arrayList.size()) {
-            return ((ro9) arrayList.get(i)).f();
+        byte b = 1;
+        this.w = true;
+        if (this.c) {
+            bp9 bp9Var = this.s;
+            int i3 = this.f;
+            if (i3 > 0 && (i2 = this.h) > 0) {
+                bp9Var.b(i3, i2);
+            }
+            a(this.b);
+            return;
         }
-        return null;
-    }
-
-    @Override // xo9
-    public final int J() {
-        return this.c0;
-    }
-
-    @Override // xo9
-    public final int K() {
-        return L();
-    }
-
-    @Override // xo9
-    public final int L() {
-        Rect rect = this.b;
-        return rect.left + this.c + rect.right;
-    }
-
-    @Override // xo9
-    public final void U() {
-        ArrayList arrayList = this.a0;
-        int size = arrayList.size();
-        int i = 0;
-        while (i < size) {
-            Object obj = arrayList.get(i);
-            i++;
-            ro9 ro9Var = (ro9) obj;
-            View view = this.Y;
-            ro9Var.T = view;
-            ImageReceiver imageReceiver = ro9Var.c;
-            imageReceiver.p0(view);
-            imageReceiver.I();
-            ImageReceiver imageReceiver2 = ro9Var.d;
-            imageReceiver2.p0(view);
-            imageReceiver2.I();
-            ro9Var.d(view);
-            ro9Var.n(view, false);
+        if (this.e) {
+            Utilities.e.c(new zo9(this, (byte) 0));
+            return;
         }
+        if (this.d) {
+            a(this.b);
+            return;
+        }
+        try {
+            BitmapFactory.Options options = new BitmapFactory.Options();
+            options.inJustDecodeBounds = true;
+            BitmapFactory.decodeFile(this.b, options);
+            int i4 = options.outWidth;
+            if (i4 > 0 && (i = options.outHeight) > 0) {
+                this.s.b(i4, i);
+            }
+        } catch (Exception unused) {
+        }
+        Utilities.e.c(new zo9(this, b));
     }
 
-    @Override // xo9
-    public final boolean V(int i, View view) {
-        if (i < 0) {
-            return false;
+    @Override // as7
+    public final void didReceivedNotification(int i, int i2, Object... objArr) {
+        TLRPC.InputFile inputFile;
+        if (i2 != this.a || this.x || this.y) {
+            return;
         }
-        ArrayList arrayList = this.a0;
-        if (i < arrayList.size()) {
-            return ((ro9) arrayList.get(i)).j(view);
+        String str = (String) objArr[0];
+        if (this.F == null || !this.F.equals(str)) {
+            return;
         }
-        return false;
-    }
-
-    @Override // xo9
-    public final void W() {
-        ArrayList arrayList = this.a0;
-        int size = arrayList.size();
-        int i = 0;
-        while (i < size) {
-            Object obj = arrayList.get(i);
-            i++;
-            ro9 ro9Var = (ro9) obj;
-            ro9Var.c.K();
-            ro9Var.d.K();
-            ro9Var.e = null;
-            sr3.q(ro9Var.a.a).v(ro9Var);
-        }
-    }
-
-    @Override // xo9
-    public final void X(Canvas canvas) {
-        float f;
-        cp9 cp9Var = this;
-        boolean z = true;
-        if (e0 == null) {
-            Paint paint = new Paint(1);
-            e0 = paint;
-            paint.setColor(251658240);
-        }
-        boolean S = cp9Var.S();
-        int M = gl.M(2.0f);
-        bq9 bq9Var = cp9Var.a;
-        int i = (S || bq9Var.C()) ? 0 : bq9Var.S - M;
-        int i2 = (S || bq9Var.C()) ? 0 : bq9Var.T - M;
-        int i3 = cp9Var.c;
-        float f2 = (i3 <= 0 || (i <= 0 && i2 <= 0)) ? 1.0f : ((i3 + i) + i2) / i3;
-        int i4 = 0;
-        while (true) {
-            ArrayList arrayList = cp9Var.a0;
-            if (i4 >= arrayList.size()) {
+        if (i == es7.U1) {
+            TLRPC.InputFile inputFile2 = (TLRPC.InputFile) objArr[1];
+            if (this.e && !this.I && !TextUtils.isEmpty(this.G)) {
+                this.H = inputFile2;
+                this.I = true;
+                this.F = this.G;
+                qe4.H(this.a).j0(false, 16777216, this.F, true);
                 return;
             }
-            ro9 ro9Var = (ro9) arrayList.get(i4);
-            int i5 = ro9Var.G;
-            ImageReceiver imageReceiver = ro9Var.c;
-            int round = Math.round(i5 * f2) - i;
-            int round2 = Math.round(ro9Var.I * f2);
-            int[] iArr = cp9Var.b0;
-            int i6 = (iArr == null || i4 >= iArr.length) ? 0 : iArr[i4];
-            boolean z2 = (i6 & 4) != 0 ? z : false;
-            boolean z3 = (i6 & 8) != 0 ? z : false;
-            boolean z4 = (i6 & 1) != 0 ? z : false;
-            boolean z5 = (i6 & 2) != 0 ? z : false;
-            if (S) {
-                int M2 = gl.M(8.0f);
-                imageReceiver.r0((z2 && z4) ? M2 : 0, (z2 && z5) ? M2 : 0, (z3 && z5) ? M2 : 0, (z3 && z4) ? M2 : 0);
-                f = 1.0f;
+            if (this.e && this.I) {
+                c(this.H, inputFile2);
+                return;
             } else {
-                int i7 = wja.U0;
-                f = 1.0f;
-                int M3 = i7 > 2 ? gl.M(i7 - 2) : gl.M(i7);
-                int min = Math.min(gl.M(3.0f), M3);
-                if (bq9Var.C()) {
-                    imageReceiver.q0(gl.M(12.0f));
-                } else {
-                    boolean z6 = cp9Var.Z;
-                    int i8 = (z2 && z4) ? (!z6 || bq9Var.A() || (!bq9Var.D() && bq9Var.F())) ? min : M3 : 0;
-                    if (!z2 || !z5) {
-                        M3 = 0;
-                    } else if (!z6 || bq9Var.A() || (bq9Var.D() && bq9Var.F())) {
-                        M3 = min;
-                    }
-                    int i9 = (z3 && z5) ? min : 0;
-                    if (!z3 || !z4) {
-                        min = 0;
-                    }
-                    imageReceiver.r0(i8, M3, i9, min);
-                }
+                c(inputFile2, null);
+                return;
             }
-            float f3 = round;
-            imageReceiver.i0(f3, ro9Var.H, round2, ro9Var.J);
-            if (!imageReceiver.B() || imageReceiver.i1 != f) {
-                canvas.drawRect(f3, ro9Var.H, round + round2, r2 + ro9Var.J, e0);
+        }
+        if (i == es7.V1) {
+            if (this.e && this.I && (inputFile = this.H) != null) {
+                c(inputFile, null);
+                return;
             }
-            ro9Var.c(canvas);
-            i4++;
-            z = true;
-            cp9Var = this;
+            this.y = true;
+            e();
+            this.s.a();
+            return;
+        }
+        if (i == es7.W1) {
+            long longValue = ((Long) objArr[1]).longValue();
+            long longValue2 = ((Long) objArr[2]).longValue();
+            bp9 bp9Var = this.s;
+            if (this.I) {
+                return;
+            }
+            bp9Var.g(longValue2 > 0 ? longValue / longValue2 : 0.0f);
         }
     }
 
-    @Override // xo9
-    public final boolean Z(MotionEvent motionEvent) {
-        ArrayList arrayList = this.a0;
-        int actionMasked = motionEvent.getActionMasked();
-        Rect rect = this.b;
-        motionEvent.offsetLocation(-rect.left, -rect.top);
-        try {
-            if (actionMasked == 0) {
-                this.d0 = null;
-                for (int i = 0; i < arrayList.size(); i++) {
-                    ro9 ro9Var = (ro9) arrayList.get(i);
-                    if (ro9Var.g(motionEvent.getX(), motionEvent.getY()) && ro9Var.k(this.Y, motionEvent)) {
-                        this.d0 = ro9Var;
-                        return true;
-                    }
-                }
-            } else {
-                ro9 ro9Var2 = this.d0;
-                if (ro9Var2 != null) {
-                    boolean k = ro9Var2.k(this.Y, motionEvent);
-                    if (actionMasked == 1 || actionMasked == 3) {
-                        this.d0 = null;
-                    }
-                    return k;
-                }
-            }
-            return false;
-        } finally {
-            motionEvent.offsetLocation(rect.left, rect.top);
-        }
+    public final void e() {
+        es7 f = es7.f(this.a);
+        f.n(this, es7.U1);
+        f.n(this, es7.V1);
+        f.n(this, es7.W1);
+    }
+
+    public cp9(int i, String str, TLRPC.Document document, kn9 kn9Var) {
+        this.a = i;
+        this.b = str;
+        this.c = false;
+        this.d = true;
+        this.e = false;
+        this.f = 0;
+        this.h = 0;
+        this.n = 0;
+        this.r = document;
+        this.s = kn9Var;
+    }
+
+    public cp9(int i, String str, TLRPC.Document document, jn9 jn9Var) {
+        this.a = i;
+        this.b = str;
+        this.c = false;
+        this.d = false;
+        this.e = true;
+        this.f = 0;
+        this.h = 0;
+        this.n = 0;
+        this.r = document;
+        this.s = jn9Var;
     }
 }

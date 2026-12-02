@@ -1,57 +1,96 @@
 // default package
 
+import android.content.Context;
+import android.graphics.Canvas;
+import android.text.TextUtils;
 import android.view.View;
+import android.widget.FrameLayout;
 import android.widget.TextView;
+import java.util.HashSet;
+import org.telegram.tgnet.TLObject;
 import org.telegram.tgnet.TLRPC;
 
-/* compiled from: r8-map-id-f62e236920763c998eb624a0ee24bec0d616b5d14d253ce5ce80e1d3a8d76c43 */
+/* compiled from: r8-map-id-a1fbd2bd6d1f506293aad2a8b3024b9d8b92e90e827b38a0958e3a1a37fff2c9 */
 /* loaded from: classes2.dex */
-public final /* synthetic */ class z3c implements c02, rf7, vv7, lb9 {
-    public final /* synthetic */ y4c a;
+public final class z3c extends FrameLayout implements ptb {
+    public final af0 a;
+    public final TextView b;
+    public TLRPC.TL_forumTopic c;
+    public boolean d;
 
-    public /* synthetic */ z3c(y4c y4cVar) {
-        this.a = y4cVar;
-    }
-
-    @Override // rf7
-    public final boolean b(TLRPC.TL_error tL_error) {
-        return this.a.K0(tL_error);
-    }
-
-    @Override // c02
-    public final void e(boolean z, boolean z2) {
-        y4c y4cVar = this.a;
-        y4cVar.V0.j(y4cVar.S0.b(), z, z2);
-    }
-
-    @Override // lb9
-    public final boolean h(float f, float f2, int i, View view) {
-        return this.a.J0(view, f);
-    }
-
-    @Override // vv7
-    public final f8d q0(View view, f8d f8dVar) {
-        int i = f8dVar.a.f(519).d;
-        y4c y4cVar = this.a;
-        y4cVar.h1 = i;
-        u4c u4cVar = y4cVar.s0;
-        if (u4cVar != null) {
-            u4cVar.setPadding(0, 0, 0, i);
+    public z3c(Context context) {
+        super(context);
+        af0 af0Var = new af0(context);
+        this.a = af0Var;
+        TextView textView = new TextView(context);
+        this.b = textView;
+        jg4.w(textView, xtb.G6, null, 1, 16.0f);
+        if (pf6.a0) {
+            addView(af0Var, tye.d(30, 30.0f, 21, 12.0f, 0.0f, 12.0f, 0.0f));
+            addView(textView, tye.d(-1, -2.0f, 21, 12.0f, 0.0f, 56.0f, 0.0f));
+        } else {
+            addView(af0Var, tye.d(30, 30.0f, 16, 12.0f, 0.0f, 12.0f, 0.0f));
+            addView(textView, tye.d(-1, -2.0f, 16, 56.0f, 0.0f, 12.0f, 0.0f));
         }
-        b3c b3cVar = y4cVar.n;
-        if (b3cVar != null) {
-            ((TextView) b3cVar.d).setTranslationY((-y4cVar.h1) - y4cVar.g1);
+    }
+
+    @Override // android.view.ViewGroup, android.view.View
+    public final void dispatchDraw(Canvas canvas) {
+        super.dispatchDraw(canvas);
+        if (this.d) {
+            int M = ol.M(56.0f);
+            if (pf6.a0) {
+                canvas.drawLine(0.0f, getMeasuredHeight() - 1, getMeasuredWidth() - M, getMeasuredHeight() - 1, xtb.j0);
+            } else {
+                canvas.drawLine(M, getMeasuredHeight() - 1, getMeasuredWidth(), getMeasuredHeight() - 1, xtb.j0);
+            }
         }
-        y4cVar.h.setTranslationY(((-y4cVar.Y0) - y4cVar.h1) - y4cVar.g1);
-        y4cVar.C0();
-        return f8d.b;
     }
 
-    @Override // lb9
-    public final void g() {
+    public TLRPC.TL_forumTopic getTopic() {
+        return this.c;
     }
 
-    @Override // lb9
-    public final void l(float f) {
+    @Override // android.widget.FrameLayout, android.view.View
+    public final void onMeasure(int i, int i2) {
+        super.onMeasure(i, View.MeasureSpec.makeMeasureSpec(ol.M(48.0f), TLObject.FLAG_30));
+    }
+
+    public void setTopic(TLRPC.TL_forumTopic tL_forumTopic) {
+        this.c = tL_forumTopic;
+        boolean isEmpty = TextUtils.isEmpty(tL_forumTopic.searchQuery);
+        String str = tL_forumTopic.title;
+        TextView textView = this.b;
+        if (isEmpty) {
+            textView.setText(ol.B2(str));
+        } else {
+            textView.setText(ol.v1(ol.B2(str), tL_forumTopic.searchQuery, null));
+        }
+        af0 af0Var = this.a;
+        kr4.q(af0Var, tL_forumTopic, false, false, null);
+        if (af0Var == null || af0Var.getImageReceiver() == null || !(af0Var.getImageReceiver().t() instanceof jr4)) {
+            return;
+        }
+        ((jr4) af0Var.getImageReceiver().t()).a(xtb.w0(null, xtb.c9, false));
+    }
+
+    @Override // ptb
+    public final void updateColors() {
+        af0 af0Var = this.a;
+        if (af0Var != null) {
+            try {
+                if (af0Var.getImageReceiver() == null || !(af0Var.getImageReceiver().t() instanceof jr4)) {
+                    return;
+                }
+                ((jr4) af0Var.getImageReceiver().t()).a(xtb.w0(null, xtb.c9, false));
+                af0Var.invalidate();
+            } catch (Exception e) {
+                ve4.g(e, true);
+            }
+        }
+    }
+
+    @Override // ptb
+    public final void addColorKeys(HashSet hashSet) {
     }
 }

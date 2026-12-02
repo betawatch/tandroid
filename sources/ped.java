@@ -1,56 +1,40 @@
 // default package
 
-import android.os.Parcel;
-import com.google.android.gms.auth.api.signin.GoogleSignInOptions;
 import com.google.android.gms.common.api.Status;
+import com.google.android.gms.common.api.internal.BasePendingResult;
+import com.google.android.gms.tasks.TaskCompletionSource;
+import java.util.concurrent.TimeUnit;
 
-/* compiled from: r8-map-id-f62e236920763c998eb624a0ee24bec0d616b5d14d253ce5ce80e1d3a8d76c43 */
+/* compiled from: r8-map-id-a1fbd2bd6d1f506293aad2a8b3024b9d8b92e90e827b38a0958e3a1a37fff2c9 */
 /* loaded from: classes.dex */
-public final class ped extends ug0 {
-    public final /* synthetic */ byte q;
+public final class ped implements rb8 {
+    public final /* synthetic */ BasePendingResult a;
+    public final /* synthetic */ TaskCompletionSource b;
+    public final /* synthetic */ sb8 c;
 
-    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
-    public ped(hcd hcdVar, byte b) {
-        super(z40.a, hcdVar);
-        this.q = b;
+    public ped(BasePendingResult basePendingResult, TaskCompletionSource taskCompletionSource, sb8 sb8Var) {
+        this.a = basePendingResult;
+        this.b = taskCompletionSource;
+        this.c = sb8Var;
     }
 
-    @Override // com.google.android.gms.common.api.internal.BasePendingResult, vg0
-    public final /* bridge */ /* synthetic */ void a(dj9 dj9Var) {
-        a(dj9Var);
-    }
-
-    @Override // com.google.android.gms.common.api.internal.BasePendingResult
-    public final /* bridge */ /* synthetic */ dj9 d(Status status) {
-        byte b = this.q;
-        return status;
-    }
-
-    @Override // ug0
-    public final void n(s25 s25Var) {
-        switch (this.q) {
-            case 0:
-                jed jedVar = (jed) s25Var;
-                ted tedVar = (ted) jedVar.k();
-                med medVar = new med(this, (byte) 0);
-                GoogleSignInOptions googleSignInOptions = jedVar.F;
-                Parcel e = tedVar.e();
-                int i = ged.a;
-                e.writeStrongBinder(medVar);
-                ged.c(e, googleSignInOptions);
-                tedVar.f(e, or7.m1);
-                break;
-            default:
-                jed jedVar2 = (jed) s25Var;
-                ted tedVar2 = (ted) jedVar2.k();
-                med medVar2 = new med(this, (byte) 1);
-                GoogleSignInOptions googleSignInOptions2 = jedVar2.F;
-                Parcel e2 = tedVar2.e();
-                int i2 = ged.a;
-                e2.writeStrongBinder(medVar2);
-                ged.c(e2, googleSignInOptions2);
-                tedVar2.f(e2, or7.n1);
-                break;
+    @Override // rb8
+    public final void a(Status status) {
+        if (!status.b()) {
+            this.b.setException(rxd.a(status));
+            return;
         }
+        BasePendingResult basePendingResult = this.a;
+        TimeUnit timeUnit = TimeUnit.MILLISECONDS;
+        v2f.j("Result has already been consumed.", !basePendingResult.j);
+        try {
+            if (!basePendingResult.d.await(0L, timeUnit)) {
+                basePendingResult.e(Status.n);
+            }
+        } catch (InterruptedException unused) {
+            basePendingResult.e(Status.f);
+        }
+        v2f.j("Result is not ready.", basePendingResult.g());
+        this.b.setResult(this.c.D(basePendingResult.j()));
     }
 }

@@ -1,24 +1,41 @@
 // default package
 
-import android.content.Context;
-import java.util.concurrent.atomic.AtomicLong;
+import java.util.Map;
 
-/* compiled from: r8-map-id-f62e236920763c998eb624a0ee24bec0d616b5d14d253ce5ce80e1d3a8d76c43 */
+/* compiled from: r8-map-id-a1fbd2bd6d1f506293aad2a8b3024b9d8b92e90e827b38a0958e3a1a37fff2c9 */
 /* loaded from: classes.dex */
-public final class i8f {
-    public final nc4 a;
-    public final AtomicLong b;
-
-    public i8f(Context context, byte b) {
-        switch (b) {
-            case 1:
-                this.b = new AtomicLong(-1L);
-                this.a = new nc4(context, nc4.o, new opb("mlkit:vision"), v25.c);
-                break;
-            default:
-                this.b = new AtomicLong(-1L);
-                this.a = new nc4(context, nc4.o, new opb("mlkit:natural_language"), v25.c);
-                break;
+public abstract class i8f {
+    public static pcc a(pcc pccVar, String[] strArr, Map map) {
+        int i = 0;
+        if (pccVar == null) {
+            if (strArr == null) {
+                return null;
+            }
+            if (strArr.length == 1) {
+                return (pcc) map.get(strArr[0]);
+            }
+            if (strArr.length > 1) {
+                pcc pccVar2 = new pcc();
+                int length = strArr.length;
+                while (i < length) {
+                    pccVar2.a((pcc) map.get(strArr[i]));
+                    i++;
+                }
+                return pccVar2;
+            }
+        } else if (strArr != null) {
+            if (strArr.length == 1) {
+                pccVar.a((pcc) map.get(strArr[0]));
+                return pccVar;
+            }
+            if (strArr.length > 1) {
+                int length2 = strArr.length;
+                while (i < length2) {
+                    pccVar.a((pcc) map.get(strArr[i]));
+                    i++;
+                }
+            }
         }
+        return pccVar;
     }
 }

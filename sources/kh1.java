@@ -1,100 +1,126 @@
 // default package
 
-import java.util.ArrayList;
+import android.content.Context;
+import android.graphics.drawable.ShapeDrawable;
+import android.text.SpannableStringBuilder;
+import android.view.View;
+import android.widget.ImageView;
+import android.widget.TextView;
+import org.telegram.messenger.beta.R;
 import org.telegram.tgnet.TLRPC;
-import org.telegram.tgnet.tl.TL_stories;
+import org.telegram.tgnet.tl.TL_payments;
 
-/* compiled from: r8-map-id-f62e236920763c998eb624a0ee24bec0d616b5d14d253ce5ce80e1d3a8d76c43 */
+/* compiled from: r8-map-id-a1fbd2bd6d1f506293aad2a8b3024b9d8b92e90e827b38a0958e3a1a37fff2c9 */
 /* loaded from: classes2.dex */
-public final class kh1 {
-    public boolean a;
-    public boolean b;
-    public long c;
-    public boolean d;
-    public boolean e;
-    public int f;
-    public int g;
-    public TL_stories.TL_premium_myBoosts h;
-    public int i = 0;
-    public long j;
-    public TLRPC.Chat k;
-    public boolean l;
-    public boolean m;
+public final class kh1 extends bec {
+    public static final /* synthetic */ int b = 0;
 
-    public final void a(TL_stories.TL_premium_myBoosts tL_premium_myBoosts) {
-        this.h = tL_premium_myBoosts;
-        this.i = 0;
-        this.g = 0;
-        this.d = false;
-        this.a = false;
-        this.e = false;
-        this.c = 0L;
-        if (tL_premium_myBoosts.my_boosts.isEmpty()) {
-            this.b = true;
-        }
-        ArrayList<TL_stories.TL_myBoost> arrayList = tL_premium_myBoosts.my_boosts;
-        int size = arrayList.size();
-        int i = 0;
-        while (i < size) {
-            TL_stories.TL_myBoost tL_myBoost = arrayList.get(i);
-            i++;
-            if (this.j == bh3.n(tL_myBoost.peer)) {
-                this.i++;
-            }
-        }
-        if (this.i > 0) {
-            this.d = true;
-        }
-        ArrayList<TL_stories.TL_myBoost> arrayList2 = tL_premium_myBoosts.my_boosts;
-        int size2 = arrayList2.size();
-        int i2 = 0;
-        while (true) {
-            if (i2 >= size2) {
-                break;
-            }
-            TL_stories.TL_myBoost tL_myBoost2 = arrayList2.get(i2);
-            i2++;
-            TL_stories.TL_myBoost tL_myBoost3 = tL_myBoost2;
-            if (tL_myBoost3.peer == null) {
-                this.g = tL_myBoost3.slot;
-                break;
-            }
-        }
-        if (this.g == 0) {
-            ArrayList arrayList3 = new ArrayList();
-            ArrayList<TL_stories.TL_myBoost> arrayList4 = tL_premium_myBoosts.my_boosts;
-            int size3 = arrayList4.size();
-            int i3 = 0;
-            while (i3 < size3) {
-                TL_stories.TL_myBoost tL_myBoost4 = arrayList4.get(i3);
-                i3++;
-                TL_stories.TL_myBoost tL_myBoost5 = tL_myBoost4;
-                TLRPC.Peer peer = tL_myBoost5.peer;
-                if (peer != null && bh3.n(peer) != (-this.k.id)) {
-                    arrayList3.add(tL_myBoost5);
+    static {
+        bec.h(new kh1());
+    }
+
+    @Override // bec
+    public final void b(View view, cec cecVar, boolean z, lfc lfcVar, qfc qfcVar) {
+        Object obj = cecVar.H;
+        if (!(obj instanceof TL_payments.connectedBotStarRef)) {
+            if (obj instanceof TL_payments.starRefProgram) {
+                lh1 lh1Var = (lh1) view;
+                TL_payments.starRefProgram starrefprogram = (TL_payments.starRefProgram) obj;
+                boolean z2 = cecVar.s;
+                TLRPC.User X1 = zg7.s1(lh1Var.a).X1(Long.valueOf(starrefprogram.bot_id));
+                oc0 oc0Var = new oc0((stb) null);
+                oc0Var.q(X1);
+                lh1Var.c.g(X1, oc0Var);
+                lh1Var.h.setText(mhc.r(X1));
+                SpannableStringBuilder spannableStringBuilder = new SpannableStringBuilder();
+                if (starrefprogram.commission_permille > 0) {
+                    spannableStringBuilder.append((CharSequence) " d");
+                    fi4 fi4Var = new fi4();
+                    int i = xtb.lk;
+                    fi4Var.f = xtb.v0(i, null);
+                    fi4Var.r = i;
+                    fi4Var.s = null;
+                    fi4Var.n = true;
+                    fi4Var.w = cc.J0(starrefprogram.commission_permille);
+                    if (fi4Var.c != null) {
+                        fi4Var.c = null;
+                        fi4Var.a();
+                    }
+                    spannableStringBuilder.setSpan(fi4Var, 1, 2, 33);
                 }
-            }
-            if (arrayList3.size() == 1 && ((TL_stories.TL_myBoost) arrayList3.get(0)).cooldown_until_date == 0) {
-                TL_stories.TL_myBoost tL_myBoost6 = (TL_stories.TL_myBoost) arrayList3.get(0);
-                this.c = bh3.n(tL_myBoost6.peer);
-                this.g = tL_myBoost6.slot;
-                this.a = true;
-            } else if (arrayList3.size() >= 1) {
-                this.e = true;
-                if (!zn0.k()) {
-                    TL_stories.TL_myBoost tL_myBoost7 = (TL_stories.TL_myBoost) arrayList3.get(0);
-                    this.c = bh3.n(tL_myBoost7.peer);
-                    this.g = tL_myBoost7.slot;
+                int i2 = starrefprogram.duration_months;
+                if (i2 == 0) {
+                    spannableStringBuilder.append((CharSequence) pf6.M0(2131748729, null));
+                } else if (i2 < 12 || i2 % 12 != 0) {
+                    spannableStringBuilder.append((CharSequence) pf6.G(i2, "Months", new Object[0]));
+                } else {
+                    spannableStringBuilder.append((CharSequence) pf6.G(i2 / 12, "Years", new Object[0]));
                 }
-                this.a = true;
-            } else {
-                this.a = false;
+                lh1Var.n.setText(spannableStringBuilder);
+                lh1Var.r.setVisibility(z2 ? 0 : 8);
+                lh1Var.d.setVisibility(8);
+                lh1Var.f.setVisibility(8);
+                lh1Var.e.setVisibility(8);
+                lh1Var.s = z;
+                lh1Var.setWillNotDraw(!z);
+                return;
             }
+            return;
+        }
+        lh1 lh1Var2 = (lh1) view;
+        TL_payments.connectedBotStarRef connectedbotstarref = (TL_payments.connectedBotStarRef) obj;
+        boolean z3 = cecVar.s;
+        stb stbVar = lh1Var2.b;
+        View view2 = lh1Var2.e;
+        ImageView imageView = lh1Var2.f;
+        TLRPC.User X12 = zg7.s1(lh1Var2.a).X1(Long.valueOf(connectedbotstarref.bot_id));
+        oc0 oc0Var2 = new oc0((stb) null);
+        oc0Var2.q(X12);
+        lh1Var2.c.g(X12, oc0Var2);
+        TextView textView = lh1Var2.h;
+        textView.setText(sx3.m(mhc.r(X12), textView.getPaint().getFontMetricsInt(), false, null, 0));
+        SpannableStringBuilder spannableStringBuilder2 = new SpannableStringBuilder();
+        if (connectedbotstarref.commission_permille > 0) {
+            spannableStringBuilder2.append((CharSequence) " d");
+            fi4 fi4Var2 = new fi4();
+            int i3 = xtb.lk;
+            fi4Var2.f = xtb.v0(i3, null);
+            fi4Var2.r = i3;
+            fi4Var2.s = null;
+            fi4Var2.n = true;
+            fi4Var2.w = cc.J0(connectedbotstarref.commission_permille);
+            if (fi4Var2.c != null) {
+                fi4Var2.c = null;
+                fi4Var2.a();
+            }
+            spannableStringBuilder2.setSpan(fi4Var2, 1, 2, 33);
+        }
+        int i4 = connectedbotstarref.duration_months;
+        if (i4 == 0) {
+            spannableStringBuilder2.append((CharSequence) pf6.M0(2131748729, null));
+        } else if (i4 < 12 || i4 % 12 != 0) {
+            spannableStringBuilder2.append((CharSequence) pf6.G(i4, "Months", new Object[0]));
         } else {
-            this.a = true;
+            spannableStringBuilder2.append((CharSequence) pf6.G(i4 / 12, "Years", new Object[0]));
         }
-        if (this.m) {
-            this.a = false;
-        }
+        lh1Var2.n.setText(spannableStringBuilder2);
+        lh1Var2.r.setVisibility(z3 ? 0 : 8);
+        lh1Var2.d.setVisibility(0);
+        imageView.setVisibility(0);
+        view2.setVisibility(0);
+        ShapeDrawable K = xtb.K(ol.M(9.665f), xtb.v0(connectedbotstarref.revoked ? xtb.nk : xtb.lk, stbVar));
+        rub M = vub.M(connectedbotstarref.revoked ? xtb.nk : xtb.lk);
+        view2.setBackground(K);
+        vub.j(view2, K, M, null, stbVar);
+        imageView.setImageResource(connectedbotstarref.revoked ? R.drawable.msg_link_2 : R.drawable.msg_limit_links);
+        imageView.setScaleX(connectedbotstarref.revoked ? 0.8f : 0.6f);
+        imageView.setScaleY(connectedbotstarref.revoked ? 0.8f : 0.6f);
+        lh1Var2.s = z;
+        lh1Var2.setWillNotDraw(!z);
+    }
+
+    @Override // bec
+    public final View d(Context context, mc9 mc9Var, int i, stb stbVar) {
+        return new lh1(i, stbVar, context);
     }
 }

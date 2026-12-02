@@ -1,18 +1,19 @@
 // default package
 
+/* compiled from: r8-map-id-a1fbd2bd6d1f506293aad2a8b3024b9d8b92e90e827b38a0958e3a1a37fff2c9 */
 /* loaded from: classes.dex */
-public interface f5e {
-    Object a();
+public final class f5e implements xv7 {
+    public static final f5e a = new f5e();
 
-    void b(Object obj);
+    static {
+        utb.y(utb.q(uvd.class, utb.u(utb.q(uvd.class, utb.u(utb.q(uvd.class, utb.u(utb.q(uvd.class, utb.u(utb.q(uvd.class, new mud(1)), 2)), 3)), 4)), 5)));
+    }
 
-    void c(Object obj, byte[] bArr, int i, int i2, eld eldVar);
-
-    void d(gtd gtdVar, gtd gtdVar2);
-
-    int e(gtd gtdVar);
-
-    boolean f(gtd gtdVar, gtd gtdVar2);
-
-    boolean g(Object obj);
+    @Override // o54
+    public final /* synthetic */ void a(Object obj, Object obj2) {
+        if (obj != null) {
+            throw new ClassCastException();
+        }
+        throw null;
+    }
 }

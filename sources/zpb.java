@@ -1,37 +1,13 @@
 // default package
 
-import android.animation.Animator;
-import android.animation.AnimatorListenerAdapter;
+/* compiled from: r8-map-id-a1fbd2bd6d1f506293aad2a8b3024b9d8b92e90e827b38a0958e3a1a37fff2c9 */
+/* loaded from: classes.dex */
+public final class zpb {
+    public final String a;
+    public final aq6 b;
 
-/* compiled from: r8-map-id-f62e236920763c998eb624a0ee24bec0d616b5d14d253ce5ce80e1d3a8d76c43 */
-/* loaded from: classes2.dex */
-public final class zpb extends AnimatorListenerAdapter {
-    public final /* synthetic */ byte a;
-    public final /* synthetic */ int b;
-    public final /* synthetic */ bqb c;
-
-    public /* synthetic */ zpb(bqb bqbVar, int i, byte b) {
-        this.a = b;
-        this.c = bqbVar;
-        this.b = i;
-    }
-
-    @Override // android.animation.AnimatorListenerAdapter, android.animation.Animator.AnimatorListener
-    public final void onAnimationEnd(Animator animator) {
-        byte b = this.a;
-        int i = this.b;
-        bqb bqbVar = this.c;
-        switch (b) {
-            case 0:
-                bqbVar.r = 0;
-                bqbVar.setBackgroundColor(i);
-                bqbVar.invalidate();
-                break;
-            default:
-                bqbVar.setBackgroundColor(i);
-                bqbVar.r = 0;
-                bqbVar.invalidate();
-                break;
-        }
+    public zpb(String str, aq6 aq6Var) {
+        this.a = str;
+        this.b = aq6Var;
     }
 }

@@ -1,121 +1,74 @@
 // default package
 
-import android.content.Context;
-import android.graphics.Canvas;
-import android.graphics.Color;
-import android.graphics.LinearGradient;
-import android.graphics.Paint;
-import android.graphics.RectF;
-import android.graphics.Shader;
-import android.view.MotionEvent;
-import android.view.View;
+import org.telegram.tgnet.ConnectionsManager;
 
-/* compiled from: r8-map-id-f62e236920763c998eb624a0ee24bec0d616b5d14d253ce5ce80e1d3a8d76c43 */
-/* loaded from: classes2.dex */
-public final class qn2 extends View {
-    public final Paint a;
-    public final Paint b;
-    public byte c;
+/* compiled from: r8-map-id-a1fbd2bd6d1f506293aad2a8b3024b9d8b92e90e827b38a0958e3a1a37fff2c9 */
+/* loaded from: classes.dex */
+public final class qn2 {
+    public final int a;
+    public int b;
+    public int c;
     public int d;
-    public final /* synthetic */ vn2 e;
+    public int e;
+    public int f;
+    public int g;
+    public int h;
+    public int i;
+    public final /* synthetic */ rn2 j;
 
-    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
-    public qn2(vn2 vn2Var, Context context) {
-        super(context);
-        this.e = vn2Var;
-        this.a = new Paint(1);
-        Paint paint = new Paint(1);
-        this.b = paint;
-        paint.setColor(-1);
-        paint.setStyle(Paint.Style.FILL_AND_STROKE);
-        paint.setStrokeWidth(gl.M(3.0f));
-    }
-
-    public final void a() {
-        int argb;
-        int argb2;
-        byte b = this.c;
-        vn2 vn2Var = this.e;
-        if (b != 1) {
-            int i = vn2Var.l1;
-            if (b != 2) {
-                argb = Color.argb(or7.d4, 0, Color.green(i), Color.blue(vn2Var.l1));
-                argb2 = Color.argb(or7.d4, or7.d4, Color.green(vn2Var.l1), Color.blue(vn2Var.l1));
-            } else {
-                argb = Color.argb(or7.d4, Color.red(i), Color.green(vn2Var.l1), 0);
-                argb2 = Color.argb(or7.d4, Color.red(vn2Var.l1), Color.green(vn2Var.l1), or7.d4);
-            }
-        } else {
-            argb = Color.argb(or7.d4, Color.red(vn2Var.l1), 0, Color.blue(vn2Var.l1));
-            argb2 = Color.argb(or7.d4, Color.red(vn2Var.l1), or7.d4, Color.blue(vn2Var.l1));
-        }
-        this.a.setShader(new LinearGradient(0.0f, 0.0f, getWidth(), 0.0f, new int[]{argb, argb2}, (float[]) null, Shader.TileMode.CLAMP));
-    }
-
-    public final void b(float f) {
-        int argb;
-        float M = gl.M(6.0f);
-        float a = bze.a(((f - M) + (gl.M(13.0f) - (this.b.getStrokeWidth() / 2.0f))) / (getWidth() - (M * 2.0f)), 0.0f, 1.0f);
-        byte b = this.c;
-        vn2 vn2Var = this.e;
-        if (b != 1) {
-            int i = vn2Var.l1;
-            argb = b != 2 ? Color.argb(or7.d4, (int) (a * 255.0f), Color.green(i), Color.blue(vn2Var.l1)) : Color.argb(or7.d4, Color.red(i), Color.green(vn2Var.l1), (int) (a * 255.0f));
-        } else {
-            argb = Color.argb(or7.d4, Color.red(vn2Var.l1), (int) (a * 255.0f), Color.blue(vn2Var.l1));
-        }
-        vn2Var.z0(yn2.o(argb, Color.alpha(vn2Var.l1)), 4);
-        invalidate();
-    }
-
-    @Override // android.view.View
-    public final void onDraw(Canvas canvas) {
-        int green;
-        super.onDraw(canvas);
-        float height = getHeight() / 2.0f;
-        float M = gl.M(6.0f);
-        RectF rectF = gl.P;
-        rectF.set(M, height - M, getWidth() - M, height + M);
-        canvas.drawRoundRect(rectF, gl.M(16.0f), gl.M(16.0f), this.a);
-        byte b = this.c;
-        vn2 vn2Var = this.e;
-        if (b != 1) {
-            int i = vn2Var.l1;
-            green = b != 2 ? Color.red(i) : Color.blue(i);
-        } else {
-            green = Color.green(vn2Var.l1);
-        }
-        float f = green / 255.0f;
-        float M2 = gl.M(13.0f);
-        Paint paint = this.b;
-        float strokeWidth = M2 - (paint.getStrokeWidth() / 2.0f);
-        float max = Math.max(M + strokeWidth, (((getWidth() - (2.0f * M)) * f) + M) - strokeWidth);
-        canvas.drawCircle(max, height, M2, paint);
-        oz7.G1(max, height, strokeWidth, this.d, canvas);
-    }
-
-    @Override // android.view.View
-    public final void onSizeChanged(int i, int i2, int i3, int i4) {
-        super.onSizeChanged(i, i2, i3, i4);
+    public qn2(rn2 rn2Var, int i, int i2) {
+        this.j = rn2Var;
+        this.a = i;
+        this.b = i2;
         a();
     }
 
-    @Override // android.view.View
-    public final boolean onTouchEvent(MotionEvent motionEvent) {
-        int actionMasked = motionEvent.getActionMasked();
-        if (actionMasked != 0) {
-            if (actionMasked == 1) {
-                b(motionEvent.getX());
-                getParent().requestDisallowInterceptTouchEvent(false);
-            } else if (actionMasked != 2) {
-                if (actionMasked == 3) {
-                    getParent().requestDisallowInterceptTouchEvent(false);
-                }
+    public final void a() {
+        rn2 rn2Var = this.j;
+        int[] iArr = (int[]) rn2Var.b;
+        int[] iArr2 = (int[]) rn2Var.c;
+        int i = ConnectionsManager.DEFAULT_DATACENTER_ID;
+        int i2 = Integer.MIN_VALUE;
+        int i3 = Integer.MIN_VALUE;
+        int i4 = 0;
+        int i5 = Integer.MAX_VALUE;
+        int i6 = Integer.MAX_VALUE;
+        int i7 = Integer.MIN_VALUE;
+        for (int i8 = this.a; i8 <= this.b; i8++) {
+            int i9 = iArr[i8];
+            i4 += iArr2[i9];
+            int i10 = (i9 >> 10) & 31;
+            int i11 = (i9 >> 5) & 31;
+            int i12 = i9 & 31;
+            if (i10 > i7) {
+                i7 = i10;
             }
-            return true;
+            if (i10 < i) {
+                i = i10;
+            }
+            if (i11 > i2) {
+                i2 = i11;
+            }
+            if (i11 < i5) {
+                i5 = i11;
+            }
+            if (i12 > i3) {
+                i3 = i12;
+            }
+            if (i12 < i6) {
+                i6 = i12;
+            }
         }
-        getParent().requestDisallowInterceptTouchEvent(true);
-        b(motionEvent.getX());
-        return true;
+        this.d = i;
+        this.e = i7;
+        this.f = i5;
+        this.g = i2;
+        this.h = i6;
+        this.i = i3;
+        this.c = i4;
+    }
+
+    public final int b() {
+        return ((this.i - this.h) + 1) * ((this.g - this.f) + 1) * ((this.e - this.d) + 1);
     }
 }

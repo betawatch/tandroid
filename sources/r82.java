@@ -1,401 +1,93 @@
 // default package
 
 import android.content.Context;
-import android.graphics.PorterDuff;
-import android.graphics.drawable.Drawable;
-import android.net.Uri;
-import android.os.CancellationSignal;
-import android.os.Trace;
-import android.text.SpannableString;
 import android.view.View;
-import android.widget.LinearLayout;
-import androidx.credentials.playservices.CredentialProviderPlayServicesImpl;
-import com.google.android.gms.tasks.OnFailureListener;
+import android.view.ViewGroup;
 import java.util.ArrayList;
-import java.util.Map;
-import java.util.concurrent.Executor;
-import org.telegram.messenger.beta.R;
-import org.telegram.tgnet.TLRPC;
-import org.telegram.ui.ActionBar.ActionBarPopupWindow$ActionBarPopupWindowLayout;
-import org.telegram.ui.ContactsActivity;
-import org.telegram.ui.DataSettingsActivity;
-import org.telegram.ui.TwoStepVerificationActivity;
-import org.webrtc.DataChannel;
-import org.webrtc.NativeLifecycleLock;
 
-/* compiled from: r8-map-id-f62e236920763c998eb624a0ee24bec0d616b5d14d253ce5ce80e1d3a8d76c43 */
+/* compiled from: r8-map-id-a1fbd2bd6d1f506293aad2a8b3024b9d8b92e90e827b38a0958e3a1a37fff2c9 */
 /* loaded from: classes2.dex */
-public final /* synthetic */ class r82 implements gk9, pi7, ed, gcc, l8, lr8, wr2, OnFailureListener, i5a, NativeLifecycleLock.NativeRunnable, NativeLifecycleLock.NativeCallable, jb9, gb6, fb6, n94, kb9 {
-    public final /* synthetic */ byte a;
-    public final /* synthetic */ Object b;
-    public final /* synthetic */ Object c;
+public final class r82 extends lc9 {
+    public final Context c;
+    public final ArrayList d = new ArrayList();
+    public String e;
+    public final /* synthetic */ t82 f;
 
-    public /* synthetic */ r82(tj tjVar, Object obj, long j) {
-        this.a = (byte) 21;
-        this.b = tjVar;
-        this.c = obj;
+    public r82(t82 t82Var, Context context) {
+        this.f = t82Var;
+        this.c = context;
     }
 
-    @Override // jb9
-    public final void H(View view, float f, float f2) {
-        byte b = this.a;
+    @Override // lc9
+    public final boolean D(pd9 pd9Var) {
+        return pd9Var.f == 0;
     }
 
-    @Override // wr2
-    public final Object X(dn2 dn2Var) {
-        String str = (String) this.b;
-        ir2 ir2Var = (ir2) this.c;
-        try {
-            Trace.beginSection(str);
-            return ir2Var.f.X(dn2Var);
-        } finally {
-            Trace.endSection();
+    @Override // sc9
+    public final int b() {
+        return this.d.size() + 2;
+    }
+
+    @Override // sc9
+    public final int d(int i) {
+        if (i == 0) {
+            return 1;
         }
+        return i == b() - 1 ? 2 : 0;
     }
 
-    @Override // lr8
-    public final void a(zo4 zo4Var) {
-        byte b = this.a;
-        Object obj = this.c;
-        SpannableString spannableString = (SpannableString) this.b;
-        switch (b) {
-            case 7:
-                gl.d3(new co1(spannableString, zo4Var, (yf2) obj, (byte) 24));
-                break;
-            default:
-                gl.d3(new co1(spannableString, zo4Var, (cq2) obj, (byte) 25));
-                break;
+    @Override // sc9
+    public final void f() {
+        super.f();
+        this.f.d0();
+    }
+
+    /* JADX WARN: Removed duplicated region for block: B:13:0x002a  */
+    /* JADX WARN: Removed duplicated region for block: B:16:? A[RETURN, SYNTHETIC] */
+    @Override // sc9
+    /*
+        Code decompiled incorrectly, please refer to instructions dump.
+    */
+    public final void t(pd9 pd9Var, int i) {
+        Object obj;
+        if (pd9Var.f != 0) {
+            return;
         }
-    }
-
-    @Override // gb6
-    public final void b(Object obj, jm4 jm4Var) {
-        uj ujVar = (uj) obj;
-        ujVar.k((y74) this.c, new t07(jm4Var, ((kb3) this.b).e));
-    }
-
-    @Override // kb9
-    public final boolean c(int i, View view) {
-        gm gmVar;
-        tz3 tz3Var = (tz3) this.b;
-        Context context = (Context) this.c;
-        if (!(view instanceof mz3) || (gmVar = ((mz3) view).c) == null) {
-            return false;
-        }
-        a8 a8Var = new a8(tz3Var.getContext(), true, true);
-        a8Var.setItemHeight(48);
-        a8Var.setPadding(gl.M(26.0f), 0, gl.M(26.0f), 0);
-        a8Var.setText(ue6.M0(2131751724, null));
-        a8Var.getTextView().setTextSize(1, 14.4f);
-        a8Var.getTextView().setTypeface(gl.o());
-        a8Var.setOnClickListener(new pf3(tz3Var, gmVar, (byte) 9));
-        LinearLayout linearLayout = new LinearLayout(context);
-        Drawable mutate = tz3Var.getContext().getDrawable(R.drawable.popup_fixed_alert).mutate();
-        cub.x(linearLayout, mutate, etb.G8, tz3Var.H0, PorterDuff.Mode.MULTIPLY);
-        linearLayout.setBackground(mutate);
-        linearLayout.addView(a8Var);
-        m8 m8Var = new m8(linearLayout, -2, -2);
-        tz3Var.w1 = m8Var;
-        m8Var.setClippingEnabled(true);
-        tz3Var.w1.g();
-        tz3Var.w1.setInputMethodMode(2);
-        tz3Var.w1.setSoftInputMode(0);
-        tz3Var.w1.setOutsideTouchable(true);
-        tz3Var.w1.setAnimationStyle(R.style.PopupAnimation);
-        int[] iArr = new int[2];
-        view.getLocationInWindow(iArr);
-        tz3Var.w1.showAtLocation(view, 51, (view.getMeasuredWidth() / 2) + (iArr[0] - gl.M(49.0f)), iArr[1] - gl.M(52.0f));
-        try {
-            view.performHapticFeedback(0, 1);
-        } catch (Exception unused) {
-        }
-        return true;
-    }
-
-    @Override // org.webrtc.NativeLifecycleLock.NativeCallable
-    public final Object call() {
-        Boolean lambda$send$7;
-        lambda$send$7 = ((DataChannel) this.b).lambda$send$7((DataChannel.Buffer) this.c);
-        return lambda$send$7;
-    }
-
-    @Override // l8
-    public final void d() {
-        ve2 ve2Var = (ve2) this.b;
-        ActionBarPopupWindow$ActionBarPopupWindowLayout actionBarPopupWindow$ActionBarPopupWindowLayout = (ActionBarPopupWindow$ActionBarPopupWindowLayout) this.c;
-        if (ve2Var.c != null) {
-            ve2Var.h = actionBarPopupWindow$ActionBarPopupWindowLayout.getVisibleHeight() - actionBarPopupWindow$ActionBarPopupWindowLayout.getMeasuredHeight();
-            ve2Var.a();
-        }
-    }
-
-    @Override // gk9
-    public final hx5 e(xk9 xk9Var) {
-        t07 t07Var = (t07) this.b;
-        atb atbVar = (atb) this.c;
-        w82 w82Var = (w82) t07Var.c;
-        hx5 hx5Var = new hx5(w82Var, atbVar, xk9Var, false, false, true);
-        w82Var.T = hx5Var;
-        return hx5Var;
-    }
-
-    @Override // n94
-    public final k94[] f(Uri uri, Map map) {
-        pd3 pd3Var = (pd3) this.b;
-        jq4 jq4Var = (jq4) this.c;
-        return new k94[]{pd3Var.c.i(jq4Var) ? new qjb(pd3Var.c.v(jq4Var), null) : new od3(jq4Var)};
-    }
-
-    @Override // jb9
-    public final boolean f0(View view) {
-        byte b = this.a;
-        return false;
-    }
-
-    @Override // gcc
-    public final void g(TLRPC.TL_inputCheckPasswordSRP tL_inputCheckPasswordSRP) {
-        ((te2) this.b).f0(tL_inputCheckPasswordSRP, (TwoStepVerificationActivity) this.c);
-    }
-
-    @Override // jb9
-    public final void h(float f, float f2, int i, View view) {
-        byte b = this.a;
-        Object obj = this.c;
-        Object obj2 = this.b;
-        switch (b) {
-            case 18:
-                ((DataSettingsActivity) obj2).r0((Context) obj, view, i, f);
-                break;
-            default:
-                ((yk3) obj2).O3((xk3) obj, view, i);
-                break;
-        }
-    }
-
-    @Override // fb6
-    public final void invoke(Object obj) {
-        byte b = this.a;
-        tj tjVar = (tj) this.b;
-        switch (b) {
-            case 20:
-                ((uj) obj).w(tjVar, (mw6) this.c);
-                break;
-            default:
-                ((uj) obj).onRenderedFirstFrame(tjVar);
-                break;
-        }
-    }
-
-    @Override // com.google.android.gms.tasks.OnFailureListener
-    public final void onFailure(Exception exc) {
-        mx4 jx4Var;
-        byte b = this.a;
-        byte b2 = 0;
-        Object obj = this.c;
-        Object obj2 = this.b;
-        switch (b) {
-            case 13:
-                t33 t33Var = (t33) obj2;
-                CancellationSignal cancellationSignal = (CancellationSignal) obj;
-                exc.getClass();
-                String str = ((exc instanceof zn) && v33.b.contains(Integer.valueOf(((zn) exc).getStatusCode()))) ? "GET_INTERRUPTED" : "GET_NO_CREDENTIALS";
-                String str2 = "During begin sign in, failure response from one tap: " + exc.getMessage();
-                int hashCode = str.hashCode();
-                if (hashCode == -1567968963) {
-                    if (str.equals("GET_CANCELED_TAG")) {
-                        jx4Var = new jx4(str2);
-                    }
-                    jx4Var = new lx4(str2, (byte) 2);
-                } else if (hashCode != -154594663) {
-                    if (hashCode == 1996705159 && str.equals("GET_NO_CREDENTIALS")) {
-                        jx4Var = new tq7(str2);
-                    }
-                    jx4Var = new lx4(str2, (byte) 2);
-                } else {
-                    if (str.equals("GET_INTERRUPTED")) {
-                        jx4Var = new nx4(str2);
-                    }
-                    jx4Var = new lx4(str2, (byte) 2);
-                }
-                CredentialProviderPlayServicesImpl.Companion.getClass();
-                if (j43.a(cancellationSignal)) {
+        g69 g69Var = (g69) pd9Var.a;
+        boolean z = i != b() + (-2);
+        int i2 = i - 1;
+        if (i2 >= 0) {
+            ArrayList arrayList = this.d;
+            if (i2 < arrayList.size()) {
+                obj = arrayList.get(i2);
+                if (obj instanceof k69) {
                     return;
                 }
-                t33Var.f().execute(new s33(t33Var, jx4Var, b2));
+                k69 k69Var = (k69) obj;
+                g69Var.a(k69Var, this.e, z);
+                g69Var.d.a(this.f.N.contains(Integer.valueOf(k69Var.a)), false);
                 return;
-            default:
-                a43 a43Var = (a43) obj2;
-                CancellationSignal cancellationSignal2 = (CancellationSignal) obj;
-                exc.getClass();
-                String str3 = ((exc instanceof zn) && v33.b.contains(Integer.valueOf(((zn) exc).getStatusCode()))) ? "CREATE_INTERRUPTED" : "CREATE_UNKNOWN";
-                String str4 = "During create public key credential, fido registration failure: " + exc.getMessage();
-                z13 x13Var = str3.equals("CREATE_CANCELED") ? new x13(str4) : str3.equals("CREATE_INTERRUPTED") ? new b23(str4) : new y13(str4, (byte) 2);
-                CredentialProviderPlayServicesImpl.Companion.getClass();
-                if (j43.a(cancellationSignal2)) {
-                    return;
-                }
-                Executor executor = a43Var.g;
-                if (executor != null) {
-                    executor.execute(new z33(a43Var, x13Var, b2));
-                    return;
-                } else {
-                    uu5.e("executor");
-                    throw null;
-                }
+            }
+        }
+        obj = null;
+        if (obj instanceof k69) {
         }
     }
 
-    @Override // ed
-    public final void r(hd hdVar, int i) {
-        byte b = this.a;
-        byte b2 = 0;
-        Object obj = this.c;
-        Object obj2 = this.b;
-        switch (b) {
-            case 2:
-                wa2 wa2Var = (wa2) obj2;
-                TLRPC.TL_channels_updateUsername tL_channels_updateUsername = new TLRPC.TL_channels_updateUsername();
-                tL_channels_updateUsername.channel = fg7.i1((TLRPC.Chat) obj);
-                tL_channels_updateUsername.username = "";
-                wa2Var.getConnectionsManager().sendRequest(tL_channels_updateUsername, new ia2(wa2Var, b2), 64);
-                break;
-            case 10:
-                fv2 fv2Var = (fv2) obj2;
-                TLRPC.User user = (TLRPC.User) obj;
-                ArrayList arrayList = new ArrayList();
-                arrayList.add(user);
-                fv2Var.getContactsController().i(arrayList, true);
-                user.contact = false;
-                fv2Var.finishFragment();
-                break;
-            case 11:
-                ((ContactsActivity) obj2).k0((String) obj);
-                break;
-            case 12:
-                ContactsActivity contactsActivity = (ContactsActivity) obj2;
-                TLRPC.User user2 = (TLRPC.User) obj;
-                pv2 pv2Var = contactsActivity.V;
-                if (pv2Var != null) {
-                    pv2Var.b(user2);
-                    contactsActivity.V = null;
-                    break;
-                }
-                break;
-            case 23:
-                ((gh3) obj2).o0((TLRPC.User) obj);
-                break;
-            case 24:
-                nv6 mediaDataController = ((yk3) obj2).getMediaDataController();
-                long j = ((TLRPC.User) obj).id;
-                for (int i2 = 0; i2 < mediaDataController.m1.size(); i2++) {
-                    if (((TLRPC.TL_topPeer) mediaDataController.m1.get(i2)).peer.user_id == j) {
-                        mediaDataController.m1.remove(i2);
-                        TLRPC.TL_contacts_resetTopPeerRating tL_contacts_resetTopPeerRating = new TLRPC.TL_contacts_resetTopPeerRating();
-                        tL_contacts_resetTopPeerRating.category = new TLRPC.TL_topPeerCategoryBotsApp();
-                        tL_contacts_resetTopPeerRating.peer = mediaDataController.getMessagesController().j1(j);
-                        mediaDataController.getConnectionsManager().sendRequest(tL_contacts_resetTopPeerRating, new ag2(b2));
-                        mediaDataController.getMessagesStorage().a.c(new iu6(mediaDataController, j, 2));
-                        mediaDataController.getNotificationCenter().k(85, new Object[0]);
-                        break;
-                    }
-                }
-                break;
-            case 27:
-                lf7 lf7Var = (lf7) obj;
-                TLRPC.TL_messages_updateDialogFilter tL_messages_updateDialogFilter = new TLRPC.TL_messages_updateDialogFilter();
-                tL_messages_updateDialogFilter.id = lf7Var.a;
-                yk3 yk3Var = ((pk3) obj2).b;
-                yk3Var.getConnectionsManager().sendRequest(tL_messages_updateDialogFilter, null);
-                yk3Var.getMessagesController().s4(lf7Var);
-                vi7 messagesStorage = yk3Var.getMessagesStorage();
-                messagesStorage.a.c(new dc7(messagesStorage, lf7Var, (byte) 20));
-                break;
-            default:
-                ((ev3) obj2).a(((jt0) obj).getText().toString().trim());
-                break;
+    @Override // sc9
+    public final pd9 x(ViewGroup viewGroup, int i) {
+        View g69Var;
+        Context context = this.c;
+        if (i == 0) {
+            g69Var = new g69(this.f.c, context, false);
+        } else if (i != 1) {
+            g69Var = new View(context);
+            g69Var.setTag(-33024);
+        } else {
+            g69Var = new View(context);
+            g69Var.setLayoutParams(new bd9(-1, ol.M(56.0f)));
+            g69Var.setTag(-33024);
         }
-    }
-
-    @Override // pi7
-    public final void run(long j) {
-        byte b = this.a;
-        Object obj = this.c;
-        Object obj2 = this.b;
-        switch (b) {
-            case 1:
-                ha2 ha2Var = (ha2) obj2;
-                ha2Var.getClass();
-                ((hd) obj).dismiss();
-                ha2Var.O0 = false;
-                if (j != 0) {
-                    ha2Var.w0 = j;
-                    TLRPC.Chat M0 = ha2Var.getMessagesController().M0(Long.valueOf(j));
-                    ha2Var.x0 = M0;
-                    TLRPC.ChatFull chatFull = ha2Var.y0;
-                    if (chatFull != null) {
-                        chatFull.hidden_prehistory = true;
-                    }
-                    boolean z = M0.forum_tabs != ha2Var.H0;
-                    boolean z2 = M0.forum_sidebar != ha2Var.I0;
-                    ha2Var.getMessagesController().o5(ha2Var.w0, ha2Var.F0, ha2Var.H0, ha2Var.I0);
-                    TLRPC.Chat chat = ha2Var.x0;
-                    chat.forum = ha2Var.F0;
-                    chat.forum_tabs = ha2Var.H0;
-                    chat.forum_sidebar = ha2Var.I0;
-                    if (z || z2) {
-                        ha2Var.v0(z);
-                        break;
-                    }
-                }
-                break;
-            case 2:
-            default:
-                lb2 lb2Var = (lb2) obj2;
-                Runnable runnable = (Runnable) obj;
-                if (j != 0) {
-                    pb2 pb2Var = lb2Var.y.d;
-                    if (pb2Var.s) {
-                        pb2Var.w.set(0, pb2Var.getMessagesController().M0(Long.valueOf(j)));
-                    } else {
-                        pb2Var.F = j;
-                        pb2Var.f = pb2Var.getMessagesController().M0(Long.valueOf(j));
-                    }
-                    runnable.run();
-                    break;
-                }
-                break;
-            case 3:
-                pb2 pb2Var2 = (pb2) obj2;
-                xf5 xf5Var = (xf5) obj;
-                if (j != 0) {
-                    pb2Var2.getMessagesController().p5(j, false);
-                    pb2Var2.d0(pb2Var2.getMessagesController().M0(Long.valueOf(j)), xf5Var);
-                    break;
-                }
-                break;
-        }
-    }
-
-    public /* synthetic */ r82(Object obj, Object obj2, byte b) {
-        this.a = b;
-        this.b = obj;
-        this.c = obj2;
-    }
-
-    public /* synthetic */ r82(ContactsActivity contactsActivity, TLRPC.User user, String str) {
-        this.a = (byte) 12;
-        this.b = contactsActivity;
-        this.c = user;
-    }
-
-    private final void i(View view, float f, float f2) {
-    }
-
-    private final void j(View view, float f, float f2) {
-    }
-
-    @Override // org.webrtc.NativeLifecycleLock.NativeRunnable
-    public final void run() {
-        ((DataChannel) this.b).lambda$registerObserver$0((DataChannel.Observer) this.c);
+        return new wb9(g69Var);
     }
 }

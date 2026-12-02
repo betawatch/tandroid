@@ -1,26 +1,10 @@
 // default package
 
-/* compiled from: r8-map-id-f62e236920763c998eb624a0ee24bec0d616b5d14d253ce5ce80e1d3a8d76c43 */
+import java.util.List;
+import java.util.RandomAccess;
+
+/* compiled from: r8-map-id-a1fbd2bd6d1f506293aad2a8b3024b9d8b92e90e827b38a0958e3a1a37fff2c9 */
 /* loaded from: classes.dex */
-public enum jee {
-    b(Void.class),
-    c(Integer.class),
-    d(Long.class),
-    e(Float.class),
-    f(Double.class),
-    h(Boolean.class),
-    n(String.class),
-    r(j5e.class),
-    s(Integer.class),
-    w(Object.class);
-
-    public final Class a;
-
-    static {
-        j5e j5eVar = j5e.c;
-    }
-
-    jee(Class cls) {
-        this.a = cls;
-    }
+public interface jee extends List, RandomAccess {
+    jee zzd(int i);
 }

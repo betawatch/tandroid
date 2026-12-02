@@ -1,92 +1,118 @@
 // default package
 
-import org.telegram.tgnet.RequestDelegate;
-import org.telegram.tgnet.TLObject;
-import org.telegram.tgnet.TLRPC;
+import android.content.Context;
+import android.graphics.Canvas;
+import android.os.Bundle;
+import android.text.TextPaint;
+import android.view.View;
+import android.view.accessibility.AccessibilityNodeInfo;
+import android.widget.FrameLayout;
+import java.util.HashSet;
+import org.telegram.ui.ActionBar.e;
+import org.telegram.ui.ThemeActivity;
 
-/* compiled from: r8-map-id-f62e236920763c998eb624a0ee24bec0d616b5d14d253ce5ce80e1d3a8d76c43 */
+/* compiled from: r8-map-id-a1fbd2bd6d1f506293aad2a8b3024b9d8b92e90e827b38a0958e3a1a37fff2c9 */
 /* loaded from: classes2.dex */
-public final /* synthetic */ class oub implements RequestDelegate {
-    public final /* synthetic */ byte a;
-    public final /* synthetic */ uvb b;
+public final class oub extends FrameLayout implements ptb {
+    public final qwb a;
+    public final f4a b;
+    public final uqb c;
+    public final byte d;
+    public final byte e;
+    public final TextPaint f;
+    public int h;
+    public int n;
+    public final /* synthetic */ ThemeActivity r;
 
-    public /* synthetic */ oub(uvb uvbVar, byte b) {
-        this.a = b;
-        this.b = uvbVar;
+    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
+    public oub(ThemeActivity themeActivity, Context context) {
+        super(context);
+        ro5 ro5Var;
+        this.r = themeActivity;
+        this.d = (byte) 12;
+        this.e = (byte) 30;
+        setWillNotDraw(false);
+        TextPaint textPaint = new TextPaint(1);
+        this.f = textPaint;
+        textPaint.setTextSize(ol.M(16.0f));
+        f4a f4aVar = new f4a(context);
+        this.b = f4aVar;
+        f4aVar.setReportChanges(true);
+        f4aVar.setSeparatorsCount(19);
+        f4aVar.setDelegate(new yc9(this, (byte) 15));
+        f4aVar.setImportantForAccessibility(2);
+        addView(f4aVar, tye.d(-1, 38.0f, 51, 5.0f, 5.0f, 39.0f, 0.0f));
+        boolean z = d21.a;
+        uqb uqbVar = new uqb(context);
+        this.c = uqbVar;
+        uqbVar.setBackground(xtb.L0(false));
+        uqbVar.f(pf6.M0(2131751789, null), mka.C0, false);
+        uqbVar.setOnClickListener(new gya(this, (byte) 16));
+        ro5Var = ((e) themeActivity).parentLayout;
+        qwb qwbVar = new qwb(context, ro5Var, 0);
+        this.a = qwbVar;
+        qwbVar.setImportantForAccessibility(4);
+        addView(qwbVar, tye.d(-1, -2.0f, 51, 0.0f, 53.0f, 0.0f, 0.0f));
     }
 
-    @Override // org.telegram.tgnet.RequestDelegate
-    public final void run(final TLObject tLObject, TLRPC.TL_error tL_error) {
-        byte b = this.a;
-        final uvb uvbVar = this.b;
-        switch (b) {
-            case 0:
-                uvbVar.getClass();
-                final byte b2 = 1;
-                gl.d3(new Runnable() { // from class: nub
-                    @Override // java.lang.Runnable
-                    public final void run() {
-                        byte b3 = b2;
-                        TLObject tLObject2 = tLObject;
-                        uvb uvbVar2 = uvbVar;
-                        switch (b3) {
-                            case 0:
-                                uvbVar2.a1(tLObject2);
-                                break;
-                            default:
-                                uvbVar2.getClass();
-                                if (tLObject2 instanceof TLRPC.TL_wallPaper) {
-                                    TLRPC.TL_wallPaper tL_wallPaper = (TLRPC.TL_wallPaper) tLObject2;
-                                    if (tL_wallPaper.pattern) {
-                                        uvbVar2.Y0 = tL_wallPaper;
-                                        uvbVar2.g1(false);
-                                        uvbVar2.o1();
-                                        uvbVar2.W0.add(0, uvbVar2.Y0);
-                                        svb svbVar = uvbVar2.S0;
-                                        if (svbVar != null) {
-                                            svbVar.f();
-                                            break;
-                                        }
-                                    }
-                                }
-                                break;
-                        }
-                    }
-                });
-                break;
-            default:
-                final byte b3 = 0;
-                gl.d3(new Runnable() { // from class: nub
-                    @Override // java.lang.Runnable
-                    public final void run() {
-                        byte b32 = b3;
-                        TLObject tLObject2 = tLObject;
-                        uvb uvbVar2 = uvbVar;
-                        switch (b32) {
-                            case 0:
-                                uvbVar2.a1(tLObject2);
-                                break;
-                            default:
-                                uvbVar2.getClass();
-                                if (tLObject2 instanceof TLRPC.TL_wallPaper) {
-                                    TLRPC.TL_wallPaper tL_wallPaper = (TLRPC.TL_wallPaper) tLObject2;
-                                    if (tL_wallPaper.pattern) {
-                                        uvbVar2.Y0 = tL_wallPaper;
-                                        uvbVar2.g1(false);
-                                        uvbVar2.o1();
-                                        uvbVar2.W0.add(0, uvbVar2.Y0);
-                                        svb svbVar = uvbVar2.S0;
-                                        if (svbVar != null) {
-                                            svbVar.f();
-                                            break;
-                                        }
-                                    }
-                                }
-                                break;
-                        }
-                    }
-                });
-                break;
+    @Override // ptb
+    public final void addColorKeys(HashSet hashSet) {
+        hashSet.add(Integer.valueOf(xtb.Mj));
+    }
+
+    @Override // android.view.View
+    public final void invalidate() {
+        super.invalidate();
+        this.a.invalidate();
+        this.b.invalidate();
+    }
+
+    @Override // android.view.View
+    public final void onDraw(Canvas canvas) {
+        int w0 = xtb.w0(null, xtb.I6, false);
+        TextPaint textPaint = this.f;
+        textPaint.setColor(w0);
+        canvas.drawText(String.valueOf(mka.R0), getMeasuredWidth() - ol.M(39.0f), ol.M(28.0f), textPaint);
+    }
+
+    @Override // android.view.View
+    public final void onInitializeAccessibilityNodeInfo(AccessibilityNodeInfo accessibilityNodeInfo) {
+        super.onInitializeAccessibilityNodeInfo(accessibilityNodeInfo);
+        this.b.getSeekBarAccessibilityDelegate().e(this, accessibilityNodeInfo);
+    }
+
+    @Override // android.widget.FrameLayout, android.view.View
+    public final void onMeasure(int i, int i2) {
+        super.onMeasure(i, i2);
+        int size = View.MeasureSpec.getSize(i);
+        if (this.h != size) {
+            int i3 = mka.R0;
+            byte b = this.d;
+            this.b.setProgress((i3 - b) / (this.e - b));
+            this.h = size;
+        }
+    }
+
+    @Override // android.view.View
+    public final boolean performAccessibilityAction(int i, Bundle bundle) {
+        return super.performAccessibilityAction(i, bundle) || this.b.getSeekBarAccessibilityDelegate().g(this, i, bundle);
+    }
+
+    @Override // ptb
+    public final void updateColors() {
+        f4a f4aVar = this.b;
+        if (f4aVar == null) {
+            return;
+        }
+        try {
+            int w0 = xtb.w0(null, xtb.Mj, false);
+            if (w0 != this.n) {
+                this.n = w0;
+                f4aVar.setOuterColor(w0);
+            }
+            invalidate();
+        } catch (Exception e) {
+            ve4.g(e, true);
         }
     }
 }

@@ -1,83 +1,33 @@
 // default package
 
-import android.view.View;
-import org.telegram.tgnet.TLRPC;
-import org.telegram.tgnet.tl.TL_iv;
-
-/* compiled from: r8-map-id-f62e236920763c998eb624a0ee24bec0d616b5d14d253ce5ce80e1d3a8d76c43 */
+/* compiled from: r8-map-id-a1fbd2bd6d1f506293aad2a8b3024b9d8b92e90e827b38a0958e3a1a37fff2c9 */
 /* loaded from: classes3.dex */
-public final class tm9 implements lo9 {
-    public final /* synthetic */ t37 a;
-    public final /* synthetic */ xk0 b;
-    public final /* synthetic */ String c;
-    public final /* synthetic */ in9 d;
+public final /* synthetic */ class tm9 implements Runnable {
+    public final /* synthetic */ byte a;
+    public final /* synthetic */ yn9 b;
+    public final /* synthetic */ xc9 c;
 
-    public tm9(in9 in9Var, t37 t37Var, xk0 xk0Var, String str) {
-        this.d = in9Var;
-        this.a = t37Var;
-        this.b = xk0Var;
-        this.c = str;
+    public /* synthetic */ tm9(yn9 yn9Var, xc9 xc9Var, byte b) {
+        this.a = b;
+        this.b = yn9Var;
+        this.c = xc9Var;
     }
 
-    @Override // lo9
-    public final void a() {
-        t37 t37Var = this.a;
-        t37Var.a = (byte) 3;
-        in9 in9Var = this.d;
-        in9Var.h4.remove(t37Var);
-        in9Var.t3.remove(this.b);
-        in9Var.g3.O(true);
-        in9Var.p3.onContentChanged();
-    }
-
-    @Override // lo9
-    public final void e(TLRPC.Document document) {
-        String str = this.c;
-        document.localPath = str;
-        in9 in9Var = this.d;
-        ud4.H(in9Var.n3).g0(str, document);
-        t37 t37Var = this.a;
-        t37Var.h = document;
-        t37Var.a = (byte) 2;
-        TL_iv.PageBlock pageBlock = this.b.b;
-        if (pageBlock instanceof TL_iv.pageBlockDocument) {
-            ((TL_iv.pageBlockDocument) pageBlock).document_id = document.id;
+    @Override // java.lang.Runnable
+    public final void run() {
+        byte b = this.a;
+        xc9 xc9Var = this.c;
+        yn9 yn9Var = this.b;
+        switch (b) {
+            case 0:
+                yn9Var.setItemAnimator(xc9Var);
+                break;
+            case 1:
+                yn9Var.setItemAnimator(xc9Var);
+                break;
+            default:
+                yn9Var.setItemAnimator(xc9Var);
+                break;
         }
-        in9Var.h4.remove(t37Var);
-        in9Var.g3.O(false);
-        in9Var.p3.onContentChanged();
-    }
-
-    @Override // lo9
-    public final void g(float f) {
-        this.a.f = f;
-        xk0 xk0Var = this.b;
-        in9 in9Var = this.d;
-        View I1 = in9Var.I1(xk0Var);
-        if (I1 instanceof rk9) {
-            rk9 rk9Var = (rk9) I1;
-            rk9Var.g(rk9Var.i());
-            rk9Var.m();
-            rk9Var.n(false);
-            rk9Var.requestLayout();
-            rk9Var.invalidate();
-        }
-        in9Var.p3.onContentChanged();
-    }
-
-    @Override // lo9
-    public final void c(TLRPC.Photo photo) {
-    }
-
-    @Override // lo9
-    public final void d(TLRPC.Document document) {
-    }
-
-    @Override // lo9
-    public final void f(TLRPC.Document document) {
-    }
-
-    @Override // lo9
-    public final void b(int i, int i2) {
     }
 }

@@ -1,71 +1,46 @@
 // default package
 
-import android.graphics.Bitmap;
-import android.graphics.Canvas;
-import android.graphics.Paint;
-import android.graphics.Rect;
-import android.os.AsyncTask;
+/* compiled from: r8-map-id-a1fbd2bd6d1f506293aad2a8b3024b9d8b92e90e827b38a0958e3a1a37fff2c9 */
+/* loaded from: classes.dex */
+public final /* synthetic */ class vlc implements Runnable {
+    public final /* synthetic */ byte a = 0;
+    public final /* synthetic */ qib b;
+    public final /* synthetic */ long c;
+    public final /* synthetic */ int d;
 
-/* compiled from: r8-map-id-f62e236920763c998eb624a0ee24bec0d616b5d14d253ce5ce80e1d3a8d76c43 */
-/* loaded from: classes2.dex */
-public final class vlc extends AsyncTask {
-    public int a = 0;
-    public final /* synthetic */ ylc b;
-
-    public vlc(ylc ylcVar) {
-        this.b = ylcVar;
+    public /* synthetic */ vlc(qib qibVar, int i, long j) {
+        this.b = qibVar;
+        this.d = i;
+        this.c = j;
     }
 
-    @Override // android.os.AsyncTask
-    public final Object doInBackground(Object[] objArr) {
-        Bitmap frameAtTime;
-        ylc ylcVar = this.b;
-        this.a = ((Integer[]) objArr)[0].intValue();
-        Bitmap bitmap = null;
-        if (!isCancelled()) {
-            try {
-                frameAtTime = ylcVar.r.getFrameAtTime(ylcVar.y * this.a * 1000, 2);
-            } catch (Exception e) {
-                e = e;
-            }
-            try {
-                if (!isCancelled()) {
-                    if (frameAtTime == null) {
-                        return frameAtTime;
-                    }
-                    Bitmap createBitmap = Bitmap.createBitmap(ylcVar.E, ylcVar.F, frameAtTime.getConfig());
-                    Canvas canvas = new Canvas(createBitmap);
-                    float max = Math.max(ylcVar.E / frameAtTime.getWidth(), ylcVar.F / frameAtTime.getHeight());
-                    int width = (int) (frameAtTime.getWidth() * max);
-                    int height = (int) (frameAtTime.getHeight() * max);
-                    canvas.drawBitmap(frameAtTime, new Rect(0, 0, frameAtTime.getWidth(), frameAtTime.getHeight()), new Rect((ylcVar.E - width) / 2, (ylcVar.F - height) / 2, width, height), (Paint) null);
-                    frameAtTime.recycle();
-                    return createBitmap;
-                }
-            } catch (Exception e2) {
-                e = e2;
-                bitmap = frameAtTime;
-                zd4.g(e, true);
-                return bitmap;
-            }
+    @Override // java.lang.Runnable
+    public final void run() {
+        byte b = this.a;
+        int i = this.d;
+        long j = this.c;
+        qib qibVar = this.b;
+        switch (b) {
+            case 0:
+                xlc xlcVar = (xlc) qibVar.c;
+                String str = hic.a;
+                dc3 dc3Var = ((o84) xlcVar).a.s;
+                bk R = dc3Var.R((s37) dc3Var.d.e);
+                dc3Var.V(R, 1018, new zb3(R, i, j));
+                break;
+            default:
+                xlc xlcVar2 = (xlc) qibVar.c;
+                String str2 = hic.a;
+                dc3 dc3Var2 = ((o84) xlcVar2).a.s;
+                bk R2 = dc3Var2.R((s37) dc3Var2.d.e);
+                dc3Var2.V(R2, 1021, new zb3(R2, j, i));
+                break;
         }
-        return null;
     }
 
-    @Override // android.os.AsyncTask
-    public final void onPostExecute(Object obj) {
-        Bitmap bitmap = (Bitmap) obj;
-        if (isCancelled()) {
-            return;
-        }
-        ylc ylcVar = this.b;
-        ylcVar.w.add(bitmap);
-        ylcVar.invalidate();
-        int i = this.a;
-        if (i < ylcVar.G) {
-            ylcVar.b(i + 1);
-        } else {
-            ylcVar.P = true;
-        }
+    public /* synthetic */ vlc(qib qibVar, long j, int i) {
+        this.b = qibVar;
+        this.c = j;
+        this.d = i;
     }
 }

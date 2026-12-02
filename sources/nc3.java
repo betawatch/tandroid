@@ -1,55 +1,24 @@
 // default package
 
-import android.content.Context;
-import android.os.Build;
-import com.google.android.gms.tasks.Task;
-import com.google.android.gms.tasks.Tasks;
-import java.util.Set;
-import java.util.concurrent.Executor;
-
-/* compiled from: r8-map-id-f62e236920763c998eb624a0ee24bec0d616b5d14d253ce5ce80e1d3a8d76c43 */
+/* compiled from: r8-map-id-a1fbd2bd6d1f506293aad2a8b3024b9d8b92e90e827b38a0958e3a1a37fff2c9 */
 /* loaded from: classes.dex */
-public final class nc3 implements qi5, ri5 {
-    public final k56 a;
-    public final Context b;
-    public final o19 c;
-    public final Set d;
-    public final Executor e;
+public final class nc3 extends oh0 {
+    public final mc3 d;
 
-    public nc3(Context context, String str, Set set, o19 o19Var, Executor executor) {
-        this.a = new k56(new zr2(context, str, (byte) 1));
-        this.d = set;
-        this.e = executor;
-        this.c = o19Var;
-        this.b = context;
+    public nc3(mc3 mc3Var, long j, long j2) {
+        super(j, j2);
+        this.d = mc3Var;
     }
 
-    public final synchronized int a() {
-        long currentTimeMillis = System.currentTimeMillis();
-        ti5 ti5Var = (ti5) this.a.get();
-        if (!ti5Var.g(currentTimeMillis)) {
-            return 1;
-        }
-        ti5Var.e();
-        return 3;
+    @Override // fq6
+    public final long a() {
+        b();
+        return this.d.e(this.c);
     }
 
-    public final Task b() {
-        if (Build.VERSION.SDK_INT >= 24 ? vh0.k(this.b) : true) {
-            return Tasks.call(this.e, new mc3(this, (byte) 0));
-        }
-        return Tasks.forResult("");
-    }
-
-    public final void c() {
-        if (this.d.size() <= 0) {
-            Tasks.forResult(null);
-            return;
-        }
-        if (Build.VERSION.SDK_INT >= 24 ? vh0.k(this.b) : true) {
-            Tasks.call(this.e, new mc3(this, (byte) 1));
-        } else {
-            Tasks.forResult(null);
-        }
+    @Override // fq6
+    public final long i() {
+        b();
+        return this.d.d(this.c);
     }
 }

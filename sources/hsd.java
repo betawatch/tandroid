@@ -1,186 +1,158 @@
 // default package
 
-import j$.util.List;
-import java.util.Collection;
-import java.util.Comparator;
-import java.util.Iterator;
-import java.util.List;
-import java.util.ListIterator;
-import java.util.RandomAccess;
-import java.util.function.UnaryOperator;
+import android.content.Intent;
+import android.os.Bundle;
+import android.util.Log;
+import com.android.billingclient.api.Purchase;
+import java.util.ArrayList;
+import org.json.JSONException;
 
-/* compiled from: r8-map-id-f62e236920763c998eb624a0ee24bec0d616b5d14d253ce5ce80e1d3a8d76c43 */
+/* compiled from: r8-map-id-a1fbd2bd6d1f506293aad2a8b3024b9d8b92e90e827b38a0958e3a1a37fff2c9 */
 /* loaded from: classes.dex */
-public abstract class hsd extends u9d implements List, RandomAccess, j$.util.List {
-    public static final nqd n = new nqd(zvd.w, 0);
+public abstract class hsd {
+    public static final int a = Runtime.getRuntime().availableProcessors();
 
-    public static zvd A(int i, Object[] objArr) {
-        return i == 0 ? zvd.w : new zvd(i, objArr);
+    public static int a(String str, Bundle bundle) {
+        if (bundle == null) {
+            h(str, "Unexpected null bundle received!");
+            return 6;
+        }
+        Object obj = bundle.get("RESPONSE_CODE");
+        if (obj == null) {
+            g(str, "getResponseCodeFromBundle() got null response code, assuming OK");
+            return 0;
+        }
+        if (obj instanceof Integer) {
+            return ((Integer) obj).intValue();
+        }
+        h(str, "Unexpected type for bundle response code: ".concat(obj.getClass().getName()));
+        return 6;
     }
 
-    public static zvd B(Object[] objArr) {
-        if (objArr.length == 0) {
-            return zvd.w;
+    public static void b(Bundle bundle, String str, String str2, long j) {
+        bundle.putString("playBillingLibraryVersion", str);
+        if (str2 != null) {
+            bundle.putString("playBillingLibraryWrapperVersion", str2);
         }
-        Object[] objArr2 = (Object[]) objArr.clone();
-        int length = objArr2.length;
-        for (int i = 0; i < length; i++) {
-            if (objArr2[i] == null) {
-                u5d.j(nm9.j(i, "at index "));
+        bundle.putLong("billingClientSessionId", j);
+    }
+
+    public static Bundle c(ej0 ej0Var, int i) {
+        Bundle bundle = new Bundle();
+        bundle.putInt("RESPONSE_CODE", ej0Var.a);
+        bundle.putString("DEBUG_MESSAGE", ej0Var.c);
+        bundle.putInt("LOG_REASON", utb.e(i));
+        return bundle;
+    }
+
+    public static Bundle d(String str, String str2, ArrayList arrayList, agd agdVar, long j) {
+        Bundle bundle = new Bundle();
+        b(bundle, str, str2, j);
+        bundle.putBoolean("enablePendingPurchases", true);
+        bundle.putString("SKU_DETAILS_RESPONSE_FORMAT", "PRODUCT_DETAILS");
+        dqd dqdVar = pqd.b;
+        Object[] objArr = {"subs", "inapp"};
+        gcf.a(2, objArr);
+        bundle.putStringArrayList("PRODUCT_TYPES_TO_RETURN_MULTIPLE_OFFERS", new ArrayList<>(pqd.o(2, objArr)));
+        Object[] objArr2 = {"inapp"};
+        gcf.a(1, objArr2);
+        bundle.putStringArrayList("PRODUCT_TYPES_TO_RETURN_RENT_OFFERS", new ArrayList<>(pqd.o(1, objArr2)));
+        bundle.putBoolean("SHOULD_RETURN_UNFETCHED_PRODUCTS", true);
+        ArrayList arrayList2 = new ArrayList();
+        ArrayList<String> arrayList3 = new ArrayList<>();
+        ArrayList arrayList4 = new ArrayList();
+        int size = arrayList.size();
+        for (int i = 0; i < size; i++) {
+            u59 u59Var = (u59) arrayList.get(i);
+            arrayList2.add(null);
+            arrayList4.add(null);
+            if (u59Var.b.equals("first_party")) {
+                h7d.j("Serialized DocId is required for constructing ExtraParams to query ProductDetails for all first party products.");
                 return null;
             }
         }
-        return A(length, objArr2);
-    }
-
-    @Override // java.util.List
-    /* renamed from: C, reason: merged with bridge method [inline-methods] */
-    public final nqd listIterator(int i) {
-        int size = size();
-        if (i >= 0 && i <= size) {
-            return isEmpty() ? n : new nqd(this, i);
+        if (!arrayList3.isEmpty()) {
+            bundle.putStringArrayList("SKU_SERIALIZED_DOCID_LIST", arrayList3);
         }
-        dt3.g(yaf.c(i, size, "index"));
-        return null;
+        return bundle;
     }
 
-    @Override // java.util.List
-    public final void add(int i, Object obj) {
-        throw new UnsupportedOperationException();
-    }
-
-    @Override // java.util.List
-    public final boolean addAll(int i, Collection collection) {
-        throw new UnsupportedOperationException();
-    }
-
-    @Override // java.util.AbstractCollection, java.util.Collection, java.util.List
-    public boolean contains(Object obj) {
-        return indexOf(obj) >= 0;
-    }
-
-    @Override // java.util.Collection, java.util.List
-    public final boolean equals(Object obj) {
-        if (obj == this) {
-            return true;
+    public static ej0 e(String str, Intent intent) {
+        if (intent != null) {
+            h1 a2 = ej0.a();
+            a2.a = a(str, intent.getExtras());
+            a2.c = f(str, intent.getExtras());
+            return a2.a();
         }
-        if (obj instanceof List) {
-            List list = (List) obj;
-            int size = size();
-            if (size == list.size()) {
-                if (list instanceof RandomAccess) {
-                    for (int i = 0; i < size; i++) {
-                        if (vaf.a(get(i), list.get(i))) {
-                        }
-                    }
-                    return true;
-                }
-                nqd listIterator = listIterator(0);
-                Iterator it = list.iterator();
-                while (true) {
-                    if (listIterator.hasNext()) {
-                        if (!it.hasNext() || !vaf.a(listIterator.next(), it.next())) {
-                            break;
-                        }
-                    } else if (!it.hasNext()) {
-                        return true;
-                    }
-                }
-            }
-        }
-        return false;
+        h("BillingHelper", "Got null intent!");
+        h1 a3 = ej0.a();
+        a3.a = 6;
+        a3.c = "An internal error occurred.";
+        return a3.a();
     }
 
-    @Override // java.util.Collection, java.util.List
-    public final int hashCode() {
-        int size = size();
-        int i = 1;
-        for (int i2 = 0; i2 < size; i2++) {
-            i = (i * 31) + get(i2).hashCode();
+    public static String f(String str, Bundle bundle) {
+        if (bundle == null) {
+            h(str, "Unexpected null bundle received!");
+            return "";
         }
-        return i;
-    }
-
-    @Override // java.util.List
-    public int indexOf(Object obj) {
+        Object obj = bundle.get("DEBUG_MESSAGE");
         if (obj == null) {
-            return -1;
+            g(str, "getDebugMessageFromBundle() got null response code, assuming OK");
+            return "";
         }
-        int size = size();
-        for (int i = 0; i < size; i++) {
-            if (obj.equals(get(i))) {
-                return i;
+        if (obj instanceof String) {
+            return (String) obj;
+        }
+        h(str, "Unexpected type for debug message: ".concat(obj.getClass().getName()));
+        return "";
+    }
+
+    public static void g(String str, String str2) {
+        if (Log.isLoggable(str, 2)) {
+            if (str2.isEmpty()) {
+                Log.v(str, str2);
+                return;
+            }
+            int i = 40000;
+            while (!str2.isEmpty() && i > 0) {
+                int min = Math.min(str2.length(), Math.min(4000, i));
+                Log.v(str, str2.substring(0, min));
+                str2 = str2.substring(min);
+                i -= min;
             }
         }
-        return -1;
     }
 
-    @Override // java.util.AbstractCollection, java.util.Collection, java.lang.Iterable, java.util.List
-    public final /* synthetic */ Iterator iterator() {
-        return listIterator(0);
-    }
-
-    @Override // java.util.List
-    public int lastIndexOf(Object obj) {
-        if (obj == null) {
-            return -1;
+    public static void h(String str, String str2) {
+        if (Log.isLoggable(str, 5)) {
+            Log.w(str, str2);
         }
-        for (int size = size() - 1; size >= 0; size--) {
-            if (obj.equals(get(size))) {
-                return size;
+    }
+
+    public static void i(String str, String str2, Throwable th) {
+        try {
+            if (Log.isLoggable(str, 5)) {
+                if (th == null) {
+                    Log.w(str, str2);
+                } else {
+                    Log.w(str, str2, th);
+                }
             }
+        } catch (Throwable unused) {
         }
-        return -1;
     }
 
-    @Override // java.util.List
-    public final /* synthetic */ ListIterator listIterator() {
-        return listIterator(0);
-    }
-
-    @Override // u9d
-    public int p(Object[] objArr) {
-        int size = size();
-        for (int i = 0; i < size; i++) {
-            objArr[i] = get(i);
+    public static Purchase j(String str, String str2) {
+        if (str == null || str2 == null) {
+            g("BillingHelper", "Received a null purchase data.");
+            return null;
         }
-        return size;
-    }
-
-    @Override // java.util.List
-    public final Object remove(int i) {
-        throw new UnsupportedOperationException();
-    }
-
-    @Override // java.util.List, j$.util.List
-    public final /* synthetic */ void replaceAll(UnaryOperator unaryOperator) {
-        List.-CC.$default$replaceAll(this, unaryOperator);
-    }
-
-    @Override // java.util.List
-    public final Object set(int i, Object obj) {
-        throw new UnsupportedOperationException();
-    }
-
-    @Override // java.util.List, j$.util.List
-    public final /* synthetic */ void sort(Comparator comparator) {
-        List.-CC.$default$sort(this, comparator);
-    }
-
-    @Override // u9d
-    public final afc u() {
-        return listIterator(0);
-    }
-
-    public hsd y() {
-        return size() <= 1 ? this : new urd(this);
-    }
-
-    @Override // java.util.List
-    /* renamed from: z, reason: merged with bridge method [inline-methods] */
-    public hsd subList(int i, int i2) {
-        yaf.b(i, i2, size());
-        int i3 = i2 - i;
-        return i3 == size() ? this : i3 == 0 ? zvd.w : new asd(this, i, i3);
+        try {
+            return new Purchase(str, str2);
+        } catch (JSONException e) {
+            h("BillingHelper", "Got JSONException while parsing purchase data: ".concat(e.toString()));
+            return null;
+        }
     }
 }

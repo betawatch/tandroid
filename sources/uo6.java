@@ -1,27 +1,67 @@
 // default package
 
-/* compiled from: r8-map-id-f62e236920763c998eb624a0ee24bec0d616b5d14d253ce5ce80e1d3a8d76c43 */
-/* loaded from: classes.dex */
-public final class uo6 {
-    public long a;
-    public int b;
-    public int c;
-    public Object d;
+import java.util.ArrayList;
+import java.util.Collections;
+import java.util.LinkedHashMap;
+import java.util.Map;
+import java.util.NoSuchElementException;
+import org.telegram.tgnet.ConnectionsManager;
 
-    public final long a() {
-        int i;
-        long j = this.a;
-        if (j == -1 || j == 0) {
-            return -9223372036854775807L;
+/* compiled from: r8-map-id-a1fbd2bd6d1f506293aad2a8b3024b9d8b92e90e827b38a0958e3a1a37fff2c9 */
+/* loaded from: classes.dex */
+public abstract class uo6 {
+    public static Object a(Map map, Object obj) {
+        map.getClass();
+        if (map instanceof mo6) {
+            return ((mo6) map).a();
         }
-        pl7 pl7Var = (pl7) this.d;
-        long j2 = j * pl7Var.g;
-        if (this.b != -1 && (i = this.c) != -1) {
-            j2 -= r5 + i;
+        Object obj2 = map.get(obj);
+        if (obj2 != null || map.containsKey(obj)) {
+            return obj2;
         }
-        if (j2 > 0) {
-            return mhc.Z(pl7Var.d, j2 - 1);
+        throw new NoSuchElementException("Key " + obj + " is missing in the map.");
+    }
+
+    public static int b(int i) {
+        return i < 0 ? i : i < 3 ? i + 1 : i < 1073741824 ? (int) ((i / 0.75f) + 1.0f) : ConnectionsManager.DEFAULT_DATACENTER_ID;
+    }
+
+    public static Map c(q28... q28VarArr) {
+        if (q28VarArr.length <= 0) {
+            return b54.a;
         }
-        return -9223372036854775807L;
+        LinkedHashMap linkedHashMap = new LinkedHashMap(b(q28VarArr.length));
+        d(linkedHashMap, q28VarArr);
+        return linkedHashMap;
+    }
+
+    public static final void d(LinkedHashMap linkedHashMap, q28[] q28VarArr) {
+        for (q28 q28Var : q28VarArr) {
+            linkedHashMap.put(q28Var.a, q28Var.b);
+        }
+    }
+
+    public static Map e(ArrayList arrayList) {
+        int size = arrayList.size();
+        if (size == 0) {
+            return b54.a;
+        }
+        int i = 0;
+        if (size == 1) {
+            q28 q28Var = (q28) arrayList.get(0);
+            q28Var.getClass();
+            Map singletonMap = Collections.singletonMap(q28Var.a, q28Var.b);
+            singletonMap.getClass();
+            return singletonMap;
+        }
+        LinkedHashMap linkedHashMap = new LinkedHashMap(b(arrayList.size()));
+        int size2 = arrayList.size();
+        while (i < size2) {
+            Object obj = arrayList.get(i);
+            i++;
+            q28 q28Var2 = (q28) obj;
+            linkedHashMap.put(q28Var2.a, q28Var2.b);
+        }
+        return linkedHashMap;
     }
 }

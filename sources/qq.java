@@ -1,23 +1,34 @@
 // default package
 
-/* compiled from: r8-map-id-f62e236920763c998eb624a0ee24bec0d616b5d14d253ce5ce80e1d3a8d76c43 */
+import android.graphics.drawable.Drawable;
+import android.widget.ListAdapter;
+
+/* compiled from: r8-map-id-a1fbd2bd6d1f506293aad2a8b3024b9d8b92e90e827b38a0958e3a1a37fff2c9 */
 /* loaded from: classes.dex */
-public final class qq extends xl6 {
-    public final /* synthetic */ rq f;
+public interface qq {
+    boolean a();
 
-    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
-    public qq(rq rqVar) {
-        super(rqVar, (byte) 5);
-        this.f = rqVar;
-    }
+    int b();
 
-    @Override // xl6, pq
-    public final void Z(int i) {
-        super/*android.widget.TextView*/.setLastBaselineToBottomHeight(i);
-    }
+    void c(int i);
 
-    @Override // xl6, pq
-    public final void p0(int i) {
-        super/*android.widget.TextView*/.setFirstBaselineToTopHeight(i);
-    }
+    CharSequence d();
+
+    void dismiss();
+
+    Drawable f();
+
+    void i(CharSequence charSequence);
+
+    void j(Drawable drawable);
+
+    void k(int i);
+
+    void l(int i);
+
+    void m(int i, int i2);
+
+    int n();
+
+    void p(ListAdapter listAdapter);
 }

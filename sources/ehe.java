@@ -1,33 +1,48 @@
 // default package
 
-/* compiled from: r8-map-id-f62e236920763c998eb624a0ee24bec0d616b5d14d253ce5ce80e1d3a8d76c43 */
-/* loaded from: classes.dex */
-public final class ehe extends vhe {
-    public final char[] e;
+import android.accounts.Account;
+import android.os.Parcel;
+import android.os.Parcelable;
+import java.util.Arrays;
 
-    public ehe(yge ygeVar) {
-        super(ygeVar, (Character) null);
-        this.e = new char[512];
-        if (ygeVar.b.length != 16) {
-            af8.d();
-            throw null;
-        }
-        for (int i = 0; i < 256; i++) {
-            char[] cArr = this.e;
-            char[] cArr2 = ygeVar.b;
-            cArr[i] = cArr2[i >>> 4];
-            cArr[i | 256] = cArr2[i & 15];
-        }
+/* compiled from: r8-map-id-a1fbd2bd6d1f506293aad2a8b3024b9d8b92e90e827b38a0958e3a1a37fff2c9 */
+/* loaded from: classes.dex */
+public final class ehe extends c4 {
+    public static final Parcelable.Creator<ehe> CREATOR = new z9e(19);
+    public final n3f[] a;
+    public final String b;
+    public final boolean c;
+    public final Account d;
+
+    public ehe(n3f[] n3fVarArr, String str, boolean z, Account account) {
+        this.a = n3fVarArr;
+        this.b = str;
+        this.c = z;
+        this.d = account;
     }
 
-    @Override // vhe
-    public final void a(StringBuilder sb, byte[] bArr, int i) {
-        yaf.b(0, i, bArr.length);
-        for (int i2 = 0; i2 < i; i2++) {
-            int i3 = bArr[i2] & 255;
-            char[] cArr = this.e;
-            sb.append(cArr[i3]);
-            sb.append(cArr[i3 | 256]);
+    public final boolean equals(Object obj) {
+        if (obj instanceof ehe) {
+            ehe eheVar = (ehe) obj;
+            if (q1f.a(this.b, eheVar.b) && q1f.a(Boolean.valueOf(this.c), Boolean.valueOf(eheVar.c)) && q1f.a(this.d, eheVar.d) && Arrays.equals(this.a, eheVar.a)) {
+                return true;
+            }
         }
+        return false;
+    }
+
+    public final int hashCode() {
+        return Arrays.hashCode(new Object[]{this.b, Boolean.valueOf(this.c), this.d, Integer.valueOf(Arrays.hashCode(this.a))});
+    }
+
+    @Override // android.os.Parcelable
+    public final void writeToParcel(Parcel parcel, int i) {
+        int r = w4f.r(parcel, 20293);
+        w4f.o(parcel, 1, this.a, i);
+        w4f.l(parcel, 2, this.b);
+        w4f.q(parcel, 3, 4);
+        parcel.writeInt(this.c ? 1 : 0);
+        w4f.k(parcel, 4, this.d, i);
+        w4f.s(parcel, r);
     }
 }

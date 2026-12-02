@@ -1,28 +1,36 @@
 // default package
 
-/* compiled from: r8-map-id-f62e236920763c998eb624a0ee24bec0d616b5d14d253ce5ce80e1d3a8d76c43 */
-/* loaded from: classes2.dex */
-public final /* synthetic */ class ei9 implements Runnable {
-    public final /* synthetic */ byte a;
-    public final /* synthetic */ hi9 b;
+import android.content.Context;
+import android.view.View;
+import org.telegram.tgnet.TLObject;
 
-    public /* synthetic */ ei9(hi9 hi9Var, byte b) {
-        this.a = b;
-        this.b = hi9Var;
+/* compiled from: r8-map-id-a1fbd2bd6d1f506293aad2a8b3024b9d8b92e90e827b38a0958e3a1a37fff2c9 */
+/* loaded from: classes2.dex */
+public final class ei9 extends a8 {
+    public final int W;
+    public long a0;
+    public ci9 b0;
+
+    public ei9(int i, stb stbVar, Context context) {
+        super(0, stbVar, context, false, false);
+        this.W = i;
+        setPadding(ol.M(18.0f), 0, ol.M(18.0f), 0);
+        c(xtb.E8, xtb.F8);
+        setIconColor(-1);
+        this.c.setTranslationX(ol.M(2.0f));
+        this.c.setScaleX(1.2f);
+        this.c.setScaleY(1.2f);
+        a(2);
+        setBackground(null);
+        this.c.addOnAttachStateChangeListener(new ed(this, (byte) 15));
     }
 
-    @Override // java.lang.Runnable
-    public final void run() {
-        byte b = this.a;
-        hi9 hi9Var = this.b;
-        switch (b) {
-            case 0:
-                hi9Var.T0();
-                break;
-            default:
-                hi9Var.Z1.O(true);
-                gl.e3(new ei9(hi9Var, (byte) 0), 150L);
-                break;
+    @Override // a8, android.widget.FrameLayout, android.view.View
+    public final void onMeasure(int i, int i2) {
+        int size = View.MeasureSpec.getSize(i);
+        if (View.MeasureSpec.getMode(i) == Integer.MIN_VALUE) {
+            size = ol.M(250.0f);
         }
+        super.onMeasure(View.MeasureSpec.makeMeasureSpec(size, TLObject.FLAG_30), i2);
     }
 }

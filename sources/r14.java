@@ -1,69 +1,23 @@
 // default package
 
-import android.view.MotionEvent;
-import org.telegram.tgnet.TLRPC;
+import android.content.Context;
 
-/* compiled from: r8-map-id-f62e236920763c998eb624a0ee24bec0d616b5d14d253ce5ce80e1d3a8d76c43 */
+/* compiled from: r8-map-id-a1fbd2bd6d1f506293aad2a8b3024b9d8b92e90e827b38a0958e3a1a37fff2c9 */
 /* loaded from: classes2.dex */
-public final class r14 extends fbc {
-    public final /* synthetic */ w34 b;
+public final class r14 extends f44 {
+    public final /* synthetic */ r44 I;
 
-    public r14(w34 w34Var) {
-        this.b = w34Var;
+    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
+    public r14(r44 r44Var, Context context) {
+        super(r44Var, context, 1);
+        this.I = r44Var;
     }
 
-    @Override // fbc
-    public final boolean a() {
-        return this.b.u1.b();
-    }
-
-    @Override // fbc
-    public final String[] b() {
-        return this.b.X0;
-    }
-
-    @Override // fbc
-    public final boolean c() {
-        return this.b.u1.c();
-    }
-
-    @Override // fbc
-    public final boolean d(yac yacVar, MotionEvent motionEvent) {
-        vx2 e = vx2.e();
-        w34 w34Var = this.b;
-        w34Var.getMeasuredHeight();
-        return e.h(motionEvent, yacVar, w34Var.h2, w34Var.a2);
-    }
-
-    @Override // fbc
-    public final boolean e(yac yacVar, l89 l89Var, MotionEvent motionEvent) {
-        vx2 e = vx2.e();
-        w34 w34Var = this.b;
-        w34Var.getMeasuredHeight();
-        return e.i(motionEvent, yacVar, l89Var, w34Var.h2, w34Var.a2);
-    }
-
-    @Override // fbc
-    public final void f(int i, Object obj, TLRPC.Document document, boolean z) {
-        this.b.u1.x(null, document, null, obj, null, z, i);
-    }
-
-    @Override // fbc
-    public final void g(TLRPC.StickerSetCovered stickerSetCovered, boolean z) {
-        w34 w34Var = this.b;
-        w34Var.u1.q(stickerSetCovered);
-        if (z) {
-            w34Var.Y(true);
+    @Override // android.view.View
+    public final void setTranslationY(float f) {
+        if (f != getTranslationY()) {
+            super.setTranslationY(f);
+            this.I.K.invalidate();
         }
-    }
-
-    @Override // fbc
-    public final void h(TLRPC.StickerSetCovered stickerSetCovered) {
-        this.b.u1.i(stickerSetCovered);
-    }
-
-    @Override // fbc
-    public final void i(String[] strArr) {
-        this.b.X0 = strArr;
     }
 }

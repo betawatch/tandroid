@@ -1,219 +1,110 @@
 // default package
 
-import android.graphics.drawable.ColorDrawable;
-import android.text.TextUtils;
+import android.content.Context;
+import android.graphics.Canvas;
+import android.graphics.Paint;
 import android.view.View;
-import java.util.ArrayList;
-import org.telegram.messenger.beta.R;
-import org.telegram.tgnet.TLRPC;
-import org.telegram.tgnet.tl.TL_stories;
+import android.widget.FrameLayout;
+import android.widget.ImageView;
+import android.widget.TextView;
+import java.util.HashSet;
+import org.telegram.tgnet.TLObject;
 
-/* compiled from: r8-map-id-f62e236920763c998eb624a0ee24bec0d616b5d14d253ce5ce80e1d3a8d76c43 */
-/* loaded from: classes3.dex */
-public final class h8a implements kb9 {
-    public final /* synthetic */ ohb a;
-    public final /* synthetic */ v8a b;
+/* compiled from: r8-map-id-a1fbd2bd6d1f506293aad2a8b3024b9d8b92e90e827b38a0958e3a1a37fff2c9 */
+/* loaded from: classes2.dex */
+public class h8a extends FrameLayout implements ptb {
+    public int a;
+    public final stb b;
+    public final ImageView c;
+    public final TextView d;
+    public Runnable e;
+    public final de0 f;
+    public final Paint h;
 
-    public h8a(v8a v8aVar, ohb ohbVar) {
-        this.b = v8aVar;
-        this.a = ohbVar;
+    public h8a(Context context, stb stbVar) {
+        super(context);
+        this.h = new Paint(1);
+        this.b = stbVar;
+        TextView textView = new TextView(context);
+        this.d = textView;
+        op8.v(textView, 1, 20.0f);
+        textView.setGravity(pf6.a0 ? 5 : 3);
+        int i = xtb.j5;
+        vub.X(textView, i, stbVar);
+        boolean z = pf6.a0;
+        addView(textView, tye.d(-1, -2.0f, 23, z ? 16.0f : 53.0f, 0.0f, z ? 53.0f : 16.0f, 0.0f));
+        ImageView imageView = new ImageView(context);
+        this.c = imageView;
+        de0 de0Var = new de0(false);
+        this.f = de0Var;
+        imageView.setImageDrawable(de0Var);
+        int v0 = xtb.v0(i, stbVar);
+        this.a = v0;
+        de0Var.a(v0);
+        de0Var.b(xtb.v0(i, stbVar));
+        de0Var.k = 220.0f;
+        addView(imageView, tye.d(24, 24.0f, (pf6.a0 ? 5 : 3) | 16, 16.0f, 0.0f, 16.0f, 0.0f));
+        imageView.setOnClickListener(new xs8(this, (byte) 21));
     }
 
-    @Override // kb9
-    public final boolean c(int i, View view) {
-        final TL_stories.StoryView storyView;
-        final fg7 s1;
-        final TLRPC.User X1;
-        boolean z;
-        TLRPC.InputStickerSet c;
-        v8a v8aVar = this.b;
-        d73 d73Var = v8aVar.s;
-        int i2 = v8aVar.w;
-        if (!(view instanceof v79)) {
-            return false;
-        }
-        final v79 v79Var = (v79) view;
-        ohb ohbVar = this.a;
-        if (ohbVar.w == null || (storyView = ((o8a) v8aVar.x.c.get(i)).b) == null || (X1 = (s1 = fg7.s1(i2)).X1(Long.valueOf(storyView.user_id))) == null) {
-            return false;
-        }
-        boolean z2 = s1.x0.indexOfKey(X1.id) >= 0;
-        boolean z3 = X1.contact || pw2.r(i2).g0.get(Long.valueOf(X1.id)) != null;
-        boolean b = v8aVar.b(storyView);
-        boolean M = s1.O1().M(storyView);
-        boolean D = rgc.D(X1);
-        String str = TextUtils.isEmpty(X1.first_name) ? TextUtils.isEmpty(X1.last_name) ? "" : X1.last_name : X1.first_name;
-        int indexOf = str.indexOf(" ");
-        if (indexOf > 2) {
-            str = str.substring(0, indexOf);
-        }
-        if (D) {
-            return false;
-        }
-        hx5 I = hx5.I(ohbVar.w, d73Var, view);
-        I.i = (byte) 3;
-        I.j = true;
-        I.Z(new ColorDrawable(etb.v0(etb.h5, d73Var)));
-        I.s = (short) 133;
-        boolean z4 = (!b || M || z2 || D) ? false : true;
-        final byte b2 = 0;
-        final String str2 = str;
-        I.l(R.drawable.msg_stories_myhide, ue6.a0(null, null, 2131744303, str), new Runnable(this) { // from class: f8a
-            public final /* synthetic */ h8a b;
+    @Override // android.view.ViewGroup, android.view.View
+    public final void dispatchDraw(Canvas canvas) {
+        super.dispatchDraw(canvas);
+        int v0 = xtb.v0(xtb.d7, this.b);
+        Paint paint = this.h;
+        paint.setColor(v0);
+        canvas.drawRect(0.0f, getHeight() - ol.f1(), getWidth(), getHeight(), paint);
+    }
 
-            {
-                this.b = this;
-            }
+    public int getHeaderHeight() {
+        return ol.M(56.0f);
+    }
 
-            @Override // java.lang.Runnable
-            public final void run() {
-                byte b3 = b2;
-                TL_stories.StoryView storyView2 = storyView;
-                v79 v79Var2 = v79Var;
-                String str3 = str2;
-                TLRPC.User user = X1;
-                fg7 fg7Var = s1;
-                h8a h8aVar = this.b;
-                switch (b3) {
-                    case 0:
-                        fg7Var.O1().m0(user.id, true, true);
-                        v8a v8aVar2 = h8aVar.b;
-                        new p31(v8aVar2, v8aVar2.s).Q(R.raw.ic_ban, 36, ue6.a0(null, null, 2131744304, str3)).j();
-                        v79Var2.a(true, v8aVar2.b(storyView2) ? 1.0f : 0.5f);
-                        break;
-                    default:
-                        fg7Var.O1().m0(user.id, false, true);
-                        v8a v8aVar3 = h8aVar.b;
-                        new p31(v8aVar3, v8aVar3.s).Q(R.raw.contact_check, 36, ue6.a0(null, null, 2131744102, str3)).j();
-                        v79Var2.a(true, v8aVar3.b(storyView2) ? 1.0f : 0.5f);
-                        break;
+    @Override // android.widget.FrameLayout, android.view.View
+    public final void onMeasure(int i, int i2) {
+        super.onMeasure(View.MeasureSpec.makeMeasureSpec(View.MeasureSpec.getSize(i), TLObject.FLAG_30), View.MeasureSpec.makeMeasureSpec(getHeaderHeight(), TLObject.FLAG_30));
+    }
+
+    public void setBackImage(int i) {
+        this.c.setImageResource(i);
+    }
+
+    public void setCloseImageVisible(boolean z) {
+        this.c.setVisibility(z ? 0 : 8);
+        boolean z2 = pf6.a0;
+        this.d.setLayoutParams(tye.d(-1, -2.0f, 23, (z2 || !z) ? 22.0f : 53.0f, 0.0f, (z2 && z) ? 53.0f : 22.0f, 0.0f));
+    }
+
+    public void setOnCloseClickListener(Runnable runnable) {
+        this.e = runnable;
+    }
+
+    public void setText(CharSequence charSequence) {
+        this.d.setText(charSequence);
+    }
+
+    @Override // ptb
+    public final void updateColors() {
+        de0 de0Var = this.f;
+        if (de0Var != null) {
+            try {
+                int v0 = xtb.v0(xtb.j5, this.b);
+                if (v0 != this.a) {
+                    this.a = v0;
+                    de0Var.a(v0);
+                    de0Var.b(v0);
+                    ImageView imageView = this.c;
+                    if (imageView != null) {
+                        imageView.invalidate();
+                    }
                 }
+            } catch (Exception e) {
+                ve4.g(e, true);
             }
-        }, z4);
-        I.H();
-        I.u();
-        final byte b3 = 1;
-        I.l(R.drawable.msg_menu_stories, ue6.a0(null, null, 2131744103, str2), new Runnable(this) { // from class: f8a
-            public final /* synthetic */ h8a b;
-
-            {
-                this.b = this;
-            }
-
-            @Override // java.lang.Runnable
-            public final void run() {
-                byte b32 = b3;
-                TL_stories.StoryView storyView2 = storyView;
-                v79 v79Var2 = v79Var;
-                String str3 = str2;
-                TLRPC.User user = X1;
-                fg7 fg7Var = s1;
-                h8a h8aVar = this.b;
-                switch (b32) {
-                    case 0:
-                        fg7Var.O1().m0(user.id, true, true);
-                        v8a v8aVar2 = h8aVar.b;
-                        new p31(v8aVar2, v8aVar2.s).Q(R.raw.ic_ban, 36, ue6.a0(null, null, 2131744304, str3)).j();
-                        v79Var2.a(true, v8aVar2.b(storyView2) ? 1.0f : 0.5f);
-                        break;
-                    default:
-                        fg7Var.O1().m0(user.id, false, true);
-                        v8a v8aVar3 = h8aVar.b;
-                        new p31(v8aVar3, v8aVar3.s).Q(R.raw.contact_check, 36, ue6.a0(null, null, 2131744102, str3)).j();
-                        v79Var2.a(true, v8aVar3.b(storyView2) ? 1.0f : 0.5f);
-                        break;
-                }
-            }
-        }, (!M || z2 || D) ? false : true);
-        I.H();
-        I.u();
-        final byte b4 = 0;
-        I.m(R.drawable.msg_user_remove, new Runnable(this) { // from class: g8a
-            public final /* synthetic */ h8a b;
-
-            {
-                this.b = this;
-            }
-
-            @Override // java.lang.Runnable
-            public final void run() {
-                byte b5 = b4;
-                TL_stories.StoryView storyView2 = storyView;
-                v79 v79Var2 = v79Var;
-                TLRPC.User user = X1;
-                fg7 fg7Var = s1;
-                h8a h8aVar = this.b;
-                switch (b5) {
-                    case 0:
-                        fg7Var.u(user.id);
-                        v8a v8aVar2 = h8aVar.b;
-                        new p31(v8aVar2, v8aVar2.s).e(true).j();
-                        v79Var2.a(true, v8aVar2.b(storyView2) ? 1.0f : 0.5f);
-                        break;
-                    default:
-                        fg7Var.O1().m0(user.id, false, true);
-                        fg7Var.t5(null, user.id);
-                        v8a v8aVar3 = h8aVar.b;
-                        new p31(v8aVar3, v8aVar3.s).e(false).j();
-                        v79Var2.a(true, v8aVar3.b(storyView2) ? 1.0f : 0.5f);
-                        break;
-                }
-            }
-        }, ue6.M0(2131753677, null), (z3 || z2 || D) ? false : true, true);
-        final byte b5 = 1;
-        I.l(R.drawable.msg_block, ue6.M0(2131743553, null), new Runnable(this) { // from class: g8a
-            public final /* synthetic */ h8a b;
-
-            {
-                this.b = this;
-            }
-
-            @Override // java.lang.Runnable
-            public final void run() {
-                byte b52 = b5;
-                TL_stories.StoryView storyView2 = storyView;
-                v79 v79Var2 = v79Var;
-                TLRPC.User user = X1;
-                fg7 fg7Var = s1;
-                h8a h8aVar = this.b;
-                switch (b52) {
-                    case 0:
-                        fg7Var.u(user.id);
-                        v8a v8aVar2 = h8aVar.b;
-                        new p31(v8aVar2, v8aVar2.s).e(true).j();
-                        v79Var2.a(true, v8aVar2.b(storyView2) ? 1.0f : 0.5f);
-                        break;
-                    default:
-                        fg7Var.O1().m0(user.id, false, true);
-                        fg7Var.t5(null, user.id);
-                        v8a v8aVar3 = h8aVar.b;
-                        new p31(v8aVar3, v8aVar3.s).e(false).j();
-                        v79Var2.a(true, v8aVar3.b(storyView2) ? 1.0f : 0.5f);
-                        break;
-                }
-            }
-        }, (z3 || !z2 || D) ? false : true);
-        I.m(R.drawable.msg_user_remove, new jt7(this, X1, str2, v79Var, storyView, (byte) 20), ue6.M0(2131744328, null), z3 && !D, true);
-        TLRPC.Reaction reaction = storyView.reaction;
-        if (!(reaction instanceof TLRPC.TL_reactionCustomEmoji) || (c = vl.g(i2).c(((TLRPC.TL_reactionCustomEmoji) reaction).document_id)) == null) {
-            z = false;
-        } else {
-            I.k();
-            ArrayList arrayList = new ArrayList();
-            arrayList.add(c);
-            u67 u67Var = new u67(v8aVar.w, 3, d73Var, v8aVar.getContext(), arrayList);
-            u67Var.setOnClickListener(new zy4(this, arrayList, I, (byte) 21));
-            I.q(u67Var);
-            z = true;
         }
-        if (I.A() <= 0 && !z) {
-            return false;
-        }
-        I.c0();
-        try {
-            v8aVar.performHapticFeedback(0, 1);
-        } catch (Exception unused) {
-        }
-        return true;
+    }
+
+    @Override // ptb
+    public final void addColorKeys(HashSet hashSet) {
     }
 }

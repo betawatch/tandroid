@@ -1,33 +1,27 @@
 // default package
 
-/* compiled from: r8-map-id-f62e236920763c998eb624a0ee24bec0d616b5d14d253ce5ce80e1d3a8d76c43 */
-/* loaded from: classes.dex */
-public final class fgd extends mq2 {
-    public final /* synthetic */ byte f;
-    public final /* synthetic */ oq2 h;
+import android.graphics.PointF;
+import android.os.Parcel;
+import android.os.Parcelable;
 
-    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
-    public /* synthetic */ fgd(oq2 oq2Var, byte b) {
-        super(oq2Var, (byte) 0);
-        this.f = b;
-        this.h = oq2Var;
+/* compiled from: r8-map-id-a1fbd2bd6d1f506293aad2a8b3024b9d8b92e90e827b38a0958e3a1a37fff2c9 */
+/* loaded from: classes.dex */
+public final class fgd extends c4 {
+    public static final Parcelable.Creator<fgd> CREATOR = new srd((byte) 4);
+    public final PointF[] a;
+    public final int b;
+
+    public fgd(PointF[] pointFArr, int i) {
+        this.a = pointFArr;
+        this.b = i;
     }
 
-    @Override // mq2
-    public final Object b(int i) {
-        byte b = this.f;
-        oq2 oq2Var = this.h;
-        switch (b) {
-            case 0:
-                Object[] objArr = oq2Var.d;
-                objArr.getClass();
-                return objArr[i];
-            case 1:
-                return new whd(oq2Var, i);
-            default:
-                Object[] objArr2 = oq2Var.e;
-                objArr2.getClass();
-                return objArr2[i];
-        }
+    @Override // android.os.Parcelable
+    public final void writeToParcel(Parcel parcel, int i) {
+        int r = w4f.r(parcel, 20293);
+        w4f.o(parcel, 2, this.a, i);
+        w4f.q(parcel, 3, 4);
+        parcel.writeInt(this.b);
+        w4f.s(parcel, r);
     }
 }

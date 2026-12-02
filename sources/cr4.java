@@ -1,21 +1,93 @@
 // default package
 
-import android.os.Bundle;
+import java.util.List;
 
-/* compiled from: r8-map-id-f62e236920763c998eb624a0ee24bec0d616b5d14d253ce5ce80e1d3a8d76c43 */
+/* compiled from: r8-map-id-a1fbd2bd6d1f506293aad2a8b3024b9d8b92e90e827b38a0958e3a1a37fff2c9 */
 /* loaded from: classes.dex */
 public final class cr4 {
-    public final /* synthetic */ fr4 a;
+    public int A;
+    public int B;
+    public int C;
+    public int D;
+    public float E;
+    public int F;
+    public boolean G;
+    public float H;
+    public byte[] I;
+    public int J;
+    public sn2 K;
+    public int L;
+    public int M;
+    public int N;
+    public int O;
+    public int P;
+    public int Q;
+    public int R;
+    public int S;
+    public int T;
+    public int U;
+    public int V;
+    public int W;
+    public String a;
+    public String b;
+    public js5 c;
+    public String d;
+    public int e;
+    public int f;
+    public float g;
+    public int h;
+    public int i;
+    public int j;
+    public String k;
+    public ak7 l;
+    public String m;
+    public boolean n;
+    public long o;
+    public String p;
+    public int q;
+    public String r;
+    public String s;
+    public int t;
+    public int u;
+    public List v;
+    public it3 w;
+    public long x;
+    public boolean y;
+    public int z;
 
-    public cr4(fr4 fr4Var) {
-        this.a = fr4Var;
+    public cr4() {
+        hs5 hs5Var = js5.b;
+        this.c = te9.e;
+        this.g = -1.0f;
+        this.i = -1;
+        this.j = -1;
+        this.t = -1;
+        this.u = -1;
+        this.x = Long.MAX_VALUE;
+        this.z = -1;
+        this.A = -1;
+        this.B = -1;
+        this.C = -1;
+        this.D = -1;
+        this.E = -1.0f;
+        this.H = 1.0f;
+        this.J = -1;
+        this.L = -1;
+        this.M = -1;
+        this.N = -1;
+        this.O = -1;
+        this.P = -1;
+        this.S = -1;
+        this.T = 1;
+        this.U = -1;
+        this.V = -1;
+        this.W = 0;
+        this.h = 0;
+        this.n = false;
     }
 
-    public final void a() {
-        fr4 fr4Var = this.a;
-        fr4Var.h0.f();
-        fnd.b(fr4Var);
-        Bundle bundle = fr4Var.b;
-        fr4Var.h0.g(bundle != null ? bundle.getBundle("registryState") : null);
+    public final void a(float f) {
+        w2f.f(f == -1.0f || f > 0.0f);
+        this.E = f;
     }
 }

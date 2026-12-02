@@ -1,215 +1,54 @@
 // default package
 
-import android.animation.Animator;
-import android.animation.AnimatorListenerAdapter;
-import android.animation.AnimatorSet;
-import android.view.TextureView;
-import android.view.WindowManager;
-import org.telegram.messenger.voip.OrientationHelper;
-import org.telegram.ui.Components.UndoView;
+import android.app.Activity;
+import android.graphics.Canvas;
+import android.graphics.Paint;
+import android.graphics.RectF;
+import android.widget.FrameLayout;
+import android.widget.LinearLayout;
 
-/* compiled from: r8-map-id-f62e236920763c998eb624a0ee24bec0d616b5d14d253ce5ce80e1d3a8d76c43 */
+/* compiled from: r8-map-id-a1fbd2bd6d1f506293aad2a8b3024b9d8b92e90e827b38a0958e3a1a37fff2c9 */
 /* loaded from: classes3.dex */
-public final class reb extends AnimatorListenerAdapter {
-    public final /* synthetic */ byte a;
-    public final /* synthetic */ Object b;
+public final class reb extends LinearLayout {
+    public final RectF a;
+    public final RectF b;
+    public final RectF c;
+    public final Paint d;
+    public final /* synthetic */ seb e;
 
-    public /* synthetic */ reb(Object obj, byte b) {
-        this.a = b;
-        this.b = obj;
+    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
+    public reb(seb sebVar, Activity activity) {
+        super(activity);
+        this.e = sebVar;
+        this.a = new RectF();
+        this.b = new RectF();
+        this.c = new RectF();
+        this.d = new Paint(1);
     }
 
-    @Override // android.animation.AnimatorListenerAdapter, android.animation.Animator.AnimatorListener
-    public final void onAnimationEnd(Animator animator) {
-        switch (this.a) {
-            case 0:
-                seb sebVar = (seb) this.b;
-                sebVar.setTranslationY(0.0f);
-                sebVar.d = null;
-                break;
-            case 1:
-                ((kjb) this.b).e = false;
-                break;
-            case 2:
-                ((urb) this.b).setVisibility(4);
-                break;
-            case 3:
-                uvb uvbVar = ((jvb) this.b).a;
-                if (!uvbVar.r1.b()) {
-                    uvbVar.T1.setVisibility(8);
-                    break;
-                }
-                break;
-            case 4:
-                super.onAnimationEnd(animator);
-                cn3 cn3Var = (cn3) ((fb) this.b).b;
-                ((wvb) cn3Var.b).getTransitionParams().e();
-                ((wvb) cn3Var.b).getTransitionParams().h = false;
-                ((wvb) cn3Var.b).getTransitionParams().L1 = 1.0f;
-                break;
-            case 5:
-                ((r2c) this.b).setVisibility(8);
-                break;
-            case 6:
-                super.onAnimationEnd(animator);
-                ((b3c) this.b).d = null;
-                break;
-            case 7:
-                super.onAnimationEnd(animator);
-                ((w4c) this.b).setScrollEnabled(true);
-                break;
-            case 8:
-                un4 un4Var = ((l6c) this.b).f;
-                un4Var.setScaleX(1.0f);
-                un4Var.setScaleY(1.0f);
-                un4Var.invalidate();
-                break;
-            case 9:
-                p6c p6cVar = (p6c) this.b;
-                p6cVar.M = 1.0f;
-                p6cVar.h.invalidate();
-                break;
-            case 10:
-                ((q7c) this.b).P = null;
-                break;
-            case 11:
-                ((ibc) this.b).M = null;
-                break;
-            case 12:
-                ucc uccVar = ((tcc) this.b).d;
-                if (animator.equals(uccVar.L)) {
-                    uccVar.L = null;
-                    break;
-                }
-                break;
-            case 13:
-                UndoView undoView = (UndoView) this.b;
-                undoView.setVisibility(4);
-                undoView.setScaleX(1.0f);
-                undoView.setScaleY(1.0f);
-                undoView.setAlpha(1.0f);
-                break;
-            case 14:
-                pfc pfcVar = (pfc) this.b;
-                if (pfcVar.a.getTag() == null) {
-                    pfcVar.a.setVisibility(4);
-                    break;
-                }
-                break;
-            case 15:
-                super.onAnimationEnd(animator);
-                bhc bhcVar = (bhc) this.b;
-                bhcVar.b = 0.0f;
-                bhcVar.setTranslationY(0.0f);
-                bhcVar.a = null;
-                break;
-            case 16:
-                ihc ihcVar = (ihc) this.b;
-                ihcVar.d = null;
-                ihcVar.a = null;
-                ihcVar.b = false;
-                ihcVar.f.c.setAllowDrawCursor(true);
-                break;
-            case 17:
-                flc flcVar = (flc) ((lm2) this.b).b;
-                flcVar.G = true;
-                flcVar.invalidate();
-                break;
-            case 18:
-                aoc aocVar = (aoc) this.b;
-                aocVar.K = false;
-                aocVar.setEnabled(true);
-                znc zncVar = aocVar.E;
-                if (zncVar != null) {
-                    zncVar.a(1.0f);
-                }
-                aocVar.invalidate();
-                break;
-            case 19:
-                roc rocVar = (roc) this.b;
-                rocVar.i = false;
-                rocVar.l.setAlpha(35);
-                rocVar.k.setAlpha(or7.m1);
-                rocVar.j.setAlpha(35);
-                rocVar.c();
-                break;
-            case 20:
-                cpc cpcVar = ((apc) this.b).c;
-                cpcVar.P = false;
-                cpcVar.requestLayout();
-                break;
-            case 21:
-                prc prcVar = (prc) this.b;
-                prcVar.O = 0.0f;
-                prcVar.P = 0.0f;
-                orc orcVar = prcVar.d;
-                orcVar.setScaleX(prcVar.U);
-                orcVar.setScaleY(prcVar.U);
-                TextureView textureView = prcVar.e;
-                if (textureView != null) {
-                    textureView.setScaleX(prcVar.V);
-                    textureView.setScaleY(prcVar.V);
-                }
-                prcVar.setTranslationY(0.0f);
-                prcVar.setTranslationX(0.0f);
-                prcVar.a0 = prcVar.W;
-                prcVar.c0 = null;
-                break;
-            case 22:
-                src srcVar = (src) this.b;
-                srcVar.R = srcVar.Q ? 1.0f : 0.0f;
-                srcVar.a(srcVar.S, srcVar.T);
-                break;
-            case 23:
-                ((yrc) this.b).c.e();
-                gl.L3(((yrc) this.b).a);
-                if (((yrc) this.b).getParent() != null) {
-                    WindowManager windowManager = (WindowManager) ((yrc) this.b).a.getSystemService("window");
-                    ((yrc) this.b).setVisibility(8);
-                    try {
-                        windowManager.removeView((yrc) this.b);
-                    } catch (Exception unused) {
-                    }
-                    OrientationHelper.cameraRotationDisabled = false;
-                    break;
-                }
-                break;
-            case 24:
-                esc escVar = (esc) this.b;
-                AnimatorSet animatorSet = escVar.R;
-                escVar.K = false;
-                escVar.U.e = false;
-                if (escVar.V && animatorSet != null) {
-                    animatorSet.cancel();
-                    animatorSet.start();
-                }
-                escVar.c();
-                break;
-            case 25:
-                ((msc) this.b).e.setVisibility(8);
-                break;
-            case 26:
-                ((iuc) this.b).f();
-                break;
-            case 27:
-                dwc dwcVar = (dwc) this.b;
-                if (dwcVar.S0 == animator) {
-                    dwcVar.S0 = null;
-                    break;
-                }
-                break;
-            case 28:
-                bwc bwcVar = (bwc) this.b;
-                bwcVar.n = false;
-                bwcVar.r = null;
-                bwcVar.c.setLayerType(0, null);
-                break;
-            default:
-                jwc jwcVar = (jwc) this.b;
-                jwcVar.O = 0.0f;
-                jwcVar.P = 0.0f;
-                jwcVar.c0 = null;
-                break;
-        }
+    public final void a(RectF rectF, int i) {
+        seb sebVar = this.e;
+        FrameLayout frameLayout = i <= -1 ? sebVar.b : i >= 1 ? sebVar.f : sebVar.d;
+        rectF.set(frameLayout.getLeft(), frameLayout.getBottom() - ol.M(30.0f), frameLayout.getRight(), frameLayout.getBottom());
+    }
+
+    @Override // android.view.ViewGroup, android.view.View
+    public final void dispatchDraw(Canvas canvas) {
+        seb sebVar = this.e;
+        int floor = (int) Math.floor(sebVar.r);
+        RectF rectF = this.a;
+        a(rectF, floor);
+        int ceil = (int) Math.ceil(sebVar.r);
+        RectF rectF2 = this.b;
+        a(rectF2, ceil);
+        float f = sebVar.r;
+        float floor2 = f - ((float) Math.floor(f));
+        RectF rectF3 = this.c;
+        ol.W1(floor2, rectF, rectF2, rectF3);
+        int p1 = xtb.p1(0.15f, lo2.f(sebVar.n, -1, -16777216));
+        Paint paint = this.d;
+        paint.setColor(p1);
+        canvas.drawRoundRect(rectF3, rectF3.height() / 2.0f, rectF3.height() / 2.0f, paint);
+        super.dispatchDraw(canvas);
     }
 }

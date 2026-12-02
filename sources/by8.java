@@ -1,31 +1,65 @@
 // default package
 
-/* compiled from: r8-map-id-f62e236920763c998eb624a0ee24bec0d616b5d14d253ce5ce80e1d3a8d76c43 */
+import android.content.Context;
+import java.util.ArrayList;
+import org.telegram.tgnet.tl.TL_stories;
+import org.telegram.ui.ActionBar.e;
+
+/* compiled from: r8-map-id-a1fbd2bd6d1f506293aad2a8b3024b9d8b92e90e827b38a0958e3a1a37fff2c9 */
 /* loaded from: classes2.dex */
-public final /* synthetic */ class by8 implements y94, phc {
-    public final /* synthetic */ cla a;
+public final class by8 implements ih3 {
+    public final /* synthetic */ e a;
+    public final /* synthetic */ Context b;
+    public final /* synthetic */ ww8 c;
 
-    public /* synthetic */ by8(cla claVar) {
-        this.a = claVar;
+    public by8(ww8 ww8Var, e eVar, Context context) {
+        this.c = ww8Var;
+        this.a = eVar;
+        this.b = context;
     }
 
-    @Override // phc
-    public final Object g(Integer num, Object obj) {
-        cla claVar = this.a;
-        claVar.i();
-        if (num.intValue() != -1) {
-            return Boolean.FALSE;
+    @Override // ih3
+    public final void k(mh3 mh3Var) {
+        e eVar = this.a;
+        if (eVar.getMessagesController().O1().J(mh3Var.getDialogId())) {
+            eVar.getOrCreateStoryViewer().getClass();
+            eVar.getOrCreateStoryViewer().H(eVar.getContext(), mh3Var.getDialogId(), new fcb(this.c));
         }
-        claVar.h(new cy8(claVar, (byte) 1), null);
-        return Boolean.TRUE;
     }
 
-    @Override // y94
-    public final void v(int i, float f, float f2, z94 z94Var) {
-        this.a.l();
+    @Override // ih3
+    public final boolean l() {
+        return true;
     }
 
-    @Override // y94
-    public final void D(float f, int i) {
+    @Override // ih3
+    public final void r() {
+        e eVar = this.a;
+        xbb O1 = eVar.getMessagesController().O1();
+        ArrayList arrayList = O1.h;
+        if (arrayList.isEmpty()) {
+            return;
+        }
+        boolean z = O1.D(0, uh3.n(((TL_stories.PeerStories) arrayList.get(0)).peer)) != 0;
+        ArrayList arrayList2 = new ArrayList();
+        for (int i = 0; i < arrayList.size(); i++) {
+            long n = uh3.n(((TL_stories.PeerStories) arrayList.get(i)).peer);
+            if (!z || O1.D(0, n) != 0) {
+                arrayList2.add(Long.valueOf(n));
+            }
+        }
+        eVar.getOrCreateStoryViewer().K(this.b, null, arrayList2, 0, null, null, new fcb(this.c), false);
+    }
+
+    @Override // ih3
+    public final void o(mh3 mh3Var) {
+    }
+
+    @Override // ih3
+    public final void u(mh3 mh3Var) {
+    }
+
+    @Override // ih3
+    public final void v(mh3 mh3Var) {
     }
 }

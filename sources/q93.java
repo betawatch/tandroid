@@ -1,179 +1,169 @@
 // default package
 
-import java.io.Serializable;
+import org.telegram.tgnet.TLObject;
 
-/* compiled from: r8-map-id-f62e236920763c998eb624a0ee24bec0d616b5d14d253ce5ce80e1d3a8d76c43 */
+/* compiled from: r8-map-id-a1fbd2bd6d1f506293aad2a8b3024b9d8b92e90e827b38a0958e3a1a37fff2c9 */
 /* loaded from: classes.dex */
-public final class q93 extends blb implements st4 {
-    public final /* synthetic */ byte a = 0;
-    public byte b;
-    public final /* synthetic */ u93 c;
-    public Object d;
-    public final /* synthetic */ Object e;
-    public final /* synthetic */ Object f;
+public final class q93 {
+    public final /* synthetic */ xn7 a;
+    public final /* synthetic */ wd9 b;
+    public final /* synthetic */ zd9 c;
+    public final /* synthetic */ na3 d;
 
-    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
-    public q93(jd9 jd9Var, u93 u93Var, hd9 hd9Var, dy2 dy2Var) {
-        super(1, dy2Var);
-        this.e = jd9Var;
-        this.c = u93Var;
-        this.f = hd9Var;
+    public q93(xn7 xn7Var, wd9 wd9Var, zd9 zd9Var, na3 na3Var) {
+        this.a = xn7Var;
+        this.b = wd9Var;
+        this.c = zd9Var;
+        this.d = na3Var;
     }
 
-    @Override // ag0
-    public final dy2 create(dy2 dy2Var) {
-        byte b = this.a;
-        Object obj = this.f;
-        Object obj2 = this.e;
-        u93 u93Var = this.c;
-        switch (b) {
-            case 0:
-                return new q93((jd9) obj2, u93Var, (hd9) obj, dy2Var);
-            default:
-                return new q93(u93Var, (qy2) obj2, (gu4) obj, dy2Var);
-        }
-    }
-
-    @Override // st4
-    public final Object invoke(Object obj) {
-        byte b = this.a;
-        lec lecVar = lec.a;
-        dy2 dy2Var = (dy2) obj;
-        switch (b) {
-        }
-        return ((q93) create(dy2Var)).invokeSuspend(lecVar);
-    }
-
-    /* JADX WARN: Removed duplicated region for block: B:17:0x005a  */
-    /* JADX WARN: Removed duplicated region for block: B:20:0x0064  */
-    /* JADX WARN: Removed duplicated region for block: B:27:0x0078  */
-    /* JADX WARN: Removed duplicated region for block: B:28:0x005f  */
-    @Override // ag0
+    /* JADX WARN: Code restructure failed: missing block: B:50:0x0084, code lost:
+    
+        if (r10.d(r0) != r6) goto L50;
+     */
+    /* JADX WARN: Multi-variable type inference failed */
+    /* JADX WARN: Removed duplicated region for block: B:30:0x00a9 A[Catch: all -> 0x00c9, TRY_LEAVE, TryCatch #2 {all -> 0x00c9, blocks: (B:27:0x004b, B:28:0x00a1, B:30:0x00a9), top: B:26:0x004b }] */
+    /* JADX WARN: Removed duplicated region for block: B:35:0x00be  */
+    /* JADX WARN: Removed duplicated region for block: B:42:0x008a A[Catch: all -> 0x00d4, TRY_LEAVE, TryCatch #0 {all -> 0x00d4, blocks: (B:40:0x0086, B:42:0x008a, B:45:0x00cc, B:46:0x00d3), top: B:39:0x0086 }] */
+    /* JADX WARN: Removed duplicated region for block: B:45:0x00cc A[Catch: all -> 0x00d4, TRY_ENTER, TryCatch #0 {all -> 0x00d4, blocks: (B:40:0x0086, B:42:0x008a, B:45:0x00cc, B:46:0x00d3), top: B:39:0x0086 }] */
+    /* JADX WARN: Removed duplicated region for block: B:49:0x0067  */
+    /* JADX WARN: Removed duplicated region for block: B:8:0x0024  */
+    /* JADX WARN: Type inference failed for: r4v3, types: [xn7] */
     /*
         Code decompiled incorrectly, please refer to instructions dump.
     */
-    public final Object invokeSuspend(Object obj) {
-        jd9 jd9Var;
-        hd9 hd9Var;
-        q73 q73Var;
-        Object obj2;
-        byte b = this.a;
-        Object obj3 = this.f;
-        Object obj4 = this.e;
-        zy2 zy2Var = zy2.a;
-        u93 u93Var = this.c;
-        switch (b) {
-            case 0:
-                hd9 hd9Var2 = (hd9) obj3;
-                jd9 jd9Var2 = (jd9) obj4;
-                byte b2 = this.b;
-                try {
-                } catch (dz2 unused) {
-                    Object obj5 = jd9Var2.a;
-                    this.d = hd9Var2;
-                    this.b = (byte) 3;
-                    obj = u93Var.i(obj5, true, this);
-                    if (obj == zy2Var) {
-                        return zy2Var;
-                    }
-                }
-                if (b2 == 0) {
-                    m3f.b(obj);
-                    this.d = jd9Var2;
-                    this.b = (byte) 1;
-                    obj = ((bf4) u93Var.j.getValue()).a(new d93(3, (dy2) null), this);
-                    if (obj == zy2Var) {
-                        return zy2Var;
-                    }
-                    jd9Var = jd9Var2;
-                } else {
-                    if (b2 != 1) {
-                        if (b2 == 2) {
-                            hd9Var = (hd9) ((Serializable) this.d);
-                            m3f.b(obj);
-                            hd9Var.a = ((Number) obj).intValue();
-                            return lec.a;
-                        }
-                        if (b2 != 3) {
-                            rmb.g("call to 'resume' before 'invoke' with coroutine");
-                            return null;
-                        }
-                        hd9Var2 = (hd9) ((Serializable) this.d);
-                        m3f.b(obj);
-                        hd9Var2.a = ((Number) obj).intValue();
-                        return lec.a;
-                    }
-                    jd9Var = (jd9) ((Serializable) this.d);
-                    m3f.b(obj);
-                }
-                jd9Var.a = obj;
-                nu5 c = u93Var.c();
-                this.d = hd9Var2;
-                this.b = (byte) 2;
-                obj = c.b(this);
-                if (obj == zy2Var) {
-                    return zy2Var;
-                }
-                hd9Var = hd9Var2;
-                hd9Var.a = ((Number) obj).intValue();
-                return lec.a;
-            default:
-                byte b3 = this.b;
-                if (b3 == 0) {
-                    m3f.b(obj);
-                    this.b = (byte) 1;
-                    obj = u93Var.h(true, this);
-                    if (obj == zy2Var) {
-                        return zy2Var;
-                    }
-                } else {
-                    if (b3 != 1) {
-                        if (b3 != 2) {
-                            if (b3 != 3) {
-                                rmb.g("call to 'resume' before 'invoke' with coroutine");
-                                return null;
+    public final Object a(x83 x83Var, xy2 xy2Var) {
+        p93 p93Var;
+        int i;
+        wd9 wd9Var;
+        zd9 zd9Var;
+        na3 na3Var;
+        zn7 zn7Var;
+        av4 av4Var;
+        xn7 xn7Var;
+        xn7 xn7Var2;
+        zd9 zd9Var2;
+        Object obj;
+        try {
+            if (xy2Var instanceof p93) {
+                p93Var = (p93) xy2Var;
+                int i2 = p93Var.n;
+                if ((i2 & TLObject.FLAG_31) != 0) {
+                    p93Var.n = i2 - TLObject.FLAG_31;
+                    Object obj2 = p93Var.f;
+                    i = p93Var.n;
+                    sz2 sz2Var = sz2.a;
+                    if (i != 0) {
+                        k4f.b(obj2);
+                        p93Var.a = x83Var;
+                        xn7 xn7Var3 = this.a;
+                        p93Var.b = xn7Var3;
+                        wd9Var = this.b;
+                        p93Var.c = wd9Var;
+                        zd9Var = this.c;
+                        p93Var.d = zd9Var;
+                        na3Var = this.d;
+                        p93Var.e = na3Var;
+                        p93Var.n = 1;
+                        zn7Var = (zn7) xn7Var3;
+                        av4Var = x83Var;
+                    } else {
+                        if (i != 1) {
+                            if (i != 2) {
+                                if (i != 3) {
+                                    knb.g("call to 'resume' before 'invoke' with coroutine");
+                                    return null;
+                                }
+                                obj = p93Var.c;
+                                zd9Var2 = (zd9) p93Var.b;
+                                xn7Var = (xn7) p93Var.a;
+                                try {
+                                    k4f.b(obj2);
+                                    zd9Var2.a = obj;
+                                    Object obj3 = zd9Var2.a;
+                                    ((zn7) xn7Var).f(null);
+                                    return obj3;
+                                } catch (Throwable th) {
+                                    th = th;
+                                    ((zn7) xn7Var).f(null);
+                                    throw th;
+                                }
                             }
-                            Object obj6 = this.d;
-                            m3f.b(obj);
-                            return obj6;
-                        }
-                        q73Var = (q73) this.d;
-                        m3f.b(obj);
-                        obj2 = q73Var.b;
-                        if ((obj2 == null ? obj2.hashCode() : 0) == q73Var.c) {
-                            rmb.g("Data in DataStore was mutated but DataStore is only compatible with Immutable types.");
-                            return null;
-                        }
-                        if (!uu5.a(q73Var.b, obj)) {
-                            this.d = obj;
-                            this.b = (byte) 3;
-                            if (u93Var.i(obj, true, this) == zy2Var) {
-                                return zy2Var;
+                            na3Var = (na3) p93Var.c;
+                            zd9Var2 = (zd9) p93Var.b;
+                            xn7Var2 = (xn7) p93Var.a;
+                            try {
+                                k4f.b(obj2);
+                                if (!pv5.a(obj2, zd9Var2.a)) {
+                                    xn7Var = xn7Var2;
+                                    Object obj32 = zd9Var2.a;
+                                    ((zn7) xn7Var).f(null);
+                                    return obj32;
+                                }
+                                p93Var.a = xn7Var2;
+                                p93Var.b = zd9Var2;
+                                p93Var.c = obj2;
+                                p93Var.n = 3;
+                                if (na3Var.i(obj2, false, p93Var) != sz2Var) {
+                                    obj = obj2;
+                                    xn7Var = xn7Var2;
+                                    zd9Var2.a = obj;
+                                    Object obj322 = zd9Var2.a;
+                                    ((zn7) xn7Var).f(null);
+                                    return obj322;
+                                }
+                                return sz2Var;
+                            } catch (Throwable th2) {
+                                th = th2;
+                                xn7Var = xn7Var2;
+                                ((zn7) xn7Var).f(null);
+                                throw th;
                             }
                         }
-                        return obj;
+                        na3Var = p93Var.e;
+                        zd9 zd9Var3 = p93Var.d;
+                        wd9Var = (wd9) p93Var.c;
+                        ?? r4 = (xn7) p93Var.b;
+                        av4 av4Var2 = (av4) p93Var.a;
+                        k4f.b(obj2);
+                        zd9Var = zd9Var3;
+                        av4Var = av4Var2;
+                        zn7Var = r4;
                     }
-                    m3f.b(obj);
+                    if (!wd9Var.a) {
+                        throw new IllegalStateException("InitializerApi.updateData should not be called after initialization is complete.");
+                    }
+                    Object obj4 = zd9Var.a;
+                    p93Var.a = zn7Var;
+                    p93Var.b = zd9Var;
+                    p93Var.c = na3Var;
+                    p93Var.d = null;
+                    p93Var.e = null;
+                    p93Var.n = 2;
+                    Object invoke = av4Var.invoke(obj4, p93Var);
+                    if (invoke != sz2Var) {
+                        xn7Var2 = zn7Var;
+                        obj2 = invoke;
+                        zd9Var2 = zd9Var;
+                        if (!pv5.a(obj2, zd9Var2.a)) {
+                        }
+                    }
+                    return sz2Var;
                 }
-                q73Var = (q73) obj;
-                wi1 wi1Var = new wi1((gu4) obj3, q73Var, null, (byte) 4);
-                this.d = q73Var;
-                this.b = (byte) 2;
-                obj = k0e.c((qy2) obj4, wi1Var, this);
-                if (obj == zy2Var) {
-                    return zy2Var;
-                }
-                obj2 = q73Var.b;
-                if ((obj2 == null ? obj2.hashCode() : 0) == q73Var.c) {
-                }
+            }
+            if (!wd9Var.a) {
+            }
+        } catch (Throwable th3) {
+            th = th3;
+            xn7Var = zn7Var;
+            ((zn7) xn7Var).f(null);
+            throw th;
         }
-    }
-
-    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
-    public q93(u93 u93Var, qy2 qy2Var, gu4 gu4Var, dy2 dy2Var) {
-        super(1, dy2Var);
-        this.c = u93Var;
-        this.e = qy2Var;
-        this.f = gu4Var;
+        p93Var = new p93(this, xy2Var);
+        Object obj22 = p93Var.f;
+        i = p93Var.n;
+        sz2 sz2Var2 = sz2.a;
+        if (i != 0) {
+        }
     }
 }

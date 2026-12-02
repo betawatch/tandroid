@@ -1,38 +1,47 @@
 // default package
 
-import java.util.ArrayList;
+import android.content.Context;
+import android.graphics.Typeface;
+import org.telegram.ui.Components.EditTextBoldCursor;
 
-/* compiled from: r8-map-id-f62e236920763c998eb624a0ee24bec0d616b5d14d253ce5ce80e1d3a8d76c43 */
-/* loaded from: classes3.dex */
-public final /* synthetic */ class hz7 implements Runnable {
-    public final /* synthetic */ byte a;
-    public final /* synthetic */ jz7 b;
+/* compiled from: r8-map-id-a1fbd2bd6d1f506293aad2a8b3024b9d8b92e90e827b38a0958e3a1a37fff2c9 */
+/* loaded from: classes2.dex */
+public final class hz7 extends iz7 {
+    public final l7 M;
 
-    public /* synthetic */ hz7(jz7 jz7Var, byte b) {
-        this.a = b;
-        this.b = jz7Var;
+    public hz7(Context context) {
+        super(context, null);
+        l7 l7Var = new l7((byte) 5, context, this);
+        this.M = l7Var;
+        l7Var.setTextSize(1, 18.0f);
+        vub.X(l7Var, xtb.G6, null);
+        vub.D(l7Var, xtb.H6, null);
+        l7Var.setBackground(null);
+        l7Var.setSingleLine(true);
+        l7Var.setInputType(1);
+        l7Var.setTypeface(Typeface.DEFAULT);
+        vub.l(l7Var, 30, xtb.l6, null);
+        l7Var.setCursorWidth(1.5f);
+        l7Var.setPadding(ol.M(15.0f), 0, ol.M(15.0f), 0);
+        e(l7Var);
+        addView(l7Var, tye.e(-1, -2, 16));
     }
 
-    @Override // java.lang.Runnable
-    public final void run() {
-        byte b = this.a;
-        jz7 jz7Var = this.b;
-        switch (b) {
-            case 0:
-                jz7Var.invalidate();
-                jz7Var.b();
-                break;
-            default:
-                ArrayList arrayList = jz7Var.e;
-                int size = arrayList.size();
-                int i = 0;
-                while (i < size) {
-                    Object obj = arrayList.get(i);
-                    i++;
-                    ((t69) obj).x(true);
-                }
-                arrayList.clear();
-                break;
+    public EditTextBoldCursor getEditText() {
+        return this.M;
+    }
+
+    public void setHint(String str) {
+        setText(str);
+    }
+
+    @Override // iz7, ptb
+    public final void updateColors() {
+        super.updateColors();
+        try {
+            invalidate();
+        } catch (Exception e) {
+            ve4.g(e, true);
         }
     }
 }

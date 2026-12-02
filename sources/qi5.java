@@ -1,6 +1,57 @@
 // default package
 
-/* compiled from: r8-map-id-f62e236920763c998eb624a0ee24bec0d616b5d14d253ce5ce80e1d3a8d76c43 */
-/* loaded from: classes.dex */
-public interface qi5 {
+import android.app.Activity;
+import android.graphics.PorterDuff;
+import android.widget.FrameLayout;
+import android.widget.ImageView;
+import android.widget.TextView;
+import java.util.ArrayList;
+import org.telegram.messenger.beta.R;
+
+/* compiled from: r8-map-id-a1fbd2bd6d1f506293aad2a8b3024b9d8b92e90e827b38a0958e3a1a37fff2c9 */
+/* loaded from: classes2.dex */
+public final class qi5 extends FrameLayout {
+    public final int a;
+    public final stb b;
+    public ArrayList c;
+    public final FrameLayout d;
+    public final qfc e;
+    public final lfc f;
+    public qic h;
+
+    public qi5(int i, stb stbVar, Activity activity) {
+        super(activity);
+        this.a = i;
+        this.b = stbVar;
+        qfc qfcVar = new qfc(activity, i, 0, false, new zw4((Object) this, (byte) 11), new pi5(this), new pi5(this), stbVar);
+        this.e = qfcVar;
+        qfcVar.setClipToPadding(false);
+        lfc lfcVar = (lfc) qfcVar.getAdapter();
+        this.f = lfcVar;
+        lfcVar.r = false;
+        addView(qfcVar, -1, -1);
+        FrameLayout frameLayout = new FrameLayout(activity);
+        this.d = frameLayout;
+        ImageView imageView = new ImageView(activity);
+        int i2 = xtb.m6;
+        vub.s(imageView, i2, stbVar, PorterDuff.Mode.MULTIPLY);
+        imageView.setScaleType(ImageView.ScaleType.CENTER);
+        imageView.setImageResource(R.drawable.large_hashtags);
+        frameLayout.addView(imageView, tye.e(56, 56, 49));
+        TextView textView = new TextView(activity);
+        vub.X(textView, i2, stbVar);
+        textView.setText(pf6.M0(2131749099, null));
+        textView.setGravity(17);
+        frameLayout.addView(textView, tye.d(-2, -2.0f, 81, 0.0f, 56.0f, 0.0f, 0.0f));
+        addView(frameLayout, tye.e(210, -2, 17));
+        qfcVar.setEmptyView(frameLayout);
+    }
+
+    public void setOnHashtagClickListener(qic qicVar) {
+        this.h = qicVar;
+    }
+
+    public void setOnScrollListener(fd9 fd9Var) {
+        this.e.j(fd9Var);
+    }
 }

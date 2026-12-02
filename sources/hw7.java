@@ -1,7 +1,82 @@
 // default package
 
-/* compiled from: r8-map-id-f62e236920763c998eb624a0ee24bec0d616b5d14d253ce5ce80e1d3a8d76c43 */
+import java.io.EOFException;
+
+/* compiled from: r8-map-id-a1fbd2bd6d1f506293aad2a8b3024b9d8b92e90e827b38a0958e3a1a37fff2c9 */
 /* loaded from: classes.dex */
-public interface hw7 {
-    void onClick();
+public final class hw7 {
+    public final iw7 a = new iw7();
+    public final d38 b = new d38(0, new byte[65025]);
+    public int c = -1;
+    public int d;
+    public boolean e;
+
+    public final int a(int i) {
+        int i2;
+        int i3 = 0;
+        this.d = 0;
+        do {
+            int i4 = this.d;
+            int i5 = i + i4;
+            iw7 iw7Var = this.a;
+            if (i5 >= iw7Var.c) {
+                break;
+            }
+            int[] iArr = iw7Var.f;
+            this.d = i4 + 1;
+            i2 = iArr[i5];
+            i3 += i2;
+        } while (i2 == 255);
+        return i3;
+    }
+
+    public final boolean b(bd3 bd3Var) {
+        int i;
+        w2f.p(bd3Var != null);
+        boolean z = this.e;
+        d38 d38Var = this.b;
+        if (z) {
+            this.e = false;
+            d38Var.K(0);
+        }
+        while (!this.e) {
+            int i2 = this.c;
+            iw7 iw7Var = this.a;
+            if (i2 < 0) {
+                if (iw7Var.b(bd3Var, -1L) && iw7Var.a(bd3Var, true)) {
+                    int i3 = iw7Var.d;
+                    if ((iw7Var.a & 1) == 1 && d38Var.c == 0) {
+                        i3 += a(0);
+                        i = this.d;
+                    } else {
+                        i = 0;
+                    }
+                    try {
+                        bd3Var.l(i3, false);
+                        this.c = i;
+                        i2 = i;
+                    } catch (EOFException unused) {
+                        return false;
+                    }
+                }
+                return false;
+            }
+            int a = a(i2);
+            int i4 = this.c + this.d;
+            if (a > 0) {
+                d38Var.c(d38Var.c + a);
+                try {
+                    bd3Var.c(d38Var.a, d38Var.c, a, false);
+                    d38Var.M(d38Var.c + a);
+                    this.e = iw7Var.f[i4 + (-1)] != 255;
+                } catch (EOFException unused2) {
+                }
+            }
+            if (i4 == iw7Var.c) {
+                i4 = -1;
+            }
+            this.c = i4;
+        }
+        return true;
+    }
 }

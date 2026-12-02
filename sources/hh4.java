@@ -1,22 +1,34 @@
 // default package
 
-import android.content.Context;
 import org.telegram.tgnet.tl.TL_chatlists;
-import org.telegram.ui.ActionBar.e;
 
-/* compiled from: r8-map-id-f62e236920763c998eb624a0ee24bec0d616b5d14d253ce5ce80e1d3a8d76c43 */
+/* compiled from: r8-map-id-a1fbd2bd6d1f506293aad2a8b3024b9d8b92e90e827b38a0958e3a1a37fff2c9 */
 /* loaded from: classes2.dex */
-public final class hh4 extends fh4 {
-    public final /* synthetic */ ih4 F;
+public final /* synthetic */ class hh4 implements qic {
+    public final /* synthetic */ byte a;
+    public final /* synthetic */ hi4 b;
 
-    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
-    public hh4(ih4 ih4Var, Context context, e eVar, int i, int i2) {
-        super(context, eVar, i, i2);
-        this.F = ih4Var;
+    public /* synthetic */ hh4(hi4 hi4Var, byte b) {
+        this.a = b;
+        this.b = hi4Var;
     }
 
-    @Override // fh4
-    public final void b(TL_chatlists.TL_exportedChatlistInvite tL_exportedChatlistInvite) {
-        this.F.e.r0(tL_exportedChatlistInvite);
+    @Override // qic
+    public final void a(Object obj) {
+        byte b = this.a;
+        hi4 hi4Var = this.b;
+        switch (b) {
+            case 0:
+                hi4Var.finishFragment();
+                break;
+            case 1:
+            case 3:
+                hi4Var.s0((TL_chatlists.TL_exportedChatlistInvite) obj);
+                break;
+            case 2:
+            default:
+                hi4Var.r0((TL_chatlists.TL_exportedChatlistInvite) obj);
+                break;
+        }
     }
 }

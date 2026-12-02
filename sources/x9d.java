@@ -1,162 +1,148 @@
 // default package
 
-import j$.util.List;
-import java.util.Collection;
-import java.util.Comparator;
-import java.util.Iterator;
-import java.util.List;
-import java.util.ListIterator;
-import java.util.RandomAccess;
-import java.util.function.UnaryOperator;
+import android.content.ComponentName;
+import android.content.Context;
+import android.content.Intent;
+import android.content.ServiceConnection;
+import android.os.IBinder;
+import android.util.Log;
+import com.google.android.gms.tasks.Task;
+import java.util.ArrayDeque;
+import java.util.concurrent.ScheduledThreadPoolExecutor;
+import java.util.concurrent.TimeUnit;
 
-/* compiled from: r8-map-id-f62e236920763c998eb624a0ee24bec0d616b5d14d253ce5ce80e1d3a8d76c43 */
+/* compiled from: r8-map-id-a1fbd2bd6d1f506293aad2a8b3024b9d8b92e90e827b38a0958e3a1a37fff2c9 */
 /* loaded from: classes.dex */
-public abstract class x9d extends u9d implements List, RandomAccess, j$.util.List {
-    public static final v9d n = new v9d(y9d.s, 0);
+public final class x9d implements ServiceConnection {
+    public final Context a;
+    public final Intent b;
+    public final ScheduledThreadPoolExecutor c;
+    public final ArrayDeque d;
+    public v9d e;
+    public boolean f;
 
-    @Override // java.util.List
-    public final void add(int i, Object obj) {
-        throw new UnsupportedOperationException();
+    public x9d(Context context) {
+        ScheduledThreadPoolExecutor scheduledThreadPoolExecutor = new ScheduledThreadPoolExecutor(1, new iv7("Firebase-FirebaseInstanceIdServiceConnection"));
+        scheduledThreadPoolExecutor.setKeepAliveTime(40L, TimeUnit.SECONDS);
+        scheduledThreadPoolExecutor.allowCoreThreadTimeOut(true);
+        this.d = new ArrayDeque();
+        this.f = false;
+        Context applicationContext = context.getApplicationContext();
+        this.a = applicationContext;
+        this.b = new Intent("com.google.firebase.MESSAGING_EVENT").setPackage(applicationContext.getPackageName());
+        this.c = scheduledThreadPoolExecutor;
     }
 
-    @Override // java.util.List
-    public final boolean addAll(int i, Collection collection) {
-        throw new UnsupportedOperationException();
-    }
-
-    @Override // java.util.AbstractCollection, java.util.Collection, java.util.List
-    public final boolean contains(Object obj) {
-        return indexOf(obj) >= 0;
-    }
-
-    @Override // java.util.Collection, java.util.List
-    public final boolean equals(Object obj) {
-        Object next;
-        Object next2;
-        int i;
-        if (obj == this) {
-            return true;
+    public final synchronized void a() {
+        if (Log.isLoggable("FirebaseMessaging", 3)) {
+            Log.d("FirebaseMessaging", "flush queue called");
         }
-        if (obj instanceof List) {
-            List list = (List) obj;
-            int size = size();
-            if (size == list.size()) {
-                if (list instanceof RandomAccess) {
-                    for (0; i < size; i + 1) {
-                        Object obj2 = get(i);
-                        Object obj3 = list.get(i);
-                        i = (obj2 == obj3 || (obj2 != null && obj2.equals(obj3))) ? i + 1 : 0;
-                    }
-                    return true;
-                }
-                v9d listIterator = listIterator(0);
-                Iterator it = list.iterator();
+        while (!this.d.isEmpty()) {
+            if (Log.isLoggable("FirebaseMessaging", 3)) {
+                Log.d("FirebaseMessaging", "found intent to be delivered");
+            }
+            v9d v9dVar = this.e;
+            if (v9dVar == null || !v9dVar.isBinderAlive()) {
+                c();
+                return;
+            }
+            if (Log.isLoggable("FirebaseMessaging", 3)) {
+                Log.d("FirebaseMessaging", "binder is alive, sending the intent.");
+            }
+            this.e.a((w9d) this.d.poll());
+        }
+    }
+
+    public final synchronized Task b(Intent intent) {
+        w9d w9dVar;
+        if (Log.isLoggable("FirebaseMessaging", 3)) {
+            Log.d("FirebaseMessaging", "new intent queued in the bind-strategy delivery");
+        }
+        w9dVar = new w9d(intent);
+        ScheduledThreadPoolExecutor scheduledThreadPoolExecutor = this.c;
+        w9dVar.b.getTask().addOnCompleteListener(scheduledThreadPoolExecutor, new ezb(scheduledThreadPoolExecutor.schedule(new a7d(w9dVar, (byte) 2), 20L, TimeUnit.SECONDS), (byte) 26));
+        this.d.add(w9dVar);
+        a();
+        return w9dVar.b.getTask();
+    }
+
+    /* JADX WARN: Removed duplicated region for block: B:17:0x0058 A[LOOP:0: B:15:0x0050->B:17:0x0058, LOOP_END] */
+    /* JADX WARN: Removed duplicated region for block: B:18:0x0065 A[SYNTHETIC] */
+    /*
+        Code decompiled incorrectly, please refer to instructions dump.
+    */
+    public final void c() {
+        x9d x9dVar;
+        ArrayDeque arrayDeque;
+        uu2 H;
+        Context context;
+        if (Log.isLoggable("FirebaseMessaging", 3)) {
+            StringBuilder sb = new StringBuilder("binder is dead. start connection? ");
+            sb.append(!this.f);
+            Log.d("FirebaseMessaging", sb.toString());
+        }
+        if (this.f) {
+            return;
+        }
+        this.f = true;
+        try {
+            H = uu2.H();
+            context = this.a;
+            x9dVar = this;
+            try {
+            } catch (SecurityException e) {
+                e = e;
+                Log.e("FirebaseMessaging", "Exception while binding the service", e);
+                x9dVar.f = false;
                 while (true) {
-                    if (listIterator.hasNext()) {
-                        if (!it.hasNext() || ((next = listIterator.next()) != (next2 = it.next()) && (next == null || !next.equals(next2)))) {
-                            break;
-                        }
-                    } else if (!it.hasNext()) {
-                        return true;
+                    arrayDeque = x9dVar.d;
+                    if (!arrayDeque.isEmpty()) {
                     }
+                    ((w9d) arrayDeque.poll()).b.trySetResult(null);
                 }
             }
+        } catch (SecurityException e2) {
+            e = e2;
+            x9dVar = this;
         }
-        return false;
-    }
-
-    @Override // u9d
-    public int h(Object[] objArr) {
-        int size = size();
-        for (int i = 0; i < size; i++) {
-            objArr[i] = get(i);
+        if (H.N(context, context.getClass().getName(), this.b, x9dVar, 65)) {
+            return;
         }
-        return size;
-    }
-
-    @Override // java.util.Collection, java.util.List
-    public final int hashCode() {
-        int size = size();
-        int i = 1;
-        for (int i2 = 0; i2 < size; i2++) {
-            i = (i * 31) + get(i2).hashCode();
-        }
-        return i;
-    }
-
-    @Override // java.util.List
-    public final int indexOf(Object obj) {
-        if (obj == null) {
-            return -1;
-        }
-        int size = size();
-        for (int i = 0; i < size; i++) {
-            if (obj.equals(get(i))) {
-                return i;
+        Log.e("FirebaseMessaging", "binding to the service failed");
+        x9dVar.f = false;
+        while (true) {
+            arrayDeque = x9dVar.d;
+            if (!arrayDeque.isEmpty()) {
+                return;
+            } else {
+                ((w9d) arrayDeque.poll()).b.trySetResult(null);
             }
         }
-        return -1;
     }
 
-    @Override // java.util.AbstractCollection, java.util.Collection, java.lang.Iterable, java.util.List
-    public final /* synthetic */ Iterator iterator() {
-        return listIterator(0);
-    }
-
-    @Override // java.util.List
-    public final int lastIndexOf(Object obj) {
-        if (obj == null) {
-            return -1;
+    @Override // android.content.ServiceConnection
+    public final synchronized void onServiceConnected(ComponentName componentName, IBinder iBinder) {
+        if (Log.isLoggable("FirebaseMessaging", 3)) {
+            Log.d("FirebaseMessaging", "onServiceConnected: " + componentName);
         }
-        for (int size = size() - 1; size >= 0; size--) {
-            if (obj.equals(get(size))) {
-                return size;
-            }
+        this.f = false;
+        if (iBinder instanceof v9d) {
+            this.e = (v9d) iBinder;
+            a();
+            return;
         }
-        return -1;
-    }
-
-    @Override // java.util.List
-    public final /* synthetic */ ListIterator listIterator() {
-        return listIterator(0);
-    }
-
-    @Override // java.util.List
-    public final Object remove(int i) {
-        throw new UnsupportedOperationException();
-    }
-
-    @Override // java.util.List, j$.util.List
-    public final /* synthetic */ void replaceAll(UnaryOperator unaryOperator) {
-        List.-CC.$default$replaceAll(this, unaryOperator);
-    }
-
-    @Override // java.util.List
-    public final Object set(int i, Object obj) {
-        throw new UnsupportedOperationException();
-    }
-
-    @Override // java.util.List, j$.util.List
-    public final /* synthetic */ void sort(Comparator comparator) {
-        List.-CC.$default$sort(this, comparator);
-    }
-
-    @Override // java.util.List
-    /* renamed from: y */
-    public x9d subList(int i, int i2) {
-        h9f.b(i, i2, size());
-        int i3 = i2 - i;
-        return i3 == size() ? this : i3 == 0 ? y9d.s : new w9d(this, i, i3);
-    }
-
-    @Override // java.util.List
-    /* renamed from: z, reason: merged with bridge method [inline-methods] */
-    public final v9d listIterator(int i) {
-        int size = size();
-        if (i >= 0 && i <= size) {
-            return isEmpty() ? n : new v9d(this, i);
+        Log.e("FirebaseMessaging", "Invalid service connection: " + iBinder);
+        ArrayDeque arrayDeque = this.d;
+        while (!arrayDeque.isEmpty()) {
+            ((w9d) arrayDeque.poll()).b.trySetResult(null);
         }
-        dt3.g(h9f.c(i, size, "index"));
-        return null;
+    }
+
+    @Override // android.content.ServiceConnection
+    public final void onServiceDisconnected(ComponentName componentName) {
+        if (Log.isLoggable("FirebaseMessaging", 3)) {
+            Log.d("FirebaseMessaging", "onServiceDisconnected: " + componentName);
+        }
+        a();
     }
 }

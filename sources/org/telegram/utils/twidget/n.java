@@ -9,9 +9,9 @@ import android.os.SystemClock;
 import android.util.Log;
 import java.nio.charset.StandardCharsets;
 
-/* compiled from: r8-map-id-f62e236920763c998eb624a0ee24bec0d616b5d14d253ce5ce80e1d3a8d76c43 */
+/* compiled from: r8-map-id-a1fbd2bd6d1f506293aad2a8b3024b9d8b92e90e827b38a0958e3a1a37fff2c9 */
 /* loaded from: classes3.dex */
-public final class n extends Binder implements jo5 {
+public final class n extends Binder implements ep5 {
     public static final /* synthetic */ int b = 0;
     public final /* synthetic */ WidgetEngineService a;
 
@@ -20,52 +20,52 @@ public final class n extends Binder implements jo5 {
         attachInterface(this, "org.telegram.utils.twidget.IWidgetEngine");
     }
 
-    @Override // jo5
+    @Override // ep5
     public final void A(long j, boolean z) {
         WidgetSandboxNative.visible(j, z);
     }
 
-    @Override // jo5
+    @Override // ep5
     public final void D(long j, float f) {
         WidgetSandboxNative.width(j, f);
     }
 
-    @Override // jo5
-    public final long G(byte[] bArr, byte[] bArr2, float f, float f2, int i, byte[] bArr3, byte[] bArr4, byte[] bArr5, byte[] bArr6, boolean z, lo5 lo5Var) {
+    @Override // ep5
+    public final long G(byte[] bArr, byte[] bArr2, float f, float f2, int i, byte[] bArr3, byte[] bArr4, byte[] bArr5, byte[] bArr6, boolean z, gp5 gp5Var) {
         if (WidgetEngineService.e) {
-            rmb.g("Widget engine: no seccomp filter on this device");
+            knb.g("Widget engine: no seccomp filter on this device");
             return 0L;
         }
         SystemClock.uptimeMillis();
-        String f3 = WidgetEngineService.f(new lyb(this.a.getAssets(), (byte) 22));
+        String f3 = WidgetEngineService.f(new ezb(this.a.getAssets(), (byte) 22));
         SystemClock.uptimeMillis();
-        long create = WidgetSandboxNative.create(f3.getBytes(StandardCharsets.UTF_8), bArr, bArr2, f, f2, i, bArr3, bArr4, bArr5, bArr6, z, new WidgetEngineBackend(lo5Var, f2));
-        Object obj = dod.a;
+        long create = WidgetSandboxNative.create(f3.getBytes(StandardCharsets.UTF_8), bArr, bArr2, f, f2, i, bArr3, bArr4, bArr5, bArr6, z, new WidgetEngineBackend(gp5Var, f2));
+        Object obj = dpd.a;
         synchronized (obj) {
-            dod.b++;
+            dpd.b++;
             obj.notifyAll();
         }
         return create;
     }
 
-    @Override // jo5
+    @Override // ep5
     public final void H(long j) {
         WidgetSandboxNative.repaint(j);
     }
 
-    @Override // jo5
+    @Override // ep5
     public final void K(long j, int i, float f, float f2, int i2) {
         WidgetSandboxNative.hover(j, i, f, f2, i2);
     }
 
-    @Override // jo5
+    @Override // ep5
     public final void L() {
         if (WidgetEngineService.e) {
             return;
         }
         SystemClock.uptimeMillis();
         try {
-            String f = WidgetEngineService.f(new lyb(this.a.getAssets(), (byte) 22));
+            String f = WidgetEngineService.f(new ezb(this.a.getAssets(), (byte) 22));
             SystemClock.uptimeMillis();
             WidgetEngineBackend.warmFonts(this.a.getResources().getDisplayMetrics().density);
             SystemClock.uptimeMillis();
@@ -75,17 +75,17 @@ public final class n extends Binder implements jo5 {
         }
     }
 
-    @Override // jo5
+    @Override // ep5
     public final void M(long j, byte[] bArr) {
         WidgetSandboxNative.safeArea(j, bArr);
     }
 
-    @Override // jo5
+    @Override // ep5
     public final void k(long j, float f, boolean z, boolean z2, boolean z3) {
         WidgetSandboxNative.tick(j, f, z, z2, z3);
     }
 
-    @Override // jo5
+    @Override // ep5
     public final void l(long j, long j2, int i, byte[] bArr) {
         WidgetSandboxNative.answerRequest(j, j2, i, bArr);
     }
@@ -93,7 +93,7 @@ public final class n extends Binder implements jo5 {
     @Override // android.os.Binder
     public final boolean onTransact(int i, Parcel parcel, Parcel parcel2, int i2) {
         Parcel parcel3;
-        lo5 lo5Var;
+        gp5 gp5Var;
         boolean z;
         boolean z2;
         if (i < 1 || i > 16777215) {
@@ -123,18 +123,18 @@ public final class n extends Binder implements jo5 {
                 }
                 IBinder readStrongBinder = parcel.readStrongBinder();
                 if (readStrongBinder == null) {
-                    lo5Var = null;
+                    gp5Var = null;
                 } else {
                     IInterface queryLocalInterface = readStrongBinder.queryLocalInterface("org.telegram.utils.twidget.IWidgetEngineCallback");
-                    if (queryLocalInterface == null || !(queryLocalInterface instanceof lo5)) {
-                        ko5 ko5Var = new ko5();
-                        ko5Var.a = readStrongBinder;
-                        lo5Var = ko5Var;
+                    if (queryLocalInterface == null || !(queryLocalInterface instanceof gp5)) {
+                        fp5 fp5Var = new fp5();
+                        fp5Var.a = readStrongBinder;
+                        gp5Var = fp5Var;
                     } else {
-                        lo5Var = (lo5) queryLocalInterface;
+                        gp5Var = (gp5) queryLocalInterface;
                     }
                 }
-                long G = G(createByteArray, createByteArray2, readFloat, readFloat2, readInt, createByteArray3, createByteArray4, createByteArray5, createByteArray6, z3, lo5Var);
+                long G = G(createByteArray, createByteArray2, readFloat, readFloat2, readInt, createByteArray3, createByteArray4, createByteArray5, createByteArray6, z3, gp5Var);
                 parcel2.writeNoException();
                 parcel2.writeLong(G);
                 return true;
@@ -207,30 +207,30 @@ public final class n extends Binder implements jo5 {
         }
     }
 
-    @Override // jo5
+    @Override // ep5
     public final void r(final long j) {
         WidgetEngineService.d.execute(new Runnable() { // from class: org.telegram.utils.twidget.m
             @Override // java.lang.Runnable
             public final void run() {
                 WidgetSandboxNative.destroy(j);
-                synchronized (dod.a) {
-                    dod.b = Math.max(0, dod.b - 1);
+                synchronized (dpd.a) {
+                    dpd.b = Math.max(0, dpd.b - 1);
                 }
             }
         });
     }
 
-    @Override // jo5
+    @Override // ep5
     public final void s(long j, byte[] bArr) {
         WidgetSandboxNative.data(j, bArr);
     }
 
-    @Override // jo5
+    @Override // ep5
     public final void u(long j, byte[] bArr) {
         WidgetSandboxNative.theme(j, bArr);
     }
 
-    @Override // jo5
+    @Override // ep5
     public final void v(IBinder iBinder) {
         if (WidgetEngineService.e || Build.VERSION.SDK_INT < 29) {
             return;
@@ -238,7 +238,7 @@ public final class n extends Binder implements jo5 {
         WidgetEngineService.fileGate(iBinder);
     }
 
-    @Override // jo5
+    @Override // ep5
     public final void x(long j, int i, float f, float f2, int i2, boolean z, boolean z2, int i3, int i4) {
         WidgetSandboxNative.touch(j, i, f, f2, i2, z, z2, i3, i4);
     }

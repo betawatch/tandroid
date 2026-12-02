@@ -1,6 +1,91 @@
 // default package
 
-/* compiled from: r8-map-id-f62e236920763c998eb624a0ee24bec0d616b5d14d253ce5ce80e1d3a8d76c43 */
+import android.text.Editable;
+import java.util.ArrayList;
+import java.util.HashMap;
+
+/* compiled from: r8-map-id-a1fbd2bd6d1f506293aad2a8b3024b9d8b92e90e827b38a0958e3a1a37fff2c9 */
 /* loaded from: classes2.dex */
-public interface tc8 {
+public final class tc8 implements ie8 {
+    public final /* synthetic */ byte a;
+    public final /* synthetic */ HashMap b;
+    public final /* synthetic */ ArrayList c;
+    public final /* synthetic */ wc8 d;
+
+    public /* synthetic */ tc8(wc8 wc8Var, HashMap hashMap, ArrayList arrayList, byte b) {
+        this.a = b;
+        this.d = wc8Var;
+        this.b = hashMap;
+        this.c = arrayList;
+    }
+
+    @Override // ie8
+    public final void b() {
+        byte b = this.a;
+    }
+
+    @Override // ie8
+    public final boolean d() {
+        byte b = this.a;
+        return true;
+    }
+
+    @Override // ie8
+    public final void j(Editable editable) {
+        byte b = this.a;
+        wc8 wc8Var = this.d;
+        switch (b) {
+            case 0:
+                nw3 nw3Var = wc8Var.P;
+                wc8Var.a = editable;
+                nw3Var.setText(editable);
+                break;
+            default:
+                nw3 nw3Var2 = wc8Var.P;
+                wc8Var.a = editable;
+                nw3Var2.setText(editable);
+                break;
+        }
+    }
+
+    @Override // ie8
+    public final void q() {
+        byte b = this.a;
+    }
+
+    @Override // ie8
+    public final void s(int i, boolean z, boolean z2) {
+        byte b = this.a;
+        ArrayList arrayList = this.c;
+        HashMap hashMap = this.b;
+        wc8 wc8Var = this.d;
+        switch (b) {
+            case 0:
+                wc8Var.removeSelfFromStack();
+                if (!z) {
+                    wc8Var.a0(hashMap, arrayList, z2, i);
+                    break;
+                }
+                break;
+            default:
+                wc8Var.removeSelfFromStack();
+                if (!z) {
+                    wc8Var.a0(hashMap, arrayList, z2, i);
+                    break;
+                }
+                break;
+        }
+    }
+
+    private final void a() {
+    }
+
+    private final void c() {
+    }
+
+    private final void e() {
+    }
+
+    private final void f() {
+    }
 }

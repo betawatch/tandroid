@@ -1,70 +1,19 @@
 // default package
 
-import android.os.Parcel;
-import android.os.Parcelable;
-import android.util.Base64;
-import java.util.Arrays;
-import org.json.JSONException;
-import org.json.JSONObject;
-
-/* compiled from: r8-map-id-f62e236920763c998eb624a0ee24bec0d616b5d14d253ce5ce80e1d3a8d76c43 */
+/* compiled from: r8-map-id-a1fbd2bd6d1f506293aad2a8b3024b9d8b92e90e827b38a0958e3a1a37fff2c9 */
 /* loaded from: classes.dex */
-public final class ume extends c4 {
-    public static final Parcelable.Creator<ume> CREATOR = new ase((byte) 4);
-    public final boolean a;
-    public final zke b;
+public final class ume implements xv7 {
+    public static final ume a = new ume();
 
-    public ume(boolean z, zke zkeVar) {
-        this.a = z;
-        this.b = zkeVar;
+    static {
+        utb.y(utb.n(rid.class, utb.r(utb.n(rid.class, new ohd(1)), 2)));
     }
 
-    public final JSONObject b() {
-        try {
-            JSONObject jSONObject = new JSONObject();
-            if (this.a) {
-                jSONObject.put("enabled", true);
-            }
-            zke zkeVar = this.b;
-            byte[] p = zkeVar == null ? null : zkeVar.p();
-            if (p != null) {
-                JSONObject jSONObject2 = new JSONObject();
-                jSONObject2.put("first", Base64.encodeToString(Arrays.copyOf(p, 32), 11));
-                if (p.length == 64) {
-                    jSONObject2.put("second", Base64.encodeToString(Arrays.copyOfRange(p, 32, 64), 11));
-                }
-                jSONObject.put("results", jSONObject2);
-            }
-            return jSONObject;
-        } catch (JSONException e) {
-            nic.g("Error encoding AuthenticationExtensionsPrfOutputs to JSON object", e);
-            return null;
+    @Override // o54
+    public final /* synthetic */ void a(Object obj, Object obj2) {
+        if (obj != null) {
+            throw new ClassCastException();
         }
-    }
-
-    public final boolean equals(Object obj) {
-        if (!(obj instanceof ume)) {
-            return false;
-        }
-        ume umeVar = (ume) obj;
-        return this.a == umeVar.a && s0f.a(this.b, umeVar.b);
-    }
-
-    public final int hashCode() {
-        return Arrays.hashCode(new Object[]{Boolean.valueOf(this.a), this.b});
-    }
-
-    public final String toString() {
-        return rw6.o("AuthenticationExtensionsPrfOutputs{", b().toString(), "}");
-    }
-
-    @Override // android.os.Parcelable
-    public final void writeToParcel(Parcel parcel, int i) {
-        int r = y3f.r(parcel, 20293);
-        y3f.q(parcel, 1, 4);
-        parcel.writeInt(this.a ? 1 : 0);
-        zke zkeVar = this.b;
-        y3f.c(parcel, 2, zkeVar == null ? null : zkeVar.p());
-        y3f.s(parcel, r);
+        throw null;
     }
 }

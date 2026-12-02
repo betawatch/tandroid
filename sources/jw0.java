@@ -1,59 +1,68 @@
 // default package
 
-import org.telegram.ui.PasscodeActivity;
+import android.net.Uri;
+import android.webkit.DownloadListener;
+import android.webkit.URLUtil;
+import android.widget.TextView;
+import java.util.List;
+import org.telegram.ui.ActionBar.AlertDialog$Builder;
 
-/* compiled from: r8-map-id-f62e236920763c998eb624a0ee24bec0d616b5d14d253ce5ce80e1d3a8d76c43 */
-/* loaded from: classes2.dex */
-public final /* synthetic */ class jw0 implements vra {
-    public final /* synthetic */ byte a;
-    public final /* synthetic */ Object b;
+/* compiled from: r8-map-id-a1fbd2bd6d1f506293aad2a8b3024b9d8b92e90e827b38a0958e3a1a37fff2c9 */
+/* loaded from: classes3.dex */
+public final class jw0 implements DownloadListener {
+    public final /* synthetic */ kw0 a;
 
-    public /* synthetic */ jw0(Object obj, byte b) {
-        this.a = b;
-        this.b = obj;
+    public jw0(kw0 kw0Var) {
+        this.a = kw0Var;
     }
 
-    @Override // vra
-    public final void M(int i, boolean z) {
-        lk6 lk6Var;
-        v28 v28Var;
-        byte b = this.a;
-        Object obj = this.b;
-        switch (b) {
-            case 0:
-                zw0 zw0Var = ((ix0) obj).x;
-                if (i > gl.M(20.0f)) {
-                    zw0Var.d(zw0Var.getTopActionBarOffsetY() + (-zw0Var.getOffsetY()));
-                    break;
+    /* JADX WARN: Code restructure failed: missing block: B:9:0x0046, code lost:
+    
+        if (android.text.TextUtils.isEmpty(r1.substring(r2 + 1)) != false) goto L9;
+     */
+    @Override // android.webkit.DownloadListener
+    /*
+        Code decompiled incorrectly, please refer to instructions dump.
+    */
+    public final void onDownloadStart(String str, String str2, String str3, String str4, long j) {
+        String guessFileName;
+        StringBuilder l = utb.l("onDownloadStart ", str, " ", str2, " ");
+        ny6.u(l, str3, " ", str4, " ");
+        l.append(j);
+        String sb = l.toString();
+        kw0 kw0Var = this.a;
+        kw0Var.b(sb);
+        try {
+            if (str.startsWith("blob:")) {
+                return;
+            }
+            try {
+                List<String> pathSegments = Uri.parse(str).getPathSegments();
+                guessFileName = pathSegments.get(pathSegments.size() - 1);
+                int lastIndexOf = guessFileName.lastIndexOf(".");
+                if (lastIndexOf > 0) {
                 }
-                break;
-            case 1:
-                xk6 xk6Var = (xk6) obj;
-                if (i > gl.M(20.0f) && xk6Var.s1()) {
-                    gl.u1(xk6Var.fragmentView);
-                }
-                if (i <= gl.M(20.0f) && (lk6Var = xk6Var.U) != null) {
-                    lk6Var.run();
-                    xk6Var.U = null;
-                    break;
-                }
-                break;
-            case 2:
-                PasscodeActivity passcodeActivity = (PasscodeActivity) obj;
-                if (i >= gl.M(20.0f) && (v28Var = passcodeActivity.U) != null) {
-                    v28Var.run();
-                    passcodeActivity.U = null;
-                    break;
-                }
-                break;
-            default:
-                k0d k0dVar = (k0d) obj;
-                if (i <= gl.M(20.0f)) {
-                    i = 0;
-                }
-                k0dVar.n = i;
-                k0dVar.onInsets(k0dVar.r, k0dVar.s, k0dVar.w, k0dVar.x);
-                break;
+            } catch (Exception unused) {
+            }
+            guessFileName = URLUtil.guessFileName(str, str3, str4);
+            String V = ol.V(guessFileName);
+            pe7 pe7Var = new pe7((Object) this, (Object) str, (Object) str4, (Object) str2, (Object) V, (byte) 9);
+            if (ms3.q(ygc.t0).c(8, j)) {
+                pe7Var.run();
+                return;
+            }
+            AlertDialog$Builder alertDialog$Builder = new AlertDialog$Builder(kw0Var.getContext());
+            pd pdVar = alertDialog$Builder.a;
+            pdVar.S = pf6.M0(2131742474, null);
+            pdVar.U = ol.T2(j > 0 ? pf6.a0(null, null, 2131742475, V, ol.j0(j, false, false)) : pf6.a0(null, null, 2131742476, V));
+            alertDialog$Builder.j(pf6.M0(2131742473, null), new ah0(pe7Var, (byte) 15));
+            alertDialog$Builder.g(pf6.M0(2131752562, null), null);
+            TextView textView = (TextView) alertDialog$Builder.o().c(-2);
+            if (textView != null) {
+                vub.X(textView, xtb.q7, null);
+            }
+        } catch (Exception e) {
+            ve4.g(e, true);
         }
     }
 }

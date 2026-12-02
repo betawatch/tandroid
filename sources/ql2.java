@@ -1,91 +1,227 @@
 // default package
 
-import android.R;
-import android.content.ClipData;
-import android.content.ClipboardManager;
-import android.view.ActionMode;
-import android.view.Menu;
-import android.view.MenuItem;
-import org.telegram.ui.Components.EditTextBoldCursor;
+import android.content.Context;
+import android.graphics.Canvas;
+import android.graphics.Paint;
+import android.graphics.RectF;
+import android.view.View;
+import android.widget.LinearLayout;
 
-/* compiled from: r8-map-id-f62e236920763c998eb624a0ee24bec0d616b5d14d253ce5ce80e1d3a8d76c43 */
+/* compiled from: r8-map-id-a1fbd2bd6d1f506293aad2a8b3024b9d8b92e90e827b38a0958e3a1a37fff2c9 */
 /* loaded from: classes2.dex */
-public final class ql2 implements ActionMode.Callback {
-    public final /* synthetic */ byte a;
-    public final /* synthetic */ EditTextBoldCursor b;
+public abstract class ql2 extends LinearLayout {
+    public final Paint a;
+    public final Paint b;
+    public float c;
+    public boolean d;
+    public boolean e;
+    public em2[] f;
 
-    public /* synthetic */ ql2(EditTextBoldCursor editTextBoldCursor, byte b) {
-        this.a = b;
-        this.b = editTextBoldCursor;
+    public ql2(Context context) {
+        super(context);
+        Paint paint = new Paint(1);
+        this.a = paint;
+        this.b = new Paint(1);
+        paint.setStyle(Paint.Style.STROKE);
+        setOrientation(0);
     }
 
-    @Override // android.view.ActionMode.Callback
-    public final boolean onActionItemClicked(ActionMode actionMode, MenuItem menuItem) {
-        ClipboardManager clipboardManager;
-        ClipData primaryClip;
-        int i;
-        switch (this.a) {
-            case 0:
-                rl2 rl2Var = (rl2) this.b;
-                if (menuItem.getItemId() == 16908322) {
-                    dl2 dl2Var = rl2Var.getParent() instanceof dl2 ? (dl2) rl2Var.getParent() : null;
-                    if (dl2Var != null && (clipboardManager = (ClipboardManager) rl2Var.getContext().getSystemService(ClipboardManager.class)) != null && (primaryClip = clipboardManager.getPrimaryClip()) != null) {
-                        String charSequence = primaryClip.getItemAt(0).getText().toString();
-                        try {
-                            i = Integer.parseInt(charSequence);
-                        } catch (Exception unused) {
-                            i = -1;
-                        }
-                        if (i > 0) {
-                            dl2Var.c(charSequence, true);
-                        }
-                    }
-                    rl2Var.m();
+    public abstract void a();
+
+    /* JADX WARN: Removed duplicated region for block: B:26:0x00ad  */
+    /* JADX WARN: Removed duplicated region for block: B:29:0x00af  */
+    /*
+        Code decompiled incorrectly, please refer to instructions dump.
+    */
+    public final void b(int i, int i2) {
+        int i3;
+        int i4;
+        int i5;
+        em2[] em2VarArr = this.f;
+        int i6 = 0;
+        if (em2VarArr != null) {
+            if (em2VarArr.length != i) {
+                for (em2 em2Var : em2VarArr) {
+                    removeView(em2Var);
                 }
-                return true;
-            default:
-                return false;
+            } else {
+                while (true) {
+                    em2[] em2VarArr2 = this.f;
+                    if (i6 >= em2VarArr2.length) {
+                        return;
+                    }
+                    em2VarArr2[i6].setText("");
+                    i6++;
+                }
+            }
+        }
+        this.f = new em2[i];
+        int i7 = 0;
+        while (i7 < i) {
+            this.f[i7] = new ol2(this, getContext(), i7, i);
+            this.f[i7].setImeOptions(268435461);
+            this.f[i7].setTextSize(1, 20.0f);
+            this.f[i7].setMaxLines(1);
+            this.f[i7].setTypeface(ol.o());
+            this.f[i7].setPadding(0, 0, 0, 0);
+            this.f[i7].setGravity(17);
+            em2[] em2VarArr3 = this.f;
+            if (i2 == 3) {
+                em2VarArr3[i7].setEnabled(false);
+                this.f[i7].setInputType(0);
+                this.f[i7].setVisibility(8);
+            } else {
+                em2VarArr3[i7].setInputType(3);
+            }
+            int i8 = 42;
+            int i9 = 10;
+            if (i2 == 10) {
+                i3 = 47;
+            } else {
+                i3 = 34;
+                if (i2 == 11) {
+                    i8 = 28;
+                    i9 = 5;
+                } else {
+                    i9 = 7;
+                    i4 = 42;
+                    i5 = 34;
+                    addView(this.f[i7], tye.t(i5, i4, 1, 0, 0, i7 == i + (-1) ? i9 : 0, 0));
+                    this.f[i7].addTextChangedListener(new pl2(this, i7, i));
+                    this.f[i7].setOnEditorActionListener(new j(this, (byte) 9));
+                    i7++;
+                }
+            }
+            i5 = i8;
+            i4 = i3;
+            addView(this.f[i7], tye.t(i5, i4, 1, 0, 0, i7 == i + (-1) ? i9 : 0, 0));
+            this.f[i7].addTextChangedListener(new pl2(this, i7, i));
+            this.f[i7].setOnEditorActionListener(new j(this, (byte) 9));
+            i7++;
         }
     }
 
-    @Override // android.view.ActionMode.Callback
-    public final boolean onCreateActionMode(ActionMode actionMode, Menu menu) {
-        switch (this.a) {
-            case 0:
-                menu.add(0, R.id.paste, 0, R.string.paste);
-                break;
+    public final void c(String str, boolean z) {
+        if (this.f != null) {
+            int i = 0;
+            if (z) {
+                int i2 = 0;
+                while (true) {
+                    em2[] em2VarArr = this.f;
+                    if (i2 >= em2VarArr.length) {
+                        break;
+                    }
+                    if (em2VarArr[i2].isFocused()) {
+                        i = i2;
+                        break;
+                    }
+                    i2++;
+                }
+            }
+            for (int i3 = i; i3 < Math.min(this.f.length, str.length() + i); i3++) {
+                this.f[i3].setText(Character.toString(str.charAt(i3 - i)));
+            }
         }
+    }
+
+    @Override // android.view.ViewGroup, android.view.View
+    public final void dispatchDraw(Canvas canvas) {
+        for (int i = 0; i < getChildCount(); i++) {
+            View childAt = getChildAt(i);
+            if (childAt instanceof em2) {
+                em2 em2Var = (em2) childAt;
+                if (!this.e) {
+                    if (childAt.isFocused()) {
+                        em2Var.C(1.0f);
+                    } else if (!childAt.isFocused()) {
+                        em2Var.C(0.0f);
+                    }
+                }
+                float successProgress = em2Var.getSuccessProgress();
+                int f = lo2.f(successProgress, lo2.f(em2Var.getErrorProgress(), lo2.f(em2Var.getFocusedProgress(), xtb.w0(null, xtb.k6, false), xtb.w0(null, xtb.l6, false)), xtb.w0(null, xtb.q7, false)), xtb.w0(null, xtb.i7, false));
+                Paint paint = this.a;
+                paint.setColor(f);
+                RectF rectF = ol.P;
+                rectF.set(childAt.getLeft(), childAt.getTop(), childAt.getRight(), childAt.getBottom());
+                float f2 = this.c;
+                rectF.inset(f2, f2);
+                if (successProgress != 0.0f) {
+                    float f3 = -Math.max(0.0f, (em2Var.getSuccessScaleProgress() - 1.0f) * this.c);
+                    rectF.inset(f3, f3);
+                }
+                canvas.drawRoundRect(rectF, ol.M(4.0f), ol.M(4.0f), paint);
+            }
+        }
+        super.dispatchDraw(canvas);
+    }
+
+    @Override // android.view.ViewGroup
+    public final boolean drawChild(Canvas canvas, View view, long j) {
+        if (!(view instanceof em2)) {
+            return super.drawChild(canvas, view, j);
+        }
+        em2 em2Var = (em2) view;
+        canvas.save();
+        float f = em2Var.W1;
+        RectF rectF = ol.P;
+        rectF.set(view.getX(), view.getY(), view.getX() + view.getMeasuredWidth(), view.getY() + view.getMeasuredHeight());
+        float f2 = this.c;
+        rectF.inset(f2, f2);
+        canvas.clipRect(rectF);
+        if (em2Var.Y1) {
+            float f3 = (f * 0.5f) + 0.5f;
+            view.setAlpha(f);
+            canvas.scale(f3, f3, (em2Var.getMeasuredWidth() / 2.0f) + em2Var.getX(), (em2Var.getMeasuredHeight() / 2.0f) + em2Var.getY());
+        } else {
+            view.setAlpha(1.0f);
+            canvas.translate(0.0f, (1.0f - f) * view.getMeasuredHeight());
+        }
+        super.drawChild(canvas, view, j);
+        canvas.restore();
+        float f4 = em2Var.X1;
+        if (f4 >= 1.0f) {
+            return true;
+        }
+        canvas.save();
+        float f5 = 1.0f - f4;
+        float f6 = (f5 * 0.5f) + 0.5f;
+        canvas.scale(f6, f6, (em2Var.getMeasuredWidth() / 2.0f) + em2Var.getX(), (em2Var.getMeasuredHeight() / 2.0f) + em2Var.getY());
+        Paint paint = this.b;
+        paint.setAlpha((int) (f5 * 255.0f));
+        canvas.drawBitmap(em2Var.Z1, em2Var.getX(), em2Var.getY(), paint);
+        canvas.restore();
         return true;
     }
 
-    @Override // android.view.ActionMode.Callback
-    public final void onDestroyActionMode(ActionMode actionMode) {
-        byte b = this.a;
-    }
-
-    @Override // android.view.ActionMode.Callback
-    public final boolean onPrepareActionMode(ActionMode actionMode, Menu menu) {
-        switch (this.a) {
-            case 0:
-                break;
-            default:
-                if (((xk9) this.b).length() == 0) {
-                    for (int size = menu.size() - 1; size >= 0; size--) {
-                        int itemId = menu.getItem(size).getItemId();
-                        if (itemId != 16908322 && itemId != 16908337) {
-                            menu.removeItem(itemId);
-                        }
-                    }
-                    break;
-                }
-                break;
+    public String getCode() {
+        if (this.f == null) {
+            return "";
         }
-        return true;
+        StringBuilder sb = new StringBuilder();
+        int i = 0;
+        while (true) {
+            em2[] em2VarArr = this.f;
+            if (i >= em2VarArr.length) {
+                return sb.toString();
+            }
+            sb.append(fc8.h(em2VarArr[i].getText().toString(), false));
+            i++;
+        }
     }
 
-    private final void a(ActionMode actionMode) {
+    @Override // android.widget.LinearLayout, android.view.View
+    public final void onMeasure(int i, int i2) {
+        super.onMeasure(i, i2);
+        float M = ol.M(1.5f);
+        this.c = M;
+        this.a.setStrokeWidth(M);
     }
 
-    private final void b(ActionMode actionMode) {
+    public void setCode(String str) {
+        this.f[0].setText(str);
+    }
+
+    public void setText(String str) {
+        c(str, false);
     }
 }

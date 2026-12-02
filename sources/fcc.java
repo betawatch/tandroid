@@ -1,97 +1,228 @@
 // default package
 
-import android.content.Context;
-import android.view.View;
-import android.view.ViewGroup;
-import org.telegram.ui.TwoStepVerificationActivity;
+import java.util.concurrent.Callable;
+import java.util.concurrent.atomic.AtomicReference;
+import java.util.concurrent.locks.LockSupport;
 
-/* compiled from: r8-map-id-f62e236920763c998eb624a0ee24bec0d616b5d14d253ce5ce80e1d3a8d76c43 */
-/* loaded from: classes2.dex */
-public final class fcc extends tb9 {
-    public final Context c;
-    public final /* synthetic */ TwoStepVerificationActivity d;
+/* compiled from: r8-map-id-a1fbd2bd6d1f506293aad2a8b3024b9d8b92e90e827b38a0958e3a1a37fff2c9 */
+/* loaded from: classes.dex */
+public final class fcc extends AtomicReference implements Runnable {
+    public static final ew d;
+    public static final ew e;
+    public static final ew f;
+    public static final ew h;
+    public final /* synthetic */ byte a = 0;
+    public final Callable b;
+    public final /* synthetic */ Object c;
 
-    public fcc(TwoStepVerificationActivity twoStepVerificationActivity, Context context) {
-        this.d = twoStepVerificationActivity;
-        this.c = context;
+    static {
+        byte b = 8;
+        d = new ew(b);
+        e = new ew(b);
+        byte b2 = 16;
+        f = new ew(b2);
+        h = new ew(b2);
     }
 
-    @Override // tb9
-    public final boolean D(zc9 zc9Var) {
-        return zc9Var.f == 0;
+    public fcc(mof mofVar, Callable callable) {
+        this.c = mofVar;
+        callable.getClass();
+        this.b = callable;
     }
 
-    @Override // cc9
-    public final int b() {
-        TwoStepVerificationActivity twoStepVerificationActivity = this.d;
-        if (twoStepVerificationActivity.H || twoStepVerificationActivity.J == null) {
-            return 0;
+    public final void a(Thread thread) {
+        Runnable runnable = (Runnable) get();
+        ov5 ov5Var = null;
+        boolean z = false;
+        int i = 0;
+        while (true) {
+            boolean z2 = runnable instanceof ov5;
+            ew ewVar = e;
+            if (!z2) {
+                if (runnable != ewVar) {
+                    break;
+                }
+            } else {
+                ov5Var = (ov5) runnable;
+            }
+            i++;
+            if (i <= 1000) {
+                Thread.yield();
+            } else if (runnable == ewVar || compareAndSet(runnable, ewVar)) {
+                z = Thread.interrupted() || z;
+                LockSupport.park(ov5Var);
+            }
+            runnable = (Runnable) get();
         }
-        return twoStepVerificationActivity.U;
+        if (z) {
+            thread.interrupt();
+        }
     }
 
-    @Override // cc9
-    public final int d(int i) {
-        TwoStepVerificationActivity twoStepVerificationActivity = this.d;
-        return (i == twoStepVerificationActivity.Q || i == twoStepVerificationActivity.T) ? 1 : 0;
+    public final void b(Thread thread) {
+        Runnable runnable = (Runnable) get();
+        rnf rnfVar = null;
+        boolean z = false;
+        int i = 0;
+        while (true) {
+            boolean z2 = runnable instanceof rnf;
+            ew ewVar = h;
+            if (!z2) {
+                if (runnable != ewVar) {
+                    break;
+                }
+            } else {
+                rnfVar = (rnf) runnable;
+            }
+            i++;
+            if (i <= 1000) {
+                Thread.yield();
+            } else if (runnable == ewVar || compareAndSet(runnable, ewVar)) {
+                z = Thread.interrupted() || z;
+                LockSupport.park(rnfVar);
+            }
+            runnable = (Runnable) get();
+        }
+        if (z) {
+            thread.interrupt();
+        }
     }
 
-    @Override // cc9
-    public final void t(zc9 zc9Var, int i) {
-        int i2;
-        int i3;
-        int i4 = zc9Var.f;
-        View view = zc9Var.a;
-        TwoStepVerificationActivity twoStepVerificationActivity = this.d;
-        if (i4 != 0) {
-            if (i4 == 1) {
-                nqb nqbVar = (nqb) view;
-                if (i == twoStepVerificationActivity.Q) {
-                    nqbVar.setText(ue6.M0(2131745263, null));
-                    return;
-                } else {
-                    if (i == twoStepVerificationActivity.T) {
-                        nqbVar.setText(ue6.M0(2131751099, null));
+    @Override // java.lang.Runnable
+    public final void run() {
+        Object call;
+        byte b = this.a;
+        Callable callable = this.b;
+        Object obj = null;
+        Object obj2 = this.c;
+        switch (b) {
+            case 0:
+                gcc gccVar = (gcc) obj2;
+                Thread currentThread = Thread.currentThread();
+                if (compareAndSet(null, currentThread)) {
+                    boolean isDone = gccVar.isDone();
+                    ew ewVar = d;
+                    if (!isDone) {
+                        try {
+                            obj = callable.call();
+                        } catch (Throwable th) {
+                            try {
+                                if (th instanceof InterruptedException) {
+                                    Thread.currentThread().interrupt();
+                                }
+                                if (!compareAndSet(currentThread, ewVar)) {
+                                    a(currentThread);
+                                }
+                                if (isDone) {
+                                    return;
+                                }
+                                gccVar.m(th);
+                                return;
+                            } finally {
+                                if (!compareAndSet(currentThread, ewVar)) {
+                                    a(currentThread);
+                                }
+                                if (!isDone) {
+                                    gccVar.l(null);
+                                }
+                            }
+                        }
+                    }
+                    if (isDone) {
+                        return;
+                    } else {
+                        return;
+                    }
+                }
+                return;
+            default:
+                mof mofVar = (mof) obj2;
+                Thread currentThread2 = Thread.currentThread();
+                if (compareAndSet(null, currentThread2)) {
+                    boolean isDone2 = mofVar.isDone();
+                    ew ewVar2 = f;
+                    if (isDone2) {
+                        call = null;
+                    } else {
+                        try {
+                            call = callable.call();
+                        } catch (Throwable th2) {
+                            try {
+                                if (th2 instanceof InterruptedException) {
+                                    Thread.currentThread().interrupt();
+                                }
+                                if (!compareAndSet(currentThread2, ewVar2)) {
+                                    b(currentThread2);
+                                }
+                                if (dnf.f.f(mofVar, null, new wmf(th2))) {
+                                    dnf.g(mofVar);
+                                    return;
+                                }
+                                return;
+                            } catch (Throwable th3) {
+                                if (!compareAndSet(currentThread2, ewVar2)) {
+                                    b(currentThread2);
+                                }
+                                if (dnf.f.f(mofVar, null, dnf.h)) {
+                                    dnf.g(mofVar);
+                                }
+                                throw th3;
+                            }
+                        }
+                    }
+                    if (!compareAndSet(currentThread2, ewVar2)) {
+                        b(currentThread2);
+                    }
+                    if (isDone2) {
+                        return;
+                    }
+                    if (call == null) {
+                        call = dnf.h;
+                    }
+                    if (dnf.f.f(mofVar, null, call)) {
+                        dnf.g(mofVar);
                         return;
                     }
                     return;
                 }
-            }
-            return;
-        }
-        vrb vrbVar = (vrb) view;
-        int i5 = etb.G6;
-        vrbVar.setTag(Integer.valueOf(i5));
-        cub.X(vrbVar.getTextView(), i5, null);
-        i2 = twoStepVerificationActivity.changePasswordRow;
-        if (i == i2) {
-            vrbVar.b(ue6.M0(2131752514, null), true);
-            return;
-        }
-        if (i == twoStepVerificationActivity.P) {
-            vrbVar.b(ue6.M0(2131745264, null), true);
-            return;
-        }
-        i3 = twoStepVerificationActivity.turnPasswordOffRow;
-        if (i == i3) {
-            vrbVar.b(ue6.M0(2131743584, null), true);
-        } else if (i == twoStepVerificationActivity.S) {
-            vrbVar.b(ue6.M0(2131752504, null), false);
-        } else if (i == twoStepVerificationActivity.R) {
-            vrbVar.b(ue6.M0(2131745230, null), false);
+                return;
         }
     }
 
-    @Override // cc9
-    public final zc9 x(ViewGroup viewGroup, int i) {
-        View vrbVar;
-        Context context = this.c;
-        if (i != 0) {
-            vrbVar = new nqb(context);
-        } else {
-            vrbVar = new vrb(context);
-            cub.h(etb.d6, null, vrbVar);
+    @Override // java.util.concurrent.atomic.AtomicReference
+    public final String toString() {
+        byte b = this.a;
+        Callable callable = this.b;
+        String str = "running=[NOT STARTED YET]";
+        switch (b) {
+            case 0:
+                Runnable runnable = (Runnable) get();
+                if (runnable == d) {
+                    str = "running=[DONE]";
+                } else if (runnable instanceof ov5) {
+                    str = "running=[INTERRUPTED]";
+                } else if (runnable instanceof Thread) {
+                    str = "running=[RUNNING ON " + ((Thread) runnable).getName() + "]";
+                }
+                StringBuilder l = z00.l(str, ", ");
+                l.append(callable.toString());
+                return l.toString();
+            default:
+                Runnable runnable2 = (Runnable) get();
+                if (runnable2 == f) {
+                    str = "running=[DONE]";
+                } else if (runnable2 instanceof rnf) {
+                    str = "running=[INTERRUPTED]";
+                } else if (runnable2 instanceof Thread) {
+                    str = jg4.y("running=[RUNNING ON ", ((Thread) runnable2).getName(), "]");
+                }
+                return jg4.y(str, ", ", callable.toString());
         }
-        return new eb9(vrbVar);
+    }
+
+    public fcc(gcc gccVar, Callable callable) {
+        this.c = gccVar;
+        callable.getClass();
+        this.b = callable;
     }
 }

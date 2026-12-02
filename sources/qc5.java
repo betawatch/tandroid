@@ -1,62 +1,106 @@
 // default package
 
-import android.content.Context;
-import android.view.View;
-import android.widget.FrameLayout;
-import org.telegram.tgnet.TLObject;
+import android.animation.ValueAnimator;
+import android.app.Dialog;
+import android.graphics.Bitmap;
+import android.graphics.BitmapShader;
+import android.graphics.Matrix;
+import android.graphics.Paint;
+import android.os.Build;
+import android.os.Bundle;
+import android.view.ViewGroup;
+import android.view.Window;
+import android.view.WindowManager;
+import org.telegram.messenger.beta.R;
+import org.telegram.ui.LaunchActivity;
 
-/* compiled from: r8-map-id-f62e236920763c998eb624a0ee24bec0d616b5d14d253ce5ce80e1d3a8d76c43 */
+/* compiled from: r8-map-id-a1fbd2bd6d1f506293aad2a8b3024b9d8b92e90e827b38a0958e3a1a37fff2c9 */
 /* loaded from: classes2.dex */
-public abstract class qc5 extends FrameLayout {
-    public int a;
-    public se5 b;
-    public kd5 c;
-    public zd2 d;
-    public boolean e;
-    public final boolean f;
+public final class qc5 extends Dialog {
+    public final oo4 a;
+    public final tb b;
+    public Bitmap c;
+    public Paint d;
+    public BitmapShader e;
+    public final Matrix f;
+    public float h;
+    public ValueAnimator n;
+    public boolean r;
 
-    public qc5(Context context, boolean z) {
-        super(context);
-        this.f = z;
+    public qc5(LaunchActivity launchActivity, tb tbVar) {
+        super(launchActivity, R.style.TransparentDialog);
+        this.f = new Matrix();
+        this.b = tbVar;
+        tbVar.setVisibility(4);
+        ol.k2(new u65(this, tbVar, (byte) 6), 14.0f);
+        oo4 oo4Var = new oo4(this, launchActivity, tbVar);
+        this.a = oo4Var;
+        oo4Var.setOnClickListener(new kj3(this, (byte) 27));
     }
 
-    public float getItemHeight() {
-        return this.b != null ? r0.F() : getMeasuredHeight();
+    public final void a(float f, pc5 pc5Var) {
+        ValueAnimator valueAnimator = this.n;
+        if (valueAnimator != null) {
+            valueAnimator.cancel();
+            this.n = null;
+        }
+        ValueAnimator ofFloat = ValueAnimator.ofFloat(this.h, f);
+        this.n = ofFloat;
+        ofFloat.addUpdateListener(new yh4((Object) this, (byte) 9));
+        this.n.addListener(new gn4(this, f, pc5Var, (byte) 1));
+        this.n.setDuration(420L);
+        this.n.setInterpolator(j63.h);
+        this.n.start();
     }
 
-    public zd2 getParticipant() {
-        return this.d;
+    public final /* synthetic */ void b() {
+        super.dismiss();
     }
 
-    public kd5 getRenderer() {
-        return this.c;
-    }
-
-    @Override // android.view.ViewGroup, android.view.View
-    public void onAttachedToWindow() {
-        super.onAttachedToWindow();
-        this.e = true;
-    }
-
-    @Override // android.view.ViewGroup, android.view.View
-    public void onDetachedFromWindow() {
-        super.onDetachedFromWindow();
-        this.e = false;
-    }
-
-    @Override // android.widget.FrameLayout, android.view.View
-    public final void onMeasure(int i, int i2) {
-        if (this.f) {
-            ((View) getParent()).getMeasuredWidth();
-            super.onMeasure(i, View.MeasureSpec.makeMeasureSpec(this.b.F(), TLObject.FLAG_30));
-        } else {
-            float f = jc5.q5 ? 3.0f : 2.0f;
-            float M = (gl.q.x - (gl.M(14.0f) << 1)) + (jc5.q5 ? -gl.M(90.0f) : 0);
-            super.onMeasure(i, View.MeasureSpec.makeMeasureSpec((int) ((jc5.r5 ? M / 2.0f : M / f) + gl.M(4.0f)), TLObject.FLAG_30));
+    @Override // android.app.Dialog, android.content.DialogInterface
+    public final void dismiss() {
+        if (this.r) {
+            return;
+        }
+        this.r = true;
+        a(0.0f, new pc5(this, (byte) 0));
+        try {
+            WindowManager.LayoutParams attributes = getWindow().getAttributes();
+            attributes.flags |= 16;
+            getWindow().setAttributes(attributes);
+        } catch (Exception e) {
+            ve4.g(e, true);
         }
     }
 
-    public void setRenderer(kd5 kd5Var) {
-        this.c = kd5Var;
+    @Override // android.app.Dialog
+    public final void onCreate(Bundle bundle) {
+        super.onCreate(bundle);
+        Window window = getWindow();
+        window.setWindowAnimations(R.style.DialogNoAnimation);
+        setContentView(this.a, new ViewGroup.LayoutParams(-1, -1));
+        WindowManager.LayoutParams attributes = window.getAttributes();
+        attributes.width = -1;
+        attributes.height = -1;
+        attributes.gravity = es7.D1;
+        attributes.dimAmount = 0.0f;
+        int i = attributes.flags & (-3);
+        attributes.softInputMode = 48;
+        attributes.flags = (-2013069056) | i;
+        boolean z = d21.a;
+        attributes.flags = i | (-2013060864);
+        ol.g2();
+        attributes.flags |= 1152;
+        if (Build.VERSION.SDK_INT >= 28) {
+            attributes.layoutInDisplayCutoutMode = 1;
+        }
+        window.setAttributes(attributes);
+    }
+
+    @Override // android.app.Dialog
+    public final void show() {
+        super.show();
+        a(1.0f, null);
+        ol.e3(new pc5(this, (byte) 1), 16L);
     }
 }

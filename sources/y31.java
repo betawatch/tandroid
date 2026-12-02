@@ -1,68 +1,158 @@
 // default package
 
-/* compiled from: r8-map-id-f62e236920763c998eb624a0ee24bec0d616b5d14d253ce5ce80e1d3a8d76c43 */
-/* loaded from: classes.dex */
-public final class y31 implements c7c {
-    public final int a;
-    public final jq4 b;
-    public final vp3 c = new vp3();
-    public jq4 d;
-    public c7c e;
-    public long f;
+import android.app.Activity;
+import android.text.TextPaint;
+import android.text.style.ClickableSpan;
+import android.view.View;
+import org.telegram.messenger.voip.GroupCallMessage;
+import org.telegram.ui.ActionBar.ActionBarLayout;
+import org.telegram.ui.ActionBar.e;
+import org.telegram.ui.LaunchActivity;
+import org.telegram.ui.PremiumPreviewFragment;
 
-    public y31(int i, int i2, jq4 jq4Var) {
-        this.a = i2;
-        this.b = jq4Var;
+/* compiled from: r8-map-id-a1fbd2bd6d1f506293aad2a8b3024b9d8b92e90e827b38a0958e3a1a37fff2c9 */
+/* loaded from: classes2.dex */
+public final class y31 extends ClickableSpan {
+    public final /* synthetic */ byte a;
+    public final /* synthetic */ Object b;
+
+    public /* synthetic */ y31(Object obj, byte b) {
+        this.a = b;
+        this.b = obj;
     }
 
-    @Override // c7c
-    public final void a(long j, int i, int i2, int i3, b7c b7cVar) {
-        long j2 = this.f;
-        if (j2 != -9223372036854775807L && j >= j2) {
-            this.e = this.c;
+    @Override // android.text.style.ClickableSpan
+    public final void onClick(View view) {
+        GroupCallMessage groupCallMessage;
+        int i;
+        int i2;
+        byte b = this.a;
+        Object obj = this.b;
+        switch (b) {
+            case 0:
+                ((b41) obj).a.presentFragment(new PremiumPreviewFragment(0, "settings"));
+                break;
+            case 1:
+                uf1 uf1Var = (uf1) obj;
+                k11.u(uf1Var.getContext(), "https://fragment.com/username/" + ((vf1) uf1Var.N).e.r);
+                break;
+            case 2:
+                ((xg1) obj).finishFragment();
+                break;
+            case 3:
+                ((rv0) obj).run();
+                break;
+            case 4:
+                p52 p52Var = (p52) obj;
+                ywc.O0(p52Var.J, p52Var.c, p52Var.getContext());
+                break;
+            case 5:
+                qd5 qd5Var = (qd5) obj;
+                nd5 nd5Var = qd5Var.J;
+                if (nd5Var != null && (groupCallMessage = qd5Var.I) != null) {
+                    ((hb5) nd5Var).a(groupCallMessage);
+                    break;
+                }
+                break;
+            case 6:
+                ((ActionBarLayout) ((LaunchActivity) obj).N()).S(new PremiumPreviewFragment(0, "gift"));
+                break;
+            case 7:
+                j86 j86Var = ((b86) obj).c;
+                ao0.y0(j86Var.n1, j86Var.H0, j86Var.R1, null);
+                break;
+            case 8:
+                ((ek6) obj).p(false);
+                break;
+            case 9:
+                break;
+            case 10:
+                ((ehb) obj).S1.T();
+                break;
+            case 11:
+                k0d k0dVar = (k0d) obj;
+                Activity parentActivity = k0dVar.getParentActivity();
+                i = ((e) k0dVar).currentAccount;
+                ywc.O0(i, k0dVar.getResourceProvider(), parentActivity);
+                break;
+            default:
+                z0d z0dVar = (z0d) obj;
+                Activity parentActivity2 = z0dVar.getParentActivity();
+                i2 = ((e) z0dVar).currentAccount;
+                ywc.O0(i2, z0dVar.getResourceProvider(), parentActivity2);
+                break;
         }
-        c7c c7cVar = this.e;
-        String str = mhc.a;
-        c7cVar.a(j, i, i2, i3, b7cVar);
     }
 
-    @Override // c7c
-    public final void b(n28 n28Var, int i, int i2) {
-        c7c c7cVar = this.e;
-        String str = mhc.a;
-        c7cVar.e(i, n28Var);
-    }
-
-    @Override // c7c
-    public final int c(f83 f83Var, int i, boolean z) {
-        c7c c7cVar = this.e;
-        String str = mhc.a;
-        return c7cVar.f(f83Var, i, z);
-    }
-
-    @Override // c7c
-    public final /* synthetic */ void e(int i, n28 n28Var) {
-        psb.b(this, n28Var, i);
-    }
-
-    @Override // c7c
-    public final int f(f83 f83Var, int i, boolean z) {
-        return c(f83Var, i, z);
-    }
-
-    @Override // c7c
-    public final void g(jq4 jq4Var) {
-        jq4 jq4Var2 = this.b;
-        if (jq4Var2 != null) {
-            jq4Var = jq4Var.d(jq4Var2);
+    @Override // android.text.style.ClickableSpan, android.text.style.CharacterStyle
+    public final void updateDrawState(TextPaint textPaint) {
+        byte b = this.a;
+        Object obj = this.b;
+        switch (b) {
+            case 0:
+                super.updateDrawState(textPaint);
+                textPaint.setUnderlineText(false);
+                break;
+            case 1:
+                super.updateDrawState(textPaint);
+                textPaint.setUnderlineText(false);
+                break;
+            case 2:
+                super.updateDrawState(textPaint);
+                textPaint.setUnderlineText(false);
+                break;
+            case 3:
+                super.updateDrawState(textPaint);
+                textPaint.setUnderlineText(false);
+                break;
+            case 4:
+                textPaint.setColor(xtb.v0(xtb.Fi, ((p52) obj).c));
+                textPaint.setUnderlineText(false);
+                break;
+            case 5:
+                break;
+            case 6:
+                super.updateDrawState(textPaint);
+                textPaint.setUnderlineText(false);
+                break;
+            case 7:
+                super.updateDrawState(textPaint);
+                textPaint.setUnderlineText(false);
+                int i = xtb.Xc;
+                j86 j86Var = ((b86) obj).c;
+                int i2 = j86.N2;
+                textPaint.setColor(xtb.v0(i, j86Var.H0));
+                break;
+            case 8:
+                super.updateDrawState(textPaint);
+                textPaint.setUnderlineText(false);
+                break;
+            case 9:
+                super.updateDrawState(textPaint);
+                textPaint.setUnderlineText(false);
+                Integer num = ((qq8) obj).l2;
+                if (num != null) {
+                    textPaint.setColor(num.intValue());
+                    break;
+                }
+                break;
+            case 10:
+                textPaint.setUnderlineText(false);
+                break;
+            case 11:
+                textPaint.setColor(((k0d) obj).getThemedColor(xtb.Fi));
+                textPaint.setUnderlineText(false);
+                break;
+            default:
+                textPaint.setColor(((z0d) obj).getThemedColor(xtb.Fi));
+                textPaint.setUnderlineText(false);
+                break;
         }
-        this.d = jq4Var;
-        c7c c7cVar = this.e;
-        String str = mhc.a;
-        c7cVar.g(jq4Var);
     }
 
-    @Override // c7c
-    public final void d(long j) {
+    private final void a(View view) {
+    }
+
+    private final void b(TextPaint textPaint) {
     }
 }

@@ -1,192 +1,85 @@
 // default package
 
-import android.animation.ObjectAnimator;
-import android.graphics.Paint;
-import android.util.Property;
-import android.view.MotionEvent;
+import android.content.Context;
+import android.graphics.Canvas;
 import android.view.View;
-import android.view.animation.OvershootInterpolator;
-import android.widget.FrameLayout;
+import org.telegram.tgnet.TLObject;
+import org.telegram.tgnet.TLRPC;
 
-/* compiled from: r8-map-id-f62e236920763c998eb624a0ee24bec0d616b5d14d253ce5ce80e1d3a8d76c43 */
+/* compiled from: r8-map-id-a1fbd2bd6d1f506293aad2a8b3024b9d8b92e90e827b38a0958e3a1a37fff2c9 */
 /* loaded from: classes2.dex */
-public abstract class lp0 extends FrameLayout {
-    public ObjectAnimator a;
-    public e59 b;
-    public eu c;
-    public Paint d;
+public abstract class lp0 extends View {
+    public final stb a;
+    public final mp0 b;
+    public final b4c c;
+    public int d;
     public float e;
-    public boolean f;
-    public float h;
-    public boolean n;
-    public ul0 r;
 
-    public final void a() {
-        ObjectAnimator objectAnimator = this.a;
-        if (objectAnimator != null) {
-            objectAnimator.removeAllListeners();
-            this.a.cancel();
-            this.a = null;
-        }
+    public lp0(int i, stb stbVar, Context context) {
+        super(context);
+        this.a = stbVar;
+        this.b = new mp0(i, stbVar, context);
+        b4c b4cVar = new b4c(i, this, stbVar, true);
+        this.c = b4cVar;
+        b4cVar.e = new nqb("", 14.0f, ol.o());
     }
 
-    public final void b() {
-        eu euVar = this.c;
-        ul0 ul0Var = this.r;
-        if (ul0Var != null) {
-            ul0Var.setBounds(0, ((int) this.h) - gl.M(25.0f), getMeasuredWidth(), gl.M(5.0f) + getMeasuredHeight());
-            euVar.invalidateOutline();
-            euVar.invalidate();
-        }
+    public final void a(float f, int i) {
+        this.d = i;
+        this.e = f;
     }
 
-    public final void c() {
-        if (this.f) {
-            return;
-        }
-        this.f = true;
-        a();
-        eu euVar = this.c;
-        ObjectAnimator ofFloat = ObjectAnimator.ofFloat(euVar, (Property<eu, Float>) FrameLayout.TRANSLATION_Y, euVar.getTranslationY(), (getMeasuredHeight() - this.h) + gl.M(40.0f));
-        this.a = ofFloat;
-        ofFloat.addListener(new h0(this, (byte) 25));
-        this.a.setDuration(150L);
-        this.a.setInterpolator(q53.f);
-        this.a.start();
-        pp0 pp0Var = ((fy1) this).w.m0;
-        if (pp0Var != null) {
-            pp0Var.setOpened(false);
-        }
+    public int getSideMenuWidth() {
+        return 0;
     }
 
-    public final void d(boolean z) {
-        if (this.f) {
-            return;
-        }
-        eu euVar = this.c;
-        ObjectAnimator ofFloat = ObjectAnimator.ofFloat(euVar, (Property<eu, Float>) FrameLayout.TRANSLATION_Y, euVar.getTranslationY(), 0.0f);
-        this.a = ofFloat;
-        if (z) {
-            ofFloat.setDuration(320L);
-            this.a.setInterpolator(new OvershootInterpolator(0.8f));
+    @Override // android.view.View
+    public final void onDraw(Canvas canvas) {
+        super.onDraw(canvas);
+        int sideMenuWidth = getSideMenuWidth();
+        int measuredWidth = getMeasuredWidth();
+        mp0 mp0Var = this.b;
+        int i = ((measuredWidth - mp0Var.h) + sideMenuWidth) / 2;
+        int M = ol.M(34.0f);
+        int measuredWidth2 = getMeasuredWidth();
+        float f = sideMenuWidth;
+        float f2 = f / 2.0f;
+        int i2 = this.d;
+        float f3 = this.e;
+        stb stbVar = this.a;
+        if (stbVar != null) {
+            stbVar.c(f2, f3, measuredWidth2, i2);
         } else {
-            ofFloat.setDuration(150L);
-            this.a.setInterpolator(q53.f);
+            xtb.q(f2, f3, measuredWidth2, i2);
         }
-        this.a.start();
+        this.c.c(canvas, getWidth(), f, 0.0f, 1.0f, 1.0f, false);
+        mp0Var.setBounds(i, M, mp0Var.h + i, mp0Var.i + M);
+        mp0Var.draw(canvas);
     }
 
-    @Override // android.view.ViewGroup, android.view.View
-    public final boolean dispatchTouchEvent(MotionEvent motionEvent) {
-        if (motionEvent.getAction() != 0 || motionEvent.getY() >= this.h - gl.M(24.0f)) {
-            return super.dispatchTouchEvent(motionEvent);
-        }
-        return false;
-    }
-
-    public ub9 getListView() {
-        return this.c;
-    }
-
-    @Override // android.view.ViewGroup
-    public int getNestedScrollAxes() {
-        return this.b.b();
-    }
-
-    @Override // android.widget.FrameLayout, android.view.View
+    @Override // android.view.View
     public final void onMeasure(int i, int i2) {
-        eu euVar = this.c;
-        super.onMeasure(i, i2);
-        if (this.n && !this.f) {
-            euVar.setTranslationY(gl.M(16.0f) + (euVar.getMeasuredHeight() - euVar.getPaddingTop()));
-            d(true);
-            this.n = false;
-        }
-        b();
+        super.onMeasure(View.MeasureSpec.makeMeasureSpec(View.MeasureSpec.getSize(i), TLObject.FLAG_30), op8.E(40.0f, this.b.i, TLObject.FLAG_30));
     }
 
-    @Override // android.view.ViewGroup, android.view.ViewParent
-    public final boolean onNestedFling(View view, float f, float f2, boolean z) {
-        return false;
-    }
-
-    @Override // android.view.ViewGroup, android.view.ViewParent
-    public final boolean onNestedPreFling(View view, float f, float f2) {
-        return false;
-    }
-
-    @Override // android.view.ViewGroup, android.view.ViewParent
-    public final void onNestedPreScroll(View view, int i, int i2, int[] iArr) {
-        eu euVar = this.c;
-        if (this.f) {
-            return;
+    public void setDialogId(long j) {
+        mp0 mp0Var = this.b;
+        nqb nqbVar = mp0Var.d;
+        TLRPC.User X1 = zg7.s1(mp0Var.b).X1(Long.valueOf(j));
+        nqb nqbVar2 = mp0Var.e;
+        nqbVar2.l(1);
+        nqbVar2.o(9999.0f);
+        nqbVar2.p(pf6.a0(null, null, 2131753055, mhc.r(X1)));
+        float b = (nqbVar2.b() / 2.0f) * 1.2f;
+        nqbVar2.l(4);
+        float f = (int) (ol.q.x * 0.95f);
+        nqbVar2.o(Math.min(f, b));
+        if (nqbVar2.b.getLineCount() > 2) {
+            nqbVar2.o(Math.min(f, b * 1.2f));
         }
-        a();
-        float translationY = euVar.getTranslationY();
-        if (translationY <= 0.0f || i2 <= 0) {
-            return;
-        }
-        float f = translationY - i2;
-        iArr[1] = i2;
-        euVar.setTranslationY(f >= 0.0f ? f : 0.0f);
-        invalidate();
-    }
-
-    @Override // android.view.ViewGroup, android.view.ViewParent
-    public final void onNestedScroll(View view, int i, int i2, int i3, int i4) {
-        eu euVar = this.c;
-        if (this.f) {
-            return;
-        }
-        a();
-        if (i4 != 0) {
-            float translationY = euVar.getTranslationY() - i4;
-            if (translationY < 0.0f) {
-                translationY = 0.0f;
-            }
-            euVar.setTranslationY(translationY);
-            invalidate();
-        }
-    }
-
-    @Override // android.view.ViewGroup, android.view.ViewParent
-    public final void onNestedScrollAccepted(View view, View view2, int i) {
-        this.b.b = i;
-        if (this.f) {
-            return;
-        }
-        a();
-    }
-
-    @Override // android.view.ViewGroup, android.view.ViewParent
-    public final boolean onStartNestedScroll(View view, View view2, int i) {
-        return !this.f && i == 2;
-    }
-
-    @Override // android.view.ViewGroup, android.view.ViewParent
-    public final void onStopNestedScroll(View view) {
-        this.b.b = 0;
-        boolean z = this.f;
-        if (z || z) {
-            return;
-        }
-        if (this.c.getTranslationY() > gl.M(16.0f)) {
-            c();
-        } else {
-            d(false);
-        }
-    }
-
-    public void setBackgroundDrawable(ul0 ul0Var) {
-        this.r = ul0Var;
-        ul0Var.s(gl.M(22.0f));
-        this.r.r(gl.M(5.0f));
-        eu euVar = this.c;
-        ol0 ol0Var = ul0Var.T;
-        if (ol0Var == null) {
-            ol0Var = new ol0(ul0Var, (byte) 0);
-            ul0Var.T = ol0Var;
-        }
-        euVar.setOutlineProvider(ol0Var);
+        float min = Math.min(Math.max(Math.max(0.0f, nqbVar2.b()), nqbVar.b()) + ol.M(32.0f), f);
+        float h = nqbVar2.h() + nqbVar.h() + ol.M(17.0f) + 0.0f + ol.M(70.0f) + ol.M(14.0f) + ol.M(4.0f) + ol.M(2.0f) + ol.M(20.0f) + ol.M(5.0f);
+        mp0Var.h = (int) min;
+        mp0Var.i = (int) h;
     }
 }

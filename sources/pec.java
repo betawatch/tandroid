@@ -1,26 +1,40 @@
 // default package
 
-import android.graphics.Canvas;
-import android.graphics.drawable.ColorDrawable;
+import java.io.FileOutputStream;
+import java.io.OutputStream;
 
-/* compiled from: r8-map-id-f62e236920763c998eb624a0ee24bec0d616b5d14d253ce5ce80e1d3a8d76c43 */
-/* loaded from: classes2.dex */
-public final class pec extends ColorDrawable {
-    public final int a;
-    public final atb b;
+/* compiled from: r8-map-id-a1fbd2bd6d1f506293aad2a8b3024b9d8b92e90e827b38a0958e3a1a37fff2c9 */
+/* loaded from: classes.dex */
+public final class pec extends OutputStream {
+    public final FileOutputStream a;
 
-    public pec(int i, atb atbVar) {
-        super(etb.v0(i, atbVar));
-        this.a = i;
-        this.b = atbVar;
+    public pec(FileOutputStream fileOutputStream) {
+        this.a = fileOutputStream;
     }
 
-    @Override // android.graphics.drawable.ColorDrawable, android.graphics.drawable.Drawable
-    public final void draw(Canvas canvas) {
-        int v0 = etb.v0(this.a, this.b);
-        if (getColor() != v0) {
-            setColor(v0);
-        }
-        super.draw(canvas);
+    @Override // java.io.OutputStream, java.io.Flushable
+    public final void flush() {
+        this.a.flush();
+    }
+
+    @Override // java.io.OutputStream
+    public final void write(byte[] bArr) {
+        bArr.getClass();
+        this.a.write(bArr);
+    }
+
+    @Override // java.io.OutputStream
+    public final void write(int i) {
+        this.a.write(i);
+    }
+
+    @Override // java.io.OutputStream
+    public final void write(byte[] bArr, int i, int i2) {
+        bArr.getClass();
+        this.a.write(bArr, i, i2);
+    }
+
+    @Override // java.io.OutputStream, java.io.Closeable, java.lang.AutoCloseable
+    public final void close() {
     }
 }

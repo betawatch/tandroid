@@ -1,6 +1,99 @@
 // default package
 
-/* compiled from: r8-map-id-f62e236920763c998eb624a0ee24bec0d616b5d14d253ce5ce80e1d3a8d76c43 */
-/* loaded from: classes2.dex */
-public interface va4 {
+import java.util.Hashtable;
+import java.util.StringTokenizer;
+
+/* compiled from: r8-map-id-a1fbd2bd6d1f506293aad2a8b3024b9d8b92e90e827b38a0958e3a1a37fff2c9 */
+/* loaded from: classes.dex */
+public final class va4 {
+    public static final Hashtable b;
+    public static final Object[] c;
+    public static /* synthetic */ Class d;
+    public final ClassLoader a;
+
+    static {
+        Hashtable hashtable = new Hashtable();
+        b = hashtable;
+        hashtable.put("void", Void.TYPE);
+        hashtable.put("boolean", Boolean.TYPE);
+        hashtable.put("byte", Byte.TYPE);
+        hashtable.put("char", Character.TYPE);
+        hashtable.put("short", Short.TYPE);
+        hashtable.put("int", Integer.TYPE);
+        hashtable.put("long", Long.TYPE);
+        hashtable.put("float", Float.TYPE);
+        hashtable.put("double", Double.TYPE);
+        c = new Object[0];
+    }
+
+    public va4(Class cls, String str) {
+        this.a = cls.getClassLoader();
+    }
+
+    /* JADX WARN: Unreachable blocks removed: 3, instructions: 5 */
+    public static Class a(ClassLoader classLoader, String str) {
+        if (str.equals("*")) {
+            return null;
+        }
+        Class cls = (Class) b.get(str);
+        if (cls != null) {
+            return cls;
+        }
+        try {
+            return classLoader == null ? Class.forName(str) : Class.forName(str, false, classLoader);
+        } catch (ClassNotFoundException unused) {
+            Class<ClassNotFoundException> cls2 = d;
+            if (cls2 == null) {
+                cls2 = ClassNotFoundException.class;
+                d = cls2;
+            }
+            return cls2;
+        }
+    }
+
+    public static d5d b(gj4 gj4Var, Object obj, Object obj2) {
+        boolean z = false;
+        return new d5d(gj4Var, obj, obj2, c, z, (byte) 6);
+    }
+
+    public static d5d c(gj4 gj4Var, Object obj, Object obj2, Object obj3) {
+        return new d5d(gj4Var, obj, obj2, new Object[]{obj3}, false, (byte) 6);
+    }
+
+    public final ia d(String str, String str2, String str3, String str4, String str5) {
+        ClassLoader classLoader = this.a;
+        Class a = a(classLoader, str2);
+        StringTokenizer stringTokenizer = new StringTokenizer(str3, ":");
+        int countTokens = stringTokenizer.countTokens();
+        Class[] clsArr = new Class[countTokens];
+        for (int i = 0; i < countTokens; i++) {
+            clsArr[i] = a(classLoader, stringTokenizer.nextToken());
+        }
+        StringTokenizer stringTokenizer2 = new StringTokenizer(str4, ":");
+        int countTokens2 = stringTokenizer2.countTokens();
+        String[] strArr = new String[countTokens2];
+        for (int i2 = 0; i2 < countTokens2; i2++) {
+            strArr[i2] = stringTokenizer2.nextToken();
+        }
+        StringTokenizer stringTokenizer3 = new StringTokenizer("", ":");
+        int countTokens3 = stringTokenizer3.countTokens();
+        Class[] clsArr2 = new Class[countTokens3];
+        for (int i3 = 0; i3 < countTokens3; i3++) {
+            clsArr2[i3] = a(classLoader, stringTokenizer3.nextToken());
+        }
+        Class a2 = a(classLoader, str5);
+        ia iaVar = new ia((byte) 2);
+        iaVar.b = 1;
+        iaVar.c = str;
+        iaVar.e = a;
+        iaVar.g = clsArr;
+        iaVar.h = a2;
+        return iaVar;
+    }
+
+    public final gj4 e(ia iaVar) {
+        gj4 gj4Var = new gj4((byte) 9, false);
+        gj4Var.b = iaVar;
+        return gj4Var;
+    }
 }

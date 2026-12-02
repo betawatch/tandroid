@@ -1,185 +1,207 @@
 // default package
 
-import android.animation.AnimatorSet;
-import android.animation.ValueAnimator;
 import android.app.Activity;
-import android.content.Context;
-import android.content.Intent;
 import android.graphics.Canvas;
-import android.graphics.Point;
+import android.graphics.RectF;
 import android.view.MotionEvent;
-import android.view.ViewConfiguration;
-import android.view.ViewParent;
-import android.view.WindowManager;
+import android.view.View;
 import android.widget.FrameLayout;
-import org.telegram.messenger.a;
-import org.telegram.ui.LaunchActivity;
+import org.telegram.ui.ActionBar.a;
 
-/* compiled from: r8-map-id-f62e236920763c998eb624a0ee24bec0d616b5d14d253ce5ce80e1d3a8d76c43 */
+/* compiled from: r8-map-id-a1fbd2bd6d1f506293aad2a8b3024b9d8b92e90e827b38a0958e3a1a37fff2c9 */
 /* loaded from: classes2.dex */
 public final class lqc extends FrameLayout {
-    public static final /* synthetic */ int h = 0;
-    public final float a;
+    public float a;
     public float b;
-    public float c;
-    public float d;
-    public float e;
-    public final /* synthetic */ mqc f;
+    public boolean c;
+    public long d;
+    public final /* synthetic */ qqc e;
 
     /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
-    public lqc(mqc mqcVar, Context context) {
-        super(context);
-        this.f = mqcVar;
-        this.a = ViewConfiguration.get(context).getScaledTouchSlop();
-        setOutlineProvider(new xi((byte) 22));
-        setClipToOutline(true);
+    public lqc(qqc qqcVar, Activity activity) {
+        super(activity);
+        this.e = qqcVar;
     }
 
-    @Override // android.view.ViewGroup, android.view.View
-    public final void dispatchDraw(Canvas canvas) {
-        mqc mqcVar = this.f;
-        prc prcVar = mqcVar.r;
-        prc prcVar2 = mqcVar.s;
-        prcVar.setPivotX(prcVar2.getMeasuredWidth());
-        prcVar.setPivotY(prcVar2.getMeasuredHeight());
-        prcVar.setTranslationX((1.0f / getScaleX()) * (-gl.M(4.0f)) * mqcVar.w);
-        prcVar.setTranslationY((1.0f / getScaleY()) * (-gl.M(4.0f)) * mqcVar.w);
-        prcVar.setRoundCorners((1.0f / getScaleY()) * gl.M(8.0f) * mqcVar.w);
-        prcVar.setScaleX(((1.0f - mqcVar.w) * 0.6f) + 0.4f);
-        prcVar.setScaleY(((1.0f - mqcVar.w) * 0.6f) + 0.4f);
-        prcVar.setAlpha(Math.min(1.0f, 1.0f - mqcVar.w));
-        super.dispatchDraw(canvas);
-    }
-
-    @Override // android.widget.FrameLayout, android.view.View
-    public final void onMeasure(int i, int i2) {
-        super.onMeasure(i, i2);
-        this.b = gl.M(16.0f);
-        this.c = gl.M(16.0f);
-        this.d = gl.M(60.0f);
-        this.e = gl.M(16.0f);
-    }
-
-    /* JADX WARN: Code restructure failed: missing block: B:11:0x0029, code lost:
+    /* JADX WARN: Code restructure failed: missing block: B:23:0x001a, code lost:
     
-        if (r4 != 3) goto L61;
+        if (r0.b0 == false) goto L20;
      */
-    @Override // android.view.View
+    @Override // android.view.ViewGroup
     /*
         Code decompiled incorrectly, please refer to instructions dump.
     */
-    public final boolean onTouchEvent(MotionEvent motionEvent) {
-        mqc mqcVar = this.f;
-        if (mqc.T || mqc.U == null) {
-            return false;
-        }
-        gl.r(mqcVar.O);
-        float rawX = motionEvent.getRawX();
-        float rawY = motionEvent.getRawY();
-        ViewParent parent = getParent();
-        int action = motionEvent.getAction();
-        if (action != 0) {
-            if (action != 1) {
-                if (action == 2) {
-                    mqc mqcVar2 = this.f;
-                    float f = rawX - mqcVar2.J;
-                    float f2 = rawY - mqcVar2.K;
-                    if (!mqcVar2.L) {
-                        float f3 = (f2 * f2) + (f * f);
-                        float f4 = this.a;
-                        if (f3 > f4 * f4) {
-                            if (parent != null) {
-                                parent.requestDisallowInterceptTouchEvent(true);
-                            }
-                            mqcVar2 = this.f;
-                            mqcVar2.L = true;
-                            mqcVar2.J = rawX;
-                            mqcVar2.K = rawY;
-                            f = 0.0f;
-                            f2 = 0.0f;
-                        }
-                    }
-                    if (mqcVar2.L) {
-                        WindowManager.LayoutParams layoutParams = mqcVar2.d;
-                        layoutParams.x = (int) (layoutParams.x + f);
-                        layoutParams.y = (int) (layoutParams.y + f2);
-                        mqcVar2.J = rawX;
-                        mqcVar2.K = rawY;
-                        gl.O3(mqcVar2.c, mqcVar2.a, layoutParams);
-                        return true;
-                    }
-                }
-            }
-            AnimatorSet animatorSet = this.f.P;
-            if (animatorSet != null) {
-                animatorSet.cancel();
-            }
-            if (motionEvent.getAction() == 1 && !this.f.L && System.currentTimeMillis() - this.f.M < 150) {
-                Context context = getContext();
-                if (context instanceof LaunchActivity) {
-                    if (a.x) {
-                        Intent intent = new Intent(context, (Class<?>) LaunchActivity.class);
-                        intent.setAction("voip");
-                        context.startActivity(intent);
-                    } else {
-                        vpc.n((Activity) context, this.f.N);
-                    }
-                }
-                this.f.L = false;
+    public final boolean drawChild(Canvas canvas, View view, long j) {
+        qqc qqcVar = this.e;
+        if (view == qqcVar.w) {
+            if (qqcVar.n0 || qqcVar.m0) {
                 return false;
             }
-            if (parent != null) {
-                parent.requestDisallowInterceptTouchEvent(false);
-                Point point = gl.q;
-                int i = point.x;
-                int i2 = point.y + mqc.W;
-                float f5 = this.d;
-                float f6 = this.e;
-                mqc mqcVar3 = this.f;
-                float left = mqcVar3.b.getLeft() + mqcVar3.d.x;
-                float measuredWidth = this.f.b.getMeasuredWidth() + left;
-                mqc mqcVar4 = this.f;
-                float top = mqcVar4.b.getTop() + mqcVar4.d.y;
-                float measuredHeight = this.f.b.getMeasuredHeight() + top;
-                this.f.P = new AnimatorSet();
-                float f7 = this.b;
-                if (left < f7) {
-                    mqc mqcVar5 = this.f;
-                    ValueAnimator ofFloat = ValueAnimator.ofFloat(mqcVar5.d.x, f7 - mqcVar5.b.getLeft());
-                    ofFloat.addUpdateListener(this.f.Q);
-                    this.f.P.playTogether(ofFloat);
-                } else if (measuredWidth > i - this.c) {
-                    mqc mqcVar6 = this.f;
-                    ValueAnimator ofFloat2 = ValueAnimator.ofFloat(mqcVar6.d.x, (i - mqcVar6.b.getRight()) - this.c);
-                    ofFloat2.addUpdateListener(this.f.Q);
-                    this.f.P.playTogether(ofFloat2);
-                }
-                if (top < f5) {
-                    mqc mqcVar7 = this.f;
-                    ValueAnimator ofFloat3 = ValueAnimator.ofFloat(mqcVar7.d.y, f5 - mqcVar7.b.getTop());
-                    ofFloat3.addUpdateListener(this.f.R);
-                    this.f.P.playTogether(ofFloat3);
-                } else if (measuredHeight > i2 - f6) {
-                    mqc mqcVar8 = this.f;
-                    ValueAnimator ofFloat4 = ValueAnimator.ofFloat(mqcVar8.d.y, (i2 - mqcVar8.b.getMeasuredHeight()) - f6);
-                    ofFloat4.addUpdateListener(this.f.R);
-                    this.f.P.playTogether(ofFloat4);
-                }
-                this.f.P.setDuration(150L).setInterpolator(q53.f);
-                this.f.P.start();
+        } else if (view != qqcVar.d0) {
+            if (view == qqcVar.Z) {
             }
-            this.f.L = false;
-            mqc.U.getClass();
-            return true;
+            return super.drawChild(canvas, view, j);
         }
-        mqc mqcVar9 = this.f;
-        mqcVar9.J = rawX;
-        mqcVar9.K = rawY;
-        mqcVar9.M = System.currentTimeMillis();
-        AnimatorSet animatorSet2 = this.f.P;
-        if (animatorSet2 != null) {
-            animatorSet2.cancel();
+        if (qqcVar.g1 || qqcVar.i1 != null) {
+            canvas.save();
+            float f = qqcVar.f1;
+            canvas.scale(f, f, qqcVar.b1, qqcVar.c1);
+            canvas.translate(qqcVar.Y0, qqcVar.Z0);
+            boolean drawChild = super.drawChild(canvas, view, j);
+            canvas.restore();
+            return drawChild;
         }
-        return true;
+        return super.drawChild(canvas, view, j);
+    }
+
+    @Override // android.view.ViewGroup
+    public final boolean onInterceptTouchEvent(MotionEvent motionEvent) {
+        qqc qqcVar = this.e;
+        aqc aqcVar = qqcVar.T0;
+        if (motionEvent.getActionMasked() == 1) {
+            qqcVar.E.b(false, false);
+            qqcVar.w.a();
+            ol.r(aqcVar);
+            if (qqcVar.p0 == 3) {
+                ol.e3(aqcVar, 10000L);
+            }
+        }
+        return super.onInterceptTouchEvent(motionEvent);
+    }
+
+    @Override // android.view.View
+    public final boolean onTouchEvent(MotionEvent motionEvent) {
+        atc atcVar;
+        qqc qqcVar = this.e;
+        aqc aqcVar = qqcVar.T0;
+        if (motionEvent.getActionMasked() == 1) {
+            qqcVar.E.b(false, false);
+            qqcVar.w.a();
+            ol.r(aqcVar);
+            if (qqcVar.p0 == 3) {
+                ol.e3(aqcVar, 10000L);
+            }
+        }
+        if (!qqcVar.h1 && !qqcVar.a1 && !qqcVar.g1 && motionEvent.getActionMasked() != 0) {
+            qqcVar.e();
+            return false;
+        }
+        if (motionEvent.getActionMasked() == 0) {
+            qqcVar.h1 = false;
+            qqcVar.a1 = false;
+            qqcVar.g1 = false;
+        }
+        ksc kscVar = qqcVar.m0 ? qqcVar.d0 : qqcVar.e0;
+        if (motionEvent.getActionMasked() == 0 || motionEvent.getActionMasked() == 5) {
+            if (motionEvent.getActionMasked() == 0) {
+                RectF rectF = ol.P;
+                rectF.set(kscVar.getX(), kscVar.getY(), kscVar.getX() + kscVar.getMeasuredWidth(), kscVar.getY() + kscVar.getMeasuredHeight());
+                rectF.inset(((kscVar.getMeasuredHeight() * kscVar.U) - kscVar.getMeasuredHeight()) / 2.0f, ((kscVar.getMeasuredWidth() * kscVar.U) - kscVar.getMeasuredWidth()) / 2.0f);
+                boolean z = ed5.q5;
+                float f = rectF.top;
+                if (z) {
+                    rectF.top = Math.max(f, a.getCurrentActionBarHeight());
+                    rectF.right = Math.min(rectF.right, kscVar.getMeasuredWidth() - ol.M(90.0f));
+                } else {
+                    rectF.top = Math.max(f, a.getCurrentActionBarHeight());
+                    rectF.bottom = Math.min(rectF.bottom, kscVar.getMeasuredHeight() - ol.M(90.0f));
+                }
+                boolean contains = rectF.contains(motionEvent.getX(), motionEvent.getY());
+                qqcVar.h1 = contains;
+                if (!contains) {
+                    qqcVar.e();
+                }
+            }
+            if (qqcVar.h1 && !qqcVar.a1 && motionEvent.getPointerCount() == 2) {
+                qqcVar.X0 = (float) Math.hypot(motionEvent.getX(1) - motionEvent.getX(0), motionEvent.getY(1) - motionEvent.getY(0));
+                float x = (motionEvent.getX(1) + motionEvent.getX(0)) / 2.0f;
+                qqcVar.b1 = x;
+                qqcVar.V0 = x;
+                float y = (motionEvent.getY(1) + motionEvent.getY(0)) / 2.0f;
+                qqcVar.c1 = y;
+                qqcVar.W0 = y;
+                qqcVar.f1 = 1.0f;
+                qqcVar.d1 = motionEvent.getPointerId(0);
+                qqcVar.e1 = motionEvent.getPointerId(1);
+                qqcVar.a1 = true;
+            }
+        } else if (motionEvent.getActionMasked() == 2 && qqcVar.a1) {
+            int i = -1;
+            int i2 = -1;
+            for (int i3 = 0; i3 < motionEvent.getPointerCount(); i3++) {
+                if (qqcVar.d1 == motionEvent.getPointerId(i3)) {
+                    i = i3;
+                }
+                if (qqcVar.e1 == motionEvent.getPointerId(i3)) {
+                    i2 = i3;
+                }
+            }
+            if (i == -1 || i2 == -1) {
+                getParent().requestDisallowInterceptTouchEvent(false);
+                qqcVar.e();
+            } else {
+                float hypot = ((float) Math.hypot(motionEvent.getX(i2) - motionEvent.getX(i), motionEvent.getY(i2) - motionEvent.getY(i))) / qqcVar.X0;
+                qqcVar.f1 = hypot;
+                if (hypot > 1.005f && !qqcVar.g1) {
+                    qqcVar.X0 = (float) Math.hypot(motionEvent.getX(i2) - motionEvent.getX(i), motionEvent.getY(i2) - motionEvent.getY(i));
+                    float x2 = (motionEvent.getX(i2) + motionEvent.getX(i)) / 2.0f;
+                    qqcVar.b1 = x2;
+                    qqcVar.V0 = x2;
+                    float y2 = (motionEvent.getY(i2) + motionEvent.getY(i)) / 2.0f;
+                    qqcVar.c1 = y2;
+                    qqcVar.W0 = y2;
+                    qqcVar.f1 = 1.0f;
+                    qqcVar.Y0 = 0.0f;
+                    qqcVar.Z0 = 0.0f;
+                    getParent().requestDisallowInterceptTouchEvent(true);
+                    qqcVar.g1 = true;
+                    qqcVar.a1 = true;
+                }
+                float x3 = (motionEvent.getX(i2) + motionEvent.getX(i)) / 2.0f;
+                float y3 = (motionEvent.getY(i2) + motionEvent.getY(i)) / 2.0f;
+                float f2 = qqcVar.V0 - x3;
+                float f3 = qqcVar.W0 - y3;
+                float f4 = qqcVar.f1;
+                qqcVar.Y0 = (-f2) / f4;
+                qqcVar.Z0 = (-f3) / f4;
+                invalidate();
+            }
+        } else if (motionEvent.getActionMasked() == 1 || ((motionEvent.getActionMasked() == 6 && motionEvent.getPointerCount() >= 2 && ((qqcVar.d1 == motionEvent.getPointerId(0) && qqcVar.e1 == motionEvent.getPointerId(1)) || (qqcVar.d1 == motionEvent.getPointerId(1) && qqcVar.e1 == motionEvent.getPointerId(0)))) || motionEvent.getActionMasked() == 3)) {
+            getParent().requestDisallowInterceptTouchEvent(false);
+            qqcVar.e();
+        }
+        qqcVar.s.invalidate();
+        int action = motionEvent.getAction();
+        if (action == 0) {
+            this.a = motionEvent.getX();
+            this.b = motionEvent.getY();
+            this.c = true;
+            this.d = System.currentTimeMillis();
+        } else if (action != 1) {
+            if (action == 3) {
+                this.c = false;
+            }
+        } else if (this.c) {
+            float x4 = motionEvent.getX() - this.a;
+            float y4 = motionEvent.getY() - this.b;
+            long currentTimeMillis = System.currentTimeMillis();
+            float f5 = (y4 * y4) + (x4 * x4);
+            float f6 = qqcVar.t0;
+            if (f5 < f6 * f6 && currentTimeMillis - this.d < 300 && currentTimeMillis - qqcVar.K0 > 300) {
+                qqcVar.K0 = System.currentTimeMillis();
+                if (qqcVar.C0) {
+                    qqcVar.c(false);
+                } else if (qqcVar.z0) {
+                    qqcVar.r(!qqcVar.x0);
+                    qqcVar.q0 = qqcVar.p0;
+                    if (!qqcVar.x0 && (atcVar = qqcVar.N0) != null && atcVar.W) {
+                        atcVar.f(true);
+                    }
+                    qqcVar.y();
+                }
+            }
+            this.c = false;
+        }
+        return qqcVar.h1 || this.c;
     }
 }

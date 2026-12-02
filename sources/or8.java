@@ -1,182 +1,152 @@
 // default package
 
-import j$.util.DesugarCollections;
-import java.util.ArrayList;
-import java.util.Collections;
-import java.util.HashMap;
-import java.util.Iterator;
-import java.util.LinkedHashMap;
-import java.util.LinkedHashSet;
-import java.util.Locale;
-import java.util.Map;
-import java.util.Set;
-import java.util.concurrent.ExecutorService;
-import java.util.concurrent.Executors;
+import android.animation.ValueAnimator;
+import android.content.Context;
+import android.graphics.Canvas;
+import android.graphics.Paint;
+import android.graphics.PorterDuff;
+import android.graphics.PorterDuffColorFilter;
+import android.graphics.RectF;
+import android.graphics.drawable.Drawable;
+import android.text.Layout;
+import android.text.SpannableString;
+import android.text.SpannableStringBuilder;
+import android.text.StaticLayout;
+import android.text.TextPaint;
+import android.text.style.ImageSpan;
+import android.view.View;
+import android.view.accessibility.AccessibilityNodeInfo;
+import org.telegram.messenger.Utilities;
+import org.telegram.messenger.beta.R;
+import org.telegram.tgnet.TLObject;
 
-/* compiled from: r8-map-id-f62e236920763c998eb624a0ee24bec0d616b5d14d253ce5ce80e1d3a8d76c43 */
+/* compiled from: r8-map-id-a1fbd2bd6d1f506293aad2a8b3024b9d8b92e90e827b38a0958e3a1a37fff2c9 */
 /* loaded from: classes3.dex */
-public final class or8 implements AutoCloseable {
-    public long e;
-    public boolean f;
-    public gl2 h;
-    public Throwable n;
-    public volatile Set r;
-    public final Object a = new Object();
-    public final LinkedHashMap c = new LinkedHashMap(16, 0.75f, true);
-    public final HashMap d = new HashMap();
-    public final ExecutorService b = Executors.newSingleThreadExecutor(new h30((byte) 4));
+public final class or8 extends View {
+    public final Paint a;
+    public final Paint b;
+    public final StaticLayout c;
+    public final float d;
+    public final float e;
+    public final int f;
+    public final int h;
+    public final boolean n;
+    public final tm r;
+    public boolean s;
+    public float w;
+    public ValueAnimator x;
+    public final /* synthetic */ pr8 y;
 
-    public or8(x22 x22Var, x22 x22Var2) {
+    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
+    public or8(pr8 pr8Var, Context context, String str, boolean z) {
+        super(context);
+        CharSequence upperCase;
+        this.y = pr8Var;
+        TextPaint textPaint = new TextPaint(1);
+        Paint paint = new Paint(1);
+        this.a = paint;
+        Paint paint2 = new Paint(1);
+        this.b = paint2;
+        this.r = new tm(this, 0L, 220L, j63.h);
+        this.s = true;
+        this.n = z;
+        paint.setColor(-15098625);
+        paint2.setColor(1610612736);
+        textPaint.setTextSize(ol.M(13.0f));
+        textPaint.setColor(-1);
+        textPaint.setTypeface(ol.o());
+        if (z) {
+            SpannableString spannableString = new SpannableString(">");
+            Drawable mutate = getResources().getDrawable(R.drawable.attach_arrow_right).mutate();
+            mutate.setColorFilter(new PorterDuffColorFilter(-1, PorterDuff.Mode.SRC_IN));
+            mutate.setBounds(0, 0, ol.M(12.0f), ol.M(12.0f));
+            spannableString.setSpan(new ImageSpan(mutate, 2), 0, spannableString.length(), 33);
+            upperCase = pf6.a0 ? new SpannableStringBuilder(spannableString).append((CharSequence) "\u2009").append((CharSequence) str.toUpperCase()) : new SpannableStringBuilder(str.toUpperCase()).append((CharSequence) "\u2009").append((CharSequence) spannableString);
+        } else {
+            upperCase = str.toUpperCase();
+        }
+        StaticLayout staticLayout = new StaticLayout(upperCase, textPaint, ol.M(180.0f), Layout.Alignment.ALIGN_NORMAL, 1.0f, 0.0f, false);
+        this.c = staticLayout;
+        this.d = staticLayout.getLineCount() > 0 ? staticLayout.getLineLeft(0) : 0.0f;
+        float lineWidth = staticLayout.getLineCount() > 0 ? staticLayout.getLineWidth(0) : 0.0f;
+        this.e = lineWidth;
+        int M = ol.M(48.0f) + ((int) lineWidth);
+        this.f = M;
+        if (!z) {
+            this.f = Math.max(ol.M(80.0f), M);
+        }
+        this.h = ol.M(40.0f);
+        setOnClickListener(new ov7(this, (byte) 28));
     }
 
-    public static String b(String str) {
-        String lowerCase;
-        if (str == null) {
-            return "";
+    @Override // android.view.View
+    public final void onDraw(Canvas canvas) {
+        if (isPressed()) {
+            float f = this.w;
+            if (f != 1.0f) {
+                float min = (Math.min(40.0f, 1000.0f / ol.r) / 80.0f) + f;
+                this.w = min;
+                this.w = Utilities.i(min, 1.0f, 0.0f);
+                invalidate();
+            }
         }
-        lowerCase = str.trim().toLowerCase(Locale.ROOT);
-        lowerCase.getClass();
-        switch (lowerCase) {
-            case "c#":
-                return "csharp";
-            case "fc":
-                return "func";
-            case "c++":
-                return "cpp";
-            case "fif":
-                return "fift";
-            case "tl-b":
-                return "tlb";
-            default:
-                return lowerCase;
+        float e = this.r.e(false, this.s ? 1.0f : 0.5f);
+        int saveCount = canvas.getSaveCount();
+        if (e < 1.0f) {
+            canvas.saveLayerAlpha(0.0f, 0.0f, getWidth(), getHeight(), (int) (e * 255.0f), 31);
         }
+        float f2 = ((1.0f - this.w) * 0.1f) + 0.9f;
+        canvas.save();
+        canvas.scale(f2, f2, getWidth() / 2.0f, getHeight() / 2.0f);
+        canvas.drawRect(ol.M(25.0f), ol.M(4.0f), getWidth() - ol.M(25.0f), getHeight() - ol.M(4.0f), this.b);
+        canvas.saveLayerAlpha(0.0f, 0.0f, getWidth(), getHeight(), es7.d4, 31);
+        RectF rectF = ol.P;
+        rectF.set(ol.M(10.0f), ol.M(4.0f), getWidth() - ol.M(10.0f), getHeight() - ol.M(4.0f));
+        canvas.drawRoundRect(rectF, ol.M(20.0f), ol.M(20.0f), this.a);
+        canvas.save();
+        float M = (((this.f - this.e) / 2.0f) + ol.M(this.n ? 3.0f : 0.0f)) - this.d;
+        int height = getHeight();
+        StaticLayout staticLayout = this.c;
+        canvas.translate(M, (height - staticLayout.getHeight()) / 2.0f);
+        staticLayout.draw(canvas);
+        canvas.restore();
+        canvas.restoreToCount(saveCount);
     }
 
-    public final boolean a() {
-        synchronized (this.a) {
-            if (this.f) {
-                return false;
-            }
-            if (this.h != null) {
-                return true;
-            }
-            if (this.n == null) {
-                try {
-                    try {
-                        gl2 a = x22.a();
-                        try {
-                            LinkedHashSet linkedHashSet = new LinkedHashSet();
-                            Collections.addAll(linkedHashSet, a.a.a());
-                            if (linkedHashSet.contains("func")) {
-                                linkedHashSet.add("fc");
-                            }
-                            if (linkedHashSet.contains("fift")) {
-                                linkedHashSet.add("fif");
-                            }
-                            if (linkedHashSet.contains("tlb")) {
-                                linkedHashSet.add("tl-b");
-                            }
-                            this.r = DesugarCollections.unmodifiableSet(linkedHashSet);
-                            this.h = a;
-                            return true;
-                        } catch (Error | RuntimeException e) {
-                            a.close();
-                            throw e;
-                        }
-                    } catch (Exception e2) {
-                        e = e2;
-                        this.n = e;
-                        try {
-                            zd4.g(e, true);
-                        } catch (LinkageError | RuntimeException unused) {
-                        }
-                        return false;
-                    }
-                } catch (LinkageError e3) {
-                    e = e3;
-                    this.n = e;
-                    zd4.g(e, true);
-                    return false;
-                } catch (OutOfMemoryError e4) {
-                    e = e4;
-                    this.n = e;
-                    zd4.g(e, true);
-                    return false;
-                }
-            }
-            return false;
-        }
+    @Override // android.view.View
+    public final void onInitializeAccessibilityNodeInfo(AccessibilityNodeInfo accessibilityNodeInfo) {
+        super.onInitializeAccessibilityNodeInfo(accessibilityNodeInfo);
+        accessibilityNodeInfo.setClassName("android.widget.Button");
     }
 
-    public final void c(mr8 mr8Var, zo4 zo4Var) {
-        kr8 kr8Var = new kr8(mr8Var, zo4Var);
-        long j = kr8Var.b;
-        if (j > 8388608) {
-            return;
-        }
-        LinkedHashMap linkedHashMap = this.c;
-        linkedHashMap.put(mr8Var, kr8Var);
-        this.e += j;
-        while (true) {
-            if (linkedHashMap.size() <= 256 && this.e <= 8388608) {
+    @Override // android.view.View
+    public final void onMeasure(int i, int i2) {
+        super.onMeasure(View.MeasureSpec.makeMeasureSpec(this.f, TLObject.FLAG_30), View.MeasureSpec.makeMeasureSpec(this.h, TLObject.FLAG_30));
+    }
+
+    @Override // android.view.View
+    public final void setPressed(boolean z) {
+        ValueAnimator valueAnimator;
+        if (isPressed() != z) {
+            super.setPressed(z);
+            invalidate();
+            if (z && (valueAnimator = this.x) != null) {
+                valueAnimator.removeAllListeners();
+                this.x.cancel();
+            }
+            if (z) {
                 return;
             }
-            Map.Entry entry = (Map.Entry) linkedHashMap.entrySet().iterator().next();
-            this.e -= ((kr8) entry.getValue()).b;
-            linkedHashMap.remove(entry.getKey());
-        }
-    }
-
-    @Override // java.lang.AutoCloseable
-    public final void close() {
-        synchronized (this.a) {
-            if (this.f) {
-                return;
+            float f = this.w;
+            if (f != 0.0f) {
+                ValueAnimator ofFloat = ValueAnimator.ofFloat(f, 0.0f);
+                this.x = ofFloat;
+                ofFloat.addUpdateListener(new mt7(this, (byte) 17));
+                this.x.addListener(new kb8(this, (byte) 19));
+                z00.o(1.5f, this.x);
+                this.x.setDuration(350L);
+                this.x.start();
             }
-            this.f = true;
-            Iterator it = this.d.values().iterator();
-            while (true) {
-                int i = 0;
-                if (!it.hasNext()) {
-                    this.d.clear();
-                    this.c.clear();
-                    this.e = 0L;
-                    this.b.execute(new jr8(this, (byte) 0));
-                    this.b.shutdown();
-                    return;
-                }
-                ArrayList arrayList = (ArrayList) it.next();
-                int size = arrayList.size();
-                while (i < size) {
-                    Object obj = arrayList.get(i);
-                    i++;
-                    ((nr8) obj).a = null;
-                }
-            }
-        }
-    }
-
-    public final nr8 d(String str, String str2, lr8 lr8Var) {
-        if (str == null) {
-            throw null;
-        }
-        mr8 mr8Var = new mr8(str, b(str2));
-        nr8 nr8Var = new nr8();
-        nr8Var.a = lr8Var;
-        synchronized (this.a) {
-            if (this.f) {
-                throw new IllegalStateException("Service is closed");
-            }
-            ArrayList arrayList = (ArrayList) this.d.get(mr8Var);
-            if (arrayList != null) {
-                arrayList.add(nr8Var);
-                return nr8Var;
-            }
-            ArrayList arrayList2 = new ArrayList();
-            arrayList2.add(nr8Var);
-            this.d.put(mr8Var, arrayList2);
-            this.b.execute(new n68(this, mr8Var, (byte) 28));
-            return nr8Var;
         }
     }
 }

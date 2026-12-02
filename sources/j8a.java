@@ -1,29 +1,38 @@
 // default package
 
-import android.text.TextUtils;
-import j$.util.Objects;
+import android.view.KeyEvent;
+import android.view.View;
+import java.util.ArrayList;
+import java.util.HashSet;
 
-/* compiled from: r8-map-id-f62e236920763c998eb624a0ee24bec0d616b5d14d253ce5ce80e1d3a8d76c43 */
-/* loaded from: classes3.dex */
-public final class j8a {
-    public boolean a = true;
-    public boolean b;
-    public String c;
+/* compiled from: r8-map-id-a1fbd2bd6d1f506293aad2a8b3024b9d8b92e90e827b38a0958e3a1a37fff2c9 */
+/* loaded from: classes2.dex */
+public final class j8a implements View.OnKeyListener {
+    public boolean a;
+    public final /* synthetic */ HashSet b;
+    public final /* synthetic */ Runnable c;
+    public final /* synthetic */ m8a d;
 
-    public final boolean equals(Object obj) {
-        if (this != obj) {
-            if (obj != null && j8a.class == obj.getClass()) {
-                j8a j8aVar = (j8a) obj;
-                boolean z = (TextUtils.isEmpty(this.c) && TextUtils.isEmpty(j8aVar.c)) || Objects.equals(this.c, j8aVar.c);
-                if (this.a != j8aVar.a || this.b != j8aVar.b || !z) {
-                }
-            }
-            return false;
-        }
-        return true;
+    public j8a(m8a m8aVar, HashSet hashSet, Runnable runnable) {
+        this.d = m8aVar;
+        this.b = hashSet;
+        this.c = runnable;
     }
 
-    public final int hashCode() {
-        return Objects.hash(Boolean.valueOf(this.a), Boolean.valueOf(this.b), this.c);
+    @Override // android.view.View.OnKeyListener
+    public final boolean onKey(View view, int i, KeyEvent keyEvent) {
+        m8a m8aVar = this.d;
+        ArrayList arrayList = m8aVar.e;
+        if (i == 67) {
+            if (keyEvent.getAction() == 0) {
+                this.a = m8aVar.b.length() == 0;
+                return false;
+            }
+            if (keyEvent.getAction() == 1 && this.a && !arrayList.isEmpty()) {
+                m8aVar.a((ug5) z00.g(1, arrayList), this.b, this.c);
+                return true;
+            }
+        }
+        return false;
     }
 }

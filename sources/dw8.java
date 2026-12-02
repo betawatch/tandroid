@@ -1,43 +1,24 @@
 // default package
 
-import android.view.View;
+import android.app.Activity;
+import org.telegram.tgnet.TLRPC;
 import org.telegram.ui.ProfileActivity;
 
-/* compiled from: r8-map-id-f62e236920763c998eb624a0ee24bec0d616b5d14d253ce5ce80e1d3a8d76c43 */
+/* compiled from: r8-map-id-a1fbd2bd6d1f506293aad2a8b3024b9d8b92e90e827b38a0958e3a1a37fff2c9 */
 /* loaded from: classes2.dex */
-public final /* synthetic */ class dw8 implements View.OnClickListener {
-    public final /* synthetic */ byte a;
-    public final /* synthetic */ pw8 b;
+public final class dw8 extends zja {
+    public final /* synthetic */ ProfileActivity Q2;
 
-    public /* synthetic */ dw8(pw8 pw8Var, byte b) {
-        this.a = b;
-        this.b = pw8Var;
+    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
+    public dw8(ProfileActivity profileActivity, Activity activity, String str, String str2) {
+        super(activity, null, str, false, str2, false, null);
+        this.Q2 = profileActivity;
     }
 
-    @Override // android.view.View.OnClickListener
-    public final void onClick(View view) {
-        byte b = this.a;
-        pw8 pw8Var = this.b;
-        switch (b) {
-            case 0:
-                ProfileActivity profileActivity = pw8Var.e;
-                profileActivity.getMessagesController().G3(profileActivity, profileActivity.getMessagesController().X1(Long.valueOf(profileActivity.e1)), null, profileActivity.getClassGuid(), null, false, false);
-                break;
-            default:
-                ProfileActivity profileActivity2 = pw8Var.e;
-                profileActivity2.S4 = !profileActivity2.S4;
-                if (!profileActivity2.R4) {
-                    profileActivity2.R4 = true;
-                }
-                profileActivity2.j3();
-                view.requestLayout();
-                profileActivity2.d.g(profileActivity2.P3);
-                int i = profileActivity2.r6;
-                if (i >= 0) {
-                    profileActivity2.c.g1(i, profileActivity2.s6 - profileActivity2.a.getPaddingTop());
-                    break;
-                }
-                break;
+    @Override // zja
+    public final void G0(am6 am6Var, int i, TLRPC.TL_forumTopic tL_forumTopic, boolean z) {
+        if (z) {
+            ol.e3(new ns8(this, am6Var, i, (byte) 16), 250L);
         }
     }
 }

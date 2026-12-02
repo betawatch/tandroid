@@ -1,155 +1,111 @@
 // default package
 
-import java.io.UnsupportedEncodingException;
-import java.security.SecureRandom;
+import android.graphics.Bitmap;
+import android.graphics.BitmapFactory;
+import android.os.Build;
+import android.text.TextUtils;
+import java.io.ByteArrayInputStream;
+import java.io.ByteArrayOutputStream;
+import org.telegram.tgnet.InputSerializedData;
+import org.telegram.tgnet.OutputSerializedData;
+import org.telegram.tgnet.TLObject;
+import org.telegram.tgnet.TLRPC;
 
-/* compiled from: r8-map-id-f62e236920763c998eb624a0ee24bec0d616b5d14d253ce5ce80e1d3a8d76c43 */
-/* loaded from: classes.dex */
-public final class o4d {
-    public boolean a;
-    public boolean b;
-    public boolean c;
-    public boolean d;
+/* compiled from: r8-map-id-a1fbd2bd6d1f506293aad2a8b3024b9d8b92e90e827b38a0958e3a1a37fff2c9 */
+/* loaded from: classes3.dex */
+public final class o4d extends TLObject {
+    public long a = System.currentTimeMillis();
+    public String b;
+    public String c;
+    public String d;
     public int e;
-    public boolean f;
-    public byte[] g;
+    public int f;
+    public Bitmap i;
+    public byte[] j;
 
-    public static o4d a(int i, String str) {
+    public static o4d a(kw0 kw0Var) {
         o4d o4dVar = new o4d();
-        o4dVar.a = true;
-        o4dVar.e = 8;
-        byte[] bArr = {3, (byte) (i & or7.d4)};
-        if (str == null || str.length() == 0) {
-            o4dVar.c(bArr);
-            return o4dVar;
+        String K0 = ol.K0(kw0Var.getUrl(), true);
+        o4dVar.b = K0;
+        if (TextUtils.isEmpty(K0)) {
+            return null;
         }
-        byte[] a = tj7.a(str);
-        byte[] bArr2 = new byte[a.length + 2];
-        System.arraycopy(bArr, 0, bArr2, 0, 2);
-        System.arraycopy(a, 0, bArr2, 2, a.length);
-        o4dVar.c(bArr2);
+        if (kw0Var.K) {
+            o4dVar.c = kw0Var.L;
+        }
+        o4dVar.d = kw0Var.r;
+        if (kw0Var.s) {
+            o4dVar.e = kw0Var.x;
+        }
+        if (kw0Var.w) {
+            o4dVar.f = kw0Var.y;
+        }
+        if (kw0Var.N) {
+            o4dVar.i = kw0Var.P;
+        }
         return o4dVar;
     }
 
-    public final int b() {
-        byte[] bArr = this.g;
-        if (bArr == null || bArr.length < 2) {
-            return 1005;
-        }
-        return ((bArr[0] & 255) << 8) | (bArr[1] & 255);
-    }
-
-    public final void c(byte[] bArr) {
-        if (bArr != null && bArr.length == 0) {
-            bArr = null;
-        }
-        this.g = bArr;
-    }
-
-    public final String toString() {
-        String str;
-        StringBuilder s = nf4.s("WebSocketFrame(FIN=");
-        s.append(this.a ? "1" : "0");
-        s.append(",RSV1=");
-        s.append(this.b ? "1" : "0");
-        s.append(",RSV2=");
-        s.append(this.c ? "1" : "0");
-        s.append(",RSV3=");
-        s.append(this.d ? "1" : "0");
-        s.append(",Opcode=");
-        int i = this.e;
-        SecureRandom secureRandom = tj7.a;
-        if (i == 0) {
-            str = "CONTINUATION";
-        } else if (i == 1) {
-            str = "TEXT";
-        } else if (i != 2) {
-            switch (i) {
-                case 8:
-                    str = "CLOSE";
-                    break;
-                case 9:
-                    str = "PING";
-                    break;
-                case 10:
-                    str = "PONG";
-                    break;
-                default:
-                    if (1 <= i && i <= 7) {
-                        str = String.format("DATA(0x%X)", Integer.valueOf(i));
-                        break;
-                    } else if (8 <= i && i <= 15) {
-                        str = String.format("CONTROL(0x%X)", Integer.valueOf(i));
-                        break;
-                    } else {
-                        str = String.format("0x%X", Integer.valueOf(i));
-                        break;
-                    }
-                    break;
-            }
+    @Override // org.telegram.tgnet.TLObject
+    public final void readParams(InputSerializedData inputSerializedData, boolean z) {
+        this.a = inputSerializedData.readInt64(z);
+        this.b = inputSerializedData.readString(z);
+        this.c = inputSerializedData.readString(z);
+        this.d = inputSerializedData.readString(z);
+        this.e = inputSerializedData.readInt32(z);
+        this.f = inputSerializedData.readInt32(z);
+        if (inputSerializedData.readInt32(z) == 1450380236) {
+            this.i = null;
         } else {
-            str = "BINARY";
+            this.j = inputSerializedData.readByteArray(z);
+            this.i = BitmapFactory.decodeStream(new ByteArrayInputStream(this.j));
         }
-        s.append(str);
-        s.append(",Length=");
-        byte[] bArr = this.g;
-        s.append(bArr == null ? 0 : bArr.length);
-        int i2 = this.e;
-        String str2 = null;
-        if (i2 == 1) {
-            s.append(",Payload=");
-            if (this.g == null) {
-                s.append("null");
-            } else if (this.b) {
-                s.append("compressed");
-            } else {
-                s.append("\"");
-                byte[] bArr2 = this.g;
-                if (bArr2 != null) {
-                    try {
-                        str2 = new String(bArr2, 0, bArr2.length, "UTF-8");
-                    } catch (UnsupportedEncodingException | IndexOutOfBoundsException unused) {
-                    }
-                }
-                s.append(str2);
-                s.append("\"");
-            }
-        } else if (i2 == 2) {
-            s.append(",Payload=");
-            if (this.g == null) {
-                s.append("null");
-            } else if (this.b) {
-                s.append("compressed");
-            } else {
-                int i3 = 0;
-                while (true) {
-                    byte[] bArr3 = this.g;
-                    if (i3 < bArr3.length) {
-                        s.append(String.format("%02X ", Integer.valueOf(bArr3[i3] & 255)));
-                        i3++;
-                    } else if (bArr3.length != 0) {
-                        s.setLength(s.length() - 1);
-                    }
-                }
-            }
-        } else if (i2 == 8) {
-            s.append(",CloseCode=");
-            s.append(b());
-            s.append(",Reason=");
-            byte[] bArr4 = this.g;
-            if (bArr4 != null && bArr4.length >= 3) {
-                try {
-                    str2 = new String(bArr4, 2, bArr4.length - 2, "UTF-8");
-                } catch (UnsupportedEncodingException | IndexOutOfBoundsException unused2) {
-                }
-            }
-            if (str2 == null) {
-                s.append("null");
-            } else {
-                zo8.z("\"", str2, "\"", s);
-            }
+    }
+
+    @Override // org.telegram.tgnet.TLObject
+    public final void serializeToStream(OutputSerializedData outputSerializedData) {
+        Bitmap.CompressFormat compressFormat;
+        outputSerializedData.writeInt64(this.a);
+        String str = this.b;
+        if (str == null) {
+            str = "";
         }
-        s.append(")");
-        return s.toString();
+        outputSerializedData.writeString(str);
+        String str2 = this.c;
+        if (str2 == null) {
+            str2 = "";
+        }
+        outputSerializedData.writeString(str2);
+        String str3 = this.d;
+        outputSerializedData.writeString(str3 != null ? str3 : "");
+        outputSerializedData.writeInt32(this.e);
+        outputSerializedData.writeInt32(this.f);
+        if (this.i == null) {
+            outputSerializedData.writeInt32(TLRPC.TL_null.constructor);
+            return;
+        }
+        outputSerializedData.writeInt32(953850003);
+        byte[] bArr = this.j;
+        if (bArr != null) {
+            outputSerializedData.writeByteArray(bArr);
+            return;
+        }
+        ByteArrayOutputStream byteArrayOutputStream = new ByteArrayOutputStream();
+        int i = Build.VERSION.SDK_INT;
+        Bitmap bitmap = this.i;
+        if (i >= 30) {
+            compressFormat = Bitmap.CompressFormat.WEBP_LOSSY;
+            bitmap.compress(compressFormat, 80, byteArrayOutputStream);
+        } else {
+            bitmap.compress(Bitmap.CompressFormat.WEBP, 80, byteArrayOutputStream);
+        }
+        byte[] byteArray = byteArrayOutputStream.toByteArray();
+        this.j = byteArray;
+        outputSerializedData.writeByteArray(byteArray);
+        try {
+            byteArrayOutputStream.close();
+        } catch (Exception e) {
+            ve4.g(e, true);
+        }
     }
 }

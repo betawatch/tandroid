@@ -1,154 +1,72 @@
 // default package
 
-import android.animation.ValueAnimator;
-import android.graphics.Bitmap;
-import android.graphics.Point;
-import android.graphics.RectF;
-import android.net.Uri;
-import android.view.TextureView;
-import org.telegram.messenger.ImageReceiver;
-
-/* compiled from: r8-map-id-f62e236920763c998eb624a0ee24bec0d616b5d14d253ce5ce80e1d3a8d76c43 */
-/* loaded from: classes3.dex */
-public final class mm2 {
+/* compiled from: r8-map-id-a1fbd2bd6d1f506293aad2a8b3024b9d8b92e90e827b38a0958e3a1a37fff2c9 */
+/* loaded from: classes.dex */
+public abstract class mm2 {
     public int a;
-    public final lm b;
-    public final ImageReceiver c;
-    public lm2 d;
-    public TextureView e;
-    public boolean f;
-    public cm2 h;
-    public boolean m;
-    public ddb n;
-    public ValueAnimator o;
-    public final /* synthetic */ nm2 p;
-    public volatile long g = -1;
-    public boolean i = false;
-    public final RectF j = new RectF();
-    public final RectF k = new RectF();
-    public float l = 1.0f;
+    public zf0 b;
 
-    public mm2(nm2 nm2Var) {
-        this.p = nm2Var;
-        this.b = new lm(nm2Var, 0L, 1200L, q53.g);
-        this.c = new ImageReceiver(nm2Var);
-    }
+    public abstract void a(int i);
 
-    public final void a(ddb ddbVar) {
-        float f;
-        lm2 lm2Var = this.d;
-        if (lm2Var != null) {
-            lm2Var.pause();
-            this.d.release(null);
-            this.d = null;
-        }
-        TextureView textureView = this.e;
-        if (textureView != null) {
-            gl.C2(textureView);
-            this.e = null;
-        }
-        byte b = 0;
-        this.f = false;
-        this.n = ddbVar;
-        StringBuilder sb = new StringBuilder();
-        Point point = gl.q;
-        sb.append((int) Math.ceil(point.x / gl.p));
-        sb.append("_");
-        sb.append((int) Math.ceil(point.y / gl.p));
-        String k = m00.k(sb, (ddbVar == null || !ddbVar.K) ? "" : "_g", "_exif");
-        ddb ddbVar2 = this.n;
-        nm2 nm2Var = this.p;
-        ImageReceiver imageReceiver = this.c;
-        if (ddbVar2 == null) {
-            imageReceiver.f();
-        } else if (ddbVar2.K) {
-            Bitmap bitmap = ddbVar2.M0;
-            if (bitmap != null) {
-                imageReceiver.f0(bitmap);
-            } else {
-                Bitmap bitmap2 = ddbVar2.b1;
-                if (bitmap2 != null) {
-                    imageReceiver.f0(bitmap2);
-                } else {
-                    String str = ddbVar2.N;
-                    if (str != null) {
-                        imageReceiver.e0(str, k, null, null, 0L);
-                    } else {
-                        imageReceiver.f();
-                    }
-                }
-            }
-            TextureView textureView2 = new TextureView(nm2Var.getContext());
-            this.e = textureView2;
-            nm2Var.addView(textureView2);
-            lm2 lm2Var2 = new lm2(this, b);
-            this.d = lm2Var2;
-            lm2Var2.allowMultipleInstances(true);
-            this.d.with(this.e);
-            this.d.preparePlayer(Uri.fromFile(this.n.L), false, 1.0f);
-            lm2 lm2Var3 = this.d;
-            if (!nm2Var.w0) {
-                ddb ddbVar3 = this.n;
-                if (!ddbVar3.Y && nm2Var.o0) {
-                    f = ddbVar3.P;
-                    lm2Var3.setVolume(f);
-                    if (nm2Var.o0 || nm2Var.r0) {
-                        this.d.play();
-                    } else {
-                        this.d.pause();
-                    }
-                }
-            }
-            f = 0.0f;
-            lm2Var3.setVolume(f);
-            if (nm2Var.o0) {
-            }
-            this.d.play();
-        } else {
-            imageReceiver.e0(ddbVar2.L.getAbsolutePath(), k, null, null, 0L);
-        }
-        nm2Var.invalidate();
-    }
+    public abstract int b();
 
-    public final void b(cm2 cm2Var, boolean z) {
-        cm2 cm2Var2 = this.h;
-        if (cm2Var != null) {
-            this.h = cm2Var;
-        }
-        ValueAnimator valueAnimator = this.o;
-        if (valueAnimator != null) {
-            valueAnimator.cancel();
-            this.o = null;
-        }
-        byte b = 1;
-        RectF rectF = this.k;
-        nm2 nm2Var = this.p;
-        if (z) {
-            boolean z2 = this.i;
-            RectF rectF2 = this.j;
-            if (z2) {
-                gl.W1(this.l, rectF2, rectF, rectF2);
-            } else {
-                nm2Var.k(rectF2, cm2Var);
+    public abstract boolean c();
+
+    public abstract void d(int i);
+
+    public abstract int e(int i);
+
+    public abstract boolean f();
+
+    public abstract l61 g();
+
+    public abstract double h();
+
+    public abstract int i();
+
+    public abstract int j();
+
+    public abstract long k();
+
+    public abstract float l();
+
+    public abstract int m();
+
+    public abstract long n();
+
+    public abstract int o();
+
+    public abstract long p();
+
+    public abstract int q();
+
+    public abstract long r();
+
+    public abstract String s();
+
+    public abstract String t();
+
+    public abstract int u();
+
+    public abstract int v();
+
+    public abstract long w();
+
+    public abstract boolean x(int i);
+
+    public final void y() {
+        int u;
+        do {
+            u = u();
+            if (u == 0) {
+                return;
             }
-            if (cm2Var == null) {
-                nm2Var.k(rectF, cm2Var2);
-            } else {
-                nm2Var.j(rectF, cm2Var);
+            int i = this.a;
+            if (i >= 100) {
+                throw new wv5("Protocol message had too many levels of nesting.  May be malicious.  Use setRecursionLimit() to increase the recursion depth limit.");
             }
-            this.l = 0.0f;
-            ValueAnimator ofFloat = ValueAnimator.ofFloat(0.0f, 1.0f);
-            this.o = ofFloat;
-            ofFloat.addUpdateListener(new me0(this, (byte) 3));
-            this.o.addListener(new rh2(this, b));
-            this.o.setInterpolator(q53.h);
-            this.o.setDuration(360L);
-            this.o.start();
-        } else {
-            nm2Var.j(rectF, cm2Var);
-            this.l = 1.0f;
-        }
-        nm2Var.invalidate();
-        this.i = true;
+            this.a = i + 1;
+            this.a--;
+        } while (x(u));
     }
 }

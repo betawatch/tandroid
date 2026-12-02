@@ -1,57 +1,29 @@
 // default package
 
-import android.media.MediaDataSource;
-import java.io.DataInputStream;
-import java.io.IOException;
+import j$.util.concurrent.ConcurrentHashMap;
+import java.util.ArrayDeque;
+import java.util.HashMap;
+import java.util.concurrent.Executor;
 
-/* compiled from: r8-map-id-f62e236920763c998eb624a0ee24bec0d616b5d14d253ce5ce80e1d3a8d76c43 */
+/* compiled from: r8-map-id-a1fbd2bd6d1f506293aad2a8b3024b9d8b92e90e827b38a0958e3a1a37fff2c9 */
 /* loaded from: classes.dex */
-public final class y64 extends MediaDataSource {
-    public long a;
-    public final /* synthetic */ d74 b;
+public final class y64 implements ckb, n39 {
+    public final HashMap a = new HashMap();
+    public ArrayDeque b = new ArrayDeque();
+    public final Executor c;
 
-    public y64(d74 d74Var) {
-        this.b = d74Var;
+    public y64(Executor executor) {
+        this.c = executor;
     }
 
-    @Override // android.media.MediaDataSource
-    public final long getSize() {
-        return -1L;
-    }
-
-    @Override // android.media.MediaDataSource
-    public final int readAt(long j, byte[] bArr, int i, int i2) {
-        d74 d74Var = this.b;
-        DataInputStream dataInputStream = d74Var.a;
-        if (i2 == 0) {
-            return 0;
-        }
-        if (j >= 0) {
-            try {
-                long j2 = this.a;
-                if (j2 != j) {
-                    if (j2 < 0 || j < j2 + dataInputStream.available()) {
-                        d74Var.b(j);
-                        this.a = j;
-                    }
-                }
-                if (i2 > dataInputStream.available()) {
-                    i2 = dataInputStream.available();
-                }
-                int read = d74Var.read(bArr, i, i2);
-                if (read >= 0) {
-                    this.a += read;
-                    return read;
-                }
-            } catch (IOException unused) {
+    public final void a(el4 el4Var) {
+        Executor executor = this.c;
+        synchronized (this) {
+            executor.getClass();
+            if (!this.a.containsKey(q83.class)) {
+                this.a.put(q83.class, new ConcurrentHashMap());
             }
-            this.a = -1L;
-            return -1;
+            ((ConcurrentHashMap) this.a.get(q83.class)).put(el4Var, executor);
         }
-        return -1;
-    }
-
-    @Override // java.io.Closeable, java.lang.AutoCloseable
-    public final void close() {
     }
 }

@@ -1,13 +1,22 @@
 // default package
 
-import java.io.Serializable;
+import android.os.Parcel;
+import android.os.Parcelable;
 
-/* compiled from: r8-map-id-f62e236920763c998eb624a0ee24bec0d616b5d14d253ce5ce80e1d3a8d76c43 */
+/* compiled from: r8-map-id-a1fbd2bd6d1f506293aad2a8b3024b9d8b92e90e827b38a0958e3a1a37fff2c9 */
 /* loaded from: classes.dex */
-public final class jd9 implements Serializable {
-    public Object a;
+public final class jd9 extends x1 {
+    public static final Parcelable.Creator<jd9> CREATOR = new w1((byte) 1);
+    public Parcelable c;
 
-    public final String toString() {
-        return String.valueOf(this.a);
+    public jd9(Parcel parcel, ClassLoader classLoader) {
+        super(parcel, classLoader);
+        this.c = parcel.readParcelable(classLoader == null ? ad9.class.getClassLoader() : classLoader);
+    }
+
+    @Override // x1, android.os.Parcelable
+    public final void writeToParcel(Parcel parcel, int i) {
+        super.writeToParcel(parcel, i);
+        parcel.writeParcelable(this.c, 0);
     }
 }

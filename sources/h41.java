@@ -1,495 +1,89 @@
 // default package
 
 import android.os.Bundle;
-import android.os.IBinder;
-import android.os.IInterface;
-import android.os.Parcelable;
-import android.util.ArrayMap;
-import android.util.Log;
-import androidx.core.graphics.drawable.IconCompat;
-import j$.util.Objects;
-import java.lang.reflect.Constructor;
-import java.lang.reflect.Field;
-import java.lang.reflect.Method;
-import java.lang.reflect.Modifier;
-import java.util.AbstractCollection;
-import java.util.ArrayDeque;
-import java.util.ArrayList;
-import java.util.Collection;
-import java.util.HashMap;
-import java.util.HashSet;
-import java.util.Iterator;
-import java.util.List;
-import java.util.Map;
-import java.util.Set;
+import android.os.SharedMemory;
+import android.system.OsConstants;
+import java.nio.ByteBuffer;
 
-/* compiled from: r8-map-id-f62e236920763c998eb624a0ee24bec0d616b5d14d253ce5ce80e1d3a8d76c43 */
+/* compiled from: r8-map-id-a1fbd2bd6d1f506293aad2a8b3024b9d8b92e90e827b38a0958e3a1a37fff2c9 */
 /* loaded from: classes.dex */
-public abstract class h41 {
-    public static final ArrayMap a;
-    public static final ArrayMap b;
+public final class h41 {
+    public final SharedMemory a;
 
-    static {
-        ArrayMap arrayMap = new ArrayMap();
-        arrayMap.put(Boolean.class, "bool");
-        arrayMap.put(Byte.class, "byte");
-        arrayMap.put(Short.class, "short");
-        arrayMap.put(Integer.class, "int");
-        arrayMap.put(Long.class, "long");
-        arrayMap.put(Double.class, "double");
-        arrayMap.put(Float.class, "float");
-        arrayMap.put(String.class, "string");
-        arrayMap.put(Parcelable.class, "parcelable");
-        arrayMap.put(Map.class, "map");
-        arrayMap.put(List.class, "list");
-        arrayMap.put(IconCompat.class, "image");
-        a = arrayMap;
-        ArrayMap arrayMap2 = new ArrayMap();
-        arrayMap2.put(0, "primitive");
-        arrayMap2.put(1, "iInterface");
-        arrayMap2.put(9, "iBinder");
-        arrayMap2.put(2, "map");
-        arrayMap2.put(3, "set");
-        arrayMap2.put(4, "list");
-        arrayMap2.put(5, "object");
-        arrayMap2.put(6, "image");
-        b = arrayMap2;
+    public h41(SharedMemory sharedMemory) {
+        this.a = sharedMemory;
     }
 
-    public static void a(Bundle bundle, AbstractCollection abstractCollection, f41 f41Var) {
-        ArrayList parcelableArrayList = bundle.getParcelableArrayList("tag_value");
-        if (parcelableArrayList == null) {
-            throw new g41("Bundle is missing the collection", f41Var);
-        }
-        int size = parcelableArrayList.size();
-        int i = 0;
-        while (i < size) {
-            Object obj = parcelableArrayList.get(i);
-            i++;
-            abstractCollection.add(f((Bundle) ((Parcelable) obj), f41Var));
-        }
-    }
-
-    public static Object b(Bundle bundle, f41 f41Var) {
-        String string = bundle.getString("tag_value");
-        if (string == null) {
-            throw new g41(rw6.o("Missing enum name [", string, "]"), f41Var);
-        }
-        String string2 = bundle.getString("tag_class_name");
-        if (string2 == null) {
-            throw new g41(rw6.o("Missing enum className [", string2, "]"), f41Var);
+    public static h41 a(byte[] bArr) {
+        SharedMemory sharedMemory;
+        try {
+            sharedMemory = SharedMemory.create("BundleableByteArray", bArr.length);
+        } catch (Exception e) {
+            e = e;
+            sharedMemory = null;
         }
         try {
-            return g(Class.forName(string2), "valueOf", f41Var).invoke(null, string);
-        } catch (ClassNotFoundException e) {
-            throw new g41(rw6.o("Enum class [", string2, "] not found"), f41Var, e);
-        } catch (IllegalArgumentException e2) {
-            throw new g41(m00.j("Enum value [", string, "] does not exist in enum class [", string2, "]"), f41Var, e2);
-        } catch (ReflectiveOperationException e3) {
-            throw new g41(rw6.o("Enum of class [", string2, "] missing valueOf method"), f41Var, e3);
+            ByteBuffer mapReadWrite = sharedMemory.mapReadWrite();
+            mapReadWrite.put(bArr);
+            SharedMemory.unmap(mapReadWrite);
+            sharedMemory.setProtect(OsConstants.PROT_READ);
+            return new h41(sharedMemory);
+        } catch (Exception e2) {
+            e = e2;
+            bmd.g("BundleableByteArray", "Failed to allocate shared memory for byte array, size=" + bArr.length, e);
+            if (sharedMemory != null) {
+                sharedMemory.close();
+            }
+            return null;
         }
     }
 
-    public static Object c(Bundle bundle, f41 f41Var) {
-        IBinder binder = bundle.getBinder("tag_value");
-        if (binder == null) {
-            throw new g41("Bundle is missing the binder", f41Var);
-        }
-        String string = bundle.getString("tag_class_name");
-        if (string == null) {
-            throw new g41("Bundle is missing IInterface class name", f41Var);
+    /* JADX WARN: Removed duplicated region for block: B:21:0x003c  */
+    /*
+        Code decompiled incorrectly, please refer to instructions dump.
+    */
+    public static byte[] b(Bundle bundle) {
+        ByteBuffer byteBuffer;
+        Throwable th;
+        SharedMemory sharedMemory = (SharedMemory) bundle.getParcelable(j41.f);
+        if (sharedMemory == null) {
+            return null;
         }
         try {
-            Object invoke = g(Class.forName(string), "asInterface", f41Var).invoke(null, binder);
-            if (invoke != null) {
-                return invoke;
-            }
-            throw new g41("Failed to get interface from binder", f41Var);
-        } catch (ClassNotFoundException e) {
-            throw new g41("Binder for unknown IInterface: ".concat(string), f41Var, e);
-        } catch (ReflectiveOperationException e2) {
-            throw new g41("Method to create IInterface from a Binder is not accessible for interface: ".concat(string), f41Var, e2);
-        }
-    }
-
-    public static HashMap d(Bundle bundle, f41 f41Var) {
-        ArrayList parcelableArrayList = bundle.getParcelableArrayList("tag_value");
-        if (parcelableArrayList == null) {
-            throw new g41("Bundle is missing the map", f41Var);
-        }
-        HashMap hashMap = new HashMap();
-        int size = parcelableArrayList.size();
-        int i = 0;
-        while (i < size) {
-            Object obj = parcelableArrayList.get(i);
-            i++;
-            Bundle bundle2 = (Bundle) ((Parcelable) obj);
-            Bundle bundle3 = bundle2.getBundle("tag_1");
-            Bundle bundle4 = bundle2.getBundle("tag_2");
-            if (bundle3 == null) {
-                throw new g41("Bundle is missing key", f41Var);
-            }
-            hashMap.put(f(bundle3, f41Var), bundle4 == null ? null : f(bundle4, f41Var));
-        }
-        return hashMap;
-    }
-
-    public static Object e(Bundle bundle, f41 f41Var) {
-        String string = bundle.getString("tag_class_name");
-        if (string == null) {
-            throw new g41("Bundle is missing the class name", f41Var);
-        }
-        try {
-            Class<?> cls = Class.forName(string);
-            Constructor<?> declaredConstructor = cls.getDeclaredConstructor(null);
-            declaredConstructor.setAccessible(true);
-            Object newInstance = declaredConstructor.newInstance(null);
-            ArrayList h = h(cls);
-            int size = h.size();
-            int i = 0;
-            while (i < size) {
-                Object obj = h.get(i);
-                i++;
-                Field field = (Field) obj;
-                field.setAccessible(true);
-                String str = field.getDeclaringClass().getName() + field.getName();
-                Object obj2 = bundle.get(str);
-                if (obj2 == null) {
-                    obj2 = bundle.get(str.replaceAll("androidx.core.graphics.drawable.IconCompat", "androidx.core.graphics.drawable.IconCompat"));
-                }
-                if (obj2 instanceof Bundle) {
-                    field.set(newInstance, f((Bundle) obj2, f41Var));
-                } else if (obj2 == null && Log.isLoggable("CarApp.Bun", 3)) {
-                    Log.d("CarApp.Bun", "Value is null for field: " + field);
-                }
-            }
-            return newInstance;
-        } catch (ClassNotFoundException e) {
-            throw new g41("Object for unknown class: ".concat(string), f41Var, e);
-        } catch (IllegalArgumentException e2) {
-            throw new g41("Failed to deserialize class: ".concat(string), f41Var, e2);
-        } catch (NoSuchMethodException e3) {
-            throw new g41("Object missing no args constructor: ".concat(string), f41Var, e3);
-        } catch (ReflectiveOperationException e4) {
-            throw new g41("Constructor or field is not accessible: ".concat(string), f41Var, e4);
-        }
-    }
-
-    public static Object f(Bundle bundle, f41 f41Var) {
-        Object obj;
-        AbstractCollection hashSet;
-        ClassLoader classLoader = h41.class.getClassLoader();
-        Objects.requireNonNull(classLoader);
-        bundle.setClassLoader(classLoader);
-        int i = bundle.getInt("tag_class_type");
-        String str = (String) b.get(Integer.valueOf(bundle.getInt("tag_class_type")));
-        if (str == null) {
-            str = "unknown";
-        }
-        f41 f41Var2 = new f41(bundle, str, f41Var.b);
-        try {
-            switch (i) {
-                case 0:
-                    obj = bundle.get("tag_value");
-                    if (obj == null) {
-                        throw new g41("Bundle is missing the primitive value", f41Var2);
-                    }
-                    f41Var2.close();
-                    return obj;
-                case 1:
-                    obj = c(bundle, f41Var2);
-                    f41Var2.close();
-                    return obj;
-                case 2:
-                    obj = d(bundle, f41Var2);
-                    f41Var2.close();
-                    return obj;
-                case 3:
-                    hashSet = new HashSet();
-                    a(bundle, hashSet, f41Var2);
-                    f41Var2.close();
-                    return hashSet;
-                case 4:
-                    hashSet = new ArrayList();
-                    a(bundle, hashSet, f41Var2);
-                    f41Var2.close();
-                    return hashSet;
-                case 5:
-                    obj = e(bundle, f41Var2);
-                    f41Var2.close();
-                    return obj;
-                case 6:
-                    Bundle bundle2 = bundle.getBundle("tag_value");
-                    if (bundle2 == null) {
-                        throw new g41("IconCompat bundle is null", f41Var2);
-                    }
-                    obj = IconCompat.a(bundle2);
-                    if (obj == null) {
-                        throw new g41("Failed to create IconCompat from bundle", f41Var2);
-                    }
-                    f41Var2.close();
-                    return obj;
-                case 7:
-                    obj = b(bundle, f41Var2);
-                    f41Var2.close();
-                    return obj;
-                case 8:
-                    String string = bundle.getString("tag_value");
-                    if (string == null) {
-                        throw new g41("Class is missing the class name", f41Var2);
-                    }
-                    try {
-                        obj = Class.forName(string);
-                        f41Var2.close();
-                        return obj;
-                    } catch (ClassNotFoundException e) {
-                        throw new g41("Class name is unknown: ".concat(string), f41Var2, e);
-                    }
-                case 9:
-                    obj = bundle.getBinder("tag_value");
-                    if (obj == null) {
-                        throw new g41("Bundle is missing the binder", f41Var2);
-                    }
-                    f41Var2.close();
-                    return obj;
-                case 10:
-                    obj = lb8.a(bundle);
-                    f41Var2.close();
-                    return obj;
-                default:
-                    throw new g41("Unsupported class type in bundle: " + i, f41Var2);
-            }
-        } catch (Throwable th) {
+            byteBuffer = sharedMemory.mapReadOnly();
             try {
-                f41Var2.close();
-            } catch (Throwable th2) {
-                th.addSuppressed(th2);
-            }
-            throw th;
-        }
-    }
-
-    public static Method g(Class cls, String str, f41 f41Var) {
-        if (cls == null || cls == Object.class) {
-            throw new g41("No method " + str + " in class " + cls, f41Var);
-        }
-        for (Method method : cls.getDeclaredMethods()) {
-            if (method.getName().equals(str)) {
-                method.setAccessible(true);
-                return method;
-            }
-        }
-        return g(cls.getSuperclass(), str, f41Var);
-    }
-
-    public static ArrayList h(Class cls) {
-        ArrayList arrayList = new ArrayList();
-        if (cls != null && cls != Object.class) {
-            for (Field field : cls.getDeclaredFields()) {
-                if (!Modifier.isStatic(field.getModifiers())) {
-                    arrayList.add(field);
-                }
-            }
-            arrayList.addAll(h(cls.getSuperclass()));
-        }
-        return arrayList;
-    }
-
-    public static String i(Class cls) {
-        String str = (String) a.get(cls);
-        return str == null ? List.class.isAssignableFrom(cls) ? "<List>" : Map.class.isAssignableFrom(cls) ? "<Map>" : Set.class.isAssignableFrom(cls) ? "<Set>" : cls.getSimpleName() : str;
-    }
-
-    public static Bundle j(Collection collection, f41 f41Var) {
-        Bundle bundle = new Bundle(2);
-        ArrayList<? extends Parcelable> arrayList = new ArrayList<>();
-        Iterator it = collection.iterator();
-        int i = 0;
-        while (it.hasNext()) {
-            arrayList.add(o(it.next(), "<item " + i + ">", f41Var));
-            i++;
-        }
-        bundle.putParcelableArrayList("tag_value", arrayList);
-        return bundle;
-    }
-
-    public static Bundle k(Object obj, f41 f41Var) {
-        Bundle bundle = new Bundle(3);
-        bundle.putInt("tag_class_type", 7);
-        try {
-            bundle.putString("tag_value", (String) g(obj.getClass(), "name", f41Var).invoke(obj, null));
-            bundle.putString("tag_class_name", obj.getClass().getName());
-            return bundle;
-        } catch (ReflectiveOperationException e) {
-            throw new g41("Enum missing name method", f41Var, e);
-        }
-    }
-
-    public static Bundle l(Map map, f41 f41Var) {
-        Bundle bundle = new Bundle(2);
-        ArrayList<? extends Parcelable> arrayList = new ArrayList<>();
-        int i = 0;
-        for (Map.Entry entry : map.entrySet()) {
-            Bundle bundle2 = new Bundle(2);
-            bundle2.putBundle("tag_1", o(entry.getKey(), "<key " + i + ">", f41Var));
-            if (entry.getValue() != null) {
-                bundle2.putBundle("tag_2", o(entry.getValue(), "<value " + i + ">", f41Var));
-            }
-            i++;
-            arrayList.add(bundle2);
-        }
-        bundle.putInt("tag_class_type", 2);
-        bundle.putParcelableArrayList("tag_value", arrayList);
-        return bundle;
-    }
-
-    public static Bundle m(Object obj, f41 f41Var) {
-        String name = obj.getClass().getName();
-        try {
-            obj.getClass().getDeclaredConstructor(null);
-            ArrayList h = h(obj.getClass());
-            Bundle bundle = new Bundle(h.size() + 2);
-            bundle.putInt("tag_class_type", 5);
-            bundle.putString("tag_class_name", name);
-            int size = h.size();
-            int i = 0;
-            while (i < size) {
-                Object obj2 = h.get(i);
-                i++;
-                Field field = (Field) obj2;
-                field.setAccessible(true);
-                String i2 = m00.i(field.getDeclaringClass().getName(), field.getName());
                 try {
-                    Object obj3 = field.get(obj);
-                    if (obj3 != null) {
-                        bundle.putParcelable(i2, o(obj3, field.getName(), f41Var));
+                    byte[] bArr = new byte[sharedMemory.getSize()];
+                    byteBuffer.get(bArr);
+                    SharedMemory.unmap(byteBuffer);
+                    sharedMemory.close();
+                    return bArr;
+                } catch (Exception e) {
+                    e = e;
+                    bmd.g("BundleableByteArray", "Failed to read byte array from shared memory", e);
+                    if (byteBuffer != null) {
+                        SharedMemory.unmap(byteBuffer);
                     }
-                } catch (IllegalAccessException e) {
-                    throw new g41("Field is not accessible: ".concat(i2), f41Var, e);
+                    sharedMemory.close();
+                    return null;
                 }
-            }
-            return bundle;
-        } catch (NoSuchMethodException e2) {
-            throw new g41("Class to deserialize is missing a no args constructor: ".concat(name), f41Var, e2);
-        }
-    }
-
-    public static Bundle n(Object obj, f41 f41Var) {
-        Bundle bundle = new Bundle(2);
-        bundle.putInt("tag_class_type", 0);
-        if (obj instanceof Boolean) {
-            bundle.putBoolean("tag_value", ((Boolean) obj).booleanValue());
-            return bundle;
-        }
-        if (obj instanceof Byte) {
-            bundle.putByte("tag_value", ((Byte) obj).byteValue());
-            return bundle;
-        }
-        if (obj instanceof Character) {
-            bundle.putChar("tag_value", ((Character) obj).charValue());
-            return bundle;
-        }
-        if (obj instanceof Short) {
-            bundle.putShort("tag_value", ((Short) obj).shortValue());
-            return bundle;
-        }
-        if (obj instanceof Integer) {
-            bundle.putInt("tag_value", ((Integer) obj).intValue());
-            return bundle;
-        }
-        if (obj instanceof Long) {
-            bundle.putLong("tag_value", ((Long) obj).longValue());
-            return bundle;
-        }
-        if (obj instanceof Double) {
-            bundle.putDouble("tag_value", ((Double) obj).doubleValue());
-            return bundle;
-        }
-        if (obj instanceof Float) {
-            bundle.putFloat("tag_value", ((Float) obj).floatValue());
-            return bundle;
-        }
-        if (obj instanceof String) {
-            bundle.putString("tag_value", (String) obj);
-            return bundle;
-        }
-        if (!(obj instanceof Parcelable)) {
-            throw new g41("Unsupported primitive type: ".concat(obj.getClass().getName()), f41Var);
-        }
-        bundle.putParcelable("tag_value", (Parcelable) obj);
-        return bundle;
-    }
-
-    public static Bundle o(Object obj, String str, f41 f41Var) {
-        Bundle n;
-        Bundle bundle;
-        ArrayDeque arrayDeque = f41Var.b;
-        if (obj != null) {
-            Iterator it = arrayDeque.iterator();
-            while (it.hasNext()) {
-                if (((e41) it.next()).a == obj) {
-                    throw new d41("Found cycle while bundling type ".concat(obj.getClass().getSimpleName()), f41Var);
-                }
-            }
-        }
-        f41 f41Var2 = new f41(obj, str, arrayDeque);
-        try {
-            if (obj == null) {
-                throw new g41("Bundling of null object is not supported", f41Var2);
-            }
-            if (!(obj instanceof IconCompat)) {
-                if ((obj instanceof Boolean) || (obj instanceof Byte) || (obj instanceof Character) || (obj instanceof Short) || (obj instanceof Integer) || (obj instanceof Long) || (obj instanceof Double) || (obj instanceof Float) || (obj instanceof String) || (obj instanceof Parcelable)) {
-                    n = n(obj, f41Var2);
-                } else if (obj instanceof IInterface) {
-                    IInterface iInterface = (IInterface) obj;
-                    bundle = new Bundle(3);
-                    String name = iInterface.getClass().getName();
-                    bundle.putInt("tag_class_type", 1);
-                    bundle.putBinder("tag_value", iInterface.asBinder());
-                    bundle.putString("tag_class_name", name);
-                } else if (obj instanceof IBinder) {
-                    bundle = new Bundle(2);
-                    bundle.putInt("tag_class_type", 9);
-                    bundle.putBinder("tag_value", (IBinder) obj);
-                } else if (obj instanceof Map) {
-                    n = l((Map) obj, f41Var2);
-                } else if (obj instanceof List) {
-                    n = j((List) obj, f41Var2);
-                    n.putInt("tag_class_type", 4);
-                } else if (obj instanceof Set) {
-                    n = j((Set) obj, f41Var2);
-                    n.putInt("tag_class_type", 3);
-                } else if (obj.getClass().isEnum()) {
-                    n = k(obj, f41Var2);
-                } else if (obj instanceof Class) {
-                    bundle = new Bundle(2);
-                    bundle.putInt("tag_class_type", 8);
-                    bundle.putString("tag_value", ((Class) obj).getName());
-                } else {
-                    if (obj.getClass().isArray()) {
-                        throw new g41("Object serializing contains an array, use a list or a set instead", f41Var2);
-                    }
-                    if (obj instanceof lb8) {
-                        n = ((lb8) obj).b();
-                        n.putInt("tag_class_type", 10);
-                    } else {
-                        n = m(obj, f41Var2);
-                    }
-                }
-                f41Var2.close();
-                return n;
-            }
-            bundle = new Bundle(2);
-            bundle.putInt("tag_class_type", 6);
-            bundle.putBundle("tag_value", ((IconCompat) obj).l());
-            f41Var2.close();
-            return bundle;
-        } catch (Throwable th) {
-            try {
-                f41Var2.close();
             } catch (Throwable th2) {
-                th.addSuppressed(th2);
+                th = th2;
+                if (byteBuffer != null) {
+                    SharedMemory.unmap(byteBuffer);
+                }
+                sharedMemory.close();
+                throw th;
             }
+        } catch (Exception e2) {
+            e = e2;
+            byteBuffer = null;
+        } catch (Throwable th3) {
+            byteBuffer = null;
+            th = th3;
+            if (byteBuffer != null) {
+            }
+            sharedMemory.close();
             throw th;
         }
     }

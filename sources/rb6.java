@@ -1,42 +1,30 @@
 // default package
 
-import android.animation.Animator;
-import android.animation.AnimatorListenerAdapter;
-import android.widget.TextView;
+import androidx.car.app.model.Action;
+import androidx.car.app.model.ActionStrip;
+import androidx.car.app.model.CarText;
+import androidx.car.app.model.ItemList;
+import androidx.car.app.model.ListTemplate;
+import java.util.ArrayList;
 
-/* compiled from: r8-map-id-f62e236920763c998eb624a0ee24bec0d616b5d14d253ce5ce80e1d3a8d76c43 */
-/* loaded from: classes2.dex */
-public final class rb6 extends AnimatorListenerAdapter {
-    public final /* synthetic */ byte a;
-    public final /* synthetic */ float b;
-    public final /* synthetic */ sb6 c;
+/* compiled from: r8-map-id-a1fbd2bd6d1f506293aad2a8b3024b9d8b92e90e827b38a0958e3a1a37fff2c9 */
+/* loaded from: classes.dex */
+public final class rb6 {
+    public final boolean a;
+    public final ItemList b;
+    public final ArrayList c;
+    public final CarText d;
+    public final Action e;
+    public final ActionStrip f;
+    public final ArrayList g;
 
-    public /* synthetic */ rb6(sb6 sb6Var, float f, byte b) {
-        this.a = b;
-        this.c = sb6Var;
-        this.b = f;
-    }
-
-    @Override // android.animation.AnimatorListenerAdapter, android.animation.Animator.AnimatorListener
-    public final void onAnimationEnd(Animator animator) {
-        byte b = this.a;
-        float f = this.b;
-        sb6 sb6Var = this.c;
-        switch (b) {
-            case 0:
-                TextView textView = sb6Var.f;
-                int w0 = etb.w0(null, etb.y6, false);
-                int w02 = etb.w0(null, etb.n6, false);
-                sb6Var.s = f;
-                textView.setTextColor(yn2.f(f, w0, w02));
-                break;
-            default:
-                TextView textView2 = sb6Var.d;
-                int w03 = etb.w0(null, etb.y6, false);
-                int w04 = etb.w0(null, etb.n6, false);
-                sb6Var.x = f;
-                textView2.setTextColor(yn2.f(f, w03, w04));
-                break;
-        }
+    public rb6(ListTemplate listTemplate) {
+        this.a = listTemplate.isLoading();
+        this.e = listTemplate.getHeaderAction();
+        this.d = listTemplate.getTitle();
+        this.b = listTemplate.getSingleList();
+        this.c = new ArrayList(listTemplate.getSectionedLists());
+        this.f = listTemplate.getActionStrip();
+        this.g = new ArrayList(listTemplate.getActions());
     }
 }

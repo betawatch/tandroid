@@ -1,103 +1,182 @@
 // default package
 
-import android.content.Context;
-import android.widget.LinearLayout;
-import android.widget.TextView;
-import java.util.HashSet;
+import android.view.View;
+import androidx.recyclerview.widget.RecyclerView;
+import org.telegram.ui.ActionBar.e;
+import org.telegram.ui.UsersSelectActivity;
+import org.telegram.ui.WallpapersListActivity;
 
-/* compiled from: r8-map-id-f62e236920763c998eb624a0ee24bec0d616b5d14d253ce5ce80e1d3a8d76c43 */
+/* compiled from: r8-map-id-a1fbd2bd6d1f506293aad2a8b3024b9d8b92e90e827b38a0958e3a1a37fff2c9 */
 /* loaded from: classes2.dex */
-public final class q6b extends LinearLayout implements xsb {
-    public final TextView[] a;
-    public final TextView[] b;
-    public final TextView[] c;
+public final class q6b extends fd9 {
+    public final /* synthetic */ byte a;
+    public final /* synthetic */ Object b;
 
-    public q6b(Context context, int i) {
-        super(context);
-        int i2 = i << 1;
-        this.a = new TextView[i2];
-        this.b = new TextView[i2];
-        this.c = new TextView[i2];
-        setOrientation(1);
-        setPadding(gl.M(16.0f), 0, gl.M(16.0f), 0);
-        for (int i3 = 0; i3 < i; i3++) {
-            LinearLayout i4 = nm9.i(context, 0);
-            for (int i5 = 0; i5 < 2; i5++) {
-                LinearLayout i6 = nm9.i(context, 1);
-                LinearLayout i7 = nm9.i(context, 0);
-                int i8 = (i3 << 1) + i5;
-                this.a[i8] = new TextView(context);
-                this.b[i8] = new TextView(context);
-                this.c[i8] = new TextView(context);
-                this.a[i8].setTypeface(gl.o());
-                this.a[i8].setTextSize(1, 17.0f);
-                this.c[i8].setTextSize(1, 13.0f);
-                this.c[i8].setGravity(3);
-                this.b[i8].setTextSize(1, 13.0f);
-                this.b[i8].setPadding(gl.M(4.0f), 0, 0, 0);
-                i7.addView(this.a[i8]);
-                i7.addView(this.b[i8]);
-                i6.addView(i7);
-                i6.addView(this.c[i8]);
-                i4.addView(i6, vxe.l(1.0f, -1, -2));
-            }
-            addView(i4, vxe.d(-1, -2.0f, 0, 0.0f, 0.0f, 0.0f, 16.0f));
+    public /* synthetic */ q6b(Object obj, byte b) {
+        this.a = b;
+        this.b = obj;
+    }
+
+    @Override // fd9
+    public final void a(RecyclerView recyclerView, int i) {
+        wb9 wb9Var;
+        tzc tzcVar;
+        byte b = this.a;
+        Object obj = this.b;
+        switch (b) {
+            case 3:
+                if (i == 0) {
+                    ((nwb) obj).t0 = false;
+                    break;
+                }
+                break;
+            case 4:
+                if (i == 1) {
+                    ol.u1(((tyb) obj).getParentActivity().getCurrentFocus());
+                    break;
+                }
+                break;
+            case 5:
+                if (i == 1) {
+                    ol.u1(((a3c) obj).getParentActivity().getCurrentFocus());
+                    break;
+                }
+                break;
+            case 7:
+                if (i == 1) {
+                    ol.u1(((thc) obj).Q1.getEditText());
+                    break;
+                }
+                break;
+            case 8:
+                yhc yhcVar = (yhc) obj;
+                s1a s1aVar = yhcVar.j1;
+                if (i == 0 && yhcVar.w1) {
+                    if (ol.M(13.0f) + yhcVar.t1 + yhcVar.r0 < (ol.m << 1) && s1aVar.canScrollVertically(1) && (wb9Var = (wb9) s1aVar.L(0)) != null) {
+                        View view = wb9Var.a;
+                        if (view.getTop() > 0) {
+                            s1aVar.A0(0, view.getTop(), null);
+                            break;
+                        }
+                    }
+                }
+                break;
+            case 9:
+                if (i == 1) {
+                    ol.u1(((UsersSelectActivity) obj).c);
+                    break;
+                }
+                break;
+            case 11:
+                if (i == 1 && (tzcVar = ((ywc) obj).o0) != null) {
+                    tzcVar.a();
+                    break;
+                }
+                break;
+            case 14:
+                WallpapersListActivity wallpapersListActivity = (WallpapersListActivity) obj;
+                if (i == 1) {
+                    ol.u1(wallpapersListActivity.getParentActivity().getCurrentFocus());
+                }
+                wallpapersListActivity.g0 = i != 0;
+                break;
         }
     }
 
-    public final void a(String str, int i, String str2, String str3) {
-        this.a[i].setText(str);
-        this.b[i].setText(str2);
-        this.c[i].setText(str3);
-        updateColors();
-    }
-
-    public void setData(s6b s6bVar) {
-        TextView[] textViewArr = this.a;
-        textViewArr[0].setText(s6bVar.b);
-        textViewArr[1].setText(s6bVar.f);
-        textViewArr[2].setText(s6bVar.j);
-        textViewArr[3].setText(s6bVar.n);
-        TextView[] textViewArr2 = this.b;
-        textViewArr2[0].setText(s6bVar.c);
-        textViewArr2[0].setTag(Integer.valueOf(s6bVar.d ? etb.x6 : etb.p7));
-        textViewArr2[1].setText(s6bVar.g);
-        textViewArr2[1].setTag(Integer.valueOf(s6bVar.h ? etb.x6 : etb.p7));
-        textViewArr2[2].setText(s6bVar.k);
-        textViewArr2[2].setTag(Integer.valueOf(s6bVar.l ? etb.x6 : etb.p7));
-        textViewArr2[3].setText(s6bVar.o);
-        textViewArr2[3].setTag(Integer.valueOf(s6bVar.p ? etb.x6 : etb.p7));
-        TextView[] textViewArr3 = this.c;
-        textViewArr3[0].setText(s6bVar.a);
-        textViewArr3[1].setText(s6bVar.e);
-        textViewArr3[2].setText(s6bVar.i);
-        textViewArr3[3].setText(s6bVar.m);
-        updateColors();
-    }
-
-    @Override // xsb
-    public final void updateColors() {
-        TextView[] textViewArr;
-        TextView[] textViewArr2;
-        TextView[] textViewArr3 = this.a;
-        if (textViewArr3 == null || (textViewArr = this.b) == null || (textViewArr2 = this.c) == null) {
-            return;
+    /* JADX WARN: Code restructure failed: missing block: B:67:0x00d0, code lost:
+    
+        if (r4.N() != false) goto L59;
+     */
+    @Override // fd9
+    /*
+        Code decompiled incorrectly, please refer to instructions dump.
+    */
+    public final void b(RecyclerView recyclerView, int i, int i2) {
+        bra braVar;
+        uwc uwcVar;
+        byte b = this.a;
+        boolean z = false;
+        Object obj = this.b;
+        switch (b) {
+            case 0:
+                p7b p7bVar = (p7b) obj;
+                if (p7bVar.v0.size() != p7bVar.w0.size() && !p7bVar.A0 && p7bVar.U.M0() > p7bVar.X.d0 - 20) {
+                    p7bVar.k0();
+                    break;
+                }
+                break;
+            case 1:
+                ((nab) obj).P0();
+                break;
+            case 2:
+                pnb pnbVar = (pnb) obj;
+                cn0 cn0Var = pnbVar.Y;
+                if (!pnbVar.c.canScrollVertically(-1)) {
+                    braVar = ((e) pnbVar).simpleActionBar;
+                    break;
+                }
+                z = true;
+                cn0Var.a(z, true);
+                break;
+            case 3:
+                nwb nwbVar = (nwb) obj;
+                nwbVar.w0.m1();
+                nwbVar.t0 = true;
+                break;
+            case 6:
+                n5c n5cVar = (n5c) obj;
+                if (n5cVar.p0 && n5cVar.b0.M0() + 5 >= n5cVar.n0) {
+                    n5cVar.K(n5cVar.e0);
+                }
+                r5c r5cVar = n5cVar.w0;
+                if (r5cVar.t0) {
+                    if (i != 0 || i2 != 0) {
+                        ol.u1(r5cVar.q0.getSearchField());
+                        break;
+                    }
+                }
+                break;
+            case 8:
+                ((yhc) obj).G0();
+                break;
+            case 10:
+                ((voc) obj).invalidate();
+                break;
+            case 11:
+                ywc ywcVar = (ywc) obj;
+                if (i2 != 0 && recyclerView.getScrollState() == 1 && (uwcVar = ywcVar.y0) != null && uwcVar.f) {
+                    uwcVar.d = true;
+                }
+                ywcVar.b1();
+                break;
+            case 12:
+                int[] iArr = (int[]) obj;
+                iArr[0] = iArr[0] + i2;
+                break;
+            case 13:
+                s0d s0dVar = (s0d) obj;
+                if (s0dVar.a.J1) {
+                    ol.u1(s0dVar.O);
+                    break;
+                }
+                break;
+            case 14:
+                WallpapersListActivity wallpapersListActivity = (WallpapersListActivity) obj;
+                if (wallpapersListActivity.G.getAdapter() == wallpapersListActivity.I) {
+                    int K0 = wallpapersListActivity.J.K0();
+                    int abs = K0 != -1 ? Math.abs(wallpapersListActivity.J.M0() - K0) + 1 : 0;
+                    if (abs > 0) {
+                        int A = wallpapersListActivity.J.A();
+                        if (abs != 0 && K0 + abs > A - 2) {
+                            s2d s2dVar = wallpapersListActivity.I;
+                            if (!s2dVar.f && s2dVar.s == 0) {
+                                s2dVar.F(s2dVar.h, s2dVar.r, true);
+                                break;
+                            }
+                        }
+                    }
+                }
+                break;
         }
-        for (int i = 0; i < textViewArr3.length; i++) {
-            TextView textView = textViewArr3[i];
-            int i2 = etb.G6;
-            textView.setTextColor(etb.w0(null, i2, false));
-            textViewArr2[i].setTextColor(etb.w0(null, etb.z6, false));
-            Integer num = (Integer) textViewArr[i].getTag();
-            if (num != null) {
-                textViewArr[i].setTextColor(etb.w0(null, num.intValue(), false));
-            } else {
-                textViewArr[i].setTextColor(etb.w0(null, i2, false));
-            }
-        }
-    }
-
-    @Override // xsb
-    public final void addColorKeys(HashSet hashSet) {
     }
 }

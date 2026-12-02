@@ -1,78 +1,132 @@
 // default package
 
-import android.animation.ValueAnimator;
-import android.graphics.Paint;
-import android.graphics.Path;
+import android.view.View;
+import android.widget.TextView;
+import java.util.ArrayList;
+import java.util.HashSet;
+import java.util.Iterator;
+import org.telegram.tgnet.TLRPC;
+import org.telegram.ui.ActionBar.AlertDialog$Builder;
+import org.telegram.ui.ActionBar.e;
+import org.telegram.ui.PremiumPreviewFragment;
 
-/* compiled from: r8-map-id-f62e236920763c998eb624a0ee24bec0d616b5d14d253ce5ce80e1d3a8d76c43 */
+/* compiled from: r8-map-id-a1fbd2bd6d1f506293aad2a8b3024b9d8b92e90e827b38a0958e3a1a37fff2c9 */
 /* loaded from: classes2.dex */
-public class r76 {
-    public final bl1 a;
-    public final Paint b;
-    public final Paint c;
-    public final Paint d;
-    public final Path e;
-    public final Path f;
-    public final Path g;
-    public ValueAnimator h;
-    public ValueAnimator i;
-    public int j;
-    public final float[] k;
-    public final float[] l;
-    public int m;
-    public boolean n;
-    public float o;
-    public final atb p;
+public final /* synthetic */ class r76 implements View.OnClickListener {
+    public final /* synthetic */ byte a;
+    public final /* synthetic */ j86 b;
 
-    public r76(bl1 bl1Var, boolean z, atb atbVar) {
-        Paint paint = new Paint(1);
-        this.b = paint;
-        Paint paint2 = new Paint(1);
-        this.c = paint2;
-        Paint paint3 = new Paint(1);
-        this.d = paint3;
-        this.e = new Path();
-        this.f = new Path();
-        this.g = new Path();
-        this.n = true;
-        this.o = 1.0f;
-        this.p = atbVar;
-        this.a = bl1Var;
-        paint2.setStrokeWidth(gl.O(2.0f));
-        Paint.Style style = Paint.Style.STROKE;
-        paint2.setStyle(style);
-        if (!zf0.B1) {
-            paint2.setStrokeJoin(Paint.Join.ROUND);
-        }
-        paint2.setColor(bl1Var.h);
-        paint.setStrokeWidth(gl.O(1.0f));
-        paint.setStyle(style);
-        paint.setColor(bl1Var.h);
-        paint3.setStrokeWidth(gl.O(10.0f));
-        paint3.setStyle(style);
-        paint3.setStrokeCap(Paint.Cap.ROUND);
-        paint3.setColor(bl1Var.h);
-        long[] jArr = bl1Var.a;
-        int length = jArr.length;
-        this.k = new float[z ? length << 3 : length << 2];
-        int length2 = jArr.length;
-        this.l = new float[z ? length2 << 3 : length2 << 2];
+    public /* synthetic */ r76(j86 j86Var, byte b) {
+        this.a = b;
+        this.b = j86Var;
     }
 
-    public void a() {
-        int i;
-        bl1 bl1Var = this.a;
-        int i2 = bl1Var.g;
-        atb atbVar = this.p;
-        if (i2 < 0 || !etb.d1(i2)) {
-            i = yn2.h(etb.v0(etb.d6, atbVar)) < 0.5d ? bl1Var.i : bl1Var.h;
-            this.m = i;
-        } else {
-            i = etb.v0(bl1Var.g, atbVar);
-            this.m = i;
+    @Override // android.view.View.OnClickListener
+    public final void onClick(View view) {
+        byte b = this.a;
+        j86 j86Var = this.b;
+        switch (b) {
+            case 0:
+                ol.g(j86Var.W0());
+                j86Var.dismiss();
+                break;
+            case 1:
+                x76 x76Var = j86Var.v2;
+                if (!x76Var.r) {
+                    x76Var.w.performClick();
+                    break;
+                } else {
+                    x76Var.h.performClick();
+                    break;
+                }
+            case 2:
+                x76 x76Var2 = j86Var.v2;
+                if (!x76Var2.r) {
+                    x76Var2.w.performClick();
+                    break;
+                } else {
+                    x76Var2.h.performClick();
+                    break;
+                }
+            default:
+                j86 j86Var2 = this.b;
+                int i = j86Var2.Y1;
+                HashSet hashSet = j86Var2.p2;
+                byte b2 = 1;
+                if (!j86Var2.a2) {
+                    if (i == 19 || i == 32 || j86Var2.e1()) {
+                        xh1 xh1Var = j86Var2.T1;
+                        if (!xh1Var.a) {
+                            if (!xh1Var.d || !lo0.k() || j86Var2.T1.m) {
+                                j86Var2.dismiss();
+                                break;
+                            } else {
+                                vn0.i(j86Var2.R1, j86Var2);
+                                break;
+                            }
+                        } else {
+                            j86Var2.v2.w.callOnClick();
+                            xh1 xh1Var2 = j86Var2.T1;
+                            if (xh1Var2.d && xh1Var2.l) {
+                                ol.e3(new t76(j86Var2, b2), xh1Var2.e ? 300L : 0L);
+                                break;
+                            }
+                        }
+                    }
+                } else {
+                    e eVar = j86Var2.B2;
+                    if (eVar != null) {
+                        yg0 yg0Var = new yg0();
+                        yg0Var.a = true;
+                        eVar.showAsSheet(new PremiumPreviewFragment(0, "invite_privacy"), yg0Var);
+                    }
+                }
+                if (i != 11 && i != 34) {
+                    if (!hashSet.isEmpty()) {
+                        if (i != 2) {
+                            if (i == 5) {
+                                TLRPC.User X1 = zg7.s1(j86Var2.a).X1(Long.valueOf(ygc.h(j86Var2.a).e()));
+                                ArrayList arrayList = new ArrayList();
+                                Iterator it = hashSet.iterator();
+                                while (it.hasNext()) {
+                                    arrayList.add((TLRPC.Chat) it.next());
+                                }
+                                AlertDialog$Builder alertDialog$Builder = new AlertDialog$Builder(0, j86Var2.H0, j86Var2.getContext());
+                                String G = pf6.G(arrayList.size(), "LeaveCommunities", new Object[0]);
+                                pd pdVar = alertDialog$Builder.a;
+                                pdVar.S = G;
+                                if (arrayList.size() == 1) {
+                                    pdVar.U = ol.T2(pf6.a0("ChannelLeaveAlertWithName", null, 2131752353, ((TLRPC.Chat) arrayList.get(0)).title));
+                                } else {
+                                    pdVar.U = ol.T2(pf6.a0("ChatsLeaveAlert", null, 2131752133, new Object[0]));
+                                }
+                                alertDialog$Builder.g(pf6.M0(2131752562, null), null);
+                                alertDialog$Builder.j(pf6.M0(2131743002, null), new bw2(j86Var2, arrayList, X1, false, (byte) 15));
+                                pdVar.show();
+                                TextView textView = (TextView) pdVar.c(-1);
+                                if (textView != null) {
+                                    vub.X(textView, xtb.q7, j86Var2.H0);
+                                    break;
+                                }
+                            }
+                        } else {
+                            ArrayList arrayList2 = new ArrayList();
+                            Iterator it2 = hashSet.iterator();
+                            while (it2.hasNext()) {
+                                j86Var2.Z1.add((TLRPC.Chat) it2.next());
+                            }
+                            j86Var2.j1(arrayList2);
+                            break;
+                        }
+                    }
+                } else if (!hashSet.isEmpty()) {
+                    j86Var2.k1(null);
+                    break;
+                } else {
+                    j86Var2.dismiss();
+                    break;
+                }
+                break;
         }
-        this.c.setColor(i);
-        this.b.setColor(this.m);
-        this.d.setColor(this.m);
     }
 }

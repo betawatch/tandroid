@@ -1,19 +1,53 @@
 // default package
 
-/* compiled from: r8-map-id-f62e236920763c998eb624a0ee24bec0d616b5d14d253ce5ce80e1d3a8d76c43 */
-/* loaded from: classes2.dex */
-public final class th1 extends y5a {
-    public final /* synthetic */ ki1 e;
+import j$.util.Objects;
+import org.telegram.tgnet.tl.TL_stories;
 
-    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
-    public th1(ki1 ki1Var, sh1 sh1Var) {
-        super(sh1Var);
-        this.e = ki1Var;
+/* compiled from: r8-map-id-a1fbd2bd6d1f506293aad2a8b3024b9d8b92e90e827b38a0958e3a1a37fff2c9 */
+/* loaded from: classes2.dex */
+public final class th1 extends ka {
+    public final String c;
+    public final TL_stories.Boost d;
+    public TL_stories.PrepaidGiveaway e;
+    public boolean f;
+    public final int g;
+
+    public th1(TL_stories.Boost boost, boolean z, int i) {
+        super(5, true);
+        this.d = boost;
+        this.f = z;
+        this.g = i;
     }
 
-    @Override // y5a, android.widget.PopupWindow
-    public final void dismiss() {
-        super.dismiss();
-        this.e.R = null;
+    public final boolean equals(Object obj) {
+        TL_stories.PrepaidGiveaway prepaidGiveaway;
+        boolean z = this.f;
+        if (this == obj) {
+            return true;
+        }
+        if (obj == null || th1.class != obj.getClass()) {
+            return false;
+        }
+        th1 th1Var = (th1) obj;
+        TL_stories.Boost boost = th1Var.d;
+        boolean z2 = th1Var.f;
+        TL_stories.PrepaidGiveaway prepaidGiveaway2 = this.e;
+        if (prepaidGiveaway2 != null && (prepaidGiveaway = th1Var.e) != null) {
+            return prepaidGiveaway2.id == prepaidGiveaway.id && z == z2;
+        }
+        TL_stories.Boost boost2 = this.d;
+        if (boost2 == null || boost == null) {
+            return true;
+        }
+        return boost2.id.hashCode() == boost.id.hashCode() && z == z2 && this.g == th1Var.g;
+    }
+
+    public final int hashCode() {
+        return Objects.hash(this.c, this.d, this.e, Boolean.valueOf(this.f), Integer.valueOf(this.g));
+    }
+
+    public th1(int i, String str) {
+        super(i, false);
+        this.c = str;
     }
 }

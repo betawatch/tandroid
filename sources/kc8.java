@@ -1,35 +1,36 @@
 // default package
 
-import android.content.Context;
-import android.graphics.Canvas;
-import android.graphics.RectF;
-import android.widget.FrameLayout;
+import android.app.Activity;
+import android.graphics.Rect;
+import android.view.View;
+import androidx.core.widget.NestedScrollView;
+import org.telegram.ui.ActionBar.a;
 
-/* compiled from: r8-map-id-f62e236920763c998eb624a0ee24bec0d616b5d14d253ce5ce80e1d3a8d76c43 */
+/* compiled from: r8-map-id-a1fbd2bd6d1f506293aad2a8b3024b9d8b92e90e827b38a0958e3a1a37fff2c9 */
 /* loaded from: classes2.dex */
-public final class kc8 extends FrameLayout {
-    public final /* synthetic */ byte a;
-    public RectF b;
+public final class kc8 extends NestedScrollView {
+    public View W;
+    public final /* synthetic */ rc8 a0;
 
     /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
-    public /* synthetic */ kc8(Context context, byte b) {
-        super(context);
-        this.a = b;
+    public kc8(rc8 rc8Var, Activity activity) {
+        super(activity);
+        this.a0 = rc8Var;
     }
 
-    @Override // android.view.View
-    public final void onDraw(Canvas canvas) {
-        switch (this.a) {
-            case 0:
-                RectF rectF = this.b;
-                rectF.set(0.0f, 0.0f, getMeasuredWidth(), getMeasuredHeight());
-                canvas.drawRoundRect(rectF, gl.M(4.0f), gl.M(4.0f), etb.i2);
-                break;
-            default:
-                RectF rectF2 = this.b;
-                rectF2.set(0.0f, 0.0f, getMeasuredWidth(), getMeasuredHeight());
-                canvas.drawRoundRect(rectF2, gl.M(4.0f), gl.M(4.0f), etb.i2);
-                break;
+    @Override // androidx.core.widget.NestedScrollView
+    public final int c(Rect rect) {
+        if (this.W == null || this.a0.j1.getTop() != getPaddingTop()) {
+            return 0;
         }
+        int c = super.c(rect);
+        int currentActionBarHeight = a.getCurrentActionBarHeight() - (((this.W.getTop() - getScrollY()) + rect.top) + c);
+        return currentActionBarHeight > 0 ? op8.B(10.0f, currentActionBarHeight, c) : c;
+    }
+
+    @Override // androidx.core.widget.NestedScrollView, android.view.ViewGroup, android.view.ViewParent
+    public final void requestChildFocus(View view, View view2) {
+        this.W = view2;
+        super.requestChildFocus(view, view2);
     }
 }

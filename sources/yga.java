@@ -1,13 +1,20 @@
 // default package
 
-/* compiled from: r8-map-id-f62e236920763c998eb624a0ee24bec0d616b5d14d253ce5ce80e1d3a8d76c43 */
-/* loaded from: classes.dex */
-public interface yga {
-    Object a(dy2 dy2Var);
+import android.content.Context;
 
-    Boolean b();
+/* compiled from: r8-map-id-a1fbd2bd6d1f506293aad2a8b3024b9d8b92e90e827b38a0958e3a1a37fff2c9 */
+/* loaded from: classes2.dex */
+public final class yga extends px8 {
+    public final /* synthetic */ gha H;
 
-    jt3 c();
+    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
+    public yga(gha ghaVar, gha ghaVar2, Context context) {
+        super(ghaVar2, context);
+        this.H = ghaVar;
+    }
 
-    Double d();
+    @Override // sc9
+    public final void f() {
+        this.H.c.g3.O(true);
+    }
 }

@@ -1,48 +1,16 @@
 // default package
 
-import android.util.SparseBooleanArray;
+import android.media.MediaRouter;
 
-/* compiled from: r8-map-id-f62e236920763c998eb624a0ee24bec0d616b5d14d253ce5ce80e1d3a8d76c43 */
+/* compiled from: r8-map-id-a1fbd2bd6d1f506293aad2a8b3024b9d8b92e90e827b38a0958e3a1a37fff2c9 */
 /* loaded from: classes.dex */
 public final class ok8 {
-    public static final jm4 b;
-    public static final jm4 c;
-    public final z31 a;
+    public final MediaRouter.RouteInfo a;
+    public final String b;
+    public bz6 c;
 
-    static {
-        SparseBooleanArray sparseBooleanArray = new SparseBooleanArray();
-        for (int i : new int[]{16, 17, 18, 21, 22, 23, 28, 30}) {
-            y1f.p(!false);
-            sparseBooleanArray.append(i, true);
-        }
-        y1f.p(!false);
-        b = new jm4(sparseBooleanArray);
-        SparseBooleanArray sparseBooleanArray2 = new SparseBooleanArray();
-        for (int i2 : new int[]{1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15, 19, 31, 20, 24, 25, 33, 26, 34, 35, 27, 29, 32}) {
-            y1f.p(!false);
-            sparseBooleanArray2.append(i2, true);
-        }
-        y1f.p(!false);
-        c = new jm4(sparseBooleanArray2);
-    }
-
-    public ok8(pk8 pk8Var) {
-        z31 z31Var = new z31();
-        this.a = z31Var;
-        z31Var.c(pk8Var.a);
-    }
-
-    public final void a(int i, boolean z) {
-        if (z) {
-            this.a.b(i);
-        }
-    }
-
-    public final pk8 b() {
-        return new pk8(this.a.f());
-    }
-
-    public ok8() {
-        this.a = new z31();
+    public ok8(MediaRouter.RouteInfo routeInfo, String str) {
+        this.a = routeInfo;
+        this.b = str;
     }
 }

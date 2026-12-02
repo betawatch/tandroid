@@ -1,11 +1,52 @@
 // default package
 
-import android.text.Editable;
-import java.util.ArrayList;
-import org.telegram.tgnet.TLRPC;
+import org.telegram.tgnet.tl.TL_stars;
 
-/* compiled from: r8-map-id-f62e236920763c998eb624a0ee24bec0d616b5d14d253ce5ce80e1d3a8d76c43 */
+/* compiled from: r8-map-id-a1fbd2bd6d1f506293aad2a8b3024b9d8b92e90e827b38a0958e3a1a37fff2c9 */
 /* loaded from: classes2.dex */
-public interface a82 {
-    void a(TLRPC.MessageMedia messageMedia, Editable editable, yl8 yl8Var, ArrayList arrayList, boolean z, int i, long j);
+public final /* synthetic */ class a82 implements qic {
+    public final /* synthetic */ byte a;
+    public final /* synthetic */ qic b;
+
+    public /* synthetic */ a82(qic qicVar, byte b) {
+        this.a = b;
+        this.b = qicVar;
+    }
+
+    @Override // qic
+    public final void a(Object obj) {
+        byte b = this.a;
+        qic qicVar = this.b;
+        switch (b) {
+            case 0:
+                qicVar.a(new km8((String) obj));
+                break;
+            case 1:
+                m1d m1dVar = (m1d) obj;
+                if (m1dVar != null) {
+                    qicVar.a(m1dVar);
+                    break;
+                }
+                break;
+            case 2:
+                String str = (String) obj;
+                s85.m("disconnect session", str);
+                qicVar.a(str);
+                break;
+            case 3:
+                int[] iArr = (int[]) obj;
+                boolean z = false;
+                if (iArr.length >= 1 && iArr[0] == 0) {
+                    z = true;
+                }
+                qicVar.a(Boolean.valueOf(z));
+                break;
+            case 4:
+                qicVar.a((TL_stars.StarGift) obj);
+                break;
+            default:
+                qicVar.a((Boolean) obj);
+                break;
+        }
+    }
 }

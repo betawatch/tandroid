@@ -1,99 +1,41 @@
 // default package
 
-import android.view.View;
+import android.content.Context;
+import android.graphics.Canvas;
+import android.graphics.Path;
+import android.graphics.RectF;
+import android.widget.FrameLayout;
 
-/* compiled from: r8-map-id-f62e236920763c998eb624a0ee24bec0d616b5d14d253ce5ce80e1d3a8d76c43 */
+/* compiled from: r8-map-id-a1fbd2bd6d1f506293aad2a8b3024b9d8b92e90e827b38a0958e3a1a37fff2c9 */
 /* loaded from: classes2.dex */
-public final class p12 extends qn {
-    public final /* synthetic */ byte b;
-    public final /* synthetic */ j22 c;
+public final class p12 extends FrameLayout {
+    private final Path a;
+    public final no3 b;
 
-    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
-    public p12(j22 j22Var, byte b) {
-        super("translation", (byte) 0);
-        this.b = b;
-        switch (b) {
-            case 1:
-                this.c = j22Var;
-                super("openProgress", (byte) 0);
-                break;
-            default:
-                this.c = j22Var;
-                break;
-        }
+    public p12(Context context) {
+        super(context);
+        this.a = new Path();
+        this.b = new no3((byte) 8);
     }
 
-    @Override // qn
-    public final void c(Object obj, float f) {
-        float f2;
-        byte b = this.b;
-        j22 j22Var = this.c;
-        switch (b) {
-            case 0:
-                j22Var.i1 = f;
-                x12 x12Var = j22Var.I1;
-                if (x12Var != null) {
-                    if ((x12Var instanceof c72) || (j22Var.H1 instanceof c72)) {
-                        int max = Math.max(x12Var.getWidth(), j22Var.H1.getWidth());
-                        boolean z = j22Var.I1 instanceof c72;
-                        x12 x12Var2 = j22Var.H1;
-                        if (z) {
-                            x12Var2.setTranslationX((-max) * f);
-                            j22Var.I1.setTranslationX((1.0f - f) * max);
-                        } else {
-                            x12Var2.setTranslationX(max * f);
-                            j22Var.I1.setTranslationX((1.0f - f) * (-max));
-                        }
-                    } else {
-                        x12Var.setAlpha(f);
-                        j22Var.H1.setAlpha(1.0f - f);
-                        j22Var.I1.E(f);
-                        j22Var.H1.E(1.0f - Math.min(1.0f, f / 0.7f));
-                        ky kyVar = j22Var.f3;
-                        if (kyVar.m) {
-                            kyVar.n = f;
-                            kyVar.o = f;
-                        }
-                    }
-                    j22Var.d.invalidate();
-                    break;
-                }
-                break;
-            default:
-                e12 e12Var = j22Var.C2;
-                int childCount = e12Var.getChildCount();
-                for (int i = 0; i < childCount; i++) {
-                    float f3 = (3 - i) * 32.0f;
-                    View childAt = e12Var.getChildAt(i);
-                    if (f > f3) {
-                        float f4 = f - f3;
-                        if (f4 <= 200.0f) {
-                            float f5 = f4 / 200.0f;
-                            f2 = q53.g.getInterpolation(f5) * 1.1f;
-                            childAt.setAlpha(q53.j.getInterpolation(f5));
-                        } else {
-                            childAt.setAlpha(1.0f);
-                            float f6 = f4 - 200.0f;
-                            f2 = f6 <= 100.0f ? 1.1f - (q53.i.getInterpolation(f6 / 100.0f) * 0.1f) : 1.0f;
-                        }
-                    } else {
-                        f2 = 0.0f;
-                    }
-                    if (childAt instanceof a22) {
-                        ((a22) childAt).a.setAttachScale(f2);
-                    }
-                }
-                break;
-        }
-    }
-
-    @Override // android.util.Property
-    public final Object get(Object obj) {
-        switch (this.b) {
-            case 0:
-                return Float.valueOf(this.c.i1);
-            default:
-                return Float.valueOf(0.0f);
-        }
+    @Override // android.view.ViewGroup, android.view.View
+    public final void dispatchDraw(Canvas canvas) {
+        float M = ol.M(20.0f);
+        RectF rectF = ol.P;
+        rectF.set(getPaddingLeft(), getPaddingTop(), getWidth() - getPaddingRight(), getHeight() - getPaddingBottom());
+        this.a.rewind();
+        this.a.addRoundRect(rectF, M, M, Path.Direction.CW);
+        canvas.save();
+        canvas.clipRect(0.0f, 0.0f, getWidth(), getAlpha() * getHeight());
+        canvas.clipPath(this.a);
+        canvas.saveLayerAlpha(rectF, es7.d4, 31);
+        super.dispatchDraw(canvas);
+        rectF.set(getPaddingLeft(), getPaddingTop(), getWidth() - getPaddingRight(), ol.M(6.0f) + getPaddingTop());
+        no3 no3Var = this.b;
+        no3Var.r(canvas, rectF, 1, 1.0f);
+        rectF.set(getPaddingLeft(), (getHeight() - getPaddingBottom()) - ol.M(6.0f), getWidth() - getPaddingRight(), getHeight() - getPaddingBottom());
+        no3Var.r(canvas, rectF, 3, 1.0f);
+        canvas.restore();
+        canvas.restore();
     }
 }

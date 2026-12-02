@@ -1,19 +1,33 @@
 // default package
 
-/* compiled from: r8-map-id-f62e236920763c998eb624a0ee24bec0d616b5d14d253ce5ce80e1d3a8d76c43 */
-/* loaded from: classes.dex */
-public interface c7c {
-    void a(long j, int i, int i2, int i3, b7c b7cVar);
+import android.animation.ValueAnimator;
 
-    void b(n28 n28Var, int i, int i2);
+/* compiled from: r8-map-id-a1fbd2bd6d1f506293aad2a8b3024b9d8b92e90e827b38a0958e3a1a37fff2c9 */
+/* loaded from: classes2.dex */
+public final /* synthetic */ class c7c implements ValueAnimator.AnimatorUpdateListener {
+    public final /* synthetic */ byte a;
+    public final /* synthetic */ e7c b;
 
-    int c(f83 f83Var, int i, boolean z);
+    public /* synthetic */ c7c(e7c e7cVar, byte b) {
+        this.a = b;
+        this.b = e7cVar;
+    }
 
-    void d(long j);
-
-    void e(int i, n28 n28Var);
-
-    int f(f83 f83Var, int i, boolean z);
-
-    void g(jq4 jq4Var);
+    @Override // android.animation.ValueAnimator.AnimatorUpdateListener
+    public final void onAnimationUpdate(ValueAnimator valueAnimator) {
+        byte b = this.a;
+        e7c e7cVar = this.b;
+        switch (b) {
+            case 0:
+                oo4 oo4Var = e7cVar.f;
+                oo4Var.setScaleX(Math.max(1.0f, ((Float) valueAnimator.getAnimatedValue()).floatValue()));
+                oo4Var.setScaleY(Math.max(1.0f, ((Float) valueAnimator.getAnimatedValue()).floatValue()));
+                oo4Var.invalidate();
+                break;
+            default:
+                e7cVar.G = ((Float) valueAnimator.getAnimatedValue()).floatValue();
+                e7cVar.h();
+                break;
+        }
+    }
 }

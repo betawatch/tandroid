@@ -1,38 +1,34 @@
 // default package
 
-import org.telegram.tgnet.TLRPC;
+import org.telegram.tgnet.tl.TL_update;
 
-/* compiled from: r8-map-id-f62e236920763c998eb624a0ee24bec0d616b5d14d253ce5ce80e1d3a8d76c43 */
+/* compiled from: r8-map-id-a1fbd2bd6d1f506293aad2a8b3024b9d8b92e90e827b38a0958e3a1a37fff2c9 */
 /* loaded from: classes.dex */
 public final /* synthetic */ class saa implements Runnable {
     public final /* synthetic */ byte a;
-    public final /* synthetic */ oca b;
-    public final /* synthetic */ TLRPC.Message c;
-    public final /* synthetic */ int d;
+    public final /* synthetic */ dda b;
+    public final /* synthetic */ TL_update.TL_updateNewMessage c;
 
-    public /* synthetic */ saa(oca ocaVar, TLRPC.Message message, int i, byte b) {
+    public /* synthetic */ saa(dda ddaVar, TL_update.TL_updateNewMessage tL_updateNewMessage, byte b) {
         this.a = b;
-        this.b = ocaVar;
-        this.c = message;
-        this.d = i;
+        this.b = ddaVar;
+        this.c = tL_updateNewMessage;
     }
 
     @Override // java.lang.Runnable
     public final void run() {
         byte b = this.a;
-        int i = this.d;
-        TLRPC.Message message = this.c;
-        oca ocaVar = this.b;
+        TL_update.TL_updateNewMessage tL_updateNewMessage = this.c;
+        dda ddaVar = this.b;
         switch (b) {
             case 0:
-                message.send_state = 2;
-                ocaVar.getNotificationCenter().k(23, Integer.valueOf(message.id));
-                ocaVar.c0(message.id);
-                ocaVar.h0(message.id, i != 0);
+                ddaVar.getMessagesController().V3(tL_updateNewMessage.pts, -1, tL_updateNewMessage.pts_count);
+                break;
+            case 1:
+                ddaVar.getMessagesController().V3(tL_updateNewMessage.pts, -1, tL_updateNewMessage.pts_count);
                 break;
             default:
-                message.send_state = 0;
-                ocaVar.getNotificationCenter().k(20, Integer.valueOf(i));
+                ddaVar.getMessagesController().V3(tL_updateNewMessage.pts, -1, tL_updateNewMessage.pts_count);
                 break;
         }
     }

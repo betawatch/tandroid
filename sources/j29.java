@@ -1,83 +1,13 @@
 // default package
 
-/* compiled from: r8-map-id-f62e236920763c998eb624a0ee24bec0d616b5d14d253ce5ce80e1d3a8d76c43 */
-/* loaded from: classes.dex */
-public final class j29 {
-    public final /* synthetic */ byte a;
-    public final zxb b;
-    public final n28 c;
-    public boolean d;
-    public boolean e;
-    public boolean f;
-    public long g;
-    public long h;
-    public long i;
+import android.widget.Button;
+import android.widget.TextView;
 
-    public j29(byte b) {
-        this.a = b;
-        switch (b) {
-            case 1:
-                this.b = new zxb(0L);
-                this.g = -9223372036854775807L;
-                this.h = -9223372036854775807L;
-                this.i = -9223372036854775807L;
-                this.c = new n28();
-                break;
-            default:
-                this.b = new zxb(0L);
-                this.g = -9223372036854775807L;
-                this.h = -9223372036854775807L;
-                this.i = -9223372036854775807L;
-                this.c = new n28();
-                break;
-        }
-    }
-
-    public static int b(int i, byte[] bArr) {
-        return ((bArr[i] & 255) << 24) | ((bArr[i + 1] & 255) << 16) | ((bArr[i + 2] & 255) << 8) | (bArr[i + 3] & 255);
-    }
-
-    public static long c(n28 n28Var) {
-        int i = n28Var.b;
-        if (n28Var.a() < 9) {
-            return -9223372036854775807L;
-        }
-        byte[] bArr = new byte[9];
-        n28Var.k(0, 9, bArr);
-        n28Var.N(i);
-        byte b = bArr[0];
-        if ((b & 196) != 68) {
-            return -9223372036854775807L;
-        }
-        byte b2 = bArr[2];
-        if ((b2 & 4) != 4) {
-            return -9223372036854775807L;
-        }
-        byte b3 = bArr[4];
-        if ((b3 & 4) != 4 || (bArr[5] & 1) != 1 || (bArr[8] & 3) != 3) {
-            return -9223372036854775807L;
-        }
-        long j = b;
-        long j2 = b2;
-        return (((56 & j) >> 3) << 30) | ((j & 3) << 28) | ((bArr[1] & 255) << 20) | (((j2 & 248) >> 3) << 15) | ((j2 & 3) << 13) | ((bArr[3] & 255) << 5) | ((b3 & 248) >> 3);
-    }
-
-    public final void a(ic3 ic3Var) {
-        byte b = this.a;
-        n28 n28Var = this.c;
-        switch (b) {
-            case 0:
-                byte[] bArr = mhc.b;
-                n28Var.L(bArr.length, bArr);
-                this.d = true;
-                ic3Var.f = 0;
-                break;
-            default:
-                byte[] bArr2 = mhc.b;
-                n28Var.L(bArr2.length, bArr2);
-                this.d = true;
-                ic3Var.f = 0;
-                break;
-        }
+/* compiled from: r8-map-id-a1fbd2bd6d1f506293aad2a8b3024b9d8b92e90e827b38a0958e3a1a37fff2c9 */
+/* loaded from: classes2.dex */
+public final class j29 extends TextView {
+    @Override // android.widget.TextView, android.view.View
+    public final CharSequence getAccessibilityClassName() {
+        return Button.class.getName();
     }
 }

@@ -1,164 +1,71 @@
 // default package
 
-import android.view.KeyEvent;
+import android.content.Context;
+import android.graphics.Canvas;
+import android.graphics.RectF;
 import android.view.View;
+import android.widget.HorizontalScrollView;
 
-/* compiled from: r8-map-id-f62e236920763c998eb624a0ee24bec0d616b5d14d253ce5ce80e1d3a8d76c43 */
+/* compiled from: r8-map-id-a1fbd2bd6d1f506293aad2a8b3024b9d8b92e90e827b38a0958e3a1a37fff2c9 */
 /* loaded from: classes3.dex */
-public final /* synthetic */ class cm9 implements Runnable {
-    public final /* synthetic */ byte a;
-    public final /* synthetic */ in9 b;
-    public final /* synthetic */ xk0 c;
+public final class cm9 extends HorizontalScrollView {
+    public final no3 a;
+    public final tm b;
+    public final tm c;
+    public final /* synthetic */ hm9 d;
 
-    public /* synthetic */ cm9(in9 in9Var, xk0 xk0Var, byte b) {
-        this.a = b;
-        this.b = in9Var;
-        this.c = xk0Var;
+    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
+    public cm9(hm9 hm9Var, Context context) {
+        super(context);
+        this.d = hm9Var;
+        this.a = new no3((byte) 8);
+        j63 j63Var = j63.h;
+        this.b = new tm(300L, this, j63Var);
+        this.c = new tm(300L, this, j63Var);
     }
 
-    @Override // java.lang.Runnable
-    public final void run() {
-        byte b = this.a;
-        xk0 xk0Var = this.c;
-        in9 in9Var = this.b;
-        switch (b) {
-            case 0:
-                in9Var.f3(xk0Var);
-                break;
-            case 1:
-                View I1 = in9Var.I1(xk0Var);
-                if (I1 instanceof er9) {
-                    er9 er9Var = (er9) I1;
-                    er9Var.A();
-                    er9Var.getEditText().setSelection(0);
-                    break;
-                }
-                break;
-            case 2:
-                in9Var.f3(xk0Var);
-                break;
-            case 3:
-                in9Var.e3(xk0Var, true);
-                break;
-            case 4:
-                in9Var.e3(xk0Var, false);
-                break;
-            case 5:
-                in9Var.e3(xk0Var, true);
-                break;
-            case 6:
-                in9Var.f3(xk0Var);
-                break;
-            case 7:
-                in9Var.d3(xk0Var, false);
-                break;
-            case 8:
-                in9Var.d3(xk0Var, true);
-                break;
-            case 9:
-                in9Var.d3(xk0Var, true);
-                break;
-            case 10:
-                in9Var.f3(xk0Var);
-                break;
-            case 11:
-                in9Var.e3(xk0Var, false);
-                break;
-            case 12:
-                in9Var.d3(xk0Var, true);
-                break;
-            case 13:
-                KeyEvent.Callback I12 = in9Var.I1(xk0Var);
-                if (I12 instanceof frb) {
-                    in9Var.v3.a0(0, 0, (frb) I12);
-                    break;
-                }
-                break;
-            case 14:
-                KeyEvent.Callback I13 = in9Var.I1(xk0Var);
-                if (I13 instanceof frb) {
-                    in9Var.v3.a0(0, I13 instanceof er9 ? ((er9) I13).getEditText().length() : 0, (frb) I13);
-                    break;
-                }
-                break;
-            case 15:
-                in9Var.h3(xk0Var);
-                break;
-            case 16:
-                in9Var.f3(xk0Var);
-                break;
-            case 17:
-                View I14 = in9Var.I1(xk0Var);
-                if (!(I14 instanceof er9)) {
-                    if (I14 instanceof rq9) {
-                        rq9 rq9Var = (rq9) I14;
-                        if (rq9Var.getGrid().getChildCount() > 0) {
-                            View childAt = rq9Var.getGrid().getChildAt(0);
-                            if (childAt instanceof uq9) {
-                                ((uq9) childAt).a.O();
-                                break;
-                            }
-                        }
-                    }
-                } else {
-                    er9 er9Var2 = (er9) I14;
-                    er9Var2.A();
-                    er9Var2.getEditText().setSelection(er9Var2.getEditText().length());
-                    break;
-                }
-                break;
-            case 18:
-                in9Var.g3(xk0Var);
-                break;
-            case 19:
-                View I15 = in9Var.I1(xk0Var);
-                if (I15 instanceof lk9) {
-                    ((lk9) I15).d.O();
-                    break;
-                }
-                break;
-            case 20:
-                in9Var.g3(xk0Var);
-                break;
-            case 21:
-                View I16 = in9Var.I1(xk0Var);
-                if (I16 instanceof er9) {
-                    er9 er9Var3 = (er9) I16;
-                    er9Var3.A();
-                    er9Var3.getEditText().setSelection(0);
-                    break;
-                }
-                break;
-            case 22:
-                in9Var.j5(xk0Var, "");
-                break;
-            case 23:
-                in9Var.g3(xk0Var);
-                break;
-            case 24:
-                View I17 = in9Var.I1(xk0Var);
-                if (I17 instanceof er9) {
-                    er9 er9Var4 = (er9) I17;
-                    er9Var4.A();
-                    er9Var4.getEditText().setSelection(0);
-                    break;
-                }
-                break;
-            case 25:
-                in9Var.f3(xk0Var);
-                break;
-            case 26:
-                in9Var.f3(xk0Var);
-                break;
-            case 27:
-                in9Var.f3(xk0Var);
-                break;
-            case 28:
-                in9Var.f3(xk0Var);
-                break;
-            default:
-                in9Var.f3(xk0Var);
-                break;
+    @Override // android.view.ViewGroup, android.view.View
+    public final void dispatchDraw(Canvas canvas) {
+        Canvas canvas2;
+        float d = this.b.d(canScrollHorizontally(-1));
+        float d2 = this.c.d(canScrollHorizontally(1));
+        if (d > 0.0f || d2 > 0.0f) {
+            canvas2 = canvas;
+            canvas2.saveLayerAlpha(getScrollX(), 0.0f, getWidth() + getScrollX(), getHeight(), es7.d4, 31);
+        } else {
+            canvas2 = canvas;
         }
+        super.dispatchDraw(canvas2);
+        if (d > 0.0f || d2 > 0.0f) {
+            canvas2.save();
+            no3 no3Var = this.a;
+            if (d > 0.0f) {
+                RectF rectF = ol.P;
+                rectF.set(getScrollX(), 0.0f, ol.M(48.0f) + getScrollX(), getHeight());
+                no3Var.r(canvas2, rectF, 0, d);
+            }
+            if (d2 > 0.0f) {
+                RectF rectF2 = ol.P;
+                rectF2.set((getWidth() + getScrollX()) - ol.M(48.0f), 0.0f, getWidth() + getScrollX(), getHeight());
+                no3Var.r(canvas2, rectF2, 2, d2);
+            }
+            canvas2.restore();
+        }
+    }
+
+    @Override // android.widget.HorizontalScrollView, android.widget.FrameLayout, android.view.View
+    public final void onMeasure(int i, int i2) {
+        int mode = View.MeasureSpec.getMode(i);
+        if (mode == 1073741824) {
+            super.onMeasure(i, i2);
+            return;
+        }
+        super.onMeasure(View.MeasureSpec.makeMeasureSpec(View.MeasureSpec.getSize(i), 0), i2);
+        int measuredWidth = getMeasuredWidth();
+        int i3 = this.d.l0;
+        if (mode == Integer.MIN_VALUE) {
+            i3 = Math.min(i3, View.MeasureSpec.getSize(i));
+        }
+        setMeasuredDimension(Math.min(measuredWidth, i3), getMeasuredHeight());
     }
 }

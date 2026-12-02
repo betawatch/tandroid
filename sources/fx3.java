@@ -1,8 +1,75 @@
 // default package
 
-import org.telegram.tgnet.TLRPC;
+import android.app.Activity;
+import android.content.Context;
+import android.view.OrientationEventListener;
+import org.telegram.ui.PhotoViewer;
 
-/* compiled from: r8-map-id-f62e236920763c998eb624a0ee24bec0d616b5d14d253ce5ce80e1d3a8d76c43 */
+/* compiled from: r8-map-id-a1fbd2bd6d1f506293aad2a8b3024b9d8b92e90e827b38a0958e3a1a37fff2c9 */
 /* loaded from: classes2.dex */
-public final class fx3 extends TLRPC.Document {
+public final class fx3 extends OrientationEventListener {
+    public final /* synthetic */ byte a;
+    public final /* synthetic */ Object b;
+
+    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
+    public /* synthetic */ fx3(byte b, Context context, Object obj) {
+        super(context);
+        this.a = b;
+        this.b = obj;
+    }
+
+    @Override // android.view.OrientationEventListener
+    public final void onOrientationChanged(int i) {
+        Activity activity;
+        gh8 gh8Var;
+        Activity activity2;
+        byte b;
+        byte b2 = this.a;
+        Object obj = this.b;
+        switch (b2) {
+            case 0:
+                lx3 lx3Var = (lx3) obj;
+                z4d z4dVar = lx3Var.i1;
+                if (lx3Var.v1 != null && z4dVar.getVisibility() == 0 && (activity = lx3Var.o1) != null && z4dVar.U && lx3Var.C1) {
+                    if (i >= 240 && i <= 300) {
+                        lx3Var.D1 = true;
+                        break;
+                    } else if (lx3Var.D1 && i > 0) {
+                        if (i >= 330 || i <= 30) {
+                            activity.setRequestedOrientation(lx3Var.B1);
+                            lx3Var.C1 = false;
+                            lx3Var.D1 = false;
+                            break;
+                        }
+                    }
+                }
+                break;
+            default:
+                PhotoViewer photoViewer = (PhotoViewer) obj;
+                if (photoViewer.W3 != null && (gh8Var = photoViewer.z2) != null && gh8Var.getVisibility() == 0 && (activity2 = photoViewer.E) != null && (b = photoViewer.Y3) != 0) {
+                    if (b != 1) {
+                        if (i > 0 && (i >= 330 || i <= 30)) {
+                            photoViewer.Z3 = true;
+                            break;
+                        } else if (photoViewer.Z3 && i >= 240 && i <= 300) {
+                            activity2.setRequestedOrientation(photoViewer.X3);
+                            photoViewer.Y3 = (byte) 0;
+                            photoViewer.Z3 = false;
+                            break;
+                        }
+                    } else if (i >= 240 && i <= 300) {
+                        photoViewer.Z3 = true;
+                        break;
+                    } else if (photoViewer.Z3 && i > 0) {
+                        if (i >= 330 || i <= 30) {
+                            activity2.setRequestedOrientation(photoViewer.X3);
+                            photoViewer.Y3 = (byte) 0;
+                            photoViewer.Z3 = false;
+                            break;
+                        }
+                    }
+                }
+                break;
+        }
+    }
 }

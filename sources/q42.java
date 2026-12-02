@@ -1,138 +1,75 @@
 // default package
 
 import android.content.Context;
-import android.view.View;
-import android.widget.FrameLayout;
-import android.widget.HorizontalScrollView;
-import android.widget.ImageView;
-import java.util.ArrayList;
-import org.telegram.tgnet.ConnectionsManager;
-import org.telegram.ui.ActionBar.e;
+import android.graphics.Canvas;
+import android.graphics.Paint;
+import android.view.MotionEvent;
 
-/* compiled from: r8-map-id-f62e236920763c998eb624a0ee24bec0d616b5d14d253ce5ce80e1d3a8d76c43 */
+/* compiled from: r8-map-id-a1fbd2bd6d1f506293aad2a8b3024b9d8b92e90e827b38a0958e3a1a37fff2c9 */
 /* loaded from: classes2.dex */
-public final class q42 extends x12 {
-    public final w34 J;
-    public final ub9 K;
-    public final a86 L;
-    public final HorizontalScrollView M;
-    public final boolean N;
+public final class q42 extends mc9 {
+    public final /* synthetic */ byte f3;
+    public final Paint g3;
+    public final /* synthetic */ c52 h3;
 
-    public q42(j22 j22Var, Context context, atb atbVar, boolean z) {
-        super(j22Var, atbVar, context);
-        this.N = z;
-        this.n = true;
-        e eVar = j22Var.k1;
-        boolean z2 = !z;
-        w34 w34Var = new w34(eVar, z2, z, false, getContext(), true, null, null, false, atbVar, false, true);
-        this.J = w34Var;
-        w34Var.x0 = false;
-        w34Var.I(z2, z, false, false);
-        w34Var.o2 = true;
-        m14 m14Var = w34Var.y;
-        if (m14Var != null) {
-            m14Var.setVisibility(8);
-        }
-        w34Var.p2 = true;
-        ImageView imageView = w34Var.E;
-        if (imageView != null) {
-            imageView.setVisibility(8);
-        }
-        w34Var.S2 = true;
-        addView(w34Var, vxe.c(-1.0f, -1));
-        HorizontalScrollView x = w34Var.x(z2 ? 1 : 0);
-        this.M = x;
-        ub9 w = w34Var.w(z2 ? 1 : 0);
-        this.K = w;
-        w.j(new y(this, (byte) 21));
-        this.L = (a86) w.getLayoutManager();
-        a(w);
-        x.setTranslationY(Math.max(0, getCurrentItemTop()));
-    }
-
-    @Override // x12
-    public final void N(int i, int i2) {
-        FrameLayout.LayoutParams layoutParams = (FrameLayout.LayoutParams) getLayoutParams();
-        j22 j22Var = this.d;
-        layoutParams.topMargin = j22Var.N0();
-        int M = (j22Var.l() ? (int) (i2 / 3.5f) : (i2 / 5) << 1) - gl.M(52.0f);
-        if (M < 0) {
-            M = 0;
-        }
-        int M2 = gl.M(36.0f) + M;
-        ub9 ub9Var = this.K;
-        if (ub9Var.getPaddingTop() != M2) {
-            ub9Var.setPadding(gl.M(6.0f), M2, gl.M(6.0f), gl.M(48.0f));
+    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
+    public q42(c52 c52Var, Context context, stb stbVar, byte b) {
+        super(context, stbVar);
+        this.f3 = b;
+        switch (b) {
+            case 1:
+                this.h3 = c52Var;
+                super(context, stbVar);
+                this.g3 = new Paint();
+                break;
+            default:
+                this.h3 = c52Var;
+                this.g3 = new Paint();
+                break;
         }
     }
 
-    @Override // x12
-    public final void T(x12 x12Var) {
-        try {
-            this.d.h2.getTitleTextView().setBuildFullLayout(true);
-        } catch (Exception unused) {
+    @Override // mc9, android.view.ViewGroup, android.view.View
+    public final void dispatchDraw(Canvas canvas) {
+        byte b = this.f3;
+        Paint paint = this.g3;
+        float f = 2.1474836E9f;
+        c52 c52Var = this.h3;
+        switch (b) {
+            case 0:
+                if (c52Var.J == 2 && getChildCount() > 0) {
+                    for (int i = 0; i < getChildCount(); i++) {
+                        if (getChildAt(i).getY() < f) {
+                            f = getChildAt(i).getY();
+                        }
+                    }
+                    paint.setColor(xtb.w0(null, xtb.h5, false));
+                }
+                super.dispatchDraw(canvas);
+                break;
+            default:
+                if (c52Var.J == 1 && getChildCount() > 0) {
+                    for (int i2 = 0; i2 < getChildCount(); i2++) {
+                        if (getChildAt(i2).getY() < f) {
+                            f = getChildAt(i2).getY();
+                        }
+                    }
+                    paint.setColor(xtb.w0(null, xtb.h5, false));
+                }
+                super.dispatchDraw(canvas);
+                break;
         }
-        setHeaderTitle(ue6.M0(this.N ? 2131745367 : 2131745373, null));
-        this.L.g1(0, 0);
     }
 
-    @Override // x12
-    public final void V() {
-        this.K.C0(0);
-    }
-
-    @Override // x12
-    public int getCurrentItemTop() {
-        ub9 ub9Var = this.K;
-        if (ub9Var.getChildCount() <= 0) {
-            ub9Var.setTopGlowOffset(ub9Var.getPaddingTop());
-            return ConnectionsManager.DEFAULT_DATACENTER_ID;
+    @Override // mc9, androidx.recyclerview.widget.RecyclerView, android.view.View
+    public final boolean onTouchEvent(MotionEvent motionEvent) {
+        switch (this.f3) {
+            case 0:
+                if (this.h3.J == 0) {
+                    break;
+                }
+                break;
         }
-        View childAt = ub9Var.getChildAt(0);
-        eb9 eb9Var = (eb9) ub9Var.H(childAt);
-        int top = childAt.getTop() - gl.M(36.0f);
-        int M = gl.M(7.0f);
-        if (top < gl.M(7.0f) || eb9Var == null || eb9Var.b() != 0) {
-            top = M;
-        }
-        ub9Var.setTopGlowOffset(top);
-        return top;
-    }
-
-    @Override // x12
-    public int getFirstOffset() {
-        return gl.M(56.0f) + getListTopPadding();
-    }
-
-    @Override // x12
-    public int getListTopPadding() {
-        return this.K.getPaddingTop();
-    }
-
-    @Override // x12
-    public final void j(ArrayList arrayList) {
-        arrayList.add(this.J);
-    }
-
-    @Override // android.widget.FrameLayout, android.view.ViewGroup, android.view.View
-    public final void onLayout(boolean z, int i, int i2, int i3, int i4) {
-        super.onLayout(z, i, i2, i3, i4);
-        this.M.setTranslationY(Math.max(0, getCurrentItemTop()));
-    }
-
-    @Override // x12
-    public final int q() {
-        return 1;
-    }
-
-    public void setDelegate(x24 x24Var) {
-        this.J.setDelegate(x24Var);
-    }
-
-    @Override // android.view.View
-    public void setTranslationY(float f) {
-        super.setTranslationY(f);
-        this.d.d.invalidate();
-        invalidate();
+        return super.onTouchEvent(motionEvent);
     }
 }

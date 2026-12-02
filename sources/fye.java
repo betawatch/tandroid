@@ -1,37 +1,27 @@
 // default package
 
-/* compiled from: r8-map-id-f62e236920763c998eb624a0ee24bec0d616b5d14d253ce5ce80e1d3a8d76c43 */
+import android.os.Bundle;
+import android.os.Parcel;
+import android.os.Parcelable;
+
+/* compiled from: r8-map-id-a1fbd2bd6d1f506293aad2a8b3024b9d8b92e90e827b38a0958e3a1a37fff2c9 */
 /* loaded from: classes.dex */
-public final class fye extends mce {
-    private static final fye zzb;
-    private int zzd;
-    private int zze;
-    private String zzf = "";
+public final class fye extends c4 {
+    public static final Parcelable.Creator<fye> CREATOR = new zse((byte) 17);
+    public Bundle a;
+    public bb4[] b;
+    public int c;
+    public tu2 d;
 
-    static {
-        fye fyeVar = new fye();
-        zzb = fyeVar;
-        mce.k(fye.class, fyeVar);
-    }
-
-    @Override // mce
-    public final Object d(int i) {
-        int i2 = i - 1;
-        if (i2 == 0) {
-            return (byte) 1;
-        }
-        if (i2 == 2) {
-            return new ele(zzb, "\u0004\u0002\u0000\u0001\u0001\u0002\u0002\u0000\u0000\u0000\u0001᠌\u0000\u0002ဈ\u0001", new Object[]{"zzd", "zze", h1e.h, "zzf"});
-        }
-        if (i2 == 3) {
-            return new fye();
-        }
-        if (i2 == 4) {
-            return new nzd(zzb);
-        }
-        if (i2 == 5) {
-            return zzb;
-        }
-        throw null;
+    @Override // android.os.Parcelable
+    public final void writeToParcel(Parcel parcel, int i) {
+        int r = w4f.r(parcel, 20293);
+        w4f.b(parcel, 1, this.a);
+        w4f.o(parcel, 2, this.b, i);
+        int i2 = this.c;
+        w4f.q(parcel, 3, 4);
+        parcel.writeInt(i2);
+        w4f.k(parcel, 4, this.d, i);
+        w4f.s(parcel, r);
     }
 }

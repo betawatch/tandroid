@@ -1,14 +1,11 @@
 // default package
 
-import android.content.Context;
-import android.media.session.MediaSession;
-import android.os.Bundle;
+import android.media.MediaRouter;
 
-/* compiled from: r8-map-id-f62e236920763c998eb624a0ee24bec0d616b5d14d253ce5ce80e1d3a8d76c43 */
+/* compiled from: r8-map-id-a1fbd2bd6d1f506293aad2a8b3024b9d8b92e90e827b38a0958e3a1a37fff2c9 */
 /* loaded from: classes.dex */
-public class m07 extends k07 {
-    @Override // j07
-    public MediaSession a(Context context, String str, Bundle bundle) {
-        return jl1.f(context, str, bundle);
-    }
+public interface m07 {
+    void a(MediaRouter.RouteInfo routeInfo, int i);
+
+    void b(MediaRouter.RouteInfo routeInfo, int i);
 }

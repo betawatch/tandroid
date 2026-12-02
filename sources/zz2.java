@@ -1,65 +1,141 @@
 // default package
 
-import android.util.Log;
-import com.google.android.gms.tasks.Task;
-import com.google.android.gms.tasks.TaskCompletionSource;
-import com.google.android.gms.tasks.Tasks;
-import java.io.File;
-import java.io.IOException;
-import java.util.concurrent.Callable;
-import java.util.concurrent.atomic.AtomicReference;
+import android.content.Context;
+import android.graphics.Canvas;
+import android.graphics.ColorFilter;
+import android.graphics.Paint;
+import android.graphics.Rect;
+import android.graphics.RectF;
+import android.graphics.drawable.Drawable;
+import android.text.TextPaint;
+import org.telegram.messenger.beta.R;
 
-/* compiled from: r8-map-id-f62e236920763c998eb624a0ee24bec0d616b5d14d253ce5ce80e1d3a8d76c43 */
-/* loaded from: classes.dex */
-public final class zz2 implements Callable {
-    public final /* synthetic */ long a;
-    public final /* synthetic */ Throwable b;
-    public final /* synthetic */ Thread c;
-    public final /* synthetic */ uc1 d;
-    public final /* synthetic */ b03 e;
+/* compiled from: r8-map-id-a1fbd2bd6d1f506293aad2a8b3024b9d8b92e90e827b38a0958e3a1a37fff2c9 */
+/* loaded from: classes2.dex */
+public final class zz2 extends Drawable {
+    public final /* synthetic */ byte a = 0;
+    public final TextPaint b;
+    public String c;
+    public final RectF d;
+    public float e;
+    public final Paint f;
+    public final Object g;
 
-    public zz2(b03 b03Var, long j, Throwable th, Thread thread, uc1 uc1Var) {
-        this.e = b03Var;
-        this.a = j;
-        this.b = th;
-        this.c = thread;
-        this.d = uc1Var;
+    public zz2(ow9 ow9Var) {
+        this.g = ow9Var;
+        TextPaint textPaint = new TextPaint(1);
+        this.b = textPaint;
+        this.f = new Paint(1);
+        String M0 = pf6.M0(2131743112, null);
+        this.c = M0;
+        this.d = new RectF();
+        textPaint.setTextSize(ol.M(11.0f));
+        textPaint.setTypeface(ol.o());
+        textPaint.setColor(-1);
+        this.e = textPaint.measureText(M0);
     }
 
-    @Override // java.util.concurrent.Callable
-    public final Object call() {
-        long j = this.a;
-        long j2 = j / 1000;
-        b03 b03Var = this.e;
-        String e = b03Var.e();
-        if (e == null) {
-            Log.e("FirebaseCrashlytics", "Tried to write a fatal exception while no session was open.", null);
-            return Tasks.forResult(null);
+    @Override // android.graphics.drawable.Drawable
+    public final void draw(Canvas canvas) {
+        byte b = this.a;
+        TextPaint textPaint = this.b;
+        Object obj = this.g;
+        Paint paint = this.f;
+        RectF rectF = this.d;
+        switch (b) {
+            case 0:
+                Rect bounds = getBounds();
+                rectF.set(bounds.left, bounds.top, bounds.right, bounds.bottom);
+                canvas.drawRoundRect(rectF, ol.M(12.0f), ol.M(12.0f), (TextPaint) paint);
+                Drawable drawable = (Drawable) obj;
+                drawable.setBounds(ol.M(2.0f) + bounds.left, ol.M(1.0f) + bounds.top, drawable.getIntrinsicWidth() + ol.M(2.0f) + bounds.left, drawable.getIntrinsicHeight() + ol.M(1.0f) + getBounds().top);
+                drawable.draw(canvas);
+                String str = this.c;
+                if (str != null) {
+                    canvas.drawText(str, ol.M(16.5f) + bounds.left, ol.M(13.0f) + bounds.top, textPaint);
+                    break;
+                }
+                break;
+            default:
+                Rect bounds2 = getBounds();
+                float M = ol.M(6.0f) + bounds2.left;
+                float f = bounds2.top;
+                int M2 = ol.M(6.0f) + bounds2.left;
+                float f2 = this.e;
+                rectF.set(M, f, dn9.w(16.0f, (int) Math.ceil(f2), M2), bounds2.bottom);
+                ow9 ow9Var = (ow9) obj;
+                paint.setColor(lo2.f(ow9Var.x0, -12761513, -1163700));
+                canvas.drawRoundRect(rectF, ol.M(9.0f), ol.M(9.0f), paint);
+                Paint.FontMetrics fontMetrics = textPaint.getFontMetrics();
+                canvas.drawText(this.c, rectF.centerX() - (f2 / 2.0f), wt2.B(fontMetrics.ascent, fontMetrics.descent, 2.0f, rectF.centerY()), textPaint);
+                if (ow9Var.w0) {
+                    paint.setColor(-1163700);
+                    canvas.drawCircle(rectF.right + ol.M(10.0f), rectF.centerY(), ol.M(4.0f), paint);
+                    break;
+                }
+                break;
         }
-        b03Var.c.B();
-        dfa dfaVar = b03Var.m;
-        String concat = "Persisting fatal event for session ".concat(e);
-        if (Log.isLoggable("FirebaseCrashlytics", 2)) {
-            Log.v("FirebaseCrashlytics", concat, null);
+    }
+
+    @Override // android.graphics.drawable.Drawable
+    public final int getIntrinsicHeight() {
+        switch (this.a) {
         }
-        dfaVar.g(this.b, this.c, "crash", new m64(e, j2, g44.a), true);
-        try {
-            if (!new File((File) b03Var.g.c, ".ae" + j).createNewFile()) {
-                throw new IOException("Create new file failed.");
-            }
-        } catch (IOException e2) {
-            Log.w("FirebaseCrashlytics", "Could not create app exception marker file.", e2);
+        return ol.M(18.0f);
+    }
+
+    @Override // android.graphics.drawable.Drawable
+    public final int getIntrinsicWidth() {
+        switch (this.a) {
+            case 0:
+                return (int) (ol.M(23.0f) + this.e);
+            default:
+                return dn9.w(16.0f, (int) Math.ceil(this.e), ol.M(6.0f)) + (((ow9) this.g).w0 ? ol.M(14.0f) : 0);
         }
-        uc1 uc1Var = this.d;
-        b03Var.a(false, uc1Var, false);
-        b03Var.b(new d61().a, Boolean.FALSE);
-        if (!b03Var.b.a()) {
-            return Tasks.forResult(null);
+    }
+
+    @Override // android.graphics.drawable.Drawable
+    public final int getOpacity() {
+        switch (this.a) {
+            case 0:
+                return -1;
+            default:
+                return -3;
         }
-        Task task = ((TaskCompletionSource) ((AtomicReference) uc1Var.h).get()).getTask();
-        l13 l13Var = (l13) b03Var.e.b;
-        sed sedVar = new sed();
-        sedVar.a = this;
-        return task.onSuccessTask(l13Var, sedVar);
+    }
+
+    @Override // android.graphics.drawable.Drawable
+    public final void setAlpha(int i) {
+        byte b = this.a;
+    }
+
+    @Override // android.graphics.drawable.Drawable
+    public final void setColorFilter(ColorFilter colorFilter) {
+        byte b = this.a;
+    }
+
+    private final void a(int i) {
+    }
+
+    private final void b(int i) {
+    }
+
+    private final void c(ColorFilter colorFilter) {
+    }
+
+    private final void d(ColorFilter colorFilter) {
+    }
+
+    public zz2(Context context) {
+        TextPaint textPaint = new TextPaint(1);
+        this.b = textPaint;
+        TextPaint textPaint2 = new TextPaint(1);
+        this.f = textPaint2;
+        this.d = new RectF();
+        textPaint.setColor(-1);
+        textPaint.setTypeface(ol.o());
+        textPaint.setTextSize(ol.M(12.0f));
+        textPaint2.setColor(-6915073);
+        this.g = context.getDrawable(R.drawable.mini_boost_badge);
     }
 }

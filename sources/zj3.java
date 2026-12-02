@@ -1,78 +1,71 @@
 // default package
 
-import android.animation.Animator;
-import android.animation.AnimatorListenerAdapter;
+import android.app.Activity;
+import android.text.TextUtils;
+import android.view.MotionEvent;
+import java.util.ArrayList;
+import org.telegram.ui.ActionBar.e;
+import org.telegram.ui.Components.ChatActivityEnterView;
 
-/* compiled from: r8-map-id-f62e236920763c998eb624a0ee24bec0d616b5d14d253ce5ce80e1d3a8d76c43 */
+/* compiled from: r8-map-id-a1fbd2bd6d1f506293aad2a8b3024b9d8b92e90e827b38a0958e3a1a37fff2c9 */
 /* loaded from: classes2.dex */
-public final class zj3 extends AnimatorListenerAdapter {
-    public final /* synthetic */ byte a;
-    public final /* synthetic */ float b;
-    public final /* synthetic */ yk3 c;
+public final class zj3 extends ChatActivityEnterView {
+    public final /* synthetic */ rl3 Z7;
 
-    public /* synthetic */ zj3(yk3 yk3Var, float f, byte b) {
-        this.a = b;
-        this.c = yk3Var;
-        this.b = f;
+    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
+    public zj3(rl3 rl3Var, Activity activity, kl3 kl3Var) {
+        super(activity, kl3Var, null, false, null);
+        this.Z7 = rl3Var;
     }
 
-    @Override // android.animation.AnimatorListenerAdapter, android.animation.Animator.AnimatorListener
-    public final void onAnimationEnd(Animator animator) {
-        byte b = this.a;
-        float f = this.b;
-        int i = 0;
-        yk3 yk3Var = this.c;
-        switch (b) {
-            case 0:
-                super.onAnimationEnd(animator);
-                yk3Var.x3 = null;
-                yk3Var.P = false;
-                yk3Var.R = true;
-                yk3Var.S = true;
-                yk3Var.fragmentView.invalidate();
-                yk3Var.A3 = -(gl.M((yk3Var.L ? 81 : 0) + 48) - f);
-                yk3Var.f0[0].setTranslationY(0.0f);
-                while (true) {
-                    xk3[] xk3VarArr = yk3Var.f0;
-                    if (i >= xk3VarArr.length) {
-                        yk3Var.fragmentView.requestLayout();
-                        lk3 lk3Var = yk3Var.Y;
-                        if (lk3Var != null && yk3Var.b.f) {
-                            lk3Var.r.requestFocus();
-                            gl.F3(yk3Var.Y.r);
-                            break;
-                        }
-                    } else {
-                        xk3 xk3Var = xk3VarArr[i];
-                        if (xk3Var != null) {
-                            xk3Var.a.requestLayout();
-                        }
-                        i++;
-                    }
-                }
-                break;
-            default:
-                super.onAnimationEnd(animator);
-                yk3Var.x3 = null;
-                yk3Var.Q = 0;
-                yk3Var.P = true;
-                yk3Var.A3 = gl.M((yk3Var.L ? 81 : 0) + 48) - f;
-                yk3Var.f0[0].setTranslationY(0.0f);
-                int i2 = 0;
-                while (true) {
-                    xk3[] xk3VarArr2 = yk3Var.f0;
-                    if (i2 >= xk3VarArr2.length) {
-                        yk3Var.F0.l(false, 1.0f);
-                        yk3Var.fragmentView.requestLayout();
-                        break;
-                    } else {
-                        xk3 xk3Var2 = xk3VarArr2[i2];
-                        if (xk3Var2 != null) {
-                            xk3Var2.a.requestLayout();
-                        }
-                        i2++;
-                    }
-                }
+    @Override // android.view.ViewGroup, android.view.View
+    public final boolean dispatchTouchEvent(MotionEvent motionEvent) {
+        int i;
+        if (motionEvent.getAction() == 0) {
+            rl3 rl3Var = this.Z7;
+            Activity parentActivity = rl3Var.getParentActivity();
+            i = ((e) rl3Var).classGuid;
+            ol.W2(parentActivity, i);
         }
+        return super.dispatchTouchEvent(motionEvent);
+    }
+
+    @Override // org.telegram.ui.Components.ChatActivityEnterView
+    public final void f1(float f) {
+        rl3 rl3Var = this.Z7;
+        rl3Var.A1.setInputBubbleHeight(f);
+        rl3Var.O2();
+        rl3Var.P2();
+    }
+
+    @Override // org.telegram.ui.Components.ChatActivityEnterView
+    public final int getMessagesCount() {
+        rl3 rl3Var = this.Z7;
+        int i = rl3Var.U0;
+        zj3 zj3Var = rl3Var.D1;
+        return Math.max(1, i + (!TextUtils.isEmpty(zj3Var == null ? "" : zj3Var.getFieldText()) ? 1 : 0));
+    }
+
+    @Override // org.telegram.ui.Components.ChatActivityEnterView
+    public final long getStarsPrice() {
+        rl3 rl3Var = this.Z7;
+        ArrayList arrayList = rl3Var.K2;
+        if (arrayList == null) {
+            return 0L;
+        }
+        int size = arrayList.size();
+        int i = 0;
+        long j = 0;
+        while (i < size) {
+            Object obj = arrayList.get(i);
+            i++;
+            long longValue = ((Long) obj).longValue();
+            long M1 = rl3Var.getMessagesController().M1(longValue);
+            if (M1 <= 0 && longValue > 0) {
+                M1 = uh3.j(rl3Var.getMessagesController().O2(longValue));
+            }
+            j += M1;
+        }
+        return j;
     }
 }

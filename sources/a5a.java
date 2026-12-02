@@ -1,37 +1,62 @@
 // default package
 
-import android.content.Context;
+import android.animation.ValueAnimator;
+import android.graphics.PorterDuff;
+import android.graphics.PorterDuffColorFilter;
 import android.view.View;
 
-/* compiled from: r8-map-id-f62e236920763c998eb624a0ee24bec0d616b5d14d253ce5ce80e1d3a8d76c43 */
+/* compiled from: r8-map-id-a1fbd2bd6d1f506293aad2a8b3024b9d8b92e90e827b38a0958e3a1a37fff2c9 */
 /* loaded from: classes2.dex */
-public final class a5a extends View {
+public final /* synthetic */ class a5a implements ValueAnimator.AnimatorUpdateListener {
     public final /* synthetic */ byte a;
-    public final /* synthetic */ Integer b;
+    public final /* synthetic */ y6a b;
 
-    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
-    public /* synthetic */ a5a(Context context, Integer num, byte b) {
-        super(context);
+    public /* synthetic */ a5a(y6a y6aVar, byte b) {
         this.a = b;
-        this.b = num;
+        this.b = y6aVar;
     }
 
-    @Override // android.view.View
-    public final void onMeasure(int i, int i2) {
+    @Override // android.animation.ValueAnimator.AnimatorUpdateListener
+    public final void onAnimationUpdate(ValueAnimator valueAnimator) {
         byte b = this.a;
-        Integer num = this.b;
+        y6a y6aVar = this.b;
         switch (b) {
             case 0:
-                super.onMeasure(i, i2);
-                if (num != null) {
-                    setPivotX(num.intValue());
-                    break;
+                y6aVar.getClass();
+                y6aVar.E(((Float) valueAnimator.getAnimatedValue()).floatValue());
+                break;
+            case 1:
+                s5a s5aVar = y6aVar.b0;
+                float floatValue = 1.0f - ((Float) valueAnimator.getAnimatedValue()).floatValue();
+                y6aVar.setTranslationY((1.0f - floatValue) * ol.M(8.0f));
+                View view = y6aVar.n0;
+                if (view != null) {
+                    view.setAlpha(floatValue);
                 }
+                h82 h82Var = y6aVar.o0;
+                if (h82Var != null) {
+                    h82Var.setAlpha(floatValue * floatValue);
+                }
+                s5aVar.setAlpha(floatValue);
+                s5aVar.invalidate();
+                y6aVar.invalidate();
+                break;
+            case 2:
+                y6aVar.l();
                 break;
             default:
-                super.onMeasure(i, i2);
-                if (num != null) {
-                    setPivotX(num.intValue());
+                View view2 = y6aVar.u0;
+                if (view2 != null) {
+                    view2.setAlpha(((Float) valueAnimator.getAnimatedValue()).floatValue());
+                }
+                int v = xtb.v(xtb.v0(xtb.G8, y6aVar.a1), lo2.o(-16777216, (int) (((Float) valueAnimator.getAnimatedValue()).floatValue() * 255.0f)));
+                View view3 = y6aVar.n0;
+                if (view3 != null) {
+                    view3.getBackground().setColorFilter(new PorterDuffColorFilter(v, PorterDuff.Mode.MULTIPLY));
+                }
+                h82 h82Var2 = y6aVar.o0;
+                if (h82Var2 != null) {
+                    h82Var2.getBackground().setColorFilter(new PorterDuffColorFilter(v, PorterDuff.Mode.MULTIPLY));
                     break;
                 }
                 break;

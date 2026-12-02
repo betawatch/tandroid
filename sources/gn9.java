@@ -1,37 +1,20 @@
 // default package
 
-import android.view.View;
-
-/* compiled from: r8-map-id-f62e236920763c998eb624a0ee24bec0d616b5d14d253ce5ce80e1d3a8d76c43 */
+/* compiled from: r8-map-id-a1fbd2bd6d1f506293aad2a8b3024b9d8b92e90e827b38a0958e3a1a37fff2c9 */
 /* loaded from: classes3.dex */
-public interface gn9 {
-    hx5 A(View view);
+public final class gn9 {
+    public final /* synthetic */ yn9 a;
 
-    void E();
+    public gn9(yn9 yn9Var) {
+        this.a = yn9Var;
+    }
 
-    void F(fn9 fn9Var, View view);
-
-    boolean a(float f);
-
-    void b(er9 er9Var, String str);
-
-    void c(int i);
-
-    void d();
-
-    void f();
-
-    void g(xk9 xk9Var, boolean z);
-
-    void j();
-
-    void l(xk0 xk0Var);
-
-    void onContentChanged();
-
-    void q(int i);
-
-    void v(hn9 hn9Var, View view);
-
-    void w();
+    public final void a() {
+        yn9 yn9Var = this.a;
+        lm9 lm9Var = yn9Var.R3;
+        if (lm9Var != null) {
+            lm9Var.g();
+        }
+        yn9Var.p3.onContentChanged();
+    }
 }

@@ -1,64 +1,33 @@
 // default package
 
-import android.content.Context;
-import org.telegram.tgnet.TLRPC;
-
-/* compiled from: r8-map-id-f62e236920763c998eb624a0ee24bec0d616b5d14d253ce5ce80e1d3a8d76c43 */
+/* compiled from: r8-map-id-a1fbd2bd6d1f506293aad2a8b3024b9d8b92e90e827b38a0958e3a1a37fff2c9 */
 /* loaded from: classes2.dex */
-public final /* synthetic */ class v1b implements vhc {
-    public final /* synthetic */ j2b a;
-    public final /* synthetic */ long b;
-    public final /* synthetic */ int c;
-    public final /* synthetic */ boolean[] d;
-    public final /* synthetic */ ohc e;
-    public final /* synthetic */ Context f;
-    public final /* synthetic */ atb g;
-    public final /* synthetic */ TLRPC.ChatInvite h;
-    public final /* synthetic */ String i;
+public final /* synthetic */ class v1b implements Runnable {
+    public final /* synthetic */ byte a;
+    public final /* synthetic */ gg2 b;
 
-    public /* synthetic */ v1b(j2b j2bVar, long j, int i, boolean[] zArr, ohc ohcVar, Context context, atb atbVar, TLRPC.ChatInvite chatInvite, String str) {
-        this.a = j2bVar;
-        this.b = j;
-        this.c = i;
-        this.d = zArr;
-        this.e = ohcVar;
-        this.f = context;
-        this.g = atbVar;
-        this.h = chatInvite;
-        this.i = str;
+    public /* synthetic */ v1b(gg2 gg2Var, byte b) {
+        this.a = b;
+        this.b = gg2Var;
     }
 
-    @Override // vhc
-    public final void a(Object obj) {
-        vhc vhcVar = (vhc) obj;
-        j2b j2bVar = this.a;
-        long j = j2bVar.f.amount;
-        long j2 = this.b;
-        boolean[] zArr = this.d;
-        ohc ohcVar = this.e;
-        TLRPC.ChatInvite chatInvite = this.h;
-        String str = this.i;
-        if (j >= j2) {
-            j2bVar.Z(str, chatInvite, new n0b(vhcVar, zArr, ohcVar));
-            return;
+    @Override // java.lang.Runnable
+    public final void run() {
+        byte b = this.a;
+        gg2 gg2Var = this.b;
+        switch (b) {
+            case 0:
+                gg2Var.a(Boolean.FALSE, "PRODUCT_NOT_FOUND");
+                break;
+            case 1:
+                gg2Var.a(Boolean.FALSE, "PRODUCT_NO_ONETIME_OFFER_DETAILS");
+                break;
+            case 2:
+                gg2Var.a(Boolean.FALSE, null);
+                break;
+            default:
+                ol.d3(new v1b(gg2Var, (byte) 2));
+                break;
         }
-        boolean i5 = fg7.s1(this.c).i5();
-        Context context = this.f;
-        atb atbVar = this.g;
-        if (i5) {
-            boolean[] zArr2 = {false};
-            c4b c4bVar = new c4b(context, atbVar, j2, 1, chatInvite.title, new ce7((Object) j2bVar, (Object) zArr2, (Object) str, (Object) chatInvite, (Object) zArr, (Object) ohcVar, (Object) vhcVar, (byte) 18), 0L);
-            c4bVar.setOnDismissListener(new yu0(j2bVar, vhcVar, zArr2, zArr, ohcVar, (byte) 2));
-            c4bVar.show();
-            return;
-        }
-        if (vhcVar != null) {
-            vhcVar.a(Boolean.FALSE);
-        }
-        if (!zArr[0]) {
-            ohcVar.a("cancelled", 0L);
-            zArr[0] = true;
-        }
-        j2b.d0(context, atbVar);
     }
 }

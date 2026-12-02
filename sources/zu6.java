@@ -1,89 +1,40 @@
 // default package
 
-import java.util.ArrayList;
-import org.telegram.SQLite.SQLiteCursor;
-import org.telegram.tgnet.NativeByteBuffer;
-import org.telegram.tgnet.TLRPC;
+import org.telegram.SQLite.SQLitePreparedStatement;
 
-/* compiled from: r8-map-id-f62e236920763c998eb624a0ee24bec0d616b5d14d253ce5ce80e1d3a8d76c43 */
-/* loaded from: classes2.dex */
+/* compiled from: r8-map-id-a1fbd2bd6d1f506293aad2a8b3024b9d8b92e90e827b38a0958e3a1a37fff2c9 */
+/* loaded from: classes.dex */
 public final /* synthetic */ class zu6 implements Runnable {
-    public final /* synthetic */ byte a;
-    public final /* synthetic */ boolean b;
+    public final /* synthetic */ hw6 a;
+    public final /* synthetic */ long b;
     public final /* synthetic */ byte c;
-    public final /* synthetic */ Object d;
+    public final /* synthetic */ double d;
 
     /* JADX WARN: Multi-variable type inference failed */
-    public /* synthetic */ zu6(y0a y0aVar, int i, boolean z) {
-        this.a = (byte) 2;
-        this.d = y0aVar;
+    public /* synthetic */ zu6(hw6 hw6Var, long j, int i, double d) {
+        this.a = hw6Var;
+        this.b = j;
         this.c = i;
-        this.b = z;
+        this.d = d;
     }
 
     @Override // java.lang.Runnable
     public final void run() {
-        int i;
-        NativeByteBuffer byteBufferValue;
-        byte b = this.a;
-        boolean z = this.b;
-        byte b2 = this.c;
-        Object obj = this.d;
-        switch (b) {
-            case 0:
-                nv6 nv6Var = (nv6) obj;
-                if (z) {
-                    i = 2;
-                } else {
-                    i = 3;
-                    if (b2 != 0) {
-                        if (b2 == 1) {
-                            i = 4;
-                        } else if (b2 == 3) {
-                            i = 6;
-                        } else {
-                            i = 7;
-                            if (b2 != 5) {
-                                i = b2 == 7 ? 8 : 5;
-                            }
-                        }
-                    }
-                }
-                try {
-                    SQLiteCursor queryFinalized = nv6Var.getMessagesStorage().b.queryFinalized("SELECT document FROM web_recent_v3 WHERE type = " + i + " ORDER BY date DESC", new Object[0]);
-                    ArrayList arrayList = new ArrayList();
-                    while (queryFinalized.next()) {
-                        if (!queryFinalized.isNull(0) && (byteBufferValue = queryFinalized.byteBufferValue(0)) != null) {
-                            TLRPC.Document TLdeserialize = TLRPC.Document.TLdeserialize(byteBufferValue, byteBufferValue.readInt32(false), false);
-                            if (TLdeserialize != null) {
-                                arrayList.add(TLdeserialize);
-                            }
-                            byteBufferValue.reuse();
-                        }
-                    }
-                    queryFinalized.dispose();
-                    gl.d3(new fv6(nv6Var, z, arrayList, b2));
-                    break;
-                } catch (Throwable th) {
-                    nv6Var.getMessagesStorage().p(th, true);
-                    return;
-                }
-            case 1:
-                ((ci8) obj).a.b.M2(b2, z);
-                break;
-            default:
-                y0a y0aVar = (y0a) obj;
-                y0aVar.o = null;
-                y0aVar.c(b2, z, true);
-                break;
+        hw6 hw6Var = this.a;
+        long j = this.b;
+        byte b = this.c;
+        double d = this.d;
+        try {
+            SQLitePreparedStatement executeFast = hw6Var.getMessagesStorage().b.executeFast("REPLACE INTO chat_hints VALUES(?, ?, ?, ?)");
+            executeFast.requery();
+            executeFast.bindLong(1, j);
+            executeFast.bindInteger(2, b);
+            executeFast.bindDouble(3, d);
+            executeFast.bindInteger(4, ((int) System.currentTimeMillis()) / 1000);
+            executeFast.step();
+            executeFast.dispose();
+        } catch (Exception e) {
+            ve4.g(e, true);
         }
-    }
-
-    /* JADX WARN: Multi-variable type inference failed */
-    public /* synthetic */ zu6(Object obj, boolean z, int i, byte b) {
-        this.a = b;
-        this.d = obj;
-        this.b = z;
-        this.c = i;
     }
 }

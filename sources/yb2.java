@@ -1,46 +1,49 @@
 // default package
 
-import android.animation.ValueAnimator;
-import android.view.View;
+import android.content.Context;
+import org.telegram.tgnet.TLRPC;
 
-/* compiled from: r8-map-id-f62e236920763c998eb624a0ee24bec0d616b5d14d253ce5ce80e1d3a8d76c43 */
+/* compiled from: r8-map-id-a1fbd2bd6d1f506293aad2a8b3024b9d8b92e90e827b38a0958e3a1a37fff2c9 */
 /* loaded from: classes2.dex */
-public final class yb2 implements ValueAnimator.AnimatorUpdateListener {
-    public final /* synthetic */ byte a;
-    public final /* synthetic */ float b;
-    public final /* synthetic */ cc2 c;
-    public final /* synthetic */ View d;
+public final class yb2 extends k06 {
+    public final /* synthetic */ TLRPC.Chat x;
+    public final /* synthetic */ zb2 y;
 
-    public /* synthetic */ yb2(cc2 cc2Var, View view, float f, byte b) {
-        this.a = b;
-        this.c = cc2Var;
-        this.d = view;
-        this.b = f;
+    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
+    public yb2(zb2 zb2Var, Context context, TLRPC.Chat chat, TLRPC.Chat chat2) {
+        super(context, chat);
+        this.y = zb2Var;
+        this.x = chat2;
     }
 
-    @Override // android.animation.ValueAnimator.AnimatorUpdateListener
-    public final void onAnimationUpdate(ValueAnimator valueAnimator) {
-        byte b = this.a;
-        float f = this.b;
-        View view = this.d;
-        cc2 cc2Var = this.c;
-        switch (b) {
-            case 0:
-                float floatValue = ((Float) valueAnimator.getAnimatedValue()).floatValue();
-                float measuredHeight = cc2Var.G.getMeasuredHeight();
-                ov1 ov1Var = cc2Var.F;
-                pq0 pq0Var = (pq0) view;
-                float measuredHeight2 = ((((measuredHeight - ov1Var.R9) - ov1Var.ab) / 2.0f) - (pq0Var.getMeasuredHeight() / 2.0f)) + ov1Var.R9;
-                pq0Var.setTranslationY(((((float) pq0Var.getTop()) > measuredHeight2 ? measuredHeight2 - pq0Var.getTop() : 0.0f) * floatValue) + ((1.0f - floatValue) * f));
-                break;
-            default:
-                float floatValue2 = ((Float) valueAnimator.getAnimatedValue()).floatValue();
-                float measuredHeight3 = cc2Var.G.getMeasuredHeight();
-                ov1 ov1Var2 = cc2Var.F;
-                lgc lgcVar = (lgc) view;
-                float measuredHeight4 = ((((measuredHeight3 - ov1Var2.R9) - ov1Var2.ab) / 2.0f) - (lgcVar.getMeasuredHeight() / 2.0f)) + ov1Var2.R9;
-                lgcVar.setTranslationY(((((float) lgcVar.getTop()) > measuredHeight4 ? measuredHeight4 - lgcVar.getTop() : 0.0f) * floatValue2) + ((1.0f - floatValue2) * f));
-                break;
+    @Override // k06
+    public final boolean a(boolean z, i06 i06Var) {
+        cc2 cc2Var = this.y.d;
+        if (cc2Var.Q) {
+            return false;
+        }
+        cc2Var.Q = true;
+        e(new xb2(this, i06Var, (byte) 2), new sg(this, this.x, z, (Runnable) i06Var, (byte) 11));
+        return true;
+    }
+
+    @Override // k06
+    public final boolean b(boolean z, j06 j06Var) {
+        cc2 cc2Var = this.y.d;
+        if (cc2Var.P) {
+            return false;
+        }
+        cc2Var.P = true;
+        e(new xb2(this, j06Var, (byte) 2), new sg(this, this.x, z, (Runnable) j06Var, (byte) 10));
+        return true;
+    }
+
+    public final void e(xb2 xb2Var, Runnable runnable) {
+        cc2 cc2Var = this.y.d;
+        if (ne2.T(cc2Var.f)) {
+            runnable.run();
+        } else {
+            cc2Var.getMessagesController().R(cc2Var.getParentActivity(), this.x.id, cc2Var, new e92((Object) this, (Object) runnable, (byte) 4), xb2Var);
         }
     }
 }

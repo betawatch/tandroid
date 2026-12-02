@@ -1,19 +1,23 @@
 // default package
 
-/* compiled from: r8-map-id-f62e236920763c998eb624a0ee24bec0d616b5d14d253ce5ce80e1d3a8d76c43 */
-/* loaded from: classes.dex */
-public final class h4a extends i4a {
-    public final long d;
-    public final long e;
+import android.graphics.Paint;
+import android.graphics.RectF;
+import java.util.ArrayList;
 
-    public h4a(f79 f79Var, long j, long j2, long j3, long j4) {
-        super(f79Var, j, j2);
-        this.d = j3;
-        this.e = j4;
-    }
+/* compiled from: r8-map-id-a1fbd2bd6d1f506293aad2a8b3024b9d8b92e90e827b38a0958e3a1a37fff2c9 */
+/* loaded from: classes2.dex */
+public final class h4a {
+    public final f1a a;
+    public final ArrayList b = new ArrayList(50);
+    public final ArrayList c = new ArrayList(50);
+    public final Paint d;
+    public RectF e;
+    public long f;
 
-    @Override // i4a
-    public final i4a a() {
-        return new h4a(this.a, this.b, 0L, this.d, this.e);
+    public h4a(f1a f1aVar) {
+        Paint paint = new Paint(1);
+        this.d = paint;
+        this.a = f1aVar;
+        paint.setStrokeWidth(ol.M(1.33f));
     }
 }

@@ -1,48 +1,46 @@
 // default package
 
-import java.lang.annotation.Annotation;
-import java.util.Collections;
-import java.util.Map;
-
-/* compiled from: r8-map-id-f62e236920763c998eb624a0ee24bec0d616b5d14d253ce5ce80e1d3a8d76c43 */
+/* compiled from: r8-map-id-a1fbd2bd6d1f506293aad2a8b3024b9d8b92e90e827b38a0958e3a1a37fff2c9 */
 /* loaded from: classes.dex */
-public final class pc4 {
-    public final String a;
-    public final Map b;
+public final /* synthetic */ class pc4 implements Runnable {
+    public final /* synthetic */ byte a;
+    public final /* synthetic */ String b;
+    public final /* synthetic */ zc4 c;
 
-    public pc4(String str, Map map) {
-        this.a = str;
-        this.b = map;
+    public /* synthetic */ pc4(String str, zc4 zc4Var, byte b) {
+        this.a = b;
+        this.b = str;
+        this.c = zc4Var;
     }
 
-    public static t07 a(String str) {
-        return new t07(str);
-    }
-
-    public static pc4 c(String str) {
-        return new pc4(str, Collections.EMPTY_MAP);
-    }
-
-    public final Annotation b(Class cls) {
-        return (Annotation) this.b.get(cls);
-    }
-
-    public final boolean equals(Object obj) {
-        if (this == obj) {
-            return true;
+    @Override // java.lang.Runnable
+    public final void run() {
+        byte b = this.a;
+        zc4 zc4Var = this.c;
+        String str = this.b;
+        switch (b) {
+            case 0:
+                bd4 h = wc4.h(str);
+                h.b();
+                zc4 zc4Var2 = h.l;
+                if (zc4Var2 != null && zc4Var2.c == zc4Var.c) {
+                    h.l = null;
+                }
+                h.b.add(zc4Var);
+                h.c();
+                if (h.h) {
+                    wc4.e.cancelRunnable(h.d);
+                    h.g = false;
+                    h.h = false;
+                }
+                h.d(1000L);
+                break;
+            default:
+                bd4 h2 = wc4.h(str);
+                h2.b();
+                h2.l = zc4Var;
+                h2.c();
+                break;
         }
-        if (!(obj instanceof pc4)) {
-            return false;
-        }
-        pc4 pc4Var = (pc4) obj;
-        return this.a.equals(pc4Var.a) && this.b.equals(pc4Var.b);
-    }
-
-    public final int hashCode() {
-        return this.b.hashCode() + (this.a.hashCode() * 31);
-    }
-
-    public final String toString() {
-        return "FieldDescriptor{name=" + this.a + ", properties=" + this.b.values() + "}";
     }
 }

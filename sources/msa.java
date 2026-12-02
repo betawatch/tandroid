@@ -1,46 +1,7 @@
 // default package
 
-import j$.util.Objects;
-import java.util.Locale;
-
-/* compiled from: r8-map-id-f62e236920763c998eb624a0ee24bec0d616b5d14d253ce5ce80e1d3a8d76c43 */
-/* loaded from: classes.dex */
-public final class msa {
-    public final long a;
-    public final long b;
-    public final int c;
-
-    public msa(long j, int i, long j2) {
-        y1f.f(j < j2);
-        this.a = j;
-        this.b = j2;
-        this.c = i;
-    }
-
-    public final boolean equals(Object obj) {
-        if (this == obj) {
-            return true;
-        }
-        if (obj != null && msa.class == obj.getClass()) {
-            msa msaVar = (msa) obj;
-            if (this.a == msaVar.a && this.b == msaVar.b && this.c == msaVar.c) {
-                return true;
-            }
-        }
-        return false;
-    }
-
-    public final int hashCode() {
-        return Objects.hash(Long.valueOf(this.a), Long.valueOf(this.b), Integer.valueOf(this.c));
-    }
-
-    public final String toString() {
-        String str = mhc.a;
-        Locale locale = Locale.US;
-        StringBuilder o = zo8.o(this.a, "Segment: startTimeMs=", ", endTimeMs=");
-        o.append(this.b);
-        o.append(", speedDivisor=");
-        o.append(this.c);
-        return o.toString();
-    }
+/* compiled from: r8-map-id-a1fbd2bd6d1f506293aad2a8b3024b9d8b92e90e827b38a0958e3a1a37fff2c9 */
+/* loaded from: classes2.dex */
+public interface msa {
+    void d(Runnable runnable);
 }

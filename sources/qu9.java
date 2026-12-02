@@ -1,25 +1,6 @@
 // default package
 
-import org.telegram.messenger.voip.NativeInstance;
-
-/* compiled from: r8-map-id-f62e236920763c998eb624a0ee24bec0d616b5d14d253ce5ce80e1d3a8d76c43 */
-/* loaded from: classes.dex */
-public final /* synthetic */ class qu9 implements r01, NativeInstance.BroadcastStateCallback {
-    public final /* synthetic */ xu9 a;
-    public final /* synthetic */ NativeInstance b;
-
-    public /* synthetic */ qu9(xu9 xu9Var, NativeInstance nativeInstance) {
-        this.a = xu9Var;
-        this.b = nativeInstance;
-    }
-
-    @Override // org.telegram.messenger.voip.NativeInstance.BroadcastStateCallback
-    public final void onBroadcastStateChanged(boolean z, boolean z2) {
-        gl.d3(new pa1((Object) this.a, (Object) this.b, z2, z, (byte) 5));
-    }
-
-    @Override // r01
-    public final void onRejoinRequested() {
-        gl.d3(new ko9(this.a, this.b, (byte) 11));
-    }
+/* compiled from: r8-map-id-a1fbd2bd6d1f506293aad2a8b3024b9d8b92e90e827b38a0958e3a1a37fff2c9 */
+/* loaded from: classes3.dex */
+public interface qu9 {
 }

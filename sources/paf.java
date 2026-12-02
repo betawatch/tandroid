@@ -1,20 +1,22 @@
 // default package
 
-/* compiled from: r8-map-id-f62e236920763c998eb624a0ee24bec0d616b5d14d253ce5ce80e1d3a8d76c43 */
+/* compiled from: r8-map-id-a1fbd2bd6d1f506293aad2a8b3024b9d8b92e90e827b38a0958e3a1a37fff2c9 */
 /* loaded from: classes.dex */
-public final class paf extends hfc {
-    @Override // hfc
-    public final void m(Object obj, long j, double d) {
-        this.a.putDouble(obj, j, d);
-    }
-
-    @Override // hfc
-    public final void n(Object obj, long j, float f) {
-        this.a.putFloat(obj, j, f);
-    }
-
-    @Override // hfc
-    public final void o(Object obj, long j, boolean z) {
-        this.a.putBoolean(obj, j, z);
+public abstract class paf {
+    public static String a(int i) {
+        if (i == 100) {
+            return "HIGH_ACCURACY";
+        }
+        if (i == 102) {
+            return "BALANCED_POWER_ACCURACY";
+        }
+        if (i == 104) {
+            return "LOW_POWER";
+        }
+        if (i == 105) {
+            return "PASSIVE";
+        }
+        zf8.d();
+        return null;
     }
 }

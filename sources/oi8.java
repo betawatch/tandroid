@@ -1,246 +1,100 @@
 // default package
 
-import android.app.Activity;
-import android.graphics.Rect;
-import android.graphics.RectF;
-import android.view.View;
+import android.content.Context;
 import android.widget.FrameLayout;
+import org.telegram.messenger.Utilities;
 import org.telegram.messenger.beta.R;
-import org.telegram.ui.ActionBar.ActionBarPopupWindow$ActionBarPopupWindowLayout;
+import org.telegram.ui.ActionBar.a;
 
-/* compiled from: r8-map-id-f62e236920763c998eb624a0ee24bec0d616b5d14d253ce5ce80e1d3a8d76c43 */
+/* compiled from: r8-map-id-a1fbd2bd6d1f506293aad2a8b3024b9d8b92e90e827b38a0958e3a1a37fff2c9 */
 /* loaded from: classes2.dex */
-public final class oi8 implements s57 {
-    public int E;
-    public int G;
-    public int H;
-    public Runnable I;
-    public Runnable J;
-    public wf2 K;
-    public final Activity a;
-    public final View b;
-    public final zi1 c;
-    public final uqa d;
-    public final wl0 e;
-    public final e25 f;
-    public final ml0 h;
-    public final yq1 n;
-    public final atb r;
-    public final ActionBarPopupWindow$ActionBarPopupWindowLayout s;
-    public boolean w;
-    public boolean y;
-    public boolean x = true;
-    public int F = -1;
+public final class oi8 extends FrameLayout {
+    public final iyb a;
+    public final a61 b;
+    public final mv3 c;
+    public mlc d;
+    public long e;
+    public float f;
+    public bx4 h;
+    public qic n;
+    public Runnable r;
 
-    public oi8(Activity activity, View view, zi1 zi1Var, uqa uqaVar, wl0 wl0Var, e25 e25Var, ml0 ml0Var, yq1 yq1Var, atb atbVar) {
-        this.a = activity;
-        this.b = view;
-        this.c = zi1Var;
-        this.d = uqaVar;
-        this.e = wl0Var;
-        this.f = e25Var;
-        this.h = ml0Var;
-        this.n = yq1Var;
-        this.r = atbVar;
-        this.s = new ActionBarPopupWindow$ActionBarPopupWindowLayout(R.drawable.popup_fixed_alert2, 1, atbVar, activity);
+    public oi8(Context context, stb stbVar, qm0 qm0Var) {
+        super(context);
+        this.e = -1L;
+        this.f = 1.39f;
+        a aVar = new a(context, stbVar);
+        aVar.setBackButtonImage(R.drawable.ic_ab_back);
+        aVar.setTitle(pf6.M0(2131751162, null));
+        aVar.L(-1, false);
+        aVar.K(587202559, false);
+        aVar.setActionBarMenuOnItemClick(new yv5(this, (byte) 22));
+        addView(aVar, tye.e(-1, -2, 55));
+        iyb iybVar = new iyb(context, null, null, stbVar, qm0Var);
+        this.a = iybVar;
+        iybVar.Y0 = true;
+        addView(iybVar, tye.d(-1, 388.0f, 87, 0.0f, 0.0f, 0.0f, 74.0f));
+        a61 a61Var = new a61(stbVar, context, true);
+        this.b = a61Var;
+        a61Var.i(pf6.M0(2131751163, null), false, true);
+        a61Var.f();
+        addView(a61Var, tye.d(-1, 48.0f, 87, 16.0f, 10.0f, 16.0f, 16.0f));
+        mv3 mv3Var = new mv3(context, pf6.M0(2131751164, null));
+        this.c = mv3Var;
+        mv3Var.setOnClickListener(new uz4(this, context, stbVar, (byte) 16));
+        addView(mv3Var, tye.d(-1, 32.0f, 87, 60.0f, 0.0f, 60.0f, 134.0f));
+        iybVar.setDelegate(new tp4(this));
     }
 
-    @Override // s57
-    public final boolean a() {
-        return true;
-    }
-
-    @Override // s57
-    public final void b(uqa uqaVar, r7 r7Var) {
-        boolean z = uqaVar != null;
-        this.w = z;
-        this.c.E(z);
-    }
-
-    @Override // s57
-    public final boolean c(r7 r7Var, RectF rectF) {
-        this.c.G(rectF);
-        if (this.x) {
-            rectF.bottom += gl.M(6.0f);
-            return true;
+    public final void a(ls6 ls6Var, mlc mlcVar, stb stbVar) {
+        int i;
+        a61 a61Var = this.b;
+        a61Var.a = stbVar;
+        a61Var.F = false;
+        a61Var.updateColors();
+        int i2 = ls6Var.F;
+        if (i2 <= 0 || (i = ls6Var.G) <= 0) {
+            this.f = 1.39f;
+        } else {
+            this.f = Utilities.i(i / i2, 1.39f, 0.85f);
         }
-        rectF.top -= gl.M(6.0f);
-        return true;
-    }
-
-    @Override // s57
-    public final boolean d() {
-        return true;
-    }
-
-    @Override // s57
-    public final boolean e(r7 r7Var) {
-        return false;
-    }
-
-    public final void f(FrameLayout frameLayout, int i, Runnable runnable) {
-        frameLayout.setBackground(etb.f0(etb.p1(0.12f, etb.v0(etb.E8, this.r)), 2, -1));
-        frameLayout.setMinimumWidth(gl.M(220.0f));
-        frameLayout.setOnClickListener(new ni8(this, runnable, (byte) 0));
-        this.s.a(frameLayout, vxe.o(-1, i));
-        this.G = gl.M(i) + this.G;
-    }
-
-    @Override // s57
-    public final boolean g() {
-        return true;
-    }
-
-    @Override // s57
-    public final int getButtonsGlassBackgroundColor() {
-        return this.n.K1();
-    }
-
-    @Override // s57
-    public final ml0 getButtonsGlassColorProvider() {
-        return this.n;
-    }
-
-    @Override // s57
-    public final int getMenuAnchorTint() {
-        return 0;
-    }
-
-    @Override // s57
-    public final int getMenuDimAlpha() {
-        return 51;
-    }
-
-    @Override // s57
-    public final int getMenuExtraBelow() {
-        return this.E;
-    }
-
-    @Override // s57
-    public final ml0 getMenuGlassColorProvider() {
-        return this.h;
-    }
-
-    @Override // s57
-    public final View getMenuHostView() {
-        return this.c.J();
-    }
-
-    @Override // s57
-    public final int getMenuMaxHeight() {
-        return this.H;
-    }
-
-    @Override // s57
-    public final atb getMenuResourcesProvider() {
-        return this.r;
-    }
-
-    @Override // s57
-    public final int getMenuRise() {
-        return 0;
-    }
-
-    @Override // s57
-    public final View getMenuView() {
-        return this.b;
-    }
-
-    @Override // s57
-    public final uqa getOpenMenuOverlay() {
-        if (this.w) {
-            return this.d;
+        this.d = mlcVar;
+        long j = ls6Var.d;
+        if (j >= 0) {
+            this.e = j;
+            mlcVar.p0(j, false);
+        } else {
+            this.e = mlcVar.S();
         }
-        return null;
+        String path = mlcVar.G.getPath();
+        long U = mlcVar.U();
+        t84 t84Var = mlcVar.d;
+        t84Var.y1();
+        this.a.o(false, path, U, t84Var.b0);
+        long U2 = mlcVar.U();
+        float max = 2.8f / Math.max(60L, U2);
+        float max2 = (1.0f - max) * (this.e / Math.max(1L, mlcVar.U()));
+        iyb iybVar = this.a;
+        iybVar.setVideoLeft(max2);
+        iybVar.setVideoRight(max2 + max);
+        iybVar.a1 = 0L;
+        iybVar.b1 = U2;
+        cyb cybVar = iybVar.h;
+        if (cybVar != null) {
+            cybVar.a(true);
+        }
+        iybVar.k();
     }
 
-    @Override // s57
-    public final boolean h() {
-        return false;
+    public long getTime() {
+        return this.e;
     }
 
-    @Override // s57
-    public final boolean i() {
-        return this.x;
+    public void setOnClose(Runnable runnable) {
+        this.r = runnable;
     }
 
-    @Override // s57
-    public final boolean j(r7 r7Var) {
-        return true;
-    }
-
-    @Override // s57
-    public final ul0 k(uqa uqaVar) {
-        ul0 c = this.e.c(uqaVar, null, false);
-        c.q(this.h);
-        zo8.r(c, gl.M(22.0f), 6.0f);
-        return c;
-    }
-
-    @Override // s57
-    public final boolean l() {
-        return false;
-    }
-
-    public final void m() {
-        uqa uqaVar = this.d;
-        if (uqaVar.e(this)) {
-            return;
-        }
-        RectF rectF = new RectF();
-        zi1 zi1Var = this.c;
-        zi1Var.G(rectF);
-        View J = zi1Var.J();
-        int[] iArr = new int[2];
-        J.getLocationInWindow(iArr);
-        Rect rect = new Rect();
-        J.getWindowVisibleDisplayFrame(rect);
-        float M = gl.M(24.0f) + this.G;
-        int i = this.H;
-        if (i > 0) {
-            M = Math.min(M, i);
-        }
-        int i2 = this.F;
-        int i3 = rect.bottom;
-        if (i2 > 0) {
-            i3 = Math.min(i3, i2);
-        }
-        float f = iArr[1];
-        float f2 = i3 - (rectF.bottom + f);
-        float f3 = (f + rectF.top) - rect.top;
-        int i4 = 0;
-        boolean z = f2 < M && f2 <= f3;
-        this.x = z;
-        if (z && f3 < M) {
-            i4 = (int) Math.max(0.0f, Math.min(f2 - gl.M(8.0f), M - f3));
-        }
-        this.E = i4;
-        this.I = null;
-        uqaVar.setOnClosed(new mi8(this, (byte) 1));
-        uqaVar.f(this, null, this.s);
-    }
-
-    @Override // s57
-    public final void setMenuGlassFrostedProgress(float f) {
-        e25 e25Var = this.f;
-        if (e25Var != null) {
-            e25Var.k(f);
-        }
-        wf2 wf2Var = this.K;
-        if (wf2Var != null) {
-            ((etc) wf2Var.b).setEditMenuProgress(f);
-        }
-        if (f > 0.9f) {
-            this.y = true;
-        }
-        if (!this.y || f >= 0.06f) {
-            return;
-        }
-        uqa uqaVar = this.d;
-        if (uqaVar.I || !this.w) {
-            return;
-        }
-        this.y = false;
-        uqaVar.post(new mi8(this, (byte) 0));
+    public void setOnGalleryImage(qic qicVar) {
+        this.n = qicVar;
     }
 }

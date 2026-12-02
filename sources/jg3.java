@@ -1,35 +1,16 @@
 // default package
 
-import android.animation.ValueAnimator;
-
-/* compiled from: r8-map-id-f62e236920763c998eb624a0ee24bec0d616b5d14d253ce5ce80e1d3a8d76c43 */
+/* compiled from: r8-map-id-a1fbd2bd6d1f506293aad2a8b3024b9d8b92e90e827b38a0958e3a1a37fff2c9 */
 /* loaded from: classes2.dex */
-public final /* synthetic */ class jg3 implements ValueAnimator.AnimatorUpdateListener {
-    public final /* synthetic */ byte a;
-    public final /* synthetic */ tg3 b;
+public final class jg3 extends yd3 {
+    public final /* synthetic */ lg3 F;
 
-    public /* synthetic */ jg3(tg3 tg3Var, byte b) {
-        this.a = b;
-        this.b = tg3Var;
+    public jg3(lg3 lg3Var) {
+        this.F = lg3Var;
     }
 
-    @Override // android.animation.ValueAnimator.AnimatorUpdateListener
-    public final void onAnimationUpdate(ValueAnimator valueAnimator) {
-        byte b = this.a;
-        tg3 tg3Var = this.b;
-        switch (b) {
-            case 0:
-                tg3Var.W3 = ((Float) valueAnimator.getAnimatedValue()).floatValue();
-                tg3Var.invalidate();
-                break;
-            case 1:
-                tg3Var.X3 = ((Float) valueAnimator.getAnimatedValue()).floatValue();
-                tg3Var.invalidate();
-                break;
-            default:
-                tg3Var.z4 = ((Float) valueAnimator.getAnimatedValue()).floatValue();
-                tg3Var.invalidate();
-                break;
-        }
+    @Override // yd3
+    public final void P(pd9 pd9Var) {
+        this.F.b.invalidate();
     }
 }

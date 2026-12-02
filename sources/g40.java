@@ -1,16 +1,38 @@
 // default package
 
-/* compiled from: r8-map-id-f62e236920763c998eb624a0ee24bec0d616b5d14d253ce5ce80e1d3a8d76c43 */
+/* compiled from: r8-map-id-a1fbd2bd6d1f506293aad2a8b3024b9d8b92e90e827b38a0958e3a1a37fff2c9 */
 /* loaded from: classes.dex */
-public final class g40 extends Exception {
-    public final int a;
-    public final boolean b;
-    public final jq4 c;
+public final /* synthetic */ class g40 implements Runnable {
+    public final /* synthetic */ byte a;
+    public final /* synthetic */ aj2 b;
+    public final /* synthetic */ Exception c;
 
-    public g40(int i, jq4 jq4Var, boolean z) {
-        super(nm9.j(i, "AudioTrack write failed: "));
-        this.b = z;
-        this.a = i;
-        this.c = jq4Var;
+    public /* synthetic */ g40(aj2 aj2Var, Exception exc, byte b) {
+        this.a = b;
+        this.b = aj2Var;
+        this.c = exc;
+    }
+
+    @Override // java.lang.Runnable
+    public final void run() {
+        byte b = this.a;
+        Exception exc = this.c;
+        aj2 aj2Var = this.b;
+        switch (b) {
+            case 0:
+                l40 l40Var = (l40) aj2Var.c;
+                String str = hic.a;
+                dc3 dc3Var = ((o84) l40Var).a.s;
+                bk U = dc3Var.U();
+                dc3Var.V(U, 1029, new zb3(U, exc, (byte) 5));
+                break;
+            default:
+                l40 l40Var2 = (l40) aj2Var.c;
+                String str2 = hic.a;
+                dc3 dc3Var2 = ((o84) l40Var2).a.s;
+                bk U2 = dc3Var2.U();
+                dc3Var2.V(U2, 1014, new zb3(U2, exc, (byte) 27));
+                break;
+        }
     }
 }

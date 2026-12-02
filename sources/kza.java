@@ -1,44 +1,49 @@
 // default package
 
+import android.content.Context;
 import android.graphics.Canvas;
-import android.graphics.ColorFilter;
 import android.graphics.Paint;
 import android.graphics.RectF;
-import android.graphics.drawable.Drawable;
+import android.view.View;
 
-/* compiled from: r8-map-id-f62e236920763c998eb624a0ee24bec0d616b5d14d253ce5ce80e1d3a8d76c43 */
+/* compiled from: r8-map-id-a1fbd2bd6d1f506293aad2a8b3024b9d8b92e90e827b38a0958e3a1a37fff2c9 */
 /* loaded from: classes2.dex */
-public final class kza extends Drawable {
-    public final float a;
-    public final Paint b;
+public final class kza extends View {
+    public final Paint a;
+    public final tm b;
+    public final tm c;
+    public float d;
+    public float e;
 
-    public kza(float f, int i) {
+    public kza(Context context) {
+        super(context);
         Paint paint = new Paint(1);
-        this.b = paint;
-        this.a = f;
-        paint.setColor(i);
+        this.a = paint;
+        foa foaVar = new foa(this, (byte) 11);
+        j63 j63Var = j63.h;
+        this.b = new tm(foaVar, 420L, j63Var, 0);
+        this.c = new tm(new foa(this, (byte) 11), 420L, j63Var, 0);
+        paint.setStyle(Paint.Style.STROKE);
+        paint.setStrokeCap(Paint.Cap.ROUND);
+        paint.setStrokeJoin(Paint.Join.ROUND);
     }
 
-    @Override // android.graphics.drawable.Drawable
-    public final void draw(Canvas canvas) {
-        RectF rectF = gl.P;
-        rectF.set(getBounds());
-        Paint paint = this.b;
-        float f = this.a;
-        canvas.drawRoundRect(rectF, f, f, paint);
-        gl.Q(canvas, rectF, f);
-    }
-
-    @Override // android.graphics.drawable.Drawable
-    public final int getOpacity() {
-        return -2;
-    }
-
-    @Override // android.graphics.drawable.Drawable
-    public final void setAlpha(int i) {
-    }
-
-    @Override // android.graphics.drawable.Drawable
-    public final void setColorFilter(ColorFilter colorFilter) {
+    @Override // android.view.View
+    public final void dispatchDraw(Canvas canvas) {
+        float e = this.b.e(false, this.d);
+        float d = this.c.d(this.d > 0.0f);
+        float width = getWidth() / 2.0f;
+        float height = getHeight() / 2.0f;
+        float f = this.e;
+        RectF rectF = ol.P;
+        rectF.set(width - f, height - f, width + f, height + f);
+        int p1 = xtb.p1(0.25f, -1);
+        Paint paint = this.a;
+        paint.setColor(p1);
+        canvas.drawArc(rectF, 135.0f, 270.0f, false, paint);
+        if (d > 0.0f) {
+            paint.setColor(xtb.p1(d, -1));
+            canvas.drawArc(rectF, 135.0f, e * 270.0f, false, paint);
+        }
     }
 }

@@ -1,85 +1,62 @@
 // default package
 
-import android.os.Parcel;
-import android.os.Parcelable;
-import java.util.Arrays;
-import org.json.JSONException;
-import org.json.JSONObject;
+import android.content.res.Resources;
+import android.os.Build;
+import android.util.Base64;
+import j$.util.Objects;
+import java.util.concurrent.ExecutorService;
+import java.util.concurrent.Executors;
+import java.util.concurrent.ScheduledExecutorService;
 
-/* compiled from: r8-map-id-f62e236920763c998eb624a0ee24bec0d616b5d14d253ce5ce80e1d3a8d76c43 */
+/* compiled from: r8-map-id-a1fbd2bd6d1f506293aad2a8b3024b9d8b92e90e827b38a0958e3a1a37fff2c9 */
 /* loaded from: classes.dex */
-public final class i50 extends c4 {
-    public static final Parcelable.Creator<i50> CREATOR = new sqd(7);
-    public final cic a;
-    public final g9e b;
-    public final j50 c;
-    public final ume d;
-    public final String e;
+public final /* synthetic */ class i50 implements ilb {
+    public final /* synthetic */ byte a;
 
-    public i50(cic cicVar, g9e g9eVar, j50 j50Var, ume umeVar, String str) {
-        this.a = cicVar;
-        this.b = g9eVar;
-        this.c = j50Var;
-        this.d = umeVar;
-        this.e = str;
+    public /* synthetic */ i50(byte b) {
+        this.a = b;
     }
 
-    public final JSONObject b() {
-        try {
-            JSONObject jSONObject = new JSONObject();
-            j50 j50Var = this.c;
-            if (j50Var != null) {
-                try {
-                    JSONObject jSONObject2 = new JSONObject();
-                    jSONObject2.put("rk", j50Var.a);
-                    jSONObject.put("credProps", jSONObject2);
-                } catch (JSONException e) {
-                    throw new RuntimeException("Error encoding AuthenticationExtensionsCredPropsOutputs to JSON object", e);
+    @Override // ilb
+    public final Object get() {
+        switch (this.a) {
+            case 0:
+                return Boolean.valueOf(Build.VERSION.SDK_INT > 37 && Objects.equals(hic.J("persist.audio.compressed_offload_implicit_aac"), "false"));
+            case 1:
+                ExecutorService newSingleThreadExecutor = Executors.newSingleThreadExecutor();
+                if (newSingleThreadExecutor instanceof fl7) {
+                    return (fl7) newSingleThreadExecutor;
                 }
-            }
-            cic cicVar = this.a;
-            if (cicVar != null) {
-                jSONObject.put("uvm", cicVar.b());
-            }
-            ume umeVar = this.d;
-            if (umeVar != null) {
-                jSONObject.put("prf", umeVar.b());
-            }
-            String str = this.e;
-            if (str != null) {
-                jSONObject.put("txAuthSimple", str);
-            }
-            return jSONObject;
-        } catch (JSONException e2) {
-            nic.g("Error encoding AuthenticationExtensionsClientOutputs to JSON object", e2);
-            return null;
+                return newSingleThreadExecutor instanceof ScheduledExecutorService ? new il7((ScheduledExecutorService) newSingleThreadExecutor) : new fl7(newSingleThreadExecutor);
+            case 2:
+                byte[] bArr = new byte[12];
+                me3.i.nextBytes(bArr);
+                return Base64.encodeToString(bArr, 10);
+            case 3:
+                return new de3(new zf0(), 50000, 1000, 50000, 50000, 1000, 1000, 2000, 1000, true, ye9.h);
+            case 4:
+                String J = hic.J("ro.vendor.api_level");
+                if (J == null) {
+                    J = "";
+                }
+                return uwe.f(J);
+            case 5:
+                Resources system = Resources.getSystem();
+                int i = system.getDisplayMetrics().widthPixels;
+                try {
+                    i = system.getDimensionPixelSize(system.getIdentifier("config_mediaMetadataBitmapMaxSize", "dimen", "android"));
+                } catch (Resources.NotFoundException unused) {
+                }
+                return Integer.valueOf(i);
+            case 6:
+                try {
+                    return Class.forName("androidx.media3.effect.DefaultVideoFrameProcessor$Factory$Builder");
+                } catch (Exception e) {
+                    cqa.k(e);
+                    return null;
+                }
+            default:
+                throw new IllegalStateException();
         }
-    }
-
-    public final boolean equals(Object obj) {
-        if (!(obj instanceof i50)) {
-            return false;
-        }
-        i50 i50Var = (i50) obj;
-        return s0f.a(this.a, i50Var.a) && s0f.a(this.b, i50Var.b) && s0f.a(this.c, i50Var.c) && s0f.a(this.d, i50Var.d) && s0f.a(this.e, i50Var.e);
-    }
-
-    public final int hashCode() {
-        return Arrays.hashCode(new Object[]{this.a, this.b, this.c, this.d, this.e});
-    }
-
-    public final String toString() {
-        return rw6.o("AuthenticationExtensionsClientOutputs{", b().toString(), "}");
-    }
-
-    @Override // android.os.Parcelable
-    public final void writeToParcel(Parcel parcel, int i) {
-        int r = y3f.r(parcel, 20293);
-        y3f.k(parcel, 1, this.a, i);
-        y3f.k(parcel, 2, this.b, i);
-        y3f.k(parcel, 3, this.c, i);
-        y3f.k(parcel, 4, this.d, i);
-        y3f.l(parcel, 5, this.e);
-        y3f.s(parcel, r);
     }
 }

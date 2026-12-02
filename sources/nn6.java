@@ -1,20 +1,31 @@
 // default package
 
-/* compiled from: r8-map-id-f62e236920763c998eb624a0ee24bec0d616b5d14d253ce5ce80e1d3a8d76c43 */
-/* loaded from: classes.dex */
-public final class nn6 {
-    public static mn6 a(Object obj, Object obj2) {
-        mn6 mn6Var = (mn6) obj;
-        mn6 mn6Var2 = (mn6) obj2;
-        if (!mn6Var2.isEmpty()) {
-            if (!mn6Var.a) {
-                mn6Var = mn6Var.c();
-            }
-            mn6Var.b();
-            if (!mn6Var2.isEmpty()) {
-                mn6Var.putAll(mn6Var2);
-            }
+import org.telegram.tgnet.RequestDelegate;
+import org.telegram.tgnet.TLObject;
+import org.telegram.tgnet.TLRPC;
+
+/* compiled from: r8-map-id-a1fbd2bd6d1f506293aad2a8b3024b9d8b92e90e827b38a0958e3a1a37fff2c9 */
+/* loaded from: classes2.dex */
+public final /* synthetic */ class nn6 implements RequestDelegate {
+    public final /* synthetic */ byte a;
+    public final /* synthetic */ co6 b;
+
+    public /* synthetic */ nn6(co6 co6Var, byte b) {
+        this.a = b;
+        this.b = co6Var;
+    }
+
+    @Override // org.telegram.tgnet.RequestDelegate
+    public final void run(TLObject tLObject, TLRPC.TL_error tL_error) {
+        byte b = this.a;
+        co6 co6Var = this.b;
+        switch (b) {
+            case 0:
+                ol.d3(new x96(co6Var, tL_error, (byte) 26));
+                break;
+            default:
+                ol.d3(new mn6(co6Var, tL_error, tLObject, (byte) 1));
+                break;
         }
-        return mn6Var;
     }
 }

@@ -1,56 +1,100 @@
 // default package
 
-import android.app.AlertDialog;
-import android.hardware.fingerprint.FingerprintManager;
+import java.nio.charset.StandardCharsets;
+import java.util.ArrayList;
+import java.util.Arrays;
 
-/* compiled from: r8-map-id-f62e236920763c998eb624a0ee24bec0d616b5d14d253ce5ce80e1d3a8d76c43 */
-/* loaded from: classes.dex */
-public final class m65 extends FingerprintManager.AuthenticationCallback {
-    public final /* synthetic */ n65 a;
+/* compiled from: r8-map-id-a1fbd2bd6d1f506293aad2a8b3024b9d8b92e90e827b38a0958e3a1a37fff2c9 */
+/* loaded from: classes3.dex */
+public final class m65 implements AutoCloseable {
+    public final byte[] a;
+    public boolean b;
 
-    public m65(n65 n65Var) {
-        this.a = n65Var;
+    public m65(byte[] bArr) {
+        if (bArr != null) {
+            this.a = (byte[]) bArr.clone();
+        } else {
+            of6.i("Missing recovery phrase");
+            throw null;
+        }
     }
 
-    @Override // android.hardware.fingerprint.FingerprintManager.AuthenticationCallback
-    public final void onAuthenticationError(int i, CharSequence charSequence) {
-        if (this.a.f()) {
-            n65 n65Var = this.a;
-            if (n65Var.f) {
-                return;
+    public static boolean e(byte b) {
+        return b == 32 || b == 9 || b == 10 || b == 13 || b == 12 || b == 11;
+    }
+
+    public final void a() {
+        if (this.b) {
+            knb.g("Recovery phrase is closed");
+        }
+    }
+
+    public final synchronized m65 b() {
+        a();
+        return new m65(this.a);
+    }
+
+    public final synchronized byte[] c() {
+        a();
+        return (byte[]) this.a.clone();
+    }
+
+    @Override // java.lang.AutoCloseable
+    public final synchronized void close() {
+        Arrays.fill(this.a, (byte) 0);
+        this.b = true;
+    }
+
+    public final synchronized boolean d() {
+        return g() == 0;
+    }
+
+    public final synchronized ArrayList f() {
+        ArrayList arrayList;
+        a();
+        arrayList = new ArrayList();
+        int i = 0;
+        while (i < this.a.length) {
+            while (true) {
+                byte[] bArr = this.a;
+                if (i >= bArr.length || !e(bArr[i])) {
+                    break;
+                }
+                i++;
             }
-            if (i == 5) {
-                n65Var.c("AUTH_CANCELED");
-            } else {
-                n65Var.a();
+            int i2 = i;
+            while (true) {
+                byte[] bArr2 = this.a;
+                if (i2 >= bArr2.length || e(bArr2[i2])) {
+                    break;
+                }
+                i2++;
+            }
+            if (i2 > i) {
+                arrayList.add(new String(this.a, i, i2 - i, StandardCharsets.UTF_8));
+            }
+            i = i2;
+        }
+        return arrayList;
+    }
+
+    public final synchronized int g() {
+        int i;
+        a();
+        i = 0;
+        boolean z = false;
+        for (byte b : this.a) {
+            if (e(b)) {
+                z = false;
+            } else if (!z) {
+                i++;
+                z = true;
             }
         }
+        return i;
     }
 
-    @Override // android.hardware.fingerprint.FingerprintManager.AuthenticationCallback
-    public final void onAuthenticationFailed() {
-        AlertDialog alertDialog;
-        if (!this.a.f() || (alertDialog = this.a.i) == null) {
-            return;
-        }
-        alertDialog.setMessage(ue6.M0(2131742754, null));
-    }
-
-    @Override // android.hardware.fingerprint.FingerprintManager.AuthenticationCallback
-    public final void onAuthenticationHelp(int i, CharSequence charSequence) {
-        AlertDialog alertDialog;
-        if (!this.a.f() || (alertDialog = this.a.i) == null) {
-            return;
-        }
-        alertDialog.setMessage(charSequence);
-    }
-
-    @Override // android.hardware.fingerprint.FingerprintManager.AuthenticationCallback
-    public final void onAuthenticationSucceeded(FingerprintManager.AuthenticationResult authenticationResult) {
-        n65 n65Var = this.a;
-        if (n65Var.f) {
-            return;
-        }
-        n65Var.c(null);
+    public final String toString() {
+        return "SecretPhrase[redacted]";
     }
 }

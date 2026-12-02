@@ -1,51 +1,49 @@
 // default package
 
-/* compiled from: r8-map-id-f62e236920763c998eb624a0ee24bec0d616b5d14d253ce5ce80e1d3a8d76c43 */
-/* loaded from: classes2.dex */
-public final /* synthetic */ class rm8 implements Runnable {
-    public final /* synthetic */ byte a;
-    public final /* synthetic */ an8 b;
+import android.graphics.ColorFilter;
+import android.graphics.Rect;
+import android.graphics.drawable.Drawable;
 
-    public /* synthetic */ rm8(an8 an8Var, boolean z) {
-        this.a = (byte) 0;
-        this.b = an8Var;
+/* compiled from: r8-map-id-a1fbd2bd6d1f506293aad2a8b3024b9d8b92e90e827b38a0958e3a1a37fff2c9 */
+/* loaded from: classes2.dex */
+public abstract class rm8 extends Drawable {
+    public final eg0 a;
+    public int b;
+    public int c = es7.d4;
+
+    public rm8(stb stbVar) {
+        int v0 = xtb.v0(xtb.i6, stbVar);
+        this.b = v0;
+        this.a = xtb.Y(v0, 0, 0);
     }
 
-    @Override // java.lang.Runnable
-    public final void run() {
-        byte b = this.a;
-        an8 an8Var = this.b;
-        switch (b) {
-            case 0:
-                gl.d3(new rm8(an8Var, (byte) 3));
-                yc2 yc2Var = an8Var.M;
-                if (yc2Var != null) {
-                    yc2Var.setVisibility(0);
-                    yc2 yc2Var2 = an8Var.M;
-                    yc2Var2.d6 = null;
-                    yc2Var2.invalidate();
-                }
-                hu1 hu1Var = an8Var.f0;
-                if (hu1Var != null) {
-                    gl.d3(hu1Var);
-                    an8Var.f0 = null;
-                    break;
-                }
-                break;
-            case 1:
-                an8Var.b(false);
-                break;
-            case 2:
-                an8Var.b(false);
-                break;
-            default:
-                an8Var.c();
-                break;
+    public abstract void a(int i);
+
+    @Override // android.graphics.drawable.Drawable
+    public final int getAlpha() {
+        return this.c;
+    }
+
+    @Override // android.graphics.drawable.Drawable
+    public final int getOpacity() {
+        return 0;
+    }
+
+    @Override // android.graphics.drawable.Drawable
+    public void onBoundsChange(Rect rect) {
+        super.onBoundsChange(rect);
+        this.a.setBounds(rect);
+    }
+
+    @Override // android.graphics.drawable.Drawable
+    public final void setAlpha(int i) {
+        if (this.c != i) {
+            this.c = i;
+            a(i);
         }
     }
 
-    public /* synthetic */ rm8(an8 an8Var, byte b) {
-        this.a = b;
-        this.b = an8Var;
+    @Override // android.graphics.drawable.Drawable
+    public final void setColorFilter(ColorFilter colorFilter) {
     }
 }

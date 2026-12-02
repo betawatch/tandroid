@@ -1,35 +1,83 @@
 // default package
 
+import android.app.Activity;
 import android.content.Context;
+import org.telegram.messenger.beta.R;
 import org.telegram.ui.Components.ChatActivityEnterView;
 
-/* compiled from: r8-map-id-f62e236920763c998eb624a0ee24bec0d616b5d14d253ce5ce80e1d3a8d76c43 */
+/* compiled from: r8-map-id-a1fbd2bd6d1f506293aad2a8b3024b9d8b92e90e827b38a0958e3a1a37fff2c9 */
 /* loaded from: classes2.dex */
-public final class dy1 extends z97 {
-    public final /* synthetic */ byte E0;
-    public final /* synthetic */ Object F0;
+public final class dy1 extends c02 {
+    public final /* synthetic */ ChatActivityEnterView A0;
+    public final /* synthetic */ byte z0 = 0;
 
     /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
-    public /* synthetic */ dy1(Object obj, Context context, atb atbVar, byte b) {
-        super(context, atbVar);
-        this.E0 = b;
-        this.F0 = obj;
+    public dy1(ChatActivityEnterView chatActivityEnterView, Context context, stb stbVar) {
+        super(R.drawable.input_done, stbVar, context, true);
+        this.A0 = chatActivityEnterView;
     }
 
-    @Override // z97
-    public final void m(long j) {
-        byte b = this.E0;
-        Object obj = this.F0;
+    @Override // c02
+    public final boolean b() {
+        switch (this.z0) {
+            case 0:
+                return this.A0.c();
+            default:
+                return super.b();
+        }
+    }
+
+    @Override // c02
+    public final boolean c() {
+        byte b = this.z0;
+        ChatActivityEnterView chatActivityEnterView = this.A0;
         switch (b) {
             case 0:
-                ((ChatActivityEnterView) obj).setEffectId(j);
-                break;
+                return !chatActivityEnterView.c() && chatActivityEnterView.H0 == Integer.MAX_VALUE;
             default:
-                j22 j22Var = (j22) obj;
-                l12 l12Var = j22Var.R1;
-                j22Var.W1 = j;
-                l12Var.setEffect(j);
+                return !chatActivityEnterView.f4;
+        }
+    }
+
+    @Override // c02
+    public final boolean d() {
+        switch (this.z0) {
+            case 0:
+                ta7 ta7Var = this.A0.M0;
+                if ((ta7Var == null || ta7Var.u0) && this.w <= 0) {
+                }
                 break;
         }
+        return true;
+    }
+
+    @Override // c02
+    public final boolean j() {
+        switch (this.z0) {
+            case 0:
+                return this.A0.j6;
+            default:
+                return super.j();
+        }
+    }
+
+    @Override // android.view.View
+    public final void setAlpha(float f) {
+        switch (this.z0) {
+            case 0:
+                super.setAlpha(f);
+                int i = ChatActivityEnterView.Y7;
+                this.A0.r2();
+                break;
+            default:
+                super.setAlpha(f);
+                break;
+        }
+    }
+
+    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
+    public dy1(ChatActivityEnterView chatActivityEnterView, Activity activity, int i, stb stbVar) {
+        super(i, stbVar, activity, true);
+        this.A0 = chatActivityEnterView;
     }
 }

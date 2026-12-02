@@ -1,61 +1,24 @@
 // default package
 
-import android.content.Context;
-import android.graphics.PorterDuff;
-import android.text.SpannableStringBuilder;
-import android.text.TextUtils;
-import android.view.View;
+import java.io.Serializable;
 import org.telegram.tgnet.tl.TL_stars;
 
-/* compiled from: r8-map-id-f62e236920763c998eb624a0ee24bec0d616b5d14d253ce5ce80e1d3a8d76c43 */
+/* compiled from: r8-map-id-a1fbd2bd6d1f506293aad2a8b3024b9d8b92e90e827b38a0958e3a1a37fff2c9 */
 /* loaded from: classes2.dex */
-public final class wh9 extends gdc {
-    public static final /* synthetic */ int b = 0;
+public final /* synthetic */ class wh9 implements cza, oic {
+    public final /* synthetic */ yi9 a;
 
-    static {
-        gdc.h(new wh9());
+    public /* synthetic */ wh9(yi9 yi9Var) {
+        this.a = yi9Var;
     }
 
-    @Override // gdc
-    public final void b(View view, hdc hdcVar, boolean z, qec qecVar, vec vecVar) {
-        xh9 xh9Var = (xh9) view;
-        TL_stars.starGiftAttributePattern stargiftattributepattern = (TL_stars.starGiftAttributePattern) hdcVar.H;
-        int i = hdcVar.A;
-        String str = (String) hdcVar.m;
-        boolean z2 = hdcVar.e;
-        atb atbVar = xh9Var.P;
-        w69 w69Var = xh9Var.c;
-        vh9 vh9Var = xh9Var.b0;
-        if (vh9Var == null || xh9Var.a0 != stargiftattributepattern.document.id) {
-            xh9Var.a0 = stargiftattributepattern.document.id;
-            if (vh9Var != null) {
-                vh9Var.o(w69Var);
-            }
-            vh9 vh9Var2 = new vh9(3, xh9Var.W, stargiftattributepattern.document);
-            xh9Var.b0 = vh9Var2;
-            cub.x(xh9Var, vh9Var2, etb.E8, atbVar, PorterDuff.Mode.SRC_IN);
-        }
-        if (w69Var.isAttachedToWindow()) {
-            xh9Var.b0.b(w69Var);
-        }
-        CharSequence charSequence = stargiftattributepattern.name;
-        if (!TextUtils.isEmpty(str)) {
-            charSequence = gl.v1(charSequence, str, atbVar);
-        }
-        if (i > 0) {
-            SpannableStringBuilder spannableStringBuilder = new SpannableStringBuilder(charSequence);
-            spannableStringBuilder.append((CharSequence) "  ");
-            int length = spannableStringBuilder.length();
-            spannableStringBuilder.append((CharSequence) Integer.toString(i));
-            spannableStringBuilder.setSpan(new edc(gl.o()), length, spannableStringBuilder.length(), 33);
-            charSequence = spannableStringBuilder;
-        }
-        xh9Var.j(charSequence, 0, xh9Var.b0);
-        xh9Var.setChecked(z2);
+    @Override // cza
+    public final void b(TL_stars.TL_starGiftUnique tL_starGiftUnique, long j, boolean z) {
+        this.a.k0(tL_starGiftUnique, j, z);
     }
 
-    @Override // gdc
-    public final View d(Context context, ub9 ub9Var, int i, atb atbVar) {
-        return new xh9(i, atbVar, context);
+    @Override // oic
+    public final void f(Object obj, Object obj2, Number number, Serializable serializable, Serializable serializable2) {
+        this.a.m0((cec) obj);
     }
 }

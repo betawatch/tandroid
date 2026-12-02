@@ -1,176 +1,145 @@
 // default package
 
-import android.content.Context;
-import android.graphics.Canvas;
-import android.graphics.ColorFilter;
-import android.graphics.Paint;
-import android.graphics.PorterDuff;
-import android.graphics.PorterDuffColorFilter;
-import android.graphics.PorterDuffXfermode;
-import android.graphics.Rect;
-import android.graphics.RectF;
 import android.graphics.drawable.Drawable;
+import android.widget.FrameLayout;
+import org.telegram.ui.PhotoViewer;
 
-/* compiled from: r8-map-id-f62e236920763c998eb624a0ee24bec0d616b5d14d253ce5ce80e1d3a8d76c43 */
+/* compiled from: r8-map-id-a1fbd2bd6d1f506293aad2a8b3024b9d8b92e90e827b38a0958e3a1a37fff2c9 */
 /* loaded from: classes2.dex */
-public final class i53 extends Drawable {
-    public final Drawable a;
-    public final RectF b = new RectF();
-    public final Paint c;
-    public final Paint d;
-    public int e;
-    public final int f;
-    public float g;
-    public boolean h;
-    public float i;
-    public float j;
-    public float k;
+public final class i53 implements r53 {
+    public final /* synthetic */ byte a;
+    public final /* synthetic */ FrameLayout b;
 
-    public i53(Context context, int i, int i2) {
-        Paint paint = new Paint(1);
-        this.c = paint;
-        Paint paint2 = new Paint(1);
-        this.d = paint2;
-        this.a = context.getDrawable(i);
-        this.f = i2;
-        Paint.Style style = Paint.Style.STROKE;
-        paint.setStyle(style);
-        paint.setStrokeWidth(gl.O(1.7f));
-        paint.setStrokeCap(Paint.Cap.ROUND);
-        paint2.setColor(-16777216);
-        paint2.setXfermode(new PorterDuffXfermode(PorterDuff.Mode.CLEAR));
-        paint2.setStyle(style);
-        paint2.setStrokeWidth(gl.O(2.5f));
+    public /* synthetic */ i53(FrameLayout frameLayout, byte b) {
+        this.a = b;
+        this.b = frameLayout;
     }
 
-    public final void a(boolean z, boolean z2) {
-        if (this.h != z) {
-            this.h = z;
-            if (z2) {
-                this.g = z ? 0.0f : 1.0f;
-            } else {
-                this.g = z ? 1.0f : 0.0f;
-            }
-            invalidateSelf();
-        }
-    }
-
-    /* JADX WARN: Removed duplicated region for block: B:10:0x0039  */
-    /* JADX WARN: Removed duplicated region for block: B:13:0x0049  */
-    /* JADX WARN: Removed duplicated region for block: B:16:0x005e  */
-    /* JADX WARN: Removed duplicated region for block: B:19:0x0062  */
-    /* JADX WARN: Removed duplicated region for block: B:26:0x003b  */
-    @Override // android.graphics.drawable.Drawable
-    /*
-        Code decompiled incorrectly, please refer to instructions dump.
-    */
-    public final void draw(Canvas canvas) {
-        int w0;
-        int i;
-        boolean z = this.h;
-        if (z) {
-            float f = this.g;
-            if (f != 1.0f) {
-                this.g = f + 0.10666667f;
-                invalidateSelf();
-                if (this.g > 1.0f) {
-                    this.g = 1.0f;
+    @Override // r53
+    public final boolean a() {
+        byte b = this.a;
+        FrameLayout frameLayout = this.b;
+        switch (b) {
+            case 0:
+                k53 k53Var = (k53) frameLayout;
+                k53Var.d.invalidate();
+                return k53Var.f.j();
+            case 1:
+                p53 p53Var = (p53) frameLayout;
+                p53Var.e.invalidate();
+                return p53Var.h.j();
+            default:
+                jd8 jd8Var = ((kd8) frameLayout).a;
+                if (jd8Var == null) {
+                    return false;
                 }
-                int i2 = this.f;
-                w0 = i2 >= 0 ? -1 : etb.w0(null, i2, false);
-                i = this.e;
-                Drawable drawable = this.a;
-                Paint paint = this.c;
-                if (i != w0) {
-                    this.e = w0;
-                    paint.setColor(w0);
-                    drawable.setColorFilter(new PorterDuffColorFilter(w0, PorterDuff.Mode.MULTIPLY));
+                PhotoViewer photoViewer = ((vf8) jd8Var).a;
+                Drawable[] drawableArr = PhotoViewer.e9;
+                return photoViewer.K();
+        }
+    }
+
+    @Override // r53
+    public final void b() {
+        byte b = this.a;
+        FrameLayout frameLayout = this.b;
+        switch (b) {
+            case 0:
+                ((k53) frameLayout).f.o();
+                break;
+            case 1:
+                ((p53) frameLayout).h.o();
+                break;
+            default:
+                ((kd8) frameLayout).b.o();
+                break;
+        }
+    }
+
+    @Override // r53
+    public final void c() {
+        byte b = this.a;
+        FrameLayout frameLayout = this.b;
+        switch (b) {
+            case 0:
+                ((k53) frameLayout).f.a.g(1, true);
+                break;
+            case 1:
+                ((p53) frameLayout).h.a.g(1, true);
+                break;
+            default:
+                ((kd8) frameLayout).b.a.g(1, true);
+                break;
+        }
+    }
+
+    @Override // r53
+    public final boolean d() {
+        byte b = this.a;
+        FrameLayout frameLayout = this.b;
+        switch (b) {
+            case 0:
+                k53 k53Var = (k53) frameLayout;
+                h53 h53Var = k53Var.f;
+                boolean m = h53Var.m(-90.0f);
+                h53Var.i();
+                k53Var.d.invalidate();
+                return m;
+            case 1:
+                p53 p53Var = (p53) frameLayout;
+                h53 h53Var2 = p53Var.h;
+                boolean m2 = h53Var2.m(-90.0f);
+                h53Var2.i();
+                p53Var.e.invalidate();
+                return m2;
+            default:
+                jd8 jd8Var = ((kd8) frameLayout).a;
+                if (jd8Var == null) {
+                    return false;
                 }
-                if (this.g != 0.0f) {
-                    drawable.draw(canvas);
-                    return;
+                PhotoViewer photoViewer = ((vf8) jd8Var).a;
+                Drawable[] drawableArr = PhotoViewer.e9;
+                return photoViewer.L(-90.0f, false, null);
+        }
+    }
+
+    @Override // r53
+    public final void e() {
+        byte b = this.a;
+        FrameLayout frameLayout = this.b;
+        switch (b) {
+            case 0:
+                ((k53) frameLayout).f.k();
+                break;
+            case 1:
+                ((p53) frameLayout).h.k();
+                break;
+            default:
+                ((kd8) frameLayout).b.k();
+                break;
+        }
+    }
+
+    @Override // r53
+    public final void f(float f) {
+        byte b = this.a;
+        FrameLayout frameLayout = this.b;
+        switch (b) {
+            case 0:
+                ((k53) frameLayout).f.setRotation(f);
+                break;
+            case 1:
+                ((p53) frameLayout).h.setRotation(f);
+                break;
+            default:
+                kd8 kd8Var = (kd8) frameLayout;
+                kd8Var.b.setRotation(f);
+                jd8 jd8Var = kd8Var.a;
+                if (jd8Var != null) {
+                    ((vf8) jd8Var).b(false);
+                    break;
                 }
-                Rect bounds = drawable.getBounds();
-                RectF rectF = this.b;
-                rectF.set(bounds);
-                canvas.saveLayerAlpha(rectF, or7.d4, 31);
-                drawable.draw(canvas);
-                float O = gl.O(4.5f) + rectF.left + this.i + this.j;
-                float O2 = ((gl.O(4.5f) + rectF.top) - gl.M(1.0f)) + this.j;
-                float M = ((rectF.right - gl.M(3.0f)) + this.i) - this.k;
-                float M2 = ((rectF.bottom - gl.M(1.0f)) - gl.M(3.0f)) - this.k;
-                boolean z2 = this.h;
-                float f2 = this.g;
-                if (z2) {
-                    M = nf4.A(M, O, f2, O);
-                    M2 = nf4.A(M2, O2, f2, O2);
-                } else {
-                    O = nf4.A(1.0f, f2, M - O, O);
-                    O2 = nf4.A(1.0f, f2, M2 - O2, O2);
-                }
-                float f3 = M2;
-                float f4 = O2;
-                float f5 = M;
-                float strokeWidth = f4 - paint.getStrokeWidth();
-                float strokeWidth2 = f3 - paint.getStrokeWidth();
-                Paint paint2 = this.d;
-                float f6 = O;
-                canvas.drawLine(f6, strokeWidth, f5, strokeWidth2, paint2);
-                float strokeWidth3 = ((paint2.getStrokeWidth() - paint.getStrokeWidth()) / 2.0f) + 1.0f;
-                canvas.drawLine(f6, f4 - strokeWidth3, f5, f3 - strokeWidth3, paint2);
-                canvas.drawLine(f6, f4, f5, f3, paint);
-                canvas.restore();
-                return;
-            }
+                break;
         }
-        if (!z) {
-            float f7 = this.g;
-            if (f7 != 0.0f) {
-                this.g = f7 - 0.10666667f;
-                invalidateSelf();
-                if (this.g < 0.0f) {
-                    this.g = 0.0f;
-                }
-            }
-        }
-        int i22 = this.f;
-        if (i22 >= 0) {
-        }
-        i = this.e;
-        Drawable drawable2 = this.a;
-        Paint paint3 = this.c;
-        if (i != w0) {
-        }
-        if (this.g != 0.0f) {
-        }
-    }
-
-    @Override // android.graphics.drawable.Drawable
-    public final int getIntrinsicHeight() {
-        return this.a.getIntrinsicHeight();
-    }
-
-    @Override // android.graphics.drawable.Drawable
-    public final int getIntrinsicWidth() {
-        return this.a.getIntrinsicWidth();
-    }
-
-    @Override // android.graphics.drawable.Drawable
-    public final int getOpacity() {
-        return -2;
-    }
-
-    @Override // android.graphics.drawable.Drawable
-    public final void setBounds(int i, int i2, int i3, int i4) {
-        super.setBounds(i, i2, i3, i4);
-        this.a.setBounds(i, i2, i3, i4);
-    }
-
-    @Override // android.graphics.drawable.Drawable
-    public final void setAlpha(int i) {
-    }
-
-    @Override // android.graphics.drawable.Drawable
-    public final void setColorFilter(ColorFilter colorFilter) {
     }
 }

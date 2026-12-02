@@ -1,301 +1,243 @@
 // default package
 
-import android.view.View;
-import java.util.ArrayList;
-import org.telegram.messenger.beta.R;
-import org.telegram.tgnet.ResultCallback;
-import org.telegram.tgnet.TLRPC;
-import org.telegram.ui.ActionBar.AlertDialog$Builder;
-import org.telegram.ui.Components.UndoView;
+import android.graphics.Canvas;
+import android.text.Layout;
+import android.text.StaticLayout;
+import android.text.TextPaint;
+import java.text.DecimalFormat;
+import java.text.DecimalFormatSymbols;
+import java.util.Locale;
 
-/* compiled from: r8-map-id-f62e236920763c998eb624a0ee24bec0d616b5d14d253ce5ce80e1d3a8d76c43 */
+/* compiled from: r8-map-id-a1fbd2bd6d1f506293aad2a8b3024b9d8b92e90e827b38a0958e3a1a37fff2c9 */
 /* loaded from: classes2.dex */
-public final /* synthetic */ class sl1 implements za2, ed, mi7, xt5, bu5, d89, f15, c02, i51, j51, ResultCallback, kb9, lf5, ev2, tv1, im4 {
-    public final /* synthetic */ byte a;
-    public final /* synthetic */ ov1 b;
+public final class sl1 {
+    public final long[] a;
+    public final CharSequence[] b;
+    public final CharSequence[] c;
+    public final StaticLayout[] d;
+    public final StaticLayout[] e;
+    public int f;
+    public int g;
+    public DecimalFormat h;
 
-    public /* synthetic */ sl1(ov1 ov1Var, byte b) {
-        this.a = b;
-        this.b = ov1Var;
-    }
-
-    @Override // ev2
-    public final void a() {
-        ov1 ov1Var = this.b;
-        if (ov1Var.N3 != null || ov1Var.getParentActivity() == null) {
+    /* JADX WARN: Removed duplicated region for block: B:11:0x0051  */
+    /* JADX WARN: Removed duplicated region for block: B:15:0x007b  */
+    /* JADX WARN: Removed duplicated region for block: B:18:0x008a  */
+    /* JADX WARN: Removed duplicated region for block: B:21:0x0090  */
+    /* JADX WARN: Removed duplicated region for block: B:40:0x008c  */
+    /* JADX WARN: Removed duplicated region for block: B:41:0x0059  */
+    /* JADX WARN: Removed duplicated region for block: B:55:0x0131  */
+    /* JADX WARN: Removed duplicated region for block: B:58:0x013f  */
+    /* JADX WARN: Removed duplicated region for block: B:61:0x0145  */
+    /* JADX WARN: Removed duplicated region for block: B:79:0x0141  */
+    /* JADX WARN: Type inference failed for: r0v0, types: [java.lang.Object, sl1] */
+    /*
+        Code decompiled incorrectly, please refer to instructions dump.
+    */
+    public sl1(long j, long j2, boolean z, float f, int i, TextPaint textPaint, TextPaint textPaint2) {
+        long j3;
+        float f2;
+        int i2;
+        long max;
+        int i3;
+        long j4;
+        long j5;
+        long max2;
+        int i4;
+        int i5;
+        int i6;
+        ?? obj = new Object();
+        obj.g = es7.d4;
+        if (z) {
+            long j6 = j - j2;
+            if (j6 == 0) {
+                j3 = j2 - 1;
+                i2 = 3;
+            } else {
+                if (j6 >= 6) {
+                    long j7 = j6 / 2;
+                    if (j7 < 6) {
+                        j3 = j2;
+                        i2 = (int) ((j6 % 2) + j7 + 1);
+                        f2 = 2.0f;
+                    } else {
+                        float f3 = j6 / 5.0f;
+                        if (f3 <= 0.0f) {
+                            max = Math.max(2L, j6 + 1);
+                        } else {
+                            j3 = j2;
+                            f2 = f3;
+                            i2 = 6;
+                        }
+                    }
+                    obj.a = new long[i2];
+                    obj.b = new CharSequence[i2];
+                    obj.d = new StaticLayout[i2];
+                    if (f > 0.0f) {
+                        obj.c = new CharSequence[i2];
+                        obj.e = new StaticLayout[i2];
+                    }
+                    boolean z2 = f2 / f >= 1.0f;
+                    i3 = 0;
+                    sl1 sl1Var = obj;
+                    while (i3 < i2) {
+                        long j8 = ((long) (i3 * f2)) + j3;
+                        sl1Var.a[i3] = j8;
+                        sl1Var.b[i3] = sl1Var.b(0, textPaint, j8, i);
+                        if (f > 0.0f) {
+                            float f4 = sl1Var.a[i3] / f;
+                            if (z2) {
+                                long j9 = (long) f4;
+                                if (f4 - j9 < 0.01f || i == 1 || i == 2) {
+                                    sl1Var.c[i3] = sl1Var.b(1, textPaint2, j9, i);
+                                } else {
+                                    sl1Var.c[i3] = "";
+                                }
+                            } else {
+                                sl1Var.c[i3] = sl1Var.b(1, textPaint2, (long) f4, i);
+                            }
+                        }
+                        i3++;
+                        sl1Var = this;
+                    }
+                    return;
+                }
+                max = Math.max(2L, j6 + 1);
+                j3 = j2;
+                i2 = (int) max;
+            }
+            f2 = 1.0f;
+            obj.a = new long[i2];
+            obj.b = new CharSequence[i2];
+            obj.d = new StaticLayout[i2];
+            if (f > 0.0f) {
+            }
+            if (f2 / f >= 1.0f) {
+            }
+            i3 = 0;
+            sl1 sl1Var2 = obj;
+            while (i3 < i2) {
+            }
             return;
         }
-        ov1Var.i6();
-        ov1Var.N3.m(ov1Var.l6, ov1Var.f, 8);
-    }
-
-    @Override // za2
-    public final void b(TLRPC.Document document) {
-        byte b = this.a;
-        ov1 ov1Var = this.b;
-        switch (b) {
-            case 0:
-                ov1Var.r8(document);
-                break;
-            default:
-                ov1Var.s8(document);
-                break;
-        }
-    }
-
-    @Override // kb9
-    public final boolean c(int i, View view) {
-        ov1 ov1Var = this.b;
-        boolean z = false;
-        if (ov1Var.getParentActivity() != null) {
-            v47 adapter = ov1Var.X1.getAdapter();
-            if ((adapter.J != null || adapter.K != null) && i != 0) {
-                v47 adapter2 = ov1Var.X1.getAdapter();
-                if (adapter2.x0 != null && !adapter2.i0) {
-                    return false;
+        if (j > 100) {
+            j4 = 0;
+            if ((j / 5) % 10.0f != 0.0f) {
+                j5 = 10 * ((j / 10) + 1);
+                max2 = Math.max(1L, (long) Math.ceil(j5 / 5.0d));
+                if (j5 < 6) {
+                    long j10 = j5 / 2;
+                    if (j10 < 6) {
+                        i4 = (int) (j10 + 1);
+                        i6 = j5 % 2 != j4 ? i4 + 1 : i6;
+                    } else {
+                        i4 = 6;
+                    }
+                    obj.a = new long[i4];
+                    obj.b = new CharSequence[i4];
+                    obj.d = new StaticLayout[i4];
+                    if (f > 0.0f) {
+                        obj.c = new CharSequence[i4];
+                        obj.e = new StaticLayout[i4];
+                    }
+                    boolean z3 = ((float) max2) / f < 1.0f;
+                    i5 = 1;
+                    while (i5 < i4) {
+                        long j11 = i5 * max2;
+                        obj.a[i5] = j11;
+                        long j12 = max2;
+                        obj.b[i5] = obj.b(0, textPaint, j11, i);
+                        if (f > 0.0f) {
+                            float f5 = obj.a[i5] / f;
+                            if (z3) {
+                                long j13 = (long) f5;
+                                if (f5 - j13 < 0.01f || i == 1 || i == 2) {
+                                    obj.c[i5] = obj.b(1, textPaint2, j13, i);
+                                } else {
+                                    obj.c[i5] = "";
+                                }
+                            } else {
+                                obj.c[i5] = obj.b(1, textPaint2, (long) f5, i);
+                            }
+                        }
+                        i5++;
+                        max2 = j12;
+                    }
                 }
-                Object J = ov1Var.X1.getAdapter().J(i - 1);
-                if (J instanceof s47) {
-                    s47 s47Var = (s47) J;
-                    if (ov1Var.X1.getAdapter().K != null && idc.h) {
-                        ov1Var.a0.setFieldText("");
-                        as1 as1Var = ov1Var.a0;
-                        String str = s47Var.a;
-                        TLRPC.Chat chat = ov1Var.e;
-                        if (chat != null && chat.megagroup) {
-                            z = true;
-                        }
-                        as1Var.L1(null, str, true, z);
-                        return true;
-                    }
-                } else if (J instanceof String) {
-                    if (ov1Var.X1.getAdapter().K == null) {
-                        AlertDialog$Builder alertDialog$Builder = new AlertDialog$Builder(0, ov1Var.Da, ov1Var.getParentActivity());
-                        String M0 = ue6.M0(R.string.AppName, null);
-                        hd hdVar = alertDialog$Builder.a;
-                        hdVar.S = M0;
-                        hdVar.U = ue6.M0(2131752019, null);
-                        alertDialog$Builder.j(ue6.M0(2131752056, null), new sl1(ov1Var, (byte) 22));
-                        alertDialog$Builder.g(ue6.M0(2131752562, null), null);
-                        ov1Var.showDialog(hdVar);
-                        return true;
-                    }
-                    if (idc.h) {
-                        ov1Var.a0.setFieldText("");
-                        as1 as1Var2 = ov1Var.a0;
-                        String str2 = (String) J;
-                        TLRPC.Chat chat2 = ov1Var.e;
-                        if (chat2 != null && chat2.megagroup) {
-                            z = true;
-                        }
-                        as1Var2.L1(null, str2, true, z);
-                        return true;
-                    }
+                i6 = (int) Math.max(2L, j5 + 1);
+                i4 = i6;
+                obj.a = new long[i4];
+                obj.b = new CharSequence[i4];
+                obj.d = new StaticLayout[i4];
+                if (f > 0.0f) {
+                }
+                if (((float) max2) / f < 1.0f) {
+                }
+                i5 = 1;
+                while (i5 < i4) {
                 }
             }
+        } else {
+            j4 = 0;
         }
-        return false;
-    }
-
-    @Override // d89
-    public final void d(ArrayList arrayList) {
-        switch (this.a) {
-            case 9:
-                ov1 ov1Var = this.b;
-                if (ov1Var.getParentActivity() != null && ov1Var.getParentActivity() != null) {
-                    vq1 vq1Var = new vq1(ov1Var, ov1Var, ov1Var.getParentActivity(), ov1Var.Da, arrayList);
-                    boolean X7 = ov1Var.X7();
-                    vq1Var.g0 = X7;
-                    vq1Var.h = X7;
-                    vq1Var.n0 = false;
-                    ov1Var.M5(false);
-                    ov1Var.showDialog(vq1Var);
-                    break;
-                }
-                break;
-            default:
-                ov1 ov1Var2 = this.b;
-                if (ov1Var2.getParentActivity() != null && ov1Var2.getParentActivity() != null) {
-                    aq1 aq1Var = new aq1(ov1Var2, ov1Var2, ov1Var2.getParentActivity(), ov1Var2.Da, arrayList);
-                    boolean X72 = ov1Var2.X7();
-                    aq1Var.g0 = X72;
-                    aq1Var.h = X72;
-                    aq1Var.n0 = false;
-                    ov1Var2.M5(false);
-                    ov1Var2.showDialog(aq1Var);
-                    break;
-                }
-                break;
+        j5 = j;
+        max2 = Math.max(1L, (long) Math.ceil(j5 / 5.0d));
+        if (j5 < 6) {
+        }
+        i4 = i6;
+        obj.a = new long[i4];
+        obj.b = new CharSequence[i4];
+        obj.d = new StaticLayout[i4];
+        if (f > 0.0f) {
+        }
+        if (((float) max2) / f < 1.0f) {
+        }
+        i5 = 1;
+        while (i5 < i4) {
         }
     }
 
-    @Override // c02
-    public final void e(boolean z, boolean z2) {
-        ov1 ov1Var = this.b;
-        ov1Var.b1.j(ov1Var.Ea.b(), z, z2);
+    public final void a(Canvas canvas, int i, int i2, float f, float f2, TextPaint textPaint) {
+        StaticLayout[] staticLayoutArr = this.e;
+        StaticLayout[] staticLayoutArr2 = this.d;
+        StaticLayout staticLayout = (i == 0 ? staticLayoutArr2 : staticLayoutArr)[i2];
+        if (staticLayout == null) {
+            CharSequence charSequence = (i == 0 ? this.b : this.c)[i2];
+            if (i == 0) {
+                staticLayoutArr = staticLayoutArr2;
+            }
+            staticLayout = new StaticLayout(charSequence, textPaint, ol.q.x, Layout.Alignment.ALIGN_NORMAL, 1.0f, 0.0f, false);
+            staticLayoutArr[i2] = staticLayout;
+        }
+        canvas.save();
+        canvas.translate(f, textPaint.ascent() + f2);
+        staticLayout.draw(canvas);
+        canvas.restore();
     }
 
-    @Override // lf5
-    public final void g(int i, ArrayList arrayList) {
-        ov1 ov1Var = this.b;
-        ov1Var.getMessagesController().l(ov1Var.e, ov1Var, arrayList, i, null, null, null);
-        ov1Var.getMessagesController().f2(ov1Var.l6, ov1Var.f, ov1Var.e);
-        ov1Var.yd(true);
-        ov1Var.Vc(true);
-    }
-
-    @Override // i51
-    public final void h(int i) {
-        ov1 ov1Var = this.b;
-        byte b = 1;
+    public final CharSequence b(int i, TextPaint textPaint, long j, int i2) {
+        if (i2 != 1) {
+            if (i2 != 2) {
+                return ol.p0((int) j, 0);
+            }
+            if (i != 1) {
+                return f5b.b1(false, "XTR ".concat(pf6.E(j, ' ')), 0.65f, null);
+            }
+            return "≈" + aj0.h().e(j, "USD");
+        }
         if (i == 1) {
-            ov1Var.ja();
-            return;
+            return "≈" + aj0.h().e(j, "USD");
         }
-        if (i == 2) {
-            ov1Var.W9();
-            return;
+        if (this.h == null) {
+            DecimalFormatSymbols decimalFormatSymbols = new DecimalFormatSymbols(Locale.US);
+            decimalFormatSymbols.setDecimalSeparator('.');
+            DecimalFormat decimalFormat = new DecimalFormat("#.##", decimalFormatSymbols);
+            this.h = decimalFormat;
+            decimalFormat.setMinimumFractionDigits(2);
+            this.h.setMaximumFractionDigits(6);
+            this.h.setGroupingUsed(false);
         }
-        byte b2 = 0;
-        if (i == 3) {
-            ov1Var.R4 = true;
-            ov1Var.getMessagesController().v1(ov1Var.l6, ov1Var.c(), ov1Var.A1, true, new hn1(ov1Var, b2));
-            return;
-        }
-        if (i == 4) {
-            ov1Var.R4 = true;
-            ov1Var.getMessagesController().v1(ov1Var.l6, ov1Var.c(), ov1Var.B1, false, new hn1(ov1Var, b));
-            return;
-        }
-        if (i == 6) {
-            ov1Var.x7(true);
-            return;
-        }
-        if (i == 5) {
-            ov1Var.x7(false);
-        } else if (i == 0) {
-            r41 r41Var = ov1Var.Y1;
-            if (r41Var != null) {
-                r41Var.U0(0, null);
-            }
-            ov1Var.ma();
-        }
-    }
-
-    @Override // mi7
-    public final void i(boolean z) {
-        ov1 ov1Var = this.b;
-        or7 notificationCenter = ov1Var.getNotificationCenter();
-        int i = or7.s;
-        notificationCenter.n(ov1Var, i);
-        ov1Var.getNotificationCenter().k(i, new Object[0]);
-        ov1Var.finishFragment();
-        ov1Var.getNotificationCenter().k(or7.J2, Long.valueOf(ov1Var.l6), ov1Var.f, ov1Var.e, Boolean.valueOf(z));
-    }
-
-    @Override // f15
-    public final void o(int i) {
-        this.b.M7(i);
-    }
-
-    @Override // org.telegram.tgnet.ResultCallback
-    public final void onComplete(Object obj) {
-        m04 m04Var = (m04) obj;
-        ov1 ov1Var = this.b;
-        mv1 mv1Var = ov1Var.Da;
-        mv1Var.q(m04Var, mv1Var.g, ov1Var.h6 != 0, null, false);
-    }
-
-    @Override // ed
-    public final void r(hd hdVar, int i) {
-        byte b = this.a;
-        ov1 ov1Var = this.b;
-        switch (b) {
-            case 2:
-                d87 d87Var = ov1Var.x5;
-                if (d87Var != null) {
-                    d87Var.d(null, ov1Var.l6);
-                }
-                ov1Var.D6();
-                break;
-            case 3:
-                ov1Var.ra(1);
-                break;
-            case 4:
-                ov1Var.getMessagesController().t5(null, ov1Var.f.id);
-                break;
-            case 5:
-            case 7:
-            case 8:
-            case 9:
-            case 12:
-            case 14:
-            case 17:
-            case 18:
-            default:
-                v47 adapter = ov1Var.X1.getAdapter();
-                adapter.x.c();
-                adapter.J.clear();
-                adapter.f();
-                a57 a57Var = adapter.W;
-                if (a57Var != null) {
-                    a57Var.a(false);
-                    break;
-                }
-                break;
-            case 6:
-                ov1Var.finishFragment();
-                break;
-            case 10:
-                ov1Var.getClass();
-                ov1Var.showDialog(new lt1(ov1Var, ov1Var.getParentActivity(), ov1Var));
-                break;
-            case 11:
-                ov1Var.i6();
-                UndoView undoView = ov1Var.N3;
-                if (undoView != null) {
-                    undoView.j(75, 0L, null);
-                    break;
-                }
-                break;
-            case 13:
-                ov1Var.getLocationController().k(ov1Var.l6);
-                break;
-            case 15:
-                d87 d87Var2 = ov1Var.x5;
-                if (d87Var2 != null && d87Var2.d != null) {
-                    ov1Var.ra(0);
-                    break;
-                }
-                break;
-            case 16:
-                ov1Var.D7(true);
-                break;
-            case 19:
-                z77 z77Var = (z77) ov1Var.X4.get(Integer.valueOf(ov1Var.Z4));
-                if (z77Var == null) {
-                    z77Var = (z77) ov1Var.G6[0].get(ov1Var.Z4);
-                }
-                ov1Var.Ic(z77Var);
-                break;
-        }
-    }
-
-    @Override // im4
-    public final boolean run() {
-        ov1 ov1Var = this.b;
-        return ov1Var.h != null || ov1Var.Z7();
-    }
-
-    @Override // org.telegram.tgnet.ResultCallback
-    public final void onError(TLRPC.TL_error tL_error) {
-    }
-
-    @Override // lf5
-    public final void f(TLRPC.User user) {
-    }
-
-    @Override // org.telegram.tgnet.ResultCallback
-    public final void onError(Throwable th) {
+        this.h.setMaximumFractionDigits(j <= 1000000000 ? 6 : 2);
+        return jk1.L("TON " + this.h.format(j / 1.0E9d), textPaint, 0.8f, -ol.M(0.66f), false);
     }
 }

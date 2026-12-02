@@ -1,157 +1,24 @@
 // default package
 
-import android.content.Context;
-import android.graphics.Canvas;
-import android.graphics.drawable.Drawable;
-import android.view.View;
-import org.telegram.messenger.ImageReceiver;
+import org.telegram.tgnet.RequestDelegate;
+import org.telegram.tgnet.TLObject;
 import org.telegram.tgnet.TLRPC;
 
-/* compiled from: r8-map-id-f62e236920763c998eb624a0ee24bec0d616b5d14d253ce5ce80e1d3a8d76c43 */
+/* compiled from: r8-map-id-a1fbd2bd6d1f506293aad2a8b3024b9d8b92e90e827b38a0958e3a1a37fff2c9 */
 /* loaded from: classes3.dex */
-public final class ibb extends View {
-    public final wa8 a;
-    public boolean b;
-    public final lm c;
-    public final ImageReceiver d;
-    public final ImageReceiver e;
-    public vl f;
-    public boolean h;
-    public boolean n;
-    public boolean r;
-    public boolean s;
+public final class ibb implements RequestDelegate {
+    public final /* synthetic */ long a;
+    public final /* synthetic */ qic b;
+    public final /* synthetic */ xbb c;
 
-    public ibb(Context context, wa8 wa8Var) {
-        super(context);
-        this.c = new lm(this);
-        ImageReceiver imageReceiver = new ImageReceiver(this);
-        this.d = imageReceiver;
-        this.e = new ImageReceiver(this);
-        this.h = true;
-        this.a = wa8Var;
-        imageReceiver.A1 = true;
-        imageReceiver.y = true;
+    public ibb(xbb xbbVar, long j, qic qicVar) {
+        this.c = xbbVar;
+        this.a = j;
+        this.b = qicVar;
     }
 
-    @Override // android.view.View
-    public final void onAttachedToWindow() {
-        super.onAttachedToWindow();
-        this.d.I();
-        this.e.I();
-        this.s = true;
-        vl vlVar = this.f;
-        if (vlVar != null) {
-            vlVar.b(this);
-        }
-    }
-
-    @Override // android.view.View
-    public final void onDetachedFromWindow() {
-        super.onDetachedFromWindow();
-        this.d.K();
-        this.e.K();
-        this.s = false;
-        vl vlVar = this.f;
-        if (vlVar != null) {
-            vlVar.o(this);
-        }
-    }
-
-    /* JADX WARN: Removed duplicated region for block: B:32:0x00f7  */
-    /* JADX WARN: Removed duplicated region for block: B:34:? A[RETURN, SYNTHETIC] */
-    @Override // android.view.View
-    /*
-        Code decompiled incorrectly, please refer to instructions dump.
-    */
-    public final void onDraw(Canvas canvas) {
-        if (this.n) {
-            float e = this.c.e(false, this.b ? 1.0f : 0.0f);
-            wa8 wa8Var = this.a;
-            if (e < 1.0f) {
-                Drawable drawable = wa8Var.o;
-                Drawable drawable2 = wa8Var.o;
-                drawable.setBounds(getPaddingLeft(), getPaddingTop(), getMeasuredWidth() - getPaddingRight(), getMeasuredHeight() - getPaddingBottom());
-                drawable2.setAlpha(or7.d4);
-                drawable2.draw(canvas);
-            }
-            if (e > 0.0f) {
-                Drawable drawable3 = wa8Var.p;
-                Drawable drawable4 = wa8Var.p;
-                drawable3.setBounds(getPaddingLeft(), getPaddingTop(), getMeasuredWidth() - getPaddingRight(), getMeasuredHeight() - getPaddingBottom());
-                drawable4.setAlpha((int) (e * 255.0f));
-                drawable4.draw(canvas);
-                return;
-            }
-            return;
-        }
-        if (!this.h) {
-            return;
-        }
-        vl vlVar = this.f;
-        ImageReceiver imageReceiver = this.d;
-        ImageReceiver imageReceiver2 = vlVar != null ? vlVar.k : imageReceiver;
-        if (this.r) {
-            ImageReceiver imageReceiver3 = this.e;
-            if (imageReceiver3.n() != null) {
-                int measuredWidth = (getMeasuredWidth() - getPaddingLeft()) - getPaddingRight();
-                float f = measuredWidth / 2.0f;
-                float f2 = measuredWidth << 1;
-                imageReceiver3.i0(getPaddingLeft() - f, getPaddingTop() - f, f2, f2);
-                if (imageReceiver3.y() != null && imageReceiver3.y().v()) {
-                    this.r = false;
-                    imageReceiver.l1 = (byte) 0;
-                }
-                imageReceiver2 = imageReceiver3;
-                if (imageReceiver2 == null) {
-                    imageReceiver2.h(canvas, null);
-                    return;
-                }
-                return;
-            }
-        }
-        if (imageReceiver2 != null) {
-            imageReceiver2.i0(getPaddingLeft(), getPaddingTop(), (getMeasuredWidth() - getPaddingLeft()) - getPaddingRight(), (getMeasuredHeight() - getPaddingTop()) - getPaddingBottom());
-        }
-        if (imageReceiver2 == null) {
-        }
-    }
-
-    public void setAllowDrawReaction(boolean z) {
-        if (this.h == z) {
-            return;
-        }
-        this.h = z;
-        invalidate();
-    }
-
-    public void setReaction(o99 o99Var) {
-        String str;
-        String str2;
-        this.n = o99Var == null || ((str2 = o99Var.f) != null && str2.equals("❤"));
-        if (o99Var == null || (str = o99Var.f) == null || !str.equals("❤")) {
-            this.b = false;
-        } else {
-            this.b = true;
-        }
-        vl vlVar = this.f;
-        if (vlVar != null) {
-            vlVar.o(this);
-        }
-        this.f = null;
-        if (o99Var != null) {
-            if (o99Var.g != 0) {
-                vl vlVar2 = new vl(3, dgc.t0, o99Var.g);
-                this.f = vlVar2;
-                if (this.s) {
-                    vlVar2.b(this);
-                }
-            } else {
-                TLRPC.TL_availableReaction tL_availableReaction = (TLRPC.TL_availableReaction) nv6.d0(dgc.t0).r.get(o99Var.f);
-                if (tL_availableReaction != null) {
-                    this.d.d0(iq5.b(tL_availableReaction.center_icon), "40_40_lastreactframe", rq3.f(tL_availableReaction.static_icon, etb.a7, 1.0f, null), "webp", tL_availableReaction, 1);
-                }
-            }
-        }
-        invalidate();
+    @Override // org.telegram.tgnet.RequestDelegate
+    public final void run(TLObject tLObject, TLRPC.TL_error tL_error) {
+        ol.d3(new j69((Object) this, (Object) tLObject, this.a, (Object) this.b, (byte) 12));
     }
 }

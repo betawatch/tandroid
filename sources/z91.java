@@ -3,140 +3,38 @@
 import android.content.Context;
 import android.graphics.Canvas;
 import android.graphics.Paint;
-import android.graphics.drawable.ColorDrawable;
-import android.os.SystemClock;
-import android.view.View;
-import org.telegram.messenger.ImageReceiver;
-import org.telegram.tgnet.TLObject;
-import org.telegram.tgnet.TLRPC;
+import android.text.Layout;
+import android.widget.TextView;
 
-/* compiled from: r8-map-id-f62e236920763c998eb624a0ee24bec0d616b5d14d253ce5ce80e1d3a8d76c43 */
+/* compiled from: r8-map-id-a1fbd2bd6d1f506293aad2a8b3024b9d8b92e90e827b38a0958e3a1a37fff2c9 */
 /* loaded from: classes2.dex */
-public final class z91 extends View {
-    public final ImageReceiver a;
-    public final ImageReceiver b;
-    public final bc0 c;
-    public final rk0 d;
-    public final rk0 e;
-    public final Paint f;
-    public final Paint h;
-    public float n;
-    public float r;
-    public float s;
-    public boolean w;
-    public long x;
+public final class z91 extends TextView {
+    public final Paint a;
+    public final /* synthetic */ stb b;
 
-    public z91(Context context) {
+    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
+    public z91(Context context, stb stbVar) {
         super(context);
-        this.a = new ImageReceiver(this);
-        this.b = new ImageReceiver(this);
-        this.c = new bc0((atb) null);
-        rk0 rk0Var = new rk0(9);
-        this.d = rk0Var;
-        rk0 rk0Var2 = new rk0(12);
-        this.e = rk0Var2;
-        Paint paint = new Paint(1);
-        this.f = paint;
-        Paint paint2 = new Paint();
-        this.h = paint2;
-        paint2.setColor(TLObject.FLAG_31);
-        paint.setColor(etb.w0(null, etb.hh, false));
-        rk0Var.a = 48.0f;
-        rk0Var.b = 58.999996f;
-        rk0Var2.a = 51.0f;
-        rk0Var2.b = 61.0f;
-        rk0Var.b();
-        rk0Var2.b();
-    }
-
-    public final void a(TLObject tLObject) {
-        iq5 iq5Var;
-        iq5 a;
-        bc0 bc0Var = this.c;
-        bc0Var.o(tLObject);
-        this.a.U(tLObject, bc0Var, null);
-        if (tLObject instanceof TLRPC.User) {
-            a = iq5.l(dgc.t0, 1, (TLRPC.User) tLObject);
-        } else {
-            if (!(tLObject instanceof TLRPC.Chat)) {
-                iq5Var = null;
-                this.b.d0(iq5Var, "50_50_b", new ColorDrawable(etb.w0(null, etb.kh, false)), null, tLObject, 0);
-                invalidate();
-            }
-            a = iq5.a(1, (TLRPC.Chat) tLObject);
-        }
-        iq5Var = a;
-        this.b.d0(iq5Var, "50_50_b", new ColorDrawable(etb.w0(null, etb.kh, false)), null, tLObject, 0);
-        invalidate();
+        this.b = stbVar;
+        this.a = new Paint(1);
     }
 
     @Override // android.view.View
-    public final void onAttachedToWindow() {
-        super.onAttachedToWindow();
-        this.a.I();
-        this.b.I();
-    }
-
-    @Override // android.view.View
-    public final void onDetachedFromWindow() {
-        super.onDetachedFromWindow();
-        this.a.K();
-        this.b.K();
-    }
-
-    @Override // android.view.View
-    public final void onDraw(Canvas canvas) {
-        int width = getWidth();
-        float f = width;
-        float height = getHeight();
-        ImageReceiver imageReceiver = this.b;
-        imageReceiver.i0(0.0f, 0.0f, f, height);
-        imageReceiver.h(canvas, null);
-        canvas.drawRect(0.0f, 0.0f, f, height, this.h);
-        long uptimeMillis = SystemClock.uptimeMillis();
-        long j = this.x;
-        long min = j == 0 ? 16L : Math.min(48L, uptimeMillis - j);
-        this.x = uptimeMillis;
-        float f2 = this.n;
-        float f3 = min;
-        this.n = (Math.min(1.0f, f3 / 120.0f) * (this.r - f2)) + f2;
-        float f4 = this.s;
-        this.s = (Math.min(1.0f, f3 / 200.0f) * ((this.w ? 1.0f : 0.0f) - f4)) + f4;
-        float min2 = Math.min(width, r7) * 0.42f;
-        float f5 = f / 2.0f;
-        float min3 = (height / 2.0f) - (Math.min(width, r7) * 0.04f);
-        if (this.s > 0.01f) {
-            float f6 = this.n;
-            rk0 rk0Var = this.e;
-            rk0Var.e(f6, 1.0f);
-            float f7 = this.n;
-            rk0 rk0Var2 = this.d;
-            rk0Var2.e(f7, 1.0f);
-            float f8 = (((this.n * 0.8f) + 1.0f) * min2) / 100.0f;
-            canvas.save();
-            canvas.translate(f5, min3);
-            canvas.scale(f8, f8);
-            int i = (int) (this.s * 76.0f);
-            Paint paint = this.f;
-            paint.setAlpha(i);
-            rk0Var.a(0.0f, 0.0f, canvas, paint);
-            paint.setAlpha((int) (this.s * 110.0f));
-            rk0Var2.a(0.0f, 0.0f, canvas, paint);
-            canvas.restore();
+    public final void dispatchDraw(Canvas canvas) {
+        int p1 = xtb.p1(0.8f, xtb.v0(xtb.z6, this.b));
+        Paint paint = this.a;
+        paint.setColor(p1);
+        paint.setStyle(Paint.Style.STROKE);
+        paint.setStrokeWidth(1.0f);
+        float height = getHeight() / 2.0f;
+        Layout layout = getLayout();
+        int i = 0;
+        for (int i2 = 0; i2 < layout.getLineCount(); i2++) {
+            i = Math.max(i, (int) layout.getLineWidth(i2));
         }
-        float f9 = (this.n * 0.2f * this.s) + 1.0f;
-        float f10 = min2 / 2.0f;
-        ImageReceiver imageReceiver2 = this.a;
-        imageReceiver2.q0((int) f10);
-        imageReceiver2.i0(f5 - f10, min3 - f10, min2, min2);
-        canvas.save();
-        canvas.scale(f9, f9, f5, min3);
-        imageReceiver2.h(canvas, null);
-        canvas.restore();
-        if (this.s > 0.01f || Math.abs(this.r - this.n) > 0.005f) {
-            invalidate();
-        } else {
-            this.x = 0L;
-        }
+        float f = i / 2.0f;
+        canvas.drawLine(0.0f, height, ((getWidth() / 2.0f) - f) - ol.M(8.0f), height, paint);
+        canvas.drawLine((getWidth() / 2.0f) + f + ol.M(8.0f), height, getWidth(), height, paint);
+        super.dispatchDraw(canvas);
     }
 }

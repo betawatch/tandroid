@@ -1,63 +1,24 @@
 // default package
 
-import org.telegram.tgnet.ConnectionsManager;
-import org.telegram.tgnet.RequestDelegate;
-import org.telegram.tgnet.TLObject;
-import org.telegram.tgnet.TLRPC;
-import org.telegram.tgnet.tl.TL_stars;
-import org.telegram.ui.Components.ChatActivityEnterView;
+import android.os.Bundle;
 
-/* compiled from: r8-map-id-f62e236920763c998eb624a0ee24bec0d616b5d14d253ce5ce80e1d3a8d76c43 */
+/* compiled from: r8-map-id-a1fbd2bd6d1f506293aad2a8b3024b9d8b92e90e827b38a0958e3a1a37fff2c9 */
 /* loaded from: classes2.dex */
-public final /* synthetic */ class iw1 implements Runnable {
-    public final /* synthetic */ byte a = 1;
-    public final /* synthetic */ int b;
-    public final /* synthetic */ boolean c;
-    public final /* synthetic */ long d;
-    public final /* synthetic */ int e;
-    public final /* synthetic */ Object f;
+public final class iw1 extends bw1 {
+    public final /* synthetic */ jw1 Nd;
 
-    public /* synthetic */ iw1(int i, int i2, long j, String str, boolean z) {
-        this.f = str;
-        this.b = i;
-        this.c = z;
-        this.d = j;
-        this.e = i2;
+    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
+    public iw1(jw1 jw1Var, Bundle bundle) {
+        super(bundle);
+        this.Nd = jw1Var;
     }
 
-    @Override // java.lang.Runnable
-    public final void run() {
-        byte b = this.a;
-        Object obj = this.f;
-        switch (b) {
-            case 0:
-                int i = ChatActivityEnterView.X7;
-                ((ChatActivityEnterView) obj).F1(this.c, this.b, this.e, this.d, false);
-                break;
-            default:
-                final String str = (String) obj;
-                TL_stars.getUniqueStarGift getuniquestargift = new TL_stars.getUniqueStarGift();
-                getuniquestargift.slug = str;
-                final int i2 = this.b;
-                ConnectionsManager connectionsManager = ConnectionsManager.getInstance(i2);
-                final int i3 = this.e;
-                final long j = this.d;
-                final boolean z = this.c;
-                connectionsManager.sendRequest(getuniquestargift, new RequestDelegate() { // from class: jx7
-                    @Override // org.telegram.tgnet.RequestDelegate
-                    public final void run(TLObject tLObject, TLRPC.TL_error tL_error) {
-                        gl.d3(new jw1(tLObject, i2, z, j, i3, str));
-                    }
-                });
-                break;
-        }
+    @Override // bw1
+    public final void ka(boolean z) {
+        this.Nd.b(z);
     }
 
-    public /* synthetic */ iw1(ChatActivityEnterView chatActivityEnterView, boolean z, int i, int i2, long j) {
-        this.f = chatActivityEnterView;
-        this.c = z;
-        this.b = i;
-        this.e = i2;
-        this.d = j;
+    @Override // org.telegram.ui.ActionBar.e
+    public final void setNavigationBarColor(int i) {
     }
 }

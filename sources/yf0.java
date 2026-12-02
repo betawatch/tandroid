@@ -1,128 +1,41 @@
 // default package
 
-import android.graphics.Bitmap;
-import android.graphics.Canvas;
-import android.graphics.Paint;
-import android.graphics.PorterDuff;
-import android.graphics.PorterDuffColorFilter;
-import android.graphics.PorterDuffXfermode;
-import android.graphics.RectF;
-import android.graphics.drawable.Drawable;
-import android.text.TextPaint;
-import org.telegram.messenger.beta.R;
-
-/* compiled from: r8-map-id-f62e236920763c998eb624a0ee24bec0d616b5d14d253ce5ce80e1d3a8d76c43 */
-/* loaded from: classes3.dex */
+/* JADX WARN: Failed to restore enum class, 'enum' modifier and super class removed */
+/* JADX WARN: Unknown enum class pattern. Please report as an issue! */
+/* compiled from: r8-map-id-a1fbd2bd6d1f506293aad2a8b3024b9d8b92e90e827b38a0958e3a1a37fff2c9 */
+/* loaded from: classes.dex */
 public final class yf0 {
-    public int a;
-    public boolean b;
-    public int c;
-    public Object d;
-    public Object e;
-    public final Object f;
-    public final Object g;
-    public final Object h;
+    public static final yf0 a;
+    public static final yf0 b;
+    public static final yf0 c;
+    public static final yf0 d;
+    public static final /* synthetic */ yf0[] e;
 
-    public yf0(vt vtVar) {
-        this.h = vtVar;
-        gn gnVar = new gn(true, true, true);
-        this.d = gnVar;
-        gn gnVar2 = new gn(true, true, true);
-        this.e = gnVar2;
-        this.f = new lm(vtVar, 0L, 300L, q53.h);
-        this.b = false;
-        gnVar.L = true;
-        gnVar.w(gl.M(18.33f));
-        gnVar.B = 0.6f;
-        gnVar.x(gl.o());
-        gnVar.q(false);
-        gnVar.setCallback(vtVar);
-        gnVar.N = 9999999;
-        gnVar2.L = true;
-        gnVar2.w(gl.M(14.0f));
-        gnVar2.q(false);
-        gnVar2.setCallback(vtVar);
-        gnVar2.N = 9999999;
-        this.g = vtVar.getContext().getResources().getDrawable(R.drawable.warning_sign).mutate();
+    static {
+        yf0 yf0Var = new yf0("AZTEC", 0);
+        a = yf0Var;
+        yf0 yf0Var2 = new yf0("CODABAR", 1);
+        yf0 yf0Var3 = new yf0("CODE_39", 2);
+        yf0 yf0Var4 = new yf0("CODE_93", 3);
+        yf0 yf0Var5 = new yf0("CODE_128", 4);
+        b = yf0Var5;
+        yf0 yf0Var6 = new yf0("DATA_MATRIX", 5);
+        yf0 yf0Var7 = new yf0("EAN_8", 6);
+        yf0 yf0Var8 = new yf0("EAN_13", 7);
+        yf0 yf0Var9 = new yf0("ITF", 8);
+        yf0 yf0Var10 = new yf0("MAXICODE", 9);
+        yf0 yf0Var11 = new yf0("PDF_417", 10);
+        c = yf0Var11;
+        yf0 yf0Var12 = new yf0("QR_CODE", 11);
+        d = yf0Var12;
+        e = new yf0[]{yf0Var, yf0Var2, yf0Var3, yf0Var4, yf0Var5, yf0Var6, yf0Var7, yf0Var8, yf0Var9, yf0Var10, yf0Var11, yf0Var12, new yf0("RSS_14", 12), new yf0("RSS_EXPANDED", 13), new yf0("UPC_A", 14), new yf0("UPC_E", 15), new yf0("UPC_EAN_EXTENSION", 16)};
     }
 
-    public final void a(Canvas canvas, float f, float f2, float f3) {
-        Drawable drawable = (Drawable) this.g;
-        vt vtVar = (vt) this.h;
-        RectF rectF = vtVar.a;
-        rectF.set(0.0f, 0.0f, f, f2);
-        canvas.saveLayerAlpha(rectF, (int) (f3 * 255.0f), 31);
-        gn gnVar = (gn) this.d;
-        float i = gnVar.i();
-        gn gnVar2 = (gn) this.e;
-        float i2 = gnVar2.i();
-        TextPaint textPaint = gnVar2.a;
-        float f4 = i2 * i;
-        canvas.save();
-        float f5 = 0.82f * f2;
-        canvas.translate(0.0f, nf4.A(1.0f, vtVar.H, f5, -gl.M(1.0f)));
-        canvas.translate(0.0f, (-gl.M(4.0f)) * f4);
-        float S1 = gl.S1(1.0f, 0.86f, f4) * vtVar.H;
-        canvas.scale(S1, S1, 0.0f, 0.0f);
-        gnVar.o(0.0f, 0.0f, f, f2);
-        gnVar.draw(canvas);
-        canvas.restore();
-        float d = ((lm) this.f).d(this.b);
-        canvas.save();
-        canvas.translate(0.0f, rw6.B(1.0f, f4, gl.M(4.0f), (gl.M(14.0f) * f4) + ((1.0f - vtVar.H) * f5 * f4) + (-gl.M(1.0f))));
-        float S12 = gl.S1(1.15f, 0.9f, f4) * vtVar.H;
-        canvas.scale(S12, S12, 0.0f, 0.0f);
-        gnVar2.u(yn2.f(d, this.a, etb.w0(null, etb.q7, false)));
-        if (d > 0.0f) {
-            if (this.c != textPaint.getColor()) {
-                int color = textPaint.getColor();
-                this.c = color;
-                drawable.setColorFilter(new PorterDuffColorFilter(color, PorterDuff.Mode.SRC_IN));
-            }
-            drawable.setAlpha((int) (d * 255.0f));
-            drawable.setBounds(0, ((int) (f2 - gl.M(16.0f))) / 2, gl.M(16.0f), ((int) (gl.M(16.0f) + f2)) / 2);
-            drawable.draw(canvas);
-        }
-        gnVar2.o(gl.M(20.0f) * d, 0.0f, f, f2);
-        gnVar2.draw(canvas);
-        canvas.restore();
-        rectF.set(f - gl.M(12.0f), 0.0f, f, f2);
-        vtVar.s0.s(canvas, rectF, 2, 1.0f);
-        canvas.restore();
+    public static yf0 valueOf(String str) {
+        return (yf0) Enum.valueOf(yf0.class, str);
     }
 
-    public final Bitmap b(int i, int i2) {
-        Canvas canvas;
-        Paint paint = (Paint) this.g;
-        RectF rectF = (RectF) this.f;
-        int v0 = etb.v0(etb.d6, (atb) this.h);
-        int i3 = (i + i2) << 10;
-        if (i3 != this.a || this.b) {
-            this.b = false;
-            this.a = i3;
-            this.d = Bitmap.createBitmap(i2, i, Bitmap.Config.ARGB_8888);
-            this.e = new Canvas((Bitmap) this.d);
-            rectF.set(0.0f, 0.0f, i2, i);
-            Canvas canvas2 = (Canvas) this.e;
-            this.c = v0;
-            canvas2.drawColor(v0);
-            ((Canvas) this.e).drawRoundRect(rectF, gl.M(6.0f), gl.M(6.0f), paint);
-        } else if (v0 != this.c && (canvas = (Canvas) this.e) != null && ((Bitmap) this.d) != null) {
-            this.c = v0;
-            canvas.drawColor(v0, PorterDuff.Mode.SRC);
-            ((Canvas) this.e).drawRoundRect(rectF, gl.M(6.0f), gl.M(6.0f), paint);
-        }
-        return (Bitmap) this.d;
-    }
-
-    public yf0(atb atbVar) {
-        this.f = new RectF();
-        Paint paint = new Paint(1);
-        this.g = paint;
-        this.a = 0;
-        this.b = true;
-        paint.setColor(0);
-        paint.setXfermode(new PorterDuffXfermode(PorterDuff.Mode.CLEAR));
-        this.h = atbVar;
+    public static yf0[] values() {
+        return (yf0[]) e.clone();
     }
 }

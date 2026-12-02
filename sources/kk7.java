@@ -1,24 +1,20 @@
 // default package
 
-import android.os.Build;
-import java.lang.reflect.Method;
-
-/* compiled from: r8-map-id-f62e236920763c998eb624a0ee24bec0d616b5d14d253ce5ce80e1d3a8d76c43 */
+/* compiled from: r8-map-id-a1fbd2bd6d1f506293aad2a8b3024b9d8b92e90e827b38a0958e3a1a37fff2c9 */
 /* loaded from: classes.dex */
 public final class kk7 {
-    public Method a;
-    public Method b;
-    public Method c;
+    public final char a;
+    public final int b;
+    public final kk7 c;
+    public final int d;
 
-    public kk7(Method method, Method method2, Method method3) {
-        this.a = method;
-        this.b = method2;
-        this.c = method3;
-    }
-
-    public static void a() {
-        if (Build.VERSION.SDK_INT >= 29) {
-            throw new UnsupportedClassVersionError("This function can only be used for API Level < 29.");
-        }
+    public kk7(char c, zu3 zu3Var, int i, kk7 kk7Var) {
+        char c2 = c == 65535 ? (char) 1000 : c;
+        this.a = c2;
+        this.b = i;
+        this.c = kk7Var;
+        int length = c2 == 1000 ? 1 : String.valueOf(c).getBytes(zu3Var.a[i].charset()).length;
+        length = (kk7Var == null ? 0 : kk7Var.b) != i ? length + 3 : length;
+        this.d = kk7Var != null ? length + kk7Var.d : length;
     }
 }

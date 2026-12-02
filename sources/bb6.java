@@ -1,10 +1,13 @@
 // default package
 
-import java.util.concurrent.Executor;
-import java.util.concurrent.Future;
-
-/* compiled from: r8-map-id-f62e236920763c998eb624a0ee24bec0d616b5d14d253ce5ce80e1d3a8d76c43 */
+/* compiled from: r8-map-id-a1fbd2bd6d1f506293aad2a8b3024b9d8b92e90e827b38a0958e3a1a37fff2c9 */
 /* loaded from: classes.dex */
-public interface bb6 extends Future {
-    void b(Runnable runnable, Executor executor);
+public final class bb6 {
+    public final ab6 a;
+    public final int b;
+
+    public /* synthetic */ bb6(ab6 ab6Var, int i) {
+        this.a = ab6Var;
+        this.b = i;
+    }
 }

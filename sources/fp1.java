@@ -1,44 +1,34 @@
 // default package
 
-import org.telegram.tgnet.TLRPC;
+import android.text.style.URLSpan;
+import android.view.View;
 
-/* compiled from: r8-map-id-f62e236920763c998eb624a0ee24bec0d616b5d14d253ce5ce80e1d3a8d76c43 */
+/* compiled from: r8-map-id-a1fbd2bd6d1f506293aad2a8b3024b9d8b92e90e827b38a0958e3a1a37fff2c9 */
 /* loaded from: classes2.dex */
-public final /* synthetic */ class fp1 implements Runnable {
-    public final /* synthetic */ byte a = 1;
-    public final /* synthetic */ ov1 b;
-    public final /* synthetic */ TLRPC.TL_attachMenuBot c;
-    public final /* synthetic */ TLRPC.TL_error d;
-    public final /* synthetic */ TLRPC.User e;
+public final /* synthetic */ class fp1 implements ric {
+    public final /* synthetic */ byte a;
+    public final /* synthetic */ Object b;
+    public final /* synthetic */ Object c;
 
-    public /* synthetic */ fp1(ov1 ov1Var, TLRPC.TL_attachMenuBot tL_attachMenuBot, TLRPC.TL_error tL_error, TLRPC.User user) {
-        this.b = ov1Var;
-        this.c = tL_attachMenuBot;
-        this.d = tL_error;
-        this.e = user;
+    public /* synthetic */ fp1(Object obj, Object obj2, byte b) {
+        this.a = b;
+        this.b = obj;
+        this.c = obj2;
     }
 
-    @Override // java.lang.Runnable
-    public final void run() {
+    @Override // ric
+    public final Object a(Object obj) {
         byte b = this.a;
-        TLRPC.User user = this.e;
-        TLRPC.TL_error tL_error = this.d;
-        TLRPC.TL_attachMenuBot tL_attachMenuBot = this.c;
-        ov1 ov1Var = this.b;
+        Object obj2 = this.c;
+        Object obj3 = this.b;
         switch (b) {
             case 0:
-                ov1Var.k9(tL_attachMenuBot, tL_error, user);
-                break;
+                bw1 bw1Var = (bw1) obj3;
+                View view = (View) obj2;
+                bw1Var.m6((URLSpan) obj, false, bw1Var.v5, view instanceof ld2 ? (ld2) view : null);
+                return Boolean.TRUE;
             default:
-                ov1Var.i9(tL_attachMenuBot, tL_error, user);
-                break;
+                return im8.d((View) obj, (String) obj3, (String) obj2, null, null);
         }
-    }
-
-    public /* synthetic */ fp1(ov1 ov1Var, TLRPC.TL_error tL_error, TLRPC.TL_attachMenuBot tL_attachMenuBot, TLRPC.User user) {
-        this.b = ov1Var;
-        this.d = tL_error;
-        this.c = tL_attachMenuBot;
-        this.e = user;
     }
 }

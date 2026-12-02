@@ -1,33 +1,25 @@
 // default package
 
-/* compiled from: r8-map-id-f62e236920763c998eb624a0ee24bec0d616b5d14d253ce5ce80e1d3a8d76c43 */
-/* loaded from: classes.dex */
-public final class wd3 extends u64 {
-    public static final wd3 d;
-    public xy2 c;
+/* compiled from: r8-map-id-a1fbd2bd6d1f506293aad2a8b3024b9d8b92e90e827b38a0958e3a1a37fff2c9 */
+/* loaded from: classes2.dex */
+public final class wd3 {
+    public pd9 a;
+    public pd9 b;
+    public final int c;
+    public final int d;
+    public final int e;
+    public final int f;
 
-    static {
-        int i = dpb.c;
-        int i2 = dpb.d;
-        long j = dpb.e;
-        String str = dpb.a;
-        wd3 wd3Var = new wd3();
-        wd3Var.c = new xy2(i, j, str, i2);
-        d = wd3Var;
+    public wd3(pd9 pd9Var, pd9 pd9Var2, int i, int i2, int i3, int i4) {
+        this.a = pd9Var;
+        this.b = pd9Var2;
+        this.c = i;
+        this.d = i2;
+        this.e = i3;
+        this.f = i4;
     }
 
-    @Override // ty2
-    public final void c(qy2 qy2Var, Runnable runnable) {
-        this.c.b(runnable, false);
-    }
-
-    @Override // java.io.Closeable, java.lang.AutoCloseable
-    public final void close() {
-        throw new UnsupportedOperationException("Dispatchers.Default cannot be closed");
-    }
-
-    @Override // ty2
     public final String toString() {
-        return "Dispatchers.Default";
+        return "ChangeInfo{oldHolder=" + this.a + ", newHolder=" + this.b + ", fromX=" + this.c + ", fromY=" + this.d + ", toX=" + this.e + ", toY=" + this.f + '}';
     }
 }

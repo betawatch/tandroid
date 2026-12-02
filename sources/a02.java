@@ -1,62 +1,45 @@
 // default package
 
-import android.content.Context;
-import android.view.View;
-import org.telegram.tgnet.TLObject;
+import org.telegram.ui.Components.l;
 
-/* compiled from: r8-map-id-f62e236920763c998eb624a0ee24bec0d616b5d14d253ce5ce80e1d3a8d76c43 */
+/* compiled from: r8-map-id-a1fbd2bd6d1f506293aad2a8b3024b9d8b92e90e827b38a0958e3a1a37fff2c9 */
 /* loaded from: classes2.dex */
-public final class a02 extends tc0 {
-    public final /* synthetic */ byte e;
+public final /* synthetic */ class a02 implements Runnable {
+    public final /* synthetic */ byte a;
+    public final /* synthetic */ l b;
+    public final /* synthetic */ e02 c;
 
-    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
-    public /* synthetic */ a02(byte b, Context context, boolean z) {
-        super(context, z);
-        this.e = b;
+    public /* synthetic */ a02(l lVar, e02 e02Var, byte b) {
+        this.a = b;
+        this.b = lVar;
+        this.c = e02Var;
     }
 
-    @Override // android.view.View
-    public final void invalidate() {
-        switch (this.e) {
-            case 1:
-                if (!sl5.c) {
-                    super.invalidate();
-                    break;
-                } else {
-                    sl5.b.add(this);
-                    break;
-                }
-            default:
-                super.invalidate();
-                break;
-        }
-    }
-
-    @Override // tc0, android.view.View
-    public final void onMeasure(int i, int i2) {
-        switch (this.e) {
+    @Override // java.lang.Runnable
+    public final void run() {
+        byte b = this.a;
+        e02 e02Var = this.c;
+        l lVar = this.b;
+        switch (b) {
             case 0:
-                super.onMeasure(View.MeasureSpec.makeMeasureSpec(gl.M(this.a.n == 0 ? 0 : pp1.h(r4, 1, 20, 24)), TLObject.FLAG_30), i2);
+                lVar.removeView(e02Var);
                 break;
-            default:
-                super.onMeasure(i, i2);
-                break;
-        }
-    }
-
-    @Override // android.view.View
-    public final void invalidate(int i, int i2, int i3, int i4) {
-        switch (this.e) {
             case 1:
-                if (sl5.c) {
-                    sl5.b.add(this);
-                    break;
-                } else {
-                    super.invalidate(i, i2, i3, i4);
+                lVar.removeView(e02Var);
+                break;
+            case 2:
+                lVar.removeView(e02Var);
+                if (lVar.a == e02Var) {
+                    lVar.a = null;
                     break;
                 }
+                break;
             default:
-                super.invalidate(i, i2, i3, i4);
+                lVar.removeView(e02Var);
+                if (lVar.b == e02Var) {
+                    lVar.b = null;
+                    break;
+                }
                 break;
         }
     }

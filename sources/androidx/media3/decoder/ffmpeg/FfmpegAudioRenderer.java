@@ -8,22 +8,22 @@ import android.os.Trace;
 import androidx.media3.decoder.SimpleDecoderOutputBuffer;
 import org.telegram.tgnet.TLObject;
 
-/* compiled from: r8-map-id-f62e236920763c998eb624a0ee24bec0d616b5d14d253ce5ce80e1d3a8d76c43 */
+/* compiled from: r8-map-id-a1fbd2bd6d1f506293aad2a8b3024b9d8b92e90e827b38a0958e3a1a37fff2c9 */
 /* loaded from: classes.dex */
-public final class FfmpegAudioRenderer extends fh0 implements mp6, sa3 {
-    public final ni2 K;
-    public final h40 L;
-    public final ya3 M;
-    public va3 N;
-    public jq4 O;
+public final class FfmpegAudioRenderer extends sh0 implements gq6, lb3 {
+    public final aj2 K;
+    public final u40 L;
+    public final rb3 M;
+    public ob3 N;
+    public dr4 O;
     public int P;
     public int Q;
     public boolean R;
     public FfmpegAudioDecoder S;
-    public ya3 T;
+    public rb3 T;
     public SimpleDecoderOutputBuffer U;
-    public qs3 V;
-    public qs3 W;
+    public kt3 V;
+    public kt3 W;
     public byte X;
     public boolean Y;
     public boolean Z;
@@ -42,14 +42,14 @@ public final class FfmpegAudioRenderer extends fh0 implements mp6, sa3 {
     public long m0;
     public long n0;
     public boolean o0;
-    public c84 p0;
-    public r40 q0;
+    public x84 p0;
+    public e50 q0;
 
-    public FfmpegAudioRenderer(Handler handler, y30 y30Var, h40 h40Var) {
+    public FfmpegAudioRenderer(Handler handler, l40 l40Var, u40 u40Var) {
         super(1);
-        this.K = new ni2(handler, y30Var);
-        this.L = h40Var;
-        this.M = new ya3(0, 0);
+        this.K = new aj2(handler, l40Var);
+        this.L = u40Var;
+        this.M = new rb3(0, 0);
         this.X = (byte) 0;
         this.Z = true;
         Q(-9223372036854775807L);
@@ -61,39 +61,39 @@ public final class FfmpegAudioRenderer extends fh0 implements mp6, sa3 {
         this.o0 = false;
     }
 
-    @Override // fh0
+    @Override // sh0
     public final void B(long j, long j2) {
         if (this.d0) {
             try {
-                ((pb3) this.L).t();
+                ((ic3) this.L).t();
                 this.m0 = this.l0;
                 return;
-            } catch (g40 e) {
+            } catch (t40 e) {
                 throw e(e, e.c, e.b, 5002);
             }
         }
         byte b = 0;
         if (this.O == null) {
-            jl4 jl4Var = this.c;
-            jl4Var.g();
+            em4 em4Var = this.c;
+            em4Var.i();
             this.M.clear();
-            int A = A(jl4Var, this.M, 2);
+            int A = A(em4Var, this.M, 2);
             if (A != -5) {
                 if (A == -4) {
-                    y1f.p(this.M.isEndOfStream());
+                    w2f.p(this.M.isEndOfStream());
                     this.c0 = true;
                     try {
                         this.d0 = true;
-                        ((pb3) this.L).t();
+                        ((ic3) this.L).t();
                         this.m0 = this.l0;
                         return;
-                    } catch (g40 e2) {
+                    } catch (t40 e2) {
                         throw e(e2, null, false, 5002);
                     }
                 }
                 return;
             }
-            O(jl4Var);
+            O(em4Var);
         }
         N();
         if (this.S != null) {
@@ -106,51 +106,51 @@ public final class FfmpegAudioRenderer extends fh0 implements mp6, sa3 {
                 Trace.endSection();
                 synchronized (this.N) {
                 }
-            } catch (c40 e3) {
+            } catch (p40 e3) {
                 throw e(e3, e3.a, false, 5001);
-            } catch (d40 e4) {
-                throw e(e4, e4.b, e4.a, 5001);
-            } catch (g40 e5) {
-                throw e(e5, e5.c, e5.b, 5002);
-            } catch (wa3 e6) {
-                bld.d("DecoderAudioRenderer", "Audio codec error", e6);
-                ni2 ni2Var = this.K;
-                Handler handler = (Handler) ni2Var.b;
+            } catch (pb3 e4) {
+                bmd.d("DecoderAudioRenderer", "Audio codec error", e4);
+                aj2 aj2Var = this.K;
+                Handler handler = (Handler) aj2Var.b;
                 if (handler != null) {
-                    handler.post(new t30(ni2Var, e6, b));
+                    handler.post(new g40(aj2Var, e4, b));
                 }
-                throw e(e6, this.O, false, 4003);
+                throw e(e4, this.O, false, 4003);
+            } catch (q40 e5) {
+                throw e(e5, e5.b, e5.a, 5001);
+            } catch (t40 e6) {
+                throw e(e6, e6.c, e6.b, 5002);
             }
         }
     }
 
     /* JADX WARN: Code restructure failed: missing block: B:19:0x0042, code lost:
     
-        if (((pb3) r6).j(mhc.G(4, r2, r1)) != 0) goto L15;
+        if (((ic3) r6).j(hic.G(4, r2, r1)) != 0) goto L15;
      */
-    @Override // fh0
+    @Override // sh0
     /*
         Code decompiled incorrectly, please refer to instructions dump.
     */
-    public final int G(jq4 jq4Var) {
+    public final int G(dr4 dr4Var) {
         int i;
-        String str = jq4Var.t;
-        int i2 = jq4Var.P;
-        int i3 = jq4Var.N;
-        if (!pj7.i(str)) {
-            return rw6.a(0, 0, 0, 0);
+        String str = dr4Var.t;
+        int i2 = dr4Var.P;
+        int i3 = dr4Var.N;
+        if (!jk7.i(str)) {
+            return ny6.a(0, 0, 0, 0);
         }
-        String str2 = jq4Var.t;
+        String str2 = dr4Var.t;
         str2.getClass();
         String str3 = FfmpegLibrary.a;
-        if (pj7.i(str2)) {
+        if (jk7.i(str2)) {
             if (FfmpegLibrary.d(str2)) {
-                jq4 G = mhc.G(2, i3, i2);
-                h40 h40Var = this.L;
+                dr4 G = hic.G(2, i3, i2);
+                u40 u40Var = this.L;
                 i = 4;
-                if (((pb3) h40Var).j(G) == 0) {
+                if (((ic3) u40Var).j(G) == 0) {
                 }
-                if (jq4Var.X != 0) {
+                if (dr4Var.X != 0) {
                     i = 2;
                 }
             }
@@ -158,29 +158,29 @@ public final class FfmpegAudioRenderer extends fh0 implements mp6, sa3 {
         } else {
             i = 0;
         }
-        return i <= 2 ? rw6.a(i, 0, 0, 0) : i | or7.x2;
+        return i <= 2 ? ny6.a(i, 0, 0, 0) : i | es7.x2;
     }
 
-    @Override // fh0
+    @Override // sh0
     public final int H() {
         return 8;
     }
 
-    public final ta3 K(jq4 jq4Var) {
+    public final mb3 K(dr4 dr4Var) {
         Trace.beginSection("createFfmpegAudioDecoder");
-        int i = jq4Var.u;
-        int i2 = jq4Var.P;
-        int i3 = jq4Var.N;
+        int i = dr4Var.u;
+        int i2 = dr4Var.P;
+        int i3 = dr4Var.N;
         if (i == -1) {
             i = 5760;
         }
-        jq4 G = mhc.G(2, i3, i2);
-        h40 h40Var = this.L;
+        dr4 G = hic.G(2, i3, i2);
+        u40 u40Var = this.L;
         boolean z = true;
-        if (((pb3) h40Var).j(G) != 0) {
-            z = ((pb3) h40Var).j(mhc.G(4, i3, i2)) != 2 ? false : true ^ "audio/ac3".equals(jq4Var.t);
+        if (((ic3) u40Var).j(G) != 0) {
+            z = ((ic3) u40Var).j(hic.G(4, i3, i2)) != 2 ? false : true ^ "audio/ac3".equals(dr4Var.t);
         }
-        FfmpegAudioDecoder ffmpegAudioDecoder = new FfmpegAudioDecoder(i, jq4Var, z);
+        FfmpegAudioDecoder ffmpegAudioDecoder = new FfmpegAudioDecoder(i, dr4Var, z);
         Trace.endSection();
         return ffmpegAudioDecoder;
     }
@@ -195,11 +195,11 @@ public final class FfmpegAudioRenderer extends fh0 implements mp6, sa3 {
             int i = simpleDecoderOutputBuffer.skippedOutputBufferCount;
             if (i > 0) {
                 this.N.f += i;
-                ((pb3) this.L).G = true;
+                ((ic3) this.L).G = true;
             }
             if (simpleDecoderOutputBuffer.isFirstSample()) {
                 long[] jArr = this.f0;
-                ((pb3) this.L).G = true;
+                ((ic3) this.L).G = true;
                 if (this.g0 != 0) {
                     Q(jArr[0]);
                     int i2 = this.g0 - 1;
@@ -219,10 +219,10 @@ public final class FfmpegAudioRenderer extends fh0 implements mp6, sa3 {
             this.U = null;
             try {
                 this.d0 = true;
-                ((pb3) this.L).t();
+                ((ic3) this.L).t();
                 this.m0 = this.l0;
                 return false;
-            } catch (g40 e) {
+            } catch (t40 e) {
                 throw e(e, e.c, e.b, 5002);
             }
         }
@@ -230,35 +230,35 @@ public final class FfmpegAudioRenderer extends fh0 implements mp6, sa3 {
         if (this.Z) {
             FfmpegAudioDecoder ffmpegAudioDecoder = this.S;
             ffmpegAudioDecoder.getClass();
-            iq4 iq4Var = new iq4();
-            iq4Var.s = pj7.n("audio/raw");
-            iq4Var.M = ffmpegAudioDecoder.x;
-            iq4Var.O = ffmpegAudioDecoder.y;
-            iq4Var.P = ffmpegAudioDecoder.t;
-            iq4 a = new jq4(iq4Var).a();
+            cr4 cr4Var = new cr4();
+            cr4Var.s = jk7.n("audio/raw");
+            cr4Var.M = ffmpegAudioDecoder.x;
+            cr4Var.O = ffmpegAudioDecoder.y;
+            cr4Var.P = ffmpegAudioDecoder.t;
+            cr4 a = new dr4(cr4Var).a();
             a.Q = this.P;
             a.R = this.Q;
-            jq4 jq4Var = this.O;
-            a.l = jq4Var.m;
-            a.a = jq4Var.a;
-            a.b = jq4Var.b;
-            a.c = or5.q(jq4Var.c);
-            jq4 jq4Var2 = this.O;
-            a.d = jq4Var2.d;
-            a.e = jq4Var2.e;
-            a.f = jq4Var2.f;
-            jq4 jq4Var3 = new jq4(a);
-            h40 h40Var = this.L;
-            sda sdaVar = new sda(jq4Var3);
-            sdaVar.b = null;
-            sdaVar.c = this.G;
-            sdaVar.d = this.H;
-            ((pb3) h40Var).c(sdaVar.h());
+            dr4 dr4Var = this.O;
+            a.l = dr4Var.m;
+            a.a = dr4Var.a;
+            a.b = dr4Var.b;
+            a.c = js5.q(dr4Var.c);
+            dr4 dr4Var2 = this.O;
+            a.d = dr4Var2.d;
+            a.e = dr4Var2.e;
+            a.f = dr4Var2.f;
+            dr4 dr4Var3 = new dr4(a);
+            u40 u40Var = this.L;
+            hea heaVar = new hea(dr4Var3);
+            heaVar.b = null;
+            heaVar.c = this.G;
+            heaVar.d = this.H;
+            ((ic3) u40Var).c(heaVar.h());
             this.Z = false;
         }
-        h40 h40Var2 = this.L;
+        u40 u40Var2 = this.L;
         SimpleDecoderOutputBuffer simpleDecoderOutputBuffer2 = this.U;
-        if (!((pb3) h40Var2).m(simpleDecoderOutputBuffer2.timeUs, 1, simpleDecoderOutputBuffer2.b)) {
+        if (!((ic3) u40Var2).m(simpleDecoderOutputBuffer2.timeUs, 1, simpleDecoderOutputBuffer2.b)) {
             this.m0 = this.U.timeUs;
             return false;
         }
@@ -278,26 +278,26 @@ public final class FfmpegAudioRenderer extends fh0 implements mp6, sa3 {
     public final boolean M() {
         FfmpegAudioDecoder ffmpegAudioDecoder = this.S;
         if (ffmpegAudioDecoder != null && this.X != 2 && !this.c0) {
-            ya3 ya3Var = this.T;
-            if (ya3Var == null) {
-                ya3Var = (ya3) ffmpegAudioDecoder.d();
-                this.T = ya3Var;
+            rb3 rb3Var = this.T;
+            if (rb3Var == null) {
+                rb3Var = (rb3) ffmpegAudioDecoder.d();
+                this.T = rb3Var;
             }
             if (this.X == 1) {
-                ya3Var.setFlags(4);
+                rb3Var.setFlags(4);
                 FfmpegAudioDecoder ffmpegAudioDecoder2 = this.S;
-                ya3 ya3Var2 = this.T;
+                rb3 rb3Var2 = this.T;
                 ffmpegAudioDecoder2.getClass();
-                ffmpegAudioDecoder2.e(ya3Var2);
+                ffmpegAudioDecoder2.e(rb3Var2);
                 this.T = null;
                 this.X = (byte) 2;
                 return false;
             }
-            jl4 jl4Var = this.c;
-            jl4Var.g();
-            int A = A(jl4Var, this.T, 0);
+            em4 em4Var = this.c;
+            em4Var.i();
+            int A = A(em4Var, this.T, 0);
             if (A == -5) {
-                O(jl4Var);
+                O(em4Var);
                 return true;
             }
             if (A == -4) {
@@ -305,9 +305,9 @@ public final class FfmpegAudioRenderer extends fh0 implements mp6, sa3 {
                     this.c0 = true;
                     this.l0 = this.k0;
                     FfmpegAudioDecoder ffmpegAudioDecoder3 = this.S;
-                    ya3 ya3Var3 = this.T;
+                    rb3 rb3Var3 = this.T;
                     ffmpegAudioDecoder3.getClass();
-                    ffmpegAudioDecoder3.e(ya3Var3);
+                    ffmpegAudioDecoder3.e(rb3Var3);
                     this.T = null;
                     return false;
                 }
@@ -319,19 +319,19 @@ public final class FfmpegAudioRenderer extends fh0 implements mp6, sa3 {
                 if (m() || this.T.isLastSample()) {
                     this.l0 = this.k0;
                 }
-                this.T.c();
-                ya3 ya3Var4 = this.T;
-                ya3Var4.a = this.O;
+                this.T.e();
+                rb3 rb3Var4 = this.T;
+                rb3Var4.a = this.O;
                 FfmpegAudioDecoder ffmpegAudioDecoder4 = this.S;
                 ffmpegAudioDecoder4.getClass();
-                ffmpegAudioDecoder4.e(ya3Var4);
+                ffmpegAudioDecoder4.e(rb3Var4);
                 this.Y = true;
                 this.N.c++;
                 this.T = null;
                 return true;
             }
             if (A != -3) {
-                rmb.c();
+                knb.c();
                 return false;
             }
             if (m()) {
@@ -343,72 +343,72 @@ public final class FfmpegAudioRenderer extends fh0 implements mp6, sa3 {
     }
 
     public final void N() {
-        ni2 ni2Var = this.K;
+        aj2 aj2Var = this.K;
         if (this.S == null) {
-            qs3 qs3Var = this.W;
-            et2.C(this.V, qs3Var);
-            this.V = qs3Var;
-            if (qs3Var != null && qs3Var.h() == null && this.V.g() == null) {
+            kt3 kt3Var = this.W;
+            wt2.C(this.V, kt3Var);
+            this.V = kt3Var;
+            if (kt3Var != null && kt3Var.h() == null && this.V.g() == null) {
                 return;
             }
             byte b = 0;
             try {
                 if (this.q0 == null) {
-                    this.q0 = new r40(new Handler(Looper.myLooper()), (byte) 0);
+                    this.q0 = new e50(new Handler(Looper.myLooper()), (byte) 0);
                 }
                 long elapsedRealtime = SystemClock.elapsedRealtime();
                 Trace.beginSection("createAudioDecoder");
-                ta3 K = K(this.O);
+                mb3 K = K(this.O);
                 this.S = (FfmpegAudioDecoder) K;
-                ((yqa) K).a(this.x);
+                ((ora) K).a(this.x);
                 this.S.p(this, this.q0);
                 Trace.endSection();
                 long elapsedRealtime2 = SystemClock.elapsedRealtime();
                 String name = this.S.getName();
                 long j = elapsedRealtime2 - elapsedRealtime;
-                Handler handler = (Handler) ni2Var.b;
+                Handler handler = (Handler) aj2Var.b;
                 if (handler != null) {
-                    handler.post(new x30((Object) ni2Var, (Object) name, elapsedRealtime2, j, (byte) 0));
+                    handler.post(new k40((Object) aj2Var, (Object) name, elapsedRealtime2, j, (byte) 0));
                 }
                 this.N.a++;
             } catch (OutOfMemoryError e) {
                 throw e(e, this.O, false, 4001);
-            } catch (wa3 e2) {
-                bld.d("DecoderAudioRenderer", "Audio codec error", e2);
-                Handler handler2 = (Handler) ni2Var.b;
+            } catch (pb3 e2) {
+                bmd.d("DecoderAudioRenderer", "Audio codec error", e2);
+                Handler handler2 = (Handler) aj2Var.b;
                 if (handler2 != null) {
-                    handler2.post(new t30(ni2Var, e2, b));
+                    handler2.post(new g40(aj2Var, e2, b));
                 }
                 throw e(e2, this.O, false, 4001);
             }
         }
     }
 
-    public final void O(jl4 jl4Var) {
-        jq4 jq4Var = (jq4) jl4Var.c;
-        jq4Var.getClass();
-        qs3 qs3Var = (qs3) jl4Var.b;
-        et2.C(this.W, qs3Var);
-        this.W = qs3Var;
-        jq4 jq4Var2 = this.O;
-        this.O = jq4Var;
-        this.P = jq4Var.R;
-        this.Q = jq4Var.S;
+    public final void O(em4 em4Var) {
+        dr4 dr4Var = (dr4) em4Var.c;
+        dr4Var.getClass();
+        kt3 kt3Var = (kt3) em4Var.b;
+        wt2.C(this.W, kt3Var);
+        this.W = kt3Var;
+        dr4 dr4Var2 = this.O;
+        this.O = dr4Var;
+        this.P = dr4Var.R;
+        this.Q = dr4Var.S;
         FfmpegAudioDecoder ffmpegAudioDecoder = this.S;
         byte b = 13;
-        ni2 ni2Var = this.K;
+        aj2 aj2Var = this.K;
         if (ffmpegAudioDecoder == null) {
             N();
-            jq4 jq4Var3 = this.O;
-            Handler handler = (Handler) ni2Var.b;
+            dr4 dr4Var3 = this.O;
+            Handler handler = (Handler) aj2Var.b;
             if (handler != null) {
-                handler.post(new gv6(ni2Var, jq4Var3, (Object) null, b));
+                handler.post(new aw6(aj2Var, dr4Var3, (Object) null, b));
                 return;
             }
             return;
         }
-        cb3 cb3Var = qs3Var != this.V ? new cb3(ffmpegAudioDecoder.getName(), jq4Var2, jq4Var, 0, 128) : new cb3(ffmpegAudioDecoder.getName(), jq4Var2, jq4Var, 0, 1);
-        if (cb3Var.d == 0) {
+        vb3 vb3Var = kt3Var != this.V ? new vb3(ffmpegAudioDecoder.getName(), dr4Var2, dr4Var, 0, 128) : new vb3(ffmpegAudioDecoder.getName(), dr4Var2, dr4Var, 0, 1);
+        if (vb3Var.d == 0) {
             if (this.Y) {
                 this.X = (byte) 1;
             } else {
@@ -417,10 +417,10 @@ public final class FfmpegAudioRenderer extends fh0 implements mp6, sa3 {
                 this.Z = true;
             }
         }
-        jq4 jq4Var4 = this.O;
-        Handler handler2 = (Handler) ni2Var.b;
+        dr4 dr4Var4 = this.O;
+        Handler handler2 = (Handler) aj2Var.b;
         if (handler2 != null) {
-            handler2.post(new gv6(ni2Var, jq4Var4, cb3Var, b));
+            handler2.post(new aw6(aj2Var, dr4Var4, vb3Var, b));
         }
     }
 
@@ -437,27 +437,27 @@ public final class FfmpegAudioRenderer extends fh0 implements mp6, sa3 {
             this.N.b++;
             ffmpegAudioDecoder.release();
             String name = this.S.getName();
-            ni2 ni2Var = this.K;
-            Handler handler = (Handler) ni2Var.b;
+            aj2 aj2Var = this.K;
+            Handler handler = (Handler) aj2Var.b;
             if (handler != null) {
-                handler.post(new j30(ni2Var, name, b));
+                handler.post(new w30(aj2Var, name, b));
             }
             this.S = null;
         }
-        et2.C(this.V, null);
+        wt2.C(this.V, null);
         this.V = null;
     }
 
     public final void Q(long j) {
         this.e0 = j;
         if (j != -9223372036854775807L) {
-            ((pb3) this.L).J = j;
+            ((ic3) this.L).J = j;
         }
     }
 
     public final void R() {
         n();
-        long h = ((pb3) this.L).h();
+        long h = ((ic3) this.L).h();
         if (h != Long.MIN_VALUE) {
             if (!this.b0) {
                 h = Math.max(this.a0, h);
@@ -467,37 +467,37 @@ public final class FfmpegAudioRenderer extends fh0 implements mp6, sa3 {
         }
     }
 
-    @Override // sa3
+    @Override // lb3
     public final void a() {
-        c84 c84Var = this.p0;
-        if (c84Var != null) {
-            c84Var.a();
+        x84 x84Var = this.p0;
+        if (x84Var != null) {
+            x84Var.a();
         }
     }
 
-    @Override // sa3
+    @Override // lb3
     public final void b() {
-        c84 c84Var = this.p0;
-        if (c84Var != null) {
-            c84Var.a();
+        x84 x84Var = this.p0;
+        if (x84Var != null) {
+            x84Var.a();
         }
     }
 
-    @Override // mp6
-    public final void c(ek8 ek8Var) {
-        ((pb3) this.L).C(ek8Var);
+    @Override // gq6
+    public final void c(uk8 uk8Var) {
+        ((ic3) this.L).C(uk8Var);
     }
 
-    @Override // fh0, bl8
+    @Override // sh0, rl8
     public final void d(int i, Object obj) {
-        h40 h40Var = this.L;
+        u40 u40Var = this.L;
         if (i == 2) {
             float floatValue = ((Float) obj).floatValue();
-            pb3 pb3Var = (pb3) h40Var;
-            if (pb3Var.K != floatValue) {
-                pb3Var.K = floatValue;
-                if (pb3Var.p()) {
-                    pb3Var.t.a.setVolume(pb3Var.K);
+            ic3 ic3Var = (ic3) u40Var;
+            if (ic3Var.K != floatValue) {
+                ic3Var.K = floatValue;
+                if (ic3Var.p()) {
+                    ic3Var.t.a.setVolume(ic3Var.K);
                     return;
                 }
                 return;
@@ -505,79 +505,79 @@ public final class FfmpegAudioRenderer extends fh0 implements mp6, sa3 {
             return;
         }
         if (i == 3) {
-            a00 a00Var = (a00) obj;
-            pb3 pb3Var2 = (pb3) h40Var;
-            if (pb3Var2.u.equals(a00Var)) {
+            n00 n00Var = (n00) obj;
+            ic3 ic3Var2 = (ic3) u40Var;
+            if (ic3Var2.u.equals(n00Var)) {
                 return;
             }
-            pb3Var2.u = a00Var;
-            if (pb3Var2.Y) {
+            ic3Var2.u = n00Var;
+            if (ic3Var2.Y) {
                 return;
             }
-            pb3Var2.v();
+            ic3Var2.v();
             return;
         }
         if (i == 6) {
-            ((pb3) h40Var).A((fb0) obj);
+            ((ic3) u40Var).A((sb0) obj);
             return;
         }
         if (i == 19) {
             obj.getClass();
             int intValue = ((Integer) obj).intValue();
-            pb3 pb3Var3 = (pb3) h40Var;
-            pb3Var3.getClass();
+            ic3 ic3Var3 = (ic3) u40Var;
+            ic3Var3.getClass();
             if (intValue == 0 || intValue == -1) {
                 intValue = -1;
             }
-            if (pb3Var3.X != intValue) {
-                pb3Var3.X = intValue;
-                pb3Var3.v();
+            if (ic3Var3.X != intValue) {
+                ic3Var3.X = intValue;
+                ic3Var3.v();
                 return;
             }
             return;
         }
         if (i == 20) {
             obj.getClass();
-            ((pb3) h40Var).y((d10) obj);
+            ((ic3) u40Var).y((q10) obj);
             return;
         }
         switch (i) {
             case 9:
-                pb3 pb3Var4 = (pb3) h40Var;
-                pb3Var4.y = ((Boolean) obj).booleanValue();
-                ob3 ob3Var = new ob3(pb3Var4.E() ? ek8.d : pb3Var4.x, -9223372036854775807L, -9223372036854775807L);
-                if (!pb3Var4.p()) {
-                    pb3Var4.w = ob3Var;
+                ic3 ic3Var4 = (ic3) u40Var;
+                ic3Var4.y = ((Boolean) obj).booleanValue();
+                hc3 hc3Var = new hc3(ic3Var4.E() ? uk8.d : ic3Var4.x, -9223372036854775807L, -9223372036854775807L);
+                if (!ic3Var4.p()) {
+                    ic3Var4.w = hc3Var;
                     break;
                 } else {
-                    pb3Var4.v = ob3Var;
+                    ic3Var4.v = hc3Var;
                     break;
                 }
             case 10:
-                ((pb3) h40Var).z(((Integer) obj).intValue());
+                ((ic3) u40Var).z(((Integer) obj).intValue());
                 break;
             case 11:
-                this.p0 = (c84) obj;
+                this.p0 = (x84) obj;
                 break;
             case 12:
                 AudioDeviceInfo audioDeviceInfo = (AudioDeviceInfo) obj;
-                pb3 pb3Var5 = (pb3) h40Var;
-                pb3Var5.W = audioDeviceInfo;
-                u40 u40Var = pb3Var5.t;
-                if (u40Var != null) {
-                    u40Var.a.setPreferredDevice(audioDeviceInfo);
+                ic3 ic3Var5 = (ic3) u40Var;
+                ic3Var5.W = audioDeviceInfo;
+                h50 h50Var = ic3Var5.t;
+                if (h50Var != null) {
+                    h50Var.a.setPreferredDevice(audioDeviceInfo);
                     break;
                 }
                 break;
         }
     }
 
-    @Override // fh0
+    @Override // sh0
     public final long g(long j, long j2) {
-        pb3 pb3Var = (pb3) this.L;
-        boolean z = pb3Var.n() && this.m0 != -9223372036854775807L;
+        ic3 ic3Var = (ic3) this.L;
+        boolean z = ic3Var.n() && this.m0 != -9223372036854775807L;
         if (this.j0) {
-            long g = pb3Var.g();
+            long g = ic3Var.g();
             if (this.i0 && z && g != -9223372036854775807L) {
                 return Math.max(10000L, (long) ((Math.min(g, this.m0 - j) / (i() != null ? i().a : 1.0f)) / 2.0f));
             }
@@ -587,12 +587,12 @@ public final class FfmpegAudioRenderer extends fh0 implements mp6, sa3 {
         return 10000L;
     }
 
-    @Override // mp6
-    public final ek8 i() {
-        return ((pb3) this.L).x;
+    @Override // gq6
+    public final uk8 i() {
+        return ((ic3) this.L).x;
     }
 
-    @Override // mp6
+    @Override // gq6
     public final long j() {
         if (this.n == 2) {
             R();
@@ -600,33 +600,33 @@ public final class FfmpegAudioRenderer extends fh0 implements mp6, sa3 {
         return this.a0;
     }
 
-    @Override // mp6
+    @Override // gq6
     public final boolean k() {
         boolean z = this.h0;
         this.h0 = false;
         return z;
     }
 
-    @Override // fh0
+    @Override // sh0
     public final String l() {
         return "FfmpegAudioRenderer";
     }
 
-    @Override // fh0
+    @Override // sh0
     public final boolean n() {
         if (!this.d0) {
             return false;
         }
-        pb3 pb3Var = (pb3) this.L;
-        if (pb3Var.p()) {
-            return pb3Var.O && !pb3Var.n();
+        ic3 ic3Var = (ic3) this.L;
+        if (ic3Var.p()) {
+            return ic3Var.O && !ic3Var.n();
         }
         return true;
     }
 
-    @Override // fh0
+    @Override // sh0
     public final boolean o() {
-        if (((pb3) this.L).n()) {
+        if (((ic3) this.L).n()) {
             this.n0 = -9223372036854775807L;
             this.o0 = true;
             return true;
@@ -644,9 +644,9 @@ public final class FfmpegAudioRenderer extends fh0 implements mp6, sa3 {
         return true;
     }
 
-    @Override // fh0
+    @Override // sh0
     public final void q() {
-        ni2 ni2Var = this.K;
+        aj2 aj2Var = this.K;
         this.O = null;
         this.Z = true;
         Q(-9223372036854775807L);
@@ -654,56 +654,56 @@ public final class FfmpegAudioRenderer extends fh0 implements mp6, sa3 {
         this.i0 = false;
         this.m0 = -9223372036854775807L;
         try {
-            et2.C(this.W, null);
+            wt2.C(this.W, null);
             this.W = null;
             P();
-            ((pb3) this.L).w();
+            ((ic3) this.L).w();
         } finally {
-            ni2Var.k(this.N);
+            aj2Var.t(this.N);
         }
     }
 
-    @Override // fh0
+    @Override // sh0
     public final void r(boolean z, boolean z2) {
-        va3 va3Var = new va3();
-        this.N = va3Var;
-        ni2 ni2Var = this.K;
-        Handler handler = (Handler) ni2Var.b;
+        ob3 ob3Var = new ob3();
+        this.N = ob3Var;
+        aj2 aj2Var = this.K;
+        Handler handler = (Handler) aj2Var.b;
         byte b = 1;
         if (handler != null) {
-            handler.post(new u30(ni2Var, va3Var, b));
+            handler.post(new h40(aj2Var, ob3Var, b));
         }
-        kf9 kf9Var = this.d;
-        kf9Var.getClass();
-        boolean z3 = kf9Var.b;
-        h40 h40Var = this.L;
+        ag9 ag9Var = this.d;
+        ag9Var.getClass();
+        boolean z3 = ag9Var.b;
+        u40 u40Var = this.L;
         if (z3) {
-            pb3 pb3Var = (pb3) h40Var;
-            y1f.p(pb3Var.S);
-            if (!pb3Var.Y) {
-                pb3Var.Y = true;
-                pb3Var.v();
+            ic3 ic3Var = (ic3) u40Var;
+            w2f.p(ic3Var.S);
+            if (!ic3Var.Y) {
+                ic3Var.Y = true;
+                ic3Var.v();
             }
         } else {
-            pb3 pb3Var2 = (pb3) h40Var;
-            if (pb3Var2.Y) {
-                pb3Var2.Y = false;
-                pb3Var2.v();
+            ic3 ic3Var2 = (ic3) u40Var;
+            if (ic3Var2.Y) {
+                ic3Var2.Y = false;
+                ic3Var2.v();
             }
         }
-        yk8 yk8Var = this.f;
-        yk8Var.getClass();
-        pb3 pb3Var3 = (pb3) h40Var;
-        pb3Var3.m = yk8Var;
-        ylb ylbVar = this.h;
-        ylbVar.getClass();
-        ((w40) pb3Var3.r).f = ylbVar;
-        pb3Var3.n = new xl6(this, (byte) 24);
+        ol8 ol8Var = this.f;
+        ol8Var.getClass();
+        ic3 ic3Var3 = (ic3) u40Var;
+        ic3Var3.m = ol8Var;
+        rmb rmbVar = this.h;
+        rmbVar.getClass();
+        ((j50) ic3Var3.r).f = rmbVar;
+        ic3Var3.n = new if9(this, (byte) 24);
     }
 
-    @Override // fh0
+    @Override // sh0
     public final void s(long j, boolean z, boolean z2) {
-        ((pb3) this.L).f();
+        ((ic3) this.L).f();
         this.a0 = j;
         this.m0 = -9223372036854775807L;
         this.n0 = -9223372036854775807L;
@@ -733,24 +733,24 @@ public final class FfmpegAudioRenderer extends fh0 implements mp6, sa3 {
         }
     }
 
-    @Override // fh0
+    @Override // sh0
     public final void w() {
-        ((pb3) this.L).r();
+        ((ic3) this.L).r();
         this.j0 = true;
     }
 
-    @Override // fh0
+    @Override // sh0
     public final void x() {
         R();
-        ((pb3) this.L).q();
+        ((ic3) this.L).q();
         this.j0 = false;
         this.i0 = false;
         this.n0 = -9223372036854775807L;
         this.o0 = false;
     }
 
-    @Override // fh0
-    public final void y(jq4[] jq4VarArr, long j, long j2, y27 y27Var) {
+    @Override // sh0
+    public final void y(dr4[] dr4VarArr, long j, long j2, s37 s37Var) {
         this.R = false;
         if (this.e0 == -9223372036854775807L) {
             Q(j2);
@@ -759,15 +759,15 @@ public final class FfmpegAudioRenderer extends fh0 implements mp6, sa3 {
         int i = this.g0;
         long[] jArr = this.f0;
         if (i == jArr.length) {
-            bld.f("DecoderAudioRenderer", "Too many stream changes, so dropping offset: " + jArr[this.g0 - 1]);
+            bmd.f("DecoderAudioRenderer", "Too many stream changes, so dropping offset: " + jArr[this.g0 - 1]);
         } else {
             this.g0 = i + 1;
         }
         jArr[this.g0 - 1] = j2;
     }
 
-    @Override // fh0
-    public final mp6 h() {
+    @Override // sh0
+    public final gq6 h() {
         return this;
     }
 }

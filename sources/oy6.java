@@ -1,130 +1,68 @@
 // default package
 
-import android.content.Context;
-import android.os.Bundle;
-import android.os.SystemClock;
-import android.view.ContextThemeWrapper;
-import android.view.View;
-import android.widget.ImageButton;
-import androidx.recyclerview.widget.RecyclerView;
+import android.view.animation.Animation;
+import androidx.mediarouter.app.OverlayListView;
 import java.util.ArrayList;
-import java.util.Collections;
-import org.telegram.messenger.beta.R;
 
-/* compiled from: r8-map-id-f62e236920763c998eb624a0ee24bec0d616b5d14d253ce5ce80e1d3a8d76c43 */
+/* compiled from: r8-map-id-a1fbd2bd6d1f506293aad2a8b3024b9d8b92e90e827b38a0958e3a1a37fff2c9 */
 /* loaded from: classes.dex */
-public final class oy6 extends cp {
-    public mz6 E;
-    public final long F;
-    public long G;
-    public final d1 H;
-    public final oz6 f;
-    public final px6 h;
-    public final Context n;
-    public gz6 r;
-    public ArrayList s;
-    public ny6 w;
-    public RecyclerView x;
-    public boolean y;
+public final class oy6 implements Animation.AnimationListener {
+    public final /* synthetic */ byte a;
+    public final /* synthetic */ yy6 b;
 
-    /* JADX WARN: Illegal instructions before constructor call */
-    /*
-        Code decompiled incorrectly, please refer to instructions dump.
-    */
-    public oy6(Context context) {
-        super(r3, r0 == 0 ? lze.e(r3) : r0);
-        ContextThemeWrapper a = lze.a(context, false);
-        int g = lze.g(a, R.attr.mediaRouteTheme);
-        this.r = gz6.c;
-        this.H = new d1(this, (byte) 8);
-        Context context2 = getContext();
-        this.f = oz6.d(context2);
-        this.h = new px6(this, (byte) 2);
-        this.n = context2;
-        this.F = context2.getResources().getInteger(R.integer.mr_update_routes_delay_ms);
+    public /* synthetic */ oy6(yy6 yy6Var, byte b) {
+        this.a = b;
+        this.b = yy6Var;
     }
 
-    public final void e() {
-        if (this.E == null && this.y) {
-            this.f.getClass();
-            oz6.b();
-            ArrayList arrayList = new ArrayList(oz6.c().j);
-            int size = arrayList.size();
-            while (true) {
-                int i = size - 1;
-                if (size <= 0) {
-                    break;
+    @Override // android.view.animation.Animation.AnimationListener
+    public final void onAnimationEnd(Animation animation) {
+        switch (this.a) {
+            case 0:
+                this.b.j(true);
+                break;
+        }
+    }
+
+    @Override // android.view.animation.Animation.AnimationListener
+    public final void onAnimationRepeat(Animation animation) {
+        byte b = this.a;
+    }
+
+    @Override // android.view.animation.Animation.AnimationListener
+    public final void onAnimationStart(Animation animation) {
+        switch (this.a) {
+            case 0:
+                break;
+            default:
+                yy6 yy6Var = this.b;
+                OverlayListView overlayListView = yy6Var.V;
+                ArrayList arrayList = overlayListView.a;
+                int size = arrayList.size();
+                int i = 0;
+                while (i < size) {
+                    Object obj = arrayList.get(i);
+                    i++;
+                    kz7 kz7Var = (kz7) obj;
+                    if (!kz7Var.j) {
+                        kz7Var.i = overlayListView.getDrawingTime();
+                        kz7Var.j = true;
+                    }
                 }
-                mz6 mz6Var = (mz6) arrayList.get(i);
-                if (mz6Var.d() || !mz6Var.g || !mz6Var.h(this.r)) {
-                    arrayList.remove(i);
-                }
-                size = i;
-            }
-            Collections.sort(arrayList, rx6.c);
-            long uptimeMillis = SystemClock.uptimeMillis() - this.G;
-            long j = this.F;
-            if (uptimeMillis < j) {
-                d1 d1Var = this.H;
-                d1Var.removeMessages(1);
-                d1Var.sendMessageAtTime(d1Var.obtainMessage(1, arrayList), this.G + j);
-            } else {
-                this.G = SystemClock.uptimeMillis();
-                this.s.clear();
-                this.s.addAll(arrayList);
-                this.w.D();
-            }
+                yy6Var.V.postDelayed(yy6Var.F0, yy6Var.y0);
+                break;
         }
     }
 
-    public final void f(gz6 gz6Var) {
-        if (gz6Var == null) {
-            te6.i("selector must not be null");
-            return;
-        }
-        if (this.r.equals(gz6Var)) {
-            return;
-        }
-        this.r = gz6Var;
-        if (this.y) {
-            oz6 oz6Var = this.f;
-            px6 px6Var = this.h;
-            oz6Var.h(px6Var);
-            oz6Var.a(gz6Var, px6Var, 1);
-        }
-        e();
+    private final void a(Animation animation) {
     }
 
-    @Override // android.app.Dialog, android.view.Window.Callback
-    public final void onAttachedToWindow() {
-        super.onAttachedToWindow();
-        this.y = true;
-        this.f.a(this.r, this.h, 1);
-        e();
+    private final void b(Animation animation) {
     }
 
-    @Override // cp, ur2, android.app.Dialog
-    public final void onCreate(Bundle bundle) {
-        super.onCreate(bundle);
-        setContentView(R.layout.mr_picker_dialog);
-        View decorView = getWindow().getDecorView();
-        Context context = this.n;
-        decorView.setBackgroundColor(context.getColor(lze.h(context) ? R.color.mr_dynamic_dialog_background_light : R.color.mr_dynamic_dialog_background_dark));
-        this.s = new ArrayList();
-        ((ImageButton) findViewById(R.id.mr_picker_close_button)).setOnClickListener(new g6(this, (byte) 9));
-        this.w = new ny6(this);
-        RecyclerView recyclerView = (RecyclerView) findViewById(R.id.mr_picker_list);
-        this.x = recyclerView;
-        recyclerView.setAdapter(this.w);
-        this.x.setLayoutManager(new a86());
-        getWindow().setLayout(!context.getResources().getBoolean(R.bool.is_tablet) ? -1 : kze.a(context), context.getResources().getBoolean(R.bool.is_tablet) ? -2 : -1);
+    private final void c(Animation animation) {
     }
 
-    @Override // android.app.Dialog, android.view.Window.Callback
-    public final void onDetachedFromWindow() {
-        super.onDetachedFromWindow();
-        this.y = false;
-        this.f.h(this.h);
-        this.H.removeMessages(1);
+    private final void d(Animation animation) {
     }
 }

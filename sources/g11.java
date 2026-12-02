@@ -1,102 +1,57 @@
 // default package
 
-import java.util.Arrays;
-import java.util.List;
-import org.telegram.messenger.beta.R;
+import java.util.concurrent.Executor;
+import org.telegram.tgnet.ConnectionsManager;
+import org.telegram.tgnet.TLObject;
+import org.telegram.tgnet.TLRPC;
+import org.telegram.tgnet.tl.TL_phone;
 
-/* compiled from: r8-map-id-f62e236920763c998eb624a0ee24bec0d616b5d14d253ce5ce80e1d3a8d76c43 */
-/* loaded from: classes2.dex */
-public final class g11 extends h11 {
-    public static final List c = Arrays.asList(new g11(2), new g11(3), new g11(4), new g11(1), new g11(0));
-    public final /* synthetic */ byte b;
+/* compiled from: r8-map-id-a1fbd2bd6d1f506293aad2a8b3024b9d8b92e90e827b38a0958e3a1a37fff2c9 */
+/* loaded from: classes.dex */
+public final class g11 {
+    public final int a;
+    public final TLRPC.InputGroupCall b;
+    public final int c;
+    public final boolean d;
+    public final Executor e;
+    public final jk9 f;
 
-    public /* synthetic */ g11(byte b) {
-        this.b = b;
+    public g11(int i, TLRPC.InputGroupCall inputGroupCall, int i2, boolean z, Executor executor, jk9 jk9Var) {
+        this.a = i;
+        this.b = inputGroupCall;
+        this.c = i2;
+        this.d = z;
+        this.e = executor;
+        this.f = jk9Var;
     }
 
-    public static g11 o(int i) {
-        List list = c;
-        if (i >= 0 && i <= list.size()) {
-            return (g11) list.get(i);
+    public final dh a(o01 o01Var, n01 n01Var) {
+        TLRPC.TL_upload_getFile tL_upload_getFile = new TLRPC.TL_upload_getFile();
+        TLRPC.TL_inputGroupCallStream tL_inputGroupCallStream = new TLRPC.TL_inputGroupCallStream();
+        tL_inputGroupCallStream.call = this.b;
+        tL_inputGroupCallStream.time_ms = o01Var.c;
+        tL_inputGroupCallStream.scale = 0;
+        int i = o01Var.b;
+        if (i != 0) {
+            tL_inputGroupCallStream.flags |= 1;
+            tL_inputGroupCallStream.video_channel = i;
+            tL_inputGroupCallStream.video_quality = o01Var.d;
         }
-        a95.i("Shape type must be in range from 0 to ", list.size() - 1, ", but got ", i);
-        return null;
+        tL_upload_getFile.location = tL_inputGroupCallStream;
+        tL_upload_getFile.offset = 0L;
+        tL_upload_getFile.limit = i != 0 ? TLObject.FLAG_19 : 131072;
+        return new dh(this, ConnectionsManager.getInstance(this.a).sendRequest(tL_upload_getFile, new f11(this, n01Var, (byte) 0), 2, 2, this.c), (byte) 2);
     }
 
-    @Override // h11
-    public final float a() {
-        return 1.0f;
-    }
-
-    @Override // h11
-    public final int d() {
-        switch (this.b) {
-            case 0:
-                return R.drawable.photo_arrowshape;
-            case 1:
-                return R.drawable.msg_msgbubble;
-            case 2:
-                return R.drawable.photo_circle;
-            case 3:
-                return R.drawable.photo_rectangle;
-            default:
-                return R.drawable.photo_star;
-        }
-    }
-
-    @Override // h11
-    public final String h(int i) {
-        if (i == 0 || i == 1) {
-            return "shape";
-        }
-        if (i != 2) {
-            return null;
-        }
-        return "brush";
-    }
-
-    public final int l() {
-        switch (this.b) {
-            case 0:
-                return R.drawable.photo_arrowshape;
-            case 1:
-                return R.drawable.msg_msgbubble2;
-            case 2:
-                return R.drawable.photo_circle_fill;
-            case 3:
-                return R.drawable.photo_rectangle_fill;
-            default:
-                return R.drawable.photo_star_fill;
-        }
-    }
-
-    public final String m() {
-        switch (this.b) {
-            case 0:
-                return ue6.M0(2131747390, null);
-            case 1:
-                return ue6.M0(2131747388, null);
-            case 2:
-                return ue6.M0(2131747387, null);
-            case 3:
-                return ue6.M0(2131747376, null);
-            default:
-                return ue6.M0(2131747375, null);
-        }
-    }
-
-    public final int n() {
-        switch (this.b) {
-            case 0:
-                return 4;
-            case 1:
-                return 3;
-            case 2:
-                return 0;
-            case 3:
-                return 1;
-            default:
-                return 2;
+    public final void b(b01 b01Var) {
+        boolean z = this.d;
+        int i = this.a;
+        if (!z) {
+            this.e.execute(new vt(b01Var, ConnectionsManager.getInstance(i).getCurrentTimeMillis(), (byte) 4));
+        } else {
+            TL_phone.getGroupCallStreamChannels getgroupcallstreamchannels = new TL_phone.getGroupCallStreamChannels();
+            getgroupcallstreamchannels.call = this.b;
+            ConnectionsManager.getInstance(i).sendRequest(getgroupcallstreamchannels, new o(this, b01Var, (byte) 29), 2, 2, this.c);
         }
     }
 }

@@ -1,91 +1,51 @@
 // default package
 
-import android.content.Context;
-import android.graphics.Matrix;
-import android.os.SystemClock;
-import android.view.TextureView;
-import android.view.View;
-import org.telegram.ui.Components.r;
+import android.animation.Animator;
+import android.animation.AnimatorListenerAdapter;
 
-/* compiled from: r8-map-id-f62e236920763c998eb624a0ee24bec0d616b5d14d253ce5ce80e1d3a8d76c43 */
+/* compiled from: r8-map-id-a1fbd2bd6d1f506293aad2a8b3024b9d8b92e90e827b38a0958e3a1a37fff2c9 */
 /* loaded from: classes2.dex */
-public final class ut5 extends TextureView {
-    public final /* synthetic */ byte a;
-    public final /* synthetic */ Object b;
+public final class ut5 extends AnimatorListenerAdapter {
+    public final /* synthetic */ bm8 a;
+    public final /* synthetic */ float b;
+    public final /* synthetic */ t11 c;
+    public final /* synthetic */ boolean d;
+    public final /* synthetic */ tf9 e;
+    public final /* synthetic */ vt5 f;
 
-    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
-    public /* synthetic */ ut5(byte b, Context context, Object obj) {
-        super(context);
-        this.a = b;
-        this.b = obj;
+    public ut5(vt5 vt5Var, bm8 bm8Var, float f, t11 t11Var, boolean z, tf9 tf9Var) {
+        this.f = vt5Var;
+        this.a = bm8Var;
+        this.b = f;
+        this.c = t11Var;
+        this.d = z;
+        this.e = tf9Var;
     }
 
-    @Override // android.view.View
-    public final void invalidate() {
-        cu9 cu9Var;
-        switch (this.a) {
-            case 0:
-                r rVar = (r) this.b;
-                if (!rVar.K0 && (cu9Var = rVar.S) != null && cu9Var.a == 3) {
-                    rVar.K0 = true;
-                    try {
-                        rVar.I0 = SystemClock.elapsedRealtimeNanos();
-                        rVar.B();
-                    } finally {
-                        rVar.K0 = false;
-                    }
-                }
-                super.invalidate();
-                return;
-            default:
-                super.invalidate();
-                return;
+    @Override // android.animation.AnimatorListenerAdapter, android.animation.Animator.AnimatorListener
+    public final void onAnimationEnd(Animator animator) {
+        yf9 yf9Var;
+        vt5 vt5Var = this.f;
+        vt5Var.x = null;
+        j68 j68Var = new j68(new bm8[]{this.a});
+        zf9 zf9Var = vt5Var.a;
+        int currentColor = zf9Var.getCurrentColor();
+        float f = this.b * 1.0f;
+        j68Var.c = currentColor;
+        j68Var.d = f;
+        t11 t11Var = this.c;
+        j68Var.e = t11Var;
+        t11Var.getClass();
+        int currentColor2 = t11Var instanceof p11 ? -1 : zf9Var.getCurrentColor();
+        m28 painting = zf9Var.getPainting();
+        boolean z = this.d;
+        painting.c(j68Var, currentColor2, z, null);
+        if (z && (yf9Var = zf9Var.a) != null) {
+            yf9Var.B();
         }
-    }
-
-    @Override // android.view.View
-    public final void onMeasure(int i, int i2) {
-        switch (this.a) {
-            case 1:
-                View.MeasureSpec.getSize(i);
-                super.onMeasure(i, i2);
-                break;
-            case 2:
-                lua luaVar = (lua) this.b;
-                setMeasuredDimension(luaVar.g, luaVar.h);
-                break;
-            default:
-                super.onMeasure(i, i2);
-                break;
-        }
-    }
-
-    @Override // android.view.TextureView
-    public final void setTransform(Matrix matrix) {
-        switch (this.a) {
-            case 1:
-                super.setTransform(matrix);
-                qh4 qh4Var = ((md8) this.b).m0;
-                if (qh4Var != null) {
-                    int width = getWidth();
-                    int height = getHeight();
-                    jm0 jm0Var = qh4Var.J;
-                    if (jm0Var != null) {
-                        Matrix matrix2 = jm0Var.v;
-                        matrix.invert(matrix2);
-                        float f = width;
-                        float f2 = height;
-                        matrix2.preScale(f, f2);
-                        matrix2.postScale(1.0f / f, 1.0f / f2);
-                        jm0Var.c(matrix2);
-                        qh4Var.b(false, false, false);
-                        break;
-                    }
-                }
-                break;
-            default:
-                super.setTransform(matrix);
-                break;
+        tf9 tf9Var = this.e;
+        if (tf9Var != null) {
+            tf9Var.run();
         }
     }
 }

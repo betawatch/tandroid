@@ -1,33 +1,216 @@
 // default package
 
-import android.graphics.Color;
-import android.os.SystemClock;
-import android.text.TextPaint;
-import android.text.style.CharacterStyle;
-import android.text.style.UpdateAppearance;
+import java.util.ArrayList;
+import java.util.List;
+import java.util.Locale;
+import java.util.concurrent.ExecutorService;
+import org.telegram.SQLite.SQLiteCursor;
+import org.telegram.SQLite.SQLiteDatabase;
+import org.telegram.SQLite.SQLiteException;
+import org.telegram.SQLite.SQLitePreparedStatement;
+import org.telegram.messenger.beta.R;
+import org.telegram.tgnet.TLObject;
+import org.telegram.tgnet.tl.TL_stories;
+import org.telegram.ui.ActionBar.e;
+import org.telegram.ui.Dictation.DictationLid;
+import org.telegram.ui.LaunchActivity;
 
-/* compiled from: r8-map-id-f62e236920763c998eb624a0ee24bec0d616b5d14d253ce5ce80e1d3a8d76c43 */
+/* compiled from: r8-map-id-a1fbd2bd6d1f506293aad2a8b3024b9d8b92e90e827b38a0958e3a1a37fff2c9 */
 /* loaded from: classes2.dex */
-public final class kp3 extends CharacterStyle implements UpdateAppearance {
-    public final long a;
-    public long b;
-    public final int c;
-    public final int d;
-    public boolean e;
+public final /* synthetic */ class kp3 implements Runnable {
+    public final /* synthetic */ byte a = 0;
+    public final /* synthetic */ int b;
+    public final /* synthetic */ long c;
+    public final /* synthetic */ boolean d;
+    public final /* synthetic */ Object e;
+    public final /* synthetic */ Object f;
 
-    public kp3(long j, int i, int i2) {
-        this.a = j;
-        this.c = i;
-        this.d = i2;
+    public /* synthetic */ kp3(lp3 lp3Var, boolean z, float[] fArr, long j, int i) {
+        this.e = lp3Var;
+        this.d = z;
+        this.f = fArr;
+        this.c = j;
+        this.b = i;
     }
 
-    @Override // android.text.style.CharacterStyle
-    public final void updateDrawState(TextPaint textPaint) {
-        long uptimeMillis = SystemClock.uptimeMillis();
-        textPaint.setColor(yn2.f(np3.b(Math.max(0.0f, Math.min(1.0f, (uptimeMillis - this.a) / 750.0f))), this.c, this.d));
-        if (this.b > 0) {
-            float max = 1.0f - Math.max(0.0f, Math.min(1.0f, (uptimeMillis - r5) / 220.0f));
-            textPaint.setAlpha((int) (Color.alpha(r2) * pp1.v(max, max, max, 1.0f)));
+    /* JADX WARN: Removed duplicated region for block: B:15:0x00b1  */
+    /* JADX WARN: Removed duplicated region for block: B:17:0x00b6  */
+    /* JADX WARN: Removed duplicated region for block: B:19:? A[RETURN, SYNTHETIC] */
+    /* JADX WARN: Removed duplicated region for block: B:23:0x00bd  */
+    /* JADX WARN: Removed duplicated region for block: B:25:0x00c2  */
+    @Override // java.lang.Runnable
+    /*
+        Code decompiled incorrectly, please refer to instructions dump.
+    */
+    public final void run() {
+        TL_stories.StoryItem storyItem;
+        SQLiteCursor queryFinalized;
+        byte b = this.a;
+        r4 = null;
+        r4 = null;
+        r4 = null;
+        r4 = null;
+        SQLitePreparedStatement sQLitePreparedStatement = null;
+        fcb a = null;
+        int i = this.b;
+        long j = this.c;
+        boolean z = this.d;
+        Object obj = this.f;
+        Object obj2 = this.e;
+        switch (b) {
+            case 0:
+                lp3 lp3Var = (lp3) obj2;
+                float[] fArr = (float[]) obj;
+                ExecutorService executorService = DictationLid.a;
+                lp3Var.a(z ? fArr : null, j, i);
+                return;
+            case 1:
+                LaunchActivity launchActivity = (LaunchActivity) obj2;
+                TLObject tLObject = (TLObject) obj;
+                String str = LaunchActivity.C1;
+                if (tLObject instanceof TL_stories.TL_stories_stories) {
+                    TL_stories.TL_stories_stories tL_stories_stories = (TL_stories.TL_stories_stories) tLObject;
+                    int i2 = 0;
+                    while (true) {
+                        if (i2 >= tL_stories_stories.stories.size()) {
+                            storyItem = null;
+                        } else if (tL_stories_stories.stories.get(i2).id == i) {
+                            storyItem = tL_stories_stories.stories.get(i2);
+                        } else {
+                            i2++;
+                        }
+                    }
+                    if (storyItem != null) {
+                        storyItem.dialogId = j;
+                        e Q = LaunchActivity.Q();
+                        if (Q != null) {
+                            if (Q instanceof rl3) {
+                                try {
+                                    a = fcb.a(((rl3) Q).F0.h);
+                                } catch (Exception unused) {
+                                }
+                            }
+                            fcb fcbVar = a;
+                            Q.getOrCreateStoryViewer().z();
+                            ArrayList arrayList = new ArrayList();
+                            arrayList.add(Long.valueOf(j));
+                            if (z) {
+                                Q.getOrCreateStoryViewer().w1 = true;
+                            }
+                            Q.getOrCreateStoryViewer().K(launchActivity, storyItem, arrayList, 0, null, null, fcbVar, false);
+                            return;
+                        }
+                        return;
+                    }
+                }
+                b41.Y().Q(R.raw.error, 36, pf6.M0(2131744246, null)).k(false);
+                return;
+            case 2:
+                pj7 pj7Var = (pj7) obj2;
+                String str2 = (String) obj;
+                if (z) {
+                    try {
+                        SQLiteDatabase sQLiteDatabase = pj7Var.b;
+                        StringBuilder sb = new StringBuilder();
+                        Locale locale = Locale.US;
+                        sb.append("SELECT " + str2 + " FROM dialogs WHERE did = ");
+                        sb.append(j);
+                        queryFinalized = sQLiteDatabase.queryFinalized(sb.toString(), new Object[0]);
+                        try {
+                            try {
+                                r2 = queryFinalized.next() ? Math.max(0, queryFinalized.intValue(0)) : 0;
+                                queryFinalized.dispose();
+                            } catch (SQLiteException e) {
+                                e = e;
+                                e.printStackTrace();
+                                if (sQLitePreparedStatement != null) {
+                                    sQLitePreparedStatement.dispose();
+                                }
+                                if (queryFinalized == null) {
+                                    queryFinalized.dispose();
+                                    return;
+                                }
+                                return;
+                            }
+                        } catch (Throwable th) {
+                            th = th;
+                            if (sQLitePreparedStatement != null) {
+                                sQLitePreparedStatement.dispose();
+                            }
+                            if (queryFinalized != null) {
+                                queryFinalized.dispose();
+                            }
+                            throw th;
+                        }
+                    } catch (SQLiteException e2) {
+                        e = e2;
+                        queryFinalized = null;
+                    } catch (Throwable th2) {
+                        th = th2;
+                        queryFinalized = null;
+                        if (sQLitePreparedStatement != null) {
+                        }
+                        if (queryFinalized != null) {
+                        }
+                        throw th;
+                    }
+                }
+                int i3 = r2 + i;
+                SQLiteDatabase sQLiteDatabase2 = pj7Var.getMessagesStorage().b;
+                Locale locale2 = Locale.US;
+                SQLitePreparedStatement executeFast = sQLiteDatabase2.executeFast("UPDATE dialogs SET " + str2 + " = ? WHERE did = ?");
+                try {
+                    executeFast.bindInteger(1, i3);
+                    executeFast.bindLong(2, j);
+                    executeFast.step();
+                    executeFast.dispose();
+                    return;
+                } catch (SQLiteException e3) {
+                    e = e3;
+                    queryFinalized = null;
+                    sQLitePreparedStatement = executeFast;
+                    e.printStackTrace();
+                    if (sQLitePreparedStatement != null) {
+                    }
+                    if (queryFinalized == null) {
+                    }
+                } catch (Throwable th3) {
+                    th = th3;
+                    queryFinalized = null;
+                    sQLitePreparedStatement = executeFast;
+                    if (sQLitePreparedStatement != null) {
+                    }
+                    if (queryFinalized != null) {
+                    }
+                    throw th;
+                }
+            default:
+                ((pj7) obj2).E1(this.c, (List) obj, this.d, true, this.b);
+                return;
         }
+    }
+
+    public /* synthetic */ kp3(pj7 pj7Var, long j, List list, boolean z, int i) {
+        this.e = pj7Var;
+        this.c = j;
+        this.f = list;
+        this.d = z;
+        this.b = i;
+    }
+
+    public /* synthetic */ kp3(pj7 pj7Var, boolean z, String str, long j, int i, String str2) {
+        this.e = pj7Var;
+        this.d = z;
+        this.f = str;
+        this.c = j;
+        this.b = i;
+    }
+
+    public /* synthetic */ kp3(LaunchActivity launchActivity, TLObject tLObject, int i, long j, boolean z) {
+        this.e = launchActivity;
+        this.f = tLObject;
+        this.b = i;
+        this.c = j;
+        this.d = z;
     }
 }

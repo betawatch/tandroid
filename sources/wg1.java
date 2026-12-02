@@ -1,23 +1,49 @@
 // default package
 
-import android.os.Bundle;
+import android.view.View;
 
-/* compiled from: r8-map-id-f62e236920763c998eb624a0ee24bec0d616b5d14d253ce5ce80e1d3a8d76c43 */
+/* compiled from: r8-map-id-a1fbd2bd6d1f506293aad2a8b3024b9d8b92e90e827b38a0958e3a1a37fff2c9 */
 /* loaded from: classes2.dex */
-public final class wg1 extends ov1 {
-    public final /* synthetic */ yx0 Nd;
+public final class wg1 extends y3f {
+    public t87 a;
+    public int b = 0;
+    public boolean c = true;
+    public int d = 0;
+    public int e;
+    public final /* synthetic */ xg1 f;
 
-    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
-    public wg1(Bundle bundle, yx0 yx0Var) {
-        super(bundle);
-        this.Nd = yx0Var;
+    public wg1(xg1 xg1Var) {
+        this.f = xg1Var;
     }
 
-    @Override // ov1, org.telegram.ui.ActionBar.e
-    public final void onFragmentDestroy() {
-        super.onFragmentDestroy();
-        yx0 yx0Var = this.Nd;
-        yx0Var.U(null);
-        yx0Var.show();
+    @Override // y3f
+    public final void a() {
+        t87 t87Var = this.a;
+        xg1 xg1Var = this.f;
+        if (t87Var != null) {
+            int indexOf = xg1Var.q0.indexOf(t87Var) + xg1Var.F.f;
+            if (indexOf >= 0) {
+                xg1Var.y.h1(indexOf, this.e, false);
+            }
+        } else {
+            xg1Var.y.h1(this.b, this.d, this.c);
+        }
+        this.a = null;
+        xg1Var.W = true;
+        xg1Var.i1();
+        ol.d3(new ss0(this, (byte) 27));
+    }
+
+    @Override // y3f
+    public final void c() {
+        xg1 xg1Var = this.f;
+        xg1Var.L0 = xg1Var.getNotificationCenter().p(xg1.S0, xg1Var.L0, true);
+    }
+
+    @Override // y3f
+    public final void d(View view) {
+        if (view instanceof ld2) {
+            this.f.h.add((ld2) view);
+        }
     }
 }

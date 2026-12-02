@@ -1,191 +1,79 @@
 // default package
 
 import android.content.Context;
-import android.graphics.drawable.Drawable;
+import android.text.SpannableStringBuilder;
 import android.view.View;
-import android.widget.LinearLayout;
-import org.telegram.messenger.beta.R;
-import org.telegram.ui.ActionBar.a;
+import android.widget.TextView;
+import org.telegram.tgnet.TLRPC;
 
-/* compiled from: r8-map-id-f62e236920763c998eb624a0ee24bec0d616b5d14d253ce5ce80e1d3a8d76c43 */
+/* compiled from: r8-map-id-a1fbd2bd6d1f506293aad2a8b3024b9d8b92e90e827b38a0958e3a1a37fff2c9 */
 /* loaded from: classes3.dex */
-public final class up2 extends yp2 {
-    public final /* synthetic */ byte h;
-    public final /* synthetic */ aq2 n;
+public final class up2 extends bec {
+    public static final /* synthetic */ int b = 0;
 
-    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
-    public up2(aq2 aq2Var, Context context, byte b) {
-        super(aq2Var, context);
-        this.h = b;
-        byte b2 = 2;
-        final byte b3 = 0;
-        byte b4 = 3;
-        byte b5 = 5;
-        switch (b) {
-            case 1:
-                this.n = aq2Var;
-                super(aq2Var, context);
-                vec vecVar = new vec(context, aq2Var.a, 0, false, new op2(aq2Var, b5), new pp2(aq2Var, b5), null, aq2Var.H0);
-                this.d = vecVar;
-                vecVar.x1();
-                vec vecVar2 = this.d;
-                vecVar2.g3.r = false;
-                vecVar2.setClipToPadding(false);
-                this.d.setPadding(0, 0, 0, gl.M(60.0f) + gl.n);
-                this.d.j(new tp2(this, b2));
-                this.c.addView(this.d, 0, vxe.c(-1.0f, -1));
-                a aVar = new a(context, aq2Var.H0);
-                this.a = aVar;
-                aVar.setOccupyStatusBar(false);
-                a aVar2 = this.a;
-                int i = etb.G6;
-                cub.l(aVar2, 5, i, aq2Var.H0);
-                cub.l(this.a, 3, etb.z8, aq2Var.H0);
-                this.a.setBackButtonImage(R.drawable.ic_ab_back);
-                cub.l(this.a, 1, etb.y8, aq2Var.H0);
-                this.a.setTitle(ue6.M0(2131751843, null));
-                this.a.getTitleTextView().setTranslationX(-gl.M(18.0f));
-                this.a.setActionBarMenuOnItemClick(new ro2(this, b5));
-                this.c.addView(this.a, vxe.e(-1, 56, 48));
-                LinearLayout i2 = nm9.i(context, 0);
-                i2.setPadding(gl.M(7.0f), 0, gl.M(7.0f), gl.M(12.0f));
-                o51 o51Var = new o51(aq2Var.H0, context, true);
-                o51Var.e();
-                int i3 = etb.d6;
-                o51Var.setColor(yn2.f(0.125f, etb.v0(i3, aq2Var.H0), etb.v0(i, aq2Var.H0)));
-                o51Var.setText(ue6.M0(2131751857, null));
-                o51Var.f();
-                if (o51Var.getBackground() != null) {
-                    Drawable background = o51Var.getBackground();
-                    atb atbVar = aq2Var.H0;
-                    o51Var.setBackground(background);
-                    xtb o = cub.o(o51Var, true);
-                    o.d = background;
-                    o.e = null;
-                    o.f = null;
-                    if (background != null) {
-                        wtb wtbVar = new wtb();
-                        o.e = wtbVar;
-                        wtbVar.c(i3, i, 3, 0.125f, atbVar);
-                        wtbVar.g = cub.t(background);
-                    }
-                }
-                o51Var.setOnClickListener(new View.OnClickListener(this) { // from class: zp2
-                    public final /* synthetic */ up2 b;
-
-                    {
-                        this.b = this;
-                    }
-
-                    @Override // android.view.View.OnClickListener
-                    public final void onClick(View view) {
-                        byte b6 = b3;
-                        up2 up2Var = this.b;
-                        switch (b6) {
-                            case 0:
-                                up2Var.n.C1.f(false, true);
-                                break;
-                            default:
-                                up2Var.n.C1.f(true, true);
-                                break;
-                        }
-                    }
-                });
-                i2.addView(o51Var, vxe.q(0, 48, 1.0f, 0, 4, 0, 4, 0));
-                final byte b6 = 1;
-                o51 o51Var2 = new o51(aq2Var.H0, context, true);
-                o51Var2.setText(ue6.M0(2131751859, null));
-                o51Var2.f();
-                o51Var2.setOnClickListener(new View.OnClickListener(this) { // from class: zp2
-                    public final /* synthetic */ up2 b;
-
-                    {
-                        this.b = this;
-                    }
-
-                    @Override // android.view.View.OnClickListener
-                    public final void onClick(View view) {
-                        byte b62 = b6;
-                        up2 up2Var = this.b;
-                        switch (b62) {
-                            case 0:
-                                up2Var.n.C1.f(false, true);
-                                break;
-                            default:
-                                up2Var.n.C1.f(true, true);
-                                break;
-                        }
-                    }
-                });
-                i2.addView(o51Var2, vxe.q(0, 48, 1.0f, 0, 4, 0, 4, 0));
-                this.c.addView(i2, vxe.f(-2.0f, -1, 80, 0, 0, 0, gl.n));
-                a();
-                break;
-            default:
-                this.n = aq2Var;
-                gl.C2(this.b);
-                vec vecVar3 = new vec(context, aq2Var.a, 0, false, new op2(aq2Var, b4), new pp2(aq2Var, b2), null, aq2Var.H0);
-                this.d = vecVar3;
-                vecVar3.x1();
-                vec vecVar4 = this.d;
-                vecVar4.g3.r = false;
-                vecVar4.setClipToPadding(false);
-                this.d.setPadding(0, 0, 0, gl.M(60.0f) + gl.n);
-                this.c.addView(aq2Var.w1, vxe.g());
-                this.c.addView(this.d, 0, vxe.c(-1.0f, -1));
-                this.c.addView(aq2Var.y1, vxe.g());
-                a aVar3 = new a(context, aq2Var.H0);
-                this.a = aVar3;
-                aVar3.setOccupyStatusBar(false);
-                cub.l(this.a, 5, etb.G6, aq2Var.H0);
-                cub.l(this.a, 3, etb.z8, aq2Var.H0);
-                a aVar4 = this.a;
-                boolean z = aq2Var.D1;
-                aVar4.setBackButtonImage(z ? R.drawable.ic_ab_close : R.drawable.ic_ab_back);
-                cub.l(this.a, 1, etb.y8, aq2Var.H0);
-                this.a.setTitle(ue6.M0(2131751945, null));
-                this.a.getTitleTextView().setTranslationX(-gl.M(18.0f));
-                this.a.setActionBarMenuOnItemClick(new ro2(this, b4));
-                this.c.addView(this.a, vxe.e(-1, 56, 48));
-                this.c.addView(aq2Var.u1, vxe.d(-1, 40.0f, 48, 11.0f, 0.0f, 11.0f, 0.0f));
-                r6 x = this.a.x();
-                x.setGlassMode(true);
-                x.setTranslationX(-gl.M(7.0f));
-                x.a(3, R.drawable.outline_header_search);
-                o51 o51Var3 = new o51(aq2Var.H0, getContext(), true);
-                aq2Var.o1 = o51Var3;
-                o51Var3.f();
-                aq2Var.o1.setText(ue6.M0(2131747545, null));
-                aq2Var.o1.setOnClickListener(new f91(this, (byte) 19));
-                if (z) {
-                    aq2Var.o1.setVisibility(8);
-                }
-                this.c.addView(aq2Var.o1, vxe.f(48.0f, -1, 80, gl.M(12.0f), 0, gl.M(12.0f), gl.M(12.0f) + gl.n));
-                a();
-                break;
-        }
+    static {
+        bec.h(new up2());
     }
 
-    @Override // yp2
-    public final float b() {
-        switch (this.h) {
-            case 0:
-                return wqe.a(this.n.i1.e) * super.b();
-            default:
-                return super.b();
+    @Override // bec
+    public final void b(View view, cec cecVar, boolean z, lfc lfcVar, qfc qfcVar) {
+        vp2 vp2Var = (vp2) view;
+        tp2 tp2Var = (tp2) cecVar.H;
+        TLRPC.User user = tp2Var.b;
+        long j = tp2Var.a;
+        sp2 sp2Var = (sp2) cecVar.I;
+        boolean z2 = tp2Var.c;
+        boolean z3 = !cecVar.j;
+        int i = vp2.I;
+        TextView textView = vp2Var.d;
+        vp2Var.F = sp2Var;
+        vp2Var.G = j;
+        vp2Var.H = user.id;
+        int i2 = vp2Var.b;
+        TLRPC.Chat M0 = zg7.s1(i2).M0(Long.valueOf(-j));
+        TLRPC.User X1 = zg7.s1(i2).X1(Long.valueOf(j));
+        vp2Var.f.setText(uh3.k(ygc.t0, j));
+        vp2Var.h.setText(ol.N2(pf6.a0(null, null, X1 != null ? 2131751855 : ne2.V(M0) ? 2131751854 : 2131751853, uh3.t(user)), xtb.Zl, null, new rc((byte) 10), false));
+        if (X1 != null) {
+            textView.setVisibility(8);
+        } else if (M0 == null || M0.participants_count <= 0) {
+            textView.setVisibility(8);
+        } else {
+            SpannableStringBuilder spannableStringBuilder = new SpannableStringBuilder("* ");
+            spannableStringBuilder.setSpan(vp2Var.s, 0, 1, 33);
+            long j2 = M0.participants_count;
+            spannableStringBuilder.append((CharSequence) (j2 < 1000000 ? pf6.E(j2, ',') : ol.p0((int) j2, 1000000)));
+            textView.setText(spannableStringBuilder);
+            textView.setVisibility(0);
         }
+        TextView textView2 = vp2Var.n;
+        if (z2) {
+            textView2.setVisibility(0);
+        } else {
+            textView2.setVisibility(8);
+        }
+        vp2Var.y = z3;
+        af0 af0Var = vp2Var.c;
+        if (X1 != null) {
+            af0Var.g(X1, new oc0(0, X1));
+        } else {
+            af0Var.g(M0, new oc0(M0));
+        }
+        vp2Var.e.g(user, new oc0(0, user));
     }
 
-    @Override // yp2
-    public final void c() {
-        switch (this.h) {
-            case 0:
-                super.c();
-                this.n.u1.setTranslationY(Math.max(gl.M(8.0f) + gl.m, b() + gl.M(4.0f)));
-                break;
-            default:
-                super.c();
-                break;
-        }
+    @Override // bec
+    public final View d(Context context, mc9 mc9Var, int i, stb stbVar) {
+        vp2 vp2Var = new vp2(i, stbVar, context);
+        vp2Var.setLayoutParams(new bd9(-1, -2));
+        vp2Var.setClickable(false);
+        return vp2Var;
+    }
+
+    @Override // bec
+    public final boolean e(cec cecVar, cec cecVar2) {
+        tp2 tp2Var = (tp2) cecVar.H;
+        tp2 tp2Var2 = (tp2) cecVar2.H;
+        return tp2Var.a == tp2Var2.a && uh3.d(tp2Var.b) == uh3.d(tp2Var2.b);
     }
 }

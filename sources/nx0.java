@@ -1,35 +1,48 @@
 // default package
 
-/* compiled from: r8-map-id-f62e236920763c998eb624a0ee24bec0d616b5d14d253ce5ce80e1d3a8d76c43 */
+import org.telegram.tgnet.ConnectionsManager;
+import org.telegram.tgnet.tl.TL_bots;
+import org.telegram.ui.ActionBar.e;
+import org.telegram.ui.LaunchActivity;
+import org.telegram.ui.ProfileActivity;
+
+/* compiled from: r8-map-id-a1fbd2bd6d1f506293aad2a8b3024b9d8b92e90e827b38a0958e3a1a37fff2c9 */
 /* loaded from: classes2.dex */
 public final /* synthetic */ class nx0 implements Runnable {
     public final /* synthetic */ byte a;
-    public final /* synthetic */ uqa b;
+    public final /* synthetic */ px0 b;
 
-    public /* synthetic */ nx0(uqa uqaVar, byte b) {
+    public /* synthetic */ nx0(px0 px0Var, byte b) {
         this.a = b;
-        this.b = uqaVar;
+        this.b = px0Var;
     }
 
     @Override // java.lang.Runnable
     public final void run() {
         byte b = this.a;
-        uqa uqaVar = this.b;
+        px0 px0Var = this.b;
         switch (b) {
             case 0:
-                uqaVar.a(true);
+                TL_bots.toggleUserEmojiStatusPermission toggleuseremojistatuspermission = new TL_bots.toggleUserEmojiStatusPermission();
+                ux0 ux0Var = px0Var.d;
+                toggleuseremojistatuspermission.bot = zg7.s1(ux0Var.I).o1(ux0Var.J);
+                toggleuseremojistatuspermission.enabled = false;
+                ConnectionsManager.getInstance(ux0Var.I).sendRequest(toggleuseremojistatuspermission, new ox0(px0Var, (byte) 1));
                 break;
             case 1:
-                uqaVar.a(true);
-                break;
-            case 2:
-                if (!uqaVar.I && uqaVar.W) {
-                    uqaVar.c();
-                    break;
-                }
+                ux0 ux0Var2 = px0Var.d;
+                qr0.d(ux0Var2.getContext(), ux0Var2.I, ux0Var2.J).k(false, null);
                 break;
             default:
-                uqaVar.a(true);
+                ux0 ux0Var3 = px0Var.d;
+                e S = LaunchActivity.S();
+                if (S != null && S.getParentLayout() != null) {
+                    ro5 parentLayout = S.getParentLayout();
+                    S.presentFragment(ProfileActivity.Q2(ux0Var3.J));
+                    ol.g3(parentLayout, "botPermissionLocation");
+                    ux0Var3.m(true);
+                    break;
+                }
                 break;
         }
     }

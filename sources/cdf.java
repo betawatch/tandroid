@@ -1,80 +1,62 @@
 // default package
 
-import java.util.ListIterator;
+import android.content.Context;
+import java.io.ByteArrayOutputStream;
+import java.io.IOException;
+import java.io.UnsupportedEncodingException;
+import java.util.HashMap;
 
-/* compiled from: r8-map-id-f62e236920763c998eb624a0ee24bec0d616b5d14d253ce5ce80e1d3a8d76c43 */
+/* compiled from: r8-map-id-a1fbd2bd6d1f506293aad2a8b3024b9d8b92e90e827b38a0958e3a1a37fff2c9 */
 /* loaded from: classes.dex */
-public final class cdf extends afc implements ListIterator {
-    public final int b;
-    public int c;
-    public final ohf d;
+public final class cdf implements xbf {
+    public final f66 a;
+    public final tbf b;
 
-    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
-    public cdf(ohf ohfVar, int i) {
-        super((byte) 3);
-        int size = ohfVar.size();
-        if (i < 0 || i > size) {
-            dt3.g(ecf.c(i, size, "index"));
-            throw null;
+    public cdf(Context context, tbf tbfVar) {
+        this.b = tbfVar;
+        o61 o61Var = o61.e;
+        gbc.b(context);
+        ebc c = gbc.a().c(o61Var);
+        if (o61.d.contains(new q54("json"))) {
+            new f66(new s9f(c, (byte) 2));
         }
-        this.b = size;
-        this.c = i;
-        this.d = ohfVar;
+        this.a = new f66(new s9f(c, (byte) 3));
     }
 
-    public final Object a(int i) {
-        return this.d.get(i);
-    }
-
-    @Override // java.util.ListIterator
-    public final void add(Object obj) {
-        throw new UnsupportedOperationException();
-    }
-
-    @Override // java.util.Iterator, java.util.ListIterator
-    public final boolean hasNext() {
-        return this.c < this.b;
-    }
-
-    @Override // java.util.ListIterator
-    public final boolean hasPrevious() {
-        return this.c > 0;
-    }
-
-    @Override // java.util.Iterator, java.util.ListIterator
-    public final Object next() {
-        if (!hasNext()) {
-            a95.m();
-            return null;
+    @Override // xbf
+    public final void a(qib qibVar) {
+        jjd jjdVar;
+        xv7 xv7Var;
+        tbf tbfVar = this.b;
+        tbfVar.getClass();
+        fbc fbcVar = (fbc) this.a.get();
+        tbfVar.getClass();
+        rdf rdfVar = rdf.n;
+        nyd nydVar = (nyd) qibVar.b;
+        ((x3f) qibVar.c).h = false;
+        x3f x3fVar = (x3f) qibVar.c;
+        x3fVar.f = Boolean.FALSE;
+        nydVar.b = new x7f(x3fVar);
+        try {
+            rdf.O3();
+            nxe nxeVar = new nxe(nydVar);
+            b29 b29Var = new b29();
+            rdfVar.m(b29Var);
+            HashMap hashMap = new HashMap(b29Var.a);
+            HashMap hashMap2 = new HashMap(b29Var.b);
+            ByteArrayOutputStream byteArrayOutputStream = new ByteArrayOutputStream();
+            try {
+                jjdVar = new jjd(byteArrayOutputStream, hashMap, hashMap2);
+                xv7Var = (xv7) hashMap.get(nxe.class);
+            } catch (IOException unused) {
+            }
+            if (xv7Var == null) {
+                throw new r54("No encoder for ".concat(String.valueOf(nxe.class)));
+            }
+            xv7Var.a(nxeVar, jjdVar);
+            fbcVar.a(new ma0(null, byteArrayOutputStream.toByteArray(), wr8.b, null), new knb((byte) 20));
+        } catch (UnsupportedEncodingException e) {
+            throw new UnsupportedOperationException("Failed to covert logging to UTF-8 byte array", e);
         }
-        int i = this.c;
-        this.c = i + 1;
-        return a(i);
-    }
-
-    @Override // java.util.ListIterator
-    public final int nextIndex() {
-        return this.c;
-    }
-
-    @Override // java.util.ListIterator
-    public final Object previous() {
-        if (!hasPrevious()) {
-            a95.m();
-            return null;
-        }
-        int i = this.c - 1;
-        this.c = i;
-        return a(i);
-    }
-
-    @Override // java.util.ListIterator
-    public final int previousIndex() {
-        return this.c - 1;
-    }
-
-    @Override // java.util.ListIterator
-    public final void set(Object obj) {
-        throw new UnsupportedOperationException();
     }
 }

@@ -1,31 +1,79 @@
 // default package
 
-import java.util.Iterator;
+import android.graphics.Canvas;
+import android.graphics.Paint;
+import android.graphics.RectF;
+import android.graphics.drawable.Drawable;
+import android.view.View;
+import org.telegram.messenger.Utilities;
+import org.telegram.tgnet.TLObject;
 
-/* compiled from: r8-map-id-f62e236920763c998eb624a0ee24bec0d616b5d14d253ce5ce80e1d3a8d76c43 */
-/* loaded from: classes.dex */
-public abstract class umc {
-    public final vmc a = new vmc();
+/* compiled from: r8-map-id-a1fbd2bd6d1f506293aad2a8b3024b9d8b92e90e827b38a0958e3a1a37fff2c9 */
+/* loaded from: classes3.dex */
+public final class umc extends View implements in4 {
+    public Paint a;
+    public Paint b;
+    public tn c;
+    public boolean d;
+    public tm e;
 
-    public final void a() {
-        vmc vmcVar = this.a;
-        if (!vmcVar.d) {
-            vmcVar.d = true;
-            synchronized (vmcVar.a) {
-                Iterator it = vmcVar.b.values().iterator();
-                while (it.hasNext()) {
-                    vmc.a((AutoCloseable) it.next());
-                }
-                Iterator it2 = vmcVar.c.iterator();
-                while (it2.hasNext()) {
-                    vmc.a((AutoCloseable) it2.next());
-                }
-                vmcVar.c.clear();
-            }
+    public final void a(long j, boolean z) {
+        long j2 = j % 60;
+        long j3 = (j - j2) / 60;
+        StringBuilder sb = new StringBuilder(5);
+        if (j3 < 10) {
+            sb.append('0');
         }
-        b();
+        sb.append(j3);
+        sb.append(':');
+        if (j2 < 10) {
+            sb.append('0');
+        }
+        sb.append(j2);
+        this.c.t(sb, z, true);
     }
 
-    public void b() {
+    public final void b(boolean z, boolean z2) {
+        this.d = z;
+        if (!z2) {
+            this.e.e(true, z ? 1.0f : 0.0f);
+        }
+        invalidate();
+    }
+
+    @Override // android.view.View
+    public final void onDraw(Canvas canvas) {
+        Paint paint = this.b;
+        tn tnVar = this.c;
+        super.onDraw(canvas);
+        float e = this.e.e(false, this.d ? 1.0f : 0.0f);
+        float M = ol.M(12.66f) * e;
+        float c = tnVar.c() + M;
+        RectF rectF = ol.P;
+        rectF.set(((getWidth() - c) / 2.0f) - ol.M(8.0f), ol.M(18.0f), ((getWidth() + c) / 2.0f) + ol.M(8.0f), ol.M(40.0f));
+        canvas.drawRoundRect(rectF, ol.M(18.0f), ol.M(18.0f), this.a);
+        if (e > 0.0f) {
+            paint.setAlpha((int) (Utilities.i((((float) Math.sin(((System.currentTimeMillis() % 2000) / 1000.0f) * 3.141592653589793d)) / 4.0f) + 0.75f, 1.0f, 0.0f) * 255.0f));
+            invalidate();
+            canvas.drawCircle(rectF.left + ol.M(10.66f), rectF.centerY(), ol.M(4.0f) * e, paint);
+        }
+        tnVar.setBounds((int) (rectF.left + M), ((int) rectF.top) - ol.M(1.0f), (int) rectF.right, (int) rectF.bottom);
+        tnVar.draw(canvas);
+    }
+
+    @Override // android.view.View
+    public final void onMeasure(int i, int i2) {
+        super.onMeasure(View.MeasureSpec.makeMeasureSpec(View.MeasureSpec.getSize(i), TLObject.FLAG_30), View.MeasureSpec.makeMeasureSpec(ol.M(45.0f), TLObject.FLAG_30));
+    }
+
+    @Override // in4
+    public void setInvert(float f) {
+        this.a.setColor(lo2.f(f, 1056964608, TLObject.FLAG_28));
+        this.c.u(lo2.f(f, -1, -16777216));
+    }
+
+    @Override // android.view.View
+    public final boolean verifyDrawable(Drawable drawable) {
+        return this.c == drawable || super.verifyDrawable(drawable);
     }
 }

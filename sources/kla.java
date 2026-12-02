@@ -1,26 +1,34 @@
 // default package
 
-/* compiled from: r8-map-id-f62e236920763c998eb624a0ee24bec0d616b5d14d253ce5ce80e1d3a8d76c43 */
+import java.util.ArrayList;
+import org.telegram.messenger.beta.R;
+import org.telegram.tgnet.tl.TL_stories;
+import org.telegram.ui.ActionBar.e;
+
+/* compiled from: r8-map-id-a1fbd2bd6d1f506293aad2a8b3024b9d8b92e90e827b38a0958e3a1a37fff2c9 */
 /* loaded from: classes2.dex */
-public final class kla extends r85 {
-    public final /* synthetic */ foa Q;
+public final /* synthetic */ class kla implements nj7, md {
+    public final /* synthetic */ uoa a;
+    public final /* synthetic */ TL_stories.StoryItem b;
 
-    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
-    public kla(foa foaVar) {
-        super(3);
-        this.Q = foaVar;
+    public /* synthetic */ kla(uoa uoaVar, TL_stories.StoryItem storyItem) {
+        this.a = uoaVar;
+        this.b = storyItem;
     }
 
-    @Override // r85, a86, kc9
-    public final int n0(int i, qi2 qi2Var, wc9 wc9Var) {
-        if (this.Q.r1) {
-            i = 0;
-        }
-        return super.n0(i, qi2Var, wc9Var);
+    @Override // nj7
+    public final void a(String str) {
+        this.a.y0(this.b, str);
     }
 
-    @Override // r85, a86, kc9
-    public final boolean x0() {
-        return false;
+    @Override // md
+    public final void n(pd pdVar, int i) {
+        ArrayList arrayList = new ArrayList(1);
+        arrayList.add(this.b);
+        uoa uoaVar = this.a;
+        e eVar = uoaVar.y1;
+        eVar.getMessagesController().O1().r(arrayList, uoaVar.m1);
+        b41.b0(eVar).Q(R.raw.ic_delete, 36, pf6.G(1, "StoriesDeleted", new Object[0])).j();
+        uoaVar.E(false);
     }
 }

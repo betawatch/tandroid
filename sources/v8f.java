@@ -1,19 +1,49 @@
 // default package
 
-/* compiled from: r8-map-id-f62e236920763c998eb624a0ee24bec0d616b5d14d253ce5ce80e1d3a8d76c43 */
-/* loaded from: classes.dex */
-public final class v8f implements hv7 {
-    public static final v8f a = new v8f();
+import android.app.AppOpsManager;
+import android.content.Context;
+import android.content.pm.PackageInfo;
+import android.content.pm.PackageManager;
+import android.util.Log;
 
-    static {
-        psb.z(psb.q(rsd.class, new lqd(1)));
+/* compiled from: r8-map-id-a1fbd2bd6d1f506293aad2a8b3024b9d8b92e90e827b38a0958e3a1a37fff2c9 */
+/* loaded from: classes.dex */
+public abstract class v8f {
+    public static boolean a(Context context, int i) {
+        if (b(i, context, "com.google.android.gms")) {
+            try {
+                PackageInfo packageInfo = context.getPackageManager().getPackageInfo("com.google.android.gms", 64);
+                q45 a = q45.a(context);
+                if (packageInfo != null) {
+                    if (!q45.b(packageInfo, false)) {
+                        if (q45.b(packageInfo, true)) {
+                            if (!m45.b(a.a)) {
+                                Log.w("GoogleSignatureVerifier", "Test-keys aren't accepted on this build.");
+                                return false;
+                            }
+                        }
+                    }
+                    return true;
+                }
+            } catch (PackageManager.NameNotFoundException unused) {
+                if (Log.isLoggable("UidVerifier", 3)) {
+                    Log.d("UidVerifier", "Package manager can't find google play services package, defaulting to false");
+                }
+            }
+        }
+        return false;
     }
 
-    @Override // t44
-    public final /* synthetic */ void a(Object obj, Object obj2) {
-        if (obj != null) {
-            throw new ClassCastException();
+    public static boolean b(int i, Context context, String str) {
+        try {
+            AppOpsManager appOpsManager = (AppOpsManager) aad.a(context).a.getSystemService("appops");
+            if (appOpsManager == null) {
+                throw new NullPointerException("context.getSystemService(Context.APP_OPS_SERVICE) is null");
+            }
+            appOpsManager.checkPackage(i, str);
+            return true;
+        } catch (SecurityException unused) {
+            return false;
         }
-        throw null;
     }
 }

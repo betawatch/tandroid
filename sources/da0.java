@@ -1,39 +1,29 @@
 // default package
 
-import java.util.Arrays;
-
-/* compiled from: r8-map-id-f62e236920763c998eb624a0ee24bec0d616b5d14d253ce5ce80e1d3a8d76c43 */
+/* compiled from: r8-map-id-a1fbd2bd6d1f506293aad2a8b3024b9d8b92e90e827b38a0958e3a1a37fff2c9 */
 /* loaded from: classes.dex */
-public final class da0 extends l84 {
-    public final byte[] a;
-    public final byte[] b;
+public final class da0 extends q13 {
+    public final String a;
 
-    public da0(byte[] bArr, byte[] bArr2) {
-        this.a = bArr;
-        this.b = bArr2;
+    public da0(String str) {
+        this.a = str;
     }
 
     public final boolean equals(Object obj) {
         if (obj == this) {
             return true;
         }
-        if (obj instanceof l84) {
-            l84 l84Var = (l84) obj;
-            boolean z = l84Var instanceof da0;
-            if (Arrays.equals(this.a, ((da0) l84Var).a)) {
-                if (Arrays.equals(this.b, ((da0) l84Var).b)) {
-                    return true;
-                }
-            }
+        if (!(obj instanceof q13)) {
+            return false;
         }
-        return false;
+        return this.a.equals(((da0) ((q13) obj)).a);
     }
 
     public final int hashCode() {
-        return ((Arrays.hashCode(this.a) ^ 1000003) * 1000003) ^ Arrays.hashCode(this.b);
+        return 1000003 ^ this.a.hashCode();
     }
 
     public final String toString() {
-        return "ExperimentIds{clearBlob=" + Arrays.toString(this.a) + ", encryptedBlob=" + Arrays.toString(this.b) + "}";
+        return z00.k(new StringBuilder("Log{content="), this.a, "}");
     }
 }

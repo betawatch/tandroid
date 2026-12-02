@@ -1,187 +1,238 @@
 // default package
 
+import android.animation.ObjectAnimator;
 import android.content.Context;
-import android.text.TextUtils;
+import android.graphics.Bitmap;
+import android.graphics.Canvas;
+import android.graphics.Paint;
+import android.graphics.PorterDuff;
+import android.graphics.PorterDuffXfermode;
+import android.graphics.RectF;
+import android.text.TextPaint;
 import android.view.View;
-import android.view.ViewGroup;
-import java.util.ArrayList;
-import org.telegram.messenger.beta.R;
-import org.telegram.tgnet.TLRPC;
-import org.telegram.ui.ActionBar.e;
-import org.telegram.ui.WallpapersListActivity;
+import org.telegram.tgnet.TLObject;
 
-/* compiled from: r8-map-id-f62e236920763c998eb624a0ee24bec0d616b5d14d253ce5ce80e1d3a8d76c43 */
+/* compiled from: r8-map-id-a1fbd2bd6d1f506293aad2a8b3024b9d8b92e90e827b38a0958e3a1a37fff2c9 */
 /* loaded from: classes2.dex */
-public final class r1d extends tb9 {
-    public final Context c;
-    public final /* synthetic */ WallpapersListActivity d;
+public final class r1d extends View {
+    public ObjectAnimator E;
+    public final View F;
+    public int[] G;
+    public final s20 H;
+    public final Paint I;
+    public float J;
+    public final stb a;
+    public final Paint b;
+    public final Paint c;
+    public final TextPaint d;
+    public final Paint e;
+    public String f;
+    public int h;
+    public int n;
+    public final RectF r;
+    public boolean s;
+    public final Canvas w;
+    public final Bitmap x;
+    public float y;
 
-    public r1d(WallpapersListActivity wallpapersListActivity, Context context) {
-        this.d = wallpapersListActivity;
-        this.c = context;
-    }
-
-    @Override // tb9
-    public final boolean D(zc9 zc9Var) {
-        return zc9Var.f == 0;
-    }
-
-    @Override // cc9
-    public final int b() {
-        return this.d.a;
-    }
-
-    @Override // cc9
-    public final int d(int i) {
-        int i2;
-        WallpapersListActivity wallpapersListActivity = this.d;
-        i2 = wallpapersListActivity.uploadImageRow;
-        if (i == i2 || i == wallpapersListActivity.h || i == wallpapersListActivity.b || i == wallpapersListActivity.e) {
-            return 0;
+    public r1d(Context context, boolean z, View view, stb stbVar) {
+        super(context);
+        this.G = new int[4];
+        this.H = new s20(this);
+        this.I = new Paint(1);
+        this.a = stbVar;
+        this.r = new RectF();
+        if (z) {
+            Bitmap createBitmap = Bitmap.createBitmap(ol.M(18.0f), ol.M(18.0f), Bitmap.Config.ARGB_4444);
+            this.x = createBitmap;
+            this.w = new Canvas(createBitmap);
         }
-        return (i == wallpapersListActivity.f || i == wallpapersListActivity.n) ? 3 : 2;
+        this.F = view;
+        TextPaint textPaint = new TextPaint(1);
+        this.d = textPaint;
+        textPaint.setTextSize(ol.M(14.0f));
+        textPaint.setTypeface(ol.o());
+        Paint paint = new Paint(1);
+        this.c = paint;
+        paint.setStyle(Paint.Style.STROKE);
+        paint.setStrokeWidth(ol.M(2.0f));
+        paint.setColor(0);
+        paint.setStrokeCap(Paint.Cap.ROUND);
+        PorterDuff.Mode mode = PorterDuff.Mode.CLEAR;
+        paint.setXfermode(new PorterDuffXfermode(mode));
+        Paint paint2 = new Paint(1);
+        this.b = paint2;
+        paint2.setColor(0);
+        paint2.setXfermode(new PorterDuffXfermode(mode));
+        this.e = new Paint(1);
     }
 
-    /* JADX WARN: Code restructure failed: missing block: B:102:0x014c, code lost:
-    
-        if (((int) (r6.h * 100.0f)) == ((int) (r13.V * 100.0f))) goto L89;
-     */
-    /* JADX WARN: Code restructure failed: missing block: B:92:0x0122, code lost:
-    
-        if (r6.f == r13.U) goto L79;
-     */
-    /* JADX WARN: Code restructure failed: missing block: B:96:0x0130, code lost:
-    
-        if (r6.a == null) goto L83;
-     */
-    /* JADX WARN: Removed duplicated region for block: B:81:0x0155  */
-    @Override // cc9
-    /*
-        Code decompiled incorrectly, please refer to instructions dump.
-    */
-    public final void t(zc9 zc9Var, int i) {
-        int i2;
-        long j;
-        Object obj;
-        TLRPC.WallPaper wallPaper;
-        String str;
-        lqa lqaVar;
-        TLRPC.WallPaperSettings wallPaperSettings;
-        WallpapersListActivity wallpapersListActivity = this.d;
-        ArrayList arrayList = wallpapersListActivity.b0;
-        int i3 = zc9Var.f;
-        View view = zc9Var.a;
-        if (i3 == 0) {
-            xpb xpbVar = (xpb) view;
-            i2 = wallpapersListActivity.uploadImageRow;
-            if (i == i2) {
-                xpbVar.o(R.drawable.msg_photos, ue6.M0(2131745371, null), true);
-                return;
-            }
-            if (i == wallpapersListActivity.b) {
-                xpbVar.o(R.drawable.msg_palette, ue6.M0(2131745253, null), false);
-                return;
-            }
-            if (i == wallpapersListActivity.e) {
-                xpbVar.k(ue6.M0(2131745822, null), false);
-                return;
-            } else {
-                if (i == wallpapersListActivity.h) {
-                    xpbVar.o(R.drawable.msg_background, "Choose from gallery", false);
-                    xpbVar.j(10);
-                    return;
-                }
-                return;
-            }
-        }
-        if (i3 != 2) {
-            if (i3 == 3) {
-                nqb nqbVar = (nqb) view;
-                if (i == wallpapersListActivity.f) {
-                    nqbVar.setText(ue6.M0(2131745819, null));
-                    return;
-                } else {
-                    if (i == wallpapersListActivity.n) {
-                        nqbVar.setText("Upload your own background for the channel.");
-                        return;
-                    }
-                    return;
-                }
-            }
+    private void setProgress(float f) {
+        if (this.y == f) {
             return;
         }
-        v0d v0dVar = (v0d) view;
-        int i4 = i - wallpapersListActivity.c;
-        byte b = wallpapersListActivity.O;
-        int i5 = i4 * b;
-        v0dVar.d(b, i5 == 0, i5 / b == wallpapersListActivity.d - 1);
-        for (int i6 = 0; i6 < wallpapersListActivity.O; i6++) {
-            int i7 = i5 + i6;
-            Object obj2 = i7 < arrayList.size() ? arrayList.get(i7) : null;
-            if (obj2 instanceof TLRPC.TL_wallPaper) {
-                TLRPC.TL_wallPaper tL_wallPaper = (TLRPC.TL_wallPaper) obj2;
-                zsb zsbVar = etb.I.j0;
-                obj = (wallpapersListActivity.P.equals(tL_wallPaper.slug) && (!wallpapersListActivity.P.equals(tL_wallPaper.slug) || (wallPaperSettings = tL_wallPaper.settings) == null || (wallpapersListActivity.Q == etb.Y0(wallPaperSettings.background_color) && wallpapersListActivity.R == etb.Y0(tL_wallPaper.settings.second_background_color) && wallpapersListActivity.S == etb.Y0(tL_wallPaper.settings.third_background_color) && wallpapersListActivity.T == etb.Y0(tL_wallPaper.settings.fourth_background_color) && (wallpapersListActivity.R == 0 || wallpapersListActivity.S != 0 || wallpapersListActivity.U == gl.r1(tL_wallPaper.settings.rotation, false) || !tL_wallPaper.pattern || Math.abs(etb.S0(((float) tL_wallPaper.settings.intensity) / 100.0f) - wallpapersListActivity.V) <= 0.001f)))) ? tL_wallPaper : null;
-                j = tL_wallPaper.id;
-            } else {
-                j = 0;
-                if (obj2 instanceof p1d) {
-                    p1d p1dVar = (p1d) obj2;
-                    if (!"d".equals(p1dVar.a) || (str = wallpapersListActivity.P) == null || !str.equals(p1dVar.a)) {
-                        if (p1dVar.b == wallpapersListActivity.Q) {
-                            int i8 = p1dVar.c;
-                            int i9 = wallpapersListActivity.R;
-                            if (i8 == i9) {
-                                if (p1dVar.d == wallpapersListActivity.S) {
-                                    if (p1dVar.e == wallpapersListActivity.T) {
-                                        if (i9 != 0) {
-                                        }
-                                        if ("c".equals(wallpapersListActivity.P)) {
-                                        }
-                                        if (!"c".equals(wallpapersListActivity.P)) {
-                                            if (TextUtils.equals(wallpapersListActivity.P, p1dVar.a)) {
-                                            }
-                                        }
-                                    }
-                                }
-                            }
-                        }
-                        obj = null;
-                        wallPaper = p1dVar.k;
-                        if (wallPaper != null) {
-                            j = wallPaper.id;
-                        }
-                    }
-                    obj = obj2;
-                    wallPaper = p1dVar.k;
-                    if (wallPaper != null) {
-                    }
-                } else {
-                    obj = ((obj2 instanceof q1d) && wallpapersListActivity.P.equals(((q1d) obj2).a)) ? obj2 : null;
-                }
-            }
-            v0dVar.e(obj2, wallpapersListActivity.r ? 1 : 0, i6, obj);
-            lqaVar = ((e) wallpapersListActivity).simpleActionBar;
-            if (lqaVar.N()) {
-                v0dVar.c(i6, wallpapersListActivity.f0.indexOfKey(j) >= 0, !wallpapersListActivity.g0);
-            } else {
-                v0dVar.c(i6, false, !wallpapersListActivity.g0);
-            }
-        }
+        this.y = f;
+        invalidate();
     }
 
-    @Override // cc9
-    public final zc9 x(ViewGroup viewGroup, int i) {
-        View xpbVar;
-        Context context = this.c;
-        if (i == 0) {
-            xpbVar = new xpb(context);
-        } else if (i != 3) {
-            xpbVar = new g32(this, context, (byte) 1);
-            xpbVar.setTag(-33024);
-        } else {
-            xpbVar = new nqb(context);
+    public final void a(boolean z, boolean z2) {
+        if (z == this.s) {
+            return;
         }
-        return new eb9(xpbVar);
+        this.s = z;
+        if (z2) {
+            ObjectAnimator ofFloat = ObjectAnimator.ofFloat(this, this.H, z ? 1.0f : 0.0f);
+            this.E = ofFloat;
+            ofFloat.setDuration(300L);
+            this.E.start();
+            return;
+        }
+        ObjectAnimator objectAnimator = this.E;
+        if (objectAnimator != null) {
+            objectAnimator.cancel();
+        }
+        this.y = z ? 1.0f : 0.0f;
+        invalidate();
+    }
+
+    public final void b(int i, int i2) {
+        int[] iArr = this.G;
+        if (iArr == null) {
+            iArr = new int[4];
+            this.G = iArr;
+        }
+        iArr[i] = i2;
+        invalidate();
+    }
+
+    public TextPaint getTextPaint() {
+        return this.d;
+    }
+
+    @Override // android.view.View
+    public final void onDraw(Canvas canvas) {
+        float f;
+        Canvas canvas2 = canvas;
+        float measuredWidth = getMeasuredWidth();
+        float measuredHeight = getMeasuredHeight();
+        RectF rectF = this.r;
+        rectF.set(0.0f, 0.0f, measuredWidth, measuredHeight);
+        View view = this.F;
+        stb stbVar = this.a;
+        xtb.s(this, view, stbVar);
+        float measuredHeight2 = getMeasuredHeight() / 2;
+        float measuredHeight3 = getMeasuredHeight() / 2;
+        Paint e = stbVar != null ? stbVar.e("paintChatActionBackground") : null;
+        if (e == null) {
+            e = xtb.T0("paintChatActionBackground");
+        }
+        canvas2.drawRoundRect(rectF, measuredHeight2, measuredHeight3, e);
+        if (stbVar == null ? xtb.b1() : stbVar.h()) {
+            float measuredHeight4 = getMeasuredHeight() / 2;
+            float measuredHeight5 = getMeasuredHeight() / 2;
+            Paint e2 = stbVar != null ? stbVar.e("paintChatActionBackgroundDarken") : null;
+            if (e2 == null) {
+                e2 = xtb.T0("paintChatActionBackgroundDarken");
+            }
+            canvas2.drawRoundRect(rectF, measuredHeight4, measuredHeight5, e2);
+        }
+        if (this.J > 0.0f) {
+            canvas2.drawRoundRect(rectF, getMeasuredHeight() / 2, getMeasuredHeight() / 2, this.I);
+        }
+        int i = xtb.Zc;
+        int v0 = xtb.v0(i, stbVar);
+        TextPaint textPaint = this.d;
+        textPaint.setColor(v0);
+        int D = op8.D(28.0f, getMeasuredWidth() - this.h, 2);
+        canvas2.drawText(this.f, ol.M(28.0f) + D, ol.M(21.0f), textPaint);
+        canvas2.save();
+        canvas2.translate(D, ol.M(7.0f));
+        Bitmap bitmap = this.x;
+        int i2 = 0;
+        Paint paint = this.e;
+        if (bitmap != null) {
+            float f2 = this.y;
+            float f3 = f2 / 0.5f;
+            if (f2 <= 0.5f) {
+                f = f3;
+            } else {
+                f3 = 2.0f - f3;
+                f = 1.0f;
+            }
+            float M = ol.M(1.0f) * f3;
+            rectF.set(M, M, ol.M(18.0f) - M, ol.M(18.0f) - M);
+            bitmap.eraseColor(0);
+            paint.setColor(xtb.v0(i, stbVar));
+            float width = rectF.width() / 2.0f;
+            float height = rectF.height() / 2.0f;
+            Canvas canvas3 = this.w;
+            canvas3.drawRoundRect(rectF, width, height, paint);
+            if (f != 1.0f) {
+                float min = Math.min(ol.M(7.0f), (ol.M(7.0f) * f) + M);
+                rectF.set(ol.M(2.0f) + min, ol.M(2.0f) + min, ol.M(16.0f) - min, ol.M(16.0f) - min);
+                canvas3.drawRoundRect(rectF, rectF.width() / 2.0f, rectF.height() / 2.0f, this.b);
+            }
+            if (this.y > 0.5f) {
+                float f4 = 1.0f - f3;
+                Paint paint2 = this.c;
+                canvas3.drawLine(ol.M(7.3f), ol.M(13.0f), (int) (ol.M(7.3f) - (ol.M(2.5f) * f4)), (int) (ol.M(13.0f) - (ol.M(2.5f) * f4)), paint2);
+                canvas3.drawLine(ol.M(7.3f), ol.M(13.0f), (int) ((ol.M(6.0f) * f4) + ol.M(7.3f)), (int) (ol.M(13.0f) - (ol.M(6.0f) * f4)), paint2);
+            }
+            canvas2.drawBitmap(bitmap, 0.0f, 0.0f, (Paint) null);
+        } else {
+            rectF.set(0.0f, 0.0f, ol.M(18.0f), ol.M(18.0f));
+            int[] iArr = this.G;
+            if (iArr[3] != 0) {
+                while (i2 < 4) {
+                    paint.setColor(this.G[i2]);
+                    RectF rectF2 = rectF;
+                    canvas2.drawArc(rectF2, (i2 * 90) - 90, 90.0f, true, paint);
+                    i2++;
+                    rectF = rectF2;
+                    canvas2 = canvas;
+                }
+            } else {
+                RectF rectF3 = rectF;
+                if (iArr[2] != 0) {
+                    while (i2 < 3) {
+                        paint.setColor(this.G[i2]);
+                        RectF rectF4 = rectF3;
+                        canvas.drawArc(rectF4, (i2 * es7.E1) - 90, 120.0f, true, paint);
+                        rectF3 = rectF4;
+                        i2++;
+                    }
+                } else if (iArr[1] != 0) {
+                    while (i2 < 2) {
+                        paint.setColor(this.G[i2]);
+                        RectF rectF5 = rectF3;
+                        canvas.drawArc(rectF5, (i2 * es7.J2) - 90, 180.0f, true, paint);
+                        i2++;
+                        rectF3 = rectF5;
+                    }
+                } else {
+                    canvas2 = canvas;
+                    paint.setColor(iArr[0]);
+                    canvas2.drawRoundRect(rectF3, rectF3.width() / 2.0f, rectF3.height() / 2.0f, paint);
+                }
+            }
+            canvas2 = canvas;
+        }
+        canvas2.restore();
+    }
+
+    @Override // android.view.View
+    public final void onLayout(boolean z, int i, int i2, int i3, int i4) {
+        super.onLayout(z, i, i2, i3, i4);
+    }
+
+    @Override // android.view.View
+    public final void onMeasure(int i, int i2) {
+        super.onMeasure(op8.E(56.0f, this.n, TLObject.FLAG_30), View.MeasureSpec.makeMeasureSpec(ol.M(32.0f), TLObject.FLAG_30));
+    }
+
+    public void setDimAmount(float f) {
+        this.J = f;
+        this.I.setColor(lo2.o(-16777216, (int) (f * 255.0f)));
+        invalidate();
     }
 }

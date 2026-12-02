@@ -1,9 +1,41 @@
 // default package
 
-/* compiled from: r8-map-id-f62e236920763c998eb624a0ee24bec0d616b5d14d253ce5ce80e1d3a8d76c43 */
-/* loaded from: classes.dex */
-public interface g3a {
-    void b(n28 n28Var);
+import org.telegram.tgnet.InputSerializedData;
+import org.telegram.tgnet.OutputSerializedData;
+import org.telegram.tgnet.TLObject;
+import org.telegram.tgnet.TLRPC;
 
-    void c(zxb zxbVar, m94 m94Var, qbc qbcVar);
+/* compiled from: r8-map-id-a1fbd2bd6d1f506293aad2a8b3024b9d8b92e90e827b38a0958e3a1a37fff2c9 */
+/* loaded from: classes.dex */
+public final class g3a extends TLObject {
+    public int a;
+    public TLRPC.TL_decryptedMessageLayer b;
+    public TLRPC.EncryptedFile c;
+    public boolean d;
+    public byte e;
+
+    @Override // org.telegram.tgnet.TLObject
+    public final void readParams(InputSerializedData inputSerializedData, boolean z) {
+        inputSerializedData.readInt64(z);
+        this.a = inputSerializedData.readInt32(z);
+        this.b = TLRPC.TL_decryptedMessageLayer.TLdeserialize(inputSerializedData, inputSerializedData.readInt32(z), z);
+        if (inputSerializedData.readBool(z)) {
+            this.c = TLRPC.EncryptedFile.TLdeserialize(inputSerializedData, inputSerializedData.readInt32(z), z);
+        }
+        this.d = inputSerializedData.readBool(z);
+    }
+
+    @Override // org.telegram.tgnet.TLObject
+    public final void serializeToStream(OutputSerializedData outputSerializedData) {
+        outputSerializedData.writeInt32(TLRPC.TL_message_secret_layer72.constructor);
+        outputSerializedData.writeInt64(0L);
+        outputSerializedData.writeInt32(this.a);
+        this.b.serializeToStream(outputSerializedData);
+        outputSerializedData.writeBool(this.c != null);
+        TLRPC.EncryptedFile encryptedFile = this.c;
+        if (encryptedFile != null) {
+            encryptedFile.serializeToStream(outputSerializedData);
+        }
+        outputSerializedData.writeBool(this.d);
+    }
 }

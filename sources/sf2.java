@@ -1,47 +1,35 @@
 // default package
 
-import java.util.concurrent.Executor;
+import android.animation.ValueAnimator;
 
-/* compiled from: r8-map-id-f62e236920763c998eb624a0ee24bec0d616b5d14d253ce5ce80e1d3a8d76c43 */
-/* loaded from: classes.dex */
-public final /* synthetic */ class sf2 implements Executor {
-    public final /* synthetic */ byte a;
-    public final /* synthetic */ Object b;
+/* compiled from: r8-map-id-a1fbd2bd6d1f506293aad2a8b3024b9d8b92e90e827b38a0958e3a1a37fff2c9 */
+/* loaded from: classes2.dex */
+public final class sf2 implements ValueAnimator.AnimatorUpdateListener {
+    public boolean a = false;
+    public final /* synthetic */ rwb b;
+    public final /* synthetic */ float c;
+    public final /* synthetic */ boolean d;
+    public final /* synthetic */ eg2 e;
 
-    public /* synthetic */ sf2(Object obj, byte b) {
-        this.a = b;
-        this.b = obj;
+    public sf2(eg2 eg2Var, rwb rwbVar, float f, boolean z) {
+        this.e = eg2Var;
+        this.b = rwbVar;
+        this.c = f;
+        this.d = z;
     }
 
-    @Override // java.util.concurrent.Executor
-    public final void execute(Runnable runnable) {
-        byte b = this.a;
-        Object obj = this.b;
-        switch (b) {
-            case 0:
-                ((zp3) obj).c(runnable);
-                break;
-            case 1:
-                ((amb) obj).e(runnable);
-                break;
-            case 2:
-                ((m25) obj).post(runnable);
-                break;
-            case 3:
-                mhc.X(((b17) obj).l, runnable);
-                break;
-            case 4:
-                ((t17) obj).m0(runnable);
-                break;
-            case 5:
-                ((v27) obj).R(runnable);
-                break;
-            case 6:
-                ((mw9) obj).b.post(runnable);
-                break;
-            default:
-                ((aq3) obj).postRunnable(runnable);
-                break;
+    @Override // android.animation.ValueAnimator.AnimatorUpdateListener
+    public final void onAnimationUpdate(ValueAnimator valueAnimator) {
+        float floatValue = ((Float) valueAnimator.getAnimatedValue()).floatValue();
+        eg2 eg2Var = this.e;
+        eg2Var.H1 = floatValue;
+        if (!this.d) {
+            floatValue = 1.0f - floatValue;
         }
+        this.b.setRadius(this.c * floatValue);
+        if (this.a || eg2Var.H1 <= 0.5f) {
+            return;
+        }
+        this.a = true;
     }
 }

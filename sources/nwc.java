@@ -1,62 +1,40 @@
 // default package
 
-import android.graphics.Canvas;
-import android.graphics.Paint;
-import android.graphics.drawable.Drawable;
+import android.content.Context;
+import android.view.View;
 import android.widget.FrameLayout;
-import org.telegram.messenger.beta.R;
 
-/* compiled from: r8-map-id-f62e236920763c998eb624a0ee24bec0d616b5d14d253ce5ce80e1d3a8d76c43 */
+/* compiled from: r8-map-id-a1fbd2bd6d1f506293aad2a8b3024b9d8b92e90e827b38a0958e3a1a37fff2c9 */
 /* loaded from: classes3.dex */
-public final class nwc extends zn2 {
-    public final /* synthetic */ pwc M;
+public final class nwc extends FrameLayout {
+    public View a;
+    public float b;
+    public int c;
+    public final et1 d;
+    public final /* synthetic */ ywc e;
 
     /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
-    public nwc(pwc pwcVar) {
-        super(R.drawable.wallet_gram_large, 0);
-        this.M = pwcVar;
+    public nwc(ywc ywcVar, Context context) {
+        super(context);
+        this.e = ywcVar;
+        this.d = new et1(this, (byte) 9);
     }
 
-    @Override // zn2, android.text.style.ReplacementSpan
-    public final void draw(Canvas canvas, CharSequence charSequence, int i, int i2, float f, int i3, int i4, int i5, Paint paint) {
-        pwc pwcVar = this.M;
-        FrameLayout.LayoutParams layoutParams = pwcVar.Q;
-        if (pwcVar.j0) {
-            return;
-        }
-        this.x = 1.0f;
-        if (pwcVar.a) {
-            float max = Math.max(0.0f, Math.min(1.0f, pwcVar.U));
-            if (max == 0.0f) {
-                float intrinsicWidth = this.c.getIntrinsicWidth() * pwcVar.b;
-                float intrinsicHeight = this.c.getIntrinsicHeight();
-                float f2 = pwcVar.b;
-                float f3 = intrinsicHeight * f2;
-                float f4 = (f2 * f) + layoutParams.leftMargin;
-                float height = ((pwcVar.O.getHeight() / 2.0f) - (f3 / 2.0f)) + layoutParams.topMargin;
-                pwcVar.f.set(f4, height, intrinsicWidth + f4, f3 + height);
-            }
-            if (max < 1.0f) {
-                if (pwcVar.i0 == null) {
-                    pwcVar.i0 = new ywc(this.c.getIntrinsicWidth(), this.c.getIntrinsicHeight());
-                    pwcVar.m();
-                }
-                Drawable drawable = this.c;
-                pwcVar.i0.setBounds(drawable.getBounds());
-                ywc ywcVar = pwcVar.i0;
-                ywcVar.i = pwcVar.g0.c;
-                this.c = ywcVar;
-                this.d = false;
-                this.x = 1.0f - max;
-                super.draw(canvas, charSequence, i, i2, f, i3, i4, i5, paint);
-                this.c = drawable;
-                this.d = true;
-            }
-            this.x = max;
-            if (max == 0.0f) {
-                return;
-            }
-        }
-        super.draw(canvas, charSequence, i, i2, f, i3, i4, i5, paint);
+    @Override // android.view.ViewGroup, android.view.View
+    public final void onAttachedToWindow() {
+        super.onAttachedToWindow();
+        getViewTreeObserver().addOnPreDrawListener(this.d);
+    }
+
+    @Override // android.view.ViewGroup, android.view.View
+    public final void onDetachedFromWindow() {
+        getViewTreeObserver().removeOnPreDrawListener(this.d);
+        super.onDetachedFromWindow();
+    }
+
+    @Override // android.widget.FrameLayout, android.view.ViewGroup, android.view.View
+    public final void onLayout(boolean z, int i, int i2, int i3, int i4) {
+        super.onLayout(z, i, i2, i3, i4);
+        this.e.b1();
     }
 }

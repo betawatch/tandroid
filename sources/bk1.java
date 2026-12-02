@@ -1,31 +1,20 @@
 // default package
 
-/* compiled from: r8-map-id-f62e236920763c998eb624a0ee24bec0d616b5d14d253ce5ce80e1d3a8d76c43 */
-/* loaded from: classes.dex */
-public final class bk1 extends ck1 {
-    public final Throwable a;
+import android.app.Activity;
 
-    public bk1(Throwable th) {
-        this.a = th;
+/* compiled from: r8-map-id-a1fbd2bd6d1f506293aad2a8b3024b9d8b92e90e827b38a0958e3a1a37fff2c9 */
+/* loaded from: classes2.dex */
+public final class bk1 extends qc9 {
+    public final /* synthetic */ fk1 d0;
+
+    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
+    public bk1(fk1 fk1Var, Activity activity, stb stbVar, jk1 jk1Var) {
+        super(activity, stbVar, jk1Var);
+        this.d0 = fk1Var;
     }
 
-    public final boolean equals(Object obj) {
-        if (obj instanceof bk1) {
-            return uu5.a(this.a, ((bk1) obj).a);
-        }
-        return false;
-    }
-
-    public final int hashCode() {
-        Throwable th = this.a;
-        if (th != null) {
-            return th.hashCode();
-        }
-        return 0;
-    }
-
-    @Override // ck1
-    public final String toString() {
-        return "Closed(" + this.a + ')';
+    @Override // woc, android.view.View
+    public final boolean canScrollHorizontally(int i) {
+        return this.d0.x.Q0 && super.canScrollHorizontally(i);
     }
 }

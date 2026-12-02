@@ -1,46 +1,6 @@
 // default package
 
-import j$.util.DesugarCollections;
-import java.util.ArrayList;
-import java.util.Collections;
-import java.util.List;
-
+/* compiled from: r8-map-id-a1fbd2bd6d1f506293aad2a8b3024b9d8b92e90e827b38a0958e3a1a37fff2c9 */
 /* loaded from: classes.dex */
-public final class gyd extends dxd {
-    public static final Class c = DesugarCollections.unmodifiableList(Collections.EMPTY_LIST).getClass();
-
-    /* JADX WARN: Multi-variable type inference failed */
-    @Override // dxd
-    public final void b(gtd gtdVar, gtd gtdVar2, long j) {
-        ArrayList arrayList;
-        List list = (List) eae.l(j, gtdVar2);
-        int size = list.size();
-        List list2 = (List) eae.l(j, gtdVar);
-        if (list2.isEmpty()) {
-            list2 = list2 instanceof ywd ? new nwd(size) : new ArrayList(size);
-            eae.d(j, gtdVar, list2);
-        } else {
-            if (c.isAssignableFrom(list2.getClass())) {
-                ArrayList arrayList2 = new ArrayList(list2.size() + size);
-                arrayList2.addAll(list2);
-                arrayList = arrayList2;
-            } else if (list2 instanceof o9e) {
-                o9e o9eVar = (o9e) list2;
-                nwd nwdVar = new nwd(o9eVar.a.size() + size);
-                nwdVar.addAll(o9eVar);
-                arrayList = nwdVar;
-            }
-            eae.d(j, gtdVar, arrayList);
-            list2 = arrayList;
-        }
-        int size2 = list2.size();
-        int size3 = list.size();
-        if (size2 > 0 && size3 > 0) {
-            list2.addAll(list);
-        }
-        if (size2 > 0) {
-            list = list2;
-        }
-        eae.d(j, gtdVar, list);
-    }
+public abstract class gyd {
 }

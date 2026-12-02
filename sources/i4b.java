@@ -1,29 +1,33 @@
 // default package
 
-/* compiled from: r8-map-id-f62e236920763c998eb624a0ee24bec0d616b5d14d253ce5ce80e1d3a8d76c43 */
-/* loaded from: classes2.dex */
-public final /* synthetic */ class i4b implements Runnable {
-    public final /* synthetic */ long a;
-    public final /* synthetic */ int b;
-    public final /* synthetic */ int c;
-    public final /* synthetic */ boolean d;
+import android.text.TextPaint;
+import android.text.style.ClickableSpan;
+import android.view.View;
+import org.telegram.ui.ActionBar.e;
+import org.telegram.ui.LaunchActivity;
 
-    public /* synthetic */ i4b(int i, int i2, long j, boolean z) {
-        this.a = j;
-        this.b = i;
-        this.c = i2;
-        this.d = z;
+/* compiled from: r8-map-id-a1fbd2bd6d1f506293aad2a8b3024b9d8b92e90e827b38a0958e3a1a37fff2c9 */
+/* loaded from: classes2.dex */
+public final class i4b extends ClickableSpan {
+    public final /* synthetic */ ky0[] a;
+    public final /* synthetic */ long b;
+
+    public i4b(ky0[] ky0VarArr, long j) {
+        this.a = ky0VarArr;
+        this.b = j;
     }
 
-    @Override // java.lang.Runnable
-    public final void run() {
-        long j = this.a;
-        int i = this.b;
-        int i2 = this.c;
-        if (j != 0) {
-            wt0.g(i).p(i2, j);
-        } else {
-            j2b.v(i, this.d).W(i2);
+    @Override // android.text.style.ClickableSpan
+    public final void onClick(View view) {
+        this.a[0].dismiss();
+        e S = LaunchActivity.S();
+        if (S != null) {
+            S.presentFragment(bw1.ga(this.b));
         }
+    }
+
+    @Override // android.text.style.ClickableSpan, android.text.style.CharacterStyle
+    public final void updateDrawState(TextPaint textPaint) {
+        textPaint.setUnderlineText(false);
     }
 }

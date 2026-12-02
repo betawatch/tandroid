@@ -1,39 +1,57 @@
 // default package
 
-import org.telegram.tgnet.ConnectionsManager;
-import org.telegram.tgnet.tl.TL_account;
+import android.os.Bundle;
+import android.os.IBinder;
+import java.util.Arrays;
 
-/* compiled from: r8-map-id-f62e236920763c998eb624a0ee24bec0d616b5d14d253ce5ce80e1d3a8d76c43 */
-/* loaded from: classes2.dex */
-public final /* synthetic */ class i41 implements Runnable {
-    public final /* synthetic */ byte a;
-    public final /* synthetic */ j41 b;
+/* compiled from: r8-map-id-a1fbd2bd6d1f506293aad2a8b3024b9d8b92e90e827b38a0958e3a1a37fff2c9 */
+/* loaded from: classes.dex */
+public final class i41 {
+    public static final int b = m61.a;
+    public final d41 a;
 
-    public /* synthetic */ i41(j41 j41Var, byte b) {
-        this.a = b;
-        this.b = j41Var;
+    public i41(byte[] bArr) {
+        gs5 p = js5.p();
+        int length = bArr.length;
+        int i = b;
+        int g = hic.g(length, i);
+        for (int i2 = 0; i2 < g; i2++) {
+            Bundle bundle = new Bundle();
+            int i3 = i2 * i;
+            bundle.putByteArray("bytes", Arrays.copyOfRange(bArr, i3, Math.min(i3 + i, bArr.length)));
+            p.c(bundle);
+        }
+        this.a = new d41(p.f());
     }
 
-    @Override // java.lang.Runnable
-    public final void run() {
-        byte b = this.a;
-        j41 j41Var = this.b;
-        switch (b) {
-            case 0:
-                j41Var.b();
-                break;
-            case 1:
-                TL_account.disablePeerConnectedBot disablepeerconnectedbot = new TL_account.disablePeerConnectedBot();
-                int i = j41Var.a;
-                disablepeerconnectedbot.peer = fg7.s1(i).j1(j41Var.s);
-                ConnectionsManager.getInstance(i).sendRequest(disablepeerconnectedbot, null);
-                fg7.s1(i).X3.edit().remove("dialog_botid" + j41Var.s).remove("dialog_boturl" + j41Var.s).remove("dialog_botflags" + j41Var.s).apply();
-                or7.f(i).k(80, Long.valueOf(j41Var.s));
-                k41.a(i).f = false;
-                break;
-            default:
-                y01.u(j41Var.getContext(), j41Var.y);
-                break;
+    public static byte[] a(Bundle bundle) {
+        IBinder binder = bundle.getBinder(j41.g);
+        if (binder != null) {
+            try {
+                js5 a = d41.a(binder);
+                if (a.isEmpty()) {
+                    return hic.b;
+                }
+                byte[] byteArray = ((Bundle) ywe.b(a)).getByteArray("bytes");
+                if (byteArray != null) {
+                    int size = a.size() - 1;
+                    int i = b;
+                    int i2 = size * i;
+                    byte[] bArr = new byte[byteArray.length + i2];
+                    System.arraycopy(byteArray, 0, bArr, i2, byteArray.length);
+                    for (int i3 = 0; i3 < size; i3++) {
+                        byte[] byteArray2 = ((Bundle) a.get(i3)).getByteArray("bytes");
+                        if (byteArray2 != null && byteArray2.length == i) {
+                            System.arraycopy(byteArray2, 0, bArr, i3 * i, i);
+                        }
+                    }
+                    return bArr;
+                }
+            } catch (RuntimeException e) {
+                bmd.g("BundleableByteArray", "Failed to read byte array from bundle list retriever", e);
+                return null;
+            }
         }
+        return null;
     }
 }

@@ -1,31 +1,11 @@
 // default package
 
-/* compiled from: r8-map-id-f62e236920763c998eb624a0ee24bec0d616b5d14d253ce5ce80e1d3a8d76c43 */
+import android.view.View;
+
+/* compiled from: r8-map-id-a1fbd2bd6d1f506293aad2a8b3024b9d8b92e90e827b38a0958e3a1a37fff2c9 */
 /* loaded from: classes.dex */
-public final /* synthetic */ class l3c implements Runnable {
-    public final /* synthetic */ byte a;
-    public final /* synthetic */ x3c b;
-    public final /* synthetic */ long c;
-
-    public /* synthetic */ l3c(x3c x3cVar, long j, byte b) {
-        this.a = b;
-        this.b = x3cVar;
-        this.c = j;
-    }
-
-    @Override // java.lang.Runnable
-    public final void run() {
-        byte b = this.a;
-        long j = this.c;
-        x3c x3cVar = this.b;
-        switch (b) {
-            case 0:
-                x3cVar.c.put(j, 0);
-                x3cVar.getNotificationCenter().k(or7.t5, Long.valueOf(j), Boolean.FALSE);
-                break;
-            default:
-                x3cVar.n(0, j, false);
-                break;
-        }
+public abstract class l3c {
+    public static void a(View view, CharSequence charSequence) {
+        view.setTooltipText(charSequence);
     }
 }

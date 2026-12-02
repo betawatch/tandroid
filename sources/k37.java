@@ -1,27 +1,9 @@
 // default package
 
-import java.util.ArrayList;
+import java.util.List;
 
-/* compiled from: r8-map-id-f62e236920763c998eb624a0ee24bec0d616b5d14d253ce5ce80e1d3a8d76c43 */
-/* loaded from: classes.dex */
-public final class k37 implements d37 {
-    public final ro6 a;
-    public int d;
-    public boolean e;
-    public final ArrayList c = new ArrayList();
-    public final Object b = new Object();
-
-    public k37(ch0 ch0Var, boolean z) {
-        this.a = new ro6(ch0Var, z);
-    }
-
-    @Override // d37
-    public final Object a() {
-        return this.b;
-    }
-
-    @Override // d37
-    public final exb b() {
-        return this.a.o;
-    }
+/* compiled from: r8-map-id-a1fbd2bd6d1f506293aad2a8b3024b9d8b92e90e827b38a0958e3a1a37fff2c9 */
+/* loaded from: classes2.dex */
+public interface k37 {
+    void c(ul8 ul8Var, u07 u07Var, List list);
 }

@@ -1,35 +1,12 @@
 // default package
 
-import android.content.Context;
-import java.util.ArrayList;
-
-/* compiled from: r8-map-id-f62e236920763c998eb624a0ee24bec0d616b5d14d253ce5ce80e1d3a8d76c43 */
+/* compiled from: r8-map-id-a1fbd2bd6d1f506293aad2a8b3024b9d8b92e90e827b38a0958e3a1a37fff2c9 */
 /* loaded from: classes.dex */
-public final class sj {
-    public volatile Object a;
-    public final Object b;
-    public volatile Object c;
+public final class sj extends vj9 {
+    public final float c;
 
-    public sj(iy7 iy7Var) {
-        r9f r9fVar = new r9f((byte) 18);
-        pi5 pi5Var = new pi5((byte) 28);
-        this.c = r9fVar;
-        this.b = new ArrayList();
-        this.a = pi5Var;
-        iy7Var.a(new ag(this));
-    }
-
-    public final boolean a() {
-        try {
-            Context context = (Context) this.b;
-            return context.getPackageManager().getApplicationInfo(context.getPackageName(), 128).metaData.getBoolean("com.google.android.play.billingclient.enableBillingOverridesTesting", false);
-        } catch (Exception e) {
-            hrd.i("BillingClient", "Unable to retrieve metadata value for enableBillingOverridesTesting.", e);
-            return false;
-        }
-    }
-
-    public /* synthetic */ sj(Object obj) {
-        this.b = obj;
+    public sj(float f, float f2, float f3) {
+        super(f, f2);
+        this.c = f3;
     }
 }

@@ -1,31 +1,18 @@
 // default package
 
-import android.view.View;
-
-/* compiled from: r8-map-id-f62e236920763c998eb624a0ee24bec0d616b5d14d253ce5ce80e1d3a8d76c43 */
+/* compiled from: r8-map-id-a1fbd2bd6d1f506293aad2a8b3024b9d8b92e90e827b38a0958e3a1a37fff2c9 */
 /* loaded from: classes.dex */
-public abstract class kmc {
-    public static CharSequence a(View view) {
-        return view.getAccessibilityPaneTitle();
-    }
+public final class kmc extends b43 {
+    public final d38 b;
+    public final d38 c;
+    public int d;
+    public boolean e;
+    public boolean f;
+    public int g;
 
-    public static boolean b(View view) {
-        return view.isAccessibilityHeading();
-    }
-
-    public static boolean c(View view) {
-        return view.isScreenReaderFocusable();
-    }
-
-    public static void d(View view, boolean z) {
-        view.setAccessibilityHeading(z);
-    }
-
-    public static void e(View view, CharSequence charSequence) {
-        view.setAccessibilityPaneTitle(charSequence);
-    }
-
-    public static void f(View view, boolean z) {
-        view.setScreenReaderFocusable(z);
+    public kmc(v7c v7cVar) {
+        super(v7cVar);
+        this.b = new d38(lmd.a);
+        this.c = new d38(4);
     }
 }

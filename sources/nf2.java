@@ -1,35 +1,57 @@
 // default package
 
-import android.widget.Toast;
-import java.util.ArrayList;
-import org.telegram.tgnet.ResultCallback;
-import org.telegram.tgnet.TLRPC;
+import org.telegram.ui.ActionBar.e;
 
-/* compiled from: r8-map-id-f62e236920763c998eb624a0ee24bec0d616b5d14d253ce5ce80e1d3a8d76c43 */
+/* compiled from: r8-map-id-a1fbd2bd6d1f506293aad2a8b3024b9d8b92e90e827b38a0958e3a1a37fff2c9 */
 /* loaded from: classes2.dex */
-public final class nf2 implements ResultCallback {
-    public final /* synthetic */ dg2 a;
-    public final /* synthetic */ rf2 b;
+public final /* synthetic */ class nf2 implements Runnable {
+    public final /* synthetic */ byte a;
+    public final /* synthetic */ eg2 b;
 
-    public nf2(rf2 rf2Var, dg2 dg2Var) {
-        this.b = rf2Var;
-        this.a = dg2Var;
+    public /* synthetic */ nf2(eg2 eg2Var, byte b) {
+        this.a = b;
+        this.b = eg2Var;
     }
 
-    @Override // org.telegram.tgnet.ResultCallback
-    public final void onComplete(Object obj) {
-        ArrayList d = this.a.d(7);
-        rf2 rf2Var = this.b;
-        or7.f(rf2Var.a).d(new kb2(this, d, (byte) 8));
-        rf2Var.Q1 = false;
-    }
-
-    @Override // org.telegram.tgnet.ResultCallback
-    public final void onError(TLRPC.TL_error tL_error) {
-        Toast.makeText(this.b.getContext(), tL_error.text, 0).show();
-    }
-
-    @Override // org.telegram.tgnet.ResultCallback
-    public final void onError(Throwable th) {
+    @Override // java.lang.Runnable
+    public final void run() {
+        byte b = this.a;
+        eg2 eg2Var = this.b;
+        switch (b) {
+            case 0:
+                eg2Var.m1.f();
+                break;
+            case 1:
+                eg2Var.z0(true);
+                break;
+            case 2:
+                bw1 bw1Var = eg2Var.q1;
+                e e0 = p7b.e0(bw1Var.getMessagesController().M0(Long.valueOf(-bw1Var.a())), true);
+                yg0 yg0Var = new yg0();
+                yg0Var.a = true;
+                e0.setResourceProvider(bw1Var.getResourceProvider());
+                yg0Var.c = new rc((byte) 23);
+                yg0Var.d = new nf2(eg2Var, (byte) 3);
+                yg0Var.b = new nf2(eg2Var, (byte) 4);
+                yg0Var.e = true;
+                eg2Var.M1 = e0;
+                bw1Var.showAsSheet(e0, yg0Var);
+                break;
+            case 3:
+                eg2Var.D0();
+                break;
+            case 4:
+                eg2Var.M1 = null;
+                break;
+            case 5:
+                eg2Var.D0();
+                break;
+            case 6:
+                eg2Var.M1 = null;
+                break;
+            default:
+                eg2Var.J1.c(eg2Var.v1);
+                break;
+        }
     }
 }

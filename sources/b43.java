@@ -1,102 +1,77 @@
 // default package
 
-import android.content.Context;
-import android.content.pm.PackageInfo;
-import android.content.pm.ServiceInfo;
-import android.os.Build;
 import android.os.Bundle;
-import android.util.Log;
-import java.util.ArrayList;
-import java.util.Iterator;
-import java.util.List;
+import java.util.HashMap;
+import java.util.LinkedHashMap;
 
-/* compiled from: r8-map-id-f62e236920763c998eb624a0ee24bec0d616b5d14d253ce5ce80e1d3a8d76c43 */
+/* compiled from: r8-map-id-a1fbd2bd6d1f506293aad2a8b3024b9d8b92e90e827b38a0958e3a1a37fff2c9 */
 /* loaded from: classes.dex */
-public final class b43 {
-    public final Context a;
+public abstract class b43 {
+    public Object a;
 
-    public b43(Context context, byte b) {
+    public b43(byte b) {
         switch (b) {
-            case 1:
-                this.a = context;
+            case 2:
+                this.a = new Object();
                 break;
+            case 3:
             default:
-                context.getClass();
-                this.a = context;
+                this.a = new LinkedHashMap();
+                break;
+            case 4:
+                this.a = new HashMap();
                 break;
         }
     }
 
-    public static p33 a(b43 b43Var, Object obj) {
-        if (obj.equals("androidx.credentials.TYPE_CLEAR_RESTORE_CREDENTIAL")) {
-            return b43Var.c();
-        }
-        if (obj instanceof ox4) {
-            Iterator it = ((ox4) obj).a.iterator();
-            while (it.hasNext()) {
-                if (((o33) it.next()) instanceof qx4) {
-                    return b43Var.c();
-                }
-            }
-        }
-        Context context = b43Var.a;
-        context.getClass();
-        if (context.getPackageManager().hasSystemFeature("android.software.leanback") || context.getPackageManager().hasSystemFeature("android.hardware.type.automotive")) {
-            return b43Var.c();
-        }
-        int i = Build.VERSION.SDK_INT;
-        if (i >= 34) {
-            e43 e43Var = new e43(context);
-            e43 e43Var2 = e43Var.isAvailableOnDevice() ? e43Var : null;
-            return e43Var2 == null ? b43Var.c() : e43Var2;
-        }
-        if (i <= 33) {
-            return b43Var.c();
-        }
+    public abstract Object a(Object obj);
+
+    public Object b(a43 a43Var) {
         return null;
     }
 
-    public final PackageInfo b(int i, String str) {
-        return this.a.getPackageManager().getPackageInfo(str, i);
+    public final Object c(Object obj) {
+        synchronized (((HashMap) this.a)) {
+            if (((HashMap) this.a).containsKey(obj)) {
+                return ((HashMap) this.a).get(obj);
+            }
+            Object a = a(obj);
+            ((HashMap) this.a).put(obj, a);
+            return a;
+        }
     }
 
-    public final p33 c() {
-        String string;
-        Context context = this.a;
-        PackageInfo packageInfo = context.getPackageManager().getPackageInfo(context.getPackageName(), or7.P1);
-        ArrayList arrayList = new ArrayList();
-        ServiceInfo[] serviceInfoArr = packageInfo.services;
-        if (serviceInfoArr != null) {
-            for (ServiceInfo serviceInfo : serviceInfoArr) {
-                Bundle bundle = serviceInfo.metaData;
-                if (bundle != null && (string = bundle.getString("androidx.credentials.CREDENTIAL_PROVIDER_KEY")) != null) {
-                    arrayList.add(string);
-                }
-            }
+    public void d() {
+        synchronized (this.a) {
         }
-        List k = vm2.k(arrayList);
-        if (k.isEmpty()) {
-            return null;
+    }
+
+    public final void e() {
+        synchronized (this) {
         }
-        Iterator it = k.iterator();
-        p33 p33Var = null;
-        while (it.hasNext()) {
-            try {
-                Object newInstance = Class.forName((String) it.next()).getConstructor(Context.class).newInstance(context);
-                newInstance.getClass();
-                p33 p33Var2 = (p33) newInstance;
-                if (!p33Var2.isAvailableOnDevice()) {
-                    continue;
-                } else {
-                    if (p33Var != null) {
-                        Log.i("CredProviderFactory", "Only one active OEM CredentialProvider allowed");
-                        return null;
-                    }
-                    p33Var = p33Var2;
-                }
-            } catch (Throwable unused) {
-            }
+    }
+
+    public final void f() {
+        synchronized (this) {
         }
-        return p33Var;
+        e();
+    }
+
+    public final void g() {
+        synchronized (this) {
+        }
+    }
+
+    public /* synthetic */ b43(Object obj) {
+        this.a = obj;
+    }
+
+    public b43(String str, Bundle bundle) {
+        bundle.getClass();
+        this.a = bundle;
+    }
+
+    public b43(i5d i5dVar, String str, kj5 kj5Var) {
+        this.a = i5dVar;
     }
 }

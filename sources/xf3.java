@@ -1,6 +1,37 @@
 // default package
 
-/* compiled from: r8-map-id-f62e236920763c998eb624a0ee24bec0d616b5d14d253ce5ce80e1d3a8d76c43 */
+import java.util.concurrent.ScheduledFuture;
+import java.util.concurrent.TimeUnit;
+
+/* compiled from: r8-map-id-a1fbd2bd6d1f506293aad2a8b3024b9d8b92e90e827b38a0958e3a1a37fff2c9 */
 /* loaded from: classes.dex */
-public final class xf3 extends cr2 {
+public final /* synthetic */ class xf3 implements bg3 {
+    public final /* synthetic */ byte a;
+    public final /* synthetic */ ag3 b;
+    public final /* synthetic */ Runnable c;
+    public final /* synthetic */ long d;
+    public final /* synthetic */ long e;
+    public final /* synthetic */ TimeUnit f;
+
+    public /* synthetic */ xf3(ag3 ag3Var, Runnable runnable, long j, long j2, TimeUnit timeUnit, byte b) {
+        this.a = b;
+        this.b = ag3Var;
+        this.c = runnable;
+        this.d = j;
+        this.e = j2;
+        this.f = timeUnit;
+    }
+
+    @Override // bg3
+    public final ScheduledFuture a(uu2 uu2Var) {
+        byte b = this.a;
+        Runnable runnable = this.c;
+        ag3 ag3Var = this.b;
+        switch (b) {
+            case 0:
+                return ag3Var.b.scheduleAtFixedRate(new yf3(ag3Var, runnable, uu2Var, (byte) 0), this.d, this.e, this.f);
+            default:
+                return ag3Var.b.scheduleWithFixedDelay(new yf3(ag3Var, runnable, uu2Var, (byte) 2), this.d, this.e, this.f);
+        }
+    }
 }

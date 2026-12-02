@@ -1,38 +1,29 @@
 // default package
 
-import java.math.BigInteger;
+import android.animation.ValueAnimator;
 
-/* compiled from: r8-map-id-f62e236920763c998eb624a0ee24bec0d616b5d14d253ce5ce80e1d3a8d76c43 */
+/* compiled from: r8-map-id-a1fbd2bd6d1f506293aad2a8b3024b9d8b92e90e827b38a0958e3a1a37fff2c9 */
 /* loaded from: classes.dex */
-public final class qd3 implements u3a {
-    public final /* synthetic */ rd3 a;
+public final /* synthetic */ class qd3 implements ValueAnimator.AnimatorUpdateListener {
+    public final /* synthetic */ byte a;
+    public final /* synthetic */ yd3 b;
 
-    public qd3(rd3 rd3Var) {
-        this.a = rd3Var;
+    public /* synthetic */ qd3(yd3 yd3Var, pd9 pd9Var, byte b) {
+        this.a = b;
+        this.b = yd3Var;
     }
 
-    @Override // u3a
-    public final boolean c() {
-        return true;
-    }
-
-    @Override // u3a
-    public final boolean d() {
-        return false;
-    }
-
-    @Override // u3a
-    public final t3a e(long j) {
-        rd3 rd3Var = this.a;
-        long j2 = rd3Var.b;
-        BigInteger valueOf = BigInteger.valueOf((rd3Var.d.i * j) / 1000000);
-        long j3 = rd3Var.c;
-        w3a w3aVar = new w3a(j, mhc.j((valueOf.multiply(BigInteger.valueOf(j3 - j2)).divide(BigInteger.valueOf(rd3Var.f)).longValue() + j2) - 30000, rd3Var.b, j3 - 1));
-        return new t3a(w3aVar, w3aVar);
-    }
-
-    @Override // u3a
-    public final long h() {
-        return (this.a.f * 1000000) / r5.d.i;
+    @Override // android.animation.ValueAnimator.AnimatorUpdateListener
+    public final void onAnimationUpdate(ValueAnimator valueAnimator) {
+        byte b = this.a;
+        yd3 yd3Var = this.b;
+        switch (b) {
+            case 0:
+                yd3Var.Q();
+                break;
+            default:
+                yd3Var.M();
+                break;
+        }
     }
 }

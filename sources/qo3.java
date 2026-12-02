@@ -1,216 +1,172 @@
 // default package
 
+import android.text.TextUtils;
 import java.util.ArrayList;
-import java.util.List;
-import java.util.Locale;
-import java.util.concurrent.ExecutorService;
-import org.telegram.SQLite.SQLiteCursor;
-import org.telegram.SQLite.SQLiteDatabase;
-import org.telegram.SQLite.SQLiteException;
-import org.telegram.SQLite.SQLitePreparedStatement;
-import org.telegram.messenger.beta.R;
-import org.telegram.tgnet.TLObject;
-import org.telegram.tgnet.tl.TL_stories;
-import org.telegram.ui.ActionBar.e;
-import org.telegram.ui.Dictation.DictationLid;
-import org.telegram.ui.LaunchActivity;
+import org.json.JSONArray;
+import org.json.JSONObject;
+import org.scilab.forge.jlatexmath.TeXSymbolParser;
+import org.telegram.ui.Dictation.DictationAsr;
 
-/* compiled from: r8-map-id-f62e236920763c998eb624a0ee24bec0d616b5d14d253ce5ce80e1d3a8d76c43 */
+/* compiled from: r8-map-id-a1fbd2bd6d1f506293aad2a8b3024b9d8b92e90e827b38a0958e3a1a37fff2c9 */
 /* loaded from: classes2.dex */
-public final /* synthetic */ class qo3 implements Runnable {
-    public final /* synthetic */ byte a = 1;
-    public final /* synthetic */ int b;
-    public final /* synthetic */ long c;
-    public final /* synthetic */ boolean d;
-    public final /* synthetic */ Object e;
-    public final /* synthetic */ Object f;
+public final class qo3 {
+    public final so3 a;
+    public final lo3 b;
+    public final String c;
+    public final jf d;
+    public final StringBuilder e;
+    public final ArrayList f;
+    public volatile int[] g;
+    public po3 h;
+    public int i;
+    public String j;
+    public int k;
+    public boolean l;
+    public volatile boolean m;
+    public volatile boolean n;
+    public volatile int o;
+    public volatile String p;
+    public vp3 q;
 
-    public /* synthetic */ qo3(ro3 ro3Var, boolean z, float[] fArr, long j, int i) {
-        this.e = ro3Var;
-        this.d = z;
-        this.f = fArr;
-        this.c = j;
-        this.b = i;
+    public qo3(so3 so3Var, no3 no3Var, po3 po3Var, jf jfVar) {
+        StringBuilder sb = new StringBuilder();
+        this.e = sb;
+        this.f = new ArrayList();
+        this.j = "";
+        this.o = -1;
+        this.a = so3Var;
+        this.b = (lo3) no3Var.b;
+        this.c = (String) no3Var.c;
+        this.d = jfVar;
+        if (po3Var == null || TextUtils.isEmpty(po3Var.a)) {
+            return;
+        }
+        sb.append(po3Var.a);
+        int[] iArr = po3Var.b;
+        int length = iArr.length;
+        int i = 0;
+        while (i < length) {
+            i = jg4.g(iArr[i], i, 1, this.f);
+        }
+        this.g = po3Var.b;
+        this.h = po3Var;
+        this.o = po3Var.c;
     }
 
-    /* JADX WARN: Removed duplicated region for block: B:15:0x00b1  */
-    /* JADX WARN: Removed duplicated region for block: B:17:0x00b6  */
-    /* JADX WARN: Removed duplicated region for block: B:19:? A[RETURN, SYNTHETIC] */
-    /* JADX WARN: Removed duplicated region for block: B:23:0x00bd  */
-    /* JADX WARN: Removed duplicated region for block: B:25:0x00c2  */
-    @Override // java.lang.Runnable
+    /* JADX WARN: Removed duplicated region for block: B:40:0x00e7  */
+    /* JADX WARN: Removed duplicated region for block: B:43:? A[RETURN, SYNTHETIC] */
     /*
         Code decompiled incorrectly, please refer to instructions dump.
     */
-    public final void run() {
-        TL_stories.StoryItem storyItem;
-        SQLiteCursor queryFinalized;
-        byte b = this.a;
-        r4 = null;
-        r4 = null;
-        r4 = null;
-        r4 = null;
-        SQLitePreparedStatement sQLitePreparedStatement = null;
-        mbb a = null;
-        int i = this.b;
-        long j = this.c;
-        boolean z = this.d;
-        Object obj = this.f;
-        Object obj2 = this.e;
-        switch (b) {
-            case 0:
-                ro3 ro3Var = (ro3) obj2;
-                float[] fArr = (float[]) obj;
-                ExecutorService executorService = DictationLid.a;
-                ro3Var.a(z ? fArr : null, j, i);
-                return;
-            case 1:
-                LaunchActivity launchActivity = (LaunchActivity) obj2;
-                TLObject tLObject = (TLObject) obj;
-                String str = LaunchActivity.C1;
-                if (tLObject instanceof TL_stories.TL_stories_stories) {
-                    TL_stories.TL_stories_stories tL_stories_stories = (TL_stories.TL_stories_stories) tLObject;
-                    int i2 = 0;
-                    while (true) {
-                        if (i2 >= tL_stories_stories.stories.size()) {
-                            storyItem = null;
-                        } else if (tL_stories_stories.stories.get(i2).id == i) {
-                            storyItem = tL_stories_stories.stories.get(i2);
-                        } else {
-                            i2++;
-                        }
-                    }
-                    if (storyItem != null) {
-                        storyItem.dialogId = j;
-                        e Q = LaunchActivity.Q();
-                        if (Q != null) {
-                            if (Q instanceof yk3) {
-                                try {
-                                    a = mbb.a(((yk3) Q).F0.h);
-                                } catch (Exception unused) {
-                                }
-                            }
-                            mbb mbbVar = a;
-                            Q.getOrCreateStoryViewer().z();
-                            ArrayList arrayList = new ArrayList();
-                            arrayList.add(Long.valueOf(j));
-                            if (z) {
-                                Q.getOrCreateStoryViewer().w1 = true;
-                            }
-                            Q.getOrCreateStoryViewer().K(launchActivity, storyItem, arrayList, 0, null, null, mbbVar, false);
-                            return;
-                        }
-                        return;
-                    }
-                }
-                p31.Y().Q(R.raw.error, 36, ue6.M0(2131744247, null)).k(false);
-                return;
-            case 2:
-                vi7 vi7Var = (vi7) obj2;
-                String str2 = (String) obj;
-                if (z) {
-                    try {
-                        SQLiteDatabase sQLiteDatabase = vi7Var.b;
-                        StringBuilder sb = new StringBuilder();
-                        Locale locale = Locale.US;
-                        sb.append("SELECT " + str2 + " FROM dialogs WHERE did = ");
-                        sb.append(j);
-                        queryFinalized = sQLiteDatabase.queryFinalized(sb.toString(), new Object[0]);
-                        try {
-                            try {
-                                r2 = queryFinalized.next() ? Math.max(0, queryFinalized.intValue(0)) : 0;
-                                queryFinalized.dispose();
-                            } catch (SQLiteException e) {
-                                e = e;
-                                e.printStackTrace();
-                                if (sQLitePreparedStatement != null) {
-                                    sQLitePreparedStatement.dispose();
-                                }
-                                if (queryFinalized == null) {
-                                    queryFinalized.dispose();
-                                    return;
-                                }
-                                return;
-                            }
-                        } catch (Throwable th) {
-                            th = th;
-                            if (sQLitePreparedStatement != null) {
-                                sQLitePreparedStatement.dispose();
-                            }
-                            if (queryFinalized != null) {
-                                queryFinalized.dispose();
-                            }
-                            throw th;
-                        }
-                    } catch (SQLiteException e2) {
-                        e = e2;
-                        queryFinalized = null;
-                    } catch (Throwable th2) {
-                        th = th2;
-                        queryFinalized = null;
-                        if (sQLitePreparedStatement != null) {
-                        }
-                        if (queryFinalized != null) {
-                        }
-                        throw th;
-                    }
-                }
-                int i3 = r2 + i;
-                SQLiteDatabase sQLiteDatabase2 = vi7Var.getMessagesStorage().b;
-                Locale locale2 = Locale.US;
-                SQLitePreparedStatement executeFast = sQLiteDatabase2.executeFast("UPDATE dialogs SET " + str2 + " = ? WHERE did = ?");
-                try {
-                    executeFast.bindInteger(1, i3);
-                    executeFast.bindLong(2, j);
-                    executeFast.step();
-                    executeFast.dispose();
-                    return;
-                } catch (SQLiteException e3) {
-                    e = e3;
-                    queryFinalized = null;
-                    sQLitePreparedStatement = executeFast;
-                    e.printStackTrace();
-                    if (sQLitePreparedStatement != null) {
-                    }
-                    if (queryFinalized == null) {
-                    }
-                } catch (Throwable th3) {
-                    th = th3;
-                    queryFinalized = null;
-                    sQLitePreparedStatement = executeFast;
-                    if (sQLitePreparedStatement != null) {
-                    }
-                    if (queryFinalized != null) {
-                    }
-                    throw th;
-                }
-            default:
-                ((vi7) obj2).E1(this.c, (List) obj, this.d, true, this.b);
-                return;
+    public final void a(String str) {
+        boolean z;
+        if (str == null || str.length() <= 2) {
+            return;
         }
+        boolean z2 = false;
+        try {
+            JSONArray jSONArray = new JSONArray(str);
+            z = false;
+            for (int i = 0; i < jSONArray.length(); i++) {
+                try {
+                    JSONObject jSONObject = jSONArray.getJSONObject(i);
+                    String optString = jSONObject.optString(TeXSymbolParser.TYPE_ATTR);
+                    int hashCode = optString.hashCode();
+                    if (hashCode != -1613589672) {
+                        if (hashCode != -1354815177) {
+                            if (hashCode == -792934015 && optString.equals("partial")) {
+                                StringBuilder sb = new StringBuilder();
+                                this.l = DictationAsr.w(jSONObject.optJSONArray("open"), jSONObject.optJSONArray("tail"));
+                                DictationAsr.m(sb, jSONObject.optJSONArray("open"), null, 0);
+                                this.k = sb.length();
+                                DictationAsr.m(sb, jSONObject.optJSONArray("tail"), null, 0);
+                                this.j = sb.toString();
+                                z = true;
+                            }
+                        } else if (optString.equals("commit")) {
+                            DictationAsr.m(this.e, jSONObject.optJSONArray("words"), this.f, this.i);
+                            z = true;
+                        }
+                    } else if (optString.equals("language")) {
+                        String optString2 = jSONObject.optString("lang");
+                        ve4.b("Dictation: tinyasr: language → " + optString2);
+                        if (!TextUtils.isEmpty(optString2)) {
+                            this.p = DictationAsr.n(optString2);
+                        }
+                    }
+                } catch (Exception e) {
+                    e = e;
+                    z2 = z;
+                    ve4.d("Dictation: tinyasr: unreadable events (" + str.length() + " chars): " + e.getClass().getSimpleName());
+                    z = z2;
+                    if (z) {
+                    }
+                }
+            }
+        } catch (Exception e2) {
+            e = e2;
+        }
+        if (z) {
+            return;
+        }
+        b(null);
     }
 
-    public /* synthetic */ qo3(vi7 vi7Var, long j, List list, boolean z, int i) {
-        this.e = vi7Var;
-        this.c = j;
-        this.f = list;
-        this.d = z;
-        this.b = i;
-    }
-
-    public /* synthetic */ qo3(vi7 vi7Var, boolean z, String str, long j, int i, String str2) {
-        this.e = vi7Var;
-        this.d = z;
-        this.f = str;
-        this.c = j;
-        this.b = i;
-    }
-
-    public /* synthetic */ qo3(LaunchActivity launchActivity, TLObject tLObject, int i, long j, boolean z) {
-        this.e = launchActivity;
-        this.f = tLObject;
-        this.b = i;
-        this.c = j;
-        this.d = z;
+    public final void b(final Runnable runnable) {
+        final String sb = this.e.toString();
+        final String str = this.j;
+        final boolean z = this.l;
+        final int i = this.k;
+        final int max = Math.max(0, this.o);
+        final String p = DictationAsr.p(sb, str, z);
+        int size = this.f.size();
+        final int[] iArr = new int[size];
+        for (int i2 = 0; i2 < size; i2++) {
+            iArr[i2] = ((Integer) this.f.get(i2)).intValue();
+        }
+        ol.d3(new Runnable() { // from class: oo3
+            @Override // java.lang.Runnable
+            public final void run() {
+                qo3 qo3Var = qo3.this;
+                int[] iArr2 = iArr;
+                int i3 = max;
+                String str2 = p;
+                String str3 = sb;
+                String str4 = str;
+                boolean z2 = z;
+                int i4 = i;
+                Runnable runnable2 = runnable;
+                if (qo3Var.n) {
+                    return;
+                }
+                qo3Var.g = iArr2;
+                if (i3 > 0 && !str2.isEmpty()) {
+                    qo3Var.h = new po3(i3, str2, iArr2);
+                }
+                jf jfVar = qo3Var.d;
+                dq3 dq3Var = (dq3) jfVar.c;
+                int i5 = jfVar.b;
+                no3 no3Var = (no3) jfVar.d;
+                if (!dq3Var.h && i5 == dq3Var.r) {
+                    String p2 = DictationAsr.p(str3, str4, z2);
+                    dq3Var.q = p2;
+                    if (!p2.trim().isEmpty()) {
+                        qo3 qo3Var2 = dq3Var.n;
+                        String str5 = qo3Var2 != null ? qo3Var2.p : null;
+                        if (str5 == null) {
+                            str5 = no3Var.t();
+                        }
+                        dq3Var.m(str5);
+                    }
+                    int length = i4 <= 0 ? str3.length() : DictationAsr.p(str3, str4.substring(0, i4), z2).length();
+                    if (!dq3Var.g) {
+                        dq3Var.c.h(length, dq3Var.q);
+                    }
+                }
+                if (runnable2 != null) {
+                    runnable2.run();
+                }
+            }
+        });
     }
 }

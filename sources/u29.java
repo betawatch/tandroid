@@ -1,49 +1,30 @@
 // default package
 
-import android.os.Parcel;
-import android.os.Parcelable;
+import android.content.ClipboardManager;
+import org.telegram.ui.ActionBar.e;
 
-/* JADX WARN: Failed to restore enum class, 'enum' modifier and super class removed */
-/* JADX WARN: Unknown enum class pattern. Please report as an issue! */
-/* compiled from: r8-map-id-f62e236920763c998eb624a0ee24bec0d616b5d14d253ce5ce80e1d3a8d76c43 */
-/* loaded from: classes.dex */
-public final class u29 implements Parcelable {
+/* compiled from: r8-map-id-a1fbd2bd6d1f506293aad2a8b3024b9d8b92e90e827b38a0958e3a1a37fff2c9 */
+/* loaded from: classes2.dex */
+public final /* synthetic */ class u29 implements ClipboardManager.OnPrimaryClipChangedListener {
+    public final /* synthetic */ byte a;
+    public final /* synthetic */ e b;
 
-    /* JADX INFO: Fake field, exist only in values array */
-    u29 EF5;
-    public static final /* synthetic */ u29[] a = {new u29("PUBLIC_KEY", 0)};
-    public static final Parcelable.Creator<u29> CREATOR = new vjd((byte) 1);
+    public /* synthetic */ u29(e eVar, byte b) {
+        this.a = b;
+        this.b = eVar;
+    }
 
-    public static u29 a(String str) {
-        for (u29 u29Var : values()) {
-            u29Var.getClass();
-            if (str.equals("public-key")) {
-                return u29Var;
-            }
+    @Override // android.content.ClipboardManager.OnPrimaryClipChangedListener
+    public final void onPrimaryClipChanged() {
+        byte b = this.a;
+        e eVar = this.b;
+        switch (b) {
+            case 0:
+                ((z29) eVar).c0();
+                break;
+            default:
+                ((s0d) eVar).k0(true);
+                break;
         }
-        throw new t29(rw6.o("PublicKeyCredentialType ", str, " not supported"));
-    }
-
-    public static u29 valueOf(String str) {
-        return (u29) Enum.valueOf(u29.class, str);
-    }
-
-    public static u29[] values() {
-        return (u29[]) a.clone();
-    }
-
-    @Override // android.os.Parcelable
-    public final int describeContents() {
-        return 0;
-    }
-
-    @Override // java.lang.Enum
-    public final String toString() {
-        return "public-key";
-    }
-
-    @Override // android.os.Parcelable
-    public final void writeToParcel(Parcel parcel, int i) {
-        parcel.writeString("public-key");
     }
 }

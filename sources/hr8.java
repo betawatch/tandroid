@@ -1,30 +1,45 @@
 // default package
 
-/* JADX WARN: Failed to restore enum class, 'enum' modifier and super class removed */
-/* JADX WARN: Unknown enum class pattern. Please report as an issue! */
-/* compiled from: r8-map-id-f62e236920763c998eb624a0ee24bec0d616b5d14d253ce5ce80e1d3a8d76c43 */
-/* loaded from: classes.dex */
-public final class hr8 {
-    public static final hr8 a;
-    public static final hr8 b;
-    public static final hr8 c;
-    public static final /* synthetic */ hr8[] d;
+import android.view.ViewGroup;
+import java.util.ArrayList;
+import org.telegram.tgnet.ConnectionsManager;
+import org.telegram.tgnet.TLRPC;
 
-    static {
-        hr8 hr8Var = new hr8("DEFAULT", 0);
-        a = hr8Var;
-        hr8 hr8Var2 = new hr8("VERY_LOW", 1);
-        b = hr8Var2;
-        hr8 hr8Var3 = new hr8("HIGHEST", 2);
-        c = hr8Var3;
-        d = new hr8[]{hr8Var, hr8Var2, hr8Var3};
+/* compiled from: r8-map-id-a1fbd2bd6d1f506293aad2a8b3024b9d8b92e90e827b38a0958e3a1a37fff2c9 */
+/* loaded from: classes2.dex */
+public final class hr8 extends lc9 {
+    public final /* synthetic */ xp8 c;
+
+    public hr8(xp8 xp8Var) {
+        this.c = xp8Var;
     }
 
-    public static hr8 valueOf(String str) {
-        return (hr8) Enum.valueOf(hr8.class, str);
+    @Override // lc9
+    public final boolean D(pd9 pd9Var) {
+        return false;
     }
 
-    public static hr8[] values() {
-        return (hr8[]) d.clone();
+    @Override // sc9
+    public final int b() {
+        return ConnectionsManager.DEFAULT_DATACENTER_ID;
+    }
+
+    @Override // sc9
+    public final void t(pd9 pd9Var, int i) {
+        ArrayList arrayList = this.c.f3;
+        if (arrayList.isEmpty()) {
+            return;
+        }
+        jr8 jr8Var = (jr8) pd9Var.a;
+        jr8Var.r = (TLRPC.Document) arrayList.get(i % arrayList.size());
+        jr8Var.s = true;
+        jr8Var.a(!r2.k3, false, false);
+    }
+
+    @Override // sc9
+    public final pd9 x(ViewGroup viewGroup, int i) {
+        jr8 jr8Var = new jr8(this.c, viewGroup.getContext());
+        jr8Var.setLayoutParams(new bd9(-1, -2));
+        return new wb9(jr8Var);
     }
 }

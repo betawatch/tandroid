@@ -1,35 +1,39 @@
 // default package
 
-/* compiled from: r8-map-id-f62e236920763c998eb624a0ee24bec0d616b5d14d253ce5ce80e1d3a8d76c43 */
-/* loaded from: classes.dex */
-public final class qa0 {
-    public final long a;
-    public final db0 b;
-    public final ba0 c;
+import java.util.Arrays;
 
-    public qa0(long j, db0 db0Var, ba0 ba0Var) {
-        this.a = j;
-        this.b = db0Var;
-        this.c = ba0Var;
+/* compiled from: r8-map-id-a1fbd2bd6d1f506293aad2a8b3024b9d8b92e90e827b38a0958e3a1a37fff2c9 */
+/* loaded from: classes.dex */
+public final class qa0 extends g94 {
+    public final byte[] a;
+    public final byte[] b;
+
+    public qa0(byte[] bArr, byte[] bArr2) {
+        this.a = bArr;
+        this.b = bArr2;
     }
 
     public final boolean equals(Object obj) {
         if (obj == this) {
             return true;
         }
-        if (!(obj instanceof qa0)) {
-            return false;
+        if (obj instanceof g94) {
+            g94 g94Var = (g94) obj;
+            boolean z = g94Var instanceof qa0;
+            if (Arrays.equals(this.a, ((qa0) g94Var).a)) {
+                if (Arrays.equals(this.b, ((qa0) g94Var).b)) {
+                    return true;
+                }
+            }
         }
-        qa0 qa0Var = (qa0) obj;
-        return this.a == qa0Var.a && this.b.equals(qa0Var.b) && this.c.equals(qa0Var.c);
+        return false;
     }
 
     public final int hashCode() {
-        long j = this.a;
-        return ((((((int) ((j >>> 32) ^ j)) ^ 1000003) * 1000003) ^ this.b.hashCode()) * 1000003) ^ this.c.hashCode();
+        return ((Arrays.hashCode(this.a) ^ 1000003) * 1000003) ^ Arrays.hashCode(this.b);
     }
 
     public final String toString() {
-        return "PersistedEvent{id=" + this.a + ", transportContext=" + this.b + ", event=" + this.c + "}";
+        return "ExperimentIds{clearBlob=" + Arrays.toString(this.a) + ", encryptedBlob=" + Arrays.toString(this.b) + "}";
     }
 }

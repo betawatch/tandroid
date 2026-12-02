@@ -5,22 +5,22 @@ import android.content.IntentSender;
 import android.os.Bundle;
 import android.os.ResultReceiver;
 
-/* compiled from: r8-map-id-f62e236920763c998eb624a0ee24bec0d616b5d14d253ce5ce80e1d3a8d76c43 */
+/* compiled from: r8-map-id-a1fbd2bd6d1f506293aad2a8b3024b9d8b92e90e827b38a0958e3a1a37fff2c9 */
 /* loaded from: classes.dex */
-public class ProxyBillingActivityV2 extends sr2 {
-    public u9 K;
-    public u9 L;
-    public u9 M;
+public class ProxyBillingActivityV2 extends fs2 {
+    public v9 K;
+    public v9 L;
+    public v9 M;
     public ResultReceiver N;
     public ResultReceiver O;
     public ResultReceiver P;
 
-    @Override // sr2, rr2, android.app.Activity
+    @Override // fs2, es2, android.app.Activity
     public final void onCreate(Bundle bundle) {
         super.onCreate(bundle);
-        this.K = t(new jc9(this, (byte) 29), new s9((byte) 2));
-        this.L = t(new bc9(this, (byte) 28), new s9((byte) 2));
-        this.M = t(new zed(this, (byte) 3), new s9((byte) 2));
+        this.K = s(new xed(this, (byte) 4), new t9((byte) 2));
+        this.L = s(new hxd(this), new t9((byte) 2));
+        this.M = s(new yc9(this, (byte) 26), new t9((byte) 2));
         if (bundle != null) {
             if (bundle.containsKey("alternative_billing_only_dialog_result_receiver")) {
                 this.N = (ResultReceiver) bundle.getParcelable("alternative_billing_only_dialog_result_receiver");
@@ -34,39 +34,39 @@ public class ProxyBillingActivityV2 extends sr2 {
             }
             return;
         }
-        hrd.g("ProxyBillingActivityV2", "Launching Play Store billing dialog");
+        hsd.g("ProxyBillingActivityV2", "Launching Play Store billing dialog");
         if (getIntent().hasExtra("ALTERNATIVE_BILLING_ONLY_DIALOG_INTENT")) {
             PendingIntent pendingIntent = (PendingIntent) getIntent().getParcelableExtra("ALTERNATIVE_BILLING_ONLY_DIALOG_INTENT");
             this.N = (ResultReceiver) getIntent().getParcelableExtra("alternative_billing_only_dialog_result_receiver");
-            u9 u9Var = this.K;
+            v9 v9Var = this.K;
             pendingIntent.getClass();
             IntentSender intentSender = pendingIntent.getIntentSender();
             intentSender.getClass();
-            u9Var.a(new mu5(intentSender, null, 0, 0));
+            v9Var.a(new hv5(intentSender, null, 0, 0));
             return;
         }
         if (getIntent().hasExtra("external_payment_dialog_pending_intent")) {
             PendingIntent pendingIntent2 = (PendingIntent) getIntent().getParcelableExtra("external_payment_dialog_pending_intent");
             this.O = (ResultReceiver) getIntent().getParcelableExtra("external_payment_dialog_result_receiver");
-            u9 u9Var2 = this.L;
+            v9 v9Var2 = this.L;
             pendingIntent2.getClass();
             IntentSender intentSender2 = pendingIntent2.getIntentSender();
             intentSender2.getClass();
-            u9Var2.a(new mu5(intentSender2, null, 0, 0));
+            v9Var2.a(new hv5(intentSender2, null, 0, 0));
             return;
         }
         if (getIntent().hasExtra("external_offer_flow_pending_intent")) {
             PendingIntent pendingIntent3 = (PendingIntent) getIntent().getParcelableExtra("external_offer_flow_pending_intent");
             this.P = (ResultReceiver) getIntent().getParcelableExtra("external_offer_flow_result_receiver");
-            u9 u9Var3 = this.M;
+            v9 v9Var3 = this.M;
             pendingIntent3.getClass();
             IntentSender intentSender3 = pendingIntent3.getIntentSender();
             intentSender3.getClass();
-            u9Var3.a(new mu5(intentSender3, null, 0, 0));
+            v9Var3.a(new hv5(intentSender3, null, 0, 0));
         }
     }
 
-    @Override // sr2, rr2, android.app.Activity
+    @Override // fs2, es2, android.app.Activity
     public final void onSaveInstanceState(Bundle bundle) {
         super.onSaveInstanceState(bundle);
         ResultReceiver resultReceiver = this.N;

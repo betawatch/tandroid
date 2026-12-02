@@ -1,79 +1,40 @@
 // default package
 
 import android.content.Context;
-import android.text.TextUtils;
+import android.graphics.Rect;
+import android.view.MotionEvent;
 import android.view.View;
-import android.widget.LinearLayout;
 
-/* compiled from: r8-map-id-f62e236920763c998eb624a0ee24bec0d616b5d14d253ce5ce80e1d3a8d76c43 */
+/* compiled from: r8-map-id-a1fbd2bd6d1f506293aad2a8b3024b9d8b92e90e827b38a0958e3a1a37fff2c9 */
 /* loaded from: classes2.dex */
-public final class a9c extends gdc {
-    static {
-        gdc.h(new a9c());
+public final class a9c extends mc9 {
+    public final /* synthetic */ p9c f3;
+
+    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
+    public a9c(p9c p9cVar, Context context) {
+        super(context, null);
+        this.f3 = p9cVar;
     }
 
-    public static hdc i(int i, String str, String str2, String str3, y8c y8cVar) {
-        return j(i, str, str2, str3, y8cVar, false, null, null);
+    @Override // mc9, android.view.ViewGroup, android.view.View
+    public final boolean dispatchTouchEvent(MotionEvent motionEvent) {
+        if (motionEvent.getAction() == 0) {
+            float y = motionEvent.getY();
+            p9c p9cVar = this.f3;
+            if (y < p9cVar.A0(true) - getTop()) {
+                p9cVar.dismiss();
+                return true;
+            }
+        }
+        return super.dispatchTouchEvent(motionEvent);
     }
 
-    public static hdc j(int i, String str, String str2, String str3, View.OnClickListener onClickListener, boolean z, View.OnClickListener onClickListener2, b0 b0Var) {
-        hdc L = hdc.L(a9c.class);
-        L.d = i;
-        L.m = str;
-        L.n = str2;
-        L.o = str3;
-        L.E = onClickListener;
-        L.e = z;
-        L.F = onClickListener2;
-        L.H = b0Var;
-        return L;
+    @Override // androidx.recyclerview.widget.RecyclerView, android.view.ViewGroup
+    public final boolean onRequestFocusInDescendants(int i, Rect rect) {
+        return true;
     }
 
-    @Override // gdc
-    public final void b(View view, hdc hdcVar, boolean z, qec qecVar, vec vecVar) {
-        b9c b9cVar = (b9c) view;
-        CharSequence charSequence = hdcVar.m;
-        CharSequence charSequence2 = hdcVar.n;
-        CharSequence charSequence3 = hdcVar.o;
-        View.OnClickListener onClickListener = hdcVar.E;
-        boolean z2 = hdcVar.e;
-        View.OnClickListener onClickListener2 = hdcVar.F;
-        Object obj = hdcVar.H;
-        View.OnClickListener onClickListener3 = obj instanceof View.OnClickListener ? (View.OnClickListener) obj : null;
-        LinearLayout linearLayout = b9cVar.r;
-        LinearLayout linearLayout2 = b9cVar.h;
-        LinearLayout linearLayout3 = b9cVar.b;
-        b9cVar.c.setText(charSequence);
-        b9cVar.d.setText(charSequence2);
-        b9cVar.e.setText(charSequence3);
-        b9cVar.f.setVisibility(onClickListener != null ? 0 : 8);
-        linearLayout3.setOnClickListener(onClickListener);
-        linearLayout3.setClickable(onClickListener != null);
-        b9cVar.n.a(z2, false);
-        linearLayout2.setVisibility(onClickListener2 != null ? 0 : 8);
-        linearLayout2.setOnClickListener(onClickListener2);
-        linearLayout.setVisibility(onClickListener3 != null ? 0 : 8);
-        linearLayout.setOnClickListener(new hnb(b9cVar, onClickListener3, (byte) 6));
-        b9cVar.updateColors();
-    }
-
-    @Override // gdc
-    public final boolean c(hdc hdcVar, hdc hdcVar2) {
-        return TextUtils.equals(hdcVar.m, hdcVar2.m) && TextUtils.equals(hdcVar.n, hdcVar2.n) && TextUtils.equals(hdcVar.o, hdcVar2.o) && hdcVar.F == hdcVar2.F;
-    }
-
-    @Override // gdc
-    public final View d(Context context, ub9 ub9Var, int i, atb atbVar) {
-        return new b9c(context, atbVar);
-    }
-
-    @Override // gdc
-    public final boolean e(hdc hdcVar, hdc hdcVar2) {
-        return hdcVar.d == hdcVar2.d;
-    }
-
-    @Override // gdc
-    public final boolean f() {
-        return false;
+    @Override // androidx.recyclerview.widget.RecyclerView, android.view.ViewGroup, android.view.ViewParent
+    public final void requestChildFocus(View view, View view2) {
     }
 }

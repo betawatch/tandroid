@@ -1,19 +1,20 @@
 // default package
 
-/* compiled from: r8-map-id-f62e236920763c998eb624a0ee24bec0d616b5d14d253ce5ce80e1d3a8d76c43 */
-/* loaded from: classes2.dex */
-public final class wf8 extends prb {
-    public final /* synthetic */ byte q0;
+import android.util.FloatProperty;
 
-    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
-    public /* synthetic */ wf8(hcb hcbVar, d73 d73Var, byte b) {
-        super(hcbVar, d73Var);
-        this.q0 = b;
+/* compiled from: r8-map-id-a1fbd2bd6d1f506293aad2a8b3024b9d8b92e90e827b38a0958e3a1a37fff2c9 */
+/* loaded from: classes2.dex */
+public final class wf8 extends FloatProperty {
+    public wf8() {
+        super("progress");
     }
 
-    @Override // srb
-    public final int n() {
-        byte b = this.q0;
-        return 0;
+    @Override // android.util.Property
+    public final Object get(Object obj) {
+        return Float.valueOf(((ni8) obj).a);
+    }
+
+    public final void setValue(Object obj, float f) {
+        ((ni8) obj).b(f);
     }
 }

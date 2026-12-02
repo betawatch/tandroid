@@ -1,44 +1,28 @@
 // default package
 
-import android.view.MenuItem;
-import java.lang.reflect.Method;
+import android.text.Editable;
+import android.text.TextWatcher;
+import org.telegram.ui.ActionBar.e;
+import org.telegram.ui.Components.EditTextBoldCursor;
 
-/* compiled from: r8-map-id-f62e236920763c998eb624a0ee24bec0d616b5d14d253ce5ce80e1d3a8d76c43 */
-/* loaded from: classes.dex */
-public final class ukb implements MenuItem.OnMenuItemClickListener {
-    public static final Class[] d = {MenuItem.class};
-    public final /* synthetic */ byte a = 0;
-    public Object b;
-    public Object c;
+/* compiled from: r8-map-id-a1fbd2bd6d1f506293aad2a8b3024b9d8b92e90e827b38a0958e3a1a37fff2c9 */
+/* loaded from: classes2.dex */
+public interface ukb {
+    boolean a();
 
-    public ukb(r57 r57Var, MenuItem.OnMenuItemClickListener onMenuItemClickListener) {
-        this.c = r57Var;
-        this.b = onMenuItemClickListener;
-    }
+    void d(TextWatcher textWatcher);
 
-    @Override // android.view.MenuItem.OnMenuItemClickListener
-    public final boolean onMenuItemClick(MenuItem menuItem) {
-        switch (this.a) {
-            case 0:
-                Object obj = this.b;
-                Method method = (Method) this.c;
-                boolean z = false;
-                try {
-                    if (method.getReturnType() == Boolean.TYPE) {
-                        z = ((Boolean) method.invoke(obj, menuItem)).booleanValue();
-                    } else {
-                        method.invoke(obj, menuItem);
-                        z = true;
-                    }
-                } catch (Exception e) {
-                    rmb.h(e);
-                }
-                return z;
-            default:
-                return ((MenuItem.OnMenuItemClickListener) this.b).onMenuItemClick(((r57) this.c).f(menuItem));
-        }
-    }
+    EditTextBoldCursor getEditField();
 
-    public /* synthetic */ ukb() {
-    }
+    float getEditFieldBottomOffset();
+
+    Editable getEditText();
+
+    CharSequence getFieldText();
+
+    e getParentFragment();
+
+    int getVisibility();
+
+    void setFieldText(CharSequence charSequence);
 }

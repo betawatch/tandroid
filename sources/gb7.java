@@ -1,95 +1,100 @@
 // default package
 
-import android.util.SparseArray;
 import java.util.ArrayList;
 import org.telegram.messenger.Utilities;
-import org.telegram.tgnet.TLRPC;
-import org.telegram.tgnet.tl.TL_update;
+import org.telegram.ui.SecretMediaViewer;
 
-/* compiled from: r8-map-id-f62e236920763c998eb624a0ee24bec0d616b5d14d253ce5ce80e1d3a8d76c43 */
+/* compiled from: r8-map-id-a1fbd2bd6d1f506293aad2a8b3024b9d8b92e90e827b38a0958e3a1a37fff2c9 */
 /* loaded from: classes.dex */
 public final /* synthetic */ class gb7 implements Runnable {
-    public final /* synthetic */ byte a = 1;
-    public final /* synthetic */ fg7 b;
-    public final /* synthetic */ long c;
-    public final /* synthetic */ int d;
-    public final /* synthetic */ long e;
-    public final /* synthetic */ Object f;
-    public final /* synthetic */ Object h;
-    public final /* synthetic */ Object n;
-    public final /* synthetic */ Object r;
+    public final /* synthetic */ byte a;
+    public final /* synthetic */ zg7 b;
+    public final /* synthetic */ am6 c;
+    public final /* synthetic */ am6 d;
 
-    public /* synthetic */ gb7(fg7 fg7Var, ArrayList arrayList, long j, TLRPC.updates_ChannelDifference updates_channeldifference, TLRPC.Chat chat, fl6 fl6Var, int i, long j2) {
-        this.b = fg7Var;
-        this.f = arrayList;
-        this.c = j;
-        this.h = updates_channeldifference;
-        this.n = chat;
-        this.r = fl6Var;
-        this.d = i;
-        this.e = j2;
+    public /* synthetic */ gb7(zg7 zg7Var, am6 am6Var, am6 am6Var2, byte b) {
+        this.a = b;
+        this.b = zg7Var;
+        this.c = am6Var;
+        this.d = am6Var2;
     }
 
-    /* JADX WARN: Type inference failed for: r8v1, types: [java.io.Serializable, java.lang.Runnable[]] */
     @Override // java.lang.Runnable
     public final void run() {
-        int i = 0;
+        byte b;
+        ArrayList arrayList;
+        byte b2 = 0;
         switch (this.a) {
             case 0:
-                fg7 fg7Var = this.b;
-                boolean[] zArr = (boolean[]) this.f;
-                vi7 vi7Var = (vi7) this.h;
-                long j = this.c;
-                ?? r8 = (Runnable[]) this.n;
-                long j2 = this.e;
-                int i2 = this.d;
-                uf7 uf7Var = (uf7) this.r;
-                if (!zArr[0]) {
-                    gl.d3(new pe(fg7Var, zArr, vi7Var.P(j), r8, j2, i2, uf7Var, (byte) 3));
-                    break;
+                zg7 zg7Var = this.b;
+                am6 am6Var = this.c;
+                am6 am6Var2 = this.d;
+                if (am6Var != null) {
+                    int i = 0;
+                    for (int m = am6Var.m(); i < m; m = m) {
+                        ArrayList arrayList2 = (ArrayList) am6Var.n(i);
+                        zg7Var.Y(arrayList2, null, null, am6Var.j(i), true, 0, !arrayList2.isEmpty() && ((Integer) arrayList2.get(0)).intValue() > 0, 0L, null, 0);
+                        i++;
+                    }
                 }
+                if (am6Var2 != null) {
+                    boolean z = SecretMediaViewer.e() && SecretMediaViewer.d().s;
+                    t87 t87Var = z ? SecretMediaViewer.d().g0 : null;
+                    int m2 = am6Var2.m();
+                    int i2 = 0;
+                    while (i2 < m2) {
+                        long j = am6Var2.j(i2);
+                        ArrayList arrayList3 = (ArrayList) am6Var2.n(i2);
+                        if (z && t87Var != null && t87Var.K1 == zg7Var.currentAccount && t87.B0(t87Var.k) == j && arrayList3.contains(Integer.valueOf(t87Var.e1()))) {
+                            int e1 = t87Var.e1();
+                            arrayList3.remove(Integer.valueOf(e1));
+                            t87Var.I0 = true;
+                            long T = zg7Var.T(e1, j);
+                            arrayList = arrayList3;
+                            zg7 zg7Var2 = zg7Var;
+                            b = b2;
+                            zg7Var = zg7Var2;
+                            SecretMediaViewer.d().o1 = new i40((og0) zg7Var2, T, j, e1, (byte) 4);
+                            es7 notificationCenter = zg7Var.getNotificationCenter();
+                            Object[] objArr = new Object[1];
+                            objArr[b] = t87Var.k;
+                            notificationCenter.k(49, objArr);
+                        } else {
+                            b = b2;
+                            arrayList = arrayList3;
+                        }
+                        if (!arrayList.isEmpty()) {
+                            pj7 messagesStorage = zg7Var.getMessagesStorage();
+                            messagesStorage.a.c(new xi7(messagesStorage, arrayList, j, (byte) 2));
+                        }
+                        i2++;
+                        b2 = b;
+                    }
+                }
+                Utilities.d.c(new gb7(zg7Var, am6Var, am6Var2, (byte) 3));
+                break;
+            case 1:
+                zg7 zg7Var3 = this.b;
+                am6 am6Var3 = this.c;
+                am6 am6Var4 = this.d;
+                zg7Var3.X = am6Var3;
+                zg7Var3.Y = am6Var4;
+                break;
+            case 2:
+                zg7 zg7Var4 = this.b;
+                am6 am6Var5 = this.c;
+                am6 am6Var6 = this.d;
+                zg7Var4.M1 = true;
+                pj7 messagesStorage2 = zg7Var4.getMessagesStorage();
+                messagesStorage2.a.c(new uh7(messagesStorage2, am6Var5, am6Var6, b2));
                 break;
             default:
-                fg7 fg7Var2 = this.b;
-                ArrayList arrayList = (ArrayList) this.f;
-                long j3 = this.c;
-                TLRPC.updates_ChannelDifference updates_channeldifference = (TLRPC.updates_ChannelDifference) this.h;
-                TLRPC.Chat chat = (TLRPC.Chat) this.n;
-                fl6 fl6Var = (fl6) this.r;
-                int i3 = this.d;
-                long j4 = this.e;
-                if (!arrayList.isEmpty()) {
-                    SparseArray sparseArray = new SparseArray();
-                    int size = arrayList.size();
-                    while (i < size) {
-                        Object obj = arrayList.get(i);
-                        int i4 = i + 1;
-                        TL_update.TL_updateMessageID tL_updateMessageID = (TL_update.TL_updateMessageID) obj;
-                        ArrayList arrayList2 = arrayList;
-                        long[] c2 = fg7Var2.getMessagesStorage().c2(tL_updateMessageID.random_id, -j3, null, tL_updateMessageID.id, 0, -1, 0);
-                        if (c2 != null) {
-                            sparseArray.put(tL_updateMessageID.id, c2);
-                        }
-                        i = i4;
-                        arrayList = arrayList2;
-                    }
-                    if (sparseArray.size() != 0) {
-                        gl.d3(new xc7(fg7Var2, sparseArray, (byte) 1));
-                    }
-                }
-                Utilities.d.c(new rd7(fg7Var2, updates_channeldifference, j3, chat, fl6Var, i3, j4));
+                zg7 zg7Var5 = this.b;
+                Utilities.d.c(new gb7(zg7Var5, this.c, this.d, (byte) 2));
+                zg7Var5.N1 = 0;
+                zg7Var5.O1 = null;
+                zg7Var5.P1 = null;
                 break;
         }
-    }
-
-    public /* synthetic */ gb7(fg7 fg7Var, boolean[] zArr, vi7 vi7Var, long j, Runnable[] runnableArr, long j2, int i, uf7 uf7Var) {
-        this.b = fg7Var;
-        this.f = zArr;
-        this.h = vi7Var;
-        this.c = j;
-        this.n = runnableArr;
-        this.e = j2;
-        this.d = i;
-        this.r = uf7Var;
     }
 }

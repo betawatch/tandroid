@@ -1,16 +1,19 @@
 // default package
 
-import android.os.IBinder;
-import android.os.IInterface;
-
-/* compiled from: r8-map-id-f62e236920763c998eb624a0ee24bec0d616b5d14d253ce5ce80e1d3a8d76c43 */
+/* compiled from: r8-map-id-a1fbd2bd6d1f506293aad2a8b3024b9d8b92e90e827b38a0958e3a1a37fff2c9 */
 /* loaded from: classes.dex */
-public abstract class ayd extends pld implements k3e {
-    public static k3e asInterface(IBinder iBinder) {
-        if (iBinder == null) {
-            return null;
+public final class ayd implements xv7 {
+    public static final ayd a = new ayd();
+
+    static {
+        utb.y(utb.n(rid.class, new ohd(1)));
+    }
+
+    @Override // o54
+    public final /* synthetic */ void a(Object obj, Object obj2) {
+        if (obj != null) {
+            throw new ClassCastException();
         }
-        IInterface queryLocalInterface = iBinder.queryLocalInterface("com.google.android.gms.flags.IFlagProvider");
-        return queryLocalInterface instanceof k3e ? (k3e) queryLocalInterface : new srd(iBinder);
+        throw null;
     }
 }

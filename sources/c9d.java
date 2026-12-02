@@ -1,78 +1,35 @@
 // default package
 
-/* compiled from: r8-map-id-f62e236920763c998eb624a0ee24bec0d616b5d14d253ce5ce80e1d3a8d76c43 */
+import android.view.WindowInsets;
+
+/* compiled from: r8-map-id-a1fbd2bd6d1f506293aad2a8b3024b9d8b92e90e827b38a0958e3a1a37fff2c9 */
 /* loaded from: classes.dex */
-public abstract class c9d extends fs2 {
-    public final ch0 k;
-
-    public c9d(ch0 ch0Var) {
-        this.k = ch0Var;
-    }
-
-    public void A(exb exbVar) {
-        n(new il6(exbVar, (byte) 0));
-    }
-
-    public void B() {
-        y(null, this.k);
-    }
-
-    @Override // ch0
-    public boolean a(iw6 iw6Var) {
-        return this.k.a(iw6Var);
-    }
-
-    @Override // ch0
-    public exb h() {
-        return this.k.h();
-    }
-
-    @Override // ch0
-    public final iw6 i() {
-        return this.k.i();
-    }
-
-    @Override // ch0
-    public boolean j() {
-        return this.k.j();
-    }
-
-    @Override // ch0
-    public final void m(a8c a8cVar) {
-        this.j = mhc.q(null);
-        B();
-    }
-
-    @Override // ch0
-    public void t(iw6 iw6Var) {
-        this.k.t(iw6Var);
-    }
-
-    /* JADX WARN: Multi-variable type inference failed */
-    @Override // fs2
-    public final y27 u(Integer num, y27 y27Var) {
-        return z(y27Var);
-    }
-
-    /* JADX WARN: Multi-variable type inference failed */
-    @Override // fs2
-    public final long v(long j, Integer num) {
-        return j;
-    }
-
-    /* JADX WARN: Multi-variable type inference failed */
-    @Override // fs2
-    public final int w(int i, Integer num) {
-        return i;
-    }
-
-    /* JADX WARN: Multi-variable type inference failed */
-    @Override // fs2
-    public final void x(Integer num, ch0 ch0Var, exb exbVar) {
-        A(exbVar);
-    }
-
-    public y27 z(y27 y27Var) {
-        return y27Var;
+public abstract class c9d {
+    public static int a(int i) {
+        int statusBars;
+        int i2 = 0;
+        for (int i3 = 1; i3 <= 512; i3 <<= 1) {
+            if ((i & i3) != 0) {
+                if (i3 == 1) {
+                    statusBars = WindowInsets.Type.statusBars();
+                } else if (i3 == 2) {
+                    statusBars = WindowInsets.Type.navigationBars();
+                } else if (i3 == 4) {
+                    statusBars = WindowInsets.Type.captionBar();
+                } else if (i3 == 8) {
+                    statusBars = WindowInsets.Type.ime();
+                } else if (i3 == 16) {
+                    statusBars = WindowInsets.Type.systemGestures();
+                } else if (i3 == 32) {
+                    statusBars = WindowInsets.Type.mandatorySystemGestures();
+                } else if (i3 == 64) {
+                    statusBars = WindowInsets.Type.tappableElement();
+                } else if (i3 == 128) {
+                    statusBars = WindowInsets.Type.displayCutout();
+                }
+                i2 |= statusBars;
+            }
+        }
+        return i2;
     }
 }

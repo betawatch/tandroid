@@ -1,66 +1,30 @@
 // default package
 
-import java.util.Comparator;
-import java.util.List;
+import android.content.Context;
+import android.graphics.Bitmap;
 
-/* compiled from: r8-map-id-f62e236920763c998eb624a0ee24bec0d616b5d14d253ce5ce80e1d3a8d76c43 */
+/* compiled from: r8-map-id-a1fbd2bd6d1f506293aad2a8b3024b9d8b92e90e827b38a0958e3a1a37fff2c9 */
 /* loaded from: classes2.dex */
-public final /* synthetic */ class m26 implements Comparator {
-    public final /* synthetic */ byte a;
-    public final /* synthetic */ re6 b;
+public final class m26 extends zf9 {
+    public final /* synthetic */ Bitmap F;
+    public final /* synthetic */ kh8 G;
 
-    public /* synthetic */ m26(re6 re6Var, byte b) {
-        this.a = b;
-        this.b = re6Var;
+    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
+    public m26(kh8 kh8Var, Context context, m28 m28Var, Bitmap bitmap, Bitmap bitmap2) {
+        super(context, m28Var, bitmap, null, null);
+        this.G = kh8Var;
+        this.F = bitmap2;
     }
 
-    @Override // java.util.Comparator
-    public final int compare(Object obj, Object obj2) {
-        byte b = this.a;
-        re6 re6Var = this.b;
-        re6 re6Var2 = (re6) obj;
-        re6 re6Var3 = (re6) obj2;
-        switch (b) {
-            case 0:
-                if (re6Var2 != re6Var) {
-                    if (re6Var3 != re6Var) {
-                        int i = re6Var2.k;
-                        int i2 = re6Var3.k;
-                        if (i == i2) {
-                            break;
-                        } else if (i <= i2) {
-                            if (i >= i2) {
-                            }
-                        }
-                    }
-                    break;
-                }
-                break;
-            default:
-                if (re6Var2 != re6Var) {
-                    if (re6Var3 != re6Var) {
-                        List list = gac.N;
-                        int indexOf = list.indexOf(re6Var2.f);
-                        int indexOf2 = list.indexOf(re6Var3.f);
-                        if (indexOf >= 0) {
-                            if (indexOf2 >= 0) {
-                                break;
-                            }
-                        } else if (indexOf2 < 0) {
-                            int i3 = re6Var2.k;
-                            int i4 = re6Var3.k;
-                            if (i3 == i4) {
-                                break;
-                            } else if (i3 <= i4) {
-                                if (i3 >= i4) {
-                                }
-                            }
-                        }
-                    }
-                    break;
-                }
-                break;
+    @Override // zf9
+    public final void g(t11 t11Var) {
+        int indexOf = t11.a.indexOf(t11Var);
+        int i = indexOf + 1;
+        if (i <= 1 || this.F != null) {
+            indexOf = i;
         }
-        return -1;
+        kh8 kh8Var = this.G;
+        kh8Var.n1.b(indexOf);
+        kh8Var.s(t11Var);
     }
 }

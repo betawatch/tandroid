@@ -1,29 +1,9 @@
 // default package
 
-import android.content.Context;
-import java.util.ArrayList;
-
-/* compiled from: r8-map-id-f62e236920763c998eb624a0ee24bec0d616b5d14d253ce5ce80e1d3a8d76c43 */
+/* compiled from: r8-map-id-a1fbd2bd6d1f506293aad2a8b3024b9d8b92e90e827b38a0958e3a1a37fff2c9 */
 /* loaded from: classes.dex */
-public final class xdf implements gef {
-    public final ArrayList a;
-
-    public xdf(Context context, qdf qdfVar) {
-        ArrayList arrayList = new ArrayList();
-        this.a = arrayList;
-        qdfVar.getClass();
-        arrayList.add(new zef(context, qdfVar));
-    }
-
-    @Override // gef
-    public final void a(px pxVar) {
-        ArrayList arrayList = this.a;
-        int size = arrayList.size();
-        int i = 0;
-        while (i < size) {
-            Object obj = arrayList.get(i);
-            i++;
-            ((gef) obj).a(pxVar);
-        }
+public abstract class xdf {
+    public static boolean a(byte b) {
+        return b > -65;
     }
 }

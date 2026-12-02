@@ -1,25 +1,56 @@
 // default package
 
-/* compiled from: r8-map-id-f62e236920763c998eb624a0ee24bec0d616b5d14d253ce5ce80e1d3a8d76c43 */
-/* loaded from: classes.dex */
-public final class g64 extends i64 {
-    public final jb1 c;
-    public final /* synthetic */ k64 d;
+import android.animation.Animator;
+import android.animation.AnimatorListenerAdapter;
 
-    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
-    public g64(k64 k64Var, long j, jb1 jb1Var) {
-        super(j);
-        this.d = k64Var;
-        this.c = jb1Var;
+/* compiled from: r8-map-id-a1fbd2bd6d1f506293aad2a8b3024b9d8b92e90e827b38a0958e3a1a37fff2c9 */
+/* loaded from: classes2.dex */
+public final class g64 extends AnimatorListenerAdapter {
+    public final /* synthetic */ byte a;
+    public final /* synthetic */ j64 b;
+
+    public /* synthetic */ g64(j64 j64Var, byte b) {
+        this.a = b;
+        this.b = j64Var;
     }
 
-    @Override // java.lang.Runnable
-    public final void run() {
-        this.c.C(this.d);
-    }
-
-    @Override // i64
-    public final String toString() {
-        return super.toString() + this.c;
+    @Override // android.animation.AnimatorListenerAdapter, android.animation.Animator.AnimatorListener
+    public final void onAnimationEnd(Animator animator) {
+        byte b = this.a;
+        j64 j64Var = this.b;
+        switch (b) {
+            case 0:
+                if (animator == j64Var.c0) {
+                    j64Var.c0 = null;
+                    break;
+                }
+                break;
+            case 1:
+                if (animator == j64Var.d0) {
+                    j64Var.d0 = null;
+                    break;
+                }
+                break;
+            case 2:
+                if (animator == j64Var.R) {
+                    j64Var.R = null;
+                    j64Var.Q = 0.0f;
+                    break;
+                }
+                break;
+            case 3:
+                if (animator == j64Var.S) {
+                    j64Var.S = null;
+                    break;
+                }
+                break;
+            default:
+                if (!j64Var.n0) {
+                    ol.C2(j64Var.J);
+                    j64Var.J = null;
+                    break;
+                }
+                break;
+        }
     }
 }

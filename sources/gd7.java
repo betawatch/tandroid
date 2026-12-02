@@ -1,12 +1,46 @@
 // default package
 
-import java.util.function.LongFunction;
+import org.telegram.tgnet.TLRPC;
 
-/* compiled from: r8-map-id-f62e236920763c998eb624a0ee24bec0d616b5d14d253ce5ce80e1d3a8d76c43 */
+/* compiled from: r8-map-id-a1fbd2bd6d1f506293aad2a8b3024b9d8b92e90e827b38a0958e3a1a37fff2c9 */
 /* loaded from: classes.dex */
-public final /* synthetic */ class gd7 implements LongFunction {
-    @Override // java.util.function.LongFunction
-    public final Object apply(long j) {
-        return String.valueOf(j);
+public final /* synthetic */ class gd7 implements Runnable {
+    public final /* synthetic */ byte a;
+    public final /* synthetic */ zg7 b;
+    public final /* synthetic */ TLRPC.Chat c;
+
+    public /* synthetic */ gd7(zg7 zg7Var, TLRPC.Chat chat, byte b) {
+        this.a = b;
+        this.b = zg7Var;
+        this.c = chat;
+    }
+
+    @Override // java.lang.Runnable
+    public final void run() {
+        byte b = this.a;
+        TLRPC.Chat chat = this.c;
+        zg7 zg7Var = this.b;
+        switch (b) {
+            case 0:
+                zg7Var.getNotificationCenter().k(91, chat);
+                break;
+            case 1:
+                zg7Var.E(chat.id, true);
+                break;
+            case 2:
+                zg7Var.getNotificationCenter().k(91, chat);
+                break;
+            case 3:
+                zg7Var.getNotificationCenter().k(es7.u5, Long.valueOf(chat.id), Boolean.valueOf(chat.forum), Boolean.valueOf(chat.forum_tabs), Boolean.valueOf(chat.forum_sidebar));
+                break;
+            case 4:
+                zg7Var.g5(null);
+                zg7Var.getNotificationCenter().k(es7.W5, Long.valueOf(chat.id), Boolean.valueOf(chat.collapsed_in_dialogs));
+                zg7Var.getNotificationCenter().k(3, new Object[0]);
+                break;
+            default:
+                zg7Var.g(chat);
+                break;
+        }
     }
 }

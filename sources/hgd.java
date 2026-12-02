@@ -1,58 +1,107 @@
 // default package
 
+import android.os.IInterface;
 import android.os.Parcel;
-import android.os.Parcelable;
-import java.util.Arrays;
 
-/* compiled from: r8-map-id-f62e236920763c998eb624a0ee24bec0d616b5d14d253ce5ce80e1d3a8d76c43 */
+/* compiled from: r8-map-id-a1fbd2bd6d1f506293aad2a8b3024b9d8b92e90e827b38a0958e3a1a37fff2c9 */
 /* loaded from: classes.dex */
-public final class hgd extends c4 {
-    public static final Parcelable.Creator<hgd> CREATOR = new ffd(12);
-    public final int a;
-    public final int b;
-    public final long c;
-    public final long d;
-
-    public hgd(int i, int i2, long j, long j2) {
-        this.a = i;
-        this.b = i2;
-        this.c = j;
-        this.d = j2;
+public abstract class hgd extends mad implements IInterface {
+    public hgd() {
+        super("com.google.android.gms.wearable.internal.IWearableCallbacks", (byte) 12);
     }
 
-    public final boolean equals(Object obj) {
-        if (obj instanceof hgd) {
-            hgd hgdVar = (hgd) obj;
-            if (this.a == hgdVar.a && this.b == hgdVar.b && this.c == hgdVar.c && this.d == hgdVar.d) {
-                return true;
-            }
+    public void T(moe moeVar) {
+        throw new UnsupportedOperationException();
+    }
+
+    public void U() {
+        throw new UnsupportedOperationException();
+    }
+
+    @Override // mad
+    public final boolean d(int i, Parcel parcel, Parcel parcel2) {
+        switch (i) {
+            case 2:
+                throw utb.m(parcel);
+            case 3:
+                throw utb.m(parcel);
+            case 4:
+                throw utb.m(parcel);
+            case 5:
+                throw utb.m(parcel);
+            case 6:
+                throw utb.m(parcel);
+            case 7:
+                moe moeVar = (moe) lsd.a(parcel, moe.CREATOR);
+                lsd.b(parcel);
+                T(moeVar);
+                break;
+            case 8:
+                throw utb.m(parcel);
+            case 9:
+                throw utb.m(parcel);
+            case 10:
+                throw utb.m(parcel);
+            case 11:
+                lsd.b(parcel);
+                U();
+                break;
+            case 12:
+                throw utb.m(parcel);
+            case 13:
+                throw utb.m(parcel);
+            case 14:
+                throw utb.m(parcel);
+            case 15:
+                throw utb.m(parcel);
+            case 16:
+                throw utb.m(parcel);
+            case 17:
+                throw utb.m(parcel);
+            case 18:
+                throw utb.m(parcel);
+            case 19:
+                throw utb.m(parcel);
+            case 20:
+                throw utb.m(parcel);
+            case 21:
+            case 24:
+            case 25:
+            case 31:
+            case 32:
+            case 33:
+            default:
+                return false;
+            case 22:
+                throw utb.m(parcel);
+            case 23:
+                throw utb.m(parcel);
+            case 26:
+                throw utb.m(parcel);
+            case 27:
+                throw utb.m(parcel);
+            case 28:
+                throw utb.m(parcel);
+            case 29:
+                throw utb.m(parcel);
+            case es7.S /* 30 */:
+                throw utb.m(parcel);
+            case 34:
+                throw utb.m(parcel);
+            case 35:
+                throw utb.m(parcel);
+            case 36:
+                throw utb.m(parcel);
+            case 37:
+                throw utb.m(parcel);
+            case 38:
+                throw utb.m(parcel);
+            case 39:
+                throw utb.m(parcel);
+            case 40:
+                throw utb.m(parcel);
         }
-        return false;
-    }
-
-    public final int hashCode() {
-        return Arrays.hashCode(new Object[]{Integer.valueOf(this.b), Integer.valueOf(this.a), Long.valueOf(this.d), Long.valueOf(this.c)});
-    }
-
-    public final String toString() {
-        StringBuilder o = et2.o("NetworkLocationStatus: Wifi status: ", this.a, " Cell status: ", this.b, " elapsed time NS: ");
-        o.append(this.d);
-        o.append(" system time ms: ");
-        o.append(this.c);
-        return o.toString();
-    }
-
-    @Override // android.os.Parcelable
-    public final void writeToParcel(Parcel parcel, int i) {
-        int r = y3f.r(parcel, 20293);
-        y3f.q(parcel, 1, 4);
-        parcel.writeInt(this.a);
-        y3f.q(parcel, 2, 4);
-        parcel.writeInt(this.b);
-        y3f.q(parcel, 3, 8);
-        parcel.writeLong(this.c);
-        y3f.q(parcel, 4, 8);
-        parcel.writeLong(this.d);
-        y3f.s(parcel, r);
+        parcel2.writeNoException();
+        return true;
     }
 }

@@ -1,27 +1,38 @@
 // default package
 
-import android.graphics.PointF;
+import android.os.BadParcelableException;
 import android.os.Parcel;
 import android.os.Parcelable;
 
-/* compiled from: r8-map-id-f62e236920763c998eb624a0ee24bec0d616b5d14d253ce5ce80e1d3a8d76c43 */
+/* compiled from: r8-map-id-a1fbd2bd6d1f506293aad2a8b3024b9d8b92e90e827b38a0958e3a1a37fff2c9 */
 /* loaded from: classes.dex */
-public final class gfd extends c4 {
-    public static final Parcelable.Creator<gfd> CREATOR = new sqd((byte) 4);
-    public final PointF[] a;
-    public final int b;
+public abstract class gfd {
+    public static final /* synthetic */ int a = 0;
 
-    public gfd(PointF[] pointFArr, int i) {
-        this.a = pointFArr;
-        this.b = i;
+    static {
+        gfd.class.getClassLoader();
     }
 
-    @Override // android.os.Parcelable
-    public final void writeToParcel(Parcel parcel, int i) {
-        int r = y3f.r(parcel, 20293);
-        y3f.o(parcel, 2, this.a, i);
-        y3f.q(parcel, 3, 4);
-        parcel.writeInt(this.b);
-        y3f.s(parcel, r);
+    public static Parcelable a(Parcel parcel, Parcelable.Creator creator) {
+        if (parcel.readInt() == 0) {
+            return null;
+        }
+        return (Parcelable) creator.createFromParcel(parcel);
+    }
+
+    public static void b(Parcel parcel) {
+        int dataAvail = parcel.dataAvail();
+        if (dataAvail > 0) {
+            throw new BadParcelableException(dn9.k(dataAvail, "Parcel data not fully consumed, unread size: "));
+        }
+    }
+
+    public static void c(Parcel parcel, Parcelable parcelable) {
+        if (parcelable == null) {
+            parcel.writeInt(0);
+        } else {
+            parcel.writeInt(1);
+            parcelable.writeToParcel(parcel, 0);
+        }
     }
 }

@@ -1,70 +1,15 @@
 // default package
 
 import android.app.Notification;
-import android.net.Uri;
-import android.os.Build;
-import android.os.Bundle;
-import java.util.ArrayList;
-import org.scilab.forge.jlatexmath.TeXSymbolParser;
+import android.app.PendingIntent;
 
-/* compiled from: r8-map-id-f62e236920763c998eb624a0ee24bec0d616b5d14d253ce5ce80e1d3a8d76c43 */
+/* compiled from: r8-map-id-a1fbd2bd6d1f506293aad2a8b3024b9d8b92e90e827b38a0958e3a1a37fff2c9 */
 /* loaded from: classes.dex */
-public final class is7 {
-    public final CharSequence a;
-    public final long b;
-    public final lb8 c;
-    public final Bundle d = new Bundle();
-    public String e;
-    public Uri f;
-
-    public is7(CharSequence charSequence, long j, lb8 lb8Var) {
-        this.a = charSequence;
-        this.b = j;
-        this.c = lb8Var;
-    }
-
-    public static Bundle[] a(ArrayList arrayList) {
-        Bundle[] bundleArr = new Bundle[arrayList.size()];
-        int size = arrayList.size();
-        for (int i = 0; i < size; i++) {
-            is7 is7Var = (is7) arrayList.get(i);
-            lb8 lb8Var = is7Var.c;
-            Bundle bundle = new Bundle();
-            CharSequence charSequence = is7Var.a;
-            if (charSequence != null) {
-                bundle.putCharSequence("text", charSequence);
-            }
-            bundle.putLong("time", is7Var.b);
-            bundle.putCharSequence("sender", lb8Var.a);
-            if (Build.VERSION.SDK_INT >= 28) {
-                bundle.putParcelable("sender_person", hs7.a(fo.G(lb8Var)));
-            } else {
-                bundle.putBundle("person", lb8Var.b());
-            }
-            String str = is7Var.e;
-            if (str != null) {
-                bundle.putString(TeXSymbolParser.TYPE_ATTR, str);
-            }
-            Uri uri = is7Var.f;
-            if (uri != null) {
-                bundle.putParcelable("uri", uri);
-            }
-            bundle.putBundle("extras", is7Var.d);
-            bundleArr[i] = bundle;
+public abstract class is7 {
+    public static Notification.MediaStyle a(Notification.MediaStyle mediaStyle, CharSequence charSequence, int i, PendingIntent pendingIntent, Boolean bool) {
+        if (bool.booleanValue()) {
+            mediaStyle.setRemotePlaybackInfo(charSequence, i, pendingIntent);
         }
-        return bundleArr;
-    }
-
-    public final Notification.MessagingStyle.Message b() {
-        int i = Build.VERSION.SDK_INT;
-        long j = this.b;
-        lb8 lb8Var = this.c;
-        CharSequence charSequence = this.a;
-        Notification.MessagingStyle.Message b = i >= 28 ? hs7.b(charSequence, j, fo.G(lb8Var)) : gs7.a(charSequence, j, lb8Var.a);
-        String str = this.e;
-        if (str != null) {
-            gs7.b(b, str, this.f);
-        }
-        return b;
+        return mediaStyle;
     }
 }

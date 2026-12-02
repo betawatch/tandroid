@@ -1,41 +1,81 @@
 // default package
 
-import org.telegram.messenger.camera.CameraView;
+import java.nio.ByteBuffer;
 
-/* compiled from: r8-map-id-f62e236920763c998eb624a0ee24bec0d616b5d14d253ce5ce80e1d3a8d76c43 */
+/* compiled from: r8-map-id-a1fbd2bd6d1f506293aad2a8b3024b9d8b92e90e827b38a0958e3a1a37fff2c9 */
 /* loaded from: classes.dex */
-public final /* synthetic */ class cb1 implements Runnable {
-    public final /* synthetic */ byte a;
-    public final /* synthetic */ CameraView.CameraGLThread b;
+public final class cb1 extends sh0 {
+    public final rb3 K;
+    public final d38 L;
+    public p84 M;
+    public long N;
 
-    public /* synthetic */ cb1(CameraView.CameraGLThread cameraGLThread, byte b) {
-        this.a = b;
-        this.b = cameraGLThread;
+    public cb1() {
+        super(6);
+        this.K = new rb3(1, 0);
+        this.L = new d38();
     }
 
-    @Override // java.lang.Runnable
-    public final void run() {
-        byte b = this.a;
-        CameraView.CameraGLThread cameraGLThread = this.b;
-        switch (b) {
-            case 0:
-                cameraGLThread.lambda$onDraw$4();
-                break;
-            case 1:
-                cameraGLThread.lambda$onDraw$5();
-                break;
-            case 2:
-                cameraGLThread.lambda$new$0();
-                break;
-            case 3:
-                cameraGLThread.lambda$new$1();
-                break;
-            case 4:
-                cameraGLThread.lambda$new$2();
-                break;
-            default:
-                cameraGLThread.lambda$new$3();
-                break;
+    @Override // sh0
+    public final void B(long j, long j2) {
+        float[] fArr;
+        while (!m() && this.N < 100000 + j) {
+            rb3 rb3Var = this.K;
+            rb3Var.clear();
+            em4 em4Var = this.c;
+            em4Var.i();
+            if (A(em4Var, rb3Var, 0) != -4 || rb3Var.isEndOfStream()) {
+                return;
+            }
+            long j3 = rb3Var.e;
+            this.N = j3;
+            boolean z = j3 < this.x;
+            if (this.M != null && !z) {
+                rb3Var.e();
+                ByteBuffer byteBuffer = rb3Var.c;
+                String str = hic.a;
+                if (byteBuffer.remaining() != 16) {
+                    fArr = null;
+                } else {
+                    byte[] array = byteBuffer.array();
+                    int limit = byteBuffer.limit();
+                    d38 d38Var = this.L;
+                    d38Var.L(limit, array);
+                    d38Var.N(byteBuffer.arrayOffset() + 4);
+                    float[] fArr2 = new float[3];
+                    for (int i = 0; i < 3; i++) {
+                        fArr2[i] = Float.intBitsToFloat(d38Var.o());
+                    }
+                    fArr = fArr2;
+                }
+                if (fArr != null) {
+                    this.M.a();
+                }
+            }
+        }
+    }
+
+    @Override // sh0, rl8
+    public final void d(int i, Object obj) {
+        if (i == 8) {
+            this.M = (p84) obj;
+        }
+    }
+
+    @Override // sh0
+    public final void q() {
+        p84 p84Var = this.M;
+        if (p84Var != null) {
+            p84Var.c();
+        }
+    }
+
+    @Override // sh0
+    public final void s(long j, boolean z, boolean z2) {
+        this.N = Long.MIN_VALUE;
+        p84 p84Var = this.M;
+        if (p84Var != null) {
+            p84Var.c();
         }
     }
 }

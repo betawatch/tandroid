@@ -1,295 +1,342 @@
 // default package
 
-import android.animation.AnimatorSet;
-import android.animation.ObjectAnimator;
+import android.app.Notification;
+import android.app.NotificationManager;
+import android.app.RemoteInput;
+import android.content.BroadcastReceiver;
 import android.content.Context;
-import android.graphics.Canvas;
-import android.graphics.drawable.Drawable;
+import android.content.IntentFilter;
+import android.content.LocusId;
+import android.content.SharedPreferences;
+import android.content.pm.ApplicationInfo;
+import android.content.pm.PackageManager;
+import android.content.res.ColorStateList;
+import android.content.res.Resources;
+import android.graphics.Insets;
+import android.media.AudioAttributes;
+import android.media.AudioFormat;
+import android.media.AudioTrack;
+import android.media.MediaCodecInfo;
+import android.os.Binder;
+import android.os.Build;
+import android.os.Bundle;
+import android.os.Handler;
+import android.os.Process;
 import android.text.TextUtils;
-import android.util.Property;
-import android.view.View;
-import android.view.animation.OvershootInterpolator;
-import android.widget.Button;
-import android.widget.Checkable;
-import android.widget.FrameLayout;
-import android.widget.TextView;
-import java.util.ArrayList;
-import org.telegram.tgnet.TLObject;
-import org.telegram.tgnet.TLRPC;
-import org.telegram.ui.ActionBar.e;
+import android.util.Log;
+import android.util.SparseArray;
+import android.util.TypedValue;
+import com.google.android.gms.tasks.TaskCompletionSource;
+import com.google.android.gms.tasks.Tasks;
+import java.util.List;
+import java.util.concurrent.Executor;
 
-/* compiled from: r8-map-id-f62e236920763c998eb624a0ee24bec0d616b5d14d253ce5ce80e1d3a8d76c43 */
-/* loaded from: classes2.dex */
-public final class ds extends FrameLayout implements Checkable {
-    public final boolean a;
-    public final TextView b;
-    public final TextView c;
-    public final ne0 d;
-    public final n09 e;
-    public final n09 f;
-    public boolean h;
-    public Button n;
-    public AnimatorSet r;
-    public TLRPC.StickerSetCovered s;
-    public cs w;
-    public boolean x;
-
-    public ds(Context context, boolean z) {
-        super(context);
-        this.a = z;
-        if (z) {
-            n09 n09Var = new n09(context);
-            this.f = n09Var;
-            this.n = n09Var;
-            n09Var.setText(ue6.M0(2131754479, null));
-            cub.X(n09Var, etb.Ji, null);
-            n09Var.setProgressColor(etb.w0(null, etb.Ei, false));
-            int i = etb.Fi;
-            int w0 = etb.w0(null, i, false);
-            etb.w0(null, etb.Hi, false);
-            n09Var.setBackground(wsb.e(w0, 14.0f));
-            Drawable background = n09Var.getBackground();
-            ytb M = cub.M(i);
-            n09Var.setBackground(background);
-            cub.j(n09Var, background, M, null, null);
-            addView(n09Var, vxe.i(-2.0f, 28.0f, 8388661, 0.0f, 18.0f, 14.0f, 0.0f));
-            int M2 = gl.M(60.0f);
-            n09 n09Var2 = new n09(context);
-            this.e = n09Var2;
-            n09Var2.setAllCaps(false);
-            n09Var2.setMinWidth(M2);
-            n09Var2.setMinimumWidth(M2);
-            n09Var2.setTextSize(1, 14.0f);
-            int i2 = etb.Ii;
-            cub.X(n09Var2, i2, null);
-            n09Var2.setText(ue6.M0(2131744499, null));
-            rf0 H0 = etb.H0(gl.M(3.0f), etb.w0(null, i2, false));
-            ytb g = cub.g(i2, 25);
-            n09Var2.setBackground(H0);
-            cub.j(n09Var2, H0, null, g, null);
-            n09Var2.setTypeface(gl.o());
-            j8f.a(n09Var2, 8.0f, 0.0f, 8.0f, 0.0f);
-            n09Var2.setOutlineProvider(null);
-            addView(n09Var2, vxe.i(-2.0f, 28.0f, 8388661, 0.0f, 18.0f, 14.0f, 0.0f));
-            k1 k1Var = new k1(this, (byte) 10);
-            n09Var.setOnClickListener(k1Var);
-            n09Var2.setOnClickListener(k1Var);
-            c(false);
-        } else {
-            this.f = null;
-            this.e = null;
-        }
-        TextView textView = new TextView(context);
-        this.b = textView;
-        cub.X(textView, etb.G6, null);
-        zo8.w(textView, 1, 16.0f, 1, 1);
-        textView.setSingleLine(true);
-        textView.setEllipsize(TextUtils.TruncateAt.END);
-        textView.setGravity(vxe.y());
-        addView(textView, vxe.i(-2.0f, -2.0f, 8388611, 71.0f, 10.0f, 21.0f, 0.0f));
-        TextView textView2 = new TextView(context);
-        this.c = textView2;
-        cub.X(textView2, etb.z6, null);
-        zo8.w(textView2, 1, 13.0f, 1, 1);
-        textView2.setSingleLine(true);
-        textView2.setGravity(vxe.y());
-        addView(textView2, vxe.i(-2.0f, -2.0f, 8388611, 71.0f, 35.0f, 21.0f, 0.0f));
-        ne0 ne0Var = new ne0(context);
-        this.d = ne0Var;
-        ne0Var.setAspectFit(true);
-        ne0Var.setLayerNum(1);
-        addView(ne0Var, vxe.i(48.0f, 48.0f, 8388659, 12.0f, 8.0f, 0.0f, 0.0f));
-    }
-
-    public final void a(boolean z, boolean z2, boolean z3) {
-        cs csVar;
-        int i;
-        if (!this.a || this.x == z) {
-            return;
-        }
-        this.x = z;
-        c(z2);
-        if (!z3 || (csVar = this.w) == null) {
-            return;
-        }
-        o oVar = (o) csVar;
-        gs gsVar = ((fs) oVar.b).d;
-        TLRPC.StickerSetCovered stickerSetCovered = (TLRPC.StickerSetCovered) oVar.c;
-        fl6 fl6Var = gsVar.a;
-        if (z) {
-            a(false, false, false);
-            if (fl6Var.h(stickerSetCovered.set.id) >= 0) {
-                return;
-            }
-            n09 n09Var = this.f;
-            if (n09Var != null) {
-                n09Var.a(true, true);
-            }
-            fl6Var.k(stickerSetCovered.set.id, stickerSetCovered);
-        }
-        i = ((e) gsVar).currentAccount;
-        nv6.d0(i).i2(gsVar.getParentActivity(), stickerSetCovered, z ? 2 : 1, gsVar, false, false);
-    }
-
-    public final void b(TLRPC.StickerSetCovered stickerSetCovered, boolean z) {
-        TLRPC.Document document;
-        this.h = z;
-        this.s = stickerSetCovered;
-        setWillNotDraw(!z);
-        this.b.setText(this.s.set.title);
-        TLRPC.StickerSet stickerSet = stickerSetCovered.set;
-        boolean z2 = stickerSet.emojis;
-        int i = stickerSet.count;
-        TextView textView = this.c;
-        if (z2) {
-            textView.setText(ue6.G(i, "EmojiCount", new Object[0]));
-        } else {
-            textView.setText(ue6.G(i, "Stickers", new Object[0]));
-        }
-        if (stickerSetCovered instanceof TLRPC.TL_stickerSetFullCovered) {
-            ArrayList<TLRPC.Document> arrayList = ((TLRPC.TL_stickerSetFullCovered) stickerSetCovered).documents;
-            if (arrayList == null) {
-                return;
-            }
-            long j = stickerSetCovered.set.thumb_document_id;
-            int i2 = 0;
+/* compiled from: r8-map-id-a1fbd2bd6d1f506293aad2a8b3024b9d8b92e90e827b38a0958e3a1a37fff2c9 */
+/* loaded from: classes.dex */
+public abstract class ds {
+    public static int a(MediaCodecInfo.VideoCapabilities videoCapabilities, int i, int i2, double d) {
+        boolean z;
+        int i3;
+        List<MediaCodecInfo.VideoCapabilities.PerformancePoint> supportedPerformancePoints = videoCapabilities.getSupportedPerformancePoints();
+        if (supportedPerformancePoints != null && !supportedPerformancePoints.isEmpty()) {
+            wl1.n();
+            MediaCodecInfo.VideoCapabilities.PerformancePoint performancePoint = new MediaCodecInfo.VideoCapabilities.PerformancePoint(i, i2, (int) d);
+            int i4 = 0;
             while (true) {
-                if (i2 >= arrayList.size()) {
-                    document = null;
+                z = true;
+                if (i4 >= supportedPerformancePoints.size()) {
+                    i3 = 1;
                     break;
                 }
-                document = arrayList.get(i2);
-                if (document != null && document.id == j) {
+                if (of6.e(supportedPerformancePoints.get(i4)).covers(performancePoint)) {
+                    i3 = 2;
                     break;
-                } else {
-                    i2++;
+                }
+                i4++;
+            }
+            if (i3 == 1 && d0f.a == null) {
+                int i5 = Build.VERSION.SDK_INT;
+                if (i5 < 37) {
+                    int d2 = d(true);
+                    if (i5 < 35) {
+                        d0f.a = Boolean.valueOf(z);
+                        if (!z) {
+                        }
+                    } else {
+                        d0f.a = Boolean.valueOf(z);
+                        if (!z) {
+                        }
+                    }
+                }
+                z = false;
+                d0f.a = Boolean.valueOf(z);
+                if (!z) {
                 }
             }
-            if (document == null && !arrayList.isEmpty()) {
-                document = arrayList.get(0);
+            return i3;
+        }
+        return 0;
+    }
+
+    public static int b(Context context, String str) {
+        if (str != null) {
+            return (Build.VERSION.SDK_INT >= 33 || !TextUtils.equals("android.permission.POST_NOTIFICATIONS", str)) ? context.checkPermission(str, Process.myPid(), Process.myUid()) : new jt7(context).a() ? 0 : -1;
+        }
+        h7d.j("permission must be non-null");
+        return 0;
+    }
+
+    public static LocusId c(String str) {
+        return new LocusId(str);
+    }
+
+    public static int d(boolean z) {
+        MediaCodecInfo.VideoCapabilities videoCapabilities;
+        List<MediaCodecInfo.VideoCapabilities.PerformancePoint> supportedPerformancePoints;
+        try {
+            cr4 cr4Var = new cr4();
+            cr4Var.s = jk7.n("video/avc");
+            dr4 dr4Var = new dr4(cr4Var);
+            if (dr4Var.t != null) {
+                te9 g = vq6.g(dr4Var, z, false);
+                for (int i = 0; i < g.d; i++) {
+                    if (((mq6) g.get(i)).d != null && (videoCapabilities = ((mq6) g.get(i)).d.getVideoCapabilities()) != null && (supportedPerformancePoints = videoCapabilities.getSupportedPerformancePoints()) != null && !supportedPerformancePoints.isEmpty()) {
+                        wl1.n();
+                        MediaCodecInfo.VideoCapabilities.PerformancePoint performancePoint = new MediaCodecInfo.VideoCapabilities.PerformancePoint(1280, 720, 60);
+                        for (int i2 = 0; i2 < supportedPerformancePoints.size(); i2++) {
+                            if (of6.e(supportedPerformancePoints.get(i2)).covers(performancePoint)) {
+                                return 2;
+                            }
+                        }
+                        return 1;
+                    }
+                }
             }
-        } else {
-            document = stickerSetCovered.cover;
-            if (document == null) {
-                document = !stickerSetCovered.covers.isEmpty() ? stickerSetCovered.covers.get(0) : null;
+        } catch (sq6 unused) {
+        }
+        return 0;
+    }
+
+    /* JADX WARN: Code restructure failed: missing block: B:41:0x0040, code lost:
+    
+        if (r6 == r8.hashCode()) goto L18;
+     */
+    /*
+        Code decompiled incorrectly, please refer to instructions dump.
+    */
+    public static ColorStateList e(Context context, int i) {
+        ColorStateList colorStateList;
+        ColorStateList colorStateList2;
+        hj9 hj9Var;
+        Resources resources = context.getResources();
+        Resources.Theme theme = context.getTheme();
+        ij9 ij9Var = new ij9(resources, theme);
+        synchronized (jj9.c) {
+            SparseArray sparseArray = (SparseArray) jj9.b.get(ij9Var);
+            colorStateList = null;
+            if (sparseArray != null && sparseArray.size() > 0 && (hj9Var = (hj9) sparseArray.get(i)) != null) {
+                if (hj9Var.b.equals(resources.getConfiguration())) {
+                    int i2 = hj9Var.c;
+                    if (theme == null) {
+                        if (i2 != 0) {
+                        }
+                        colorStateList2 = hj9Var.a;
+                    }
+                }
+                sparseArray.remove(i);
+            }
+            colorStateList2 = null;
+        }
+        if (colorStateList2 != null) {
+            return colorStateList2;
+        }
+        ThreadLocal threadLocal = jj9.a;
+        TypedValue typedValue = (TypedValue) threadLocal.get();
+        if (typedValue == null) {
+            typedValue = new TypedValue();
+            threadLocal.set(typedValue);
+        }
+        resources.getValue(i, typedValue, true);
+        int i3 = typedValue.type;
+        if (i3 < 28 || i3 > 31) {
+            try {
+                colorStateList = ko2.a(resources, resources.getXml(i), theme);
+            } catch (Exception e) {
+                Log.w("ResourcesCompat", "Failed to inflate ColorStateList, leaving it to the framework", e);
             }
         }
-        ne0 ne0Var = this.d;
-        if (document == null) {
-            ne0Var.o(null, null, "webp", null, stickerSetCovered);
+        if (colorStateList == null) {
+            return resources.getColorStateList(i, theme);
+        }
+        jj9.a(ij9Var, i, colorStateList, theme);
+        return colorStateList;
+    }
+
+    public static te9 f(n00 n00Var) {
+        gs5 p = js5.p();
+        ns5 ns5Var = q00.h;
+        vs5 vs5Var = ns5Var.b;
+        if (vs5Var == null) {
+            vs5Var = ns5Var.d();
+            ns5Var.b = vs5Var;
+        }
+        vfc it = vs5Var.iterator();
+        while (it.hasNext()) {
+            Integer num = (Integer) it.next();
+            int intValue = num.intValue();
+            if (Build.VERSION.SDK_INT >= hic.s(intValue) && AudioTrack.isDirectPlaybackSupported(new AudioFormat.Builder().setChannelMask(12).setEncoding(intValue).setSampleRate(48000).build(), n00Var.b())) {
+                p.c(num);
+            }
+        }
+        p.c(2);
+        return p.f();
+    }
+
+    public static Executor g(Context context) {
+        return Build.VERSION.SDK_INT >= 28 ? so.i(context) : new xj0(new Handler(context.getMainLooper()), (byte) 2);
+    }
+
+    public static int h(int i, int i2, n00 n00Var) {
+        for (int i3 = 10; i3 > 0; i3--) {
+            int t = hic.t(i3);
+            if (t != 0 && AudioTrack.isDirectPlaybackSupported(new AudioFormat.Builder().setEncoding(i).setSampleRate(i2).setChannelMask(t).build(), n00Var.b())) {
+                return i3;
+            }
+        }
+        return 0;
+    }
+
+    public static String i(Context context) {
+        return context.getOpPackageName();
+    }
+
+    /* JADX WARN: Removed duplicated region for block: B:16:0x003f  */
+    /* JADX WARN: Removed duplicated region for block: B:36:0x00a2  */
+    /*
+        Code decompiled incorrectly, please refer to instructions dump.
+    */
+    public static void j(Context context) {
+        boolean z;
+        Context applicationContext;
+        PackageManager packageManager;
+        ApplicationInfo applicationInfo;
+        Bundle bundle;
+        if (p3f.a(context).getBoolean("proxy_notification_initialized", false)) {
             return;
         }
-        TLObject x = ud4.x(stickerSetCovered.set.thumbs, 90, false, null, false);
-        if (x == null) {
-            x = document;
+        try {
+            applicationContext = context.getApplicationContext();
+            packageManager = applicationContext.getPackageManager();
+        } catch (PackageManager.NameNotFoundException unused) {
         }
-        jlb d = rq3.d(stickerSetCovered.set.thumbs, etb.a7, 1.0f, false);
-        boolean z3 = x instanceof TLRPC.Document;
-        iq5 c = z3 ? iq5.c(ud4.x(document.thumbs, 90, false, null, false), document) : iq5.k((TLRPC.PhotoSize) x, document, stickerSetCovered.set.thumb_version);
-        if (z3 && (z77.K2(document, true) || z77.M4(document))) {
-            if (d != null) {
-                ne0Var.q(iq5.b(document), "50_50", d, stickerSetCovered);
-                return;
-            } else {
-                ne0Var.j(iq5.b(document), "50_50", c, null, 0, stickerSetCovered);
+        if (packageManager != null && (applicationInfo = packageManager.getApplicationInfo(applicationContext.getPackageName(), 128)) != null && (bundle = applicationInfo.metaData) != null && bundle.containsKey("firebase_messaging_notification_delegation_enabled")) {
+            z = applicationInfo.metaData.getBoolean("firebase_messaging_notification_delegation_enabled");
+            if (Build.VERSION.SDK_INT >= 29) {
+                Tasks.forResult(null);
                 return;
             }
+            TaskCompletionSource taskCompletionSource = new TaskCompletionSource();
+            try {
+                if (Binder.getCallingUid() == context.getApplicationInfo().uid) {
+                    SharedPreferences.Editor edit = p3f.a(context).edit();
+                    edit.putBoolean("proxy_notification_initialized", true);
+                    edit.apply();
+                    NotificationManager notificationManager = (NotificationManager) context.getSystemService(NotificationManager.class);
+                    if (z) {
+                        notificationManager.setNotificationDelegate("com.google.android.gms");
+                    } else if ("com.google.android.gms".equals(notificationManager.getNotificationDelegate())) {
+                        notificationManager.setNotificationDelegate(null);
+                    }
+                } else {
+                    Log.e("FirebaseMessaging", "error configuring notification delegate for package " + context.getPackageName());
+                }
+                taskCompletionSource.trySetResult(null);
+                taskCompletionSource.getTask();
+                return;
+            } catch (Throwable th) {
+                taskCompletionSource.trySetResult(null);
+                throw th;
+            }
         }
-        if (c == null || c.p != 1) {
-            ne0Var.o(c, "50_50", "webp", d, stickerSetCovered);
+        z = true;
+        if (Build.VERSION.SDK_INT >= 29) {
+        }
+    }
+
+    public static boolean k(Context context) {
+        if (Build.VERSION.SDK_INT >= 29) {
+            if (Binder.getCallingUid() != context.getApplicationInfo().uid) {
+                Log.e("FirebaseMessaging", "error retrieving notification delegate for package " + context.getPackageName());
+                return false;
+            }
+            if ("com.google.android.gms".equals(((NotificationManager) context.getSystemService(NotificationManager.class)).getNotificationDelegate())) {
+                if (!Log.isLoggable("FirebaseMessaging", 3)) {
+                    return true;
+                }
+                Log.d("FirebaseMessaging", "GMS core is set for proxying");
+                return true;
+            }
+        } else if (Log.isLoggable("FirebaseMessaging", 3)) {
+            Log.d("FirebaseMessaging", "Platform doesn't support proxying.");
+        }
+        return false;
+    }
+
+    public static String l(Context context) {
+        String str = context.getApplicationContext().getPackageName() + ".DYNAMIC_RECEIVER_NOT_EXPORTED_PERMISSION";
+        if (f2f.b(context, str) == 0) {
+            return str;
+        }
+        if (Build.VERSION.SDK_INT >= 29) {
+            str = context.getOpPackageName() + ".DYNAMIC_RECEIVER_NOT_EXPORTED_PERMISSION";
+            if (f2f.b(context, str) == 0) {
+                return str;
+            }
+        }
+        el4.i(jg4.y("Permission ", str, " is required by your application to receive broadcasts, please add it to your manifest"));
+        return null;
+    }
+
+    public static Insets m(int i, int i2, int i3, int i4) {
+        return Insets.of(i, i2, i3, i4);
+    }
+
+    public static void n(Context context, BroadcastReceiver broadcastReceiver, IntentFilter intentFilter) {
+        int i = Build.VERSION.SDK_INT;
+        if (i >= 33) {
+            ku5.g(context, broadcastReceiver, intentFilter, 2);
+        } else if (i >= 26) {
+            g10.h(context, broadcastReceiver, intentFilter, 2);
         } else {
-            ne0Var.o(c, "50_50", "tgs", d, stickerSetCovered);
+            context.registerReceiver(broadcastReceiver, intentFilter, null, null);
         }
     }
 
-    public final void c(boolean z) {
-        if (this.a) {
-            AnimatorSet animatorSet = this.r;
-            if (animatorSet != null) {
-                animatorSet.cancel();
-            }
-            boolean z2 = this.x;
-            float f = 0.0f;
-            float f2 = 1.0f;
-            if (!z2) {
-                f2 = 0.0f;
-                f = 1.0f;
-            }
-            n09 n09Var = this.f;
-            n09 n09Var2 = this.e;
-            if (!z) {
-                n09Var2.setVisibility(z2 ? 0 : 4);
-                n09Var2.setAlpha(f2);
-                n09Var2.setScaleX(f2);
-                n09Var2.setScaleY(f2);
-                n09Var.setVisibility(this.x ? 4 : 0);
-                n09Var.setAlpha(f);
-                n09Var.setScaleX(f);
-                n09Var.setScaleY(f);
-                return;
-            }
-            this.n = z2 ? n09Var2 : n09Var;
-            n09Var.setVisibility(0);
-            n09Var2.setVisibility(0);
-            AnimatorSet animatorSet2 = new AnimatorSet();
-            this.r = animatorSet2;
-            animatorSet2.setDuration(250L);
-            AnimatorSet animatorSet3 = this.r;
-            Property property = View.ALPHA;
-            ObjectAnimator ofFloat = ObjectAnimator.ofFloat(n09Var2, (Property<n09, Float>) property, f2);
-            Property property2 = View.SCALE_X;
-            ObjectAnimator ofFloat2 = ObjectAnimator.ofFloat(n09Var2, (Property<n09, Float>) property2, f2);
-            float[] fArr = {f2};
-            Property property3 = View.SCALE_Y;
-            animatorSet3.playTogether(ofFloat, ofFloat2, ObjectAnimator.ofFloat(n09Var2, (Property<n09, Float>) property3, fArr), ObjectAnimator.ofFloat(n09Var, (Property<n09, Float>) property, f), ObjectAnimator.ofFloat(n09Var, (Property<n09, Float>) property2, f), ObjectAnimator.ofFloat(n09Var, (Property<n09, Float>) property3, f));
-            this.r.addListener(new h0(this, (byte) 10));
-            this.r.setInterpolator(new OvershootInterpolator(1.02f));
-            this.r.start();
-        }
+    public static void o(Notification.Builder builder, boolean z) {
+        builder.setAllowSystemGeneratedContextualActions(z);
     }
 
-    public TLRPC.StickerSetCovered getStickersSet() {
-        return this.s;
+    public static void p(AudioAttributes.Builder builder, int i) {
+        builder.setAllowedCapturePolicy(i);
     }
 
-    @Override // android.widget.Checkable
-    public final boolean isChecked() {
-        return this.x;
+    public static void q(Notification.Builder builder, Notification.BubbleMetadata bubbleMetadata) {
+        builder.setBubbleMetadata(bubbleMetadata);
     }
 
-    @Override // android.view.ViewGroup
-    public final void measureChildWithMargins(View view, int i, int i2, int i3, int i4) {
-        if (this.a && view == this.b) {
-            i2 += Math.max(this.f.getMeasuredWidth(), this.e.getMeasuredWidth());
-        }
-        super.measureChildWithMargins(view, i, i2, i3, i4);
+    public static void r(Notification.Action.Builder builder) {
+        builder.setContextual(false);
     }
 
-    @Override // android.view.View
-    public final void onDraw(Canvas canvas) {
-        if (this.h) {
-            canvas.drawLine(0.0f, getHeight() - 1, getWidth() - getPaddingRight(), getHeight() - 1, etb.j0);
-        }
+    public static void s(RemoteInput.Builder builder) {
+        builder.setEditChoicesBeforeSending(0);
     }
 
-    @Override // android.widget.FrameLayout, android.view.View
-    public final void onMeasure(int i, int i2) {
-        super.onMeasure(View.MeasureSpec.makeMeasureSpec(View.MeasureSpec.getSize(i), TLObject.FLAG_30), View.MeasureSpec.makeMeasureSpec(gl.M(64.0f) + (this.h ? 1 : 0), TLObject.FLAG_30));
+    public static void t(AudioAttributes.Builder builder, boolean z) {
+        builder.setHapticChannelsMuted(z);
     }
 
-    @Override // android.widget.Checkable
-    public void setChecked(boolean z) {
-        a(z, true, true);
-    }
-
-    public void setOnCheckedChangeListener(cs csVar) {
-        this.w = csVar;
-    }
-
-    @Override // android.widget.Checkable
-    public final void toggle() {
-        if (this.a) {
-            setChecked(!this.x);
-        }
+    public static void u(Notification.Builder builder, Object obj) {
+        builder.setLocusId((LocusId) obj);
     }
 }

@@ -1,277 +1,41 @@
 // default package
 
-import android.animation.ValueAnimator;
-import android.content.Context;
-import android.graphics.Canvas;
-import android.graphics.Paint;
-import android.graphics.RectF;
-import android.graphics.Typeface;
-import android.graphics.drawable.Drawable;
-import android.text.Layout;
-import android.text.StaticLayout;
-import android.text.TextPaint;
-import android.view.View;
+import android.text.Selection;
+import android.text.Spannable;
+import android.text.method.LinkMovementMethod;
+import android.text.style.CharacterStyle;
+import android.view.MotionEvent;
+import android.widget.TextView;
+import org.telegram.ui.Components.UndoView;
 
-/* compiled from: r8-map-id-f62e236920763c998eb624a0ee24bec0d616b5d14d253ce5ce80e1d3a8d76c43 */
+/* compiled from: r8-map-id-a1fbd2bd6d1f506293aad2a8b3024b9d8b92e90e827b38a0958e3a1a37fff2c9 */
 /* loaded from: classes2.dex */
-public class dfc extends View {
-    public final TextPaint E;
-    public rf0 F;
-    public ValueAnimator G;
-    public float H;
-    public boolean I;
-    public int J;
-    public int K;
-    public int L;
-    public String M;
-    public int N;
-    public int a;
-    public String b;
-    public int c;
-    public final TextPaint d;
-    public final Paint e;
-    public final RectF f;
-    public int h;
-    public int n;
-    public Drawable r;
-    public StaticLayout s;
-    public Drawable w;
-    public StaticLayout x;
-    public int y;
+public final class dfc extends LinkMovementMethod {
+    public final /* synthetic */ UndoView a;
 
-    public dfc(Context context) {
-        super(context);
-        TextPaint textPaint = new TextPaint(1);
-        this.d = textPaint;
-        this.e = new Paint(1);
-        this.f = new RectF();
-        TextPaint textPaint2 = new TextPaint(1);
-        this.E = textPaint2;
-        this.H = 1.0f;
-        this.N = etb.sf;
-        textPaint.setTextSize(gl.M(13.0f));
-        textPaint.setTypeface(gl.o());
-        nm9.o(textPaint2, gl.M(15.0f));
+    public dfc(UndoView undoView) {
+        this.a = undoView;
     }
 
-    public final void a(String str, boolean z) {
-        if (this.M != str) {
-            this.M = str;
-            this.I = z;
-            this.x = this.s;
-            this.w = this.r;
-            Typeface o = gl.o();
-            TextPaint textPaint = this.E;
-            textPaint.setTypeface(o);
-            this.y = (int) Math.ceil(Layout.getDesiredWidth(str, textPaint));
-            this.r = null;
-            this.s = new StaticLayout(str, textPaint, this.y, Layout.Alignment.ALIGN_NORMAL, 1.0f, 0.0f, true);
-            setContentDescription(str);
-            invalidate();
-            if (this.x == null && this.w == null) {
-                return;
+    @Override // android.text.method.LinkMovementMethod, android.text.method.ScrollingMovementMethod, android.text.method.BaseMovementMethod, android.text.method.MovementMethod
+    public final boolean onTouchEvent(TextView textView, Spannable spannable, MotionEvent motionEvent) {
+        CharacterStyle[] characterStyleArr;
+        try {
+            if (motionEvent.getAction() == 0 && ((characterStyleArr = (CharacterStyle[]) spannable.getSpans(textView.getSelectionStart(), textView.getSelectionEnd(), CharacterStyle.class)) == null || characterStyleArr.length == 0)) {
+                return false;
             }
-            ValueAnimator valueAnimator = this.G;
-            if (valueAnimator != null) {
-                valueAnimator.cancel();
+            if (motionEvent.getAction() != 1) {
+                return super.onTouchEvent(textView, spannable, motionEvent);
             }
-            this.H = 0.0f;
-            ValueAnimator ofFloat = ValueAnimator.ofFloat(0.0f, 1.0f);
-            this.G = ofFloat;
-            ofFloat.addUpdateListener(new a2c(this, (byte) 8));
-            this.G.setDuration(150L);
-            this.G.start();
-        }
-    }
-
-    @Override // android.view.View
-    public final void drawableStateChanged() {
-        super.drawableStateChanged();
-        rf0 rf0Var = this.F;
-        if (rf0Var != null) {
-            rf0Var.setState(getDrawableState());
-        }
-    }
-
-    public atb getResourceProvider() {
-        return null;
-    }
-
-    public float getTopOffset() {
-        return 0.0f;
-    }
-
-    @Override // android.view.View
-    public final void jumpDrawablesToCurrentState() {
-        super.jumpDrawablesToCurrentState();
-        rf0 rf0Var = this.F;
-        if (rf0Var != null) {
-            rf0Var.jumpToCurrentState();
-        }
-    }
-
-    @Override // android.view.View
-    public final void onDraw(Canvas canvas) {
-        float f;
-        float f2;
-        float f3;
-        StaticLayout staticLayout = this.s;
-        int v0 = etb.v0(isEnabled() ? this.N : etb.y6, getResourceProvider());
-        int i = this.J;
-        TextPaint textPaint = this.E;
-        if (i != v0) {
-            this.J = v0;
-            textPaint.setColor(v0);
-        }
-        int v02 = etb.v0(etb.Je, getResourceProvider());
-        int i2 = this.K;
-        TextPaint textPaint2 = this.d;
-        if (i2 != v02) {
-            this.K = v02;
-            textPaint2.setColor(v02);
-        }
-        int v03 = etb.v0(etb.kg, getResourceProvider());
-        int i3 = this.L;
-        Paint paint = this.e;
-        if (i3 != v03) {
-            this.L = v03;
-            paint.setColor(v03);
-        }
-        if (getParent() != null) {
-            int measuredWidth = getMeasuredWidth();
-            int measuredWidth2 = (getMeasuredWidth() - measuredWidth) / 2;
-            if (this.n != etb.v0(this.N, getResourceProvider()) || this.F == null) {
-                int M = gl.M(60.0f);
-                int v04 = etb.v0(this.N, getResourceProvider());
-                this.n = v04;
-                rf0 h0 = etb.h0(M, 0, yn2.o(v04, 26));
-                this.F = h0;
-                h0.setCallback(this);
+            CharacterStyle[] characterStyleArr2 = (CharacterStyle[]) spannable.getSpans(textView.getSelectionStart(), textView.getSelectionEnd(), CharacterStyle.class);
+            if (characterStyleArr2 != null && characterStyleArr2.length > 0) {
+                this.a.b(characterStyleArr2[0]);
             }
-            int M2 = getLeft() + measuredWidth2 <= 0 ? measuredWidth2 - gl.M(20.0f) : measuredWidth2;
-            int i4 = measuredWidth2 + measuredWidth;
-            if (i4 > ((View) getParent()).getMeasuredWidth()) {
-                i4 += gl.M(20.0f);
-            }
-            int i5 = measuredWidth / 2;
-            this.F.setBounds(M2, (getMeasuredHeight() / 2) - i5, i4, (getMeasuredHeight() / 2) + i5);
-            this.F.draw(canvas);
+            Selection.removeSelection(spannable);
+            return true;
+        } catch (Exception e) {
+            ve4.g(e, true);
+            return false;
         }
-        if (this.s != null) {
-            canvas.save();
-            if (this.H == 1.0f || this.x == null) {
-                f = 6.0f;
-                int measuredWidth3 = ((getMeasuredWidth() - this.y) / 2) - (this.h / 2);
-                canvas.translate(measuredWidth3 + (this.r != null ? gl.M(3.0f) + (r5.getIntrinsicWidth() / 2) : 0), getTopOffset() + ((getMeasuredHeight() - this.s.getHeight()) / 2));
-                Drawable drawable = this.r;
-                if (drawable != null) {
-                    drawable.setBounds((-drawable.getIntrinsicWidth()) - gl.M(6.0f), gl.M(1.0f) + ((this.s.getHeight() - this.r.getIntrinsicHeight()) / 2), -gl.M(6.0f), gl.M(1.0f) + ((this.r.getIntrinsicHeight() + this.s.getHeight()) / 2));
-                    this.r.setAlpha(or7.d4);
-                    this.r.draw(canvas);
-                }
-                this.s.draw(canvas);
-            } else {
-                int alpha = textPaint.getAlpha();
-                canvas.save();
-                canvas.translate(((getMeasuredWidth() - this.x.getWidth()) / 2) - (this.h / 2), getTopOffset() + ((getMeasuredHeight() - this.s.getHeight()) / 2));
-                canvas.translate(this.w != null ? gl.M(3.0f) + (r11.getIntrinsicWidth() / 2) : 0, (this.I ? -1.0f : 1.0f) * gl.M(18.0f) * this.H);
-                Drawable drawable2 = this.w;
-                if (drawable2 != null) {
-                    f = 6.0f;
-                    f2 = 1.0f;
-                    f3 = 3.0f;
-                    drawable2.setBounds((-drawable2.getIntrinsicWidth()) - gl.M(6.0f), gl.M(1.0f) + ((this.s.getHeight() - this.w.getIntrinsicHeight()) / 2), -gl.M(6.0f), gl.M(1.0f) + ((this.w.getIntrinsicHeight() + this.s.getHeight()) / 2));
-                    this.w.setAlpha((int) ((1.0f - this.H) * alpha));
-                    this.w.draw(canvas);
-                } else {
-                    f = 6.0f;
-                    f2 = 1.0f;
-                    f3 = 3.0f;
-                }
-                float f4 = alpha;
-                textPaint.setAlpha((int) ((f2 - this.H) * f4));
-                this.x.draw(canvas);
-                canvas.restore();
-                canvas.save();
-                canvas.translate(((getMeasuredWidth() - this.y) / 2) - (this.h / 2), getTopOffset() + ((getMeasuredHeight() - this.s.getHeight()) / 2));
-                canvas.translate(this.r != null ? gl.M(f3) + (r9.getIntrinsicWidth() / 2) : 0, (f2 - this.H) * (this.I ? f2 : -1.0f) * gl.M(18.0f));
-                Drawable drawable3 = this.r;
-                if (drawable3 != null) {
-                    drawable3.setBounds((-drawable3.getIntrinsicWidth()) - gl.M(f), gl.M(f2) + ((this.s.getHeight() - this.r.getIntrinsicHeight()) / 2), -gl.M(f), gl.M(f2) + ((this.r.getIntrinsicHeight() + this.s.getHeight()) / 2));
-                    this.r.setAlpha((int) (this.H * f4));
-                    this.r.draw(canvas);
-                }
-                textPaint.setAlpha((int) (f4 * this.H));
-                this.s.draw(canvas);
-                canvas.restore();
-                textPaint.setAlpha(alpha);
-            }
-            canvas.restore();
-        } else {
-            f = 6.0f;
-        }
-        if (this.b == null || staticLayout == null) {
-            return;
-        }
-        int ceil = (int) Math.ceil(staticLayout.getLineWidth(0));
-        int M3 = gl.M(f) + ((((getMeasuredWidth() - ceil) / 2) + ceil) - (this.h / 2));
-        float f5 = M3;
-        float measuredHeight = (getMeasuredHeight() / 2) - gl.M(10.0f);
-        float f6 = M3 + this.h;
-        float M4 = gl.M(10.0f) + (getMeasuredHeight() / 2);
-        RectF rectF = this.f;
-        rectF.set(f5, measuredHeight, f6, M4);
-        canvas.drawRoundRect(rectF, gl.M(10.0f), gl.M(10.0f), paint);
-        canvas.drawText(this.b, rectF.centerX() - (this.c / 2.0f), rectF.top + gl.M(14.5f), textPaint2);
-    }
-
-    public void setCounter(int i) {
-        if (this.a != i) {
-            this.a = i;
-            if (i == 0) {
-                this.b = null;
-                this.h = 0;
-            } else {
-                this.b = gl.p0(i, 0);
-                this.c = (int) Math.ceil(this.d.measureText(r3));
-                int max = Math.max(gl.M(20.0f), gl.M(12.0f) + this.c);
-                if (this.h != max) {
-                    this.h = max;
-                }
-            }
-            invalidate();
-        }
-    }
-
-    public void setText(CharSequence charSequence) {
-        Typeface o = gl.o();
-        TextPaint textPaint = this.E;
-        textPaint.setTypeface(o);
-        this.y = (int) Math.ceil(Layout.getDesiredWidth(charSequence, textPaint));
-        this.r = null;
-        this.s = new StaticLayout(charSequence, textPaint, this.y, Layout.Alignment.ALIGN_NORMAL, 1.0f, 0.0f, true);
-        setContentDescription(charSequence);
-        invalidate();
-    }
-
-    public void setTextColorKey(int i) {
-        this.N = i;
-        invalidate();
-    }
-
-    public void setTextInfo(CharSequence charSequence) {
-        TextPaint textPaint = this.E;
-        textPaint.setTypeface(null);
-        this.y = (int) Math.ceil(Layout.getDesiredWidth(charSequence, textPaint));
-        this.r = null;
-        this.s = new StaticLayout(charSequence, textPaint, this.y + 1, Layout.Alignment.ALIGN_NORMAL, 1.0f, 0.0f, true);
-        setContentDescription(charSequence);
-        invalidate();
-    }
-
-    @Override // android.view.View
-    public final boolean verifyDrawable(Drawable drawable) {
-        rf0 rf0Var = this.F;
-        return rf0Var != null ? rf0Var == drawable || super.verifyDrawable(drawable) : super.verifyDrawable(drawable);
     }
 }

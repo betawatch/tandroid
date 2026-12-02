@@ -1,32 +1,36 @@
 // default package
 
-import android.animation.ValueAnimator;
 import org.telegram.ui.LaunchActivity;
 
-/* compiled from: r8-map-id-f62e236920763c998eb624a0ee24bec0d616b5d14d253ce5ce80e1d3a8d76c43 */
+/* compiled from: r8-map-id-a1fbd2bd6d1f506293aad2a8b3024b9d8b92e90e827b38a0958e3a1a37fff2c9 */
 /* loaded from: classes2.dex */
-public final /* synthetic */ class j46 implements ValueAnimator.AnimatorUpdateListener {
+public final /* synthetic */ class j46 implements qic {
     public final /* synthetic */ byte a;
-    public final /* synthetic */ LaunchActivity b;
+    public final /* synthetic */ caa b;
 
-    public /* synthetic */ j46(LaunchActivity launchActivity, byte b) {
+    public /* synthetic */ j46(caa caaVar, byte b) {
         this.a = b;
-        this.b = launchActivity;
+        this.b = caaVar;
     }
 
-    @Override // android.animation.ValueAnimator.AnimatorUpdateListener
-    public final void onAnimationUpdate(ValueAnimator valueAnimator) {
+    @Override // qic
+    public final void a(Object obj) {
         byte b = this.a;
-        LaunchActivity launchActivity = this.b;
+        caa caaVar = this.b;
+        String str = (String) obj;
         switch (b) {
             case 0:
-                String str = LaunchActivity.C1;
-                launchActivity.v0.invalidate();
+                String str2 = LaunchActivity.C1;
+                if (caaVar != null && "paid".equals(str)) {
+                    caaVar.run();
+                    break;
+                }
                 break;
             default:
-                String str2 = LaunchActivity.C1;
-                launchActivity.getClass();
-                launchActivity.D0(((Integer) valueAnimator.getAnimatedValue()).intValue());
+                if (caaVar != null && "paid".equals(str)) {
+                    caaVar.run();
+                    break;
+                }
                 break;
         }
     }

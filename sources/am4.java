@@ -1,26 +1,30 @@
 // default package
 
-import java.util.List;
+import android.app.Application;
+import android.content.Context;
+import android.util.Log;
 
-/* compiled from: r8-map-id-f62e236920763c998eb624a0ee24bec0d616b5d14d253ce5ce80e1d3a8d76c43 */
+/* compiled from: r8-map-id-a1fbd2bd6d1f506293aad2a8b3024b9d8b92e90e827b38a0958e3a1a37fff2c9 */
 /* loaded from: classes.dex */
-public final class am4 extends gh0 {
-    @Override // k84
-    public final int d() {
-        return 0;
-    }
+public final class am4 {
+    public final cl4 a;
+    public final oga b;
 
-    @Override // k84
-    public final int o() {
-        return 0;
-    }
-
-    @Override // k84
-    public final Object r() {
-        return null;
-    }
-
-    @Override // k84
-    public final void b(long j, long j2, long j3, List list, lp6[] lp6VarArr) {
+    public am4(cl4 cl4Var, oga ogaVar, jz2 jz2Var, mga mgaVar) {
+        cl4Var.getClass();
+        ogaVar.getClass();
+        jz2Var.getClass();
+        mgaVar.getClass();
+        this.a = cl4Var;
+        this.b = ogaVar;
+        Log.d("FirebaseSessions", "Initializing Firebase Sessions 3.0.8.");
+        cl4Var.a();
+        Context applicationContext = cl4Var.a.getApplicationContext();
+        if (applicationContext instanceof Application) {
+            ((Application) applicationContext).registerActivityLifecycleCallbacks(mgaVar);
+            k1e.b(ile.a(jz2Var), new zl4(this, mgaVar, null, (byte) 0));
+        } else {
+            Log.e("FirebaseSessions", "Failed to register lifecycle callbacks, unexpected context " + applicationContext.getClass() + '.');
+        }
     }
 }

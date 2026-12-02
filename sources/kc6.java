@@ -1,84 +1,159 @@
 // default package
 
-import android.graphics.Canvas;
-import android.graphics.Paint;
-import android.graphics.RectF;
-import android.text.style.ReplacementSpan;
+import android.view.View;
+import android.view.accessibility.AccessibilityEvent;
+import android.view.accessibility.AccessibilityNodeInfo;
 
-/* compiled from: r8-map-id-f62e236920763c998eb624a0ee24bec0d616b5d14d253ce5ce80e1d3a8d76c43 */
+/* compiled from: r8-map-id-a1fbd2bd6d1f506293aad2a8b3024b9d8b92e90e827b38a0958e3a1a37fff2c9 */
 /* loaded from: classes2.dex */
-public final class kc6 extends ReplacementSpan {
-    public final /* synthetic */ byte a;
-    public final Object b;
-    public final Paint c;
-    public final upb d;
+public final class kc6 extends d4a {
+    public final /* synthetic */ byte d;
+    public final /* synthetic */ View e;
 
-    public kc6(byte b) {
-        this.a = b;
-        switch (b) {
-            case 1:
-                this.b = new RectF();
-                this.c = new Paint(1);
-                this.d = new upb(ue6.M0(2131748568, null), 9.0f, gl.o());
-                break;
-            default:
-                this.b = new RectF();
-                this.c = new Paint(1);
-                this.d = new upb(ue6.M0(2131748568, null), 8.0f, gl.o());
-                break;
-        }
+    public /* synthetic */ kc6(View view, byte b) {
+        this.d = b;
+        this.e = view;
     }
 
-    @Override // android.text.style.ReplacementSpan
-    public final void draw(Canvas canvas, CharSequence charSequence, int i, int i2, float f, int i3, int i4, int i5, Paint paint) {
-        byte b = this.a;
-        upb upbVar = this.d;
-        Object obj = this.b;
-        Paint paint2 = this.c;
-        switch (b) {
+    @Override // d4a
+    public final boolean a() {
+        return i() > 0;
+    }
+
+    @Override // d4a
+    public final boolean b() {
+        return i() < h();
+    }
+
+    @Override // d4a
+    public final void c(boolean z) {
+        int i;
+        int max;
+        switch (this.d) {
             case 0:
-                float M = ((i3 + i5) / 2.0f) + gl.M(0.0f);
-                RectF rectF = (RectF) obj;
-                rectF.set(f, M - gl.M(6.0f), upbVar.j() + f + gl.M(8.0f), gl.M(6.0f) + M);
-                paint2.setColor(-572850);
-                canvas.drawRoundRect(rectF, rectF.height() / 2.0f, rectF.height() / 2.0f, paint2);
-                this.d.c(gl.M(4.0f) + f, M, 1.0f, -1, canvas);
-                break;
-            case 1:
-                float M2 = ((i3 + i5) / 2.0f) + gl.M(1.33f);
-                RectF rectF2 = (RectF) obj;
-                rectF2.set(f, M2 - gl.M(7.0f), upbVar.j() + f + gl.M(12.0f), gl.M(7.0f) + M2);
-                paint2.setColor(-572850);
-                canvas.drawRoundRect(rectF2, rectF2.height() / 2.0f, rectF2.height() / 2.0f, paint2);
-                this.d.c(gl.M(6.0f) + f, M2, 1.0f, -1, canvas);
+                i = 5;
                 break;
             default:
-                float M3 = ((i3 + i5) / 2.0f) + gl.M(1.0f);
-                paint2.setColor(etb.v0(etb.Fi, (atb) obj));
-                RectF rectF3 = gl.P;
-                rectF3.set(f, M3 - gl.M(9.0f), gl.M(16.0f) + f + upbVar.c, gl.M(9.0f) + M3);
-                canvas.drawRoundRect(rectF3, gl.M(9.0f), gl.M(9.0f), paint2);
-                this.d.c(f + gl.M(8.0f), M3, 1.0f, -1, canvas);
+                i = 1;
                 break;
         }
-    }
-
-    @Override // android.text.style.ReplacementSpan
-    public final int getSize(Paint paint, CharSequence charSequence, int i, int i2, Paint.FontMetricsInt fontMetricsInt) {
-        switch (this.a) {
+        if (z) {
+            i *= -1;
+        }
+        int min = Math.min(h(), Math.max(0, i() + i));
+        switch (this.d) {
             case 0:
-                return (int) (this.d.j() + gl.M(8.0f));
+                f4a f4aVar = ((mc6) this.e).h;
+                float f = min / 100.0f;
+                f4aVar.y.n(true, f);
+                f4aVar.setProgress(f);
+                break;
             case 1:
-                return (int) (this.d.j() + gl.M(12.0f));
+                if (((ji8) this.e).s.f8 > 0 && (max = Math.max(0, Math.min(((ji8) this.e).s.f8 - 1, min))) != ((ji8) this.e).s.e8) {
+                    ji8 ji8Var = (ji8) this.e;
+                    ji8Var.r = ji8Var.s.e8;
+                    ((ji8) this.e).s.e8 = max;
+                    ((ji8) this.e).s.O();
+                    ((ji8) this.e).invalidate();
+                    int i2 = ((ji8) this.e).s.e8;
+                    ji8 ji8Var2 = (ji8) this.e;
+                    if (i2 != ji8Var2.r) {
+                        ji8Var2.s.x1(1);
+                        break;
+                    }
+                }
+                break;
             default:
-                return (int) (gl.M(16.0f) + this.d.c);
+                ((ssa) this.e).setOption(min);
+                break;
         }
     }
 
-    public kc6(atb atbVar) {
-        this.a = (byte) 2;
-        this.b = atbVar;
-        this.d = new upb(ue6.M0(2131744881, null), 12.0f, gl.o());
-        this.c = new Paint(1);
+    @Override // d4a
+    public final CharSequence d() {
+        switch (this.d) {
+            case 1:
+                StringBuilder sb = new StringBuilder(pf6.M0(2131754730, "AccDescrVideoQuality"));
+                if (((ji8) this.e).s.f8 > 0) {
+                    sb.append(", ");
+                    sb.append(((ji8) this.e).s.e8 + 1);
+                    sb.append(" / ");
+                    sb.append(((ji8) this.e).s.f8);
+                }
+                sb.append(", ");
+                sb.append(((ji8) this.e).h);
+                sb.append(" – ");
+                sb.append(((ji8) this.e).n);
+                return sb.toString();
+            case 2:
+                ssa ssaVar = (ssa) this.e;
+                int i = ssaVar.J;
+                String[] strArr = ssaVar.G;
+                if (i < strArr.length) {
+                    return strArr[i];
+                }
+                return null;
+            default:
+                return super.d();
+        }
+    }
+
+    @Override // d4a
+    public final void e(View view, AccessibilityNodeInfo accessibilityNodeInfo) {
+        switch (this.d) {
+            case 0:
+                super.e(view, accessibilityNodeInfo);
+                accessibilityNodeInfo.setEnabled(true);
+                break;
+            default:
+                super.e(view, accessibilityNodeInfo);
+                break;
+        }
+    }
+
+    public final int h() {
+        switch (this.d) {
+            case 0:
+                return 100;
+            case 1:
+                return Math.max(0, ((ji8) this.e).s.f8 - 1);
+            default:
+                return ((ssa) this.e).G.length - 1;
+        }
+    }
+
+    public final int i() {
+        switch (this.d) {
+            case 0:
+                return gc6.c();
+            case 1:
+                return ((ji8) this.e).s.e8;
+            default:
+                return ((ssa) this.e).J;
+        }
+    }
+
+    @Override // android.view.View.AccessibilityDelegate
+    public final void onPopulateAccessibilityEvent(View view, AccessibilityEvent accessibilityEvent) {
+        switch (this.d) {
+            case 0:
+                super.onPopulateAccessibilityEvent(view, accessibilityEvent);
+                StringBuilder sb = new StringBuilder(pf6.M0(2131748611, null));
+                sb.append(", ");
+                int c = gc6.c();
+                if (c <= 0) {
+                    sb.append(pf6.M0(2131748619, null));
+                } else if (c >= 100) {
+                    sb.append(pf6.M0(2131748618, null));
+                } else {
+                    sb.append(pf6.a0(null, null, 2131754844, Integer.valueOf(Math.round(c))));
+                }
+                accessibilityEvent.setContentDescription(sb);
+                ((mc6) this.e).setContentDescription(sb);
+                break;
+            default:
+                super.onPopulateAccessibilityEvent(view, accessibilityEvent);
+                break;
+        }
     }
 }

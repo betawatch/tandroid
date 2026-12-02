@@ -1,136 +1,50 @@
 // default package
 
-import java.util.ArrayList;
-import org.telegram.ui.ActionBar.e;
-import org.telegram.ui.Components.ChatActivityEnterView;
-import org.telegram.ui.DataSettingsActivity;
-import org.telegram.ui.LaunchActivity;
-import org.telegram.ui.NotificationsCustomSettingsActivity;
-import org.telegram.ui.NotificationsSettingsActivity;
-import org.telegram.ui.PremiumPreviewFragment;
-import org.telegram.ui.StickersActivity;
-import org.telegram.ui.ThemeActivity;
-import org.telegram.ui.WallpapersListActivity;
+import android.view.View;
+import android.widget.FrameLayout;
 
-/* compiled from: r8-map-id-f62e236920763c998eb624a0ee24bec0d616b5d14d253ce5ce80e1d3a8d76c43 */
+/* compiled from: r8-map-id-a1fbd2bd6d1f506293aad2a8b3024b9d8b92e90e827b38a0958e3a1a37fff2c9 */
 /* loaded from: classes2.dex */
-public final /* synthetic */ class nw1 implements Runnable {
-    public final /* synthetic */ byte a;
-    public final /* synthetic */ e b;
+public abstract class nw1 extends FrameLayout {
+    public gd a;
+    public lw1 b;
+    public boolean c;
 
-    public /* synthetic */ nw1(e eVar, byte b) {
-        this.a = b;
-        this.b = eVar;
+    public final void a(lw1 lw1Var, FrameLayout.LayoutParams layoutParams) {
+        if (this.b == null) {
+            this.b = lw1Var;
+            lw1Var.setVisibility(8);
+            addView(lw1Var, layoutParams);
+        }
     }
 
-    @Override // java.lang.Runnable
-    public final void run() {
-        byte b = this.a;
-        e eVar = this.b;
-        switch (b) {
-            case 0:
-                int i = ChatActivityEnterView.X7;
-                if (eVar == null) {
-                    if (eVar.getContext() instanceof LaunchActivity) {
-                        ((LaunchActivity) eVar.getContext()).t0(new PremiumPreviewFragment(0, null));
-                        break;
-                    }
-                } else {
-                    new op8(eVar, 11, false).show();
-                    break;
-                }
-                break;
-            case 1:
-                eVar.presentFragment(new StickersActivity(0, null));
-                break;
-            case 2:
-                eVar.presentFragment(new dwc());
-                break;
-            case 3:
-                lg0 lg0Var = new lg0();
-                lg0Var.a = true;
-                eVar.showAsSheet(new PremiumPreviewFragment(0, "effect"), lg0Var);
-                break;
-            case 4:
-                ThemeActivity themeActivity = new ThemeActivity(0);
-                themeActivity.V0 = true;
-                eVar.presentFragment(themeActivity);
-                break;
-            case 5:
-                if (eVar instanceof PremiumPreviewFragment) {
-                    PremiumPreviewFragment premiumPreviewFragment = (PremiumPreviewFragment) eVar;
-                    premiumPreviewFragment.q0 = true;
-                    premiumPreviewFragment.getMediaDataController().U0(false);
-                    premiumPreviewFragment.a.C0(0);
-                } else {
-                    PremiumPreviewFragment premiumPreviewFragment2 = new PremiumPreviewFragment(0, null);
-                    premiumPreviewFragment2.q0 = true;
-                    if (eVar != null) {
-                        eVar.presentFragment(premiumPreviewFragment2);
-                    } else {
-                        e S = LaunchActivity.S();
-                        if (S != null) {
-                            S.presentFragment(premiumPreviewFragment2);
-                        }
-                    }
-                }
-                if (eVar != null && (eVar.getParentActivity() instanceof LaunchActivity)) {
-                    try {
-                        eVar.getFragmentView().performHapticFeedback(3, 2);
-                    } catch (Exception unused) {
-                    }
-                    ((LaunchActivity) eVar.getParentActivity()).w0.c(false);
-                    break;
-                }
-                break;
-            case 6:
-                eVar.presentFragment(new DataSettingsActivity());
-                break;
-            case 7:
-            case 8:
-            case 13:
-            case 17:
-            case 18:
-            case 19:
-            case 20:
-            case 22:
-            case 24:
-            case 25:
-            case 26:
-            case 28:
-            default:
-                nm9.n(0, eVar);
-                break;
-            case 9:
-                eVar.presentFragment(new WallpapersListActivity(0));
-                break;
-            case 10:
-                eVar.presentFragment(new WallpapersListActivity(1));
-                break;
-            case 11:
-                eVar.presentFragment(new NotificationsCustomSettingsActivity(2, new ArrayList(), null, true));
-                break;
-            case 12:
-                eVar.presentFragment(new WallpapersListActivity(0));
-                break;
-            case 14:
-            case 15:
-                nm9.n(3, eVar);
-                break;
-            case 16:
-                op8 op8Var = new op8(eVar, 5, false);
-                op8Var.A0();
-                eVar.showDialog(op8Var);
-                break;
-            case 21:
-                nm9.n(1, eVar);
-                break;
-            case 23:
-                eVar.presentFragment(new NotificationsSettingsActivity());
-                break;
-            case 27:
-                eVar.presentFragment(new NotificationsSettingsActivity());
-                break;
+    public final void b(gd gdVar, FrameLayout.LayoutParams layoutParams) {
+        if (this.a == null) {
+            this.a = gdVar;
+            addView(gdVar, layoutParams);
         }
+    }
+
+    public lw1 getEditView() {
+        return this.b;
+    }
+
+    public View getReplyView() {
+        return this.a;
+    }
+
+    public void setEditMode(boolean z) {
+        this.c = z;
+        this.a.setVisibility(z ? 8 : 0);
+        this.b.setVisibility(z ? 0 : 8);
+    }
+
+    public void setEditSuggestionMode(boolean z) {
+        setEditMode(z);
+        if (z) {
+            this.a.setVisibility(0);
+        }
+        this.b.a[0].setOnlyIconMode(z);
+        this.b.a[1].setOnlyIconMode(z);
     }
 }

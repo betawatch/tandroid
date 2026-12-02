@@ -1,19 +1,19 @@
 // default package
 
-/* compiled from: r8-map-id-f62e236920763c998eb624a0ee24bec0d616b5d14d253ce5ce80e1d3a8d76c43 */
-/* loaded from: classes.dex */
-public final class n0f implements hv7 {
-    public static final n0f a = new n0f();
+import java.io.IOException;
 
-    static {
-        psb.z(psb.q(rsd.class, psb.u(psb.q(rsd.class, new lqd(1)), 2)));
+/* compiled from: r8-map-id-a1fbd2bd6d1f506293aad2a8b3024b9d8b92e90e827b38a0958e3a1a37fff2c9 */
+/* loaded from: classes.dex */
+public class n0f extends IOException {
+    public static n0f a() {
+        return new n0f("While parsing a protocol message, the input ended unexpectedly in the middle of a field.  This could mean either that the input has been truncated or that an embedded message misreported its own length.");
     }
 
-    @Override // t44
-    public final /* synthetic */ void a(Object obj, Object obj2) {
-        if (obj != null) {
-            throw new ClassCastException();
-        }
-        throw null;
+    public static n0f b() {
+        return new n0f("CodedInputStream encountered an embedded string or message which claimed to have negative size.");
+    }
+
+    public static n0f c() {
+        return new n0f("Protocol message had invalid UTF-8.");
     }
 }

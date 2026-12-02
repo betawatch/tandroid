@@ -1,9 +1,10 @@
 // default package
 
-/* compiled from: r8-map-id-f62e236920763c998eb624a0ee24bec0d616b5d14d253ce5ce80e1d3a8d76c43 */
+/* compiled from: r8-map-id-a1fbd2bd6d1f506293aad2a8b3024b9d8b92e90e827b38a0958e3a1a37fff2c9 */
 /* loaded from: classes.dex */
-public interface xmc {
-    umc c(Class cls, i33 i33Var);
-
-    umc j(mj2 mj2Var, i33 i33Var);
+public final /* synthetic */ class xmc implements dx7 {
+    @Override // dx7
+    public final yx2 a(yx2 yx2Var) {
+        return yx2Var;
+    }
 }

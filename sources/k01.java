@@ -1,26 +1,25 @@
 // default package
 
-import j$.util.function.BiFunction$-CC;
-import java.util.function.BiFunction;
-import java.util.function.Function;
-
-/* compiled from: r8-map-id-f62e236920763c998eb624a0ee24bec0d616b5d14d253ce5ce80e1d3a8d76c43 */
+/* compiled from: r8-map-id-a1fbd2bd6d1f506293aad2a8b3024b9d8b92e90e827b38a0958e3a1a37fff2c9 */
 /* loaded from: classes.dex */
-public final /* synthetic */ class k01 implements BiFunction {
-    public final /* synthetic */ byte a;
+public interface k01 {
+    void a(float f);
 
-    public final /* synthetic */ BiFunction andThen(Function function) {
-        byte b = this.a;
-        return BiFunction$-CC.$default$andThen(this, function);
-    }
+    void b(r01 r01Var);
 
-    @Override // java.util.function.BiFunction
-    public final Object apply(Object obj, Object obj2) {
-        switch (this.a) {
-            case 0:
-                return Long.valueOf(Math.max(((Long) obj).longValue(), ((Long) obj2).longValue()));
-            default:
-                return Integer.valueOf(((Integer) obj2).intValue() + ((Integer) obj).intValue());
-        }
-    }
+    void c(String str);
+
+    void d(long j);
+
+    void e(b01 b01Var);
+
+    void f();
+
+    void g(long j, int i, long j2);
+
+    long h();
+
+    dh i(o01 o01Var, n01 n01Var);
+
+    j01 j(Runnable runnable, long j);
 }

@@ -1,77 +1,39 @@
 // default package
 
-import android.os.Bundle;
-import java.util.HashMap;
-import java.util.LinkedHashMap;
-
-/* compiled from: r8-map-id-f62e236920763c998eb624a0ee24bec0d616b5d14d253ce5ce80e1d3a8d76c43 */
+/* compiled from: r8-map-id-a1fbd2bd6d1f506293aad2a8b3024b9d8b92e90e827b38a0958e3a1a37fff2c9 */
 /* loaded from: classes.dex */
-public abstract class i33 {
-    public Object a;
+public final /* synthetic */ class i33 implements Runnable {
+    public final /* synthetic */ byte a;
+    public final /* synthetic */ o33 b;
 
-    public i33(byte b) {
+    public /* synthetic */ i33(o33 o33Var, byte b) {
+        this.a = b;
+        this.b = o33Var;
+    }
+
+    @Override // java.lang.Runnable
+    public final void run() {
+        byte b = this.a;
+        o33 o33Var = this.b;
         switch (b) {
-            case 2:
-                this.a = new Object();
-                break;
-            case 3:
+            case 0:
+                e43 e43Var = o33Var.f;
+                if (e43Var != null) {
+                    e43Var.a(new r23("Failed to launch the selector UI. Hint: ensure the `context` parameter is an Activity-based context.", (byte) 2));
+                    return;
+                } else {
+                    pv5.e("callback");
+                    throw null;
+                }
             default:
-                this.a = new LinkedHashMap();
-                break;
-            case 4:
-                this.a = new HashMap();
-                break;
+                e43 e43Var2 = o33Var.f;
+                if (e43Var2 != null) {
+                    e43Var2.a(new r23("No provider data returned.", (byte) 2));
+                    return;
+                } else {
+                    pv5.e("callback");
+                    throw null;
+                }
         }
-    }
-
-    public abstract Object a(Object obj);
-
-    public Object b(h33 h33Var) {
-        return null;
-    }
-
-    public final Object c(Object obj) {
-        synchronized (((HashMap) this.a)) {
-            if (((HashMap) this.a).containsKey(obj)) {
-                return ((HashMap) this.a).get(obj);
-            }
-            Object a = a(obj);
-            ((HashMap) this.a).put(obj, a);
-            return a;
-        }
-    }
-
-    public void d() {
-        synchronized (this.a) {
-        }
-    }
-
-    public final void e() {
-        synchronized (this) {
-        }
-    }
-
-    public final void f() {
-        synchronized (this) {
-        }
-        e();
-    }
-
-    public final void g() {
-        synchronized (this) {
-        }
-    }
-
-    public /* synthetic */ i33(Object obj) {
-        this.a = obj;
-    }
-
-    public i33(String str, Bundle bundle) {
-        bundle.getClass();
-        this.a = bundle;
-    }
-
-    public i33(k4d k4dVar, String str, pi5 pi5Var) {
-        this.a = k4dVar;
     }
 }

@@ -1,36 +1,150 @@
 // default package
 
-/* compiled from: r8-map-id-f62e236920763c998eb624a0ee24bec0d616b5d14d253ce5ce80e1d3a8d76c43 */
-/* loaded from: classes3.dex */
-public final /* synthetic */ class av9 implements Runnable {
-    public final /* synthetic */ byte a;
-    public final /* synthetic */ int[] b;
-    public final /* synthetic */ Runnable c;
+import android.content.res.Resources;
+import android.graphics.Bitmap;
+import android.graphics.BitmapShader;
+import android.graphics.Canvas;
+import android.graphics.ColorFilter;
+import android.graphics.Matrix;
+import android.graphics.Outline;
+import android.graphics.Paint;
+import android.graphics.Rect;
+import android.graphics.RectF;
+import android.graphics.Shader;
+import android.graphics.drawable.Drawable;
+import android.view.Gravity;
 
-    public /* synthetic */ av9(int[] iArr, Runnable runnable, byte b) {
-        this.a = b;
-        this.b = iArr;
-        this.c = runnable;
+/* compiled from: r8-map-id-a1fbd2bd6d1f506293aad2a8b3024b9d8b92e90e827b38a0958e3a1a37fff2c9 */
+/* loaded from: classes2.dex */
+public final class av9 extends Drawable {
+    public final Bitmap a;
+    public final BitmapShader d;
+    public float f;
+    public final int j;
+    public final int k;
+    public final byte b = 119;
+    public final Paint c = new Paint(3);
+    public final Matrix e = new Matrix();
+    public final Rect g = new Rect();
+    public final RectF h = new RectF();
+    public boolean i = true;
+
+    public av9(Resources resources, Bitmap bitmap) {
+        int i = resources != null ? resources.getDisplayMetrics().densityDpi : es7.p2;
+        this.a = bitmap;
+        if (bitmap == null) {
+            this.k = -1;
+            this.j = -1;
+            this.d = null;
+        } else {
+            this.j = bitmap.getScaledWidth(i);
+            this.k = bitmap.getScaledHeight(i);
+            Shader.TileMode tileMode = Shader.TileMode.CLAMP;
+            this.d = new BitmapShader(bitmap, tileMode, tileMode);
+        }
     }
 
-    @Override // java.lang.Runnable
-    public final void run() {
-        byte b = this.a;
-        byte b2 = 1;
-        Runnable runnable = this.c;
-        int[] iArr = this.b;
-        switch (b) {
-            case 0:
-                gl.d3(new av9(iArr, runnable, b2));
-                break;
-            default:
-                int i = iArr[0] - 1;
-                iArr[0] = i;
-                if (i == 0 && runnable != null) {
-                    runnable.run();
-                    break;
-                }
-                break;
+    public final void a() {
+        if (this.i) {
+            Gravity.apply(this.b, this.j, this.k, getBounds(), this.g, 0);
+            Rect rect = this.g;
+            RectF rectF = this.h;
+            rectF.set(rect);
+            BitmapShader bitmapShader = this.d;
+            if (bitmapShader != null) {
+                float f = rectF.left;
+                float f2 = rectF.top;
+                Matrix matrix = this.e;
+                matrix.setTranslate(f, f2);
+                float width = rectF.width();
+                Bitmap bitmap = this.a;
+                matrix.preScale(width / bitmap.getWidth(), rectF.height() / bitmap.getHeight());
+                bitmapShader.setLocalMatrix(matrix);
+                this.c.setShader(bitmapShader);
+            }
+            this.i = false;
         }
+    }
+
+    @Override // android.graphics.drawable.Drawable
+    public final void draw(Canvas canvas) {
+        Bitmap bitmap = this.a;
+        if (bitmap == null) {
+            return;
+        }
+        a();
+        Paint paint = this.c;
+        if (paint.getShader() == null) {
+            canvas.drawBitmap(bitmap, (Rect) null, this.g, paint);
+            return;
+        }
+        RectF rectF = this.h;
+        float f = this.f;
+        canvas.drawRoundRect(rectF, f, f, paint);
+    }
+
+    @Override // android.graphics.drawable.Drawable
+    public final int getAlpha() {
+        return this.c.getAlpha();
+    }
+
+    @Override // android.graphics.drawable.Drawable
+    public final ColorFilter getColorFilter() {
+        return this.c.getColorFilter();
+    }
+
+    @Override // android.graphics.drawable.Drawable
+    public final int getIntrinsicHeight() {
+        return this.k;
+    }
+
+    @Override // android.graphics.drawable.Drawable
+    public final int getIntrinsicWidth() {
+        return this.j;
+    }
+
+    @Override // android.graphics.drawable.Drawable
+    public final int getOpacity() {
+        Bitmap bitmap;
+        return (this.b != 119 || (bitmap = this.a) == null || bitmap.hasAlpha() || this.c.getAlpha() < 255 || this.f > 0.05f) ? -3 : -1;
+    }
+
+    @Override // android.graphics.drawable.Drawable
+    public final void getOutline(Outline outline) {
+        a();
+        outline.setRoundRect(this.g, this.f);
+    }
+
+    @Override // android.graphics.drawable.Drawable
+    public final void onBoundsChange(Rect rect) {
+        super.onBoundsChange(rect);
+        this.i = true;
+    }
+
+    @Override // android.graphics.drawable.Drawable
+    public final void setAlpha(int i) {
+        Paint paint = this.c;
+        if (i != paint.getAlpha()) {
+            paint.setAlpha(i);
+            invalidateSelf();
+        }
+    }
+
+    @Override // android.graphics.drawable.Drawable
+    public final void setColorFilter(ColorFilter colorFilter) {
+        this.c.setColorFilter(colorFilter);
+        invalidateSelf();
+    }
+
+    @Override // android.graphics.drawable.Drawable
+    public final void setDither(boolean z) {
+        this.c.setDither(z);
+        invalidateSelf();
+    }
+
+    @Override // android.graphics.drawable.Drawable
+    public final void setFilterBitmap(boolean z) {
+        this.c.setFilterBitmap(z);
+        invalidateSelf();
     }
 }

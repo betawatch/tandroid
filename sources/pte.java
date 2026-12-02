@@ -1,59 +1,17 @@
 // default package
 
-import com.google.android.gms.common.api.Status;
-
-/* compiled from: r8-map-id-f62e236920763c998eb624a0ee24bec0d616b5d14d253ce5ce80e1d3a8d76c43 */
+/* compiled from: r8-map-id-a1fbd2bd6d1f506293aad2a8b3024b9d8b92e90e827b38a0958e3a1a37fff2c9 */
 /* loaded from: classes.dex */
-public final class pte extends ifd {
-    public abe b;
+public final class pte {
+    public final j4f a;
+    public final rse b;
+    public final dse c;
+    public final pze d;
 
-    @Override // ifd
-    public final void T(nne nneVar) {
-        String str;
-        int i = nneVar.a;
-        switch (i) {
-            case 4000:
-                str = "TARGET_NODE_NOT_CONNECTED";
-                break;
-            case 4001:
-                str = "DUPLICATE_LISTENER";
-                break;
-            case 4002:
-                str = "UNKNOWN_LISTENER";
-                break;
-            case 4003:
-                str = "DATA_ITEM_TOO_LARGE";
-                break;
-            case 4004:
-                str = "INVALID_TARGET_NODE";
-                break;
-            case 4005:
-                str = "ASSET_UNAVAILABLE";
-                break;
-            case 4006:
-                str = "DUPLICATE_CAPABILITY";
-                break;
-            case 4007:
-                str = "UNKNOWN_CAPABILITY";
-                break;
-            case 4008:
-                str = "WIFI_CREDENTIAL_SYNC_NO_CREDENTIAL_FETCHED";
-                break;
-            case 4009:
-                str = "UNSUPPORTED_BY_TARGET";
-                break;
-            case 4010:
-                str = "ACCOUNT_KEY_CREATION_FAILED";
-                break;
-            default:
-                str = i3e.a(i);
-                break;
-        }
-        wce wceVar = new wce(new Status(i, str, null, null), nneVar.b);
-        abe abeVar = this.b;
-        if (abeVar != null) {
-            abeVar.a(wceVar);
-            this.b = null;
-        }
+    public /* synthetic */ pte(hea heaVar) {
+        this.a = (j4f) heaVar.a;
+        this.b = (rse) heaVar.b;
+        this.c = (dse) heaVar.c;
+        this.d = (pze) heaVar.d;
     }
 }

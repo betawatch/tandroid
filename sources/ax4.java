@@ -1,202 +1,98 @@
 // default package
 
-/* compiled from: r8-map-id-f62e236920763c998eb624a0ee24bec0d616b5d14d253ce5ce80e1d3a8d76c43 */
-/* loaded from: classes.dex */
-public final class ax4 {
-    public final zw4 a;
-    public final int[] b;
+import android.content.Context;
+import android.view.MotionEvent;
+import org.telegram.messenger.Utilities;
 
-    public ax4(zw4 zw4Var, int[] iArr) {
-        if (iArr.length == 0) {
-            af8.d();
-            throw null;
-        }
-        this.a = zw4Var;
-        int length = iArr.length;
-        int i = 1;
-        if (length <= 1 || iArr[0] != 0) {
-            this.b = iArr;
-            return;
-        }
-        while (i < length && iArr[i] == 0) {
-            i++;
-        }
-        if (i == length) {
-            this.b = new int[]{0};
-            return;
-        }
-        int i2 = length - i;
-        int[] iArr2 = new int[i2];
-        this.b = iArr2;
-        System.arraycopy(iArr, i, iArr2, 0, i2);
+/* compiled from: r8-map-id-a1fbd2bd6d1f506293aad2a8b3024b9d8b92e90e827b38a0958e3a1a37fff2c9 */
+/* loaded from: classes3.dex */
+public final class ax4 extends sw4 {
+    public final /* synthetic */ byte n0 = 0;
+    public final /* synthetic */ Object o0;
+
+    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
+    public ax4(int i, Context context, w73 w73Var, float f, String str) {
+        super(i, context, w73Var, null, true, f, false, false);
+        this.o0 = str;
     }
 
-    public final ax4 a(ax4 ax4Var) {
-        zw4 zw4Var = ax4Var.a;
-        zw4 zw4Var2 = this.a;
-        if (!zw4Var2.equals(zw4Var)) {
-            te6.i("GenericGFPolys do not have same GenericGF field");
-            return null;
-        }
-        if (e()) {
-            return ax4Var;
-        }
-        if (ax4Var.e()) {
-            return this;
-        }
-        int[] iArr = ax4Var.b;
-        int[] iArr2 = this.b;
-        if (iArr2.length > iArr.length) {
-            iArr = iArr2;
-            iArr2 = iArr;
-        }
-        int[] iArr3 = new int[iArr.length];
-        int length = iArr.length - iArr2.length;
-        System.arraycopy(iArr, 0, iArr3, 0, length);
-        for (int i = length; i < iArr.length; i++) {
-            iArr3[i] = iArr2[i - length] ^ iArr[i];
-        }
-        return new ax4(zw4Var2, iArr3);
-    }
-
-    public final int b(int i) {
-        if (i == 0) {
-            return c(0);
-        }
-        int[] iArr = this.b;
-        if (i != 1) {
-            int i2 = iArr[0];
-            int length = iArr.length;
-            for (int i3 = 1; i3 < length; i3++) {
-                i2 = this.a.c(i, i2) ^ iArr[i3];
-            }
-            return i2;
-        }
-        int i4 = 0;
-        for (int i5 : iArr) {
-            zw4 zw4Var = zw4.h;
-            i4 ^= i5;
-        }
-        return i4;
-    }
-
-    public final int c(int i) {
-        return this.b[(r1.length - 1) - i];
-    }
-
-    public final int d() {
-        return this.b.length - 1;
-    }
-
-    public final boolean e() {
-        return this.b[0] == 0;
-    }
-
-    public final ax4 f(int i) {
-        zw4 zw4Var = this.a;
-        if (i == 0) {
-            return zw4Var.c;
-        }
-        if (i == 1) {
-            return this;
-        }
-        int[] iArr = this.b;
-        int length = iArr.length;
-        int[] iArr2 = new int[length];
-        for (int i2 = 0; i2 < length; i2++) {
-            iArr2[i2] = zw4Var.c(iArr[i2], i);
-        }
-        return new ax4(zw4Var, iArr2);
-    }
-
-    public final ax4 g(ax4 ax4Var) {
-        zw4 zw4Var = ax4Var.a;
-        zw4 zw4Var2 = this.a;
-        if (!zw4Var2.equals(zw4Var)) {
-            te6.i("GenericGFPolys do not have same GenericGF field");
-            return null;
-        }
-        if (e() || ax4Var.e()) {
-            return zw4Var2.c;
-        }
-        int[] iArr = this.b;
-        int length = iArr.length;
-        int[] iArr2 = ax4Var.b;
-        int length2 = iArr2.length;
-        int[] iArr3 = new int[(length + length2) - 1];
-        for (int i = 0; i < length; i++) {
-            int i2 = iArr[i];
-            for (int i3 = 0; i3 < length2; i3++) {
-                int i4 = i + i3;
-                iArr3[i4] = iArr3[i4] ^ zw4Var2.c(i2, iArr2[i3]);
-            }
-        }
-        return new ax4(zw4Var2, iArr3);
-    }
-
-    public final ax4 h(int i, int i2) {
-        if (i < 0) {
-            af8.d();
-            return null;
-        }
-        zw4 zw4Var = this.a;
-        if (i2 == 0) {
-            return zw4Var.c;
-        }
-        int[] iArr = this.b;
-        int length = iArr.length;
-        int[] iArr2 = new int[i + length];
-        for (int i3 = 0; i3 < length; i3++) {
-            iArr2[i3] = zw4Var.c(iArr[i3], i2);
-        }
-        return new ax4(zw4Var, iArr2);
-    }
-
-    public final String toString() {
-        if (e()) {
-            return "0";
-        }
-        StringBuilder sb = new StringBuilder(d() << 3);
-        for (int d = d(); d >= 0; d--) {
-            int c = c(d);
-            if (c != 0) {
-                if (c < 0) {
-                    if (d == d()) {
-                        sb.append("-");
-                    } else {
-                        sb.append(" - ");
-                    }
-                    c = -c;
-                } else if (sb.length() > 0) {
-                    sb.append(" + ");
+    @Override // sw4
+    public final void a() {
+        switch (this.n0) {
+            case 1:
+                ohb ohbVar = (ohb) this.o0;
+                ohbVar.N0.setTranslationY(ohbVar.n.getMeasuredHeight() - ohbVar.N0.h());
+                agb agbVar = ohbVar.r2;
+                if (agbVar != null) {
+                    agbVar.run();
+                    ohbVar.r2 = null;
+                    break;
                 }
-                if (d == 0 || c != 1) {
-                    zw4 zw4Var = this.a;
-                    if (c == 0) {
-                        zw4Var.getClass();
-                        af8.d();
-                        return null;
-                    }
-                    int i = zw4Var.b[c];
-                    if (i == 0) {
-                        sb.append('1');
-                    } else if (i == 1) {
-                        sb.append('a');
-                    } else {
-                        sb.append("a^");
-                        sb.append(i);
-                    }
-                }
-                if (d != 0) {
-                    if (d == 1) {
-                        sb.append('x');
-                    } else {
-                        sb.append("x^");
-                        sb.append(d);
-                    }
-                }
-            }
+                break;
         }
-        return sb.toString();
+    }
+
+    @Override // sw4
+    public final void c(boolean z) {
+        switch (this.n0) {
+            case 1:
+                if (((ohb) this.o0).g0 == 0 && z) {
+                    ol.d3(new ocb(this, (byte) 8));
+                    break;
+                }
+                break;
+        }
+    }
+
+    @Override // android.view.ViewGroup, android.view.View
+    public final boolean dispatchTouchEvent(MotionEvent motionEvent) {
+        switch (this.n0) {
+            case 1:
+                if (motionEvent.getAction() != 0 || motionEvent.getY() >= h()) {
+                    return super.dispatchTouchEvent(motionEvent);
+                }
+                ohb ohbVar = (ohb) this.o0;
+                ohbVar.M0 = true;
+                ohbVar.d(false);
+                return true;
+            default:
+                return super.dispatchTouchEvent(motionEvent);
+        }
+    }
+
+    @Override // sw4
+    public final String getTitle() {
+        switch (this.n0) {
+            case 0:
+                return (String) this.o0;
+            default:
+                return super.getTitle();
+        }
+    }
+
+    @Override // android.view.View
+    public final void setTranslationY(float f) {
+        switch (this.n0) {
+            case 1:
+                super.setTranslationY(f);
+                ohb ohbVar = (ohb) this.o0;
+                if (ohbVar.l2) {
+                    float i = Utilities.i(1.0f - (f / (ohbVar.n.getMeasuredHeight() - ohbVar.N0.h())), 1.0f, 0.0f);
+                    ohbVar.r.b(ol.M(-32.0f) * i);
+                    ohbVar.r.setAlpha(1.0f - (0.6f * i));
+                    ohbVar.j0.setAlpha(1.0f - i);
+                    break;
+                }
+                break;
+            default:
+                super.setTranslationY(f);
+                break;
+        }
+    }
+
+    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
+    public ax4(ohb ohbVar, int i, Context context, w73 w73Var, bs6 bs6Var, boolean z, boolean z2, boolean z3) {
+        super(i, context, w73Var, bs6Var, z, 1.39f, z2, z3);
+        this.o0 = ohbVar;
     }
 }

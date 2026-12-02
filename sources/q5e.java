@@ -1,62 +1,19 @@
 // default package
 
-import java.util.Arrays;
-
+/* compiled from: r8-map-id-a1fbd2bd6d1f506293aad2a8b3024b9d8b92e90e827b38a0958e3a1a37fff2c9 */
 /* loaded from: classes.dex */
-public abstract class q5e {
-    public static final Class a;
-    public static final t8e b;
-    public static final t8e c;
-    public static final t8e d;
+public final class q5e implements xv7 {
+    public static final q5e a = new q5e();
 
     static {
-        Class<?> cls;
-        try {
-            cls = Class.forName("com.google.protobuf.GeneratedMessage");
-        } catch (Throwable unused) {
-            cls = null;
-        }
-        a = cls;
-        b = b(false);
-        c = b(true);
-        d = new t8e();
+        utb.y(utb.o(tjd.class, new mid(1)));
     }
 
-    public static void a(t8e t8eVar, gtd gtdVar, gtd gtdVar2) {
-        t8eVar.getClass();
-        n8e n8eVar = gtdVar.zzjp;
-        n8e n8eVar2 = gtdVar2.zzjp;
-        if (!n8eVar2.equals(n8e.e)) {
-            int i = n8eVar.a + n8eVar2.a;
-            int[] copyOf = Arrays.copyOf(n8eVar.b, i);
-            System.arraycopy(n8eVar2.b, 0, copyOf, n8eVar.a, n8eVar2.a);
-            Object[] copyOf2 = Arrays.copyOf(n8eVar.c, i);
-            System.arraycopy(n8eVar2.c, 0, copyOf2, n8eVar.a, n8eVar2.a);
-            n8eVar = new n8e(i, copyOf, copyOf2, true);
+    @Override // o54
+    public final /* synthetic */ void a(Object obj, Object obj2) {
+        if (obj != null) {
+            throw new ClassCastException();
         }
-        gtdVar.zzjp = n8eVar;
-    }
-
-    public static t8e b(boolean z) {
-        Class<?> cls;
-        try {
-            cls = Class.forName("com.google.protobuf.UnknownFieldSetSchema");
-        } catch (Throwable unused) {
-            cls = null;
-        }
-        if (cls != null) {
-            try {
-                return (t8e) cls.getConstructor(Boolean.TYPE).newInstance(Boolean.valueOf(z));
-            } catch (Throwable unused2) {
-            }
-        }
-        return null;
-    }
-
-    public static boolean c(Object obj, Object obj2) {
-        if (obj != obj2) {
-            return obj != null && obj.equals(obj2);
-        }
-        return true;
+        throw null;
     }
 }

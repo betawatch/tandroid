@@ -1,26 +1,30 @@
 // default package
 
-import android.content.Context;
-import android.widget.TextView;
+import org.telegram.messenger.beta.R;
 
-/* compiled from: r8-map-id-f62e236920763c998eb624a0ee24bec0d616b5d14d253ce5ce80e1d3a8d76c43 */
+/* compiled from: r8-map-id-a1fbd2bd6d1f506293aad2a8b3024b9d8b92e90e827b38a0958e3a1a37fff2c9 */
 /* loaded from: classes2.dex */
-public final class ci1 extends p88 {
-    public final /* synthetic */ di1 H;
+public final /* synthetic */ class ci1 implements Runnable {
+    public final /* synthetic */ byte a;
+    public final /* synthetic */ xi1 b;
 
-    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
-    public ci1(di1 di1Var, Context context, int i, long j, atb atbVar) {
-        super(i, j, atbVar, context);
-        this.H = di1Var;
+    public /* synthetic */ ci1(xi1 xi1Var, byte b) {
+        this.a = b;
+        this.b = xi1Var;
     }
 
-    @Override // p88
-    public final void b(int i, boolean z) {
-        super.b(i, z);
-        di1 di1Var = this.H;
-        TextView textView = di1Var.d;
-        if (textView != null) {
-            textView.setTextColor(di1Var.b.h.getTextColor());
+    @Override // java.lang.Runnable
+    public final void run() {
+        byte b = this.a;
+        xi1 xi1Var = this.b;
+        switch (b) {
+            case 0:
+                xi1Var.getClass();
+                wt2.v(null, 2131752217, b41.b0(xi1Var), R.raw.done, 36);
+                break;
+            default:
+                xi1Var.Y0();
+                break;
         }
     }
 }

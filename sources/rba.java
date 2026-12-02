@@ -1,597 +1,528 @@
 // default package
 
-import android.os.SystemClock;
-import android.text.TextUtils;
-import android.util.SparseArray;
+import android.graphics.Bitmap;
+import android.graphics.drawable.BitmapDrawable;
+import java.io.File;
 import java.util.ArrayList;
-import java.util.Arrays;
-import java.util.Collections;
 import java.util.HashMap;
 import org.telegram.messenger.Utilities;
-import org.telegram.messenger.a;
-import org.telegram.tgnet.ConnectionsManager;
-import org.telegram.tgnet.TLObject;
 import org.telegram.tgnet.TLRPC;
-import org.telegram.tgnet.tl.TL_update;
+import org.telegram.tgnet.tl.TL_stories;
 
-/* compiled from: r8-map-id-f62e236920763c998eb624a0ee24bec0d616b5d14d253ce5ce80e1d3a8d76c43 */
+/* compiled from: r8-map-id-a1fbd2bd6d1f506293aad2a8b3024b9d8b92e90e827b38a0958e3a1a37fff2c9 */
 /* loaded from: classes.dex */
 public final /* synthetic */ class rba implements Runnable {
-    public final /* synthetic */ byte a = 0;
-    public final /* synthetic */ oca b;
-    public final /* synthetic */ boolean c;
-    public final /* synthetic */ TLRPC.TL_error d;
-    public final /* synthetic */ TLRPC.Message e;
-    public final /* synthetic */ TLObject f;
-    public final /* synthetic */ z77 h;
-    public final /* synthetic */ HashMap n;
-    public final /* synthetic */ String r;
-    public final /* synthetic */ TLObject s;
+    public final /* synthetic */ naa E;
+    public final /* synthetic */ long F;
+    public final /* synthetic */ long G;
+    public final /* synthetic */ long H;
+    public final /* synthetic */ eb7 I;
+    public final /* synthetic */ boolean J;
+    public final /* synthetic */ Object K;
+    public final /* synthetic */ Object L;
+    public final /* synthetic */ Object M;
+    public final /* synthetic */ Object N;
+    public final /* synthetic */ Object O;
+    public final /* synthetic */ byte a = 1;
+    public final /* synthetic */ String b;
+    public final /* synthetic */ long c;
+    public final /* synthetic */ int d;
+    public final /* synthetic */ k5 e;
+    public final /* synthetic */ t87 f;
+    public final /* synthetic */ boolean h;
+    public final /* synthetic */ t87 n;
+    public final /* synthetic */ t87 r;
+    public final /* synthetic */ boolean s;
+    public final /* synthetic */ int w;
+    public final /* synthetic */ TL_stories.StoryItem x;
+    public final /* synthetic */ qv1 y;
 
-    public /* synthetic */ rba(oca ocaVar, TLRPC.TL_error tL_error, TLRPC.Message message, TLObject tLObject, z77 z77Var, String str, HashMap hashMap, boolean z, TLObject tLObject2) {
-        this.b = ocaVar;
-        this.d = tL_error;
-        this.e = message;
-        this.f = tLObject;
-        this.h = z77Var;
-        this.r = str;
-        this.n = hashMap;
-        this.c = z;
-        this.s = tLObject2;
+    public /* synthetic */ rba(int i, int i2, long j, long j2, long j3, long j4, k5 k5Var, qv1 qv1Var, t87 t87Var, t87 t87Var2, t87 t87Var3, eb7 eb7Var, naa naaVar, pkc pkcVar, CharSequence charSequence, String str, String str2, ArrayList arrayList, TLRPC.Photo photo, TL_stories.StoryItem storyItem, boolean z, boolean z2, boolean z3) {
+        this.K = pkcVar;
+        this.b = str;
+        this.c = j;
+        this.d = i;
+        this.e = k5Var;
+        this.L = str2;
+        this.M = photo;
+        this.N = charSequence;
+        this.f = t87Var;
+        this.h = z;
+        this.n = t87Var2;
+        this.r = t87Var3;
+        this.O = arrayList;
+        this.s = z2;
+        this.w = i2;
+        this.x = storyItem;
+        this.y = qv1Var;
+        this.E = naaVar;
+        this.F = j2;
+        this.G = j3;
+        this.H = j4;
+        this.I = eb7Var;
+        this.J = z3;
     }
 
     /* JADX WARN: Multi-variable type inference failed */
-    /* JADX WARN: Removed duplicated region for block: B:221:0x068c  */
-    /* JADX WARN: Type inference failed for: r6v13 */
-    /* JADX WARN: Type inference failed for: r6v14, types: [boolean] */
-    /* JADX WARN: Type inference failed for: r6v24 */
-    /* JADX WARN: Type inference failed for: r6v8 */
-    /* JADX WARN: Type inference failed for: r6v81 */
-    /* JADX WARN: Type inference failed for: r6v9, types: [boolean, int] */
+    /* JADX WARN: Removed duplicated region for block: B:128:0x032d  */
+    /* JADX WARN: Removed duplicated region for block: B:146:0x040a  */
+    /* JADX WARN: Removed duplicated region for block: B:54:0x0185  */
+    /* JADX WARN: Removed duplicated region for block: B:94:0x0468  */
+    /* JADX WARN: Removed duplicated region for block: B:97:0x0475  */
     @Override // java.lang.Runnable
     /*
         Code decompiled incorrectly, please refer to instructions dump.
     */
     public final void run() {
-        TLRPC.Message message;
-        TLRPC.Message message2;
-        z77 z77Var;
-        TLRPC.Message message3;
-        int i;
-        ?? r6;
         boolean z;
-        oca ocaVar;
+        Object[] objArr;
+        File file;
+        boolean z2;
         String str;
+        final int i;
+        k5 k5Var;
+        boolean z3;
+        String str2;
+        TLRPC.TL_document tL_document;
+        final pkc pkcVar;
+        final TLRPC.TL_document tL_document2;
+        Bitmap bitmap;
+        final String str3;
+        String str4;
+        TLRPC.PhotoSize m;
+        boolean z4;
+        String str5;
+        TLRPC.TL_documentAttributeVideo tL_documentAttributeVideo;
         int i2;
         int i3;
-        boolean z2;
-        boolean z3;
         int i4;
-        ?? r62;
-        TLRPC.Updates updates;
-        int i5;
-        boolean z4;
-        oca ocaVar2;
-        boolean z5;
-        String str2;
-        ArrayList<TLRPC.Update> arrayList;
-        ArrayList arrayList2;
-        TLRPC.MessageReplyHeader messageReplyHeader;
-        long j;
-        int i6;
-        ArrayList<TLRPC.Update> arrayList3;
-        oca ocaVar3;
-        boolean z6;
-        boolean z7;
-        switch (this.a) {
+        byte b = this.a;
+        Object obj = this.O;
+        Object obj2 = this.N;
+        Object obj3 = this.M;
+        Object obj4 = this.L;
+        Object obj5 = this.K;
+        switch (b) {
             case 0:
-                oca ocaVar4 = this.b;
-                TLRPC.TL_error tL_error = this.d;
-                TLRPC.Message message4 = this.e;
-                TLObject tLObject = this.f;
-                z77 z77Var2 = this.h;
-                String str3 = this.r;
-                HashMap hashMap = this.n;
-                boolean z8 = this.c;
-                TLObject tLObject2 = this.s;
-                if (tL_error != null) {
-                    ij.c0(ocaVar4.currentAccount, tL_error, null, tLObject2, new Object[0]);
-                    ocaVar4.h0(message4.id, z8);
-                    ocaVar4.k0(z77Var2);
+                TLRPC.TL_inputPollAnswer tL_inputPollAnswer = (TLRPC.TL_inputPollAnswer) obj5;
+                TLRPC.TL_document tL_document3 = (TLRPC.TL_document) obj4;
+                HashMap hashMap = (HashMap) obj3;
+                cda cdaVar = (cda) obj2;
+                qn8 qn8Var = (qn8) obj;
+                t87 t87Var = this.f;
+                k5 k5Var2 = this.e;
+                String str6 = this.b;
+                if (t87Var != null || tL_inputPollAnswer != null) {
+                    dda.B(k5Var2.a).s(t87Var, tL_inputPollAnswer, null, null, tL_document3, str6, null, hashMap, false, cdaVar.u, null);
                     break;
                 } else {
-                    String str4 = message4.attachPath;
-                    TLRPC.Updates updates2 = (TLRPC.Updates) tLObject;
-                    ArrayList<TLRPC.Update> arrayList4 = updates2.updates;
-                    for (int i7 = 0; i7 < arrayList4.size(); i7++) {
-                        TLRPC.Update update = arrayList4.get(i7);
-                        if (update instanceof TL_update.TL_updateEditMessage) {
-                            message2 = ((TL_update.TL_updateEditMessage) update).message;
-                        } else if (update instanceof TL_update.TL_updateEditChannelMessage) {
-                            message2 = ((TL_update.TL_updateEditChannelMessage) update).message;
-                        } else if (update instanceof TL_update.TL_updateNewScheduledMessage) {
-                            message2 = ((TL_update.TL_updateNewScheduledMessage) update).message;
-                        } else if (update instanceof TL_update.TL_updateQuickReplyMessage) {
-                            t59.f(ocaVar4.currentAccount).j(update, z77.J1(message4), z77.I1(message4));
-                            message2 = ((TL_update.TL_updateQuickReplyMessage) update).message;
-                        }
-                        message = message2;
-                        if (message != null) {
-                            hq5.R(message);
-                            ocaVar4.y0(z77Var2, message, message.id, Collections.singletonList(str3), false, -1, hashMap);
-                        }
-                        Utilities.d.c(new aaa(ocaVar4, updates2, message4, z8, (byte) 1));
-                        break;
+                    bda e = bda.e(tL_document3, null, str6, this.c, this.n, this.r, cdaVar.d, cdaVar.i, hashMap, this.h, this.d, this.w, 0, null, cdaVar.u);
+                    e.H = this.x;
+                    e.J = this.y;
+                    e.K = this.E;
+                    if (this.s) {
+                        e.O = this.F;
                     }
-                    message = null;
-                    if (message != null) {
-                    }
-                    Utilities.d.c(new aaa(ocaVar4, updates2, message4, z8, (byte) 1));
+                    e.L = this.J;
+                    e.Q = this.G;
+                    e.R = this.H;
+                    e.T = this.I;
+                    e.k = cdaVar.B;
+                    e.j = qn8Var;
+                    dda.B(k5Var2.a).q0(e);
+                    break;
                 }
             default:
-                oca ocaVar5 = this.b;
-                boolean z9 = this.c;
-                TLRPC.TL_error tL_error2 = this.d;
-                TLRPC.Message message5 = this.e;
-                TLObject tLObject3 = this.f;
-                z77 z77Var3 = this.h;
-                HashMap hashMap2 = this.n;
-                String str5 = this.r;
-                TLObject tLObject4 = this.s;
-                if (tL_error2 == null) {
-                    int i8 = message5.id;
-                    ArrayList arrayList5 = new ArrayList();
-                    boolean z10 = message5.date == 2147483646;
-                    if (tLObject3 instanceof TLRPC.TL_updateShortSentMessage) {
-                        TLRPC.TL_updateShortSentMessage tL_updateShortSentMessage = (TLRPC.TL_updateShortSentMessage) tLObject3;
-                        i2 = i8;
-                        ocaVar5.y0(z77Var3, null, tL_updateShortSentMessage.id, Collections.singletonList(null), false, -1, hashMap2);
-                        oca ocaVar6 = ocaVar5;
-                        int o1 = z77Var3.o1();
-                        int i9 = tL_updateShortSentMessage.id;
-                        message5.id = i9;
-                        message5.local_id = i9;
-                        message5.date = tL_updateShortSentMessage.date;
-                        message5.entities = tL_updateShortSentMessage.entities;
-                        message5.out = tL_updateShortSentMessage.out;
-                        if ((tL_updateShortSentMessage.flags & 33554432) != 0) {
-                            message5.ttl_period = tL_updateShortSentMessage.ttl_period;
-                            message5.flags |= 33554432;
-                        }
-                        TLRPC.MessageMedia messageMedia = tL_updateShortSentMessage.media;
-                        if (messageMedia != null) {
-                            message5.media = messageMedia;
-                            message5.flags |= 512;
-                            hq5.R(message5);
-                        }
-                        TLRPC.MessageMedia messageMedia2 = tL_updateShortSentMessage.media;
-                        if (((messageMedia2 instanceof TLRPC.TL_messageMediaGame) || (messageMedia2 instanceof TLRPC.TL_messageMediaInvoice)) && !TextUtils.isEmpty(tL_updateShortSentMessage.message)) {
-                            message5.message = tL_updateShortSentMessage.message;
-                        }
-                        if (!message5.entities.isEmpty()) {
-                            message5.flags |= 128;
-                        }
-                        Integer num = (Integer) ocaVar6.getMessagesController().Q.get(Long.valueOf(message5.dialog_id));
-                        if (num == null) {
-                            num = Integer.valueOf(ocaVar6.getMessagesStorage().U(message5.dialog_id, message5.out));
-                            ocaVar6.getMessagesController().Q.put(Long.valueOf(message5.dialog_id), num);
-                        }
-                        message5.unread = num.intValue() < message5.id;
-                        Utilities.d.c(new ko9(ocaVar6, tL_updateShortSentMessage, (byte) 29));
-                        arrayList5.add(message5);
-                        i4 = o1;
-                        z77Var = z77Var3;
-                        z3 = false;
-                        i3 = 2;
-                        z2 = false;
-                        ocaVar3 = ocaVar6;
-                    } else {
-                        i2 = i8;
-                        oca ocaVar7 = ocaVar5;
-                        if (tLObject3 instanceof TLRPC.Updates) {
-                            TLRPC.Updates updates3 = (TLRPC.Updates) tLObject3;
-                            ArrayList<TLRPC.Update> arrayList6 = updates3.updates;
-                            ArrayList arrayList7 = new ArrayList();
-                            boolean z11 = z9;
-                            fl6 fl6Var = null;
-                            TLRPC.Message message6 = null;
-                            int i10 = 0;
-                            while (i10 < arrayList6.size()) {
-                                TLRPC.Update update2 = arrayList6.get(i10);
-                                TLRPC.Updates updates4 = updates3;
-                                if (update2 instanceof TL_update.TL_updateNewMessage) {
-                                    TL_update.TL_updateNewMessage tL_updateNewMessage = (TL_update.TL_updateNewMessage) update2;
-                                    TLRPC.Message message7 = tL_updateNewMessage.message;
-                                    z5 = z11;
-                                    if (message7.action != null) {
-                                        arrayList = arrayList6;
-                                        arrayList2 = arrayList7;
-                                        str2 = str5;
-                                        z11 = z5;
-                                        i10++;
-                                        arrayList6 = arrayList;
-                                        updates3 = updates4;
-                                        arrayList7 = arrayList2;
-                                        str5 = str2;
-                                    } else {
-                                        arrayList5.add(message7);
-                                        str2 = str5;
-                                        Utilities.d.c(new daa(ocaVar7, tL_updateNewMessage, (byte) 0));
-                                        arrayList6.remove(i10);
-                                        i10--;
-                                        arrayList = arrayList6;
-                                        z11 = z5;
-                                        message6 = message7;
-                                        arrayList2 = arrayList7;
-                                        i10++;
-                                        arrayList6 = arrayList;
-                                        updates3 = updates4;
-                                        arrayList7 = arrayList2;
-                                        str5 = str2;
-                                    }
-                                } else {
-                                    z5 = z11;
-                                    str2 = str5;
-                                    if (update2 instanceof TL_update.TL_updateNewEphemeralMessage) {
-                                        TL_update.TL_updateNewEphemeralMessage tL_updateNewEphemeralMessage = (TL_update.TL_updateNewEphemeralMessage) update2;
-                                        TLRPC.TL_message b = v54.b(tL_updateNewEphemeralMessage.message);
-                                        arrayList5.add(b);
-                                        arrayList7.add(tL_updateNewEphemeralMessage.message);
-                                        arrayList6.remove(i10);
-                                        i10--;
-                                        message6 = b;
-                                        arrayList = arrayList6;
-                                        arrayList2 = arrayList7;
-                                    } else {
-                                        if (update2 instanceof TL_update.TL_updateNewChannelMessage) {
-                                            TL_update.TL_updateNewChannelMessage tL_updateNewChannelMessage = (TL_update.TL_updateNewChannelMessage) update2;
-                                            ArrayList arrayList8 = arrayList7;
-                                            long S1 = fg7.S1(tL_updateNewChannelMessage);
-                                            TLRPC.Chat M0 = ocaVar7.getMessagesController().M0(Long.valueOf(S1));
-                                            if (!(M0 == null || M0.megagroup) || (messageReplyHeader = tL_updateNewChannelMessage.message.reply_to) == null || (messageReplyHeader.reply_to_top_id == 0 && messageReplyHeader.reply_to_msg_id == 0)) {
-                                                j = S1;
-                                            } else {
-                                                if (fl6Var == null) {
-                                                    fl6Var = new fl6();
-                                                }
-                                                j = S1;
-                                                long B0 = z77.B0(tL_updateNewChannelMessage.message);
-                                                SparseArray sparseArray = (SparseArray) fl6Var.f(B0);
-                                                if (sparseArray == null) {
-                                                    sparseArray = new SparseArray();
-                                                    fl6Var.k(B0, sparseArray);
-                                                }
-                                                TLRPC.MessageReplyHeader messageReplyHeader2 = tL_updateNewChannelMessage.message.reply_to;
-                                                int i11 = messageReplyHeader2.reply_to_top_id;
-                                                if (i11 == 0) {
-                                                    i11 = messageReplyHeader2.reply_to_msg_id;
-                                                }
-                                                TLRPC.MessageReplies messageReplies = (TLRPC.MessageReplies) sparseArray.get(i11);
-                                                if (messageReplies == null) {
-                                                    messageReplies = new TLRPC.TL_messageReplies();
-                                                    sparseArray.put(i11, messageReplies);
-                                                }
-                                                TLRPC.Peer peer = tL_updateNewChannelMessage.message.from_id;
-                                                if (peer != null) {
-                                                    messageReplies.recent_repliers.add(0, peer);
-                                                }
-                                                messageReplies.replies++;
-                                            }
-                                            fl6 fl6Var2 = fl6Var;
-                                            TLRPC.Message message8 = tL_updateNewChannelMessage.message;
-                                            arrayList5.add(message8);
-                                            Utilities.d.c(new eaa(ocaVar7, tL_updateNewChannelMessage, (byte) 0));
-                                            arrayList6.remove(i10);
-                                            int i12 = i10 - 1;
-                                            if (tL_updateNewChannelMessage.message.pinned) {
-                                                arrayList3 = arrayList6;
-                                                long j2 = j;
-                                                i6 = i12;
-                                                arrayList2 = arrayList8;
-                                                message6 = message8;
-                                                Utilities.d.c(new faa(ocaVar7, tL_updateNewChannelMessage, j2, (byte) 0));
-                                            } else {
-                                                i6 = i12;
-                                                arrayList3 = arrayList6;
-                                                arrayList2 = arrayList8;
-                                                message6 = message8;
-                                            }
-                                            arrayList = arrayList3;
-                                            fl6Var = fl6Var2;
-                                            i10 = i6;
-                                        } else {
-                                            arrayList = arrayList6;
-                                            arrayList2 = arrayList7;
-                                            if (update2 instanceof TL_update.TL_updateNewScheduledMessage) {
-                                                TL_update.TL_updateNewScheduledMessage tL_updateNewScheduledMessage = (TL_update.TL_updateNewScheduledMessage) update2;
-                                                int i13 = 0;
-                                                while (true) {
-                                                    if (i13 < arrayList5.size()) {
-                                                        if (((TLRPC.Message) arrayList5.get(i13)).id == tL_updateNewScheduledMessage.message.id) {
-                                                            arrayList5.remove(i13);
-                                                        } else {
-                                                            i13++;
-                                                        }
-                                                    }
-                                                }
-                                                TLRPC.Message message9 = tL_updateNewScheduledMessage.message;
-                                                arrayList5.add(message9);
-                                                arrayList.remove(i10);
-                                                i10--;
-                                                z11 = true;
-                                                message6 = message9;
-                                                i10++;
-                                                arrayList6 = arrayList;
-                                                updates3 = updates4;
-                                                arrayList7 = arrayList2;
-                                                str5 = str2;
-                                            } else if (update2 instanceof TL_update.TL_updateQuickReplyMessage) {
-                                                t59.f(ocaVar7.currentAccount).j(update2, z77.J1(z77Var3.k), z77.I1(z77Var3.k));
-                                                TLRPC.Message message10 = ((TL_update.TL_updateQuickReplyMessage) update2).message;
-                                                arrayList5.add(message10);
-                                                arrayList.remove(i10);
-                                                i10--;
-                                                message6 = message10;
-                                            } else if (update2 instanceof TL_update.TL_updateDeleteScheduledMessages) {
-                                                TL_update.TL_updateDeleteScheduledMessages tL_updateDeleteScheduledMessages = (TL_update.TL_updateDeleteScheduledMessages) update2;
-                                                if (z77.B0(z77Var3.k) == bh3.n(tL_updateDeleteScheduledMessages.peer)) {
-                                                    ArrayList<Integer> arrayList9 = tL_updateDeleteScheduledMessages.messages;
-                                                    int size = arrayList9.size();
-                                                    int i14 = 0;
-                                                    while (i14 < size) {
-                                                        Integer num2 = arrayList9.get(i14);
-                                                        i14++;
-                                                        int intValue = num2.intValue();
-                                                        ArrayList<Integer> arrayList10 = arrayList9;
-                                                        int i15 = 0;
-                                                        while (true) {
-                                                            if (i15 >= arrayList5.size()) {
-                                                                break;
-                                                            } else if (((TLRPC.Message) arrayList5.get(i15)).id == intValue) {
-                                                                arrayList5.remove(i15);
-                                                            } else {
-                                                                i15++;
-                                                            }
-                                                        }
-                                                        arrayList9 = arrayList10;
-                                                    }
-                                                    arrayList.remove(i10);
-                                                    i10--;
-                                                }
-                                            }
-                                        }
-                                        z11 = false;
-                                        i10++;
-                                        arrayList6 = arrayList;
-                                        updates3 = updates4;
-                                        arrayList7 = arrayList2;
-                                        str5 = str2;
-                                    }
-                                    z11 = z5;
-                                    i10++;
-                                    arrayList6 = arrayList;
-                                    updates3 = updates4;
-                                    arrayList7 = arrayList2;
-                                    str5 = str2;
-                                }
-                            }
-                            TLRPC.Updates updates5 = updates3;
-                            ArrayList<TLRPC.Update> arrayList11 = arrayList6;
-                            ArrayList arrayList12 = arrayList7;
-                            boolean z12 = z11;
-                            String str6 = str5;
-                            if (arrayList12.isEmpty()) {
-                                r62 = 1;
-                            } else {
-                                r62 = 1;
-                                ocaVar7.getMessagesStorage().g1(arrayList12, true);
-                            }
-                            if (fl6Var != null) {
-                                ocaVar7.getMessagesStorage().b1(null, null, fl6Var, r62);
-                                or7 notificationCenter = ocaVar7.getNotificationCenter();
-                                Object[] objArr = new Object[4];
-                                objArr[0] = null;
-                                objArr[r62] = null;
-                                i3 = 2;
-                                objArr[2] = fl6Var;
-                                objArr[3] = Boolean.TRUE;
-                                notificationCenter.k(78, objArr);
-                            } else {
-                                i3 = 2;
-                            }
-                            TLRPC.Message message11 = message6;
-                            if (message11 != null) {
-                                z77.B0(message11);
-                                if (z10 && message11.date != 2147483646) {
-                                    z12 = false;
-                                }
-                                hq5.R(message11);
-                                if (!z12) {
-                                    Integer num3 = (Integer) ocaVar7.getMessagesController().Q.get(Long.valueOf(message11.dialog_id));
-                                    if (num3 == null) {
-                                        num3 = Integer.valueOf(ocaVar7.getMessagesStorage().U(message11.dialog_id, message11.out));
-                                        ocaVar7.getMessagesController().Q.put(Long.valueOf(message11.dialog_id), num3);
-                                    }
-                                    message11.unread = num3.intValue() < message11.id;
-                                }
-                                TLRPC.Message message12 = z77Var3.k;
-                                message12.post_author = message11.post_author;
-                                if ((message11.flags & 33554432) != 0) {
-                                    message12.ttl_period = message11.ttl_period;
-                                    message12.flags |= 33554432;
-                                }
-                                message12.entities = message11.entities;
-                                int i16 = message11.quick_reply_shortcut_id;
-                                message12.quick_reply_shortcut_id = i16;
-                                if (i16 != 0) {
-                                    message12.flags |= TLObject.FLAG_30;
-                                }
-                                updates = updates5;
-                                ocaVar7.y0(z77Var3, message11, message11.id, Collections.singletonList(str6), false, -1, hashMap2);
-                                z77Var = z77Var3;
-                                ocaVar2 = ocaVar7;
-                                i5 = z77Var.o1();
-                                message5.id = message11.id;
-                                z4 = false;
-                            } else {
-                                z77Var = z77Var3;
-                                updates = updates5;
-                                if (r11.a) {
-                                    StringBuilder sb = new StringBuilder();
-                                    for (int i17 = 0; i17 < arrayList11.size(); i17++) {
-                                        sb.append(arrayList11.get(i17).getClass().getSimpleName());
-                                        sb.append(", ");
-                                    }
-                                    zd4.b("can't find message in updates " + ((Object) sb));
-                                }
-                                i5 = 0;
-                                z4 = true;
-                                ocaVar2 = ocaVar7;
-                            }
-                            z2 = z12;
-                            Utilities.d.c(new gaa(ocaVar2, updates, (byte) 0));
-                            i4 = i5;
-                            z3 = z4;
-                            ocaVar3 = ocaVar2;
-                        } else {
-                            z77Var = z77Var3;
-                            i3 = 2;
-                            z2 = z9;
-                            z3 = false;
-                            i4 = 0;
-                            ocaVar3 = ocaVar7;
-                        }
-                    }
-                    if ((z77.n1(message5) instanceof TLRPC.TL_messageMediaGeoLive) && message5.via_bot_id == 0 && TextUtils.isEmpty(message5.via_bot_name)) {
-                        og6 locationController = ocaVar3.getLocationController();
-                        ArrayList arrayList13 = locationController.b;
-                        fl6 fl6Var3 = locationController.a;
-                        ng6 ng6Var = new ng6();
-                        i = i3;
-                        ng6Var.a = message5.dialog_id;
-                        ng6Var.b = message5.id;
-                        TLRPC.MessageMedia messageMedia3 = message5.media;
-                        ng6Var.d = messageMedia3.period;
-                        int i18 = messageMedia3.proximity_notification_radius;
-                        ng6Var.f = i18;
-                        ng6Var.g = i18;
-                        int i19 = locationController.currentAccount;
-                        ng6Var.e = i19;
-                        z6 = z3;
-                        ng6Var.h = new z77(i19, message5, false, false);
-                        if (ng6Var.d == Integer.MAX_VALUE) {
-                            ng6Var.c = ConnectionsManager.DEFAULT_DATACENTER_ID;
-                        } else {
-                            ng6Var.c = locationController.getConnectionsManager().getCurrentTime() + ng6Var.d;
-                        }
-                        ng6 ng6Var2 = (ng6) fl6Var3.f(ng6Var.a);
-                        fl6Var3.k(ng6Var.a, ng6Var);
-                        if (ng6Var2 != null) {
-                            arrayList13.remove(ng6Var2);
-                        }
-                        arrayList13.add(ng6Var);
-                        locationController.l(ng6Var, 0);
-                        locationController.w = SystemClock.elapsedRealtime() - 25000;
-                        gl.d3(new uv5(locationController, ng6Var2, ng6Var, (byte) 19));
-                    } else {
-                        z6 = z3;
-                        i = i3;
-                    }
-                    if (z6) {
-                        z7 = z9;
-                        message3 = message5;
-                    } else {
-                        ocaVar3.getStatsController().i(a.f(), 1, 1);
-                        message5.send_state = 0;
-                        message5.errorNewPriceStars = 0L;
-                        message5.errorAllowedPriceStars = 0L;
-                        if (z9 != z2) {
-                            ArrayList arrayList14 = new ArrayList();
-                            arrayList14.add(Integer.valueOf(i2));
-                            ArrayList arrayList15 = new ArrayList();
-                            arrayList15.add(new z77(z77Var.K1, z77Var.k, true, true));
-                            z7 = z9;
-                            message3 = message5;
-                            ocaVar3.getMessagesStorage().a.c(new ze1(ocaVar3, arrayList5, z9, z2, message5, arrayList14, arrayList15, i2));
-                        } else {
-                            boolean z13 = z9;
-                            message3 = message5;
-                            int i20 = i2;
-                            or7 notificationCenter2 = ocaVar3.getNotificationCenter();
-                            Integer valueOf = Integer.valueOf(i20);
-                            Integer valueOf2 = Integer.valueOf(message3.id);
-                            Long valueOf3 = Long.valueOf(message3.dialog_id);
-                            Integer valueOf4 = Integer.valueOf(i4);
-                            Boolean valueOf5 = Boolean.valueOf(z13);
-                            Object[] objArr2 = new Object[7];
-                            objArr2[0] = valueOf;
-                            objArr2[1] = valueOf2;
-                            objArr2[i] = message3;
-                            objArr2[3] = valueOf3;
-                            objArr2[4] = 0L;
-                            objArr2[5] = valueOf4;
-                            objArr2[6] = valueOf5;
-                            notificationCenter2.k(21, objArr2);
-                            or7 notificationCenter3 = ocaVar3.getNotificationCenter();
-                            Integer valueOf6 = Integer.valueOf(i20);
-                            Integer valueOf7 = Integer.valueOf(message3.id);
-                            Long valueOf8 = Long.valueOf(message3.dialog_id);
-                            Integer valueOf9 = Integer.valueOf(i4);
-                            Boolean valueOf10 = Boolean.valueOf(z13);
-                            Object[] objArr3 = new Object[7];
-                            objArr3[0] = valueOf6;
-                            objArr3[1] = valueOf7;
-                            objArr3[i] = message3;
-                            objArr3[3] = valueOf8;
-                            objArr3[4] = 0L;
-                            objArr3[5] = valueOf9;
-                            objArr3[6] = valueOf10;
-                            notificationCenter3.k(22, objArr3);
-                            ocaVar3.getMessagesStorage().a.c(new haa(ocaVar3, z13, message3, i20, arrayList5, i4));
-                            z7 = z13;
-                        }
-                    }
-                    z = z6;
-                    ocaVar = ocaVar3;
-                    r6 = z7;
-                } else {
-                    z77Var = z77Var3;
-                    oca ocaVar8 = ocaVar5;
-                    message3 = message5;
-                    i = 2;
-                    r6 = z9;
-                    ij.c0(ocaVar8.currentAccount, tL_error2, null, tLObject4, new Object[0]);
-                    z = true;
-                    ocaVar = ocaVar8;
+                pkc pkcVar2 = (pkc) obj5;
+                String str7 = (String) obj4;
+                TLRPC.Photo photo = (TLRPC.Photo) obj3;
+                CharSequence charSequence = (CharSequence) obj2;
+                final ArrayList arrayList = (ArrayList) obj;
+                String str8 = this.b;
+                if (pkcVar2 == null) {
+                    pkcVar2 = dda.n(0L, str8);
                 }
-                if (z) {
-                    ocaVar.getMessagesStorage().N0(r6, message3);
-                    message3.send_state = i;
-                    if (tL_error2 != null && (str = tL_error2.text) != null && str.startsWith("ALLOW_PAYMENT_REQUIRED_")) {
-                        j2b.v(ocaVar.currentAccount, false);
-                        message3.errorAllowedPriceStars = j2b.l(tLObject4);
-                        message3.errorNewPriceStars = Long.parseLong(tL_error2.text.substring(23));
-                        j2b.v(ocaVar.currentAccount, false).e0(Arrays.asList(z77Var));
-                        ocaVar.getMessagesStorage().Z1(z77.B0(message3), message3);
-                    }
-                    ocaVar.getNotificationCenter().k(23, Integer.valueOf(message3.id));
-                    ocaVar.c0(message3.id);
-                    ocaVar.h0(message3.id, r6);
+                final long j = this.c;
+                boolean B = uh3.B(j);
+                if (pkcVar2 == null || !pkcVar2.s) {
+                    z = false;
+                    objArr = false;
+                } else {
+                    objArr = false;
+                    z = true;
+                }
+                k5 k5Var3 = this.e;
+                final t87 t87Var2 = this.f;
+                final t87 t87Var3 = this.n;
+                long j2 = 0;
+                final t87 t87Var4 = this.r;
+                final boolean z5 = this.s;
+                Object[] objArr2 = objArr;
+                final int i5 = this.w;
+                final TL_stories.StoryItem storyItem = this.x;
+                final qv1 qv1Var = this.y;
+                final naa naaVar = this.E;
+                final long j3 = this.G;
+                final long j4 = this.H;
+                final eb7 eb7Var = this.I;
+                if (pkcVar2 == null && !str8.endsWith("mp4") && !z) {
+                    dda.T(k5Var3, str8, str8, null, null, j, t87Var3, t87Var4, storyItem, qv1Var, arrayList, t87Var2, null, false, charSequence, z5, i5, null, this.J, naaVar, 0L, false, j3, j4, eb7Var, null, -1);
                     break;
+                } else {
+                    File file2 = new File(str8);
+                    StringBuilder r = jg4.r(str8);
+                    r.append(file2.length());
+                    r.append("_");
+                    r.append(file2.lastModified());
+                    String sb = r.toString();
+                    if (pkcVar2 != null) {
+                        if (!z) {
+                            StringBuilder sb2 = new StringBuilder(sb);
+                            sb2.append(pkcVar2.r);
+                            sb2.append("_");
+                            sb2.append(pkcVar2.a);
+                            sb2.append("_");
+                            sb2.append(pkcVar2.b);
+                            sb2.append(pkcVar2.t ? "_m" : "");
+                            sb = sb2.toString();
+                            if (pkcVar2.k != pkcVar2.h) {
+                                StringBuilder l = z00.l(sb, "_");
+                                l.append(pkcVar2.k);
+                                sb = l.toString();
+                            }
+                        }
+                        long j5 = pkcVar2.a;
+                        if (j5 >= 0) {
+                            j2 = j5;
+                        }
+                    }
+                    long j6 = j2;
+                    int i6 = this.d;
+                    if (!B && i6 == 0 && (pkcVar2 == null || (pkcVar2.A == null && pkcVar2.B == null && pkcVar2.G == null && pkcVar2.H == null))) {
+                        pj7 a0 = pj7.a0(k5Var3.a);
+                        if (B) {
+                            file = file2;
+                            i4 = 5;
+                        } else {
+                            file = file2;
+                            i4 = 2;
+                        }
+                        Object[] g0 = a0.g0(i4, sb);
+                        if (g0 != null) {
+                            Object obj6 = g0[objArr2 == true ? 1 : 0];
+                            if (obj6 instanceof TLRPC.TL_document) {
+                                TLRPC.TL_document tL_document4 = (TLRPC.TL_document) obj6;
+                                String str9 = (String) g0[1];
+                                i = i6;
+                                str = "_";
+                                z2 = z;
+                                dda.v(k5Var3, B, tL_document4, str8, null, j6, false);
+                                k5Var = k5Var3;
+                                z3 = B;
+                                str8 = str8;
+                                tL_document = tL_document4;
+                                str2 = str9;
+                                if (tL_document != null) {
+                                    bitmap = dda.r(str8, j6, null, false);
+                                    if (bitmap == null) {
+                                        bitmap = dda.q(1, str8);
+                                    }
+                                    int i7 = (z3 || i != 0) ? 90 : 320;
+                                    float f = i7;
+                                    TLRPC.PhotoSize V = cr5.V(bitmap, f, f, i7 > 90 ? 80 : 55, z3);
+                                    if (bitmap == null || V == null) {
+                                        z4 = z2;
+                                        str5 = null;
+                                    } else {
+                                        z4 = z2;
+                                        if (!z4) {
+                                            str5 = null;
+                                            bitmap = null;
+                                        } else if (z3) {
+                                            bitmap = Bitmap.createScaledBitmap(bitmap, 90, 90, true);
+                                            Utilities.blurBitmap(bitmap, 7);
+                                            Utilities.blurBitmap(bitmap, 7);
+                                            Utilities.blurBitmap(bitmap, 7);
+                                            StringBuilder sb3 = new StringBuilder();
+                                            sb3.append(V.location.volume_id);
+                                            sb3.append(str);
+                                            str5 = String.format(dn9.l(sb3, V.location.local_id, "@%d_%d_b2"), Integer.valueOf((int) (ol.u / ol.p)), Integer.valueOf((int) (ol.u / ol.p)));
+                                        } else {
+                                            Utilities.blurBitmap(bitmap, 3);
+                                            StringBuilder sb4 = new StringBuilder();
+                                            sb4.append(V.location.volume_id);
+                                            sb4.append(str);
+                                            str5 = String.format(dn9.l(sb4, V.location.local_id, "@%d_%d_b"), Integer.valueOf((int) (ol.u / ol.p)), Integer.valueOf((int) (ol.u / ol.p)));
+                                        }
+                                    }
+                                    TLRPC.TL_document tL_document5 = new TLRPC.TL_document();
+                                    if (V != null) {
+                                        tL_document5.thumbs.add(V);
+                                        tL_document5.flags |= 1;
+                                    }
+                                    tL_document5.file_reference = new byte[0];
+                                    tL_document5.mime_type = "video/mp4";
+                                    ygc.h(k5Var.a).u(false);
+                                    if (!z3) {
+                                        tL_documentAttributeVideo = new TLRPC.TL_documentAttributeVideo();
+                                        tL_documentAttributeVideo.supports_streaming = true;
+                                    } else if (zg7.s1(k5Var.a).a1(Integer.valueOf((int) (j & 4294967295L))) != null) {
+                                        tL_documentAttributeVideo = new TLRPC.TL_documentAttributeVideo_layer159();
+                                    }
+                                    tL_documentAttributeVideo.round_message = z4;
+                                    tL_document5.attributes.add(tL_documentAttributeVideo);
+                                    if (pkcVar2 != null) {
+                                        if (pkcVar2.O) {
+                                            tL_documentAttributeVideo.w = pkcVar2.k;
+                                            tL_documentAttributeVideo.h = pkcVar2.l;
+                                            tL_documentAttributeVideo.duration = pkcVar2.r / 1000.0d;
+                                            tL_document5.size = pkcVar2.q;
+                                        } else if (pkcVar2.b()) {
+                                            if (pkcVar2.t) {
+                                                tL_document5.attributes.add(new TLRPC.TL_documentAttributeAnimated());
+                                                dda.w(str8, tL_documentAttributeVideo, pkcVar2);
+                                                pkcVar2.h = tL_documentAttributeVideo.w;
+                                                pkcVar2.i = tL_documentAttributeVideo.h;
+                                            } else {
+                                                tL_documentAttributeVideo.duration = pkcVar2.r / 1000.0d;
+                                            }
+                                            int i8 = pkcVar2.g;
+                                            ds6 ds6Var = pkcVar2.H;
+                                            if (ds6Var != null) {
+                                                i2 = ds6Var.i;
+                                                i3 = ds6Var.j;
+                                            } else {
+                                                i2 = pkcVar2.k;
+                                                i3 = pkcVar2.l;
+                                            }
+                                            if (i8 == 90 || i8 == 270) {
+                                                tL_documentAttributeVideo.w = i3;
+                                                tL_documentAttributeVideo.h = i2;
+                                            } else {
+                                                tL_documentAttributeVideo.w = i2;
+                                                tL_documentAttributeVideo.h = i3;
+                                            }
+                                            tL_document5.size = pkcVar2.q;
+                                        }
+                                        str3 = str5;
+                                        tL_document2 = tL_document5;
+                                        pkcVar = pkcVar2;
+                                    }
+                                    if (file.exists()) {
+                                        tL_document5.size = (int) file.length();
+                                    }
+                                    dda.w(str8, tL_documentAttributeVideo, null);
+                                    str3 = str5;
+                                    tL_document2 = tL_document5;
+                                    pkcVar = pkcVar2;
+                                } else {
+                                    boolean z6 = z2;
+                                    String str10 = str;
+                                    if (tL_document.thumbs.isEmpty()) {
+                                        Bitmap r2 = dda.r(str8, j6, null, false);
+                                        Bitmap q = r2 == null ? dda.q(1, str8) : r2;
+                                        int i9 = (z3 || i != 0) ? 90 : 320;
+                                        float f2 = i9;
+                                        TLRPC.PhotoSize V2 = cr5.V(q, f2, f2, i9 > 90 ? 80 : 55, z3);
+                                        if (q == null || V2 == null) {
+                                            pkcVar = pkcVar2;
+                                        } else if (z6) {
+                                            if (z3) {
+                                                q = Bitmap.createScaledBitmap(q, 90, 90, true);
+                                                Utilities.blurBitmap(q, 7);
+                                                Utilities.blurBitmap(q, 7);
+                                                Utilities.blurBitmap(q, 7);
+                                                StringBuilder sb5 = new StringBuilder();
+                                                sb5.append(V2.location.volume_id);
+                                                sb5.append(str10);
+                                                str4 = String.format(dn9.l(sb5, V2.location.local_id, "@%d_%d_b2"), Integer.valueOf((int) (ol.u / ol.p)), Integer.valueOf((int) (ol.u / ol.p)));
+                                                pkcVar = pkcVar2;
+                                            } else {
+                                                Utilities.blurBitmap(q, 3);
+                                                StringBuilder sb6 = new StringBuilder();
+                                                pkcVar = pkcVar2;
+                                                sb6.append(V2.location.volume_id);
+                                                sb6.append(str10);
+                                                str4 = String.format(dn9.l(sb6, V2.location.local_id, "@%d_%d_b"), Integer.valueOf((int) (ol.u / ol.p)), Integer.valueOf((int) (ol.u / ol.p)));
+                                            }
+                                            if (V2 != null) {
+                                                tL_document.thumbs.add(V2);
+                                                tL_document.flags |= 1;
+                                            }
+                                            str3 = str4;
+                                            tL_document2 = tL_document;
+                                            bitmap = q;
+                                        } else {
+                                            pkcVar = pkcVar2;
+                                            q = null;
+                                        }
+                                        str4 = null;
+                                        if (V2 != null) {
+                                        }
+                                        str3 = str4;
+                                        tL_document2 = tL_document;
+                                        bitmap = q;
+                                    } else {
+                                        pkcVar = pkcVar2;
+                                        tL_document2 = tL_document;
+                                        bitmap = null;
+                                        str3 = null;
+                                    }
+                                }
+                                m = cr5.m(str7);
+                                if (m == null && photo != null) {
+                                    m = new zq5(photo);
+                                }
+                                if (pkcVar != null && pkcVar.b()) {
+                                    File file3 = new File(qe4.A(4), "-2147483648_" + mka.p() + ".mp4");
+                                    mka.x();
+                                    str8 = file3.getAbsolutePath();
+                                }
+                                final String str11 = str8;
+                                final HashMap hashMap2 = new HashMap();
+                                final String charSequence2 = charSequence != null ? charSequence.toString() : "";
+                                hashMap2.put("originalPath", sb);
+                                if (str2 != null) {
+                                    hashMap2.put("parentObject", str2);
+                                }
+                                final boolean z7 = this.h;
+                                final long j7 = this.F;
+                                final TLRPC.PhotoSize photoSize = m;
+                                final String str12 = str2;
+                                final k5 k5Var4 = k5Var;
+                                final Bitmap bitmap2 = bitmap;
+                                ol.d3(new Runnable() { // from class: vba
+                                    @Override // java.lang.Runnable
+                                    public final void run() {
+                                        String str13;
+                                        Bitmap bitmap3 = bitmap2;
+                                        if (bitmap3 != null && (str13 = str3) != null) {
+                                            cr5.z().L(new BitmapDrawable(bitmap3), str13, false);
+                                        }
+                                        t87 t87Var5 = t87Var2;
+                                        k5 k5Var5 = k5Var4;
+                                        pkc pkcVar3 = pkcVar;
+                                        TLRPC.TL_document tL_document6 = tL_document2;
+                                        String str14 = str11;
+                                        TLRPC.PhotoSize photoSize2 = photoSize;
+                                        HashMap hashMap3 = hashMap2;
+                                        boolean z8 = z7;
+                                        String str15 = str12;
+                                        if (t87Var5 != null) {
+                                            dda.B(k5Var5.a).s(t87Var5, null, null, pkcVar3, tL_document6, str14, photoSize2, hashMap3, false, z8, str15);
+                                            return;
+                                        }
+                                        bda e2 = bda.e(tL_document6, pkcVar3, str14, j, t87Var3, t87Var4, charSequence2, arrayList, hashMap3, z5, i5, 0, i, str15, z8);
+                                        e2.H = storyItem;
+                                        e2.J = qv1Var;
+                                        e2.K = naaVar;
+                                        e2.O = j7;
+                                        e2.o = photoSize2;
+                                        e2.Q = j3;
+                                        e2.R = j4;
+                                        e2.T = eb7Var;
+                                        e2.L = false;
+                                        dda.B(k5Var5.a).q0(e2);
+                                    }
+                                });
+                                break;
+                            }
+                        }
+                    } else {
+                        file = file2;
+                    }
+                    z2 = z;
+                    str = "_";
+                    i = i6;
+                    k5Var = k5Var3;
+                    z3 = B;
+                    str2 = null;
+                    tL_document = null;
+                    if (tL_document != null) {
+                    }
+                    m = cr5.m(str7);
+                    if (m == null) {
+                        m = new zq5(photo);
+                    }
+                    if (pkcVar != null) {
+                        File file32 = new File(qe4.A(4), "-2147483648_" + mka.p() + ".mp4");
+                        mka.x();
+                        str8 = file32.getAbsolutePath();
+                    }
+                    final String str112 = str8;
+                    final HashMap hashMap22 = new HashMap();
+                    final String charSequence22 = charSequence != null ? charSequence.toString() : "";
+                    hashMap22.put("originalPath", sb);
+                    if (str2 != null) {
+                    }
+                    final boolean z72 = this.h;
+                    final long j72 = this.F;
+                    final TLRPC.PhotoSize photoSize2 = m;
+                    final String str122 = str2;
+                    final k5 k5Var42 = k5Var;
+                    final Bitmap bitmap22 = bitmap;
+                    ol.d3(new Runnable() { // from class: vba
+                        @Override // java.lang.Runnable
+                        public final void run() {
+                            String str13;
+                            Bitmap bitmap3 = bitmap22;
+                            if (bitmap3 != null && (str13 = str3) != null) {
+                                cr5.z().L(new BitmapDrawable(bitmap3), str13, false);
+                            }
+                            t87 t87Var5 = t87Var2;
+                            k5 k5Var5 = k5Var42;
+                            pkc pkcVar3 = pkcVar;
+                            TLRPC.TL_document tL_document6 = tL_document2;
+                            String str14 = str112;
+                            TLRPC.PhotoSize photoSize22 = photoSize2;
+                            HashMap hashMap3 = hashMap22;
+                            boolean z8 = z72;
+                            String str15 = str122;
+                            if (t87Var5 != null) {
+                                dda.B(k5Var5.a).s(t87Var5, null, null, pkcVar3, tL_document6, str14, photoSize22, hashMap3, false, z8, str15);
+                                return;
+                            }
+                            bda e2 = bda.e(tL_document6, pkcVar3, str14, j, t87Var3, t87Var4, charSequence22, arrayList, hashMap3, z5, i5, 0, i, str15, z8);
+                            e2.H = storyItem;
+                            e2.J = qv1Var;
+                            e2.K = naaVar;
+                            e2.O = j72;
+                            e2.o = photoSize22;
+                            e2.Q = j3;
+                            e2.R = j4;
+                            e2.T = eb7Var;
+                            e2.L = false;
+                            dda.B(k5Var5.a).q0(e2);
+                        }
+                    });
                 }
                 break;
         }
     }
 
-    public /* synthetic */ rba(oca ocaVar, boolean z, TLRPC.TL_error tL_error, TLRPC.Message message, TLObject tLObject, z77 z77Var, HashMap hashMap, String str, TLObject tLObject2) {
-        this.b = ocaVar;
-        this.c = z;
-        this.d = tL_error;
-        this.e = message;
-        this.f = tLObject;
-        this.h = z77Var;
-        this.n = hashMap;
-        this.r = str;
-        this.s = tLObject2;
+    public /* synthetic */ rba(t87 t87Var, TLRPC.TL_inputPollAnswer tL_inputPollAnswer, k5 k5Var, TLRPC.TL_document tL_document, String str, HashMap hashMap, cda cdaVar, long j, t87 t87Var2, t87 t87Var3, boolean z, int i, int i2, TL_stories.StoryItem storyItem, qv1 qv1Var, naa naaVar, boolean z2, long j2, boolean z3, long j3, long j4, eb7 eb7Var, qn8 qn8Var) {
+        this.f = t87Var;
+        this.K = tL_inputPollAnswer;
+        this.e = k5Var;
+        this.L = tL_document;
+        this.b = str;
+        this.M = hashMap;
+        this.N = cdaVar;
+        this.c = j;
+        this.n = t87Var2;
+        this.r = t87Var3;
+        this.h = z;
+        this.d = i;
+        this.w = i2;
+        this.x = storyItem;
+        this.y = qv1Var;
+        this.E = naaVar;
+        this.s = z2;
+        this.F = j2;
+        this.J = z3;
+        this.G = j3;
+        this.H = j4;
+        this.I = eb7Var;
+        this.O = qn8Var;
     }
 }

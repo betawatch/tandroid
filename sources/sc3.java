@@ -1,348 +1,476 @@
 // default package
 
-import android.net.Uri;
+import android.media.DeniedByServerException;
+import android.media.MediaDrm;
+import android.media.MediaDrmResetException;
+import android.media.NotProvisionedException;
 import android.os.Handler;
+import android.os.HandlerThread;
+import android.os.Looper;
 import android.os.SystemClock;
-import java.io.FileNotFoundException;
-import java.io.IOException;
-import java.util.Collections;
+import android.util.Pair;
+import j$.util.DesugarCollections;
+import java.util.ArrayList;
 import java.util.HashMap;
+import java.util.HashSet;
 import java.util.Iterator;
 import java.util.List;
-import java.util.concurrent.CopyOnWriteArrayList;
+import java.util.Map;
+import java.util.Set;
+import java.util.UUID;
 
-/* compiled from: r8-map-id-f62e236920763c998eb624a0ee24bec0d616b5d14d253ce5ce80e1d3a8d76c43 */
+/* compiled from: r8-map-id-a1fbd2bd6d1f506293aad2a8b3024b9d8b92e90e827b38a0958e3a1a37fff2c9 */
 /* loaded from: classes.dex */
-public final class sc3 implements qd6 {
-    public static final jb3 N = new jb3((byte) 14);
-    public or5 E;
-    public or5 F;
-    public or5 G;
-    public or5 H;
-    public Uri I;
-    public fk5 J;
-    public Uri K;
-    public boolean L;
-    public final l25 a;
-    public final nk5 b;
-    public final rcf c;
-    public jp f;
-    public u07 h;
-    public Handler n;
-    public gk5 r;
-    public rb3 s;
-    public jk5 w;
-    public q28 x;
-    public uj5 y;
-    public final CopyOnWriteArrayList e = new CopyOnWriteArrayList();
-    public final HashMap d = new HashMap();
-    public long M = -9223372036854775807L;
+public final class sc3 implements kt3 {
+    public final List a;
+    public final e84 b;
+    public final aj2 c;
+    public final ls9 d;
+    public final boolean e;
+    public final boolean f;
+    public final HashMap g;
+    public final bz2 h;
+    public final rdf i;
+    public final ol8 j;
+    public final qk4 k;
+    public final UUID l;
+    public final Looper m;
+    public final d1 n;
+    public final Object o;
+    public byte p;
+    public int q;
+    public HandlerThread r;
+    public qc3 s;
+    public gu4 t;
+    public jt3 u;
+    public byte[] v;
+    public byte[] w;
+    public c84 x;
+    public gj4 y;
+    public d84 z;
 
-    public sc3(l25 l25Var, rcf rcfVar, nk5 nk5Var) {
-        this.a = l25Var;
-        this.b = nk5Var;
-        this.c = rcfVar;
-    }
-
-    @Override // qd6
-    public final void W0(td6 td6Var, long j, long j2, int i) {
-        s28 s28Var = (s28) td6Var;
-        nd6 nd6Var = new nd6(s28Var.a, s28Var.b, j);
-        if (i != 0) {
-            b7b b7bVar = s28Var.d;
-            nd6Var.d = b7bVar.c;
-            nd6Var.e = b7bVar.d;
-            nd6Var.f = j2;
-            nd6Var.g = b7bVar.b;
-        }
-        this.f.u(new od6(nd6Var), s28Var.c, -1, null, 0, null, -9223372036854775807L, -9223372036854775807L, i);
-    }
-
-    public final void a(List list, boolean z) {
-        for (int i = 0; i < list.size(); i++) {
-            qk5 qk5Var = (qk5) list.get(i);
-            rc3 rc3Var = new rc3(this, qk5Var, z);
-            afc it = as5.q(qk5Var.b.values()).iterator();
-            while (it.hasNext()) {
-                this.d.put((Uri) it.next(), rc3Var);
-            }
-        }
-    }
-
-    public final fk5 b(Uri uri, boolean z) {
-        HashMap hashMap = this.d;
-        rc3 rc3Var = (rc3) hashMap.get(uri);
-        if (rc3Var == null) {
-            return null;
-        }
-        fk5 b = rc3Var.b(uri);
-        if (b != null && z) {
-            h(uri, false);
-            rc3 rc3Var2 = (rc3) hashMap.get(uri);
-            rc3Var2.getClass();
-            HashMap hashMap2 = rc3Var2.b;
-            y1f.p(hashMap2.containsKey(uri));
-            qc3 qc3Var = (qc3) hashMap2.get(uri);
-            qc3Var.getClass();
-            if (!qc3Var.x) {
-                y1f.p(hashMap2.containsKey(uri));
-                qc3 qc3Var2 = (qc3) hashMap2.get(uri);
-                qc3Var2.getClass();
-                qc3Var2.x = true;
-                fk5 b2 = rc3Var2.b(uri);
-                if (b2 != null && !b2.o) {
-                    rc3Var2.e(uri, true);
-                }
-            }
-        }
-        return b;
-    }
-
-    public final or5 c(int i) {
-        if (i == 0) {
-            return this.E;
-        }
-        if (i == 1) {
-            return this.F;
-        }
-        if (i == 2) {
-            return this.G;
-        }
-        if (i != 3) {
-            return null;
-        }
-        return this.H;
-    }
-
-    public final Uri d(Uri uri) {
-        bk5 bk5Var;
-        fk5 fk5Var = this.J;
-        if (fk5Var == null || !fk5Var.v.e || (bk5Var = (bk5) fk5Var.t.get(uri)) == null) {
-            return uri;
-        }
-        Uri.Builder buildUpon = uri.buildUpon();
-        buildUpon.appendQueryParameter("_HLS_msn", String.valueOf(bk5Var.b));
-        int i = bk5Var.c;
-        if (i != -1) {
-            buildUpon.appendQueryParameter("_HLS_part", String.valueOf(i));
-        }
-        return buildUpon.build();
-    }
-
-    public final boolean e(long j, Uri uri) {
-        rc3 rc3Var = (rc3) this.d.get(uri);
-        if (rc3Var != null) {
-            return rc3Var.c(j, uri);
-        }
-        return false;
-    }
-
-    public final boolean f(qk5 qk5Var, long j) {
-        rc3 rc3Var = (rc3) this.d.get(qk5Var.b());
-        if (rc3Var == null) {
-            return false;
-        }
-        Iterator it = rc3Var.b.values().iterator();
-        boolean z = true;
-        while (it.hasNext()) {
-            z &= j <= ((qc3) it.next()).r;
-        }
-        return z;
-    }
-
-    @Override // qd6
-    public final rd6 f2(td6 td6Var, long j, long j2, IOException iOException, int i) {
-        long min;
-        s28 s28Var = (s28) td6Var;
-        nd6 nd6Var = new nd6(s28Var.a, s28Var.b, j);
-        b7b b7bVar = s28Var.d;
-        nd6Var.d = b7bVar.c;
-        nd6Var.e = b7bVar.d;
-        nd6Var.f = j2;
-        nd6Var.g = b7bVar.b;
-        od6 od6Var = new od6(nd6Var);
-        byte b = s28Var.c;
-        this.c.getClass();
-        Throwable th = iOException;
-        while (true) {
-            if (th == null) {
-                min = Math.min((i - 1) * 1000, 5000);
-                break;
-            }
-            if ((th instanceof q28) || (th instanceof FileNotFoundException) || (th instanceof kl5) || (th instanceof vd6) || ((th instanceof q83) && ((q83) th).a == 2008)) {
-                break;
-            }
-            th = th.getCause();
-        }
-        min = -9223372036854775807L;
-        boolean z = min == -9223372036854775807L;
-        this.f.s(od6Var, b, iOException, z);
-        return z ? u07.E : new rd6(0, min);
-    }
-
-    public final boolean g(Uri uri) {
-        byte b;
-        rc3 rc3Var = (rc3) this.d.get(uri);
-        if (rc3Var == null) {
-            return false;
-        }
-        HashMap hashMap = rc3Var.b;
-        y1f.p(hashMap.containsKey(uri));
-        qc3 qc3Var = (qc3) hashMap.get(uri);
-        qc3Var.getClass();
-        if (qc3Var.e == null) {
-            return false;
-        }
-        long elapsedRealtime = SystemClock.elapsedRealtime();
-        long max = Math.max(30000L, mhc.i0(qc3Var.e.u));
-        fk5 fk5Var = qc3Var.e;
-        return fk5Var.o || (b = fk5Var.d) == 2 || b == 1 || qc3Var.f + max > elapsedRealtime;
-    }
-
-    @Override // qd6
-    public final void g0(td6 td6Var, long j, long j2) {
-        jk5 jk5Var;
-        s28 s28Var = (s28) td6Var;
-        kk5 kk5Var = (kk5) s28Var.f;
-        boolean z = kk5Var instanceof fk5;
-        if (z) {
-            String str = kk5Var.a;
-            jk5 jk5Var2 = jk5.o;
-            Uri parse = Uri.parse(str);
-            iq4 iq4Var = new iq4();
-            iq4Var.a = "0";
-            iq4Var.r = pj7.n("application/x-mpegURL");
-            List singletonList = Collections.singletonList(new ik5(parse, new jq4(iq4Var), null, null, null, null, null, null));
-            List list = Collections.EMPTY_LIST;
-            jk5Var = new jk5("", list, singletonList, list, list, list, list, null, null, false, Collections.EMPTY_MAP, list, null);
+    public sc3(UUID uuid, e84 e84Var, aj2 aj2Var, ls9 ls9Var, List list, boolean z, boolean z2, byte[] bArr, HashMap hashMap, qk4 qk4Var, Looper looper, rdf rdfVar, ol8 ol8Var) {
+        this.l = uuid;
+        this.c = aj2Var;
+        this.d = ls9Var;
+        this.b = e84Var;
+        this.e = z;
+        this.f = z2;
+        if (bArr != null) {
+            this.w = bArr;
+            this.a = null;
         } else {
-            jk5Var = (jk5) kk5Var;
+            list.getClass();
+            this.a = DesugarCollections.unmodifiableList(list);
         }
-        this.w = jk5Var;
-        pb8 pb8Var = new pb8(jk5Var);
-        try {
-            pb8Var.d();
-            this.E = (or5) pb8Var.f;
-            this.F = pb8Var.c(1);
-            this.G = pb8Var.c(2);
-            this.H = pb8Var.c(3);
-            jl4 jl4Var = this.w.n;
-            if (jl4Var != null) {
-                l25 l25Var = this.a;
-                xl6 xl6Var = new xl6(this, (byte) 25);
-                rb3 rb3Var = this.s;
-                rb3Var.getClass();
-                uj5 uj5Var = new uj5(l25Var, this, xl6Var, rb3Var);
-                this.y = uj5Var;
-                Uri uri = (Uri) jl4Var.b;
-                String str2 = (String) jl4Var.c;
-                jp jpVar = this.f;
-                if (str2 != null) {
-                    y1f.p(uj5Var.h.contains(str2));
-                    uj5Var.l = str2;
-                }
-                uj5Var.k = true;
-                uj5Var.c(-9223372036854775807L);
-                l7b l7bVar = uj5Var.a;
-                sq3 sq3Var = new sq3(uj5Var);
-                l7bVar.d = uri;
-                l7bVar.e = sq3Var;
-                l7bVar.f = jpVar;
-                l7bVar.h = new amb(new Handler(mhc.z(), null));
-                l7bVar.i = new u07("SteeringManifestTracker");
-                l7bVar.j = true;
-                l7bVar.b();
-            }
-            this.I = ((qk5) this.E.get(0)).b();
-            this.e.add(new pc3(this));
-            a(this.E, true);
-            a(this.F, false);
-            a(this.G, false);
-            a(this.H, false);
-            nd6 nd6Var = new nd6(s28Var.a, s28Var.b, j);
-            b7b b7bVar = s28Var.d;
-            nd6Var.d = b7bVar.c;
-            nd6Var.e = b7bVar.d;
-            nd6Var.f = j2;
-            nd6Var.g = b7bVar.b;
-            od6 od6Var = new od6(nd6Var);
-            rc3 rc3Var = (rc3) this.d.get(this.I);
-            rc3Var.getClass();
-            if (z) {
-                Uri uri2 = s28Var.d.c;
-                HashMap hashMap = rc3Var.b;
-                y1f.p(hashMap.containsKey(uri2));
-                qc3 qc3Var = (qc3) hashMap.get(uri2);
-                qc3Var.getClass();
-                qc3Var.d((fk5) kk5Var, od6Var);
-            } else {
-                rc3Var.e(this.I, false);
-            }
-            this.c.getClass();
-            this.f.p(od6Var, 4);
-        } catch (q28 e) {
-            this.x = e;
-        }
+        this.g = hashMap;
+        this.k = qk4Var;
+        this.h = new bz2();
+        this.i = rdfVar;
+        this.j = ol8Var;
+        this.p = (byte) 2;
+        this.m = looper;
+        this.n = new d1(this, looper, (byte) 2);
+        this.o = new Object();
     }
 
-    public final void h(Uri uri, boolean z) {
-        if (uri.equals(this.I)) {
+    @Override // kt3
+    public final UUID a() {
+        p();
+        return this.l;
+    }
+
+    @Override // kt3
+    public final boolean b() {
+        p();
+        return this.e;
+    }
+
+    @Override // kt3
+    public final void c(nt3 nt3Var) {
+        p();
+        int i = this.q;
+        if (i <= 0) {
+            bmd.c("DefaultDrmSession", "release() called on a session that's already fully released.");
             return;
         }
-        HashMap hashMap = this.d;
-        rc3 rc3Var = (rc3) hashMap.get(uri);
-        boolean z2 = false;
-        if (rc3Var != null ? rc3Var.c : false) {
-            fk5 fk5Var = this.J;
-            if (fk5Var == null || !fk5Var.o) {
-                rc3 rc3Var2 = (rc3) hashMap.get(uri);
-                rc3Var2.getClass();
-                fk5 b = rc3Var2.b(uri);
-                if (b != null && b.o) {
-                    z2 = true;
+        int i2 = i - 1;
+        this.q = i2;
+        if (i2 == 0) {
+            this.p = (byte) 0;
+            d1 d1Var = this.n;
+            String str = hic.a;
+            d1Var.removeCallbacksAndMessages(null);
+            this.s.b();
+            this.s = null;
+            this.r.quit();
+            this.r = null;
+            this.t = null;
+            this.u = null;
+            this.x = null;
+            synchronized (this.o) {
+                this.y = null;
+            }
+            this.z = null;
+            byte[] bArr = this.v;
+            if (bArr != null) {
+                this.b.j(bArr);
+                this.v = null;
+            }
+        }
+        if (nt3Var != null) {
+            this.h.i(nt3Var);
+            if (this.h.h(nt3Var) == 0) {
+                nt3Var.e();
+            }
+        }
+        ls9 ls9Var = this.d;
+        int i3 = this.q;
+        vc3 vc3Var = (vc3) ls9Var.b;
+        if (i3 == 1 && vc3Var.F > 0 && vc3Var.w != -9223372036854775807L) {
+            vc3Var.E.add(this);
+            Handler handler = vc3Var.K;
+            handler.getClass();
+            handler.postAtTime(new be2(this, (byte) 29), this, SystemClock.uptimeMillis() + vc3Var.w);
+        } else if (i3 == 0) {
+            vc3Var.x.remove(this);
+            if (vc3Var.H == this) {
+                vc3Var.H = null;
+            }
+            if (vc3Var.I == this) {
+                vc3Var.I = null;
+            }
+            aj2 aj2Var = vc3Var.n;
+            HashSet hashSet = (HashSet) aj2Var.b;
+            hashSet.remove(this);
+            if (((sc3) aj2Var.c) == this) {
+                aj2Var.c = null;
+                if (!hashSet.isEmpty()) {
+                    sc3 sc3Var = (sc3) hashSet.iterator().next();
+                    aj2Var.c = sc3Var;
+                    d84 d = sc3Var.b.d();
+                    sc3Var.z = d;
+                    qc3 qc3Var = sc3Var.s;
+                    String str2 = hic.a;
+                    d.getClass();
+                    qc3Var.getClass();
+                    qc3Var.obtainMessage(1, new rc3(je6.h.getAndIncrement(), true, SystemClock.elapsedRealtime(), d)).sendToTarget();
                 }
-                if (!z2 && z) {
-                    rc3Var2.d(uri, d(uri));
-                    this.K = uri;
-                    return;
+            }
+            if (vc3Var.w != -9223372036854775807L) {
+                Handler handler2 = vc3Var.K;
+                handler2.getClass();
+                handler2.removeCallbacksAndMessages(this);
+                vc3Var.E.remove(this);
+            }
+        }
+        vc3Var.i();
+    }
+
+    @Override // kt3
+    public final void d(nt3 nt3Var) {
+        p();
+        if (this.q < 0) {
+            bmd.c("DefaultDrmSession", "Session reference count less than zero: " + this.q);
+            this.q = 0;
+        }
+        if (nt3Var != null) {
+            bz2 bz2Var = this.h;
+            synchronized (bz2Var.a) {
+                ArrayList arrayList = new ArrayList(bz2Var.d);
+                arrayList.add(nt3Var);
+                bz2Var.d = DesugarCollections.unmodifiableList(arrayList);
+                Integer num = (Integer) bz2Var.b.get(nt3Var);
+                if (num == null) {
+                    HashSet hashSet = new HashSet(bz2Var.c);
+                    hashSet.add(nt3Var);
+                    bz2Var.c = DesugarCollections.unmodifiableSet(hashSet);
                 }
-                this.I = uri;
-                if (!z2) {
-                    rc3Var2.d(uri, d(uri));
-                } else {
-                    this.J = b;
-                    this.r.v(b);
+                bz2Var.b.put(nt3Var, Integer.valueOf(num != null ? num.intValue() + 1 : 1));
+            }
+        }
+        int i = this.q + 1;
+        this.q = i;
+        if (i == 1) {
+            w2f.p(this.p == 2);
+            HandlerThread handlerThread = new HandlerThread("ExoPlayer:DrmRequestHandler");
+            this.r = handlerThread;
+            handlerThread.start();
+            this.s = new qc3(this, this.r.getLooper());
+            if (n()) {
+                j(true);
+            }
+        } else if (nt3Var != null && k() && this.h.h(nt3Var) == 1) {
+            nt3Var.c(this.p);
+        }
+        vc3 vc3Var = (vc3) this.d.b;
+        if (vc3Var.w != -9223372036854775807L) {
+            vc3Var.E.remove(this);
+            Handler handler = vc3Var.K;
+            handler.getClass();
+            handler.removeCallbacksAndMessages(this);
+        }
+    }
+
+    @Override // kt3
+    public final int e() {
+        p();
+        return this.p;
+    }
+
+    @Override // kt3
+    public final boolean f(String str) {
+        p();
+        byte[] bArr = this.v;
+        bArr.getClass();
+        return this.b.z(str, bArr);
+    }
+
+    @Override // kt3
+    public final jt3 g() {
+        p();
+        if (this.p == 1) {
+            return this.u;
+        }
+        return null;
+    }
+
+    @Override // kt3
+    public final gu4 h() {
+        p();
+        return this.t;
+    }
+
+    public final void i(kv2 kv2Var) {
+        Set set;
+        bz2 bz2Var = this.h;
+        synchronized (bz2Var.a) {
+            set = bz2Var.c;
+        }
+        Iterator it = set.iterator();
+        while (it.hasNext()) {
+            kv2Var.accept((nt3) it.next());
+        }
+    }
+
+    /* JADX WARN: Can't wrap try/catch for region: R(10:40|41|42|(6:44|45|46|47|(1:49)|51)|54|45|46|47|(0)|51) */
+    /* JADX WARN: Removed duplicated region for block: B:49:0x0070 A[Catch: NumberFormatException -> 0x0074, TRY_LEAVE, TryCatch #2 {NumberFormatException -> 0x0074, blocks: (B:47:0x0068, B:49:0x0070), top: B:46:0x0068 }] */
+    /*
+        Code decompiled incorrectly, please refer to instructions dump.
+    */
+    public final void j(boolean z) {
+        long min;
+        long j;
+        String str;
+        String str2;
+        Set set;
+        if (this.f) {
+            return;
+        }
+        byte[] bArr = this.v;
+        String str3 = hic.a;
+        boolean z2 = true;
+        if (this.w == null) {
+            o(1, z, bArr);
+            return;
+        }
+        if (this.p != 4) {
+            try {
+                this.b.h(this.v, this.w);
+            } catch (Exception | NoSuchMethodError e) {
+                l(1, e);
+                z2 = false;
+            }
+            if (!z2) {
+                return;
+            }
+        }
+        if (m61.e.equals(this.l)) {
+            p();
+            byte[] bArr2 = this.v;
+            Pair pair = null;
+            Map b = bArr2 == null ? null : this.b.b(bArr2);
+            if (b != null) {
+                long j2 = -9223372036854775807L;
+                try {
+                    str2 = (String) b.get("LicenseDurationRemaining");
+                } catch (NumberFormatException unused) {
                 }
+                if (str2 != null) {
+                    j = Long.parseLong(str2);
+                    Long valueOf = Long.valueOf(j);
+                    str = (String) b.get("PlaybackDurationRemaining");
+                    if (str != null) {
+                        j2 = Long.parseLong(str);
+                    }
+                    pair = new Pair(valueOf, Long.valueOf(j2));
+                }
+                j = -9223372036854775807L;
+                Long valueOf2 = Long.valueOf(j);
+                str = (String) b.get("PlaybackDurationRemaining");
+                if (str != null) {
+                }
+                pair = new Pair(valueOf2, Long.valueOf(j2));
+            }
+            pair.getClass();
+            min = Math.min(((Long) pair.first).longValue(), ((Long) pair.second).longValue());
+        } else {
+            min = Long.MAX_VALUE;
+        }
+        if (min <= 60) {
+            bmd.b("DefaultDrmSession", "Offline license has expired or will expire soon. Remaining seconds: " + min);
+            o(2, z, bArr);
+            return;
+        }
+        if (min <= 0) {
+            l(2, new q16());
+            return;
+        }
+        this.p = (byte) 4;
+        bz2 bz2Var = this.h;
+        synchronized (bz2Var.a) {
+            set = bz2Var.c;
+        }
+        Iterator it = set.iterator();
+        while (it.hasNext()) {
+            ((nt3) it.next()).b();
+        }
+    }
+
+    public final boolean k() {
+        byte b = this.p;
+        return b == 3 || b == 4;
+    }
+
+    public final void l(int i, Throwable th) {
+        int i2;
+        Set set;
+        if (th instanceof MediaDrm.MediaDrmStateException) {
+            i2 = hic.A(hic.B(((MediaDrm.MediaDrmStateException) th).getDiagnosticInfo()));
+        } else {
+            if (!(th instanceof MediaDrmResetException)) {
+                if (!(th instanceof NotProvisionedException) && !iqe.b(th)) {
+                    if (th instanceof DeniedByServerException) {
+                        i2 = 6007;
+                    } else if (th instanceof ggc) {
+                        i2 = 6001;
+                    } else if (th instanceof tc3) {
+                        i2 = 6003;
+                    } else if (th instanceof q16) {
+                        i2 = 6008;
+                    } else if (i != 1) {
+                        if (i == 2) {
+                            i2 = 6004;
+                        } else if (i != 3) {
+                            zf8.d();
+                            return;
+                        }
+                    }
+                }
+                i2 = 6002;
+            }
+            i2 = 6006;
+        }
+        this.u = new jt3(i2, th);
+        bmd.d("DefaultDrmSession", "DRM session error", th);
+        if (th instanceof Exception) {
+            bz2 bz2Var = this.h;
+            synchronized (bz2Var.a) {
+                set = bz2Var.c;
+            }
+            Iterator it = set.iterator();
+            while (it.hasNext()) {
+                ((nt3) it.next()).d((Exception) th);
+            }
+        } else if (!(th instanceof Error)) {
+            xt3.f("Unexpected Throwable subclass", th);
+            return;
+        } else if (!iqe.c(th) && !iqe.b(th)) {
+            throw ((Error) th);
+        }
+        if (this.p != 4) {
+            this.p = (byte) 1;
+        }
+    }
+
+    public final void m(Throwable th, boolean z) {
+        if ((th instanceof NotProvisionedException) || iqe.b(th)) {
+            this.c.N(this);
+        } else {
+            l(z ? 1 : 2, th);
+        }
+    }
+
+    /* JADX WARN: Removed duplicated region for block: B:27:0x0053  */
+    /* JADX WARN: Removed duplicated region for block: B:29:0x0059  */
+    /*
+        Code decompiled incorrectly, please refer to instructions dump.
+    */
+    public final boolean n() {
+        Set set;
+        if (k()) {
+            return true;
+        }
+        try {
+            byte[] g = this.b.g();
+            this.v = g;
+            this.b.v(g, this.j);
+            this.t = this.b.f(this.v);
+            this.p = (byte) 3;
+            bz2 bz2Var = this.h;
+            synchronized (bz2Var.a) {
+                set = bz2Var.c;
+            }
+            Iterator it = set.iterator();
+            while (it.hasNext()) {
+                ((nt3) it.next()).c(3);
+            }
+            this.v.getClass();
+            return true;
+        } catch (NotProvisionedException unused) {
+            this.c.N(this);
+            return false;
+        } catch (Exception e) {
+            e = e;
+            if (iqe.b(e)) {
+                l(1, e);
+                return false;
+            }
+            this.c.N(this);
+            return false;
+        } catch (NoSuchMethodError e2) {
+            e = e2;
+            if (iqe.b(e)) {
             }
         }
     }
 
-    public final void i(Uri uri) {
-        rc3 rc3Var = (rc3) this.d.get(uri);
-        if (rc3Var != null) {
-            HashMap hashMap = rc3Var.b;
-            y1f.p(hashMap.containsKey(uri));
-            qc3 qc3Var = (qc3) hashMap.get(uri);
+    public final void o(int i, boolean z, byte[] bArr) {
+        try {
+            synchronized (this.o) {
+                this.y = new gj4((byte) 10);
+                List list = this.a;
+                if (list != null) {
+                    js5.q(list);
+                }
+            }
+            c84 t = this.b.t(bArr, this.a, i, this.g);
+            this.x = t;
+            qc3 qc3Var = this.s;
+            String str = hic.a;
+            t.getClass();
             qc3Var.getClass();
-            qc3Var.c.g();
-            IOException iOException = qc3Var.w;
-            if (iOException != null) {
-                throw iOException;
-            }
+            qc3Var.obtainMessage(2, new rc3(je6.h.getAndIncrement(), z, SystemClock.elapsedRealtime(), t)).sendToTarget();
+        } catch (Exception | NoSuchMethodError e) {
+            m(e, true);
         }
     }
 
-    @Override // qd6
-    public final void w(td6 td6Var, long j, long j2, boolean z) {
-        s28 s28Var = (s28) td6Var;
-        nd6 nd6Var = new nd6(s28Var.a, s28Var.b, j);
-        b7b b7bVar = s28Var.d;
-        nd6Var.d = b7bVar.c;
-        nd6Var.e = b7bVar.d;
-        nd6Var.f = j2;
-        nd6Var.g = b7bVar.b;
-        od6 od6Var = new od6(nd6Var);
-        this.c.getClass();
-        this.f.o(od6Var, 4, -1, null, 0, null, -9223372036854775807L, -9223372036854775807L);
+    public final void p() {
+        Thread currentThread = Thread.currentThread();
+        Looper looper = this.m;
+        if (currentThread != looper.getThread()) {
+            bmd.g("DefaultDrmSession", "DefaultDrmSession accessed on the wrong thread.\nCurrent thread: " + Thread.currentThread().getName() + "\nExpected thread: " + looper.getThread().getName(), new IllegalStateException());
+        }
     }
 }

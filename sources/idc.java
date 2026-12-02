@@ -1,39 +1,36 @@
 // default package
 
-import android.text.TextPaint;
-
-/* compiled from: r8-map-id-f62e236920763c998eb624a0ee24bec0d616b5d14d253ce5ce80e1d3a8d76c43 */
+/* compiled from: r8-map-id-a1fbd2bd6d1f506293aad2a8b3024b9d8b92e90e827b38a0958e3a1a37fff2c9 */
 /* loaded from: classes2.dex */
-public final class idc extends ldc {
-    public static boolean h = true;
-    public final int e;
-    public final wrb f;
+public final /* synthetic */ class idc implements Runnable {
+    public final /* synthetic */ byte a;
+    public final /* synthetic */ pdc b;
+    public final /* synthetic */ byte[] c;
 
-    public idc(String str, int i, wrb wrbVar) {
-        super(str, (wrb) null);
-        this.e = i;
-        this.f = wrbVar;
+    public /* synthetic */ idc(pdc pdcVar, byte[] bArr, byte b) {
+        this.a = b;
+        this.b = pdcVar;
+        this.c = bArr;
     }
 
-    @Override // ldc, android.text.style.ClickableSpan, android.text.style.CharacterStyle
-    public final void updateDrawState(TextPaint textPaint) {
-        super.updateDrawState(textPaint);
-        int i = this.e;
-        if (i == 2) {
-            textPaint.setColor(-1);
-        } else {
-            boolean z = h;
-            if (i == 1) {
-                textPaint.setColor(etb.w0(null, z ? etb.Yc : etb.Wc, false));
-            } else {
-                textPaint.setColor(etb.w0(null, z ? etb.Xc : etb.Vc, false));
-            }
-        }
-        wrb wrbVar = this.f;
-        if (wrbVar != null) {
-            wrbVar.a(textPaint);
-        } else {
-            textPaint.setUnderlineText(false);
+    @Override // java.lang.Runnable
+    public final void run() {
+        byte b = this.a;
+        byte[] bArr = this.c;
+        pdc pdcVar = this.b;
+        switch (b) {
+            case 0:
+                pdcVar.s0(bArr);
+                break;
+            default:
+                pdcVar.B0();
+                pdcVar.W = bArr;
+                pdcVar.getMessagesController().u4(0L, "VALIDATE_PASSWORD");
+                pdc pdcVar2 = new pdc(9, pdcVar.V);
+                pdcVar2.I = pdcVar.I;
+                pdcVar2.H = pdcVar.H;
+                pdcVar.presentFragment(pdcVar2, true);
+                break;
         }
     }
 }

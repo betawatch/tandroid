@@ -1,25 +1,50 @@
 // default package
 
-import org.telegram.tgnet.TLObject;
-
-/* compiled from: r8-map-id-f62e236920763c998eb624a0ee24bec0d616b5d14d253ce5ce80e1d3a8d76c43 */
+/* compiled from: r8-map-id-a1fbd2bd6d1f506293aad2a8b3024b9d8b92e90e827b38a0958e3a1a37fff2c9 */
 /* loaded from: classes.dex */
-public final class lt5 extends ey2 {
-    public Object a;
-    public /* synthetic */ Object b;
-    public final /* synthetic */ kpf c;
-    public int d;
+public final class lt5 extends gj2 {
+    public final m41 s;
+    public aj2 w;
+    public long x;
+    public volatile boolean y;
 
-    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
-    public lt5(kpf kpfVar, ey2 ey2Var) {
-        super(ey2Var);
-        this.c = kpfVar;
+    public lt5(g93 g93Var, m93 m93Var, dr4 dr4Var, int i, Object obj, m41 m41Var) {
+        super(g93Var, m93Var, 2, dr4Var, i, obj, -9223372036854775807L, -9223372036854775807L, null);
+        this.s = m41Var;
     }
 
-    @Override // ag0
-    public final Object invokeSuspend(Object obj) {
-        this.b = obj;
-        this.d |= TLObject.FLAG_31;
-        return this.c.C(null, this);
+    @Override // oe6
+    public final void a() {
+        if (this.x == 0) {
+            this.s.b(this.w, -9223372036854775807L, -9223372036854775807L);
+        }
+        try {
+            m93 b = this.b.b(this.x);
+            u7b u7bVar = this.r;
+            bd3 bd3Var = new bd3(u7bVar, b.e, u7bVar.open(b));
+            while (!this.y) {
+                try {
+                    int b2 = this.s.a.b(bd3Var, m41.s);
+                    boolean z = false;
+                    w2f.p(b2 != 1);
+                    if (b2 == 0) {
+                        z = true;
+                    }
+                    if (!z) {
+                        break;
+                    }
+                } finally {
+                    this.x = bd3Var.d - this.b.e;
+                    this.s.a();
+                }
+            }
+        } finally {
+            coe.a(this.r);
+        }
+    }
+
+    @Override // oe6
+    public final void e() {
+        this.y = true;
     }
 }

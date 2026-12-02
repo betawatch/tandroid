@@ -1,43 +1,66 @@
 // default package
 
-import android.view.KeyEvent;
-import android.widget.TextView;
-import org.telegram.ui.ActionBar.AlertDialog$Builder;
+import java.nio.ByteBuffer;
+import java.util.Iterator;
+import java.util.LinkedList;
 
-/* compiled from: r8-map-id-f62e236920763c998eb624a0ee24bec0d616b5d14d253ce5ce80e1d3a8d76c43 */
-/* loaded from: classes2.dex */
-public final /* synthetic */ class bg4 implements TextView.OnEditorActionListener {
-    public final /* synthetic */ byte a;
-    public final /* synthetic */ AlertDialog$Builder b;
+/* compiled from: r8-map-id-a1fbd2bd6d1f506293aad2a8b3024b9d8b92e90e827b38a0958e3a1a37fff2c9 */
+/* loaded from: classes.dex */
+public final class bg4 extends z1 {
+    public static final /* synthetic */ gj4 d;
+    public static final /* synthetic */ gj4 e;
+    public String a;
+    public long b;
+    public LinkedList c;
 
-    public /* synthetic */ bg4(AlertDialog$Builder alertDialog$Builder, byte b) {
-        this.a = b;
-        this.b = alertDialog$Builder;
+    static {
+        va4 va4Var = new va4(bg4.class, "FileTypeBox.java");
+        d = va4Var.e(va4Var.d("getMajorBrand", "com.coremedia.iso.boxes.FileTypeBox", "", "", "java.lang.String"));
+        va4Var.e(va4Var.d("setMajorBrand", "com.coremedia.iso.boxes.FileTypeBox", "java.lang.String", "majorBrand", "void"));
+        va4Var.e(va4Var.d("setMinorVersion", "com.coremedia.iso.boxes.FileTypeBox", "long", "minorVersion", "void"));
+        e = va4Var.e(va4Var.d("getMinorVersion", "com.coremedia.iso.boxes.FileTypeBox", "", "", "long"));
+        va4Var.e(va4Var.d("getCompatibleBrands", "com.coremedia.iso.boxes.FileTypeBox", "", "", "java.util.List"));
+        va4Var.e(va4Var.d("setCompatibleBrands", "com.coremedia.iso.boxes.FileTypeBox", "java.util.List", "compatibleBrands", "void"));
     }
 
-    @Override // android.widget.TextView.OnEditorActionListener
-    public final boolean onEditorAction(TextView textView, int i, KeyEvent keyEvent) {
-        byte b = this.a;
-        AlertDialog$Builder alertDialog$Builder = this.b;
-        switch (b) {
-            case 0:
-                gl.u1(textView);
-                alertDialog$Builder.a.c(-1).callOnClick();
-                return false;
-            case 1:
-                gl.u1(textView);
-                alertDialog$Builder.a.c(-1).callOnClick();
-                return false;
-            case 2:
-                gl.u1(textView);
-                alertDialog$Builder.a.c(-1).callOnClick();
-                return false;
-            default:
-                if (i != 5) {
-                    return false;
-                }
-                alertDialog$Builder.a.c(-1).callOnClick();
-                return true;
+    @Override // z1
+    public final void _parseDetails(ByteBuffer byteBuffer) {
+        this.a = vwe.b(byteBuffer);
+        this.b = vwe.g(byteBuffer);
+        int remaining = byteBuffer.remaining() / 4;
+        this.c = new LinkedList();
+        for (int i = 0; i < remaining; i++) {
+            this.c.add(vwe.b(byteBuffer));
         }
+    }
+
+    @Override // z1
+    public final void getContent(ByteBuffer byteBuffer) {
+        byteBuffer.put(mx5.d(this.a));
+        byteBuffer.putInt((int) this.b);
+        Iterator it = this.c.iterator();
+        while (it.hasNext()) {
+            byteBuffer.put(mx5.d((String) it.next()));
+        }
+    }
+
+    @Override // z1
+    public final long getContentSize() {
+        return (this.c.size() << 2) + 8;
+    }
+
+    public final String toString() {
+        StringBuilder sb = new StringBuilder("FileTypeBox[majorBrand=");
+        cq1.r(va4.b(d, this, this));
+        sb.append(this.a);
+        sb.append(";minorVersion=");
+        cq1.r(va4.b(e, this, this));
+        sb.append(this.b);
+        for (String str : this.c) {
+            sb.append(";compatibleBrand=");
+            sb.append(str);
+        }
+        sb.append("]");
+        return sb.toString();
     }
 }

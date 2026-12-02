@@ -19,7 +19,7 @@ import org.telegram.tgnet.TLObject;
 import org.telegram.tgnet.TLRPC;
 import org.telegram.tgnet.tl.TL_phone;
 
-/* compiled from: r8-map-id-f62e236920763c998eb624a0ee24bec0d616b5d14d253ce5ce80e1d3a8d76c43 */
+/* compiled from: r8-map-id-a1fbd2bd6d1f506293aad2a8b3024b9d8b92e90e827b38a0958e3a1a37fff2c9 */
 /* loaded from: classes.dex */
 public class VoIPDebugToSend {
     private final int currentAccount;
@@ -42,13 +42,13 @@ public class VoIPDebugToSend {
 
     /* JADX INFO: Access modifiers changed from: private */
     public /* synthetic */ void lambda$done$1(File file, TL_phone.saveCallDebug savecalldebug) {
-        ud4.H(this.currentAccount).h0(new zv9(this, savecalldebug, (byte) 20), file.getAbsolutePath());
+        qe4.H(this.currentAccount).h0(new pw9(this, savecalldebug, (byte) 20), file.getAbsolutePath());
     }
 
     /* JADX INFO: Access modifiers changed from: private */
     public void lambda$done$2(Data data, File file, TL_phone.saveCallDebug savecalldebug) {
         File file2 = new File(data.logPath);
-        Typeface typeface = gl.a;
+        Typeface typeface = ol.a;
         try {
             BufferedInputStream bufferedInputStream = new BufferedInputStream(new FileInputStream(file2));
             try {
@@ -60,7 +60,7 @@ public class VoIPDebugToSend {
                         if (read == -1) {
                             gZIPOutputStream.close();
                             bufferedInputStream.close();
-                            gl.d3(new byb((Object) this, (Object) file, (Object) savecalldebug, (byte) 19));
+                            ol.d3(new uyb((Object) this, (Object) file, (Object) savecalldebug, (byte) 19));
                             return;
                         }
                         gZIPOutputStream.write(bArr, 0, read);
@@ -70,21 +70,21 @@ public class VoIPDebugToSend {
             } finally {
             }
         } catch (FileNotFoundException e) {
-            zd4.g(e, true);
+            ve4.g(e, true);
         } catch (IOException e2) {
-            zd4.g(e2, true);
+            ve4.g(e2, true);
         }
     }
 
     /* JADX INFO: Access modifiers changed from: private */
     public /* synthetic */ void lambda$done$3(final Data data, final TL_phone.saveCallDebug savecalldebug, TLObject tLObject, TLRPC.TL_error tL_error) {
-        if (r11.a) {
-            zd4.b("Sent debug logs, response = " + tLObject);
+        if (d21.a) {
+            ve4.b("Sent debug logs, response = " + tLObject);
         }
         if (!(tLObject instanceof TLRPC.TL_boolFalse) || TextUtils.isEmpty(data.logPath)) {
             return;
         }
-        final File file = new File(m00.k(new StringBuilder(), data.logPath, ".gzip"));
+        final File file = new File(z00.k(new StringBuilder(), data.logPath, ".gzip"));
         Utilities.g.c(new Runnable() { // from class: org.telegram.messenger.voip.c
             @Override // java.lang.Runnable
             public final void run() {
@@ -117,7 +117,7 @@ public class VoIPDebugToSend {
     public void push(long j, long j2, Instance.FinalState finalState, String str) {
         if (TextUtils.isEmpty(finalState.debugLog)) {
             try {
-                finalState.debugLog = VoIPService.getStringFromFile(gqc.e(String.valueOf(j)));
+                finalState.debugLog = VoIPService.getStringFromFile(brc.e(String.valueOf(j)));
             } catch (Exception e) {
                 e.printStackTrace();
             }
@@ -131,7 +131,7 @@ public class VoIPDebugToSend {
     }
 
     /* JADX INFO: Access modifiers changed from: private */
-    /* compiled from: r8-map-id-f62e236920763c998eb624a0ee24bec0d616b5d14d253ce5ce80e1d3a8d76c43 */
+    /* compiled from: r8-map-id-a1fbd2bd6d1f506293aad2a8b3024b9d8b92e90e827b38a0958e3a1a37fff2c9 */
     final class Data {
         long access_hash;
         long callId;

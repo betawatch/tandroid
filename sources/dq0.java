@@ -1,15 +1,59 @@
 // default package
 
-/* compiled from: r8-map-id-f62e236920763c998eb624a0ee24bec0d616b5d14d253ce5ce80e1d3a8d76c43 */
-/* loaded from: classes2.dex */
-public final class dq0 {
-    public final long a;
-    public final long b;
-    public final int c;
+import android.os.AsyncTask;
+import android.os.Build;
+import android.util.Pair;
+import java.net.HttpURLConnection;
+import java.net.URL;
 
-    public dq0(long j, int i, long j2) {
-        this.a = j;
-        this.b = j2;
-        this.c = i;
+/* compiled from: r8-map-id-a1fbd2bd6d1f506293aad2a8b3024b9d8b92e90e827b38a0958e3a1a37fff2c9 */
+/* loaded from: classes.dex */
+public final class dq0 extends AsyncTask {
+    public String a;
+    public long b;
+    public final /* synthetic */ String c;
+    public final /* synthetic */ c d;
+
+    public dq0(String str, c cVar) {
+        this.c = str;
+        this.d = cVar;
+    }
+
+    @Override // android.os.AsyncTask
+    public final Object doInBackground(Object[] objArr) {
+        try {
+            HttpURLConnection httpURLConnection = (HttpURLConnection) new URL(this.c).openConnection();
+            httpURLConnection.setRequestMethod("GET");
+            httpURLConnection.setRequestProperty("Accept-Encoding", "identity");
+            httpURLConnection.setConnectTimeout(1000);
+            httpURLConnection.setReadTimeout(1000);
+            httpURLConnection.setUseCaches(false);
+            httpURLConnection.setDefaultUseCaches(false);
+            httpURLConnection.setDoOutput(false);
+            httpURLConnection.setDoInput(false);
+            httpURLConnection.getResponseCode();
+            if (Build.VERSION.SDK_INT >= 24) {
+                this.b = httpURLConnection.getContentLengthLong();
+            } else {
+                this.b = httpURLConnection.getContentLength();
+            }
+            String contentType = httpURLConnection.getContentType();
+            this.a = contentType;
+            if (contentType.contains("; ")) {
+                String str = this.a;
+                this.a = str.substring(0, str.indexOf("; "));
+            }
+            httpURLConnection.getInputStream().close();
+            return null;
+        } catch (Exception e) {
+            ve4.g(e, true);
+            return null;
+        }
+    }
+
+    @Override // android.os.AsyncTask
+    public final void onPostExecute(Object obj) {
+        jq0.h.put(this.c, new Pair(this.a, Long.valueOf(this.b)));
+        this.d.a(this.a, Long.valueOf(this.b));
     }
 }

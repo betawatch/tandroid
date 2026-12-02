@@ -1,38 +1,31 @@
 // default package
 
-import j$.util.concurrent.ConcurrentHashMap;
+import android.os.Parcel;
+import android.os.Parcelable;
 
-/* compiled from: r8-map-id-f62e236920763c998eb624a0ee24bec0d616b5d14d253ce5ce80e1d3a8d76c43 */
+/* compiled from: r8-map-id-a1fbd2bd6d1f506293aad2a8b3024b9d8b92e90e827b38a0958e3a1a37fff2c9 */
 /* loaded from: classes.dex */
-public final /* synthetic */ class bq5 implements Runnable {
-    public final /* synthetic */ byte a;
-    public final /* synthetic */ cq5 b;
-    public final /* synthetic */ long c;
-    public final /* synthetic */ long d;
+public final class bq5 extends c4 {
+    public static final Parcelable.Creator<bq5> CREATOR = new z9e((byte) 21);
+    public final int a;
+    public final int b;
+    public final int c;
 
-    public /* synthetic */ bq5(cq5 cq5Var, long j, long j2, byte b) {
-        this.a = b;
-        this.b = cq5Var;
-        this.c = j;
-        this.d = j2;
+    public bq5(int i, int i2, int i3) {
+        this.a = i;
+        this.b = i2;
+        this.c = i3;
     }
 
-    @Override // java.lang.Runnable
-    public final void run() {
-        switch (this.a) {
-            case 0:
-                cq5 cq5Var = this.b;
-                ConcurrentHashMap concurrentHashMap = cq5Var.h.u;
-                String str = cq5Var.a.e;
-                long j = this.c;
-                long j2 = this.d;
-                concurrentHashMap.put(str, new long[]{j, j2});
-                gl.d3(new bq5(cq5Var, j, j2, (byte) 1));
-                break;
-            default:
-                vp5 vp5Var = this.b.a;
-                or7.f(vp5Var.o).k(or7.X1, vp5Var.e, Long.valueOf(this.c), Long.valueOf(this.d));
-                break;
-        }
+    @Override // android.os.Parcelable
+    public final void writeToParcel(Parcel parcel, int i) {
+        int r = w4f.r(parcel, 20293);
+        w4f.q(parcel, 2, 4);
+        parcel.writeInt(this.a);
+        w4f.q(parcel, 3, 4);
+        parcel.writeInt(this.b);
+        w4f.q(parcel, 4, 4);
+        parcel.writeInt(this.c);
+        w4f.s(parcel, r);
     }
 }

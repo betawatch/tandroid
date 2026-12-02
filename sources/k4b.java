@@ -1,108 +1,36 @@
 // default package
 
-import android.content.Context;
-import android.view.View;
-import java.util.ArrayList;
+import android.graphics.Canvas;
+import android.graphics.Paint;
+import android.graphics.RectF;
+import android.text.style.ReplacementSpan;
 
-/* compiled from: r8-map-id-f62e236920763c998eb624a0ee24bec0d616b5d14d253ce5ce80e1d3a8d76c43 */
+/* compiled from: r8-map-id-a1fbd2bd6d1f506293aad2a8b3024b9d8b92e90e827b38a0958e3a1a37fff2c9 */
 /* loaded from: classes2.dex */
-public final class k4b extends tnc {
-    public final Context a;
-    public final int b;
-    public final boolean c;
-    public final int d;
-    public final atb e;
-    public final long f;
-    public zb9 g;
-    public j15 h;
-    public final ArrayList i = new ArrayList();
+public final class k4b extends ReplacementSpan {
+    public final Paint a;
+    public final nqb b;
+    public final /* synthetic */ int c;
 
-    public k4b(Context context, int i, boolean z, long j, int i2, atb atbVar) {
-        this.a = context;
-        this.b = i;
-        this.c = z;
-        this.d = i2;
-        this.e = atbVar;
-        this.f = j;
-        i();
+    public k4b(int i, String str) {
+        this.c = i;
+        Paint paint = new Paint(1);
+        this.a = paint;
+        paint.setColor(xtb.p1(0.1f, i));
+        this.b = new nqb(str, 13.0f, ol.o());
     }
 
-    @Override // tnc
-    public final void b(View view, int i, int i2) {
-        zb9 zb9Var = this.g;
-        if (zb9Var != null) {
-            zb9Var.L(view);
-        }
+    @Override // android.text.style.ReplacementSpan
+    public final void draw(Canvas canvas, CharSequence charSequence, int i, int i2, float f, int i3, int i4, int i5, Paint paint) {
+        RectF rectF = ol.P;
+        rectF.set(f, (r12 - ol.M(20.0f)) / 2.0f, ol.M(12.0f) + f + this.b.c, (ol.M(20.0f) + r12) / 2.0f);
+        canvas.drawRoundRect(rectF, ol.M(4.0f), ol.M(4.0f), this.a);
+        int i6 = this.c;
+        this.b.c(f + ol.M(6.0f), (i3 + i5) / 2.0f, 1.0f, i6, canvas);
     }
 
-    @Override // tnc
-    public final View d(int i) {
-        j4b j4bVar = new j4b(this.a, this.c, this.f, i, this.b, this.d, this.e);
-        if (this.g != null) {
-            j4bVar.setClipChildren(false);
-            j4bVar.setClipToPadding(false);
-            vec vecVar = j4bVar.a;
-            vecVar.setClipToPadding(false);
-            vecVar.y1(gl.M(12.0f), gl.M(16.0f), false);
-            vecVar.g3.r = false;
-            vecVar.setCaptureSectionsDecoratorAllowed(true);
-            vecVar.setOverScrollMode(0);
-            j15 j15Var = this.h;
-            if (j15Var != null) {
-                j15Var.b(vecVar);
-            }
-        }
-        return j4bVar;
-    }
-
-    @Override // tnc
-    public final int e() {
-        return this.i.size();
-    }
-
-    @Override // tnc
-    public final CharSequence g(int i) {
-        int h = h(i);
-        return h != 0 ? h != 1 ? h != 2 ? "" : ue6.M0(2131744562, null) : ue6.M0(2131744563, null) : ue6.M0(2131744564, null);
-    }
-
-    @Override // tnc
-    public final int h(int i) {
-        if (i < 0) {
-            return 0;
-        }
-        ArrayList arrayList = this.i;
-        if (i < arrayList.size()) {
-            return ((hdc) arrayList.get(i)).A;
-        }
-        return 0;
-    }
-
-    public final void i() {
-        ArrayList arrayList = this.i;
-        arrayList.clear();
-        long j = this.f;
-        int i = this.b;
-        if (j == 0) {
-            j2b v = j2b.v(i, this.c);
-            arrayList.add(hdc.E(0));
-            if (v.K(1)) {
-                arrayList.add(hdc.E(1));
-            }
-            if (v.K(2)) {
-                arrayList.add(hdc.E(2));
-                return;
-            }
-            return;
-        }
-        wt0 g = wt0.g(i);
-        arrayList.add(hdc.E(0));
-        if (!g.k(j).a[1].isEmpty()) {
-            arrayList.add(hdc.E(1));
-        }
-        if (g.k(j).a[2].isEmpty()) {
-            return;
-        }
-        arrayList.add(hdc.E(2));
+    @Override // android.text.style.ReplacementSpan
+    public final int getSize(Paint paint, CharSequence charSequence, int i, int i2, Paint.FontMetricsInt fontMetricsInt) {
+        return (int) (ol.M(12.0f) + this.b.c);
     }
 }

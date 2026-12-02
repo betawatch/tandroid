@@ -1,41 +1,44 @@
 // default package
 
-import android.view.MotionEvent;
-import org.telegram.tgnet.TLRPC;
+import java.util.HashMap;
 
-/* compiled from: r8-map-id-f62e236920763c998eb624a0ee24bec0d616b5d14d253ce5ce80e1d3a8d76c43 */
-/* loaded from: classes2.dex */
-public abstract class fbc {
-    public String[] a = new String[0];
+/* compiled from: r8-map-id-a1fbd2bd6d1f506293aad2a8b3024b9d8b92e90e827b38a0958e3a1a37fff2c9 */
+/* loaded from: classes.dex */
+public final class fbc {
+    public final qb0 a;
+    public final String b;
+    public final q54 c;
+    public final w8c d;
+    public final gbc e;
 
-    public boolean a() {
-        return false;
+    public fbc(qb0 qb0Var, String str, q54 q54Var, w8c w8cVar, gbc gbcVar) {
+        this.a = qb0Var;
+        this.b = str;
+        this.c = q54Var;
+        this.d = w8cVar;
+        this.e = gbcVar;
     }
 
-    public String[] b() {
-        return this.a;
-    }
-
-    public boolean c() {
-        return false;
-    }
-
-    public boolean d(yac yacVar, MotionEvent motionEvent) {
-        return false;
-    }
-
-    public boolean e(yac yacVar, l89 l89Var, MotionEvent motionEvent) {
-        return false;
-    }
-
-    public abstract void g(TLRPC.StickerSetCovered stickerSetCovered, boolean z);
-
-    public abstract void h(TLRPC.StickerSetCovered stickerSetCovered);
-
-    public void i(String[] strArr) {
-        this.a = strArr;
-    }
-
-    public void f(int i, Object obj, TLRPC.Document document, boolean z) {
+    public final void a(ma0 ma0Var, hbc hbcVar) {
+        w8c w8cVar = this.d;
+        if (w8cVar == null) {
+            h7d.j("Null transformer");
+            return;
+        }
+        gbc gbcVar = this.e;
+        qe3 qe3Var = gbcVar.c;
+        qb0 b = this.a.b(ma0Var.c);
+        na0 na0Var = new na0();
+        na0Var.h = new HashMap();
+        na0Var.f = Long.valueOf(gbcVar.a.e());
+        na0Var.g = Long.valueOf(gbcVar.b.e());
+        na0Var.a = this.b;
+        na0Var.e = new m54(this.c, (byte[]) w8cVar.apply(ma0Var.b));
+        na0Var.c = ma0Var.a;
+        gb0 gb0Var = ma0Var.d;
+        if (gb0Var != null) {
+            na0Var.d = gb0Var.a;
+        }
+        qe3Var.b.execute(new cp1(qe3Var, b, hbcVar, na0Var.b(), (byte) 12));
     }
 }

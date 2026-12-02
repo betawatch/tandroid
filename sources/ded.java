@@ -1,43 +1,32 @@
 // default package
 
-import android.util.Log;
+import android.os.Parcel;
+import android.os.Parcelable;
 import com.google.android.gms.common.api.Status;
-import java.io.IOException;
-import java.net.HttpURLConnection;
-import java.net.URL;
+import java.util.ArrayList;
 
-/* compiled from: r8-map-id-f62e236920763c998eb624a0ee24bec0d616b5d14d253ce5ce80e1d3a8d76c43 */
+/* compiled from: r8-map-id-a1fbd2bd6d1f506293aad2a8b3024b9d8b92e90e827b38a0958e3a1a37fff2c9 */
 /* loaded from: classes.dex */
-public final class ded implements Runnable {
-    public static final wh0 c = new wh0("RevokeAccessOperation", new String[0]);
-    public final String a;
-    public final e7b b;
+public final class ded extends c4 implements tj9 {
+    public static final Parcelable.Creator<ded> CREATOR = new kcd((byte) 10);
+    public final ArrayList a;
+    public final String b;
 
-    public ded(String str) {
-        x1f.f(str);
-        this.a = str;
-        this.b = new e7b(null, (byte) 0);
+    public ded(String str, ArrayList arrayList) {
+        this.a = arrayList;
+        this.b = str;
     }
 
-    @Override // java.lang.Runnable
-    public final void run() {
-        wh0 wh0Var = c;
-        Status status = Status.h;
-        try {
-            HttpURLConnection httpURLConnection = (HttpURLConnection) new URL("https://accounts.google.com/o/oauth2/revoke?token=".concat(this.a)).openConnection();
-            httpURLConnection.setRequestProperty("Content-Type", "application/x-www-form-urlencoded");
-            int responseCode = httpURLConnection.getResponseCode();
-            if (responseCode == 200) {
-                status = Status.e;
-            } else {
-                Log.e(wh0Var.b, wh0Var.b("Unable to revoke access!", new Object[0]));
-            }
-            wh0Var.a("Response Code: " + responseCode, new Object[0]);
-        } catch (IOException e) {
-            Log.e(wh0Var.b, wh0Var.b("IOException when revoking access: ".concat(String.valueOf(e.toString())), new Object[0]));
-        } catch (Exception e2) {
-            Log.e(wh0Var.b, wh0Var.b("Exception when revoking access: ".concat(String.valueOf(e2.toString())), new Object[0]));
-        }
-        this.b.a(status);
+    @Override // tj9
+    public final Status a() {
+        return this.b != null ? Status.e : Status.r;
+    }
+
+    @Override // android.os.Parcelable
+    public final void writeToParcel(Parcel parcel, int i) {
+        int r = w4f.r(parcel, 20293);
+        w4f.n(parcel, 1, this.a);
+        w4f.l(parcel, 2, this.b);
+        w4f.s(parcel, r);
     }
 }

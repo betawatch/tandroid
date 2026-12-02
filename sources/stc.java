@@ -1,172 +1,90 @@
 // default package
 
-/* compiled from: r8-map-id-f62e236920763c998eb624a0ee24bec0d616b5d14d253ce5ce80e1d3a8d76c43 */
-/* loaded from: classes.dex */
-public final class stc implements ej7 {
-    public final String a;
-    public final String b;
+/* compiled from: r8-map-id-a1fbd2bd6d1f506293aad2a8b3024b9d8b92e90e827b38a0958e3a1a37fff2c9 */
+/* loaded from: classes3.dex */
+public final class stc implements Runnable {
+    public final /* synthetic */ byte a;
+    public final /* synthetic */ wtc b;
 
-    public stc(String str, String str2) {
-        this.a = hxd.d(str);
-        this.b = str2;
+    public /* synthetic */ stc(wtc wtcVar, byte b) {
+        this.a = b;
+        this.b = wtcVar;
     }
 
-    @Override // ej7
-    public final jq4 a() {
-        return null;
-    }
-
-    /* JADX WARN: Failed to restore switch over string. Please report as a decompilation issue */
-    @Override // ej7
-    public final void b(ow6 ow6Var) {
-        String str = this.a;
-        str.getClass();
-        char c = 65535;
-        switch (str.hashCode()) {
-            case -1935137620:
-                if (str.equals("TOTALTRACKS")) {
-                    c = 0;
-                    break;
-                }
-                break;
-            case -215998278:
-                if (str.equals("TOTALDISCS")) {
-                    c = 1;
-                    break;
-                }
-                break;
-            case -113312716:
-                if (str.equals("TRACKNUMBER")) {
-                    c = 2;
-                    break;
-                }
-                break;
-            case 62359119:
-                if (str.equals("ALBUM")) {
-                    c = 3;
-                    break;
-                }
-                break;
-            case 67703139:
-                if (str.equals("GENRE")) {
-                    c = 4;
-                    break;
-                }
-                break;
-            case 79833656:
-                if (str.equals("TITLE")) {
-                    c = 5;
-                    break;
-                }
-                break;
-            case 428414940:
-                if (str.equals("DESCRIPTION")) {
-                    c = 6;
-                    break;
-                }
-                break;
-            case 905239725:
-                if (str.equals("DISCSUBTITLE")) {
-                    c = 7;
-                    break;
-                }
-                break;
-            case 993300766:
-                if (str.equals("DISCNUMBER")) {
-                    c = '\b';
-                    break;
-                }
-                break;
-            case 1746739798:
-                if (str.equals("ALBUMARTIST")) {
-                    c = '\t';
-                    break;
-                }
-                break;
-            case 1939198791:
-                if (str.equals("ARTIST")) {
-                    c = '\n';
-                    break;
-                }
-                break;
-        }
-        String str2 = this.b;
-        switch (c) {
+    @Override // java.lang.Runnable
+    public final void run() {
+        byte b = this.a;
+        wtc wtcVar = this.b;
+        switch (b) {
             case 0:
-                Integer f = wve.f(str2);
-                if (f != null) {
-                    ow6Var.p = f;
-                    break;
+                if (wtcVar.c == 3) {
+                    if (wtcVar.b.c()) {
+                        ol.e3(this, 300L);
+                        break;
+                    } else {
+                        wtcVar.k("draft gone", true);
+                        break;
+                    }
                 }
                 break;
             case 1:
-                Integer f2 = wve.f(str2);
-                if (f2 != null) {
-                    ow6Var.E = f2;
+                float[] fArr = wtcVar.W;
+                if (wtcVar.c == 4) {
+                    if (wtcVar.b.b(fArr)) {
+                        float f = fArr[0];
+                        float f2 = fArr[1];
+                        boolean z = fArr[2] > 0.5f;
+                        if (Math.abs(f - wtcVar.Q) > 5.0E-4f || Math.abs(f2 - wtcVar.R) > 5.0E-4f || z != wtcVar.U) {
+                            if (z && !wtcVar.U) {
+                                wtcVar.S = wtcVar.Q;
+                                wtcVar.T = wtcVar.R;
+                            }
+                            if (z != wtcVar.U) {
+                                StringBuilder sb = new StringBuilder("VoiceLive: field: trim ");
+                                sb.append(z ? "drag" : "release");
+                                sb.append(" l=");
+                                sb.append(f);
+                                sb.append(" r=");
+                                sb.append(f2);
+                                sb.append(" total=");
+                                sb.append(wtcVar.P);
+                                sb.append(" frozen=");
+                                sb.append(wtcVar.g0 != null);
+                                ve4.b(sb.toString());
+                            }
+                            wtcVar.Q = f;
+                            wtcVar.R = f2;
+                            wtcVar.U = z;
+                            wtcVar.p();
+                            if (!z) {
+                                int i = 0;
+                                for (boolean z2 : wtcVar.j(wtcVar.b(), wtcVar.Q, wtcVar.R)) {
+                                    if (z2) {
+                                        i++;
+                                    }
+                                }
+                                StringBuilder m = dn9.m(i, "VoiceLive: field: trim applied, ", " of ");
+                                m.append(wtcVar.b().size());
+                                m.append(" words cut, text ");
+                                m.append(wtcVar.n.length());
+                                m.append(" chars");
+                                ve4.b(m.toString());
+                            }
+                        }
+                    }
+                    ol.e3(this, 50L);
                     break;
                 }
                 break;
-            case 2:
-                Integer f3 = wve.f(str2);
-                if (f3 != null) {
-                    ow6Var.o = f3;
-                    break;
+            default:
+                if (wtcVar.c != 0) {
+                    wtcVar.t();
+                    if (wtcVar.c != 0) {
+                        ol.e3(this, 250L);
+                        break;
+                    }
                 }
                 break;
-            case 3:
-                ow6Var.c = str2;
-                break;
-            case 4:
-                ow6Var.F = str2;
-                break;
-            case 5:
-                ow6Var.a = str2;
-                break;
-            case 6:
-                ow6Var.g = str2;
-                break;
-            case 7:
-                ow6Var.C = str2;
-                break;
-            case '\b':
-                Integer f4 = wve.f(str2);
-                if (f4 != null) {
-                    ow6Var.D = f4;
-                    break;
-                }
-                break;
-            case '\t':
-                ow6Var.d = str2;
-                break;
-            case '\n':
-                ow6Var.b = str2;
-                break;
         }
-    }
-
-    @Override // ej7
-    public final byte[] c() {
-        return null;
-    }
-
-    public final boolean equals(Object obj) {
-        if (this == obj) {
-            return true;
-        }
-        if (obj != null && stc.class == obj.getClass()) {
-            stc stcVar = (stc) obj;
-            if (this.a.equals(stcVar.a) && this.b.equals(stcVar.b)) {
-                return true;
-            }
-        }
-        return false;
-    }
-
-    public final int hashCode() {
-        return this.b.hashCode() + et2.j(527, 31, this.a);
-    }
-
-    public final String toString() {
-        return "VC: " + this.a + "=" + this.b;
     }
 }

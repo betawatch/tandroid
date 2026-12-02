@@ -1,44 +1,34 @@
 // default package
 
-import android.view.View;
-import java.util.ArrayList;
-import org.telegram.tgnet.TLRPC;
+import android.graphics.Canvas;
+import android.graphics.Paint;
+import android.text.style.ReplacementSpan;
 
-/* compiled from: r8-map-id-f62e236920763c998eb624a0ee24bec0d616b5d14d253ce5ce80e1d3a8d76c43 */
+/* compiled from: r8-map-id-a1fbd2bd6d1f506293aad2a8b3024b9d8b92e90e827b38a0958e3a1a37fff2c9 */
 /* loaded from: classes2.dex */
-public final /* synthetic */ class kh3 implements vhc {
-    public final /* synthetic */ byte a;
-    public final /* synthetic */ int b;
+public final class kh3 extends ReplacementSpan {
+    public final int a;
 
-    public /* synthetic */ kh3(int i, byte b) {
-        this.a = b;
-        this.b = i;
+    public kh3(int i) {
+        this.a = i;
     }
 
-    @Override // vhc
-    public final void a(Object obj) {
-        ArrayList<TLRPC.EmojiGroup> arrayList;
-        byte b = this.a;
-        int i = this.b;
-        switch (b) {
-            case 0:
-                th3 th3Var = (th3) ((View) obj);
-                th3Var.invalidate();
-                th3Var.E.setTextColor(i);
-                break;
-            default:
-                TLRPC.TL_messages_emojiGroups tL_messages_emojiGroups = (TLRPC.TL_messages_emojiGroups) obj;
-                if (tL_messages_emojiGroups != null && (arrayList = tL_messages_emojiGroups.groups) != null) {
-                    int size = arrayList.size();
-                    int i2 = 0;
-                    while (i2 < size) {
-                        TLRPC.EmojiGroup emojiGroup = arrayList.get(i2);
-                        i2++;
-                        vl.g(i).b(emojiGroup.icon_emoji_id, null);
-                    }
-                    break;
-                }
-                break;
+    @Override // android.text.style.ReplacementSpan
+    public final int getSize(Paint paint, CharSequence charSequence, int i, int i2, Paint.FontMetricsInt fontMetricsInt) {
+        if (fontMetricsInt == null) {
+            fontMetricsInt = paint.getFontMetricsInt();
         }
+        if (fontMetricsInt != null) {
+            int i3 = 1 - (fontMetricsInt.descent - fontMetricsInt.ascent);
+            fontMetricsInt.descent = i3;
+            fontMetricsInt.bottom = i3;
+            fontMetricsInt.ascent = -1;
+            fontMetricsInt.top = -1;
+        }
+        return this.a;
+    }
+
+    @Override // android.text.style.ReplacementSpan
+    public final void draw(Canvas canvas, CharSequence charSequence, int i, int i2, float f, int i3, int i4, int i5, Paint paint) {
     }
 }

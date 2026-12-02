@@ -1,41 +1,25 @@
 // default package
 
-import java.io.Serializable;
-import java.util.concurrent.atomic.AtomicReference;
+import j$.util.DesugarCollections;
+import java.util.ArrayList;
+import java.util.List;
 
-/* compiled from: r8-map-id-f62e236920763c998eb624a0ee24bec0d616b5d14d253ce5ce80e1d3a8d76c43 */
+/* compiled from: r8-map-id-a1fbd2bd6d1f506293aad2a8b3024b9d8b92e90e827b38a0958e3a1a37fff2c9 */
 /* loaded from: classes.dex */
-public final class fa implements qu4, Serializable {
-    public final AtomicReference a;
-    public final boolean b = false;
-    public final int c = 2;
+public final class fa {
+    public final long a;
+    public final int b;
+    public final List c;
+    public final List d;
+    public final List e;
+    public final List f;
 
-    public fa(AtomicReference atomicReference) {
-        this.a = atomicReference;
-    }
-
-    public final boolean equals(Object obj) {
-        if (this == obj) {
-            return true;
-        }
-        if (!(obj instanceof fa)) {
-            return false;
-        }
-        fa faVar = (fa) obj;
-        return this.b == faVar.b && this.c == faVar.c && uu5.a(this.a, faVar.a) && AtomicReference.class.equals(AtomicReference.class);
-    }
-
-    @Override // qu4
-    public final int getArity() {
-        return 2;
-    }
-
-    public final int hashCode() {
-        return ((((((((((AtomicReference.class.hashCode() + ((this.a != null ? r0.hashCode() : 0) * 31)) * 31) + 113762) * 31) - 869290769) * 31) + (this.b ? 1231 : 1237)) * 31) + 2) * 31) + this.c;
-    }
-
-    public final String toString() {
-        md9.a.getClass();
-        return nd9.a(this);
+    public fa(long j, int i, ArrayList arrayList, List list, List list2, List list3) {
+        this.a = j;
+        this.b = i;
+        this.c = DesugarCollections.unmodifiableList(arrayList);
+        this.d = DesugarCollections.unmodifiableList(list);
+        this.e = DesugarCollections.unmodifiableList(list2);
+        this.f = DesugarCollections.unmodifiableList(list3);
     }
 }

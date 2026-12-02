@@ -1,131 +1,42 @@
 // default package
 
-import android.os.Parcel;
-import android.os.RemoteException;
-import java.util.Iterator;
+import java.util.concurrent.TimeUnit;
 
-/* compiled from: r8-map-id-f62e236920763c998eb624a0ee24bec0d616b5d14d253ce5ce80e1d3a8d76c43 */
+/* compiled from: r8-map-id-a1fbd2bd6d1f506293aad2a8b3024b9d8b92e90e827b38a0958e3a1a37fff2c9 */
 /* loaded from: classes.dex */
-public final /* synthetic */ class ood implements Runnable {
-    public final /* synthetic */ byte a;
-    public final /* synthetic */ epd b;
-    public final /* synthetic */ int c;
+public abstract /* synthetic */ class ood {
+    public static final /* synthetic */ int[] a;
 
-    public /* synthetic */ ood(epd epdVar, int i, byte b) {
-        this.a = b;
-        this.b = epdVar;
-        this.c = i;
-    }
-
-    private final void a() {
-        epd epdVar = this.b;
-        lpd lpdVar = epdVar.c;
-        lpdVar.y = -1;
-        lpdVar.z = -1;
-        lpdVar.u = null;
-        lpdVar.v = null;
-        lpdVar.w = 0.0d;
-        lpdVar.j();
-        lpdVar.x = false;
-        lpdVar.A = null;
-        lpd lpdVar2 = epdVar.c;
-        lpdVar2.G = (byte) 1;
-        int i = this.c;
-        synchronized (lpdVar2.F) {
-            Iterator it = epdVar.c.F.iterator();
-            while (it.hasNext()) {
-                rid ridVar = ((vfd) it.next()).a.e;
-                if (ridVar != null) {
-                    try {
-                        zt2 zt2Var = new zt2(i, null, null);
-                        gid gidVar = (gid) ridVar;
-                        Parcel R = gidVar.R();
-                        tqd.c(R, zt2Var);
-                        gidVar.V(R, 3);
-                    } catch (RemoteException e) {
-                        ae1.m.a(e, "Unable to call %s on %s.", "onDisconnected", rid.class.getSimpleName());
-                    }
-                }
-            }
+    static {
+        int[] iArr = new int[TimeUnit.values().length];
+        a = iArr;
+        try {
+            iArr[TimeUnit.NANOSECONDS.ordinal()] = 1;
+        } catch (NoSuchFieldError unused) {
         }
-        epdVar.c.h();
-        lpd lpdVar3 = epdVar.c;
-        cb6 cb6Var = eo3.z(lpdVar3.g, lpdVar3.l, "castDeviceControllerListenerKey").b;
-        x1f.i(cb6Var, "Key must not be null");
-        lpdVar3.c(cb6Var, 8415);
-    }
-
-    private final void b() {
-        epd epdVar = this.b;
-        int i = this.c;
-        lpd lpdVar = epdVar.c;
-        if (i == 0) {
-            lpdVar.G = (byte) 2;
-            lpdVar.n = true;
-            lpdVar.o = true;
-            synchronized (lpdVar.F) {
-                Iterator it = epdVar.c.F.iterator();
-                while (it.hasNext()) {
-                    ((vfd) it.next()).a();
-                }
-            }
-            return;
+        try {
+            a[TimeUnit.MICROSECONDS.ordinal()] = 2;
+        } catch (NoSuchFieldError unused2) {
         }
-        lpdVar.G = (byte) 1;
-        synchronized (lpdVar.F) {
-            Iterator it2 = epdVar.c.F.iterator();
-            while (it2.hasNext()) {
-                rid ridVar = ((vfd) it2.next()).a.e;
-                if (ridVar != null) {
-                    try {
-                        zt2 zt2Var = new zt2(i, null, null);
-                        gid gidVar = (gid) ridVar;
-                        Parcel R = gidVar.R();
-                        tqd.c(R, zt2Var);
-                        gidVar.V(R, 3);
-                    } catch (RemoteException e) {
-                        ae1.m.a(e, "Unable to call %s on %s.", "onConnectionFailed", rid.class.getSimpleName());
-                    }
-                }
-            }
+        try {
+            a[TimeUnit.MILLISECONDS.ordinal()] = 3;
+        } catch (NoSuchFieldError unused3) {
         }
-        epdVar.c.h();
-    }
-
-    @Override // java.lang.Runnable
-    public final void run() {
-        switch (this.a) {
-            case 0:
-                a();
-                return;
-            case 1:
-                b();
-                return;
-            case 2:
-                this.b.c.E.b(this.c);
-                return;
-            default:
-                epd epdVar = this.b;
-                lpd lpdVar = epdVar.c;
-                lpdVar.G = (byte) 3;
-                int i = this.c;
-                synchronized (lpdVar.F) {
-                    Iterator it = epdVar.c.F.iterator();
-                    while (it.hasNext()) {
-                        rid ridVar = ((vfd) it.next()).a.e;
-                        if (ridVar != null) {
-                            try {
-                                gid gidVar = (gid) ridVar;
-                                Parcel R = gidVar.R();
-                                R.writeInt(i);
-                                gidVar.V(R, 2);
-                            } catch (RemoteException e) {
-                                ae1.m.a(e, "Unable to call %s on %s.", "onConnectionSuspended", rid.class.getSimpleName());
-                            }
-                        }
-                    }
-                }
-                return;
+        try {
+            a[TimeUnit.SECONDS.ordinal()] = 4;
+        } catch (NoSuchFieldError unused4) {
+        }
+        try {
+            a[TimeUnit.MINUTES.ordinal()] = 5;
+        } catch (NoSuchFieldError unused5) {
+        }
+        try {
+            a[TimeUnit.HOURS.ordinal()] = 6;
+        } catch (NoSuchFieldError unused6) {
+        }
+        try {
+            a[TimeUnit.DAYS.ordinal()] = 7;
+        } catch (NoSuchFieldError unused7) {
         }
     }
 }

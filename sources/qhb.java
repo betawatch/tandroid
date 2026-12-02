@@ -1,94 +1,149 @@
 // default package
 
-import android.graphics.Canvas;
-import android.graphics.Rect;
-import android.view.View;
+import android.animation.Animator;
+import android.animation.AnimatorListenerAdapter;
+import android.view.SurfaceView;
 import org.telegram.messenger.ImageReceiver;
-import org.telegram.tgnet.tl.TL_stories;
 
-/* compiled from: r8-map-id-f62e236920763c998eb624a0ee24bec0d616b5d14d253ce5ce80e1d3a8d76c43 */
+/* compiled from: r8-map-id-a1fbd2bd6d1f506293aad2a8b3024b9d8b92e90e827b38a0958e3a1a37fff2c9 */
 /* loaded from: classes3.dex */
-public final class qhb extends phb {
-    public final cfb a;
-    public final TL_stories.TL_mediaAreaSuggestedReaction b;
-    public final h89 c;
-    public final /* synthetic */ thb d;
+public final class qhb extends AnimatorListenerAdapter {
+    public final /* synthetic */ byte a;
+    public final /* synthetic */ hib b;
 
-    public qhb(thb thbVar, TL_stories.TL_mediaAreaSuggestedReaction tL_mediaAreaSuggestedReaction) {
-        this.d = thbVar;
-        cfb cfbVar = new cfb(null);
-        this.a = cfbVar;
-        h89 h89Var = new h89(null);
-        this.c = h89Var;
-        this.b = tL_mediaAreaSuggestedReaction;
-        if (tL_mediaAreaSuggestedReaction.flipped) {
-            cfbVar.b(true, false);
-        }
-        if (tL_mediaAreaSuggestedReaction.dark) {
-            cfbVar.a();
-        }
-        h89Var.i = true;
-        h89Var.e(o99.d(tL_mediaAreaSuggestedReaction.reaction));
+    public /* synthetic */ qhb(hib hibVar, byte b) {
+        this.a = b;
+        this.b = hibVar;
     }
 
-    @Override // phb
-    public final void a(Canvas canvas, float f) {
-        h89 h89Var = this.c;
-        vl vlVar = h89Var.b;
-        ImageReceiver imageReceiver = vlVar != null ? vlVar.k : h89Var.a;
-        if (imageReceiver != null && imageReceiver.D() && imageReceiver.C()) {
-            t69 y = imageReceiver.y();
-            if (y == null || !y.t()) {
-                thb thbVar = this.d;
-                double d = thbVar.b;
-                double d2 = thbVar.d;
-                TL_stories.TL_mediaAreaSuggestedReaction tL_mediaAreaSuggestedReaction = this.b;
-                TL_stories.MediaAreaCoordinates mediaAreaCoordinates = tL_mediaAreaSuggestedReaction.coordinates;
-                float f2 = (float) (((mediaAreaCoordinates.x * d2) / 100.0d) + d);
-                double d3 = thbVar.c;
-                double d4 = thbVar.e;
-                float f3 = (float) (((mediaAreaCoordinates.y * d4) / 100.0d) + d3);
-                float f4 = ((float) ((d2 * mediaAreaCoordinates.w) / 100.0d)) / 2.0f;
-                float f5 = ((float) ((d4 * mediaAreaCoordinates.h) / 100.0d)) / 2.0f;
-                cfb cfbVar = this.a;
-                cfbVar.setBounds((int) (f2 - f4), (int) (f3 - f5), (int) (f4 + f2), (int) (f5 + f3));
-                cfbVar.e = (int) (255.0f * f);
-                canvas.save();
-                double d5 = tL_mediaAreaSuggestedReaction.coordinates.rotation;
-                if (d5 != 0.0d) {
-                    canvas.rotate((float) d5, f2, f3);
+    @Override // android.animation.AnimatorListenerAdapter, android.animation.Animator.AnimatorListener
+    public final void onAnimationEnd(Animator animator) {
+        ob8 x;
+        q79 q79Var;
+        byte b = this.a;
+        hib hibVar = this.b;
+        byte b2 = 1;
+        switch (b) {
+            case 0:
+                super.onAnimationEnd(animator);
+                eib eibVar = hibVar.t0;
+                whb whbVar = hibVar.w;
+                if (whbVar != null) {
+                    whbVar.a(true);
                 }
-                Rect rect = gl.Q;
-                float height = (cfbVar.getBounds().height() * 0.61f) / 2.0f;
-                rect.set((int) (cfbVar.getBounds().centerX() - height), (int) (cfbVar.getBounds().centerY() - height), (int) (cfbVar.getBounds().centerX() + height), (int) (cfbVar.getBounds().centerY() + height));
-                cfbVar.c(1.0f);
-                cfbVar.draw(canvas);
-                h89Var.c(rect);
-                h89Var.h = f;
-                h89Var.d(cfbVar.a == 1 ? -1 : -16777216);
-                h89Var.a(canvas);
-                canvas.restore();
-            }
+                hibVar.l();
+                hibVar.J0.e();
+                ck9 ck9Var = hibVar.u1;
+                if (ck9Var != null) {
+                    ck9Var.b();
+                    ol.C2(hibVar.u1);
+                    hibVar.u1 = null;
+                }
+                ImageReceiver imageReceiver = eibVar.b;
+                if (imageReceiver != null) {
+                    imageReceiver.v0(true, true);
+                    eibVar.b = null;
+                }
+                ImageReceiver imageReceiver2 = eibVar.c;
+                if (imageReceiver2 != null) {
+                    imageReceiver2.setAlpha(1.0f);
+                    eibVar.c.v0(true, true);
+                }
+                if (eibVar.d != null && (x = hibVar.x()) != null && (q79Var = x.i1.d) != null) {
+                    q79 q79Var2 = eibVar.d;
+                    q79Var2.getClass();
+                    q79Var2.c = q79Var.c;
+                    q79Var2.f = q79Var.f;
+                    q79Var2.b = q79Var.b;
+                    q79Var2.a = System.currentTimeMillis();
+                    q79Var2.c();
+                }
+                z30 z30Var = hibVar.G0;
+                if (z30Var != null) {
+                    z30Var.m();
+                }
+                SurfaceView surfaceView = hibVar.D0;
+                if (surfaceView != null) {
+                    surfaceView.setVisibility(4);
+                }
+                hibVar.M();
+                try {
+                    ol.d3(new ocb(this, (byte) 11));
+                } catch (Exception unused) {
+                }
+                hibVar.n0 = false;
+                hibVar.d = false;
+                wa8 wa8Var = hibVar.o1;
+                if (wa8Var != null) {
+                    wa8Var.run();
+                    hibVar.o1 = null;
+                    break;
+                }
+                break;
+            case 1:
+                hibVar.I = null;
+                hibVar.a0 = 0.0f;
+                hibVar.e0 = 0.0f;
+                xhb xhbVar = hibVar.o0;
+                ob8 currentPeerView = xhbVar != null ? xhbVar.getCurrentPeerView() : null;
+                if (currentPeerView != null) {
+                    currentPeerView.invalidate();
+                    break;
+                }
+                break;
+            default:
+                eib eibVar2 = hibVar.t0;
+                hibVar.V = 1.0f;
+                hibVar.l();
+                hib.x1 = false;
+                whb whbVar2 = hibVar.w;
+                if (whbVar2 != null) {
+                    whbVar2.a(true);
+                }
+                vhb vhbVar = hibVar.s;
+                if (vhbVar != null) {
+                    vhbVar.invalidate();
+                }
+                ImageReceiver imageReceiver3 = eibVar2.b;
+                if (imageReceiver3 != null && !hibVar.d) {
+                    imageReceiver3.v0(true, true);
+                    eibVar2.b = null;
+                }
+                ImageReceiver imageReceiver4 = eibVar2.c;
+                if (imageReceiver4 != null && !hibVar.d) {
+                    imageReceiver4.setAlpha(1.0f);
+                    eibVar2.c.v0(true, true);
+                    eibVar2.c = null;
+                }
+                ob8 x2 = hibVar.x();
+                if (x2 != null) {
+                    x2.e1(false);
+                }
+                xd6 xd6Var = hibVar.B0;
+                if (xd6Var != null) {
+                    xd6Var.F((1.0f - hibVar.W) * hibVar.V);
+                }
+                if (hibVar.w1) {
+                    hibVar.w1 = false;
+                    hibVar.m();
+                    ol.e3(new wa8(hibVar, b2), 30L);
+                } else if (!mka.S) {
+                    if (hibVar.u1 == null && hibVar.w != null) {
+                        ck9 ck9Var2 = new ck9(hibVar.w.getContext(), hibVar.s);
+                        hibVar.u1 = ck9Var2;
+                        ck9Var2.setAlpha(0.0f);
+                        hibVar.w.addView(hibVar.u1);
+                    }
+                    ck9 ck9Var3 = hibVar.u1;
+                    if (ck9Var3 != null) {
+                        ck9Var3.setOnClickListener(new gya(this, (byte) 14));
+                        hibVar.u1.animate().alpha(1.0f).setDuration(150L).setListener(new aib(this, b2)).start();
+                    }
+                    mka.F(true);
+                }
+                hibVar.U();
+                hibVar.J0.e();
+                break;
         }
-    }
-
-    @Override // phb
-    public final void b(boolean z) {
-        this.c.b(z);
-    }
-
-    @Override // phb
-    public final void c(View view) {
-        h89 h89Var = this.c;
-        if (h89Var.f == view) {
-            return;
-        }
-        if (!h89Var.g) {
-            h89Var.f = view;
-            return;
-        }
-        h89Var.b(false);
-        h89Var.f = view;
-        h89Var.b(true);
     }
 }

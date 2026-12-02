@@ -1,35 +1,63 @@
 // default package
 
-import android.content.Context;
-import android.graphics.Canvas;
-import android.graphics.Path;
-import android.graphics.RectF;
-import android.view.ViewGroup;
+import android.view.View;
 
-/* compiled from: r8-map-id-f62e236920763c998eb624a0ee24bec0d616b5d14d253ce5ce80e1d3a8d76c43 */
+/* compiled from: r8-map-id-a1fbd2bd6d1f506293aad2a8b3024b9d8b92e90e827b38a0958e3a1a37fff2c9 */
 /* loaded from: classes2.dex */
-public final class t16 extends oz7 {
-    private Path o3;
-    public final /* synthetic */ ug8 p3;
+public final /* synthetic */ class t16 implements View.OnClickListener {
+    public final /* synthetic */ byte a;
+    public final /* synthetic */ t26 b;
 
-    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
-    public t16(ug8 ug8Var, Context context) {
-        super(context);
-        this.p3 = ug8Var;
-        this.o3 = new Path();
+    public /* synthetic */ t16(t26 t26Var, byte b) {
+        this.a = b;
+        this.b = t26Var;
     }
 
-    @Override // androidx.recyclerview.widget.RecyclerView, android.view.View
-    public final void draw(Canvas canvas) {
-        ViewGroup barView;
-        barView = this.p3.getBarView();
-        RectF rectF = gl.P;
-        rectF.set(gl.V1(r0.D1, barView.getLeft() - getLeft(), 0), gl.V1(r0.D1, barView.getTop() - getTop(), 0), gl.V1(r0.D1, barView.getRight() - getLeft(), getWidth()), gl.V1(r0.D1, barView.getBottom() - getTop(), getHeight()));
-        this.o3.rewind();
-        this.o3.addRoundRect(rectF, gl.M(32.0f), gl.M(32.0f), Path.Direction.CW);
-        canvas.save();
-        canvas.clipPath(this.o3);
-        super.draw(canvas);
-        canvas.restore();
+    @Override // android.view.View.OnClickListener
+    public final void onClick(View view) {
+        byte b = this.a;
+        byte b2 = 0;
+        byte b3 = 1;
+        t26 t26Var = this.b;
+        switch (b) {
+            case 0:
+                if (!t26Var.N0) {
+                    t26Var.G0(0);
+                    break;
+                } else {
+                    t26Var.v0(null, true);
+                    break;
+                }
+            case 1:
+                int i = t26Var.a1;
+                t26Var.G0(1);
+                t26Var.postDelayed(new x16(t26Var, b3), 350L);
+                h26 h26Var = new h26(t26Var, t26Var.getContext(), t26Var.K1);
+                t26Var.U1 = h26Var;
+                h26Var.u1 = new a26(t26Var);
+                h26Var.E0(new y22(t26Var, (byte) 4));
+                h26Var.setOnDismissListener(new c26(t26Var, h26Var, i, b2));
+                h26Var.show();
+                t26Var.s0(true);
+                break;
+            case 2:
+                t26Var.i0();
+                m8 m8Var = t26Var.L1;
+                if (m8Var != null && m8Var.isShowing()) {
+                    t26Var.L1.d(true);
+                    break;
+                }
+                break;
+            case 3:
+                t26Var.p0();
+                break;
+            default:
+                t26Var.G0(2);
+                if (!(t26Var.M0 instanceof qrb)) {
+                    t26Var.h0(true);
+                    break;
+                }
+                break;
+        }
     }
 }

@@ -1,80 +1,51 @@
 // default package
 
-import android.content.Context;
+import org.telegram.ui.ActionBar.AlertDialog$Builder;
 
-/* compiled from: r8-map-id-f62e236920763c998eb624a0ee24bec0d616b5d14d253ce5ce80e1d3a8d76c43 */
+/* compiled from: r8-map-id-a1fbd2bd6d1f506293aad2a8b3024b9d8b92e90e827b38a0958e3a1a37fff2c9 */
 /* loaded from: classes2.dex */
-public final class yj6 extends ai6 {
-    public final /* synthetic */ byte e;
-    public final /* synthetic */ csa f;
+public final /* synthetic */ class yj6 implements md {
+    public final /* synthetic */ byte a;
+    public final /* synthetic */ ek6 b;
 
-    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
-    public yj6(ak6 ak6Var, Context context, byte b) {
-        super(ak6Var.v0, context);
-        this.e = b;
-        switch (b) {
-            case 1:
-                this.f = ak6Var;
-                super(ak6Var.v0, context);
-                break;
-            default:
-                this.f = ak6Var;
-                break;
-        }
+    public /* synthetic */ yj6(ek6 ek6Var, byte b) {
+        this.a = b;
+        this.b = ek6Var;
     }
 
-    @Override // ai6
-    public final boolean a() {
-        byte b = this.e;
-        csa csaVar = this.f;
+    @Override // md
+    public final void n(pd pdVar, int i) {
+        byte b = this.a;
+        ek6 ek6Var = this.b;
         switch (b) {
             case 0:
-                return ((ak6) csaVar).l0;
-            case 1:
-                return ((ak6) csaVar).l0;
-            default:
-                return ((zi6) csaVar).N;
-        }
-    }
-
-    @Override // ai6
-    public final boolean b() {
-        byte b = this.e;
-        csa csaVar = this.f;
-        switch (b) {
-            case 0:
-                if (getVisibility() == 0) {
-                    ak6 ak6Var = (ak6) csaVar;
-                    if (ak6Var.b0 <= 0 || ak6Var.U == null) {
-                        break;
-                    }
-                }
+                ek6Var.c(true);
+                ek6Var.Q.J1(0, true, null, true);
+                ek6Var.n();
                 break;
             case 1:
-                ak6 ak6Var2 = (ak6) csaVar;
-                if (isClickable() && getVisibility() == 0 && !ak6Var2.g0) {
-                    yj6 yj6Var = ak6Var2.w;
-                    if ((yj6Var == null || yj6Var.getVisibility() == 8) && !ak6Var2.l0) {
-                        break;
-                    }
-                }
+                ek6Var.Q.s0.popup = false;
+                ek6Var.h(null);
+                break;
+            case 2:
+                sl6 sl6Var = ek6Var.Q;
+                AlertDialog$Builder alertDialog$Builder = new AlertDialog$Builder(sl6Var.getParentActivity());
+                String M0 = pf6.M0(2131743837, "TermsOfService");
+                pd pdVar2 = alertDialog$Builder.a;
+                pdVar2.S = M0;
+                pdVar2.U = pf6.M0(2131743618, "TosDecline");
+                alertDialog$Builder.j(pf6.M0(2131745035, "SignUp"), new yj6(ek6Var, (byte) 3));
+                alertDialog$Builder.g(pf6.M0(2131751561, "Decline"), new yj6(ek6Var, (byte) 4));
+                sl6Var.showDialog(pdVar2);
+                break;
+            case 3:
+                ek6Var.Q.s0.popup = false;
+                ek6Var.h(null);
                 break;
             default:
-                if (getVisibility() == 0) {
-                    zi6 zi6Var = (zi6) csaVar;
-                    if (zi6Var.Q <= 0 || zi6Var.O == null) {
-                        break;
-                    }
-                }
+                ek6Var.c(true);
+                ek6Var.Q.J1(0, true, null, true);
                 break;
         }
-        return true;
-    }
-
-    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
-    public yj6(zi6 zi6Var, Context context) {
-        super(zi6Var.b0, context);
-        this.e = (byte) 2;
-        this.f = zi6Var;
     }
 }

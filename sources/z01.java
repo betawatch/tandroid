@@ -1,36 +1,94 @@
 // default package
 
-import org.telegram.tgnet.InputSerializedData;
-import org.telegram.tgnet.OutputSerializedData;
-import org.telegram.tgnet.TLObject;
+import android.media.MediaCodec;
+import android.media.MediaExtractor;
+import android.view.Surface;
+import org.telegram.messenger.voip.VideoCapturerDevice;
+import org.webrtc.EglBase;
+import org.webrtc.SurfaceTextureHelper;
 
-/* compiled from: r8-map-id-f62e236920763c998eb624a0ee24bec0d616b5d14d253ce5ce80e1d3a8d76c43 */
-/* loaded from: classes3.dex */
-public final class z01 extends TLObject {
-    public long a;
-    public long b;
-    public String c;
-    public p3d d;
+/* compiled from: r8-map-id-a1fbd2bd6d1f506293aad2a8b3024b9d8b92e90e827b38a0958e3a1a37fff2c9 */
+/* loaded from: classes.dex */
+public final /* synthetic */ class z01 implements Runnable {
+    public final /* synthetic */ byte a;
+    public final /* synthetic */ b11 b;
 
-    @Override // org.telegram.tgnet.TLObject
-    public final void readParams(InputSerializedData inputSerializedData, boolean z) {
-        this.a = inputSerializedData.readInt64(z);
-        this.b = inputSerializedData.readInt64(z);
-        this.c = inputSerializedData.readString(z);
-        p3d p3dVar = new p3d();
-        this.d = p3dVar;
-        p3dVar.readParams(inputSerializedData, z);
+    public /* synthetic */ z01(b11 b11Var, byte b) {
+        this.a = b;
+        this.b = b11Var;
     }
 
-    @Override // org.telegram.tgnet.TLObject
-    public final void serializeToStream(OutputSerializedData outputSerializedData) {
-        outputSerializedData.writeInt64(this.a);
-        outputSerializedData.writeInt64(this.b);
-        String str = this.c;
-        if (str == null) {
-            str = "";
+    @Override // java.lang.Runnable
+    public final void run() {
+        byte b = this.a;
+        byte b2 = 0;
+        b11 b11Var = this.b;
+        switch (b) {
+            case 0:
+                b11Var.u = true;
+                b11Var.c.removeCallbacksAndMessages(null);
+                MediaExtractor mediaExtractor = b11Var.n;
+                if (mediaExtractor != null) {
+                    mediaExtractor.release();
+                    b11Var.n = null;
+                }
+                b11Var.m = -1L;
+                b11Var.r.clear();
+                MediaCodec mediaCodec = b11Var.g;
+                if (mediaCodec != null) {
+                    try {
+                        mediaCodec.stop();
+                    } catch (Throwable unused) {
+                    }
+                    b11Var.g.release();
+                    b11Var.g = null;
+                }
+                b11Var.h = null;
+                SurfaceTextureHelper surfaceTextureHelper = b11Var.d;
+                if (surfaceTextureHelper != null) {
+                    surfaceTextureHelper.stopListening();
+                    b11Var.d.dispose();
+                    b11Var.d = null;
+                }
+                Surface surface = b11Var.e;
+                if (surface != null) {
+                    surface.release();
+                    b11Var.e = null;
+                }
+                b11Var.b.quitSafely();
+                return;
+            case 1:
+                try {
+                    EglBase eglBase = VideoCapturerDevice.getEglBase();
+                    SurfaceTextureHelper create = SurfaceTextureHelper.create("BroadcastTileTexture", eglBase != null ? eglBase.getEglBaseContext() : null);
+                    b11Var.d = create;
+                    if (create == null) {
+                        throw new IllegalStateException("no SurfaceTextureHelper");
+                    }
+                    b11Var.e = new Surface(b11Var.d.getSurfaceTexture());
+                    b11Var.d.startListening(new a11(b11Var, b2));
+                    return;
+                } catch (Throwable th) {
+                    b11Var.v.b(b11Var.a, th);
+                    return;
+                }
+            default:
+                b11Var.t = false;
+                if (b11Var.u || b11Var.e == null) {
+                    return;
+                }
+                try {
+                    b11Var.a();
+                    if (b11Var.f.isEmpty() || b11Var.t || b11Var.u) {
+                        return;
+                    }
+                    b11Var.t = true;
+                    b11Var.c.postDelayed(new z01(b11Var, (byte) 2), 16L);
+                    return;
+                } catch (Throwable th2) {
+                    b11Var.v.b(b11Var.a, th2);
+                    return;
+                }
         }
-        outputSerializedData.writeString(str);
-        this.d.serializeToStream(outputSerializedData);
     }
 }

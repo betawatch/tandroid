@@ -1,61 +1,21 @@
 // default package
 
-/* compiled from: r8-map-id-f62e236920763c998eb624a0ee24bec0d616b5d14d253ce5ce80e1d3a8d76c43 */
+/* compiled from: r8-map-id-a1fbd2bd6d1f506293aad2a8b3024b9d8b92e90e827b38a0958e3a1a37fff2c9 */
 /* loaded from: classes.dex */
-public abstract class wq4 extends exb {
-    public final exb e;
+public final class wq4 {
+    public final String a;
+    public final int b;
+    public final boolean c;
+    public final String d;
+    public final int e;
+    public final int f;
 
-    public wq4(exb exbVar) {
-        this.e = exbVar;
-    }
-
-    @Override // exb
-    public final int a(boolean z) {
-        return this.e.a(z);
-    }
-
-    @Override // exb
-    public int b(Object obj) {
-        return this.e.b(obj);
-    }
-
-    @Override // exb
-    public final int c(boolean z) {
-        return this.e.c(z);
-    }
-
-    @Override // exb
-    public int e(int i, int i2, boolean z) {
-        return this.e.e(i, i2, z);
-    }
-
-    @Override // exb
-    public bxb f(int i, bxb bxbVar, boolean z) {
-        return this.e.f(i, bxbVar, z);
-    }
-
-    @Override // exb
-    public final int h() {
-        return this.e.h();
-    }
-
-    @Override // exb
-    public int k(int i, int i2, boolean z) {
-        return this.e.k(i, i2, z);
-    }
-
-    @Override // exb
-    public Object l(int i) {
-        return this.e.l(i);
-    }
-
-    @Override // exb
-    public dxb m(int i, dxb dxbVar, long j) {
-        return this.e.m(i, dxbVar, j);
-    }
-
-    @Override // exb
-    public final int o() {
-        return this.e.o();
+    public wq4(String str, int i, boolean z, String str2, int i2, int i3) {
+        this.a = str;
+        this.b = i;
+        this.c = z;
+        this.d = str2;
+        this.e = i2;
+        this.f = i3;
     }
 }

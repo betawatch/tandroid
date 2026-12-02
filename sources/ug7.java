@@ -1,148 +1,124 @@
 // default package
 
-import android.graphics.Typeface;
-import org.telegram.SQLite.SQLitePreparedStatement;
-import org.telegram.messenger.Utilities;
-import org.telegram.tgnet.NativeByteBuffer;
+import java.util.ArrayList;
+import org.telegram.tgnet.ConnectionsManager;
+import org.telegram.tgnet.TLObject;
 import org.telegram.tgnet.TLRPC;
 
-/* compiled from: r8-map-id-f62e236920763c998eb624a0ee24bec0d616b5d14d253ce5ce80e1d3a8d76c43 */
+/* compiled from: r8-map-id-a1fbd2bd6d1f506293aad2a8b3024b9d8b92e90e827b38a0958e3a1a37fff2c9 */
 /* loaded from: classes.dex */
-public final /* synthetic */ class ug7 implements Runnable {
-    public final /* synthetic */ byte a;
-    public final /* synthetic */ vi7 b;
-    public final /* synthetic */ TLRPC.EncryptedChat c;
+public final class ug7 {
+    public final int a;
+    public final long b;
+    public final ArrayList c = new ArrayList();
+    public int d;
+    public boolean e;
+    public boolean f;
 
-    public /* synthetic */ ug7(vi7 vi7Var, TLRPC.EncryptedChat encryptedChat, byte b) {
-        this.a = b;
-        this.b = vi7Var;
-        this.c = encryptedChat;
+    public ug7(int i, long j) {
+        this.a = i;
+        this.b = j;
     }
 
-    @Override // java.lang.Runnable
-    public final void run() {
-        byte[] bArr;
-        byte b = this.a;
-        SQLitePreparedStatement sQLitePreparedStatement = null;
-        TLRPC.EncryptedChat encryptedChat = this.c;
-        vi7 vi7Var = this.b;
-        try {
-            try {
-                switch (b) {
-                    case 0:
-                        try {
-                            try {
-                                sQLitePreparedStatement = vi7Var.b.executeFast("UPDATE enc_chats SET ttl = ? WHERE uid = ?");
-                                sQLitePreparedStatement.bindInteger(1, encryptedChat.ttl);
-                                sQLitePreparedStatement.bindInteger(2, encryptedChat.id);
-                                sQLitePreparedStatement.step();
-                            } catch (Exception e) {
-                                vi7Var.p(e, true);
-                                if (sQLitePreparedStatement == null) {
-                                    return;
-                                }
-                            }
-                            sQLitePreparedStatement.dispose();
-                            return;
-                        } catch (Throwable th) {
-                            if (sQLitePreparedStatement != null) {
-                                sQLitePreparedStatement.dispose();
-                            }
-                            throw th;
-                        }
-                    case 1:
-                        try {
-                            byte[] bArr2 = encryptedChat.key_hash;
-                            if ((bArr2 == null || bArr2.length < 16) && (bArr = encryptedChat.auth_key) != null) {
-                                Typeface typeface = gl.a;
-                                byte[] bArr3 = new byte[16];
-                                System.arraycopy(Utilities.n(bArr), 0, bArr3, 0, 16);
-                                encryptedChat.key_hash = bArr3;
-                            }
-                            sQLitePreparedStatement = vi7Var.b.executeFast("UPDATE enc_chats SET data = ?, g = ?, authkey = ?, ttl = ?, layer = ?, seq_in = ?, seq_out = ?, use_count = ?, exchange_id = ?, key_date = ?, fprint = ?, fauthkey = ?, khash = ?, in_seq_no = ?, admin_id = ?, mtproto_seq = ? WHERE uid = ?");
-                            NativeByteBuffer nativeByteBuffer = new NativeByteBuffer(encryptedChat.getObjectSize());
-                            byte[] bArr4 = encryptedChat.a_or_b;
-                            NativeByteBuffer nativeByteBuffer2 = new NativeByteBuffer(bArr4 != null ? bArr4.length : 1);
-                            byte[] bArr5 = encryptedChat.auth_key;
-                            NativeByteBuffer nativeByteBuffer3 = new NativeByteBuffer(bArr5 != null ? bArr5.length : 1);
-                            byte[] bArr6 = encryptedChat.future_auth_key;
-                            NativeByteBuffer nativeByteBuffer4 = new NativeByteBuffer(bArr6 != null ? bArr6.length : 1);
-                            byte[] bArr7 = encryptedChat.key_hash;
-                            NativeByteBuffer nativeByteBuffer5 = new NativeByteBuffer(bArr7 != null ? bArr7.length : 1);
-                            encryptedChat.serializeToStream(nativeByteBuffer);
-                            sQLitePreparedStatement.bindByteBuffer(1, nativeByteBuffer);
-                            byte[] bArr8 = encryptedChat.a_or_b;
-                            if (bArr8 != null) {
-                                nativeByteBuffer2.writeBytes(bArr8);
-                            }
-                            byte[] bArr9 = encryptedChat.auth_key;
-                            if (bArr9 != null) {
-                                nativeByteBuffer3.writeBytes(bArr9);
-                            }
-                            byte[] bArr10 = encryptedChat.future_auth_key;
-                            if (bArr10 != null) {
-                                nativeByteBuffer4.writeBytes(bArr10);
-                            }
-                            byte[] bArr11 = encryptedChat.key_hash;
-                            if (bArr11 != null) {
-                                nativeByteBuffer5.writeBytes(bArr11);
-                            }
-                            sQLitePreparedStatement.bindByteBuffer(2, nativeByteBuffer2);
-                            sQLitePreparedStatement.bindByteBuffer(3, nativeByteBuffer3);
-                            sQLitePreparedStatement.bindInteger(4, encryptedChat.ttl);
-                            sQLitePreparedStatement.bindInteger(5, encryptedChat.layer);
-                            sQLitePreparedStatement.bindInteger(6, encryptedChat.seq_in);
-                            sQLitePreparedStatement.bindInteger(7, encryptedChat.seq_out);
-                            sQLitePreparedStatement.bindInteger(8, (encryptedChat.key_use_count_in << 16) | encryptedChat.key_use_count_out);
-                            sQLitePreparedStatement.bindLong(9, encryptedChat.exchange_id);
-                            sQLitePreparedStatement.bindInteger(10, encryptedChat.key_create_date);
-                            sQLitePreparedStatement.bindLong(11, encryptedChat.future_key_fingerprint);
-                            sQLitePreparedStatement.bindByteBuffer(12, nativeByteBuffer4);
-                            sQLitePreparedStatement.bindByteBuffer(13, nativeByteBuffer5);
-                            sQLitePreparedStatement.bindInteger(14, encryptedChat.in_seq_no);
-                            sQLitePreparedStatement.bindLong(15, encryptedChat.admin_id);
-                            sQLitePreparedStatement.bindInteger(16, encryptedChat.mtproto_seq);
-                            sQLitePreparedStatement.bindInteger(17, encryptedChat.id);
-                            sQLitePreparedStatement.step();
-                            nativeByteBuffer.reuse();
-                            nativeByteBuffer2.reuse();
-                            nativeByteBuffer3.reuse();
-                            nativeByteBuffer4.reuse();
-                            nativeByteBuffer5.reuse();
-                        } catch (Exception e2) {
-                            vi7Var.p(e2, true);
-                            if (sQLitePreparedStatement == null) {
-                                return;
-                            }
-                        }
-                        sQLitePreparedStatement.dispose();
-                        return;
-                    default:
-                        try {
-                            sQLitePreparedStatement = vi7Var.b.executeFast("UPDATE enc_chats SET layer = ? WHERE uid = ?");
-                            sQLitePreparedStatement.bindInteger(1, encryptedChat.layer);
-                            sQLitePreparedStatement.bindInteger(2, encryptedChat.id);
-                            sQLitePreparedStatement.step();
-                        } catch (Exception e3) {
-                            vi7Var.p(e3, true);
-                            if (sQLitePreparedStatement == null) {
-                                return;
-                            }
-                        }
-                        sQLitePreparedStatement.dispose();
-                        return;
-                }
-            } catch (Throwable th2) {
-                if (sQLitePreparedStatement != null) {
-                    sQLitePreparedStatement.dispose();
-                }
-                throw th2;
-            }
-        } catch (Throwable th3) {
-            if (sQLitePreparedStatement != null) {
-                sQLitePreparedStatement.dispose();
-            }
-            throw th3;
+    public final TLRPC.Document a() {
+        t87 t87Var;
+        ArrayList arrayList = this.c;
+        if (arrayList.isEmpty() || (t87Var = (t87) arrayList.get(0)) == null) {
+            return null;
         }
+        return t87Var.F0();
+    }
+
+    public final void b() {
+        if (this.f || this.e) {
+            return;
+        }
+        this.f = true;
+        TLRPC.TL_getSavedMusic tL_getSavedMusic = new TLRPC.TL_getSavedMusic();
+        int i = this.a;
+        tL_getSavedMusic.id = zg7.s1(i).o1(this.b);
+        tL_getSavedMusic.offset = this.c.size();
+        tL_getSavedMusic.limit = 30;
+        ConnectionsManager.getInstance(i).sendRequest(tL_getSavedMusic, new g55(this, (byte) 14));
+    }
+
+    public final void c(int i, int i2) {
+        TLRPC.Document a = a();
+        ArrayList arrayList = this.c;
+        t87 t87Var = (t87) arrayList.get(i2);
+        t87 t87Var2 = (t87) arrayList.get(i);
+        arrayList.set(i, t87Var);
+        arrayList.set(i2, t87Var2);
+        if (a() != a) {
+            e();
+        }
+        t87 t87Var3 = i2 == 0 ? null : (t87) arrayList.get(i2 - 1);
+        TLRPC.Document F0 = t87Var2.F0();
+        TLRPC.Document F02 = t87Var3 == null ? null : t87Var3.F0();
+        TLRPC.TL_account_saveMusic tL_account_saveMusic = new TLRPC.TL_account_saveMusic();
+        if (F0 == null) {
+            return;
+        }
+        TLRPC.TL_inputDocument tL_inputDocument = new TLRPC.TL_inputDocument();
+        tL_account_saveMusic.id = tL_inputDocument;
+        tL_inputDocument.id = F0.id;
+        tL_inputDocument.access_hash = F0.access_hash;
+        byte[] bArr = F0.file_reference;
+        tL_inputDocument.file_reference = bArr;
+        if (bArr == null) {
+            tL_inputDocument.file_reference = new byte[0];
+        }
+        if (F02 != null) {
+            tL_account_saveMusic.flags |= 2;
+            TLRPC.TL_inputDocument tL_inputDocument2 = new TLRPC.TL_inputDocument();
+            tL_account_saveMusic.after_id = tL_inputDocument2;
+            tL_inputDocument2.id = F02.id;
+            tL_inputDocument2.access_hash = F02.access_hash;
+            byte[] bArr2 = F02.file_reference;
+            tL_inputDocument2.file_reference = bArr2;
+            if (bArr2 == null) {
+                tL_inputDocument2.file_reference = new byte[0];
+            }
+        }
+        tL_account_saveMusic.unsave = false;
+        ConnectionsManager.getInstance(this.a).sendRequest(tL_account_saveMusic, null);
+    }
+
+    public final t87 d(TLRPC.Document document) {
+        TLRPC.TL_message tL_message = new TLRPC.TL_message();
+        tL_message.id = mka.p();
+        int i = this.a;
+        zg7 s1 = zg7.s1(i);
+        long j = this.b;
+        tL_message.peer_id = s1.y1(j);
+        tL_message.from_id = zg7.s1(i).y1(j);
+        TLRPC.TL_messageMediaDocument tL_messageMediaDocument = new TLRPC.TL_messageMediaDocument();
+        tL_message.media = tL_messageMediaDocument;
+        tL_messageMediaDocument.document = document;
+        t87 t87Var = new t87(i, tL_message, false, false);
+        t87Var.K(true);
+        return t87Var;
+    }
+
+    public final void e() {
+        TLRPC.Document a = a();
+        int i = this.a;
+        zg7 s1 = zg7.s1(i);
+        long j = this.b;
+        TLRPC.UserFull Y1 = s1.Y1(j);
+        if (Y1 == null) {
+            return;
+        }
+        int i2 = Y1.flags2;
+        if (a == null) {
+            Y1.flags2 = i2 & (-2097153);
+            Y1.saved_music = null;
+        } else {
+            Y1.flags2 = i2 | TLObject.FLAG_21;
+            Y1.saved_music = a;
+        }
+        pj7.a0(i).l2(Y1, false);
+        ygc.h(i).u(true);
+        es7.f(i).k(es7.X3, Long.valueOf(j));
     }
 }

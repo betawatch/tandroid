@@ -1,49 +1,29 @@
 // default package
 
-/* compiled from: r8-map-id-f62e236920763c998eb624a0ee24bec0d616b5d14d253ce5ce80e1d3a8d76c43 */
-/* loaded from: classes.dex */
-public final class ml7 implements ej7 {
-    public final float a;
-    public final float b;
+/* compiled from: r8-map-id-a1fbd2bd6d1f506293aad2a8b3024b9d8b92e90e827b38a0958e3a1a37fff2c9 */
+/* loaded from: classes2.dex */
+public final class ml7 {
+    public float a;
+    public float b;
+    public float c;
+    public float d;
+    public float e;
+    public boolean f;
 
-    public ml7(float f, float f2) {
-        y1f.e("Invalid latitude or longitude", f >= -90.0f && f <= 90.0f && f2 >= -180.0f && f2 <= 180.0f);
+    public final void a(float f, float f2, float f3, float f4) {
         this.a = f;
-        this.b = f2;
+        this.d = f3;
+        this.b = f - Math.max(0.0f, Math.min(f2, Math.max(0.0f, f3 - f4)));
+        this.c = Math.max(f, f3);
+        this.f = this.b <= f4 + 0.5f;
+        this.e = 0.0f;
     }
 
-    @Override // ej7
-    public final jq4 a() {
-        return null;
-    }
-
-    @Override // ej7
-    public final byte[] c() {
-        return null;
-    }
-
-    public final boolean equals(Object obj) {
-        if (this == obj) {
-            return true;
+    public final float b() {
+        if (this.f) {
+            return this.c;
         }
-        if (obj != null && ml7.class == obj.getClass()) {
-            ml7 ml7Var = (ml7) obj;
-            if (this.a == ml7Var.a && this.b == ml7Var.b) {
-                return true;
-            }
-        }
-        return false;
-    }
-
-    public final int hashCode() {
-        return Float.valueOf(this.b).hashCode() + ((Float.valueOf(this.a).hashCode() + 527) * 31);
-    }
-
-    public final String toString() {
-        return "xyz: latitude=" + this.a + ", longitude=" + this.b;
-    }
-
-    @Override // ej7
-    public final void b(ow6 ow6Var) {
+        float f = this.b;
+        return ((this.c - f) * this.e) + f;
     }
 }

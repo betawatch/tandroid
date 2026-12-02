@@ -1,48 +1,77 @@
 // default package
 
-import android.view.animation.Animation;
-import android.view.animation.Transformation;
+import android.util.DisplayMetrics;
+import android.view.GestureDetector;
+import android.view.MotionEvent;
 
-/* compiled from: r8-map-id-f62e236920763c998eb624a0ee24bec0d616b5d14d253ce5ce80e1d3a8d76c43 */
+/* compiled from: r8-map-id-a1fbd2bd6d1f506293aad2a8b3024b9d8b92e90e827b38a0958e3a1a37fff2c9 */
 /* loaded from: classes2.dex */
-public final class bo4 extends Animation {
-    public final /* synthetic */ byte a;
-    public final /* synthetic */ float b;
-    public final /* synthetic */ float c;
-    public final /* synthetic */ int d;
-    public final /* synthetic */ io4 e;
+public final class bo4 extends GestureDetector.SimpleOnGestureListener {
+    public float a;
+    public float b;
+    public final /* synthetic */ eo4 c;
 
-    public /* synthetic */ bo4(io4 io4Var, float f, float f2, int i, byte b) {
-        this.a = b;
-        this.e = io4Var;
-        this.b = f;
-        this.c = f2;
-        this.d = i;
+    public bo4(eo4 eo4Var) {
+        this.c = eo4Var;
     }
 
-    @Override // android.view.animation.Animation
-    public final void applyTransformation(float f, Transformation transformation) {
-        byte b = this.a;
-        int i = this.d;
-        io4 io4Var = this.e;
-        float f2 = this.c;
-        float f3 = this.b;
-        switch (b) {
-            case 0:
-                float A = nf4.A(f2, f3, f, f3);
-                io4Var.getClass();
-                io4Var.i.setX(A + (io4Var.f.getWidth() - i));
-                float f4 = 1.0f - f;
-                io4Var.l.setAlpha(f4);
-                io4Var.j.setAlpha(f4);
-                break;
-            default:
-                float A2 = nf4.A(f2, f3, f, f3);
-                io4Var.getClass();
-                io4Var.i.setX(A2 + (io4Var.f.getWidth() - i));
-                io4Var.l.setAlpha(f);
-                io4Var.j.setAlpha(f);
-                break;
+    @Override // android.view.GestureDetector.SimpleOnGestureListener, android.view.GestureDetector.OnGestureListener
+    public final boolean onDown(MotionEvent motionEvent) {
+        return true;
+    }
+
+    @Override // android.view.GestureDetector.SimpleOnGestureListener, android.view.GestureDetector.OnGestureListener
+    public final boolean onFling(MotionEvent motionEvent, MotionEvent motionEvent2, float f, float f2) {
+        DisplayMetrics displayMetrics;
+        float f3;
+        eo4 eo4Var = this.c;
+        if (!eo4Var.f || eo4Var.n) {
+            return false;
         }
+        ova ovaVar = eo4Var.c.m;
+        if ((f / 7.0f) + ((float) ovaVar.i) >= eo4Var.getWidth() / 2.0f) {
+            displayMetrics = eo4Var.getResources().getDisplayMetrics();
+            f3 = 2.1474836E9f;
+        } else {
+            displayMetrics = eo4Var.getResources().getDisplayMetrics();
+            f3 = -2.1474836E9f;
+        }
+        ovaVar.i = eo4.a(displayMetrics, f3);
+        eo4Var.d.m.i = eo4.b(eo4Var.getResources().getDisplayMetrics(), (f2 / 10.0f) + ((float) eo4Var.d.m.i));
+        eo4Var.c.h();
+        eo4Var.d.h();
+        eo4Var.h = true;
+        return true;
+    }
+
+    @Override // android.view.GestureDetector.SimpleOnGestureListener, android.view.GestureDetector.OnGestureListener
+    public final boolean onScroll(MotionEvent motionEvent, MotionEvent motionEvent2, float f, float f2) {
+        eo4 eo4Var = this.c;
+        int i = eo4Var.G;
+        if (!eo4Var.n) {
+            ol.r(eo4Var.r);
+        }
+        if (!eo4Var.f && (Math.abs(f) >= i || Math.abs(f2) >= i)) {
+            this.a = (float) eo4Var.c.m.i;
+            this.b = (float) eo4Var.d.m.i;
+            eo4Var.f = true;
+        }
+        if (eo4Var.f && !eo4Var.n) {
+            eo4Var.c.m.i = (motionEvent2.getRawX() + this.a) - motionEvent.getRawX();
+            eo4Var.d.m.i = (motionEvent2.getRawY() + this.b) - motionEvent.getRawY();
+            eo4Var.c.h();
+            eo4Var.d.h();
+        }
+        return eo4Var.f;
+    }
+
+    @Override // android.view.GestureDetector.SimpleOnGestureListener, android.view.GestureDetector.OnGestureListener
+    public final boolean onSingleTapUp(MotionEvent motionEvent) {
+        eo4 eo4Var = this.c;
+        if (eo4Var.n || eo4Var.s) {
+            return false;
+        }
+        eo4Var.c(true);
+        return true;
     }
 }

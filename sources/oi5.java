@@ -1,119 +1,278 @@
 // default package
 
-import java.io.Serializable;
+import android.animation.ValueAnimator;
+import android.content.Context;
+import android.graphics.PorterDuff;
+import android.os.Bundle;
+import android.text.TextUtils;
+import android.view.View;
+import android.view.ViewPropertyAnimator;
+import android.widget.FrameLayout;
+import android.widget.TextView;
 import java.util.ArrayList;
+import org.telegram.messenger.beta.R;
+import org.telegram.ui.ActionBar.a;
+import org.telegram.ui.ActionBar.e;
 
-/* compiled from: r8-map-id-f62e236920763c998eb624a0ee24bec0d616b5d14d253ce5ce80e1d3a8d76c43 */
-/* loaded from: classes.dex */
-public final class oi5 extends y1 {
-    public final /* synthetic */ byte a;
-    public final sk0 b;
-    public final Serializable c;
+/* compiled from: r8-map-id-a1fbd2bd6d1f506293aad2a8b3024b9d8b92e90e827b38a0958e3a1a37fff2c9 */
+/* loaded from: classes2.dex */
+public final class oi5 extends e implements as7 {
+    public boolean E;
+    public float F;
+    public ValueAnimator G;
+    public final String a;
+    public final String b;
+    public final String c;
+    public final lbb d;
+    public b6 e;
+    public js1 f;
+    public FrameLayout h;
+    public li5 n;
+    public ch7 r;
+    public FrameLayout s;
+    public TextView w;
+    public float x;
+    public ValueAnimator y;
 
-    public oi5() {
-        this.a = (byte) 1;
-        this.b = new js5();
-        this.c = new ArrayList();
+    public oi5(String str, stb stbVar) {
+        super(null);
+        setResourceProvider(stbVar);
+        String str2 = "";
+        String trim = (str == null ? "" : str).trim();
+        if (!trim.startsWith("#") && !trim.startsWith("$")) {
+            trim = "#".concat(trim);
+        }
+        int indexOf = trim.indexOf("@");
+        if (indexOf > 0) {
+            String substring = trim.substring(0, indexOf);
+            this.b = substring;
+            this.c = trim.substring(indexOf + 1);
+            trim = substring;
+        } else {
+            this.b = trim;
+            this.c = null;
+        }
+        if (!TextUtils.isEmpty(this.c)) {
+            str2 = "@" + this.c;
+        }
+        this.a = trim.concat(str2);
+        this.d = new lbb(this.currentAccount, this.c, trim);
     }
 
-    @Override // y1
-    public final void a(CharSequence charSequence) {
-        switch (this.a) {
-            case 1:
-                ((ArrayList) this.c).add(charSequence);
-                break;
+    public final int Z() {
+        return a.getCurrentActionBarHeight() + (this.simpleActionBar.getOccupyStatusBar() ? ol.m : 0);
+    }
+
+    public final void a0(boolean z, boolean z2) {
+        iw1 iw1Var;
+        ru ruVar;
+        ValueAnimator valueAnimator = this.G;
+        if (valueAnimator != null) {
+            valueAnimator.cancel();
+        }
+        if (z2) {
+            if (this.E == z) {
+                return;
+            }
+            this.E = z;
+            this.h.setVisibility(0);
+            byte b = 1;
+            ValueAnimator ofFloat = ValueAnimator.ofFloat(this.F, z ? 1.0f : 0.0f);
+            this.G = ofFloat;
+            ofFloat.addUpdateListener(new mi5(this, b));
+            this.G.addListener(new ni5(this, z, b));
+            this.G.setDuration(320L);
+            this.G.setInterpolator(j63.h);
+            this.G.start();
+            return;
+        }
+        this.E = z;
+        this.F = z ? 1.0f : 0.0f;
+        this.n.setScaleX(z ? 1.0f : 0.95f);
+        this.n.setScaleY(z ? 1.0f : 0.95f);
+        this.h.setAlpha(z ? 1.0f : 0.0f);
+        this.h.setVisibility(z ? 0 : 8);
+        js1 js1Var = this.f;
+        if (js1Var == null || (iw1Var = js1Var.a) == null || (ruVar = iw1Var.a4) == null) {
+            return;
+        }
+        ruVar.setScaleX(ol.S1(1.0f, 0.95f, this.F));
+        this.f.a.a4.setScaleY(ol.S1(1.0f, 0.95f, this.F));
+    }
+
+    public final void b0(boolean z, boolean z2) {
+        this.r.animate().cancel();
+        ValueAnimator valueAnimator = this.y;
+        if (valueAnimator != null) {
+            valueAnimator.cancel();
+        }
+        ch7 ch7Var = this.r;
+        byte b = 0;
+        if (!z2) {
+            ch7Var.setVisibility(z ? 0 : 8);
+            this.r.setTranslationY(z ? 0.0f : -ol.M(48.0f));
+            this.e.setTranslationY(z ? ol.M(48.0f) : 0.0f);
+            this.e.setPadding(0, 0, 0, z ? ol.M(48.0f) : 0);
+            return;
+        }
+        ch7Var.setVisibility(0);
+        ViewPropertyAnimator duration = this.r.animate().translationY(z ? 0.0f : -ol.M(48.0f)).withEndAction(new xgc((byte) 22, this, z)).setDuration(320L);
+        j63 j63Var = j63.h;
+        duration.setInterpolator(j63Var).start();
+        ValueAnimator ofFloat = ValueAnimator.ofFloat(this.x, z ? 1.0f : 0.0f);
+        this.y = ofFloat;
+        ofFloat.addUpdateListener(new mi5(this, b));
+        this.y.addListener(new ni5(this, z, b));
+        this.y.setDuration(320L);
+        this.y.setInterpolator(j63Var);
+        this.y.start();
+    }
+
+    @Override // org.telegram.ui.ActionBar.e
+    public final View createView(Context context) {
+        this.simpleActionBar.setBackButtonImage(R.drawable.ic_ab_back);
+        bra braVar = this.simpleActionBar;
+        String str = this.a;
+        braVar.setTitle(str);
+        this.simpleActionBar.setActionBarMenuOnItemClick(new ep2(this, (byte) 27));
+        FrameLayout frameLayout = new FrameLayout(context);
+        this.fragmentView = frameLayout;
+        int i = xtb.d6;
+        vub.h(i, getResourceProvider(), frameLayout);
+        frameLayout.setClipChildren(false);
+        b6 b6Var = new b6(context, (byte) 17);
+        this.e = b6Var;
+        b6Var.setClipChildren(false);
+        frameLayout.addView(this.e, tye.e(-1, -1, es7.D1));
+        ol.w3(this.e, 0, Z(), 0, 0);
+        xi5.a(this.currentAccount).b(3).a();
+        Bundle bundle = new Bundle();
+        bundle.putInt("chatMode", 7);
+        bundle.putInt("searchType", 3);
+        bundle.putString("searchHashtag", str);
+        js1 js1Var = new js1(context, getParentLayout(), bundle, (byte) 1);
+        js1Var.h = false;
+        this.f = js1Var;
+        this.e.addView(js1Var, tye.e(-1, -1, es7.D1));
+        li5 li5Var = new li5(this, context, new moa(null), this, new ki5(), this.resourceProvider);
+        this.n = li5Var;
+        if (li5Var.getSearchOptionsItem() != null) {
+            vub.s(this.n.getSearchOptionsItem(), xtb.G6, this.resourceProvider, PorterDuff.Mode.SRC_IN);
+        }
+        this.n.setPinnedToTop(true);
+        this.n.u0.setTranslationY(0.0f);
+        if (this.n.getSearchOptionsItem() != null) {
+            this.n.getSearchOptionsItem().setTranslationY(0.0f);
+        }
+        li5 li5Var2 = this.n;
+        lbb lbbVar = this.d;
+        li5Var2.X1 = lbbVar;
+        dna dnaVar = li5Var2.f0;
+        dnaVar.s = lbbVar;
+        dnaVar.f();
+        roa roaVar = li5Var2.g0;
+        roaVar.s = lbbVar;
+        roaVar.f();
+        this.n.i1(0, ch0.g(ol.m) + ol.M(48.0f) + Z(), ol.M(8.0f), 0);
+        FrameLayout frameLayout2 = new FrameLayout(context);
+        this.h = frameLayout2;
+        frameLayout2.setClipChildren(false);
+        this.h.addView(this.n, tye.d(-1, -1.0f, es7.D1, 0.0f, 0.0f, 0.0f, 49.0f));
+        FrameLayout frameLayout3 = new FrameLayout(context);
+        this.s = frameLayout3;
+        vub.h(i, getResourceProvider(), frameLayout3);
+        TextView textView = new TextView(context);
+        this.w = textView;
+        textView.setTypeface(ol.o());
+        this.w.setTextSize(1, 15.0f);
+        vub.X(this.w, xtb.qf, getResourceProvider());
+        this.w.setText(pf6.G(lbbVar.J, "FoundStories", new Object[0]));
+        this.s.addView(this.w, tye.d(-1, -2.0f, 19, 18.0f, 0.0f, 18.0f, 0.0f));
+        View view = new View(context);
+        vub.h(xtb.d7, this.resourceProvider, view);
+        this.s.addView(view, tye.a(-1.0f, 1.0f / ol.p, 55));
+        this.h.addView(this.s, tye.e(-1, 49, 87));
+        this.e.addView(this.h, tye.e(-1, -1, es7.D1));
+        ch7 ch7Var = new ch7(context, this.resourceProvider);
+        this.r = ch7Var;
+        int themedColor = getThemedColor(i);
+        int i2 = xtb.i6;
+        eg0 g0 = xtb.g0(themedColor, getThemedColor(i2));
+        rub M = vub.M(i);
+        rub M2 = vub.M(i2);
+        stb resourceProvider = getResourceProvider();
+        ch7Var.setBackground(g0);
+        vub.j(ch7Var, g0, M, M2, resourceProvider);
+        this.r.setOnClickListener(new ne5(this, (byte) 8));
+        b0(this.r.a(lbbVar), false);
+        this.r.b(xi5.a(this.currentAccount).d.m, this.b, this.c);
+        frameLayout.addView(this.r, tye.e(-1, 48, 55));
+        ol.w3(this.r, 0, Z(), 0, 0);
+        ch0 baseSimpleGlass = getBaseSimpleGlass();
+        baseSimpleGlass.k(frameLayout, this.simpleActionBar, getResourceProvider());
+        baseSimpleGlass.o = new bh0(this, frameLayout, (byte) 5);
+        this.n.setPagesGlassEngine(this.glassEngine);
+        bra braVar2 = this.simpleActionBar;
+        braVar2.setBackground(baseSimpleGlass.b(braVar2));
+        a0(false, false);
+        return this.fragmentView;
+    }
+
+    @Override // as7
+    public final void didReceivedNotification(int i, int i2, Object... objArr) {
+        js1 js1Var;
+        if (i != es7.A5) {
+            if (i != es7.I0 || (js1Var = this.f) == null || js1Var.a == null || ((Integer) objArr[0]).intValue() != this.f.a.getClassGuid()) {
+                return;
+            }
+            int intValue = ((Integer) objArr[1]).intValue();
+            ch7 ch7Var = this.r;
+            if (ch7Var != null) {
+                ch7Var.b(intValue, this.b, this.c);
+                return;
+            }
+            return;
+        }
+        Object obj = objArr[0];
+        lbb lbbVar = this.d;
+        if (obj == lbbVar) {
+            ch7 ch7Var2 = this.r;
+            if (ch7Var2 != null) {
+                b0(ch7Var2.a(lbbVar), true);
+            }
+            TextView textView = this.w;
+            if (textView != null) {
+                textView.setText(pf6.G(lbbVar.J, "FoundStories", new Object[0]));
+            }
         }
     }
 
-    /* JADX WARN: Removed duplicated region for block: B:21:0x003f A[LOOP:2: B:19:0x003b->B:21:0x003f, LOOP_END] */
-    @Override // y1
-    /*
-        Code decompiled incorrectly, please refer to instructions dump.
-    */
-    public final void d() {
-        int i;
-        int i2;
-        switch (this.a) {
-            case 1:
-                ArrayList arrayList = (ArrayList) this.c;
-                int size = arrayList.size();
-                do {
-                    size--;
-                    if (size >= 0) {
-                        CharSequence charSequence = (CharSequence) arrayList.get(size);
-                        int length = charSequence.length();
-                        i2 = 0;
-                        while (true) {
-                            if (i2 < length) {
-                                char charAt = charSequence.charAt(i2);
-                                if (charAt != ' ') {
-                                    switch (charAt) {
-                                    }
-                                }
-                                i2++;
-                            } else {
-                                i2 = -1;
-                            }
-                        }
-                    }
-                    StringBuilder sb = new StringBuilder();
-                    for (i = 0; i < size + 1; i++) {
-                        sb.append((CharSequence) arrayList.get(i));
-                        sb.append('\n');
-                    }
-                    ((js5) this.b).g = sb.toString();
-                    break;
-                } while (i2 == -1);
-                StringBuilder sb2 = new StringBuilder();
-                while (i < size + 1) {
-                }
-                ((js5) this.b).g = sb2.toString();
-                break;
-        }
+    @Override // org.telegram.ui.ActionBar.e
+    public final boolean isLightStatusBar() {
+        return lo2.h(xtb.w0(null, xtb.d6, true)) > 0.699999988079071d;
     }
 
-    @Override // y1
-    public final sk0 e() {
-        byte b = this.a;
-        sk0 sk0Var = this.b;
-        switch (b) {
-            case 0:
-                return (ni5) sk0Var;
-            default:
-                return (js5) sk0Var;
-        }
+    @Override // org.telegram.ui.ActionBar.e
+    public final boolean onFragmentCreate() {
+        ArrayList arrayList = getMessagesController().O1().I;
+        lbb lbbVar = this.d;
+        arrayList.add(lbbVar);
+        es7.f(this.currentAccount).b(this, es7.A5);
+        es7.f(this.currentAccount).b(this, es7.I0);
+        lbbVar.p(18, true);
+        return super.onFragmentCreate();
     }
 
-    @Override // y1
-    public final void g(ss5 ss5Var) {
-        switch (this.a) {
-            case 0:
-                ss5Var.a((String) this.c, (ni5) this.b);
-                break;
-        }
+    @Override // org.telegram.ui.ActionBar.e
+    public final void onFragmentDestroy() {
+        getMessagesController().O1().I.remove(this.d);
+        es7.f(this.currentAccount).n(this, es7.A5);
+        es7.f(this.currentAccount).n(this, es7.I0);
+        super.onFragmentDestroy();
     }
 
-    @Override // y1
-    public final tl2 h(tq3 tq3Var) {
-        switch (this.a) {
-            case 0:
-                return null;
-            default:
-                if (tq3Var.g >= 4) {
-                    return new tl2(-1, tq3Var.c + 4, false);
-                }
-                if (tq3Var.h) {
-                    return tl2.a(tq3Var.e);
-                }
-                return null;
-        }
-    }
-
-    public oi5(int i, String str) {
-        this.a = (byte) 0;
-        ni5 ni5Var = new ni5();
-        this.b = ni5Var;
-        ni5Var.g = i;
-        this.c = str;
+    @Override // org.telegram.ui.ActionBar.e
+    public final boolean useSimpleActionBar() {
+        return true;
     }
 }

@@ -1,46 +1,24 @@
 // default package
 
-/* compiled from: r8-map-id-f62e236920763c998eb624a0ee24bec0d616b5d14d253ce5ce80e1d3a8d76c43 */
+/* compiled from: r8-map-id-a1fbd2bd6d1f506293aad2a8b3024b9d8b92e90e827b38a0958e3a1a37fff2c9 */
 /* loaded from: classes.dex */
-public final class l80 {
-    public String a;
-    public String b;
-    public int c;
-    public String d;
-    public String e;
-    public String f;
-    public String g;
-    public String h;
-    public String i;
-    public x80 j;
-    public s80 k;
-    public p80 l;
-    public byte m;
+public final class l80 implements xv7 {
+    public static final l80 a = new l80();
+    public static final ld4 b = ld4.c("rolloutId");
+    public static final ld4 c = ld4.c("parameterKey");
+    public static final ld4 d = ld4.c("parameterValue");
+    public static final ld4 e = ld4.c("variantId");
+    public static final ld4 f = ld4.c("templateVersion");
 
-    public final m80 a() {
-        if (this.m == 1 && this.a != null && this.b != null && this.d != null && this.h != null && this.i != null) {
-            return new m80(this.a, this.b, this.c, this.d, this.e, this.f, this.g, this.h, this.i, this.j, this.k, this.l);
-        }
-        StringBuilder sb = new StringBuilder();
-        if (this.a == null) {
-            sb.append(" sdkVersion");
-        }
-        if (this.b == null) {
-            sb.append(" gmpAppId");
-        }
-        if ((this.m & 1) == 0) {
-            sb.append(" platform");
-        }
-        if (this.d == null) {
-            sb.append(" installationUuid");
-        }
-        if (this.h == null) {
-            sb.append(" buildVersion");
-        }
-        if (this.i == null) {
-            sb.append(" displayVersion");
-        }
-        rmb.g(et2.n("Missing required properties:", sb));
-        return null;
+    @Override // o54
+    public final void a(Object obj, Object obj2) {
+        ks9 ks9Var = (ks9) obj;
+        yv7 yv7Var = (yv7) obj2;
+        yv7Var.a(b, ((hb0) ks9Var).b);
+        hb0 hb0Var = (hb0) ks9Var;
+        yv7Var.a(c, hb0Var.c);
+        yv7Var.a(d, hb0Var.d);
+        yv7Var.a(e, hb0Var.e);
+        yv7Var.g(f, hb0Var.f);
     }
 }

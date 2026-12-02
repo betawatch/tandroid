@@ -1,142 +1,134 @@
 // default package
 
-import android.text.TextUtils;
-import java.util.ArrayList;
-import org.telegram.tgnet.TLRPC;
+import android.animation.Animator;
+import android.animation.AnimatorListenerAdapter;
+import android.animation.AnimatorSet;
+import android.graphics.ColorFilter;
+import android.graphics.PorterDuff;
+import android.graphics.drawable.Drawable;
+import android.widget.ImageView;
+import org.telegram.ui.ActionBar.e;
 import org.telegram.ui.PhotoViewer;
 
-/* compiled from: r8-map-id-f62e236920763c998eb624a0ee24bec0d616b5d14d253ce5ce80e1d3a8d76c43 */
+/* compiled from: r8-map-id-a1fbd2bd6d1f506293aad2a8b3024b9d8b92e90e827b38a0958e3a1a37fff2c9 */
 /* loaded from: classes2.dex */
-public final class zg8 extends lh8 {
-    public final lq5 a;
-    public final /* synthetic */ rh8 b;
-    public final /* synthetic */ z77 c;
-    public final /* synthetic */ rr6 d;
-    public final /* synthetic */ boolean e;
-    public final /* synthetic */ boolean f;
-    public final /* synthetic */ PhotoViewer g;
+public final class zg8 extends AnimatorListenerAdapter {
+    public final /* synthetic */ byte a;
+    public final /* synthetic */ PhotoViewer b;
 
-    public zg8(PhotoViewer photoViewer, rh8 rh8Var, z77 z77Var, rr6 rr6Var, boolean z, boolean z2) {
-        this.g = photoViewer;
-        this.b = rh8Var;
-        this.c = z77Var;
-        this.d = rr6Var;
-        this.e = z;
-        this.f = z2;
-        this.a = photoViewer.B4.p();
+    public /* synthetic */ zg8(PhotoViewer photoViewer, byte b) {
+        this.a = b;
+        this.b = photoViewer;
     }
 
-    @Override // lh8, rh8
-    public final void L(int i, vjc vjcVar, boolean z, int i2, int i3, boolean z2) {
-        e0(vjcVar, z, i2, false, z2);
-    }
-
-    @Override // lh8, rh8
-    public final sh8 M(z77 z77Var, TLRPC.FileLocation fileLocation, int i, boolean z, boolean z2) {
-        rh8 rh8Var = this.b;
-        if (rh8Var != null) {
-            return rh8Var.M(this.c, null, 0, z, false);
-        }
-        return null;
-    }
-
-    @Override // lh8, rh8
-    public final z77 V() {
-        return this.c;
-    }
-
-    @Override // lh8, rh8
-    public final void c(vjc vjcVar) {
-        rr6 rr6Var = this.d;
-        if (rr6Var.w || rr6Var.v || rr6Var.u || vjcVar != null || !TextUtils.isEmpty(rr6Var.a)) {
-            e0(vjcVar, false, 0, true, false);
-        }
-    }
-
-    public final void e0(vjc vjcVar, boolean z, int i, boolean z2, boolean z3) {
-        PhotoViewer photoViewer = this.g;
-        if (photoViewer.k4 != null) {
-            dv1 dv1Var = null;
-            z77 z77Var = this.c;
-            z77 z77Var2 = z2 ? z77Var : null;
-            rr6 rr6Var = this.d;
-            if (z77Var2 != null && !TextUtils.isEmpty(rr6Var.a)) {
-                z77Var2.y1 = rr6Var.a;
-                z77Var2.z1 = rr6Var.n;
-            }
-            if (z2 || z77Var == null) {
-                ov1 ov1Var = photoViewer.k4;
-                z77Var = ov1Var.F5;
-                dv1Var = ov1Var.D5;
-            }
-            dv1 dv1Var2 = dv1Var;
-            z77 z77Var3 = z77Var;
-            if (!rr6Var.b) {
-                z77 z77Var4 = z77Var2;
-                if (rr6Var.h != null) {
-                    k5 accountInstance = photoViewer.k4.getAccountInstance();
-                    String str = rr6Var.h;
-                    String str2 = rr6Var.c;
-                    long a = photoViewer.k4.a();
-                    ov1 ov1Var2 = photoViewer.k4;
-                    oca.Y(accountInstance, str, str2, null, a, z77Var3, ov1Var2.m4, dv1Var2, rr6Var.n, rr6Var.r, null, rr6Var.x, z77Var4, vjcVar, z, i, z3, rr6Var.a, ov1Var2.X6(), 0L, 0L, photoViewer.k4.j7(), photoViewer.k4.y5);
-                    return;
+    @Override // android.animation.AnimatorListenerAdapter, android.animation.Animator.AnimatorListener
+    public final void onAnimationEnd(Animator animator) {
+        w22 w22Var;
+        byte b = this.a;
+        PhotoViewer photoViewer = this.b;
+        switch (b) {
+            case 0:
+                photoViewer.o6 = null;
+                kd8 kd8Var = photoViewer.D1;
+                if (kd8Var != null) {
+                    boolean j = kd8Var.b.j();
+                    ImageView imageView = photoViewer.b1;
+                    if (j) {
+                        vub.s(imageView, xtb.qg, photoViewer.w2, PorterDuff.Mode.MULTIPLY);
+                    } else {
+                        imageView.setColorFilter((ColorFilter) null);
+                    }
+                    photoViewer.f6 = 0.0f;
+                    photoViewer.f0.invalidate();
+                    break;
                 }
-                if (rr6Var.I != null) {
-                    k5 accountInstance2 = photoViewer.k4.getAccountInstance();
-                    String str3 = rr6Var.I;
-                    String str4 = rr6Var.c;
-                    long a2 = photoViewer.k4.a();
-                    ov1 ov1Var3 = photoViewer.k4;
-                    oca.Y(accountInstance2, str3, str4, null, a2, z77Var3, ov1Var3.m4, dv1Var2, rr6Var.n, rr6Var.r, null, rr6Var.x, z77Var4, vjcVar, z, i, z3, rr6Var.a, ov1Var3.X6(), 0L, 0L, photoViewer.k4.j7(), photoViewer.k4.y5);
-                    return;
+                break;
+            case 1:
+                photoViewer.t3 = null;
+                break;
+            case 2:
+                Drawable[] drawableArr = PhotoViewer.e9;
+                photoViewer.q2();
+                break;
+            case 3:
+                photoViewer.M1.q0(false);
+                kh8 kh8Var = photoViewer.M1;
+                kh8Var.o1.setTypeface(ac8.e(kh8Var.J1).j);
+                kh8Var.T0.setVisibility(0);
+                kh8Var.Q0.setVisibility(0);
+                kh8Var.R0.setVisibility(0);
+                p28 p28Var = photoViewer.x4;
+                p28Var.f = true;
+                int childCount = p28Var.getChildCount();
+                for (int i = 0; i < childCount; i++) {
+                    p28Var.getChildAt(i).setVisibility(4);
                 }
-                return;
-            }
-            ov1 ov1Var4 = photoViewer.k4;
-            if (vjcVar != null) {
-                k5 accountInstance3 = ov1Var4.getAccountInstance();
-                String str5 = rr6Var.I;
-                long a3 = photoViewer.k4.a();
-                ov1 ov1Var5 = photoViewer.k4;
-                z77 z77Var5 = ov1Var5.m4;
-                ArrayList arrayList = rr6Var.n;
-                z77 z77Var6 = z77Var2;
-                int i2 = rr6Var.x;
-                boolean z4 = rr6Var.M;
-                oca.a0(i2, i, a3, 0L, 0L, photoViewer.k4.j7(), accountInstance3, dv1Var2, z77Var3, z77Var5, z77Var6, photoViewer.k4.y5, ov1Var5.X6(), vjcVar, rr6Var.a, str5, null, arrayList, null, null, z, z3, z4);
-                return;
-            }
-            z77 z77Var7 = z77Var2;
-            k5 accountInstance4 = ov1Var4.getAccountInstance();
-            String str6 = rr6Var.I;
-            long a4 = photoViewer.k4.a();
-            ov1 ov1Var6 = photoViewer.k4;
-            z77 z77Var8 = ov1Var6.m4;
-            ArrayList arrayList2 = rr6Var.n;
-            int i3 = rr6Var.x;
-            boolean z5 = rr6Var.M;
-            oca.a0(i3, i, a4, 0L, 0L, photoViewer.k4.j7(), accountInstance4, dv1Var2, z77Var3, z77Var8, z77Var7, photoViewer.k4.y5, ov1Var6.X6(), null, rr6Var.a, str6, null, arrayList2, null, null, z, z3, z5);
+                photoViewer.o6 = null;
+                photoViewer.t4 = (byte) 3;
+                photoViewer.d0().M.b(photoViewer.t4 != 0);
+                n16 n16Var = photoViewer.L1;
+                if (n16Var != null) {
+                    n16Var.b(photoViewer.t4 != 3);
+                }
+                photoViewer.n6 = -1;
+                float z1 = photoViewer.z1(false);
+                photoViewer.Z5 = z1;
+                photoViewer.d6 = z1;
+                photoViewer.b6 = 0.0f;
+                photoViewer.c6 = 0.0f;
+                photoViewer.I2(z1);
+                photoViewer.u2 = true;
+                photoViewer.f0.invalidate();
+                hi8 hi8Var = photoViewer.d;
+                if (hi8Var == null || !hi8Var.P()) {
+                    photoViewer.W0();
+                    break;
+                }
+                break;
+            case 4:
+                AnimatorSet animatorSet = photoViewer.C1;
+                if (animatorSet != null && animatorSet.equals(animator)) {
+                    photoViewer.p1.setVisibility(8);
+                    photoViewer.C1 = null;
+                    break;
+                }
+                break;
+            case 5:
+                ol.d3(new v58(this, (byte) 21));
+                break;
+            case 6:
+                photoViewer.l6 = 1.0f;
+                Runnable runnable = photoViewer.o4;
+                if (runnable != null) {
+                    bw1 bw1Var = photoViewer.k4;
+                    if (bw1Var == null && (w22Var = photoViewer.b2) != null) {
+                        e eVar = w22Var.k1;
+                        if (eVar instanceof bw1) {
+                            bw1Var = (bw1) eVar;
+                        }
+                    }
+                    if (bw1Var != null) {
+                        d78 d78Var = new d78(this, runnable, (byte) 18);
+                        bw1Var.z6(d78Var);
+                        ol.e3(d78Var, 1000L);
+                        break;
+                    } else {
+                        runnable.run();
+                        photoViewer.o4 = null;
+                        break;
+                    }
+                }
+                break;
+            case 7:
+                photoViewer.o6 = null;
+                photoViewer.f0.invalidate();
+                break;
+            case 8:
+                photoViewer.y3[0].setTag(null);
+                break;
+            default:
+                photoViewer.y3[0].setTag(null);
+                break;
         }
-    }
-
-    @Override // lh8, rh8
-    public final boolean h() {
-        return false;
-    }
-
-    @Override // lh8, rh8
-    public final lq5 k(int i) {
-        return this.a;
-    }
-
-    @Override // lh8, rh8
-    public final boolean o() {
-        return this.b != null && this.e;
-    }
-
-    @Override // lh8, rh8
-    public final boolean q() {
-        return this.b != null && this.f;
     }
 }

@@ -1,959 +1,132 @@
 // default package
 
+import android.app.Person;
+import android.content.ComponentName;
 import android.content.Context;
-import android.graphics.Canvas;
-import android.graphics.RectF;
-import android.os.SystemClock;
-import android.util.Log;
-import android.view.MotionEvent;
-import android.view.View;
-import android.view.ViewGroup;
-import android.widget.FrameLayout;
-import androidx.recyclerview.widget.RecyclerView;
+import android.content.Intent;
+import android.content.pm.ShortcutInfo;
+import android.os.Build;
+import android.os.PersistableBundle;
+import android.text.TextUtils;
+import androidx.core.graphics.drawable.IconCompat;
+import java.util.ArrayList;
+import java.util.Iterator;
+import java.util.List;
+import java.util.Set;
 
-/* compiled from: r8-map-id-f62e236920763c998eb624a0ee24bec0d616b5d14d253ce5ce80e1d3a8d76c43 */
-/* loaded from: classes2.dex */
-public class xpa extends FrameLayout implements oo7 {
-    public final yb9 E;
-    public ub9 F;
-    public RecyclerView G;
-    public RecyclerView H;
-    public boc I;
-    public View J;
-    public View K;
-    public View L;
-    public View M;
-    public upa N;
-    public tpa O;
-    public vpa P;
-    public View Q;
-    public int R;
-    public int S;
-    public int T;
-    public int U;
-    public float V;
-    public float W;
-    public boolean a;
-    public float a0;
-    public int b;
-    public float b0;
-    public int c;
-    public float c0;
-    public long d;
-    public boolean d0;
-    public long e;
-    public boolean e0;
-    public long f;
-    public boolean f0;
-    public boolean g0;
-    public long h;
-    public boolean h0;
-    public boolean i0;
-    public final bc9 j0;
-    public final wt7 k0;
-    public final rs1 l0;
-    public int n;
-    public int r;
-    public final RectF s;
-    public final f56 w;
-    public final e59 x;
-    public final int[] y;
+/* compiled from: r8-map-id-a1fbd2bd6d1f506293aad2a8b3024b9d8b92e90e827b38a0958e3a1a37fff2c9 */
+/* loaded from: classes.dex */
+public final class xpa {
+    public Context a;
+    public String b;
+    public Intent[] c;
+    public ComponentName d;
+    public CharSequence e;
+    public CharSequence f;
+    public CharSequence g;
+    public IconCompat h;
+    public bc8[] i;
+    public Set j;
+    public ai6 k;
+    public boolean l;
+    public int m;
+    public PersistableBundle n;
 
-    public xpa(Context context) {
-        super(context);
-        this.s = new RectF();
-        this.x = new e59((byte) 3);
-        this.y = new int[2];
-        this.E = new yb9();
-        this.j0 = new bc9((Object) this, (byte) 12);
-        this.k0 = new wt7(this, (byte) 24);
-        this.l0 = new rs1(this, (byte) 6);
-        setClipChildren(false);
-        setClipToPadding(false);
-        f56 f56Var = new f56(this, context);
-        this.w = f56Var;
-        addView(f56Var, new FrameLayout.LayoutParams(-1, -1));
+    public static ArrayList a(Context context, List list) {
+        ArrayList arrayList = new ArrayList(list.size());
+        Iterator it = list.iterator();
+        while (it.hasNext()) {
+            arrayList.add(new wpa(context, (ShortcutInfo) it.next()).a());
+        }
+        return arrayList;
     }
 
-    public static String h(View view) {
-        if (view == null) {
-            return "null";
-        }
-        String str = view.getClass().getSimpleName() + "@" + Integer.toHexString(System.identityHashCode(view)) + "(x=" + view.getTranslationX() + ",y=" + view.getTranslationY() + ",w=" + view.getWidth() + ",visibility=" + view.getVisibility() + ",attached=" + view.isAttachedToWindow() + ",top=" + view.getTop() + ",height=" + view.getHeight() + ",layoutRequested=" + view.isLayoutRequested();
-        if (view instanceof RecyclerView) {
-            RecyclerView recyclerView = (RecyclerView) view;
-            StringBuilder l = m00.l(str, ",scrollState=");
-            l.append(recyclerView.getScrollState());
-            l.append(",up=");
-            l.append(recyclerView.canScrollVertically(-1));
-            l.append(",down=");
-            l.append(recyclerView.canScrollVertically(1));
-            l.append(",layout=");
-            l.append(recyclerView.e0());
-            l.append(",pendingUpdates=");
-            l.append(recyclerView.b0());
-            l.append(",animating=");
-            l.append(recyclerView.d0());
-            l.append(",paddingTop=");
-            l.append(recyclerView.getPaddingTop());
-            l.append(",count=");
-            l.append(recyclerView.getAdapter() == null ? 0 : recyclerView.getAdapter().b());
-            str = l.toString();
-        }
-        return str.concat(")");
+    public final Intent b() {
+        return this.c[r1.length - 1];
     }
 
-    public static float j(RecyclerView recyclerView) {
-        kc9 layoutManager = recyclerView.getLayoutManager();
-        if (layoutManager == null || !recyclerView.canScrollVertically(-1)) {
-            return 0.0f;
+    public final ShortcutInfo c() {
+        ShortcutInfo.Builder intents = new ShortcutInfo.Builder(this.a, this.b).setShortLabel(this.e).setIntents(this.c);
+        IconCompat iconCompat = this.h;
+        if (iconCompat != null) {
+            intents.setIcon(jwe.a(iconCompat, this.a));
         }
-        if (layoutManager.m(0) == null) {
-            return Float.POSITIVE_INFINITY;
+        if (!TextUtils.isEmpty(this.f)) {
+            intents.setLongLabel(this.f);
         }
-        return Math.max(0.0f, (recyclerView.getPaddingTop() - kc9.y(r0)) + ((ViewGroup.MarginLayoutParams) ((lc9) r0.getLayoutParams())).topMargin);
-    }
-
-    private void setBleed(RecyclerView recyclerView) {
-        ViewGroup.LayoutParams layoutParams = recyclerView.getLayoutParams();
-        if (layoutParams instanceof ViewGroup.MarginLayoutParams) {
-            ViewGroup.MarginLayoutParams marginLayoutParams = (ViewGroup.MarginLayoutParams) layoutParams;
-            int i = marginLayoutParams.topMargin;
-            int i2 = this.T;
-            if (i == (-i2) && marginLayoutParams.bottomMargin == (-this.U)) {
-                return;
+        if (!TextUtils.isEmpty(this.g)) {
+            intents.setDisabledMessage(this.g);
+        }
+        ComponentName componentName = this.d;
+        if (componentName != null) {
+            intents.setActivity(componentName);
+        }
+        Set<String> set = this.j;
+        if (set != null) {
+            intents.setCategories(set);
+        }
+        intents.setRank(this.m);
+        PersistableBundle persistableBundle = this.n;
+        if (persistableBundle != null) {
+            intents.setExtras(persistableBundle);
+        }
+        int i = 0;
+        if (Build.VERSION.SDK_INT >= 29) {
+            bc8[] bc8VarArr = this.i;
+            if (bc8VarArr != null && bc8VarArr.length > 0) {
+                int length = bc8VarArr.length;
+                Person[] personArr = new Person[length];
+                while (i < length) {
+                    bc8 bc8Var = this.i[i];
+                    bc8Var.getClass();
+                    personArr[i] = so.G(bc8Var);
+                    i++;
+                }
+                intents.setPersons(personArr);
             }
-            marginLayoutParams.topMargin = -i2;
-            marginLayoutParams.bottomMargin = -this.U;
-            recyclerView.setLayoutParams(marginLayoutParams);
-        }
-    }
-
-    private void setTabsPinned(boolean z) {
-        if (this.f0 == z) {
-            return;
-        }
-        this.f0 = z;
-        f(z ? "TABS_PINNED" : "TABS_UNPINNED", this.F, 0, 0, true);
-        this.N.s(z);
-    }
-
-    public static void w(RecyclerView recyclerView, int i, int i2) {
-        int i3;
-        if (recyclerView.getPaddingTop() == i && recyclerView.getPaddingBottom() == i2) {
-            return;
-        }
-        kc9 layoutManager = recyclerView.getLayoutManager();
-        int i4 = 0;
-        View q = (layoutManager == null || layoutManager.r() == 0) ? null : layoutManager.q(0);
-        if (q == null) {
-            i3 = -1;
+            ai6 ai6Var = this.k;
+            if (ai6Var != null) {
+                intents.setLocusId(ai6Var.b);
+            }
+            intents.setLongLived(this.l);
         } else {
-            layoutManager.getClass();
-            int b = ((lc9) q.getLayoutParams()).b();
-            int y = (kc9.y(q) - recyclerView.getPaddingTop()) - ((ViewGroup.MarginLayoutParams) ((lc9) q.getLayoutParams())).topMargin;
-            i3 = b;
-            i4 = y;
-        }
-        recyclerView.setPadding(recyclerView.getPaddingLeft(), i, recyclerView.getPaddingRight(), i2);
-        if (i3 == -1 || !(layoutManager instanceof a86)) {
-            return;
-        }
-        ((a86) layoutManager).g1(i3, i4);
-    }
-
-    public final void A(int i, int i2) {
-        this.T = Math.max(0, i);
-        this.U = Math.max(0, i2);
-        requestLayout();
-        C();
-    }
-
-    public final void B() {
-        f("STOP_SCROLLING", null, 0, 0, true);
-        ub9 ub9Var = this.F;
-        if (ub9Var != null) {
-            ub9Var.G0();
-        }
-        boc bocVar = this.I;
-        if (bocVar == null || this.P == null) {
-            return;
-        }
-        for (View view : bocVar.getViewPages()) {
-            if (view != null) {
-                this.P.i(view).G0();
+            PersistableBundle persistableBundle2 = this.n;
+            if (persistableBundle2 == null) {
+                persistableBundle2 = new PersistableBundle();
+                this.n = persistableBundle2;
             }
-        }
-    }
-
-    public final void C() {
-        yb9 yb9Var = this.E;
-        if (this.d0 || this.N == null) {
-            return;
-        }
-        this.d0 = true;
-        try {
-            float f = this.b0;
-            D();
-            ub9 ub9Var = this.F;
-            if (ub9Var != null && !this.i0) {
-                setBleed(ub9Var);
-                ub9 ub9Var2 = this.F;
-                int i = this.T;
-                this.N.getClass();
-                w(ub9Var2, i, this.U);
-            }
-            boc bocVar = this.I;
-            if (bocVar != null && this.P != null && this.K != null) {
-                for (View view : bocVar.getViewPages()) {
-                    if (view != null && view.getParent() == this.I) {
-                        b(this.P.i(view));
-                    }
-                }
-                t();
-                float p = p();
-                boolean isInfinite = Float.isInfinite(p);
-                f56 f56Var = this.w;
-                if (isInfinite) {
-                    this.b0 = Float.POSITIVE_INFINITY;
-                    this.J.setVisibility(4);
-                    this.K.setVisibility(4);
-                    ub9 ub9Var3 = this.F;
-                    if (ub9Var3 != null) {
-                        ub9Var3.setTranslationY(0.0f);
-                    }
-                    setTabsPinned(false);
-                    if (f != this.b0) {
-                        f56Var.invalidate();
-                    }
-                } else {
-                    float f2 = this.V;
-                    if (p > f2 + 0.5f) {
-                        f2 = p;
-                    }
-                    this.a0 = f2;
-                    this.J.setVisibility(0);
-                    this.K.setVisibility(0);
-                    if (this.e0) {
-                        this.b0 = yb9Var.b();
-                        this.c0 = Math.max(yb9Var.d, yb9Var.b());
-                        x(this.L, Math.max(0.0f, yb9Var.a - yb9Var.d) + (yb9Var.f ? 0.0f : yb9Var.b() - yb9Var.b));
-                        x(this.M, Math.max(yb9Var.d, yb9Var.b()) - yb9Var.d);
-                    } else {
-                        RecyclerView recyclerView = this.G;
-                        float max = this.a0 - Math.max(0.0f, Math.min(recyclerView == null ? 0.0f : this.P.b(recyclerView), Math.max(0.0f, this.V - this.W)));
-                        this.b0 = max;
-                        this.c0 = Math.max(this.V, max);
-                        x(this.I.getCurrentView(), Math.max(0.0f, this.a0 - this.V));
-                    }
-                    this.F.setTranslationY(this.b0 - p);
-                    this.K.setTranslationY(this.c0 - r0.getTop());
-                    setTabsPinned(this.c0 <= this.V + 0.5f);
-                    this.N.getClass();
-                    if (f != this.b0) {
-                        f56Var.invalidate();
-                    }
+            bc8[] bc8VarArr2 = this.i;
+            if (bc8VarArr2 != null && bc8VarArr2.length > 0) {
+                persistableBundle2.putInt("extraPersonCount", bc8VarArr2.length);
+                while (i < this.i.length) {
+                    PersistableBundle persistableBundle3 = this.n;
+                    StringBuilder sb = new StringBuilder("extraPerson_");
+                    int i2 = i + 1;
+                    sb.append(i2);
+                    String sb2 = sb.toString();
+                    bc8 bc8Var2 = this.i[i];
+                    bc8Var2.getClass();
+                    PersistableBundle persistableBundle4 = new PersistableBundle();
+                    CharSequence charSequence = bc8Var2.a;
+                    persistableBundle4.putString("name", charSequence != null ? charSequence.toString() : null);
+                    persistableBundle4.putString("uri", bc8Var2.c);
+                    persistableBundle4.putString("key", bc8Var2.d);
+                    persistableBundle4.putBoolean("isBot", bc8Var2.e);
+                    persistableBundle4.putBoolean("isImportant", bc8Var2.f);
+                    persistableBundle3.putPersistableBundle(sb2, persistableBundle4);
+                    i = i2;
                 }
             }
-        } finally {
-            this.d0 = false;
-        }
-    }
-
-    public final void D() {
-        upa upaVar = this.N;
-        if (upaVar == null) {
-            return;
-        }
-        float c0 = upaVar.c0();
-        this.N.getClass();
-        if (Float.isNaN(c0) || Float.isInfinite(c0) || c0 < 0.0f) {
-            te6.i("Require finite 0 <= commonHiddenTop <= tabsPinnedTop");
-            return;
-        }
-        if (this.g0 && (c0 != this.V || 0.0f != this.W)) {
-            float p = p();
-            if (!Float.isInfinite(p)) {
-                float f = this.V;
-                boolean z = p <= 0.5f + f || p < c0;
-                if (z && c0 != f) {
-                    this.h0 = true;
-                }
-                if (this.e0) {
-                    yb9 yb9Var = this.E;
-                    float f2 = yb9Var.e;
-                    if (z) {
-                        p = c0;
-                    }
-                    vpa vpaVar = this.P;
-                    yb9Var.a(p, vpaVar.b(vpaVar.i(this.L)), c0, 0.0f);
-                    yb9Var.e = Math.max(0.0f, Math.min(1.0f, f2));
-                    this.w.invalidate();
-                }
+            ai6 ai6Var2 = this.k;
+            if (ai6Var2 != null) {
+                this.n.putString("extraLocusId", ai6Var2.a);
             }
+            this.n.putBoolean("extraLongLived", this.l);
+            intents.setExtras(this.n);
         }
-        this.V = c0;
-        this.W = 0.0f;
-        this.g0 = true;
-    }
-
-    public final void a() {
-        tpa tpaVar;
-        f("ALIGN_BOUNDARY", this.F, 0, 0, true);
-        if (this.F == null || (tpaVar = this.O) == null || this.N == null) {
-            return;
+        if (Build.VERSION.SDK_INT >= 33) {
+            t4.k(intents);
         }
-        int c = tpaVar.c();
-        kc9 layoutManager = this.F.getLayoutManager();
-        if (c == -1 || !(layoutManager instanceof a86)) {
-            return;
-        }
-        D();
-        ((a86) layoutManager).g1(c, (Math.round(this.V) - this.F.getTop()) - this.F.getPaddingTop());
-        this.h0 = true;
-        requestLayout();
-    }
-
-    public final void b(RecyclerView recyclerView) {
-        int height;
-        if (this.N == null || recyclerView == null) {
-            return;
-        }
-        D();
-        View view = this.K;
-        if (view == null) {
-            height = 0;
-        } else {
-            int height2 = view.getHeight();
-            View view2 = this.K;
-            height = height2 > 0 ? view2.getHeight() : view2.getLayoutParams().height;
-        }
-        setBleed(recyclerView);
-        w(recyclerView, Math.max(0, height) + Math.round(this.V) + this.T, this.N.h0() + this.U);
-        if (recyclerView.isNestedScrollingEnabled()) {
-            return;
-        }
-        recyclerView.setNestedScrollingEnabled(true);
-    }
-
-    public final boolean c() {
-        boc bocVar = this.I;
-        return (bocVar == null || bocVar.getCurrentView() == null || Float.isInfinite(p()) || this.c0 >= ((float) getHeight())) ? false : true;
-    }
-
-    /* JADX WARN: Code restructure failed: missing block: B:32:0x0059, code lost:
-    
-        if (r5.E.f == false) goto L29;
-     */
-    /*
-        Code decompiled incorrectly, please refer to instructions dump.
-    */
-    public final void d(Canvas canvas, RectF rectF, wpa wpaVar) {
-        if (this.I != null && this.P != null && this.J.getVisibility() == 0 && this.I.getVisibility() == 0) {
-            for (View view : this.I.getViewPages()) {
-                if (view != null && view.getParent() == this.I && view.getVisibility() == 0) {
-                    wpaVar.a(canvas, rectF, this.P.i(view));
-                }
-            }
-        }
-        ub9 ub9Var = this.F;
-        if (ub9Var == null || ub9Var.getVisibility() != 0) {
-            return;
-        }
-        float x = this.e0 ? this.M.getX() : 0.0f;
-        if (x == 0.0f) {
-            wpaVar.a(canvas, rectF, this.F);
-            return;
-        }
-        RectF rectF2 = this.s;
-        rectF2.set(rectF);
-        rectF2.offset(-x, 0.0f);
-        int save = canvas.save();
-        try {
-            canvas.translate(x, 0.0f);
-            wpaVar.a(canvas, rectF2, this.F);
-        } finally {
-            canvas.restoreToCount(save);
-        }
-    }
-
-    @Override // android.view.ViewGroup, android.view.View
-    public final boolean dispatchTouchEvent(MotionEvent motionEvent) {
-        xpa xpaVar;
-        if (motionEvent.getActionMasked() == 0) {
-            if (this.a) {
-                this.n++;
-                this.e = 0L;
-                xpaVar = this;
-                xpaVar.f("TOUCH_DOWN", null, 0, 0, true);
-            } else {
-                xpaVar = this;
-            }
-            xpaVar.B();
-        } else {
-            xpaVar = this;
-            if (motionEvent.getActionMasked() == 1 || motionEvent.getActionMasked() == 3) {
-                xpaVar.f(motionEvent.getActionMasked() == 1 ? "TOUCH_UP" : "TOUCH_CANCEL", null, 0, 0, true);
-            }
-        }
-        return super.dispatchTouchEvent(motionEvent);
-    }
-
-    public final void e(String str, View view, int i, int i2) {
-        if (this.a) {
-            long uptimeMillis = SystemClock.uptimeMillis();
-            if (uptimeMillis - this.e < 250) {
-                return;
-            }
-            this.e = uptimeMillis;
-            f(str.concat(i2 == 0 ? "_TOUCH" : "_NON_TOUCH"), view, i, i, true);
-        }
-    }
-
-    public final void f(String str, View view, int i, int i2, boolean z) {
-        vpa vpaVar;
-        if (this.a) {
-            long uptimeMillis = SystemClock.uptimeMillis();
-            if (!z) {
-                if (uptimeMillis - this.d < 250) {
-                    return;
-                } else {
-                    this.d = uptimeMillis;
-                }
-            }
-            boc bocVar = this.I;
-            int i3 = 0;
-            View view2 = null;
-            View view3 = bocVar == null ? null : bocVar.getViewPages()[0];
-            boc bocVar2 = this.I;
-            View view4 = bocVar2 == null ? null : bocVar2.getViewPages()[1];
-            StringBuilder sb = new StringBuilder("root=");
-            sb.append(Integer.toHexString(System.identityHashCode(this)));
-            sb.append(" gesture=");
-            sb.append(this.n);
-            sb.append(" transition=");
-            sb.append(this.r);
-            sb.append(" event=");
-            sb.append(str);
-            sb.append(" target=");
-            sb.append(h(view));
-            sb.append(" dy=");
-            sb.append(i);
-            sb.append(" used=");
-            sb.append(i2);
-            sb.append(" transitioning=");
-            sb.append(this.e0);
-            sb.append(" progress=");
-            sb.append(this.E.e);
-            sb.append(" ageMs=");
-            sb.append(this.e0 ? uptimeMillis - this.f : 0L);
-            sb.append(" unchangedMs=");
-            sb.append(this.e0 ? uptimeMillis - this.h : 0L);
-            sb.append(" depth=");
-            sb.append(this.R);
-            sb.append(" updating=");
-            sb.append(this.d0);
-            sb.append(" callback=");
-            sb.append(h(this.Q));
-            sb.append(" common=");
-            sb.append(h(this.F));
-            sb.append(" active=");
-            sb.append(h(this.G));
-            sb.append(" current=");
-            sb.append(h(view3));
-            sb.append(" other=");
-            sb.append(h(view4));
-            sb.append(" source=");
-            sb.append(h(this.L));
-            sb.append(" incoming=");
-            sb.append(h(this.M));
-            sb.append(" boundary=");
-            sb.append(p());
-            sb.append(" pin=");
-            sb.append(this.V);
-            sb.append(" tail=");
-            sb.append(this.b0);
-            sb.append(" alignPending=");
-            sb.append(this.h0);
-            tpa tpaVar = this.O;
-            int i4 = -1;
-            int c = tpaVar == null ? -1 : tpaVar.c();
-            ub9 ub9Var = this.F;
-            kc9 layoutManager = ub9Var == null ? null : ub9Var.getLayoutManager();
-            if (layoutManager != null && c != -1) {
-                view2 = layoutManager.m(c);
-            }
-            StringBuilder l = nm9.l(c, " row=", " anchor=");
-            l.append(h(view2));
-            l.append(" anchorTop=");
-            l.append(view2 == null ? 0 : view2.getTop());
-            l.append(" anchorHeight=");
-            l.append(view2 == null ? 0 : view2.getHeight());
-            l.append(" decoratedTop=");
-            if (view2 != null) {
-                layoutManager.getClass();
-                i3 = kc9.y(view2);
-            }
-            l.append(i3);
-            l.append(" adapterPosition=");
-            if (view2 != null) {
-                this.F.getClass();
-                i4 = RecyclerView.S(view2);
-            }
-            l.append(i4);
-            l.append(" pageOffset=");
-            RecyclerView recyclerView = this.G;
-            l.append((recyclerView == null || (vpaVar = this.P) == null) ? 0.0f : vpaVar.b(recyclerView));
-            l.append(" tabsTop=");
-            l.append(this.c0);
-            l.append(" draw=");
-            l.append(this.c);
-            sb.append(l.toString());
-            Log.d("SiblingScroll", sb.toString());
-        }
-    }
-
-    public final void g(String str) {
-        f(str, this.I, 0, 0, true);
-    }
-
-    public int getBottomBleed() {
-        return this.U;
-    }
-
-    @Override // android.view.ViewGroup
-    public int getNestedScrollAxes() {
-        return this.x.b();
-    }
-
-    public float getTabsTop() {
-        return this.c0;
-    }
-
-    public int getTopBleed() {
-        return this.T;
-    }
-
-    public final void i(String str) {
-        xpa xpaVar;
-        if (this.a) {
-            xpaVar = this;
-            xpaVar.f("TRANSITION_END_".concat(str), null, 0, 0, true);
-        } else {
-            xpaVar = this;
-        }
-        xpaVar.e0 = false;
-        xpaVar.M = null;
-        xpaVar.L = null;
-        xpaVar.w.invalidate();
-    }
-
-    @Override // no7
-    public final void k(int i, View view) {
-        f(i == 0 ? "NESTED_STOP_TOUCH" : "NESTED_STOP_NON_TOUCH", view, 0, 0, true);
-        e59 e59Var = this.x;
-        if (i == 1) {
-            e59Var.c = 0;
-        } else {
-            e59Var.b = 0;
-        }
-    }
-
-    @Override // oo7
-    public final void l(View view, int i, int i2, int i3, int i4, int i5, int[] iArr) {
-        ub9 ub9Var;
-        if (this.R != 0 || (view != (ub9Var = this.F) && view != this.G)) {
-            f("POST_IGNORED", view, i4, 0, false);
-            return;
-        }
-        if (this.e0) {
-            e("POST_BLOCKED", view, i4, i5);
-            iArr[1] = iArr[1] + i4;
-            return;
-        }
-        this.Q = view;
-        try {
-            bc9 bc9Var = this.j0;
-            int i6 = 0;
-            boolean z = view == ub9Var;
-            if (z && i2 > 0 && i4 > 0) {
-                xpa xpaVar = (xpa) bc9Var.b;
-                tpa tpaVar = xpaVar.O;
-                if (tpaVar != null && tpaVar.c() != -1) {
-                    i6 = xpaVar.u(xpaVar.G, i4);
-                }
-            } else if (!z && i4 < 0) {
-                xpa xpaVar2 = (xpa) bc9Var.b;
-                i6 = xpaVar2.u(xpaVar2.F, i4);
-            }
-            iArr[1] = iArr[1] + i6;
-            f("POST", view, i4, i6, false);
-        } finally {
-            this.Q = null;
-            C();
-        }
-    }
-
-    @Override // no7
-    public final void m(View view, int i, int i2, int i3, int i4, int i5) {
-        int[] iArr = this.y;
-        iArr[1] = 0;
-        iArr[0] = 0;
-        l(view, i, i2, i3, i4, i5, iArr);
-    }
-
-    @Override // no7
-    public final boolean n(View view, View view2, int i, int i2) {
-        boolean z = false;
-        boolean z2 = (i & 2) != 0;
-        if (this.R == 0 && z2 && (view2 == this.F || view2 == this.G)) {
-            z = true;
-        }
-        if (this.a) {
-            f((z ? "NESTED_START" : "NESTED_REJECT") + "_axes=" + i + "_type=" + i2, view2, 0, 0, true);
-        }
-        return z;
-    }
-
-    /* JADX WARN: Code restructure failed: missing block: B:4:0x000f, code lost:
-    
-        if (r3.E.f == false) goto L6;
-     */
-    /*
-        Code decompiled incorrectly, please refer to instructions dump.
-    */
-    public final boolean o(float f, float f2) {
-        float f3;
-        if (this.e0) {
-            f3 = this.M.getX();
-        }
-        f3 = 0.0f;
-        return f2 >= 0.0f && f2 < this.b0 && f >= Math.max(0.0f, f3) && f < Math.min((float) getWidth(), f3 + ((float) getWidth()));
-    }
-
-    @Override // android.view.ViewGroup, android.view.View
-    public void onAttachedToWindow() {
-        super.onAttachedToWindow();
-        getViewTreeObserver().addOnPreDrawListener(this.l0);
-    }
-
-    @Override // android.view.ViewGroup, android.view.View
-    public void onDetachedFromWindow() {
-        B();
-        getViewTreeObserver().removeOnPreDrawListener(this.l0);
-        super.onDetachedFromWindow();
-    }
-
-    @Override // android.view.ViewGroup, android.view.ViewParent
-    public final boolean onNestedFling(View view, float f, float f2, boolean z) {
-        return false;
-    }
-
-    @Override // android.view.ViewGroup, android.view.ViewParent
-    public final boolean onNestedPreFling(View view, float f, float f2) {
-        return false;
-    }
-
-    @Override // android.view.ViewGroup, android.view.ViewParent
-    public final void onNestedPreScroll(View view, int i, int i2, int[] iArr) {
-        r(view, i, i2, iArr, 0);
-    }
-
-    @Override // android.view.ViewGroup, android.view.ViewParent
-    public final void onNestedScroll(View view, int i, int i2, int i3, int i4) {
-        m(view, i, i2, i3, i4, 0);
-    }
-
-    @Override // android.view.ViewGroup, android.view.ViewParent
-    public final void onNestedScrollAccepted(View view, View view2, int i) {
-        q(view, view2, i, 0);
-    }
-
-    @Override // android.view.ViewGroup, android.view.ViewParent
-    public final boolean onStartNestedScroll(View view, View view2, int i) {
-        return n(view, view2, i, 0);
-    }
-
-    @Override // android.view.ViewGroup, android.view.ViewParent
-    public final void onStopNestedScroll(View view) {
-        k(0, view);
-    }
-
-    public final float p() {
-        View m;
-        ub9 ub9Var = this.F;
-        if (ub9Var == null || this.O == null || ub9Var.getLayoutManager() == null) {
-            return Float.POSITIVE_INFINITY;
-        }
-        kc9 layoutManager = this.F.getLayoutManager();
-        int c = this.O.c();
-        if (c == -1 || (m = layoutManager.m(c)) == null) {
-            return Float.POSITIVE_INFINITY;
-        }
-        return (kc9.y(m) + this.F.getTop()) - ((ViewGroup.MarginLayoutParams) ((lc9) m.getLayoutParams())).topMargin;
-    }
-
-    @Override // no7
-    public final void q(View view, View view2, int i, int i2) {
-        e59 e59Var = this.x;
-        if (i2 == 1) {
-            e59Var.c = i;
-        } else {
-            e59Var.b = i;
-        }
-    }
-
-    /* JADX WARN: Code restructure failed: missing block: B:21:0x0042, code lost:
-    
-        if (r9 <= 0.5f) goto L21;
-     */
-    @Override // no7
-    /*
-        Code decompiled incorrectly, please refer to instructions dump.
-    */
-    public final void r(View view, int i, int i2, int[] iArr, int i3) {
-        ub9 ub9Var;
-        if (this.R != 0 || (view != (ub9Var = this.F) && view != this.G)) {
-            f("PRE_IGNORED", view, i2, 0, false);
-            return;
-        }
-        if (this.e0) {
-            e("PRE_BLOCKED", view, i2, i3);
-            iArr[1] = iArr[1] + i2;
-            return;
-        }
-        this.Q = view;
-        try {
-            bc9 bc9Var = this.j0;
-            int i4 = 0;
-            if (view == ub9Var) {
-                if (i2 >= 0) {
-                    xpa xpaVar = (xpa) bc9Var.b;
-                    float p = xpaVar.p();
-                    if (!Float.isInfinite(p)) {
-                        p = Math.max(0.0f, p - xpaVar.V);
-                    }
-                }
-                xpa xpaVar2 = (xpa) bc9Var.b;
-                tpa tpaVar = xpaVar2.O;
-                if (tpaVar != null && tpaVar.c() != -1) {
-                    i4 = xpaVar2.u(xpaVar2.G, i2);
-                }
-            } else if (i2 > 0) {
-                xpa xpaVar3 = (xpa) bc9Var.b;
-                float p2 = xpaVar3.p();
-                if (!Float.isInfinite(p2)) {
-                    p2 = Math.max(0.0f, p2 - xpaVar3.V);
-                }
-                int min = Float.isInfinite(p2) ? i2 : Math.min(i2, Math.max(0, Math.round(p2)));
-                xpa xpaVar4 = (xpa) bc9Var.b;
-                i4 = xpaVar4.u(xpaVar4.F, min);
-            }
-            iArr[1] = iArr[1] + i4;
-            f("PRE", view, i2, i4, false);
-        } finally {
-            this.Q = null;
-            C();
-        }
-    }
-
-    /* JADX WARN: Removed duplicated region for block: B:58:0x00e2  */
-    /*
-        Code decompiled incorrectly, please refer to instructions dump.
-    */
-    public final void s() {
-        boc bocVar;
-        xpa xpaVar;
-        View view;
-        if (this.d0 || (bocVar = this.I) == null || this.P == null || this.N == null) {
-            return;
-        }
-        View[] viewPages = bocVar.getViewPages();
-        boolean z = false;
-        View view2 = viewPages[0];
-        View view3 = viewPages[1];
-        boc bocVar2 = this.I;
-        if (bocVar2 instanceof zb9) {
-            zb9 zb9Var = (zb9) bocVar2;
-            if (view2 != null && view3 != null && view2 == zb9Var.b0 && view3 == zb9Var.c0 && !zb9Var.I && view2.getTranslationX() == 0.0f && view2.getMeasuredWidth() > 0 && Math.abs(view3.getTranslationX()) >= view2.getMeasuredWidth()) {
-                z = true;
-            }
-        }
-        if (this.e0 && z) {
-            i("drag_aborted");
-        }
-        if (this.e0 && (view3 == null || ((view2 != (view = this.L) && view2 != this.M) || (view3 != view && view3 != this.M)))) {
-            i("page_slots_changed");
-        }
-        t();
-        boolean z2 = this.e0;
-        f56 f56Var = this.w;
-        yb9 yb9Var = this.E;
-        if (!z2 && !z && view2 != null && view3 != null) {
-            float p = p();
-            if (!Float.isInfinite(p)) {
-                D();
-                B();
-                this.L = view2;
-                this.M = view3;
-                float f = this.V;
-                if (p <= 0.5f + f) {
-                    p = f;
-                }
-                vpa vpaVar = this.P;
-                yb9Var.a(p, vpaVar.b(vpaVar.i(view2)), this.V, this.W);
-                this.e0 = true;
-                if (this.a) {
-                    this.r++;
-                    long uptimeMillis = SystemClock.uptimeMillis();
-                    this.f = uptimeMillis;
-                    this.h = uptimeMillis;
-                    this.e = 0L;
-                    xpaVar = this;
-                    xpaVar.f("TRANSITION_BEGIN", view2, 0, 0, true);
-                } else {
-                    xpaVar = this;
-                }
-                f56Var.invalidate();
-                if (xpaVar.e0) {
-                    float max = Math.max(1, xpaVar.L.getWidth());
-                    float f2 = yb9Var.e;
-                    float max2 = Math.max(0.0f, Math.min(1.0f, Math.abs(xpaVar.L.getTranslationX()) / max));
-                    yb9Var.e = max2;
-                    if (f2 != max2) {
-                        f56Var.invalidate();
-                        if (xpaVar.a) {
-                            xpaVar.h = SystemClock.uptimeMillis();
-                        }
-                    }
-                }
-                xpaVar.C();
-            }
-        }
-        xpaVar = this;
-        if (xpaVar.e0) {
-        }
-        xpaVar.C();
-    }
-
-    public void setCommonInsetsManagedExternally(boolean z) {
-        if (this.i0 == z) {
-            return;
-        }
-        this.i0 = z;
-        C();
-        requestLayout();
-    }
-
-    public void setDebugLoggingEnabled(boolean z) {
-        this.a = z;
-        if (z) {
-            this.d = 0L;
-            this.e = 0L;
-            long uptimeMillis = SystemClock.uptimeMillis();
-            this.f = uptimeMillis;
-            this.h = uptimeMillis;
-            f("DEBUG_ENABLED", null, 0, 0, true);
-        }
-    }
-
-    public void setGeometry(upa upaVar) {
-        this.N = upaVar;
-        requestLayout();
-        C();
-    }
-
-    public final void t() {
-        boc bocVar = this.I;
-        RecyclerView i = (bocVar == null || this.P == null || bocVar.getCurrentView() == null) ? null : this.P.i(this.I.getCurrentView());
-        if (i != this.G) {
-            f("ACTIVE_CHANGE", i, 0, 0, true);
-            RecyclerView recyclerView = this.G;
-            wt7 wt7Var = this.k0;
-            if (recyclerView != null) {
-                recyclerView.G0();
-                this.G.u0(wt7Var);
-            }
-            this.G = i;
-            if (i != null) {
-                i.j(wt7Var);
-            }
-        }
-    }
-
-    public final int u(RecyclerView recyclerView, int i) {
-        if (recyclerView == null || i == 0) {
-            if (i != 0) {
-                f("TRANSFER_NO_TARGET", recyclerView, i, 0, false);
-            }
-            return 0;
-        }
-        if (recyclerView == this.Q) {
-            f("TRANSFER_REENTRY", recyclerView, i, 0, true);
-            rmb.g("Reentrant scrollBy on nested source");
-            return 0;
-        }
-        RecyclerView recyclerView2 = this.H;
-        int i2 = this.S;
-        this.H = recyclerView;
-        this.S = 0;
-        this.R++;
-        try {
-            recyclerView.scrollBy(0, i);
-            int i3 = this.S;
-            int max = i > 0 ? Math.max(0, Math.min(i, i3)) : Math.min(0, Math.max(i, i3));
-            f(i3 == 0 ? "TRANSFER_ZERO" : "TRANSFER", recyclerView, i, max, false);
-            return max;
-        } finally {
-            this.R--;
-            this.H = recyclerView2;
-            this.S = i2;
-        }
-    }
-
-    public final void v(ub9 ub9Var, tpa tpaVar) {
-        ub9 ub9Var2 = this.F;
-        f56 f56Var = this.w;
-        wt7 wt7Var = this.k0;
-        if (ub9Var2 != null) {
-            ub9Var2.G0();
-            this.F.u0(wt7Var);
-            f56Var.removeView(this.F);
-        }
-        this.F = ub9Var;
-        this.O = tpaVar;
-        f56Var.addView(ub9Var, new FrameLayout.LayoutParams(-1, -1));
-        ub9Var.j(wt7Var);
-        ub9Var.setNestedScrollingEnabled(true);
-        C();
-    }
-
-    public final void x(View view, float f) {
-        if (view == null) {
-            return;
-        }
-        this.P.i(view).setTranslationY((f + this.V) - Math.round(r1));
-    }
-
-    public final void y(View view, boc bocVar, vpa vpaVar) {
-        View view2 = this.J;
-        if (view2 != null) {
-            removeView(view2);
-        }
-        this.J = view;
-        this.I = bocVar;
-        this.P = vpaVar;
-        addView(view, 0, new FrameLayout.LayoutParams(-1, -1));
-        C();
-    }
-
-    public final void z(View view) {
-        View view2 = this.K;
-        if (view2 != null) {
-            removeView(view2);
-        }
-        this.K = view;
-        addView(view, new FrameLayout.LayoutParams(-1, -2, 48));
-        C();
+        return intents.build();
     }
 }

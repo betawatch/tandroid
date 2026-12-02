@@ -1,251 +1,123 @@
 // default package
 
-import java.util.ArrayList;
-import org.telegram.messenger.ImageReceiver;
-import org.telegram.tgnet.TLRPC;
-import org.telegram.ui.ActionBar.e;
+import android.content.Context;
+import android.graphics.drawable.Drawable;
+import android.view.accessibility.AccessibilityNodeInfo;
+import android.widget.Button;
+import org.telegram.messenger.beta.R;
 import org.telegram.ui.PhotoViewer;
 
-/* compiled from: r8-map-id-f62e236920763c998eb624a0ee24bec0d616b5d14d253ce5ce80e1d3a8d76c43 */
+/* compiled from: r8-map-id-a1fbd2bd6d1f506293aad2a8b3024b9d8b92e90e827b38a0958e3a1a37fff2c9 */
 /* loaded from: classes2.dex */
-public final class bk3 extends lh8 {
-    public final /* synthetic */ boolean[] a;
-    public final /* synthetic */ yk3 b;
+public final class bk3 extends c02 {
+    public final /* synthetic */ Object A0;
+    public final /* synthetic */ byte z0 = 3;
 
-    public bk3(yk3 yk3Var, boolean[] zArr) {
-        this.b = yk3Var;
-        this.a = zArr;
+    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
+    public bk3(do9 do9Var, Context context, stb stbVar) {
+        super(R.drawable.send_plane_24, stbVar, context, true);
+        this.A0 = do9Var;
     }
 
-    @Override // lh8, rh8
-    public final CharSequence B(int i) {
-        yk3 yk3Var = this.b;
-        if (i < 0 || i >= yk3Var.F2.size() || !((rr6) yk3Var.F2.get(i)).b) {
-            return yk3Var.E2();
-        }
-        return null;
-    }
-
-    @Override // lh8, rh8
-    public final void C() {
-        int i;
-        yk3 yk3Var = this.b;
-        rja rjaVar = yk3Var.I2;
-        if (rjaVar != null) {
-            i = ((e) yk3Var).currentAccount;
-            rjaVar.i(i, yk3Var.F2);
-        }
-    }
-
-    @Override // lh8, rh8
-    public final int G() {
-        ArrayList arrayList = this.b.F2;
-        if (arrayList != null) {
-            return arrayList.size();
-        }
-        return 0;
-    }
-
-    @Override // lh8, rh8
-    public final boolean H() {
-        return this.b.G2();
-    }
-
-    @Override // lh8, rh8
-    public final void L(int i, vjc vjcVar, boolean z, int i2, int i3, boolean z2) {
-        int i4;
-        ArrayList arrayList;
-        yk3 yk3Var = this.b;
-        ArrayList arrayList2 = yk3Var.K2;
-        if (yk3Var.D1 != null && (arrayList = yk3Var.F2) != null && !arrayList.isEmpty()) {
-            rr6 rr6Var = (rr6) yk3Var.F2.get(0);
-            gj3 gj3Var = yk3Var.D1;
-            CharSequence charSequence = rr6Var.a;
-            if (charSequence == null) {
-                charSequence = "";
-            }
-            gj3Var.setFieldText(charSequence);
-        }
-        rja rjaVar = yk3Var.I2;
-        if (rjaVar != null) {
-            i4 = ((e) yk3Var).currentAccount;
-            rjaVar.i(i4, yk3Var.F2);
-        }
-        if ((z && i2 == 0 && !z2) || yk3Var.E2 == null || arrayList2.isEmpty()) {
-            PhotoViewer.r0().A(true, false);
-            return;
-        }
-        yk3Var.L2 = z;
-        yk3Var.M2 = i2;
-        yk3Var.O2 = z2;
-        ArrayList arrayList3 = new ArrayList();
-        for (int i5 = 0; i5 < arrayList2.size(); i5++) {
-            arrayList3.add(ui7.a(((Long) arrayList2.get(i5)).longValue(), 0L));
-        }
-        PhotoViewer.r0().A(true, false);
-        yk3Var.E2.q(yk3Var, arrayList3, yk3Var.D1.getFieldText(), false, z, i2, i3, null);
-    }
-
-    @Override // lh8, rh8
-    public final sh8 M(z77 z77Var, TLRPC.FileLocation fileLocation, int i, boolean z, boolean z2) {
-        yk3 yk3Var = this.b;
-        rja rjaVar = yk3Var.I2;
-        ne0 f = rjaVar != null ? rjaVar.f(i) : null;
-        if (f == null) {
-            return null;
-        }
-        int[] iArr = new int[2];
-        f.getLocationInWindow(iArr);
-        sh8 sh8Var = new sh8();
-        sh8Var.b = iArr[0];
-        sh8Var.c = iArr[1];
-        sh8Var.d = yk3Var.I2;
-        ImageReceiver imageReceiver = f.getImageReceiver();
-        sh8Var.a = imageReceiver;
-        sh8Var.e = imageReceiver.p();
-        sh8Var.k = f.getScaleX();
-        sh8Var.h = new int[]{gl.M(6.0f), gl.M(6.0f), gl.M(6.0f), gl.M(6.0f)};
-        return sh8Var;
-    }
-
-    @Override // lh8, rh8
-    public final long a() {
-        ArrayList arrayList = this.b.K2;
-        if (arrayList.isEmpty()) {
-            return 0L;
-        }
-        return ((Long) arrayList.get(0)).longValue();
-    }
-
-    @Override // lh8, rh8
+    @Override // c02
     public final boolean b() {
-        yk3 yk3Var = this.b;
-        ArrayList arrayList = yk3Var.K2;
-        if (!arrayList.isEmpty()) {
-            int size = arrayList.size();
-            int i = 0;
-            while (i < size) {
-                Object obj = arrayList.get(i);
-                i++;
-                long longValue = ((Long) obj).longValue();
-                if (!bh3.B(longValue) && yk3Var.getMessagesController().M1(longValue) <= 0) {
+        switch (this.z0) {
+            case 0:
+            case 1:
+                return false;
+            case 2:
+                return ((hm9) this.A0).i0();
+            default:
+                return super.b();
+        }
+    }
+
+    @Override // c02
+    public final boolean d() {
+        byte b = this.z0;
+        Object obj = this.A0;
+        switch (b) {
+            case 2:
+                if (((hm9) obj).M0 || this.w > 0) {
+                    break;
                 }
-            }
-            return true;
-        }
-        return false;
-    }
-
-    @Override // lh8, rh8
-    public final CharSequence d0(int i) {
-        yk3 yk3Var = this.b;
-        ArrayList arrayList = yk3Var.F2;
-        if (arrayList == null || arrayList.isEmpty()) {
-            return null;
-        }
-        int size = yk3Var.F2.size();
-        ArrayList arrayList2 = yk3Var.F2;
-        if (size == 1) {
-            return ue6.M0(((rr6) arrayList2.get(0)).b ? 2131753918 : 2131753933, null);
-        }
-        int size2 = arrayList2.size();
-        int i2 = 0;
-        int i3 = 0;
-        int i4 = 0;
-        while (i4 < size2) {
-            Object obj = arrayList2.get(i4);
-            i4++;
-            if (((rr6) obj).b) {
-                i2++;
-            } else {
-                i3++;
-            }
-        }
-        return i2 == 0 ? ue6.G(size, "ShareSendPhotos", new Object[0]) : i3 == 0 ? ue6.G(size, "ShareSendVideos", new Object[0]) : ue6.G(size, "ShareSendItems", new Object[0]);
-    }
-
-    @Override // lh8, rh8
-    public final void f(CharSequence charSequence) {
-        yk3 yk3Var = this.b;
-        gj3 gj3Var = yk3Var.D1;
-        if (gj3Var != null) {
-            gj3Var.setFieldText(charSequence);
-        }
-        ArrayList arrayList = yk3Var.F2;
-        if (arrayList != null) {
-            int size = arrayList.size();
-            int i = 0;
-            while (i < size) {
-                Object obj = arrayList.get(i);
-                i++;
-                ((rr6) obj).a = charSequence;
-            }
-        }
-    }
-
-    @Override // lh8, rh8
-    public final boolean i() {
-        TLRPC.User X1;
-        yk3 yk3Var = this.b;
-        ArrayList arrayList = yk3Var.K2;
-        if (!arrayList.isEmpty()) {
-            fg7 messagesController = yk3Var.getMessagesController();
-            int size = arrayList.size();
-            int i = 0;
-            while (i < size) {
-                Object obj = arrayList.get(i);
-                i++;
-                Long l = (Long) obj;
-                if (bh3.D(l.longValue()) && (X1 = messagesController.X1(l)) != null && !X1.bot && !rgc.D(X1)) {
+                break;
+            case 3:
+                if (((do9) obj).a0 || this.w > 0) {
+                    break;
                 }
-            }
-            return true;
+                break;
         }
-        return false;
+        return true;
     }
 
-    @Override // lh8, rh8
-    public final lq5 k(int i) {
-        rja rjaVar = this.b.I2;
-        ne0 f = rjaVar != null ? rjaVar.f(i) : null;
-        if (f != null) {
-            return f.getImageReceiver().p();
-        }
-        return null;
-    }
-
-    @Override // lh8, rh8
-    public final void r() {
-        gj3 gj3Var;
-        hc1 d0;
-        PhotoViewer r0 = PhotoViewer.r0();
-        CharSequence charSequence = null;
-        if (r0.V0() && (d0 = r0.d0()) != null) {
-            charSequence = d0.getText();
-        }
-        yk3 yk3Var = this.b;
-        if (charSequence != null && (gj3Var = yk3Var.D1) != null) {
-            gj3Var.setFieldText(charSequence);
-        }
-        ArrayList arrayList = yk3Var.F2;
-        if (arrayList != null) {
-            int size = arrayList.size();
-            int i = 0;
-            while (i < size) {
-                Object obj = arrayList.get(i);
-                i++;
-                ((rr6) obj).a = charSequence;
-            }
+    @Override // c02
+    public final int getFillColor() {
+        byte b = this.z0;
+        Object obj = this.A0;
+        switch (b) {
+            case 1:
+                int i = xtb.qg;
+                Drawable[] drawableArr = PhotoViewer.e9;
+                return ((PhotoViewer) obj).y0(i);
+            case 4:
+                return xtb.v0(xtb.S5, ((zja) obj).H0);
+            default:
+                return super.getFillColor();
         }
     }
 
-    @Override // lh8, rh8
-    public final boolean w(int i) {
-        return this.a[i];
+    @Override // c02
+    public final boolean j() {
+        switch (this.z0) {
+            case 0:
+            case 1:
+            case 4:
+                return true;
+            case 2:
+            case 3:
+            default:
+                return super.j();
+        }
     }
 
-    @Override // lh8, rh8
-    public final int D(int i, vjc vjcVar) {
-        return i;
+    @Override // android.view.View
+    public final void onInitializeAccessibilityNodeInfo(AccessibilityNodeInfo accessibilityNodeInfo) {
+        switch (this.z0) {
+            case 0:
+                super.onInitializeAccessibilityNodeInfo(accessibilityNodeInfo);
+                accessibilityNodeInfo.setText(pf6.G(((rl3) this.A0).K2.size(), "AccDescrShareInChats", new Object[0]));
+                accessibilityNodeInfo.setClassName(Button.class.getName());
+                accessibilityNodeInfo.setLongClickable(true);
+                accessibilityNodeInfo.setClickable(true);
+                break;
+            default:
+                super.onInitializeAccessibilityNodeInfo(accessibilityNodeInfo);
+                break;
+        }
+    }
+
+    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
+    public bk3(hm9 hm9Var, Context context, int i, stb stbVar) {
+        super(i, stbVar, context, true);
+        this.A0 = hm9Var;
+    }
+
+    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
+    public bk3(zja zjaVar, Context context, stb stbVar) {
+        super(R.drawable.send_plane_24, stbVar, context, false);
+        this.A0 = zjaVar;
+    }
+
+    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
+    public bk3(rl3 rl3Var, Context context, stb stbVar) {
+        super(R.drawable.send_plane_24, stbVar, context, false);
+        this.A0 = rl3Var;
+    }
+
+    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
+    public bk3(PhotoViewer photoViewer, Context context, stb stbVar) {
+        super(R.drawable.send_plane_24, stbVar, context, false);
+        this.A0 = photoViewer;
     }
 }

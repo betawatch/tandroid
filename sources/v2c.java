@@ -1,253 +1,73 @@
 // default package
 
-import android.content.Context;
-import android.content.Intent;
-import android.graphics.Rect;
-import android.os.RemoteException;
-import android.view.LayoutInflater;
-import android.view.View;
-import android.view.ViewGroup;
-import android.view.WindowManager;
-import android.widget.Button;
-import android.widget.FrameLayout;
-import android.widget.LinearLayout;
-import android.widget.TextView;
-import java.util.ArrayList;
-import java.util.LinkedList;
-import java.util.concurrent.Executor;
-import org.telegram.messenger.beta.R;
+import android.text.TextUtils;
+import org.telegram.messenger.Utilities;
+import org.telegram.ui.Components.EditTextBoldCursor;
 
-/* compiled from: r8-map-id-f62e236920763c998eb624a0ee24bec0d616b5d14d253ce5ce80e1d3a8d76c43 */
-/* loaded from: classes.dex */
-public final class v2c implements n19 {
-    public final Object a;
-    public Object b;
-    public Object c;
-    public Object d;
-    public Object e;
-    public Object f;
-    public Object h;
+/* compiled from: r8-map-id-a1fbd2bd6d1f506293aad2a8b3024b9d8b92e90e827b38a0958e3a1a37fff2c9 */
+/* loaded from: classes2.dex */
+public final class v2c extends n7 {
+    public boolean a = false;
+    public final /* synthetic */ a3c b;
 
-    public v2c(Context context) {
-        WindowManager.LayoutParams layoutParams = new WindowManager.LayoutParams();
-        this.d = layoutParams;
-        this.e = new Rect();
-        this.f = new int[2];
-        this.h = new int[2];
-        this.a = context;
-        View inflate = LayoutInflater.from(context).inflate(R.layout.abc_tooltip, (ViewGroup) null);
-        this.b = inflate;
-        this.c = (TextView) inflate.findViewById(R.id.message);
-        layoutParams.setTitle(v2c.class.getSimpleName());
-        layoutParams.packageName = context.getPackageName();
-        layoutParams.type = 1002;
-        layoutParams.width = -2;
-        layoutParams.height = -2;
-        layoutParams.format = -3;
-        layoutParams.windowAnimations = R.style.Animation_AppCompat_Tooltip;
-        layoutParams.flags = 24;
+    public v2c(a3c a3cVar) {
+        this.b = a3cVar;
     }
 
-    public static void d(FrameLayout frameLayout) {
-        x25 x25Var = x25.e;
-        Context context = frameLayout.getContext();
-        int c = x25Var.c(context, y25.a);
-        String b = zcd.b(context, c);
-        String c2 = zcd.c(context, c);
-        LinearLayout linearLayout = new LinearLayout(frameLayout.getContext());
-        linearLayout.setOrientation(1);
-        linearLayout.setLayoutParams(new FrameLayout.LayoutParams(-2, -2));
-        frameLayout.addView(linearLayout);
-        TextView textView = new TextView(frameLayout.getContext());
-        textView.setLayoutParams(new FrameLayout.LayoutParams(-2, -2));
-        textView.setText(b);
-        linearLayout.addView(textView);
-        Intent a = x25Var.a(c, context, null);
-        if (a != null) {
-            Button button = new Button(context);
-            button.setId(android.R.id.button1);
-            button.setLayoutParams(new FrameLayout.LayoutParams(-2, -2));
-            button.setText(c2);
-            linearLayout.addView(button);
-            button.setOnClickListener(new ee3(context, a));
+    @Override // n7
+    public final void h() {
+        a3c a3cVar = this.b;
+        byte b = 0;
+        if (a3cVar.a.getVisibility() != 0) {
+            a3cVar.a.setVisibility(0);
+            a3cVar.a.setAlpha(0.0f);
         }
+        a3cVar.r.setVisibility(8);
+        a3cVar.d.f();
+        a3cVar.a.animate().alpha(1.0f).setDuration(150L).setListener(null).start();
+        a3cVar.s.animate().alpha(0.0f).setDuration(150L).setListener(new u2c(this, b)).start();
+        this.a = false;
     }
 
-    public final void a() {
-        c(null);
-        hx5 hx5Var = (hx5) this.c;
-        if (hx5Var != null) {
-            hx5Var.v();
-            this.c = null;
+    @Override // n7
+    public final void l(EditTextBoldCursor editTextBoldCursor) {
+        String obj = editTextBoldCursor.getText().toString();
+        z2c z2cVar = this.b.e;
+        if (z2cVar.e != null) {
+            Utilities.g.a(z2cVar.e);
+            z2cVar.e = null;
         }
-        this.d = null;
-        this.e = null;
-        this.f = null;
-    }
-
-    public final void b(er9 er9Var, ArrayList arrayList) {
-        atb atbVar = (atb) this.b;
-        LinearLayout linearLayout = (LinearLayout) this.d;
-        if (linearLayout != null) {
-            linearLayout.removeAllViews();
-            int size = arrayList.size();
-            int i = 0;
-            while (i < size) {
-                Object obj = arrayList.get(i);
-                i++;
-                fk9 fk9Var = (fk9) obj;
-                v59 v59Var = new v59(er9Var.getContext(), fk9Var, atbVar);
-                v59Var.setPadding(gl.M(8.0f), 0, gl.M(12.0f), 0);
-                v59Var.setBackground(etb.Y(etb.v0(etb.i6, atbVar), 0, 0));
-                v59Var.setOnClickListener(new zy4(this, er9Var, fk9Var, (byte) 18));
-                ((LinearLayout) this.d).addView(v59Var, vxe.o(-1, 48));
+        byte b = 0;
+        byte b2 = 1;
+        if (TextUtils.isEmpty(obj)) {
+            z2cVar.c.clear();
+            z2cVar.d.clear();
+            z2cVar.f();
+            z2cVar.h.r.setVisibility(8);
+        } else {
+            int i = z2cVar.f + 1;
+            z2cVar.f = i;
+            uq3 uq3Var = Utilities.g;
+            y2c y2cVar = new y2c(z2cVar, obj, i, b);
+            z2cVar.e = y2cVar;
+            uq3Var.d(y2cVar, 300L);
+        }
+        if (this.a || TextUtils.isEmpty(obj)) {
+            if (this.a && TextUtils.isEmpty(obj)) {
+                h();
+                return;
             }
-        }
-    }
-
-    public final void c(er9 er9Var) {
-        er9 er9Var2 = (er9) this.h;
-        if (er9Var2 != er9Var) {
-            if (er9Var2 != null) {
-                er9Var2.setShowCommandBackground(false);
-            }
-            this.h = er9Var;
-            if (er9Var != null) {
-                er9Var.setShowCommandBackground(true);
-            }
-        }
-    }
-
-    public final void e(er9 er9Var, String str) {
-        hx5 hx5Var;
-        hx5 hx5Var2;
-        if (str == null) {
-            a();
             return;
         }
-        ArrayList a = fk9.a(str);
-        if (a.isEmpty()) {
-            a();
-            return;
+        if (this.b.s.getVisibility() != 0) {
+            this.b.s.setVisibility(0);
+            this.b.s.setAlpha(0.0f);
         }
-        c(er9Var);
-        if (((er9) this.f) == er9Var && a.equals((ArrayList) this.e) && (hx5Var2 = (hx5) this.c) != null && hx5Var2.G()) {
-            return;
-        }
-        if (((er9) this.f) == er9Var && (hx5Var = (hx5) this.c) != null && hx5Var.G() && ((LinearLayout) this.d) != null) {
-            this.e = a;
-            b(er9Var, a);
-            ((hx5) this.c).R();
-            return;
-        }
-        a();
-        c(er9Var);
-        this.f = er9Var;
-        this.e = a;
-        LinearLayout linearLayout = new LinearLayout(er9Var.getContext());
-        this.d = linearLayout;
-        linearLayout.setOrientation(1);
-        b(er9Var, a);
-        hx5 e = ((gk9) this.a).e(er9Var.getEditText());
-        e.b0 = true;
-        e.s = (short) 0;
-        e.t = false;
-        e.r((LinearLayout) this.d, vxe.o(or7.w3, -2));
-        e.i0 = gl.M(240.0f);
-        e.i = (byte) 3;
-        e.d0(-gl.M(12.0f), 0.0f);
-        e.p = new v89(this, (byte) 11);
-        e.o0 = true;
-        if (e.G()) {
-            e.F();
-        }
-        e.c0();
-        this.c = e;
-    }
-
-    public final void f(ncd ncdVar) {
-        if (((is9) this.b) != null) {
-            ncdVar.b();
-            return;
-        }
-        LinkedList linkedList = (LinkedList) this.c;
-        if (linkedList == null) {
-            linkedList = new LinkedList();
-            this.c = linkedList;
-        }
-        linkedList.add(ncdVar);
-        bc9 bc9Var = (bc9) this.d;
-        this.f = bc9Var;
-        ArrayList arrayList = (ArrayList) this.h;
-        Context context = (Context) this.a;
-        if (bc9Var == null || ((is9) this.b) != null) {
-            return;
-        }
-        try {
-            synchronized (zn6.class) {
-                zn6.a(context);
-            }
-            t6f a0 = jbf.a(context).a0(new jv7(context));
-            if (a0 != null) {
-                ((bc9) this.f).y(new is9((rt) this.e, a0));
-                int size = arrayList.size();
-                int i = 0;
-                while (i < size) {
-                    Object obj = arrayList.get(i);
-                    i++;
-                    ((is9) this.b).o((o35) obj);
-                }
-                arrayList.clear();
-            }
-        } catch (RemoteException e) {
-            u5d.k(e);
-        } catch (q35 unused) {
-        }
-    }
-
-    @Override // n19
-    public final Object get() {
-        Context context = (Context) ((ot5) this.a).a;
-        hj7 hj7Var = (hj7) ((n19) this.b).get();
-        xw9 xw9Var = (xw9) ((n19) this.c).get();
-        un3 un3Var = (un3) ((is9) this.d).get();
-        Executor executor = (Executor) ((n19) this.e).get();
-        xw9 xw9Var2 = (xw9) ((n19) this.f).get();
-        nge ngeVar = new nge();
-        rcf rcfVar = new rcf((byte) 28);
-        xw9 xw9Var3 = (xw9) ((n19) this.h).get();
-        la0 la0Var = new la0();
-        la0Var.a = context;
-        la0Var.b = hj7Var;
-        la0Var.c = xw9Var;
-        la0Var.d = un3Var;
-        la0Var.e = executor;
-        la0Var.f = xw9Var2;
-        la0Var.g = ngeVar;
-        la0Var.h = rcfVar;
-        la0Var.i = xw9Var3;
-        return la0Var;
-    }
-
-    public v2c(gk9 gk9Var, atb atbVar) {
-        this.a = gk9Var;
-        this.b = atbVar;
-    }
-
-    public v2c(ot5 ot5Var, n19 n19Var, n19 n19Var2, is9 is9Var, n19 n19Var3, n19 n19Var4, n19 n19Var5) {
-        this.a = ot5Var;
-        this.b = n19Var;
-        this.c = n19Var2;
-        this.d = is9Var;
-        this.e = n19Var3;
-        this.f = n19Var4;
-        this.h = n19Var5;
-    }
-
-    public v2c(rt rtVar, Context context) {
-        this.d = new bc9((Object) this, (byte) 22);
-        this.h = new ArrayList();
-        this.e = rtVar;
-        this.a = context;
+        this.b.a.animate().alpha(0.0f).setDuration(150L).setListener(new u2c(this, b2)).start();
+        this.b.e.d.clear();
+        this.b.e.c.clear();
+        this.b.e.f();
+        this.b.s.animate().setListener(null).alpha(1.0f).setDuration(150L).start();
+        this.a = true;
     }
 }

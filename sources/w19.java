@@ -1,29 +1,24 @@
 // default package
 
-import android.view.View;
-import org.telegram.ui.ProxyListActivity;
+/* JADX WARN: Failed to restore enum class, 'enum' modifier and super class removed */
+/* JADX WARN: Unknown enum class pattern. Please report as an issue! */
+/* compiled from: r8-map-id-a1fbd2bd6d1f506293aad2a8b3024b9d8b92e90e827b38a0958e3a1a37fff2c9 */
+/* loaded from: classes.dex */
+public final class w19 {
+    public static final w19 a;
+    public static final /* synthetic */ w19[] b;
 
-/* compiled from: r8-map-id-f62e236920763c998eb624a0ee24bec0d616b5d14d253ce5ce80e1d3a8d76c43 */
-/* loaded from: classes2.dex */
-public final /* synthetic */ class w19 implements kb9, ed {
-    public final /* synthetic */ ProxyListActivity a;
-
-    public /* synthetic */ w19(ProxyListActivity proxyListActivity) {
-        this.a = proxyListActivity;
+    static {
+        w19 w19Var = new w19("DEFAULT", 0);
+        a = w19Var;
+        b = new w19[]{w19Var, new w19("SIGNED", 1), new w19("FIXED", 2)};
     }
 
-    @Override // kb9
-    public final boolean c(int i, View view) {
-        ProxyListActivity proxyListActivity = this.a;
-        if (i < proxyListActivity.n || i >= proxyListActivity.r) {
-            return false;
-        }
-        proxyListActivity.a.P(i);
-        return true;
+    public static w19 valueOf(String str) {
+        return (w19) Enum.valueOf(w19.class, str);
     }
 
-    @Override // ed
-    public final void r(hd hdVar, int i) {
-        this.a.f0();
+    public static w19[] values() {
+        return (w19[]) b.clone();
     }
 }

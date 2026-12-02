@@ -1,111 +1,29 @@
 // default package
 
-import android.app.Activity;
-import android.content.DialogInterface;
-import java.util.Iterator;
-import java.util.concurrent.atomic.AtomicBoolean;
-import org.json.JSONObject;
-import org.telegram.ui.ActionBar.e;
-import org.telegram.ui.Components.ChatActivityEnterView;
-
-/* compiled from: r8-map-id-f62e236920763c998eb624a0ee24bec0d616b5d14d253ce5ce80e1d3a8d76c43 */
+/* compiled from: r8-map-id-a1fbd2bd6d1f506293aad2a8b3024b9d8b92e90e827b38a0958e3a1a37fff2c9 */
 /* loaded from: classes2.dex */
-public final /* synthetic */ class bf implements DialogInterface.OnDismissListener {
+public final /* synthetic */ class bf implements Runnable {
     public final /* synthetic */ byte a;
-    public final /* synthetic */ Object b;
-    public final /* synthetic */ Object c;
-    public final /* synthetic */ Object d;
+    public final /* synthetic */ gj7 b;
 
-    public /* synthetic */ bf(Object obj, Object obj2, Object obj3, byte b) {
+    public /* synthetic */ bf(gj7 gj7Var, byte b) {
         this.a = b;
-        this.b = obj;
-        this.c = obj2;
-        this.d = obj3;
+        this.b = gj7Var;
     }
 
-    @Override // android.content.DialogInterface.OnDismissListener
-    public final void onDismiss(DialogInterface dialogInterface) {
+    @Override // java.lang.Runnable
+    public final void run() {
         byte b = this.a;
-        Object obj = this.d;
-        Object obj2 = this.c;
-        Object obj3 = this.b;
+        gj7 gj7Var = this.b;
         switch (b) {
             case 0:
-                e eVar = (e) obj2;
-                Activity activity = (Activity) obj;
-                gl.u1((hj) obj3);
-                if (eVar != null) {
-                    gl.W2(activity, eVar.getClassGuid());
-                    break;
-                }
+                gj7Var.i(false);
                 break;
             case 1:
-                ((vhc) obj3).a(Integer.valueOf(((ai) obj).getValue() + (((yh) obj2).getValue() * 60)));
-                break;
-            case 2:
-                e eVar2 = (e) obj2;
-                Activity activity2 = (Activity) obj;
-                gl.u1((bz) obj3);
-                if (eVar2 != null) {
-                    gl.W2(activity2, eVar2.getClassGuid());
-                    break;
-                }
-                break;
-            case 3:
-                er0 er0Var = (er0) obj3;
-                boolean[] zArr = (boolean[]) obj2;
-                ku0 ku0Var = (ku0) obj;
-                er0Var.getClass();
-                if (!zArr[0]) {
-                    er0Var.d = true;
-                    er0Var.e = false;
-                    er0Var.j();
-                    Iterator it = er0Var.f.iterator();
-                    while (it.hasNext()) {
-                        ((Runnable) it.next()).run();
-                    }
-                    zArr[0] = true;
-                    ku0Var.a(Boolean.TRUE, Boolean.FALSE);
-                    break;
-                }
-                break;
-            case 4:
-                cw0 cw0Var = (cw0) obj3;
-                aw0 aw0Var = (aw0) obj;
-                if (!((AtomicBoolean) obj2).get()) {
-                    cw0Var.u(aw0Var, "popup_closed", new JSONObject());
-                }
-                cw0Var.d0 = null;
-                cw0Var.f0 = System.currentTimeMillis();
-                break;
-            case 5:
-                int i = ChatActivityEnterView.X7;
-                ((cc) obj2).Q.remove((pz1) obj);
-                ((ChatActivityEnterView) obj3).M0 = null;
-                break;
-            case 6:
-                wk6 wk6Var = (wk6) obj3;
-                boolean[] zArr2 = (boolean[]) obj;
-                if (wk6Var.d0 == ((hd) obj2)) {
-                    wk6Var.d0 = null;
-                }
-                if (!zArr2[0] && wk6Var.o()) {
-                    wk6Var.t(false);
-                    break;
-                }
-                break;
-            case 7:
-                gl.u1((iy8) obj2);
-                gl.W2((Activity) obj, ((xy8) obj3).a.getClassGuid());
+                gj7Var.i(false);
                 break;
             default:
-                boolean[] zArr3 = (boolean[]) obj2;
-                vhc vhcVar = (vhc) obj;
-                if (!((boolean[]) obj3)[0] && !zArr3[0]) {
-                    zArr3[0] = true;
-                    vhcVar.a("USER_DECLINED");
-                    break;
-                }
+                gj7Var.i(true);
                 break;
         }
     }

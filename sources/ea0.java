@@ -1,32 +1,35 @@
 // default package
 
-/* compiled from: r8-map-id-f62e236920763c998eb624a0ee24bec0d616b5d14d253ce5ce80e1d3a8d76c43 */
+/* compiled from: r8-map-id-a1fbd2bd6d1f506293aad2a8b3024b9d8b92e90e827b38a0958e3a1a37fff2c9 */
 /* loaded from: classes.dex */
-public final class ea0 extends i94 {
-    public final Integer a;
+public final class ea0 {
+    public ga0 a;
+    public String b;
+    public String c;
+    public long d;
+    public byte e;
 
-    public ea0(Integer num) {
-        this.a = num;
-    }
-
-    public final boolean equals(Object obj) {
-        if (obj == this) {
-            return true;
+    public final fa0 a() {
+        ga0 ga0Var;
+        String str;
+        String str2;
+        if (this.e == 1 && (ga0Var = this.a) != null && (str = this.b) != null && (str2 = this.c) != null) {
+            return new fa0(ga0Var, str, str2, this.d);
         }
-        if (!(obj instanceof i94)) {
-            return false;
+        StringBuilder sb = new StringBuilder();
+        if (this.a == null) {
+            sb.append(" rolloutVariant");
         }
-        Integer num = this.a;
-        ea0 ea0Var = (ea0) ((i94) obj);
-        return num == null ? ea0Var.a == null : num.equals(ea0Var.a);
-    }
-
-    public final int hashCode() {
-        Integer num = this.a;
-        return 1000003 ^ (num == null ? 0 : num.hashCode());
-    }
-
-    public final String toString() {
-        return "ExternalPRequestContext{originAssociatedProductId=" + this.a + "}";
+        if (this.b == null) {
+            sb.append(" parameterKey");
+        }
+        if (this.c == null) {
+            sb.append(" parameterValue");
+        }
+        if ((this.e & 1) == 0) {
+            sb.append(" templateVersion");
+        }
+        knb.g(wt2.o("Missing required properties:", sb));
+        return null;
     }
 }

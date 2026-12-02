@@ -1,44 +1,27 @@
 // default package
 
-/* compiled from: r8-map-id-f62e236920763c998eb624a0ee24bec0d616b5d14d253ce5ce80e1d3a8d76c43 */
-/* loaded from: classes.dex */
-public final class zff extends dpf {
-    private static final zff zzb;
-    private int zzd;
-    private long zzf;
-    private long zzg;
-    private int zzi;
-    private boolean zzj;
-    private long zzl;
-    private long zzm;
-    private String zze = "";
-    private lpf zzh = zqf.d;
-    private String zzk = "";
+import android.content.Context;
 
-    static {
-        zff zffVar = new zff();
-        zzb = zffVar;
-        dpf.e(zff.class, zffVar);
+/* compiled from: r8-map-id-a1fbd2bd6d1f506293aad2a8b3024b9d8b92e90e827b38a0958e3a1a37fff2c9 */
+/* loaded from: classes.dex */
+public final class zff implements gff {
+    public final f66 a;
+    public final qef b;
+
+    public zff(Context context, qef qefVar) {
+        this.b = qefVar;
+        o61 o61Var = o61.e;
+        gbc.b(context);
+        ebc c = gbc.a().c(o61Var);
+        if (o61.d.contains(new q54("json"))) {
+            new f66(new s9f(c, (byte) 4));
+        }
+        this.a = new f66(new s9f(c, (byte) 5));
     }
 
-    @Override // dpf
-    public final Object h(int i, dpf dpfVar) {
-        int i2 = i - 1;
-        if (i2 == 0) {
-            return (byte) 1;
-        }
-        if (i2 == 2) {
-            return new arf(zzb, "\u0001\t\u0000\u0001\u0001\t\t\u0000\u0001\u0000\u0001ဈ\u0000\u0002ဂ\u0001\u0003ဂ\u0002\u0004\u001b\u0005င\u0003\u0006ဇ\u0004\u0007ဈ\u0005\bဂ\u0006\tဂ\u0007", new Object[]{"zzd", "zze", "zzf", "zzg", "zzh", wff.class, "zzi", "zzj", "zzk", "zzl", "zzm"});
-        }
-        if (i2 == 3) {
-            return new zff();
-        }
-        if (i2 == 4) {
-            return new eje(zzb);
-        }
-        if (i2 != 5) {
-            return null;
-        }
-        return zzb;
+    @Override // gff
+    public final void a(dy dyVar) {
+        this.b.getClass();
+        ((fbc) this.a.get()).a(dyVar.b ? ma0.a(dyVar.k()) : new ma0(null, dyVar.k(), wr8.b, null), new knb((byte) 20));
     }
 }

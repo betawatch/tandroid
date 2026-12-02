@@ -1,507 +1,83 @@
 // default package
 
-import android.animation.ValueAnimator;
 import android.content.Context;
-import android.text.SpannableString;
-import android.text.TextUtils;
-import android.util.LongSparseArray;
-import android.view.View;
-import android.widget.FrameLayout;
-import java.util.ArrayList;
-import java.util.HashSet;
-import org.telegram.messenger.Utilities;
-import org.telegram.messenger.beta.R;
-import org.telegram.tgnet.ConnectionsManager;
-import org.telegram.tgnet.TLRPC;
-import org.telegram.tgnet.tl.TL_bots;
-import org.telegram.tgnet.tl.TL_stories;
-import org.telegram.ui.ActionBar.e;
-import org.telegram.ui.Components.ChatAttachAlertPhotoLayout;
+import android.graphics.Canvas;
 
-/* compiled from: r8-map-id-f62e236920763c998eb624a0ee24bec0d616b5d14d253ce5ce80e1d3a8d76c43 */
+/* compiled from: r8-map-id-a1fbd2bd6d1f506293aad2a8b3024b9d8b92e90e827b38a0958e3a1a37fff2c9 */
 /* loaded from: classes2.dex */
-public abstract class vr0 extends FrameLayout implements xsb, kr7 {
-    public static LongSparseArray F;
-    public static LongSparseArray G;
-    public int E;
-    public final e a;
-    public final int b;
-    public final atb c;
-    public final long d;
-    public final rab e;
-    public final ArrayList f;
-    public final ArrayList h;
-    public final fr0 n;
-    public final aoc r;
-    public Boolean s;
-    public int w;
-    public float x;
-    public ValueAnimator y;
+public final class vr0 extends koa {
+    public final /* synthetic */ ds0 v3;
 
-    public vr0(Context context, e eVar, long j) {
+    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
+    public vr0(ds0 ds0Var, Context context) {
         super(context);
-        this.f = new ArrayList();
-        this.h = new ArrayList();
-        this.s = null;
-        this.w = gl.q.y;
-        this.E = Utilities.j(wja.q1, 6, 2);
-        this.a = eVar;
-        int currentAccount = eVar.getCurrentAccount();
-        this.b = currentAccount;
-        atb resourceProvider = eVar.getResourceProvider();
-        this.c = resourceProvider;
-        this.d = j;
-        setBackgroundColor(etb.v(etb.v0(etb.d6, resourceProvider), etb.p1(0.04f, etb.v0(etb.G6, resourceProvider))));
-        LongSparseArray longSparseArray = G;
-        if (longSparseArray == null) {
-            longSparseArray = new LongSparseArray();
-            G = longSparseArray;
-        }
-        long j2 = currentAccount;
-        LongSparseArray longSparseArray2 = (LongSparseArray) longSparseArray.get(j2);
-        if (longSparseArray2 == null) {
-            LongSparseArray longSparseArray3 = G;
-            LongSparseArray longSparseArray4 = new LongSparseArray();
-            longSparseArray3.put(j2, longSparseArray4);
-            longSparseArray2 = longSparseArray4;
-        }
-        rab rabVar = (rab) longSparseArray2.get(j);
-        if (rabVar == null) {
-            rab rabVar2 = new rab(currentAccount, j, "", null);
-            longSparseArray2.put(j, rabVar2);
-            rabVar = rabVar2;
-        }
-        this.e = rabVar;
-        bla blaVar = (bla) this;
-        fr0 fr0Var = new fr0(blaVar, context);
-        this.n = fr0Var;
-        fr0Var.setAllowDisallowInterceptTouch(true);
-        fr0Var.setAdapter(new mn0((byte) 1, context, blaVar));
-        addView(fr0Var, vxe.e(-1, -1, or7.D1));
-        aoc k = fr0Var.k(9, true);
-        this.r = k;
-        k.r = 12;
-        k.setPreTabClick(new ng0(blaVar, (byte) 10));
-        addView(k, vxe.e(-1, 42, 48));
-        i(false);
+        this.v3 = ds0Var;
     }
 
-    public final void a(String str) {
-        e eVar = this.a;
-        if (eVar == null || eVar.getParentActivity() == null) {
-            return;
-        }
-        j22 j22Var = new j22(eVar.getParentActivity(), eVar, false, false, false, this.c);
-        j22Var.X0(1, false);
-        j22Var.c2 = true;
-        j22Var.b2 = false;
-        j22Var.v2.setText(ue6.M0(2131752078, null));
-        j22Var.p1.getClass();
-        ChatAttachAlertPhotoLayout.x0();
-        j22Var.d3 = new u07((Object) this, (Object) j22Var, (Object) str, (byte) 10);
-        j22Var.v0();
-        j22Var.show();
+    @Override // koa
+    public final boolean H1() {
+        return this.v3.b;
     }
 
-    public final void b(String str) {
-        rab rabVar;
-        TLRPC.MessageMedia messageMedia;
-        if (TextUtils.isEmpty(str)) {
-            return;
-        }
-        this.e.G.remove(str);
-        this.h.remove(str);
+    @Override // koa, mc9, android.view.ViewGroup, android.view.View
+    public final void dispatchDraw(Canvas canvas) {
+        super.dispatchDraw(canvas);
         int i = 0;
-        while (true) {
-            ArrayList arrayList = this.f;
-            if (i >= arrayList.size()) {
-                rabVar = null;
-                break;
-            }
-            rabVar = (rab) arrayList.get(i);
-            if (rabVar != null && TextUtils.equals(rabVar.E, str)) {
-                break;
-            } else {
-                i++;
+        for (int i2 = 0; i2 < getChildCount(); i2++) {
+            int bottom = getChildAt(i2).getBottom() - getPaddingTop();
+            if (bottom > i) {
+                i = bottom;
             }
         }
-        if (rabVar != null) {
-            ArrayList arrayList2 = rabVar.i;
-            TL_bots.deletePreviewMedia deletepreviewmedia = new TL_bots.deletePreviewMedia();
-            int i2 = this.b;
-            deletepreviewmedia.bot = fg7.s1(i2).o1(this.d);
-            deletepreviewmedia.lang_code = str;
-            for (int i3 = 0; i3 < arrayList2.size(); i3++) {
-                TL_stories.StoryItem storyItem = ((z77) arrayList2.get(i3)).l;
-                if (storyItem != null && (messageMedia = storyItem.media) != null) {
-                    deletepreviewmedia.media.add(fg7.n5(messageMedia));
+        float f = i;
+        ds0 ds0Var = this.v3;
+        as0 as0Var = ds0Var.K;
+        if (ds0Var.b) {
+            nna nnaVar = ds0Var.r;
+            int i3 = 0;
+            for (int i4 = 0; i4 < nnaVar.getChildCount(); i4++) {
+                int bottom2 = nnaVar.getChildAt(i4).getBottom() - nnaVar.getPaddingTop();
+                if (bottom2 > i3) {
+                    i3 = bottom2;
                 }
             }
-            ConnectionsManager.getInstance(i2).sendRequest(deletepreviewmedia, null);
+            f = ol.S1(f, i3, ds0Var.c);
         }
-        i(true);
-        this.r.e(-1, 0);
+        as0Var.setVisibility(ds0Var.w.b() <= 0 ? 8 : 0);
+        as0Var.setTranslationY(f);
     }
 
-    public abstract boolean c(z77 z77Var);
-
-    public final boolean d() {
-        rab rabVar;
-        View currentView = this.n.getCurrentView();
-        if (!(currentView instanceof rr0) || (rabVar = ((rr0) currentView).a) == null) {
-            return true;
-        }
-        ArrayList arrayList = rabVar.i;
-        for (int i = 0; i < arrayList.size(); i++) {
-            if (!c((z77) arrayList.get(i))) {
-                return false;
-            }
-        }
-        return true;
+    @Override // koa
+    public final int getAnimateToColumnsCount() {
+        return this.v3.e;
     }
 
-    @Override // kr7
-    public final void didReceivedNotification(int i, int i2, Object... objArr) {
-        int i3 = or7.A5;
-        fr0 fr0Var = this.n;
-        int i4 = 0;
-        if (i != i3) {
-            if (i == or7.y5) {
-                i(true);
-                View[] viewPages = fr0Var.getViewPages();
-                int length = viewPages.length;
-                while (i4 < length) {
-                    View view = viewPages[i4];
-                    if (view instanceof rr0) {
-                        ((rr0) view).w.f();
-                    }
-                    i4++;
-                }
-                return;
-            }
-            return;
-        }
-        Object obj = objArr[0];
-        rab rabVar = this.e;
-        if (obj == rabVar) {
-            i(true);
-            View[] viewPages2 = fr0Var.getViewPages();
-            int length2 = viewPages2.length;
-            while (i4 < length2) {
-                View view2 = viewPages2[i4];
-                if (view2 instanceof rr0) {
-                    rr0 rr0Var = (rr0) view2;
-                    if (rr0Var.a == rabVar) {
-                        rr0Var.w.f();
-                    }
-                }
-                i4++;
-            }
-            return;
-        }
-        if (this.f.indexOf(obj) >= 0) {
-            for (View view3 : fr0Var.getViewPages()) {
-                if (view3 instanceof rr0) {
-                    rr0 rr0Var2 = (rr0) view3;
-                    if (rr0Var2.a == objArr[0]) {
-                        rr0Var2.w.f();
-                    }
-                }
-            }
-        }
+    @Override // koa
+    public final float getChangeColumnsProgress() {
+        return this.v3.c;
     }
 
-    public abstract boolean e(z77 z77Var);
-
-    public final void f() {
-        rab rabVar;
-        View currentView = this.n.getCurrentView();
-        if (!(currentView instanceof rr0) || (rabVar = ((rr0) currentView).a) == null) {
-            return;
-        }
-        ArrayList arrayList = rabVar.i;
-        for (int i = 0; i < arrayList.size(); i++) {
-            if (!c((z77) arrayList.get(i))) {
-                e((z77) arrayList.get(i));
-            }
-        }
+    @Override // koa
+    public final int getColumnsCount() {
+        return this.v3.d;
     }
 
-    public abstract boolean g(z77 z77Var);
-
-    public String getBotPreviewsSubtitle() {
-        int i;
-        int i2;
-        TLRPC.MessageMedia messageMedia;
-        StringBuilder sb = new StringBuilder();
-        View currentView = this.n.getCurrentView();
-        if (currentView instanceof rr0) {
-            rab rabVar = ((rr0) currentView).a;
-            if (rabVar != null) {
-                ArrayList arrayList = rabVar.i;
-                i = 0;
-                i2 = 0;
-                for (int i3 = 0; i3 < arrayList.size(); i3++) {
-                    z77 z77Var = (z77) arrayList.get(i3);
-                    TL_stories.StoryItem storyItem = z77Var.l;
-                    if (storyItem != null && (messageMedia = storyItem.media) != null) {
-                        if (z77.J4(messageMedia.document)) {
-                            i2++;
-                        } else if (z77Var.l.media.photo != null) {
-                            i++;
-                        }
-                    }
-                }
-            } else {
-                i = 0;
-                i2 = 0;
-            }
-            if (i == 0 && i2 == 0) {
-                return ue6.M0(2131752990, null);
-            }
-            if (i > 0) {
-                sb.append(ue6.G(i, "Images", new Object[0]));
-            }
-            if (i2 > 0) {
-                if (sb.length() > 0) {
-                    sb.append(", ");
-                }
-                sb.append(ue6.G(i2, "Videos", new Object[0]));
-            }
-        }
-        return sb.toString();
-    }
-
-    public String getCurrentLang() {
-        View view;
-        rab rabVar;
-        fr0 fr0Var = this.n;
-        View[] viewPages = fr0Var.getViewPages();
-        if (Math.abs(fr0Var.getCurrentPosition() - fr0Var.getPositionAnimated()) >= 0.5f || (view = viewPages[1]) == null) {
-            view = viewPages[0];
-        }
-        if (!(view instanceof rr0) || (rabVar = ((rr0) view).a) == null) {
+    @Override // koa
+    public final ub9 getMovingAdapter() {
+        ds0 ds0Var = this.v3;
+        if (ds0Var.H.E != 0 || ds0Var.a0.H.F1) {
             return null;
         }
-        return rabVar.E;
+        return ds0Var.w;
     }
 
-    public rab getCurrentList() {
-        rab rabVar;
-        View currentView = this.n.getCurrentView();
-        if (!(currentView instanceof rr0) || (rabVar = ((rr0) currentView).a) == null) {
-            return null;
-        }
-        return rabVar;
+    @Override // koa
+    public final ub9 getSupportingAdapter() {
+        return this.v3.x;
     }
 
-    public ub9 getCurrentListView() {
-        View currentView = this.n.getCurrentView();
-        if (currentView instanceof rr0) {
-            return ((rr0) currentView).f;
-        }
-        return null;
-    }
-
-    public int getItemsCount() {
-        rab rabVar;
-        View currentView = this.n.getCurrentView();
-        if (!(currentView instanceof rr0) || (rabVar = ((rr0) currentView).a) == null) {
-            return 0;
-        }
-        return rabVar.i.size();
-    }
-
-    public int getStartedTrackingX() {
-        return 0;
-    }
-
-    public final void h() {
-        rab rabVar;
-        View currentView = this.n.getCurrentView();
-        if (!(currentView instanceof rr0) || (rabVar = ((rr0) currentView).a) == null) {
-            return;
-        }
-        ArrayList arrayList = rabVar.i;
-        for (int i = 0; i < arrayList.size(); i++) {
-            if (c((z77) arrayList.get(i))) {
-                g((z77) arrayList.get(i));
-            }
-        }
-    }
-
-    public final void i(boolean z) {
-        rab rabVar;
-        ddb ddbVar;
-        ArrayList arrayList = new ArrayList(this.e.G);
-        ArrayList arrayList2 = this.h;
-        int size = arrayList2.size();
-        int i = 0;
-        while (i < size) {
-            Object obj = arrayList2.get(i);
-            i++;
-            String str = (String) obj;
-            if (!arrayList.contains(str)) {
-                arrayList.add(str);
-            }
-        }
-        ebb O1 = fg7.s1(this.b).O1();
-        long j = this.d;
-        ArrayList E = O1.E(j);
-        if (E != null) {
-            int size2 = E.size();
-            int i2 = 0;
-            while (i2 < size2) {
-                Object obj2 = E.get(i2);
-                i2++;
-                dbb dbbVar = (dbb) obj2;
-                if (dbbVar != null && (ddbVar = dbbVar.c) != null && ddbVar.J0 == j && !TextUtils.isEmpty(ddbVar.K0) && !arrayList.contains(ddbVar.K0)) {
-                    arrayList.add(ddbVar.K0);
-                }
-            }
-        }
-        ArrayList arrayList3 = this.f;
-        ArrayList arrayList4 = new ArrayList(arrayList3);
-        arrayList3.clear();
-        int size3 = arrayList.size();
-        int i3 = 0;
-        while (i3 < size3) {
-            Object obj3 = arrayList.get(i3);
-            i3++;
-            String str2 = (String) obj3;
-            int i4 = 0;
-            while (true) {
-                if (i4 >= arrayList4.size()) {
-                    rabVar = null;
-                    break;
-                } else {
-                    if (TextUtils.equals(((rab) arrayList4.get(i4)).E, str2)) {
-                        rabVar = (rab) arrayList4.get(i4);
-                        break;
-                    }
-                    i4++;
-                }
-            }
-            if (rabVar == null) {
-                rab rabVar2 = new rab(this.b, this.d, str2, null);
-                rabVar2.H(null);
-                rabVar = rabVar2;
-            }
-            arrayList3.add(rabVar);
-        }
-        fr0 fr0Var = this.n;
-        fr0Var.l(true);
-        SpannableString spannableString = new SpannableString("+ ".concat(ue6.M0(2131746425, null)));
-        zn2 zn2Var = new zn2(R.drawable.msg_filled_plus, 0);
-        zn2Var.I = 0.9f;
-        zn2Var.J = 0.9f;
-        zn2Var.H = 0.85f;
-        spannableString.setSpan(zn2Var, 0, 1, 33);
-        aoc aocVar = this.r;
-        aocVar.a(-1, spannableString);
-        aocVar.y.f();
-        boolean z2 = arrayList3.size() + 1 > 1;
-        Boolean bool = this.s;
-        if (bool == null || bool.booleanValue() != z2) {
-            ValueAnimator valueAnimator = this.y;
-            if (valueAnimator != null) {
-                valueAnimator.cancel();
-            }
-            this.s = Boolean.valueOf(z2);
-            if (!z) {
-                this.x = z2 ? 1.0f : 0.0f;
-                aocVar.setTranslationY(gl.M(z2 ? 0.0f : -42.0f));
-                fr0Var.setTranslationY(gl.M(z2 ? 42.0f : 0.0f));
-                return;
-            }
-            ValueAnimator ofFloat = ValueAnimator.ofFloat(this.x, z2 ? 1.0f : 0.0f);
-            this.y = ofFloat;
-            ofFloat.addUpdateListener(new g0(this, (byte) 18));
-            this.y.addListener(new y7((byte) 6, (Object) this, z2));
-            this.y.setDuration(320L);
-            this.y.setInterpolator(q53.h);
-            this.y.start();
-        }
-    }
-
-    public final void j() {
-        View currentView = this.n.getCurrentView();
-        if (currentView instanceof rr0) {
-            rr0 rr0Var = (rr0) currentView;
-            jr0 jr0Var = rr0Var.f;
-            for (int i = 0; i < jr0Var.getChildCount(); i++) {
-                View childAt = jr0Var.getChildAt(i);
-                if (childAt instanceof joa) {
-                    joa joaVar = (joa) childAt;
-                    joaVar.i(rr0Var.a0.c(joaVar.getMessageObject()), true);
-                }
-            }
-        }
-    }
-
-    @Override // android.view.ViewGroup, android.view.View
-    public final void onAttachedToWindow() {
-        super.onAttachedToWindow();
-        LongSparseArray longSparseArray = F;
-        if (longSparseArray == null) {
-            longSparseArray = new LongSparseArray();
-            F = longSparseArray;
-        }
-        int i = this.b;
-        long j = i;
-        LongSparseArray longSparseArray2 = (LongSparseArray) longSparseArray.get(j);
-        if (longSparseArray2 == null) {
-            LongSparseArray longSparseArray3 = F;
-            LongSparseArray longSparseArray4 = new LongSparseArray();
-            longSparseArray3.put(j, longSparseArray4);
-            longSparseArray2 = longSparseArray4;
-        }
-        longSparseArray2.put(this.d, this);
-        or7.f(i).b(this, or7.A5);
-        or7.f(i).b(this, or7.y5);
-    }
-
-    @Override // android.view.ViewGroup, android.view.View
-    public final void onDetachedFromWindow() {
-        super.onDetachedFromWindow();
-        LongSparseArray longSparseArray = F;
-        if (longSparseArray == null) {
-            longSparseArray = new LongSparseArray();
-            F = longSparseArray;
-        }
-        int i = this.b;
-        LongSparseArray longSparseArray2 = (LongSparseArray) longSparseArray.get(i);
-        if (longSparseArray2 != null) {
-            longSparseArray2.remove(this.d);
-        }
-        or7.f(i).n(this, or7.A5);
-        or7.f(i).n(this, or7.y5);
-    }
-
-    public void setVisibleHeight(int i) {
-        this.w = i;
-        View[] viewPages = this.n.getViewPages();
-        if (viewPages != null) {
-            for (View view : viewPages) {
-                if (view instanceof rr0) {
-                    ((rr0) view).setVisibleHeight(i);
-                }
-            }
-        }
-    }
-
-    @Override // xsb
-    public final void updateColors() {
-        atb atbVar = this.c;
-        try {
-            setBackgroundColor(etb.v(etb.v0(etb.d6, atbVar), etb.p1(0.04f, etb.v0(etb.G6, atbVar))));
-            invalidate();
-        } catch (Exception e) {
-            zd4.g(e, true);
-        }
-    }
-
-    @Override // xsb
-    public final void addColorKeys(HashSet hashSet) {
+    @Override // koa
+    public final nna getSupportingListView() {
+        return this.v3.r;
     }
 }

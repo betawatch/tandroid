@@ -1,134 +1,100 @@
 // default package
 
-import android.content.Context;
-import android.os.Bundle;
-import android.view.View;
-import android.widget.FrameLayout;
-import java.util.Locale;
-import org.telegram.messenger.MediaController;
-import org.telegram.messenger.beta.R;
-import org.telegram.ui.ActionBar.AlertDialog$Builder;
-import org.telegram.ui.ActionBar.e;
+import android.os.SystemClock;
+import java.io.File;
+import java.io.IOException;
 
-/* compiled from: r8-map-id-f62e236920763c998eb624a0ee24bec0d616b5d14d253ce5ce80e1d3a8d76c43 */
-/* loaded from: classes2.dex */
-public final class eu9 extends e {
-    public static final int[] d = {750000, 1000000, 1200000, 2000000};
+/* compiled from: r8-map-id-a1fbd2bd6d1f506293aad2a8b3024b9d8b92e90e827b38a0958e3a1a37fff2c9 */
+/* loaded from: classes3.dex */
+public final /* synthetic */ class eu9 implements Runnable {
     public final /* synthetic */ byte a;
-    public ub9 b;
-    public tb9 c;
+    public final /* synthetic */ tu9 b;
 
-    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
-    public /* synthetic */ eu9(Bundle bundle, byte b) {
-        super(bundle);
+    public /* synthetic */ eu9(tu9 tu9Var, byte b) {
         this.a = b;
+        this.b = tu9Var;
     }
 
-    public static String b0(int i) {
-        if (i % 1000000 == 0) {
-            return (i / 1000000) + " Mbps";
-        }
-        if (i > 1000000) {
-            return String.format(Locale.US, "%.1f Mbps", Float.valueOf(i / 1000000.0f));
-        }
-        return (i / 1000) + " kbps";
-    }
-
-    public final void c0(int i) {
-        if (i != 1) {
-            if (MediaController.v0(this.currentAccount) && i == 2) {
-                AlertDialog$Builder alertDialog$Builder = new AlertDialog$Builder(getParentActivity());
-                alertDialog$Builder.a.S = ue6.M0(2131753907, null);
-                alertDialog$Builder.e(new CharSequence[]{ue6.M0(2131753906, null), ue6.M0(2131753905, null)}, new b30(this, (byte) 0));
-                showDialog(alertDialog$Builder.a);
-                return;
-            }
-            return;
-        }
-        tm0 tm0Var = lnd.b;
-        boolean z = !MediaController.v0(this.currentAccount);
-        synchronized (tm0Var) {
-            tm0Var.e = z;
-            tm0Var.d = true;
-            tm0Var.c = true;
-            xga.a.edit().putBoolean("audio_recorder_v2_enabled", z).apply();
-        }
-        ((c30) this.c).f();
-    }
-
-    @Override // org.telegram.ui.ActionBar.e
-    public final View createView(Context context) {
-        byte b = 0;
+    @Override // java.lang.Runnable
+    public final void run() {
+        byte b = 3;
         switch (this.a) {
             case 0:
-                setHasOwnBackground(true);
-                this.simpleActionBar.setBackButtonImage(R.drawable.ic_ab_back);
-                this.simpleActionBar.setTitle(ue6.M0(2131745699, null));
-                this.simpleActionBar.setActionBarMenuOnItemClick(new ms8(this, (byte) 10));
-                FrameLayout frameLayout = new FrameLayout(context);
-                this.fragmentView = frameLayout;
-                ub9 ub9Var = new ub9(context, null);
-                this.b = ub9Var;
-                ub9Var.x1();
-                this.b.setSectionsDrawBackground(true);
-                this.b.setLayoutManager(new a86());
-                this.b.setVerticalScrollBarEnabled(false);
-                ub9 ub9Var2 = this.b;
-                zx0 zx0Var = new zx0(context);
-                this.c = zx0Var;
-                ub9Var2.setAdapter(zx0Var);
-                this.b.setOnItemClickListener(new l89(this, (byte) 3));
-                frameLayout.addView(this.b, vxe.c(-1.0f, -1));
-                break;
+                tu9 tu9Var = this.b;
+                nt9 nt9Var = tu9Var.V;
+                File file = tu9Var.W;
+                if (nt9Var != null) {
+                    try {
+                        synchronized (nt9Var) {
+                            nt9Var.x = true;
+                            try {
+                                nt9Var.g();
+                            } finally {
+                                nt9Var.x = false;
+                            }
+                        }
+                    } catch (IOException unused) {
+                    }
+                    s4f.c(nt9Var.a);
+                }
+                if (file != null) {
+                    s4f.c(file);
+                    return;
+                }
+                return;
+            case 1:
+                tu9 tu9Var2 = this.b;
+                if (tu9Var2.b0 == 3) {
+                    tu9Var2.q();
+                    return;
+                }
+                return;
+            case 2:
+                tu9 tu9Var3 = this.b;
+                int i = tu9Var3.b0;
+                if (i == 2 || i == 6) {
+                    tu9Var3.K = SystemClock.elapsedRealtime();
+                    tu9Var3.m.b("recording started: retainedDurationMs=" + tu9Var3.J);
+                    tu9Var3.x(3);
+                    long j = ((long) tu9Var3.r) - tu9Var3.J;
+                    if (j > 0 && !tu9Var3.E) {
+                        tu9Var3.i.postDelayed(tu9Var3.Y, j);
+                        return;
+                    } else {
+                        tu9Var3.E = false;
+                        tu9Var3.q();
+                        return;
+                    }
+                }
+                return;
             default:
-                setHasOwnBackground(true);
-                this.simpleActionBar.setBackButtonImage(R.drawable.ic_ab_back);
-                this.simpleActionBar.setTitle(ue6.M0(2131753904, null));
-                this.simpleActionBar.setActionBarMenuOnItemClick(new r8(this, (byte) 4));
-                FrameLayout frameLayout2 = new FrameLayout(context);
-                this.fragmentView = frameLayout2;
-                ub9 ub9Var3 = new ub9(context, null);
-                this.b = ub9Var3;
-                ub9Var3.setSectionsDrawBackground(true);
-                this.b.x1();
-                this.b.setLayoutManager(new a86());
-                this.b.setVerticalScrollBarEnabled(false);
-                ub9 ub9Var4 = this.b;
-                c30 c30Var = new c30(this, context, b);
-                this.c = c30Var;
-                ub9Var4.setAdapter(c30Var);
-                this.b.setOnItemClickListener(new u(this, (byte) 5));
-                frameLayout2.addView(this.b, vxe.c(-1.0f, -1));
-                break;
+                tu9 tu9Var4 = this.b;
+                tu9Var4.F = false;
+                tu9Var4.m.b("recording segment stopped: state=" + dn9.A(tu9Var4.b0) + ", retainedDurationMs=" + tu9Var4.J);
+                if (tu9Var4.D) {
+                    tu9Var4.D = false;
+                    tu9Var4.i();
+                    return;
+                }
+                if (tu9Var4.B) {
+                    tu9Var4.B = false;
+                    tu9Var4.j.execute(new qf7((Object) tu9Var4, (Object) tu9Var4.V, tu9Var4.C, (Object) tu9Var4.U, (byte) 12));
+                    return;
+                }
+                if (tu9Var4.b0 == 4) {
+                    try {
+                        File d = tu9Var4.d("round_video_preview_");
+                        tu9Var4.W = d;
+                        tu9Var4.O = System.nanoTime();
+                        tu9Var4.m.b("preview snapshot started: file=" + d.getName());
+                        tu9Var4.j.execute(new is9(tu9Var4, tu9Var4.V, d, b));
+                        return;
+                    } catch (IOException e) {
+                        tu9Var4.h(e);
+                        return;
+                    }
+                }
+                return;
         }
-        return this.fragmentView;
-    }
-
-    public final void d0(int i, CharSequence[] charSequenceArr, af8 af8Var) {
-        AlertDialog$Builder alertDialog$Builder = new AlertDialog$Builder(getParentActivity());
-        String M0 = ue6.M0(i, null);
-        hd hdVar = alertDialog$Builder.a;
-        hdVar.S = M0;
-        alertDialog$Builder.e(charSequenceArr, new nh((Object) this, (Object) af8Var, (byte) 10));
-        showDialog(hdVar);
-    }
-
-    @Override // org.telegram.ui.ActionBar.e
-    public final ub9 getListViewForSimpleGlass() {
-        switch (this.a) {
-        }
-        return this.b;
-    }
-
-    @Override // org.telegram.ui.ActionBar.e
-    public final boolean isSupportEdgeToEdge() {
-        byte b = this.a;
-        return true;
-    }
-
-    @Override // org.telegram.ui.ActionBar.e
-    public final boolean useSimpleActionBar() {
-        byte b = this.a;
-        return true;
     }
 }

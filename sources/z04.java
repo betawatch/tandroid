@@ -2,57 +2,69 @@
 
 import android.content.Context;
 import android.view.MotionEvent;
+import android.view.View;
+import android.widget.FrameLayout;
+import org.telegram.tgnet.TLObject;
 
-/* compiled from: r8-map-id-f62e236920763c998eb624a0ee24bec0d616b5d14d253ce5ce80e1d3a8d76c43 */
+/* compiled from: r8-map-id-a1fbd2bd6d1f506293aad2a8b3024b9d8b92e90e827b38a0958e3a1a37fff2c9 */
 /* loaded from: classes2.dex */
-public final class z04 extends ub9 {
-    public boolean f3;
-    public boolean g3;
-    public final /* synthetic */ w34 h3;
+public final class z04 extends m0a {
+    public int h;
+    public boolean n;
+    public float r;
+    public final /* synthetic */ a14 s;
 
     /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
-    public z04(w34 w34Var, Context context) {
-        super(context, null);
-        this.h3 = w34Var;
-    }
-
-    @Override // ub9, androidx.recyclerview.widget.RecyclerView, android.view.ViewGroup
-    public final boolean onInterceptTouchEvent(MotionEvent motionEvent) {
-        vx2 e = vx2.e();
-        w34 w34Var = this.h3;
-        return super.onInterceptTouchEvent(motionEvent) || e.h(motionEvent, w34Var.i0, w34Var.h2, this.o2);
-    }
-
-    @Override // ub9, androidx.recyclerview.widget.RecyclerView, android.view.ViewGroup, android.view.View
-    public final void onLayout(boolean z, int i, int i2, int i3, int i4) {
-        w34 w34Var = this.h3;
-        if (w34Var.r0 && w34Var.o0.H > 1) {
-            this.f3 = true;
-            w34Var.j0.g1(0, 0);
-            w34Var.p0.setVisibility(0);
-            w34Var.q0.k(0, 0);
-            w34Var.r0 = false;
-            this.f3 = false;
+    public z04(a14 a14Var, Context context) {
+        super(context);
+        this.s = a14Var;
+        boolean z = a14Var.h;
+        this.n = z;
+        this.r = z ? 1.0f : 0.0f;
+        setSmoothScrollingEnabled(true);
+        setHorizontalScrollBarEnabled(false);
+        setVerticalScrollBarEnabled(false);
+        setNestedScrollingEnabled(true);
+        lub lubVar = new lub((byte) 5, context, this);
+        this.b = lubVar;
+        lubVar.setOrientation(0);
+        addView(this.b, new FrameLayout.LayoutParams(-2, -1));
+        for (int i = 0; i < 8; i++) {
+            int i2 = a14.e0[i];
+            y04 y04Var = new y04(this, context, a14.f0[i]);
+            y04Var.setContentDescription(a14.f(i));
+            this.b.addView(y04Var);
         }
-        super.onLayout(z, i, i2, i3, i4);
-        w34Var.k(true);
     }
 
-    @Override // ub9, androidx.recyclerview.widget.RecyclerView, android.view.View
+    public final void d(MotionEvent motionEvent) {
+        if (!this.n || this.d) {
+            return;
+        }
+        int action = motionEvent.getAction();
+        if (action != 0) {
+            if (action == 1) {
+                this.a = false;
+                return;
+            } else if (action != 2) {
+                return;
+            }
+        }
+        this.a = true;
+        if (!this.d) {
+            this.e = -1;
+        }
+        this.s.requestDisallowInterceptTouchEvent(true);
+    }
+
+    @Override // android.widget.HorizontalScrollView, android.widget.FrameLayout, android.view.View
     public final void onMeasure(int i, int i2) {
-        super.onMeasure(i, i2);
-        if (this.g3) {
-            return;
-        }
-        this.h3.o0.f();
-        this.g3 = true;
+        super.onMeasure(View.MeasureSpec.makeMeasureSpec(ol.V1(this.r, ol.M(30.0f), ol.M(Math.min(5.7f, this.b.getChildCount()) * 32.0f)), TLObject.FLAG_30), View.MeasureSpec.makeMeasureSpec(ol.M(30.0f), TLObject.FLAG_30));
     }
 
-    @Override // ub9, androidx.recyclerview.widget.RecyclerView, android.view.View, android.view.ViewParent
-    public final void requestLayout() {
-        if (this.f3) {
-            return;
-        }
-        super.requestLayout();
+    @Override // m0a, android.widget.HorizontalScrollView, android.view.View
+    public final boolean onTouchEvent(MotionEvent motionEvent) {
+        d(motionEvent);
+        return super.onTouchEvent(motionEvent);
     }
 }

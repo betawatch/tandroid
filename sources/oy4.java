@@ -1,46 +1,37 @@
 // default package
 
-/* compiled from: r8-map-id-f62e236920763c998eb624a0ee24bec0d616b5d14d253ce5ce80e1d3a8d76c43 */
-/* loaded from: classes2.dex */
-public final /* synthetic */ class oy4 implements Runnable {
-    public final /* synthetic */ byte a;
-    public final /* synthetic */ vy4 b;
+import android.os.Bundle;
+import org.json.JSONObject;
 
-    public /* synthetic */ oy4(vy4 vy4Var, byte b) {
-        this.a = b;
-        this.b = vy4Var;
-    }
+/* compiled from: r8-map-id-a1fbd2bd6d1f506293aad2a8b3024b9d8b92e90e827b38a0958e3a1a37fff2c9 */
+/* loaded from: classes.dex */
+public final class oy4 extends h43 {
+    public final String e;
 
-    @Override // java.lang.Runnable
-    public final void run() {
-        byte b = this.a;
-        vy4 vy4Var = this.b;
-        switch (b) {
-            case 0:
-                p8d p8dVar = vy4Var.m1;
-                bb2 bb2Var = vy4Var.l1;
-                if (bb2Var != null) {
-                    bb2Var.d();
-                }
-                ty4 ty4Var = vy4Var.x1;
-                if (ty4Var != null) {
-                    ty4Var.setTranslationY(-p8dVar.d());
-                }
-                hn hnVar = vy4Var.r1;
-                if (hnVar != null) {
-                    hnVar.setTranslationY(-p8dVar.d());
-                }
-                vy4Var.y0();
-                break;
-            case 1:
-                vy4Var.x1.performClick();
-                break;
-            case 2:
-                vy4Var.n1.p1();
-                break;
-            default:
-                vy4Var.dismiss();
-                break;
+    /* JADX WARN: Illegal instructions before constructor call */
+    /*
+        Code decompiled incorrectly, please refer to instructions dump.
+    */
+    public oy4(String str) {
+        super("androidx.credentials.TYPE_PUBLIC_KEY_CREDENTIAL", r2, r3, true, d54.a);
+        str.getClass();
+        Bundle bundle = new Bundle();
+        bundle.putString("androidx.credentials.BUNDLE_KEY_SUBTYPE", "androidx.credentials.BUNDLE_VALUE_SUBTYPE_GET_PUBLIC_KEY_CREDENTIAL_OPTION");
+        bundle.putString("androidx.credentials.BUNDLE_KEY_REQUEST_JSON", str);
+        bundle.putByteArray("androidx.credentials.BUNDLE_KEY_CLIENT_DATA_HASH", null);
+        Bundle bundle2 = new Bundle();
+        bundle2.putString("androidx.credentials.BUNDLE_KEY_SUBTYPE", "androidx.credentials.BUNDLE_VALUE_SUBTYPE_GET_PUBLIC_KEY_CREDENTIAL_OPTION");
+        bundle2.putString("androidx.credentials.BUNDLE_KEY_REQUEST_JSON", str);
+        bundle2.putByteArray("androidx.credentials.BUNDLE_KEY_CLIENT_DATA_HASH", null);
+        this.e = str;
+        if (str.length() != 0) {
+            try {
+                new JSONObject(str);
+                return;
+            } catch (Exception unused) {
+            }
         }
+        of6.i("requestJson must not be empty, and must be a valid JSON");
+        throw null;
     }
 }

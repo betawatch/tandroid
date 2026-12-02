@@ -1,54 +1,54 @@
 // default package
 
-import java.nio.charset.StandardCharsets;
+import android.content.Context;
+import android.content.res.Resources;
+import android.graphics.Typeface;
+import java.io.File;
+import java.util.List;
+import org.telegram.tgnet.ConnectionsManager;
 
-/* compiled from: r8-map-id-f62e236920763c998eb624a0ee24bec0d616b5d14d253ce5ce80e1d3a8d76c43 */
+/* compiled from: r8-map-id-a1fbd2bd6d1f506293aad2a8b3024b9d8b92e90e827b38a0958e3a1a37fff2c9 */
 /* loaded from: classes.dex */
 public abstract class p8f {
-    public static int a(int i) {
-        int i2 = 0;
-        while (i > 0) {
-            i2++;
-            i >>>= 1;
+    public static zq4 e(zq4[] zq4VarArr, int i) {
+        int i2 = (i & 1) == 0 ? 400 : 700;
+        boolean z = (i & 2) != 0;
+        zq4 zq4Var = null;
+        int i3 = ConnectionsManager.DEFAULT_DATACENTER_ID;
+        for (zq4 zq4Var2 : zq4VarArr) {
+            int abs = (Math.abs(zq4Var2.c - i2) << 1) + (zq4Var2.d == z ? 0 : 1);
+            if (zq4Var == null || i3 > abs) {
+                zq4Var = zq4Var2;
+                i3 = abs;
+            }
         }
-        return i2;
+        return zq4Var;
     }
 
-    public static bc9 b(n28 n28Var, boolean z, boolean z2) {
-        if (z) {
-            c(3, n28Var, false);
-        }
-        n28Var.y((int) n28Var.r(), StandardCharsets.UTF_8);
-        long r = n28Var.r();
-        String[] strArr = new String[(int) r];
-        for (int i = 0; i < r; i++) {
-            strArr[i] = n28Var.y((int) n28Var.r(), StandardCharsets.UTF_8);
-        }
-        if (z2 && (n28Var.A() & 1) == 0) {
-            throw q28.a("framing bit expected to be set", null);
-        }
-        return new bc9(strArr, (byte) 20);
+    public abstract Typeface a(Context context, vq4 vq4Var, Resources resources, int i);
+
+    public abstract Typeface b(Context context, zq4[] zq4VarArr, int i);
+
+    public Typeface c(Context context, List list, int i) {
+        throw new IllegalStateException("createFromFontInfoWithFallback must only be called on API 29+");
     }
 
-    public static boolean c(int i, n28 n28Var, boolean z) {
-        if (n28Var.a() < 7) {
-            if (z) {
-                return false;
+    public Typeface d(Context context, Resources resources, int i, String str, int i2) {
+        File c = s8f.c(context);
+        Typeface typeface = null;
+        if (c == null) {
+            return null;
+        }
+        try {
+            if (s8f.a(c, resources, i)) {
+                typeface = Typeface.createFromFile(c.getPath());
             }
-            throw q28.a("too short header: " + n28Var.a(), null);
+        } catch (RuntimeException unused) {
+        } catch (Throwable th) {
+            c.delete();
+            throw th;
         }
-        if (n28Var.A() != i) {
-            if (z) {
-                return false;
-            }
-            throw q28.a("expected header type " + Integer.toHexString(i), null);
-        }
-        if (n28Var.A() == 118 && n28Var.A() == 111 && n28Var.A() == 114 && n28Var.A() == 98 && n28Var.A() == 105 && n28Var.A() == 115) {
-            return true;
-        }
-        if (z) {
-            return false;
-        }
-        throw q28.a("expected characters 'vorbis'", null);
+        c.delete();
+        return typeface;
     }
 }

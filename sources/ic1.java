@@ -2,47 +2,67 @@
 
 import org.telegram.tgnet.TLObject;
 
-/* compiled from: r8-map-id-f62e236920763c998eb624a0ee24bec0d616b5d14d253ce5ce80e1d3a8d76c43 */
-/* loaded from: classes3.dex */
-public final /* synthetic */ class ic1 implements Runnable {
-    public final /* synthetic */ byte a;
-    public final /* synthetic */ lgb b;
+/* compiled from: r8-map-id-a1fbd2bd6d1f506293aad2a8b3024b9d8b92e90e827b38a0958e3a1a37fff2c9 */
+/* loaded from: classes2.dex */
+public final class ic1 extends zl0 {
+    public final /* synthetic */ byte s;
 
-    public /* synthetic */ ic1(lgb lgbVar, byte b) {
-        this.a = b;
-        this.b = lgbVar;
+    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
+    public /* synthetic */ ic1(int i, stb stbVar) {
+        super(i, stbVar);
+        this.s = (byte) 2;
     }
 
-    @Override // java.lang.Runnable
-    public final void run() {
-        byte b = this.a;
-        lgb lgbVar = this.b;
-        switch (b) {
-            case 0:
-                lgbVar.n();
-                break;
-            case 1:
-                lgbVar.K0 = false;
-                lgbVar.L0 = TLObject.FLAG_31;
-                lgbVar.invalidate();
-                lgbVar.S0.setVisibility(0);
-                lgbVar.T0.setVisibility(0);
-                break;
+    @Override // zl0, yl0
+    public final int V() {
+        switch (this.s) {
+            case 2:
+                return c() ? 117440511 : 285212672;
             default:
-                vgb vgbVar = lgbVar.S1;
-                kgb kgbVar = vgbVar.Y0;
-                if (kgbVar != null) {
-                    kgbVar.P = false;
-                    kgbVar.b();
-                    kgb kgbVar2 = vgbVar.Y0;
-                    kgbVar2.m(0L);
-                    pxb pxbVar = kgbVar2.G;
-                    if (pxbVar != null) {
-                        pxbVar.setProgress(0L);
-                        break;
-                    }
-                }
-                break;
+                return super.V();
         }
+    }
+
+    @Override // zl0
+    public final boolean c() {
+        switch (this.s) {
+            case 0:
+            case 1:
+                return true;
+            default:
+                return super.c();
+        }
+    }
+
+    @Override // zl0, yl0
+    public final int v0() {
+        switch (this.s) {
+            case 2:
+                if (c()) {
+                    return 301989887;
+                }
+                return TLObject.FLAG_29;
+            default:
+                return super.v0();
+        }
+    }
+
+    @Override // zl0, yl0
+    public final int x1() {
+        switch (this.s) {
+            case 2:
+                if (c()) {
+                    return 83886079;
+                }
+                return TLObject.FLAG_29;
+            default:
+                return super.x1();
+        }
+    }
+
+    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
+    public /* synthetic */ ic1(stb stbVar, int i, float f, byte b) {
+        super(stbVar, i, f);
+        this.s = b;
     }
 }

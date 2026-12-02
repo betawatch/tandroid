@@ -1,42 +1,49 @@
 // default package
 
-import android.util.Base64;
-import android.util.Log;
-import java.io.IOException;
-
+/* compiled from: r8-map-id-a1fbd2bd6d1f506293aad2a8b3024b9d8b92e90e827b38a0958e3a1a37fff2c9 */
 /* loaded from: classes.dex */
-public final class mid extends sgd {
-    public final Object i;
-    public String j;
-    public ple k;
+public final class mid implements tjd {
+    public final byte a;
 
-    public mid(is9 is9Var, String str, ple pleVar) {
-        super(is9Var, str, pleVar);
-        this.i = new Object();
+    /* JADX WARN: Multi-variable type inference failed */
+    public mid(int i) {
+        this.a = i;
     }
 
-    @Override // sgd
-    public final Object d(String str) {
-        ple pleVar;
-        try {
-            synchronized (this.i) {
-                if (!str.equals(this.j)) {
-                    ple g = ple.g(Base64.decode(str, 3));
-                    this.j = str;
-                    this.k = g;
-                }
-                pleVar = this.k;
-            }
-            return pleVar;
-        } catch (IOException | IllegalArgumentException unused) {
-            String str2 = this.b;
-            StringBuilder sb = new StringBuilder(String.valueOf(str).length() + str2.length() + 27);
-            sb.append("Invalid byte[] value for ");
-            sb.append(str2);
-            sb.append(": ");
-            sb.append(str);
-            Log.e("PhenotypeFlag", sb.toString());
-            return null;
+    @Override // java.lang.annotation.Annotation
+    public final Class annotationType() {
+        return tjd.class;
+    }
+
+    @Override // java.lang.annotation.Annotation
+    public final boolean equals(Object obj) {
+        if (this == obj) {
+            return true;
         }
+        if (!(obj instanceof tjd)) {
+            return false;
+        }
+        tjd tjdVar = (tjd) obj;
+        return this.a == tjdVar.zza() && njd.a.equals(tjdVar.zzb());
+    }
+
+    @Override // java.lang.annotation.Annotation
+    public final int hashCode() {
+        return (this.a ^ 14552422) + (njd.a.hashCode() ^ 2041407134);
+    }
+
+    @Override // java.lang.annotation.Annotation
+    public final String toString() {
+        return "@com.google.firebase.encoders.proto.Protobuf(tag=" + ((int) this.a) + "intEncoding=" + njd.a + ')';
+    }
+
+    @Override // tjd
+    public final int zza() {
+        return this.a;
+    }
+
+    @Override // tjd
+    public final njd zzb() {
+        return njd.a;
     }
 }

@@ -1,68 +1,19 @@
 // default package
 
-import java.util.List;
-
-/* compiled from: r8-map-id-f62e236920763c998eb624a0ee24bec0d616b5d14d253ce5ce80e1d3a8d76c43 */
+/* compiled from: r8-map-id-a1fbd2bd6d1f506293aad2a8b3024b9d8b92e90e827b38a0958e3a1a37fff2c9 */
 /* loaded from: classes.dex */
-public final class p80 extends f03 {
-    public final int a;
-    public final String b;
-    public final int c;
-    public final int d;
-    public final long e;
-    public final long f;
-    public final long g;
-    public final String h;
-    public final List i;
+public final class p80 implements xv7 {
+    public static final p80 a = new p80();
+    public static final ld4 b = ld4.c("performance");
+    public static final ld4 c = ld4.c("crashlytics");
+    public static final ld4 d = ld4.c("sessionSamplingRate");
 
-    public p80(int i, String str, int i2, int i3, long j, long j2, long j3, String str2, List list) {
-        this.a = i;
-        this.b = str;
-        this.c = i2;
-        this.d = i3;
-        this.e = j;
-        this.f = j2;
-        this.g = j3;
-        this.h = str2;
-        this.i = list;
-    }
-
-    public final boolean equals(Object obj) {
-        if (obj == this) {
-            return true;
-        }
-        if (obj instanceof f03) {
-            p80 p80Var = (p80) ((f03) obj);
-            if (this.a == p80Var.a && this.b.equals(p80Var.b) && this.c == p80Var.c && this.d == p80Var.d && this.e == p80Var.e && this.f == p80Var.f && this.g == p80Var.g) {
-                String str = p80Var.h;
-                String str2 = this.h;
-                if (str2 != null ? str2.equals(str) : str == null) {
-                    List list = p80Var.i;
-                    List list2 = this.i;
-                    if (list2 != null ? list2.equals(list) : list == null) {
-                        return true;
-                    }
-                }
-            }
-        }
-        return false;
-    }
-
-    public final int hashCode() {
-        int hashCode = (((((((this.a ^ 1000003) * 1000003) ^ this.b.hashCode()) * 1000003) ^ this.c) * 1000003) ^ this.d) * 1000003;
-        long j = this.e;
-        int i = (hashCode ^ ((int) ((j >>> 32) ^ j))) * 1000003;
-        long j2 = this.f;
-        int i2 = (i ^ ((int) ((j2 >>> 32) ^ j2))) * 1000003;
-        long j3 = this.g;
-        int i3 = (i2 ^ ((int) ((j3 >>> 32) ^ j3))) * 1000003;
-        String str = this.h;
-        int hashCode2 = (i3 ^ (str == null ? 0 : str.hashCode())) * 1000003;
-        List list = this.i;
-        return hashCode2 ^ (list != null ? list.hashCode() : 0);
-    }
-
-    public final String toString() {
-        return "ApplicationExitInfo{pid=" + this.a + ", processName=" + this.b + ", reasonCode=" + this.c + ", importance=" + this.d + ", pss=" + this.e + ", rss=" + this.f + ", timestamp=" + this.g + ", traceFile=" + this.h + ", buildIdMappingForArch=" + this.i + "}";
+    @Override // o54
+    public final void a(Object obj, Object obj2) {
+        s83 s83Var = (s83) obj;
+        yv7 yv7Var = (yv7) obj2;
+        yv7Var.a(b, s83Var.a);
+        yv7Var.a(c, s83Var.b);
+        yv7Var.f(d, s83Var.c);
     }
 }

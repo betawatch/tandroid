@@ -1,48 +1,45 @@
 // default package
 
-import org.telegram.tgnet.TLRPC;
-import org.telegram.ui.ActionBar.e;
+import android.os.Bundle;
 
-/* compiled from: r8-map-id-f62e236920763c998eb624a0ee24bec0d616b5d14d253ce5ce80e1d3a8d76c43 */
-/* loaded from: classes2.dex */
-public final /* synthetic */ class dq2 implements pi7, mi7 {
-    public final /* synthetic */ int a;
-    public final /* synthetic */ long b;
-    public final /* synthetic */ boolean c;
-    public final /* synthetic */ kr7 d;
-    public final /* synthetic */ Object e;
+/* compiled from: r8-map-id-a1fbd2bd6d1f506293aad2a8b3024b9d8b92e90e827b38a0958e3a1a37fff2c9 */
+/* loaded from: classes3.dex */
+public final /* synthetic */ class dq2 implements Runnable {
+    public final /* synthetic */ byte a;
+    public final /* synthetic */ nq2 b;
 
-    public /* synthetic */ dq2(hd hdVar, e eVar, int i, long j, boolean z) {
-        this.d = hdVar;
-        this.e = eVar;
-        this.a = i;
-        this.b = j;
-        this.c = z;
+    public /* synthetic */ dq2(nq2 nq2Var, byte b) {
+        this.a = b;
+        this.b = nq2Var;
     }
 
-    @Override // mi7
-    public final void i(boolean z) {
-        yk3 yk3Var = (yk3) this.d;
-        TLRPC.Chat chat = (TLRPC.Chat) this.e;
-        yk3Var.Z3(this.a, this.b, chat, this.c, z);
-    }
-
-    @Override // pi7
-    public final void run(long j) {
-        hd hdVar = (hd) this.d;
-        e eVar = (e) this.e;
-        hdVar.dismiss();
-        if (j == 0) {
-            return;
+    @Override // java.lang.Runnable
+    public final void run() {
+        byte b = this.a;
+        nq2 nq2Var = this.b;
+        switch (b) {
+            case 0:
+                nq2Var.q1.d.f3.g1(1, nq2Var.K1.b);
+                nq2Var.h1.a(false, true);
+                nq2Var.p0 = true;
+                jt4 jt4Var = nq2Var.t1;
+                ol.u1(jt4Var.r);
+                jt4Var.r.clearFocus();
+                break;
+            case 1:
+                nq2Var.s1.d.f3.g1(1, nq2Var.K1.b);
+                nq2Var.i1.a(false, true);
+                nq2Var.p0 = true;
+                jt4 jt4Var2 = nq2Var.u1;
+                ol.u1(jt4Var2.r);
+                jt4Var2.r.clearFocus();
+                break;
+            default:
+                Bundle bundle = new Bundle();
+                bundle.putLong("community_id", nq2Var.k1);
+                nq2Var.p1.presentFragment(new np2(bundle));
+                nq2Var.dismiss();
+                break;
         }
-        fg7.s1(this.a).Z2(-j, this.b, false, this.c, new vy((Object) eVar, j, (byte) 1));
-    }
-
-    public /* synthetic */ dq2(yk3 yk3Var, int i, TLRPC.Chat chat, long j, boolean z) {
-        this.d = yk3Var;
-        this.a = i;
-        this.e = chat;
-        this.b = j;
-        this.c = z;
     }
 }

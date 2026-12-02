@@ -1,19 +1,26 @@
 // default package
 
-/* compiled from: r8-map-id-f62e236920763c998eb624a0ee24bec0d616b5d14d253ce5ce80e1d3a8d76c43 */
+/* compiled from: r8-map-id-a1fbd2bd6d1f506293aad2a8b3024b9d8b92e90e827b38a0958e3a1a37fff2c9 */
 /* loaded from: classes.dex */
-public final class ife implements hv7 {
-    public static final ife a = new ife();
+public enum ife {
+    b(Void.class),
+    c(Integer.class),
+    d(Long.class),
+    e(Float.class),
+    f(Double.class),
+    h(Boolean.class),
+    n(String.class),
+    r(i6e.class),
+    s(Integer.class),
+    w(Object.class);
+
+    public final Class a;
 
     static {
-        psb.z(psb.r(vud.class, psb.v(psb.r(vud.class, psb.v(psb.r(vud.class, psb.v(psb.r(vud.class, psb.v(psb.r(vud.class, psb.v(psb.r(vud.class, new ntd(1)), 2)), 3)), 4)), 5)), 6)));
+        i6e i6eVar = i6e.c;
     }
 
-    @Override // t44
-    public final /* synthetic */ void a(Object obj, Object obj2) {
-        if (obj != null) {
-            throw new ClassCastException();
-        }
-        throw null;
+    ife(Class cls) {
+        this.a = cls;
     }
 }

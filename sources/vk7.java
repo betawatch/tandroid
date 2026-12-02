@@ -1,72 +1,30 @@
 // default package
 
-import android.graphics.Bitmap;
-import android.graphics.Paint;
-import android.graphics.PorterDuff;
-import android.graphics.PorterDuffXfermode;
-import android.graphics.Shader;
-import org.telegram.messenger.beta.R;
+/* compiled from: r8-map-id-a1fbd2bd6d1f506293aad2a8b3024b9d8b92e90e827b38a0958e3a1a37fff2c9 */
+/* loaded from: classes.dex */
+public enum vk7 {
+    c(new int[]{0, 0, 0}, 0),
+    d(new int[]{10, 12, 14}, 1),
+    e(new int[]{9, 11, 13}, 2),
+    f(new int[]{0, 0, 0}, 3),
+    h(new int[]{8, 16, 16}, 4),
+    n(new int[]{0, 0, 0}, 7),
+    r(new int[]{8, 10, 12}, 8),
+    s(new int[]{0, 0, 0}, 5),
+    w(new int[]{0, 0, 0}, 9),
+    x(new int[]{8, 10, 12}, 13);
 
-/* compiled from: r8-map-id-f62e236920763c998eb624a0ee24bec0d616b5d14d253ce5ce80e1d3a8d76c43 */
-/* loaded from: classes2.dex */
-public final class vk7 {
-    public final Paint a;
-    public final wk7 b;
-    public final wk7 c;
-    public final wk7 d;
-    public final uk7 e;
-    public final uk7 f;
-    public final float[] g;
-    public byte h;
-    public float i;
+    public final int[] a;
+    public final byte b;
 
-    public vk7() {
-        Paint paint = new Paint();
-        this.a = paint;
-        Shader.TileMode tileMode = Shader.TileMode.CLAMP;
-        this.b = new wk7(tileMode);
-        this.c = new wk7(tileMode);
-        this.d = new wk7(Shader.TileMode.REPEAT);
-        this.e = new uk7(R.raw.wallpaper_pos_intensity);
-        this.f = new uk7(R.raw.wallpaper_neg_intensity);
-        this.g = new float[4];
-        paint.setXfermode(new PorterDuffXfermode(PorterDuff.Mode.SRC));
+    /* JADX WARN: Multi-variable type inference failed */
+    vk7(int[] iArr, int i) {
+        this.a = iArr;
+        this.b = i;
     }
 
-    public final Paint a(Bitmap bitmap, Bitmap bitmap2, Bitmap bitmap3, int i, int i2) {
-        wk7 wk7Var = this.b;
-        boolean b = wk7Var.b(bitmap);
-        wk7 wk7Var2 = this.d;
-        boolean b2 = b | wk7Var2.b(bitmap2);
-        Paint paint = this.a;
-        if (i2 >= 0) {
-            wk7 wk7Var3 = this.c;
-            if ((b2 | wk7Var3.b(bitmap3)) || this.h != 1) {
-                this.h = (byte) 1;
-                uk7 uk7Var = this.e;
-                uk7Var.a.setInputBuffer("shaderPattern", wk7Var2.d);
-                uk7Var.a.setInputBuffer("shaderGradient", wk7Var.d);
-                uk7Var.a.setInputBuffer("shaderGradientSoftLight", wk7Var3.d);
-                uk7Var.a.setFloatUniform("transformGradient", uk7Var.b);
-                uk7Var.a.setFloatUniform("transformPattern", uk7Var.c);
-                paint.setShader(uk7Var.a);
-                return paint;
-            }
-        } else {
-            float a = bze.a((i * (-i2)) / 25500.0f, 0.0f, 1.0f);
-            if (b2 || this.i != a || this.h != 2) {
-                this.h = (byte) 2;
-                this.i = a;
-                uk7 uk7Var2 = this.f;
-                uk7Var2.a.setInputBuffer("shaderPattern", wk7Var2.d);
-                uk7Var2.a.setInputBuffer("shaderGradient", wk7Var.d);
-                uk7Var2.a.setFloatUniform("intensity", a);
-                uk7Var2.a.setFloatUniform("transformGradient", uk7Var2.b);
-                uk7Var2.a.setFloatUniform("transformPattern", uk7Var2.c);
-                paint.setShader(uk7Var2.a);
-                return paint;
-            }
-        }
-        return paint;
+    public final int a(yjc yjcVar) {
+        byte b = yjcVar.a;
+        return this.a[b <= 9 ? (char) 0 : b <= 26 ? (char) 1 : (char) 2];
     }
 }

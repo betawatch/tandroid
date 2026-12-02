@@ -1,112 +1,49 @@
 // default package
 
-import android.content.Context;
-import android.view.MenuItem;
-import android.view.View;
-import androidx.appcompat.widget.ActionBarContextView;
-import java.lang.ref.WeakReference;
+import android.graphics.PointF;
+import java.util.Locale;
+import java.util.regex.Matcher;
+import java.util.regex.Pattern;
 
-/* compiled from: r8-map-id-f62e236920763c998eb624a0ee24bec0d616b5d14d253ce5ce80e1d3a8d76c43 */
+/* compiled from: r8-map-id-a1fbd2bd6d1f506293aad2a8b3024b9d8b92e90e827b38a0958e3a1a37fff2c9 */
 /* loaded from: classes.dex */
-public final class sva extends f9 implements h57 {
-    public Context c;
-    public ActionBarContextView d;
-    public ni2 e;
-    public WeakReference f;
-    public boolean h;
-    public j57 n;
+public final class sva {
+    public static final Pattern a = Pattern.compile("\\{([^}]*)\\}");
+    public static final Pattern b;
+    public static final Pattern c;
+    public static final Pattern d;
 
-    @Override // h57
-    public final boolean B(j57 j57Var, MenuItem menuItem) {
-        return ((sda) this.e.b).z(this, menuItem);
+    static {
+        String str = hic.a;
+        Locale locale = Locale.US;
+        b = Pattern.compile(String.format(locale, "\\\\pos\\((%1$s),(%1$s)\\)", "\\s*\\d+(?:\\.\\d+)?\\s*"));
+        c = Pattern.compile(String.format(locale, "\\\\move\\(%1$s,%1$s,(%1$s),(%1$s)(?:,%1$s,%1$s)?\\)", "\\s*\\d+(?:\\.\\d+)?\\s*"));
+        d = Pattern.compile("\\\\an(\\d+)");
     }
 
-    @Override // h57
-    public final void T1(j57 j57Var) {
-        h();
-        b9 b9Var = this.d.d;
-        if (b9Var != null) {
-            b9Var.l();
+    public static PointF a(String str) {
+        String group;
+        String group2;
+        Matcher matcher = b.matcher(str);
+        Matcher matcher2 = c.matcher(str);
+        boolean find = matcher.find();
+        boolean find2 = matcher2.find();
+        if (find) {
+            if (find2) {
+                bmd.e("SsaStyle.Overrides", "Override has both \\pos(x,y) and \\move(x1,y1,x2,y2); using \\pos values. override='" + str + "'");
+            }
+            group = matcher.group(1);
+            group2 = matcher.group(2);
+        } else {
+            if (!find2) {
+                return null;
+            }
+            group = matcher2.group(1);
+            group2 = matcher2.group(2);
         }
-    }
-
-    @Override // f9
-    public final void b() {
-        if (this.h) {
-            return;
-        }
-        this.h = true;
-        this.e.A(this);
-    }
-
-    @Override // f9
-    public final View c() {
-        WeakReference weakReference = this.f;
-        if (weakReference != null) {
-            return (View) weakReference.get();
-        }
-        return null;
-    }
-
-    @Override // f9
-    public final j57 d() {
-        return this.n;
-    }
-
-    @Override // f9
-    public final wkb e() {
-        return new wkb(this.d.getContext());
-    }
-
-    @Override // f9
-    public final CharSequence f() {
-        return this.d.getSubtitle();
-    }
-
-    @Override // f9
-    public final CharSequence g() {
-        return this.d.getTitle();
-    }
-
-    @Override // f9
-    public final void h() {
-        this.e.I(this, this.n);
-    }
-
-    @Override // f9
-    public final boolean i() {
-        return this.d.J;
-    }
-
-    @Override // f9
-    public final void l(View view) {
-        this.d.setCustomView(view);
-        this.f = view != null ? new WeakReference(view) : null;
-    }
-
-    @Override // f9
-    public final void m(int i) {
-        n(this.c.getString(i));
-    }
-
-    @Override // f9
-    public final void n(CharSequence charSequence) {
-        this.d.setSubtitle(charSequence);
-    }
-
-    @Override // f9
-    public final void o(int i) {
-        p(this.c.getString(i));
-    }
-
-    @Override // f9
-    public final void p(CharSequence charSequence) {
-        this.d.setTitle(charSequence);
-    }
-
-    @Override // f9
-    public final void q(boolean z) {
-        this.a = z;
-        this.d.setTitleOptional(z);
+        group.getClass();
+        float parseFloat = Float.parseFloat(group.trim());
+        group2.getClass();
+        return new PointF(parseFloat, Float.parseFloat(group2.trim()));
     }
 }

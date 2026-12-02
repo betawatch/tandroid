@@ -1,64 +1,97 @@
 // default package
 
-import org.telegram.ui.PasscodeActivity;
+import android.graphics.Color;
+import java.util.Arrays;
 
-/* compiled from: r8-map-id-f62e236920763c998eb624a0ee24bec0d616b5d14d253ce5ce80e1d3a8d76c43 */
-/* loaded from: classes2.dex */
-public final /* synthetic */ class u28 implements Runnable {
-    public final /* synthetic */ byte a;
-    public final /* synthetic */ PasscodeActivity b;
+/* compiled from: r8-map-id-a1fbd2bd6d1f506293aad2a8b3024b9d8b92e90e827b38a0958e3a1a37fff2c9 */
+/* loaded from: classes.dex */
+public final class u28 {
+    public final int a;
+    public final int b;
+    public final int c;
+    public final int d;
+    public final int e;
+    public boolean f;
+    public int g;
+    public int h;
+    public float[] i;
 
-    public /* synthetic */ u28(PasscodeActivity passcodeActivity, byte b) {
-        this.a = b;
-        this.b = passcodeActivity;
+    public u28(int i, int i2) {
+        this.a = Color.red(i);
+        this.b = Color.green(i);
+        this.c = Color.blue(i);
+        this.d = i;
+        this.e = i2;
     }
 
-    @Override // java.lang.Runnable
-    public final void run() {
-        byte b = this.a;
-        PasscodeActivity passcodeActivity = this.b;
-        switch (b) {
-            case 0:
-                passcodeActivity.n.postDelayed(passcodeActivity.T, 3000L);
-                passcodeActivity.S = true;
-                break;
-            case 1:
-                nh4 nh4Var = passcodeActivity.W;
-                if (nh4Var != null) {
-                    gl.d3(nh4Var);
-                    passcodeActivity.W = null;
-                }
-                passcodeActivity.finishFragment();
-                break;
-            case 2:
-                passcodeActivity.presentFragment(new PasscodeActivity(0), true);
-                z86 z86Var = passcodeActivity.V;
-                if (z86Var != null) {
-                    gl.d3(z86Var);
-                    passcodeActivity.V = null;
-                    break;
-                }
-                break;
-            case 3:
-                gl.e3(new u28(passcodeActivity, (byte) 4), passcodeActivity.q0() ? 150L : 1000L);
-                break;
-            case 4:
-                if (passcodeActivity.q0()) {
-                    for (rl2 rl2Var : passcodeActivity.n.f) {
-                        rl2Var.A(0.0f);
-                    }
-                    break;
-                } else {
-                    passcodeActivity.f.a(0.0f);
-                    break;
-                }
-            case 5:
-                passcodeActivity.S = false;
-                gl.S3(passcodeActivity.r, false);
-                break;
-            default:
-                passcodeActivity.x0();
-                break;
+    public final void a() {
+        if (this.f) {
+            return;
         }
+        int i = this.d;
+        int i2 = lo2.i(4.5f, -1, i);
+        int i3 = lo2.i(3.0f, -1, i);
+        if (i2 != -1 && i3 != -1) {
+            this.h = lo2.o(-1, i2);
+            this.g = lo2.o(-1, i3);
+            this.f = true;
+            return;
+        }
+        int i4 = lo2.i(4.5f, -16777216, i);
+        int i5 = lo2.i(3.0f, -16777216, i);
+        if (i4 == -1 || i5 == -1) {
+            this.h = i2 != -1 ? lo2.o(-1, i2) : lo2.o(-16777216, i4);
+            this.g = i3 != -1 ? lo2.o(-1, i3) : lo2.o(-16777216, i5);
+            this.f = true;
+        } else {
+            this.h = lo2.o(-16777216, i4);
+            this.g = lo2.o(-16777216, i5);
+            this.f = true;
+        }
+    }
+
+    public final float[] b() {
+        float[] fArr = this.i;
+        if (fArr == null) {
+            fArr = new float[3];
+            this.i = fArr;
+        }
+        lo2.c(this.a, this.b, this.c, fArr);
+        return this.i;
+    }
+
+    public final boolean equals(Object obj) {
+        if (this == obj) {
+            return true;
+        }
+        if (obj != null && u28.class == obj.getClass()) {
+            u28 u28Var = (u28) obj;
+            if (this.e == u28Var.e && this.d == u28Var.d) {
+                return true;
+            }
+        }
+        return false;
+    }
+
+    public final int hashCode() {
+        return (this.d * 31) + this.e;
+    }
+
+    public final String toString() {
+        StringBuilder sb = new StringBuilder(u28.class.getSimpleName());
+        sb.append(" [RGB: #");
+        sb.append(Integer.toHexString(this.d));
+        sb.append("] [HSL: ");
+        sb.append(Arrays.toString(b()));
+        sb.append("] [Population: ");
+        sb.append(this.e);
+        sb.append("] [Title Text: #");
+        a();
+        sb.append(Integer.toHexString(this.g));
+        sb.append("] [Body Text: #");
+        a();
+        sb.append(Integer.toHexString(this.h));
+        sb.append(']');
+        return sb.toString();
     }
 }

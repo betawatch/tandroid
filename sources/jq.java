@@ -1,21 +1,16 @@
 // default package
 
-import android.graphics.drawable.Drawable;
-import android.widget.TextView;
-import java.util.Locale;
+import android.content.res.Resources;
+import android.widget.ThemedSpinnerAdapter;
+import j$.util.Objects;
 
-/* compiled from: r8-map-id-f62e236920763c998eb624a0ee24bec0d616b5d14d253ce5ce80e1d3a8d76c43 */
+/* compiled from: r8-map-id-a1fbd2bd6d1f506293aad2a8b3024b9d8b92e90e827b38a0958e3a1a37fff2c9 */
 /* loaded from: classes.dex */
 public abstract class jq {
-    public static Drawable[] a(TextView textView) {
-        return textView.getCompoundDrawablesRelative();
-    }
-
-    public static void b(TextView textView, Drawable drawable, Drawable drawable2, Drawable drawable3, Drawable drawable4) {
-        textView.setCompoundDrawablesRelativeWithIntrinsicBounds(drawable, drawable2, drawable3, drawable4);
-    }
-
-    public static void c(TextView textView, Locale locale) {
-        textView.setTextLocale(locale);
+    public static void a(ThemedSpinnerAdapter themedSpinnerAdapter, Resources.Theme theme) {
+        if (Objects.equals(themedSpinnerAdapter.getDropDownViewTheme(), theme)) {
+            return;
+        }
+        themedSpinnerAdapter.setDropDownViewTheme(theme);
     }
 }

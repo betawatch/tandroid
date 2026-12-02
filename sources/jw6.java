@@ -1,26 +1,16 @@
 // default package
 
-import java.util.HashSet;
+import android.media.MediaDescription;
+import android.net.Uri;
 
-/* compiled from: r8-map-id-f62e236920763c998eb624a0ee24bec0d616b5d14d253ce5ce80e1d3a8d76c43 */
+/* compiled from: r8-map-id-a1fbd2bd6d1f506293aad2a8b3024b9d8b92e90e827b38a0958e3a1a37fff2c9 */
 /* loaded from: classes.dex */
 public abstract class jw6 {
-    public static final HashSet a = new HashSet();
-    public static String b = "media3.common";
-
-    public static synchronized void a(String str) {
-        synchronized (jw6.class) {
-            if (a.add(str)) {
-                b += ", " + str;
-            }
-        }
+    public static Uri a(MediaDescription mediaDescription) {
+        return mediaDescription.getMediaUri();
     }
 
-    public static synchronized String b() {
-        String str;
-        synchronized (jw6.class) {
-            str = b;
-        }
-        return str;
+    public static void b(MediaDescription.Builder builder, Uri uri) {
+        builder.setMediaUri(uri);
     }
 }

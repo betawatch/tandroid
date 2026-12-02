@@ -1,47 +1,18 @@
 // default package
 
-/* compiled from: r8-map-id-f62e236920763c998eb624a0ee24bec0d616b5d14d253ce5ce80e1d3a8d76c43 */
-/* loaded from: classes.dex */
-public final class ps8 extends bua {
-    public final /* synthetic */ byte a;
-    public final long b;
-    public final long c;
+import org.telegram.ui.PrivacyControlActivity;
 
-    public ps8(long j, long j2, byte b) {
-        this.a = b;
-        switch (b) {
-            case 1:
-                this.b = j;
-                this.c = j2;
-                break;
-            default:
-                this.b = j2;
-                this.c = j;
-                break;
-        }
+/* compiled from: r8-map-id-a1fbd2bd6d1f506293aad2a8b3024b9d8b92e90e827b38a0958e3a1a37fff2c9 */
+/* loaded from: classes2.dex */
+public final class ps8 extends yd3 {
+    public final /* synthetic */ PrivacyControlActivity F;
+
+    public ps8(PrivacyControlActivity privacyControlActivity) {
+        this.F = privacyControlActivity;
     }
 
-    public static long d(long j, n28 n28Var) {
-        long A = n28Var.A();
-        if ((128 & A) != 0) {
-            return ((((A & 1) << 32) | n28Var.C()) + j) & 8589934591L;
-        }
-        return -9223372036854775807L;
-    }
-
-    @Override // bua
-    public final String toString() {
-        switch (this.a) {
-            case 0:
-                StringBuilder sb = new StringBuilder("SCTE-35 PrivateCommand { ptsAdjustment=");
-                sb.append(this.b);
-                sb.append(", identifier= ");
-                return rw6.q(sb, this.c, " }");
-            default:
-                StringBuilder sb2 = new StringBuilder("SCTE-35 TimeSignalCommand { ptsTime=");
-                sb2.append(this.b);
-                sb2.append(", playbackPositionUs= ");
-                return rw6.q(sb2, this.c, " }");
-        }
+    @Override // yd3
+    public final void P(pd9 pd9Var) {
+        this.F.c.invalidate();
     }
 }

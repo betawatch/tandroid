@@ -1,31 +1,13 @@
 // default package
 
-import android.view.View;
+import j$.util.DesugarCollections;
+import java.lang.ref.ReferenceQueue;
+import java.util.HashSet;
+import java.util.Set;
 
-/* compiled from: r8-map-id-f62e236920763c998eb624a0ee24bec0d616b5d14d253ce5ce80e1d3a8d76c43 */
+/* compiled from: r8-map-id-a1fbd2bd6d1f506293aad2a8b3024b9d8b92e90e827b38a0958e3a1a37fff2c9 */
 /* loaded from: classes.dex */
-public interface ek2 {
-    void G1(View view, float f, float f2);
-
-    void I(float f, float f2);
-
-    boolean a1(float f, float f2);
-
-    boolean b2();
-
-    boolean c1(View view, float f, float f2);
-
-    boolean f0();
-
-    long getLongPressDuration();
-
-    void i(View view, float f, float f2);
-
-    void j(float f, float f2);
-
-    void q0();
-
-    void r(View view, float f, float f2);
-
-    void y0();
+public final class ek2 {
+    public final ReferenceQueue a = new ReferenceQueue();
+    public final Set b = DesugarCollections.synchronizedSet(new HashSet());
 }

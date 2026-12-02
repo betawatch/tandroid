@@ -1,67 +1,88 @@
 // default package
 
-/* compiled from: r8-map-id-f62e236920763c998eb624a0ee24bec0d616b5d14d253ce5ce80e1d3a8d76c43 */
+import java.util.logging.Level;
+import java.util.logging.Logger;
+
+/* compiled from: r8-map-id-a1fbd2bd6d1f506293aad2a8b3024b9d8b92e90e827b38a0958e3a1a37fff2c9 */
 /* loaded from: classes.dex */
-public abstract class kvd {
-    public boolean a(u2 u2Var, l2 l2Var, l2 l2Var2) {
-        synchronized (u2Var) {
-            if (u2Var.b != l2Var) {
-                return false;
+public abstract class kvd implements iyd {
+    public static final Object d = new Object();
+    public static final g66 e = new g66(c0e.class, (byte) 3);
+    public static final boolean f;
+    public static final lcf h;
+    public volatile Object a;
+    public volatile wud b;
+    public volatile evd c;
+
+    static {
+        boolean z;
+        lcf cvdVar;
+        Throwable th;
+        Throwable th2;
+        try {
+            z = Boolean.parseBoolean(System.getProperty("guava.concurrent.generate_cancellation_cause", "false"));
+        } catch (SecurityException unused) {
+            z = false;
+        }
+        f = z;
+        String property = System.getProperty("java.runtime.name", "");
+        Throwable th3 = null;
+        if (property == null || property.contains("Android")) {
+            try {
+                cvdVar = new dvd();
+            } catch (Error | Exception e2) {
+                try {
+                    cvdVar = new bvd();
+                } catch (Error | Exception e3) {
+                    th3 = e3;
+                    cvdVar = new cvd();
+                }
+                th = th3;
+                th2 = e2;
             }
-            u2Var.b = l2Var2;
-            return true;
+        } else {
+            try {
+                cvdVar = new bvd();
+            } catch (NoClassDefFoundError unused2) {
+                cvdVar = new cvd();
+            }
+        }
+        th = null;
+        th2 = null;
+        h = cvdVar;
+        if (th != null) {
+            g66 g66Var = e;
+            Logger c = g66Var.c();
+            Level level = Level.SEVERE;
+            c.logp(level, "com.google.common.util.concurrent.AbstractFutureState", "<clinit>", "UnsafeAtomicHelper is broken!", th2);
+            g66Var.c().logp(level, "com.google.common.util.concurrent.AbstractFutureState", "<clinit>", "AtomicReferenceFieldUpdaterAtomicHelper is broken!", th);
         }
     }
 
-    public boolean b(u2 u2Var, Object obj, Object obj2) {
-        synchronized (u2Var) {
-            if (u2Var.a != obj) {
-                return false;
+    public final void a(evd evdVar) {
+        evdVar.a = null;
+        while (true) {
+            evd evdVar2 = this.c;
+            if (evdVar2 != evd.c) {
+                evd evdVar3 = null;
+                while (evdVar2 != null) {
+                    evd evdVar4 = evdVar2.b;
+                    if (evdVar2.a != null) {
+                        evdVar3 = evdVar2;
+                    } else if (evdVar3 != null) {
+                        evdVar3.b = evdVar4;
+                        if (evdVar3.a == null) {
+                            break;
+                        }
+                    } else if (h.g(this, evdVar2, evdVar4)) {
+                    }
+                    evdVar2 = evdVar4;
+                }
+                return;
             }
-            u2Var.a = obj2;
-            return true;
+            return;
         }
     }
 
-    public boolean c(u2 u2Var, t2 t2Var, t2 t2Var2) {
-        synchronized (u2Var) {
-            if (u2Var.c != t2Var) {
-                return false;
-            }
-            u2Var.c = t2Var2;
-            return true;
-        }
-    }
-
-    public l2 d(u2 u2Var) {
-        l2 l2Var;
-        l2 l2Var2 = l2.d;
-        synchronized (u2Var) {
-            l2Var = u2Var.b;
-            if (l2Var != l2Var2) {
-                u2Var.b = l2Var2;
-            }
-        }
-        return l2Var;
-    }
-
-    public t2 e(u2 u2Var) {
-        t2 t2Var;
-        t2 t2Var2 = t2.c;
-        synchronized (u2Var) {
-            t2Var = u2Var.c;
-            if (t2Var != t2Var2) {
-                u2Var.c = t2Var2;
-            }
-        }
-        return t2Var;
-    }
-
-    public void f(t2 t2Var, t2 t2Var2) {
-        t2Var.b = t2Var2;
-    }
-
-    public void g(t2 t2Var, Thread thread) {
-        t2Var.a = thread;
-    }
+    public abstract Throwable d();
 }

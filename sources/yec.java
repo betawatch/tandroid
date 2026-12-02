@@ -1,65 +1,62 @@
 // default package
 
-/* compiled from: r8-map-id-f62e236920763c998eb624a0ee24bec0d616b5d14d253ce5ce80e1d3a8d76c43 */
+/* compiled from: r8-map-id-a1fbd2bd6d1f506293aad2a8b3024b9d8b92e90e827b38a0958e3a1a37fff2c9 */
 /* loaded from: classes.dex */
-public final class yec {
-    public static xec a(Object obj) {
-        xw4 xw4Var = (xw4) obj;
-        xec xecVar = xw4Var.unknownFields;
-        if (xecVar != xec.f) {
-            return xecVar;
+public final class yec extends tz9 {
+    public final ThreadLocal f;
+    private volatile boolean threadLocalIsSet;
+
+    /* JADX WARN: Illegal instructions before constructor call */
+    /*
+        Code decompiled incorrectly, please refer to instructions dump.
+    */
+    public yec(wy2 wy2Var, jz2 jz2Var) {
+        super(wy2Var, jz2Var.get(r0) == null ? jz2Var.plus(r0) : jz2Var);
+        zec zecVar = zec.a;
+        this.f = new ThreadLocal();
+        if (wy2Var.getContext().get(gl2.b) instanceof mz2) {
+            return;
         }
-        xec xecVar2 = new xec(0, new int[8], new Object[8], true);
-        xw4Var.unknownFields = xecVar2;
-        return xecVar2;
+        Object c = xod.c(jz2Var, null);
+        xod.a(jz2Var, c);
+        T(jz2Var, c);
     }
 
-    public static boolean b(int i, mf0 mf0Var, Object obj) {
-        yl2 yl2Var = (yl2) mf0Var.d;
-        int i2 = mf0Var.a;
-        int i3 = i2 >>> 3;
-        int i4 = i2 & 7;
-        if (i4 == 0) {
-            mf0Var.B(0);
-            ((xec) obj).c(i3 << 3, Long.valueOf(yl2Var.n()));
-            return true;
-        }
-        if (i4 == 1) {
-            mf0Var.B(1);
-            ((xec) obj).c((i3 << 3) | 1, Long.valueOf(yl2Var.k()));
-            return true;
-        }
-        if (i4 == 2) {
-            ((xec) obj).c((i3 << 3) | 2, mf0Var.h());
-            return true;
-        }
-        if (i4 != 3) {
-            if (i4 == 4) {
-                return false;
+    public final boolean S() {
+        boolean z = this.threadLocalIsSet && this.f.get() == null;
+        this.f.remove();
+        return !z;
+    }
+
+    public final void T(jz2 jz2Var, Object obj) {
+        this.threadLocalIsSet = true;
+        this.f.set(new q28(jz2Var, obj));
+    }
+
+    @Override // tz9, pz5
+    public final void g(Object obj) {
+        if (this.threadLocalIsSet) {
+            q28 q28Var = (q28) this.f.get();
+            if (q28Var != null) {
+                xod.a((jz2) q28Var.a, q28Var.b);
             }
-            if (i4 != 5) {
-                throw bv5.b();
+            this.f.remove();
+        }
+        Object a = m5e.a(obj);
+        wy2 wy2Var = this.e;
+        jz2 context = wy2Var.getContext();
+        Object c = xod.c(context, null);
+        yec c2 = c != xod.a ? pke.c(wy2Var, context, c) : null;
+        try {
+            this.e.resumeWith(a);
+            if (c2 == null || c2.S()) {
+                xod.a(context, c);
             }
-            mf0Var.B(5);
-            ((xec) obj).c((i3 << 3) | 5, Integer.valueOf(yl2Var.j()));
-            return true;
+        } catch (Throwable th) {
+            if (c2 == null || c2.S()) {
+                xod.a(context, c);
+            }
+            throw th;
         }
-        xec xecVar = new xec(0, new int[8], new Object[8], true);
-        int i5 = i3 << 3;
-        int i6 = i5 | 4;
-        int i7 = i + 1;
-        if (i7 >= 100) {
-            throw new bv5("Protocol message had too many levels of nesting.  May be malicious.  Use setRecursionLimit() to increase the recursion depth limit.");
-        }
-        while (mf0Var.c() != Integer.MAX_VALUE && b(i7, mf0Var, xecVar)) {
-        }
-        if (i6 != mf0Var.a) {
-            throw new bv5("Protocol message end-group tag did not match expected tag.");
-        }
-        if (xecVar.e) {
-            xecVar.e = false;
-        }
-        ((xec) obj).c(i5 | 3, xecVar);
-        return true;
     }
 }

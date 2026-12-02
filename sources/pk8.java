@@ -1,54 +1,15 @@
 // default package
 
-import android.os.Bundle;
-import java.util.ArrayList;
+import android.media.MediaRouter;
 
-/* compiled from: r8-map-id-f62e236920763c998eb624a0ee24bec0d616b5d14d253ce5ce80e1d3a8d76c43 */
+/* compiled from: r8-map-id-a1fbd2bd6d1f506293aad2a8b3024b9d8b92e90e827b38a0958e3a1a37fff2c9 */
 /* loaded from: classes.dex */
 public final class pk8 {
-    public static final pk8 b = new ok8().b();
-    public static final String c;
-    public final jm4 a;
+    public final g07 a;
+    public final MediaRouter.UserRouteInfo b;
 
-    static {
-        String str = mhc.a;
-        c = "0";
-    }
-
-    public pk8(jm4 jm4Var) {
-        this.a = jm4Var;
-    }
-
-    public final boolean a(int i) {
-        return this.a.a.get(i);
-    }
-
-    public final Bundle b() {
-        Bundle bundle = new Bundle();
-        ArrayList<Integer> arrayList = new ArrayList<>();
-        int i = 0;
-        while (true) {
-            jm4 jm4Var = this.a;
-            if (i >= jm4Var.a.size()) {
-                bundle.putIntegerArrayList(c, arrayList);
-                return bundle;
-            }
-            arrayList.add(Integer.valueOf(jm4Var.a(i)));
-            i++;
-        }
-    }
-
-    public final boolean equals(Object obj) {
-        if (this == obj) {
-            return true;
-        }
-        if (obj instanceof pk8) {
-            return this.a.equals(((pk8) obj).a);
-        }
-        return false;
-    }
-
-    public final int hashCode() {
-        return this.a.hashCode();
+    public pk8(g07 g07Var, MediaRouter.UserRouteInfo userRouteInfo) {
+        this.a = g07Var;
+        this.b = userRouteInfo;
     }
 }

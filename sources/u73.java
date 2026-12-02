@@ -1,55 +1,16 @@
 // default package
 
-import org.webrtc.DataChannel;
-import org.webrtc.NativeLifecycleLock;
-
-/* compiled from: r8-map-id-f62e236920763c998eb624a0ee24bec0d616b5d14d253ce5ce80e1d3a8d76c43 */
-/* loaded from: classes3.dex */
-public final /* synthetic */ class u73 implements NativeLifecycleLock.NativeRunnable, NativeLifecycleLock.NativeCallable {
-    public final /* synthetic */ byte a;
-    public final /* synthetic */ DataChannel b;
-
-    public /* synthetic */ u73(DataChannel dataChannel, byte b) {
-        this.a = b;
-        this.b = dataChannel;
-    }
-
-    @Override // org.webrtc.NativeLifecycleLock.NativeCallable
-    public final Object call() {
-        DataChannel.State lambda$state$4;
-        String lambda$label$2;
-        Integer lambda$id$3;
-        Long lambda$bufferedAmount$5;
-        byte b = this.a;
-        DataChannel dataChannel = this.b;
-        switch (b) {
-            case 1:
-                lambda$state$4 = dataChannel.lambda$state$4();
-                return lambda$state$4;
-            case 2:
-            default:
-                lambda$bufferedAmount$5 = dataChannel.lambda$bufferedAmount$5();
-                return lambda$bufferedAmount$5;
-            case 3:
-                lambda$label$2 = dataChannel.lambda$label$2();
-                return lambda$label$2;
-            case 4:
-                lambda$id$3 = dataChannel.lambda$id$3();
-                return lambda$id$3;
+/* compiled from: r8-map-id-a1fbd2bd6d1f506293aad2a8b3024b9d8b92e90e827b38a0958e3a1a37fff2c9 */
+/* loaded from: classes2.dex */
+public final class u73 extends pd {
+    @Override // pd
+    public final int e(int i) {
+        if (i == xtb.h5) {
+            return -14277082;
         }
-    }
-
-    @Override // org.webrtc.NativeLifecycleLock.NativeRunnable
-    public final void run() {
-        byte b = this.a;
-        DataChannel dataChannel = this.b;
-        switch (b) {
-            case 0:
-                dataChannel.lambda$close$6();
-                break;
-            default:
-                dataChannel.lambda$unregisterObserver$1();
-                break;
+        if (i == xtb.j5 || i == xtb.H5 || i == xtb.A5) {
+            return -1;
         }
+        return xtb.v0(i, this.S0);
     }
 }

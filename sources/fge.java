@@ -1,48 +1,19 @@
 // default package
 
-import android.accounts.Account;
-import android.os.Parcel;
-import android.os.Parcelable;
-import java.util.Arrays;
-
-/* compiled from: r8-map-id-f62e236920763c998eb624a0ee24bec0d616b5d14d253ce5ce80e1d3a8d76c43 */
+/* compiled from: r8-map-id-a1fbd2bd6d1f506293aad2a8b3024b9d8b92e90e827b38a0958e3a1a37fff2c9 */
 /* loaded from: classes.dex */
-public final class fge extends c4 {
-    public static final Parcelable.Creator<fge> CREATOR = new a9e(19);
-    public final p2f[] a;
-    public final String b;
-    public final boolean c;
-    public final Account d;
+public final class fge implements xv7 {
+    public static final fge a = new fge();
 
-    public fge(p2f[] p2fVarArr, String str, boolean z, Account account) {
-        this.a = p2fVarArr;
-        this.b = str;
-        this.c = z;
-        this.d = account;
+    static {
+        utb.y(utb.o(tjd.class, utb.s(utb.o(tjd.class, utb.s(utb.o(tjd.class, new mid(1)), 2)), 3)));
     }
 
-    public final boolean equals(Object obj) {
-        if (obj instanceof fge) {
-            fge fgeVar = (fge) obj;
-            if (s0f.a(this.b, fgeVar.b) && s0f.a(Boolean.valueOf(this.c), Boolean.valueOf(fgeVar.c)) && s0f.a(this.d, fgeVar.d) && Arrays.equals(this.a, fgeVar.a)) {
-                return true;
-            }
+    @Override // o54
+    public final /* synthetic */ void a(Object obj, Object obj2) {
+        if (obj != null) {
+            throw new ClassCastException();
         }
-        return false;
-    }
-
-    public final int hashCode() {
-        return Arrays.hashCode(new Object[]{this.b, Boolean.valueOf(this.c), this.d, Integer.valueOf(Arrays.hashCode(this.a))});
-    }
-
-    @Override // android.os.Parcelable
-    public final void writeToParcel(Parcel parcel, int i) {
-        int r = y3f.r(parcel, 20293);
-        y3f.o(parcel, 1, this.a, i);
-        y3f.l(parcel, 2, this.b);
-        y3f.q(parcel, 3, 4);
-        parcel.writeInt(this.c ? 1 : 0);
-        y3f.k(parcel, 4, this.d, i);
-        y3f.s(parcel, r);
+        throw null;
     }
 }

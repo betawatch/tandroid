@@ -1,35 +1,11 @@
 // default package
 
-import org.telegram.ui.ActionBar.e;
-import org.telegram.ui.TwoStepVerificationActivity;
+/* compiled from: r8-map-id-a1fbd2bd6d1f506293aad2a8b3024b9d8b92e90e827b38a0958e3a1a37fff2c9 */
+/* loaded from: classes.dex */
+public final class e45 implements nn5 {
+    public final uu2 a;
 
-/* compiled from: r8-map-id-f62e236920763c998eb624a0ee24bec0d616b5d14d253ce5ce80e1d3a8d76c43 */
-/* loaded from: classes3.dex */
-public final /* synthetic */ class e45 implements Runnable {
-    public final /* synthetic */ byte a;
-    public final /* synthetic */ e b;
-    public final /* synthetic */ TwoStepVerificationActivity c;
-
-    public /* synthetic */ e45(e eVar, TwoStepVerificationActivity twoStepVerificationActivity, byte b) {
-        this.a = b;
-        this.b = eVar;
-        this.c = twoStepVerificationActivity;
-    }
-
-    @Override // java.lang.Runnable
-    public final void run() {
-        byte b = this.a;
-        TwoStepVerificationActivity twoStepVerificationActivity = this.c;
-        e eVar = this.b;
-        switch (b) {
-            case 0:
-                eVar.presentFragment(twoStepVerificationActivity);
-                break;
-            default:
-                lg0 lg0Var = new lg0();
-                lg0Var.a = true;
-                eVar.showAsSheet(twoStepVerificationActivity, lg0Var);
-                break;
-        }
+    public e45(uu2 uu2Var) {
+        this.a = uu2Var;
     }
 }

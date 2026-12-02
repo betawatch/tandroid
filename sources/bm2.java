@@ -1,28 +1,16 @@
 // default package
 
-import android.text.InputFilter;
-import android.text.Spanned;
+import android.text.Spannable;
+import java.lang.ref.WeakReference;
+import java.util.HashMap;
 
-/* compiled from: r8-map-id-f62e236920763c998eb624a0ee24bec0d616b5d14d253ce5ce80e1d3a8d76c43 */
-/* loaded from: classes2.dex */
-public abstract class bm2 implements InputFilter {
-    public final short a;
+/* compiled from: r8-map-id-a1fbd2bd6d1f506293aad2a8b3024b9d8b92e90e827b38a0958e3a1a37fff2c9 */
+/* loaded from: classes3.dex */
+public final class bm2 {
+    public final WeakReference a;
+    public final HashMap b = new HashMap();
 
-    /* JADX WARN: Multi-variable type inference failed */
-    public bm2(int i) {
-        this.a = i;
-    }
-
-    @Override // android.text.InputFilter
-    public CharSequence filter(CharSequence charSequence, int i, int i2, Spanned spanned, int i3, int i4) {
-        int codePointCount = this.a - (Character.codePointCount(spanned, 0, spanned.length()) - Character.codePointCount(spanned, i3, i4));
-        if (codePointCount <= 0) {
-            return "";
-        }
-        if (codePointCount >= Character.codePointCount(charSequence, i, i2)) {
-            return null;
-        }
-        int i5 = codePointCount + i;
-        return (Character.isHighSurrogate(charSequence.charAt(i5 + (-1))) && (i5 = i5 + (-1)) == i) ? "" : charSequence.subSequence(i, i5);
+    public bm2(Spannable spannable) {
+        this.a = new WeakReference(spannable);
     }
 }

@@ -1,98 +1,61 @@
 // default package
 
-import android.os.SystemClock;
-import org.telegram.tgnet.RequestTimeDelegate;
+import j$.util.concurrent.ConcurrentHashMap;
 
-/* compiled from: r8-map-id-f62e236920763c998eb624a0ee24bec0d616b5d14d253ce5ce80e1d3a8d76c43 */
-/* loaded from: classes2.dex */
-public final /* synthetic */ class y19 implements RequestTimeDelegate {
-    public final /* synthetic */ byte a;
-    public final /* synthetic */ vja b;
+/* compiled from: r8-map-id-a1fbd2bd6d1f506293aad2a8b3024b9d8b92e90e827b38a0958e3a1a37fff2c9 */
+/* loaded from: classes.dex */
+public final class y19 {
+    public static final y19 c = new y19();
+    public final ConcurrentHashMap b = new ConcurrentHashMap();
+    public final sfd a = new sfd((byte) 1);
 
-    public /* synthetic */ y19(vja vjaVar, byte b) {
-        this.a = b;
-        this.b = vjaVar;
-    }
-
-    @Override // org.telegram.tgnet.RequestTimeDelegate
-    public final void run(final long j) {
-        byte b = this.a;
-        final vja vjaVar = this.b;
-        switch (b) {
-            case 0:
-                final byte b2 = 0;
-                gl.d3(new Runnable() { // from class: z19
-                    @Override // java.lang.Runnable
-                    public final void run() {
-                        byte b3 = b2;
-                        long j2 = j;
-                        vja vjaVar2 = vjaVar;
-                        switch (b3) {
-                            case 0:
-                                vjaVar2.e = SystemClock.elapsedRealtime();
-                                vjaVar2.c = false;
-                                if (j2 == -1) {
-                                    vjaVar2.d = false;
-                                    vjaVar2.b = 0L;
-                                } else {
-                                    vjaVar2.b = j2;
-                                    vjaVar2.d = true;
-                                }
-                                or7.e().k(or7.E4, vjaVar2);
-                                break;
-                            default:
-                                vjaVar2.e = SystemClock.elapsedRealtime();
-                                vjaVar2.c = false;
-                                if (j2 == -1) {
-                                    vjaVar2.d = false;
-                                    vjaVar2.b = 0L;
-                                } else {
-                                    vjaVar2.b = j2;
-                                    vjaVar2.d = true;
-                                }
-                                or7.e().k(or7.E4, vjaVar2);
-                                break;
-                        }
-                    }
-                });
-                break;
-            default:
-                final byte b3 = 1;
-                gl.d3(new Runnable() { // from class: z19
-                    @Override // java.lang.Runnable
-                    public final void run() {
-                        byte b32 = b3;
-                        long j2 = j;
-                        vja vjaVar2 = vjaVar;
-                        switch (b32) {
-                            case 0:
-                                vjaVar2.e = SystemClock.elapsedRealtime();
-                                vjaVar2.c = false;
-                                if (j2 == -1) {
-                                    vjaVar2.d = false;
-                                    vjaVar2.b = 0L;
-                                } else {
-                                    vjaVar2.b = j2;
-                                    vjaVar2.d = true;
-                                }
-                                or7.e().k(or7.E4, vjaVar2);
-                                break;
-                            default:
-                                vjaVar2.e = SystemClock.elapsedRealtime();
-                                vjaVar2.c = false;
-                                if (j2 == -1) {
-                                    vjaVar2.d = false;
-                                    vjaVar2.b = 0L;
-                                } else {
-                                    vjaVar2.b = j2;
-                                    vjaVar2.d = true;
-                                }
-                                or7.e().k(or7.E4, vjaVar2);
-                                break;
-                        }
-                    }
-                });
-                break;
+    public final pz9 a(Class cls) {
+        x94 x94Var;
+        pz9 w;
+        Class cls2;
+        kv5.a(cls, "messageType");
+        ConcurrentHashMap concurrentHashMap = this.b;
+        pz9 pz9Var = (pz9) concurrentHashMap.get(cls);
+        if (pz9Var != null) {
+            return pz9Var;
         }
+        Class cls3 = sz9.a;
+        if (!sx4.class.isAssignableFrom(cls) && (cls2 = sz9.a) != null && !cls2.isAssignableFrom(cls)) {
+            of6.i("Message classes must extend GeneratedMessage or GeneratedMessageLite");
+            return null;
+        }
+        f89 a = ((do6) this.a.a).a(cls);
+        if ((a.d & 2) == 2) {
+            if (sx4.class.isAssignableFrom(cls)) {
+                w = new ua7(sz9.c, y94.a, a.a);
+            } else {
+                tfc tfcVar = sz9.b;
+                x94 x94Var2 = y94.b;
+                if (x94Var2 == null) {
+                    knb.g("Protobuf runtime is not correctly loaded.");
+                    return null;
+                }
+                w = new ua7(tfcVar, x94Var2, a.a);
+            }
+        } else if (sx4.class.isAssignableFrom(cls)) {
+            w = y97.w(a, wp7.b, gb6.b, sz9.c, op8.F(a.a()) != 1 ? y94.a : null, io6.b);
+        } else {
+            vp7 vp7Var = wp7.a;
+            fb6 fb6Var = gb6.a;
+            tfc tfcVar2 = sz9.b;
+            if (op8.F(a.a()) != 1) {
+                x94 x94Var3 = y94.b;
+                if (x94Var3 == null) {
+                    knb.g("Protobuf runtime is not correctly loaded.");
+                    return null;
+                }
+                x94Var = x94Var3;
+            } else {
+                x94Var = null;
+            }
+            w = y97.w(a, vp7Var, fb6Var, tfcVar2, x94Var, io6.a);
+        }
+        pz9 pz9Var2 = (pz9) concurrentHashMap.putIfAbsent(cls, w);
+        return pz9Var2 != null ? pz9Var2 : w;
     }
 }

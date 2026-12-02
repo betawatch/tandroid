@@ -1,34 +1,68 @@
 // default package
 
-/* compiled from: r8-map-id-f62e236920763c998eb624a0ee24bec0d616b5d14d253ce5ce80e1d3a8d76c43 */
-/* loaded from: classes2.dex */
-public final /* synthetic */ class tfa implements Runnable {
-    public final /* synthetic */ byte a;
-    public final /* synthetic */ ufa b;
+import android.os.Bundle;
+import android.os.SystemClock;
 
-    public /* synthetic */ tfa(ufa ufaVar, byte b) {
-        this.a = b;
-        this.b = ufaVar;
+/* compiled from: r8-map-id-a1fbd2bd6d1f506293aad2a8b3024b9d8b92e90e827b38a0958e3a1a37fff2c9 */
+/* loaded from: classes.dex */
+public final class tfa {
+    public static final String e;
+    public static final String f;
+    public static final String g;
+    public static final String h;
+    public final int a;
+    public final Bundle b;
+    public final long c;
+    public final gfa d;
+
+    static {
+        String str = hic.a;
+        e = "0";
+        f = "1";
+        g = "2";
+        h = "3";
     }
 
-    @Override // java.lang.Runnable
-    public final void run() {
-        String str;
-        byte b = this.a;
-        ufa ufaVar = this.b;
-        switch (b) {
-            case 0:
-                String str2 = ufaVar.b.text;
-                if (str2 == null || !str2.equals("AUTH_TOKEN_EXCEPTION")) {
-                    str = ue6.M0(2131751062, null) + "\n" + ufaVar.b.text;
-                } else {
-                    str = ue6.M0(2131754704, null);
-                }
-                ij.r0(ufaVar.c, ue6.M0(2131753879, null), str, null);
-                break;
-            default:
-                ij.r0(ufaVar.c, ue6.M0(2131753879, null), ue6.M0(2131751062, null), null);
-                break;
+    public tfa(int i, Bundle bundle, long j, gfa gfaVar) {
+        boolean z = true;
+        if (gfaVar != null && i >= 0 && i != 1) {
+            z = false;
         }
+        w2f.f(z);
+        this.a = i;
+        this.b = new Bundle(bundle);
+        this.c = j;
+        if (gfaVar == null && i < 0) {
+            gfaVar = new gfa(i);
+        }
+        this.d = gfaVar;
+    }
+
+    public static tfa a(Bundle bundle) {
+        gfa gfaVar;
+        int i = bundle.getInt(e, -1);
+        Bundle o = hic.o(bundle.getBundle(f));
+        long j = bundle.getLong(g, SystemClock.elapsedRealtime());
+        Bundle bundle2 = bundle.getBundle(h);
+        if (bundle2 != null) {
+            int i2 = bundle2.getInt(gfa.d, 1000);
+            String string = bundle2.getString(gfa.e, "");
+            Bundle o2 = hic.o(bundle2.getBundle(gfa.f));
+            if (o2 == null) {
+                o2 = Bundle.EMPTY;
+            }
+            gfaVar = new gfa(string, i2, o2);
+        } else {
+            gfaVar = i != 0 ? new gfa(i) : null;
+        }
+        gfa gfaVar2 = gfaVar;
+        if (o == null) {
+            o = Bundle.EMPTY;
+        }
+        return new tfa(i, o, j, gfaVar2);
+    }
+
+    public tfa(int i) {
+        this(i, Bundle.EMPTY, SystemClock.elapsedRealtime(), null);
     }
 }

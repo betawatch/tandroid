@@ -1,12 +1,7 @@
 // default package
 
-/* compiled from: r8-map-id-f62e236920763c998eb624a0ee24bec0d616b5d14d253ce5ce80e1d3a8d76c43 */
+/* compiled from: r8-map-id-a1fbd2bd6d1f506293aad2a8b3024b9d8b92e90e827b38a0958e3a1a37fff2c9 */
 /* loaded from: classes.dex */
-public abstract class xkd {
-    public static final pi5 a = new pi5(18);
-
-    public static final void a(rz5 rz5Var, mda mdaVar) {
-        mdaVar.getClass();
-        uu5.a(mdaVar.e(), xib.b);
-    }
+public abstract class xkd extends mad implements lld {
+    public static final /* synthetic */ int b = 0;
 }

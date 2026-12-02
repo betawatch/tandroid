@@ -4,26 +4,26 @@ import com.google.firebase.components.ComponentRegistrar;
 import java.util.List;
 import java.util.concurrent.Executor;
 
-/* compiled from: r8-map-id-f62e236920763c998eb624a0ee24bec0d616b5d14d253ce5ce80e1d3a8d76c43 */
+/* compiled from: r8-map-id-a1fbd2bd6d1f506293aad2a8b3024b9d8b92e90e827b38a0958e3a1a37fff2c9 */
 /* loaded from: classes.dex */
 public final class FirebaseCommonKtxRegistrar implements ComponentRegistrar {
     @Override // com.google.firebase.components.ComponentRegistrar
-    public List<ir2> getComponents() {
-        hr2 a = ir2.a(new c59(yd0.class, ty2.class));
-        a.a(new wf3(new c59(yd0.class, Executor.class), 1, 0));
-        a.f = r9f.c;
-        ir2 b = a.b();
-        hr2 a2 = ir2.a(new c59(o66.class, ty2.class));
-        a2.a(new wf3(new c59(o66.class, Executor.class), 1, 0));
-        a2.f = rcf.c;
-        ir2 b2 = a2.b();
-        hr2 a3 = ir2.a(new c59(zk0.class, ty2.class));
-        a3.a(new wf3(new c59(zk0.class, Executor.class), 1, 0));
-        a3.f = xff.c;
-        ir2 b3 = a3.b();
-        hr2 a4 = ir2.a(new c59(sdc.class, ty2.class));
-        a4.a(new wf3(new c59(sdc.class, Executor.class), 1, 0));
-        a4.f = mof.c;
-        return wm2.b(b, b2, b3, a4.b());
+    public List<vr2> getComponents() {
+        ur2 a = vr2.a(new t59(le0.class, mz2.class));
+        a.a(new pg3(new t59(le0.class, Executor.class), 1, 0));
+        a.f = raf.c;
+        vr2 b = a.b();
+        ur2 a2 = vr2.a(new t59(j76.class, mz2.class));
+        a2.a(new pg3(new t59(j76.class, Executor.class), 1, 0));
+        a2.f = rdf.c;
+        vr2 b2 = a2.b();
+        ur2 a3 = vr2.a(new t59(ll0.class, mz2.class));
+        a3.a(new pg3(new t59(ll0.class, Executor.class), 1, 0));
+        a3.f = xgf.c;
+        vr2 b3 = a3.b();
+        ur2 a4 = vr2.a(new t59(nec.class, mz2.class));
+        a4.a(new pg3(new t59(nec.class, Executor.class), 1, 0));
+        a4.f = mpf.c;
+        return kn2.b(b, b2, b3, a4.b());
     }
 }

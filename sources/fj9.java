@@ -1,35 +1,64 @@
 // default package
 
-/* compiled from: r8-map-id-f62e236920763c998eb624a0ee24bec0d616b5d14d253ce5ce80e1d3a8d76c43 */
-/* loaded from: classes2.dex */
-public abstract class fj9 {
-    public final float a;
-    public final float b;
+import android.content.Context;
+import android.content.res.Resources;
+import android.content.res.XmlResourceParser;
+import android.graphics.drawable.Drawable;
+import android.util.AttributeSet;
+import android.util.Log;
 
-    public fj9(float f, float f2) {
-        this.a = f;
-        this.b = f2;
+/* compiled from: r8-map-id-a1fbd2bd6d1f506293aad2a8b3024b9d8b92e90e827b38a0958e3a1a37fff2c9 */
+/* loaded from: classes.dex */
+public final class fj9 {
+    public final /* synthetic */ byte a;
+
+    public /* synthetic */ fj9(byte b) {
+        this.a = b;
     }
 
-    public static float a(fj9 fj9Var, fj9 fj9Var2) {
-        return aze.a(fj9Var.a, fj9Var.b, fj9Var2.a, fj9Var2.b);
-    }
-
-    public final boolean equals(Object obj) {
-        if (obj instanceof fj9) {
-            fj9 fj9Var = (fj9) obj;
-            if (this.a == fj9Var.a && this.b == fj9Var.b) {
-                return true;
-            }
+    public final Drawable a(Context context, XmlResourceParser xmlResourceParser, AttributeSet attributeSet, Resources.Theme theme) {
+        switch (this.a) {
+            case 0:
+                String classAttribute = attributeSet.getClassAttribute();
+                if (classAttribute != null) {
+                    try {
+                        Drawable drawable = (Drawable) fj9.class.getClassLoader().loadClass(classAttribute).asSubclass(Drawable.class).getDeclaredConstructor(null).newInstance(null);
+                        jr2.c(drawable, context.getResources(), xmlResourceParser, attributeSet, theme);
+                        break;
+                    } catch (Exception e) {
+                        Log.e("DrawableDelegate", "Exception while inflating <drawable>", e);
+                        return null;
+                    }
+                }
+                break;
+            case 1:
+                try {
+                    break;
+                } catch (Exception e2) {
+                    Log.e("AsldcInflateDelegate", "Exception while inflating <animated-selector>", e2);
+                    return null;
+                }
+            case 2:
+                try {
+                    Resources resources = context.getResources();
+                    yn ynVar = new yn(context);
+                    ynVar.inflate(resources, xmlResourceParser, attributeSet, theme);
+                    break;
+                } catch (Exception e3) {
+                    Log.e("AvdcInflateDelegate", "Exception while inflating <animated-vector>", e3);
+                    return null;
+                }
+            default:
+                try {
+                    Resources resources2 = context.getResources();
+                    sjc sjcVar = new sjc();
+                    sjcVar.inflate(resources2, xmlResourceParser, attributeSet, theme);
+                    break;
+                } catch (Exception e4) {
+                    Log.e("VdcInflateDelegate", "Exception while inflating <vector>", e4);
+                    return null;
+                }
         }
-        return false;
-    }
-
-    public final int hashCode() {
-        return Float.floatToIntBits(this.b) + (Float.floatToIntBits(this.a) * 31);
-    }
-
-    public final String toString() {
-        return "(" + this.a + ',' + this.b + ')';
+        return null;
     }
 }

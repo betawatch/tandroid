@@ -1,63 +1,98 @@
 // default package
 
-import android.os.ParcelFileDescriptor;
-import androidx.datastore.core.NativeSharedCounter;
-import java.io.File;
-import java.io.IOException;
+import android.graphics.Canvas;
+import android.graphics.Color;
+import android.graphics.ColorFilter;
+import android.graphics.Paint;
+import android.graphics.Rect;
+import android.graphics.drawable.Drawable;
 
-/* compiled from: r8-map-id-f62e236920763c998eb624a0ee24bec0d616b5d14d253ce5ce80e1d3a8d76c43 */
-/* loaded from: classes.dex */
-public final class jm7 extends c26 implements qt4 {
-    public final /* synthetic */ byte b;
-    public final /* synthetic */ mm7 c;
+/* compiled from: r8-map-id-a1fbd2bd6d1f506293aad2a8b3024b9d8b92e90e827b38a0958e3a1a37fff2c9 */
+/* loaded from: classes2.dex */
+public final class jm7 extends Drawable {
+    public im7 a;
+    public final Paint b;
+    public int c;
+    public int d;
+    public final long e;
+    public int f;
 
-    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
-    public /* synthetic */ jm7(mm7 mm7Var, byte b) {
-        super(0);
-        this.b = b;
-        this.c = mm7Var;
+    public jm7() {
+        Paint paint = new Paint(1);
+        this.b = paint;
+        this.c = es7.d4;
+        this.d = es7.d4;
+        paint.setStyle(Paint.Style.STROKE);
+        paint.setStrokeCap(Paint.Cap.ROUND);
+        paint.setStrokeWidth(ol.M(1.0f));
+        this.e = System.currentTimeMillis();
     }
 
-    @Override // qt4
-    public final Object invoke() {
-        ParcelFileDescriptor parcelFileDescriptor;
-        byte b = this.b;
-        mm7 mm7Var = this.c;
-        switch (b) {
-            case 0:
-                System.loadLibrary("datastore_shared_counter");
-                File file = new File(mm7Var.b.getAbsolutePath() + mm7Var.e);
-                mm7.f(file);
-                try {
-                    parcelFileDescriptor = ParcelFileDescriptor.open(file, 939524096);
-                    try {
-                        int fd = parcelFileDescriptor.getFd();
-                        NativeSharedCounter nativeSharedCounter = xja.b;
-                        if (nativeSharedCounter.nativeTruncateFile(fd) != 0) {
-                            throw new IOException("Failed to truncate counter file");
-                        }
-                        long nativeCreateSharedCounter = nativeSharedCounter.nativeCreateSharedCounter(fd);
-                        if (nativeCreateSharedCounter < 0) {
-                            throw new IOException("Failed to mmap counter file");
-                        }
-                        xja xjaVar = new xja(nativeCreateSharedCounter);
-                        parcelFileDescriptor.close();
-                        return xjaVar;
-                    } catch (Throwable th) {
-                        th = th;
-                        if (parcelFileDescriptor != null) {
-                            parcelFileDescriptor.close();
-                        }
-                        throw th;
-                    }
-                } catch (Throwable th2) {
-                    th = th2;
-                    parcelFileDescriptor = null;
-                }
-            default:
-                File file2 = new File(mm7Var.b.getAbsolutePath() + mm7Var.d);
-                mm7.f(file2);
-                return file2;
+    public final void a(int i) {
+        if (i != this.f) {
+            int alpha = Color.alpha(i);
+            this.d = alpha;
+            this.b.setColor(lo2.o(i, (int) ((alpha / 255.0f) * this.c)));
         }
+        this.f = i;
+    }
+
+    @Override // android.graphics.drawable.Drawable
+    public final void draw(Canvas canvas) {
+        Rect bounds = getBounds();
+        int min = Math.min(bounds.width(), bounds.height());
+        float centerX = bounds.centerX();
+        float centerY = bounds.centerY();
+        float M = (min >> 1) - ol.M(0.5f);
+        Paint paint = this.b;
+        canvas.drawCircle(centerX, centerY, M, paint);
+        long currentTimeMillis = System.currentTimeMillis();
+        canvas.save();
+        long j = this.e;
+        canvas.rotate((((currentTimeMillis - j) % 1500.0f) * 360.0f) / 1500.0f, bounds.centerX(), bounds.centerY());
+        canvas.drawLine(bounds.centerX(), bounds.centerY(), bounds.centerX(), bounds.centerY() - ol.M(3.0f), paint);
+        canvas.restore();
+        canvas.save();
+        canvas.rotate((((currentTimeMillis - j) % 4500.0f) * 360.0f) / 4500.0f, bounds.centerX(), bounds.centerY());
+        canvas.drawLine(bounds.centerX(), bounds.centerY(), ol.M(2.3f) + bounds.centerX(), bounds.centerY(), paint);
+        canvas.restore();
+    }
+
+    @Override // android.graphics.drawable.Drawable
+    public final Drawable.ConstantState getConstantState() {
+        im7 im7Var = this.a;
+        if (im7Var != null) {
+            return im7Var;
+        }
+        im7 im7Var2 = new im7();
+        this.a = im7Var2;
+        return im7Var2;
+    }
+
+    @Override // android.graphics.drawable.Drawable
+    public final int getIntrinsicHeight() {
+        return ol.M(12.0f);
+    }
+
+    @Override // android.graphics.drawable.Drawable
+    public final int getIntrinsicWidth() {
+        return ol.M(12.0f);
+    }
+
+    @Override // android.graphics.drawable.Drawable
+    public final int getOpacity() {
+        return -2;
+    }
+
+    @Override // android.graphics.drawable.Drawable
+    public final void setAlpha(int i) {
+        if (this.c != i) {
+            this.c = i;
+            this.b.setAlpha((int) ((this.d / 255.0f) * i));
+        }
+    }
+
+    @Override // android.graphics.drawable.Drawable
+    public final void setColorFilter(ColorFilter colorFilter) {
     }
 }

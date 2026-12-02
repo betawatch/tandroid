@@ -1,130 +1,32 @@
 // default package
 
-import java.util.AbstractSet;
-import java.util.Iterator;
-import java.util.Map;
+import android.os.Parcel;
+import android.os.Parcelable;
+import java.util.Arrays;
 
-/* compiled from: r8-map-id-f62e236920763c998eb624a0ee24bec0d616b5d14d253ce5ce80e1d3a8d76c43 */
+/* compiled from: r8-map-id-a1fbd2bd6d1f506293aad2a8b3024b9d8b92e90e827b38a0958e3a1a37fff2c9 */
 /* loaded from: classes.dex */
-public final class ygd extends AbstractSet {
-    public final /* synthetic */ byte a;
-    public final /* synthetic */ oq2 b;
+public final class ygd extends c4 {
+    public static final Parcelable.Creator<ygd> CREATOR = new egd((byte) 11);
+    public final long a;
 
-    public /* synthetic */ ygd(oq2 oq2Var, byte b) {
-        this.a = b;
-        this.b = oq2Var;
+    public ygd(long j) {
+        this.a = j;
     }
 
-    @Override // java.util.AbstractCollection, java.util.Collection, java.util.Set
-    public final void clear() {
-        byte b = this.a;
-        oq2 oq2Var = this.b;
-        switch (b) {
-            case 0:
-                oq2Var.clear();
-                break;
-            default:
-                oq2Var.clear();
-                break;
-        }
+    public final boolean equals(Object obj) {
+        return (obj instanceof ygd) && this.a == ((ygd) obj).a;
     }
 
-    @Override // java.util.AbstractCollection, java.util.Collection, java.util.Set
-    public final boolean contains(Object obj) {
-        byte b = this.a;
-        oq2 oq2Var = this.b;
-        switch (b) {
-            case 0:
-                Map m = oq2Var.m();
-                if (m != null) {
-                    return m.entrySet().contains(obj);
-                }
-                if (obj instanceof Map.Entry) {
-                    Map.Entry entry = (Map.Entry) obj;
-                    int s = oq2Var.s(entry.getKey());
-                    if (s != -1) {
-                        Object[] objArr = oq2Var.e;
-                        objArr.getClass();
-                        if (zbf.a(objArr[s], entry.getValue())) {
-                            return true;
-                        }
-                    }
-                }
-                return false;
-            default:
-                return oq2Var.containsKey(obj);
-        }
+    public final int hashCode() {
+        return Arrays.hashCode(new Object[]{Long.valueOf(this.a)});
     }
 
-    @Override // java.util.AbstractCollection, java.util.Collection, java.lang.Iterable, java.util.Set
-    public final Iterator iterator() {
-        byte b = this.a;
-        oq2 oq2Var = this.b;
-        switch (b) {
-            case 0:
-                Map m = oq2Var.m();
-                return m != null ? m.entrySet().iterator() : new fgd(oq2Var, (byte) 1);
-            default:
-                Map m2 = oq2Var.m();
-                return m2 != null ? m2.keySet().iterator() : new fgd(oq2Var, (byte) 0);
-        }
-    }
-
-    @Override // java.util.AbstractCollection, java.util.Collection, java.util.Set
-    public final boolean remove(Object obj) {
-        byte b = this.a;
-        oq2 oq2Var = this.b;
-        switch (b) {
-            case 0:
-                Map m = oq2Var.m();
-                if (m == null) {
-                    if (obj instanceof Map.Entry) {
-                        Map.Entry entry = (Map.Entry) obj;
-                        if (!oq2Var.p()) {
-                            int q = oq2Var.q();
-                            Object key = entry.getKey();
-                            Object value = entry.getValue();
-                            Object obj2 = oq2Var.b;
-                            obj2.getClass();
-                            int[] iArr = oq2Var.c;
-                            iArr.getClass();
-                            Object[] objArr = oq2Var.d;
-                            objArr.getClass();
-                            Object[] objArr2 = oq2Var.e;
-                            objArr2.getClass();
-                            int a = y9f.a(key, value, q, obj2, iArr, objArr, objArr2);
-                            if (a != -1) {
-                                oq2Var.o(a, q);
-                                oq2Var.h--;
-                                oq2Var.f += 32;
-                                break;
-                            }
-                        }
-                    }
-                    break;
-                } else {
-                    break;
-                }
-            default:
-                Map m2 = oq2Var.m();
-                if (m2 == null) {
-                    if (oq2Var.v(obj) == oq2.x) {
-                        break;
-                    }
-                } else {
-                    break;
-                }
-                break;
-        }
-        return false;
-    }
-
-    @Override // java.util.AbstractCollection, java.util.Collection, java.util.Set
-    public final int size() {
-        byte b = this.a;
-        oq2 oq2Var = this.b;
-        switch (b) {
-        }
-        return oq2Var.size();
+    @Override // android.os.Parcelable
+    public final void writeToParcel(Parcel parcel, int i) {
+        int r = w4f.r(parcel, 20293);
+        w4f.q(parcel, 1, 8);
+        parcel.writeLong(this.a);
+        w4f.s(parcel, r);
     }
 }

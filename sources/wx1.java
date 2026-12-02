@@ -1,51 +1,58 @@
 // default package
 
-import android.animation.AnimatorSet;
-import android.animation.ValueAnimator;
+import android.app.Activity;
+import android.view.View;
+import android.widget.ImageView;
+import org.telegram.messenger.beta.R;
 import org.telegram.ui.Components.ChatActivityEnterView;
+import org.telegram.ui.Components.UndoView;
 
-/* compiled from: r8-map-id-f62e236920763c998eb624a0ee24bec0d616b5d14d253ce5ce80e1d3a8d76c43 */
+/* compiled from: r8-map-id-a1fbd2bd6d1f506293aad2a8b3024b9d8b92e90e827b38a0958e3a1a37fff2c9 */
 /* loaded from: classes2.dex */
-public final class wx1 implements gj {
-    public final /* synthetic */ ChatActivityEnterView a;
+public final class wx1 implements View.OnClickListener {
+    public final /* synthetic */ bw1 a;
+    public final /* synthetic */ Activity b;
+    public final /* synthetic */ ChatActivityEnterView c;
 
-    public /* synthetic */ wx1(ChatActivityEnterView chatActivityEnterView) {
-        this.a = chatActivityEnterView;
+    public wx1(ChatActivityEnterView chatActivityEnterView, bw1 bw1Var, Activity activity) {
+        this.c = chatActivityEnterView;
+        this.a = bw1Var;
+        this.b = activity;
     }
 
-    public final void a() {
-        AnimatorSet animatorSet;
-        int i = ChatActivityEnterView.X7;
-        ChatActivityEnterView chatActivityEnterView = this.a;
-        if (!chatActivityEnterView.C5 && (animatorSet = chatActivityEnterView.B5) != null) {
-            chatActivityEnterView.C5 = true;
-            chatActivityEnterView.B5 = null;
-            animatorSet.start();
+    @Override // android.view.View.OnClickListener
+    public final void onClick(View view) {
+        String str;
+        int i;
+        ChatActivityEnterView chatActivityEnterView = this.c;
+        ImageView imageView = chatActivityEnterView.x2;
+        bw1 bw1Var = this.a;
+        if (bw1Var == null) {
+            return;
         }
-        ValueAnimator valueAnimator = chatActivityEnterView.F5;
-        if (valueAnimator != null) {
-            valueAnimator.cancel();
+        chatActivityEnterView.V2 = !chatActivityEnterView.V2;
+        b63 b63Var = chatActivityEnterView.f0;
+        if (b63Var == null) {
+            b63Var = new b63(this.b, R.drawable.input_notify_on, xtb.Nl);
+            chatActivityEnterView.f0 = b63Var;
         }
-        chatActivityEnterView.H5 = 0.0f;
-        chatActivityEnterView.G5 = 0.0f;
-        w69 w69Var = chatActivityEnterView.h1;
-        if (w69Var != null) {
-            w69Var.setRotation(0.0f);
-            chatActivityEnterView.h1.setPivotX(r2.getWidth() / 2.0f);
-            chatActivityEnterView.h1.setPivotY(r2.getHeight() / 2.0f);
-            if (chatActivityEnterView.h1.getAnimatedDrawable() == chatActivityEnterView.D5) {
-                chatActivityEnterView.h1.setProgress(0.0f);
-            }
+        b63Var.a(chatActivityEnterView.V2, true);
+        imageView.setImageDrawable(chatActivityEnterView.f0);
+        zg7.s1(chatActivityEnterView.R).X3.edit().putBoolean("silent_" + chatActivityEnterView.F3, chatActivityEnterView.V2).commit();
+        fu7.n(chatActivityEnterView.R).c0(chatActivityEnterView.F3, bw1Var.c(), true);
+        bw1Var.i6();
+        UndoView undoView = bw1Var.N3;
+        if (undoView != null) {
+            undoView.j(!chatActivityEnterView.V2 ? 54 : 55, 0L, null);
         }
-        sy1 sy1Var = chatActivityEnterView.A5;
-        chatActivityEnterView.A5 = null;
-        if (sy1Var != null) {
-            sy1Var.run();
+        if (chatActivityEnterView.V2) {
+            str = "AccDescrChanSilentOn";
+            i = 2131754902;
+        } else {
+            str = "AccDescrChanSilentOff";
+            i = 2131754903;
         }
-    }
-
-    @Override // gj
-    public final void y(int i, int i2, boolean z) {
-        this.a.F1(z, i, i2, 0L, true);
+        imageView.setContentDescription(pf6.M0(i, str));
+        chatActivityEnterView.y2(true);
     }
 }

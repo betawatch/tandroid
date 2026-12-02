@@ -1,109 +1,62 @@
 // default package
 
-/* compiled from: r8-map-id-f62e236920763c998eb624a0ee24bec0d616b5d14d253ce5ce80e1d3a8d76c43 */
+import android.view.View;
+import android.view.Window;
+import android.view.WindowInsetsController;
+import org.telegram.tgnet.TLObject;
+
+/* compiled from: r8-map-id-a1fbd2bd6d1f506293aad2a8b3024b9d8b92e90e827b38a0958e3a1a37fff2c9 */
 /* loaded from: classes.dex */
-public final class h9d implements z3a {
-    public final long a;
-    public final int b;
-    public final long c;
-    public final int d;
-    public final long e;
-    public final long f;
-    public final long[] g;
+public class h9d extends z9f {
+    public final WindowInsetsController a;
+    public final Window b;
 
-    public h9d(long j, int i, long j2, long j3, long[] jArr) {
-        this.a = j;
-        this.b = i;
-        this.c = j2;
-        this.d = b0f.a(j3 - i, j2);
-        this.e = j3;
-        this.g = jArr;
-        this.f = j3 != -1 ? j + j3 : -1L;
+    public h9d(Window window, yt8 yt8Var) {
+        this.a = window.getInsetsController();
+        this.b = window;
     }
 
-    @Override // z3a
-    public final long a() {
-        return this.f;
+    @Override // z9f
+    public final void a() {
+        this.a.hide(519);
     }
 
-    @Override // z3a
-    public final long b() {
-        return this.a + this.b;
+    @Override // z9f
+    public final void b() {
+        g(16);
+        this.a.setSystemBarsAppearance(0, 16);
     }
 
-    @Override // u3a
-    public final boolean c() {
-        return this.g != null;
-    }
-
-    @Override // u3a
-    public final boolean d() {
-        return false;
-    }
-
-    @Override // u3a
-    public final t3a e(long j) {
-        double d;
-        double d2;
-        boolean c = c();
-        int i = this.b;
-        long j2 = this.a;
-        if (!c) {
-            w3a w3aVar = new w3a(0L, j2 + i);
-            return new t3a(w3aVar, w3aVar);
-        }
-        long j3 = mhc.j(j, 0L, this.c);
-        double d3 = (j3 * 100.0d) / this.c;
-        double d4 = 0.0d;
-        if (d3 <= 0.0d) {
-            d = 256.0d;
-        } else if (d3 >= 100.0d) {
-            d = 256.0d;
-            d4 = 256.0d;
+    @Override // z9f
+    public final void c(boolean z) {
+        if (z) {
+            f(TLObject.FLAG_13);
+            this.a.setSystemBarsAppearance(8, 8);
         } else {
-            int i2 = (int) d3;
-            long[] jArr = this.g;
-            jArr.getClass();
-            double d5 = jArr[i2];
-            if (i2 == 99) {
-                d = 256.0d;
-                d2 = 256.0d;
-            } else {
-                d = 256.0d;
-                d2 = jArr[i2 + 1];
-            }
-            d4 = ((d2 - d5) * (d3 - i2)) + d5;
+            g(TLObject.FLAG_13);
+            this.a.setSystemBarsAppearance(0, 8);
         }
-        long j4 = this.e;
-        w3a w3aVar2 = new w3a(j3, j2 + mhc.j(Math.round((d4 / d) * j4), i, j4 - 1));
-        return new t3a(w3aVar2, w3aVar2);
     }
 
-    @Override // z3a
-    public final long f(long j) {
-        long j2 = j - this.a;
-        if (!c() || j2 <= this.b) {
-            return 0L;
-        }
-        long[] jArr = this.g;
-        jArr.getClass();
-        double d = (j2 * 256.0d) / this.e;
-        int f = mhc.f(jArr, (long) d, true);
-        long j3 = this.c;
-        long j4 = (f * j3) / 100;
-        long j5 = jArr[f];
-        int i = f + 1;
-        long j6 = (j3 * i) / 100;
-        return Math.round((j5 == (f == 99 ? 256L : jArr[i]) ? 0.0d : (d - j5) / (r0 - j5)) * (j6 - j4)) + j4;
+    @Override // z9f
+    public void d() {
+        this.b.getDecorView().setTag(356039078, 2);
+        g(2048);
+        f(TLObject.FLAG_12);
     }
 
-    @Override // z3a
-    public final int g() {
-        return this.d;
+    @Override // z9f
+    public final void e() {
+        this.a.show(519);
     }
 
-    @Override // u3a
-    public final long h() {
-        return this.c;
+    public final void f(int i) {
+        View decorView = this.b.getDecorView();
+        decorView.setSystemUiVisibility(decorView.getSystemUiVisibility() | i);
+    }
+
+    public final void g(int i) {
+        View decorView = this.b.getDecorView();
+        decorView.setSystemUiVisibility(decorView.getSystemUiVisibility() & (~i));
     }
 }

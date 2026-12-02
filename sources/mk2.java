@@ -1,89 +1,27 @@
 // default package
 
-/* compiled from: r8-map-id-f62e236920763c998eb624a0ee24bec0d616b5d14d253ce5ce80e1d3a8d76c43 */
-/* loaded from: classes.dex */
-public final class mk2 implements ux9 {
-    public final ux9 a;
-    public final boolean b;
-    public boolean c;
-    public final /* synthetic */ nk2 d;
+/* compiled from: r8-map-id-a1fbd2bd6d1f506293aad2a8b3024b9d8b92e90e827b38a0958e3a1a37fff2c9 */
+/* loaded from: classes2.dex */
+public final class mk2 implements rsa {
+    public final /* synthetic */ kk2 a;
+    public final /* synthetic */ ok2 b;
 
-    public mk2(nk2 nk2Var, ux9 ux9Var, boolean z) {
-        this.d = nk2Var;
-        this.a = ux9Var;
-        this.b = z;
+    public mk2(ok2 ok2Var, kk2 kk2Var) {
+        this.b = ok2Var;
+        this.a = kk2Var;
     }
 
-    @Override // ux9
-    public final int a() {
-        int a = this.a.a();
-        if (this.d.r != Long.MIN_VALUE) {
-            a |= 1;
-        }
-        return this.b ? (a & (-3)) | 4 : a;
+    @Override // rsa
+    public final void k(int i) {
+        ok2 ok2Var = this.b;
+        ok2Var.p1 = i;
+        ok2Var.z0(true);
     }
 
-    @Override // ux9
-    public final void g() {
-        this.a.g();
-    }
-
-    @Override // ux9
-    public final boolean i() {
-        return !this.d.b() && this.a.i();
-    }
-
-    @Override // ux9
-    public final int m(long j) {
-        if (this.d.b()) {
-            return -3;
-        }
-        return this.a.m(j);
-    }
-
-    @Override // ux9
-    public final int p(jl4 jl4Var, ya3 ya3Var, int i) {
-        nk2 nk2Var = this.d;
-        if (nk2Var.b()) {
-            return -3;
-        }
-        if (this.c) {
-            ya3Var.setFlags(4);
-            return -4;
-        }
-        long s = nk2Var.s();
-        int p = this.a.p(jl4Var, ya3Var, i);
-        if (nk2Var.h != -9223372036854775807L && p != -3) {
-            nk2Var.h = -9223372036854775807L;
-        }
-        if (p != -5) {
-            long j = nk2Var.r;
-            if (j == Long.MIN_VALUE || ((p != -4 || ya3Var.e < j) && !(p == -3 && s == Long.MIN_VALUE && !ya3Var.d))) {
-                return p;
-            }
-            ya3Var.clear();
-            ya3Var.setFlags(4);
-            this.c = true;
-            return -4;
-        }
-        long j2 = nk2Var.n;
-        long j3 = nk2Var.r;
-        jq4 jq4Var = (jq4) jl4Var.c;
-        jq4Var.getClass();
-        int i2 = jq4Var.S;
-        int i3 = jq4Var.R;
-        if (i3 != 0 || i2 != 0) {
-            if (j2 != 0) {
-                i3 = 0;
-            }
-            if (j3 != Long.MIN_VALUE) {
-                i2 = 0;
-            }
-            iq4 a = jq4Var.a();
-            a.Q = i3;
-            a.R = i2;
-            jl4Var.c = new jq4(a);
-        }
-        return -5;
+    @Override // rsa
+    public final void p() {
+        int measuredHeight = this.b.j1.getMeasuredHeight();
+        kk2 kk2Var = this.a;
+        kk2Var.z(0 - kk2Var.getScrollX(), measuredHeight - kk2Var.getScrollY(), false);
     }
 }

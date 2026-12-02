@@ -1,30 +1,58 @@
 // default package
 
-import android.os.Bundle;
-import org.json.JSONObject;
-
-/* compiled from: r8-map-id-f62e236920763c998eb624a0ee24bec0d616b5d14d253ce5ce80e1d3a8d76c43 */
+/* compiled from: r8-map-id-a1fbd2bd6d1f506293aad2a8b3024b9d8b92e90e827b38a0958e3a1a37fff2c9 */
 /* loaded from: classes.dex */
-public final class qx4 extends o33 {
-    public final String e;
+public abstract class qx4 implements Cloneable {
+    public final sx4 a;
+    public sx4 b;
 
-    /* JADX WARN: Illegal instructions before constructor call */
-    /*
-        Code decompiled incorrectly, please refer to instructions dump.
-    */
-    public qx4(String str) {
-        super("androidx.credentials.TYPE_DIGITAL_CREDENTIAL", r2, new Bundle(), false, i44.a);
-        Bundle bundle = new Bundle();
-        bundle.putString("androidx.credentials.BUNDLE_KEY_REQUEST_JSON", str);
-        this.e = str;
-        if (str.length() != 0) {
-            try {
-                new JSONObject(str);
-                return;
-            } catch (Exception unused) {
-            }
+    public qx4(sx4 sx4Var) {
+        this.a = sx4Var;
+        if (sx4Var.g()) {
+            of6.i("Default instance must be immutable.");
+            throw null;
         }
-        te6.i("credentialJson must not be empty, and must be a valid JSON");
-        throw null;
+        this.b = sx4Var.i();
+    }
+
+    public final sx4 a() {
+        sx4 b = b();
+        b.getClass();
+        if (sx4.f(b, true)) {
+            return b;
+        }
+        throw new ffc();
+    }
+
+    public final sx4 b() {
+        boolean g = this.b.g();
+        sx4 sx4Var = this.b;
+        if (!g) {
+            return sx4Var;
+        }
+        sx4Var.getClass();
+        y19 y19Var = y19.c;
+        y19Var.getClass();
+        y19Var.a(sx4Var.getClass()).c(sx4Var);
+        sx4Var.h();
+        return this.b;
+    }
+
+    public final void c() {
+        if (this.b.g()) {
+            return;
+        }
+        sx4 i = this.a.i();
+        sx4 sx4Var = this.b;
+        y19 y19Var = y19.c;
+        y19Var.getClass();
+        y19Var.a(i.getClass()).b(i, sx4Var);
+        this.b = i;
+    }
+
+    public final Object clone() {
+        qx4 qx4Var = (qx4) this.a.c(5);
+        qx4Var.b = b();
+        return qx4Var;
     }
 }

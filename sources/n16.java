@@ -1,46 +1,97 @@
 // default package
 
-import android.app.Activity;
-import org.telegram.tgnet.TLRPC;
+import android.graphics.Rect;
+import android.view.View;
+import java.util.WeakHashMap;
 
-/* compiled from: r8-map-id-f62e236920763c998eb624a0ee24bec0d616b5d14d253ce5ce80e1d3a8d76c43 */
-/* loaded from: classes2.dex */
-public final class n16 extends ov1 {
-    public final /* synthetic */ y16 Nd;
+/* compiled from: r8-map-id-a1fbd2bd6d1f506293aad2a8b3024b9d8b92e90e827b38a0958e3a1a37fff2c9 */
+/* loaded from: classes3.dex */
+public class n16 {
+    public final View a;
+    public View b;
+    public final qic c;
+    public boolean d;
+    public boolean e;
+    public boolean f;
+    public boolean g;
+    public final Rect h = new Rect();
+    public final ql1 i;
+    public final d85 j;
+    public int k;
+    public int l;
 
-    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
-    public n16(y16 y16Var) {
-        super(null);
-        this.Nd = y16Var;
+    public n16(View view, boolean z, qic qicVar) {
+        ql1 ql1Var = new ql1(this, (byte) 5);
+        this.i = ql1Var;
+        d85 d85Var = new d85(this, (byte) 1);
+        this.j = d85Var;
+        this.a = view;
+        this.c = qicVar;
+        this.b = view;
+        if (view.isAttachedToWindow()) {
+            view.getViewTreeObserver().addOnGlobalLayoutListener(d85Var);
+            view.addOnLayoutChangeListener(ql1Var);
+        }
+        view.addOnAttachStateChangeListener(new m16(this, z, view));
     }
 
-    @Override // ov1
-    public final boolean X7() {
-        return false;
+    public final void a() {
+        if (this.e) {
+            if (this.l < ol.M(20.0f) + ol.n) {
+                return;
+            } else {
+                this.e = false;
+            }
+        }
+        qic qicVar = this.c;
+        if (qicVar != null) {
+            qicVar.a(Integer.valueOf(this.l));
+        }
     }
 
-    @Override // ov1, yz1
-    public final long a() {
-        return 0L;
+    public void b(boolean z) {
+        this.d = z;
+        d();
     }
 
-    @Override // org.telegram.ui.ActionBar.e
-    public final Activity getParentActivity() {
-        return gl.X(this.Nd.getContext());
+    public final boolean c() {
+        return this.l > ol.M(20.0f) + ol.n || this.e;
     }
 
-    @Override // ov1, org.telegram.ui.ActionBar.e
-    public final atb getResourceProvider() {
-        return this.Nd.G1;
-    }
-
-    @Override // ov1, yz1
-    public final TLRPC.User i() {
-        return dgc.h(this.currentAccount).f();
-    }
-
-    @Override // ov1, org.telegram.ui.ActionBar.e
-    public final boolean isLightStatusBar() {
-        return false;
+    public final void d() {
+        int height;
+        if (this.d) {
+            return;
+        }
+        boolean z = this.f;
+        View view = this.a;
+        if (z) {
+            View view2 = this.b;
+            if (view2 != null) {
+                view = view2;
+            }
+            WeakHashMap weakHashMap = knc.a;
+            e9d a = dnc.a(view);
+            height = a != null ? a.a.f(8).d : 0;
+            this.l = height;
+        } else {
+            Rect rect = this.h;
+            view.getWindowVisibleDisplayFrame(rect);
+            View view3 = this.b;
+            if (view3 != null) {
+                view = view3;
+            }
+            height = view.getHeight() - rect.bottom;
+            this.l = height;
+        }
+        if (this.g) {
+            height = Math.max(0, height - ol.n);
+            this.l = height;
+        }
+        boolean z2 = this.k != height;
+        this.k = height;
+        if (z2) {
+            a();
+        }
     }
 }

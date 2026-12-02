@@ -1,286 +1,129 @@
 // default package
 
-import android.content.Context;
-import android.content.Intent;
-import android.os.Build;
+import android.app.PendingIntent;
 import android.os.Bundle;
-import android.os.IBinder;
-import android.os.IInterface;
 import android.os.Looper;
-import android.os.Parcel;
+import android.os.Message;
+import android.text.TextUtils;
 import android.util.Log;
-import java.util.ArrayList;
-import java.util.HashMap;
-import java.util.HashSet;
-import java.util.Iterator;
-import java.util.Set;
 
-/* compiled from: r8-map-id-f62e236920763c998eb624a0ee24bec0d616b5d14d253ce5ce80e1d3a8d76c43 */
+/* compiled from: r8-map-id-a1fbd2bd6d1f506293aad2a8b3024b9d8b92e90e827b38a0958e3a1a37fff2c9 */
 /* loaded from: classes.dex */
-public final class bnd extends n9d implements IInterface {
-    public static final oh6 i = new oh6("MediaRouterProxy", null);
-    public final oz6 b;
-    public final zd1 c;
-    public final HashMap d;
-    public final jod e;
-    public final boolean f;
+public final class bnd extends le9 {
+    public final /* synthetic */ fh0 a;
 
-    public bnd(Context context, oz6 oz6Var, zd1 zd1Var, nc4 nc4Var) {
-        super("com.google.android.gms.cast.framework.internal.IMediaRouter", (byte) 4);
-        this.d = new HashMap();
-        this.b = oz6Var;
-        this.c = zd1Var;
-        int i2 = Build.VERSION.SDK_INT;
-        boolean z = false;
-        oh6 oh6Var = i;
-        if (i2 <= 32) {
-            Log.i(oh6Var.a, oh6Var.d("Don't need to set MediaRouterParams for Android S v2 or below", new Object[0]));
+    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
+    public bnd(fh0 fh0Var, Looper looper) {
+        super(looper, (byte) 4);
+        this.a = fh0Var;
+    }
+
+    @Override // android.os.Handler
+    public final void handleMessage(Message message) {
+        Boolean bool;
+        xfd xfdVar;
+        fh0 fh0Var = this.a;
+        int i = fh0Var.C.get();
+        int i2 = message.arg1;
+        int i3 = message.what;
+        if (i != i2) {
+            if ((i3 == 2 || i3 == 1 || i3 == 7) && (xfdVar = (xfd) message.obj) != null) {
+                xfdVar.c();
+                return;
+            }
             return;
         }
-        oh6Var.b("Set up MediaRouterParams based on module flag and CastOptions for Android T or above", new Object[0]);
-        this.e = new jod(zd1Var);
-        Intent intent = new Intent(context, (Class<?>) r37.class);
-        intent.setPackage(context.getPackageName());
-        boolean isEmpty = context.getPackageManager().queryBroadcastReceivers(intent, 0).isEmpty();
-        this.f = !isEmpty;
-        if (!isEmpty) {
-            rff.a(tbf.b0);
+        if ((i3 == 1 || i3 == 7 || i3 == 4 || i3 == 5) && !fh0Var.r()) {
+            xfd xfdVar2 = (xfd) message.obj;
+            if (xfdVar2 != null) {
+                xfdVar2.c();
+                return;
+            }
+            return;
         }
-        nc4Var.m(new String[]{"com.google.android.gms.cast.FLAG_OUTPUT_SWITCHER_ENABLED"}).addOnCompleteListener(new qob(this, zd1Var, z, (byte) 13));
-    }
-
-    public final void T(u07 u07Var) {
-        this.b.getClass();
-        oz6.b();
-        p25 c = oz6.c();
-        c.D = u07Var;
-        un3 un3Var = u07Var != null ? new un3((Object) c, (Object) u07Var, (byte) 6) : null;
-        un3 un3Var2 = c.C;
-        if (un3Var2 != null) {
-            un3Var2.o();
+        int i4 = message.what;
+        if (i4 == 4) {
+            fh0Var.z = new ru2(message.arg2, null, null);
+            if (!fh0Var.A) {
+                TextUtils.isEmpty(fh0Var.l());
+            }
+            ru2 ru2Var = fh0Var.z;
+            if (ru2Var == null) {
+                ru2Var = new ru2(8, null, null);
+            }
+            fh0Var.o.a(ru2Var);
+            fh0Var.s(ru2Var);
+            return;
         }
-        c.C = un3Var;
-        if (un3Var != null) {
-            c.l();
+        if (i4 == 5) {
+            ru2 ru2Var2 = fh0Var.z;
+            if (ru2Var2 == null) {
+                ru2Var2 = new ru2(8, null, null);
+            }
+            fh0Var.o.a(ru2Var2);
+            fh0Var.s(ru2Var2);
+            return;
         }
-    }
-
-    public final void U(gz6 gz6Var, int i2) {
-        Set set = (Set) this.d.get(gz6Var);
-        if (set != null) {
-            Iterator it = set.iterator();
-            while (it.hasNext()) {
-                this.b.a(gz6Var, (hz6) it.next(), i2);
+        if (i4 == 3) {
+            Object obj = message.obj;
+            ru2 ru2Var3 = new ru2(message.arg2, obj instanceof PendingIntent ? (PendingIntent) obj : null, null);
+            fh0Var.o.a(ru2Var3);
+            fh0Var.s(ru2Var3);
+            return;
+        }
+        if (i4 == 6) {
+            fh0Var.A(5, null);
+            gw8 gw8Var = fh0Var.t;
+            if (gw8Var != null) {
+                ((u35) gw8Var.b).onConnectionSuspended(message.arg2);
+            }
+            fh0Var.t(message.arg2);
+            fh0Var.y(5, 1, null);
+            return;
+        }
+        if (i4 == 2 && !fh0Var.q()) {
+            xfd xfdVar3 = (xfd) message.obj;
+            if (xfdVar3 != null) {
+                xfdVar3.c();
+                return;
+            }
+            return;
+        }
+        int i5 = message.what;
+        if (i5 != 2 && i5 != 1 && i5 != 7) {
+            StringBuilder sb = new StringBuilder(String.valueOf(i5).length() + 34);
+            sb.append("Don't know how to handle message: ");
+            sb.append(i5);
+            Log.wtf("GmsClient", sb.toString(), new Exception());
+            return;
+        }
+        xfd xfdVar4 = (xfd) message.obj;
+        synchronized (xfdVar4) {
+            bool = xfdVar4.a;
+            if (xfdVar4.b) {
+                String obj2 = xfdVar4.toString();
+                StringBuilder sb2 = new StringBuilder(obj2.length() + 47);
+                sb2.append("Callback proxy ");
+                sb2.append(obj2);
+                sb2.append(" being reused. This is not safe.");
+                Log.w("GmsClient", sb2.toString());
             }
         }
-    }
-
-    public final void V(gz6 gz6Var) {
-        Set set = (Set) this.d.get(gz6Var);
-        if (set != null) {
-            Iterator it = set.iterator();
-            while (it.hasNext()) {
-                this.b.h((hz6) it.next());
+        if (bool != null) {
+            fh0 fh0Var2 = xfdVar4.f;
+            int i6 = xfdVar4.d;
+            if (i6 != 0) {
+                fh0Var2.A(1, null);
+                Bundle bundle = xfdVar4.e;
+                xfdVar4.b(new ru2(i6, bundle != null ? (PendingIntent) bundle.getParcelable("pendingIntent") : null, null));
+            } else if (!xfdVar4.a()) {
+                fh0Var2.A(1, null);
+                xfdVar4.b(new ru2(8, null, null));
             }
         }
-    }
-
-    /* JADX WARN: Multi-variable type inference failed */
-    @Override // n9d
-    public final boolean d(int i2, Parcel parcel, Parcel parcel2) {
-        wid widVar = null;
-        Bundle bundle = null;
-        HashMap hashMap = this.d;
-        int i3 = 0;
-        oz6 oz6Var = this.b;
-        switch (i2) {
-            case 1:
-                Bundle bundle2 = (Bundle) tqd.a(parcel, Bundle.CREATOR);
-                IBinder readStrongBinder = parcel.readStrongBinder();
-                if (readStrongBinder != null) {
-                    IInterface queryLocalInterface = readStrongBinder.queryLocalInterface("com.google.android.gms.cast.framework.internal.IMediaRouterCallback");
-                    widVar = queryLocalInterface instanceof wid ? (wid) queryLocalInterface : new wid(readStrongBinder, "com.google.android.gms.cast.framework.internal.IMediaRouterCallback", (byte) 3);
-                }
-                tqd.b(parcel);
-                gz6 b = gz6.b(bundle2);
-                if (b != null) {
-                    if (!hashMap.containsKey(b)) {
-                        hashMap.put(b, new HashSet());
-                    }
-                    ((Set) hashMap.get(b)).add(new bkd(widVar));
-                }
-                parcel2.writeNoException();
-                return true;
-            case 2:
-                Bundle bundle3 = (Bundle) tqd.a(parcel, Bundle.CREATOR);
-                int readInt = parcel.readInt();
-                tqd.b(parcel);
-                gz6 b2 = gz6.b(bundle3);
-                if (b2 != null) {
-                    if (Looper.myLooper() == Looper.getMainLooper()) {
-                        U(b2, readInt);
-                    } else {
-                        new vd9(Looper.getMainLooper(), (byte) 3).post(new iq((Object) this, (Object) b2, readInt, (byte) 6));
-                    }
-                }
-                parcel2.writeNoException();
-                return true;
-            case 3:
-                Bundle bundle4 = (Bundle) tqd.a(parcel, Bundle.CREATOR);
-                tqd.b(parcel);
-                gz6 b3 = gz6.b(bundle4);
-                if (b3 != null) {
-                    if (Looper.myLooper() == Looper.getMainLooper()) {
-                        V(b3);
-                    } else {
-                        new vd9(Looper.getMainLooper(), (byte) 3).post(new vu4((Object) this, (Object) b3, (byte) 19));
-                    }
-                }
-                parcel2.writeNoException();
-                return true;
-            case 4:
-                Bundle bundle5 = (Bundle) tqd.a(parcel, Bundle.CREATOR);
-                int readInt2 = parcel.readInt();
-                tqd.b(parcel);
-                gz6 b4 = gz6.b(bundle5);
-                if (b4 != null) {
-                    oz6Var.getClass();
-                    oz6.b();
-                    p25 c = oz6.c();
-                    ArrayList arrayList = c.j;
-                    if (!b4.d()) {
-                        if ((readInt2 & 2) != 0 || !c.p) {
-                            qz6 qz6Var = c.u;
-                            Object[] objArr = qz6Var != null && qz6Var.c && c.f();
-                            int size = arrayList.size();
-                            for (int i4 = 0; i4 < size; i4++) {
-                                mz6 mz6Var = (mz6) arrayList.get(i4);
-                                if (((readInt2 & 1) != 0 && mz6Var.d()) || ((objArr != false && !mz6Var.d() && mz6Var.c() != c.r) || !mz6Var.h(b4))) {
-                                }
-                            }
-                        }
-                        i3 = 1;
-                    }
-                }
-                parcel2.writeNoException();
-                parcel2.writeInt(i3);
-                return true;
-            case 5:
-                String readString = parcel.readString();
-                tqd.b(parcel);
-                oh6 oh6Var = i;
-                oh6Var.b("select route with routeId = %s", readString);
-                oz6Var.getClass();
-                oz6.b();
-                ArrayList arrayList2 = oz6.c().j;
-                int size2 = arrayList2.size();
-                int i5 = 0;
-                while (true) {
-                    if (i5 < size2) {
-                        Object obj = arrayList2.get(i5);
-                        i5++;
-                        mz6 mz6Var2 = (mz6) obj;
-                        if (mz6Var2.c.equals(readString)) {
-                            oh6Var.b("media route is found and selected", new Object[0]);
-                            oz6.b();
-                            oz6.c().i(mz6Var2, 3);
-                        }
-                    }
-                }
-                parcel2.writeNoException();
-                return true;
-            case 6:
-                oz6Var.getClass();
-                oz6.b();
-                mz6 mz6Var3 = oz6.c().v;
-                if (mz6Var3 == null) {
-                    rmb.g("There is no default route.  The media router has not yet been fully initialized.");
-                    return false;
-                }
-                oz6.b();
-                oz6.c().i(mz6Var3, 3);
-                parcel2.writeNoException();
-                return true;
-            case 7:
-                oz6Var.getClass();
-                oz6.b();
-                mz6 mz6Var4 = oz6.c().v;
-                if (mz6Var4 == null) {
-                    rmb.g("There is no default route.  The media router has not yet been fully initialized.");
-                    return false;
-                }
-                boolean equals = oz6.f().c.equals(mz6Var4.c);
-                parcel2.writeNoException();
-                int i6 = tqd.a;
-                parcel2.writeInt(equals ? 1 : 0);
-                return true;
-            case 8:
-                String readString2 = parcel.readString();
-                tqd.b(parcel);
-                oz6Var.getClass();
-                oz6.b();
-                ArrayList arrayList3 = oz6.c().j;
-                int size3 = arrayList3.size();
-                int i7 = 0;
-                while (true) {
-                    if (i7 < size3) {
-                        Object obj2 = arrayList3.get(i7);
-                        i7++;
-                        mz6 mz6Var5 = (mz6) obj2;
-                        if (mz6Var5.c.equals(readString2)) {
-                            bundle = mz6Var5.s;
-                        }
-                    }
-                }
-                parcel2.writeNoException();
-                if (bundle == null) {
-                    parcel2.writeInt(0);
-                    return true;
-                }
-                parcel2.writeInt(1);
-                bundle.writeToParcel(parcel2, 1);
-                return true;
-            case 9:
-                oz6Var.getClass();
-                String str = oz6.f().c;
-                parcel2.writeNoException();
-                parcel2.writeString(str);
-                return true;
-            case 10:
-                parcel2.writeNoException();
-                parcel2.writeInt(12451000);
-                return true;
-            case 11:
-                Iterator it = hashMap.values().iterator();
-                while (it.hasNext()) {
-                    Iterator it2 = ((Set) it.next()).iterator();
-                    while (it2.hasNext()) {
-                        oz6Var.h((hz6) it2.next());
-                    }
-                }
-                hashMap.clear();
-                parcel2.writeNoException();
-                return true;
-            case 12:
-                oz6Var.getClass();
-                oz6.b();
-                mz6 mz6Var6 = oz6.c().w;
-                if (mz6Var6 != null && oz6.f().c.equals(mz6Var6.c)) {
-                    i3 = 1;
-                }
-                parcel2.writeNoException();
-                int i8 = tqd.a;
-                parcel2.writeInt(i3);
-                return true;
-            case 13:
-                int readInt3 = parcel.readInt();
-                tqd.b(parcel);
-                oz6Var.getClass();
-                oz6.j(readInt3);
-                parcel2.writeNoException();
-                return true;
-            default:
-                return false;
+        synchronized (xfdVar4) {
+            xfdVar4.b = true;
         }
+        xfdVar4.c();
     }
 }

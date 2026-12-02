@@ -1,19 +1,45 @@
 // default package
 
-import android.content.Context;
-import android.widget.FrameLayout;
+import java.util.ArrayList;
 
-/* compiled from: r8-map-id-f62e236920763c998eb624a0ee24bec0d616b5d14d253ce5ce80e1d3a8d76c43 */
+/* compiled from: r8-map-id-a1fbd2bd6d1f506293aad2a8b3024b9d8b92e90e827b38a0958e3a1a37fff2c9 */
 /* loaded from: classes2.dex */
-public final class h81 extends FrameLayout {
-    public final ub9 a;
+public abstract class h81 extends g81 {
+    public final ArrayList f;
+    public final /* synthetic */ u81 h;
 
-    public h81(ub9 ub9Var, Context context) {
-        super(context);
-        this.a = ub9Var;
-        setClipChildren(false);
-        setClipToPadding(false);
-        setLayoutParams(new FrameLayout.LayoutParams(-1, -1));
-        addView(ub9Var, new FrameLayout.LayoutParams(-1, -1));
+    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
+    public h81(u81 u81Var, int i) {
+        super(i);
+        this.h = u81Var;
+        this.f = new ArrayList();
+    }
+
+    @Override // lc9
+    public final boolean D(pd9 pd9Var) {
+        return !(this instanceof p81);
+    }
+
+    @Override // g81
+    public void F() {
+        ArrayList arrayList = this.f;
+        arrayList.clear();
+        ArrayList arrayList2 = this.e;
+        arrayList.addAll(arrayList2);
+        arrayList2.clear();
+        b81 b81Var = this.h.h;
+        if (b81Var != null) {
+            byte b = this.d;
+            ArrayList arrayList3 = b == 1 ? b81Var.d : b == 2 ? b81Var.e : b == 3 ? b81Var.f : b == 5 ? b81Var.g : b == 4 ? b81Var.h : null;
+            if (arrayList3 != null) {
+                for (int i = 0; i < arrayList3.size(); i++) {
+                    a81 a81Var = (a81) arrayList3.get(i);
+                    n81 n81Var = new n81(2, true);
+                    n81Var.d = a81Var;
+                    arrayList2.add(n81Var);
+                }
+            }
+        }
+        E(arrayList, arrayList2);
     }
 }

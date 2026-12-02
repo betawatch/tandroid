@@ -1,33 +1,19 @@
 // default package
 
-import android.content.Context;
-import android.graphics.Canvas;
-import android.widget.ImageView;
+import android.animation.TimeInterpolator;
 
-/* compiled from: r8-map-id-f62e236920763c998eb624a0ee24bec0d616b5d14d253ce5ce80e1d3a8d76c43 */
+/* compiled from: r8-map-id-a1fbd2bd6d1f506293aad2a8b3024b9d8b92e90e827b38a0958e3a1a37fff2c9 */
 /* loaded from: classes2.dex */
-public final class ac1 extends ImageView {
-    public final float a;
-    public final h51 b;
+public final /* synthetic */ class ac1 implements TimeInterpolator {
+    public final /* synthetic */ byte a;
 
-    public ac1(Context context) {
-        super(context);
-        this.b = new h51(this);
-        this.a = 0.2f;
-    }
-
-    @Override // android.view.View
-    public final void draw(Canvas canvas) {
-        canvas.save();
-        float a = this.b.a(this.a);
-        canvas.scale(a, a, getWidth() / 2.0f, getHeight() / 2.0f);
-        super.draw(canvas);
-        canvas.restore();
-    }
-
-    @Override // android.view.View
-    public void setPressed(boolean z) {
-        super.setPressed(z);
-        this.b.c(z);
+    @Override // android.animation.TimeInterpolator
+    public final float getInterpolation(float f) {
+        switch (this.a) {
+            case 0:
+                return ((((6.0f * f) - 15.0f) * f) + 10.0f) * f * f * f;
+            default:
+                return f;
+        }
     }
 }

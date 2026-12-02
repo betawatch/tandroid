@@ -1,36 +1,38 @@
 // default package
 
-/* compiled from: r8-map-id-f62e236920763c998eb624a0ee24bec0d616b5d14d253ce5ce80e1d3a8d76c43 */
-/* loaded from: classes.dex */
-public final class dc4 {
-    public long a;
-    public int b;
-    public final long c;
-    public final long d;
-    public final int e;
-    public final float f;
-    public final float g;
-    public final float h;
-    public final float i;
-    public final cc4 j;
+import android.content.Context;
+import android.graphics.Canvas;
+import android.graphics.Paint;
 
-    public dc4(long j, int i, long j2, float f, float f2, float f3, float f4, cc4 cc4Var) {
-        this.c = j;
-        this.e = i;
-        this.d = j2;
-        this.f = f;
-        this.g = f2;
-        this.h = f3;
-        this.i = f4;
-        this.j = cc4Var;
+/* compiled from: r8-map-id-a1fbd2bd6d1f506293aad2a8b3024b9d8b92e90e827b38a0958e3a1a37fff2c9 */
+/* loaded from: classes2.dex */
+public final class dc4 extends af0 {
+    public boolean H;
+    public final Paint I;
+    public final xp6 J;
+
+    public dc4(Context context) {
+        super(context);
+        Paint paint = new Paint(1);
+        this.I = paint;
+        xp6 xp6Var = new xp6();
+        this.J = xp6Var;
+        paint.setColor(1711276032);
+        xp6Var.d(0, false);
+        xp6Var.c(-1);
     }
 
-    public final String a() {
-        StringBuilder sb = new StringBuilder();
-        sb.append(this.c);
-        sb.append(":");
-        long j = this.d;
-        sb.append(j != 0 ? rw6.n(j, "g") : Integer.valueOf(this.e));
-        return sb.toString();
+    @Override // af0, android.view.View
+    public final void onDraw(Canvas canvas) {
+        super.onDraw(canvas);
+        if (this.H) {
+            int width = getWidth() / 2;
+            int height = getHeight() / 2;
+            int M = ol.M(22.0f);
+            canvas.drawCircle(width, height, M, this.I);
+            xp6 xp6Var = this.J;
+            xp6Var.setBounds(width - M, height - M, width + M, height + M);
+            xp6Var.draw(canvas);
+        }
     }
 }

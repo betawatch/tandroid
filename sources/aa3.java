@@ -1,69 +1,26 @@
 // default package
 
-import android.content.Context;
+import org.telegram.tgnet.TLObject;
 
-/* compiled from: r8-map-id-f62e236920763c998eb624a0ee24bec0d616b5d14d253ce5ce80e1d3a8d76c43 */
-/* loaded from: classes2.dex */
-public final class aa3 extends l61 {
-    public final /* synthetic */ ba3 f0;
+/* compiled from: r8-map-id-a1fbd2bd6d1f506293aad2a8b3024b9d8b92e90e827b38a0958e3a1a37fff2c9 */
+/* loaded from: classes.dex */
+public final class aa3 extends xy2 {
+    public na3 a;
+    public zn7 b;
+    public /* synthetic */ Object c;
+    public final /* synthetic */ na3 d;
+    public int e;
 
     /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
-    public aa3(ba3 ba3Var, Context context, int i, int[] iArr, int[] iArr2) {
-        super(context, i, iArr, 1, iArr2);
-        this.f0 = ba3Var;
+    public aa3(na3 na3Var, xy2 xy2Var) {
+        super(xy2Var);
+        this.d = na3Var;
     }
 
-    @Override // l61
-    public final int b() {
-        return or7.s3;
-    }
-
-    @Override // l61
-    public final void c(int i, boolean z) {
-        int i2;
-        da3 da3Var = (da3) this.f0.e;
-        if (!z) {
-            da3Var.s1();
-            return;
-        }
-        if (i < 0 || i >= da3Var.o3.length) {
-            return;
-        }
-        int i3 = 0;
-        while (true) {
-            ca3[] ca3VarArr = da3Var.o3;
-            i2 = -1;
-            if (i3 >= ca3VarArr.length) {
-                i3 = -1;
-                break;
-            } else if (ca3VarArr[i3].d == i) {
-                break;
-            } else {
-                i3++;
-            }
-        }
-        int i4 = 0;
-        while (true) {
-            if (i4 < da3Var.k3.size()) {
-                y93 y93Var = (y93) da3Var.k3.get(i4);
-                if (y93Var != null && y93Var.a == 2 && y93Var.h == i3) {
-                    i2 = i4;
-                    break;
-                }
-                i4++;
-            } else {
-                break;
-            }
-        }
-        if (i2 >= 0) {
-            da3Var.j1(new xd(i2, (byte) 2), 0, true);
-        } else {
-            da3Var.s1();
-        }
-    }
-
-    @Override // l61
-    public final int d() {
-        return 10;
+    @Override // ng0
+    public final Object invokeSuspend(Object obj) {
+        this.c = obj;
+        this.e |= TLObject.FLAG_31;
+        return this.d.b(this);
     }
 }

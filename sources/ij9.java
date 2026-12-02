@@ -1,28 +1,33 @@
 // default package
 
-/* compiled from: r8-map-id-f62e236920763c998eb624a0ee24bec0d616b5d14d253ce5ce80e1d3a8d76c43 */
-/* loaded from: classes.dex */
-public final class ij9 extends ky5 {
-    public final ly5 e;
+import android.content.res.Resources;
+import j$.util.Objects;
 
-    public ij9(ly5 ly5Var) {
-        this.e = ly5Var;
+/* compiled from: r8-map-id-a1fbd2bd6d1f506293aad2a8b3024b9d8b92e90e827b38a0958e3a1a37fff2c9 */
+/* loaded from: classes.dex */
+public final class ij9 {
+    public final Resources a;
+    public final Resources.Theme b;
+
+    public ij9(Resources resources, Resources.Theme theme) {
+        this.a = resources;
+        this.b = theme;
     }
 
-    @Override // ky5
-    public final boolean k() {
+    public final boolean equals(Object obj) {
+        if (this == obj) {
+            return true;
+        }
+        if (obj != null && ij9.class == obj.getClass()) {
+            ij9 ij9Var = (ij9) obj;
+            if (this.a.equals(ij9Var.a) && Objects.equals(this.b, ij9Var.b)) {
+                return true;
+            }
+        }
         return false;
     }
 
-    @Override // ky5
-    public final void l(Throwable th) {
-        Object v = j().v();
-        boolean z = v instanceof br2;
-        ly5 ly5Var = this.e;
-        if (z) {
-            ly5Var.resumeWith(m3f.a(((br2) v).a));
-        } else {
-            ly5Var.resumeWith(wkd.a(v));
-        }
+    public final int hashCode() {
+        return Objects.hash(this.a, this.b);
     }
 }

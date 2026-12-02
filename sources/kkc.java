@@ -1,65 +1,7 @@
 // default package
 
-import java.nio.ByteBuffer;
-
-/* compiled from: r8-map-id-f62e236920763c998eb624a0ee24bec0d616b5d14d253ce5ce80e1d3a8d76c43 */
-/* loaded from: classes.dex */
-public final class kkc extends o3 {
-    public static final /* synthetic */ li4 h;
-    public static final /* synthetic */ li4 n;
-    public static final /* synthetic */ li4 r;
-    public int e;
-    public int[] f;
-
-    static {
-        aa4 aa4Var = new aa4(kkc.class, "VideoMediaHeaderBox.java");
-        h = aa4Var.e(aa4Var.d("getGraphicsmode", "com.coremedia.iso.boxes.VideoMediaHeaderBox", "", "", "int"));
-        n = aa4Var.e(aa4Var.d("getOpcolor", "com.coremedia.iso.boxes.VideoMediaHeaderBox", "", "", "[I"));
-        r = aa4Var.e(aa4Var.d("toString", "com.coremedia.iso.boxes.VideoMediaHeaderBox", "", "", "java.lang.String"));
-        aa4Var.e(aa4Var.d("setOpcolor", "com.coremedia.iso.boxes.VideoMediaHeaderBox", "[I", "opcolor", "void"));
-        aa4Var.e(aa4Var.d("setGraphicsmode", "com.coremedia.iso.boxes.VideoMediaHeaderBox", "int", "graphicsmode", "void"));
-    }
-
-    @Override // h2, z1
-    public final void _parseDetails(ByteBuffer byteBuffer) {
-        f(byteBuffer);
-        this.e = xve.f(byteBuffer);
-        this.f = new int[3];
-        for (int i = 0; i < 3; i++) {
-            this.f[i] = xve.f(byteBuffer);
-        }
-    }
-
-    @Override // h2, z1
-    public final void getContent(ByteBuffer byteBuffer) {
-        i(byteBuffer);
-        zve.d(this.e, byteBuffer);
-        for (int i : this.f) {
-            zve.d(i, byteBuffer);
-        }
-    }
-
-    @Override // z1
-    public final long getContentSize() {
-        return 12L;
-    }
-
-    public final String toString() {
-        e4d b = aa4.b(r, this, this);
-        ug9.a().getClass();
-        ug9.b(b);
-        StringBuilder sb = new StringBuilder("VideoMediaHeaderBox[graphicsmode=");
-        pp1.r(aa4.b(h, this, this));
-        sb.append(this.e);
-        sb.append(";opcolor0=");
-        li4 li4Var = n;
-        pp1.r(aa4.b(li4Var, this, this));
-        sb.append(this.f[0]);
-        sb.append(";opcolor1=");
-        pp1.r(aa4.b(li4Var, this, this));
-        sb.append(this.f[1]);
-        sb.append(";opcolor2=");
-        pp1.r(aa4.b(li4Var, this, this));
-        return nm9.k(sb, this.f[2], "]");
-    }
+/* compiled from: r8-map-id-a1fbd2bd6d1f506293aad2a8b3024b9d8b92e90e827b38a0958e3a1a37fff2c9 */
+/* loaded from: classes2.dex */
+public interface kkc {
+    void a(mi4 mi4Var);
 }

@@ -1,30 +1,71 @@
 // default package
 
-/* compiled from: r8-map-id-f62e236920763c998eb624a0ee24bec0d616b5d14d253ce5ce80e1d3a8d76c43 */
-/* loaded from: classes2.dex */
-public final /* synthetic */ class p96 implements Runnable {
-    public final /* synthetic */ byte a;
-    public final /* synthetic */ q96 b;
-    public final /* synthetic */ u96 c;
+import android.text.Editable;
+import android.text.TextWatcher;
 
-    public /* synthetic */ p96(q96 q96Var, u96 u96Var, byte b) {
+/* compiled from: r8-map-id-a1fbd2bd6d1f506293aad2a8b3024b9d8b92e90e827b38a0958e3a1a37fff2c9 */
+/* loaded from: classes2.dex */
+public final class p96 implements TextWatcher {
+    public final /* synthetic */ byte a;
+    public final /* synthetic */ t96 b;
+
+    public /* synthetic */ p96(t96 t96Var, byte b) {
         this.a = b;
-        this.b = q96Var;
-        this.c = u96Var;
+        this.b = t96Var;
     }
 
-    @Override // java.lang.Runnable
-    public final void run() {
+    @Override // android.text.TextWatcher
+    public final void afterTextChanged(Editable editable) {
         byte b = this.a;
-        u96 u96Var = this.c;
-        q96 q96Var = this.b;
+        t96 t96Var = this.b;
         switch (b) {
             case 0:
-                q96Var.l(u96Var, false);
+                if (!t96Var.O) {
+                    if (editable.toString().equals("0")) {
+                        t96Var.G.setText("");
+                        break;
+                    } else {
+                        try {
+                            int parseInt = Integer.parseInt(editable.toString());
+                            if (parseInt <= 100000) {
+                                t96Var.b0(parseInt);
+                                break;
+                            } else {
+                                t96Var.c0();
+                                break;
+                            }
+                        } catch (NumberFormatException unused) {
+                            t96Var.c0();
+                            return;
+                        }
+                    }
+                }
                 break;
             default:
-                q96Var.l(u96Var, false);
+                sx3.l(editable, t96Var.L.getPaint().getFontMetricsInt(), false);
                 break;
         }
+    }
+
+    @Override // android.text.TextWatcher
+    public final void beforeTextChanged(CharSequence charSequence, int i, int i2, int i3) {
+        byte b = this.a;
+    }
+
+    @Override // android.text.TextWatcher
+    public final void onTextChanged(CharSequence charSequence, int i, int i2, int i3) {
+        byte b = this.a;
+    }
+
+    private final void a(int i, int i2, int i3, CharSequence charSequence) {
+    }
+
+    private final void b(int i, int i2, int i3, CharSequence charSequence) {
+    }
+
+    private final void c(int i, int i2, int i3, CharSequence charSequence) {
+    }
+
+    private final void d(int i, int i2, int i3, CharSequence charSequence) {
     }
 }

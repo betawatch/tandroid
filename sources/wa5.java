@@ -1,19 +1,20 @@
 // default package
 
-import android.animation.Animator;
-import android.animation.AnimatorListenerAdapter;
-
-/* compiled from: r8-map-id-f62e236920763c998eb624a0ee24bec0d616b5d14d253ce5ce80e1d3a8d76c43 */
+/* compiled from: r8-map-id-a1fbd2bd6d1f506293aad2a8b3024b9d8b92e90e827b38a0958e3a1a37fff2c9 */
 /* loaded from: classes2.dex */
-public final class wa5 extends AnimatorListenerAdapter {
-    public final /* synthetic */ jc5 a;
+public final class wa5 extends yd3 {
+    public final /* synthetic */ ed5 F;
 
-    public wa5(jc5 jc5Var) {
-        this.a = jc5Var;
+    public wa5(ed5 ed5Var) {
+        this.F = ed5Var;
     }
 
-    @Override // android.animation.AnimatorListenerAdapter, android.animation.Animator.AnimatorListener
-    public final void onAnimationEnd(Animator animator) {
-        this.a.M2 = null;
+    @Override // yd3
+    public final void P(pd9 pd9Var) {
+        ed5 ed5Var = this.F;
+        ed5Var.F1.invalidate();
+        ed5Var.P3.invalidate();
+        ed5Var.b.invalidate();
+        ed5Var.A1();
     }
 }

@@ -1,42 +1,80 @@
 // default package
 
-import java.util.Arrays;
-import org.telegram.ui.ActionBar.e;
-import org.telegram.ui.Dictation.DictationAsr;
+import java.io.IOException;
+import java.net.InetSocketAddress;
+import java.net.Socket;
+import java.util.concurrent.CountDownLatch;
+import java.util.concurrent.TimeUnit;
+import javax.net.SocketFactory;
 
-/* compiled from: r8-map-id-f62e236920763c998eb624a0ee24bec0d616b5d14d253ce5ce80e1d3a8d76c43 */
-/* loaded from: classes2.dex */
-public final /* synthetic */ class rta implements Runnable {
-    public final /* synthetic */ byte a;
-    public final /* synthetic */ vta b;
+/* compiled from: r8-map-id-a1fbd2bd6d1f506293aad2a8b3024b9d8b92e90e827b38a0958e3a1a37fff2c9 */
+/* loaded from: classes.dex */
+public final class rta extends Thread {
+    public final hea a;
+    public final SocketFactory b;
+    public final InetSocketAddress c;
+    public final short d;
+    public final ld e;
+    public final ld f;
 
-    public /* synthetic */ rta(vta vtaVar, byte b) {
-        this.a = b;
-        this.b = vtaVar;
+    /* JADX WARN: Multi-variable type inference failed */
+    public rta(hea heaVar, SocketFactory socketFactory, InetSocketAddress inetSocketAddress, int i, ld ldVar, ld ldVar2) {
+        this.a = heaVar;
+        this.b = socketFactory;
+        this.c = inetSocketAddress;
+        this.d = i;
+        this.e = ldVar;
+        this.f = ldVar2;
     }
 
-    @Override // java.lang.Runnable
+    public final void a(Exception exc) {
+        synchronized (this.a) {
+            if (((CountDownLatch) this.f.c).getCount() == 0) {
+                return;
+            }
+            this.a.G(exc);
+            ((CountDownLatch) this.f.c).countDown();
+        }
+    }
+
+    public final void b(Socket socket) {
+        synchronized (this.a) {
+            if (((CountDownLatch) this.f.c).getCount() == 0) {
+                return;
+            }
+            this.a.I(this, socket);
+            ((CountDownLatch) this.f.c).countDown();
+        }
+    }
+
+    @Override // java.lang.Thread, java.lang.Runnable
     public final void run() {
-        va vaVar;
-        qec qecVar;
-        byte b = this.a;
-        vta vtaVar = this.b;
-        switch (b) {
-            case 0:
-                if (!Arrays.equals(vtaVar.n, DictationAsr.I()) && vtaVar.getParentActivity() != null && vtaVar.a != null) {
-                    vtaVar.e0(vtaVar.getParentActivity());
-                    vtaVar.a.g3.O(true);
-                    break;
-                } else if (vtaVar.s != DictationAsr.l() && (vaVar = vtaVar.a) != null && (qecVar = vaVar.g3) != null) {
-                    qecVar.O(true);
-                    break;
-                } else {
-                    vtaVar.g0();
-                    break;
+        boolean z;
+        Socket socket = null;
+        try {
+            ld ldVar = this.e;
+            if (ldVar != null) {
+                ((CountDownLatch) ldVar.c).await(ldVar.b, TimeUnit.MILLISECONDS);
+            }
+            hea heaVar = this.a;
+            synchronized (heaVar) {
+                z = ((Socket) heaVar.c) != null;
+            }
+            if (z) {
+                return;
+            }
+            Socket createSocket = this.b.createSocket();
+            int i = kx9.a;
+            createSocket.connect(this.c, this.d);
+            b(createSocket);
+        } catch (Exception e) {
+            a(e);
+            if (0 != 0) {
+                try {
+                    socket.close();
+                } catch (IOException unused) {
                 }
-            default:
-                vtaVar.showDialog(new op8((e) vtaVar, 8, true));
-                break;
+            }
         }
     }
 }

@@ -1,35 +1,47 @@
 // default package
 
-import android.graphics.RuntimeShader;
-import java.util.Arrays;
+import com.google.android.gms.tasks.CancellationTokenSource;
+import com.google.android.gms.tasks.Task;
+import com.google.android.gms.tasks.Tasks;
+import java.io.Closeable;
+import java.util.concurrent.Executor;
+import java.util.concurrent.atomic.AtomicBoolean;
+import java.util.concurrent.atomic.AtomicInteger;
 
-/* compiled from: r8-map-id-f62e236920763c998eb624a0ee24bec0d616b5d14d253ce5ce80e1d3a8d76c43 */
-/* loaded from: classes2.dex */
-public final class uk7 {
-    public final RuntimeShader a;
-    public final float[] b = {1.0f, 1.0f, 0.0f, 0.0f};
-    public final float[] c = {1.0f, 1.0f, 0.0f, 0.0f};
+/* compiled from: r8-map-id-a1fbd2bd6d1f506293aad2a8b3024b9d8b92e90e827b38a0958e3a1a37fff2c9 */
+/* loaded from: classes.dex */
+public abstract class uk7 implements Closeable, e76 {
+    public static final w23 e = new w23("MobileVisionBase", "", (byte) 1);
+    public final AtomicBoolean a = new AtomicBoolean(false);
+    public final rm6 b;
+    public final CancellationTokenSource c;
+    public final Executor d;
 
-    public uk7(int i) {
-        lo3.c();
-        this.a = lo3.b(gl.w2(null, i));
+    public uk7(rm6 rm6Var, Executor executor) {
+        this.b = rm6Var;
+        CancellationTokenSource cancellationTokenSource = new CancellationTokenSource();
+        this.c = cancellationTokenSource;
+        this.d = executor;
+        ((AtomicInteger) rm6Var.b).incrementAndGet();
+        rm6Var.a(executor, ymd.a, cancellationTokenSource.getToken()).addOnFailureListener(rdf.f);
     }
 
-    public final void a(float[] fArr) {
-        float[] fArr2 = this.b;
-        if (Arrays.equals(fArr, fArr2)) {
-            return;
+    public final synchronized Task c(du5 du5Var) {
+        if (this.a.get()) {
+            return Tasks.forException(new qk7("This detector is already closed!", 14));
         }
-        System.arraycopy(fArr, 0, fArr2, 0, 4);
-        this.a.setFloatUniform("transformGradient", fArr2);
+        if (du5Var.b < 32 || du5Var.c < 32) {
+            return Tasks.forException(new qk7("InputImage width and height should be at least 32!", 3));
+        }
+        return this.b.a(this.d, new bqa(this, du5Var), this.c.getToken());
     }
 
-    public final void b(float[] fArr) {
-        float[] fArr2 = this.c;
-        if (Arrays.equals(fArr, fArr2)) {
-            return;
+    @Override // java.io.Closeable, java.lang.AutoCloseable
+    @cx7(v66.ON_DESTROY)
+    public synchronized void close() {
+        if (!this.a.getAndSet(true)) {
+            this.c.cancel();
+            this.b.g(this.d);
         }
-        System.arraycopy(fArr, 0, fArr2, 0, 4);
-        this.a.setFloatUniform("transformPattern", fArr2);
     }
 }

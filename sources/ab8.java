@@ -1,25 +1,30 @@
 // default package
 
-import android.app.PendingIntent;
-import android.os.Parcel;
-import android.os.Parcelable;
+/* compiled from: r8-map-id-a1fbd2bd6d1f506293aad2a8b3024b9d8b92e90e827b38a0958e3a1a37fff2c9 */
+/* loaded from: classes3.dex */
+public final /* synthetic */ class ab8 implements Runnable {
+    public final /* synthetic */ byte a;
+    public final /* synthetic */ sfb b;
 
-/* compiled from: r8-map-id-f62e236920763c998eb624a0ee24bec0d616b5d14d253ce5ce80e1d3a8d76c43 */
-/* loaded from: classes.dex */
-public final class ab8 extends c4 {
-    public static final Parcelable.Creator<ab8> CREATOR = new p07((byte) 8);
-    public final PendingIntent a;
-
-    public ab8(PendingIntent pendingIntent) {
-        pendingIntent.getClass();
-        this.a = pendingIntent;
+    public /* synthetic */ ab8(sfb sfbVar, byte b) {
+        this.a = b;
+        this.b = sfbVar;
     }
 
-    @Override // android.os.Parcelable
-    public final void writeToParcel(Parcel parcel, int i) {
-        parcel.getClass();
-        int r = y3f.r(parcel, 20293);
-        y3f.k(parcel, 1, this.a, i);
-        y3f.s(parcel, r);
+    @Override // java.lang.Runnable
+    public final void run() {
+        byte b = this.a;
+        sfb sfbVar = this.b;
+        switch (b) {
+            case 0:
+                sfbVar.dismiss();
+                break;
+            case 1:
+                sfbVar.dismiss();
+                break;
+            default:
+                sfbVar.onBackPressed();
+                break;
+        }
     }
 }

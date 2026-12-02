@@ -1,12 +1,74 @@
 // default package
 
-import android.widget.TextView;
+import android.view.View;
+import org.telegram.ui.ActionBar.e;
+import org.telegram.ui.StickersActivity;
 
-/* compiled from: r8-map-id-f62e236920763c998eb624a0ee24bec0d616b5d14d253ce5ce80e1d3a8d76c43 */
+/* compiled from: r8-map-id-a1fbd2bd6d1f506293aad2a8b3024b9d8b92e90e827b38a0958e3a1a37fff2c9 */
 /* loaded from: classes2.dex */
-public final class cj extends t96 {
-    @Override // t96, android.widget.TextView
-    public final void setText(CharSequence charSequence, TextView.BufferType bufferType) {
-        super.setText(yw3.m(charSequence, getPaint().getFontMetricsInt(), false, null, 0), bufferType);
+public final class cj extends gec {
+    public final /* synthetic */ byte e;
+    public Object f;
+
+    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
+    public /* synthetic */ cj(Object obj, byte b) {
+        super("@stickers", (psb) null);
+        this.e = b;
+        this.f = obj;
+    }
+
+    @Override // gec, android.text.style.URLSpan, android.text.style.ClickableSpan
+    public final void onClick(View view) {
+        int i;
+        int i2;
+        switch (this.e) {
+            case 0:
+                ((e) this.f).dismissCurrentDialog();
+                super.onClick(view);
+                break;
+            case 1:
+                hh5 hh5Var = ((fh5) this.f).d;
+                i = ((e) hh5Var).currentAccount;
+                zg7.s1(i).G3("stickers", hh5Var, 1, null);
+                break;
+            case 2:
+                ((l58) this.f).a.dismissCurrentDialog();
+                super.onClick(view);
+                break;
+            case 3:
+                StickersActivity stickersActivity = (StickersActivity) this.f;
+                i2 = ((e) stickersActivity).currentAccount;
+                zg7.s1(i2).G3("stickers", stickersActivity, 3, null);
+                break;
+            case 4:
+                nab nabVar = (nab) this.f;
+                zg7.s1(nabVar.a).G3(getURL(), nabVar.B1, 1, null);
+                nabVar.dismiss();
+                break;
+            default:
+                ol.g(getURL());
+                b41.b0((l51) this.f).k(false).j();
+                break;
+        }
+    }
+
+    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
+    public /* synthetic */ cj(Object obj, String str, byte b) {
+        super(str, (psb) null);
+        this.e = b;
+        this.f = obj;
+    }
+
+    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
+    public /* synthetic */ cj(String str, psb psbVar) {
+        super(str, psbVar);
+        this.e = (byte) 5;
+    }
+
+    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
+    public cj(String str, e eVar) {
+        super(str, (psb) null);
+        this.e = (byte) 0;
+        this.f = eVar;
     }
 }

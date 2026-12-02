@@ -1,32 +1,27 @@
 // default package
 
-import java.lang.reflect.InvocationTargetException;
-import org.chromium.support_lib_boundary.WebViewProviderFactoryBoundaryInterface;
+import android.view.TextureView;
+import android.view.View;
+import android.view.ViewGroup;
 
-/* compiled from: r8-map-id-f62e236920763c998eb624a0ee24bec0d616b5d14d253ce5ce80e1d3a8d76c43 */
-/* loaded from: classes.dex */
-public abstract class w4d {
-    public static final y4d a;
+/* compiled from: r8-map-id-a1fbd2bd6d1f506293aad2a8b3024b9d8b92e90e827b38a0958e3a1a37fff2c9 */
+/* loaded from: classes2.dex */
+public interface w4d {
+    void a(boolean z, s4d s4dVar, float f, boolean z2);
 
-    static {
-        y4d tk2Var;
-        try {
-            tk2Var = new ru8((WebViewProviderFactoryBoundaryInterface) bz0.a(WebViewProviderFactoryBoundaryInterface.class, u8f.a()), (byte) 23);
-        } catch (ClassNotFoundException unused) {
-            tk2Var = new tk2((byte) 2);
-        } catch (IllegalAccessException e) {
-            e = e;
-            rmb.h(e);
-            return;
-        } catch (NoSuchMethodException e2) {
-            e = e2;
-            rmb.h(e);
-            return;
-        } catch (InvocationTargetException e3) {
-            e = e3;
-            rmb.h(e);
-            return;
-        }
-        a = tk2Var;
-    }
+    TextureView b(View view, boolean z, float f, int i, boolean z2);
+
+    void c();
+
+    void d(float f);
+
+    void e();
+
+    TextureView f(View view, boolean z, int i, int i2, boolean z2);
+
+    void g(z4d z4dVar, boolean z);
+
+    ViewGroup h();
+
+    boolean i();
 }

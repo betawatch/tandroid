@@ -1,21 +1,163 @@
 // default package
 
-import j$.util.DesugarCollections;
+import android.content.Context;
+import android.view.View;
 import java.util.ArrayList;
-import java.util.List;
+import java.util.Collections;
+import org.telegram.tgnet.TLRPC;
+import org.telegram.tgnet.tl.TL_stories;
+import org.telegram.ui.ActionBar.AlertDialog$Builder;
 
-/* compiled from: r8-map-id-f62e236920763c998eb624a0ee24bec0d616b5d14d253ce5ce80e1d3a8d76c43 */
-/* loaded from: classes.dex */
-public final class fb8 {
-    public final String a;
-    public final long b;
-    public final List c;
-    public final List d;
+/* compiled from: r8-map-id-a1fbd2bd6d1f506293aad2a8b3024b9d8b92e90e827b38a0958e3a1a37fff2c9 */
+/* loaded from: classes3.dex */
+public final /* synthetic */ class fb8 implements View.OnClickListener {
+    public final /* synthetic */ byte a;
+    public final /* synthetic */ ib8 b;
+    public final /* synthetic */ w73 c;
+    public final /* synthetic */ hib d;
 
-    public fb8(String str, long j, ArrayList arrayList, List list) {
-        this.a = str;
-        this.b = j;
-        this.c = DesugarCollections.unmodifiableList(arrayList);
-        this.d = DesugarCollections.unmodifiableList(list);
+    public /* synthetic */ fb8(ib8 ib8Var, hib hibVar, w73 w73Var) {
+        this.a = (byte) 2;
+        this.b = ib8Var;
+        this.d = hibVar;
+        this.c = w73Var;
+    }
+
+    /* JADX WARN: Removed duplicated region for block: B:37:0x0118  */
+    /* JADX WARN: Removed duplicated region for block: B:40:0x0133  */
+    /* JADX WARN: Removed duplicated region for block: B:43:0x0140  */
+    /* JADX WARN: Removed duplicated region for block: B:46:0x011a  */
+    @Override // android.view.View.OnClickListener
+    /*
+        Code decompiled incorrectly, please refer to instructions dump.
+    */
+    public final void onClick(View view) {
+        boolean z;
+        View view2;
+        View view3;
+        byte b = this.a;
+        w73 w73Var = this.c;
+        hib hibVar = this.d;
+        ib8 ib8Var = this.b;
+        switch (b) {
+            case 0:
+                ob8 ob8Var = ib8Var.x;
+                ib8 ib8Var2 = ob8Var.n1;
+                nb8 nb8Var = ob8Var.I1;
+                if (ib8Var2 != null) {
+                    ib8Var2.a();
+                }
+                sfb sfbVar = new sfb(ob8Var.getContext(), 86400, w73Var);
+                sfbVar.K0();
+                sfbVar.L0(zg7.s1(ob8Var.w2).j1(ob8Var.v1));
+                sfbVar.B1 = true;
+                View[] viewPages = sfbVar.h1.getViewPages();
+                View view4 = viewPages[0];
+                if (view4 instanceof nfb) {
+                    nfb nfbVar = (nfb) view4;
+                    nfbVar.b(nfbVar.a);
+                }
+                View view5 = viewPages[1];
+                if (view5 instanceof nfb) {
+                    nfb nfbVar2 = (nfb) view5;
+                    nfbVar2.b(nfbVar2.a);
+                }
+                sfbVar.z0(false);
+                sfbVar.I0(1);
+                sfbVar.G0(false);
+                xd6 xd6Var = hibVar.B0;
+                if (xd6Var != null) {
+                    TLRPC.GroupCall groupCall = xd6Var.s;
+                    if (groupCall == null ? true : groupCall.messages_enabled) {
+                        z = true;
+                        boolean a = nb8Var.a();
+                        TL_stories.StoryItem storyItem = nb8Var.a;
+                        boolean z2 = storyItem == null && storyItem.pinned;
+                        xd6 xd6Var2 = hibVar.B0;
+                        int m = xd6Var2 != null ? 0 : (int) xd6Var2.m();
+                        sfbVar.r1 = z;
+                        sfbVar.s1 = a;
+                        sfbVar.t1 = z2;
+                        sfbVar.x1 = m;
+                        View[] viewPages2 = sfbVar.h1.getViewPages();
+                        view2 = viewPages2[0];
+                        if (view2 instanceof nfb) {
+                            nfb nfbVar3 = (nfb) view2;
+                            nfbVar3.b(nfbVar3.a);
+                        }
+                        view3 = viewPages2[1];
+                        if (view3 instanceof nfb) {
+                            nfb nfbVar4 = (nfb) view3;
+                            nfbVar4.b(nfbVar4.a);
+                        }
+                        sfbVar.J1 = new qq6(ib8Var, sfbVar, (byte) 28);
+                        sfbVar.show();
+                        break;
+                    }
+                }
+                z = false;
+                boolean a2 = nb8Var.a();
+                TL_stories.StoryItem storyItem2 = nb8Var.a;
+                if (storyItem2 == null) {
+                }
+                xd6 xd6Var22 = hibVar.B0;
+                if (xd6Var22 != null) {
+                }
+                sfbVar.r1 = z;
+                sfbVar.s1 = a2;
+                sfbVar.t1 = z2;
+                sfbVar.x1 = m;
+                View[] viewPages22 = sfbVar.h1.getViewPages();
+                view2 = viewPages22[0];
+                if (view2 instanceof nfb) {
+                }
+                view3 = viewPages22[1];
+                if (view3 instanceof nfb) {
+                }
+                sfbVar.J1 = new qq6(ib8Var, sfbVar, (byte) 28);
+                sfbVar.show();
+            case 1:
+                ob8 ob8Var2 = ib8Var.x;
+                ib8 ib8Var3 = ob8Var2.n1;
+                if (ib8Var3 != null) {
+                    ib8Var3.a();
+                }
+                AlertDialog$Builder alertDialog$Builder = new AlertDialog$Builder(0, w73Var, ob8Var2.getContext());
+                String M0 = pf6.M0(2131748560, null);
+                pd pdVar = alertDialog$Builder.a;
+                pdVar.S = M0;
+                pdVar.U = pf6.M0(2131748561, null);
+                alertDialog$Builder.j(pf6.M0(2131748562, null), new qq6(ib8Var, hibVar, (byte) 29));
+                alertDialog$Builder.g(pf6.M0(2131752562, null), null);
+                alertDialog$Builder.c(-1);
+                alertDialog$Builder.o();
+                break;
+            default:
+                ob8 ob8Var3 = ib8Var.x;
+                hibVar.k1 = true;
+                hibVar.U();
+                int i = ob8Var3.w2;
+                Context context = ob8Var3.getContext();
+                TL_stories.StoryItem storyItem3 = ob8Var3.I1.a;
+                ta8 ta8Var = ob8Var3.W0;
+                w73 w73Var2 = this.c;
+                b41 b41Var = new b41(ta8Var, w73Var2);
+                lm7 lm7Var = new lm7(hibVar, (byte) 13);
+                int i2 = yg9.r1;
+                yg9.y0(i, context, storyItem3.dialogId, true, false, new ArrayList(Collections.singleton(Integer.valueOf(storyItem3.id))), b41Var, w73Var2, new byte[0], null, lm7Var);
+                ib8 ib8Var4 = ob8Var3.n1;
+                if (ib8Var4 != null) {
+                    ib8Var4.a();
+                    break;
+                }
+                break;
+        }
+    }
+
+    public /* synthetic */ fb8(ib8 ib8Var, w73 w73Var, hib hibVar, byte b) {
+        this.a = b;
+        this.b = ib8Var;
+        this.c = w73Var;
+        this.d = hibVar;
     }
 }

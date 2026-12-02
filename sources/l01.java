@@ -1,33 +1,38 @@
 // default package
 
-import android.media.MediaDataSource;
+import java.util.Iterator;
+import java.util.LinkedHashMap;
 
-/* compiled from: r8-map-id-f62e236920763c998eb624a0ee24bec0d616b5d14d253ce5ce80e1d3a8d76c43 */
+/* compiled from: r8-map-id-a1fbd2bd6d1f506293aad2a8b3024b9d8b92e90e827b38a0958e3a1a37fff2c9 */
 /* loaded from: classes.dex */
-public final class l01 extends MediaDataSource {
-    public final byte[] a;
+public final class l01 {
+    public final long a;
+    public int b;
+    public j01 c;
+    public j01 d;
+    public int e;
+    public long f;
+    public boolean g;
+    public byte[] h;
+    public int i;
+    public int j;
+    public final LinkedHashMap k = new LinkedHashMap();
+    public long l;
 
-    public l01(byte[] bArr) {
-        this.a = bArr;
+    public l01(long j) {
+        this.a = j;
     }
 
-    @Override // android.media.MediaDataSource
-    public final long getSize() {
-        return this.a.length;
-    }
-
-    @Override // android.media.MediaDataSource
-    public final int readAt(long j, byte[] bArr, int i, int i2) {
-        byte[] bArr2 = this.a;
-        if (j >= bArr2.length) {
-            return -1;
+    public final boolean a() {
+        if (this.h == null) {
+            return false;
         }
-        int min = (int) Math.min(i2, bArr2.length - j);
-        System.arraycopy(bArr2, (int) j, bArr, i, min);
-        return min;
-    }
-
-    @Override // java.io.Closeable, java.lang.AutoCloseable
-    public final void close() {
+        Iterator it = this.k.values().iterator();
+        while (it.hasNext()) {
+            if (((t01) it.next()).i == null) {
+                return false;
+            }
+        }
+        return true;
     }
 }

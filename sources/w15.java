@@ -1,50 +1,31 @@
 // default package
 
-/* compiled from: r8-map-id-f62e236920763c998eb624a0ee24bec0d616b5d14d253ce5ce80e1d3a8d76c43 */
+/* compiled from: r8-map-id-a1fbd2bd6d1f506293aad2a8b3024b9d8b92e90e827b38a0958e3a1a37fff2c9 */
 /* loaded from: classes2.dex */
-public final class w15 {
-    public final float a;
-    public final int b;
-    public final float c;
-    public final int d;
-    public final float e;
-    public final int f;
-    public final float g;
-    public final float h;
-    public final float i;
-    public final float j;
-    public final float k;
-    public final int l;
+public final class w15 implements eoc {
+    public int a;
+    public final /* synthetic */ g24 b;
+    public final /* synthetic */ e25 c;
 
-    public w15(float f, int i, float f2, int i2, float f3, int i3, float f4, float f5, float f6, float f7, float f8, int i4) {
-        this.a = f;
-        this.b = i;
-        this.c = f2;
-        this.d = i2;
-        this.e = f3;
-        this.f = i3;
-        this.g = f4;
-        this.h = f5;
-        this.i = f6;
-        this.j = f7;
-        this.k = f8;
-        this.l = i4;
+    public w15(e25 e25Var, g24 g24Var) {
+        this.c = e25Var;
+        this.b = g24Var;
+        this.a = g24Var.getScrollX();
     }
 
-    public final boolean a() {
-        if (this.e <= 0.05f || (this.f >>> 24) == 0) {
-            return false;
-        }
-        return this.g > 0.0f || this.h > 0.0f || this.i > 0.0f;
+    @Override // eoc
+    public final void b(float f, int i, int i2) {
+        int scrollX = this.b.getScrollX();
+        this.c.h(scrollX - this.a, 0);
+        this.a = scrollX;
     }
 
-    public final boolean b() {
-        float f = this.g;
-        float f2 = this.i;
-        return f == f2 && this.h == f2;
+    @Override // eoc
+    public final void c(int i) {
+        this.c.g++;
     }
 
-    public w15(float f, int i, float f2, int i2, float f3, int i3, float f4, float f5, float f6, float f7) {
-        this(f, i, f2, i2, f3, i3, f4, f5, f6, f7, 0.0f, 0);
+    @Override // eoc
+    public final void a(int i) {
     }
 }

@@ -1,22 +1,66 @@
 // default package
 
-import android.view.View;
-import android.widget.FrameLayout;
-import android.widget.TextView;
-import org.telegram.tgnet.TLObject;
+import android.graphics.SurfaceTexture;
+import android.view.TextureView;
 
-/* compiled from: r8-map-id-f62e236920763c998eb624a0ee24bec0d616b5d14d253ce5ce80e1d3a8d76c43 */
+/* compiled from: r8-map-id-a1fbd2bd6d1f506293aad2a8b3024b9d8b92e90e827b38a0958e3a1a37fff2c9 */
 /* loaded from: classes2.dex */
-public final class vf9 extends FrameLayout {
-    public View a;
-    public TextView b;
+public final class vf9 implements TextureView.SurfaceTextureListener {
+    public final /* synthetic */ qm0 a;
+    public final /* synthetic */ zf9 b;
 
-    @Override // android.widget.FrameLayout, android.view.View
-    public final void onMeasure(int i, int i2) {
-        super.onMeasure(i, View.MeasureSpec.makeMeasureSpec(gl.M(80.0f), TLObject.FLAG_30));
+    public vf9(zf9 zf9Var, qm0 qm0Var) {
+        this.b = zf9Var;
+        this.a = qm0Var;
     }
 
-    public void setText(CharSequence charSequence) {
-        this.b.setText(charSequence);
+    @Override // android.view.TextureView.SurfaceTextureListener
+    public final void onSurfaceTextureAvailable(SurfaceTexture surfaceTexture, int i, int i2) {
+        if (surfaceTexture != null) {
+            zf9 zf9Var = this.b;
+            if (zf9Var.d == null) {
+                xf9 xf9Var = new xf9(zf9Var, surfaceTexture, this.a);
+                zf9Var.d = xf9Var;
+                xf9Var.n = i;
+                xf9Var.r = i2;
+                zf9Var.i();
+                zf9Var.post(new uf9(this, (byte) 1));
+                m28 m28Var = zf9Var.c;
+                if (m28Var.v) {
+                    m28Var.f.f(new k28(m28Var, m28Var.w, (byte) 0));
+                    m28Var.w = null;
+                    m28Var.v = false;
+                }
+            }
+        }
+    }
+
+    @Override // android.view.TextureView.SurfaceTextureListener
+    public final boolean onSurfaceTextureDestroyed(SurfaceTexture surfaceTexture) {
+        zf9 zf9Var = this.b;
+        if (zf9Var.d != null && !zf9Var.E) {
+            m28 m28Var = zf9Var.c;
+            m28Var.f.f(new sp7(m28Var, new uf9(this, (byte) 2), (byte) 20));
+        }
+        return true;
+    }
+
+    @Override // android.view.TextureView.SurfaceTextureListener
+    public final void onSurfaceTextureSizeChanged(SurfaceTexture surfaceTexture, int i, int i2) {
+        zf9 zf9Var = this.b;
+        xf9 xf9Var = zf9Var.d;
+        if (xf9Var == null) {
+            return;
+        }
+        xf9Var.n = i;
+        xf9Var.r = i2;
+        zf9Var.i();
+        xf9 xf9Var2 = zf9Var.d;
+        xf9Var2.postRunnable(xf9Var2.x);
+        zf9Var.d.postRunnable(new uf9(this, (byte) 0));
+    }
+
+    @Override // android.view.TextureView.SurfaceTextureListener
+    public final void onSurfaceTextureUpdated(SurfaceTexture surfaceTexture) {
     }
 }

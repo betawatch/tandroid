@@ -3,7 +3,7 @@ package com.google.android.recaptcha.internal;
 import java.lang.reflect.InvocationHandler;
 import java.lang.reflect.Method;
 
-/* compiled from: r8-map-id-f62e236920763c998eb624a0ee24bec0d616b5d14d253ce5ce80e1d3a8d76c43 */
+/* compiled from: r8-map-id-a1fbd2bd6d1f506293aad2a8b3024b9d8b92e90e827b38a0958e3a1a37fff2c9 */
 /* loaded from: classes.dex */
 public abstract class zzit implements InvocationHandler {
     private final Object zza;
@@ -14,13 +14,13 @@ public abstract class zzit implements InvocationHandler {
 
     @Override // java.lang.reflect.InvocationHandler
     public final Object invoke(Object obj, Method method, Object[] objArr) {
-        if (uu5.a(method.getName(), "toString") && method.getParameterTypes().length == 0) {
+        if (pv5.a(method.getName(), "toString") && method.getParameterTypes().length == 0) {
             return "Proxy@".concat(String.valueOf(Integer.toHexString(obj.hashCode())));
         }
-        if (uu5.a(method.getName(), "hashCode") && method.getParameterTypes().length == 0) {
+        if (pv5.a(method.getName(), "hashCode") && method.getParameterTypes().length == 0) {
             return Integer.valueOf(System.identityHashCode(obj));
         }
-        if (uu5.a(method.getName(), "equals") && method.getParameterTypes().length != 0) {
+        if (pv5.a(method.getName(), "equals") && method.getParameterTypes().length != 0) {
             boolean z = false;
             if (objArr != null && objArr.length != 0) {
                 Object obj2 = objArr[0];
@@ -31,16 +31,16 @@ public abstract class zzit implements InvocationHandler {
             return Boolean.valueOf(z);
         }
         boolean zza = zza(obj, method, objArr);
-        lec lecVar = lec.a;
+        gfc gfcVar = gfc.a;
         if (!zza) {
-            return lecVar;
+            return gfcVar;
         }
         Object obj3 = this.zza;
         if (obj3 == null) {
-            if (uu5.a(method.getReturnType(), Void.TYPE)) {
-                return lecVar;
+            if (pv5.a(method.getReturnType(), Void.TYPE)) {
+                return gfcVar;
             }
-        } else if (uu5.a(zzpu.zza(obj3.getClass()), zzpu.zza(method.getReturnType()))) {
+        } else if (pv5.a(zzpu.zza(obj3.getClass()), zzpu.zza(method.getReturnType()))) {
             return obj3;
         }
         throw new IllegalArgumentException(obj3 + " cannot be returned from method with return type " + method.getReturnType());

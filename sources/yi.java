@@ -1,12 +1,68 @@
 // default package
 
-import android.widget.TextView;
+import android.content.Context;
+import android.graphics.Point;
+import android.widget.LinearLayout;
 
-/* compiled from: r8-map-id-f62e236920763c998eb624a0ee24bec0d616b5d14d253ce5ce80e1d3a8d76c43 */
+/* compiled from: r8-map-id-a1fbd2bd6d1f506293aad2a8b3024b9d8b92e90e827b38a0958e3a1a37fff2c9 */
 /* loaded from: classes2.dex */
-public final class yi extends t96 {
-    @Override // t96, android.widget.TextView
-    public final void setText(CharSequence charSequence, TextView.BufferType bufferType) {
-        super.setText(yw3.m(charSequence, getPaint().getFontMetricsInt(), false, null, 0), bufferType);
+public final class yi extends LinearLayout {
+    public final /* synthetic */ byte a;
+    public boolean b;
+    public final /* synthetic */ fv7 c;
+
+    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
+    public /* synthetic */ yi(Context context, fv7 fv7Var, byte b) {
+        super(context);
+        this.a = b;
+        this.c = fv7Var;
+        this.b = false;
+    }
+
+    @Override // android.widget.LinearLayout, android.view.View
+    public final void onMeasure(int i, int i2) {
+        int i3;
+        byte b = this.a;
+        fv7 fv7Var = this.c;
+        switch (b) {
+            case 0:
+                xi xiVar = (xi) fv7Var;
+                this.b = true;
+                Point point = ol.q;
+                i3 = point.x > point.y ? 3 : 5;
+                xiVar.setItemCount(i3);
+                xiVar.getLayoutParams().height = ol.M(42.0f) * i3;
+                this.b = false;
+                super.onMeasure(i, i2);
+                break;
+            default:
+                dj djVar = (dj) fv7Var;
+                this.b = true;
+                Point point2 = ol.q;
+                i3 = point2.x > point2.y ? 3 : 5;
+                djVar.setItemCount(i3);
+                djVar.getLayoutParams().height = ol.M(42.0f) * i3;
+                this.b = false;
+                super.onMeasure(i, i2);
+                break;
+        }
+    }
+
+    @Override // android.view.View, android.view.ViewParent
+    public final void requestLayout() {
+        switch (this.a) {
+            case 0:
+                if (!this.b) {
+                    super.requestLayout();
+                    break;
+                }
+                break;
+            default:
+                if (!this.b) {
+                    super.requestLayout();
+                    break;
+                }
+                break;
+        }
     }
 }

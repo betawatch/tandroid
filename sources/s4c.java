@@ -1,108 +1,57 @@
 // default package
 
 import android.view.View;
-import android.view.ViewGroup;
-import android.widget.FrameLayout;
+import android.widget.TextView;
 import org.telegram.tgnet.TLRPC;
-import org.telegram.ui.ActionBar.e;
 
-/* compiled from: r8-map-id-f62e236920763c998eb624a0ee24bec0d616b5d14d253ce5ce80e1d3a8d76c43 */
+/* compiled from: r8-map-id-a1fbd2bd6d1f506293aad2a8b3024b9d8b92e90e827b38a0958e3a1a37fff2c9 */
 /* loaded from: classes2.dex */
-public final class s4c extends tb9 {
-    public final /* synthetic */ u4c c;
+public final /* synthetic */ class s4c implements p02, lg7, lw7, dc9 {
+    public final /* synthetic */ r5c a;
 
-    public s4c(u4c u4cVar) {
-        this.c = u4cVar;
+    public /* synthetic */ s4c(r5c r5cVar) {
+        this.a = r5cVar;
     }
 
-    @Override // tb9
-    public final boolean D(zc9 zc9Var) {
-        int i = zc9Var.f;
-        return i == 3 || i == 2;
+    @Override // lg7
+    public final boolean b(TLRPC.TL_error tL_error) {
+        return this.a.K0(tL_error);
     }
 
-    @Override // cc9
-    public final int b() {
-        u4c u4cVar = this.c;
-        if (u4cVar.o0) {
-            return 0;
-        }
-        return u4cVar.n0;
+    @Override // p02
+    public final void e(boolean z, boolean z2) {
+        r5c r5cVar = this.a;
+        r5cVar.V0.j(r5cVar.S0.b(), z, z2);
     }
 
-    @Override // cc9
-    public final int d(int i) {
-        u4c u4cVar = this.c;
-        if (i == u4cVar.k0 || i == u4cVar.h0) {
-            return 1;
-        }
-        if (i < u4cVar.i0 || i >= u4cVar.j0) {
-            return (i < u4cVar.l0 || i >= u4cVar.m0) ? 0 : 3;
-        }
-        return 2;
+    @Override // dc9
+    public final boolean h(float f, float f2, int i, View view) {
+        return this.a.J0(view, f);
     }
 
-    @Override // cc9
-    public final void t(zc9 zc9Var, int i) {
-        int i2;
-        View view = zc9Var.a;
-        u4c u4cVar = this.c;
-        y4c y4cVar = u4cVar.w0;
-        if (d(i) == 1) {
-            m85 m85Var = (m85) view;
-            if (i == u4cVar.h0) {
-                m85Var.setText(ue6.M0(2131743638, null));
-            }
-            if (i == u4cVar.k0) {
-                m85Var.setText(ue6.M0(2131745471, null));
-            }
+    @Override // lw7
+    public final e9d p0(View view, e9d e9dVar) {
+        int i = e9dVar.a.f(519).d;
+        r5c r5cVar = this.a;
+        r5cVar.h1 = i;
+        n5c n5cVar = r5cVar.s0;
+        if (n5cVar != null) {
+            n5cVar.setPadding(0, 0, 0, i);
         }
-        if (d(i) == 2) {
-            g3c g3cVar = (g3c) view;
-            g3cVar.setTopic((TLRPC.TL_forumTopic) u4cVar.f0.get(i - u4cVar.i0));
-            g3cVar.d = i != u4cVar.j0 - 1;
+        u3c u3cVar = r5cVar.n;
+        if (u3cVar != null) {
+            ((TextView) u3cVar.d).setTranslationY((-r5cVar.h1) - r5cVar.g1);
         }
-        if (d(i) == 3) {
-            z77 z77Var = (z77) u4cVar.g0.get(i - u4cVar.l0);
-            v4c v4cVar = (v4c) view;
-            v4cVar.b5 = i != u4cVar.m0 - 1;
-            i2 = ((e) y4cVar).currentAccount;
-            long b2 = z77.b2(i2, z77Var.k, true, false);
-            if (b2 == 0) {
-                b2 = 1;
-            }
-            TLRPC.TL_forumTopic f = y4cVar.s.f(y4cVar.a, b2);
-            if (f != null) {
-                v4cVar.g0(f, z77.B0(z77Var.k), z77Var, false, false);
-                v4cVar.setTopicIcon(f);
-            } else {
-                zd4.b("cant find topic " + b2);
-            }
-        }
+        r5cVar.h.setTranslationY(((-r5cVar.Y0) - r5cVar.h1) - r5cVar.g1);
+        r5cVar.C0();
+        return e9d.b;
     }
 
-    /* JADX WARN: Multi-variable type inference failed */
-    /* JADX WARN: Type inference failed for: r5v4, types: [tg3, v4c] */
-    @Override // cc9
-    public final zc9 x(ViewGroup viewGroup, int i) {
-        FrameLayout frameLayout;
-        boolean z;
-        y4c y4cVar = this.c.w0;
-        if (i == 1) {
-            frameLayout = new m85(viewGroup.getContext(), null);
-        } else if (i == 2) {
-            frameLayout = new g3c(viewGroup.getContext());
-        } else {
-            if (i != 3) {
-                kk4.i("unsupported view type");
-                return null;
-            }
-            ?? v4cVar = new v4c(y4cVar, viewGroup.getContext(), true);
-            z = ((e) y4cVar).inPreviewMode;
-            v4cVar.l0 = z;
-            frameLayout = v4cVar;
-        }
-        frameLayout.setLayoutParams(new lc9(-1, -2));
-        return new eb9(frameLayout);
+    @Override // dc9
+    public final void g() {
+    }
+
+    @Override // dc9
+    public final void l(float f) {
     }
 }

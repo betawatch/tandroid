@@ -1,229 +1,156 @@
 // default package
 
-import android.content.Context;
-import android.text.TextUtils;
-import android.view.View;
-import android.view.ViewGroup;
-import java.util.ArrayList;
-import org.telegram.tgnet.ConnectionsManager;
-import org.telegram.tgnet.TLObject;
-import org.telegram.tgnet.TLRPC;
+import android.graphics.Canvas;
+import android.graphics.Paint;
+import android.text.TextPaint;
+import android.text.style.ImageSpan;
+import j$.util.Objects;
 
-/* compiled from: r8-map-id-f62e236920763c998eb624a0ee24bec0d616b5d14d253ce5ce80e1d3a8d76c43 */
+/* compiled from: r8-map-id-a1fbd2bd6d1f506293aad2a8b3024b9d8b92e90e827b38a0958e3a1a37fff2c9 */
 /* loaded from: classes2.dex */
-public final class px3 extends tb9 {
-    public String e;
-    public TLRPC.User f;
-    public String h;
-    public boolean n;
-    public final /* synthetic */ rx3 s;
-    public final zw3 c = new zw3((Object) this, (byte) 2);
-    public int d = -1;
-    public boolean r = false;
+public final class px3 extends ImageSpan {
+    public Paint.FontMetricsInt a;
+    public float b;
+    public int c;
+    public String d;
+    public boolean e;
+    public int f;
+    public boolean h;
+    public float n;
+    public float r;
 
-    public px3(rx3 rx3Var) {
-        this.s = rx3Var;
-    }
-
-    @Override // tb9
-    public final boolean D(zc9 zc9Var) {
-        return zc9Var.f == 2;
-    }
-
-    public final Object E(int i) {
-        int i2 = i - 1;
-        rx3 rx3Var = this.s;
-        ArrayList arrayList = rx3Var.n;
-        ArrayList arrayList2 = rx3Var.h;
-        if (!arrayList2.isEmpty() && TextUtils.isEmpty(this.e)) {
-            if (i2 >= 0 && i2 < arrayList2.size()) {
-                return arrayList2.get(i2);
-            }
-            i2 -= arrayList2.size();
-        }
-        if (arrayList.isEmpty()) {
-            return null;
-        }
-        if (!arrayList2.isEmpty() && TextUtils.isEmpty(this.e)) {
-            i2--;
-        }
-        if (i2 < 0 || i2 >= arrayList.size()) {
-            return null;
-        }
-        return arrayList.get(i2);
-    }
-
-    public final void F() {
-        rx3 rx3Var = this.s;
-        iy3 iy3Var = rx3Var.r;
-        if (this.r) {
+    public static void a(Paint.FontMetricsInt fontMetricsInt, int i) {
+        int i2 = fontMetricsInt.descent;
+        int i3 = fontMetricsInt.ascent;
+        int i4 = i2 - i3;
+        if (i <= i4) {
             return;
         }
-        this.r = true;
-        rx3Var.d.c(true);
-        if (this.d >= 0) {
-            int i = iy3.y1;
-            ConnectionsManager.getInstance(iy3Var.a).cancelRequest(this.d, true);
-            this.d = -1;
-        }
-        if (this.f == null) {
-            int i2 = iy3.y1;
-            TLObject c2 = fg7.s1(iy3Var.a).c2(fg7.s1(iy3Var.a).p3);
-            if (c2 instanceof TLRPC.User) {
-                this.f = (TLRPC.User) c2;
-            }
-        }
-        if (this.f == null) {
-            if (this.n) {
-                return;
-            }
-            TLRPC.TL_contacts_resolveUsername tL_contacts_resolveUsername = new TLRPC.TL_contacts_resolveUsername();
-            int i3 = iy3.y1;
-            tL_contacts_resolveUsername.username = fg7.s1(iy3Var.a).p3;
-            this.d = ConnectionsManager.getInstance(iy3Var.a).sendRequest(tL_contacts_resolveUsername, new xe(this, (byte) 22));
-            return;
-        }
-        TLRPC.TL_messages_getInlineBotResults tL_messages_getInlineBotResults = new TLRPC.TL_messages_getInlineBotResults();
-        int i4 = iy3.y1;
-        tL_messages_getInlineBotResults.bot = fg7.s1(iy3Var.a).q1(this.f);
-        String str = this.e;
-        if (str == null) {
-            str = "";
-        }
-        tL_messages_getInlineBotResults.query = str;
-        boolean isEmpty = TextUtils.isEmpty(this.h);
-        String str2 = this.h;
-        tL_messages_getInlineBotResults.offset = str2 != null ? str2 : "";
-        tL_messages_getInlineBotResults.peer = new TLRPC.TL_inputPeerEmpty();
-        String str3 = "gif_search_" + tL_messages_getInlineBotResults.query + "_" + tL_messages_getInlineBotResults.offset;
-        vi7.a0(iy3Var.a).N(str3, new gj1(this, isEmpty, tL_messages_getInlineBotResults, str3));
+        int i5 = i - i4;
+        int i6 = (i5 + 1) / 2;
+        int i7 = i3 - i6;
+        fontMetricsInt.ascent = i7;
+        fontMetricsInt.descent = i2 + (i5 - i6);
+        fontMetricsInt.top = Math.min(fontMetricsInt.top, i7);
+        fontMetricsInt.bottom = Math.max(fontMetricsInt.bottom, fontMetricsInt.descent);
     }
 
-    public final void G(String str) {
-        rx3 rx3Var = this.s;
-        by3 by3Var = rx3Var.d;
-        if (!TextUtils.equals(this.e, str)) {
-            if (this.d != -1) {
-                iy3 iy3Var = rx3Var.r;
-                int i = iy3.y1;
-                ConnectionsManager.getInstance(iy3Var.a).cancelRequest(this.d, true);
-                this.d = -1;
-            }
-            this.r = false;
-            this.h = "";
-        }
-        boolean isEmpty = TextUtils.isEmpty(this.e);
-        this.e = str;
-        zw3 zw3Var = this.c;
-        gl.r(zw3Var);
-        if (TextUtils.isEmpty(str)) {
-            rx3Var.n.clear();
-            by3Var.c(false);
-            f();
+    @Override // android.text.style.DynamicDrawableSpan, android.text.style.ReplacementSpan
+    public final void draw(Canvas canvas, CharSequence charSequence, int i, int i2, float f, int i3, int i4, int i5, Paint paint) {
+        boolean z;
+        this.n = ny6.d(this.b, this.c, 2.0f, f);
+        this.r = ((i5 - i3) / 2.0f) + i3;
+        boolean z2 = true;
+        this.h = true;
+        if (paint.getAlpha() == 255 || !sx3.n) {
+            z = false;
         } else {
-            if (isEmpty) {
-                f();
-            }
-            by3Var.c(true);
-            gl.e3(zw3Var, 1500L);
+            getDrawable().setAlpha(paint.getAlpha());
+            z = true;
         }
-    }
-
-    public final void H(boolean z) {
-        rx3 rx3Var = this.s;
-        ArrayList arrayList = rx3Var.h;
-        arrayList.clear();
-        iy3 iy3Var = rx3Var.r;
-        int i = iy3.y1;
-        arrayList.addAll(new ArrayList(nv6.d0(iy3Var.a).j0));
+        float f2 = sx3.m;
+        int i6 = this.c;
+        float f3 = f2 - ((i6 - (this.b * i6)) / 2.0f);
+        if (f3 != 0.0f) {
+            canvas.save();
+            canvas.translate(0.0f, f3);
+        } else {
+            z2 = false;
+        }
+        super.draw(canvas, charSequence, i, i2, f, i3, i4, i5, paint);
+        if (z2) {
+            canvas.restore();
+        }
         if (z) {
-            f();
+            getDrawable().setAlpha(es7.d4);
         }
     }
 
-    @Override // cc9
-    public final int b() {
-        rx3 rx3Var = this.s;
-        ArrayList arrayList = rx3Var.n;
-        ArrayList arrayList2 = rx3Var.h;
-        int i = 0;
-        int size = ((arrayList2.isEmpty() || !TextUtils.isEmpty(this.e)) ? 0 : arrayList2.size()) + 1;
-        if (!arrayList.isEmpty()) {
-            if (!arrayList2.isEmpty() && TextUtils.isEmpty(this.e)) {
-                i = 1;
-            }
-            i += arrayList.size();
+    public final boolean equals(Object obj) {
+        if (this == obj) {
+            return true;
         }
-        return size + i;
-    }
-
-    @Override // cc9
-    public final int d(int i) {
-        rx3 rx3Var = this.s;
-        ArrayList arrayList = rx3Var.h;
-        if (i == 0) {
-            return 0;
-        }
-        int i2 = i - 1;
-        if (!arrayList.isEmpty() && TextUtils.isEmpty(this.e)) {
-            i2 -= arrayList.size();
-        }
-        return (rx3Var.n.isEmpty() || arrayList.isEmpty() || !TextUtils.isEmpty(this.e) || i2 != 0) ? 2 : 1;
-    }
-
-    @Override // cc9
-    public final void t(zc9 zc9Var, int i) {
-        int i2 = zc9Var.f;
-        View view = zc9Var.a;
-        if (i2 == 0) {
-            view.setTag(34);
-            view.setLayoutParams(new lc9(-1, (int) this.s.r.n1));
-            return;
-        }
-        if (i2 == 2) {
-            zx2 zx2Var = (zx2) view;
-            Object E = E(i);
-            if (!(E instanceof TLRPC.Document)) {
-                if (E instanceof TLRPC.BotInlineResult) {
-                    zx2Var.e((TLRPC.BotInlineResult) E, this.f, true, false, false, true);
-                }
-            } else {
-                TLRPC.Document document = (TLRPC.Document) E;
-                zx2Var.getClass();
-                zx2Var.d(0, "gif" + document, document);
+        if (obj != null && px3.class == obj.getClass()) {
+            px3 px3Var = (px3) obj;
+            if (Float.compare(this.b, px3Var.b) == 0 && this.c == px3Var.c && Objects.equals(this.d, px3Var.d)) {
+                return true;
             }
         }
+        return false;
     }
 
-    @Override // cc9
-    public final zc9 x(ViewGroup viewGroup, int i) {
-        View view;
-        rx3 rx3Var = this.s;
-        if (i == 0) {
-            view = new View(rx3Var.getContext());
-        } else if (i == 1) {
-            Context context = rx3Var.getContext();
-            iy3 iy3Var = rx3Var.r;
-            int i2 = iy3.y1;
-            v8b v8bVar = new v8b(context, false, false, iy3Var.H0, false);
-            v8bVar.a(0, ue6.M0(2131750791, null));
-            lc9 lc9Var = new lc9(-1, -2);
-            ((ViewGroup.MarginLayoutParams) lc9Var).topMargin = gl.M(2.5f);
-            ((ViewGroup.MarginLayoutParams) lc9Var).bottomMargin = gl.M(5.5f);
-            v8bVar.setLayoutParams(lc9Var);
-            view = v8bVar;
+    @Override // android.text.style.DynamicDrawableSpan, android.text.style.ReplacementSpan
+    public final int getSize(Paint paint, CharSequence charSequence, int i, int i2, Paint.FontMetricsInt fontMetricsInt) {
+        int i3;
+        int i4;
+        int i5;
+        int i6;
+        int i7;
+        Paint.FontMetricsInt fontMetricsInt2 = fontMetricsInt;
+        boolean z = this.e && fontMetricsInt2 != null;
+        if (z) {
+            i3 = fontMetricsInt2.top;
+            i4 = fontMetricsInt2.ascent;
+            i5 = fontMetricsInt2.descent;
+            i6 = fontMetricsInt2.bottom;
+            i7 = fontMetricsInt2.leading;
         } else {
-            zx2 zx2Var = new zx2(rx3Var.getContext());
-            zx2Var.getPhotoImage().m0(7);
-            if (zx2Var.e0 == null) {
-                h51 h51Var = new h51(zx2Var, 1.0f, 3.0f);
-                h51Var.e = (byte) 120;
-                zx2Var.e0 = h51Var;
-            }
-            zx2Var.setIsKeyboard(true);
-            zx2Var.setCanPreviewGif(true);
-            view = zx2Var;
+            i3 = 0;
+            i4 = 0;
+            i5 = 0;
+            i6 = 0;
+            i7 = 0;
         }
-        return new eb9(view);
+        if (fontMetricsInt2 == null) {
+            fontMetricsInt2 = new Paint.FontMetricsInt();
+        }
+        Paint.FontMetricsInt fontMetricsInt3 = fontMetricsInt2;
+        int i8 = (int) (this.b * this.c);
+        Paint.FontMetricsInt fontMetricsInt4 = this.a;
+        if (fontMetricsInt4 != null) {
+            fontMetricsInt3.ascent = fontMetricsInt4.ascent;
+            fontMetricsInt3.descent = fontMetricsInt4.descent;
+            fontMetricsInt3.top = fontMetricsInt4.top;
+            fontMetricsInt3.bottom = fontMetricsInt4.bottom;
+            if (getDrawable() != null) {
+                getDrawable().setBounds(0, 0, i8, i8);
+            }
+            if (z) {
+                fontMetricsInt3.top = i3;
+                fontMetricsInt3.ascent = i4;
+                fontMetricsInt3.descent = i5;
+                fontMetricsInt3.bottom = i6;
+                fontMetricsInt3.leading = i7;
+                a(fontMetricsInt3, this.f);
+            }
+            return i8;
+        }
+        int size = super.getSize(paint, charSequence, i, i2, fontMetricsInt3);
+        int M = ol.M(8.0f);
+        int M2 = ol.M(10.0f);
+        int i9 = (-M2) - M;
+        fontMetricsInt3.top = i9;
+        int i10 = M2 - M;
+        fontMetricsInt3.bottom = i10;
+        fontMetricsInt3.ascent = i9;
+        fontMetricsInt3.leading = 0;
+        fontMetricsInt3.descent = i10;
+        if (z) {
+            fontMetricsInt3.top = i3;
+            fontMetricsInt3.ascent = i4;
+            fontMetricsInt3.descent = i5;
+            fontMetricsInt3.bottom = i6;
+            fontMetricsInt3.leading = i7;
+            a(fontMetricsInt3, this.f);
+        }
+        return size;
+    }
+
+    @Override // android.text.style.ReplacementSpan, android.text.style.CharacterStyle
+    public final void updateDrawState(TextPaint textPaint) {
+        if (getDrawable() instanceof ox3) {
+            ((ox3) getDrawable()).b = textPaint.getColor() & 285212671;
+        }
+        super.updateDrawState(textPaint);
     }
 }

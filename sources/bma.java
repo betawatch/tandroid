@@ -1,21 +1,39 @@
 // default package
 
-import android.content.Context;
-import org.telegram.ui.Components.ScrollSlidingTextTabStrip;
+import android.graphics.Rect;
+import android.view.View;
+import androidx.recyclerview.widget.RecyclerView;
 
-/* compiled from: r8-map-id-f62e236920763c998eb624a0ee24bec0d616b5d14d253ce5ce80e1d3a8d76c43 */
+/* compiled from: r8-map-id-a1fbd2bd6d1f506293aad2a8b3024b9d8b92e90e827b38a0958e3a1a37fff2c9 */
 /* loaded from: classes2.dex */
-public final class bma extends ScrollSlidingTextTabStrip {
-    public final /* synthetic */ foa q0;
+public final class bma extends zc9 {
+    public final /* synthetic */ vla a;
 
-    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
-    public bma(foa foaVar, Context context, atb atbVar) {
-        super(context, atbVar);
-        this.q0 = foaVar;
+    public bma(vla vlaVar) {
+        this.a = vlaVar;
     }
 
-    @Override // org.telegram.ui.Components.ScrollSlidingTextTabStrip
-    public final int e(int i) {
-        return this.q0.c1(i);
+    @Override // zc9
+    public final void d(Rect rect, View view, RecyclerView recyclerView, md9 md9Var) {
+        if (!(view instanceof yoa)) {
+            rect.left = 0;
+            rect.top = 0;
+            rect.bottom = 0;
+            rect.right = 0;
+            return;
+        }
+        yoa yoaVar = (yoa) view;
+        vla vlaVar = this.a;
+        vlaVar.n.getClass();
+        int S = RecyclerView.S(yoaVar);
+        int i = vlaVar.r.J;
+        yoaVar.b0 = S < i;
+        int i2 = S % i;
+        yoaVar.W = i2 == 0;
+        yoaVar.a0 = i2 == i - 1;
+        rect.left = 0;
+        rect.top = 0;
+        rect.bottom = 0;
+        rect.right = 0;
     }
 }

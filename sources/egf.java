@@ -1,28 +1,25 @@
 // default package
 
-import android.os.IBinder;
-import android.os.IInterface;
-import android.os.Parcel;
-
-/* compiled from: r8-map-id-f62e236920763c998eb624a0ee24bec0d616b5d14d253ce5ce80e1d3a8d76c43 */
+/* compiled from: r8-map-id-a1fbd2bd6d1f506293aad2a8b3024b9d8b92e90e827b38a0958e3a1a37fff2c9 */
 /* loaded from: classes.dex */
-public final class egf extends o9d implements jgf {
-    public final cgf Z(jv7 jv7Var, rgf rgfVar) {
-        cgf cgfVar;
-        Parcel R = R();
-        int i = frd.a;
-        R.writeStrongBinder(jv7Var);
-        R.writeInt(1);
-        rgfVar.writeToParcel(R, 0);
-        Parcel T = T(R, 1);
-        IBinder readStrongBinder = T.readStrongBinder();
-        if (readStrongBinder == null) {
-            cgfVar = null;
-        } else {
-            IInterface queryLocalInterface = readStrongBinder.queryLocalInterface("com.google.mlkit.vision.label.aidls.IImageLabeler");
-            cgfVar = queryLocalInterface instanceof cgf ? (cgf) queryLocalInterface : new cgf(readStrongBinder, "com.google.mlkit.vision.label.aidls.IImageLabeler", (byte) 7);
-        }
-        T.recycle();
-        return cgfVar;
+public enum egf implements dtd {
+    /* JADX INFO: Fake field, exist only in values array */
+    EF0(0),
+    b(1),
+    /* JADX INFO: Fake field, exist only in values array */
+    EF23(2),
+    /* JADX INFO: Fake field, exist only in values array */
+    EF31(3);
+
+    public final byte a;
+
+    /* JADX WARN: Multi-variable type inference failed */
+    egf(int i) {
+        this.a = i;
+    }
+
+    @Override // dtd
+    public final int zza() {
+        return this.a;
     }
 }

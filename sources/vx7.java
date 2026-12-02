@@ -1,39 +1,47 @@
 // default package
 
-import android.text.Editable;
-import android.text.TextWatcher;
+import android.content.Context;
 
-/* compiled from: r8-map-id-f62e236920763c998eb624a0ee24bec0d616b5d14d253ce5ce80e1d3a8d76c43 */
+/* compiled from: r8-map-id-a1fbd2bd6d1f506293aad2a8b3024b9d8b92e90e827b38a0958e3a1a37fff2c9 */
 /* loaded from: classes2.dex */
-public final class vx7 implements TextWatcher {
-    public final /* synthetic */ wx7 a;
+public final /* synthetic */ class vx7 implements qic {
+    public final /* synthetic */ byte a;
+    public final /* synthetic */ Context b;
+    public final /* synthetic */ int c;
+    public final /* synthetic */ stb d;
+    public final /* synthetic */ kx7 e;
+    public final /* synthetic */ Boolean f;
 
-    public vx7(wx7 wx7Var) {
-        this.a = wx7Var;
+    public /* synthetic */ vx7(Context context, int i, stb stbVar, kx7 kx7Var, Boolean bool, byte b) {
+        this.a = b;
+        this.b = context;
+        this.c = i;
+        this.d = stbVar;
+        this.e = kx7Var;
+        this.f = bool;
     }
 
-    @Override // android.text.TextWatcher
-    public final void afterTextChanged(Editable editable) {
-        String obj = editable == null ? "" : editable.toString();
-        int indexOf = obj.indexOf(46);
-        if (indexOf >= 0 && (obj.length() - indexOf) - 1 > 2) {
-            editable.delete(indexOf + 3, obj.length());
-            return;
+    @Override // qic
+    public final void a(Object obj) {
+        byte b = this.a;
+        kx7 kx7Var = this.e;
+        switch (b) {
+            case 0:
+                b41 j = kx7Var.j();
+                gy7.t(this.b, this.c, this.d, j, (String) obj, this.f);
+                break;
+            case 1:
+                b41 j2 = kx7Var.j();
+                gy7.t(this.b, this.c, this.d, j2, (String) obj, this.f);
+                break;
+            case 2:
+                b41 j3 = kx7Var.j();
+                gy7.t(this.b, this.c, this.d, j3, (String) obj, this.f);
+                break;
+            default:
+                b41 j4 = kx7Var.j();
+                gy7.t(this.b, this.c, this.d, j4, (String) obj, this.f);
+                break;
         }
-        boolean z = obj.isEmpty() || ".".equals(obj);
-        nj i = z ? null : nj.i(obj, oj.b);
-        if (z || i != null) {
-            this.a.z0(z ? 0L : i.b);
-        } else {
-            editable.delete(obj.length() - 1, obj.length());
-        }
-    }
-
-    @Override // android.text.TextWatcher
-    public final void beforeTextChanged(CharSequence charSequence, int i, int i2, int i3) {
-    }
-
-    @Override // android.text.TextWatcher
-    public final void onTextChanged(CharSequence charSequence, int i, int i2, int i3) {
     }
 }

@@ -1,52 +1,14 @@
 // default package
 
-import android.text.TextUtils;
-import org.telegram.tgnet.TLRPC;
-import org.telegram.tgnet.tl.TL_wallet;
+import java.io.File;
 
-/* compiled from: r8-map-id-f62e236920763c998eb624a0ee24bec0d616b5d14d253ce5ce80e1d3a8d76c43 */
+/* compiled from: r8-map-id-a1fbd2bd6d1f506293aad2a8b3024b9d8b92e90e827b38a0958e3a1a37fff2c9 */
 /* loaded from: classes2.dex */
-public final /* synthetic */ class v42 implements ohc {
-    public final /* synthetic */ byte a;
-    public final /* synthetic */ c52 b;
-
-    public /* synthetic */ v42(c52 c52Var, byte b) {
-        this.a = b;
-        this.b = c52Var;
-    }
-
-    @Override // ohc
-    public final void a(Object obj, Object obj2) {
-        byte b = this.a;
-        c52 c52Var = this.b;
-        switch (b) {
-            case 0:
-                TL_wallet.walletUserAddress walletuseraddress = (TL_wallet.walletUserAddress) obj;
-                String str = (String) obj2;
-                TLRPC.User user = c52Var.K;
-                if (!c52Var.W) {
-                    c52Var.U = false;
-                    if (TextUtils.equals(str, "WALLET_USER_UNAVAILABLE")) {
-                        c52Var.V = true;
-                    }
-                    if (walletuseraddress != null && walletuseraddress.user_id == user.id) {
-                        c52Var.S = walletuseraddress.address;
-                        c52Var.T = walletuseraddress.public_key;
-                    }
-                    c52Var.M.a(c52Var.S, user);
-                    c52Var.w0();
-                    c52Var.m0();
-                    break;
-                }
-                break;
-            default:
-                TL_wallet.walletTransaction wallettransaction = (TL_wallet.walletTransaction) obj;
-                if (!c52Var.W && wallettransaction != null) {
-                    c52Var.s0 = wallettransaction.fee;
-                    c52Var.x0();
-                    break;
-                }
-                break;
-        }
-    }
+public final class v42 {
+    public int a;
+    public String b;
+    public String c = "";
+    public String d = "";
+    public String e;
+    public File f;
 }

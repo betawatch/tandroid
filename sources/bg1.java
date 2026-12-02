@@ -1,43 +1,94 @@
 // default package
 
-/* compiled from: r8-map-id-f62e236920763c998eb624a0ee24bec0d616b5d14d253ce5ce80e1d3a8d76c43 */
+import java.util.ArrayList;
+import org.telegram.tgnet.RequestDelegate;
+import org.telegram.tgnet.TLObject;
+import org.telegram.tgnet.TLRPC;
+import org.telegram.tgnet.Vector;
+
+/* compiled from: r8-map-id-a1fbd2bd6d1f506293aad2a8b3024b9d8b92e90e827b38a0958e3a1a37fff2c9 */
 /* loaded from: classes2.dex */
-public final class bg1 extends cc2 {
-    public int W;
-    public gs0 X;
-    public final /* synthetic */ kg1 Y;
+public final /* synthetic */ class bg1 implements RequestDelegate {
+    public final /* synthetic */ byte a;
+    public final /* synthetic */ xg1 b;
 
-    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
-    public bg1(kg1 kg1Var, ub9 ub9Var, atb atbVar) {
-        super(null, ub9Var, atbVar);
-        this.Y = kg1Var;
-        this.W = -1;
+    public /* synthetic */ bg1(xg1 xg1Var, byte b) {
+        this.a = b;
+        this.b = xg1Var;
     }
 
-    @Override // cc2, fd3
-    public final void N() {
-        super.N();
-        gs0 gs0Var = this.X;
-        if (gs0Var != null) {
-            gl.r(gs0Var);
-        }
-        gs0 gs0Var2 = new gs0(this, (byte) 26);
-        this.X = gs0Var2;
-        gl.d3(gs0Var2);
-    }
-
-    @Override // cc2
-    public final void V() {
-        if (this.W == -1) {
-            this.W = this.Y.getNotificationCenter().p(kg1.S0, this.W, false);
-        }
-        gs0 gs0Var = this.X;
-        if (gs0Var != null) {
-            gl.r(gs0Var);
-            this.X = null;
-        }
-        if (r11.a) {
-            zd4.b("admin logs chatItemAnimator disable notifications");
+    @Override // org.telegram.tgnet.RequestDelegate
+    public final void run(TLObject tLObject, TLRPC.TL_error tL_error) {
+        byte b = this.a;
+        final byte b2 = 0;
+        final xg1 xg1Var = this.b;
+        switch (b) {
+            case 0:
+                if (tLObject != null) {
+                    final TLRPC.TL_channels_adminLogResults tL_channels_adminLogResults = (TLRPC.TL_channels_adminLogResults) tLObject;
+                    final byte b3 = 1;
+                    ol.d3(new Runnable() { // from class: zf1
+                        @Override // java.lang.Runnable
+                        public final void run() {
+                            byte b4 = b3;
+                            TLRPC.TL_channels_adminLogResults tL_channels_adminLogResults2 = tL_channels_adminLogResults;
+                            xg1 xg1Var2 = xg1Var;
+                            switch (b4) {
+                                case 0:
+                                    xg1Var2.V0(tL_channels_adminLogResults2);
+                                    break;
+                                default:
+                                    xg1Var2.W0(tL_channels_adminLogResults2);
+                                    break;
+                            }
+                        }
+                    });
+                    break;
+                }
+                break;
+            case 1:
+                xg1Var.getClass();
+                if (tLObject instanceof Vector) {
+                    ArrayList<T> arrayList = ((Vector) tLObject).objects;
+                    ArrayList arrayList2 = new ArrayList();
+                    for (int i = 0; i < arrayList.size(); i++) {
+                        if (arrayList.get(i) instanceof TLRPC.User) {
+                            arrayList2.add((TLRPC.User) arrayList.get(i));
+                        }
+                    }
+                    xg1Var.getMessagesController().i4(arrayList2, false);
+                    break;
+                }
+                break;
+            case 2:
+                xg1Var.getClass();
+                ol.d3(new x31(xg1Var, tLObject, (byte) 19));
+                break;
+            case 3:
+                if (tLObject != null) {
+                    final TLRPC.TL_channels_adminLogResults tL_channels_adminLogResults2 = (TLRPC.TL_channels_adminLogResults) tLObject;
+                    ol.d3(new Runnable() { // from class: zf1
+                        @Override // java.lang.Runnable
+                        public final void run() {
+                            byte b4 = b2;
+                            TLRPC.TL_channels_adminLogResults tL_channels_adminLogResults22 = tL_channels_adminLogResults2;
+                            xg1 xg1Var2 = xg1Var;
+                            switch (b4) {
+                                case 0:
+                                    xg1Var2.V0(tL_channels_adminLogResults22);
+                                    break;
+                                default:
+                                    xg1Var2.W0(tL_channels_adminLogResults22);
+                                    break;
+                            }
+                        }
+                    });
+                    break;
+                }
+                break;
+            default:
+                ol.d3(new rv0(xg1Var, tL_error, tLObject, (byte) 16));
+                break;
         }
     }
 }

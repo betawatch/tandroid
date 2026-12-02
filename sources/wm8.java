@@ -1,153 +1,196 @@
 // default package
 
 import android.app.Activity;
-import android.graphics.Canvas;
+import android.text.SpannableString;
 import android.view.KeyEvent;
 import android.view.View;
-import android.view.ViewGroup;
-import android.widget.FrameLayout;
-import org.telegram.tgnet.TLObject;
+import java.util.ArrayList;
+import org.telegram.tgnet.TLRPC;
+import org.telegram.ui.ActionBar.AlertDialog$Builder;
+import org.telegram.ui.ActionBar.e;
+import org.telegram.ui.Components.EditTextBoldCursor;
 
-/* compiled from: r8-map-id-f62e236920763c998eb624a0ee24bec0d616b5d14d253ce5ce80e1d3a8d76c43 */
+/* compiled from: r8-map-id-a1fbd2bd6d1f506293aad2a8b3024b9d8b92e90e827b38a0958e3a1a37fff2c9 */
 /* loaded from: classes2.dex */
-public final class wm8 extends FrameLayout {
-    public final /* synthetic */ byte a;
-    public final /* synthetic */ an8 b;
+public final class wm8 implements s34 {
+    public final /* synthetic */ cn8 a;
 
-    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
-    public /* synthetic */ wm8(an8 an8Var, Activity activity, byte b) {
-        super(activity);
-        this.a = b;
-        this.b = an8Var;
+    public wm8(cn8 cn8Var) {
+        this.a = cn8Var;
     }
 
-    @Override // android.view.ViewGroup, android.view.View
-    public final void dispatchDraw(Canvas canvas) {
-        Canvas canvas2;
-        yc2 yc2Var;
-        switch (this.a) {
-            case 0:
-                an8 an8Var = this.b;
-                if (an8Var.E <= 0.0f || an8Var.x == null) {
-                    canvas2 = canvas;
-                } else {
-                    an8Var.y.reset();
-                    float width = getWidth() / an8Var.s.getWidth();
-                    an8Var.y.postScale(width, width);
-                    an8Var.w.setLocalMatrix(an8Var.y);
-                    an8Var.x.setAlpha((int) (an8Var.E * 255.0f));
-                    canvas2 = canvas;
-                    canvas2.drawRect(0.0f, 0.0f, getWidth(), getHeight(), an8Var.x);
-                }
-                if (an8Var.P && (yc2Var = an8Var.M) != null) {
-                    yc2Var.d6 = an8Var.Q;
-                    yc2Var.invalidate();
-                    an8Var.P = false;
-                }
-                super.dispatchDraw(canvas2);
-                break;
-            default:
-                super.dispatchDraw(canvas);
-                break;
+    @Override // s34
+    public final boolean A() {
+        return false;
+    }
+
+    @Override // s34
+    public final long a() {
+        return 0L;
+    }
+
+    @Override // s34
+    public final boolean b() {
+        return false;
+    }
+
+    @Override // s34
+    public final boolean c() {
+        return false;
+    }
+
+    @Override // s34
+    public final int f() {
+        return 0;
+    }
+
+    @Override // s34
+    public final boolean h() {
+        return false;
+    }
+
+    @Override // s34
+    public final void j(int i) {
+        boolean z = i != 0;
+        cn8 cn8Var = this.a;
+        cn8Var.C0 = z;
+        cn8Var.e.requestLayout();
+    }
+
+    @Override // s34
+    public final boolean k() {
+        return false;
+    }
+
+    @Override // s34
+    public final boolean l() {
+        EditTextBoldCursor editField = this.a.c0.getEditField();
+        if (editField == null) {
+            return false;
+        }
+        editField.dispatchKeyEvent(new KeyEvent(0, 67));
+        return true;
+    }
+
+    @Override // s34
+    public final void m(String str) {
+        EditTextBoldCursor editField = this.a.c0.getEditField();
+        if (editField == null) {
+            return;
+        }
+        int selectionEnd = editField.getSelectionEnd();
+        if (selectionEnd < 0) {
+            selectionEnd = 0;
+        }
+        try {
+            CharSequence m = sx3.m(str, editField.getPaint().getFontMetricsInt(), false, null, 0);
+            editField.setText(editField.getText().insert(selectionEnd, m));
+            int length = selectionEnd + m.length();
+            editField.setSelection(length, length);
+        } catch (Exception e) {
+            ve4.g(e, true);
         }
     }
 
-    @Override // android.view.ViewGroup, android.view.View
-    public final boolean dispatchKeyEventPreIme(KeyEvent keyEvent) {
-        switch (this.a) {
-            case 0:
-                if (keyEvent == null || keyEvent.getKeyCode() != 4 || keyEvent.getAction() != 1) {
-                    return super.dispatchKeyEventPreIme(keyEvent);
-                }
-                this.b.b(true);
-                return true;
-            default:
-                return super.dispatchKeyEventPreIme(keyEvent);
+    @Override // s34
+    public final void n() {
+        stb stbVar;
+        cn8 cn8Var = this.a;
+        Activity parentActivity = cn8Var.getParentActivity();
+        stbVar = ((e) cn8Var).resourceProvider;
+        AlertDialog$Builder alertDialog$Builder = new AlertDialog$Builder(0, stbVar, parentActivity);
+        String M0 = pf6.M0(2131752025, null);
+        pd pdVar = alertDialog$Builder.a;
+        pdVar.S = M0;
+        pdVar.U = pf6.M0(2131752026, null);
+        alertDialog$Builder.j(pf6.M0(2131752056, null), new i48(this, (byte) 10));
+        alertDialog$Builder.g(pf6.M0(2131752562, null), null);
+        alertDialog$Builder.o();
+    }
+
+    @Override // s34
+    public final float o() {
+        return 0.0f;
+    }
+
+    @Override // s34
+    public final void w(long j, TLRPC.Document document, String str, boolean z) {
+        cn8 cn8Var = this.a;
+        EditTextBoldCursor editField = cn8Var.c0.getEditField();
+        if (editField == null) {
+            return;
+        }
+        int selectionEnd = editField.getSelectionEnd();
+        if (selectionEnd < 0) {
+            selectionEnd = 0;
+        }
+        try {
+            SpannableString spannableString = new SpannableString(str);
+            om omVar = document != null ? new om(document, editField.getPaint().getFontMetricsInt()) : new om(j, editField.getPaint().getFontMetricsInt());
+            omVar.cacheType = cn8Var.S.c;
+            spannableString.setSpan(omVar, 0, spannableString.length(), 33);
+            editField.setText(editField.getText().insert(selectionEnd, spannableString));
+            int length = selectionEnd + spannableString.length();
+            editField.setSelection(length, length);
+        } catch (Exception e) {
+            ve4.g(e, true);
         }
     }
 
-    @Override // android.view.ViewGroup
-    public final boolean drawChild(Canvas canvas, View view, long j) {
-        switch (this.a) {
-            case 1:
-                an8 an8Var = this.b;
-                if (view != an8Var.L && view != an8Var.K) {
-                    return super.drawChild(canvas, view, j);
-                }
-                canvas.save();
-                canvas.clipRect(0.0f, gl.S1(an8Var.N, 0.0f, an8Var.E), getWidth(), gl.S1(an8Var.O, getHeight(), an8Var.E));
-                boolean drawChild = super.drawChild(canvas, view, j);
-                canvas.restore();
-                return drawChild;
-            default:
-                return super.drawChild(canvas, view, j);
-        }
+    @Override // s34
+    public final boolean z() {
+        return this.a.C0;
     }
 
-    @Override // android.widget.FrameLayout, android.view.ViewGroup, android.view.View
-    public final void onLayout(boolean z, int i, int i2, int i3, int i4) {
-        switch (this.a) {
-            case 0:
-                super.onLayout(z, i, i2, i3, i4);
-                this.b.d();
-                break;
-            default:
-                super.onLayout(z, i, i2, i3, i4);
-                break;
-        }
+    @Override // s34
+    public final void g(bcc bccVar) {
     }
 
-    @Override // android.widget.FrameLayout, android.view.View
-    public final void onMeasure(int i, int i2) {
-        switch (this.a) {
-            case 2:
-                int size = View.MeasureSpec.getSize(i);
-                int size2 = View.MeasureSpec.getSize(i2);
-                an8 an8Var = this.b;
-                an8Var.e();
-                for (int i3 = 0; i3 < getChildCount(); i3++) {
-                    View childAt = getChildAt(i3);
-                    ViewGroup viewGroup = an8Var.U;
-                    if (childAt == viewGroup) {
-                        float f = an8Var.V;
-                        if (f > 0.0f) {
-                            viewGroup.measure(View.MeasureSpec.makeMeasureSpec(Math.min(size, (int) f), TLObject.FLAG_31), View.MeasureSpec.makeMeasureSpec(size2, TLObject.FLAG_31));
-                        }
-                    }
-                    ViewGroup viewGroup2 = an8Var.S;
-                    if (childAt == viewGroup2) {
-                        float f2 = an8Var.T;
-                        if (f2 > 0.0f) {
-                            viewGroup2.measure(View.MeasureSpec.makeMeasureSpec(Math.min(size, (int) f2), TLObject.FLAG_31), View.MeasureSpec.makeMeasureSpec(size2, TLObject.FLAG_31));
-                        }
-                    }
-                    a99 a99Var = an8Var.R;
-                    if (childAt == a99Var) {
-                        childAt.measure(View.MeasureSpec.makeMeasureSpec(a99Var.getTotalWidth(), TLObject.FLAG_30), View.MeasureSpec.makeMeasureSpec(size2, TLObject.FLAG_31));
-                    } else {
-                        childAt.measure(View.MeasureSpec.makeMeasureSpec(size, TLObject.FLAG_31), View.MeasureSpec.makeMeasureSpec(size2, TLObject.FLAG_31));
-                    }
-                }
-                setMeasuredDimension(size, size2);
-                break;
-            default:
-                super.onMeasure(i, i2);
-                break;
-        }
+    @Override // s34
+    public final void i(TLRPC.StickerSetCovered stickerSetCovered) {
     }
 
-    @Override // android.view.View
-    public final void onSizeChanged(int i, int i2, int i3, int i4) {
-        switch (this.a) {
-            case 0:
-                super.onSizeChanged(i, i2, i3, i4);
-                an8 an8Var = this.b;
-                fl0.d(an8Var.G, an8Var.c);
-                an8Var.H.d();
-                break;
-            default:
-                super.onSizeChanged(i, i2, i3, i4);
-                break;
-        }
+    @Override // s34
+    public final void p() {
+    }
+
+    @Override // s34
+    public final void q(TLRPC.StickerSetCovered stickerSetCovered) {
+    }
+
+    @Override // s34
+    public final void r(int i) {
+    }
+
+    @Override // s34
+    public final void s(ArrayList arrayList) {
+    }
+
+    @Override // s34
+    public final void t() {
+    }
+
+    @Override // s34
+    public final void v() {
+    }
+
+    @Override // s34
+    public final void y(long j) {
+    }
+
+    @Override // s34
+    public final void e(Object obj, Object obj2) {
+    }
+
+    @Override // s34
+    public final void d(TLRPC.StickerSet stickerSet, TLRPC.InputStickerSet inputStickerSet, boolean z) {
+    }
+
+    @Override // s34
+    public final void u(View view, Object obj, String str, Object obj2, boolean z, int i, int i2) {
+    }
+
+    @Override // s34
+    public final void x(View view, TLRPC.Document document, String str, Object obj, p87 p87Var, boolean z, int i) {
     }
 }

@@ -1,101 +1,77 @@
 // default package
 
-import android.graphics.Canvas;
-import android.graphics.Paint;
-import android.text.style.ReplacementSpan;
-import android.view.View;
+import android.graphics.SurfaceTexture;
+import android.view.Surface;
+import android.view.TextureView;
 
-/* compiled from: r8-map-id-f62e236920763c998eb624a0ee24bec0d616b5d14d253ce5ce80e1d3a8d76c43 */
-/* loaded from: classes2.dex */
-public final class de6 extends ReplacementSpan {
-    public final int a;
-    public View b;
-    public final ae6 c;
-    public final int d;
-    public float e;
-    public float f;
-    public float h;
-    public boolean n;
-    public boolean r;
+/* compiled from: r8-map-id-a1fbd2bd6d1f506293aad2a8b3024b9d8b92e90e827b38a0958e3a1a37fff2c9 */
+/* loaded from: classes3.dex */
+public final class de6 implements ax9, TextureView.SurfaceTextureListener {
+    public final tj8 a;
+    public volatile Surface b;
+    public boolean c;
 
-    public de6(View view, int i, int i2, atb atbVar) {
-        this.e = 1.0f;
-        this.f = -1.0f;
-        this.h = 1.0f;
-        this.n = false;
-        this.b = view;
-        this.a = i;
-        this.d = i2;
-        ae6 ae6Var = new ae6(atbVar);
-        this.c = ae6Var;
-        ae6Var.j(4.0f);
-    }
-
-    public final void a(int i, int i2) {
-        this.r = false;
-        Integer valueOf = Integer.valueOf(i);
-        ae6 ae6Var = this.c;
-        ae6Var.o = valueOf;
-        ae6Var.p = Integer.valueOf(i2);
-    }
-
-    @Override // android.text.style.ReplacementSpan
-    public final void draw(Canvas canvas, CharSequence charSequence, int i, int i2, float f, int i3, int i4, int i5, Paint paint) {
-        View view;
-        boolean z = this.n;
-        int i6 = this.a;
-        if (z && (view = this.b) != null && view.getMeasuredWidth() > 0) {
-            i6 = ((this.b.getMeasuredWidth() - this.b.getPaddingLeft()) - this.b.getPaddingRight()) - i6;
+    public de6(tj8 tj8Var) {
+        this.a = tj8Var;
+        tj8Var.setSurfaceTextureListener(this);
+        SurfaceTexture surfaceTexture = tj8Var.getSurfaceTexture();
+        if (surfaceTexture != null) {
+            this.b = new Surface(surfaceTexture);
         }
-        float f2 = this.f;
-        ae6 ae6Var = this.c;
-        if (f2 > 0.0f) {
-            float f3 = (i3 + i5) / 2.0f;
-            int i7 = (int) f;
-            float f4 = f2 / 2.0f;
-            ae6Var.setBounds(i7, (int) (f3 - f4), i6 + i7, (int) (f4 + f3));
+    }
+
+    @Override // ax9
+    public final boolean b() {
+        return true;
+    }
+
+    public final void c(SurfaceTexture surfaceTexture) {
+        if (this.c) {
+            if (surfaceTexture != null) {
+                uv9.I(this, new qc6(surfaceTexture, (byte) 4));
+            }
         } else {
-            int i8 = (int) f;
-            float A = nf4.A(1.0f, this.e, rw6.y(2.0f, i5, i3) / 2.0f, i3);
-            float f5 = this.d;
-            ae6Var.setBounds(i8, (int) (A + f5), i6 + i8, (int) (((i5 - gl.M(2.0f)) - ((1.0f - this.e) * (rw6.y(2.0f, i5, i3) / 2.0f))) + f5));
-        }
-        if (this.r && paint != null) {
-            int color = paint.getColor();
-            ae6Var.f(etb.p1(0.1f, color), etb.p1(0.25f, color));
-        }
-        ae6Var.setAlpha((int) ((paint == null ? or7.d4 : paint.getAlpha()) * this.h));
-        ae6Var.draw(canvas);
-        View view2 = this.b;
-        if (view2 != null) {
-            view2.invalidate();
+            this.c = true;
+            Surface surface = this.b;
+            this.b = null;
+            uv9.I(this, new ce6(surface, surfaceTexture, (byte) 1));
         }
     }
 
-    @Override // android.text.style.ReplacementSpan
-    public final int getSize(Paint paint, CharSequence charSequence, int i, int i2, Paint.FontMetricsInt fontMetricsInt) {
-        View view;
-        Paint.FontMetrics fontMetrics = paint.getFontMetrics();
-        if (fontMetricsInt != null) {
-            fontMetricsInt.ascent = (int) fontMetrics.ascent;
-            fontMetricsInt.bottom = (int) fontMetrics.bottom;
-            fontMetricsInt.descent = (int) fontMetrics.descent;
-            fontMetricsInt.leading = (int) fontMetrics.leading;
-            fontMetricsInt.top = (int) fontMetrics.top;
-        }
-        boolean z = this.r;
-        ae6 ae6Var = this.c;
-        if (z || (ae6Var.o == null && ae6Var.p == null)) {
-            this.r = true;
-            int color = paint.getColor();
-            ae6Var.f(etb.p1(0.1f, color), etb.p1(0.25f, color));
-        }
-        boolean z2 = this.n;
-        int i3 = this.a;
-        return (!z2 || (view = this.b) == null || view.getMeasuredWidth() <= 0) ? i3 : ((this.b.getMeasuredWidth() - this.b.getPaddingLeft()) - this.b.getPaddingRight()) - i3;
+    @Override // ax9
+    public final Surface getSurface() {
+        return this.b;
     }
 
-    public de6(int i, View view) {
-        this(view, i, gl.M(2.0f), null);
+    @Override // android.view.TextureView.SurfaceTextureListener
+    public final void onSurfaceTextureAvailable(SurfaceTexture surfaceTexture, int i, int i2) {
+        if (this.c) {
+            return;
+        }
+        this.b = new Surface(surfaceTexture);
+        uv9.I(this, null);
+    }
+
+    @Override // android.view.TextureView.SurfaceTextureListener
+    public final boolean onSurfaceTextureDestroyed(SurfaceTexture surfaceTexture) {
+        if (this.c) {
+            return false;
+        }
+        Surface surface = this.b;
+        this.b = null;
+        uv9.I(this, new ce6(surface, surfaceTexture, (byte) 0));
+        return false;
+    }
+
+    @Override // android.view.TextureView.SurfaceTextureListener
+    public final void onSurfaceTextureUpdated(SurfaceTexture surfaceTexture) {
+    }
+
+    @Override // ax9
+    public final void a(int i, int i2) {
+    }
+
+    @Override // android.view.TextureView.SurfaceTextureListener
+    public final void onSurfaceTextureSizeChanged(SurfaceTexture surfaceTexture, int i, int i2) {
     }
 }

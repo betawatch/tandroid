@@ -1,371 +1,124 @@
 // default package
 
-import java.lang.reflect.Field;
-import java.nio.Buffer;
-import java.nio.ByteOrder;
-import java.security.AccessController;
-import java.util.logging.Level;
-import java.util.logging.Logger;
-import sun.misc.Unsafe;
+import android.app.PendingIntent;
+import android.os.BadParcelableException;
+import android.os.Binder;
+import android.os.IBinder;
+import android.os.IInterface;
+import android.os.Parcel;
+import android.os.Parcelable;
+import com.google.android.gms.common.api.Status;
+import com.google.android.gms.tasks.TaskCompletionSource;
 
+/* compiled from: r8-map-id-a1fbd2bd6d1f506293aad2a8b3024b9d8b92e90e827b38a0958e3a1a37fff2c9 */
 /* loaded from: classes.dex */
-public abstract class eae {
-    public static final Logger a = Logger.getLogger(eae.class.getName());
-    public static final Unsafe b;
-    public static final Class c;
-    public static final hfc d;
-    public static final boolean e;
-    public static final boolean f;
-    public static final long g;
-    public static final boolean h;
+public final class eae extends Binder implements IInterface {
+    public final /* synthetic */ byte a;
+    public final /* synthetic */ TaskCompletionSource b;
 
-    /* JADX WARN: Can't wrap try/catch for region: R(29:0|1|(2:2|3)|4|(24:6|(1:(1:9)(1:(1:69)))(1:70)|10|(3:57|58|(20:60|(1:62)(2:63|64)|14|(18:49|50|(1:52)|54|17|(1:21)|22|23|24|25|26|27|(1:43)(1:31)|(1:35)|36|(1:38)(1:42)|39|40)|16|17|(2:19|21)|22|23|24|25|26|27|(1:29)|43|(2:33|35)|36|(0)(0)|39|40))|12|13|14|(0)|16|17|(0)|22|23|24|25|26|27|(0)|43|(0)|36|(0)(0)|39|40)|71|10|(0)|12|13|14|(0)|16|17|(0)|22|23|24|25|26|27|(0)|43|(0)|36|(0)(0)|39|40|(1:(0))) */
-    /* JADX WARN: Code restructure failed: missing block: B:46:0x0292, code lost:
+    public eae(TaskCompletionSource taskCompletionSource, byte b) {
+        this.a = b;
+        switch (b) {
+            case 2:
+                this.b = taskCompletionSource;
+                attachInterface(this, "com.google.android.gms.auth.api.phone.internal.ISmsRetrieverResultCallback");
+                break;
+            default:
+                this.b = taskCompletionSource;
+                attachInterface(this, "com.google.android.gms.fido.fido2.internal.regular.IFido2AppCallbacks");
+                break;
+        }
+    }
+
+    @Override // android.os.IInterface
+    public final IBinder asBinder() {
+        byte b = this.a;
+        return this;
+    }
+
+    /* JADX WARN: Code restructure failed: missing block: B:23:0x0051, code lost:
     
-        r0 = null;
+        if (super.onTransact(r7, r8, r9, r10) != false) goto L23;
      */
-    /* JADX WARN: Code restructure failed: missing block: B:48:0x0291, code lost:
+    /* JADX WARN: Code restructure failed: missing block: B:43:0x00b9, code lost:
     
-        r6 = true;
+        if (super.onTransact(r7, r8, r9, r10) != false) goto L42;
      */
-    /* JADX WARN: Removed duplicated region for block: B:19:0x027b  */
-    /* JADX WARN: Removed duplicated region for block: B:29:0x0295  */
-    /* JADX WARN: Removed duplicated region for block: B:33:0x02a2  */
-    /* JADX WARN: Removed duplicated region for block: B:38:0x02b3  */
-    /* JADX WARN: Removed duplicated region for block: B:42:0x02b5  */
-    /* JADX WARN: Removed duplicated region for block: B:49:0x0131 A[EXC_TOP_SPLITTER, SYNTHETIC] */
-    /* JADX WARN: Removed duplicated region for block: B:57:0x006d A[EXC_TOP_SPLITTER, SYNTHETIC] */
-    static {
-        Unsafe unsafe;
-        hfc hfcVar;
-        Class<?> cls;
-        Class<?> cls2;
-        boolean z;
-        Unsafe unsafe2;
-        boolean z2;
-        Field f2;
-        Field field;
-        hfc hfcVar2;
-        hfc hfcVar3;
-        try {
-            unsafe = (Unsafe) AccessController.doPrivileged(new r2((byte) 3));
-        } catch (Throwable unused) {
-            unsafe = null;
-        }
-        b = unsafe;
-        c = vkd.a;
-        Class<?> cls3 = Long.TYPE;
-        boolean i = i(cls3);
-        Class<?> cls4 = Integer.TYPE;
-        boolean i2 = i(cls4);
-        if (unsafe != null) {
-            if (!vkd.a()) {
-                hfcVar = new dae(unsafe);
-            } else if (i) {
-                hfcVar = new cae(unsafe, (byte) 1);
-            } else if (i2) {
-                hfcVar = new cae(unsafe, (byte) 0);
-            }
-            d = hfcVar;
-            Class<?> cls5 = Byte.TYPE;
-            if (unsafe != null) {
-                try {
-                    cls2 = unsafe.getClass();
-                    cls2.getMethod("objectFieldOffset", Field.class);
-                    cls2.getMethod("getLong", Object.class, cls3);
-                } catch (Throwable th) {
-                    Logger logger = a;
-                    Level level = Level.WARNING;
-                    String valueOf = String.valueOf(th);
-                    cls = cls3;
-                    StringBuilder sb = new StringBuilder(valueOf.length() + 71);
-                    sb.append("platform method missing - proto runtime falling back to safer methods: ");
-                    sb.append(valueOf);
-                    logger.logp(level, "com.google.protobuf.UnsafeUtil", "supportsUnsafeByteBufferOperations", sb.toString());
+    /* JADX WARN: Code restructure failed: missing block: B:5:0x0013, code lost:
+    
+        if (super.onTransact(r7, r8, r9, r10) != false) goto L7;
+     */
+    @Override // android.os.Binder
+    /*
+        Code decompiled incorrectly, please refer to instructions dump.
+    */
+    public final boolean onTransact(int i, Parcel parcel, Parcel parcel2, int i2) {
+        switch (this.a) {
+            case 0:
+                if (i > 16777215) {
+                    break;
+                } else {
+                    parcel.enforceInterface(getInterfaceDescriptor());
                 }
-                if (f() != null) {
-                    if (vkd.a()) {
-                        cls = cls3;
-                        z = true;
-                    } else {
-                        cls2.getMethod("getByte", cls3);
-                        cls2.getMethod("putByte", cls3, cls5);
-                        cls2.getMethod("getInt", cls3);
-                        cls2.getMethod("putInt", cls3, cls4);
-                        cls2.getMethod("getLong", cls3);
-                        cls2.getMethod("putLong", cls3, cls3);
-                        cls2.getMethod("copyMemory", cls3, cls3, cls3);
-                        cls2.getMethod("copyMemory", Object.class, cls3, Object.class, cls3, cls3);
-                        cls = cls3;
-                        z = true;
-                    }
-                    e = z;
-                    unsafe2 = b;
-                    if (unsafe2 != null) {
-                        try {
-                            Class<?> cls6 = unsafe2.getClass();
-                            cls6.getMethod("objectFieldOffset", Field.class);
-                            cls6.getMethod("arrayBaseOffset", Class.class);
-                            cls6.getMethod("arrayIndexScale", Class.class);
-                            cls6.getMethod("getInt", Object.class, cls);
-                            cls6.getMethod("putInt", Object.class, cls, cls4);
-                            cls6.getMethod("getLong", Object.class, cls);
-                            cls6.getMethod("putLong", Object.class, cls, cls);
-                            cls6.getMethod("getObject", Object.class, cls);
-                            cls6.getMethod("putObject", Object.class, cls, Object.class);
-                            if (!vkd.a()) {
-                                cls6.getMethod("getByte", Object.class, cls);
-                                cls6.getMethod("putByte", Object.class, cls, cls5);
-                                cls6.getMethod("getBoolean", Object.class, cls);
-                                cls6.getMethod("putBoolean", Object.class, cls, Boolean.TYPE);
-                                cls6.getMethod("getFloat", Object.class, cls);
-                                cls6.getMethod("putFloat", Object.class, cls, Float.TYPE);
-                                cls6.getMethod("getDouble", Object.class, cls);
-                                cls6.getMethod("putDouble", Object.class, cls, Double.TYPE);
-                            }
-                            z2 = true;
-                        } catch (Throwable th2) {
-                            Logger logger2 = a;
-                            Level level2 = Level.WARNING;
-                            String valueOf2 = String.valueOf(th2);
-                            StringBuilder sb2 = new StringBuilder(valueOf2.length() + 71);
-                            sb2.append("platform method missing - proto runtime falling back to safer methods: ");
-                            sb2.append(valueOf2);
-                            logger2.logp(level2, "com.google.protobuf.UnsafeUtil", "supportsUnsafeArrayOperations", sb2.toString());
-                        }
-                        f = z2;
-                        g = g(byte[].class);
-                        g(boolean[].class);
-                        h(boolean[].class);
-                        g(int[].class);
-                        h(int[].class);
-                        g(long[].class);
-                        h(long[].class);
-                        g(float[].class);
-                        h(float[].class);
-                        g(double[].class);
-                        h(double[].class);
-                        g(Object[].class);
-                        h(Object[].class);
-                        f2 = f();
-                        if (f2 != null && (hfcVar3 = d) != null) {
-                            hfcVar3.a.objectFieldOffset(f2);
-                        }
-                        Field field2 = String.class.getDeclaredField("value");
-                        boolean z3 = true;
-                        field2.setAccessible(true);
-                        field = (field2 == null && field2.getType() == char[].class) ? field2 : null;
-                        if (field != null && (hfcVar2 = d) != null) {
-                            hfcVar2.a.objectFieldOffset(field);
-                        }
-                        h = ByteOrder.nativeOrder() == ByteOrder.BIG_ENDIAN ? z3 : false;
-                    }
-                    z2 = false;
-                    f = z2;
-                    g = g(byte[].class);
-                    g(boolean[].class);
-                    h(boolean[].class);
-                    g(int[].class);
-                    h(int[].class);
-                    g(long[].class);
-                    h(long[].class);
-                    g(float[].class);
-                    h(float[].class);
-                    g(double[].class);
-                    h(double[].class);
-                    g(Object[].class);
-                    h(Object[].class);
-                    f2 = f();
-                    if (f2 != null) {
-                        hfcVar3.a.objectFieldOffset(f2);
-                    }
-                    Field field22 = String.class.getDeclaredField("value");
-                    boolean z32 = true;
-                    field22.setAccessible(true);
-                    if (field22 == null) {
-                    }
-                    if (field != null) {
-                        hfcVar2.a.objectFieldOffset(field);
-                    }
-                    h = ByteOrder.nativeOrder() == ByteOrder.BIG_ENDIAN ? z32 : false;
+                if (i != 1) {
+                    return false;
                 }
-            }
-            cls = cls3;
-            z = false;
-            e = z;
-            unsafe2 = b;
-            if (unsafe2 != null) {
-            }
-            z2 = false;
-            f = z2;
-            g = g(byte[].class);
-            g(boolean[].class);
-            h(boolean[].class);
-            g(int[].class);
-            h(int[].class);
-            g(long[].class);
-            h(long[].class);
-            g(float[].class);
-            h(float[].class);
-            g(double[].class);
-            h(double[].class);
-            g(Object[].class);
-            h(Object[].class);
-            f2 = f();
-            if (f2 != null) {
-            }
-            Field field222 = String.class.getDeclaredField("value");
-            boolean z322 = true;
-            field222.setAccessible(true);
-            if (field222 == null) {
-            }
-            if (field != null) {
-            }
-            h = ByteOrder.nativeOrder() == ByteOrder.BIG_ENDIAN ? z322 : false;
-        }
-        hfcVar = null;
-        d = hfcVar;
-        Class<?> cls52 = Byte.TYPE;
-        if (unsafe != null) {
-        }
-        cls = cls3;
-        z = false;
-        e = z;
-        unsafe2 = b;
-        if (unsafe2 != null) {
-        }
-        z2 = false;
-        f = z2;
-        g = g(byte[].class);
-        g(boolean[].class);
-        h(boolean[].class);
-        g(int[].class);
-        h(int[].class);
-        g(long[].class);
-        h(long[].class);
-        g(float[].class);
-        h(float[].class);
-        g(double[].class);
-        h(double[].class);
-        g(Object[].class);
-        h(Object[].class);
-        f2 = f();
-        if (f2 != null) {
-        }
-        Field field2222 = String.class.getDeclaredField("value");
-        boolean z3222 = true;
-        field2222.setAccessible(true);
-        if (field2222 == null) {
-        }
-        if (field != null) {
-        }
-        h = ByteOrder.nativeOrder() == ByteOrder.BIG_ENDIAN ? z3222 : false;
-    }
-
-    public static byte a(long j, byte[] bArr) {
-        return d.B(g + j, bArr);
-    }
-
-    public static void b(long j, Object obj, byte b2) {
-        long j2 = (-4) & j;
-        int j3 = j(j2, obj);
-        int i = ((~((int) j)) & 3) << 3;
-        c(j2, obj, (j3 & (~(or7.d4 << i))) | ((b2 & 255) << i));
-    }
-
-    public static void c(long j, Object obj, int i) {
-        d.a.putInt(obj, j, i);
-    }
-
-    public static void d(long j, Object obj, Object obj2) {
-        d.a.putObject(obj, j, obj2);
-    }
-
-    public static void e(long j, Object obj, byte b2) {
-        long j2 = (-4) & j;
-        int i = (((int) j) & 3) << 3;
-        c(j2, obj, (j(j2, obj) & (~(or7.d4 << i))) | ((b2 & 255) << i));
-    }
-
-    public static Field f() {
-        Field field;
-        Field field2;
-        if (vkd.a()) {
-            try {
-                field2 = Buffer.class.getDeclaredField("effectiveDirectAddress");
-                field2.setAccessible(true);
-            } catch (Throwable unused) {
-                field2 = null;
-            }
-            if (field2 != null) {
-                return field2;
-            }
-        }
-        try {
-            field = Buffer.class.getDeclaredField("address");
-            field.setAccessible(true);
-        } catch (Throwable unused2) {
-            field = null;
-        }
-        if (field == null || field.getType() != Long.TYPE) {
-            return null;
-        }
-        return field;
-    }
-
-    public static int g(Class cls) {
-        if (f) {
-            return d.a.arrayBaseOffset(cls);
-        }
-        return -1;
-    }
-
-    public static void h(Class cls) {
-        if (f) {
-            d.a.arrayIndexScale(cls);
+                Parcelable.Creator<Status> creator = Status.CREATOR;
+                int i3 = xrd.a;
+                Status createFromParcel = parcel.readInt() == 0 ? null : creator.createFromParcel(parcel);
+                PendingIntent pendingIntent = (PendingIntent) (parcel.readInt() != 0 ? (Parcelable) PendingIntent.CREATOR.createFromParcel(parcel) : null);
+                int dataAvail = parcel.dataAvail();
+                if (dataAvail > 0) {
+                    throw new BadParcelableException(dn9.k(dataAvail, "Parcel data not fully consumed, unread size: "));
+                }
+                q6f.a(createFromParcel, pendingIntent, this.b);
+                return true;
+            case 1:
+                if (i > 16777215) {
+                    break;
+                } else {
+                    parcel.enforceInterface(getInterfaceDescriptor());
+                }
+                if (i != 1) {
+                    return false;
+                }
+                Parcelable.Creator<Status> creator2 = Status.CREATOR;
+                int i4 = vrd.a;
+                Status createFromParcel2 = parcel.readInt() == 0 ? null : creator2.createFromParcel(parcel);
+                String readString = parcel.readString();
+                int dataAvail2 = parcel.dataAvail();
+                if (dataAvail2 <= 0) {
+                    q6f.a(createFromParcel2, readString, this.b);
+                    return true;
+                }
+                StringBuilder sb = new StringBuilder(String.valueOf(dataAvail2).length() + 45);
+                sb.append("Parcel data not fully consumed, unread size: ");
+                sb.append(dataAvail2);
+                throw new BadParcelableException(sb.toString());
+            default:
+                if (i > 16777215) {
+                    break;
+                } else {
+                    parcel.enforceInterface(getInterfaceDescriptor());
+                }
+                if (i != 1) {
+                    return false;
+                }
+                Parcelable.Creator<Status> creator3 = Status.CREATOR;
+                int i5 = tsd.a;
+                Status createFromParcel3 = parcel.readInt() == 0 ? null : creator3.createFromParcel(parcel);
+                int dataAvail3 = parcel.dataAvail();
+                if (dataAvail3 > 0) {
+                    throw new BadParcelableException(dn9.k(dataAvail3, "Parcel data not fully consumed, unread size: "));
+                }
+                q6f.a(createFromParcel3, null, this.b);
+                return true;
         }
     }
 
-    /* JADX WARN: Multi-variable type inference failed */
-    public static boolean i(Class cls) {
-        if (!vkd.a()) {
-            return false;
-        }
-        try {
-            Class cls2 = c;
-            Class cls3 = Boolean.TYPE;
-            cls2.getMethod("peekLong", cls, cls3);
-            cls2.getMethod("pokeLong", cls, Long.TYPE, cls3);
-            Class cls4 = Integer.TYPE;
-            cls2.getMethod("pokeInt", cls, cls4, cls3);
-            cls2.getMethod("peekInt", cls, cls3);
-            cls2.getMethod("pokeByte", cls, Byte.TYPE);
-            cls2.getMethod("peekByte", cls);
-            cls2.getMethod("pokeByteArray", cls, byte[].class, cls4, cls4);
-            cls2.getMethod("peekByteArray", cls, byte[].class, cls4, cls4);
-            return true;
-        } catch (Throwable unused) {
-            return false;
-        }
-    }
-
-    public static int j(long j, Object obj) {
-        return d.a.getInt(obj, j);
-    }
-
-    public static long k(long j, Object obj) {
-        return d.a.getLong(obj, j);
-    }
-
-    public static Object l(long j, Object obj) {
-        return d.a.getObject(obj, j);
-    }
-
-    public static byte m(long j, Object obj) {
-        return (byte) (j((-4) & j, obj) >>> ((int) (((~j) & 3) << 3)));
-    }
-
-    public static byte n(long j, Object obj) {
-        return (byte) (j((-4) & j, obj) >>> ((int) ((j & 3) << 3)));
+    public eae(jd4 jd4Var, TaskCompletionSource taskCompletionSource) {
+        this.a = (byte) 1;
+        this.b = taskCompletionSource;
+        attachInterface(this, "com.google.android.gms.cloudmessaging.internal.IRegisterCallback");
     }
 }

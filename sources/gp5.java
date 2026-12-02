@@ -1,31 +1,33 @@
 // default package
 
-import android.os.Parcel;
-import android.os.Parcelable;
+import android.os.IInterface;
 
-/* compiled from: r8-map-id-f62e236920763c998eb624a0ee24bec0d616b5d14d253ce5ce80e1d3a8d76c43 */
-/* loaded from: classes.dex */
-public final class gp5 extends c4 {
-    public static final Parcelable.Creator<gp5> CREATOR = new a9e((byte) 21);
-    public final int a;
-    public final int b;
-    public final int c;
+/* compiled from: r8-map-id-a1fbd2bd6d1f506293aad2a8b3024b9d8b92e90e827b38a0958e3a1a37fff2c9 */
+/* loaded from: classes3.dex */
+public interface gp5 extends IInterface {
+    void B(int i, byte[] bArr);
 
-    public gp5(int i, int i2, int i3) {
-        this.a = i;
-        this.b = i2;
-        this.c = i3;
-    }
+    void E(int i, int i2, byte[] bArr);
 
-    @Override // android.os.Parcelable
-    public final void writeToParcel(Parcel parcel, int i) {
-        int r = y3f.r(parcel, 20293);
-        y3f.q(parcel, 2, 4);
-        parcel.writeInt(this.a);
-        y3f.q(parcel, 3, 4);
-        parcel.writeInt(this.b);
-        y3f.q(parcel, 4, 4);
-        parcel.writeInt(this.c);
-        y3f.s(parcel, r);
-    }
+    void I(byte[] bArr);
+
+    void J(int i, float f);
+
+    void O(int i);
+
+    void m(int i, int i2, int i3, byte[] bArr);
+
+    byte[] n(int i, int i2, int i3, int i4, int i5);
+
+    void o(int i);
+
+    void p(byte[] bArr, byte[] bArr2, double d, int i, int i2, float f, float f2, int i3, int i4);
+
+    float[] q(int i, byte[] bArr, float f, int i2, boolean z, byte[] bArr2);
+
+    void w(byte[] bArr);
+
+    float y(int i, byte[] bArr);
+
+    void z(int i, int i2, int i3, int[] iArr);
 }

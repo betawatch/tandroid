@@ -1,76 +1,54 @@
 // default package
 
-import android.hardware.fingerprint.FingerprintManager;
-import java.lang.ref.WeakReference;
-import java.security.Signature;
-import javax.crypto.Cipher;
-import javax.crypto.Mac;
+import android.text.TextUtils;
+import org.telegram.tgnet.TLRPC;
 
-/* compiled from: r8-map-id-f62e236920763c998eb624a0ee24bec0d616b5d14d253ce5ce80e1d3a8d76c43 */
-/* loaded from: classes.dex */
-public final class bk4 extends FingerprintManager.AuthenticationCallback {
-    public final /* synthetic */ sed a;
+/* compiled from: r8-map-id-a1fbd2bd6d1f506293aad2a8b3024b9d8b92e90e827b38a0958e3a1a37fff2c9 */
+/* loaded from: classes2.dex */
+public final class bk4 extends ka {
+    public CharSequence c;
+    public fg7 d;
+    public TLRPC.TL_dialogFilterSuggested e;
 
-    public bk4(sed sedVar) {
-        this.a = sedVar;
-    }
-
-    @Override // android.hardware.fingerprint.FingerprintManager.AuthenticationCallback
-    public final void onAuthenticationError(int i, CharSequence charSequence) {
-        ((f50) this.a.a).c.a(i, charSequence);
-    }
-
-    @Override // android.hardware.fingerprint.FingerprintManager.AuthenticationCallback
-    public final void onAuthenticationFailed() {
-        WeakReference weakReference = ((f50) this.a.a).c.a;
-        if (weakReference.get() == null || !((xj0) weakReference.get()).l) {
-            return;
+    public final boolean equals(Object obj) {
+        if (obj == this) {
+            return true;
         }
-        xj0 xj0Var = (xj0) weakReference.get();
-        cn7 cn7Var = xj0Var.s;
-        if (cn7Var == null) {
-            cn7Var = new cn7();
-            xj0Var.s = cn7Var;
+        if (!(obj instanceof bk4)) {
+            return false;
         }
-        xj0.f(cn7Var, Boolean.TRUE);
-    }
-
-    @Override // android.hardware.fingerprint.FingerprintManager.AuthenticationCallback
-    public final void onAuthenticationHelp(int i, CharSequence charSequence) {
-        WeakReference weakReference = ((f50) this.a.a).c.a;
-        if (weakReference.get() != null) {
-            xj0 xj0Var = (xj0) weakReference.get();
-            cn7 cn7Var = xj0Var.r;
-            if (cn7Var == null) {
-                cn7Var = new cn7();
-                xj0Var.r = cn7Var;
+        bk4 bk4Var = (bk4) obj;
+        int i = bk4Var.a;
+        int i2 = this.a;
+        if (i != i2) {
+            return false;
+        }
+        if ((i2 == 0 || i2 == 4 || i2 == 3 || i2 == 6) && !TextUtils.equals(this.c, bk4Var.c)) {
+            return false;
+        }
+        int i3 = this.a;
+        if (i3 == 2) {
+            fg7 fg7Var = this.d;
+            boolean z = fg7Var == null;
+            fg7 fg7Var2 = bk4Var.d;
+            if (z != (fg7Var2 == null)) {
+                return false;
             }
-            xj0.f(cn7Var, charSequence);
-        }
-    }
-
-    @Override // android.hardware.fingerprint.FingerprintManager.AuthenticationCallback
-    public final void onAuthenticationSucceeded(FingerprintManager.AuthenticationResult authenticationResult) {
-        sed sedVar = this.a;
-        un3 f = ck4.f(ck4.b(authenticationResult));
-        sedVar.getClass();
-        sj0 sj0Var = null;
-        if (f != null) {
-            Cipher cipher = (Cipher) f.c;
-            if (cipher != null) {
-                sj0Var = new sj0(cipher);
-            } else {
-                Signature signature = (Signature) f.b;
-                if (signature != null) {
-                    sj0Var = new sj0(signature);
-                } else {
-                    Mac mac = (Mac) f.d;
-                    if (mac != null) {
-                        sj0Var = new sj0(mac);
-                    }
-                }
+            if (fg7Var != null && fg7Var.a != fg7Var2.a) {
+                return false;
             }
         }
-        ((f50) sedVar.a).c.b(new rj0(sj0Var, 2));
+        if (i3 == 5) {
+            TLRPC.TL_dialogFilterSuggested tL_dialogFilterSuggested = this.e;
+            boolean z2 = tL_dialogFilterSuggested == null;
+            TLRPC.TL_dialogFilterSuggested tL_dialogFilterSuggested2 = bk4Var.e;
+            if (z2 != (tL_dialogFilterSuggested2 == null)) {
+                return false;
+            }
+            if (tL_dialogFilterSuggested != null && tL_dialogFilterSuggested.filter.id != tL_dialogFilterSuggested2.filter.id) {
+                return false;
+            }
+        }
+        return true;
     }
 }

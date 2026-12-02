@@ -1,19 +1,63 @@
 // default package
 
-import java.util.ArrayList;
-import org.telegram.tgnet.TLRPC;
-
-/* compiled from: r8-map-id-f62e236920763c998eb624a0ee24bec0d616b5d14d253ce5ce80e1d3a8d76c43 */
+/* compiled from: r8-map-id-a1fbd2bd6d1f506293aad2a8b3024b9d8b92e90e827b38a0958e3a1a37fff2c9 */
 /* loaded from: classes2.dex */
 public final class k24 {
-    public Long a;
-    public TLRPC.StickerSet b;
-    public ArrayList c = new ArrayList();
-    public TLRPC.TL_inputStickerSetID d;
+    public final int a;
+    public final long b;
+    public final long c;
     public boolean e;
-    public boolean f;
-    public boolean g;
-    public boolean h;
-    public boolean i;
-    public int j;
+    public final /* synthetic */ byte g;
+    public final /* synthetic */ as7 h;
+    public boolean d = false;
+    public long f = -1;
+
+    public k24(as7 as7Var, int i, long j, long j2, byte b) {
+        this.g = b;
+        this.h = as7Var;
+        this.a = i;
+        this.b = j;
+        this.c = j2;
+    }
+
+    public final void a() {
+        boolean z;
+        byte b = this.g;
+        as7 as7Var = this.h;
+        switch (b) {
+            case 0:
+                r44 r44Var = (r44) as7Var;
+                if (r44Var.u1 == null || r44Var.getVisibility() != 0 || !r44Var.L0) {
+                    z = false;
+                    break;
+                } else {
+                    z = true;
+                    break;
+                }
+                break;
+            default:
+                z = ((p57) as7Var).N();
+                break;
+        }
+        this.d = z;
+        if (z) {
+            return;
+        }
+        if (this.e) {
+            zg7.s1(this.a).O4(2, 0, this.b, this.c, null);
+        }
+        this.f = -1L;
+    }
+
+    public final void b() {
+        if (this.d) {
+            if (this.f == -1) {
+                this.f = System.currentTimeMillis();
+            } else if (System.currentTimeMillis() - this.f > 2000) {
+                this.e = true;
+                this.f = System.currentTimeMillis();
+                zg7.s1(this.a).O4(10, 0, this.b, this.c, null);
+            }
+        }
+    }
 }

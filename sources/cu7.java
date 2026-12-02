@@ -1,58 +1,70 @@
 // default package
 
-import android.content.SharedPreferences;
-import org.telegram.tgnet.ConnectionsManager;
-import org.telegram.ui.NotificationsSettingsActivity;
+import android.net.Uri;
+import org.telegram.tgnet.TLRPC;
 
-/* compiled from: r8-map-id-f62e236920763c998eb624a0ee24bec0d616b5d14d253ce5ce80e1d3a8d76c43 */
-/* loaded from: classes2.dex */
-public final /* synthetic */ class cu7 implements Runnable {
-    public final /* synthetic */ NotificationsSettingsActivity a;
-    public final /* synthetic */ byte b;
-    public final /* synthetic */ boolean c;
-    public final /* synthetic */ at7 d;
-    public final /* synthetic */ int e;
+/* compiled from: r8-map-id-a1fbd2bd6d1f506293aad2a8b3024b9d8b92e90e827b38a0958e3a1a37fff2c9 */
+/* loaded from: classes.dex */
+public final class cu7 {
+    public final int a;
+    public final long b;
+    public final boolean c;
+    public final String d;
+    public final TLRPC.User e;
+    public final TLRPC.Chat f;
+    public final rs7 g;
+    public final /* synthetic */ long h;
+    public final /* synthetic */ String i;
+    public final /* synthetic */ long[] j;
+    public final /* synthetic */ int k;
+    public final /* synthetic */ Uri l;
+    public final /* synthetic */ byte m;
+    public final /* synthetic */ boolean n;
+    public final /* synthetic */ boolean o;
+    public final /* synthetic */ boolean p;
+    public final /* synthetic */ byte q;
+    public final /* synthetic */ fu7 r;
 
     /* JADX WARN: Multi-variable type inference failed */
-    public /* synthetic */ cu7(NotificationsSettingsActivity notificationsSettingsActivity, int i, boolean z, at7 at7Var, int i2) {
-        this.a = notificationsSettingsActivity;
-        this.b = i;
+    public cu7(fu7 fu7Var, int i, long j, boolean z, String str, TLRPC.User user, TLRPC.Chat chat, rs7 rs7Var, long j2, String str2, long[] jArr, int i2, Uri uri, int i3, boolean z2, boolean z3, boolean z4, int i4) {
+        this.r = fu7Var;
+        this.h = j2;
+        this.i = str2;
+        this.j = jArr;
+        this.k = i2;
+        this.l = uri;
+        this.m = i3;
+        this.n = z2;
+        this.o = z3;
+        this.p = z4;
+        this.q = i4;
+        this.a = i;
+        this.d = str;
+        this.e = user;
+        this.f = chat;
+        this.g = rs7Var;
+        this.b = j;
         this.c = z;
-        this.d = at7Var;
-        this.e = i2;
     }
 
-    @Override // java.lang.Runnable
-    public final void run() {
-        NotificationsSettingsActivity notificationsSettingsActivity = this.a;
-        notificationsSettingsActivity.getClass();
-        byte b = this.b;
-        boolean z = this.c;
-        if (b == 3) {
-            SharedPreferences.Editor edit = notificationsSettingsActivity.getNotificationsSettings().edit();
-            if (z) {
-                edit.remove("EnableAllStories");
-            } else {
-                edit.putBoolean("EnableAllStories", true);
-            }
-            edit.apply();
-            notificationsSettingsActivity.getNotificationsController().b0(b);
-        } else if (b == 4 || b == 5) {
-            SharedPreferences.Editor edit2 = notificationsSettingsActivity.getNotificationsSettings().edit();
-            if (z) {
-                edit2.putBoolean("EnableReactionsMessages", false);
-                edit2.putBoolean("EnableReactionsStories", false);
-            } else {
-                edit2.putBoolean("EnableReactionsMessages", true);
-                edit2.putBoolean("EnableReactionsStories", true);
-            }
-            edit2.apply();
-            notificationsSettingsActivity.getNotificationsController().b0(b);
-            notificationsSettingsActivity.getNotificationsController().g(b);
-        } else {
-            notificationsSettingsActivity.getNotificationsController().U(b, !z ? 0 : ConnectionsManager.DEFAULT_DATACENTER_ID);
+    public final void a() {
+        rs7 rs7Var = this.g;
+        boolean z = d21.a;
+        int i = this.a;
+        if (z) {
+            StringBuilder m = dn9.m(i, "show dialog notification with id ", " ");
+            m.append(this.b);
+            m.append(" user=");
+            m.append(this.e);
+            m.append(" chat=");
+            m.append(this.f);
+            ve4.l(m.toString());
         }
-        this.d.e.b(0, !z, true);
-        notificationsSettingsActivity.c.g(this.e);
+        try {
+            fu7.m0.e(null, i, rs7Var.b());
+        } catch (SecurityException e) {
+            ve4.g(e, true);
+            this.r.P(rs7Var, this.b, this.h, this.i, this.j, this.k, this.l, this.m, this.n, this.o, this.p, this.q);
+        }
     }
 }

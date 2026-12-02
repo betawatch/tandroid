@@ -1,95 +1,95 @@
 // default package
 
-import java.util.Iterator;
+import androidx.recyclerview.widget.RecyclerView;
 
-/* compiled from: r8-map-id-f62e236920763c998eb624a0ee24bec0d616b5d14d253ce5ce80e1d3a8d76c43 */
-/* loaded from: classes.dex */
-public final class ls implements Iterator {
-    public int a;
-    public int b;
-    public boolean c;
-    public final /* synthetic */ byte d;
-    public final /* synthetic */ Object e;
+/* compiled from: r8-map-id-a1fbd2bd6d1f506293aad2a8b3024b9d8b92e90e827b38a0958e3a1a37fff2c9 */
+/* loaded from: classes2.dex */
+public final class ls extends v86 {
+    public final /* synthetic */ byte I;
 
-    /* JADX WARN: 'this' call moved to the top of the method (can break code semantics) */
-    public ls(os osVar, byte b) {
-        this(osVar.c);
-        this.d = b;
-        switch (b) {
-            case 1:
-                this.e = osVar;
-                this(osVar.c);
+    public ls(xg1 xg1Var) {
+        this.I = (byte) 2;
+    }
+
+    @Override // v86
+    public final int V0(md9 md9Var) {
+        switch (this.I) {
+            case 4:
+                return 5000;
+            case 12:
+                return ol.M(4000.0f);
+            default:
+                return super.V0(md9Var);
+        }
+    }
+
+    @Override // v86, ad9
+    public final boolean e() {
+        switch (this.I) {
+            case 7:
+                return false;
+            default:
+                return super.e();
+        }
+    }
+
+    @Override // ad9
+    public final void u0(RecyclerView recyclerView, md9 md9Var, int i) {
+        switch (this.I) {
+            case 2:
+                x86 x86Var = new x86(recyclerView.getContext(), 0);
+                x86Var.a = i;
+                v0(x86Var);
+                break;
+            case 11:
+                ug8 ug8Var = new ug8(recyclerView.getContext());
+                ug8Var.a = i;
+                v0(ug8Var);
                 break;
             default:
-                this.e = osVar;
+                super.u0(recyclerView, md9Var, i);
                 break;
         }
     }
 
-    @Override // java.util.Iterator
-    public final boolean hasNext() {
-        return this.b < this.a;
-    }
-
-    @Override // java.util.Iterator
-    public final Object next() {
-        Object f;
-        if (!hasNext()) {
-            a95.m();
-            return null;
-        }
-        int i = this.b;
-        byte b = this.d;
-        Object obj = this.e;
-        switch (b) {
+    @Override // v86, ad9
+    public final boolean x0() {
+        switch (this.I) {
             case 0:
-                f = ((os) obj).f(i);
-                break;
+            case 3:
+            case 5:
+            case 6:
+            case 8:
+            case 9:
+            case 10:
+            case 13:
+            case 14:
+            case 17:
+            case 18:
+            case 19:
+            case 20:
+                return false;
             case 1:
-                f = ((os) obj).i(i);
-                break;
+            case 4:
+            case 7:
+            case 11:
+            case 12:
             default:
-                f = ((qs) obj).b[i];
-                break;
+                return super.x0();
+            case 2:
+            case 15:
+            case 16:
+                return true;
         }
-        this.b++;
-        this.c = true;
-        return f;
     }
 
-    @Override // java.util.Iterator
-    public final void remove() {
-        if (!this.c) {
-            rmb.g("Call next() before removing an element.");
-            return;
-        }
-        int i = this.b - 1;
-        this.b = i;
-        byte b = this.d;
-        Object obj = this.e;
-        switch (b) {
-            case 0:
-                ((os) obj).g(i);
-                break;
-            case 1:
-                ((os) obj).g(i);
-                break;
-            default:
-                ((qs) obj).h(i);
-                break;
-        }
-        this.a--;
-        this.c = false;
+    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
+    public /* synthetic */ ls(byte b, int i, boolean z) {
+        super(i, z);
+        this.I = b;
     }
 
-    /* JADX WARN: 'this' call moved to the top of the method (can break code semantics) */
-    public ls(qs qsVar) {
-        this(qsVar.c);
-        this.d = (byte) 2;
-        this.e = qsVar;
-    }
-
-    public ls(int i) {
-        this.a = i;
+    public /* synthetic */ ls(byte b) {
+        this.I = b;
     }
 }

@@ -1,53 +1,93 @@
 // default package
 
-import j$.util.concurrent.ConcurrentHashMap;
-import java.util.ArrayList;
+import org.telegram.tgnet.RequestDelegate;
+import org.telegram.tgnet.TLObject;
+import org.telegram.tgnet.TLRPC;
 
-/* compiled from: r8-map-id-f62e236920763c998eb624a0ee24bec0d616b5d14d253ce5ce80e1d3a8d76c43 */
-/* loaded from: classes.dex */
-public final /* synthetic */ class wa7 implements Runnable {
+/* compiled from: r8-map-id-a1fbd2bd6d1f506293aad2a8b3024b9d8b92e90e827b38a0958e3a1a37fff2c9 */
+/* loaded from: classes2.dex */
+public final /* synthetic */ class wa7 implements RequestDelegate {
     public final /* synthetic */ byte a;
-    public final /* synthetic */ fg7 b;
-    public final /* synthetic */ t54 c;
-    public final /* synthetic */ ConcurrentHashMap d;
-    public final /* synthetic */ ConcurrentHashMap e;
+    public final /* synthetic */ cb7 b;
 
-    public /* synthetic */ wa7(fg7 fg7Var, t54 t54Var, ConcurrentHashMap concurrentHashMap, ConcurrentHashMap concurrentHashMap2, byte b) {
+    public /* synthetic */ wa7(cb7 cb7Var, byte b) {
         this.a = b;
-        this.b = fg7Var;
-        this.c = t54Var;
-        this.d = concurrentHashMap;
-        this.e = concurrentHashMap2;
+        this.b = cb7Var;
     }
 
-    @Override // java.lang.Runnable
-    public final void run() {
+    @Override // org.telegram.tgnet.RequestDelegate
+    public final void run(final TLObject tLObject, final TLRPC.TL_error tL_error) {
         byte b = this.a;
-        ConcurrentHashMap concurrentHashMap = this.e;
-        ConcurrentHashMap concurrentHashMap2 = this.d;
-        t54 t54Var = this.c;
-        fg7 fg7Var = this.b;
-        byte b2 = 0;
+        final cb7 cb7Var = this.b;
         switch (b) {
             case 0:
-                t54Var.b(fg7Var.currentAccount, concurrentHashMap2, concurrentHashMap, 0);
-                gl.d3(new xb7(fg7Var, t54Var, b2));
+                final byte b2 = 0;
+                ol.d3(new Runnable() { // from class: va7
+                    @Override // java.lang.Runnable
+                    public final void run() {
+                        byte b3 = b2;
+                        TLObject tLObject2 = tLObject;
+                        TLRPC.TL_error tL_error2 = tL_error;
+                        cb7 cb7Var2 = cb7Var;
+                        switch (b3) {
+                            case 0:
+                                cb7Var2.g0(tLObject2, tL_error2);
+                                break;
+                            case 1:
+                                cb7Var2.e0(tLObject2, tL_error2);
+                                break;
+                            default:
+                                cb7Var2.f0(tLObject2, tL_error2);
+                                break;
+                        }
+                    }
+                });
                 break;
             case 1:
-                t54Var.b(fg7Var.currentAccount, concurrentHashMap2, concurrentHashMap, 0);
-                gl.d3(new xb7(fg7Var, t54Var, (byte) 2));
+                final byte b3 = 1;
+                ol.d3(new Runnable() { // from class: va7
+                    @Override // java.lang.Runnable
+                    public final void run() {
+                        byte b32 = b3;
+                        TLObject tLObject2 = tLObject;
+                        TLRPC.TL_error tL_error2 = tL_error;
+                        cb7 cb7Var2 = cb7Var;
+                        switch (b32) {
+                            case 0:
+                                cb7Var2.g0(tLObject2, tL_error2);
+                                break;
+                            case 1:
+                                cb7Var2.e0(tLObject2, tL_error2);
+                                break;
+                            default:
+                                cb7Var2.f0(tLObject2, tL_error2);
+                                break;
+                        }
+                    }
+                });
                 break;
             default:
-                fg7 fg7Var2 = this.b;
-                vi7 messagesStorage = fg7Var2.getMessagesStorage();
-                t54 t54Var2 = this.c;
-                ArrayList arrayList = t54Var2.a;
-                wa7 wa7Var = new wa7(fg7Var2, t54Var2, this.d, this.e, (byte) 1);
-                messagesStorage.getClass();
-                if (!arrayList.isEmpty()) {
-                    messagesStorage.J(new gv6(messagesStorage, arrayList, wa7Var, (byte) 3));
-                    break;
-                }
+                final byte b4 = 2;
+                ol.d3(new Runnable() { // from class: va7
+                    @Override // java.lang.Runnable
+                    public final void run() {
+                        byte b32 = b4;
+                        TLObject tLObject2 = tLObject;
+                        TLRPC.TL_error tL_error2 = tL_error;
+                        cb7 cb7Var2 = cb7Var;
+                        switch (b32) {
+                            case 0:
+                                cb7Var2.g0(tLObject2, tL_error2);
+                                break;
+                            case 1:
+                                cb7Var2.e0(tLObject2, tL_error2);
+                                break;
+                            default:
+                                cb7Var2.f0(tLObject2, tL_error2);
+                                break;
+                        }
+                    }
+                });
                 break;
         }
     }

@@ -1,71 +1,37 @@
 // default package
 
-import android.os.SystemClock;
-import j$.util.Objects;
+import java.nio.charset.Charset;
+import java.nio.charset.UnsupportedCharsetException;
 
-/* compiled from: r8-map-id-f62e236920763c998eb624a0ee24bec0d616b5d14d253ce5ce80e1d3a8d76c43 */
+/* compiled from: r8-map-id-a1fbd2bd6d1f506293aad2a8b3024b9d8b92e90e827b38a0958e3a1a37fff2c9 */
 /* loaded from: classes.dex */
-public final class yib {
-    public final int a;
-    public Object b;
-    public int c;
-    public int d;
-    public long e;
-    public long f;
-    public boolean g;
-    public long h;
-    public final /* synthetic */ aa0 i;
+public abstract class yib {
+    public static final Charset a = Charset.defaultCharset();
+    public static final Charset b;
+    public static final Charset c;
+    public static final boolean d;
 
-    public yib(aa0 aa0Var, int i) {
-        this.i = aa0Var;
-        this.a = i;
-    }
-
-    public final void a() {
-        Object obj;
-        aa0 aa0Var = this.i;
-        amb ambVar = (amb) aa0Var.f;
-        y74 y74Var = (y74) aa0Var.a;
-        if (y74Var.h() != 2 || !y74Var.s() || y74Var.v0() != 0) {
-            if (this.g) {
-                ambVar.g(1);
-            }
-            this.g = false;
-            return;
+    static {
+        Charset charset;
+        Charset charset2;
+        Charset charset3 = null;
+        try {
+            charset = Charset.forName("SJIS");
+        } catch (UnsupportedCharsetException unused) {
+            charset = null;
         }
-        exb y0 = y74Var.y0();
-        Object l = y0.p() ? null : y0.l(y74Var.A());
-        int k0 = y74Var.k0();
-        int L = y74Var.L();
-        long b0 = y74Var.b0();
-        long max = Math.max(0L, y74Var.o() - Math.max(0L, b0 - y74Var.k()));
-        if (l != null && k0 == -1) {
-            b0 -= mhc.i0(y0.g(l, (bxb) aa0Var.e).e);
+        b = charset;
+        try {
+            charset2 = Charset.forName("GB2312");
+        } catch (UnsupportedCharsetException unused2) {
+            charset2 = null;
         }
-        ((ylb) aa0Var.d).getClass();
-        long elapsedRealtime = SystemClock.elapsedRealtime();
-        boolean z = this.g;
-        int i = this.a;
-        if (z && Objects.equals(l, this.b) && k0 == this.c && L == this.d) {
-            obj = l;
-            if (b0 == this.e && max == this.f) {
-                if (elapsedRealtime - this.h >= i) {
-                    ((t74) aa0Var.c).a.t1(new k74(2, new cjb(1, i), 1003));
-                    return;
-                }
-                return;
-            }
-        } else {
-            obj = l;
+        c = charset2;
+        try {
+            charset3 = Charset.forName("EUC_JP");
+        } catch (UnsupportedCharsetException unused3) {
         }
-        this.g = true;
-        this.h = elapsedRealtime;
-        this.b = obj;
-        this.c = k0;
-        this.d = L;
-        this.e = b0;
-        this.f = max;
-        ambVar.g(1);
-        ambVar.a.sendEmptyMessageDelayed(1, i);
+        Charset charset4 = b;
+        d = (charset4 != null && charset4.equals(a)) || (charset3 != null && charset3.equals(a));
     }
 }

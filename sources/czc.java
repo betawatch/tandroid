@@ -1,65 +1,43 @@
 // default package
 
-import org.telegram.messenger.beta.R;
-import org.telegram.ui.Components.EditTextBoldCursor;
-
-/* compiled from: r8-map-id-f62e236920763c998eb624a0ee24bec0d616b5d14d253ce5ce80e1d3a8d76c43 */
+/* compiled from: r8-map-id-a1fbd2bd6d1f506293aad2a8b3024b9d8b92e90e827b38a0958e3a1a37fff2c9 */
 /* loaded from: classes3.dex */
-public final /* synthetic */ class czc implements Runnable {
-    public final /* synthetic */ byte a;
-    public final /* synthetic */ pzc b;
+public final class czc {
+    public float a;
+    public float b;
+    public float c;
+    public float d;
+    public float e;
 
-    public /* synthetic */ czc(pzc pzcVar, byte b) {
-        this.a = b;
-        this.b = pzcVar;
+    public czc(float f, float f2, float f3) {
+        this.b = f;
+        this.a = f;
+        this.d = f2;
+        this.e = f3;
     }
 
-    @Override // java.lang.Runnable
-    public final void run() {
-        EditTextBoldCursor editTextBoldCursor;
-        byte b = this.a;
-        pzc pzcVar = this.b;
-        switch (b) {
-            case 0:
-                if (pzcVar.J && (editTextBoldCursor = pzcVar.I) != null && editTextBoldCursor.isAttachedToWindow() && pzcVar.I.hasWindowFocus()) {
-                    pzcVar.I.requestFocus();
-                    if (gl.F3(pzcVar.I)) {
-                        pzcVar.J = false;
-                        break;
-                    }
-                }
-                break;
-            case 1:
-                float f = pzcVar.c0;
-                if (f < 1.0f && pzcVar.b0 == null) {
-                    uua uuaVar = new uua(new vm4(f));
-                    pzcVar.b0 = uuaVar;
-                    vua vuaVar = new vua(1.0f);
-                    vuaVar.a(0.55f);
-                    vuaVar.b(65.0f);
-                    uuaVar.m = vuaVar;
-                    pzcVar.b0.f(0.001f);
-                    pzcVar.b0.b(new s10(pzcVar, (byte) 20));
-                    pzcVar.b0.a(new tw0(pzcVar, (byte) 15));
-                    pzcVar.b0.h();
-                    break;
-                }
-                break;
-            case 2:
-                pzcVar.e0.setLoading(false);
-                break;
-            case 3:
-                pzcVar.e0.setLoading(false);
-                break;
-            case 4:
-                pzcVar.v0();
-                break;
-            case 5:
-                pzcVar.presentFragment(ov1.ga(pzcVar.f.id));
-                break;
-            default:
-                et2.u(null, 2131742839, p31.b0(pzcVar), R.raw.copy, 36);
-                break;
+    public final void a(float f) {
+        this.b = f;
+        this.a = f;
+        this.c = 0.0f;
+    }
+
+    public final boolean b(float f) {
+        float sqrt = this.e * 2.0f * ((float) Math.sqrt(this.d));
+        while (f > 0.0f) {
+            float min = Math.min(f, 0.0020833334f);
+            float f2 = this.c;
+            float f3 = -this.d;
+            float f4 = this.a;
+            float f5 = ((((f4 - this.b) * f3) - (sqrt * f2)) * min) + f2;
+            this.c = f5;
+            this.a = (f5 * min) + f4;
+            f -= min;
         }
+        boolean z = Math.abs(this.a - this.b) > 0.002f || Math.abs(this.c) > 0.02f;
+        if (!z) {
+            a(this.b);
+        }
+        return z;
     }
 }

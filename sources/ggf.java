@@ -1,38 +1,51 @@
 // default package
 
-/* compiled from: r8-map-id-f62e236920763c998eb624a0ee24bec0d616b5d14d253ce5ce80e1d3a8d76c43 */
+/* compiled from: r8-map-id-a1fbd2bd6d1f506293aad2a8b3024b9d8b92e90e827b38a0958e3a1a37fff2c9 */
 /* loaded from: classes.dex */
-public final class ggf extends dpf {
-    private static final ggf zzb;
-    private int zzd;
-    private int zze = 0;
-    private Object zzf;
-    private long zzg;
+public final class ggf extends oif {
+    public final transient int h;
+    public final transient int n;
+    public final /* synthetic */ oif r;
 
-    static {
-        ggf ggfVar = new ggf();
-        zzb = ggfVar;
-        dpf.e(ggf.class, ggfVar);
+    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
+    public ggf(oif oifVar, int i, int i2) {
+        super((byte) 2);
+        this.r = oifVar;
+        this.h = i;
+        this.n = i2;
     }
 
-    @Override // dpf
-    public final Object h(int i, dpf dpfVar) {
-        int i2 = i - 1;
-        if (i2 == 0) {
-            return (byte) 1;
-        }
-        if (i2 == 2) {
-            return new arf(zzb, "\u0001\u0004\u0001\u0001\u0001\u0004\u0004\u0000\u0000\u0000\u0001စ\u0000\u0002:\u0000\u00035\u0000\u00048\u0000", new Object[]{"zzf", "zze", "zzd", "zzg"});
-        }
-        if (i2 == 3) {
-            return new ggf();
-        }
-        if (i2 == 4) {
-            return new eje(zzb);
-        }
-        if (i2 != 5) {
-            return null;
-        }
-        return zzb;
+    @Override // java.util.List
+    public final Object get(int i) {
+        edf.a(i, this.n);
+        return this.r.get(i + this.h);
+    }
+
+    @Override // jkd
+    public final int i() {
+        return this.r.j() + this.h + this.n;
+    }
+
+    @Override // jkd
+    public final int j() {
+        return this.r.j() + this.h;
+    }
+
+    @Override // jkd
+    public final Object[] k() {
+        return this.r.k();
+    }
+
+    @Override // oif, java.util.List
+    /* renamed from: l */
+    public final oif subList(int i, int i2) {
+        edf.b(i, i2, this.n);
+        int i3 = this.h;
+        return this.r.subList(i + i3, i2 + i3);
+    }
+
+    @Override // java.util.AbstractCollection, java.util.Collection, java.util.List
+    public final int size() {
+        return this.n;
     }
 }

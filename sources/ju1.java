@@ -1,35 +1,73 @@
 // default package
 
-import android.graphics.RectF;
+import android.view.View;
 
-/* compiled from: r8-map-id-f62e236920763c998eb624a0ee24bec0d616b5d14d253ce5ce80e1d3a8d76c43 */
+/* compiled from: r8-map-id-a1fbd2bd6d1f506293aad2a8b3024b9d8b92e90e827b38a0958e3a1a37fff2c9 */
 /* loaded from: classes2.dex */
-public final /* synthetic */ class ju1 implements Runnable {
-    public final /* synthetic */ byte a;
-    public final /* synthetic */ yc2 b;
-    public final /* synthetic */ RectF c;
+public final class ju1 extends eo {
+    public final /* synthetic */ byte b;
+    public final /* synthetic */ iu1 c;
 
-    public /* synthetic */ ju1(yc2 yc2Var, RectF rectF, byte b) {
-        this.a = b;
-        this.b = yc2Var;
-        this.c = rectF;
-    }
-
-    @Override // java.lang.Runnable
-    public final void run() {
-        byte b = this.a;
-        RectF rectF = this.c;
-        yc2 yc2Var = this.b;
+    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
+    public ju1(iu1 iu1Var, byte b) {
+        super("p2", (byte) 0);
+        this.b = b;
         switch (b) {
-            case 0:
-                gl.e3(new ju1(yc2Var, rectF, (byte) 1), 400L);
+            case 1:
+                this.c = iu1Var;
+                super("progress", (byte) 0);
+                break;
+            case 2:
+                this.c = iu1Var;
+                super("alpha", (byte) 0);
                 break;
             default:
-                if (yc2Var.getScrimBlockBounds() == rectF) {
-                    yc2Var.setScrimBlockBounds(null);
+                this.c = iu1Var;
+                break;
+        }
+    }
+
+    @Override // eo
+    public final void b(Object obj, float f) {
+        byte b = this.b;
+        iu1 iu1Var = this.c;
+        switch (b) {
+            case 0:
+                ((p87) obj).e = f;
+                View view = iu1Var.c.R.fragmentView;
+                if (view != null) {
+                    view.invalidate();
                     break;
                 }
                 break;
+            case 1:
+                ((p87) obj).g = f;
+                View view2 = iu1Var.c.R.fragmentView;
+                if (view2 != null) {
+                    view2.invalidate();
+                    break;
+                }
+                break;
+            default:
+                ((p87) obj).f = f;
+                View view3 = iu1Var.c.R.fragmentView;
+                if (view3 != null) {
+                    view3.invalidate();
+                    break;
+                }
+                break;
+        }
+    }
+
+    @Override // android.util.Property
+    public final Object get(Object obj) {
+        switch (this.b) {
+            case 0:
+                return Float.valueOf(((p87) obj).e);
+            case 1:
+                return Float.valueOf(((p87) obj).g);
+            default:
+                return Float.valueOf(((p87) obj).f);
         }
     }
 }

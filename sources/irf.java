@@ -1,42 +1,33 @@
 // default package
 
-import android.os.IBinder;
-import android.os.IInterface;
-
-/* compiled from: r8-map-id-f62e236920763c998eb624a0ee24bec0d616b5d14d253ce5ce80e1d3a8d76c43 */
+/* compiled from: r8-map-id-a1fbd2bd6d1f506293aad2a8b3024b9d8b92e90e827b38a0958e3a1a37fff2c9 */
 /* loaded from: classes.dex */
-public final class irf extends s25 {
-    @Override // sg0
-    public final /* synthetic */ IInterface b(IBinder iBinder) {
-        if (iBinder == null) {
-            return null;
+public final class irf implements lrf {
+    public final lrf[] a;
+
+    public irf(lrf... lrfVarArr) {
+        this.a = lrfVarArr;
+    }
+
+    @Override // lrf
+    public final asf zzb(Class cls) {
+        for (int i = 0; i < 2; i++) {
+            lrf lrfVar = this.a[i];
+            if (lrfVar.zzc(cls)) {
+                return lrfVar.zzb(cls);
+            }
         }
-        IInterface queryLocalInterface = iBinder.queryLocalInterface("com.google.android.gms.auth.api.phone.internal.ISmsRetrieverApiService");
-        return queryLocalInterface instanceof vme ? (vme) queryLocalInterface : new vme(iBinder);
+        rkc.e("No factory is available for message type: ".concat(cls.getName()));
+        return null;
     }
 
-    @Override // sg0
-    public final ga4[] f() {
-        return sod.b;
-    }
-
-    @Override // sg0
-    public final int i() {
-        return 12451000;
-    }
-
-    @Override // sg0
-    public final String l() {
-        return "com.google.android.gms.auth.api.phone.internal.ISmsRetrieverApiService";
-    }
-
-    @Override // sg0
-    public final String n() {
-        return "com.google.android.gms.auth.api.phone.service.SmsRetrieverApiService.START";
-    }
-
-    @Override // sg0
-    public final boolean x() {
-        return true;
+    @Override // lrf
+    public final boolean zzc(Class cls) {
+        for (int i = 0; i < 2; i++) {
+            if (this.a[i].zzc(cls)) {
+                return true;
+            }
+        }
+        return false;
     }
 }

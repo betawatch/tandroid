@@ -1,91 +1,74 @@
 // default package
 
-import android.os.Build;
+import java.util.ArrayList;
 
-/* compiled from: r8-map-id-f62e236920763c998eb624a0ee24bec0d616b5d14d253ce5ce80e1d3a8d76c43 */
+/* compiled from: r8-map-id-a1fbd2bd6d1f506293aad2a8b3024b9d8b92e90e827b38a0958e3a1a37fff2c9 */
 /* loaded from: classes.dex */
-public final class ab0 {
-    public final int a;
-    public final int b;
-    public final long c;
-    public final long d;
-    public final boolean e;
-    public final int f;
+public final class ab0 extends fi6 {
+    public final long a;
+    public final long b;
+    public final w80 c;
+    public final Integer d;
+    public final String e;
+    public final ArrayList f;
 
-    public ab0(int i, int i2, int i3, long j, long j2, boolean z) {
-        String str = Build.MODEL;
-        String str2 = Build.MANUFACTURER;
-        String str3 = Build.PRODUCT;
-        this.a = i;
-        if (str == null) {
-            u5d.j("Null model");
-            throw null;
-        }
-        this.b = i2;
-        this.c = j;
-        this.d = j2;
-        this.e = z;
-        this.f = i3;
-        if (str2 == null) {
-            u5d.j("Null manufacturer");
-            throw null;
-        }
-        if (str3 != null) {
-            return;
-        }
-        u5d.j("Null modelClass");
-        throw null;
+    public ab0(long j, long j2, w80 w80Var, Integer num, String str, ArrayList arrayList) {
+        y39 y39Var = y39.a;
+        this.a = j;
+        this.b = j2;
+        this.c = w80Var;
+        this.d = num;
+        this.e = str;
+        this.f = arrayList;
     }
 
     public final boolean equals(Object obj) {
         if (obj == this) {
             return true;
         }
-        if (!(obj instanceof ab0)) {
+        if (!(obj instanceof fi6)) {
             return false;
         }
-        ab0 ab0Var = (ab0) obj;
-        if (this.a != ab0Var.a) {
+        ab0 ab0Var = (ab0) ((fi6) obj);
+        if (this.a != ab0Var.a || this.b != ab0Var.b || !this.c.equals(ab0Var.c)) {
             return false;
         }
-        String str = Build.MODEL;
-        if (!str.equals(str) || this.b != ab0Var.b || this.c != ab0Var.c || this.d != ab0Var.d || this.e != ab0Var.e || this.f != ab0Var.f) {
+        Integer num = ab0Var.d;
+        Integer num2 = this.d;
+        if (num2 == null) {
+            if (num != null) {
+                return false;
+            }
+        } else if (!num2.equals(num)) {
             return false;
         }
-        String str2 = Build.MANUFACTURER;
-        if (!str2.equals(str2)) {
+        String str = ab0Var.e;
+        String str2 = this.e;
+        if (str2 == null) {
+            if (str != null) {
+                return false;
+            }
+        } else if (!str2.equals(str)) {
             return false;
         }
-        String str3 = Build.PRODUCT;
-        return str3.equals(str3);
+        if (!this.f.equals(ab0Var.f)) {
+            return false;
+        }
+        Object obj2 = y39.a;
+        return obj2.equals(obj2);
     }
 
     public final int hashCode() {
-        int hashCode = (((((this.a ^ 1000003) * 1000003) ^ Build.MODEL.hashCode()) * 1000003) ^ this.b) * 1000003;
-        long j = this.c;
-        int i = (hashCode ^ ((int) ((j >>> 32) ^ j))) * 1000003;
-        long j2 = this.d;
-        return ((((((((i ^ ((int) ((j2 >>> 32) ^ j2))) * 1000003) ^ (this.e ? 1231 : 1237)) * 1000003) ^ this.f) * 1000003) ^ Build.MANUFACTURER.hashCode()) * 1000003) ^ Build.PRODUCT.hashCode();
+        long j = this.a;
+        long j2 = this.b;
+        int hashCode = (((((((int) ((j >>> 32) ^ j)) ^ 1000003) * 1000003) ^ ((int) ((j2 >>> 32) ^ j2))) * 1000003) ^ this.c.hashCode()) * 1000003;
+        Integer num = this.d;
+        int hashCode2 = (hashCode ^ (num == null ? 0 : num.hashCode())) * 1000003;
+        String str = this.e;
+        return ((((hashCode2 ^ (str != null ? str.hashCode() : 0)) * 1000003) ^ this.f.hashCode()) * 1000003) ^ y39.a.hashCode();
     }
 
     public final String toString() {
-        StringBuilder sb = new StringBuilder("DeviceData{arch=");
-        sb.append(this.a);
-        sb.append(", model=");
-        sb.append(Build.MODEL);
-        sb.append(", availableProcessors=");
-        sb.append(this.b);
-        sb.append(", totalRam=");
-        sb.append(this.c);
-        sb.append(", diskSpace=");
-        sb.append(this.d);
-        sb.append(", isEmulator=");
-        sb.append(this.e);
-        sb.append(", state=");
-        sb.append(this.f);
-        sb.append(", manufacturer=");
-        sb.append(Build.MANUFACTURER);
-        sb.append(", modelClass=");
-        return m00.k(sb, Build.PRODUCT, "}");
+        return "LogRequest{requestTimeMs=" + this.a + ", requestUptimeMs=" + this.b + ", clientInfo=" + this.c + ", logSource=" + this.d + ", logSourceName=" + this.e + ", logEvents=" + this.f + ", qosTier=" + y39.a + "}";
     }
 }

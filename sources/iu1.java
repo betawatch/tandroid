@@ -1,49 +1,111 @@
 // default package
 
-import org.telegram.ui.Components.UndoView;
+import android.animation.AnimatorSet;
+import android.animation.ObjectAnimator;
+import android.graphics.RectF;
+import android.util.Property;
+import android.view.View;
+import android.view.ViewTreeObserver;
+import android.view.animation.DecelerateInterpolator;
+import org.telegram.messenger.ImageReceiver;
+import org.telegram.messenger.MediaController;
+import org.telegram.ui.Components.r;
 
-/* compiled from: r8-map-id-f62e236920763c998eb624a0ee24bec0d616b5d14d253ce5ce80e1d3a8d76c43 */
+/* compiled from: r8-map-id-a1fbd2bd6d1f506293aad2a8b3024b9d8b92e90e827b38a0958e3a1a37fff2c9 */
 /* loaded from: classes2.dex */
-public final /* synthetic */ class iu1 implements Runnable {
+public final class iu1 implements ViewTreeObserver.OnPreDrawListener {
     public final /* synthetic */ byte a;
-    public final /* synthetic */ yu1 b;
-    public final /* synthetic */ z77 c;
+    public final /* synthetic */ ld2 b;
+    public final /* synthetic */ ku1 c;
 
-    public /* synthetic */ iu1(yu1 yu1Var, z77 z77Var, byte b) {
+    public /* synthetic */ iu1(ku1 ku1Var, ld2 ld2Var, byte b) {
         this.a = b;
-        this.b = yu1Var;
-        this.c = z77Var;
+        this.c = ku1Var;
+        this.b = ld2Var;
     }
 
-    @Override // java.lang.Runnable
-    public final void run() {
+    @Override // android.view.ViewTreeObserver.OnPreDrawListener
+    public final boolean onPreDraw() {
         byte b = this.a;
-        z77 z77Var = this.c;
-        yu1 yu1Var = this.b;
+        ld2 ld2Var = this.b;
+        ku1 ku1Var = this.c;
         switch (b) {
             case 0:
-                ov1 ov1Var = yu1Var.a;
-                ov1Var.i6();
-                UndoView undoView = ov1Var.N3;
-                if (undoView != null) {
-                    undoView.k(0L, (ov1Var.a0.getVisibility() != 0 || ov1Var.T.getVisibility() == 0) ? 17 : 16, z77Var.C0(), null, null, new iu1(yu1Var, z77Var, (byte) 2));
-                    break;
+                MediaController.y().q0(false);
+                ld2Var.getViewTreeObserver().removeOnPreDrawListener(this);
+                ImageReceiver photoImage = ld2Var.getPhotoImage();
+                float f = photoImage.N0;
+                bw1 bw1Var = ku1Var.R;
+                RectF cameraRect = bw1Var.q3.getCameraRect();
+                float width = f / cameraRect.width();
+                ld2Var.getTransitionParams().y0 = true;
+                ld2Var.setAlpha(0.0f);
+                ld2Var.setTimeAlpha(0.0f);
+                int[] iArr = {(int) ((photoImage.L0 - ld2Var.getAnimationOffsetX()) + r12), (int) (((photoImage.M0 + ld2Var.getPaddingTop()) - ld2Var.getTranslationY()) + r12)};
+                ld2Var.getLocationOnScreen(iArr);
+                float f2 = iArr[0];
+                float f3 = iArr[1];
+                uu5 cameraContainer = bw1Var.q3.getCameraContainer();
+                cameraContainer.getLocationOnScreen(new int[2]);
+                cameraContainer.setPivotX(cameraRect.left - r12[0]);
+                cameraContainer.setPivotY(cameraRect.top - r12[1]);
+                AnimatorSet animatorSet = new AnimatorSet();
+                cameraContainer.setImageReceiver(photoImage);
+                AnimatorSet animatorSet2 = new AnimatorSet();
+                ObjectAnimator ofFloat = ObjectAnimator.ofFloat(cameraContainer, (Property<uu5, Float>) View.SCALE_X, width);
+                ObjectAnimator ofFloat2 = ObjectAnimator.ofFloat(cameraContainer, (Property<uu5, Float>) View.SCALE_Y, width);
+                ObjectAnimator ofFloat3 = ObjectAnimator.ofFloat(cameraContainer, (Property<uu5, Float>) View.TRANSLATION_Y, iArr[1] - cameraRect.top);
+                View buttonsLayout = bw1Var.q3.getButtonsLayout();
+                Property property = View.ALPHA;
+                animatorSet.playTogether(ofFloat, ofFloat2, ofFloat3, ObjectAnimator.ofFloat(buttonsLayout, (Property<View, Float>) property, 0.0f), ObjectAnimator.ofInt(bw1Var.q3.getPaint(), fo.b, 0), ObjectAnimator.ofFloat(bw1Var.q3.getMuteImageView(), (Property<View, Float>) property, 0.0f));
+                animatorSet.setInterpolator(j63.h);
+                ObjectAnimator ofFloat4 = ObjectAnimator.ofFloat(cameraContainer, (Property<uu5, Float>) View.TRANSLATION_X, iArr[0] - cameraRect.left);
+                ofFloat4.setInterpolator(j63.f);
+                animatorSet2.playTogether(ofFloat4, animatorSet);
+                animatorSet2.setDuration(300L);
+                r rVar = bw1Var.q3;
+                if (rVar != null) {
+                    rVar.setIsMessageTransition(true);
                 }
-                break;
-            case 1:
-                ov1 ov1Var2 = yu1Var.a;
-                ov1Var2.pc = z77Var.e1();
-                ov1Var2.qc = 0;
+                animatorSet2.addListener(new v5(this, cameraContainer, (byte) 8));
+                animatorSet2.start();
                 break;
             default:
-                ov1 ov1Var3 = yu1Var.a;
-                if (ov1Var3.r5()) {
-                    mca b2 = mca.b(z77Var.C0(), ov1Var3.l6, ov1Var3.F5, ov1Var3.m4, null, false, null, null, null, true, 0, 0, null, false);
-                    b2.K = ov1Var3.X6();
-                    ov1Var3.getSendMessagesHelper().q0(b2);
+                bw1 bw1Var2 = ku1Var.R;
+                ld2Var.getViewTreeObserver().removeOnPreDrawListener(this);
+                p87 p87Var = ld2Var.getMessageObject().N1;
+                if (p87Var != null) {
+                    bw1Var2.F6.add(ld2Var);
+                    ImageReceiver photoImage2 = ld2Var.getPhotoImage();
+                    float f4 = p87Var.h ? 1.0f : p87Var.c / photoImage2.N0;
+                    int[] iArr2 = new int[2];
+                    ld2Var.getTransitionParams().y0 = true;
+                    ld2Var.getLocationInWindow(iArr2);
+                    iArr2[1] = (int) (iArr2[1] - ld2Var.getTranslationY());
+                    if (bw1Var2.a0.a1()) {
+                        iArr2[1] = ol.M(48.0f) + iArr2[1];
+                    }
+                    AnimatorSet animatorSet3 = new AnimatorSet();
+                    cn cnVar = new cn("p1", (byte) 8);
+                    ju1 ju1Var = new ju1(this, (byte) 0);
+                    AnimatorSet animatorSet4 = new AnimatorSet();
+                    animatorSet4.playTogether(ObjectAnimator.ofFloat(p87Var, cnVar, f4, 1.0f), ObjectAnimator.ofFloat(p87Var, new ju1(this, (byte) 1), 0.0f, 1.0f));
+                    animatorSet3.playTogether(ObjectAnimator.ofFloat(p87Var, ju1Var, p87Var.a, iArr2[0] + (p87Var.h ? 0.0f : photoImage2.r())), animatorSet4);
+                    animatorSet3.setInterpolator(j63.h);
+                    animatorSet3.setDuration(460L);
+                    animatorSet3.addListener(new z81((Object) this, (byte) 10));
+                    animatorSet3.start();
+                    ju1 ju1Var2 = new ju1(this, (byte) 2);
+                    AnimatorSet animatorSet5 = new AnimatorSet();
+                    animatorSet5.playTogether(ObjectAnimator.ofFloat(p87Var, ju1Var2, 0.0f, 1.0f));
+                    animatorSet5.setDuration(100L);
+                    animatorSet5.setStartDelay(150L);
+                    animatorSet5.setInterpolator(new DecelerateInterpolator());
+                    animatorSet5.start();
                     break;
                 }
                 break;
         }
+        return true;
     }
 }

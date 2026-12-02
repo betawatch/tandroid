@@ -1,128 +1,109 @@
 // default package
 
 import android.content.Context;
-import android.os.Build;
-import android.util.Log;
-import com.google.android.gms.tasks.TaskCompletionSource;
-import com.google.firebase.messaging.FirebaseMessaging;
-import java.io.IOException;
-import java.util.ArrayDeque;
-import java.util.concurrent.ScheduledThreadPoolExecutor;
-import java.util.concurrent.TimeUnit;
+import android.view.View;
+import android.view.ViewGroup;
+import android.widget.TextView;
+import java.util.ArrayList;
+import org.telegram.messenger.beta.R;
+import org.telegram.tgnet.TLRPC;
 
-/* compiled from: r8-map-id-f62e236920763c998eb624a0ee24bec0d616b5d14d253ce5ce80e1d3a8d76c43 */
-/* loaded from: classes.dex */
-public final class v5c {
-    public final Context a;
-    public final fj7 b;
-    public final is9 c;
-    public final ScheduledThreadPoolExecutor e;
-    public final t5c g;
-    public final os d = new os(0);
-    public boolean f = false;
+/* compiled from: r8-map-id-a1fbd2bd6d1f506293aad2a8b3024b9d8b92e90e827b38a0958e3a1a37fff2c9 */
+/* loaded from: classes2.dex */
+public final class v5c extends la {
+    public final /* synthetic */ x5c d;
 
-    public v5c(fj7 fj7Var, t5c t5cVar, is9 is9Var, Context context, ScheduledThreadPoolExecutor scheduledThreadPoolExecutor) {
-        this.b = fj7Var;
-        this.g = t5cVar;
-        this.c = is9Var;
-        this.a = context;
-        this.e = scheduledThreadPoolExecutor;
+    public v5c(x5c x5cVar) {
+        this.d = x5cVar;
     }
 
-    public static boolean a() {
-        if (Log.isLoggable("FirebaseMessaging", 3)) {
-            return true;
-        }
-        return Build.VERSION.SDK_INT == 23 && Log.isLoggable("FirebaseMessaging", 3);
+    @Override // lc9
+    public final boolean D(pd9 pd9Var) {
+        int i = pd9Var.f;
+        return i == 1 || i == 2 || i == 4;
     }
 
-    public final void b(f3c f3cVar) {
-        synchronized (this.d) {
-            String str = f3cVar.c;
-            if (this.d.containsKey(str)) {
-                ArrayDeque arrayDeque = (ArrayDeque) this.d.get(str);
-                TaskCompletionSource taskCompletionSource = (TaskCompletionSource) arrayDeque.poll();
-                if (taskCompletionSource != null) {
-                    taskCompletionSource.setResult(null);
-                }
-                if (arrayDeque.isEmpty()) {
-                    this.d.remove(str);
-                }
+    @Override // sc9
+    public final int b() {
+        return this.d.d.size();
+    }
+
+    @Override // sc9
+    public final int d(int i) {
+        return ((w5c) this.d.d.get(i)).a;
+    }
+
+    @Override // sc9
+    public final void t(pd9 pd9Var, int i) {
+        String M0;
+        x5c x5cVar = this.d;
+        ArrayList arrayList = x5cVar.d;
+        if (((w5c) arrayList.get(i)).a == 2) {
+            x3c x3cVar = (x3c) pd9Var.a;
+            long j = x5cVar.c;
+            TLRPC.TL_forumTopic tL_forumTopic = ((w5c) arrayList.get(i)).c;
+            af0 af0Var = x3cVar.b;
+            kr4.q(af0Var, tL_forumTopic, false, false, null);
+            if (af0Var != null && af0Var.getImageReceiver() != null && (af0Var.getImageReceiver().t() instanceof jr4)) {
+                ((jr4) af0Var.getImageReceiver().t()).a(xtb.w0(null, xtb.c9, false));
             }
-        }
-    }
-
-    public final synchronized void c(boolean z) {
-        this.f = z;
-    }
-
-    /* JADX WARN: Removed duplicated region for block: B:22:0x00ce A[Catch: IOException -> 0x00ec, TRY_LEAVE, TryCatch #1 {IOException -> 0x00ec, blocks: (B:8:0x0026, B:12:0x0036, B:14:0x003e, B:16:0x006c, B:20:0x00c8, B:22:0x00ce, B:25:0x007f, B:27:0x0087, B:29:0x00b5), top: B:7:0x0026 }] */
-    /* JADX WARN: Removed duplicated region for block: B:24:0x00e2 A[SYNTHETIC] */
-    /*
-        Code decompiled incorrectly, please refer to instructions dump.
-    */
-    public final boolean d() {
-        f3c a;
-        while (true) {
-            synchronized (this) {
-                a = this.g.a();
-                if (a == null) {
-                    break;
-                }
+            x3cVar.c.setText(tL_forumTopic.title);
+            TextView textView = x3cVar.d;
+            zg7 s1 = zg7.s1(ygc.t0);
+            long j2 = tL_forumTopic.id;
+            if (s1.getMessagesController().p2(j, j2, null)) {
+                int i2 = s1.X3.getInt("notifyuntil_" + fu7.p(j, j2, false), 0);
+                M0 = i2 >= s1.getConnectionsManager().getCurrentTime() ? pf6.a0("NotificationsMutedForHint", null, 2131747614, pf6.c0(i2)) : pf6.M0(2131747615, null);
+            } else {
+                M0 = pf6.M0(2131747570, null);
             }
-            is9 is9Var = this.c;
-            try {
-                String str = a.b;
-                String str2 = a.a;
-                int hashCode = str.hashCode();
-                if (hashCode != 83) {
-                    if (hashCode == 85 && str.equals("U")) {
-                        qk4 qk4Var = (qk4) ((rk4) is9Var.b);
-                        String str3 = ((ja0) is9.d(qk4Var.f())).a;
-                        ((FirebaseMessaging) is9Var.d).a();
-                        is9Var.v(str2, str3, (String) is9.d(qk4Var.e()), "unsubscribe");
-                        if (a()) {
-                            Log.d("FirebaseMessaging", "Unsubscribe from topic: " + str2 + " succeeded.");
-                        }
-                    }
-                    if (!a()) {
-                        Log.d("FirebaseMessaging", "Unknown topic operation" + a + ".");
-                    }
-                } else {
-                    if (str.equals("S")) {
-                        qk4 qk4Var2 = (qk4) ((rk4) is9Var.b);
-                        String str4 = ((ja0) is9.d(qk4Var2.f())).a;
-                        ((FirebaseMessaging) is9Var.d).a();
-                        is9Var.v(str2, str4, (String) is9.d(qk4Var2.e()), "subscribe");
-                        if (a()) {
-                            Log.d("FirebaseMessaging", "Subscribe to topic: " + str2 + " succeeded.");
-                        }
-                    }
-                    if (!a()) {
-                    }
-                }
-                this.g.c(a);
-                b(a);
-            } catch (IOException e) {
-                if (!"SERVICE_NOT_AVAILABLE".equals(e.getMessage()) && !"INTERNAL_SERVER_ERROR".equals(e.getMessage())) {
-                    if (e.getMessage() != null) {
-                        throw e;
-                    }
-                    Log.e("FirebaseMessaging", "Topic operation failed without exception message. Will retry Topic operation.");
-                    return false;
-                }
-                Log.e("FirebaseMessaging", "Topic operation failed: " + e.getMessage() + ". Will retry Topic operation.");
-                return false;
-            }
+            textView.setText(M0);
+            x3cVar.a = i == arrayList.size() - 1 || ((w5c) arrayList.get(i + 1)).a == 2;
         }
-        if (a()) {
-            Log.d("FirebaseMessaging", "topic sync succeeded");
-        }
-        return true;
     }
 
-    public final void e(long j) {
-        this.e.schedule(new x5c(this, this.a, this.b, Math.min(Math.max(30L, j << 1), 28800L)), j, TimeUnit.SECONDS);
-        c(true);
+    @Override // sc9
+    public final pd9 x(ViewGroup viewGroup, int i) {
+        View view;
+        View view2 = null;
+        if (i == 1) {
+            qqb qqbVar = new qqb(viewGroup.getContext());
+            qqbVar.o(R.drawable.msg_contact_add, pf6.M0(2131747637, null), true);
+            qqbVar.g(xtb.v6, xtb.u6);
+            vub.h(xtb.d6, null, qqbVar);
+            view = qqbVar;
+        } else if (i == 2) {
+            Context context = viewGroup.getContext();
+            x3c x3cVar = new x3c(context);
+            af0 af0Var = new af0(context);
+            x3cVar.b = af0Var;
+            x3cVar.addView(af0Var, tye.d(30, 30.0f, 16, 20.0f, 0.0f, 0.0f, 0.0f));
+            TextView textView = new TextView(context);
+            x3cVar.c = textView;
+            jg4.w(textView, xtb.G6, null, 1, 16.0f);
+            textView.setMaxLines(1);
+            x3cVar.addView(textView, tye.d(-1, -2.0f, 0, 72.0f, 8.0f, 12.0f, 0.0f));
+            TextView textView2 = new TextView(context);
+            x3cVar.d = textView2;
+            vub.X(textView2, xtb.y6, null);
+            textView2.setTextSize(1, 14.0f);
+            x3cVar.addView(textView2, tye.d(-1, -2.0f, 0, 72.0f, 32.0f, 12.0f, 0.0f));
+            vub.h(xtb.d6, null, x3cVar);
+            view = x3cVar;
+        } else {
+            if (i != 3) {
+                if (i == 4) {
+                    qqb qqbVar2 = new qqb(viewGroup.getContext());
+                    qqbVar2.k(pf6.M0(2131747629, null), false);
+                    qqbVar2.g(-1, xtb.p7);
+                    vub.h(xtb.d6, null, qqbVar2);
+                    view = qqbVar2;
+                }
+                return ny6.h(view2, view2, -1, -2);
+            }
+            view = new fia(viewGroup.getContext(), (dn9) null);
+        }
+        view2 = view;
+        return ny6.h(view2, view2, -1, -2);
     }
 }

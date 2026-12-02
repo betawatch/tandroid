@@ -1,48 +1,41 @@
 // default package
 
-/* compiled from: r8-map-id-f62e236920763c998eb624a0ee24bec0d616b5d14d253ce5ce80e1d3a8d76c43 */
+import org.telegram.tgnet.TLRPC;
+
+/* compiled from: r8-map-id-a1fbd2bd6d1f506293aad2a8b3024b9d8b92e90e827b38a0958e3a1a37fff2c9 */
 /* loaded from: classes.dex */
 public final /* synthetic */ class jt6 implements Runnable {
-    public final /* synthetic */ nv6 a;
-    public final /* synthetic */ long b;
-    public final /* synthetic */ boolean c;
-    public final /* synthetic */ int d;
-    public final /* synthetic */ byte e;
-    public final /* synthetic */ int f;
-    public final /* synthetic */ long h;
-    public final /* synthetic */ int n;
+    public final /* synthetic */ byte a;
+    public final /* synthetic */ hw6 b;
+    public final /* synthetic */ TLRPC.Document c;
 
-    /* JADX WARN: Multi-variable type inference failed */
-    public /* synthetic */ jt6(nv6 nv6Var, long j, boolean z, int i, int i2, int i3, long j2, int i4) {
-        this.a = nv6Var;
-        this.b = j;
-        this.c = z;
-        this.d = i;
-        this.e = i2;
-        this.f = i3;
-        this.h = j2;
-        this.n = i4;
+    public /* synthetic */ jt6(hw6 hw6Var, TLRPC.Document document, byte b) {
+        this.a = b;
+        this.b = hw6Var;
+        this.c = document;
     }
 
     @Override // java.lang.Runnable
     public final void run() {
-        long j = this.b;
-        boolean B = bh3.B(j);
-        boolean z = this.c;
-        int i = this.d;
-        byte b = this.e;
-        boolean z2 = z && (i == -1 || (i == 0 && b == 2)) && !B;
-        nv6 nv6Var = this.a;
-        long j2 = this.h;
-        if (z2 || (this.f == 1 && !B)) {
-            nv6Var.f0(b, this.n, j, j2, false);
+        byte b = this.a;
+        TLRPC.Document document = this.c;
+        hw6 hw6Var = this.b;
+        switch (b) {
+            case 0:
+                try {
+                    hw6Var.getMessagesStorage().b.executeFast("DELETE FROM web_recent_v3 WHERE id = '" + document.id + "' AND type = 2").stepThis().dispose();
+                    break;
+                } catch (Exception e) {
+                    ve4.g(e, true);
+                }
+            default:
+                try {
+                    hw6Var.getMessagesStorage().b.executeFast("DELETE FROM web_recent_v3 WHERE id = '" + document.id + "' AND type = 2").stepThis().dispose();
+                    break;
+                } catch (Exception e2) {
+                    ve4.g(e2, true);
+                    return;
+                }
         }
-        if (z2) {
-            return;
-        }
-        if (!z) {
-            nv6Var.L1(b, i, j, j2);
-        }
-        nv6Var.getNotificationCenter().k(or7.W, Long.valueOf(j), Long.valueOf(j2), Integer.valueOf((z && i == -1) ? 0 : i), Boolean.valueOf(z), Integer.valueOf(b));
     }
 }

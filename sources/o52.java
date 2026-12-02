@@ -1,50 +1,70 @@
 // default package
 
-import android.graphics.SurfaceTexture;
-import android.view.TextureView;
+import android.text.Editable;
+import android.text.TextUtils;
+import android.text.TextWatcher;
+import android.widget.TextView;
 
-/* compiled from: r8-map-id-f62e236920763c998eb624a0ee24bec0d616b5d14d253ce5ce80e1d3a8d76c43 */
+/* compiled from: r8-map-id-a1fbd2bd6d1f506293aad2a8b3024b9d8b92e90e827b38a0958e3a1a37fff2c9 */
 /* loaded from: classes2.dex */
-public final class o52 implements TextureView.SurfaceTextureListener {
-    public final TextureView.SurfaceTextureListener a;
-    public final /* synthetic */ p52 b;
+public final class o52 implements TextWatcher {
+    public final /* synthetic */ byte a = 0;
+    public boolean b;
+    public final /* synthetic */ TextView c;
 
-    public o52(p52 p52Var, TextureView.SurfaceTextureListener surfaceTextureListener) {
-        this.b = p52Var;
-        this.a = surfaceTextureListener;
+    public o52(n52 n52Var, TextView textView) {
+        this.c = textView;
+        this.b = TextUtils.isEmpty(n52Var.getText());
     }
 
-    @Override // android.view.TextureView.SurfaceTextureListener
-    public final void onSurfaceTextureAvailable(SurfaceTexture surfaceTexture, int i, int i2) {
-        TextureView.SurfaceTextureListener surfaceTextureListener = this.a;
-        if (surfaceTextureListener != null) {
-            surfaceTextureListener.onSurfaceTextureAvailable(surfaceTexture, i, i2);
+    @Override // android.text.TextWatcher
+    public final void afterTextChanged(Editable editable) {
+        byte b = this.a;
+        TextView textView = this.c;
+        switch (b) {
+            case 0:
+                boolean isEmpty = TextUtils.isEmpty(editable);
+                if (isEmpty != this.b) {
+                    this.b = isEmpty;
+                    textView.setText(pf6.M0(isEmpty ? 2131746035 : 2131754479, null));
+                    break;
+                }
+                break;
+            default:
+                boolean isEmpty2 = TextUtils.isEmpty(editable);
+                if (isEmpty2 != this.b) {
+                    this.b = isEmpty2;
+                    textView.setText(pf6.M0(isEmpty2 ? 2131746035 : 2131754479, null));
+                    break;
+                }
+                break;
         }
     }
 
-    @Override // android.view.TextureView.SurfaceTextureListener
-    public final boolean onSurfaceTextureDestroyed(SurfaceTexture surfaceTexture) {
-        TextureView.SurfaceTextureListener surfaceTextureListener = this.a;
-        return surfaceTextureListener == null || surfaceTextureListener.onSurfaceTextureDestroyed(surfaceTexture);
+    @Override // android.text.TextWatcher
+    public final void beforeTextChanged(CharSequence charSequence, int i, int i2, int i3) {
+        byte b = this.a;
     }
 
-    @Override // android.view.TextureView.SurfaceTextureListener
-    public final void onSurfaceTextureSizeChanged(SurfaceTexture surfaceTexture, int i, int i2) {
-        TextureView.SurfaceTextureListener surfaceTextureListener = this.a;
-        if (surfaceTextureListener != null) {
-            surfaceTextureListener.onSurfaceTextureSizeChanged(surfaceTexture, i, i2);
-        }
+    @Override // android.text.TextWatcher
+    public final void onTextChanged(CharSequence charSequence, int i, int i2, int i3) {
+        byte b = this.a;
     }
 
-    @Override // android.view.TextureView.SurfaceTextureListener
-    public final void onSurfaceTextureUpdated(SurfaceTexture surfaceTexture) {
-        TextureView.SurfaceTextureListener surfaceTextureListener = this.a;
-        if (surfaceTextureListener != null) {
-            surfaceTextureListener.onSurfaceTextureUpdated(surfaceTexture);
-        }
-        p52 p52Var = this.b;
-        if (p52Var.S && j15.f().a) {
-            p52Var.d.e.g();
-        }
+    public o52(n52 n52Var, TextView textView, byte b) {
+        this.c = textView;
+        this.b = TextUtils.isEmpty(n52Var.getText());
+    }
+
+    private final void a(int i, int i2, int i3, CharSequence charSequence) {
+    }
+
+    private final void b(int i, int i2, int i3, CharSequence charSequence) {
+    }
+
+    private final void c(int i, int i2, int i3, CharSequence charSequence) {
+    }
+
+    private final void d(int i, int i2, int i3, CharSequence charSequence) {
     }
 }

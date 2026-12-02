@@ -1,159 +1,112 @@
 // default package
 
 import j$.util.DesugarCollections;
-import java.util.ArrayList;
-import java.util.List;
+import java.util.Iterator;
+import java.util.LinkedHashMap;
+import java.util.Map;
+import org.telegram.tgnet.TLObject;
 
-/* compiled from: r8-map-id-f62e236920763c998eb624a0ee24bec0d616b5d14d253ce5ce80e1d3a8d76c43 */
+/* compiled from: r8-map-id-a1fbd2bd6d1f506293aad2a8b3024b9d8b92e90e827b38a0958e3a1a37fff2c9 */
 /* loaded from: classes.dex */
-public final class hm4 implements u53 {
-    public final ArrayList a;
+public final class hm4 {
+    public static final hm4 a = new hm4();
+    public static final Map b = DesugarCollections.synchronizedMap(new LinkedHashMap());
 
-    public hm4(byte b) {
-        switch (b) {
-            case 1:
-                this.a = new ArrayList();
-                break;
-            case 2:
-                this.a = new ArrayList();
-                break;
-            default:
-                this.a = new ArrayList();
-                break;
+    public static fm4 a(vfa vfaVar) {
+        Map map = b;
+        map.getClass();
+        Object obj = map.get(vfaVar);
+        if (obj != null) {
+            return (fm4) obj;
         }
+        el4.g(vfaVar, ". Dependencies should be added at class load time.", "Cannot get dependency ");
+        return null;
     }
 
-    @Override // u53
-    public final long a(long j) {
-        ArrayList arrayList = this.a;
-        if (arrayList.isEmpty()) {
-            return Long.MIN_VALUE;
-        }
-        if (j < ((v53) arrayList.get(0)).b) {
-            return ((v53) arrayList.get(0)).b;
-        }
-        for (int i = 1; i < arrayList.size(); i++) {
-            long j2 = ((v53) arrayList.get(i)).b;
-            if (j < j2) {
-                long j3 = ((v53) arrayList.get(i - 1)).d;
-                return (j3 == -9223372036854775807L || j3 <= j || j3 >= j2) ? j2 : j3;
-            }
-        }
-        long j4 = ((v53) awe.b(arrayList)).d;
-        if (j4 == -9223372036854775807L || j >= j4) {
-            return Long.MIN_VALUE;
-        }
-        return j4;
-    }
-
-    /* JADX WARN: Removed duplicated region for block: B:13:0x002d  */
-    @Override // u53
+    /* JADX WARN: Removed duplicated region for block: B:12:0x009e  */
+    /* JADX WARN: Removed duplicated region for block: B:15:0x005b  */
+    /* JADX WARN: Removed duplicated region for block: B:20:0x00ab A[RETURN] */
+    /* JADX WARN: Removed duplicated region for block: B:21:0x00a3  */
+    /* JADX WARN: Removed duplicated region for block: B:25:0x0036  */
+    /* JADX WARN: Removed duplicated region for block: B:8:0x0020  */
+    /* JADX WARN: Unsupported multi-entry loop pattern (BACK_EDGE: B:19:0x0092 -> B:10:0x0093). Please report as a decompilation issue!!! */
     /*
         Code decompiled incorrectly, please refer to instructions dump.
     */
-    public final boolean b(v53 v53Var, long j) {
-        boolean z;
-        int size;
-        long j2 = v53Var.b;
-        y1f.f(j2 != -9223372036854775807L);
-        if (j2 <= j) {
-            long j3 = v53Var.d;
-            if (j3 == -9223372036854775807L || j < j3) {
-                z = true;
-                ArrayList arrayList = this.a;
-                for (size = arrayList.size() - 1; size >= 0; size--) {
-                    if (j2 >= ((v53) arrayList.get(size)).b) {
-                        arrayList.add(size + 1, v53Var);
-                        return z;
+    public final Object b(wy2 wy2Var) {
+        gm4 gm4Var;
+        int i;
+        Iterator it;
+        LinkedHashMap linkedHashMap;
+        if (wy2Var instanceof gm4) {
+            gm4Var = (gm4) wy2Var;
+            int i2 = gm4Var.n;
+            if ((i2 & TLObject.FLAG_31) != 0) {
+                gm4Var.n = i2 - TLObject.FLAG_31;
+                Object obj = gm4Var.f;
+                i = gm4Var.n;
+                wy2 wy2Var2 = null;
+                byte b2 = 1;
+                if (i != 0) {
+                    k4f.b(obj);
+                    Map map = b;
+                    map.getClass();
+                    LinkedHashMap linkedHashMap2 = new LinkedHashMap(uo6.b(map.size()));
+                    it = map.entrySet().iterator();
+                    linkedHashMap = linkedHashMap2;
+                    if (it.hasNext()) {
                     }
-                    if (((v53) arrayList.get(size)).b <= j) {
-                        z = false;
+                } else {
+                    if (i != 1) {
+                        knb.g("call to 'resume' before 'invoke' with coroutine");
+                        return null;
+                    }
+                    Object key = gm4Var.e;
+                    linkedHashMap = gm4Var.d;
+                    vfa vfaVar = gm4Var.c;
+                    it = gm4Var.b;
+                    LinkedHashMap linkedHashMap3 = gm4Var.a;
+                    k4f.b(obj);
+                    vfaVar.getClass();
+                    q03 q03Var = a(vfaVar).b;
+                    if (q03Var == null) {
+                        linkedHashMap.put(key, q03Var);
+                        linkedHashMap = linkedHashMap3;
+                        if (it.hasNext()) {
+                            return linkedHashMap;
+                        }
+                        Map.Entry entry = (Map.Entry) it.next();
+                        key = entry.getKey();
+                        vfaVar = (vfa) entry.getKey();
+                        wr2 wr2Var = new wr2((fm4) entry.getValue(), (byte) 1);
+                        gm4Var.a = linkedHashMap;
+                        gm4Var.b = it;
+                        gm4Var.c = vfaVar;
+                        gm4Var.d = linkedHashMap;
+                        gm4Var.e = key;
+                        gm4Var.n = 1;
+                        Object c = k1e.c(x44.a, new v93(wr2Var, wy2Var2, b2), gm4Var);
+                        sz2 sz2Var = sz2.a;
+                        if (c == sz2Var) {
+                            return sz2Var;
+                        }
+                        linkedHashMap3 = linkedHashMap;
+                        vfaVar.getClass();
+                        q03 q03Var2 = a(vfaVar).b;
+                        if (q03Var2 == null) {
+                            el4.g(vfaVar, " has not been registered.", "Subscriber ");
+                            return null;
+                        }
                     }
                 }
-                arrayList.add(0, v53Var);
-                return z;
             }
         }
-        z = false;
-        ArrayList arrayList2 = this.a;
-        while (size >= 0) {
+        gm4Var = new gm4(this, wy2Var);
+        Object obj2 = gm4Var.f;
+        i = gm4Var.n;
+        wy2 wy2Var22 = null;
+        byte b22 = 1;
+        if (i != 0) {
         }
-        arrayList2.add(0, v53Var);
-        return z;
-    }
-
-    @Override // u53
-    public final or5 c(long j) {
-        int f = f(j);
-        if (f == 0) {
-            mr5 mr5Var = or5.b;
-            return de9.e;
-        }
-        v53 v53Var = (v53) this.a.get(f - 1);
-        long j2 = v53Var.d;
-        if (j2 == -9223372036854775807L || j < j2) {
-            return v53Var.a;
-        }
-        mr5 mr5Var2 = or5.b;
-        return de9.e;
-    }
-
-    @Override // u53
-    public final void clear() {
-        this.a.clear();
-    }
-
-    @Override // u53
-    public final long d(long j) {
-        ArrayList arrayList = this.a;
-        if (arrayList.isEmpty() || j < ((v53) arrayList.get(0)).b) {
-            return -9223372036854775807L;
-        }
-        for (int i = 1; i < arrayList.size(); i++) {
-            long j2 = ((v53) arrayList.get(i)).b;
-            if (j == j2) {
-                return j2;
-            }
-            if (j < j2) {
-                v53 v53Var = (v53) arrayList.get(i - 1);
-                long j3 = v53Var.d;
-                return (j3 == -9223372036854775807L || j3 > j) ? v53Var.b : j3;
-            }
-        }
-        v53 v53Var2 = (v53) awe.b(arrayList);
-        long j4 = v53Var2.d;
-        return (j4 == -9223372036854775807L || j < j4) ? v53Var2.b : j4;
-    }
-
-    @Override // u53
-    public final void e(long j) {
-        int f = f(j);
-        if (f == 0) {
-            return;
-        }
-        ArrayList arrayList = this.a;
-        long j2 = ((v53) arrayList.get(f - 1)).d;
-        if (j2 == -9223372036854775807L || j2 >= j) {
-            f--;
-        }
-        arrayList.subList(0, f).clear();
-    }
-
-    public final int f(long j) {
-        int i = 0;
-        while (true) {
-            ArrayList arrayList = this.a;
-            if (i >= arrayList.size()) {
-                return arrayList.size();
-            }
-            if (j < ((v53) arrayList.get(i)).b) {
-                return i;
-            }
-            i++;
-        }
-    }
-
-    public final synchronized List g() {
-        return DesugarCollections.unmodifiableList(new ArrayList(this.a));
     }
 }

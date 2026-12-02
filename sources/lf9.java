@@ -1,241 +1,104 @@
 // default package
 
-import j$.util.Objects;
+import java.io.BufferedReader;
+import java.io.InputStream;
+import java.io.InputStreamReader;
+import java.net.URLConnection;
+import java.util.Map;
+import javax.net.ssl.HttpsURLConnection;
+import org.json.JSONObject;
 
-/* compiled from: r8-map-id-f62e236920763c998eb624a0ee24bec0d616b5d14d253ce5ce80e1d3a8d76c43 */
+/* compiled from: r8-map-id-a1fbd2bd6d1f506293aad2a8b3024b9d8b92e90e827b38a0958e3a1a37fff2c9 */
 /* loaded from: classes.dex */
-public final class lf9 {
-    public final fh0 a;
-    public final int b;
-    public final fh0 c;
-    public byte d = 0;
-    public boolean e = false;
-    public boolean f = false;
+public final class lf9 extends ulb implements av4 {
+    public byte a;
+    public final /* synthetic */ mf9 b;
+    public final /* synthetic */ Map c;
+    public final /* synthetic */ jj1 d;
+    public final /* synthetic */ u93 e;
 
-    public lf9(fh0 fh0Var, fh0 fh0Var2, int i) {
-        this.a = fh0Var;
-        this.b = i;
-        this.c = fh0Var2;
+    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
+    public lf9(mf9 mf9Var, Map map, jj1 jj1Var, u93 u93Var, wy2 wy2Var) {
+        super(2, wy2Var);
+        this.b = mf9Var;
+        this.c = map;
+        this.d = jj1Var;
+        this.e = u93Var;
     }
 
-    public static void b(fh0 fh0Var) {
-        byte b = fh0Var.n;
-        if (b == 2) {
-            y1f.p(b == 2);
-            fh0Var.n = (byte) 1;
-            fh0Var.x();
-        }
+    @Override // ng0
+    public final wy2 create(Object obj, wy2 wy2Var) {
+        return new lf9(this.b, this.c, this.d, this.e, wy2Var);
     }
 
-    public static boolean k(fh0 fh0Var) {
-        return fh0Var.n != 0;
+    @Override // av4
+    public final Object invoke(Object obj, Object obj2) {
+        return ((lf9) create((rz2) obj, (wy2) obj2)).invokeSuspend(gfc.a);
     }
 
-    public static void o(fh0 fh0Var, long j) {
-        fh0Var.E = true;
-        if (fh0Var instanceof brb) {
-            brb brbVar = (brb) fh0Var;
-            y1f.p(brbVar.E);
-            brbVar.c0 = j;
-        }
-    }
-
-    public final void a(fh0 fh0Var, ld3 ld3Var) {
-        y1f.p(this.a == fh0Var || this.c == fh0Var);
-        if (k(fh0Var)) {
-            if (fh0Var == ((fh0) ld3Var.e)) {
-                ld3Var.f = null;
-                ld3Var.e = null;
-                ld3Var.a = true;
+    @Override // ng0
+    public final Object invokeSuspend(Object obj) {
+        byte b = this.a;
+        gfc gfcVar = gfc.a;
+        u93 u93Var = this.e;
+        sz2 sz2Var = sz2.a;
+        try {
+        } catch (Exception e) {
+            String message = e.getMessage();
+            if (message == null) {
+                message = e.toString();
             }
-            b(fh0Var);
-            y1f.p(fh0Var.n == 1);
-            fh0Var.c.g();
-            fh0Var.n = (byte) 0;
-            fh0Var.r = null;
-            fh0Var.s = null;
-            fh0Var.E = false;
-            fh0Var.q();
-            fh0Var.H = null;
-            fh0Var.I = -9223372036854775807L;
-        }
-    }
-
-    public final int c() {
-        boolean k = k(this.a);
-        fh0 fh0Var = this.c;
-        return (k ? 1 : 0) + ((fh0Var == null || !k(fh0Var)) ? 0 : 1);
-    }
-
-    public final fh0 d(cx6 cx6Var) {
-        ux9 ux9Var;
-        if (cx6Var == null || (ux9Var = cx6Var.c[this.b]) == null) {
-            return null;
-        }
-        fh0 fh0Var = this.a;
-        if (fh0Var.r == ux9Var) {
-            return fh0Var;
-        }
-        fh0 fh0Var2 = this.c;
-        if (fh0Var2 == null || fh0Var2.r != ux9Var) {
-            return null;
-        }
-        return fh0Var2;
-    }
-
-    public final boolean e(cx6 cx6Var, fh0 fh0Var) {
-        if (fh0Var == null) {
-            return true;
-        }
-        ux9[] ux9VarArr = cx6Var.c;
-        int i = this.b;
-        ux9 ux9Var = ux9VarArr[i];
-        ux9 ux9Var2 = fh0Var.r;
-        if (ux9Var2 == null) {
-            return true;
-        }
-        if (ux9Var2 == ux9Var) {
-            if (ux9Var == null || fh0Var.m()) {
-                return true;
-            }
-            cx6 cx6Var2 = cx6Var.m;
-            if (cx6Var.g.f && cx6Var2 != null && cx6Var2.e && ((fh0Var instanceof brb) || (fh0Var instanceof lj7) || fh0Var.y >= cx6Var2.e())) {
-                return true;
+            this.a = (byte) 3;
+            u93Var.invoke(message, this);
+            if (gfcVar == sz2Var) {
             }
         }
-        do {
-            cx6Var = cx6Var.m;
-            if (cx6Var == null) {
-                return false;
+        if (b == 0) {
+            k4f.b(obj);
+            URLConnection openConnection = this.b.a().openConnection();
+            openConnection.getClass();
+            HttpsURLConnection httpsURLConnection = (HttpsURLConnection) openConnection;
+            httpsURLConnection.setRequestMethod("GET");
+            httpsURLConnection.setRequestProperty("Accept", "application/json");
+            for (Map.Entry entry : this.c.entrySet()) {
+                httpsURLConnection.setRequestProperty((String) entry.getKey(), (String) entry.getValue());
             }
-        } while (!Objects.equals(cx6Var.c[i], fh0Var.r));
-        return true;
-    }
-
-    public final boolean f() {
-        fh0 fh0Var = this.a;
-        boolean n = k(fh0Var) ? fh0Var.n() : true;
-        fh0 fh0Var2 = this.c;
-        return (fh0Var2 == null || fh0Var2.n == 0) ? n : n & fh0Var2.n();
-    }
-
-    public final boolean g() {
-        byte b = this.d;
-        return b == 2 || b == 5 || b == 3 || b == 4;
-    }
-
-    public final boolean h(cx6 cx6Var) {
-        byte b = this.d;
-        boolean z = (b == 2 || b == 5) && d(cx6Var) == this.a;
-        byte b2 = this.d;
-        return z || ((b2 == 3 || b2 == 4) && d(cx6Var) == this.c);
-    }
-
-    public final boolean i(cx6 cx6Var) {
-        return d(cx6Var) != null;
-    }
-
-    public final boolean j() {
-        byte b = this.d;
-        if (b == 0 || b == 2 || b == 5) {
-            return k(this.a);
-        }
-        fh0 fh0Var = this.c;
-        fh0Var.getClass();
-        return fh0Var.n != 0;
-    }
-
-    public final void l(boolean z) {
-        if (z) {
-            if (this.e) {
-                fh0 fh0Var = this.a;
-                y1f.p(fh0Var.n == 0);
-                fh0Var.c.g();
-                fh0Var.v();
-                this.e = false;
-                return;
-            }
-            return;
-        }
-        if (this.f) {
-            fh0 fh0Var2 = this.c;
-            fh0Var2.getClass();
-            y1f.p(fh0Var2.n == 0);
-            fh0Var2.c.g();
-            fh0Var2.v();
-            this.f = false;
-        }
-    }
-
-    /* JADX WARN: Multi-variable type inference failed */
-    public final int m(fh0 fh0Var, cx6 cx6Var, i7c i7cVar, ld3 ld3Var) {
-        fh0 fh0Var2;
-        byte b;
-        byte b2;
-        ux9[] ux9VarArr = cx6Var.c;
-        if (fh0Var == null || fh0Var.n == 0 || (fh0Var == (fh0Var2 = this.a) && ((b2 = this.d) == 2 || b2 == 5))) {
-            return 1;
-        }
-        if (fh0Var == this.c && ((b = this.d) == 3 || b == 4)) {
-            return 1;
-        }
-        ux9 ux9Var = fh0Var.r;
-        int i = this.b;
-        Object[] objArr = ux9Var != ux9VarArr[i];
-        boolean q = i7cVar.q(i);
-        if (!q || objArr != false) {
-            if (!fh0Var.E) {
-                k84 k84Var = ((k84[]) i7cVar.d)[i];
-                int length = k84Var != null ? k84Var.length() : 0;
-                jq4[] jq4VarArr = new jq4[length];
-                for (int i2 = 0; i2 < length; i2++) {
-                    k84Var.getClass();
-                    jq4VarArr[i2] = k84Var.i(i2);
+            int responseCode = httpsURLConnection.getResponseCode();
+            if (responseCode == 200) {
+                InputStream inputStream = httpsURLConnection.getInputStream();
+                BufferedReader bufferedReader = new BufferedReader(new InputStreamReader(inputStream));
+                StringBuilder sb = new StringBuilder();
+                while (true) {
+                    String readLine = bufferedReader.readLine();
+                    if (readLine == null) {
+                        break;
+                    }
+                    sb.append(readLine);
                 }
-                ux9 ux9Var2 = ux9VarArr[i];
-                ux9Var2.getClass();
-                fh0Var.C(jq4VarArr, ux9Var2, cx6Var.e(), cx6Var.p, cx6Var.g.a);
-                return 3;
+                bufferedReader.close();
+                inputStream.close();
+                JSONObject jSONObject = new JSONObject(sb.toString());
+                jj1 jj1Var = this.d;
+                this.a = (byte) 1;
+                if (jj1Var.invoke(jSONObject, this) == sz2Var) {
+                    return sz2Var;
+                }
+            } else {
+                this.a = (byte) 2;
+                u93Var.invoke("Bad response code: " + responseCode, this);
+                if (gfcVar == sz2Var) {
+                    return sz2Var;
+                }
             }
-            if (!fh0Var.n()) {
-                return 0;
+        } else if (b == 1 || b == 2) {
+            k4f.b(obj);
+        } else {
+            if (b != 3) {
+                knb.g("call to 'resume' before 'invoke' with coroutine");
+                return null;
             }
-            a(fh0Var, ld3Var);
-            if (!q || g()) {
-                l(fh0Var == fh0Var2);
-                return 1;
-            }
+            k4f.b(obj);
         }
-        return 1;
-    }
-
-    public final void n() {
-        if (!k(this.a)) {
-            l(true);
-        }
-        fh0 fh0Var = this.c;
-        if (fh0Var == null || fh0Var.n != 0) {
-            return;
-        }
-        l(false);
-    }
-
-    public final void p() {
-        byte b;
-        fh0 fh0Var = this.a;
-        byte b2 = fh0Var.n;
-        if (b2 == 1 && this.d != 5) {
-            y1f.p(b2 == 1);
-            fh0Var.n = (byte) 2;
-            fh0Var.w();
-            return;
-        }
-        fh0 fh0Var2 = this.c;
-        if (fh0Var2 == null || (b = fh0Var2.n) != 1 || this.d == 4) {
-            return;
-        }
-        y1f.p(b == 1);
-        fh0Var2.n = (byte) 2;
-        fh0Var2.w();
+        return gfcVar;
     }
 }

@@ -1,98 +1,68 @@
 // default package
 
-import org.telegram.tgnet.RequestDelegate;
+import android.content.Context;
+import java.util.ArrayList;
 import org.telegram.tgnet.TLObject;
 import org.telegram.tgnet.TLRPC;
+import org.telegram.ui.ActionBar.e;
 
-/* compiled from: r8-map-id-f62e236920763c998eb624a0ee24bec0d616b5d14d253ce5ce80e1d3a8d76c43 */
-/* loaded from: classes.dex */
-public final /* synthetic */ class sv2 implements RequestDelegate {
-    public final /* synthetic */ byte a;
-    public final /* synthetic */ pw2 b;
+/* compiled from: r8-map-id-a1fbd2bd6d1f506293aad2a8b3024b9d8b92e90e827b38a0958e3a1a37fff2c9 */
+/* loaded from: classes2.dex */
+public final /* synthetic */ class sv2 implements Runnable {
+    public final /* synthetic */ byte a = 1;
+    public final /* synthetic */ byte b;
+    public final /* synthetic */ Object c;
+    public final /* synthetic */ Object d;
+    public final /* synthetic */ Object e;
+    public final /* synthetic */ Object f;
+    public final /* synthetic */ Object h;
 
-    public /* synthetic */ sv2(pw2 pw2Var, byte b) {
-        this.a = b;
-        this.b = pw2Var;
+    /* JADX WARN: Multi-variable type inference failed */
+    public /* synthetic */ sv2(yv2 yv2Var, TLRPC.FileLocation fileLocation, TLRPC.InputFile inputFile, TLObject tLObject, TLRPC.FileLocation fileLocation2, int i) {
+        this.c = yv2Var;
+        this.d = fileLocation;
+        this.f = inputFile;
+        this.h = tLObject;
+        this.e = fileLocation2;
+        this.b = i;
     }
 
-    @Override // org.telegram.tgnet.RequestDelegate
-    public final void run(final TLObject tLObject, final TLRPC.TL_error tL_error) {
+    @Override // java.lang.Runnable
+    public final void run() {
         byte b = this.a;
-        final byte b2 = 1;
-        final pw2 pw2Var = this.b;
+        Object obj = this.h;
+        Object obj2 = this.f;
+        Object obj3 = this.e;
+        Object obj4 = this.d;
+        Object obj5 = this.c;
         switch (b) {
             case 0:
-                gl.d3(new Runnable() { // from class: vv2
-                    @Override // java.lang.Runnable
-                    public final void run() {
-                        byte b3 = b2;
-                        TLObject tLObject2 = tLObject;
-                        TLRPC.TL_error tL_error2 = tL_error;
-                        pw2 pw2Var2 = pw2Var;
-                        switch (b3) {
-                            case 0:
-                                if (tL_error2 == null) {
-                                    pw2Var2.I = ((TLRPC.TL_accountDaysTTL) tLObject2).days;
-                                    pw2Var2.H = (byte) 2;
-                                } else {
-                                    pw2Var2.H = (byte) 0;
-                                }
-                                pw2Var2.getNotificationCenter().k(48, new Object[0]);
-                                break;
-                            default:
-                                if (tL_error2 == null) {
-                                    pw2Var2.Y = (TLRPC.GlobalPrivacySettings) tLObject2;
-                                    pw2Var2.G = (byte) 2;
-                                } else {
-                                    pw2Var2.G = (byte) 0;
-                                }
-                                pw2Var2.getNotificationCenter().k(48, new Object[0]);
-                                break;
-                        }
-                    }
-                });
-                break;
-            case 1:
-                if (tLObject != null) {
-                    TLRPC.TL_help_inviteText tL_help_inviteText = (TLRPC.TL_help_inviteText) tLObject;
-                    if (tL_help_inviteText.message.length() != 0) {
-                        gl.d3(new yf2(pw2Var, tL_help_inviteText, b2));
-                        break;
-                    }
-                }
+                ((yv2) obj5).g0((TLRPC.FileLocation) obj4, (TLRPC.InputFile) obj2, (TLObject) obj, (TLRPC.FileLocation) obj3, this.b);
                 break;
             default:
-                final byte b3 = 0;
-                gl.d3(new Runnable() { // from class: vv2
-                    @Override // java.lang.Runnable
-                    public final void run() {
-                        byte b32 = b3;
-                        TLObject tLObject2 = tLObject;
-                        TLRPC.TL_error tL_error2 = tL_error;
-                        pw2 pw2Var2 = pw2Var;
-                        switch (b32) {
-                            case 0:
-                                if (tL_error2 == null) {
-                                    pw2Var2.I = ((TLRPC.TL_accountDaysTTL) tLObject2).days;
-                                    pw2Var2.H = (byte) 2;
-                                } else {
-                                    pw2Var2.H = (byte) 0;
-                                }
-                                pw2Var2.getNotificationCenter().k(48, new Object[0]);
-                                break;
-                            default:
-                                if (tL_error2 == null) {
-                                    pw2Var2.Y = (TLRPC.GlobalPrivacySettings) tLObject2;
-                                    pw2Var2.G = (byte) 2;
-                                } else {
-                                    pw2Var2.G = (byte) 0;
-                                }
-                                pw2Var2.getNotificationCenter().k(48, new Object[0]);
-                                break;
-                        }
+                hw6 hw6Var = (hw6) obj5;
+                boolean[] zArr = (boolean[]) obj4;
+                ArrayList arrayList = (ArrayList) obj3;
+                Context context = (Context) obj2;
+                e eVar = (e) obj;
+                if (!zArr[0]) {
+                    zArr[0] = true;
+                    for (int i = 0; i < arrayList.size(); i++) {
+                        hw6Var.k2(context, 0, eVar, null, true, (TLObject) arrayList.get(i), ((TLRPC.TL_messages_stickerSet) arrayList.get(i)).set, null, this.b, false);
                     }
-                });
+                    break;
+                }
                 break;
         }
+    }
+
+    /* JADX WARN: Multi-variable type inference failed */
+    public /* synthetic */ sv2(hw6 hw6Var, boolean[] zArr, ArrayList arrayList, Context context, e eVar, int i) {
+        this.c = hw6Var;
+        this.d = zArr;
+        this.e = arrayList;
+        this.f = context;
+        this.h = eVar;
+        this.b = i;
     }
 }

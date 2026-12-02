@@ -1,13 +1,39 @@
 // default package
 
-/* compiled from: r8-map-id-f62e236920763c998eb624a0ee24bec0d616b5d14d253ce5ce80e1d3a8d76c43 */
+import java.util.Map;
+
+/* compiled from: r8-map-id-a1fbd2bd6d1f506293aad2a8b3024b9d8b92e90e827b38a0958e3a1a37fff2c9 */
 /* loaded from: classes.dex */
 public final class h74 {
-    public final byte[] a;
-    public final String b;
+    public final String a;
+    public final long b;
+    public final Map c;
 
-    public h74(String str, byte[] bArr) {
-        this.a = bArr;
-        this.b = str;
+    public h74(String str, long j, Map map) {
+        map.getClass();
+        this.a = str;
+        this.b = j;
+        this.c = map;
+    }
+
+    public final boolean equals(Object obj) {
+        if (this == obj) {
+            return true;
+        }
+        if (!(obj instanceof h74)) {
+            return false;
+        }
+        h74 h74Var = (h74) obj;
+        return this.a.equals(h74Var.a) && this.b == h74Var.b && pv5.a(this.c, h74Var.c);
+    }
+
+    public final int hashCode() {
+        int hashCode = this.a.hashCode() * 31;
+        long j = this.b;
+        return this.c.hashCode() + ((hashCode + ((int) (j ^ (j >>> 32)))) * 31);
+    }
+
+    public final String toString() {
+        return "EventMetadata(sessionId=" + this.a + ", timestamp=" + this.b + ", additionalCustomKeys=" + this.c + ')';
     }
 }

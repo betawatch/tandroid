@@ -1,31 +1,35 @@
 // default package
 
-/* compiled from: r8-map-id-f62e236920763c998eb624a0ee24bec0d616b5d14d253ce5ce80e1d3a8d76c43 */
-/* loaded from: classes.dex */
-public final class ai2 extends ky5 implements zh2 {
-    public final ci2 e;
+/* compiled from: r8-map-id-a1fbd2bd6d1f506293aad2a8b3024b9d8b92e90e827b38a0958e3a1a37fff2c9 */
+/* loaded from: classes2.dex */
+public final class ai2 extends sj2 {
+    public final /* synthetic */ byte i = 1;
 
-    public ai2(ci2 ci2Var) {
-        this.e = ci2Var;
+    public /* synthetic */ ai2(float f, float f2, int i) {
+        super(f, f2, i);
     }
 
-    @Override // zh2
-    public final boolean a(Throwable th) {
-        return j().m(th);
+    @Override // sj2, android.graphics.drawable.Drawable
+    public final int getIntrinsicHeight() {
+        switch (this.i) {
+            case 0:
+                return (int) ((this.b * 2.0f) + this.a);
+            default:
+                return ol.M(26.0f);
+        }
     }
 
-    @Override // zh2
-    public final gy5 getParent() {
-        return j();
+    @Override // sj2, android.graphics.drawable.Drawable
+    public final int getIntrinsicWidth() {
+        switch (this.i) {
+            case 0:
+                return (int) ((this.b * 2.0f) + this.a);
+            default:
+                return ol.M(26.0f);
+        }
     }
 
-    @Override // ky5
-    public final boolean k() {
-        return true;
-    }
-
-    @Override // ky5
-    public final void l(Throwable th) {
-        ((uy5) this.e).i(j());
+    public /* synthetic */ ai2(int i) {
+        super(i);
     }
 }

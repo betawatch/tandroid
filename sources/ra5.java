@@ -1,16 +1,39 @@
 // default package
 
-import android.view.MotionEvent;
-import android.widget.FrameLayout;
+import org.telegram.tgnet.ConnectionsManager;
 
-/* compiled from: r8-map-id-f62e236920763c998eb624a0ee24bec0d616b5d14d253ce5ce80e1d3a8d76c43 */
+/* compiled from: r8-map-id-a1fbd2bd6d1f506293aad2a8b3024b9d8b92e90e827b38a0958e3a1a37fff2c9 */
 /* loaded from: classes2.dex */
-public final class ra5 extends FrameLayout {
-    @Override // android.view.ViewGroup, android.view.View
-    public final boolean dispatchTouchEvent(MotionEvent motionEvent) {
-        if (getAlpha() <= 0.95f) {
-            return false;
+public final class ra5 implements Runnable {
+    public final /* synthetic */ ed5 a;
+
+    public ra5(ed5 ed5Var) {
+        this.a = ed5Var;
+    }
+
+    @Override // java.lang.Runnable
+    public final void run() {
+        ed5 ed5Var = this.a;
+        ura uraVar = ed5Var.J1;
+        lc5 lc5Var = ed5Var.K1;
+        if (lc5Var == null || ed5Var.I) {
+            return;
         }
-        return super.dispatchTouchEvent(motionEvent);
+        le2 le2Var = ed5Var.P2;
+        int i = le2Var != null ? le2Var.b.schedule_date : ed5Var.Y3;
+        if (i != 0) {
+            int currentTime = i - ConnectionsManager.getInstance(ed5Var.j1.a).getCurrentTime();
+            if (currentTime >= 86400) {
+                lc5Var.l(pf6.G(Math.round(currentTime / 86400.0f), "Days", new Object[0]), false);
+            } else {
+                lc5Var.l(ol.k0(Math.abs(currentTime)), false);
+                if (currentTime < 0 && uraVar.getTag() == null) {
+                    uraVar.setTag(1);
+                    uraVar.l(pf6.M0(2131743079, null), false);
+                }
+            }
+            ed5Var.L1.l(pf6.W(3, i, true), false);
+            ol.e3(ed5Var.k4, 1000L);
+        }
     }
 }

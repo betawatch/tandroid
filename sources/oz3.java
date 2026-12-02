@@ -1,29 +1,17 @@
 // default package
 
-import android.view.View;
-import java.util.regex.Pattern;
+import android.text.Editable;
 
-/* compiled from: r8-map-id-f62e236920763c998eb624a0ee24bec0d616b5d14d253ce5ce80e1d3a8d76c43 */
-/* loaded from: classes2.dex */
-public final class oz3 extends ldc {
-    public final /* synthetic */ pz3 e;
+/* compiled from: r8-map-id-a1fbd2bd6d1f506293aad2a8b3024b9d8b92e90e827b38a0958e3a1a37fff2c9 */
+/* loaded from: classes.dex */
+public final class oz3 extends Editable.Factory {
+    public static final Object a = new Object();
+    public static volatile oz3 b;
+    public static Class c;
 
-    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
-    public oz3(pz3 pz3Var, String str) {
-        super(str, (wrb) null);
-        this.e = pz3Var;
-    }
-
-    @Override // ldc, android.text.style.URLSpan, android.text.style.ClickableSpan
-    public final void onClick(View view) {
-        pz3 pz3Var = this.e;
-        tz3 tz3Var = pz3Var.y;
-        Pattern pattern = tz3.L1;
-        fg7 s1 = fg7.s1(tz3Var.a);
-        String url = getURL();
-        tz3 tz3Var2 = pz3Var.y;
-        s1.H3(url, tz3Var2.i1, 1, null);
-        tz3Var2.B0();
-        tz3Var2.dismiss();
+    @Override // android.text.Editable.Factory
+    public final Editable newEditable(CharSequence charSequence) {
+        Class cls = c;
+        return cls != null ? new cua(cls, charSequence) : super.newEditable(charSequence);
     }
 }

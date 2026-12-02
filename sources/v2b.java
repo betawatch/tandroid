@@ -1,54 +1,42 @@
 // default package
 
-import android.content.Context;
-import org.telegram.ui.ActionBar.e;
+import j$.util.Objects;
+import org.telegram.tgnet.TLRPC;
 
-/* compiled from: r8-map-id-f62e236920763c998eb624a0ee24bec0d616b5d14d253ce5ce80e1d3a8d76c43 */
+/* compiled from: r8-map-id-a1fbd2bd6d1f506293aad2a8b3024b9d8b92e90e827b38a0958e3a1a37fff2c9 */
 /* loaded from: classes2.dex */
-public final /* synthetic */ class v2b implements Runnable {
-    public final /* synthetic */ byte a;
-    public final /* synthetic */ yx0[] b;
-    public final /* synthetic */ Context c;
+public final class v2b {
+    public final long a;
+    public final int b;
 
-    public /* synthetic */ v2b(Context context, yx0[] yx0VarArr) {
-        this.a = (byte) 0;
-        this.c = context;
-        this.b = yx0VarArr;
+    public v2b(long j, int i) {
+        this.a = j;
+        this.b = i;
     }
 
-    @Override // java.lang.Runnable
-    public final void run() {
-        yx0 yx0Var;
-        e eVar;
-        byte b = this.a;
-        Context context = this.c;
-        yx0[] yx0VarArr = this.b;
-        switch (b) {
-            case 0:
-                vva vvaVar = new vva(context);
-                if (!gl.P1() && !gl.t1(yx0VarArr[0].f1) && (yx0Var = yx0VarArr[0]) != null && (eVar = yx0Var.f1) != null) {
-                    vvaVar.U(eVar);
-                }
-                vvaVar.show();
-                break;
-            case 1:
-                yx0VarArr[0].dismiss();
-                y01.u(context, ue6.M0(2131751992, null));
-                break;
-            case 2:
-                yx0VarArr[0].dismiss();
-                y01.w(context, ue6.M0(2131751987, null), false);
-                break;
-            default:
-                yx0VarArr[0].dismiss();
-                y01.u(context, ue6.M0(2131751984, null));
-                break;
+    public static v2b a(int i, long j) {
+        return new v2b(j, i);
+    }
+
+    public static v2b b(t87 t87Var) {
+        if (t87Var == null) {
+            return null;
         }
+        TLRPC.Message message = t87Var.k;
+        return (message == null || !(message.isThreadMessage || t87Var.k3()) || t87Var.k.fwd_from == null) ? new v2b(t87.B0(t87Var.k), t87Var.e1()) : new v2b(t87Var.Z0(), t87Var.k.fwd_from.saved_from_msg_id);
     }
 
-    public /* synthetic */ v2b(yx0[] yx0VarArr, Context context, byte b) {
-        this.a = b;
-        this.b = yx0VarArr;
-        this.c = context;
+    public final boolean equals(Object obj) {
+        if (obj instanceof v2b) {
+            v2b v2bVar = (v2b) obj;
+            if (v2bVar.a == this.a && v2bVar.b == this.b) {
+                return true;
+            }
+        }
+        return false;
+    }
+
+    public final int hashCode() {
+        return Objects.hash(Long.valueOf(this.a), Integer.valueOf(this.b));
     }
 }

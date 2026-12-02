@@ -1,45 +1,104 @@
 // default package
 
-import android.os.Bundle;
+import android.content.Context;
+import android.graphics.Canvas;
+import android.graphics.drawable.Drawable;
+import android.text.TextUtils;
+import android.view.View;
+import android.widget.FrameLayout;
+import android.widget.ImageView;
+import android.widget.LinearLayout;
+import android.widget.TextView;
+import java.util.HashSet;
+import org.telegram.messenger.beta.R;
+import org.telegram.tgnet.TLObject;
+import org.telegram.tgnet.TLRPC;
 
-/* compiled from: r8-map-id-f62e236920763c998eb624a0ee24bec0d616b5d14d253ce5ce80e1d3a8d76c43 */
-/* loaded from: classes3.dex */
-public final /* synthetic */ class qp2 implements Runnable {
-    public final /* synthetic */ byte a;
-    public final /* synthetic */ aq2 b;
+/* compiled from: r8-map-id-a1fbd2bd6d1f506293aad2a8b3024b9d8b92e90e827b38a0958e3a1a37fff2c9 */
+/* loaded from: classes2.dex */
+public final class qp2 extends FrameLayout implements ptb {
+    public final stb a;
+    public final af0 b;
+    public final TextView c;
+    public final TextView d;
+    public final ImageView e;
 
-    public /* synthetic */ qp2(aq2 aq2Var, byte b) {
-        this.a = b;
-        this.b = aq2Var;
+    public qp2(Context context, stb stbVar) {
+        super(context);
+        this.a = stbVar;
+        af0 af0Var = new af0(context);
+        this.b = af0Var;
+        af0Var.setRoundRadius(ol.M(9.0f));
+        addView(af0Var, tye.d(32, 32.0f, 19, 20.0f, 0.0f, 0.0f, 0.0f));
+        LinearLayout linearLayout = new LinearLayout(context);
+        linearLayout.setOrientation(1);
+        linearLayout.setGravity(16);
+        TextView textView = new TextView(context);
+        this.c = textView;
+        textView.setTypeface(ol.o());
+        textView.setTextSize(1, 16.0f);
+        textView.setSingleLine(true);
+        TextUtils.TruncateAt truncateAt = TextUtils.TruncateAt.END;
+        textView.setEllipsize(truncateAt);
+        linearLayout.addView(textView, tye.o(-1, -2));
+        TextView textView2 = new TextView(context);
+        this.d = textView2;
+        textView2.setTextSize(1, 13.0f);
+        textView2.setSingleLine(true);
+        textView2.setEllipsize(truncateAt);
+        linearLayout.addView(textView2, tye.k(0.0f, 2.0f, 0.0f, 0.0f, -1, -2));
+        addView(linearLayout, tye.d(-1, -2.0f, 19, 67.0f, 0.0f, 48.0f, 1.0f));
+        ImageView imageView = new ImageView(context);
+        this.e = imageView;
+        imageView.setImageResource(R.drawable.msg_inputarrow);
+        imageView.setScaleType(ImageView.ScaleType.CENTER);
+        addView(imageView, tye.d(24, 24.0f, 21, 0.0f, 0.0f, 11.0f, 0.0f));
+        updateColors();
     }
 
-    @Override // java.lang.Runnable
-    public final void run() {
-        byte b = this.a;
-        aq2 aq2Var = this.b;
-        switch (b) {
-            case 0:
-                aq2Var.q1.d.f3.g1(1, aq2Var.K1.b);
-                aq2Var.h1.a(false, true);
-                aq2Var.p0 = true;
-                ps4 ps4Var = aq2Var.t1;
-                gl.u1(ps4Var.r);
-                ps4Var.r.clearFocus();
-                break;
-            case 1:
-                aq2Var.s1.d.f3.g1(1, aq2Var.K1.b);
-                aq2Var.i1.a(false, true);
-                aq2Var.p0 = true;
-                ps4 ps4Var2 = aq2Var.u1;
-                gl.u1(ps4Var2.r);
-                ps4Var2.r.clearFocus();
-                break;
-            default:
-                Bundle bundle = new Bundle();
-                bundle.putLong("community_id", aq2Var.k1);
-                aq2Var.p1.presentFragment(new ap2(bundle));
-                aq2Var.dismiss();
-                break;
+    public final void a(int i, TLRPC.Chat chat) {
+        if (chat == null) {
+            return;
         }
+        TLRPC.ChatFull N0 = zg7.s1(i).N0(chat.id);
+        setTitle(uh3.t(chat));
+        setSubtitle(pf6.G(N0 != null ? N0.linked_peers.size() : 0, "CommunityWithChats", new Object[0]));
+        this.b.g(chat, new oc0(chat));
+    }
+
+    @Override // ptb
+    public final void addColorKeys(HashSet hashSet) {
+        hashSet.add(Integer.valueOf(xtb.z6));
+        hashSet.add(Integer.valueOf(xtb.G6));
+    }
+
+    @Override // android.view.ViewGroup, android.view.View
+    public final void dispatchDraw(Canvas canvas) {
+        Drawable drawable = xtb.R0;
+        af0 af0Var = this.b;
+        ct3.a(canvas, drawable, (af0Var.getWidth() / 2.0f) + af0Var.getLeft(), (af0Var.getHeight() / 2.0f) + af0Var.getTop(), af0Var.getHeight());
+        super.dispatchDraw(canvas);
+    }
+
+    @Override // android.widget.FrameLayout, android.view.View
+    public final void onMeasure(int i, int i2) {
+        super.onMeasure(i, View.MeasureSpec.makeMeasureSpec(ol.M(60.0f), TLObject.FLAG_30));
+    }
+
+    public void setSubtitle(CharSequence charSequence) {
+        this.d.setText(charSequence);
+    }
+
+    public void setTitle(CharSequence charSequence) {
+        this.c.setText(charSequence);
+    }
+
+    @Override // ptb
+    public final void updateColors() {
+        int i = xtb.z6;
+        stb stbVar = this.a;
+        this.e.setColorFilter(xtb.v0(i, stbVar));
+        this.c.setTextColor(xtb.v0(xtb.G6, stbVar));
+        this.d.setTextColor(xtb.v0(i, stbVar));
     }
 }

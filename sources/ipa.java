@@ -1,132 +1,53 @@
 // default package
 
-import android.app.Person;
-import android.content.ComponentName;
-import android.content.Context;
-import android.content.Intent;
-import android.content.pm.ShortcutInfo;
-import android.os.Build;
-import android.os.PersistableBundle;
-import android.text.TextUtils;
-import androidx.core.graphics.drawable.IconCompat;
-import java.util.ArrayList;
-import java.util.Iterator;
-import java.util.List;
-import java.util.Set;
+import android.util.Log;
 
-/* compiled from: r8-map-id-f62e236920763c998eb624a0ee24bec0d616b5d14d253ce5ce80e1d3a8d76c43 */
+/* compiled from: r8-map-id-a1fbd2bd6d1f506293aad2a8b3024b9d8b92e90e827b38a0958e3a1a37fff2c9 */
 /* loaded from: classes.dex */
-public final class ipa {
-    public Context a;
-    public String b;
-    public Intent[] c;
-    public ComponentName d;
-    public CharSequence e;
-    public CharSequence f;
-    public CharSequence g;
-    public IconCompat h;
-    public lb8[] i;
-    public Set j;
-    public fh6 k;
-    public boolean l;
-    public int m;
-    public PersistableBundle n;
+public final class ipa extends ulb implements cv4 {
+    public boolean a;
+    public /* synthetic */ gp4 b;
+    public /* synthetic */ Throwable c;
+    public final /* synthetic */ npa d;
 
-    public static ArrayList a(Context context, List list) {
-        ArrayList arrayList = new ArrayList(list.size());
-        Iterator it = list.iterator();
-        while (it.hasNext()) {
-            arrayList.add(new hpa(context, (ShortcutInfo) it.next()).a());
-        }
-        return arrayList;
+    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
+    public ipa(npa npaVar, wy2 wy2Var) {
+        super(3, wy2Var);
+        this.d = npaVar;
     }
 
-    public final Intent b() {
-        return this.c[r1.length - 1];
+    @Override // cv4
+    public final Object a(Object obj, Object obj2, Object obj3) {
+        ipa ipaVar = new ipa(this.d, (wy2) obj3);
+        ipaVar.b = (gp4) obj;
+        ipaVar.c = (Throwable) obj2;
+        return ipaVar.invokeSuspend(gfc.a);
     }
 
-    public final ShortcutInfo c() {
-        ShortcutInfo.Builder intents = new ShortcutInfo.Builder(this.a, this.b).setShortLabel(this.e).setIntents(this.c);
-        IconCompat iconCompat = this.h;
-        if (iconCompat != null) {
-            intents.setIcon(lve.a(iconCompat, this.a));
-        }
-        if (!TextUtils.isEmpty(this.f)) {
-            intents.setLongLabel(this.f);
-        }
-        if (!TextUtils.isEmpty(this.g)) {
-            intents.setDisabledMessage(this.g);
-        }
-        ComponentName componentName = this.d;
-        if (componentName != null) {
-            intents.setActivity(componentName);
-        }
-        Set<String> set = this.j;
-        if (set != null) {
-            intents.setCategories(set);
-        }
-        intents.setRank(this.m);
-        PersistableBundle persistableBundle = this.n;
-        if (persistableBundle != null) {
-            intents.setExtras(persistableBundle);
-        }
-        int i = 0;
-        if (Build.VERSION.SDK_INT >= 29) {
-            lb8[] lb8VarArr = this.i;
-            if (lb8VarArr != null && lb8VarArr.length > 0) {
-                int length = lb8VarArr.length;
-                Person[] personArr = new Person[length];
-                while (i < length) {
-                    lb8 lb8Var = this.i[i];
-                    lb8Var.getClass();
-                    personArr[i] = fo.G(lb8Var);
-                    i++;
-                }
-                intents.setPersons(personArr);
+    @Override // ng0
+    public final Object invokeSuspend(Object obj) {
+        boolean z = this.a;
+        if (!z) {
+            k4f.b(obj);
+            gp4 gp4Var = this.b;
+            Throwable th = this.c;
+            ffa a = this.d.b.a(null);
+            bfa bfaVar = new bfa(a, null, null);
+            Log.d("FirebaseSessions", "Init session datastore failed with exception message: " + th.getMessage() + ". Emit fallback session " + a.a);
+            this.b = null;
+            this.a = true;
+            Object c = gp4Var.c(bfaVar, this);
+            sz2 sz2Var = sz2.a;
+            if (c == sz2Var) {
+                return sz2Var;
             }
-            fh6 fh6Var = this.k;
-            if (fh6Var != null) {
-                intents.setLocusId(fh6Var.b);
-            }
-            intents.setLongLived(this.l);
         } else {
-            PersistableBundle persistableBundle2 = this.n;
-            if (persistableBundle2 == null) {
-                persistableBundle2 = new PersistableBundle();
-                this.n = persistableBundle2;
+            if (!z) {
+                knb.g("call to 'resume' before 'invoke' with coroutine");
+                return null;
             }
-            lb8[] lb8VarArr2 = this.i;
-            if (lb8VarArr2 != null && lb8VarArr2.length > 0) {
-                persistableBundle2.putInt("extraPersonCount", lb8VarArr2.length);
-                while (i < this.i.length) {
-                    PersistableBundle persistableBundle3 = this.n;
-                    StringBuilder sb = new StringBuilder("extraPerson_");
-                    int i2 = i + 1;
-                    sb.append(i2);
-                    String sb2 = sb.toString();
-                    lb8 lb8Var2 = this.i[i];
-                    lb8Var2.getClass();
-                    PersistableBundle persistableBundle4 = new PersistableBundle();
-                    CharSequence charSequence = lb8Var2.a;
-                    persistableBundle4.putString("name", charSequence != null ? charSequence.toString() : null);
-                    persistableBundle4.putString("uri", lb8Var2.c);
-                    persistableBundle4.putString("key", lb8Var2.d);
-                    persistableBundle4.putBoolean("isBot", lb8Var2.e);
-                    persistableBundle4.putBoolean("isImportant", lb8Var2.f);
-                    persistableBundle3.putPersistableBundle(sb2, persistableBundle4);
-                    i = i2;
-                }
-            }
-            fh6 fh6Var2 = this.k;
-            if (fh6Var2 != null) {
-                this.n.putString("extraLocusId", fh6Var2.a);
-            }
-            this.n.putBoolean("extraLongLived", this.l);
-            intents.setExtras(this.n);
+            k4f.b(obj);
         }
-        if (Build.VERSION.SDK_INT >= 33) {
-            t4.k(intents);
-        }
-        return intents.build();
+        return gfc.a;
     }
 }

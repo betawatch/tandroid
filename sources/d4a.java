@@ -1,98 +1,85 @@
 // default package
 
-import java.math.RoundingMode;
-import java.util.ArrayList;
+import android.os.Bundle;
+import android.text.TextUtils;
+import android.view.View;
+import android.view.accessibility.AccessibilityNodeInfo;
+import java.util.HashMap;
+import java.util.WeakHashMap;
 
-/* compiled from: r8-map-id-f62e236920763c998eb624a0ee24bec0d616b5d14d253ce5ce80e1d3a8d76c43 */
-/* loaded from: classes.dex */
-public abstract class d4a extends i4a {
-    public final long d;
-    public final long e;
-    public final ArrayList f;
-    public final long g;
-    public final long h;
-    public final long i;
+/* compiled from: r8-map-id-a1fbd2bd6d1f506293aad2a8b3024b9d8b92e90e827b38a0958e3a1a37fff2c9 */
+/* loaded from: classes2.dex */
+public abstract class d4a extends View.AccessibilityDelegate {
+    public static final String c = "android.widget.SeekBar";
+    public final HashMap a = new HashMap(4);
+    public final ed b = new ed(this, 18);
 
-    public d4a(f79 f79Var, long j, long j2, long j3, long j4, ArrayList arrayList, long j5, long j6, long j7) {
-        super(f79Var, j, j2);
-        this.d = j3;
-        this.e = j4;
-        this.f = arrayList;
-        this.i = j5;
-        this.g = j6;
-        this.h = j7;
+    public boolean a() {
+        return true;
     }
 
-    public final long c(long j, long j2) {
-        long e = e(j);
-        return e != -1 ? e : (int) (g((j2 - this.h) + this.i, j) - d(j, j2));
+    public boolean b() {
+        return true;
     }
 
-    public final long d(long j, long j2) {
-        long e = e(j);
-        long j3 = this.d;
-        if (e == -1) {
-            long j4 = this.g;
-            if (j4 != -9223372036854775807L) {
-                return Math.max(j3, g((j2 - this.h) - j4, j));
-            }
+    public abstract void c(boolean z);
+
+    public CharSequence d() {
+        return null;
+    }
+
+    public void e(View view, AccessibilityNodeInfo accessibilityNodeInfo) {
+        accessibilityNodeInfo.setClassName(c);
+        CharSequence d = d();
+        if (!TextUtils.isEmpty(d)) {
+            accessibilityNodeInfo.setText(d);
         }
-        return j3;
-    }
-
-    public abstract long e(long j);
-
-    public final long f(long j, long j2) {
-        long j3 = this.b;
-        long j4 = this.d;
-        ArrayList arrayList = this.f;
-        if (arrayList != null) {
-            return (((g4a) arrayList.get((int) (j - j4))).b * 1000000) / j3;
+        if (a()) {
+            accessibilityNodeInfo.addAction(AccessibilityNodeInfo.AccessibilityAction.ACTION_SCROLL_BACKWARD);
         }
-        long e = e(j2);
-        return (e == -1 || j != (j4 + e) - 1) ? (this.e * 1000000) / j3 : j2 - h(j);
+        if (b()) {
+            accessibilityNodeInfo.addAction(AccessibilityNodeInfo.AccessibilityAction.ACTION_SCROLL_FORWARD);
+        }
     }
 
-    public final long g(long j, long j2) {
-        long e = e(j2);
-        long j3 = this.d;
-        if (e != 0) {
-            if (this.f != null) {
-                long j4 = (e + j3) - 1;
-                long j5 = j3;
-                while (j5 <= j4) {
-                    long j6 = ((j4 - j5) / 2) + j5;
-                    long h = h(j6);
-                    if (h < j) {
-                        j5 = j6 + 1;
-                    } else {
-                        if (h <= j) {
-                            return j6;
-                        }
-                        j4 = j6 - 1;
-                    }
+    public final void f(AccessibilityNodeInfo accessibilityNodeInfo) {
+        e(null, accessibilityNodeInfo);
+    }
+
+    public boolean g(View view, int i, Bundle bundle) {
+        if (i != 4096 && i != 8192) {
+            return false;
+        }
+        c(i == 8192);
+        if (view != null) {
+            WeakHashMap weakHashMap = knc.a;
+            if (view.isAttachedToWindow()) {
+                HashMap hashMap = this.a;
+                Runnable runnable = (Runnable) hashMap.get(view);
+                if (runnable == null) {
+                    runnable = new ap9(this, view, (byte) 24);
+                    hashMap.put(view, runnable);
+                    view.addOnAttachStateChangeListener(this.b);
+                } else {
+                    view.removeCallbacks(runnable);
                 }
-                return j5 == j3 ? j5 : j4;
-            }
-            long j7 = (j / ((this.e * 1000000) / this.b)) + j3;
-            if (j7 >= j3) {
-                return e == -1 ? j7 : Math.min(j7, (j3 + e) - 1);
+                view.postDelayed(runnable, 400L);
             }
         }
-        return j3;
+        return true;
     }
 
-    public final long h(long j) {
-        ArrayList arrayList = this.f;
-        long j2 = j - this.d;
-        long j3 = arrayList != null ? ((g4a) arrayList.get((int) j2)).a - this.c : j2 * this.e;
-        String str = mhc.a;
-        return mhc.b0(j3, 1000000L, this.b, RoundingMode.DOWN);
+    @Override // android.view.View.AccessibilityDelegate
+    public final void onInitializeAccessibilityNodeInfo(View view, AccessibilityNodeInfo accessibilityNodeInfo) {
+        super.onInitializeAccessibilityNodeInfo(view, accessibilityNodeInfo);
+        e(view, accessibilityNodeInfo);
     }
 
-    public abstract f79 i(ng9 ng9Var, long j);
-
-    public boolean j() {
-        return this.f != null;
+    @Override // android.view.View.AccessibilityDelegate
+    public final boolean performAccessibilityAction(View view, int i, Bundle bundle) {
+        if (super.performAccessibilityAction(view, i, bundle)) {
+            return true;
+        }
+        return g(view, i, bundle);
     }
 }

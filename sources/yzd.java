@@ -1,62 +1,67 @@
 // default package
 
-import android.util.LongSparseArray;
+import android.content.Context;
+import android.net.ConnectivityManager;
+import android.net.LinkProperties;
+import android.net.Network;
+import j$.util.DesugarCollections;
 import java.util.ArrayList;
-import org.telegram.messenger.Utilities;
+import java.util.HashMap;
+import java.util.HashSet;
+import java.util.Iterator;
+import java.util.List;
+import java.util.Map;
+import java.util.Set;
 
-/* compiled from: r8-map-id-f62e236920763c998eb624a0ee24bec0d616b5d14d253ce5ce80e1d3a8d76c43 */
-/* loaded from: classes3.dex */
-public abstract class yzd {
-    public static boolean a;
-    public static boolean b;
-    public static ArrayList c;
-    public static LongSparseArray d;
-    public static ArrayList e;
+/* compiled from: r8-map-id-a1fbd2bd6d1f506293aad2a8b3024b9d8b92e90e827b38a0958e3a1a37fff2c9 */
+/* loaded from: classes.dex */
+public final class yzd {
+    public static final ji6 j = new ji6("ConnectivityMonitor", null);
+    public final vnf a;
+    public final ConnectivityManager c;
+    public boolean f;
+    public final Context g;
+    public final Object h = new Object();
+    public final Set i = DesugarCollections.synchronizedSet(new HashSet());
+    public final Map d = DesugarCollections.synchronizedMap(new HashMap());
+    public final List e = DesugarCollections.synchronizedList(new ArrayList());
+    public final rzd b = new rzd(this);
 
-    public static ArrayList a(vhc vhcVar) {
-        boolean z;
-        if (vhcVar == null || b) {
-            z = false;
-        } else {
-            ArrayList arrayList = e;
-            if (arrayList == null) {
-                arrayList = new ArrayList();
-                e = arrayList;
+    public yzd(Context context, vnf vnfVar) {
+        this.a = vnfVar;
+        this.g = context;
+        this.c = (ConnectivityManager) context.getSystemService("connectivity");
+    }
+
+    public final void a(Network network, LinkProperties linkProperties) {
+        synchronized (this.h) {
+            if (this.d == null || this.e == null) {
+                return;
             }
-            arrayList.add(vhcVar);
-            z = true;
+            j.b("a new network is available", new Object[0]);
+            if (this.d.containsKey(network)) {
+                this.e.remove(network);
+            }
+            this.d.put(network, linkProperties);
+            this.e.add(network);
+            b();
         }
-        b();
-        if (z) {
-            return null;
-        }
-        return c;
     }
 
-    public static void b() {
-        if (a || b) {
+    public final void b() {
+        if (this.a == null) {
             return;
         }
-        a = true;
-        c = new ArrayList();
-        d = new LongSparseArray();
-        Utilities.e.c(new jc((byte) 12));
-    }
-
-    public static void c(z01 z01Var) {
-        if (z01Var == null || z01Var.d == null) {
-            return;
+        synchronized (this.i) {
+            Iterator it = this.i.iterator();
+            while (it.hasNext()) {
+                if (it.next() != null) {
+                    throw new ClassCastException();
+                }
+                if (!this.a.a.isShutdown()) {
+                    this.a.execute(new aod((Object) this, (byte) 2));
+                }
+            }
         }
-        b();
-        z01 z01Var2 = (z01) d.get(z01Var.a);
-        if (z01Var2 != null) {
-            z01Var2.d = z01Var.d;
-        } else {
-            c.add(z01Var);
-            d.put(z01Var.a, z01Var);
-        }
-        byte b2 = 11;
-        gl.r(new jc(b2));
-        gl.e3(new jc(b2), 1000L);
     }
 }

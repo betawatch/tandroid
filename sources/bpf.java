@@ -1,41 +1,26 @@
 // default package
 
-/* compiled from: r8-map-id-f62e236920763c998eb624a0ee24bec0d616b5d14d253ce5ce80e1d3a8d76c43 */
+/* compiled from: r8-map-id-a1fbd2bd6d1f506293aad2a8b3024b9d8b92e90e827b38a0958e3a1a37fff2c9 */
 /* loaded from: classes.dex */
-public final class bpf implements lqf {
-    public static final bpf b = new bpf(0);
-    public final /* synthetic */ byte a;
-
-    public /* synthetic */ bpf(byte b2) {
-        this.a = b2;
+public final class bpf extends fpf {
+    @Override // fpf
+    public final byte h(int i) {
+        if (((47 - (i + 1)) | i) >= 0) {
+            return this.b[i];
+        }
+        if (i < 0) {
+            throw new ArrayIndexOutOfBoundsException(dn9.k(i, "Index < 0: "));
+        }
+        throw new ArrayIndexOutOfBoundsException(jg4.n(i, "Index > length: ", ", 47"));
     }
 
-    @Override // lqf
-    public final arf zzb(Class cls) {
-        switch (this.a) {
-            case 0:
-                if (!dpf.class.isAssignableFrom(cls)) {
-                    te6.i("Unsupported message type: ".concat(cls.getName()));
-                    return null;
-                }
-                try {
-                    return (arf) dpf.k(cls.asSubclass(dpf.class)).h(3, null);
-                } catch (Exception e) {
-                    nic.g("Unable to get message info for ".concat(cls.getName()), e);
-                    return null;
-                }
-            default:
-                throw new IllegalStateException("This should never be called.");
-        }
+    @Override // fpf
+    public final byte i(int i) {
+        return this.b[i];
     }
 
-    @Override // lqf
-    public final boolean zzc(Class cls) {
-        switch (this.a) {
-            case 0:
-                return dpf.class.isAssignableFrom(cls);
-            default:
-                return false;
-        }
+    @Override // fpf
+    public final int j() {
+        return 47;
     }
 }

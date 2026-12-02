@@ -1,70 +1,71 @@
 // default package
 
-import android.graphics.Bitmap;
+import android.util.Log;
+import java.util.ArrayList;
+import java.util.Iterator;
+import java.util.LinkedHashSet;
 
-/* compiled from: r8-map-id-f62e236920763c998eb624a0ee24bec0d616b5d14d253ce5ce80e1d3a8d76c43 */
+/* compiled from: r8-map-id-a1fbd2bd6d1f506293aad2a8b3024b9d8b92e90e827b38a0958e3a1a37fff2c9 */
 /* loaded from: classes.dex */
-public final /* synthetic */ class bt4 implements cu4 {
-    public final /* synthetic */ byte a;
-    public final /* synthetic */ Object b;
+public final class bt4 implements zs4 {
+    public final /* synthetic */ ct4 a;
 
-    public /* synthetic */ bt4(Object obj, byte b) {
-        this.a = b;
-        this.b = obj;
+    public bt4(ct4 ct4Var) {
+        this.a = ct4Var;
     }
 
-    @Override // cu4
-    public final Object apply(Object obj) {
-        byte b = this.a;
-        Object obj2 = this.b;
-        switch (b) {
-            case 0:
-                ft4 ft4Var = (ft4) obj2;
-                u6c u6cVar = (u6c) obj;
-                if (u6cVar == null) {
-                    return null;
-                }
-                if ((ft4Var.b & 2048) == 0 || !ul2.e(u6cVar.g)) {
-                    return u6cVar;
-                }
-                return null;
-            case 1:
-                ll7 ll7Var = (ll7) obj2;
-                u6c u6cVar2 = (u6c) obj;
-                if (u6cVar2 == null) {
-                    return null;
-                }
-                if ((ll7Var.b & 1024) == 0 || !ul2.e(u6cVar2.g)) {
-                    return u6cVar2;
-                }
-                return null;
-            case 2:
-                Bitmap bitmap = (Bitmap) obj;
-                int height = bitmap.getHeight();
-                int width = bitmap.getWidth();
-                kr5 kr5Var = (kr5) ((jl4) obj2).c;
-                if (!kr5Var.a(Math.max(height, width))) {
-                    return bitmap;
-                }
-                if (kr5Var.a(height)) {
-                    height--;
-                }
-                if (kr5Var.a(width)) {
-                    width--;
-                }
-                return hy.r(Bitmap.createScaledBitmap(bitmap, width, height, true));
-            default:
-                Bitmap bitmap2 = (Bitmap) obj;
-                int width2 = bitmap2.getWidth();
-                int i = ((dd) obj2).b;
-                if (width2 > i || bitmap2.getHeight() > i) {
-                    float f = i;
-                    float width3 = bitmap2.getWidth();
-                    float height2 = bitmap2.getHeight();
-                    float min = Math.min(f / width3, f / height2);
-                    bitmap2 = Bitmap.createScaledBitmap(bitmap2, (int) (width3 * min), (int) (height2 * min), true);
-                }
-                return hy.r(bitmap2);
+    @Override // zs4
+    public final boolean a(ArrayList arrayList, ArrayList arrayList2) {
+        boolean U;
+        ct4 ct4Var = this.a;
+        ArrayList arrayList3 = ct4Var.n;
+        if (ct4.K(2)) {
+            Log.v("FragmentManager", "FragmentManager has the following pending actions inside of prepareBackStackState: " + ct4Var.a);
         }
+        if (ct4Var.d.isEmpty()) {
+            Log.i("FragmentManager", "Ignoring call to start back stack pop because the back stack is empty.");
+            U = false;
+        } else {
+            he0 he0Var = (he0) z00.g(1, ct4Var.d);
+            ct4Var.h = he0Var;
+            ArrayList arrayList4 = he0Var.a;
+            int size = arrayList4.size();
+            int i = 0;
+            while (i < size) {
+                Object obj = arrayList4.get(i);
+                i++;
+                zr4 zr4Var = ((st4) obj).b;
+                if (zr4Var != null) {
+                    zr4Var.y = true;
+                }
+            }
+            U = ct4Var.U(arrayList, arrayList2, -1, 0);
+        }
+        if (!arrayList3.isEmpty() && arrayList.size() > 0) {
+            ((Boolean) arrayList2.get(arrayList.size() - 1)).getClass();
+            LinkedHashSet linkedHashSet = new LinkedHashSet();
+            int size2 = arrayList.size();
+            int i2 = 0;
+            while (i2 < size2) {
+                Object obj2 = arrayList.get(i2);
+                i2++;
+                linkedHashSet.addAll(ct4.F((he0) obj2));
+            }
+            int size3 = arrayList3.size();
+            int i3 = 0;
+            while (i3 < size3) {
+                Object obj3 = arrayList3.get(i3);
+                i3++;
+                if (obj3 != null) {
+                    rkc.c();
+                    return false;
+                }
+                Iterator it = linkedHashSet.iterator();
+                if (it.hasNext()) {
+                    throw null;
+                }
+            }
+        }
+        return U;
     }
 }

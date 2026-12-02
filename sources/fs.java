@@ -1,105 +1,60 @@
 // default package
 
+import android.content.BroadcastReceiver;
 import android.content.Context;
-import android.view.View;
-import android.view.ViewGroup;
-import java.util.ArrayList;
-import org.telegram.tgnet.TLRPC;
-import org.telegram.ui.ActionBar.e;
+import android.content.Intent;
+import org.telegram.messenger.MediaController;
+import org.telegram.messenger.a;
+import org.telegram.tgnet.ConnectionsManager;
 
-/* compiled from: r8-map-id-f62e236920763c998eb624a0ee24bec0d616b5d14d253ce5ce80e1d3a8d76c43 */
-/* loaded from: classes2.dex */
-public final class fs extends tb9 {
-    public final Context c;
-    public final /* synthetic */ gs d;
+/* compiled from: r8-map-id-a1fbd2bd6d1f506293aad2a8b3024b9d8b92e90e827b38a0958e3a1a37fff2c9 */
+/* loaded from: classes.dex */
+public final class fs extends BroadcastReceiver {
+    public final /* synthetic */ byte a;
 
-    public fs(gs gsVar, Context context) {
-        this.d = gsVar;
-        this.c = context;
+    public /* synthetic */ fs(byte b) {
+        this.a = b;
     }
 
-    @Override // tb9
-    public final boolean D(zc9 zc9Var) {
-        return zc9Var.f == 0;
-    }
-
-    @Override // cc9
-    public final int b() {
-        return this.d.H;
-    }
-
-    @Override // cc9
-    public final int d(int i) {
-        gs gsVar = this.d;
-        if (i >= gsVar.y && i < gsVar.E) {
-            return 0;
-        }
-        if (i == gsVar.F) {
-            return 1;
-        }
-        return (i == gsVar.G || i == gsVar.x) ? 2 : 0;
-    }
-
-    @Override // cc9
-    public final void t(zc9 zc9Var, int i) {
-        int i2;
-        View view = zc9Var.a;
-        gs gsVar = this.d;
-        ArrayList arrayList = gsVar.h;
-        if (d(i) != 0) {
-            if (d(i) == 2) {
-                nqb nqbVar = (nqb) view;
-                if (i == gsVar.x) {
-                    nqbVar.setTopPadding(17);
-                    nqbVar.setBottomPadding(10);
-                    nqbVar.setText(ue6.M0(gsVar.I == 5 ? 2131754120 : 2131754109, null));
-                    return;
-                } else {
-                    nqbVar.setTopPadding(10);
-                    nqbVar.setBottomPadding(17);
-                    nqbVar.setText(null);
-                    return;
+    @Override // android.content.BroadcastReceiver
+    public final void onReceive(Context context, Intent intent) {
+        switch (this.a) {
+            case 0:
+                try {
+                    a.c = a.e.getActiveNetworkInfo();
+                } catch (Throwable unused) {
                 }
-            }
-            return;
+                boolean p = a.p();
+                for (int i = 0; i < 4; i++) {
+                    ConnectionsManager.getInstance(i).checkConnection();
+                    qe4.K.c(new xgc((byte) 17, qe4.H(i), p));
+                }
+                break;
+            case 1:
+                gc6.h(intent);
+                break;
+            case 2:
+                if ("android.media.AUDIO_BECOMING_NOISY".equals(intent.getAction())) {
+                    MediaController.y().T(MediaController.y().v0, true);
+                    break;
+                }
+                break;
+            default:
+                if (intent.getAction().equals("android.intent.action.SCREEN_OFF")) {
+                    if (d21.a) {
+                        ve4.b("screen off");
+                    }
+                    ConnectionsManager.getInstance(ygc.t0).setAppPaused(true, true);
+                    a.w = false;
+                } else if (intent.getAction().equals("android.intent.action.SCREEN_ON")) {
+                    if (d21.a) {
+                        ve4.b("screen on");
+                    }
+                    ConnectionsManager.getInstance(ygc.t0).setAppPaused(false, true);
+                    a.w = true;
+                }
+                es7.e().k(es7.N4, new Object[0]);
+                break;
         }
-        int i3 = i - gsVar.y;
-        ds dsVar = (ds) view;
-        TLRPC.StickerSetCovered stickerSetCovered = (TLRPC.StickerSetCovered) arrayList.get(i3);
-        dsVar.b(stickerSetCovered, i3 != arrayList.size() - 1);
-        n09 n09Var = dsVar.f;
-        i2 = ((e) gsVar).currentAccount;
-        boolean D0 = nv6.d0(i2).D0(stickerSetCovered.set.id, true);
-        dsVar.a(D0, false, false);
-        fl6 fl6Var = gsVar.a;
-        if (D0) {
-            fl6Var.l(stickerSetCovered.set.id);
-            if (n09Var != null) {
-                n09Var.a(false, false);
-            }
-        } else {
-            boolean z = fl6Var.h(stickerSetCovered.set.id) >= 0;
-            if (n09Var != null) {
-                n09Var.a(z, false);
-            }
-        }
-        dsVar.setOnCheckedChangeListener(new o(this, stickerSetCovered, (byte) 13));
-    }
-
-    @Override // cc9
-    public final zc9 x(ViewGroup viewGroup, int i) {
-        Context context = this.c;
-        View view = null;
-        if (i == 0) {
-            ds dsVar = new ds(context, true);
-            cub.h(etb.d6, null, dsVar);
-            view = dsVar;
-        } else if (i == 1) {
-            view = new zd6(context);
-        } else if (i == 2) {
-            view = new nqb(context);
-        }
-        view.setLayoutParams(new lc9(-1, -2));
-        return new eb9(view);
     }
 }

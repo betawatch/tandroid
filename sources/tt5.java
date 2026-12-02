@@ -1,40 +1,30 @@
 // default package
 
-import android.content.Context;
-import android.graphics.Canvas;
-import android.graphics.Paint;
-import android.graphics.RectF;
-import org.telegram.ui.Components.r;
-
-/* compiled from: r8-map-id-f62e236920763c998eb624a0ee24bec0d616b5d14d253ce5ce80e1d3a8d76c43 */
+/* compiled from: r8-map-id-a1fbd2bd6d1f506293aad2a8b3024b9d8b92e90e827b38a0958e3a1a37fff2c9 */
 /* loaded from: classes2.dex */
-public final class tt5 extends ne0 {
-    public final te1 H;
-    public final /* synthetic */ Paint I;
-    public final /* synthetic */ r J;
+public final /* synthetic */ class tt5 implements Runnable {
+    public final /* synthetic */ byte a;
+    public final /* synthetic */ vt5 b;
+    public final /* synthetic */ j68 c;
 
-    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
-    public tt5(r rVar, Context context, Paint paint) {
-        super(context);
-        this.J = rVar;
-        this.I = paint;
-        this.H = new te1();
+    public /* synthetic */ tt5(vt5 vt5Var, j68 j68Var, byte b) {
+        this.a = b;
+        this.b = vt5Var;
+        this.c = j68Var;
     }
 
-    @Override // ne0, android.view.View
-    public final void onDraw(Canvas canvas) {
-        super.onDraw(canvas);
-        if (this.J.o0) {
-            float min = Math.min(getWidth(), getHeight()) * 0.5f;
-            RectF rectF = gl.P;
-            rectF.set(0.0f, 0.0f, getWidth(), getHeight());
-            canvas.drawRoundRect(rectF, min, min, this.I);
-            rectF.inset(gl.M(1.0f), gl.M(1.0f));
-            int width = getWidth();
-            te1 te1Var = this.H;
-            te1Var.f = width;
-            te1Var.a(min, canvas, rectF, null);
-            invalidate();
+    @Override // java.lang.Runnable
+    public final void run() {
+        byte b = this.a;
+        j68 j68Var = this.c;
+        vt5 vt5Var = this.b;
+        switch (b) {
+            case 0:
+                ol.d3(new tt5(vt5Var, j68Var, (byte) 1));
+                break;
+            default:
+                vt5Var.i = j68Var.a;
+                break;
         }
     }
 }

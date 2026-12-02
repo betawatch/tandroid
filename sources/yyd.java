@@ -1,67 +1,76 @@
 // default package
 
-import android.content.Context;
-import android.net.ConnectivityManager;
-import android.net.LinkProperties;
-import android.net.Network;
-import j$.util.DesugarCollections;
-import java.util.ArrayList;
-import java.util.HashMap;
-import java.util.HashSet;
-import java.util.Iterator;
-import java.util.List;
-import java.util.Map;
-import java.util.Set;
+import android.os.Bundle;
+import android.os.IBinder;
+import android.os.Parcel;
+import android.util.Log;
 
-/* compiled from: r8-map-id-f62e236920763c998eb624a0ee24bec0d616b5d14d253ce5ce80e1d3a8d76c43 */
+/* compiled from: r8-map-id-a1fbd2bd6d1f506293aad2a8b3024b9d8b92e90e827b38a0958e3a1a37fff2c9 */
 /* loaded from: classes.dex */
-public final class yyd {
-    public static final oh6 j = new oh6("ConnectivityMonitor", null);
-    public final vmf a;
-    public final ConnectivityManager c;
-    public boolean f;
-    public final Context g;
-    public final Object h = new Object();
-    public final Set i = DesugarCollections.synchronizedSet(new HashSet());
-    public final Map d = DesugarCollections.synchronizedMap(new HashMap());
-    public final List e = DesugarCollections.synchronizedList(new ArrayList());
-    public final ryd b = new ryd(this);
+public final class yyd extends mad {
+    public fh0 b;
+    public final int c;
 
-    public yyd(Context context, vmf vmfVar) {
-        this.a = vmfVar;
-        this.g = context;
-        this.c = (ConnectivityManager) context.getSystemService("connectivity");
+    public yyd(fh0 fh0Var, int i) {
+        super("com.google.android.gms.common.internal.IGmsCallbacks", (byte) 6);
+        this.b = fh0Var;
+        this.c = i;
     }
 
-    public final void a(Network network, LinkProperties linkProperties) {
-        synchronized (this.h) {
-            if (this.d == null || this.e == null) {
-                return;
+    /* JADX WARN: Code restructure failed: missing block: B:24:0x004d, code lost:
+    
+        if (r5.a >= r9.a) goto L24;
+     */
+    @Override // mad
+    /*
+        Code decompiled incorrectly, please refer to instructions dump.
+    */
+    public final boolean d(int i, Parcel parcel, Parcel parcel2) {
+        if (i == 1) {
+            int readInt = parcel.readInt();
+            IBinder readStrongBinder = parcel.readStrongBinder();
+            Bundle bundle = (Bundle) wrd.a(parcel, Bundle.CREATOR);
+            wrd.c(parcel);
+            v2f.i(this.b, "onPostInitComplete can be called only once per call to getRemoteService");
+            this.b.u(readInt, readStrongBinder, bundle, this.c);
+            this.b = null;
+        } else if (i == 2) {
+            parcel.readInt();
+            wrd.c(parcel);
+            Log.wtf("GmsClient", "received deprecated onAccountValidationComplete callback, ignoring", new Exception());
+        } else {
+            if (i != 3) {
+                return false;
             }
-            j.b("a new network is available", new Object[0]);
-            if (this.d.containsKey(network)) {
-                this.e.remove(network);
-            }
-            this.d.put(network, linkProperties);
-            this.e.add(network);
-            b();
-        }
-    }
-
-    public final void b() {
-        if (this.a == null) {
-            return;
-        }
-        synchronized (this.i) {
-            Iterator it = this.i.iterator();
-            while (it.hasNext()) {
-                if (it.next() != null) {
-                    throw new ClassCastException();
+            int readInt2 = parcel.readInt();
+            IBinder readStrongBinder2 = parcel.readStrongBinder();
+            fye fyeVar = (fye) wrd.a(parcel, fye.CREATOR);
+            wrd.c(parcel);
+            fh0 fh0Var = this.b;
+            v2f.i(fh0Var, "onPostInitCompleteWithConnectionInfo can be called only once per call togetRemoteService");
+            v2f.h(fyeVar);
+            fh0Var.B = fyeVar;
+            if (fh0Var.x()) {
+                tu2 tu2Var = fyeVar.d;
+                ls9 D = ls9.D();
+                ms9 ms9Var = tu2Var == null ? null : tu2Var.a;
+                synchronized (D) {
+                    if (ms9Var == null) {
+                        ms9Var = ls9.d;
+                    } else {
+                        ms9 ms9Var2 = (ms9) D.b;
+                        if (ms9Var2 != null) {
+                        }
+                    }
+                    D.b = ms9Var;
                 }
-                if (!this.a.a.isShutdown()) {
-                    this.a.execute(new and((Object) this, (byte) 2));
-                }
             }
+            Bundle bundle2 = fyeVar.a;
+            v2f.i(this.b, "onPostInitComplete can be called only once per call to getRemoteService");
+            this.b.u(readInt2, readStrongBinder2, bundle2, this.c);
+            this.b = null;
         }
+        parcel2.writeNoException();
+        return true;
     }
 }

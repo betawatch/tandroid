@@ -1,75 +1,132 @@
 // default package
 
 import android.content.Context;
-import android.graphics.Canvas;
-import android.graphics.Paint;
-import android.view.MotionEvent;
+import android.view.View;
+import android.view.ViewGroup;
+import java.util.ArrayList;
+import java.util.HashMap;
+import org.telegram.tgnet.TLRPC;
 
-/* compiled from: r8-map-id-f62e236920763c998eb624a0ee24bec0d616b5d14d253ce5ce80e1d3a8d76c43 */
+/* compiled from: r8-map-id-a1fbd2bd6d1f506293aad2a8b3024b9d8b92e90e827b38a0958e3a1a37fff2c9 */
 /* loaded from: classes2.dex */
-public final class d42 extends ub9 {
-    public final /* synthetic */ byte f3;
-    public final Paint g3;
-    public final /* synthetic */ p42 h3;
+public final class d42 extends hc9 {
+    public final int r = ygc.t0;
+    public final Context s;
+    public final /* synthetic */ j42 w;
 
-    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
-    public d42(p42 p42Var, Context context, atb atbVar, byte b) {
-        super(context, atbVar);
-        this.f3 = b;
-        switch (b) {
-            case 1:
-                this.h3 = p42Var;
-                super(context, atbVar);
-                this.g3 = new Paint();
-                break;
-            default:
-                this.h3 = p42Var;
-                this.g3 = new Paint();
-                break;
+    public d42(j42 j42Var, Context context) {
+        this.w = j42Var;
+        this.s = context;
+    }
+
+    @Override // hc9
+    public final int M(int i) {
+        if (i == 0 || i == R() - 1) {
+            return 1;
+        }
+        int i2 = i - 1;
+        int i3 = this.r;
+        HashMap hashMap = ix2.r(i3).c0;
+        ArrayList arrayList = ix2.r(i3).d0;
+        if (i2 < arrayList.size()) {
+            return ((ArrayList) hashMap.get(arrayList.get(i2))).size();
+        }
+        return 0;
+    }
+
+    @Override // hc9
+    public final Object O(int i, int i2) {
+        if (i == 0) {
+            return null;
+        }
+        int i3 = i - 1;
+        int i4 = this.r;
+        HashMap hashMap = ix2.r(i4).c0;
+        ArrayList arrayList = ix2.r(i4).d0;
+        if (i3 < arrayList.size()) {
+            ArrayList arrayList2 = (ArrayList) hashMap.get(arrayList.get(i3));
+            if (i2 < arrayList2.size()) {
+                return arrayList2.get(i2);
+            }
+        }
+        return null;
+    }
+
+    @Override // hc9
+    public final int P(int i, int i2) {
+        if (i == 0) {
+            return 1;
+        }
+        return i == R() - 1 ? 2 : 0;
+    }
+
+    @Override // hc9
+    public final int R() {
+        return ix2.r(this.r).d0.size() + 2;
+    }
+
+    @Override // hc9
+    public final boolean V(int i, int i2, pd9 pd9Var) {
+        if (i == 0 || i == R() - 1) {
+            return false;
+        }
+        int i3 = this.r;
+        return i2 < ((ArrayList) ix2.r(i3).c0.get(ix2.r(i3).d0.get(i + (-1)))).size();
+    }
+
+    @Override // hc9
+    public final void W(int i, int i2, pd9 pd9Var) {
+        TLRPC.User user;
+        if (pd9Var.f == 0) {
+            i42 i42Var = (i42) pd9Var.a;
+            Object O = O(i, i2);
+            boolean z = true;
+            if (i == R() - 2 && i2 == M(i) - 1) {
+                z = false;
+            }
+            if (O instanceof fx2) {
+                fx2 fx2Var = (fx2) O;
+                user = fx2Var.m;
+                if (user == null) {
+                    i42Var.setCurrentId(fx2Var.a);
+                    i42Var.a(null, ix2.m(0, fx2Var.i, fx2Var.j), new b42(fx2Var, (byte) 0), z);
+                    user = null;
+                }
+            } else {
+                user = (TLRPC.User) O;
+            }
+            if (user != null) {
+                i42Var.a(user, null, new c42(user, (byte) 0), z);
+            }
+            boolean containsKey = this.w.N.containsKey(z32.a(O));
+            di2 di2Var = i42Var.d;
+            if (di2Var.getVisibility() != 0) {
+                di2Var.setVisibility(0);
+            }
+            di2Var.a(containsKey, false);
         }
     }
 
-    @Override // ub9, android.view.ViewGroup, android.view.View
-    public final void dispatchDraw(Canvas canvas) {
-        byte b = this.f3;
-        Paint paint = this.g3;
-        float f = 2.1474836E9f;
-        p42 p42Var = this.h3;
-        switch (b) {
-            case 0:
-                if (p42Var.J == 2 && getChildCount() > 0) {
-                    for (int i = 0; i < getChildCount(); i++) {
-                        if (getChildAt(i).getY() < f) {
-                            f = getChildAt(i).getY();
-                        }
-                    }
-                    paint.setColor(etb.w0(null, etb.h5, false));
-                }
-                super.dispatchDraw(canvas);
-                break;
-            default:
-                if (p42Var.J == 1 && getChildCount() > 0) {
-                    for (int i2 = 0; i2 < getChildCount(); i2++) {
-                        if (getChildAt(i2).getY() < f) {
-                            f = getChildAt(i2).getY();
-                        }
-                    }
-                    paint.setColor(etb.w0(null, etb.h5, false));
-                }
-                super.dispatchDraw(canvas);
-                break;
-        }
+    @Override // hc9, sc9
+    public final void f() {
+        X(false);
+        this.w.f0();
     }
 
-    @Override // ub9, androidx.recyclerview.widget.RecyclerView, android.view.View
-    public final boolean onTouchEvent(MotionEvent motionEvent) {
-        switch (this.f3) {
-            case 0:
-                if (this.h3.J == 0) {
-                    break;
-                }
-                break;
+    @Override // sc9
+    public final pd9 x(ViewGroup viewGroup, int i) {
+        View i42Var;
+        Context context = this.s;
+        if (i == 0) {
+            i42Var = new i42(context, this.w.c);
+        } else if (i != 1) {
+            i42Var = new View(context);
+            i42Var.setTag(-33024);
+        } else {
+            i42Var = new View(context);
+            i42Var.setLayoutParams(new bd9(-1, ol.M(56.0f)));
+            i42Var.setTag(-33024);
         }
-        return super.onTouchEvent(motionEvent);
+        return new wb9(i42Var);
     }
 }

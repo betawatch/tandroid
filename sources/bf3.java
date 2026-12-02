@@ -1,308 +1,225 @@
 // default package
 
-/* compiled from: r8-map-id-f62e236920763c998eb624a0ee24bec0d616b5d14d253ce5ce80e1d3a8d76c43 */
-/* loaded from: classes.dex */
-public abstract class bf3 {
-    public static final int[] a = {16, 17, 18, 0, 8, 7, 9, 6, 10, 5, 11, 4, 12, 3, 13, 2, 14, 1, 15};
-    public static final int[] b = {1, 2, 3, 6};
-    public static final int[] c = {48000, 44100, 32000};
-    public static final int[] d = {24000, 22050, cd1.AUDIO_CONTENT_SAMPLING_RATE};
-    public static final int[] e = {2, 1, 2, 3, 3, 4, 4, 5};
-    public static final int[] f = {32, 40, 48, 56, 64, 80, 96, or7.w1, 128, or7.p2, or7.V2, or7.A3, 256, or7.q5, 384, 448, 512, 576, 640};
-    public static final int[] g = {69, 87, or7.o1, 121, or7.U1, or7.D2, or7.l3, or7.R3, or7.A4, or7.S5, 417, 487, 557, 696, 835, 975, 1114, 1253, 1393};
+import android.os.Build;
+import android.os.Bundle;
+import android.view.Choreographer;
+import android.widget.ImageView;
+import java.util.ArrayList;
+import org.json.JSONArray;
+import org.json.JSONException;
+import org.json.JSONObject;
+import org.telegram.tgnet.ConnectionsManager;
+import org.telegram.tgnet.TLRPC;
+import org.telegram.ui.ActionBar.e;
+import org.telegram.ui.ProfileActivity;
+import org.webrtc.EglBase;
+import org.webrtc.EglBase10Impl;
+import org.webrtc.EglBase14Impl;
+import org.webrtc.EglRenderer;
 
-    public static int a(int i, int i2) {
-        int i3 = i2 / 2;
-        if (i < 0 || i >= 3 || i2 < 0 || i3 >= 19) {
-            return -1;
-        }
-        int i4 = c[i];
-        if (i4 == 44100) {
-            return ((i2 % 2) + g[i3]) << 1;
-        }
-        int i5 = f[i3];
-        return i4 == 32000 ? i5 * 6 : i5 << 2;
+/* compiled from: r8-map-id-a1fbd2bd6d1f506293aad2a8b3024b9d8b92e90e827b38a0958e3a1a37fff2c9 */
+/* loaded from: classes2.dex */
+public final /* synthetic */ class bf3 implements Runnable {
+    public final /* synthetic */ byte a;
+    public final /* synthetic */ Object b;
+
+    public /* synthetic */ bf3(Object obj, byte b) {
+        this.a = b;
+        this.b = obj;
     }
 
-    /* JADX WARN: Removed duplicated region for block: B:17:0x0052 A[LOOP:1: B:16:0x0050->B:17:0x0052, LOOP_END] */
-    /*
-        Code decompiled incorrectly, please refer to instructions dump.
-    */
-    public static void b(dd ddVar, int[] iArr, int[] iArr2, hq hqVar) {
+    @Override // java.lang.Runnable
+    public final void run() {
+        fua fuaVar;
+        d94 d94Var;
         int i;
-        int o0;
-        int o02;
-        int i2;
-        int i3 = 0;
-        while (i3 < iArr2.length) {
-            int p = hqVar.p(ddVar, iArr);
-            if (p < 0 || p > 15) {
-                switch (p) {
-                    case 16:
-                        i = iArr2[i3 - 1];
-                        o0 = ddVar.o0(iArr, 2) + 3;
-                        for (i2 = 0; i2 < o0; i2++) {
-                            iArr2[i3 + i2] = i;
-                        }
-                        i3 += o0 - 1;
-                        break;
-                    case 17:
-                        o02 = ddVar.o0(iArr, 3) + 3;
-                        o0 = o02;
-                        i = 0;
-                        while (i2 < o0) {
-                        }
-                        i3 += o0 - 1;
-                        break;
-                    case 18:
-                        o02 = ddVar.o0(iArr, 7) + 11;
-                        o0 = o02;
-                        i = 0;
-                        while (i2 < o0) {
-                        }
-                        i3 += o0 - 1;
-                        break;
-                    default:
-                        throw new f40(String.format("[%s] Bad code length '%d' at the bit index '%d'.", bf3.class.getSimpleName(), Integer.valueOf(p), iArr));
-                }
-            } else {
-                iArr2[i3] = p;
-            }
-            i3++;
-        }
-    }
-
-    public static int c(dd ddVar, int[] iArr, hq hqVar) {
-        int i;
-        int p = hqVar.p(ddVar, iArr);
-        int i2 = 2;
-        int i3 = 5;
-        switch (p) {
+        byte b = this.a;
+        byte b2 = 0;
+        Object obj = this.b;
+        switch (b) {
             case 0:
+                lf3 lf3Var = (lf3) obj;
+                if (lf3Var.g.A0 && Build.VERSION.SDK_INT >= 32 && (fuaVar = lf3Var.i) != null && fuaVar.b && (d94Var = lf3Var.a) != null) {
+                    d94Var.h.c(10, null).b();
+                    break;
+                }
+                break;
             case 1:
+                ((pf3) obj).i.y();
+                break;
             case 2:
+                ky0[] ky0VarArr = (ky0[]) obj;
+                ky0 ky0Var = ky0VarArr[0];
+                if (ky0Var != null) {
+                    ky0Var.dismiss();
+                    ky0VarArr[0] = null;
+                    break;
+                }
+                break;
             case 3:
-                return p + 1;
+                ms3 q = ms3.q(((k5) obj).a);
+                q.getMessagesStorage().a.c(new is3(q, b2));
+                break;
             case 4:
-                i2 = 1;
-                return ddVar.o0(iArr, i2) + i3;
+                ((qm3) obj).updateColors();
+                break;
             case 5:
-                i2 = 1;
-                i3 = 7;
-                return ddVar.o0(iArr, i2) + i3;
+                ((xec) obj).updateColors();
+                break;
             case 6:
-                i3 = 9;
-                return ddVar.o0(iArr, i2) + i3;
+                ((l9) obj).updateColors();
+                break;
             case 7:
-                i3 = 13;
-                return ddVar.o0(iArr, i2) + i3;
+                ((rl3) ((ep2) obj).b).g0.setAlpha(1.0f);
+                break;
             case 8:
-                i3 = 17;
-                i2 = 3;
-                return ddVar.o0(iArr, i2) + i3;
+                Bundle bundle = new Bundle();
+                rl3 rl3Var = ((cl3) obj).a;
+                i = ((e) rl3Var).currentAccount;
+                bundle.putLong("user_id", ygc.h(i).e());
+                bundle.putBoolean("my_profile", true);
+                rl3Var.presentFragment(new ProfileActivity(bundle, null));
+                break;
             case 9:
-                i3 = 25;
-                i2 = 3;
-                return ddVar.o0(iArr, i2) + i3;
+                rl3 rl3Var2 = ((fl3) obj).I0;
+                rl3Var2.showDialog(new dq8((e) rl3Var2, 9, true));
+                rl3Var2.A0.setIsEditing(false);
+                rl3Var2.d5(false);
+                break;
             case 10:
-                i3 = 33;
-                i2 = 4;
-                return ddVar.o0(iArr, i2) + i3;
+                rl3 rl3Var3 = ((il3) obj).b;
+                rl3Var3.A0.setIsEditing(true);
+                rl3Var3.d5(true);
+                break;
             case 11:
-                i3 = 49;
-                i2 = 4;
-                return ddVar.o0(iArr, i2) + i3;
+                sl3 sl3Var = (sl3) obj;
+                sl3Var.a.a(!r0.f, true);
+                ol.e3(sl3Var.f, 3000L);
+                break;
             case 12:
-                i = 65;
-                i2 = 5;
-                i3 = i;
-                return ddVar.o0(iArr, i2) + i3;
+                ((u2a) obj).W(false);
+                break;
             case 13:
-                i = 97;
-                i2 = 5;
-                i3 = i;
-                return ddVar.o0(iArr, i2) + i3;
+                s2a s2aVar = (s2a) obj;
+                kj4 kj4Var = s2aVar.B0;
+                if (kj4Var != null) {
+                    ((wi3) kj4Var).i(false, null, s2aVar.z0, s2aVar.A0);
+                    break;
+                }
+                break;
             case 14:
-                i3 = or7.M1;
-                i2 = 6;
-                return ddVar.o0(iArr, i2) + i3;
+                qn3 qn3Var = (qn3) obj;
+                qn3Var.c = nn3.d;
+                qn3Var.J.clear();
+                int i2 = qn3Var.G0;
+                if (i2 >= 0 && i2 < qn3Var.b()) {
+                    qn3Var.g(qn3Var.G0);
+                }
+                qn3Var.P();
+                break;
             case 15:
-                i3 = or7.W2;
-                i2 = 6;
-                return ddVar.o0(iArr, i2) + i3;
+                wn3 wn3Var = ((un3) obj).d;
+                wn3Var.s = false;
+                wn3Var.w = null;
+                Choreographer.getInstance().removeFrameCallback(wn3Var);
+                wn3Var.G = 0L;
+                dyc dycVar = (dyc) wn3Var;
+                fyc fycVar = dycVar.M;
+                if (fycVar.d == dycVar) {
+                    fycVar.h();
+                    break;
+                }
+                break;
             case 16:
-                i3 = or7.f4;
-                i2 = 7;
-                return ddVar.o0(iArr, i2) + i3;
+                ((yn3) obj).c(null, null);
+                break;
             case 17:
-                i3 = 385;
-                i2 = 7;
-                return ddVar.o0(iArr, i2) + i3;
+                ol.F3((vy1) obj);
+                break;
             case 18:
-                i3 = 513;
-                i2 = 8;
-                return ddVar.o0(iArr, i2) + i3;
+                ((ws3) obj).a(false);
+                break;
             case 19:
-                i3 = 769;
-                i2 = 8;
-                return ddVar.o0(iArr, i2) + i3;
+                ((jv3) obj).a();
+                break;
             case 20:
-                i3 = 1025;
-                i2 = 9;
-                return ddVar.o0(iArr, i2) + i3;
+                ol.u1(((gaa) obj).b.getEditText());
+                break;
             case 21:
-                i3 = 1537;
-                i2 = 9;
-                return ddVar.o0(iArr, i2) + i3;
+                ((nw3) obj).e();
+                break;
             case 22:
-                i3 = 2049;
-                i2 = 10;
-                return ddVar.o0(iArr, i2) + i3;
+                ((vw3) obj).removeSelfFromStack();
+                break;
             case 23:
-                i3 = 3073;
-                i2 = 10;
-                return ddVar.o0(iArr, i2) + i3;
+                ((EglBase10Impl.EglConnection) obj).lambda$new$0();
+                break;
             case 24:
-                i3 = 4097;
-                i2 = 11;
-                return ddVar.o0(iArr, i2) + i3;
+                ((EglBase14Impl.EglConnection) obj).lambda$new$0();
+                break;
             case 25:
-                i3 = 6145;
-                i2 = 11;
-                return ddVar.o0(iArr, i2) + i3;
+                ((EglRenderer) obj).renderFrameOnRenderThread();
+                break;
             case 26:
-                i3 = 8193;
-                i2 = 12;
-                return ddVar.o0(iArr, i2) + i3;
+                ((EglBase.EglConnection) obj).release();
+                break;
             case 27:
-                i3 = 12289;
-                i2 = 12;
-                return ddVar.o0(iArr, i2) + i3;
+                k11.u(((lx3) ((ev) obj).b).getContext(), "https://play.google.com/store/apps/details?id=com.google.android.webview");
+                break;
             case 28:
-                i3 = 16385;
-                i2 = 13;
-                return ddVar.o0(iArr, i2) + i3;
-            case 29:
-                i3 = 24577;
-                i2 = 13;
-                return ddVar.o0(iArr, i2) + i3;
+                lx3 lx3Var = ((kx3) obj).a;
+                lx3Var.n1.setVisibility(4);
+                lx3Var.m1.setVisibility(4);
+                ImageView imageView = lx3Var.s1;
+                imageView.setEnabled(true);
+                imageView.setAlpha(1.0f);
+                break;
             default:
-                throw new f40(String.format("[%s] Bad distance code '%d' at the bit index '%d'.", bf3.class.getSimpleName(), Integer.valueOf(p), Integer.valueOf(iArr[0])));
-        }
-    }
-
-    public static void d(dd ddVar, int[] iArr, hq[] hqVarArr) {
-        int o0 = ddVar.o0(iArr, 5) + or7.f4;
-        int o02 = ddVar.o0(iArr, 5) + 1;
-        int o03 = ddVar.o0(iArr, 4) + 4;
-        int[] iArr2 = new int[19];
-        for (int i = 0; i < o03; i++) {
-            iArr2[a[i]] = (byte) ddVar.o0(iArr, 3);
-        }
-        hq hqVar = new hq(iArr2);
-        int[] iArr3 = new int[o0];
-        b(ddVar, iArr, iArr3, hqVar);
-        hq hqVar2 = new hq(iArr3);
-        int[] iArr4 = new int[o02];
-        b(ddVar, iArr, iArr4, hqVar);
-        hq hqVar3 = new hq(iArr4);
-        hqVarArr[0] = hqVar2;
-        hqVarArr[1] = hqVar3;
-    }
-
-    public static int e(dd ddVar, int[] iArr, int i) {
-        int i2;
-        int i3 = 1;
-        switch (i) {
-            case or7.f4 /* 257 */:
-            case or7.g4 /* 258 */:
-            case or7.h4 /* 259 */:
-            case or7.i4 /* 260 */:
-            case or7.j4 /* 261 */:
-            case or7.k4 /* 262 */:
-            case or7.l4 /* 263 */:
-            case or7.m4 /* 264 */:
-                return i - 254;
-            case or7.n4 /* 265 */:
-                i2 = 11;
-                return ddVar.o0(iArr, i3) + i2;
-            case or7.o4 /* 266 */:
-                i2 = 13;
-                return ddVar.o0(iArr, i3) + i2;
-            case or7.p4 /* 267 */:
-                i2 = 15;
-                return ddVar.o0(iArr, i3) + i2;
-            case or7.q4 /* 268 */:
-                i2 = 17;
-                return ddVar.o0(iArr, i3) + i2;
-            case or7.r4 /* 269 */:
-                i2 = 19;
-                i3 = 2;
-                return ddVar.o0(iArr, i3) + i2;
-            case or7.s4 /* 270 */:
-                i2 = 23;
-                i3 = 2;
-                return ddVar.o0(iArr, i3) + i2;
-            case or7.t4 /* 271 */:
-                i2 = 27;
-                i3 = 2;
-                return ddVar.o0(iArr, i3) + i2;
-            case or7.u4 /* 272 */:
-                i2 = 31;
-                i3 = 2;
-                return ddVar.o0(iArr, i3) + i2;
-            case or7.v4 /* 273 */:
-                i2 = 35;
-                i3 = 3;
-                return ddVar.o0(iArr, i3) + i2;
-            case or7.w4 /* 274 */:
-                i2 = 43;
-                i3 = 3;
-                return ddVar.o0(iArr, i3) + i2;
-            case or7.x4 /* 275 */:
-                i2 = 51;
-                i3 = 3;
-                return ddVar.o0(iArr, i3) + i2;
-            case or7.y4 /* 276 */:
-                i2 = 59;
-                i3 = 3;
-                return ddVar.o0(iArr, i3) + i2;
-            case or7.z4 /* 277 */:
-                i2 = 67;
-                i3 = 4;
-                return ddVar.o0(iArr, i3) + i2;
-            case or7.A4 /* 278 */:
-                i2 = 83;
-                i3 = 4;
-                return ddVar.o0(iArr, i3) + i2;
-            case or7.B4 /* 279 */:
-                i2 = 99;
-                i3 = 4;
-                return ddVar.o0(iArr, i3) + i2;
-            case or7.C4 /* 280 */:
-                i2 = or7.z1;
-                i3 = 4;
-                return ddVar.o0(iArr, i3) + i2;
-            case or7.D4 /* 281 */:
-                i2 = or7.O1;
-                i3 = 5;
-                return ddVar.o0(iArr, i3) + i2;
-            case or7.E4 /* 282 */:
-                i2 = or7.s2;
-                i3 = 5;
-                return ddVar.o0(iArr, i3) + i2;
-            case or7.F4 /* 283 */:
-                i2 = or7.Y2;
-                i3 = 5;
-                return ddVar.o0(iArr, i3) + i2;
-            case or7.G4 /* 284 */:
-                i2 = or7.D3;
-                i3 = 5;
-                return ddVar.o0(iArr, i3) + i2;
-            case or7.H4 /* 285 */:
-                return or7.g4;
-            default:
-                throw new f40(String.format("[%s] Bad literal/length code '%d' at the bit index '%d'.", bf3.class.getSimpleName(), Integer.valueOf(i), Integer.valueOf(iArr[0])));
+                wx3 wx3Var = (wx3) obj;
+                ArrayList arrayList = wx3Var.y;
+                ArrayList arrayList2 = wx3Var.x;
+                if (wx3Var.r != 0) {
+                    TLRPC.TL_sendMessageEmojiInteraction tL_sendMessageEmojiInteraction = new TLRPC.TL_sendMessageEmojiInteraction();
+                    tL_sendMessageEmojiInteraction.msg_id = wx3Var.r;
+                    tL_sendMessageEmojiInteraction.emoticon = wx3Var.w;
+                    tL_sendMessageEmojiInteraction.interaction = new TLRPC.TL_dataJSON();
+                    JSONObject jSONObject = new JSONObject();
+                    try {
+                        jSONObject.put("v", 1);
+                        JSONArray jSONArray = new JSONArray();
+                        for (int i3 = 0; i3 < arrayList2.size(); i3++) {
+                            JSONObject jSONObject2 = new JSONObject();
+                            jSONObject2.put("i", ((Integer) arrayList.get(i3)).intValue() + 1);
+                            jSONObject2.put("t", ((Long) arrayList2.get(i3)).longValue() / 1000.0f);
+                            jSONArray.put(i3, jSONObject2);
+                        }
+                        jSONObject.put("a", jSONArray);
+                        tL_sendMessageEmojiInteraction.interaction.data = jSONObject.toString();
+                        TLRPC.TL_messages_setTyping tL_messages_setTyping = new TLRPC.TL_messages_setTyping();
+                        long j = wx3Var.K;
+                        if (j != 0) {
+                            tL_messages_setTyping.top_msg_id = (int) j;
+                            tL_messages_setTyping.flags |= 1;
+                        }
+                        tL_messages_setTyping.action = tL_sendMessageEmojiInteraction;
+                        tL_messages_setTyping.peer = zg7.s1(wx3Var.b).j1(wx3Var.J);
+                        ConnectionsManager.getInstance(wx3Var.b).sendRequest(tL_messages_setTyping, null);
+                        wx3Var.r = 0;
+                        wx3Var.w = null;
+                        wx3Var.s = 0L;
+                        arrayList2.clear();
+                        arrayList.clear();
+                    } catch (JSONException e) {
+                        wx3Var.r = 0;
+                        wx3Var.w = null;
+                        wx3Var.s = 0L;
+                        arrayList2.clear();
+                        arrayList.clear();
+                        ve4.g(e, true);
+                    }
+                }
+                wx3Var.E = null;
+                break;
         }
     }
 }

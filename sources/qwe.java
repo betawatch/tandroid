@@ -1,22 +1,67 @@
 // default package
 
-/* compiled from: r8-map-id-f62e236920763c998eb624a0ee24bec0d616b5d14d253ce5ce80e1d3a8d76c43 */
+import java.math.RoundingMode;
+
+/* compiled from: r8-map-id-a1fbd2bd6d1f506293aad2a8b3024b9d8b92e90e827b38a0958e3a1a37fff2c9 */
 /* loaded from: classes.dex */
 public abstract class qwe {
-    public static umc a(Class cls) {
-        try {
-            Object newInstance = cls.getDeclaredConstructor(null).newInstance(null);
-            newInstance.getClass();
-            return (umc) newInstance;
-        } catch (IllegalAccessException e) {
-            ew9.g("Cannot create an instance of ", cls, e);
-            return null;
-        } catch (InstantiationException e2) {
-            ew9.g("Cannot create an instance of ", cls, e2);
-            return null;
-        } catch (NoSuchMethodException e3) {
-            ew9.g("Cannot create an instance of ", cls, e3);
-            return null;
+    public static int a(int i, int i2) {
+        long j = i + i2;
+        int i3 = (int) j;
+        if (j == ((long) i3)) {
+            return i3;
         }
+        throw new ArithmeticException("overflow: checkedAdd(" + i + ", " + i2 + ")");
+    }
+
+    public static int b(int i, int i2) {
+        RoundingMode roundingMode = RoundingMode.CEILING;
+        roundingMode.getClass();
+        if (i2 == 0) {
+            throw new ArithmeticException("/ by zero");
+        }
+        int i3 = i / i2;
+        int i4 = i - (i2 * i3);
+        if (i4 == 0) {
+            return i3;
+        }
+        int i5 = ((i ^ i2) >> 31) | 1;
+        switch (bv5.a[roundingMode.ordinal()]) {
+            case 1:
+                wze.b(i4 == 0);
+                return i3;
+            case 2:
+                return i3;
+            case 3:
+                if (i5 >= 0) {
+                    return i3;
+                }
+                break;
+            case 4:
+                break;
+            case 5:
+                if (i5 <= 0) {
+                    return i3;
+                }
+                break;
+            case 6:
+            case 7:
+            case 8:
+                int abs = Math.abs(i4);
+                int abs2 = abs - (Math.abs(i2) - abs);
+                if (abs2 == 0) {
+                    RoundingMode roundingMode2 = RoundingMode.HALF_UP;
+                    RoundingMode roundingMode3 = RoundingMode.HALF_EVEN;
+                    return i3;
+                }
+                if (abs2 <= 0) {
+                    return i3;
+                }
+                break;
+            default:
+                v95.g();
+                return 0;
+        }
+        return i3 + i5;
     }
 }

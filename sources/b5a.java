@@ -1,55 +1,63 @@
 // default package
 
-import android.animation.Animator;
-import android.animation.AnimatorListenerAdapter;
-import android.widget.FrameLayout;
 import java.util.ArrayList;
+import java.util.HashSet;
+import java.util.concurrent.CountDownLatch;
 
-/* compiled from: r8-map-id-f62e236920763c998eb624a0ee24bec0d616b5d14d253ce5ce80e1d3a8d76c43 */
+/* compiled from: r8-map-id-a1fbd2bd6d1f506293aad2a8b3024b9d8b92e90e827b38a0958e3a1a37fff2c9 */
 /* loaded from: classes2.dex */
-public final class b5a extends AnimatorListenerAdapter {
+public final /* synthetic */ class b5a implements Runnable {
     public final /* synthetic */ byte a;
-    public final /* synthetic */ boolean b;
-    public final /* synthetic */ i6a c;
+    public final /* synthetic */ y6a b;
 
-    public /* synthetic */ b5a(i6a i6aVar, boolean z, byte b) {
+    public /* synthetic */ b5a(y6a y6aVar, byte b) {
         this.a = b;
-        this.c = i6aVar;
-        this.b = z;
+        this.b = y6aVar;
     }
 
-    @Override // android.animation.AnimatorListenerAdapter, android.animation.Animator.AnimatorListener
-    public final void onAnimationEnd(Animator animator) {
-        ArrayList arrayList;
-        ArrayList arrayList2;
+    @Override // java.lang.Runnable
+    public final void run() {
         byte b = this.a;
-        boolean z = this.b;
-        i6a i6aVar = this.c;
+        y6a y6aVar = this.b;
         switch (b) {
             case 0:
-                i6aVar.j0.setVisibility(z ? 0 : 8);
-                i6aVar.i0.setVisibility(z ? 8 : 0);
-                i6aVar.G1 = null;
-                if (!z && (arrayList2 = i6aVar.C1) != null) {
-                    arrayList2.clear();
-                    ArrayList arrayList3 = i6aVar.F1;
-                    if (arrayList3 != null) {
-                        arrayList3.clear();
-                    }
-                    i6aVar.r0.E(false);
+                y6aVar.getClass();
+                HashSet hashSet = mm5.a;
+                py2 py2Var = cr5.z().p;
+                if (((CountDownLatch) py2Var.c) == null) {
+                    py2Var.c = new CountDownLatch(1);
                 }
-                if (!z && (arrayList = i6aVar.D1) != null) {
+                mm5.b = true;
+                mm5.e = false;
+                mm5.g = false;
+                ol.e3(new b5a(y6aVar, (byte) 2), 0L);
+                break;
+            case 1:
+                ArrayList arrayList = y6aVar.C1;
+                if (arrayList != null) {
                     arrayList.clear();
-                    break;
                 }
+                ArrayList arrayList2 = y6aVar.D1;
+                if (arrayList2 != null) {
+                    arrayList2.clear();
+                }
+                ArrayList arrayList3 = y6aVar.F1;
+                if (arrayList3 != null) {
+                    arrayList3.clear();
+                }
+                y6aVar.r0.E(true);
+                break;
+            case 2:
+                y6aVar.W1.start();
+                break;
+            case 3:
+                y6aVar.B(true, true, true);
                 break;
             default:
-                FrameLayout frameLayout = i6aVar.k0;
-                if (z && i6aVar.j0.getVisibility() == 0) {
-                    r1 = 0;
-                }
-                frameLayout.setVisibility(r1);
-                i6aVar.J1 = null;
+                es7 e = es7.e();
+                b5a b5aVar = y6aVar.T1;
+                e.e.remove(b5aVar);
+                es7.e().d(b5aVar);
                 break;
         }
     }

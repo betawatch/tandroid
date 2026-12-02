@@ -1,81 +1,90 @@
 // default package
 
-import org.telegram.tgnet.TLRPC;
-import org.telegram.ui.ActionBar.e;
+import android.content.Context;
+import android.view.View;
+import android.widget.FrameLayout;
 
-/* compiled from: r8-map-id-f62e236920763c998eb624a0ee24bec0d616b5d14d253ce5ce80e1d3a8d76c43 */
-/* loaded from: classes2.dex */
-public final class p9a implements ol1 {
-    @Override // ol1
-    public final long a() {
-        return 0L;
+/* compiled from: r8-map-id-a1fbd2bd6d1f506293aad2a8b3024b9d8b92e90e827b38a0958e3a1a37fff2c9 */
+/* loaded from: classes3.dex */
+public final class p9a extends FrameLayout implements ep7 {
+    public final w59 a;
+    public final /* synthetic */ r9a b;
+
+    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
+    public p9a(r9a r9aVar, Context context) {
+        super(context);
+        this.b = r9aVar;
+        this.a = new w59((byte) 3);
     }
 
-    @Override // ol1
-    public final long c() {
-        return 0L;
+    @Override // dp7
+    public final void k(int i, View view) {
+        this.a.b = 0;
     }
 
-    @Override // ol1
-    public final boolean g() {
-        return true;
+    @Override // ep7
+    public final void l(View view, int i, int i2, int i3, int i4, int i5, int[] iArr) {
+        r9a r9aVar = this.b;
+        hib hibVar = r9aVar.r;
+        if (r9aVar.y > 0 || i4 == 0 || i2 != 0) {
+            return;
+        }
+        float f = hibVar.f0;
+        float f2 = i4 + f;
+        if (f2 <= f) {
+            f = f2;
+        }
+        r9aVar.setOffset(f);
+        hibVar.f0 = f;
+        ob8 currentPeerView = hibVar.o0.getCurrentPeerView();
+        if (currentPeerView != null) {
+            currentPeerView.invalidate();
+        }
+        whb whbVar = hibVar.w;
+        if (whbVar != null) {
+            whbVar.invalidate();
+        }
     }
 
-    @Override // ol1
-    public final boolean j0(rl1 rl1Var, float f, float f2) {
-        return false;
+    @Override // dp7
+    public final boolean n(View view, View view2, int i, int i2) {
+        return this.b.y <= 0 && i == 2;
     }
 
-    @Override // ol1
-    public final e w() {
-        return null;
+    @Override // dp7
+    public final void q(View view, View view2, int i, int i2) {
+        this.a.b = i;
     }
 
-    @Override // ol1
-    public final void I(long j) {
+    @Override // dp7
+    public final void r(View view, int i, int i2, int[] iArr, int i3) {
+        r9a r9aVar = this.b;
+        hib hibVar = r9aVar.r;
+        if (r9aVar.y <= 0) {
+            float f = hibVar.f0;
+            float f2 = r9aVar.c;
+            if (f >= f2 || i2 <= 0) {
+                return;
+            }
+            float f3 = f + i2;
+            iArr[1] = i2;
+            if (f3 <= f2) {
+                f2 = f3;
+            }
+            r9aVar.setOffset(f2);
+            hibVar.f0 = f2;
+            ob8 currentPeerView = hibVar.o0.getCurrentPeerView();
+            if (currentPeerView != null) {
+                currentPeerView.invalidate();
+            }
+            whb whbVar = hibVar.w;
+            if (whbVar != null) {
+                whbVar.invalidate();
+            }
+        }
     }
 
-    @Override // ol1
-    public final void J(rl1 rl1Var) {
-    }
-
-    @Override // ol1
-    public final void b0(rl1 rl1Var) {
-    }
-
-    @Override // ol1
-    public final void i(rl1 rl1Var) {
-    }
-
-    @Override // ol1
-    public final void o(rl1 rl1Var) {
-    }
-
-    @Override // ol1
-    public final void x(TLRPC.TL_chatInviteExported tL_chatInviteExported) {
-    }
-
-    @Override // ol1
-    public final void C(rl1 rl1Var, int i) {
-    }
-
-    @Override // ol1
-    public final void k(rl1 rl1Var, String str) {
-    }
-
-    @Override // ol1
-    public final void g0(rl1 rl1Var, TLRPC.TL_premiumGiftOption tL_premiumGiftOption, String str) {
-    }
-
-    @Override // ol1
-    public final void n(rl1 rl1Var, int i, int i2) {
-    }
-
-    @Override // ol1
-    public final void r(rl1 rl1Var, TLRPC.Document document, TLRPC.VideoSize videoSize) {
-    }
-
-    @Override // ol1
-    public final void y(rl1 rl1Var, TLRPC.ReactionCount reactionCount, boolean z, float f, float f2) {
+    @Override // dp7
+    public final void m(View view, int i, int i2, int i3, int i4, int i5) {
     }
 }

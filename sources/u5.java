@@ -5,7 +5,7 @@ import android.graphics.Canvas;
 import android.graphics.Paint;
 import org.telegram.ui.ActionBar.a;
 
-/* compiled from: r8-map-id-f62e236920763c998eb624a0ee24bec0d616b5d14d253ce5ce80e1d3a8d76c43 */
+/* compiled from: r8-map-id-a1fbd2bd6d1f506293aad2a8b3024b9d8b92e90e827b38a0958e3a1a37fff2c9 */
 /* loaded from: classes2.dex */
 public final class u5 extends r6 {
     public final /* synthetic */ a h;
@@ -25,7 +25,7 @@ public final class u5 extends r6 {
             aVar.O0.set(0, 0, getMeasuredWidth(), getMeasuredHeight());
             paint.setColor(aVar.x);
             canvas2 = canvas;
-            aVar.L0.H(canvas2, 0.0f, aVar.O0, paint, true);
+            aVar.L0.I(canvas2, 0.0f, aVar.O0, paint, true);
         } else {
             canvas2 = canvas;
         }
@@ -35,18 +35,18 @@ public final class u5 extends r6 {
     @Override // android.view.ViewGroup, android.view.View
     public final void onAttachedToWindow() {
         super.onAttachedToWindow();
-        wra wraVar = this.h.L0;
-        if (wraVar != null) {
-            wraVar.P.add(this);
+        psa psaVar = this.h.L0;
+        if (psaVar != null) {
+            psaVar.R.add(this);
         }
     }
 
     @Override // android.view.ViewGroup, android.view.View
     public final void onDetachedFromWindow() {
         super.onDetachedFromWindow();
-        wra wraVar = this.h.L0;
-        if (wraVar != null) {
-            wraVar.P.remove(this);
+        psa psaVar = this.h.L0;
+        if (psaVar != null) {
+            psaVar.R.remove(this);
         }
     }
 

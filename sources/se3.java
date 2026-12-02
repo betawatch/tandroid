@@ -1,295 +1,204 @@
 // default package
 
-import android.content.Context;
-import android.text.TextUtils;
-import android.util.Pair;
+import android.util.Log;
+import android.view.ViewGroup;
 import java.util.ArrayList;
-import java.util.Collections;
-import java.util.Comparator;
-import java.util.HashMap;
+import java.util.Iterator;
 import java.util.List;
-import java.util.Map;
-import java.util.RandomAccess;
-import org.telegram.tgnet.ConnectionsManager;
+import java.util.ListIterator;
+import java.util.NoSuchElementException;
 
-/* compiled from: r8-map-id-f62e236920763c998eb624a0ee24bec0d616b5d14d253ce5ce80e1d3a8d76c43 */
+/* compiled from: r8-map-id-a1fbd2bd6d1f506293aad2a8b3024b9d8b92e90e827b38a0958e3a1a37fff2c9 */
 /* loaded from: classes.dex */
 public final class se3 {
-    public static final my7 l = new pq2(new i13((byte) 4));
-    public i84 a;
-    public rb3 b;
-    public ow4 c;
-    public final Context d;
-    public final xff e;
-    public ne3 f;
-    public ne3 g;
-    public volatile Thread h;
-    public mta i;
-    public a00 j;
-    public Boolean k;
+    public final ViewGroup a;
+    public final ArrayList b;
+    public final ArrayList c;
+    public boolean d;
+    public boolean e;
 
-    public se3(Context context, xff xffVar) {
-        ne3 ne3Var = ne3.F0;
-        this.d = context != null ? context.getApplicationContext() : null;
-        this.e = xffVar;
-        if (ne3Var == null) {
-            ne3Var.getClass();
-            me3 me3Var = new me3(ne3Var);
-            me3Var.d(ne3Var);
-            ne3Var = new ne3(me3Var);
-        }
-        this.f = ne3Var;
-        this.g = ne3Var;
-        this.j = a00.i;
-        if (ne3Var.A0 && context == null) {
-            bld.f("DefaultTrackSelector", "Audio channel count constraints cannot be applied without reference to Context. Build the track selector instance with one of the non-deprecated constructors that take a Context argument.");
-        }
+    public se3(ViewGroup viewGroup) {
+        viewGroup.getClass();
+        this.a = viewGroup;
+        this.b = new ArrayList();
+        this.c = new ArrayList();
     }
 
-    public static void a(ow4 ow4Var, ne3 ne3Var, j84[] j84VarArr) {
-        int i = ow4Var.a;
-        for (int i2 = 0; i2 < i; i2++) {
-            z6c z6cVar = ((z6c[]) ow4Var.c)[i2];
-            Map map = (Map) ne3Var.D0.get(i2);
-            if (map != null && map.containsKey(z6cVar)) {
-                Map map2 = (Map) ne3Var.D0.get(i2);
-                if (map2 != null && map2.get(z6cVar) != null) {
-                    nic.d();
-                    return;
-                }
-                j84VarArr[i2] = null;
-            }
+    public final void a(ArrayList arrayList, boolean z) {
+        if (ct4.K(2)) {
+            Log.v("FragmentManager", "Collecting Effects");
         }
-    }
-
-    public static void b(ow4 ow4Var, ne3 ne3Var, j84[] j84VarArr) {
-        for (int i = 0; i < ow4Var.a; i++) {
-            int i2 = ((int[]) ow4Var.b)[i];
-            if (ne3Var.E0.get(i) || ne3Var.I.contains(Integer.valueOf(i2))) {
-                j84VarArr[i] = null;
-            }
+        Iterator it = arrayList.iterator();
+        if (it.hasNext()) {
+            throw null;
         }
-    }
-
-    public static void c(ow4 ow4Var, ne3 ne3Var, j84[] j84VarArr) {
-        int i = ow4Var.a;
-        z6c[] z6cVarArr = (z6c[]) ow4Var.c;
-        HashMap hashMap = new HashMap();
-        for (int i2 = 0; i2 < i; i2++) {
-            d(z6cVarArr[i2], ne3Var, hashMap);
+        ListIterator listIterator = arrayList.listIterator(arrayList.size());
+        if (listIterator.hasPrevious()) {
+            throw null;
         }
-        d((z6c) ow4Var.f, ne3Var, hashMap);
-        for (int i3 = 0; i3 < i; i3++) {
-            e7c e7cVar = (e7c) hashMap.get(Integer.valueOf(((int[]) ow4Var.b)[i3]));
-            if (e7cVar != null) {
-                y6c y6cVar = e7cVar.a;
-                or5 or5Var = e7cVar.b;
-                j84VarArr[i3] = (or5Var.isEmpty() || z6cVarArr[i3].b(y6cVar) == -1) ? null : new j84(y6cVar, wve.e(or5Var));
-            }
-        }
-    }
-
-    public static void d(z6c z6cVar, ne3 ne3Var, HashMap hashMap) {
-        for (int i = 0; i < z6cVar.a; i++) {
-            e7c e7cVar = (e7c) ne3Var.H.get(z6cVar.a(i));
-            if (e7cVar != null) {
-                y6c y6cVar = e7cVar.a;
-                e7c e7cVar2 = (e7c) hashMap.get(Integer.valueOf(y6cVar.c));
-                if (e7cVar2 == null || (e7cVar2.b.isEmpty() && !e7cVar.b.isEmpty())) {
-                    hashMap.put(Integer.valueOf(y6cVar.c), e7cVar);
-                }
-            }
-        }
-    }
-
-    public static Pair e(j84[] j84VarArr, int i) {
-        for (int i2 = 0; i2 < j84VarArr.length; i2++) {
-            j84 j84Var = j84VarArr[i2];
-            if (j84Var != null && j84Var.a.c == i) {
-                return Pair.create(j84Var, Integer.valueOf(i2));
-            }
-        }
-        return null;
-    }
-
-    public static int f(jq4 jq4Var, de9 de9Var) {
-        for (int i = 0; i < de9Var.d; i++) {
-            for (int i2 = 0; i2 < jq4Var.c.size(); i2++) {
-                if (((z16) jq4Var.c.get(i2)).b.equals(de9Var.get(i))) {
-                    return i;
-                }
-            }
-        }
-        return ConnectionsManager.DEFAULT_DATACENTER_ID;
-    }
-
-    public static int g(jq4 jq4Var, String str, boolean z) {
-        if (!TextUtils.isEmpty(str) && str.equals(jq4Var.d)) {
-            return 4;
-        }
-        String h = h(str);
-        String h2 = h(jq4Var.d);
-        if (h2 == null || h == null) {
-            return (z && h2 == null) ? 1 : 0;
-        }
-        if (h2.startsWith(h) || h.startsWith(h2)) {
-            return 3;
-        }
-        String str2 = mhc.a;
-        return h2.split("-", 2)[0].equals(h.split("-", 2)[0]) ? 2 : 0;
-    }
-
-    public static String h(String str) {
-        if (TextUtils.isEmpty(str) || TextUtils.equals(str, "und")) {
-            return null;
-        }
-        return str;
-    }
-
-    public static boolean j(ne3 ne3Var, int i, jq4 jq4Var) {
-        if ((i & 3584) == 0) {
-            return false;
-        }
-        f7c f7cVar = ne3Var.w;
-        if (f7cVar.c && (i & 2048) == 0) {
-            return false;
-        }
-        if (f7cVar.b) {
-            boolean z = (jq4Var.R == 0 && jq4Var.S == 0) ? false : true;
-            boolean z2 = (i & 1024) != 0;
-            if (z && !z2) {
-                return false;
-            }
-        }
-        return true;
-    }
-
-    public static j84 k(z6c z6cVar, int[][] iArr, ne3 ne3Var) {
-        if (ne3Var.w.a != 2) {
-            int i = 0;
-            y6c y6cVar = null;
-            le3 le3Var = null;
-            for (int i2 = 0; i2 < z6cVar.a; i2++) {
-                y6c a = z6cVar.a(i2);
-                int[] iArr2 = iArr[i2];
-                for (int i3 = 0; i3 < a.a; i3++) {
-                    if (rw6.c(iArr2[i3], ne3Var.B0)) {
-                        le3 le3Var2 = new le3(a.d[i3], iArr2[i3]);
-                        if (le3Var != null) {
-                            if (sq2.a.c(le3Var2.b, le3Var.b).c(le3Var2.a, le3Var.a).e() <= 0) {
-                            }
-                        }
-                        y6cVar = a;
-                        i = i3;
-                        le3Var = le3Var2;
-                    }
-                }
-            }
-            if (y6cVar != null) {
-                return new j84(y6cVar, i);
-            }
-        }
-        return null;
-    }
-
-    public static Pair l(int i, ow4 ow4Var, int[][][] iArr, pe3 pe3Var, Comparator comparator) {
-        int i2;
-        RandomAccess randomAccess;
-        ow4 ow4Var2 = ow4Var;
-        ArrayList arrayList = new ArrayList();
-        int i3 = ow4Var2.a;
-        int i4 = 0;
-        while (i4 < i3) {
-            if (i == ((int[]) ow4Var2.b)[i4]) {
-                z6c z6cVar = ((z6c[]) ow4Var2.c)[i4];
-                for (int i5 = 0; i5 < z6cVar.a; i5++) {
-                    y6c a = z6cVar.a(i5);
-                    de9 k = pe3Var.k(i4, a, iArr[i4][i5]);
-                    int i6 = a.a;
-                    boolean[] zArr = new boolean[i6];
-                    int i7 = 0;
-                    while (i7 < i6) {
-                        qe3 qe3Var = (qe3) k.get(i7);
-                        int a2 = qe3Var.a();
-                        if (zArr[i7] || a2 == 0) {
-                            i2 = i3;
-                        } else {
-                            if (a2 == 1) {
-                                randomAccess = or5.u(qe3Var);
-                            } else {
-                                ArrayList arrayList2 = new ArrayList();
-                                arrayList2.add(qe3Var);
-                                int i8 = i7 + 1;
-                                while (i8 < i6) {
-                                    qe3 qe3Var2 = (qe3) k.get(i8);
-                                    int i9 = i3;
-                                    if (qe3Var2.a() == 2 && qe3Var.b(qe3Var2)) {
-                                        arrayList2.add(qe3Var2);
-                                        zArr[i8] = true;
-                                    }
-                                    i8++;
-                                    i3 = i9;
-                                }
-                                randomAccess = arrayList2;
-                            }
-                            i2 = i3;
-                            arrayList.add(randomAccess);
-                        }
-                        i7++;
-                        i3 = i2;
-                    }
-                }
-            }
-            i4++;
-            ow4Var2 = ow4Var;
-            i3 = i3;
+        if (ct4.K(2)) {
+            Log.v("FragmentManager", "Executing operations from null to null");
         }
         if (arrayList.isEmpty()) {
-            return null;
+            throw new NoSuchElementException("List is empty.");
         }
-        List list = (List) Collections.max(arrayList, comparator);
-        int[] iArr2 = new int[list.size()];
-        for (int i10 = 0; i10 < list.size(); i10++) {
-            iArr2[i10] = ((qe3) list.get(i10)).c;
-        }
-        qe3 qe3Var3 = (qe3) list.get(0);
-        return Pair.create(new j84(qe3Var3.b, iArr2), Integer.valueOf(qe3Var3.a));
+        throw null;
     }
 
-    public final void i(h7c h7cVar) {
-        if (h7cVar == null) {
+    public final void b() {
+        if (!this.a.isAttachedToWindow()) {
+            c();
+            this.e = false;
             return;
         }
-        if (h7cVar instanceof ne3) {
-            this.g = (ne3) h7cVar;
-            return;
+        synchronized (this.b) {
+            ArrayList arrayList = new ArrayList(this.c);
+            this.c.clear();
+            int size = arrayList.size();
+            int i = 0;
+            while (i < size) {
+                Object obj = arrayList.get(i);
+                i++;
+                iua iuaVar = (iua) obj;
+                if (!this.b.isEmpty()) {
+                    throw null;
+                }
+                iuaVar.getClass();
+            }
+            int size2 = arrayList.size();
+            int i2 = 0;
+            while (i2 < size2) {
+                Object obj2 = arrayList.get(i2);
+                i2++;
+                iua iuaVar2 = (iua) obj2;
+                if (this.d) {
+                    if (ct4.K(2)) {
+                        Log.v("FragmentManager", "SpecialEffectsController: Completing non-seekable operation " + iuaVar2);
+                    }
+                    iuaVar2.b();
+                    throw null;
+                }
+                if (ct4.K(2)) {
+                    Log.v("FragmentManager", "SpecialEffectsController: Cancelling operation " + iuaVar2);
+                }
+                iuaVar2.a(this.a);
+                this.d = false;
+                this.c.add(iuaVar2);
+            }
+            if (this.b.isEmpty()) {
+                return;
+            }
+            e();
+            ArrayList arrayList2 = new ArrayList(this.b);
+            if (arrayList2.isEmpty()) {
+                return;
+            }
+            this.b.clear();
+            this.c.addAll(arrayList2);
+            if (ct4.K(2)) {
+                Log.v("FragmentManager", "SpecialEffectsController: Executing pending operations");
+            }
+            a(arrayList2, this.e);
+            throw null;
         }
-        me3 me3Var = new me3(this.g);
-        me3Var.d(h7cVar);
-        this.g = new ne3(me3Var);
     }
 
-    public final void m(h7c h7cVar) {
-        if (h7cVar instanceof ne3) {
-            n((ne3) h7cVar);
+    public final void c() {
+        String str;
+        String str2;
+        if (ct4.K(2)) {
+            Log.v("FragmentManager", "SpecialEffectsController: Forcing all operations to complete");
         }
-        me3 me3Var = new me3(this.f);
-        me3Var.d(h7cVar);
-        n(new ne3(me3Var));
+        boolean isAttachedToWindow = this.a.isAttachedToWindow();
+        synchronized (this.b) {
+            e();
+            d(this.b);
+            ArrayList arrayList = new ArrayList(this.c);
+            int size = arrayList.size();
+            int i = 0;
+            int i2 = 0;
+            while (i2 < size) {
+                Object obj = arrayList.get(i2);
+                i2++;
+                ((iua) obj).getClass();
+            }
+            int size2 = arrayList.size();
+            int i3 = 0;
+            while (i3 < size2) {
+                Object obj2 = arrayList.get(i3);
+                i3++;
+                iua iuaVar = (iua) obj2;
+                if (ct4.K(2)) {
+                    if (isAttachedToWindow) {
+                        str2 = "";
+                    } else {
+                        str2 = "Container " + this.a + " is not attached to window. ";
+                    }
+                    Log.v("FragmentManager", "SpecialEffectsController: " + str2 + "Cancelling running operation " + iuaVar);
+                }
+                iuaVar.a(this.a);
+            }
+            ArrayList arrayList2 = new ArrayList(this.b);
+            int size3 = arrayList2.size();
+            int i4 = 0;
+            while (i4 < size3) {
+                Object obj3 = arrayList2.get(i4);
+                i4++;
+                ((iua) obj3).getClass();
+            }
+            int size4 = arrayList2.size();
+            while (i < size4) {
+                Object obj4 = arrayList2.get(i);
+                i++;
+                iua iuaVar2 = (iua) obj4;
+                if (ct4.K(2)) {
+                    if (isAttachedToWindow) {
+                        str = "";
+                    } else {
+                        str = "Container " + this.a + " is not attached to window. ";
+                    }
+                    Log.v("FragmentManager", "SpecialEffectsController: " + str + "Cancelling pending operation " + iuaVar2);
+                }
+                iuaVar2.a(this.a);
+            }
+        }
     }
 
-    public final void n(ne3 ne3Var) {
-        boolean equals = this.f.equals(ne3Var);
-        this.f = ne3Var;
-        if (equals) {
-            return;
+    public final void d(ArrayList arrayList) {
+        if (arrayList.size() > 0) {
+            throw null;
         }
-        if (ne3Var.A0 && this.d == null) {
-            bld.f("DefaultTrackSelector", "Audio channel count constraints cannot be applied without reference to Context. Build the track selector instance with one of the non-deprecated constructors that take a Context argument.");
+        ArrayList arrayList2 = new ArrayList();
+        int size = arrayList.size();
+        int i = 0;
+        while (i < size) {
+            Object obj = arrayList.get(i);
+            i++;
+            ((iua) obj).getClass();
+            pn2.d(null, arrayList2);
         }
-        i84 i84Var = this.a;
-        if (i84Var != null) {
-            i84Var.h.c(10, ne3Var).b();
+        List k = jn2.k(jn2.m(arrayList2));
+        int size2 = k.size();
+        for (int i2 = 0; i2 < size2; i2++) {
+            hua huaVar = (hua) k.get(i2);
+            huaVar.getClass();
+            ViewGroup viewGroup = this.a;
+            viewGroup.getClass();
+            if (!huaVar.a) {
+                huaVar.c(viewGroup);
+            }
+            huaVar.a = true;
+        }
+    }
+
+    public final void e() {
+        ArrayList arrayList = this.b;
+        int size = arrayList.size();
+        int i = 0;
+        while (i < size) {
+            Object obj = arrayList.get(i);
+            i++;
+            ((iua) obj).getClass();
         }
     }
 }

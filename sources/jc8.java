@@ -1,154 +1,123 @@
 // default package
 
-import android.content.Context;
-import android.graphics.Bitmap;
+import android.app.Activity;
 import android.graphics.Canvas;
+import android.graphics.Color;
 import android.graphics.Paint;
-import android.graphics.drawable.Drawable;
-import org.telegram.messenger.ImageReceiver;
-import org.telegram.messenger.beta.R;
+import android.graphics.RectF;
+import android.view.MotionEvent;
+import android.view.View;
+import android.view.ViewGroup;
+import android.widget.FrameLayout;
+import org.telegram.tgnet.TLObject;
+import org.telegram.ui.ActionBar.a;
 
-/* compiled from: r8-map-id-f62e236920763c998eb624a0ee24bec0d616b5d14d253ce5ce80e1d3a8d76c43 */
+/* compiled from: r8-map-id-a1fbd2bd6d1f506293aad2a8b3024b9d8b92e90e827b38a0958e3a1a37fff2c9 */
 /* loaded from: classes2.dex */
-public final class jc8 extends ne0 {
-    public final Paint H;
-    public long I;
-    public Drawable J;
-    public Drawable K;
-    public final /* synthetic */ nc8 L;
+public final class jc8 extends FrameLayout {
+    public final RectF a;
+    public boolean b;
+    public final /* synthetic */ Activity c;
+    public final /* synthetic */ rc8 d;
 
     /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
-    public jc8(nc8 nc8Var, Context context) {
-        super(context);
-        this.L = nc8Var;
-        this.H = new Paint(1);
-    }
-
-    /* JADX WARN: Removed duplicated region for block: B:28:0x00cb  */
-    /* JADX WARN: Removed duplicated region for block: B:37:0x0105  */
-    /* JADX WARN: Removed duplicated region for block: B:47:0x0161  */
-    /* JADX WARN: Removed duplicated region for block: B:72:? A[RETURN, SYNTHETIC] */
-    /* JADX WARN: Removed duplicated region for block: B:73:0x0151  */
-    @Override // ne0, android.view.View
-    /*
-        Code decompiled incorrectly, please refer to instructions dump.
-    */
-    public final void onDraw(Canvas canvas) {
-        Canvas canvas2;
-        float f;
-        rr6 rr6Var;
-        Drawable drawable;
-        int k;
-        nc8 nc8Var = this.L;
-        Paint paint = nc8Var.K;
-        vl vlVar = this.e;
-        ImageReceiver imageReceiver = vlVar != null ? vlVar.k : this.a;
-        if (imageReceiver == null) {
-            return;
-        }
-        if (this.c == -1 || this.d == -1) {
-            imageReceiver.i0(0.0f, 0.0f, getWidth(), getHeight());
-            this.b.i0(0.0f, 0.0f, getWidth(), getHeight());
-        } else {
-            float width = (getWidth() - this.c) / 2;
-            int height = getHeight();
-            imageReceiver.i0(width, (height - r3) / 2, this.c, this.d);
-            ImageReceiver imageReceiver2 = this.b;
-            float width2 = (getWidth() - this.c) / 2;
-            int height2 = getHeight();
-            imageReceiver2.i0(width2, (height2 - r4) / 2, this.c, this.d);
-        }
-        if (!nc8Var.e0) {
-            ImageReceiver imageReceiver3 = nc8Var.a.getImageReceiver();
-            if (imageReceiver3.E() && imageReceiver3.i1 == 1.0f && imageReceiver3.R0) {
-                Bitmap n = imageReceiver3.n();
-                k = (n == null || n.hasAlpha()) ? nc8Var.d0 : 0;
-            } else {
-                k = yn2.k(etb.v0(etb.X9, nc8Var.M), nc8Var.d0);
-            }
-            if (k != 0) {
-                paint.setColor(k);
-                canvas2 = canvas;
-                canvas2.drawRect(0.0f, 0.0f, getWidth(), getHeight(), paint);
-                imageReceiver.h(canvas2, null);
-                if (nc8Var.P) {
-                    this.b.h(canvas2, null);
-                    if (nc8Var.O == null) {
-                        if (nc8Var.N == null) {
-                            mua muaVar = new mua();
-                            nc8Var.N = muaVar;
-                            muaVar.i(yn2.o(-1, 82));
-                        }
-                        nc8Var.N.setBounds(0, 0, getWidth(), getHeight());
-                        nc8Var.N.draw(canvas2);
-                    }
-                    invalidate();
-                }
-                f = nc8Var.W;
-                Bitmap bitmap = nc8Var.U;
-                if (f == 1.0f) {
-                    if (bitmap != null) {
-                        int interpolation = (int) (q53.f.getInterpolation(1.0f - f) * 255.0f);
-                        Paint paint2 = this.H;
-                        paint2.setAlpha(interpolation);
-                        canvas2.drawBitmap(nc8Var.U, 0.0f, 0.0f, paint2);
-                        long min = Math.min(16L, System.currentTimeMillis() - this.I);
-                        Float f2 = nc8Var.V;
-                        nc8Var.W = rw6.A(min, f2 == null ? 250.0f : f2.floatValue(), nc8Var.W, 1.0f);
-                        this.I = System.currentTimeMillis();
-                        invalidate();
-                        if (nc8Var.O != null) {
-                            nc8Var.b.invalidate();
-                        }
-                    }
-                } else if (bitmap != null) {
-                    bitmap.recycle();
-                    nc8Var.U = null;
-                    nc8Var.V = null;
-                    invalidate();
-                }
-                if (nc8Var.s) {
-                    return;
-                }
-                lc8 lc8Var = nc8Var.a0;
-                if ((lc8Var == null || !((u62) ((fe1) lc8Var).b).s) && (rr6Var = nc8Var.I) != null && rr6Var.h() && nc8Var.I.d()) {
-                    if (nc8Var.I.i()) {
-                        drawable = this.K;
-                        if (drawable == null) {
-                            drawable = getContext().getResources().getDrawable(R.drawable.media_live_off).mutate();
-                            this.K = drawable;
-                        }
-                    } else {
-                        drawable = this.J;
-                        if (drawable == null) {
-                            drawable = getContext().getResources().getDrawable(R.drawable.media_live_on).mutate();
-                            this.J = drawable;
-                        }
-                    }
-                    drawable.setBounds((int) (imageReceiver.L0 + gl.M(8.0f)), (int) (imageReceiver.M0 + gl.M(8.0f)), (int) (imageReceiver.L0 + gl.M(30.0f)), (int) (imageReceiver.M0 + gl.M(26.0f)));
-                    drawable.draw(canvas2);
-                    return;
-                }
-                return;
-            }
-        }
-        canvas2 = canvas;
-        imageReceiver.h(canvas2, null);
-        if (nc8Var.P) {
-        }
-        f = nc8Var.W;
-        Bitmap bitmap2 = nc8Var.U;
-        if (f == 1.0f) {
-        }
-        if (nc8Var.s) {
-        }
+    public jc8(rc8 rc8Var, Activity activity, Activity activity2) {
+        super(activity);
+        this.d = rc8Var;
+        this.c = activity2;
+        this.a = new RectF();
     }
 
     @Override // android.view.View
+    public final void onDraw(Canvas canvas) {
+        rc8 rc8Var = this.d;
+        Paint paint = rc8Var.q1;
+        int i = rc8Var.r1 - rc8Var.r0;
+        int M = ol.M(30.0f) + getMeasuredHeight() + rc8Var.r0;
+        float M2 = ol.M(12.0f);
+        int i2 = rc8Var.r0;
+        float min = ((float) (i + i2)) < M2 ? 1.0f - Math.min(1.0f, ((M2 - i) - i2) / M2) : 1.0f;
+        int i3 = ol.m;
+        int i4 = i + i3;
+        rc8Var.q0.setBounds(0, i4, getMeasuredWidth(), M - i3);
+        rc8Var.q0.draw(canvas);
+        if (min != 1.0f) {
+            paint.setColor(xtb.v0(xtb.h5, rc8Var.H0));
+            float f = rc8Var.s0;
+            float f2 = rc8Var.r0 + i4;
+            float measuredWidth = getMeasuredWidth() - rc8Var.s0;
+            float M3 = ol.M(24.0f) + rc8Var.r0 + i4;
+            RectF rectF = this.a;
+            rectF.set(f, f2, measuredWidth, M3);
+            float f3 = M2 * min;
+            canvas.drawRoundRect(rectF, f3, f3, paint);
+        }
+        int v0 = xtb.v0(xtb.h5, rc8Var.H0);
+        paint.setColor(Color.argb((int) (rc8Var.k1.getAlpha() * 255.0f), (int) (Color.red(v0) * 0.8f), (int) (Color.green(v0) * 0.8f), (int) (Color.blue(v0) * 0.8f)));
+        canvas.drawRect(rc8Var.s0, 0.0f, getMeasuredWidth() - rc8Var.s0, ol.m, paint);
+    }
+
+    @Override // android.view.ViewGroup
+    public final boolean onInterceptTouchEvent(MotionEvent motionEvent) {
+        if (motionEvent.getAction() == 0) {
+            rc8 rc8Var = this.d;
+            if (rc8Var.r1 != 0 && motionEvent.getY() < rc8Var.r1 && rc8Var.k1.getAlpha() == 0.0f) {
+                rc8Var.dismiss();
+                return true;
+            }
+        }
+        return super.onInterceptTouchEvent(motionEvent);
+    }
+
+    @Override // android.widget.FrameLayout, android.view.ViewGroup, android.view.View
+    public final void onLayout(boolean z, int i, int i2, int i3, int i4) {
+        rc8 rc8Var = this.d;
+        rc8Var.p1 = true;
+        super.onLayout(z, i, i2, i3, i4);
+        rc8Var.p1 = false;
+        rc8Var.z0(false);
+    }
+
+    @Override // android.widget.FrameLayout, android.view.View
     public final void onMeasure(int i, int i2) {
-        super.onMeasure(i, i2);
-        nc8 nc8Var = this.L;
-        rr6 rr6Var = nc8Var.I;
-        nc8Var.i(rr6Var != null && rr6Var.M);
+        int size = View.MeasureSpec.getSize(i2);
+        this.b = true;
+        rc8 rc8Var = this.d;
+        kc8 kc8Var = rc8Var.i1;
+        int i3 = rc8Var.s0;
+        setPadding(i3, ol.m, i3, 0);
+        this.b = false;
+        int paddingTop = size - getPaddingTop();
+        View.MeasureSpec.getSize(i);
+        ((FrameLayout.LayoutParams) rc8Var.l1.getLayoutParams()).topMargin = a.getCurrentActionBarHeight();
+        this.b = true;
+        int M = ol.M(80.0f);
+        gj4 gj4Var = rc8Var.h1;
+        int i4 = ((rc8) gj4Var.b).u1;
+        for (int i5 = 0; i5 < i4; i5++) {
+            ViewGroup O = gj4Var.O(this.c, i5);
+            O.measure(i, 0);
+            M += O.getMeasuredHeight();
+        }
+        int i6 = M < paddingTop ? paddingTop - M : paddingTop / 5;
+        if (kc8Var.getPaddingTop() != i6) {
+            kc8Var.getPaddingTop();
+            kc8Var.setPadding(0, i6, 0, 0);
+        }
+        this.b = false;
+        super.onMeasure(i, View.MeasureSpec.makeMeasureSpec(size, TLObject.FLAG_30));
+    }
+
+    @Override // android.view.View
+    public final boolean onTouchEvent(MotionEvent motionEvent) {
+        return !this.d.I && super.onTouchEvent(motionEvent);
+    }
+
+    @Override // android.view.View, android.view.ViewParent
+    public final void requestLayout() {
+        if (this.b) {
+            return;
+        }
+        super.requestLayout();
     }
 }

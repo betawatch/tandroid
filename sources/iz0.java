@@ -1,50 +1,44 @@
 // default package
 
-/* compiled from: r8-map-id-f62e236920763c998eb624a0ee24bec0d616b5d14d253ce5ce80e1d3a8d76c43 */
-/* loaded from: classes.dex */
-public final class iz0 implements gz0 {
-    public final n28 a;
-    public final int b;
-    public final int c;
-    public int d;
-    public short e;
+/* compiled from: r8-map-id-a1fbd2bd6d1f506293aad2a8b3024b9d8b92e90e827b38a0958e3a1a37fff2c9 */
+/* loaded from: classes2.dex */
+public final class iz0 extends uc9 {
+    public final /* synthetic */ uc9 a;
+    public final /* synthetic */ jz0 b;
 
-    public iz0(il7 il7Var) {
-        n28 n28Var = il7Var.e;
-        this.a = n28Var;
-        n28Var.N(12);
-        this.c = n28Var.E() & or7.d4;
-        this.b = n28Var.E();
+    public iz0(jz0 jz0Var, uc9 uc9Var) {
+        this.b = jz0Var;
+        this.a = uc9Var;
     }
 
-    @Override // gz0
-    public final int a() {
-        return -1;
+    @Override // uc9
+    public final void a() {
+        this.a.a();
     }
 
-    @Override // gz0
-    public final int b() {
-        return this.b;
+    @Override // uc9
+    public final void b(int i, int i2) {
+        this.a.b(i + (!((lz0) this.b.f).F1 ? 1 : 0), i2);
     }
 
-    /* JADX WARN: Type inference failed for: r0v4, types: [int, short] */
-    @Override // gz0
-    public final int c() {
-        n28 n28Var = this.a;
-        int i = this.c;
-        if (i == 8) {
-            return n28Var.A();
-        }
-        if (i == 16) {
-            return n28Var.H();
-        }
-        int i2 = this.d;
-        this.d = i2 + 1;
-        if (i2 % 2 != 0) {
-            return this.e & 15;
-        }
-        ?? A = n28Var.A();
-        this.e = A;
-        return (A & or7.O3) >> 4;
+    @Override // uc9
+    public final void c(int i, int i2, Object obj) {
+        this.a.c(i + (!((lz0) this.b.f).F1 ? 1 : 0), i2, obj);
+    }
+
+    @Override // uc9
+    public final void d(int i, int i2) {
+        this.a.d(i + (!((lz0) this.b.f).F1 ? 1 : 0), i2);
+    }
+
+    @Override // uc9
+    public final void e(int i, int i2) {
+        int i3 = !((lz0) this.b.f).F1 ? 1 : 0;
+        this.a.e(i + i3, i2 + i3);
+    }
+
+    @Override // uc9
+    public final void f(int i, int i2) {
+        this.a.f(i + (!((lz0) this.b.f).F1 ? 1 : 0), i2);
     }
 }

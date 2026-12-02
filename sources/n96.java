@@ -1,36 +1,31 @@
 // default package
 
-import java.util.ArrayList;
+import android.content.Context;
+import android.graphics.Canvas;
 
-/* compiled from: r8-map-id-f62e236920763c998eb624a0ee24bec0d616b5d14d253ce5ce80e1d3a8d76c43 */
-/* loaded from: classes.dex */
-public final class n96 {
-    public StringBuilder d;
-    public String e;
-    public String f;
-    public char g;
-    public StringBuilder h;
-    public int a = 1;
-    public final StringBuilder b = new StringBuilder();
-    public final ArrayList c = new ArrayList();
-    public boolean i = false;
+/* compiled from: r8-map-id-a1fbd2bd6d1f506293aad2a8b3024b9d8b92e90e827b38a0958e3a1a37fff2c9 */
+/* loaded from: classes2.dex */
+public final class n96 extends u1 {
+    public final /* synthetic */ byte b = 1;
 
-    public final void a() {
-        if (this.i) {
-            String a = b64.a(this.f);
-            StringBuilder sb = this.h;
-            String a2 = sb != null ? b64.a(sb.toString()) : null;
-            String str = this.e;
-            m96 m96Var = new m96();
-            m96Var.g = str;
-            m96Var.h = a;
-            m96Var.i = a2;
-            this.c.add(m96Var);
-            this.d = null;
-            this.i = false;
-            this.e = null;
-            this.f = null;
-            this.h = null;
+    public /* synthetic */ n96(Context context) {
+        super(context, (byte) 9);
+    }
+
+    @Override // android.view.ViewGroup, android.view.View
+    public final void dispatchDraw(Canvas canvas) {
+        switch (this.b) {
+            case 0:
+                super.dispatchDraw(canvas);
+                break;
+            default:
+                super.dispatchDraw(canvas);
+                invalidate();
+                break;
         }
+    }
+
+    public n96(t96 t96Var, Context context) {
+        super(context, (byte) 9);
     }
 }

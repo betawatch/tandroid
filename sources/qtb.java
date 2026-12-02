@@ -1,59 +1,27 @@
 // default package
 
-import android.content.Context;
-import android.graphics.Canvas;
-import android.graphics.Paint;
-import android.view.View;
-import android.view.accessibility.AccessibilityNodeInfo;
-import android.widget.Button;
-import org.telegram.tgnet.TLObject;
-
-/* compiled from: r8-map-id-f62e236920763c998eb624a0ee24bec0d616b5d14d253ce5ce80e1d3a8d76c43 */
+/* compiled from: r8-map-id-a1fbd2bd6d1f506293aad2a8b3024b9d8b92e90e827b38a0958e3a1a37fff2c9 */
 /* loaded from: classes2.dex */
-public final class qtb extends View {
-    public static final /* synthetic */ int c = 0;
-    public final Paint a;
-    public int[] b;
+public enum qtb {
+    h(xtb.rg, xtb.sg, xtb.tg, xtb.Gg, xtb.Hg, xtb.Ig),
+    n(xtb.ug, xtb.vg, xtb.wg, xtb.Jg, xtb.Kg, xtb.Lg),
+    r(xtb.xg, xtb.yg, xtb.zg, xtb.Mg, xtb.Ng, xtb.Og),
+    s(xtb.Ag, xtb.Bg, xtb.Cg, xtb.Pg, xtb.Qg, xtb.Rg),
+    w(xtb.Dg, xtb.Eg, xtb.Fg, xtb.Sg, xtb.Tg, xtb.Ug);
 
-    public qtb(Context context) {
-        super(context);
-        this.a = new Paint(1);
-        this.b = new int[7];
-    }
+    public final int a;
+    public final int b;
+    public final int c;
+    public final int d;
+    public final int e;
+    public final int f;
 
-    @Override // android.view.View
-    public final void onDraw(Canvas canvas) {
-        float measuredWidth = getMeasuredWidth() * 0.5f;
-        float measuredHeight = getMeasuredHeight() * 0.5f;
-        float M = gl.M(5.0f);
-        float M2 = gl.M(20.0f) - M;
-        Paint.Style style = Paint.Style.FILL;
-        Paint paint = this.a;
-        paint.setStyle(style);
-        int i = 0;
-        paint.setColor(this.b[0]);
-        canvas.drawCircle(measuredWidth, measuredHeight, M, paint);
-        double d = 0.0d;
-        while (i < 6) {
-            float sin = (((float) Math.sin(d)) * M2) + measuredWidth;
-            float cos = measuredHeight - (((float) Math.cos(d)) * M2);
-            i++;
-            paint.setColor(this.b[i]);
-            canvas.drawCircle(sin, cos, M, paint);
-            d += 1.0471975511965976d;
-        }
-    }
-
-    @Override // android.view.View
-    public final void onInitializeAccessibilityNodeInfo(AccessibilityNodeInfo accessibilityNodeInfo) {
-        super.onInitializeAccessibilityNodeInfo(accessibilityNodeInfo);
-        accessibilityNodeInfo.setText(ue6.M0(2131751972, "ColorPickerMainColor"));
-        accessibilityNodeInfo.setClassName(Button.class.getName());
-        accessibilityNodeInfo.setEnabled(true);
-    }
-
-    @Override // android.view.View
-    public final void onMeasure(int i, int i2) {
-        super.onMeasure(View.MeasureSpec.makeMeasureSpec(gl.M(62.0f), TLObject.FLAG_30), View.MeasureSpec.makeMeasureSpec(gl.M(62.0f), TLObject.FLAG_30));
+    qtb(int i, int i2, int i3, int i4, int i5, int i6) {
+        this.a = i;
+        this.b = i2;
+        this.c = i3;
+        this.d = i4;
+        this.e = i5;
+        this.f = i6;
     }
 }

@@ -1,60 +1,173 @@
 // default package
 
-import android.animation.Animator;
-import android.animation.AnimatorListenerAdapter;
+import j$.util.Objects;
+import java.util.HashMap;
+import org.telegram.messenger.support.LongSparseIntArray;
+import org.telegram.tgnet.TLRPC;
+import org.telegram.tgnet.tl.TL_chatlists;
 
-/* compiled from: r8-map-id-f62e236920763c998eb624a0ee24bec0d616b5d14d253ce5ce80e1d3a8d76c43 */
+/* compiled from: r8-map-id-a1fbd2bd6d1f506293aad2a8b3024b9d8b92e90e827b38a0958e3a1a37fff2c9 */
 /* loaded from: classes2.dex */
-public final class am3 extends AnimatorListenerAdapter {
-    public final /* synthetic */ byte a;
-    public final /* synthetic */ zc9 b;
-    public final /* synthetic */ tg3 c;
-    public final /* synthetic */ xi3 d;
+public final class am3 extends ka {
+    public final TLRPC.Dialog c;
+    public final TLRPC.RecentMeUrl d;
+    public final TLRPC.TL_contact e;
+    public final boolean f;
+    public final boolean g;
+    public final boolean h;
+    public final TL_chatlists.TL_chatlists_chatlistUpdates i;
+    public final int j;
+    public final int k;
+    public final String l;
+    public final TLRPC.Chat m;
+    public final TLRPC.User n;
 
-    public /* synthetic */ am3(xi3 xi3Var, zc9 zc9Var, tg3 tg3Var, byte b) {
-        this.a = b;
-        this.d = xi3Var;
-        this.b = zc9Var;
-        this.c = tg3Var;
-    }
-
-    @Override // android.animation.AnimatorListenerAdapter, android.animation.Animator.AnimatorListener
-    public final void onAnimationEnd(Animator animator) {
-        byte b = this.a;
-        zc9 zc9Var = this.b;
-        xi3 xi3Var = this.d;
-        tg3 tg3Var = this.c;
-        switch (b) {
-            case 0:
-                animator.removeAllListeners();
-                tg3Var.setClipProgress(0.0f);
-                tg3Var.setElevation(0.0f);
-                xi3Var.d(zc9Var);
-                xi3Var.x.remove(zc9Var);
-                xi3Var.A();
-                break;
-            default:
-                animator.removeAllListeners();
-                tg3Var.setClipProgress(0.0f);
-                tg3Var.setElevation(0.0f);
-                xi3Var.d(zc9Var);
-                xi3Var.x.remove(zc9Var);
-                xi3Var.A();
-                break;
+    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
+    public am3(cm3 cm3Var, int i, TLRPC.Dialog dialog) {
+        super(i, true);
+        LongSparseIntArray longSparseIntArray = cm3Var.Y;
+        this.c = dialog;
+        if (dialog != null) {
+            int i2 = longSparseIntArray.get(dialog.id, -1);
+            if (i2 >= 0) {
+                this.k = i2;
+            } else {
+                int i3 = cm3Var.X;
+                cm3Var.X = i3 + 1;
+                this.k = i3;
+                longSparseIntArray.put(dialog.id, i3);
+            }
+        } else if (i == 19) {
+            this.k = 5;
+        } else {
+            int i4 = cm3Var.X;
+            cm3Var.X = i4 + 1;
+            this.k = i4;
+        }
+        if (dialog != null) {
+            int i5 = cm3Var.h;
+            int i6 = cm3Var.G;
+            if (i5 == 7 || i5 == 8) {
+                fg7 fg7Var = zg7.s1(i6).N[cm3Var.h == 8 ? (char) 1 : (char) 0];
+                this.g = fg7Var != null && fg7Var.j.indexOfKey(dialog.id) >= 0;
+            } else {
+                this.g = dialog.pinned;
+            }
+            this.h = dialog.isFolder;
+            this.f = zg7.s1(i6).u2(dialog.id);
         }
     }
 
-    @Override // android.animation.AnimatorListenerAdapter, android.animation.Animator.AnimatorListener
-    public final void onAnimationStart(Animator animator) {
-        byte b = this.a;
-        xi3 xi3Var = this.d;
-        switch (b) {
-            case 0:
-                xi3Var.y();
-                break;
-            default:
-                xi3Var.y();
-                break;
+    public final int hashCode() {
+        return Objects.hash(this.c, this.m, this.d, this.e, this.l);
+    }
+
+    public am3(cm3 cm3Var, String str) {
+        super(22, false);
+        HashMap hashMap = cm3Var.Z;
+        Integer num = (Integer) hashMap.get(str);
+        if (num != null) {
+            this.k = num.intValue();
+        } else {
+            int i = cm3Var.X;
+            cm3Var.X = i + 1;
+            this.k = i;
+            hashMap.put(str, Integer.valueOf(i));
         }
+        this.l = str;
+    }
+
+    public am3(cm3 cm3Var, TLRPC.User user) {
+        super(23, false);
+        this.n = user;
+        long j = user.id;
+        LongSparseIntArray longSparseIntArray = cm3Var.Y;
+        int i = longSparseIntArray.get(j, -1);
+        if (i >= 0) {
+            this.k = i;
+            return;
+        }
+        int i2 = cm3Var.X;
+        cm3Var.X = i2 + 1;
+        this.k = i2;
+        longSparseIntArray.put(user.id, i2);
+    }
+
+    public am3(cm3 cm3Var, TLRPC.Chat chat) {
+        super(23, false);
+        this.m = chat;
+        long j = chat.id;
+        LongSparseIntArray longSparseIntArray = cm3Var.Y;
+        int i = longSparseIntArray.get(-j, -1);
+        if (i >= 0) {
+            this.k = i;
+            return;
+        }
+        int i2 = cm3Var.X;
+        cm3Var.X = i2 + 1;
+        this.k = i2;
+        longSparseIntArray.put(-chat.id, i2);
+    }
+
+    public am3(cm3 cm3Var, TL_chatlists.TL_chatlists_chatlistUpdates tL_chatlists_chatlistUpdates) {
+        super(17, true);
+        this.i = tL_chatlists_chatlistUpdates;
+        int i = cm3Var.X;
+        cm3Var.X = i + 1;
+        this.k = i;
+    }
+
+    public am3(cm3 cm3Var, TLRPC.RecentMeUrl recentMeUrl) {
+        super(4, true);
+        this.d = recentMeUrl;
+        int i = cm3Var.X;
+        cm3Var.X = i + 1;
+        this.k = i;
+    }
+
+    public am3(cm3 cm3Var, int i) {
+        super(i, true);
+        this.j = i;
+        if (i == 10) {
+            this.k = 1;
+        } else {
+            if (i == 19) {
+                this.k = 5;
+                return;
+            }
+            int i2 = cm3Var.X;
+            cm3Var.X = i2 + 1;
+            this.k = i2;
+        }
+    }
+
+    public am3(cm3 cm3Var, int i, int i2) {
+        super(5, true);
+        this.j = i;
+        int i3 = cm3Var.X;
+        cm3Var.X = i3 + 1;
+        this.k = i3;
+    }
+
+    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
+    public am3(cm3 cm3Var, TLRPC.TL_contact tL_contact) {
+        super(6, true);
+        LongSparseIntArray longSparseIntArray = cm3Var.Y;
+        this.e = tL_contact;
+        if (tL_contact != null) {
+            int i = longSparseIntArray.get(tL_contact.user_id, -1);
+            if (i > 0) {
+                this.k = i;
+                return;
+            }
+            int i2 = cm3Var.X;
+            cm3Var.X = i2 + 1;
+            this.k = i2;
+            longSparseIntArray.put(tL_contact.user_id, i2);
+            return;
+        }
+        int i3 = cm3Var.X;
+        cm3Var.X = i3 + 1;
+        this.k = i3;
     }
 }

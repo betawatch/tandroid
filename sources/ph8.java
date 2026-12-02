@@ -1,173 +1,142 @@
 // default package
 
-import android.app.Activity;
-import android.graphics.Canvas;
-import android.graphics.Paint;
-import android.graphics.Point;
-import android.graphics.RectF;
-import android.graphics.drawable.Drawable;
-import android.text.Layout;
-import android.text.StaticLayout;
-import android.text.TextPaint;
 import android.text.TextUtils;
-import android.view.View;
-import org.telegram.tgnet.TLObject;
-import org.telegram.ui.ActionBar.a;
+import java.util.ArrayList;
+import org.telegram.tgnet.TLRPC;
+import org.telegram.ui.PhotoViewer;
 
-/* compiled from: r8-map-id-f62e236920763c998eb624a0ee24bec0d616b5d14d253ce5ce80e1d3a8d76c43 */
+/* compiled from: r8-map-id-a1fbd2bd6d1f506293aad2a8b3024b9d8b92e90e827b38a0958e3a1a37fff2c9 */
 /* loaded from: classes2.dex */
-public final class ph8 extends View {
-    public final Paint a;
-    public final gn b;
-    public final TextPaint c;
-    public StaticLayout d;
-    public float e;
-    public float f;
-    public final gn h;
-    public String n;
-    public boolean r;
-    public final lm s;
-    public boolean w;
-    public int x;
+public final class ph8 extends bi8 {
+    public final gr5 a;
+    public final /* synthetic */ hi8 b;
+    public final /* synthetic */ t87 c;
+    public final /* synthetic */ ls6 d;
+    public final /* synthetic */ boolean e;
+    public final /* synthetic */ boolean f;
+    public final /* synthetic */ PhotoViewer g;
 
-    public ph8(Activity activity) {
-        super(activity);
-        Paint paint = new Paint(1);
-        this.a = paint;
-        TextPaint textPaint = new TextPaint(1);
-        this.c = textPaint;
-        this.r = false;
-        q53 q53Var = q53.h;
-        this.s = new lm(this, 0L, 350L, q53Var);
-        paint.setColor(2130706432);
-        gn gnVar = new gn(false, true, true);
-        this.b = gnVar;
-        gnVar.n(0.3f, 320L, q53Var);
-        gnVar.u(-1);
-        gnVar.w(gl.M(14.0f));
-        gnVar.x(gl.o());
-        gnVar.setCallback(this);
-        gnVar.t("0", true, true);
-        Point point = gl.q;
-        gnVar.N = point.x;
-        textPaint.setColor(-1);
-        textPaint.setTextSize(gl.M(14.0f));
-        textPaint.setTypeface(gl.o());
-        c();
-        gn gnVar2 = new gn(false, true, true);
-        this.h = gnVar2;
-        gnVar2.n(0.3f, 320L, q53Var);
-        gnVar2.u(-1);
-        gnVar2.w(gl.M(14.0f));
-        gnVar2.x(gl.o());
-        gnVar2.setCallback(this);
-        gnVar2.t("0", true, true);
-        gnVar2.N = point.x;
+    public ph8(PhotoViewer photoViewer, hi8 hi8Var, t87 t87Var, ls6 ls6Var, boolean z, boolean z2) {
+        this.g = photoViewer;
+        this.b = hi8Var;
+        this.c = t87Var;
+        this.d = ls6Var;
+        this.e = z;
+        this.f = z2;
+        this.a = photoViewer.B4.p();
     }
 
-    public final void a(int i, int i2) {
-        b(i, i2, true);
+    @Override // bi8, hi8
+    public final void L(int i, pkc pkcVar, boolean z, int i2, int i3, boolean z2) {
+        e0(pkcVar, z, i2, false, z2);
     }
 
-    public final void b(int i, int i2, boolean z) {
-        boolean z2 = false;
-        int max = Math.max(0, i);
-        int max2 = Math.max(max, i2);
-        if (ue6.D0().B != null && !TextUtils.equals(this.n, ue6.D0().B.c)) {
-            c();
+    @Override // bi8, hi8
+    public final ii8 M(t87 t87Var, TLRPC.FileLocation fileLocation, int i, boolean z, boolean z2) {
+        hi8 hi8Var = this.b;
+        if (hi8Var != null) {
+            return hi8Var.M(this.c, null, 0, z, false);
         }
-        this.b.t(String.format("%d", Integer.valueOf(ue6.a0 ? max2 : max)), (!z || this.w || ue6.a0) ? false : true, true);
-        if (!ue6.a0) {
-            max = max2;
-        }
-        String format = String.format("%d", Integer.valueOf(max));
-        if (z && !this.w && !ue6.a0) {
-            z2 = true;
-        }
-        this.h.t(format, z2, true);
-        this.w = !z;
+        return null;
     }
 
-    public final void c() {
-        this.n = ue6.D0().B.c;
-        StaticLayout staticLayout = new StaticLayout(ue6.M0(2131747543, null).replace("%1$d", "").replace("%2$d", ""), this.c, gl.M(200.0f), Layout.Alignment.ALIGN_CENTER, 1.0f, 0.0f, false);
-        this.d = staticLayout;
-        if (staticLayout.getLineCount() >= 1) {
-            this.e = this.d.getLineWidth(0);
-            this.f = this.d.getLineDescent(0);
-        } else {
-            this.e = 0.0f;
-            this.f = 0.0f;
+    @Override // bi8, hi8
+    public final t87 V() {
+        return this.c;
+    }
+
+    @Override // bi8, hi8
+    public final void c(pkc pkcVar) {
+        ls6 ls6Var = this.d;
+        if (ls6Var.w || ls6Var.v || ls6Var.u || pkcVar != null || !TextUtils.isEmpty(ls6Var.a)) {
+            e0(pkcVar, false, 0, true, false);
         }
     }
 
-    public final void d(boolean z, boolean z2) {
-        if (this.r != z) {
-            this.r = z;
-            if (!z) {
-                this.w = true;
+    public final void e0(pkc pkcVar, boolean z, int i, boolean z2, boolean z3) {
+        PhotoViewer photoViewer = this.g;
+        if (photoViewer.k4 != null) {
+            qv1 qv1Var = null;
+            t87 t87Var = this.c;
+            t87 t87Var2 = z2 ? t87Var : null;
+            ls6 ls6Var = this.d;
+            if (t87Var2 != null && !TextUtils.isEmpty(ls6Var.a)) {
+                t87Var2.y1 = ls6Var.a;
+                t87Var2.z1 = ls6Var.n;
             }
-            if (!z2) {
-                this.s.e(true, z ? 1.0f : 0.0f);
+            if (z2 || t87Var == null) {
+                bw1 bw1Var = photoViewer.k4;
+                t87Var = bw1Var.F5;
+                qv1Var = bw1Var.D5;
             }
-            invalidate();
+            qv1 qv1Var2 = qv1Var;
+            t87 t87Var3 = t87Var;
+            if (!ls6Var.b) {
+                t87 t87Var4 = t87Var2;
+                if (ls6Var.h != null) {
+                    k5 accountInstance = photoViewer.k4.getAccountInstance();
+                    String str = ls6Var.h;
+                    String str2 = ls6Var.c;
+                    long a = photoViewer.k4.a();
+                    bw1 bw1Var2 = photoViewer.k4;
+                    dda.Y(accountInstance, str, str2, null, a, t87Var3, bw1Var2.m4, qv1Var2, ls6Var.n, ls6Var.r, null, ls6Var.x, t87Var4, pkcVar, z, i, z3, ls6Var.a, bw1Var2.X6(), 0L, 0L, photoViewer.k4.j7(), photoViewer.k4.y5);
+                    return;
+                }
+                if (ls6Var.I != null) {
+                    k5 accountInstance2 = photoViewer.k4.getAccountInstance();
+                    String str3 = ls6Var.I;
+                    String str4 = ls6Var.c;
+                    long a2 = photoViewer.k4.a();
+                    bw1 bw1Var3 = photoViewer.k4;
+                    dda.Y(accountInstance2, str3, str4, null, a2, t87Var3, bw1Var3.m4, qv1Var2, ls6Var.n, ls6Var.r, null, ls6Var.x, t87Var4, pkcVar, z, i, z3, ls6Var.a, bw1Var3.X6(), 0L, 0L, photoViewer.k4.j7(), photoViewer.k4.y5);
+                    return;
+                }
+                return;
+            }
+            bw1 bw1Var4 = photoViewer.k4;
+            if (pkcVar != null) {
+                k5 accountInstance3 = bw1Var4.getAccountInstance();
+                String str5 = ls6Var.I;
+                long a3 = photoViewer.k4.a();
+                bw1 bw1Var5 = photoViewer.k4;
+                t87 t87Var5 = bw1Var5.m4;
+                ArrayList arrayList = ls6Var.n;
+                t87 t87Var6 = t87Var2;
+                int i2 = ls6Var.x;
+                boolean z4 = ls6Var.M;
+                dda.a0(i2, i, a3, 0L, 0L, photoViewer.k4.j7(), accountInstance3, qv1Var2, t87Var3, t87Var5, t87Var6, photoViewer.k4.y5, bw1Var5.X6(), pkcVar, ls6Var.a, str5, null, arrayList, null, null, z, z3, z4);
+                return;
+            }
+            t87 t87Var7 = t87Var2;
+            k5 accountInstance4 = bw1Var4.getAccountInstance();
+            String str6 = ls6Var.I;
+            long a4 = photoViewer.k4.a();
+            bw1 bw1Var6 = photoViewer.k4;
+            t87 t87Var8 = bw1Var6.m4;
+            ArrayList arrayList2 = ls6Var.n;
+            int i3 = ls6Var.x;
+            boolean z5 = ls6Var.M;
+            dda.a0(i3, i, a4, 0L, 0L, photoViewer.k4.j7(), accountInstance4, qv1Var2, t87Var3, t87Var8, t87Var7, photoViewer.k4.y5, bw1Var6.X6(), null, ls6Var.a, str6, null, arrayList2, null, null, z, z3, z5);
         }
     }
 
-    @Override // android.view.View
-    public final boolean isShown() {
-        return this.r;
+    @Override // bi8, hi8
+    public final boolean h() {
+        return false;
     }
 
-    @Override // android.view.View
-    public final void onDraw(Canvas canvas) {
-        super.onDraw(canvas);
-        float e = this.s.e(false, this.r ? 1.0f : 0.0f);
-        if (e <= 0.0f) {
-            return;
-        }
-        gn gnVar = this.b;
-        float c = gnVar.c() + this.e;
-        gn gnVar2 = this.h;
-        float c2 = gnVar2.c() + c + gl.M(18.0f);
-        float f = ((1.0f - e) * (-gl.M(8.0f))) + this.x;
-        RectF rectF = gl.P;
-        rectF.set((getWidth() - c2) / 2.0f, gl.O(10.0f) + f, (getWidth() + c2) / 2.0f, gl.O(33.0f) + f);
-        Paint paint = this.a;
-        int alpha = paint.getAlpha();
-        paint.setAlpha((int) (alpha * e));
-        canvas.drawRoundRect(rectF, gl.O(12.0f), gl.O(12.0f), paint);
-        paint.setAlpha(alpha);
-        canvas.save();
-        canvas.translate(((getWidth() - c2) / 2.0f) + gl.M(9.0f), f + gl.M(9.5f));
-        gnVar.setBounds(0, 0, (int) gnVar.c(), gl.M(23.0f));
-        int i = (int) (e * 255.0f);
-        gnVar.C = i;
-        gnVar.draw(canvas);
-        canvas.translate(gnVar.c(), 0.0f);
-        canvas.save();
-        canvas.translate((-(this.d.getWidth() - this.e)) / 2.0f, ((this.f / 2.0f) + (gl.M(23.0f) - this.d.getHeight())) / 2.0f);
-        this.c.setAlpha(i);
-        this.d.draw(canvas);
-        canvas.restore();
-        canvas.translate(this.e, 0.0f);
-        gnVar2.setBounds(0, 0, (int) gnVar2.c(), gl.M(23.0f));
-        gnVar2.C = i;
-        gnVar2.draw(canvas);
-        canvas.restore();
+    @Override // bi8, hi8
+    public final gr5 k(int i) {
+        return this.a;
     }
 
-    @Override // android.view.View
-    public final void onMeasure(int i, int i2) {
-        int size = View.MeasureSpec.getSize(i);
-        this.x = a.getCurrentActionBarHeight() + gl.m;
-        this.b.N = size;
-        this.h.N = size;
-        super.onMeasure(View.MeasureSpec.makeMeasureSpec(size, TLObject.FLAG_30), zo8.E(43.0f, this.x, TLObject.FLAG_30));
+    @Override // bi8, hi8
+    public final boolean o() {
+        return this.b != null && this.e;
     }
 
-    @Override // android.view.View
-    public final boolean verifyDrawable(Drawable drawable) {
-        return this.b == drawable || this.h == drawable || super.verifyDrawable(drawable);
+    @Override // bi8, hi8
+    public final boolean q() {
+        return this.b != null && this.f;
     }
 }

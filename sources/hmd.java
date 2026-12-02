@@ -1,17 +1,38 @@
 // default package
 
-import android.os.Looper;
+import java.util.Iterator;
+import java.util.Set;
 
-/* compiled from: r8-map-id-f62e236920763c998eb624a0ee24bec0d616b5d14d253ce5ce80e1d3a8d76c43 */
+/* compiled from: r8-map-id-a1fbd2bd6d1f506293aad2a8b3024b9d8b92e90e827b38a0958e3a1a37fff2c9 */
 /* loaded from: classes.dex */
-public final class hmd {
-    public static final oh6 c = new oh6("MediaRouterOPTListener", null);
-    public final jod a;
-    public final vd9 b;
+public abstract class hmd extends jkd implements Set {
+    public transient mld f;
 
-    public hmd(jod jodVar) {
-        x1f.h(jodVar);
-        this.a = jodVar;
-        this.b = new vd9(Looper.getMainLooper(), (byte) 3);
+    @Override // java.util.Collection, java.util.Set
+    public final boolean equals(Object obj) {
+        if (obj == this || obj == this) {
+            return true;
+        }
+        if (obj instanceof Set) {
+            Set set = (Set) obj;
+            try {
+                if (size() == set.size()) {
+                    return containsAll(set);
+                }
+            } catch (ClassCastException | NullPointerException unused) {
+            }
+        }
+        return false;
+    }
+
+    @Override // java.util.Collection, java.util.Set
+    public final int hashCode() {
+        Iterator it = iterator();
+        int i = 0;
+        while (it.hasNext()) {
+            Object next = it.next();
+            i += next != null ? next.hashCode() : 0;
+        }
+        return i;
     }
 }

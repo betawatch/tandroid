@@ -1,119 +1,192 @@
 // default package
 
+import android.graphics.Canvas;
+import android.graphics.Rect;
+import android.os.SystemClock;
+import android.view.animation.OvershootInterpolator;
+import androidx.recyclerview.widget.RecyclerView;
 import java.util.ArrayList;
-import java.util.List;
-import org.telegram.tgnet.TLRPC;
 
-/* compiled from: r8-map-id-f62e236920763c998eb624a0ee24bec0d616b5d14d253ce5ce80e1d3a8d76c43 */
+/* compiled from: r8-map-id-a1fbd2bd6d1f506293aad2a8b3024b9d8b92e90e827b38a0958e3a1a37fff2c9 */
 /* loaded from: classes2.dex */
-public final class c34 extends w84 {
-    public final qra X;
-    public final /* synthetic */ w34 Y;
+public final class c34 extends gt3 {
+    public int N;
+    public int O;
+    public ArrayList P;
+    public final ArrayList Q = new ArrayList();
+    public final OvershootInterpolator R = new OvershootInterpolator(3.0f);
+    public final /* synthetic */ e34 S;
 
-    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
-    public c34(w34 w34Var) {
-        super(100, true);
-        this.Y = w34Var;
-        this.X = new qra();
-        this.O = new nr1(this, (byte) 5);
+    public c34(e34 e34Var) {
+        this.S = e34Var;
     }
 
-    @Override // w84
-    public final qra B1(int i) {
-        ArrayList<TLRPC.DocumentAttribute> arrayList;
-        TLRPC.Document document;
-        w34 w34Var = this.Y;
-        b34 b34Var = w34Var.k0;
-        cc9 adapter = w34Var.i0.getAdapter();
-        b34 b34Var2 = w34Var.o0;
-        TLRPC.Document document2 = null;
-        r4 = null;
-        ArrayList<TLRPC.DocumentAttribute> arrayList2 = null;
-        if (adapter != b34Var2) {
-            if (b34Var.y.isEmpty()) {
-                arrayList = null;
-                return D1(document2, arrayList);
-            }
-            TLRPC.BotInlineResult botInlineResult = (TLRPC.BotInlineResult) b34Var.y.get(i);
-            document = botInlineResult.document;
-            if (document != null) {
-                arrayList2 = document.attributes;
-            } else {
-                TLRPC.WebDocument webDocument = botInlineResult.content;
-                if (webDocument != null) {
-                    arrayList2 = webDocument.attributes;
-                } else {
-                    TLRPC.WebDocument webDocument2 = botInlineResult.thumb;
-                    if (webDocument2 != null) {
-                        arrayList2 = webDocument2.attributes;
-                    }
-                }
-            }
-            arrayList = arrayList2;
-            document2 = document;
-            return D1(document2, arrayList);
+    @Override // gt3
+    public final void a(Canvas canvas, long j, int i, int i2, float f) {
+        int i3;
+        e34 e34Var = this.S;
+        r44 r44Var = e34Var.o3;
+        ArrayList arrayList = this.P;
+        if (arrayList == null) {
+            return;
         }
-        int i2 = b34Var2.I;
-        if (i <= i2) {
-            if (i == i2) {
-                return null;
-            }
-            document2 = (TLRPC.Document) w34Var.j1.get(i);
-            arrayList = document2.attributes;
-            return D1(document2, arrayList);
-        }
-        TLRPC.BotInlineResult botInlineResult2 = (TLRPC.BotInlineResult) b34Var2.y.get((i - i2) - 1);
-        document = botInlineResult2.document;
-        if (document != null) {
-            arrayList2 = document.attributes;
-        } else {
-            TLRPC.WebDocument webDocument3 = botInlineResult2.content;
-            if (webDocument3 != null) {
-                arrayList2 = webDocument3.attributes;
-            } else {
-                TLRPC.WebDocument webDocument4 = botInlineResult2.thumb;
-                if (webDocument4 != null) {
-                    arrayList2 = webDocument4.attributes;
-                }
-            }
-        }
-        arrayList = arrayList2;
-        document2 = document;
-        return D1(document2, arrayList);
-    }
-
-    public final qra D1(TLRPC.Document document, List list) {
-        TLRPC.PhotoSize x;
-        int i;
-        int i2;
-        qra qraVar = this.X;
-        qraVar.b = 100.0f;
-        qraVar.a = 100.0f;
-        if (document != null && (x = ud4.x(document.thumbs, 90, false, null, false)) != null && (i = x.w) != 0 && (i2 = x.h) != 0) {
-            qraVar.a = i;
-            qraVar.b = i2;
-        }
-        if (list != null) {
-            for (int i3 = 0; i3 < list.size(); i3++) {
-                TLRPC.DocumentAttribute documentAttribute = (TLRPC.DocumentAttribute) list.get(i3);
-                if ((documentAttribute instanceof TLRPC.TL_documentAttributeImageSize) || (documentAttribute instanceof TLRPC.TL_documentAttributeVideo)) {
-                    qraVar.a = documentAttribute.w;
-                    qraVar.b = documentAttribute.h;
+        boolean z = true;
+        boolean z2 = arrayList.size() <= 4 || mka.o() == 0 || !gc6.e(16388);
+        if (!z2) {
+            boolean z3 = r44Var.v2 > 0 && SystemClock.elapsedRealtime() - r44Var.v2 < e34Var.G1();
+            for (int i4 = 0; i4 < this.P.size(); i4++) {
+                a44 a44Var = (a44) this.P.get(i4);
+                if (a44Var.h != 0.0f || a44Var.n != null || ((i3 = a44Var.a) > r44Var.t2 && i3 < r44Var.u2 && z3)) {
                     break;
                 }
             }
         }
-        return qraVar;
+        z = z2;
+        if (!z) {
+            super.a(canvas, j, i, i2, 1.0f);
+            return;
+        }
+        i(System.currentTimeMillis());
+        d(canvas, 1.0f);
+        k();
     }
 
-    @Override // kc9
-    public final int z() {
-        w34 w34Var = this.Y;
-        cc9 adapter = w34Var.i0.getAdapter();
-        b34 b34Var = w34Var.k0;
-        if (adapter == b34Var && b34Var.y.isEmpty()) {
-            return 0;
+    @Override // gt3
+    public final void c(Canvas canvas) {
+        int i = 0;
+        while (true) {
+            ArrayList arrayList = this.Q;
+            if (i >= arrayList.size()) {
+                return;
+            }
+            a44 a44Var = (a44) arrayList.get(i);
+            dm dmVar = a44Var.b;
+            if (dmVar != null) {
+                fr5 fr5Var = a44Var.f[this.L];
+                ul ulVar = dmVar.k;
+                if (ulVar != null) {
+                    ulVar.setAlpha(dmVar.l);
+                    dmVar.k.h(canvas, fr5Var);
+                }
+            }
+            i++;
         }
-        return A() - 1;
+    }
+
+    @Override // gt3
+    public final void d(Canvas canvas, float f) {
+        int i;
+        float f2;
+        dm dmVar;
+        e34 e34Var = this.S;
+        r44 r44Var = e34Var.o3;
+        if (this.P != null) {
+            canvas.save();
+            float f3 = 0.0f;
+            canvas.translate(-this.O, 0.0f);
+            int i2 = 0;
+            float f4 = f;
+            while (i2 < this.P.size()) {
+                a44 a44Var = (a44) this.P.get(i2);
+                if (a44Var.getSpan() == null || (dmVar = (dm) r44Var.e2.get(a44Var.d.getDocumentId())) == null) {
+                    i = i2;
+                    f2 = f3;
+                } else {
+                    int height = (int) (a44Var.getHeight() * 0.03f);
+                    Rect rect = ol.Q;
+                    rect.set(a44Var.getPaddingLeft() + a44Var.getLeft(), height, a44Var.getRight() - a44Var.getPaddingRight(), ((a44Var.getMeasuredHeight() + height) - a44Var.getPaddingBottom()) - a44Var.getPaddingTop());
+                    float f5 = a44Var.h;
+                    float f6 = f5 != f3 ? (((1.0f - f5) * 0.2f) + 0.8f) * 1.0f : 1.0f;
+                    if (r44Var.v2 > 0) {
+                        i = i2;
+                        if (SystemClock.elapsedRealtime() - r44Var.v2 < e34Var.G1() && r44Var.t2 >= 0 && r44Var.u2 >= 0 && r44Var.v2 > 0) {
+                            int S = RecyclerView.S(a44Var);
+                            int i3 = r44Var.t2;
+                            int i4 = S - i3;
+                            int i5 = r44Var.u2 - i3;
+                            if (i4 >= 0 && i4 < i5) {
+                                float max = Math.max(600L, Math.min(55, r7 - i3) * 40);
+                                SystemClock.elapsedRealtime();
+                                float elapsedRealtime = (SystemClock.elapsedRealtime() - r44Var.v2) / max;
+                                f2 = 0.0f;
+                                float interpolation = j63.g.getInterpolation(zze.a(elapsedRealtime, 0.0f, 1.0f));
+                                float f7 = i5;
+                                float f8 = f7 / 4.0f;
+                                float s = ol.s(interpolation, i4, f7, f8);
+                                int i6 = i5 / 4;
+                                f6 *= (this.R.getInterpolation(ol.s(interpolation, i4 + i6, i5 + i6, f8)) * 0.5f) + 0.5f;
+                                f4 *= s;
+                            }
+                        }
+                        f2 = 0.0f;
+                    } else {
+                        i = i2;
+                        f2 = f3;
+                    }
+                    dmVar.setAlpha((int) (255.0f * f4));
+                    dmVar.setBounds(rect);
+                    dmVar.setColorFilter(r44Var.f2);
+                    if (f6 != 1.0f) {
+                        canvas.save();
+                        canvas.scale(f6, f6, rect.centerX(), rect.centerY());
+                        dmVar.draw(canvas);
+                        canvas.restore();
+                    } else {
+                        dmVar.draw(canvas);
+                    }
+                }
+                float f9 = f2;
+                i2 = i + 1;
+                f3 = f9;
+            }
+            canvas.restore();
+        }
+    }
+
+    @Override // gt3
+    public final void g() {
+        int i = 0;
+        while (true) {
+            ArrayList arrayList = this.Q;
+            if (i >= arrayList.size()) {
+                this.S.o3.Q.invalidate();
+                return;
+            }
+            fr5[] fr5VarArr = ((a44) arrayList.get(i)).f;
+            if (fr5VarArr != null) {
+                fr5VarArr[this.L].c();
+            }
+            i++;
+        }
+    }
+
+    @Override // gt3
+    public final void i(long j) {
+        dm dmVar;
+        r44 r44Var = this.S.o3;
+        ArrayList arrayList = this.Q;
+        arrayList.clear();
+        for (int i = 0; i < this.P.size(); i++) {
+            a44 a44Var = (a44) this.P.get(i);
+            om span = a44Var.getSpan();
+            fr5[] fr5VarArr = a44Var.f;
+            if (span != null && (dmVar = (dm) r44Var.e2.get(a44Var.d.getDocumentId())) != null && dmVar.k != null) {
+                dmVar.s(j);
+                ul ulVar = dmVar.k;
+                int i2 = this.L;
+                fr5 Q = ulVar.Q(fr5VarArr[i2], i2);
+                fr5VarArr[i2] = Q;
+                Q.c = j;
+                Q.b = 1.0f;
+                dmVar.setAlpha(es7.d4);
+                int height = (int) (a44Var.getHeight() * 0.03f);
+                Rect rect = ol.Q;
+                rect.set((a44Var.getPaddingLeft() + a44Var.getLeft()) - this.O, height, (a44Var.getRight() - a44Var.getPaddingRight()) - this.O, ((a44Var.getMeasuredHeight() + height) - a44Var.getPaddingTop()) - a44Var.getPaddingBottom());
+                fr5VarArr[i2].d(rect);
+                a44Var.b = dmVar;
+                fr5VarArr[i2].z = dmVar.c() ? r44Var.f2 : null;
+                arrayList.add(a44Var);
+            }
+        }
     }
 }

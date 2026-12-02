@@ -1,77 +1,46 @@
 // default package
 
-/* compiled from: r8-map-id-f62e236920763c998eb624a0ee24bec0d616b5d14d253ce5ce80e1d3a8d76c43 */
+/* compiled from: r8-map-id-a1fbd2bd6d1f506293aad2a8b3024b9d8b92e90e827b38a0958e3a1a37fff2c9 */
 /* loaded from: classes.dex */
-public final class y80 extends m03 {
-    public final String a;
-    public final String b;
-    public final String c;
-    public final String d;
-    public final String e;
-    public final String f;
+public final class y80 {
+    public String a;
+    public String b;
+    public int c;
+    public String d;
+    public String e;
+    public String f;
+    public String g;
+    public String h;
+    public String i;
+    public k90 j;
+    public f90 k;
+    public c90 l;
+    public byte m;
 
-    public y80(String str, String str2, String str3, String str4, String str5, String str6) {
-        this.a = str;
-        this.b = str2;
-        this.c = str3;
-        this.d = str4;
-        this.e = str5;
-        this.f = str6;
-    }
-
-    public final boolean equals(Object obj) {
-        if (obj == this) {
-            return true;
+    public final z80 a() {
+        if (this.m == 1 && this.a != null && this.b != null && this.d != null && this.h != null && this.i != null) {
+            return new z80(this.a, this.b, this.c, this.d, this.e, this.f, this.g, this.h, this.i, this.j, this.k, this.l);
         }
-        if (obj instanceof m03) {
-            y80 y80Var = (y80) ((m03) obj);
-            if (this.a.equals(y80Var.a) && this.b.equals(y80Var.b)) {
-                String str = y80Var.c;
-                String str2 = this.c;
-                if (str2 != null ? str2.equals(str) : str == null) {
-                    String str3 = y80Var.d;
-                    String str4 = this.d;
-                    if (str4 != null ? str4.equals(str3) : str3 == null) {
-                        String str5 = y80Var.e;
-                        String str6 = this.e;
-                        if (str6 != null ? str6.equals(str5) : str5 == null) {
-                            String str7 = y80Var.f;
-                            String str8 = this.f;
-                            if (str8 != null ? str8.equals(str7) : str7 == null) {
-                                return true;
-                            }
-                        }
-                    }
-                }
-            }
+        StringBuilder sb = new StringBuilder();
+        if (this.a == null) {
+            sb.append(" sdkVersion");
         }
-        return false;
-    }
-
-    public final int hashCode() {
-        int hashCode = (((this.a.hashCode() ^ 1000003) * 1000003) ^ this.b.hashCode()) * 1000003;
-        String str = this.c;
-        int hashCode2 = (hashCode ^ (str == null ? 0 : str.hashCode())) * (-721379959);
-        String str2 = this.d;
-        int hashCode3 = (hashCode2 ^ (str2 == null ? 0 : str2.hashCode())) * 1000003;
-        String str3 = this.e;
-        int hashCode4 = (hashCode3 ^ (str3 == null ? 0 : str3.hashCode())) * 1000003;
-        String str4 = this.f;
-        return hashCode4 ^ (str4 != null ? str4.hashCode() : 0);
-    }
-
-    public final String toString() {
-        StringBuilder sb = new StringBuilder("Application{identifier=");
-        sb.append(this.a);
-        sb.append(", version=");
-        sb.append(this.b);
-        sb.append(", displayVersion=");
-        sb.append(this.c);
-        sb.append(", organization=null, installationUuid=");
-        sb.append(this.d);
-        sb.append(", developmentPlatform=");
-        sb.append(this.e);
-        sb.append(", developmentPlatformVersion=");
-        return m00.k(sb, this.f, "}");
+        if (this.b == null) {
+            sb.append(" gmpAppId");
+        }
+        if ((this.m & 1) == 0) {
+            sb.append(" platform");
+        }
+        if (this.d == null) {
+            sb.append(" installationUuid");
+        }
+        if (this.h == null) {
+            sb.append(" buildVersion");
+        }
+        if (this.i == null) {
+            sb.append(" displayVersion");
+        }
+        knb.g(wt2.o("Missing required properties:", sb));
+        return null;
     }
 }

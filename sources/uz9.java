@@ -1,44 +1,114 @@
 // default package
 
-import android.content.Context;
 import android.graphics.Canvas;
-import android.view.accessibility.AccessibilityNodeInfo;
-import org.telegram.ui.Components.ScrollSlidingTextTabStrip;
+import android.graphics.ColorFilter;
+import android.graphics.CornerPathEffect;
+import android.graphics.Paint;
+import android.graphics.Rect;
+import android.graphics.RectF;
+import android.graphics.drawable.Drawable;
+import android.text.StaticLayout;
+import android.view.View;
 
-/* compiled from: r8-map-id-f62e236920763c998eb624a0ee24bec0d616b5d14d253ce5ce80e1d3a8d76c43 */
+/* compiled from: r8-map-id-a1fbd2bd6d1f506293aad2a8b3024b9d8b92e90e827b38a0958e3a1a37fff2c9 */
 /* loaded from: classes2.dex */
-public final class uz9 extends fm {
-    public final lm d;
-    public final /* synthetic */ int e;
-    public final /* synthetic */ ScrollSlidingTextTabStrip f;
+public final class uz9 extends Drawable {
+    public final /* synthetic */ byte a;
+    public int b;
+    public final /* synthetic */ Paint c;
+    public final Object d;
+    public final /* synthetic */ Object e;
+    public final /* synthetic */ Object f;
 
-    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
-    public uz9(ScrollSlidingTextTabStrip scrollSlidingTextTabStrip, Context context, int i) {
-        super(context);
-        this.f = scrollSlidingTextTabStrip;
-        this.e = i;
-        this.d = new lm(360L, this, q53.h);
+    public uz9(View view, View view2, int i, Paint paint) {
+        this.a = (byte) 1;
+        this.e = view;
+        this.f = view2;
+        this.b = i;
+        this.c = paint;
+        this.d = new RectF();
     }
 
-    @Override // fm, android.widget.TextView, android.view.View
-    public final void onDraw(Canvas canvas) {
-        Canvas canvas2;
-        float d = this.d.d(this.f.o0);
-        if (d > 0.0f) {
-            canvas2 = canvas;
-            canvas2.saveLayerAlpha(0.0f, 0.0f, getWidth(), getHeight(), (int) (gl.S1(1.0f, 0.5f, d) * 255.0f));
-        } else {
-            canvas2 = canvas;
-        }
-        super.onDraw(canvas2);
-        if (d > 0.0f) {
-            canvas2.restore();
+    @Override // android.graphics.drawable.Drawable
+    public final void draw(Canvas canvas) {
+        byte b = this.a;
+        Paint paint = this.c;
+        Object obj = this.f;
+        Object obj2 = this.e;
+        Object obj3 = this.d;
+        switch (b) {
+            case 0:
+                da6 da6Var = (da6) obj3;
+                if (this.b > 0) {
+                    RectF rectF = ol.P;
+                    rectF.set(getBounds());
+                    float f = rectF.left;
+                    CornerPathEffect cornerPathEffect = da6.w;
+                    rectF.left = f - (ol.M(5.0f) / 2.0f);
+                    canvas.save();
+                    canvas.saveLayerAlpha(rectF, this.b, 31);
+                    int[] iArr = (int[]) obj2;
+                    canvas.translate(iArr[0], iArr[1]);
+                    canvas.drawPath(da6Var, paint);
+                    canvas.clipPath(da6Var);
+                    ((StaticLayout) obj).draw(canvas);
+                    canvas.restore();
+                    break;
+                }
+                break;
+            default:
+                Rect bounds = getBounds();
+                RectF rectF2 = (RectF) obj3;
+                rectF2.set(bounds.left, bounds.top, bounds.right, bounds.bottom);
+                xtb.s((View) obj2, (View) obj, null);
+                float f2 = this.b;
+                if (paint == null) {
+                    paint = xtb.T0("paintChatActionBackground");
+                }
+                canvas.drawRoundRect(rectF2, f2, f2, paint);
+                if (xtb.b1()) {
+                    canvas.drawRoundRect(rectF2, f2, f2, xtb.T0("paintChatActionBackgroundDarken"));
+                    break;
+                }
+                break;
         }
     }
 
-    @Override // android.view.View
-    public final void onInitializeAccessibilityNodeInfo(AccessibilityNodeInfo accessibilityNodeInfo) {
-        super.onInitializeAccessibilityNodeInfo(accessibilityNodeInfo);
-        accessibilityNodeInfo.setSelected(this.f.r == this.e);
+    @Override // android.graphics.drawable.Drawable
+    public final int getOpacity() {
+        byte b = this.a;
+        return -2;
+    }
+
+    @Override // android.graphics.drawable.Drawable
+    public final void setAlpha(int i) {
+        switch (this.a) {
+            case 0:
+                this.b = i;
+                break;
+        }
+    }
+
+    @Override // android.graphics.drawable.Drawable
+    public final void setColorFilter(ColorFilter colorFilter) {
+        byte b = this.a;
+    }
+
+    public uz9(da6 da6Var, int[] iArr, Paint paint, StaticLayout staticLayout) {
+        this.a = (byte) 0;
+        this.d = da6Var;
+        this.e = iArr;
+        this.c = paint;
+        this.f = staticLayout;
+        this.b = es7.d4;
+    }
+
+    private final void a(int i) {
+    }
+
+    private final void b(ColorFilter colorFilter) {
+    }
+
+    private final void c(ColorFilter colorFilter) {
     }
 }

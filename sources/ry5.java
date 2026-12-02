@@ -1,25 +1,57 @@
 // default package
 
-/* compiled from: r8-map-id-f62e236920763c998eb624a0ee24bec0d616b5d14d253ce5ce80e1d3a8d76c43 */
+/* compiled from: r8-map-id-a1fbd2bd6d1f506293aad2a8b3024b9d8b92e90e827b38a0958e3a1a37fff2c9 */
 /* loaded from: classes.dex */
-public final /* synthetic */ class ry5 extends su4 implements iu4 {
-    public static final ry5 a = new ry5(3, uy5.class, "onAwaitInternalRegFunc", "onAwaitInternalRegFunc(Lkotlinx/coroutines/selects/SelectInstance;Ljava/lang/Object;)V", 0);
+public final class ry5 extends y1 {
+    public final qy5 a = new qy5();
+    public final StringBuilder b = new StringBuilder();
+    public final int c;
 
-    @Override // iu4
-    public final Object a(Object obj, Object obj2, Object obj3) {
-        Object v;
-        uy5 uy5Var = (uy5) obj;
-        if (obj2 != null) {
-            throw new ClassCastException();
-        }
-        int i = uy5.c;
-        do {
-            v = uy5Var.v();
-            if (!(v instanceof gs5)) {
-                throw null;
+    public ry5(int i) {
+        this.c = i;
+    }
+
+    @Override // y1
+    public final void a(CharSequence charSequence) {
+        StringBuilder sb = this.b;
+        sb.append(charSequence);
+        sb.append('\n');
+    }
+
+    @Override // y1
+    public final void d() {
+        this.a.g = this.b.toString();
+    }
+
+    @Override // y1
+    public final el0 e() {
+        return this.a;
+    }
+
+    @Override // y1
+    public final hm2 h(nr3 nr3Var) {
+        int i;
+        int i2 = nr3Var.e;
+        String str = nr3Var.a;
+        int length = str.length();
+        if (nr3Var.g < 4) {
+            int i3 = i2;
+            while (true) {
+                if (i3 >= length) {
+                    i = length - i2;
+                    break;
+                }
+                if ('$' != str.charAt(i3)) {
+                    i = i3 - i2;
+                    break;
+                }
+                i3++;
             }
-        } while (uy5Var.K(v) < 0);
-        fwe.c(uy5Var, true, new oy5(uy5Var));
-        throw null;
+            int i4 = this.c;
+            if (i == i4 && a2f.b(' ', str, i2 + i4, length) == length) {
+                return new hm2(-1, -1, true);
+            }
+        }
+        return hm2.a(nr3Var.b);
     }
 }

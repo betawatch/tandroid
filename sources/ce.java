@@ -1,104 +1,55 @@
 // default package
 
-import android.view.View;
+import android.app.Activity;
+import android.content.Context;
 
-/* compiled from: r8-map-id-f62e236920763c998eb624a0ee24bec0d616b5d14d253ce5ce80e1d3a8d76c43 */
+/* compiled from: r8-map-id-a1fbd2bd6d1f506293aad2a8b3024b9d8b92e90e827b38a0958e3a1a37fff2c9 */
 /* loaded from: classes2.dex */
-public final /* synthetic */ class ce implements View.OnClickListener {
+public final /* synthetic */ class ce implements Runnable {
     public final /* synthetic */ byte a;
-    public final /* synthetic */ boolean[] b;
+    public final /* synthetic */ pd b;
+    public final /* synthetic */ Context c;
 
-    public /* synthetic */ ce(boolean[] zArr, byte b) {
-        this.a = b;
-        this.b = zArr;
+    public /* synthetic */ ce(pd pdVar, Context context) {
+        this.a = (byte) 2;
+        this.c = context;
+        this.b = pdVar;
     }
 
-    @Override // android.view.View.OnClickListener
-    public final void onClick(View view) {
+    @Override // java.lang.Runnable
+    public final void run() {
         byte b = this.a;
-        boolean[] zArr = this.b;
+        pd pdVar = this.b;
+        Context context = this.c;
         switch (b) {
             case 0:
-                boolean z = !zArr[0];
-                zArr[0] = z;
-                ((vh2) view).c(z, true);
+                if (pdVar != null) {
+                    pdVar.dismiss();
+                }
+                k11.u(context, pf6.M0(2131752868, null));
                 break;
             case 1:
-                boolean z2 = !zArr[0];
-                zArr[0] = z2;
-                ((vh2) view).c(z2, true);
-                break;
-            case 2:
-                boolean z3 = !zArr[0];
-                zArr[0] = z3;
-                ((vh2) view).c(z3, true);
-                break;
-            case 3:
-                boolean z4 = !zArr[0];
-                zArr[0] = z4;
-                ((vh2) view).c(z4, true);
-                break;
-            case 4:
-                boolean z5 = !zArr[0];
-                zArr[0] = z5;
-                ((vh2) view).c(z5, true);
-                break;
-            case 5:
-                boolean z6 = !zArr[0];
-                zArr[0] = z6;
-                ((vh2) view).c(z6, true);
-                break;
-            case 6:
-                boolean z7 = !zArr[0];
-                zArr[0] = z7;
-                ((vh2) view).c(z7, true);
-                break;
-            case 7:
-                boolean z8 = !zArr[1];
-                zArr[1] = z8;
-                ((vh2) view).c(z8, true);
-                break;
-            case 8:
-                boolean z9 = !zArr[0];
-                zArr[0] = z9;
-                ((vh2) view).c(z9, true);
-                break;
-            case 9:
-                boolean z10 = !zArr[0];
-                zArr[0] = z10;
-                ((vh2) view).c(z10, true);
-                break;
-            case 10:
-                boolean z11 = !zArr[0];
-                zArr[0] = z11;
-                ((vh2) view).c(z11, true);
-                break;
-            case 11:
-                if (view.isEnabled()) {
-                    boolean z12 = !zArr[0];
-                    zArr[0] = z12;
-                    ((vh2) view).c(z12, true);
-                    break;
+                if (pdVar != null) {
+                    pdVar.dismiss();
                 }
-                break;
-            case 12:
-                boolean z13 = !zArr[0];
-                zArr[0] = z13;
-                ((vh2) view).c(z13, true);
-                break;
-            case 13:
-                if (view.isEnabled()) {
-                    boolean z14 = !zArr[0];
-                    zArr[0] = z14;
-                    ((vh2) view).c(z14, true);
-                    break;
-                }
+                k11.u(context, pf6.M0(2131752868, null));
                 break;
             default:
-                boolean z15 = !zArr[0];
-                zArr[0] = z15;
-                ((vh2) view).c(z15, true);
+                if (!((Activity) context).isFinishing()) {
+                    try {
+                        pdVar.dismiss();
+                        break;
+                    } catch (Exception e) {
+                        ve4.g(e, true);
+                    }
+                }
                 break;
         }
+    }
+
+    public /* synthetic */ ce(pd pdVar, Context context, byte b) {
+        this.a = b;
+        this.b = pdVar;
+        this.c = context;
     }
 }

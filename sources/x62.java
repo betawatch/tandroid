@@ -1,31 +1,48 @@
 // default package
 
-import android.animation.ValueAnimator;
+import android.content.Context;
+import android.view.accessibility.AccessibilityNodeInfo;
+import android.widget.FrameLayout;
+import org.telegram.ui.Components.ChatAttachAlertPhotoLayout;
 
-/* compiled from: r8-map-id-f62e236920763c998eb624a0ee24bec0d616b5d14d253ce5ce80e1d3a8d76c43 */
+/* compiled from: r8-map-id-a1fbd2bd6d1f506293aad2a8b3024b9d8b92e90e827b38a0958e3a1a37fff2c9 */
 /* loaded from: classes2.dex */
-public final /* synthetic */ class x62 implements ValueAnimator.AnimatorUpdateListener {
-    public final /* synthetic */ byte a;
-    public final /* synthetic */ b72 b;
+public final class x62 extends r7 {
+    public final /* synthetic */ byte C0;
+    public final /* synthetic */ as7 D0;
 
-    public /* synthetic */ x62(b72 b72Var, byte b) {
-        this.a = b;
-        this.b = b72Var;
+    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
+    /* JADX WARN: Multi-variable type inference failed */
+    public /* synthetic */ x62(FrameLayout frameLayout, Context context, r6 r6Var, stb stbVar, byte b) {
+        super(context, r6Var, 0, 0, false, stbVar);
+        this.C0 = b;
+        this.D0 = (as7) frameLayout;
     }
 
-    @Override // android.animation.ValueAnimator.AnimatorUpdateListener
-    public final void onAnimationUpdate(ValueAnimator valueAnimator) {
-        byte b = this.a;
-        b72 b72Var = this.b;
+    @Override // r7, android.view.View
+    public final void onInitializeAccessibilityNodeInfo(AccessibilityNodeInfo accessibilityNodeInfo) {
+        byte b = this.C0;
+        as7 as7Var = this.D0;
         switch (b) {
             case 0:
-                b72Var.H = ((Float) valueAnimator.getAnimatedValue()).floatValue();
-                b72Var.invalidate();
+                super.onInitializeAccessibilityNodeInfo(accessibilityNodeInfo);
+                accessibilityNodeInfo.setText(((ChatAttachAlertPhotoLayout) as7Var).O.getText());
+                break;
+            case 1:
+                super.onInitializeAccessibilityNodeInfo(accessibilityNodeInfo);
+                accessibilityNodeInfo.setText(((sw4) as7Var).E.getText());
                 break;
             default:
-                b72Var.H = ((Float) valueAnimator.getAnimatedValue()).floatValue();
-                b72Var.invalidate();
+                super.onInitializeAccessibilityNodeInfo(accessibilityNodeInfo);
+                accessibilityNodeInfo.setText(((nwb) as7Var).h.getText());
                 break;
         }
+    }
+
+    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
+    public x62(nwb nwbVar, Context context, r6 r6Var) {
+        super(context, r6Var, 0);
+        this.C0 = (byte) 2;
+        this.D0 = nwbVar;
     }
 }

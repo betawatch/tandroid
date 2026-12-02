@@ -1,72 +1,66 @@
 // default package
 
-/* compiled from: r8-map-id-f62e236920763c998eb624a0ee24bec0d616b5d14d253ce5ce80e1d3a8d76c43 */
+import org.telegram.tgnet.TLObject;
+
+/* compiled from: r8-map-id-a1fbd2bd6d1f506293aad2a8b3024b9d8b92e90e827b38a0958e3a1a37fff2c9 */
 /* loaded from: classes.dex */
-public class mu2 implements u3a {
-    public final long a;
-    public final long b;
-    public final int c;
-    public final long d;
-    public final int e;
-    public final long f;
-    public final boolean g;
-    public final boolean h;
+public final /* synthetic */ class mu2 implements Runnable {
+    public final /* synthetic */ byte a;
+    public final /* synthetic */ v17 b;
+    public final /* synthetic */ u07 c;
 
-    public mu2(long j, long j2, int i, int i2, boolean z, boolean z2) {
-        this.a = j;
-        this.b = j2;
-        this.c = i2 == -1 ? 1 : i2;
-        this.e = i;
-        this.g = z;
-        this.h = z2;
-        if (j == -1) {
-            this.d = -1L;
-            this.f = -9223372036854775807L;
-        } else {
-            long j3 = j - j2;
-            this.d = j3;
-            this.f = ((Math.max(0L, j3) << 3) * 1000000) / i;
-        }
+    public /* synthetic */ mu2(v17 v17Var, u07 u07Var, byte b) {
+        this.a = b;
+        this.b = v17Var;
+        this.c = u07Var;
     }
 
-    @Override // u3a
-    public final boolean c() {
-        return this.d != -1 || this.g;
-    }
-
-    @Override // u3a
-    public final boolean d() {
-        return this.h;
-    }
-
-    @Override // u3a
-    public t3a e(long j) {
-        long j2 = this.d;
-        long j3 = this.b;
-        if (j2 == -1 && !this.g) {
-            w3a w3aVar = new w3a(0L, j3);
-            return new t3a(w3aVar, w3aVar);
+    @Override // java.lang.Runnable
+    public final void run() {
+        byte b = this.a;
+        u07 u07Var = this.c;
+        v17 v17Var = this.b;
+        switch (b) {
+            case 0:
+                if (!v17Var.i()) {
+                    if (v17Var.x) {
+                        if (!v17.j(u07Var)) {
+                            if (v17Var.h(u07Var)) {
+                                v17Var.x = false;
+                            }
+                        }
+                    }
+                    v17Var.e.getClass();
+                    break;
+                }
+                break;
+            case 1:
+                v17Var.g.S(u07Var, TLObject.FLAG_31, 1, p37.X(new b37((byte) 7)));
+                break;
+            case 2:
+                v17Var.g.S(u07Var, TLObject.FLAG_31, 9, p37.X(new b37((byte) 12)));
+                break;
+            case 3:
+                v17Var.g.S(u07Var, TLObject.FLAG_31, 7, p37.X(new b37((byte) 9)));
+                break;
+            case 4:
+                v17Var.g.S(u07Var, TLObject.FLAG_31, 12, p37.X(new b37((byte) 11)));
+                break;
+            case 5:
+                v17Var.g.S(u07Var, TLObject.FLAG_31, 11, p37.X(new b37((byte) 8)));
+                break;
+            case 6:
+                v17Var.g.S(u07Var, TLObject.FLAG_31, 3, p37.X(new b37((byte) 13)));
+                break;
+            case 7:
+                v17Var.g.S(u07Var, TLObject.FLAG_31, 1, p37.X(new b37((byte) 7)));
+                break;
+            case 8:
+                v17Var.g.Q(u07Var, TLObject.FLAG_31);
+                break;
+            default:
+                v17Var.g.Q(u07Var, TLObject.FLAG_31);
+                break;
         }
-        int i = this.e;
-        long j4 = this.c;
-        long j5 = (((i * j) / 8000000) / j4) * j4;
-        if (j2 != -1) {
-            j5 = Math.min(j5, j2 - j4);
-        }
-        long max = Math.max(j5, 0L) + j3;
-        long max2 = ((Math.max(0L, max - j3) << 3) * 1000000) / i;
-        w3a w3aVar2 = new w3a(max2, max);
-        if (j2 != -1 && max2 < j) {
-            long j6 = max + j4;
-            if (j6 < this.a) {
-                return new t3a(w3aVar2, new w3a(((Math.max(0L, j6 - j3) << 3) * 1000000) / i, j6));
-            }
-        }
-        return new t3a(w3aVar2, w3aVar2);
-    }
-
-    @Override // u3a
-    public long h() {
-        return this.f;
     }
 }

@@ -1,114 +1,309 @@
 // default package
 
-import android.text.TextUtils;
+import android.animation.ValueAnimator;
+import android.graphics.Bitmap;
+import android.graphics.BitmapShader;
+import android.graphics.Canvas;
+import android.graphics.ColorMatrix;
+import android.graphics.ColorMatrixColorFilter;
+import android.graphics.Matrix;
+import android.graphics.Paint;
+import android.graphics.Path;
+import android.graphics.PorterDuff;
+import android.graphics.PorterDuffXfermode;
+import android.graphics.RecordingCanvas;
+import android.graphics.RectF;
+import android.graphics.RenderNode;
+import android.graphics.Shader;
+import android.os.Build;
+import android.view.View;
 import java.util.ArrayList;
-import java.util.List;
-import org.telegram.tgnet.TLObject;
-import org.telegram.tgnet.TLRPC;
-import org.telegram.tgnet.tl.TL_stars;
 
-/* compiled from: r8-map-id-f62e236920763c998eb624a0ee24bec0d616b5d14d253ce5ce80e1d3a8d76c43 */
+/* compiled from: r8-map-id-a1fbd2bd6d1f506293aad2a8b3024b9d8b92e90e827b38a0958e3a1a37fff2c9 */
 /* loaded from: classes2.dex */
-public final class um0 extends ja {
-    public CharSequence c;
-    public TLRPC.InputPeer d;
-    public TLRPC.Chat e;
-    public Object f;
-    public boolean g;
-    public long h;
-    public int i;
-    public int j;
-    public List k;
-    public byte l;
-    public TLObject m;
-
-    public static um0 b(int i, TLRPC.Chat chat, boolean z) {
-        um0 um0Var = new um0(9, false);
-        um0Var.e = chat;
-        um0Var.d = null;
-        um0Var.g = z;
-        um0Var.i = i;
-        return um0Var;
-    }
-
-    public static um0 c(CharSequence charSequence, boolean z) {
-        um0 um0Var = new um0(7, false);
-        um0Var.c = charSequence;
-        um0Var.g = z;
-        return um0Var;
-    }
-
-    public static um0 d(TL_stars.TL_starsGiveawayOption tL_starsGiveawayOption, int i, long j, boolean z, boolean z2) {
-        um0 um0Var = new um0(17, z);
-        um0Var.i = i;
-        um0Var.h = j;
-        um0Var.m = tL_starsGiveawayOption;
-        um0Var.g = z2;
-        return um0Var;
-    }
+public final class um0 {
+    public final qm0 a;
+    public final View b;
+    public final ColorMatrix c;
+    public final boolean d;
+    public boolean e;
+    public float f;
+    public Paint g;
+    public Paint h;
+    public final byte i;
+    public final Integer j;
+    private final Path k;
+    public int l;
+    public int m;
+    public Bitmap n;
+    public BitmapShader o;
+    public final Matrix p;
+    public final RectF q;
+    public boolean r;
+    public Paint[] s;
+    public ValueAnimator t;
+    public final int[] u;
+    public final int[] v;
 
     /* JADX WARN: Multi-variable type inference failed */
-    public static um0 e(int i, int i2, ArrayList arrayList, boolean z) {
-        um0 um0Var = new um0(11, i2 == i);
-        um0Var.l = i;
-        um0Var.g = z;
-        um0Var.f = arrayList;
-        return um0Var;
+    public um0(qm0 qm0Var, View view, int i, boolean z) {
+        this.g = new Paint(3);
+        this.h = new Paint(3);
+        this.k = new Path();
+        this.p = new Matrix();
+        this.q = new RectF();
+        byte b = 0;
+        this.r = false;
+        this.u = new int[2];
+        this.v = new int[2];
+        this.a = qm0Var;
+        this.b = view;
+        this.i = i;
+        this.d = z;
+        ColorMatrix colorMatrix = new ColorMatrix();
+        this.c = colorMatrix;
+        if (i == 0) {
+            ol.i(colorMatrix, 0.45f);
+        } else if (i == 5) {
+            Paint paint = this.h;
+            PorterDuff.Mode mode = PorterDuff.Mode.SRC_IN;
+            paint.setXfermode(new PorterDuffXfermode(mode));
+            this.g.setXfermode(new PorterDuffXfermode(mode));
+            ol.i(colorMatrix, 0.3f);
+        } else if (i == 2) {
+            Paint paint2 = this.h;
+            PorterDuff.Mode mode2 = PorterDuff.Mode.SRC_IN;
+            paint2.setXfermode(new PorterDuffXfermode(mode2));
+            this.g.setXfermode(new PorterDuffXfermode(mode2));
+            ol.h(colorMatrix, 0.4f);
+            ol.i(colorMatrix, 0.3f);
+        } else if (i == 1) {
+            ol.i(colorMatrix, 0.35f);
+            ol.h(colorMatrix, 0.7f);
+            ol.m2(colorMatrix, 1.5f);
+        } else if (i == 3) {
+            ol.i(colorMatrix, 0.5f);
+        } else if (i == 4) {
+            this.j = -10329502;
+            ol.i(colorMatrix, 0.6f);
+            ol.h(colorMatrix, 0.3f);
+            ol.m2(colorMatrix, 1.2f);
+        } else if (i == 6) {
+            ol.i(colorMatrix, 0.4f);
+            ol.m2(colorMatrix, 0.35f);
+        } else if (i == 7) {
+            ol.i(colorMatrix, 0.5f);
+            ol.m2(colorMatrix, 0.95f);
+        } else if (i == 8) {
+            ol.h(colorMatrix, -0.15f);
+            ol.i(colorMatrix, 0.47f);
+        } else if (i == 9) {
+            Paint paint3 = this.h;
+            PorterDuff.Mode mode3 = PorterDuff.Mode.SRC_IN;
+            paint3.setXfermode(new PorterDuffXfermode(mode3));
+            this.g.setXfermode(new PorterDuffXfermode(mode3));
+            ol.h(colorMatrix, 0.4f);
+            ol.i(colorMatrix, 0.45f);
+        } else if (i == 10) {
+            colorMatrix.setSaturation(1.6f);
+            ol.m2(colorMatrix, this.r ? 0.97f : 0.92f);
+            ol.h(colorMatrix, this.r ? 0.12f : -0.06f);
+        }
+        this.h.setColorFilter(new ColorMatrixColorFilter(colorMatrix));
+        this.g.setColorFilter(new ColorMatrixColorFilter(colorMatrix));
+        if (view.isAttachedToWindow() && qm0Var != null) {
+            qm0Var.d.add(this);
+        }
+        view.addOnAttachStateChangeListener(new sm0(this, qm0Var, b));
     }
 
-    public static um0 f(String str) {
-        um0 um0Var = new um0(6, false);
-        um0Var.c = str;
-        return um0Var;
+    public final void a(Canvas canvas) {
+        b(canvas, true);
     }
 
-    public static boolean g(List list, List list2) {
-        if (list != null) {
-            if (list2 == null || list.size() != list2.size()) {
-                return false;
+    public final void b(Canvas canvas, boolean z) {
+        qm0 qm0Var = this.a;
+        if (!qm0Var.c() || Build.VERSION.SDK_INT < 31) {
+            Paint c = c(1.0f);
+            if (c != null) {
+                canvas.drawPaint(c);
+                return;
             }
-            for (int i = 0; i < list.size(); i++) {
-                if (((Integer) list.get(i)).intValue() != ((Integer) list2.get(i)).intValue()) {
-                    return false;
+            return;
+        }
+        boolean isHardwareAccelerated = canvas.isHardwareAccelerated();
+        Integer num = this.j;
+        if (!isHardwareAccelerated) {
+            canvas.drawColor(num != null ? num.intValue() : qm0Var.i);
+            return;
+        }
+        RenderNode renderNode = (RenderNode) qm0Var.l;
+        if (!renderNode.hasDisplayList()) {
+            RenderNode renderNode2 = (RenderNode) qm0Var.k;
+            renderNode.setPosition(0, 0, renderNode2.getWidth(), renderNode2.getHeight());
+            RecordingCanvas beginRecording = renderNode.beginRecording();
+            beginRecording.drawColor(num != null ? num.intValue() : qm0Var.i);
+            beginRecording.drawRenderNode(renderNode2);
+            renderNode.endRecording();
+        }
+        if (!renderNode.hasDisplayList()) {
+            canvas.drawColor(num != null ? num.intValue() : qm0Var.i);
+            return;
+        }
+        canvas.drawColor(num != null ? num.intValue() : qm0Var.i);
+        f(renderNode.getWidth(), renderNode.getHeight(), true);
+        if (renderNode.hasDisplayList()) {
+            Matrix matrix = this.p;
+            matrix.postTranslate(-0.0f, -0.0f);
+            this.h.setAlpha(es7.d4);
+            canvas.saveLayer(null, this.h);
+            canvas.concat(matrix);
+            if (z) {
+                if (this.l != renderNode.getWidth() || this.m != renderNode.getHeight()) {
+                    this.k.rewind();
+                    RectF rectF = ol.P;
+                    int width = renderNode.getWidth();
+                    this.l = width;
+                    int height = renderNode.getHeight();
+                    this.m = height;
+                    rectF.set(0.0f, 0.0f, width, height);
+                    this.k.addRoundRect(rectF, ol.M(12.0f), ol.M(12.0f), Path.Direction.CW);
+                }
+                canvas.clipPath(this.k);
+            }
+            canvas.drawRenderNode(renderNode);
+            canvas.restore();
+        }
+    }
+
+    public final Paint c(float f) {
+        Bitmap b;
+        Bitmap bitmap;
+        qm0 qm0Var = this.a;
+        if (qm0Var == null || (b = qm0Var.b()) == null) {
+            return null;
+        }
+        BitmapShader bitmapShader = this.o;
+        if (bitmapShader == null || this.n != b) {
+            if (this.d && bitmapShader != null && (bitmap = this.n) != null && !bitmap.isRecycled() && !b.isRecycled()) {
+                Paint paint = this.h;
+                this.h = this.g;
+                this.g = paint;
+                this.e = true;
+                ValueAnimator valueAnimator = this.t;
+                if (valueAnimator != null) {
+                    valueAnimator.cancel();
+                    this.t = null;
+                }
+                this.f = 1.0f;
+                ValueAnimator ofFloat = ValueAnimator.ofFloat(1.0f, 0.0f);
+                this.t = ofFloat;
+                ofFloat.addUpdateListener(new g0(this, (byte) 15));
+                this.t.start();
+            }
+            this.n = b;
+            Shader.TileMode tileMode = Shader.TileMode.CLAMP;
+            BitmapShader bitmapShader2 = new BitmapShader(b, tileMode, tileMode);
+            this.o = bitmapShader2;
+            this.h.setShader(bitmapShader2);
+        }
+        f(b.getWidth(), b.getHeight(), false);
+        Matrix matrix = this.p;
+        matrix.postTranslate(-0.0f, -0.0f);
+        this.o.setLocalMatrix(matrix);
+        this.h.setAlpha((int) (f * 255.0f));
+        return this.h;
+    }
+
+    public final Paint[] d() {
+        Paint c = c(1.0f);
+        boolean z = this.e;
+        Paint paint = z ? this.g : null;
+        if (c != null && z) {
+            c.setAlpha((int) jg4.z(1.0f, this.f, 255.0f, 1.0f));
+        }
+        if (paint != null) {
+            paint.setAlpha(es7.d4);
+        }
+        Paint[] paintArr = this.s;
+        if (paintArr == null) {
+            paintArr = new Paint[2];
+            this.s = paintArr;
+        }
+        paintArr[0] = paint;
+        paintArr[1] = c;
+        return paintArr;
+    }
+
+    public final void e(float f, float f2, float f3, float f4) {
+        RectF rectF = ol.P;
+        rectF.set(f, f2, f3, f4);
+        RectF rectF2 = this.q;
+        if (rectF2.top == rectF.top && rectF2.bottom == rectF.bottom && rectF2.left == rectF.left && rectF2.right == rectF.right) {
+            return;
+        }
+        rectF2.set(rectF);
+        Bitmap b = this.a.b();
+        if (b == null) {
+            return;
+        }
+        if (this.o == null || this.n != b) {
+            this.n = b;
+            Shader.TileMode tileMode = Shader.TileMode.CLAMP;
+            BitmapShader bitmapShader = new BitmapShader(b, tileMode, tileMode);
+            this.o = bitmapShader;
+            this.h.setShader(bitmapShader);
+        }
+        float width = rectF2.width() / this.n.getWidth();
+        float height = rectF2.height() / this.n.getHeight();
+        Matrix matrix = this.p;
+        matrix.reset();
+        matrix.postTranslate(rectF2.left, rectF2.top);
+        matrix.preScale(width, height);
+        this.o.setLocalMatrix(matrix);
+    }
+
+    public final void f(int i, int i2, boolean z) {
+        View view;
+        Matrix matrix = this.p;
+        matrix.reset();
+        qm0 qm0Var = this.a;
+        View view2 = qm0Var != null ? z ? qm0Var.j : qm0Var.b : null;
+        if (qm0Var != null) {
+            ArrayList arrayList = qm0Var.c;
+            View view3 = this.b;
+            do {
+                matrix.preScale(1.0f / view3.getScaleX(), 1.0f / view3.getScaleY(), view3.getPivotX(), view3.getPivotY());
+                matrix.preRotate(-view3.getRotation(), view3.getPivotX(), view3.getPivotY());
+                matrix.preTranslate(-view3.getX(), -view3.getY());
+                if (!(view3.getParent() instanceof View) || (view3 = (View) view3.getParent()) == null) {
+                    break;
+                }
+            } while (!arrayList.contains(view3));
+            if (view2 != view3) {
+                int indexOf = arrayList.indexOf(view3) + 1;
+                if (indexOf == 0 && (view = (View) arrayList.get(indexOf)) != null) {
+                    view3.getLocationOnScreen(this.u);
+                    view.getLocationOnScreen(this.v);
+                    matrix.preTranslate(r7[0] - r6[0], r7[1] - r6[1]);
+                }
+                while (indexOf >= 0 && indexOf < arrayList.size()) {
+                    View view4 = (View) arrayList.get(indexOf);
+                    if (view4 != null) {
+                        matrix.preScale(view4.getScaleX(), view4.getScaleY(), view4.getPivotX(), view4.getPivotY());
+                        matrix.preRotate(view4.getRotation(), view4.getPivotX(), view4.getPivotY());
+                        matrix.preTranslate(view4.getX(), view4.getY());
+                        indexOf++;
+                    }
                 }
             }
-            return true;
         }
-        if (list2 == null) {
-            return true;
+        if (view2 != null) {
+            matrix.preScale(view2.getWidth() / i, view2.getHeight() / i2);
         }
-        return false;
     }
 
-    @Override // ja
-    public final boolean a(ja jaVar) {
-        um0 um0Var;
-        int i;
-        int i2;
-        if (this == jaVar) {
-            return true;
-        }
-        if (um0.class == jaVar.getClass() && (i = (um0Var = (um0) jaVar).a) == (i2 = this.a)) {
-            return i2 == 0 ? this.g == um0Var.g : i == 17 ? this.i == um0Var.i && this.h == um0Var.h && this.m == um0Var.m && this.g == um0Var.g && this.b == um0Var.b : i2 == 5 ? this.i == um0Var.i && g(this.k, um0Var.k) : i2 == 13 && this.i == um0Var.i && TextUtils.equals(this.c, um0Var.c);
-        }
-        return false;
-    }
-
-    public final boolean equals(Object obj) {
-        if (this == obj) {
-            return true;
-        }
-        if (obj == null || um0.class != obj.getClass()) {
-            return false;
-        }
-        um0 um0Var = (um0) obj;
-        int i = this.a;
-        if (i != um0Var.a) {
-            return false;
-        }
-        if (i != 0) {
-            return i == 17 ? this.i == um0Var.i && this.m == um0Var.m : i == 5 ? g(this.k, um0Var.k) : i == 13 ? TextUtils.equals(this.c, um0Var.c) : this.e == um0Var.e && this.f == um0Var.f && this.d == um0Var.d && this.m == um0Var.m && this.g == um0Var.g && this.i == um0Var.i && this.j == um0Var.j && this.h == um0Var.h && this.l == um0Var.l && TextUtils.equals(this.c, um0Var.c);
-        }
-        return true;
+    public um0(qm0 qm0Var, View view) {
+        this(qm0Var, view, 6, false);
     }
 }

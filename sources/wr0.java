@@ -1,27 +1,69 @@
 // default package
 
-/* compiled from: r8-map-id-f62e236920763c998eb624a0ee24bec0d616b5d14d253ce5ce80e1d3a8d76c43 */
-/* loaded from: classes2.dex */
-public final /* synthetic */ class wr0 implements Runnable {
-    public final /* synthetic */ byte a;
-    public final /* synthetic */ cs0 b;
+import android.graphics.Rect;
+import android.view.View;
+import androidx.recyclerview.widget.RecyclerView;
 
-    public /* synthetic */ wr0(cs0 cs0Var, byte b) {
+/* compiled from: r8-map-id-a1fbd2bd6d1f506293aad2a8b3024b9d8b92e90e827b38a0958e3a1a37fff2c9 */
+/* loaded from: classes2.dex */
+public final class wr0 extends zc9 {
+    public final /* synthetic */ byte a;
+    public final /* synthetic */ ds0 b;
+
+    public /* synthetic */ wr0(ds0 ds0Var, byte b) {
         this.a = b;
-        this.b = cs0Var;
+        this.b = ds0Var;
     }
 
-    @Override // java.lang.Runnable
-    public final void run() {
+    @Override // zc9
+    public final void d(Rect rect, View view, RecyclerView recyclerView, md9 md9Var) {
         byte b = this.a;
-        cs0 cs0Var = this.b;
+        ds0 ds0Var = this.b;
         switch (b) {
             case 0:
-                cs0Var.l0();
-                break;
+                if (!(view instanceof yoa)) {
+                    rect.left = 0;
+                    rect.top = 0;
+                    rect.bottom = 0;
+                    rect.right = 0;
+                    break;
+                } else {
+                    yoa yoaVar = (yoa) view;
+                    ds0Var.f.getClass();
+                    int S = RecyclerView.S(yoaVar);
+                    int i = ds0Var.h.J;
+                    yoaVar.b0 = S < i;
+                    int i2 = S % i;
+                    yoaVar.W = i2 == 0;
+                    yoaVar.a0 = i2 == i - 1;
+                    rect.left = 0;
+                    rect.top = 0;
+                    rect.bottom = 0;
+                    rect.right = 0;
+                    break;
+                }
             default:
-                cs0Var.getSendMessagesHelper().q0(mca.b("/start", cs0Var.a, null, null, null, false, null, null, null, true, 0, 0, null, false));
-                break;
+                if (!(view instanceof yoa)) {
+                    rect.left = 0;
+                    rect.top = 0;
+                    rect.bottom = 0;
+                    rect.right = 0;
+                    break;
+                } else {
+                    yoa yoaVar2 = (yoa) view;
+                    ds0Var.r.getClass();
+                    int S2 = RecyclerView.S(yoaVar2);
+                    int i3 = ds0Var.s.J;
+                    yoaVar2.b0 = S2 < i3;
+                    int i4 = S2 % i3;
+                    yoaVar2.W = i4 == 0;
+                    yoaVar2.a0 = i4 == i3 - 1;
+                    rect.left = 0;
+                    rect.top = 0;
+                    rect.bottom = 0;
+                    rect.right = 0;
+                    break;
+                }
         }
     }
 }

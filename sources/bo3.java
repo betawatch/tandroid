@@ -1,35 +1,40 @@
 // default package
 
-import org.telegram.messenger.beta.R;
+import org.telegram.ui.Dictation.DictationAsr;
 
-/* compiled from: r8-map-id-f62e236920763c998eb624a0ee24bec0d616b5d14d253ce5ce80e1d3a8d76c43 */
+/* compiled from: r8-map-id-a1fbd2bd6d1f506293aad2a8b3024b9d8b92e90e827b38a0958e3a1a37fff2c9 */
 /* loaded from: classes2.dex */
 public final /* synthetic */ class bo3 implements Runnable {
     public final /* synthetic */ byte a;
-    public final /* synthetic */ ho3 b;
-    public final /* synthetic */ String c;
+    public final /* synthetic */ boolean[] b;
+    public final /* synthetic */ q8c c;
 
-    public /* synthetic */ bo3(ho3 ho3Var, String str, byte b) {
+    public /* synthetic */ bo3(boolean[] zArr, q8c q8cVar, byte b) {
         this.a = b;
-        this.b = ho3Var;
-        this.c = str;
+        this.b = zArr;
+        this.c = q8cVar;
     }
 
     @Override // java.lang.Runnable
     public final void run() {
-        byte b = this.a;
-        String str = this.c;
-        ho3 ho3Var = this.b;
-        switch (b) {
+        switch (this.a) {
             case 0:
-                ho3Var.D(str);
+                boolean[] zArr = this.b;
+                q8c q8cVar = this.c;
+                lo3[] lo3VarArr = DictationAsr.a;
+                if (!zArr[0]) {
+                    q8cVar.a(null, null, true);
+                    break;
+                }
                 break;
             default:
-                ho3Var.L = str;
-                gn3 gn3Var = new gn3(w8c.z0(w8c.E0(str, null, null)), 0L, null, false);
-                gn3Var.e = str;
-                gn3Var.f = R.drawable.outline_ai_translate2;
-                ho3Var.c(gn3Var);
+                boolean[] zArr2 = this.b;
+                q8c q8cVar2 = this.c;
+                lo3[] lo3VarArr2 = DictationAsr.a;
+                if (!zArr2[0]) {
+                    q8cVar2.a(null, null, true);
+                    break;
+                }
                 break;
         }
     }

@@ -1,87 +1,72 @@
 // default package
 
-import android.text.TextUtils;
-import com.google.android.gms.cast.CastDevice;
-import j$.util.DesugarCollections;
-import java.util.ArrayList;
-import java.util.HashMap;
-import java.util.List;
-import java.util.Map;
-
-/* compiled from: r8-map-id-f62e236920763c998eb624a0ee24bec0d616b5d14d253ce5ce80e1d3a8d76c43 */
+/* compiled from: r8-map-id-a1fbd2bd6d1f506293aad2a8b3024b9d8b92e90e827b38a0958e3a1a37fff2c9 */
 /* loaded from: classes.dex */
-public final class urf {
-    public static final oh6 n = new oh6("SessionFlowSummary", null);
-    public static final String o = "21.4.0";
-    public static long p = System.currentTimeMillis();
-    public final wx2 a;
-    public final List b;
-    public final List c;
-    public final List d;
-    public final Map e;
-    public final qge f;
-    public final String g;
-    public final long h;
-    public final long i;
-    public ae1 j;
-    public String k;
-    public String l;
-    public String m;
+public final class urf implements bsf {
+    public final rof a;
+    public final lsf b;
 
-    public urf(qge qgeVar, String str) {
-        r9f r9fVar = r9f.F;
-        wx2 wx2Var = new wx2((byte) 2);
-        wx2Var.c = r9fVar;
-        this.a = wx2Var;
-        this.b = DesugarCollections.synchronizedList(new ArrayList());
-        this.c = DesugarCollections.synchronizedList(new ArrayList());
-        this.d = DesugarCollections.synchronizedList(new ArrayList());
-        this.e = DesugarCollections.synchronizedMap(new HashMap());
-        this.f = qgeVar;
-        this.g = str;
-        this.h = System.currentTimeMillis();
-        long j = p;
-        p = 1 + j;
-        this.i = j;
+    public urf(lsf lsfVar, wpf wpfVar, rof rofVar) {
+        this.b = lsfVar;
+        this.a = rofVar;
     }
 
-    public final void a(ae1 ae1Var) {
-        if (ae1Var == null) {
-            b(2);
-            return;
+    @Override // bsf
+    public final void a(Object obj) {
+        this.b.getClass();
+        ksf ksfVar = ((dqf) obj).zzc;
+        if (ksfVar.d) {
+            ksfVar.d = false;
         }
-        x1f.e("Must be called from the main thread.");
-        CastDevice castDevice = ae1Var.k;
-        if (castDevice == null) {
-            b(3);
-            return;
-        }
-        this.j = ae1Var;
-        String str = this.l;
-        String str2 = castDevice.x;
-        if (str == null) {
-            this.l = str2;
-            this.m = castDevice.e;
-            ae1Var.e();
-        } else {
-            if (TextUtils.equals(str, str2)) {
-                return;
-            }
-            b(5);
-        }
+        obj.getClass();
+        throw new ClassCastException();
     }
 
-    public final void b(int i) {
-        Integer valueOf = Integer.valueOf(i - 1);
-        Map map = this.e;
-        mgd mgdVar = (mgd) map.get(valueOf);
-        if (mgdVar != null) {
-            mgdVar.d.incrementAndGet();
-            mgdVar.b = System.currentTimeMillis();
-        } else {
-            mgd mgdVar2 = new mgd(new o00(i));
-            mgdVar2.c = this.h;
-            map.put(valueOf, mgdVar2);
+    @Override // bsf
+    public final boolean b(dqf dqfVar, dqf dqfVar2) {
+        this.b.getClass();
+        return dqfVar.zzc.equals(dqfVar2.zzc);
+    }
+
+    @Override // bsf
+    public final void c(Object obj, Object obj2) {
+        csf.o(this.b, obj, obj2);
+    }
+
+    @Override // bsf
+    public final int d(dqf dqfVar) {
+        this.b.getClass();
+        ksf ksfVar = dqfVar.zzc;
+        int i = ksfVar.c;
+        if (i != -1) {
+            return i;
         }
+        ksfVar.c = 0;
+        return 0;
+    }
+
+    @Override // bsf
+    public final int e(dqf dqfVar) {
+        this.b.getClass();
+        dqfVar.zzc.getClass();
+        return 506991;
+    }
+
+    @Override // bsf
+    public final boolean f(Object obj) {
+        wt2.u(obj);
+        throw null;
+    }
+
+    @Override // bsf
+    public final void g(Object obj, hxd hxdVar) {
+        wt2.u(obj);
+        throw null;
+    }
+
+    @Override // bsf
+    public final dqf zzc() {
+        rof rofVar = this.a;
+        return rofVar instanceof dqf ? (dqf) ((dqf) rofVar).h(4, null) : ((cqf) ((dqf) rofVar).h(5, null)).b();
     }
 }

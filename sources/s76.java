@@ -1,355 +1,63 @@
 // default package
 
-import android.graphics.Canvas;
-import android.graphics.Paint;
-import android.graphics.Path;
 import java.util.ArrayList;
+import org.telegram.tgnet.ConnectionsManager;
+import org.telegram.tgnet.RequestDelegate;
+import org.telegram.tgnet.TLObject;
+import org.telegram.tgnet.TLRPC;
 
-/* compiled from: r8-map-id-f62e236920763c998eb624a0ee24bec0d616b5d14d253ce5ce80e1d3a8d76c43 */
+/* compiled from: r8-map-id-a1fbd2bd6d1f506293aad2a8b3024b9d8b92e90e827b38a0958e3a1a37fff2c9 */
 /* loaded from: classes2.dex */
-public final class s76 extends zf0 {
-    @Override // zf0
-    public final r76 h(bl1 bl1Var) {
-        return new r76(bl1Var, true, null);
+public final /* synthetic */ class s76 implements RequestDelegate {
+    public final /* synthetic */ byte a;
+    public final /* synthetic */ j86 b;
+
+    public /* synthetic */ s76(j86 j86Var, byte b) {
+        this.a = b;
+        this.b = j86Var;
     }
 
-    /* JADX WARN: Removed duplicated region for block: B:48:0x01d1  */
-    /* JADX WARN: Removed duplicated region for block: B:50:0x01de  */
-    /* JADX WARN: Removed duplicated region for block: B:53:0x01e5  */
-    /* JADX WARN: Removed duplicated region for block: B:54:0x01d7  */
-    @Override // zf0
-    /*
-        Code decompiled incorrectly, please refer to instructions dump.
-    */
-    public final void k(Canvas canvas) {
-        boolean z;
-        float f;
-        float f2;
-        float f3;
-        float f4;
-        int i;
-        float f5;
-        float f6;
-        float f7;
-        if (this.i0 == null) {
-            return;
-        }
-        float f8 = this.G0;
-        il1 il1Var = this.h0;
-        float f9 = il1Var.l;
-        float f10 = il1Var.k;
-        float f11 = f8 / (f9 - f10);
-        float f12 = zf0.l1;
-        float f13 = (f10 * f11) - f12;
-        int i2 = 0;
-        int i3 = 0;
-        while (true) {
-            ArrayList arrayList = this.d;
-            if (i3 >= arrayList.size()) {
-                return;
-            }
-            r76 r76Var = (r76) arrayList.get(i3);
-            boolean z2 = r76Var.n;
-            float[] fArr = r76Var.k;
-            Paint paint = r76Var.c;
-            if (z2 || r76Var.o != 0.0f) {
-                float[] fArr2 = this.i0.b;
-                float f14 = fArr2.length < 2 ? 0.0f : fArr2[1] * f11;
-                long[] jArr = r76Var.a.a;
-                int i4 = ((int) (f12 / f14)) + 1;
-                r76Var.f.reset();
-                int max = Math.max(i2, this.G - i4);
-                int min = Math.min(this.i0.b.length - 1, this.H + i4);
-                boolean z3 = true;
-                int i5 = 0;
-                while (true) {
-                    z = zf0.B1;
-                    if (max > min) {
-                        break;
-                    }
-                    boolean z4 = z3;
-                    long j = jArr[max];
-                    if (j < 0) {
-                        f5 = f11;
-                        f6 = f13;
-                        f7 = f12;
-                    } else {
-                        f5 = f11;
-                        float f15 = (this.i0.b[max] * f5) - f13;
-                        float f16 = this.x;
-                        float f17 = (j - f16) / (this.w - f16);
-                        float strokeWidth = paint.getStrokeWidth() / 2.0f;
-                        f6 = f13;
-                        f7 = f12;
-                        float B = rw6.B((getMeasuredHeight() - this.s) - zf0.o1, strokeWidth, f17, (getMeasuredHeight() - this.s) - strokeWidth);
-                        if (!z) {
-                            Path path = r76Var.f;
-                            float f18 = f15 - (f14 / 2.0f);
-                            if (z4) {
-                                path.moveTo(f18, B);
-                                z3 = false;
-                            } else {
-                                path.lineTo(f18, B);
-                                z3 = z4;
-                            }
-                            r76Var.f.lineTo((f14 / 2.0f) + f15, B);
-                            max++;
-                            f11 = f5;
-                            f13 = f6;
-                            f12 = f7;
-                        } else if (i5 == 0) {
-                            float f19 = f14 / 2.0f;
-                            fArr[i5] = f15 - f19;
-                            fArr[i5 + 1] = B;
-                            float f20 = f15 + f19;
-                            fArr[i5 + 2] = f20;
-                            fArr[i5 + 3] = B;
-                            int i6 = i5 + 5;
-                            fArr[i5 + 4] = f20;
-                            i5 += 6;
-                            fArr[i6] = B;
-                        } else if (max == min) {
-                            float f21 = f14 / 2.0f;
-                            float f22 = f15 - f21;
-                            fArr[i5] = f22;
-                            fArr[i5 + 1] = B;
-                            fArr[i5 + 2] = f22;
-                            fArr[i5 + 3] = B;
-                            float f23 = f15 + f21;
-                            fArr[i5 + 4] = f23;
-                            fArr[i5 + 5] = B;
-                            fArr[i5 + 6] = f23;
-                            fArr[i5 + 7] = B;
-                            int i7 = i5 + 9;
-                            fArr[i5 + 8] = f23;
-                            i5 += 10;
-                            fArr[i7] = (getMeasuredHeight() - this.s) - strokeWidth;
-                        } else {
-                            float f24 = f14 / 2.0f;
-                            float f25 = f15 - f24;
-                            fArr[i5] = f25;
-                            fArr[i5 + 1] = B;
-                            fArr[i5 + 2] = f25;
-                            fArr[i5 + 3] = B;
-                            float f26 = f15 + f24;
-                            fArr[i5 + 4] = f26;
-                            fArr[i5 + 5] = B;
-                            int i8 = i5 + 7;
-                            fArr[i5 + 6] = f26;
-                            i5 += 8;
-                            fArr[i8] = B;
-                        }
-                    }
-                    z3 = z4;
-                    max++;
-                    f11 = f5;
-                    f13 = f6;
-                    f12 = f7;
+    @Override // org.telegram.tgnet.RequestDelegate
+    public final void run(TLObject tLObject, TLRPC.TL_error tL_error) {
+        byte b = this.a;
+        j86 j86Var = this.b;
+        switch (b) {
+            case 0:
+                ol.d3(new ok5(j86Var, tLObject, (byte) 28));
+                break;
+            case 1:
+                if (tLObject instanceof TLRPC.TL_boolTrue) {
+                    ol.d3(j86Var.y2);
+                    break;
                 }
-                f = f11;
-                f2 = f13;
-                f3 = f12;
-                canvas.save();
-                byte b = this.z0;
-                float f27 = 1.0f;
-                if (b == 2) {
-                    e8c e8cVar = this.A0;
-                    float f28 = e8cVar.f;
-                    f4 = f28 > 0.5f ? 0.0f : 1.0f - (f28 * 2.0f);
-                    canvas.scale((f28 * 2.0f) + 1.0f, 1.0f, e8cVar.d, e8cVar.e);
-                } else if (b == 1) {
-                    float f29 = this.A0.f;
-                    f4 = f29 < 0.3f ? 0.0f : f29;
-                    canvas.save();
-                    e8c e8cVar2 = this.A0;
-                    float f30 = e8cVar2.f;
-                    canvas.scale(f30, f30, e8cVar2.d, e8cVar2.e);
-                } else {
-                    if (b == 3) {
-                        f27 = this.A0.f;
-                    }
-                    paint.setAlpha((int) (r76Var.o * 255.0f * f27));
-                    if (this.H - this.G <= 100) {
-                        paint.setStrokeCap(Paint.Cap.SQUARE);
-                    } else {
-                        paint.setStrokeCap(Paint.Cap.ROUND);
-                    }
-                    if (z) {
-                        canvas.drawPath(r76Var.f, paint);
-                        i = 0;
-                    } else {
-                        i = 0;
-                        canvas.drawLines(fArr, 0, i5, paint);
-                    }
-                    canvas.restore();
-                }
-                f27 = f4;
-                paint.setAlpha((int) (r76Var.o * 255.0f * f27));
-                if (this.H - this.G <= 100) {
-                }
-                if (z) {
-                }
-                canvas.restore();
-            } else {
-                f = f11;
-                f2 = f13;
-                f3 = f12;
-                i = i2;
-            }
-            i3++;
-            i2 = i;
-            f11 = f;
-            f13 = f2;
-            f12 = f3;
-        }
-    }
-
-    @Override // zf0
-    public final void n(Canvas canvas) {
-        boolean z;
-        ArrayList arrayList;
-        int i;
-        int i2;
-        float f;
-        ArrayList arrayList2;
-        int i3;
-        float f2;
-        float f3;
-        getMeasuredHeight();
-        getMeasuredHeight();
-        ArrayList arrayList3 = this.d;
-        int size = arrayList3.size();
-        cl1 cl1Var = this.i0;
-        if (cl1Var != null) {
-            float[] fArr = cl1Var.b;
-            float f4 = fArr.length < 2 ? 1.0f : fArr[1] * this.D0;
-            int i4 = 0;
-            while (i4 < size) {
-                r76 r76Var = (r76) arrayList3.get(i4);
-                boolean z2 = r76Var.n;
-                Paint paint = r76Var.b;
-                float[] fArr2 = r76Var.l;
-                float f5 = 0.0f;
-                if (z2 || r76Var.o != 0.0f) {
-                    r76Var.e.reset();
-                    int length = this.i0.b.length;
-                    long[] jArr = r76Var.a.a;
-                    r76Var.f.reset();
-                    int i5 = 0;
-                    int i6 = 0;
+                break;
+            default:
+                if (tL_error == null) {
+                    TLRPC.TL_messages_inactiveChats tL_messages_inactiveChats = (TLRPC.TL_messages_inactiveChats) tLObject;
+                    ArrayList arrayList = new ArrayList();
+                    int min = Math.min(tL_messages_inactiveChats.chats.size(), tL_messages_inactiveChats.dates.size());
+                    int i = 0;
                     while (true) {
-                        z = zf0.B1;
-                        if (i5 >= length) {
+                        j86 j86Var2 = this.b;
+                        if (i >= min) {
+                            ol.d3(new v76((Object) j86Var2, (Object) arrayList, min, (Object) tL_messages_inactiveChats, (byte) 0));
                             break;
-                        }
-                        int i7 = i4;
-                        long j = jArr[i5];
-                        if (j < 0) {
-                            arrayList2 = arrayList3;
-                            i3 = size;
-                            f = f5;
                         } else {
-                            f = f5;
-                            cl1 cl1Var2 = this.i0;
-                            arrayList2 = arrayList3;
-                            float f6 = cl1Var2.b[i5] * this.D0;
-                            if (zf0.C1) {
-                                f3 = this.k0;
-                                f2 = this.l0;
-                                i3 = size;
+                            TLRPC.Chat chat = tL_messages_inactiveChats.chats.get(i);
+                            int currentTime = (ConnectionsManager.getInstance(j86Var2.a).getCurrentTime() - tL_messages_inactiveChats.dates.get(i).intValue()) / 86400;
+                            String G = currentTime < 30 ? pf6.G(currentTime, "Days", new Object[0]) : currentTime < 365 ? pf6.G(currentTime / 30, "Months", new Object[0]) : pf6.G(currentTime / 365, "Years", new Object[0]);
+                            if (ne2.n0(chat)) {
+                                arrayList.add(pf6.a0("InactiveChatSignature", null, 2131748957, pf6.G(chat.participants_count, "Members", new Object[0]), G));
+                            } else if (ne2.T(chat)) {
+                                arrayList.add(pf6.a0("InactiveChannelSignature", null, 2131748958, G));
                             } else {
-                                i3 = size;
-                                float f7 = cl1Var2.e;
-                                f2 = cl1Var2.f;
-                                f3 = f7;
+                                arrayList.add(pf6.a0("InactiveChatSignature", null, 2131748957, pf6.G(chat.participants_count, "Members", new Object[0]), G));
                             }
-                            float f8 = (1.0f - ((j - f2) / (f3 - f2))) * this.C0;
-                            if (!z) {
-                                Path path = r76Var.e;
-                                float f9 = f6 - (f4 / 2.0f);
-                                if (i5 == 0) {
-                                    path.moveTo(f9, f8);
-                                } else {
-                                    path.lineTo(f9, f8);
-                                }
-                                r76Var.e.lineTo((f4 / 2.0f) + f6, f8);
-                            } else if (i6 == 0) {
-                                float f10 = f4 / 2.0f;
-                                fArr2[i6] = f6 - f10;
-                                fArr2[i6 + 1] = f8;
-                                float f11 = f6 + f10;
-                                fArr2[i6 + 2] = f11;
-                                fArr2[i6 + 3] = f8;
-                                int i8 = i6 + 5;
-                                fArr2[i6 + 4] = f11;
-                                i6 += 6;
-                                fArr2[i8] = f8;
-                            } else if (i5 == length - 1) {
-                                float f12 = f4 / 2.0f;
-                                float f13 = f6 - f12;
-                                fArr2[i6] = f13;
-                                fArr2[i6 + 1] = f8;
-                                fArr2[i6 + 2] = f13;
-                                fArr2[i6 + 3] = f8;
-                                float f14 = f6 + f12;
-                                fArr2[i6 + 4] = f14;
-                                fArr2[i6 + 5] = f8;
-                                fArr2[i6 + 6] = f14;
-                                fArr2[i6 + 7] = f8;
-                                int i9 = i6 + 9;
-                                fArr2[i6 + 8] = f14;
-                                i6 += 10;
-                                fArr2[i9] = f;
-                            } else {
-                                float f15 = f4 / 2.0f;
-                                float f16 = f6 - f15;
-                                fArr2[i6] = f16;
-                                fArr2[i6 + 1] = f8;
-                                fArr2[i6 + 2] = f16;
-                                fArr2[i6 + 3] = f8;
-                                float f17 = f6 + f15;
-                                fArr2[i6 + 4] = f17;
-                                fArr2[i6 + 5] = f8;
-                                int i10 = i6 + 7;
-                                fArr2[i6 + 6] = f17;
-                                i6 += 8;
-                                fArr2[i10] = f8;
-                            }
-                        }
-                        i5++;
-                        i4 = i7;
-                        f5 = f;
-                        arrayList3 = arrayList2;
-                        size = i3;
-                    }
-                    arrayList = arrayList3;
-                    i = size;
-                    i2 = i4;
-                    float f18 = f5;
-                    r76Var.j = i6;
-                    if (r76Var.n || r76Var.o != f18) {
-                        paint.setAlpha((int) (r76Var.o * 255.0f));
-                        if (z) {
-                            canvas.drawLines(fArr2, 0, r76Var.j, paint);
-                        } else {
-                            canvas.drawPath(r76Var.e, paint);
+                            i++;
                         }
                     }
-                } else {
-                    arrayList = arrayList3;
-                    i = size;
-                    i2 = i4;
                 }
-                i4 = i2 + 1;
-                arrayList3 = arrayList;
-                size = i;
-            }
+                break;
         }
-    }
-
-    @Override // zf0
-    public final void t() {
-        this.Q0 = true;
-        super.t();
     }
 }

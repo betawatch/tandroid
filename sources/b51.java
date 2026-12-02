@@ -1,111 +1,112 @@
 // default package
 
-import java.util.ArrayList;
-import org.telegram.tgnet.RequestDelegate;
+import android.content.Context;
+import android.graphics.Canvas;
+import android.graphics.Matrix;
+import android.view.View;
+import android.view.accessibility.AccessibilityNodeInfo;
+import android.widget.ImageView;
+import android.widget.ToggleButton;
+import org.telegram.messenger.voip.VoIPService;
 import org.telegram.tgnet.TLObject;
-import org.telegram.tgnet.TLRPC;
-import org.telegram.tgnet.tl.TL_account;
+import org.telegram.ui.ActionBar.a;
 
-/* compiled from: r8-map-id-f62e236920763c998eb624a0ee24bec0d616b5d14d253ce5ce80e1d3a8d76c43 */
+/* compiled from: r8-map-id-a1fbd2bd6d1f506293aad2a8b3024b9d8b92e90e827b38a0958e3a1a37fff2c9 */
 /* loaded from: classes2.dex */
-public final /* synthetic */ class b51 implements RequestDelegate {
+public final class b51 extends ImageView {
     public final /* synthetic */ byte a;
-    public final /* synthetic */ d51 b;
 
-    public /* synthetic */ b51(d51 d51Var, byte b) {
-        this.a = b;
-        this.b = d51Var;
+    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
+    public b51(nw3 nw3Var, Context context) {
+        super(context);
+        this.a = (byte) 1;
     }
 
-    @Override // org.telegram.tgnet.RequestDelegate
-    public final void run(final TLObject tLObject, TLRPC.TL_error tL_error) {
-        byte b = this.a;
-        final d51 d51Var = this.b;
-        switch (b) {
-            case 0:
-                final byte b2 = 1;
-                gl.d3(new Runnable() { // from class: a51
-                    @Override // java.lang.Runnable
-                    public final void run() {
-                        byte b3 = b2;
-                        TLObject tLObject2 = tLObject;
-                        d51 d51Var2 = d51Var;
-                        switch (b3) {
-                            case 0:
-                                int i = d51Var2.a;
-                                if (tLObject2 instanceof TL_account.TL_businessChatLink) {
-                                    TL_account.TL_businessChatLink tL_businessChatLink = (TL_account.TL_businessChatLink) tLObject2;
-                                    d51Var2.b.add(tL_businessChatLink);
-                                    or7.f(i).k(or7.J1, new Object[0]);
-                                    or7.f(i).k(or7.K1, tL_businessChatLink);
-                                    d51Var2.f();
-                                    break;
-                                }
-                                break;
-                            default:
-                                ArrayList arrayList = d51Var2.b;
-                                int i2 = d51Var2.a;
-                                if (tLObject2 instanceof TL_account.businessChatLinks) {
-                                    TL_account.businessChatLinks businesschatlinks = (TL_account.businessChatLinks) tLObject2;
-                                    arrayList.clear();
-                                    arrayList.addAll(businesschatlinks.links);
-                                    fg7.s1(i2).j4(businesschatlinks.users, false);
-                                    fg7.s1(i2).c4(businesschatlinks.chats, false);
-                                    vi7.a0(i2).n1(businesschatlinks.users, businesschatlinks.chats, true, true);
-                                    or7.f(i2).k(or7.J1, new Object[0]);
-                                    d51Var2.f();
-                                } else {
-                                    zd4.g(new RuntimeException("Unexpected response from server!"), true);
-                                }
-                                d51Var2.c = false;
-                                d51Var2.d = true;
-                                break;
-                        }
-                    }
-                });
+    @Override // android.view.View
+    public final void dispatchDraw(Canvas canvas) {
+        switch (this.a) {
+            case 1:
+                super.dispatchDraw(canvas);
                 break;
             default:
-                final byte b3 = 0;
-                gl.d3(new Runnable() { // from class: a51
-                    @Override // java.lang.Runnable
-                    public final void run() {
-                        byte b32 = b3;
-                        TLObject tLObject2 = tLObject;
-                        d51 d51Var2 = d51Var;
-                        switch (b32) {
-                            case 0:
-                                int i = d51Var2.a;
-                                if (tLObject2 instanceof TL_account.TL_businessChatLink) {
-                                    TL_account.TL_businessChatLink tL_businessChatLink = (TL_account.TL_businessChatLink) tLObject2;
-                                    d51Var2.b.add(tL_businessChatLink);
-                                    or7.f(i).k(or7.J1, new Object[0]);
-                                    or7.f(i).k(or7.K1, tL_businessChatLink);
-                                    d51Var2.f();
-                                    break;
-                                }
-                                break;
-                            default:
-                                ArrayList arrayList = d51Var2.b;
-                                int i2 = d51Var2.a;
-                                if (tLObject2 instanceof TL_account.businessChatLinks) {
-                                    TL_account.businessChatLinks businesschatlinks = (TL_account.businessChatLinks) tLObject2;
-                                    arrayList.clear();
-                                    arrayList.addAll(businesschatlinks.links);
-                                    fg7.s1(i2).j4(businesschatlinks.users, false);
-                                    fg7.s1(i2).c4(businesschatlinks.chats, false);
-                                    vi7.a0(i2).n1(businesschatlinks.users, businesschatlinks.chats, true, true);
-                                    or7.f(i2).k(or7.J1, new Object[0]);
-                                    d51Var2.f();
-                                } else {
-                                    zd4.g(new RuntimeException("Unexpected response from server!"), true);
-                                }
-                                d51Var2.c = false;
-                                d51Var2.d = true;
-                                break;
-                        }
-                    }
-                });
+                super.dispatchDraw(canvas);
                 break;
         }
+    }
+
+    @Override // android.widget.ImageView, android.view.View
+    public final void onDraw(Canvas canvas) {
+        switch (this.a) {
+            case 3:
+                super.onDraw(canvas);
+                invalidate();
+                break;
+            default:
+                super.onDraw(canvas);
+                break;
+        }
+    }
+
+    @Override // android.view.View
+    public final void onInitializeAccessibilityNodeInfo(AccessibilityNodeInfo accessibilityNodeInfo) {
+        switch (this.a) {
+            case 5:
+                super.onInitializeAccessibilityNodeInfo(accessibilityNodeInfo);
+                accessibilityNodeInfo.setClassName(ToggleButton.class.getName());
+                accessibilityNodeInfo.setCheckable(true);
+                VoIPService sharedInstance = VoIPService.getSharedInstance();
+                if (sharedInstance != null) {
+                    accessibilityNodeInfo.setChecked(sharedInstance.isSpeakerphoneOn());
+                    break;
+                }
+                break;
+            default:
+                super.onInitializeAccessibilityNodeInfo(accessibilityNodeInfo);
+                break;
+        }
+    }
+
+    @Override // android.widget.ImageView, android.view.View
+    public final void onMeasure(int i, int i2) {
+        float f;
+        float f2;
+        switch (this.a) {
+            case 0:
+                super.onMeasure(i, i2);
+                Matrix imageMatrix = getImageMatrix();
+                int measuredWidth = (getMeasuredWidth() - getPaddingLeft()) - getPaddingRight();
+                int measuredHeight = (getMeasuredHeight() - getPaddingTop()) - getPaddingBottom();
+                int intrinsicWidth = getDrawable().getIntrinsicWidth();
+                int intrinsicHeight = getDrawable().getIntrinsicHeight();
+                if (intrinsicWidth * measuredHeight > intrinsicHeight * measuredWidth) {
+                    f = measuredHeight;
+                    f2 = intrinsicHeight;
+                } else {
+                    f = measuredWidth;
+                    f2 = intrinsicWidth;
+                }
+                float f3 = f / f2;
+                imageMatrix.setScale(f3, f3);
+                setImageMatrix(imageMatrix);
+                break;
+            case 1:
+            case 3:
+            default:
+                super.onMeasure(i, i2);
+                break;
+            case 2:
+                super.onMeasure(i, View.MeasureSpec.makeMeasureSpec(a.getCurrentActionBarHeight(), TLObject.FLAG_30));
+                break;
+            case 4:
+                int size = View.MeasureSpec.getSize(i);
+                super.onMeasure(View.MeasureSpec.makeMeasureSpec(size, TLObject.FLAG_30), View.MeasureSpec.makeMeasureSpec(size, TLObject.FLAG_30));
+                break;
+        }
+    }
+
+    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
+    public /* synthetic */ b51(Context context, byte b) {
+        super(context);
+        this.a = b;
     }
 }

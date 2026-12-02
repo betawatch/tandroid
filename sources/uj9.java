@@ -1,75 +1,50 @@
 // default package
 
-import android.content.Context;
-import android.widget.FrameLayout;
+/* JADX WARN: Failed to restore enum class, 'enum' modifier and super class removed */
+/* JADX WARN: Unknown enum class pattern. Please report as an issue! */
+/* compiled from: r8-map-id-a1fbd2bd6d1f506293aad2a8b3024b9d8b92e90e827b38a0958e3a1a37fff2c9 */
+/* loaded from: classes2.dex */
+public final class uj9 {
+    public static final uj9 a;
+    public static final uj9 b;
+    public static final uj9 c;
+    public static final uj9 d;
+    public static final uj9 e;
+    public static final uj9 f;
+    public static final /* synthetic */ uj9[] h;
 
-/* compiled from: r8-map-id-f62e236920763c998eb624a0ee24bec0d616b5d14d253ce5ce80e1d3a8d76c43 */
-/* loaded from: classes3.dex */
-public abstract class uj9 extends FrameLayout {
-    public xk0 a;
-    public final ge1 b;
-    public int c;
-    public int d;
-    public int e;
-    public int f;
-    public int h;
+    /* JADX INFO: Fake field, exist only in values array */
+    uj9 EF0;
 
-    public uj9(Context context) {
-        super(context);
-        ge1 ge1Var = new ge1();
-        ge1Var.b = Long.MIN_VALUE;
-        ge1Var.a = -1;
-        this.b = ge1Var;
+    static {
+        uj9 uj9Var = new uj9("OTHER", 0);
+        uj9 uj9Var2 = new uj9("ORIENTATION", 1);
+        uj9 uj9Var3 = new uj9("BYTE_SEGMENTS", 2);
+        a = uj9Var3;
+        uj9 uj9Var4 = new uj9("ERROR_CORRECTION_LEVEL", 3);
+        b = uj9Var4;
+        uj9 uj9Var5 = new uj9("ERRORS_CORRECTED", 4);
+        c = uj9Var5;
+        uj9 uj9Var6 = new uj9("ERASURES_CORRECTED", 5);
+        uj9 uj9Var7 = new uj9("ISSUE_NUMBER", 6);
+        uj9 uj9Var8 = new uj9("SUGGESTED_PRICE", 7);
+        uj9 uj9Var9 = new uj9("POSSIBLE_COUNTRY", 8);
+        uj9 uj9Var10 = new uj9("UPC_EAN_EXTENSION", 9);
+        uj9 uj9Var11 = new uj9("PDF417_EXTRA_METADATA", 10);
+        uj9 uj9Var12 = new uj9("STRUCTURED_APPEND_SEQUENCE", 11);
+        d = uj9Var12;
+        uj9 uj9Var13 = new uj9("STRUCTURED_APPEND_PARITY", 12);
+        e = uj9Var13;
+        uj9 uj9Var14 = new uj9("SYMBOLOGY_IDENTIFIER", 13);
+        f = uj9Var14;
+        h = new uj9[]{uj9Var, uj9Var2, uj9Var3, uj9Var4, uj9Var5, uj9Var6, uj9Var7, uj9Var8, uj9Var9, uj9Var10, uj9Var11, uj9Var12, uj9Var13, uj9Var14};
     }
 
-    public final void c(xk0 xk0Var) {
-        this.b.a(xk0Var, new tj9(this, (byte) 0));
+    public static uj9 valueOf(String str) {
+        return (uj9) Enum.valueOf(uj9.class, str);
     }
 
-    public int d() {
-        return 0;
-    }
-
-    public void e(int i) {
-        int i2;
-        int d = n3f.d(this.a);
-        int i3 = 0;
-        int d2 = (i > 0 || d > 0) ? d() : 0;
-        xk0 xk0Var = this.a;
-        if (xk0Var == null || !xk0Var.n) {
-            i2 = this.e;
-        } else {
-            i2 = xk0Var.l <= 0 ? 0 : gl.M(((r3 - 1) << 4) + 10);
-        }
-        xk0 xk0Var2 = this.a;
-        if (xk0Var2 == null || !xk0Var2.o) {
-            i3 = this.h;
-        } else {
-            if (xk0Var2.m > 0) {
-                i3 = gl.M(((r4 - 1) << 4) + 10);
-            }
-        }
-        int i4 = i + d2;
-        int i5 = d + d2;
-        int i6 = this.d;
-        int i7 = this.f;
-        if (ue6.a0) {
-            setPadding(i6 + i5, i2, i7 + i4, i3);
-        } else {
-            setPadding(i6 + i4, i2, i7 + i5, i3);
-        }
-    }
-
-    public final void f(int i, int i2, int i3, int i4) {
-        this.d = i;
-        this.e = i2;
-        this.f = i3;
-        this.h = i4;
-        int i5 = this.c;
-        if (ue6.a0) {
-            setPadding(i, i2, i3 + i5, i4);
-        } else {
-            setPadding(i + i5, i2, i3, i4);
-        }
+    public static uj9[] values() {
+        return (uj9[]) h.clone();
     }
 }

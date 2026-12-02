@@ -1,48 +1,30 @@
 // default package
 
-import java.util.ArrayList;
-import org.telegram.tgnet.tl.TL_wallet;
-import org.telegram.ui.Wallet.c;
+import android.animation.ValueAnimator;
 
-/* compiled from: r8-map-id-f62e236920763c998eb624a0ee24bec0d616b5d14d253ce5ce80e1d3a8d76c43 */
+/* compiled from: r8-map-id-a1fbd2bd6d1f506293aad2a8b3024b9d8b92e90e827b38a0958e3a1a37fff2c9 */
 /* loaded from: classes3.dex */
-public final class jvc implements kr7 {
-    public final /* synthetic */ int a;
-    public final /* synthetic */ TL_wallet.walletTransaction[] b;
-    public final /* synthetic */ bj5 c;
+public final /* synthetic */ class jvc implements ValueAnimator.AnimatorUpdateListener {
+    public final /* synthetic */ byte a;
+    public final /* synthetic */ ywc b;
 
-    public jvc(int i, TL_wallet.walletTransaction[] wallettransactionArr, bj5 bj5Var) {
-        this.a = i;
-        this.b = wallettransactionArr;
-        this.c = bj5Var;
+    public /* synthetic */ jvc(ywc ywcVar, byte b) {
+        this.a = b;
+        this.b = ywcVar;
     }
 
-    @Override // kr7
-    public final void didReceivedNotification(int i, int i2, Object... objArr) {
-        TL_wallet.walletTransaction[] wallettransactionArr;
-        TL_wallet.walletTransaction wallettransaction;
-        if (i == or7.c4 || i == or7.d4) {
-            ArrayList arrayList = c.D(this.a).H().c;
-            int size = arrayList.size();
-            int i3 = 0;
-            while (true) {
-                wallettransactionArr = this.b;
-                if (i3 >= size) {
-                    wallettransaction = null;
-                    break;
-                }
-                Object obj = arrayList.get(i3);
-                i3++;
-                wallettransaction = (TL_wallet.walletTransaction) obj;
-                TL_wallet.walletTransaction wallettransaction2 = wallettransactionArr[0];
-                if (wallettransaction == wallettransaction2 || c.z0(wallettransaction2, wallettransaction)) {
-                    break;
-                }
-            }
-            if (wallettransaction != null) {
-                wallettransactionArr[0] = wallettransaction;
-                this.c.a(wallettransaction);
-            }
+    @Override // android.animation.ValueAnimator.AnimatorUpdateListener
+    public final void onAnimationUpdate(ValueAnimator valueAnimator) {
+        byte b = this.a;
+        ywc ywcVar = this.b;
+        switch (b) {
+            case 0:
+                ywcVar.S0(((Float) valueAnimator.getAnimatedValue()).floatValue());
+                break;
+            default:
+                ywcVar.Q0 = ((Float) valueAnimator.getAnimatedValue()).floatValue();
+                ywcVar.b1();
+                break;
         }
     }
 }

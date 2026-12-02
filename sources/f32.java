@@ -2,25 +2,60 @@
 
 import android.content.Context;
 import android.view.View;
+import android.widget.FrameLayout;
+import android.widget.LinearLayout;
+import android.widget.TextView;
+import java.util.HashSet;
+import org.telegram.messenger.beta.R;
+import org.telegram.tgnet.TLObject;
 
-/* compiled from: r8-map-id-f62e236920763c998eb624a0ee24bec0d616b5d14d253ce5ce80e1d3a8d76c43 */
+/* compiled from: r8-map-id-a1fbd2bd6d1f506293aad2a8b3024b9d8b92e90e827b38a0958e3a1a37fff2c9 */
 /* loaded from: classes2.dex */
-public final class f32 extends b86 {
-    public final /* synthetic */ lr0 r;
+public final class f32 extends FrameLayout implements ptb {
+    public final stb a;
+    public final TextView b;
+    public final TextView c;
 
-    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
-    public f32(lr0 lr0Var, Context context) {
+    public f32(Context context, stb stbVar) {
         super(context);
-        this.r = lr0Var;
+        this.a = stbVar;
+        setPadding(0, ol.M(42.0f), 0, ol.M(42.0f));
+        setTag(-33024);
+        LinearLayout linearLayout = new LinearLayout(context);
+        linearLayout.setOrientation(1);
+        addView(linearLayout, tye.r(-1, -2, 17));
+        af0 af0Var = new af0(context);
+        af0Var.setImageDrawable(new l79(R.raw.utyan_empty, ol.M(120.0f), ol.M(120.0f)));
+        linearLayout.addView(af0Var, tye.t(es7.E1, es7.E1, 17, 0, 0, 0, 0));
+        TextView textView = new TextView(context);
+        this.b = textView;
+        textView.setTextSize(1, 20.0f);
+        textView.setTypeface(ol.o());
+        textView.setGravity(17);
+        TextView m = op8.m(linearLayout, textView, tye.t(-1, -2, 17, 32, 12, 32, 8), context);
+        this.c = m;
+        m.setTextSize(1, 14.0f);
+        m.setGravity(17);
+        linearLayout.addView(m, tye.t(-1, -2, 17, 32, 0, 32, 0));
+        updateColors();
     }
 
-    @Override // b86
-    public final int k(int i, View view) {
-        return nm9.f(7.0f, ((h32) this.r.R).J.getPaddingTop(), super.k(i, view));
+    @Override // ptb
+    public final void addColorKeys(HashSet hashSet) {
+        hashSet.add(Integer.valueOf(xtb.G6));
+        hashSet.add(Integer.valueOf(xtb.y6));
     }
 
-    @Override // b86
-    public final int m(int i) {
-        return super.m(i) << 1;
+    @Override // android.widget.FrameLayout, android.view.View
+    public final void onMeasure(int i, int i2) {
+        super.onMeasure(View.MeasureSpec.makeMeasureSpec(View.MeasureSpec.getSize(i), TLObject.FLAG_30), i2);
+    }
+
+    @Override // ptb
+    public final void updateColors() {
+        int i = xtb.G6;
+        stb stbVar = this.a;
+        this.b.setTextColor(xtb.v0(i, stbVar));
+        this.c.setTextColor(xtb.v0(xtb.y6, stbVar));
     }
 }

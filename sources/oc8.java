@@ -1,39 +1,30 @@
 // default package
 
-import android.graphics.Path;
-import android.graphics.RectF;
+import android.animation.Animator;
+import android.animation.AnimatorListenerAdapter;
 
-/* compiled from: r8-map-id-f62e236920763c998eb624a0ee24bec0d616b5d14d253ce5ce80e1d3a8d76c43 */
+/* compiled from: r8-map-id-a1fbd2bd6d1f506293aad2a8b3024b9d8b92e90e827b38a0958e3a1a37fff2c9 */
 /* loaded from: classes2.dex */
-public class oc8 extends Path {
-    public int a;
-    public int b;
-    public int c;
+public final class oc8 extends AnimatorListenerAdapter {
+    public final /* synthetic */ byte a;
+    public final /* synthetic */ rc8 b;
 
-    public final void a(int i, int i2, int i3) {
-        if (this.a == i && this.b == i2 && this.c == i3) {
-            return;
+    public /* synthetic */ oc8(rc8 rc8Var, byte b) {
+        this.a = b;
+        this.b = rc8Var;
+    }
+
+    @Override // android.animation.AnimatorListenerAdapter, android.animation.Animator.AnimatorListener
+    public final void onAnimationEnd(Animator animator) {
+        byte b = this.a;
+        rc8 rc8Var = this.b;
+        switch (b) {
+            case 0:
+                rc8Var.s1 = null;
+                break;
+            default:
+                rc8Var.t1 = null;
+                break;
         }
-        rewind();
-        RectF rectF = gl.P;
-        float f = i - i3;
-        float f2 = i2 + i3;
-        rectF.set(f, i2 - i3, i + i3, f2);
-        arcTo(rectF, -180.0f, 270.0f, false);
-        float f3 = i3 / 81.0f;
-        float f4 = i;
-        float f5 = f2 - (3.0f * f3);
-        cubicTo(f4 - (13.0f * f3), f2, f4 - (25.0f * f3), f5, f4 - (36.0f * f3), f2 - (8.42f * f3));
-        float f6 = f2 - f3;
-        cubicTo(f4 - (52.0f * f3), f6, f4 - (56.5f * f3), f6, f4 - (78.02f * f3), f6);
-        cubicTo(f4 - (80.0f * f3), f6, f4 - (81.0f * f3), f5, f4 - (79.52f * f3), f2 - (4.5f * f3));
-        float f7 = f4 - (63.73f * f3);
-        cubicTo(f4 - (78.0f * f3), f2 - (6.0f * f3), f7, f2 - (15.0f * f3), f7, f2 - (31.0f * f3));
-        float f8 = i2;
-        cubicTo(f4 - (74.5f * f3), f2 - (44.75f * f3), f, (f3 * 18.87f) + f8, f, f8);
-        close();
-        this.a = i;
-        this.b = i2;
-        this.c = i3;
     }
 }

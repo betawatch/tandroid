@@ -1,118 +1,32 @@
 // default package
 
-import java.io.Serializable;
-import java.lang.annotation.Annotation;
-import java.util.List;
-import java.util.Map;
+import android.content.Context;
+import android.view.View;
+import org.telegram.tgnet.TLRPC;
 
-/* compiled from: r8-map-id-f62e236920763c998eb624a0ee24bec0d616b5d14d253ce5ce80e1d3a8d76c43 */
-/* loaded from: classes.dex */
-public abstract class ga1 implements e06, Serializable {
-    public static final Object NO_RECEIVER = fa1.a;
-    private final boolean isTopLevel;
-    private final String name;
-    private final Class owner;
-    protected final Object receiver;
-    private transient e06 reflected;
-    private final String signature;
+/* compiled from: r8-map-id-a1fbd2bd6d1f506293aad2a8b3024b9d8b92e90e827b38a0958e3a1a37fff2c9 */
+/* loaded from: classes2.dex */
+public final class ga1 extends bec {
+    public static final /* synthetic */ int b = 0;
 
-    public ga1(Object obj, Class cls, String str, String str2, boolean z) {
-        this.receiver = obj;
-        this.owner = cls;
-        this.name = str;
-        this.signature = str2;
-        this.isTopLevel = z;
+    static {
+        bec.h(new ga1());
     }
 
-    @Override // e06
-    public Object call(Object... objArr) {
-        return getReflected().call(objArr);
+    @Override // bec
+    public final void b(View view, cec cecVar, boolean z, lfc lfcVar, qfc qfcVar) {
+        ha1 ha1Var = (ha1) view;
+        TLRPC.Chat chat = (TLRPC.Chat) cecVar.H;
+        View.OnClickListener onClickListener = cecVar.E;
+        ha1Var.c = chat;
+        e19 e19Var = ha1Var.b;
+        e19Var.setTag(Long.valueOf(chat.id));
+        ha1Var.a.y(chat, null, null, (!ne2.T(chat) || chat.megagroup) ? chat.has_geo ? pf6.M0(2131748385, null) : !ne2.t0(chat) ? pf6.M0(2131748384, null).toLowerCase() : pf6.M0(2131748381, null).toLowerCase() : !ne2.t0(chat) ? pf6.M0(2131752291, null).toLowerCase() : pf6.M0(2131752280, null).toLowerCase(), false, false);
+        e19Var.setOnClickListener(onClickListener);
     }
 
-    @Override // e06
-    public Object callBy(Map map) {
-        return getReflected().callBy(map);
-    }
-
-    public e06 compute() {
-        e06 e06Var = this.reflected;
-        if (e06Var != null) {
-            return e06Var;
-        }
-        e06 computeReflected = computeReflected();
-        this.reflected = computeReflected;
-        return computeReflected;
-    }
-
-    public e06 computeReflected() {
-        md9.a.getClass();
-        return this;
-    }
-
-    @Override // d06
-    public List<Annotation> getAnnotations() {
-        return getReflected().getAnnotations();
-    }
-
-    public Object getBoundReceiver() {
-        return this.receiver;
-    }
-
-    public String getName() {
-        return this.name;
-    }
-
-    public f06 getOwner() {
-        Class cls = this.owner;
-        if (cls == null) {
-            return null;
-        }
-        if (!this.isTopLevel) {
-            return md9.a(cls);
-        }
-        md9.a.getClass();
-        return new xy7(cls);
-    }
-
-    @Override // e06
-    public List<Object> getParameters() {
-        return getReflected().getParameters();
-    }
-
-    public abstract e06 getReflected();
-
-    @Override // e06
-    public j06 getReturnType() {
-        getReflected().getReturnType();
-        return null;
-    }
-
-    public String getSignature() {
-        return this.signature;
-    }
-
-    @Override // e06
-    public List<Object> getTypeParameters() {
-        return getReflected().getTypeParameters();
-    }
-
-    @Override // e06
-    public k06 getVisibility() {
-        return getReflected().getVisibility();
-    }
-
-    @Override // e06
-    public boolean isAbstract() {
-        return getReflected().isAbstract();
-    }
-
-    @Override // e06
-    public boolean isFinal() {
-        return getReflected().isFinal();
-    }
-
-    @Override // e06
-    public boolean isOpen() {
-        return getReflected().isOpen();
+    @Override // bec
+    public final View d(Context context, mc9 mc9Var, int i, stb stbVar) {
+        return new ha1(context);
     }
 }

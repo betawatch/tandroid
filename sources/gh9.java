@@ -1,24 +1,20 @@
 // default package
 
-import java.io.Serializable;
-import org.telegram.tgnet.tl.TL_stars;
+import android.os.Process;
 
-/* compiled from: r8-map-id-f62e236920763c998eb624a0ee24bec0d616b5d14d253ce5ce80e1d3a8d76c43 */
-/* loaded from: classes2.dex */
-public final /* synthetic */ class gh9 implements jya, thc {
-    public final /* synthetic */ ii9 a;
+/* compiled from: r8-map-id-a1fbd2bd6d1f506293aad2a8b3024b9d8b92e90e827b38a0958e3a1a37fff2c9 */
+/* loaded from: classes.dex */
+public final class gh9 extends Thread {
+    public final byte a;
 
-    public /* synthetic */ gh9(ii9 ii9Var) {
-        this.a = ii9Var;
+    public gh9(Runnable runnable) {
+        super(runnable, "fonts-androidx");
+        this.a = (byte) 10;
     }
 
-    @Override // jya
-    public final void b(TL_stars.TL_starGiftUnique tL_starGiftUnique, long j, boolean z) {
-        this.a.k0(tL_starGiftUnique, j, z);
-    }
-
-    @Override // thc
-    public final void f(Object obj, Object obj2, Number number, Serializable serializable, Serializable serializable2) {
-        this.a.m0((hdc) obj);
+    @Override // java.lang.Thread, java.lang.Runnable
+    public final void run() {
+        Process.setThreadPriority(this.a);
+        super.run();
     }
 }

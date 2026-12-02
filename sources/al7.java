@@ -1,54 +1,27 @@
 // default package
 
-/* compiled from: r8-map-id-f62e236920763c998eb624a0ee24bec0d616b5d14d253ce5ce80e1d3a8d76c43 */
+import android.os.Parcel;
+import android.os.Parcelable;
+
+/* compiled from: r8-map-id-a1fbd2bd6d1f506293aad2a8b3024b9d8b92e90e827b38a0958e3a1a37fff2c9 */
 /* loaded from: classes.dex */
-public final class al7 implements ej7 {
-    public final long a;
-    public final long b;
-    public final long c;
-    public final long d;
-    public final long e;
+public final class al7 extends c4 {
+    public static final Parcelable.Creator<al7> CREATOR = new j17((byte) 29);
+    public final boolean a;
+    public final int b;
 
-    public al7(long j, long j2, long j3, long j4, long j5) {
-        this.a = j;
-        this.b = j2;
-        this.c = j3;
-        this.d = j4;
-        this.e = j5;
+    public al7(int i, boolean z) {
+        this.a = z;
+        this.b = i;
     }
 
-    @Override // ej7
-    public final jq4 a() {
-        return null;
-    }
-
-    @Override // ej7
-    public final byte[] c() {
-        return null;
-    }
-
-    public final boolean equals(Object obj) {
-        if (this == obj) {
-            return true;
-        }
-        if (obj != null && al7.class == obj.getClass()) {
-            al7 al7Var = (al7) obj;
-            if (this.a == al7Var.a && this.b == al7Var.b && this.c == al7Var.c && this.d == al7Var.d && this.e == al7Var.e) {
-                return true;
-            }
-        }
-        return false;
-    }
-
-    public final int hashCode() {
-        return tye.b(this.e) + ((tye.b(this.d) + ((tye.b(this.c) + ((tye.b(this.b) + ((tye.b(this.a) + 527) * 31)) * 31)) * 31)) * 31);
-    }
-
-    public final String toString() {
-        return "Motion photo metadata: photoStartPosition=" + this.a + ", photoSize=" + this.b + ", photoPresentationTimestampUs=" + this.c + ", videoStartPosition=" + this.d + ", videoSize=" + this.e;
-    }
-
-    @Override // ej7
-    public final void b(ow6 ow6Var) {
+    @Override // android.os.Parcelable
+    public final void writeToParcel(Parcel parcel, int i) {
+        int r = w4f.r(parcel, 20293);
+        w4f.q(parcel, 1, 4);
+        parcel.writeInt(this.a ? 1 : 0);
+        w4f.q(parcel, 2, 4);
+        parcel.writeInt(this.b);
+        w4f.s(parcel, r);
     }
 }

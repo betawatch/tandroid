@@ -1,37 +1,117 @@
 // default package
 
-import java.io.Serializable;
+import android.animation.ValueAnimator;
+import android.content.Context;
+import android.graphics.PorterDuff;
+import android.view.MotionEvent;
+import android.widget.ImageView;
+import android.widget.LinearLayout;
+import android.widget.TextView;
+import org.telegram.messenger.beta.R;
 
-/* compiled from: r8-map-id-f62e236920763c998eb624a0ee24bec0d616b5d14d253ce5ce80e1d3a8d76c43 */
-/* loaded from: classes.dex */
-public final class a28 implements Serializable {
-    public final Object a;
-    public final Object b;
+/* compiled from: r8-map-id-a1fbd2bd6d1f506293aad2a8b3024b9d8b92e90e827b38a0958e3a1a37fff2c9 */
+/* loaded from: classes3.dex */
+public final class a28 extends LinearLayout {
+    public final TextView a;
+    public final z18 b;
+    public ImageView c;
+    public ImageView d;
+    public float e;
+    public boolean f;
+    public ValueAnimator h;
+    public final ImageView n;
+    public final /* synthetic */ c28 r;
 
-    public a28(Object obj, Object obj2) {
-        this.a = obj;
-        this.b = obj2;
+    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
+    public a28(c28 c28Var, Context context) {
+        super(context);
+        this.r = c28Var;
+        setOrientation(0);
+        int i = xtb.i6;
+        po5 po5Var = c28Var.A1;
+        setBackground(xtb.f0(xtb.v0(i, po5Var), 2, -1));
+        z18 z18Var = new z18(this, context);
+        this.b = z18Var;
+        addView(z18Var, tye.t(-2, -2, 19, 16, 0, 16, 0));
+        ImageView imageView = new ImageView(context);
+        this.c = imageView;
+        ImageView.ScaleType scaleType = ImageView.ScaleType.CENTER;
+        imageView.setScaleType(scaleType);
+        ImageView imageView2 = this.c;
+        int i2 = xtb.E8;
+        PorterDuff.Mode mode = PorterDuff.Mode.SRC_ATOP;
+        vub.s(imageView2, i2, po5Var, mode);
+        z18Var.addView(this.c, tye.e(-2, -2, 17));
+        ImageView imageView3 = new ImageView(context);
+        this.d = imageView3;
+        imageView3.setScaleType(scaleType);
+        vub.s(this.d, i2, po5Var, mode);
+        this.d.setVisibility(8);
+        z18Var.addView(this.d, tye.e(-2, -2, 17));
+        TextView textView = new TextView(context);
+        this.a = textView;
+        vub.X(textView, i2, po5Var);
+        textView.setTextSize(1, 16.0f);
+        addView(textView, tye.t(-2, -2, 19, 0, 0, 16, 0));
+        ImageView imageView4 = new ImageView(context);
+        this.n = imageView4;
+        imageView4.setImageResource(R.drawable.msg_text_check);
+        imageView4.setScaleType(scaleType);
+        vub.s(imageView4, xtb.h7, po5Var, PorterDuff.Mode.MULTIPLY);
+        imageView4.setVisibility(8);
+        addView(imageView4, tye.o(50, -1));
     }
 
-    public final boolean equals(Object obj) {
-        if (this == obj) {
-            return true;
+    public final void a(int i, boolean z, boolean z2) {
+        if (!z2) {
+            this.c.setImageResource(i);
+            return;
         }
-        if (!(obj instanceof a28)) {
-            return false;
+        ValueAnimator valueAnimator = this.h;
+        if (valueAnimator != null) {
+            valueAnimator.cancel();
+            this.h = null;
+            a(i, false, false);
+            return;
         }
-        a28 a28Var = (a28) obj;
-        return uu5.a(this.a, a28Var.a) && uu5.a(this.b, a28Var.b);
+        this.f = z;
+        this.d.setImageResource(i);
+        this.d.setVisibility(0);
+        this.d.setAlpha(1.0f);
+        ValueAnimator ofFloat = ValueAnimator.ofFloat(0.0f, 1.0f);
+        this.h = ofFloat;
+        ofFloat.addUpdateListener(new a30((byte) 7, this, z));
+        this.h.addListener(new ae5((Object) this, (byte) 24));
+        this.h.setInterpolator(j63.h);
+        this.h.setDuration(420L);
+        this.h.start();
     }
 
-    public final int hashCode() {
-        Object obj = this.a;
-        int hashCode = (obj == null ? 0 : obj.hashCode()) * 31;
-        Object obj2 = this.b;
-        return hashCode + (obj2 != null ? obj2.hashCode() : 0);
+    @Override // android.view.ViewGroup
+    public final boolean onInterceptTouchEvent(MotionEvent motionEvent) {
+        return true;
     }
 
-    public final String toString() {
-        return "(" + this.a + ", " + this.b + ')';
+    @Override // android.view.View
+    public final boolean performClick() {
+        c28 c28Var = this.r;
+        m8 m8Var = c28Var.B1;
+        if (m8Var != null && m8Var.isShowing()) {
+            c28Var.B1.d(true);
+        }
+        return super.performClick();
+    }
+
+    public void setIcon(int i) {
+        a(i, true, false);
+    }
+
+    @Override // android.view.View
+    public void setSelected(boolean z) {
+        this.n.setVisibility(z ? 0 : 8);
+    }
+
+    public void setText(CharSequence charSequence) {
+        this.a.setText(charSequence);
     }
 }

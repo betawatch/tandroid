@@ -1,20 +1,25 @@
 // default package
 
-/* compiled from: r8-map-id-f62e236920763c998eb624a0ee24bec0d616b5d14d253ce5ce80e1d3a8d76c43 */
+import android.os.Parcel;
+import com.google.android.gms.common.api.Status;
+
+/* compiled from: r8-map-id-a1fbd2bd6d1f506293aad2a8b3024b9d8b92e90e827b38a0958e3a1a37fff2c9 */
 /* loaded from: classes.dex */
-public final class bp5 extends s25 {
-    @Override // sg0
-    public final ga4[] f() {
-        return bpd.c;
+public abstract class bp5 extends mad {
+    public bp5() {
+        super("com.google.android.gms.common.api.internal.IStatusCallback", (byte) 1);
     }
 
-    @Override // sg0
-    public final boolean p() {
-        return true;
-    }
+    public abstract void T(Status status);
 
-    @Override // sg0
-    public final boolean x() {
+    @Override // mad
+    public final boolean b(int i, Parcel parcel, Parcel parcel2) {
+        if (i != 1) {
+            return false;
+        }
+        Status status = (Status) ndd.a(parcel, Status.CREATOR);
+        ndd.d(parcel);
+        T(status);
         return true;
     }
 }

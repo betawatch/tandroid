@@ -1,6 +1,51 @@
 // default package
 
-/* compiled from: r8-map-id-f62e236920763c998eb624a0ee24bec0d616b5d14d253ce5ce80e1d3a8d76c43 */
-/* loaded from: classes.dex */
-public interface p1a {
+import android.app.Activity;
+import android.graphics.Canvas;
+import android.graphics.Path;
+import android.widget.FrameLayout;
+import java.util.HashSet;
+
+/* compiled from: r8-map-id-a1fbd2bd6d1f506293aad2a8b3024b9d8b92e90e827b38a0958e3a1a37fff2c9 */
+/* loaded from: classes2.dex */
+public final class p1a extends FrameLayout implements ptb {
+    private final Path a;
+    public gm0 b;
+
+    public p1a(Activity activity) {
+        super(activity);
+        this.a = new Path();
+    }
+
+    @Override // android.view.ViewGroup, android.view.View
+    public final void dispatchDraw(Canvas canvas) {
+        canvas.save();
+        canvas.clipPath(this.a);
+        super.dispatchDraw(canvas);
+        canvas.restore();
+    }
+
+    @Override // android.view.View
+    public final void onSizeChanged(int i, int i2, int i3, int i4) {
+        super.onSizeChanged(i, i2, i3, i4);
+        this.a.rewind();
+        this.a.addRoundRect(ol.M(9.0f), ol.M(9.0f), i - ol.M(9.0f), i2 - ol.M(9.0f), ol.M(16.0f), ol.M(16.0f), Path.Direction.CW);
+    }
+
+    public void setBlurredBackground(gm0 gm0Var) {
+        this.b = gm0Var;
+        setBackground(gm0Var);
+    }
+
+    @Override // ptb
+    public final void updateColors() {
+        gm0 gm0Var = this.b;
+        if (gm0Var != null) {
+            gm0Var.updateColors();
+        }
+    }
+
+    @Override // ptb
+    public final void addColorKeys(HashSet hashSet) {
+    }
 }

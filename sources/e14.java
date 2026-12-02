@@ -1,79 +1,77 @@
 // default package
 
-import android.content.Context;
-import android.graphics.Canvas;
-import android.view.MotionEvent;
-import j$.util.Objects;
+import android.text.Editable;
+import android.text.Selection;
+import android.text.Spannable;
+import android.text.TextWatcher;
+import android.widget.EditText;
 
-/* compiled from: r8-map-id-f62e236920763c998eb624a0ee24bec0d616b5d14d253ce5ce80e1d3a8d76c43 */
-/* loaded from: classes2.dex */
-public final class e14 extends xb9 {
-    public boolean g3;
-    public final /* synthetic */ w34 h3;
+/* compiled from: r8-map-id-a1fbd2bd6d1f506293aad2a8b3024b9d8b92e90e827b38a0958e3a1a37fff2c9 */
+/* loaded from: classes.dex */
+public final class e14 implements TextWatcher {
+    public final EditText a;
+    public d14 b;
+    public boolean c = true;
 
-    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
-    public e14(w34 w34Var, Context context) {
-        super(context, null);
-        this.h3 = w34Var;
+    public e14(EditText editText) {
+        this.a = editText;
     }
 
-    @Override // xb9, ub9, android.view.ViewGroup, android.view.View
-    public final void dispatchDraw(Canvas canvas) {
-        super.dispatchDraw(canvas);
-        this.h3.n2.g();
-    }
-
-    @Override // androidx.recyclerview.widget.RecyclerView
-    public final void o0(int i) {
-        w34 w34Var = this.h3;
-        r34 r34Var = w34Var.A0;
-        byte b = 0;
-        if (w34Var.D0 != null) {
-            w34Var.C0.setUnderlineHeight(w34Var.E0.canScrollVertically(-1) ? gl.f1() : 0);
-        }
-        if (r34Var != null && getAdapter() == r34Var && r34Var.d == 0) {
-            r34 r34Var2 = r34Var.P.x;
-            if (r34Var2.R.H0.G || r34Var2.E) {
-                return;
+    public static void a(EditText editText, int i) {
+        int length;
+        if (i == 1 && editText != null && editText.isAttachedToWindow()) {
+            Editable editableText = editText.getEditableText();
+            int selectionStart = Selection.getSelectionStart(editableText);
+            int selectionEnd = Selection.getSelectionEnd(editableText);
+            jz3 a = jz3.a();
+            if (editableText == null) {
+                length = 0;
+            } else {
+                a.getClass();
+                length = editableText.length();
             }
-            if (w34Var.F0.M0() + 50 > r34Var.b()) {
-                q34 q34Var = r34Var.P;
-                Objects.requireNonNull(q34Var);
-                gl.d3(new d14(q34Var, b));
+            a.e(0, length, editableText);
+            if (selectionStart < 0) {
+                if (selectionEnd >= 0) {
+                    Selection.setSelection(editableText, selectionEnd);
+                }
+            } else if (selectionEnd >= 0) {
+                Selection.setSelection(editableText, selectionStart, selectionEnd);
+            } else {
+                Selection.setSelection(editableText, selectionStart);
             }
         }
     }
 
-    @Override // ub9, androidx.recyclerview.widget.RecyclerView, android.view.ViewGroup
-    public final boolean onInterceptTouchEvent(MotionEvent motionEvent) {
-        w34 w34Var = this.h3;
-        if (w34Var.f) {
-            return false;
-        }
-        vx2 e = vx2.e();
-        e14 e14Var = w34Var.E0;
-        w34Var.getMeasuredHeight();
-        return super.onInterceptTouchEvent(motionEvent) || e.h(motionEvent, e14Var, w34Var.h2, this.o2);
-    }
-
-    @Override // ub9, androidx.recyclerview.widget.RecyclerView, android.view.ViewGroup, android.view.View
-    public final void onLayout(boolean z, int i, int i2, int i3, int i4) {
-        w34 w34Var = this.h3;
-        if (w34Var.J0 && w34Var.z0.b() > 0) {
-            this.g3 = true;
-            w34Var.F0.g1(0, 0);
-            w34Var.J0 = false;
-            this.g3 = false;
-        }
-        super.onLayout(z, i, i2, i3, i4);
-        w34Var.n(true);
-    }
-
-    @Override // ub9, androidx.recyclerview.widget.RecyclerView, android.view.View, android.view.ViewParent
-    public final void requestLayout() {
-        if (this.g3) {
+    @Override // android.text.TextWatcher
+    public final void onTextChanged(CharSequence charSequence, int i, int i2, int i3) {
+        EditText editText = this.a;
+        if (editText.isInEditMode() || !this.c || jz3.j == null || i2 > i3 || !(charSequence instanceof Spannable)) {
             return;
         }
-        super.requestLayout();
+        int b = jz3.a().b();
+        if (b != 0) {
+            if (b == 1) {
+                jz3.a().e(i, i3 + i, (Spannable) charSequence);
+                return;
+            } else if (b != 3) {
+                return;
+            }
+        }
+        jz3 a = jz3.a();
+        d14 d14Var = this.b;
+        if (d14Var == null) {
+            d14Var = new d14(editText);
+            this.b = d14Var;
+        }
+        a.f(d14Var);
+    }
+
+    @Override // android.text.TextWatcher
+    public final void afterTextChanged(Editable editable) {
+    }
+
+    @Override // android.text.TextWatcher
+    public final void beforeTextChanged(CharSequence charSequence, int i, int i2, int i3) {
     }
 }

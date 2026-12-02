@@ -1,55 +1,6 @@
 // default package
 
-import android.view.View;
-import org.telegram.messenger.ImageReceiver;
-
-/* compiled from: r8-map-id-f62e236920763c998eb624a0ee24bec0d616b5d14d253ce5ce80e1d3a8d76c43 */
+/* compiled from: r8-map-id-a1fbd2bd6d1f506293aad2a8b3024b9d8b92e90e827b38a0958e3a1a37fff2c9 */
 /* loaded from: classes2.dex */
-public final class uc0 implements da6, bg3 {
-    public final ImageReceiver a;
-    public final bc0 b;
-    public long c;
-    public boolean d;
-    public final /* synthetic */ vc0 e;
-
-    public uc0(vc0 vc0Var, View view) {
-        this.e = vc0Var;
-        ImageReceiver imageReceiver = new ImageReceiver(view);
-        this.a = imageReceiver;
-        imageReceiver.q0(vc0Var.e / 2);
-        bc0 bc0Var = new bc0((atb) null);
-        this.b = bc0Var;
-        bc0Var.s(gl.M(22.0f));
-    }
-
-    @Override // bg3
-    public final void a() {
-        if (this.d) {
-            this.d = false;
-            this.a.K();
-        }
-        this.c = 0L;
-    }
-
-    @Override // da6
-    public final int b(boolean z) {
-        if (z) {
-            return 0;
-        }
-        return -this.e.f;
-    }
-
-    public final boolean equals(Object obj) {
-        return (obj instanceof uc0) && this.c == ((uc0) obj).c;
-    }
-
-    @Override // da6
-    public final int getHeight() {
-        return this.e.e;
-    }
-
-    @Override // da6
-    public final int getWidth() {
-        return this.e.e;
-    }
+public final class uc0 extends xc0 {
 }

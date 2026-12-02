@@ -3,9 +3,9 @@ package com.google.android.play.core.integrity;
 import com.google.android.gms.common.api.Status;
 import java.util.Locale;
 
-/* compiled from: r8-map-id-f62e236920763c998eb624a0ee24bec0d616b5d14d253ce5ce80e1d3a8d76c43 */
+/* compiled from: r8-map-id-a1fbd2bd6d1f506293aad2a8b3024b9d8b92e90e827b38a0958e3a1a37fff2c9 */
 /* loaded from: classes.dex */
-public class IntegrityServiceException extends zn {
+public class IntegrityServiceException extends no {
     private final Throwable a;
 
     /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
@@ -15,7 +15,7 @@ public class IntegrityServiceException extends zn {
         if (i != 0) {
             this.a = th;
         } else {
-            te6.i("ErrorCode should not be 0.");
+            of6.i("ErrorCode should not be 0.");
             throw null;
         }
     }

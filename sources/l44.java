@@ -1,93 +1,68 @@
 // default package
 
-import android.content.Context;
-import android.view.View;
-import org.telegram.ui.ActionBar.e;
+import android.text.TextUtils;
+import android.util.LongSparseArray;
+import java.util.ArrayList;
+import java.util.HashMap;
+import org.telegram.messenger.Utilities;
 
-/* compiled from: r8-map-id-f62e236920763c998eb624a0ee24bec0d616b5d14d253ce5ce80e1d3a8d76c43 */
+/* compiled from: r8-map-id-a1fbd2bd6d1f506293aad2a8b3024b9d8b92e90e827b38a0958e3a1a37fff2c9 */
 /* loaded from: classes2.dex */
-public final class l44 extends vec {
-    public final /* synthetic */ byte n3;
+public final class l44 implements Runnable {
+    public String a;
+    public int b;
+    public final ArrayList c = new ArrayList();
+    public final HashMap d = new HashMap();
+    public final HashMap e = new HashMap();
+    public final HashMap f = new HashMap();
+    public final ArrayList h = new ArrayList();
+    public final ArrayList n = new ArrayList();
+    public final ArrayList r = new ArrayList(0);
+    public final ArrayList s = new ArrayList(0);
+    public final LongSparseArray w = new LongSparseArray(0);
+    public final /* synthetic */ m44 x;
 
-    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
-    public /* synthetic */ l44(Context context, int i, int i2, boolean z, ohc ohcVar, thc thcVar, uhc uhcVar, atb atbVar, int i3, int i4) {
-        super(context, i, i2, z, ohcVar, thcVar, uhcVar, atbVar, i3, i4);
-        this.n3 = (byte) 9;
+    public l44(m44 m44Var) {
+        this.x = m44Var;
     }
 
-    @Override // ub9
-    public final boolean A1(View view) {
-        switch (this.n3) {
-            case 9:
-                if (view instanceof q7c) {
-                    q7c q7cVar = (q7c) view;
-                    if (q7cVar.K > 0.0f || q7cVar.N.d()) {
-                        return false;
-                    }
-                }
-                return true;
-            default:
-                return super.A1(view);
+    public final void a(Runnable runnable, boolean z) {
+        String[] G0 = ol.G0();
+        hw6.d0(this.x.R.d1).c2(false, G0.length == 0 ? "" : G0[0], this.a, new o62((Object) this, z, (Object) runnable, (byte) 1), z);
+    }
+
+    @Override // java.lang.Runnable
+    public final void run() {
+        m44 m44Var = this.x;
+        r44 r44Var = m44Var.R;
+        if (TextUtils.isEmpty(m44Var.O)) {
+            sc9 adapter = r44Var.E0.getAdapter();
+            j44 j44Var = r44Var.z0;
+            if (adapter != j44Var) {
+                r44Var.E0.setAdapter(j44Var);
+            }
+            m44Var.f();
+            return;
         }
-    }
-
-    @Override // ub9
-    public final Integer a1(int i) {
-        switch (this.n3) {
-            case 0:
-                hdc G = this.g3.G(i);
-                if (G == null || G.d != 2) {
-                    return super.a1(i);
-                }
-                return 0;
-            case 1:
-            default:
-                return super.a1(i);
-            case 2:
-                return 0;
+        byte b = 1;
+        int i = m44Var.N + 1;
+        m44Var.N = i;
+        this.b = i;
+        this.a = m44Var.O;
+        m44Var.E = false;
+        this.c.clear();
+        this.d.clear();
+        this.e.clear();
+        this.f.clear();
+        this.h.clear();
+        this.r.clear();
+        this.s.clear();
+        this.w.clear();
+        r44Var.H0.d(true);
+        if ("premium".equalsIgnoreCase(this.a)) {
+            Utilities.B(new y14(this, b), new k44(this, b));
+        } else {
+            Utilities.B(new y14(this, b), new k44(this, (byte) 2), new k44(this, (byte) 3), new k44(this, (byte) 4), new k44(this, (byte) 5), new k44(this, (byte) 6), new k44(this, (byte) 7));
         }
-    }
-
-    @Override // ub9, androidx.recyclerview.widget.RecyclerView, android.view.View
-    public final void onMeasure(int i, int i2) {
-        switch (this.n3) {
-            case 1:
-                super.onMeasure(i, View.MeasureSpec.makeMeasureSpec(Math.min((int) (gl.q.y * 0.35f), View.MeasureSpec.getSize(i2)), View.MeasureSpec.getMode(i2)));
-                break;
-            case 2:
-            default:
-                super.onMeasure(i, i2);
-                break;
-            case 3:
-                super.onMeasure(i, View.MeasureSpec.makeMeasureSpec(Math.min((int) (gl.q.y * 0.35f), View.MeasureSpec.getSize(i2)), View.MeasureSpec.getMode(i2)));
-                break;
-            case 4:
-                super.onMeasure(i, View.MeasureSpec.makeMeasureSpec(Math.min((int) (gl.q.y * 0.35f), View.MeasureSpec.getSize(i2)), View.MeasureSpec.getMode(i2)));
-                break;
-            case 5:
-                super.onMeasure(i, View.MeasureSpec.makeMeasureSpec(Math.min((int) (gl.q.y * 0.35f), View.MeasureSpec.getSize(i2)), View.MeasureSpec.getMode(i2)));
-                break;
-            case 6:
-                super.onMeasure(i, View.MeasureSpec.makeMeasureSpec(Math.min((int) (gl.q.y * 0.35f), View.MeasureSpec.getSize(i2)), View.MeasureSpec.getMode(i2)));
-                break;
-            case 7:
-                super.onMeasure(i, View.MeasureSpec.makeMeasureSpec(Math.min((int) (gl.q.y * 0.35f), View.MeasureSpec.getSize(i2)), View.MeasureSpec.getMode(i2)));
-                break;
-            case 8:
-                super.onMeasure(i, View.MeasureSpec.makeMeasureSpec(Math.min((int) (gl.q.y * 0.35f), View.MeasureSpec.getSize(i2)), View.MeasureSpec.getMode(i2)));
-                break;
-        }
-    }
-
-    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
-    public /* synthetic */ l44(Context context, int i, int i2, boolean z, ohc ohcVar, thc thcVar, uhc uhcVar, atb atbVar, byte b) {
-        super(context, i, i2, z, ohcVar, thcVar, uhcVar, atbVar);
-        this.n3 = b;
-    }
-
-    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
-    public /* synthetic */ l44(e eVar, ohc ohcVar, thc thcVar, uhc uhcVar, byte b) {
-        super(eVar, ohcVar, thcVar, uhcVar);
-        this.n3 = b;
     }
 }

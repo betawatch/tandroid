@@ -1,267 +1,206 @@
 // default package
 
-import android.content.Context;
-import android.os.Bundle;
-import android.text.TextUtils;
+import android.animation.ValueAnimator;
 import android.view.View;
-import android.widget.FrameLayout;
-import java.util.ArrayList;
-import org.telegram.tgnet.ConnectionsManager;
-import org.telegram.tgnet.TLRPC;
-import org.telegram.ui.ActionBar.a;
-import org.telegram.ui.ActionBar.e;
+import androidx.recyclerview.widget.RecyclerView;
 
-/* compiled from: r8-map-id-f62e236920763c998eb624a0ee24bec0d616b5d14d253ce5ce80e1d3a8d76c43 */
+/* compiled from: r8-map-id-a1fbd2bd6d1f506293aad2a8b3024b9d8b92e90e827b38a0958e3a1a37fff2c9 */
 /* loaded from: classes2.dex */
-public final class u4c extends boc implements yi4 {
-    public final FrameLayout W;
-    public final ub9 a0;
-    public final a86 b0;
-    public final s4c c0;
-    public pdb d0;
-    public String e0;
-    public final ArrayList f0;
-    public final ArrayList g0;
-    public int h0;
-    public int i0;
-    public int j0;
-    public int k0;
-    public int l0;
-    public int m0;
-    public int n0;
-    public boolean o0;
-    public boolean p0;
-    public final a8b q0;
-    public final ya9 r0;
-    public boolean s0;
-    public final mn0 t0;
-    public final xm8 u0;
-    public final ArrayList v0;
-    public final /* synthetic */ y4c w0;
+public final class u4c extends v86 {
+    public boolean I;
+    public final /* synthetic */ r5c J;
 
-    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
-    public u4c(y4c y4cVar, Context context) {
-        super(context, null);
-        this.w0 = y4cVar;
-        this.e0 = "empty";
-        this.f0 = new ArrayList();
-        this.g0 = new ArrayList();
-        this.v0 = new ArrayList();
-        FrameLayout frameLayout = new FrameLayout(context);
-        this.W = frameLayout;
-        this.u0 = new xm8(this, (byte) 23);
-        ub9 ub9Var = new ub9(context, null);
-        this.a0 = ub9Var;
-        s4c s4cVar = new s4c(this);
-        this.c0 = s4cVar;
-        ub9Var.setAdapter(s4cVar);
-        a86 a86Var = new a86();
-        this.b0 = a86Var;
-        ub9Var.setLayoutManager(a86Var);
-        ub9Var.setOnItemClickListener(new l89(this, (byte) 25));
-        ub9Var.setOnScrollListener(new x5b(this, (byte) 6));
-        rm4 rm4Var = new rm4(context, null);
-        rm4Var.setViewType(7);
-        rm4Var.x = false;
-        rm4Var.setUseHeaderOffset(true);
-        a8b a8bVar = new a8b(context, rm4Var, 1, null);
-        this.q0 = a8bVar;
-        a8bVar.d.setText(ue6.M0(2131747885, null));
-        a8bVar.e.setVisibility(8);
-        a8bVar.setVisibility(8);
-        a8bVar.addView(rm4Var, 0);
-        a8bVar.setAnimateLayoutChange(true);
-        ub9Var.setEmptyView(a8bVar);
-        ub9Var.X1 = true;
-        ub9Var.Y1 = false;
-        frameLayout.addView(a8bVar);
-        frameLayout.addView(ub9Var);
-        N();
-        ya9 ya9Var = new ya9(ub9Var, true);
-        this.r0 = ya9Var;
-        ub9Var.setItemsEnterAnimator(ya9Var);
-        mn0 mn0Var = new mn0(this);
-        this.t0 = mn0Var;
-        setAdapter(mn0Var);
+    public u4c(r5c r5cVar) {
+        this.J = r5cVar;
     }
 
-    public final void L(String str) {
-        int i;
-        if (this.s0) {
+    @Override // v86, ad9
+    public final void a0(dj2 dj2Var, md9 md9Var) {
+        boolean z = d21.a;
+        try {
+            super.a0(dj2Var, md9Var);
+        } catch (IndexOutOfBoundsException e) {
+            ve4.g(e, true);
+            ol.d3(new dyb(this, (byte) 3));
+        }
+    }
+
+    @Override // v86
+    public final void a1(View view, View view2, int i, int i2) {
+        this.I = true;
+        super.a1(view, view2, i, i2);
+        this.I = false;
+    }
+
+    @Override // v86
+    public final void g1(int i, int i2) {
+        if (this.I) {
+            i2 -= this.J.O.getPaddingTop();
+        }
+        super.g1(i, i2);
+    }
+
+    /* JADX WARN: Removed duplicated region for block: B:36:0x00c2  */
+    /* JADX WARN: Removed duplicated region for block: B:38:0x00c6  */
+    @Override // v86, ad9
+    /*
+        Code decompiled incorrectly, please refer to instructions dump.
+    */
+    public final int n0(int i, dj2 dj2Var, md9 md9Var) {
+        int i2;
+        d5c d5cVar;
+        vj3 vj3Var;
+        float f;
+        int i3;
+        View m;
+        r5c r5cVar = this.J;
+        d5c d5cVar2 = r5cVar.O;
+        boolean z = false;
+        if (d5cVar2.W1) {
+            return 0;
+        }
+        boolean z2 = d5cVar2.getScrollState() == 1;
+        int paddingTop = r5cVar.O.getPaddingTop();
+        if (i < 0 && r5cVar.y > 0 && r5cVar.E == 2) {
+            r5cVar.O.setOverScrollMode(0);
+            int K0 = r5cVar.G.K0();
+            if (K0 == 0 && (m = r5cVar.G.m(K0)) != null) {
+                m.setTranslationX(0.0f);
+                if (m.getBottom() - paddingTop <= ol.M(1.0f)) {
+                    K0 = 1;
+                }
+            }
+            if (!z2) {
+                View m2 = r5cVar.G.m(K0);
+                if (m2 != null) {
+                    int h = cq1.h(K0, 1, ol.M(mka.k1 ? 78.0f : 72.0f) + 1, -(m2.getTop() - paddingTop));
+                    if (h < Math.abs(i)) {
+                        i2 = -h;
+                    }
+                }
+            } else if (K0 == 0) {
+                View m3 = r5cVar.G.m(K0);
+                float top = ((m3.getTop() - paddingTop) / m3.getMeasuredHeight()) + 1.0f;
+                if (top > 1.0f) {
+                    top = 1.0f;
+                }
+                r5cVar.O.setOverScrollMode(2);
+                i2 = (int) utb.B(top, 0.25f, 0.45f, i);
+                if (i2 > -1) {
+                    i2 = -1;
+                }
+            }
+            d5cVar = r5cVar.O;
+            if (d5cVar.m3 != 0.0f && i > 0 && z2) {
+                f = ((int) r14) - i;
+                if (f >= 0.0f) {
+                    i3 = (int) f;
+                    f = 0.0f;
+                } else {
+                    i3 = 0;
+                }
+                d5cVar.setViewsOffset(f);
+                i2 = i3;
+            }
+            if (r5cVar.E != 0 || r5cVar.y <= 0) {
+                return super.n0(i2, dj2Var, md9Var);
+            }
+            int n0 = super.n0(i2, dj2Var, md9Var);
+            vj3 vj3Var2 = r5cVar.x;
+            if (vj3Var2 != null) {
+                vj3Var2.a = n0;
+            }
+            int K02 = r5cVar.G.K0();
+            View m4 = K02 == 0 ? r5cVar.G.m(K02) : null;
+            if (m4 != null) {
+                m4.setTranslationX(0.0f);
+            }
+            if (K02 != 0 || m4 == null || m4.getBottom() - paddingTop < ol.M(4.0f)) {
+                r5cVar.Z = 0L;
+                r5cVar.a0 = false;
+                r5cVar.E = (byte) 2;
+                vj3 vj3Var3 = r5cVar.x;
+                if (vj3Var3 != null) {
+                    ValueAnimator valueAnimator = vj3Var3.z;
+                    if (valueAnimator != null) {
+                        valueAnimator.cancel();
+                    }
+                    mh3 mh3Var = vj3Var3.H;
+                    if (mh3Var != null) {
+                        mh3Var.removeCallbacks(vj3Var3.d0);
+                    }
+                    vj3Var3.x = 0.0f;
+                    vj3Var3.y = false;
+                    vj3Var3.e0 = false;
+                    r5cVar.x.f(0.0f);
+                    r5cVar.x.I = r5cVar.O;
+                }
+            } else {
+                if (r5cVar.Z == 0) {
+                    r5cVar.Z = System.currentTimeMillis();
+                }
+                if (r5cVar.E == 2 && (vj3Var = r5cVar.x) != null) {
+                    vj3Var.g();
+                }
+                float top2 = ((m4.getTop() - paddingTop) / m4.getMeasuredHeight()) + 1.0f;
+                if (top2 > 1.0f) {
+                    top2 = 1.0f;
+                }
+                long currentTimeMillis = System.currentTimeMillis() - r5cVar.Z;
+                if (top2 > 0.85f && currentTimeMillis > 220) {
+                    z = true;
+                }
+                if (r5cVar.a0 != z) {
+                    r5cVar.a0 = z;
+                    if (r5cVar.E == 2) {
+                        try {
+                            r5cVar.O.performHapticFeedback(3, 2);
+                        } catch (Exception unused) {
+                        }
+                        vj3 vj3Var4 = r5cVar.x;
+                        if (vj3Var4 != null) {
+                            vj3Var4.a(z);
+                        }
+                    }
+                }
+                if (r5cVar.E == 2 && i2 - n0 != 0 && i < 0 && z2) {
+                    float M = 1.0f - (r5cVar.O.m3 / ol.M(72.0f));
+                    d5c d5cVar3 = r5cVar.O;
+                    d5cVar3.setViewsOffset(d5cVar3.m3 - ((i * 0.2f) * M));
+                }
+                vj3 vj3Var5 = r5cVar.x;
+                if (vj3Var5 != null) {
+                    vj3Var5.f(top2);
+                    r5cVar.x.I = r5cVar.O;
+                }
+            }
+            if (m4 != null) {
+                m4.invalidate();
+            }
+            return n0;
+        }
+        i2 = i;
+        d5cVar = r5cVar.O;
+        if (d5cVar.m3 != 0.0f) {
+            f = ((int) r14) - i;
+            if (f >= 0.0f) {
+            }
+            d5cVar.setViewsOffset(f);
+            i2 = i3;
+        }
+        if (r5cVar.E != 0) {
+        }
+        return super.n0(i2, dj2Var, md9Var);
+    }
+
+    @Override // ad9
+    public final void u0(RecyclerView recyclerView, md9 md9Var, int i) {
+        if (this.J.y > 0 && i == 1) {
+            super.u0(recyclerView, md9Var, i);
             return;
         }
-        TLRPC.TL_messages_search tL_messages_search = new TLRPC.TL_messages_search();
-        y4c y4cVar = this.w0;
-        tL_messages_search.peer = y4cVar.getMessagesController().j1(-y4cVar.a);
-        tL_messages_search.filter = new TLRPC.TL_inputMessagesFilterEmpty();
-        tL_messages_search.limit = 20;
-        tL_messages_search.q = str;
-        ArrayList arrayList = this.g0;
-        if (!arrayList.isEmpty()) {
-            tL_messages_search.offset_id = ((z77) m00.g(1, arrayList)).e1();
-        }
-        this.s0 = true;
-        i = ((e) y4cVar).currentAccount;
-        ConnectionsManager.getInstance(i).sendRequest(tL_messages_search, new gxa(this, str, (byte) 17));
-    }
-
-    public final void M(View view, int i, String str, boolean z) {
-        this.e0 = str;
-        FrameLayout frameLayout = this.W;
-        y4c y4cVar = this.w0;
-        int i2 = 0;
-        if (view != frameLayout) {
-            if (view instanceof zi4) {
-                zi4 zi4Var = (zi4) view;
-                zi4Var.c.b(0, false);
-                zi4Var.h(-y4cVar.a, 0L, 0L, 0L, sj4.k3[((r4c) ((ArrayList) this.t0.b).get(i)).b], false, str, z);
-                return;
-            }
-            if (view instanceof v0a) {
-                v0a v0aVar = (v0a) view;
-                v0aVar.a.b(0, false);
-                v0aVar.L = str;
-                v0aVar.d(false);
-                return;
-            }
-            return;
-        }
-        pdb pdbVar = this.d0;
-        if (pdbVar != null) {
-            gl.r(pdbVar);
-            this.d0 = null;
-        }
-        this.s0 = false;
-        this.p0 = false;
-        ArrayList arrayList = this.f0;
-        arrayList.clear();
-        this.g0.clear();
-        N();
-        if (!TextUtils.isEmpty(str)) {
-            N();
-            this.o0 = true;
-            this.q0.e(true, true);
-            pdb pdbVar2 = new pdb((Object) this, (Object) str, (byte) 22);
-            this.d0 = pdbVar2;
-            gl.e3(pdbVar2, 200L);
-            return;
-        }
-        this.o0 = false;
-        arrayList.clear();
-        while (true) {
-            ArrayList arrayList2 = y4cVar.b;
-            if (i2 >= arrayList2.size()) {
-                N();
-                return;
-            }
-            if (((q4c) arrayList2.get(i2)).c != null) {
-                arrayList.add(((q4c) arrayList2.get(i2)).c);
-                ((q4c) arrayList2.get(i2)).c.searchQuery = null;
-            }
-            i2++;
-        }
-    }
-
-    public final void N() {
-        this.h0 = -1;
-        this.i0 = -1;
-        this.j0 = -1;
-        this.k0 = -1;
-        this.l0 = -1;
-        this.m0 = -1;
-        this.n0 = 0;
-        ArrayList arrayList = this.f0;
-        if (!arrayList.isEmpty()) {
-            int i = this.n0;
-            int i2 = i + 1;
-            this.n0 = i2;
-            this.h0 = i;
-            this.i0 = i2;
-            int size = arrayList.size() + i2;
-            this.n0 = size;
-            this.j0 = size;
-        }
-        ArrayList arrayList2 = this.g0;
-        if (!arrayList2.isEmpty()) {
-            int i3 = this.n0;
-            int i4 = i3 + 1;
-            this.n0 = i4;
-            this.k0 = i3;
-            this.l0 = i4;
-            int size2 = arrayList2.size() + i4;
-            this.n0 = size2;
-            this.m0 = size2;
-        }
-        this.c0.f();
-    }
-
-    @Override // yi4
-    public final boolean f(ri4 ri4Var) {
-        if (ri4Var == null) {
-            return false;
-        }
-        int i = 0;
-        while (true) {
-            ArrayList arrayList = this.v0;
-            if (i >= arrayList.size()) {
-                return false;
-            }
-            z77 z77Var = (z77) arrayList.get(i);
-            if (z77Var != null && z77Var.e1() == ri4Var.b && z77.B0(z77Var.k) == ri4Var.a) {
-                return true;
-            }
-            i++;
-        }
-    }
-
-    @Override // yi4
-    public final void i() {
-        a aVar;
-        aVar = ((e) this.w0).actionBar;
-        aVar.V(null, null);
-    }
-
-    @Override // yi4
-    public final boolean j0() {
-        a aVar;
-        aVar = ((e) this.w0).actionBar;
-        return aVar.C();
-    }
-
-    @Override // yi4
-    public final void s(z77 z77Var, View view, int i) {
-        a aVar;
-        ArrayList arrayList = this.v0;
-        if (!arrayList.remove(z77Var)) {
-            arrayList.add(z77Var);
-        }
-        if (arrayList.isEmpty()) {
-            aVar = ((e) this.w0).actionBar;
-            aVar.B();
-        }
-    }
-
-    @Override // yi4
-    public final void w(z77 z77Var) {
-        int i;
-        Bundle bundle = new Bundle();
-        long B0 = z77.B0(z77Var.k);
-        boolean B = bh3.B(B0);
-        y4c y4cVar = this.w0;
-        if (B) {
-            bundle.putInt("enc_id", (int) (B0 & 4294967295L));
-        } else if (bh3.D(B0)) {
-            bundle.putLong("user_id", B0);
-        } else {
-            i = ((e) y4cVar).currentAccount;
-            TLRPC.Chat M0 = fg7.s1(k5.a(i).a).M0(Long.valueOf(-B0));
-            if (M0 != null && M0.migrated_to != null) {
-                bundle.putLong("migrated_to", B0);
-                B0 = -M0.migrated_to.channel_id;
-            }
-            bundle.putLong("chat_id", -B0);
-        }
-        bundle.putInt("message_id", z77Var.e1());
-        y4cVar.presentFragment(new ov1(bundle));
+        x86 x86Var = new x86(recyclerView.getContext(), 0);
+        x86Var.a = i;
+        v0(x86Var);
     }
 }

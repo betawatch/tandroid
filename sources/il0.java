@@ -1,57 +1,12 @@
 // default package
 
-import android.graphics.Rect;
-import android.view.View;
+/* compiled from: r8-map-id-a1fbd2bd6d1f506293aad2a8b3024b9d8b92e90e827b38a0958e3a1a37fff2c9 */
+/* loaded from: classes.dex */
+public final class il0 extends y1 {
+    public final gl0 a = new gl0();
 
-/* compiled from: r8-map-id-f62e236920763c998eb624a0ee24bec0d616b5d14d253ce5ce80e1d3a8d76c43 */
-/* loaded from: classes2.dex */
-public final class il0 implements View.OnLayoutChangeListener {
-    public final /* synthetic */ byte a;
-    public final Object b;
-    public final Object c;
-    public final /* synthetic */ Object d;
-
-    public il0(ko4 ko4Var) {
-        this.a = (byte) 1;
-        this.d = ko4Var;
-        this.b = new Rect();
-        this.c = new Rect();
-    }
-
-    @Override // android.view.View.OnLayoutChangeListener
-    public final void onLayoutChange(View view, int i, int i2, int i3, int i4, int i5, int i6, int i7, int i8) {
-        byte b = this.a;
-        Object obj = this.d;
-        Object obj2 = this.c;
-        Object obj3 = this.b;
-        switch (b) {
-            case 0:
-                ((p3a) obj3).setProgress(jl0.i1);
-                ((p3a) obj2).setProgress(jl0.j1);
-                ((p3a) obj).setProgress(jl0.k1);
-                break;
-            default:
-                Rect rect = (Rect) obj3;
-                rect.set(i, i2, i3, i4);
-                Rect rect2 = (Rect) obj2;
-                rect2.set(i5, i6, i7, i8);
-                ko4 ko4Var = (ko4) obj;
-                io4 io4Var = ko4Var.b;
-                if (io4Var.e() && !rect.equals(rect2)) {
-                    ko4Var.h = true;
-                    if (io4Var.e()) {
-                        ko4Var.c();
-                        break;
-                    }
-                }
-                break;
-        }
-    }
-
-    public il0(p3a p3aVar, p3a p3aVar2, p3a p3aVar3) {
-        this.a = (byte) 0;
-        this.b = p3aVar;
-        this.c = p3aVar2;
-        this.d = p3aVar3;
+    @Override // y1
+    public final el0 e() {
+        return this.a;
     }
 }

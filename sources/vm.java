@@ -1,63 +1,51 @@
 // default package
 
-import android.animation.ObjectAnimator;
-import android.graphics.drawable.AnimationDrawable;
+import android.view.View;
 
-/* compiled from: r8-map-id-f62e236920763c998eb624a0ee24bec0d616b5d14d253ce5ce80e1d3a8d76c43 */
-/* loaded from: classes.dex */
-public final class vm extends lwd {
-    public final ObjectAnimator a;
-    public final boolean b;
+/* compiled from: r8-map-id-a1fbd2bd6d1f506293aad2a8b3024b9d8b92e90e827b38a0958e3a1a37fff2c9 */
+/* loaded from: classes2.dex */
+public final class vm implements xa6, ug3 {
+    public final View a;
+    public boolean b;
+    public boolean c;
+    public byte d;
+    public int e;
 
-    public vm(AnimationDrawable animationDrawable, boolean z, boolean z2) {
-        int i;
-        int numberOfFrames = animationDrawable.getNumberOfFrames() - 1;
-        if (z) {
-            i = numberOfFrames;
-            numberOfFrames = 0;
-        } else {
-            i = 0;
+    public vm(View view) {
+        this.a = view;
+    }
+
+    @Override // ug3
+    public final void a() {
+        if (!this.b) {
+            this.a.setVisibility(8);
         }
-        wm wmVar = new wm();
-        int numberOfFrames2 = animationDrawable.getNumberOfFrames();
-        wmVar.b = numberOfFrames2;
-        int[] iArr = wmVar.a;
-        if (iArr == null || iArr.length < numberOfFrames2) {
-            iArr = new int[numberOfFrames2];
-            wmVar.a = iArr;
+        this.c = false;
+    }
+
+    @Override // xa6
+    public final int b(boolean z) {
+        return 0;
+    }
+
+    public final boolean equals(Object obj) {
+        if (!(obj instanceof vm)) {
+            return false;
         }
-        int i2 = 0;
-        for (int i3 = 0; i3 < numberOfFrames2; i3++) {
-            int duration = animationDrawable.getDuration(z ? (numberOfFrames2 - i3) - 1 : i3);
-            iArr[i3] = duration;
-            i2 += duration;
-        }
-        wmVar.c = i2;
-        ObjectAnimator ofInt = ObjectAnimator.ofInt(animationDrawable, "currentIndex", i, numberOfFrames);
-        vq2.a(ofInt, true);
-        ofInt.setDuration(wmVar.c);
-        ofInt.setInterpolator(wmVar);
-        this.b = z2;
-        this.a = ofInt;
+        return this.a.equals(((vm) obj).a);
     }
 
-    @Override // lwd
-    public final boolean a() {
-        return this.b;
+    @Override // xa6
+    public final int getHeight() {
+        return this.a.getMeasuredHeight();
     }
 
-    @Override // lwd
-    public final void b() {
-        this.a.reverse();
+    @Override // xa6
+    public final int getWidth() {
+        return this.a.getMeasuredWidth();
     }
 
-    @Override // lwd
-    public final void c() {
-        this.a.start();
-    }
-
-    @Override // lwd
-    public final void d() {
-        this.a.cancel();
+    public final int hashCode() {
+        return this.a.hashCode();
     }
 }

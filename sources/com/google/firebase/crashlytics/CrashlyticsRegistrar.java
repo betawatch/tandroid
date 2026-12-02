@@ -8,41 +8,39 @@ import java.util.Map;
 import java.util.concurrent.CountDownLatch;
 import java.util.concurrent.ExecutorService;
 
-/* compiled from: r8-map-id-f62e236920763c998eb624a0ee24bec0d616b5d14d253ce5ce80e1d3a8d76c43 */
+/* compiled from: r8-map-id-a1fbd2bd6d1f506293aad2a8b3024b9d8b92e90e827b38a0958e3a1a37fff2c9 */
 /* loaded from: classes.dex */
 public class CrashlyticsRegistrar implements ComponentRegistrar {
     public static final /* synthetic */ int d = 0;
-    public final c59 a = new c59(yd0.class, ExecutorService.class);
-    public final c59 b = new c59(zk0.class, ExecutorService.class);
-    public final c59 c = new c59(o66.class, ExecutorService.class);
+    public final t59 a = new t59(le0.class, ExecutorService.class);
+    public final t59 b = new t59(ll0.class, ExecutorService.class);
+    public final t59 c = new t59(j76.class, ExecutorService.class);
 
     static {
-        Map map = ml4.b;
-        gfa gfaVar = gfa.a;
-        if (map.containsKey(gfaVar)) {
-            Log.d("FirebaseSessions", "Dependency " + gfaVar + " already added.");
+        Map map = hm4.b;
+        vfa vfaVar = vfa.a;
+        if (map.containsKey(vfaVar)) {
+            Log.d("FirebaseSessions", "Dependency " + vfaVar + " already added.");
             return;
         }
-        map.put(gfaVar, new kl4(new CountDownLatch(1)));
-        StringBuilder sb = new StringBuilder("Dependency to ");
-        sb.append(gfaVar);
-        et2.w(sb, " added.", "FirebaseSessions");
+        map.put(vfaVar, new fm4(new CountDownLatch(1)));
+        Log.d("FirebaseSessions", "Dependency to " + vfaVar + " added.");
     }
 
     @Override // com.google.firebase.components.ComponentRegistrar
     public final List getComponents() {
-        hr2 b = ir2.b(lk4.class);
+        ur2 b = vr2.b(fl4.class);
         b.a = "fire-cls";
-        b.a(wf3.b(ik4.class));
-        b.a(wf3.b(rk4.class));
-        b.a(new wf3(this.a, 1, 0));
-        b.a(new wf3(this.b, 1, 0));
-        b.a(new wf3(this.c, 1, 0));
-        b.a(new wf3(0, 2, d03.class));
-        b.a(new wf3(0, 2, qj.class));
-        b.a(new wf3(0, 2, dl4.class));
-        b.f = new ku2(this, (byte) 4);
+        b.a(pg3.b(cl4.class));
+        b.a(pg3.b(ll4.class));
+        b.a(new pg3(this.a, 1, 0));
+        b.a(new pg3(this.b, 1, 0));
+        b.a(new pg3(this.c, 1, 0));
+        b.a(new pg3(0, 2, w03.class));
+        b.a(new pg3(0, 2, yj.class));
+        b.a(new pg3(0, 2, yl4.class));
+        b.f = new dv2(this, (byte) 4);
         b.c(2);
-        return Arrays.asList(b.b(), hye.a("fire-cls", "20.1.1"));
+        return Arrays.asList(b.b(), fze.a("fire-cls", "20.1.1"));
     }
 }

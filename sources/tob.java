@@ -1,19 +1,41 @@
 // default package
 
-/* compiled from: r8-map-id-f62e236920763c998eb624a0ee24bec0d616b5d14d253ce5ce80e1d3a8d76c43 */
+import org.telegram.tgnet.TLObject;
+
+/* compiled from: r8-map-id-a1fbd2bd6d1f506293aad2a8b3024b9d8b92e90e827b38a0958e3a1a37fff2c9 */
 /* loaded from: classes2.dex */
-public final class tob extends yc2 {
-    @Override // yc2
-    public final int getParentWidth() {
-        return zo8.D(128.0f, gl.q.x, 2);
+public final class tob {
+    public static final tob e = new tob(false, new qob(TLObject.FLAG_31, -2147483647), wob.U, 0.0f);
+    public final boolean a;
+    public final qob b;
+    public final iob c;
+    public final float d;
+
+    public tob(boolean z, qob qobVar, iob iobVar, float f) {
+        this.a = z;
+        this.b = qobVar;
+        this.c = iobVar;
+        this.d = f;
     }
 
-    @Override // android.view.View
-    public final boolean isPressed() {
-        return false;
+    public final iob a(boolean z) {
+        iob iobVar = wob.U;
+        iob iobVar2 = this.c;
+        return iobVar2 != iobVar ? iobVar2 : this.d == 0.0f ? z ? wob.V : wob.W : wob.a0;
     }
 
-    @Override // yc2
-    public final void d4() {
+    public final boolean equals(Object obj) {
+        if (this == obj) {
+            return true;
+        }
+        if (obj == null || tob.class != obj.getClass()) {
+            return false;
+        }
+        tob tobVar = (tob) obj;
+        return this.c.equals(tobVar.c) && this.b.equals(tobVar.b);
+    }
+
+    public final int hashCode() {
+        return this.c.hashCode() + (this.b.hashCode() * 31);
     }
 }

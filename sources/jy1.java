@@ -1,82 +1,51 @@
 // default package
 
-import android.text.TextUtils;
-import android.view.KeyEvent;
-import android.view.View;
+import android.animation.AnimatorSet;
+import android.animation.ValueAnimator;
 import org.telegram.ui.Components.ChatActivityEnterView;
 
-/* compiled from: r8-map-id-f62e236920763c998eb624a0ee24bec0d616b5d14d253ce5ce80e1d3a8d76c43 */
+/* compiled from: r8-map-id-a1fbd2bd6d1f506293aad2a8b3024b9d8b92e90e827b38a0958e3a1a37fff2c9 */
 /* loaded from: classes2.dex */
-public final class jy1 implements View.OnKeyListener {
+public final class jy1 implements oj {
     public final /* synthetic */ ChatActivityEnterView a;
 
-    public jy1(ChatActivityEnterView chatActivityEnterView) {
+    public /* synthetic */ jy1(ChatActivityEnterView chatActivityEnterView) {
         this.a = chatActivityEnterView;
     }
 
-    /* JADX WARN: Code restructure failed: missing block: B:63:0x00d3, code lost:
-    
-        if (r7.getAction() != 0) goto L70;
-     */
-    /* JADX WARN: Code restructure failed: missing block: B:65:0x00d7, code lost:
-    
-        if (r4.O2 != null) goto L70;
-     */
-    /* JADX WARN: Code restructure failed: missing block: B:66:0x00d9, code lost:
-    
-        r4.E1();
-     */
-    /* JADX WARN: Code restructure failed: missing block: B:67:0x00dc, code lost:
-    
-        return true;
-     */
-    @Override // android.view.View.OnKeyListener
-    /*
-        Code decompiled incorrectly, please refer to instructions dump.
-    */
-    public final boolean onKey(View view, int i, KeyEvent keyEvent) {
+    public final void a() {
+        AnimatorSet animatorSet;
+        int i = ChatActivityEnterView.Y7;
         ChatActivityEnterView chatActivityEnterView = this.a;
-        if (keyEvent != null) {
-            chatActivityEnterView.E0 = keyEvent.isShiftPressed();
-            chatActivityEnterView.D0 = keyEvent.isCtrlPressed();
+        if (!chatActivityEnterView.C5 && (animatorSet = chatActivityEnterView.B5) != null) {
+            chatActivityEnterView.C5 = true;
+            chatActivityEnterView.B5 = null;
+            animatorSet.start();
         }
-        if (i == 4 && !chatActivityEnterView.o3 && chatActivityEnterView.U0() && keyEvent.getAction() == 1) {
-            if (vx2.g0 != null && vx2.e().E) {
-                vx2.e().c();
-                return true;
-            }
-            if (chatActivityEnterView.U2 != 1 || chatActivityEnterView.b3 == null) {
-                if (keyEvent.getAction() == 1) {
-                    if (chatActivityEnterView.U2 == 1 && chatActivityEnterView.b3 != null) {
-                        fg7.s1(chatActivityEnterView.R).Y3.edit().putInt("hidekeyboard_" + chatActivityEnterView.F3, chatActivityEnterView.b3.e1()).commit();
-                    }
-                    if (chatActivityEnterView.G2 != 0) {
-                        chatActivityEnterView.Z1(0, true);
-                        bz1 bz1Var = chatActivityEnterView.V0;
-                        if (bz1Var != null) {
-                            bz1Var.r(true);
-                        }
-                        chatActivityEnterView.F0.requestFocus();
-                        return true;
-                    }
-                    if (chatActivityEnterView.o4) {
-                        chatActivityEnterView.b2(false, true, false, true);
-                        return true;
-                    }
-                    if (chatActivityEnterView.q4 == null) {
-                        if (chatActivityEnterView.b3 != null && chatActivityEnterView.U2 != 1 && TextUtils.isEmpty(chatActivityEnterView.F0.getTextToUse())) {
-                            chatActivityEnterView.j2(1, 1, true, true);
-                            return true;
-                        }
-                        chatActivityEnterView.j2(0, 0, true, false);
-                    }
-                }
-                return true;
-            }
-        } else if (i == 66 && !keyEvent.isShiftPressed()) {
-            if (chatActivityEnterView.q3) {
+        ValueAnimator valueAnimator = chatActivityEnterView.F5;
+        if (valueAnimator != null) {
+            valueAnimator.cancel();
+        }
+        chatActivityEnterView.H5 = 0.0f;
+        chatActivityEnterView.G5 = 0.0f;
+        o79 o79Var = chatActivityEnterView.h1;
+        if (o79Var != null) {
+            o79Var.setRotation(0.0f);
+            chatActivityEnterView.h1.setPivotX(r2.getWidth() / 2.0f);
+            chatActivityEnterView.h1.setPivotY(r2.getHeight() / 2.0f);
+            if (chatActivityEnterView.h1.getAnimatedDrawable() == chatActivityEnterView.D5) {
+                chatActivityEnterView.h1.setProgress(0.0f);
             }
         }
-        return false;
+        fz1 fz1Var = chatActivityEnterView.A5;
+        chatActivityEnterView.A5 = null;
+        if (fz1Var != null) {
+            fz1Var.run();
+        }
+    }
+
+    @Override // oj
+    public final void y(int i, int i2, boolean z) {
+        this.a.F1(z, i, i2, 0L, true);
     }
 }

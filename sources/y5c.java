@@ -1,63 +1,47 @@
 // default package
 
+import android.animation.ValueAnimator;
 import android.view.View;
-import java.io.Serializable;
-import org.telegram.tgnet.TLRPC;
+import android.widget.FrameLayout;
 
-/* compiled from: r8-map-id-f62e236920763c998eb624a0ee24bec0d616b5d14d253ce5ce80e1d3a8d76c43 */
+/* compiled from: r8-map-id-a1fbd2bd6d1f506293aad2a8b3024b9d8b92e90e827b38a0958e3a1a37fff2c9 */
 /* loaded from: classes2.dex */
-public final /* synthetic */ class y5c implements y94, thc, uhc {
-    public final /* synthetic */ q6c a;
+public final /* synthetic */ class y5c implements ValueAnimator.AnimatorUpdateListener {
+    public final /* synthetic */ byte a;
+    public final /* synthetic */ l6c b;
 
-    public /* synthetic */ y5c(q6c q6cVar) {
-        this.a = q6cVar;
+    public /* synthetic */ y5c(l6c l6cVar, byte b) {
+        this.a = b;
+        this.b = l6cVar;
     }
 
-    @Override // uhc
-    public final Boolean e(hdc hdcVar, View view, Integer num, Float f, Float f2) {
-        q6c q6cVar = this.a;
-        boolean z = false;
-        if (!q6cVar.K.k3 && !q6cVar.y.k3) {
-            Object obj = hdcVar.H;
-            if (obj instanceof TLRPC.TL_forumTopic) {
-                z = q6cVar.l((TLRPC.TL_forumTopic) obj, view, false);
-            }
+    @Override // android.animation.ValueAnimator.AnimatorUpdateListener
+    public final void onAnimationUpdate(ValueAnimator valueAnimator) {
+        byte b = this.a;
+        l6c l6cVar = this.b;
+        switch (b) {
+            case 0:
+                l6cVar.b(((Float) valueAnimator.getAnimatedValue()).floatValue());
+                break;
+            case 1:
+                float floatValue = ((Float) valueAnimator.getAnimatedValue()).floatValue();
+                l6cVar.a0 = floatValue;
+                nub nubVar = l6cVar.S;
+                nubVar.setVisibility(floatValue > 0.0f ? 0 : 8);
+                nubVar.setAlpha(floatValue);
+                nubVar.setTranslationY((1.0f - floatValue) * (-ol.M(8.0f)));
+                l6cVar.b(floatValue);
+                int M = ol.M(100.0f) + ol.m + ((int) (ol.M(36.0f) * floatValue));
+                ((FrameLayout.LayoutParams) l6cVar.r.getLayoutParams()).topMargin = M;
+                View view = l6cVar.F;
+                if (view != null) {
+                    ((FrameLayout.LayoutParams) view.getLayoutParams()).topMargin = M;
+                }
+                l6cVar.h.requestLayout();
+                break;
+            default:
+                l6cVar.setProgress(((Float) valueAnimator.getAnimatedValue()).floatValue());
+                break;
         }
-        return Boolean.valueOf(z);
-    }
-
-    @Override // thc
-    public final void f(Object obj, Object obj2, Number number, Serializable serializable, Serializable serializable2) {
-        hdc hdcVar = (hdc) obj;
-        q6c q6cVar = this.a;
-        if (q6cVar.n) {
-            ohc ohcVar = q6cVar.j0;
-            if (ohcVar != null) {
-                ohcVar.a(Long.valueOf(hdcVar.C), Boolean.FALSE);
-                return;
-            }
-            return;
-        }
-        if (hdcVar.C == -2) {
-            Runnable runnable = q6cVar.i0;
-            if (runnable != null) {
-                runnable.run();
-                return;
-            }
-            return;
-        }
-        ohc ohcVar2 = q6cVar.h0;
-        if (ohcVar2 != null) {
-            ohcVar2.a(Integer.valueOf(hdcVar.d), Boolean.FALSE);
-        }
-    }
-
-    @Override // y94
-    public final void v(int i, float f, float f2, z94 z94Var) {
-        this.a.e();
-    }
-
-    @Override // y94
-    public final void D(float f, int i) {
     }
 }

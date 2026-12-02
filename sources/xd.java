@@ -1,78 +1,41 @@
 // default package
 
-import j$.time.LocalDate;
-import j$.time.ZoneOffset;
+import android.view.View;
 
-/* compiled from: r8-map-id-f62e236920763c998eb624a0ee24bec0d616b5d14d253ce5ce80e1d3a8d76c43 */
+/* compiled from: r8-map-id-a1fbd2bd6d1f506293aad2a8b3024b9d8b92e90e827b38a0958e3a1a37fff2c9 */
 /* loaded from: classes2.dex */
-public final /* synthetic */ class xd implements lu7, fb9, fb6, ru2 {
+public final /* synthetic */ class xd implements View.OnClickListener {
     public final /* synthetic */ byte a;
-    public final /* synthetic */ int b;
+    public final /* synthetic */ ii2 b;
 
-    public /* synthetic */ xd(int i, byte b) {
+    public /* synthetic */ xd(ii2 ii2Var, byte b) {
         this.a = b;
-        this.b = i;
+        this.b = ii2Var;
     }
 
-    @Override // ru2
-    public final void accept(Object obj) {
+    @Override // android.view.View.OnClickListener
+    public final void onClick(View view) {
         byte b = this.a;
-        int i = this.b;
-        el8 el8Var = (el8) obj;
-        switch (b) {
-            case 6:
-                el8Var.e0(i);
-                break;
-            case 7:
-                el8Var.K(i);
-                break;
-            case 8:
-                el8Var.n0(i);
-                break;
-            default:
-                el8Var.I0(i);
-                break;
-        }
-    }
-
-    @Override // lu7
-    public final String c(int i) {
-        byte b = this.a;
-        int i2 = this.b;
+        ii2 ii2Var = this.b;
         switch (b) {
             case 0:
-                return i == i2 ? "—" : String.format("%02d", Integer.valueOf(i));
-            default:
-                if (i == 0) {
-                    return ue6.M0(2131748274, null);
-                }
-                LocalDate plusDays = LocalDate.now().plusDays(i);
-                int year = plusDays.getYear();
-                long epochMilli = plusDays.atStartOfDay().toInstant(ZoneOffset.UTC).toEpochMilli();
-                if (year != i2) {
-                    return ue6.D0().x0().format(epochMilli);
-                }
-                return ue6.D0().z0().format(epochMilli) + ", " + ue6.D0().v0().format(epochMilli);
-        }
-    }
-
-    @Override // fb6
-    public final void invoke(Object obj) {
-        byte b = this.a;
-        int i = this.b;
-        rk8 rk8Var = (rk8) obj;
-        switch (b) {
+                ii2Var.c(!ii2Var.b(), true);
+                break;
+            case 1:
+                ii2Var.c(!ii2Var.b(), true);
+                break;
+            case 2:
+                ii2Var.c(!ii2Var.b(), true);
+                break;
             case 3:
-                rk8Var.g(i);
+                ii2Var.c(!ii2Var.b(), true);
+                break;
+            case 4:
+                ii2Var.c(!ii2Var.b(), true);
                 break;
             default:
-                rk8Var.f(i);
+                ii2Var.c(!ii2Var.b(), true);
                 break;
         }
-    }
-
-    @Override // fb9
-    public final int run() {
-        return this.b;
     }
 }

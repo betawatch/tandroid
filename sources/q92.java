@@ -1,45 +1,46 @@
 // default package
 
-import org.telegram.ui.ActionBar.ActionBarLayout;
-import org.telegram.ui.ActionBar.e;
+import org.telegram.tgnet.TLRPC;
+import org.telegram.ui.Components.UndoView;
 
-/* compiled from: r8-map-id-f62e236920763c998eb624a0ee24bec0d616b5d14d253ce5ce80e1d3a8d76c43 */
+/* compiled from: r8-map-id-a1fbd2bd6d1f506293aad2a8b3024b9d8b92e90e827b38a0958e3a1a37fff2c9 */
 /* loaded from: classes2.dex */
-public final class q92 extends gb {
-    public final /* synthetic */ rt x;
+public final class q92 implements w70 {
+    public final /* synthetic */ m8[] a;
+    public final /* synthetic */ t92 b;
 
-    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
-    public q92(rt rtVar, rt rtVar2) {
-        super(rtVar2);
-        this.x = rtVar;
+    public q92(t92 t92Var, m8[] m8VarArr) {
+        this.b = t92Var;
+        this.a = m8VarArr;
     }
 
-    @Override // gb
-    public final boolean b() {
-        boolean z;
-        boolean z2;
-        u92 u92Var = (u92) this.x.c;
-        wn5 parentLayout = u92Var.getParentLayout();
-        z = ((e) u92Var).inPreviewMode;
-        if (z || gl.P1()) {
-            return false;
-        }
-        z2 = ((e) u92Var).inBubbleMode;
-        return (z2 || gl.E || parentLayout == null) ? false : true;
-    }
-
-    @Override // gb
-    public final void e(float f, float f2, boolean z) {
-        u92 u92Var = (u92) this.x.c;
-        if (u92Var.getParentLayout() != null) {
-            boolean z2 = ((ActionBarLayout) u92Var.getParentLayout()).n;
+    @Override // w70
+    public final void N(int i, int i2) {
+        bw1 bw1Var = this.b.H;
+        if (bw1Var != null) {
+            bw1Var.getMessagesController().U4(i, bw1Var.a());
+            TLRPC.ChatFull chatFull = bw1Var.s8;
+            TLRPC.UserFull userFull = bw1Var.t8;
+            if (userFull == null && chatFull == null) {
+                return;
+            }
+            bw1Var.i6();
+            UndoView undoView = bw1Var.N3;
+            if (undoView != null) {
+                undoView.k(bw1Var.a(), i2, bw1Var.i(), Integer.valueOf(userFull != null ? userFull.ttl_period : chatFull.ttl_period), null, null);
+            }
         }
     }
 
-    @Override // gb
-    public final void g(boolean z) {
-        u92 u92Var = (u92) this.x.c;
-        u92Var.w.setVisibility(0);
-        u92Var.w.animate().alpha(!z ? 1.0f : 0.0f).withEndAction(new cgc((byte) 10, this, z)).start();
+    @Override // w70
+    public final void dismiss() {
+        m8 m8Var = this.a[0];
+        if (m8Var != null) {
+            m8Var.dismiss();
+        }
+    }
+
+    @Override // w70
+    public final void Q() {
     }
 }

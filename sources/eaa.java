@@ -1,32 +1,81 @@
 // default package
 
-import org.telegram.tgnet.tl.TL_update;
+import org.telegram.tgnet.TLRPC;
+import org.telegram.ui.ActionBar.e;
 
-/* compiled from: r8-map-id-f62e236920763c998eb624a0ee24bec0d616b5d14d253ce5ce80e1d3a8d76c43 */
-/* loaded from: classes.dex */
-public final /* synthetic */ class eaa implements Runnable {
-    public final /* synthetic */ byte a;
-    public final /* synthetic */ oca b;
-    public final /* synthetic */ TL_update.TL_updateNewChannelMessage c;
-
-    public /* synthetic */ eaa(oca ocaVar, TL_update.TL_updateNewChannelMessage tL_updateNewChannelMessage, byte b) {
-        this.a = b;
-        this.b = ocaVar;
-        this.c = tL_updateNewChannelMessage;
+/* compiled from: r8-map-id-a1fbd2bd6d1f506293aad2a8b3024b9d8b92e90e827b38a0958e3a1a37fff2c9 */
+/* loaded from: classes2.dex */
+public final class eaa implements bm1 {
+    @Override // bm1
+    public final long a() {
+        return 0L;
     }
 
-    @Override // java.lang.Runnable
-    public final void run() {
-        byte b = this.a;
-        TL_update.TL_updateNewChannelMessage tL_updateNewChannelMessage = this.c;
-        oca ocaVar = this.b;
-        switch (b) {
-            case 0:
-                ocaVar.getMessagesController().V3(tL_updateNewChannelMessage.pts, tL_updateNewChannelMessage.pts_count, tL_updateNewChannelMessage.message.peer_id.channel_id);
-                break;
-            default:
-                ocaVar.getMessagesController().V3(tL_updateNewChannelMessage.pts, tL_updateNewChannelMessage.pts_count, tL_updateNewChannelMessage.message.peer_id.channel_id);
-                break;
-        }
+    @Override // bm1
+    public final long c() {
+        return 0L;
+    }
+
+    @Override // bm1
+    public final boolean g() {
+        return true;
+    }
+
+    @Override // bm1
+    public final boolean i0(em1 em1Var, float f, float f2) {
+        return false;
+    }
+
+    @Override // bm1
+    public final e w() {
+        return null;
+    }
+
+    @Override // bm1
+    public final void I(long j) {
+    }
+
+    @Override // bm1
+    public final void J(em1 em1Var) {
+    }
+
+    @Override // bm1
+    public final void b0(em1 em1Var) {
+    }
+
+    @Override // bm1
+    public final void i(em1 em1Var) {
+    }
+
+    @Override // bm1
+    public final void n(em1 em1Var) {
+    }
+
+    @Override // bm1
+    public final void x(TLRPC.TL_chatInviteExported tL_chatInviteExported) {
+    }
+
+    @Override // bm1
+    public final void C(em1 em1Var, int i) {
+    }
+
+    @Override // bm1
+    public final void k(em1 em1Var, String str) {
+    }
+
+    @Override // bm1
+    public final void f0(em1 em1Var, TLRPC.TL_premiumGiftOption tL_premiumGiftOption, String str) {
+    }
+
+    @Override // bm1
+    public final void m(em1 em1Var, int i, int i2) {
+    }
+
+    @Override // bm1
+    public final void q(em1 em1Var, TLRPC.Document document, TLRPC.VideoSize videoSize) {
+    }
+
+    @Override // bm1
+    public final void y(em1 em1Var, TLRPC.ReactionCount reactionCount, boolean z, float f, float f2) {
     }
 }

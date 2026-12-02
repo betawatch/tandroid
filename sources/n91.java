@@ -1,40 +1,32 @@
 // default package
 
-import android.content.Context;
-import android.graphics.Canvas;
-import android.graphics.Paint;
-import android.text.Layout;
-import android.widget.TextView;
+import android.content.DialogInterface;
 
-/* compiled from: r8-map-id-f62e236920763c998eb624a0ee24bec0d616b5d14d253ce5ce80e1d3a8d76c43 */
+/* compiled from: r8-map-id-a1fbd2bd6d1f506293aad2a8b3024b9d8b92e90e827b38a0958e3a1a37fff2c9 */
 /* loaded from: classes2.dex */
-public final class n91 extends TextView {
-    public final Paint a;
-    public final /* synthetic */ atb b;
+public final /* synthetic */ class n91 implements DialogInterface.OnCancelListener {
+    public final /* synthetic */ byte a;
+    public final /* synthetic */ ia1 b;
+    public final /* synthetic */ int c;
 
-    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
-    public n91(Context context, atb atbVar) {
-        super(context);
-        this.b = atbVar;
-        this.a = new Paint(1);
+    public /* synthetic */ n91(ia1 ia1Var, int i, byte b) {
+        this.a = b;
+        this.b = ia1Var;
+        this.c = i;
     }
 
-    @Override // android.view.View
-    public final void dispatchDraw(Canvas canvas) {
-        int p1 = etb.p1(0.8f, etb.v0(etb.z6, this.b));
-        Paint paint = this.a;
-        paint.setColor(p1);
-        paint.setStyle(Paint.Style.STROKE);
-        paint.setStrokeWidth(1.0f);
-        float height = getHeight() / 2.0f;
-        Layout layout = getLayout();
-        int i = 0;
-        for (int i2 = 0; i2 < layout.getLineCount(); i2++) {
-            i = Math.max(i, (int) layout.getLineWidth(i2));
+    @Override // android.content.DialogInterface.OnCancelListener
+    public final void onCancel(DialogInterface dialogInterface) {
+        byte b = this.a;
+        int i = this.c;
+        ia1 ia1Var = this.b;
+        switch (b) {
+            case 0:
+                ia1Var.getConnectionsManager().cancelRequest(i, true);
+                break;
+            default:
+                ia1Var.getConnectionsManager().cancelRequest(i, true);
+                break;
         }
-        float f = i / 2.0f;
-        canvas.drawLine(0.0f, height, ((getWidth() / 2.0f) - f) - gl.M(8.0f), height, paint);
-        canvas.drawLine((getWidth() / 2.0f) + f + gl.M(8.0f), height, getWidth(), height, paint);
-        super.dispatchDraw(canvas);
     }
 }

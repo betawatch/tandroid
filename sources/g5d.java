@@ -1,14 +1,18 @@
 // default package
 
-/* compiled from: r8-map-id-f62e236920763c998eb624a0ee24bec0d616b5d14d253ce5ce80e1d3a8d76c43 */
-/* loaded from: classes.dex */
-public final class g5d {
-    public static final fsa c = new fsa((byte) 16);
-    public final h5d a;
-    public final int b;
+import java.net.Socket;
 
-    public g5d(h5d h5dVar, int i) {
-        this.a = h5dVar;
-        this.b = i;
+/* compiled from: r8-map-id-a1fbd2bd6d1f506293aad2a8b3024b9d8b92e90e827b38a0958e3a1a37fff2c9 */
+/* loaded from: classes3.dex */
+public final class g5d {
+    public final int a;
+    public final Socket b;
+    public long c = 4194304;
+    public long d = 4194304;
+    public boolean e;
+
+    public g5d(int i, Socket socket) {
+        this.a = i;
+        this.b = socket;
     }
 }

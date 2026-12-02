@@ -1,27 +1,20 @@
 // default package
 
-import android.content.Context;
-import android.widget.LinearLayout;
+import android.animation.Animator;
+import android.animation.AnimatorListenerAdapter;
 
-/* compiled from: r8-map-id-f62e236920763c998eb624a0ee24bec0d616b5d14d253ce5ce80e1d3a8d76c43 */
+/* compiled from: r8-map-id-a1fbd2bd6d1f506293aad2a8b3024b9d8b92e90e827b38a0958e3a1a37fff2c9 */
 /* loaded from: classes2.dex */
-public final class yv1 extends LinearLayout {
-    public final zv1[] a;
+public final class yv1 extends AnimatorListenerAdapter {
+    public final /* synthetic */ nl7 a;
 
-    public yv1(Context context) {
-        super(context);
-        this.a = new zv1[2];
+    public yv1(nl7 nl7Var) {
+        this.a = nl7Var;
     }
 
-    public final void a(cs1 cs1Var, LinearLayout.LayoutParams layoutParams) {
-        int childCount = getChildCount();
-        if (childCount < 2) {
-            this.a[childCount] = cs1Var;
-            addView(cs1Var, layoutParams);
-        }
-    }
-
-    public zv1[] getButtons() {
-        return this.a;
+    @Override // android.animation.AnimatorListenerAdapter, android.animation.Animator.AnimatorListener
+    public final void onAnimationEnd(Animator animator) {
+        super.onAnimationEnd(animator);
+        this.a.t(1.0f);
     }
 }

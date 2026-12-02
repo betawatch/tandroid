@@ -1,17 +1,27 @@
 // default package
 
-import android.view.View;
-import android.widget.FrameLayout;
-import android.widget.TextView;
 import org.telegram.tgnet.TLObject;
 
-/* compiled from: r8-map-id-f62e236920763c998eb624a0ee24bec0d616b5d14d253ce5ce80e1d3a8d76c43 */
-/* loaded from: classes2.dex */
-public final class fa3 extends FrameLayout {
-    public TextView a;
+/* compiled from: r8-map-id-a1fbd2bd6d1f506293aad2a8b3024b9d8b92e90e827b38a0958e3a1a37fff2c9 */
+/* loaded from: classes.dex */
+public final class fa3 extends xy2 {
+    public na3 a;
+    public a6b b;
+    public boolean c;
+    public /* synthetic */ Object d;
+    public final /* synthetic */ na3 e;
+    public int f;
 
-    @Override // android.widget.FrameLayout, android.view.View
-    public final void onMeasure(int i, int i2) {
-        super.onMeasure(View.MeasureSpec.makeMeasureSpec(View.MeasureSpec.getSize(i), TLObject.FLAG_30), i2);
+    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
+    public fa3(na3 na3Var, wy2 wy2Var) {
+        super(wy2Var);
+        this.e = na3Var;
+    }
+
+    @Override // ng0
+    public final Object invokeSuspend(Object obj) {
+        this.d = obj;
+        this.f |= TLObject.FLAG_31;
+        return this.e.g(false, this);
     }
 }

@@ -1,222 +1,1137 @@
 // default package
 
-import android.graphics.Bitmap;
-import android.graphics.Canvas;
-import android.graphics.Paint;
+import android.content.IntentFilter;
+import android.content.SharedPreferences;
+import android.os.Build;
+import android.util.Pair;
+import android.util.SparseArray;
+import java.lang.ref.WeakReference;
 import java.util.ArrayList;
+import java.util.HashMap;
+import java.util.Map;
+import org.telegram.messenger.a;
+import org.telegram.tgnet.TLObject;
+import org.telegram.tgnet.TLRPC;
+import org.telegram.tgnet.tl.TL_account;
+import org.telegram.tgnet.tl.TL_stories;
 
-/* compiled from: r8-map-id-f62e236920763c998eb624a0ee24bec0d616b5d14d253ce5ce80e1d3a8d76c43 */
-/* loaded from: classes2.dex */
-public abstract class ms3 implements kr7 {
-    public static dd M;
-    public final aq3 E;
+/* compiled from: r8-map-id-a1fbd2bd6d1f506293aad2a8b3024b9d8b92e90e827b38a0958e3a1a37fff2c9 */
+/* loaded from: classes.dex */
+public final class ms3 extends og0 implements as7 {
+    public static volatile ms3[] U = new ms3[4];
+    public int E;
     public boolean F;
-    public final ls3 G;
-    public boolean H;
-    public boolean J;
-    public int K;
-    public final int L;
-    public boolean a;
-    public Bitmap b;
-    public Canvas c;
-    public Bitmap d;
-    public Canvas e;
-    public boolean f;
-    public int n;
-    public boolean r;
-    public int w;
-    public int x;
-    public int y;
-    public byte h = 1;
-    public final Paint s = new Paint(1);
-    public final ls3 I = new ls3(this, 1);
+    public final am6 G;
+    public final ArrayList H;
+    public final ArrayList I;
+    public final SparseArray J;
+    public final ls3 K;
+    public final ls3 L;
+    public final ls3 M;
+    public final ls3 N;
+    public final ls3 O;
+    public final ls3 P;
+    public int Q;
+    public int R;
+    public int S;
+    public final p1 T;
+    public int a;
+    public final ArrayList b;
+    public final ArrayList c;
+    public final ArrayList d;
+    public final ArrayList e;
+    public final HashMap f;
+    public final HashMap h;
+    public final HashMap n;
+    public final HashMap r;
+    public final SparseArray s;
+    public boolean w;
+    public final HashMap x;
+    public final ArrayList y;
 
-    /* JADX WARN: Multi-variable type inference failed */
-    public ms3() {
-        byte b = 0;
-        this.G = new ls3(this, b);
-        dd ddVar = M;
-        if (ddVar == null) {
-            ddVar = new dd((byte) 7);
-            M = ddVar;
-        }
-        int i = ddVar.b + 1;
-        ddVar.b = i;
-        if (i > 1) {
-            ddVar.b = 0;
+    /* JADX WARN: Removed duplicated region for block: B:33:0x02bd  */
+    /* JADX WARN: Removed duplicated region for block: B:36:0x02d2  */
+    /* JADX WARN: Removed duplicated region for block: B:39:? A[RETURN, SYNTHETIC] */
+    /* JADX WARN: Removed duplicated region for block: B:40:0x02c3  */
+    /*
+        Code decompiled incorrectly, please refer to instructions dump.
+    */
+    public ms3(int i) {
+        super(i);
+        byte b;
+        Object obj;
+        this.a = 0;
+        this.b = new ArrayList();
+        this.c = new ArrayList();
+        this.d = new ArrayList();
+        this.e = new ArrayList();
+        this.f = new HashMap();
+        this.h = new HashMap();
+        this.n = new HashMap();
+        this.r = new HashMap();
+        this.s = new SparseArray();
+        this.w = false;
+        this.x = new HashMap();
+        this.y = new ArrayList();
+        this.E = 0;
+        this.G = new am6();
+        this.H = new ArrayList();
+        this.I = new ArrayList();
+        this.J = new SparseArray();
+        this.T = new p1(this, (byte) 27);
+        SharedPreferences sharedPreferences = zg7.s1(this.currentAccount).Y3;
+        ls3 ls3Var = new ls3(sharedPreferences.getString("preset0", "1_1_1_1_1048576_512000_512000_524288_0_0_1_1_50_0"), "1_1_1_1_1048576_512000_512000_524288_0_0_1_1_50_0");
+        this.K = ls3Var;
+        ls3Var.e = false;
+        this.L = new ls3(sharedPreferences.getString("preset1", "13_13_13_13_1048576_10485760_1048576_524288_1_1_1_0_100_1"), "13_13_13_13_1048576_10485760_1048576_524288_1_1_1_0_100_1");
+        this.M = new ls3(sharedPreferences.getString("preset2", "13_13_13_13_1048576_15728640_3145728_524288_1_1_1_0_100_1"), "13_13_13_13_1048576_15728640_3145728_524288_1_1_1_0_100_1");
+        boolean contains = sharedPreferences.contains("newConfig");
+        if (contains || !getUserConfig().o()) {
+            this.N = new ls3(sharedPreferences.getString("mobilePreset", "13_13_13_13_1048576_10485760_1048576_524288_1_1_1_0_100_1"), "13_13_13_13_1048576_10485760_1048576_524288_1_1_1_0_100_1");
+            this.O = new ls3(sharedPreferences.getString("wifiPreset", "13_13_13_13_1048576_15728640_3145728_524288_1_1_1_0_100_1"), "13_13_13_13_1048576_15728640_3145728_524288_1_1_1_0_100_1");
+            this.P = new ls3(sharedPreferences.getString("roamingPreset", "1_1_1_1_1048576_512000_512000_524288_0_0_1_1_50_0"), "1_1_1_1_1048576_512000_512000_524288_0_0_1_1_50_0");
+            this.Q = sharedPreferences.getInt("currentMobilePreset", 3);
+            this.R = sharedPreferences.getInt("currentWifiPreset", 3);
+            this.S = sharedPreferences.getInt("currentRoamingPreset", 3);
+            if (!contains) {
+                b = 1;
+                sharedPreferences.edit().putBoolean("newConfig", true).commit();
+                ol.d3(new is3(this, b));
+                hk hkVar = new hk(this, (byte) 4);
+                IntentFilter intentFilter = new IntentFilter("android.net.conn.CONNECTIVITY_CHANGE");
+                if (Build.VERSION.SDK_INT < 33) {
+                    a.b.registerReceiver(hkVar, intentFilter, 4);
+                } else {
+                    a.b.registerReceiver(hkVar, intentFilter);
+                }
+                if (getUserConfig().o()) {
+                    return;
+                }
+                g();
+                return;
+            }
         } else {
-            b = i;
+            int[] iArr = new int[4];
+            int[] iArr2 = new int[4];
+            int[] iArr3 = new int[4];
+            long[] jArr = new long[7];
+            long[] jArr2 = new long[7];
+            long[] jArr3 = new long[7];
+            int i2 = 0;
+            for (int i3 = 4; i2 < i3; i3 = 4) {
+                int i4 = i2;
+                StringBuilder sb = new StringBuilder("mobileDataDownloadMask");
+                Object obj2 = "";
+                if (i4 == 0) {
+                    obj = "";
+                } else {
+                    obj = "";
+                    obj2 = Integer.valueOf(i4);
+                }
+                sb.append(obj2);
+                String sb2 = sb.toString();
+                if (i4 == 0 || sharedPreferences.contains(sb2)) {
+                    iArr[i4] = sharedPreferences.getInt(sb2, 13);
+                    StringBuilder sb3 = new StringBuilder("wifiDownloadMask");
+                    sb3.append(i4 == 0 ? obj : Integer.valueOf(i4));
+                    iArr2[i4] = sharedPreferences.getInt(sb3.toString(), 13);
+                    StringBuilder sb4 = new StringBuilder("roamingDownloadMask");
+                    sb4.append(i4 == 0 ? obj : Integer.valueOf(i4));
+                    iArr3[i4] = sharedPreferences.getInt(sb4.toString(), 1);
+                } else {
+                    iArr[i4] = iArr[0];
+                    iArr2[i4] = iArr2[0];
+                    iArr3[i4] = iArr3[0];
+                }
+                i2 = i4 + 1;
+            }
+            jArr[2] = sharedPreferences.getLong("mobileMaxDownloadSize2", this.L.b[1]);
+            jArr[3] = sharedPreferences.getLong("mobileMaxDownloadSize3", this.L.b[2]);
+            jArr2[2] = sharedPreferences.getLong("wifiMaxDownloadSize2", this.M.b[1]);
+            jArr2[3] = sharedPreferences.getLong("wifiMaxDownloadSize3", this.M.b[2]);
+            jArr3[2] = sharedPreferences.getLong("roamingMaxDownloadSize2", this.K.b[1]);
+            jArr3[3] = sharedPreferences.getLong("roamingMaxDownloadSize3", this.K.b[2]);
+            boolean z = sharedPreferences.getBoolean("globalAutodownloadEnabled", true);
+            ls3 ls3Var2 = new ls3(iArr, this.L.b[0], jArr[2], jArr[3], true, true, z, false, 100, false);
+            this.N = ls3Var2;
+            ls3 ls3Var3 = new ls3(iArr2, this.M.b[0], jArr2[2], jArr2[3], true, true, z, false, 100, true);
+            this.O = ls3Var3;
+            ls3 ls3Var4 = new ls3(iArr3, this.K.b[0], jArr3[2], jArr3[3], false, false, z, true, 50, true);
+            this.P = ls3Var4;
+            SharedPreferences.Editor edit = sharedPreferences.edit();
+            edit.putBoolean("newConfig", true);
+            edit.putString("mobilePreset", ls3Var2.toString());
+            edit.putString("wifiPreset", ls3Var3.toString());
+            edit.putString("roamingPreset", ls3Var4.toString());
+            this.Q = 3;
+            edit.putInt("currentMobilePreset", 3);
+            this.R = 3;
+            edit.putInt("currentWifiPreset", 3);
+            this.S = 3;
+            edit.putInt("currentRoamingPreset", 3);
+            edit.commit();
         }
-        aq3[] aq3VarArr = (aq3[]) ddVar.c;
-        aq3 aq3Var = aq3VarArr[b];
-        if (aq3Var == null) {
-            aq3Var = new aq3("draw_background_queue_" + ddVar.b, true);
-            aq3VarArr[b] = aq3Var;
+        b = 1;
+        ol.d3(new is3(this, b));
+        hk hkVar2 = new hk(this, (byte) 4);
+        IntentFilter intentFilter2 = new IntentFilter("android.net.conn.CONNECTIVITY_CHANGE");
+        if (Build.VERSION.SDK_INT < 33) {
         }
-        this.E = aq3Var;
-        this.L = M.b;
+        if (getUserConfig().o()) {
+        }
     }
 
-    public void a(Canvas canvas, long j, int i, int i2, float f) {
-        if (this.F) {
-            boolean z = r11.a;
+    public static ms3 q(int i) {
+        ms3 ms3Var;
+        ms3 ms3Var2 = U[i];
+        if (ms3Var2 != null) {
+            return ms3Var2;
+        }
+        synchronized (ms3.class) {
+            ms3Var = U[i];
+            if (ms3Var == null) {
+                ms3[] ms3VarArr = U;
+                ms3 ms3Var3 = new ms3(i);
+                ms3VarArr[i] = ms3Var3;
+                ms3Var = ms3Var3;
+            }
+        }
+        return ms3Var;
+    }
+
+    public static float r(long[] jArr) {
+        if (jArr.length < 2) {
+            return 0.0f;
+        }
+        long j = jArr[1];
+        if (j != 0) {
+            return Math.min(1.0f, jArr[0] / j);
+        }
+        return 0.0f;
+    }
+
+    public static int x(int i) {
+        if (i == 1) {
+            return 0;
+        }
+        if (i == 2) {
+            return 2;
+        }
+        if (i == 4) {
+            return 1;
+        }
+        return i == 8 ? 2 : 0;
+    }
+
+    public final void a(String str, t87 t87Var, ks3 ks3Var) {
+        if (this.w) {
+            this.x.put(str, ks3Var);
             return;
         }
-        this.x = i2;
-        this.y = i;
-        if (this.H) {
-            this.H = false;
-            Bitmap bitmap = this.d;
-            Canvas canvas2 = this.e;
-            this.d = this.b;
-            this.e = this.c;
-            this.b = bitmap;
-            this.c = canvas2;
+        v(ks3Var);
+        HashMap hashMap = this.n;
+        ArrayList arrayList = (ArrayList) hashMap.get(str);
+        if (arrayList == null) {
+            arrayList = new ArrayList();
+            hashMap.put(str, arrayList);
         }
-        Bitmap bitmap2 = this.d;
-        if (bitmap2 == null || this.J) {
-            this.J = false;
-            if (bitmap2 != null) {
-                ArrayList arrayList = new ArrayList();
-                arrayList.add(this.d);
-                gl.y2(arrayList);
-                this.d = null;
+        arrayList.add(new WeakReference(ks3Var));
+        if (t87Var != null) {
+            HashMap hashMap2 = this.r;
+            ArrayList arrayList2 = (ArrayList) hashMap2.get(str);
+            if (arrayList2 == null) {
+                arrayList2 = new ArrayList();
+                hashMap2.put(str, arrayList2);
             }
-            int i3 = this.x + 0;
-            Bitmap bitmap3 = this.d;
-            if (bitmap3 != null && bitmap3.getHeight() == i3 && this.d.getWidth() == this.y) {
-                this.d.eraseColor(0);
-            } else {
-                this.d = Bitmap.createBitmap(this.y, i3, Bitmap.Config.ARGB_8888);
-                this.e = new Canvas(this.d);
-            }
-            this.e.save();
-            this.e.translate(0.0f, 0);
-            d(this.e, f);
-            this.e.restore();
+            arrayList2.add(t87Var);
         }
-        if (!this.f && !this.r) {
-            this.f = true;
-            i(j);
-            this.K = this.w;
-            this.E.postRunnable(this.G);
-        }
-        Bitmap bitmap4 = this.d;
-        if (bitmap4 != null) {
-            Paint paint = this.s;
-            paint.setAlpha((int) (f * 255.0f));
-            canvas.save();
-            canvas.translate(0.0f, -0);
-            b(canvas, bitmap4, paint);
-            canvas.restore();
-        }
+        this.s.put(ks3Var.getObserverTag(), str);
     }
 
-    public void b(Canvas canvas, Bitmap bitmap, Paint paint) {
-        canvas.drawBitmap(bitmap, 0.0f, 0.0f, paint);
-    }
-
-    public abstract void c(Canvas canvas);
-
-    public abstract void d(Canvas canvas, float f);
-
-    @Override // kr7
-    public final void didReceivedNotification(int i, int i2, Object... objArr) {
-        int i3;
-        if (i == or7.j1) {
-            Integer num = (Integer) objArr[0];
-            if (this.h < num.intValue()) {
-                if (num.intValue() != 512 || wja.o() < 2) {
-                    int intValue = this.n | num.intValue();
-                    this.n = intValue;
-                    if (intValue == 0 || this.r) {
-                        return;
+    /* JADX WARN: Code restructure failed: missing block: B:21:0x0067, code lost:
+    
+        if (getContactsController().g0.containsKey(java.lang.Long.valueOf(r5.user_id)) != false) goto L54;
+     */
+    /* JADX WARN: Code restructure failed: missing block: B:66:0x0088, code lost:
+    
+        if (getContactsController().g0.containsKey(java.lang.Long.valueOf(r14.from_id.user_id)) != false) goto L54;
+     */
+    /* JADX WARN: Code restructure failed: missing block: B:78:0x00c5, code lost:
+    
+        if (getContactsController().g0.containsKey(java.lang.Long.valueOf(r14.from_id.user_id)) != false) goto L54;
+     */
+    /* JADX WARN: Removed duplicated region for block: B:25:0x00d4  */
+    /* JADX WARN: Removed duplicated region for block: B:30:0x00fe  */
+    /* JADX WARN: Removed duplicated region for block: B:33:0x011d  */
+    /* JADX WARN: Removed duplicated region for block: B:44:0x0132  */
+    /* JADX WARN: Removed duplicated region for block: B:52:0x010c  */
+    /* JADX WARN: Removed duplicated region for block: B:54:0x00df  */
+    /*
+        Code decompiled incorrectly, please refer to instructions dump.
+    */
+    public final int b(TLRPC.Message message) {
+        int i;
+        char c;
+        int e;
+        ls3 n;
+        if (message == null || (message.media instanceof TLRPC.TL_messageMediaStory)) {
+            return f() ? 2 : 0;
+        }
+        boolean K4 = t87.K4(message);
+        if (K4 || t87.t3(message) || t87.i4(message) || (t87.n1(message) instanceof TLRPC.TL_messageMediaGame)) {
+            i = 4;
+        } else if (t87.Q4(message)) {
+            i = 2;
+        } else {
+            if (!t87.R3(message) && !t87.v4(message) && !t87.L2(message)) {
+                if (t87.G0(message) != null) {
+                    i = 8;
+                }
+            }
+            i = 1;
+        }
+        TLRPC.Peer peer = message.peer_id;
+        if (peer != null) {
+            if (peer.user_id == 0) {
+                if (peer.chat_id != 0) {
+                    if (message.from_id instanceof TLRPC.TL_peerUser) {
                     }
-                    this.r = true;
+                    c = 2;
+                } else {
+                    TLRPC.Chat M0 = peer.channel_id != 0 ? getMessagesController().M0(Long.valueOf(message.peer_id.channel_id)) : null;
+                    if (ne2.T(M0) && M0.megagroup) {
+                        if (message.from_id instanceof TLRPC.TL_peerUser) {
+                        }
+                        c = 2;
+                    } else {
+                        c = 3;
+                    }
+                }
+                e = a.e();
+                if (e == 1) {
+                    if (this.O.g) {
+                        n = p();
+                        int i2 = n.a[c];
+                        long[] jArr = n.b;
+                        long max = i == 2 ? Math.max(524288L, jArr[x(i)]) : jArr[x(i)];
+                        long p1 = t87.p1(t87.n1(message));
+                        if (K4 || !n.c || p1 <= max || max <= 2097152) {
+                            if ((i != 1 || (p1 != 0 && p1 <= max)) && (i == 2 || (i2 & i) != 0)) {
+                                return 1;
+                            }
+                        } else if ((i2 & i) != 0) {
+                        }
+                    }
+                }
+                if (e == 2) {
+                    if (this.P.g) {
+                        n = o();
+                        int i22 = n.a[c];
+                        long[] jArr2 = n.b;
+                        if (i == 2) {
+                        }
+                        long p12 = t87.p1(t87.n1(message));
+                        if (K4) {
+                        }
+                        if (i != 1) {
+                        }
+                        return 1;
+                    }
+                }
+                if (this.N.g) {
+                    n = n();
+                    int i222 = n.a[c];
+                    long[] jArr22 = n.b;
+                    if (i == 2) {
+                    }
+                    long p122 = t87.p1(t87.n1(message));
+                    if (K4) {
+                    }
+                    if (i != 1) {
+                    }
+                    return 1;
+                }
+            }
+            c = 0;
+            e = a.e();
+            if (e == 1) {
+            }
+        }
+        c = 1;
+        e = a.e();
+        if (e == 1) {
+        }
+    }
+
+    public final boolean c(int i, long j) {
+        ls3 n;
+        int e = a.e();
+        if (e == 1) {
+            if (!this.O.g) {
+                return false;
+            }
+            n = p();
+        } else if (e == 2) {
+            if (!this.P.g) {
+                return false;
+            }
+            n = o();
+        } else {
+            if (!this.N.g) {
+                return false;
+            }
+            n = n();
+        }
+        int i2 = n.a[1];
+        long j2 = n.b[x(i)];
+        if (i == 1 || (j != 0 && j <= j2)) {
+            return i == 2 || (i2 & i) != 0;
+        }
+        return false;
+    }
+
+    public final boolean d(t87 t87Var) {
+        TL_stories.StoryItem storyItem;
+        TLRPC.MessageMedia messageMedia;
+        if (t87Var.D == 23) {
+            boolean z = mka.a;
+            return (!gc6.e(1024) || (storyItem = ((TLRPC.TL_messageMediaStory) t87.m1(t87Var)).storyItem) == null || (messageMedia = storyItem.media) == null || messageMedia.document == null || !storyItem.isPublic) ? false : true;
+        }
+        if (t87Var.a1 != null) {
+            return true;
+        }
+        return !t87Var.x3() && e(t87Var) == 1;
+    }
+
+    @Override // as7
+    public final void didReceivedNotification(int i, int i2, Object... objArr) {
+        am6 am6Var = this.G;
+        int i3 = es7.Z1;
+        SparseArray sparseArray = this.s;
+        HashMap hashMap = this.n;
+        if (i == i3 || i == es7.S1) {
+            String str = (String) objArr[0];
+            Integer num = (Integer) objArr[1];
+            this.w = true;
+            ArrayList arrayList = (ArrayList) hashMap.get(str);
+            if (arrayList != null) {
+                int size = arrayList.size();
+                for (int i4 = 0; i4 < size; i4++) {
+                    WeakReference weakReference = (WeakReference) arrayList.get(i4);
+                    if (weakReference.get() != null) {
+                        ((ks3) weakReference.get()).B(num.intValue() == 1);
+                        if (num.intValue() != 1) {
+                            sparseArray.remove(((ks3) weakReference.get()).getObserverTag());
+                        }
+                    }
+                }
+                if (num.intValue() != 1) {
+                    hashMap.remove(str);
+                }
+            }
+            this.w = false;
+            u();
+            h(num.intValue(), str);
+            return;
+        }
+        if (i == es7.Y1 || i == es7.R1) {
+            this.w = true;
+            String str2 = (String) objArr[0];
+            HashMap hashMap2 = this.r;
+            ArrayList arrayList2 = (ArrayList) hashMap2.get(str2);
+            if (arrayList2 != null) {
+                int size2 = arrayList2.size();
+                for (int i5 = 0; i5 < size2; i5++) {
+                    ((t87) arrayList2.get(i5)).z0 = true;
+                }
+                hashMap2.remove(str2);
+            }
+            ArrayList arrayList3 = (ArrayList) hashMap.get(str2);
+            if (arrayList3 != null) {
+                int size3 = arrayList3.size();
+                for (int i6 = 0; i6 < size3; i6++) {
+                    WeakReference weakReference2 = (WeakReference) arrayList3.get(i6);
+                    if (weakReference2.get() != null) {
+                        ((ks3) weakReference2.get()).O(str2);
+                        sparseArray.remove(((ks3) weakReference2.get()).getObserverTag());
+                    }
+                }
+                hashMap.remove(str2);
+            }
+            this.w = false;
+            u();
+            h(0, str2);
+            return;
+        }
+        if (i == es7.X1) {
+            this.w = true;
+            ArrayList arrayList4 = (ArrayList) hashMap.get((String) objArr[0]);
+            if (arrayList4 != null) {
+                Long l = (Long) objArr[1];
+                Long l2 = (Long) objArr[2];
+                int size4 = arrayList4.size();
+                for (int i7 = 0; i7 < size4; i7++) {
+                    WeakReference weakReference3 = (WeakReference) arrayList4.get(i7);
+                    if (weakReference3.get() != null) {
+                        ((ks3) weakReference3.get()).h(l.longValue(), l2.longValue());
+                    }
+                }
+            }
+            this.w = false;
+            u();
+            return;
+        }
+        if (i == es7.W1) {
+            this.w = true;
+            String str3 = (String) objArr[0];
+            ArrayList arrayList5 = (ArrayList) hashMap.get(str3);
+            if (arrayList5 != null) {
+                Long l3 = (Long) objArr[1];
+                Long l4 = (Long) objArr[2];
+                Boolean bool = (Boolean) objArr[3];
+                int size5 = arrayList5.size();
+                for (int i8 = 0; i8 < size5; i8++) {
+                    WeakReference weakReference4 = (WeakReference) arrayList5.get(i8);
+                    if (weakReference4.get() != null) {
+                        ks3 ks3Var = (ks3) weakReference4.get();
+                        long longValue = l3.longValue();
+                        long longValue2 = l4.longValue();
+                        bool.getClass();
+                        ks3Var.m(longValue, longValue2);
+                    }
+                }
+            }
+            this.w = false;
+            u();
+            try {
+                ArrayList arrayList6 = (ArrayList) getSendMessagesHelper().a.get(str3);
+                if (arrayList6 != null) {
+                    for (int i9 = 0; i9 < arrayList6.size(); i9++) {
+                        pca pcaVar = (pca) arrayList6.get(i9);
+                        if (pcaVar.n == null) {
+                            long j = pcaVar.a;
+                            Long l5 = (Long) am6Var.f(j);
+                            if (pcaVar.e != 4) {
+                                pcaVar.m.F0();
+                                if (l5 == null || l5.longValue() + 4000 < System.currentTimeMillis()) {
+                                    if (pcaVar.m.g4()) {
+                                        getMessagesController().O4(8, 0, j, 0L, null);
+                                    } else if (t87.K4(pcaVar.m.k)) {
+                                        getMessagesController().O4(5, 0, j, 0L, null);
+                                    } else if (t87.Q4(pcaVar.m.k)) {
+                                        getMessagesController().O4(9, 0, j, 0L, null);
+                                    } else if (pcaVar.m.F0() != null) {
+                                        getMessagesController().O4(3, 0, j, 0L, null);
+                                    } else if (pcaVar.g != null) {
+                                        getMessagesController().O4(4, 0, j, 0L, null);
+                                    }
+                                    am6Var.k(j, Long.valueOf(System.currentTimeMillis()));
+                                }
+                            } else if (l5 == null || l5.longValue() + 4000 < System.currentTimeMillis()) {
+                                t87 t87Var = (t87) pcaVar.E.get(str3 + "_i");
+                                if (t87Var != null) {
+                                    if (t87.K4(t87Var.k)) {
+                                        getMessagesController().O4(5, 0, j, 0L, null);
+                                    } else if (t87Var.F0() != null) {
+                                        getMessagesController().O4(3, 0, j, 0L, null);
+                                    }
+                                    am6Var.k(j, Long.valueOf(System.currentTimeMillis()));
+                                }
+                                getMessagesController().O4(4, 0, j, 0L, null);
+                                am6Var.k(j, Long.valueOf(System.currentTimeMillis()));
+                            }
+                        }
+                    }
+                }
+            } catch (Exception e) {
+                ve4.g(e, true);
+            }
+        }
+    }
+
+    /* JADX WARN: Code restructure failed: missing block: B:27:0x0073, code lost:
+    
+        if (getContactsController().g0.containsKey(java.lang.Long.valueOf(r6.user_id)) != false) goto L59;
+     */
+    /* JADX WARN: Code restructure failed: missing block: B:75:0x0094, code lost:
+    
+        if (getContactsController().g0.containsKey(java.lang.Long.valueOf(r1.from_id.user_id)) != false) goto L59;
+     */
+    /* JADX WARN: Code restructure failed: missing block: B:87:0x00d1, code lost:
+    
+        if (getContactsController().g0.containsKey(java.lang.Long.valueOf(r1.from_id.user_id)) != false) goto L59;
+     */
+    /* JADX WARN: Removed duplicated region for block: B:31:0x00e0  */
+    /* JADX WARN: Removed duplicated region for block: B:36:0x010a  */
+    /* JADX WARN: Removed duplicated region for block: B:39:0x0123  */
+    /* JADX WARN: Removed duplicated region for block: B:41:0x013b  */
+    /* JADX WARN: Removed duplicated region for block: B:50:0x0150  */
+    /* JADX WARN: Removed duplicated region for block: B:58:0x0128  */
+    /* JADX WARN: Removed duplicated region for block: B:62:0x0118  */
+    /* JADX WARN: Removed duplicated region for block: B:63:0x00eb  */
+    /*
+        Code decompiled incorrectly, please refer to instructions dump.
+    */
+    public final int e(t87 t87Var) {
+        TLRPC.Message message;
+        int i;
+        char c;
+        int e;
+        ls3 n;
+        llc llcVar;
+        long p1;
+        if (t87Var != null && (message = t87Var.k) != null) {
+            if (!(message.media instanceof TLRPC.TL_messageMediaStory)) {
+                boolean K4 = t87.K4(message);
+                if (K4 || t87.t3(message) || t87.i4(message) || (t87.n1(message) instanceof TLRPC.TL_messageMediaGame)) {
+                    i = 4;
+                } else if (t87.Q4(message)) {
+                    i = 2;
+                } else if (t87.R3(message) || t87.v4(message) || t87.L2(message)) {
+                    i = 1;
+                } else if (t87.G0(message) != null) {
+                    i = 8;
+                }
+                TLRPC.Peer peer = message.peer_id;
+                if (peer != null) {
+                    if (peer.user_id == 0) {
+                        if (peer.chat_id != 0) {
+                            if (message.from_id instanceof TLRPC.TL_peerUser) {
+                            }
+                            c = 2;
+                        } else {
+                            TLRPC.Chat M0 = peer.channel_id != 0 ? getMessagesController().M0(Long.valueOf(message.peer_id.channel_id)) : null;
+                            if (ne2.T(M0) && M0.megagroup) {
+                                if (message.from_id instanceof TLRPC.TL_peerUser) {
+                                }
+                                c = 2;
+                            } else {
+                                c = 3;
+                            }
+                        }
+                        e = a.e();
+                        if (e == 1) {
+                            if (this.O.g) {
+                                n = p();
+                                int i2 = n.a[c];
+                                long[] jArr = n.b;
+                                long max = i == 2 ? Math.max(524288L, jArr[x(i)]) : jArr[x(i)];
+                                llcVar = t87Var.g3;
+                                if (llcVar != null) {
+                                    p1 = llcVar.g.size;
+                                } else {
+                                    llc llcVar2 = t87Var.h3;
+                                    p1 = llcVar2 != null ? llcVar2.g.size : t87.p1(t87.n1(message));
+                                }
+                                if (K4 || !n.c || p1 <= max || max <= 2097152) {
+                                    if ((i != 1 || (p1 != 0 && p1 <= max)) && (i == 2 || (i2 & i) != 0)) {
+                                        return 1;
+                                    }
+                                } else if ((i2 & i) != 0) {
+                                }
+                            }
+                        } else if (e == 2) {
+                            if (this.P.g) {
+                                n = o();
+                                int i22 = n.a[c];
+                                long[] jArr2 = n.b;
+                                if (i == 2) {
+                                }
+                                llcVar = t87Var.g3;
+                                if (llcVar != null) {
+                                }
+                                if (K4) {
+                                }
+                                if (i != 1) {
+                                }
+                                return 1;
+                            }
+                        } else if (this.N.g) {
+                            n = n();
+                            int i222 = n.a[c];
+                            long[] jArr22 = n.b;
+                            if (i == 2) {
+                            }
+                            llcVar = t87Var.g3;
+                            if (llcVar != null) {
+                            }
+                            if (K4) {
+                            }
+                            if (i != 1) {
+                            }
+                            return 1;
+                        }
+                        return 2;
+                    }
+                    c = 0;
+                    e = a.e();
+                    if (e == 1) {
+                    }
+                    return 2;
+                }
+                c = 1;
+                e = a.e();
+                if (e == 1) {
+                }
+                return 2;
+            }
+            if (f()) {
+                return 2;
+            }
+        }
+        return 0;
+    }
+
+    public final boolean f() {
+        ls3 n;
+        int e = a.e();
+        if (e == 1) {
+            if (!this.O.g) {
+                return false;
+            }
+            n = p();
+        } else if (e == 2) {
+            if (!this.P.g) {
+                return false;
+            }
+            n = o();
+        } else {
+            if (!this.N.g) {
+                return false;
+            }
+            n = n();
+        }
+        return n.e;
+    }
+
+    public final void g() {
+        int i;
+        int m = m();
+        if (m != this.a) {
+            this.a = m;
+            int i2 = m & 1;
+            ArrayList arrayList = this.b;
+            if (i2 == 0) {
+                for (int i3 = 0; i3 < arrayList.size(); i3++) {
+                    ns3 ns3Var = (ns3) arrayList.get(i3);
+                    TLObject tLObject = ns3Var.a;
+                    if (tLObject instanceof TLRPC.Photo) {
+                        getFileLoader().f(qe4.x(((TLRPC.Photo) tLObject).sizes, ol.Z0(false), false, null, false));
+                    } else if (tLObject instanceof TLRPC.Document) {
+                        getFileLoader().g((TLRPC.Document) ns3Var.a);
+                    }
+                }
+                arrayList.clear();
+            } else if (arrayList.isEmpty()) {
+                t(1);
+            }
+            int i4 = m & 2;
+            ArrayList arrayList2 = this.c;
+            if (i4 == 0) {
+                for (int i5 = 0; i5 < arrayList2.size(); i5++) {
+                    getFileLoader().g((TLRPC.Document) ((ns3) arrayList2.get(i5)).a);
+                }
+                arrayList2.clear();
+            } else if (arrayList2.isEmpty()) {
+                t(2);
+            }
+            int i6 = m & 8;
+            ArrayList arrayList3 = this.d;
+            if (i6 == 0) {
+                for (int i7 = 0; i7 < arrayList3.size(); i7++) {
+                    getFileLoader().g((TLRPC.Document) ((ns3) arrayList3.get(i7)).a);
+                }
+                arrayList3.clear();
+            } else if (arrayList3.isEmpty()) {
+                t(8);
+            }
+            int i8 = m & 4;
+            ArrayList arrayList4 = this.e;
+            if (i8 == 0) {
+                for (int i9 = 0; i9 < arrayList4.size(); i9++) {
+                    getFileLoader().g((TLRPC.Document) ((ns3) arrayList4.get(i9)).a);
+                }
+                arrayList4.clear();
+            } else if (arrayList4.isEmpty()) {
+                t(4);
+            }
+            if (this.N.g || this.P.g || this.O.g) {
+                i = 0;
+                for (int i10 = 0; i10 < 4; i10++) {
+                    if ((n().a[i10] & 1) != 0 || (p().a[i10] & 1) != 0 || (o().a[i10] & 1) != 0) {
+                        i |= 1;
+                    }
+                    if ((n().a[i10] & 2) != 0 || (p().a[i10] & 2) != 0 || (o().a[i10] & 2) != 0) {
+                        i |= 2;
+                    }
+                    if ((n().a[i10] & 4) != 0 || (p().a[i10] & 4) != 0 || (o().a[i10] & 4) != 0) {
+                        i |= 4;
+                    }
+                    if ((n().a[i10] & 8) != 0 || (p().a[i10] & 8) != 0 || (o().a[i10] & 8) != 0) {
+                        i |= 8;
+                    }
+                }
+            } else {
+                i = 0;
+            }
+            if (i == 0) {
+                getMessagesStorage().s(0);
+                return;
+            }
+            if ((i & 1) == 0) {
+                getMessagesStorage().s(1);
+            }
+            if ((i & 2) == 0) {
+                getMessagesStorage().s(2);
+            }
+            if ((i & 4) == 0) {
+                getMessagesStorage().s(4);
+            }
+            if ((i & 8) == 0) {
+                getMessagesStorage().s(8);
+            }
+        }
+    }
+
+    public final void h(int i, String str) {
+        HashMap hashMap = this.f;
+        ns3 ns3Var = (ns3) hashMap.get(str);
+        if (ns3Var != null) {
+            hashMap.remove(str);
+            this.h.remove(new Pair(Long.valueOf(ns3Var.c), Integer.valueOf(ns3Var.b)));
+            if (i == 0 || i == 2) {
+                pj7 messagesStorage = getMessagesStorage();
+                long j = ns3Var.c;
+                messagesStorage.a.c(new mh7(messagesStorage, ns3Var.b, j, (byte) 6));
+            }
+            int i2 = ns3Var.b;
+            if (i2 == 1) {
+                ArrayList arrayList = this.b;
+                arrayList.remove(ns3Var);
+                if (arrayList.isEmpty()) {
+                    t(1);
                     return;
                 }
                 return;
             }
-            return;
-        }
-        if (i == or7.k1) {
-            Integer num2 = (Integer) objArr[0];
-            if (this.h >= num2.intValue() || (i3 = this.n) == 0) {
+            if (i2 == 2) {
+                ArrayList arrayList2 = this.c;
+                arrayList2.remove(ns3Var);
+                if (arrayList2.isEmpty()) {
+                    t(2);
+                    return;
+                }
                 return;
             }
-            int i4 = i3 & (~num2.intValue());
-            this.n = i4;
-            if (i4 == 0 && this.r) {
-                this.r = false;
+            if (i2 == 4) {
+                ArrayList arrayList3 = this.e;
+                arrayList3.remove(ns3Var);
+                if (arrayList3.isEmpty()) {
+                    t(4);
+                    return;
+                }
+                return;
+            }
+            if (i2 == 8) {
+                ArrayList arrayList4 = this.d;
+                arrayList4.remove(ns3Var);
+                if (arrayList4.isEmpty()) {
+                    t(8);
+                }
             }
         }
     }
 
-    public final void e() {
-        if (this.a) {
+    public final void i(int i, long j) {
+        SparseArray sparseArray = this.J;
+        t87 t87Var = (t87) sparseArray.get(i);
+        if (t87Var == null || t87.B0(t87Var.k) != j) {
             return;
         }
-        this.a = true;
-        this.F = false;
-        int i = or7.e().p & (~this.h);
-        this.n = i;
-        if (i == 0 && this.r) {
-            this.r = false;
+        sparseArray.remove(i);
+        if (sparseArray.size() == 0) {
+            getNotificationCenter().k(es7.e5, new Object[0]);
         }
-        or7.e().b(this, or7.j1);
-        or7.e().b(this, or7.k1);
     }
 
-    public final void f() {
-        if (this.a) {
-            if (!this.f) {
-                j();
+    public final void j(ArrayList arrayList) {
+        for (int i = 0; i < arrayList.size(); i++) {
+            int i2 = 0;
+            while (true) {
+                ArrayList arrayList2 = this.I;
+                if (i2 >= arrayList2.size()) {
+                    int i3 = 0;
+                    while (true) {
+                        ArrayList arrayList3 = this.H;
+                        if (i3 >= arrayList3.size()) {
+                            break;
+                        }
+                        if (((t87) arrayList.get(i)).e1() == ((t87) arrayList3.get(i3)).e1() && t87.B0(((t87) arrayList3.get(i3)).k) == t87.B0(((t87) arrayList.get(i)).k)) {
+                            arrayList3.remove(i3);
+                            break;
+                        }
+                        i3++;
+                    }
+                } else {
+                    if (((t87) arrayList.get(i)).e1() == ((t87) arrayList2.get(i2)).e1() && t87.B0(((t87) arrayList2.get(i2)).k) == t87.B0(((t87) arrayList.get(i)).k)) {
+                        arrayList2.remove(i2);
+                        break;
+                    }
+                    i2++;
+                }
             }
-            this.a = false;
-            or7.e().n(this, or7.j1);
-            or7.e().n(this, or7.k1);
+            ((t87) arrayList.get(i)).P = false;
+            qe4.H(this.currentAccount).Z(((t87) arrayList.get(i)).F0(), arrayList.get(i), 0, 0);
+            qe4.H(this.currentAccount).g(((t87) arrayList.get(i)).F0());
+        }
+        getNotificationCenter().k(es7.e5, new Object[0]);
+        getMessagesStorage().a.c(new lg2(this, arrayList, (byte) 3));
+    }
+
+    public final int k() {
+        int i = this.E;
+        this.E = i + 1;
+        return i;
+    }
+
+    /* JADX WARN: Removed duplicated region for block: B:9:0x0037  */
+    /*
+        Code decompiled incorrectly, please refer to instructions dump.
+    */
+    public final int l() {
+        int[] iArr;
+        int i;
+        int e = a.e();
+        if (e != 1) {
+            if (e == 2) {
+                if (this.P.g) {
+                    iArr = o().a;
+                    int i2 = 0;
+                    while (i < iArr.length) {
+                    }
+                    return i2;
+                }
+                return 0;
+            }
+            if (this.N.g) {
+                iArr = n().a;
+                int i22 = 0;
+                while (i < iArr.length) {
+                }
+                return i22;
+            }
+            return 0;
+        }
+        if (this.O.g) {
+            iArr = p().a;
+            int i222 = 0;
+            for (i = 0; i < iArr.length; i++) {
+                int i3 = iArr[i];
+                int i4 = (i3 & 1) != 0 ? 1 : 0;
+                if ((i3 & 2) != 0) {
+                    i4 |= 2;
+                }
+                if ((i3 & 4) != 0) {
+                    i4 |= 4;
+                }
+                if ((i3 & 8) != 0) {
+                    i4 |= 8;
+                }
+                i222 |= i4 << (i << 3);
+            }
+            return i222;
+        }
+        return 0;
+    }
+
+    public final int m() {
+        int e = a.e();
+        int i = 0;
+        if (e == 1) {
+            if (this.O.g) {
+                int i2 = 0;
+                while (i < 4) {
+                    i2 |= p().a[i];
+                    i++;
+                }
+                return i2;
+            }
+        } else if (e == 2) {
+            if (this.P.g) {
+                int i3 = 0;
+                while (i < 4) {
+                    i3 |= o().a[i];
+                    i++;
+                }
+                return i3;
+            }
+        } else if (this.N.g) {
+            int i4 = 0;
+            while (i < 4) {
+                i4 |= n().a[i];
+                i++;
+            }
+            return i4;
+        }
+        return 0;
+    }
+
+    public final ls3 n() {
+        int i = this.Q;
+        return i == 0 ? this.K : i == 1 ? this.L : i == 2 ? this.M : this.N;
+    }
+
+    public final ls3 o() {
+        int i = this.S;
+        return i == 0 ? this.K : i == 1 ? this.L : i == 2 ? this.M : this.P;
+    }
+
+    public final ls3 p() {
+        int i = this.R;
+        return i == 0 ? this.K : i == 1 ? this.L : i == 2 ? this.M : this.O;
+    }
+
+    public final void s(boolean z) {
+        if (this.F) {
+            return;
+        }
+        if (z || Math.abs(System.currentTimeMillis() - getUserConfig().b0) >= 86400000) {
+            this.F = true;
+            getConnectionsManager().sendRequest(new TL_account.getAutoDownloadSettings(), new ff(this, (byte) 21));
         }
     }
 
-    public abstract void g();
-
-    public abstract void i(long j);
-
-    public final void j() {
-        ArrayList arrayList = new ArrayList();
-        Bitmap bitmap = this.d;
-        if (bitmap != null) {
-            arrayList.add(bitmap);
+    public final void t(int i) {
+        int m = m();
+        byte b = 1;
+        if ((m & 1) != 0 && (i & 1) != 0 && this.b.isEmpty()) {
+            pj7 messagesStorage = getMessagesStorage();
+            messagesStorage.a.c(new yi7(messagesStorage, b, b));
         }
-        Bitmap bitmap2 = this.b;
-        if (bitmap2 != null) {
-            arrayList.add(bitmap2);
+        if ((m & 2) != 0 && (i & 2) != 0 && this.c.isEmpty()) {
+            pj7 messagesStorage2 = getMessagesStorage();
+            messagesStorage2.a.c(new yi7(messagesStorage2, 2, b));
         }
-        this.d = null;
-        this.b = null;
-        this.c = null;
-        this.e = null;
-        gl.y2(arrayList);
+        if ((m & 4) != 0 && (i & 4) != 0 && this.e.isEmpty()) {
+            pj7 messagesStorage3 = getMessagesStorage();
+            messagesStorage3.a.c(new yi7(messagesStorage3, 4, b));
+        }
+        int i2 = 8;
+        if ((m & 8) == 0 || (i & 8) == 0 || !this.d.isEmpty()) {
+            return;
+        }
+        pj7 messagesStorage4 = getMessagesStorage();
+        messagesStorage4.a.c(new yi7(messagesStorage4, i2, b));
     }
 
-    public final void k() {
-        this.J = true;
-        this.w++;
-        if (this.d != null) {
-            ArrayList arrayList = new ArrayList();
-            arrayList.add(this.d);
-            this.d = null;
-            gl.y2(arrayList);
+    public final void u() {
+        HashMap hashMap = this.x;
+        for (Map.Entry entry : hashMap.entrySet()) {
+            a((String) entry.getKey(), null, (ks3) entry.getValue());
+        }
+        hashMap.clear();
+        ArrayList arrayList = this.y;
+        int size = arrayList.size();
+        int i = 0;
+        while (i < size) {
+            Object obj = arrayList.get(i);
+            i++;
+            v((ks3) obj);
+        }
+        arrayList.clear();
+    }
+
+    public final void v(ks3 ks3Var) {
+        if (this.w) {
+            this.y.add(ks3Var);
+            return;
+        }
+        int observerTag = ks3Var.getObserverTag();
+        SparseArray sparseArray = this.s;
+        String str = (String) sparseArray.get(observerTag);
+        if (str != null) {
+            HashMap hashMap = this.n;
+            ArrayList arrayList = (ArrayList) hashMap.get(str);
+            if (arrayList != null) {
+                int i = 0;
+                while (i < arrayList.size()) {
+                    WeakReference weakReference = (WeakReference) arrayList.get(i);
+                    if (weakReference.get() == null || weakReference.get() == ks3Var) {
+                        arrayList.remove(i);
+                        i--;
+                    }
+                    i++;
+                }
+                if (arrayList.isEmpty()) {
+                    hashMap.remove(str);
+                }
+            }
+            sparseArray.remove(ks3Var.getObserverTag());
         }
     }
 
-    public final void l(int i) {
-        this.h = (byte) 7;
-        if (this.a) {
-            this.n = or7.e().p & (~this.h);
+    public final void w(int i) {
+        ls3 o;
+        boolean z;
+        TL_account.saveAutoDownloadSettings saveautodownloadsettings = new TL_account.saveAutoDownloadSettings();
+        if (i == 0) {
+            o = n();
+            z = this.N.g;
+        } else if (i == 1) {
+            o = p();
+            z = this.O.g;
+        } else {
+            o = o();
+            z = this.P.g;
         }
+        TLRPC.TL_autoDownloadSettings tL_autoDownloadSettings = new TLRPC.TL_autoDownloadSettings();
+        saveautodownloadsettings.settings = tL_autoDownloadSettings;
+        boolean z2 = o.d;
+        long[] jArr = o.b;
+        tL_autoDownloadSettings.audio_preload_next = z2;
+        tL_autoDownloadSettings.video_preload_large = o.c;
+        tL_autoDownloadSettings.phonecalls_less_data = o.f;
+        tL_autoDownloadSettings.video_upload_maxbitrate = o.h;
+        tL_autoDownloadSettings.disabled = !z;
+        byte b = 0;
+        int i2 = 0;
+        boolean z3 = false;
+        boolean z4 = false;
+        boolean z5 = false;
+        while (true) {
+            int[] iArr = o.a;
+            if (i2 >= iArr.length) {
+                break;
+            }
+            int i3 = iArr[i2];
+            if ((i3 & 1) != 0) {
+                z3 = true;
+            }
+            if ((i3 & 4) != 0) {
+                z4 = true;
+            }
+            if ((i3 & 8) != 0) {
+                z5 = true;
+            }
+            if (z3 && z4 && z5) {
+                break;
+            } else {
+                i2++;
+            }
+        }
+        TLRPC.TL_autoDownloadSettings tL_autoDownloadSettings2 = saveautodownloadsettings.settings;
+        tL_autoDownloadSettings2.photo_size_max = z3 ? (int) jArr[0] : 0;
+        tL_autoDownloadSettings2.video_size_max = z4 ? jArr[1] : 0L;
+        tL_autoDownloadSettings2.file_size_max = z5 ? jArr[2] : 0L;
+        getConnectionsManager().sendRequest(saveautodownloadsettings, new ng2(b));
     }
 
-    public final void h() {
+    public final void y() {
+        ArrayList arrayList = this.H;
+        for (int size = arrayList.size() - 1; size >= 0; size--) {
+            if (getFileLoader().U(((t87) arrayList.get(size)).S0())) {
+                getFileLoader().Z(((t87) arrayList.get(size)).F0(), arrayList.get(size), 2, 0);
+            }
+        }
     }
 }

@@ -1,86 +1,120 @@
 // default package
 
-import android.graphics.Bitmap;
+import android.content.Context;
 import android.graphics.Canvas;
-import android.graphics.ColorFilter;
-import android.graphics.Paint;
-import android.graphics.Rect;
+import android.text.Layout;
+import android.text.SpannableString;
+import android.text.style.CharacterStyle;
+import android.text.style.ClickableSpan;
+import android.view.MotionEvent;
+import android.view.ViewConfiguration;
+import android.widget.TextView;
 
-/* compiled from: r8-map-id-f62e236920763c998eb624a0ee24bec0d616b5d14d253ce5ce80e1d3a8d76c43 */
-/* loaded from: classes.dex */
-public final class xw3 extends uw3 {
-    public static final Paint e = new Paint(2);
-    public static final Rect f = new Rect();
-    public tw3 c;
-    public boolean d;
+/* compiled from: r8-map-id-a1fbd2bd6d1f506293aad2a8b3024b9d8b92e90e827b38a0958e3a1a37fff2c9 */
+/* loaded from: classes2.dex */
+public final class xw3 extends lva {
+    public final ka6 V;
+    public oa6 W;
+    public boolean a0;
+    public boolean b0;
+    public boolean c0;
 
-    @Override // uw3
-    public final boolean a() {
-        Bitmap[][] bitmapArr = yw3.f;
-        tw3 tw3Var = this.c;
-        return bitmapArr[tw3Var.a][tw3Var.b] != null;
+    public xw3(Context context) {
+        super(null, context, true);
+        this.V = new ka6(this);
     }
 
-    @Override // uw3
-    public final void b() {
-        if (a()) {
-            return;
+    @Override // lva
+    public final ClickableSpan a(int i, int i2) {
+        Layout layout = getLayout();
+        if (layout == null) {
+            return null;
         }
-        tw3 tw3Var = this.c;
-        yw3.i(tw3Var.a, tw3Var.b);
+        int paddingLeft = i - getPaddingLeft();
+        int paddingTop = i2 - getPaddingTop();
+        int lineForVertical = layout.getLineForVertical(paddingTop);
+        float f = paddingLeft;
+        int offsetForHorizontal = layout.getOffsetForHorizontal(lineForVertical, f);
+        float lineLeft = getLayout().getLineLeft(lineForVertical);
+        if (lineLeft <= f && layout.getLineWidth(lineForVertical) + lineLeft >= f && paddingTop >= 0 && paddingTop <= layout.getHeight()) {
+            ClickableSpan[] clickableSpanArr = (ClickableSpan[]) new SpannableString(layout.getText()).getSpans(offsetForHorizontal, offsetForHorizontal, ClickableSpan.class);
+            if (clickableSpanArr.length != 0 && !ol.B1()) {
+                return clickableSpanArr[0];
+            }
+        }
+        return null;
     }
 
-    @Override // android.graphics.drawable.Drawable
-    public final void draw(Canvas canvas) {
-        Rect bounds;
-        boolean z = this.d;
-        tw3 tw3Var = this.c;
-        if (!a()) {
-            yw3.i(tw3Var.a, tw3Var.b);
-            Paint paint = yw3.d;
-            paint.setColor(this.b);
-            Rect bounds2 = getBounds();
-            canvas.drawCircle(bounds2.centerX(), bounds2.centerY(), bounds2.width() * 0.4f, paint);
-            return;
+    @Override // lva, android.widget.TextView, android.view.View
+    public final void onDraw(Canvas canvas) {
+        canvas.save();
+        if (!this.a0) {
+            canvas.translate(this.b0 ? 0.0f : getPaddingLeft(), this.c0 ? 0.0f : getPaddingTop());
         }
-        if (this.a) {
-            Rect bounds3 = getBounds();
-            int centerX = bounds3.centerX();
-            int centerY = bounds3.centerY();
-            boolean z2 = this.a;
-            int i = z2 ? yw3.c : yw3.b;
-            bounds = f;
-            bounds.left = centerX - (i / 2);
-            bounds.right = ((z2 ? yw3.c : yw3.b) / 2) + centerX;
-            bounds.top = centerY - ((z2 ? yw3.c : yw3.b) / 2);
-            bounds.bottom = ((z2 ? yw3.c : yw3.b) / 2) + centerY;
-        } else {
-            bounds = getBounds();
+        if (this.V.g(canvas)) {
+            invalidate();
         }
-        if (canvas.quickReject(bounds.left, bounds.top, bounds.right, bounds.bottom, Canvas.EdgeType.AA)) {
-            return;
-        }
-        if (z) {
-            canvas.save();
-            canvas.scale(-1.0f, 1.0f, bounds.centerX(), bounds.centerY());
-        }
-        canvas.drawBitmap(yw3.f[tw3Var.a][tw3Var.b], (Rect) null, bounds, e);
-        if (z) {
-            canvas.restore();
-        }
+        canvas.restore();
+        super.onDraw(canvas);
     }
 
-    @Override // android.graphics.drawable.Drawable
-    public final int getOpacity() {
-        return -2;
+    @Override // android.widget.TextView, android.view.View
+    public final boolean onTouchEvent(MotionEvent motionEvent) {
+        CharacterStyle characterStyle;
+        ka6 ka6Var = this.V;
+        if (ka6Var != null) {
+            Layout layout = getLayout();
+            ClickableSpan a = a((int) motionEvent.getX(), (int) motionEvent.getY());
+            if (a != null && motionEvent.getAction() == 0) {
+                oa6 oa6Var = new oa6(a, null, motionEvent.getX(), motionEvent.getY(), 0);
+                this.W = oa6Var;
+                ka6Var.a(oa6Var, null);
+                SpannableString spannableString = new SpannableString(layout.getText());
+                int spanStart = spannableString.getSpanStart(this.W.i);
+                int spanEnd = spannableString.getSpanEnd(this.W.i);
+                da6 b = this.W.b();
+                b.d(layout, spanStart, getPaddingTop());
+                layout.getSelectionPath(spanStart, spanEnd, b);
+                ol.e3(new go3(this, oa6Var, a, (byte) 3), ViewConfiguration.getLongPressTimeout());
+                return true;
+            }
+            if (motionEvent.getAction() == 1) {
+                ka6Var.e(true);
+                oa6 oa6Var2 = this.W;
+                if (oa6Var2 != null && (characterStyle = oa6Var2.i) == a) {
+                    if (characterStyle != null) {
+                        ((ClickableSpan) characterStyle).onClick(this);
+                    }
+                    this.W = null;
+                    return true;
+                }
+                this.W = null;
+            }
+            if (motionEvent.getAction() == 3) {
+                ka6Var.e(true);
+                this.W = null;
+            }
+        }
+        return this.W != null || super.onTouchEvent(motionEvent);
     }
 
-    @Override // android.graphics.drawable.Drawable
-    public final void setAlpha(int i) {
-        e.setAlpha(i);
+    @Override // lva
+    public void setDisablePaddingsOffset(boolean z) {
+        this.a0 = z;
     }
 
-    @Override // android.graphics.drawable.Drawable
-    public final void setColorFilter(ColorFilter colorFilter) {
+    @Override // lva
+    public void setDisablePaddingsOffsetX(boolean z) {
+        this.b0 = z;
+    }
+
+    @Override // lva
+    public void setDisablePaddingsOffsetY(boolean z) {
+        this.c0 = z;
+    }
+
+    @Override // lva, android.widget.TextView
+    public final void setText(CharSequence charSequence, TextView.BufferType bufferType) {
+        super.setText(sx3.m(charSequence, getPaint().getFontMetricsInt(), false, null, 0), bufferType);
     }
 }

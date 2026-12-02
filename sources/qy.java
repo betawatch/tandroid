@@ -1,81 +1,80 @@
 // default package
 
-import java.util.Map;
+import android.animation.Animator;
+import android.animation.AnimatorListenerAdapter;
+import android.animation.AnimatorSet;
 
-/* compiled from: r8-map-id-f62e236920763c998eb624a0ee24bec0d616b5d14d253ce5ce80e1d3a8d76c43 */
-/* loaded from: classes.dex */
-public final class qy implements Map.Entry, Cloneable {
-    public String a;
-    public String b;
-    public ry c;
+/* compiled from: r8-map-id-a1fbd2bd6d1f506293aad2a8b3024b9d8b92e90e827b38a0958e3a1a37fff2c9 */
+/* loaded from: classes2.dex */
+public final class qy extends AnimatorListenerAdapter {
+    public final /* synthetic */ byte a;
+    public final /* synthetic */ w22 b;
 
-    public final Object clone() {
-        try {
-            return (qy) super.clone();
-        } catch (CloneNotSupportedException e) {
-            rmb.h(e);
-            return null;
+    public /* synthetic */ qy(w22 w22Var, byte b) {
+        this.a = b;
+        this.b = w22Var;
+    }
+
+    @Override // android.animation.AnimatorListenerAdapter, android.animation.Animator.AnimatorListener
+    public final void onAnimationCancel(Animator animator) {
+        byte b = this.a;
+        w22 w22Var = this.b;
+        switch (b) {
+            case 0:
+                AnimatorSet animatorSet = w22Var.y;
+                if (animatorSet != null && animatorSet.equals(animator)) {
+                    w22Var.y = null;
+                    w22Var.E = (byte) 0;
+                    break;
+                }
+                break;
+            case 1:
+            default:
+                super.onAnimationCancel(animator);
+                break;
+            case 2:
+                AnimatorSet animatorSet2 = w22Var.y;
+                if (animatorSet2 != null && animatorSet2.equals(animator)) {
+                    w22Var.y = null;
+                    w22Var.E = (byte) 0;
+                    break;
+                }
+                break;
         }
     }
 
-    @Override // java.util.Map.Entry
-    public final boolean equals(Object obj) {
-        if (this == obj) {
-            return true;
+    @Override // android.animation.AnimatorListenerAdapter, android.animation.Animator.AnimatorListener
+    public final void onAnimationEnd(Animator animator) {
+        nva nvaVar;
+        byte b = this.a;
+        w22 w22Var = this.b;
+        switch (b) {
+            case 0:
+                AnimatorSet animatorSet = w22Var.y;
+                if (animatorSet != null && animatorSet.equals(animator)) {
+                    w22Var.y = null;
+                    w22Var.E = (byte) 0;
+                    ol.d3(new c1(this, (byte) 28));
+                }
+                es7.e().k(100, 512);
+                break;
+            case 1:
+                if (w22Var.A3 == animator) {
+                    w22Var.A3 = null;
+                    break;
+                }
+                break;
+            default:
+                AnimatorSet animatorSet2 = w22Var.y;
+                if (animatorSet2 != null && animatorSet2.equals(animator) && (nvaVar = w22Var.R3) != null && !nvaVar.f) {
+                    po1 po1Var = w22Var.T3;
+                    w22Var.T3 = null;
+                    if (po1Var != null) {
+                        po1Var.run();
+                        break;
+                    }
+                }
+                break;
         }
-        if (obj != null && qy.class == obj.getClass()) {
-            qy qyVar = (qy) obj;
-            String str = this.a;
-            String str2 = qyVar.a;
-            if (str == null ? str2 != null : !str.equals(str2)) {
-                return false;
-            }
-            String str3 = this.b;
-            String str4 = qyVar.b;
-            if (str3 != null) {
-                return str3.equals(str4);
-            }
-            if (str4 == null) {
-                return true;
-            }
-        }
-        return false;
-    }
-
-    @Override // java.util.Map.Entry
-    public final Object getKey() {
-        return this.a;
-    }
-
-    @Override // java.util.Map.Entry
-    public final Object getValue() {
-        return this.b;
-    }
-
-    @Override // java.util.Map.Entry
-    public final int hashCode() {
-        String str = this.a;
-        int hashCode = (str != null ? str.hashCode() : 0) * 31;
-        String str2 = this.b;
-        return hashCode + (str2 != null ? str2.hashCode() : 0);
-    }
-
-    @Override // java.util.Map.Entry
-    public final Object setValue(Object obj) {
-        String str;
-        String str2 = (String) obj;
-        ry ryVar = this.c;
-        String str3 = this.a;
-        int h = ryVar.h(str3);
-        String str4 = "";
-        if (h != -1 && (str = ryVar.c[h]) != null) {
-            str4 = str;
-        }
-        int h2 = ryVar.h(str3);
-        if (h2 != -1) {
-            ryVar.c[h2] = str2;
-        }
-        this.b = str2;
-        return str4;
     }
 }

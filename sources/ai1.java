@@ -1,111 +1,61 @@
 // default package
 
-import android.app.Activity;
-import android.graphics.Canvas;
-import android.graphics.Paint;
-import android.graphics.Path;
-import android.graphics.RectF;
 import android.view.View;
+import org.telegram.tgnet.TLRPC;
+import org.telegram.tgnet.tl.TL_stars;
 
-/* compiled from: r8-map-id-f62e236920763c998eb624a0ee24bec0d616b5d14d253ce5ce80e1d3a8d76c43 */
+/* compiled from: r8-map-id-a1fbd2bd6d1f506293aad2a8b3024b9d8b92e90e827b38a0958e3a1a37fff2c9 */
 /* loaded from: classes2.dex */
-public final class ai1 extends View {
-    public final Paint a;
-    public final Paint b;
-    public final Paint c;
-    public final Paint d;
-    private final Path e;
-    private final Path f;
-    public boolean h;
-    public boolean n;
-    public final h51 r;
-    public boolean s;
-    public final lm w;
-    public final /* synthetic */ bi1 x;
+public final /* synthetic */ class ai1 implements lic {
+    public final /* synthetic */ xi1 a;
+    public final /* synthetic */ int b;
+    public final /* synthetic */ View c;
 
-    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
-    public ai1(bi1 bi1Var, Activity activity) {
-        super(activity);
-        this.x = bi1Var;
-        Paint paint = new Paint(1);
-        this.a = paint;
-        this.b = new Paint(1);
-        this.c = new Paint(1);
-        this.d = new Paint(1);
-        this.e = new Path();
-        this.f = new Path();
-        this.r = new h51(this);
-        this.w = new lm(this, 0L, 320L, q53.h);
-        paint.setStyle(Paint.Style.STROKE);
+    public /* synthetic */ ai1(xi1 xi1Var, int i, View view) {
+        this.a = xi1Var;
+        this.b = i;
+        this.c = view;
     }
 
-    public final void a(vf7 vf7Var) {
-        atb atbVar = this.x.a;
-        boolean b = atbVar != null ? atbVar.b() : etb.I.o();
-        Paint paint = this.c;
-        Paint paint2 = this.b;
-        if (b && vf7Var.g() != vf7Var.f() && vf7Var.i() == vf7Var.f()) {
-            paint2.setColor(vf7Var.e(1, atbVar));
-            paint.setColor(vf7Var.e(0, atbVar));
-        } else {
-            paint2.setColor(vf7Var.e(0, atbVar));
-            paint.setColor(vf7Var.e(1, atbVar));
+    @Override // lic
+    public final void a(Object obj, Object obj2, Object obj3) {
+        Long l = (Long) obj;
+        Integer num = (Integer) obj2;
+        TL_stars.TL_starGiftUnique tL_starGiftUnique = (TL_stars.TL_starGiftUnique) obj3;
+        xi1 xi1Var = this.a;
+        int i = xi1Var.V;
+        int i2 = this.b;
+        if (i2 == i) {
+            xi1Var.n = l.longValue();
+            xi1Var.h1(true);
+        } else if (i2 == xi1Var.d0) {
+            xi1Var.x = l.longValue();
+            xi1Var.i1();
+        } else if (i2 == xi1Var.g0) {
+            if (l.longValue() == 0) {
+                xi1Var.E = null;
+            } else if (tL_starGiftUnique != null) {
+                TLRPC.TL_emojiStatusCollectible p0 = zg7.p0(tL_starGiftUnique);
+                if (num != null) {
+                    p0.flags |= 1;
+                    p0.until = num.intValue();
+                }
+                xi1Var.E = p0;
+                xi1Var.s = -1;
+                xi1Var.x = 0L;
+            } else {
+                TLRPC.TL_emojiStatus tL_emojiStatus = new TLRPC.TL_emojiStatus();
+                tL_emojiStatus.document_id = l.longValue();
+                if (num != null) {
+                    tL_emojiStatus.flags |= 1;
+                    tL_emojiStatus.until = num.intValue();
+                }
+                xi1Var.E = tL_emojiStatus;
+            }
+            xi1Var.i1();
         }
-        this.d.setColor(vf7Var.e(2, atbVar));
-        this.h = vf7Var.g() != vf7Var.f();
-        this.n = vf7Var.i() != vf7Var.f();
-    }
-
-    @Override // android.view.View
-    public final void dispatchDraw(Canvas canvas) {
-        canvas.save();
-        float a = this.r.a(0.05f);
-        canvas.scale(a, a, getMeasuredWidth() / 2.0f, getMeasuredHeight() / 2.0f);
-        canvas.save();
-        canvas.clipPath(this.e);
-        canvas.drawPaint(this.b);
-        if (this.h) {
-            canvas.drawPath(this.f, this.c);
-        }
-        canvas.restore();
-        if (this.n) {
-            canvas.save();
-            RectF rectF = gl.P;
-            rectF.set((getMeasuredWidth() - gl.M(12.4f)) / 2.0f, (getMeasuredHeight() - gl.M(12.4f)) / 2.0f, (gl.M(12.4f) + getMeasuredWidth()) / 2.0f, (gl.M(12.4f) + getMeasuredHeight()) / 2.0f);
-            canvas.rotate(45.0f, getMeasuredWidth() / 2.0f, getMeasuredHeight() / 2.0f);
-            canvas.drawRoundRect(rectF, gl.M(2.33f), gl.M(2.33f), this.d);
-            canvas.restore();
-        }
-        float d = this.w.d(this.s);
-        if (d > 0.0f) {
-            float O = gl.O(2.0f);
-            Paint paint = this.a;
-            paint.setStrokeWidth(O);
-            canvas.drawCircle(getMeasuredWidth() / 2.0f, getMeasuredHeight() / 2.0f, gl.S1((paint.getStrokeWidth() * 0.5f) + gl.M(20.0f), gl.M(20.0f) - (paint.getStrokeWidth() * 2.0f), d), paint);
-        }
-        canvas.restore();
-    }
-
-    @Override // android.view.View
-    public final void onMeasure(int i, int i2) {
-        setMeasuredDimension(gl.M(56.0f), gl.M(56.0f));
-        this.e.rewind();
-        this.e.addCircle(getMeasuredWidth() / 2.0f, getMeasuredHeight() / 2.0f, gl.M(20.0f), Path.Direction.CW);
-        this.f.rewind();
-        this.f.moveTo(getMeasuredWidth(), 0.0f);
-        this.f.lineTo(getMeasuredWidth(), getMeasuredHeight());
-        this.f.lineTo(0.0f, getMeasuredHeight());
-        this.f.close();
-    }
-
-    @Override // android.view.View
-    public final void setBackgroundColor(int i) {
-        this.a.setColor(i);
-    }
-
-    @Override // android.view.View
-    public final void setPressed(boolean z) {
-        super.setPressed(z);
-        this.r.c(z);
+        xi1Var.e1(true);
+        ((li1) this.c).c(l.longValue(), tL_starGiftUnique != null, true);
+        xi1Var.g1(true);
     }
 }

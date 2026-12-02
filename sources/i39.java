@@ -1,36 +1,52 @@
 // default package
 
-import android.text.TextUtils;
-import java.util.ArrayList;
-import org.telegram.messenger.Utilities;
-import org.telegram.tgnet.SerializedData;
-import org.telegram.tgnet.TLRPC;
+import android.os.Parcel;
+import android.os.Parcelable;
+import java.util.Arrays;
 
-/* compiled from: r8-map-id-f62e236920763c998eb624a0ee24bec0d616b5d14d253ce5ce80e1d3a8d76c43 */
-/* loaded from: classes2.dex */
-public final class i39 {
-    public static final i39[] f = new i39[4];
-    public final int a;
-    public TLRPC.TL_shareThemeBackdrops b;
-    public boolean c;
-    public boolean d;
-    public final ArrayList e = new ArrayList();
+/* compiled from: r8-map-id-a1fbd2bd6d1f506293aad2a8b3024b9d8b92e90e827b38a0958e3a1a37fff2c9 */
+/* loaded from: classes.dex */
+public final class i39 extends c4 {
+    public static final Parcelable.Creator<i39> CREATOR = new egd((byte) 28);
+    public final l39 a;
+    public final r61 b;
 
-    public i39(int i) {
-        this.a = i;
-        String string = fg7.s1(i).Y3.getString("qrBackdrops", null);
-        if (TextUtils.isEmpty(string)) {
-            return;
-        }
+    public i39(String str, int i) {
+        v2f.h(str);
         try {
-            SerializedData serializedData = new SerializedData(Utilities.v(string));
-            TLRPC.ShareThemeBackdrops TLdeserialize = TLRPC.ShareThemeBackdrops.TLdeserialize(serializedData, serializedData.readInt32(false), false);
-            if (TLdeserialize instanceof TLRPC.TL_shareThemeBackdrops) {
-                this.b = (TLRPC.TL_shareThemeBackdrops) TLdeserialize;
+            this.a = l39.a(str);
+            try {
+                this.b = r61.a(i);
+            } catch (q61 e) {
+                throw new IllegalArgumentException(e);
             }
-            serializedData.cleanup();
-        } catch (Exception e) {
-            zd4.g(e, true);
+        } catch (k39 e2) {
+            throw new IllegalArgumentException(e2);
         }
+    }
+
+    public final boolean equals(Object obj) {
+        if (!(obj instanceof i39)) {
+            return false;
+        }
+        i39 i39Var = (i39) obj;
+        return this.a.equals(i39Var.a) && this.b.equals(i39Var.b);
+    }
+
+    public final int hashCode() {
+        return Arrays.hashCode(new Object[]{this.a, this.b});
+    }
+
+    public final String toString() {
+        return z00.j("PublicKeyCredentialParameters{\n type=", String.valueOf(this.a), ", \n algorithm=", String.valueOf(this.b), "\n }");
+    }
+
+    @Override // android.os.Parcelable
+    public final void writeToParcel(Parcel parcel, int i) {
+        int r = w4f.r(parcel, 20293);
+        this.a.getClass();
+        w4f.l(parcel, 2, "public-key");
+        w4f.i(parcel, 3, Integer.valueOf(this.b.a.a()));
+        w4f.s(parcel, r);
     }
 }

@@ -1,12 +1,13 @@
 // default package
 
+import android.animation.ValueAnimator;
+import android.graphics.RectF;
 import android.view.View;
-import androidx.recyclerview.widget.RecyclerView;
 import org.telegram.ui.ProfileActivity;
 
-/* compiled from: r8-map-id-f62e236920763c998eb624a0ee24bec0d616b5d14d253ce5ce80e1d3a8d76c43 */
+/* compiled from: r8-map-id-a1fbd2bd6d1f506293aad2a8b3024b9d8b92e90e827b38a0958e3a1a37fff2c9 */
 /* loaded from: classes2.dex */
-public final class yu8 extends pc9 {
+public final /* synthetic */ class yu8 implements ValueAnimator.AnimatorUpdateListener {
     public final /* synthetic */ byte a;
     public final /* synthetic */ ProfileActivity b;
 
@@ -15,57 +16,30 @@ public final class yu8 extends pc9 {
         this.b = profileActivity;
     }
 
-    @Override // pc9
-    public final void a(RecyclerView recyclerView, int i) {
-        View m;
+    @Override // android.animation.ValueAnimator.AnimatorUpdateListener
+    public final void onAnimationUpdate(ValueAnimator valueAnimator) {
         byte b = this.a;
         ProfileActivity profileActivity = this.b;
         switch (b) {
             case 0:
-                if (i == 1) {
-                    gl.u1(profileActivity.getParentActivity().getCurrentFocus());
-                    break;
+                RectF rectF = ProfileActivity.Z6;
+                View view = profileActivity.fragmentView;
+                if (view != null) {
+                    view.invalidate();
                 }
+                profileActivity.i4(true);
+                break;
+            case 1:
+                RectF rectF2 = ProfileActivity.Z6;
+                profileActivity.i4(true);
+                break;
+            case 2:
+                RectF rectF3 = ProfileActivity.Z6;
+                profileActivity.y0.setAlpha((int) (((Float) valueAnimator.getAnimatedValue()).floatValue() * 255.0f));
                 break;
             default:
-                if (i == 1) {
-                    gl.u1(profileActivity.getParentActivity().getCurrentFocus());
-                }
-                if (profileActivity.G0 && i != 2) {
-                    profileActivity.G0 = false;
-                }
-                if (i == 0 && !profileActivity.G1 && (m = profileActivity.c.m(0)) != null) {
-                    profileActivity.A3(m, 0.0f);
-                }
-                sqa sqaVar = profileActivity.U0;
-                if (sqaVar != null) {
-                    boolean z = i != 0;
-                    profileActivity.z1 = z;
-                    sqaVar.setEnabled((z || profileActivity.q2) ? false : true);
-                }
-                zv8 zv8Var = profileActivity.O;
-                boolean z2 = profileActivity.a.J1;
-                zv8Var.getClass();
-                break;
-        }
-    }
-
-    @Override // pc9
-    public final void b(RecyclerView recyclerView, int i, int i2) {
-        switch (this.a) {
-            case 1:
-                ProfileActivity profileActivity = this.b;
-                kj5 kj5Var = profileActivity.X;
-                if (kj5Var != null) {
-                    kj5Var.f(true);
-                }
-                profileActivity.G1();
-                if (profileActivity.C1 != null && !profileActivity.D1 && profileActivity.c.M0() > profileActivity.y4 - 8) {
-                    profileActivity.a2(false);
-                }
-                zv8 zv8Var = profileActivity.O;
-                zv8Var.setPinnedToTop(zv8Var.getY() <= 0.0f);
-                profileActivity.J3();
+                RectF rectF4 = ProfileActivity.Z6;
+                profileActivity.o3(valueAnimator.getAnimatedFraction());
                 break;
         }
     }

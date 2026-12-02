@@ -1,18 +1,42 @@
 // default package
 
-/* compiled from: r8-map-id-f62e236920763c998eb624a0ee24bec0d616b5d14d253ce5ce80e1d3a8d76c43 */
-/* loaded from: classes2.dex */
-public abstract class lnd {
-    public static final tm0 a = new tm0("experimental_settings_allowed", true);
-    public static final tm0 b = new tm0("audio_recorder_v2_enabled", true);
-    public static final r54 c = new r54("audio_recorder_noise_suppression", o30.a);
-    public static final r54 d = new r54("round_video_output_resolution", bu9.b);
-    public static final r54 e = new r54("round_video_camera_resolution", xt9.a);
-    public static final r54 f = new r54("round_video_frame_rate", yt9.b);
-    public static final ku5 g = new ku5();
-    public static final tm0 h = new tm0("round_video_composition", true);
-    public static final r54 i = new r54("round_video_last_camera", wt9.a);
-    public static final r54 j = new r54("header_done_button_style", nqa.a);
-    public static final r54 k = new r54("header_done_button_shape", mqa.b);
-    public static final tm0 l = new tm0("mtproto_rust_engine", false);
+/* compiled from: r8-map-id-a1fbd2bd6d1f506293aad2a8b3024b9d8b92e90e827b38a0958e3a1a37fff2c9 */
+/* loaded from: classes.dex */
+public final class lnd implements ph1 {
+    public final ckd a;
+
+    public lnd(ckd ckdVar) {
+        this.a = ckdVar;
+    }
+
+    @Override // ph1
+    public final void a(zpd zpdVar) {
+        v2f.i(zpdVar, "channel must not be null");
+    }
+
+    @Override // ph1
+    public final void b(zpd zpdVar) {
+        v2f.i(zpdVar, "channel must not be null");
+    }
+
+    @Override // ph1
+    public final void c(zpd zpdVar) {
+        v2f.i(zpdVar, "channel must not be null");
+    }
+
+    @Override // ph1
+    public final void d(zpd zpdVar) {
+        v2f.i(zpdVar, "channel must not be null");
+    }
+
+    public final boolean equals(Object obj) {
+        if (this == obj) {
+            return true;
+        }
+        return obj != null && lnd.class == obj.getClass() && this.a == ((lnd) obj).a;
+    }
+
+    public final int hashCode() {
+        return this.a.hashCode();
+    }
 }

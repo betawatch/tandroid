@@ -1,46 +1,64 @@
 // default package
 
-import com.google.android.gms.tasks.CancellationTokenSource;
-import com.google.android.gms.tasks.Task;
-import com.google.android.gms.tasks.Tasks;
-import java.io.Closeable;
-import java.util.concurrent.Executor;
-import java.util.concurrent.atomic.AtomicBoolean;
+import java.util.Arrays;
+import java.util.List;
 
-/* compiled from: r8-map-id-f62e236920763c998eb624a0ee24bec0d616b5d14d253ce5ce80e1d3a8d76c43 */
+/* compiled from: r8-map-id-a1fbd2bd6d1f506293aad2a8b3024b9d8b92e90e827b38a0958e3a1a37fff2c9 */
 /* loaded from: classes.dex */
-public abstract class ak7 implements Closeable, j66 {
-    public static final d23 e = new d23("MobileVisionBase", "", (byte) 1);
-    public final AtomicBoolean a = new AtomicBoolean(false);
-    public final wl6 b;
-    public final CancellationTokenSource c;
-    public final Executor d;
+public final class ak7 {
+    public final yj7[] a;
+    public final long b;
 
-    public ak7(wl6 wl6Var, Executor executor) {
-        this.b = wl6Var;
-        CancellationTokenSource cancellationTokenSource = new CancellationTokenSource();
-        this.c = cancellationTokenSource;
-        this.d = executor;
-        wl6Var.b.incrementAndGet();
-        wl6Var.a(executor, yld.a, cancellationTokenSource.getToken()).addOnFailureListener(rcf.f);
+    public ak7(List list) {
+        this((yj7[]) list.toArray(new yj7[0]));
     }
 
-    public final synchronized Task c(it5 it5Var) {
-        if (this.a.get()) {
-            return Tasks.forException(new wj7("This detector is already closed!", 14));
+    public final ak7 a(yj7... yj7VarArr) {
+        if (yj7VarArr.length == 0) {
+            return this;
         }
-        if (it5Var.b < 32 || it5Var.c < 32) {
-            return Tasks.forException(new wj7("InputImage width and height should be at least 32!", 3));
-        }
-        return this.b.a(this.d, new mpa(this, it5Var), this.c.getToken());
+        String str = hic.a;
+        yj7[] yj7VarArr2 = this.a;
+        Object[] copyOf = Arrays.copyOf(yj7VarArr2, yj7VarArr2.length + yj7VarArr.length);
+        System.arraycopy(yj7VarArr, 0, copyOf, yj7VarArr2.length, yj7VarArr.length);
+        return new ak7(this.b, (yj7[]) copyOf);
     }
 
-    @Override // java.io.Closeable, java.lang.AutoCloseable
-    @mw7(a66.ON_DESTROY)
-    public synchronized void close() {
-        if (!this.a.getAndSet(true)) {
-            this.c.cancel();
-            this.b.d(this.d);
+    public final ak7 b(ak7 ak7Var) {
+        return ak7Var == null ? this : a(ak7Var.a);
+    }
+
+    public final boolean equals(Object obj) {
+        if (this == obj) {
+            return true;
         }
+        if (obj != null && ak7.class == obj.getClass()) {
+            ak7 ak7Var = (ak7) obj;
+            if (Arrays.equals(this.a, ak7Var.a) && this.b == ak7Var.b) {
+                return true;
+            }
+        }
+        return false;
+    }
+
+    public final int hashCode() {
+        return rze.b(this.b) + (Arrays.hashCode(this.a) * 31);
+    }
+
+    public final String toString() {
+        StringBuilder sb = new StringBuilder("entries=");
+        sb.append(Arrays.toString(this.a));
+        long j = this.b;
+        sb.append(j == -9223372036854775807L ? "" : ny6.n(j, ", presentationTimeUs="));
+        return sb.toString();
+    }
+
+    public ak7(long j, yj7... yj7VarArr) {
+        this.b = j;
+        this.a = yj7VarArr;
+    }
+
+    public ak7(yj7... yj7VarArr) {
+        this(-9223372036854775807L, yj7VarArr);
     }
 }

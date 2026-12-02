@@ -1,5 +1,19 @@
 // default package
 
+/* compiled from: r8-map-id-a1fbd2bd6d1f506293aad2a8b3024b9d8b92e90e827b38a0958e3a1a37fff2c9 */
 /* loaded from: classes.dex */
-public final class t8e {
+public final class t8e implements xv7 {
+    public static final t8e a = new t8e();
+
+    static {
+        utb.y(utb.n(rid.class, utb.r(utb.n(rid.class, new ohd(1)), 2)));
+    }
+
+    @Override // o54
+    public final /* synthetic */ void a(Object obj, Object obj2) {
+        if (obj != null) {
+            throw new ClassCastException();
+        }
+        throw null;
+    }
 }

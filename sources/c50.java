@@ -1,11 +1,55 @@
 // default package
 
-import android.hardware.biometrics.BiometricPrompt$AuthenticationCallback;
+import android.media.AudioDeviceInfo;
+import android.media.AudioRouting;
+import android.media.AudioTrack;
+import android.os.Handler;
 
-/* compiled from: r8-map-id-f62e236920763c998eb624a0ee24bec0d616b5d14d253ce5ce80e1d3a8d76c43 */
+/* compiled from: r8-map-id-a1fbd2bd6d1f506293aad2a8b3024b9d8b92e90e827b38a0958e3a1a37fff2c9 */
 /* loaded from: classes.dex */
-public abstract class c50 {
-    public static BiometricPrompt$AuthenticationCallback a(e50 e50Var) {
-        return new b50(e50Var);
+public final class c50 {
+    public final AudioTrack a;
+    public final if9 b;
+    public final Handler c;
+    public a50 d;
+
+    /* JADX WARN: Multi-variable type inference failed */
+    /* JADX WARN: Type inference failed for: r0v0, types: [a50, android.media.AudioRouting$OnRoutingChangedListener] */
+    public c50(AudioTrack audioTrack, if9 if9Var) {
+        this.a = audioTrack;
+        this.b = if9Var;
+        Handler q = hic.q(null);
+        this.c = q;
+        ?? r0 = new AudioRouting.OnRoutingChangedListener() { // from class: a50
+            @Override // android.media.AudioRouting.OnRoutingChangedListener
+            public final void onRoutingChanged(final AudioRouting audioRouting) {
+                final c50 c50Var = c50.this;
+                if (c50Var.d == null) {
+                    return;
+                }
+                oe0.a().execute(new Runnable() { // from class: b50
+                    @Override // java.lang.Runnable
+                    public final void run() {
+                        c50.this.a(audioRouting);
+                    }
+                });
+            }
+        };
+        this.d = r0;
+        audioTrack.addOnRoutingChangedListener((AudioRouting.OnRoutingChangedListener) r0, q);
+    }
+
+    public final /* synthetic */ void a(AudioRouting audioRouting) {
+        AudioDeviceInfo routedDevice = audioRouting.getRoutedDevice();
+        if (routedDevice != null) {
+            this.c.post(new w30(this, routedDevice, (byte) 3));
+        }
+    }
+
+    public final void b() {
+        a50 a50Var = this.d;
+        a50Var.getClass();
+        this.a.removeOnRoutingChangedListener(a50Var);
+        this.d = null;
     }
 }

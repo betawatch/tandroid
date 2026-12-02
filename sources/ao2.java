@@ -1,67 +1,40 @@
 // default package
 
-/* compiled from: r8-map-id-f62e236920763c998eb624a0ee24bec0d616b5d14d253ce5ce80e1d3a8d76c43 */
-/* loaded from: classes.dex */
-public final /* synthetic */ class ao2 implements gu4 {
-    public final /* synthetic */ byte a;
+import android.content.Context;
+import android.graphics.Canvas;
+import android.graphics.RectF;
+import android.view.View;
+import android.widget.LinearLayout;
+import android.widget.ScrollView;
 
-    public /* synthetic */ ao2(byte b) {
-        this.a = b;
+/* compiled from: r8-map-id-a1fbd2bd6d1f506293aad2a8b3024b9d8b92e90e827b38a0958e3a1a37fff2c9 */
+/* loaded from: classes2.dex */
+public final class ao2 extends ScrollView {
+    public final /* synthetic */ LinearLayout a;
+    public final /* synthetic */ jo2 b;
+
+    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
+    public ao2(jo2 jo2Var, Context context, LinearLayout linearLayout) {
+        super(context);
+        this.b = jo2Var;
+        this.a = linearLayout;
+        setWillNotDraw(false);
     }
 
-    @Override // gu4
-    public final Object invoke(Object obj, Object obj2) {
-        bo2 bo2Var;
-        switch (this.a) {
-            case 0:
-                String str = (String) obj;
-                oy2 oy2Var = (oy2) obj2;
-                str.getClass();
-                oy2Var.getClass();
-                if (str.length() == 0) {
-                    return oy2Var.toString();
-                }
-                return str + ", " + oy2Var;
-            case 1:
-                qy2 qy2Var = (qy2) obj;
-                oy2 oy2Var2 = (oy2) obj2;
-                qy2Var.getClass();
-                oy2Var2.getClass();
-                qy2 minusKey = qy2Var.minusKey(oy2Var2.getKey());
-                c44 c44Var = c44.a;
-                if (minusKey == c44Var) {
-                    return oy2Var2;
-                }
-                tk2 tk2Var = tk2.b;
-                ty2 ty2Var = (ty2) minusKey.get(tk2Var);
-                if (ty2Var == null) {
-                    bo2Var = new bo2(oy2Var2, minusKey);
-                } else {
-                    qy2 minusKey2 = minusKey.minusKey(tk2Var);
-                    if (minusKey2 == c44Var) {
-                        return new bo2(ty2Var, oy2Var2);
-                    }
-                    bo2Var = new bo2(ty2Var, new bo2(oy2Var2, minusKey2));
-                }
-                return bo2Var;
-            case 2:
-                return Boolean.valueOf(((Boolean) obj).booleanValue());
-            case 3:
-                return ((qy2) obj).plus((oy2) obj2);
-            case 4:
-                return ((qy2) obj).plus((oy2) obj2);
-            case 5:
-                return Integer.valueOf(((Integer) obj).intValue() + 1);
-            case 6:
-                return obj;
-            case 7:
-                if (obj == null) {
-                    return null;
-                }
-                nic.d();
-                return null;
-            default:
-                return (jwb) obj;
-        }
+    @Override // android.view.View
+    public final void onDraw(Canvas canvas) {
+        super.onDraw(canvas);
+        float y = this.a.getY() + ol.M(1.0f);
+        int M = ol.M(36.0f);
+        RectF rectF = ol.P;
+        rectF.set((getMeasuredWidth() - M) / 2.0f, y, (getMeasuredWidth() + M) / 2.0f, ol.M(4.0f) + y);
+        xtb.s0.setColor(-10790053);
+        canvas.drawRoundRect(rectF, ol.M(2.0f), ol.M(2.0f), xtb.s0);
+    }
+
+    @Override // android.widget.ScrollView, android.widget.FrameLayout, android.view.View
+    public final void onMeasure(int i, int i2) {
+        super.onMeasure(i, i2);
+        ((LinearLayout.LayoutParams) this.b.h1.getLayoutParams()).height = (int) (((View.MeasureSpec.getSize(i) - ol.M(24.0f)) * 0.8333333f) + ol.M(88.0f));
     }
 }

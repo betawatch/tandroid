@@ -1,135 +1,89 @@
 // default package
 
-import j$.util.concurrent.ConcurrentHashMap;
-import org.telegram.SQLite.SQLiteDatabase;
-import org.telegram.SQLite.SQLiteException;
-import org.telegram.SQLite.SQLitePreparedStatement;
+import org.telegram.messenger.Utilities;
+import org.telegram.tgnet.TLObject;
+import org.telegram.tgnet.tl.TL_stories;
 
-/* compiled from: r8-map-id-f62e236920763c998eb624a0ee24bec0d616b5d14d253ce5ce80e1d3a8d76c43 */
-/* loaded from: classes.dex */
+/* compiled from: r8-map-id-a1fbd2bd6d1f506293aad2a8b3024b9d8b92e90e827b38a0958e3a1a37fff2c9 */
+/* loaded from: classes3.dex */
 public final /* synthetic */ class de4 implements Runnable {
-    public final /* synthetic */ fe4 a;
+    public final /* synthetic */ byte a = 0;
     public final /* synthetic */ long b;
-    public final /* synthetic */ int c;
-    public final /* synthetic */ byte d;
-    public final /* synthetic */ String e;
-    public final /* synthetic */ boolean f;
+    public final /* synthetic */ boolean c;
+    public final /* synthetic */ long d;
+    public final /* synthetic */ Object e;
+    public final /* synthetic */ Object f;
+    public final /* synthetic */ Object h;
 
-    /* JADX WARN: Multi-variable type inference failed */
-    public /* synthetic */ de4(fe4 fe4Var, long j, int i, int i2, String str, int i3) {
-        this.a = fe4Var;
+    public /* synthetic */ de4(qe4 qe4Var, boolean z, String str, long j, long j2, Float f) {
+        this.e = qe4Var;
+        this.c = z;
+        this.f = str;
         this.b = j;
-        this.c = i;
-        this.d = i2;
-        this.e = str;
-        this.f = i3;
+        this.d = j2;
+        this.h = f;
     }
 
-    /* JADX WARN: Removed duplicated region for block: B:32:0x0104  */
-    /* JADX WARN: Removed duplicated region for block: B:34:0x0109  */
     @Override // java.lang.Runnable
-    /*
-        Code decompiled incorrectly, please refer to instructions dump.
-    */
     public final void run() {
-        SQLitePreparedStatement sQLitePreparedStatement;
-        SQLitePreparedStatement sQLitePreparedStatement2;
-        boolean z = this.f;
-        fe4 fe4Var = this.a;
-        ConcurrentHashMap concurrentHashMap = fe4Var.f;
-        boolean z2 = r11.a;
-        StringBuilder sb = new StringBuilder("put file path id=");
-        long j = this.b;
-        sb.append(j);
-        sb.append(" dc=");
-        int i = this.c;
-        sb.append(i);
-        sb.append(" type=");
-        byte b = this.d;
-        sb.append((int) b);
-        sb.append(" path=");
-        String str = this.e;
-        sb.append(str);
-        zd4.b(sb.toString());
-        fe4Var.c();
-        SQLiteDatabase sQLiteDatabase = fe4Var.c;
-        if (sQLiteDatabase == null) {
-            return;
-        }
-        SQLitePreparedStatement sQLitePreparedStatement3 = null;
-        r9 = null;
-        SQLitePreparedStatement sQLitePreparedStatement4 = null;
-        sQLitePreparedStatement3 = null;
-        sQLitePreparedStatement3 = null;
-        try {
-            if (str != null) {
-                SQLitePreparedStatement executeFast = sQLiteDatabase.executeFast("DELETE FROM paths WHERE path = ?");
-                try {
-                    executeFast.bindString(1, str);
-                    executeFast.step();
-                    sQLitePreparedStatement4 = fe4Var.c.executeFast("REPLACE INTO paths VALUES(?, ?, ?, ?, ?)");
-                    sQLitePreparedStatement4.requery();
-                    sQLitePreparedStatement4.bindLong(1, j);
-                    sQLitePreparedStatement4.bindInteger(2, i);
-                    sQLitePreparedStatement4.bindInteger(3, b);
-                    sQLitePreparedStatement4.bindString(4, str);
-                    sQLitePreparedStatement4.bindInteger(5, z ? 1 : 0);
-                    sQLitePreparedStatement4.step();
-                    sQLitePreparedStatement4.dispose();
-                    concurrentHashMap.put(j + "_" + i + "_" + ((int) b), str);
-                    sQLitePreparedStatement2 = sQLitePreparedStatement4;
-                    sQLitePreparedStatement3 = executeFast;
-                } catch (SQLiteException e) {
-                    e = e;
-                    sQLitePreparedStatement = sQLitePreparedStatement4;
-                    sQLitePreparedStatement3 = executeFast;
-                    try {
-                        zd4.g(e, true);
-                        if (sQLitePreparedStatement3 != null) {
-                            sQLitePreparedStatement3.dispose();
-                        }
-                        if (sQLitePreparedStatement != null) {
-                            sQLitePreparedStatement.dispose();
-                            return;
-                        }
-                        return;
-                    } catch (Throwable th) {
-                        th = th;
-                        if (sQLitePreparedStatement3 != null) {
-                            sQLitePreparedStatement3.dispose();
-                        }
-                        if (sQLitePreparedStatement != null) {
-                            sQLitePreparedStatement.dispose();
-                        }
-                        throw th;
-                    }
-                } catch (Throwable th2) {
-                    th = th2;
-                    sQLitePreparedStatement = sQLitePreparedStatement4;
-                    sQLitePreparedStatement3 = executeFast;
-                    if (sQLitePreparedStatement3 != null) {
-                    }
-                    if (sQLitePreparedStatement != null) {
-                    }
-                    throw th;
+        switch (this.a) {
+            case 0:
+                qe4 qe4Var = (qe4) this.e;
+                boolean z = this.c;
+                String str = (String) this.f;
+                long j = this.b;
+                long j2 = this.d;
+                Float f = (Float) this.h;
+                gg4 gg4Var = z ? (gg4) qe4Var.n.get(str) : (gg4) qe4Var.h.get(str);
+                if (gg4Var != null) {
+                    Utilities.d.c(new k40((Object) gg4Var, (Object) f, j2, j, (byte) 3));
+                    break;
+                } else if (j2 != 0) {
+                    qe4Var.y.put(str, Long.valueOf(j2));
+                    break;
                 }
-            } else {
-                sQLiteDatabase.executeFast("DELETE FROM paths WHERE document_id = " + j + " AND dc_id = " + i + " AND type = " + ((int) b)).stepThis().dispose();
-                concurrentHashMap.put(j + "_" + i + "_" + ((int) b), "~null~");
-                sQLitePreparedStatement2 = null;
-            }
-            if (sQLitePreparedStatement3 != null) {
-                sQLitePreparedStatement3.dispose();
-            }
-            if (sQLitePreparedStatement2 != null) {
-                sQLitePreparedStatement2.dispose();
-            }
-        } catch (SQLiteException e2) {
-            e = e2;
-            sQLitePreparedStatement = sQLitePreparedStatement3;
-        } catch (Throwable th3) {
-            th = th3;
-            sQLitePreparedStatement = sQLitePreparedStatement3;
+                break;
+            default:
+                xbb xbbVar = (xbb) this.e;
+                long j3 = this.b;
+                boolean z2 = this.c;
+                TL_stories.PeerStories peerStories = (TL_stories.PeerStories) this.f;
+                long j4 = this.d;
+                TLObject tLObject = (TLObject) this.h;
+                xbbVar.D.remove(Long.valueOf(j3));
+                if (!z2) {
+                    peerStories = xbbVar.x(j4);
+                }
+                if (peerStories != null) {
+                    byte b = 0;
+                    if (tLObject instanceof TL_stories.TL_stories_stories) {
+                        TL_stories.TL_stories_stories tL_stories_stories = (TL_stories.TL_stories_stories) tLObject;
+                        for (int i = 0; i < tL_stories_stories.stories.size(); i++) {
+                            for (int i2 = 0; i2 < peerStories.stories.size(); i2++) {
+                                if (peerStories.stories.get(i2).id == tL_stories_stories.stories.get(i).id) {
+                                    peerStories.stories.set(i2, tL_stories_stories.stories.get(i));
+                                    xbbVar.Y(j4, tL_stories_stories.stories.get(i));
+                                }
+                            }
+                        }
+                        if (!z2) {
+                            icb icbVar = xbbVar.k;
+                            icbVar.b.a.c(new hcb(icbVar, peerStories, b));
+                        }
+                    }
+                    es7.f(xbbVar.a).k(es7.y5, new Object[0]);
+                    break;
+                }
+                break;
         }
+    }
+
+    public /* synthetic */ de4(xbb xbbVar, long j, boolean z, TL_stories.PeerStories peerStories, long j2, TLObject tLObject) {
+        this.e = xbbVar;
+        this.b = j;
+        this.c = z;
+        this.f = peerStories;
+        this.d = j2;
+        this.h = tLObject;
     }
 }

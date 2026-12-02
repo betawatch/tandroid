@@ -1,76 +1,112 @@
 // default package
 
-import org.telegram.tgnet.TLRPC;
-import org.telegram.tgnet.tl.TL_stars;
+import android.content.Context;
+import android.view.MenuItem;
+import android.view.View;
+import androidx.appcompat.widget.ActionBarContextView;
+import java.lang.ref.WeakReference;
 
-/* compiled from: r8-map-id-f62e236920763c998eb624a0ee24bec0d616b5d14d253ce5ce80e1d3a8d76c43 */
-/* loaded from: classes2.dex */
-public final /* synthetic */ class lwa implements vhc {
-    public final /* synthetic */ byte a;
-    public final /* synthetic */ xza b;
+/* compiled from: r8-map-id-a1fbd2bd6d1f506293aad2a8b3024b9d8b92e90e827b38a0958e3a1a37fff2c9 */
+/* loaded from: classes.dex */
+public final class lwa extends f9 implements b67 {
+    public Context c;
+    public ActionBarContextView d;
+    public aj2 e;
+    public WeakReference f;
+    public boolean h;
+    public d67 n;
 
-    public /* synthetic */ lwa(xza xzaVar, byte b) {
-        this.a = b;
-        this.b = xzaVar;
+    @Override // b67
+    public final boolean B(d67 d67Var, MenuItem menuItem) {
+        return ((hea) this.e.b).z(this, menuItem);
     }
 
-    @Override // vhc
-    public final void a(Object obj) {
-        TLRPC.Message message;
-        byte b = this.a;
-        xza xzaVar = this.b;
-        switch (b) {
-            case 0:
-                ((Boolean) obj).booleanValue();
-                xzaVar.dismiss();
-                break;
-            case 1:
-                if (((Boolean) obj).booleanValue()) {
-                    xzaVar.M0 = true;
-                }
-                xzaVar.dismiss();
-                break;
-            case 2:
-                TL_stars.starGiftUpgradePreview stargiftupgradepreview = (TL_stars.starGiftUpgradePreview) obj;
-                if (stargiftupgradepreview != null) {
-                    xzaVar.i3 = stargiftupgradepreview.sample_attributes;
-                    xzaVar.j3 = stargiftupgradepreview.prices;
-                    xzaVar.k3 = stargiftupgradepreview.next_prices;
-                    xzaVar.Z1();
-                    break;
-                } else {
-                    xzaVar.getClass();
-                    break;
-                }
-            default:
-                TL_stars.SavedStarGift savedStarGift = (TL_stars.SavedStarGift) obj;
-                xzaVar.E2 = false;
-                xzaVar.F2 = true;
-                if (savedStarGift != null) {
-                    xzaVar.g3 = Boolean.valueOf(savedStarGift.unsaved);
-                    z77 z77Var = xzaVar.y2;
-                    if (z77Var != null && (message = z77Var.k) != null) {
-                        TLRPC.MessageAction messageAction = message.action;
-                        if (messageAction instanceof TLRPC.TL_messageActionStarGiftUnique) {
-                            TLRPC.TL_messageActionStarGiftUnique tL_messageActionStarGiftUnique = (TLRPC.TL_messageActionStarGiftUnique) messageAction;
-                            boolean z = tL_messageActionStarGiftUnique.saved;
-                            boolean z2 = !savedStarGift.unsaved;
-                            if (z != z2) {
-                                tL_messageActionStarGiftUnique.saved = z2;
-                            }
-                        } else if (messageAction instanceof TLRPC.TL_messageActionStarGift) {
-                            TLRPC.TL_messageActionStarGift tL_messageActionStarGift = (TLRPC.TL_messageActionStarGift) messageAction;
-                            boolean z3 = tL_messageActionStarGift.saved;
-                            boolean z4 = !savedStarGift.unsaved;
-                            if (z3 != z4) {
-                                tL_messageActionStarGift.saved = z4;
-                            }
-                        }
-                        xzaVar.g2(z77Var, null);
-                        break;
-                    }
-                }
-                break;
+    @Override // b67
+    public final void Q1(d67 d67Var) {
+        h();
+        b9 b9Var = this.d.d;
+        if (b9Var != null) {
+            b9Var.l();
         }
+    }
+
+    @Override // f9
+    public final void b() {
+        if (this.h) {
+            return;
+        }
+        this.h = true;
+        this.e.G(this);
+    }
+
+    @Override // f9
+    public final View c() {
+        WeakReference weakReference = this.f;
+        if (weakReference != null) {
+            return (View) weakReference.get();
+        }
+        return null;
+    }
+
+    @Override // f9
+    public final d67 d() {
+        return this.n;
+    }
+
+    @Override // f9
+    public final plb e() {
+        return new plb(this.d.getContext());
+    }
+
+    @Override // f9
+    public final CharSequence f() {
+        return this.d.getSubtitle();
+    }
+
+    @Override // f9
+    public final CharSequence g() {
+        return this.d.getTitle();
+    }
+
+    @Override // f9
+    public final void h() {
+        this.e.K(this, this.n);
+    }
+
+    @Override // f9
+    public final boolean i() {
+        return this.d.J;
+    }
+
+    @Override // f9
+    public final void l(View view) {
+        this.d.setCustomView(view);
+        this.f = view != null ? new WeakReference(view) : null;
+    }
+
+    @Override // f9
+    public final void m(int i) {
+        n(this.c.getString(i));
+    }
+
+    @Override // f9
+    public final void n(CharSequence charSequence) {
+        this.d.setSubtitle(charSequence);
+    }
+
+    @Override // f9
+    public final void o(int i) {
+        p(this.c.getString(i));
+    }
+
+    @Override // f9
+    public final void p(CharSequence charSequence) {
+        this.d.setTitle(charSequence);
+    }
+
+    @Override // f9
+    public final void q(boolean z) {
+        this.a = z;
+        this.d.setTitleOptional(z);
     }
 }

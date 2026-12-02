@@ -1,17 +1,12 @@
 // default package
 
-/* compiled from: r8-map-id-f62e236920763c998eb624a0ee24bec0d616b5d14d253ce5ce80e1d3a8d76c43 */
+import android.database.Cursor;
+import android.net.Uri;
+
+/* compiled from: r8-map-id-a1fbd2bd6d1f506293aad2a8b3024b9d8b92e90e827b38a0958e3a1a37fff2c9 */
 /* loaded from: classes.dex */
-public final class kq4 extends t99 {
-    public static final kq4 c;
+public interface kq4 {
+    Cursor A(Uri uri, String[] strArr, String[] strArr2);
 
-    static {
-        kq4 kq4Var = new kq4();
-        c = kq4Var;
-        kq4Var.setStackTrace(t99.b);
-    }
-
-    public static kq4 a() {
-        return t99.a ? new kq4() : c;
-    }
+    void close();
 }

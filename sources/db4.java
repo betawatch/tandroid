@@ -1,33 +1,28 @@
 // default package
 
-import android.graphics.drawable.Drawable;
-import org.telegram.messenger.ImageReceiver;
+import android.content.Context;
+import android.view.View;
+import org.telegram.tgnet.TLRPC;
 
-/* compiled from: r8-map-id-f62e236920763c998eb624a0ee24bec0d616b5d14d253ce5ce80e1d3a8d76c43 */
+/* compiled from: r8-map-id-a1fbd2bd6d1f506293aad2a8b3024b9d8b92e90e827b38a0958e3a1a37fff2c9 */
 /* loaded from: classes2.dex */
-public final /* synthetic */ class db4 implements qb4, nq5 {
-    public final /* synthetic */ mb4 a;
+public final class db4 extends bec {
+    public static final /* synthetic */ int b = 0;
 
-    public /* synthetic */ db4(mb4 mb4Var) {
-        this.a = mb4Var;
+    static {
+        bec.h(new db4());
     }
 
-    @Override // nq5
-    public final void b0(ImageReceiver imageReceiver, boolean z, boolean z2, boolean z3) {
-        if (!z || z2) {
-            return;
-        }
-        mb4 mb4Var = this.a;
-        if (mb4Var.T >= 1.0f) {
-            mb4Var.post(new cb4(mb4Var, (byte) 1));
-        }
+    @Override // bec
+    public final void b(View view, cec cecVar, boolean z, lfc lfcVar, qfc qfcVar) {
+        eb4 eb4Var = (eb4) view;
+        eb4Var.a((TLRPC.StickerSetCovered) cecVar.H, z, cecVar.u, false);
+        eb4Var.f.a(cecVar.u, false);
+        eb4Var.setAddOnClickListener(cecVar.E);
     }
 
-    @Override // nq5
-    public final void L(ImageReceiver imageReceiver) {
-    }
-
-    @Override // nq5
-    public final void B0(int i, Drawable drawable) {
+    @Override // bec
+    public final View d(Context context, mc9 mc9Var, int i, stb stbVar) {
+        return new eb4(context, stbVar);
     }
 }

@@ -1,6 +1,38 @@
 // default package
 
-/* compiled from: r8-map-id-f62e236920763c998eb624a0ee24bec0d616b5d14d253ce5ce80e1d3a8d76c43 */
-/* loaded from: classes.dex */
-public abstract class j94 {
+import android.content.Context;
+
+/* compiled from: r8-map-id-a1fbd2bd6d1f506293aad2a8b3024b9d8b92e90e827b38a0958e3a1a37fff2c9 */
+/* loaded from: classes2.dex */
+public final class j94 extends lfc {
+    public final /* synthetic */ byte Q;
+
+    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
+    public /* synthetic */ j94(mc9 mc9Var, Context context, int i, int i2, boolean z, jic jicVar, stb stbVar, byte b) {
+        super(mc9Var, context, i, i2, z, jicVar, stbVar);
+        this.Q = b;
+    }
+
+    @Override // lfc, lc9
+    public final boolean D(pd9 pd9Var) {
+        switch (this.Q) {
+            case 0:
+                return false;
+            default:
+                return super.D(pd9Var);
+        }
+    }
+
+    @Override // lfc
+    public final int I(int i) {
+        switch (this.Q) {
+            case 1:
+                if (i == xtb.i5) {
+                    return -15921907;
+                }
+                return xtb.v0(i, this.x);
+            default:
+                return super.I(i);
+        }
+    }
 }

@@ -1,27 +1,95 @@
 // default package
 
-import org.telegram.tgnet.TLObject;
+import android.net.Uri;
+import j$.util.DesugarCollections;
+import java.util.Collections;
+import java.util.HashMap;
+import java.util.Map;
 
-/* compiled from: r8-map-id-f62e236920763c998eb624a0ee24bec0d616b5d14d253ce5ce80e1d3a8d76c43 */
+/* compiled from: r8-map-id-a1fbd2bd6d1f506293aad2a8b3024b9d8b92e90e827b38a0958e3a1a37fff2c9 */
 /* loaded from: classes.dex */
-public final class m93 extends ey2 {
-    public u93 a;
-    public h5b b;
-    public boolean c;
-    public /* synthetic */ Object d;
-    public final /* synthetic */ u93 e;
-    public int f;
+public final class m93 {
+    public static final /* synthetic */ int i = 0;
+    public final Uri a;
+    public final byte b;
+    public final byte[] c;
+    public final Map d;
+    public final long e;
+    public final long f;
+    public final String g;
+    public final byte h;
 
-    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
-    public m93(u93 u93Var, dy2 dy2Var) {
-        super(dy2Var);
-        this.e = u93Var;
+    static {
+        dx6.a("media3.datasource");
     }
 
-    @Override // ag0
-    public final Object invokeSuspend(Object obj) {
-        this.d = obj;
-        this.f |= TLObject.FLAG_31;
-        return this.e.g(false, this);
+    /* JADX WARN: Multi-variable type inference failed */
+    public m93(Uri uri, int i2, byte[] bArr, Map map, long j, long j2, String str, int i3) {
+        w2f.f(j >= 0);
+        w2f.f(j >= 0);
+        w2f.f(j2 > 0 || j2 == -1);
+        uri.getClass();
+        this.a = uri;
+        this.b = i2;
+        this.c = (bArr == null || bArr.length == 0) ? null : bArr;
+        this.d = DesugarCollections.unmodifiableMap(new HashMap(map));
+        this.e = j;
+        this.f = j2;
+        this.g = str;
+        this.h = i3;
+    }
+
+    public final l93 a() {
+        l93 l93Var = new l93();
+        l93Var.a = this.a;
+        l93Var.b = this.b;
+        l93Var.c = this.c;
+        l93Var.d = this.d;
+        l93Var.e = this.e;
+        l93Var.f = this.f;
+        l93Var.g = this.g;
+        l93Var.h = this.h;
+        return l93Var;
+    }
+
+    public final m93 b(long j) {
+        long j2 = this.f;
+        long j3 = j2 != -1 ? j2 - j : -1L;
+        if (j == 0 && j2 == j3) {
+            return this;
+        }
+        return new m93(this.a, this.b, this.c, this.d, this.e + j, j3, this.g, this.h);
+    }
+
+    public final String toString() {
+        String str;
+        StringBuilder sb = new StringBuilder("DataSpec[");
+        byte b = this.b;
+        if (b == 1) {
+            str = "GET";
+        } else if (b == 2) {
+            str = "POST";
+        } else {
+            if (b != 3) {
+                knb.c();
+                return null;
+            }
+            str = "HEAD";
+        }
+        sb.append(str);
+        sb.append(" ");
+        sb.append(this.a);
+        sb.append(", ");
+        sb.append(this.e);
+        sb.append(", ");
+        sb.append(this.f);
+        sb.append(", ");
+        sb.append(this.g);
+        sb.append(", ");
+        return dn9.l(sb, this.h, "]");
+    }
+
+    public m93(long j, Uri uri) {
+        this(uri, 1, null, Collections.EMPTY_MAP, j, -1L, null, 0);
     }
 }

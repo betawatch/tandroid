@@ -1,108 +1,61 @@
 // default package
 
-import java.io.ByteArrayInputStream;
-import java.io.Closeable;
-import java.io.IOException;
-import java.io.UnsupportedEncodingException;
-import java.net.ServerSocket;
-import java.net.Socket;
-import java.net.URLDecoder;
-import java.nio.charset.Charset;
-import java.util.logging.Level;
-import java.util.logging.Logger;
-import java.util.regex.Pattern;
+import java.util.Arrays;
 
-/* compiled from: r8-map-id-f62e236920763c998eb624a0ee24bec0d616b5d14d253ce5ce80e1d3a8d76c43 */
+/* compiled from: r8-map-id-a1fbd2bd6d1f506293aad2a8b3024b9d8b92e90e827b38a0958e3a1a37fff2c9 */
 /* loaded from: classes.dex */
-public abstract class ao7 {
-    public static final Logger d;
-    public volatile ServerSocket a;
-    public Thread b;
-    public bi2 c;
+public final class ao7 {
+    public final short a;
+    public boolean b;
+    public boolean c;
+    public byte[] d;
+    public int e;
 
-    static {
-        Pattern.compile("([ |\t]*Content-Disposition[ |\t]*:)(.*)", 2);
-        Pattern.compile("([ |\t]*content-type[ |\t]*:)(.*)", 2);
-        Pattern.compile("[ |\t]*([a-zA-Z]*)[ |\t]*=[ |\t]*['|\"]([^\"^']*)['|\"]");
-        d = Logger.getLogger(ao7.class.getName());
+    /* JADX WARN: Multi-variable type inference failed */
+    public ao7(int i) {
+        this.a = i;
+        byte[] bArr = new byte[es7.O1];
+        this.d = bArr;
+        bArr[2] = 1;
     }
 
-    public static String a(String str) {
-        try {
-            return URLDecoder.decode(str, "UTF8");
-        } catch (UnsupportedEncodingException e) {
-            d.log(Level.WARNING, "Encoding not supported, ignored", (Throwable) e);
-            return null;
-        }
-    }
-
-    public static yn7 b(int i, String str, String str2) {
-        byte[] bArr;
-        un7 un7Var = new un7(str);
-        if (str2 == null) {
-            return new yn7(i, str, new ByteArrayInputStream(new byte[0]), 0L);
-        }
-        String str3 = un7Var.b;
-        try {
-            if (!Charset.forName(str3 == null ? "US-ASCII" : str3).newEncoder().canEncode(str2) && str3 == null) {
-                un7Var = new un7(str + "; charset=UTF-8");
+    public final void a(int i, int i2, byte[] bArr) {
+        if (this.b) {
+            int i3 = i2 - i;
+            byte[] bArr2 = this.d;
+            int length = bArr2.length;
+            int i4 = this.e + i3;
+            if (length < i4) {
+                bArr2 = Arrays.copyOf(bArr2, i4 << 1);
+                this.d = bArr2;
             }
-            String str4 = un7Var.b;
-            bArr = str2.getBytes(str4 != null ? str4 : "US-ASCII");
-        } catch (UnsupportedEncodingException e) {
-            d.log(Level.SEVERE, "encoding problem, responding nothing", (Throwable) e);
-            bArr = new byte[0];
-        }
-        return new yn7(i, un7Var.a, new ByteArrayInputStream(bArr), bArr.length);
-    }
-
-    public static final void c(Object obj) {
-        if (obj != null) {
-            try {
-                if (obj instanceof Closeable) {
-                    ((Closeable) obj).close();
-                } else if (obj instanceof Socket) {
-                    ((Socket) obj).close();
-                } else {
-                    if (!(obj instanceof ServerSocket)) {
-                        throw new IllegalArgumentException("Unknown object to close");
-                    }
-                    ((ServerSocket) obj).close();
-                }
-            } catch (IOException e) {
-                d.log(Level.SEVERE, "Could not close", (Throwable) e);
-            }
+            System.arraycopy(bArr, i, bArr2, this.e, i3);
+            this.e += i3;
         }
     }
 
-    public static boolean f(yn7 yn7Var) {
-        String str = yn7Var.b;
-        if (str != null) {
-            return str.toLowerCase().contains("text/") || str.toLowerCase().contains("/json");
+    public final boolean b(int i) {
+        if (!this.b) {
+            return false;
         }
-        return false;
+        this.e -= i;
+        this.b = false;
+        this.c = true;
+        return true;
     }
 
-    public abstract yn7 d(wn7 wn7Var);
+    public final void c() {
+        this.b = false;
+        this.c = false;
+    }
 
-    public final void e() {
-        this.a = new ServerSocket();
-        this.a.setReuseAddress(true);
-        p6 p6Var = new p6(this);
-        Thread thread = new Thread(p6Var);
-        this.b = thread;
-        thread.setDaemon(true);
-        this.b.setName("NanoHttpd Main Listener");
-        this.b.start();
-        while (!p6Var.b && ((IOException) p6Var.c) == null) {
-            try {
-                Thread.sleep(10L);
-            } catch (Throwable unused) {
-            }
-        }
-        IOException iOException = (IOException) p6Var.c;
-        if (iOException != null) {
-            throw iOException;
+    public final void d(int i) {
+        w2f.p(!this.b);
+        boolean z = i == this.a;
+        this.b = z;
+        if (z) {
+            this.e = 3;
+            this.c = false;
         }
     }
 }

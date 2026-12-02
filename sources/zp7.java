@@ -1,159 +1,29 @@
 // default package
 
-import android.graphics.drawable.Drawable;
-import android.util.Pair;
 import android.view.View;
-import java.util.Comparator;
-import org.telegram.tgnet.TLObject;
-import org.telegram.tgnet.TLRPC;
-import org.telegram.tgnet.tl.TL_account;
-import org.telegram.ui.PhotoViewer;
-import org.telegram.ui.Stories.ProfileStoriesView;
 
-/* compiled from: r8-map-id-f62e236920763c998eb624a0ee24bec0d616b5d14d253ce5ce80e1d3a8d76c43 */
+/* compiled from: r8-map-id-a1fbd2bd6d1f506293aad2a8b3024b9d8b92e90e827b38a0958e3a1a37fff2c9 */
 /* loaded from: classes2.dex */
-public final /* synthetic */ class zp7 implements Comparator {
+public final /* synthetic */ class zp7 implements View.OnClickListener {
     public final /* synthetic */ byte a;
+    public final /* synthetic */ xq7 b;
 
-    public /* synthetic */ zp7(byte b) {
+    public /* synthetic */ zp7(xq7 xq7Var, byte b) {
         this.a = b;
+        this.b = xq7Var;
     }
 
-    @Override // java.util.Comparator
-    public final int compare(Object obj, Object obj2) {
-        switch (this.a) {
+    @Override // android.view.View.OnClickListener
+    public final void onClick(View view) {
+        byte b = this.a;
+        xq7 xq7Var = this.b;
+        switch (b) {
             case 0:
-                return Integer.compare(((View) obj).getTop(), ((View) obj2).getTop());
-            case 1:
-                long j = dgc.h(((Integer) obj).intValue()).Z;
-                long j2 = dgc.h(((Integer) obj2).intValue()).Z;
-                if (j > j2) {
-                    return 1;
-                }
-                return j < j2 ? -1 : 0;
-            case 2:
-                return ((TL_account.TL_businessWeeklyOpen) obj).start_minute - ((TL_account.TL_businessWeeklyOpen) obj2).start_minute;
-            case 3:
-                return ((Integer) obj2).intValue() - ((Integer) obj).intValue();
-            case 4:
-                int h1 = l58.h1((String) obj);
-                int h12 = l58.h1((String) obj2);
-                if (h1 < h12) {
-                    return -1;
-                }
-                return h1 > h12 ? 1 : 0;
-            case 5:
-                int h13 = l58.h1((String) obj);
-                int h14 = l58.h1((String) obj2);
-                if (h13 < h14) {
-                    return -1;
-                }
-                return h13 > h14 ? 1 : 0;
-            case 6:
-                Drawable[] drawableArr = PhotoViewer.e9;
-                return ((z77) obj).e1() - ((z77) obj2).e1();
-            case 7:
-                float f = ((jn8) obj).a;
-                float f2 = ((jn8) obj2).a;
-                if (f > f2) {
-                    return -1;
-                }
-                return f < f2 ? 1 : 0;
-            case 8:
-                return (int) ((((uq8) obj).a * 100.0f) - (((uq8) obj2).a * 100.0f));
-            case 9:
-                return (int) (((View) obj).getY() - ((View) obj2).getY());
-            case 10:
-                int i = obj instanceof xw8 ? ((xw8) obj).g : obj instanceof sf7 ? ((sf7) obj).d : 0;
-                int i2 = obj2 instanceof xw8 ? ((xw8) obj2).g : obj2 instanceof sf7 ? ((sf7) obj2).d : 0;
-                if (i < i2) {
-                    return -1;
-                }
-                return i > i2 ? 1 : 0;
-            case 11:
-                int i3 = ProfileStoriesView.t0;
-                return (int) (((b09) obj2).i - ((b09) obj).i);
-            case 12:
-                return Long.compare(((vja) obj).b, ((vja) obj2).b);
-            case 13:
-                return ((s59) obj).c - ((s59) obj2).c;
-            case 14:
-                return (int) (p99.j((TLObject) obj) - p99.j((TLObject) obj2));
-            case 15:
-                return Float.compare(((qb9) obj).a, ((qb9) obj2).a);
-            case 16:
-                return ((uo9) obj).d - ((uo9) obj2).d;
-            case 17:
-                return ((gy9) obj2).c() - ((gy9) obj).c();
-            case 18:
-                return ((gy9) obj).k - ((gy9) obj2).k;
-            case 19:
-                return ((gy9) obj2).c() - ((gy9) obj).c();
-            case 20:
-                int i4 = ((k0a) obj).b;
-                int i5 = ((k0a) obj2).b;
-                if (i4 < i5) {
-                    return 1;
-                }
-                return i4 > i5 ? -1 : 0;
-            case 21:
-                return gl.A(((TLRPC.Message) obj).seq_out, ((TLRPC.Message) obj2).seq_out);
-            case 22:
-                int i6 = ((q2a) obj).b.out_seq_no;
-                int i7 = ((q2a) obj2).b.out_seq_no;
-                if (i6 > i7) {
-                    return 1;
-                }
-                return i6 < i7 ? -1 : 0;
-            case 23:
-                Pair pair = (Pair) obj;
-                Pair pair2 = (Pair) obj2;
-                if (((Float) pair.first).floatValue() > ((Float) pair2.first).floatValue()) {
-                    return 1;
-                }
-                return ((Float) pair2.first).floatValue() > ((Float) pair.first).floatValue() ? -1 : 0;
-            case 24:
-                Pair pair3 = (Pair) obj;
-                Pair pair4 = (Pair) obj2;
-                if (((Float) pair3.first).floatValue() > ((Float) pair4.first).floatValue()) {
-                    return 1;
-                }
-                return ((Float) pair4.first).floatValue() > ((Float) pair3.first).floatValue() ? -1 : 0;
-            case 25:
-                return ((r80) ((g03) obj)).a.compareTo(((r80) ((g03) obj2)).a);
-            case 26:
-                long j3 = dgc.h(((Integer) obj).intValue()).Z;
-                long j4 = dgc.h(((Integer) obj2).intValue()).Z;
-                if (j3 > j4) {
-                    return 1;
-                }
-                return j3 < j4 ? -1 : 0;
-            case 27:
-                int i8 = ((yia) obj).c;
-                int i9 = ((yia) obj2).c;
-                if (i8 < i9) {
-                    return 1;
-                }
-                return i8 > i9 ? -1 : 0;
-            case 28:
-                vja vjaVar = (vja) obj;
-                vja vjaVar2 = (vja) obj2;
-                vja vjaVar3 = wja.x1;
-                long j5 = vjaVar3 == vjaVar ? -200000L : 0L;
-                if (!vjaVar.d) {
-                    j5 += 100000;
-                }
-                long j6 = vjaVar3 == vjaVar2 ? -200000L : 0L;
-                if (!vjaVar2.d) {
-                    j6 += 100000;
-                }
-                return Long.compare(vjaVar.b + j5, vjaVar2.b + j6);
+                xq7Var.g1();
+                break;
             default:
-                return ((ena) obj2).c - ((ena) obj).c;
+                xq7Var.finishPreviewFragment();
+                break;
         }
-    }
-
-    public /* synthetic */ zp7(Object obj, byte b) {
-        this.a = b;
     }
 }

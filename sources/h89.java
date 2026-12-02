@@ -1,125 +1,244 @@
 // default package
 
-import android.graphics.Canvas;
-import android.graphics.PorterDuff;
-import android.graphics.PorterDuffColorFilter;
-import android.graphics.Rect;
-import android.view.View;
-import j$.util.Objects;
-import org.telegram.messenger.ImageReceiver;
-import org.telegram.tgnet.TLRPC;
+import android.content.Context;
+import android.content.pm.PackageManager;
+import android.content.res.AssetFileDescriptor;
+import android.content.res.Resources;
+import android.net.Uri;
+import android.text.TextUtils;
+import java.io.EOFException;
+import java.io.FileInputStream;
+import java.io.IOException;
+import java.nio.channels.FileChannel;
+import java.util.List;
 
-/* compiled from: r8-map-id-f62e236920763c998eb624a0ee24bec0d616b5d14d253ce5ce80e1d3a8d76c43 */
-/* loaded from: classes3.dex */
-public final class h89 {
-    public final ImageReceiver a;
-    public vl b;
-    public o99 e;
-    public View f;
-    public boolean g;
-    public boolean i;
-    public int j;
-    public PorterDuffColorFilter k;
-    public final Rect c = new Rect();
-    public final int d = dgc.t0;
-    public float h = 1.0f;
+/* compiled from: r8-map-id-a1fbd2bd6d1f506293aad2a8b3024b9d8b92e90e827b38a0958e3a1a37fff2c9 */
+/* loaded from: classes.dex */
+public final class h89 extends pg0 {
+    public final Context a;
+    public m93 b;
+    public AssetFileDescriptor c;
+    public FileInputStream d;
+    public long e;
+    public boolean f;
 
-    public h89(View view) {
-        this.f = view;
-        ImageReceiver imageReceiver = new ImageReceiver(view);
-        this.a = imageReceiver;
-        imageReceiver.A1 = true;
+    public h89(Context context) {
+        super(false);
+        this.a = context.getApplicationContext();
     }
 
-    public final void a(Canvas canvas) {
-        vl vlVar = this.b;
-        Rect rect = this.c;
-        if (vlVar != null) {
-            ml mlVar = vlVar.k;
-            if (mlVar != null) {
-                mlVar.q0((int) (rect.width() * 0.1f));
+    @Deprecated
+    public static Uri buildRawResourceUri(int i) {
+        return Uri.parse("rawresource:///" + i);
+    }
+
+    @Override // g93
+    public final void close() {
+        this.b = null;
+        try {
+            try {
+                FileInputStream fileInputStream = this.d;
+                if (fileInputStream != null) {
+                    fileInputStream.close();
+                }
+                this.d = null;
+                try {
+                    try {
+                        AssetFileDescriptor assetFileDescriptor = this.c;
+                        if (assetFileDescriptor != null) {
+                            assetFileDescriptor.close();
+                        }
+                    } catch (IOException e) {
+                        throw new g89(null, e, 2000);
+                    }
+                } finally {
+                    this.c = null;
+                    if (this.f) {
+                        this.f = false;
+                        transferEnded();
+                    }
+                }
+            } catch (IOException e2) {
+                throw new g89(null, e2, 2000);
             }
-            this.b.setColorFilter(this.k);
-            this.b.setBounds(rect);
-            this.b.setAlpha((int) (this.h * 255.0f));
-            this.b.draw(canvas);
-            return;
-        }
-        float f = rect.left;
-        float f2 = rect.top;
-        float width = rect.width();
-        float height = rect.height();
-        ImageReceiver imageReceiver = this.a;
-        imageReceiver.i0(f, f2, width, height);
-        imageReceiver.setAlpha(this.h);
-        imageReceiver.h(canvas, null);
-    }
-
-    public final void b(boolean z) {
-        this.g = z;
-        ImageReceiver imageReceiver = this.a;
-        if (z) {
-            imageReceiver.I();
-            vl vlVar = this.b;
-            if (vlVar != null) {
-                vlVar.b(this.f);
-                return;
-            }
-            return;
-        }
-        imageReceiver.K();
-        vl vlVar2 = this.b;
-        if (vlVar2 != null) {
-            vlVar2.o(this.f);
-        }
-    }
-
-    public final void c(Rect rect) {
-        this.c.set(rect);
-    }
-
-    public final void d(int i) {
-        if (this.j != i) {
-            this.j = i;
-            this.k = new PorterDuffColorFilter(this.j, PorterDuff.Mode.SRC_ATOP);
-            View view = this.f;
-            if (view != null) {
-                view.invalidate();
+        } catch (Throwable th) {
+            this.d = null;
+            try {
+                try {
+                    AssetFileDescriptor assetFileDescriptor2 = this.c;
+                    if (assetFileDescriptor2 != null) {
+                        assetFileDescriptor2.close();
+                    }
+                    this.c = null;
+                    if (this.f) {
+                        this.f = false;
+                        transferEnded();
+                    }
+                    throw th;
+                } catch (IOException e3) {
+                    throw new g89(null, e3, 2000);
+                }
+            } finally {
+                this.c = null;
+                if (this.f) {
+                    this.f = false;
+                    transferEnded();
+                }
             }
         }
     }
 
-    public final void e(o99 o99Var) {
-        if (Objects.equals(this.e, o99Var)) {
-            return;
+    @Override // g93
+    public final Uri getUri() {
+        m93 m93Var = this.b;
+        if (m93Var != null) {
+            return m93Var.a;
         }
-        ImageReceiver imageReceiver = this.a;
-        imageReceiver.f();
-        vl vlVar = this.b;
-        if (vlVar != null) {
-            vlVar.o(this.f);
-            this.b = null;
-        }
-        this.e = o99Var;
-        boolean z = this.i;
-        String str = z ? "60_60_firstframe" : "60_60";
-        if (o99Var.f != null) {
-            TLRPC.TL_availableReaction tL_availableReaction = (TLRPC.TL_availableReaction) nv6.d0(this.d).r.get(o99Var.f);
-            if (tL_availableReaction != null) {
-                imageReceiver.Z(iq5.b(tL_availableReaction.select_animation), str, null, null, rq3.f(tL_availableReaction.select_animation, etb.m6, 0.2f, null), 0L, "tgs", o99Var, 0);
-                return;
+        return null;
+    }
+
+    @Override // g93
+    public final long open(m93 m93Var) {
+        Resources resourcesForApplication;
+        int parseInt;
+        int i;
+        Resources resources;
+        long j;
+        this.b = m93Var;
+        transferInitializing(m93Var);
+        Uri uri = m93Var.a;
+        long j2 = m93Var.f;
+        long j3 = m93Var.e;
+        Uri normalizeScheme = uri.normalizeScheme();
+        boolean equals = TextUtils.equals("rawresource", normalizeScheme.getScheme());
+        Context context = this.a;
+        if (equals) {
+            resources = context.getResources();
+            List<String> pathSegments = normalizeScheme.getPathSegments();
+            if (pathSegments.size() != 1) {
+                throw new g89("rawresource:// URI must have exactly one path element, found " + pathSegments.size(), null, 2000);
             }
-            return;
+            try {
+                i = Integer.parseInt(pathSegments.get(0));
+            } catch (NumberFormatException unused) {
+                throw new g89("Resource identifier must be an integer.", null, 1004);
+            }
+        } else {
+            if (!TextUtils.equals("android.resource", normalizeScheme.getScheme())) {
+                throw new g89("Unsupported URI scheme (" + normalizeScheme.getScheme() + "). Only android.resource is supported.", null, 1004);
+            }
+            String path = normalizeScheme.getPath();
+            path.getClass();
+            if (path.startsWith("/")) {
+                path = path.substring(1);
+            }
+            String packageName = TextUtils.isEmpty(normalizeScheme.getHost()) ? context.getPackageName() : normalizeScheme.getHost();
+            if (packageName.equals(context.getPackageName())) {
+                resourcesForApplication = context.getResources();
+            } else {
+                try {
+                    resourcesForApplication = context.getPackageManager().getResourcesForApplication(packageName);
+                } catch (PackageManager.NameNotFoundException e) {
+                    throw new g89("Package in android.resource:// URI not found. Check http://g.co/dev/packagevisibility.", e, 2005);
+                }
+            }
+            if (path.matches("\\d+")) {
+                try {
+                    parseInt = Integer.parseInt(path);
+                } catch (NumberFormatException unused2) {
+                    throw new g89("Resource identifier must be an integer.", null, 1004);
+                }
+            } else {
+                parseInt = resourcesForApplication.getIdentifier(jg4.y(packageName, ":", path), "raw", null);
+                if (parseInt == 0) {
+                    throw new g89("Resource not found.", null, 2005);
+                }
+            }
+            i = parseInt;
+            resources = resourcesForApplication;
         }
-        vl vlVar2 = new vl(z ? 13 : 1, dgc.t0, o99Var.g);
-        this.b = vlVar2;
-        if (this.g) {
-            vlVar2.b(this.f);
+        try {
+            AssetFileDescriptor openRawResourceFd = resources.openRawResourceFd(i);
+            if (openRawResourceFd == null) {
+                throw new g89("Resource is compressed: " + normalizeScheme, null, 2000);
+            }
+            this.c = openRawResourceFd;
+            long length = openRawResourceFd.getLength();
+            FileInputStream fileInputStream = new FileInputStream(this.c.getFileDescriptor());
+            this.d = fileInputStream;
+            try {
+                if (length != -1 && j3 > length) {
+                    throw new g89(null, null, 2008);
+                }
+                long startOffset = this.c.getStartOffset();
+                long skip = fileInputStream.skip(startOffset + j3) - startOffset;
+                if (skip != j3) {
+                    throw new g89(null, null, 2008);
+                }
+                if (length == -1) {
+                    FileChannel channel = fileInputStream.getChannel();
+                    if (channel.size() == 0) {
+                        this.e = -1L;
+                        j = -1;
+                    } else {
+                        j = channel.size() - channel.position();
+                        this.e = j;
+                        if (j < 0) {
+                            throw new g89(null, null, 2008);
+                        }
+                    }
+                } else {
+                    j = length - skip;
+                    this.e = j;
+                    if (j < 0) {
+                        throw new j93(2008);
+                    }
+                }
+                if (j2 != -1) {
+                    this.e = j == -1 ? j2 : Math.min(j, j2);
+                }
+                this.f = true;
+                transferStarted(m93Var);
+                return j2 != -1 ? j2 : this.e;
+            } catch (g89 e2) {
+                throw e2;
+            } catch (IOException e3) {
+                throw new g89(null, e3, 2000);
+            }
+        } catch (Resources.NotFoundException e4) {
+            throw new g89(null, e4, 2005);
         }
-        vl vlVar3 = this.b;
-        this.j = -16777216;
-        PorterDuffColorFilter porterDuffColorFilter = new PorterDuffColorFilter(-16777216, PorterDuff.Mode.SRC_ATOP);
-        this.k = porterDuffColorFilter;
-        vlVar3.setColorFilter(porterDuffColorFilter);
+    }
+
+    @Override // y83
+    public final int read(byte[] bArr, int i, int i2) {
+        if (i2 == 0) {
+            return 0;
+        }
+        long j = this.e;
+        if (j != 0) {
+            if (j != -1) {
+                try {
+                    i2 = (int) Math.min(j, i2);
+                } catch (IOException e) {
+                    throw new g89(null, e, 2000);
+                }
+            }
+            FileInputStream fileInputStream = this.d;
+            String str = hic.a;
+            int read = fileInputStream.read(bArr, i, i2);
+            long j2 = this.e;
+            if (read != -1) {
+                if (j2 != -1) {
+                    this.e = j2 - read;
+                }
+                bytesTransferred(read);
+                return read;
+            }
+            if (j2 != -1) {
+                throw new g89("End of stream reached having not read sufficient data.", new EOFException(), 2000);
+            }
+        }
+        return -1;
     }
 }

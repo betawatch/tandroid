@@ -1,32 +1,56 @@
 // default package
 
-/* compiled from: r8-map-id-f62e236920763c998eb624a0ee24bec0d616b5d14d253ce5ce80e1d3a8d76c43 */
+import org.telegram.messenger.Utilities;
+
+/* compiled from: r8-map-id-a1fbd2bd6d1f506293aad2a8b3024b9d8b92e90e827b38a0958e3a1a37fff2c9 */
 /* loaded from: classes2.dex */
 public final /* synthetic */ class sj6 implements Runnable {
     public final /* synthetic */ byte a;
-    public final /* synthetic */ ak6 b;
-    public final /* synthetic */ int c;
+    public final /* synthetic */ uj6 b;
 
-    public /* synthetic */ sj6(ak6 ak6Var, int i, byte b) {
+    public /* synthetic */ sj6(uj6 uj6Var, byte b) {
         this.a = b;
-        this.b = ak6Var;
-        this.c = i;
+        this.b = uj6Var;
     }
 
     @Override // java.lang.Runnable
     public final void run() {
         byte b = this.a;
-        int i = this.c;
-        ak6 ak6Var = this.b;
+        uj6 uj6Var = this.b;
         switch (b) {
             case 0:
-                gl.d3(new sj6(ak6Var, i, (byte) 1));
+                l7 l7Var = uj6Var.c;
+                l7Var.requestFocus();
+                String str = uj6Var.L;
+                if (str != null && str.length() > 1) {
+                    String obj = l7Var.getText().toString();
+                    int length = obj.length();
+                    int i = 0;
+                    while (i < length && obj.charAt(i) <= ' ') {
+                        i++;
+                    }
+                    int length2 = uj6Var.L.length() + i;
+                    l7Var.setSelection(Utilities.j(length2 + ((length2 < 0 || length2 >= obj.length() || obj.charAt(length2) != ' ') ? 0 : 1), obj.length(), 0), l7Var.getText().length());
+                    break;
+                } else {
+                    l7Var.setSelection(0, l7Var.getText().length());
+                    break;
+                }
                 break;
             case 1:
-                ak6Var.z(i);
+                uj6Var.p(true);
+                break;
+            case 2:
+                uj6Var.n(false);
                 break;
             default:
-                ak6Var.f.f[i].D(1.0f);
+                l7 l7Var2 = uj6Var.c;
+                if (l7Var2 != null) {
+                    l7Var2.requestFocus();
+                    l7Var2.setSelection(l7Var2.length());
+                    ol.F3(l7Var2);
+                    break;
+                }
                 break;
         }
     }

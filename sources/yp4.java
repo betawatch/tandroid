@@ -1,20 +1,10 @@
 // default package
 
-import android.graphics.Typeface;
-
-/* compiled from: r8-map-id-f62e236920763c998eb624a0ee24bec0d616b5d14d253ce5ce80e1d3a8d76c43 */
+/* compiled from: r8-map-id-a1fbd2bd6d1f506293aad2a8b3024b9d8b92e90e827b38a0958e3a1a37fff2c9 */
 /* loaded from: classes.dex */
-public final class yp4 {
-    public final Typeface a;
-    public final int b;
-
-    public yp4(int i) {
-        this.a = null;
-        this.b = i;
-    }
-
-    public yp4(Typeface typeface) {
-        this.a = typeface;
-        this.b = 0;
+public abstract class yp4 extends u2 implements p2 {
+    @Override // u2, java.util.concurrent.Future
+    public final boolean isCancelled() {
+        return this.a instanceof i2;
     }
 }

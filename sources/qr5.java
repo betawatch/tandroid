@@ -1,65 +1,40 @@
 // default package
 
-import java.io.Serializable;
+import java.util.ArrayList;
+import org.telegram.tgnet.TLRPC;
 
-/* compiled from: r8-map-id-f62e236920763c998eb624a0ee24bec0d616b5d14d253ce5ce80e1d3a8d76c43 */
-/* loaded from: classes.dex */
-public final class qr5 implements Serializable {
-    public static final qr5 c = new qr5(0, new long[0]);
-    public final long[] a;
-    public final int b;
+/* compiled from: r8-map-id-a1fbd2bd6d1f506293aad2a8b3024b9d8b92e90e827b38a0958e3a1a37fff2c9 */
+/* loaded from: classes2.dex */
+public final class qr5 extends bi8 {
+    public final /* synthetic */ ArrayList a;
+    public final /* synthetic */ tr5 b;
 
-    public qr5(int i, long[] jArr) {
-        this.a = jArr;
-        this.b = i;
+    public qr5(tr5 tr5Var, ArrayList arrayList) {
+        this.b = tr5Var;
+        this.a = arrayList;
     }
 
-    public final long a(int i) {
-        y1f.j(i, this.b);
-        return this.a[i];
+    @Override // bi8, hi8
+    public final void L(int i, pkc pkcVar, boolean z, int i2, int i3, boolean z2) {
+        this.b.s((ls6) this.a.get(0));
     }
 
-    public final boolean equals(Object obj) {
-        if (obj == this) {
-            return true;
+    @Override // bi8, hi8
+    public final ii8 M(t87 t87Var, TLRPC.FileLocation fileLocation, int i, boolean z, boolean z2) {
+        sr5 sr5Var = this.b.b;
+        if (sr5Var == null) {
+            return null;
         }
-        if (obj instanceof qr5) {
-            qr5 qr5Var = (qr5) obj;
-            int i = qr5Var.b;
-            int i2 = this.b;
-            if (i2 == i) {
-                for (int i3 = 0; i3 < i2; i3++) {
-                    if (a(i3) == qr5Var.a(i3)) {
-                    }
-                }
-                return true;
-            }
-        }
+        return sr5Var.getCloseIntoObject();
+    }
+
+    @Override // bi8, hi8
+    public final boolean T() {
         return false;
     }
 
-    public final int hashCode() {
-        int i = 1;
-        for (int i2 = 0; i2 < this.b; i2++) {
-            i = (i * 31) + tye.b(this.a[i2]);
-        }
-        return i;
-    }
-
-    public final String toString() {
-        int i = this.b;
-        if (i == 0) {
-            return "[]";
-        }
-        StringBuilder sb = new StringBuilder(i * 5);
-        sb.append('[');
-        long[] jArr = this.a;
-        sb.append(jArr[0]);
-        for (int i2 = 1; i2 < i; i2++) {
-            sb.append(", ");
-            sb.append(jArr[i2]);
-        }
-        sb.append(']');
-        return sb.toString();
+    @Override // bi8, hi8
+    public final boolean y() {
+        return false;
     }
 }

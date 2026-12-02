@@ -1,33 +1,27 @@
 // default package
 
-import androidx.recyclerview.widget.RecyclerView;
-import java.util.ArrayList;
-
-/* compiled from: r8-map-id-f62e236920763c998eb624a0ee24bec0d616b5d14d253ce5ce80e1d3a8d76c43 */
+/* compiled from: r8-map-id-a1fbd2bd6d1f506293aad2a8b3024b9d8b92e90e827b38a0958e3a1a37fff2c9 */
 /* loaded from: classes2.dex */
-public final class l91 extends pc9 {
-    public boolean a;
-    public final /* synthetic */ w91 b;
+public final /* synthetic */ class l91 implements Runnable {
+    public final /* synthetic */ byte a;
+    public final /* synthetic */ ia1 b;
 
-    public l91(w91 w91Var) {
-        this.b = w91Var;
+    public /* synthetic */ l91(ia1 ia1Var, byte b) {
+        this.a = b;
+        this.b = ia1Var;
     }
 
-    @Override // pc9
-    public final void b(RecyclerView recyclerView, int i, int i2) {
-        w91 w91Var = this.b;
-        ArrayList arrayList = w91Var.x;
-        int K0 = w91Var.b.K0();
-        int abs = K0 == -1 ? 0 : Math.abs(w91Var.b.M0() - K0) + 1;
-        if (abs > 0) {
-            int size = w91Var.c.g3.E.size();
-            if (!w91Var.F && !w91Var.y && !arrayList.isEmpty() && K0 + abs >= size - 5) {
-                gl.d3(new l31(this, (t91) m00.g(1, arrayList), (byte) 6));
-            }
+    @Override // java.lang.Runnable
+    public final void run() {
+        byte b = this.a;
+        ia1 ia1Var = this.b;
+        switch (b) {
+            case 0:
+                ia1Var.l0(false);
+                break;
+            default:
+                ia1Var.c0();
+                break;
         }
-        if (i2 != 0 && this.a) {
-            w91Var.f.e(i2 < 0, true);
-        }
-        this.a = true;
     }
 }

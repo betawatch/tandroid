@@ -1,70 +1,202 @@
 // default package
 
-import android.net.Uri;
-import org.telegram.tgnet.TLRPC;
+import android.animation.ValueAnimator;
+import android.graphics.RectF;
+import android.widget.TextView;
+import org.telegram.ui.PasscodeActivity;
+import org.telegram.ui.PhotoViewer;
+import org.telegram.ui.ProfileActivity;
+import org.telegram.ui.Stories.ProfileStoriesView;
+import org.telegram.ui.v;
 
-/* compiled from: r8-map-id-f62e236920763c998eb624a0ee24bec0d616b5d14d253ce5ce80e1d3a8d76c43 */
-/* loaded from: classes.dex */
-public final class mt7 {
-    public final int a;
-    public final long b;
-    public final boolean c;
-    public final String d;
-    public final TLRPC.User e;
-    public final TLRPC.Chat f;
-    public final bs7 g;
-    public final /* synthetic */ long h;
-    public final /* synthetic */ String i;
-    public final /* synthetic */ long[] j;
-    public final /* synthetic */ int k;
-    public final /* synthetic */ Uri l;
-    public final /* synthetic */ byte m;
-    public final /* synthetic */ boolean n;
-    public final /* synthetic */ boolean o;
-    public final /* synthetic */ boolean p;
-    public final /* synthetic */ byte q;
-    public final /* synthetic */ pt7 r;
+/* compiled from: r8-map-id-a1fbd2bd6d1f506293aad2a8b3024b9d8b92e90e827b38a0958e3a1a37fff2c9 */
+/* loaded from: classes2.dex */
+public final /* synthetic */ class mt7 implements ValueAnimator.AnimatorUpdateListener {
+    public final /* synthetic */ byte a;
+    public final /* synthetic */ Object b;
 
-    /* JADX WARN: Multi-variable type inference failed */
-    public mt7(pt7 pt7Var, int i, long j, boolean z, String str, TLRPC.User user, TLRPC.Chat chat, bs7 bs7Var, long j2, String str2, long[] jArr, int i2, Uri uri, int i3, boolean z2, boolean z3, boolean z4, int i4) {
-        this.r = pt7Var;
-        this.h = j2;
-        this.i = str2;
-        this.j = jArr;
-        this.k = i2;
-        this.l = uri;
-        this.m = i3;
-        this.n = z2;
-        this.o = z3;
-        this.p = z4;
-        this.q = i4;
-        this.a = i;
-        this.d = str;
-        this.e = user;
-        this.f = chat;
-        this.g = bs7Var;
-        this.b = j;
-        this.c = z;
+    public /* synthetic */ mt7(Object obj, byte b) {
+        this.a = b;
+        this.b = obj;
     }
 
-    public final void a() {
-        bs7 bs7Var = this.g;
-        boolean z = r11.a;
-        int i = this.a;
-        if (z) {
-            StringBuilder l = nm9.l(i, "show dialog notification with id ", " ");
-            l.append(this.b);
-            l.append(" user=");
-            l.append(this.e);
-            l.append(" chat=");
-            l.append(this.f);
-            zd4.l(l.toString());
-        }
-        try {
-            pt7.m0.e(null, i, bs7Var.b());
-        } catch (SecurityException e) {
-            zd4.g(e, true);
-            this.r.P(bs7Var, this.b, this.h, this.i, this.j, this.k, this.l, this.m, this.n, this.o, this.p, this.q);
+    @Override // android.animation.ValueAnimator.AnimatorUpdateListener
+    public final void onAnimationUpdate(ValueAnimator valueAnimator) {
+        byte b = this.a;
+        Object obj = this.b;
+        switch (b) {
+            case 0:
+                nt7 nt7Var = (nt7) obj;
+                nt7Var.f = Math.max(1.0f, ((Float) valueAnimator.getAnimatedValue()).floatValue());
+                nt7Var.invalidate();
+                break;
+            case 1:
+                zz7 zz7Var = (zz7) obj;
+                zz7Var.n = ((Float) valueAnimator.getAnimatedValue()).floatValue();
+                zz7Var.invalidate();
+                break;
+            case 2:
+                o08 o08Var = (o08) obj;
+                o08Var.n = ((Float) valueAnimator.getAnimatedValue()).floatValue();
+                o08Var.invalidate();
+                break;
+            case 3:
+                PasscodeActivity passcodeActivity = (PasscodeActivity) obj;
+                float floatValue = ((Float) valueAnimator.getAnimatedValue()).floatValue();
+                passcodeActivity.w.setAlpha(floatValue);
+                passcodeActivity.w.setTranslationY((1.0f - floatValue) * ol.M(230.0f) * 0.75f);
+                passcodeActivity.fragmentView.requestLayout();
+                break;
+            case 4:
+                e48 e48Var = ((x38) obj).d;
+                float floatValue2 = ((Float) valueAnimator.getAnimatedValue()).floatValue();
+                e48Var.b0 = floatValue2;
+                e48Var.h(floatValue2);
+                break;
+            case 5:
+                float floatValue3 = ((Float) valueAnimator.getAnimatedValue()).floatValue();
+                TextView[] textViewArr = ((lb8) obj).c;
+                textViewArr[0].setAlpha(floatValue3);
+                float f = 1.0f - floatValue3;
+                textViewArr[0].setTranslationY((-ol.M(4.0f)) * f);
+                textViewArr[1].setAlpha(f);
+                textViewArr[1].setTranslationY(floatValue3 * ol.M(4.0f));
+                break;
+            case 6:
+                ((dd8) obj).a();
+                break;
+            case 7:
+                PhotoViewer photoViewer = ((mh8) obj).d;
+                photoViewer.U1.k0 = ((Float) valueAnimator.getAnimatedValue()).floatValue();
+                photoViewer.U1.invalidate();
+                break;
+            case 8:
+                PhotoViewer photoViewer2 = ((mh8) obj).d;
+                photoViewer2.U1.k0 = ((Float) valueAnimator.getAnimatedValue()).floatValue();
+                photoViewer2.U1.invalidate();
+                break;
+            case 9:
+                ((PhotoViewer) ((oh8) obj).b).U1.scrollTo(0, ((Integer) valueAnimator.getAnimatedValue()).intValue());
+                break;
+            case 10:
+                PhotoViewer photoViewer3 = ((v) obj).r;
+                photoViewer3.l6 = 1.0f - ((Float) valueAnimator.getAnimatedValue()).floatValue();
+                photoViewer3.H0();
+                break;
+            case 11:
+                ((ci8) obj).setAlpha(((Float) valueAnimator.getAnimatedValue()).floatValue());
+                break;
+            case 12:
+                ij8 ij8Var = (ij8) obj;
+                ij8Var.A = ((Float) valueAnimator.getAnimatedValue()).floatValue();
+                ij8Var.f();
+                break;
+            case 13:
+                uj8 uj8Var = (uj8) obj;
+                uj8Var.y = ((Float) valueAnimator.getAnimatedValue()).floatValue();
+                uj8Var.invalidate();
+                break;
+            case 14:
+                zn2 zn2Var = (zn2) obj;
+                zn2Var.y = ((Float) valueAnimator.getAnimatedValue()).floatValue();
+                zn2Var.invalidate();
+                break;
+            case 15:
+                up8 up8Var = (up8) obj;
+                up8Var.P = ((Float) valueAnimator.getAnimatedValue()).floatValue();
+                up8Var.f.invalidate();
+                sp8 sp8Var = up8Var.h;
+                if (sp8Var != null) {
+                    sp8Var.invalidate();
+                    break;
+                }
+                break;
+            case 16:
+                pr8 pr8Var = (pr8) obj;
+                pr8Var.getClass();
+                pr8Var.n = ((Float) valueAnimator.getAnimatedValue()).floatValue();
+                pr8Var.e();
+                break;
+            case 17:
+                or8 or8Var = (or8) obj;
+                or8Var.w = ((Float) valueAnimator.getAnimatedValue()).floatValue();
+                or8Var.invalidate();
+                break;
+            case 18:
+                kqc kqcVar = (kqc) obj;
+                kqcVar.F = ((Float) valueAnimator.getAnimatedValue()).floatValue();
+                int M = (ol.q.x - ol.M(36.0f)) - ol.M(52.0f);
+                lt8 lt8Var = kqcVar.c;
+                lt8Var.getLayoutParams().width = ol.M(52.0f) + ((int) (M * kqcVar.F));
+                lt8Var.requestLayout();
+                break;
+            case 19:
+                ((jv8) obj).G.a.invalidate();
+                break;
+            case 20:
+                ProfileActivity profileActivity = ((qw8) obj).y2;
+                RectF rectF = ProfileActivity.Z6;
+                profileActivity.J3();
+                break;
+            case 21:
+                hx8 hx8Var = (hx8) obj;
+                float[] fArr = hx8Var.n;
+                float animatedFraction = valueAnimator.getAnimatedFraction();
+                hx8Var.G = animatedFraction;
+                hx8Var.e(true, ol.T1(animatedFraction, fArr));
+                break;
+            case 22:
+                ix8 ix8Var = (ix8) obj;
+                float T1 = ol.T1(valueAnimator.getAnimatedFraction(), ix8Var.e);
+                ProfileActivity profileActivity2 = ix8Var.n;
+                ira iraVar = profileActivity2.U0;
+                if (iraVar != null && !profileActivity2.q2) {
+                    float f2 = 1.0f - T1;
+                    iraVar.setScaleX(f2);
+                    profileActivity2.U0.setScaleY(f2);
+                    profileActivity2.U0.setAlpha(f2);
+                }
+                ix8Var.setScaleX(T1);
+                ix8Var.setScaleY(T1);
+                ix8Var.setAlpha(T1);
+                break;
+            case 23:
+                jy8 jy8Var = (jy8) obj;
+                jy8Var.I.E = ol.S1(jy8Var.K, 0.0f, valueAnimator.getAnimatedFraction());
+                break;
+            case 24:
+                q09 q09Var = (q09) obj;
+                q09Var.n = ((Float) valueAnimator.getAnimatedValue()).floatValue();
+                q09Var.b();
+                break;
+            case 25:
+                ProfileStoriesView profileStoriesView = (ProfileStoriesView) obj;
+                int i = ProfileStoriesView.t0;
+                rv8 rv8Var = profileStoriesView.h;
+                float floatValue4 = ((Float) valueAnimator.getAnimatedValue()).floatValue();
+                profileStoriesView.H = floatValue4;
+                rv8Var.S = floatValue4;
+                rv8Var.invalidate();
+                profileStoriesView.invalidate();
+                break;
+            case 26:
+                z29 z29Var = (z29) obj;
+                z29Var.E = ol.T1(valueAnimator.getAnimatedFraction(), z29Var.F);
+                z29Var.h.setTextColor(lo2.f(z29Var.E, xtb.w0(null, xtb.z6, false), xtb.w0(null, xtb.q6, false)));
+                break;
+            case 27:
+                u49 u49Var = (u49) obj;
+                u49Var.T = ((Float) valueAnimator.getAnimatedValue()).floatValue();
+                u49Var.invalidate();
+                break;
+            case 28:
+                ((c59) obj).d.setReveal(((Float) valueAnimator.getAnimatedValue()).floatValue());
+                break;
+            default:
+                n89 n89Var = (n89) obj;
+                n89Var.G = ((Float) valueAnimator.getAnimatedValue()).floatValue();
+                n89Var.invalidate();
+                break;
         }
     }
 }

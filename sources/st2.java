@@ -1,107 +1,80 @@
 // default package
 
-/* compiled from: r8-map-id-f62e236920763c998eb624a0ee24bec0d616b5d14d253ce5ce80e1d3a8d76c43 */
-/* loaded from: classes.dex */
-public final class st2 extends l11 {
-    public final j11 G;
+import android.content.SharedPreferences;
+import org.telegram.tgnet.TLRPC;
 
-    public st2(int i, j11 j11Var) {
-        super(i);
-        this.G = j11Var;
-        if (j11Var != j11.a) {
-            if (i >= 1) {
-                return;
-            }
-            wka.h(nf4.o(i, "Buffered channel capacity must be at least 1, but ", " was specified"));
-            throw null;
-        }
-        throw new IllegalArgumentException(("This implementation does not support suspension for senders, use " + md9.a(l11.class).b() + " instead").toString());
+/* compiled from: r8-map-id-a1fbd2bd6d1f506293aad2a8b3024b9d8b92e90e827b38a0958e3a1a37fff2c9 */
+/* loaded from: classes3.dex */
+public final class st2 extends tt2 {
+    public final double d;
+    public final double e;
+    public final double f;
+    public final double g;
+    public final int h;
+    public volatile double i;
+
+    public st2(String str, double d, double d2, double d3, double d4, int i) {
+        super(str);
+        this.d = d;
+        this.e = d2;
+        this.f = d3;
+        this.g = d4;
+        this.h = i;
+        this.i = d;
     }
 
-    /* JADX WARN: Code restructure failed: missing block: B:53:0x00b2, code lost:
-    
-        return r8;
-     */
-    /*
-        Code decompiled incorrectly, please refer to instructions dump.
-    */
-    public final Object G(Object obj, boolean z) {
-        j11 j11Var = this.G;
-        j11 j11Var2 = j11.c;
-        lec lecVar = lec.a;
-        if (j11Var == j11Var2) {
-            Object d = super.d(obj);
-            return (!(d instanceof ck1) || (d instanceof bk1)) ? d : lecVar;
+    @Override // tt2
+    public final boolean b(SharedPreferences.Editor editor, TLRPC.JSONValue jSONValue) {
+        if (!(jSONValue instanceof TLRPC.TL_jsonNumber)) {
+            return false;
         }
-        Object obj2 = n11.d;
-        ek1 ek1Var = (ek1) dx.a.getObjectVolatile(this, l11.E);
-        while (true) {
-            long andIncrement = l11.b.getAndIncrement(this);
-            long j = 1152921504606846975L & andIncrement;
-            boolean r = r(andIncrement, false);
-            int i = n11.b;
-            long j2 = i;
-            long j3 = j / j2;
-            int i2 = (int) (j % j2);
-            if (ek1Var.d != j3) {
-                ek1 i3 = i(j3, ek1Var);
-                if (i3 != null) {
-                    ek1Var = i3;
-                } else if (r) {
-                    return new bk1(n());
-                }
+        double d = ((TLRPC.TL_jsonNumber) jSONValue).value;
+        if (Double.isNaN(d) || Double.isInfinite(d)) {
+            return false;
+        }
+        double max = Math.max(this.e, Math.min(this.f, d));
+        if (max == this.i || Math.abs(max - this.i) < this.g) {
+            return false;
+        }
+        this.i = max;
+        editor.putLong(e(), Double.doubleToRawLongBits(max));
+        return true;
+    }
+
+    @Override // tt2
+    public final boolean c(SharedPreferences.Editor editor) {
+        if (this.h != 2) {
+            return false;
+        }
+        double d = this.i;
+        double d2 = this.d;
+        if (d == d2) {
+            return false;
+        }
+        this.i = d2;
+        editor.remove(e());
+        return true;
+    }
+
+    @Override // tt2
+    public final void d(SharedPreferences sharedPreferences) {
+        if (!sharedPreferences.contains(e())) {
+            this.i = this.d;
+            return;
+        }
+        try {
+            try {
+                this.i = Math.max(this.e, Math.min(this.f, Double.longBitsToDouble(sharedPreferences.getLong(e(), 0L))));
+            } catch (ClassCastException e) {
+                ve4.g(e, true);
+                this.i = this.d;
             }
-            int D = D(ek1Var, i2, obj, j, obj2, r);
-            if (D == 0) {
-                ek1Var.b();
-                return lecVar;
-            }
-            if (D == 1) {
-                break;
-            }
-            if (D != 2) {
-                if (D == 3) {
-                    rmb.g("unexpected");
-                    return null;
-                }
-                if (D == 4) {
-                    if (j < m()) {
-                        ek1Var.b();
-                    }
-                    return new bk1(n());
-                }
-                if (D == 5) {
-                    ek1Var.b();
-                }
-            } else {
-                if (r) {
-                    ek1Var.i();
-                    return new bk1(n());
-                }
-                wtc wtcVar = obj2 instanceof wtc ? (wtc) obj2 : null;
-                if (wtcVar != null) {
-                    wtcVar.a(ek1Var, i2 + i);
-                }
-                f((ek1Var.d * j2) + i2);
-            }
+        } catch (ClassCastException unused) {
+            this.i = Math.max(this.e, Math.min(this.f, sharedPreferences.getFloat(e(), (float) this.d)));
         }
     }
 
-    @Override // l11, k9a
-    public final Object a(dy2 dy2Var, Object obj) {
-        if (G(obj, true) instanceof bk1) {
-            throw n();
-        }
-        return lec.a;
-    }
-
-    @Override // l11, k9a
-    public final Object d(Object obj) {
-        return G(obj, false);
-    }
-
-    @Override // l11
-    public final boolean u() {
-        return this.G == j11.b;
+    public final String toString() {
+        return this.a + "=" + this.i;
     }
 }

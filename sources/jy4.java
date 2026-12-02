@@ -1,32 +1,39 @@
 // default package
 
-import android.view.View;
+import java.util.Collection;
+import java.util.Iterator;
+import java.util.List;
 
-/* compiled from: r8-map-id-f62e236920763c998eb624a0ee24bec0d616b5d14d253ce5ce80e1d3a8d76c43 */
-/* loaded from: classes2.dex */
-public final /* synthetic */ class jy4 implements View.OnClickListener {
-    public final /* synthetic */ byte a;
-    public final /* synthetic */ ny4 b;
-    public final /* synthetic */ Runnable c;
+/* compiled from: r8-map-id-a1fbd2bd6d1f506293aad2a8b3024b9d8b92e90e827b38a0958e3a1a37fff2c9 */
+/* loaded from: classes.dex */
+public final class jy4 {
+    public final List a;
+    public final boolean b;
 
-    public /* synthetic */ jy4(ny4 ny4Var, Runnable runnable, byte b) {
-        this.a = b;
-        this.b = ny4Var;
-        this.c = runnable;
-    }
-
-    @Override // android.view.View.OnClickListener
-    public final void onClick(View view) {
-        byte b = this.a;
-        Runnable runnable = this.c;
-        ny4 ny4Var = this.b;
-        switch (b) {
-            case 0:
-                ny4Var.c(runnable);
-                break;
-            default:
-                ny4Var.c(runnable);
-                break;
+    public jy4(List list, boolean z) {
+        this.a = list;
+        this.b = z;
+        if (list.isEmpty()) {
+            of6.i("credentialOptions should not be empty");
+            throw null;
+        }
+        if (list.size() > 1) {
+            List list2 = list;
+            int i = 0;
+            if (!(list2 instanceof Collection) || !list2.isEmpty()) {
+                Iterator it = list2.iterator();
+                while (it.hasNext()) {
+                    if ((((h43) it.next()) instanceof ly4) && (i = i + 1) < 0) {
+                        throw new ArithmeticException("Count overflow has happened.");
+                    }
+                }
+            }
+            if (i > 0 && i != this.a.size()) {
+                of6.i("Digital Credential Option cannot be used with other credential option.");
+                throw null;
+            }
+            for (h43 h43Var : this.a) {
+            }
         }
     }
 }

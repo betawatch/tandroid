@@ -1,84 +1,45 @@
 // default package
 
-import android.text.Layout;
-import android.text.SpannableStringBuilder;
-import android.text.StaticLayout;
-import android.text.TextPaint;
+import android.util.Pair;
 import java.util.ArrayList;
-import org.telegram.messenger.ImageReceiver;
-import org.telegram.tgnet.ConnectionsManager;
-import org.telegram.tgnet.tl.TL_stories;
+import java.util.List;
 
-/* compiled from: r8-map-id-f62e236920763c998eb624a0ee24bec0d616b5d14d253ce5ce80e1d3a8d76c43 */
-/* loaded from: classes3.dex */
-public final class c8a {
-    public final ImageReceiver a;
-    public int b;
-    public StaticLayout c;
-    public final TextPaint d;
-    public b9a e;
-    public final /* synthetic */ d8a f;
+/* compiled from: r8-map-id-a1fbd2bd6d1f506293aad2a8b3024b9d8b92e90e827b38a0958e3a1a37fff2c9 */
+/* loaded from: classes2.dex */
+public final /* synthetic */ class c8a implements qic {
+    public final /* synthetic */ byte a;
+    public final /* synthetic */ e8a b;
+    public final /* synthetic */ boolean c;
 
-    public c8a(d8a d8aVar) {
-        this.f = d8aVar;
-        ImageReceiver imageReceiver = new ImageReceiver(d8aVar);
-        this.a = imageReceiver;
-        TextPaint textPaint = new TextPaint(1);
-        this.d = textPaint;
-        imageReceiver.A1 = true;
-        imageReceiver.q0(gl.M(6.0f));
-        textPaint.setColor(-1);
-        textPaint.setTextSize(gl.M(13.0f));
+    public /* synthetic */ c8a(e8a e8aVar, boolean z, byte b) {
+        this.a = b;
+        this.b = e8aVar;
+        this.c = z;
     }
 
-    public final void a(int i) {
-        d8a d8aVar = this.f;
-        ArrayList arrayList = d8aVar.F;
-        if (i < 0 || i >= arrayList.size()) {
-            return;
-        }
-        this.e = (b9a) arrayList.get(i);
-        boolean z = d8aVar.w;
-        ImageReceiver imageReceiver = this.a;
-        if (z) {
-            imageReceiver.I();
-        }
-        b9a b9aVar = this.e;
-        TL_stories.StoryItem storyItem = b9aVar.a;
-        if (storyItem != null) {
-            vbb.x(imageReceiver, storyItem);
-        } else {
-            dbb dbbVar = b9aVar.b;
-            d45[] d45VarArr = vbb.a;
-            if (dbbVar.c.K) {
-                imageReceiver.Z(iq5.g(dbbVar.f), "320_180", null, null, null, 0L, null, null, 0);
-            } else {
-                imageReceiver.Z(iq5.g(dbbVar.e), "320_180", null, null, null, 0L, null, null, 0);
-            }
-        }
-        b();
-    }
-
-    public final void b() {
-        SpannableStringBuilder spannableStringBuilder = new SpannableStringBuilder();
-        TL_stories.StoryItem storyItem = this.e.a;
-        if (storyItem != null) {
-            d8a.a(spannableStringBuilder, storyItem.views, false);
-        }
-        if (spannableStringBuilder.length() == 0) {
-            this.c = null;
-            return;
-        }
-        d8a d8aVar = this.f;
-        int i = (int) (d8aVar.K + 1.0f);
-        Layout.Alignment alignment = Layout.Alignment.ALIGN_CENTER;
-        TextPaint textPaint = this.d;
-        StaticLayout c = n5b.c(spannableStringBuilder, textPaint, i, alignment, 0.0f, null, ConnectionsManager.DEFAULT_DATACENTER_ID, 1, true);
-        this.c = c;
-        if (c.getLineCount() > 1) {
-            SpannableStringBuilder spannableStringBuilder2 = new SpannableStringBuilder("");
-            d8a.a(spannableStringBuilder2, this.e.a.views, true);
-            this.c = n5b.c(spannableStringBuilder2, textPaint, (int) (d8aVar.K + 1.0f), alignment, 0.0f, null, ConnectionsManager.DEFAULT_DATACENTER_ID, 2, true);
+    @Override // qic
+    public final void a(Object obj) {
+        byte b = this.a;
+        boolean z = this.c;
+        e8a e8aVar = this.b;
+        switch (b) {
+            case 0:
+                List list = (List) obj;
+                ArrayList arrayList = e8aVar.X1;
+                if (z) {
+                    e8aVar.Y1.addAll(list);
+                }
+                if (e8aVar.i2 == 1) {
+                    arrayList.clear();
+                    arrayList.addAll(list);
+                    e8aVar.d1(true, true);
+                    e8aVar.Z0(true);
+                    break;
+                }
+                break;
+            default:
+                e8aVar.U0(z, (Pair) obj);
+                break;
         }
     }
 }

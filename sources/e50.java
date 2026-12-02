@@ -1,9 +1,22 @@
 // default package
 
-/* compiled from: r8-map-id-f62e236920763c998eb624a0ee24bec0d616b5d14d253ce5ce80e1d3a8d76c43 */
-/* loaded from: classes.dex */
-public abstract class e50 {
-    public abstract void a(int i, CharSequence charSequence);
+import android.os.Handler;
+import java.util.concurrent.Executor;
 
-    public abstract void b(rj0 rj0Var);
+/* compiled from: r8-map-id-a1fbd2bd6d1f506293aad2a8b3024b9d8b92e90e827b38a0958e3a1a37fff2c9 */
+/* loaded from: classes.dex */
+public final /* synthetic */ class e50 implements Executor {
+    public final /* synthetic */ byte a;
+    public final /* synthetic */ Handler b;
+
+    public /* synthetic */ e50(Handler handler, byte b) {
+        this.a = b;
+        this.b = handler;
+    }
+
+    @Override // java.util.concurrent.Executor
+    public final void execute(Runnable runnable) {
+        byte b = this.a;
+        this.b.post(runnable);
+    }
 }

@@ -1,22 +1,51 @@
 // default package
 
-/* compiled from: r8-map-id-f62e236920763c998eb624a0ee24bec0d616b5d14d253ce5ce80e1d3a8d76c43 */
-/* loaded from: classes.dex */
-public final class efc extends q28 {
-    public final or5 c;
+import android.text.TextUtils;
+import org.json.JSONObject;
+import org.scilab.forge.jlatexmath.TeXSymbolParser;
 
-    public efc(String str, de9 de9Var) {
-        super(str, null, false, 1);
-        this.c = or5.q(de9Var);
+/* compiled from: r8-map-id-a1fbd2bd6d1f506293aad2a8b3024b9d8b92e90e827b38a0958e3a1a37fff2c9 */
+/* loaded from: classes.dex */
+public final class efc {
+    public final String a;
+    public final String b;
+    public final String c;
+    public final int d;
+
+    public efc(String str) {
+        this.a = str;
+        JSONObject jSONObject = new JSONObject(str);
+        this.b = jSONObject.optString("productId");
+        String optString = jSONObject.optString(TeXSymbolParser.TYPE_ATTR);
+        this.c = optString;
+        this.d = jSONObject.has("statusCode") ? jSONObject.optInt("statusCode") : 0;
+        if (TextUtils.isEmpty(optString)) {
+            of6.i("Product type cannot be empty.");
+            throw null;
+        }
+        jSONObject.optString("serializedDocid");
     }
 
-    @Override // q28, java.lang.Throwable
-    public final String getMessage() {
-        String message = super.getMessage();
-        or5 or5Var = this.c;
-        if (or5Var.isEmpty()) {
-            return message;
+    public final boolean equals(Object obj) {
+        if (this == obj) {
+            return true;
         }
-        return message + "\nsniff failures: " + or5Var;
+        if (obj instanceof efc) {
+            return TextUtils.equals(this.a, ((efc) obj).a);
+        }
+        return false;
+    }
+
+    public final int hashCode() {
+        return this.a.hashCode();
+    }
+
+    public final String toString() {
+        StringBuilder sb = new StringBuilder("UnfetchedProduct{productId='");
+        sb.append(this.b);
+        sb.append("', productType='");
+        sb.append(this.c);
+        sb.append("', statusCode=");
+        return dn9.l(sb, this.d, "}");
     }
 }

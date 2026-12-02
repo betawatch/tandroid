@@ -1,20 +1,40 @@
 // default package
 
-import android.os.CancellationSignal;
-import android.util.Log;
+import android.os.Bundle;
+import android.os.ResultReceiver;
+import org.telegram.tgnet.ConnectionsManager;
 
-/* compiled from: r8-map-id-f62e236920763c998eb624a0ee24bec0d616b5d14d253ce5ce80e1d3a8d76c43 */
+/* compiled from: r8-map-id-a1fbd2bd6d1f506293aad2a8b3024b9d8b92e90e827b38a0958e3a1a37fff2c9 */
 /* loaded from: classes.dex */
 public final class j43 {
-    public static boolean a(CancellationSignal cancellationSignal) {
-        if (cancellationSignal == null) {
-            Log.i("PlayServicesImpl", "No cancellationSignal found");
-            return false;
+    public static s23 a(String str, String str2) {
+        return pv5.a(str, "CREATE_CANCELED") ? new q23(str2) : pv5.a(str, "CREATE_INTERRUPTED") ? new u23(str2) : new r23(str2, (byte) 2);
+    }
+
+    public static hy4 b(String str, String str2) {
+        if (str != null) {
+            int hashCode = str.hashCode();
+            if (hashCode != -1567968963) {
+                if (hashCode != -154594663) {
+                    if (hashCode == 1996705159 && str.equals("GET_NO_CREDENTIALS")) {
+                        return new jr7(str2);
+                    }
+                } else if (str.equals("GET_INTERRUPTED")) {
+                    return new iy4(str2);
+                }
+            } else if (str.equals("GET_CANCELED_TAG")) {
+                return new ey4(str2);
+            }
         }
-        if (!cancellationSignal.isCanceled()) {
-            return false;
-        }
-        Log.i("PlayServicesImpl", "the flow has been canceled");
-        return true;
+        return new gy4(str2, (byte) 2);
+    }
+
+    public static void c(ResultReceiver resultReceiver, String str, String str2) {
+        resultReceiver.getClass();
+        Bundle bundle = new Bundle();
+        bundle.putBoolean("FAILURE_RESPONSE", true);
+        bundle.putString("EXCEPTION_TYPE", str);
+        bundle.putString("EXCEPTION_MESSAGE", str2);
+        resultReceiver.send(ConnectionsManager.DEFAULT_DATACENTER_ID, bundle);
     }
 }

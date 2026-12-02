@@ -1,71 +1,68 @@
 // default package
 
+import android.graphics.Bitmap;
+import android.graphics.BitmapShader;
+import android.graphics.Matrix;
+import android.graphics.Shader;
 import android.os.Build;
-import android.view.KeyEvent;
-import android.view.View;
-import android.view.WindowInsets;
+import java.lang.ref.WeakReference;
 
-/* compiled from: r8-map-id-f62e236920763c998eb624a0ee24bec0d616b5d14d253ce5ce80e1d3a8d76c43 */
-/* loaded from: classes2.dex */
-public final /* synthetic */ class dia implements f15, vv7, k8, g15 {
-    public final /* synthetic */ byte a;
-    public final /* synthetic */ jja b;
+/* compiled from: r8-map-id-a1fbd2bd6d1f506293aad2a8b3024b9d8b92e90e827b38a0958e3a1a37fff2c9 */
+/* loaded from: classes3.dex */
+public final class dia {
+    public static final Matrix e = new Matrix();
+    public static final float[] f = new float[4];
+    public final Shader.TileMode a;
+    public WeakReference b;
+    public boolean c;
+    public BitmapShader d;
 
-    public /* synthetic */ dia(jja jjaVar, byte b) {
-        this.a = b;
-        this.b = jjaVar;
+    public dia(Shader.TileMode tileMode) {
+        this.a = tileMode;
     }
 
-    @Override // g15
-    public final int g() {
-        return etb.v0(etb.d6, this.b.H0);
+    public static boolean a(float f2) {
+        return Math.abs(f2 - 1.0f) <= 1.0E-4f;
     }
 
-    @Override // k8
-    public final void m(KeyEvent keyEvent) {
-        m8 m8Var;
-        m8 m8Var2;
-        byte b = this.a;
-        jja jjaVar = this.b;
-        switch (b) {
-            case 2:
-                if (keyEvent.getKeyCode() == 4 && keyEvent.getRepeatCount() == 0 && (m8Var = jjaVar.A2) != null && m8Var.isShowing()) {
-                    jjaVar.A2.d(true);
-                    break;
-                }
-                break;
-            default:
-                if (keyEvent.getKeyCode() == 4 && keyEvent.getRepeatCount() == 0 && (m8Var2 = jjaVar.A2) != null && m8Var2.isShowing()) {
-                    jjaVar.A2.d(true);
-                    break;
-                }
-                break;
+    public static void d(Matrix matrix, float[] fArr) {
+        Matrix matrix2 = e;
+        matrix.invert(matrix2);
+        float[] fArr2 = f;
+        fArr2[0] = 0.0f;
+        fArr2[1] = 0.0f;
+        fArr2[2] = 1.0f;
+        fArr2[3] = 1.0f;
+        matrix2.mapPoints(fArr2);
+        fArr[0] = fArr2[2] - fArr2[0];
+        fArr[1] = fArr2[3] - fArr2[1];
+        fArr[2] = fArr2[0];
+        fArr[3] = fArr2[1];
+    }
+
+    public final void b(boolean z) {
+        if (this.c != z) {
+            this.c = z;
+            BitmapShader bitmapShader = this.d;
+            if (bitmapShader == null || Build.VERSION.SDK_INT < 33) {
+                return;
+            }
+            bitmapShader.setFilterMode(z ? 1 : 2);
         }
     }
 
-    @Override // f15
-    public final void o(int i) {
-        jja jjaVar = this.b;
-        as3 as3Var = jjaVar.F2;
-        if (Build.VERSION.SDK_INT < 31 || as3Var == null) {
-            return;
+    public final boolean c(Bitmap bitmap) {
+        WeakReference weakReference;
+        if (this.d != null && (weakReference = this.b) != null && weakReference.get() == bitmap) {
+            return false;
         }
-        if (bzd.a(i, 4)) {
-            as3Var.h(jjaVar.V0.e());
+        this.b = new WeakReference(bitmap);
+        Shader.TileMode tileMode = this.a;
+        BitmapShader bitmapShader = new BitmapShader(bitmap, tileMode, tileMode);
+        this.d = bitmapShader;
+        if (Build.VERSION.SDK_INT >= 33) {
+            bitmapShader.setFilterMode(this.c ? 1 : 2);
         }
-        as3Var.e(jjaVar.K2, jjaVar.b.getWidth(), jjaVar.b.getHeight());
-    }
-
-    @Override // vv7
-    public final f8d q0(View view, f8d f8dVar) {
-        WindowInsets g = f8dVar.g();
-        jja jjaVar = this.b;
-        jjaVar.m0(g);
-        kt5 f = f8dVar.a.f(519);
-        if (!jjaVar.x2.equals(f)) {
-            jjaVar.x2 = f;
-            jjaVar.c.requestLayout();
-        }
-        return f8d.b;
+        return true;
     }
 }

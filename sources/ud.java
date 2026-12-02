@@ -1,55 +1,13 @@
 // default package
 
-import android.app.Activity;
 import android.content.Context;
+import org.telegram.ui.ActionBar.AlertDialog$Builder;
 
-/* compiled from: r8-map-id-f62e236920763c998eb624a0ee24bec0d616b5d14d253ce5ce80e1d3a8d76c43 */
+/* compiled from: r8-map-id-a1fbd2bd6d1f506293aad2a8b3024b9d8b92e90e827b38a0958e3a1a37fff2c9 */
 /* loaded from: classes2.dex */
-public final /* synthetic */ class ud implements Runnable {
-    public final /* synthetic */ byte a;
-    public final /* synthetic */ hd b;
-    public final /* synthetic */ Context c;
-
-    public /* synthetic */ ud(hd hdVar, Context context) {
-        this.a = (byte) 2;
-        this.c = context;
-        this.b = hdVar;
-    }
-
-    @Override // java.lang.Runnable
-    public final void run() {
-        byte b = this.a;
-        hd hdVar = this.b;
-        Context context = this.c;
-        switch (b) {
-            case 0:
-                if (hdVar != null) {
-                    hdVar.dismiss();
-                }
-                y01.u(context, ue6.M0(2131752868, null));
-                break;
-            case 1:
-                if (hdVar != null) {
-                    hdVar.dismiss();
-                }
-                y01.u(context, ue6.M0(2131752868, null));
-                break;
-            default:
-                if (!((Activity) context).isFinishing()) {
-                    try {
-                        hdVar.dismiss();
-                        break;
-                    } catch (Exception e) {
-                        zd4.g(e, true);
-                    }
-                }
-                break;
-        }
-    }
-
-    public /* synthetic */ ud(hd hdVar, Context context, byte b) {
-        this.a = b;
-        this.b = hdVar;
-        this.c = context;
+public final class ud extends AlertDialog$Builder {
+    @Override // org.telegram.ui.ActionBar.AlertDialog$Builder
+    public final pd a(int i, stb stbVar, Context context) {
+        return new vd(i, stbVar, context);
     }
 }

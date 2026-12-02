@@ -1,27 +1,22 @@
 // default package
 
-/* compiled from: r8-map-id-f62e236920763c998eb624a0ee24bec0d616b5d14d253ce5ce80e1d3a8d76c43 */
+/* compiled from: r8-map-id-a1fbd2bd6d1f506293aad2a8b3024b9d8b92e90e827b38a0958e3a1a37fff2c9 */
 /* loaded from: classes2.dex */
-public final /* synthetic */ class gz implements Runnable {
-    public final /* synthetic */ byte a;
-    public final /* synthetic */ qz b;
+public final /* synthetic */ class gz implements ta4, xz2 {
+    public final /* synthetic */ sz a;
 
-    public /* synthetic */ gz(qz qzVar, byte b) {
-        this.a = b;
-        this.b = qzVar;
+    @Override // ta4
+    public final void D(int i, float f, float f2, ua4 ua4Var) {
+        this.a.Z0();
     }
 
-    @Override // java.lang.Runnable
-    public final void run() {
-        byte b = this.a;
-        qz qzVar = this.b;
-        switch (b) {
-            case 0:
-                qzVar.onBackPressed();
-                break;
-            default:
-                qzVar.V0();
-                break;
-        }
+    @Override // xz2
+    public final void k(long j) {
+        sz szVar = this.a;
+        szVar.a1(j, szVar.n2);
+    }
+
+    @Override // ta4
+    public final void G(float f, int i) {
     }
 }

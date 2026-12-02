@@ -1,62 +1,27 @@
 // default package
 
-/* compiled from: r8-map-id-f62e236920763c998eb624a0ee24bec0d616b5d14d253ce5ce80e1d3a8d76c43 */
+import android.app.Activity;
+import android.content.Context;
+import org.telegram.messenger.a;
+import org.telegram.ui.ActionBar.e;
+import org.telegram.ui.LaunchActivity;
+
+/* compiled from: r8-map-id-a1fbd2bd6d1f506293aad2a8b3024b9d8b92e90e827b38a0958e3a1a37fff2c9 */
 /* loaded from: classes2.dex */
-public final class xha extends zha {
-    public final /* synthetic */ byte f;
-    public final /* synthetic */ wha g;
-    public final /* synthetic */ aia h;
-
-    public /* synthetic */ xha(aia aiaVar, wha whaVar, byte b) {
-        this.f = b;
-        this.h = aiaVar;
-        this.g = whaVar;
+public final class xha extends e {
+    @Override // org.telegram.ui.ActionBar.e
+    public final Context getContext() {
+        return ol.X(LaunchActivity.H1);
     }
 
-    @Override // zha
-    public final void a() {
-        byte b = this.f;
-        aia aiaVar = this.h;
-        switch (b) {
-            case 0:
-                rha rhaVar = aiaVar.h;
-                float f = rhaVar.i;
-                float f2 = rhaVar.j;
-                this.d = f;
-                this.e = f2;
-                break;
-            default:
-                rha rhaVar2 = aiaVar.h;
-                float f3 = rhaVar2.d;
-                float f4 = rhaVar2.e;
-                this.d = f3;
-                this.e = f4;
-                break;
-        }
+    @Override // org.telegram.ui.ActionBar.e
+    public final int getCurrentAccount() {
+        return this.currentAccount;
     }
 
-    @Override // zha
-    public final void b(float f, float f2) {
-        byte b = this.f;
-        wha whaVar = this.g;
-        aia aiaVar = this.h;
-        switch (b) {
-            case 0:
-                rha rhaVar = aiaVar.h;
-                rhaVar.i = f;
-                rhaVar.j = f2;
-                this.d = f;
-                this.e = f2;
-                whaVar.a();
-                break;
-            default:
-                rha rhaVar2 = aiaVar.h;
-                rhaVar2.d = f;
-                rhaVar2.e = f2;
-                this.d = f;
-                this.e = f2;
-                whaVar.a();
-                break;
-        }
+    @Override // org.telegram.ui.ActionBar.e, tu5
+    public final Activity getParentActivity() {
+        Activity X = ol.X(a.b);
+        return X == null ? LaunchActivity.H1 : X;
     }
 }

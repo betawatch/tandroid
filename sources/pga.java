@@ -1,56 +1,80 @@
 // default package
 
-import android.content.Context;
-import android.text.TextUtils;
-import android.view.View;
+import java.util.AbstractSet;
+import java.util.Collection;
+import java.util.Collections;
+import java.util.Iterator;
 
-/* compiled from: r8-map-id-f62e236920763c998eb624a0ee24bec0d616b5d14d253ce5ce80e1d3a8d76c43 */
-/* loaded from: classes2.dex */
-public final class pga extends gdc {
-    static {
-        gdc.h(new pga());
+/* compiled from: r8-map-id-a1fbd2bd6d1f506293aad2a8b3024b9d8b92e90e827b38a0958e3a1a37fff2c9 */
+/* loaded from: classes.dex */
+public final class pga extends AbstractSet {
+    public final /* synthetic */ vs5 a;
+    public final /* synthetic */ vs5 b;
+
+    public pga(vs5 vs5Var, vs5 vs5Var2) {
+        this.a = vs5Var;
+        this.b = vs5Var2;
     }
 
-    public static hdc i(String str, CharSequence charSequence, String str2, View.OnClickListener onClickListener, CharSequence charSequence2, View.OnClickListener onClickListener2) {
-        hdc L = hdc.L(pga.class);
-        L.m = str;
-        L.n = charSequence;
-        L.o = str2;
-        L.E = onClickListener;
-        L.p = charSequence2;
-        L.F = onClickListener2;
-        return L;
+    @Override // java.util.AbstractCollection, java.util.Collection, java.util.Set
+    public final boolean add(Object obj) {
+        throw new UnsupportedOperationException();
     }
 
-    @Override // gdc
-    public final void b(View view, hdc hdcVar, boolean z, qec qecVar, vec vecVar) {
-        qga qgaVar = (qga) view;
-        CharSequence charSequence = hdcVar.m;
-        CharSequence charSequence2 = hdcVar.n;
-        CharSequence charSequence3 = hdcVar.o;
-        View.OnClickListener onClickListener = hdcVar.E;
-        CharSequence charSequence4 = hdcVar.p;
-        View.OnClickListener onClickListener2 = hdcVar.F;
-        o51 o51Var = qgaVar.e;
-        t96 t96Var = qgaVar.b;
-        t96Var.setText(yw3.m(charSequence, t96Var.getPaint().getFontMetricsInt(), false, null, 0));
-        t96 t96Var2 = qgaVar.c;
-        t96Var2.setText(yw3.m(charSequence2, t96Var2.getPaint().getFontMetricsInt(), false, null, 0));
-        o51 o51Var2 = qgaVar.d;
-        o51Var2.setVisibility(TextUtils.isEmpty(charSequence3) ? 8 : 0);
-        o51Var2.setText(charSequence3);
-        o51Var2.setOnClickListener(onClickListener);
-        o51Var.setText(charSequence4);
-        o51Var.setOnClickListener(onClickListener2);
+    @Override // java.util.AbstractCollection, java.util.Collection, java.util.Set
+    public final boolean addAll(Collection collection) {
+        throw new UnsupportedOperationException();
     }
 
-    @Override // gdc
-    public final View d(Context context, ub9 ub9Var, int i, atb atbVar) {
-        return new qga(context, atbVar);
+    @Override // java.util.AbstractCollection, java.util.Collection, java.util.Set
+    public final void clear() {
+        throw new UnsupportedOperationException();
     }
 
-    @Override // gdc
-    public final boolean f() {
-        return false;
+    @Override // java.util.AbstractCollection, java.util.Collection, java.util.Set
+    public final boolean contains(Object obj) {
+        return this.a.contains(obj) && this.b.contains(obj);
+    }
+
+    @Override // java.util.AbstractCollection, java.util.Collection, java.util.Set
+    public final boolean containsAll(Collection collection) {
+        return this.a.containsAll(collection) && this.b.containsAll(collection);
+    }
+
+    @Override // java.util.AbstractCollection, java.util.Collection, java.util.Set
+    public final boolean isEmpty() {
+        return Collections.disjoint(this.b, this.a);
+    }
+
+    @Override // java.util.AbstractCollection, java.util.Collection, java.lang.Iterable, java.util.Set
+    public final Iterator iterator() {
+        return new jy5(this);
+    }
+
+    @Override // java.util.AbstractCollection, java.util.Collection, java.util.Set
+    public final boolean remove(Object obj) {
+        throw new UnsupportedOperationException();
+    }
+
+    @Override // java.util.AbstractSet, java.util.AbstractCollection, java.util.Collection, java.util.Set
+    public final boolean removeAll(Collection collection) {
+        throw new UnsupportedOperationException();
+    }
+
+    @Override // java.util.AbstractCollection, java.util.Collection, java.util.Set
+    public final boolean retainAll(Collection collection) {
+        throw new UnsupportedOperationException();
+    }
+
+    @Override // java.util.AbstractCollection, java.util.Collection, java.util.Set
+    public final int size() {
+        Iterator it = this.a.iterator();
+        int i = 0;
+        while (it.hasNext()) {
+            if (this.b.contains(it.next())) {
+                i++;
+            }
+        }
+        return i;
     }
 }

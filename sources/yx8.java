@@ -1,51 +1,53 @@
 // default package
 
-import java.util.ArrayList;
-import org.telegram.tgnet.ConnectionsManager;
-import org.telegram.tgnet.tl.TL_stars;
+import android.graphics.Canvas;
+import android.graphics.RectF;
+import android.os.Build;
 
-/* compiled from: r8-map-id-f62e236920763c998eb624a0ee24bec0d616b5d14d253ce5ce80e1d3a8d76c43 */
+/* compiled from: r8-map-id-a1fbd2bd6d1f506293aad2a8b3024b9d8b92e90e827b38a0958e3a1a37fff2c9 */
 /* loaded from: classes2.dex */
-public final /* synthetic */ class yx8 implements Runnable {
-    public final /* synthetic */ byte a;
-    public final /* synthetic */ cla b;
+public final class yx8 implements w25, f25 {
+    public final im0 a;
 
-    public /* synthetic */ yx8(cla claVar, byte b) {
-        this.a = b;
-        this.b = claVar;
+    public yx8(im0 im0Var) {
+        this.a = im0Var;
     }
 
-    @Override // java.lang.Runnable
-    public final void run() {
-        byte b = this.a;
-        cla claVar = this.b;
-        switch (b) {
-            case 0:
-                z1b z1bVar = claVar.e;
-                z1bVar.getClass();
-                TL_stars.reorderStarGiftCollections reorderstargiftcollections = new TL_stars.reorderStarGiftCollections();
-                int i = z1bVar.a;
-                reorderstargiftcollections.peer = fg7.s1(i).j1(z1bVar.b);
-                ArrayList arrayList = z1bVar.e;
-                int size = arrayList.size();
-                int i2 = 0;
-                while (i2 < size) {
-                    Object obj = arrayList.get(i2);
-                    i2++;
-                    reorderstargiftcollections.order.add(Integer.valueOf(((TL_stars.TL_starGiftCollection) obj).collection_id));
-                }
-                ConnectionsManager.getInstance(i).sendRequest(reorderstargiftcollections, null);
-                z1bVar.j();
-                break;
-            case 1:
-                claVar.setReorderingCollections(true);
-                break;
-            case 2:
-                claVar.a();
-                break;
-            default:
-                claVar.p();
-                break;
-        }
+    @Override // f25
+    public final int a() {
+        return ((f25) b()).a();
+    }
+
+    public final w25 b() {
+        v25 f = e25.f();
+        boolean z = f.a;
+        im0 im0Var = this.a;
+        return !z ? im0Var.c : (!f.b || Build.VERSION.SDK_INT < 33) ? im0Var.b : im0Var.a;
+    }
+
+    @Override // f25
+    public final void d(float f, float f2, int i, Canvas canvas, RectF rectF) {
+        ((f25) b()).d(f, f2, i, canvas, rectF);
+    }
+
+    @Override // w25
+    public final void e(float f, float f2, float f3, float f4, Canvas canvas) {
+        b().e(f, f2, f3, f4, canvas);
+    }
+
+    @Override // f25
+    public final int f() {
+        return ((f25) b()).f();
+    }
+
+    @Override // f25
+    public final int g() {
+        return ((f25) b()).g();
+    }
+
+    @Override // f25
+    public final boolean h() {
+        w25 b = b();
+        return (b instanceof f25) && ((f25) b).h();
     }
 }

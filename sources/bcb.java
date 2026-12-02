@@ -1,43 +1,157 @@
 // default package
 
-import android.animation.ValueAnimator;
+import android.content.Context;
+import android.graphics.Canvas;
+import android.graphics.drawable.Drawable;
+import android.view.View;
+import org.telegram.messenger.ImageReceiver;
+import org.telegram.tgnet.TLRPC;
 
-/* compiled from: r8-map-id-f62e236920763c998eb624a0ee24bec0d616b5d14d253ce5ce80e1d3a8d76c43 */
+/* compiled from: r8-map-id-a1fbd2bd6d1f506293aad2a8b3024b9d8b92e90e827b38a0958e3a1a37fff2c9 */
 /* loaded from: classes3.dex */
-public final /* synthetic */ class bcb implements ValueAnimator.AnimatorUpdateListener {
-    public final /* synthetic */ byte a;
-    public final /* synthetic */ icb b;
-    public final /* synthetic */ float c;
-    public final /* synthetic */ float d;
+public final class bcb extends View {
+    public final mb8 a;
+    public boolean b;
+    public final tm c;
+    public final ImageReceiver d;
+    public final ImageReceiver e;
+    public dm f;
+    public boolean h;
+    public boolean n;
+    public boolean r;
+    public boolean s;
 
-    public /* synthetic */ bcb(icb icbVar, float f, float f2, byte b) {
-        this.a = b;
-        this.b = icbVar;
-        this.c = f;
-        this.d = f2;
+    public bcb(Context context, mb8 mb8Var) {
+        super(context);
+        this.c = new tm(this);
+        ImageReceiver imageReceiver = new ImageReceiver(this);
+        this.d = imageReceiver;
+        this.e = new ImageReceiver(this);
+        this.h = true;
+        this.a = mb8Var;
+        imageReceiver.A1 = true;
+        imageReceiver.y = true;
     }
 
-    @Override // android.animation.ValueAnimator.AnimatorUpdateListener
-    public final void onAnimationUpdate(ValueAnimator valueAnimator) {
-        byte b = this.a;
-        float f = this.d;
-        float f2 = this.c;
-        icb icbVar = this.b;
-        switch (b) {
-            case 0:
-                float floatValue = ((Float) valueAnimator.getAnimatedValue()).floatValue();
-                icbVar.setScrollY((int) gl.S1(f2, 0.0f, floatValue));
-                hcb hcbVar = icbVar.b0;
-                hcbVar.x = gl.S1(f, 0.0f, floatValue);
-                hcbVar.invalidate();
-                break;
-            default:
-                float floatValue2 = ((Float) valueAnimator.getAnimatedValue()).floatValue();
-                icbVar.setScrollY((int) gl.S1(f2, Math.min((icbVar.getMeasuredHeight() - icbVar.u0) - gl.M(64.0f), icbVar.r0.getBottom() - icbVar.getMeasuredHeight()), floatValue2));
-                hcb hcbVar2 = icbVar.b0;
-                hcbVar2.x = gl.S1(f, 1.0f, floatValue2);
-                hcbVar2.invalidate();
-                break;
+    @Override // android.view.View
+    public final void onAttachedToWindow() {
+        super.onAttachedToWindow();
+        this.d.I();
+        this.e.I();
+        this.s = true;
+        dm dmVar = this.f;
+        if (dmVar != null) {
+            dmVar.b(this);
         }
+    }
+
+    @Override // android.view.View
+    public final void onDetachedFromWindow() {
+        super.onDetachedFromWindow();
+        this.d.K();
+        this.e.K();
+        this.s = false;
+        dm dmVar = this.f;
+        if (dmVar != null) {
+            dmVar.o(this);
+        }
+    }
+
+    /* JADX WARN: Removed duplicated region for block: B:32:0x00f7  */
+    /* JADX WARN: Removed duplicated region for block: B:34:? A[RETURN, SYNTHETIC] */
+    @Override // android.view.View
+    /*
+        Code decompiled incorrectly, please refer to instructions dump.
+    */
+    public final void onDraw(Canvas canvas) {
+        if (this.n) {
+            float e = this.c.e(false, this.b ? 1.0f : 0.0f);
+            mb8 mb8Var = this.a;
+            if (e < 1.0f) {
+                Drawable drawable = mb8Var.o;
+                Drawable drawable2 = mb8Var.o;
+                drawable.setBounds(getPaddingLeft(), getPaddingTop(), getMeasuredWidth() - getPaddingRight(), getMeasuredHeight() - getPaddingBottom());
+                drawable2.setAlpha(es7.d4);
+                drawable2.draw(canvas);
+            }
+            if (e > 0.0f) {
+                Drawable drawable3 = mb8Var.p;
+                Drawable drawable4 = mb8Var.p;
+                drawable3.setBounds(getPaddingLeft(), getPaddingTop(), getMeasuredWidth() - getPaddingRight(), getMeasuredHeight() - getPaddingBottom());
+                drawable4.setAlpha((int) (e * 255.0f));
+                drawable4.draw(canvas);
+                return;
+            }
+            return;
+        }
+        if (!this.h) {
+            return;
+        }
+        dm dmVar = this.f;
+        ImageReceiver imageReceiver = this.d;
+        ImageReceiver imageReceiver2 = dmVar != null ? dmVar.k : imageReceiver;
+        if (this.r) {
+            ImageReceiver imageReceiver3 = this.e;
+            if (imageReceiver3.n() != null) {
+                int measuredWidth = (getMeasuredWidth() - getPaddingLeft()) - getPaddingRight();
+                float f = measuredWidth / 2.0f;
+                float f2 = measuredWidth << 1;
+                imageReceiver3.i0(getPaddingLeft() - f, getPaddingTop() - f, f2, f2);
+                if (imageReceiver3.y() != null && imageReceiver3.y().v()) {
+                    this.r = false;
+                    imageReceiver.l1 = (byte) 0;
+                }
+                imageReceiver2 = imageReceiver3;
+                if (imageReceiver2 == null) {
+                    imageReceiver2.h(canvas, null);
+                    return;
+                }
+                return;
+            }
+        }
+        if (imageReceiver2 != null) {
+            imageReceiver2.i0(getPaddingLeft(), getPaddingTop(), (getMeasuredWidth() - getPaddingLeft()) - getPaddingRight(), (getMeasuredHeight() - getPaddingTop()) - getPaddingBottom());
+        }
+        if (imageReceiver2 == null) {
+        }
+    }
+
+    public void setAllowDrawReaction(boolean z) {
+        if (this.h == z) {
+            return;
+        }
+        this.h = z;
+        invalidate();
+    }
+
+    public void setReaction(fa9 fa9Var) {
+        String str;
+        String str2;
+        this.n = fa9Var == null || ((str2 = fa9Var.f) != null && str2.equals("❤"));
+        if (fa9Var == null || (str = fa9Var.f) == null || !str.equals("❤")) {
+            this.b = false;
+        } else {
+            this.b = true;
+        }
+        dm dmVar = this.f;
+        if (dmVar != null) {
+            dmVar.o(this);
+        }
+        this.f = null;
+        if (fa9Var != null) {
+            if (fa9Var.g != 0) {
+                dm dmVar2 = new dm(3, ygc.t0, fa9Var.g);
+                this.f = dmVar2;
+                if (this.s) {
+                    dmVar2.b(this);
+                }
+            } else {
+                TLRPC.TL_availableReaction tL_availableReaction = (TLRPC.TL_availableReaction) hw6.d0(ygc.t0).r.get(fa9Var.f);
+                if (tL_availableReaction != null) {
+                    this.d.d0(dr5.b(tL_availableReaction.center_icon), "40_40_lastreactframe", mr3.f(tL_availableReaction.static_icon, xtb.a7, 1.0f, null), "webp", tL_availableReaction, 1);
+                }
+            }
+        }
+        invalidate();
     }
 }

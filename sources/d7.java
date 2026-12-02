@@ -2,21 +2,21 @@
 
 import android.widget.FrameLayout;
 
-/* compiled from: r8-map-id-f62e236920763c998eb624a0ee24bec0d616b5d14d253ce5ce80e1d3a8d76c43 */
+/* compiled from: r8-map-id-a1fbd2bd6d1f506293aad2a8b3024b9d8b92e90e827b38a0958e3a1a37fff2c9 */
 /* loaded from: classes2.dex */
-public final class d7 extends uk2 {
+public final class d7 extends hl2 {
     public final /* synthetic */ byte h;
     public final /* synthetic */ Object i;
 
     /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
-    public d7(k34 k34Var) {
+    public d7(f44 f44Var) {
         super(1.25f);
         this.h = (byte) 2;
-        this.i = k34Var;
-        this.f = gl.M(7.0f);
+        this.i = f44Var;
+        this.f = ol.M(7.0f);
     }
 
-    @Override // uk2
+    @Override // hl2
     public final int a() {
         byte b = this.h;
         Object obj = this.i;
@@ -24,13 +24,13 @@ public final class d7 extends uk2 {
             case 0:
                 return ((r7) obj).c.b.s0;
             case 1:
-                return etb.v0(etb.Bf, (atb) obj);
+                return xtb.v0(xtb.Bf, (stb) obj);
             case 2:
-                return etb.v0(etb.Bf, ((k34) obj).H.a2);
+                return xtb.v0(xtb.Bf, ((f44) obj).H.a2);
             case 3:
-                return etb.v0(etb.Q5, ((x0a) obj).e);
+                return xtb.v0(xtb.Q5, ((n1a) obj).e);
             default:
-                return etb.v0(etb.Bf, ((z4a) obj).G.a1);
+                return xtb.v0(xtb.Bf, ((p5a) obj).G.a1);
         }
     }
 
@@ -40,18 +40,18 @@ public final class d7 extends uk2 {
     }
 
     /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
-    public d7(atb atbVar) {
+    public d7(stb stbVar) {
         super(1.25f);
         this.h = (byte) 1;
-        this.i = atbVar;
-        this.f = gl.M(7.0f);
+        this.i = stbVar;
+        this.f = ol.M(7.0f);
     }
 
     /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
-    public d7(z4a z4aVar) {
+    public d7(p5a p5aVar) {
         super(1.25f);
         this.h = (byte) 4;
-        this.i = z4aVar;
-        this.f = gl.M(7.0f);
+        this.i = p5aVar;
+        this.f = ol.M(7.0f);
     }
 }

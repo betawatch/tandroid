@@ -1,76 +1,209 @@
 // default package
 
-import android.content.Context;
-import android.content.Intent;
-import android.content.pm.PackageInfo;
-import android.content.pm.PackageManager;
-import android.content.pm.ResolveInfo;
-import android.util.Log;
-import java.util.List;
+import java.nio.charset.Charset;
+import java.util.AbstractList;
+import java.util.Arrays;
+import java.util.Collection;
+import java.util.RandomAccess;
+import org.telegram.tgnet.ConnectionsManager;
 
-/* compiled from: r8-map-id-f62e236920763c998eb624a0ee24bec0d616b5d14d253ce5ce80e1d3a8d76c43 */
+/* compiled from: r8-map-id-a1fbd2bd6d1f506293aad2a8b3024b9d8b92e90e827b38a0958e3a1a37fff2c9 */
 /* loaded from: classes.dex */
-public final class hrf {
-    public final Context a;
-    public int b;
-    public byte c = 0;
+public final class hrf extends tof implements RandomAccess, jqf, xrf {
+    public static final hrf d = new hrf(new long[0], 0, false);
+    public long[] b;
+    public int c;
 
-    public hrf(Context context) {
-        this.a = context;
+    public hrf(long[] jArr, int i, boolean z) {
+        super(z);
+        this.b = jArr;
+        this.c = i;
     }
 
-    /* JADX WARN: Code restructure failed: missing block: B:18:0x0049, code lost:
-    
-        if (r0.isEmpty() == false) goto L23;
-     */
-    /*
-        Code decompiled incorrectly, please refer to instructions dump.
-    */
-    public final synchronized int a() {
-        byte b = this.c;
-        if (b != 0) {
-            return b;
+    @Override // java.util.AbstractList, java.util.List
+    public final void add(int i, Object obj) {
+        int i2;
+        long longValue = ((Long) obj).longValue();
+        h();
+        if (i < 0 || i > (i2 = this.c)) {
+            xt3.g(z00.h(i, this.c, "Index:", ", Size:"));
+            return;
         }
-        Context context = this.a;
-        PackageManager packageManager = context.getPackageManager();
-        if (b9d.a(context).a.getPackageManager().checkPermission("com.google.android.c2dm.permission.SEND", "com.google.android.gms") == -1) {
-            Log.e("Metadata", "Google Play services missing or without correct permission.");
-            return 0;
+        int i3 = i + 1;
+        long[] jArr = this.b;
+        if (i2 < jArr.length) {
+            System.arraycopy(jArr, i, jArr, i3, i2 - i);
+        } else {
+            long[] jArr2 = new long[ny6.y(i2, 3, 2, 1)];
+            System.arraycopy(jArr, 0, jArr2, 0, i);
+            System.arraycopy(this.b, i, jArr2, i3, this.c - i);
+            this.b = jArr2;
         }
-        if (!q1f.a()) {
-            Intent intent = new Intent("com.google.android.c2dm.intent.REGISTER");
-            intent.setPackage("com.google.android.gms");
-            List<ResolveInfo> queryIntentServices = packageManager.queryIntentServices(intent, 0);
-            if (queryIntentServices != null) {
-            }
-        }
-        Intent intent2 = new Intent("com.google.iid.TOKEN_REQUEST");
-        intent2.setPackage("com.google.android.gms");
-        List<ResolveInfo> queryBroadcastReceivers = packageManager.queryBroadcastReceivers(intent2, 0);
-        if (queryBroadcastReceivers != null && !queryBroadcastReceivers.isEmpty()) {
-            r2 = 2;
-            this.c = r2;
-            return r2;
-        }
-        Log.w("Metadata", "Failed to resolve IID implementation package, falling back");
-        r2 = true == q1f.a() ? (byte) 2 : (byte) 1;
-        this.c = r2;
-        return r2;
+        this.b[i] = longValue;
+        this.c++;
+        ((AbstractList) this).modCount++;
     }
 
-    public final synchronized int b() {
-        PackageInfo packageInfo;
-        if (this.b == 0) {
-            try {
-                packageInfo = b9d.a(this.a).b(0, "com.google.android.gms");
-            } catch (PackageManager.NameNotFoundException e) {
-                Log.w("Metadata", "Failed to find package ".concat(e.toString()));
-                packageInfo = null;
-            }
-            if (packageInfo != null) {
-                this.b = packageInfo.versionCode;
+    @Override // tof, java.util.AbstractCollection, java.util.Collection, java.util.List
+    public final boolean addAll(Collection collection) {
+        h();
+        Charset charset = mqf.a;
+        collection.getClass();
+        if (!(collection instanceof hrf)) {
+            return super.addAll(collection);
+        }
+        hrf hrfVar = (hrf) collection;
+        int i = hrfVar.c;
+        if (i == 0) {
+            return false;
+        }
+        int i2 = this.c;
+        if (ConnectionsManager.DEFAULT_DATACENTER_ID - i2 < i) {
+            throw new OutOfMemoryError();
+        }
+        int i3 = i2 + i;
+        long[] jArr = this.b;
+        if (i3 > jArr.length) {
+            jArr = Arrays.copyOf(jArr, i3);
+            this.b = jArr;
+        }
+        System.arraycopy(hrfVar.b, 0, jArr, this.c, hrfVar.c);
+        this.c = i3;
+        ((AbstractList) this).modCount++;
+        return true;
+    }
+
+    @Override // java.util.AbstractCollection, java.util.Collection, java.util.List
+    public final boolean contains(Object obj) {
+        return indexOf(obj) != -1;
+    }
+
+    @Override // tof, java.util.AbstractList, java.util.Collection, java.util.List
+    public final boolean equals(Object obj) {
+        if (this == obj) {
+            return true;
+        }
+        if (!(obj instanceof hrf)) {
+            return super.equals(obj);
+        }
+        hrf hrfVar = (hrf) obj;
+        if (this.c != hrfVar.c) {
+            return false;
+        }
+        long[] jArr = hrfVar.b;
+        for (int i = 0; i < this.c; i++) {
+            if (this.b[i] != jArr[i]) {
+                return false;
             }
         }
-        return this.b;
+        return true;
+    }
+
+    @Override // java.util.AbstractList, java.util.List
+    public final /* synthetic */ Object get(int i) {
+        i(i);
+        return Long.valueOf(this.b[i]);
+    }
+
+    @Override // tof, java.util.AbstractList, java.util.Collection, java.util.List
+    public final int hashCode() {
+        int i = 1;
+        for (int i2 = 0; i2 < this.c; i2++) {
+            long j = this.b[i2];
+            Charset charset = mqf.a;
+            i = (i * 31) + ((int) (j ^ (j >>> 32)));
+        }
+        return i;
+    }
+
+    public final void i(int i) {
+        if (i < 0 || i >= this.c) {
+            xt3.g(z00.h(i, this.c, "Index:", ", Size:"));
+        }
+    }
+
+    @Override // java.util.AbstractList, java.util.List
+    public final int indexOf(Object obj) {
+        if (!(obj instanceof Long)) {
+            return -1;
+        }
+        long longValue = ((Long) obj).longValue();
+        int i = this.c;
+        for (int i2 = 0; i2 < i; i2++) {
+            if (this.b[i2] == longValue) {
+                return i2;
+            }
+        }
+        return -1;
+    }
+
+    @Override // tof, java.util.AbstractList, java.util.List
+    public final /* bridge */ /* synthetic */ Object remove(int i) {
+        h();
+        i(i);
+        long[] jArr = this.b;
+        long j = jArr[i];
+        if (i < this.c - 1) {
+            System.arraycopy(jArr, i + 1, jArr, i, (r3 - i) - 1);
+        }
+        this.c--;
+        ((AbstractList) this).modCount++;
+        return Long.valueOf(j);
+    }
+
+    @Override // java.util.AbstractList
+    public final void removeRange(int i, int i2) {
+        h();
+        if (i2 < i) {
+            xt3.g("toIndex < fromIndex");
+            return;
+        }
+        long[] jArr = this.b;
+        System.arraycopy(jArr, i2, jArr, i, this.c - i2);
+        this.c -= i2 - i;
+        ((AbstractList) this).modCount++;
+    }
+
+    @Override // java.util.AbstractList, java.util.List
+    public final /* bridge */ /* synthetic */ Object set(int i, Object obj) {
+        long longValue = ((Long) obj).longValue();
+        h();
+        i(i);
+        long[] jArr = this.b;
+        long j = jArr[i];
+        jArr[i] = longValue;
+        return Long.valueOf(j);
+    }
+
+    @Override // java.util.AbstractCollection, java.util.Collection, java.util.List
+    public final int size() {
+        return this.c;
+    }
+
+    @Override // lqf
+    public final /* bridge */ /* synthetic */ lqf zzg(int i) {
+        if (i >= this.c) {
+            return new hrf(Arrays.copyOf(this.b, i), this.c, true);
+        }
+        zf8.d();
+        return null;
+    }
+
+    @Override // tof, java.util.AbstractList, java.util.AbstractCollection, java.util.Collection, java.util.List
+    public final /* bridge */ /* synthetic */ boolean add(Object obj) {
+        long longValue = ((Long) obj).longValue();
+        h();
+        int i = this.c;
+        long[] jArr = this.b;
+        if (i == jArr.length) {
+            long[] jArr2 = new long[ny6.y(i, 3, 2, 1)];
+            System.arraycopy(jArr, 0, jArr2, 0, i);
+            this.b = jArr2;
+            jArr = jArr2;
+        }
+        int i2 = this.c;
+        this.c = i2 + 1;
+        jArr[i2] = longValue;
+        return true;
     }
 }

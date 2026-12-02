@@ -1,35 +1,27 @@
 // default package
 
-import android.content.Context;
-import android.content.SharedPreferences;
+/* compiled from: r8-map-id-a1fbd2bd6d1f506293aad2a8b3024b9d8b92e90e827b38a0958e3a1a37fff2c9 */
+/* loaded from: classes2.dex */
+public final /* synthetic */ class po8 implements Runnable {
+    public final /* synthetic */ byte a;
+    public final /* synthetic */ so8 b;
 
-/* compiled from: r8-map-id-f62e236920763c998eb624a0ee24bec0d616b5d14d253ce5ce80e1d3a8d76c43 */
-/* loaded from: classes.dex */
-public final class po8 extends c26 implements qt4 {
-    public final /* synthetic */ byte b;
-    public final /* synthetic */ Context c;
-    public final /* synthetic */ Object d;
-
-    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
-    public /* synthetic */ po8(byte b, Context context, Object obj) {
-        super(0);
-        this.b = b;
-        this.c = context;
-        this.d = obj;
+    public /* synthetic */ po8(so8 so8Var, byte b) {
+        this.a = b;
+        this.b = so8Var;
     }
 
-    @Override // qt4
-    public final Object invoke() {
-        byte b = this.b;
-        Object obj = this.d;
-        Context context = this.c;
+    @Override // java.lang.Runnable
+    public final void run() {
+        byte b = this.a;
+        so8 so8Var = this.b;
         switch (b) {
             case 0:
-                return jne.a(context, ((String) ((l56) obj).a).concat(".preferences_pb"));
+                so8Var.a(true);
+                break;
             default:
-                SharedPreferences sharedPreferences = context.getSharedPreferences((String) obj, 0);
-                sharedPreferences.getClass();
-                return sharedPreferences;
+                so8Var.d();
+                break;
         }
     }
 }

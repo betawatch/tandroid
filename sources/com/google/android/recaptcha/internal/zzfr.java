@@ -2,21 +2,21 @@ package com.google.android.recaptcha.internal;
 
 import org.telegram.tgnet.TLObject;
 
-/* compiled from: r8-map-id-f62e236920763c998eb624a0ee24bec0d616b5d14d253ce5ce80e1d3a8d76c43 */
+/* compiled from: r8-map-id-a1fbd2bd6d1f506293aad2a8b3024b9d8b92e90e827b38a0958e3a1a37fff2c9 */
 /* loaded from: classes.dex */
-final class zzfr extends ey2 {
+final class zzfr extends xy2 {
     /* synthetic */ Object zza;
     final /* synthetic */ zzgb zzb;
     int zzc;
     zzcs zzd;
 
     /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
-    public zzfr(zzgb zzgbVar, dy2 dy2Var) {
-        super(dy2Var);
+    public zzfr(zzgb zzgbVar, wy2 wy2Var) {
+        super(wy2Var);
         this.zzb = zzgbVar;
     }
 
-    @Override // ag0
+    @Override // ng0
     public final Object invokeSuspend(Object obj) {
         Object zzp;
         this.zza = obj;

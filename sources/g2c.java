@@ -1,44 +1,38 @@
 // default package
 
-import android.view.ViewGroup;
-import java.util.ArrayList;
-import org.telegram.tgnet.TLRPC;
-
-/* compiled from: r8-map-id-f62e236920763c998eb624a0ee24bec0d616b5d14d253ce5ce80e1d3a8d76c43 */
-/* loaded from: classes2.dex */
-public final class g2c extends tb9 {
-    public final ArrayList c = new ArrayList();
-    public final ArrayList d = new ArrayList();
-    public f2c e;
-    public int f;
-    public final /* synthetic */ h2c h;
-
-    public g2c(h2c h2cVar) {
-        this.h = h2cVar;
+/* compiled from: r8-map-id-a1fbd2bd6d1f506293aad2a8b3024b9d8b92e90e827b38a0958e3a1a37fff2c9 */
+/* loaded from: classes.dex */
+public enum g2c extends q2c {
+    public g2c() {
+        super("BeforeDoctypeSystemIdentifier", 61);
     }
 
-    @Override // tb9
-    public final boolean D(zc9 zc9Var) {
-        return true;
-    }
-
-    @Override // cc9
-    public final int b() {
-        return this.c.size();
-    }
-
-    @Override // cc9
-    public final void t(zc9 zc9Var, int i) {
-        ArrayList arrayList = this.c;
-        TLRPC.Chat chat = (TLRPC.Chat) arrayList.get(i);
-        String str = (String) this.d.get(i);
-        ag5 ag5Var = (ag5) zc9Var.a;
-        ag5Var.e(chat, chat.title, str, i != arrayList.size() - 1);
-        ag5Var.c(this.h.x.contains(Long.valueOf(chat.id)), false);
-    }
-
-    @Override // cc9
-    public final zc9 x(ViewGroup viewGroup, int i) {
-        return new eb9(new ag5(viewGroup.getContext(), 1, 0, false));
+    @Override // q2c
+    public final void c(a0c a0cVar, jl1 jl1Var) {
+        char d = jl1Var.d();
+        if (d == '\t' || d == '\n' || d == '\f' || d == '\r' || d == ' ') {
+            return;
+        }
+        if (d == '\"') {
+            a0cVar.c = q2c.A0;
+            return;
+        }
+        if (d == '\'') {
+            a0cVar.c = q2c.B0;
+            return;
+        }
+        l0c l0cVar = q2c.a;
+        if (d == '>') {
+            a0cVar.m(this);
+            a0cVar.j();
+            a0cVar.c = l0cVar;
+        } else if (d != 65535) {
+            a0cVar.m(this);
+            a0cVar.c = q2c.D0;
+        } else {
+            a0cVar.l(this);
+            a0cVar.j();
+            a0cVar.c = l0cVar;
+        }
     }
 }

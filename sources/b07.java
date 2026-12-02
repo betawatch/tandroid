@@ -1,32 +1,42 @@
 // default package
 
-import java.util.List;
-
-/* compiled from: r8-map-id-f62e236920763c998eb624a0ee24bec0d616b5d14d253ce5ce80e1d3a8d76c43 */
+/* compiled from: r8-map-id-a1fbd2bd6d1f506293aad2a8b3024b9d8b92e90e827b38a0958e3a1a37fff2c9 */
 /* loaded from: classes.dex */
-public final class b07 {
-    public final or5 a;
-    public final int b;
-    public final long c;
+public abstract class b07 {
+    public abstract void e(g07 g07Var);
 
-    public b07(List list, int i, long j) {
-        this.a = or5.q(list);
-        this.b = i;
-        this.c = j;
+    public void h(i07 i07Var, g07 g07Var, int i) {
+        g(g07Var);
     }
 
-    public final boolean equals(Object obj) {
-        if (this == obj) {
-            return true;
-        }
-        if (!(obj instanceof b07)) {
-            return false;
-        }
-        b07 b07Var = (b07) obj;
-        return this.a.equals(b07Var.a) && this.b == b07Var.b && this.c == b07Var.c;
+    public void j(i07 i07Var, g07 g07Var, int i) {
+        i();
     }
 
-    public final int hashCode() {
-        return tye.b(this.c) + (((this.a.hashCode() * 31) + this.b) * 31);
+    public void a() {
+    }
+
+    public void b() {
+    }
+
+    public void c() {
+    }
+
+    public void i() {
+    }
+
+    public void d(g07 g07Var) {
+    }
+
+    public void f(g07 g07Var) {
+    }
+
+    public void g(g07 g07Var) {
+    }
+
+    public void k(g07 g07Var) {
+    }
+
+    public void l(k07 k07Var) {
     }
 }

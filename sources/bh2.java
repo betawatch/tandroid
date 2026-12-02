@@ -1,63 +1,49 @@
 // default package
 
-import java.util.ArrayList;
 import org.telegram.tgnet.TLObject;
 import org.telegram.tgnet.TLRPC;
 
-/* compiled from: r8-map-id-f62e236920763c998eb624a0ee24bec0d616b5d14d253ce5ce80e1d3a8d76c43 */
+/* compiled from: r8-map-id-a1fbd2bd6d1f506293aad2a8b3024b9d8b92e90e827b38a0958e3a1a37fff2c9 */
 /* loaded from: classes2.dex */
-public final /* synthetic */ class bh2 implements qm6, l0a {
-    public final /* synthetic */ dh2 a;
+public final class bh2 implements df2 {
+    public final /* synthetic */ TLObject a;
+    public final /* synthetic */ long b;
+    public final /* synthetic */ boolean c;
+    public final /* synthetic */ rh2 d;
 
-    public /* synthetic */ bh2(dh2 dh2Var) {
-        this.a = dh2Var;
+    public bh2(rh2 rh2Var, TLObject tLObject, long j, boolean z) {
+        this.d = rh2Var;
+        this.a = tLObject;
+        this.b = j;
+        this.c = z;
     }
 
-    @Override // l0a
-    public final boolean F1(int i) {
-        return true;
+    @Override // df2
+    public final void a(TLRPC.User user) {
+        this.d.w0(user);
     }
 
-    @Override // l0a
-    public final fl6 G0() {
-        return null;
-    }
-
-    @Override // qm6
-    public final boolean a(rm6 rm6Var, boolean z) {
-        int intValue = ((Integer) rm6Var.getTag()).intValue();
-        dh2 dh2Var = this.a;
-        TLObject E = dh2Var.E(intValue);
-        if (!(E instanceof TLRPC.ChannelParticipant)) {
-            return false;
+    @Override // df2
+    public final void b(int i, TLRPC.TL_chatAdminRights tL_chatAdminRights, TLRPC.TL_chatBannedRights tL_chatBannedRights, String str) {
+        TLObject tLObject = this.a;
+        if (tLObject instanceof TLRPC.ChannelParticipant) {
+            TLRPC.ChannelParticipant channelParticipant = (TLRPC.ChannelParticipant) tLObject;
+            channelParticipant.admin_rights = tL_chatAdminRights;
+            channelParticipant.banned_rights = tL_chatBannedRights;
+            channelParticipant.rank = str;
         }
-        return dh2Var.E.i0((TLRPC.ChannelParticipant) E, !z, rm6Var);
-    }
-
-    @Override // l0a
-    public final fl6 e1() {
-        return null;
-    }
-
-    @Override // l0a
-    public final void o(int i) {
-        dh2 dh2Var = this.a;
-        eh2 eh2Var = dh2Var.E;
-        if (dh2Var.h.e()) {
-            return;
+        rh2 rh2Var = this.d;
+        kh2 kh2Var = rh2Var.m1;
+        if (kh2Var != null) {
+            long j = this.b;
+            if (i == 1) {
+                kh2Var.b(j);
+            } else {
+                kh2Var.c(j, tLObject);
+            }
         }
-        int i2 = dh2Var.r;
-        dh2Var.f();
-        if (dh2Var.r > i2) {
-            eh2Var.C0(i2);
+        if (this.c) {
+            rh2Var.removeSelfFromStack();
         }
-        if (dh2Var.s || dh2Var.r != 0 || i == 0) {
-            return;
-        }
-        eh2Var.b.e(false, true);
-    }
-
-    @Override // l0a
-    public final void a2(ArrayList arrayList) {
     }
 }

@@ -1,237 +1,212 @@
 // default package
 
-import android.net.Uri;
-import android.os.AsyncTask;
-import java.io.ByteArrayOutputStream;
-import java.io.FileNotFoundException;
-import java.io.InputStream;
-import java.net.HttpURLConnection;
-import java.net.SocketException;
-import java.net.SocketTimeoutException;
-import java.net.URL;
-import java.net.UnknownHostException;
-import org.json.JSONArray;
-import org.json.JSONObject;
-import org.telegram.messenger.a;
+import android.animation.AnimatorSet;
+import android.content.Context;
+import android.content.res.Configuration;
+import android.graphics.Typeface;
+import android.text.SpannableStringBuilder;
+import android.view.View;
+import android.widget.FrameLayout;
+import android.widget.ImageView;
+import android.widget.LinearLayout;
+import android.widget.TextView;
+import java.util.ArrayList;
+import java.util.HashSet;
+import org.telegram.messenger.Utilities;
+import org.telegram.messenger.beta.R;
+import org.telegram.tgnet.TLRPC;
+import org.telegram.ui.ActionBar.e;
 
-/* compiled from: r8-map-id-f62e236920763c998eb624a0ee24bec0d616b5d14d253ce5ce80e1d3a8d76c43 */
-/* loaded from: classes.dex */
-public final class up5 extends AsyncTask {
-    public final vp5 a;
-    public boolean b = true;
-    public HttpURLConnection c;
-    public final boolean d;
-    public final /* synthetic */ hq5 e;
+/* compiled from: r8-map-id-a1fbd2bd6d1f506293aad2a8b3024b9d8b92e90e827b38a0958e3a1a37fff2c9 */
+/* loaded from: classes2.dex */
+public final class up5 extends e implements as7 {
+    public TextView a;
+    public TextView b;
+    public TextView c;
+    public gd d;
+    public LinearLayout e;
+    public LinearLayout f;
+    public int h;
+    public AnimatorSet n;
+    public String r;
 
-    public up5(hq5 hq5Var, vp5 vp5Var) {
-        this.e = hq5Var;
-        this.a = vp5Var;
-        this.d = Uri.parse(vp5Var.i.g).getQueryParameter("s") != null;
+    @Override // org.telegram.ui.ActionBar.e
+    public final void addThemeColorKeys(HashSet hashSet) {
+        super.addThemeColorKeys(hashSet);
+        hashSet.add(Integer.valueOf(xtb.t8));
+        hashSet.add(Integer.valueOf(xtb.A8));
+        hashSet.add(Integer.valueOf(xtb.v8));
+        hashSet.add(Integer.valueOf(xtb.s8));
     }
 
-    /* JADX WARN: Code restructure failed: missing block: B:38:0x00ba, code lost:
-    
-        if (r2 == null) goto L53;
-     */
-    /* JADX WARN: Code restructure failed: missing block: B:73:0x00c4, code lost:
-    
-        if (r2 == null) goto L53;
-     */
-    /* JADX WARN: Finally extract failed */
-    /* JADX WARN: Removed duplicated region for block: B:101:0x00ef A[Catch: all -> 0x012f, TryCatch #5 {all -> 0x012f, blocks: (B:79:0x00e2, B:81:0x00e6, B:83:0x00ec, B:84:0x0115, B:101:0x00ef, B:103:0x00f3, B:104:0x00f6, B:106:0x00fa, B:108:0x0100, B:110:0x010c, B:111:0x010f, B:113:0x0113), top: B:78:0x00e2 }] */
-    /* JADX WARN: Removed duplicated region for block: B:81:0x00e6 A[Catch: all -> 0x012f, TryCatch #5 {all -> 0x012f, blocks: (B:79:0x00e2, B:81:0x00e6, B:83:0x00ec, B:84:0x0115, B:101:0x00ef, B:103:0x00f3, B:104:0x00f6, B:106:0x00fa, B:108:0x0100, B:110:0x010c, B:111:0x010f, B:113:0x0113), top: B:78:0x00e2 }] */
-    /* JADX WARN: Removed duplicated region for block: B:89:0x011c A[Catch: all -> 0x011f, TRY_LEAVE, TryCatch #15 {all -> 0x011f, blocks: (B:87:0x0118, B:89:0x011c), top: B:86:0x0118 }] */
-    /* JADX WARN: Removed duplicated region for block: B:93:0x012b A[Catch: Exception -> 0x012e, TRY_ENTER, TRY_LEAVE, TryCatch #1 {Exception -> 0x012e, blocks: (B:39:0x00ce, B:93:0x012b), top: B:2:0x0005 }] */
-    /* JADX WARN: Removed duplicated region for block: B:94:? A[RETURN, SYNTHETIC] */
-    /* JADX WARN: Removed duplicated region for block: B:95:0x0121 A[EXC_TOP_SPLITTER, SYNTHETIC] */
-    @Override // android.os.AsyncTask
-    /*
-        Code decompiled incorrectly, please refer to instructions dump.
-    */
-    public final Object doInBackground(Object[] objArr) {
-        InputStream inputStream;
-        ByteArrayOutputStream byteArrayOutputStream;
-        HttpURLConnection httpURLConnection;
-        int read;
-        int responseCode;
-        String str = null;
-        try {
-            try {
-                HttpURLConnection httpURLConnection2 = (HttpURLConnection) new URL(this.a.i.g.replace("athumb://", "https://")).openConnection();
-                this.c = httpURLConnection2;
-                httpURLConnection2.setConnectTimeout(5000);
-                this.c.setReadTimeout(5000);
-                this.c.connect();
-                try {
-                    HttpURLConnection httpURLConnection3 = this.c;
-                    if (httpURLConnection3 != null && (responseCode = httpURLConnection3.getResponseCode()) != 200 && responseCode != 202 && responseCode != 304) {
-                        this.b = false;
-                    }
-                } catch (Exception e) {
-                    zd4.g(e, false);
-                }
-                InputStream inputStream2 = this.c.getInputStream();
-                try {
-                    ByteArrayOutputStream byteArrayOutputStream2 = new ByteArrayOutputStream();
-                    try {
-                        byte[] bArr = new byte[32768];
-                        while (!isCancelled() && (read = inputStream2.read(bArr)) > 0) {
-                            byteArrayOutputStream2.write(bArr, 0, read);
-                        }
-                        this.b = false;
-                        JSONArray jSONArray = new JSONObject(new String(byteArrayOutputStream2.toByteArray())).getJSONArray("results");
-                        if (jSONArray.length() > 0) {
-                            String string = jSONArray.getJSONObject(0).getString("artworkUrl100");
-                            if (this.d) {
-                                try {
-                                    HttpURLConnection httpURLConnection4 = this.c;
-                                    if (httpURLConnection4 != null) {
-                                        httpURLConnection4.disconnect();
-                                    }
-                                } catch (Throwable unused) {
-                                }
-                                if (inputStream2 != null) {
-                                    try {
-                                        inputStream2.close();
-                                    } catch (Throwable th) {
-                                        zd4.g(th, true);
-                                    }
-                                }
-                                try {
-                                    byteArrayOutputStream2.close();
-                                } catch (Exception unused2) {
-                                }
-                                return string;
-                            }
-                            str = string.replace("100x100", "600x600");
-                            try {
-                                HttpURLConnection httpURLConnection5 = this.c;
-                                if (httpURLConnection5 != null) {
-                                    httpURLConnection5.disconnect();
-                                }
-                            } catch (Throwable unused3) {
-                            }
-                        } else {
-                            try {
-                                HttpURLConnection httpURLConnection6 = this.c;
-                                if (httpURLConnection6 != null) {
-                                    httpURLConnection6.disconnect();
-                                }
-                            } catch (Throwable unused4) {
-                            }
-                        }
-                        try {
-                            inputStream2.close();
-                        } catch (Throwable th2) {
-                            zd4.g(th2, true);
-                        }
-                        byteArrayOutputStream2.close();
-                    } catch (Throwable th3) {
-                        inputStream = inputStream2;
-                        th = th3;
-                        byteArrayOutputStream = byteArrayOutputStream2;
-                        try {
-                            if (th instanceof SocketTimeoutException) {
-                                if (th instanceof UnknownHostException) {
-                                    this.b = false;
-                                } else if (th instanceof SocketException) {
-                                    if (th.getMessage() != null && th.getMessage().contains("ECONNRESET")) {
-                                        this.b = false;
-                                    }
-                                } else if (th instanceof FileNotFoundException) {
-                                    this.b = false;
-                                }
-                            } else if (a.r()) {
-                                this.b = false;
-                            }
-                            zd4.g(th, false);
-                            try {
-                                httpURLConnection = this.c;
-                                if (httpURLConnection != null) {
-                                    httpURLConnection.disconnect();
-                                }
-                            } catch (Throwable unused5) {
-                            }
-                            if (inputStream != null) {
-                                try {
-                                    inputStream.close();
-                                } catch (Throwable th4) {
-                                    zd4.g(th4, true);
-                                }
-                            }
-                            if (byteArrayOutputStream != null) {
-                                return null;
-                            }
-                            byteArrayOutputStream.close();
-                            return str;
-                        } catch (Throwable th5) {
-                            try {
-                                HttpURLConnection httpURLConnection7 = this.c;
-                                if (httpURLConnection7 != null) {
-                                    httpURLConnection7.disconnect();
-                                }
-                            } catch (Throwable unused6) {
-                            }
-                            if (inputStream != null) {
-                                try {
-                                    inputStream.close();
-                                } catch (Throwable th6) {
-                                    zd4.g(th6, true);
-                                }
-                            }
-                            if (byteArrayOutputStream == null) {
-                                throw th5;
-                            }
-                            try {
-                                byteArrayOutputStream.close();
-                                throw th5;
-                            } catch (Exception unused7) {
-                                throw th5;
-                            }
+    @Override // org.telegram.ui.ActionBar.e
+    public final View createView(Context context) {
+        this.actionBar.setBackButtonImage(R.drawable.ic_ab_back);
+        this.actionBar.setAllowOverlayTitle(true);
+        this.actionBar.setTitle(pf6.M0(2131751089, null));
+        this.actionBar.setActionBarMenuOnItemClick(new ep2(this, (byte) 29));
+        FrameLayout frameLayout = new FrameLayout(context);
+        this.fragmentView = frameLayout;
+        vub.h(xtb.a7, null, frameLayout);
+        this.fragmentView.setOnTouchListener(new d12((byte) 12));
+        LinearLayout linearLayout = new LinearLayout(context);
+        this.f = linearLayout;
+        linearLayout.setOrientation(1);
+        this.f.setWeightSum(100.0f);
+        frameLayout.addView(this.f, tye.c(-1.0f, -1));
+        FrameLayout frameLayout2 = new FrameLayout(context);
+        frameLayout2.setPadding(ol.M(20.0f), ol.M(20.0f), ol.M(20.0f), ol.M(20.0f));
+        this.f.addView(frameLayout2, tye.l(50.0f, -1, -1));
+        ImageView imageView = new ImageView(context);
+        imageView.setScaleType(ImageView.ScaleType.FIT_XY);
+        frameLayout2.addView(imageView, tye.c(-1.0f, -1));
+        gd gdVar = new gd((byte) 27, context, this);
+        this.d = gdVar;
+        vub.h(xtb.d6, null, gdVar);
+        this.f.addView(this.d, tye.l(50.0f, -1, -1));
+        LinearLayout linearLayout2 = new LinearLayout(context);
+        this.e = linearLayout2;
+        linearLayout2.setOrientation(1);
+        this.e.setPadding(ol.M(10.0f), 0, ol.M(10.0f), 0);
+        this.d.addView(this.e, tye.e(-2, -2, 17));
+        TextView textView = new TextView(context);
+        this.b = textView;
+        int i = xtb.B6;
+        vub.X(textView, i, null);
+        this.b.setGravity(17);
+        this.b.setTypeface(Typeface.MONOSPACE);
+        this.b.setTextSize(1, 16.0f);
+        this.e.addView(this.b, tye.r(-2, -2, 1));
+        TextView textView2 = new TextView(context);
+        this.a = textView2;
+        vub.X(textView2, i, null);
+        vub.G(this.a, xtb.J6, null);
+        this.a.setTextSize(1, 16.0f);
+        this.a.setLinksClickable(true);
+        this.a.setClickable(true);
+        this.a.setGravity(17);
+        this.a.setMovementMethod(new kl((byte) 2));
+        this.e.addView(this.a, tye.e(-2, -2, 1));
+        TextView textView3 = new TextView(context);
+        this.c = textView3;
+        vub.X(textView3, i, null);
+        this.c.setGravity(17);
+        this.c.setTextSize(1, 32.0f);
+        this.d.addView(this.c, tye.c(-2.0f, -2));
+        TLRPC.EncryptedChat a1 = zg7.s1(this.currentAccount).a1(Integer.valueOf(this.h));
+        if (a1 != null) {
+            vp5 vp5Var = new vp5();
+            imageView.setImageDrawable(vp5Var);
+            byte[] bArr = a1.key_hash;
+            vp5Var.a = bArr;
+            if (bArr == null) {
+                byte[] bArr2 = new byte[16];
+                System.arraycopy(Utilities.n(a1.auth_key), 0, bArr2, 0, 16);
+                vp5Var.a = bArr2;
+                a1.key_hash = bArr2;
+            }
+            vp5Var.invalidateSelf();
+            TLRPC.User X1 = zg7.s1(this.currentAccount).X1(Long.valueOf(a1.user_id));
+            SpannableStringBuilder spannableStringBuilder = new SpannableStringBuilder();
+            StringBuilder sb = new StringBuilder();
+            byte[] bArr3 = a1.key_hash;
+            if (bArr3.length > 16) {
+                String f = Utilities.f(bArr3);
+                for (int i2 = 0; i2 < 32; i2++) {
+                    if (i2 != 0) {
+                        if (i2 % 8 == 0) {
+                            spannableStringBuilder.append('\n');
+                        } else if (i2 % 4 == 0) {
+                            spannableStringBuilder.append(' ');
                         }
                     }
-                } catch (Throwable th7) {
-                    inputStream = inputStream2;
-                    th = th7;
-                    byteArrayOutputStream = null;
+                    int i3 = i2 << 1;
+                    spannableStringBuilder.append((CharSequence) f.substring(i3, i3 + 2));
+                    spannableStringBuilder.append(' ');
                 }
-            } catch (Exception unused8) {
-                return str;
+                spannableStringBuilder.append((CharSequence) "\n");
+                for (int i4 = 0; i4 < 5; i4++) {
+                    byte[] bArr4 = a1.key_hash;
+                    int i5 = i4 << 2;
+                    int i6 = ((bArr4[i5 + 16] & Byte.MAX_VALUE) << 24) | ((bArr4[i5 + 17] & 255) << 16) | ((bArr4[i5 + 18] & 255) << 8) | (bArr4[i5 + 19] & 255);
+                    if (i4 != 0) {
+                        sb.append(" ");
+                    }
+                    sb.append(mz3.c[i6 % es7.D5]);
+                }
+                this.r = sb.toString();
             }
-        } catch (Throwable th8) {
-            th = th8;
-            inputStream = null;
-            byteArrayOutputStream = null;
-            if (th instanceof SocketTimeoutException) {
+            this.b.setText(spannableStringBuilder.toString());
+            spannableStringBuilder.clear();
+            String str = X1.first_name;
+            spannableStringBuilder.append((CharSequence) ol.T2(pf6.a0("EncryptionKeyDescription", null, 2131751088, str, str)));
+            int indexOf = spannableStringBuilder.toString().indexOf("telegram.org");
+            if (indexOf != -1) {
+                spannableStringBuilder.setSpan(new iec(pf6.M0(2131751087, null), null), indexOf, indexOf + 12, 33);
             }
-            zd4.g(th, false);
-            httpURLConnection = this.c;
-            if (httpURLConnection != null) {
-            }
-            if (inputStream != null) {
-            }
-            if (byteArrayOutputStream != null) {
-            }
+            this.a.setText(spannableStringBuilder);
         }
-        return str;
+        AnimatorSet animatorSet = this.n;
+        if (animatorSet != null) {
+            animatorSet.cancel();
+            this.n = null;
+        }
+        this.c.setAlpha(0.0f);
+        this.b.setAlpha(1.0f);
+        this.c.setScaleX(0.0f);
+        this.c.setScaleY(0.0f);
+        this.b.setScaleX(1.0f);
+        this.b.setScaleY(1.0f);
+        this.c.setTag(Integer.valueOf(xtb.Ef));
+        return this.fragmentView;
     }
 
-    @Override // android.os.AsyncTask
-    public final void onCancelled() {
-        this.e.s.c(new tp5(this, (byte) 0));
+    @Override // as7
+    public final void didReceivedNotification(int i, int i2, Object... objArr) {
+        TextView textView;
+        if (i != es7.l4 || (textView = this.c) == null) {
+            return;
+        }
+        textView.invalidate();
     }
 
-    @Override // android.os.AsyncTask
-    public final void onPostExecute(Object obj) {
-        String str = (String) obj;
-        hq5 hq5Var = this.e;
-        zp3 zp3Var = hq5Var.s;
-        byte b = 1;
-        if (str != null) {
-            zp3Var.c(new tj5(this, str, (byte) 6));
-        } else if (this.b) {
-            zp3Var.c(new lp5(hq5Var, this.a.e, b));
+    @Override // org.telegram.ui.ActionBar.e
+    public final ArrayList getThemeDescriptions() {
+        return new ArrayList();
+    }
+
+    @Override // org.telegram.ui.ActionBar.e
+    public final void onConfigurationChanged(Configuration configuration) {
+        super.onConfigurationChanged(configuration);
+        this.fragmentView.getViewTreeObserver().addOnPreDrawListener(new gb(this, (byte) 5));
+    }
+
+    @Override // org.telegram.ui.ActionBar.e
+    public final boolean onFragmentCreate() {
+        this.h = getArguments().getInt("chat_id");
+        es7.e().b(this, es7.l4);
+        return super.onFragmentCreate();
+    }
+
+    @Override // org.telegram.ui.ActionBar.e
+    public final void onFragmentDestroy() {
+        super.onFragmentDestroy();
+        es7.e().n(this, es7.l4);
+    }
+
+    @Override // org.telegram.ui.ActionBar.e
+    public final void onResume() {
+        super.onResume();
+        this.fragmentView.getViewTreeObserver().addOnPreDrawListener(new gb(this, (byte) 5));
+    }
+
+    @Override // org.telegram.ui.ActionBar.e
+    public final void onTransitionAnimationEnd(boolean z, boolean z2) {
+        String str;
+        if (!z || z2 || (str = this.r) == null) {
+            return;
         }
-        zp3Var.c(new tp5(this, b));
+        TextView textView = this.c;
+        textView.setText(sx3.m(str, textView.getPaint().getFontMetricsInt(), false, null, 0));
     }
 }

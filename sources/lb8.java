@@ -1,61 +1,177 @@
 // default package
 
-import android.os.Bundle;
-import androidx.core.graphics.drawable.IconCompat;
-import j$.util.Objects;
+import android.animation.ValueAnimator;
+import android.content.Context;
+import android.graphics.Canvas;
+import android.graphics.Paint;
+import android.graphics.RectF;
+import android.text.TextUtils;
+import android.view.MotionEvent;
+import android.view.View;
+import android.widget.FrameLayout;
+import android.widget.TextView;
+import org.telegram.messenger.ImageReceiver;
+import org.telegram.messenger.Utilities;
 
-/* compiled from: r8-map-id-f62e236920763c998eb624a0ee24bec0d616b5d14d253ce5ce80e1d3a8d76c43 */
-/* loaded from: classes.dex */
-public final class lb8 {
-    public CharSequence a;
-    public IconCompat b;
-    public String c;
-    public String d;
-    public boolean e;
-    public boolean f;
+/* compiled from: r8-map-id-a1fbd2bd6d1f506293aad2a8b3024b9d8b92e90e827b38a0958e3a1a37fff2c9 */
+/* loaded from: classes3.dex */
+public final class lb8 extends FrameLayout {
+    public final jc0 a;
+    public final cg0 b;
+    public final TextView[] c;
+    public q79 d;
+    public final nb8 e;
+    public Paint f;
+    public float h;
+    public boolean n;
+    public boolean r;
+    public ValueAnimator s;
 
-    public static lb8 a(Bundle bundle) {
-        Bundle bundle2 = bundle.getBundle("icon");
-        CharSequence charSequence = bundle.getCharSequence("name");
-        IconCompat a = bundle2 != null ? IconCompat.a(bundle2) : null;
-        String string = bundle.getString("uri");
-        String string2 = bundle.getString("key");
-        boolean z = bundle.getBoolean("isBot");
-        boolean z2 = bundle.getBoolean("isImportant");
-        lb8 lb8Var = new lb8();
-        lb8Var.a = charSequence;
-        lb8Var.b = a;
-        lb8Var.c = string;
-        lb8Var.d = string2;
-        lb8Var.e = z;
-        lb8Var.f = z2;
-        return lb8Var;
-    }
-
-    public final Bundle b() {
-        Bundle bundle = new Bundle();
-        bundle.putCharSequence("name", this.a);
-        IconCompat iconCompat = this.b;
-        bundle.putBundle("icon", iconCompat != null ? iconCompat.l() : null);
-        bundle.putString("uri", this.c);
-        bundle.putString("key", this.d);
-        bundle.putBoolean("isBot", this.e);
-        bundle.putBoolean("isImportant", this.f);
-        return bundle;
-    }
-
-    public final boolean equals(Object obj) {
-        if (obj == null || !(obj instanceof lb8)) {
-            return false;
+    public lb8(Context context, nb8 nb8Var) {
+        super(context);
+        this.c = new TextView[2];
+        this.e = nb8Var;
+        jc0 jc0Var = new jc0((byte) 8, context, this);
+        this.a = jc0Var;
+        jc0Var.setRoundRadius(ol.M(16.0f));
+        addView(jc0Var, tye.d(32, 32.0f, 0, 12.0f, 2.0f, 0.0f, 0.0f));
+        setClipChildren(false);
+        cg0 cg0Var = new cg0(context, (byte) 3);
+        this.b = cg0Var;
+        cg0Var.setTextSize(14);
+        cg0Var.setTypeface(ol.o());
+        cg0Var.setMaxLines(1);
+        cg0Var.setEllipsizeByGradient(ol.M(4.0f));
+        cg0Var.setPivotX(0.0f);
+        es7.i(cg0Var);
+        addView(cg0Var, tye.d(-2, -2.0f, 0, 54.0f, 0.0f, 86.0f, 0.0f));
+        for (int i = 0; i < 2; i++) {
+            this.c[i] = new TextView(context);
+            this.c[i].setTextSize(1, 12.0f);
+            this.c[i].setMaxLines(1);
+            this.c[i].setSingleLine(true);
+            this.c[i].setEllipsize(TextUtils.TruncateAt.MIDDLE);
+            this.c[i].setTextColor(-1);
+            this.c[i].setPadding(ol.M(3.0f), 0, ol.M(3.0f), ol.M(1.0f));
+            addView(this.c[i], tye.d(-2, -2.0f, 0, 51.0f, 18.0f, 83.0f, 0.0f));
         }
-        lb8 lb8Var = (lb8) obj;
-        String str = this.d;
-        String str2 = lb8Var.d;
-        return (str == null && str2 == null) ? Objects.equals(Objects.toString(this.a), Objects.toString(lb8Var.a)) && Objects.equals(this.c, lb8Var.c) && Boolean.valueOf(this.e).equals(Boolean.valueOf(lb8Var.e)) && Boolean.valueOf(this.f).equals(Boolean.valueOf(lb8Var.f)) : Objects.equals(str, str2);
+        this.b.setTextColor(-1);
     }
 
-    public final int hashCode() {
-        String str = this.d;
-        return str != null ? str.hashCode() : Objects.hash(this.a, this.c, Boolean.valueOf(this.e), Boolean.valueOf(this.f));
+    public final void a(float f, Canvas canvas, RectF rectF, boolean z) {
+        boolean z2;
+        float f2;
+        wbb wbbVar;
+        nb8 nb8Var = this.e;
+        if ((nb8Var == null || nb8Var.b == null) && this.h == 0.0f) {
+            return;
+        }
+        if (nb8Var == null || (wbbVar = nb8Var.b) == null || wbbVar.J) {
+            if (this.n) {
+                this.n = false;
+                this.r = this.d.f < 0.2f;
+            }
+            if (!this.r) {
+                this.h = Utilities.i(this.h - ((1000.0f / ol.r) / 300.0f), 1.0f, 0.0f);
+            }
+            z2 = true;
+            f2 = 1.0f;
+        } else {
+            this.h = 1.0f;
+            f2 = wbbVar.h;
+            if (!this.n) {
+                this.n = true;
+            }
+            z2 = false;
+        }
+        q79 q79Var = this.d;
+        jc0 jc0Var = this.a;
+        if (q79Var == null) {
+            q79 q79Var2 = new q79(jc0Var);
+            this.d = q79Var2;
+            q79Var2.d(null, true, false);
+        }
+        this.d.q = 0;
+        ImageReceiver imageReceiver = jc0Var.getImageReceiver();
+        float B = ny6.B(1.0f, this.h, ol.M(6.0f), ol.M(3.0f));
+        this.d.f((int) (rectF.left - B), (int) (rectF.top - B), (int) (rectF.right + B), (int) (rectF.bottom + B));
+        this.d.e(true, z2 ? 1.0f : Utilities.i(f2, 1.0f, 0.0f));
+        if (this.r && z2 && this.d.f >= 0.9f) {
+            this.h = Utilities.i(this.h - ((1000.0f / ol.r) / 300.0f), 1.0f, 0.0f);
+        }
+        if (z) {
+            if (f != 1.0f) {
+                Paint t = ncb.t(imageReceiver, false);
+                t.setAlpha((int) (this.h * 255.0f));
+                q79 q79Var3 = this.d;
+                q79Var3.r = t;
+                q79Var3.a(canvas);
+            }
+            if (this.f == null) {
+                Paint paint = new Paint(1);
+                this.f = paint;
+                paint.setColor(-1);
+                this.f.setStrokeWidth(ol.M(2.0f));
+                this.f.setStyle(Paint.Style.STROKE);
+                this.f.setStrokeCap(Paint.Cap.ROUND);
+            }
+            this.f.setAlpha((int) (255.0f * f * this.h));
+            q79 q79Var4 = this.d;
+            q79Var4.r = this.f;
+            q79Var4.a(canvas);
+        }
+    }
+
+    public final void b(CharSequence charSequence, boolean z) {
+        ValueAnimator valueAnimator = this.s;
+        if (valueAnimator != null) {
+            valueAnimator.cancel();
+            this.s = null;
+        }
+        byte b = 0;
+        TextView[] textViewArr = this.c;
+        if (!z) {
+            textViewArr[0].setVisibility(0);
+            textViewArr[0].setAlpha(1.0f);
+            textViewArr[0].setText(charSequence);
+            textViewArr[1].setVisibility(8);
+            textViewArr[1].setAlpha(0.0f);
+            return;
+        }
+        textViewArr[1].setOnClickListener(null);
+        textViewArr[1].setText(textViewArr[0].getText());
+        textViewArr[1].setVisibility(0);
+        textViewArr[1].setAlpha(1.0f);
+        textViewArr[1].setTranslationY(0.0f);
+        textViewArr[0].setText(charSequence);
+        textViewArr[0].setVisibility(0);
+        textViewArr[0].setAlpha(0.0f);
+        textViewArr[0].setTranslationY(-ol.M(4.0f));
+        ValueAnimator ofFloat = ValueAnimator.ofFloat(0.0f, 1.0f);
+        this.s = ofFloat;
+        ofFloat.addUpdateListener(new mt7(this, (byte) 5));
+        this.s.addListener(new kb8(this, b));
+        this.s.setInterpolator(j63.h);
+        this.s.setDuration(340L);
+        this.s.start();
+    }
+
+    @Override // android.view.ViewGroup, android.view.View
+    public final boolean dispatchTouchEvent(MotionEvent motionEvent) {
+        if (isEnabled()) {
+            return super.dispatchTouchEvent(motionEvent);
+        }
+        return false;
+    }
+
+    public void setOnSubtitleClick(View.OnClickListener onClickListener) {
+        TextView[] textViewArr = this.c;
+        textViewArr[0].setOnClickListener(onClickListener);
+        textViewArr[0].setClickable(onClickListener != null);
+        textViewArr[0].setBackground(onClickListener == null ? null : xtb.f0(822083583, 7, -1));
+    }
+
+    public void setSubtitle(CharSequence charSequence) {
+        b(charSequence, false);
     }
 }

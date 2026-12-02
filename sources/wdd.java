@@ -1,24 +1,19 @@
 // default package
 
-import com.google.android.gms.common.api.Status;
-import com.google.android.gms.common.api.internal.BasePendingResult;
-import j$.util.Objects;
-import java.util.Map;
+import com.google.android.gms.common.api.Scope;
 
-/* compiled from: r8-map-id-f62e236920763c998eb624a0ee24bec0d616b5d14d253ce5ce80e1d3a8d76c43 */
+/* compiled from: r8-map-id-a1fbd2bd6d1f506293aad2a8b3024b9d8b92e90e827b38a0958e3a1a37fff2c9 */
 /* loaded from: classes.dex */
-public final class wdd implements bb8 {
-    public final /* synthetic */ BasePendingResult a;
-    public final /* synthetic */ qob b;
+public abstract class wdd {
+    public static final mv5 a;
+    public static final mo b;
 
-    public wdd(qob qobVar, BasePendingResult basePendingResult) {
-        this.a = basePendingResult;
-        Objects.requireNonNull(qobVar);
-        this.b = qobVar;
-    }
-
-    @Override // bb8
-    public final void a(Status status) {
-        ((Map) this.b.b).remove(this.a);
+    static {
+        ko koVar = new ko();
+        mv5 mv5Var = new mv5((byte) 2);
+        a = mv5Var;
+        new Scope(1, "profile");
+        new Scope(1, "email");
+        b = new mo("SignIn.API", mv5Var, koVar);
     }
 }

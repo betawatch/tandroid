@@ -1,93 +1,67 @@
 // default package
 
 import android.content.Context;
+import android.graphics.Canvas;
+import android.graphics.Paint;
 import android.widget.FrameLayout;
-import org.telegram.tgnet.TLRPC;
-import org.telegram.tgnet.tl.TL_stars;
+import android.widget.TextView;
+import org.telegram.ui.p;
 
-/* compiled from: r8-map-id-f62e236920763c998eb624a0ee24bec0d616b5d14d253ce5ce80e1d3a8d76c43 */
+/* compiled from: r8-map-id-a1fbd2bd6d1f506293aad2a8b3024b9d8b92e90e827b38a0958e3a1a37fff2c9 */
 /* loaded from: classes2.dex */
 public final class x78 extends FrameLayout {
-    public long a;
-    public TL_stars.starGiftAttributeBackdrop b;
-    public TL_stars.starGiftAttributePattern c;
-    public final FrameLayout d;
-    public final d05 e;
-    public final ne0 f;
-    public final h05 h;
-    public TLRPC.Document n;
+    public final Paint a;
+    public float b;
+    public nva c;
+    public final /* synthetic */ p d;
 
-    public x78(atb atbVar, Context context, boolean z) {
+    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
+    public x78(p pVar, Context context) {
         super(context);
-        FrameLayout frameLayout = new FrameLayout(context);
-        this.d = frameLayout;
-        d05 d05Var = new d05(frameLayout, atbVar, false);
-        this.e = d05Var;
-        frameLayout.setBackground(d05Var);
-        addView(frameLayout, vxe.e(-1, -1, or7.D1));
-        g4f.b(frameLayout, 0.025f, 1.25f);
-        ne0 ne0Var = new ne0(context);
-        this.f = ne0Var;
-        frameLayout.addView(ne0Var, vxe.d(80, 80.0f, 17, 0.0f, 12.0f, 0.0f, 12.0f));
-        if (!z) {
-            this.h = null;
-            return;
-        }
-        h05 h05Var = new h05(context);
-        this.h = h05Var;
-        addView(h05Var, vxe.d(-2, -2.0f, 53, 0.0f, 2.0f, 1.0f, 0.0f));
+        this.d = pVar;
+        this.a = new Paint(1);
+        setWillNotDraw(false);
     }
 
-    public final void a(int i, TL_stars.TL_starGiftUnique tL_starGiftUnique) {
-        int i2;
-        int i3;
-        this.a = tL_starGiftUnique.id;
-        if (i % 3 == 1) {
-            i3 = gl.M(4.0f);
-            i2 = gl.M(4.0f);
-        } else {
-            i2 = 0;
-            i3 = 0;
+    public final void a(boolean z, boolean z2) {
+        nva nvaVar = this.c;
+        if (nvaVar != null) {
+            nvaVar.d();
         }
-        setPadding(i3, 0, i2, 0);
-        c(tL_starGiftUnique.getDocument(), tL_starGiftUnique);
-        this.b = (TL_stars.starGiftAttributeBackdrop) j2b.i(tL_starGiftUnique.attributes, TL_stars.starGiftAttributeBackdrop.class);
-        this.c = (TL_stars.starGiftAttributePattern) j2b.i(tL_starGiftUnique.attributes, TL_stars.starGiftAttributePattern.class);
-        TL_stars.starGiftAttributeBackdrop stargiftattributebackdrop = this.b;
-        d05 d05Var = this.e;
-        d05Var.d(stargiftattributebackdrop);
-        d05Var.e(this.c);
-    }
-
-    public final void b(boolean z, boolean z2) {
-        this.e.f(z, z2);
-        float f = z ? 0.9f : 1.0f;
-        ne0 ne0Var = this.f;
-        if (z2) {
-            ne0Var.animate().scaleX(f).scaleY(f).start();
-            return;
-        }
-        ne0Var.animate().cancel();
-        ne0Var.setScaleX(f);
-        ne0Var.setScaleY(f);
-    }
-
-    public final void c(TLRPC.Document document, TL_stars.StarGift starGift) {
-        ne0 ne0Var = this.f;
-        if (document == null) {
-            ne0Var.b();
-            this.n = null;
-        } else {
-            if (this.n == document) {
-                return;
+        float f = z ? 1.0f : 0.0f;
+        if (!z2) {
+            this.b = f;
+            TextView textView = this.d.V;
+            if (textView != null) {
+                textView.setAlpha((f * 0.2f) + 0.8f);
             }
-            this.n = document;
-            TLRPC.PhotoSize x = ud4.x(document.thumbs, gl.M(100.0f), false, null, false);
-            ne0Var.k(iq5.b(document), "100_100", iq5.c(x, document), "100_100", rq3.f(document, etb.a7, 0.3f, null), starGift);
+            invalidate();
+            return;
         }
+        float f2 = this.b;
+        if (f2 == f) {
+            return;
+        }
+        nva nvaVar2 = new nva(new pn4(f2 * 100.0f));
+        ova ovaVar = new ova(f * 100.0f);
+        ovaVar.b(z ? 500.0f : 650.0f);
+        ovaVar.a(1.0f);
+        nvaVar2.m = ovaVar;
+        this.c = nvaVar2;
+        nvaVar2.b(new f20(this, (byte) 10));
+        this.c.a(new fx0(this, (byte) 7));
+        this.c.h();
     }
 
-    public long getGiftId() {
-        return this.a;
+    @Override // android.view.View
+    public final void onDraw(Canvas canvas) {
+        super.onDraw(canvas);
+        int i = xtb.O6;
+        p pVar = this.d;
+        canvas.drawColor(pVar.getThemedColor(i));
+        int themedColor = pVar.getThemedColor(xtb.Vi);
+        Paint paint = this.a;
+        paint.setColor(themedColor);
+        canvas.drawCircle(pf6.a0 ? getWidth() - ol.M(28.0f) : ol.M(28.0f), -ol.M(28.0f), Math.max(getWidth(), getHeight()) * this.b, paint);
     }
 }

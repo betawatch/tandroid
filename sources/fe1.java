@@ -1,558 +1,565 @@
 // default package
 
-import android.content.Intent;
-import android.graphics.Bitmap;
-import android.graphics.BitmapFactory;
-import android.graphics.drawable.Drawable;
+import android.content.Context;
+import android.content.res.Resources;
+import android.graphics.Rect;
 import android.os.Build;
-import android.os.Bundle;
+import android.os.Handler;
 import android.util.Log;
-import android.util.Pair;
+import android.view.Gravity;
+import android.view.KeyEvent;
+import android.view.LayoutInflater;
+import android.view.MenuItem;
 import android.view.View;
-import java.io.BufferedReader;
-import java.io.BufferedWriter;
-import java.io.File;
-import java.io.IOException;
-import java.io.InputStream;
-import java.io.InputStreamReader;
-import java.io.OutputStream;
-import java.io.OutputStreamWriter;
-import java.io.Serializable;
-import java.net.ConnectException;
-import java.net.HttpURLConnection;
-import java.net.URL;
-import java.net.UnknownHostException;
+import android.view.ViewTreeObserver;
+import android.widget.FrameLayout;
+import android.widget.HeaderViewListAdapter;
+import android.widget.ListAdapter;
+import android.widget.PopupWindow;
+import android.widget.TextView;
+import java.lang.reflect.Method;
 import java.util.ArrayList;
-import java.util.List;
-import java.util.zip.GZIPInputStream;
-import java.util.zip.GZIPOutputStream;
-import org.telegram.messenger.ImageReceiver;
-import org.telegram.messenger.camera.CameraController;
-import org.telegram.tgnet.ResultCallback;
-import org.telegram.tgnet.TLRPC;
-import org.telegram.tgnet.tl.TL_stars;
-import org.telegram.tgnet.tl.TL_stats;
-import org.telegram.ui.ActionBar.ActionBarLayout;
-import org.telegram.ui.ActionBar.e;
-import org.telegram.ui.ChatsWidgetConfigActivity;
-import org.telegram.ui.Components.ChatActivityEnterView;
-import org.telegram.ui.Components.ChatAttachAlertPhotoLayout;
-import org.telegram.ui.Components.UndoView;
-import org.telegram.ui.Components.p;
-import org.telegram.ui.LaunchActivity;
+import java.util.WeakHashMap;
+import org.telegram.messenger.beta.R;
 
-/* compiled from: r8-map-id-f62e236920763c998eb624a0ee24bec0d616b5d14d253ce5ce80e1d3a8d76c43 */
-/* loaded from: classes2.dex */
-public final /* synthetic */ class fe1 implements za3, ed, thc, nq5, f26, d89, mi7, nq0, ft5, kb9, CameraController.VideoTakeCallback, lc8, g22, khb, im4, ResultCallback, xv3, m7 {
-    public final /* synthetic */ byte a;
-    public final /* synthetic */ Object b;
+/* compiled from: r8-map-id-a1fbd2bd6d1f506293aad2a8b3024b9d8b92e90e827b38a0958e3a1a37fff2c9 */
+/* loaded from: classes.dex */
+public final class fe1 extends n67 implements View.OnKeyListener, PopupWindow.OnDismissListener {
+    public View E;
+    public View F;
+    public int G;
+    public boolean H;
+    public boolean I;
+    public int J;
+    public int K;
+    public boolean M;
+    public w67 N;
+    public ViewTreeObserver O;
+    public o67 P;
+    public boolean Q;
+    public final Context b;
+    public final int c;
+    public final int d;
+    public final boolean e;
+    public final Handler f;
+    public final ArrayList h = new ArrayList();
+    public final ArrayList n = new ArrayList();
+    public final gq r = new gq(this, 2);
+    public final ed s = new ed(this, 5);
+    public final ls9 w = new ls9((Object) this, (byte) 14);
+    public int x = 0;
+    public int y = 0;
+    public boolean L = false;
 
-    public /* synthetic */ fe1(br1 br1Var, boolean z) {
-        this.a = (byte) 9;
-        this.b = br1Var;
+    public fe1(Context context, View view, int i, boolean z) {
+        this.b = context;
+        this.E = view;
+        this.d = i;
+        this.e = z;
+        WeakHashMap weakHashMap = knc.a;
+        this.G = view.getLayoutDirection() != 1 ? 1 : 0;
+        Resources resources = context.getResources();
+        this.c = Math.max(resources.getDisplayMetrics().widthPixels / 2, resources.getDimensionPixelSize(R.dimen.abc_config_prefDialogWidth));
+        this.f = new Handler();
     }
 
-    @Override // khb
-    public final void C(long j, int i, ga8 ga8Var) {
-        ga8Var.run();
+    @Override // fqa
+    public final boolean a() {
+        ArrayList arrayList = this.n;
+        return arrayList.size() > 0 && ((ee1) arrayList.get(0)).a.P.isShowing();
     }
 
-    @Override // za3
-    public final void a(ab3 ab3Var) {
-        re1 re1Var = (re1) this.b;
-        qe1 qe1Var = (qe1) ab3Var;
-        qe1Var.clear();
-        re1Var.b.add(qe1Var);
-    }
-
-    public final ge1 b(u07 u07Var) {
-        he1 he1Var = (he1) this.b;
-        URL url = (URL) u07Var.b;
-        String c = nye.c("CctTransportBackend");
-        if (Log.isLoggable(c, 4)) {
-            Log.i(c, String.format("Making request to: %s", url));
-        }
-        HttpURLConnection httpURLConnection = (HttpURLConnection) url.openConnection();
-        httpURLConnection.setConnectTimeout(30000);
-        httpURLConnection.setReadTimeout(130000);
-        httpURLConnection.setDoOutput(true);
-        httpURLConnection.setInstanceFollowRedirects(false);
-        httpURLConnection.setRequestMethod("POST");
-        httpURLConnection.setRequestProperty("User-Agent", "datatransport/3.3.0 android/");
-        httpURLConnection.setRequestProperty("Content-Encoding", "gzip");
-        httpURLConnection.setRequestProperty("Content-Type", "application/json");
-        httpURLConnection.setRequestProperty("Accept-Encoding", "gzip");
-        String str = (String) u07Var.d;
-        if (str != null) {
-            httpURLConnection.setRequestProperty("X-Goog-Api-Key", str);
-        }
-        try {
-            OutputStream outputStream = httpURLConnection.getOutputStream();
-            try {
-                GZIPOutputStream gZIPOutputStream = new GZIPOutputStream(outputStream);
-                try {
-                    th4 th4Var = he1Var.a;
-                    i80 i80Var = (i80) u07Var.c;
-                    BufferedWriter bufferedWriter = new BufferedWriter(new OutputStreamWriter(gZIPOutputStream));
-                    wz5 wz5Var = (wz5) th4Var.b;
-                    c06 c06Var = new c06(bufferedWriter, wz5Var.a, wz5Var.b, wz5Var.c, wz5Var.d);
-                    c06Var.h(i80Var);
-                    c06Var.j();
-                    c06Var.b.flush();
-                    gZIPOutputStream.close();
-                    if (outputStream != null) {
-                        outputStream.close();
-                    }
-                    int responseCode = httpURLConnection.getResponseCode();
-                    Integer valueOf = Integer.valueOf(responseCode);
-                    String c2 = nye.c("CctTransportBackend");
-                    if (Log.isLoggable(c2, 4)) {
-                        Log.i(c2, String.format("Status Code: %d", valueOf));
-                    }
-                    nye.a(httpURLConnection.getHeaderField("Content-Type"), "CctTransportBackend", "Content-Type: %s");
-                    nye.a(httpURLConnection.getHeaderField("Content-Encoding"), "CctTransportBackend", "Content-Encoding: %s");
-                    if (responseCode == 302 || responseCode == 301 || responseCode == 307) {
-                        return new ge1(responseCode, new URL(httpURLConnection.getHeaderField("Location")), 0L);
-                    }
-                    if (responseCode != 200) {
-                        return new ge1(responseCode, null, 0L);
-                    }
-                    InputStream inputStream = httpURLConnection.getInputStream();
-                    try {
-                        InputStream gZIPInputStream = "gzip".equals(httpURLConnection.getHeaderField("Content-Encoding")) ? new GZIPInputStream(inputStream) : inputStream;
-                        try {
-                            ge1 ge1Var = new ge1(responseCode, null, oa0.a(new BufferedReader(new InputStreamReader(gZIPInputStream))).a);
-                            if (gZIPInputStream != null) {
-                                gZIPInputStream.close();
-                            }
-                            if (inputStream != null) {
-                                inputStream.close();
-                            }
-                            return ge1Var;
-                        } finally {
-                        }
-                    } finally {
-                    }
-                } finally {
-                }
-            } finally {
-            }
-        } catch (ConnectException e) {
-            e = e;
-            nye.b("CctTransportBackend", "Couldn't open connection, returning with 500", e);
-            return new ge1(500, null, 0L);
-        } catch (UnknownHostException e2) {
-            e = e2;
-            nye.b("CctTransportBackend", "Couldn't open connection, returning with 500", e);
-            return new ge1(500, null, 0L);
-        } catch (IOException e3) {
-            e = e3;
-            nye.b("CctTransportBackend", "Couldn't encode request, returning with 400", e);
-            return new ge1(400, null, 0L);
-        } catch (w44 e4) {
-            e = e4;
-            nye.b("CctTransportBackend", "Couldn't encode request, returning with 400", e);
-            return new ge1(400, null, 0L);
-        }
-    }
-
-    @Override // nq5
-    public final void b0(ImageReceiver imageReceiver, boolean z, boolean z2, boolean z3) {
-        t69 y;
-        ol1 ol1Var;
-        rl1 rl1Var = (rl1) this.b;
-        if (!z || (y = rl1Var.J.y()) == null) {
-            return;
-        }
-        z77 z77Var = rl1Var.Q0;
-        byte b = 0;
-        if (z77Var == null || z77Var.o1) {
-            if (y.b0 < 1) {
-                y.stop();
-                y.I(y.e[0] - 1, false, false);
-                return;
-            }
-            return;
-        }
-        z77Var.o1 = true;
-        y.I(0, false, false);
-        gl.d3(new nl1(y, b));
-        if (z77Var.n1 || rl1Var.M1) {
-            z77Var.n1 = false;
-            rl1Var.M1 = false;
-            try {
-                rl1Var.performHapticFeedback(3, 2);
-            } catch (Exception unused) {
-            }
-            if (rl1Var.getContext() instanceof LaunchActivity) {
-                ((LaunchActivity) rl1Var.getContext()).w0.c(false);
-            }
-            TLRPC.VideoSize videoSize = rl1Var.J1;
-            if (videoSize == null || (ol1Var = rl1Var.g1) == null) {
-                return;
-            }
-            ol1Var.r(rl1Var, rl1Var.I1, videoSize);
-        }
-    }
-
-    @Override // kb9
-    public final boolean c(int i, View view) {
-        Object O;
-        p42 p42Var = (p42) this.b;
-        cc9 adapter = p42Var.K.getAdapter();
-        h42 h42Var = p42Var.M;
-        if (adapter == h42Var) {
-            O = h42Var.E(i);
-        } else {
-            o42 o42Var = p42Var.P;
-            O = o42Var.O(o42Var.S(i), o42Var.Q(i));
-        }
-        return p42Var.h0(view, O);
-    }
-
-    @Override // d89
-    public final void d(ArrayList arrayList) {
-        xp1 xp1Var = (xp1) this.b;
-        ov1 ov1Var = xp1Var.p;
-        if (ov1Var.getParentActivity() == null || ov1Var.getParentActivity() == null) {
-            return;
-        }
-        wp1 wp1Var = new wp1(xp1Var, ov1Var, ov1Var.getParentActivity(), ov1Var.Da, arrayList);
-        boolean X7 = ov1Var.X7();
-        wp1Var.g0 = X7;
-        wp1Var.h = X7;
-        wp1Var.n0 = false;
-        ov1Var.M5(false);
-        ov1Var.showDialog(wp1Var);
-    }
-
-    @Override // xv3
-    public final void e() {
-        ChatsWidgetConfigActivity chatsWidgetConfigActivity = (ChatsWidgetConfigActivity) this.b;
-        int i = ChatsWidgetConfigActivity.G;
-        Intent intent = new Intent();
-        intent.putExtra("appWidgetId", chatsWidgetConfigActivity.F);
-        chatsWidgetConfigActivity.setResult(-1, intent);
-        chatsWidgetConfigActivity.finish();
-    }
-
-    @Override // thc
-    public final void f(Object obj, Object obj2, Number number, Serializable serializable, Serializable serializable2) {
-        qj1 qj1Var = (qj1) this.b;
-        hdc hdcVar = (hdc) obj;
-        sj1 sj1Var = qj1Var.f;
-        Object obj3 = hdcVar.H;
-        if (obj3 instanceof TL_stars.StarsTransaction) {
-            m4b.l1(qj1Var.getContext(), true, sj1Var.e, qj1Var.c, (TL_stars.StarsTransaction) hdcVar.H, qj1Var.b);
-        } else if (obj3 instanceof TL_stats.BroadcastRevenueTransaction) {
-            wj1.N(qj1Var.getContext(), qj1Var.c, (TL_stats.BroadcastRevenueTransaction) hdcVar.H, sj1Var.e, qj1Var.b);
-        }
-    }
-
-    @Override // ft5
-    public final boolean g(th4 th4Var, int i, Bundle bundle) {
-        lz1 lz1Var = (lz1) this.b;
-        ChatActivityEnterView chatActivityEnterView = lz1Var.g2;
-        if (chatActivityEnterView.T7) {
-            return true;
-        }
-        int i2 = o11.a;
-        if (Build.VERSION.SDK_INT >= 25 && (i & 1) != 0) {
-            try {
-                ((ht5) th4Var.b).h();
-            } catch (Exception unused) {
-                return false;
+    @Override // x67
+    public final boolean b(wjb wjbVar) {
+        ArrayList arrayList = this.n;
+        int size = arrayList.size();
+        int i = 0;
+        while (i < size) {
+            Object obj = arrayList.get(i);
+            i++;
+            ee1 ee1Var = (ee1) obj;
+            if (wjbVar == ee1Var.b) {
+                ee1Var.a.c.requestFocus();
+                return true;
             }
         }
-        ht5 ht5Var = (ht5) th4Var.b;
-        if (!ht5Var.getDescription().hasMimeType("image/gif") && !oca.w0(ht5Var.f(), null)) {
-            lz1Var.J(ht5Var.f(), ht5Var.getDescription().getMimeType(0));
-            return true;
-        }
-        if (chatActivityEnterView.c()) {
-            ij.I(chatActivityEnterView.D3, chatActivityEnterView.E3.a(), new t01((Object) lz1Var, (Object) th4Var, (byte) 23), chatActivityEnterView.K4);
-            return true;
-        }
-        lz1Var.L(th4Var, true, 0, 0);
-        return true;
-    }
-
-    @Override // g22
-    public final float get() {
-        return ((b22) this.b).getBottom();
-    }
-
-    public final void h(String str) {
-        ov1 ov1Var = ((xt1) this.b).R;
-        if (str.startsWith("@")) {
-            ov1Var.getMessagesController().H3(str.substring(1), ov1Var, 0, null);
-            return;
-        }
-        if (str.startsWith("#") || str.startsWith("$")) {
-            yk3 yk3Var = new yk3(null);
-            yk3Var.p2 = str;
-            ov1Var.presentFragment(yk3Var);
-        } else {
-            if (!str.startsWith("/")) {
-                ov1Var.Oa(0, str, null, null, false);
-                return;
-            }
-            ov1Var.a0.L1(null, str, false, false);
-            if (ov1Var.a0.getFieldText() == null) {
-                ov1Var.D7(false);
-            }
-        }
-    }
-
-    @Override // mi7
-    public final void i(boolean z) {
-        wn5 wn5Var;
-        wn5 wn5Var2;
-        wn5 wn5Var3;
-        wn5 wn5Var4;
-        wn5 wn5Var5;
-        byte b = this.a;
-        Object obj = this.b;
-        switch (b) {
-            case 9:
-                ov1 ov1Var = ((br1) obj).b.b;
-                ov1Var.Ha(ov1Var.s4, true);
-                break;
-            case 10:
-                ov1 ov1Var2 = ((lt1) obj).i1;
-                if (z) {
-                    ov1Var2.i6();
-                    UndoView undoView = ov1Var2.N3;
-                    if (undoView != null) {
-                        undoView.j(76, 0L, null);
-                        break;
-                    }
-                }
-                break;
-            default:
-                eh2 eh2Var = ((wg2) obj).i1;
-                if (z) {
-                    wn5Var = ((e) eh2Var).parentLayout;
-                    if (wn5Var != null) {
-                        wn5Var2 = ((e) eh2Var).parentLayout;
-                        List fragmentStack = wn5Var2.getFragmentStack();
-                        wn5Var3 = ((e) eh2Var).parentLayout;
-                        e eVar = (e) fragmentStack.get(wn5Var3.getFragmentStack().size() - 2);
-                        if (!(eVar instanceof ha2)) {
-                            eh2Var.finishFragment();
-                            break;
-                        } else {
-                            eVar.removeSelfFromStack();
-                            Bundle bundle = new Bundle();
-                            bundle.putLong("chat_id", eh2Var.N);
-                            ha2 ha2Var = new ha2(bundle);
-                            ha2Var.q0(eh2Var.r);
-                            wn5Var4 = ((e) eh2Var).parentLayout;
-                            wn5Var5 = ((e) eh2Var).parentLayout;
-                            ((ActionBarLayout) wn5Var4).b(wn5Var5.getFragmentStack().size() - 1, ha2Var);
-                            eh2Var.finishFragment();
-                            ha2Var.c.j(76, 0L, null);
-                            break;
-                        }
-                    }
-                }
-                break;
-        }
-    }
-
-    @Override // m7
-    public final void k(int i) {
-        kn2 kn2Var = ((p) this.b).a;
-        if (i == 1 || i == 2) {
-            kn2Var.a(i == 2);
-        } else if (i == 3) {
-            kn2Var.b();
-        }
-    }
-
-    @Override // f26
-    public final void l(Exception exc) {
-        ((pq0) this.b).setClickable(false);
-    }
-
-    @Override // khb
-    public final boolean n(long j, int i, int i2, int i3, lhb lhbVar) {
-        c92 c92Var = (c92) ((b92) this.b).T;
-        ImageReceiver imageReceiver = c92Var.a;
-        lhbVar.c = imageReceiver;
-        lhbVar.l = imageReceiver;
-        b92 b92Var = c92Var.H;
-        lhbVar.m = b92Var;
-        boolean z = b92Var.w;
-        c92 c92Var2 = c92Var.L.e;
-        lhbVar.a = c92Var2;
-        lhbVar.k = c92Var2.getAlpha();
-        lhbVar.h = 0.0f;
-        lhbVar.i = gl.q.y;
-        lhbVar.g = (View) c92Var.getParent();
-        return true;
-    }
-
-    @Override // org.telegram.tgnet.ResultCallback
-    public final void onComplete(Object obj) {
-        dg2 dg2Var = (dg2) this.b;
-        Pair pair = (Pair) obj;
-        if (pair != null) {
-            dg2Var.a.put((Long) pair.first, (Bitmap) pair.second);
-        }
-    }
-
-    @Override // org.telegram.messenger.camera.CameraController.VideoTakeCallback
-    public final void onFinishVideoRecording(String str, long j) {
-        int i;
-        int i2;
-        rr6 rr6Var;
-        d62 d62Var = (d62) this.b;
-        ChatAttachAlertPhotoLayout chatAttachAlertPhotoLayout = d62Var.e;
-        j22 j22Var = chatAttachAlertPhotoLayout.d;
-        if (d62Var.a == null || j22Var.W0 || chatAttachAlertPhotoLayout.e0 == null) {
-            return;
-        }
-        ChatAttachAlertPhotoLayout.J1 = false;
-        try {
-            BitmapFactory.Options options = new BitmapFactory.Options();
-            options.inJustDecodeBounds = true;
-            BitmapFactory.decodeFile(new File(str).getAbsolutePath(), options);
-            i = options.outWidth;
-            try {
-                i2 = options.outHeight;
-            } catch (Exception unused) {
-                i2 = 0;
-                int i3 = i;
-                int i4 = ChatAttachAlertPhotoLayout.N1;
-                ChatAttachAlertPhotoLayout.N1 = i4 - 1;
-                rr6Var = new rr6(i4, d62Var.a.getAbsolutePath(), 0, true, i3, i2);
-                rr6Var.E = (int) (j / 1000.0f);
-                rr6Var.c = str;
-                if (j22Var.Z1 != 0) {
-                    jr6 jr6Var = new jr6();
-                    rr6Var.A = jr6Var;
-                    jr6Var.l = true;
-                    jr6Var.u = false;
-                    jr6Var.v = 1.0f;
-                }
-                chatAttachAlertPhotoLayout.C0(rr6Var, false, false);
-            }
-        } catch (Exception unused2) {
-            i = 0;
-        }
-        int i32 = i;
-        int i42 = ChatAttachAlertPhotoLayout.N1;
-        ChatAttachAlertPhotoLayout.N1 = i42 - 1;
-        rr6Var = new rr6(i42, d62Var.a.getAbsolutePath(), 0, true, i32, i2);
-        rr6Var.E = (int) (j / 1000.0f);
-        rr6Var.c = str;
-        if (j22Var.Z1 != 0 && chatAttachAlertPhotoLayout.e0.isFrontface()) {
-            jr6 jr6Var2 = new jr6();
-            rr6Var.A = jr6Var2;
-            jr6Var2.l = true;
-            jr6Var2.u = false;
-            jr6Var2.v = 1.0f;
-        }
-        chatAttachAlertPhotoLayout.C0(rr6Var, false, false);
-    }
-
-    @Override // ed
-    public final void r(hd hdVar, int i) {
-        int i2;
-        byte b = this.a;
-        byte b2 = 0;
-        Object obj = this.b;
-        switch (b) {
-            case 2:
-                ((ui1) obj).i0(hdVar);
-                break;
-            case 6:
-                ((vm1) obj).run();
-                break;
-            case 8:
-                ov1 ov1Var = ((cr1) obj).b;
-                ov1Var.finishFragment();
-                ov1Var.getNotificationCenter().k(128, ov1Var.e4);
-                break;
-            case 12:
-                ov1 ov1Var2 = ((st1) obj).a.R;
-                i2 = ((e) ov1Var2).currentAccount;
-                dg2.e(i2).a(ov1Var2.l6, true, true);
-                break;
-            case 13:
-                ((fz1) obj).a.V0.p();
-                break;
-            case 15:
-                ((sy1) obj).run();
-                fg7.e1().edit().putBoolean("trimvoicehint", false).apply();
-                break;
-            case 19:
-                ((j72) obj).a.Q.p();
-                break;
-            case 22:
-                ((na2) obj).b.e0();
-                break;
-            case 23:
-                pb2 pb2Var = (pb2) obj;
-                boolean z = pb2Var.s;
-                if (!z || pb2Var.h.linked_chat_id != 0) {
-                    hd[] hdVarArr = {new hd(3, null, pb2Var.getParentActivity())};
-                    TLRPC.TL_channels_setDiscussionGroup tL_channels_setDiscussionGroup = new TLRPC.TL_channels_setDiscussionGroup();
-                    if (z) {
-                        tL_channels_setDiscussionGroup.broadcast = fg7.i1(pb2Var.f);
-                        tL_channels_setDiscussionGroup.group = new TLRPC.TL_inputChannelEmpty();
-                    } else {
-                        tL_channels_setDiscussionGroup.broadcast = new TLRPC.TL_inputChannelEmpty();
-                        tL_channels_setDiscussionGroup.group = fg7.i1(pb2Var.f);
-                    }
-                    gl.e3(new db2(pb2Var, hdVarArr, pb2Var.getConnectionsManager().sendRequest(tL_channels_setDiscussionGroup, new pl(pb2Var, hdVarArr, (byte) 21)), b2), 500L);
-                    break;
-                }
-                break;
-            default:
-                ((ke) obj).a(1);
-                break;
-        }
-    }
-
-    @Override // im4
-    public final boolean run() {
-        TLRPC.Message message;
-        gg5 gg5Var;
-        yc2 yc2Var = (yc2) this.b;
-        z77 z77Var = yc2Var.Q5;
-        if (z77Var == null || (message = z77Var.k) == null) {
+        if (!wjbVar.hasVisibleItems()) {
             return false;
         }
-        if (z77Var.D != 29 || ((gg5Var = yc2Var.X5) != null && gg5Var.i)) {
-            return (message.noforwards && !z77.c3(message)) || yc2Var.Q5.R4() || yc2Var.Q5.y2();
+        l(wjbVar);
+        w67 w67Var = this.N;
+        if (w67Var != null) {
+            w67Var.C(wjbVar);
         }
         return true;
     }
 
-    @Override // org.telegram.tgnet.ResultCallback
-    public final void onError(TLRPC.TL_error tL_error) {
+    @Override // x67
+    public final boolean c() {
+        return false;
     }
 
-    public /* synthetic */ fe1(Object obj, byte b) {
-        this.a = b;
-        this.b = obj;
+    @Override // fqa
+    public final void dismiss() {
+        ArrayList arrayList = this.n;
+        int size = arrayList.size();
+        if (size > 0) {
+            ee1[] ee1VarArr = (ee1[]) arrayList.toArray(new ee1[size]);
+            for (int i = size - 1; i >= 0; i--) {
+                ee1 ee1Var = ee1VarArr[i];
+                if (ee1Var.a.P.isShowing()) {
+                    ee1Var.a.dismiss();
+                }
+            }
+        }
     }
 
-    @Override // nq5
-    public final void L(ImageReceiver imageReceiver) {
+    @Override // fqa
+    public final wt3 e() {
+        ArrayList arrayList = this.n;
+        if (arrayList.isEmpty()) {
+            return null;
+        }
+        return ((ee1) z00.g(1, arrayList)).a.c;
     }
 
-    @Override // khb
-    public final void j(boolean z) {
+    @Override // x67
+    public final void f(d67 d67Var, boolean z) {
+        ArrayList arrayList = this.n;
+        int size = arrayList.size();
+        int i = 0;
+        while (true) {
+            if (i >= size) {
+                i = -1;
+                break;
+            } else if (d67Var == ((ee1) arrayList.get(i)).b) {
+                break;
+            } else {
+                i++;
+            }
+        }
+        if (i >= 0) {
+            int i2 = i + 1;
+            if (i2 < arrayList.size()) {
+                ((ee1) arrayList.get(i2)).b.c(false);
+            }
+            ee1 ee1Var = (ee1) arrayList.remove(i);
+            d67 d67Var2 = ee1Var.b;
+            v67 v67Var = ee1Var.a;
+            zp zpVar = v67Var.P;
+            d67Var2.r(this);
+            if (this.Q) {
+                r67.b(zpVar, null);
+                zpVar.setAnimationStyle(0);
+            }
+            v67Var.dismiss();
+            int size2 = arrayList.size();
+            if (size2 > 0) {
+                this.G = ((ee1) arrayList.get(size2 - 1)).c;
+            } else {
+                View view = this.E;
+                WeakHashMap weakHashMap = knc.a;
+                this.G = view.getLayoutDirection() == 1 ? 0 : 1;
+            }
+            if (size2 != 0) {
+                if (z) {
+                    ((ee1) arrayList.get(0)).b.c(false);
+                    return;
+                }
+                return;
+            }
+            dismiss();
+            w67 w67Var = this.N;
+            if (w67Var != null) {
+                w67Var.f(d67Var, true);
+            }
+            ViewTreeObserver viewTreeObserver = this.O;
+            if (viewTreeObserver != null) {
+                if (viewTreeObserver.isAlive()) {
+                    this.O.removeGlobalOnLayoutListener(this.r);
+                }
+                this.O = null;
+            }
+            this.F.removeOnAttachStateChangeListener(this.s);
+            this.P.onDismiss();
+        }
     }
 
-    @Override // org.telegram.tgnet.ResultCallback
-    public final void onError(Throwable th) {
+    @Override // x67
+    public final void g(w67 w67Var) {
+        this.N = w67Var;
     }
 
-    @Override // nq5
-    public final void B0(int i, Drawable drawable) {
+    @Override // fqa
+    public final void h() {
+        if (a()) {
+            return;
+        }
+        ArrayList arrayList = this.h;
+        int size = arrayList.size();
+        int i = 0;
+        while (i < size) {
+            Object obj = arrayList.get(i);
+            i++;
+            u((d67) obj);
+        }
+        arrayList.clear();
+        View view = this.E;
+        this.F = view;
+        if (view != null) {
+            boolean z = this.O == null;
+            ViewTreeObserver viewTreeObserver = view.getViewTreeObserver();
+            this.O = viewTreeObserver;
+            if (z) {
+                viewTreeObserver.addOnGlobalLayoutListener(this.r);
+            }
+            this.F.addOnAttachStateChangeListener(this.s);
+        }
+    }
+
+    @Override // x67
+    public final void j() {
+        ArrayList arrayList = this.n;
+        int size = arrayList.size();
+        int i = 0;
+        while (i < size) {
+            Object obj = arrayList.get(i);
+            i++;
+            ListAdapter adapter = ((ee1) obj).a.c.getAdapter();
+            if (adapter instanceof HeaderViewListAdapter) {
+                adapter = ((HeaderViewListAdapter) adapter).getWrappedAdapter();
+            }
+            ((a67) adapter).notifyDataSetChanged();
+        }
+    }
+
+    @Override // n67
+    public final void l(d67 d67Var) {
+        d67Var.b(this, this.b);
+        if (a()) {
+            u(d67Var);
+        } else {
+            this.h.add(d67Var);
+        }
+    }
+
+    @Override // n67
+    public final void n(View view) {
+        if (this.E != view) {
+            this.E = view;
+            int i = this.x;
+            WeakHashMap weakHashMap = knc.a;
+            this.y = Gravity.getAbsoluteGravity(i, view.getLayoutDirection());
+        }
+    }
+
+    @Override // n67
+    public final void o(boolean z) {
+        this.L = z;
+    }
+
+    @Override // android.widget.PopupWindow.OnDismissListener
+    public final void onDismiss() {
+        ee1 ee1Var;
+        ArrayList arrayList = this.n;
+        int size = arrayList.size();
+        int i = 0;
+        while (true) {
+            if (i >= size) {
+                ee1Var = null;
+                break;
+            }
+            ee1Var = (ee1) arrayList.get(i);
+            if (!ee1Var.a.P.isShowing()) {
+                break;
+            } else {
+                i++;
+            }
+        }
+        if (ee1Var != null) {
+            ee1Var.b.c(false);
+        }
+    }
+
+    @Override // android.view.View.OnKeyListener
+    public final boolean onKey(View view, int i, KeyEvent keyEvent) {
+        if (keyEvent.getAction() != 1 || i != 82) {
+            return false;
+        }
+        dismiss();
+        return true;
+    }
+
+    @Override // n67
+    public final void p(int i) {
+        if (this.x != i) {
+            this.x = i;
+            View view = this.E;
+            WeakHashMap weakHashMap = knc.a;
+            this.y = Gravity.getAbsoluteGravity(i, view.getLayoutDirection());
+        }
+    }
+
+    @Override // n67
+    public final void q(int i) {
+        this.H = true;
+        this.J = i;
+    }
+
+    @Override // n67
+    public final void r(PopupWindow.OnDismissListener onDismissListener) {
+        this.P = (o67) onDismissListener;
+    }
+
+    @Override // n67
+    public final void s(boolean z) {
+        this.M = z;
+    }
+
+    @Override // n67
+    public final void t(int i) {
+        this.I = true;
+        this.K = i;
+    }
+
+    /* JADX WARN: Multi-variable type inference failed */
+    /* JADX WARN: Removed duplicated region for block: B:35:0x0168  */
+    /* JADX WARN: Removed duplicated region for block: B:38:0x0174  */
+    /* JADX WARN: Removed duplicated region for block: B:41:0x01b5  */
+    /* JADX WARN: Removed duplicated region for block: B:58:0x01bf  */
+    /* JADX WARN: Removed duplicated region for block: B:60:0x0179  */
+    /* JADX WARN: Removed duplicated region for block: B:64:0x016a  */
+    /* JADX WARN: Type inference failed for: r17v0 */
+    /* JADX WARN: Type inference failed for: r17v1 */
+    /* JADX WARN: Type inference failed for: r17v4 */
+    /* JADX WARN: Type inference failed for: r17v5 */
+    /* JADX WARN: Type inference failed for: r17v6 */
+    /* JADX WARN: Type inference failed for: r3v0, types: [android.view.LayoutInflater] */
+    /*
+        Code decompiled incorrectly, please refer to instructions dump.
+    */
+    public final void u(d67 d67Var) {
+        boolean z;
+        boolean z2;
+        View view;
+        ee1 ee1Var;
+        int i;
+        int i2;
+        int i3;
+        int width;
+        MenuItem menuItem;
+        a67 a67Var;
+        int i4;
+        int firstVisiblePosition;
+        Context context = this.b;
+        ?? from = LayoutInflater.from(context);
+        a67 a67Var2 = new a67(d67Var, from, this.e, R.layout.abc_cascading_menu_item_layout);
+        if (!a() && this.L) {
+            a67Var2.c = true;
+        } else if (a()) {
+            int size = d67Var.f.size();
+            int i5 = 0;
+            while (true) {
+                if (i5 >= size) {
+                    z = false;
+                    break;
+                }
+                MenuItem item = d67Var.getItem(i5);
+                if (item.isVisible() && item.getIcon() != null) {
+                    z = true;
+                    break;
+                }
+                i5++;
+            }
+            a67Var2.c = z;
+        }
+        int m = n67.m(a67Var2, context, this.c);
+        v67 v67Var = new v67(context, null, this.d);
+        v67Var.T = this.w;
+        v67Var.G = this;
+        zp zpVar = v67Var.P;
+        zpVar.setOnDismissListener(this);
+        v67Var.F = this.E;
+        v67Var.x = this.y;
+        v67Var.O = true;
+        zpVar.setFocusable(true);
+        zpVar.setInputMethodMode(2);
+        v67Var.p(a67Var2);
+        v67Var.r(m);
+        v67Var.x = this.y;
+        ArrayList arrayList = this.n;
+        if (arrayList.size() > 0) {
+            ee1Var = (ee1) z00.g(1, arrayList);
+            d67 d67Var2 = ee1Var.b;
+            int size2 = d67Var2.f.size();
+            int i6 = 0;
+            while (true) {
+                if (i6 >= size2) {
+                    menuItem = null;
+                    break;
+                }
+                menuItem = d67Var2.getItem(i6);
+                if (menuItem.hasSubMenu() && d67Var == menuItem.getSubMenu()) {
+                    break;
+                } else {
+                    i6++;
+                }
+            }
+            if (menuItem == null) {
+                view = null;
+                z2 = 0;
+            } else {
+                wt3 wt3Var = ee1Var.a.c;
+                ListAdapter adapter = wt3Var.getAdapter();
+                if (adapter instanceof HeaderViewListAdapter) {
+                    HeaderViewListAdapter headerViewListAdapter = (HeaderViewListAdapter) adapter;
+                    i4 = headerViewListAdapter.getHeadersCount();
+                    a67Var = (a67) headerViewListAdapter.getWrappedAdapter();
+                } else {
+                    a67Var = (a67) adapter;
+                    i4 = 0;
+                }
+                int count = a67Var.getCount();
+                int i7 = 0;
+                z2 = 0;
+                z2 = 0;
+                while (true) {
+                    if (i7 >= count) {
+                        i7 = -1;
+                        break;
+                    } else if (menuItem == a67Var.getItem(i7)) {
+                        break;
+                    } else {
+                        i7++;
+                    }
+                }
+                view = (i7 == -1 || (firstVisiblePosition = (i7 + i4) - wt3Var.getFirstVisiblePosition()) < 0 || firstVisiblePosition >= wt3Var.getChildCount()) ? null : wt3Var.getChildAt(firstVisiblePosition);
+            }
+        } else {
+            z2 = 0;
+            view = null;
+            ee1Var = null;
+        }
+        if (view != null) {
+            if (Build.VERSION.SDK_INT <= 28) {
+                Method method = v67.U;
+                if (method != null) {
+                    try {
+                        Object[] objArr = new Object[1];
+                        objArr[z2] = Boolean.FALSE;
+                        method.invoke(zpVar, objArr);
+                    } catch (Exception unused) {
+                        Log.i("MenuPopupWindow", "Could not invoke setTouchModal() on PopupWindow. Oh well.");
+                    }
+                }
+            } else {
+                s67.a(zpVar, z2);
+            }
+            r67.a(zpVar, null);
+            wt3 wt3Var2 = ((ee1) arrayList.get(arrayList.size() - 1)).a.c;
+            int[] iArr = new int[2];
+            wt3Var2.getLocationOnScreen(iArr);
+            Rect rect = new Rect();
+            this.F.getWindowVisibleDisplayFrame(rect);
+            if (this.G == 1) {
+                if (wt3Var2.getWidth() + iArr[0] + m > rect.right) {
+                    i = 0;
+                    boolean z3 = i != 1;
+                    this.G = i;
+                    if (Build.VERSION.SDK_INT < 26) {
+                        v67Var.F = view;
+                        i2 = 0;
+                        i3 = 0;
+                    } else {
+                        int[] iArr2 = new int[2];
+                        this.E.getLocationOnScreen(iArr2);
+                        int[] iArr3 = new int[2];
+                        view.getLocationOnScreen(iArr3);
+                        if ((this.y & 7) == 5) {
+                            iArr2[0] = this.E.getWidth() + iArr2[0];
+                            iArr3[0] = view.getWidth() + iArr3[0];
+                        }
+                        int i8 = iArr3[0] - iArr2[0];
+                        i2 = iArr3[1] - iArr2[1];
+                        i3 = i8;
+                    }
+                    if ((this.y & 5) == 5) {
+                        if (z3) {
+                            width = i3 + view.getWidth();
+                            v67Var.f = width;
+                            v67Var.w = true;
+                            v67Var.s = true;
+                            v67Var.k(i2);
+                        }
+                        width = i3 - m;
+                        v67Var.f = width;
+                        v67Var.w = true;
+                        v67Var.s = true;
+                        v67Var.k(i2);
+                    } else if (z3) {
+                        width = i3 + m;
+                        v67Var.f = width;
+                        v67Var.w = true;
+                        v67Var.s = true;
+                        v67Var.k(i2);
+                    } else {
+                        m = view.getWidth();
+                        width = i3 - m;
+                        v67Var.f = width;
+                        v67Var.w = true;
+                        v67Var.s = true;
+                        v67Var.k(i2);
+                    }
+                }
+                i = 1;
+                if (i != 1) {
+                }
+                this.G = i;
+                if (Build.VERSION.SDK_INT < 26) {
+                }
+                if ((this.y & 5) == 5) {
+                }
+            } else {
+                if (iArr[0] - m >= 0) {
+                    i = 0;
+                    if (i != 1) {
+                    }
+                    this.G = i;
+                    if (Build.VERSION.SDK_INT < 26) {
+                    }
+                    if ((this.y & 5) == 5) {
+                    }
+                }
+                i = 1;
+                if (i != 1) {
+                }
+                this.G = i;
+                if (Build.VERSION.SDK_INT < 26) {
+                }
+                if ((this.y & 5) == 5) {
+                }
+            }
+        } else {
+            if (this.H) {
+                v67Var.f = this.J;
+            }
+            if (this.I) {
+                v67Var.k(this.K);
+            }
+            Rect rect2 = this.a;
+            v67Var.N = rect2 != null ? new Rect(rect2) : null;
+        }
+        arrayList.add(new ee1(v67Var, d67Var, this.G));
+        v67Var.h();
+        wt3 wt3Var3 = v67Var.c;
+        wt3Var3.setOnKeyListener(this);
+        if (ee1Var == null && this.M && d67Var.m != null) {
+            FrameLayout frameLayout = (FrameLayout) from.inflate(R.layout.abc_popup_menu_header_item_layout, wt3Var3, false);
+            TextView textView = (TextView) frameLayout.findViewById(android.R.id.title);
+            frameLayout.setEnabled(false);
+            textView.setText(d67Var.m);
+            wt3Var3.addHeaderView(frameLayout, null, false);
+            v67Var.h();
+        }
     }
 }

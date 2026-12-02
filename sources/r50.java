@@ -1,13 +1,9 @@
 // default package
 
-/* compiled from: r8-map-id-f62e236920763c998eb624a0ee24bec0d616b5d14d253ce5ce80e1d3a8d76c43 */
+/* compiled from: r8-map-id-a1fbd2bd6d1f506293aad2a8b3024b9d8b92e90e827b38a0958e3a1a37fff2c9 */
 /* loaded from: classes.dex */
-public final class r50 implements hv7 {
-    public static final r50 a = new r50();
-    public static final pc4 b = pc4.c("logRequest");
+public abstract class r50 {
+    public abstract void a(int i, CharSequence charSequence);
 
-    @Override // t44
-    public final void a(Object obj, Object obj2) {
-        ((iv7) obj2).a(b, ((i80) ((lh0) obj)).a);
-    }
+    public abstract void b(ek0 ek0Var);
 }

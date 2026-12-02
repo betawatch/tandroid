@@ -1,37 +1,24 @@
 // default package
 
-import org.telegram.tgnet.TLRPC;
+import android.content.Context;
+import android.view.View;
+import org.telegram.tgnet.TLObject;
+import org.telegram.ui.Components.ChatAttachAlertPhotoLayout;
 
-/* compiled from: r8-map-id-f62e236920763c998eb624a0ee24bec0d616b5d14d253ce5ce80e1d3a8d76c43 */
+/* compiled from: r8-map-id-a1fbd2bd6d1f506293aad2a8b3024b9d8b92e90e827b38a0958e3a1a37fff2c9 */
 /* loaded from: classes2.dex */
-public final /* synthetic */ class g72 implements n52, ed {
-    public final /* synthetic */ byte a;
-    public final /* synthetic */ vhc b;
+public final class g72 extends nc0 {
+    public final /* synthetic */ h72 F;
 
-    public /* synthetic */ g72(vhc vhcVar, byte b) {
-        this.a = b;
-        this.b = vhcVar;
+    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
+    public g72(h72 h72Var, Context context) {
+        super(context);
+        this.F = h72Var;
     }
 
-    @Override // n52
-    public final void b(TLRPC.MessageMedia messageMedia, int i, boolean z, int i2, long j) {
-        this.b.a(new wl8(messageMedia));
-    }
-
-    @Override // ed
-    public final void r(hd hdVar, int i) {
-        byte b = this.a;
-        vhc vhcVar = this.b;
-        switch (b) {
-            case 1:
-                if (vhcVar != null) {
-                    vhcVar.a(Boolean.FALSE);
-                    break;
-                }
-                break;
-            default:
-                vhcVar.a(hdVar.g(i, true, true));
-                break;
-        }
+    @Override // nc0, android.widget.FrameLayout, android.view.View
+    public final void onMeasure(int i, int i2) {
+        ChatAttachAlertPhotoLayout chatAttachAlertPhotoLayout = this.F.x;
+        super.onMeasure(View.MeasureSpec.makeMeasureSpec(chatAttachAlertPhotoLayout.W0, TLObject.FLAG_30), View.MeasureSpec.makeMeasureSpec(chatAttachAlertPhotoLayout.W0, TLObject.FLAG_30));
     }
 }

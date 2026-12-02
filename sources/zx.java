@@ -1,70 +1,57 @@
 // default package
 
-import android.view.animation.DecelerateInterpolator;
-import android.view.inputmethod.InputMethodManager;
+import android.os.Handler;
+import android.os.Looper;
+import android.util.Log;
+import java.util.Iterator;
+import java.util.concurrent.TimeUnit;
+import java.util.concurrent.atomic.AtomicBoolean;
 
-/* compiled from: r8-map-id-f62e236920763c998eb624a0ee24bec0d616b5d14d253ce5ce80e1d3a8d76c43 */
-/* loaded from: classes2.dex */
-public final /* synthetic */ class zx implements Runnable {
-    public final /* synthetic */ byte a;
-    public final /* synthetic */ jy b;
+/* compiled from: r8-map-id-a1fbd2bd6d1f506293aad2a8b3024b9d8b92e90e827b38a0958e3a1a37fff2c9 */
+/* loaded from: classes.dex */
+public final class zx implements Runnable {
+    public static Handler f;
+    public final /* synthetic */ ffd e;
+    public volatile int b = 1;
+    public final AtomicBoolean c = new AtomicBoolean();
+    public final AtomicBoolean d = new AtomicBoolean();
+    public final zk7 a = new zk7(this, new yk7(this, 0));
 
-    public /* synthetic */ zx(jy jyVar, byte b) {
-        this.a = b;
-        this.b = jyVar;
+    public zx(ffd ffdVar) {
+        this.e = ffdVar;
+    }
+
+    public final void a() {
+        ffd ffdVar = this.e;
+        Iterator it = ffdVar.j.iterator();
+        int i = 0;
+        while (it.hasNext()) {
+            if (((w35) it.next()).a(ffdVar)) {
+                i++;
+            }
+        }
+        try {
+            ffdVar.i.tryAcquire(i, 5L, TimeUnit.SECONDS);
+        } catch (InterruptedException e) {
+            Log.i("GACSignInLoader", "Unexpected InterruptedException", e);
+            Thread.currentThread().interrupt();
+        }
+    }
+
+    public final void b(Object obj) {
+        Handler handler;
+        synchronized (zx.class) {
+            handler = f;
+            if (handler == null) {
+                handler = new Handler(Looper.getMainLooper());
+                f = handler;
+            }
+        }
+        handler.post(new dxd((Object) this, obj, false, (byte) 7));
     }
 
     @Override // java.lang.Runnable
     public final void run() {
-        byte b = this.a;
-        jy jyVar = this.b;
-        switch (b) {
-            case 0:
-                jyVar.b.invalidate();
-                s12 s12Var = jyVar.d;
-                if (s12Var != null) {
-                    s12Var.invalidate();
-                    break;
-                }
-                break;
-            case 1:
-                jyVar.q();
-                break;
-            case 2:
-                jyVar.U = false;
-                if (!jyVar.N) {
-                    jyVar.q();
-                    break;
-                }
-                break;
-            case 3:
-                if (!jyVar.N) {
-                    if (jyVar.b0 >= 0 && jyVar.T.g > 0) {
-                        jyVar.t();
-                        break;
-                    } else {
-                        jyVar.f();
-                        break;
-                    }
-                }
-                break;
-            default:
-                DecelerateInterpolator decelerateInterpolator = jy.q0;
-                gy gyVar = jyVar.b;
-                if (jyVar.b0 >= 0 && gyVar.getWindowToken() != null) {
-                    try {
-                        InputMethodManager inputMethodManager = (InputMethodManager) gyVar.getContext().getSystemService("input_method");
-                        if (inputMethodManager != null && !inputMethodManager.hideSoftInputFromWindow(gyVar.getWindowToken(), 0, new ey(jyVar, jyVar.c0)) && !jyVar.d0) {
-                            zx zxVar = jyVar.e0;
-                            gl.r(zxVar);
-                            gl.e3(zxVar, 2500L);
-                            break;
-                        }
-                    } catch (Exception e) {
-                        zd4.g(e, true);
-                    }
-                }
-                break;
-        }
+        this.e.a();
     }
 }

@@ -1,6 +1,33 @@
 // default package
 
-/* compiled from: r8-map-id-f62e236920763c998eb624a0ee24bec0d616b5d14d253ce5ce80e1d3a8d76c43 */
+/* compiled from: r8-map-id-a1fbd2bd6d1f506293aad2a8b3024b9d8b92e90e827b38a0958e3a1a37fff2c9 */
 /* loaded from: classes.dex */
 public abstract class lcf {
+    public wud a(c0e c0eVar) {
+        return (wud) bvd.d.getAndSet(c0eVar, wud.d);
+    }
+
+    public evd b(c0e c0eVar) {
+        return (evd) bvd.c.getAndSet(c0eVar, evd.c);
+    }
+
+    public void c(evd evdVar, evd evdVar2) {
+        bvd.b.lazySet(evdVar, evdVar2);
+    }
+
+    public void d(evd evdVar, Thread thread) {
+        bvd.a.lazySet(evdVar, thread);
+    }
+
+    public boolean e(c0e c0eVar, wud wudVar, wud wudVar2) {
+        return ncf.a(bvd.d, c0eVar, wudVar, wudVar2);
+    }
+
+    public boolean f(kvd kvdVar, Object obj, Object obj2) {
+        return ncf.a(bvd.e, kvdVar, obj, obj2);
+    }
+
+    public boolean g(kvd kvdVar, evd evdVar, evd evdVar2) {
+        return ncf.a(bvd.c, kvdVar, evdVar, evdVar2);
+    }
 }

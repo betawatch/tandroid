@@ -1,321 +1,287 @@
 // default package
 
-import android.app.Activity;
 import android.content.Context;
-import android.graphics.Canvas;
-import android.graphics.Matrix;
-import android.graphics.Paint;
-import android.graphics.PorterDuff;
-import android.graphics.PorterDuffColorFilter;
-import android.graphics.RectF;
-import android.graphics.drawable.Drawable;
-import android.os.Trace;
+import android.graphics.Point;
+import android.graphics.Rect;
+import android.view.ActionMode;
+import android.view.Display;
+import android.view.Menu;
+import android.view.MenuInflater;
+import android.view.MenuItem;
 import android.view.View;
-import android.view.ViewTreeObserver;
-import java.util.Iterator;
-import org.telegram.messenger.beta.R;
-import org.telegram.tgnet.TLObject;
-import org.telegram.ui.ActionBar.a;
-import org.telegram.ui.ActionBar.e;
-import org.telegram.ui.LaunchActivity;
+import android.view.ViewConfiguration;
+import android.view.ViewGroup;
+import android.view.ViewParent;
+import android.view.WindowManager;
+import android.widget.PopupMenu;
+import java.util.Arrays;
 
-/* compiled from: r8-map-id-f62e236920763c998eb624a0ee24bec0d616b5d14d253ce5ce80e1d3a8d76c43 */
+/* compiled from: r8-map-id-a1fbd2bd6d1f506293aad2a8b3024b9d8b92e90e827b38a0958e3a1a37fff2c9 */
 /* loaded from: classes2.dex */
-public final class un4 extends View {
-    public final /* synthetic */ byte a = 3;
-    public final Object b;
-    public Object c;
-    public Object d;
+public final class un4 extends ActionMode {
+    public final Context a;
+    public final ActionMode.Callback2 b;
+    public final Menu c;
+    public final Rect d;
+    public final Rect e;
+    public final Rect f;
+    public final int[] g;
+    public final int[] h;
+    public final int[] i;
+    public final Rect j;
+    public final Rect k;
+    public final Rect l;
+    public final View m;
+    public final Point n;
+    public final int o;
+    public final sn4 p = new sn4(this, (byte) 0);
+    public final sn4 q = new sn4(this, (byte) 1);
+    public final ep4 r;
+    public final tn4 s;
 
-    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
-    public un4(wn4 wn4Var, Activity activity) {
-        super(activity);
-        this.d = wn4Var;
-        Paint paint = new Paint(1);
-        this.b = paint;
-        Paint paint2 = new Paint(1);
-        this.c = paint2;
-        paint.setColor(-1);
-        Paint.Style style = Paint.Style.STROKE;
-        paint.setStyle(style);
-        Paint.Cap cap = Paint.Cap.ROUND;
-        paint.setStrokeCap(cap);
-        paint.setStrokeWidth(gl.M(2.0f));
-        paint2.setColor(paint.getColor());
-        paint2.setAlpha((int) (paint.getAlpha() * 0.3f));
-        paint2.setStyle(style);
-        paint2.setStrokeCap(cap);
-        paint2.setStrokeWidth(gl.M(2.0f));
+    public un4(Context context, ActionMode.Callback2 callback2, View view, ep4 ep4Var) {
+        this.a = context;
+        this.b = callback2;
+        PopupMenu popupMenu = new PopupMenu(context, null);
+        Menu menu = popupMenu.getMenu();
+        this.c = menu;
+        setType(1);
+        popupMenu.setOnMenuItemClickListener(new PopupMenu.OnMenuItemClickListener() { // from class: qn4
+            @Override // android.widget.PopupMenu.OnMenuItemClickListener
+            public final boolean onMenuItemClick(MenuItem menuItem) {
+                un4 un4Var = un4.this;
+                return un4Var.b.onActionItemClicked(un4Var, menuItem);
+            }
+        });
+        this.d = new Rect();
+        this.e = new Rect();
+        this.f = new Rect();
+        int[] iArr = new int[2];
+        this.g = iArr;
+        this.h = new int[2];
+        this.i = new int[2];
+        this.j = new Rect();
+        this.k = new Rect();
+        this.l = new Rect();
+        this.m = view;
+        view.getLocationOnScreen(iArr);
+        this.o = ol.M(20.0f);
+        this.n = new Point();
+        ep4Var.e = menu;
+        ep4Var.g = new MenuItem.OnMenuItemClickListener() { // from class: rn4
+            @Override // android.view.MenuItem.OnMenuItemClickListener
+            public final boolean onMenuItemClick(MenuItem menuItem) {
+                un4 un4Var = un4.this;
+                return un4Var.b.onActionItemClicked(un4Var, menuItem);
+            }
+        };
+        this.r = ep4Var;
+        tn4 tn4Var = new tn4(ep4Var);
+        this.s = tn4Var;
+        tn4Var.b = false;
+        tn4Var.c = false;
+        tn4Var.d = false;
+        tn4Var.e = true;
+        tn4Var.f = true;
     }
 
-    @Override // android.view.View
-    public final void dispatchDraw(Canvas canvas) {
-        Canvas canvas2;
-        a aVar;
-        int textColor;
-        byte b = this.a;
-        Object obj = this.b;
-        switch (b) {
-            case 1:
-                int[] iArr = (int[]) obj;
-                sb sbVar = (sb) this.c;
-                wb5 wb5Var = (wb5) this.d;
-                Matrix matrix = wb5Var.f;
-                if (wb5Var.h <= 0.0f || wb5Var.d == null) {
-                    canvas2 = canvas;
-                } else {
-                    matrix.reset();
-                    float width = getWidth() / wb5Var.c.getWidth();
-                    matrix.postScale(width, width);
-                    wb5Var.e.setLocalMatrix(matrix);
-                    wb5Var.d.setAlpha((int) (wb5Var.h * 255.0f));
-                    canvas2 = canvas;
-                    canvas2.drawRect(0.0f, 0.0f, getWidth(), getHeight(), wb5Var.d);
-                }
-                if (!sbVar.isAttachedToWindow() || sbVar.getAlpha() <= 0.5f) {
-                    wb5Var.dismiss();
-                } else {
-                    sbVar.getLocationInWindow(iArr);
-                }
-                canvas2.save();
-                canvas2.translate(iArr[0] - ((1.0f - sbVar.getScaleX()) * sbVar.getMeasuredWidth()), iArr[1] - ((1.0f - sbVar.getScaleY()) * sbVar.getMeasuredHeight()));
-                if (((xb5) sbVar.b).a(canvas2, sbVar.getMeasuredWidth(), wb5Var.h)) {
-                    invalidate();
-                }
-                canvas2.restore();
-                break;
-            case 2:
-                super.dispatchDraw(canvas);
-                int M = gl.M(48.0f);
-                rf5 rf5Var = (rf5) this.d;
-                int i = M + ((int) rf5Var.b.f);
-                Paint paint = (Paint) obj;
-                paint.setColor(rf5Var.getThemedColor(etb.s8));
-                RectF rectF = (RectF) this.c;
-                float measuredWidth = getMeasuredWidth();
-                aVar = ((e) rf5Var).actionBar;
-                rectF.set(0.0f, 0.0f, measuredWidth, aVar.getMeasuredHeight() + i);
-                rf5Var.n0(canvas, rectF, paint);
-                break;
-            case 3:
-            default:
-                super.dispatchDraw(canvas);
-                break;
-            case 4:
-                l6c l6cVar = (l6c) this.d;
-                gn gnVar = l6cVar.e;
-                float i2 = gnVar.i();
-                if (i2 > 0.0f) {
-                    float S1 = gl.S1(0.6f, 1.0f, i2);
-                    float max = Math.max(gl.M(16.66f), gnVar.c() + gl.M(10.0f));
-                    RectF rectF2 = gl.P;
-                    rectF2.set(0.0f, 0.0f, max, getHeight());
-                    canvas.save();
-                    canvas.scale(S1, S1, rectF2.centerX(), rectF2.centerY());
-                    float M2 = gl.M(8.33f);
-                    float M3 = gl.M(8.33f);
-                    rm rmVar = (rm) obj;
-                    rmVar.setColor(rmVar.b.a(etb.v0(l6cVar.J, rmVar.a), false));
-                    textColor = l6cVar.getTextColor();
-                    rmVar.setColor(yn2.f(l6cVar.G, rmVar.getColor(), textColor));
-                    rmVar.setAlpha((int) (rmVar.getAlpha() * i2));
-                    canvas.drawRoundRect(rectF2, M2, M3, rmVar);
-                    gnVar.p(rectF2);
-                    gnVar.C = (int) (i2 * 255.0f);
-                    gnVar.u(etb.v0(etb.W8, (atb) this.c));
-                    gnVar.draw(canvas);
-                    canvas.restore();
-                }
-                super.dispatchDraw(canvas);
-                break;
+    public static boolean a(Rect rect, Rect rect2) {
+        return rect.left <= rect2.right && rect2.left <= rect.right && rect.top <= rect2.bottom && rect2.top <= rect.bottom;
+    }
+
+    public final void b() {
+        Rect rect = this.d;
+        Rect rect2 = this.e;
+        rect2.set(rect);
+        View view = this.m;
+        ViewParent parent = view.getParent();
+        if (parent instanceof ViewGroup) {
+            parent.getChildVisibleRect(view, rect2, null);
+            int[] iArr = this.i;
+            rect2.offset(iArr[0], iArr[1]);
+        } else {
+            int[] iArr2 = this.g;
+            rect2.offset(iArr2[0], iArr2[1]);
         }
-    }
-
-    @Override // android.view.View
-    public final void onAttachedToWindow() {
-        switch (this.a) {
-            case 5:
-                super.onAttachedToWindow();
-                ViewTreeObserver viewTreeObserver = getViewTreeObserver();
-                this.d = viewTreeObserver;
-                viewTreeObserver.addOnDrawListener((it4) this.c);
-                break;
-            case 6:
-                super.onAttachedToWindow();
-                if (((j39) this.c) != null) {
-                    postDelayed((lpc) this.d, 200L);
-                    break;
-                }
-                break;
-            default:
-                super.onAttachedToWindow();
-                break;
-        }
-    }
-
-    @Override // android.view.View
-    public final void onDetachedFromWindow() {
-        switch (this.a) {
-            case 5:
-                super.onDetachedFromWindow();
-                ViewTreeObserver viewTreeObserver = (ViewTreeObserver) this.d;
-                if (viewTreeObserver != null && viewTreeObserver.isAlive()) {
-                    ((ViewTreeObserver) this.d).removeOnDrawListener((it4) this.c);
-                }
-                this.d = null;
-                break;
-            case 6:
-                super.onDetachedFromWindow();
-                lpc lpcVar = (lpc) this.d;
-                removeCallbacks(lpcVar);
-                lpcVar.run();
-                break;
-            default:
-                super.onDetachedFromWindow();
-                break;
-        }
-    }
-
-    @Override // android.view.View
-    public final void onDraw(Canvas canvas) {
-        Canvas canvas2;
-        byte b = this.a;
-        Object obj = this.b;
-        switch (b) {
-            case 0:
-                int width = getWidth();
-                float M = gl.M(10.0f);
-                float M2 = (width - M) - gl.M(10.0f);
-                float height = getHeight() - gl.M(8.0f);
-                wn4 wn4Var = (wn4) this.d;
-                float f = wn4Var.M;
-                if (f != 0.0f) {
-                    canvas2 = canvas;
-                    canvas2.drawLine(M, height, (f * M2) + M, height, (Paint) this.c);
-                } else {
-                    canvas2 = canvas;
-                }
-                canvas2.drawLine(M, height, (M2 * wn4Var.L) + M, height, (Paint) obj);
-                return;
-            case 1:
-            case 2:
-            case 4:
-            default:
-                super.onDraw(canvas);
-                return;
-            case 3:
-                super.onDraw(canvas);
-                float f2 = ((qm0) obj).e;
-                is3.b(canvas, (Drawable) this.c, 1.0f - f2);
-                is3.b(canvas, (Drawable) this.d, f2);
-                return;
-            case 5:
-                Trace.beginSection("OnPostDraw");
-                try {
-                    Iterator it = ((ld9) obj).iterator();
-                    while (it.hasNext()) {
-                        ((a15) it.next()).b();
+        Display defaultDisplay = ((WindowManager) this.a.getSystemService(WindowManager.class)).getDefaultDisplay();
+        Point point = this.n;
+        defaultDisplay.getRealSize(point);
+        int i = point.x;
+        int i2 = point.y;
+        Rect rect3 = this.l;
+        rect3.set(0, 0, i, i2);
+        boolean a = a(rect2, rect3);
+        tn4 tn4Var = this.s;
+        Rect rect4 = this.f;
+        if (a) {
+            Rect rect5 = this.j;
+            if (a(rect2, rect5)) {
+                tn4Var.d = false;
+                rect2.set(Math.max(rect2.left, rect5.left), Math.max(rect2.top, rect5.top), Math.min(rect2.right, rect5.right), Math.min(rect2.bottom, rect5.bottom + this.o));
+                if (!rect2.equals(rect4)) {
+                    Runnable runnable = this.p;
+                    view.removeCallbacks(runnable);
+                    tn4Var.getClass();
+                    if (System.currentTimeMillis() - tn4Var.g > 500) {
+                        tn4Var.c = true;
                     }
-                    return;
-                } finally {
-                    Trace.endSection();
+                    view.postDelayed(runnable, 50L);
+                    ep4 ep4Var = this.r;
+                    ep4Var.c.set(rect2);
+                    if (ep4Var.b.e()) {
+                        ep4Var.c();
+                    }
                 }
-            case 6:
-                k39 k39Var = (k39) obj;
-                k39Var.e(canvas, 0.0f, 0.0f, getWidth());
-                if (k39Var.o < 1.0f || k39Var.l > 0) {
-                    invalidate();
-                    return;
-                }
-                return;
+                tn4Var.a();
+                rect4.set(rect2);
+            }
         }
+        tn4Var.d = true;
+        rect2.setEmpty();
+        tn4Var.a();
+        rect4.set(rect2);
     }
 
-    @Override // android.view.View
-    public final void onMeasure(int i, int i2) {
-        switch (this.a) {
-            case 4:
-                super.onMeasure(View.MeasureSpec.makeMeasureSpec((int) Math.max(gl.M(16.66f), ((l6c) this.d).e.d + gl.M(10.0f)), TLObject.FLAG_30), View.MeasureSpec.makeMeasureSpec(gl.M(16.66f), TLObject.FLAG_30));
-                break;
-            default:
-                super.onMeasure(i, i2);
-                break;
+    public final void c() {
+        View view = this.m;
+        int[] iArr = this.g;
+        view.getLocationOnScreen(iArr);
+        View rootView = view.getRootView();
+        int[] iArr2 = this.i;
+        rootView.getLocationOnScreen(iArr2);
+        Rect rect = this.j;
+        view.getGlobalVisibleRect(rect);
+        rect.offset(iArr2[0], iArr2[1]);
+        int[] iArr3 = this.h;
+        boolean equals = Arrays.equals(iArr, iArr3);
+        Rect rect2 = this.k;
+        if (equals && rect.equals(rect2)) {
+            return;
         }
+        b();
+        iArr3[0] = iArr[0];
+        iArr3[1] = iArr[1];
+        rect2.set(rect);
     }
 
-    @Override // android.view.View
-    public final void onSizeChanged(int i, int i2, int i3, int i4) {
-        switch (this.a) {
-            case 3:
-                super.onSizeChanged(i, i2, i3, i4);
-                float f = i / 2.0f;
-                float f2 = i2 / 2.0f;
-                is3.d((Drawable) this.c, f, f2, 17);
-                is3.d((Drawable) this.d, f, f2, 17);
-                break;
-            default:
-                super.onSizeChanged(i, i2, i3, i4);
-                break;
+    @Override // android.view.ActionMode
+    public final void finish() {
+        ep4 ep4Var = this.r;
+        ep4Var.a.removeOnLayoutChangeListener(ep4Var.l);
+        cp4 cp4Var = ep4Var.b;
+        if (!cp4Var.F) {
+            cp4Var.G = false;
+            cp4Var.F = true;
+            cp4Var.x.cancel();
+            cp4Var.w.start();
+            cp4Var.D.setEmpty();
         }
-    }
-
-    @Override // android.view.View
-    public final boolean verifyDrawable(Drawable drawable) {
-        switch (this.a) {
-            case 4:
-                return ((l6c) this.d).e == drawable || super.verifyDrawable(drawable);
-            default:
-                return super.verifyDrawable(drawable);
+        tn4 tn4Var = this.s;
+        tn4Var.f = false;
+        ep4 ep4Var2 = tn4Var.a;
+        ep4Var2.a.removeOnLayoutChangeListener(ep4Var2.l);
+        cp4 cp4Var2 = ep4Var2.b;
+        if (!cp4Var2.F) {
+            cp4Var2.G = false;
+            cp4Var2.F = true;
+            cp4Var2.x.cancel();
+            cp4Var2.w.start();
+            cp4Var2.D.setEmpty();
         }
+        sn4 sn4Var = this.p;
+        View view = this.m;
+        view.removeCallbacks(sn4Var);
+        view.removeCallbacks(this.q);
+        this.b.onDestroyActionMode(this);
     }
 
-    public un4(Activity activity) {
-        super(activity);
-        this.b = new qm0(320L, this, q53.h);
-        this.c = activity.getResources().getDrawable(R.drawable.outline_poll_emoji_24).mutate();
-        this.d = activity.getResources().getDrawable(R.drawable.input_keyboard).mutate();
+    @Override // android.view.ActionMode
+    public final View getCustomView() {
+        return null;
     }
 
-    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
-    public un4(rf5 rf5Var, Context context) {
-        super(context);
-        this.d = rf5Var;
-        this.c = new RectF();
-        this.b = new Paint(1);
+    @Override // android.view.ActionMode
+    public final Menu getMenu() {
+        return this.c;
     }
 
-    public un4(Context context) {
-        super(context);
-        this.b = new ld9(0, false);
-        this.c = new it4(this, (byte) 1);
+    @Override // android.view.ActionMode
+    public final MenuInflater getMenuInflater() {
+        return new MenuInflater(this.a);
     }
 
-    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
-    public un4(l6c l6cVar, Context context, atb atbVar) {
-        super(context);
-        this.d = l6cVar;
-        this.c = atbVar;
-        this.b = new rm(this, atbVar);
-        l6cVar.e.setCallback(this);
+    @Override // android.view.ActionMode
+    public final CharSequence getSubtitle() {
+        return null;
     }
 
-    public un4(Context context, j39 j39Var) {
-        super(context);
-        k39 k39Var = new k39();
-        this.b = k39Var;
-        this.d = new lpc(this, (byte) 16);
-        if (k39Var.y != -16777216 || k39Var.z == null) {
-            k39Var.y = -16777216;
-            k39Var.z = new PorterDuffColorFilter(-16777216, PorterDuff.Mode.SRC_IN);
+    @Override // android.view.ActionMode
+    public final CharSequence getTitle() {
+        return null;
+    }
+
+    @Override // android.view.ActionMode
+    public final void hide(long j) {
+        if (j == -1) {
+            j = ViewConfiguration.getDefaultActionModeHideDuration();
         }
-        this.c = j39Var;
+        long min = Math.min(3000L, j);
+        View view = this.m;
+        sn4 sn4Var = this.q;
+        view.removeCallbacks(sn4Var);
+        if (min <= 0) {
+            sn4Var.run();
+            return;
+        }
+        tn4 tn4Var = this.s;
+        tn4Var.b = true;
+        tn4Var.a();
+        view.postDelayed(sn4Var, min);
     }
 
-    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
-    public un4(wb5 wb5Var, LaunchActivity launchActivity, sb sbVar) {
-        super(launchActivity);
-        this.d = wb5Var;
-        this.c = sbVar;
-        this.b = new int[2];
+    @Override // android.view.ActionMode
+    public final void invalidate() {
+        this.b.onPrepareActionMode(this, this.c);
+        invalidateContentRect();
+    }
+
+    @Override // android.view.ActionMode
+    public final void invalidateContentRect() {
+        ActionMode.Callback2 callback2 = this.b;
+        View view = this.m;
+        Rect rect = this.d;
+        callback2.onGetContentRect(this, view, rect);
+        if (rect.left == 0 && rect.right == 0) {
+            rect.left = 1;
+            rect.right = 1;
+        }
+        b();
+    }
+
+    @Override // android.view.ActionMode
+    public final void onWindowFocusChanged(boolean z) {
+        tn4 tn4Var = this.s;
+        tn4Var.e = z;
+        tn4Var.a();
+    }
+
+    @Override // android.view.ActionMode
+    public final void setSubtitle(int i) {
+    }
+
+    @Override // android.view.ActionMode
+    public final void setTitle(int i) {
+    }
+
+    @Override // android.view.ActionMode
+    public final void setCustomView(View view) {
+    }
+
+    @Override // android.view.ActionMode
+    public final void setSubtitle(CharSequence charSequence) {
+    }
+
+    @Override // android.view.ActionMode
+    public final void setTitle(CharSequence charSequence) {
     }
 }

@@ -1,22 +1,30 @@
 // default package
 
-import android.graphics.Canvas;
-import android.graphics.drawable.RippleDrawable;
+import android.os.Parcel;
+import android.os.Parcelable;
 
-/* compiled from: r8-map-id-f62e236920763c998eb624a0ee24bec0d616b5d14d253ce5ce80e1d3a8d76c43 */
-/* loaded from: classes2.dex */
-public final class rf0 extends RippleDrawable {
-    @Override // android.graphics.drawable.RippleDrawable, android.graphics.drawable.LayerDrawable, android.graphics.drawable.Drawable
-    public final void draw(Canvas canvas) {
-        int save = canvas.save();
-        try {
-            try {
-                super.draw(canvas);
-            } catch (Exception e) {
-                zd4.e("probably forgot to put setCallback", e);
-            }
-        } finally {
-            canvas.restoreToCount(save);
-        }
+/* compiled from: r8-map-id-a1fbd2bd6d1f506293aad2a8b3024b9d8b92e90e827b38a0958e3a1a37fff2c9 */
+/* loaded from: classes.dex */
+public final class rf0 extends c4 {
+    public static final Parcelable.Creator<rf0> CREATOR = new zse((byte) 2);
+    public String a;
+    public String b;
+    public String c;
+    public String d;
+    public String e;
+    public String f;
+    public String h;
+
+    @Override // android.os.Parcelable
+    public final void writeToParcel(Parcel parcel, int i) {
+        int r = w4f.r(parcel, 20293);
+        w4f.l(parcel, 2, this.a);
+        w4f.l(parcel, 3, this.b);
+        w4f.l(parcel, 4, this.c);
+        w4f.l(parcel, 5, this.d);
+        w4f.l(parcel, 6, this.e);
+        w4f.l(parcel, 7, this.f);
+        w4f.l(parcel, 8, this.h);
+        w4f.s(parcel, r);
     }
 }

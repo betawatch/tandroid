@@ -1,131 +1,149 @@
 // default package
 
-import android.view.View;
-import android.view.ViewGroup;
-import java.util.Iterator;
-import java.util.LinkedHashMap;
-import java.util.Map;
-import org.telegram.tgnet.TLObject;
+import android.graphics.Canvas;
+import android.graphics.LinearGradient;
+import android.graphics.Matrix;
+import android.graphics.Shader;
+import android.os.SystemClock;
+import java.security.SecureRandom;
+import org.telegram.messenger.Utilities;
+import org.telegram.tgnet.ConnectionsManager;
 import org.telegram.ui.LaunchActivity;
 
-/* compiled from: r8-map-id-f62e236920763c998eb624a0ee24bec0d616b5d14d253ce5ce80e1d3a8d76c43 */
+/* compiled from: r8-map-id-a1fbd2bd6d1f506293aad2a8b3024b9d8b92e90e827b38a0958e3a1a37fff2c9 */
 /* loaded from: classes2.dex */
-public abstract class lc5 extends ViewGroup {
-    public int a;
-    public int b;
-    public final LinkedHashMap c;
+public final class lc5 extends ura {
+    public LinearGradient N0;
+    public int O0;
+    public final Matrix P0;
+    public float Q0;
+    public float R0;
+    public float S0;
+    public float T0;
+    public float U0;
+    public long V0;
+    public final /* synthetic */ ed5 W0;
 
-    public lc5(LaunchActivity launchActivity) {
+    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
+    public lc5(ed5 ed5Var, LaunchActivity launchActivity) {
         super(launchActivity);
-        this.c = new LinkedHashMap(16);
+        this.W0 = ed5Var;
+        this.P0 = new Matrix();
+        this.Q0 = -1.0f;
     }
 
-    public final void a(src srcVar) {
-        addView(srcVar);
-        this.c.put(srcVar, new kc5(srcVar, new tb5(this, (byte) 2)));
-    }
-
-    public final void b(boolean z, boolean z2) {
-        int min;
-        int i;
-        z94 z94Var;
-        int measuredWidth;
-        int i2;
-        int measuredWidth2 = getMeasuredWidth();
-        int measuredHeight = getMeasuredHeight();
-        boolean z3 = measuredWidth2 <= measuredHeight;
-        if (measuredWidth2 <= 0 || measuredHeight <= 0) {
-            return;
+    @Override // ura
+    public final void d(int i) {
+        super.d(i);
+        int textWidth = getTextWidth();
+        if (textWidth != this.O0) {
+            float f = textWidth;
+            this.U0 = 1.3f * f;
+            float textHeight = getTextHeight();
+            float f2 = f * 2.0f;
+            int w0 = xtb.w0(null, xtb.Zh, false);
+            int w02 = xtb.w0(null, xtb.bi, false);
+            int i2 = xtb.ai;
+            this.N0 = new LinearGradient(0.0f, textHeight, f2, 0.0f, new int[]{w0, w02, xtb.w0(null, i2, false), xtb.w0(null, i2, false)}, new float[]{0.0f, 0.38f, 0.76f, 1.0f}, Shader.TileMode.CLAMP);
+            getPaint().setShader(this.N0);
+            this.O0 = textWidth;
         }
-        LinkedHashMap linkedHashMap = this.c;
-        Iterator it = linkedHashMap.values().iterator();
-        int i3 = 0;
-        while (it.hasNext()) {
-            if (((kc5) it.next()).h) {
-                i3++;
+    }
+
+    /* JADX WARN: Removed duplicated region for block: B:12:0x0060  */
+    /* JADX WARN: Removed duplicated region for block: B:19:0x00bc  */
+    /* JADX WARN: Removed duplicated region for block: B:23:0x008e  */
+    @Override // ura, android.view.View
+    /*
+        Code decompiled incorrectly, please refer to instructions dump.
+    */
+    public final void onDraw(Canvas canvas) {
+        float f;
+        long j;
+        float f2;
+        float f3;
+        float i;
+        float f4;
+        if (this.N0 != null) {
+            ed5 ed5Var = this.W0;
+            le2 le2Var = ed5Var.P2;
+            if (le2Var != null && le2Var.k()) {
+                long currentTimeMillis = (ed5Var.P2.b.schedule_date * 1000) - ConnectionsManager.getInstance(ed5Var.j1.a).getCurrentTimeMillis();
+                if (currentTimeMillis < 0) {
+                    f = 1.0f;
+                } else if (currentTimeMillis < 5000) {
+                    f = 1.0f - (currentTimeMillis / 5000.0f);
+                }
+                Matrix matrix = this.P0;
+                matrix.reset();
+                matrix.postTranslate((-this.O0) * 0.7f * f, 0.0f);
+                long elapsedRealtime = SystemClock.elapsedRealtime();
+                j = elapsedRealtime - this.V0;
+                if (j > 20) {
+                    j = 17;
+                }
+                this.V0 = elapsedRealtime;
+                f2 = this.S0;
+                if (f2 != 0.0f || this.T0 >= f2) {
+                    SecureRandom secureRandom = Utilities.b;
+                    this.S0 = secureRandom.nextInt(es7.d3) + 1500;
+                    this.T0 = 0.0f;
+                    f3 = this.Q0;
+                    if (f3 == -1.0f) {
+                        f3 = ((secureRandom.nextInt(100) - 50) * 0.2f) / 50.0f;
+                        this.Q0 = f3;
+                    }
+                    this.R0 = f3;
+                    this.Q0 = ((secureRandom.nextInt(100) - 50) * 0.2f) / 50.0f;
+                }
+                float f5 = j;
+                i = wt2.i(f5 * 0.02f, ed5Var.E2, 1.0f * f5, this.T0);
+                this.T0 = i;
+                f4 = this.S0;
+                if (i > f4) {
+                    this.T0 = f4;
+                    i = f4;
+                }
+                float interpolation = j63.g.getInterpolation(i / f4);
+                float f6 = this.U0;
+                float f7 = this.R0;
+                matrix.postTranslate(((((this.Q0 - f7) * interpolation) + f7) * f6) - (f6 / 2.0f), 0.0f);
+                this.N0.setLocalMatrix(matrix);
+                invalidate();
             }
-        }
-        if (i3 == 0) {
-            i3 = 1;
-        }
-        if (z3) {
-            min = Math.min(gl.M(50.0f) + Math.max((int) ((measuredHeight - (gl.M(50.0f) * i3)) / (i3 + 0.333f)), 0), measuredHeight / i3);
-            i = (measuredHeight - (i3 * min)) / 2;
-        } else {
-            int min2 = Math.min(gl.M(50.0f) + Math.max((int) ((measuredWidth2 - (gl.M(50.0f) * i3)) / (i3 + 0.333f)), 0), measuredWidth2 / i3);
-            min = gl.M(76.0f);
-            i = (measuredWidth2 - (i3 * min2)) / 2;
-            measuredWidth2 = min2;
-        }
-        Iterator it2 = linkedHashMap.entrySet().iterator();
-        int i4 = 0;
-        while (it2.hasNext()) {
-            kc5 kc5Var = (kc5) ((Map.Entry) it2.next()).getValue();
-            boolean z4 = kc5Var.h;
-            src srcVar = kc5Var.e;
-            z94 z94Var2 = kc5Var.b;
-            qm0 qm0Var = kc5Var.c;
-            z94 z94Var3 = kc5Var.a;
-            if (z4) {
-                if (z3) {
-                    measuredWidth = ((measuredWidth2 - srcVar.getMeasuredWidth()) / 2) + (getMeasuredWidth() - measuredWidth2);
-                    i2 = (min * i4) + i;
-                } else {
-                    measuredWidth = ((measuredWidth2 - srcVar.getMeasuredWidth()) / 2) + (measuredWidth2 * i4) + i;
-                    i2 = getMeasuredHeight() - gl.M(76.0f);
-                }
-                if (z2 || !((z || z94Var3.h) && qm0Var.f)) {
-                    z94Var3.c(measuredWidth);
-                } else {
-                    z94Var3.a(measuredWidth);
-                }
-                if (z2 || !((z || z94Var2.h) && qm0Var.f)) {
-                    z94Var2.c(i2);
-                } else {
-                    z94Var2.a(i2);
-                }
-                i4++;
+            f = 0.0f;
+            Matrix matrix2 = this.P0;
+            matrix2.reset();
+            matrix2.postTranslate((-this.O0) * 0.7f * f, 0.0f);
+            long elapsedRealtime2 = SystemClock.elapsedRealtime();
+            j = elapsedRealtime2 - this.V0;
+            if (j > 20) {
             }
-            qm0Var.a(kc5Var.h, !z2 && (z || ((z94Var = qm0Var.h) != null && z94Var.h)));
+            this.V0 = elapsedRealtime2;
+            f2 = this.S0;
+            if (f2 != 0.0f) {
+            }
+            SecureRandom secureRandom2 = Utilities.b;
+            this.S0 = secureRandom2.nextInt(es7.d3) + 1500;
+            this.T0 = 0.0f;
+            f3 = this.Q0;
+            if (f3 == -1.0f) {
+            }
+            this.R0 = f3;
+            this.Q0 = ((secureRandom2.nextInt(100) - 50) * 0.2f) / 50.0f;
+            float f52 = j;
+            i = wt2.i(f52 * 0.02f, ed5Var.E2, 1.0f * f52, this.T0);
+            this.T0 = i;
+            f4 = this.S0;
+            if (i > f4) {
+            }
+            float interpolation2 = j63.g.getInterpolation(i / f4);
+            float f62 = this.U0;
+            float f72 = this.R0;
+            matrix2.postTranslate(((((this.Q0 - f72) * interpolation2) + f72) * f62) - (f62 / 2.0f), 0.0f);
+            this.N0.setLocalMatrix(matrix2);
+            invalidate();
         }
-        invalidate();
-    }
-
-    public final void c(src srcVar, boolean z, boolean z2) {
-        kc5 kc5Var = (kc5) this.c.get(srcVar);
-        if (kc5Var == null || kc5Var.h == z) {
-            return;
-        }
-        kc5Var.h = z;
-        b(z2, false);
-    }
-
-    @Override // android.view.ViewGroup, android.view.View
-    public final void onLayout(boolean z, int i, int i2, int i3, int i4) {
-        int childCount = getChildCount();
-        for (int i5 = 0; i5 < childCount; i5++) {
-            View childAt = getChildAt(i5);
-            childAt.layout(0, 0, childAt.getMeasuredWidth(), childAt.getMeasuredHeight());
-        }
-    }
-
-    @Override // android.view.View
-    public final void onMeasure(int i, int i2) {
-        int size = View.MeasureSpec.getSize(i);
-        int size2 = View.MeasureSpec.getSize(i2);
-        setMeasuredDimension(size, size2);
-        int makeMeasureSpec = View.MeasureSpec.makeMeasureSpec(gl.M(76.0f), TLObject.FLAG_30);
-        int makeMeasureSpec2 = View.MeasureSpec.makeMeasureSpec(gl.M(76.0f), TLObject.FLAG_30);
-        int childCount = getChildCount();
-        for (int i3 = 0; i3 < childCount; i3++) {
-            getChildAt(i3).measure(makeMeasureSpec, makeMeasureSpec2);
-        }
-        if (this.a == size && this.b == size2) {
-            b(true, false);
-            return;
-        }
-        b(false, true);
-        this.a = size;
-        this.b = size2;
+        super.onDraw(canvas);
     }
 }

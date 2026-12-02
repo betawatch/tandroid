@@ -1,215 +1,156 @@
 // default package
 
 import android.content.Context;
-import android.graphics.PorterDuff;
-import android.graphics.drawable.Drawable;
-import android.graphics.drawable.ShapeDrawable;
-import android.util.SparseArray;
+import android.graphics.PointF;
+import android.graphics.RectF;
 import android.view.View;
 import android.view.ViewGroup;
-import android.widget.FrameLayout;
-import java.util.ArrayList;
-import java.util.List;
-import org.telegram.messenger.beta.R;
+import org.telegram.messenger.ImageReceiver;
+import org.telegram.tgnet.TLObject;
 import org.telegram.tgnet.TLRPC;
 
-/* compiled from: r8-map-id-f62e236920763c998eb624a0ee24bec0d616b5d14d253ce5ce80e1d3a8d76c43 */
+/* compiled from: r8-map-id-a1fbd2bd6d1f506293aad2a8b3024b9d8b92e90e827b38a0958e3a1a37fff2c9 */
 /* loaded from: classes2.dex */
-public final class q9b extends tb9 {
-    public final Context c;
-    public int d;
-    public final SparseArray e = new SparseArray();
-    public final SparseArray f = new SparseArray();
-    public int h;
-    public int n;
-    public final /* synthetic */ u9b r;
+public class q9b extends j64 {
+    public final TLRPC.Document s0;
+    public final Object t0;
+    public final int u0;
+    public boolean v0;
+    public final tm w0;
+    public final gsa x0;
+    public final a66 y0;
+    public final ImageReceiver z0;
 
-    public q9b(u9b u9bVar, Context context) {
-        this.r = u9bVar;
-        this.c = context;
-    }
-
-    @Override // tb9
-    public final boolean D(zc9 zc9Var) {
-        return false;
-    }
-
-    @Override // cc9
-    public final int b() {
-        return this.h;
-    }
-
-    @Override // cc9
-    public final int d(int i) {
-        u9b u9bVar = this.r;
-        if (u9bVar.M1 == null) {
-            TLRPC.TL_messages_stickerSet tL_messages_stickerSet = u9bVar.I1;
-            return (tL_messages_stickerSet == null || tL_messages_stickerSet.documents.size() != i) ? 0 : 3;
-        }
-        Object obj = this.e.get(i);
-        if (obj != null) {
-            return !(obj instanceof TLRPC.Document) ? 2 : 0;
-        }
-        return 1;
-    }
-
-    @Override // cc9
-    public final void f() {
-        int i;
-        int i2;
-        int i3;
-        u9b u9bVar = this.r;
-        if (u9bVar.M1 != null) {
-            int measuredWidth = u9bVar.i1.getMeasuredWidth();
-            if (measuredWidth == 0) {
-                measuredWidth = gl.q.x;
+    public q9b(Context context, PointF pointF, float f, float f2, gsa gsaVar, TLRPC.Document document, Object obj) {
+        super(context, pointF);
+        this.u0 = -1;
+        this.v0 = false;
+        this.z0 = new ImageReceiver(null);
+        setRotation(f);
+        setScale(f2);
+        this.s0 = document;
+        this.x0 = gsaVar;
+        this.t0 = obj;
+        int i = 0;
+        while (true) {
+            if (i >= document.attributes.size()) {
+                break;
             }
-            int M = measuredWidth / gl.M(72.0f);
-            this.d = M;
-            u9bVar.C1.x1(M);
-            SparseArray sparseArray = this.e;
-            sparseArray.clear();
-            SparseArray sparseArray2 = this.f;
-            sparseArray2.clear();
-            this.h = 0;
-            this.n = 0;
-            for (int i4 = 0; i4 < u9bVar.M1.size(); i4++) {
-                TLRPC.StickerSetCovered stickerSetCovered = (TLRPC.StickerSetCovered) u9bVar.M1.get(i4);
-                List list = stickerSetCovered instanceof TLRPC.TL_stickerSetFullCovered ? ((TLRPC.TL_stickerSetFullCovered) stickerSetCovered).documents : stickerSetCovered.covers;
-                if (list != null) {
-                    list = list.subList(0, Math.min(list.size(), this.d));
+            TLRPC.DocumentAttribute documentAttribute = document.attributes.get(i);
+            if (documentAttribute instanceof TLRPC.TL_documentAttributeSticker) {
+                TLRPC.TL_maskCoords tL_maskCoords = documentAttribute.mask_coords;
+                if (tL_maskCoords != null) {
+                    this.u0 = tL_maskCoords.n;
                 }
-                if (list != null && (!list.isEmpty() || stickerSetCovered.cover != null)) {
-                    this.n++;
-                    sparseArray2.put(this.h, stickerSetCovered);
-                    int i5 = this.h;
-                    this.h = i5 + 1;
-                    sparseArray.put(i5, Integer.valueOf(i4));
-                    int i6 = this.h / this.d;
-                    if (list.isEmpty()) {
-                        sparseArray.put(this.h, stickerSetCovered.cover);
-                        i = 1;
-                    } else {
-                        i = (int) Math.ceil(list.size() / this.d);
-                        for (int i7 = 0; i7 < list.size(); i7++) {
-                            sparseArray.put(this.h + i7, list.get(i7));
-                        }
-                    }
-                    int i8 = 0;
-                    while (true) {
-                        i2 = this.d * i;
-                        i3 = this.h;
-                        if (i8 >= i2) {
-                            break;
-                        }
-                        sparseArray2.put(i3 + i8, stickerSetCovered);
-                        i8++;
-                    }
-                    this.h = i2 + i3;
-                }
-            }
-        } else {
-            ArrayList arrayList = u9bVar.O1;
-            if (arrayList != null) {
-                this.h = arrayList.size();
             } else {
-                TLRPC.TL_messages_stickerSet tL_messages_stickerSet = u9bVar.I1;
-                this.h = tL_messages_stickerSet != null ? tL_messages_stickerSet.documents.size() : 0;
-                TLRPC.TL_messages_stickerSet tL_messages_stickerSet2 = u9bVar.I1;
-                if (tL_messages_stickerSet2 != null && tL_messages_stickerSet2.set.creator && tL_messages_stickerSet2.documents.size() < 120) {
-                    TLRPC.StickerSet stickerSet = u9bVar.I1.set;
-                    if (!stickerSet.masks && !stickerSet.emojis) {
-                        this.h++;
-                    }
-                }
+                i++;
             }
         }
-        super.f();
+        a66 a66Var = new a66(this, context);
+        this.y0 = a66Var;
+        addView(a66Var, tye.c(-1.0f, -1));
+        this.w0 = new tm(a66Var, 0L, 500L, j63.h);
+        ImageReceiver imageReceiver = this.z0;
+        imageReceiver.S0 = true;
+        imageReceiver.K0 = true;
+        imageReceiver.p0(a66Var);
+        this.z0.b0(dr5.b(document), null, dr5.c(qe4.x(document.thumbs, 90, false, null, false), document), null, "webp", obj, 1);
+        this.z0.h1 = new xoa(this, (byte) 14);
+        k();
     }
 
-    @Override // cc9
-    public final void s(int i) {
-        ArrayList arrayList = this.r.O1;
-        if (arrayList != null) {
-            this.h = arrayList.size();
-        }
-        super.s(i);
+    @Override // j64
+    public final i64 a() {
+        b99 b99Var = new b99(this, getContext(), (byte) 2);
+        b99Var.r = new RectF();
+        return b99Var;
     }
 
-    @Override // cc9
-    public final void t(zc9 zc9Var, int i) {
-        View view = zc9Var.a;
-        u9b u9bVar = this.r;
-        ArrayList arrayList = u9bVar.M1;
-        if (arrayList == null) {
-            if (u9bVar.N1 != null) {
-                ((y7b) view).setSticker((hca) u9bVar.O1.get(i));
-                return;
-            }
-            if (zc9Var.f != 3) {
-                y7b y7bVar = (y7b) view;
-                TLRPC.TL_messages_stickerSet tL_messages_stickerSet = u9bVar.I1;
-                if (tL_messages_stickerSet != null) {
-                    y7bVar.d(tL_messages_stickerSet.documents.get(i), null, u9bVar.I1, null, u9bVar.X1, u9bVar.H1);
-                    y7bVar.K.setOnClickListener(new f29(this, y7bVar, (byte) 26));
-                    return;
-                }
-                return;
-            }
-            return;
-        }
-        int i2 = zc9Var.f;
-        SparseArray sparseArray = this.e;
-        if (i2 == 0) {
-            ((y7b) view).d((TLRPC.Document) sparseArray.get(i), null, this.f.get(i), null, false, false);
-        } else if (i2 == 1) {
-            ((b44) view).setHeight(gl.M(82.0f));
-        } else if (i2 == 2) {
-            ((na4) view).c((TLRPC.StickerSetCovered) arrayList.get(((Integer) sparseArray.get(i)).intValue()), false, false, 0, 0, false);
-        }
+    public int getAnchor() {
+        return this.u0;
     }
 
-    @Override // cc9
-    public final zc9 x(ViewGroup viewGroup, int i) {
-        FrameLayout frameLayout;
-        u9b u9bVar = this.r;
-        Context context = this.c;
-        if (i == 0) {
-            p9b p9bVar = new p9b(this, context, u9bVar.H0);
-            p9bVar.getImageView().m0(7);
-            frameLayout = p9bVar;
-        } else if (i == 1) {
-            frameLayout = new b44(context);
-        } else if (i == 2) {
-            frameLayout = new na4(8, u9bVar.H0, this.c, true, false);
-        } else if (i != 3) {
-            frameLayout = null;
-        } else {
-            atb atbVar = u9bVar.H0;
-            o9b o9bVar = new o9b(context);
-            o9bVar.a = atbVar;
-            View view = new View(context);
-            o9bVar.c = view;
-            int M = gl.M(28.0f);
-            int i2 = etb.Ef;
-            ShapeDrawable b0 = etb.b0(M, etb.p1(0.12f, etb.v0(i2, atbVar)));
-            o9bVar.b = b0;
-            Drawable e = m00.e(context, R.drawable.filled_add_sticker);
-            cub.x(o9bVar, e, i2, atbVar, PorterDuff.Mode.MULTIPLY);
-            co2 co2Var = new co2(b0, e);
-            int M2 = gl.M(56.0f);
-            int M3 = gl.M(56.0f);
-            co2Var.h = M2;
-            co2Var.n = M3;
-            int M4 = gl.M(24.0f);
-            int M5 = gl.M(24.0f);
-            co2Var.e = M4;
-            co2Var.f = M5;
-            view.setBackground(co2Var);
-            g4f.a(view);
-            o9bVar.addView(view, vxe.e(56, 56, 17));
-            frameLayout = o9bVar;
+    public gsa getBaseSize() {
+        return this.x0;
+    }
+
+    public long getDuration() {
+        ImageReceiver imageReceiver = this.z0;
+        l79 y = imageReceiver.y();
+        if (y != null) {
+            return y.m();
         }
-        return new eb9(frameLayout);
+        if (imageReceiver.m() != null) {
+            return r2.d[4];
+        }
+        return 0L;
+    }
+
+    public Object getParentObject() {
+        return this.t0;
+    }
+
+    @Override // j64
+    public jb9 getSelectionBounds() {
+        ViewGroup viewGroup = (ViewGroup) getParent();
+        if (viewGroup == null) {
+            return new jb9();
+        }
+        float scaleX = viewGroup.getScaleX();
+        float scale = (getScale() + 0.5f) * getMeasuredWidth();
+        float f = scale / 2.0f;
+        float f2 = scale * scaleX;
+        return new jb9((getPositionX() - f) * scaleX, (getPositionY() - f) * scaleX, f2, f2);
+    }
+
+    public TLRPC.Document getSticker() {
+        return this.s0;
+    }
+
+    @Override // j64
+    public final void k() {
+        gsa gsaVar = this.x0;
+        float f = gsaVar.a / 2.0f;
+        float f2 = gsaVar.b / 2.0f;
+        setX(getPositionX() - f);
+        setY(getPositionY() - f2);
+        m();
+    }
+
+    @Override // android.view.ViewGroup, android.view.View
+    public final void onAttachedToWindow() {
+        super.onAttachedToWindow();
+        this.z0.I();
+    }
+
+    @Override // android.view.ViewGroup, android.view.View
+    public final void onDetachedFromWindow() {
+        super.onDetachedFromWindow();
+        this.z0.K();
+    }
+
+    @Override // android.widget.FrameLayout, android.view.View
+    public final void onMeasure(int i, int i2) {
+        gsa gsaVar = this.x0;
+        super.onMeasure(View.MeasureSpec.makeMeasureSpec((int) gsaVar.a, TLObject.FLAG_30), View.MeasureSpec.makeMeasureSpec((int) gsaVar.b, TLObject.FLAG_30));
+    }
+
+    public final void r(boolean z) {
+        boolean z2 = !this.v0;
+        this.v0 = z2;
+        if (!z) {
+            this.w0.f(z2, true);
+        }
+        this.y0.invalidate();
+    }
+
+    public void q(l79 l79Var) {
+    }
+
+    public q9b(Context context, q9b q9bVar, PointF pointF) {
+        this(context, pointF, q9bVar.getRotation(), q9bVar.getScale(), q9bVar.x0, q9bVar.s0, q9bVar.t0);
+        if (q9bVar.v0) {
+            r(false);
+        }
     }
 }

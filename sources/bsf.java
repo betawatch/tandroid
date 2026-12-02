@@ -1,30 +1,21 @@
 // default package
 
-/* compiled from: r8-map-id-f62e236920763c998eb624a0ee24bec0d616b5d14d253ce5ce80e1d3a8d76c43 */
+/* compiled from: r8-map-id-a1fbd2bd6d1f506293aad2a8b3024b9d8b92e90e827b38a0958e3a1a37fff2c9 */
 /* loaded from: classes.dex */
-public final class bsf extends ohf {
-    public final transient Object[] h;
-    public final transient boolean n;
-    public final transient boolean r;
+public interface bsf {
+    void a(Object obj);
 
-    /* JADX WARN: Multi-variable type inference failed */
-    public bsf(int i, Object[] objArr) {
-        super((byte) 2);
-        this.h = objArr;
-        this.n = i;
-        this.r = true;
-    }
+    boolean b(dqf dqfVar, dqf dqfVar2);
 
-    @Override // java.util.List
-    public final Object get(int i) {
-        ecf.a(i, this.r ? 1 : 0);
-        Object obj = this.h[(i << 1) + (this.n ? 1 : 0)];
-        obj.getClass();
-        return obj;
-    }
+    void c(Object obj, Object obj2);
 
-    @Override // java.util.AbstractCollection, java.util.Collection, java.util.List
-    public final int size() {
-        return this.r ? 1 : 0;
-    }
+    int d(dqf dqfVar);
+
+    int e(dqf dqfVar);
+
+    boolean f(Object obj);
+
+    void g(Object obj, hxd hxdVar);
+
+    dqf zzc();
 }

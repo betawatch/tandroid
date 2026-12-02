@@ -1,10 +1,64 @@
 // default package
 
-import android.animation.AnimatorSet;
+import org.telegram.ui.PasscodeActivity;
 
-/* compiled from: r8-map-id-f62e236920763c998eb624a0ee24bec0d616b5d14d253ce5ce80e1d3a8d76c43 */
+/* compiled from: r8-map-id-a1fbd2bd6d1f506293aad2a8b3024b9d8b92e90e827b38a0958e3a1a37fff2c9 */
 /* loaded from: classes2.dex */
-public final class k38 {
-    public AnimatorSet a;
-    public float b;
+public final /* synthetic */ class k38 implements Runnable {
+    public final /* synthetic */ byte a;
+    public final /* synthetic */ PasscodeActivity b;
+
+    public /* synthetic */ k38(PasscodeActivity passcodeActivity, byte b) {
+        this.a = b;
+        this.b = passcodeActivity;
+    }
+
+    @Override // java.lang.Runnable
+    public final void run() {
+        byte b = this.a;
+        PasscodeActivity passcodeActivity = this.b;
+        switch (b) {
+            case 0:
+                passcodeActivity.n.postDelayed(passcodeActivity.T, 3000L);
+                passcodeActivity.S = true;
+                break;
+            case 1:
+                ji4 ji4Var = passcodeActivity.W;
+                if (ji4Var != null) {
+                    ol.d3(ji4Var);
+                    passcodeActivity.W = null;
+                }
+                passcodeActivity.finishFragment();
+                break;
+            case 2:
+                passcodeActivity.presentFragment(new PasscodeActivity(0), true);
+                u96 u96Var = passcodeActivity.V;
+                if (u96Var != null) {
+                    ol.d3(u96Var);
+                    passcodeActivity.V = null;
+                    break;
+                }
+                break;
+            case 3:
+                ol.e3(new k38(passcodeActivity, (byte) 4), passcodeActivity.q0() ? 150L : 1000L);
+                break;
+            case 4:
+                if (passcodeActivity.q0()) {
+                    for (em2 em2Var : passcodeActivity.n.f) {
+                        em2Var.B(0.0f);
+                    }
+                    break;
+                } else {
+                    passcodeActivity.f.a(0.0f);
+                    break;
+                }
+            case 5:
+                passcodeActivity.S = false;
+                ol.S3(passcodeActivity.r, false);
+                break;
+            default:
+                passcodeActivity.x0();
+                break;
+        }
+    }
 }

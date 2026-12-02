@@ -1,95 +1,142 @@
 // default package
 
-import android.os.Parcel;
-import android.os.Parcelable;
-import java.util.Arrays;
-import org.json.JSONException;
-import org.json.JSONObject;
+import android.media.AudioTrack;
+import android.os.Build;
+import android.os.SystemClock;
+import java.lang.reflect.Method;
+import java.math.RoundingMode;
 
-/* compiled from: r8-map-id-f62e236920763c998eb624a0ee24bec0d616b5d14d253ce5ce80e1d3a8d76c43 */
+/* compiled from: r8-map-id-a1fbd2bd6d1f506293aad2a8b3024b9d8b92e90e827b38a0958e3a1a37fff2c9 */
 /* loaded from: classes.dex */
-public final class k50 extends n50 {
-    public static final Parcelable.Creator<k50> CREATOR = new ase((byte) 12);
-    public final zke a;
-    public final zke b;
-    public final zke c;
-    public final zke d;
-    public final zke e;
+public final class k50 {
+    public boolean A;
+    public long B;
+    public final uu2 a;
+    public final rmb b;
+    public final long[] c;
+    public final AudioTrack d;
+    public final int e;
+    public final long f;
+    public final boolean g;
+    public final y40 h;
+    public float i;
+    public long j;
+    public long k;
+    public long l;
+    public Method m;
+    public long n;
+    public long o;
+    public long p;
+    public long q;
+    public long r;
+    public int s;
+    public int t;
+    public long u;
+    public long v;
+    public long w;
+    public long x;
+    public long y;
+    public long z;
 
-    public k50(byte[] bArr, byte[] bArr2, byte[] bArr3, byte[] bArr4, byte[] bArr5) {
-        x1f.h(bArr);
-        zke o = zke.o(bArr.length, bArr);
-        x1f.h(bArr2);
-        zke o2 = zke.o(bArr2.length, bArr2);
-        x1f.h(bArr3);
-        zke o3 = zke.o(bArr3.length, bArr3);
-        x1f.h(bArr4);
-        zke o4 = zke.o(bArr4.length, bArr4);
-        zke o5 = bArr5 == null ? null : zke.o(bArr5.length, bArr5);
-        this.a = o;
-        this.b = o2;
-        this.c = o3;
-        this.d = o4;
-        this.e = o5;
-    }
-
-    public final JSONObject b() {
+    public k50(uu2 uu2Var, rmb rmbVar, AudioTrack audioTrack, int i, int i2, int i3) {
+        this.a = uu2Var;
+        this.b = rmbVar;
+        this.d = audioTrack;
         try {
-            JSONObject jSONObject = new JSONObject();
-            jSONObject.put("clientDataJSON", lyd.b(this.b.p()));
-            jSONObject.put("authenticatorData", lyd.b(this.c.p()));
-            jSONObject.put("signature", lyd.b(this.d.p()));
-            zke zkeVar = this.e;
-            if (zkeVar != null) {
-                jSONObject.put("userHandle", lyd.b(zkeVar == null ? null : zkeVar.p()));
+            this.m = AudioTrack.class.getMethod("getLatency", null);
+        } catch (NoSuchMethodException unused) {
+        }
+        this.c = new long[10];
+        this.z = -9223372036854775807L;
+        this.y = -9223372036854775807L;
+        this.h = new y40(audioTrack, uu2Var);
+        int sampleRate = audioTrack.getSampleRate();
+        this.e = sampleRate;
+        boolean N = hic.N(i);
+        this.g = N;
+        this.f = N ? hic.Z(sampleRate, i3 / i2) : -9223372036854775807L;
+        this.q = 0L;
+        this.r = 0L;
+        this.A = false;
+        this.B = 0L;
+        this.u = -9223372036854775807L;
+        this.v = -9223372036854775807L;
+        this.o = 0L;
+        this.n = 0L;
+        this.i = 1.0f;
+        this.j = -9223372036854775807L;
+    }
+
+    public final long a() {
+        if (this.u != -9223372036854775807L) {
+            return Math.min(this.x, c());
+        }
+        this.b.getClass();
+        long elapsedRealtime = SystemClock.elapsedRealtime();
+        if (elapsedRealtime - this.p >= 5) {
+            int playState = this.d.getPlayState();
+            if (playState != 1) {
+                long playbackHeadPosition = r4.getPlaybackHeadPosition() & 4294967295L;
+                if (Build.VERSION.SDK_INT <= 29) {
+                    if (playbackHeadPosition != 0 || this.q <= 0 || playState != 3) {
+                        this.v = -9223372036854775807L;
+                    } else if (this.v == -9223372036854775807L) {
+                        this.v = elapsedRealtime;
+                    }
+                }
+                long j = this.q;
+                if (j > playbackHeadPosition) {
+                    if (this.A) {
+                        this.B += j;
+                        this.A = false;
+                    } else {
+                        this.r++;
+                    }
+                }
+                this.q = playbackHeadPosition;
             }
-            return jSONObject;
-        } catch (JSONException e) {
-            nic.g("Error encoding AuthenticatorAssertionResponse to JSON object", e);
-            return null;
+            this.p = elapsedRealtime;
+        }
+        return this.q + this.B + (this.r << 32);
+    }
+
+    public final long b(long j) {
+        int i = this.t;
+        int i2 = this.e;
+        long max = Math.max(0L, (i == 0 ? this.u != -9223372036854775807L ? hic.Z(i2, c()) : hic.Z(i2, a()) : hic.D(j + this.k, this.i)) - this.n);
+        return this.u != -9223372036854775807L ? Math.min(hic.Z(i2, this.x), max) : max;
+    }
+
+    public final long c() {
+        if (this.d.getPlayState() == 2) {
+            return this.w;
+        }
+        this.b.getClass();
+        return this.w + hic.b0(hic.D(hic.T(SystemClock.elapsedRealtime()) - this.u, this.i), this.e, 1000000L, RoundingMode.UP);
+    }
+
+    public final void d(long j) {
+        long j2 = this.j;
+        if (j2 == -9223372036854775807L || j < j2) {
+            return;
+        }
+        long H = hic.H(j - j2, this.i);
+        this.b.getClass();
+        long currentTimeMillis = System.currentTimeMillis() - hic.i0(H);
+        this.j = -9223372036854775807L;
+        cc6 cc6Var = ((h50) this.a.a).i;
+        cc6Var.getClass();
+        if (Thread.currentThread() == cc6Var.a) {
+            cc6Var.e(-1, new d50((byte) 0, currentTimeMillis));
         }
     }
 
-    public final boolean equals(Object obj) {
-        if (!(obj instanceof k50)) {
-            return false;
-        }
-        k50 k50Var = (k50) obj;
-        return s0f.a(this.a, k50Var.a) && s0f.a(this.b, k50Var.b) && s0f.a(this.c, k50Var.c) && s0f.a(this.d, k50Var.d) && s0f.a(this.e, k50Var.e);
-    }
-
-    public final int hashCode() {
-        return Arrays.hashCode(new Object[]{Integer.valueOf(Arrays.hashCode(new Object[]{this.a})), Integer.valueOf(Arrays.hashCode(new Object[]{this.b})), Integer.valueOf(Arrays.hashCode(new Object[]{this.c})), Integer.valueOf(Arrays.hashCode(new Object[]{this.d})), Integer.valueOf(Arrays.hashCode(new Object[]{this.e}))});
-    }
-
-    public final String toString() {
-        is9 is9Var = new is9(getClass().getSimpleName(), (byte) 26);
-        ehe eheVar = vhe.d;
-        byte[] p = this.a.p();
-        is9Var.B(eheVar.c(p.length, p), "keyHandle");
-        byte[] p2 = this.b.p();
-        is9Var.B(eheVar.c(p2.length, p2), "clientDataJSON");
-        byte[] p3 = this.c.p();
-        is9Var.B(eheVar.c(p3.length, p3), "authenticatorData");
-        byte[] p4 = this.d.p();
-        is9Var.B(eheVar.c(p4.length, p4), "signature");
-        zke zkeVar = this.e;
-        byte[] p5 = zkeVar == null ? null : zkeVar.p();
-        if (p5 != null) {
-            is9Var.B(eheVar.c(p5.length, p5), "userHandle");
-        }
-        return is9Var.toString();
-    }
-
-    @Override // android.os.Parcelable
-    public final void writeToParcel(Parcel parcel, int i) {
-        int r = y3f.r(parcel, 20293);
-        y3f.c(parcel, 2, this.a.p());
-        y3f.c(parcel, 3, this.b.p());
-        y3f.c(parcel, 4, this.c.p());
-        y3f.c(parcel, 5, this.d.p());
-        zke zkeVar = this.e;
-        y3f.c(parcel, 6, zkeVar == null ? null : zkeVar.p());
-        y3f.s(parcel, r);
+    public final void e() {
+        this.k = 0L;
+        this.t = 0;
+        this.s = 0;
+        this.l = 0L;
+        this.y = -9223372036854775807L;
+        this.z = -9223372036854775807L;
     }
 }

@@ -1,170 +1,102 @@
 // default package
 
-import java.io.ByteArrayInputStream;
-import java.io.Serializable;
-import java.util.Iterator;
-import java.util.Locale;
-
-/* compiled from: r8-map-id-f62e236920763c998eb624a0ee24bec0d616b5d14d253ce5ce80e1d3a8d76c43 */
+/* compiled from: r8-map-id-a1fbd2bd6d1f506293aad2a8b3024b9d8b92e90e827b38a0958e3a1a37fff2c9 */
 /* loaded from: classes.dex */
-public class zke implements Iterable, Serializable {
-    public static final zke c = new zke(ine.a);
-    public int a = 0;
-    public final byte[] b;
+public final class zke implements jme {
+    public final b3e a;
+    public final jhd b;
 
-    static {
-        int i = kje.a;
+    public zke(jhd jhdVar, b3e b3eVar) {
+        snd sndVar = k9e.a;
+        this.b = jhdVar;
+        this.a = b3eVar;
     }
 
-    public zke(byte[] bArr) {
-        bArr.getClass();
-        this.b = bArr;
-    }
-
-    public static int n(int i, int i2, int i3) {
-        int i4 = i2 - i;
-        if ((i | i2 | i4 | (i3 - i2)) >= 0) {
-            return i4;
+    @Override // jme
+    public final void a(Object obj, byte[] bArr, int i, int i2, op6 op6Var) {
+        lde ldeVar = (lde) obj;
+        if (ldeVar.zzc == qpe.f) {
+            ldeVar.zzc = qpe.b();
         }
-        if (i < 0) {
-            dt3.g(nf4.o(i, "Beginning index: ", " < 0"));
-            return 0;
-        }
-        if (i2 < i) {
-            dt3.g(m00.h(i, i2, "Beginning index larger than ending index: ", ", "));
-            return 0;
-        }
-        dt3.g(m00.h(i2, i3, "End index: ", " >= "));
-        return 0;
+        obj.getClass();
+        throw new ClassCastException();
     }
 
-    public static zke o(int i, byte[] bArr) {
-        n(0, i, bArr.length);
-        byte[] bArr2 = new byte[i];
-        System.arraycopy(bArr, 0, bArr2, 0, i);
-        return new zke(bArr2);
+    @Override // jme
+    public final boolean b(lde ldeVar, lde ldeVar2) {
+        return ldeVar.zzc.equals(ldeVar2.zzc);
     }
 
-    public final boolean equals(Object obj) {
-        if (obj == this) {
-            return true;
-        }
-        if ((obj instanceof zke) && k() == ((zke) obj).k()) {
-            if (k() == 0) {
-                return true;
-            }
-            if (!(obj instanceof zke)) {
-                return obj.equals(this);
-            }
-            zke zkeVar = (zke) obj;
-            int i = this.a;
-            int i2 = zkeVar.a;
-            if (i == 0 || i2 == 0 || i == i2) {
-                int k = k();
-                if (k > zkeVar.k()) {
-                    u5d.c(k, k());
-                    return false;
-                }
-                if (k > zkeVar.k()) {
-                    te6.i(m00.h(k, zkeVar.k(), "Ran off end of other: 0, ", ", "));
-                    return false;
-                }
-                byte[] bArr = zkeVar.b;
-                int j = j() + k;
-                int j2 = j();
-                int j3 = zkeVar.j();
-                while (j2 < j) {
-                    if (this.b[j2] == bArr[j3]) {
-                        j2++;
-                        j3++;
-                    }
-                }
-                return true;
-            }
-        }
-        return false;
+    @Override // jme
+    public final int c(lde ldeVar) {
+        return ldeVar.zzc.hashCode();
     }
 
-    public byte h(int i) {
-        return this.b[i];
+    @Override // jme
+    public final boolean d(Object obj) {
+        obj.getClass();
+        throw new ClassCastException();
     }
 
-    public final int hashCode() {
-        int i = this.a;
-        if (i != 0) {
+    @Override // jme
+    public final int e(lde ldeVar) {
+        qpe qpeVar = ldeVar.zzc;
+        int i = qpeVar.d;
+        if (i != -1) {
             return i;
         }
-        int k = k();
-        int j = j();
-        byte[] bArr = ine.a;
-        int i2 = k;
-        for (int i3 = j; i3 < j + k; i3++) {
-            i2 = (i2 * 31) + this.b[i3];
+        int i2 = 0;
+        for (int i3 = 0; i3 < qpeVar.a; i3++) {
+            int i4 = qpeVar.b[i3] >>> 3;
+            i6e i6eVar = (i6e) qpeVar.c[i3];
+            int b = l7e.b(8) << 1;
+            int b2 = l7e.b(i4) + l7e.b(16);
+            int b3 = l7e.b(24);
+            int j = i6eVar.j();
+            i2 += b + b2 + utb.g(j, j, b3);
         }
-        if (i2 == 0) {
-            i2 = 1;
-        }
-        this.a = i2;
+        qpeVar.d = i2;
         return i2;
     }
 
-    public byte i(int i) {
-        return this.b[i];
+    @Override // jme
+    public final void f(Object obj, hxd hxdVar) {
+        obj.getClass();
+        throw new ClassCastException();
     }
 
-    @Override // java.lang.Iterable
-    public final /* synthetic */ Iterator iterator() {
-        return new w51(this);
-    }
-
-    public int j() {
-        return 0;
-    }
-
-    public int k() {
-        return this.b.length;
-    }
-
-    public void l(int i, byte[] bArr) {
-        System.arraycopy(this.b, 0, bArr, 0, i);
-    }
-
-    public final ByteArrayInputStream m() {
-        return new ByteArrayInputStream(this.b, j(), k());
-    }
-
-    public final byte[] p() {
-        int k = k();
-        if (k == 0) {
-            return ine.a;
+    @Override // jme
+    public final lde zze() {
+        b3e b3eVar = this.a;
+        if (b3eVar instanceof lde) {
+            return (lde) ((lde) b3eVar).d(4);
         }
-        byte[] bArr = new byte[k];
-        l(k, bArr);
-        return bArr;
+        nbe nbeVar = (nbe) ((lde) b3eVar).d(5);
+        boolean m = nbeVar.b.m();
+        lde ldeVar = nbeVar.b;
+        if (!m) {
+            return ldeVar;
+        }
+        ldeVar.getClass();
+        rle.c.a(ldeVar.getClass()).zzf(ldeVar);
+        ldeVar.j();
+        return nbeVar.b;
     }
 
-    public final String toString() {
-        zke ikeVar;
-        String concat;
-        Locale locale = Locale.ROOT;
-        String hexString = Integer.toHexString(System.identityHashCode(this));
-        int k = k();
-        if (k() <= 50) {
-            concat = tcf.a(this);
-        } else {
-            int n = n(0, 47, k());
-            if (n == 0) {
-                ikeVar = c;
-            } else {
-                ikeVar = new ike(this.b, j(), n);
-            }
-            concat = tcf.a(ikeVar).concat("...");
+    @Override // jme
+    public final void zzf(Object obj) {
+        this.b.getClass();
+        qpe qpeVar = ((lde) obj).zzc;
+        if (qpeVar.e) {
+            qpeVar.e = false;
         }
-        StringBuilder sb = new StringBuilder("<ByteString@");
-        sb.append(hexString);
-        sb.append(" size=");
-        sb.append(k);
-        sb.append(" contents=\"");
-        return m00.k(sb, concat, "\">");
+        snd sndVar = k9e.a;
+        obj.getClass();
+        throw new ClassCastException();
+    }
+
+    @Override // jme
+    public final void zzg(Object obj, Object obj2) {
+        xme.o(obj, obj2);
     }
 }

@@ -1,127 +1,69 @@
 // default package
 
-import j$.util.Objects;
-import java.util.AbstractSet;
-import java.util.Iterator;
-import java.util.Map;
+import android.content.Context;
+import android.view.View;
+import android.widget.FrameLayout;
+import org.telegram.ui.ActionBar.a;
 
-/* compiled from: r8-map-id-f62e236920763c998eb624a0ee24bec0d616b5d14d253ce5ce80e1d3a8d76c43 */
-/* loaded from: classes.dex */
-public final class lq2 extends AbstractSet {
-    public final /* synthetic */ byte a;
-    public final /* synthetic */ oq2 b;
+/* compiled from: r8-map-id-a1fbd2bd6d1f506293aad2a8b3024b9d8b92e90e827b38a0958e3a1a37fff2c9 */
+/* loaded from: classes3.dex */
+public abstract class lq2 extends FrameLayout {
+    public a a;
+    public final k02 b;
+    public final FrameLayout c;
+    public qfc d;
+    public boolean e;
+    public final /* synthetic */ nq2 f;
 
-    public /* synthetic */ lq2(oq2 oq2Var, byte b) {
-        this.a = b;
-        this.b = oq2Var;
+    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
+    public lq2(nq2 nq2Var, Context context) {
+        super(context);
+        this.f = nq2Var;
+        FrameLayout frameLayout = new FrameLayout(context);
+        this.c = frameLayout;
+        frameLayout.setPadding(0, 0, 0, 0);
+        frameLayout.setClipToPadding(true);
+        addView(frameLayout, tye.e(-1, -1, es7.D1));
+        k02 k02Var = new k02(getContext());
+        this.b = k02Var;
+        k02Var.setupColorKey(xtb.a7);
+        k02Var.setFadeZoneBottom(ol.M(72.0f) + ol.n);
+        k02Var.setFadeHeightBottom(ol.M(24.0f));
+        k02Var.setFadeZoneTop(ol.M(64.0f) + ol.m);
+        k02Var.a.b(-ol.M(20.0f), false);
+        frameLayout.addView(k02Var, tye.g());
     }
 
-    @Override // java.util.AbstractCollection, java.util.Collection, java.util.Set
-    public final void clear() {
-        byte b = this.a;
-        oq2 oq2Var = this.b;
-        switch (b) {
-            case 0:
-                oq2Var.clear();
-                break;
-            default:
-                oq2Var.clear();
-                break;
-        }
+    public final void a() {
+        this.d.j(new gq2(this, (byte) 1));
+        kq2 kq2Var = new kq2(this);
+        kq2Var.n(350L);
+        kq2Var.o(j63.h);
+        kq2Var.C = false;
+        kq2Var.m = false;
+        this.d.setItemAnimator(kq2Var);
     }
 
-    @Override // java.util.AbstractCollection, java.util.Collection, java.util.Set
-    public final boolean contains(Object obj) {
-        byte b = this.a;
-        oq2 oq2Var = this.b;
-        switch (b) {
-            case 0:
-                Map d = oq2Var.d();
-                if (d != null) {
-                    return d.entrySet().contains(obj);
+    public float b() {
+        float f = ol.q.y;
+        for (int i = 0; i < this.d.getChildCount(); i++) {
+            View childAt = this.d.getChildAt(i);
+            pd9 U = this.d.U(childAt);
+            if (U != null) {
+                cec G = this.d.g3.G(U.b());
+                if (G != null && G.d != 99) {
+                    f = Math.min(childAt.getY() + this.c.getPaddingTop(), f);
                 }
-                if (obj instanceof Map.Entry) {
-                    Map.Entry entry = (Map.Entry) obj;
-                    int f = oq2Var.f(entry.getKey());
-                    if (f != -1 && q0f.a(oq2Var.l(f), entry.getValue())) {
-                        return true;
-                    }
-                }
-                return false;
-            default:
-                return oq2Var.containsKey(obj);
+            }
         }
+        return f;
     }
 
-    @Override // java.util.AbstractCollection, java.util.Collection, java.lang.Iterable, java.util.Set
-    public final Iterator iterator() {
-        byte b = this.a;
-        oq2 oq2Var = this.b;
-        switch (b) {
-            case 0:
-                Map d = oq2Var.d();
-                return d != null ? d.entrySet().iterator() : new kq2(oq2Var, (byte) 1);
-            default:
-                Map d2 = oq2Var.d();
-                return d2 != null ? d2.keySet().iterator() : new kq2(oq2Var, (byte) 0);
+    public void c() {
+        float b = b();
+        a aVar = this.a;
+        if (aVar != null) {
+            aVar.setTranslationY(Math.max(ol.m, b));
         }
-    }
-
-    @Override // java.util.AbstractCollection, java.util.Collection, java.util.Set
-    public final boolean remove(Object obj) {
-        byte b = this.a;
-        oq2 oq2Var = this.b;
-        switch (b) {
-            case 0:
-                Map d = oq2Var.d();
-                if (d == null) {
-                    if (obj instanceof Map.Entry) {
-                        Map.Entry entry = (Map.Entry) obj;
-                        if (!oq2Var.i()) {
-                            int e = oq2Var.e();
-                            Object key = entry.getKey();
-                            Object value = entry.getValue();
-                            Object obj2 = oq2Var.b;
-                            Objects.requireNonNull(obj2);
-                            int[] iArr = oq2Var.c;
-                            Objects.requireNonNull(iArr);
-                            Object[] objArr = oq2Var.d;
-                            Objects.requireNonNull(objArr);
-                            Object[] objArr2 = oq2Var.e;
-                            Objects.requireNonNull(objArr2);
-                            int c = b4e.c(key, value, e, obj2, iArr, objArr, objArr2);
-                            if (c != -1) {
-                                oq2Var.h(c, e);
-                                oq2Var.h--;
-                                oq2Var.f += 32;
-                                break;
-                            }
-                        }
-                    }
-                } else {
-                    break;
-                }
-                break;
-            default:
-                Map d2 = oq2Var.d();
-                if (d2 == null) {
-                    if (oq2Var.j(obj) != oq2.w) {
-                        break;
-                    }
-                } else {
-                    break;
-                }
-                break;
-        }
-        return true;
-    }
-
-    @Override // java.util.AbstractCollection, java.util.Collection, java.util.Set
-    public final int size() {
-        byte b = this.a;
-        oq2 oq2Var = this.b;
-        switch (b) {
-        }
-        return oq2Var.size();
     }
 }

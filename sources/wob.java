@@ -1,342 +1,927 @@
 // default package
 
 import android.content.Context;
-import android.graphics.Paint;
-import android.graphics.Point;
-import android.graphics.PorterDuff;
-import android.text.SpannableStringBuilder;
-import android.text.TextUtils;
+import android.graphics.Canvas;
+import android.graphics.Path;
+import android.graphics.PointF;
+import android.graphics.RectF;
+import android.text.Layout;
+import android.text.TextPaint;
+import android.view.MotionEvent;
 import android.view.View;
-import android.widget.ImageView;
-import android.widget.LinearLayout;
-import android.widget.TextView;
-import org.telegram.messenger.beta.R;
-import org.telegram.tgnet.ConnectionsManager;
-import org.telegram.tgnet.TLRPC;
-import org.telegram.ui.Components.EditTextBoldCursor;
+import android.view.ViewGroup;
+import java.util.ArrayList;
+import java.util.Arrays;
+import org.telegram.tgnet.TLObject;
+import org.telegram.tgnet.tl.TL_iv;
 
-/* compiled from: r8-map-id-f62e236920763c998eb624a0ee24bec0d616b5d14d253ce5ce80e1d3a8d76c43 */
+/* compiled from: r8-map-id-a1fbd2bd6d1f506293aad2a8b3024b9d8b92e90e827b38a0958e3a1a37fff2c9 */
 /* loaded from: classes2.dex */
-public final class wob extends LinearLayout {
-    public float E;
-    public final int a;
-    public final long b;
-    public final atb c;
-    public final mna d;
-    public final bc0 e;
-    public final ne0 f;
-    public final pm8 h;
-    public final hn n;
-    public z77 r;
-    public boolean s;
-    public boolean w;
-    public vhc x;
+public final class wob extends View {
+    public static final iob U = new iob(0);
+    public static final iob V = new iob(1);
+    public static final iob W = new iob(3);
+    public static final iob a0 = new iob(4);
+    public int E;
+    public int F;
+    public int[] G;
+    public boolean H;
+    public boolean I;
+    public boolean J;
+    public final ArrayList K;
+    public final ArrayList L;
+    private Path M;
+    private Path N;
+    public final RectF O;
+    public final float[] P;
+    public final vob Q;
+    public final ArrayList R;
+    public boolean S;
+    public final uob T;
+    public final zrb a;
+    public int b;
+    public final mob c;
+    public final mob d;
+    public int e;
+    public boolean f;
+    public int h;
+    public int n;
+    public int r;
+    public int s;
+    public int w;
+    public int x;
     public boolean y;
 
-    public wob(int i, long j, atb atbVar, Context context) {
+    public wob(Context context, vob vobVar, zrb zrbVar) {
         super(context);
-        this.E = -6.0f;
-        this.a = i;
-        this.b = j;
-        this.c = atbVar;
-        setOrientation(1);
-        k91 k91Var = new k91((byte) 9, context, this);
-        k91Var.U(er8.d(null, i, j, etb.I.o()));
-        mna mnaVar = new mna(context, i);
-        this.d = mnaVar;
-        k91Var.addView(mnaVar, vxe.d(-1, -2.0f, 87, 0.0f, 12.0f, 0.0f, 12.0f));
-        this.e = new bc0((atb) null);
-        ne0 ne0Var = new ne0(context);
-        this.f = ne0Var;
-        ne0Var.setRoundRadius(gl.M(21.0f));
-        k91Var.addView(ne0Var, vxe.d(42, 42.0f, 83, 8.0f, 0.0f, 0.0f, 12.0f));
-        addView(k91Var, vxe.r(-1, -2, 7));
-        pm8 pm8Var = new pm8(context, 0, null, atbVar);
-        this.h = pm8Var;
-        EditTextBoldCursor textView = pm8Var.getTextView();
-        textView.setEnabled(true);
-        textView.setSingleLine(true);
-        textView.setImeOptions(6);
-        pm8Var.setTextRight(or7.y1);
-        ImageView k = nf4.k(context, R.drawable.menu_delete_old);
-        cub.s(k, etb.y6, atbVar, PorterDuff.Mode.SRC_IN);
-        pm8Var.addView(k, vxe.d(24, 24.0f, 21, 0.0f, 0.0f, 20.0f, 0.0f));
-        g4f.a(k);
-        k.setOnClickListener(new k(textView, (byte) 1));
-        hn hnVar = new hn(context, false, true, false);
-        this.n = hnVar;
-        hnVar.n = false;
-        hnVar.setTypeface(gl.o());
-        cub.U(hnVar, etb.q7, atbVar);
-        hnVar.setTextSize(gl.M(14.0f));
-        hnVar.setGravity(17);
-        hnVar.setAllowCancel(true);
-        hnVar.setScaleProperty(0.6f);
-        pm8Var.addView(hnVar, vxe.d(56, 50.0f, or7.B1, 0.0f, 0.0f, 44.0f, 0.0f));
-        textView.addTextChangedListener(new uk6(this, (byte) 17));
-        addView(pm8Var, vxe.r(-1, -2, 7));
-        mnaVar.setDelegate(new qob(this, textView, (byte) 0));
+        this.c = new mob(this, true);
+        this.d = new mob(this, false);
+        this.e = 0;
+        this.f = false;
+        this.h = 1;
+        this.n = 0;
+        this.r = ol.M(8.0f);
+        this.s = ol.M(9.0f);
+        this.w = ol.M(12.0f);
+        this.y = true;
+        this.G = new int[0];
+        this.K = new ArrayList();
+        this.L = new ArrayList();
+        this.M = new Path();
+        this.N = new Path();
+        this.O = new RectF();
+        this.P = new float[8];
+        this.R = new ArrayList();
+        this.a = zrbVar;
+        setRowCount(TLObject.FLAG_31);
+        setColumnCount(TLObject.FLAG_31);
+        setOrientation(0);
+        setUseDefaultMargins(false);
+        setAlignmentMode(1);
+        setRowOrderPreserved(true);
+        setColumnOrderPreserved(true);
+        this.Q = vobVar;
+        uob uobVar = new uob(this, this);
+        this.T = uobVar;
+        knc.l(this, uobVar);
     }
 
-    /* JADX WARN: Removed duplicated region for block: B:24:0x0115  */
-    /* JADX WARN: Removed duplicated region for block: B:28:0x017d  */
-    /* JADX WARN: Removed duplicated region for block: B:68:0x02fd  */
-    /* JADX WARN: Removed duplicated region for block: B:77:0x031a  */
-    /* JADX WARN: Removed duplicated region for block: B:94:0x011a  */
-    /*
-        Code decompiled incorrectly, please refer to instructions dump.
-    */
-    public static void b(final Context context, final int i, final long j, final TLRPC.User user, final String str, final boolean z, final boolean z2, boolean z3, final atb atbVar) {
-        String str2;
-        int i2;
-        yx0 yx0Var;
-        int i3;
-        int i4;
-        boolean z4;
-        yx0 yx0Var2;
-        int i5;
-        int i6 = i;
-        boolean z5 = z2;
-        atb atbVar2 = atbVar;
-        TLRPC.Chat M0 = fg7.s1(i6).M0(Long.valueOf(-j));
-        if (M0 == null) {
+    public static void h(String str) {
+        throw new IllegalArgumentException(str.concat(". "));
+    }
+
+    public static void l(rob robVar, int i, int i2, int i3, int i4) {
+        qob qobVar = new qob(i, i2 + i);
+        tob tobVar = robVar.a;
+        robVar.a = new tob(tobVar.a, qobVar, tobVar.c, tobVar.d);
+        qob qobVar2 = new qob(i3, i4 + i3);
+        tob tobVar2 = robVar.b;
+        robVar.b = new tob(tobVar2.a, qobVar2, tobVar2.c, tobVar2.d);
+    }
+
+    public final void b(int i, int i2, int i3, int i4) {
+        ArrayList arrayList = this.R;
+        pob pobVar = new pob(this, arrayList.size());
+        rob robVar = new rob();
+        qob qobVar = new qob(i2, i4 + i2);
+        iob iobVar = a0;
+        robVar.a = new tob(false, qobVar, iobVar, 0.0f);
+        robVar.b = new tob(false, new qob(i, i3 + i), iobVar, 0.0f);
+        pobVar.a = robVar;
+        pobVar.j = i2;
+        arrayList.add(pobVar);
+        i();
+    }
+
+    public final void c(TL_iv.pageTableCell pagetablecell, int i, int i2, int i3) {
+        if (i3 == 0) {
+            i3 = 1;
+        }
+        ArrayList arrayList = this.R;
+        pob pobVar = new pob(this, arrayList.size());
+        pobVar.c = pagetablecell;
+        rob robVar = new rob();
+        int i4 = pagetablecell.rowspan;
+        if (i4 == 0) {
+            i4 = 1;
+        }
+        qob qobVar = new qob(i2, i4 + i2);
+        iob iobVar = a0;
+        robVar.a = new tob(false, qobVar, iobVar, 0.0f);
+        robVar.b = new tob(false, new qob(i, i3 + i), iobVar, 1.0f);
+        pobVar.a = robVar;
+        pobVar.j = i2;
+        arrayList.add(pobVar);
+        if (pagetablecell.rowspan > 1) {
+            this.L.add(new PointF(i2, i2 + r10));
+        }
+        i();
+    }
+
+    public final void d() {
+        Throwable th;
+        int i = this.n;
+        if (i != 0) {
+            int childCount = getChildCount();
+            int i2 = 1;
+            for (int i3 = 0; i3 < childCount; i3++) {
+                i2 = (i2 * 31) + e(i3).a.hashCode();
+            }
+            if (i != i2) {
+                i();
+                d();
+                return;
+            }
             return;
         }
-        yx0 h = nm9.h(1, atbVar2, context, true);
-        LinearLayout i7 = nm9.i(context, 1);
-        h.N = i7;
-        int i8 = z5 ? -6988581 : z ? -12539616 : -6905171;
-        ne0 ne0Var = new ne0(context);
-        ne0Var.setImageResource(R.drawable.large_user_tag);
-        ne0Var.setBackground(etb.K(gl.M(80.0f), i8));
-        i7.addView(ne0Var, vxe.t(80, 80, 49, 0, 18, 0, 0));
-        int i9 = etb.G6;
-        TextView b = v5f.b(context, 20.0f, i9, true, null);
-        b.setGravity(17);
-        b.setText(ue6.M0(z5 ? 2131743917 : z ? 2131743925 : 2131743919, null));
-        i7.addView(b, vxe.d(-1, -2.0f, 49, 32.0f, 15.0f, 32.0f, 0.0f));
-        TextView b2 = v5f.b(context, 14.0f, i9, false, null);
-        b2.setGravity(17);
-        b2.setLineSpacing(gl.M(3.0f), 1.0f);
-        if (str == null) {
-            if (z5) {
-                i5 = 2131752164;
-            } else if (z) {
-                i5 = 2131752165;
-            } else {
-                str2 = "";
-            }
-            str2 = ue6.M0(i5, null);
-        } else {
-            str2 = str;
+        boolean z = this.e == 0;
+        int i4 = (z ? this.c : this.d).b;
+        if (i4 == Integer.MIN_VALUE) {
+            i4 = 0;
         }
-        SpannableStringBuilder spannableStringBuilder = new SpannableStringBuilder(str2);
-        if (z5) {
-            i2 = -6988581;
-        } else {
-            if (!z) {
-                yx0Var = h;
-                spannableStringBuilder.setSpan(new gq4(etb.ee, null), 0, spannableStringBuilder.length(), 33);
-                b2.setText(gl.H2(gl.T2(ue6.a0(null, null, !z5 ? 2131743918 : z ? 2131743926 : 2131743920, rgc.k(user, true), M0.title)), spannableStringBuilder, "un1"));
-                i7.addView(b2, vxe.d(-1, -2.0f, 49, 32.0f, 10.0f, 32.0f, 25.0f));
-                LinearLayout linearLayout = new LinearLayout(context);
-                linearLayout.setOrientation(0);
-                i7.addView(linearLayout, vxe.t(-1, -2, 7, 16, 0, 16, 16));
-                i4 = 0;
-                for (i3 = 2; i4 < i3; i3 = 2) {
-                    tob tobVar = new tob(context, i6);
-                    tobVar.setDelegate(new uob(i4 == 1, z5));
-                    vob vobVar = new vob(context, atbVar2, tobVar);
-                    vobVar.U(er8.d(null, i6, j, etb.I.o()));
-                    vobVar.addView(tobVar, vxe.d(-1, -2.0f, 87, 0.0f, 12.0f, 0.0f, 12.0f));
-                    linearLayout.addView(vobVar, vxe.q(0, -1, 1.0f, or7.D1, i4 == 1 ? 6 : 0, 0, i4 == 0 ? 6 : 0, 0));
-                    vobVar.setClipToOutline(true);
-                    vobVar.setOutlineProvider(new pob());
-                    TLRPC.TL_message tL_message = new TLRPC.TL_message();
-                    tL_message.from_id = fg7.s1(i6).y1(user.id);
-                    tL_message.peer_id = fg7.s1(i6).y1(j);
-                    tL_message.message = "";
-                    tL_message.date = ConnectionsManager.getInstance(i6).getCurrentTime();
-                    tL_message.out = false;
-                    z77 z77Var = new z77(i6, tL_message, true, false);
-                    z77Var.l2 = true;
-                    SpannableStringBuilder spannableStringBuilder2 = new SpannableStringBuilder("_\n_  ");
-                    spannableStringBuilder2.setSpan(new o88(gl.M(200.0f)), 0, 1, 33);
-                    spannableStringBuilder2.setSpan(new o88(gl.M(160.0f)), 2, 3, 33);
-                    z77Var.v = spannableStringBuilder2;
-                    tobVar.f6 = true;
-                    tobVar.k6 = ae2.T(M0) && M0.megagroup;
-                    z77Var.n0(null);
-                    tobVar.z3(z77Var, null, false, false, false, false);
-                    tobVar.setTranslationX(-gl.M(140.0f));
-                    i4++;
-                    i6 = i;
-                    z5 = z2;
-                    atbVar2 = atbVar;
-                }
-                o51 i10 = psb.i(24, atbVar, context, true);
-                z4 = (!ae2.w(25, M0) && (!z || ((!z2 && z3) || rgc.D(user)))) || (ae2.h(M0) && rgc.D(user));
-                if (!z4 && !ae2.w(25, M0) && !M0.creator && M0.admin_rights == null && !z2) {
-                    TextView b3 = v5f.b(context, 12.0f, etb.y6, false, null);
-                    nm9.p(b3, 1, null, 2131752536);
-                    i7.addView(b3, vxe.k(32.0f, 0.0f, 32.0f, 0.0f, -1, -2));
-                }
-                i7.addView(i10, vxe.t(-1, 48, 7, 16, 16, 16, 16));
-                final boolean[] zArr = new boolean[1];
-                if (z4) {
-                    i10.setText(xza.f2(ue6.M0(2131743530, null)));
-                    yx0 yx0Var3 = yx0Var;
-                    i10.setOnClickListener(new hnb(yx0Var3, zArr, (byte) 2));
-                    yx0Var2 = yx0Var3;
-                } else {
-                    final yx0 yx0Var4 = yx0Var;
-                    i10.setText(ue6.M0(rgc.D(user) ? TextUtils.isEmpty(str) ? 2131743924 : 2131743922 : TextUtils.isEmpty(str) ? 2131743923 : 2131743921, null));
-                    yx0Var2 = yx0Var4;
-                    i10.setOnClickListener(new View.OnClickListener() { // from class: nob
-                        @Override // android.view.View.OnClickListener
-                        public final void onClick(View view) {
-                            yx0.this.dismiss();
-                            wob.c(context, i, j, user, str, z, z2, atbVar);
-                            boolean[] zArr2 = zArr;
-                            if (zArr2[0]) {
-                                return;
+        if (i4 < 0 || i4 > 1024) {
+            h("Table grid count out of bounds");
+            throw null;
+        }
+        int[] iArr = new int[i4];
+        int childCount2 = getChildCount();
+        int i5 = 0;
+        int i6 = 0;
+        for (int i7 = 0; i7 < childCount2; i7++) {
+            rob robVar = e(i7).a;
+            tob tobVar = z ? robVar.a : robVar.b;
+            qob qobVar = tobVar.b;
+            boolean z2 = tobVar.a;
+            int a = qobVar.a();
+            if (a <= 0 || a > 1024) {
+                h("Table row or column span out of bounds");
+                throw null;
+            }
+            if (z2) {
+                i5 = qobVar.a;
+            }
+            tob tobVar2 = z ? robVar.b : robVar.a;
+            qob qobVar2 = tobVar2.b;
+            int a2 = qobVar2.a();
+            int i8 = qobVar2.a;
+            if (a2 > 0) {
+                th = null;
+                if (qobVar2.a() <= 1024) {
+                    boolean z3 = tobVar2.a;
+                    int a3 = qobVar2.a();
+                    if (i4 != 0) {
+                        a3 = Math.min(a3, i4 - (z3 ? Math.min(i8, i4) : 0));
+                    }
+                    if (z3) {
+                        i6 = i8;
+                    }
+                    if (i4 != 0) {
+                        if (!z2 || !z3) {
+                            while (true) {
+                                int i9 = i6 + a3;
+                                if (i9 <= i4) {
+                                    for (int i10 = i6; i10 < i9; i10++) {
+                                        if (iArr[i10] <= i5) {
+                                        }
+                                    }
+                                    break;
+                                }
+                                if (z3) {
+                                    i5++;
+                                } else if (i9 <= i4) {
+                                    i6++;
+                                } else {
+                                    i5++;
+                                    i6 = 0;
+                                }
                             }
-                            fg7.e1().edit().putInt("showchattagsinfo", 0).apply();
-                            zArr2[0] = true;
                         }
-                    });
+                        Arrays.fill(iArr, Math.min(i6, i4), Math.min(i6 + a3, i4), i5 + a);
+                    }
+                    if (z) {
+                        l(robVar, i5, a, i6, a3);
+                    } else {
+                        l(robVar, i6, a3, i5, a);
+                    }
+                    i6 += a3;
                 }
-                yx0Var2.O0 = true;
-                yx0Var2.p0(etb.d6);
-                yx0Var2.n(new cn1(zArr, (byte) 8));
-                if (fg7.e1().getInt("showchattagsinfo", 3) > 0 && z4) {
-                    c(context, i, j, user, str, z, z2, atbVar);
-                    return;
-                }
-                yx0Var2.show();
+            } else {
+                th = null;
             }
-            i2 = -12539616;
+            h("Table row or column span out of bounds");
+            throw th;
         }
-        yx0Var = h;
-        Paint paint = new Paint(1);
-        paint.setColor(etb.p1(0.1f, i2));
-        spannableStringBuilder.setSpan(new sob(i2, paint, str2), 0, spannableStringBuilder.length(), 33);
-        b2.setText(gl.H2(gl.T2(ue6.a0(null, null, !z5 ? 2131743918 : z ? 2131743926 : 2131743920, rgc.k(user, true), M0.title)), spannableStringBuilder, "un1"));
-        i7.addView(b2, vxe.d(-1, -2.0f, 49, 32.0f, 10.0f, 32.0f, 25.0f));
-        LinearLayout linearLayout2 = new LinearLayout(context);
-        linearLayout2.setOrientation(0);
-        i7.addView(linearLayout2, vxe.t(-1, -2, 7, 16, 0, 16, 16));
-        i4 = 0;
-        while (i4 < i3) {
+        int childCount3 = getChildCount();
+        int i11 = 1;
+        for (int i12 = 0; i12 < childCount3; i12++) {
+            i11 = (i11 * 31) + e(i12).a.hashCode();
         }
-        o51 i102 = psb.i(24, atbVar, context, true);
-        if (ae2.w(25, M0)) {
-        }
-        if (!z4) {
-            TextView b32 = v5f.b(context, 12.0f, etb.y6, false, null);
-            nm9.p(b32, 1, null, 2131752536);
-            i7.addView(b32, vxe.k(32.0f, 0.0f, 32.0f, 0.0f, -1, -2));
-        }
-        i7.addView(i102, vxe.t(-1, 48, 7, 16, 16, 16, 16));
-        final boolean[] zArr2 = new boolean[1];
-        if (z4) {
-        }
-        yx0Var2.O0 = true;
-        yx0Var2.p0(etb.d6);
-        yx0Var2.n(new cn1(zArr2, (byte) 8));
-        if (fg7.e1().getInt("showchattagsinfo", 3) > 0) {
-        }
-        yx0Var2.show();
+        this.n = i11;
     }
 
-    public static void c(Context context, int i, long j, TLRPC.User user, String str, final boolean z, boolean z2, atb atbVar) {
-        fg7 s1 = fg7.s1(i);
-        s1.M0(Long.valueOf(-j));
-        yx0 h = nm9.h(1, atbVar, context, true);
-        LinearLayout i2 = nm9.i(context, 1);
-        h.N = i2;
-        LinearLayout linearLayout = new LinearLayout(context);
-        int i3 = etb.G6;
-        TextView b = v5f.b(context, 20.0f, i3, true, null);
-        b.setText(ue6.M0(2131748370, null));
-        linearLayout.addView(b, vxe.q(0, -2, 1.0f, 19, 22, 0, 22, 0));
-        ImageView imageView = new ImageView(context);
-        imageView.setScaleType(ImageView.ScaleType.CENTER);
-        imageView.setImageResource(R.drawable.ic_close_white);
-        cub.s(imageView, i3, atbVar, PorterDuff.Mode.SRC_IN);
-        int i4 = etb.i6;
-        rf0 f0 = etb.f0(etb.v0(i4, atbVar), 1, gl.M(18.0f));
-        ytb M = cub.M(i4);
-        imageView.setBackground(f0);
-        cub.j(imageView, f0, null, M, atbVar);
-        linearLayout.addView(imageView, vxe.t(32, 32, 21, 0, 0, 10, 0));
-        i2.addView(linearLayout, vxe.k(0.0f, 6.0f, 0.0f, 6.0f, -1, -2));
-        final o51 i5 = psb.i(24, atbVar, context, true);
-        boolean z3 = !TextUtils.isEmpty(str) || z;
-        i5.setText(ue6.M0((TextUtils.isEmpty(str) && !z && z3) ? 2131748375 : z3 ? 2131748376 : 2131748377, null));
-        final String[] strArr = {str == null ? "" : str};
-        final boolean z4 = z3;
-        wob wobVar = new wob(i, j, atbVar, context);
-        wobVar.setClipToOutline(true);
-        wobVar.setOutlineProvider(new rob());
-        cub.h(etb.d6, atbVar, wobVar);
-        wobVar.a(user, str, z, z2, new vhc() { // from class: mob
-            @Override // vhc
-            public final void a(Object obj) {
-                String str2 = (String) obj;
-                strArr[0] = str2;
-                boolean isEmpty = TextUtils.isEmpty(str2);
-                boolean z5 = z4;
-                i5.i(ue6.M0((isEmpty && !z && z5) ? 2131748375 : z5 ? 2131748376 : 2131748377, null), true, true);
-            }
-        });
-        i2.addView(wobVar, vxe.s(-1, -2, 7, 12.0f, 12.0f, 12.0f, 1.66f));
-        nqb nqbVar = new nqb(22, atbVar, context);
-        nqbVar.setText(rgc.D(user) ? ue6.M0(2131748372, null) : ue6.a0(null, null, 2131748371, rgc.r(user)));
-        i2.addView(nqbVar, vxe.t(-1, -2, 7, 0, 0, 0, 0));
-        i2.addView(i5, vxe.t(-1, 48, 7, 14, 19, 14, 12));
-        h.O0 = true;
-        h.p0(etb.a7);
-        i5.setOnClickListener(new ng1(i5, wobVar, s1, j, user, strArr, i, h, (!TextUtils.isEmpty(str) || z || z2) ? false : true, atbVar));
-        imageView.setOnClickListener(new qg(h, (byte) 6));
-        h.show();
-        EditTextBoldCursor textView = wobVar.h.getTextView();
-        textView.post(new l(textView, (byte) 8));
+    @Override // android.view.View
+    public final boolean dispatchHoverEvent(MotionEvent motionEvent) {
+        uob uobVar = this.T;
+        if (uobVar == null || !uobVar.f(motionEvent)) {
+            return super.dispatchHoverEvent(motionEvent);
+        }
+        return true;
     }
 
-    public final void a(TLRPC.User user, String str, boolean z, boolean z2, vhc vhcVar) {
-        TLRPC.TL_message tL_message = new TLRPC.TL_message();
-        int i = this.a;
-        tL_message.from_id = fg7.s1(i).y1(user.id);
-        fg7 s1 = fg7.s1(i);
-        long j = this.b;
-        tL_message.peer_id = s1.y1(j);
-        tL_message.message = "";
-        tL_message.date = ConnectionsManager.getInstance(i).getCurrentTime();
-        tL_message.out = false;
-        this.s = z;
-        this.w = z2;
-        z77 z77Var = new z77(i, tL_message, true, false);
-        this.r = z77Var;
-        z77Var.l2 = true;
-        SpannableStringBuilder spannableStringBuilder = new SpannableStringBuilder("_\n_  ");
-        Point point = gl.q;
-        spannableStringBuilder.setSpan(new o88((int) Math.min(point.x * 0.5f, gl.M(200.0f))), 0, 1, 33);
-        spannableStringBuilder.setSpan(new o88((int) Math.min(point.x * 0.44f, gl.M(160.0f))), 2, 3, 33);
-        this.r.v = spannableStringBuilder;
-        TLRPC.Chat M0 = fg7.s1(i).M0(Long.valueOf(-j));
-        boolean z3 = M0 != null;
-        mna mnaVar = this.d;
-        mnaVar.f6 = z3;
-        mnaVar.k6 = ae2.T(M0) && M0.megagroup;
-        this.r.n0(null);
-        mnaVar.z3(this.r, null, false, false, false, false);
-        bc0 bc0Var = this.e;
-        bc0Var.q(user);
-        this.f.g(user, bc0Var);
-        this.x = vhcVar;
-        this.y = true;
-        this.h.o(str, ue6.M0((!TextUtils.isEmpty(str) || z) ? 2131748373 : 2131748374, null), false);
-        this.y = false;
+    public final pob e(int i) {
+        if (i < 0) {
+            return null;
+        }
+        ArrayList arrayList = this.R;
+        if (i < arrayList.size()) {
+            return (pob) arrayList.get(i);
+        }
+        return null;
+    }
+
+    public final int f(pob pobVar, boolean z, boolean z2) {
+        int[] iArr;
+        if (this.h == 1) {
+            return g(pobVar, z, z2);
+        }
+        mob mobVar = z ? this.c : this.d;
+        if (z2) {
+            if (mobVar.j == null) {
+                mobVar.j = new int[mobVar.e() + 1];
+            }
+            if (!mobVar.k) {
+                mobVar.b(true);
+                mobVar.k = true;
+            }
+            iArr = mobVar.j;
+        } else {
+            if (mobVar.l == null) {
+                mobVar.l = new int[mobVar.e() + 1];
+            }
+            if (!mobVar.m) {
+                mobVar.b(false);
+                mobVar.m = true;
+            }
+            iArr = mobVar.l;
+        }
+        rob robVar = pobVar.a;
+        qob qobVar = (z ? robVar.b : robVar.a).b;
+        return iArr[z2 ? qobVar.a : qobVar.b];
+    }
+
+    public final int g(pob pobVar, boolean z, boolean z2) {
+        tob tobVar;
+        mob mobVar;
+        rob robVar = pobVar.a;
+        int i = z ? z2 ? ((ViewGroup.MarginLayoutParams) robVar).leftMargin : ((ViewGroup.MarginLayoutParams) robVar).rightMargin : z2 ? ((ViewGroup.MarginLayoutParams) robVar).topMargin : ((ViewGroup.MarginLayoutParams) robVar).bottomMargin;
+        if (i != Integer.MIN_VALUE) {
+            return i;
+        }
+        if (!this.f) {
+            return 0;
+        }
+        if (z) {
+            tobVar = robVar.b;
+            mobVar = this.c;
+        } else {
+            tobVar = robVar.a;
+            mobVar = this.d;
+        }
+        qob qobVar = tobVar.b;
+        if ((z && this.J) != z2) {
+            return 0;
+        }
+        mobVar.e();
+        return 0;
+    }
+
+    public int getAlignmentMode() {
+        return this.h;
+    }
+
+    public int getChildCount() {
+        return this.R.size();
+    }
+
+    public int getColumnCount() {
+        return this.c.e();
+    }
+
+    public int getOrientation() {
+        return this.e;
+    }
+
+    public int getRenderHeight() {
+        return this.F;
+    }
+
+    public int getRowCount() {
+        return this.d.e();
+    }
+
+    public boolean getUseDefaultMargins() {
+        return this.f;
+    }
+
+    public final void i() {
+        this.n = 0;
+        mob mobVar = this.c;
+        mobVar.k();
+        mob mobVar2 = this.d;
+        mobVar2.k();
+        if (mobVar == null || mobVar2 == null) {
+            return;
+        }
+        mobVar.l();
+        mobVar2.l();
+    }
+
+    public final void j(pob pobVar, int i, int i2, boolean z) {
+        pobVar.d(f(pobVar, true, false) + f(pobVar, true, true) + i, f(pobVar, false, false) + f(pobVar, false, true) + i2, z);
+    }
+
+    public final void k(int i, boolean z) {
+        int i2;
+        int i3;
+        TextPaint textPaint;
+        CharSequence charSequence;
+        gob b;
+        vob vobVar = this.Q;
+        int i4 = 0;
+        if (!z || !this.S || this.e != 0) {
+            int childCount = getChildCount();
+            for (int i5 = 0; i5 < childCount; i5++) {
+                pob e = e(i5);
+                rob robVar = e.a;
+                if (z) {
+                    float size = View.MeasureSpec.getSize(i);
+                    e.e(vobVar.c(e.c, this.b == 2 ? ((int) (size / 2.0f)) - (this.w << 2) : (int) (size / 1.5f)));
+                    if (e.b != null) {
+                        ((ViewGroup.MarginLayoutParams) robVar).height = Math.max(this.x, e.f + this.r + this.s);
+                        int b2 = e.b.b();
+                        i2 = b2 > 0 ? ((ViewGroup.MarginLayoutParams) robVar).height * b2 : e.e + (this.w << 1);
+                        ((ViewGroup.MarginLayoutParams) robVar).width = i2;
+                    } else {
+                        ((ViewGroup.MarginLayoutParams) robVar).width = 0;
+                        ((ViewGroup.MarginLayoutParams) robVar).height = 0;
+                        i2 = 0;
+                    }
+                    j(e, i2, ((ViewGroup.MarginLayoutParams) robVar).height, true);
+                } else {
+                    boolean z2 = this.e == 0;
+                    tob tobVar = z2 ? robVar.b : robVar.a;
+                    tob tobVar2 = tob.e;
+                    if (tobVar.a(z2) == a0) {
+                        qob qobVar = tobVar.b;
+                        int[] g = (z2 ? this.c : this.d).g();
+                        int f = (g[qobVar.b] - g[qobVar.a]) - (f(e, z2, false) + f(e, z2, true));
+                        if (z2) {
+                            oob oobVar = e.b;
+                            int b3 = oobVar != null ? oobVar.b() : 0;
+                            if (b3 > 0) {
+                                int max = Math.max(1, Math.round(f / b3));
+                                ((ViewGroup.MarginLayoutParams) robVar).height = max;
+                                e.m = max;
+                            }
+                            j(e, f, ((ViewGroup.MarginLayoutParams) robVar).height, false);
+                        } else {
+                            j(e, ((ViewGroup.MarginLayoutParams) robVar).width, f, false);
+                        }
+                    }
+                }
+            }
+            return;
+        }
+        int childCount2 = getChildCount();
+        int size2 = View.MeasureSpec.getSize(i);
+        int i6 = this.w << 1;
+        int max2 = Math.max(1, (this.b > 1 ? Math.round(size2 * 0.8f) : size2) - i6);
+        ArrayList arrayList = new ArrayList(childCount2);
+        gob[] gobVarArr = new gob[childCount2];
+        int i7 = 0;
+        while (i7 < childCount2) {
+            pob e2 = e(i7);
+            rob robVar2 = e2.a;
+            qob qobVar2 = robVar2.b.b;
+            e2.e(vobVar.c(e2.c, max2));
+            if (e2.b == null) {
+                ((ViewGroup.MarginLayoutParams) robVar2).width = i4;
+                ((ViewGroup.MarginLayoutParams) robVar2).height = i4;
+                j(e2, i4, i4, true);
+            } else {
+                ((ViewGroup.MarginLayoutParams) robVar2).height = Math.max(this.x, e2.f + this.r + this.s);
+                int b4 = e2.b.b();
+                if (b4 > 0) {
+                    int i8 = qobVar2.a;
+                    int a = qobVar2.a();
+                    int i9 = ((ViewGroup.MarginLayoutParams) robVar2).height * b4;
+                    b = new gob();
+                    b.a = i8;
+                    b.b = Math.max(1, a);
+                    b.g = true;
+                    int max3 = Math.max(0, i9);
+                    b.e = max3;
+                    b.d = max3;
+                } else {
+                    Layout a2 = e2.b.a();
+                    if (a2 != null) {
+                        CharSequence text = a2.getText();
+                        textPaint = a2.getPaint();
+                        charSequence = text;
+                    } else {
+                        textPaint = null;
+                        charSequence = null;
+                    }
+                    b = n6f.b(charSequence, textPaint, qobVar2.a, qobVar2.a(), i6, max2, e2.e);
+                }
+                gobVarArr[i7] = b;
+                arrayList.add(b);
+            }
+            i7++;
+            i4 = 0;
+        }
+        int[] a3 = n6f.a(this.b, size2, 0, arrayList);
+        for (int i10 = 0; i10 < childCount2; i10++) {
+            pob e3 = e(i10);
+            gob gobVar = gobVarArr[i10];
+            if (gobVar != null) {
+                rob robVar3 = e3.a;
+                if (e3.b.b() > 0) {
+                    i3 = gobVar.e;
+                    ((ViewGroup.MarginLayoutParams) robVar3).width = i3;
+                } else {
+                    qob qobVar3 = robVar3.b.b;
+                    int i11 = 0;
+                    for (int max4 = Math.max(0, qobVar3.a); max4 < Math.min(this.b, qobVar3.b); max4++) {
+                        i11 += a3[max4];
+                    }
+                    int max5 = Math.max(1, i11 - i6);
+                    if (e3.e > max5) {
+                        e3.e(vobVar.c(e3.c, max5));
+                        ((ViewGroup.MarginLayoutParams) robVar3).height = Math.max(this.x, e3.f + this.r + this.s);
+                    }
+                    i3 = e3.e + i6;
+                    ((ViewGroup.MarginLayoutParams) robVar3).width = i3;
+                }
+                j(e3, i3, ((ViewGroup.MarginLayoutParams) robVar3).height, true);
+            }
+        }
+    }
+
+    @Override // android.view.View
+    public final void onDraw(Canvas canvas) {
+        int childCount = getChildCount();
+        for (int i = 0; i < childCount; i++) {
+            e(i).a(canvas, this, true);
+        }
+    }
+
+    @Override // android.view.View
+    public final void onLayout(boolean z, int i, int i2, int i3, int i4) {
+        d();
+    }
+
+    @Override // android.view.View
+    public final void onMeasure(int i, int i2) {
+        int i3;
+        int i4;
+        boolean z;
+        int i5;
+        int i6;
+        wob wobVar = this;
+        wobVar.d();
+        mob mobVar = wobVar.d;
+        mob mobVar2 = wobVar.c;
+        if (mobVar2 != null && mobVar != null) {
+            mobVar2.l();
+            mobVar.l();
+        }
+        wobVar.b = 0;
+        int childCount = wobVar.getChildCount();
+        for (int i7 = 0; i7 < childCount; i7++) {
+            wobVar.b = Math.max(wobVar.b, wobVar.e(i7).a.b.b.b);
+        }
+        wobVar.k(i, true);
+        if (wobVar.e == 0) {
+            i3 = mobVar2.i(i);
+            if (wobVar.y) {
+                i3 = Math.max(i3, View.MeasureSpec.getSize(i));
+                mobVar2.v.a = i3;
+                mobVar2.w.a = -i3;
+                mobVar2.q = false;
+                mobVar2.g();
+            }
+            wobVar.k(i, false);
+            i4 = mobVar.i(i2);
+        } else {
+            int i8 = mobVar.i(i2);
+            wobVar.k(i, false);
+            i3 = mobVar2.i(i);
+            i4 = i8;
+        }
+        int max = Math.max(i4, wobVar.getSuggestedMinimumHeight());
+        wobVar.setMeasuredDimension(i3, max);
+        mobVar2.v.a = i3;
+        mobVar2.w.a = -i3;
+        mobVar2.q = false;
+        mobVar2.g();
+        mobVar.v.a = max;
+        mobVar.w.a = -max;
+        mobVar.q = false;
+        mobVar.g();
+        int[] g = mobVar2.g();
+        int[] g2 = mobVar.g();
+        int[] copyOf = Arrays.copyOf(g2, g2.length);
+        ArrayList arrayList = wobVar.K;
+        arrayList.clear();
+        int i9 = g[g.length - 1];
+        int childCount2 = wobVar.getChildCount();
+        int i10 = 0;
+        while (i10 < childCount2) {
+            int i11 = i10;
+            pob e = wobVar.e(i11);
+            rob robVar = e.a;
+            tob tobVar = robVar.b;
+            tob tobVar2 = robVar.a;
+            qob qobVar = tobVar.b;
+            qob qobVar2 = tobVar2.b;
+            int i12 = childCount2;
+            int i13 = g[qobVar.a];
+            int i14 = g2[qobVar2.a];
+            int i15 = g[qobVar.b];
+            int i16 = g2[qobVar2.b];
+            int i17 = i15 - i13;
+            int i18 = i16 - i14;
+            int i19 = e.k;
+            mob mobVar3 = mobVar;
+            int i20 = e.l;
+            iob a = tobVar.a(true);
+            iob a2 = tobVar2.a(false);
+            ys9 f = mobVar2.f();
+            nob nobVar = (nob) ((Object[]) f.d)[((int[]) f.b)[i11]];
+            ys9 f2 = mobVar3.f();
+            mob mobVar4 = mobVar2;
+            nob nobVar2 = (nob) ((Object[]) f2.d)[((int[]) f2.b)[i11]];
+            int b = a.b(e, i17 - nobVar.d(true));
+            int b2 = a2.b(e, i18 - nobVar2.d(true));
+            int f3 = wobVar.f(e, true, true);
+            int f4 = wobVar.f(e, false, true);
+            int f5 = wobVar.f(e, true, false);
+            int i21 = f3 + f5;
+            int f6 = f4 + wobVar.f(e, false, false);
+            int a3 = nobVar.a(wobVar, e, a, i19 + i21, true);
+            wobVar = this;
+            int a4 = nobVar2.a(wobVar, e, a2, i20 + f6, false);
+            int c = a.c(i19, i17 - i21);
+            int c2 = a2.c(i20, i18 - f6);
+            int i22 = i13 + b + a3;
+            int f7 = !wobVar.J ? f3 + i22 : jg4.f(i9, c, f5, i22);
+            int i23 = i14 + b2 + a4 + f4;
+            if (e.c != null) {
+                if (c == e.k && c2 == e.l) {
+                    i6 = 0;
+                } else {
+                    i6 = 0;
+                    e.d(c, c2, false);
+                }
+                int i24 = e.m;
+                if (i24 != 0 && i24 != c2) {
+                    qob qobVar3 = e.a.a.b;
+                    if (qobVar3.b - qobVar3.a <= 1) {
+                        ArrayList arrayList2 = wobVar.L;
+                        int size = arrayList2.size();
+                        int i25 = i6;
+                        while (true) {
+                            if (i25 >= size) {
+                                arrayList.add(e);
+                                break;
+                            }
+                            PointF pointF = (PointF) arrayList2.get(i25);
+                            float f8 = pointF.x;
+                            float f9 = e.a.a.b.a;
+                            if (f8 > f9 || pointF.y <= f9) {
+                                i25++;
+                            }
+                        }
+                    }
+                }
+            }
+            e.p = f7;
+            e.q = i23;
+            i10 = i11 + 1;
+            mobVar = mobVar3;
+            childCount2 = i12;
+            mobVar2 = mobVar4;
+        }
+        int size2 = arrayList.size();
+        int i26 = 0;
+        while (i26 < size2) {
+            pob pobVar = (pob) arrayList.get(i26);
+            int i27 = pobVar.l;
+            int i28 = pobVar.d;
+            int i29 = i27 - pobVar.m;
+            ArrayList arrayList3 = wobVar.R;
+            int size3 = arrayList3.size();
+            for (int i30 = i28 + 1; i30 < size3; i30++) {
+                pob pobVar2 = (pob) arrayList3.get(i30);
+                if (pobVar.a.a.b.a != pobVar2.a.a.b.a) {
+                    break;
+                }
+                int i31 = pobVar.m;
+                int i32 = pobVar2.m;
+                if (i31 < i32) {
+                    z = true;
+                    break;
+                }
+                int i33 = pobVar2.l - i32;
+                if (i33 > 0) {
+                    i29 = Math.min(i29, i33);
+                }
+            }
+            z = false;
+            if (!z) {
+                int i34 = i28 - 1;
+                while (true) {
+                    if (i34 < 0) {
+                        break;
+                    }
+                    pob pobVar3 = (pob) arrayList3.get(i34);
+                    if (pobVar.a.a.b.a != pobVar3.a.a.b.a) {
+                        break;
+                    }
+                    int i35 = pobVar.m;
+                    int i36 = pobVar3.m;
+                    if (i35 < i36) {
+                        z = true;
+                        break;
+                    }
+                    int i37 = pobVar3.l - i36;
+                    if (i37 > 0) {
+                        i29 = Math.min(i29, i37);
+                    }
+                    i34--;
+                }
+            }
+            if (!z) {
+                pobVar.l = pobVar.m;
+                pobVar.g();
+                max -= i29;
+                int i38 = pobVar.a.a.b.a;
+                while (true) {
+                    i38++;
+                    if (i38 >= copyOf.length) {
+                        break;
+                    } else {
+                        copyOf[i38] = copyOf[i38] - i29;
+                    }
+                }
+                int size4 = arrayList3.size();
+                int i39 = size2;
+                int i40 = i26;
+                int i41 = 0;
+                while (i41 < size4) {
+                    pob pobVar4 = (pob) arrayList3.get(i41);
+                    if (pobVar == pobVar4) {
+                        i5 = i41;
+                    } else {
+                        int i42 = pobVar.a.a.b.a;
+                        int i43 = pobVar4.a.a.b.a;
+                        if (i42 == i43) {
+                            if (pobVar4.m != pobVar4.l) {
+                                arrayList.remove(pobVar4);
+                                if (pobVar4.d < i28) {
+                                    i40--;
+                                }
+                                i39--;
+                            }
+                            int i44 = pobVar4.l - i29;
+                            pobVar4.l = i44;
+                            i5 = i41;
+                            pobVar4.d(pobVar4.k, i44, true);
+                        } else {
+                            i5 = i41;
+                            if (i42 < i43) {
+                                pobVar4.q -= i29;
+                            }
+                        }
+                    }
+                    i41 = i5 + 1;
+                }
+                i26 = i40;
+                size2 = i39;
+            }
+            i26++;
+        }
+        int childCount3 = wobVar.getChildCount();
+        for (int i45 = 0; i45 < childCount3; i45++) {
+            pob e2 = wobVar.e(i45);
+            wobVar.Q.j(e2.b, e2.c());
+            e2.n = e2.p;
+            e2.o = e2.k;
+        }
+        wobVar.E = i9;
+        wobVar.F = max;
+        wobVar.G = copyOf;
+        wobVar.setMeasuredDimension(i9, max);
+    }
+
+    @Override // android.view.View
+    public final void requestLayout() {
+        mob mobVar;
+        super.requestLayout();
+        mob mobVar2 = this.c;
+        if (mobVar2 == null || (mobVar = this.d) == null) {
+            return;
+        }
+        mobVar2.l();
+        mobVar.l();
+    }
+
+    public void setAlignmentMode(int i) {
+        this.h = i;
+        requestLayout();
+    }
+
+    public void setBalancedColumns(boolean z) {
+        if (this.S == z) {
+            return;
+        }
+        this.S = z;
+        requestLayout();
+    }
+
+    public void setColumnCount(int i) {
+        this.c.n(i);
+        i();
+        requestLayout();
+    }
+
+    public void setColumnOrderPreserved(boolean z) {
+        mob mobVar = this.c;
+        mobVar.u = z;
+        mobVar.k();
+        i();
+        requestLayout();
+    }
+
+    public void setDrawLines(boolean z) {
+        this.H = z;
+    }
+
+    public void setFillWidth(boolean z) {
+        if (this.y == z) {
+            return;
+        }
+        this.y = z;
+        requestLayout();
+    }
+
+    public void setMinimumCellHeight(int i) {
+        this.x = i;
+        requestLayout();
+    }
+
+    public void setOrientation(int i) {
+        if (this.e != i) {
+            this.e = i;
+            i();
+            requestLayout();
+        }
+    }
+
+    public void setRenderWidth(int i) {
+        int i2;
+        int measuredWidth = getMeasuredWidth();
+        this.E = Math.max(measuredWidth, i);
+        for (int i3 = 0; i3 < getChildCount(); i3++) {
+            pob e = e(i3);
+            if (measuredWidth <= 0 || (i2 = this.E) == measuredWidth) {
+                int i4 = e.n;
+                int i5 = e.o + i4;
+                e.p = i4;
+                e.k = Math.max(0, i5 - i4);
+                if (e.c != null && e.b != null) {
+                    e.f();
+                }
+            } else {
+                float f = measuredWidth;
+                int round = Math.round((e.n * i2) / f);
+                int round2 = Math.round(((e.n + e.o) * this.E) / f);
+                e.p = round;
+                e.k = Math.max(0, round2 - round);
+                if (e.c != null && e.b != null) {
+                    e.f();
+                }
+            }
+        }
+        int[] iArr = this.G;
+        if (iArr.length < 2) {
+            this.F = getMeasuredHeight();
+        } else {
+            int length = iArr.length;
+            int i6 = length - 1;
+            int[] iArr2 = new int[i6];
+            int i7 = 0;
+            while (i7 < i6) {
+                int[] iArr3 = this.G;
+                int i8 = i7 + 1;
+                iArr2[i7] = iArr3[i8] - iArr3[i7];
+                i7 = i8;
+            }
+            for (int i9 = 0; i9 < getChildCount(); i9++) {
+                pob e2 = e(i9);
+                oob oobVar = e2.b;
+                int b = oobVar != null ? oobVar.b() : 0;
+                if (b > 0) {
+                    qob qobVar = e2.a.a.b;
+                    int max = Math.max(0, qobVar.a);
+                    int min = Math.min(i6, qobVar.b);
+                    if (max < min) {
+                        int i10 = 0;
+                        for (int i11 = max; i11 < min; i11++) {
+                            i10 += iArr2[i11];
+                        }
+                        int max2 = Math.max(1, Math.round(e2.k / b)) - i10;
+                        while (max < min && max2 > 0) {
+                            int i12 = min - max;
+                            int i13 = ((max2 + i12) - 1) / i12;
+                            iArr2[max] = iArr2[max] + i13;
+                            max2 -= i13;
+                            max++;
+                        }
+                    }
+                }
+            }
+            int[] iArr4 = new int[length];
+            int i14 = 0;
+            while (i14 < i6) {
+                int i15 = i14 + 1;
+                iArr4[i15] = iArr4[i14] + iArr2[i14];
+                i14 = i15;
+            }
+            this.F = iArr4[i6];
+            for (int i16 = 0; i16 < getChildCount(); i16++) {
+                pob e3 = e(i16);
+                qob qobVar2 = e3.a.a.b;
+                int max3 = Math.max(0, Math.min(i6, qobVar2.a));
+                int max4 = Math.max(max3, Math.min(i6, qobVar2.b));
+                int i17 = iArr4[max3];
+                int i18 = iArr4[max4];
+                e3.q = i17;
+                e3.l = Math.max(0, i18 - i17);
+                if (e3.c != null) {
+                    e3.g();
+                }
+                this.Q.j(e3.b, e3.c());
+            }
+        }
+        invalidate();
+    }
+
+    public void setRowCount(int i) {
+        this.d.n(i);
+        i();
+        requestLayout();
+    }
+
+    public void setRowOrderPreserved(boolean z) {
+        mob mobVar = this.d;
+        mobVar.u = z;
+        mobVar.k();
+        i();
+        requestLayout();
+    }
+
+    public void setRtl(boolean z) {
+        this.J = z;
+    }
+
+    public void setStriped(boolean z) {
+        this.I = z;
+    }
+
+    public void setUseDefaultMargins(boolean z) {
+        this.f = z;
+        requestLayout();
     }
 }

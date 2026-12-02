@@ -1,126 +1,66 @@
 // default package
 
-import android.os.SystemClock;
-import android.text.TextUtils;
-import android.view.View;
+import android.content.Context;
+import android.graphics.PorterDuff;
+import android.graphics.drawable.Drawable;
 import android.widget.FrameLayout;
 import android.widget.ImageView;
-import android.widget.TextView;
-import org.telegram.messenger.beta.R;
-import org.telegram.messenger.voip.VideoCapturerDevice;
-import org.telegram.messenger.voip.VoIPService;
-import org.telegram.tgnet.TLObject;
-import org.telegram.tgnet.TLRPC;
-import org.telegram.ui.LaunchActivity;
-import org.webrtc.RendererCommon;
+import org.telegram.ui.Components.CheckBoxBase;
 
-/* compiled from: r8-map-id-f62e236920763c998eb624a0ee24bec0d616b5d14d253ce5ce80e1d3a8d76c43 */
+/* compiled from: r8-map-id-a1fbd2bd6d1f506293aad2a8b3024b9d8b92e90e827b38a0958e3a1a37fff2c9 */
 /* loaded from: classes2.dex */
 public final class ea1 extends FrameLayout {
-    public final prc a;
-    public final z91 b;
-    public final TextView c;
-    public final TextView d;
-    public final ImageView e;
-    public final ca1 f;
-    public TLRPC.User h;
-    public boolean n;
-    public long r;
+    public final int a;
+    public final gd0 b;
+    public final ImageView c;
+    public final l09 d;
+    public final di2 e;
+    public Drawable f;
+    public Drawable h;
 
-    public ea1(LaunchActivity launchActivity) {
-        super(launchActivity);
-        this.n = false;
-        this.r = SystemClock.elapsedRealtime();
-        setBackgroundColor(-14999773);
-        prc prcVar = new prc(launchActivity, false, true, false, false);
-        this.a = prcVar;
-        RendererCommon.ScalingType scalingType = RendererCommon.ScalingType.SCALE_ASPECT_FIT;
-        orc orcVar = prcVar.d;
-        orcVar.setScalingType(scalingType);
-        orcVar.setEnableHardwareScaler(true);
-        orcVar.setRotateTextureWithScreen(true);
-        prcVar.b0 = (byte) 1;
-        orcVar.b(VideoCapturerDevice.getEglBase().getEglBaseContext(), null);
-        View view = prcVar.h;
-        if (view != null) {
-            view.setVisibility(8);
-        }
-        addView(prcVar, vxe.c(-1.0f, -1));
-        z91 z91Var = new z91(launchActivity);
-        this.b = z91Var;
-        addView(z91Var, vxe.c(-1.0f, -1));
-        TextView textView = new TextView(launchActivity);
-        this.c = textView;
-        textView.setTextColor(-1);
-        textView.setTextSize(1, 13.0f);
-        textView.setSingleLine();
-        textView.setEllipsize(TextUtils.TruncateAt.END);
-        textView.setGravity(1);
-        textView.setShadowLayer(gl.M(2.0f), 0.0f, 0.0f, TLObject.FLAG_31);
-        addView(textView, vxe.d(-1, -2.0f, 81, 12.0f, 0.0f, 12.0f, 8.0f));
-        TextView textView2 = new TextView(launchActivity);
-        this.d = textView2;
-        textView2.setTextColor(-1275068417);
-        textView2.setTextSize(1, 11.0f);
-        textView2.setSingleLine();
-        textView2.setGravity(1);
-        textView2.setShadowLayer(gl.M(2.0f), 0.0f, 0.0f, TLObject.FLAG_31);
-        textView2.setVisibility(8);
-        addView(textView2, vxe.d(-1, -2.0f, 49, 32.0f, 8.0f, 32.0f, 0.0f));
-        ca1 ca1Var = new ca1(launchActivity);
-        this.f = ca1Var;
-        addView(ca1Var, vxe.c(-1.0f, -1));
-        ca1Var.a();
-        ImageView imageView = new ImageView(launchActivity);
-        this.e = imageView;
+    public ea1(Context context, int i) {
+        super(context);
+        this.a = i;
+        l09 l09Var = new l09(context, null);
+        this.d = l09Var;
+        l09Var.O0 = true;
+        l09Var.G0 = true;
+        l09Var.setPadding(pf6.a0 ? ol.M(32.0f) : 0, 0, pf6.a0 ? 0 : ol.M(32.0f), 0);
+        int M = ol.M(pf6.a0 ? 2.0f : -2.0f);
+        int i2 = -ol.M(7.0f);
+        l09Var.c0 = M;
+        l09Var.d0 = i2;
+        addView(l09Var, tye.c(-1.0f, -1));
+        gd0 gd0Var = new gd0(context, false);
+        this.b = gd0Var;
+        gd0Var.setAvatarsTextSize(ol.M(18.0f));
+        gd0Var.setStepFactor(0.4f);
+        gd0Var.setSize(ol.M(29.0f));
+        gd0Var.setCentered(true);
+        gd0Var.setVisibility(8);
+        addView(gd0Var, tye.d(72, -1.0f, pf6.a0 ? 5 : 3, -2.0f, 0.0f, 0.0f, 0.0f));
+        ImageView imageView = new ImageView(context);
+        this.c = imageView;
+        vub.s(imageView, xtb.Zl, null, PorterDuff.Mode.SRC_IN);
+        int i3 = xtb.i6;
+        eg0 f0 = xtb.f0(xtb.w0(null, i3, false), 1, -1);
+        rub M2 = vub.M(i3);
+        imageView.setBackground(f0);
+        vub.j(imageView, f0, null, M2, null);
         imageView.setScaleType(ImageView.ScaleType.CENTER);
-        imageView.setColorFilter(-1);
-        imageView.setBackground(etb.K(gl.M(28.0f), 1711276032));
-        addView(imageView, vxe.d(28, 28.0f, 51, 6.0f, 6.0f, 0.0f, 0.0f));
-    }
-
-    public static boolean a(VoIPService voIPService) {
-        return voIPService != null && voIPService.getRemoteVideoState() == 2;
-    }
-
-    public final void b() {
-        VoIPService sharedInstance = VoIPService.getSharedInstance();
-        if (sharedInstance == null) {
-            return;
+        imageView.setContentDescription(pf6.M0(2131752607, null));
+        addView(imageView, tye.d(48, 48.0f, (pf6.a0 ? 3 : 5) | 16, 8.0f, 0.0f, 8.0f, 0.0f));
+        di2 di2Var = new di2(21, null, context);
+        this.e = di2Var;
+        CheckBoxBase checkBoxBase = di2Var.getCheckBoxBase();
+        int w0 = xtb.w0(null, xtb.Yl, false);
+        if (checkBoxBase.x != w0) {
+            checkBoxBase.x = w0;
+            checkBoxBase.b();
         }
-        TLRPC.User user = sharedInstance.getUser();
-        TextView textView = this.c;
-        z91 z91Var = this.b;
-        if (user != null && user != this.h) {
-            this.h = user;
-            sharedInstance.getAccount();
-            z91Var.a(user);
-            textView.setText(rgc.r(user));
-        }
-        boolean a = a(sharedInstance);
-        boolean z = true;
-        prc prcVar = this.a;
-        boolean z2 = a && !prcVar.d.c.P && SystemClock.elapsedRealtime() - this.r < 1200;
-        if (!a || (!prcVar.d.c.P && !z2)) {
-            z = false;
-        }
-        if (this.n != z) {
-            this.n = z;
-            z91Var.setVisibility(z ? 8 : 0);
-            textView.setVisibility(z ? 8 : 0);
-        }
-        this.e.setImageResource(sharedInstance.isMicMute() ? R.drawable.msg_voice_muted : R.drawable.msg_voice_unmuted);
-        this.f.c();
-        int callState = sharedInstance.getCallState();
-        TextView textView2 = this.d;
-        if (callState == 5) {
-            textView2.setText(ue6.M0(2131742892, null));
-            textView2.setVisibility(0);
-        } else if (callState == 3) {
-            textView2.setVisibility(8);
-        } else {
-            textView2.setText(ue6.M0(2131743058, null));
-            textView2.setVisibility(0);
-        }
+        di2Var.b(-1, xtb.d6, xtb.k7);
+        di2Var.setDrawUnchecked(false);
+        di2Var.setDrawBackgroundAsArc(3);
+        addView(di2Var, tye.d(24, 24.0f, (pf6.a0 ? 5 : 3) | 48, 42.0f, 32.0f, 42.0f, 0.0f));
     }
 }

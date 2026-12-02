@@ -1,72 +1,25 @@
 // default package
 
-import android.os.Bundle;
-import android.os.Parcel;
-import android.os.Parcelable;
-import java.util.ArrayList;
-import java.util.Arrays;
+import org.xmlpull.v1.XmlPullParser;
 
-/* compiled from: r8-map-id-f62e236920763c998eb624a0ee24bec0d616b5d14d253ce5ce80e1d3a8d76c43 */
+/* compiled from: r8-map-id-a1fbd2bd6d1f506293aad2a8b3024b9d8b92e90e827b38a0958e3a1a37fff2c9 */
 /* loaded from: classes.dex */
-public final class faf extends c4 {
-    public static final Parcelable.Creator<faf> CREATOR = new laf((byte) 6);
-    public final int a;
-    public final Bundle b;
-
-    public faf(int i, Bundle bundle) {
-        this.a = i;
-        this.b = bundle;
-    }
-
-    public final boolean equals(Object obj) {
-        if (this == obj) {
-            return true;
-        }
-        if (!(obj instanceof faf)) {
-            return false;
-        }
-        faf fafVar = (faf) obj;
-        Bundle bundle = fafVar.b;
-        if (this.a != fafVar.a) {
-            return false;
-        }
-        Bundle bundle2 = this.b;
-        if (bundle2 == null) {
-            return bundle == null;
-        }
-        if (bundle == null || bundle2.size() != bundle.size()) {
-            return false;
-        }
-        for (String str : bundle2.keySet()) {
-            if (!bundle.containsKey(str) || !s0f.a(bundle2.getString(str), bundle.getString(str))) {
-                return false;
+public abstract class faf {
+    public static String a(XmlPullParser xmlPullParser, String str) {
+        int attributeCount = xmlPullParser.getAttributeCount();
+        for (int i = 0; i < attributeCount; i++) {
+            if (xmlPullParser.getAttributeName(i).equals(str)) {
+                return xmlPullParser.getAttributeValue(i);
             }
         }
-        return true;
+        return null;
     }
 
-    public final int hashCode() {
-        ArrayList arrayList = new ArrayList();
-        arrayList.add(Integer.valueOf(this.a));
-        Bundle bundle = this.b;
-        if (bundle != null) {
-            for (String str : bundle.keySet()) {
-                arrayList.add(str);
-                String string = bundle.getString(str);
-                if (string != null) {
-                    arrayList.add(string);
-                }
-            }
-        }
-        return Arrays.hashCode(arrayList.toArray(new Object[0]));
+    public static boolean b(XmlPullParser xmlPullParser, String str) {
+        return xmlPullParser.getEventType() == 3 && xmlPullParser.getName().equals(str);
     }
 
-    @Override // android.os.Parcelable
-    public final void writeToParcel(Parcel parcel, int i) {
-        int r = y3f.r(parcel, 20293);
-        y3f.q(parcel, 1, 4);
-        parcel.writeInt(this.a);
-        y3f.b(parcel, 2, this.b);
-        y3f.s(parcel, r);
+    public static boolean c(XmlPullParser xmlPullParser, String str) {
+        return xmlPullParser.getEventType() == 2 && xmlPullParser.getName().equals(str);
     }
 }

@@ -1,170 +1,21 @@
 // default package
 
-import android.text.TextUtils;
-import java.io.Serializable;
-import java.util.ArrayList;
-import org.telegram.messenger.Utilities;
-import org.telegram.tgnet.RequestDelegate;
-import org.telegram.tgnet.TLObject;
-import org.telegram.tgnet.TLRPC;
-import org.telegram.tgnet.tl.TL_account;
-import org.telegram.tgnet.tl.TL_iv;
-import org.telegram.ui.ActionBar.e;
+import android.app.Activity;
 
-/* compiled from: r8-map-id-f62e236920763c998eb624a0ee24bec0d616b5d14d253ce5ce80e1d3a8d76c43 */
+/* compiled from: r8-map-id-a1fbd2bd6d1f506293aad2a8b3024b9d8b92e90e827b38a0958e3a1a37fff2c9 */
 /* loaded from: classes2.dex */
-public final /* synthetic */ class jh2 implements RequestDelegate {
-    public final /* synthetic */ byte a;
-    public final /* synthetic */ Object b;
-    public final /* synthetic */ boolean c;
-    public final /* synthetic */ Object d;
-    public final /* synthetic */ Object e;
-    public final /* synthetic */ Object f;
+public final class jh2 extends k15 {
+    public final /* synthetic */ rh2 i1;
 
-    public /* synthetic */ jh2(oh2 oh2Var, int[] iArr, ArrayList arrayList, boolean z, TLRPC.User user) {
-        this.a = (byte) 0;
-        this.d = oh2Var;
-        this.e = iArr;
-        this.b = arrayList;
-        this.c = z;
-        this.f = user;
+    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
+    public jh2(rh2 rh2Var, Activity activity, rh2 rh2Var2) {
+        super(activity, rh2Var2);
+        this.i1 = rh2Var;
     }
 
-    /* JADX WARN: Multi-variable type inference failed */
-    @Override // org.telegram.tgnet.RequestDelegate
-    public final void run(TLObject tLObject, TLRPC.TL_error tL_error) {
-        int indexOf;
-        TL_iv.TL_inputRichMessage tL_inputRichMessage;
-        byte b = 1;
-        switch (this.a) {
-            case 0:
-                oh2 oh2Var = (oh2) this.d;
-                int[] iArr = (int[]) this.e;
-                ArrayList arrayList = (ArrayList) this.b;
-                boolean z = this.c;
-                TLRPC.User user = (TLRPC.User) this.f;
-                oh2Var.getClass();
-                gl.d3(new zaa(oh2Var, tL_error, tLObject, iArr, arrayList, z, user));
-                break;
-            case 1:
-                pw2 pw2Var = (pw2) this.d;
-                ArrayList arrayList2 = (ArrayList) this.b;
-                ArrayList arrayList3 = (ArrayList) this.e;
-                boolean z2 = this.c;
-                String str = (String) this.f;
-                if (tL_error == null) {
-                    pw2Var.getMessagesController().Y3((TLRPC.Updates) tLObject, false);
-                    vi7 messagesStorage = pw2Var.getMessagesStorage();
-                    messagesStorage.getClass();
-                    if (!arrayList2.isEmpty()) {
-                        messagesStorage.a.c(new c51(messagesStorage, arrayList2, (byte) 20));
-                    }
-                    Utilities.h.c(new dw2(pw2Var, arrayList3, b));
-                    for (int i = 0; i < arrayList3.size(); i++) {
-                        TLRPC.User user2 = (TLRPC.User) arrayList3.get(i);
-                        if (!TextUtils.isEmpty(user2.phone)) {
-                            pw2Var.getMessagesStorage().e(user2.phone, "");
-                            mw2 mw2Var = (mw2) pw2Var.a0.get(user2.phone);
-                            if (mw2Var != null && (indexOf = mw2Var.g.indexOf(user2.phone)) != -1) {
-                                mw2Var.h.set(indexOf, 1);
-                            }
-                        }
-                    }
-                    gl.d3(new kg((Object) pw2Var, (Object) arrayList3, z2, (Object) str, (byte) 14));
-                    break;
-                }
-                break;
-            case 2:
-                i47 i47Var = (i47) this.d;
-                TLRPC.TL_chatInviteImporter tL_chatInviteImporter = (TLRPC.TL_chatInviteImporter) this.e;
-                boolean z3 = this.c;
-                TLRPC.User user3 = (TLRPC.User) this.f;
-                TLRPC.TL_messages_hideChatJoinRequest tL_messages_hideChatJoinRequest = (TLRPC.TL_messages_hideChatJoinRequest) this.b;
-                if (tL_error == null) {
-                    fg7.s1(i47Var.k).Y3((TLRPC.TL_updates) tLObject, false);
-                }
-                gl.d3(new zaa(i47Var, tL_error, tLObject, tL_chatInviteImporter, z3, user3, tL_messages_hideChatJoinRequest));
-                break;
-            case 3:
-                gl.d3(new uba(this.d, (Object) tLObject, this.e, this.b, (Serializable) this.f, this.c, (byte) 0));
-                break;
-            case 4:
-                oca ocaVar = (oca) this.d;
-                boolean z4 = this.c;
-                z77 z77Var = (z77) this.e;
-                TLRPC.TL_messages_editMessage tL_messages_editMessage = (TLRPC.TL_messages_editMessage) this.b;
-                e eVar = (e) this.f;
-                if (tL_error == null) {
-                    if (z4 && z77Var != null) {
-                        z77Var.A2 = true;
-                    }
-                    ocaVar.getMessagesController().Y3((TLRPC.Updates) tLObject, false);
-                    gl.d3(new qt1(ocaVar, z77Var));
-                    break;
-                } else {
-                    if (ue4.r(tL_error.text)) {
-                        String str2 = tL_error.text;
-                        ge7 ge7Var = new ge7(ocaVar, tL_messages_editMessage, z77Var, eVar, z4);
-                        if (z77Var != null && (tL_inputRichMessage = tL_messages_editMessage.rich_message) != null) {
-                            ArrayList arrayList4 = new ArrayList(tL_inputRichMessage.documents.size() + tL_inputRichMessage.photos.size());
-                            arrayList4.addAll(tL_inputRichMessage.photos);
-                            arrayList4.addAll(tL_inputRichMessage.documents);
-                            if (!arrayList4.isEmpty()) {
-                                int c = ue4.c(str2);
-                                if (c < 0 || c >= arrayList4.size()) {
-                                    c = 0;
-                                }
-                                ocaVar.getFileRefController().u(new Object[]{arrayList4.get(c), ge7Var}, z77Var);
-                                break;
-                            }
-                        }
-                    }
-                    gl.d3(new vba((Object) ocaVar, (Object) z77Var, (byte) (null == true ? 1 : 0)));
-                    if (eVar != null) {
-                        gl.d3(new wba(ocaVar, tL_error, eVar, tL_messages_editMessage, (byte) 0));
-                        break;
-                    }
-                }
-                break;
-            default:
-                gl.d3(new zaa((ucc) this.d, tL_error, this.c, tLObject, (byte[]) this.e, (String) this.b, (TL_account.passwordInputSettings) this.f));
-                break;
-        }
-    }
-
-    public /* synthetic */ jh2(pw2 pw2Var, ArrayList arrayList, ArrayList arrayList2, boolean z, String str) {
-        this.a = (byte) 1;
-        this.d = pw2Var;
-        this.b = arrayList;
-        this.e = arrayList2;
-        this.c = z;
-        this.f = str;
-    }
-
-    public /* synthetic */ jh2(i47 i47Var, TLRPC.TL_chatInviteImporter tL_chatInviteImporter, boolean z, TLRPC.User user, TLRPC.TL_messages_hideChatJoinRequest tL_messages_hideChatJoinRequest) {
-        this.a = (byte) 2;
-        this.d = i47Var;
-        this.e = tL_chatInviteImporter;
-        this.c = z;
-        this.f = user;
-        this.b = tL_messages_hideChatJoinRequest;
-    }
-
-    public /* synthetic */ jh2(oca ocaVar, TLRPC.TL_messages_requestUrlAuth tL_messages_requestUrlAuth, ov1 ov1Var, String str, boolean z) {
-        this.a = (byte) 3;
-        this.d = ocaVar;
-        this.e = tL_messages_requestUrlAuth;
-        this.b = ov1Var;
-        this.f = str;
-        this.c = z;
-    }
-
-    public /* synthetic */ jh2(Object obj, boolean z, Object obj2, Object obj3, Object obj4, byte b) {
-        this.a = b;
-        this.d = obj;
-        this.c = z;
-        this.e = obj2;
-        this.b = obj3;
-        this.f = obj4;
+    @Override // k15
+    public final void z0() {
+        rh2 rh2Var = this.i1;
+        rh2Var.getMessagesController().Q(rh2Var.getParentActivity(), rh2Var.n, rh2Var, new re1(this, (byte) 27));
     }
 }

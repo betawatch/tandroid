@@ -1,46 +1,49 @@
 // default package
 
-import android.os.Parcel;
-import android.os.Parcelable;
+import org.telegram.messenger.beta.R;
+import org.telegram.tgnet.TLRPC;
+import org.telegram.tgnet.tl.TL_account;
+import org.telegram.ui.UserInfoActivity;
 
-/* compiled from: r8-map-id-f62e236920763c998eb624a0ee24bec0d616b5d14d253ce5ce80e1d3a8d76c43 */
-/* loaded from: classes.dex */
-public enum ahc implements Parcelable {
-    /* JADX INFO: Fake field, exist only in values array */
-    EF7("required"),
-    /* JADX INFO: Fake field, exist only in values array */
-    EF17("preferred"),
-    /* JADX INFO: Fake field, exist only in values array */
-    EF27("discouraged");
+/* compiled from: r8-map-id-a1fbd2bd6d1f506293aad2a8b3024b9d8b92e90e827b38a0958e3a1a37fff2c9 */
+/* loaded from: classes2.dex */
+public final /* synthetic */ class ahc implements qic {
+    public final /* synthetic */ byte a;
+    public final /* synthetic */ UserInfoActivity b;
 
-    public static final Parcelable.Creator<ahc> CREATOR = new vjd((byte) 21);
-    public final String a;
-
-    ahc(String str) {
-        this.a = str;
+    public /* synthetic */ ahc(UserInfoActivity userInfoActivity, byte b) {
+        this.a = b;
+        this.b = userInfoActivity;
     }
 
-    public static ahc a(String str) {
-        for (ahc ahcVar : values()) {
-            if (str.equals(ahcVar.a)) {
-                return ahcVar;
-            }
+    @Override // qic
+    public final void a(Object obj) {
+        byte b = this.a;
+        UserInfoActivity userInfoActivity = this.b;
+        switch (b) {
+            case 0:
+                userInfoActivity.K = (TL_account.TL_birthday) obj;
+                wa waVar = userInfoActivity.y;
+                if (waVar != null) {
+                    waVar.g3.O(true);
+                }
+                userInfoActivity.f0(true);
+                break;
+            default:
+                TLRPC.Chat chat = (TLRPC.Chat) obj;
+                if (userInfoActivity.L != chat) {
+                    userInfoActivity.L = chat;
+                    if (chat != null) {
+                        wt2.v(null, 2131751190, b41.b0(userInfoActivity), R.raw.contact_check, 36);
+                    }
+                    userInfoActivity.f0(true);
+                    wa waVar2 = userInfoActivity.y;
+                    if (waVar2 != null) {
+                        waVar2.g3.O(true);
+                        break;
+                    }
+                }
+                break;
         }
-        throw new qmd(rw6.o("User verification requirement ", str, " not supported"));
-    }
-
-    @Override // android.os.Parcelable
-    public final int describeContents() {
-        return 0;
-    }
-
-    @Override // java.lang.Enum
-    public final String toString() {
-        return this.a;
-    }
-
-    @Override // android.os.Parcelable
-    public final void writeToParcel(Parcel parcel, int i) {
-        parcel.writeString(this.a);
     }
 }

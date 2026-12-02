@@ -1,352 +1,130 @@
 // default package
 
-import android.animation.ValueAnimator;
-import android.content.SharedPreferences;
-import android.opengl.Matrix;
-import j$.util.Objects;
-import java.util.ArrayDeque;
-import java.util.ArrayList;
-import java.util.Arrays;
-import java.util.Iterator;
-import org.telegram.tgnet.tl.TL_stars;
-import org.telegram.tgnet.tl.TL_wallet;
+import android.animation.ObjectAnimator;
+import android.content.Context;
+import android.graphics.Canvas;
+import android.graphics.Paint;
+import android.graphics.drawable.Drawable;
+import android.view.View;
+import android.widget.FrameLayout;
 
-/* compiled from: r8-map-id-f62e236920763c998eb624a0ee24bec0d616b5d14d253ce5ce80e1d3a8d76c43 */
+/* compiled from: r8-map-id-a1fbd2bd6d1f506293aad2a8b3024b9d8b92e90e827b38a0958e3a1a37fff2c9 */
 /* loaded from: classes2.dex */
-public final /* synthetic */ class ona implements Runnable {
-    public final /* synthetic */ byte a;
-    public final /* synthetic */ Object b;
+public abstract class ona extends FrameLayout {
+    public e07 E;
+    public int F;
+    public sw8 G;
+    public kca H;
+    public boolean I;
+    public int J;
+    public boolean K;
+    public float L;
+    public boolean M;
+    public final Paint N;
+    public stb O;
+    public Drawable P;
+    public long a;
+    public boolean b;
+    public ObjectAnimator c;
+    public yd3 d;
+    public hd9 e;
+    public hd9 f;
+    public yla h;
+    public nna n;
+    public zla r;
+    public ima s;
+    public kma w;
+    public wla x;
+    public hma y;
 
-    public /* synthetic */ ona(ay3 ay3Var, int i) {
-        this.a = (byte) 23;
-        this.b = ay3Var;
+    public ona(Context context) {
+        super(context);
+        this.N = new Paint();
     }
 
-    /* JADX WARN: Removed duplicated region for block: B:100:0x02f5 A[ADDED_TO_REGION, LOOP:1: B:100:0x02f5->B:101:0x02f7, LOOP_START, PHI: r8
-      0x02f5: PHI (r8v3 int) = (r8v0 int), (r8v4 int) binds: [B:99:0x02f3, B:101:0x02f7] A[DONT_GENERATE, DONT_INLINE]] */
-    /* JADX WARN: Removed duplicated region for block: B:106:0x0323  */
-    /* JADX WARN: Removed duplicated region for block: B:108:? A[RETURN, SYNTHETIC] */
-    /* JADX WARN: Removed duplicated region for block: B:109:0x02f2  */
-    /* JADX WARN: Removed duplicated region for block: B:98:0x02ef  */
-    @Override // java.lang.Runnable
-    /*
-        Code decompiled incorrectly, please refer to instructions dump.
-    */
-    public final void run() {
-        char c;
-        char c2;
-        char c3;
-        int i;
-        int i2 = 0;
-        switch (this.a) {
-            case 0:
-                qna qnaVar = (qna) this.b;
-                ArrayList arrayList = qnaVar.f;
-                if (qnaVar.h) {
-                    qnaVar.h = false;
-                    ArrayList arrayList2 = new ArrayList();
-                    while (i2 < arrayList.size()) {
-                        if (((gy9) arrayList.get(i2)).b) {
-                            arrayList2.add(Long.valueOf(((gy9) arrayList.get(i2)).a));
-                        }
-                        i2++;
-                    }
-                    hy9 F1 = qnaVar.y.y1.getMessagesController().F1();
-                    ArrayList d = hy9.d(F1.j);
-                    int i3 = F1.a;
-                    if (arrayList2.size() > (dgc.h(i3).p() ? fg7.s1(i3).l4.r2.f() : fg7.s1(i3).l4.q2.f()) || hy9.j(d, arrayList2)) {
-                        return;
-                    }
-                    F1.o(arrayList2);
-                    return;
-                }
-                return;
-            case 1:
-                ((rna) this.b).F();
-                return;
-            case 2:
-                ((joa) this.b).h();
-                return;
-            case 3:
-                is9 is9Var = (is9) this.b;
-                synchronized (((ArrayDeque) is9Var.c)) {
-                    SharedPreferences.Editor edit = ((SharedPreferences) is9Var.b).edit();
-                    StringBuilder sb = new StringBuilder();
-                    Iterator it = ((ArrayDeque) is9Var.c).iterator();
-                    while (it.hasNext()) {
-                        sb.append((String) it.next());
-                        sb.append(",");
-                    }
-                    edit.putString("topic_operation_queue", sb.toString()).apply();
-                }
-                return;
-            case 4:
-                ((wra) this.b).V();
-                return;
-            case 5:
-                return;
-            case 6:
-                ((uta) this.b).e();
-                return;
-            case 7:
-                ((fwa) this.b).onBackPressed();
-                return;
-            case 8:
-                mvc mvcVar = (mvc) this.b;
-                iyc iycVar = mvcVar.c.p0;
-                if (iycVar != null) {
-                    TL_wallet.nftItem nftitem = mvcVar.b;
-                    if (iycVar.B()) {
-                        iycVar.e0(iycVar.w(nftitem));
-                        return;
-                    }
-                    return;
-                }
-                return;
-            case 9:
-                nvc nvcVar = (nvc) this.b;
-                iyc iycVar2 = nvcVar.b.p0;
-                if (iycVar2 != null) {
-                    iycVar2.d0(nvcVar.a);
-                    return;
-                }
-                return;
-            case 10:
-                wya wyaVar = (wya) this.b;
-                wyaVar.i0 = false;
-                wyaVar.k0 = false;
-                wyaVar.a(wyaVar.a0, wyaVar.b0, wyaVar.c0, wyaVar.d0);
-                return;
-            case 11:
-                ((nya) this.b).invalidateSelf();
-                return;
-            case 12:
-                qya qyaVar = (qya) this.b;
-                pya pyaVar = qyaVar.I;
-                if (pyaVar != null) {
-                    float[] fArr = pyaVar.h;
-                    qya qyaVar2 = pyaVar.a;
-                    if (!pyaVar.e && (i = pyaVar.c) != 0) {
-                        if (pyaVar.l) {
-                            qyaVar2.a();
-                        } else {
-                            int F = zo8.F(((oya) pyaVar.b.get(i - 1)).a);
-                            if (F == 1 || F == 2) {
-                                c = 2;
-                                c2 = 1;
-                                qyaVar2.a();
-                                int i4 = pyaVar.f - 1;
-                                pyaVar.f = i4;
-                                if (i4 <= 0) {
-                                    pyaVar.b();
-                                }
-                            } else if (F == 3) {
-                                c = 2;
-                                char c4 = 1;
-                                float pow = 1.0f - ((float) Math.pow(1.0f - (1.0f - (pyaVar.f / pyaVar.g)), 3.0d));
-                                float f = 1.0f - pow;
-                                if (Math.abs(pyaVar.j * f) > 1.0E-4f || Math.abs(pyaVar.k * f) > 1.0E-4f) {
-                                    float[] fArr2 = new float[16];
-                                    float f2 = pyaVar.j * f;
-                                    Objects.requireNonNull(qyaVar2);
-                                    qya.b(1.0f, 0.0f, f2 * 0.96f, fArr2);
-                                    qya.d(fArr2, fArr, fArr);
-                                    qya.b(0.0f, 1.0f, pyaVar.k * f * 0.96f, fArr2);
-                                    qya.d(fArr2, fArr, fArr);
-                                }
-                                float[] fArr3 = pyaVar.i;
-                                float[] fArr4 = qyaVar2.c;
-                                int i5 = 0;
-                                while (i5 < 16) {
-                                    float f3 = fArr[i5];
-                                    fArr4[i5] = nf4.A(fArr3[i5], f3, pow, f3);
-                                    i5++;
-                                    c4 = c4;
-                                }
-                                c2 = c4;
-                                float f4 = fArr4[0];
-                                float f5 = fArr4[c2];
-                                float f6 = fArr4[2];
-                                float[] fArr5 = new float[3];
-                                fArr5[0] = f4;
-                                fArr5[c2] = f5;
-                                fArr5[2] = f6;
-                                float f7 = fArr4[4];
-                                float f8 = fArr4[5];
-                                float f9 = fArr4[6];
-                                float[] fArr6 = new float[3];
-                                fArr6[0] = f7;
-                                fArr6[c2] = f8;
-                                fArr6[2] = f9;
-                                float[] fArr7 = new float[3];
-                                qya.e(fArr5);
-                                qya.c(fArr5, fArr6, fArr7);
-                                qya.e(fArr7);
-                                qya.c(fArr7, fArr5, fArr6);
-                                fArr4[0] = fArr5[0];
-                                fArr4[c2] = fArr5[c2];
-                                fArr4[2] = fArr5[2];
-                                fArr4[4] = fArr6[0];
-                                fArr4[5] = fArr6[c2];
-                                fArr4[6] = fArr6[2];
-                                fArr4[8] = fArr7[0];
-                                fArr4[9] = fArr7[c2];
-                                fArr4[10] = fArr7[2];
-                                int i6 = pyaVar.f - 1;
-                                pyaVar.f = i6;
-                                if (i6 <= 0) {
-                                    System.arraycopy(pyaVar.i, 0, qyaVar2.c, 0, 16);
-                                    qyaVar2.d = 0.0f;
-                                    qyaVar2.e = 0.0f;
-                                    pyaVar.b();
-                                }
-                            }
-                        }
-                    }
-                    c = 2;
-                    c2 = 1;
-                } else {
-                    c = 2;
-                    c2 = 1;
-                    if (Math.abs(qyaVar.d) <= 1.0E-4f && Math.abs(qyaVar.e) <= 1.0E-4f) {
-                        c3 = 0;
-                        if ((qyaVar.H == null ? c2 : c3) != 0) {
-                            while (i2 < 6) {
-                                Matrix.multiplyMV(qyaVar.n, 0, qyaVar.c, 0, qyaVar.h[i2], 0);
-                                qyaVar.r[i2] = qyaVar.n[c];
-                                i2++;
-                            }
-                            Arrays.sort(qyaVar.s, new vz0(qyaVar, (byte) 8));
-                            qyaVar.invalidate();
-                        }
-                        if (qyaVar.isAttachedToWindow()) {
-                            return;
-                        }
-                        gl.e3(qyaVar.J, 16L);
-                        return;
-                    }
-                    qyaVar.a();
-                }
-                c3 = c2;
-                if ((qyaVar.H == null ? c2 : c3) != 0) {
-                }
-                if (qyaVar.isAttachedToWindow()) {
-                }
-                break;
-            case 13:
-                ((rya) this.b).invalidate();
-                return;
-            case 14:
-                ((vya) this.b).invalidateSelf();
-                return;
-            case 15:
-                tza tzaVar = (tza) this.b;
-                ona onaVar = tzaVar.p0;
-                ne0[] ne0VarArr = tzaVar.d;
-                if (!ne0VarArr[2 - tzaVar.y0].getImageReceiver().C()) {
-                    gl.r(onaVar);
-                    gl.e3(onaVar, 150L);
-                    return;
-                }
-                zya zyaVar = tzaVar.b0;
-                if (zyaVar != null && zyaVar.b == 1 && tzaVar.isAttachedToWindow()) {
-                    gl.r(onaVar);
-                    ValueAnimator valueAnimator = tzaVar.o0;
-                    if (valueAnimator != null) {
-                        valueAnimator.cancel();
-                        tzaVar.o0 = null;
-                    }
-                    int i7 = 1 - tzaVar.y0;
-                    tzaVar.y0 = i7;
-                    t69 y = ne0VarArr[2 - i7].getImageReceiver().y();
-                    t69 y2 = ne0VarArr[tzaVar.y0 + 1].getImageReceiver().y();
-                    if (y2 != null && y != null) {
-                        y2.O(false, y.o());
-                    }
-                    tzaVar.d0.b();
-                    int i8 = tzaVar.y0 + 1;
-                    TL_stars.starGiftAttributeBackdrop[] stargiftattributebackdropArr = tzaVar.c0;
-                    TL_stars.starGiftAttributeBackdrop stargiftattributebackdrop = (TL_stars.starGiftAttributeBackdrop) tzaVar.f0.b();
-                    stargiftattributebackdropArr[i8] = stargiftattributebackdrop;
-                    tzaVar.e(i8, stargiftattributebackdrop);
-                    tzaVar.g(1, (TL_stars.starGiftAttributePattern) tzaVar.e0.b(), true);
-                    tzaVar.a();
-                    float f10 = tzaVar.y0;
-                    ValueAnimator ofFloat = ValueAnimator.ofFloat(1.0f - f10, f10);
-                    tzaVar.o0 = ofFloat;
-                    ofFloat.addUpdateListener(new qza(tzaVar, (byte) 2));
-                    tzaVar.o0.addListener(new sza(tzaVar));
-                    tzaVar.o0.setDuration(320L);
-                    tzaVar.o0.setInterpolator(q53.h);
-                    tzaVar.o0.start();
-                    return;
-                }
-                return;
-            case 16:
-                m4b m4bVar = (m4b) this.b;
-                if (m4bVar.V == null || m4bVar.b0 == -1) {
-                    return;
-                }
-                m4bVar.o1("POSTED_ALIGN");
-                m4bVar.V.a();
-                return;
-            case 17:
-                ((gv4) this.b).setPaused(true);
-                return;
-            case 18:
-                ((d9a[]) this.b)[0].dismiss();
-                return;
-            case 19:
-                y01.u(((c4b) this.b).getContext(), ue6.M0(2131744610, null));
-                return;
-            case 20:
-                y01.u(((d4b) this.b).getContext(), ue6.M0(2131744610, null));
-                return;
-            case 21:
-                w6b w6bVar = (w6b) this.b;
-                w6bVar.n0.a(w6bVar.k0.f0, w6bVar.l0.isAttachedToWindow());
-                return;
-            case 22:
-                g7b g7bVar = (g7b) this.b;
-                if (g7bVar.isShowing()) {
-                    g7bVar.z0(true);
-                    return;
-                }
-                return;
-            case 23:
-                ((ay3) this.b).o0(0);
-                return;
-            case 24:
-                q7b q7bVar = (q7b) this.b;
-                if (q7bVar.x) {
-                    return;
-                }
-                q7bVar.E = 0.0f;
-                return;
-            case 25:
-                nv6.d0(dgc.t0).d(2, null, ((k8b) this.b).f.document, (int) (System.currentTimeMillis() / 1000), false);
-                return;
-            case 26:
-                ((dab) this.b).b();
-                return;
-            case 27:
-                hs3 hs3Var = (hs3) this.b;
-                hs3Var.c(hs3Var.b);
-                hs3Var.c = false;
-                return;
-            case 28:
-                ((keb) this.b).run();
-                return;
-            default:
-                mj9 mj9Var = (mj9) this.b;
-                mj9Var.c();
-                mj9Var.a(true);
-                return;
+    /* JADX INFO: Access modifiers changed from: private */
+    public void setDrawPageBackground(boolean z) {
+        if (this.M != z) {
+            this.M = z;
+            invalidate();
         }
     }
 
-    public /* synthetic */ ona(Object obj, byte b) {
-        this.a = b;
-        this.b = obj;
+    /* JADX INFO: Access modifiers changed from: private */
+    public void setWallpaper(Drawable drawable) {
+        Drawable drawable2 = this.P;
+        if (drawable2 != drawable) {
+            if (drawable2 != null) {
+                drawable2.setCallback(null);
+            }
+            this.P = drawable;
+            if (drawable != null) {
+                drawable.setCallback(this);
+            }
+            invalidate();
+        }
+    }
+
+    public final void c(Canvas canvas) {
+        int min = Math.min(0, this.h.getTop());
+        int max = Math.max(getHeight(), this.h.getBottom());
+        int M = ol.M(2.0f);
+        if (this.P != null) {
+            canvas.save();
+            int i = -M;
+            canvas.clipRect(i, min, getWidth() + M, max);
+            this.P.setBounds(i, min, getWidth() + M, max);
+            this.P.draw(canvas);
+            canvas.restore();
+            return;
+        }
+        if (this.M) {
+            int v0 = xtb.v0(xtb.a7, this.O);
+            Paint paint = this.N;
+            paint.setColor(v0);
+            canvas.drawRect(-M, min, getWidth() + M, max, paint);
+        }
+    }
+
+    @Override // android.view.ViewGroup, android.view.View
+    public final void dispatchDraw(Canvas canvas) {
+        c(canvas);
+        super.dispatchDraw(canvas);
+        sw8 sw8Var = this.G;
+        if (sw8Var == null || sw8Var.getVisibility() != 0) {
+            return;
+        }
+        tb9 fastScroll = this.h.getFastScroll();
+        if (fastScroll != null) {
+            float M = ol.M(36.0f) + fastScroll.getScrollBarY();
+            if (this.F == 9) {
+                M += ol.M(64.0f);
+            }
+            int i = this.F;
+            if (i == 8 || uoa.t0(i)) {
+                M += ol.M(42.0f);
+            }
+            float measuredWidth = (getMeasuredWidth() - this.G.getMeasuredWidth()) - ol.M(16.0f);
+            this.G.setPivotX(r2.getMeasuredWidth());
+            this.G.setPivotY(0.0f);
+            this.G.setTranslationX(measuredWidth);
+            this.G.setTranslationY(M);
+        }
+        if (fastScroll.getProgress() > 0.85f) {
+            uoa.m1(this, null, false);
+        }
+    }
+
+    @Override // android.view.ViewGroup
+    public final boolean drawChild(Canvas canvas, View view, long j) {
+        if (view == this.n) {
+            return true;
+        }
+        return super.drawChild(canvas, view, j);
+    }
+
+    @Override // android.view.View
+    public final boolean verifyDrawable(Drawable drawable) {
+        return drawable == this.P || super.verifyDrawable(drawable);
     }
 }

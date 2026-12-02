@@ -1,20 +1,74 @@
 // default package
 
-import com.google.android.gms.tasks.TaskCompletionSource;
+import android.os.Looper;
+import android.os.Message;
+import android.util.Log;
+import java.util.concurrent.locks.ReentrantLock;
 
-/* compiled from: r8-map-id-f62e236920763c998eb624a0ee24bec0d616b5d14d253ce5ce80e1d3a8d76c43 */
+/* compiled from: r8-map-id-a1fbd2bd6d1f506293aad2a8b3024b9d8b92e90e827b38a0958e3a1a37fff2c9 */
 /* loaded from: classes.dex */
-public final class tcd extends bpb {
-    public final /* synthetic */ apb d;
+public final class tcd extends le9 {
+    public final /* synthetic */ byte a;
+    public final /* synthetic */ Object b;
 
     /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
-    public tcd(apb apbVar, ga4[] ga4VarArr, boolean z, int i) {
-        super(ga4VarArr, z, i);
-        this.d = apbVar;
+    public /* synthetic */ tcd(Object obj, Looper looper, byte b) {
+        super(looper, (byte) 1);
+        this.a = b;
+        this.b = obj;
     }
 
-    @Override // bpb
-    public final void c(s25 s25Var, TaskCompletionSource taskCompletionSource) {
-        this.d.a.accept(s25Var, taskCompletionSource);
+    @Override // android.os.Handler
+    public final void handleMessage(Message message) {
+        switch (this.a) {
+            case 0:
+                vcd vcdVar = (vcd) this.b;
+                int i = message.what;
+                if (i == 1) {
+                    ReentrantLock reentrantLock = vcdVar.b;
+                    reentrantLock.lock();
+                    try {
+                        if (vcdVar.e()) {
+                            vcdVar.j();
+                        }
+                        return;
+                    } finally {
+                        reentrantLock.unlock();
+                    }
+                }
+                if (i == 2) {
+                    vcdVar.h();
+                    return;
+                }
+                StringBuilder sb = new StringBuilder(String.valueOf(i).length() + 20);
+                sb.append("Unknown message id: ");
+                sb.append(i);
+                Log.w("GoogleApiClientImpl", sb.toString());
+                return;
+            default:
+                int i2 = message.what;
+                if (i2 != 1) {
+                    if (i2 == 2) {
+                        throw ((RuntimeException) message.obj);
+                    }
+                    StringBuilder sb2 = new StringBuilder(String.valueOf(i2).length() + 20);
+                    sb2.append("Unknown message id: ");
+                    sb2.append(i2);
+                    Log.w("GACStateManager", sb2.toString());
+                    return;
+                }
+                zcd zcdVar = (zcd) message.obj;
+                add addVar = (add) this.b;
+                zcdVar.getClass();
+                addVar.a.lock();
+                try {
+                    if (addVar.m == zcdVar.a) {
+                        zcdVar.a();
+                    }
+                    return;
+                } finally {
+                    addVar.a.unlock();
+                }
+        }
     }
 }

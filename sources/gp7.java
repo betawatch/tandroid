@@ -1,19 +1,157 @@
 // default package
 
-/* compiled from: r8-map-id-f62e236920763c998eb624a0ee24bec0d616b5d14d253ce5ce80e1d3a8d76c43 */
-/* loaded from: classes.dex */
-public abstract class gp7 {
-    public static final fp7 a;
-    public static final fp7 b;
+import android.content.Context;
+import android.view.View;
 
-    static {
-        h19 h19Var = h19.c;
-        fp7 fp7Var = null;
-        try {
-            fp7Var = (fp7) Class.forName("androidx.datastore.preferences.protobuf.NewInstanceSchemaFull").getDeclaredConstructor(null).newInstance(null);
-        } catch (Exception unused) {
+/* compiled from: r8-map-id-a1fbd2bd6d1f506293aad2a8b3024b9d8b92e90e827b38a0958e3a1a37fff2c9 */
+/* loaded from: classes2.dex */
+public abstract class gp7 extends psa implements ep7, View.OnLayoutChangeListener {
+    public final w59 q0;
+    public View r0;
+    public fp7 s0;
+    public iy0 t0;
+    public int u0;
+    public boolean v0;
+
+    public gp7(Context context) {
+        super(context, null);
+        this.q0 = new w59((byte) 3);
+    }
+
+    public final void Z() {
+        View view = this.r0;
+        if (view == null || this.s0 == null) {
+            return;
         }
-        a = fp7Var;
-        b = new fp7();
+        this.u0 = (view.getMeasuredHeight() - this.r0.getPaddingBottom()) - this.s0.getMeasuredHeight();
+    }
+
+    @Override // dp7
+    public final void k(int i, View view) {
+        this.q0.b = 0;
+        iy0 iy0Var = this.t0;
+        if (iy0Var != null) {
+            iy0Var.onStopNestedScroll(view);
+        }
+    }
+
+    @Override // ep7
+    public final void l(View view, int i, int i2, int i3, int i4, int i5, int[] iArr) {
+        fp7 fp7Var;
+        if (view != this.r0 || (fp7Var = this.s0) == null || ((u81) fp7Var).getListView() == null) {
+            return;
+        }
+        mc9 listView = ((u81) this.s0).getListView();
+        if (this.s0.getTop() == this.u0) {
+            iArr[1] = i4;
+            listView.scrollBy(0, i4);
+        }
+    }
+
+    @Override // dp7
+    public final boolean n(View view, View view2, int i, int i2) {
+        return view.isAttachedToWindow() && i == 2;
+    }
+
+    @Override // psa, android.view.ViewGroup, android.view.View
+    public final void onAttachedToWindow() {
+        super.onAttachedToWindow();
+        this.v0 = true;
+        fp7 fp7Var = this.s0;
+        if (fp7Var != null) {
+            fp7Var.addOnLayoutChangeListener(this);
+        }
+    }
+
+    @Override // psa, android.view.ViewGroup, android.view.View
+    public final void onDetachedFromWindow() {
+        super.onDetachedFromWindow();
+        this.v0 = false;
+        fp7 fp7Var = this.s0;
+        if (fp7Var != null) {
+            fp7Var.removeOnLayoutChangeListener(this);
+        }
+    }
+
+    @Override // android.view.View.OnLayoutChangeListener
+    public final void onLayoutChange(View view, int i, int i2, int i3, int i4, int i5, int i6, int i7, int i8) {
+        Z();
+    }
+
+    @Override // android.widget.FrameLayout, android.view.View
+    public void onMeasure(int i, int i2) {
+        super.onMeasure(i, i2);
+        Z();
+    }
+
+    @Override // dp7
+    public final void q(View view, View view2, int i, int i2) {
+        this.q0.b = i;
+    }
+
+    @Override // dp7
+    public final void r(View view, int i, int i2, int[] iArr, int i3) {
+        fp7 fp7Var;
+        if (view != this.r0 || (fp7Var = this.s0) == null || ((u81) fp7Var).getListView() == null) {
+            return;
+        }
+        int top = this.s0.getTop();
+        if (i2 >= 0) {
+            iy0 iy0Var = this.t0;
+            if (iy0Var != null) {
+                iy0Var.onNestedPreScroll(view, i, i2, iArr);
+                return;
+            }
+            return;
+        }
+        if (top > this.u0) {
+            if (this.t0 == null || this.r0.canScrollVertically(i2)) {
+                return;
+            }
+            this.t0.onNestedScroll(view, 0, 0, i, i2);
+            return;
+        }
+        mc9 listView = ((u81) this.s0).getListView();
+        int K0 = ((v86) listView.getLayoutManager()).K0();
+        if (K0 != -1) {
+            pd9 L = listView.L(K0);
+            int top2 = L != null ? L.a.getTop() : -1;
+            int paddingTop = listView.getPaddingTop();
+            if (top2 == paddingTop && K0 == 0) {
+                return;
+            }
+            iArr[1] = K0 != 0 ? i2 : Math.max(i2, top2 - paddingTop);
+            listView.scrollBy(0, i2);
+        }
+    }
+
+    public void setBottomSheetContainerView(iy0 iy0Var) {
+        this.t0 = iy0Var;
+    }
+
+    public void setChildLayout(fp7 fp7Var) {
+        if (this.s0 != fp7Var) {
+            this.s0 = fp7Var;
+            if (this.v0 && fp7Var != null) {
+                u81 u81Var = (u81) fp7Var;
+                if (u81Var.getListView() != null) {
+                    u81Var.getListView().addOnLayoutChangeListener(this);
+                }
+            }
+        }
+        Z();
+    }
+
+    public void setTargetListView(View view) {
+        this.r0 = view;
+        Z();
+    }
+
+    @Override // android.view.ViewGroup, android.view.ViewParent
+    public final void onStopNestedScroll(View view) {
+    }
+
+    @Override // dp7
+    public final void m(View view, int i, int i2, int i3, int i4, int i5) {
     }
 }

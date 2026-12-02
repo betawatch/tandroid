@@ -1,73 +1,66 @@
 // default package
 
-import android.content.Context;
-import android.content.pm.ApplicationInfo;
-import android.content.pm.PackageInfo;
-import android.content.pm.PackageManager;
-import android.content.pm.Signature;
-import android.os.Build;
-import android.util.Base64;
-import java.security.MessageDigest;
-import java.security.NoSuchAlgorithmException;
-import java.util.ArrayList;
-import java.util.Iterator;
-
-/* compiled from: r8-map-id-f62e236920763c998eb624a0ee24bec0d616b5d14d253ce5ce80e1d3a8d76c43 */
+/* JADX WARN: Enum visitor error
+jadx.core.utils.exceptions.JadxRuntimeException: Init of enum field 'EF2' uses external variables
+	at jadx.core.dex.visitors.EnumVisitor.createEnumFieldByConstructor(EnumVisitor.java:451)
+	at jadx.core.dex.visitors.EnumVisitor.processEnumFieldByRegister(EnumVisitor.java:395)
+	at jadx.core.dex.visitors.EnumVisitor.extractEnumFieldsFromFilledArray(EnumVisitor.java:324)
+	at jadx.core.dex.visitors.EnumVisitor.extractEnumFieldsFromInsn(EnumVisitor.java:262)
+	at jadx.core.dex.visitors.EnumVisitor.convertToEnum(EnumVisitor.java:151)
+	at jadx.core.dex.visitors.EnumVisitor.visit(EnumVisitor.java:100)
+ */
+/* JADX WARN: Failed to restore enum class, 'enum' modifier and super class removed */
+/* compiled from: r8-map-id-a1fbd2bd6d1f506293aad2a8b3024b9d8b92e90e827b38a0958e3a1a37fff2c9 */
 /* loaded from: classes.dex */
-public abstract class t9d {
-    public static final abd a = new abd("PhoneskyVerificationUtils");
+public class t9d {
+    public static final p9d c;
+    public static final q9d d;
+    public static final r9d e;
+    public static final /* synthetic */ t9d[] f;
+    public final u9d a;
+    public final byte b;
 
-    public static int a(Context context) {
-        try {
-            PackageInfo packageInfo = context.getPackageManager().getPackageInfo("com.android.vending", 64);
-            ApplicationInfo applicationInfo = packageInfo.applicationInfo;
-            if (applicationInfo != null && applicationInfo.enabled && b(packageInfo.signatures)) {
-                return packageInfo.versionCode;
-            }
-            return 0;
-        } catch (PackageManager.NameNotFoundException unused) {
-            return 0;
-        }
+    /* JADX INFO: Fake field, exist only in values array */
+    t9d EF0;
+
+    /* JADX INFO: Fake field, exist only in values array */
+    t9d EF1;
+
+    /* JADX INFO: Fake field, exist only in values array */
+    t9d EF2;
+
+    static {
+        t9d t9dVar = new t9d("DOUBLE", 0, u9d.d, 1);
+        t9d t9dVar2 = new t9d("FLOAT", 1, u9d.c, 5);
+        u9d u9dVar = u9d.b;
+        t9d t9dVar3 = new t9d("INT64", 2, u9dVar, 0);
+        t9d t9dVar4 = new t9d("UINT64", 3, u9dVar, 0);
+        u9d u9dVar2 = u9d.a;
+        t9d t9dVar5 = new t9d("INT32", 4, u9dVar2, 0);
+        t9d t9dVar6 = new t9d("FIXED64", 5, u9dVar, 1);
+        t9d t9dVar7 = new t9d("FIXED32", 6, u9dVar2, 5);
+        t9d t9dVar8 = new t9d("BOOL", 7, u9d.e, 0);
+        p9d p9dVar = new p9d("STRING", 8, u9d.f, 2);
+        c = p9dVar;
+        u9d u9dVar3 = u9d.r;
+        q9d q9dVar = new q9d("GROUP", 9, u9dVar3, 3);
+        d = q9dVar;
+        r9d r9dVar = new r9d("MESSAGE", 10, u9dVar3, 2);
+        e = r9dVar;
+        f = new t9d[]{t9dVar, t9dVar2, t9dVar3, t9dVar4, t9dVar5, t9dVar6, t9dVar7, t9dVar8, p9dVar, q9dVar, r9dVar, new s9d("BYTES", 11, u9d.h, 2), new t9d("UINT32", 12, u9dVar2, 0), new t9d("ENUM", 13, u9d.n, 0), new t9d("SFIXED32", 14, u9dVar2, 5), new t9d("SFIXED64", 15, u9dVar, 1), new t9d("SINT32", 16, u9dVar2, 0), new t9d("SINT64", 17, u9dVar, 0)};
     }
 
-    public static boolean b(Signature[] signatureArr) {
-        String str;
-        abd abdVar = a;
-        if (signatureArr == null || (signatureArr.length) == 0) {
-            abdVar.c("Play Store package is not signed -- possibly self-built package. Could not verify.", new Object[0]);
-            return false;
-        }
-        ArrayList arrayList = new ArrayList();
-        for (Signature signature : signatureArr) {
-            byte[] byteArray = signature.toByteArray();
-            try {
-                MessageDigest messageDigest = MessageDigest.getInstance("SHA-256");
-                messageDigest.update(byteArray);
-                str = Base64.encodeToString(messageDigest.digest(), 11);
-            } catch (NoSuchAlgorithmException unused) {
-                str = "";
-            }
-            arrayList.add(str);
-            if ("8P1sW0EPJcslw7UzRsiXL64w-O50Ed-RBICtay1g24M".equals(str)) {
-                return true;
-            }
-            String str2 = Build.TAGS;
-            if ((str2.contains("dev-keys") || str2.contains("test-keys")) && "GXWy8XF3vIml3_MfnmSmyuKBpT3B0dWbHRR_4cgq-gA".equals(str)) {
-                return true;
-            }
-        }
-        StringBuilder sb = new StringBuilder();
-        Iterator it = arrayList.iterator();
-        if (it.hasNext()) {
-            while (true) {
-                sb.append((CharSequence) it.next());
-                if (!it.hasNext()) {
-                    break;
-                }
-                sb.append((CharSequence) ", ");
-            }
-        }
-        abdVar.c(rw6.o("Play Store package certs are not valid. Found these sha256 certs: [", sb.toString(), "]."), new Object[0]);
-        return false;
+    /* JADX WARN: Multi-variable type inference failed */
+    public t9d(String str, int i, u9d u9dVar, int i2) {
+        this.a = u9dVar;
+        this.b = i2;
+    }
+
+    public static t9d valueOf(String str) {
+        return (t9d) Enum.valueOf(t9d.class, str);
+    }
+
+    public static t9d[] values() {
+        return (t9d[]) f.clone();
     }
 }

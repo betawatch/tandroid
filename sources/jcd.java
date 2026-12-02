@@ -1,22 +1,37 @@
 // default package
 
-import java.io.FileDescriptor;
-import java.io.PrintWriter;
+import android.content.Intent;
+import android.os.Parcel;
+import android.os.Parcelable;
+import com.google.android.gms.common.api.Status;
 
-/* compiled from: r8-map-id-f62e236920763c998eb624a0ee24bec0d616b5d14d253ce5ce80e1d3a8d76c43 */
+/* compiled from: r8-map-id-a1fbd2bd6d1f506293aad2a8b3024b9d8b92e90e827b38a0958e3a1a37fff2c9 */
 /* loaded from: classes.dex */
-public interface jcd {
-    void a();
+public final class jcd extends c4 implements tj9 {
+    public static final Parcelable.Creator<jcd> CREATOR = new kcd((byte) 2);
+    public final int a;
+    public final int b;
+    public final Intent c;
 
-    boolean b(fed fedVar);
+    public jcd(int i, int i2, Intent intent) {
+        this.a = i;
+        this.b = i2;
+        this.c = intent;
+    }
 
-    ug0 c(ug0 ug0Var);
+    @Override // tj9
+    public final Status a() {
+        return this.b == 0 ? Status.e : Status.r;
+    }
 
-    void d();
-
-    void e(String str, FileDescriptor fileDescriptor, PrintWriter printWriter, String[] strArr);
-
-    void f();
-
-    boolean g();
+    @Override // android.os.Parcelable
+    public final void writeToParcel(Parcel parcel, int i) {
+        int r = w4f.r(parcel, 20293);
+        w4f.q(parcel, 1, 4);
+        parcel.writeInt(this.a);
+        w4f.q(parcel, 2, 4);
+        parcel.writeInt(this.b);
+        w4f.k(parcel, 3, this.c, i);
+        w4f.s(parcel, r);
+    }
 }

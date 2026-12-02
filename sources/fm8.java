@@ -1,34 +1,27 @@
 // default package
 
-import android.animation.Animator;
-import android.animation.AnimatorListenerAdapter;
+import android.graphics.Canvas;
+import android.view.View;
+import org.telegram.messenger.ImageReceiver;
 
-/* compiled from: r8-map-id-f62e236920763c998eb624a0ee24bec0d616b5d14d253ce5ce80e1d3a8d76c43 */
+/* compiled from: r8-map-id-a1fbd2bd6d1f506293aad2a8b3024b9d8b92e90e827b38a0958e3a1a37fff2c9 */
 /* loaded from: classes2.dex */
-public final class fm8 extends AnimatorListenerAdapter {
-    public final /* synthetic */ byte a;
-    public final /* synthetic */ mm8 b;
+public abstract class fm8 {
+    public final ImageReceiver a = new ImageReceiver(null);
 
-    public /* synthetic */ fm8(mm8 mm8Var, byte b) {
-        this.a = b;
-        this.b = mm8Var;
+    public void a(View view) {
+        ImageReceiver imageReceiver = this.a;
+        imageReceiver.p0(view);
+        imageReceiver.I();
     }
 
-    @Override // android.animation.AnimatorListenerAdapter, android.animation.Animator.AnimatorListener
-    public final void onAnimationEnd(Animator animator) {
-        byte b = this.a;
-        mm8 mm8Var = this.b;
-        switch (b) {
-            case 0:
-                mm8Var.S.setTranslationY(0.0f);
-                break;
-            case 1:
-                mm8Var.S.setTranslationY(0.0f);
-                break;
-            default:
-                mm8Var.S.setTranslationY(0.0f);
-                mm8Var.n0();
-                break;
-        }
+    public void b() {
+        this.a.K();
+    }
+
+    public void c(Canvas canvas, int i, int i2) {
+        ImageReceiver imageReceiver = this.a;
+        imageReceiver.i0(0.0f, 0.0f, i, i2);
+        imageReceiver.h(canvas, null);
     }
 }

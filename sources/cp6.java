@@ -1,118 +1,61 @@
 // default package
 
-import java.util.ArrayList;
-import java.util.Arrays;
+import android.os.Parcel;
+import android.os.RemoteException;
 
-/* compiled from: r8-map-id-f62e236920763c998eb624a0ee24bec0d616b5d14d253ce5ce80e1d3a8d76c43 */
+/* compiled from: r8-map-id-a1fbd2bd6d1f506293aad2a8b3024b9d8b92e90e827b38a0958e3a1a37fff2c9 */
 /* loaded from: classes.dex */
-public final class cp6 implements ej7 {
-    public final String a;
-    public final byte[] b;
-    public final int c;
-    public final int d;
+public final class cp6 {
+    public final tgd a;
 
-    public cp6(String str, byte[] bArr, int i, int i2) {
-        boolean z;
-        byte b;
-        str.getClass();
-        switch (str) {
-            case "com.android.capture.fps":
-                if (i2 == 23 && bArr.length == 4) {
-                    z = true;
-                }
-                y1f.f(z);
-                break;
-            case "auxiliary.tracks.interleaved":
-                if (i2 == 75 && bArr.length == 1 && ((b = bArr[0]) == 0 || b == 1)) {
-                    z = true;
-                }
-                y1f.f(z);
-                break;
-            case "auxiliary.tracks.length":
-            case "auxiliary.tracks.offset":
-                if (i2 == 78 && bArr.length == 8) {
-                    z = true;
-                }
-                y1f.f(z);
-                break;
-            case "auxiliary.tracks.map":
-                y1f.f(i2 == 0);
-                break;
+    public cp6(tgd tgdVar) {
+        v2f.h(tgdVar);
+        this.a = tgdVar;
+    }
+
+    public final void a(ls9 ls9Var) {
+        tgd tgdVar = this.a;
+        try {
+            vo5 vo5Var = (vo5) ls9Var.b;
+            zsf zsfVar = (zsf) tgdVar;
+            Parcel R = zsfVar.R();
+            csd.c(R, vo5Var);
+            zsfVar.V(R, 18);
+        } catch (RemoteException e) {
+            h7d.k(e);
         }
-        this.a = str;
-        this.b = bArr;
-        this.c = i;
-        this.d = i2;
-    }
-
-    @Override // ej7
-    public final jq4 a() {
-        return null;
-    }
-
-    @Override // ej7
-    public final byte[] c() {
-        return null;
-    }
-
-    public final ArrayList d() {
-        y1f.o("Metadata is not an auxiliary tracks map", this.a.equals("auxiliary.tracks.map"));
-        byte[] bArr = this.b;
-        byte b = bArr[1];
-        ArrayList arrayList = new ArrayList();
-        for (int i = 0; i < b; i = nf4.g(bArr[i + 2] & 255, i, 1, arrayList)) {
-        }
-        return arrayList;
     }
 
     public final boolean equals(Object obj) {
-        if (this == obj) {
-            return true;
-        }
-        if (obj == null || cp6.class != obj.getClass()) {
+        if (!(obj instanceof cp6)) {
             return false;
         }
-        cp6 cp6Var = (cp6) obj;
-        return this.a.equals(cp6Var.a) && Arrays.equals(this.b, cp6Var.b) && this.c == cp6Var.c && this.d == cp6Var.d;
+        try {
+            tgd tgdVar = this.a;
+            tgd tgdVar2 = ((cp6) obj).a;
+            zsf zsfVar = (zsf) tgdVar;
+            Parcel R = zsfVar.R();
+            csd.c(R, tgdVar2);
+            Parcel Q = zsfVar.Q(R, 16);
+            boolean z = Q.readInt() != 0;
+            Q.recycle();
+            return z;
+        } catch (RemoteException e) {
+            h7d.k(e);
+            return false;
+        }
     }
 
     public final int hashCode() {
-        return ((((Arrays.hashCode(this.b) + et2.j(527, 31, this.a)) * 31) + this.c) * 31) + this.d;
-    }
-
-    public final String toString() {
-        String sb;
-        String str = this.a;
-        byte[] bArr = this.b;
-        int i = this.d;
-        if (i == 0) {
-            if (str.equals("auxiliary.tracks.map")) {
-                ArrayList d = d();
-                StringBuilder s = nf4.s("track types = ");
-                new yd3(String.valueOf(','), (byte) 1).a(s, d.iterator());
-                sb = s.toString();
-            }
-            sb = mhc.g0(bArr);
-        } else if (i == 1) {
-            sb = mhc.r(bArr);
-        } else if (i == 23) {
-            y1f.b(bArr.length, 4, "array too small: %s < %s", bArr.length >= 4);
-            sb = String.valueOf(Float.intBitsToFloat(wve.c(bArr[0], bArr[1], bArr[2], bArr[3])));
-        } else if (i == 67) {
-            y1f.b(bArr.length, 4, "array too small: %s < %s", bArr.length >= 4);
-            sb = String.valueOf(wve.c(bArr[0], bArr[1], bArr[2], bArr[3]));
-        } else if (i != 75) {
-            if (i == 78) {
-                sb = String.valueOf(new n28(bArr).G());
-            }
-            sb = mhc.g0(bArr);
-        } else {
-            sb = String.valueOf(bArr[0] & 255);
+        try {
+            zsf zsfVar = (zsf) this.a;
+            Parcel Q = zsfVar.Q(zsfVar.R(), 17);
+            int readInt = Q.readInt();
+            Q.recycle();
+            return readInt;
+        } catch (RemoteException e) {
+            h7d.k(e);
+            return 0;
         }
-        return nf4.r("mdta: key=", str, ", value=", sb);
-    }
-
-    @Override // ej7
-    public final void b(ow6 ow6Var) {
     }
 }

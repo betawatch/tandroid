@@ -1,36 +1,52 @@
 // default package
 
-import android.app.Activity;
-import android.view.KeyEvent;
-import android.view.View;
-import android.widget.FrameLayout;
-import org.telegram.tgnet.TLObject;
-
-/* compiled from: r8-map-id-f62e236920763c998eb624a0ee24bec0d616b5d14d253ce5ce80e1d3a8d76c43 */
+/* compiled from: r8-map-id-a1fbd2bd6d1f506293aad2a8b3024b9d8b92e90e827b38a0958e3a1a37fff2c9 */
 /* loaded from: classes2.dex */
-public final class uq1 extends FrameLayout {
-    public final /* synthetic */ ov1 a;
+public final class uq1 extends m8 {
+    public final /* synthetic */ r99 o;
+    public final /* synthetic */ bw1 p;
 
     /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
-    public uq1(ov1 ov1Var, Activity activity) {
-        super(activity);
-        this.a = ov1Var;
+    public uq1(bw1 bw1Var, ig1 ig1Var, r99 r99Var) {
+        super(ig1Var, -2, -2);
+        this.p = bw1Var;
+        this.o = r99Var;
     }
 
-    @Override // android.view.ViewGroup, android.view.View
-    public final boolean dispatchKeyEvent(KeyEvent keyEvent) {
-        if (keyEvent.getKeyCode() == 4 && keyEvent.getRepeatCount() == 0) {
-            this.a.M5(true);
+    @Override // m8
+    public final void d(boolean z) {
+        super.d(z);
+        r99 r99Var = this.o;
+        if (r99Var != null) {
+            r99Var.a(z);
         }
-        return super.dispatchKeyEvent(keyEvent);
     }
 
-    @Override // android.widget.FrameLayout, android.view.View
-    public final void onMeasure(int i, int i2) {
-        int min = Math.min(View.MeasureSpec.getSize(i2), gl.M(300.0f));
-        if (min == 0) {
-            min = gl.M(300.0f);
+    @Override // m8, android.widget.PopupWindow
+    public final void dismiss() {
+        d(true);
+        bw1 bw1Var = this.p;
+        if (bw1Var.i9 == this) {
+            t31 t31Var = t31.x;
+            t31 t31Var2 = bw1Var.C1;
+            if (t31Var == t31Var2 && t31Var2 != null) {
+                t31Var2.b();
+                bw1Var.C1 = null;
+            }
+            bw1Var.i9 = null;
+            bw1Var.n9 = null;
+            bw1Var.m9 = null;
+            bw1Var.C0.R = true;
+            if (bw1Var.j9) {
+                bw1Var.y6(false, true, 0.0f);
+            } else {
+                bw1Var.j9 = true;
+            }
+            ns1 ns1Var = bw1Var.a0;
+            if (ns1Var == null || ns1Var.getEditField() == null) {
+                return;
+            }
+            bw1Var.a0.getEditField().setAllowDrawCursor(true);
         }
-        super.onMeasure(i, View.MeasureSpec.makeMeasureSpec(min, TLObject.FLAG_31));
     }
 }

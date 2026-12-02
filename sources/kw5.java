@@ -1,32 +1,27 @@
 // default package
 
-import android.animation.Animator;
-import android.animation.AnimatorListenerAdapter;
+import androidx.recyclerview.widget.RecyclerView;
 
-/* compiled from: r8-map-id-f62e236920763c998eb624a0ee24bec0d616b5d14d253ce5ce80e1d3a8d76c43 */
+/* compiled from: r8-map-id-a1fbd2bd6d1f506293aad2a8b3024b9d8b92e90e827b38a0958e3a1a37fff2c9 */
 /* loaded from: classes2.dex */
-public final class kw5 extends AnimatorListenerAdapter {
-    public final /* synthetic */ byte a;
-    public final /* synthetic */ lw5 b;
+public final class kw5 extends fd9 {
+    public final /* synthetic */ v86 a;
+    public final /* synthetic */ xw5 b;
 
-    public /* synthetic */ kw5(lw5 lw5Var, byte b) {
-        this.a = b;
-        this.b = lw5Var;
+    public kw5(xw5 xw5Var, v86 v86Var) {
+        this.b = xw5Var;
+        this.a = v86Var;
     }
 
-    @Override // android.animation.AnimatorListenerAdapter, android.animation.Animator.AnimatorListener
-    public final void onAnimationEnd(Animator animator) {
-        byte b = this.a;
-        lw5 lw5Var = this.b;
-        switch (b) {
-            case 0:
-                lw5Var.e.T1 = null;
-                lw5Var.requestLayout();
-                break;
-            default:
-                lw5Var.e.T1 = null;
-                lw5Var.a = false;
-                break;
+    @Override // fd9
+    public final void b(RecyclerView recyclerView, int i, int i2) {
+        xw5 xw5Var = this.b;
+        xw5Var.D0();
+        if (!xw5Var.H1 || xw5Var.G1) {
+            return;
+        }
+        if (xw5Var.I1 - this.a.M0() < 10) {
+            xw5Var.z0();
         }
     }
 }

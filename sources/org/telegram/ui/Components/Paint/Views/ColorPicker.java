@@ -8,7 +8,7 @@ import android.view.MotionEvent;
 import android.view.View;
 import android.widget.FrameLayout;
 
-/* compiled from: r8-map-id-f62e236920763c998eb624a0ee24bec0d616b5d14d253ce5ce80e1d3a8d76c43 */
+/* compiled from: r8-map-id-a1fbd2bd6d1f506293aad2a8b3024b9d8b92e90e827b38a0958e3a1a37fff2c9 */
 /* loaded from: classes2.dex */
 public class ColorPicker extends FrameLayout {
     public static final int[] d = {-1431751, -2409774, -13610525, -11942419, -8337308, -205211, -223667, -16777216, -1};
@@ -52,7 +52,7 @@ public class ColorPicker extends FrameLayout {
         int green2 = Color.green(i4);
         int blue = Color.blue(i3);
         int blue2 = Color.blue(i4);
-        return Color.argb(or7.d4, Math.min(or7.d4, (int) (((red2 - red) * min) + red)), Math.min(or7.d4, (int) (((green2 - green) * min) + green)), Math.min(or7.d4, (int) (((blue2 - blue) * min) + blue)));
+        return Color.argb(es7.d4, Math.min(es7.d4, (int) (((red2 - red) * min) + red)), Math.min(es7.d4, (int) (((green2 - green) * min) + green)), Math.min(es7.d4, (int) (((blue2 - blue) * min) + blue)));
     }
 
     private void setDraggingFactor(float f) {
@@ -68,19 +68,19 @@ public class ColorPicker extends FrameLayout {
         return null;
     }
 
-    public llb getSwatch() {
-        return new llb(this.a, this.b, a(this.a));
+    public emb getSwatch() {
+        return new emb(this.a, this.b, a(this.a));
     }
 
     @Override // android.view.View
     public final void onDraw(Canvas canvas) {
-        canvas.drawRoundRect(null, gl.M(6.0f), gl.M(6.0f), null);
+        canvas.drawRoundRect(null, ol.M(6.0f), ol.M(6.0f), null);
         throw null;
     }
 
     @Override // android.widget.FrameLayout, android.view.ViewGroup, android.view.View
     public final void onLayout(boolean z, int i, int i2, int i3, int i4) {
-        new LinearGradient(gl.M(56.0f), 0.0f, (i3 - i) - gl.M(56.0f), 0.0f, d, e, Shader.TileMode.REPEAT);
+        new LinearGradient(ol.M(56.0f), 0.0f, (i3 - i) - ol.M(56.0f), 0.0f, d, e, Shader.TileMode.REPEAT);
         throw null;
     }
 
@@ -103,9 +103,9 @@ public class ColorPicker extends FrameLayout {
         throw null;
     }
 
-    public void setSwatch(llb llbVar) {
-        setLocation(llbVar.b);
-        setWeight(llbVar.c);
+    public void setSwatch(emb embVar) {
+        setLocation(embVar.b);
+        setWeight(embVar.c);
     }
 
     public void setUndoEnabled(boolean z) {
@@ -117,6 +117,6 @@ public class ColorPicker extends FrameLayout {
         invalidate();
     }
 
-    public void setDelegate(jn2 jn2Var) {
+    public void setDelegate(xn2 xn2Var) {
     }
 }

@@ -1,33 +1,103 @@
 // default package
 
-import android.graphics.Canvas;
-import android.graphics.RectF;
-import androidx.recyclerview.widget.RecyclerView;
+import android.os.Bundle;
+import org.telegram.tgnet.TLObject;
+import org.telegram.tgnet.tl.TL_stars;
+import org.telegram.ui.ActionBar.e;
+import org.telegram.ui.LaunchActivity;
 
-/* compiled from: r8-map-id-f62e236920763c998eb624a0ee24bec0d616b5d14d253ce5ce80e1d3a8d76c43 */
+/* compiled from: r8-map-id-a1fbd2bd6d1f506293aad2a8b3024b9d8b92e90e827b38a0958e3a1a37fff2c9 */
 /* loaded from: classes2.dex */
-public final /* synthetic */ class j3b implements wpa {
+public final /* synthetic */ class j3b implements Runnable {
     public final /* synthetic */ byte a;
-    public final /* synthetic */ a45 b;
+    public final /* synthetic */ ky0[] b;
+    public final /* synthetic */ TL_stars.StarsTransaction c;
+    public final /* synthetic */ long d;
 
-    public /* synthetic */ j3b(a45 a45Var, byte b) {
-        this.a = b;
-        this.b = a45Var;
+    public /* synthetic */ j3b(ky0[] ky0VarArr, long j, TL_stars.StarsTransaction starsTransaction) {
+        this.a = (byte) 3;
+        this.b = ky0VarArr;
+        this.d = j;
+        this.c = starsTransaction;
     }
 
-    @Override // wpa
-    public final void a(Canvas canvas, RectF rectF, RecyclerView recyclerView) {
+    @Override // java.lang.Runnable
+    public final void run() {
         byte b = this.a;
-        a45 a45Var = this.b;
+        long j = this.d;
+        TL_stars.StarsTransaction starsTransaction = this.c;
+        ky0[] ky0VarArr = this.b;
         switch (b) {
             case 0:
-                ub9 ub9Var = (ub9) recyclerView;
-                fl0.a(ub9Var, canvas, rectF, ub9Var, a45Var);
+                ky0VarArr[0].dismiss();
+                e S = LaunchActivity.S();
+                if (S != null) {
+                    if ((starsTransaction.flags & TLObject.FLAG_13) == 0) {
+                        S.presentFragment(bw1.ga(j));
+                        break;
+                    } else {
+                        S.presentFragment(bw1.fa(starsTransaction.giveaway_post_id, j));
+                        break;
+                    }
+                }
+                break;
+            case 1:
+                ky0VarArr[0].dismiss();
+                e S2 = LaunchActivity.S();
+                if (S2 != null) {
+                    if ((starsTransaction.flags & TLObject.FLAG_13) == 0) {
+                        S2.presentFragment(bw1.ga(j));
+                        break;
+                    } else {
+                        S2.presentFragment(bw1.fa(starsTransaction.giveaway_post_id, j));
+                        break;
+                    }
+                }
+                break;
+            case 2:
+                ky0VarArr[0].dismiss();
+                e S3 = LaunchActivity.S();
+                if (S3 != null) {
+                    if ((starsTransaction.flags & TLObject.FLAG_13) == 0) {
+                        S3.presentFragment(bw1.ga(j));
+                        break;
+                    } else {
+                        S3.presentFragment(bw1.fa(starsTransaction.giveaway_post_id, j));
+                        break;
+                    }
+                }
+                break;
+            case 3:
+                ky0VarArr[0].dismiss();
+                e S4 = LaunchActivity.S();
+                if (S4 != null) {
+                    Bundle bundle = new Bundle();
+                    bundle.putLong("chat_id", -j);
+                    bundle.putInt("message_id", starsTransaction.msg_id);
+                    S4.presentFragment(new bw1(bundle));
+                    break;
+                }
                 break;
             default:
-                ub9 ub9Var2 = (ub9) recyclerView;
-                fl0.a(ub9Var2, canvas, rectF, ub9Var2, a45Var);
+                ky0VarArr[0].dismiss();
+                e S5 = LaunchActivity.S();
+                if (S5 != null) {
+                    if ((starsTransaction.flags & TLObject.FLAG_13) == 0) {
+                        S5.presentFragment(bw1.ga(j));
+                        break;
+                    } else {
+                        S5.presentFragment(bw1.fa(starsTransaction.giveaway_post_id, j));
+                        break;
+                    }
+                }
                 break;
         }
+    }
+
+    public /* synthetic */ j3b(ky0[] ky0VarArr, TL_stars.StarsTransaction starsTransaction, long j, byte b) {
+        this.a = b;
+        this.b = ky0VarArr;
+        this.c = starsTransaction;
+        this.d = j;
     }
 }

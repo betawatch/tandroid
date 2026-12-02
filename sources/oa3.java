@@ -1,39 +1,31 @@
 // default package
 
-import android.content.DialogInterface;
+/* compiled from: r8-map-id-a1fbd2bd6d1f506293aad2a8b3024b9d8b92e90e827b38a0958e3a1a37fff2c9 */
+/* loaded from: classes.dex */
+public final class oa3 {
+    public static final a23 b = new a23();
+    public static final String c = a("hts/cahyiseot-agolai.o/1frlglgc/aclg", "tp:/rsltcrprsp.ogepscmv/ieo/eaybtho");
+    public static final String d = a("AzSBpY4F0rHiHFdinTvM", "IayrSTFL9eJ69YeSUO2");
+    public static final dw2 e = new dw2((byte) 16);
+    public final ch9 a;
 
-/* compiled from: r8-map-id-f62e236920763c998eb624a0ee24bec0d616b5d14d253ce5ce80e1d3a8d76c43 */
-/* loaded from: classes2.dex */
-public final /* synthetic */ class oa3 implements DialogInterface.OnClickListener {
-    public final /* synthetic */ byte a;
-    public final /* synthetic */ int b;
-
-    public /* synthetic */ oa3(int i, byte b) {
-        this.a = b;
-        this.b = i;
+    public oa3(ch9 ch9Var) {
+        this.a = ch9Var;
     }
 
-    @Override // android.content.DialogInterface.OnClickListener
-    public final void onClick(DialogInterface dialogInterface, int i) {
-        switch (this.a) {
-            case 0:
-                int i2 = 2 - i;
-                if (i2 != this.b) {
-                    wja.v(i2);
-                    break;
-                } else {
-                    wja.v(-1);
-                    break;
-                }
-            default:
-                int i3 = 2 - i;
-                if (i3 != this.b) {
-                    wja.v(i3);
-                    break;
-                } else {
-                    wja.v(-1);
-                    break;
-                }
+    public static String a(String str, String str2) {
+        int length = str.length() - str2.length();
+        if (length < 0 || length > 1) {
+            of6.i("Invalid input received");
+            return null;
         }
+        StringBuilder sb = new StringBuilder(str2.length() + str.length());
+        for (int i = 0; i < str.length(); i++) {
+            sb.append(str.charAt(i));
+            if (str2.length() > i) {
+                sb.append(str2.charAt(i));
+            }
+        }
+        return sb.toString();
     }
 }

@@ -1,42 +1,28 @@
 // default package
 
-import android.app.Activity;
-import android.view.ViewGroup;
-import java.util.ArrayList;
+import android.view.View;
+import java.io.Serializable;
 import org.telegram.tgnet.TLRPC;
+import org.telegram.ui.StickersActivity;
 
-/* compiled from: r8-map-id-f62e236920763c998eb624a0ee24bec0d616b5d14d253ce5ce80e1d3a8d76c43 */
-/* loaded from: classes.dex */
-public final class v9b extends tb9 {
-    public final Activity c;
-    public final /* synthetic */ w9b d;
+/* compiled from: r8-map-id-a1fbd2bd6d1f506293aad2a8b3024b9d8b92e90e827b38a0958e3a1a37fff2c9 */
+/* loaded from: classes2.dex */
+public final /* synthetic */ class v9b implements oic, pic {
+    public final /* synthetic */ StickersActivity a;
 
-    public v9b(w9b w9bVar, Activity activity) {
-        this.d = w9bVar;
-        this.c = activity;
+    @Override // pic
+    public final Boolean e(cec cecVar, View view, Integer num, Float f, Float f2) {
+        StickersActivity stickersActivity = this.a;
+        boolean z = false;
+        if (stickersActivity.x.isEmpty() && (cecVar.H instanceof TLRPC.TL_messages_stickerSet)) {
+            stickersActivity.r0((k9b) view);
+            z = true;
+        }
+        return Boolean.valueOf(z);
     }
 
-    @Override // tb9
-    public final boolean D(zc9 zc9Var) {
-        return false;
-    }
-
-    @Override // cc9
-    public final int b() {
-        return this.d.c.size();
-    }
-
-    @Override // cc9
-    public final void t(zc9 zc9Var, int i) {
-        ds dsVar = (ds) zc9Var.a;
-        ArrayList arrayList = this.d.c;
-        dsVar.b((TLRPC.StickerSetCovered) arrayList.get(i), i != arrayList.size() - 1);
-    }
-
-    @Override // cc9
-    public final zc9 x(ViewGroup viewGroup, int i) {
-        ds dsVar = new ds(this.c, false);
-        dsVar.setLayoutParams(new lc9(-1, gl.M(82.0f)));
-        return new eb9(dsVar);
+    @Override // oic
+    public final void f(Object obj, Object obj2, Number number, Serializable serializable, Serializable serializable2) {
+        this.a.l0((cec) obj, (View) obj2);
     }
 }

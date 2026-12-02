@@ -1,38 +1,27 @@
 // default package
 
-import j$.util.Objects;
-
-/* compiled from: r8-map-id-f62e236920763c998eb624a0ee24bec0d616b5d14d253ce5ce80e1d3a8d76c43 */
-/* loaded from: classes.dex */
+/* JADX WARN: Failed to restore enum class, 'enum' modifier and super class removed */
+/* JADX WARN: Unknown enum class pattern. Please report as an issue! */
+/* compiled from: r8-map-id-a1fbd2bd6d1f506293aad2a8b3024b9d8b92e90e827b38a0958e3a1a37fff2c9 */
+/* loaded from: classes3.dex */
 public final class b40 {
-    public final jq4 a;
-    public final kr5 b;
-    public final exb c;
-    public final y27 d;
+    public static final b40 a;
+    public static final b40 b;
+    public static final /* synthetic */ b40[] c;
 
-    public b40(sda sdaVar) {
-        this.a = (jq4) sdaVar.a;
-        this.b = (kr5) sdaVar.b;
-        this.c = (exb) sdaVar.c;
-        this.d = (y27) sdaVar.d;
+    static {
+        b40 b40Var = new b40("DISABLED", 0);
+        a = b40Var;
+        b40 b40Var2 = new b40("RNNOISE", 1);
+        b = b40Var2;
+        c = new b40[]{b40Var, b40Var2};
     }
 
-    public final boolean equals(Object obj) {
-        if (this == obj) {
-            return true;
-        }
-        if (!(obj instanceof b40)) {
-            return false;
-        }
-        b40 b40Var = (b40) obj;
-        return this.a.equals(b40Var.a) && Objects.equals(this.b, b40Var.b) && this.c.equals(b40Var.c) && Objects.equals(this.d, b40Var.d);
+    public static b40 valueOf(String str) {
+        return (b40) Enum.valueOf(b40.class, str);
     }
 
-    public final int hashCode() {
-        int hashCode = this.a.hashCode() * 961;
-        kr5 kr5Var = this.b;
-        int hashCode2 = (this.c.hashCode() + ((hashCode + (kr5Var == null ? 0 : kr5Var.hashCode())) * 31)) * 31;
-        y27 y27Var = this.d;
-        return hashCode2 + (y27Var != null ? y27Var.hashCode() : 0);
+    public static b40[] values() {
+        return (b40[]) c.clone();
     }
 }

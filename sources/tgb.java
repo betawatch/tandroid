@@ -1,55 +1,40 @@
 // default package
 
-import android.view.ScaleGestureDetector;
+import android.content.Context;
 import org.telegram.messenger.Utilities;
 
-/* compiled from: r8-map-id-f62e236920763c998eb624a0ee24bec0d616b5d14d253ce5ce80e1d3a8d76c43 */
+/* compiled from: r8-map-id-a1fbd2bd6d1f506293aad2a8b3024b9d8b92e90e827b38a0958e3a1a37fff2c9 */
 /* loaded from: classes3.dex */
-public final class tgb extends ScaleGestureDetector.SimpleOnScaleGestureListener {
-    public final /* synthetic */ ugb a;
+public final class tgb extends cu3 {
+    public final /* synthetic */ ohb c0;
 
-    public tgb(ugb ugbVar) {
-        this.a = ugbVar;
+    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
+    public tgb(ohb ohbVar, Context context, boolean z) {
+        super(context, z);
+        this.c0 = ohbVar;
     }
 
-    @Override // android.view.ScaleGestureDetector.SimpleOnScaleGestureListener, android.view.ScaleGestureDetector.OnScaleGestureListener
-    public final boolean onScale(ScaleGestureDetector scaleGestureDetector) {
-        agb agbVar;
-        ugb ugbVar = this.a;
-        vgb vgbVar = ugbVar.u0;
-        if (!ugbVar.q0 || (agbVar = vgbVar.C0) == null || vgbVar.g0 != 0 || agbVar.s || vgbVar.B0.getFilledProgress() >= 1.0f) {
-            return false;
-        }
-        float scaleFactor = vgbVar.U1 + ((scaleGestureDetector.getScaleFactor() - 1.0f) * 0.75f);
-        vgbVar.U1 = scaleFactor;
-        vgbVar.U1 = Utilities.i(scaleFactor, 1.0f, 0.0f);
-        vgbVar.C0.setZoom(vgbVar.U1);
-        k9d k9dVar = vgbVar.W0;
-        if (k9dVar != null) {
-            k9dVar.b(false, vgbVar.U1);
-        }
-        vgbVar.j0(true);
-        return true;
+    @Override // cu3
+    public final void k0(boolean z) {
+        ohb ohbVar = this.c0;
+        ohbVar.p1.b(ohbVar.d1.getText());
+        ohbVar.p1.a(false, z, ohbVar.l0);
     }
 
-    @Override // android.view.ScaleGestureDetector.SimpleOnScaleGestureListener, android.view.ScaleGestureDetector.OnScaleGestureListener
-    public final boolean onScaleBegin(ScaleGestureDetector scaleGestureDetector) {
-        ugb ugbVar = this.a;
-        vgb vgbVar = ugbVar.u0;
-        if (vgbVar.C0 == null || vgbVar.g0 != 0 || vgbVar.L0) {
-            return false;
+    @Override // org.telegram.messenger.camera.CameraView
+    public final void receivedAmplitude(double d) {
+        eb9 eb9Var = this.c0.P0;
+        if (eb9Var != null) {
+            eb9Var.h0 = Utilities.i((float) (d / 1800.0d), 1.0f, 0.0f);
         }
-        ugbVar.q0 = true;
-        return super.onScaleBegin(scaleGestureDetector);
     }
 
-    @Override // android.view.ScaleGestureDetector.SimpleOnScaleGestureListener, android.view.ScaleGestureDetector.OnScaleGestureListener
-    public final void onScaleEnd(ScaleGestureDetector scaleGestureDetector) {
-        ugb ugbVar = this.a;
-        ugbVar.q0 = false;
-        vgb vgbVar = ugbVar.u0;
-        vgbVar.d(false);
-        vgbVar.c();
-        super.onScaleEnd(scaleGestureDetector);
+    @Override // cu3, org.telegram.messenger.camera.CameraView
+    public final void toggleDual() {
+        super.toggleDual();
+        ohb ohbVar = this.c0;
+        ohbVar.G0.setValue(isDual());
+        ohbVar.G0.setContentDescription(pf6.M0(isDual() ? 2131754882 : 2131754883, null));
+        ohbVar.e0(ohbVar.B());
     }
 }

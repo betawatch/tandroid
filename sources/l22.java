@@ -1,114 +1,68 @@
 // default package
 
-import android.graphics.Paint;
-import android.graphics.RectF;
-import android.text.style.URLSpan;
-import android.util.SparseIntArray;
-import android.view.View;
-import org.telegram.messenger.ImageReceiver;
-import org.telegram.messenger.MediaController;
-import org.telegram.messenger.beta.R;
+import android.content.Context;
+import android.widget.TextView;
 import org.telegram.tgnet.TLRPC;
-import org.telegram.ui.Components.ChatAttachAlertPhotoLayout;
-import org.telegram.ui.ProfileActivity;
 
-/* compiled from: r8-map-id-f62e236920763c998eb624a0ee24bec0d616b5d14d253ce5ce80e1d3a8d76c43 */
+/* compiled from: r8-map-id-a1fbd2bd6d1f506293aad2a8b3024b9d8b92e90e827b38a0958e3a1a37fff2c9 */
 /* loaded from: classes2.dex */
-public final /* synthetic */ class l22 implements whc {
-    public final /* synthetic */ byte a;
-    public final /* synthetic */ Object b;
+public final class l22 extends n22 {
+    public TLRPC.User b;
+    public TLRPC.TL_attachMenuBot c;
+    public final /* synthetic */ w22 d;
 
-    public /* synthetic */ l22(Object obj, byte b) {
-        this.a = b;
-        this.b = obj;
+    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
+    public l22(w22 w22Var, Context context) {
+        super(context);
+        this.d = w22Var;
+        setWillNotDraw(false);
+        setFocusable(true);
+        setFocusableInTouchMode(true);
+        stb stbVar = w22Var.a;
+        e35 e35Var = new e35(context);
+        e35Var.d = stbVar;
+        e35Var.U = true;
+        TextView textView = e35Var.a;
+        textView.setTextSize(1, 11.0f);
+        textView.setPadding(ol.M(8.0f), 0, ol.M(8.0f), 0);
+        e35Var.b.setVisibility(8);
+        e35Var.b(false);
+        af0 af0Var = new af0(context);
+        e35Var.c = af0Var;
+        e35Var.addView(af0Var, tye.d(24, 24.0f, 49, 0.0f, 4.0f, 0.0f, 0.0f));
+        e35Var.x = xtb.v0(xtb.Tl, stbVar);
+        e35Var.s = xtb.v0(xtb.Rl, stbVar);
+        e35Var.w = xtb.v0(xtb.Sl, stbVar);
+        e35Var.a();
+        this.a = e35Var;
+        e35Var.getBackupImageView().a.h1 = new on0((byte) 29);
+        addView(this.a, tye.c(-1.0f, -1));
     }
 
-    /* JADX WARN: Multi-variable type inference failed */
-    @Override // whc
-    public final Object a(Object obj) {
-        tc1 tc1Var;
-        byte b = this.a;
-        Object[] objArr = 0;
-        Object[] objArr2 = 0;
-        byte b2 = 6;
-        Object obj2 = this.b;
-        switch (b) {
-            case 0:
-                z77 z77Var = (z77) obj;
-                ((t22) obj2).d0 = z77Var;
-                return Boolean.valueOf(MediaController.z().q0(nf4.u(z77Var), z77Var, 0L, true, null, 0L));
-            case 1:
-                wl8 wl8Var = (wl8) obj2;
-                View view = (View) obj;
-                ImageReceiver imageReceiver = new ImageReceiver(view);
-                jlb c = rq3.c((etb.I.o() ? (byte) 3 : (byte) 6) * 0.12f, etb.Gc);
-                c.t = true;
-                c.m = etb.hf;
-                imageReceiver.a0(iq5.p(c3d.b(wl8Var.b.geo, or7.W4, or7.x2, 15, Math.min(2, (int) Math.ceil(gl.p)))), null, null, null, new lk2(c), null, 0);
-                view.addOnAttachStateChangeListener(new vl8(imageReceiver, objArr == true ? 1 : 0));
-                imageReceiver.q0(gl.M(14.0f));
-                return new mb1(imageReceiver, view.getContext().getResources().getDrawable(R.drawable.map_pin).mutate(), (byte) 4);
-            case 2:
-                return ((View) obj).getParent() != ((b45) obj2).c ? Boolean.FALSE : Boolean.valueOf(!qec.K(r0.U(r1).f));
-            case 3:
-                Paint[] paintArr = ((ki5) obj2).h;
-                return paintArr[((Integer) obj).intValue() % paintArr.length];
-            case 4:
-                y16 y16Var = (y16) obj2;
-                Integer num = (Integer) obj;
-                if (num.intValue() == 2) {
-                    j22 j22Var = new j22(y16Var.getContext(), new n16(y16Var), false, false, false, y16Var.G1);
-                    j22Var.Y0(ue6.M0(2131754421, null));
-                    j22Var.d3 = new jl4(y16Var, j22Var, objArr2 == true ? 1 : 0, b2);
-                    j22Var.setOnDismissListener(new h5((byte) 5));
-                    j22Var.X0(1, false);
-                    j22Var.v0();
-                    MediaController.Z1 = true;
-                    j22Var.p1.getClass();
-                    ChatAttachAlertPhotoLayout.x0();
-                    j22Var.show();
-                } else if (num.intValue() == 6 && (tc1Var = y16Var.P1) != null) {
-                    tc1Var.a();
-                }
-                return Boolean.TRUE;
-            case 5:
-                fk6 fk6Var = (fk6) obj2;
-                TLRPC.TL_error tL_error = (TLRPC.TL_error) obj;
-                if (tL_error == null || !"PHONE_CODE_EXPIRED".equalsIgnoreCase(tL_error.text)) {
-                    return Boolean.FALSE;
-                }
-                gl.d3(new bk6(fk6Var, r3));
-                return Boolean.TRUE;
-            case 6:
-                ProfileActivity profileActivity = (ProfileActivity) obj2;
-                URLSpan uRLSpan = (URLSpan) obj;
-                RectF rectF = ProfileActivity.Z6;
-                profileActivity.getClass();
-                if (uRLSpan == null) {
-                    return Boolean.FALSE;
-                }
-                profileActivity.f3(uRLSpan.getURL(), null);
-                return Boolean.TRUE;
-            case 7:
-                int i = ((SparseIntArray) obj2).get(((Integer) obj).intValue(), -1);
-                if (i == -1) {
-                    return Boolean.TRUE;
-                }
-                return Boolean.valueOf(i == 1);
-            case 8:
-                z77 z77Var2 = (z77) obj;
-                ((m6a) obj2).g2 = z77Var2;
-                return Boolean.valueOf(MediaController.z().q0(nf4.u(z77Var2), z77Var2, 0L, true, null, 0L));
-            case 9:
-                t3b t3bVar = (t3b) obj2;
-                return t3bVar.r[((Integer) obj).intValue() % t3bVar.r.length];
-            case 10:
-                umb umbVar = (umb) obj2;
-                return umbVar.r[((Integer) obj).intValue() % umbVar.r.length];
-            case 11:
-                return ((View) obj).getParent() != ((vec) obj2) ? Boolean.FALSE : Boolean.valueOf(!qec.K(r0.U(r1).f));
-            default:
-                return new vyc((vt) obj2, (Integer) obj, b2);
+    public final void a(boolean z) {
+        boolean z2 = this.c != null && (-this.b.id) == this.d.f2;
+        this.a.f(z2, z);
+        l79 y = this.a.getBackupImageView().getImageReceiver().y();
+        if (!z) {
+            if (y != null) {
+                y.stop();
+                y.O(false, 0.0f);
+                return;
+            }
+            return;
         }
+        if (!z2 || y == null) {
+            return;
+        }
+        y.F(0);
+        y.K(-1);
+        y.O(false, 0.0f);
+        y.start();
+    }
+
+    @Override // android.view.ViewGroup, android.view.View
+    public final void onAttachedToWindow() {
+        super.onAttachedToWindow();
+        a(false);
     }
 }

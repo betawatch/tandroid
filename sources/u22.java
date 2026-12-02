@@ -1,73 +1,55 @@
 // default package
 
-import org.telegram.tgnet.ConnectionsManager;
-import org.telegram.tgnet.TLObject;
-import org.telegram.tgnet.TLRPC;
+import android.content.Context;
+import android.graphics.Canvas;
+import android.graphics.Rect;
+import android.graphics.drawable.Drawable;
+import android.view.View;
 
-/* compiled from: r8-map-id-f62e236920763c998eb624a0ee24bec0d616b5d14d253ce5ce80e1d3a8d76c43 */
+/* compiled from: r8-map-id-a1fbd2bd6d1f506293aad2a8b3024b9d8b92e90e827b38a0958e3a1a37fff2c9 */
 /* loaded from: classes2.dex */
-public final /* synthetic */ class u22 implements Runnable {
-    public final /* synthetic */ byte a;
-    public final /* synthetic */ e32 b;
+public final class u22 extends View {
+    public final k25 a;
+    public final t22 b;
 
-    public /* synthetic */ u22(e32 e32Var, byte b) {
-        this.a = b;
-        this.b = e32Var;
+    public u22(Context context, w22 w22Var, t22 t22Var) {
+        super(context);
+        this.b = t22Var;
+        k25 a = ch0.a(w22Var.e, w22Var.I4, w22Var.J4, this);
+        this.a = a;
+        a.setCallback(this);
+        a.setAlpha(0);
+        w22Var.g1.add(a);
+        setVisibility(4);
     }
 
-    @Override // java.lang.Runnable
-    public final void run() {
-        TLRPC.ChatFull N0;
-        TLRPC.Peer peer;
-        byte b = this.a;
-        e32 e32Var = this.b;
-        switch (b) {
-            case 0:
-                e32Var.J.O();
-                break;
-            case 1:
-                e32Var.d0();
-                break;
-            case 2:
-                if (!e32Var.g0) {
-                    TLRPC.TL_messages_prolongWebView tL_messages_prolongWebView = new TLRPC.TL_messages_prolongWebView();
-                    tL_messages_prolongWebView.bot = fg7.s1(e32Var.Q).o1(e32Var.L);
-                    tL_messages_prolongWebView.peer = fg7.s1(e32Var.Q).j1(e32Var.M);
-                    tL_messages_prolongWebView.query_id = e32Var.N;
-                    tL_messages_prolongWebView.silent = false;
-                    if (e32Var.O != 0) {
-                        oca.B(e32Var.Q);
-                        int i = e32Var.O;
-                        TLRPC.TL_inputReplyToMessage tL_inputReplyToMessage = new TLRPC.TL_inputReplyToMessage();
-                        tL_inputReplyToMessage.reply_to_msg_id = i;
-                        tL_messages_prolongWebView.reply_to = tL_inputReplyToMessage;
-                        if (e32Var.P != 0) {
-                            tL_inputReplyToMessage.monoforum_peer_id = fg7.s1(e32Var.Q).j1(e32Var.P);
-                            tL_messages_prolongWebView.reply_to.flags |= 32;
-                        }
-                        tL_messages_prolongWebView.flags |= 1;
-                    } else if (e32Var.P != 0) {
-                        TLRPC.TL_inputReplyToMonoForum tL_inputReplyToMonoForum = new TLRPC.TL_inputReplyToMonoForum();
-                        tL_messages_prolongWebView.reply_to = tL_inputReplyToMonoForum;
-                        tL_inputReplyToMonoForum.monoforum_peer_id = fg7.s1(e32Var.Q).j1(e32Var.P);
-                        tL_messages_prolongWebView.flags |= 1;
-                    }
-                    if (e32Var.M < 0 && (N0 = fg7.s1(e32Var.Q).N0(-e32Var.M)) != null && (peer = N0.default_send_as) != null) {
-                        tL_messages_prolongWebView.send_as = fg7.s1(e32Var.Q).m1(peer);
-                        tL_messages_prolongWebView.flags |= TLObject.FLAG_13;
-                    }
-                    ConnectionsManager.getInstance(e32Var.Q).sendRequest(tL_messages_prolongWebView, new xe(e32Var, (byte) 11));
-                    break;
-                }
-                break;
-            case 3:
-                e32Var.d.q1(e32Var, 0);
-                e32Var.J.l(false, false);
-                System.currentTimeMillis();
-                break;
-            default:
-                e32Var.J.l(true, false);
-                break;
+    @Override // android.view.View
+    public final boolean hasOverlappingRendering() {
+        return false;
+    }
+
+    @Override // android.view.View
+    public final void onDraw(Canvas canvas) {
+        int min = Math.min(getHeight(), (int) Math.ceil(this.b.get() + ol.M(5.33f)));
+        k25 k25Var = this.a;
+        Rect bounds = k25Var.getBounds();
+        if (bounds.right != getWidth() || bounds.bottom != min || bounds.left != 0 || bounds.top != 0) {
+            k25Var.setBounds(0, 0, getWidth(), min);
         }
+        k25Var.draw(canvas);
+    }
+
+    public void setFadeAlpha(float f) {
+        int i = (int) (f * 255.0f);
+        k25 k25Var = this.a;
+        if (k25Var.c != i) {
+            k25Var.setAlpha(i);
+        }
+        setVisibility(i > 0 ? 0 : 4);
+    }
+
+    @Override // android.view.View
+    public final boolean verifyDrawable(Drawable drawable) {
+        return drawable == this.a || super.verifyDrawable(drawable);
     }
 }

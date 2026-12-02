@@ -1,27 +1,77 @@
 // default package
 
-/* compiled from: r8-map-id-f62e236920763c998eb624a0ee24bec0d616b5d14d253ce5ce80e1d3a8d76c43 */
-/* loaded from: classes2.dex */
-public enum ysb {
-    h(etb.rg, etb.sg, etb.tg, etb.Gg, etb.Hg, etb.Ig),
-    n(etb.ug, etb.vg, etb.wg, etb.Jg, etb.Kg, etb.Lg),
-    r(etb.xg, etb.yg, etb.zg, etb.Mg, etb.Ng, etb.Og),
-    s(etb.Ag, etb.Bg, etb.Cg, etb.Pg, etb.Qg, etb.Rg),
-    w(etb.Dg, etb.Eg, etb.Fg, etb.Sg, etb.Tg, etb.Ug);
+import android.graphics.SurfaceTexture;
+import android.view.TextureView;
+import java.util.concurrent.CountDownLatch;
+import org.webrtc.Logging;
+import org.webrtc.ThreadUtils;
+import org.webrtc.VideoFrame;
 
-    public final int a;
-    public final int b;
-    public final int c;
-    public final int d;
-    public final int e;
-    public final int f;
+/* compiled from: r8-map-id-a1fbd2bd6d1f506293aad2a8b3024b9d8b92e90e827b38a0958e3a1a37fff2c9 */
+/* loaded from: classes.dex */
+public final class ysb extends tpc implements TextureView.SurfaceTextureListener {
+    public zsb M;
+    public final Object N;
+    public boolean O;
+    public boolean P;
+    public int Q;
+    public int R;
+    public int S;
 
-    ysb(int i, int i2, int i3, int i4, int i5, int i6) {
-        this.a = i;
-        this.b = i2;
-        this.c = i3;
-        this.d = i4;
-        this.e = i5;
-        this.f = i6;
+    public ysb(String str) {
+        super(str);
+        this.N = new Object();
+    }
+
+    @Override // tpc
+    public final void g(float f) {
+        synchronized (this.N) {
+            this.O = f == 0.0f;
+        }
+        super.g(f);
+    }
+
+    @Override // tpc, org.webrtc.VideoSink
+    public final void onFrame(VideoFrame videoFrame) {
+        synchronized (this.N) {
+            if (!this.O) {
+                if (this.Q != videoFrame.getRotatedWidth() || this.R != videoFrame.getRotatedHeight() || this.S != videoFrame.getRotation()) {
+                    Logging.d("TextureEglRenderer", this.b + ": " + ("Reporting frame resolution changed to " + videoFrame.getBuffer().getWidth() + "x" + videoFrame.getBuffer().getHeight() + " with rotation " + videoFrame.getRotation()));
+                    zsb zsbVar = this.M;
+                    if (zsbVar != null) {
+                        zsbVar.onFrameResolutionChanged(videoFrame.getBuffer().getWidth(), videoFrame.getBuffer().getHeight(), videoFrame.getRotation());
+                    }
+                    this.Q = videoFrame.getRotatedWidth();
+                    this.R = videoFrame.getRotatedHeight();
+                    this.S = videoFrame.getRotation();
+                }
+            }
+        }
+        super.onFrame(videoFrame);
+    }
+
+    @Override // android.view.TextureView.SurfaceTextureListener
+    public final void onSurfaceTextureAvailable(SurfaceTexture surfaceTexture, int i, int i2) {
+        ThreadUtils.checkIsOnMainThread();
+        a(surfaceTexture, false);
+    }
+
+    @Override // android.view.TextureView.SurfaceTextureListener
+    public final boolean onSurfaceTextureDestroyed(SurfaceTexture surfaceTexture) {
+        ThreadUtils.checkIsOnMainThread();
+        CountDownLatch countDownLatch = new CountDownLatch(1);
+        f(new np3(countDownLatch, (byte) 1), false);
+        ThreadUtils.awaitUninterruptibly(countDownLatch);
+        return true;
+    }
+
+    @Override // android.view.TextureView.SurfaceTextureListener
+    public final void onSurfaceTextureSizeChanged(SurfaceTexture surfaceTexture, int i, int i2) {
+        ThreadUtils.checkIsOnMainThread();
+        Logging.d("TextureEglRenderer", this.b + ": " + ("surfaceChanged: size: " + i + "x" + i2));
+    }
+
+    @Override // android.view.TextureView.SurfaceTextureListener
+    public final void onSurfaceTextureUpdated(SurfaceTexture surfaceTexture) {
     }
 }

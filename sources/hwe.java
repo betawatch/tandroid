@@ -1,36 +1,18 @@
 // default package
 
-/* compiled from: r8-map-id-f62e236920763c998eb624a0ee24bec0d616b5d14d253ce5ce80e1d3a8d76c43 */
+/* compiled from: r8-map-id-a1fbd2bd6d1f506293aad2a8b3024b9d8b92e90e827b38a0958e3a1a37fff2c9 */
 /* loaded from: classes.dex */
-public final class hwe extends mce {
-    private static final hwe zzb;
-    private int zzd;
-    private boolean zze;
-    private boolean zzf;
+public final class hwe implements xv7 {
+    public static final hwe a = new hwe();
 
     static {
-        hwe hweVar = new hwe();
-        zzb = hweVar;
-        mce.k(hwe.class, hweVar);
+        utb.y(utb.p(qtd.class, new lrd(1)));
     }
 
-    @Override // mce
-    public final Object d(int i) {
-        int i2 = i - 1;
-        if (i2 == 0) {
-            return (byte) 1;
-        }
-        if (i2 == 2) {
-            return new ele(zzb, "\u0004\u0002\u0000\u0001\u0001\u0002\u0002\u0000\u0000\u0000\u0001ဇ\u0000\u0002ဇ\u0001", new Object[]{"zzd", "zze", "zzf"});
-        }
-        if (i2 == 3) {
-            return new hwe();
-        }
-        if (i2 == 4) {
-            return new nzd(zzb);
-        }
-        if (i2 == 5) {
-            return zzb;
+    @Override // o54
+    public final /* synthetic */ void a(Object obj, Object obj2) {
+        if (obj != null) {
+            throw new ClassCastException();
         }
         throw null;
     }

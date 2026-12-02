@@ -1,47 +1,35 @@
 // default package
 
-/* compiled from: r8-map-id-f62e236920763c998eb624a0ee24bec0d616b5d14d253ce5ce80e1d3a8d76c43 */
-/* loaded from: classes.dex */
-public final class ju7 implements i06 {
-    public final i06 a;
-    public final nda b;
+import java.util.function.ToDoubleFunction;
+import org.telegram.tgnet.TLRPC;
+import org.telegram.tgnet.tl.TL_stars;
 
-    public ju7(i06 i06Var) {
-        i06Var.getClass();
-        this.a = i06Var;
-        this.b = new nda(i06Var.d());
+/* compiled from: r8-map-id-a1fbd2bd6d1f506293aad2a8b3024b9d8b92e90e827b38a0958e3a1a37fff2c9 */
+/* loaded from: classes2.dex */
+public final /* synthetic */ class ju7 implements ToDoubleFunction {
+    public final /* synthetic */ byte a;
+
+    public /* synthetic */ ju7(byte b) {
+        this.a = b;
     }
 
-    @Override // i06
-    public final void b(m30 m30Var, Object obj) {
-        if (obj != null) {
-            m30Var.j(this.a, obj);
-        } else {
-            m30Var.g();
+    @Override // java.util.function.ToDoubleFunction
+    public final double applyAsDouble(Object obj) {
+        switch (this.a) {
+            case 0:
+                return ((TLRPC.TL_topPeer) obj).rating;
+            case 1:
+                return ((TLRPC.TL_topPeer) obj).rating;
+            case 2:
+                return ((TLRPC.TL_topPeer) obj).rating;
+            case 3:
+                return ywa.U0((TL_stars.starGiftAttributeBackdrop) obj);
+            case 4:
+                return ywa.U0((TL_stars.starGiftAttributePattern) obj);
+            case 5:
+                return ywa.U0((TL_stars.starGiftAttributeModel) obj);
+            default:
+                return ((dmc) obj).a;
         }
-    }
-
-    @Override // i06
-    public final Object c(qqf qqfVar) {
-        if (qqfVar.i()) {
-            return qqfVar.l(this.a);
-        }
-        return null;
-    }
-
-    @Override // i06
-    public final mda d() {
-        return this.b;
-    }
-
-    public final boolean equals(Object obj) {
-        if (this == obj) {
-            return true;
-        }
-        return obj != null && ju7.class == obj.getClass() && uu5.a(this.a, ((ju7) obj).a);
-    }
-
-    public final int hashCode() {
-        return this.a.hashCode();
     }
 }

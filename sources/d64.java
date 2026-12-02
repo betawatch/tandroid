@@ -1,29 +1,23 @@
 // default package
 
-import j$.util.concurrent.ConcurrentHashMap;
-import java.util.ArrayDeque;
-import java.util.HashMap;
-import java.util.concurrent.Executor;
+import java.util.regex.Pattern;
 
-/* compiled from: r8-map-id-f62e236920763c998eb624a0ee24bec0d616b5d14d253ce5ce80e1d3a8d76c43 */
+/* compiled from: r8-map-id-a1fbd2bd6d1f506293aad2a8b3024b9d8b92e90e827b38a0958e3a1a37fff2c9 */
 /* loaded from: classes.dex */
-public final class d64 implements jjb, w29 {
-    public final HashMap a = new HashMap();
-    public ArrayDeque b = new ArrayDeque();
-    public final Executor c;
+public final class d64 extends qt5 {
+    public static final Pattern e = Pattern.compile("^&(?:#x[a-f0-9]{1,6}|#[0-9]{1,7}|[a-z][a-z0-9]{1,31});", 2);
 
-    public d64(Executor executor) {
-        this.c = executor;
+    @Override // qt5
+    public final ym6 b() {
+        String a = a(e);
+        if (a != null) {
+            return e(yl5.a(a));
+        }
+        return null;
     }
 
-    public final void a(kk4 kk4Var) {
-        Executor executor = this.c;
-        synchronized (this) {
-            executor.getClass();
-            if (!this.a.containsKey(x73.class)) {
-                this.a.put(x73.class, new ConcurrentHashMap());
-            }
-            ((ConcurrentHashMap) this.a.get(x73.class)).put(kk4Var, executor);
-        }
+    @Override // qt5
+    public final char c() {
+        return '&';
     }
 }

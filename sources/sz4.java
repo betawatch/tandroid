@@ -1,42 +1,75 @@
 // default package
 
-/* compiled from: r8-map-id-f62e236920763c998eb624a0ee24bec0d616b5d14d253ce5ce80e1d3a8d76c43 */
-/* loaded from: classes2.dex */
-public final /* synthetic */ class sz4 implements Runnable {
-    public final /* synthetic */ byte a;
-    public final /* synthetic */ m05 b;
-    public final /* synthetic */ vhc c;
+import android.content.Context;
+import android.graphics.Canvas;
+import android.text.TextPaint;
+import android.view.View;
+import org.telegram.tgnet.TLObject;
 
-    public /* synthetic */ sz4(m05 m05Var, vhc vhcVar, byte b) {
-        this.a = b;
-        this.b = m05Var;
-        this.c = vhcVar;
+/* compiled from: r8-map-id-a1fbd2bd6d1f506293aad2a8b3024b9d8b92e90e827b38a0958e3a1a37fff2c9 */
+/* loaded from: classes2.dex */
+public final class sz4 extends View {
+    public final rz4 a;
+
+    public sz4(Context context) {
+        super(context);
+        rz4 rz4Var = new rz4();
+        this.a = rz4Var;
+        rz4Var.r = this;
+        rz4Var.d.p0(this);
     }
 
-    @Override // java.lang.Runnable
-    public final void run() {
-        byte b = this.a;
-        vhc vhcVar = this.c;
-        m05 m05Var = this.b;
-        switch (b) {
-            case 0:
-                if (vhcVar != null) {
-                    vhcVar.a(Boolean.FALSE);
-                }
-                m05Var.dismiss();
-                break;
-            case 1:
-                if (vhcVar != null) {
-                    vhcVar.a(Boolean.FALSE);
-                }
-                m05Var.dismiss();
-                break;
-            default:
-                if (vhcVar != null) {
-                    vhcVar.a(Boolean.FALSE);
-                }
-                m05Var.dismiss();
-                break;
-        }
+    public rz4 getDrawable() {
+        return this.a;
+    }
+
+    public TextPaint getTextPaint() {
+        return this.a.c;
+    }
+
+    @Override // android.view.View
+    public final void onAttachedToWindow() {
+        super.onAttachedToWindow();
+        this.a.d.I();
+    }
+
+    @Override // android.view.View
+    public final void onDetachedFromWindow() {
+        super.onDetachedFromWindow();
+        rz4 rz4Var = this.a;
+        rz4Var.d.K();
+        om.release((View) null, rz4Var.q);
+        rz4Var.q = null;
+    }
+
+    @Override // android.view.View
+    public final void onDraw(Canvas canvas) {
+        int paddingLeft = getPaddingLeft();
+        int paddingTop = getPaddingTop();
+        int width = getWidth() - getPaddingRight();
+        int height = getHeight() - getPaddingBottom();
+        rz4 rz4Var = this.a;
+        rz4Var.setBounds(paddingLeft, paddingTop, width, height);
+        rz4Var.draw(canvas);
+    }
+
+    @Override // android.view.View
+    public final void onMeasure(int i, int i2) {
+        int size = (View.MeasureSpec.getSize(i) - getPaddingLeft()) - getPaddingRight();
+        rz4 rz4Var = this.a;
+        rz4Var.b(size);
+        setMeasuredDimension(getPaddingRight() + getPaddingLeft() + rz4Var.t, getPaddingBottom() + getPaddingTop() + rz4Var.u);
+    }
+
+    public void setMessage(CharSequence charSequence) {
+        rz4 rz4Var = this.a;
+        rz4Var.m = charSequence;
+        rz4Var.s = -1;
+        requestLayout();
+    }
+
+    public void setUser(TLObject tLObject) {
+        this.a.c(tLObject);
+        invalidate();
     }
 }

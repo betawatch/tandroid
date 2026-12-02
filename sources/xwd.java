@@ -1,59 +1,43 @@
 // default package
 
-import java.util.concurrent.Executor;
-import java.util.concurrent.TimeUnit;
-import java.util.logging.Level;
-
-/* compiled from: r8-map-id-f62e236920763c998eb624a0ee24bec0d616b5d14d253ce5ce80e1d3a8d76c43 */
+/* compiled from: r8-map-id-a1fbd2bd6d1f506293aad2a8b3024b9d8b92e90e827b38a0958e3a1a37fff2c9 */
 /* loaded from: classes.dex */
-public final class xwd implements ixd {
-    public static final l56 b = new l56(xwd.class, (byte) 3);
-    public final Object a;
-
-    public xwd(Object obj) {
-        this.a = obj;
-    }
-
-    @Override // ixd
-    public final void c(Runnable runnable, Executor executor) {
-        if (executor == null) {
-            u5d.j("Executor was null.");
-            return;
-        }
-        try {
-            executor.execute(runnable);
-        } catch (Exception e) {
-            b.c().logp(Level.SEVERE, "com.google.common.util.concurrent.ImmediateFuture", "addListener", nf4.r("RuntimeException while executing runnable ", runnable.toString(), " with executor ", String.valueOf(executor)), (Throwable) e);
+public abstract class xwd {
+    public boolean a(b4 b4Var, w3 w3Var, w3 w3Var2) {
+        synchronized (b4Var) {
+            if (b4Var.b != w3Var) {
+                return false;
+            }
+            b4Var.b = w3Var2;
+            return true;
         }
     }
 
-    @Override // java.util.concurrent.Future
-    public final boolean cancel(boolean z) {
-        return false;
+    public boolean b(b4 b4Var, Object obj, Object obj2) {
+        synchronized (b4Var) {
+            if (b4Var.a != obj) {
+                return false;
+            }
+            b4Var.a = obj2;
+            return true;
+        }
     }
 
-    @Override // java.util.concurrent.Future
-    public final Object get(long j, TimeUnit timeUnit) {
-        timeUnit.getClass();
-        return this.a;
+    public boolean c(b4 b4Var, a4 a4Var, a4 a4Var2) {
+        synchronized (b4Var) {
+            if (b4Var.c != a4Var) {
+                return false;
+            }
+            b4Var.c = a4Var2;
+            return true;
+        }
     }
 
-    @Override // java.util.concurrent.Future
-    public final boolean isCancelled() {
-        return false;
+    public void d(a4 a4Var, a4 a4Var2) {
+        a4Var.b = a4Var2;
     }
 
-    @Override // java.util.concurrent.Future
-    public final boolean isDone() {
-        return true;
-    }
-
-    public final String toString() {
-        return super.toString() + "[status=SUCCESS, result=[" + this.a.toString() + "]]";
-    }
-
-    @Override // java.util.concurrent.Future
-    public final Object get() {
-        return this.a;
+    public void e(a4 a4Var, Thread thread) {
+        a4Var.a = thread;
     }
 }

@@ -1,334 +1,579 @@
 // default package
 
-import android.animation.Animator;
-import android.animation.AnimatorSet;
-import android.animation.ValueAnimator;
-import android.app.Activity;
-import android.graphics.Canvas;
-import android.graphics.Color;
-import android.graphics.Paint;
-import android.graphics.Path;
-import android.graphics.drawable.ShapeDrawable;
-import android.text.Layout;
-import android.text.StaticLayout;
-import android.text.TextPaint;
-import android.view.View;
-import android.view.animation.DecelerateInterpolator;
-import android.view.animation.OvershootInterpolator;
-import java.util.regex.Matcher;
-import java.util.regex.Pattern;
+import android.os.Handler;
+import android.os.Looper;
+import android.os.Message;
+import j$.util.Objects;
+import java.io.IOException;
 
-/* compiled from: r8-map-id-f62e236920763c998eb624a0ee24bec0d616b5d14d253ce5ce80e1d3a8d76c43 */
-/* loaded from: classes2.dex */
-public abstract class urb extends View {
-    public int E;
-    public boolean F;
-    public float G;
-    public Animator H;
-    public final pbb I;
-    public boolean J;
-    Path K;
-    public StaticLayout a;
-    public final TextPaint b;
-    public final Paint c;
-    public final int d;
-    public final OvershootInterpolator e;
-    public float f;
-    public int h;
-    public int n;
-    public int r;
-    public float s;
-    public float w;
-    public int x;
-    public int y;
+/* compiled from: r8-map-id-a1fbd2bd6d1f506293aad2a8b3024b9d8b92e90e827b38a0958e3a1a37fff2c9 */
+/* loaded from: classes.dex */
+public final class urb extends sh0 implements Handler.Callback {
+    public final raf K;
+    public final rb3 L;
+    public n63 M;
+    public final yt8 N;
+    public boolean O;
+    public byte P;
+    public fkb Q;
+    public kkb R;
+    public lkb S;
+    public lkb T;
+    public int U;
+    public final Handler V;
+    public final o84 W;
+    public final em4 X;
+    public boolean Y;
+    public boolean Z;
+    public dr4 a0;
+    public long b0;
+    public long c0;
 
-    public urb(Activity activity, atb atbVar) {
-        super(activity);
-        TextPaint textPaint = new TextPaint(1);
-        this.b = textPaint;
-        Paint paint = new Paint(1);
-        this.c = paint;
-        this.d = gl.M(24.0f);
-        this.e = new OvershootInterpolator();
-        this.I = new pbb(this, (byte) 24);
-        this.K = new Path();
-        int v0 = etb.v0(etb.yj, atbVar);
-        int alpha = Color.alpha(v0);
-        textPaint.setTextSize(gl.M(15.0f));
-        textPaint.setColor(v0);
-        paint.setColor(v0);
-        paint.setAlpha((int) (alpha * 0.14d));
-        int M = gl.M(6.0f);
-        int i = etb.wj;
-        ShapeDrawable b0 = etb.b0(M, etb.v0(i, atbVar));
-        ytb M2 = cub.M(i);
-        setBackground(b0);
-        cub.j(this, b0, M2, null, atbVar);
+    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
+    public urb(o84 o84Var, Looper looper) {
+        super(3);
+        Handler handler;
+        yt8 yt8Var = hkb.A;
+        byte b = 3;
+        this.W = o84Var;
+        if (looper == null) {
+            handler = null;
+        } else {
+            String str = hic.a;
+            handler = new Handler(looper, this);
+        }
+        this.V = handler;
+        this.N = yt8Var;
+        this.K = new raf((byte) 16);
+        this.L = new rb3(1, 0);
+        this.X = new em4(b, false);
+        this.c0 = -9223372036854775807L;
+        this.b0 = -9223372036854775807L;
     }
 
-    public static void b(Path path, float f, float f2, float f3, float f4, float f5, float f6, boolean z, boolean z2) {
-        path.reset();
-        if (f5 < 0.0f) {
-            f5 = 0.0f;
+    /* JADX WARN: Code restructure failed: missing block: B:159:0x0282, code lost:
+    
+        if (r7 == (-3)) goto L127;
+     */
+    /* JADX WARN: Code restructure failed: missing block: B:22:0x005f, code lost:
+    
+        if (r23 < (r0.e - 1000000)) goto L36;
+     */
+    /* JADX WARN: Code restructure failed: missing block: B:24:0x007b, code lost:
+    
+        if (A(r11, r0, 0) != (-4)) goto L36;
+     */
+    /* JADX WARN: Code restructure failed: missing block: B:26:0x0081, code lost:
+    
+        if (r0.isEndOfStream() == false) goto L35;
+     */
+    /* JADX WARN: Code restructure failed: missing block: B:27:0x0083, code lost:
+    
+        r22.Y = true;
+     */
+    /* JADX WARN: Code restructure failed: missing block: B:28:0x0086, code lost:
+    
+        r0.e();
+        r5 = r0.c;
+        r5.getClass();
+        r11 = r0.e;
+        r6 = r5.array();
+        r8 = r5.arrayOffset();
+        r5 = r5.limit();
+        r22.K.getClass();
+        r10 = android.os.Parcel.obtain();
+        r10.unmarshall(r6, r8, r5);
+        r10.setDataPosition(0);
+        r5 = r10.readBundle(android.os.Bundle.class.getClassLoader());
+        r10.recycle();
+        r6 = r5.getParcelableArrayList("c");
+        r6.getClass();
+        r10 = new o63(r11, r5.getLong("d"), c41.b(new n41((byte) 1), r6));
+        r0.clear();
+        r9 = r22.M.b(r10, r23);
+     */
+    /* JADX WARN: Code restructure failed: missing block: B:32:0x0075, code lost:
+    
+        if (r13 >= (r5 - 1000000)) goto L30;
+     */
+    /* JADX WARN: Code restructure failed: missing block: B:33:0x0063, code lost:
+    
+        if (r8 == (-3)) goto L26;
+     */
+    @Override // sh0
+    /*
+        Code decompiled incorrectly, please refer to instructions dump.
+    */
+    public final void B(long j, long j2) {
+        boolean z;
+        boolean z2;
+        long j3;
+        rb3 rb3Var;
+        int A;
+        if (this.E) {
+            long j4 = this.c0;
+            if (j4 != -9223372036854775807L && j >= j4) {
+                Q();
+                this.Z = true;
+            }
         }
-        if (f6 < 0.0f) {
-            f6 = 0.0f;
+        if (this.Z) {
+            return;
         }
-        float f7 = f3 - f;
-        float f8 = f4 - f2;
-        float f9 = f7 / 2.0f;
-        if (f5 > f9) {
-            f5 = f9;
+        dr4 dr4Var = this.a0;
+        dr4Var.getClass();
+        boolean equals = Objects.equals(dr4Var.t, "application/x-media3-cues");
+        Handler handler = this.V;
+        int i = 5;
+        boolean z3 = false;
+        em4 em4Var = this.X;
+        if (equals) {
+            this.M.getClass();
+            if (!this.Y && ((A = A(em4Var, (rb3Var = this.L), 5)) != -3 || rb3Var.isEndOfStream())) {
+                if (A == -4) {
+                    if (!rb3Var.isEndOfStream()) {
+                    }
+                    long j5 = this.I;
+                    long j6 = j - this.w;
+                    if (j5 != -9223372036854775807L) {
+                    }
+                }
+            }
+            long a = this.M.a(this.b0);
+            if (a == Long.MIN_VALUE && this.Y && !z3) {
+                this.Z = true;
+            }
+            if (a != Long.MIN_VALUE && a <= j) {
+                z3 = true;
+            }
+            if (z3) {
+                js5 c = this.M.c(j);
+                long d = this.M.d(j);
+                m63 m63Var = new m63(N(d), c);
+                if (handler != null) {
+                    handler.obtainMessage(1, m63Var).sendToTarget();
+                } else {
+                    P(m63Var);
+                }
+                this.M.e(d);
+            }
+            this.b0 = j;
+            return;
         }
-        float f10 = f8 / 2.0f;
-        if (f6 > f10) {
-            f6 = f10;
+        K();
+        this.b0 = j;
+        if (this.T == null) {
+            fkb fkbVar = this.Q;
+            fkbVar.getClass();
+            fkbVar.b(j);
+            try {
+                fkb fkbVar2 = this.Q;
+                fkbVar2.getClass();
+                this.T = (lkb) fkbVar2.c();
+            } catch (gkb e) {
+                bmd.d("TextRenderer", "Subtitle decoding failed. streamFormat=" + this.a0, e);
+                L();
+                Q();
+                fkb fkbVar3 = this.Q;
+                fkbVar3.getClass();
+                fkbVar3.release();
+                this.Q = null;
+                this.P = (byte) 0;
+                O();
+                return;
+            }
         }
-        float f11 = f7 - (f5 * 2.0f);
-        float f12 = f8 - (2.0f * f6);
-        path.moveTo(f3, f2 + f6);
-        float f13 = -f6;
-        if (z2) {
-            path.rQuadTo(0.0f, f13, -f5, f13);
-        } else {
-            path.rLineTo(0.0f, f13);
-            path.rLineTo(-f5, 0.0f);
+        if (this.n == 2) {
+            if (this.S != null) {
+                long M = M();
+                z = false;
+                while (M <= j) {
+                    this.U++;
+                    M = M();
+                    z = true;
+                }
+            } else {
+                z = false;
+            }
+            lkb lkbVar = this.T;
+            if (lkbVar != null) {
+                if (lkbVar.isEndOfStream()) {
+                    if (!z && M() == Long.MAX_VALUE) {
+                        if (this.P == 2) {
+                            Q();
+                            fkb fkbVar4 = this.Q;
+                            fkbVar4.getClass();
+                            fkbVar4.release();
+                            this.Q = null;
+                            this.P = (byte) 0;
+                            O();
+                        } else {
+                            Q();
+                            this.Z = true;
+                        }
+                    }
+                } else if (lkbVar.timeUs <= j) {
+                    lkb lkbVar2 = this.S;
+                    if (lkbVar2 != null) {
+                        lkbVar2.release();
+                    }
+                    this.U = lkbVar.a(j);
+                    this.S = lkbVar;
+                    this.T = null;
+                    z = true;
+                }
+            }
+            if (z) {
+                this.S.getClass();
+                int a2 = this.S.a(j);
+                if (a2 == 0 || this.S.g() == 0) {
+                    j3 = this.S.timeUs;
+                } else {
+                    lkb lkbVar3 = this.S;
+                    j3 = a2 == -1 ? lkbVar3.d(lkbVar3.g() - 1) : lkbVar3.d(a2 - 1);
+                }
+                m63 m63Var2 = new m63(N(j3), this.S.f(j));
+                if (handler != null) {
+                    handler.obtainMessage(1, m63Var2).sendToTarget();
+                } else {
+                    P(m63Var2);
+                }
+            }
+            if (this.P != 2) {
+                while (!this.Y) {
+                    try {
+                        kkb kkbVar = this.R;
+                        if (kkbVar == null) {
+                            fkb fkbVar5 = this.Q;
+                            fkbVar5.getClass();
+                            kkbVar = (kkb) fkbVar5.d();
+                            if (kkbVar == null) {
+                                return;
+                            } else {
+                                this.R = kkbVar;
+                            }
+                        }
+                        if (this.P == 1) {
+                            kkbVar.setFlags(4);
+                            fkb fkbVar6 = this.Q;
+                            fkbVar6.getClass();
+                            fkbVar6.e(kkbVar);
+                            this.R = null;
+                            this.P = (byte) 2;
+                            return;
+                        }
+                        int A2 = A(em4Var, kkbVar, i);
+                        if (A2 == -3 && !kkbVar.isEndOfStream()) {
+                            return;
+                        }
+                        if (A2 == -4) {
+                            if (!kkbVar.isEndOfStream()) {
+                                if (j < kkbVar.e - 1000000) {
+                                    return;
+                                }
+                            }
+                            long j7 = this.I;
+                            long j8 = j - this.w;
+                            if (j7 == -9223372036854775807L || j8 < j7 - 1000000) {
+                                return;
+                            }
+                        }
+                        int A3 = A(em4Var, kkbVar, 0);
+                        if (A3 == -4) {
+                            if (kkbVar.isEndOfStream()) {
+                                this.Y = true;
+                                this.O = false;
+                                z2 = false;
+                            } else {
+                                dr4 dr4Var2 = (dr4) em4Var.c;
+                                if (dr4Var2 == null) {
+                                    return;
+                                }
+                                kkbVar.r = dr4Var2.y;
+                                kkbVar.e();
+                                z2 = this.O & (!kkbVar.isKeyFrame());
+                                this.O = z2;
+                            }
+                            if (!z2) {
+                                fkb fkbVar7 = this.Q;
+                                fkbVar7.getClass();
+                                fkbVar7.e(kkbVar);
+                                this.R = null;
+                            }
+                        } else if (A3 == -3) {
+                            return;
+                        }
+                        i = 5;
+                    } catch (gkb e2) {
+                        bmd.d("TextRenderer", "Subtitle decoding failed. streamFormat=" + this.a0, e2);
+                        L();
+                        Q();
+                        fkb fkbVar8 = this.Q;
+                        fkbVar8.getClass();
+                        fkbVar8.release();
+                        this.Q = null;
+                        this.P = (byte) 0;
+                        O();
+                        return;
+                    }
+                }
+            }
         }
-        path.rLineTo(-f11, 0.0f);
-        float f14 = -f5;
+    }
+
+    @Override // sh0
+    public final int G(dr4 dr4Var) {
+        boolean equals = Objects.equals(dr4Var.t, "application/x-media3-cues");
+        String str = dr4Var.t;
+        if (!equals) {
+            yt8 yt8Var = this.N;
+            yt8Var.getClass();
+            if (!((mpf) yt8Var.b).k(dr4Var) && !Objects.equals(str, "application/cea-608") && !Objects.equals(str, "application/x-mp4-cea-608") && !Objects.equals(str, "application/cea-708")) {
+                return jk7.l(str) ? ny6.a(1, 0, 0, 0) : ny6.a(0, 0, 0, 0);
+            }
+        }
+        return ny6.a(dr4Var.X == 0 ? 4 : 2, 0, 0, 0);
+    }
+
+    public final void K() {
+        boolean z = Objects.equals(this.a0.t, "application/cea-608") || Objects.equals(this.a0.t, "application/x-mp4-cea-608") || Objects.equals(this.a0.t, "application/cea-708");
+        String str = this.a0.t;
         if (z) {
-            path.rQuadTo(f14, 0.0f, f14, f6);
+            return;
+        }
+        knb.g(b6f.a("Legacy decoding is disabled, can't handle %s samples (expected %s).", str, "application/x-media3-cues"));
+    }
+
+    public final void L() {
+        hs5 hs5Var = js5.b;
+        m63 m63Var = new m63(N(this.b0), te9.e);
+        Handler handler = this.V;
+        if (handler != null) {
+            handler.obtainMessage(1, m63Var).sendToTarget();
         } else {
-            path.rLineTo(f14, 0.0f);
-            path.rLineTo(0.0f, f6);
+            P(m63Var);
         }
-        path.rLineTo(0.0f, f12);
-        path.rLineTo(0.0f, f6);
-        path.rLineTo(f5, 0.0f);
-        path.rLineTo(f11, 0.0f);
-        path.rLineTo(f5, 0.0f);
-        path.rLineTo(0.0f, -f6);
-        path.rLineTo(0.0f, -f12);
-        path.close();
     }
 
-    public final void a() {
-        Animator animator = this.H;
-        if (animator != null) {
-            animator.removeAllListeners();
-            this.H.cancel();
+    public final long M() {
+        if (this.U == -1) {
+            return Long.MAX_VALUE;
         }
-        this.F = false;
-        ValueAnimator ofFloat = ValueAnimator.ofFloat(this.G, 0.0f);
-        ofFloat.addUpdateListener(new trb(this, (byte) 0));
-        ofFloat.addListener(new reb(this, (byte) 2));
-        this.H = ofFloat;
-        ofFloat.start();
+        this.S.getClass();
+        if (this.U >= this.S.g()) {
+            return Long.MAX_VALUE;
+        }
+        return this.S.d(this.U);
     }
 
-    public final void c() {
-        pbb pbbVar = this.I;
-        gl.r(pbbVar);
-        Animator animator = this.H;
-        if (animator != null) {
-            animator.removeAllListeners();
-            this.H.cancel();
-        }
-        if (getMeasuredHeight() == 0 || getMeasuredWidth() == 0) {
-            this.J = true;
-            return;
-        }
-        this.F = true;
-        setVisibility(0);
-        this.G = 0.0f;
-        this.f = 0.0f;
-        this.x = this.h;
-        this.y = this.n;
-        this.s = 1.0f;
-        this.w = 1.0f;
-        invalidate();
-        ValueAnimator ofFloat = ValueAnimator.ofFloat(0.0f, 1.0f);
-        ofFloat.addUpdateListener(new trb(this, (byte) 1));
-        ofFloat.setDuration(210L);
-        ofFloat.setInterpolator(new DecelerateInterpolator());
-        ValueAnimator ofFloat2 = ValueAnimator.ofFloat(0.0f, 1.0f);
-        ofFloat2.addUpdateListener(new trb(this, (byte) 2));
-        ofFloat2.setStartDelay(600L);
-        ofFloat2.setDuration(250L);
-        ValueAnimator ofFloat3 = ValueAnimator.ofFloat(1.0f, 0.0f);
-        ofFloat3.setStartDelay(500L);
-        ofFloat3.addUpdateListener(new trb(this, (byte) 3));
-        q53 q53Var = q53.g;
-        ofFloat3.setInterpolator(q53Var);
-        ofFloat3.setDuration(500L);
-        ValueAnimator ofFloat4 = ValueAnimator.ofFloat(1.0f, 0.0f);
-        ofFloat4.setStartDelay(400L);
-        ofFloat4.addUpdateListener(new trb(this, (byte) 4));
-        ofFloat4.setInterpolator(q53Var);
-        ofFloat4.setDuration(900L);
-        AnimatorSet animatorSet = new AnimatorSet();
-        animatorSet.playSequentially(ofFloat, ofFloat2, ofFloat3, ofFloat4);
-        this.H = animatorSet;
-        animatorSet.start();
-        gl.e3(pbbVar, 5000L);
+    public final long N(long j) {
+        w2f.p(j != -9223372036854775807L);
+        return j - this.w;
     }
 
-    public float getPrepareProgress() {
-        return this.G;
-    }
-
-    @Override // android.view.View
-    public void onDraw(Canvas canvas) {
-        float f;
-        Canvas canvas2 = canvas;
-        if (this.a == null) {
-            return;
-        }
-        super.onDraw(canvas);
-        canvas2.save();
-        canvas2.translate(this.d, (getMeasuredHeight() - this.a.getHeight()) >> 1);
-        float f2 = this.f;
-        Paint paint = this.c;
-        if (f2 != 0.0f) {
-            StaticLayout staticLayout = this.a;
-            int i = this.x;
-            int i2 = this.y;
-            int lineForOffset = staticLayout.getLineForOffset(i);
-            int lineForOffset2 = staticLayout.getLineForOffset(i2);
-            int primaryHorizontal = (int) staticLayout.getPrimaryHorizontal(i);
-            int primaryHorizontal2 = (int) staticLayout.getPrimaryHorizontal(i2);
-            float f3 = primaryHorizontal;
-            if (lineForOffset != lineForOffset2) {
-                canvas.drawRect(f3, staticLayout.getLineTop(lineForOffset), staticLayout.getLineWidth(lineForOffset), staticLayout.getLineBottom(lineForOffset), paint);
-                canvas.drawRect(0.0f, staticLayout.getLineTop(lineForOffset2), primaryHorizontal2, staticLayout.getLineBottom(lineForOffset2), paint);
-                while (true) {
-                    lineForOffset++;
-                    if (lineForOffset >= lineForOffset2) {
+    /* JADX WARN: Can't fix incorrect switch cases order, some code will duplicate */
+    /* JADX WARN: Code restructure failed: missing block: B:15:0x002d, code lost:
+    
+        if (r3.equals("application/cea-608") == false) goto L15;
+     */
+    /*
+        Code decompiled incorrectly, please refer to instructions dump.
+    */
+    public final void O() {
+        fkb dg3Var;
+        char c = 1;
+        this.O = true;
+        dr4 dr4Var = this.a0;
+        dr4Var.getClass();
+        mpf mpfVar = (mpf) this.N.b;
+        String str = dr4Var.t;
+        int i = dr4Var.T;
+        if (str != null) {
+            switch (str.hashCode()) {
+                case 930165504:
+                    if (str.equals("application/x-mp4-cea-608")) {
+                        c = 0;
                         break;
-                    } else {
-                        canvas.drawRect(0.0f, staticLayout.getLineTop(lineForOffset), staticLayout.getLineWidth(lineForOffset), staticLayout.getLineBottom(lineForOffset), paint);
                     }
-                }
-            } else {
-                canvas2.drawRect(f3, staticLayout.getLineTop(lineForOffset), primaryHorizontal2, staticLayout.getLineBottom(lineForOffset), paint);
+                    c = 65535;
+                    break;
+                case 1566015601:
+                    break;
+                case 1566016562:
+                    if (str.equals("application/cea-708")) {
+                        c = 2;
+                        break;
+                    }
+                    c = 65535;
+                    break;
+                default:
+                    c = 65535;
+                    break;
             }
-            canvas2 = canvas;
+            switch (c) {
+                case 0:
+                case 1:
+                    dg3Var = new we1(str, i);
+                    break;
+                case 2:
+                    dg3Var = new af1(i, dr4Var.w);
+                    break;
+            }
+            this.Q = dg3Var;
+            dg3Var.a(this.x);
         }
-        this.a.draw(canvas2);
-        int M = gl.M(14.0f);
-        int lineForOffset3 = this.a.getLineForOffset(this.y);
-        this.a.getPrimaryHorizontal(this.y);
-        int lineBottom = this.a.getLineBottom(lineForOffset3);
-        int i3 = this.y;
-        int i4 = this.r;
-        if (i3 == i4) {
-            b(this.K, this.a.getPrimaryHorizontal(i4), this.a.getLineTop(lineForOffset3), gl.O(4.0f) + this.a.getPrimaryHorizontal(this.r), this.a.getLineBottom(lineForOffset3), gl.O(4.0f), gl.O(4.0f), false, true);
-            canvas2.drawPath(this.K, paint);
+        if (!mpfVar.k(dr4Var)) {
+            of6.i(z00.i("Attempted to create decoder for unsupported MIME type: ", str));
+            return;
         }
-        float interpolation = this.e.getInterpolation(this.f);
-        int primaryHorizontal3 = (int) (((this.a.getPrimaryHorizontal(this.n) - this.a.getPrimaryHorizontal(this.r)) * this.w) + nf4.A(1.0f, this.w, gl.O(4.0f), this.a.getPrimaryHorizontal(this.r)));
-        canvas2.save();
-        canvas2.translate(primaryHorizontal3, lineBottom);
-        float f4 = M;
-        float f5 = f4 / 2.0f;
-        canvas2.scale(interpolation, interpolation, f5, f5);
-        this.K.reset();
-        Path path = this.K;
-        Path.Direction direction = Path.Direction.CCW;
-        path.addCircle(f5, f5, f5, direction);
-        this.K.addRect(0.0f, 0.0f, f5, f5, direction);
-        Path path2 = this.K;
-        TextPaint textPaint = this.b;
-        canvas2.drawPath(path2, textPaint);
-        canvas2.restore();
-        int lineForOffset4 = this.a.getLineForOffset(this.x);
-        this.a.getPrimaryHorizontal(this.x);
-        int lineBottom2 = this.a.getLineBottom(lineForOffset4);
-        if (this.x == 0) {
-            f = 4.0f;
-            b(this.K, -gl.M(4.0f), this.a.getLineTop(lineForOffset4), 0.0f, this.a.getLineBottom(lineForOffset4), gl.M(4.0f), gl.M(4.0f), true, false);
-            canvas2.drawPath(this.K, paint);
-        } else {
-            f = 4.0f;
-        }
-        canvas2.save();
-        float primaryHorizontal4 = this.a.getPrimaryHorizontal(0);
-        canvas2.translate(((int) (((this.a.getPrimaryHorizontal(this.h) - this.a.getPrimaryHorizontal(0)) * this.s) + rw6.B(1.0f, this.s, gl.M(f), primaryHorizontal4))) - M, lineBottom2);
-        canvas2.scale(interpolation, interpolation, f5, f5);
-        this.K.reset();
-        this.K.addCircle(f5, f5, f5, direction);
-        this.K.addRect(f5, 0.0f, f4, f5, direction);
-        canvas2.drawPath(this.K, textPaint);
-        canvas2.restore();
-        canvas2.restore();
+        okb w = mpfVar.w(dr4Var);
+        dg3Var = new dg3(w.getClass().getSimpleName().concat("Decoder"), w);
+        this.Q = dg3Var;
+        dg3Var.a(this.x);
     }
 
-    @Override // android.view.View
-    public void onMeasure(int i, int i2) {
-        int i3;
-        super.onMeasure(i, i2);
-        if (getMeasuredWidth() != this.E || this.a == null) {
-            Animator animator = this.H;
-            if (animator != null) {
-                animator.removeAllListeners();
-                this.H.cancel();
-            }
-            String M0 = ue6.M0(2131743832, null);
-            Matcher matcher = Pattern.compile("\\*\\*.*\\*\\*").matcher(M0);
-            String group = matcher.matches() ? matcher.group() : null;
-            String replace = M0.replace("**", "");
-            this.a = new StaticLayout(replace, this.b, getMeasuredWidth() - (this.d << 1), Layout.Alignment.ALIGN_NORMAL, 1.0f, 0.0f, false);
-            this.h = 0;
-            this.n = 0;
-            if (group != null) {
-                i3 = replace.indexOf(group);
-                this.h = i3;
+    public final void P(m63 m63Var) {
+        te9 te9Var = m63Var.a;
+        o84 o84Var = this.W;
+        o84Var.a.m.e(27, new iw3(te9Var, (byte) 14));
+        t84 t84Var = o84Var.a;
+        t84Var.e0 = m63Var;
+        t84Var.m.e(27, new iw3(m63Var, (byte) 11));
+    }
+
+    public final void Q() {
+        this.R = null;
+        this.U = -1;
+        lkb lkbVar = this.S;
+        if (lkbVar != null) {
+            lkbVar.release();
+            this.S = null;
+        }
+        lkb lkbVar2 = this.T;
+        if (lkbVar2 != null) {
+            lkbVar2.release();
+            this.T = null;
+        }
+    }
+
+    @Override // android.os.Handler.Callback
+    public final boolean handleMessage(Message message) {
+        if (message.what == 1) {
+            P((m63) message.obj);
+            return true;
+        }
+        knb.c();
+        return false;
+    }
+
+    @Override // sh0
+    public final String l() {
+        return "TextRenderer";
+    }
+
+    @Override // sh0
+    public final boolean n() {
+        return this.Z;
+    }
+
+    @Override // sh0
+    public final boolean o() {
+        dr4 dr4Var = this.a0;
+        if (dr4Var != null) {
+            if (Objects.equals(dr4Var.t, "application/x-media3-cues")) {
+                n63 n63Var = this.M;
+                n63Var.getClass();
+                if (n63Var.a(this.b0) == Long.MIN_VALUE) {
+                    try {
+                        ky9 ky9Var = this.r;
+                        ky9Var.getClass();
+                        ky9Var.g();
+                        return true;
+                    } catch (IOException unused) {
+                        return false;
+                    }
+                }
             } else {
-                i3 = 0;
-            }
-            if (i3 > 0) {
-                this.n = group.length() + i3;
-            } else {
-                int i4 = 0;
-                for (int i5 = 0; i5 < replace.length(); i5++) {
-                    if (replace.charAt(i5) == ' ') {
-                        i4++;
-                        if (i4 == 2) {
-                            this.h = i5 + 1;
-                        }
-                        if (i4 == 3) {
-                            this.n = i5 - 1;
+                if (this.Z) {
+                    return false;
+                }
+                if (this.Y) {
+                    lkb lkbVar = this.S;
+                    long j = this.b0;
+                    if (lkbVar == null || lkbVar.g() <= 0 || lkbVar.d(lkbVar.g() - 1) <= j) {
+                        lkb lkbVar2 = this.T;
+                        long j2 = this.b0;
+                        if ((lkbVar2 == null || lkbVar2.g() <= 0 || lkbVar2.d(lkbVar2.g() - 1) <= j2) && this.R != null) {
+                            return false;
                         }
                     }
                 }
             }
-            int i6 = this.n;
-            if (i6 == 0) {
-                i6 = replace.length();
-                this.n = i6;
-            }
-            StaticLayout staticLayout = this.a;
-            int offsetForHorizontal = staticLayout.getOffsetForHorizontal(staticLayout.getLineForOffset(i6), this.a.getWidth() - 1);
-            this.r = offsetForHorizontal;
-            this.x = this.h;
-            this.y = this.n;
-            if (this.F) {
-                this.G = 1.0f;
-                this.f = 1.0f;
-                this.x = 0;
-                this.y = offsetForHorizontal;
-                this.s = 0.0f;
-                this.w = 0.0f;
-            } else if (this.J) {
-                c();
-            }
-            this.J = false;
-            this.E = getMeasuredWidth();
         }
-        int height = this.a.getHeight() + (gl.M(8.0f) << 1);
-        if (height < gl.M(56.0f)) {
-            height = gl.M(56.0f);
+        return true;
+    }
+
+    @Override // sh0
+    public final void q() {
+        this.a0 = null;
+        this.c0 = -9223372036854775807L;
+        L();
+        this.b0 = -9223372036854775807L;
+        if (this.Q != null) {
+            Q();
+            fkb fkbVar = this.Q;
+            fkbVar.getClass();
+            fkbVar.release();
+            this.Q = null;
+            this.P = (byte) 0;
         }
-        setMeasuredDimension(getMeasuredWidth(), height);
+    }
+
+    @Override // sh0
+    public final void s(long j, boolean z, boolean z2) {
+        this.b0 = j;
+        n63 n63Var = this.M;
+        if (n63Var != null) {
+            n63Var.clear();
+        }
+        L();
+        this.Y = false;
+        this.Z = false;
+        this.c0 = -9223372036854775807L;
+        dr4 dr4Var = this.a0;
+        if (dr4Var == null || Objects.equals(dr4Var.t, "application/x-media3-cues")) {
+            return;
+        }
+        if (this.P == 0) {
+            Q();
+            fkb fkbVar = this.Q;
+            fkbVar.getClass();
+            fkbVar.flush();
+            fkbVar.a(this.x);
+            return;
+        }
+        Q();
+        fkb fkbVar2 = this.Q;
+        fkbVar2.getClass();
+        fkbVar2.release();
+        this.Q = null;
+        this.P = (byte) 0;
+        O();
+    }
+
+    @Override // sh0
+    public final void y(dr4[] dr4VarArr, long j, long j2, s37 s37Var) {
+        dr4 dr4Var = dr4VarArr[0];
+        this.a0 = dr4Var;
+        if (Objects.equals(dr4Var.t, "application/x-media3-cues")) {
+            this.M = this.a0.U == 1 ? new c77() : new fj2((byte) 3);
+            return;
+        }
+        K();
+        if (this.Q != null) {
+            this.P = (byte) 1;
+        } else {
+            O();
+        }
     }
 }

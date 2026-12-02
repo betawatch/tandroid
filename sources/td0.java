@@ -1,52 +1,47 @@
 // default package
 
-import android.app.Activity;
-import android.graphics.PorterDuff;
-import android.view.View;
-import android.widget.FrameLayout;
-import android.widget.ImageView;
-import org.telegram.messenger.beta.R;
-import org.telegram.tgnet.TLObject;
+import java.util.ArrayList;
+import java.util.concurrent.atomic.AtomicIntegerFieldUpdater;
 
-/* compiled from: r8-map-id-f62e236920763c998eb624a0ee24bec0d616b5d14d253ce5ce80e1d3a8d76c43 */
-/* loaded from: classes2.dex */
-public final class td0 extends FrameLayout {
-    public final sd0 a;
-    public boolean b;
-    public boolean c;
-    public vhc d;
+/* compiled from: r8-map-id-a1fbd2bd6d1f506293aad2a8b3024b9d8b92e90e827b38a0958e3a1a37fff2c9 */
+/* loaded from: classes.dex */
+public final class td0 extends fz5 {
+    public static final /* synthetic */ long n = qx.a.objectFieldOffset(td0.class.getDeclaredField("_disposer$volatile"));
+    private volatile /* synthetic */ Object _disposer$volatile;
+    public final vb1 e;
+    public fr3 f;
+    public final /* synthetic */ vd0 h;
 
-    public td0(Activity activity, atb atbVar) {
-        super(activity);
-        sd0 sd0Var = new sd0(this, activity);
-        this.a = sd0Var;
-        sd0Var.setHapticFeedbackEnabled(true);
-        sd0Var.setImageResource(R.drawable.smiles_tab_clear);
-        cub.s(sd0Var, etb.Jf, atbVar, PorterDuff.Mode.MULTIPLY);
-        sd0Var.setScaleType(ImageView.ScaleType.CENTER);
-        sd0Var.setContentDescription(ue6.M0(2131754916, null));
-        sd0Var.setFocusable(true);
-        sd0Var.setOnClickListener(new i10((byte) 1));
-        addView(sd0Var, vxe.e(36, 36, 17));
-        int w0 = etb.w0(null, etb.i6, false);
-        int M = gl.M(36.0f);
-        int i = etb.d6;
-        rf0 h0 = etb.h0(M, atbVar != null ? atbVar.i(i) : etb.w0(null, i, false), w0);
-        ytb M2 = cub.M(i);
-        sd0Var.setBackground(h0);
-        cub.j(sd0Var, h0, M2, null, atbVar);
-        sd0Var.setOutlineProvider(new xr9(18));
-        sd0Var.setElevation(gl.M(1.0f));
-        sd0Var.setClipToOutline(true);
-        setClickable(true);
+    public td0(vd0 vd0Var, vb1 vb1Var) {
+        this.h = vd0Var;
+        this.e = vb1Var;
     }
 
-    @Override // android.widget.FrameLayout, android.view.View
-    public final void onMeasure(int i, int i2) {
-        super.onMeasure(View.MeasureSpec.makeMeasureSpec(gl.M(42.0f), TLObject.FLAG_30), View.MeasureSpec.makeMeasureSpec(gl.M(42.0f), TLObject.FLAG_30));
-    }
-
-    public void setOnBackspace(vhc vhcVar) {
-        this.d = vhcVar;
+    @Override // fz5
+    public final void l(Throwable th) {
+        vb1 vb1Var = this.e;
+        if (th != null) {
+            iu5 E = vb1Var.E(new or2(th, false), null);
+            if (E != null) {
+                vb1Var.e(E);
+                ud0 ud0Var = (ud0) qx.a.getObjectVolatile(this, n);
+                if (ud0Var != null) {
+                    ud0Var.b();
+                    return;
+                }
+                return;
+            }
+            return;
+        }
+        AtomicIntegerFieldUpdater atomicIntegerFieldUpdater = vd0.b;
+        vd0 vd0Var = this.h;
+        if (atomicIntegerFieldUpdater.decrementAndGet(vd0Var) == 0) {
+            rf3[] rf3VarArr = vd0Var.a;
+            ArrayList arrayList = new ArrayList(rf3VarArr.length);
+            for (rf3 rf3Var : rf3VarArr) {
+                arrayList.add(rf3Var.getCompleted());
+            }
+            vb1Var.resumeWith(arrayList);
+        }
     }
 }

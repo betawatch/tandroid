@@ -1,184 +1,246 @@
 // default package
 
-import android.animation.ValueAnimator;
-import android.content.Context;
-import android.graphics.Bitmap;
-import android.graphics.Canvas;
-import android.graphics.Paint;
-import android.graphics.Path;
+import android.app.Activity;
 import android.graphics.Rect;
 import android.graphics.RectF;
-import android.view.MotionEvent;
 import android.view.View;
-import org.telegram.messenger.Utilities;
+import android.widget.FrameLayout;
+import org.telegram.messenger.beta.R;
+import org.telegram.ui.ActionBar.ActionBarPopupWindow$ActionBarPopupWindowLayout;
 
-/* compiled from: r8-map-id-f62e236920763c998eb624a0ee24bec0d616b5d14d253ce5ce80e1d3a8d76c43 */
+/* compiled from: r8-map-id-a1fbd2bd6d1f506293aad2a8b3024b9d8b92e90e827b38a0958e3a1a37fff2c9 */
 /* loaded from: classes2.dex */
-public abstract class ej8 extends View {
-    public Bitmap a;
-    public final Paint b;
-    public final Paint c;
-    public final Paint d;
-    public float e;
-    public float f;
-    private Path h;
-    public final Rect n;
-    public final RectF r;
-    public int s;
+public final class ej8 implements m67 {
+    public int E;
+    public int G;
+    public int H;
+    public Runnable I;
+    public Runnable J;
+    public jg2 K;
+    public final Activity a;
+    public final View b;
+    public final mj1 c;
+    public final kra d;
+    public final im0 e;
+    public final z25 f;
+    public final yl0 h;
+    public final lr1 n;
+    public final stb r;
+    public final ActionBarPopupWindow$ActionBarPopupWindowLayout s;
     public boolean w;
-    public su2 x;
-    public float y;
+    public boolean y;
+    public boolean x = true;
+    public int F = -1;
 
-    public ej8(Context context, Bitmap bitmap) {
-        super(context);
-        Paint paint = new Paint(1);
-        this.b = paint;
-        Paint paint2 = new Paint(1);
-        this.c = paint2;
-        Paint paint3 = new Paint(1);
-        this.d = paint3;
-        this.e = 0.5f;
-        this.f = 0.5f;
-        this.h = new Path();
-        this.n = new Rect();
-        this.r = new RectF();
-        this.a = bitmap;
-        Paint.Style style = Paint.Style.STROKE;
-        paint.setStyle(style);
-        paint.setStrokeWidth(gl.M(4.0f));
-        paint.setColor(-1);
-        paint2.setStyle(style);
-        paint2.setStrokeWidth(gl.M(1.0f));
-        paint2.setColor(-1711276033);
-        paint3.setStyle(style);
-        paint3.setStrokeWidth(gl.M(12.0f));
+    public ej8(Activity activity, View view, mj1 mj1Var, kra kraVar, im0 im0Var, z25 z25Var, yl0 yl0Var, lr1 lr1Var, stb stbVar) {
+        this.a = activity;
+        this.b = view;
+        this.c = mj1Var;
+        this.d = kraVar;
+        this.e = im0Var;
+        this.f = z25Var;
+        this.h = yl0Var;
+        this.n = lr1Var;
+        this.r = stbVar;
+        this.s = new ActionBarPopupWindow$ActionBarPopupWindowLayout(R.drawable.popup_fixed_alert2, 1, stbVar, activity);
     }
 
-    public final void a(boolean z) {
-        if (this.w) {
-            return;
-        }
-        this.w = true;
-        ValueAnimator duration = ValueAnimator.ofFloat(1.0f, 0.0f).setDuration(150L);
-        duration.setInterpolator(q53.f);
-        duration.addUpdateListener(new ws7(this, (byte) 13));
-        duration.addListener(new eh4((byte) 22, this, z));
-        duration.start();
-    }
-
-    @Override // android.view.View
-    public final void onDetachedFromWindow() {
-        super.onDetachedFromWindow();
-        ((ln2) this).E.n1.e();
-        this.a.recycle();
-        this.a = null;
-    }
-
-    @Override // android.view.View
-    public final void onDraw(Canvas canvas) {
-        super.onDraw(canvas);
-        float min = Math.min(getWidth(), getHeight()) * 0.2f;
-        float width = this.e * getWidth();
-        float height = this.f * getHeight();
-        int round = Math.round(this.e * this.a.getWidth());
-        int round2 = Math.round(this.f * this.a.getHeight());
-        int pixel = this.a.getPixel(Utilities.j(round, r5.getWidth() - 1, 0), Utilities.j(round2, this.a.getHeight() - 1, 0));
-        this.s = pixel;
-        Paint paint = this.d;
-        paint.setColor(pixel);
-        float f = this.y;
-        if (f == 0.0f || f == 1.0f) {
-            canvas.save();
-        } else {
-            RectF rectF = gl.P;
-            rectF.set(width - min, height - min, width + min, height + min);
-            canvas.saveLayerAlpha(rectF, (int) (this.y * 255.0f), 31);
-        }
-        float f2 = (this.y * 0.5f) + 0.5f;
-        canvas.scale(f2, f2, width, height);
-        this.h.rewind();
-        Path path = this.h;
-        Path.Direction direction = Path.Direction.CW;
-        path.addCircle(width, height, min, direction);
-        canvas.clipPath(this.h);
-        Rect rect = this.n;
-        rect.set(round - 4, round2 - 4, round + 4, round2 + 4);
-        RectF rectF2 = this.r;
-        rectF2.set(width - min, height - min, width + min, height + min);
-        canvas.drawBitmap(this.a, rect, rectF2, (Paint) null);
-        float strokeWidth = min - (paint.getStrokeWidth() / 2.0f);
-        canvas.drawCircle(width, height, strokeWidth, paint);
-        float strokeWidth2 = strokeWidth - (paint.getStrokeWidth() / 2.0f);
-        Paint paint2 = this.b;
-        float strokeWidth3 = strokeWidth2 - (paint2.getStrokeWidth() / 2.0f);
-        canvas.drawCircle(width, height, strokeWidth3, paint2);
-        float strokeWidth4 = strokeWidth3 - (paint2.getStrokeWidth() / 2.0f);
-        this.h.rewind();
-        this.h.addCircle(width, height, strokeWidth4, direction);
-        canvas.clipPath(this.h);
-        float f3 = (strokeWidth4 * 2.0f) / 8.0f;
-        this.h.rewind();
-        float f4 = -3.5f;
-        for (float f5 = -3.5f; f5 < 4.5f; f5 += 1.0f) {
-            float f6 = (f5 * f3) + width;
-            this.h.moveTo(f6, height - strokeWidth4);
-            this.h.lineTo(f6, height + strokeWidth4);
-        }
-        while (true) {
-            Path path2 = this.h;
-            if (f4 >= 4.5f) {
-                canvas.drawPath(path2, this.c);
-                float f7 = f3 / 2.0f;
-                rectF2.set(width - f7, height - f7, width + f7, height + f7);
-                canvas.drawRoundRect(rectF2, gl.M(1.0f), gl.M(1.0f), paint2);
-                canvas.restore();
-                return;
-            }
-            float f8 = (f4 * f3) + height;
-            path2.moveTo(width - strokeWidth4, f8);
-            this.h.lineTo(width + strokeWidth4, f8);
-            f4 += 1.0f;
-        }
-    }
-
-    @Override // android.view.View
-    public final void onSizeChanged(int i, int i2, int i3, int i4) {
-        super.onSizeChanged(i, i2, i3, i4);
-        if (i == 0 || i2 == 0 || i3 == 0 || i4 == 0 || !isLaidOut()) {
-            return;
-        }
-        this.e = (i3 * this.e) / i;
-        this.f = (i4 * this.f) / i2;
-    }
-
-    @Override // android.view.View
-    public final boolean onTouchEvent(MotionEvent motionEvent) {
-        int actionMasked = motionEvent.getActionMasked();
-        if (actionMasked == 0) {
-            this.e = motionEvent.getX() / getWidth();
-            this.f = motionEvent.getY() / getHeight();
-            invalidate();
-            getParent().requestDisallowInterceptTouchEvent(true);
-            return true;
-        }
-        if (actionMasked == 1) {
-            a(true);
-            return true;
-        }
-        if (actionMasked != 2) {
-            if (actionMasked != 3) {
-                return true;
-            }
-            a(false);
-            return true;
-        }
-        this.e = motionEvent.getX() / getWidth();
-        this.f = motionEvent.getY() / getHeight();
-        invalidate();
+    @Override // m67
+    public final boolean a() {
         return true;
     }
 
-    public void setColorListener(su2 su2Var) {
-        this.x = su2Var;
+    @Override // m67
+    public final void b(kra kraVar, r7 r7Var) {
+        boolean z = kraVar != null;
+        this.w = z;
+        this.c.v(z);
+    }
+
+    @Override // m67
+    public final boolean c(r7 r7Var, RectF rectF) {
+        this.c.z(rectF);
+        if (this.x) {
+            rectF.bottom += ol.M(6.0f);
+            return true;
+        }
+        rectF.top -= ol.M(6.0f);
+        return true;
+    }
+
+    @Override // m67
+    public final boolean d() {
+        return true;
+    }
+
+    @Override // m67
+    public final boolean e(r7 r7Var) {
+        return false;
+    }
+
+    public final void f(FrameLayout frameLayout, int i, Runnable runnable) {
+        frameLayout.setBackground(xtb.f0(xtb.p1(0.12f, xtb.v0(xtb.E8, this.r)), 2, -1));
+        frameLayout.setMinimumWidth(ol.M(220.0f));
+        frameLayout.setOnClickListener(new dj8(this, runnable, (byte) 0));
+        this.s.a(frameLayout, tye.o(-1, i));
+        this.G = ol.M(i) + this.G;
+    }
+
+    @Override // m67
+    public final boolean g() {
+        return true;
+    }
+
+    @Override // m67
+    public final int getButtonsGlassBackgroundColor() {
+        return this.n.Q1();
+    }
+
+    @Override // m67
+    public final yl0 getButtonsGlassColorProvider() {
+        return this.n;
+    }
+
+    @Override // m67
+    public final int getMenuAnchorTint() {
+        return 0;
+    }
+
+    @Override // m67
+    public final int getMenuDimAlpha() {
+        return 51;
+    }
+
+    @Override // m67
+    public final int getMenuExtraBelow() {
+        return this.E;
+    }
+
+    @Override // m67
+    public final yl0 getMenuGlassColorProvider() {
+        return this.h;
+    }
+
+    @Override // m67
+    public final View getMenuHostView() {
+        return this.c.A();
+    }
+
+    @Override // m67
+    public final int getMenuMaxHeight() {
+        return this.H;
+    }
+
+    @Override // m67
+    public final stb getMenuResourcesProvider() {
+        return this.r;
+    }
+
+    @Override // m67
+    public final int getMenuRise() {
+        return 0;
+    }
+
+    @Override // m67
+    public final View getMenuView() {
+        return this.b;
+    }
+
+    @Override // m67
+    public final kra getOpenMenuOverlay() {
+        if (this.w) {
+            return this.d;
+        }
+        return null;
+    }
+
+    @Override // m67
+    public final boolean h() {
+        return false;
+    }
+
+    @Override // m67
+    public final boolean i() {
+        return this.x;
+    }
+
+    @Override // m67
+    public final boolean j(r7 r7Var) {
+        return true;
+    }
+
+    @Override // m67
+    public final gm0 k(kra kraVar) {
+        gm0 c = this.e.c(kraVar, null, false);
+        c.q(this.h);
+        op8.r(c, ol.M(22.0f), 6.0f);
+        return c;
+    }
+
+    @Override // m67
+    public final boolean l() {
+        return false;
+    }
+
+    public final void m() {
+        kra kraVar = this.d;
+        if (kraVar.e(this)) {
+            return;
+        }
+        RectF rectF = new RectF();
+        mj1 mj1Var = this.c;
+        mj1Var.z(rectF);
+        View A = mj1Var.A();
+        int[] iArr = new int[2];
+        A.getLocationInWindow(iArr);
+        Rect rect = new Rect();
+        A.getWindowVisibleDisplayFrame(rect);
+        float M = ol.M(24.0f) + this.G;
+        int i = this.H;
+        if (i > 0) {
+            M = Math.min(M, i);
+        }
+        int i2 = this.F;
+        int i3 = rect.bottom;
+        if (i2 > 0) {
+            i3 = Math.min(i3, i2);
+        }
+        float f = iArr[1];
+        float f2 = i3 - (rectF.bottom + f);
+        float f3 = (f + rectF.top) - rect.top;
+        int i4 = 0;
+        boolean z = f2 < M && f2 <= f3;
+        this.x = z;
+        if (z && f3 < M) {
+            i4 = (int) Math.max(0.0f, Math.min(f2 - ol.M(8.0f), M - f3));
+        }
+        this.E = i4;
+        this.I = null;
+        kraVar.setOnClosed(new cj8(this, (byte) 1));
+        kraVar.f(this, null, this.s);
+    }
+
+    @Override // m67
+    public final void setMenuGlassFrostedProgress(float f) {
+        z25 z25Var = this.f;
+        if (z25Var != null) {
+            z25Var.k(f);
+        }
+        jg2 jg2Var = this.K;
+        if (jg2Var != null) {
+            ((ztc) jg2Var.b).setEditMenuProgress(f);
+        }
+        if (f > 0.9f) {
+            this.y = true;
+        }
+        if (!this.y || f >= 0.06f) {
+            return;
+        }
+        kra kraVar = this.d;
+        if (kraVar.I || !this.w) {
+            return;
+        }
+        this.y = false;
+        kraVar.post(new cj8(this, (byte) 0));
     }
 }

@@ -1,91 +1,75 @@
 // default package
 
+import android.view.View;
 import java.util.ArrayList;
-import java.util.Iterator;
-import java.util.LinkedHashMap;
-import java.util.LinkedHashSet;
-import java.util.Map;
-import java.util.Set;
+import org.telegram.tgnet.tl.TL_stories;
 
-/* compiled from: r8-map-id-f62e236920763c998eb624a0ee24bec0d616b5d14d253ce5ce80e1d3a8d76c43 */
-/* loaded from: classes.dex */
-public final class poa extends blb implements iu4 {
-    public /* synthetic */ soa a;
-    public /* synthetic */ dn7 b;
+/* compiled from: r8-map-id-a1fbd2bd6d1f506293aad2a8b3024b9d8b92e90e827b38a0958e3a1a37fff2c9 */
+/* loaded from: classes2.dex */
+public final class poa extends jpc {
+    public final /* synthetic */ roa h;
 
-    @Override // iu4
-    public final Object a(Object obj, Object obj2, Object obj3) {
-        poa poaVar = new poa(3, (dy2) obj3);
-        poaVar.a = (soa) obj;
-        poaVar.b = (dn7) obj2;
-        return poaVar.invokeSuspend(lec.a);
+    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
+    public poa(roa roaVar, xbb xbbVar, long j, int i) {
+        super(i, j, xbbVar);
+        this.h = roaVar;
     }
 
-    @Override // ag0
-    public final Object invokeSuspend(Object obj) {
-        m3f.b(obj);
-        soa soaVar = this.a;
-        dn7 dn7Var = this.b;
-        Set keySet = dn7Var.a().keySet();
-        ArrayList arrayList = new ArrayList(xm2.c(keySet, 10));
-        Iterator it = keySet.iterator();
-        while (it.hasNext()) {
-            arrayList.add(((qo8) it.next()).a);
-        }
-        Map<String, ?> all = soaVar.a.getAll();
-        all.getClass();
-        LinkedHashMap linkedHashMap = new LinkedHashMap();
-        Iterator<Map.Entry<String, ?>> it2 = all.entrySet().iterator();
+    @Override // jpc
+    public final void a(ArrayList arrayList) {
+        yla ylaVar;
+        t87 messageObject;
+        roa roaVar = this.h;
+        uoa uoaVar = roaVar.G;
+        int i = 0;
         while (true) {
-            if (!it2.hasNext()) {
+            ona[] onaVarArr = uoaVar.n0;
+            if (i >= onaVarArr.length) {
+                ylaVar = null;
                 break;
             }
-            Map.Entry<String, ?> next = it2.next();
-            String key = next.getKey();
-            LinkedHashSet linkedHashSet = soaVar.b;
-            if (linkedHashSet != null ? linkedHashSet.contains(key) : true) {
-                linkedHashMap.put(next.getKey(), next.getValue());
+            yla ylaVar2 = onaVarArr[i].h;
+            if (ylaVar2 != null && ylaVar2.getAdapter() == roaVar) {
+                ylaVar = uoaVar.n0[i].h;
+                break;
+            }
+            i++;
+        }
+        if (ylaVar != null) {
+            for (int i2 = 0; i2 < ylaVar.getChildCount(); i2++) {
+                View childAt = ylaVar.getChildAt(i2);
+                if ((childAt instanceof yoa) && (messageObject = ((yoa) childAt).getMessageObject()) != null && messageObject.w4()) {
+                    arrayList.add(Integer.valueOf(messageObject.l.id));
+                }
             }
         }
-        LinkedHashMap linkedHashMap2 = new LinkedHashMap(ao6.b(linkedHashMap.size()));
-        for (Map.Entry entry : linkedHashMap.entrySet()) {
-            Object key2 = entry.getKey();
-            Object value = entry.getValue();
-            if (value instanceof Set) {
-                value = vm2.m((Iterable) value);
+    }
+
+    @Override // jpc
+    public final boolean d(ArrayList arrayList, TL_stories.TL_stories_storyViews tL_stories_storyViews) {
+        TL_stories.StoryItem storyItem;
+        qbb qbbVar = this.h.s;
+        ArrayList<TL_stories.StoryViews> arrayList2 = tL_stories_storyViews.views;
+        qbbVar.getClass();
+        if (arrayList != null && arrayList2 != null) {
+            boolean z = false;
+            for (int i = 0; i < arrayList.size(); i++) {
+                Integer num = (Integer) arrayList.get(i);
+                num.getClass();
+                if (i >= arrayList2.size()) {
+                    break;
+                }
+                TL_stories.StoryViews storyViews = arrayList2.get(i);
+                t87 t87Var = (t87) qbbVar.j.get(num);
+                if (t87Var != null && (storyItem = t87Var.l) != null) {
+                    storyItem.views = storyViews;
+                    z = true;
+                }
             }
-            linkedHashMap2.put(key2, value);
-        }
-        LinkedHashMap linkedHashMap3 = new LinkedHashMap();
-        for (Map.Entry entry2 : linkedHashMap2.entrySet()) {
-            if (!arrayList.contains((String) entry2.getKey())) {
-                linkedHashMap3.put(entry2.getKey(), entry2.getValue());
-            }
-        }
-        dn7 dn7Var2 = new dn7(new LinkedHashMap(dn7Var.a()), false);
-        for (Map.Entry entry3 : linkedHashMap3.entrySet()) {
-            String str = (String) entry3.getKey();
-            Object value2 = entry3.getValue();
-            if (value2 instanceof Boolean) {
-                str.getClass();
-                dn7Var2.d(new qo8(str), value2);
-            } else if (value2 instanceof Float) {
-                str.getClass();
-                dn7Var2.d(new qo8(str), value2);
-            } else if (value2 instanceof Integer) {
-                str.getClass();
-                dn7Var2.d(new qo8(str), value2);
-            } else if (value2 instanceof Long) {
-                str.getClass();
-                dn7Var2.d(new qo8(str), value2);
-            } else if (value2 instanceof String) {
-                str.getClass();
-                dn7Var2.d(new qo8(str), value2);
-            } else if (value2 instanceof Set) {
-                str.getClass();
-                dn7Var2.d(new qo8(str), (Set) value2);
+            if (z) {
+                qbbVar.x();
             }
         }
-        return new dn7(new LinkedHashMap(dn7Var2.a()), true);
+        return true;
     }
 }

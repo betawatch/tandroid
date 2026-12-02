@@ -1,61 +1,105 @@
 // default package
 
-import android.content.Context;
-import android.text.SpannableStringBuilder;
-import android.text.TextUtils;
 import android.view.View;
-import org.telegram.tgnet.TLRPC;
-import org.telegram.tgnet.tl.TL_stars;
+import java.util.ArrayList;
+import java.util.HashSet;
+import org.telegram.ui.ActionBar.e;
 
-/* compiled from: r8-map-id-f62e236920763c998eb624a0ee24bec0d616b5d14d253ce5ce80e1d3a8d76c43 */
+/* compiled from: r8-map-id-a1fbd2bd6d1f506293aad2a8b3024b9d8b92e90e827b38a0958e3a1a37fff2c9 */
 /* loaded from: classes2.dex */
-public final class nh9 extends gdc {
-    public static final /* synthetic */ int b = 0;
+public final /* synthetic */ class nh9 implements qic {
+    public final /* synthetic */ byte a;
+    public final /* synthetic */ yi9 b;
 
-    static {
-        gdc.h(new nh9());
+    public /* synthetic */ nh9(yi9 yi9Var, byte b) {
+        this.a = b;
+        this.b = yi9Var;
     }
 
-    @Override // gdc
-    public final void b(View view, hdc hdcVar, boolean z, qec qecVar, vec vecVar) {
-        mh9 mh9Var;
-        oh9 oh9Var = (oh9) view;
-        TL_stars.StarGift starGift = (TL_stars.StarGift) hdcVar.H;
-        String str = (String) hdcVar.m;
-        boolean z2 = hdcVar.e;
-        w69 w69Var = oh9Var.c;
-        TLRPC.Document document = starGift.getDocument();
-        if (document != null && ((mh9Var = oh9Var.b0) == null || oh9Var.a0 != document.id)) {
-            oh9Var.a0 = document.id;
-            if (mh9Var != null) {
-                mh9Var.o(w69Var);
-            }
-            oh9Var.b0 = new mh9(3, oh9Var.W, document);
+    /* JADX WARN: Code restructure failed: missing block: B:20:0x0067, code lost:
+    
+        if (r14.a0().size() <= 1) goto L27;
+     */
+    @Override // qic
+    /*
+        Code decompiled incorrectly, please refer to instructions dump.
+    */
+    public final void a(Object obj) {
+        lfc lfcVar;
+        byte b = this.a;
+        yi9 yi9Var = this.b;
+        switch (b) {
+            case 0:
+                yi9Var.i0((Integer) obj);
+                break;
+            case 1:
+                boolean booleanValue = ((Boolean) obj).booleanValue();
+                pi9 pi9Var = yi9Var.e;
+                int i = pi9Var.f;
+                ArrayList arrayList = pi9Var.b;
+                HashSet hashSet = pi9Var.m;
+                ArrayList arrayList2 = pi9Var.i;
+                HashSet hashSet2 = pi9Var.l;
+                ArrayList arrayList3 = pi9Var.h;
+                HashSet hashSet3 = pi9Var.k;
+                ArrayList arrayList4 = pi9Var.g;
+                boolean z = false;
+                if (i <= 12 && !pi9Var.f()) {
+                    boolean z2 = pi9Var.s;
+                    boolean z3 = pi9Var.t;
+                    boolean z4 = pi9Var.u;
+                    pi9Var.j();
+                    boolean z5 = (pi9Var.g() && !pi9Var.s) || (pi9Var.h() && !pi9Var.t);
+                    pi9Var.s = z2;
+                    pi9Var.t = z3;
+                    pi9Var.u = z4;
+                    if (!z5) {
+                        if (arrayList.size() <= 1) {
+                            break;
+                        }
+                    }
+                }
+                yi9Var.n0(true, true);
+                g54 g54Var = yi9Var.h;
+                if (g54Var != null && (lfcVar = g54Var.g3) != null) {
+                    lfcVar.O(true);
+                    if (booleanValue) {
+                        yi9Var.h.z0(0);
+                    }
+                }
+                yi9Var.v0();
+                hi9 hi9Var = yi9Var.H;
+                if (hi9Var != null) {
+                    hi9Var.setSorting(pi9Var.q);
+                }
+                yi9Var.s0();
+                hi9 hi9Var2 = yi9Var.I;
+                if (hi9Var2 != null && (hi9Var2.getParent() instanceof View)) {
+                    ((View) yi9Var.I.getParent()).setVisibility(arrayList.size() > 1 ? 8 : 0);
+                }
+                if (yi9Var.I != null) {
+                    int size = arrayList4.size() - hashSet3.size();
+                    yi9Var.I.setValue((size <= 0 || size == arrayList4.size()) ? pf6.M0(2131749963, null) : pf6.H(',', "Gift2ResaleFilterModels", size));
+                }
+                if (yi9Var.M != null) {
+                    int size2 = arrayList3.size() - hashSet2.size();
+                    yi9Var.M.setValue((size2 <= 0 || size2 == arrayList3.size()) ? pf6.M0(2131749971, null) : pf6.H(',', "Gift2ResaleFilterBackdrops", size2));
+                }
+                if (yi9Var.N != null) {
+                    int size3 = arrayList2.size() - hashSet.size();
+                    yi9Var.N.setValue((size3 <= 0 || size3 == arrayList2.size()) ? pf6.M0(2131749959, null) : pf6.H(',', "Gift2ResaleFilterSymbols", size3));
+                }
+                if (yi9Var.h != null && yi9Var.b0()) {
+                    pi9Var.o(false);
+                }
+                if ((pi9Var.z || pi9Var.f > 0) && (!hashSet3.isEmpty() || !hashSet2.isEmpty() || !hashSet.isEmpty())) {
+                    z = true;
+                }
+                yi9Var.a.a(z, true);
+                break;
+            default:
+                yi9Var.presentFragment((e) obj);
+                break;
         }
-        if (oh9Var.b0 != null && w69Var.isAttachedToWindow()) {
-            oh9Var.b0.b(w69Var);
-        }
-        CharSequence charSequence = starGift.title;
-        if (charSequence == null) {
-            charSequence = "";
-        }
-        if (!TextUtils.isEmpty(str)) {
-            charSequence = gl.v1(charSequence, str, oh9Var.P);
-        }
-        if (starGift.availability_resale > 0) {
-            SpannableStringBuilder spannableStringBuilder = new SpannableStringBuilder(charSequence);
-            spannableStringBuilder.append((CharSequence) "  ");
-            int length = spannableStringBuilder.length();
-            spannableStringBuilder.append((CharSequence) ue6.E(starGift.availability_resale, ','));
-            spannableStringBuilder.setSpan(new edc(gl.o()), length, spannableStringBuilder.length(), 33);
-            charSequence = spannableStringBuilder;
-        }
-        oh9Var.j(charSequence, 0, oh9Var.b0);
-        oh9Var.setChecked(z2);
-    }
-
-    @Override // gdc
-    public final View d(Context context, ub9 ub9Var, int i, atb atbVar) {
-        return new oh9(i, atbVar, context);
     }
 }

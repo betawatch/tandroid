@@ -1,81 +1,106 @@
 // default package
 
-/* compiled from: r8-map-id-f62e236920763c998eb624a0ee24bec0d616b5d14d253ce5ce80e1d3a8d76c43 */
-/* loaded from: classes2.dex */
-public final class fj {
-    public final int a;
-    public final int b;
-    public final int c;
-    public final int d;
-    public final int e;
-    public final int f;
-    public final int g;
-    public final int h;
+import android.graphics.Outline;
+import android.view.View;
+import android.view.ViewOutlineProvider;
+import org.telegram.messenger.ImageReceiver;
+import org.telegram.messenger.beta.R;
 
-    /* JADX WARN: Illegal instructions before constructor call */
-    /*
-        Code decompiled incorrectly, please refer to instructions dump.
-    */
-    public fj(atb atbVar) {
-        this(r11, r12, r13, r14, r15, r16, r17, r18, r19);
-        int i;
-        int w0;
-        int i2;
-        int i3;
-        int i4;
-        int i5;
-        int i6;
-        int i7;
-        int i8;
-        if (atbVar != null) {
-            int g = atbVar.g(etb.j5);
-            int g2 = atbVar.g(etb.h5);
-            atbVar.g(etb.Aj);
-            int g3 = atbVar.g(etb.Ej);
-            int g4 = atbVar.g(etb.E8);
-            int g5 = atbVar.g(etb.G8);
-            int g6 = atbVar.g(etb.i6);
-            int g7 = atbVar.g(etb.Ji);
-            int g8 = atbVar.g(etb.Fi);
-            w0 = atbVar.g(etb.Hi);
-            i = g;
-            i2 = g2;
-            i3 = g3;
-            i4 = g4;
-            i5 = g5;
-            i6 = g6;
-            i7 = g7;
-            i8 = g8;
-        } else {
-            int w02 = etb.w0(null, etb.j5, false);
-            int w03 = etb.w0(null, etb.h5, false);
-            etb.w0(null, etb.Aj, false);
-            int w04 = etb.w0(null, etb.Ej, false);
-            int w05 = etb.w0(null, etb.E8, false);
-            int w06 = etb.w0(null, etb.G8, false);
-            int w07 = etb.w0(null, etb.i6, false);
-            int w08 = etb.w0(null, etb.Ji, false);
-            int w09 = etb.w0(null, etb.Fi, false);
-            i = w02;
-            w0 = etb.w0(null, etb.Hi, false);
-            i2 = w03;
-            i3 = w04;
-            i4 = w05;
-            i5 = w06;
-            i6 = w07;
-            i7 = w08;
-            i8 = w09;
-        }
+/* compiled from: r8-map-id-a1fbd2bd6d1f506293aad2a8b3024b9d8b92e90e827b38a0958e3a1a37fff2c9 */
+/* loaded from: classes2.dex */
+public final class fj extends ViewOutlineProvider {
+    public final /* synthetic */ byte a;
+
+    public /* synthetic */ fj(byte b) {
+        this.a = b;
     }
 
-    public fj(int i, int i2, int i3, int i4, int i5, int i6, int i7, int i8, int i9) {
-        this.a = i;
-        this.b = i2;
-        this.c = i3;
-        this.d = i4;
-        this.e = i5;
-        this.f = i6;
-        this.g = i7;
-        this.h = i8;
+    @Override // android.view.ViewOutlineProvider
+    public final void getOutline(View view, Outline outline) {
+        switch (this.a) {
+            case 0:
+                outline.setRoundRect(0, 0, view.getMeasuredWidth(), ol.M(6.0f) + view.getMeasuredHeight(), ol.M(6.0f));
+                break;
+            case 1:
+                outline.setRoundRect(0, 0, view.getWidth(), ol.M(29.0f) + view.getHeight(), ol.M(29.0f));
+                break;
+            case 2:
+                int i = ol.u;
+                outline.setOval(0, 0, i, i);
+                break;
+            case 3:
+                outline.setRoundRect(0, 0, view.getWidth(), view.getHeight(), ol.M(18.0f));
+                break;
+            case 4:
+                outline.setRoundRect(0, 0, view.getWidth(), view.getHeight(), ol.M(4.0f));
+                break;
+            case 5:
+                outline.setOval(0, 0, view.getWidth(), view.getHeight());
+                break;
+            case 6:
+                outline.setOval(0, 0, view.getWidth(), view.getHeight());
+                break;
+            case 7:
+                outline.setRoundRect(ol.M(1.0f), ol.M(1.0f), view.getMeasuredWidth() - ol.M(1.0f), view.getMeasuredHeight() - ol.M(1.0f), ol.M(6.0f));
+                break;
+            case 8:
+                outline.setOval(0, 0, ol.M(56.0f), ol.M(56.0f));
+                break;
+            case 9:
+                outline.setOval(0, 0, ol.M(56.0f), ol.M(56.0f));
+                break;
+            case 10:
+                ImageReceiver imageReceiver = (ImageReceiver) view.getTag(R.id.parent_tag);
+                if (imageReceiver != null) {
+                    int[] z = imageReceiver.z();
+                    int i2 = 0;
+                    for (int i3 = 0; i3 < 4; i3++) {
+                        i2 = Math.max(i2, z[i3]);
+                    }
+                    outline.setRoundRect(0, 0, view.getMeasuredWidth(), view.getMeasuredHeight(), i2);
+                    break;
+                } else {
+                    int i4 = ol.u;
+                    outline.setOval(0, 0, i4, i4);
+                    break;
+                }
+            case 11:
+                float M = ol.M(12.0f);
+                outline.setRoundRect(0, 0, view.getWidth(), (int) (view.getHeight() + M), M);
+                break;
+            case 12:
+                outline.setRoundRect(0, 0, view.getMeasuredWidth(), view.getMeasuredHeight(), ol.M(12.0f));
+                break;
+            case 13:
+                outline.setRoundRect(0, 0, view.getWidth(), view.getHeight(), ol.M(22.0f));
+                break;
+            case 14:
+                outline.setRoundRect(0, 0, view.getWidth(), view.getHeight(), ol.M(22.0f));
+                break;
+            case 15:
+                outline.setRoundRect(0, 0, view.getWidth(), view.getHeight(), ol.M(22.0f));
+                break;
+            case 16:
+                outline.setRoundRect(0, 0, view.getWidth(), view.getHeight(), ol.M(22.0f));
+                break;
+            case 17:
+                outline.setRoundRect(0, ol.M(50.0f), view.getWidth(), ol.M(24.0f) + view.getHeight(), ol.M(24.0f));
+                break;
+            case 18:
+                outline.setRoundRect(0, 0, view.getMeasuredWidth(), view.getMeasuredHeight(), ol.M(6.0f));
+                break;
+            case 19:
+                outline.setRoundRect(0, 0, ol.M(24.0f) + view.getWidth(), view.getHeight(), ol.M(24.0f));
+                break;
+            case 20:
+                outline.setOval(0, 0, view.getWidth(), view.getHeight());
+                break;
+            case 21:
+                outline.setRoundRect(0, 0, view.getWidth(), view.getHeight(), Math.min(view.getWidth(), view.getHeight()) / 2.0f);
+                break;
+            default:
+                outline.setRoundRect(0, 0, view.getMeasuredWidth(), view.getMeasuredHeight(), (1.0f / view.getScaleX()) * ol.M(4.0f));
+                break;
+        }
     }
 }

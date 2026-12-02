@@ -1,62 +1,101 @@
 // default package
 
-import android.animation.ValueAnimator;
+import org.telegram.tgnet.RequestDelegate;
+import org.telegram.tgnet.TLObject;
+import org.telegram.tgnet.TLRPC;
+import org.telegram.tgnet.tl.TL_account;
 
-/* compiled from: r8-map-id-f62e236920763c998eb624a0ee24bec0d616b5d14d253ce5ce80e1d3a8d76c43 */
+/* compiled from: r8-map-id-a1fbd2bd6d1f506293aad2a8b3024b9d8b92e90e827b38a0958e3a1a37fff2c9 */
 /* loaded from: classes2.dex */
-public final class vh1 implements ValueAnimator.AnimatorUpdateListener {
+public final /* synthetic */ class vh1 implements RequestDelegate {
     public final /* synthetic */ byte a;
-    public boolean b = false;
-    public final /* synthetic */ kr7 c;
+    public final /* synthetic */ qic b;
 
-    public /* synthetic */ vh1(kr7 kr7Var, byte b) {
+    public /* synthetic */ vh1(qic qicVar, byte b) {
         this.a = b;
-        this.c = kr7Var;
+        this.b = qicVar;
     }
 
-    @Override // android.animation.ValueAnimator.AnimatorUpdateListener
-    public final void onAnimationUpdate(ValueAnimator valueAnimator) {
+    @Override // org.telegram.tgnet.RequestDelegate
+    public final void run(final TLObject tLObject, TLRPC.TL_error tL_error) {
         byte b = this.a;
-        kr7 kr7Var = this.c;
+        final qic qicVar = this.b;
         switch (b) {
             case 0:
-                ki1 ki1Var = (ki1) kr7Var;
-                ki1Var.o0 = ((Float) valueAnimator.getAnimatedValue()).floatValue();
-                ki1Var.n0.invalidate();
-                if (!this.b && ki1Var.o0 > 0.5f) {
-                    this.b = true;
-                    break;
-                }
+                ol.d3(new wh1(tLObject, qicVar, tL_error));
                 break;
             case 1:
-                r88 r88Var = (r88) kr7Var;
-                r88Var.Z = ((Float) valueAnimator.getAnimatedValue()).floatValue();
-                r88Var.Y.invalidate();
-                if (!this.b && r88Var.Z > 0.5f) {
-                    this.b = true;
-                    break;
-                }
+                qicVar.a(tLObject instanceof TLRPC.TL_channels_channelParticipant ? ((TLRPC.TL_channels_channelParticipant) tLObject).participant : null);
                 break;
             case 2:
-                vgb vgbVar = (vgb) kr7Var;
-                vgbVar.F2 = ((Float) valueAnimator.getAnimatedValue()).floatValue();
-                fgb fgbVar = vgbVar.E2;
-                if (fgbVar != null) {
-                    fgbVar.invalidate();
-                }
-                if (!this.b && vgbVar.F2 > 0.5f) {
-                    this.b = true;
-                    break;
-                }
+                final byte b2 = 0;
+                ol.d3(new Runnable() { // from class: k2b
+                    @Override // java.lang.Runnable
+                    public final void run() {
+                        boolean z;
+                        byte b3 = b2;
+                        qic qicVar2 = qicVar;
+                        TLObject tLObject2 = tLObject;
+                        switch (b3) {
+                            case 0:
+                                if (!(tLObject2 instanceof TL_account.paidMessagesRevenue)) {
+                                    qicVar2.a(0L);
+                                    break;
+                                } else {
+                                    qicVar2.a(Long.valueOf(((TL_account.paidMessagesRevenue) tLObject2).stars_amount));
+                                    break;
+                                }
+                            default:
+                                if (tLObject2 instanceof TLRPC.TL_messages_stickerSet) {
+                                    TLRPC.TL_messages_stickerSet tL_messages_stickerSet = (TLRPC.TL_messages_stickerSet) tLObject2;
+                                    z = true;
+                                    hw6.d0(ygc.t0).M1(tL_messages_stickerSet, true);
+                                    if (!hw6.d0(ygc.t0).D0(tL_messages_stickerSet.set.id, true)) {
+                                        hw6.d0(ygc.t0).i2(null, tL_messages_stickerSet, 2, null, false, false);
+                                    }
+                                } else {
+                                    z = false;
+                                }
+                                qicVar2.a(Boolean.valueOf(z));
+                                break;
+                        }
+                    }
+                });
                 break;
             default:
-                uvb uvbVar = (uvb) kr7Var;
-                uvbVar.k2 = ((Float) valueAnimator.getAnimatedValue()).floatValue();
-                uvbVar.j2.invalidate();
-                if (!this.b && uvbVar.k2 > 0.5f) {
-                    this.b = true;
-                    break;
-                }
+                final byte b3 = 1;
+                ol.d3(new Runnable() { // from class: k2b
+                    @Override // java.lang.Runnable
+                    public final void run() {
+                        boolean z;
+                        byte b32 = b3;
+                        qic qicVar2 = qicVar;
+                        TLObject tLObject2 = tLObject;
+                        switch (b32) {
+                            case 0:
+                                if (!(tLObject2 instanceof TL_account.paidMessagesRevenue)) {
+                                    qicVar2.a(0L);
+                                    break;
+                                } else {
+                                    qicVar2.a(Long.valueOf(((TL_account.paidMessagesRevenue) tLObject2).stars_amount));
+                                    break;
+                                }
+                            default:
+                                if (tLObject2 instanceof TLRPC.TL_messages_stickerSet) {
+                                    TLRPC.TL_messages_stickerSet tL_messages_stickerSet = (TLRPC.TL_messages_stickerSet) tLObject2;
+                                    z = true;
+                                    hw6.d0(ygc.t0).M1(tL_messages_stickerSet, true);
+                                    if (!hw6.d0(ygc.t0).D0(tL_messages_stickerSet.set.id, true)) {
+                                        hw6.d0(ygc.t0).i2(null, tL_messages_stickerSet, 2, null, false, false);
+                                    }
+                                } else {
+                                    z = false;
+                                }
+                                qicVar2.a(Boolean.valueOf(z));
+                                break;
+                        }
+                    }
+                });
                 break;
         }
     }

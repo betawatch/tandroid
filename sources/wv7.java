@@ -1,110 +1,86 @@
 // default package
 
-import android.util.Log;
-import java.util.ArrayList;
-import java.util.Collections;
+import java.lang.reflect.Modifier;
+import java.nio.ByteBuffer;
+import java.util.HashMap;
+import java.util.HashSet;
 import java.util.Iterator;
-import java.util.List;
-import java.util.ListIterator;
+import java.util.Map;
+import java.util.logging.Level;
+import java.util.logging.Logger;
 
-/* compiled from: r8-map-id-f62e236920763c998eb624a0ee24bec0d616b5d14d253ce5ce80e1d3a8d76c43 */
+/* compiled from: r8-map-id-a1fbd2bd6d1f506293aad2a8b3024b9d8b92e90e827b38a0958e3a1a37fff2c9 */
 /* loaded from: classes.dex */
-public final class wv7 extends c26 implements st4 {
-    public final /* synthetic */ byte b;
-    public final /* synthetic */ dw7 c;
+public abstract class wv7 {
+    public static final Logger a = Logger.getLogger(wv7.class.getName());
+    public static final HashMap b = new HashMap();
 
-    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
-    public /* synthetic */ wv7(dw7 dw7Var, byte b) {
-        super(1);
-        this.b = b;
-        this.c = dw7Var;
+    static {
+        HashSet hashSet = new HashSet();
+        hashSet.add(wb3.class);
+        hashSet.add(jx9.class);
+        hashSet.add(qg0.class);
+        hashSet.add(t94.class);
+        hashSet.add(vv7.class);
+        hashSet.add(zz8.class);
+        hashSet.add(v40.class);
+        hashSet.add(u94.class);
+        hashSet.add(cv3.class);
+        hashSet.add(nb3.class);
+        Iterator it = hashSet.iterator();
+        while (it.hasNext()) {
+            Class cls = (Class) it.next();
+            rg3 rg3Var = (rg3) cls.getAnnotation(rg3.class);
+            int[] tags = rg3Var.tags();
+            int objectTypeIndication = rg3Var.objectTypeIndication();
+            Map map = (Map) b.get(Integer.valueOf(objectTypeIndication));
+            if (map == null) {
+                map = new HashMap();
+            }
+            for (int i : tags) {
+                map.put(Integer.valueOf(i), cls);
+            }
+            b.put(Integer.valueOf(objectTypeIndication), map);
+        }
     }
 
-    @Override // st4
-    public final Object invoke(Object obj) {
-        Object obj2;
-        byte b = this.b;
-        lec lecVar = lec.a;
-        dw7 dw7Var = this.c;
-        Object obj3 = null;
-        switch (b) {
-            case 0:
-                ((rd0) obj).getClass();
-                js jsVar = dw7Var.b;
-                ListIterator listIterator = jsVar.listIterator(jsVar.c);
-                while (true) {
-                    if (listIterator.hasPrevious()) {
-                        Object previous = listIterator.previous();
-                        if (((as4) previous).a) {
-                            obj3 = previous;
-                        }
-                    }
-                }
-                as4 as4Var = (as4) obj3;
-                dw7Var.c = as4Var;
-                if (as4Var != null) {
-                    is4 is4Var = as4Var.d;
-                    if (is4.K(3)) {
-                        Log.d("FragmentManager", "handleOnBackStarted. PREDICTIVE_BACK = true fragment manager " + is4Var);
-                    }
-                    is4Var.x();
-                    is4Var.y(new hs4(is4Var), false);
-                }
-                return lecVar;
-            default:
-                rd0 rd0Var = (rd0) obj;
-                rd0Var.getClass();
-                as4 as4Var2 = dw7Var.c;
-                if (as4Var2 == null) {
-                    js jsVar2 = dw7Var.b;
-                    ListIterator listIterator2 = jsVar2.listIterator(jsVar2.c);
-                    while (true) {
-                        if (listIterator2.hasPrevious()) {
-                            obj2 = listIterator2.previous();
-                            if (((as4) obj2).a) {
-                            }
-                        } else {
-                            obj2 = null;
-                        }
-                    }
-                    as4Var2 = (as4) obj2;
-                }
-                if (as4Var2 != null) {
-                    is4 is4Var2 = as4Var2.d;
-                    if (is4.K(2)) {
-                        Log.v("FragmentManager", "handleOnBackProgressed. PREDICTIVE_BACK = true fragment manager " + is4Var2);
-                    }
-                    if (is4Var2.h != null) {
-                        Iterator it = is4Var2.f(0, 1, new ArrayList(Collections.singletonList(is4Var2.h))).iterator();
-                        while (it.hasNext()) {
-                            zd3 zd3Var = (zd3) it.next();
-                            zd3Var.getClass();
-                            if (is4.K(2)) {
-                                Log.v("FragmentManager", "SpecialEffectsController: Processing Progress " + rd0Var.c);
-                            }
-                            ArrayList arrayList = zd3Var.c;
-                            ArrayList arrayList2 = new ArrayList();
-                            int size = arrayList.size();
-                            int i = 0;
-                            while (i < size) {
-                                Object obj4 = arrayList.get(i);
-                                i++;
-                                ((pta) obj4).getClass();
-                                bn2.d(null, arrayList2);
-                            }
-                            List k = vm2.k(vm2.m(arrayList2));
-                            int size2 = k.size();
-                            for (int i2 = 0; i2 < size2; i2++) {
-                                ((ota) k.get(i2)).b(rd0Var, zd3Var.a);
-                            }
-                        }
-                        Iterator it2 = is4Var2.n.iterator();
-                        if (it2.hasNext()) {
-                            throw rw6.l(it2);
-                        }
-                    }
-                }
-                return lecVar;
+    public static qg0 a(int i, ByteBuffer byteBuffer) {
+        qg0 rfcVar;
+        int i2 = vwe.i(byteBuffer);
+        Integer valueOf = Integer.valueOf(i);
+        HashMap hashMap = b;
+        Map map = (Map) hashMap.get(valueOf);
+        if (map == null) {
+            map = (Map) hashMap.get(-1);
         }
+        Class cls = (Class) map.get(Integer.valueOf(i2));
+        Logger logger = a;
+        if (cls == null || cls.isInterface() || Modifier.isAbstract(cls.getModifiers())) {
+            logger.warning("No ObjectDescriptor found for objectTypeIndication " + Integer.toHexString(i) + " and tag " + Integer.toHexString(i2) + " found: " + cls);
+            rfcVar = new rfc();
+        } else {
+            try {
+                rfcVar = (qg0) cls.newInstance();
+            } catch (Exception e) {
+                logger.log(Level.SEVERE, "Couldn't instantiate BaseDescriptor class " + cls + " for objectTypeIndication " + i + " and tag " + i2, (Throwable) e);
+                knb.h(e);
+                return null;
+            }
+        }
+        rfcVar.a = i2;
+        int a2 = vwe.a(byteBuffer.get());
+        rfcVar.b = a2 & es7.K1;
+        int i3 = 1;
+        while ((a2 >>> 7) == 1) {
+            a2 = vwe.a(byteBuffer.get());
+            i3++;
+            rfcVar.b = (rfcVar.b << 7) | (a2 & es7.K1);
+        }
+        rfcVar.c = i3;
+        ByteBuffer slice = byteBuffer.slice();
+        slice.limit(rfcVar.b);
+        rfcVar.b(slice);
+        byteBuffer.position(byteBuffer.position() + rfcVar.b);
+        return rfcVar;
     }
 }

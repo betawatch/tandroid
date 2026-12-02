@@ -1,41 +1,59 @@
 // default package
 
-/* compiled from: r8-map-id-f62e236920763c998eb624a0ee24bec0d616b5d14d253ce5ce80e1d3a8d76c43 */
+/* compiled from: r8-map-id-a1fbd2bd6d1f506293aad2a8b3024b9d8b92e90e827b38a0958e3a1a37fff2c9 */
 /* loaded from: classes.dex */
-public enum d1c extends x1c {
+public enum d1c extends q2c {
     public d1c() {
-        super("DoctypeName", 52);
+        super("AfterAttributeName", 35);
     }
 
-    @Override // x1c
-    public final void c(hzb hzbVar, wk1 wk1Var) {
-        yyb yybVar = hzbVar.m;
-        if (wk1Var.o()) {
-            yybVar.e.append(wk1Var.e());
-            return;
-        }
-        char d = wk1Var.d();
+    @Override // q2c
+    public final void c(a0c a0cVar, jl1 jl1Var) {
+        char d = jl1Var.d();
+        c1c c1cVar = q2c.Y;
         if (d == 0) {
-            hzbVar.m(this);
-            yybVar.e.append((char) 65533);
+            a0cVar.m(this);
+            a0cVar.i.u((char) 65533);
+            a0cVar.c = c1cVar;
             return;
         }
         if (d != ' ') {
-            szb szbVar = x1c.a;
-            if (d == '>') {
-                hzbVar.j();
-                hzbVar.c = szbVar;
-                return;
-            } else if (d == 65535) {
-                hzbVar.l(this);
-                hzbVar.j();
-                hzbVar.c = szbVar;
-                return;
-            } else if (d != '\t' && d != '\n' && d != '\f' && d != '\r') {
-                yybVar.e.append(d);
+            if (d != '\"' && d != '\'') {
+                if (d == '/') {
+                    a0cVar.c = q2c.f0;
+                    return;
+                }
+                l0c l0cVar = q2c.a;
+                if (d == 65535) {
+                    a0cVar.l(this);
+                    a0cVar.c = l0cVar;
+                    return;
+                }
+                if (d == '\t' || d == '\n' || d == '\f' || d == '\r') {
+                    return;
+                }
+                switch (d) {
+                    case es7.w0 /* 60 */:
+                        break;
+                    case es7.x0 /* 61 */:
+                        a0cVar.c = q2c.a0;
+                        break;
+                    case es7.y0 /* 62 */:
+                        a0cVar.k();
+                        a0cVar.c = l0cVar;
+                        break;
+                    default:
+                        a0cVar.i.A();
+                        jl1Var.q();
+                        a0cVar.c = c1cVar;
+                        break;
+                }
                 return;
             }
+            a0cVar.m(this);
+            a0cVar.i.A();
+            a0cVar.i.u(d);
+            a0cVar.c = c1cVar;
         }
-        hzbVar.c = x1c.r0;
     }
 }

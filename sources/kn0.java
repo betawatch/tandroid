@@ -1,26 +1,37 @@
 // default package
 
-/* compiled from: r8-map-id-f62e236920763c998eb624a0ee24bec0d616b5d14d253ce5ce80e1d3a8d76c43 */
-/* loaded from: classes2.dex */
-public final /* synthetic */ class kn0 implements Runnable {
-    public final /* synthetic */ byte a;
-    public final /* synthetic */ on0 b;
+import java.util.concurrent.atomic.AtomicBoolean;
 
-    public /* synthetic */ kn0(on0 on0Var, byte b) {
+/* compiled from: r8-map-id-a1fbd2bd6d1f506293aad2a8b3024b9d8b92e90e827b38a0958e3a1a37fff2c9 */
+/* loaded from: classes2.dex */
+public final /* synthetic */ class kn0 implements qic {
+    public final /* synthetic */ byte a;
+    public final /* synthetic */ AtomicBoolean b;
+    public final /* synthetic */ j11 c;
+
+    public /* synthetic */ kn0(AtomicBoolean atomicBoolean, j11 j11Var, byte b) {
         this.a = b;
-        this.b = on0Var;
+        this.b = atomicBoolean;
+        this.c = j11Var;
     }
 
-    @Override // java.lang.Runnable
-    public final void run() {
+    @Override // qic
+    public final void a(Object obj) {
         byte b = this.a;
-        on0 on0Var = this.b;
+        j11 j11Var = this.c;
+        AtomicBoolean atomicBoolean = this.b;
         switch (b) {
             case 0:
-                on0Var.dismiss();
+                if (!atomicBoolean.get()) {
+                    j11Var.b();
+                    break;
+                }
                 break;
             default:
-                on0Var.onBackPressed();
+                if (!atomicBoolean.get() && j11Var != null) {
+                    j11Var.b();
+                    break;
+                }
                 break;
         }
     }

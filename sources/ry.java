@@ -1,76 +1,40 @@
 // default package
 
-import java.util.Arrays;
-import java.util.Iterator;
+import android.os.Bundle;
+import android.os.Handler;
+import android.os.Looper;
+import android.os.ResultReceiver;
+import java.lang.ref.WeakReference;
 
-/* compiled from: r8-map-id-f62e236920763c998eb624a0ee24bec0d616b5d14d253ce5ce80e1d3a8d76c43 */
-/* loaded from: classes.dex */
-public final class ry implements Iterable, Cloneable {
-    public static final String[] d = new String[0];
-    public int a = 0;
-    public String[] b;
-    public String[] c;
+/* compiled from: r8-map-id-a1fbd2bd6d1f506293aad2a8b3024b9d8b92e90e827b38a0958e3a1a37fff2c9 */
+/* loaded from: classes2.dex */
+public final class ry extends ResultReceiver {
+    public final WeakReference a;
+    public final int b;
 
-    public ry() {
-        String[] strArr = d;
-        this.b = strArr;
-        this.c = strArr;
+    public ry(wy wyVar, int i) {
+        super(new Handler(Looper.getMainLooper()));
+        this.a = new WeakReference(wyVar);
+        this.b = i;
     }
 
-    public final Object clone() {
-        try {
-            ry ryVar = (ry) super.clone();
-            ryVar.a = this.a;
-            String[] strArr = this.b;
-            int i = this.a;
-            String[] strArr2 = new String[i];
-            System.arraycopy(strArr, 0, strArr2, 0, Math.min(strArr.length, i));
-            this.b = strArr2;
-            String[] strArr3 = this.c;
-            int i2 = this.a;
-            String[] strArr4 = new String[i2];
-            System.arraycopy(strArr3, 0, strArr4, 0, Math.min(strArr3.length, i2));
-            this.c = strArr4;
-            return ryVar;
-        } catch (CloneNotSupportedException e) {
-            rmb.h(e);
-            return null;
+    @Override // android.os.ResultReceiver
+    public final void onReceiveResult(int i, Bundle bundle) {
+        wy wyVar = (wy) this.a.get();
+        if (wyVar == null || wyVar.N) {
+            return;
         }
-    }
-
-    public final boolean equals(Object obj) {
-        if (this == obj) {
-            return true;
+        if (this.b != wyVar.c0 || wyVar.b0 < 0) {
+            return;
         }
-        if (obj == null || ry.class != obj.getClass()) {
-            return false;
+        if (i == 0) {
+            wyVar.t();
+            return;
         }
-        ry ryVar = (ry) obj;
-        if (this.a == ryVar.a && Arrays.equals(this.b, ryVar.b)) {
-            return Arrays.equals(this.c, ryVar.c);
+        if ((i == 3 || i == 1) && !wyVar.d0) {
+            ny nyVar = wyVar.e0;
+            ol.r(nyVar);
+            ol.e3(nyVar, 2500L);
         }
-        return false;
-    }
-
-    public final int h(String str) {
-        if (str == null) {
-            te6.i("Object must not be null");
-            return 0;
-        }
-        for (int i = 0; i < this.a; i++) {
-            if (str.equals(this.b[i])) {
-                return i;
-            }
-        }
-        return -1;
-    }
-
-    public final int hashCode() {
-        return (((this.a * 31) + Arrays.hashCode(this.b)) * 31) + Arrays.hashCode(this.c);
-    }
-
-    @Override // java.lang.Iterable
-    public final Iterator iterator() {
-        return new w2(this);
     }
 }

@@ -1,15 +1,25 @@
 // default package
 
-/* compiled from: r8-map-id-f62e236920763c998eb624a0ee24bec0d616b5d14d253ce5ce80e1d3a8d76c43 */
+import android.graphics.SurfaceTexture;
+
+/* compiled from: r8-map-id-a1fbd2bd6d1f506293aad2a8b3024b9d8b92e90e827b38a0958e3a1a37fff2c9 */
 /* loaded from: classes.dex */
 public interface klc {
-    public static final kpf C = new kpf(28);
+    void onError(mlc mlcVar, Exception exc);
 
-    void a(nlc nlcVar);
+    void onRenderedFirstFrame();
 
-    void onFirstFrameRendered();
+    void onRenderedFirstFrame(bk bkVar);
 
-    void q();
+    void onSeekFinished(bk bkVar);
 
-    void t();
+    void onSeekStarted(bk bkVar);
+
+    void onStateChanged(boolean z, int i);
+
+    boolean onSurfaceDestroyed(SurfaceTexture surfaceTexture);
+
+    void onSurfaceTextureUpdated(SurfaceTexture surfaceTexture);
+
+    void onVideoSizeChanged(int i, int i2, int i3, float f);
 }

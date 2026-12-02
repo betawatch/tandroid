@@ -1,76 +1,38 @@
 // default package
 
+import android.R;
 import android.content.Context;
-import android.graphics.Canvas;
-import android.graphics.Paint;
-import android.graphics.Path;
-import android.graphics.RectF;
+import android.view.ActionMode;
+import android.view.Menu;
 
-/* compiled from: r8-map-id-f62e236920763c998eb624a0ee24bec0d616b5d14d253ce5ce80e1d3a8d76c43 */
+/* compiled from: r8-map-id-a1fbd2bd6d1f506293aad2a8b3024b9d8b92e90e827b38a0958e3a1a37fff2c9 */
 /* loaded from: classes2.dex */
-public final class ym8 extends yc2 {
-    private final Path Md;
-    public final Paint Nd;
-    public final /* synthetic */ byte[] Od;
-    public final /* synthetic */ int Pd;
-    public final /* synthetic */ int Qd;
-    public final /* synthetic */ an8 Rd;
+public final class ym8 extends fn8 {
+    public final /* synthetic */ an8 G;
 
     /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
-    public ym8(an8 an8Var, Context context, int i, atb atbVar, byte[] bArr, int i2, int i3) {
-        super(context, i, false, null, atbVar);
-        this.Rd = an8Var;
-        this.Od = bArr;
-        this.Pd = i2;
-        this.Qd = i3;
-        this.Md = new Path();
-        this.Nd = new Paint(1);
+    public ym8(an8 an8Var, Context context, int i) {
+        super(context, i, null, null);
+        this.G = an8Var;
     }
 
-    @Override // yc2
-    public final void j1(Canvas canvas) {
-        this.S4 = 0;
-        this.T4 = this.Q4.size() - 1;
-        this.U4 = (-gl.M(7.0f)) * this.Rd.E;
-        super.j1(canvas);
-    }
-
-    @Override // yc2, android.view.View
-    public final void onDraw(Canvas canvas) {
-        canvas.save();
-        int Y1 = Y1(this.Od);
-        float X1 = X1(Y1);
-        float W1 = W1(Y1);
-        RectF rectF = gl.P;
-        rectF.set(getPollButtonsLeft(), X1, getPollButtonsRight(), W1);
-        float f = rectF.top;
-        float M = gl.M(3.0f);
-        an8 an8Var = this.Rd;
-        rectF.top = gl.S1(M, an8Var.W ? -gl.M(3.0f) : 0.0f, an8Var.E) + f;
-        float f2 = rectF.bottom;
-        boolean z = an8Var.W;
-        float M2 = gl.M(3.0f);
-        if (!z) {
-            M2 = gl.S1(M2, 0.0f, an8Var.E);
+    @Override // fn8
+    public final void h(oz ozVar, ActionMode actionMode) {
+        if (ozVar.isFocused() && ozVar.hasSelection()) {
+            Menu menu = actionMode.getMenu();
+            if (menu.findItem(R.id.copy) != null) {
+                bw1.E6(menu, this.G.d.f.h, false, true, true, true);
+            }
         }
-        rectF.bottom = f2 + M2;
-        this.Md.rewind();
-        this.Md.addRoundRect(rectF, gl.M(8.0f), gl.M(8.0f), Path.Direction.CW);
-        Paint paint = this.Nd;
-        paint.setColor(0);
-        paint.setShadowLayer(gl.M(2.0f), 0.0f, gl.M(0.66f), etb.p1(an8Var.E * 0.2f, -16777216));
-        canvas.drawRoundRect(rectF, gl.M(8.0f), gl.M(8.0f), paint);
-        canvas.clipPath(this.Md);
-        d1(canvas);
-        canvas.restore();
     }
 
-    @Override // yc2, android.view.View
-    public final void onMeasure(int i, int i2) {
-        setMeasuredDimension(this.Pd, this.Qd);
+    @Override // fn8
+    public final void j(boolean z) {
+        this.G.d.o0(this, z);
     }
 
-    @Override // yc2, android.view.View
-    public final void setPressed(boolean z) {
+    @Override // fn8
+    public final void k(fn8 fn8Var) {
+        this.G.d.p0(fn8Var);
     }
 }

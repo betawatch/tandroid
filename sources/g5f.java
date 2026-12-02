@@ -1,23 +1,19 @@
 // default package
 
-/* compiled from: r8-map-id-f62e236920763c998eb624a0ee24bec0d616b5d14d253ce5ce80e1d3a8d76c43 */
+/* compiled from: r8-map-id-a1fbd2bd6d1f506293aad2a8b3024b9d8b92e90e827b38a0958e3a1a37fff2c9 */
 /* loaded from: classes.dex */
-public final class g5f implements hv7 {
+public final class g5f implements xv7 {
     public static final g5f a = new g5f();
-    public static final pc4 b = new pc4("inferenceCommonLogEvent", m00.n(psb.q(rsd.class, new lqd(1))));
-    public static final pc4 c = new pc4("imageInfo", m00.n(psb.q(rsd.class, new lqd(2))));
-    public static final pc4 d = new pc4("subjectSegmenterOptions", m00.n(psb.q(rsd.class, new lqd(3))));
-    public static final pc4 e = new pc4("subjectInfos", m00.n(psb.q(rsd.class, new lqd(4))));
-    public static final pc4 f = new pc4("qualityScores", m00.n(psb.q(rsd.class, new lqd(5))));
 
-    @Override // t44
-    public final void a(Object obj, Object obj2) {
-        rlf rlfVar = (rlf) obj;
-        iv7 iv7Var = (iv7) obj2;
-        iv7Var.a(b, rlfVar.a);
-        iv7Var.a(c, rlfVar.b);
-        iv7Var.a(d, rlfVar.c);
-        iv7Var.a(e, rlfVar.d);
-        iv7Var.a(f, rlfVar.e);
+    static {
+        utb.y(utb.p(qtd.class, new lrd(1)));
+    }
+
+    @Override // o54
+    public final /* synthetic */ void a(Object obj, Object obj2) {
+        if (obj != null) {
+            throw new ClassCastException();
+        }
+        throw null;
     }
 }

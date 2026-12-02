@@ -1,42 +1,61 @@
 // default package
 
-import android.os.Build;
-import android.widget.EdgeEffect;
-import androidx.recyclerview.widget.RecyclerView;
-import java.util.ArrayList;
+import android.view.View;
 
-/* compiled from: r8-map-id-f62e236920763c998eb624a0ee24bec0d616b5d14d253ce5ce80e1d3a8d76c43 */
-/* loaded from: classes2.dex */
-public final class qu3 extends gc9 {
-    public final pu3[] a = new pu3[4];
-    public final ArrayList b = new ArrayList();
+/* compiled from: r8-map-id-a1fbd2bd6d1f506293aad2a8b3024b9d8b92e90e827b38a0958e3a1a37fff2c9 */
+/* loaded from: classes.dex */
+public final class qu3 extends nn4 {
+    public final /* synthetic */ byte a;
 
-    @Override // gc9
-    public final EdgeEffect a(RecyclerView recyclerView, int i) {
-        pu3[] pu3VarArr = this.a;
-        pu3 pu3Var = pu3VarArr[i];
-        byte b = 0;
-        if (pu3Var != null) {
-            pu3Var.c.removeCallbacks(pu3Var.d);
-            if (pu3Var.e) {
-                pu3Var.e = false;
-                ou3 ou3Var = pu3Var.b;
-                if (ou3Var != null) {
-                    ou3Var.a(pu3Var.a, false);
-                }
-            }
-            pu3Var.f = true;
+    @Override // nn4
+    public final float a(Object obj) {
+        switch (this.a) {
+            case 0:
+                return ((View) obj).getAlpha();
+            case 1:
+                return ((View) obj).getTranslationX();
+            case 2:
+                return ((View) obj).getTranslationY();
+            case 3:
+                return ((View) obj).getScaleX();
+            case 4:
+                return ((View) obj).getScaleY();
+            case 5:
+                return ((View) obj).getRotation();
+            case 6:
+                return ((View) obj).getRotationX();
+            default:
+                return ((View) obj).getRotationY();
         }
-        pu3 pu3Var2 = new pu3(recyclerView, i, new ou3(this, b));
-        pu3VarArr[i] = pu3Var2;
-        return pu3Var2;
     }
 
-    public final float b(int i) {
-        pu3 pu3Var = this.a[i];
-        if (Build.VERSION.SDK_INT < 31 || pu3Var == null || pu3Var.isFinished()) {
-            return 0.0f;
+    @Override // nn4
+    public final void b(Object obj, float f) {
+        switch (this.a) {
+            case 0:
+                ((View) obj).setAlpha(f);
+                break;
+            case 1:
+                ((View) obj).setTranslationX(f);
+                break;
+            case 2:
+                ((View) obj).setTranslationY(f);
+                break;
+            case 3:
+                ((View) obj).setScaleX(f);
+                break;
+            case 4:
+                ((View) obj).setScaleY(f);
+                break;
+            case 5:
+                ((View) obj).setRotation(f);
+                break;
+            case 6:
+                ((View) obj).setRotationX(f);
+                break;
+            default:
+                ((View) obj).setRotationY(f);
+                break;
         }
-        return pu3Var.getDistance();
     }
 }

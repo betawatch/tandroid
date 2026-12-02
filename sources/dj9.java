@@ -1,9 +1,39 @@
 // default package
 
-import com.google.android.gms.common.api.Status;
-
-/* compiled from: r8-map-id-f62e236920763c998eb624a0ee24bec0d616b5d14d253ce5ce80e1d3a8d76c43 */
+/* compiled from: r8-map-id-a1fbd2bd6d1f506293aad2a8b3024b9d8b92e90e827b38a0958e3a1a37fff2c9 */
 /* loaded from: classes.dex */
-public interface dj9 {
-    Status a();
+public final class dj9 extends b4 {
+    public final boolean m(vb6 vb6Var) {
+        v3 v3Var;
+        Object obj = this.a;
+        if (obj == null) {
+            if (vb6Var.isDone()) {
+                if (b4.f.b(this, null, b4.h(vb6Var))) {
+                    b4.e(this);
+                    return true;
+                }
+                return false;
+            }
+            y3 y3Var = new y3(this, vb6Var);
+            if (b4.f.b(this, null, y3Var)) {
+                try {
+                    vb6Var.b(y3Var, pq3.a);
+                    return true;
+                } catch (Throwable th) {
+                    try {
+                        v3Var = new v3(th);
+                    } catch (Throwable unused) {
+                        v3Var = v3.b;
+                    }
+                    b4.f.b(this, y3Var, v3Var);
+                    return true;
+                }
+            }
+            obj = this.a;
+        }
+        if (obj instanceof u3) {
+            vb6Var.cancel(((u3) obj).a);
+        }
+        return false;
+    }
 }

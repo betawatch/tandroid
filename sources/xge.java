@@ -1,36 +1,33 @@
 // default package
 
-import java.util.Iterator;
+import java.util.AbstractMap;
 
-/* compiled from: r8-map-id-f62e236920763c998eb624a0ee24bec0d616b5d14d253ce5ce80e1d3a8d76c43 */
+/* compiled from: r8-map-id-a1fbd2bd6d1f506293aad2a8b3024b9d8b92e90e827b38a0958e3a1a37fff2c9 */
 /* loaded from: classes.dex */
-public final class xge extends afe {
-    public final transient jhe s;
-    public final transient dhe w;
+public final class xge extends dfe {
+    public final /* synthetic */ dhe r;
 
-    public xge(jhe jheVar, dhe dheVar) {
+    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
+    public xge(dhe dheVar) {
         super((byte) 5);
-        this.s = jheVar;
-        this.w = dheVar;
+        this.r = dheVar;
     }
 
-    @Override // java.util.AbstractCollection, java.util.Collection, java.util.Set
-    public final boolean contains(Object obj) {
-        return this.s.get(obj) != null;
+    @Override // java.util.List
+    public final /* bridge */ /* synthetic */ Object get(int i) {
+        dhe dheVar = this.r;
+        ddf.a(i, dheVar.x);
+        Object[] objArr = dheVar.w;
+        int i2 = i << 1;
+        Object obj = objArr[i2];
+        obj.getClass();
+        Object obj2 = objArr[i2 + 1];
+        obj2.getClass();
+        return new AbstractMap.SimpleImmutableEntry(obj, obj2);
     }
 
-    @Override // java.util.AbstractCollection, java.util.Collection, java.lang.Iterable, java.util.Set
-    public final /* synthetic */ Iterator iterator() {
-        return this.w.listIterator(0);
-    }
-
-    @Override // u9d
-    public final int p(Object[] objArr) {
-        return this.w.p(objArr);
-    }
-
-    @Override // java.util.AbstractCollection, java.util.Collection, java.util.Set
+    @Override // java.util.AbstractCollection, java.util.Collection, java.util.List
     public final int size() {
-        return this.s.h;
+        return this.r.x;
     }
 }

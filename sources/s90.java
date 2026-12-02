@@ -1,45 +1,128 @@
 // default package
 
-/* compiled from: r8-map-id-f62e236920763c998eb624a0ee24bec0d616b5d14d253ce5ce80e1d3a8d76c43 */
-/* loaded from: classes.dex */
-public final class s90 extends z03 {
-    public final t90 a;
-    public final String b;
-    public final String c;
-    public final long d;
+import java.util.List;
 
-    public s90(t90 t90Var, String str, String str2, long j) {
+/* compiled from: r8-map-id-a1fbd2bd6d1f506293aad2a8b3024b9d8b92e90e827b38a0958e3a1a37fff2c9 */
+/* loaded from: classes.dex */
+public final class s90 extends o13 {
+    public final t90 a;
+    public final List b;
+    public final List c;
+    public final Boolean d;
+    public final n13 e;
+    public final List f;
+    public final int g;
+
+    public s90(t90 t90Var, List list, List list2, Boolean bool, n13 n13Var, List list3, int i) {
         this.a = t90Var;
-        this.b = str;
-        this.c = str2;
-        this.d = j;
+        this.b = list;
+        this.c = list2;
+        this.d = bool;
+        this.e = n13Var;
+        this.f = list3;
+        this.g = i;
+    }
+
+    public final r90 a() {
+        r90 r90Var = new r90();
+        r90Var.a = this.a;
+        r90Var.b = this.b;
+        r90Var.c = this.c;
+        r90Var.d = this.d;
+        r90Var.e = this.e;
+        r90Var.f = this.f;
+        r90Var.g = this.g;
+        r90Var.h = (byte) 1;
+        return r90Var;
     }
 
     public final boolean equals(Object obj) {
         if (obj == this) {
             return true;
         }
-        if (!(obj instanceof z03)) {
+        if (!(obj instanceof o13)) {
             return false;
         }
-        s90 s90Var = (s90) ((z03) obj);
-        return this.a.equals(s90Var.a) && this.b.equals(s90Var.b) && this.c.equals(s90Var.c) && this.d == s90Var.d;
+        s90 s90Var = (s90) ((o13) obj);
+        if (!this.a.equals(s90Var.a)) {
+            return false;
+        }
+        List list = s90Var.b;
+        List list2 = this.b;
+        if (list2 == null) {
+            if (list != null) {
+                return false;
+            }
+        } else if (!list2.equals(list)) {
+            return false;
+        }
+        List list3 = s90Var.c;
+        List list4 = this.c;
+        if (list4 == null) {
+            if (list3 != null) {
+                return false;
+            }
+        } else if (!list4.equals(list3)) {
+            return false;
+        }
+        Boolean bool = s90Var.d;
+        Boolean bool2 = this.d;
+        if (bool2 == null) {
+            if (bool != null) {
+                return false;
+            }
+        } else if (!bool2.equals(bool)) {
+            return false;
+        }
+        n13 n13Var = s90Var.e;
+        n13 n13Var2 = this.e;
+        if (n13Var2 == null) {
+            if (n13Var != null) {
+                return false;
+            }
+        } else if (!n13Var2.equals(n13Var)) {
+            return false;
+        }
+        List list5 = s90Var.f;
+        List list6 = this.f;
+        if (list6 == null) {
+            if (list5 != null) {
+                return false;
+            }
+        } else if (!list6.equals(list5)) {
+            return false;
+        }
+        return this.g == s90Var.g;
     }
 
     public final int hashCode() {
-        int hashCode = (((((this.a.hashCode() ^ 1000003) * 1000003) ^ this.b.hashCode()) * 1000003) ^ this.c.hashCode()) * 1000003;
-        long j = this.d;
-        return hashCode ^ ((int) ((j >>> 32) ^ j));
+        int hashCode = (this.a.hashCode() ^ 1000003) * 1000003;
+        List list = this.b;
+        int hashCode2 = (hashCode ^ (list == null ? 0 : list.hashCode())) * 1000003;
+        List list2 = this.c;
+        int hashCode3 = (hashCode2 ^ (list2 == null ? 0 : list2.hashCode())) * 1000003;
+        Boolean bool = this.d;
+        int hashCode4 = (hashCode3 ^ (bool == null ? 0 : bool.hashCode())) * 1000003;
+        n13 n13Var = this.e;
+        int hashCode5 = (hashCode4 ^ (n13Var == null ? 0 : n13Var.hashCode())) * 1000003;
+        List list3 = this.f;
+        return ((hashCode5 ^ (list3 != null ? list3.hashCode() : 0)) * 1000003) ^ this.g;
     }
 
     public final String toString() {
-        StringBuilder sb = new StringBuilder("RolloutAssignment{rolloutVariant=");
+        StringBuilder sb = new StringBuilder("Application{execution=");
         sb.append(this.a);
-        sb.append(", parameterKey=");
+        sb.append(", customAttributes=");
         sb.append(this.b);
-        sb.append(", parameterValue=");
+        sb.append(", internalKeys=");
         sb.append(this.c);
-        sb.append(", templateVersion=");
-        return rw6.q(sb, this.d, "}");
+        sb.append(", background=");
+        sb.append(this.d);
+        sb.append(", currentProcessDetails=");
+        sb.append(this.e);
+        sb.append(", appProcessDetails=");
+        sb.append(this.f);
+        sb.append(", uiOrientation=");
+        return dn9.l(sb, this.g, "}");
     }
 }

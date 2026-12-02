@@ -1,18 +1,17 @@
 // default package
 
-/* compiled from: r8-map-id-f62e236920763c998eb624a0ee24bec0d616b5d14d253ce5ce80e1d3a8d76c43 */
-/* loaded from: classes.dex */
-public final class k4e implements hv7 {
-    public static final k4e a = new k4e();
-    public static final pc4 b = new pc4("identifyLanguageConfidenceThreshold", m00.n(psb.p(uid.class, new nhd(1))));
-    public static final pc4 c = new pc4("identifyAllLanguagesConfidenceThreshold", m00.n(psb.p(uid.class, new nhd(2))));
-    public static final pc4 d = new pc4("confidenceThreshold", m00.n(psb.p(uid.class, new nhd(3))));
+import android.os.IInterface;
 
-    @Override // t44
-    public final void a(Object obj, Object obj2) {
-        iv7 iv7Var = (iv7) obj2;
-        iv7Var.a(b, null);
-        iv7Var.a(c, null);
-        iv7Var.a(d, ((vqe) obj).a);
-    }
+/* compiled from: r8-map-id-a1fbd2bd6d1f506293aad2a8b3024b9d8b92e90e827b38a0958e3a1a37fff2c9 */
+/* loaded from: classes.dex */
+public interface k4e extends IInterface {
+    boolean getBooleanFlagValue(String str, boolean z, int i);
+
+    int getIntFlagValue(String str, int i, int i2);
+
+    long getLongFlagValue(String str, long j, int i);
+
+    String getStringFlagValue(String str, String str2, int i);
+
+    void init(vo5 vo5Var);
 }

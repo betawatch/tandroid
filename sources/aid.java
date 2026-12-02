@@ -1,117 +1,77 @@
 // default package
 
-import android.os.IBinder;
-import android.os.IInterface;
+import android.content.Context;
+import android.os.Looper;
 import android.os.Parcel;
+import android.util.Log;
+import j$.util.DesugarCollections;
+import java.util.HashSet;
+import java.util.Iterator;
+import java.util.Set;
 
-/* compiled from: r8-map-id-f62e236920763c998eb624a0ee24bec0d616b5d14d253ce5ce80e1d3a8d76c43 */
+/* compiled from: r8-map-id-a1fbd2bd6d1f506293aad2a8b3024b9d8b92e90e827b38a0958e3a1a37fff2c9 */
 /* loaded from: classes.dex */
-public final class aid extends o9d {
-    public final rid Z(zd1 zd1Var, ao5 ao5Var, dgd dgdVar) {
-        rid gidVar;
-        Parcel R = R();
-        tqd.c(R, zd1Var);
-        tqd.d(R, ao5Var);
-        tqd.d(R, dgdVar);
-        Parcel T = T(R, 3);
-        IBinder readStrongBinder = T.readStrongBinder();
-        int i = lid.b;
-        if (readStrongBinder == null) {
-            gidVar = null;
-        } else {
-            IInterface queryLocalInterface = readStrongBinder.queryLocalInterface("com.google.android.gms.cast.framework.ICastSession");
-            gidVar = queryLocalInterface instanceof rid ? (rid) queryLocalInterface : new gid(readStrongBinder, "com.google.android.gms.cast.framework.ICastSession", (byte) 3);
-        }
-        T.recycle();
-        return gidVar;
+public final class aid extends mad {
+    public static final ji6 d = new ji6("AppVisibilityProxy", null);
+    public static final boolean e = true;
+    public final Set b;
+    public byte c;
+
+    public aid() {
+        super("com.google.android.gms.cast.framework.IAppVisibilityListener", (byte) 4);
+        this.b = DesugarCollections.synchronizedSet(new HashSet());
+        this.c = e ? (byte) 1 : (byte) 0;
     }
 
-    public final zjd a0(jv7 jv7Var, ao5 ao5Var, ao5 ao5Var2) {
-        zjd ojdVar;
-        Parcel R = R();
-        tqd.d(R, jv7Var);
-        tqd.d(R, ao5Var);
-        tqd.d(R, ao5Var2);
-        Parcel T = T(R, 5);
-        IBinder readStrongBinder = T.readStrongBinder();
-        int i = qjd.b;
-        if (readStrongBinder == null) {
-            ojdVar = null;
-        } else {
-            IInterface queryLocalInterface = readStrongBinder.queryLocalInterface("com.google.android.gms.cast.framework.IReconnectionService");
-            ojdVar = queryLocalInterface instanceof zjd ? (zjd) queryLocalInterface : new ojd(readStrongBinder, "com.google.android.gms.cast.framework.IReconnectionService", (byte) 3);
+    @Override // mad
+    public final boolean d(int i, Parcel parcel, Parcel parcel2) {
+        if (i == 1) {
+            zv7 zv7Var = new zv7(this);
+            parcel2.writeNoException();
+            trd.d(parcel2, zv7Var);
+            return true;
         }
-        T.recycle();
-        return ojdVar;
-    }
-
-    public final skd b0(String str, String str2, dgd dgdVar) {
-        skd fkdVar;
-        Parcel R = R();
-        R.writeString(str);
-        R.writeString(str2);
-        tqd.d(R, dgdVar);
-        Parcel T = T(R, 2);
-        IBinder readStrongBinder = T.readStrongBinder();
-        int i = okd.b;
-        if (readStrongBinder == null) {
-            fkdVar = null;
-        } else {
-            IInterface queryLocalInterface = readStrongBinder.queryLocalInterface("com.google.android.gms.cast.framework.ISession");
-            fkdVar = queryLocalInterface instanceof skd ? (skd) queryLocalInterface : new fkd(readStrongBinder, "com.google.android.gms.cast.framework.ISession", (byte) 3);
+        Set set = this.b;
+        ji6 ji6Var = d;
+        byte b = 0;
+        if (i == 2) {
+            Log.i(ji6Var.a, ji6Var.d("onAppEnteredForeground", new Object[0]));
+            this.c = (byte) 1;
+            Iterator it = set.iterator();
+            while (it.hasNext()) {
+                ((amd) it.next()).a.m();
+            }
+            parcel2.writeNoException();
+            return true;
         }
-        T.recycle();
-        return fkdVar;
-    }
-
-    public final gse c0(jv7 jv7Var, dgd dgdVar, int i, int i2) {
-        gse mgeVar;
-        Parcel R = R();
-        tqd.d(R, jv7Var);
-        tqd.d(R, dgdVar);
-        R.writeInt(i);
-        R.writeInt(i2);
-        R.writeInt(0);
-        R.writeLong(2097152L);
-        R.writeInt(5);
-        R.writeInt(or7.D5);
-        R.writeInt(10000);
-        Parcel T = T(R, 6);
-        IBinder readStrongBinder = T.readStrongBinder();
-        int i3 = sme.b;
-        if (readStrongBinder == null) {
-            mgeVar = null;
-        } else {
-            IInterface queryLocalInterface = readStrongBinder.queryLocalInterface("com.google.android.gms.cast.framework.media.internal.IFetchBitmapTask");
-            mgeVar = queryLocalInterface instanceof gse ? (gse) queryLocalInterface : new mge(readStrongBinder, "com.google.android.gms.cast.framework.media.internal.IFetchBitmapTask", (byte) 3);
+        if (i != 3) {
+            if (i != 4) {
+                return false;
+            }
+            parcel2.writeNoException();
+            parcel2.writeInt(12451000);
+            return true;
         }
-        T.recycle();
-        return mgeVar;
-    }
-
-    public final gse d0(jv7 jv7Var, jv7 jv7Var2, dgd dgdVar, int i, int i2) {
-        gse mgeVar;
-        Parcel R = R();
-        tqd.d(R, jv7Var);
-        tqd.d(R, jv7Var2);
-        tqd.d(R, dgdVar);
-        R.writeInt(i);
-        R.writeInt(i2);
-        R.writeInt(0);
-        R.writeLong(2097152L);
-        R.writeInt(5);
-        R.writeInt(or7.D5);
-        R.writeInt(10000);
-        Parcel T = T(R, 7);
-        IBinder readStrongBinder = T.readStrongBinder();
-        int i3 = sme.b;
-        if (readStrongBinder == null) {
-            mgeVar = null;
-        } else {
-            IInterface queryLocalInterface = readStrongBinder.queryLocalInterface("com.google.android.gms.cast.framework.media.internal.IFetchBitmapTask");
-            mgeVar = queryLocalInterface instanceof gse ? (gse) queryLocalInterface : new mge(readStrongBinder, "com.google.android.gms.cast.framework.media.internal.IFetchBitmapTask", (byte) 3);
+        Log.i(ji6Var.a, ji6Var.d("onAppEnteredBackground", new Object[0]));
+        this.c = (byte) 2;
+        Iterator it2 = set.iterator();
+        while (it2.hasNext()) {
+            dmd dmdVar = ((amd) it2.next()).a;
+            dmd.f.b("Stopping RouteDiscovery.", new Object[0]);
+            dmdVar.c.clear();
+            if (Looper.myLooper() == Looper.getMainLooper()) {
+                jpb jpbVar = dmdVar.e;
+                i07 i07Var = (i07) jpbVar.c;
+                if (i07Var == null) {
+                    i07Var = i07.d((Context) jpbVar.b);
+                    jpbVar.c = i07Var;
+                }
+                i07Var.h(dmdVar);
+            } else {
+                new le9(Looper.getMainLooper(), (byte) 3).post(new hld(dmdVar, b));
+            }
         }
-        T.recycle();
-        return mgeVar;
+        parcel2.writeNoException();
+        return true;
     }
 }

@@ -1,10 +1,13 @@
 // default package
 
-/* compiled from: r8-map-id-f62e236920763c998eb624a0ee24bec0d616b5d14d253ce5ce80e1d3a8d76c43 */
+/* compiled from: r8-map-id-a1fbd2bd6d1f506293aad2a8b3024b9d8b92e90e827b38a0958e3a1a37fff2c9 */
 /* loaded from: classes.dex */
-public final class okb extends iy5 {
-    @Override // uy5
-    public final boolean m(Throwable th) {
-        return false;
-    }
+public interface okb {
+    void E(byte[] bArr, int i, int i2, nkb nkbVar, kv2 kv2Var);
+
+    int K();
+
+    void reset();
+
+    ekb s(int i, int i2, byte[] bArr);
 }

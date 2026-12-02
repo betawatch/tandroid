@@ -1,112 +1,53 @@
 // default package
 
-import java.util.ArrayList;
-import java.util.Calendar;
-import org.telegram.tgnet.TLRPC;
-import org.telegram.tgnet.tl.TL_account;
+import java.lang.ref.WeakReference;
 
-/* compiled from: r8-map-id-f62e236920763c998eb624a0ee24bec0d616b5d14d253ce5ce80e1d3a8d76c43 */
-/* loaded from: classes2.dex */
-public final class yj0 {
-    public final String a;
-    public final ArrayList b = new ArrayList();
-    public final ArrayList c = new ArrayList();
-    public final ArrayList d = new ArrayList();
+/* compiled from: r8-map-id-a1fbd2bd6d1f506293aad2a8b3024b9d8b92e90e827b38a0958e3a1a37fff2c9 */
+/* loaded from: classes.dex */
+public final class yj0 implements Runnable {
+    public final /* synthetic */ byte a;
+    public final WeakReference b;
 
-    public yj0(String str) {
-        this.a = str;
+    public yj0(kk0 kk0Var, byte b) {
+        this.a = b;
+        switch (b) {
+            case 2:
+                this.b = new WeakReference(kk0Var);
+                break;
+            default:
+                this.b = new WeakReference(kk0Var);
+                break;
+        }
     }
 
-    public static yj0 b(TL_account.contactBirthdays contactbirthdays) {
-        yj0 yj0Var;
-        int i;
-        Calendar calendar = Calendar.getInstance();
-        int i2 = calendar.get(5);
-        int i3 = calendar.get(2) + 1;
-        int i4 = calendar.get(1);
-        calendar.add(5, -1);
-        int i5 = calendar.get(5);
-        int i6 = calendar.get(2) + 1;
-        calendar.get(1);
-        Calendar calendar2 = Calendar.getInstance();
-        calendar2.add(5, 1);
-        int i7 = calendar2.get(5);
-        int i8 = calendar2.get(2) + 1;
-        calendar2.get(1);
-        yj0 yj0Var2 = new yj0(i2 + "_" + i3 + "_" + i4);
-        ArrayList<TL_account.TL_contactBirthday> arrayList = contactbirthdays.contacts;
-        int size = arrayList.size();
-        int i9 = 0;
-        while (i9 < size) {
-            TL_account.TL_contactBirthday tL_contactBirthday = arrayList.get(i9);
-            i9++;
-            TL_account.TL_contactBirthday tL_contactBirthday2 = tL_contactBirthday;
-            TL_account.TL_birthday tL_birthday = tL_contactBirthday2.birthday;
-            int i10 = tL_birthday.day;
-            TLRPC.User user = null;
-            ArrayList arrayList2 = (i10 == i2 && tL_birthday.month == i3) ? yj0Var2.c : (i10 == i5 && tL_birthday.month == i6) ? yj0Var2.b : (i10 == i7 && tL_birthday.month == i8) ? yj0Var2.d : null;
-            if (arrayList2 != null) {
-                int i11 = 0;
-                while (true) {
-                    if (i11 >= contactbirthdays.users.size()) {
-                        yj0Var = yj0Var2;
-                        i = i7;
-                        break;
-                    }
-                    yj0Var = yj0Var2;
-                    i = i7;
-                    if (contactbirthdays.users.get(i11).id == tL_contactBirthday2.contact_id) {
-                        user = contactbirthdays.users.get(i11);
-                        break;
-                    }
-                    i11++;
-                    i7 = i;
-                    yj0Var2 = yj0Var;
+    @Override // java.lang.Runnable
+    public final void run() {
+        byte b = this.a;
+        WeakReference weakReference = this.b;
+        switch (b) {
+            case 0:
+                if (weakReference.get() != null) {
+                    ((zj0) weakReference.get()).Y();
+                    break;
                 }
-                if (user != null && !rgc.D(user)) {
-                    arrayList2.add(user);
+                break;
+            case 1:
+                if (weakReference.get() != null) {
+                    ((kk0) weakReference.get()).n = false;
+                    break;
                 }
-            } else {
-                yj0Var = yj0Var2;
-                i = i7;
-            }
-            i7 = i;
-            yj0Var2 = yj0Var;
+                break;
+            default:
+                if (weakReference.get() != null) {
+                    ((kk0) weakReference.get()).o = false;
+                    break;
+                }
+                break;
         }
-        return yj0Var2;
     }
 
-    public final boolean a(long j) {
-        ArrayList arrayList = this.b;
-        int size = arrayList.size();
-        int i = 0;
-        while (i < size) {
-            Object obj = arrayList.get(i);
-            i++;
-            if (((TLRPC.User) obj).id == j) {
-                return true;
-            }
-        }
-        ArrayList arrayList2 = this.c;
-        int size2 = arrayList2.size();
-        int i2 = 0;
-        while (i2 < size2) {
-            Object obj2 = arrayList2.get(i2);
-            i2++;
-            if (((TLRPC.User) obj2).id == j) {
-                return true;
-            }
-        }
-        ArrayList arrayList3 = this.d;
-        int size3 = arrayList3.size();
-        int i3 = 0;
-        while (i3 < size3) {
-            Object obj3 = arrayList3.get(i3);
-            i3++;
-            if (((TLRPC.User) obj3).id == j) {
-                return true;
-            }
-        }
-        return false;
+    public yj0(zj0 zj0Var) {
+        this.a = (byte) 0;
+        this.b = new WeakReference(zj0Var);
     }
 }

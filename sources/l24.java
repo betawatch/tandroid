@@ -1,68 +1,39 @@
 // default package
 
 import android.content.Context;
-import android.view.View;
-import android.widget.FrameLayout;
-import java.util.HashSet;
-import org.telegram.messenger.beta.R;
-import org.telegram.tgnet.TLObject;
+import java.util.ArrayList;
+import org.telegram.tgnet.TLRPC;
+import org.telegram.ui.ActionBar.e;
 
-/* compiled from: r8-map-id-f62e236920763c998eb624a0ee24bec0d616b5d14d253ce5ce80e1d3a8d76c43 */
+/* compiled from: r8-map-id-a1fbd2bd6d1f506293aad2a8b3024b9d8b92e90e827b38a0958e3a1a37fff2c9 */
 /* loaded from: classes2.dex */
-public final class l24 extends FrameLayout implements xsb {
-    public int a;
-    public boolean b;
-    public final FrameLayout c;
-    public final /* synthetic */ w34 d;
+public final class l24 extends o04 {
+    public final /* synthetic */ TLRPC.StickerSet M1;
+    public final /* synthetic */ r44 N1;
 
     /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
-    public l24(w34 w34Var, Context context) {
-        super(context);
-        this.d = w34Var;
-        bub bubVar = cub.a;
-        hn hnVar = new hn(getContext(), false, false, false);
-        hnVar.b(0.3f, 250L, q53.h);
-        hnVar.setTextSize(gl.M(14.0f));
-        hnVar.setTypeface(gl.o());
-        int i = etb.Ji;
-        atb atbVar = w34Var.a2;
-        cub.U(hnVar, i, atbVar);
-        hnVar.setGravity(17);
-        FrameLayout frameLayout = new FrameLayout(getContext());
-        this.c = frameLayout;
-        frameLayout.setBackground(wsb.e(w34Var.y(etb.Fi), 8.0f));
-        frameLayout.addView(hnVar, vxe.e(-1, -2, 17));
-        addView(frameLayout, vxe.c(-1.0f, -1));
-        fp8 fp8Var = new fp8(atbVar, getContext(), false);
-        fp8Var.setIcon(R.raw.unlock_icon);
-        addView(fp8Var, vxe.c(-1.0f, -1));
+    public l24(r44 r44Var, e eVar, Context context, stb stbVar, ArrayList arrayList, TLRPC.StickerSet stickerSet) {
+        super(eVar, context, stbVar, arrayList);
+        this.N1 = r44Var;
+        this.M1 = stickerSet;
     }
 
-    @Override // android.widget.FrameLayout, android.view.View
-    public final void onMeasure(int i, int i2) {
-        setPadding(gl.M(6.0f), gl.M(11.0f), gl.M(6.0f), gl.M(11.0f));
-        super.onMeasure(i, View.MeasureSpec.makeMeasureSpec(getPaddingBottom() + getPaddingTop() + gl.M(44.0f), TLObject.FLAG_30));
-    }
-
-    @Override // xsb
-    public final void updateColors() {
-        try {
-            int y = this.d.y(etb.Fi);
-            FrameLayout frameLayout = this.c;
-            if (frameLayout != null && (y != this.a || this.b != etb.I.o())) {
-                this.b = etb.I.o();
-                this.a = y;
-                etb.F1(frameLayout.getBackground(), y, false);
-                etb.F1(frameLayout.getBackground(), wsb.b(y), true);
-                frameLayout.invalidate();
-            }
-            invalidate();
-        } catch (Exception e) {
-            zd4.g(e, true);
+    @Override // o04
+    public final void A0(boolean z) {
+        r44 r44Var = this.N1;
+        ArrayList arrayList = r44Var.q1;
+        TLRPC.StickerSet stickerSet = this.M1;
+        if (!z) {
+            arrayList.remove(Long.valueOf(stickerSet.id));
+        } else if (!arrayList.contains(Long.valueOf(stickerSet.id))) {
+            arrayList.add(Long.valueOf(stickerSet.id));
         }
+        r44Var.U();
     }
 
-    @Override // xsb
-    public final void addColorKeys(HashSet hashSet) {
+    @Override // o04, ky0, android.app.Dialog, android.content.DialogInterface, xg0
+    public final void dismiss() {
+        this.N1.w2 = false;
+        super.dismiss();
     }
 }

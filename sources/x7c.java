@@ -1,83 +1,48 @@
 // default package
 
-import android.os.SystemClock;
-import android.text.TextUtils;
-import java.util.HashMap;
-import org.telegram.tgnet.TLRPC;
-import org.telegram.ui.ActionBar.e;
-import org.telegram.ui.LaunchActivity;
+import java.util.Collections;
+import java.util.List;
 
-/* compiled from: r8-map-id-f62e236920763c998eb624a0ee24bec0d616b5d14d253ce5ce80e1d3a8d76c43 */
-/* loaded from: classes2.dex */
-public final class x7c implements rn3 {
-    public final /* synthetic */ Integer a;
-    public final /* synthetic */ z77 b;
-    public final /* synthetic */ int c;
-    public final /* synthetic */ long d;
-    public final /* synthetic */ long e;
+/* compiled from: r8-map-id-a1fbd2bd6d1f506293aad2a8b3024b9d8b92e90e827b38a0958e3a1a37fff2c9 */
+/* loaded from: classes.dex */
+public final class x7c {
+    public static final String c;
+    public static final String d;
+    public final r7c a;
+    public final js5 b;
 
-    public x7c(Integer num, z77 z77Var, int i, long j, long j2) {
-        this.a = num;
-        this.b = z77Var;
-        this.c = i;
-        this.d = j;
-        this.e = j2;
+    static {
+        String str = hic.a;
+        c = "0";
+        d = "1";
     }
 
-    /* JADX WARN: Multi-variable type inference failed */
-    @Override // rn3
-    public final void a(String str, int[] iArr, boolean z) {
-        if (z) {
-            HashMap hashMap = z7c.U;
-            Integer num = this.a;
-            hashMap.remove(num);
-            z7c.T.remove(num);
+    public x7c(r7c r7cVar, List list) {
+        if (!list.isEmpty() && (((Integer) Collections.min(list)).intValue() < 0 || ((Integer) Collections.max(list)).intValue() >= r7cVar.a)) {
+            throw new IndexOutOfBoundsException();
         }
-        z77 z77Var = this.b;
-        if (str == null) {
-            z7c.r(z77Var);
-            return;
-        }
-        TLRPC.Message message = z77Var.k;
-        if (z) {
-            gl.e3(new ge(z77Var, message, str, iArr, this.c, this.d, (byte) 6), Math.max(0L, 350 - (SystemClock.elapsedRealtime() - this.e)));
-            return;
-        }
-        if (TextUtils.isEmpty(str)) {
-            return;
-        }
-        message.voiceTranscription = str;
-        message.voiceTranscriptionWords = iArr;
-        message.voiceTranscriptionLocal = true;
-        message.voiceTranscriptionFinal = false;
-        message.voiceTranscriptionOpen = true;
-        z7c.u(z77Var);
-        or7.f(this.c).k(or7.A1, z77Var, null, null, Boolean.TRUE, Boolean.FALSE);
+        this.a = r7cVar;
+        this.b = js5.q(list);
     }
 
-    public final void b(boolean z, String str, long j, long j2) {
-        uc1 uc1Var;
-        z77 z77Var = this.b;
-        Integer valueOf = Integer.valueOf(z7c.v(z77Var));
-        if (!z) {
-            z7c.q(valueOf);
-            return;
+    public final boolean equals(Object obj) {
+        if (this == obj) {
+            return true;
         }
-        if (z7c.T.containsKey(valueOf)) {
-            z7c.V.put(valueOf, z77Var);
-            uc1 uc1Var2 = z7c.W;
-            if (uc1Var2 == null) {
-                e S = LaunchActivity.S();
-                if (S == null || S.getContext() == null) {
-                    return;
-                }
-                uc1 uc1Var3 = new uc1(S, str, new oxa((byte) 9));
-                z7c.W = uc1Var3;
-                uc1Var = uc1Var3;
-            } else {
-                uc1Var = uc1Var2;
+        if (obj != null && x7c.class == obj.getClass()) {
+            x7c x7cVar = (x7c) obj;
+            if (this.a.equals(x7cVar.a) && this.b.equals(x7cVar.b)) {
+                return true;
             }
-            uc1Var.h(j, j2, true);
         }
+        return false;
+    }
+
+    public final int hashCode() {
+        return (this.b.hashCode() * 31) + this.a.hashCode();
+    }
+
+    public x7c(r7c r7cVar, int i) {
+        this(r7cVar, js5.u(Integer.valueOf(i)));
     }
 }

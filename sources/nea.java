@@ -1,38 +1,21 @@
 // default package
 
-import java.io.FileInputStream;
+import android.view.View;
+import org.telegram.tgnet.TLRPC;
 
-/* compiled from: r8-map-id-f62e236920763c998eb624a0ee24bec0d616b5d14d253ce5ce80e1d3a8d76c43 */
-/* loaded from: classes.dex */
-public final class nea implements qda {
-    public final xea a;
+/* compiled from: r8-map-id-a1fbd2bd6d1f506293aad2a8b3024b9d8b92e90e827b38a0958e3a1a37fff2c9 */
+/* loaded from: classes2.dex */
+public final class nea implements View.OnClickListener {
+    public final /* synthetic */ TLRPC.TL_authorization a;
+    public final /* synthetic */ sea b;
 
-    public nea(xea xeaVar) {
-        xeaVar.getClass();
-        this.a = xeaVar;
+    public nea(sea seaVar, TLRPC.TL_authorization tL_authorization) {
+        this.b = seaVar;
+        this.a = tL_authorization;
     }
 
-    @Override // qda
-    public final Object e() {
-        return new mea(this.a.a(null), null, null);
-    }
-
-    @Override // qda
-    public final void k(Object obj, udc udcVar) {
-        byte[] bytes = rz5.d.b(mea.Companion.serializer(), (mea) obj).getBytes(yk1.a);
-        bytes.getClass();
-        udcVar.a.write(bytes);
-    }
-
-    @Override // qda
-    public final Object o(FileInputStream fileInputStream) {
-        try {
-            rz5 rz5Var = rz5.d;
-            String str = new String(u0e.b(fileInputStream), yk1.a);
-            kpf kpfVar = rz5Var.b;
-            return (mea) rz5Var.a(mea.Companion.serializer(), str);
-        } catch (Exception e) {
-            throw new dz2("Cannot parse session data", e);
-        }
+    @Override // android.view.View.OnClickListener
+    public final void onClick(View view) {
+        this.b.y0(this.a.ip);
     }
 }

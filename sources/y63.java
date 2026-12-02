@@ -1,27 +1,30 @@
 // default package
 
-/* compiled from: r8-map-id-f62e236920763c998eb624a0ee24bec0d616b5d14d253ce5ce80e1d3a8d76c43 */
-/* loaded from: classes.dex */
-public final class y63 {
-    public final c59 a;
-    public final boolean b;
+import android.animation.ValueAnimator;
 
-    public y63(c59 c59Var, boolean z) {
-        this.a = c59Var;
-        this.b = z;
+/* compiled from: r8-map-id-a1fbd2bd6d1f506293aad2a8b3024b9d8b92e90e827b38a0958e3a1a37fff2c9 */
+/* loaded from: classes2.dex */
+public final /* synthetic */ class y63 implements ValueAnimator.AnimatorUpdateListener {
+    public final /* synthetic */ byte a;
+    public final /* synthetic */ d73 b;
+
+    public /* synthetic */ y63(d73 d73Var, byte b) {
+        this.a = b;
+        this.b = d73Var;
     }
 
-    public final boolean equals(Object obj) {
-        if (obj instanceof y63) {
-            y63 y63Var = (y63) obj;
-            if (y63Var.a.equals(this.a) && y63Var.b == this.b) {
-                return true;
-            }
+    @Override // android.animation.ValueAnimator.AnimatorUpdateListener
+    public final void onAnimationUpdate(ValueAnimator valueAnimator) {
+        byte b = this.a;
+        d73 d73Var = this.b;
+        switch (b) {
+            case 0:
+                d73Var.getClass();
+                d73Var.a.setAlpha(1.0f - ((Float) valueAnimator.getAnimatedValue()).floatValue());
+                break;
+            default:
+                d73Var.a.invalidate();
+                break;
         }
-        return false;
-    }
-
-    public final int hashCode() {
-        return ((this.a.hashCode() ^ 1000003) * 1000003) ^ Boolean.valueOf(this.b).hashCode();
     }
 }

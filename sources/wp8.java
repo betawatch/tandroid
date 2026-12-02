@@ -1,75 +1,30 @@
 // default package
 
-import android.view.View;
-import java.util.ArrayList;
-import org.telegram.ui.ActionBar.e;
-import org.telegram.ui.PremiumPreviewFragment;
+import androidx.recyclerview.widget.RecyclerView;
 
-/* compiled from: r8-map-id-f62e236920763c998eb624a0ee24bec0d616b5d14d253ce5ce80e1d3a8d76c43 */
+/* compiled from: r8-map-id-a1fbd2bd6d1f506293aad2a8b3024b9d8b92e90e827b38a0958e3a1a37fff2c9 */
 /* loaded from: classes2.dex */
-public final /* synthetic */ class wp8 implements ib9 {
+public final class wp8 extends fd9 {
     public final /* synthetic */ byte a;
-    public final /* synthetic */ int b;
-    public final /* synthetic */ e c;
-    public final /* synthetic */ Object d;
+    public final /* synthetic */ dq8 b;
 
-    public /* synthetic */ wp8(Object obj, int i, e eVar, byte b) {
+    public /* synthetic */ wp8(dq8 dq8Var, byte b) {
         this.a = b;
-        this.d = obj;
-        this.b = i;
-        this.c = eVar;
+        this.b = dq8Var;
     }
 
-    @Override // ib9
-    public final void c(int i, View view) {
+    @Override // fd9
+    public final void b(RecyclerView recyclerView, int i, int i2) {
         byte b = this.a;
-        e eVar = this.c;
-        int i2 = this.b;
-        Object obj = this.d;
+        dq8 dq8Var = this.b;
         switch (b) {
             case 0:
-                bq8 bq8Var = (bq8) obj;
-                if (view instanceof pp8) {
-                    pp8 pp8Var = (pp8) view;
-                    PremiumPreviewFragment.v0(i2, pp8Var.f.a);
-                    bq8Var.t(new op8(eVar, (int) pp8Var.f.a, false));
-                    break;
-                }
+                dq8Var.b.invalidate();
+                dq8Var.y0();
                 break;
             default:
-                k1a k1aVar = (k1a) obj;
-                ArrayList arrayList = k1aVar.r;
-                c1a c1aVar = k1aVar.d;
-                if (i >= 0 && i < arrayList.size()) {
-                    if (!dgc.h(i2).p()) {
-                        new op8(eVar, 24, true).show();
-                        break;
-                    } else {
-                        long j = ((h1a) arrayList.get(i)).a.h;
-                        if (k1aVar.f(k1aVar.h == j ? null : ((h1a) arrayList.get(i)).a)) {
-                            int i3 = 0;
-                            while (i3 < c1aVar.getChildCount()) {
-                                if (c1aVar.getChildAt(i3) == view) {
-                                    if (i3 <= 1) {
-                                        c1aVar.A0(-gl.M(i3 == 0 ? 90.0f : 50.0f), 0, null);
-                                    } else if (i3 >= c1aVar.getChildCount() - 2) {
-                                        c1aVar.A0(gl.M(i3 == c1aVar.getChildCount() - 1 ? 80.0f : 50.0f), 0, null);
-                                    }
-                                }
-                                i3++;
-                            }
-                            c1aVar.N(new q52((byte) 3));
-                            if (k1aVar.h != j) {
-                                k1aVar.h = j;
-                                ((j1a) view).a(true, true);
-                                break;
-                            } else {
-                                k1aVar.h = 0L;
-                                break;
-                            }
-                        }
-                    }
-                }
+                dq8Var.b.invalidate();
+                dq8Var.y0();
                 break;
         }
     }

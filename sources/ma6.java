@@ -1,19 +1,9 @@
 // default package
 
-/* compiled from: r8-map-id-f62e236920763c998eb624a0ee24bec0d616b5d14d253ce5ce80e1d3a8d76c43 */
-/* loaded from: classes.dex */
-public abstract class ma6 {
-    public static final la6 a;
-    public static final la6 b;
+import android.text.style.ClickableSpan;
 
-    static {
-        h19 h19Var = h19.c;
-        la6 la6Var = null;
-        try {
-            la6Var = (la6) Class.forName("androidx.datastore.preferences.protobuf.ListFieldSchemaFull").getDeclaredConstructor(null).newInstance(null);
-        } catch (Exception unused) {
-        }
-        a = la6Var;
-        b = new la6();
-    }
+/* compiled from: r8-map-id-a1fbd2bd6d1f506293aad2a8b3024b9d8b92e90e827b38a0958e3a1a37fff2c9 */
+/* loaded from: classes2.dex */
+public interface ma6 {
+    void a(ClickableSpan clickableSpan);
 }

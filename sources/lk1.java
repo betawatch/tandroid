@@ -1,48 +1,41 @@
 // default package
 
-/* compiled from: r8-map-id-f62e236920763c998eb624a0ee24bec0d616b5d14d253ce5ce80e1d3a8d76c43 */
-/* loaded from: classes.dex */
-public final class lk1 {
-    public static final char[] a = new char[or7.B1];
-    public static final byte[] b = new byte[or7.J1];
+import android.view.View;
 
-    static {
-        int i = 0;
-        for (int i2 = 0; i2 < 32; i2++) {
-        }
-        a('b', 8);
-        a('t', 9);
-        a('n', 10);
-        a('f', 12);
-        a('r', 13);
-        a('/', 47);
-        a('\"', 34);
-        a('\\', 92);
-        while (true) {
-            byte[] bArr = b;
-            if (i >= 33) {
-                bArr[9] = 3;
-                bArr[10] = 3;
-                bArr[13] = 3;
-                bArr[32] = 3;
-                bArr[44] = 4;
-                bArr[58] = 5;
-                bArr[123] = 6;
-                bArr[125] = 7;
-                bArr[91] = 8;
-                bArr[93] = 9;
-                bArr[34] = 1;
-                bArr[92] = 2;
-                return;
-            }
-            bArr[i] = Byte.MAX_VALUE;
-            i++;
+/* compiled from: r8-map-id-a1fbd2bd6d1f506293aad2a8b3024b9d8b92e90e827b38a0958e3a1a37fff2c9 */
+/* loaded from: classes2.dex */
+public final class lk1 extends t51 {
+    public final /* synthetic */ byte k;
+    public final /* synthetic */ Object l;
+
+    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
+    public lk1(qx8 qx8Var) {
+        super((View) null);
+        this.k = (byte) 2;
+        this.l = qx8Var;
+    }
+
+    @Override // t51
+    public final void b() {
+        byte b = this.k;
+        Object obj = this.l;
+        switch (b) {
+            case 0:
+                ((ld2) obj).r2();
+                break;
+            case 1:
+                ((ld2) obj).r2();
+                break;
+            default:
+                ((qx8) obj).invalidateSelf();
+                break;
         }
     }
 
-    public static void a(char c, int i) {
-        if (c != 'u') {
-            a[c] = (char) i;
-        }
+    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
+    public /* synthetic */ lk1(ld2 ld2Var, ld2 ld2Var2, byte b) {
+        super(ld2Var);
+        this.k = b;
+        this.l = ld2Var2;
     }
 }

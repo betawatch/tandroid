@@ -1,115 +1,32 @@
 // default package
 
-import java.io.File;
-import org.telegram.messenger.MediaController;
-import org.telegram.ui.Components.r;
+import java.nio.ByteBuffer;
 
-/* compiled from: r8-map-id-f62e236920763c998eb624a0ee24bec0d616b5d14d253ce5ce80e1d3a8d76c43 */
+/* compiled from: r8-map-id-a1fbd2bd6d1f506293aad2a8b3024b9d8b92e90e827b38a0958e3a1a37fff2c9 */
 /* loaded from: classes3.dex */
-public final /* synthetic */ class st9 implements Runnable {
-    public final /* synthetic */ byte a = 1;
-    public final /* synthetic */ du9 b;
-    public final /* synthetic */ zt9 c;
-    public final /* synthetic */ long d;
-    public final /* synthetic */ File e;
-    public final /* synthetic */ boolean f;
+public final class st9 {
+    public final int a;
+    public final int b;
+    public final int c;
+    public final int d;
+    public final int e;
+    public final Object f;
 
-    public /* synthetic */ st9(du9 du9Var, zt9 zt9Var, long j, File file, boolean z) {
-        this.b = du9Var;
-        this.c = zt9Var;
-        this.d = j;
-        this.e = file;
-        this.f = z;
+    public st9(int i, int i2, int i3, int i4, int i5, int i6, byte[] bArr) {
+        this.a = i2;
+        this.b = i3;
+        this.c = i4;
+        this.d = i5;
+        this.f = bArr;
+        this.e = i6;
     }
 
-    private final void a() {
-        du9 du9Var = this.b;
-        zt9 zt9Var = this.c;
-        File file = this.e;
-        long j = this.d;
-        boolean z = this.f;
-        synchronized (du9Var.g) {
-            if (du9Var.I || zt9Var.d || zt9Var.e) {
-                return;
-            }
-            zt9Var.e = true;
-            ((mpb) du9Var.e).b(zt9Var.a, file.length(), file);
-            du9Var.i.post(new st9(du9Var, zt9Var, j, file, z));
-        }
-    }
-
-    @Override // java.lang.Runnable
-    public final void run() {
-        lpb lpbVar;
-        lpb lpbVar2;
-        switch (this.a) {
-            case 0:
-                a();
-                return;
-            default:
-                du9 du9Var = this.b;
-                zt9 zt9Var = this.c;
-                long j = this.d;
-                File file = this.e;
-                boolean z = this.f;
-                int i = du9Var.b0;
-                if (i == 10 || i == 9) {
-                    return;
-                }
-                du9Var.x(8);
-                du9Var.m.b("output completed: generation=" + zt9Var.a + ", durationMs=" + j + ", size=" + file.length() + ", hasAudio=" + z);
-                du9Var.m("completed");
-                th4 th4Var = du9Var.d;
-                long j2 = zt9Var.a;
-                r rVar = (r) th4Var.b;
-                wt5 wt5Var = rVar.W;
-                if (wt5Var != null) {
-                    rVar.W = null;
-                    rVar.m0 = true;
-                    mpb mpbVar = rVar.U;
-                    if (mpbVar == null) {
-                        lpbVar2 = null;
-                    } else {
-                        synchronized (mpbVar) {
-                            kpb kpbVar = (kpb) mpbVar.c.get(Long.valueOf(j2));
-                            if (kpbVar == null || kpbVar.e) {
-                                lpbVar = new lpb(file.length(), null, null, null, null);
-                            } else {
-                                lpbVar = new lpb(Math.max(kpbVar.c, file.length()), kpbVar.f, kpbVar.g, kpbVar.h, kpbVar.i);
-                            }
-                        }
-                        lpbVar2 = lpbVar;
-                    }
-                    vjc i2 = rVar.i(file, j, lpbVar2);
-                    i2.t = !z;
-                    rr6 rr6Var = new rr6(0, file.getAbsolutePath(), 0, true, 0, 0);
-                    rr6Var.x = wt5Var.c;
-                    rr6Var.y = wt5Var.d;
-                    rVar.f.H(rr6Var, i2, wt5Var.a, wt5Var.b, false, wt5Var.e);
-                    mpb mpbVar2 = rVar.U;
-                    if (mpbVar2 != null) {
-                        mpbVar2.d(false);
-                    }
-                    rVar.U = null;
-                    MediaController.z().b0(false);
-                    if (rVar.b0) {
-                        rVar.b0 = false;
-                        rVar.Q = null;
-                    }
-                }
-                if (du9Var.H) {
-                    du9Var.s();
-                    return;
-                }
-                return;
-        }
-    }
-
-    public /* synthetic */ st9(du9 du9Var, zt9 zt9Var, File file, long j, boolean z) {
-        this.b = du9Var;
-        this.c = zt9Var;
-        this.e = file;
-        this.d = j;
-        this.f = z;
+    public st9(int i, int i2, int i3, int i4, int i5, ByteBuffer byteBuffer) {
+        this.a = i;
+        this.b = i2;
+        this.c = i3;
+        this.d = i4;
+        this.e = i5;
+        this.f = byteBuffer;
     }
 }

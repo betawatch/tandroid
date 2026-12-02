@@ -1,33 +1,23 @@
 // default package
 
-/* compiled from: r8-map-id-f62e236920763c998eb624a0ee24bec0d616b5d14d253ce5ce80e1d3a8d76c43 */
+import android.content.Intent;
+import android.os.Bundle;
+import android.view.KeyEvent;
+
+/* compiled from: r8-map-id-a1fbd2bd6d1f506293aad2a8b3024b9d8b92e90e827b38a0958e3a1a37fff2c9 */
 /* loaded from: classes.dex */
 public abstract class uoe {
-    public static final void a(jb1 jb1Var, dy2 dy2Var, boolean z) {
-        Object r = jb1Var.r();
-        Throwable f = jb1Var.f(r);
-        Object bj9Var = f != null ? new bj9(f) : jb1Var.g(r);
-        if (!z) {
-            dy2Var.resumeWith(bj9Var);
-            return;
-        }
-        dy2Var.getClass();
-        eq3 eq3Var = (eq3) dy2Var;
-        ey2 ey2Var = eq3Var.e;
-        Object obj = eq3Var.h;
-        qy2 context = ey2Var.getContext();
-        Object c = xnd.c(context, obj);
-        dec c2 = c != xnd.a ? qje.c(ey2Var, context, c) : null;
-        try {
-            ey2Var.resumeWith(bj9Var);
-            if (c2 == null || c2.S()) {
-                xnd.a(context, c);
+    public static KeyEvent a(Intent intent) {
+        Bundle extras = intent.getExtras();
+        if (extras != null) {
+            try {
+                if (extras.containsKey("android.intent.extra.KEY_EVENT")) {
+                    return (KeyEvent) extras.getParcelable("android.intent.extra.KEY_EVENT");
+                }
+            } catch (RuntimeException e) {
+                bmd.g("DefaultActionFactory", "Failed to get parcelable key event", e);
             }
-        } catch (Throwable th) {
-            if (c2 == null || c2.S()) {
-                xnd.a(context, c);
-            }
-            throw th;
         }
+        return null;
     }
 }

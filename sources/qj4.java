@@ -1,47 +1,44 @@
 // default package
 
-import org.telegram.tgnet.TLObject;
+import android.text.SpannableStringBuilder;
 import org.telegram.tgnet.TLRPC;
 
-/* compiled from: r8-map-id-f62e236920763c998eb624a0ee24bec0d616b5d14d253ce5ce80e1d3a8d76c43 */
+/* compiled from: r8-map-id-a1fbd2bd6d1f506293aad2a8b3024b9d8b92e90e827b38a0958e3a1a37fff2c9 */
 /* loaded from: classes2.dex */
-public final class qj4 {
-    public final int a;
-    public final int b;
-    public final String c;
-    public final byte d;
-    public final TLRPC.MessagesFilter e;
-    public TLObject f;
-    public oj4 g;
-    public boolean h;
+public final class qj4 implements qka {
+    public final /* synthetic */ rj4 a;
 
-    /* JADX WARN: Multi-variable type inference failed */
-    public qj4(int i, int i2, String str) {
-        this.h = true;
-        this.a = i;
-        this.c = str;
-        this.e = null;
-        this.d = i2;
+    public qj4(rj4 rj4Var) {
+        this.a = rj4Var;
     }
 
-    public final boolean a() {
-        byte b = this.d;
-        return b == 0 || b == 1 || b == 2 || b == 3 || b == 5;
+    @Override // qka
+    public final void a(TLRPC.WebPage webPage, t87 t87Var) {
+        uj4 uj4Var = this.a.w;
+        SpannableStringBuilder[] spannableStringBuilderArr = uj4.t0;
+        lx3.D0(uj4Var.M, t87Var, uj4Var.h0, webPage.site_name, webPage.description, webPage.url, webPage.embed_url, webPage.embed_width, webPage.embed_height, -1, false);
     }
 
-    public final boolean b(qj4 qj4Var) {
-        if (this.d != qj4Var.d) {
-            return a() && qj4Var.a();
+    @Override // qka
+    public final boolean b() {
+        return !this.a.w.p0.x0();
+    }
+
+    @Override // qka
+    public final void c(String str, boolean z) {
+        uj4 uj4Var = this.a.w;
+        if (!z) {
+            SpannableStringBuilder[] spannableStringBuilderArr = uj4.t0;
+            uj4Var.g(str);
+            return;
         }
-        return true;
-    }
-
-    /* JADX WARN: Multi-variable type inference failed */
-    public qj4(int i, int i2, TLRPC.MessagesFilter messagesFilter, int i3) {
-        this.h = true;
-        this.a = i;
-        this.b = i2;
-        this.e = messagesFilter;
-        this.d = i3;
+        ky0 i = op8.i(uj4Var.L, false, 1, null);
+        i.O = str;
+        i.P = false;
+        CharSequence[] charSequenceArr = {pf6.M0(2131747531, null), pf6.M0(2131751724, null)};
+        vh vhVar = new vh((Object) this, (Object) str, (byte) 5);
+        i.L = charSequenceArr;
+        i.K = vhVar;
+        uj4Var.M.showDialog(i);
     }
 }

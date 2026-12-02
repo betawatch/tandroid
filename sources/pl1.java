@@ -1,42 +1,230 @@
 // default package
 
-import android.text.Layout;
-import android.text.StaticLayout;
-import android.text.TextPaint;
-import android.view.View;
+import android.graphics.Color;
+import android.text.TextUtils;
+import java.text.SimpleDateFormat;
 import java.util.ArrayList;
-import java.util.concurrent.atomic.AtomicReference;
+import java.util.Date;
+import java.util.Locale;
+import java.util.regex.Matcher;
+import java.util.regex.Pattern;
+import org.json.JSONArray;
+import org.json.JSONObject;
 
-/* compiled from: r8-map-id-f62e236920763c998eb624a0ee24bec0d616b5d14d253ce5ce80e1d3a8d76c43 */
+/* compiled from: r8-map-id-a1fbd2bd6d1f506293aad2a8b3024b9d8b92e90e827b38a0958e3a1a37fff2c9 */
 /* loaded from: classes2.dex */
-public final class pl1 {
-    public float a;
-    public float b;
-    public int c;
-    public StaticLayout d;
-    public TextPaint e;
-    public final ArrayList f = new ArrayList();
-    public final AtomicReference g = new AtomicReference();
-    public cm h;
-    public final /* synthetic */ rl1 i;
+public class pl1 {
+    public long[] a;
+    public float[] b;
+    public String[] c;
+    public ArrayList d = new ArrayList();
+    public long e = 0;
+    public long f = Long.MAX_VALUE;
+    public float g = 0.0f;
+    public float h = 0.0f;
+    public int i;
+    public int j;
+    public long k;
 
-    public pl1(rl1 rl1Var) {
-        this.i = rl1Var;
+    public pl1(JSONObject jSONObject) {
+        this.i = 0;
+        this.j = 0;
+        JSONArray jSONArray = jSONObject.getJSONArray("columns");
+        jSONArray.length();
+        for (int i = 0; i < jSONArray.length(); i++) {
+            JSONArray jSONArray2 = jSONArray.getJSONArray(i);
+            if (jSONArray2.getString(0).equals("x")) {
+                int length = jSONArray2.length() - 1;
+                this.a = new long[length];
+                int i2 = 0;
+                while (i2 < length) {
+                    int i3 = i2 + 1;
+                    this.a[i2] = jSONArray2.getLong(i3);
+                    i2 = i3;
+                }
+            } else {
+                ol1 ol1Var = new ol1();
+                this.d.add(ol1Var);
+                int length2 = jSONArray2.length() - 1;
+                ol1Var.c = jSONArray2.getString(0);
+                ol1Var.a = new long[length2];
+                int i4 = 0;
+                while (i4 < length2) {
+                    int i5 = i4 + 1;
+                    ol1Var.a[i4] = jSONArray2.getLong(i5);
+                    long j = ol1Var.a[i4];
+                    if (j > ol1Var.e) {
+                        ol1Var.e = j;
+                    }
+                    if (j < ol1Var.f) {
+                        ol1Var.f = j;
+                    }
+                    i4 = i5;
+                }
+            }
+            long[] jArr = this.a;
+            if (jArr.length > 1) {
+                this.k = jArr[1] - jArr[0];
+            } else {
+                this.k = 86400000L;
+            }
+            e();
+        }
+        JSONObject optJSONObject = jSONObject.optJSONObject("colors");
+        JSONObject optJSONObject2 = jSONObject.optJSONObject("names");
+        try {
+            d(jSONObject.getString("xTickFormatter"));
+            this.i = d(jSONObject.getString("yTickFormatter"));
+            d(jSONObject.getString("xTooltipFormatter"));
+            this.j = d(jSONObject.getString("yTooltipFormatter"));
+        } catch (Exception unused) {
+        }
+        Pattern compile = Pattern.compile("(.*)(#.*)");
+        for (int i6 = 0; i6 < this.d.size(); i6++) {
+            ol1 ol1Var2 = (ol1) this.d.get(i6);
+            if (optJSONObject != null) {
+                Matcher matcher = compile.matcher(optJSONObject.getString(ol1Var2.c));
+                if (matcher.matches()) {
+                    if (!TextUtils.isEmpty(matcher.group(1))) {
+                        ol1Var2.g = z6f.d("statisticChartLine_" + matcher.group(1).toLowerCase());
+                    }
+                    int parseColor = Color.parseColor(matcher.group(2));
+                    ol1Var2.h = parseColor;
+                    ol1Var2.i = lo2.f(0.85f, -1, parseColor);
+                }
+            }
+            if (optJSONObject2 != null) {
+                ol1Var2.d = optJSONObject2.getString(ol1Var2.c);
+            }
+        }
     }
 
-    public final void a(int i, TextPaint textPaint, CharSequence charSequence) {
-        this.e = textPaint;
-        this.c = i;
-        StaticLayout staticLayout = new StaticLayout(charSequence, textPaint, i, Layout.Alignment.ALIGN_CENTER, 1.1f, 0.0f, false);
-        this.d = staticLayout;
-        rl1 rl1Var = this.i;
-        z77 z77Var = rl1Var.Q0;
-        ArrayList arrayList = this.f;
-        if (z77Var == null || !z77Var.N0) {
-            mua.b(rl1Var, staticLayout, -1, i, null, arrayList);
-        } else {
-            arrayList.clear();
+    public static int d(String str) {
+        if (TextUtils.isEmpty(str)) {
+            return 0;
         }
-        this.h = gm.update(0, (View) rl1Var, false, this.h, this.d);
+        if (str.contains("TON")) {
+            return 1;
+        }
+        return str.contains("XTR") ? 2 : 0;
+    }
+
+    public final int a(float f, int i) {
+        int length = this.b.length - 1;
+        if (f == 1.0f) {
+            return length;
+        }
+        int i2 = length;
+        while (i <= i2) {
+            int i3 = (i2 + i) >> 1;
+            float[] fArr = this.b;
+            float f2 = fArr[i3];
+            if ((f > f2 && (i3 == length || f < fArr[i3 + 1])) || f == f2) {
+                return i3;
+            }
+            if (f < f2) {
+                i2 = i3 - 1;
+            } else if (f > f2) {
+                i = i3 + 1;
+            }
+        }
+        return i2;
+    }
+
+    public final int b(float f, int i, int i2) {
+        float[] fArr = this.b;
+        int length = fArr.length;
+        if (f <= fArr[i]) {
+            return i;
+        }
+        if (f >= fArr[i2]) {
+            return i2;
+        }
+        while (i <= i2) {
+            int i3 = (i2 + i) >> 1;
+            float[] fArr2 = this.b;
+            float f2 = fArr2[i3];
+            if ((f > f2 && (i3 == length - 1 || f < fArr2[i3 + 1])) || f == f2) {
+                return i3;
+            }
+            if (f < f2) {
+                i2 = i3 - 1;
+            } else if (f > f2) {
+                i = i3 + 1;
+            }
+        }
+        return i2;
+    }
+
+    public final int c(float f) {
+        int length;
+        int i = 0;
+        if (f == 0.0f || (length = this.b.length) < 2) {
+            return 0;
+        }
+        int i2 = length - 1;
+        while (i <= i2) {
+            int i3 = (i2 + i) >> 1;
+            float[] fArr = this.b;
+            float f2 = fArr[i3];
+            if ((f < f2 && (i3 == 0 || f > fArr[i3 - 1])) || f == f2) {
+                return i3;
+            }
+            if (f < f2) {
+                i2 = i3 - 1;
+            } else if (f > f2) {
+                i = i3 + 1;
+            }
+        }
+        return i;
+    }
+
+    public void e() {
+        long[] jArr = this.a;
+        int length = jArr.length;
+        if (length == 0) {
+            return;
+        }
+        long j = jArr[0];
+        long j2 = jArr[length - 1];
+        float[] fArr = new float[length];
+        this.b = fArr;
+        if (length == 1) {
+            fArr[0] = 1.0f;
+        } else {
+            for (int i = 0; i < length; i++) {
+                this.b[i] = (this.a[i] - j) / (j2 - j);
+            }
+        }
+        for (int i2 = 0; i2 < this.d.size(); i2++) {
+            if (((ol1) this.d.get(i2)).e > this.e) {
+                this.e = ((ol1) this.d.get(i2)).e;
+            }
+            if (((ol1) this.d.get(i2)).f < this.f) {
+                this.f = ((ol1) this.d.get(i2)).f;
+            }
+            ((ol1) this.d.get(i2)).b = new em4(((ol1) this.d.get(i2)).a);
+        }
+        long j3 = this.k;
+        this.c = new String[((int) ((j2 - j) / j3)) + 10];
+        SimpleDateFormat simpleDateFormat = j3 == 1 ? null : j3 < 86400000 ? new SimpleDateFormat("HH:mm") : new SimpleDateFormat("MMM d");
+        int i3 = 0;
+        while (true) {
+            String[] strArr = this.c;
+            int length2 = strArr.length;
+            long j4 = this.k;
+            if (i3 >= length2) {
+                long[] jArr2 = this.a;
+                this.g = j4 / (jArr2[jArr2.length - 1] - jArr2[0]);
+                return;
+            } else {
+                if (j4 == 1) {
+                    strArr[i3] = String.format(Locale.ENGLISH, "%02d:00", Integer.valueOf(i3));
+                } else {
+                    strArr[i3] = simpleDateFormat.format(new Date((i3 * this.k) + j));
+                }
+                i3++;
+            }
+        }
     }
 }

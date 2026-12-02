@@ -1,19 +1,131 @@
 // default package
 
-/* compiled from: r8-map-id-f62e236920763c998eb624a0ee24bec0d616b5d14d253ce5ce80e1d3a8d76c43 */
-/* loaded from: classes.dex */
-public final class opd implements hv7 {
-    public static final opd a = new opd();
+import android.os.Parcel;
+import android.os.RemoteException;
+import java.util.Iterator;
 
-    static {
-        psb.z(psb.o(shd.class, psb.s(psb.o(shd.class, psb.s(psb.o(shd.class, psb.s(psb.o(shd.class, psb.s(psb.o(shd.class, psb.s(psb.o(shd.class, psb.s(psb.o(shd.class, new pgd(1)), 2)), 3)), 4)), 5)), 6)), 7)));
+/* compiled from: r8-map-id-a1fbd2bd6d1f506293aad2a8b3024b9d8b92e90e827b38a0958e3a1a37fff2c9 */
+/* loaded from: classes.dex */
+public final /* synthetic */ class opd implements Runnable {
+    public final /* synthetic */ byte a;
+    public final /* synthetic */ eqd b;
+    public final /* synthetic */ int c;
+
+    public /* synthetic */ opd(eqd eqdVar, int i, byte b) {
+        this.a = b;
+        this.b = eqdVar;
+        this.c = i;
     }
 
-    @Override // t44
-    public final /* synthetic */ void a(Object obj, Object obj2) {
-        if (obj != null) {
-            throw new ClassCastException();
+    private final void a() {
+        eqd eqdVar = this.b;
+        lqd lqdVar = eqdVar.c;
+        lqdVar.y = -1;
+        lqdVar.z = -1;
+        lqdVar.u = null;
+        lqdVar.v = null;
+        lqdVar.w = 0.0d;
+        lqdVar.j();
+        lqdVar.x = false;
+        lqdVar.A = null;
+        lqd lqdVar2 = eqdVar.c;
+        lqdVar2.G = (byte) 1;
+        int i = this.c;
+        synchronized (lqdVar2.F) {
+            Iterator it = eqdVar.c.F.iterator();
+            while (it.hasNext()) {
+                qjd qjdVar = ((ugd) it.next()).a.e;
+                if (qjdVar != null) {
+                    try {
+                        ru2 ru2Var = new ru2(i, null, null);
+                        fjd fjdVar = (fjd) qjdVar;
+                        Parcel R = fjdVar.R();
+                        trd.c(R, ru2Var);
+                        fjdVar.V(R, 3);
+                    } catch (RemoteException e) {
+                        me1.m.a(e, "Unable to call %s on %s.", "onDisconnected", qjd.class.getSimpleName());
+                    }
+                }
+            }
         }
-        throw null;
+        eqdVar.c.h();
+        lqd lqdVar3 = eqdVar.c;
+        wb6 wb6Var = zo3.C(lqdVar3.g, lqdVar3.l, "castDeviceControllerListenerKey").b;
+        v2f.i(wb6Var, "Key must not be null");
+        lqdVar3.c(wb6Var, 8415);
+    }
+
+    private final void b() {
+        eqd eqdVar = this.b;
+        int i = this.c;
+        lqd lqdVar = eqdVar.c;
+        if (i == 0) {
+            lqdVar.G = (byte) 2;
+            lqdVar.n = true;
+            lqdVar.o = true;
+            synchronized (lqdVar.F) {
+                Iterator it = eqdVar.c.F.iterator();
+                while (it.hasNext()) {
+                    ((ugd) it.next()).a();
+                }
+            }
+            return;
+        }
+        lqdVar.G = (byte) 1;
+        synchronized (lqdVar.F) {
+            Iterator it2 = eqdVar.c.F.iterator();
+            while (it2.hasNext()) {
+                qjd qjdVar = ((ugd) it2.next()).a.e;
+                if (qjdVar != null) {
+                    try {
+                        ru2 ru2Var = new ru2(i, null, null);
+                        fjd fjdVar = (fjd) qjdVar;
+                        Parcel R = fjdVar.R();
+                        trd.c(R, ru2Var);
+                        fjdVar.V(R, 3);
+                    } catch (RemoteException e) {
+                        me1.m.a(e, "Unable to call %s on %s.", "onConnectionFailed", qjd.class.getSimpleName());
+                    }
+                }
+            }
+        }
+        eqdVar.c.h();
+    }
+
+    @Override // java.lang.Runnable
+    public final void run() {
+        switch (this.a) {
+            case 0:
+                a();
+                return;
+            case 1:
+                b();
+                return;
+            case 2:
+                this.b.c.E.b(this.c);
+                return;
+            default:
+                eqd eqdVar = this.b;
+                lqd lqdVar = eqdVar.c;
+                lqdVar.G = (byte) 3;
+                int i = this.c;
+                synchronized (lqdVar.F) {
+                    Iterator it = eqdVar.c.F.iterator();
+                    while (it.hasNext()) {
+                        qjd qjdVar = ((ugd) it.next()).a.e;
+                        if (qjdVar != null) {
+                            try {
+                                fjd fjdVar = (fjd) qjdVar;
+                                Parcel R = fjdVar.R();
+                                R.writeInt(i);
+                                fjdVar.V(R, 2);
+                            } catch (RemoteException e) {
+                                me1.m.a(e, "Unable to call %s on %s.", "onConnectionSuspended", qjd.class.getSimpleName());
+                            }
+                        }
+                    }
+                }
+                return;
+        }
     }
 }

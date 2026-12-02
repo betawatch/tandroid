@@ -1,31 +1,129 @@
 // default package
 
-/* compiled from: r8-map-id-f62e236920763c998eb624a0ee24bec0d616b5d14d253ce5ce80e1d3a8d76c43 */
-/* loaded from: classes3.dex */
-public final class zs2 extends ys2 {
-    public double d;
-    public double e;
-    public double f;
-    public double g;
+import java.util.List;
 
-    public final at2 u(mt2 mt2Var) {
-        double d = this.d;
-        r(d >= this.e && d <= this.f, Double.valueOf(d));
-        at2 at2Var = new at2(s(), this.d, this.e, this.f, this.g, this.a);
-        q(mt2Var, at2Var);
-        return at2Var;
+/* compiled from: r8-map-id-a1fbd2bd6d1f506293aad2a8b3024b9d8b92e90e827b38a0958e3a1a37fff2c9 */
+/* loaded from: classes.dex */
+public final class zs2 implements vda {
+    public final te9 a;
+    public long b;
+
+    public zs2(List list, List list2) {
+        gs5 p = js5.p();
+        w2f.f(list.size() == list2.size());
+        for (int i = 0; i < list.size(); i++) {
+            p.c(new ys2((vda) list.get(i), (List) list2.get(i)));
+        }
+        this.a = p.f();
+        this.b = -9223372036854775807L;
     }
 
-    public final void v(double d) {
-        if (d >= 0.0d) {
-            this.g = d;
-        } else {
-            throw new IllegalArgumentException("precision " + d);
+    @Override // vda
+    public final long e() {
+        int i = 0;
+        long j = Long.MAX_VALUE;
+        while (true) {
+            te9 te9Var = this.a;
+            if (i >= te9Var.d) {
+                break;
+            }
+            long e = ((ys2) te9Var.get(i)).a.e();
+            if (e != Long.MIN_VALUE) {
+                j = Math.min(j, e);
+            }
+            i++;
+        }
+        if (j == Long.MAX_VALUE) {
+            return Long.MIN_VALUE;
+        }
+        return j;
+    }
+
+    @Override // vda
+    public final boolean f() {
+        int i = 0;
+        while (true) {
+            te9 te9Var = this.a;
+            if (i >= te9Var.d) {
+                return false;
+            }
+            if (((ys2) te9Var.get(i)).a.f()) {
+                return true;
+            }
+            i++;
         }
     }
 
-    public final void w() {
-        this.e = 0.0d;
-        this.f = Double.MAX_VALUE;
+    @Override // vda
+    public final boolean r(xe6 xe6Var) {
+        boolean z;
+        boolean z2 = false;
+        do {
+            long e = e();
+            if (e == Long.MIN_VALUE) {
+                return z2;
+            }
+            int i = 0;
+            z = false;
+            while (true) {
+                te9 te9Var = this.a;
+                if (i >= te9Var.d) {
+                    break;
+                }
+                long e2 = ((ys2) te9Var.get(i)).a.e();
+                boolean z3 = e2 != Long.MIN_VALUE && e2 <= xe6Var.a;
+                if (e2 == e || z3) {
+                    z |= ((ys2) te9Var.get(i)).a.r(xe6Var);
+                }
+                i++;
+            }
+            z2 |= z;
+        } while (z);
+        return z2;
+    }
+
+    @Override // vda
+    public final long s() {
+        int i = 0;
+        long j = Long.MAX_VALUE;
+        long j2 = Long.MAX_VALUE;
+        while (true) {
+            te9 te9Var = this.a;
+            if (i >= te9Var.d) {
+                break;
+            }
+            ys2 ys2Var = (ys2) te9Var.get(i);
+            long s = ys2Var.a.s();
+            js5 js5Var = ys2Var.b;
+            if ((js5Var.contains(1) || js5Var.contains(2) || js5Var.contains(4)) && s != Long.MIN_VALUE) {
+                j = Math.min(j, s);
+            }
+            if (s != Long.MIN_VALUE) {
+                j2 = Math.min(j2, s);
+            }
+            i++;
+        }
+        if (j != Long.MAX_VALUE) {
+            this.b = j;
+            return j;
+        }
+        if (j2 == Long.MAX_VALUE) {
+            return Long.MIN_VALUE;
+        }
+        long j3 = this.b;
+        return j3 != -9223372036854775807L ? j3 : j2;
+    }
+
+    @Override // vda
+    public final void u(long j) {
+        int i = 0;
+        while (true) {
+            te9 te9Var = this.a;
+            if (i >= te9Var.d) {
+                return;
+            }
+            ((ys2) te9Var.get(i)).u(j);
+            i++;
+        }
     }
 }

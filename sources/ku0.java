@@ -1,83 +1,41 @@
 // default package
 
-import org.json.JSONObject;
-import org.telegram.tgnet.TLRPC;
+import android.content.Context;
+import android.graphics.Canvas;
+import android.widget.FrameLayout;
+import android.widget.TextView;
+import java.util.Date;
+import org.telegram.ui.Components.RadioButton;
 
-/* compiled from: r8-map-id-f62e236920763c998eb624a0ee24bec0d616b5d14d253ce5ce80e1d3a8d76c43 */
-/* loaded from: classes3.dex */
-public final /* synthetic */ class ku0 implements ohc {
-    public final /* synthetic */ byte a;
-    public final /* synthetic */ cw0 b;
-    public final /* synthetic */ aw0 c;
+/* compiled from: r8-map-id-a1fbd2bd6d1f506293aad2a8b3024b9d8b92e90e827b38a0958e3a1a37fff2c9 */
+/* loaded from: classes2.dex */
+public final class ku0 extends FrameLayout {
+    public final String a;
+    public final RadioButton b;
+    public final boolean c;
 
-    public /* synthetic */ ku0(cw0 cw0Var, aw0 aw0Var, byte b) {
-        this.a = b;
-        this.b = cw0Var;
-        this.c = aw0Var;
+    public ku0(lu0 lu0Var, boolean z, Context context) {
+        super(context);
+        this.a = lu0Var.a;
+        RadioButton radioButton = new RadioButton(context);
+        this.b = radioButton;
+        radioButton.setSize(ol.M(20.0f));
+        vub.O(radioButton, xtb.D5, xtb.E5, null);
+        addView(radioButton, tye.d(22, 22.0f, 19, 20.0f, 0.0f, 0.0f, 0.0f));
+        TextView b = u6f.b(context, 16.0f, xtb.G6, true, null);
+        b.setText(lu0Var.c);
+        addView(b, tye.t(-1, -2, 7, 62, 9, 8, 0));
+        TextView b2 = u6f.b(context, 14.0f, xtb.y6, false, null);
+        b2.setText(pf6.a0(null, null, 2131752966, pf6.a0(null, null, 2131742327, pf6.T(lu0Var.d / 1000), pf6.D0().o0().format(new Date(lu0Var.d / 1000)))));
+        addView(b2, tye.t(-1, -2, 7, 62, 32, 8, 0));
+        this.c = z;
+        setWillNotDraw(!z);
     }
 
-    @Override // ohc
-    public final void a(Object obj, Object obj2) {
-        gv0 gv0Var;
-        byte b = this.a;
-        aw0 aw0Var = this.c;
-        cw0 cw0Var = this.b;
-        switch (b) {
-            case 0:
-                String str = (String) obj2;
-                cw0Var.u(aw0Var, "emoji_status_access_requested", cw0.x(str, "status"));
-                if (((Boolean) obj).booleanValue() && "allowed".equalsIgnoreCase(str) && (gv0Var = cw0Var.c) != null) {
-                    gv0Var.a();
-                    break;
-                }
-                break;
-            case 1:
-                Boolean bool = (Boolean) obj;
-                Boolean bool2 = (Boolean) obj2;
-                if (cw0Var.c != null && bool.booleanValue()) {
-                    cw0Var.c.w(bool2.booleanValue());
-                }
-                cw0Var.l0.i(new lu0(cw0Var, aw0Var, (byte) 1));
-                break;
-            case 2:
-                if (((Boolean) obj).booleanValue()) {
-                    fp0 fp0Var = cw0Var.k0;
-                    fp0Var.e = true;
-                    fp0Var.i();
-                }
-                cw0Var.s(aw0Var);
-                break;
-            case 3:
-                Boolean bool3 = (Boolean) obj;
-                String str2 = (String) obj2;
-                if (bool3.booleanValue()) {
-                    cw0Var.k0.e = true;
-                }
-                try {
-                    JSONObject jSONObject = new JSONObject();
-                    jSONObject.put("status", bool3.booleanValue() ? "authorized" : "failed");
-                    jSONObject.put("token", str2);
-                    cw0Var.u(aw0Var, "biometry_auth_requested", jSONObject);
-                    break;
-                } catch (Exception e) {
-                    zd4.g(e, true);
-                    return;
-                }
-            default:
-                String str3 = (String) obj;
-                TLRPC.Document document = (TLRPC.Document) obj2;
-                if (str3 != null) {
-                    cw0Var.u(aw0Var, "emoji_status_failed", cw0.x(str3, "error"));
-                    break;
-                } else {
-                    cw0Var.u(aw0Var, "emoji_status_set", null);
-                    gv0 gv0Var2 = cw0Var.c;
-                    if (gv0Var2 != null) {
-                        gv0Var2.d(document);
-                        break;
-                    }
-                }
-                break;
+    @Override // android.view.View
+    public final void onDraw(Canvas canvas) {
+        if (this.c) {
+            canvas.drawLine(ol.M(62.0f), getMeasuredHeight() - 1, getMeasuredWidth(), getMeasuredHeight() - 1, xtb.j0);
         }
     }
 }

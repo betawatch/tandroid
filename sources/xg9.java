@@ -1,105 +1,95 @@
 // default package
 
-import android.view.View;
-import java.util.ArrayList;
+import android.content.Context;
+import android.widget.FrameLayout;
+import android.widget.TextView;
 import java.util.HashSet;
-import org.telegram.ui.ActionBar.e;
+import org.telegram.tgnet.TLRPC;
 
-/* compiled from: r8-map-id-f62e236920763c998eb624a0ee24bec0d616b5d14d253ce5ce80e1d3a8d76c43 */
+/* compiled from: r8-map-id-a1fbd2bd6d1f506293aad2a8b3024b9d8b92e90e827b38a0958e3a1a37fff2c9 */
 /* loaded from: classes2.dex */
-public final /* synthetic */ class xg9 implements vhc {
-    public final /* synthetic */ byte a;
-    public final /* synthetic */ ii9 b;
+public final class xg9 extends FrameLayout implements ptb {
+    public int a;
+    public TLRPC.TL_channels_sponsoredMessageReportResultChooseOption b;
+    public TLRPC.TL_reportResultChooseOption c;
+    public TLRPC.TL_reportResultAddComment d;
+    public final FrameLayout e;
+    public final qfc f;
+    public final gp0 h;
+    public wg9 n;
+    public FrameLayout r;
+    public a61 s;
+    public final /* synthetic */ yg9 w;
 
-    public /* synthetic */ xg9(ii9 ii9Var, byte b) {
-        this.a = b;
-        this.b = ii9Var;
+    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
+    public xg9(yg9 yg9Var, Context context) {
+        super(context);
+        this.w = yg9Var;
+        FrameLayout frameLayout = new FrameLayout(context);
+        this.e = frameLayout;
+        frameLayout.setPadding(0, ol.m, 0, 0);
+        frameLayout.setClipToPadding(true);
+        addView(frameLayout, tye.e(-1, -1, es7.D1));
+        int i = yg9.r1;
+        gp0 gp0Var = new gp0(context, yg9Var.H0);
+        TextView textView = (TextView) gp0Var.b;
+        this.h = gp0Var;
+        gp0Var.e = new vg9(this, (byte) 0);
+        if (yg9Var.k1) {
+            textView.setText(pf6.M0(2131745948, null));
+        } else if (yg9Var.l1) {
+            textView.setText(pf6.M0(2131745909, null));
+        } else {
+            textView.setText(pf6.M0(2131745957, null));
+        }
+        ((de0) gp0Var.d).a(xtb.v0(xtb.G6, yg9Var.H0));
+        vub.h(xtb.h5, yg9Var.H0, gp0Var);
+        addView(gp0Var, tye.e(-1, -2, 55));
+        qfc qfcVar = new qfc(context, yg9Var.a, 0, true, new rn8(this, (byte) 8), new i48(this, (byte) 29), null, yg9Var.H0);
+        this.f = qfcVar;
+        qfcVar.setClipToPadding(false);
+        qfcVar.f3.j1(true);
+        qfcVar.setOnScrollListener(new mu7(this, (byte) 11));
+        frameLayout.addView(qfcVar, tye.c(-1.0f, -1));
     }
 
-    /* JADX WARN: Code restructure failed: missing block: B:20:0x0067, code lost:
-    
-        if (r14.a0().size() <= 1) goto L27;
-     */
-    @Override // vhc
-    /*
-        Code decompiled incorrectly, please refer to instructions dump.
-    */
-    public final void a(Object obj) {
-        qec qecVar;
-        byte b = this.a;
-        ii9 ii9Var = this.b;
-        switch (b) {
-            case 0:
-                ii9Var.i0((Integer) obj);
-                break;
-            case 1:
-                boolean booleanValue = ((Boolean) obj).booleanValue();
-                zh9 zh9Var = ii9Var.e;
-                int i = zh9Var.f;
-                ArrayList arrayList = zh9Var.b;
-                HashSet hashSet = zh9Var.m;
-                ArrayList arrayList2 = zh9Var.i;
-                HashSet hashSet2 = zh9Var.l;
-                ArrayList arrayList3 = zh9Var.h;
-                HashSet hashSet3 = zh9Var.k;
-                ArrayList arrayList4 = zh9Var.g;
-                boolean z = false;
-                if (i <= 12 && !zh9Var.f()) {
-                    boolean z2 = zh9Var.s;
-                    boolean z3 = zh9Var.t;
-                    boolean z4 = zh9Var.u;
-                    zh9Var.j();
-                    boolean z5 = (zh9Var.g() && !zh9Var.s) || (zh9Var.h() && !zh9Var.t);
-                    zh9Var.s = z2;
-                    zh9Var.t = z3;
-                    zh9Var.u = z4;
-                    if (!z5) {
-                        if (arrayList.size() <= 1) {
-                            break;
-                        }
-                    }
-                }
-                ii9Var.n0(true, true);
-                l44 l44Var = ii9Var.h;
-                if (l44Var != null && (qecVar = l44Var.g3) != null) {
-                    qecVar.O(true);
-                    if (booleanValue) {
-                        ii9Var.h.z0(0);
-                    }
-                }
-                ii9Var.v0();
-                rh9 rh9Var = ii9Var.H;
-                if (rh9Var != null) {
-                    rh9Var.setSorting(zh9Var.q);
-                }
-                ii9Var.s0();
-                rh9 rh9Var2 = ii9Var.I;
-                if (rh9Var2 != null && (rh9Var2.getParent() instanceof View)) {
-                    ((View) ii9Var.I.getParent()).setVisibility(arrayList.size() > 1 ? 8 : 0);
-                }
-                if (ii9Var.I != null) {
-                    int size = arrayList4.size() - hashSet3.size();
-                    ii9Var.I.setValue((size <= 0 || size == arrayList4.size()) ? ue6.M0(2131749963, null) : ue6.H(',', "Gift2ResaleFilterModels", size));
-                }
-                if (ii9Var.M != null) {
-                    int size2 = arrayList3.size() - hashSet2.size();
-                    ii9Var.M.setValue((size2 <= 0 || size2 == arrayList3.size()) ? ue6.M0(2131749971, null) : ue6.H(',', "Gift2ResaleFilterBackdrops", size2));
-                }
-                if (ii9Var.N != null) {
-                    int size3 = arrayList2.size() - hashSet.size();
-                    ii9Var.N.setValue((size3 <= 0 || size3 == arrayList2.size()) ? ue6.M0(2131749959, null) : ue6.H(',', "Gift2ResaleFilterSymbols", size3));
-                }
-                if (ii9Var.h != null && ii9Var.b0()) {
-                    zh9Var.o(false);
-                }
-                if ((zh9Var.z || zh9Var.f > 0) && (!hashSet3.isEmpty() || !hashSet2.isEmpty() || !hashSet.isEmpty())) {
-                    z = true;
-                }
-                ii9Var.a.a(z, true);
-                break;
-            default:
-                ii9Var.presentFragment((e) obj);
-                break;
+    public final void a(int i) {
+        this.a = i;
+        this.h.a(i != 0);
+        qfc qfcVar = this.f;
+        if (qfcVar != null) {
+            qfcVar.g3.O(true);
         }
+    }
+
+    public final void b(TLRPC.TL_reportResultAddComment tL_reportResultAddComment) {
+        this.b = null;
+        this.c = null;
+        this.d = tL_reportResultAddComment;
+        this.f.g3.O(false);
+        if (this.n != null) {
+            ol.e3(new vg9(this, (byte) 1), 120L);
+        }
+    }
+
+    @Override // ptb
+    public final void updateColors() {
+        de0 de0Var;
+        try {
+            gp0 gp0Var = this.h;
+            if (gp0Var == null || (de0Var = (de0) gp0Var.d) == null) {
+                return;
+            }
+            int i = xtb.G6;
+            yg9 yg9Var = this.w;
+            int i2 = yg9.r1;
+            de0Var.a(xtb.v0(i, yg9Var.H0));
+        } catch (Exception e) {
+            ve4.g(e, true);
+        }
+    }
+
+    @Override // ptb
+    public final void addColorKeys(HashSet hashSet) {
     }
 }

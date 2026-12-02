@@ -1,61 +1,32 @@
 // default package
 
-import android.os.Parcel;
-import android.os.Parcelable;
+import android.os.Bundle;
+import android.util.Log;
+import com.google.android.gms.tasks.OnFailureListener;
+import com.google.android.gms.tasks.SuccessContinuation;
+import com.google.android.gms.tasks.Task;
+import com.google.android.gms.tasks.Tasks;
 import java.util.Arrays;
 
-/* compiled from: r8-map-id-f62e236920763c998eb624a0ee24bec0d616b5d14d253ce5ce80e1d3a8d76c43 */
+/* compiled from: r8-map-id-a1fbd2bd6d1f506293aad2a8b3024b9d8b92e90e827b38a0958e3a1a37fff2c9 */
 /* loaded from: classes.dex */
-public final class phd extends c4 {
-    public static final Parcelable.Creator<phd> CREATOR = new ffd((byte) 19);
-    public final zke a;
-    public final zke b;
-    public final zke c;
-    public final int d;
+public final /* synthetic */ class phd implements SuccessContinuation, wse, OnFailureListener {
+    public static final /* synthetic */ phd a = new phd();
 
-    public phd(zke zkeVar, zke zkeVar2, zke zkeVar3, int i) {
-        this.a = zkeVar;
-        this.b = zkeVar2;
-        this.c = zkeVar3;
-        this.d = i;
+    @Override // wse
+    public final byte[] a(int i, int i2, byte[] bArr) {
+        return Arrays.copyOfRange(bArr, i, i2 + i);
     }
 
-    public final boolean equals(Object obj) {
-        if (!(obj instanceof phd)) {
-            return false;
-        }
-        phd phdVar = (phd) obj;
-        return s0f.a(this.a, phdVar.a) && s0f.a(this.b, phdVar.b) && s0f.a(this.c, phdVar.c) && this.d == phdVar.d;
+    @Override // com.google.android.gms.tasks.OnFailureListener
+    public final void onFailure(Exception exc) {
+        Log.e("OptionalModuleUtils", "Failed to check feature availability", exc);
     }
 
-    public final int hashCode() {
-        return Arrays.hashCode(new Object[]{this.a, this.b, this.c, Integer.valueOf(this.d)});
-    }
-
-    public final String toString() {
-        zke zkeVar = this.a;
-        String b = lyd.b(zkeVar == null ? null : zkeVar.p());
-        zke zkeVar2 = this.b;
-        String b2 = lyd.b(zkeVar2 == null ? null : zkeVar2.p());
-        zke zkeVar3 = this.c;
-        String b3 = lyd.b(zkeVar3 != null ? zkeVar3.p() : null);
-        StringBuilder m = psb.m("HmacSecretExtension{coseKeyAgreement=", b, ", saltEnc=", b2, ", saltAuth=");
-        m.append(b3);
-        m.append(", getPinUvAuthProtocol=");
-        return nm9.k(m, this.d, "}");
-    }
-
-    @Override // android.os.Parcelable
-    public final void writeToParcel(Parcel parcel, int i) {
-        int r = y3f.r(parcel, 20293);
-        zke zkeVar = this.a;
-        y3f.c(parcel, 1, zkeVar == null ? null : zkeVar.p());
-        zke zkeVar2 = this.b;
-        y3f.c(parcel, 2, zkeVar2 == null ? null : zkeVar2.p());
-        zke zkeVar3 = this.c;
-        y3f.c(parcel, 3, zkeVar3 != null ? zkeVar3.p() : null);
-        y3f.q(parcel, 4, 4);
-        parcel.writeInt(this.d);
-        y3f.s(parcel, r);
+    @Override // com.google.android.gms.tasks.SuccessContinuation
+    public final Task then(Object obj) {
+        Bundle bundle = (Bundle) obj;
+        int i = ev9.h;
+        return (bundle == null || !bundle.containsKey("google.messenger")) ? Tasks.forResult(bundle) : Tasks.forResult(null);
     }
 }

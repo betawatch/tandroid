@@ -1,62 +1,47 @@
 // default package
 
-import android.graphics.PorterDuff;
-import android.graphics.PorterDuffColorFilter;
-import android.util.SparseIntArray;
-import android.widget.ImageView;
-import org.telegram.ui.ActionBar.a;
+import android.webkit.JsResult;
 
-/* compiled from: r8-map-id-f62e236920763c998eb624a0ee24bec0d616b5d14d253ce5ce80e1d3a8d76c43 */
-/* loaded from: classes2.dex */
-public final class dw0 {
-    public final SparseIntArray a = new SparseIntArray();
-    public final SparseIntArray b = new SparseIntArray();
-    public final int[] c = {etb.G6, etb.u8, etb.G8, etb.E8, etb.F8, etb.I5, etb.zj};
-    public float d;
+/* compiled from: r8-map-id-a1fbd2bd6d1f506293aad2a8b3024b9d8b92e90e827b38a0958e3a1a37fff2c9 */
+/* loaded from: classes3.dex */
+public final /* synthetic */ class dw0 implements md {
+    public final /* synthetic */ byte a;
+    public final /* synthetic */ boolean[] b;
+    public final /* synthetic */ JsResult c;
 
-    public final int a(int i) {
-        return yn2.f(this.d, this.a.get(i), this.b.get(i));
+    public /* synthetic */ dw0(boolean[] zArr, JsResult jsResult, byte b) {
+        this.a = b;
+        this.b = zArr;
+        this.c = jsResult;
     }
 
-    public final void b(a aVar, float f) {
-        this.d = f;
-        int i = etb.G6;
-        aVar.setTitleColor(a(i));
-        aVar.setSubtitleColor(etb.p1(0.45f, a(i)));
-        aVar.L(a(i), false);
-        ImageView imageView = aVar.e;
-        if (imageView != null) {
-            imageView.setColorFilter(new PorterDuffColorFilter(a(i), PorterDuff.Mode.SRC_IN));
-        }
-        aVar.K(a(etb.u8), false);
-    }
-
-    public final void c(SparseIntArray sparseIntArray, int i, atb atbVar) {
-        int i2;
-        int[] iArr = this.c;
-        int i3 = 0;
-        if (i == 0) {
-            while (i3 < iArr.length) {
-                int i4 = iArr[i3];
-                sparseIntArray.put(i4, etb.v0(i4, atbVar));
-                i3++;
-            }
-            return;
-        }
-        int i5 = yn2.h(i) < 0.5d ? -1 : -16777216;
-        int o = yn2.o(i5, 60);
-        while (i3 < iArr.length) {
-            int i6 = iArr[i3];
-            if (i6 == etb.G8 || i6 == etb.E8 || i6 == etb.F8 || i6 == (i2 = etb.I5)) {
-                sparseIntArray.put(i6, etb.v0(i6, atbVar));
-            } else if (i6 == etb.zj) {
-                sparseIntArray.put(i6, yn2.f(0.5f, i, i5));
-            } else if (i6 == etb.u8 || i6 == i2) {
-                sparseIntArray.put(i6, o);
-            } else {
-                sparseIntArray.put(i6, i5);
-            }
-            i3++;
+    @Override // md
+    public final void n(pd pdVar, int i) {
+        byte b = this.a;
+        JsResult jsResult = this.c;
+        boolean[] zArr = this.b;
+        switch (b) {
+            case 0:
+                if (!zArr[0]) {
+                    zArr[0] = true;
+                    jsResult.cancel();
+                    break;
+                }
+                break;
+            case 1:
+                if (!zArr[0]) {
+                    zArr[0] = true;
+                    jsResult.confirm();
+                    break;
+                }
+                break;
+            default:
+                if (!zArr[0]) {
+                    zArr[0] = true;
+                    jsResult.confirm();
+                    break;
+                }
+                break;
         }
     }
 }

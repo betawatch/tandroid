@@ -1,11 +1,13 @@
 // default package
 
-import android.media.MediaFormat;
+import android.media.RouteDiscoveryPreference;
 
-/* compiled from: r8-map-id-f62e236920763c998eb624a0ee24bec0d616b5d14d253ce5ce80e1d3a8d76c43 */
+/* compiled from: r8-map-id-a1fbd2bd6d1f506293aad2a8b3024b9d8b92e90e827b38a0958e3a1a37fff2c9 */
 /* loaded from: classes.dex */
-public final /* synthetic */ class ue3 implements zjc {
-    @Override // zjc
-    public final void b(long j, long j2, jq4 jq4Var, MediaFormat mediaFormat) {
+public final class ue3 {
+    static {
+        te3.c();
+        hs5 hs5Var = js5.b;
+        new RouteDiscoveryPreference.Builder(te9.e, false).build();
     }
 }

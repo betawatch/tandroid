@@ -1,100 +1,36 @@
 // default package
 
-import java.nio.charset.StandardCharsets;
-import java.util.ArrayList;
-import java.util.Arrays;
-
-/* compiled from: r8-map-id-f62e236920763c998eb624a0ee24bec0d616b5d14d253ce5ce80e1d3a8d76c43 */
+/* compiled from: r8-map-id-a1fbd2bd6d1f506293aad2a8b3024b9d8b92e90e827b38a0958e3a1a37fff2c9 */
 /* loaded from: classes3.dex */
-public final class r55 implements AutoCloseable {
-    public final byte[] a;
-    public boolean b;
+public final /* synthetic */ class r55 implements Runnable {
+    public final /* synthetic */ byte a;
+    public final /* synthetic */ jic b;
+    public final /* synthetic */ Exception c;
 
-    public r55(byte[] bArr) {
-        if (bArr != null) {
-            this.a = (byte[]) bArr.clone();
-        } else {
-            te6.i("Missing recovery phrase");
-            throw null;
+    public /* synthetic */ r55(jic jicVar, Exception exc, byte b) {
+        this.a = b;
+        this.b = jicVar;
+        this.c = exc;
+    }
+
+    @Override // java.lang.Runnable
+    public final void run() {
+        byte b = this.a;
+        Exception exc = this.c;
+        jic jicVar = this.b;
+        switch (b) {
+            case 0:
+                jicVar.a(null, exc.getMessage() != null ? exc.getMessage() : "NULL_ERROR");
+                break;
+            case 1:
+                jicVar.a(null, exc.getMessage() != null ? exc.getMessage() : "NULL_ERROR");
+                break;
+            case 2:
+                jicVar.a(null, exc.getMessage());
+                break;
+            default:
+                jicVar.a(null, exc.getMessage());
+                break;
         }
-    }
-
-    public static boolean e(byte b) {
-        return b == 32 || b == 9 || b == 10 || b == 13 || b == 12 || b == 11;
-    }
-
-    public final void a() {
-        if (this.b) {
-            rmb.g("Recovery phrase is closed");
-        }
-    }
-
-    public final synchronized r55 b() {
-        a();
-        return new r55(this.a);
-    }
-
-    public final synchronized byte[] c() {
-        a();
-        return (byte[]) this.a.clone();
-    }
-
-    @Override // java.lang.AutoCloseable
-    public final synchronized void close() {
-        Arrays.fill(this.a, (byte) 0);
-        this.b = true;
-    }
-
-    public final synchronized boolean d() {
-        return g() == 0;
-    }
-
-    public final synchronized ArrayList f() {
-        ArrayList arrayList;
-        a();
-        arrayList = new ArrayList();
-        int i = 0;
-        while (i < this.a.length) {
-            while (true) {
-                byte[] bArr = this.a;
-                if (i >= bArr.length || !e(bArr[i])) {
-                    break;
-                }
-                i++;
-            }
-            int i2 = i;
-            while (true) {
-                byte[] bArr2 = this.a;
-                if (i2 >= bArr2.length || e(bArr2[i2])) {
-                    break;
-                }
-                i2++;
-            }
-            if (i2 > i) {
-                arrayList.add(new String(this.a, i, i2 - i, StandardCharsets.UTF_8));
-            }
-            i = i2;
-        }
-        return arrayList;
-    }
-
-    public final synchronized int g() {
-        int i;
-        a();
-        i = 0;
-        boolean z = false;
-        for (byte b : this.a) {
-            if (e(b)) {
-                z = false;
-            } else if (!z) {
-                i++;
-                z = true;
-            }
-        }
-        return i;
-    }
-
-    public final String toString() {
-        return "SecretPhrase[redacted]";
     }
 }

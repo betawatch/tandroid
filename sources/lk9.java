@@ -1,124 +1,107 @@
 // default package
 
-import android.content.Context;
-import android.graphics.Canvas;
-import android.graphics.Paint;
+import android.graphics.Rect;
 import android.text.Layout;
-import android.view.View;
-import android.widget.FrameLayout;
-import java.util.ArrayList;
-import java.util.HashSet;
-import org.telegram.tgnet.TLObject;
-import org.telegram.tgnet.tl.TL_iv;
-import org.telegram.ui.Components.AnimatedArrowDrawable;
+import android.text.StaticLayout;
 
-/* compiled from: r8-map-id-f62e236920763c998eb624a0ee24bec0d616b5d14d253ce5ce80e1d3a8d76c43 */
+/* compiled from: r8-map-id-a1fbd2bd6d1f506293aad2a8b3024b9d8b92e90e827b38a0958e3a1a37fff2c9 */
 /* loaded from: classes3.dex */
-public final class lk9 extends FrameLayout implements xsb, frb {
-    public final atb a;
-    public final iv8 b;
-    public final AnimatedArrowDrawable c;
-    public final xk9 d;
-    public final Paint e;
-    public xk0 f;
-    public rm9 h;
-    public boolean n;
+public final class lk9 implements jsb {
+    public final /* synthetic */ byte a = 0;
+    public final Object b;
+    public final /* synthetic */ Object c;
 
-    public lk9(Context context, atb atbVar) {
-        super(context);
-        this.e = new Paint();
-        this.a = atbVar;
-        setClipToPadding(false);
-        setWillNotDraw(false);
-        AnimatedArrowDrawable animatedArrowDrawable = new AnimatedArrowDrawable(etb.v0(etb.ul, atbVar));
-        this.c = animatedArrowDrawable;
-        animatedArrowDrawable.setCallback(new in(this, (byte) 9));
-        byte b = 1;
-        iv8 iv8Var = new iv8(b, context, this);
-        this.b = iv8Var;
-        iv8Var.setOnClickListener(new is8(this, (byte) 9));
-        addView(iv8Var, vxe.e(53, -1, 51));
-        xk9 xk9Var = new xk9(context, atbVar);
-        this.d = xk9Var;
-        xk9Var.setAllowNewlines(false);
-        xk9Var.setTextSize(1, wja.S0);
-        xk9Var.setHint(ue6.M0(2131754003, null));
-        xk9Var.setPadding(0, gl.M(14.0f), 0, gl.M(12.66f));
-        xk9Var.setListener(new ik9(this));
-        xk9Var.setDelegate(new tj9(this, b));
-        addView(xk9Var, vxe.d(-1, -2.0f, 51, 53.0f, 0.0f, 16.0f, 0.0f));
-        updateColors();
+    public lk9(StaticLayout staticLayout, Rect rect) {
+        this.b = staticLayout;
+        this.c = rect;
     }
 
-    @Override // xsb
-    public final void addColorKeys(HashSet hashSet) {
-        hashSet.add(Integer.valueOf(etb.ul));
-        hashSet.add(Integer.valueOf(etb.wl));
-    }
-
-    @Override // android.view.ViewGroup, android.view.View
-    public final void dispatchDraw(Canvas canvas) {
-        rm9 rm9Var = this.h;
-        grb textSelectionHelper = rm9Var != null ? rm9Var.a.getTextSelectionHelper() : null;
-        if (textSelectionHelper != null) {
-            if (this.d.getLayout() != null) {
-                canvas.save();
-                canvas.translate(r1.getPaddingLeft() + r1.getLeft(), r1.getPaddingTop() + r1.getTop());
-                textSelectionHelper.Y(canvas, this, 0);
-                canvas.restore();
-            }
+    @Override // jsb
+    public final Layout a() {
+        byte b = this.a;
+        Object obj = this.b;
+        switch (b) {
+            case 0:
+                return (StaticLayout) obj;
+            default:
+                y7d y7dVar = (y7d) obj;
+                z7d z7dVar = y7dVar.h;
+                if (z7dVar != null) {
+                    return z7dVar;
+                }
+                z7d z7dVar2 = new z7d(y7dVar);
+                y7dVar.h = z7dVar2;
+                return z7dVar2;
         }
-        super.dispatchDraw(canvas);
     }
 
-    public xk9 getEditText() {
-        return this.d;
-    }
-
-    public xk0 getRow() {
-        return this.f;
-    }
-
-    @Override // frb
-    public final void k(ArrayList arrayList) {
-        xk9 xk9Var = this.d;
-        Layout layout = xk9Var.getLayout();
-        if (layout == null) {
-            return;
+    @Override // jsb
+    public final Rect c() {
+        switch (this.a) {
+            case 0:
+                return (Rect) this.c;
+            default:
+                return null;
         }
-        arrayList.add(new jk9(this, layout, xk9Var.getPaddingLeft() + xk9Var.getLeft(), xk9Var.getPaddingTop() + xk9Var.getTop()));
     }
 
-    @Override // android.view.View
-    public final void onDraw(Canvas canvas) {
-        xk0 xk0Var = this.f;
-        if (xk0Var != null) {
-            TL_iv.PageBlock pageBlock = xk0Var.b;
-            if ((pageBlock instanceof TL_iv.pageBlockDetails) && ((TL_iv.pageBlockDetails) pageBlock).open) {
-                return;
-            }
+    @Override // jsb
+    public final CharSequence getPrefix() {
+        byte b = this.a;
+        return null;
+    }
+
+    @Override // jsb
+    public final int getRow() {
+        switch (this.a) {
+            case 0:
+                return 0;
+            default:
+                return ((xr9) this.c).X;
         }
-        canvas.drawRect(0.0f, r0 - 1, getMeasuredWidth(), getMeasuredHeight(), this.e);
     }
 
-    @Override // android.widget.FrameLayout, android.view.View
-    public final void onMeasure(int i, int i2) {
-        super.onMeasure(View.MeasureSpec.makeMeasureSpec(View.MeasureSpec.getSize(i), TLObject.FLAG_30), i2);
+    @Override // jsb
+    public final CharSequence getText() {
+        switch (this.a) {
+            case 0:
+                StaticLayout staticLayout = (StaticLayout) this.b;
+                if (staticLayout != null) {
+                    return staticLayout.getText();
+                }
+                return null;
+            default:
+                Layout a = a();
+                if (a != null) {
+                    return a.getText();
+                }
+                return null;
+        }
     }
 
-    public void setLocked(boolean z) {
-        this.d.setLocked(z);
+    @Override // jsb
+    public final int getX() {
+        switch (this.a) {
+            case 0:
+                return 0;
+            default:
+                xr9 xr9Var = (xr9) this.c;
+                return (xr9Var.V - xr9Var.m0) + ((y7d) this.b).b;
+        }
     }
 
-    @Override // xsb
-    public final void updateColors() {
-        this.d.updateColors();
-        int i = etb.ul;
-        atb atbVar = this.a;
-        int v0 = etb.v0(i, atbVar);
-        AnimatedArrowDrawable animatedArrowDrawable = this.c;
-        animatedArrowDrawable.a.setColor(v0);
-        animatedArrowDrawable.invalidateSelf();
-        this.e.setColor(etb.v0(etb.wl, atbVar));
+    @Override // jsb
+    public final int getY() {
+        switch (this.a) {
+            case 0:
+                return 0;
+            default:
+                return ((xr9) this.c).W + ((y7d) this.b).c;
+        }
+    }
+
+    public lk9(xr9 xr9Var, y7d y7dVar) {
+        this.c = xr9Var;
+        this.b = y7dVar;
     }
 }

@@ -1,18 +1,17 @@
 // default package
 
-/* compiled from: r8-map-id-f62e236920763c998eb624a0ee24bec0d616b5d14d253ce5ce80e1d3a8d76c43 */
-/* loaded from: classes2.dex */
-public final class v94 {
-    public final int a;
-    public final long b;
+/* compiled from: r8-map-id-a1fbd2bd6d1f506293aad2a8b3024b9d8b92e90e827b38a0958e3a1a37fff2c9 */
+/* loaded from: classes.dex */
+public abstract class v94 {
+    public static final Class a;
 
-    public v94(long j, int i, long j2) {
-        this.a = i;
-        this.b = j2;
-    }
-
-    public final int hashCode() {
-        long j = this.b;
-        return (int) (j ^ (j >>> 32));
+    static {
+        Class<?> cls;
+        try {
+            cls = Class.forName("androidx.datastore.preferences.protobuf.ExtensionRegistry");
+        } catch (ClassNotFoundException unused) {
+            cls = null;
+        }
+        a = cls;
     }
 }

@@ -1,19 +1,25 @@
 // default package
 
-/* compiled from: r8-map-id-f62e236920763c998eb624a0ee24bec0d616b5d14d253ce5ce80e1d3a8d76c43 */
-/* loaded from: classes.dex */
-public final class gwd implements hv7 {
-    public static final gwd a = new gwd();
+import com.google.android.gms.tasks.TaskCompletionSource;
 
-    static {
-        psb.z(psb.p(uid.class, new nhd(1)));
+/* compiled from: r8-map-id-a1fbd2bd6d1f506293aad2a8b3024b9d8b92e90e827b38a0958e3a1a37fff2c9 */
+/* loaded from: classes.dex */
+public final class gwd extends iye {
+    public final /* synthetic */ TaskCompletionSource b;
+    public final /* synthetic */ oxd c;
+
+    public gwd(TaskCompletionSource taskCompletionSource, oxd oxdVar) {
+        this.b = taskCompletionSource;
+        this.c = oxdVar;
     }
 
-    @Override // t44
-    public final /* synthetic */ void a(Object obj, Object obj2) {
-        if (obj != null) {
-            throw new ClassCastException();
-        }
-        throw null;
+    @Override // o3f
+    public final void t(fhe fheVar) {
+        q6f.a(fheVar.a, null, this.b);
+    }
+
+    @Override // o3f
+    public final void zze() {
+        this.c.T();
     }
 }

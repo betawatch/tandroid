@@ -1,216 +1,88 @@
 // default package
 
-import android.text.TextPaint;
-import android.text.style.ClickableSpan;
+import android.content.Context;
+import android.graphics.Canvas;
+import android.graphics.RectF;
+import android.os.SystemClock;
 import android.view.View;
 
-/* compiled from: r8-map-id-f62e236920763c998eb624a0ee24bec0d616b5d14d253ce5ce80e1d3a8d76c43 */
+/* compiled from: r8-map-id-a1fbd2bd6d1f506293aad2a8b3024b9d8b92e90e827b38a0958e3a1a37fff2c9 */
 /* loaded from: classes2.dex */
-public final class vg1 extends ClickableSpan {
-    public final /* synthetic */ byte a = 1;
-    public final int b;
-    public final Object c;
-    public final Object d;
+public abstract class vg1 extends psa {
+    public final /* synthetic */ xg1 q0;
 
-    public vg1(bh1 bh1Var, int i, ut0 ut0Var) {
-        this.d = bh1Var;
-        this.b = i;
-        this.c = ut0Var;
+    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
+    public vg1(xg1 xg1Var, Context context) {
+        super(context, null);
+        this.q0 = xg1Var;
     }
 
-    @Override // android.text.style.ClickableSpan
-    public final void onClick(View view) {
-        byte b = this.a;
-        Object obj = this.d;
-        switch (b) {
-            case 0:
-                final ut0 ut0Var = (ut0) this.c;
-                hx5 K = hx5.K((bh1) obj, view);
-                final byte b2 = 0;
-                char c = 1;
-                int i = this.b;
-                K.h(new Runnable() { // from class: ug1
-                    @Override // java.lang.Runnable
-                    public final void run() {
-                        byte b3 = b2;
-                        ut0 ut0Var2 = ut0Var;
-                        switch (b3) {
-                            case 0:
-                                if (ut0Var2.g != 3) {
-                                    ut0Var2.g = 3;
-                                    ut0Var2.c = 0;
-                                    ut0Var2.d = false;
-                                    ut0Var2.i = false;
-                                    ut0Var2.f = 0L;
-                                    ut0Var2.j = null;
-                                    ut0Var2.h = false;
-                                    ut0Var2.a();
-                                    break;
-                                }
-                                break;
-                            case 1:
-                                if (ut0Var2.g != 2) {
-                                    ut0Var2.g = 2;
-                                    ut0Var2.c = 0;
-                                    ut0Var2.d = false;
-                                    ut0Var2.i = false;
-                                    ut0Var2.f = 0L;
-                                    ut0Var2.j = null;
-                                    ut0Var2.h = false;
-                                    ut0Var2.a();
-                                    break;
-                                }
-                                break;
-                            default:
-                                if (ut0Var2.g != 1) {
-                                    ut0Var2.g = 1;
-                                    ut0Var2.c = 0;
-                                    ut0Var2.d = false;
-                                    ut0Var2.i = false;
-                                    ut0Var2.f = 0L;
-                                    ut0Var2.j = null;
-                                    ut0Var2.h = false;
-                                    ut0Var2.a();
-                                    break;
-                                }
-                                break;
-                        }
+    public final void Z(Canvas canvas, RectF rectF) {
+        boolean z;
+        long uptimeMillis = SystemClock.uptimeMillis();
+        xg1 xg1Var = this.q0;
+        if (xg1Var.w.d1()) {
+            canvas.save();
+            canvas.clipRect(rectF);
+            drawChild(canvas, xg1Var.w, uptimeMillis);
+            canvas.restore();
+            return;
+        }
+        canvas.save();
+        canvas.clipRect(rectF);
+        canvas.translate(0.0f, xg1Var.w.getY());
+        xg1Var.w.getClass();
+        int i = 0;
+        while (true) {
+            int childCount = xg1Var.w.getChildCount();
+            ru ruVar = xg1Var.w;
+            if (i >= childCount) {
+                ruVar.getClass();
+                canvas.restore();
+                return;
+            }
+            View childAt = ruVar.getChildAt(i);
+            RectF rectF2 = xg1Var.Q0;
+            if (rectF == null || xg1Var.w == null || childAt == null) {
+                z = false;
+            } else {
+                rectF2.set(childAt.getX(), xg1Var.w.getY() + childAt.getY(), childAt.getX() + childAt.getWidth(), xg1Var.w.getY() + childAt.getY() + childAt.getHeight());
+                z = !rectF2.intersect(rectF);
+            }
+            if (!z) {
+                if (childAt instanceof ld2) {
+                    canvas.save();
+                    canvas.translate(childAt.getX(), childAt.getY());
+                    ld2 ld2Var = (ld2) childAt;
+                    if (ld2Var.L0()) {
+                        canvas.save();
+                        canvas.translate(0.0f, ld2Var.W);
+                        ld2Var.M0(canvas, true, false);
+                        canvas.restore();
                     }
-                }, ue6.M0(2131752445, null), i == 3);
-                final byte b3 = 2;
-                boolean z = i == 2;
-                String M0 = ue6.M0(2131752443, null);
-                final char c2 = c == true ? 1 : 0;
-                K.h(new Runnable() { // from class: ug1
-                    @Override // java.lang.Runnable
-                    public final void run() {
-                        byte b32 = c2;
-                        ut0 ut0Var2 = ut0Var;
-                        switch (b32) {
-                            case 0:
-                                if (ut0Var2.g != 3) {
-                                    ut0Var2.g = 3;
-                                    ut0Var2.c = 0;
-                                    ut0Var2.d = false;
-                                    ut0Var2.i = false;
-                                    ut0Var2.f = 0L;
-                                    ut0Var2.j = null;
-                                    ut0Var2.h = false;
-                                    ut0Var2.a();
-                                    break;
-                                }
-                                break;
-                            case 1:
-                                if (ut0Var2.g != 2) {
-                                    ut0Var2.g = 2;
-                                    ut0Var2.c = 0;
-                                    ut0Var2.d = false;
-                                    ut0Var2.i = false;
-                                    ut0Var2.f = 0L;
-                                    ut0Var2.j = null;
-                                    ut0Var2.h = false;
-                                    ut0Var2.a();
-                                    break;
-                                }
-                                break;
-                            default:
-                                if (ut0Var2.g != 1) {
-                                    ut0Var2.g = 1;
-                                    ut0Var2.c = 0;
-                                    ut0Var2.d = false;
-                                    ut0Var2.i = false;
-                                    ut0Var2.f = 0L;
-                                    ut0Var2.j = null;
-                                    ut0Var2.h = false;
-                                    ut0Var2.a();
-                                    break;
-                                }
-                                break;
-                        }
+                    canvas.restore();
+                    xg1Var.w.drawChild(canvas, childAt, uptimeMillis);
+                    if (ld2Var.l2()) {
+                        canvas.save();
+                        canvas.translate(ld2Var.getX(), ld2Var.getY());
+                        ld2Var.i1(canvas);
+                        canvas.restore();
                     }
-                }, M0, z);
-                K.h(new Runnable() { // from class: ug1
-                    @Override // java.lang.Runnable
-                    public final void run() {
-                        byte b32 = b3;
-                        ut0 ut0Var2 = ut0Var;
-                        switch (b32) {
-                            case 0:
-                                if (ut0Var2.g != 3) {
-                                    ut0Var2.g = 3;
-                                    ut0Var2.c = 0;
-                                    ut0Var2.d = false;
-                                    ut0Var2.i = false;
-                                    ut0Var2.f = 0L;
-                                    ut0Var2.j = null;
-                                    ut0Var2.h = false;
-                                    ut0Var2.a();
-                                    break;
-                                }
-                                break;
-                            case 1:
-                                if (ut0Var2.g != 2) {
-                                    ut0Var2.g = 2;
-                                    ut0Var2.c = 0;
-                                    ut0Var2.d = false;
-                                    ut0Var2.i = false;
-                                    ut0Var2.f = 0L;
-                                    ut0Var2.j = null;
-                                    ut0Var2.h = false;
-                                    ut0Var2.a();
-                                    break;
-                                }
-                                break;
-                            default:
-                                if (ut0Var2.g != 1) {
-                                    ut0Var2.g = 1;
-                                    ut0Var2.c = 0;
-                                    ut0Var2.d = false;
-                                    ut0Var2.i = false;
-                                    ut0Var2.f = 0L;
-                                    ut0Var2.j = null;
-                                    ut0Var2.h = false;
-                                    ut0Var2.a();
-                                    break;
-                                }
-                                break;
-                        }
+                } else {
+                    boolean z2 = childAt instanceof em1;
+                    ru ruVar2 = xg1Var.w;
+                    if (z2) {
+                        ruVar2.drawChild(canvas, childAt, uptimeMillis);
+                        canvas.save();
+                        canvas.translate(childAt.getX(), childAt.getY());
+                        ((em1) childAt).L(canvas);
+                        canvas.restore();
+                    } else {
+                        ruVar2.drawChild(canvas, childAt, uptimeMillis);
                     }
-                }, ue6.M0(2131752444, null), i == 1);
-                K.Y(5);
-                K.t = false;
-                K.s = (short) 0;
-                K.d0(gl.M(24.0f), -gl.M(24.0f));
-                K.c0();
-                break;
-            default:
-                Runnable runnable = (Runnable) obj;
-                if (runnable != null) {
-                    runnable.run();
-                    break;
                 }
-                break;
+            }
+            i++;
         }
-    }
-
-    @Override // android.text.style.ClickableSpan, android.text.style.CharacterStyle
-    public final void updateDrawState(TextPaint textPaint) {
-        switch (this.a) {
-            case 0:
-                textPaint.setUnderlineText(false);
-                textPaint.setColor(textPaint.linkColor);
-                break;
-            default:
-                super.updateDrawState(textPaint);
-                textPaint.setUnderlineText(false);
-                textPaint.setColor(etb.v0(this.b, (atb) this.c));
-                break;
-        }
-    }
-
-    public vg1(int i, atb atbVar, Runnable runnable) {
-        this.b = i;
-        this.c = atbVar;
-        this.d = runnable;
     }
 }

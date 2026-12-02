@@ -1,102 +1,28 @@
 // default package
 
-/* compiled from: r8-map-id-f62e236920763c998eb624a0ee24bec0d616b5d14d253ce5ce80e1d3a8d76c43 */
+/* compiled from: r8-map-id-a1fbd2bd6d1f506293aad2a8b3024b9d8b92e90e827b38a0958e3a1a37fff2c9 */
 /* loaded from: classes.dex */
-public final class l19 implements fic {
-    public final /* synthetic */ byte a;
-    public boolean b = false;
-    public boolean c = false;
-    public pc4 d;
-    public final iv7 e;
+public final class l19 {
+    public final int a;
+    public final boolean b;
 
-    public /* synthetic */ l19(iv7 iv7Var, byte b) {
-        this.a = b;
-        this.e = iv7Var;
+    public l19(int i, boolean z) {
+        this.a = i;
+        this.b = z;
     }
 
-    @Override // fic
-    public final fic b(String str) {
-        byte b = this.a;
-        iv7 iv7Var = this.e;
-        switch (b) {
-            case 0:
-                if (this.b) {
-                    throw new w44("Cannot encode a second value in the ValueEncoderContext");
-                }
-                this.b = true;
-                ((j19) iv7Var).i(this.d, str, this.c);
-                return this;
-            case 1:
-                if (this.b) {
-                    throw new w44("Cannot encode a second value in the ValueEncoderContext");
-                }
-                this.b = true;
-                ((kid) iv7Var).c(this.d, str, this.c);
-                return this;
-            case 2:
-                if (this.b) {
-                    throw new w44("Cannot encode a second value in the ValueEncoderContext");
-                }
-                this.b = true;
-                ((ajd) iv7Var).c(this.d, str, this.c);
-                return this;
-            case 3:
-                if (this.b) {
-                    throw new w44("Cannot encode a second value in the ValueEncoderContext");
-                }
-                this.b = true;
-                ((atd) iv7Var).c(this.d, str, this.c);
-                return this;
-            default:
-                if (this.b) {
-                    throw new w44("Cannot encode a second value in the ValueEncoderContext");
-                }
-                this.b = true;
-                ((evd) iv7Var).c(this.d, str, this.c);
-                return this;
+    public final boolean equals(Object obj) {
+        if (this == obj) {
+            return true;
         }
+        if (obj == null || l19.class != obj.getClass()) {
+            return false;
+        }
+        l19 l19Var = (l19) obj;
+        return this.a == l19Var.a && this.b == l19Var.b;
     }
 
-    @Override // fic
-    public final fic c(boolean z) {
-        byte b = this.a;
-        iv7 iv7Var = this.e;
-        switch (b) {
-            case 0:
-                if (this.b) {
-                    throw new w44("Cannot encode a second value in the ValueEncoderContext");
-                }
-                this.b = true;
-                ((j19) iv7Var).c(this.d, z ? 1 : 0, this.c);
-                return this;
-            case 1:
-                if (this.b) {
-                    throw new w44("Cannot encode a second value in the ValueEncoderContext");
-                }
-                this.b = true;
-                ((kid) iv7Var).h(this.d, z ? 1 : 0, this.c);
-                return this;
-            case 2:
-                if (this.b) {
-                    throw new w44("Cannot encode a second value in the ValueEncoderContext");
-                }
-                this.b = true;
-                ((ajd) iv7Var).h(this.d, z ? 1 : 0, this.c);
-                return this;
-            case 3:
-                if (this.b) {
-                    throw new w44("Cannot encode a second value in the ValueEncoderContext");
-                }
-                this.b = true;
-                ((atd) iv7Var).h(this.d, z ? 1 : 0, this.c);
-                return this;
-            default:
-                if (this.b) {
-                    throw new w44("Cannot encode a second value in the ValueEncoderContext");
-                }
-                this.b = true;
-                ((evd) iv7Var).h(this.d, z ? 1 : 0, this.c);
-                return this;
-        }
+    public final int hashCode() {
+        return (this.a * 31) + (this.b ? 1 : 0);
     }
 }

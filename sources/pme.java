@@ -1,17 +1,9 @@
 // default package
 
-import java.util.concurrent.Executor;
-
-/* compiled from: r8-map-id-f62e236920763c998eb624a0ee24bec0d616b5d14d253ce5ce80e1d3a8d76c43 */
+/* compiled from: r8-map-id-a1fbd2bd6d1f506293aad2a8b3024b9d8b92e90e827b38a0958e3a1a37fff2c9 */
 /* loaded from: classes.dex */
-public final class pme {
-    public static final pme d = new pme(null, null);
-    public final Runnable a;
-    public final Executor b;
-    public pme c;
-
-    public pme(Runnable runnable, Executor executor) {
-        this.a = runnable;
-        this.b = executor;
+public abstract class pme {
+    public static String a(int i) {
+        return jg4.n(i, "activity with result code: ", " indicating not RESULT_OK");
     }
 }

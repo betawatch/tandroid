@@ -1,52 +1,32 @@
 // default package
 
-import android.webkit.GeolocationPermissions;
+import android.os.Bundle;
+import org.telegram.messenger.beta.R;
+import org.telegram.tgnet.TLRPC;
 
-/* compiled from: r8-map-id-f62e236920763c998eb624a0ee24bec0d616b5d14d253ce5ce80e1d3a8d76c43 */
-/* loaded from: classes3.dex */
-public final /* synthetic */ class pv0 implements su2 {
-    public final /* synthetic */ byte a;
-    public final /* synthetic */ vv0 b;
-    public final /* synthetic */ GeolocationPermissions.Callback c;
-    public final /* synthetic */ String d;
+/* compiled from: r8-map-id-a1fbd2bd6d1f506293aad2a8b3024b9d8b92e90e827b38a0958e3a1a37fff2c9 */
+/* loaded from: classes2.dex */
+public final class pv0 extends bw1 {
+    public boolean Nd;
+    public final /* synthetic */ TLRPC.User Od;
+    public final /* synthetic */ long Pd;
+    public final /* synthetic */ ow0 Qd;
 
-    public /* synthetic */ pv0(vv0 vv0Var, GeolocationPermissions.Callback callback, String str, byte b) {
-        this.a = b;
-        this.b = vv0Var;
-        this.c = callback;
-        this.d = str;
+    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
+    public pv0(ow0 ow0Var, Bundle bundle, TLRPC.User user, long j) {
+        super(bundle);
+        this.Qd = ow0Var;
+        this.Od = user;
+        this.Pd = j;
     }
 
-    @Override // su2
-    public final void accept(Object obj) {
-        byte b = this.a;
-        byte b2 = 1;
-        String str = this.d;
-        GeolocationPermissions.Callback callback = this.c;
-        vv0 vv0Var = this.b;
-        Boolean bool = (Boolean) obj;
-        switch (b) {
-            case 0:
-                if (vv0Var.a != null) {
-                    vv0Var.a = null;
-                    if (!bool.booleanValue()) {
-                        callback.invoke(str, false, false);
-                        break;
-                    } else {
-                        pv0 pv0Var = new pv0(vv0Var, callback, str, b2);
-                        boolean z = cw0.R0;
-                        vv0Var.e.R.R(new String[]{"android.permission.ACCESS_COARSE_LOCATION", "android.permission.ACCESS_FINE_LOCATION"}, pv0Var);
-                        break;
-                    }
-                }
-                break;
-            default:
-                callback.invoke(str, bool.booleanValue(), false);
-                if (bool.booleanValue()) {
-                    vv0Var.e.R.U = true;
-                    break;
-                }
-                break;
+    @Override // bw1, org.telegram.ui.ActionBar.e
+    public final void onBecomeFullyVisible() {
+        super.onBecomeFullyVisible();
+        if (this.Nd) {
+            return;
         }
+        this.Nd = true;
+        b41.b0(this).I(R.raw.contact_check, pf6.a0(null, null, 2131751696, mhc.r(this.Od)), ol.O2(pf6.a0(null, null, 2131751697, mhc.r(this.Qd.V)), -1, 0, new vt(this, this.Pd, (byte) 3), null)).j();
     }
 }

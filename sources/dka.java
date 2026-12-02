@@ -1,379 +1,201 @@
 // default package
 
 import android.content.Context;
-import android.graphics.Bitmap;
+import android.graphics.Canvas;
+import android.graphics.ColorFilter;
 import android.graphics.drawable.Drawable;
-import android.net.ConnectivityManager;
-import android.net.NetworkInfo;
-import android.util.SparseIntArray;
-import android.view.View;
-import j$.util.Objects;
-import java.util.AbstractSet;
-import java.util.ArrayList;
-import java.util.HashMap;
-import java.util.HashSet;
-import java.util.Iterator;
-import org.telegram.tgnet.TLRPC;
-import org.telegram.tgnet.tl.TL_stars;
-import org.telegram.tgnet.tl.TL_stories;
-import org.telegram.ui.Components.ThemeEditorView;
-import org.telegram.ui.Components.d0;
-import org.telegram.ui.Components.v;
+import org.telegram.messenger.beta.R;
 
-/* compiled from: r8-map-id-f62e236920763c998eb624a0ee24bec0d616b5d14d253ce5ce80e1d3a8d76c43 */
+/* compiled from: r8-map-id-a1fbd2bd6d1f506293aad2a8b3024b9d8b92e90e827b38a0958e3a1a37fff2c9 */
 /* loaded from: classes2.dex */
-public final /* synthetic */ class dka implements Runnable {
-    public final /* synthetic */ byte a;
-    public final /* synthetic */ Object b;
-    public final /* synthetic */ int c;
-    public final /* synthetic */ Object d;
-    public final /* synthetic */ Object e;
+public final class dka extends Drawable {
+    public long a = 0;
+    public final float[] b = {0.0f, -0.5f};
+    public final Drawable c;
+    public final Drawable d;
+    public final Drawable e;
+    public final byte f;
 
-    public /* synthetic */ dka(int i, Object obj, Object obj2, Object obj3, byte b) {
-        this.a = b;
-        this.c = i;
-        this.b = obj;
-        this.d = obj2;
-        this.e = obj3;
-    }
-
-    @Override // java.lang.Runnable
-    public final void run() {
-        int i;
-        byte b = this.a;
-        int i2 = this.c;
-        Object obj = this.e;
-        Object obj2 = this.d;
-        Object obj3 = this.b;
-        switch (b) {
-            case 0:
-                ij.c0(i2, (TLRPC.TL_error) obj2, ((foa) obj3).y1, (TLRPC.TL_messages_editMessage) obj, new Object[0]);
-                return;
-            case 1:
-                ((foa) obj3).N0((z77) obj2, (View) obj, i2, false);
-                return;
-            case 2:
-                ((foa) obj3).B0(i2, (TL_stories.StoryItem) obj2, (String) obj);
-                return;
-            case 3:
-                bna bnaVar = (bna) obj3;
-                ArrayList arrayList = (ArrayList) obj2;
-                String str = (String) obj;
-                foa foaVar = bnaVar.w;
-                if (bnaVar.h != 0) {
-                    if (i2 == bnaVar.n) {
-                        int b2 = bnaVar.b();
-                        bnaVar.f = arrayList;
-                        bnaVar.s--;
-                        int b3 = bnaVar.b();
-                        if (bnaVar.s == 0 || b3 != 0) {
-                            foaVar.z1(false);
-                        }
-                        int i3 = 0;
-                        while (true) {
-                            zma[] zmaVarArr = foaVar.n0;
-                            if (i3 < zmaVarArr.length) {
-                                zma zmaVar = zmaVarArr[i3];
-                                if (zmaVar.F == bnaVar.r) {
-                                    if (bnaVar.s == 0 && b3 == 0) {
-                                        zmaVar.w.d.setText(ue6.a0("NoResultFoundFor", null, 2131747884, str));
-                                        zmaVarArr[i3].w.f.setVisibility(8);
-                                        zmaVarArr[i3].w.e(false, true);
-                                    } else if (b2 == 0) {
-                                        foaVar.i(zmaVar.h, 0, null);
-                                    }
-                                }
-                                i3++;
-                            } else {
-                                bnaVar.f();
-                            }
-                        }
-                    }
-                    bnaVar.h = 0;
-                    return;
-                }
-                return;
-            case 4:
-                int i4 = this.c;
-                xza xzaVar = new xza((Context) obj3, i4, dgc.h(i4).e(), (atb) obj2, null);
-                xzaVar.i2((TL_stars.SavedStarGift) obj, null);
-                xzaVar.show();
-                return;
-            case 5:
-                m8b m8bVar = (m8b) obj3;
-                m8bVar.m((Bitmap) obj2, this.c, m8bVar.U, m8bVar.V, (pe8) obj);
-                return;
-            case 6:
-                xab xabVar = (xab) obj3;
-                ArrayList arrayList2 = (ArrayList) obj2;
-                TL_stories.TL_stories_stories tL_stories_stories = (TL_stories.TL_stories_stories) obj;
-                AbstractSet abstractSet = xabVar.k;
-                int i5 = xabVar.f;
-                AbstractSet abstractSet2 = xabVar.l;
-                xabVar.A = -1;
-                StringBuilder sb = new StringBuilder("StoriesList ");
-                byte b4 = xabVar.e;
-                sb.append((int) b4);
-                sb.append("{");
-                long j = xabVar.d;
-                sb.append(j);
-                sb.append("} loaded {");
-                sb.append(ebb.k0(arrayList2));
-                nm9.r("}", sb);
-                ArrayList arrayList3 = xabVar.g;
-                arrayList3.clear();
-                arrayList3.addAll(tL_stories_stories.pinned_to_top);
-                int i6 = xabVar.c;
-                fg7.s1(i6).j4(tL_stories_stories.users, false);
-                fg7.s1(i6).c4(tL_stories_stories.chats, false);
-                vi7.a0(i6).n1(tL_stories_stories.users, tL_stories_stories.chats, true, true);
-                xabVar.u = false;
-                xabVar.s = tL_stories_stories.count;
-                for (int i7 = 0; i7 < arrayList2.size(); i7++) {
-                    xabVar.t((z77) arrayList2.get(i7), false);
-                }
-                boolean z = abstractSet2.size() >= xabVar.s;
-                xabVar.r = z;
-                if (z) {
-                    Iterator it = abstractSet.iterator();
-                    while (it.hasNext()) {
-                        Integer num = (Integer) it.next();
-                        int intValue = num.intValue();
-                        if (!abstractSet2.contains(num)) {
-                            it.remove();
-                            xabVar.u(intValue, false);
-                        }
-                    }
-                } else if (i5 <= 0) {
-                    if (i2 == -1) {
-                        if (!abstractSet2.isEmpty()) {
-                            ArrayList arrayList4 = new ArrayList(abstractSet2);
-                            for (int i8 = 0; i8 < arrayList4.size(); i8++) {
-                                Integer num2 = (Integer) arrayList4.get(i8);
-                                int intValue2 = num2.intValue();
-                                if (!arrayList3.contains(num2)) {
-                                    i2 = intValue2;
-                                }
-                            }
-                        }
-                        i2 = -1;
-                    }
-                    int n = xabVar.n();
-                    Iterator it2 = abstractSet.iterator();
-                    while (it2.hasNext()) {
-                        Integer num3 = (Integer) it2.next();
-                        int intValue3 = num3.intValue();
-                        if (!abstractSet2.contains(num3) && intValue3 >= i2 && intValue3 <= n) {
-                            it2.remove();
-                            xabVar.u(intValue3, false);
-                        }
-                    }
-                }
-                xabVar.d(true);
-                if (xabVar.r) {
-                    HashMap hashMap = xab.B;
-                    if (hashMap == null) {
-                        hashMap = new HashMap();
-                        xab.B = hashMap;
-                    }
-                    hashMap.put(Integer.valueOf(Objects.hash(Integer.valueOf(i6), Integer.valueOf(b4), Long.valueOf(j), Integer.valueOf(i5))), Long.valueOf(System.currentTimeMillis()));
-                } else {
-                    xabVar.w();
-                }
-                xabVar.x();
-                return;
-            case 7:
-                dkb dkbVar = (dkb) obj3;
-                String[] strArr = (String[]) obj2;
-                String str2 = (String) obj;
-                HashSet hashSet = new HashSet();
-                ArrayList arrayList5 = new ArrayList();
-                int i9 = dkbVar.a;
-                nv6.d0(i9).W(strArr, str2, true, new dg(dkbVar, str2, this.c, hashSet, arrayList5), wja.E && dgc.h(i9).p());
-                return;
-            case 8:
-                dkb dkbVar2 = (dkb) obj3;
-                String str3 = (String) obj2;
-                ArrayList arrayList6 = (ArrayList) obj;
-                if (i2 == dkbVar2.L) {
-                    dkbVar2.K = str3;
-                    dkbVar2.J = (byte) 2;
-                    arrayList6.remove(arrayList6.size() - 1);
-                    if (arrayList6.isEmpty()) {
-                        dkbVar2.y = true;
-                        dkbVar2.f();
-                        return;
-                    }
-                    dkbVar2.y = false;
-                    dkbVar2.w = false;
-                    dkbVar2.b();
-                    idb idbVar = dkbVar2.d;
-                    if (idbVar != null) {
-                        idbVar.setVisibility(0);
-                        dkbVar2.d.invalidate();
-                    }
-                    dkbVar2.x = arrayList6;
-                    c30 c30Var = dkbVar2.f;
-                    if (c30Var != null) {
-                        c30Var.f();
-                        return;
-                    }
-                    return;
-                }
-                return;
-            case 9:
-                c1 c1Var = (c1) obj3;
-                SparseIntArray sparseIntArray = (SparseIntArray) obj2;
-                we7 we7Var = (we7) obj;
-                if (i2 != etb.wm) {
-                    c1Var.run();
-                    return;
-                } else {
-                    etb.km = sparseIntArray;
-                    we7Var.run();
-                    return;
-                }
-            case 10:
-                d0 d0Var = (d0) obj3;
-                ArrayList arrayList7 = (ArrayList) obj2;
-                ArrayList arrayList8 = (ArrayList) obj;
-                ThemeEditorView.EditorAlert editorAlert = d0Var.r;
-                v vVar = editorAlert.i1;
-                if (i2 == d0Var.d) {
-                    d0 d0Var2 = editorAlert.o1;
-                    if (vVar.getAdapter() != d0Var2) {
-                        editorAlert.v1 = editorAlert.y0();
-                        vVar.setAdapter(d0Var2);
-                        d0Var2.f();
-                    }
-                    boolean z2 = !d0Var.e.isEmpty() && arrayList7.isEmpty();
-                    r5 = (d0Var.e.isEmpty() && arrayList7.isEmpty()) ? (byte) 1 : (byte) 0;
-                    if (z2) {
-                        editorAlert.v1 = editorAlert.y0();
-                    }
-                    d0Var.e = arrayList7;
-                    d0Var.f = arrayList8;
-                    d0Var.f();
-                    if (r5 == 0 && !z2 && (i = editorAlert.v1) > 0) {
-                        editorAlert.m1.g1(0, -i);
-                        editorAlert.v1 = -1000;
-                    }
-                    editorAlert.k1.c();
-                    return;
-                }
-                return;
-            case 11:
-                ewb ewbVar = (ewb) obj3;
-                Bitmap bitmap = (Bitmap) obj;
-                Drawable drawable = ((qf2) obj2).b;
-                if (drawable instanceof tk7) {
-                    tk7 tk7Var = (tk7) drawable;
-                    tk7Var.r(i2, ewb.f(bitmap));
-                    tk7Var.s(ewbVar.M);
-                    ewbVar.invalidate();
-                    return;
-                }
-                return;
-            case 12:
-                qyb qybVar = (qyb) obj3;
-                TLRPC.TL_messageMediaToDo tL_messageMediaToDo = (TLRPC.TL_messageMediaToDo) obj2;
-                ov1 ov1Var = (ov1) obj;
-                int i10 = 0;
-                while (i10 < tL_messageMediaToDo.todo.list.size()) {
-                    if (tL_messageMediaToDo.todo.list.get(i10).id == i2) {
-                        tL_messageMediaToDo.todo.list.remove(i10);
-                        i10--;
-                    }
-                    i10++;
-                }
-                int i11 = 0;
-                while (i11 < tL_messageMediaToDo.completions.size()) {
-                    if (tL_messageMediaToDo.completions.get(i11).id == i2) {
-                        tL_messageMediaToDo.completions.remove(i11);
-                        if (tL_messageMediaToDo.completions.isEmpty()) {
-                            tL_messageMediaToDo.flags &= -2;
-                        }
-                        i11--;
-                    }
-                    i11++;
-                }
-                qybVar.H.k.media = tL_messageMediaToDo;
-                ov1Var.getSendMessagesHelper().s(qybVar.H, null, null, null, null, null, null, null, false, false, null);
-                ov1Var.Fd(false);
-                qybVar.b(false);
-                return;
-            case 13:
-                g2c g2cVar = (g2c) obj3;
-                ArrayList arrayList9 = (ArrayList) obj2;
-                ArrayList arrayList10 = (ArrayList) obj;
-                ArrayList arrayList11 = g2cVar.d;
-                ArrayList arrayList12 = g2cVar.c;
-                if (i2 == g2cVar.f) {
-                    arrayList12.clear();
-                    arrayList11.clear();
-                    if (arrayList9 != null) {
-                        arrayList12.addAll(arrayList9);
-                        arrayList11.addAll(arrayList10);
-                    }
-                    g2cVar.f();
-                    boolean isEmpty = arrayList12.isEmpty();
-                    j44 j44Var = g2cVar.h.r;
-                    if (isEmpty) {
-                        j44Var.setVisibility(0);
-                        return;
-                    } else {
-                        j44Var.setVisibility(8);
-                        return;
-                    }
-                }
-                return;
-            default:
-                la0 la0Var = (la0) obj3;
-                db0 db0Var = (db0) obj2;
-                Runnable runnable = (Runnable) obj;
-                xw9 xw9Var = (xw9) la0Var.f;
-                try {
-                    try {
-                        xw9 xw9Var2 = (xw9) la0Var.c;
-                        Objects.requireNonNull(xw9Var2);
-                        xw9Var.f(new tfc(xw9Var2, r5));
-                        NetworkInfo activeNetworkInfo = ((ConnectivityManager) ((Context) la0Var.a).getSystemService("connectivity")).getActiveNetworkInfo();
-                        if (activeNetworkInfo == null || !activeNetworkInfo.isConnected()) {
-                            xw9Var.f(new af((Object) la0Var, (Object) db0Var, i2, (byte) 20));
-                        } else {
-                            la0Var.a(db0Var, i2);
-                        }
-                    } catch (ulb unused) {
-                        ((un3) la0Var.d).F(db0Var, i2 + 1, false);
-                    }
-                    return;
-                } finally {
-                    runnable.run();
-                }
+    /* JADX WARN: Multi-variable type inference failed */
+    public dka(Context context, int i) {
+        this.f = i;
+        if (i == 4) {
+            this.c = z00.e(context, R.drawable.filled_extend_location);
+            this.d = z00.e(context, R.drawable.smallanimationpinleft);
+            this.e = z00.e(context, R.drawable.smallanimationpinright);
+        } else if (i == 5) {
+            this.c = z00.e(context, R.drawable.filled_stop_location);
+            this.d = z00.e(context, R.drawable.smallanimationpinleft);
+            this.e = z00.e(context, R.drawable.smallanimationpinright);
+        } else if (i == 1) {
+            this.c = z00.e(context, R.drawable.smallanimationpin);
+            this.d = z00.e(context, R.drawable.smallanimationpinleft);
+            this.e = z00.e(context, R.drawable.smallanimationpinright);
+        } else {
+            this.c = z00.e(context, R.drawable.animationpin);
+            this.d = z00.e(context, R.drawable.animationpinleft);
+            this.e = z00.e(context, R.drawable.animationpinright);
         }
     }
 
-    public /* synthetic */ dka(Object obj, int i, Object obj2, Object obj3, byte b) {
-        this.a = b;
-        this.b = obj;
-        this.c = i;
-        this.d = obj2;
-        this.e = obj3;
+    /* JADX WARN: Removed duplicated region for block: B:20:0x016d  */
+    /* JADX WARN: Removed duplicated region for block: B:24:0x016f  */
+    @Override // android.graphics.drawable.Drawable
+    /*
+        Code decompiled incorrectly, please refer to instructions dump.
+    */
+    public final void draw(Canvas canvas) {
+        float[] fArr;
+        int M;
+        int M2;
+        int M3;
+        int M4;
+        int A;
+        int i;
+        int i2;
+        int M5;
+        Drawable drawable = this.c;
+        int intrinsicWidth = drawable.getIntrinsicWidth();
+        int intrinsicHeight = drawable.getIntrinsicHeight();
+        byte b = 3;
+        byte b2 = 5;
+        byte b3 = 1;
+        byte b4 = 2;
+        byte b5 = this.f;
+        byte b6 = 4;
+        int M6 = (b5 == 4 || b5 == 5) ? ol.M(24.0f) : b5 == 3 ? ol.M(44.0f) : b5 == 2 ? ol.M(32.0f) : b5 == 1 ? ol.M(30.0f) : ol.M(120.0f);
+        int intrinsicHeight2 = ((getIntrinsicHeight() - M6) / 2) + getBounds().top;
+        int intrinsicWidth2 = ((getIntrinsicWidth() - M6) / 2) + getBounds().left;
+        int i3 = intrinsicWidth + intrinsicWidth2;
+        drawable.setBounds(intrinsicWidth2, intrinsicHeight2, i3, intrinsicHeight2 + intrinsicHeight);
+        drawable.draw(canvas);
+        int i4 = 0;
+        while (true) {
+            fArr = this.b;
+            if (i4 >= b4) {
+                break;
+            }
+            float f = fArr[i4];
+            if (f >= 0.0f) {
+                float f2 = (f * 0.5f) + 0.5f;
+                if (b5 == b6 || b5 == b2) {
+                    M = ol.M(2.5f * f2);
+                    M2 = ol.M(f2 * 6.5f);
+                    int M7 = ol.M(fArr[i4] * 6.0f);
+                    M3 = (ol.M(3.0f) + intrinsicWidth2) - M7;
+                    M4 = ((intrinsicHeight / 2) + intrinsicHeight2) - ol.M(2.0f);
+                    A = z00.A(3.0f, i3, M7);
+                } else {
+                    if (b5 == b) {
+                        M5 = ol.M(5.0f * f2);
+                        M2 = ol.M(f2 * 18.0f);
+                        int M8 = ol.M(fArr[i4] * 15.0f);
+                        M3 = (ol.M(2.0f) + intrinsicWidth2) - M8;
+                        M4 = ((intrinsicHeight / 2) + intrinsicHeight2) - ol.M(7.0f);
+                        i2 = z00.A(2.0f, i3, M8);
+                    } else if (b5 == b4) {
+                        M5 = ol.M(5.0f * f2);
+                        M2 = ol.M(f2 * 18.0f);
+                        int M9 = ol.M(fArr[i4] * 15.0f);
+                        M3 = (ol.M(2.0f) + intrinsicWidth2) - M9;
+                        M4 = (intrinsicHeight / 2) + intrinsicHeight2;
+                        i2 = z00.A(2.0f, i3, M9);
+                    } else if (b5 == b3) {
+                        M = ol.M(2.5f * f2);
+                        M2 = ol.M(f2 * 6.5f);
+                        int M10 = ol.M(fArr[i4] * 6.0f);
+                        M3 = (ol.M(7.0f) + intrinsicWidth2) - M10;
+                        M4 = (intrinsicHeight / 2) + intrinsicHeight2;
+                        A = z00.A(7.0f, i3, M10);
+                    } else {
+                        M5 = ol.M(5.0f * f2);
+                        M2 = ol.M(f2 * 18.0f);
+                        int M11 = ol.M(fArr[i4] * 15.0f);
+                        M3 = (ol.M(42.0f) + intrinsicWidth2) - M11;
+                        M4 = ((intrinsicHeight / 2) + intrinsicHeight2) - ol.M(7.0f);
+                        i2 = z00.A(42.0f, i3, M11);
+                    }
+                    i = M5;
+                    float f3 = fArr[i4];
+                    int x = (int) ((f3 >= 0.5f ? f3 / 0.5f : jg4.x(f3, 0.5f, 0.5f, 1.0f)) * 255.0f);
+                    Drawable drawable2 = this.d;
+                    drawable2.setAlpha(x);
+                    int i5 = M4 - M2;
+                    int i6 = M4 + M2;
+                    drawable2.setBounds(M3 - i, i5, M3 + i, i6);
+                    drawable2.draw(canvas);
+                    Drawable drawable3 = this.e;
+                    drawable3.setAlpha(x);
+                    drawable3.setBounds(i2 - i, i5, i2 + i, i6);
+                    drawable3.draw(canvas);
+                }
+                int i7 = A;
+                i = M;
+                i2 = i7;
+                float f32 = fArr[i4];
+                int x2 = (int) ((f32 >= 0.5f ? f32 / 0.5f : jg4.x(f32, 0.5f, 0.5f, 1.0f)) * 255.0f);
+                Drawable drawable22 = this.d;
+                drawable22.setAlpha(x2);
+                int i52 = M4 - M2;
+                int i62 = M4 + M2;
+                drawable22.setBounds(M3 - i, i52, M3 + i, i62);
+                drawable22.draw(canvas);
+                Drawable drawable32 = this.e;
+                drawable32.setAlpha(x2);
+                drawable32.setBounds(i2 - i, i52, i2 + i, i62);
+                drawable32.draw(canvas);
+            }
+            i4++;
+            b = 3;
+            b2 = 5;
+            b3 = 1;
+            b4 = 2;
+            b6 = 4;
+        }
+        long currentTimeMillis = System.currentTimeMillis();
+        long j = currentTimeMillis - this.a;
+        this.a = currentTimeMillis;
+        if (j > 16) {
+            j = 16;
+        }
+        for (int i8 = 0; i8 < 2; i8++) {
+            if (fArr[i8] >= 1.0f) {
+                fArr[i8] = 0.0f;
+            }
+            float f4 = (j / 1300.0f) + fArr[i8];
+            fArr[i8] = f4;
+            if (f4 > 1.0f) {
+                fArr[i8] = 1.0f;
+            }
+        }
+        invalidateSelf();
     }
 
-    public /* synthetic */ dka(Object obj, Object obj2, int i, Object obj3, byte b) {
-        this.a = b;
-        this.b = obj;
-        this.d = obj2;
-        this.c = i;
-        this.e = obj3;
+    @Override // android.graphics.drawable.Drawable
+    public final int getIntrinsicHeight() {
+        byte b = this.f;
+        return (b == 4 || b == 5) ? ol.M(42.0f) : b == 3 ? ol.M(100.0f) : b == 2 ? ol.M(74.0f) : b == 1 ? ol.M(40.0f) : ol.M(180.0f);
     }
 
-    public /* synthetic */ dka(Object obj, Object obj2, Object obj3, int i, byte b) {
-        this.a = b;
-        this.b = obj;
-        this.d = obj2;
-        this.e = obj3;
-        this.c = i;
+    @Override // android.graphics.drawable.Drawable
+    public final int getIntrinsicWidth() {
+        byte b = this.f;
+        return (b == 4 || b == 5) ? ol.M(42.0f) : b == 3 ? ol.M(100.0f) : b == 2 ? ol.M(74.0f) : b == 1 ? ol.M(40.0f) : ol.M(120.0f);
+    }
+
+    @Override // android.graphics.drawable.Drawable
+    public final int getOpacity() {
+        return -2;
+    }
+
+    @Override // android.graphics.drawable.Drawable
+    public final void setColorFilter(ColorFilter colorFilter) {
+        this.c.setColorFilter(colorFilter);
+        this.d.setColorFilter(colorFilter);
+        this.e.setColorFilter(colorFilter);
+    }
+
+    @Override // android.graphics.drawable.Drawable
+    public final void setAlpha(int i) {
     }
 }

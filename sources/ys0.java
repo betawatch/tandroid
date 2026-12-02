@@ -1,75 +1,462 @@
 // default package
 
-import android.text.SpannableStringBuilder;
+import android.app.Dialog;
+import android.content.Context;
+import android.os.Bundle;
+import android.text.TextUtils;
+import java.io.File;
+import java.util.ArrayList;
+import java.util.regex.Pattern;
+import org.telegram.messenger.Utilities;
 import org.telegram.messenger.beta.R;
+import org.telegram.tgnet.ConnectionsManager;
+import org.telegram.tgnet.TLObject;
+import org.telegram.tgnet.TLRPC;
+import org.telegram.tgnet.tl.TL_account;
+import org.telegram.ui.ActionBar.e;
+import org.telegram.ui.LaunchActivity;
+import org.telegram.ui.TwoStepVerificationActivity;
+import org.telegram.ui.Wallet.c;
+import org.telegram.ui.web.HttpGetFileTask;
 
-/* compiled from: r8-map-id-f62e236920763c998eb624a0ee24bec0d616b5d14d253ce5ce80e1d3a8d76c43 */
+/* compiled from: r8-map-id-a1fbd2bd6d1f506293aad2a8b3024b9d8b92e90e827b38a0958e3a1a37fff2c9 */
 /* loaded from: classes2.dex */
 public final /* synthetic */ class ys0 implements Runnable {
-    public final /* synthetic */ byte a;
-    public final /* synthetic */ mt0 b;
+    public final /* synthetic */ byte a = 2;
+    public final /* synthetic */ Object b;
+    public final /* synthetic */ long c;
+    public final /* synthetic */ int d;
+    public final /* synthetic */ Object e;
+    public final /* synthetic */ Object f;
+    public final /* synthetic */ Object h;
+    public final /* synthetic */ Object n;
+    public final /* synthetic */ Object r;
 
-    public /* synthetic */ ys0(mt0 mt0Var, byte b) {
-        this.a = b;
-        this.b = mt0Var;
+    public /* synthetic */ ys0(int i, TLRPC.TL_error tL_error, ot0 ot0Var, TLRPC.TL_inputCheckPasswordSRP tL_inputCheckPasswordSRP, TwoStepVerificationActivity twoStepVerificationActivity, uz uzVar, e eVar, long j) {
+        this.d = i;
+        this.b = tL_error;
+        this.e = ot0Var;
+        this.f = tL_inputCheckPasswordSRP;
+        this.h = twoStepVerificationActivity;
+        this.n = uzVar;
+        this.r = eVar;
+        this.c = j;
     }
 
+    /* JADX WARN: Can't fix incorrect switch cases order, some code will duplicate */
+    /* JADX WARN: Code restructure failed: missing block: B:121:0x0299, code lost:
+    
+        if (r0.equals("AVAILABLE_BALANCE_TOO_SMALL") == false) goto L123;
+     */
+    /* JADX WARN: Type inference failed for: r3v10, types: [java.lang.String, stb] */
+    /* JADX WARN: Type inference failed for: r3v12 */
+    /* JADX WARN: Type inference failed for: r3v17 */
+    /* JADX WARN: Type inference failed for: r3v9 */
     @Override // java.lang.Runnable
+    /*
+        Code decompiled incorrectly, please refer to instructions dump.
+    */
     public final void run() {
+        boolean z;
+        String str;
+        int i;
+        b41 Y;
+        int i2;
+        ?? r3;
+        b41 b0;
+        int i3;
+        rl3 rl3Var;
         byte b = this.a;
-        mt0 mt0Var = this.b;
+        char c = 6;
+        boolean[] zArr = j55.a;
+        int i4 = this.d;
+        Object obj = this.r;
+        Object obj2 = this.n;
+        Object obj3 = this.h;
+        Object obj4 = this.f;
+        Object obj5 = this.b;
+        Object obj6 = this.e;
         switch (b) {
             case 0:
-                ys0 ys0Var = mt0Var.t0;
-                int currentTime = mt0Var.getConnectionsManager().getCurrentTime();
-                mt0Var.b0.setEnabled(mt0Var.Z > 0 || mt0Var.Q > currentTime);
-                int i = mt0Var.Q;
-                tb tbVar = mt0Var.b0;
-                if (currentTime >= i) {
-                    tbVar.g(null, true);
-                    mt0Var.b0.i(m4b.Z0(false, mt0Var.Y ? ue6.M0(2131752942, null) : ue6.H(' ', "BotStarsButtonWithdrawShort", (int) mt0Var.Z), mt0Var.d0), true, true);
-                    break;
-                } else {
-                    tbVar.i(ue6.M0(2131752941, null), true, true);
-                    if (mt0Var.s0 == null) {
-                        mt0Var.s0 = new SpannableStringBuilder("l");
-                        zn2 zn2Var = new zn2(R.drawable.mini_switch_lock, 0);
-                        zn2Var.n = 1;
-                        mt0Var.s0.setSpan(zn2Var, 0, 1, 33);
-                    }
-                    SpannableStringBuilder spannableStringBuilder = new SpannableStringBuilder();
-                    spannableStringBuilder.append((CharSequence) mt0Var.s0).append((CharSequence) mt0.x0(mt0Var.Q - currentTime));
-                    mt0Var.b0.g(spannableStringBuilder, true);
-                    h31 h31Var = mt0Var.k0;
-                    if (h31Var != null) {
-                        l21 l21Var = h31Var.e;
-                        if ((l21Var instanceof o21) && l21Var.isAttachedToWindow()) {
-                            nm9.q(null, null, 2131752925, new Object[]{mt0.x0(mt0Var.Q - currentTime)}, ((o21) mt0Var.k0.e).b);
+                TLObject tLObject = (TLObject) obj5;
+                pd pdVar = (pd) obj6;
+                Context context = (Context) obj4;
+                stb stbVar = (stb) obj3;
+                zu0 zu0Var = (zu0) obj2;
+                p pVar = (p) obj;
+                if (tLObject instanceof TLRPC.TL_messages_preparedInlineMessage) {
+                    TLRPC.TL_messages_preparedInlineMessage tL_messages_preparedInlineMessage = (TLRPC.TL_messages_preparedInlineMessage) tLObject;
+                    TLRPC.BotInlineMessage botInlineMessage = tL_messages_preparedInlineMessage.result.send_message;
+                    boolean z2 = botInlineMessage instanceof TLRPC.TL_botInlineMessageMediaWebPage;
+                    int i5 = this.d;
+                    long j = this.c;
+                    if (z2) {
+                        TLRPC.TL_botInlineMessageMediaWebPage tL_botInlineMessageMediaWebPage = (TLRPC.TL_botInlineMessageMediaWebPage) botInlineMessage;
+                        if (!TextUtils.isEmpty(tL_botInlineMessageMediaWebPage.url)) {
+                            String str2 = tL_botInlineMessageMediaWebPage.url;
+                            zs0 zs0Var = new zs0(pdVar, context, i5, j, tL_messages_preparedInlineMessage, stbVar, zu0Var, pVar);
+                            int[] iArr = new int[1];
+                            as7[] as7VarArr = new as7[1];
+                            TL_account.getWebPagePreview getwebpagepreview = new TL_account.getWebPagePreview();
+                            getwebpagepreview.message = str2;
+                            iArr[0] = ConnectionsManager.getInstance(i5).sendRequestTyped(getwebpagepreview, new pc((byte) 0), new f(iArr, zs0Var, as7VarArr, i5, (byte) 3));
+                            pdVar.setOnCancelListener(new at0(new fj7(iArr, i5, as7VarArr, (byte) 7), (byte) 0));
+                            break;
                         }
                     }
-                    gl.r(ys0Var);
-                    gl.e3(ys0Var, 1000L);
+                    File[] fileArr = new File[1];
+                    bt0 bt0Var = new bt0(pdVar, context, i5, j, tL_messages_preparedInlineMessage, fileArr, stbVar, zu0Var, pVar);
+                    TLRPC.WebDocument webDocument = tL_messages_preparedInlineMessage.result.content;
+                    if (webDocument != null && !TextUtils.isEmpty(webDocument.url)) {
+                        TLRPC.BotInlineResult botInlineResult = tL_messages_preparedInlineMessage.result;
+                        TLRPC.BotInlineMessage botInlineMessage2 = botInlineResult.send_message;
+                        if ((botInlineMessage2 instanceof TLRPC.TL_botInlineMessageMediaAuto) || (botInlineMessage2 instanceof TLRPC.TL_botInlineMessageMediaWebPage)) {
+                            String str3 = botInlineResult.content.url;
+                            String x = cr5.x(str3, null);
+                            String D = TextUtils.isEmpty(x) ? qe4.D(tL_messages_preparedInlineMessage.result.content.mime_type) : z00.i(".", x);
+                            File file = new File(qe4.A(4), Utilities.a(str3) + D);
+                            if (file.exists()) {
+                                bt0Var.run();
+                                break;
+                            } else {
+                                HttpGetFileTask httpGetFileTask = new HttpGetFileTask(new y0(fileArr, bt0Var, (byte) 6), null);
+                                httpGetFileTask.setDestFile(file);
+                                httpGetFileTask.setMaxSize(8388608L);
+                                httpGetFileTask.execute(str3);
+                                pdVar.setOnCancelListener(new at0(httpGetFileTask, (byte) 1));
+                                break;
+                            }
+                        }
+                    }
+                    bt0Var.run();
+                    break;
+                } else {
+                    pVar.a("MESSAGE_EXPIRED", null);
                     break;
                 }
                 break;
             case 1:
-                mt0Var.u0();
-                break;
+                TLRPC.TL_error tL_error = (TLRPC.TL_error) obj6;
+                TLObject tLObject2 = (TLObject) obj5;
+                TwoStepVerificationActivity twoStepVerificationActivity = (TwoStepVerificationActivity) obj4;
+                e eVar = (e) obj3;
+                ot0 ot0Var = (ot0) obj2;
+                uz uzVar = (uz) obj;
+                if (tL_error == null) {
+                    TL_account.Password password = (TL_account.Password) tLObject2;
+                    twoStepVerificationActivity.J = password;
+                    TwoStepVerificationActivity.f0(password);
+                    j55.b(eVar, this.c, twoStepVerificationActivity.e0(), twoStepVerificationActivity, ot0Var, uzVar);
+                    break;
+                } else {
+                    zArr[i4] = false;
+                    twoStepVerificationActivity.t0();
+                    b41.e0(tL_error);
+                    break;
+                }
             case 2:
-                y01.u(mt0Var.getParentActivity(), ue6.M0(2131752929, null));
+                TLRPC.TL_error tL_error2 = (TLRPC.TL_error) obj5;
+                ot0 ot0Var2 = (ot0) obj6;
+                TLRPC.TL_inputCheckPasswordSRP tL_inputCheckPasswordSRP = (TLRPC.TL_inputCheckPasswordSRP) obj4;
+                TwoStepVerificationActivity twoStepVerificationActivity2 = (TwoStepVerificationActivity) obj3;
+                uz uzVar2 = (uz) obj2;
+                e eVar2 = (e) obj;
+                zArr[i4] = false;
+                if (tL_error2 == null || ((!"API_WITHDRAWAL_FEATURE_DISABLED".equals(tL_error2.text) && !"FEATURE_DISABLED".equals(tL_error2.text)) || ot0Var2 == null)) {
+                    twoStepVerificationActivity2.t0();
+                    if (!j55.h(tL_error2, twoStepVerificationActivity2)) {
+                        twoStepVerificationActivity2.finishFragment();
+                        if (tL_error2 != null) {
+                            String str4 = tL_error2.text;
+                            if (str4 == null || !str4.startsWith("FLOOD_WAIT")) {
+                                str = null;
+                                String str5 = tL_error2.text;
+                                if (str5 == null || !str5.startsWith("TMP_PASSWORD")) {
+                                    String str6 = tL_error2.text;
+                                    str6.getClass();
+                                    switch (str6.hashCode()) {
+                                        case -1154072843:
+                                            if (str6.equals("AMOUNT_TOO_SMALL")) {
+                                                c = 0;
+                                                break;
+                                            }
+                                            c = 65535;
+                                            break;
+                                        case -577854011:
+                                            if (str6.equals("FEATURE_DISABLED")) {
+                                                c = 1;
+                                                break;
+                                            }
+                                            c = 65535;
+                                            break;
+                                        case -456249281:
+                                            if (str6.equals("WALLET_CREATING")) {
+                                                c = 2;
+                                                break;
+                                            }
+                                            c = 65535;
+                                            break;
+                                        case 54255434:
+                                            if (str6.equals("API_WITHDRAWAL_FEATURE_DISABLED")) {
+                                                c = 3;
+                                                break;
+                                            }
+                                            c = 65535;
+                                            break;
+                                        case 367129409:
+                                            if (str6.equals("STARS_REVENUE_ONLY_TON")) {
+                                                c = 4;
+                                                break;
+                                            }
+                                            c = 65535;
+                                            break;
+                                        case 1149363434:
+                                            if (str6.equals("WALLET_UNAVAILABLE")) {
+                                                c = 5;
+                                                break;
+                                            }
+                                            c = 65535;
+                                            break;
+                                        case 1810617411:
+                                            break;
+                                        default:
+                                            c = 65535;
+                                            break;
+                                    }
+                                    switch (c) {
+                                        case 0:
+                                        case 6:
+                                            i = 2131749265;
+                                            break;
+                                        case 1:
+                                        case 3:
+                                            i = 2131749258;
+                                            break;
+                                        case 2:
+                                            i = 2131749576;
+                                            break;
+                                        case 4:
+                                            i = 2131749264;
+                                            break;
+                                        case 5:
+                                            i = 2131749574;
+                                            break;
+                                        default:
+                                            i = 0;
+                                            break;
+                                    }
+                                    if (i != 0) {
+                                        wt2.v(null, i, uzVar2 != null ? b41.Y() : b41.b0(eVar2), R.raw.error, 36);
+                                        break;
+                                    } else {
+                                        b41.e0(tL_error2);
+                                        break;
+                                    }
+                                } else {
+                                    Y = b41.Y();
+                                    i2 = 2131749259;
+                                }
+                            } else {
+                                Y = b41.Y();
+                                i2 = 2131750639;
+                                str = null;
+                            }
+                            wt2.v(str, i2, Y, R.raw.error, 36);
+                            break;
+                        } else {
+                            if (uzVar2 != null) {
+                                uzVar2.run();
+                                z = true;
+                            } else {
+                                int currentAccount = eVar2.getCurrentAccount();
+                                i55 i55Var = new i55(currentAccount, this.c, eVar2);
+                                j55.b[currentAccount] = i55Var;
+                                es7.f(currentAccount).k(es7.A3, new Object[0]);
+                                ol.e3(new e55(i55Var, (byte) 0), 1000L);
+                                z = true;
+                                if (ot0Var2 != null) {
+                                    c3b.v(i4, true).Q(true);
+                                }
+                            }
+                            c3b.v(i4, z).L();
+                            iu0.g(i4).l(ygc.h(i4).e());
+                            iu0.g(i4).j(ygc.h(i4).e(), z);
+                            c.D(i4).M();
+                            break;
+                        }
+                    }
+                } else {
+                    ot0Var2.a(tL_inputCheckPasswordSRP, twoStepVerificationActivity2);
+                    break;
+                }
                 break;
             case 3:
-                mt0Var.s0();
-                break;
-            case 4:
-                y01.u(mt0Var.getParentActivity(), ue6.M0(2131753005, null));
-                break;
-            case 5:
-                y01.u(mt0Var.getParentActivity(), ue6.M0(2131753025, null));
+                mq5 mq5Var = (mq5) obj5;
+                String str7 = (String) obj6;
+                mq5Var.getClass();
+                ol.d3(new xe(this.d, str7, (TLRPC.InputFile) obj4, (TLRPC.InputEncryptedFile) obj3, (byte[]) obj2, (byte[]) obj, this.c));
+                mq5Var.b.u.remove(str7);
                 break;
             default:
-                mt0Var.c0.setLoading(false);
+                LaunchActivity launchActivity = (LaunchActivity) obj6;
+                TLObject tLObject3 = (TLObject) obj5;
+                String str8 = (String) obj4;
+                String str9 = (String) obj3;
+                TLRPC.User user = (TLRPC.User) obj2;
+                String str10 = (String) obj;
+                String str11 = LaunchActivity.C1;
+                ArrayList arrayList = launchActivity.g0;
+                ArrayList arrayList2 = launchActivity.e0;
+                ArrayList arrayList3 = launchActivity.D0;
+                if (tLObject3 instanceof TLRPC.TL_attachMenuBotsBot) {
+                    TLRPC.TL_attachMenuBotsBot tL_attachMenuBotsBot = (TLRPC.TL_attachMenuBotsBot) tLObject3;
+                    int i6 = this.d;
+                    zg7.s1(i6).i4(tL_attachMenuBotsBot.users, false);
+                    TLRPC.TL_attachMenuBot tL_attachMenuBot = tL_attachMenuBotsBot.bot;
+                    if (str8 != null) {
+                        LaunchActivity.G0(launchActivity, launchActivity.P, tL_attachMenuBot, str8, false);
+                        break;
+                    } else {
+                        e eVar3 = (e) z00.g(1, arrayList2);
+                        if (ol.P1() && !(eVar3 instanceof bw1) && !arrayList.isEmpty()) {
+                            eVar3 = (e) z00.g(1, arrayList);
+                        }
+                        ArrayList arrayList4 = new ArrayList();
+                        if (!TextUtils.isEmpty(str9)) {
+                            String[] split = str9.split(" ");
+                            int length = split.length;
+                            int i7 = 0;
+                            while (i7 < length) {
+                                int i8 = i7;
+                                String str12 = split[i8];
+                                Pattern pattern = hw6.U1;
+                                String[] strArr = split;
+                                ArrayList<TLRPC.AttachMenuPeerType> arrayList5 = tL_attachMenuBot.peer_types;
+                                int i9 = length;
+                                int size = arrayList5.size();
+                                int i10 = 0;
+                                while (i10 < size) {
+                                    TLRPC.AttachMenuPeerType attachMenuPeerType = arrayList5.get(i10);
+                                    int i11 = i10 + 1;
+                                    TLRPC.AttachMenuPeerType attachMenuPeerType2 = attachMenuPeerType;
+                                    ArrayList<TLRPC.AttachMenuPeerType> arrayList6 = arrayList5;
+                                    if ((((attachMenuPeerType2 instanceof TLRPC.TL_attachMenuPeerTypeSameBotPM) || (attachMenuPeerType2 instanceof TLRPC.TL_attachMenuPeerTypeBotPM)) && str12.equals("bots")) || (((attachMenuPeerType2 instanceof TLRPC.TL_attachMenuPeerTypeBroadcast) && str12.equals("channels")) || (((attachMenuPeerType2 instanceof TLRPC.TL_attachMenuPeerTypeChat) && str12.equals("groups")) || ((attachMenuPeerType2 instanceof TLRPC.TL_attachMenuPeerTypePM) && str12.equals("users"))))) {
+                                        arrayList4.add(str12);
+                                        i7 = i8 + 1;
+                                        split = strArr;
+                                        length = i9;
+                                    } else {
+                                        arrayList5 = arrayList6;
+                                        i10 = i11;
+                                    }
+                                }
+                                i7 = i8 + 1;
+                                split = strArr;
+                                length = i9;
+                            }
+                        }
+                        if (arrayList4.isEmpty()) {
+                            rl3Var = null;
+                        } else {
+                            Bundle bundle = new Bundle();
+                            bundle.putInt("dialogsType", 14);
+                            bundle.putBoolean("onlySelect", true);
+                            bundle.putBoolean("allowGroups", arrayList4.contains("groups"));
+                            bundle.putBoolean("allowMegagroups", arrayList4.contains("groups"));
+                            bundle.putBoolean("allowLegacyGroups", arrayList4.contains("groups"));
+                            bundle.putBoolean("allowUsers", arrayList4.contains("users"));
+                            bundle.putBoolean("allowChannels", arrayList4.contains("channels"));
+                            bundle.putBoolean("allowBots", arrayList4.contains("bots"));
+                            rl3Var = new rl3(bundle);
+                            rl3Var.E2 = new v36(launchActivity, user, str10, i6);
+                        }
+                        if (tL_attachMenuBot.inactive) {
+                            ky kyVar = new ky(launchActivity);
+                            kyVar.setColor(xtb.w0(null, xtb.ia, false));
+                            vub.h(xtb.L5, null, kyVar);
+                            kyVar.setAttachBot(tL_attachMenuBot);
+                            w3d.a(launchActivity, new se(launchActivity, i6, this.c, rl3Var, eVar3, user, str10), null);
+                            break;
+                        } else if (rl3Var != null) {
+                            if (eVar3 != null) {
+                                eVar3.dismissCurrentDialog();
+                            }
+                            for (int i12 = 0; i12 < arrayList3.size(); i12++) {
+                                if (((Dialog) arrayList3.get(i12)).isShowing()) {
+                                    ((Dialog) arrayList3.get(i12)).dismiss();
+                                }
+                            }
+                            arrayList3.clear();
+                            launchActivity.t0(rl3Var);
+                            break;
+                        } else {
+                            i3 = 2131753125;
+                            if (eVar3 instanceof bw1) {
+                                bw1 bw1Var = (bw1) eVar3;
+                                if (hw6.v(tL_attachMenuBot, bw1Var.i() != null ? bw1Var.i() : bw1Var.e)) {
+                                    bw1Var.la(user.id, str10, false);
+                                    break;
+                                } else {
+                                    b0 = b41.b0(eVar3);
+                                    r3 = 0;
+                                }
+                            } else {
+                                r3 = 0;
+                                b0 = b41.b0(eVar3);
+                            }
+                        }
+                    }
+                } else {
+                    r3 = 0;
+                    b0 = b41.b0((e) z00.g(1, arrayList2));
+                    i3 = 2131753094;
+                }
+                utb.x(r3, i3, b0, r3);
                 break;
         }
+    }
+
+    public /* synthetic */ ys0(mq5 mq5Var, int i, String str, TLRPC.InputFile inputFile, TLRPC.InputEncryptedFile inputEncryptedFile, byte[] bArr, byte[] bArr2, long j) {
+        this.b = mq5Var;
+        this.d = i;
+        this.e = str;
+        this.f = inputFile;
+        this.h = inputEncryptedFile;
+        this.n = bArr;
+        this.r = bArr2;
+        this.c = j;
+    }
+
+    public /* synthetic */ ys0(TLObject tLObject, int i, pd pdVar, Context context, long j, stb stbVar, zu0 zu0Var, p pVar) {
+        this.b = tLObject;
+        this.d = i;
+        this.e = pdVar;
+        this.f = context;
+        this.c = j;
+        this.h = stbVar;
+        this.n = zu0Var;
+        this.r = pVar;
+    }
+
+    public /* synthetic */ ys0(TLRPC.TL_error tL_error, TLObject tLObject, TwoStepVerificationActivity twoStepVerificationActivity, e eVar, long j, ot0 ot0Var, uz uzVar, int i) {
+        this.e = tL_error;
+        this.b = tLObject;
+        this.f = twoStepVerificationActivity;
+        this.h = eVar;
+        this.c = j;
+        this.n = ot0Var;
+        this.r = uzVar;
+        this.d = i;
+    }
+
+    public /* synthetic */ ys0(LaunchActivity launchActivity, TLObject tLObject, int i, String str, String str2, TLRPC.User user, String str3, long j) {
+        this.e = launchActivity;
+        this.b = tLObject;
+        this.d = i;
+        this.f = str;
+        this.h = str2;
+        this.n = user;
+        this.r = str3;
+        this.c = j;
     }
 }

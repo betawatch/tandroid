@@ -1,95 +1,20 @@
 // default package
 
-import android.os.Parcel;
-import android.os.Parcelable;
 import java.util.ArrayList;
 
-/* compiled from: r8-map-id-f62e236920763c998eb624a0ee24bec0d616b5d14d253ce5ce80e1d3a8d76c43 */
+/* compiled from: r8-map-id-a1fbd2bd6d1f506293aad2a8b3024b9d8b92e90e827b38a0958e3a1a37fff2c9 */
 /* loaded from: classes.dex */
-public final class p2f extends c4 {
-    public static final Parcelable.Creator<p2f> CREATOR = new ase(26);
-    public final String a;
-    public final zmf b;
-    public final int c;
-    public final byte[] d;
-
-    static {
+public abstract class p2f {
+    public static final void a(int i, int i2, bea beaVar) {
+        beaVar.getClass();
         ArrayList arrayList = new ArrayList();
-    }
-
-    /* JADX WARN: Removed duplicated region for block: B:18:0x0047  */
-    /* JADX WARN: Removed duplicated region for block: B:20:0x0061 A[RETURN] */
-    /* JADX WARN: Removed duplicated region for block: B:22:0x0062  */
-    /* JADX WARN: Removed duplicated region for block: B:8:0x0018  */
-    /*
-        Code decompiled incorrectly, please refer to instructions dump.
-    */
-    public p2f(String str, zmf zmfVar, int i, byte[] bArr) {
-        String str2;
-        String str3;
-        String str4;
-        boolean z = true;
-        if (i != -1) {
-            if (i >= 0) {
-                String[] strArr = wjf.a;
-                if (i < 10) {
-                    str4 = strArr[i];
-                    if (str4 == null) {
-                        z = false;
-                    }
-                }
-            } else {
-                String[] strArr2 = wjf.a;
+        int i3 = i2 & (~i);
+        for (int i4 = 0; i4 < 32; i4++) {
+            if ((i3 & 1) != 0) {
+                arrayList.add(beaVar.g(i4));
             }
-            str4 = null;
-            if (str4 == null) {
-            }
+            i3 >>>= 1;
         }
-        StringBuilder sb = new StringBuilder(32);
-        sb.append("Invalid section type ");
-        sb.append(i);
-        x1f.a(sb.toString(), z);
-        this.a = str;
-        this.b = zmfVar;
-        this.c = i;
-        this.d = bArr;
-        if (i != -1) {
-            if (i >= 0) {
-                String[] strArr3 = wjf.a;
-                if (i < 10) {
-                    str3 = strArr3[i];
-                    if (str3 == null) {
-                        StringBuilder sb2 = new StringBuilder(32);
-                        sb2.append("Invalid section type ");
-                        sb2.append(i);
-                        str2 = sb2.toString();
-                        if (str2 != null) {
-                            return;
-                        }
-                        te6.i(str2);
-                        throw null;
-                    }
-                }
-            } else {
-                String[] strArr4 = wjf.a;
-            }
-            str3 = null;
-            if (str3 == null) {
-            }
-        }
-        str2 = (str == null || bArr == null) ? null : "Both content and blobContent set";
-        if (str2 != null) {
-        }
-    }
-
-    @Override // android.os.Parcelable
-    public final void writeToParcel(Parcel parcel, int i) {
-        int r = y3f.r(parcel, 20293);
-        y3f.l(parcel, 1, this.a);
-        y3f.k(parcel, 3, this.b, i);
-        y3f.q(parcel, 4, 4);
-        parcel.writeInt(this.c);
-        y3f.c(parcel, 5, this.d);
-        y3f.s(parcel, r);
+        throw new ok7(beaVar.a(), arrayList);
     }
 }

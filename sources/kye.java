@@ -1,19 +1,45 @@
 // default package
 
-/* compiled from: r8-map-id-f62e236920763c998eb624a0ee24bec0d616b5d14d253ce5ce80e1d3a8d76c43 */
-/* loaded from: classes.dex */
-public final class kye implements hv7 {
-    public static final kye a = new kye();
+import android.content.Context;
+import com.google.android.gms.tasks.TaskExecutors;
+import org.telegram.messenger.a;
 
-    static {
-        psb.z(psb.q(rsd.class, psb.u(psb.q(rsd.class, new lqd(1)), 2)));
+/* compiled from: r8-map-id-a1fbd2bd6d1f506293aad2a8b3024b9d8b92e90e827b38a0958e3a1a37fff2c9 */
+/* loaded from: classes.dex */
+public abstract class kye {
+    public static void a(String str, b36 b36Var, a36 a36Var) {
+        b(str, b36Var, a36Var, false);
     }
 
-    @Override // t44
-    public final /* synthetic */ void a(Object obj, Object obj2) {
-        if (obj != null) {
-            throw new ClassCastException();
+    public static void b(String str, b36 b36Var, a36 a36Var, boolean z) {
+        if (z) {
+            try {
+                Context context = a.b;
+                synchronized (pk7.b) {
+                    try {
+                        pk7.d(context, TaskExecutors.MAIN_THREAD);
+                    } finally {
+                    }
+                }
+            } catch (IllegalStateException e) {
+                if (!z) {
+                    b(str, b36Var, a36Var, true);
+                    return;
+                } else {
+                    a36Var.l(e);
+                    ve4.g(e, false);
+                    return;
+                }
+            } catch (Exception e2) {
+                a36Var.l(e2);
+                ve4.g(e2, true);
+                return;
+            } catch (Throwable th) {
+                a36Var.l(null);
+                ve4.g(th, false);
+                return;
+            }
         }
-        throw null;
+        lye.a().c(str).addOnSuccessListener(new o35((Object) b36Var, (byte) 20)).addOnFailureListener(new o35((Object) a36Var, (byte) 21));
     }
 }

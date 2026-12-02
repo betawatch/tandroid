@@ -1,37 +1,38 @@
 // default package
 
-/* compiled from: r8-map-id-f62e236920763c998eb624a0ee24bec0d616b5d14d253ce5ce80e1d3a8d76c43 */
+import android.animation.ValueAnimator;
+import org.telegram.ui.Components.r;
+
+/* compiled from: r8-map-id-a1fbd2bd6d1f506293aad2a8b3024b9d8b92e90e827b38a0958e3a1a37fff2c9 */
 /* loaded from: classes2.dex */
-public final class lu5 {
-    public final int a;
-    public final int b;
+public final /* synthetic */ class lu5 implements ValueAnimator.AnimatorUpdateListener {
+    public final /* synthetic */ byte a;
+    public final /* synthetic */ r b;
 
-    public lu5(int i, int i2) {
-        this.a = i;
-        this.b = i2;
+    public /* synthetic */ lu5(r rVar, byte b) {
+        this.a = b;
+        this.b = rVar;
     }
 
-    public final boolean equals(Object obj) {
-        if (this == obj) {
-            return true;
+    @Override // android.animation.ValueAnimator.AnimatorUpdateListener
+    public final void onAnimationUpdate(ValueAnimator valueAnimator) {
+        byte b = this.a;
+        r rVar = this.b;
+        switch (b) {
+            case 0:
+                float floatValue = ((Float) valueAnimator.getAnimatedValue()).floatValue() * rVar.getMeasuredHeight() * 0.5f;
+                rVar.z0 = floatValue;
+                rVar.w.setTranslationY(floatValue + rVar.y0);
+                break;
+            default:
+                float floatValue2 = ((Float) valueAnimator.getAnimatedValue()).floatValue();
+                rVar.B0 = floatValue2;
+                tu9 tu9Var = rVar.Q;
+                if (tu9Var != null) {
+                    tu9Var.y(floatValue2);
+                    break;
+                }
+                break;
         }
-        if (obj != null && lu5.class == obj.getClass()) {
-            lu5 lu5Var = (lu5) obj;
-            if (this.a == lu5Var.a && this.b == lu5Var.b) {
-                return true;
-            }
-        }
-        return false;
-    }
-
-    public final int hashCode() {
-        return (this.a * 31) + this.b;
-    }
-
-    public final String toString() {
-        StringBuilder sb = new StringBuilder("IntSize(");
-        sb.append(this.a);
-        sb.append(", ");
-        return nm9.k(sb, this.b, ")");
     }
 }

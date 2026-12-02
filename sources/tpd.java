@@ -1,20 +1,9 @@
 // default package
 
-/* compiled from: r8-map-id-f62e236920763c998eb624a0ee24bec0d616b5d14d253ce5ce80e1d3a8d76c43 */
+/* compiled from: r8-map-id-a1fbd2bd6d1f506293aad2a8b3024b9d8b92e90e827b38a0958e3a1a37fff2c9 */
 /* loaded from: classes.dex */
-public final class tpd {
-    public final Object a;
-    public final Object b;
-    public final Object c;
-
-    public tpd(Object obj, Object obj2, Object obj3) {
-        this.a = obj;
-        this.b = obj2;
-        this.c = obj3;
-    }
-
-    public final IllegalArgumentException a() {
-        Object obj = this.a;
-        return new IllegalArgumentException(rw6.p(String.valueOf(obj), "=", String.valueOf(this.c), psb.m("Multiple entries with same key: ", String.valueOf(obj), "=", String.valueOf(this.b), " and ")));
-    }
+public abstract class tpd {
+    public static final Object a = new Object();
+    public static boolean b;
+    public static int c;
 }

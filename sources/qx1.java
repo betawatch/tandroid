@@ -1,83 +1,112 @@
 // default package
 
-import android.app.Activity;
-import android.content.Context;
-import org.telegram.messenger.beta.R;
+import android.animation.Animator;
+import android.animation.AnimatorListenerAdapter;
+import android.graphics.Bitmap;
 import org.telegram.ui.Components.ChatActivityEnterView;
 
-/* compiled from: r8-map-id-f62e236920763c998eb624a0ee24bec0d616b5d14d253ce5ce80e1d3a8d76c43 */
+/* compiled from: r8-map-id-a1fbd2bd6d1f506293aad2a8b3024b9d8b92e90e827b38a0958e3a1a37fff2c9 */
 /* loaded from: classes2.dex */
-public final class qx1 extends pz1 {
-    public final /* synthetic */ ChatActivityEnterView A0;
-    public final /* synthetic */ byte z0 = 0;
+public final class qx1 extends AnimatorListenerAdapter {
+    public final /* synthetic */ byte a;
+    public boolean b;
+    public final /* synthetic */ ChatActivityEnterView c;
 
-    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
-    public qx1(ChatActivityEnterView chatActivityEnterView, Context context, atb atbVar) {
-        super(R.drawable.input_done, atbVar, context, true);
-        this.A0 = chatActivityEnterView;
+    public /* synthetic */ qx1(ChatActivityEnterView chatActivityEnterView, boolean z, byte b) {
+        this.a = b;
+        this.c = chatActivityEnterView;
+        this.b = z;
     }
 
-    @Override // pz1
-    public final boolean b() {
-        switch (this.z0) {
-            case 0:
-                return this.A0.c();
+    @Override // android.animation.AnimatorListenerAdapter, android.animation.Animator.AnimatorListener
+    public final void onAnimationCancel(Animator animator) {
+        switch (this.a) {
+            case 2:
+                this.b = true;
+                break;
+            case 3:
+                ChatActivityEnterView chatActivityEnterView = this.c;
+                if (animator.equals(chatActivityEnterView.h3)) {
+                    chatActivityEnterView.h3 = null;
+                    break;
+                }
+                break;
             default:
-                return super.b();
+                super.onAnimationCancel(animator);
+                break;
         }
     }
 
-    @Override // pz1
-    public final boolean c() {
-        byte b = this.z0;
-        ChatActivityEnterView chatActivityEnterView = this.A0;
+    @Override // android.animation.AnimatorListenerAdapter, android.animation.Animator.AnimatorListener
+    public final void onAnimationEnd(Animator animator) {
+        ey1 ey1Var;
+        byte b = this.a;
+        ChatActivityEnterView chatActivityEnterView = this.c;
         switch (b) {
             case 0:
-                return !chatActivityEnterView.c() && chatActivityEnterView.H0 == Integer.MAX_VALUE;
+                chatActivityEnterView.x0 = this.b ? 1.0f : 0.0f;
+                oz1 oz1Var = chatActivityEnterView.V0;
+                if (oz1Var != null) {
+                    oz1Var.Z();
+                    break;
+                }
+                break;
+            case 1:
+                if (chatActivityEnterView.U7) {
+                    chatActivityEnterView.l2.setVisibility(this.b ? 0 : 8);
+                    break;
+                }
+                break;
+            case 2:
+                if (!this.b) {
+                    int i = ChatActivityEnterView.Y7;
+                    chatActivityEnterView.s(1.0f);
+                }
+                chatActivityEnterView.R0.setRotation(0.0f);
+                chatActivityEnterView.X5 = false;
+                f02 f02Var = chatActivityEnterView.Z0;
+                if (f02Var != null) {
+                    f02Var.setScaleX(1.0f);
+                    chatActivityEnterView.Z0.setScaleY(1.0f);
+                }
+                ChatActivityEnterView.RecordCircle recordCircle = chatActivityEnterView.C2;
+                if (recordCircle != null) {
+                    recordCircle.P = false;
+                    recordCircle.invalidate();
+                }
+                f1b f1bVar = chatActivityEnterView.L5;
+                if (f1bVar != null) {
+                    f1bVar.a();
+                }
+                Bitmap bitmap = chatActivityEnterView.O5;
+                if (bitmap != null) {
+                    bitmap.recycle();
+                    chatActivityEnterView.O5 = null;
+                    break;
+                }
+                break;
+            case 3:
+                if (animator.equals(chatActivityEnterView.h3)) {
+                    chatActivityEnterView.e2.setVisibility(8);
+                    if (this.b && (ey1Var = chatActivityEnterView.y2) != null) {
+                        ey1Var.setVisibility(8);
+                    }
+                    chatActivityEnterView.h3 = null;
+                    break;
+                }
+                break;
             default:
-                return !chatActivityEnterView.f4;
-        }
-    }
-
-    @Override // pz1
-    public final boolean d() {
-        switch (this.z0) {
-            case 0:
-                z97 z97Var = this.A0.M0;
-                if ((z97Var == null || z97Var.u0) && this.w <= 0) {
+                chatActivityEnterView.B2 = null;
+                if (!this.b) {
+                    chatActivityEnterView.y2.setVisibility(8);
+                    break;
                 }
                 break;
         }
-        return true;
     }
 
-    @Override // pz1
-    public final boolean j() {
-        switch (this.z0) {
-            case 0:
-                return this.A0.i6;
-            default:
-                return super.j();
-        }
-    }
-
-    @Override // android.view.View
-    public final void setAlpha(float f) {
-        switch (this.z0) {
-            case 0:
-                super.setAlpha(f);
-                int i = ChatActivityEnterView.X7;
-                this.A0.s2();
-                break;
-            default:
-                super.setAlpha(f);
-                break;
-        }
-    }
-
-    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
-    public qx1(ChatActivityEnterView chatActivityEnterView, Activity activity, int i, atb atbVar) {
-        super(i, atbVar, activity, true);
-        this.A0 = chatActivityEnterView;
+    public qx1(ChatActivityEnterView chatActivityEnterView) {
+        this.a = (byte) 2;
+        this.c = chatActivityEnterView;
     }
 }

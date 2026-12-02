@@ -1,28 +1,41 @@
 // default package
 
-import android.window.BackEvent;
-
-/* compiled from: r8-map-id-f62e236920763c998eb624a0ee24bec0d616b5d14d253ce5ce80e1d3a8d76c43 */
+/* compiled from: r8-map-id-a1fbd2bd6d1f506293aad2a8b3024b9d8b92e90e827b38a0958e3a1a37fff2c9 */
 /* loaded from: classes.dex */
-public final class rd0 {
-    public final float a;
-    public final float b;
-    public final float c;
+public final class rd0 implements md0 {
+    public final int a;
+    public final int b;
+    public final int c;
     public final int d;
+    public final int e;
+    public final int f;
 
-    public rd0(BackEvent backEvent) {
-        xn xnVar = xn.a;
-        float d = xnVar.d(backEvent);
-        float e = xnVar.e(backEvent);
-        float b = xnVar.b(backEvent);
-        int c = xnVar.c(backEvent);
-        this.a = d;
-        this.b = e;
-        this.c = b;
-        this.d = c;
+    public rd0(int i, int i2, int i3, int i4, int i5, int i6) {
+        this.a = i;
+        this.b = i2;
+        this.c = i3;
+        this.d = i4;
+        this.e = i5;
+        this.f = i6;
     }
 
-    public final String toString() {
-        return "BackEventCompat{touchX=" + this.a + ", touchY=" + this.b + ", progress=" + this.c + ", swipeEdge=" + this.d + '}';
+    public final int a() {
+        int i = this.a;
+        if (i == 1935960438) {
+            return 2;
+        }
+        if (i == 1935963489) {
+            return 1;
+        }
+        if (i == 1937012852) {
+            return 3;
+        }
+        bmd.f("AviStreamHeaderChunk", "Found unsupported streamType fourCC: " + Integer.toHexString(i));
+        return -1;
+    }
+
+    @Override // md0
+    public final int getType() {
+        return 1752331379;
     }
 }

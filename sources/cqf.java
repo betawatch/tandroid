@@ -1,54 +1,64 @@
 // default package
 
-import j$.util.DesugarCollections;
-import java.util.ArrayList;
-import java.util.Collections;
-import java.util.List;
-
-/* compiled from: r8-map-id-f62e236920763c998eb624a0ee24bec0d616b5d14d253ce5ce80e1d3a8d76c43 */
+/* compiled from: r8-map-id-a1fbd2bd6d1f506293aad2a8b3024b9d8b92e90e827b38a0958e3a1a37fff2c9 */
 /* loaded from: classes.dex */
-public final class cqf extends gqf {
-    public static final Class c = DesugarCollections.unmodifiableList(Collections.EMPTY_LIST).getClass();
+public abstract class cqf implements Cloneable {
+    public final dqf a;
+    public dqf b;
 
-    /* JADX WARN: Multi-variable type inference failed */
-    @Override // gqf
-    public final void b(long j, Object obj, Object obj2) {
-        ArrayList arrayList;
-        List list = (List) orf.g(obj2, j);
-        int size = list.size();
-        List list2 = (List) orf.g(obj, j);
-        if (list2.isEmpty()) {
-            list2 = list2 instanceof aqf ? new ypf(size) : ((list2 instanceof xqf) && (list2 instanceof lpf)) ? ((lpf) list2).zzg(size) : new ArrayList(size);
-            orf.i(obj, j, list2);
-        } else {
-            if (c.isAssignableFrom(list2.getClass())) {
-                ArrayList arrayList2 = new ArrayList(list2.size() + size);
-                arrayList2.addAll(list2);
-                orf.i(obj, j, arrayList2);
-                arrayList = arrayList2;
-            } else if (list2 instanceof mrf) {
-                mrf mrfVar = (mrf) list2;
-                ypf ypfVar = new ypf(mrfVar.size() + size);
-                ypfVar.addAll(ypfVar.b.size(), mrfVar);
-                orf.i(obj, j, ypfVar);
-                arrayList = ypfVar;
-            } else if ((list2 instanceof xqf) && (list2 instanceof lpf)) {
-                lpf lpfVar = (lpf) list2;
-                if (!((tnf) lpfVar).a) {
-                    list2 = lpfVar.zzg(list2.size() + size);
-                    orf.i(obj, j, list2);
-                }
+    public cqf(dqf dqfVar) {
+        this.a = dqfVar;
+        if (dqfVar.g()) {
+            of6.i("Default instance must be immutable.");
+            throw null;
+        }
+        this.b = (dqf) dqfVar.h(4, null);
+    }
+
+    /* JADX WARN: Code restructure failed: missing block: B:8:0x0029, code lost:
+    
+        if (r2 != false) goto L10;
+     */
+    /*
+        Code decompiled incorrectly, please refer to instructions dump.
+    */
+    public final dqf a() {
+        dqf b = b();
+        byte byteValue = ((Byte) b.h(1, null)).byteValue();
+        if (byteValue != 1) {
+            if (byteValue != 0) {
+                boolean f = yrf.c.a(b.getClass()).f(b);
+                b.h(2, true == f ? b : null);
             }
-            list2 = arrayList;
+            throw new pr2("Message was missing required fields.  (Lite runtime could not determine which fields were missing).");
         }
-        int size2 = list2.size();
-        int size3 = list.size();
-        if (size2 > 0 && size3 > 0) {
-            list2.addAll(list);
+        return b;
+    }
+
+    public final dqf b() {
+        boolean g = this.b.g();
+        dqf dqfVar = this.b;
+        if (!g) {
+            return dqfVar;
         }
-        if (size2 > 0) {
-            list = list2;
+        dqfVar.getClass();
+        yrf.c.a(dqfVar.getClass()).a(dqfVar);
+        dqfVar.d();
+        return this.b;
+    }
+
+    public final void c() {
+        if (this.b.g()) {
+            return;
         }
-        orf.i(obj, j, list);
+        dqf dqfVar = (dqf) this.a.h(4, null);
+        yrf.c.a(dqfVar.getClass()).c(dqfVar, this.b);
+        this.b = dqfVar;
+    }
+
+    public final Object clone() {
+        cqf cqfVar = (cqf) this.a.h(5, null);
+        cqfVar.b = b();
+        return cqfVar;
     }
 }

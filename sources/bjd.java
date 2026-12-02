@@ -1,61 +1,53 @@
 // default package
 
-import android.os.Parcel;
-import android.os.Parcelable;
-import java.util.ArrayList;
+import j$.util.Objects;
 
-/* compiled from: r8-map-id-f62e236920763c998eb624a0ee24bec0d616b5d14d253ce5ce80e1d3a8d76c43 */
+/* compiled from: r8-map-id-a1fbd2bd6d1f506293aad2a8b3024b9d8b92e90e827b38a0958e3a1a37fff2c9 */
 /* loaded from: classes.dex */
-public final class bjd extends c4 {
-    public static final Parcelable.Creator<bjd> CREATOR = new ffd(26);
-    public final String a;
-    public final ArrayList b;
+public final class bjd extends lid {
+    public static final bjd w = new bjd(0, new Object[0]);
+    public final transient Object[] r;
+    public final transient int s;
 
-    public bjd(String str, ArrayList arrayList) {
-        this.a = str;
-        this.b = arrayList;
-        x1f.h(str);
-        x1f.h(arrayList);
+    public bjd(int i, Object[] objArr) {
+        super((byte) 3);
+        this.r = objArr;
+        this.s = i;
     }
 
-    public final boolean equals(Object obj) {
-        if (this == obj) {
-            return true;
-        }
-        if (obj == null || bjd.class != obj.getClass()) {
-            return false;
-        }
-        bjd bjdVar = (bjd) obj;
-        String str = bjdVar.a;
-        String str2 = this.a;
-        if (str2 != null) {
-            if (!str2.equals(str)) {
-                return false;
-            }
-        } else if (str != null) {
-            return false;
-        }
-        ArrayList arrayList = bjdVar.b;
-        ArrayList arrayList2 = this.b;
-        return arrayList2 != null ? arrayList2.equals(arrayList) : arrayList == null;
+    @Override // java.util.List
+    public final Object get(int i) {
+        rff.a(i, this.s);
+        Object obj = this.r[i];
+        Objects.requireNonNull(obj);
+        return obj;
     }
 
-    public final int hashCode() {
-        String str = this.a;
-        int hashCode = ((str != null ? str.hashCode() : 0) + 31) * 31;
-        ArrayList arrayList = this.b;
-        return hashCode + (arrayList != null ? arrayList.hashCode() : 0);
+    @Override // tad
+    public final Object[] r() {
+        return this.r;
     }
 
-    public final String toString() {
-        return m00.j("CapabilityInfo{", this.a, ", ", String.valueOf(this.b), "}");
+    @Override // tad
+    public final int s() {
+        return 0;
     }
 
-    @Override // android.os.Parcelable
-    public final void writeToParcel(Parcel parcel, int i) {
-        int r = y3f.r(parcel, 20293);
-        y3f.l(parcel, 2, this.a);
-        y3f.p(parcel, 3, this.b);
-        y3f.s(parcel, r);
+    @Override // java.util.AbstractCollection, java.util.Collection, java.util.List
+    public final int size() {
+        return this.s;
+    }
+
+    @Override // tad
+    public final int t() {
+        return this.s;
+    }
+
+    @Override // lid, tad
+    public final int w(Object[] objArr) {
+        Object[] objArr2 = this.r;
+        int i = this.s;
+        System.arraycopy(objArr2, 0, objArr, 0, i);
+        return i;
     }
 }

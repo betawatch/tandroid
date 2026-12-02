@@ -1,124 +1,22 @@
 // default package
 
 import android.content.Context;
-import android.graphics.Canvas;
-import android.graphics.ColorFilter;
-import android.graphics.Paint;
-import android.graphics.PorterDuff;
-import android.graphics.PorterDuffColorFilter;
-import android.graphics.Rect;
-import android.graphics.RectF;
-import android.graphics.drawable.Drawable;
-import android.text.Layout;
-import org.telegram.messenger.beta.R;
 
-/* compiled from: r8-map-id-f62e236920763c998eb624a0ee24bec0d616b5d14d253ce5ce80e1d3a8d76c43 */
+/* compiled from: r8-map-id-a1fbd2bd6d1f506293aad2a8b3024b9d8b92e90e827b38a0958e3a1a37fff2c9 */
 /* loaded from: classes2.dex */
-public final class ap0 extends Drawable {
-    public final RectF a = new RectF();
-    public final int b;
-    public final atb c;
-    public final upb d;
-    public final upb e;
-    public final Drawable f;
-    public final Drawable g;
-    public int h;
-    public int i;
-    public final Paint j;
-    public int k;
+public final class ap0 extends in6 {
+    public final /* synthetic */ byte h;
 
-    public ap0(int i, atb atbVar, Context context) {
-        Paint paint = new Paint(1);
-        this.j = paint;
-        this.b = i;
-        this.c = atbVar;
-        upb upbVar = new upb(ue6.M0(2131753053, null), 14.0f, gl.o());
-        this.d = upbVar;
-        Layout.Alignment alignment = Layout.Alignment.ALIGN_CENTER;
-        upbVar.a();
-        upb upbVar2 = new upb("", 13.0f, null);
-        this.e = upbVar2;
-        upbVar2.l(4);
-        upbVar2.a();
-        this.f = context.getResources().getDrawable(R.drawable.filled_topic_new_24).mutate();
-        Drawable e = m00.e(context, R.drawable.arrow_more);
-        this.g = e;
-        e.setAlpha(or7.i2);
-        paint.setColor(-16777216);
-        paint.setAlpha(30);
+    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
+    public /* synthetic */ ap0(Context context, byte b) {
+        super(context);
+        this.h = b;
     }
 
-    @Override // android.graphics.drawable.Drawable
-    public final void draw(Canvas canvas) {
-        int i;
-        int i2;
-        atb atbVar = this.c;
-        if (etb.g1(atbVar)) {
-            int v0 = etb.v0(etb.Fa, atbVar);
-            i = etb.v0(etb.Ga, atbVar);
-            i2 = v0;
-        } else {
-            i = -1;
-            i2 = -1;
+    @Override // in6
+    public final int getFullHeight() {
+        switch (this.h) {
         }
-        int i3 = this.k;
-        Drawable drawable = this.g;
-        Drawable drawable2 = this.f;
-        if (i3 != i || drawable2.getColorFilter() == null) {
-            this.k = i;
-            int i4 = this.k;
-            PorterDuff.Mode mode = PorterDuff.Mode.SRC_IN;
-            drawable2.setColorFilter(new PorterDuffColorFilter(i4, mode));
-            drawable.setColorFilter(new PorterDuffColorFilter(this.k, mode));
-        }
-        Paint U0 = etb.U0("paintChatActionBackground", atbVar);
-        float M = gl.M(16.0f);
-        float M2 = gl.M(16.0f);
-        RectF rectF = this.a;
-        canvas.drawRoundRect(rectF, M, M2, U0);
-        if (atbVar != null ? atbVar.h() : etb.b1()) {
-            canvas.drawRoundRect(rectF, gl.M(16.0f), gl.M(16.0f), etb.U0("paintChatActionBackgroundDarken", atbVar));
-        }
-        canvas.save();
-        canvas.translate(0.0f, rectF.top + gl.M(17.0f));
-        canvas.drawCircle(rectF.centerX(), gl.M(35.0f), gl.M(35.0f), this.j);
-        int centerX = (int) (rectF.centerX() - gl.M(20.0f));
-        int M3 = gl.M(15.0f);
-        drawable2.setBounds(centerX, M3, gl.M(40.0f) + centerX, gl.M(40.0f) + M3);
-        drawable2.draw(canvas);
-        canvas.translate(0.0f, gl.M(70.0f));
-        canvas.translate(0.0f, gl.M(14.0f));
-        float centerX2 = rectF.centerX();
-        upb upbVar = this.d;
-        this.d.c(centerX2 - (upbVar.j() / 2.0f), upbVar.h() / 2.0f, 1.0f, i2, canvas);
-        canvas.translate(0.0f, upbVar.h());
-        canvas.translate(0.0f, gl.M(4.0f));
-        float centerX3 = rectF.centerX();
-        upb upbVar2 = this.e;
-        this.e.c(centerX3 - (upbVar2.j() / 2.0f), 0.0f, 1.0f, i2, canvas);
-        canvas.translate(0.0f, upbVar2.h());
-        canvas.translate(0.0f, gl.M(2.0f));
-        drawable.setBounds((int) (rectF.centerX() - gl.M(10.0f)), 0, (int) (rectF.centerX() + gl.M(10.0f)), gl.M(20.0f));
-        drawable.draw(canvas);
-        canvas.restore();
-    }
-
-    @Override // android.graphics.drawable.Drawable
-    public final int getOpacity() {
-        return 0;
-    }
-
-    @Override // android.graphics.drawable.Drawable
-    public final void onBoundsChange(Rect rect) {
-        super.onBoundsChange(rect);
-        this.a.set(rect);
-    }
-
-    @Override // android.graphics.drawable.Drawable
-    public final void setAlpha(int i) {
-    }
-
-    @Override // android.graphics.drawable.Drawable
-    public final void setColorFilter(ColorFilter colorFilter) {
+        return ol.M(50.0f);
     }
 }

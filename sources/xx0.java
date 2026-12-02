@@ -1,21 +1,58 @@
 // default package
 
-import android.graphics.ColorFilter;
-import android.graphics.drawable.DrawableWrapper;
+import org.telegram.ui.ActionBar.e;
+import org.telegram.ui.LaunchActivity;
+import org.telegram.ui.PremiumPreviewFragment;
 
-/* compiled from: r8-map-id-f62e236920763c998eb624a0ee24bec0d616b5d14d253ce5ce80e1d3a8d76c43 */
+/* compiled from: r8-map-id-a1fbd2bd6d1f506293aad2a8b3024b9d8b92e90e827b38a0958e3a1a37fff2c9 */
 /* loaded from: classes2.dex */
-public final class xx0 extends DrawableWrapper {
-    public ColorFilter a;
+public final /* synthetic */ class xx0 implements Runnable {
+    public final /* synthetic */ byte a;
+    public final /* synthetic */ ky0 b;
 
-    @Override // android.graphics.drawable.DrawableWrapper, android.graphics.drawable.Drawable
-    public final ColorFilter getColorFilter() {
-        return this.a;
+    public /* synthetic */ xx0(ky0 ky0Var, byte b) {
+        this.a = b;
+        this.b = ky0Var;
     }
 
-    @Override // android.graphics.drawable.DrawableWrapper, android.graphics.drawable.Drawable
-    public final void setColorFilter(ColorFilter colorFilter) {
-        this.a = colorFilter;
-        super.setColorFilter(colorFilter);
+    @Override // java.lang.Runnable
+    public final void run() {
+        byte b = this.a;
+        ky0 ky0Var = this.b;
+        switch (b) {
+            case 0:
+                by0 by0Var = ky0Var.c;
+                ol.C2(by0Var);
+                ky0Var.f1.getLayoutContainer().addView(by0Var);
+                break;
+            case 1:
+                ky0Var.dismiss();
+                break;
+            case 2:
+                try {
+                    ky0Var.E();
+                    break;
+                } catch (Exception e) {
+                    ve4.g(e, true);
+                    return;
+                }
+            case 3:
+                ky0Var.dismiss();
+                e S = LaunchActivity.S();
+                if (S != null) {
+                    S.presentFragment(new PremiumPreviewFragment(0, "create_bot"));
+                    break;
+                }
+                break;
+            case 4:
+                ky0Var.dismiss();
+                es7.f(ygc.t0).k(es7.U2, new Object[0]);
+                ol.e3(new rk6((byte) 18), 220L);
+                break;
+            default:
+                ky0Var.b0 = true;
+                ky0Var.c0 = true;
+                break;
+        }
     }
 }

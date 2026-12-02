@@ -1,95 +1,22 @@
 // default package
 
-import android.net.Uri;
-import j$.util.DesugarCollections;
-import java.util.Collections;
-import java.util.HashMap;
-import java.util.Map;
-
-/* compiled from: r8-map-id-f62e236920763c998eb624a0ee24bec0d616b5d14d253ce5ce80e1d3a8d76c43 */
+/* compiled from: r8-map-id-a1fbd2bd6d1f506293aad2a8b3024b9d8b92e90e827b38a0958e3a1a37fff2c9 */
 /* loaded from: classes.dex */
-public final class t83 {
-    public static final /* synthetic */ int i = 0;
-    public final Uri a;
-    public final byte b;
-    public final byte[] c;
-    public final Map d;
-    public final long e;
-    public final long f;
-    public final String g;
-    public final byte h;
+public final class t83 extends h2 {
+    public static final /* synthetic */ gj4 e;
 
     static {
-        jw6.a("media3.datasource");
+        va4 va4Var = new va4(t83.class, "DataEntryUrlBox.java");
+        e = va4Var.e(va4Var.d("toString", "com.coremedia.iso.boxes.DataEntryUrlBox", "", "", "java.lang.String"));
     }
 
-    /* JADX WARN: Multi-variable type inference failed */
-    public t83(Uri uri, int i2, byte[] bArr, Map map, long j, long j2, String str, int i3) {
-        y1f.f(j >= 0);
-        y1f.f(j >= 0);
-        y1f.f(j2 > 0 || j2 == -1);
-        uri.getClass();
-        this.a = uri;
-        this.b = i2;
-        this.c = (bArr == null || bArr.length == 0) ? null : bArr;
-        this.d = DesugarCollections.unmodifiableMap(new HashMap(map));
-        this.e = j;
-        this.f = j2;
-        this.g = str;
-        this.h = i3;
-    }
-
-    public final s83 a() {
-        s83 s83Var = new s83();
-        s83Var.a = this.a;
-        s83Var.b = this.b;
-        s83Var.c = this.c;
-        s83Var.d = this.d;
-        s83Var.e = this.e;
-        s83Var.f = this.f;
-        s83Var.g = this.g;
-        s83Var.h = this.h;
-        return s83Var;
-    }
-
-    public final t83 b(long j) {
-        long j2 = this.f;
-        long j3 = j2 != -1 ? j2 - j : -1L;
-        if (j == 0 && j2 == j3) {
-            return this;
-        }
-        return new t83(this.a, this.b, this.c, this.d, this.e + j, j3, this.g, this.h);
+    @Override // z1
+    public final long getContentSize() {
+        return 4L;
     }
 
     public final String toString() {
-        String str;
-        StringBuilder sb = new StringBuilder("DataSpec[");
-        byte b = this.b;
-        if (b == 1) {
-            str = "GET";
-        } else if (b == 2) {
-            str = "POST";
-        } else {
-            if (b != 3) {
-                rmb.c();
-                return null;
-            }
-            str = "HEAD";
-        }
-        sb.append(str);
-        sb.append(" ");
-        sb.append(this.a);
-        sb.append(", ");
-        sb.append(this.e);
-        sb.append(", ");
-        sb.append(this.f);
-        sb.append(", ");
-        sb.append(this.g);
-        sb.append(", ");
-        return nm9.k(sb, this.h, "]");
-    }
-
-    public t83(long j, Uri uri) {
-        this(uri, 1, null, Collections.EMPTY_MAP, j, -1L, null, 0);
+        cq1.r(va4.b(e, this, this));
+        return "DataEntryUrlBox[]";
     }
 }

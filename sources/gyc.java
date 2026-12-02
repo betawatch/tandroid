@@ -1,43 +1,42 @@
 // default package
 
-/* compiled from: r8-map-id-f62e236920763c998eb624a0ee24bec0d616b5d14d253ce5ce80e1d3a8d76c43 */
+import org.telegram.tgnet.tl.TL_wallet;
+import org.telegram.ui.Wallet.WalletEngine2;
+
+/* compiled from: r8-map-id-a1fbd2bd6d1f506293aad2a8b3024b9d8b92e90e827b38a0958e3a1a37fff2c9 */
 /* loaded from: classes3.dex */
-public final class gyc {
-    public float a;
-    public float b;
-    public float c;
-    public float d;
-    public float e;
+public final /* synthetic */ class gyc implements Runnable {
+    public final /* synthetic */ byte a;
+    public final /* synthetic */ WalletEngine2 b;
+    public final /* synthetic */ jic c;
+    public final /* synthetic */ TL_wallet.sendTransfer d;
+    public final /* synthetic */ String e;
 
-    public gyc(float f, float f2, float f3) {
-        this.b = f;
-        this.a = f;
-        this.d = f2;
-        this.e = f3;
+    public /* synthetic */ gyc(WalletEngine2 walletEngine2, jic jicVar, TL_wallet.sendTransfer sendtransfer, String str, byte b) {
+        this.a = b;
+        this.b = walletEngine2;
+        this.c = jicVar;
+        this.d = sendtransfer;
+        this.e = str;
     }
 
-    public final void a(float f) {
-        this.b = f;
-        this.a = f;
-        this.c = 0.0f;
-    }
-
-    public final boolean b(float f) {
-        float sqrt = this.e * 2.0f * ((float) Math.sqrt(this.d));
-        while (f > 0.0f) {
-            float min = Math.min(f, 0.0020833334f);
-            float f2 = this.c;
-            float f3 = -this.d;
-            float f4 = this.a;
-            float f5 = ((((f4 - this.b) * f3) - (sqrt * f2)) * min) + f2;
-            this.c = f5;
-            this.a = (f5 * min) + f4;
-            f -= min;
+    @Override // java.lang.Runnable
+    public final void run() {
+        byte b = this.a;
+        String str = this.e;
+        TL_wallet.sendTransfer sendtransfer = this.d;
+        jic jicVar = this.c;
+        WalletEngine2 walletEngine2 = this.b;
+        switch (b) {
+            case 0:
+                walletEngine2.lambda$prepareTonConnectTransfer$4(jicVar, sendtransfer, str);
+                break;
+            case 1:
+                walletEngine2.lambda$prepareTonConnectTransferPair$7(jicVar, sendtransfer, str);
+                break;
+            default:
+                walletEngine2.lambda$prepareSendNFT$28(jicVar, sendtransfer, str);
+                break;
         }
-        boolean z = Math.abs(this.a - this.b) > 0.002f || Math.abs(this.c) > 0.02f;
-        if (!z) {
-            a(this.b);
-        }
-        return z;
     }
 }

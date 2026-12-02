@@ -1,23 +1,37 @@
 // default package
 
-import android.widget.TextView;
+import android.view.View;
+import android.widget.AdapterView;
+import androidx.appcompat.widget.SearchView;
 
-/* compiled from: r8-map-id-f62e236920763c998eb624a0ee24bec0d616b5d14d253ce5ce80e1d3a8d76c43 */
+/* compiled from: r8-map-id-a1fbd2bd6d1f506293aad2a8b3024b9d8b92e90e827b38a0958e3a1a37fff2c9 */
 /* loaded from: classes.dex */
-public abstract class mq {
-    public static int a(TextView textView) {
-        return textView.getAutoSizeStepGranularity();
+public final class mq implements AdapterView.OnItemClickListener {
+    public final /* synthetic */ byte a;
+    public final /* synthetic */ Object b;
+
+    public /* synthetic */ mq(Object obj, byte b) {
+        this.a = b;
+        this.b = obj;
     }
 
-    public static void b(TextView textView, int i, int i2, int i3, int i4) {
-        textView.setAutoSizeTextTypeUniformWithConfiguration(i, i2, i3, i4);
-    }
-
-    public static void c(TextView textView, int[] iArr, int i) {
-        textView.setAutoSizeTextTypeUniformWithPresetSizes(iArr, i);
-    }
-
-    public static boolean d(TextView textView, String str) {
-        return textView.setFontVariationSettings(str);
+    @Override // android.widget.AdapterView.OnItemClickListener
+    public final void onItemClick(AdapterView adapterView, View view, int i, long j) {
+        byte b = this.a;
+        Object obj = this.b;
+        switch (b) {
+            case 0:
+                oq oqVar = (oq) obj;
+                rq rqVar = oqVar.X;
+                rqVar.setSelection(i);
+                if (rqVar.getOnItemClickListener() != null) {
+                    rqVar.performItemClick(view, i, oqVar.U.getItemId(i));
+                }
+                oqVar.dismiss();
+                break;
+            default:
+                ((SearchView) obj).m(i);
+                break;
+        }
     }
 }

@@ -1,151 +1,213 @@
 // default package
 
-import java.io.ByteArrayOutputStream;
-import java.nio.ByteBuffer;
-import java.util.zip.Deflater;
-import java.util.zip.DeflaterOutputStream;
+import android.text.TextUtils;
+import android.view.View;
+import java.util.HashSet;
+import org.telegram.tgnet.TLRPC;
+import org.telegram.tgnet.tl.TL_stories;
 
-/* compiled from: r8-map-id-f62e236920763c998eb624a0ee24bec0d616b5d14d253ce5ce80e1d3a8d76c43 */
-/* loaded from: classes.dex */
-public final class db8 extends m4d {
-    public static final byte[] e = {0, 0, -1, -1};
-    public int c;
-    public dd d;
+/* compiled from: r8-map-id-a1fbd2bd6d1f506293aad2a8b3024b9d8b92e90e827b38a0958e3a1a37fff2c9 */
+/* loaded from: classes3.dex */
+public final /* synthetic */ class db8 implements View.OnClickListener {
+    public final /* synthetic */ byte a;
+    public final /* synthetic */ ib8 b;
 
-    /* JADX WARN: Removed duplicated region for block: B:25:0x00ba  */
-    /*
-        Code decompiled incorrectly, please refer to instructions dump.
-    */
-    public static byte[] a(byte[] bArr) {
-        boolean i0;
-        boolean z;
-        int i;
-        int i2;
-        dd ddVar = new dd(bArr.length + 1, (byte) 3);
-        ddVar.n0(bArr);
-        int[] iArr = new int[1];
-        boolean[] zArr = new boolean[1];
-        do {
-            i0 = ddVar.i0(iArr[0]);
-            int i3 = iArr[0];
-            iArr[0] = i3 + 1;
-            if (i0) {
-                int i4 = i3 / 8;
-                ((ByteBuffer) ddVar.c).put(i4, (byte) (ddVar.g0(i4) & (~(1 << (i3 % 8)))));
-            }
-            int o0 = ddVar.o0(iArr, 2);
-            if (o0 == 0) {
-                int i5 = ((iArr[0] + 7) & (-8)) / 8;
-                int g0 = (ddVar.g0(i5) & 255) + ((ddVar.g0(i5 + 1) & 255) << 8);
-                iArr[0] = ((i5 + 4) + g0) << 3;
-                if (g0 == 0) {
-                    z = true;
-                    i = ddVar.b;
-                    i2 = iArr[0];
-                    if (i <= i2 / 8) {
-                        i0 = true;
-                    }
-                    if (i0 && z) {
-                        zArr[0] = true;
-                    }
-                }
-            } else if (o0 == 1) {
-                zl4 zl4Var = zl4.e;
-                ul4 ul4Var = ul4.e;
-                while (true) {
-                    int p = zl4Var.p(ddVar, iArr);
-                    if (p == 256) {
-                        break;
-                    }
-                    if (p < 0 || p > 255) {
-                        bf3.e(ddVar, iArr, p);
-                        bf3.c(ddVar, iArr, ul4Var);
-                    }
-                }
-            } else {
-                if (o0 != 2) {
-                    throw new f40(String.format("[%s] Bad compression type '11' at the bit index '%d'.", db8.class.getSimpleName(), Integer.valueOf(iArr[0])));
-                }
-                hq[] hqVarArr = new hq[2];
-                bf3.d(ddVar, iArr, hqVarArr);
-                hq hqVar = hqVarArr[0];
-                hq hqVar2 = hqVarArr[1];
-                while (true) {
-                    int p2 = hqVar.p(ddVar, iArr);
-                    if (p2 == 256) {
-                        break;
-                    }
-                    if (p2 < 0 || p2 > 255) {
-                        bf3.e(ddVar, iArr, p2);
-                        bf3.c(ddVar, iArr, hqVar2);
-                    }
-                }
-            }
-            z = false;
-            i = ddVar.b;
-            i2 = iArr[0];
-            if (i <= i2 / 8) {
-            }
-            if (i0) {
-                zArr[0] = true;
-            }
-        } while (!i0);
-        if (zArr[0]) {
-            return ddVar.s0(0, zo8.g(i2, 1, 8, -3));
-        }
-        int i6 = i2 % 8;
-        if (i6 == 0 || i6 == 6 || i6 == 7) {
-            ddVar.m0(0);
-        }
-        int i7 = iArr[0];
-        iArr[0] = i7 + 3;
-        return ddVar.s0(0, ((i7 + 2) / 8) + 1);
+    public /* synthetic */ db8(ib8 ib8Var, byte b) {
+        this.a = b;
+        this.b = ib8Var;
     }
 
-    public final byte[] b(byte[] bArr) {
-        int i = this.c;
-        if (i != 32768 && bArr.length >= i) {
-            return bArr;
-        }
-        try {
-            ByteArrayOutputStream byteArrayOutputStream = new ByteArrayOutputStream();
-            Deflater deflater = new Deflater(-1, true);
-            DeflaterOutputStream deflaterOutputStream = new DeflaterOutputStream(byteArrayOutputStream, deflater);
-            deflaterOutputStream.write(bArr, 0, bArr.length);
-            deflaterOutputStream.close();
-            deflater.end();
-            return a(byteArrayOutputStream.toByteArray());
-        } catch (Exception e2) {
-            throw new l4d(42, m00.i("Failed to compress the message: ", e2.getMessage()), e2);
-        }
-    }
-
-    public final byte[] c(byte[] bArr) {
-        dd ddVar = new dd(bArr.length + 4, (byte) 3);
-        ddVar.n0(bArr);
-        ddVar.n0(e);
-        dd ddVar2 = this.d;
-        if (ddVar2 == null) {
-            ddVar2 = new dd(0, (byte) 3);
-            this.d = ddVar2;
-        }
-        int i = ddVar2.b;
-        try {
-            af3.a(ddVar, ddVar2);
-            dd ddVar3 = this.d;
-            byte[] s0 = ddVar3.s0(i, ddVar3.b);
-            dd ddVar4 = this.d;
-            if (((ByteBuffer) ddVar4.c).capacity() > 0) {
-                int i2 = ddVar4.b;
-                byte[] s02 = ddVar4.s0(i2, i2);
-                ByteBuffer wrap = ByteBuffer.wrap(s02);
-                ddVar4.c = wrap;
-                wrap.position(s02.length);
-                ddVar4.b = s02.length;
-            }
-            return s0;
-        } catch (Exception e2) {
-            throw new l4d(43, m00.i("Failed to decompress the message: ", e2.getMessage()), e2);
+    @Override // android.view.View.OnClickListener
+    public final void onClick(View view) {
+        byte b = this.a;
+        ib8 ib8Var = this.b;
+        switch (b) {
+            case 0:
+                ob8 ob8Var = ib8Var.x;
+                wbb wbbVar = ob8Var.I1.b;
+                if (wbbVar != null) {
+                    wbbVar.a();
+                    ob8Var.j1();
+                }
+                ib8 ib8Var2 = ob8Var.n1;
+                if (ib8Var2 != null) {
+                    ib8Var2.a();
+                    break;
+                }
+                break;
+            case 1:
+                ob8 ob8Var2 = ib8Var.x;
+                ob8Var2.w0();
+                ib8 ib8Var3 = ob8Var2.n1;
+                if (ib8Var3 != null) {
+                    ib8Var3.a();
+                    break;
+                }
+                break;
+            case 2:
+                ib8Var.x.x3.b();
+                break;
+            case 3:
+                ob8 ob8Var3 = ib8Var.x;
+                hw6.d0(ob8Var3.w2).R1(ob8Var3.v1);
+                ob8Var3.M1.l0(ob8Var3.v1, true, false);
+                ib8 ib8Var4 = ob8Var3.n1;
+                if (ib8Var4 != null) {
+                    ib8Var4.a();
+                    break;
+                }
+                break;
+            case 4:
+                ob8 ob8Var4 = ib8Var.x;
+                ob8Var4.c1(ob8Var4.v1);
+                ib8 ib8Var5 = ob8Var4.n1;
+                if (ib8Var5 != null) {
+                    ib8Var5.a();
+                    break;
+                }
+                break;
+            case 5:
+                ob8 ob8Var5 = ib8Var.x;
+                ob8Var5.c1(ob8Var5.v1);
+                ib8 ib8Var6 = ob8Var5.n1;
+                if (ib8Var6 != null) {
+                    ib8Var6.a();
+                    break;
+                }
+                break;
+            case 6:
+                ob8 ob8Var6 = ib8Var.x;
+                ob8Var6.O0();
+                ib8 ib8Var7 = ob8Var6.n1;
+                if (ib8Var7 != null) {
+                    ib8Var7.a();
+                    break;
+                }
+                break;
+            case 7:
+                ob8 ob8Var7 = ib8Var.x;
+                ol.g(ob8Var7.I1.b());
+                ob8Var7.K0();
+                ib8 ib8Var8 = ob8Var7.n1;
+                if (ib8Var8 != null) {
+                    ib8Var8.a();
+                    break;
+                }
+                break;
+            case 8:
+                ob8 ob8Var8 = ib8Var.x;
+                ob8Var8.V0(false);
+                ib8 ib8Var9 = ob8Var8.n1;
+                if (ib8Var9 != null) {
+                    ib8Var9.a();
+                    break;
+                }
+                break;
+            case 9:
+                ob8 ob8Var9 = ib8Var.x;
+                nb8 nb8Var = ob8Var9.I1;
+                nb8Var.a.translated = false;
+                icb icbVar = zg7.s1(ob8Var9.w2).O1().k;
+                TL_stories.StoryItem storyItem = nb8Var.a;
+                icbVar.k(storyItem.dialogId, storyItem);
+                ob8Var9.h0();
+                ob8Var9.e1(false);
+                ib8 ib8Var10 = ob8Var9.n1;
+                if (ib8Var10 != null) {
+                    ib8Var10.a();
+                    break;
+                }
+                break;
+            case 10:
+                ob8 ob8Var10 = ib8Var.x;
+                nb8 nb8Var2 = ob8Var10.I1;
+                nb8Var2.a.translated = true;
+                ob8Var10.h0();
+                jb8 jb8Var = ob8Var10.K1;
+                if (jb8Var != null) {
+                    hib hibVar = ((yhb) jb8Var).d;
+                    hibVar.Z0 = true;
+                    hibVar.U();
+                }
+                icb icbVar2 = zg7.s1(ob8Var10.w2).O1().k;
+                TL_stories.StoryItem storyItem2 = nb8Var2.a;
+                icbVar2.k(storyItem2.dialogId, storyItem2);
+                long currentTimeMillis = System.currentTimeMillis();
+                ya8 ya8Var = new ya8(ib8Var, (byte) 0);
+                zac zacVar = zg7.s1(ob8Var10.w2).j4;
+                TL_stories.StoryItem storyItem3 = nb8Var2.a;
+                vt vtVar = new vt(ya8Var, currentTimeMillis, (byte) 24);
+                HashSet hashSet = zacVar.K;
+                if (storyItem3 != null) {
+                    xac xacVar = new xac();
+                    String B0 = p9c.B0();
+                    if (storyItem3.translatedText != null && TextUtils.equals(storyItem3.translatedLng, B0)) {
+                        vtVar.run();
+                    } else if (hashSet.contains(xacVar)) {
+                        vtVar.run();
+                    } else {
+                        hashSet.add(xacVar);
+                        TLRPC.TL_messages_translateText tL_messages_translateText = new TLRPC.TL_messages_translateText();
+                        tL_messages_translateText.flags |= 2;
+                        TLRPC.TL_textWithEntities tL_textWithEntities = new TLRPC.TL_textWithEntities();
+                        tL_textWithEntities.text = storyItem3.caption;
+                        tL_textWithEntities.entities = storyItem3.entities;
+                        tL_messages_translateText.text.add(tL_textWithEntities);
+                        tL_messages_translateText.to_lang = zac.D(B0);
+                        zacVar.getConnectionsManager().sendRequest(tL_messages_translateText, new jo0((Object) zacVar, (Object) storyItem3, (Object) B0, (Object) xacVar, (Object) vtVar, (Object) tL_textWithEntities, (byte) 6));
+                    }
+                }
+                ob8Var10.e1(false);
+                ob8Var10.b3 = true;
+                ob8Var10.E0.E(true);
+                ib8 ib8Var11 = ob8Var10.n1;
+                if (ib8Var11 != null) {
+                    ib8Var11.a();
+                    break;
+                }
+                break;
+            case 11:
+                ob8 ob8Var11 = ib8Var.x;
+                ob8Var11.O0();
+                ib8 ib8Var12 = ob8Var11.n1;
+                if (ib8Var12 != null) {
+                    ib8Var12.a();
+                    break;
+                }
+                break;
+            case 12:
+                ob8 ob8Var12 = ib8Var.x;
+                ol.g(ob8Var12.I1.b());
+                ob8Var12.K0();
+                ib8 ib8Var13 = ob8Var12.n1;
+                if (ib8Var13 != null) {
+                    ib8Var13.a();
+                    break;
+                }
+                break;
+            case 13:
+                ob8 ob8Var13 = ib8Var.x;
+                ob8Var13.V0(false);
+                ib8 ib8Var14 = ob8Var13.n1;
+                if (ib8Var14 != null) {
+                    ib8Var14.a();
+                    break;
+                }
+                break;
+            case 14:
+                xd6 xd6Var = xd6.N;
+                if (xd6Var != null) {
+                    xd6Var.H();
+                }
+                ib8 ib8Var15 = ib8Var.x.n1;
+                if (ib8Var15 != null) {
+                    ib8Var15.a();
+                    break;
+                }
+                break;
+            default:
+                ib8Var.x.y3.b();
+                break;
         }
     }
 }

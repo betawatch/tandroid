@@ -1,43 +1,29 @@
 // default package
 
-import android.util.Log;
-import java.util.concurrent.CancellationException;
-import java.util.concurrent.ExecutionException;
-import java.util.concurrent.FutureTask;
-import java.util.concurrent.atomic.AtomicBoolean;
+import android.util.SparseArray;
 
-/* compiled from: r8-map-id-f62e236920763c998eb624a0ee24bec0d616b5d14d253ce5ce80e1d3a8d76c43 */
+/* compiled from: r8-map-id-a1fbd2bd6d1f506293aad2a8b3024b9d8b92e90e827b38a0958e3a1a37fff2c9 */
 /* loaded from: classes.dex */
-public final class gk7 extends FutureTask {
-    public final /* synthetic */ mx a;
+public final class gk7 {
+    public final SparseArray a;
+    public tz3 b;
 
-    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
-    public gk7(mx mxVar, fk7 fk7Var) {
-        super(fk7Var);
-        this.a = mxVar;
+    public gk7(int i) {
+        this.a = new SparseArray(i);
     }
 
-    @Override // java.util.concurrent.FutureTask
-    public final void done() {
-        mx mxVar = this.a;
-        AtomicBoolean atomicBoolean = mxVar.d;
-        try {
-            Object obj = get();
-            if (atomicBoolean.get()) {
-                return;
-            }
-            mxVar.b(obj);
-        } catch (InterruptedException e) {
-            Log.w("AsyncTask", e);
-        } catch (CancellationException unused) {
-            if (atomicBoolean.get()) {
-                return;
-            }
-            mxVar.b(null);
-        } catch (ExecutionException e2) {
-            nic.g("An error occurred while executing doInBackground()", e2.getCause());
-        } catch (Throwable th) {
-            nic.g("An error occurred while executing doInBackground()", th);
+    public final void a(tz3 tz3Var, int i, int i2) {
+        int a = tz3Var.a(i);
+        SparseArray sparseArray = this.a;
+        gk7 gk7Var = (gk7) sparseArray.get(a);
+        if (gk7Var == null) {
+            gk7Var = new gk7(1);
+            sparseArray.put(tz3Var.a(i), gk7Var);
+        }
+        if (i2 > i) {
+            gk7Var.a(tz3Var, i + 1, i2);
+        } else {
+            gk7Var.b = tz3Var;
         }
     }
 }

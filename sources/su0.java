@@ -1,54 +1,47 @@
 // default package
 
-import org.json.JSONObject;
+import android.text.Editable;
+import android.text.TextUtils;
+import android.text.TextWatcher;
+import org.telegram.ui.Components.EditTextBoldCursor;
 
-/* compiled from: r8-map-id-f62e236920763c998eb624a0ee24bec0d616b5d14d253ce5ce80e1d3a8d76c43 */
-/* loaded from: classes3.dex */
-public final /* synthetic */ class su0 implements Runnable {
-    public final /* synthetic */ byte a;
-    public final /* synthetic */ String[] b;
+/* compiled from: r8-map-id-a1fbd2bd6d1f506293aad2a8b3024b9d8b92e90e827b38a0958e3a1a37fff2c9 */
+/* loaded from: classes2.dex */
+public final class su0 implements TextWatcher {
+    public boolean a;
+    public final /* synthetic */ EditTextBoldCursor b;
     public final /* synthetic */ int c;
-    public final /* synthetic */ yv0 d;
-    public final /* synthetic */ aw0 e;
+    public final /* synthetic */ iz7 d;
 
-    public /* synthetic */ su0(String[] strArr, int i, yv0 yv0Var, aw0 aw0Var, byte b) {
-        this.a = b;
-        this.b = strArr;
+    public su0(EditTextBoldCursor editTextBoldCursor, int i, iz7 iz7Var) {
+        this.b = editTextBoldCursor;
         this.c = i;
-        this.d = yv0Var;
-        this.e = aw0Var;
+        this.d = iz7Var;
     }
 
-    @Override // java.lang.Runnable
-    public final void run() {
-        byte b = this.a;
-        aw0 aw0Var = this.e;
-        yv0 yv0Var = this.d;
-        int i = this.c;
-        String[] strArr = this.b;
-        switch (b) {
-            case 0:
-                if (strArr[0] != null) {
-                    try {
-                        JSONObject jSONObject = new JSONObject();
-                        jSONObject.put("status", strArr[0]);
-                        cw0.t(i, yv0Var, aw0Var, "phone_requested", jSONObject);
-                        break;
-                    } catch (Exception e) {
-                        zd4.g(e, true);
-                    }
-                }
-                break;
-            default:
-                try {
-                    JSONObject jSONObject2 = new JSONObject();
-                    jSONObject2.put("status", strArr[0]);
-                    cw0.t(i, yv0Var, aw0Var, "write_access_requested", jSONObject2);
-                    break;
-                } catch (Exception e2) {
-                    zd4.g(e2, true);
-                    return;
-                }
+    @Override // android.text.TextWatcher
+    public final void afterTextChanged(Editable editable) {
+        EditTextBoldCursor editTextBoldCursor = this.b;
+        CharSequence text = editTextBoldCursor.getText();
+        if (!this.a) {
+            int length = text.length();
+            int i = this.c;
+            if (length > i) {
+                this.a = true;
+                text = text.subSequence(0, i);
+                editTextBoldCursor.setText(text);
+                editTextBoldCursor.setSelection(editTextBoldCursor.length());
+                this.a = false;
+            }
         }
+        this.d.c(editTextBoldCursor.isFocused(), !TextUtils.isEmpty(text));
+    }
+
+    @Override // android.text.TextWatcher
+    public final void beforeTextChanged(CharSequence charSequence, int i, int i2, int i3) {
+    }
+
+    @Override // android.text.TextWatcher
+    public final void onTextChanged(CharSequence charSequence, int i, int i2, int i3) {
     }
 }

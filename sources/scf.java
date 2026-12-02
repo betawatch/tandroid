@@ -1,25 +1,43 @@
 // default package
 
-/* compiled from: r8-map-id-f62e236920763c998eb624a0ee24bec0d616b5d14d253ce5ce80e1d3a8d76c43 */
+/* compiled from: r8-map-id-a1fbd2bd6d1f506293aad2a8b3024b9d8b92e90e827b38a0958e3a1a37fff2c9 */
 /* loaded from: classes.dex */
 public abstract class scf {
-    public static byte[] a(byte[]... bArr) {
-        int i = 0;
-        int i2 = 0;
-        while (true) {
-            if (i >= bArr.length) {
-                break;
+    public void a(hbf hbfVar, hbf hbfVar2) {
+        hbfVar.b = hbfVar2;
+    }
+
+    public void b(hbf hbfVar, Thread thread) {
+        hbfVar.a = thread;
+    }
+
+    public boolean c(hgf hgfVar, one oneVar, one oneVar2) {
+        synchronized (hgfVar) {
+            if (hgfVar.b != oneVar) {
+                return false;
             }
-            i2 += bArr[i].length;
-            i++;
+            hgfVar.b = oneVar2;
+            return true;
         }
-        byte[] bArr2 = new byte[i2];
-        int i3 = 0;
-        for (byte[] bArr3 : bArr) {
-            int length = bArr3.length;
-            System.arraycopy(bArr3, 0, bArr2, i3, length);
-            i3 += length;
+    }
+
+    public boolean d(hgf hgfVar, Object obj, Object obj2) {
+        synchronized (hgfVar) {
+            if (hgfVar.a != obj) {
+                return false;
+            }
+            hgfVar.a = obj2;
+            return true;
         }
-        return bArr2;
+    }
+
+    public boolean e(hgf hgfVar, hbf hbfVar, hbf hbfVar2) {
+        synchronized (hgfVar) {
+            if (hgfVar.c != hbfVar) {
+                return false;
+            }
+            hgfVar.c = hbfVar2;
+            return true;
+        }
     }
 }

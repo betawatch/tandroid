@@ -1,84 +1,101 @@
 // default package
 
-import android.content.Context;
-import android.text.TextUtils;
-import android.view.View;
-import android.widget.LinearLayout;
-import android.widget.TextView;
-import org.telegram.tgnet.TLRPC;
+import sun.misc.Unsafe;
 
-/* compiled from: r8-map-id-f62e236920763c998eb624a0ee24bec0d616b5d14d253ce5ce80e1d3a8d76c43 */
-/* loaded from: classes2.dex */
-public abstract class fz5 extends yx0 {
-    public boolean h1;
+/* compiled from: r8-map-id-a1fbd2bd6d1f506293aad2a8b3024b9d8b92e90e827b38a0958e3a1a37fff2c9 */
+/* loaded from: classes.dex */
+public abstract class fz5 extends wh6 implements fr3, bt5 {
+    public pz5 d;
 
-    public fz5(Context context, TLRPC.Chat chat) {
-        super(context, true);
-        this.u0 = false;
-        this.t0 = false;
-        LinearLayout i = nm9.i(context, 1);
-        this.N = i;
-        ne0 ne0Var = new ne0(context);
-        ne0Var.setRoundRadius(gl.M(45.0f));
-        i.addView(ne0Var, vxe.t(90, 90, 49, 0, 29, 0, 0));
-        ne0Var.g(chat, new bc0(chat));
-        TextView textView = new TextView(context);
-        zo8.v(textView, 1, 18.0f);
-        cub.X(textView, etb.j5, null);
-        textView.setGravity(1);
-        TextView m = zo8.m(i, textView, vxe.t(-2, -2, 49, 17, 24, 17, 0), context);
-        m.setTextSize(1, 14.0f);
-        cub.X(m, etb.r5, null);
-        m.setGravity(1);
-        i.addView(m, vxe.t(-2, -2, 49, 30, 8, 30, 0));
-        yd2 g1 = fg7.s1(k5.a(this.a).a).g1(chat.id, false, null);
-        if (g1 != null) {
-            if (TextUtils.isEmpty(g1.b.title)) {
-                textView.setText(chat.title);
-            } else {
-                textView.setText(g1.b.title);
-            }
-            int i2 = g1.b.participants_count;
-            if (i2 == 0) {
-                m.setText(ue6.M0(2131747904, null));
-            } else {
-                m.setText(ue6.G(i2, "Participants", new Object[0]));
-            }
-        } else {
-            textView.setText(chat.title);
-            m.setText(ue6.M0(2131747904, null));
-        }
-        ez5 ez5Var = new ez5(context);
-        View view = new View(context);
-        ez5Var.a = view;
-        view.setBackground(wsb.f(etb.Fi, 4.0f));
-        ez5Var.addView(view, vxe.d(-1, -1.0f, 0, 16.0f, 16.0f, 16.0f, 16.0f));
-        TextView textView2 = new TextView(context);
-        ez5Var.b = textView2;
-        textView2.setLines(1);
-        textView2.setSingleLine(true);
-        textView2.setGravity(1);
-        textView2.setEllipsize(TextUtils.TruncateAt.END);
-        textView2.setGravity(17);
-        nf4.x(textView2, etb.Ji, null, 1, 14.0f);
-        ez5Var.addView(textView2, vxe.e(-2, -2, 17));
-        ez5Var.setBackground(null);
-        if (ae2.W(chat)) {
-            ez5Var.setText(ue6.M0(2131743114, null));
-        } else {
-            ez5Var.setText(ue6.M0(2131743004, null));
-        }
-        view.setOnClickListener(new sd5(this, (byte) 13));
-        i.addView(ez5Var, vxe.t(-1, 50, 51, 0, 30, 0, 0));
+    @Override // bt5
+    public final lr7 b() {
+        return null;
     }
 
-    @Override // yx0
-    public final void F() {
-        super.F();
-        if (this.h1) {
-            y0();
+    @Override // fr3
+    public final void dispose() {
+        fz5 fz5Var;
+        Unsafe unsafe;
+        long j;
+        pz5 j2 = j();
+        while (true) {
+            Object v = j2.v();
+            if (v instanceof fz5) {
+                if (v != this) {
+                    return;
+                }
+                do {
+                    unsafe = qx.a;
+                    j = pz5.b;
+                    if (unsafe.compareAndSwapObject(j2, j, v, wld.g)) {
+                        return;
+                    }
+                } while (unsafe.getObjectVolatile(j2, j) == v);
+            } else {
+                if (!(v instanceof bt5) || ((bt5) v).b() == null) {
+                    return;
+                }
+                while (true) {
+                    Object f = this.f();
+                    if (f instanceof pf9) {
+                        return;
+                    }
+                    if (f == this) {
+                        return;
+                    }
+                    f.getClass();
+                    wh6 wh6Var = (wh6) f;
+                    Unsafe unsafe2 = qx.a;
+                    long j3 = wh6.c;
+                    pf9 pf9Var = (pf9) unsafe2.getObjectVolatile(wh6Var, j3);
+                    if (pf9Var == null) {
+                        pf9Var = new pf9(wh6Var);
+                        unsafe2.putObjectVolatile(wh6Var, j3, pf9Var);
+                    }
+                    pf9 pf9Var2 = pf9Var;
+                    while (true) {
+                        Unsafe unsafe3 = qx.a;
+                        long j4 = wh6.a;
+                        fz5Var = this;
+                        if (unsafe3.compareAndSwapObject(fz5Var, j4, f, pf9Var2)) {
+                            wh6Var.d();
+                            return;
+                        } else if (unsafe3.getObjectVolatile(fz5Var, j4) != f) {
+                            break;
+                        } else {
+                            this = fz5Var;
+                        }
+                    }
+                    this = fz5Var;
+                }
+            }
         }
     }
 
-    public abstract void y0();
+    @Override // bt5
+    public final boolean isActive() {
+        return true;
+    }
+
+    public final pz5 j() {
+        pz5 pz5Var = this.d;
+        if (pz5Var != null) {
+            return pz5Var;
+        }
+        pv5.e("job");
+        throw null;
+    }
+
+    public boolean k() {
+        return false;
+    }
+
+    public void l(Throwable th) {
+        throw null;
+    }
+
+    @Override // wh6
+    public final String toString() {
+        return getClass().getSimpleName() + '@' + kb3.a(this) + "[job@" + kb3.a(j()) + ']';
+    }
 }

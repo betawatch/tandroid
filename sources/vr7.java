@@ -1,50 +1,32 @@
 // default package
 
-import android.app.Notification;
-import android.content.Context;
-import android.graphics.Bitmap;
-import android.os.Build;
-import androidx.core.graphics.drawable.IconCompat;
-
-/* compiled from: r8-map-id-f62e236920763c998eb624a0ee24bec0d616b5d14d253ce5ce80e1d3a8d76c43 */
+/* compiled from: r8-map-id-a1fbd2bd6d1f506293aad2a8b3024b9d8b92e90e827b38a0958e3a1a37fff2c9 */
 /* loaded from: classes.dex */
-public final class vr7 extends ks7 {
-    public IconCompat e;
-    public IconCompat f;
-    public boolean g;
+public final /* synthetic */ class vr7 implements Runnable {
+    public final /* synthetic */ byte a;
+    public final /* synthetic */ es7 b;
 
-    @Override // ks7
-    public final void b(c41 c41Var) {
-        Notification.Builder builder = (Notification.Builder) c41Var.c;
-        Context context = (Context) c41Var.b;
-        Notification.BigPictureStyle bigContentTitle = new Notification.BigPictureStyle(builder).setBigContentTitle(this.b);
-        IconCompat iconCompat = this.e;
-        if (iconCompat != null) {
-            if (Build.VERSION.SDK_INT >= 31) {
-                ur7.a(bigContentTitle, lve.a(iconCompat, context));
-            } else if (iconCompat.i() == 1) {
-                bigContentTitle = bigContentTitle.bigPicture(this.e.f());
-            }
-        }
-        if (this.g) {
-            IconCompat iconCompat2 = this.f;
-            if (iconCompat2 == null) {
-                bigContentTitle.bigLargeIcon((Bitmap) null);
-            } else {
-                tr7.a(bigContentTitle, lve.a(iconCompat2, context));
-            }
-        }
-        if (this.d) {
-            bigContentTitle.setSummaryText(this.c);
-        }
-        if (Build.VERSION.SDK_INT >= 31) {
-            ur7.c(bigContentTitle, false);
-            ur7.b(bigContentTitle, null);
-        }
+    public /* synthetic */ vr7(es7 es7Var, byte b) {
+        this.a = b;
+        this.b = es7Var;
     }
 
-    @Override // ks7
-    public final String c() {
-        return "androidx.core.app.NotificationCompat$BigPictureStyle";
+    @Override // java.lang.Runnable
+    public final void run() {
+        byte b = this.a;
+        es7 es7Var = this.b;
+        switch (b) {
+            case 0:
+            case 2:
+                es7Var.c();
+                break;
+            case 1:
+                es7Var.getClass();
+                es7Var.i = new vr7(es7Var, (byte) 2);
+                break;
+            default:
+                es7Var.o();
+                break;
+        }
     }
 }

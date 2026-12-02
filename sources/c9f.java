@@ -1,27 +1,44 @@
 // default package
 
 import android.content.Context;
+import com.google.android.gms.tasks.Task;
+import java.util.HashMap;
 
-/* compiled from: r8-map-id-f62e236920763c998eb624a0ee24bec0d616b5d14d253ce5ce80e1d3a8d76c43 */
+/* compiled from: r8-map-id-a1fbd2bd6d1f506293aad2a8b3024b9d8b92e90e827b38a0958e3a1a37fff2c9 */
 /* loaded from: classes.dex */
-public final class c9f implements y7f {
-    public final k56 a;
-    public final q6f b;
+public final class c9f {
+    public static atf j;
+    public static final nhd k;
+    public final String a;
+    public final String b;
+    public final h8f c;
+    public final apa d;
+    public final Task e;
+    public final Task f;
+    public final String g;
+    public final int h;
+    public final HashMap i = new HashMap();
 
-    public c9f(Context context, q6f q6fVar) {
-        this.b = q6fVar;
-        c61 c61Var = c61.e;
-        nac.b(context);
-        lac c = nac.a().c(c61Var);
-        if (c61.d.contains(new v44("json"))) {
-            new k56(new s8f(c, (byte) 0));
-        }
-        this.a = new k56(new s8f(c, (byte) 1));
+    static {
+        Object[] objArr = {"optional-module-barcode", "com.google.android.gms.vision.barcode"};
+        objArr[0].getClass();
+        objArr[1].getClass();
+        k = new nhd(objArr);
     }
 
-    @Override // y7f
-    public final void a(px pxVar) {
-        this.b.getClass();
-        ((mac) this.a.get()).a(pxVar.b ? z90.a(pxVar.k()) : new z90(null, pxVar.k(), hr8.b, null), new rmb((byte) 21));
+    public c9f(Context context, apa apaVar, h8f h8fVar, String str) {
+        this.a = context.getPackageName();
+        this.b = xo2.a(context);
+        this.d = apaVar;
+        this.c = h8fVar;
+        raf.n();
+        this.g = str;
+        if9.I0();
+        this.e = if9.O0(new yk7(this, (byte) 5));
+        if9.I0();
+        apaVar.getClass();
+        this.f = if9.O0(new r8f(apaVar, (byte) 0));
+        nhd nhdVar = k;
+        this.h = nhdVar.containsKey(str) ? xu3.d(context, (String) nhdVar.get(str), false) : -1;
     }
 }

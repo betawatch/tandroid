@@ -1,51 +1,34 @@
 // default package
 
-import java.util.List;
-
-/* compiled from: r8-map-id-f62e236920763c998eb624a0ee24bec0d616b5d14d253ce5ce80e1d3a8d76c43 */
+/* compiled from: r8-map-id-a1fbd2bd6d1f506293aad2a8b3024b9d8b92e90e827b38a0958e3a1a37fff2c9 */
 /* loaded from: classes.dex */
-public final class w80 {
-    public String a;
-    public String b;
-    public String c;
-    public long d;
-    public Long e;
-    public boolean f;
-    public y80 g;
-    public x90 h;
-    public w90 i;
-    public b90 j;
-    public List k;
-    public int l;
-    public byte m;
+public final class w80 extends wk2 {
+    public final t80 a;
 
-    public final x80 a() {
-        String str;
-        String str2;
-        y80 y80Var;
-        if (this.m == 7 && (str = this.a) != null && (str2 = this.b) != null && (y80Var = this.g) != null) {
-            return new x80(str, str2, this.c, this.d, this.e, this.f, y80Var, this.h, this.i, this.j, this.k, this.l);
+    public w80(t80 t80Var) {
+        this.a = t80Var;
+    }
+
+    public final boolean equals(Object obj) {
+        if (obj == this) {
+            return true;
         }
-        StringBuilder sb = new StringBuilder();
-        if (this.a == null) {
-            sb.append(" generator");
+        if (!(obj instanceof wk2)) {
+            return false;
         }
-        if (this.b == null) {
-            sb.append(" identifier");
+        wk2 wk2Var = (wk2) obj;
+        Object obj2 = vk2.a;
+        if (obj2.equals(obj2)) {
+            return this.a.equals(((w80) wk2Var).a);
         }
-        if ((this.m & 1) == 0) {
-            sb.append(" startedAt");
-        }
-        if ((this.m & 2) == 0) {
-            sb.append(" crashed");
-        }
-        if (this.g == null) {
-            sb.append(" app");
-        }
-        if ((this.m & 4) == 0) {
-            sb.append(" generatorType");
-        }
-        rmb.g(et2.n("Missing required properties:", sb));
-        return null;
+        return false;
+    }
+
+    public final int hashCode() {
+        return ((vk2.a.hashCode() ^ 1000003) * 1000003) ^ this.a.hashCode();
+    }
+
+    public final String toString() {
+        return "ClientInfo{clientType=" + vk2.a + ", androidClientInfo=" + this.a + "}";
     }
 }

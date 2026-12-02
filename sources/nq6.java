@@ -1,73 +1,30 @@
 // default package
 
-import j$.util.concurrent.ConcurrentHashMap;
-import org.telegram.messenger.MediaController;
-
-/* compiled from: r8-map-id-f62e236920763c998eb624a0ee24bec0d616b5d14d253ce5ce80e1d3a8d76c43 */
+/* compiled from: r8-map-id-a1fbd2bd6d1f506293aad2a8b3024b9d8b92e90e827b38a0958e3a1a37fff2c9 */
 /* loaded from: classes.dex */
-public final /* synthetic */ class nq6 implements Runnable {
-    public final /* synthetic */ byte a;
-    public final /* synthetic */ boolean[] b;
-    public final /* synthetic */ hd c;
+public final class nq6 extends Exception {
+    public final String a;
+    public final boolean b;
+    public final mq6 c;
+    public final String d;
 
-    public /* synthetic */ nq6(hd hdVar, boolean[] zArr, byte b) {
-        this.a = b;
-        this.c = hdVar;
-        this.b = zArr;
+    /* JADX WARN: Illegal instructions before constructor call */
+    /*
+        Code decompiled incorrectly, please refer to instructions dump.
+    */
+    public nq6(dr4 dr4Var, sq6 sq6Var, boolean z, int i) {
+        this(r3, sq6Var, r5, z, null, r10.toString());
+        String str = "Decoder init failed: [" + i + "], " + dr4Var;
+        String str2 = dr4Var.t;
+        StringBuilder l = z00.l("androidx.media3.exoplayer.mediacodec.MediaCodecRenderer_", i < 0 ? "neg_" : "");
+        l.append(Math.abs(i));
     }
 
-    @Override // java.lang.Runnable
-    public final void run() {
-        byte b = this.a;
-        boolean[] zArr = this.b;
-        hd hdVar = this.c;
-        switch (b) {
-            case 0:
-                ConcurrentHashMap concurrentHashMap = MediaController.W1;
-                if (!zArr[0]) {
-                    hdVar.show();
-                    break;
-                }
-                break;
-            case 1:
-                ConcurrentHashMap concurrentHashMap2 = MediaController.W1;
-                if (!zArr[0]) {
-                    hdVar.show();
-                    break;
-                }
-                break;
-            case 2:
-                ConcurrentHashMap concurrentHashMap3 = MediaController.W1;
-                try {
-                    if (hdVar.isShowing()) {
-                        hdVar.dismiss();
-                    } else {
-                        zArr[0] = true;
-                    }
-                    break;
-                } catch (Exception e) {
-                    zd4.g(e, true);
-                    return;
-                }
-            default:
-                ConcurrentHashMap concurrentHashMap4 = MediaController.W1;
-                try {
-                    if (hdVar.isShowing()) {
-                        hdVar.dismiss();
-                    } else {
-                        zArr[0] = true;
-                    }
-                    break;
-                } catch (Exception e2) {
-                    zd4.g(e2, true);
-                    return;
-                }
-        }
-    }
-
-    public /* synthetic */ nq6(boolean[] zArr, hd hdVar, byte b) {
-        this.a = b;
-        this.b = zArr;
-        this.c = hdVar;
+    public nq6(String str, Throwable th, String str2, boolean z, mq6 mq6Var, String str3) {
+        super(str, th);
+        this.a = str2;
+        this.b = z;
+        this.c = mq6Var;
+        this.d = str3;
     }
 }

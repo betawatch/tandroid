@@ -1,68 +1,108 @@
 // default package
 
-import android.os.Bundle;
+import android.content.Context;
+import android.content.res.TypedArray;
+import android.graphics.drawable.Drawable;
+import android.net.Uri;
+import android.text.TextUtils;
+import android.util.Log;
+import android.view.LayoutInflater;
+import android.view.View;
+import android.view.ViewGroup;
+import android.widget.AdapterView;
+import android.widget.ArrayAdapter;
+import android.widget.ImageView;
+import android.widget.ProgressBar;
+import android.widget.TextView;
+import java.io.IOException;
+import java.util.ArrayList;
+import org.telegram.messenger.beta.R;
 
-/* compiled from: r8-map-id-f62e236920763c998eb624a0ee24bec0d616b5d14d253ce5ce80e1d3a8d76c43 */
+/* compiled from: r8-map-id-a1fbd2bd6d1f506293aad2a8b3024b9d8b92e90e827b38a0958e3a1a37fff2c9 */
 /* loaded from: classes.dex */
-public final class jy6 {
-    public final Bundle a;
-    public gz6 b;
+public final class jy6 extends ArrayAdapter implements AdapterView.OnItemClickListener {
+    public final LayoutInflater a;
+    public final Drawable b;
+    public final Drawable c;
+    public final Drawable d;
+    public final Drawable e;
 
-    public jy6(gz6 gz6Var, boolean z) {
-        if (gz6Var == null) {
-            te6.i("selector must not be null");
-            throw null;
-        }
-        Bundle bundle = new Bundle();
-        this.a = bundle;
-        this.b = gz6Var;
-        bundle.putBundle("selector", gz6Var.a);
-        bundle.putBoolean("activeScan", z);
+    public jy6(Context context, ArrayList arrayList) {
+        super(context, 0, arrayList);
+        this.a = LayoutInflater.from(context);
+        TypedArray obtainStyledAttributes = getContext().obtainStyledAttributes(new int[]{R.attr.mediaRouteDefaultIconDrawable, R.attr.mediaRouteTvIconDrawable, R.attr.mediaRouteSpeakerIconDrawable, R.attr.mediaRouteSpeakerGroupIconDrawable});
+        this.b = wxd.a(context, obtainStyledAttributes.getResourceId(0, 0));
+        this.c = wxd.a(context, obtainStyledAttributes.getResourceId(1, 0));
+        this.d = wxd.a(context, obtainStyledAttributes.getResourceId(2, 0));
+        this.e = wxd.a(context, obtainStyledAttributes.getResourceId(3, 0));
+        obtainStyledAttributes.recycle();
     }
 
-    public final void a() {
-        if (this.b == null) {
-            gz6 b = gz6.b(this.a.getBundle("selector"));
-            this.b = b;
-            if (b == null) {
-                this.b = gz6.c;
-            }
-        }
-    }
-
-    public final boolean b() {
-        return this.a.getBoolean("activeScan");
-    }
-
-    public final boolean equals(Object obj) {
-        if (obj instanceof jy6) {
-            jy6 jy6Var = (jy6) obj;
-            a();
-            gz6 gz6Var = this.b;
-            jy6Var.a();
-            if (gz6Var.equals(jy6Var.b) && b() == jy6Var.b()) {
-                return true;
-            }
-        }
+    @Override // android.widget.BaseAdapter, android.widget.ListAdapter
+    public final boolean areAllItemsEnabled() {
         return false;
     }
 
-    public final int hashCode() {
-        a();
-        return this.b.hashCode() ^ (b() ? 1 : 0);
+    /* JADX WARN: Code restructure failed: missing block: B:25:0x0079, code lost:
+    
+        if (r0 != null) goto L31;
+     */
+    @Override // android.widget.ArrayAdapter, android.widget.Adapter
+    /*
+        Code decompiled incorrectly, please refer to instructions dump.
+    */
+    public final View getView(int i, View view, ViewGroup viewGroup) {
+        Drawable createFromStream;
+        if (view == null) {
+            view = this.a.inflate(R.layout.mr_chooser_list_item, viewGroup, false);
+        }
+        g07 g07Var = (g07) getItem(i);
+        TextView textView = (TextView) view.findViewById(R.id.mr_chooser_route_name);
+        TextView textView2 = (TextView) view.findViewById(R.id.mr_chooser_route_desc);
+        textView.setText(g07Var.d);
+        String str = g07Var.e;
+        int i2 = g07Var.i;
+        if ((i2 == 2 || i2 == 1) && !TextUtils.isEmpty(str)) {
+            textView.setGravity(80);
+            textView2.setVisibility(0);
+            textView2.setText(str);
+        } else {
+            textView.setGravity(16);
+            textView2.setVisibility(8);
+            textView2.setText("");
+        }
+        view.setEnabled(g07Var.g);
+        ImageView imageView = (ImageView) view.findViewById(R.id.mr_chooser_route_icon);
+        if (imageView != null) {
+            Uri uri = g07Var.f;
+            if (uri != null) {
+                try {
+                    createFromStream = Drawable.createFromStream(getContext().getContentResolver().openInputStream(uri), null);
+                } catch (IOException e) {
+                    Log.w("MediaRouteChooserDialog", "Failed to load " + uri, e);
+                }
+            }
+            int i3 = g07Var.n;
+            createFromStream = i3 != 1 ? i3 != 2 ? g07Var.e() ? this.e : this.b : this.d : this.c;
+            imageView.setImageDrawable(createFromStream);
+        }
+        return view;
     }
 
-    public final String toString() {
-        StringBuilder sb = new StringBuilder("DiscoveryRequest{ selector=");
-        a();
-        sb.append(this.b);
-        sb.append(", activeScan=");
-        sb.append(b());
-        sb.append(", isValid=");
-        a();
-        this.b.a();
-        sb.append(!r2.b.contains(null));
-        sb.append(" }");
-        return sb.toString();
+    @Override // android.widget.BaseAdapter, android.widget.ListAdapter
+    public final boolean isEnabled(int i) {
+        return ((g07) getItem(i)).g;
+    }
+
+    @Override // android.widget.AdapterView.OnItemClickListener
+    public final void onItemClick(AdapterView adapterView, View view, int i, long j) {
+        g07 g07Var = (g07) getItem(i);
+        ImageView imageView = (ImageView) view.findViewById(R.id.mr_chooser_route_icon);
+        ProgressBar progressBar = (ProgressBar) view.findViewById(R.id.mr_chooser_route_progress_bar);
+        if (imageView != null && progressBar != null) {
+            imageView.setVisibility(8);
+            progressBar.setVisibility(0);
+        }
+        g07Var.l();
     }
 }

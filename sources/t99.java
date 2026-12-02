@@ -1,18 +1,53 @@
 // default package
 
-/* compiled from: r8-map-id-f62e236920763c998eb624a0ee24bec0d616b5d14d253ce5ce80e1d3a8d76c43 */
-/* loaded from: classes.dex */
-public abstract class t99 extends Exception {
-    public static final boolean a;
-    public static final StackTraceElement[] b;
+import android.app.Activity;
+import android.view.View;
+import org.telegram.tgnet.TLRPC;
+import org.telegram.tgnet.tl.TL_stars;
+import org.telegram.ui.ActionBar.e;
 
-    static {
-        a = System.getProperty("surefire.test.class.path") != null;
-        b = new StackTraceElement[0];
+/* compiled from: r8-map-id-a1fbd2bd6d1f506293aad2a8b3024b9d8b92e90e827b38a0958e3a1a37fff2c9 */
+/* loaded from: classes2.dex */
+public final class t99 extends y6a {
+    public final /* synthetic */ v99 f2;
+    public final /* synthetic */ o6a[] g2;
+    public final /* synthetic */ w99 h2;
+
+    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
+    public t99(w99 w99Var, w99 w99Var2, Activity activity, Integer num, v99 v99Var, o6a[] o6aVarArr) {
+        super(w99Var2, activity, false, num, 2, null);
+        this.h2 = w99Var;
+        this.f2 = v99Var;
+        this.g2 = o6aVarArr;
     }
 
-    @Override // java.lang.Throwable
-    public final synchronized Throwable fillInStackTrace() {
-        return null;
+    @Override // y6a
+    public final void o(View view, Long l, TLRPC.Document document, TL_stars.TL_starGiftUnique tL_starGiftUnique, Integer num) {
+        int i;
+        if (l != null) {
+            w99 w99Var = this.h2;
+            i = ((e) w99Var).currentAccount;
+            hw6.d0(i).d2("animated_" + l);
+            this.f2.a(true);
+            o6a o6aVar = this.g2[0];
+            if (o6aVar != null) {
+                w99Var.n = null;
+                o6aVar.dismiss();
+            }
+        }
+    }
+
+    @Override // y6a
+    public final void q(h6a h6aVar, fa9 fa9Var) {
+        int i;
+        w99 w99Var = this.h2;
+        i = ((e) w99Var).currentAccount;
+        hw6.d0(i).d2(fa9Var.f);
+        this.f2.a(true);
+        o6a o6aVar = this.g2[0];
+        if (o6aVar != null) {
+            w99Var.n = null;
+            o6aVar.dismiss();
+        }
     }
 }

@@ -1,59 +1,37 @@
 // default package
 
-import android.content.Context;
-import java.nio.ByteBuffer;
-import org.telegram.tgnet.TLObject;
+import android.text.TextUtils;
+import org.telegram.tgnet.InputSerializedData;
+import org.telegram.tgnet.OutputSerializedData;
+import org.telegram.tgnet.TLRPC;
 
-/* compiled from: r8-map-id-f62e236920763c998eb624a0ee24bec0d616b5d14d253ce5ce80e1d3a8d76c43 */
+/* compiled from: r8-map-id-a1fbd2bd6d1f506293aad2a8b3024b9d8b92e90e827b38a0958e3a1a37fff2c9 */
 /* loaded from: classes.dex */
-public final class mkc extends ud3 {
-    public final /* synthetic */ rkc d;
+public final class mkc extends TLRPC.TL_messageEntityCustomEmoji {
+    public String a;
+    public nkc b;
+    public byte c;
 
-    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
-    public mkc(rkc rkcVar, Context context) {
-        super(context);
-        this.d = rkcVar;
+    @Override // org.telegram.tgnet.TLRPC.TL_messageEntityCustomEmoji, org.telegram.tgnet.TLObject
+    public final void readParams(InputSerializedData inputSerializedData, boolean z) {
+        super.readParams(inputSerializedData, z);
+        this.c = inputSerializedData.readByte(z);
+        if (inputSerializedData.readBool(z)) {
+            this.a = inputSerializedData.readString(z);
+        }
+        if (TextUtils.isEmpty(this.a)) {
+            this.a = null;
+        }
     }
 
-    /* JADX WARN: Type inference failed for: r11v3, types: [float[], java.io.Serializable] */
-    @Override // ud3
-    public final pb3 b(Context context) {
-        m30 m30Var = new m30(context, (byte) 2);
-        fr9 fr9Var = new fr9();
-        fr9Var.f = this.d;
-        br4 br4Var = new br4();
-        br4Var.e = new float[0];
-        br4Var.b = (byte) 3;
-        br4Var.d = new float[513];
-        br4Var.a = new float[1024];
-        br4Var.c = new float[1024];
-        int[] iArr = new int[1024];
-        br4Var.h = iArr;
-        iArr[0] = 0;
-        int i = 512;
-        int i2 = 1;
-        while (i2 < 1024) {
-            for (int i3 = 0; i3 < i2; i3++) {
-                int[] iArr2 = (int[]) br4Var.h;
-                iArr2[i3 + i2] = iArr2[i3] + i;
-            }
-            i2 <<= 1;
-            i >>= 1;
+    @Override // org.telegram.tgnet.TLRPC.TL_messageEntityCustomEmoji, org.telegram.tgnet.TLObject
+    public final void serializeToStream(OutputSerializedData outputSerializedData) {
+        super.serializeToStream(outputSerializedData);
+        outputSerializedData.writeByte(this.c);
+        outputSerializedData.writeBool(!TextUtils.isEmpty(this.a));
+        if (TextUtils.isEmpty(this.a)) {
+            return;
         }
-        br4Var.f = new float[1024];
-        br4Var.g = new float[1024];
-        for (int i4 = 0; i4 < 1024; i4++) {
-            double d = (-3.1415927f) / i4;
-            ((float[]) br4Var.f)[i4] = (float) Math.sin(d);
-            ((float[]) br4Var.g)[i4] = (float) Math.cos(d);
-        }
-        fr9Var.c = br4Var;
-        fr9Var.d = new float[1024];
-        fr9Var.a = 0;
-        ByteBuffer allocateDirect = ByteBuffer.allocateDirect(TLObject.FLAG_13);
-        fr9Var.e = allocateDirect;
-        allocateDirect.position(0);
-        m30Var.d = new u07(new z20[]{new epb(fr9Var)});
-        return m30Var.b();
+        outputSerializedData.writeString(this.a);
     }
 }

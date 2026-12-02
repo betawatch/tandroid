@@ -1,89 +1,61 @@
 // default package
 
-import java.util.List;
-import java.util.concurrent.AbstractExecutorService;
-import java.util.concurrent.Callable;
-import java.util.concurrent.ExecutorService;
-import java.util.concurrent.Executors;
-import java.util.concurrent.Future;
-import java.util.concurrent.RunnableFuture;
-import java.util.concurrent.TimeUnit;
-
-/* compiled from: r8-map-id-f62e236920763c998eb624a0ee24bec0d616b5d14d253ce5ce80e1d3a8d76c43 */
+/* compiled from: r8-map-id-a1fbd2bd6d1f506293aad2a8b3024b9d8b92e90e827b38a0958e3a1a37fff2c9 */
 /* loaded from: classes.dex */
-public class mk7 extends AbstractExecutorService implements AutoCloseable, ExecutorService {
-    public final ExecutorService a;
+public final class mk7 {
+    public final vk7 a;
+    public final int b;
+    public final int c;
+    public final int d;
+    public final /* synthetic */ no3 e;
 
-    public mk7(ExecutorService executorService) {
-        executorService.getClass();
-        this.a = executorService;
+    public mk7(no3 no3Var, vk7 vk7Var, int i, int i2, int i3) {
+        this.e = no3Var;
+        this.a = vk7Var;
+        this.b = i;
+        this.c = i2;
+        this.d = i3;
     }
 
-    public final bb6 a(Callable callable) {
-        return (bb6) super.submit(callable);
-    }
-
-    @Override // java.util.concurrent.ExecutorService
-    public final boolean awaitTermination(long j, TimeUnit timeUnit) {
-        return this.a.awaitTermination(j, timeUnit);
-    }
-
-    @Override // java.lang.AutoCloseable
-    public /* synthetic */ void close() {
-        a3.f(this);
-    }
-
-    @Override // java.util.concurrent.Executor
-    public final void execute(Runnable runnable) {
-        this.a.execute(runnable);
-    }
-
-    @Override // java.util.concurrent.ExecutorService
-    public final boolean isShutdown() {
-        return this.a.isShutdown();
-    }
-
-    @Override // java.util.concurrent.ExecutorService
-    public final boolean isTerminated() {
-        return this.a.isTerminated();
-    }
-
-    @Override // java.util.concurrent.AbstractExecutorService
-    public final RunnableFuture newTaskFor(Runnable runnable, Object obj) {
-        return new nbc(Executors.callable(runnable, obj));
-    }
-
-    @Override // java.util.concurrent.ExecutorService
-    public final void shutdown() {
-        this.a.shutdown();
-    }
-
-    @Override // java.util.concurrent.ExecutorService
-    public final List shutdownNow() {
-        return this.a.shutdownNow();
-    }
-
-    @Override // java.util.concurrent.AbstractExecutorService, java.util.concurrent.ExecutorService
-    public final Future submit(Runnable runnable) {
-        return (bb6) super.submit(runnable);
+    public final int a() {
+        vk7 vk7Var = this.a;
+        vk7 vk7Var2 = vk7.h;
+        int i = this.d;
+        if (vk7Var != vk7Var2) {
+            return i;
+        }
+        qk4 qk4Var = (qk4) this.e.c;
+        zu3 zu3Var = (zu3) qk4Var.c;
+        String str = (String) qk4Var.b;
+        int i2 = this.b;
+        return str.substring(i2, i + i2).getBytes(zu3Var.a[this.c].charset()).length;
     }
 
     public final String toString() {
-        return super.toString() + "[" + this.a + "]";
-    }
-
-    @Override // java.util.concurrent.AbstractExecutorService, java.util.concurrent.ExecutorService
-    public final Future submit(Runnable runnable, Object obj) {
-        return (bb6) super.submit(runnable, obj);
-    }
-
-    @Override // java.util.concurrent.AbstractExecutorService, java.util.concurrent.ExecutorService
-    public final Future submit(Callable callable) {
-        return (bb6) super.submit(callable);
-    }
-
-    @Override // java.util.concurrent.AbstractExecutorService
-    public final RunnableFuture newTaskFor(Callable callable) {
-        return new nbc(callable);
+        StringBuilder sb = new StringBuilder();
+        vk7 vk7Var = this.a;
+        sb.append(vk7Var);
+        sb.append('(');
+        qk4 qk4Var = (qk4) this.e.c;
+        if (vk7Var == vk7.n) {
+            zu3 zu3Var = (zu3) qk4Var.c;
+            sb.append(zu3Var.a[this.c].charset().displayName());
+        } else {
+            String str = (String) qk4Var.b;
+            int i = this.d;
+            int i2 = this.b;
+            String substring = str.substring(i2, i + i2);
+            StringBuilder sb2 = new StringBuilder();
+            for (int i3 = 0; i3 < substring.length(); i3++) {
+                if (substring.charAt(i3) < ' ' || substring.charAt(i3) > '~') {
+                    sb2.append('.');
+                } else {
+                    sb2.append(substring.charAt(i3));
+                }
+            }
+            sb.append(sb2.toString());
+        }
+        sb.append(')');
+        return sb.toString();
     }
 }

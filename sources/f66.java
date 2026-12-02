@@ -1,15 +1,32 @@
 // default package
 
-import android.app.Activity;
-import android.os.Bundle;
-
-/* compiled from: r8-map-id-f62e236920763c998eb624a0ee24bec0d616b5d14d253ce5ce80e1d3a8d76c43 */
+/* compiled from: r8-map-id-a1fbd2bd6d1f506293aad2a8b3024b9d8b92e90e827b38a0958e3a1a37fff2c9 */
 /* loaded from: classes.dex */
-public final class f66 extends z34 {
-    @Override // z34, android.app.Application.ActivityLifecycleCallbacks
-    public void onActivityCreated(Activity activity, Bundle bundle) {
-        activity.getClass();
-        int i = lg9.b;
-        jg9.b(activity);
+public final class f66 implements f29 {
+    public static final Object c = new Object();
+    public volatile Object a = c;
+    public volatile f29 b;
+
+    public f66(f29 f29Var) {
+        this.b = f29Var;
+    }
+
+    @Override // f29
+    public final Object get() {
+        Object obj;
+        Object obj2 = this.a;
+        Object obj3 = c;
+        if (obj2 != obj3) {
+            return obj2;
+        }
+        synchronized (this) {
+            obj = this.a;
+            if (obj == obj3) {
+                obj = this.b.get();
+                this.a = obj;
+                this.b = null;
+            }
+        }
+        return obj;
     }
 }

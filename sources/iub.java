@@ -1,177 +1,94 @@
 // default package
 
-import android.animation.ValueAnimator;
-import android.content.SharedPreferences;
+import android.content.Context;
+import android.graphics.Canvas;
+import android.os.Bundle;
+import android.text.TextPaint;
+import android.view.View;
+import android.view.accessibility.AccessibilityNodeInfo;
+import android.widget.FrameLayout;
+import java.util.HashSet;
+import org.telegram.tgnet.TLObject;
+import org.telegram.ui.ThemeActivity;
 
-/* compiled from: r8-map-id-f62e236920763c998eb624a0ee24bec0d616b5d14d253ce5ce80e1d3a8d76c43 */
+/* compiled from: r8-map-id-a1fbd2bd6d1f506293aad2a8b3024b9d8b92e90e827b38a0958e3a1a37fff2c9 */
 /* loaded from: classes2.dex */
-public final /* synthetic */ class iub implements Runnable {
-    public final /* synthetic */ byte a;
-    public final /* synthetic */ uvb b;
+public final class iub extends FrameLayout implements ptb {
+    public final f4a a;
+    public final byte b;
+    public final TextPaint c;
+    public int d;
+    public final /* synthetic */ ThemeActivity e;
 
-    public /* synthetic */ iub(uvb uvbVar, byte b) {
-        this.a = b;
-        this.b = uvbVar;
+    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
+    public iub(ThemeActivity themeActivity, Context context) {
+        super(context);
+        this.e = themeActivity;
+        this.b = (byte) 17;
+        setWillNotDraw(false);
+        TextPaint textPaint = new TextPaint(1);
+        this.c = textPaint;
+        textPaint.setTextSize(ol.M(16.0f));
+        f4a f4aVar = new f4a(context);
+        this.a = f4aVar;
+        f4aVar.setReportChanges(true);
+        f4aVar.setSeparatorsCount(18);
+        f4aVar.setDelegate(new v59(this, (byte) 15));
+        f4aVar.setImportantForAccessibility(2);
+        addView(f4aVar, tye.d(-1, 38.0f, 51, 5.0f, 5.0f, 39.0f, 0.0f));
     }
 
-    @Override // java.lang.Runnable
-    public final void run() {
-        byte b = this.a;
-        uvb uvbVar = this.b;
-        switch (b) {
-            case 0:
-                uvbVar.b0 = false;
-                int i = uvbVar.Y;
-                int i2 = uvbVar.Z;
-                ctb ctbVar = uvbVar.w;
-                int i3 = uvbVar.n;
-                if (i3 == 1) {
-                    if (i2 == 0) {
-                        ctbVar.c = i;
-                        etb.r1(false, false);
-                    } else if (i2 == 1) {
-                        ctbVar.d = i;
-                        etb.r1(true, true);
-                        uvbVar.w0.l1();
-                        uvbVar.X.setHasChanges(uvbVar.V0(uvbVar.n));
-                        uvbVar.r1(true);
-                    }
-                } else if (i3 == 2) {
-                    if (i2 == 0) {
-                        ctbVar.j = i;
-                    } else if (i2 == 1) {
-                        int C0 = etb.C0(etb.Fe);
-                        if (i != 0 || C0 == 0) {
-                            ctbVar.k = i;
-                        } else {
-                            ctbVar.k = 4294967296L;
-                        }
-                    } else if (i2 == 2) {
-                        int C02 = etb.C0(etb.Ge);
-                        if (i != 0 || C02 == 0) {
-                            ctbVar.l = i;
-                        } else {
-                            ctbVar.l = 4294967296L;
-                        }
-                    } else if (i2 == 3) {
-                        int C03 = etb.C0(etb.He);
-                        if (i != 0 || C03 == 0) {
-                            ctbVar.m = i;
-                        } else {
-                            ctbVar.m = 4294967296L;
-                        }
-                    }
-                    etb.r1(true, false);
-                    uvbVar.X.setHasChanges(uvbVar.V0(uvbVar.n));
-                    uvbVar.r1(true);
-                } else if (i3 == 3) {
-                    if (i2 == 0) {
-                        ctbVar.e = i;
-                    } else if (i2 == 1) {
-                        ctbVar.f = i;
-                    } else if (i2 == 2) {
-                        int i4 = ctbVar.g;
-                        ctbVar.g = i;
-                        if (i4 != 0) {
-                            if (i == 0) {
-                                uvbVar.x0.s(0);
-                            }
-                        } else if (i != 0) {
-                            uvbVar.x0.i(0);
-                            uvbVar.j1();
-                        }
-                    } else {
-                        ctbVar.h = i;
-                    }
-                    int i5 = uvbVar.Z;
-                    if (i5 >= 0) {
-                        uvbVar.M0[1].b(i5, i);
-                    }
-                    etb.r1(true, true);
-                    uvbVar.w0.l1();
-                    uvbVar.X.setHasChanges(uvbVar.V0(uvbVar.n));
-                    uvbVar.r1(true);
-                }
-                int size = uvbVar.k0.size();
-                for (int i6 = 0; i6 < size; i6++) {
-                    eub eubVar = (eub) uvbVar.k0.get(i6);
-                    eubVar.e(uvbVar.getThemedColor(eubVar.e), false, false);
-                }
-                uvbVar.p0.l1();
-                uvbVar.w0.l1();
-                m81 m81Var = uvbVar.c0;
-                if (m81Var != null) {
-                    m81Var.invalidate();
-                }
-                uvbVar.Z = -1;
-                break;
-            case 1:
-                uvbVar.presentFragment(w6b.e0(uvbVar.getMessagesController().M0(Long.valueOf(-uvbVar.L1)), true));
-                break;
-            case 2:
-                uvbVar.r1.K(false);
-                boolean b2 = uvbVar.a.b();
-                t69 t69Var = uvbVar.P1;
-                t69Var.K(b2 ? t69Var.e[0] : 0);
-                t69 t69Var2 = uvbVar.P1;
-                if (t69Var2 != null) {
-                    t69Var2.start();
-                }
-                uvbVar.g1(false);
-                uvbVar.X0();
-                uvbVar.n1();
-                if (uvbVar.k0 != null) {
-                    for (int i7 = 0; i7 < uvbVar.k0.size(); i7++) {
-                        ((eub) uvbVar.k0.get(i7)).e(uvbVar.getThemedColor(((eub) uvbVar.k0.get(i7)).e), false, false);
-                    }
-                }
-                if (uvbVar.O1) {
-                    mvb mvbVar = uvbVar.r1;
-                    if (mvbVar == null || !mvbVar.b()) {
-                        uvbVar.T1.a(0.0f);
-                    } else {
-                        uvbVar.T1.setVisibility(0);
-                        uvbVar.T1.a(uvbVar.p1);
-                    }
-                    ValueAnimator valueAnimator = uvbVar.R1;
-                    if (valueAnimator != null) {
-                        valueAnimator.removeAllListeners();
-                        uvbVar.R1.cancel();
-                    }
-                    ValueAnimator ofFloat = ValueAnimator.ofFloat(uvbVar.q1, uvbVar.r1.b() ? 1.0f : 0.0f);
-                    uvbVar.R1 = ofFloat;
-                    ofFloat.addUpdateListener(new nia(uvbVar, (byte) 26));
-                    uvbVar.R1.addListener(new zub(uvbVar, (byte) 5));
-                    uvbVar.R1.setDuration(250L);
-                    uvbVar.R1.setInterpolator(q53.f);
-                    uvbVar.R1.start();
-                    break;
-                }
-                break;
-            default:
-                if (uvbVar.getParentActivity() != null && uvbVar.getParentActivity() != null) {
-                    boolean z = wja.a;
-                    SharedPreferences.Editor edit = fg7.e1().edit();
-                    int i8 = wja.R + 1;
-                    wja.R = i8;
-                    edit.putInt("dayNightWallpaperSwitchHint", i8);
-                    edit.apply();
-                    lj5 lj5Var = new lj5(7, null, uvbVar.getParentActivity(), true);
-                    lj5Var.setAlpha(0.0f);
-                    lj5Var.setVisibility(4);
-                    lj5Var.setShowingDuration(4000L);
-                    uvbVar.m0.addView(lj5Var, vxe.d(-2, -2.0f, 51, 4.0f, 0.0f, 4.0f, 0.0f));
-                    if (uvbVar.r1.b()) {
-                        lj5Var.setText(ue6.M0(2131746594, null));
-                    } else {
-                        lj5Var.setText(ue6.M0(2131746593, null));
-                    }
-                    lj5Var.b();
-                    lj5Var.c(uvbVar.Q1);
-                    lj5Var.setExtraTranslationY(-gl.M(14.0f));
-                    break;
-                }
-                break;
+    @Override // ptb
+    public final void addColorKeys(HashSet hashSet) {
+        hashSet.add(Integer.valueOf(xtb.Mj));
+    }
+
+    @Override // android.view.View
+    public final void invalidate() {
+        super.invalidate();
+        this.a.invalidate();
+    }
+
+    @Override // android.view.View
+    public final void onDraw(Canvas canvas) {
+        int w0 = xtb.w0(null, xtb.I6, false);
+        TextPaint textPaint = this.c;
+        textPaint.setColor(w0);
+        canvas.drawText(String.valueOf(mka.T0), getMeasuredWidth() - ol.M(39.0f), ol.M(28.0f), textPaint);
+    }
+
+    @Override // android.view.View
+    public final void onInitializeAccessibilityNodeInfo(AccessibilityNodeInfo accessibilityNodeInfo) {
+        super.onInitializeAccessibilityNodeInfo(accessibilityNodeInfo);
+        this.a.getSeekBarAccessibilityDelegate().e(this, accessibilityNodeInfo);
+    }
+
+    @Override // android.widget.FrameLayout, android.view.View
+    public final void onMeasure(int i, int i2) {
+        super.onMeasure(View.MeasureSpec.makeMeasureSpec(View.MeasureSpec.getSize(i), TLObject.FLAG_30), i2);
+        this.a.setProgress(mka.T0 / this.b);
+    }
+
+    @Override // android.view.View
+    public final boolean performAccessibilityAction(int i, Bundle bundle) {
+        return super.performAccessibilityAction(i, bundle) || this.a.getSeekBarAccessibilityDelegate().g(this, i, bundle);
+    }
+
+    @Override // ptb
+    public final void updateColors() {
+        f4a f4aVar = this.a;
+        if (f4aVar == null) {
+            return;
+        }
+        try {
+            int w0 = xtb.w0(null, xtb.Mj, false);
+            if (w0 != this.d) {
+                this.d = w0;
+                f4aVar.setOuterColor(w0);
+            }
+            invalidate();
+        } catch (Exception e) {
+            ve4.g(e, true);
         }
     }
 }

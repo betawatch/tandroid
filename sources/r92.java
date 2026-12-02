@@ -1,34 +1,24 @@
 // default package
 
-import android.content.Context;
-import org.telegram.messenger.beta.R;
+import org.telegram.ui.ActionBar.ActionBarPopupWindow$ActionBarPopupWindowLayout;
 
-/* compiled from: r8-map-id-f62e236920763c998eb624a0ee24bec0d616b5d14d253ce5ce80e1d3a8d76c43 */
+/* compiled from: r8-map-id-a1fbd2bd6d1f506293aad2a8b3024b9d8b92e90e827b38a0958e3a1a37fff2c9 */
 /* loaded from: classes2.dex */
-public final class r92 extends s63 {
-    public final /* synthetic */ u92 j2;
+public final class r92 extends m8 {
+    public final /* synthetic */ t92 o;
 
     /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
-    public r92(u92 u92Var, Context context, atb atbVar, int i) {
-        super(i, atbVar, context);
-        this.j2 = u92Var;
+    public r92(t92 t92Var, ActionBarPopupWindow$ActionBarPopupWindowLayout actionBarPopupWindow$ActionBarPopupWindowLayout) {
+        super(actionBarPopupWindow$ActionBarPopupWindowLayout, -2, -2);
+        this.o = t92Var;
     }
 
-    @Override // fv3
-    public final void G(int i, int i2) {
-        if (i2 > i) {
-            this.j2.F.A0(0, gl.M(30.0f), null);
+    @Override // m8, android.widget.PopupWindow
+    public final void dismiss() {
+        d(true);
+        bw1 bw1Var = this.o.H;
+        if (bw1Var != null) {
+            bw1Var.y6(false, true, 0.0f);
         }
-    }
-
-    @Override // fv3, android.widget.EditText, android.widget.TextView
-    public final boolean onTextContextMenuItem(int i) {
-        if (i == R.id.menu_delete || i == 16908320) {
-            return this.j2.g0();
-        }
-        if (i == 16908322 || i == 16908321) {
-            return false;
-        }
-        return super.onTextContextMenuItem(i);
     }
 }

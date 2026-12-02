@@ -1,35 +1,39 @@
 // default package
 
-import android.content.Context;
-import android.text.TextPaint;
-import android.view.View;
-import android.widget.TextView;
+import org.telegram.messenger.beta.R;
 
-/* compiled from: r8-map-id-f62e236920763c998eb624a0ee24bec0d616b5d14d253ce5ce80e1d3a8d76c43 */
+/* compiled from: r8-map-id-a1fbd2bd6d1f506293aad2a8b3024b9d8b92e90e827b38a0958e3a1a37fff2c9 */
 /* loaded from: classes2.dex */
-public final class dya extends TextView {
-    public final /* synthetic */ float a;
+public final /* synthetic */ class dya implements Runnable {
+    public final /* synthetic */ byte a;
+    public final /* synthetic */ q0b b;
+    public final /* synthetic */ bw1 c;
+    public final /* synthetic */ long d;
 
-    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
-    public dya(Context context, float f) {
-        super(context);
-        this.a = f;
+    public /* synthetic */ dya(q0b q0bVar, bw1 bw1Var, long j, byte b) {
+        this.a = b;
+        this.b = q0bVar;
+        this.c = bw1Var;
+        this.d = j;
     }
 
-    @Override // android.widget.TextView, android.view.View
-    public final void onMeasure(int i, int i2) {
-        if (View.MeasureSpec.getMode(i) != 0) {
-            int size = (View.MeasureSpec.getSize(i) - getPaddingLeft()) - getPaddingRight();
-            TextPaint textPaint = new TextPaint(getPaint());
-            float f = this.a;
-            textPaint.setTextSize(f);
-            if (textPaint.measureText("0000 0000 0000 0000") > size && size > 0) {
-                f = (float) Math.floor((f * r3) / r1);
-            }
-            if (getTextSize() != f) {
-                setTextSize(0, f);
-            }
+    @Override // java.lang.Runnable
+    public final void run() {
+        byte b = this.a;
+        long j = this.d;
+        bw1 bw1Var = this.c;
+        q0b q0bVar = this.b;
+        switch (b) {
+            case 0:
+                t31 I = b41.b0(bw1Var).I(R.raw.forward, pf6.M0(2131749835, null), ol.T2(pf6.a0(null, null, 2131749836, q0bVar.n1(), uh3.s(j))));
+                I.u = true;
+                I.j();
+                break;
+            default:
+                t31 I2 = b41.b0(bw1Var).I(R.raw.forward, pf6.M0(2131749835, null), ol.T2(pf6.a0(null, null, 2131749836, q0bVar.n1(), uh3.s(j))));
+                I2.u = true;
+                I2.j();
+                break;
         }
-        super.onMeasure(i, i2);
     }
 }

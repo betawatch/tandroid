@@ -1,18 +1,42 @@
 // default package
 
-import org.telegram.tgnet.TLObject;
+import android.animation.ValueAnimator;
+import android.view.GestureDetector;
+import android.view.MotionEvent;
 
-/* compiled from: r8-map-id-f62e236920763c998eb624a0ee24bec0d616b5d14d253ce5ce80e1d3a8d76c43 */
-/* loaded from: classes.dex */
-public final class kt8 extends ey2 {
-    public xe4 a;
-    public /* synthetic */ Object b;
-    public int c;
+/* compiled from: r8-map-id-a1fbd2bd6d1f506293aad2a8b3024b9d8b92e90e827b38a0958e3a1a37fff2c9 */
+/* loaded from: classes2.dex */
+public final class kt8 extends GestureDetector.SimpleOnGestureListener {
+    public boolean a;
+    public boolean b;
+    public final /* synthetic */ kqc c;
 
-    @Override // ag0
-    public final Object invokeSuspend(Object obj) {
-        this.b = obj;
-        this.c |= TLObject.FLAG_31;
-        return d2f.a(null, null, this);
+    public kt8(kqc kqcVar) {
+        this.c = kqcVar;
+    }
+
+    @Override // android.view.GestureDetector.SimpleOnGestureListener, android.view.GestureDetector.OnGestureListener
+    public final boolean onDown(MotionEvent motionEvent) {
+        this.a = true;
+        return super.onDown(motionEvent);
+    }
+
+    @Override // android.view.GestureDetector.SimpleOnGestureListener, android.view.GestureDetector.OnGestureListener
+    public final boolean onScroll(MotionEvent motionEvent, MotionEvent motionEvent2, float f, float f2) {
+        float x = motionEvent.getX() - motionEvent2.getX();
+        float y = motionEvent.getY() - motionEvent2.getY();
+        if (Math.abs(x) > ol.a1(true, 0.4f) && Math.abs(x) / 3.0f > y && this.a && !this.b) {
+            this.a = false;
+            ut utVar = new ut(this, x, (byte) 3);
+            kqc kqcVar = this.c;
+            ValueAnimator valueAnimator = kqcVar.V;
+            if (valueAnimator != null) {
+                this.b = true;
+                ol.e3(utVar, (valueAnimator.getDuration() - kqcVar.V.getCurrentPlayTime()) + 50);
+            } else {
+                utVar.run();
+            }
+        }
+        return super.onScroll(motionEvent, motionEvent2, f, f2);
     }
 }

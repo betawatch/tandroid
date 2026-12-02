@@ -1,150 +1,35 @@
 // default package
 
-import android.os.SystemClock;
-import android.util.SparseArray;
-import org.telegram.messenger.Utilities;
-import org.telegram.tgnet.ConnectionsManager;
 import org.telegram.tgnet.TLRPC;
 
-/* compiled from: r8-map-id-f62e236920763c998eb624a0ee24bec0d616b5d14d253ce5ce80e1d3a8d76c43 */
+/* compiled from: r8-map-id-a1fbd2bd6d1f506293aad2a8b3024b9d8b92e90e827b38a0958e3a1a37fff2c9 */
 /* loaded from: classes.dex */
 public final /* synthetic */ class ib7 implements Runnable {
     public final /* synthetic */ byte a;
-    public final /* synthetic */ fg7 b;
-    public final /* synthetic */ int c;
+    public final /* synthetic */ zg7 b;
+    public final /* synthetic */ TLRPC.User c;
 
-    public /* synthetic */ ib7(fg7 fg7Var, int i, byte b) {
+    public /* synthetic */ ib7(zg7 zg7Var, TLRPC.User user, byte b) {
         this.a = b;
-        this.b = fg7Var;
-        this.c = i;
+        this.b = zg7Var;
+        this.c = user;
     }
 
-    /* JADX WARN: Removed duplicated region for block: B:32:0x0082  */
-    /* JADX WARN: Removed duplicated region for block: B:40:0x0094  */
     @Override // java.lang.Runnable
-    /*
-        Code decompiled incorrectly, please refer to instructions dump.
-    */
     public final void run() {
-        int i;
-        boolean z;
-        long j;
-        boolean z2;
-        long j2;
-        long j3;
-        int i2 = 0;
-        boolean z3 = true;
-        switch (this.a) {
+        byte b = this.a;
+        TLRPC.User user = this.c;
+        zg7 zg7Var = this.b;
+        switch (b) {
             case 0:
-                this.b.getConnectionsManager().cancelRequestsForGuid(this.c);
+                zg7Var.e3(user, zg7Var.k1, true, null);
                 break;
             case 1:
-                fg7 fg7Var = this.b;
-                int i3 = this.c;
-                if ((fg7Var.O1 == null && fg7Var.P1 == null && !fg7Var.M1) || ((i = fg7Var.N1) != 0 && i3 < i)) {
-                    fl6 fl6Var = null;
-                    Utilities.d.c(new na7(fg7Var, fl6Var, fl6Var, (byte) 2));
-                    break;
-                }
-                break;
-            case 2:
-                fg7 fg7Var2 = this.b;
-                int i4 = this.c;
-                long elapsedRealtime = SystemClock.elapsedRealtime();
-                fl6 fl6Var2 = fg7Var2.B0;
-                int m = fl6Var2.m();
-                int i5 = ConnectionsManager.DEFAULT_DATACENTER_ID;
-                int i6 = 0;
-                while (i6 < m) {
-                    SparseArray sparseArray = (SparseArray) fl6Var2.n(i6);
-                    if (sparseArray == null) {
-                        z = z3;
-                        j = elapsedRealtime;
-                    } else {
-                        int size = sparseArray.size();
-                        int i7 = i2;
-                        while (true) {
-                            int i8 = 1000;
-                            if (i7 < size) {
-                                z77 z77Var = (z77) sparseArray.valueAt(i7);
-                                TLRPC.Poll poll = ((TLRPC.TL_messageMediaPoll) z77Var.k.media).poll;
-                                int i9 = poll.close_date;
-                                boolean z4 = (i9 == 0 || poll.closed) ? false : z3;
-                                if (z4) {
-                                    if (i9 <= i4) {
-                                        z2 = z3;
-                                        j2 = elapsedRealtime;
-                                        boolean z5 = z2;
-                                        if (Math.abs(j2 - z77Var.w0) < i8) {
-                                            z77Var.w0 = j2;
-                                            TLRPC.TL_messages_getPollResults tL_messages_getPollResults = new TLRPC.TL_messages_getPollResults();
-                                            tL_messages_getPollResults.peer = fg7Var2.j1(z77.B0(z77Var.k));
-                                            tL_messages_getPollResults.msg_id = z77Var.e1();
-                                            TLRPC.Message message = z77Var.k;
-                                            if (message != null && z77Var.D == 17) {
-                                                TLRPC.MessageMedia n1 = z77.n1(message);
-                                                if (n1 instanceof TLRPC.TL_messageMediaPoll) {
-                                                    j3 = ((TLRPC.TL_messageMediaPoll) n1).poll.hash;
-                                                    tL_messages_getPollResults.poll_hash = j3;
-                                                    fg7Var2.getConnectionsManager().sendRequest(tL_messages_getPollResults, new e91((byte) 6, fg7Var2, z4));
-                                                }
-                                            }
-                                            j3 = 0;
-                                            tL_messages_getPollResults.poll_hash = j3;
-                                            fg7Var2.getConnectionsManager().sendRequest(tL_messages_getPollResults, new e91((byte) 6, fg7Var2, z4));
-                                        } else if (!z77Var.v0 && !z4) {
-                                            sparseArray.remove(z77Var.e1());
-                                            size--;
-                                            i7--;
-                                        }
-                                        i7++;
-                                        z3 = z5;
-                                        elapsedRealtime = j2;
-                                    } else {
-                                        i5 = Math.min(i5, i9 - i4);
-                                    }
-                                }
-                                z2 = z3;
-                                i8 = 30000;
-                                j2 = elapsedRealtime;
-                                boolean z52 = z2;
-                                if (Math.abs(j2 - z77Var.w0) < i8) {
-                                }
-                                i7++;
-                                z3 = z52;
-                                elapsedRealtime = j2;
-                            } else {
-                                z = z3;
-                                j = elapsedRealtime;
-                                if (i5 < 5) {
-                                    fg7Var2.D0 = Math.min(fg7Var2.D0, System.currentTimeMillis() - ((5 - i5) * 1000));
-                                }
-                                if (sparseArray.size() == 0) {
-                                    fl6Var2.l(fl6Var2.j(i6));
-                                    m--;
-                                    i6--;
-                                }
-                            }
-                        }
-                    }
-                    i6++;
-                    i2 = 0;
-                    z3 = z;
-                    elapsedRealtime = j;
-                }
-                fg7Var2.C0 = fl6Var2.m();
+                zg7Var.h1.remove(Long.valueOf(user.id));
                 break;
             default:
-                fg7 fg7Var3 = this.b;
-                int i10 = this.c;
-                if (i10 != 1) {
-                    fg7Var3.t4(i10);
-                    break;
-                } else {
-                    fg7Var3.h0 = false;
-                    fg7Var3.B();
-                    break;
-                }
+                zg7Var.getContactsController().a(user);
+                break;
         }
     }
 }

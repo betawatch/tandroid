@@ -1,13 +1,91 @@
 // default package
 
-import org.telegram.tgnet.TLObject;
-import org.telegram.tgnet.TLRPC;
+import android.animation.ValueAnimator;
+import android.content.Context;
+import android.graphics.Canvas;
+import android.text.TextUtils;
+import android.widget.FrameLayout;
 
-/* compiled from: r8-map-id-f62e236920763c998eb624a0ee24bec0d616b5d14d253ce5ce80e1d3a8d76c43 */
+/* compiled from: r8-map-id-a1fbd2bd6d1f506293aad2a8b3024b9d8b92e90e827b38a0958e3a1a37fff2c9 */
 /* loaded from: classes2.dex */
-public final class eja extends m0a {
-    @Override // m0a
-    public final boolean d(TLObject tLObject) {
-        return !(tLObject instanceof TLRPC.Chat) || ae2.B((TLRPC.Chat) tLObject);
+public final class eja extends nw3 {
+    public boolean d0;
+    public int e0;
+    public int f0;
+    public ValueAnimator g0;
+    public final /* synthetic */ zja h0;
+
+    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
+    public eja(zja zjaVar, Context context, lja ljaVar, stb stbVar) {
+        super(context, ljaVar, null, 1, true, stbVar);
+        this.h0 = zjaVar;
+    }
+
+    @Override // nw3
+    public final void c() {
+        this.h0.O0();
+    }
+
+    @Override // android.view.ViewGroup, android.view.View
+    public final void dispatchDraw(Canvas canvas) {
+        if (this.d0) {
+            zv3 editText = this.h0.j1.getEditText();
+            editText.setOffsetY(editText.getOffsetY() - ((this.f0 - editText.getScrollY()) + (this.e0 - editText.getMeasuredHeight())));
+            ValueAnimator ofFloat = ValueAnimator.ofFloat(editText.getOffsetY(), 0.0f);
+            ofFloat.addUpdateListener(new dja(editText, (byte) 0));
+            ValueAnimator valueAnimator = this.g0;
+            if (valueAnimator != null) {
+                valueAnimator.cancel();
+            }
+            this.g0 = ofFloat;
+            ofFloat.setDuration(200L);
+            ofFloat.setInterpolator(j63.f);
+            ofFloat.start();
+            this.d0 = false;
+        }
+        super.dispatchDraw(canvas);
+    }
+
+    @Override // nw3
+    public final void g() {
+        super.g();
+        r44 emojiView = getEmojiView();
+        zja zjaVar = this.h0;
+        if (emojiView != null) {
+            emojiView.x0 = false;
+            emojiView.x2 = false;
+            emojiView.setShouldDrawBackground(false);
+            emojiView.setBottomInset(zjaVar.x2.d);
+        }
+        FrameLayout frameLayout = zjaVar.T1;
+        if (frameLayout != null) {
+            frameLayout.bringToFront();
+        }
+        cja cjaVar = zjaVar.i1;
+        if (cjaVar != null) {
+            cjaVar.bringToFront();
+        }
+        cja cjaVar2 = zjaVar.l1;
+        if (cjaVar2 != null) {
+            cjaVar2.bringToFront();
+        }
+    }
+
+    @Override // nw3
+    public final void t(int i, int i2) {
+        zja zjaVar = this.h0;
+        cja cjaVar = zjaVar.i1;
+        if (TextUtils.isEmpty(getEditText().getText())) {
+            getEditText().animate().cancel();
+            getEditText().setOffsetY(0.0f);
+            this.d0 = false;
+        } else {
+            this.d0 = true;
+            this.e0 = getEditText().getMeasuredHeight();
+            this.f0 = getEditText().getScrollY();
+            invalidate();
+        }
+        zjaVar.m2 = cjaVar.getTop() + zjaVar.l2;
+        cjaVar.invalidate();
     }
 }

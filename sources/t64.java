@@ -1,33 +1,47 @@
 // default package
 
-import android.os.Parcel;
-import android.os.Parcelable;
-import java.util.Arrays;
-
-/* compiled from: r8-map-id-f62e236920763c998eb624a0ee24bec0d616b5d14d253ce5ce80e1d3a8d76c43 */
+/* JADX WARN: Enum visitor error
+jadx.core.utils.exceptions.JadxRuntimeException: Can't remove SSA var: r4v1 t64, still in use, count: 1, list:
+  (r4v1 t64) from 0x0033: FILLED_NEW_ARRAY (r1v1 t64), (r0v0 t64), (r5v1 t64), (r4v1 t64) A[WRAPPED] (LINE:52) elemType: t64
+	at jadx.core.utils.InsnRemover.removeSsaVar(InsnRemover.java:162)
+	at jadx.core.utils.InsnRemover.unbindResult(InsnRemover.java:127)
+	at jadx.core.utils.InsnRemover.lambda$unbindInsns$1(InsnRemover.java:99)
+	at java.base/java.util.ArrayList.forEach(ArrayList.java:1604)
+	at jadx.core.utils.InsnRemover.unbindInsns(InsnRemover.java:98)
+	at jadx.core.utils.InsnRemover.removeAllAndUnbind(InsnRemover.java:252)
+	at jadx.core.dex.visitors.EnumVisitor.convertToEnum(EnumVisitor.java:180)
+	at jadx.core.dex.visitors.EnumVisitor.visit(EnumVisitor.java:100)
+ */
+/* JADX WARN: Failed to restore enum class, 'enum' modifier and super class removed */
+/* compiled from: r8-map-id-a1fbd2bd6d1f506293aad2a8b3024b9d8b92e90e827b38a0958e3a1a37fff2c9 */
 /* loaded from: classes.dex */
-public final class t64 extends c4 {
-    public static final Parcelable.Creator<t64> CREATOR = new sqd((byte) 19);
-    public String a;
+public final class t64 {
+    b(1),
+    c(0),
+    /* JADX INFO: Fake field, exist only in values array */
+    EF4(3),
+    d(2);
 
-    public final boolean equals(Object obj) {
-        if (this == obj) {
-            return true;
-        }
-        if (obj instanceof t64) {
-            return s0f.a(this.a, ((t64) obj).a);
-        }
-        return false;
+    public static final t64[] e;
+    public final byte a;
+
+    static {
+        t64 t64Var = b;
+        t64 t64Var2 = c;
+        t64 t64Var3 = d;
+        e = new t64[]{t64Var2, t64Var, t64Var3, r4};
     }
 
-    public final int hashCode() {
-        return Arrays.hashCode(new Object[]{this.a});
+    /* JADX WARN: Multi-variable type inference failed */
+    public t64(int i) {
+        this.a = i;
     }
 
-    @Override // android.os.Parcelable
-    public final void writeToParcel(Parcel parcel, int i) {
-        int r = y3f.r(parcel, 20293);
-        y3f.l(parcel, 1, this.a);
-        y3f.s(parcel, r);
+    public static t64 valueOf(String str) {
+        return (t64) Enum.valueOf(t64.class, str);
+    }
+
+    public static t64[] values() {
+        return (t64[]) f.clone();
     }
 }

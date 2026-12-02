@@ -1,19 +1,28 @@
 // default package
 
-/* compiled from: r8-map-id-f62e236920763c998eb624a0ee24bec0d616b5d14d253ce5ce80e1d3a8d76c43 */
+/* compiled from: r8-map-id-a1fbd2bd6d1f506293aad2a8b3024b9d8b92e90e827b38a0958e3a1a37fff2c9 */
 /* loaded from: classes.dex */
-public final class d4f implements hv7 {
-    public static final d4f a = new d4f();
+public final class d4f implements l5f {
+    public l5f[] a;
 
-    static {
-        psb.z(psb.q(rsd.class, psb.u(psb.q(rsd.class, psb.u(psb.q(rsd.class, psb.u(psb.q(rsd.class, new lqd(1)), 2)), 3)), 4)));
+    @Override // l5f
+    public final boolean zza(Class cls) {
+        for (l5f l5fVar : this.a) {
+            if (l5fVar.zza(cls)) {
+                return true;
+            }
+        }
+        return false;
     }
 
-    @Override // t44
-    public final /* synthetic */ void a(Object obj, Object obj2) {
-        if (obj != null) {
-            throw new ClassCastException();
+    @Override // l5f
+    public final a8f zzb(Class cls) {
+        for (l5f l5fVar : this.a) {
+            if (l5fVar.zza(cls)) {
+                return l5fVar.zzb(cls);
+            }
         }
-        throw null;
+        String name = cls.getName();
+        throw new UnsupportedOperationException(name.length() != 0 ? "No factory is available for message type: ".concat(name) : new String("No factory is available for message type: "));
     }
 }

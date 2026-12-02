@@ -1,34 +1,88 @@
 // default package
 
-import android.content.Context;
-import android.graphics.Rect;
-import android.view.MotionEvent;
-import android.view.View;
+import org.telegram.tgnet.TLRPC;
 
-/* compiled from: r8-map-id-f62e236920763c998eb624a0ee24bec0d616b5d14d253ce5ce80e1d3a8d76c43 */
+/* compiled from: r8-map-id-a1fbd2bd6d1f506293aad2a8b3024b9d8b92e90e827b38a0958e3a1a37fff2c9 */
 /* loaded from: classes2.dex */
-public final class oa2 extends i3a {
-    public final /* synthetic */ wa2 O;
+public final /* synthetic */ class oa2 implements md, jj7, rg6, gj7 {
+    public final /* synthetic */ byte a;
+    public final /* synthetic */ ua2 b;
 
-    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
-    public oa2(wa2 wa2Var, Context context, u1 u1Var, atb atbVar) {
-        super(context, u1Var, atbVar, false);
-        this.O = wa2Var;
+    public /* synthetic */ oa2(ua2 ua2Var, byte b) {
+        this.a = b;
+        this.b = ua2Var;
     }
 
-    @Override // android.widget.ScrollView, android.view.ViewGroup
-    public final boolean onInterceptTouchEvent(MotionEvent motionEvent) {
-        return !this.O.M && super.onInterceptTouchEvent(motionEvent);
+    @Override // rg6
+    public final void b(TLRPC.MessageMedia messageMedia, int i, boolean z, int i2, long j) {
+        TLRPC.TL_channelLocation tL_channelLocation = new TLRPC.TL_channelLocation();
+        tL_channelLocation.address = messageMedia.address;
+        tL_channelLocation.geo_point = messageMedia.geo;
+        ua2 ua2Var = this.b;
+        TLRPC.ChatFull chatFull = ua2Var.y0;
+        chatFull.location = tL_channelLocation;
+        chatFull.flags |= 32768;
+        ua2Var.u0(false, true);
+        ua2Var.getMessagesController().d3(0, ua2Var.w0, true);
     }
 
-    @Override // android.widget.ScrollView, android.view.View
-    public final boolean onTouchEvent(MotionEvent motionEvent) {
-        return motionEvent.getAction() != 0 ? super.onTouchEvent(motionEvent) : !this.O.M && super.onTouchEvent(motionEvent);
+    @Override // gj7
+    public final void i(boolean z) {
+        boolean P1 = ol.P1();
+        int i = es7.s;
+        ua2 ua2Var = this.b;
+        if (P1) {
+            ua2Var.getNotificationCenter().k(i, Long.valueOf(-ua2Var.w0));
+        } else {
+            ua2Var.getNotificationCenter().k(i, new Object[0]);
+        }
+        ua2Var.finishFragment();
+        ua2Var.getNotificationCenter().k(es7.J2, Long.valueOf(-ua2Var.x0.id), null, ua2Var.x0, Boolean.valueOf(z));
     }
 
-    @Override // android.widget.ScrollView, android.view.ViewGroup, android.view.ViewParent
-    public final boolean requestChildRectangleOnScreen(View view, Rect rect, boolean z) {
-        rect.bottom = gl.M(60.0f) + rect.bottom;
-        return super.requestChildRectangleOnScreen(view, rect, z);
+    @Override // md
+    public final void n(pd pdVar, int i) {
+        byte b = this.a;
+        ua2 ua2Var = this.b;
+        switch (b) {
+            case 0:
+                ua2Var.o0();
+                break;
+            case 1:
+                ua2Var.finishFragment();
+                break;
+            case 2:
+                ua2Var.o0();
+                break;
+            default:
+                ua2Var.finishFragment();
+                break;
+        }
+    }
+
+    @Override // jj7
+    public final void run(long j) {
+        byte b = this.a;
+        ua2 ua2Var = this.b;
+        switch (b) {
+            case 4:
+                ua2Var.y0(Long.valueOf(j));
+                break;
+            default:
+                if (j != 0) {
+                    ua2Var.w0 = j;
+                    ua2Var.x0 = ua2Var.getMessagesController().M0(Long.valueOf(j));
+                    ua2Var.O0 = false;
+                    TLRPC.ChatFull chatFull = ua2Var.y0;
+                    if (chatFull != null) {
+                        chatFull.hidden_prehistory = true;
+                    }
+                    ua2Var.o0();
+                    break;
+                } else {
+                    ua2Var.O0 = false;
+                    break;
+                }
+        }
     }
 }

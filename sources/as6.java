@@ -1,116 +1,91 @@
 // default package
 
-import android.os.Binder;
-import android.os.Bundle;
-import android.os.IBinder;
-import android.os.Parcel;
-import android.support.v4.media.session.MediaSessionCompat$QueueItem;
-import android.support.v4.media.session.PlaybackStateCompat;
-import java.lang.ref.WeakReference;
+import android.graphics.SurfaceTexture;
+import j$.util.concurrent.ConcurrentHashMap;
+import org.telegram.messenger.MediaController;
+import org.telegram.ui.PhotoViewer;
 
-/* compiled from: r8-map-id-f62e236920763c998eb624a0ee24bec0d616b5d14d253ce5ce80e1d3a8d76c43 */
+/* compiled from: r8-map-id-a1fbd2bd6d1f506293aad2a8b3024b9d8b92e90e827b38a0958e3a1a37fff2c9 */
 /* loaded from: classes.dex */
-public final class as6 extends Binder implements kn5 {
-    public final WeakReference a;
+public final class as6 implements klc {
+    public final /* synthetic */ int a;
+    public final /* synthetic */ t87 b;
+    public final /* synthetic */ int[] c;
+    public final /* synthetic */ boolean d;
+    public final /* synthetic */ MediaController e;
 
-    public as6(by6 by6Var) {
-        attachInterface(this, "android.support.v4.media.session.IMediaControllerCallback");
-        this.a = new WeakReference(by6Var);
+    public as6(MediaController mediaController, int i, t87 t87Var, int[] iArr, boolean z) {
+        this.e = mediaController;
+        this.a = i;
+        this.b = t87Var;
+        this.c = iArr;
+        this.d = z;
     }
 
-    @Override // kn5
-    public final void N(PlaybackStateCompat playbackStateCompat) {
-        by6 by6Var = (by6) this.a.get();
-        if (by6Var != null) {
-            by6Var.e(2, playbackStateCompat, null);
-        }
+    @Override // klc
+    public final void onError(mlc mlcVar, Exception exc) {
+        ve4.g(exc, true);
     }
 
-    @Override // kn5
-    public final void g(int i) {
-        by6 by6Var = (by6) this.a.get();
-        if (by6Var != null) {
-            by6Var.e(9, Integer.valueOf(i), null);
+    @Override // klc
+    public final void onRenderedFirstFrame() {
+        ConcurrentHashMap concurrentHashMap = MediaController.W1;
+        MediaController mediaController = this.e;
+        mediaController.D();
+        ux uxVar = mediaController.M0;
+        if (uxVar != null && !uxVar.d) {
+            mediaController.N0 = true;
+            uxVar.setDrawingReady(true);
+            mediaController.O0.setTag(1);
         }
+        if (mediaController.F0 == null || !so.w()) {
+            return;
+        }
+        mediaController.F0.s0(true);
     }
 
-    @Override // kn5
-    public final void i(int i) {
-        by6 by6Var = (by6) this.a.get();
-        if (by6Var != null) {
-            by6Var.e(12, Integer.valueOf(i), null);
+    @Override // klc
+    public final void onStateChanged(boolean z, int i) {
+        MediaController mediaController = this.e;
+        if (this.a != mediaController.n0) {
+            return;
         }
+        mediaController.K0(this.b, this.c, this.d, z, i);
     }
 
-    @Override // android.os.Binder
-    public final boolean onTransact(int i, Parcel parcel, Parcel parcel2, int i2) {
-        if (i >= 1 && i <= 16777215) {
-            parcel.enforceInterface("android.support.v4.media.session.IMediaControllerCallback");
+    @Override // klc
+    public final boolean onSurfaceDestroyed(SurfaceTexture surfaceTexture) {
+        if (this.e.F0 == null || !PhotoViewer.C0() || PhotoViewer.r0().S2 == null) {
+            return false;
         }
-        if (i == 1598968902) {
-            parcel2.writeString("android.support.v4.media.session.IMediaControllerCallback");
-            return true;
-        }
-        switch (i) {
-            case 1:
-                String readString = parcel.readString();
-                Bundle bundle = (Bundle) que.a(parcel, Bundle.CREATOR);
-                by6 by6Var = (by6) this.a.get();
-                if (by6Var != null) {
-                    by6Var.e(1, readString, bundle);
-                }
-                return true;
-            case 2:
-                a95.g();
-                return false;
-            case 3:
-                N((PlaybackStateCompat) que.a(parcel, PlaybackStateCompat.CREATOR));
-                return true;
-            case 4:
-                a95.g();
-                return false;
-            case 5:
-                parcel.createTypedArrayList(MediaSessionCompat$QueueItem.CREATOR);
-                a95.g();
-                return false;
-            case 6:
-                a95.g();
-                return false;
-            case 7:
-                a95.g();
-                return false;
-            case 8:
-                a95.g();
-                return false;
-            case 9:
-                g(parcel.readInt());
-                return true;
-            case 10:
-                parcel.readInt();
-                return true;
-            case 11:
-                boolean z = parcel.readInt() != 0;
-                by6 by6Var2 = (by6) this.a.get();
-                if (by6Var2 != null) {
-                    by6Var2.e(11, Boolean.valueOf(z), null);
-                }
-                return true;
-            case 12:
-                i(parcel.readInt());
-                return true;
-            case 13:
-                by6 by6Var3 = (by6) this.a.get();
-                if (by6Var3 != null) {
-                    by6Var3.e(13, null, null);
-                }
-                return true;
-            default:
-                return super.onTransact(i, parcel, parcel2, i2);
+        PhotoViewer.r0().T2 = surfaceTexture;
+        return true;
+    }
+
+    @Override // klc
+    public final void onVideoSizeChanged(int i, int i2, int i3, float f) {
+        float f2 = i2 == 0 ? 1.0f : (i * f) / i2;
+        MediaController mediaController = this.e;
+        mediaController.P0 = f2;
+        ux uxVar = mediaController.M0;
+        if (uxVar != null) {
+            uxVar.a(f2, 0);
         }
     }
 
-    @Override // android.os.IInterface
-    public final IBinder asBinder() {
-        return this;
+    @Override // klc
+    public final void onSeekFinished(bk bkVar) {
+    }
+
+    @Override // klc
+    public final void onSeekStarted(bk bkVar) {
+    }
+
+    @Override // klc
+    public final void onSurfaceTextureUpdated(SurfaceTexture surfaceTexture) {
+    }
+
+    @Override // klc
+    public final void onRenderedFirstFrame(bk bkVar) {
     }
 }

@@ -1,73 +1,32 @@
 // default package
 
-import android.content.Context;
-import android.media.session.MediaSession;
-import android.os.Handler;
-import android.os.RemoteCallbackList;
-import android.support.v4.media.MediaMetadataCompat;
-import android.support.v4.media.session.MediaSessionCompat$Token;
-import android.support.v4.media.session.PlaybackStateCompat;
-import android.support.v4.media.session.d;
-import java.util.ArrayList;
+import android.media.MediaRoute2Info;
+import java.util.Set;
 
-/* compiled from: r8-map-id-f62e236920763c998eb624a0ee24bec0d616b5d14d253ce5ce80e1d3a8d76c43 */
+/* compiled from: r8-map-id-a1fbd2bd6d1f506293aad2a8b3024b9d8b92e90e827b38a0958e3a1a37fff2c9 */
 /* loaded from: classes.dex */
-public class h07 {
-    public final MediaSession a;
-    public final d b;
-    public final MediaSessionCompat$Token c;
-    public final Object d = new Object();
-    public final RemoteCallbackList e = new RemoteCallbackList();
-    public PlaybackStateCompat f;
-    public ArrayList g;
-    public MediaMetadataCompat h;
-    public byte i;
-    public int j;
-    public g07 k;
-    public v17 l;
-
-    public h07(Context context, String str) {
-        MediaSession a = a(context, str);
-        this.a = a;
-        d dVar = new d(this);
-        this.b = dVar;
-        this.c = new MediaSessionCompat$Token(a.getSessionToken(), dVar);
-        a.setFlags(3);
-    }
-
-    public MediaSession a(Context context, String str) {
-        return new MediaSession(context, str);
-    }
-
-    public final g07 b() {
-        g07 g07Var;
-        synchronized (this.d) {
-            g07Var = this.k;
-        }
-        return g07Var;
-    }
-
-    public v17 c() {
-        v17 v17Var;
-        synchronized (this.d) {
-            v17Var = this.l;
-        }
-        return v17Var;
-    }
-
-    public final void d(g07 g07Var, Handler handler) {
-        synchronized (this.d) {
-            this.k = g07Var;
-            this.a.setCallback(g07Var == null ? null : (f07) g07Var.e, handler);
-            if (g07Var != null) {
-                g07Var.c0(this, handler);
-            }
+public abstract class h07 {
+    public static void a(MediaRoute2Info.Builder builder, bz6 bz6Var) {
+        if (bz6Var.a.getBoolean("isVisibilityPublic", true)) {
+            builder.setVisibilityPublic();
+        } else {
+            builder.setVisibilityRestricted(bz6Var.a());
         }
     }
 
-    public void e(v17 v17Var) {
-        synchronized (this.d) {
-            this.l = v17Var;
-        }
+    public static Set<String> b(MediaRoute2Info mediaRoute2Info) {
+        return mediaRoute2Info.getDeduplicationIds();
+    }
+
+    public static int c(MediaRoute2Info mediaRoute2Info) {
+        return mediaRoute2Info.getType();
+    }
+
+    public static void d(MediaRoute2Info.Builder builder, Set<String> set) {
+        builder.setDeduplicationIds(set);
+    }
+
+    public static void e(MediaRoute2Info.Builder builder, int i) {
+        builder.setType(i);
     }
 }

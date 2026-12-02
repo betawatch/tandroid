@@ -1,28 +1,72 @@
 // default package
 
-/* compiled from: r8-map-id-f62e236920763c998eb624a0ee24bec0d616b5d14d253ce5ce80e1d3a8d76c43 */
-/* loaded from: classes.dex */
-public final class sx5 extends afc {
-    public final Object b;
-    public boolean c;
+import android.view.View;
 
-    public sx5(Object obj) {
-        super((byte) 0);
-        this.b = obj;
+/* compiled from: r8-map-id-a1fbd2bd6d1f506293aad2a8b3024b9d8b92e90e827b38a0958e3a1a37fff2c9 */
+/* loaded from: classes2.dex */
+public final /* synthetic */ class sx5 implements View.OnClickListener {
+    public final /* synthetic */ byte a;
+    public final /* synthetic */ cy5 b;
+    public final /* synthetic */ Runnable c;
+
+    public /* synthetic */ sx5(cy5 cy5Var, Runnable runnable, byte b) {
+        this.a = b;
+        this.b = cy5Var;
+        this.c = runnable;
     }
 
-    @Override // java.util.Iterator
-    public final boolean hasNext() {
-        return !this.c;
-    }
-
-    @Override // java.util.Iterator
-    public final Object next() {
-        if (this.c) {
-            a95.m();
-            return null;
+    @Override // android.view.View.OnClickListener
+    public final void onClick(View view) {
+        byte b = this.a;
+        Runnable runnable = this.c;
+        cy5 cy5Var = this.b;
+        switch (b) {
+            case 0:
+                runnable.run();
+                if (cy5Var.O) {
+                    cy5Var.v();
+                    break;
+                }
+                break;
+            case 1:
+                cy5Var.v();
+                runnable.run();
+                break;
+            case 2:
+                if (runnable != null) {
+                    int i = -cy5Var.P;
+                    cy5Var.P = i;
+                    ol.B3(i, view, null);
+                    vx0.E.a();
+                    runnable.run();
+                    break;
+                }
+                break;
+            case 3:
+                runnable.run();
+                if (cy5Var.O) {
+                    cy5Var.v();
+                    break;
+                }
+                break;
+            case 4:
+                if (runnable != null) {
+                    runnable.run();
+                }
+                if (cy5Var.O) {
+                    cy5Var.v();
+                    break;
+                }
+                break;
+            default:
+                if (runnable != null) {
+                    runnable.run();
+                }
+                if (cy5Var.O) {
+                    cy5Var.v();
+                    break;
+                }
+                break;
         }
-        this.c = true;
-        return this.b;
     }
 }

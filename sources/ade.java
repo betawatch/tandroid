@@ -1,19 +1,81 @@
 // default package
 
-/* compiled from: r8-map-id-f62e236920763c998eb624a0ee24bec0d616b5d14d253ce5ce80e1d3a8d76c43 */
+/* compiled from: r8-map-id-a1fbd2bd6d1f506293aad2a8b3024b9d8b92e90e827b38a0958e3a1a37fff2c9 */
 /* loaded from: classes.dex */
-public final class ade implements hv7 {
-    public static final ade a = new ade();
+public final class ade extends vye {
+    private static final ade zzi;
+    private static volatile l7f zzj;
+    private int zzc;
+    private int zzd;
+    private long zze;
+    private long zzf;
+    private long zzg;
+    private long zzh;
 
     static {
-        psb.z(psb.r(vud.class, psb.v(psb.r(vud.class, psb.v(psb.r(vud.class, psb.v(psb.r(vud.class, new ntd(1)), 2)), 3)), 4)));
+        ade adeVar = new ade();
+        zzi = adeVar;
+        vye.g(ade.class, adeVar);
     }
 
-    @Override // t44
-    public final /* synthetic */ void a(Object obj, Object obj2) {
-        if (obj != null) {
-            throw new ClassCastException();
+    public static zce j() {
+        return (zce) ((rye) zzi.d(5));
+    }
+
+    /* JADX WARN: Type inference failed for: r2v12, types: [java.lang.Object, l7f] */
+    @Override // vye
+    public final Object d(int i) {
+        l7f l7fVar;
+        switch (ude.a[i - 1]) {
+            case 1:
+                return new ade();
+            case 2:
+                return new zce(zzi);
+            case 3:
+                return new a8f(zzi, "\u0001\u0005\u0000\u0001\u0001\u0005\u0005\u0000\u0000\u0000\u0001ဌ\u0000\u0002ဂ\u0001\u0003ဂ\u0002\u0004ဂ\u0004\u0005ဂ\u0003", new Object[]{"zzc", "zzd", kee.g, "zze", "zzf", "zzh", "zzg"});
+            case 4:
+                return zzi;
+            case 5:
+                l7f l7fVar2 = zzj;
+                if (l7fVar2 != null) {
+                    return l7fVar2;
+                }
+                synchronized (ade.class) {
+                    l7f l7fVar3 = zzj;
+                    l7fVar = l7fVar3;
+                    if (l7fVar3 == null) {
+                        ?? qyeVar = new qye();
+                        zzj = qyeVar;
+                        l7fVar = qyeVar;
+                    }
+                }
+                return l7fVar;
+            case 6:
+                return (byte) 1;
+            default:
+                h7d.b();
+            case 7:
+                return null;
         }
-        throw null;
+    }
+
+    public final void k(long j) {
+        this.zzc |= 2;
+        this.zze = j;
+    }
+
+    public final void l(long j) {
+        this.zzc |= 4;
+        this.zzf = j;
+    }
+
+    public final void m(long j) {
+        this.zzc |= 8;
+        this.zzg = j;
+    }
+
+    public final void n(long j) {
+        this.zzc |= 16;
+        this.zzh = j;
     }
 }

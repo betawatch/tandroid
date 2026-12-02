@@ -1,66 +1,52 @@
 // default package
 
-import android.content.Context;
-import android.graphics.Rect;
 import android.view.View;
-import android.widget.ScrollView;
-import org.telegram.tgnet.TLObject;
 
-/* compiled from: r8-map-id-f62e236920763c998eb624a0ee24bec0d616b5d14d253ce5ce80e1d3a8d76c43 */
+/* compiled from: r8-map-id-a1fbd2bd6d1f506293aad2a8b3024b9d8b92e90e827b38a0958e3a1a37fff2c9 */
 /* loaded from: classes2.dex */
-public final class yj3 extends ScrollView {
-    public final /* synthetic */ byte a;
+public final class yj3 extends eo {
+    public final /* synthetic */ byte b;
+    public final /* synthetic */ rl3 c;
 
     /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
-    public /* synthetic */ yj3(Context context, byte b) {
-        super(context);
-        this.a = b;
-    }
-
-    @Override // android.widget.ScrollView, android.widget.FrameLayout, android.view.View
-    public final void onMeasure(int i, int i2) {
-        switch (this.a) {
-            case 0:
-                super.onMeasure(i, View.MeasureSpec.makeMeasureSpec((int) Math.min(View.MeasureSpec.getSize(i2), Math.min(gl.q.y * 0.35f, gl.M(400.0f))), View.MeasureSpec.getMode(i2)));
-                break;
+    public yj3(rl3 rl3Var, byte b) {
+        super("animationValue", (byte) 0);
+        this.b = b;
+        switch (b) {
             case 1:
-                super.onMeasure(i, View.MeasureSpec.makeMeasureSpec(Math.min(View.MeasureSpec.getSize(i2), gl.M(320.0f)), TLObject.FLAG_31));
+                this.c = rl3Var;
+                super("viewPagerTranslation", (byte) 0);
                 break;
-            case 2:
-                super.onMeasure(i, View.MeasureSpec.makeMeasureSpec(Math.min(View.MeasureSpec.getSize(i2), gl.M(360.0f)), TLObject.FLAG_31));
-                break;
-            case 3:
-                super.onMeasure(i, View.MeasureSpec.makeMeasureSpec(Math.min(gl.M(260.0f), View.MeasureSpec.getSize(i2)), View.MeasureSpec.getMode(i2)));
-                break;
-            case 4:
             default:
-                super.onMeasure(i, i2);
-                break;
-            case 5:
-                super.onMeasure(i, View.MeasureSpec.makeMeasureSpec(Math.min(gl.M(260.0f), View.MeasureSpec.getSize(i2)), View.MeasureSpec.getMode(i2)));
+                this.c = rl3Var;
                 break;
         }
     }
 
-    @Override // android.widget.ScrollView, android.view.ViewGroup
-    public final boolean onRequestFocusInDescendants(int i, Rect rect) {
-        switch (this.a) {
-            case 4:
-                return false;
+    @Override // eo
+    public final void b(Object obj, float f) {
+        switch (this.b) {
+            case 0:
+                ((rl3) obj).W4(f);
+                break;
             default:
-                return super.onRequestFocusInDescendants(i, rect);
+                rl3 rl3Var = this.c;
+                rl3Var.J0 = f;
+                ((View) obj).setTranslationY(rl3Var.K0 + f);
+                rl3Var.b3();
+                break;
         }
     }
 
-    @Override // android.widget.ScrollView, android.view.ViewGroup, android.view.ViewParent
-    public final boolean requestChildRectangleOnScreen(View view, Rect rect, boolean z) {
-        switch (this.a) {
-            case 4:
-                rect.offset(view.getLeft() - view.getScrollX(), view.getTop() - view.getScrollY());
-                rect.top = gl.M(20.0f) + rect.top;
-                rect.bottom = gl.M(50.0f) + rect.bottom;
-                break;
+    @Override // android.util.Property
+    public final Object get(Object obj) {
+        byte b = this.b;
+        rl3 rl3Var = this.c;
+        switch (b) {
+            case 0:
+                return Float.valueOf(rl3Var.O);
+            default:
+                return Float.valueOf(rl3Var.J0);
         }
-        return super.requestChildRectangleOnScreen(view, rect, z);
     }
 }

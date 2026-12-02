@@ -1,49 +1,43 @@
 // default package
 
-/* compiled from: r8-map-id-f62e236920763c998eb624a0ee24bec0d616b5d14d253ce5ce80e1d3a8d76c43 */
-/* loaded from: classes.dex */
-public final class aib implements vf3 {
-    @Override // vf3
-    public final void a(vpb vpbVar, vpb vpbVar2, int i) {
-        zhb zhbVar = new zhb();
-        em6 em6Var = (em6) vpbVar.f;
-        while (em6Var != null && em6Var != vpbVar2) {
-            em6 em6Var2 = (em6) em6Var.f;
-            zhbVar.b(em6Var);
-            em6Var = em6Var2;
+import android.animation.Animator;
+import android.animation.AnimatorListenerAdapter;
+
+/* compiled from: r8-map-id-a1fbd2bd6d1f506293aad2a8b3024b9d8b92e90e827b38a0958e3a1a37fff2c9 */
+/* loaded from: classes3.dex */
+public final class aib extends AnimatorListenerAdapter {
+    public final /* synthetic */ byte a;
+    public final /* synthetic */ qhb b;
+
+    public /* synthetic */ aib(qhb qhbVar, byte b) {
+        this.a = b;
+        this.b = qhbVar;
+    }
+
+    @Override // android.animation.AnimatorListenerAdapter, android.animation.Animator.AnimatorListener
+    public final void onAnimationEnd(Animator animator) {
+        byte b = this.a;
+        qhb qhbVar = this.b;
+        switch (b) {
+            case 0:
+                super.onAnimationEnd(animator);
+                hib hibVar = qhbVar.b;
+                ck9 ck9Var = hibVar.u1;
+                if (ck9Var != null) {
+                    ck9Var.b();
+                    hibVar.w.removeView(hibVar.u1);
+                }
+                hibVar.u1 = null;
+                hibVar.U();
+                break;
+            default:
+                super.onAnimationEnd(animator);
+                ck9 ck9Var2 = qhbVar.b.u1;
+                if (ck9Var2 != null) {
+                    ck9Var2.a(true);
+                    break;
+                }
+                break;
         }
-        zhbVar.g();
-        em6 em6Var3 = (em6) vpbVar.f;
-        zhbVar.f = em6Var3;
-        if (em6Var3 != null) {
-            em6Var3.e = zhbVar;
-        }
-        zhbVar.e = vpbVar;
-        vpbVar.f = zhbVar;
-        em6 em6Var4 = (em6) vpbVar.b;
-        zhbVar.b = em6Var4;
-        if (((em6) zhbVar.f) == null) {
-            em6Var4.d = zhbVar;
-        }
-    }
-
-    @Override // vf3
-    public final char b() {
-        return '~';
-    }
-
-    @Override // vf3
-    public final int c() {
-        return 2;
-    }
-
-    @Override // vf3
-    public final int d(uf3 uf3Var, uf3 uf3Var2) {
-        return (uf3Var.g < 2 || uf3Var2.g < 2) ? 0 : 2;
-    }
-
-    @Override // vf3
-    public final char e() {
-        return '~';
     }
 }

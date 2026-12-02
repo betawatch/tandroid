@@ -1,24 +1,32 @@
 // default package
 
-import android.os.Parcel;
-import android.os.Parcelable;
+import android.content.Context;
 
-/* compiled from: r8-map-id-f62e236920763c998eb624a0ee24bec0d616b5d14d253ce5ce80e1d3a8d76c43 */
-/* loaded from: classes.dex */
-public final class wj2 extends c4 {
-    public static final Parcelable.Creator<wj2> CREATOR = new s31((byte) 8);
-    public final boolean a;
+/* compiled from: r8-map-id-a1fbd2bd6d1f506293aad2a8b3024b9d8b92e90e827b38a0958e3a1a37fff2c9 */
+/* loaded from: classes2.dex */
+public abstract class wj2 extends goc {
+    public vj2 x0;
 
-    public wj2(boolean z) {
-        this.a = z;
+    public wj2(Context context) {
+        super(context);
+        b(new uj2((oy8) this, (byte) 0));
     }
 
-    @Override // android.os.Parcelable
-    public final void writeToParcel(Parcel parcel, int i) {
-        parcel.getClass();
-        int r = y3f.r(parcel, 20293);
-        y3f.q(parcel, 1, 4);
-        parcel.writeInt(this.a ? 1 : 0);
-        y3f.s(parcel, r);
+    public void setAdapter(vj2 vj2Var) {
+        this.x0 = vj2Var;
+        super.setAdapter((tz7) vj2Var);
+        if (vj2Var != null) {
+            x(vj2Var.j(), false);
+        }
+    }
+
+    @Override // goc
+    @Deprecated
+    public void setAdapter(tz7 tz7Var) {
+        if (tz7Var instanceof vj2) {
+            setAdapter((vj2) tz7Var);
+        } else {
+            zf8.d();
+        }
     }
 }

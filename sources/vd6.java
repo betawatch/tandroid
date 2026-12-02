@@ -1,24 +1,54 @@
 // default package
 
-import java.io.IOException;
-
-/* compiled from: r8-map-id-f62e236920763c998eb624a0ee24bec0d616b5d14d253ce5ce80e1d3a8d76c43 */
+/* compiled from: r8-map-id-a1fbd2bd6d1f506293aad2a8b3024b9d8b92e90e827b38a0958e3a1a37fff2c9 */
 /* loaded from: classes.dex */
-public final class vd6 extends IOException {
-    /* JADX WARN: Illegal instructions before constructor call */
-    /*
-        Code decompiled incorrectly, please refer to instructions dump.
-    */
-    public vd6(Throwable th) {
-        super(r0.toString(), th);
-        String str;
-        StringBuilder sb = new StringBuilder("Unexpected ");
-        sb.append(th.getClass().getSimpleName());
-        if (th.getMessage() != null) {
-            str = ": " + th.getMessage();
-        } else {
-            str = "";
+public final /* synthetic */ class vd6 implements Runnable {
+    public final /* synthetic */ byte a;
+    public final /* synthetic */ xd6 b;
+
+    public /* synthetic */ vd6(xd6 xd6Var, byte b) {
+        this.a = b;
+        this.b = xd6Var;
+    }
+
+    @Override // java.lang.Runnable
+    public final void run() {
+        byte b = this.a;
+        xd6 xd6Var = this.b;
+        switch (b) {
+            case 0:
+                xd6Var.u();
+                es7.f(xd6Var.e).k(es7.F2, Long.valueOf(xd6Var.s.id));
+                xd6Var.E(true);
+                break;
+            case 1:
+                xd6Var.A();
+                break;
+            case 2:
+                xd6Var.B();
+                break;
+            case 3:
+                es7.f(xd6Var.e).k(es7.F2, Long.valueOf(xd6Var.j()));
+                break;
+            case 4:
+            case 7:
+                xd6Var.G();
+                break;
+            case 5:
+                xd6Var.B();
+                break;
+            case 6:
+                if (!xd6Var.w) {
+                    xd6Var.x();
+                    break;
+                }
+                break;
+            case 8:
+                xd6Var.A();
+                break;
+            default:
+                xd6Var.f();
+                break;
         }
-        sb.append(str);
     }
 }

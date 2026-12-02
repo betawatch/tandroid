@@ -1,18 +1,78 @@
 // default package
 
-import android.content.Context;
-import android.content.res.TypedArray;
-import android.util.AttributeSet;
+import android.app.Activity;
+import android.graphics.Canvas;
+import android.graphics.Paint;
+import android.graphics.RectF;
+import android.graphics.drawable.Drawable;
+import android.text.TextUtils;
 import android.view.View;
+import org.telegram.tgnet.TLObject;
 
-/* compiled from: r8-map-id-f62e236920763c998eb624a0ee24bec0d616b5d14d253ce5ce80e1d3a8d76c43 */
-/* loaded from: classes.dex */
-public abstract class lmc {
-    public static View.AccessibilityDelegate a(View view) {
-        return view.getAccessibilityDelegate();
+/* compiled from: r8-map-id-a1fbd2bd6d1f506293aad2a8b3024b9d8b92e90e827b38a0958e3a1a37fff2c9 */
+/* loaded from: classes3.dex */
+public final class lmc extends View {
+    public final Paint a;
+    public final tn b;
+    public boolean c;
+
+    public lmc(Activity activity) {
+        super(activity);
+        Paint paint = new Paint(1);
+        this.a = paint;
+        this.c = true;
+        paint.setColor(TLObject.FLAG_31);
+        tn tnVar = new tn(false, true, true);
+        this.b = tnVar;
+        tnVar.n(0.2f, 200L, j63.h);
+        tnVar.w(ol.M(13.0f));
+        tnVar.u(-1);
+        tnVar.x(ol.o());
+        tnVar.setCallback(this);
+        tnVar.b = 1;
+        StringBuilder sb = new StringBuilder(8);
+        sb.append("00:00:00");
+        if (TextUtils.equals(sb, tnVar.i)) {
+            return;
+        }
+        tnVar.a();
+        tnVar.t(sb, false, true);
     }
 
-    public static void b(View view, Context context, int[] iArr, AttributeSet attributeSet, TypedArray typedArray, int i, int i2) {
-        view.saveAttributeDataForStyleable(context, iArr, attributeSet, typedArray, i, i2);
+    public final void a(boolean z) {
+        if (this.c || !z) {
+            this.c = false;
+            animate().cancel();
+            if (z) {
+                op8.t(animate().translationY(ol.M(6.0f)).alpha(0.0f).scaleX(0.8f).scaleY(0.8f), j63.h, 220L);
+                return;
+            }
+            setTranslationY(ol.M(6.0f));
+            setScaleX(0.8f);
+            setScaleY(0.8f);
+            setAlpha(0.0f);
+        }
+    }
+
+    @Override // android.view.View
+    public final void onDraw(Canvas canvas) {
+        super.onDraw(canvas);
+        tn tnVar = this.b;
+        float c = tnVar.c();
+        RectF rectF = ol.P;
+        rectF.set(((getWidth() - c) / 2.0f) - ol.M(6.0f), ol.M(2.0f), ((getWidth() + c) / 2.0f) + ol.M(6.0f), ol.M(23.0f));
+        canvas.drawRoundRect(rectF, ol.M(5.0f), ol.M(5.0f), this.a);
+        tnVar.setBounds((int) rectF.left, ((int) rectF.top) - ol.M(1.0f), (int) rectF.right, (int) rectF.bottom);
+        tnVar.draw(canvas);
+    }
+
+    @Override // android.view.View
+    public final void onMeasure(int i, int i2) {
+        super.onMeasure(View.MeasureSpec.makeMeasureSpec(View.MeasureSpec.getSize(i), TLObject.FLAG_30), View.MeasureSpec.makeMeasureSpec(ol.M(25.0f), TLObject.FLAG_30));
+    }
+
+    @Override // android.view.View
+    public final boolean verifyDrawable(Drawable drawable) {
+        return this.b == drawable || super.verifyDrawable(drawable);
     }
 }

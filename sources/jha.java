@@ -1,27 +1,24 @@
 // default package
 
-import android.app.Activity;
-import android.content.Context;
-import org.telegram.messenger.a;
-import org.telegram.ui.ActionBar.e;
-import org.telegram.ui.LaunchActivity;
+import org.telegram.tgnet.TLObject;
 
-/* compiled from: r8-map-id-f62e236920763c998eb624a0ee24bec0d616b5d14d253ce5ce80e1d3a8d76c43 */
-/* loaded from: classes3.dex */
-public final class jha extends e {
-    @Override // org.telegram.ui.ActionBar.e
-    public final Context getContext() {
-        return gl.X(LaunchActivity.H1);
+/* compiled from: r8-map-id-a1fbd2bd6d1f506293aad2a8b3024b9d8b92e90e827b38a0958e3a1a37fff2c9 */
+/* loaded from: classes.dex */
+public final class jha extends xy2 {
+    public /* synthetic */ Object a;
+    public final /* synthetic */ kha b;
+    public int c;
+
+    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
+    public jha(kha khaVar, xy2 xy2Var) {
+        super(xy2Var);
+        this.b = khaVar;
     }
 
-    @Override // org.telegram.ui.ActionBar.e
-    public final int getCurrentAccount() {
-        return this.currentAccount;
-    }
-
-    @Override // org.telegram.ui.ActionBar.e
-    public final Activity getParentActivity() {
-        Activity X = gl.X(a.b);
-        return X == null ? LaunchActivity.H1 : X;
+    @Override // ng0
+    public final Object invokeSuspend(Object obj) {
+        this.a = obj;
+        this.c |= TLObject.FLAG_31;
+        return this.b.c(null, this);
     }
 }

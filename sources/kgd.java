@@ -1,26 +1,40 @@
 // default package
 
-import android.content.Intent;
 import android.os.Bundle;
-import com.google.android.gms.tasks.Continuation;
-import com.google.android.gms.tasks.Task;
+import android.util.Log;
+import com.google.android.gms.tasks.OnFailureListener;
+import com.google.android.gms.tasks.OnSuccessListener;
 
-/* compiled from: r8-map-id-f62e236920763c998eb624a0ee24bec0d616b5d14d253ce5ce80e1d3a8d76c43 */
+/* compiled from: r8-map-id-a1fbd2bd6d1f506293aad2a8b3024b9d8b92e90e827b38a0958e3a1a37fff2c9 */
 /* loaded from: classes.dex */
-public final /* synthetic */ class kgd implements Continuation, d8c, hpf {
-    public static final /* synthetic */ kgd a = new kgd();
+public final /* synthetic */ class kgd implements js2, OnSuccessListener, OnFailureListener {
+    public final /* synthetic */ byte a;
 
-    @Override // d8c
-    public final Object apply(Object obj) {
-        return ((dze) obj).a();
+    public /* synthetic */ kgd(ie1 ie1Var) {
+        this.a = (byte) 3;
     }
 
-    @Override // com.google.android.gms.tasks.Continuation
-    public final /* synthetic */ Object then(Task task) {
-        Intent intent = (Intent) ((Bundle) task.getResult()).getParcelable("notification_data");
-        if (intent != null) {
-            return new yk2(intent);
+    @Override // js2
+    public final Object X(rn2 rn2Var) {
+        switch (this.a) {
+            case 0:
+                return new xk7((byte) 0);
+            default:
+                return new if9(rn2Var.H(hf9.class));
         }
-        return null;
+    }
+
+    @Override // com.google.android.gms.tasks.OnFailureListener
+    public final void onFailure(Exception exc) {
+        Log.e("OptionalModuleUtils", "Failed to request modules install request", exc);
+    }
+
+    @Override // com.google.android.gms.tasks.OnSuccessListener
+    public final void onSuccess(Object obj) {
+        taf.a("com.google.android.gms.cast.MAP_CAST_STATUS_CODES_TO_CAST_REASON_CODES", (Bundle) obj);
+    }
+
+    public /* synthetic */ kgd(byte b) {
+        this.a = b;
     }
 }

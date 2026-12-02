@@ -1,25 +1,14 @@
 // default package
 
-import android.os.Parcel;
-import com.google.android.gms.common.api.Status;
+import android.os.IBinder;
 
-/* compiled from: r8-map-id-f62e236920763c998eb624a0ee24bec0d616b5d14d253ce5ce80e1d3a8d76c43 */
+/* compiled from: r8-map-id-a1fbd2bd6d1f506293aad2a8b3024b9d8b92e90e827b38a0958e3a1a37fff2c9 */
 /* loaded from: classes.dex */
-public abstract class go5 extends n9d {
-    public go5() {
-        super("com.google.android.gms.common.api.internal.IStatusCallback", (byte) 1);
-    }
+public final class go5 implements io5 {
+    public IBinder a;
 
-    public abstract void T(Status status);
-
-    @Override // n9d
-    public final boolean b(int i, Parcel parcel, Parcel parcel2) {
-        if (i != 1) {
-            return false;
-        }
-        Status status = (Status) ocd.a(parcel, Status.CREATOR);
-        ocd.d(parcel);
-        T(status);
-        return true;
+    @Override // android.os.IInterface
+    public final IBinder asBinder() {
+        return this.a;
     }
 }

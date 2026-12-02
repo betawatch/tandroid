@@ -1,37 +1,44 @@
 // default package
 
-import java.util.Arrays;
+import android.animation.TypeEvaluator;
 
-/* compiled from: r8-map-id-f62e236920763c998eb624a0ee24bec0d616b5d14d253ce5ce80e1d3a8d76c43 */
+/* compiled from: r8-map-id-a1fbd2bd6d1f506293aad2a8b3024b9d8b92e90e827b38a0958e3a1a37fff2c9 */
 /* loaded from: classes.dex */
-public final class go {
-    public final int a;
-    public final yn b;
-    public final vn c;
-    public final String d;
+public final class go implements TypeEvaluator {
+    public q68[] a;
 
-    public go(yn ynVar, vn vnVar, String str) {
-        this.b = ynVar;
-        this.c = vnVar;
-        this.d = str;
-        this.a = Arrays.hashCode(new Object[]{ynVar, vnVar, str});
-    }
-
-    public final boolean equals(Object obj) {
-        if (obj == null) {
-            return false;
+    @Override // android.animation.TypeEvaluator
+    public final Object evaluate(float f, Object obj, Object obj2) {
+        q68[] q68VarArr = (q68[]) obj;
+        q68[] q68VarArr2 = (q68[]) obj2;
+        if (!e2f.a(q68VarArr, q68VarArr2)) {
+            of6.i("Can't interpolate between two incompatible pathData");
+            return null;
         }
-        if (obj == this) {
-            return true;
+        if (!e2f.a(this.a, q68VarArr)) {
+            this.a = e2f.e(q68VarArr);
         }
-        if (!(obj instanceof go)) {
-            return false;
+        int i = 0;
+        while (true) {
+            int length = q68VarArr.length;
+            q68[] q68VarArr3 = this.a;
+            if (i >= length) {
+                return q68VarArr3;
+            }
+            q68 q68Var = q68VarArr3[i];
+            q68 q68Var2 = q68VarArr[i];
+            q68 q68Var3 = q68VarArr2[i];
+            q68Var.getClass();
+            q68Var.a = q68Var2.a;
+            int i2 = 0;
+            while (true) {
+                float[] fArr = q68Var2.b;
+                if (i2 < fArr.length) {
+                    q68Var.b[i2] = (q68Var3.b[i2] * f) + ((1.0f - f) * fArr[i2]);
+                    i2++;
+                }
+            }
+            i++;
         }
-        go goVar = (go) obj;
-        return s0f.a(this.b, goVar.b) && s0f.a(this.c, goVar.c) && s0f.a(this.d, goVar.d);
-    }
-
-    public final int hashCode() {
-        return this.a;
     }
 }

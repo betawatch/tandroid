@@ -1,213 +1,306 @@
 // default package
 
+import android.graphics.Bitmap;
 import android.graphics.Canvas;
+import android.graphics.ColorFilter;
 import android.graphics.Paint;
+import android.graphics.Rect;
+import android.graphics.drawable.GradientDrawable;
+import android.view.ViewGroup;
 import java.util.ArrayList;
+import org.telegram.messenger.Utilities;
 
-/* compiled from: r8-map-id-f62e236920763c998eb624a0ee24bec0d616b5d14d253ce5ce80e1d3a8d76c43 */
+/* compiled from: r8-map-id-a1fbd2bd6d1f506293aad2a8b3024b9d8b92e90e827b38a0958e3a1a37fff2c9 */
 /* loaded from: classes2.dex */
-public final class ve0 extends zf0 {
-    @Override // zf0
-    public float getMinDistance() {
-        return 0.1f;
+public final class ve0 extends GradientDrawable {
+    public final int[] a;
+    public final bt b;
+    public final bt c;
+    public final bt d;
+    public final ArrayList e;
+    public final Paint f;
+    public boolean g;
+
+    public ve0(GradientDrawable.Orientation orientation, int[] iArr) {
+        super(orientation, iArr);
+        this.b = new bt(0);
+        this.c = new bt(0);
+        this.d = new bt(0);
+        this.e = new ArrayList();
+        Paint paint = new Paint(1);
+        this.f = paint;
+        this.g = false;
+        setDither(true);
+        this.a = iArr;
+        paint.setDither(true);
     }
 
-    /* JADX WARN: Removed duplicated region for block: B:16:0x0091  */
-    /* JADX WARN: Removed duplicated region for block: B:57:0x01ae A[SYNTHETIC] */
-    @Override // zf0
-    /*
-        Code decompiled incorrectly, please refer to instructions dump.
-    */
-    public final void k(Canvas canvas) {
-        float f;
-        float f2;
-        int i;
-        ArrayList arrayList;
-        float f3;
-        int i2;
-        float f4;
-        float f5;
-        float f6;
-        int i3;
-        Canvas canvas2 = canvas;
-        cl1 cl1Var = this.i0;
-        if (cl1Var == null) {
+    public static GradientDrawable.Orientation c(int i) {
+        return i != 0 ? i != 90 ? i != 135 ? i != 180 ? i != 225 ? i != 270 ? i != 315 ? GradientDrawable.Orientation.BL_TR : GradientDrawable.Orientation.BR_TL : GradientDrawable.Orientation.RIGHT_LEFT : GradientDrawable.Orientation.TR_BL : GradientDrawable.Orientation.TOP_BOTTOM : GradientDrawable.Orientation.TL_BR : GradientDrawable.Orientation.LEFT_RIGHT : GradientDrawable.Orientation.BOTTOM_TOP;
+    }
+
+    public static Rect d(GradientDrawable.Orientation orientation, int i, int i2) {
+        Rect rect = new Rect();
+        switch (te0.a[orientation.ordinal()]) {
+            case 1:
+                int i3 = i / 2;
+                rect.left = i3;
+                rect.top = 0;
+                rect.right = i3;
+                rect.bottom = i2;
+                break;
+            case 2:
+                rect.left = i;
+                rect.top = 0;
+                rect.right = 0;
+                rect.bottom = i2;
+                break;
+            case 3:
+                rect.left = i;
+                int i4 = i2 / 2;
+                rect.top = i4;
+                rect.right = 0;
+                rect.bottom = i4;
+                break;
+            case 4:
+                rect.left = i;
+                rect.top = i2;
+                rect.right = 0;
+                rect.bottom = 0;
+                break;
+            case 5:
+                int i5 = i / 2;
+                rect.left = i5;
+                rect.top = i2;
+                rect.right = i5;
+                rect.bottom = 0;
+                break;
+            case 6:
+                rect.left = 0;
+                rect.top = i2;
+                rect.right = i;
+                rect.bottom = 0;
+                break;
+            case 7:
+                rect.left = 0;
+                int i6 = i2 / 2;
+                rect.top = i6;
+                rect.right = i;
+                rect.bottom = i6;
+                break;
+            default:
+                rect.left = 0;
+                rect.top = 0;
+                rect.right = i;
+                rect.bottom = i2;
+                break;
+        }
+        return rect;
+    }
+
+    public final void a() {
+        if (this.g) {
             return;
         }
-        float f7 = this.G0;
-        il1 il1Var = this.h0;
-        float f8 = il1Var.l;
-        float f9 = il1Var.k;
-        float f10 = f7 / (f8 - f9);
-        float f11 = (f9 * f10) - zf0.l1;
-        int i4 = 1;
-        int i5 = this.G - 1;
-        int i6 = 0;
-        int i7 = i5 < 0 ? 0 : i5;
-        int i8 = this.H + 1;
-        if (i8 > ((bl1) cl1Var.d.get(0)).a.length - 1) {
-            i8 = ((bl1) this.i0.d.get(0)).a.length - 1;
+        for (int size = this.e.size() - 1; size >= 0; size--) {
+            uq3 uq3Var = Utilities.e;
+            Runnable[] runnableArr = (Runnable[]) this.e.remove(size);
+            uq3Var.getClass();
+            for (Runnable runnable : runnableArr) {
+                uq3Var.a(runnable);
+            }
         }
-        int i9 = i8;
-        canvas2.save();
-        float f12 = 0.0f;
-        canvas2.clipRect(this.E0, 0.0f, this.F0, getMeasuredHeight() - this.s);
-        canvas2.save();
-        byte b = this.z0;
-        float f13 = 2.0f;
-        int i10 = 2;
-        float f14 = 1.0f;
-        if (b == 2) {
-            this.g0 = true;
-            this.w0 = 0.0f;
-            e8c e8cVar = this.A0;
-            float f15 = e8cVar.f;
-            f2 = 1.0f - f15;
-            canvas2.scale((f15 * 2.0f) + 1.0f, 1.0f, e8cVar.d, e8cVar.e);
-        } else if (b == 1) {
-            e8c e8cVar2 = this.A0;
-            f2 = e8cVar2.f;
-            canvas2.scale(f2, 1.0f, e8cVar2.d, e8cVar2.e);
-        } else {
-            f = 1.0f;
-            i = 0;
-            while (true) {
-                arrayList = this.d;
-                if (i < arrayList.size()) {
-                    canvas.restore();
-                    canvas.restore();
-                    return;
+        for (int i = this.b.c - 1; i >= 0; i--) {
+            Bitmap bitmap = (Bitmap) this.b.g(i);
+            if (bitmap != null) {
+                bitmap.recycle();
+            }
+        }
+        this.c.clear();
+        this.d.clear();
+        this.g = true;
+    }
+
+    public final ue0 b(Canvas canvas, final ViewGroup viewGroup) {
+        if (this.g) {
+            super.draw(canvas);
+            return null;
+        }
+        Rect bounds = getBounds();
+        int width = (int) (bounds.width() * 0.5f);
+        int height = (int) (bounds.height() * 0.5f);
+        bt btVar = this.b;
+        int i = btVar.c;
+        int i2 = 0;
+        while (true) {
+            bt btVar2 = this.d;
+            if (i2 >= i) {
+                ue0 ue0Var = (ue0) btVar2.remove(viewGroup);
+                if (ue0Var != null) {
+                    ue0Var.dispose();
                 }
-                we0 we0Var = (we0) arrayList.get(i);
-                boolean z = we0Var.n;
-                float[] fArr = we0Var.k;
-                float f16 = f14;
-                Paint paint = we0Var.r;
-                int i11 = i4;
-                Paint paint2 = we0Var.c;
-                if (z || we0Var.o != f12) {
-                    float[] fArr2 = this.i0.b;
-                    f3 = f13;
-                    float f17 = fArr2.length < i10 ? f16 : fArr2[i11] * f10;
-                    long[] jArr = we0Var.a.a;
-                    float f18 = we0Var.o;
-                    i2 = i;
-                    int i12 = i6;
-                    float f19 = f12;
-                    float f20 = f19;
-                    int i13 = i12;
-                    int i14 = i7;
-                    while (i14 <= i9) {
-                        float f21 = f19;
-                        float f22 = ((this.i0.b[i14] * f10) + (f17 / f3)) - f11;
-                        float f23 = f10;
-                        float f24 = f11;
-                        float measuredHeight = (getMeasuredHeight() - this.s) - (((jArr[i14] / this.w) * f18) * ((getMeasuredHeight() - this.s) - zf0.o1));
-                        if (i14 == this.t0 && this.v0) {
-                            f20 = measuredHeight;
-                            i12 = i11;
-                            f19 = f22;
-                        } else {
-                            fArr[i13] = f22;
-                            fArr[i13 + 1] = measuredHeight;
-                            int i15 = i13 + 3;
-                            fArr[i13 + 2] = f22;
-                            i13 += 4;
-                            fArr[i15] = getMeasuredHeight() - this.s;
-                            f19 = f21;
-                        }
-                        i14++;
-                        f10 = f23;
-                        f11 = f24;
+                gv5 gv5Var = new gv5(width, height);
+                btVar.put(gv5Var, null);
+                this.c.put(gv5Var, Boolean.TRUE);
+                final re0 g = g(new gv5[]{gv5Var}, new se0(this, viewGroup), 0L);
+                ue0 ue0Var2 = (ue0) btVar2.put(viewGroup, new ue0() { // from class: pe0
+                    @Override // ue0
+                    public final void dispose() {
+                        ve0.this.d.remove(viewGroup);
+                        g.dispose();
                     }
-                    float f25 = f19;
-                    f4 = f10;
-                    f5 = f11;
-                    Paint paint3 = (i12 != 0 || this.g0) ? paint : paint2;
-                    paint3.setStrokeWidth(f17);
-                    if (i12 != 0) {
-                        paint.setColor(yn2.f(f16 - this.w0, we0Var.m, we0Var.s));
-                    }
-                    if (this.g0) {
-                        f6 = 0.0f;
-                        paint.setColor(yn2.f(0.0f, we0Var.m, we0Var.s));
-                    } else {
-                        f6 = 0.0f;
-                    }
-                    int i16 = (int) (255.0f * f);
-                    paint3.setAlpha(i16);
-                    i3 = 0;
-                    canvas2.drawLines(fArr, 0, i13, paint3);
-                    if (i12 != 0) {
-                        paint2.setStrokeWidth(f17);
-                        paint2.setAlpha(i16);
-                        canvas2.drawLine(f25, f20, f25, getMeasuredHeight() - this.s, paint2);
-                        paint2.setAlpha(or7.d4);
-                    }
+                });
+                super.draw(canvas);
+                return ue0Var2;
+            }
+            gv5 gv5Var2 = (gv5) btVar.f(i2);
+            if (gv5Var2.a == width && gv5Var2.b == height) {
+                Bitmap bitmap = (Bitmap) btVar.i(i2);
+                if (bitmap != null) {
+                    canvas.drawBitmap(bitmap, (Rect) null, bounds, this.f);
                 } else {
-                    i2 = i;
-                    f4 = f10;
-                    f5 = f11;
-                    i3 = i6;
-                    f6 = f12;
-                    f3 = f13;
+                    super.draw(canvas);
                 }
-                i = i2 + 1;
-                canvas2 = canvas;
-                i6 = i3;
-                f12 = f6;
-                f14 = f16;
-                i4 = i11;
-                f13 = f3;
-                f10 = f4;
-                f11 = f5;
-                i10 = 2;
+                return (ue0) btVar2.get(viewGroup);
             }
-        }
-        f = f2;
-        i = 0;
-        while (true) {
-            arrayList = this.d;
-            if (i < arrayList.size()) {
-            }
-            i = i2 + 1;
-            canvas2 = canvas;
-            i6 = i3;
-            f12 = f6;
-            f14 = f16;
-            i4 = i11;
-            f13 = f3;
-            f10 = f4;
-            f11 = f5;
-            i10 = 2;
+            i2++;
         }
     }
 
-    @Override // zf0, android.view.View
-    public final void onDraw(Canvas canvas) {
-        F();
-        k(canvas);
-        i(canvas);
-        ArrayList arrayList = this.b;
-        this.n0 = arrayList.size();
-        int i = 0;
-        while (true) {
-            this.o0 = i;
-            int i2 = this.o0;
-            if (i2 >= this.n0) {
-                j(canvas);
-                m(canvas);
-                super.onDraw(canvas);
-                return;
+    @Override // android.graphics.drawable.GradientDrawable, android.graphics.drawable.Drawable
+    public final void draw(Canvas canvas) {
+        Bitmap bitmap;
+        Boolean bool;
+        if (this.g) {
+            super.draw(canvas);
+            return;
+        }
+        Rect bounds = getBounds();
+        int width = bounds.width();
+        int height = bounds.height();
+        bt btVar = this.b;
+        int i = btVar.c;
+        float f = Float.MAX_VALUE;
+        Bitmap bitmap2 = null;
+        for (int i2 = 0; i2 < i; i2++) {
+            gv5 gv5Var = (gv5) btVar.f(i2);
+            float f2 = f;
+            float sqrt = (float) Math.sqrt(Math.pow(height - gv5Var.b, 2.0d) + Math.pow(width - gv5Var.a, 2.0d));
+            if (sqrt >= f2 || (bitmap = (Bitmap) btVar.i(i2)) == null || ((bool = (Boolean) this.c.get(gv5Var)) != null && bool.booleanValue())) {
+                f = f2;
             } else {
-                l(canvas, (fl1) arrayList.get(i2));
-                p(canvas, (fl1) arrayList.get(this.o0));
-                i = this.o0 + 1;
+                bitmap2 = bitmap;
+                f = sqrt;
             }
+        }
+        if (bitmap2 != null) {
+            canvas.drawBitmap(bitmap2, (Rect) null, bounds, this.f);
+        } else {
+            super.draw(canvas);
         }
     }
 
-    @Override // zf0
-    public final void o(Canvas canvas) {
+    public final /* synthetic */ void e(Runnable[] runnableArr, Bitmap bitmap, gv5 gv5Var, int i, kzd[] kzdVarArr) {
+        ArrayList arrayList = this.e;
+        if (!arrayList.contains(runnableArr)) {
+            if (bitmap != null) {
+                bitmap.recycle();
+                return;
+            }
+            return;
+        }
+        bt btVar = this.b;
+        if (bitmap != null) {
+            btVar.put(gv5Var, bitmap);
+        } else {
+            btVar.remove(gv5Var);
+            this.c.remove(gv5Var);
+        }
+        runnableArr[i] = null;
+        boolean z = true;
+        if (runnableArr.length > 1) {
+            for (Runnable runnable : runnableArr) {
+                if (runnable != null) {
+                    break;
+                }
+            }
+        }
+        z = false;
+        if (!z) {
+            arrayList.remove(runnableArr);
+        }
+        kzd kzdVar = kzdVarArr[0];
+        if (kzdVar != null) {
+            kzdVar.b(gv5Var.a, gv5Var.b);
+            if (z) {
+                return;
+            }
+            kzdVarArr[0].a();
+            kzdVarArr[0] = null;
+        }
+    }
+
+    public final re0 f(if9 if9Var, kzd kzdVar, long j) {
+        gv5[] gv5VarArr = (gv5[]) if9Var.b;
+        if (!this.g) {
+            ArrayList arrayList = new ArrayList(gv5VarArr.length);
+            for (gv5 gv5Var : gv5VarArr) {
+                bt btVar = this.b;
+                if (!btVar.containsKey(gv5Var)) {
+                    btVar.put(gv5Var, null);
+                    arrayList.add(gv5Var);
+                }
+            }
+            if (!arrayList.isEmpty()) {
+                return g((gv5[]) arrayList.toArray(new gv5[0]), kzdVar, j);
+            }
+        }
+        return null;
+    }
+
+    public final void finalize() {
+        try {
+            a();
+        } finally {
+            super.finalize();
+        }
+    }
+
+    public final re0 g(gv5[] gv5VarArr, kzd kzdVar, long j) {
+        ve0 ve0Var;
+        if (gv5VarArr.length == 0) {
+            return null;
+        }
+        kzd[] kzdVarArr = {kzdVar};
+        Runnable[] runnableArr = new Runnable[gv5VarArr.length];
+        this.e.add(runnableArr);
+        int i = 0;
+        while (i < gv5VarArr.length) {
+            gv5 gv5Var = gv5VarArr[i];
+            if (gv5Var.a == 0 || gv5Var.b == 0) {
+                ve0Var = this;
+            } else {
+                uq3 uq3Var = Utilities.e;
+                ve0Var = this;
+                qe0 qe0Var = new qe0(ve0Var, gv5Var, runnableArr, i, kzdVarArr);
+                runnableArr[i] = qe0Var;
+                uq3Var.d(qe0Var, j);
+            }
+            i++;
+            this = ve0Var;
+        }
+        return new re0(this, kzdVarArr, runnableArr, gv5VarArr);
+    }
+
+    @Override // android.graphics.drawable.GradientDrawable, android.graphics.drawable.Drawable
+    public final void setAlpha(int i) {
+        super.setAlpha(i);
+        this.f.setAlpha(i);
+    }
+
+    @Override // android.graphics.drawable.GradientDrawable, android.graphics.drawable.Drawable
+    public final void setColorFilter(ColorFilter colorFilter) {
+        super.setColorFilter(colorFilter);
+        this.f.setColorFilter(colorFilter);
     }
 }

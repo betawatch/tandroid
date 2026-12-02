@@ -1,34 +1,47 @@
 // default package
 
-import android.content.Context;
-
-/* compiled from: r8-map-id-f62e236920763c998eb624a0ee24bec0d616b5d14d253ce5ce80e1d3a8d76c43 */
+/* compiled from: r8-map-id-a1fbd2bd6d1f506293aad2a8b3024b9d8b92e90e827b38a0958e3a1a37fff2c9 */
 /* loaded from: classes.dex */
-public final class et8 implements m19 {
-    public final /* synthetic */ byte a = 0;
-    public final m19 b;
-    public final eo3 c;
+public final class et8 extends uua {
+    public final /* synthetic */ byte a;
+    public final long b;
+    public final long c;
 
-    public et8(eo3 eo3Var, m19 m19Var) {
-        this.c = eo3Var;
-        this.b = m19Var;
-    }
-
-    @Override // n19
-    public final Object get() {
-        byte b = this.a;
-        eo3 eo3Var = this.c;
-        m19 m19Var = this.b;
+    public et8(long j, long j2, byte b) {
+        this.a = b;
         switch (b) {
-            case 0:
-                return new dt8((Context) eo3Var.b, (bic) m19Var.get());
+            case 1:
+                this.b = j;
+                this.c = j2;
+                break;
             default:
-                return new we9((rr) m19Var.get(), (qy2) eo3Var.b);
+                this.b = j2;
+                this.c = j;
+                break;
         }
     }
 
-    public et8(m19 m19Var, eo3 eo3Var) {
-        this.b = m19Var;
-        this.c = eo3Var;
+    public static long d(long j, d38 d38Var) {
+        long A = d38Var.A();
+        if ((128 & A) != 0) {
+            return ((((A & 1) << 32) | d38Var.C()) + j) & 8589934591L;
+        }
+        return -9223372036854775807L;
+    }
+
+    @Override // uua
+    public final String toString() {
+        switch (this.a) {
+            case 0:
+                StringBuilder sb = new StringBuilder("SCTE-35 PrivateCommand { ptsAdjustment=");
+                sb.append(this.b);
+                sb.append(", identifier= ");
+                return ny6.p(sb, this.c, " }");
+            default:
+                StringBuilder sb2 = new StringBuilder("SCTE-35 TimeSignalCommand { ptsTime=");
+                sb2.append(this.b);
+                sb2.append(", playbackPositionUs= ");
+                return ny6.p(sb2, this.c, " }");
+        }
     }
 }

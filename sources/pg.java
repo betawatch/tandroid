@@ -1,50 +1,66 @@
 // default package
 
-import android.content.Context;
-import android.content.Intent;
-import android.net.Uri;
+import android.content.DialogInterface;
+import android.view.View;
+import android.view.ViewGroup;
+import android.widget.DatePicker;
 
-/* compiled from: r8-map-id-f62e236920763c998eb624a0ee24bec0d616b5d14d253ce5ce80e1d3a8d76c43 */
+/* compiled from: r8-map-id-a1fbd2bd6d1f506293aad2a8b3024b9d8b92e90e827b38a0958e3a1a37fff2c9 */
 /* loaded from: classes2.dex */
-public final /* synthetic */ class pg implements ed {
+public final /* synthetic */ class pg implements DialogInterface.OnShowListener {
     public final /* synthetic */ byte a;
-    public final /* synthetic */ Context b;
+    public final /* synthetic */ View b;
 
-    public /* synthetic */ pg(Context context, byte b) {
+    public /* synthetic */ pg(View view, byte b) {
         this.a = b;
-        this.b = context;
+        this.b = view;
     }
 
-    @Override // ed
-    public final void r(hd hdVar, int i) {
+    @Override // android.content.DialogInterface.OnShowListener
+    public final void onShow(DialogInterface dialogInterface) {
         byte b = this.a;
-        Context context = this.b;
+        View view = this.b;
         switch (b) {
             case 0:
-                try {
-                    context.startActivity(new Intent("android.settings.MANAGE_UNKNOWN_APP_SOURCES", Uri.parse("package:" + context.getPackageName())));
-                    break;
-                } catch (Exception e) {
-                    zd4.g(e, true);
-                    return;
-                }
+                ui uiVar = (ui) view;
+                uiVar.requestFocus();
+                ol.F3(uiVar);
+                break;
             case 1:
-                y01.u(context, r11.g);
+                oz ozVar = (oz) view;
+                ozVar.requestFocus();
+                ol.F3(ozVar);
                 break;
             case 2:
-                try {
-                    context.startActivity(new Intent("android.settings.LOCATION_SOURCE_SETTINGS"));
-                    break;
-                } catch (Exception unused) {
-                    return;
+                i51 i51Var = (i51) view;
+                i51Var.requestFocus();
+                ol.F3(i51Var);
+                break;
+            case 3:
+                n52 n52Var = (n52) view;
+                n52Var.requestFocus();
+                ol.F3(n52Var);
+                break;
+            case 4:
+                DatePicker datePicker = (DatePicker) view;
+                int childCount = datePicker.getChildCount();
+                for (int i = 0; i < childCount; i++) {
+                    View childAt = datePicker.getChildAt(i);
+                    ViewGroup.LayoutParams layoutParams = childAt.getLayoutParams();
+                    layoutParams.width = -1;
+                    childAt.setLayoutParams(layoutParams);
                 }
+                break;
+            case 5:
+                zy8 zy8Var = (zy8) view;
+                zy8Var.requestFocus();
+                ol.F3(zy8Var);
+                break;
             default:
-                try {
-                    context.startActivity(new Intent("android.settings.LOCATION_SOURCE_SETTINGS"));
-                    break;
-                } catch (Exception unused2) {
-                    return;
-                }
+                n52 n52Var2 = (n52) view;
+                n52Var2.requestFocus();
+                ol.F3(n52Var2);
+                break;
         }
     }
 }

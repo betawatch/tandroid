@@ -1,66 +1,69 @@
 // default package
 
-/* compiled from: r8-map-id-f62e236920763c998eb624a0ee24bec0d616b5d14d253ce5ce80e1d3a8d76c43 */
+/* compiled from: r8-map-id-a1fbd2bd6d1f506293aad2a8b3024b9d8b92e90e827b38a0958e3a1a37fff2c9 */
 /* loaded from: classes.dex */
-public final class hce extends xxe {
-    private static final hce zzi;
-    private static volatile m6f zzj;
+public final class hce extends vye {
+    private static final hce zzf;
+    private static volatile l7f zzg;
     private int zzc;
-    private obe zzd;
-    private cce zze;
-    private ybe zzf;
-    private int zzg;
-    private boolean zzh;
+    private String zzd = "";
+    private String zze = "";
 
     static {
         hce hceVar = new hce();
-        zzi = hceVar;
-        xxe.g(hce.class, hceVar);
+        zzf = hceVar;
+        vye.g(hce.class, hceVar);
     }
 
     public static gce k() {
-        return (gce) ((txe) zzi.d(5));
+        return (gce) ((rye) zzf.d(5));
     }
 
-    /* JADX WARN: Type inference failed for: r2v12, types: [java.lang.Object, m6f] */
-    @Override // xxe
+    /* JADX WARN: Type inference failed for: r2v12, types: [java.lang.Object, l7f] */
+    @Override // vye
     public final Object d(int i) {
-        m6f m6fVar;
-        switch (vce.a[i - 1]) {
+        l7f l7fVar;
+        switch (ude.a[i - 1]) {
             case 1:
                 return new hce();
             case 2:
-                return new gce(zzi);
+                return new gce(zzf);
             case 3:
-                return new b7f(zzi, "\u0001\u0005\u0000\u0001\u0001\u0005\u0005\u0000\u0000\u0000\u0001ဉ\u0000\u0002ဉ\u0001\u0003ဉ\u0002\u0004င\u0003\u0005ဇ\u0004", new Object[]{"zzc", "zzd", "zze", "zzf", "zzg", "zzh"});
+                return new a8f(zzf, "\u0001\u0002\u0000\u0001\u0001\u0002\u0002\u0000\u0000\u0000\u0001ဈ\u0000\u0002ဈ\u0001", new Object[]{"zzc", "zzd", "zze"});
             case 4:
-                return zzi;
+                return zzf;
             case 5:
-                m6f m6fVar2 = zzj;
-                if (m6fVar2 != null) {
-                    return m6fVar2;
+                l7f l7fVar2 = zzg;
+                if (l7fVar2 != null) {
+                    return l7fVar2;
                 }
                 synchronized (hce.class) {
-                    m6f m6fVar3 = zzj;
-                    m6fVar = m6fVar3;
-                    if (m6fVar3 == null) {
-                        ?? sxeVar = new sxe();
-                        zzj = sxeVar;
-                        m6fVar = sxeVar;
+                    l7f l7fVar3 = zzg;
+                    l7fVar = l7fVar3;
+                    if (l7fVar3 == null) {
+                        ?? qyeVar = new qye();
+                        zzg = qyeVar;
+                        l7fVar = qyeVar;
                     }
                 }
-                return m6fVar;
+                return l7fVar;
             case 6:
                 return (byte) 1;
             default:
-                u5d.b();
+                h7d.b();
             case 7:
                 return null;
         }
     }
 
-    public final void j(ybe ybeVar) {
-        this.zzf = ybeVar;
-        this.zzc |= 4;
+    public final void j(String str) {
+        str.getClass();
+        this.zzc |= 1;
+        this.zzd = str;
+    }
+
+    public final void m(String str) {
+        this.zzc |= 2;
+        this.zze = str;
     }
 }

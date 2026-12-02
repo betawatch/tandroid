@@ -1,123 +1,151 @@
 // default package
 
-import android.app.Activity;
-import android.graphics.Canvas;
-import android.graphics.Color;
-import android.graphics.Paint;
-import android.graphics.RectF;
-import android.view.MotionEvent;
-import android.view.View;
-import android.view.ViewGroup;
-import android.widget.FrameLayout;
-import org.telegram.tgnet.TLObject;
-import org.telegram.ui.ActionBar.a;
+import java.io.ByteArrayOutputStream;
+import java.nio.ByteBuffer;
+import java.util.zip.Deflater;
+import java.util.zip.DeflaterOutputStream;
 
-/* compiled from: r8-map-id-f62e236920763c998eb624a0ee24bec0d616b5d14d253ce5ce80e1d3a8d76c43 */
-/* loaded from: classes2.dex */
-public final class tb8 extends FrameLayout {
-    public final RectF a;
-    public boolean b;
-    public final /* synthetic */ Activity c;
-    public final /* synthetic */ bc8 d;
+/* compiled from: r8-map-id-a1fbd2bd6d1f506293aad2a8b3024b9d8b92e90e827b38a0958e3a1a37fff2c9 */
+/* loaded from: classes.dex */
+public final class tb8 extends k5d {
+    public static final byte[] e = {0, 0, -1, -1};
+    public int c;
+    public ld d;
 
-    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
-    public tb8(bc8 bc8Var, Activity activity, Activity activity2) {
-        super(activity);
-        this.d = bc8Var;
-        this.c = activity2;
-        this.a = new RectF();
-    }
-
-    @Override // android.view.View
-    public final void onDraw(Canvas canvas) {
-        bc8 bc8Var = this.d;
-        Paint paint = bc8Var.q1;
-        int i = bc8Var.r1 - bc8Var.r0;
-        int M = gl.M(30.0f) + getMeasuredHeight() + bc8Var.r0;
-        float M2 = gl.M(12.0f);
-        int i2 = bc8Var.r0;
-        float min = ((float) (i + i2)) < M2 ? 1.0f - Math.min(1.0f, ((M2 - i) - i2) / M2) : 1.0f;
-        int i3 = gl.m;
-        int i4 = i + i3;
-        bc8Var.q0.setBounds(0, i4, getMeasuredWidth(), M - i3);
-        bc8Var.q0.draw(canvas);
-        if (min != 1.0f) {
-            paint.setColor(etb.v0(etb.h5, bc8Var.H0));
-            float f = bc8Var.s0;
-            float f2 = bc8Var.r0 + i4;
-            float measuredWidth = getMeasuredWidth() - bc8Var.s0;
-            float M3 = gl.M(24.0f) + bc8Var.r0 + i4;
-            RectF rectF = this.a;
-            rectF.set(f, f2, measuredWidth, M3);
-            float f3 = M2 * min;
-            canvas.drawRoundRect(rectF, f3, f3, paint);
-        }
-        int v0 = etb.v0(etb.h5, bc8Var.H0);
-        paint.setColor(Color.argb((int) (bc8Var.k1.getAlpha() * 255.0f), (int) (Color.red(v0) * 0.8f), (int) (Color.green(v0) * 0.8f), (int) (Color.blue(v0) * 0.8f)));
-        canvas.drawRect(bc8Var.s0, 0.0f, getMeasuredWidth() - bc8Var.s0, gl.m, paint);
-    }
-
-    @Override // android.view.ViewGroup
-    public final boolean onInterceptTouchEvent(MotionEvent motionEvent) {
-        if (motionEvent.getAction() == 0) {
-            bc8 bc8Var = this.d;
-            if (bc8Var.r1 != 0 && motionEvent.getY() < bc8Var.r1 && bc8Var.k1.getAlpha() == 0.0f) {
-                bc8Var.dismiss();
-                return true;
+    /* JADX WARN: Removed duplicated region for block: B:25:0x00ba  */
+    /*
+        Code decompiled incorrectly, please refer to instructions dump.
+    */
+    public static byte[] a(byte[] bArr) {
+        boolean j0;
+        boolean z;
+        int i;
+        int i2;
+        ld ldVar = new ld(bArr.length + 1, (byte) 3);
+        ldVar.o0(bArr);
+        int[] iArr = new int[1];
+        boolean[] zArr = new boolean[1];
+        do {
+            j0 = ldVar.j0(iArr[0]);
+            int i3 = iArr[0];
+            iArr[0] = i3 + 1;
+            if (j0) {
+                int i4 = i3 / 8;
+                ((ByteBuffer) ldVar.c).put(i4, (byte) (ldVar.g0(i4) & (~(1 << (i3 % 8)))));
             }
+            int p0 = ldVar.p0(iArr, 2);
+            if (p0 == 0) {
+                int i5 = ((iArr[0] + 7) & (-8)) / 8;
+                int g0 = (ldVar.g0(i5) & 255) + ((ldVar.g0(i5 + 1) & 255) << 8);
+                iArr[0] = ((i5 + 4) + g0) << 3;
+                if (g0 == 0) {
+                    z = true;
+                    i = ldVar.b;
+                    i2 = iArr[0];
+                    if (i <= i2 / 8) {
+                        j0 = true;
+                    }
+                    if (j0 && z) {
+                        zArr[0] = true;
+                    }
+                }
+            } else if (p0 == 1) {
+                um4 um4Var = um4.e;
+                pm4 pm4Var = pm4.e;
+                while (true) {
+                    int p = um4Var.p(ldVar, iArr);
+                    if (p == 256) {
+                        break;
+                    }
+                    if (p < 0 || p > 255) {
+                        uf3.e(ldVar, iArr, p);
+                        uf3.c(ldVar, iArr, pm4Var);
+                    }
+                }
+            } else {
+                if (p0 != 2) {
+                    throw new s40(String.format("[%s] Bad compression type '11' at the bit index '%d'.", tb8.class.getSimpleName(), Integer.valueOf(iArr[0])));
+                }
+                uq[] uqVarArr = new uq[2];
+                uf3.d(ldVar, iArr, uqVarArr);
+                uq uqVar = uqVarArr[0];
+                uq uqVar2 = uqVarArr[1];
+                while (true) {
+                    int p2 = uqVar.p(ldVar, iArr);
+                    if (p2 == 256) {
+                        break;
+                    }
+                    if (p2 < 0 || p2 > 255) {
+                        uf3.e(ldVar, iArr, p2);
+                        uf3.c(ldVar, iArr, uqVar2);
+                    }
+                }
+            }
+            z = false;
+            i = ldVar.b;
+            i2 = iArr[0];
+            if (i <= i2 / 8) {
+            }
+            if (j0) {
+                zArr[0] = true;
+            }
+        } while (!j0);
+        if (zArr[0]) {
+            return ldVar.s0(0, op8.g(i2, 1, 8, -3));
         }
-        return super.onInterceptTouchEvent(motionEvent);
+        int i6 = i2 % 8;
+        if (i6 == 0 || i6 == 6 || i6 == 7) {
+            ldVar.n0(0);
+        }
+        int i7 = iArr[0];
+        iArr[0] = i7 + 3;
+        return ldVar.s0(0, ((i7 + 2) / 8) + 1);
     }
 
-    @Override // android.widget.FrameLayout, android.view.ViewGroup, android.view.View
-    public final void onLayout(boolean z, int i, int i2, int i3, int i4) {
-        bc8 bc8Var = this.d;
-        bc8Var.p1 = true;
-        super.onLayout(z, i, i2, i3, i4);
-        bc8Var.p1 = false;
-        bc8Var.z0(false);
+    public final byte[] b(byte[] bArr) {
+        int i = this.c;
+        if (i != 32768 && bArr.length >= i) {
+            return bArr;
+        }
+        try {
+            ByteArrayOutputStream byteArrayOutputStream = new ByteArrayOutputStream();
+            Deflater deflater = new Deflater(-1, true);
+            DeflaterOutputStream deflaterOutputStream = new DeflaterOutputStream(byteArrayOutputStream, deflater);
+            deflaterOutputStream.write(bArr, 0, bArr.length);
+            deflaterOutputStream.close();
+            deflater.end();
+            return a(byteArrayOutputStream.toByteArray());
+        } catch (Exception e2) {
+            throw new j5d(42, z00.i("Failed to compress the message: ", e2.getMessage()), e2);
+        }
     }
 
-    @Override // android.widget.FrameLayout, android.view.View
-    public final void onMeasure(int i, int i2) {
-        int size = View.MeasureSpec.getSize(i2);
-        this.b = true;
-        bc8 bc8Var = this.d;
-        ub8 ub8Var = bc8Var.i1;
-        int i3 = bc8Var.s0;
-        setPadding(i3, gl.m, i3, 0);
-        this.b = false;
-        int paddingTop = size - getPaddingTop();
-        View.MeasureSpec.getSize(i);
-        ((FrameLayout.LayoutParams) bc8Var.l1.getLayoutParams()).topMargin = a.getCurrentActionBarHeight();
-        this.b = true;
-        int M = gl.M(80.0f);
-        li4 li4Var = bc8Var.h1;
-        int i4 = ((bc8) li4Var.b).u1;
-        for (int i5 = 0; i5 < i4; i5++) {
-            ViewGroup H = li4Var.H(this.c, i5);
-            H.measure(i, 0);
-            M += H.getMeasuredHeight();
+    public final byte[] c(byte[] bArr) {
+        ld ldVar = new ld(bArr.length + 4, (byte) 3);
+        ldVar.o0(bArr);
+        ldVar.o0(e);
+        ld ldVar2 = this.d;
+        if (ldVar2 == null) {
+            ldVar2 = new ld(0, (byte) 3);
+            this.d = ldVar2;
         }
-        int i6 = M < paddingTop ? paddingTop - M : paddingTop / 5;
-        if (ub8Var.getPaddingTop() != i6) {
-            ub8Var.getPaddingTop();
-            ub8Var.setPadding(0, i6, 0, 0);
+        int i = ldVar2.b;
+        try {
+            tf3.a(ldVar, ldVar2);
+            ld ldVar3 = this.d;
+            byte[] s0 = ldVar3.s0(i, ldVar3.b);
+            ld ldVar4 = this.d;
+            if (((ByteBuffer) ldVar4.c).capacity() > 0) {
+                int i2 = ldVar4.b;
+                byte[] s02 = ldVar4.s0(i2, i2);
+                ByteBuffer wrap = ByteBuffer.wrap(s02);
+                ldVar4.c = wrap;
+                wrap.position(s02.length);
+                ldVar4.b = s02.length;
+            }
+            return s0;
+        } catch (Exception e2) {
+            throw new j5d(43, z00.i("Failed to decompress the message: ", e2.getMessage()), e2);
         }
-        this.b = false;
-        super.onMeasure(i, View.MeasureSpec.makeMeasureSpec(size, TLObject.FLAG_30));
-    }
-
-    @Override // android.view.View
-    public final boolean onTouchEvent(MotionEvent motionEvent) {
-        return !this.d.I && super.onTouchEvent(motionEvent);
-    }
-
-    @Override // android.view.View, android.view.ViewParent
-    public final void requestLayout() {
-        if (this.b) {
-            return;
-        }
-        super.requestLayout();
     }
 }

@@ -1,32 +1,84 @@
 // default package
 
-/* compiled from: r8-map-id-f62e236920763c998eb624a0ee24bec0d616b5d14d253ce5ce80e1d3a8d76c43 */
-/* loaded from: classes.dex */
-public final class b60 implements hv7 {
-    public static final b60 a = new b60();
-    public static final pc4 b = pc4.c("pid");
-    public static final pc4 c = pc4.c("processName");
-    public static final pc4 d = pc4.c("reasonCode");
-    public static final pc4 e = pc4.c("importance");
-    public static final pc4 f = pc4.c("pss");
-    public static final pc4 g = pc4.c("rss");
-    public static final pc4 h = pc4.c("timestamp");
-    public static final pc4 i = pc4.c("traceFile");
-    public static final pc4 j = pc4.c("buildIdMappingForArch");
+import android.os.Parcel;
+import android.os.Parcelable;
+import java.util.Arrays;
 
-    @Override // t44
-    public final void a(Object obj, Object obj2) {
-        f03 f03Var = (f03) obj;
-        iv7 iv7Var = (iv7) obj2;
-        iv7Var.e(b, ((p80) f03Var).a);
-        p80 p80Var = (p80) f03Var;
-        iv7Var.a(c, p80Var.b);
-        iv7Var.e(d, p80Var.c);
-        iv7Var.e(e, p80Var.d);
-        iv7Var.g(f, p80Var.e);
-        iv7Var.g(g, p80Var.f);
-        iv7Var.g(h, p80Var.g);
-        iv7Var.a(i, p80Var.h);
-        iv7Var.a(j, p80Var.i);
+/* compiled from: r8-map-id-a1fbd2bd6d1f506293aad2a8b3024b9d8b92e90e827b38a0958e3a1a37fff2c9 */
+/* loaded from: classes.dex */
+public final class b60 extends c4 {
+    public static final Parcelable.Creator<b60> CREATOR = new lbf(2);
+    public final az a;
+    public final Boolean b;
+    public final vhc c;
+    public final aj9 d;
+
+    public b60(String str, Boolean bool, String str2, String str3) {
+        az a;
+        if (str == null) {
+            a = null;
+        } else {
+            try {
+                a = az.a(str);
+            } catch (qnd | zi9 | zy e) {
+                throw new IllegalArgumentException(e);
+            }
+        }
+        this.a = a;
+        this.b = bool;
+        this.c = str2 == null ? null : vhc.a(str2);
+        this.d = str3 != null ? aj9.a(str3) : null;
+    }
+
+    public final aj9 b() {
+        aj9 aj9Var = this.d;
+        if (aj9Var == null) {
+            aj9Var = null;
+            Boolean bool = this.b;
+            if (bool != null) {
+                if (bool.booleanValue()) {
+                    return aj9.b;
+                }
+                return null;
+            }
+        }
+        return aj9Var;
+    }
+
+    public final boolean equals(Object obj) {
+        if (!(obj instanceof b60)) {
+            return false;
+        }
+        b60 b60Var = (b60) obj;
+        return q1f.a(this.a, b60Var.a) && q1f.a(this.b, b60Var.b) && q1f.a(this.c, b60Var.c) && q1f.a(b(), b60Var.b());
+    }
+
+    public final int hashCode() {
+        return Arrays.hashCode(new Object[]{this.a, this.b, this.c, b()});
+    }
+
+    public final String toString() {
+        String valueOf = String.valueOf(this.a);
+        String valueOf2 = String.valueOf(this.c);
+        String valueOf3 = String.valueOf(this.d);
+        StringBuilder p = op8.p("AuthenticatorSelectionCriteria{\n attachment=", valueOf, ", \n requireResidentKey=");
+        p.append(this.b);
+        p.append(", \n requireUserVerification=");
+        p.append(valueOf2);
+        p.append(", \n residentKeyRequirement=");
+        return z00.k(p, valueOf3, "\n }");
+    }
+
+    @Override // android.os.Parcelable
+    public final void writeToParcel(Parcel parcel, int i) {
+        int r = w4f.r(parcel, 20293);
+        az azVar = this.a;
+        w4f.l(parcel, 2, azVar == null ? null : azVar.a);
+        w4f.a(parcel, 3, this.b);
+        vhc vhcVar = this.c;
+        w4f.l(parcel, 4, vhcVar == null ? null : vhcVar.a);
+        aj9 b = b();
+        w4f.l(parcel, 5, b != null ? b.a : null);
+        w4f.s(parcel, r);
     }
 }

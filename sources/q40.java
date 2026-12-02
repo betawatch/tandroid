@@ -1,60 +1,22 @@
 // default package
 
-import org.webrtc.MediaStream;
-import org.webrtc.NativeLifecycleLock;
-import org.webrtc.RtpSender;
-import org.webrtc.TimestampAligner;
-
-/* compiled from: r8-map-id-f62e236920763c998eb624a0ee24bec0d616b5d14d253ce5ce80e1d3a8d76c43 */
+/* compiled from: r8-map-id-a1fbd2bd6d1f506293aad2a8b3024b9d8b92e90e827b38a0958e3a1a37fff2c9 */
 /* loaded from: classes.dex */
-public final /* synthetic */ class q40 implements fb6, ru2, NativeLifecycleLock.NativePointerCallable {
-    public final /* synthetic */ byte a;
-    public final /* synthetic */ long b;
+public final class q40 extends Exception {
+    public final boolean a;
+    public final dr4 b;
 
-    public /* synthetic */ q40(byte b, long j) {
-        this.a = b;
-        this.b = j;
-    }
-
-    @Override // ru2
-    public final void accept(Object obj) {
-        ((el8) obj).d(this.b);
-    }
-
-    @Override // org.webrtc.NativeLifecycleLock.NativePointerCallable
-    public final Object call(long j) {
-        Boolean lambda$removeMediaStreamTrack$12;
-        Boolean lambda$removeTrack$8;
-        Boolean lambda$removeTrack$6;
-        Boolean lambda$setTrack$0;
-        Long lambda$translateTimestamp$0;
-        switch (this.a) {
-            case 2:
-                lambda$removeMediaStreamTrack$12 = MediaStream.lambda$removeMediaStreamTrack$12(this.b, j);
-                return lambda$removeMediaStreamTrack$12;
-            case 3:
-                lambda$removeTrack$8 = MediaStream.lambda$removeTrack$8(this.b, j);
-                return lambda$removeTrack$8;
-            case 4:
-                lambda$removeTrack$6 = MediaStream.lambda$removeTrack$6(this.b, j);
-                return lambda$removeTrack$6;
-            case 5:
-                lambda$setTrack$0 = RtpSender.lambda$setTrack$0(this.b, j);
-                return lambda$setTrack$0;
-            default:
-                lambda$translateTimestamp$0 = TimestampAligner.lambda$translateTimestamp$0(this.b, j);
-                return lambda$translateTimestamp$0;
-        }
-    }
-
-    @Override // fb6
-    public final void invoke(Object obj) {
-        e40 e40Var;
-        nb3 nb3Var = (nb3) obj;
-        pb3 pb3Var = nb3Var.a;
-        if (nb3Var != pb3Var.j || (e40Var = pb3Var.n) == null) {
-            return;
-        }
-        e40Var.m(this.b);
+    /* JADX WARN: Illegal instructions before constructor call */
+    /*
+        Code decompiled incorrectly, please refer to instructions dump.
+    */
+    public q40(int i, int i2, int i3, int i4, dr4 dr4Var, boolean z, n10 n10Var) {
+        super(r3.toString(), n10Var);
+        StringBuilder p = wt2.p("AudioTrack init failed 0 Config(", i, ", ", i2, ", ");
+        wt2.w(p, i3, ", ", i4, ") ");
+        p.append(dr4Var);
+        p.append(z ? " (recoverable)" : "");
+        this.a = z;
+        this.b = dr4Var;
     }
 }

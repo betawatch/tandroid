@@ -1,44 +1,103 @@
 // default package
 
-import android.content.Context;
+import android.graphics.Canvas;
+import android.graphics.Paint;
+import android.graphics.RectF;
+import android.media.AudioManager;
+import android.os.Build;
+import android.view.KeyEvent;
 import android.view.View;
+import org.webrtc.MediaStreamTrack;
 
-/* compiled from: r8-map-id-f62e236920763c998eb624a0ee24bec0d616b5d14d253ce5ce80e1d3a8d76c43 */
-/* loaded from: classes2.dex */
-public final class tcb extends gdc {
-    public static final /* synthetic */ int c = 0;
-    public as2 b;
+/* compiled from: r8-map-id-a1fbd2bd6d1f506293aad2a8b3024b9d8b92e90e827b38a0958e3a1a37fff2c9 */
+/* loaded from: classes3.dex */
+public final class tcb extends View {
+    public Paint a;
+    public boolean b;
+    public ppa c;
+    public tm d;
+    public tm e;
+    public float f;
 
-    static {
-        gdc.h(new tcb());
-    }
-
-    @Override // gdc
-    public final void a(ub9 ub9Var, View view, hdc hdcVar) {
-        ((joa) view).l(hdcVar != null && hdcVar.h, false);
-    }
-
-    @Override // gdc
-    public final void b(View view, hdc hdcVar, boolean z, qec qecVar, vec vecVar) {
-        joa joaVar = (joa) view;
-        joaVar.k(hdcVar.w, (z77) hdcVar.H, false);
-        joaVar.i(hdcVar.e, false);
-        joaVar.l(hdcVar.h, false);
-    }
-
-    @Override // gdc
-    public final View d(Context context, ub9 ub9Var, int i, atb atbVar) {
-        if (this.b == null) {
-            this.b = new as2(context, atbVar);
+    public final void a(boolean z) {
+        ppa ppaVar = this.c;
+        AudioManager audioManager = (AudioManager) getContext().getSystemService(MediaStreamTrack.AUDIO_TRACK_KIND);
+        int streamMaxVolume = audioManager.getStreamMaxVolume(3);
+        int streamVolume = audioManager.getStreamVolume(3);
+        float f = streamMaxVolume;
+        int max = (int) Math.max(1.0f, f / 15.0f);
+        if (z) {
+            int i = streamVolume + max;
+            if (i <= streamMaxVolume) {
+                streamMaxVolume = i;
+            }
+        } else {
+            streamMaxVolume = streamVolume - max;
+            if (streamMaxVolume < 0) {
+                streamMaxVolume = 0;
+            }
         }
-        joa joaVar = new joa(context, this.b, i);
-        joaVar.x0 = true;
-        joaVar.e0 = true;
-        return joaVar;
+        audioManager.setStreamVolume(3, streamMaxVolume, 0);
+        float f2 = streamMaxVolume / f;
+        this.f = f2;
+        if (!this.b) {
+            this.e.e(true, f2);
+        }
+        invalidate();
+        this.b = true;
+        ol.r(ppaVar);
+        ol.e3(ppaVar, 2000L);
     }
 
-    @Override // gdc
-    public final boolean e(hdc hdcVar, hdc hdcVar2) {
-        return hdcVar.r == hdcVar2.r && hdcVar.e == hdcVar2.e && hdcVar.C == hdcVar2.C;
+    public final void b() {
+        ppa ppaVar = this.c;
+        AudioManager audioManager = (AudioManager) getContext().getSystemService(MediaStreamTrack.AUDIO_TRACK_KIND);
+        int streamMaxVolume = audioManager.getStreamMaxVolume(3);
+        int streamMinVolume = Build.VERSION.SDK_INT >= 28 ? audioManager.getStreamMinVolume(3) : 0;
+        int streamVolume = audioManager.getStreamVolume(3);
+        if (streamVolume <= streamMinVolume) {
+            a(true);
+            return;
+        }
+        if (this.b) {
+            return;
+        }
+        float f = streamVolume / streamMaxVolume;
+        this.f = f;
+        this.e.e(true, f);
+        this.b = true;
+        invalidate();
+        ol.r(ppaVar);
+        ol.e3(ppaVar, 2000L);
+    }
+
+    @Override // android.view.View
+    public final void onDraw(Canvas canvas) {
+        Paint paint = this.a;
+        super.onDraw(canvas);
+        tm tmVar = this.e;
+        tmVar.e(false, this.f);
+        tm tmVar2 = this.d;
+        tmVar2.e(false, this.b ? 1.0f : 0.0f);
+        if (tmVar2.c != 0.0f) {
+            float measuredHeight = getMeasuredHeight() / 2.0f;
+            paint.setAlpha((int) (tmVar2.c * 255.0f));
+            RectF rectF = ol.P;
+            rectF.set(0.0f, 0.0f, getMeasuredWidth() * tmVar.c, getMeasuredHeight());
+            canvas.drawRoundRect(rectF, measuredHeight, measuredHeight, paint);
+        }
+    }
+
+    @Override // android.view.View, android.view.KeyEvent.Callback
+    public final boolean onKeyDown(int i, KeyEvent keyEvent) {
+        if (keyEvent.getAction() == 0 && i == 24) {
+            a(true);
+            return true;
+        }
+        if (keyEvent.getAction() != 0 || i != 25) {
+            return super.onKeyDown(i, keyEvent);
+        }
+        a(false);
+        return true;
     }
 }

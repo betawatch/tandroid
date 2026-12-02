@@ -1,36 +1,54 @@
 // default package
 
-/* compiled from: r8-map-id-f62e236920763c998eb624a0ee24bec0d616b5d14d253ce5ce80e1d3a8d76c43 */
-/* loaded from: classes.dex */
-public final class ft8 {
-    public final String a;
-    public final int b;
-    public final int c;
-    public final boolean d;
+/* compiled from: r8-map-id-a1fbd2bd6d1f506293aad2a8b3024b9d8b92e90e827b38a0958e3a1a37fff2c9 */
+/* loaded from: classes2.dex */
+public final class ft8 implements eoc {
+    public int a = 0;
+    public byte b;
+    public final /* synthetic */ ht8 c;
 
-    public ft8(int i, int i2, String str, boolean z) {
-        this.a = str;
-        this.b = i;
-        this.c = i2;
-        this.d = z;
+    public ft8(ht8 ht8Var) {
+        this.c = ht8Var;
     }
 
-    public final boolean equals(Object obj) {
-        if (this == obj) {
-            return true;
+    /* JADX WARN: Type inference failed for: r2v0, types: [boolean] */
+    @Override // eoc
+    public final void a(int i) {
+        int i2 = this.a;
+        ht8 ht8Var = this.c;
+        ?? r2 = ht8Var.E;
+        if (i2 == 0) {
+            if (i <= r2) {
+                ht8Var.n = (byte) 1;
+            } else {
+                ht8Var.n = (byte) 2;
+            }
+            ht8Var.b();
+            return;
         }
-        if (!(obj instanceof ft8)) {
-            return false;
+        if (i <= r2) {
+            this.b = (byte) 1;
+        } else {
+            this.b = (byte) 2;
         }
-        ft8 ft8Var = (ft8) obj;
-        return this.a.equals(ft8Var.a) && this.b == ft8Var.b && this.c == ft8Var.c && this.d == ft8Var.d;
     }
 
-    public final int hashCode() {
-        return (((((this.a.hashCode() * 31) + this.b) * 31) + this.c) * 31) + (this.d ? 1231 : 1237);
+    @Override // eoc
+    public final void b(float f, int i, int i2) {
+        ht8 ht8Var = this.c;
+        ht8Var.y = i;
+        ht8Var.x = f;
+        ht8Var.d();
     }
 
-    public final String toString() {
-        return "ProcessDetails(processName=" + this.a + ", pid=" + this.b + ", importance=" + this.c + ", isDefaultProcess=" + this.d + ')';
+    @Override // eoc
+    public final void c(int i) {
+        this.a = i;
+        if (i == 0) {
+            byte b = this.b;
+            ht8 ht8Var = this.c;
+            ht8Var.n = b;
+            ht8Var.b();
+        }
     }
 }

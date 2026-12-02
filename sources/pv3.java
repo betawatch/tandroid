@@ -1,23 +1,62 @@
 // default package
 
-import android.app.Dialog;
-import android.content.Context;
+import android.view.KeyEvent;
+import android.view.View;
+import androidx.appcompat.widget.SearchView;
+import org.telegram.ui.ActionBar.a;
 
-/* compiled from: r8-map-id-f62e236920763c998eb624a0ee24bec0d616b5d14d253ce5ce80e1d3a8d76c43 */
-/* loaded from: classes3.dex */
-public final class pv3 extends Dialog {
-    public final /* synthetic */ cv0 a;
+/* compiled from: r8-map-id-a1fbd2bd6d1f506293aad2a8b3024b9d8b92e90e827b38a0958e3a1a37fff2c9 */
+/* loaded from: classes2.dex */
+public final class pv3 implements View.OnFocusChangeListener {
+    public final /* synthetic */ byte a;
+    public final /* synthetic */ KeyEvent.Callback b;
 
-    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
-    public pv3(cv0 cv0Var, Context context) {
-        super(context);
-        this.a = cv0Var;
+    public /* synthetic */ pv3(KeyEvent.Callback callback, byte b) {
+        this.a = b;
+        this.b = callback;
     }
 
-    @Override // android.app.Dialog, android.content.DialogInterface
-    public final void dismiss() {
-        qv3 qv3Var = (qv3) this.a.b;
-        qv3Var.a.m(false);
-        qv3Var.a.f();
+    @Override // android.view.View.OnFocusChangeListener
+    public final void onFocusChange(View view, boolean z) {
+        byte b = this.a;
+        KeyEvent.Callback callback = this.b;
+        switch (b) {
+            case 0:
+                qv3 qv3Var = (qv3) callback;
+                qv3Var.n = z;
+                if (qv3Var.h) {
+                    qv3Var.c();
+                    break;
+                }
+                break;
+            case 1:
+                bw3 bw3Var = (bw3) callback;
+                bw3Var.s = z;
+                if (bw3Var.n) {
+                    bw3Var.c();
+                }
+                bw3Var.a(z);
+                break;
+            case 2:
+                SearchView searchView = (SearchView) callback;
+                View.OnFocusChangeListener onFocusChangeListener = searchView.e0;
+                if (onFocusChangeListener != null) {
+                    onFocusChangeListener.onFocusChange(searchView, z);
+                    break;
+                }
+                break;
+            default:
+                if (z) {
+                    c7a c7aVar = (c7a) callback;
+                    c7aVar.Z1 = true;
+                    v86 v86Var = (v86) c7aVar.j1.getLayoutManager();
+                    x86 x86Var = new x86(c7aVar.getContext(), 2);
+                    x86Var.a = 1;
+                    x86Var.p = (a.getCurrentActionBarHeight() + ol.m) - ol.M(1.0f);
+                    v86Var.v0(x86Var);
+                    break;
+                }
+                break;
+        }
     }
 }

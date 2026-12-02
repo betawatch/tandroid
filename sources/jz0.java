@@ -1,22 +1,113 @@
 // default package
 
-/* compiled from: r8-map-id-f62e236920763c998eb624a0ee24bec0d616b5d14d253ce5ce80e1d3a8d76c43 */
-/* loaded from: classes.dex */
-public final class jz0 {
-    public final int a;
-    public final int b;
-    public final short c;
-    public final boolean d;
-    public final int e;
-    public final int f;
+import android.content.Context;
+import android.view.KeyEvent;
+import android.view.ViewGroup;
+import java.util.ArrayList;
 
-    /* JADX WARN: Multi-variable type inference failed */
-    public jz0(int i, long j, int i2, int i3, boolean z, int i4, int i5) {
-        this.a = i;
-        this.b = i2;
-        this.c = i3;
-        this.d = z;
-        this.e = i4;
-        this.f = i5;
+/* compiled from: r8-map-id-a1fbd2bd6d1f506293aad2a8b3024b9d8b92e90e827b38a0958e3a1a37fff2c9 */
+/* loaded from: classes2.dex */
+public final class jz0 extends lc9 {
+    public final /* synthetic */ byte c;
+    public final Context d;
+    public final Object e;
+    public final /* synthetic */ KeyEvent.Callback f;
+
+    public jz0(u32 u32Var, Context context) {
+        this.c = (byte) 1;
+        this.f = u32Var;
+        this.e = new ArrayList();
+        this.d = context;
+    }
+
+    @Override // sc9
+    public final void B(uc9 uc9Var) {
+        switch (this.c) {
+            case 0:
+                ((lc9) this.e).B(new iz0(this, uc9Var));
+                break;
+            default:
+                super.B(uc9Var);
+                break;
+        }
+    }
+
+    @Override // lc9
+    public final boolean D(pd9 pd9Var) {
+        switch (this.c) {
+            case 0:
+                return ((lc9) this.e).D(pd9Var);
+            default:
+                return pd9Var.f == 0;
+        }
+    }
+
+    @Override // sc9
+    public final int b() {
+        byte b = this.c;
+        Object obj = this.e;
+        switch (b) {
+            case 0:
+                return ((lc9) obj).b() + 1;
+            default:
+                return ((ArrayList) obj).size();
+        }
+    }
+
+    @Override // sc9
+    public final int d(int i) {
+        switch (this.c) {
+            case 0:
+                lz0 lz0Var = (lz0) this.f;
+                if (i == (lz0Var.F1 ? b() - 1 : 0)) {
+                    return -1000;
+                }
+                return ((lc9) this.e).d(i - (!lz0Var.F1 ? 1 : 0));
+            default:
+                return 0;
+        }
+    }
+
+    @Override // sc9
+    public final void t(pd9 pd9Var, int i) {
+        byte b = this.c;
+        Object obj = this.e;
+        KeyEvent.Callback callback = this.f;
+        switch (b) {
+            case 0:
+                lz0 lz0Var = (lz0) callback;
+                if (i != (lz0Var.F1 ? b() - 1 : 0)) {
+                    ((lc9) obj).t(pd9Var, i - (!lz0Var.F1 ? 1 : 0));
+                    break;
+                }
+                break;
+            default:
+                q1d q1dVar = (q1d) pd9Var.a;
+                q1dVar.d(1, false, false);
+                q1dVar.setSize(((u32) callback).K);
+                q1dVar.e(((ArrayList) obj).get(i), 1, 0, null);
+                break;
+        }
+    }
+
+    @Override // sc9
+    public final pd9 x(ViewGroup viewGroup, int i) {
+        byte b = this.c;
+        Context context = this.d;
+        switch (b) {
+            case 0:
+                return i == -1000 ? new wb9(new tb((lz0) this.f, context)) : ((lc9) this.e).x(viewGroup, i);
+            default:
+                t32 t32Var = new t32(this, context);
+                t32Var.b = false;
+                return new wb9(t32Var);
+        }
+    }
+
+    public jz0(lz0 lz0Var, lc9 lc9Var, Context context) {
+        this.c = (byte) 0;
+        this.f = lz0Var;
+        this.e = lc9Var;
+        this.d = context;
     }
 }

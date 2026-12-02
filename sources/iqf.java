@@ -1,33 +1,28 @@
 // default package
 
-/* compiled from: r8-map-id-f62e236920763c998eb624a0ee24bec0d616b5d14d253ce5ce80e1d3a8d76c43 */
+/* compiled from: r8-map-id-a1fbd2bd6d1f506293aad2a8b3024b9d8b92e90e827b38a0958e3a1a37fff2c9 */
 /* loaded from: classes.dex */
-public final class iqf implements lqf {
-    public final lqf[] a;
+public abstract class iqf {
+    public static gaf a;
 
-    public iqf(lqf... lqfVarArr) {
-        this.a = lqfVarArr;
+    public static synchronized aqf a(opf opfVar) {
+        aqf aqfVar;
+        synchronized (iqf.class) {
+            gaf gafVar = a;
+            if (gafVar == null) {
+                gafVar = new gaf((byte) 4);
+                a = gafVar;
+            }
+            aqfVar = (aqf) gafVar.c(opfVar);
+        }
+        return aqfVar;
     }
 
-    @Override // lqf
-    public final arf zzb(Class cls) {
-        for (int i = 0; i < 2; i++) {
-            lqf lqfVar = this.a[i];
-            if (lqfVar.zzc(cls)) {
-                return lqfVar.zzb(cls);
-            }
+    public static synchronized aqf b() {
+        aqf a2;
+        synchronized (iqf.class) {
+            a2 = a(new opf());
         }
-        nic.f("No factory is available for message type: ".concat(cls.getName()));
-        return null;
-    }
-
-    @Override // lqf
-    public final boolean zzc(Class cls) {
-        for (int i = 0; i < 2; i++) {
-            if (this.a[i].zzc(cls)) {
-                return true;
-            }
-        }
-        return false;
+        return a2;
     }
 }

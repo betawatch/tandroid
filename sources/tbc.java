@@ -1,15 +1,33 @@
 // default package
 
-/* compiled from: r8-map-id-f62e236920763c998eb624a0ee24bec0d616b5d14d253ce5ce80e1d3a8d76c43 */
-/* loaded from: classes.dex */
-public final class tbc {
-    public final float a;
-    public final int b;
-    public final int c;
+import android.util.SparseArray;
+import org.telegram.tgnet.TLRPC;
 
-    public tbc(float f, int i, int i2) {
-        this.a = f;
-        this.b = i;
-        this.c = i2;
+/* compiled from: r8-map-id-a1fbd2bd6d1f506293aad2a8b3024b9d8b92e90e827b38a0958e3a1a37fff2c9 */
+/* loaded from: classes2.dex */
+public final class tbc extends kp {
+    public final /* synthetic */ bcc c;
+
+    public tbc(bcc bccVar) {
+        this.c = bccVar;
+    }
+
+    @Override // kp
+    public final int i(int i) {
+        bcc bccVar = this.c;
+        sc9 adapter = bccVar.n.getAdapter();
+        acc accVar = bccVar.s;
+        if (adapter == accVar) {
+            if ((accVar.d.get(i) instanceof Integer) || i >= accVar.x) {
+                return accVar.w;
+            }
+            return 1;
+        }
+        uab uabVar = bccVar.w;
+        SparseArray sparseArray = uabVar.s;
+        if (i == uabVar.E || !(sparseArray.get(i) == null || (sparseArray.get(i) instanceof TLRPC.Document))) {
+            return uabVar.e.a();
+        }
+        return 1;
     }
 }

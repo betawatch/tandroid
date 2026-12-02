@@ -1,30 +1,24 @@
 // default package
 
-/* compiled from: r8-map-id-f62e236920763c998eb624a0ee24bec0d616b5d14d253ce5ce80e1d3a8d76c43 */
+import android.webkit.WebView;
+
+/* compiled from: r8-map-id-a1fbd2bd6d1f506293aad2a8b3024b9d8b92e90e827b38a0958e3a1a37fff2c9 */
 /* loaded from: classes3.dex */
-public final /* synthetic */ class iw0 implements c32, bx4, ed {
-    public final /* synthetic */ ix0 a;
+public final class iw0 implements WebView.FindListener {
+    public final /* synthetic */ kw0 a;
 
-    public /* synthetic */ iw0(ix0 ix0Var) {
-        this.a = ix0Var;
+    public iw0(kw0 kw0Var) {
+        this.a = kw0Var;
     }
 
-    @Override // c32
-    public final void c(boolean z) {
-        ix0 ix0Var = this.a;
-        if (ix0Var.f0 && z) {
-            return;
+    @Override // android.webkit.WebView.FindListener
+    public final void onFindResultReceived(int i, int i2, boolean z) {
+        kw0 kw0Var = this.a;
+        kw0Var.H = i;
+        kw0Var.I = i2;
+        Runnable runnable = kw0Var.J;
+        if (runnable != null) {
+            runnable.run();
         }
-        ix0Var.m(true);
-    }
-
-    @Override // bx4
-    public final Object j(Object obj) {
-        return Boolean.valueOf(this.a.f.getKeyboardHeight() >= gl.M(20.0f));
-    }
-
-    @Override // ed
-    public final void r(hd hdVar, int i) {
-        this.a.m(false);
     }
 }

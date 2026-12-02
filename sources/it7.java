@@ -1,96 +1,247 @@
 // default package
 
-import android.util.SparseArray;
-import java.util.ArrayList;
+import android.content.ComponentName;
+import android.content.Context;
+import android.content.Intent;
+import android.content.ServiceConnection;
+import android.content.pm.ResolveInfo;
+import android.content.pm.ServiceInfo;
+import android.os.DeadObjectException;
+import android.os.Handler;
+import android.os.HandlerThread;
+import android.os.IBinder;
+import android.os.IInterface;
+import android.os.Message;
+import android.os.RemoteException;
+import android.provider.Settings;
+import android.util.Log;
+import java.util.ArrayDeque;
+import java.util.HashMap;
+import java.util.HashSet;
+import java.util.Iterator;
+import java.util.List;
+import java.util.Map;
 
-/* compiled from: r8-map-id-f62e236920763c998eb624a0ee24bec0d616b5d14d253ce5ce80e1d3a8d76c43 */
+/* compiled from: r8-map-id-a1fbd2bd6d1f506293aad2a8b3024b9d8b92e90e827b38a0958e3a1a37fff2c9 */
 /* loaded from: classes.dex */
-public final /* synthetic */ class it7 implements Runnable {
-    public final /* synthetic */ byte a;
-    public final /* synthetic */ pt7 b;
-    public final /* synthetic */ int c;
+public final class it7 implements Handler.Callback, ServiceConnection {
+    public final Context a;
+    public final Handler b;
+    public final HashMap c = new HashMap();
+    public HashSet d = new HashSet();
 
-    public /* synthetic */ it7(pt7 pt7Var, int i, byte b) {
-        this.a = b;
-        this.b = pt7Var;
-        this.c = i;
+    public it7(Context context) {
+        this.a = context;
+        HandlerThread handlerThread = new HandlerThread("NotificationManagerCompat");
+        handlerThread.start();
+        this.b = new Handler(handlerThread.getLooper(), this);
     }
 
-    @Override // java.lang.Runnable
-    public final void run() {
-        byte b = this.a;
-        int i = this.c;
-        pt7 pt7Var = this.b;
-        switch (b) {
-            case 0:
-                pt7Var.getClass();
-                or7.e().k(or7.J4, Integer.valueOf(pt7Var.currentAccount));
-                pt7Var.getNotificationCenter().k(or7.d2, Integer.valueOf(i));
+    public final void a(ht7 ht7Var) {
+        boolean z;
+        ArrayDeque arrayDeque = ht7Var.d;
+        ComponentName componentName = ht7Var.a;
+        if (Log.isLoggable("NotifManCompat", 3)) {
+            Log.d("NotifManCompat", "Processing component " + componentName + ", " + arrayDeque.size() + " queued tasks");
+        }
+        if (arrayDeque.isEmpty()) {
+            return;
+        }
+        if (ht7Var.b) {
+            z = true;
+        } else {
+            Intent component = new Intent("android.support.BIND_NOTIFICATION_SIDE_CHANNEL").setComponent(componentName);
+            Context context = this.a;
+            boolean bindService = context.bindService(component, this, 33);
+            ht7Var.b = bindService;
+            if (bindService) {
+                ht7Var.e = 0;
+            } else {
+                Log.w("NotifManCompat", "Unable to bind to listener " + componentName);
+                context.unbindService(this);
+            }
+            z = ht7Var.b;
+        }
+        if (!z || ht7Var.c == null) {
+            b(ht7Var);
+            return;
+        }
+        while (true) {
+            ft7 ft7Var = (ft7) arrayDeque.peek();
+            if (ft7Var == null) {
                 break;
-            case 1:
-                or7.e().k(or7.J4, Integer.valueOf(pt7Var.currentAccount));
-                pt7Var.getNotificationCenter().k(or7.d2, Integer.valueOf(i));
-                break;
-            case 2:
-                or7.e().k(or7.J4, Integer.valueOf(pt7Var.currentAccount));
-                pt7Var.getNotificationCenter().k(or7.d2, Integer.valueOf(i));
-                break;
-            case 3:
-                or7.e().k(or7.J4, Integer.valueOf(pt7Var.currentAccount));
-                pt7Var.getNotificationCenter().k(or7.d2, Integer.valueOf(i));
-                break;
-            case 4:
-                if (pt7Var.J == 0) {
-                    pt7Var.w.clear();
-                    or7.e().k(or7.g4, new Object[0]);
+            }
+            try {
+                if (Log.isLoggable("NotifManCompat", 3)) {
+                    Log.d("NotifManCompat", "Sending task " + ft7Var);
                 }
-                or7.e().k(or7.J4, Integer.valueOf(pt7Var.currentAccount));
-                pt7Var.getNotificationCenter().k(or7.d2, Integer.valueOf(i));
-                break;
-            case 5:
-                fl6 fl6Var = pt7Var.c;
-                ArrayList arrayList = pt7Var.a;
-                int i2 = 0;
-                boolean z = false;
-                while (i2 < arrayList.size()) {
-                    z77 z77Var = (z77) arrayList.get(i2);
-                    if (z77Var.J && Math.abs(z77Var.e1()) == i) {
-                        arrayList.remove(i2);
-                        SparseArray sparseArray = (SparseArray) fl6Var.f(z77.B0(z77Var.k));
-                        if (sparseArray != null) {
-                            sparseArray.remove(z77Var.e1());
-                            if (sparseArray.size() <= 0) {
-                                fl6Var.l(z77.B0(z77Var.k));
+                ft7Var.a(ht7Var.c);
+                arrayDeque.remove();
+            } catch (DeadObjectException unused) {
+                if (Log.isLoggable("NotifManCompat", 3)) {
+                    Log.d("NotifManCompat", "Remote service has died: " + componentName);
+                }
+            } catch (RemoteException e) {
+                Log.w("NotifManCompat", "RemoteException communicating with " + componentName, e);
+            }
+        }
+        if (arrayDeque.isEmpty()) {
+            return;
+        }
+        b(ht7Var);
+    }
+
+    public final void b(ht7 ht7Var) {
+        ComponentName componentName = ht7Var.a;
+        ArrayDeque arrayDeque = ht7Var.d;
+        Handler handler = this.b;
+        if (handler.hasMessages(3, componentName)) {
+            return;
+        }
+        int i = ht7Var.e;
+        int i2 = i + 1;
+        ht7Var.e = i2;
+        if (i2 <= 6) {
+            int i3 = (1 << i) * 1000;
+            if (Log.isLoggable("NotifManCompat", 3)) {
+                Log.d("NotifManCompat", "Scheduling retry for " + i3 + " ms");
+            }
+            handler.sendMessageDelayed(handler.obtainMessage(3, componentName), i3);
+            return;
+        }
+        Log.w("NotifManCompat", "Giving up on delivering " + arrayDeque.size() + " tasks to " + componentName + " after " + ht7Var.e + " retries");
+        arrayDeque.clear();
+    }
+
+    @Override // android.os.Handler.Callback
+    public final boolean handleMessage(Message message) {
+        HashSet hashSet;
+        int i = message.what;
+        uo5 uo5Var = null;
+        if (i == 0) {
+            ft7 ft7Var = (ft7) message.obj;
+            String string = Settings.Secure.getString(this.a.getContentResolver(), "enabled_notification_listeners");
+            synchronized (jt7.c) {
+                if (string != null) {
+                    if (!string.equals(jt7.d)) {
+                        String[] split = string.split(":", -1);
+                        HashSet hashSet2 = new HashSet(split.length);
+                        for (String str : split) {
+                            ComponentName unflattenFromString = ComponentName.unflattenFromString(str);
+                            if (unflattenFromString != null) {
+                                hashSet2.add(unflattenFromString.getPackageName());
                             }
                         }
-                        ArrayList arrayList2 = new ArrayList();
-                        arrayList2.add(Integer.valueOf(z77Var.e1()));
-                        pt7Var.getMessagesStorage().F(arrayList2, z77.B0(z77Var.k));
-                        i2--;
-                        z = true;
+                        jt7.e = hashSet2;
+                        jt7.d = string;
                     }
-                    i2++;
                 }
-                if (z) {
-                    pt7Var.Z(false);
-                    break;
+                hashSet = jt7.e;
+            }
+            if (!hashSet.equals(this.d)) {
+                this.d = hashSet;
+                List<ResolveInfo> queryIntentServices = this.a.getPackageManager().queryIntentServices(new Intent().setAction("android.support.BIND_NOTIFICATION_SIDE_CHANNEL"), 0);
+                HashSet hashSet3 = new HashSet();
+                for (ResolveInfo resolveInfo : queryIntentServices) {
+                    if (hashSet.contains(resolveInfo.serviceInfo.packageName)) {
+                        ServiceInfo serviceInfo = resolveInfo.serviceInfo;
+                        ComponentName componentName = new ComponentName(serviceInfo.packageName, serviceInfo.name);
+                        if (resolveInfo.serviceInfo.permission != null) {
+                            Log.w("NotifManCompat", "Permission present on component " + componentName + ", not adding listener record.");
+                        } else {
+                            hashSet3.add(componentName);
+                        }
+                    }
                 }
-                break;
-            case 6:
-                pt7Var.getClass();
-                fl6 fl6Var2 = new fl6();
-                fl6Var2.k(0L, mye.a(Integer.valueOf(i)));
-                pt7Var.M(fl6Var2, false);
-                break;
-            case 7:
-                if (r11.a) {
-                    zd4.b("set last online from other device = " + i);
+                Iterator it = hashSet3.iterator();
+                while (it.hasNext()) {
+                    ComponentName componentName2 = (ComponentName) it.next();
+                    if (!this.c.containsKey(componentName2)) {
+                        if (Log.isLoggable("NotifManCompat", 3)) {
+                            Log.d("NotifManCompat", "Adding listener record for " + componentName2);
+                        }
+                        this.c.put(componentName2, new ht7(componentName2));
+                    }
                 }
-                pt7Var.M = i;
-                break;
-            default:
-                pt7Var.h(i);
-                break;
+                Iterator it2 = this.c.entrySet().iterator();
+                while (it2.hasNext()) {
+                    Map.Entry entry = (Map.Entry) it2.next();
+                    if (!hashSet3.contains(entry.getKey())) {
+                        if (Log.isLoggable("NotifManCompat", 3)) {
+                            Log.d("NotifManCompat", "Removing listener record for " + entry.getKey());
+                        }
+                        ht7 ht7Var = (ht7) entry.getValue();
+                        if (ht7Var.b) {
+                            this.a.unbindService(this);
+                            ht7Var.b = false;
+                        }
+                        ht7Var.c = null;
+                        it2.remove();
+                    }
+                }
+            }
+            for (ht7 ht7Var2 : this.c.values()) {
+                ht7Var2.d.add(ft7Var);
+                a(ht7Var2);
+            }
+        } else if (i == 1) {
+            gt7 gt7Var = (gt7) message.obj;
+            ComponentName componentName3 = gt7Var.a;
+            IBinder iBinder = gt7Var.b;
+            ht7 ht7Var3 = (ht7) this.c.get(componentName3);
+            if (ht7Var3 != null) {
+                int i2 = to5.a;
+                if (iBinder != null) {
+                    IInterface queryLocalInterface = iBinder.queryLocalInterface(uo5.g);
+                    if (queryLocalInterface == null || !(queryLocalInterface instanceof uo5)) {
+                        so5 so5Var = new so5();
+                        so5Var.a = iBinder;
+                        uo5Var = so5Var;
+                    } else {
+                        uo5Var = (uo5) queryLocalInterface;
+                    }
+                }
+                ht7Var3.c = uo5Var;
+                ht7Var3.e = 0;
+                a(ht7Var3);
+                return true;
+            }
+        } else if (i == 2) {
+            ht7 ht7Var4 = (ht7) this.c.get((ComponentName) message.obj);
+            if (ht7Var4 != null) {
+                if (ht7Var4.b) {
+                    this.a.unbindService(this);
+                    ht7Var4.b = false;
+                }
+                ht7Var4.c = null;
+                return true;
+            }
+        } else {
+            if (i != 3) {
+                return false;
+            }
+            ht7 ht7Var5 = (ht7) this.c.get((ComponentName) message.obj);
+            if (ht7Var5 != null) {
+                a(ht7Var5);
+                return true;
+            }
         }
+        return true;
+    }
+
+    @Override // android.content.ServiceConnection
+    public final void onServiceConnected(ComponentName componentName, IBinder iBinder) {
+        if (Log.isLoggable("NotifManCompat", 3)) {
+            Log.d("NotifManCompat", "Connected to service " + componentName);
+        }
+        this.b.obtainMessage(1, new gt7(componentName, iBinder)).sendToTarget();
+    }
+
+    @Override // android.content.ServiceConnection
+    public final void onServiceDisconnected(ComponentName componentName) {
+        if (Log.isLoggable("NotifManCompat", 3)) {
+            Log.d("NotifManCompat", "Disconnected from service " + componentName);
+        }
+        this.b.obtainMessage(2, componentName).sendToTarget();
     }
 }

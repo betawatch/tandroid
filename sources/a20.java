@@ -1,53 +1,48 @@
 // default package
 
-import android.app.Activity;
+import android.widget.FrameLayout;
+import org.telegram.messenger.beta.R;
 
-/* compiled from: r8-map-id-f62e236920763c998eb624a0ee24bec0d616b5d14d253ce5ce80e1d3a8d76c43 */
+/* compiled from: r8-map-id-a1fbd2bd6d1f506293aad2a8b3024b9d8b92e90e827b38a0958e3a1a37fff2c9 */
 /* loaded from: classes2.dex */
-public final class a20 extends ub9 {
-    public boolean f3;
-    public final /* synthetic */ s20 g3;
+public final /* synthetic */ class a20 implements Runnable {
+    public final /* synthetic */ byte a;
+    public final /* synthetic */ f30 b;
+    public final /* synthetic */ cy5 c;
 
-    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
-    public a20(s20 s20Var, Activity activity) {
-        super(activity, null);
-        this.g3 = s20Var;
+    public /* synthetic */ a20(f30 f30Var, cy5 cy5Var, byte b) {
+        this.a = b;
+        this.b = f30Var;
+        this.c = cy5Var;
     }
 
-    @Override // ub9
-    public final boolean I0(float f) {
-        s20 s20Var = this.g3;
-        return f < s20Var.t1.getY() - ((float) s20Var.n1.getTop());
-    }
-
-    @Override // ub9, androidx.recyclerview.widget.RecyclerView, android.view.ViewGroup, android.view.View
-    public final void onLayout(boolean z, int i, int i2, int i3, int i4) {
-        super.onLayout(z, i, i2, i3, i4);
-        s20 s20Var = this.g3;
-        int i5 = s20Var.h2;
-        if (i5 != -1 && !s20Var.i1.o0) {
-            this.f3 = true;
-            s20Var.o1.g1(i5, s20Var.i2 - s20Var.n1.getPaddingTop());
-            super.onLayout(false, i, i2, i3, i4);
-            this.f3 = false;
-            s20Var.h2 = -1;
-            return;
+    @Override // java.lang.Runnable
+    public final void run() {
+        byte b = this.a;
+        cy5 cy5Var = this.c;
+        f30 f30Var = this.b;
+        switch (b) {
+            case 0:
+                cy5Var.v();
+                f30Var.E0(1);
+                break;
+            case 1:
+                cy5Var.v();
+                f30Var.E0(2);
+                break;
+            case 2:
+                cy5Var.v();
+                f30Var.E0(4);
+                break;
+            case 3:
+                cy5Var.v();
+                f30Var.E0(7);
+                break;
+            default:
+                f30Var.J0(true);
+                wt2.v(null, 2131753897, new b41((FrameLayout) f30Var.b, f30Var.H0), R.raw.saved_messages, 36);
+                cy5Var.v();
+                break;
         }
-        if (s20Var.g2) {
-            s20Var.g2 = false;
-            this.f3 = true;
-            if (s20Var.H0(true)) {
-                super.onLayout(false, i, i2, i3, i4);
-            }
-            this.f3 = false;
-        }
-    }
-
-    @Override // ub9, androidx.recyclerview.widget.RecyclerView, android.view.View, android.view.ViewParent
-    public final void requestLayout() {
-        if (this.f3) {
-            return;
-        }
-        super.requestLayout();
     }
 }

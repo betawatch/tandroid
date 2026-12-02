@@ -1,46 +1,29 @@
 // default package
 
-import android.os.Bundle;
-import org.telegram.messenger.beta.R;
-import org.telegram.tgnet.TLObject;
-import org.telegram.tgnet.TLRPC;
-import org.telegram.ui.ActionBar.e;
-
-/* compiled from: r8-map-id-f62e236920763c998eb624a0ee24bec0d616b5d14d253ce5ce80e1d3a8d76c43 */
-/* loaded from: classes2.dex */
-public final class gy4 extends fy4 {
-    public final /* synthetic */ hy4 r;
-
+/* compiled from: r8-map-id-a1fbd2bd6d1f506293aad2a8b3024b9d8b92e90e827b38a0958e3a1a37fff2c9 */
+/* loaded from: classes.dex */
+public final class gy4 extends hy4 {
     /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
-    public gy4(hy4 hy4Var, atb atbVar) {
-        super(atbVar);
-        this.r = hy4Var;
+    public gy4(CharSequence charSequence, byte b) {
+        super(charSequence, "androidx.credentials.TYPE_GET_CREDENTIAL_PROVIDER_CONFIGURATION_EXCEPTION");
+        switch (b) {
+            case 2:
+                super(charSequence, "android.credentials.GetCredentialException.TYPE_UNKNOWN");
+                break;
+            case 3:
+                super(charSequence, "androidx.credentials.TYPE_GET_CREDENTIAL_UNSUPPORTED_EXCEPTION");
+                break;
+            default:
+                break;
+        }
     }
 
-    @Override // fy4
-    public final void E() {
-        hy4 hy4Var = this.r;
-        String str = hy4Var.R1;
-        new p31(hy4Var.c, hy4Var.H0).Q(R.raw.chats_infotip, 36, ((str == null || str.isEmpty()) && hy4Var.O1.to_id == -1) ? ue6.M0(2131753319, null) : ue6.M0(2131753318, null)).k(true);
-    }
-
-    @Override // fy4
-    public final void F(TLObject tLObject) {
-        hy4 hy4Var = this.r;
-        TLRPC.TL_payments_checkedGiftCode tL_payments_checkedGiftCode = hy4Var.O1;
-        e eVar = hy4Var.n1;
-        hy4Var.dismiss();
-        if (tLObject instanceof TLRPC.Chat) {
-            eVar.presentFragment(ov1.ga(-((TLRPC.Chat) tLObject).id));
+    public gy4(CharSequence charSequence, String str) {
+        super(charSequence, str);
+        if (str.length() > 0) {
             return;
         }
-        if (tLObject instanceof TLRPC.User) {
-            eVar.presentFragment(ov1.ga(((TLRPC.User) tLObject).id));
-            return;
-        }
-        Bundle bundle = new Bundle();
-        bundle.putLong("chat_id", -bh3.n(tL_payments_checkedGiftCode.from_id));
-        bundle.putInt("message_id", tL_payments_checkedGiftCode.giveaway_msg_id);
-        eVar.presentFragment(new ov1(bundle));
+        of6.i("type must not be empty");
+        throw null;
     }
 }

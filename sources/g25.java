@@ -1,195 +1,141 @@
 // default package
 
 import android.graphics.Canvas;
-import android.graphics.RecordingCanvas;
-import android.graphics.RectF;
-import android.graphics.RenderEffect;
-import android.graphics.RenderNode;
-import android.graphics.Shader;
-import android.os.Build;
+import android.graphics.Paint;
+import android.graphics.PorterDuff;
+import android.graphics.PorterDuffXfermode;
+import android.graphics.Rect;
 
-/* compiled from: r8-map-id-f62e236920763c998eb624a0ee24bec0d616b5d14d253ce5ce80e1d3a8d76c43 */
-/* loaded from: classes2.dex */
-public final class g25 implements b25, vl0, k15 {
-    public final b25 a;
-    public af9 c;
-    public as3 d;
+/* compiled from: r8-map-id-a1fbd2bd6d1f506293aad2a8b3024b9d8b92e90e827b38a0958e3a1a37fff2c9 */
+/* loaded from: classes3.dex */
+public final class g25 extends pue {
+    public final boolean a;
+    public final Paint b = new Paint();
+    public final Paint c;
+    public final Paint d;
     public int e;
-    public b25 f;
-    public w05 h;
-    public boolean n;
-    public boolean r;
-    public RecordingCanvas s;
-    public final ld9 w = new ld9(0, false);
-    public final RenderNode b = jl1.k();
+    public int f;
+    public final /* synthetic */ k25 g;
 
-    public g25(b25 b25Var) {
-        this.a = b25Var;
+    public g25(k25 k25Var, boolean z) {
+        this.g = k25Var;
+        Paint paint = new Paint(1);
+        this.c = paint;
+        this.d = new Paint(1);
+        this.e = -1;
+        this.f = -1;
+        this.a = z;
+        paint.setXfermode(new PorterDuffXfermode(PorterDuff.Mode.DST_IN));
     }
 
-    @Override // k15
-    public final int a() {
-        w05 w05Var = this.h;
-        if (w05Var == null) {
-            w05Var = null;
-        }
-        if (w05Var != null) {
-            return w05Var.a();
-        }
-        return 0;
+    @Override // pue
+    public final void b() {
+        this.e = -1;
     }
 
-    @Override // vl0
-    public final ul0 b() {
-        ul0 ul0Var = new ul0(this, this, this);
-        c(ul0Var);
-        return ul0Var;
-    }
-
-    @Override // vl0
-    public final void c(ul0 ul0Var) {
-        this.w.add(ul0Var);
-    }
-
-    @Override // k15
-    public final void d(float f, float f2, int i, Canvas canvas, RectF rectF) {
-        as3 as3Var;
-        w05 w05Var = this.h;
-        if (w05Var == null) {
-            w05Var = null;
-        }
-        if (this.f != null || w05Var == null) {
-            canvas.save();
-            float f3 = 1.0f / i;
-            canvas.scale(f3, f3);
-            canvas.translate(-f, -f2);
-            b25 b25Var = this.f;
-            if (b25Var != null) {
-                float f4 = i << 1;
-                b25Var.e(rectF.left - f4, rectF.top - f4, rectF.right + f4, rectF.bottom + f4, canvas);
-            }
-            if (w05Var == null && Build.VERSION.SDK_INT >= 31 && (as3Var = this.d) != null) {
-                as3Var.c(canvas, this.e);
-            }
-            canvas.restore();
-        }
-        if (w05Var != null) {
-            w05Var.d(f, f2, i, canvas, rectF);
-        }
-    }
-
-    @Override // b25
-    public final void e(float f, float f2, float f3, float f4, Canvas canvas) {
-        if (!canvas.isHardwareAccelerated()) {
-            b25 b25Var = this.a;
-            if (b25Var != null) {
-                b25Var.e(f, f2, f3, f4, canvas);
-                return;
-            }
-            return;
-        }
-        if (this.r) {
-            rmb.c();
-            return;
-        }
-        b25 b25Var2 = this.f;
-        if (b25Var2 != null) {
-            b25Var2.e(f, f2, f3, f4, canvas);
-        }
-        canvas.save();
-        if (!this.n) {
-            canvas.clipRect(f, f2, f3, f4);
-        }
-        if (Build.VERSION.SDK_INT >= 31) {
-            w05 w05Var = this.h;
-            if (w05Var != null) {
-                w05Var.e(f, f2, f3, f4, canvas);
+    @Override // pue
+    public final void c(Canvas canvas) {
+        Paint paint;
+        float f;
+        Paint paint2;
+        float f2;
+        Paint paint3;
+        k25 k25Var;
+        float f3;
+        float f4;
+        k25 k25Var2 = this.g;
+        Rect bounds = k25Var2.getBounds();
+        int width = bounds.width();
+        int height = bounds.height();
+        float f5 = width;
+        int ceil = (int) Math.ceil(f5 / 5.0f);
+        float f6 = height;
+        int ceil2 = (int) Math.ceil(f6 / 5.0f);
+        boolean z = this.a;
+        boolean z2 = z ? k25Var2.w : k25Var2.x;
+        Paint paint4 = this.c;
+        Paint paint5 = this.d;
+        if (!z2 && this.e == width && this.f == height) {
+            k25Var = k25Var2;
+            paint2 = paint4;
+            f2 = f5;
+            paint3 = paint5;
+        } else {
+            int i = k25Var2.y;
+            if (i == 1 || i == 4) {
+                paint = paint4;
+                f = f6;
             } else {
-                as3 as3Var = this.d;
-                if (as3Var != null) {
-                    as3Var.c(canvas, this.e);
-                }
+                paint = paint4;
+                f = f5;
             }
-            canvas.restore();
+            if (z) {
+                l25 l25Var = k25Var2.E;
+                l25Var.getClass();
+                paint2 = paint;
+                f2 = f5;
+                paint3 = paint5;
+                paint2.setShader(k25Var2.l(l25Var, f, 0.0f, -1, 5));
+                l25 l25Var2 = k25Var2.F;
+                l25Var2.getClass();
+                paint3.setShader(k25Var2.l(l25Var2, f, 0.0f, k25Var2.I, 5));
+                k25Var = k25Var2;
+            } else {
+                paint2 = paint;
+                f2 = f5;
+                paint3 = paint5;
+                l25 l25Var3 = k25Var2.G;
+                l25Var3.getClass();
+                k25Var = k25Var2;
+                paint3.setShader(k25Var2.l(l25Var3, f, 0.0f, k25Var2.K, 1));
+            }
+            this.e = width;
+            this.f = height;
+            if (z) {
+                k25Var.w = false;
+            } else {
+                k25Var.x = false;
+            }
         }
-        canvas.drawRenderNode(this.b);
+        Paint paint6 = this.b;
+        if (!z) {
+            paint3.setAlpha(paint6.getAlpha());
+            canvas.drawRect(0.0f, 0.0f, f2, f6, paint3);
+            return;
+        }
+        Paint paint7 = paint3;
+        canvas.save();
+        canvas.scale(5.0f, 5.0f);
+        float f7 = ceil;
+        float f8 = ceil2;
+        int saveLayer = canvas.saveLayer(0.0f, 0.0f, f7, f8, paint6);
+        if (z) {
+            canvas.drawColor((k25Var.I & 16777215) | (-16777216));
+            canvas.save();
+            canvas.scale(0.2f, 0.2f);
+            float f9 = bounds.left;
+            float f10 = k25Var.d;
+            float f11 = f9 + f10;
+            float f12 = bounds.top;
+            float f13 = k25Var.e;
+            float f14 = f12 + f13;
+            canvas.translate(-f11, -f14);
+            k25Var.f.e(f11, f14, bounds.right + f10, f13 + bounds.bottom, canvas);
+            canvas.restore();
+            f3 = f7;
+            f4 = f8;
+            canvas.drawRect(0.0f, 0.0f, f3, f4, paint2);
+        } else {
+            f3 = f7;
+            f4 = f8;
+        }
+        canvas.drawRect(0.0f, 0.0f, f3, f4, paint7);
+        canvas.restoreToCount(saveLayer);
         canvas.restore();
     }
 
-    @Override // k15
-    public final int f() {
-        as3 as3Var;
-        yr3 yr3Var;
-        w05 w05Var = this.h;
-        if (w05Var == null) {
-            w05Var = null;
-        }
-        if (w05Var != null) {
-            return w05Var.f();
-        }
-        if (Build.VERSION.SDK_INT < 31 || (as3Var = this.d) == null) {
-            return 1;
-        }
-        int i = this.e;
-        if (!as3Var.a || as3Var.k == 0) {
-            return 1;
-        }
-        zr3 zr3Var = (zr3) as3Var.j.get(0);
-        return ((i == -2 || i == -4) && (yr3Var = zr3Var.c) != null) ? yr3Var.e : zr3Var.b.e;
-    }
-
-    @Override // k15
-    public final int g() {
-        w05 w05Var = this.h;
-        if (w05Var == null) {
-            w05Var = null;
-        }
-        if (w05Var != null) {
-            return w05Var.g();
-        }
-        return 0;
-    }
-
-    @Override // k15
-    public final boolean h() {
-        return f() > 1;
-    }
-
-    public final RecordingCanvas i(int i, int i2) {
-        if (this.r) {
-            rmb.c();
-            return null;
-        }
-        this.r = true;
-        this.b.setPosition(0, 0, i, i2);
-        RecordingCanvas beginRecording = this.b.beginRecording(i, i2);
-        this.s = beginRecording;
-        return beginRecording;
-    }
-
-    public final void j() {
-        if (!this.r) {
-            rmb.c();
-            return;
-        }
-        this.b.endRecording();
-        this.r = false;
-        this.s = null;
-    }
-
-    public final boolean k(int i, int i2) {
-        return (this.b.hasDisplayList() && this.b.getWidth() == i && this.b.getHeight() == i2) ? false : true;
-    }
-
-    public final void l(float f) {
-        this.b.setRenderEffect(f > 0.0f ? RenderEffect.createBlurEffect(f, f, Shader.TileMode.CLAMP) : null);
-    }
-
-    public final void m(float f, RenderEffect renderEffect) {
-        this.b.setRenderEffect(RenderEffect.createChainEffect(RenderEffect.createBlurEffect(f, f, Shader.TileMode.CLAMP), renderEffect));
-    }
-
-    public final void n(int i, int i2) {
-        this.b.setPosition(0, 0, i, i2);
+    @Override // pue
+    public final void e(float f) {
+        this.b.setAlpha(Math.round(f * 255.0f));
     }
 }

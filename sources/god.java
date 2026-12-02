@@ -1,112 +1,71 @@
 // default package
 
-import java.io.StringReader;
-import org.xmlpull.v1.XmlPullParser;
-import org.xmlpull.v1.XmlPullParserFactory;
+import android.os.Parcel;
+import android.os.Parcelable;
+import android.util.Log;
 
-/* compiled from: r8-map-id-f62e236920763c998eb624a0ee24bec0d616b5d14d253ce5ce80e1d3a8d76c43 */
+/* compiled from: r8-map-id-a1fbd2bd6d1f506293aad2a8b3024b9d8b92e90e827b38a0958e3a1a37fff2c9 */
 /* loaded from: classes.dex */
-public abstract class god {
-    public static final String[] a = {"Camera:MotionPhoto", "GCamera:MotionPhoto", "Camera:MicroVideo", "GCamera:MicroVideo"};
-    public static final String[] b = {"Camera:MotionPhotoPresentationTimestampUs", "GCamera:MotionPhotoPresentationTimestampUs", "Camera:MicroVideoPresentationTimestampUs", "GCamera:MicroVideoPresentationTimestampUs"};
-    public static final String[] c = {"Camera:MicroVideoOffset", "GCamera:MicroVideoOffset"};
+public final class god extends c4 {
+    public static final Parcelable.Creator<god> CREATOR = new vkd((byte) 24);
+    public final zpd a;
+    public final int b;
+    public final int c;
+    public final int d;
 
-    /* JADX WARN: Code restructure failed: missing block: B:22:0x005e, code lost:
-    
-        if (r6 == (-1)) goto L22;
-     */
-    /*
-        Code decompiled incorrectly, please refer to instructions dump.
-    */
-    public static bi2 a(String str) {
-        XmlPullParser newPullParser = XmlPullParserFactory.newInstance().newPullParser();
-        newPullParser.setInput(new StringReader(str));
-        newPullParser.next();
-        if (!f9f.c(newPullParser, "x:xmpmeta")) {
-            throw q28.a("Couldn't find xmp metadata", null);
-        }
-        mr5 mr5Var = or5.b;
-        de9 de9Var = de9.e;
-        long j = -9223372036854775807L;
-        loop0: while (true) {
-            newPullParser.next();
-            if (f9f.c(newPullParser, "rdf:Description")) {
-                int i = 0;
-                int i2 = 0;
-                while (true) {
-                    if (i2 >= 4) {
-                        break loop0;
-                    }
-                    String a2 = f9f.a(newPullParser, a[i2]);
-                    if (a2 == null) {
-                        i2++;
-                    } else {
-                        if (Integer.parseInt(a2) != 1) {
-                            break;
-                        }
-                        int i3 = 0;
-                        while (true) {
-                            if (i3 >= 4) {
-                                break;
-                            }
-                            String a3 = f9f.a(newPullParser, b[i3]);
-                            if (a3 != null) {
-                                j = Long.parseLong(a3);
-                            } else {
-                                i3++;
-                            }
-                        }
-                        j = -9223372036854775807L;
-                        while (true) {
-                            if (i >= 2) {
-                                mr5 mr5Var2 = or5.b;
-                                de9Var = de9.e;
-                                break;
-                            }
-                            String a4 = f9f.a(newPullParser, c[i]);
-                            if (a4 != null) {
-                                de9Var = or5.v(new yk7("image/jpeg", "Primary", 0L, 0L), new yk7("video/mp4", "MotionPhoto", Long.parseLong(a4), 0L));
-                                break;
-                            }
-                            i++;
-                        }
-                    }
-                }
-            } else if (f9f.c(newPullParser, "Container:Directory")) {
-                de9Var = b(newPullParser, "Container", "Item");
-            } else if (f9f.c(newPullParser, "GContainer:Directory")) {
-                de9Var = b(newPullParser, "GContainer", "GContainerItem");
-            }
-            if (f9f.b(newPullParser, "x:xmpmeta")) {
-                if (!de9Var.isEmpty()) {
-                    return new bi2(j, (Object) de9Var, (byte) 3);
-                }
-            }
-        }
-        return null;
+    public god(zpd zpdVar, int i, int i2, int i3) {
+        this.a = zpdVar;
+        this.b = i;
+        this.c = i2;
+        this.d = i3;
     }
 
-    public static de9 b(XmlPullParser xmlPullParser, String str, String str2) {
-        lr5 p = or5.p();
-        String concat = str.concat(":Item");
-        String concat2 = str.concat(":Directory");
-        do {
-            xmlPullParser.next();
-            if (f9f.c(xmlPullParser, concat)) {
-                String concat3 = str2.concat(":Mime");
-                String concat4 = str2.concat(":Semantic");
-                String concat5 = str2.concat(":Length");
-                String concat6 = str2.concat(":Padding");
-                String a2 = f9f.a(xmlPullParser, concat3);
-                String a3 = f9f.a(xmlPullParser, concat4);
-                String a4 = f9f.a(xmlPullParser, concat5);
-                String a5 = f9f.a(xmlPullParser, concat6);
-                if (a2 == null || a3 == null) {
-                    return de9.e;
-                }
-                p.c(new yk7(a2, a3, a4 != null ? Long.parseLong(a4) : 0L, a5 != null ? Long.parseLong(a5) : 0L));
+    public final void b(ph1 ph1Var) {
+        zpd zpdVar = this.a;
+        int i = this.b;
+        if (i == 1) {
+            ph1Var.a(zpdVar);
+            return;
+        }
+        if (i == 2) {
+            ph1Var.b(zpdVar);
+            return;
+        }
+        if (i == 3) {
+            ph1Var.c(zpdVar);
+        } else {
+            if (i == 4) {
+                ph1Var.d(zpdVar);
+                return;
             }
-        } while (!f9f.b(xmlPullParser, concat2));
-        return p.f();
+            Log.w("ChannelEventParcelable", "Unknown type: " + i);
+        }
+    }
+
+    public final String toString() {
+        String valueOf = String.valueOf(this.a);
+        int i = this.b;
+        String num = i != 1 ? i != 2 ? i != 3 ? i != 4 ? Integer.toString(i) : "OUTPUT_CLOSED" : "INPUT_CLOSED" : "CHANNEL_CLOSED" : "CHANNEL_OPENED";
+        int i2 = this.c;
+        String num2 = i2 != 0 ? i2 != 1 ? i2 != 2 ? i2 != 3 ? Integer.toString(i2) : "CLOSE_REASON_LOCAL_CLOSE" : "CLOSE_REASON_REMOTE_CLOSE" : "CLOSE_REASON_DISCONNECTED" : "CLOSE_REASON_NORMAL";
+        StringBuilder l = utb.l("ChannelEventParcelable[, channel=", valueOf, ", type=", num, ", closeReason=");
+        l.append(num2);
+        l.append(", appErrorCode=");
+        l.append(this.d);
+        l.append("]");
+        return l.toString();
+    }
+
+    @Override // android.os.Parcelable
+    public final void writeToParcel(Parcel parcel, int i) {
+        int r = w4f.r(parcel, 20293);
+        w4f.k(parcel, 2, this.a, i);
+        w4f.q(parcel, 3, 4);
+        parcel.writeInt(this.b);
+        w4f.q(parcel, 4, 4);
+        parcel.writeInt(this.c);
+        w4f.q(parcel, 5, 4);
+        parcel.writeInt(this.d);
+        w4f.s(parcel, r);
     }
 }

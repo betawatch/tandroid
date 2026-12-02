@@ -1,74 +1,62 @@
 // default package
 
-import java.util.ArrayList;
+import java.util.HashMap;
 
-/* compiled from: r8-map-id-f62e236920763c998eb624a0ee24bec0d616b5d14d253ce5ce80e1d3a8d76c43 */
+/* compiled from: r8-map-id-a1fbd2bd6d1f506293aad2a8b3024b9d8b92e90e827b38a0958e3a1a37fff2c9 */
 /* loaded from: classes.dex */
-public final class na0 extends kh6 {
-    public final long a;
-    public final long b;
-    public final j80 c;
-    public final Integer d;
-    public final String e;
-    public final ArrayList f;
+public final class na0 {
+    public Object a;
+    public Object b;
+    public Object c;
+    public Object d;
+    public Object e = new uxb();
+    public Object f;
+    public Object g;
+    public Object h;
+    public Object i;
+    public Object j;
 
-    public na0(long j, long j2, j80 j80Var, Integer num, String str, ArrayList arrayList) {
-        h39 h39Var = h39.a;
-        this.a = j;
-        this.b = j2;
-        this.c = j80Var;
-        this.d = num;
-        this.e = str;
-        this.f = arrayList;
+    public na0(t84 t84Var, o84 o84Var, rmb rmbVar, int i, int i2, int i3, int i4) {
+        this.a = t84Var;
+        this.c = o84Var;
+        this.d = rmbVar;
+        this.f = rmbVar.a(t84Var.t, new rq3(this, (byte) 2));
+        this.g = new rjb(this, i);
+        this.h = new sjb(this, i2);
+        this.i = new tjb(this, i3);
+        this.j = new ujb(this, i4);
+        y30 y30Var = new y30(this, (byte) 3);
+        this.b = y30Var;
+        t84Var.m.a(y30Var);
     }
 
-    public final boolean equals(Object obj) {
-        if (obj == this) {
-            return true;
+    public final void a(String str, String str2) {
+        HashMap hashMap = (HashMap) this.h;
+        if (hashMap != null) {
+            hashMap.put(str, str2);
+        } else {
+            knb.g("Property \"autoMetadata\" has not been set");
         }
-        if (!(obj instanceof kh6)) {
-            return false;
-        }
-        na0 na0Var = (na0) ((kh6) obj);
-        if (this.a != na0Var.a || this.b != na0Var.b || !this.c.equals(na0Var.c)) {
-            return false;
-        }
-        Integer num = na0Var.d;
-        Integer num2 = this.d;
-        if (num2 == null) {
-            if (num != null) {
-                return false;
-            }
-        } else if (!num2.equals(num)) {
-            return false;
-        }
-        String str = na0Var.e;
-        String str2 = this.e;
-        if (str2 == null) {
-            if (str != null) {
-                return false;
-            }
-        } else if (!str2.equals(str)) {
-            return false;
-        }
-        if (!this.f.equals(na0Var.f)) {
-            return false;
-        }
-        Object obj2 = h39.a;
-        return obj2.equals(obj2);
     }
 
-    public final int hashCode() {
-        long j = this.a;
-        long j2 = this.b;
-        int hashCode = (((((((int) ((j >>> 32) ^ j)) ^ 1000003) * 1000003) ^ ((int) ((j2 >>> 32) ^ j2))) * 1000003) ^ this.c.hashCode()) * 1000003;
-        Integer num = this.d;
-        int hashCode2 = (hashCode ^ (num == null ? 0 : num.hashCode())) * 1000003;
-        String str = this.e;
-        return ((((hashCode2 ^ (str != null ? str.hashCode() : 0)) * 1000003) ^ this.f.hashCode()) * 1000003) ^ h39.a.hashCode();
-    }
-
-    public final String toString() {
-        return "LogRequest{requestTimeMs=" + this.a + ", requestUptimeMs=" + this.b + ", clientInfo=" + this.c + ", logSource=" + this.d + ", logSourceName=" + this.e + ", logEvents=" + this.f + ", qosTier=" + h39.a + "}";
+    public final oa0 b() {
+        String str = ((String) this.a) == null ? " transportName" : "";
+        if (((m54) this.e) == null) {
+            str = str.concat(" encodedPayload");
+        }
+        if (((Long) this.f) == null) {
+            str = str.concat(" eventMillis");
+        }
+        if (((Long) this.g) == null) {
+            str = str.concat(" uptimeMillis");
+        }
+        if (((HashMap) this.h) == null) {
+            str = str.concat(" autoMetadata");
+        }
+        if (str.isEmpty()) {
+            return new oa0((String) this.a, (Integer) this.c, (m54) this.e, ((Long) this.f).longValue(), ((Long) this.g).longValue(), (HashMap) this.h, (Integer) this.d, (String) this.b, (byte[]) this.i, (byte[]) this.j);
+        }
+        knb.g("Missing required properties:".concat(str));
+        return null;
     }
 }

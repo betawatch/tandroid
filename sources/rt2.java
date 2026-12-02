@@ -1,23 +1,31 @@
 // default package
 
-import java.util.concurrent.TimeUnit;
-import java.util.function.LongSupplier;
-
-/* compiled from: r8-map-id-f62e236920763c998eb624a0ee24bec0d616b5d14d253ce5ce80e1d3a8d76c43 */
+/* compiled from: r8-map-id-a1fbd2bd6d1f506293aad2a8b3024b9d8b92e90e827b38a0958e3a1a37fff2c9 */
 /* loaded from: classes3.dex */
-public final class rt2 extends gl6 {
-    public final TimeUnit j;
+public final class rt2 extends qt2 {
+    public double d;
+    public double e;
+    public double f;
+    public double g;
 
-    public rt2(String str, LongSupplier longSupplier, TimeUnit timeUnit, int i) {
-        super(str, longSupplier, 0L, Long.MAX_VALUE, i);
-        this.j = timeUnit;
+    public final st2 u(eu2 eu2Var) {
+        double d = this.d;
+        r(d >= this.e && d <= this.f, Double.valueOf(d));
+        st2 st2Var = new st2(s(), this.d, this.e, this.f, this.g, this.a);
+        q(eu2Var, st2Var);
+        return st2Var;
     }
 
-    public final long g(TimeUnit timeUnit) {
-        return timeUnit.convert(f(), this.j);
+    public final void v(double d) {
+        if (d >= 0.0d) {
+            this.g = d;
+        } else {
+            throw new IllegalArgumentException("precision " + d);
+        }
     }
 
-    public final String toString() {
-        return this.a + "=" + f() + " " + this.j;
+    public final void w() {
+        this.e = 0.0d;
+        this.f = Double.MAX_VALUE;
     }
 }

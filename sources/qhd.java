@@ -1,41 +1,55 @@
 // default package
 
 import android.content.Context;
-import j$.util.DesugarCollections;
-import java.util.List;
+import android.os.Bundle;
+import android.util.Log;
+import com.google.android.gms.tasks.Continuation;
+import com.google.android.gms.tasks.Task;
+import java.io.IOException;
 
-/* compiled from: r8-map-id-f62e236920763c998eb624a0ee24bec0d616b5d14d253ce5ce80e1d3a8d76c43 */
+/* compiled from: r8-map-id-a1fbd2bd6d1f506293aad2a8b3024b9d8b92e90e827b38a0958e3a1a37fff2c9 */
 /* loaded from: classes.dex */
-public final class qhd {
-    public final Context a;
-    public final String b;
-    public final dgd c;
-    public final zd1 d;
-    public final bnd e;
+public final /* synthetic */ class qhd implements Continuation, xb6, js2, wse {
+    public static final /* synthetic */ qhd b = new qhd(0);
+    public final /* synthetic */ byte a;
 
-    public qhd(Context context, zd1 zd1Var, bnd bndVar) {
-        String s;
-        boolean isEmpty = DesugarCollections.unmodifiableList(zd1Var.b).isEmpty();
-        String str = zd1Var.a;
-        if (isEmpty) {
-            s = c1e.a(str);
-        } else {
-            List unmodifiableList = DesugarCollections.unmodifiableList(zd1Var.b);
-            if (str == null) {
-                te6.i("applicationId cannot be null");
-                throw null;
-            }
-            if (unmodifiableList == null) {
-                te6.i("namespaces cannot be null");
-                throw null;
-            }
-            s = xhb.s(new xhb(str, unmodifiableList));
+    public /* synthetic */ qhd(byte b2) {
+        this.a = b2;
+    }
+
+    @Override // xb6
+    public final void R(Object obj) {
+        ((b45) obj).getClass();
+    }
+
+    @Override // js2
+    public final Object X(rn2 rn2Var) {
+        switch (this.a) {
+            case 2:
+                synchronized (hpf.class) {
+                    hpf.a(new snf());
+                }
+                return new lhe();
+            default:
+                return new apa((Context) rn2Var.b(Context.class));
         }
-        this.c = new dgd(this);
-        this.a = context.getApplicationContext();
-        x1f.f(s);
-        this.b = s;
-        this.d = zd1Var;
-        this.e = bndVar;
+    }
+
+    @Override // wse
+    public final byte[] a(int i, int i2, byte[] bArr) {
+        byte[] bArr2 = new byte[i2];
+        System.arraycopy(bArr, i, bArr2, 0, i2);
+        return bArr2;
+    }
+
+    @Override // com.google.android.gms.tasks.Continuation
+    public final /* synthetic */ Object then(Task task) {
+        if (task.isSuccessful()) {
+            return (Bundle) task.getResult();
+        }
+        if (Log.isLoggable("Rpc", 3)) {
+            Log.d("Rpc", "Error making request: ".concat(String.valueOf(task.getException())));
+        }
+        throw new IOException("SERVICE_NOT_AVAILABLE", task.getException());
     }
 }

@@ -1,66 +1,15 @@
 // default package
 
-import org.telegram.tgnet.TLObject;
+/* compiled from: r8-map-id-a1fbd2bd6d1f506293aad2a8b3024b9d8b92e90e827b38a0958e3a1a37fff2c9 */
+/* loaded from: classes3.dex */
+public final class ut2 extends qt2 {
+    public float d;
 
-/* compiled from: r8-map-id-f62e236920763c998eb624a0ee24bec0d616b5d14d253ce5ce80e1d3a8d76c43 */
-/* loaded from: classes.dex */
-public final /* synthetic */ class ut2 implements Runnable {
-    public final /* synthetic */ byte a;
-    public final /* synthetic */ b17 b;
-    public final /* synthetic */ a07 c;
-
-    public /* synthetic */ ut2(b17 b17Var, a07 a07Var, byte b) {
-        this.a = b;
-        this.b = b17Var;
-        this.c = a07Var;
-    }
-
-    @Override // java.lang.Runnable
-    public final void run() {
-        byte b = this.a;
-        a07 a07Var = this.c;
-        b17 b17Var = this.b;
-        switch (b) {
-            case 0:
-                if (!b17Var.i()) {
-                    if (b17Var.x) {
-                        if (!b17.j(a07Var)) {
-                            if (b17Var.h(a07Var)) {
-                                b17Var.x = false;
-                            }
-                        }
-                    }
-                    b17Var.e.getClass();
-                    break;
-                }
-                break;
-            case 1:
-                b17Var.g.S(a07Var, TLObject.FLAG_31, 1, v27.X(new h27((byte) 7)));
-                break;
-            case 2:
-                b17Var.g.S(a07Var, TLObject.FLAG_31, 9, v27.X(new h27((byte) 12)));
-                break;
-            case 3:
-                b17Var.g.S(a07Var, TLObject.FLAG_31, 7, v27.X(new h27((byte) 9)));
-                break;
-            case 4:
-                b17Var.g.S(a07Var, TLObject.FLAG_31, 12, v27.X(new h27((byte) 11)));
-                break;
-            case 5:
-                b17Var.g.S(a07Var, TLObject.FLAG_31, 11, v27.X(new h27((byte) 8)));
-                break;
-            case 6:
-                b17Var.g.S(a07Var, TLObject.FLAG_31, 3, v27.X(new h27((byte) 13)));
-                break;
-            case 7:
-                b17Var.g.S(a07Var, TLObject.FLAG_31, 1, v27.X(new h27((byte) 7)));
-                break;
-            case 8:
-                b17Var.g.Q(a07Var, TLObject.FLAG_31);
-                break;
-            default:
-                b17Var.g.Q(a07Var, TLObject.FLAG_31);
-                break;
-        }
+    public final vt2 u(eu2 eu2Var) {
+        float f = this.d;
+        r(f >= -3.4028235E38f && f <= Float.MAX_VALUE, Float.valueOf(f));
+        vt2 vt2Var = new vt2(s(), this.a, this.d);
+        q(eu2Var, vt2Var);
+        return vt2Var;
     }
 }

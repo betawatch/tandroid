@@ -1,78 +1,91 @@
 // default package
 
-import android.text.TextUtils;
-import java.util.ArrayList;
+import android.R;
+import android.content.ClipData;
+import android.content.ClipboardManager;
+import android.view.ActionMode;
+import android.view.Menu;
+import android.view.MenuItem;
+import org.telegram.ui.Components.EditTextBoldCursor;
 
-/* compiled from: r8-map-id-f62e236920763c998eb624a0ee24bec0d616b5d14d253ce5ce80e1d3a8d76c43 */
-/* loaded from: classes3.dex */
-public final class dm2 {
-    public static ArrayList f;
-    public final String a;
-    public final int b;
-    public final int c;
-    public final int[] d;
-    public final ArrayList e = new ArrayList();
+/* compiled from: r8-map-id-a1fbd2bd6d1f506293aad2a8b3024b9d8b92e90e827b38a0958e3a1a37fff2c9 */
+/* loaded from: classes2.dex */
+public final class dm2 implements ActionMode.Callback {
+    public final /* synthetic */ byte a;
+    public final /* synthetic */ EditTextBoldCursor b;
 
-    public dm2(String str) {
-        str = str == null ? "." : str;
-        this.a = str;
-        String[] split = str.split("/");
-        int length = split.length;
-        this.c = length;
-        this.d = new int[length];
-        int i = 0;
-        for (int i2 = 0; i2 < split.length; i2++) {
-            this.d[i2] = split[i2].length();
-            i = Math.max(i, split[i2].length());
-        }
-        this.b = i;
-        for (int i3 = 0; i3 < split.length; i3++) {
-            for (int i4 = 0; i4 < split[i3].length(); i4++) {
-                this.e.add(new cm2(this, i4, i3));
-            }
+    public /* synthetic */ dm2(EditTextBoldCursor editTextBoldCursor, byte b) {
+        this.a = b;
+        this.b = editTextBoldCursor;
+    }
+
+    @Override // android.view.ActionMode.Callback
+    public final boolean onActionItemClicked(ActionMode actionMode, MenuItem menuItem) {
+        ClipboardManager clipboardManager;
+        ClipData primaryClip;
+        int i;
+        switch (this.a) {
+            case 0:
+                em2 em2Var = (em2) this.b;
+                if (menuItem.getItemId() == 16908322) {
+                    ql2 ql2Var = em2Var.getParent() instanceof ql2 ? (ql2) em2Var.getParent() : null;
+                    if (ql2Var != null && (clipboardManager = (ClipboardManager) em2Var.getContext().getSystemService(ClipboardManager.class)) != null && (primaryClip = clipboardManager.getPrimaryClip()) != null) {
+                        String charSequence = primaryClip.getItemAt(0).getText().toString();
+                        try {
+                            i = Integer.parseInt(charSequence);
+                        } catch (Exception unused) {
+                            i = -1;
+                        }
+                        if (i > 0) {
+                            ql2Var.c(charSequence, true);
+                        }
+                    }
+                    em2Var.m();
+                }
+                return true;
+            default:
+                return false;
         }
     }
 
-    public static ArrayList a() {
-        if (f == null) {
-            ArrayList arrayList = new ArrayList();
-            f = arrayList;
-            arrayList.add(new dm2("./."));
-            f.add(new dm2(".."));
-            f.add(new dm2("../."));
-            f.add(new dm2("./.."));
-            f.add(new dm2("././."));
-            f.add(new dm2("..."));
-            f.add(new dm2("../.."));
-            f.add(new dm2("./../.."));
-            f.add(new dm2("../../."));
-            f.add(new dm2("../../.."));
-            boolean z = r11.a;
+    @Override // android.view.ActionMode.Callback
+    public final boolean onCreateActionMode(ActionMode actionMode, Menu menu) {
+        switch (this.a) {
+            case 0:
+                menu.add(0, R.id.paste, 0, R.string.paste);
+                break;
         }
-        return f;
+        return true;
     }
 
-    public static int b() {
-        ArrayList a = a();
-        int size = a.size();
-        int i = 0;
-        int i2 = 0;
-        while (i2 < size) {
-            Object obj = a.get(i2);
-            i2++;
-            i = Math.max(i, ((dm2) obj).e.size());
-        }
-        return i;
+    @Override // android.view.ActionMode.Callback
+    public final void onDestroyActionMode(ActionMode actionMode) {
+        byte b = this.a;
     }
 
-    public final boolean equals(Object obj) {
-        if (!(obj instanceof dm2)) {
-            return false;
+    @Override // android.view.ActionMode.Callback
+    public final boolean onPrepareActionMode(ActionMode actionMode, Menu menu) {
+        switch (this.a) {
+            case 0:
+                break;
+            default:
+                if (((nl9) this.b).length() == 0) {
+                    for (int size = menu.size() - 1; size >= 0; size--) {
+                        int itemId = menu.getItem(size).getItemId();
+                        if (itemId != 16908322 && itemId != 16908337) {
+                            menu.removeItem(itemId);
+                        }
+                    }
+                    break;
+                }
+                break;
         }
-        return TextUtils.equals(this.a, ((dm2) obj).a);
+        return true;
     }
 
-    public final String toString() {
-        return this.a;
+    private final void a(ActionMode actionMode) {
+    }
+
+    private final void b(ActionMode actionMode) {
     }
 }

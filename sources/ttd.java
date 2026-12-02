@@ -1,25 +1,19 @@
 // default package
 
-/* compiled from: r8-map-id-f62e236920763c998eb624a0ee24bec0d616b5d14d253ce5ce80e1d3a8d76c43 */
+/* compiled from: r8-map-id-a1fbd2bd6d1f506293aad2a8b3024b9d8b92e90e827b38a0958e3a1a37fff2c9 */
 /* loaded from: classes.dex */
-public final class ttd {
-    public static final ttd c;
-    public static final ttd d;
-    public final boolean a;
-    public final RuntimeException b;
+public final class ttd implements xv7 {
+    public static final ttd a = new ttd();
 
     static {
-        if (lud.f) {
-            d = null;
-            c = null;
-        } else {
-            d = new ttd(false, null);
-            c = new ttd(true, null);
-        }
+        utb.y(utb.n(rid.class, utb.r(utb.n(rid.class, utb.r(utb.n(rid.class, new ohd(1)), 2)), 3)));
     }
 
-    public ttd(boolean z, RuntimeException runtimeException) {
-        this.a = z;
-        this.b = runtimeException;
+    @Override // o54
+    public final /* synthetic */ void a(Object obj, Object obj2) {
+        if (obj != null) {
+            throw new ClassCastException();
+        }
+        throw null;
     }
 }

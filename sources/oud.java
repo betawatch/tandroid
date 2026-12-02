@@ -1,19 +1,45 @@
 // default package
 
-/* compiled from: r8-map-id-f62e236920763c998eb624a0ee24bec0d616b5d14d253ce5ce80e1d3a8d76c43 */
+import java.nio.ByteBuffer;
+import java.nio.charset.Charset;
+
 /* loaded from: classes.dex */
-public final class oud implements hv7 {
-    public static final oud a = new oud();
+public abstract class oud {
+    public static final Charset a = Charset.forName("UTF-8");
+    public static final byte[] b;
 
     static {
-        psb.z(psb.o(shd.class, psb.s(psb.o(shd.class, psb.s(psb.o(shd.class, psb.s(psb.o(shd.class, new pgd(1)), 2)), 3)), 4)));
+        Charset.forName("ISO-8859-1");
+        byte[] bArr = new byte[0];
+        b = bArr;
+        ByteBuffer.wrap(bArr);
+        int length = bArr.length;
+        try {
+            if (length < 0) {
+                throw new fwd("CodedInputStream encountered an embedded string or message which claimed to have negative size.");
+            }
+            if ((0 - 0) + length > Integer.MAX_VALUE) {
+                throw fwd.a();
+            }
+        } catch (fwd e) {
+            throw new IllegalArgumentException(e);
+        }
     }
 
-    @Override // t44
-    public final /* synthetic */ void a(Object obj, Object obj2) {
-        if (obj != null) {
-            throw new ClassCastException();
+    public static fud a(Object obj, Object obj2) {
+        fud fudVar = (fud) ((skd) obj);
+        dud dudVar = (dud) fudVar.a(5);
+        dudVar.a(fudVar);
+        skd skdVar = (skd) obj2;
+        if (dudVar.a.getClass().isInstance(skdVar)) {
+            dudVar.a((fud) skdVar);
+            return dudVar.c();
         }
-        throw null;
+        of6.i("mergeFrom(MessageLite) can only merge messages of the same type.");
+        return null;
+    }
+
+    public static int b(long j) {
+        return (int) (j ^ (j >>> 32));
     }
 }

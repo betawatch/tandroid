@@ -1,43 +1,72 @@
 // default package
 
+import android.graphics.Canvas;
+import android.graphics.RectF;
+import android.view.ViewGroup;
+import org.telegram.messenger.ImageReceiver;
+import org.telegram.ui.ActionBar.a;
+import org.telegram.ui.ActionBar.e;
 import org.telegram.ui.ProfileActivity;
 
-/* compiled from: r8-map-id-f62e236920763c998eb624a0ee24bec0d616b5d14d253ce5ce80e1d3a8d76c43 */
+/* compiled from: r8-map-id-a1fbd2bd6d1f506293aad2a8b3024b9d8b92e90e827b38a0958e3a1a37fff2c9 */
 /* loaded from: classes2.dex */
-public final /* synthetic */ class wv8 implements Runnable {
-    public final /* synthetic */ byte a;
-    public final /* synthetic */ xv8 b;
+public final class wv8 extends ij8 {
+    public final /* synthetic */ ProfileActivity T;
 
-    public /* synthetic */ wv8(xv8 xv8Var, byte b) {
-        this.a = b;
-        this.b = xv8Var;
+    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
+    public wv8(ProfileActivity profileActivity, ViewGroup viewGroup, ViewGroup viewGroup2) {
+        super(viewGroup, viewGroup2);
+        this.T = profileActivity;
     }
 
-    @Override // java.lang.Runnable
-    public final void run() {
-        byte b = this.a;
-        xv8 xv8Var = this.b;
-        switch (b) {
-            case 0:
-                ProfileActivity profileActivity = xv8Var.t0;
-                kv8 kv8Var = profileActivity.T5;
-                if (kv8Var != null) {
-                    kv8Var.dismiss();
-                    profileActivity.T5 = null;
-                    break;
-                }
-                break;
-            default:
-                try {
-                    ub9 currentListView = xv8Var.n0.O.getCurrentListView();
-                    if (currentListView != null && currentListView.getAdapter() != null) {
-                        currentListView.getAdapter().f();
-                        break;
-                    }
-                } catch (Throwable unused) {
-                    return;
-                }
-                break;
+    @Override // ij8
+    public final void d(Canvas canvas, float f, float f2, float f3, float f4, float f5) {
+        a aVar;
+        a aVar2;
+        a aVar3;
+        if (f > 0.0f) {
+            RectF rectF = ol.P;
+            ProfileActivity profileActivity = this.T;
+            rectF.set(0.0f, 0.0f, profileActivity.o0.getMeasuredWidth(), ol.M(30.0f) + profileActivity.o0.getMeasuredHeight());
+            canvas.saveLayerAlpha(rectF, (int) (255.0f * f), 31);
+            profileActivity.Z.draw(canvas);
+            canvas.save();
+            aVar = ((e) profileActivity).actionBar;
+            float x = aVar.getX();
+            aVar2 = ((e) profileActivity).actionBar;
+            canvas.translate(x, aVar2.getY());
+            aVar3 = ((e) profileActivity).actionBar;
+            aVar3.draw(canvas);
+            canvas.restore();
+            o79 o79Var = profileActivity.s;
+            if (o79Var != null && o79Var.getVisibility() == 0 && profileActivity.s.getAlpha() > 0.0f) {
+                canvas.save();
+                float f6 = (f * 0.5f) + 0.5f;
+                canvas.scale(f6, f6, (profileActivity.s.getMeasuredWidth() / 2.0f) + profileActivity.s.getX(), (profileActivity.s.getMeasuredHeight() / 2.0f) + profileActivity.s.getY());
+                canvas.translate(profileActivity.s.getX(), profileActivity.s.getY());
+                profileActivity.s.draw(canvas);
+                canvas.restore();
+            }
+            canvas.restore();
         }
+    }
+
+    @Override // ij8
+    public final void f() {
+        super.f();
+        ProfileActivity profileActivity = this.T;
+        profileActivity.fragmentView.invalidate();
+        for (int i = 0; i < profileActivity.o0.getChildCount(); i++) {
+            profileActivity.o0.getChildAt(i).invalidate();
+        }
+        o79 o79Var = profileActivity.s;
+        if (o79Var != null) {
+            o79Var.invalidate();
+        }
+    }
+
+    @Override // ij8
+    public final boolean j(ViewGroup viewGroup, ImageReceiver imageReceiver) {
+        return super.j(viewGroup, imageReceiver) && this.T.a.getScrollState() != 1;
     }
 }

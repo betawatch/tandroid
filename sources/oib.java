@@ -1,52 +1,75 @@
 // default package
 
-import org.telegram.tgnet.TLObject;
+import android.os.Parcel;
+import android.os.Parcelable;
 
-/* compiled from: r8-map-id-f62e236920763c998eb624a0ee24bec0d616b5d14d253ce5ce80e1d3a8d76c43 */
+/* compiled from: r8-map-id-a1fbd2bd6d1f506293aad2a8b3024b9d8b92e90e827b38a0958e3a1a37fff2c9 */
 /* loaded from: classes.dex */
-public abstract class oib extends nib {
-    public static Integer b(String str) {
-        boolean z;
-        int i;
-        int i2;
-        str.getClass();
-        int length = str.length();
-        if (length == 0) {
-            return null;
+public final class oib implements Comparable, Parcelable {
+    public static final Parcelable.Creator<oib> CREATOR = new j17((byte) 20);
+    public static final String d;
+    public static final String e;
+    public static final String f;
+    public final int a;
+    public final int b;
+    public final int c;
+
+    static {
+        String str = hic.a;
+        d = "0";
+        e = "1";
+        f = "2";
+    }
+
+    public oib(Parcel parcel) {
+        this.a = parcel.readInt();
+        this.b = parcel.readInt();
+        this.c = parcel.readInt();
+    }
+
+    @Override // java.lang.Comparable
+    public final int compareTo(Object obj) {
+        oib oibVar = (oib) obj;
+        int i = this.a - oibVar.a;
+        return (i == 0 && (i = this.b - oibVar.b) == 0) ? this.c - oibVar.c : i;
+    }
+
+    @Override // android.os.Parcelable
+    public final int describeContents() {
+        return 0;
+    }
+
+    public final boolean equals(Object obj) {
+        if (this == obj) {
+            return true;
         }
-        int i3 = 0;
-        char charAt = str.charAt(0);
-        int i4 = -2147483647;
-        if (uu5.b(charAt, 48) < 0) {
-            i = 1;
-            if (length == 1) {
-                return null;
+        if (obj != null && oib.class == obj.getClass()) {
+            oib oibVar = (oib) obj;
+            if (this.a == oibVar.a && this.b == oibVar.b && this.c == oibVar.c) {
+                return true;
             }
-            if (charAt == '+') {
-                z = false;
-            } else {
-                if (charAt != '-') {
-                    return null;
-                }
-                i4 = TLObject.FLAG_31;
-                z = true;
-            }
-        } else {
-            z = false;
-            i = 0;
         }
-        int i5 = -59652323;
-        while (i < length) {
-            int digit = Character.digit((int) str.charAt(i), 10);
-            if (digit < 0) {
-                return null;
-            }
-            if ((i3 < i5 && (i5 != -59652323 || i3 < (i5 = i4 / 10))) || (i2 = i3 * 10) < i4 + digit) {
-                return null;
-            }
-            i3 = i2 - digit;
-            i++;
-        }
-        return z ? Integer.valueOf(i3) : Integer.valueOf(-i3);
+        return false;
+    }
+
+    public final int hashCode() {
+        return (((this.a * 31) + this.b) * 31) + this.c;
+    }
+
+    public final String toString() {
+        return this.a + "." + this.b + "." + this.c;
+    }
+
+    @Override // android.os.Parcelable
+    public final void writeToParcel(Parcel parcel, int i) {
+        parcel.writeInt(this.a);
+        parcel.writeInt(this.b);
+        parcel.writeInt(this.c);
+    }
+
+    public oib(int i, int i2, int i3) {
+        this.a = i;
+        this.b = i2;
+        this.c = i3;
     }
 }

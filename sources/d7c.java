@@ -1,108 +1,51 @@
 // default package
 
-import org.telegram.tgnet.TLObject;
+import android.content.Context;
+import android.view.View;
+import org.telegram.tgnet.TLRPC;
 
-/* compiled from: r8-map-id-f62e236920763c998eb624a0ee24bec0d616b5d14d253ce5ce80e1d3a8d76c43 */
-/* loaded from: classes.dex */
-public final class d7c {
-    public final u6c a;
-    public final int b;
-    public final long[] c;
-    public final int[] d;
-    public final int e;
-    public final long[] f;
-    public final int[] g;
-    public final int[] h;
-    public final long i;
-    public final boolean j;
+/* compiled from: r8-map-id-a1fbd2bd6d1f506293aad2a8b3024b9d8b92e90e827b38a0958e3a1a37fff2c9 */
+/* loaded from: classes2.dex */
+public final class d7c extends bec {
+    public static final /* synthetic */ int b = 0;
 
-    public d7c(u6c u6cVar, long[] jArr, int[] iArr, int i, long[] jArr2, int[] iArr2, int[] iArr3, boolean z, long j, int i2) {
-        y1f.f(iArr.length == jArr2.length);
-        y1f.f(jArr.length == jArr2.length);
-        y1f.f(iArr2.length == jArr2.length);
-        this.a = u6cVar;
-        this.c = jArr;
-        this.d = iArr;
-        this.e = i;
-        this.f = jArr2;
-        this.g = iArr2;
-        this.h = iArr3;
-        this.j = z;
-        this.i = j;
-        this.b = i2;
-        if (iArr2.length > 0) {
-            int length = iArr2.length - 1;
-            iArr2[length] = iArr2[length] | TLObject.FLAG_29;
-        }
+    static {
+        bec.h(new d7c());
     }
 
-    public final int a(long j) {
-        long[] jArr = this.f;
-        if (jArr.length <= 0) {
-            return -1;
-        }
-        int i = 0;
-        if (this.j) {
-            return mhc.f(jArr, j, false);
-        }
-        int[] iArr = this.h;
-        int length = iArr.length - 1;
-        int i2 = -1;
-        while (i <= length) {
-            int g = zo8.g(length, i, 2, i);
-            if (jArr[iArr[g]] <= j) {
-                i = g + 1;
-                i2 = g;
-            } else {
-                length = g - 1;
-            }
-        }
-        if (i2 == -1) {
-            return -1;
-        }
-        long j2 = jArr[iArr[i2]];
-        if (j2 == j) {
-            while (i2 > 0 && jArr[iArr[i2 - 1]] == j2) {
-                i2--;
-            }
-        }
-        return iArr[i2];
-    }
-
-    public final int b(long j) {
-        long[] jArr = this.f;
-        if (jArr.length <= 0) {
-            return -1;
-        }
-        if (this.j) {
-            return mhc.b(jArr, j, true);
-        }
-        int[] iArr = this.h;
-        int length = iArr.length - 1;
-        int i = 0;
-        int i2 = -1;
-        while (i <= length) {
-            int g = zo8.g(length, i, 2, i);
-            if (jArr[iArr[g]] >= j) {
-                length = g - 1;
-                i2 = g;
-            } else {
-                i = g + 1;
-            }
-        }
-        if (i2 == -1) {
-            return -1;
-        }
-        long j2 = jArr[iArr[i2]];
-        if (j2 == j) {
-            while (i2 < iArr.length - 1) {
-                int i3 = i2 + 1;
-                if (jArr[iArr[i3]] != j2) {
-                    break;
+    @Override // bec
+    public final void b(View view, cec cecVar, boolean z, lfc lfcVar, qfc qfcVar) {
+        e7c e7cVar = (e7c) view;
+        boolean z2 = false;
+        if (cecVar.s) {
+            e7cVar.f();
+        } else {
+            Object obj = cecVar.H;
+            if (obj == null) {
+                if (cecVar.d == -2) {
+                    e7cVar.c();
+                } else {
+                    e7cVar.d((cecVar.z & 1) != 0, cecVar.r, cecVar.e);
                 }
-                i2 = i3;
+            } else if (obj instanceof TLRPC.TL_forumTopic) {
+                boolean z3 = cecVar.J;
+                long j = cecVar.y;
+                if (z3) {
+                    e7cVar.b(j, (TLRPC.TL_forumTopic) obj, cecVar.e);
+                } else {
+                    e7cVar.g(j, (TLRPC.TL_forumTopic) obj, cecVar.e);
+                }
             }
         }
-        return iArr[i2];
+        e7cVar.M = b0e.a(cecVar.z, 8) ? ol.M(10.0f) : 0;
+        if (qfcVar != null && qfcVar.k3 && e7cVar.s) {
+            z2 = true;
+        }
+        e7cVar.setReorder(z2);
+    }
+
+    @Override // bec
+    public final View d(Context context, mc9 mc9Var, int i, stb stbVar) {
+        return new e7c(i, stbVar, context);
     }
 }

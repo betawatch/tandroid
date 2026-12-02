@@ -1,34 +1,11 @@
 // default package
 
-/* compiled from: r8-map-id-f62e236920763c998eb624a0ee24bec0d616b5d14d253ce5ce80e1d3a8d76c43 */
+import android.app.Notification;
+
+/* compiled from: r8-map-id-a1fbd2bd6d1f506293aad2a8b3024b9d8b92e90e827b38a0958e3a1a37fff2c9 */
 /* loaded from: classes.dex */
-public final /* synthetic */ class dt7 implements Runnable {
-    public final /* synthetic */ byte a;
-    public final /* synthetic */ pt7 b;
-    public final /* synthetic */ long c;
-    public final /* synthetic */ long d;
-
-    public /* synthetic */ dt7(pt7 pt7Var, long j, long j2, byte b) {
-        this.a = b;
-        this.b = pt7Var;
-        this.c = j;
-        this.d = j2;
-    }
-
-    @Override // java.lang.Runnable
-    public final void run() {
-        byte b = this.a;
-        long j = this.d;
-        long j2 = this.c;
-        pt7 pt7Var = this.b;
-        switch (b) {
-            case 0:
-                pt7Var.G = j2;
-                pt7Var.H = j;
-                break;
-            default:
-                pt7Var.i(j2, j);
-                break;
-        }
+public abstract class dt7 {
+    public static Notification.Action.Builder a(Notification.Action.Builder builder, boolean z) {
+        return builder.setAllowGeneratedReplies(z);
     }
 }

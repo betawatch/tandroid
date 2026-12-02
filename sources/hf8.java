@@ -1,20 +1,34 @@
 // default package
 
-import android.util.FloatProperty;
+import android.graphics.drawable.Drawable;
+import android.text.style.ClickableSpan;
+import android.widget.TextView;
+import org.telegram.ui.PhotoViewer;
 
-/* compiled from: r8-map-id-f62e236920763c998eb624a0ee24bec0d616b5d14d253ce5ce80e1d3a8d76c43 */
+/* compiled from: r8-map-id-a1fbd2bd6d1f506293aad2a8b3024b9d8b92e90e827b38a0958e3a1a37fff2c9 */
 /* loaded from: classes2.dex */
-public final class hf8 extends FloatProperty {
-    public hf8() {
-        super("progress");
+public final /* synthetic */ class hf8 implements jic {
+    public final /* synthetic */ byte a;
+    public final /* synthetic */ PhotoViewer b;
+
+    public /* synthetic */ hf8(PhotoViewer photoViewer, byte b) {
+        this.a = b;
+        this.b = photoViewer;
     }
 
-    @Override // android.util.Property
-    public final Object get(Object obj) {
-        return Float.valueOf(((xh8) obj).a);
-    }
-
-    public final void setValue(Object obj, float f) {
-        ((xh8) obj).b(f);
+    @Override // jic
+    public final void a(Object obj, Object obj2) {
+        byte b = this.a;
+        PhotoViewer photoViewer = this.b;
+        switch (b) {
+            case 0:
+                Drawable[] drawableArr = PhotoViewer.e9;
+                photoViewer.b1((ClickableSpan) obj, (TextView) obj2);
+                break;
+            default:
+                Drawable[] drawableArr2 = PhotoViewer.e9;
+                photoViewer.w(((Boolean) obj2).booleanValue(), false, (((Float) obj).floatValue() * 2.8f) + 0.2f);
+                break;
+        }
     }
 }

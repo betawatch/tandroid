@@ -1,16 +1,9 @@
 // default package
 
-/* compiled from: r8-map-id-f62e236920763c998eb624a0ee24bec0d616b5d14d253ce5ce80e1d3a8d76c43 */
-/* loaded from: classes.dex */
-public final class uo5 {
-    public final short a;
-    public final boolean b;
-    public final int c;
+import android.os.IInterface;
 
-    /* JADX WARN: Multi-variable type inference failed */
-    public uo5(int i, int i2, boolean z) {
-        this.a = i;
-        this.b = z;
-        this.c = i2;
-    }
+/* compiled from: r8-map-id-a1fbd2bd6d1f506293aad2a8b3024b9d8b92e90e827b38a0958e3a1a37fff2c9 */
+/* loaded from: classes.dex */
+public interface uo5 extends IInterface {
+    public static final String g = "android$support$v4$app$INotificationSideChannel".replace('$', '.');
 }

@@ -1,6 +1,30 @@
 // default package
 
-/* compiled from: r8-map-id-f62e236920763c998eb624a0ee24bec0d616b5d14d253ce5ce80e1d3a8d76c43 */
-/* loaded from: classes.dex */
-public abstract class nu9 {
+/* JADX WARN: Failed to restore enum class, 'enum' modifier and super class removed */
+/* JADX WARN: Unknown enum class pattern. Please report as an issue! */
+/* compiled from: r8-map-id-a1fbd2bd6d1f506293aad2a8b3024b9d8b92e90e827b38a0958e3a1a37fff2c9 */
+/* loaded from: classes3.dex */
+public final class nu9 {
+    public static final nu9 a;
+    public static final nu9 b;
+    public static final nu9 c;
+    public static final /* synthetic */ nu9[] d;
+
+    static {
+        nu9 nu9Var = new nu9("HIGH", 0);
+        a = nu9Var;
+        nu9 nu9Var2 = new nu9("MEDIUM", 1);
+        b = nu9Var2;
+        nu9 nu9Var3 = new nu9("LOW", 2);
+        c = nu9Var3;
+        d = new nu9[]{nu9Var, nu9Var2, nu9Var3};
+    }
+
+    public static nu9 valueOf(String str) {
+        return (nu9) Enum.valueOf(nu9.class, str);
+    }
+
+    public static nu9[] values() {
+        return (nu9[]) d.clone();
+    }
 }

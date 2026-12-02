@@ -1,30 +1,35 @@
 // default package
 
-import org.telegram.messenger.voip.VoIPService;
+import android.animation.ValueAnimator;
+import android.view.WindowManager;
 
-/* compiled from: r8-map-id-f62e236920763c998eb624a0ee24bec0d616b5d14d253ce5ce80e1d3a8d76c43 */
-/* loaded from: classes.dex */
-public final /* synthetic */ class erc implements ohc {
+/* compiled from: r8-map-id-a1fbd2bd6d1f506293aad2a8b3024b9d8b92e90e827b38a0958e3a1a37fff2c9 */
+/* loaded from: classes2.dex */
+public final class erc implements ValueAnimator.AnimatorUpdateListener {
     public final /* synthetic */ byte a;
-    public final /* synthetic */ VoIPService b;
+    public final /* synthetic */ hrc b;
 
-    public /* synthetic */ erc(VoIPService voIPService, byte b) {
+    public /* synthetic */ erc(hrc hrcVar, byte b) {
         this.a = b;
-        this.b = voIPService;
+        this.b = hrcVar;
     }
 
-    @Override // ohc
-    public final void a(Object obj, Object obj2) {
+    @Override // android.animation.ValueAnimator.AnimatorUpdateListener
+    public final void onAnimationUpdate(ValueAnimator valueAnimator) {
         byte b = this.a;
-        VoIPService voIPService = this.b;
-        Boolean bool = (Boolean) obj;
-        Boolean bool2 = (Boolean) obj2;
+        hrc hrcVar = this.b;
         switch (b) {
             case 0:
-                voIPService.lambda$switchToSpeaker$88(bool, bool2);
+                float floatValue = ((Float) valueAnimator.getAnimatedValue()).floatValue();
+                WindowManager.LayoutParams layoutParams = hrcVar.d;
+                layoutParams.x = (int) floatValue;
+                ol.O3(hrcVar.c, hrcVar.a, layoutParams);
                 break;
             default:
-                voIPService.lambda$toggleSpeakerphoneOrShowRouteSheet$92(bool, bool2);
+                float floatValue2 = ((Float) valueAnimator.getAnimatedValue()).floatValue();
+                WindowManager.LayoutParams layoutParams2 = hrcVar.d;
+                layoutParams2.y = (int) floatValue2;
+                ol.O3(hrcVar.c, hrcVar.a, layoutParams2);
                 break;
         }
     }

@@ -1,40 +1,11 @@
 // default package
 
+/* compiled from: r8-map-id-a1fbd2bd6d1f506293aad2a8b3024b9d8b92e90e827b38a0958e3a1a37fff2c9 */
 /* loaded from: classes.dex */
-public abstract /* synthetic */ class gsd {
-    public static final /* synthetic */ int[] a;
-    public static final /* synthetic */ int[] b;
+public abstract class gsd {
+    public static final /* synthetic */ int a = 0;
 
     static {
-        int[] iArr = new int[rvd.values().length];
-        b = iArr;
-        try {
-            iArr[rvd.r.ordinal()] = 1;
-        } catch (NoSuchFieldError unused) {
-        }
-        try {
-            b[rvd.w.ordinal()] = 2;
-        } catch (NoSuchFieldError unused2) {
-        }
-        try {
-            int[] iArr2 = b;
-            rvd rvdVar = rvd.b;
-            iArr2[6] = 3;
-        } catch (NoSuchFieldError unused3) {
-        }
-        int[] iArr3 = new int[zo8.G(4).length];
-        a = iArr3;
-        try {
-            iArr3[3] = 1;
-        } catch (NoSuchFieldError unused4) {
-        }
-        try {
-            a[1] = 2;
-        } catch (NoSuchFieldError unused5) {
-        }
-        try {
-            a[0] = 3;
-        } catch (NoSuchFieldError unused6) {
-        }
+        gsd.class.getClassLoader();
     }
 }

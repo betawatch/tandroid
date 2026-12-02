@@ -1,36 +1,73 @@
 // default package
 
-import java.util.AbstractList;
-import java.util.ArrayList;
+import j$.util.concurrent.ConcurrentHashMap;
+import org.telegram.messenger.MediaController;
 
-/* compiled from: r8-map-id-f62e236920763c998eb624a0ee24bec0d616b5d14d253ce5ce80e1d3a8d76c43 */
-/* loaded from: classes3.dex */
-public final class hr6 {
-    public final int a;
-    public final boolean b;
-    public final String c;
-    public final rr6 d;
-    public final AbstractList e;
-    public final hv4 f;
-    public final eo3 g;
+/* compiled from: r8-map-id-a1fbd2bd6d1f506293aad2a8b3024b9d8b92e90e827b38a0958e3a1a37fff2c9 */
+/* loaded from: classes.dex */
+public final /* synthetic */ class hr6 implements Runnable {
+    public final /* synthetic */ byte a;
+    public final /* synthetic */ boolean[] b;
+    public final /* synthetic */ pd c;
 
-    public hr6(hv4 hv4Var, eo3 eo3Var) {
-        this.a = hv4Var.b;
-        this.c = hv4Var.c;
-        this.b = hv4Var.a == 2;
-        kv4 kv4Var = hv4Var.d;
-        this.d = kv4Var != null ? eo3Var.B(kv4Var) : null;
-        this.e = new aw4(hv4Var.e, eo3Var);
-        this.f = hv4Var;
-        this.g = eo3Var;
+    public /* synthetic */ hr6(pd pdVar, boolean[] zArr, byte b) {
+        this.a = b;
+        this.c = pdVar;
+        this.b = zArr;
     }
 
-    public hr6() {
-        this.a = -1;
-        this.c = null;
-        this.d = null;
-        this.e = new ArrayList();
-        this.f = null;
-        this.g = null;
+    @Override // java.lang.Runnable
+    public final void run() {
+        byte b = this.a;
+        boolean[] zArr = this.b;
+        pd pdVar = this.c;
+        switch (b) {
+            case 0:
+                ConcurrentHashMap concurrentHashMap = MediaController.W1;
+                if (!zArr[0]) {
+                    pdVar.show();
+                    break;
+                }
+                break;
+            case 1:
+                ConcurrentHashMap concurrentHashMap2 = MediaController.W1;
+                if (!zArr[0]) {
+                    pdVar.show();
+                    break;
+                }
+                break;
+            case 2:
+                ConcurrentHashMap concurrentHashMap3 = MediaController.W1;
+                try {
+                    if (pdVar.isShowing()) {
+                        pdVar.dismiss();
+                    } else {
+                        zArr[0] = true;
+                    }
+                    break;
+                } catch (Exception e) {
+                    ve4.g(e, true);
+                    return;
+                }
+            default:
+                ConcurrentHashMap concurrentHashMap4 = MediaController.W1;
+                try {
+                    if (pdVar.isShowing()) {
+                        pdVar.dismiss();
+                    } else {
+                        zArr[0] = true;
+                    }
+                    break;
+                } catch (Exception e2) {
+                    ve4.g(e2, true);
+                    return;
+                }
+        }
+    }
+
+    public /* synthetic */ hr6(boolean[] zArr, pd pdVar, byte b) {
+        this.a = b;
+        this.b = zArr;
+        this.c = pdVar;
     }
 }

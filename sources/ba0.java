@@ -1,132 +1,37 @@
 // default package
 
-import java.util.Arrays;
-import java.util.HashMap;
-
-/* compiled from: r8-map-id-f62e236920763c998eb624a0ee24bec0d616b5d14d253ce5ce80e1d3a8d76c43 */
+/* compiled from: r8-map-id-a1fbd2bd6d1f506293aad2a8b3024b9d8b92e90e827b38a0958e3a1a37fff2c9 */
 /* loaded from: classes.dex */
 public final class ba0 {
-    public final String a;
-    public final Integer b;
-    public final r44 c;
-    public final long d;
-    public final long e;
-    public final HashMap f;
-    public final Integer g;
-    public final String h;
-    public final byte[] i;
-    public final byte[] j;
+    public Double a;
+    public int b;
+    public boolean c;
+    public int d;
+    public long e;
+    public long f;
+    public byte g;
 
-    public ba0(String str, Integer num, r44 r44Var, long j, long j2, HashMap hashMap, Integer num2, String str2, byte[] bArr, byte[] bArr2) {
-        this.a = str;
-        this.b = num;
-        this.c = r44Var;
-        this.d = j;
-        this.e = j2;
-        this.f = hashMap;
-        this.g = num2;
-        this.h = str2;
-        this.i = bArr;
-        this.j = bArr2;
-    }
-
-    public final String a(String str) {
-        String str2 = (String) this.f.get(str);
-        return str2 == null ? "" : str2;
-    }
-
-    public final int b(String str) {
-        String str2 = (String) this.f.get(str);
-        if (str2 == null) {
-            return 0;
+    public final ca0 a() {
+        if (this.g == 31) {
+            return new ca0(this.a, this.b, this.c, this.d, this.e, this.f);
         }
-        return Integer.valueOf(str2).intValue();
-    }
-
-    public final aa0 c() {
-        aa0 aa0Var = new aa0();
-        String str = this.a;
-        if (str == null) {
-            u5d.j("Null transportName");
-            return null;
+        StringBuilder sb = new StringBuilder();
+        if ((this.g & 1) == 0) {
+            sb.append(" batteryVelocity");
         }
-        aa0Var.a = str;
-        aa0Var.c = this.b;
-        aa0Var.d = this.g;
-        aa0Var.b = this.h;
-        aa0Var.i = this.i;
-        aa0Var.j = this.j;
-        r44 r44Var = this.c;
-        if (r44Var == null) {
-            u5d.j("Null encodedPayload");
-            return null;
+        if ((this.g & 2) == 0) {
+            sb.append(" proximityOn");
         }
-        aa0Var.e = r44Var;
-        aa0Var.f = Long.valueOf(this.d);
-        aa0Var.g = Long.valueOf(this.e);
-        aa0Var.h = new HashMap(this.f);
-        return aa0Var;
-    }
-
-    public final boolean equals(Object obj) {
-        if (obj == this) {
-            return true;
+        if ((this.g & 4) == 0) {
+            sb.append(" orientation");
         }
-        if (!(obj instanceof ba0)) {
-            return false;
+        if ((this.g & 8) == 0) {
+            sb.append(" ramUsed");
         }
-        ba0 ba0Var = (ba0) obj;
-        if (!this.a.equals(ba0Var.a)) {
-            return false;
+        if ((this.g & 16) == 0) {
+            sb.append(" diskUsed");
         }
-        Integer num = ba0Var.b;
-        Integer num2 = this.b;
-        if (num2 == null) {
-            if (num != null) {
-                return false;
-            }
-        } else if (!num2.equals(num)) {
-            return false;
-        }
-        if (!this.c.equals(ba0Var.c) || this.d != ba0Var.d || this.e != ba0Var.e || !this.f.equals(ba0Var.f)) {
-            return false;
-        }
-        Integer num3 = ba0Var.g;
-        Integer num4 = this.g;
-        if (num4 == null) {
-            if (num3 != null) {
-                return false;
-            }
-        } else if (!num4.equals(num3)) {
-            return false;
-        }
-        String str = ba0Var.h;
-        String str2 = this.h;
-        if (str2 == null) {
-            if (str != null) {
-                return false;
-            }
-        } else if (!str2.equals(str)) {
-            return false;
-        }
-        return Arrays.equals(this.i, ba0Var.i) && Arrays.equals(this.j, ba0Var.j);
-    }
-
-    public final int hashCode() {
-        int hashCode = (this.a.hashCode() ^ 1000003) * 1000003;
-        Integer num = this.b;
-        int hashCode2 = (((hashCode ^ (num == null ? 0 : num.hashCode())) * 1000003) ^ this.c.hashCode()) * 1000003;
-        long j = this.d;
-        int i = (hashCode2 ^ ((int) ((j >>> 32) ^ j))) * 1000003;
-        long j2 = this.e;
-        int hashCode3 = (((i ^ ((int) ((j2 >>> 32) ^ j2))) * 1000003) ^ this.f.hashCode()) * 1000003;
-        Integer num2 = this.g;
-        int hashCode4 = (hashCode3 ^ (num2 == null ? 0 : num2.hashCode())) * 1000003;
-        String str = this.h;
-        return ((((hashCode4 ^ (str != null ? str.hashCode() : 0)) * 1000003) ^ Arrays.hashCode(this.i)) * 1000003) ^ Arrays.hashCode(this.j);
-    }
-
-    public final String toString() {
-        return "EventInternal{transportName=" + this.a + ", code=" + this.b + ", encodedPayload=" + this.c + ", eventMillis=" + this.d + ", uptimeMillis=" + this.e + ", autoMetadata=" + this.f + ", productId=" + this.g + ", pseudonymousId=" + this.h + ", experimentIdsClear=" + Arrays.toString(this.i) + ", experimentIdsEncrypted=" + Arrays.toString(this.j) + "}";
+        knb.g(wt2.o("Missing required properties:", sb));
+        return null;
     }
 }

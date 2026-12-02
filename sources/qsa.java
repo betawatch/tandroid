@@ -1,62 +1,66 @@
 // default package
 
-import java.util.Iterator;
-import java.util.Map;
+import android.app.Activity;
+import android.content.Context;
+import android.graphics.Point;
+import android.graphics.Rect;
+import android.view.View;
 
-/* compiled from: r8-map-id-f62e236920763c998eb624a0ee24bec0d616b5d14d253ce5ce80e1d3a8d76c43 */
-/* loaded from: classes.dex */
-public final class qsa implements Iterator {
-    public int a = -1;
-    public boolean b;
-    public Iterator c;
-    public final /* synthetic */ osa d;
+/* compiled from: r8-map-id-a1fbd2bd6d1f506293aad2a8b3024b9d8b92e90e827b38a0958e3a1a37fff2c9 */
+/* loaded from: classes2.dex */
+public abstract class qsa extends psa {
+    public Activity q0;
+    public final Rect r0;
+    public int s0;
+    public boolean t0;
 
-    public qsa(osa osaVar) {
-        this.d = osaVar;
+    public qsa(Context context, Activity activity) {
+        super(context, null);
+        this.r0 = new Rect();
+        setActivity(activity);
     }
 
-    public final Iterator a() {
-        Iterator it = this.c;
-        if (it != null) {
-            return it;
+    @Override // psa
+    public int R() {
+        View rootView = getRootView();
+        Rect rect = this.r0;
+        getWindowVisibleDisplayFrame(rect);
+        if (this.t0) {
+            return ((rootView.getHeight() - (rect.top != 0 ? ol.m : 0)) - ol.p1(rootView)) - (rect.bottom - rect.top);
         }
-        Iterator it2 = this.d.b.entrySet().iterator();
-        this.c = it2;
-        return it2;
+        int height = (this.q0.getWindow().getDecorView().getHeight() - ol.p1(rootView)) - rootView.getBottom();
+        if (height <= Math.max(ol.M(10.0f), ol.m)) {
+            return 0;
+        }
+        return height;
     }
 
-    @Override // java.util.Iterator
-    public final boolean hasNext() {
-        int i = this.a + 1;
-        osa osaVar = this.d;
-        return i < osaVar.a.size() || (!osaVar.b.isEmpty() && a().hasNext());
-    }
-
-    @Override // java.util.Iterator
-    public final Object next() {
-        this.b = true;
-        int i = this.a + 1;
-        this.a = i;
-        osa osaVar = this.d;
-        return i < osaVar.a.size() ? (Map.Entry) osaVar.a.get(this.a) : (Map.Entry) a().next();
-    }
-
-    @Override // java.util.Iterator
-    public final void remove() {
-        if (!this.b) {
-            rmb.g("remove() was called before next()");
+    @Override // psa
+    public void S() {
+        if (this.n == null && this.r.isEmpty()) {
             return;
         }
-        this.b = false;
-        int i = osa.f;
-        osa osaVar = this.d;
-        osaVar.c();
-        if (this.a >= osaVar.a.size()) {
-            a().remove();
-            return;
-        }
-        int i2 = this.a;
-        this.a = i2 - 1;
-        osaVar.i(i2);
+        this.s0 = R();
+        Point point = ol.q;
+        post(new r88((byte) 16, (Object) this, point.x > point.y));
+    }
+
+    @Override // psa
+    public int getKeyboardHeight() {
+        return this.s0;
+    }
+
+    @Override // psa, android.widget.FrameLayout, android.view.ViewGroup, android.view.View
+    public void onLayout(boolean z, int i, int i2, int i3, int i4) {
+        super.onLayout(z, i, i2, i3, i4);
+        S();
+    }
+
+    public void setActivity(Activity activity) {
+        this.q0 = activity;
+    }
+
+    public void setWithoutWindow(boolean z) {
+        this.t0 = z;
     }
 }

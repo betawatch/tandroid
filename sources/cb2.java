@@ -1,35 +1,36 @@
 // default package
 
-/* compiled from: r8-map-id-f62e236920763c998eb624a0ee24bec0d616b5d14d253ce5ce80e1d3a8d76c43 */
-/* loaded from: classes2.dex */
-public final /* synthetic */ class cb2 implements Runnable {
-    public final /* synthetic */ byte a;
-    public final /* synthetic */ pb2 b;
+import android.content.Context;
 
-    public /* synthetic */ cb2(pb2 pb2Var, byte b) {
-        this.a = b;
-        this.b = pb2Var;
+/* compiled from: r8-map-id-a1fbd2bd6d1f506293aad2a8b3024b9d8b92e90e827b38a0958e3a1a37fff2c9 */
+/* loaded from: classes2.dex */
+public final class cb2 implements f96 {
+    public final /* synthetic */ Context a;
+    public final /* synthetic */ jb2 b;
+
+    public cb2(jb2 jb2Var, Context context) {
+        this.b = jb2Var;
+        this.a = context;
     }
 
-    @Override // java.lang.Runnable
-    public final void run() {
-        byte b = this.a;
-        pb2 pb2Var = this.b;
-        switch (b) {
-            case 0:
-                hd hdVar = pb2Var.r;
-                if (hdVar != null) {
-                    hdVar.setOnCancelListener(new os0(pb2Var, (byte) 7));
-                    pb2Var.showDialog(pb2Var.r);
-                    break;
-                }
-                break;
-            case 1:
-                pb2Var.getMessagesController().e3(0, pb2Var.F, true);
-                break;
-            default:
-                pb2Var.getMessagesController().e3(0, pb2Var.F, true);
-                break;
-        }
+    @Override // f96
+    public final void e() {
+        this.b.d0(true);
+    }
+
+    @Override // f96
+    public final void h() {
+        jb2 jb2Var = this.b;
+        xw5 xw5Var = new xw5(this.a, jb2Var.m0, jb2Var.Z, jb2Var.p0, jb2Var, jb2Var.a0, true, ne2.T(jb2Var.Y));
+        jb2Var.q0 = xw5Var;
+        xw5Var.show();
+    }
+
+    @Override // f96
+    public final void b() {
+    }
+
+    @Override // f96
+    public final void i() {
     }
 }

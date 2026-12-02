@@ -1,29 +1,82 @@
 // default package
 
-import java.util.Arrays;
+import org.telegram.messenger.a;
 
-/* compiled from: r8-map-id-f62e236920763c998eb624a0ee24bec0d616b5d14d253ce5ce80e1d3a8d76c43 */
+/* compiled from: r8-map-id-a1fbd2bd6d1f506293aad2a8b3024b9d8b92e90e827b38a0958e3a1a37fff2c9 */
 /* loaded from: classes.dex */
-public final class ui0 extends wo5 {
-    public final byte[] b;
+public final /* synthetic */ class ui0 implements Runnable {
+    public final /* synthetic */ byte a;
+    public final /* synthetic */ pd[] b;
 
-    public ui0(String str, byte[] bArr) {
-        super(str);
-        this.b = bArr;
+    public /* synthetic */ ui0(pd[] pdVarArr, byte b) {
+        this.a = b;
+        this.b = pdVarArr;
     }
 
-    public final boolean equals(Object obj) {
-        if (this == obj) {
-            return true;
+    @Override // java.lang.Runnable
+    public final void run() {
+        byte b = this.a;
+        pd[] pdVarArr = this.b;
+        switch (b) {
+            case 0:
+                pd pdVar = new pd(3, null, a.b);
+                pdVarArr[0] = pdVar;
+                pdVar.q(500L);
+                break;
+            case 1:
+                pd pdVar2 = pdVarArr[0];
+                if (pdVar2 != null) {
+                    pdVar2.dismiss();
+                    break;
+                }
+                break;
+            case 2:
+                try {
+                    pdVarArr[0].dismiss();
+                } catch (Throwable unused) {
+                }
+                pdVarArr[0] = null;
+                break;
+            case 3:
+                try {
+                    pdVarArr[0].dismiss();
+                } catch (Throwable unused2) {
+                }
+                pdVarArr[0] = null;
+                break;
+            case 4:
+                ol.d3(new ui0(pdVarArr, (byte) 6));
+                break;
+            case 5:
+                ol.d3(new ui0(pdVarArr, (byte) 7));
+                break;
+            case 6:
+                pdVarArr[0].dismiss();
+                break;
+            case 7:
+                pdVarArr[0].dismiss();
+                break;
+            case 8:
+                pd pdVar3 = pdVarArr[0];
+                if (pdVar3 != null) {
+                    pdVar3.dismiss();
+                    break;
+                }
+                break;
+            case 9:
+                try {
+                    pdVarArr[0].dismiss();
+                } catch (Throwable unused3) {
+                }
+                pdVarArr[0] = null;
+                break;
+            default:
+                try {
+                    pdVarArr[0].dismiss();
+                } catch (Throwable unused4) {
+                }
+                pdVarArr[0] = null;
+                break;
         }
-        if (obj == null || ui0.class != obj.getClass()) {
-            return false;
-        }
-        ui0 ui0Var = (ui0) obj;
-        return this.a.equals(ui0Var.a) && Arrays.equals(this.b, ui0Var.b);
-    }
-
-    public final int hashCode() {
-        return Arrays.hashCode(this.b) + et2.j(527, 31, this.a);
     }
 }

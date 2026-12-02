@@ -1,17 +1,35 @@
 // default package
 
-/* compiled from: r8-map-id-f62e236920763c998eb624a0ee24bec0d616b5d14d253ce5ce80e1d3a8d76c43 */
-/* loaded from: classes.dex */
-public final class q70 implements hv7 {
-    public static final q70 a = new q70();
-    public static final pc4 b = new pc4("logSource", m00.n(m00.m(g19.class, new ux(1))));
-    public static final pc4 c = new pc4("logEventDropped", m00.n(m00.m(g19.class, new ux(2))));
+import j$.util.concurrent.ConcurrentHashMap;
+import java.io.File;
+import java.util.ArrayList;
+import java.util.Collections;
+import java.util.Set;
 
-    @Override // t44
-    public final void a(Object obj, Object obj2) {
-        lh6 lh6Var = (lh6) obj;
-        iv7 iv7Var = (iv7) obj2;
-        iv7Var.a(b, lh6Var.a);
-        iv7Var.a(c, lh6Var.b);
+/* compiled from: r8-map-id-a1fbd2bd6d1f506293aad2a8b3024b9d8b92e90e827b38a0958e3a1a37fff2c9 */
+/* loaded from: classes2.dex */
+public abstract class q70 {
+    public static final Set a = Collections.newSetFromMap(new ConcurrentHashMap());
+
+    public static void a(File file, ArrayList arrayList) {
+        File[] listFiles;
+        if (file == null || (listFiles = file.listFiles()) == null) {
+            return;
+        }
+        for (File file2 : listFiles) {
+            if (file2.isDirectory()) {
+                a(file2, arrayList);
+            } else if (!file2.getName().equals(".nomedia") && !a.contains(file2.getAbsolutePath())) {
+                arrayList.add(new p70(file2));
+            }
+        }
+    }
+
+    public static void b(File file) {
+        String absolutePath;
+        if (file == null || (absolutePath = file.getAbsolutePath()) == null) {
+            return;
+        }
+        a.remove(absolutePath);
     }
 }

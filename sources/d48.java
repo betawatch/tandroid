@@ -1,72 +1,69 @@
 // default package
 
-import android.view.MotionEvent;
-import android.view.View;
-import org.telegram.ui.ActionBar.AlertDialog$Builder;
+import android.graphics.Canvas;
+import android.graphics.ColorFilter;
+import android.graphics.Rect;
+import android.graphics.RectF;
+import android.graphics.drawable.Drawable;
 
-/* compiled from: r8-map-id-f62e236920763c998eb624a0ee24bec0d616b5d14d253ce5ce80e1d3a8d76c43 */
+/* compiled from: r8-map-id-a1fbd2bd6d1f506293aad2a8b3024b9d8b92e90e827b38a0958e3a1a37fff2c9 */
 /* loaded from: classes2.dex */
-public final /* synthetic */ class d48 implements View.OnTouchListener {
-    public final /* synthetic */ byte a;
-    public final /* synthetic */ l58 b;
+public final class d48 extends Drawable implements Drawable.Callback {
+    public final gm0 a;
+    public final RectF b = new RectF();
+    public int c = es7.d4;
 
-    public /* synthetic */ d48(l58 l58Var, byte b) {
-        this.a = b;
-        this.b = l58Var;
+    public d48(gm0 gm0Var) {
+        this.a = gm0Var;
+        gm0Var.setCallback(this);
     }
 
-    @Override // android.view.View.OnTouchListener
-    public final boolean onTouch(View view, MotionEvent motionEvent) {
-        byte b = this.a;
-        byte b2 = 2;
-        byte b3 = 3;
-        l58 l58Var = this.b;
-        switch (b) {
-            case 0:
-                if (l58Var.getParentActivity() != null) {
-                    if (motionEvent.getAction() == 1) {
-                        oz2 oz2Var = new oz2(null, false);
-                        oz2Var.r = new wp6(l58Var, view, (byte) 14);
-                        l58Var.presentFragment(oz2Var);
-                    }
-                    break;
-                }
-                break;
-            case 1:
-                if (l58Var.getParentActivity() != null) {
-                    if (motionEvent.getAction() == 1) {
-                        AlertDialog$Builder alertDialog$Builder = new AlertDialog$Builder(l58Var.getParentActivity());
-                        String M0 = ue6.M0(2131747180, null);
-                        hd hdVar = alertDialog$Builder.a;
-                        hdVar.S = M0;
-                        alertDialog$Builder.e(new CharSequence[]{ue6.M0(2131747222, null), ue6.M0(2131747283, null)}, new b30(l58Var, b3));
-                        alertDialog$Builder.j(ue6.M0(2131752562, null), null);
-                        l58Var.showDialog(hdVar);
-                    }
-                    break;
-                }
-                break;
-            case 2:
-                if (l58Var.getParentActivity() != null) {
-                    if (motionEvent.getAction() == 1) {
-                        oz2 oz2Var2 = new oz2(null, false);
-                        oz2Var2.r = new e48(l58Var, b2);
-                        l58Var.presentFragment(oz2Var2);
-                    }
-                    break;
-                }
-                break;
-            default:
-                if (l58Var.getParentActivity() != null) {
-                    if (motionEvent.getAction() == 1) {
-                        oz2 oz2Var3 = new oz2(null, false);
-                        oz2Var3.r = new e48(l58Var, b3);
-                        l58Var.presentFragment(oz2Var3);
-                    }
-                    break;
-                }
-                break;
-        }
-        return true;
+    @Override // android.graphics.drawable.Drawable
+    public final void draw(Canvas canvas) {
+        this.a.draw(canvas);
+        Rect bounds = getBounds();
+        RectF rectF = this.b;
+        rectF.set(bounds);
+        float min = Math.min(rectF.width(), rectF.height()) / 2.0f;
+        float f = this.c / 255.0f;
+        o49.c(canvas, rectF, min, f);
+        o49.a(min, f, 0, canvas, rectF);
+    }
+
+    @Override // android.graphics.drawable.Drawable
+    public final int getOpacity() {
+        return -3;
+    }
+
+    @Override // android.graphics.drawable.Drawable.Callback
+    public final void invalidateDrawable(Drawable drawable) {
+        invalidateSelf();
+    }
+
+    @Override // android.graphics.drawable.Drawable
+    public final void onBoundsChange(Rect rect) {
+        this.a.setBounds(rect);
+    }
+
+    @Override // android.graphics.drawable.Drawable.Callback
+    public final void scheduleDrawable(Drawable drawable, Runnable runnable, long j) {
+        scheduleSelf(runnable, j);
+    }
+
+    @Override // android.graphics.drawable.Drawable
+    public final void setAlpha(int i) {
+        this.c = i;
+        this.a.setAlpha(i);
+        invalidateSelf();
+    }
+
+    @Override // android.graphics.drawable.Drawable
+    public final void setColorFilter(ColorFilter colorFilter) {
+        this.a.getClass();
+    }
+
+    @Override // android.graphics.drawable.Drawable.Callback
+    public final void unscheduleDrawable(Drawable drawable, Runnable runnable) {
+        unscheduleSelf(runnable);
     }
 }

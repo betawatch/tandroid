@@ -1,71 +1,24 @@
 // default package
 
-/* compiled from: r8-map-id-f62e236920763c998eb624a0ee24bec0d616b5d14d253ce5ce80e1d3a8d76c43 */
+/* compiled from: r8-map-id-a1fbd2bd6d1f506293aad2a8b3024b9d8b92e90e827b38a0958e3a1a37fff2c9 */
 /* loaded from: classes.dex */
-public final class ce9 extends er5 {
-    public static final ce9 r = new ce9();
-    public final transient Object d;
-    public final transient Object[] e;
-    public final transient boolean f;
-    public final transient int h;
-    public final transient ce9 n;
+public abstract class ce9 {
+    public static final de9 a;
 
-    public ce9(int i, Object[] objArr) {
-        this.e = objArr;
-        this.h = i;
-        this.f = false;
-        int o = i >= 2 ? as5.o(i) : 0;
-        Object h = ie9.h(objArr, i, o, 0);
-        if (h instanceof Object[]) {
-            throw ((rr5) ((Object[]) h)[2]).a();
+    static {
+        de9 de9Var = null;
+        try {
+            de9Var = (de9) Class.forName("kotlin.reflect.jvm.internal.ReflectionFactoryImpl").newInstance();
+        } catch (ClassCastException | ClassNotFoundException | IllegalAccessException | InstantiationException unused) {
         }
-        this.d = h;
-        Object h2 = ie9.h(objArr, i, o, 1);
-        if (h2 instanceof Object[]) {
-            throw ((rr5) ((Object[]) h2)[2]).a();
+        if (de9Var == null) {
+            de9Var = new de9();
         }
-        this.n = new ce9(h2, objArr, i, this);
+        a = de9Var;
     }
 
-    @Override // sr5
-    public final fe9 c() {
-        boolean z = this.f;
-        return new fe9(this, this.e, z ? 1 : 0, this.h);
-    }
-
-    @Override // sr5
-    public final ge9 d() {
-        boolean z = this.f;
-        return new ge9(this, new he9(z ? 1 : 0, this.h, this.e));
-    }
-
-    @Override // sr5, java.util.Map
-    public final Object get(Object obj) {
-        Object i = ie9.i(this.d, this.e, this.h, this.f ? 1 : 0, obj);
-        if (i == null) {
-            return null;
-        }
-        return i;
-    }
-
-    @Override // java.util.Map
-    public final int size() {
-        return this.h;
-    }
-
-    public ce9() {
-        this.d = null;
-        this.e = new Object[0];
-        this.f = false;
-        this.h = 0;
-        this.n = this;
-    }
-
-    public ce9(Object obj, Object[] objArr, int i, ce9 ce9Var) {
-        this.d = obj;
-        this.e = objArr;
-        this.f = true;
-        this.h = i;
-        this.n = ce9Var;
+    public static zj2 a(Class cls) {
+        a.getClass();
+        return new zj2(cls);
     }
 }

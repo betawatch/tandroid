@@ -1,196 +1,171 @@
 // default package
 
+import android.content.Context;
 import android.graphics.Bitmap;
-import android.graphics.BitmapFactory;
-import android.net.Uri;
-import android.os.AsyncTask;
-import android.support.v4.media.MediaDescriptionCompat;
-import android.util.Log;
+import android.graphics.Canvas;
+import android.graphics.Rect;
+import android.graphics.drawable.BitmapDrawable;
+import android.view.View;
+import android.view.ViewTreeObserver;
+import android.widget.ImageView;
+import android.widget.LinearLayout;
+import androidx.mediarouter.app.OverlayListView;
 import j$.util.DesugarCollections;
-import j$.util.Objects;
-import java.io.BufferedInputStream;
-import java.io.IOException;
-import java.io.InputStream;
-import java.net.URL;
-import java.net.URLConnection;
 import java.util.ArrayList;
-import org.telegram.messenger.beta.R;
+import java.util.HashMap;
+import java.util.HashSet;
+import java.util.List;
+import org.telegram.tgnet.TLObject;
 
-/* compiled from: r8-map-id-f62e236920763c998eb624a0ee24bec0d616b5d14d253ce5ce80e1d3a8d76c43 */
+/* compiled from: r8-map-id-a1fbd2bd6d1f506293aad2a8b3024b9d8b92e90e827b38a0958e3a1a37fff2c9 */
 /* loaded from: classes.dex */
-public final class qy6 extends AsyncTask {
-    public final Bitmap a;
-    public final Uri b;
-    public int c;
-    public final /* synthetic */ zy6 d;
+public final class qy6 implements ViewTreeObserver.OnGlobalLayoutListener {
+    public final /* synthetic */ boolean a;
+    public final /* synthetic */ yy6 b;
 
-    public qy6(zy6 zy6Var) {
-        this.d = zy6Var;
-        MediaDescriptionCompat mediaDescriptionCompat = zy6Var.c0;
-        Bitmap bitmap = mediaDescriptionCompat == null ? null : mediaDescriptionCompat.e;
-        if (bitmap != null && bitmap.isRecycled()) {
-            Log.w("MediaRouteCtrlDialog", "Can't fetch the given art bitmap because it's already recycled.");
-            bitmap = null;
-        }
-        this.a = bitmap;
-        MediaDescriptionCompat mediaDescriptionCompat2 = zy6Var.c0;
-        this.b = mediaDescriptionCompat2 != null ? mediaDescriptionCompat2.f : null;
+    public qy6(yy6 yy6Var, boolean z) {
+        this.b = yy6Var;
+        this.a = z;
     }
 
-    public final BufferedInputStream a(Uri uri) {
-        InputStream openInputStream;
-        String lowerCase = uri.getScheme().toLowerCase();
-        if ("android.resource".equals(lowerCase) || "content".equals(lowerCase) || "file".equals(lowerCase)) {
-            openInputStream = this.d.E.getContentResolver().openInputStream(uri);
-        } else {
-            URLConnection openConnection = new URL(uri.toString()).openConnection();
-            openConnection.setConnectTimeout(30000);
-            openConnection.setReadTimeout(30000);
-            openInputStream = openConnection.getInputStream();
-        }
-        if (openInputStream == null) {
-            return null;
-        }
-        return new BufferedInputStream(openInputStream);
-    }
-
-    /* JADX WARN: Not initialized variable reg: 5, insn: 0x00ab: MOVE (r3 I:??[OBJECT, ARRAY]) = (r5 I:??[OBJECT, ARRAY]) (LINE:172), block:B:61:0x00ab */
-    /* JADX WARN: Removed duplicated region for block: B:72:0x00f2  */
-    @Override // android.os.AsyncTask
-    /*
-        Code decompiled incorrectly, please refer to instructions dump.
-    */
-    public final Object doInBackground(Object[] objArr) {
-        InputStream inputStream;
-        BufferedInputStream bufferedInputStream;
-        InputStream inputStream2 = null;
-        Bitmap bitmap = this.a;
-        if (bitmap == null) {
-            Uri uri = this.b;
-            try {
-                if (uri != null) {
-                    try {
-                        bufferedInputStream = a(uri);
-                        try {
-                            try {
-                                if (bufferedInputStream == null) {
-                                    Log.w("MediaRouteCtrlDialog", "Unable to open: " + uri);
-                                    if (bufferedInputStream == null) {
-                                        return null;
-                                    }
-                                } else {
-                                    BitmapFactory.Options options = new BitmapFactory.Options();
-                                    options.inJustDecodeBounds = true;
-                                    BitmapFactory.decodeStream(bufferedInputStream, null, options);
-                                    if (options.outWidth != 0 && options.outHeight != 0) {
-                                        try {
-                                            bufferedInputStream.reset();
-                                        } catch (IOException unused) {
-                                            bufferedInputStream.close();
-                                            bufferedInputStream = a(uri);
-                                            if (bufferedInputStream == null) {
-                                                Log.w("MediaRouteCtrlDialog", "Unable to open: " + uri);
-                                                if (bufferedInputStream == null) {
-                                                    return null;
-                                                }
-                                            }
-                                        }
-                                        options.inJustDecodeBounds = false;
-                                        options.inSampleSize = Math.max(1, Integer.highestOneBit(options.outHeight / this.d.E.getResources().getDimensionPixelSize(R.dimen.mr_cast_meta_art_size)));
-                                        if (!isCancelled()) {
-                                            bitmap = BitmapFactory.decodeStream(bufferedInputStream, null, options);
-                                            try {
-                                                bufferedInputStream.close();
-                                            } catch (IOException unused2) {
-                                            }
-                                        }
-                                        bufferedInputStream.close();
-                                        return null;
-                                    }
-                                }
-                                bufferedInputStream.close();
-                                return null;
-                            } catch (IOException unused3) {
-                                return null;
-                            }
-                        } catch (IOException e) {
-                            e = e;
-                            Log.w("MediaRouteCtrlDialog", "Unable to open: " + uri, e);
-                            if (bufferedInputStream != null) {
-                                try {
-                                    bufferedInputStream.close();
-                                } catch (IOException unused4) {
-                                }
-                            }
-                            bitmap = null;
-                            if (bitmap == null) {
-                            }
-                            if (bitmap != null) {
-                                d28 d28Var = new d28(bitmap);
-                                d28Var.a = (byte) 1;
-                                ArrayList arrayList = (ArrayList) d28Var.a().b;
-                                this.c = DesugarCollections.unmodifiableList(arrayList).isEmpty() ? 0 : ((e28) DesugarCollections.unmodifiableList(arrayList).get(0)).d;
-                            }
-                            return bitmap;
-                        }
-                    } catch (IOException e2) {
-                        e = e2;
-                        bufferedInputStream = null;
-                    } catch (Throwable th) {
-                        th = th;
-                        if (inputStream2 != null) {
-                            try {
-                                inputStream2.close();
-                            } catch (IOException unused5) {
-                            }
-                        }
-                        throw th;
-                    }
-                }
-                bitmap = null;
-            } catch (Throwable th2) {
-                th = th2;
-                inputStream2 = inputStream;
-            }
-        }
-        if (bitmap == null && bitmap.isRecycled()) {
-            Log.w("MediaRouteCtrlDialog", "Can't use recycled bitmap: " + bitmap);
-            return null;
-        }
-        if (bitmap != null && bitmap.getWidth() < bitmap.getHeight()) {
-            d28 d28Var2 = new d28(bitmap);
-            d28Var2.a = (byte) 1;
-            ArrayList arrayList2 = (ArrayList) d28Var2.a().b;
-            this.c = DesugarCollections.unmodifiableList(arrayList2).isEmpty() ? 0 : ((e28) DesugarCollections.unmodifiableList(arrayList2).get(0)).d;
-        }
-        return bitmap;
-    }
-
-    @Override // android.os.AsyncTask
-    public final void onPostExecute(Object obj) {
-        Bitmap bitmap = (Bitmap) obj;
-        zy6 zy6Var = this.d;
-        zy6Var.d0 = null;
-        Bitmap bitmap2 = zy6Var.e0;
-        Bitmap bitmap3 = this.a;
-        boolean equals = Objects.equals(bitmap2, bitmap3);
-        Uri uri = this.b;
-        if (equals && Objects.equals(zy6Var.f0, uri)) {
+    @Override // android.view.ViewTreeObserver.OnGlobalLayoutListener
+    public final void onGlobalLayout() {
+        int i;
+        HashMap hashMap;
+        HashMap hashMap2;
+        Bitmap bitmap;
+        yy6 yy6Var = this.b;
+        yy6Var.K.getViewTreeObserver().removeGlobalOnLayoutListener(this);
+        if (yy6Var.w0) {
+            yy6Var.x0 = true;
             return;
         }
-        zy6Var.e0 = bitmap3;
-        zy6Var.h0 = bitmap;
-        zy6Var.f0 = uri;
-        zy6Var.i0 = this.c;
-        zy6Var.g0 = true;
-        zy6Var.k();
-    }
-
-    @Override // android.os.AsyncTask
-    public final void onPreExecute() {
-        zy6 zy6Var = this.d;
-        zy6Var.g0 = false;
-        zy6Var.h0 = null;
-        zy6Var.i0 = 0;
+        g07 g07Var = yy6Var.r;
+        int i2 = yy6Var.R.getLayoutParams().height;
+        yy6.o(-1, yy6Var.R);
+        yy6Var.u(yy6Var.h());
+        View decorView = yy6Var.getWindow().getDecorView();
+        decorView.measure(View.MeasureSpec.makeMeasureSpec(yy6Var.getWindow().getAttributes().width, TLObject.FLAG_30), 0);
+        yy6.o(i2, yy6Var.R);
+        if (!(yy6Var.L.getDrawable() instanceof BitmapDrawable) || (bitmap = ((BitmapDrawable) yy6Var.L.getDrawable()).getBitmap()) == null) {
+            i = 0;
+        } else {
+            i = yy6Var.k(bitmap.getWidth(), bitmap.getHeight());
+            yy6Var.L.setScaleType(bitmap.getWidth() >= bitmap.getHeight() ? ImageView.ScaleType.FIT_XY : ImageView.ScaleType.FIT_CENTER);
+        }
+        int l = yy6Var.l(yy6Var.h());
+        int size = yy6Var.X.size();
+        int size2 = yy6Var.n() ? DesugarCollections.unmodifiableList(g07Var.v).size() * yy6Var.f0 : 0;
+        if (size > 0) {
+            size2 += yy6Var.h0;
+        }
+        int min = Math.min(size2, yy6Var.g0);
+        if (!yy6Var.v0) {
+            min = 0;
+        }
+        int max = Math.max(i, min) + l;
+        Rect rect = new Rect();
+        decorView.getWindowVisibleDisplayFrame(rect);
+        int height = rect.height() - (yy6Var.J.getMeasuredHeight() - yy6Var.K.getMeasuredHeight());
+        if (i <= 0 || max > height) {
+            if (yy6Var.R.getMeasuredHeight() + yy6Var.V.getLayoutParams().height >= yy6Var.K.getMeasuredHeight()) {
+                yy6Var.L.setVisibility(8);
+            }
+            max = min + l;
+            i = 0;
+        } else {
+            yy6Var.L.setVisibility(0);
+            yy6.o(i, yy6Var.L);
+        }
+        if (!yy6Var.h() || max > height) {
+            yy6Var.S.setVisibility(8);
+        } else {
+            yy6Var.S.setVisibility(0);
+        }
+        yy6Var.u(yy6Var.S.getVisibility() == 0);
+        int l2 = yy6Var.l(yy6Var.S.getVisibility() == 0);
+        int max2 = Math.max(i, min) + l2;
+        if (max2 > height) {
+            min -= max2 - height;
+        } else {
+            height = max2;
+        }
+        yy6Var.R.clearAnimation();
+        yy6Var.V.clearAnimation();
+        yy6Var.K.clearAnimation();
+        LinearLayout linearLayout = yy6Var.R;
+        boolean z = this.a;
+        if (z) {
+            yy6Var.f(l2, linearLayout);
+            yy6Var.f(min, yy6Var.V);
+            yy6Var.f(height, yy6Var.K);
+        } else {
+            yy6.o(l2, linearLayout);
+            yy6.o(min, yy6Var.V);
+            yy6.o(height, yy6Var.K);
+        }
+        yy6.o(rect.height(), yy6Var.I);
+        List unmodifiableList = DesugarCollections.unmodifiableList(g07Var.v);
+        boolean isEmpty = unmodifiableList.isEmpty();
+        ArrayList arrayList = yy6Var.X;
+        if (isEmpty) {
+            arrayList.clear();
+            yy6Var.W.notifyDataSetChanged();
+            return;
+        }
+        if (new HashSet(arrayList).equals(new HashSet(unmodifiableList))) {
+            yy6Var.W.notifyDataSetChanged();
+            return;
+        }
+        if (z) {
+            OverlayListView overlayListView = yy6Var.V;
+            xy6 xy6Var = yy6Var.W;
+            hashMap = new HashMap();
+            int firstVisiblePosition = overlayListView.getFirstVisiblePosition();
+            for (int i3 = 0; i3 < overlayListView.getChildCount(); i3++) {
+                Object item = xy6Var.getItem(firstVisiblePosition + i3);
+                View childAt = overlayListView.getChildAt(i3);
+                hashMap.put(item, new Rect(childAt.getLeft(), childAt.getTop(), childAt.getRight(), childAt.getBottom()));
+            }
+        } else {
+            hashMap = null;
+        }
+        if (z) {
+            Context context = yy6Var.s;
+            OverlayListView overlayListView2 = yy6Var.V;
+            xy6 xy6Var2 = yy6Var.W;
+            hashMap2 = new HashMap();
+            int firstVisiblePosition2 = overlayListView2.getFirstVisiblePosition();
+            for (int i4 = 0; i4 < overlayListView2.getChildCount(); i4++) {
+                Object item2 = xy6Var2.getItem(firstVisiblePosition2 + i4);
+                View childAt2 = overlayListView2.getChildAt(i4);
+                Bitmap createBitmap = Bitmap.createBitmap(childAt2.getWidth(), childAt2.getHeight(), Bitmap.Config.ARGB_8888);
+                childAt2.draw(new Canvas(createBitmap));
+                hashMap2.put(item2, new BitmapDrawable(context.getResources(), createBitmap));
+            }
+        } else {
+            hashMap2 = null;
+        }
+        ArrayList arrayList2 = yy6Var.X;
+        HashSet hashSet = new HashSet(unmodifiableList);
+        hashSet.removeAll(arrayList2);
+        yy6Var.Y = hashSet;
+        HashSet hashSet2 = new HashSet(yy6Var.X);
+        hashSet2.removeAll(unmodifiableList);
+        yy6Var.Z = hashSet2;
+        yy6Var.X.addAll(0, yy6Var.Y);
+        yy6Var.X.removeAll(yy6Var.Z);
+        yy6Var.W.notifyDataSetChanged();
+        if (z && yy6Var.v0) {
+            if (yy6Var.Z.size() + yy6Var.Y.size() > 0) {
+                yy6Var.V.setEnabled(false);
+                yy6Var.V.requestLayout();
+                yy6Var.w0 = true;
+                yy6Var.V.getViewTreeObserver().addOnGlobalLayoutListener(new sy6(yy6Var, hashMap, hashMap2));
+                return;
+            }
+        }
+        yy6Var.Y = null;
+        yy6Var.Z = null;
     }
 }

@@ -1,38 +1,25 @@
 // default package
 
-import org.telegram.tgnet.TLRPC;
+import android.os.SystemClock;
 
-/* compiled from: r8-map-id-f62e236920763c998eb624a0ee24bec0d616b5d14d253ce5ce80e1d3a8d76c43 */
-/* loaded from: classes2.dex */
-public final /* synthetic */ class f95 implements ohc {
-    public final /* synthetic */ byte a;
-    public final /* synthetic */ jc5 b;
+/* compiled from: r8-map-id-a1fbd2bd6d1f506293aad2a8b3024b9d8b92e90e827b38a0958e3a1a37fff2c9 */
+/* loaded from: classes3.dex */
+public final class f95 {
+    public final vo7 a;
+    public final d95 b;
+    public final long c = SystemClock.uptimeMillis();
+    public boolean d;
+    public boolean e;
+    public boolean f;
+    public Runnable g;
+    public en3 h;
 
-    public /* synthetic */ f95(jc5 jc5Var, byte b) {
-        this.a = b;
-        this.b = jc5Var;
+    public f95(vo7 vo7Var, d95 d95Var) {
+        this.a = vo7Var;
+        this.b = d95Var;
     }
 
-    @Override // ohc
-    public final void a(Object obj, Object obj2) {
-        byte b = this.a;
-        jc5 jc5Var = this.b;
-        TLRPC.Updates updates = (TLRPC.Updates) obj;
-        switch (b) {
-            case 0:
-                if (updates != null) {
-                    fg7.s1(jc5Var.j1.a).Y3(updates, false);
-                } else {
-                    jc5Var.getClass();
-                }
-                gl.d3(new w85(jc5Var, (byte) 8));
-                break;
-            default:
-                if (updates != null) {
-                    fg7.s1(jc5Var.j1.a).Y3(updates, false);
-                    break;
-                }
-                break;
-        }
+    public final boolean a() {
+        return SystemClock.uptimeMillis() - this.c < 700;
     }
 }

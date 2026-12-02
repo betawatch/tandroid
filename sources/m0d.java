@@ -1,57 +1,131 @@
 // default package
 
-import android.content.Context;
-import android.view.View;
-import android.widget.FrameLayout;
-import android.widget.LinearLayout;
-import android.widget.TextView;
-import java.util.HashSet;
-import org.telegram.tgnet.TLObject;
+import android.graphics.Canvas;
+import android.graphics.Paint;
+import android.graphics.Path;
+import android.os.SystemClock;
+import java.util.ArrayList;
+import java.util.Random;
 
-/* compiled from: r8-map-id-f62e236920763c998eb624a0ee24bec0d616b5d14d253ce5ce80e1d3a8d76c43 */
+/* compiled from: r8-map-id-a1fbd2bd6d1f506293aad2a8b3024b9d8b92e90e827b38a0958e3a1a37fff2c9 */
 /* loaded from: classes3.dex */
-public final class m0d extends FrameLayout implements xsb {
-    public final atb a;
-    public final ne0 b;
-    public final TextView c;
-    public final TextView d;
+public final class m0d {
+    public static final int[] f = {-16106272, -16754689, -14779393, -13326081, -10235137, -6559233};
+    public final ArrayList a = new ArrayList();
+    public final Random b = new Random();
+    public final Paint c = new Paint(1);
+    private final Path d;
+    public long e;
 
-    public m0d(Context context, atb atbVar) {
-        super(context);
-        this.a = atbVar;
-        ne0 ne0Var = new ne0(context);
-        this.b = ne0Var;
-        ne0Var.setRoundRadius(gl.M(10.0f));
-        addView(ne0Var, vxe.d(28, 28.0f, 19, 18.0f, 0.0f, 0.0f, 0.0f));
-        LinearLayout linearLayout = new LinearLayout(context);
-        linearLayout.setOrientation(1);
-        addView(linearLayout, vxe.d(-1, -2.0f, 23, 62.0f, 0.0f, 20.0f, 0.0f));
-        TextView textView = new TextView(context);
-        this.c = textView;
-        textView.setTextSize(1, 16.0f);
-        TextView m = zo8.m(linearLayout, textView, vxe.k(0.0f, 0.0f, 0.0f, 2.0f, -1, -2), context);
-        this.d = m;
-        m.setTextSize(1, 14.0f);
-        linearLayout.addView(m, vxe.k(0.0f, 0.0f, 0.0f, 0.0f, -1, -2));
-        updateColors();
+    public m0d() {
+        Path path = new Path();
+        this.d = path;
+        path.moveTo(0.0f, -1.0f);
+        path.quadTo(0.12f, -0.12f, 1.0f, 0.0f);
+        path.quadTo(0.12f, 0.12f, 0.0f, 1.0f);
+        path.quadTo(-0.12f, 0.12f, -1.0f, 0.0f);
+        path.quadTo(-0.12f, -0.12f, 0.0f, -1.0f);
+        path.close();
     }
 
-    @Override // xsb
-    public final void addColorKeys(HashSet hashSet) {
-        hashSet.add(Integer.valueOf(etb.G6));
-        hashSet.add(Integer.valueOf(etb.z6));
+    public final l0d a(float f2, float f3, float f4, float f5, float f6, float f7, float f8) {
+        ArrayList arrayList = this.a;
+        if (arrayList.isEmpty()) {
+            this.e = SystemClock.uptimeMillis();
+        }
+        l0d l0dVar = new l0d();
+        l0dVar.l = 1.0f;
+        l0dVar.a = f2;
+        l0dVar.b = f3;
+        double d = f4;
+        l0dVar.c = ((float) Math.cos(d)) * f5;
+        l0dVar.d = ((float) Math.sin(d)) * f5;
+        l0dVar.e = f6;
+        l0dVar.f = f7;
+        l0dVar.g = f8;
+        l0dVar.k = f[this.b.nextInt(6)];
+        l0dVar.h = e(0.0f, 90.0f);
+        l0dVar.i = e(-180.0f, 180.0f);
+        arrayList.add(l0dVar);
+        return l0dVar;
     }
 
-    @Override // android.widget.FrameLayout, android.view.View
-    public final void onMeasure(int i, int i2) {
-        super.onMeasure(View.MeasureSpec.makeMeasureSpec(View.MeasureSpec.getSize(i), TLObject.FLAG_30), View.MeasureSpec.makeMeasureSpec(gl.M(58.0f), TLObject.FLAG_30));
+    public final void b(float f2, float f3) {
+        float f4 = ol.p;
+        for (int i = 0; i < 28; i++) {
+            a(f2, f3, e(0.0f, 6.2831855f), e(60.0f, 300.0f) * f4, e(2.5f, 6.0f) * f4, e(0.5f, 0.9f), 3.0f);
+        }
     }
 
-    @Override // xsb
-    public final void updateColors() {
-        int i = etb.G6;
-        atb atbVar = this.a;
-        this.c.setTextColor(etb.v0(i, atbVar));
-        this.d.setTextColor(etb.v0(etb.z6, atbVar));
+    public final void c(Canvas canvas) {
+        long uptimeMillis = SystemClock.uptimeMillis();
+        float min = Math.min(0.033f, (uptimeMillis - this.e) / 1000.0f);
+        this.e = uptimeMillis;
+        ArrayList arrayList = this.a;
+        for (int size = arrayList.size() - 1; size >= 0; size--) {
+            l0d l0dVar = (l0d) arrayList.get(size);
+            float f2 = l0dVar.j + min;
+            l0dVar.j = f2;
+            if (f2 >= 0.0f) {
+                if (f2 >= l0dVar.f) {
+                    arrayList.remove(size);
+                } else {
+                    float exp = (float) Math.exp((-l0dVar.g) * min);
+                    float f3 = l0dVar.c * exp;
+                    l0dVar.c = f3;
+                    float f4 = l0dVar.d * exp;
+                    l0dVar.d = f4;
+                    l0dVar.a = (f3 * min) + l0dVar.a;
+                    l0dVar.b = (f4 * min) + l0dVar.b;
+                    l0dVar.h = (l0dVar.i * min) + l0dVar.h;
+                    float f5 = l0dVar.j / l0dVar.f;
+                    float max = Math.max(0.0f, Math.min(1.0f, (f5 - 0.35f) / 0.65f));
+                    float min2 = (1.0f - ((3.0f - (max * 2.0f)) * (max * max))) * Math.min(1.0f, 8.0f * f5) * l0dVar.l;
+                    float B = utb.B(f5, 0.5f, 1.0f, l0dVar.e);
+                    int save = canvas.save();
+                    canvas.translate(l0dVar.a, l0dVar.b);
+                    canvas.rotate(l0dVar.h);
+                    canvas.scale(B, B);
+                    int i = l0dVar.k;
+                    Paint paint = this.c;
+                    paint.setColor(i);
+                    paint.setAlpha(Math.round(20.4f * min2));
+                    canvas.drawCircle(0.0f, 0.0f, 1.4f, paint);
+                    paint.setAlpha(Math.round(min2 * 255.0f));
+                    canvas.drawPath(this.d, paint);
+                    canvas.restoreToCount(save);
+                }
+            }
+        }
+    }
+
+    public final boolean d() {
+        return !this.a.isEmpty();
+    }
+
+    public final float e(float f2, float f3) {
+        return jg4.A(f3, f2, this.b.nextFloat(), f2);
+    }
+
+    public final void f() {
+        this.a.clear();
+        float f2 = ol.p;
+        for (int i = 0; i < 48; i++) {
+            int i2 = -1;
+            while (i2 <= 1) {
+                m0d m0dVar = this;
+                l0d a = m0dVar.a(0.0f, (this.e(-3.0f, 3.0f) * f2) + 0.0f, this.e(-0.6f, 0.6f) + (i2 < 0 ? 3.1415927f : 0.0f), this.e(150.0f, 310.0f) * f2, this.e(1.3f, 3.2f) * f2, this.e(0.65f, 1.05f), 1.8f);
+                a.k = -6562049;
+                a.l = m0dVar.e(0.3f, 1.0f);
+                a.j = (-i) * 0.006f;
+                i2 += 2;
+                this = m0dVar;
+            }
+        }
+    }
+
+    public final void g(float f2, float f3) {
+        float f4 = ol.p;
+        a(f2, f3, e(0.0f, 6.2831855f), e(0.0f, 28.0f) * f4, e(1.5f, 3.5f) * f4, e(0.35f, 0.6f), 2.0f);
     }
 }

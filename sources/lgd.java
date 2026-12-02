@@ -4,29 +4,34 @@ import android.os.Parcel;
 import android.os.Parcelable;
 import java.util.Arrays;
 
-/* compiled from: r8-map-id-f62e236920763c998eb624a0ee24bec0d616b5d14d253ce5ce80e1d3a8d76c43 */
+/* compiled from: r8-map-id-a1fbd2bd6d1f506293aad2a8b3024b9d8b92e90e827b38a0958e3a1a37fff2c9 */
 /* loaded from: classes.dex */
 public final class lgd extends c4 {
-    public static final Parcelable.Creator<lgd> CREATOR = new ffd((byte) 14);
-    public final boolean a;
+    public static final Parcelable.Creator<lgd> CREATOR = new vkd(16);
+    public final String a;
 
-    public lgd(boolean z) {
-        this.a = z;
+    public lgd(String str) {
+        this.a = str;
     }
 
     public final boolean equals(Object obj) {
-        return (obj instanceof lgd) && this.a == ((lgd) obj).a;
+        if (obj == this) {
+            return true;
+        }
+        if (obj instanceof lgd) {
+            return qe1.d(this.a, ((lgd) obj).a);
+        }
+        return false;
     }
 
     public final int hashCode() {
-        return Arrays.hashCode(new Object[]{Boolean.valueOf(this.a)});
+        return Arrays.hashCode(new Object[]{this.a});
     }
 
     @Override // android.os.Parcelable
     public final void writeToParcel(Parcel parcel, int i) {
-        int r = y3f.r(parcel, 20293);
-        y3f.q(parcel, 1, 4);
-        parcel.writeInt(this.a ? 1 : 0);
-        y3f.s(parcel, r);
+        int r = w4f.r(parcel, 20293);
+        w4f.l(parcel, 2, this.a);
+        w4f.s(parcel, r);
     }
 }

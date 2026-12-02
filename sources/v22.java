@@ -1,30 +1,71 @@
 // default package
 
-/* compiled from: r8-map-id-f62e236920763c998eb624a0ee24bec0d616b5d14d253ce5ce80e1d3a8d76c43 */
-/* loaded from: classes2.dex */
-public final /* synthetic */ class v22 implements ed, c32, bx4 {
-    public final /* synthetic */ e32 a;
+import android.content.Context;
+import android.graphics.Canvas;
+import android.view.View;
+import java.util.WeakHashMap;
 
-    public /* synthetic */ v22(e32 e32Var) {
-        this.a = e32Var;
+/* compiled from: r8-map-id-a1fbd2bd6d1f506293aad2a8b3024b9d8b92e90e827b38a0958e3a1a37fff2c9 */
+/* loaded from: classes3.dex */
+public final class v22 extends View {
+    public final int a;
+    public final w73 b;
+    public final x45 c;
+    public final x45 d;
+    public int e;
+    public int f;
+
+    public v22(Context context, int i, w73 w73Var) {
+        super(context);
+        this.c = new x45(2);
+        this.d = new x45(2);
+        this.e = -1;
+        this.f = -1;
+        this.b = w73Var;
+        this.a = i;
     }
 
-    @Override // c32
-    public final void c(boolean z) {
-        e32 e32Var = this.a;
-        if (e32Var.c0()) {
+    private int getStatusBarInset() {
+        WeakHashMap weakHashMap = knc.a;
+        e9d a = dnc.a(this);
+        return a != null ? ol.I0(a, false).b : ol.m;
+    }
+
+    public final void a() {
+        int width = getWidth();
+        int statusBarInset = getStatusBarInset();
+        if (width == this.e && statusBarInset == this.f) {
             return;
         }
-        e32Var.U.d(0.0f);
+        this.e = width;
+        this.f = statusBarInset;
+        int M = ol.M(12.0f) + statusBarInset;
+        x45 x45Var = this.c;
+        x45Var.c(M, 0);
+        x45Var.setBounds(0, 0, width, ol.M(52.0f) + statusBarInset);
+        x45 x45Var2 = this.d;
+        x45Var2.c(statusBarInset / 3, 0);
+        x45Var2.setBounds(0, 0, width, statusBarInset);
     }
 
-    @Override // bx4
-    public final Object j(Object obj) {
-        return Boolean.valueOf(this.a.d.y2.getKeyboardHeight() >= gl.M(20.0f));
+    @Override // android.view.View
+    public final void onDraw(Canvas canvas) {
+        a();
+        int i = this.a;
+        w73 w73Var = this.b;
+        int p1 = xtb.p1(0.5f, xtb.v0(i, w73Var));
+        x45 x45Var = this.c;
+        x45Var.b(p1);
+        x45Var.draw(canvas);
+        int p12 = xtb.p1(0.95f, xtb.v0(i, w73Var));
+        x45 x45Var2 = this.d;
+        x45Var2.b(p12);
+        x45Var2.draw(canvas);
     }
 
-    @Override // ed
-    public final void r(hd hdVar, int i) {
-        this.a.d.dismiss();
+    @Override // android.view.View
+    public final void onSizeChanged(int i, int i2, int i3, int i4) {
+        super.onSizeChanged(i, i2, i3, i4);
+        a();
     }
 }

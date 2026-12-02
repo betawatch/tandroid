@@ -1,32 +1,70 @@
 // default package
 
-import android.view.ViewGroup;
-
-/* compiled from: r8-map-id-f62e236920763c998eb624a0ee24bec0d616b5d14d253ce5ce80e1d3a8d76c43 */
-/* loaded from: classes3.dex */
-public final /* synthetic */ class kr3 implements Runnable {
+/* compiled from: r8-map-id-a1fbd2bd6d1f506293aad2a8b3024b9d8b92e90e827b38a0958e3a1a37fff2c9 */
+/* loaded from: classes.dex */
+public final class kr3 extends y1 {
     public final /* synthetic */ byte a;
-    public final /* synthetic */ lr3 b;
+    public final el0 b;
 
-    public /* synthetic */ kr3(lr3 lr3Var, byte b) {
+    public kr3(byte b) {
         this.a = b;
-        this.b = lr3Var;
-    }
-
-    @Override // java.lang.Runnable
-    public final void run() {
-        byte b = this.a;
-        lr3 lr3Var = this.b;
         switch (b) {
-            case 0:
-                if (lr3Var.getParent() instanceof ViewGroup) {
-                    ((ViewGroup) lr3Var.getParent()).removeView(lr3Var);
-                    break;
-                }
+            case 1:
+                this.b = new gtb();
                 break;
             default:
-                lr3Var.a();
+                this.b = new jr3();
                 break;
         }
+    }
+
+    @Override // y1
+    public final void a(CharSequence charSequence) {
+        byte b = this.a;
+    }
+
+    @Override // y1
+    public final boolean b(el0 el0Var) {
+        switch (this.a) {
+            case 0:
+                return true;
+            default:
+                return super.b(el0Var);
+        }
+    }
+
+    @Override // y1
+    public final el0 e() {
+        byte b = this.a;
+        el0 el0Var = this.b;
+        switch (b) {
+            case 0:
+                return (jr3) el0Var;
+            default:
+                return (gtb) el0Var;
+        }
+    }
+
+    @Override // y1
+    public final boolean f() {
+        switch (this.a) {
+            case 0:
+                return true;
+            default:
+                return super.f();
+        }
+    }
+
+    @Override // y1
+    public final hm2 h(nr3 nr3Var) {
+        switch (this.a) {
+            case 0:
+                return hm2.a(nr3Var.b);
+            default:
+                return null;
+        }
+    }
+
+    private final void i(CharSequence charSequence) {
     }
 }

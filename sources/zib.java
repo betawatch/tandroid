@@ -1,62 +1,13 @@
 // default package
 
-import android.os.SystemClock;
-import j$.util.Objects;
+import java.util.regex.Pattern;
 
-/* compiled from: r8-map-id-f62e236920763c998eb624a0ee24bec0d616b5d14d253ce5ce80e1d3a8d76c43 */
+/* compiled from: r8-map-id-a1fbd2bd6d1f506293aad2a8b3024b9d8b92e90e827b38a0958e3a1a37fff2c9 */
 /* loaded from: classes.dex */
-public final class zib {
-    public final int a;
-    public Object b;
-    public int c;
-    public int d;
-    public long e;
-    public boolean f;
-    public long g;
-    public final /* synthetic */ aa0 h;
+public abstract class zib {
+    public static final /* synthetic */ int a = 0;
 
-    public zib(aa0 aa0Var, int i) {
-        this.h = aa0Var;
-        this.a = i;
-    }
-
-    public final void a() {
-        aa0 aa0Var = this.h;
-        amb ambVar = (amb) aa0Var.f;
-        y74 y74Var = (y74) aa0Var.a;
-        if (!y74Var.g()) {
-            if (this.f) {
-                ambVar.g(2);
-            }
-            this.f = false;
-            return;
-        }
-        exb y0 = y74Var.y0();
-        Object l = y0.p() ? null : y0.l(y74Var.A());
-        int k0 = y74Var.k0();
-        int L = y74Var.L();
-        long k = y74Var.k();
-        if (l != null && k0 == -1) {
-            k -= mhc.i0(y0.g(l, (bxb) aa0Var.e).e);
-        }
-        ((ylb) aa0Var.d).getClass();
-        long elapsedRealtime = SystemClock.elapsedRealtime();
-        boolean z = this.f;
-        int i = this.a;
-        if (z && Objects.equals(l, this.b) && k0 == this.c && L == this.d && k == this.e) {
-            if (elapsedRealtime - this.g >= i) {
-                ((t74) aa0Var.c).a.t1(new k74(2, new cjb(2, i), 1003));
-                return;
-            }
-            return;
-        }
-        this.f = true;
-        this.g = elapsedRealtime;
-        this.b = l;
-        this.c = k0;
-        this.d = L;
-        this.e = k;
-        ambVar.g(2);
-        ambVar.a.sendEmptyMessageDelayed(2, i);
+    static {
+        Pattern.compile("\\$\\{(.*?)\\}");
     }
 }

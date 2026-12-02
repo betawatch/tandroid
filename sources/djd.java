@@ -1,29 +1,59 @@
 // default package
 
-import android.content.Context;
+import java.util.Map;
 
-/* compiled from: r8-map-id-f62e236920763c998eb624a0ee24bec0d616b5d14d253ce5ce80e1d3a8d76c43 */
+/* compiled from: r8-map-id-a1fbd2bd6d1f506293aad2a8b3024b9d8b92e90e827b38a0958e3a1a37fff2c9 */
 /* loaded from: classes.dex */
-public final class djd implements wr2, cu3 {
-    @Override // wr2
-    public final Object X(dn2 dn2Var) {
-        return new w64(dn2Var.c(xj7.class));
+public final /* synthetic */ class djd implements xv7 {
+    public static final /* synthetic */ djd b = new djd(0);
+    public static final /* synthetic */ djd c = new djd(1);
+    public static final /* synthetic */ djd d = new djd(2);
+    public static final /* synthetic */ djd e = new djd(3);
+    public static final /* synthetic */ djd f = new djd(4);
+    public static final /* synthetic */ djd g = new djd(5);
+    public static final /* synthetic */ djd h = new djd(6);
+    public static final /* synthetic */ djd i = new djd(7);
+    public final /* synthetic */ byte a;
+
+    public /* synthetic */ djd(byte b2) {
+        this.a = b2;
     }
 
-    @Override // cu3
-    public final bd0 a(Context context, String str, bu3 bu3Var) {
-        bd0 bd0Var = new bd0();
-        int a = bu3Var.a(context, str, true);
-        bd0Var.b = a;
-        if (a != 0) {
-            bd0Var.c = 1;
-            return bd0Var;
+    @Override // o54
+    public final void a(Object obj, Object obj2) {
+        switch (this.a) {
+            case 0:
+                Map.Entry entry = (Map.Entry) obj;
+                yv7 yv7Var = (yv7) obj2;
+                yv7Var.a(jjd.f, entry.getKey());
+                yv7Var.a(jjd.g, entry.getValue());
+                return;
+            case 1:
+                throw new r54("Couldn't find encoder for type ".concat(String.valueOf(obj.getClass().getCanonicalName())));
+            case 2:
+                Map.Entry entry2 = (Map.Entry) obj;
+                yv7 yv7Var2 = (yv7) obj2;
+                yv7Var2.a(zjd.f, entry2.getKey());
+                yv7Var2.a(zjd.g, entry2.getValue());
+                return;
+            case 3:
+                throw new r54("Couldn't find encoder for type ".concat(String.valueOf(obj.getClass().getCanonicalName())));
+            case 4:
+                Map.Entry entry3 = (Map.Entry) obj;
+                yv7 yv7Var3 = (yv7) obj2;
+                yv7Var3.a(ztd.f, entry3.getKey());
+                yv7Var3.a(ztd.g, entry3.getValue());
+                return;
+            case 5:
+                throw new r54("Couldn't find encoder for type ".concat(String.valueOf(obj.getClass().getCanonicalName())));
+            case 6:
+                Map.Entry entry4 = (Map.Entry) obj;
+                yv7 yv7Var4 = (yv7) obj2;
+                yv7Var4.a(dwd.f, entry4.getKey());
+                yv7Var4.a(dwd.g, entry4.getValue());
+                return;
+            default:
+                throw new r54("Couldn't find encoder for type ".concat(String.valueOf(obj.getClass().getCanonicalName())));
         }
-        int b = bu3Var.b(context, str);
-        bd0Var.a = b;
-        if (b != 0) {
-            bd0Var.c = -1;
-        }
-        return bd0Var;
     }
 }

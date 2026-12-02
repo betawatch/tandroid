@@ -1,34 +1,30 @@
 // default package
 
-import android.animation.Animator;
-import android.animation.AnimatorListenerAdapter;
+import android.animation.ValueAnimator;
 
-/* compiled from: r8-map-id-f62e236920763c998eb624a0ee24bec0d616b5d14d253ce5ce80e1d3a8d76c43 */
+/* compiled from: r8-map-id-a1fbd2bd6d1f506293aad2a8b3024b9d8b92e90e827b38a0958e3a1a37fff2c9 */
 /* loaded from: classes2.dex */
-public final class k72 extends AnimatorListenerAdapter {
+public final /* synthetic */ class k72 implements ValueAnimator.AnimatorUpdateListener {
     public final /* synthetic */ byte a;
-    public final /* synthetic */ b82 b;
+    public final /* synthetic */ o72 b;
 
-    public /* synthetic */ k72(b82 b82Var, byte b) {
+    public /* synthetic */ k72(o72 o72Var, byte b) {
         this.a = b;
-        this.b = b82Var;
+        this.b = o72Var;
     }
 
-    @Override // android.animation.AnimatorListenerAdapter, android.animation.Animator.AnimatorListener
-    public final void onAnimationEnd(Animator animator) {
+    @Override // android.animation.ValueAnimator.AnimatorUpdateListener
+    public final void onAnimationUpdate(ValueAnimator valueAnimator) {
         byte b = this.a;
-        b82 b82Var = this.b;
+        o72 o72Var = this.b;
         switch (b) {
             case 0:
-                b82Var.Q.setTranslationY(0.0f);
-                break;
-            case 1:
-                b82Var.Q.setTranslationY(0.0f);
+                o72Var.H = ((Float) valueAnimator.getAnimatedValue()).floatValue();
+                o72Var.invalidate();
                 break;
             default:
-                b82Var.r1 = false;
-                b82Var.Q.setTranslationY(0.0f);
-                b82Var.o0();
+                o72Var.H = ((Float) valueAnimator.getAnimatedValue()).floatValue();
+                o72Var.invalidate();
                 break;
         }
     }

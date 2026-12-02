@@ -1,15 +1,42 @@
 // default package
 
-/* compiled from: r8-map-id-f62e236920763c998eb624a0ee24bec0d616b5d14d253ce5ce80e1d3a8d76c43 */
+/* compiled from: r8-map-id-a1fbd2bd6d1f506293aad2a8b3024b9d8b92e90e827b38a0958e3a1a37fff2c9 */
 /* loaded from: classes.dex */
-public interface qr3 {
-    void B(boolean z);
+public final class qr3 implements d29 {
+    public static final Object c = new Object();
+    public volatile d29 a;
+    public volatile Object b;
 
-    void O(String str);
+    public static d29 a(d29 d29Var) {
+        if (d29Var instanceof qr3) {
+            return d29Var;
+        }
+        qr3 qr3Var = new qr3();
+        qr3Var.b = c;
+        qr3Var.a = d29Var;
+        return qr3Var;
+    }
 
-    int getObserverTag();
-
-    void h(long j, long j2);
-
-    void l(long j, long j2);
+    @Override // e29
+    public final Object get() {
+        Object obj;
+        Object obj2 = this.b;
+        Object obj3 = c;
+        if (obj2 != obj3) {
+            return obj2;
+        }
+        synchronized (this) {
+            obj = this.b;
+            if (obj == obj3) {
+                obj = this.a.get();
+                Object obj4 = this.b;
+                if (obj4 != obj3 && obj4 != obj) {
+                    throw new IllegalStateException("Scoped provider was invoked recursively returning different results: " + obj4 + " & " + obj + ". This is likely due to a circular dependency.");
+                }
+                this.b = obj;
+                this.a = null;
+            }
+        }
+        return obj;
+    }
 }

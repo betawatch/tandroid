@@ -1,30 +1,18 @@
 // default package
 
-import android.content.Context;
-import android.widget.TextView;
+import android.graphics.Paint;
+import android.graphics.drawable.Drawable;
+import android.view.View;
+import java.util.ArrayList;
 
-/* compiled from: r8-map-id-f62e236920763c998eb624a0ee24bec0d616b5d14d253ce5ce80e1d3a8d76c43 */
+/* compiled from: r8-map-id-a1fbd2bd6d1f506293aad2a8b3024b9d8b92e90e827b38a0958e3a1a37fff2c9 */
 /* loaded from: classes2.dex */
 public abstract class v5f {
-    public static t96 a(Context context, float f, int i, boolean z, atb atbVar) {
-        int i2 = etb.Xc;
-        t96 t96Var = new t96(context, null);
-        t96Var.setTextSize(1, f);
-        cub.X(t96Var, i, atbVar);
-        cub.G(t96Var, i2, atbVar);
-        if (z) {
-            t96Var.setTypeface(gl.o());
+    public static ArrayList a(wub wubVar, int... iArr) {
+        ArrayList arrayList = new ArrayList(iArr.length);
+        for (int i : iArr) {
+            arrayList.add(new xub((View) null, 0, (Class[]) null, (Paint) null, (Drawable[]) null, wubVar, i));
         }
-        return t96Var;
-    }
-
-    public static TextView b(Context context, float f, int i, boolean z, atb atbVar) {
-        TextView textView = new TextView(context);
-        textView.setTextSize(1, f);
-        cub.X(textView, i, atbVar);
-        if (z) {
-            textView.setTypeface(gl.o());
-        }
-        return textView;
+        return arrayList;
     }
 }

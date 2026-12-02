@@ -1,34 +1,70 @@
 // default package
 
-import android.content.Context;
-import android.view.MotionEvent;
-import android.widget.EditText;
+import android.view.View;
+import java.util.List;
+import org.telegram.tgnet.ConnectionsManager;
 
-/* compiled from: r8-map-id-f62e236920763c998eb624a0ee24bec0d616b5d14d253ce5ce80e1d3a8d76c43 */
-/* loaded from: classes2.dex */
-public final class t86 extends EditText {
-    public final /* synthetic */ byte a;
+/* compiled from: r8-map-id-a1fbd2bd6d1f506293aad2a8b3024b9d8b92e90e827b38a0958e3a1a37fff2c9 */
+/* loaded from: classes.dex */
+public final class t86 {
+    public boolean a;
+    public int b;
+    public int c;
+    public int d;
+    public int e;
+    public int f;
+    public int g;
+    public int h;
+    public int i;
+    public int j;
+    public List k;
+    public boolean l;
 
-    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
-    public /* synthetic */ t86(Context context, byte b) {
-        super(context);
-        this.a = b;
+    public final void a(View view) {
+        int b;
+        int size = this.k.size();
+        View view2 = null;
+        int i = ConnectionsManager.DEFAULT_DATACENTER_ID;
+        for (int i2 = 0; i2 < size; i2++) {
+            View view3 = ((pd9) this.k.get(i2)).a;
+            bd9 bd9Var = (bd9) view3.getLayoutParams();
+            if (view3 != view && !bd9Var.a.j() && (b = (bd9Var.b() - this.d) * this.e) >= 0 && b < i) {
+                view2 = view3;
+                if (b == 0) {
+                    break;
+                } else {
+                    i = b;
+                }
+            }
+        }
+        if (view2 == null) {
+            this.d = -1;
+        } else {
+            this.d = ((bd9) view2.getLayoutParams()).b();
+        }
     }
 
-    @Override // android.widget.TextView, android.view.View
-    public final boolean onTouchEvent(MotionEvent motionEvent) {
-        switch (this.a) {
-            case 0:
-                if (motionEvent.getAction() == 1) {
-                    setCursorVisible(true);
-                }
-                break;
-            default:
-                if (motionEvent.getAction() == 1) {
-                    setCursorVisible(true);
-                }
-                break;
+    public final boolean b(md9 md9Var) {
+        int i = this.d;
+        return i >= 0 && i < md9Var.b();
+    }
+
+    public final View c(dj2 dj2Var) {
+        List list = this.k;
+        if (list == null) {
+            View view = dj2Var.k(this.d, Long.MAX_VALUE).a;
+            this.d += this.e;
+            return view;
         }
-        return super.onTouchEvent(motionEvent);
+        int size = list.size();
+        for (int i = 0; i < size; i++) {
+            View view2 = ((pd9) this.k.get(i)).a;
+            bd9 bd9Var = (bd9) view2.getLayoutParams();
+            if (!bd9Var.a.j() && this.d == bd9Var.b()) {
+                a(view2);
+                return view2;
+            }
+        }
+        return null;
     }
 }

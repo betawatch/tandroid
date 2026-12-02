@@ -1,50 +1,106 @@
 // default package
 
-import android.os.SystemClock;
-import org.telegram.tgnet.TLRPC;
+import org.telegram.tgnet.tl.TL_stars;
+import org.telegram.ui.Wallet.c;
 
-/* compiled from: r8-map-id-f62e236920763c998eb624a0ee24bec0d616b5d14d253ce5ce80e1d3a8d76c43 */
-/* loaded from: classes.dex */
-public final class wd2 implements Runnable {
-    public final /* synthetic */ yd2 a;
+/* compiled from: r8-map-id-a1fbd2bd6d1f506293aad2a8b3024b9d8b92e90e827b38a0958e3a1a37fff2c9 */
+/* loaded from: classes2.dex */
+public final /* synthetic */ class wd2 implements qic {
+    public final /* synthetic */ byte a = 0;
+    public final /* synthetic */ int b;
+    public final /* synthetic */ long c;
+    public final /* synthetic */ long d;
+    public final /* synthetic */ Object e;
+    public final /* synthetic */ Object f;
+    public final /* synthetic */ Object g;
 
-    public wd2(yd2 yd2Var) {
-        this.a = yd2Var;
+    public /* synthetic */ wd2(cy5 cy5Var, int i, long j, long j2, bw1 bw1Var, stb stbVar) {
+        this.e = cy5Var;
+        this.b = i;
+        this.c = j;
+        this.d = j2;
+        this.f = bw1Var;
+        this.g = stbVar;
     }
 
-    @Override // java.lang.Runnable
-    public final void run() {
-        int i;
-        yd2 yd2Var = this.a;
-        fl6 fl6Var = yd2Var.P;
-        long uptimeMillis = SystemClock.uptimeMillis();
-        int i2 = 0;
-        boolean z = false;
-        while (i2 < fl6Var.m()) {
-            long j = fl6Var.j(i2);
-            if (uptimeMillis - ((TLRPC.GroupCallParticipant) fl6Var.f(j)).lastSpeakTime >= 500) {
-                fl6Var.l(j);
-                k5 k5Var = yd2Var.C;
-                if (j > 0) {
-                    TLRPC.User X1 = fg7.s1(k5Var.a).X1(Long.valueOf(j));
-                    et2.w(zo8.o(j, "remove from speaking ", " "), X1 != null ? X1.first_name : null, "GroupCall");
-                    i = i2;
+    @Override // qic
+    public final void a(Object obj) {
+        byte b = this.a;
+        int i = this.b;
+        Object obj2 = this.g;
+        Object obj3 = this.f;
+        Object obj4 = this.e;
+        switch (b) {
+            case 0:
+                bw1 bw1Var = (bw1) obj3;
+                stb stbVar = (stb) obj2;
+                Integer num = (Integer) obj;
+                ((cy5) obj4).v();
+                int intValue = num.intValue();
+                long j = this.c;
+                long j2 = this.d;
+                if (intValue != 0) {
+                    fu7.n(i).H(j, num.intValue(), j2);
+                    if (b41.a(bw1Var)) {
+                        b41.z(bw1Var, 5, num.intValue(), stbVar).j();
+                        break;
+                    }
                 } else {
-                    fg7 s1 = fg7.s1(k5Var.a);
-                    i = i2;
-                    TLRPC.Chat M0 = s1.M0(Long.valueOf(-j));
-                    et2.w(zo8.o(j, "remove from speaking ", " "), M0 != null ? M0.title : null, "GroupCall");
+                    if (zg7.s1(i).p2(j, j2, null)) {
+                        fu7.n(i).G(j, j2, false);
+                    }
+                    if (b41.a(bw1Var)) {
+                        b41.z(bw1Var, 4, num.intValue(), stbVar).j();
+                        break;
+                    }
                 }
-                i2 = i - 1;
-                z = true;
-            }
-            i2++;
+                break;
+            default:
+                TL_stars.TL_starGiftUnique tL_starGiftUnique = (TL_stars.TL_starGiftUnique) obj4;
+                String str = (String) obj3;
+                pxa pxaVar = (pxa) obj2;
+                if (!((Boolean) obj).booleanValue()) {
+                    gy7.v(tL_starGiftUnique, pf6.a0(null, null, 2131749573, str));
+                    break;
+                } else {
+                    pxaVar.run();
+                    c3b.v(i, false).O(tL_starGiftUnique.slug);
+                    long j3 = this.c;
+                    if (j3 == 0) {
+                        c3b.v(i, false).M(this.d);
+                        c D = c.D(i);
+                        String str2 = tL_starGiftUnique.gift_address;
+                        k55 k55Var = D.B;
+                        ol.r(k55Var);
+                        D.y = str2;
+                        D.z = null;
+                        D.A = 0;
+                        D.B().d();
+                        D.H().h();
+                        D.M();
+                        int i2 = D.A;
+                        long[] jArr = c.U;
+                        if (i2 < 7) {
+                            D.A = i2 + 1;
+                            ol.e3(k55Var, jArr[i2]);
+                        }
+                        gy7.v(tL_starGiftUnique, pf6.a0(null, null, 2131749617, str));
+                        break;
+                    } else {
+                        c3b.v(i, false).M(j3);
+                        gy7.v(tL_starGiftUnique, pf6.a0(null, null, 2131749616, str, uh3.r(i, j3)));
+                        break;
+                    }
+                }
         }
-        if (fl6Var.m() > 0) {
-            gl.e3(yd2Var.Q, 550L);
-        }
-        if (z) {
-            or7.f(yd2Var.C.a).k(or7.x2, Long.valueOf(yd2Var.c), Long.valueOf(yd2Var.b.id), Boolean.FALSE);
-        }
+    }
+
+    public /* synthetic */ wd2(TL_stars.TL_starGiftUnique tL_starGiftUnique, String str, pxa pxaVar, int i, long j, long j2) {
+        this.e = tL_starGiftUnique;
+        this.f = str;
+        this.g = pxaVar;
+        this.b = i;
+        this.c = j;
+        this.d = j2;
     }
 }

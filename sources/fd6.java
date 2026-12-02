@@ -1,33 +1,84 @@
 // default package
 
-import org.webrtc.VideoFrame;
-import org.webrtc.VideoSink;
+import android.graphics.Canvas;
+import android.graphics.Paint;
+import android.graphics.RectF;
+import android.text.style.ReplacementSpan;
 
-/* compiled from: r8-map-id-f62e236920763c998eb624a0ee24bec0d616b5d14d253ce5ce80e1d3a8d76c43 */
-/* loaded from: classes3.dex */
-public final class fd6 implements VideoSink {
-    public volatile VideoSink a;
-    public volatile int b;
-    public volatile int c;
-    public final f96 d = new f96(this, (byte) 4);
-    public final /* synthetic */ gd6 e;
+/* compiled from: r8-map-id-a1fbd2bd6d1f506293aad2a8b3024b9d8b92e90e827b38a0958e3a1a37fff2c9 */
+/* loaded from: classes2.dex */
+public final class fd6 extends ReplacementSpan {
+    public final /* synthetic */ byte a;
+    public final Object b;
+    public final Paint c;
+    public final nqb d;
 
-    public fd6(gd6 gd6Var) {
-        this.e = gd6Var;
+    public fd6(byte b) {
+        this.a = b;
+        switch (b) {
+            case 1:
+                this.b = new RectF();
+                this.c = new Paint(1);
+                this.d = new nqb(pf6.M0(2131748568, null), 9.0f, ol.o());
+                break;
+            default:
+                this.b = new RectF();
+                this.c = new Paint(1);
+                this.d = new nqb(pf6.M0(2131748568, null), 8.0f, ol.o());
+                break;
+        }
     }
 
-    @Override // org.webrtc.VideoSink
-    public final void onFrame(VideoFrame videoFrame) {
-        int rotatedWidth = videoFrame.getRotatedWidth();
-        int rotatedHeight = videoFrame.getRotatedHeight();
-        if (rotatedWidth != this.b || rotatedHeight != this.c) {
-            this.b = rotatedWidth;
-            this.c = rotatedHeight;
-            gl.d3(this.d);
+    @Override // android.text.style.ReplacementSpan
+    public final void draw(Canvas canvas, CharSequence charSequence, int i, int i2, float f, int i3, int i4, int i5, Paint paint) {
+        byte b = this.a;
+        nqb nqbVar = this.d;
+        Object obj = this.b;
+        Paint paint2 = this.c;
+        switch (b) {
+            case 0:
+                float M = ((i3 + i5) / 2.0f) + ol.M(0.0f);
+                RectF rectF = (RectF) obj;
+                rectF.set(f, M - ol.M(6.0f), nqbVar.j() + f + ol.M(8.0f), ol.M(6.0f) + M);
+                paint2.setColor(-572850);
+                canvas.drawRoundRect(rectF, rectF.height() / 2.0f, rectF.height() / 2.0f, paint2);
+                this.d.c(ol.M(4.0f) + f, M, 1.0f, -1, canvas);
+                break;
+            case 1:
+                float M2 = ((i3 + i5) / 2.0f) + ol.M(1.33f);
+                RectF rectF2 = (RectF) obj;
+                rectF2.set(f, M2 - ol.M(7.0f), nqbVar.j() + f + ol.M(12.0f), ol.M(7.0f) + M2);
+                paint2.setColor(-572850);
+                canvas.drawRoundRect(rectF2, rectF2.height() / 2.0f, rectF2.height() / 2.0f, paint2);
+                this.d.c(ol.M(6.0f) + f, M2, 1.0f, -1, canvas);
+                break;
+            default:
+                float M3 = ((i3 + i5) / 2.0f) + ol.M(1.0f);
+                paint2.setColor(xtb.v0(xtb.Fi, (stb) obj));
+                RectF rectF3 = ol.P;
+                rectF3.set(f, M3 - ol.M(9.0f), ol.M(16.0f) + f + nqbVar.c, ol.M(9.0f) + M3);
+                canvas.drawRoundRect(rectF3, ol.M(9.0f), ol.M(9.0f), paint2);
+                this.d.c(f + ol.M(8.0f), M3, 1.0f, -1, canvas);
+                break;
         }
-        VideoSink videoSink = this.a;
-        if (videoSink != null) {
-            videoSink.onFrame(videoFrame);
+    }
+
+    @Override // android.text.style.ReplacementSpan
+    public final int getSize(Paint paint, CharSequence charSequence, int i, int i2, Paint.FontMetricsInt fontMetricsInt) {
+        switch (this.a) {
+            case 0:
+                return (int) (this.d.j() + ol.M(8.0f));
+            case 1:
+                return (int) (this.d.j() + ol.M(12.0f));
+            default:
+                return (int) (ol.M(16.0f) + this.d.c);
         }
+    }
+
+    public fd6(stb stbVar) {
+        this.a = (byte) 2;
+        this.b = stbVar;
+        this.d = new nqb(pf6.M0(2131744880, null), 12.0f, ol.o());
+        this.c = new Paint(1);
     }
 }

@@ -1,19 +1,22 @@
 // default package
 
-import android.content.Context;
-import android.os.CancellationSignal;
-import java.util.concurrent.Executor;
-
-/* compiled from: r8-map-id-f62e236920763c998eb624a0ee24bec0d616b5d14d253ce5ce80e1d3a8d76c43 */
+/* compiled from: r8-map-id-a1fbd2bd6d1f506293aad2a8b3024b9d8b92e90e827b38a0958e3a1a37fff2c9 */
 /* loaded from: classes.dex */
-public interface p33 {
-    boolean isAvailableOnDevice();
+public final class p33 extends s23 {
+    public static final /* synthetic */ int b = 0;
+    public static final /* synthetic */ int c = 0;
 
-    void onCreateCredential(Context context, f23 f23Var, CancellationSignal cancellationSignal, Executor executor, l33 l33Var);
-
-    void onGetCredential(Context context, ox4 ox4Var, CancellationSignal cancellationSignal, Executor executor, l33 l33Var);
-
-    void onGetCredential(Context context, xq8 xq8Var, CancellationSignal cancellationSignal, Executor executor, l33 l33Var);
-
-    void onPrepareCredential(ox4 ox4Var, CancellationSignal cancellationSignal, Executor executor, l33 l33Var);
+    /* JADX WARN: Illegal instructions before constructor call */
+    /*
+        Code decompiled incorrectly, please refer to instructions dump.
+    */
+    public p33(i1 i1Var, String str) {
+        super(str, r2);
+        String concat = "androidx.credentials.TYPE_CREATE_PUBLIC_KEY_CREDENTIAL_DOM_EXCEPTION/".concat(i1Var.a);
+        if (concat.length() > 0) {
+            return;
+        }
+        of6.i("type must not be empty");
+        throw null;
+    }
 }

@@ -1,42 +1,42 @@
 // default package
 
-import android.os.IBinder;
-import android.os.Messenger;
-import android.os.Parcel;
-import android.os.Parcelable;
+import java.io.Serializable;
 
-/* compiled from: r8-map-id-f62e236920763c998eb624a0ee24bec0d616b5d14d253ce5ce80e1d3a8d76c43 */
+/* compiled from: r8-map-id-a1fbd2bd6d1f506293aad2a8b3024b9d8b92e90e827b38a0958e3a1a37fff2c9 */
 /* loaded from: classes.dex */
-public final class sxd implements Parcelable {
-    public static final Parcelable.Creator<sxd> CREATOR = new vjd(17);
-    public final Messenger a;
+public final class sxd extends uwd implements Serializable {
+    public final uwd a;
 
-    public sxd(IBinder iBinder) {
-        this.a = new Messenger(iBinder);
+    public sxd(uwd uwdVar) {
+        this.a = uwdVar;
     }
 
-    @Override // android.os.Parcelable
-    public final int describeContents() {
-        return 0;
+    @Override // uwd
+    public final uwd a() {
+        return this.a;
     }
 
+    @Override // java.util.Comparator
+    public final int compare(Object obj, Object obj2) {
+        return this.a.compare(obj2, obj);
+    }
+
+    @Override // java.util.Comparator
     public final boolean equals(Object obj) {
-        if (obj == null) {
-            return false;
+        if (obj == this) {
+            return true;
         }
-        try {
-            return this.a.getBinder().equals(((sxd) obj).a.getBinder());
-        } catch (ClassCastException unused) {
-            return false;
+        if (obj instanceof sxd) {
+            return this.a.equals(((sxd) obj).a);
         }
+        return false;
     }
 
     public final int hashCode() {
-        return this.a.getBinder().hashCode();
+        return -this.a.hashCode();
     }
 
-    @Override // android.os.Parcelable
-    public final void writeToParcel(Parcel parcel, int i) {
-        parcel.writeStrongBinder(this.a.getBinder());
+    public final String toString() {
+        return this.a.toString().concat(".reverse()");
     }
 }

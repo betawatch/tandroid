@@ -1,28 +1,28 @@
 // default package
 
-/* compiled from: r8-map-id-f62e236920763c998eb624a0ee24bec0d616b5d14d253ce5ce80e1d3a8d76c43 */
+/* compiled from: r8-map-id-a1fbd2bd6d1f506293aad2a8b3024b9d8b92e90e827b38a0958e3a1a37fff2c9 */
 /* loaded from: classes.dex */
-public final class f3f implements n4f {
-    public n4f[] a;
-
-    @Override // n4f
-    public final boolean zza(Class cls) {
-        for (n4f n4fVar : this.a) {
-            if (n4fVar.zza(cls)) {
-                return true;
+public final class f3f extends h2f {
+    @Override // h2f
+    public final void a(vye vyeVar, vye vyeVar2, long j) {
+        s0f s0fVar = (s0f) sbf.l(vyeVar, j);
+        s0f s0fVar2 = (s0f) sbf.l(vyeVar2, j);
+        int size = s0fVar.size();
+        int size2 = s0fVar2.size();
+        if (size > 0 && size2 > 0) {
+            if (!s0fVar.zza()) {
+                s0fVar = s0fVar.zza(size2 + size);
             }
+            s0fVar.addAll(s0fVar2);
         }
-        return false;
+        if (size > 0) {
+            s0fVar2 = s0fVar;
+        }
+        sbf.d(j, vyeVar, s0fVar2);
     }
 
-    @Override // n4f
-    public final b7f zzb(Class cls) {
-        for (n4f n4fVar : this.a) {
-            if (n4fVar.zza(cls)) {
-                return n4fVar.zzb(cls);
-            }
-        }
-        String name = cls.getName();
-        throw new UnsupportedOperationException(name.length() != 0 ? "No factory is available for message type: ".concat(name) : new String("No factory is available for message type: "));
+    @Override // h2f
+    public final void b(long j, Object obj) {
+        ((s0f) sbf.l(obj, j)).zzb();
     }
 }

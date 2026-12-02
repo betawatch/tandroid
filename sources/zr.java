@@ -1,26 +1,78 @@
 // default package
 
-/* compiled from: r8-map-id-f62e236920763c998eb624a0ee24bec0d616b5d14d253ce5ce80e1d3a8d76c43 */
-/* loaded from: classes2.dex */
-public final class zr extends ja {
-    public final String c;
-    public final byte d;
+import android.animation.ValueAnimator;
+import android.graphics.Canvas;
+import android.graphics.Paint;
+import android.graphics.RectF;
+import android.widget.LinearLayout;
+import android.widget.TextView;
+import java.util.HashSet;
 
-    /* JADX WARN: Multi-variable type inference failed */
-    public zr(int i, int i2, String str) {
-        super(i, false);
-        this.d = i2;
-        this.c = str;
+/* compiled from: r8-map-id-a1fbd2bd6d1f506293aad2a8b3024b9d8b92e90e827b38a0958e3a1a37fff2c9 */
+/* loaded from: classes2.dex */
+public final class zr extends LinearLayout implements ptb {
+    public static final /* synthetic */ int h = 0;
+    public Paint a;
+    public Paint b;
+    public yr c;
+    public TextView d;
+    public float e;
+    public boolean f;
+
+    public final void a(float f) {
+        this.e = f;
+        this.f = true;
+        TextView textView = this.d;
+        int w0 = xtb.w0(null, xtb.G6, false);
+        int i = xtb.I6;
+        textView.setTextColor(lo2.f(f, w0, xtb.w0(null, i, false)));
+        Paint paint = this.a;
+        paint.setColor(lo2.f(f, lo2.o(xtb.w0(null, xtb.M6, false), 63), xtb.w0(null, i, false)));
+        paint.setStrokeWidth(Math.max(2, ol.M(ol.S1(0.5f, 2.0f, f))));
+        invalidate();
     }
 
-    public final boolean equals(Object obj) {
-        if (this == obj) {
-            return true;
+    public final void b(boolean z, boolean z2) {
+        float f = z ? 1.0f : 0.0f;
+        float f2 = this.e;
+        if (f == f2 && z2) {
+            return;
         }
-        if (obj == null || zr.class != obj.getClass()) {
-            return false;
+        if (!z2) {
+            a(f);
+            return;
         }
-        zr zrVar = (zr) obj;
-        return this.d == zrVar.d && this.c.equals(zrVar.c);
+        ValueAnimator duration = ValueAnimator.ofFloat(f2, f).setDuration(250L);
+        duration.setInterpolator(fv3.e);
+        duration.addUpdateListener(new g0(this, (byte) 6));
+        duration.start();
+    }
+
+    @Override // android.view.View
+    public final void draw(Canvas canvas) {
+        Paint paint = this.a;
+        float strokeWidth = paint.getStrokeWidth();
+        RectF rectF = ol.P;
+        yr yrVar = this.c;
+        rectF.set(yrVar.getLeft() + strokeWidth, yrVar.getTop() + strokeWidth, yrVar.getRight() - strokeWidth, yrVar.getBottom() - strokeWidth);
+        canvas.drawRoundRect(rectF, ol.M(18.0f), ol.M(18.0f), this.b);
+        super.draw(canvas);
+        canvas.drawRoundRect(rectF, ol.M(18.0f), ol.M(18.0f), paint);
+    }
+
+    @Override // ptb
+    public final void updateColors() {
+        try {
+            if (!this.f || this.d == null) {
+                return;
+            }
+            a(this.e);
+        } catch (Exception e) {
+            ve4.g(e, true);
+        }
+    }
+
+    @Override // ptb
+    public final void addColorKeys(HashSet hashSet) {
     }
 }

@@ -1,308 +1,63 @@
 // default package
 
-/* compiled from: r8-map-id-f62e236920763c998eb624a0ee24bec0d616b5d14d253ce5ce80e1d3a8d76c43 */
+/* compiled from: r8-map-id-a1fbd2bd6d1f506293aad2a8b3024b9d8b92e90e827b38a0958e3a1a37fff2c9 */
 /* loaded from: classes.dex */
-public enum yff implements dsd {
-    b(0),
-    c(1),
-    d(2),
-    e(3),
-    f(4),
-    h(11),
-    n(12),
-    r(13),
-    s(14),
-    w(21),
-    x(22),
-    y(23),
-    E(24),
-    F(or7.W1),
-    G(or7.X1),
-    H(or7.Y1),
-    I(or7.Z1),
-    J(or7.g2),
-    K(or7.h2),
-    L(or7.i2),
-    M(or7.j2),
-    N(or7.k2),
-    O(or7.q2),
-    P(or7.r2),
-    Q(or7.t2),
-    R(or7.s2),
-    S(or7.A2),
-    T(or7.B2),
-    U(or7.C2),
-    V(or7.D2),
-    W(or7.E2),
-    X(or7.P3),
-    Y(or7.Q3),
-    Z(or7.R3),
-    a0(or7.S3),
-    b0(or7.T3),
-    c0(or7.U2),
-    d0(or7.V2),
-    e0(or7.W2),
-    f0(or7.X2),
-    g0(or7.h5),
-    h0(or7.i5),
-    i0(or7.j5),
-    j0(or7.k5),
-    k0(or7.l5),
-    l0(or7.r5),
-    m0(or7.s5),
-    n0(or7.t5),
-    o0(or7.u5),
-    p0(or7.v5),
-    q0(or7.B5),
-    r0(or7.C5),
-    s0(or7.D5),
-    t0(or7.E5),
-    u0(or7.L5),
-    v0(or7.M5),
-    w0(or7.N5),
-    x0(or7.O5),
-    y0(or7.V5),
-    z0(or7.W5),
-    A0(or7.X5),
-    B0(354),
-    C0(31),
-    D0(32),
-    E0(33),
-    F0(41),
-    G0(42),
-    H0(43),
-    I0(51),
-    J0(52),
-    K0(53),
-    L0(61),
-    M0(62),
-    N0(63),
-    O0(71),
-    P0(72),
-    Q0(73),
-    R0(81),
-    S0(82),
-    T0(83),
-    U0(91),
-    V0(92),
-    W0(93),
-    X0(or7.v1),
-    Y0(or7.w1),
-    Z0(or7.x1),
-    a1(121),
-    b1(or7.F1),
-    c1(or7.G1),
-    d1(or7.O1),
-    e1(or7.P1),
-    f1(or7.Q1),
-    g1(or7.m1),
-    h1(or7.n1),
-    i1(or7.o1),
-    j1(or7.p1),
-    k1(or7.K2),
-    l1(or7.L2),
-    m1(or7.M2),
-    n1(or7.N2),
-    o1(100),
-    p1(101),
-    q1(or7.Z3),
-    r1(or7.a4),
-    s1(or7.i4),
-    t1(or7.j4),
-    u1(or7.d3),
-    v1(or7.e3),
-    w1(or7.f3),
-    x1(203),
-    y1(or7.h3),
-    z1(or7.i3),
-    A1(or7.j3),
-    B1(or7.k3),
-    C1(or7.l3),
-    D1(or7.m3),
-    E1(210),
-    F1(or7.n3),
-    G1(or7.o3),
-    H1(or7.p3),
-    I1(or7.q3),
-    J1(or7.r3),
-    K1(or7.s3),
-    L1(or7.t3),
-    M1(or7.u3),
-    N1(or7.v3),
-    O1(or7.w3),
-    P1(or7.t4),
-    Q1(or7.u4),
-    R1(or7.v4),
-    S1(or7.D4),
-    T1(or7.N4),
-    U1(or7.O4),
-    V1(or7.P4),
-    W1(or7.X4),
-    X1(or7.Y4),
-    Y1(361),
-    Z1(371),
-    a2(381),
-    b2(391),
-    c2(401),
-    d2(402),
-    e2(403),
-    f2(404),
-    g2(405),
-    h2(411),
-    i2(412),
-    j2(413),
-    k2(414),
-    l2(415),
-    m2(421),
-    n2(422),
-    o2(423),
-    p2(424),
-    q2(441),
-    r2(461),
-    s2(462),
-    t2(463),
-    u2(464),
-    v2(431),
-    w2(432),
-    x2(442),
-    y2(443),
-    z2(471),
-    A2(472),
-    B2(473),
-    C2(474),
-    D2(475),
-    E2(451),
-    F2(452),
-    G2(453),
-    H2(454),
-    I2(481),
-    J2(482),
-    K2(483),
-    L2(484),
-    M2(491),
-    N2(492),
-    O2(501),
-    P2(502),
-    Q2(503),
-    R2(504),
-    S2(511),
-    T2(512),
-    U2(513),
-    V2(514),
-    W2(521),
-    X2(522),
-    Y2(523),
-    Z2(524),
-    a3(531),
-    b3(532),
-    c3(533),
-    d3(534),
-    e3(541),
-    f3(542),
-    g3(543),
-    h3(544),
-    i3(551),
-    j3(552),
-    k3(553),
-    l3(554),
-    m3(561),
-    n3(562),
-    o3(563),
-    p3(564),
-    q3(571),
-    r3(572),
-    s3(573),
-    t3(574),
-    u3(581),
-    v3(582),
-    w3(583),
-    x3(584),
-    y3(591),
-    z3(592),
-    A3(593),
-    B3(594),
-    C3(601),
-    D3(602),
-    E3(603),
-    F3(604),
-    G3(605),
-    H3(611),
-    I3(612),
-    J3(613),
-    K3(614),
-    L3(621),
-    M3(622),
-    N3(623),
-    O3(624),
-    P3(631),
-    Q3(632),
-    R3(633),
-    S3(634),
-    T3(641),
-    U3(642),
-    V3(643),
-    W3(644),
-    X3(651),
-    Y3(652),
-    Z3(659),
-    a4(653),
-    b4(654),
-    c4(655),
-    d4(656),
-    e4(657),
-    f4(658),
-    g4(671),
-    h4(672),
-    i4(673),
-    j4(681),
-    k4(682),
-    l4(683),
-    m4(684),
-    n4(691),
-    o4(692),
-    p4(693),
-    q4(694),
-    r4(701),
-    s4(702),
-    t4(703),
-    u4(704),
-    v4(711),
-    w4(712),
-    x4(713),
-    y4(714),
-    z4(721),
-    A4(722),
-    B4(723),
-    C4(724),
-    D4(725),
-    E4(731),
-    F4(732),
-    G4(733),
-    H4(734),
-    I4(735),
-    J4(741),
-    K4(742),
-    L4(743),
-    M4(744),
-    N4(745),
-    O4(751),
-    P4(752),
-    Q4(753),
-    R4(754),
-    S4(761),
-    T4(762),
-    U4(763),
-    V4(764);
+public final class yff extends dqf {
+    private static final yff zzb;
+    private int zzd;
+    private int zze;
+    private int zzf;
+    private int zzg;
+    private int zzh;
 
-    public final short a;
-
-    /* JADX WARN: Multi-variable type inference failed */
-    yff(int i) {
-        this.a = i;
+    static {
+        yff yffVar = new yff();
+        zzb = yffVar;
+        dqf.e(yff.class, yffVar);
     }
 
-    @Override // dsd
-    public final int zza() {
-        return this.a;
+    public static wff l() {
+        return (wff) zzb.j();
+    }
+
+    public static /* synthetic */ void m(yff yffVar, int i) {
+        yffVar.zzd |= 2;
+        yffVar.zzf = i;
+    }
+
+    public static /* synthetic */ void n(yff yffVar, int i) {
+        yffVar.zzd |= 4;
+        yffVar.zzg = i;
+    }
+
+    public static /* synthetic */ void o(yff yffVar, int i) {
+        yffVar.zzd |= 8;
+        yffVar.zzh = i;
+    }
+
+    public static /* synthetic */ void p(yff yffVar, int i) {
+        yffVar.zze = i - 1;
+        yffVar.zzd |= 1;
+    }
+
+    @Override // dqf
+    public final Object h(int i, dqf dqfVar) {
+        int i2 = i - 1;
+        if (i2 == 0) {
+            return (byte) 1;
+        }
+        if (i2 == 2) {
+            return new asf(zzb, "\u0001\u0004\u0000\u0001\u0001\u0004\u0004\u0000\u0000\u0000\u0001᠌\u0000\u0002င\u0001\u0003င\u0002\u0004င\u0003", new Object[]{"zzd", "zze", kj5.x, "zzf", "zzg", "zzh"});
+        }
+        if (i2 == 3) {
+            return new yff();
+        }
+        if (i2 == 4) {
+            return new wff(zzb);
+        }
+        if (i2 != 5) {
+            return null;
+        }
+        return zzb;
     }
 }

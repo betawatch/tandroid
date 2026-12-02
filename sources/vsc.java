@@ -1,100 +1,46 @@
 // default package
 
-import android.graphics.PorterDuff;
-import android.graphics.PorterDuffColorFilter;
-import android.graphics.drawable.Drawable;
-import android.util.Log;
-import org.telegram.ui.Components.ChatActivityEnterView;
-import org.telegram.ui.Components.c;
+import android.animation.ValueAnimator;
 
-/* compiled from: r8-map-id-f62e236920763c998eb624a0ee24bec0d616b5d14d253ce5ce80e1d3a8d76c43 */
-/* loaded from: classes3.dex */
-public final /* synthetic */ class vsc implements vhc {
+/* compiled from: r8-map-id-a1fbd2bd6d1f506293aad2a8b3024b9d8b92e90e827b38a0958e3a1a37fff2c9 */
+/* loaded from: classes2.dex */
+public final /* synthetic */ class vsc implements ValueAnimator.AnimatorUpdateListener {
     public final /* synthetic */ byte a;
-    public final /* synthetic */ btc b;
+    public final /* synthetic */ wsc b;
 
-    public /* synthetic */ vsc(btc btcVar, byte b) {
+    public /* synthetic */ vsc(wsc wscVar, byte b) {
         this.a = b;
-        this.b = btcVar;
+        this.b = wscVar;
     }
 
-    @Override // vhc
-    public final void a(Object obj) {
-        etc etcVar;
-        int J0;
+    @Override // android.animation.ValueAnimator.AnimatorUpdateListener
+    public final void onAnimationUpdate(ValueAnimator valueAnimator) {
         byte b = this.a;
-        byte b2 = 0;
-        btc btcVar = this.b;
+        wsc wscVar = this.b;
         switch (b) {
             case 0:
-                String str = (String) obj;
-                if (btcVar.c == 3 && (etcVar = btcVar.h) != null) {
-                    etcVar.setBusy(false);
-                    if (str != null && !str.trim().isEmpty()) {
-                        btcVar.n = str;
-                        btcVar.h.r(str);
-                        break;
-                    }
-                }
+                int intValue = ((Integer) valueAnimator.getAnimatedValue()).intValue();
+                wscVar.d = intValue;
+                wscVar.e = intValue;
+                wscVar.f = intValue;
+                wscVar.h = intValue;
+                wscVar.n = intValue;
+                wscVar.invalidate();
                 break;
             default:
-                if (!btcVar.n.trim().isEmpty()) {
-                    c cVar = btcVar.b;
-                    String trim = btcVar.n.trim();
-                    if (!trim.isEmpty() && btcVar.h != null) {
-                        gl.r(btcVar.m0);
-                        gl.r(btcVar.l0);
-                        Drawable drawable = null;
-                        if (n8f.a == btcVar) {
-                            n8f.a = null;
-                        }
-                        ip3 ip3Var = btcVar.f;
-                        if (ip3Var != null) {
-                            ip3Var.c();
-                            btcVar.f = null;
-                        }
-                        xn3 xn3Var = btcVar.d;
-                        if (xn3Var != null) {
-                            xn3Var.d();
-                            btcVar.d = null;
-                        }
-                        btcVar.e = null;
-                        btcVar.c = (byte) 3;
-                        Log.d("VoiceLive", "review: voice paused, restyling " + trim.length() + " chars");
-                        btcVar.h.setListening(false);
-                        cVar.e();
-                        if (btcVar.H == null) {
-                            btcVar.H = trim;
-                        }
-                        boolean z = obj instanceof gn3;
-                        btcVar.h.setStyleLabel(z ? ((gn3) obj).a() : null);
-                        etc etcVar2 = btcVar.h;
-                        ChatActivityEnterView chatActivityEnterView = cVar.a;
-                        if (z) {
-                            gn3 gn3Var = (gn3) obj;
-                            long j = gn3Var.b;
-                            if (j != 0) {
-                                drawable = vl.m(chatActivityEnterView.R, j, null, 2);
-                            } else if (gn3Var.d) {
-                                drawable = new gc(chatActivityEnterView.getContext());
-                                if (etb.I.o()) {
-                                    J0 = -1;
-                                } else {
-                                    int i = etb.G6;
-                                    int i2 = ChatActivityEnterView.X7;
-                                    J0 = chatActivityEnterView.J0(i);
-                                }
-                                drawable.setColorFilter(new PorterDuffColorFilter(J0, PorterDuff.Mode.SRC_IN));
-                            }
-                        }
-                        etcVar2.setStyleIcon(drawable);
-                        btcVar.h.setReview(true);
-                        btcVar.h.setBusy(true);
-                        cVar.f(obj, btcVar.H, new vsc(btcVar, b2));
-                        gl.e3(btcVar.I, 400L);
-                        break;
-                    }
-                }
+                wscVar.getClass();
+                float floatValue = ((Float) valueAnimator.getAnimatedValue()).floatValue();
+                wscVar.d = ol.V1(floatValue, wscVar.G, ol.M(56.0f));
+                wscVar.e = ol.V1(floatValue, wscVar.G, ol.M(36.0f));
+                wscVar.f = ol.V1(floatValue, wscVar.G, ol.M(60.0f));
+                wscVar.h = ol.V1(floatValue, wscVar.G, ol.M(36.0f));
+                wscVar.n = ol.V1(floatValue, wscVar.G, ol.M(64.0f));
+                wscVar.r = ol.V1(floatValue, 0, ol.M(50.0f));
+                wscVar.s = ol.V1(floatValue, 0, ol.M(20.0f));
+                wscVar.w = ol.V1(floatValue, 0, 0);
+                wscVar.x = ol.V1(floatValue, 0, ol.M(-20.0f));
+                wscVar.y = ol.V1(floatValue, 0, ol.M(-40.0f));
+                wscVar.invalidate();
                 break;
         }
     }

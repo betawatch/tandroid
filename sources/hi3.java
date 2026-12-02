@@ -1,146 +1,147 @@
 // default package
 
+import android.content.Context;
+import android.graphics.Canvas;
+import android.view.MotionEvent;
 import android.view.View;
-import org.telegram.ui.LaunchActivity;
-import org.telegram.ui.PremiumPreviewFragment;
-import org.telegram.ui.SessionsActivity;
-import org.telegram.ui.ThemeActivity;
+import androidx.recyclerview.widget.RecyclerView;
+import java.util.ArrayList;
+import java.util.Collections;
 
-/* compiled from: r8-map-id-f62e236920763c998eb624a0ee24bec0d616b5d14d253ce5ce80e1d3a8d76c43 */
+/* compiled from: r8-map-id-a1fbd2bd6d1f506293aad2a8b3024b9d8b92e90e827b38a0958e3a1a37fff2c9 */
 /* loaded from: classes2.dex */
-public final /* synthetic */ class hi3 implements Runnable {
-    public final /* synthetic */ byte a;
-    public final /* synthetic */ yk3 b;
+public final class hi3 extends mc9 {
+    public final /* synthetic */ byte f3;
+    public final /* synthetic */ gk3 g3;
 
-    public /* synthetic */ hi3(yk3 yk3Var, byte b) {
-        this.a = b;
-        this.b = yk3Var;
+    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
+    public /* synthetic */ hi3(gk3 gk3Var, Context context, byte b) {
+        super(context, null);
+        this.f3 = b;
+        this.g3 = gk3Var;
     }
 
-    @Override // java.lang.Runnable
-    public final void run() {
-        byte b = this.a;
-        yk3 yk3Var = this.b;
-        switch (b) {
-            case 0:
-                yk3Var.fragmentView.dispatchTouchEvent(gl.S());
-                break;
+    @Override // mc9, android.view.ViewGroup, android.view.View
+    public final void dispatchDraw(Canvas canvas) {
+        Canvas canvas2;
+        switch (this.f3) {
             case 1:
-                yk3Var.presentFragment(new ThemeActivity(1));
-                break;
-            case 2:
-                yk3Var.getMessagesController().W4(yk3Var.x3(), false);
-                break;
-            case 3:
-                if (LaunchActivity.Q() != null) {
-                    yk3Var.presentFragment(new PremiumPreviewFragment(0, "noncontacts"));
-                    break;
-                }
-                break;
-            case 4:
-                xk3[] xk3VarArr = yk3Var.f0;
-                if (xk3VarArr != null) {
-                    for (xk3 xk3Var : xk3VarArr) {
-                        xk3Var.a.requestLayout();
+                gk3 gk3Var = this.g3;
+                ArrayList arrayList = gk3Var.Q;
+                arrayList.clear();
+                int i = 0;
+                for (int i2 = 0; i2 < getChildCount(); i2++) {
+                    mi3 mi3Var = (mi3) getChildAt(i2);
+                    int S = RecyclerView.S(mi3Var);
+                    mi3Var.b = S;
+                    boolean z = true;
+                    mi3Var.a = true;
+                    mi3Var.d = S == 0;
+                    if (S != gk3Var.E.size() - 1) {
+                        z = false;
                     }
+                    mi3Var.c = z;
+                    arrayList.add(mi3Var);
                 }
-                yk3Var.o5();
-                View view = yk3Var.fragmentView;
-                if (view != null) {
-                    view.invalidate();
-                    break;
+                Collections.sort(arrayList, gk3Var.x0);
+                while (i < arrayList.size()) {
+                    mi3 mi3Var2 = (mi3) arrayList.get(i);
+                    int save = canvas.save();
+                    canvas.translate(mi3Var2.getX(), mi3Var2.getY());
+                    if (mi3Var2.getAlpha() != 1.0f) {
+                        canvas2 = canvas;
+                        canvas2.saveLayerAlpha(-ol.M(4.0f), -ol.M(4.0f), ol.M(50.0f), ol.M(50.0f), (int) (mi3Var2.getAlpha() * 255.0f), 31);
+                    } else {
+                        canvas2 = canvas;
+                    }
+                    canvas2.scale(mi3Var2.getScaleX(), mi3Var2.getScaleY(), ol.M(14.0f), mi3Var2.getCy());
+                    mi3Var2.draw(canvas2);
+                    canvas2.restoreToCount(save);
+                    i++;
+                    canvas = canvas2;
                 }
-                break;
-            case 5:
-                fk3 fk3Var = yk3Var.D0;
-                if (fk3Var == null || !fk3Var.B0) {
-                    yk3Var.Y.r.getText().clear();
-                    gl.u1(yk3Var.Y.r);
-                    yk3Var.Y.r.clearFocus();
-                    yk3Var.Z.b(false);
-                    break;
-                } else {
-                    fk3Var.R(false);
-                    break;
-                }
-            case 6:
-                if (yk3Var.T0 != 10) {
-                    yk3Var.B3(false);
-                }
-                if (!yk3Var.M || !yk3Var.v3().H()) {
-                    yk3Var.R4(true, true);
-                    break;
-                } else {
-                    yk3Var.F0.h();
-                    break;
-                }
-                break;
-            case 7:
-                bb2 bb2Var = yk3Var.A1;
-                if (bb2Var != null) {
-                    bb2Var.d();
-                }
-                yk3Var.O2();
-                yk3Var.P2();
-                ij3 ij3Var = yk3Var.E1;
-                if (ij3Var != null) {
-                    ij3Var.setTranslationY(-yk3Var.w.d());
-                    break;
-                }
-                break;
-            case 8:
-                yk3Var.w4();
-                break;
-            case 9:
-                yk3Var.U3();
-                break;
-            case 10:
-                yk3Var.getNotificationCenter().k(24, new Object[0]);
-                break;
-            case 11:
-                yk3Var.i3();
-                break;
-            case 12:
-                yk3Var.q5();
-                break;
-            case 13:
-                yk3Var.Q3();
-                break;
-            case 14:
-                yk3Var.L3();
-                break;
-            case 15:
-                yk3Var.getMessagesController().v4(0L, "SETUP_LOGIN_EMAIL");
-                break;
-            case 16:
-                kj5 kj5Var = yk3Var.r0;
-                if (kj5Var != null) {
-                    kj5Var.f(true);
-                }
-                yk3Var.presentFragment(new PremiumPreviewFragment(0, "stories"));
-                break;
-            case 17:
-                yk3Var.f0[0].a.requestLayout();
-                qj3 qj3Var = yk3Var.H3;
-                y4c y4cVar = (qj3Var == null || !(qj3Var.getFragment() instanceof y4c)) ? null : (y4c) yk3Var.H3.getFragment();
-                if (y4cVar != null) {
-                    y4cVar.C0();
-                }
-                yk3Var.c3(false);
-                yk3Var.o5();
-                fk3 fk3Var2 = yk3Var.D0;
-                if (fk3Var2 != null) {
-                    fk3Var2.invalidate();
-                    break;
-                }
-                break;
-            case 18:
-                yk3Var.y5();
                 break;
             default:
-                h31.e();
-                yk3Var.presentFragment(new SessionsActivity(0));
+                super.dispatchDraw(canvas);
                 break;
+        }
+    }
+
+    @Override // mc9, android.view.ViewGroup, android.view.View
+    public final boolean dispatchTouchEvent(MotionEvent motionEvent) {
+        switch (this.f3) {
+            case 0:
+                if (motionEvent.getAction() == 0) {
+                    gk3 gk3Var = this.g3;
+                    if (gk3Var.d0 > 0.2f || gk3Var.getAlpha() == 0.0f) {
+                        return false;
+                    }
+                }
+                return super.dispatchTouchEvent(motionEvent);
+            default:
+                return false;
+        }
+    }
+
+    @Override // mc9, androidx.recyclerview.widget.RecyclerView, android.view.ViewGroup
+    public final boolean drawChild(Canvas canvas, View view, long j) {
+        switch (this.f3) {
+            case 0:
+                if (!this.g3.Q.contains(view)) {
+                    break;
+                }
+                break;
+        }
+        return super.drawChild(canvas, view, j);
+    }
+
+    @Override // androidx.recyclerview.widget.RecyclerView
+    public final void o0(int i) {
+        switch (this.f3) {
+            case 1:
+                fk5 fk5Var = this.g3.K;
+                if (fk5Var != null) {
+                    fk5Var.f(true);
+                    break;
+                }
+                break;
+        }
+    }
+
+    @Override // mc9, androidx.recyclerview.widget.RecyclerView, android.view.ViewGroup
+    public final boolean onInterceptTouchEvent(MotionEvent motionEvent) {
+        switch (this.f3) {
+            case 1:
+                return false;
+            default:
+                return super.onInterceptTouchEvent(motionEvent);
+        }
+    }
+
+    @Override // mc9, androidx.recyclerview.widget.RecyclerView, android.view.ViewGroup, android.view.View
+    public final void onLayout(boolean z, int i, int i2, int i3, int i4) {
+        switch (this.f3) {
+            case 0:
+                ArrayList arrayList = this.g3.c0;
+                super.onLayout(z, i, i2, i3, i4);
+                for (int i5 = 0; i5 < arrayList.size(); i5++) {
+                    ((Runnable) arrayList.get(i5)).run();
+                }
+                arrayList.clear();
+                break;
+            default:
+                super.onLayout(z, i, i2, i3, i4);
+                break;
+        }
+    }
+
+    @Override // mc9, androidx.recyclerview.widget.RecyclerView, android.view.View
+    public final boolean onTouchEvent(MotionEvent motionEvent) {
+        switch (this.f3) {
+            case 1:
+                return false;
+            default:
+                return super.onTouchEvent(motionEvent);
         }
     }
 }

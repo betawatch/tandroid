@@ -1,53 +1,9 @@
 // default package
 
-/* compiled from: r8-map-id-f62e236920763c998eb624a0ee24bec0d616b5d14d253ce5ce80e1d3a8d76c43 */
+/* compiled from: r8-map-id-a1fbd2bd6d1f506293aad2a8b3024b9d8b92e90e827b38a0958e3a1a37fff2c9 */
 /* loaded from: classes.dex */
-public enum szb extends x1c {
+public final class szb extends fy5 {
     public szb() {
-        super("Data", 0);
-    }
-
-    /* JADX WARN: Code restructure failed: missing block: B:19:0x002f, code lost:
-    
-        r6 = wk1.c(r3, r8.h, r0, r4 - r0);
-     */
-    @Override // x1c
-    /*
-        Code decompiled incorrectly, please refer to instructions dump.
-    */
-    public final void c(hzb hzbVar, wk1 wk1Var) {
-        char c;
-        char i = wk1Var.i();
-        if (i == 0) {
-            hzbVar.m(this);
-            hzbVar.f(wk1Var.d());
-            return;
-        }
-        if (i == '&') {
-            hzbVar.a(x1c.b);
-            return;
-        }
-        if (i == '<') {
-            hzbVar.a(x1c.h);
-            return;
-        }
-        if (i == 65535) {
-            hzbVar.g(new zyb());
-            return;
-        }
-        wk1Var.b();
-        int i2 = wk1Var.e;
-        int i3 = wk1Var.c;
-        char[] cArr = wk1Var.a;
-        while (true) {
-            int i4 = wk1Var.e;
-            if (i4 >= i3 || (c = cArr[i4]) == '&' || c == '<' || c == 0) {
-                break;
-            } else {
-                wk1Var.e = i4 + 1;
-            }
-        }
-        String str = "";
-        hzbVar.h(str);
+        super(6, (byte) 2);
     }
 }

@@ -1,31 +1,28 @@
 // default package
 
-import android.content.DialogInterface;
-import android.graphics.drawable.Drawable;
-import android.view.ContextThemeWrapper;
-import android.view.LayoutInflater;
-import android.view.View;
-import android.widget.ListAdapter;
+import java.util.concurrent.Executor;
 
-/* compiled from: r8-map-id-f62e236920763c998eb624a0ee24bec0d616b5d14d253ce5ce80e1d3a8d76c43 */
+/* compiled from: r8-map-id-a1fbd2bd6d1f506293aad2a8b3024b9d8b92e90e827b38a0958e3a1a37fff2c9 */
 /* loaded from: classes.dex */
-public final class pc {
-    public final ContextThemeWrapper a;
-    public final LayoutInflater b;
-    public Drawable c;
-    public CharSequence d;
-    public View e;
-    public CharSequence f;
-    public wj0 g;
-    public k57 h;
-    public ListAdapter i;
-    public DialogInterface.OnClickListener j;
-    public View k;
-    public boolean l;
-    public int m = -1;
+public final /* synthetic */ class pc implements Executor {
+    public final /* synthetic */ byte a;
 
-    public pc(ContextThemeWrapper contextThemeWrapper) {
-        this.a = contextThemeWrapper;
-        this.b = (LayoutInflater) contextThemeWrapper.getSystemService("layout_inflater");
+    public /* synthetic */ pc(byte b) {
+        this.a = b;
+    }
+
+    @Override // java.util.concurrent.Executor
+    public final void execute(Runnable runnable) {
+        switch (this.a) {
+            case 0:
+                ol.d3(runnable);
+                break;
+            case 1:
+                runnable.run();
+                break;
+        }
+    }
+
+    private final void a(Runnable runnable) {
     }
 }

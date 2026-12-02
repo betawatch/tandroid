@@ -1,74 +1,62 @@
 // default package
 
-import org.telegram.tgnet.ConnectionsManager;
+import android.content.Context;
+import android.graphics.PorterDuff;
+import android.graphics.PorterDuffColorFilter;
+import android.graphics.drawable.Drawable;
+import android.view.View;
+import android.widget.FrameLayout;
+import org.telegram.messenger.beta.R;
+import org.telegram.tgnet.TLObject;
 
-/* compiled from: r8-map-id-f62e236920763c998eb624a0ee24bec0d616b5d14d253ce5ce80e1d3a8d76c43 */
-/* loaded from: classes.dex */
-public final class cn2 {
-    public final int a;
-    public int b;
-    public int c;
-    public int d;
-    public int e;
-    public int f;
-    public int g;
-    public int h;
-    public int i;
-    public final /* synthetic */ dn2 j;
+/* compiled from: r8-map-id-a1fbd2bd6d1f506293aad2a8b3024b9d8b92e90e827b38a0958e3a1a37fff2c9 */
+/* loaded from: classes2.dex */
+public final class cn2 extends FrameLayout {
+    public final un a;
+    public final View b;
+    public final stb c;
 
-    public cn2(dn2 dn2Var, int i, int i2) {
-        this.j = dn2Var;
-        this.a = i;
-        this.b = i2;
-        a();
+    public cn2(Context context, stb stbVar) {
+        super(context);
+        this.c = stbVar;
+        un unVar = new un(context, false, false, false);
+        this.a = unVar;
+        int i = xtb.G6;
+        vub.U(unVar, i, stbVar);
+        unVar.setTextSize(ol.M(14.0f));
+        unVar.setGravity(pf6.a0 ? 5 : 3);
+        unVar.setImportantForAccessibility(2);
+        unVar.setOnWidthUpdatedListener(new be2(this, (byte) 9));
+        addView(unVar, tye.i(-2.0f, -2.0f, 8388627, 21.0f, 0.0f, 38.0f, 3.0f));
+        View view = new View(context);
+        this.b = view;
+        Drawable mutate = getContext().getResources().getDrawable(R.drawable.arrow_more).mutate();
+        vub.x(this, mutate, i, stbVar, PorterDuff.Mode.MULTIPLY);
+        view.setBackground(mutate);
+        addView(view, tye.i(14.0f, 14.0f, 8388627, 21.0f, 1.0f, 0.0f, 3.0f));
     }
 
     public final void a() {
-        dn2 dn2Var = this.j;
-        int[] iArr = (int[]) dn2Var.b;
-        int[] iArr2 = (int[]) dn2Var.c;
-        int i = ConnectionsManager.DEFAULT_DATACENTER_ID;
-        int i2 = Integer.MIN_VALUE;
-        int i3 = Integer.MIN_VALUE;
-        int i4 = 0;
-        int i5 = Integer.MAX_VALUE;
-        int i6 = Integer.MAX_VALUE;
-        int i7 = Integer.MIN_VALUE;
-        for (int i8 = this.a; i8 <= this.b; i8++) {
-            int i9 = iArr[i8];
-            i4 += iArr2[i9];
-            int i10 = (i9 >> 10) & 31;
-            int i11 = (i9 >> 5) & 31;
-            int i12 = i9 & 31;
-            if (i10 > i7) {
-                i7 = i10;
-            }
-            if (i10 < i) {
-                i = i10;
-            }
-            if (i11 > i2) {
-                i2 = i11;
-            }
-            if (i11 < i5) {
-                i5 = i11;
-            }
-            if (i12 > i3) {
-                i3 = i12;
-            }
-            if (i12 < i6) {
-                i6 = i12;
-            }
+        float c = this.a.getDrawable().c() + ol.M(1.0f);
+        boolean z = pf6.a0;
+        View view = this.b;
+        if (z) {
+            view.setTranslationX(-c);
+        } else {
+            view.setTranslationX(c);
         }
-        this.d = i;
-        this.e = i7;
-        this.f = i5;
-        this.g = i2;
-        this.h = i6;
-        this.i = i3;
-        this.c = i4;
     }
 
-    public final int b() {
-        return ((this.i - this.h) + 1) * ((this.g - this.f) + 1) * ((this.e - this.d) + 1);
+    @Override // android.widget.FrameLayout, android.view.View
+    public final void onMeasure(int i, int i2) {
+        super.onMeasure(View.MeasureSpec.makeMeasureSpec(View.MeasureSpec.getSize(i), TLObject.FLAG_30), View.MeasureSpec.makeMeasureSpec(ol.M(46.0f), TLObject.FLAG_30));
+        a();
+    }
+
+    public void setColor(int i) {
+        stb stbVar = this.c;
+        int v0 = xtb.v0(i, stbVar);
+        vub.U(this.a, i, stbVar);
+        this.b.getBackground().setColorFilter(new PorterDuffColorFilter(v0, PorterDuff.Mode.MULTIPLY));
     }
 }

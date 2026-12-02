@@ -1,146 +1,149 @@
 // default package
 
-import android.animation.ValueAnimator;
-import android.view.View;
-import android.view.animation.LinearInterpolator;
-import android.widget.FrameLayout;
 import java.util.ArrayList;
-import org.telegram.tgnet.TLObject;
+import java.util.Locale;
+import org.telegram.tgnet.TLRPC;
 
-/* compiled from: r8-map-id-f62e236920763c998eb624a0ee24bec0d616b5d14d253ce5ce80e1d3a8d76c43 */
-/* loaded from: classes3.dex */
-public final class ar8 extends FrameLayout {
-    public View a;
-    public ArrayList b;
-    public zq8 c;
-    public String d;
-    public boolean e;
-    public vhc f;
-    public boolean h;
-    public float n;
-    public boolean r;
-    public ValueAnimator s;
+/* compiled from: r8-map-id-a1fbd2bd6d1f506293aad2a8b3024b9d8b92e90e827b38a0958e3a1a37fff2c9 */
+/* loaded from: classes2.dex */
+public final class ar8 {
+    public final TLRPC.TL_premiumSubscriptionOption a;
+    public int b;
+    public long c;
+    public long d;
+    public long e;
+    public gu8 f;
+    public fu8 g;
+    public int h;
 
-    public final void a(int i, int i2, String str) {
-        yq8 yq8Var = new yq8(this, getContext(), i, i2);
-        yq8Var.setContentDescription(str);
-        this.b.add(yq8Var);
-        addView(yq8Var);
+    public ar8(TLRPC.TL_premiumSubscriptionOption tL_premiumSubscriptionOption) {
+        this.a = tL_premiumSubscriptionOption;
     }
 
-    public final void b(boolean z, boolean z2) {
-        if (this.r == z) {
+    public final void a() {
+        gu8 gu8Var = this.f;
+        if (gu8Var == null || this.g != null) {
             return;
         }
-        ValueAnimator valueAnimator = this.s;
-        if (valueAnimator != null) {
-            valueAnimator.cancel();
-        }
-        this.r = z;
-        if (!z2) {
-            this.n = z ? 1.0f : 0.0f;
-            e();
-            return;
-        }
-        ValueAnimator ofFloat = ValueAnimator.ofFloat(this.n, z ? 1.0f : 0.0f);
-        this.s = ofFloat;
-        ofFloat.addUpdateListener(new ws7(this, (byte) 16));
-        boolean z3 = this.r;
-        ValueAnimator valueAnimator2 = this.s;
-        if (z3) {
-            valueAnimator2.setDuration(450L);
-            this.s.setInterpolator(new LinearInterpolator());
-        } else {
-            valueAnimator2.setDuration(350L);
-            this.s.setInterpolator(q53.h);
-        }
-        this.s.start();
-    }
-
-    public final boolean c() {
-        ArrayList arrayList = this.b;
+        ArrayList arrayList = gu8Var.h;
+        int size = arrayList.size();
         int i = 0;
-        while (true) {
-            if (i >= arrayList.size()) {
-                break;
-            }
-            yq8 yq8Var = (yq8) arrayList.get(i);
-            if (yq8Var.a != 4) {
-                i++;
-            } else if (yq8Var.getVisibility() == 0) {
-                return true;
-            }
-        }
-        return false;
-    }
-
-    public final void d(int i, boolean z) {
-        ArrayList arrayList = this.b;
-        for (int i2 = 0; i2 < arrayList.size(); i2++) {
-            yq8 yq8Var = (yq8) arrayList.get(i2);
-            if (yq8Var.a == i) {
-                yq8Var.setVisibility(z ? 0 : 8);
+        while (i < size) {
+            Object obj = arrayList.get(i);
+            i++;
+            fu8 fu8Var = (fu8) obj;
+            String str = ((du8) fu8Var.b.a.get(0)).d;
+            int i2 = this.a.months;
+            if (i2 != 12) {
+                Locale locale = Locale.ROOT;
+                if (str.equals("P" + i2 + "M")) {
+                    this.g = fu8Var;
+                    return;
+                }
+            } else if (str.equals("P1Y")) {
+                this.g = fu8Var;
+                return;
             }
         }
     }
 
-    public final void e() {
-        View view = this.a;
-        view.setAlpha(this.n);
-        view.setTranslationY((1.0f - this.n) * gl.M(16.0f));
-        for (int i = 1; i < getChildCount(); i++) {
-            View childAt = getChildAt(i);
-            float f = this.n;
-            if (this.r) {
-                f = q53.h.getInterpolation(gl.s(f, i - 1, getChildCount() - 1, 3.0f));
-            }
-            childAt.setAlpha(f);
-            childAt.setTranslationY((1.0f - f) * gl.M(24.0f));
+    public final String b() {
+        boolean b = d21.b();
+        TLRPC.TL_premiumSubscriptionOption tL_premiumSubscriptionOption = this.a;
+        if (b || tL_premiumSubscriptionOption.store_product == null) {
+            return tL_premiumSubscriptionOption.currency;
         }
+        if (this.f == null) {
+            return "";
+        }
+        a();
+        fu8 fu8Var = this.g;
+        return fu8Var == null ? "" : ((du8) fu8Var.b.a.get(0)).c;
     }
 
-    @Override // android.widget.FrameLayout, android.view.ViewGroup, android.view.View
-    public final void onLayout(boolean z, int i, int i2, int i3, int i4) {
-        ArrayList arrayList = this.b;
-        int i5 = i3 - i;
-        int i6 = i4 - i2;
-        this.a.layout(0, 0, i5, i6);
-        zq8 zq8Var = this.c;
-        zq8Var.layout(i5 - zq8Var.getMeasuredWidth(), (i6 - this.c.getMeasuredHeight()) / 2, i5, (this.c.getMeasuredHeight() + i6) / 2);
-        int M = (i5 - gl.M(32.33f)) - this.c.getMeasuredWidth();
-        int i7 = 0;
-        for (int i8 = 0; i8 < arrayList.size(); i8++) {
-            if (((yq8) arrayList.get(i8)).getVisibility() == 0) {
-                i7++;
+    public final int c() {
+        if (this.b == 0) {
+            if (h() == 0) {
+                return 0;
+            }
+            if (this.e != 0) {
+                int i = (int) ((1.0d - (i() / this.e)) * 100.0d);
+                this.b = i;
+                if (i == 0) {
+                    this.b = -1;
+                }
             }
         }
-        int min = Math.min(gl.M(c() ? 20.0f : 30.0f), i7 < 2 ? 0 : (M - (gl.M(40.0f) * i7)) / (i7 - 1));
-        int D = zo8.D(40.0f, i6, 2);
-        int M2 = (gl.M(40.0f) + i6) / 2;
-        int M3 = gl.M(12.33f) + (!c() ? ((M - (gl.M(40.0f) * i7)) - ((i7 - 1) * min)) / 2 : 0);
-        for (int i9 = 0; i9 < arrayList.size(); i9++) {
-            if (((yq8) arrayList.get(i9)).getVisibility() == 0) {
-                ((yq8) arrayList.get(i9)).layout(M3, D, gl.M(40.0f) + M3, M2);
-                M3 = nm9.v(40.0f, min, M3);
+        return this.b;
+    }
+
+    public final String d() {
+        if (d21.b() || this.a.store_product == null) {
+            return aj0.h().e(g(), b());
+        }
+        if (this.f == null) {
+            return "";
+        }
+        aj0.h();
+        return aj0.f(b(), 6, g(), false);
+    }
+
+    public final String e() {
+        if (d21.b() || this.a.store_product == null) {
+            return aj0.h().e(h(), b());
+        }
+        if (this.f == null) {
+            return "";
+        }
+        aj0.h();
+        return aj0.f(b(), 6, h(), false);
+    }
+
+    public final String f() {
+        if (d21.b() || this.a.store_product == null) {
+            return aj0.h().e(i(), b());
+        }
+        if (this.f == null) {
+            return "";
+        }
+        aj0.h();
+        return aj0.f(b(), 6, i(), false);
+    }
+
+    public final long g() {
+        boolean b = d21.b();
+        TLRPC.TL_premiumSubscriptionOption tL_premiumSubscriptionOption = this.a;
+        if (b || tL_premiumSubscriptionOption.store_product == null) {
+            return tL_premiumSubscriptionOption.amount;
+        }
+        if (this.f == null) {
+            return 0L;
+        }
+        a();
+        fu8 fu8Var = this.g;
+        if (fu8Var == null) {
+            return 0L;
+        }
+        return ((du8) fu8Var.b.a.get(0)).b;
+    }
+
+    public final long h() {
+        if (this.c == 0) {
+            long g = g();
+            if (g != 0) {
+                this.c = g / this.a.months;
             }
         }
+        return this.c;
     }
 
-    @Override // android.widget.FrameLayout, android.view.View
-    public final void onMeasure(int i, int i2) {
-        super.onMeasure(View.MeasureSpec.makeMeasureSpec(View.MeasureSpec.getSize(i), TLObject.FLAG_30), View.MeasureSpec.makeMeasureSpec(gl.M(52.0f), TLObject.FLAG_30));
-    }
-
-    public void setOnClickListener(vhc vhcVar) {
-        this.f = vhcVar;
-    }
-
-    public void setShareEnabled(boolean z) {
-        if (this.h != z) {
-            this.h = z;
-            zq8 zq8Var = this.c;
-            zq8Var.s = z;
-            zq8Var.invalidate();
+    public final long i() {
+        if (this.d == 0) {
+            long g = g();
+            if (g != 0) {
+                this.d = (long) ((g / this.a.months) * 12.0d);
+            }
         }
+        return this.d;
     }
 }

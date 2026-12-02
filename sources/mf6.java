@@ -1,112 +1,115 @@
 // default package
 
-import org.telegram.tgnet.RequestDelegate;
-import org.telegram.tgnet.TLObject;
-import org.telegram.tgnet.TLRPC;
+import android.text.TextUtils;
+import java.io.File;
+import org.telegram.messenger.Utilities;
+import org.telegram.messenger.a;
+import org.telegram.tgnet.ConnectionsManager;
 
-/* compiled from: r8-map-id-f62e236920763c998eb624a0ee24bec0d616b5d14d253ce5ce80e1d3a8d76c43 */
-/* loaded from: classes2.dex */
-public final /* synthetic */ class mf6 implements RequestDelegate {
-    public final /* synthetic */ byte a;
-    public final /* synthetic */ zf6 b;
+/* compiled from: r8-map-id-a1fbd2bd6d1f506293aad2a8b3024b9d8b92e90e827b38a0958e3a1a37fff2c9 */
+/* loaded from: classes.dex */
+public final class mf6 {
+    public String a;
+    public String b;
+    public String c;
+    public String d;
+    public String e;
+    public String f;
+    public boolean g;
+    public int h;
+    public int i;
+    public boolean j;
+    public int k;
 
-    public /* synthetic */ mf6(zf6 zf6Var, byte b) {
-        this.a = b;
-        this.b = zf6Var;
+    public static mf6 a(String str) {
+        mf6 mf6Var = null;
+        if (str != null && str.length() != 0) {
+            String[] split = str.split("\\|");
+            if (split.length >= 4) {
+                mf6Var = new mf6();
+                mf6Var.a = split[0];
+                mf6Var.b = split[1];
+                mf6Var.c = split[2].toLowerCase();
+                mf6Var.d = split[3];
+                if (split.length >= 5) {
+                    mf6Var.h = Utilities.z(split[4]).intValue();
+                }
+                mf6Var.e = split.length >= 6 ? split[5] : "";
+                mf6Var.f = split.length >= 7 ? split[6] : mf6Var.c;
+                if (split.length >= 8) {
+                    mf6Var.g = Utilities.z(split[7]).intValue() == 1;
+                }
+                if (split.length >= 9) {
+                    mf6Var.i = Utilities.z(split[8]).intValue();
+                }
+                if (split.length >= 10) {
+                    mf6Var.k = Utilities.z(split[9]).intValue();
+                } else {
+                    mf6Var.k = ConnectionsManager.DEFAULT_DATACENTER_ID;
+                }
+                if (!TextUtils.isEmpty(mf6Var.e)) {
+                    mf6Var.e = mf6Var.e.replace("-", "_");
+                }
+            }
+        }
+        return mf6Var;
     }
 
-    @Override // org.telegram.tgnet.RequestDelegate
-    public final void run(final TLObject tLObject, final TLRPC.TL_error tL_error) {
-        byte b = this.a;
-        final zf6 zf6Var = this.b;
-        switch (b) {
-            case 0:
-                zf6Var.getClass();
-                final byte b2 = 1;
-                gl.d3(new Runnable() { // from class: gf6
-                    @Override // java.lang.Runnable
-                    public final void run() {
-                        byte b3 = b2;
-                        TLObject tLObject2 = tLObject;
-                        TLRPC.TL_error tL_error2 = tL_error;
-                        zf6 zf6Var2 = zf6Var;
-                        switch (b3) {
-                            case 0:
-                                zf6Var2.b.b(false);
-                                if (tL_error2 == null) {
-                                    if (!(tLObject2 instanceof TLRPC.TL_boolFalse)) {
-                                        zf6Var2.finishFragment();
-                                        break;
-                                    } else {
-                                        psb.y(null, 2131743521, p31.b0(zf6Var2), null);
-                                        break;
-                                    }
-                                } else {
-                                    p31.e0(tL_error2);
-                                    break;
-                                }
-                            default:
-                                if (tL_error2 == null) {
-                                    if (!(tLObject2 instanceof TLRPC.TL_boolFalse)) {
-                                        zf6Var2.finishFragment();
-                                        break;
-                                    } else {
-                                        zf6Var2.b.b(false);
-                                        psb.y(null, 2131743521, p31.b0(zf6Var2), null);
-                                        break;
-                                    }
-                                } else {
-                                    zf6Var2.b.b(false);
-                                    p31.e0(tL_error2);
-                                    break;
-                                }
-                        }
-                    }
-                });
-                break;
-            default:
-                final byte b3 = 0;
-                gl.d3(new Runnable() { // from class: gf6
-                    @Override // java.lang.Runnable
-                    public final void run() {
-                        byte b32 = b3;
-                        TLObject tLObject2 = tLObject;
-                        TLRPC.TL_error tL_error2 = tL_error;
-                        zf6 zf6Var2 = zf6Var;
-                        switch (b32) {
-                            case 0:
-                                zf6Var2.b.b(false);
-                                if (tL_error2 == null) {
-                                    if (!(tLObject2 instanceof TLRPC.TL_boolFalse)) {
-                                        zf6Var2.finishFragment();
-                                        break;
-                                    } else {
-                                        psb.y(null, 2131743521, p31.b0(zf6Var2), null);
-                                        break;
-                                    }
-                                } else {
-                                    p31.e0(tL_error2);
-                                    break;
-                                }
-                            default:
-                                if (tL_error2 == null) {
-                                    if (!(tLObject2 instanceof TLRPC.TL_boolFalse)) {
-                                        zf6Var2.finishFragment();
-                                        break;
-                                    } else {
-                                        zf6Var2.b.b(false);
-                                        psb.y(null, 2131743521, p31.b0(zf6Var2), null);
-                                        break;
-                                    }
-                                } else {
-                                    zf6Var2.b.b(false);
-                                    p31.e0(tL_error2);
-                                    break;
-                                }
-                        }
-                    }
-                });
-                break;
+    public final String b() {
+        if (this.d == null || i() || j()) {
+            boolean j = j();
+            String str = this.c;
+            return j ? z00.i("unofficial_", str) : str;
         }
+        return "local_" + this.c;
+    }
+
+    public final String c() {
+        return this.c.replace("_", "-");
+    }
+
+    public final File d() {
+        if (j()) {
+            return new File(a.h(), z00.k(new StringBuilder("unofficial_base_"), this.c, ".xml"));
+        }
+        return null;
+    }
+
+    public final File e() {
+        if (i()) {
+            return new File(a.h(), z00.k(new StringBuilder("remote_"), this.c, ".xml"));
+        }
+        if (j()) {
+            return new File(a.h(), z00.k(new StringBuilder("unofficial_"), this.c, ".xml"));
+        }
+        if (TextUtils.isEmpty(this.d)) {
+            return null;
+        }
+        return new File(this.d);
+    }
+
+    public final String f() {
+        String str = this.e;
+        if (str == null) {
+            str = "";
+        }
+        TextUtils.isEmpty(this.f);
+        return this.a + "|" + this.b + "|" + this.c + "|" + this.d + "|" + this.h + "|" + str + "|" + this.f + "|" + (this.g ? 1 : 0) + "|" + this.i + "|" + this.k;
+    }
+
+    public final boolean g() {
+        return (!j() || TextUtils.isEmpty(this.e) || this.e.equals(this.c)) ? false : true;
+    }
+
+    public final boolean h() {
+        return (TextUtils.isEmpty(this.d) || i() || j()) ? false : true;
+    }
+
+    public final boolean i() {
+        return "remote".equals(this.d);
+    }
+
+    public final boolean j() {
+        return "unofficial".equals(this.d);
     }
 }

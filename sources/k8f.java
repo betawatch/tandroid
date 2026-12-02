@@ -1,40 +1,19 @@
 // default package
 
-import android.view.View;
-import android.view.ViewGroup;
-import android.widget.FrameLayout;
-import org.telegram.messenger.beta.R;
+/* compiled from: r8-map-id-a1fbd2bd6d1f506293aad2a8b3024b9d8b92e90e827b38a0958e3a1a37fff2c9 */
+/* loaded from: classes.dex */
+public final class k8f implements xv7 {
+    public static final k8f a = new k8f();
 
-/* compiled from: r8-map-id-f62e236920763c998eb624a0ee24bec0d616b5d14d253ce5ce80e1d3a8d76c43 */
-/* loaded from: classes3.dex */
-public abstract class k8f {
-    public static anc a(View view, cnc cncVar) {
-        anc ancVar = cncVar.b;
-        if (ancVar != null) {
-            return ancVar;
+    static {
+        utb.y(utb.p(qtd.class, utb.t(utb.p(qtd.class, utb.t(utb.p(qtd.class, utb.t(utb.p(qtd.class, utb.t(utb.p(qtd.class, utb.t(utb.p(qtd.class, new lrd(1)), 2)), 3)), 4)), 5)), 6)));
+    }
+
+    @Override // o54
+    public final /* synthetic */ void a(Object obj, Object obj2) {
+        if (obj != null) {
+            throw new ClassCastException();
         }
-        View rootView = view.getRootView();
-        if (view == rootView) {
-            te6.i("Cannot add OnPostDrawListener to root view");
-            return null;
-        }
-        if (!(rootView instanceof ViewGroup)) {
-            return null;
-        }
-        ViewGroup viewGroup = (ViewGroup) rootView;
-        anc ancVar2 = (anc) viewGroup.getTag(R.id.tag_view_on_post_draw_root_state);
-        if (ancVar2 == null) {
-            un4 un4Var = new un4(viewGroup.getContext());
-            anc ancVar3 = new anc(un4Var);
-            viewGroup.setTag(R.id.tag_view_on_post_draw_root_state, ancVar3);
-            if (viewGroup instanceof FrameLayout) {
-                viewGroup.addView(un4Var, new FrameLayout.LayoutParams(1, 1, 17));
-            } else {
-                viewGroup.addView(un4Var, new ViewGroup.LayoutParams(1, 1));
-            }
-            ancVar2 = ancVar3;
-        }
-        cncVar.b = ancVar2;
-        return ancVar2;
+        throw null;
     }
 }

@@ -1,68 +1,38 @@
 // default package
 
-import android.content.Context;
-import android.graphics.Bitmap;
-import org.telegram.messenger.a;
-import org.telegram.messenger.camera.CameraController;
-import org.telegram.messenger.camera.CameraView;
+import android.util.SparseArray;
 
-/* compiled from: r8-map-id-f62e236920763c998eb624a0ee24bec0d616b5d14d253ce5ce80e1d3a8d76c43 */
-/* loaded from: classes2.dex */
-public final /* synthetic */ class y39 implements Runnable {
-    public final /* synthetic */ byte a;
-    public final /* synthetic */ d49 b;
+/* JADX WARN: Failed to restore enum class, 'enum' modifier and super class removed */
+/* JADX WARN: Unknown enum class pattern. Please report as an issue! */
+/* compiled from: r8-map-id-a1fbd2bd6d1f506293aad2a8b3024b9d8b92e90e827b38a0958e3a1a37fff2c9 */
+/* loaded from: classes.dex */
+public final class y39 {
+    public static final y39 a;
+    public static final /* synthetic */ y39[] b;
 
-    public /* synthetic */ y39(d49 d49Var, byte b) {
-        this.a = b;
-        this.b = d49Var;
+    static {
+        y39 y39Var = new y39("DEFAULT", 0);
+        a = y39Var;
+        y39 y39Var2 = new y39("UNMETERED_ONLY", 1);
+        y39 y39Var3 = new y39("UNMETERED_OR_DAILY", 2);
+        y39 y39Var4 = new y39("FAST_IF_RADIO_AWAKE", 3);
+        y39 y39Var5 = new y39("NEVER", 4);
+        y39 y39Var6 = new y39("UNRECOGNIZED", 5);
+        b = new y39[]{y39Var, y39Var2, y39Var3, y39Var4, y39Var5, y39Var6};
+        SparseArray sparseArray = new SparseArray();
+        sparseArray.put(0, y39Var);
+        sparseArray.put(1, y39Var2);
+        sparseArray.put(2, y39Var3);
+        sparseArray.put(3, y39Var4);
+        sparseArray.put(4, y39Var5);
+        sparseArray.put(-1, y39Var6);
     }
 
-    @Override // java.lang.Runnable
-    public final void run() {
-        byte b = this.a;
-        d49 d49Var = this.b;
-        switch (b) {
-            case 0:
-                d49Var.g();
-                d49Var.a.j(d49Var);
-                break;
-            case 1:
-                kf0 kf0Var = d49Var.j0;
-                if (kf0Var != null) {
-                    kf0Var.d();
-                    d49Var.j0 = null;
-                }
-                Bitmap bitmap = d49Var.l0;
-                if (bitmap != null) {
-                    bitmap.recycle();
-                    d49Var.l0 = null;
-                }
-                d49Var.g0.quitSafely();
-                break;
-            case 2:
-                try {
-                    Context context = a.b;
-                    j2f j2fVar = new j2f();
-                    j2fVar.a = 256;
-                    d49Var.j0 = new kf0(new vld(context, j2fVar));
-                } catch (Throwable th) {
-                    zd4.g(th, true);
-                }
-                d49Var.k0 = new eo3((byte) 28);
-                break;
-            default:
-                if (!d49Var.W && !d49Var.V && d49Var.b == null && CameraView.isCameraAllowed()) {
-                    CameraController.getInstance().initCamera(null);
-                    CameraView cameraView = new CameraView(d49Var.getContext(), false);
-                    cameraView.setUseMaxPreview(true);
-                    cameraView.setOptimizeForBarcode(true);
-                    cameraView.setAlpha(0.0f);
-                    cameraView.setDelegate(new wc8((Object) d49Var, (Object) cameraView, (byte) 17));
-                    d49Var.b = cameraView;
-                    d49Var.addView(cameraView, 0, vxe.c(-1.0f, -1));
-                    break;
-                }
-                break;
-        }
+    public static y39 valueOf(String str) {
+        return (y39) Enum.valueOf(y39.class, str);
+    }
+
+    public static y39[] values() {
+        return (y39[]) b.clone();
     }
 }

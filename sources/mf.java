@@ -1,49 +1,64 @@
 // default package
 
-import android.view.View;
-import android.widget.LinearLayout;
+import android.content.DialogInterface;
+import org.telegram.tgnet.ConnectionsManager;
+import org.telegram.ui.ActionBar.e;
+import org.telegram.ui.LaunchActivity;
 
-/* compiled from: r8-map-id-f62e236920763c998eb624a0ee24bec0d616b5d14d253ce5ce80e1d3a8d76c43 */
+/* compiled from: r8-map-id-a1fbd2bd6d1f506293aad2a8b3024b9d8b92e90e827b38a0958e3a1a37fff2c9 */
 /* loaded from: classes2.dex */
-public final /* synthetic */ class mf implements View.OnClickListener {
-    public final /* synthetic */ byte a = 0;
-    public final /* synthetic */ int[] b;
-    public final /* synthetic */ LinearLayout c;
+public final /* synthetic */ class mf implements DialogInterface.OnCancelListener {
+    public final /* synthetic */ byte a;
+    public final /* synthetic */ int b;
+    public final /* synthetic */ Object c;
+    public final /* synthetic */ Object d;
 
-    public /* synthetic */ mf(LinearLayout linearLayout, int[] iArr) {
-        this.c = linearLayout;
-        this.b = iArr;
+    public /* synthetic */ mf(int i, int[] iArr, ok5 ok5Var) {
+        this.a = (byte) 1;
+        this.b = i;
+        this.c = iArr;
+        this.d = ok5Var;
     }
 
-    @Override // android.view.View.OnClickListener
-    public final void onClick(View view) {
+    @Override // android.content.DialogInterface.OnCancelListener
+    public final void onCancel(DialogInterface dialogInterface) {
         byte b = this.a;
-        LinearLayout linearLayout = this.c;
-        int[] iArr = this.b;
+        Object obj = this.d;
+        int i = this.b;
+        Object obj2 = this.c;
         switch (b) {
             case 0:
-                int childCount = linearLayout.getChildCount();
-                for (int i = 0; i < childCount; i++) {
-                    b79 b79Var = (b79) linearLayout.getChildAt(i);
-                    b79Var.c.a(b79Var == view, true);
-                }
-                iArr[0] = dqb.f[((Integer) view.getTag()).intValue()];
-                break;
-            default:
-                iArr[0] = ((Integer) view.getTag()).intValue();
-                int childCount2 = linearLayout.getChildCount();
-                for (int i2 = 0; i2 < childCount2; i2++) {
-                    View childAt = linearLayout.getChildAt(i2);
-                    if (childAt instanceof b79) {
-                        ((b79) childAt).c.a(childAt == view, true);
+                in1 in1Var = (in1) obj;
+                for (int i2 : (int[]) obj2) {
+                    if (i2 != 0) {
+                        ConnectionsManager.getInstance(i).cancelRequest(i2, true);
                     }
                 }
+                if (in1Var != null) {
+                    in1Var.run();
+                    break;
+                }
+                break;
+            case 1:
+                ok5 ok5Var = (ok5) obj;
+                String str = LaunchActivity.C1;
+                ConnectionsManager.getInstance(i).cancelRequest(((int[]) obj2)[0], true);
+                if (ok5Var != null) {
+                    ok5Var.run();
+                    break;
+                }
+                break;
+            default:
+                ((zg7) obj2).getConnectionsManager().cancelRequest(i, true);
+                ((e) obj).setVisibleDialog(null);
                 break;
         }
     }
 
-    public /* synthetic */ mf(int[] iArr, LinearLayout linearLayout) {
-        this.b = iArr;
-        this.c = linearLayout;
+    public /* synthetic */ mf(Object obj, int i, Object obj2, byte b) {
+        this.a = b;
+        this.c = obj;
+        this.b = i;
+        this.d = obj2;
     }
 }

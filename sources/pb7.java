@@ -1,78 +1,51 @@
 // default package
 
+import j$.util.concurrent.ConcurrentHashMap;
 import java.util.ArrayList;
-import org.telegram.tgnet.TLRPC;
-import org.telegram.tgnet.tl.TL_account;
 
-/* compiled from: r8-map-id-f62e236920763c998eb624a0ee24bec0d616b5d14d253ce5ce80e1d3a8d76c43 */
+/* compiled from: r8-map-id-a1fbd2bd6d1f506293aad2a8b3024b9d8b92e90e827b38a0958e3a1a37fff2c9 */
 /* loaded from: classes.dex */
-public final /* synthetic */ class pb7 implements ohc {
+public final /* synthetic */ class pb7 implements Runnable {
     public final /* synthetic */ byte a;
-    public final /* synthetic */ fg7 b;
+    public final /* synthetic */ zg7 b;
+    public final /* synthetic */ o64 c;
+    public final /* synthetic */ ConcurrentHashMap d;
+    public final /* synthetic */ ConcurrentHashMap e;
 
-    public /* synthetic */ pb7(fg7 fg7Var, byte b) {
+    public /* synthetic */ pb7(zg7 zg7Var, o64 o64Var, ConcurrentHashMap concurrentHashMap, ConcurrentHashMap concurrentHashMap2, byte b) {
         this.a = b;
-        this.b = fg7Var;
+        this.b = zg7Var;
+        this.c = o64Var;
+        this.d = concurrentHashMap;
+        this.e = concurrentHashMap2;
     }
 
-    /* JADX WARN: Multi-variable type inference failed */
-    @Override // ohc
-    public final void a(Object obj, Object obj2) {
+    @Override // java.lang.Runnable
+    public final void run() {
         byte b = this.a;
-        byte b2 = 1;
-        int i = 0;
-        Object[] objArr = 0;
-        fg7 fg7Var = this.b;
+        ConcurrentHashMap concurrentHashMap = this.e;
+        ConcurrentHashMap concurrentHashMap2 = this.d;
+        o64 o64Var = this.c;
+        zg7 zg7Var = this.b;
+        byte b2 = 0;
         switch (b) {
             case 0:
-                gl.d3(new yb7(fg7Var, (TL_account.TL_webBrowserSettings) obj2, b2));
+                o64Var.b(zg7Var.currentAccount, concurrentHashMap2, concurrentHashMap, 0);
+                ol.d3(new qc7(zg7Var, o64Var, b2));
                 break;
             case 1:
-                TL_account.WebBrowserSettings webBrowserSettings = (TL_account.WebBrowserSettings) obj;
-                if (webBrowserSettings instanceof TL_account.TL_webBrowserSettings) {
-                    fg7Var.e5((TL_account.TL_webBrowserSettings) webBrowserSettings);
-                    break;
-                }
-                break;
-            case 2:
-                TLRPC.Updates updates = (TLRPC.Updates) obj;
-                if (updates != null) {
-                    fg7Var.Y3(updates, false);
-                }
-                gl.d3(new ae7(fg7Var, b2));
-                break;
-            case 3:
-                TLRPC.Updates updates2 = (TLRPC.Updates) obj;
-                if (updates2 != null) {
-                    fg7Var.Y3(updates2, false);
-                }
-                gl.d3(new ae7(fg7Var, objArr == true ? 1 : 0));
-                break;
-            case 4:
-                TL_account.WebBrowserSettings webBrowserSettings2 = (TL_account.WebBrowserSettings) obj;
-                if (webBrowserSettings2 instanceof TL_account.TL_webBrowserSettings) {
-                    fg7Var.e5((TL_account.TL_webBrowserSettings) webBrowserSettings2);
-                    break;
-                }
-                break;
-            case 5:
-                TLRPC.EmojiGameInfo emojiGameInfo = (TLRPC.EmojiGameInfo) obj;
-                if (emojiGameInfo != null) {
-                    fg7Var.m5 = emojiGameInfo;
-                }
-                ArrayList arrayList = fg7Var.l5;
-                int size = arrayList.size();
-                while (i < size) {
-                    Object obj3 = arrayList.get(i);
-                    i++;
-                    ((vhc) obj3).a(Boolean.valueOf(fg7Var.m5 instanceof TLRPC.TL_emojiGameDiceInfo));
-                }
-                fg7Var.l5 = null;
+                o64Var.b(zg7Var.currentAccount, concurrentHashMap2, concurrentHashMap, 0);
+                ol.d3(new qc7(zg7Var, o64Var, (byte) 2));
                 break;
             default:
-                TLRPC.Updates updates3 = (TLRPC.Updates) obj;
-                if (updates3 != null) {
-                    fg7Var.Y3(updates3, false);
+                zg7 zg7Var2 = this.b;
+                pj7 messagesStorage = zg7Var2.getMessagesStorage();
+                o64 o64Var2 = this.c;
+                ArrayList arrayList = o64Var2.a;
+                pb7 pb7Var = new pb7(zg7Var2, o64Var2, this.d, this.e, (byte) 1);
+                messagesStorage.getClass();
+                if (!arrayList.isEmpty()) {
+                    messagesStorage.J(new aw6(messagesStorage, arrayList, pb7Var, (byte) 3));
                     break;
                 }
                 break;

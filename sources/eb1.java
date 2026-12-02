@@ -1,45 +1,37 @@
 // default package
 
-import java.util.concurrent.ScheduledFuture;
+import android.animation.ValueAnimator;
 
-/* compiled from: r8-map-id-f62e236920763c998eb624a0ee24bec0d616b5d14d253ce5ce80e1d3a8d76c43 */
-/* loaded from: classes.dex */
-public final class eb1 implements fb1 {
+/* compiled from: r8-map-id-a1fbd2bd6d1f506293aad2a8b3024b9d8b92e90e827b38a0958e3a1a37fff2c9 */
+/* loaded from: classes2.dex */
+public final /* synthetic */ class eb1 implements ValueAnimator.AnimatorUpdateListener {
     public final /* synthetic */ byte a;
-    public final Object b;
+    public final /* synthetic */ lb1 b;
 
-    public /* synthetic */ eb1(Object obj, byte b) {
+    public /* synthetic */ eb1(lb1 lb1Var, byte b) {
         this.a = b;
-        this.b = obj;
+        this.b = lb1Var;
     }
 
-    @Override // fb1
-    public final void a(Throwable th) {
+    @Override // android.animation.ValueAnimator.AnimatorUpdateListener
+    public final void onAnimationUpdate(ValueAnimator valueAnimator) {
         byte b = this.a;
-        Object obj = this.b;
+        lb1 lb1Var = this.b;
         switch (b) {
             case 0:
-                ((ScheduledFuture) obj).cancel(false);
-                break;
-            case 1:
-                ((st4) obj).invoke(th);
+                float floatValue = ((Float) valueAnimator.getAnimatedValue()).floatValue();
+                lb1Var.a0 = floatValue;
+                lb1Var.b.setAlpha(1.0f - floatValue);
+                if (lb1Var.Y == 3) {
+                    lb1Var.c.setAlpha(1.0f - lb1Var.a0);
+                }
+                lb1Var.w.setAlpha(1.0f - lb1Var.a0);
+                lb1Var.y = (lb1Var.a0 * 0.25f) + 0.5f;
+                lb1Var.fragmentView.invalidate();
                 break;
             default:
-                ((kq3) obj).dispose();
+                lb1Var.w.invalidate();
                 break;
-        }
-    }
-
-    public final String toString() {
-        byte b = this.a;
-        Object obj = this.b;
-        switch (b) {
-            case 0:
-                return "CancelFutureOnCancel[" + ((ScheduledFuture) obj) + ']';
-            case 1:
-                return "CancelHandler.UserSupplied[" + ((st4) obj).getClass().getSimpleName() + '@' + ra3.a(this) + ']';
-            default:
-                return "DisposeOnCancel[" + ((kq3) obj) + ']';
         }
     }
 }

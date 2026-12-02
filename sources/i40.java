@@ -1,518 +1,277 @@
 // default package
 
-import java.nio.ByteBuffer;
-import java.util.Arrays;
-import java.util.HashMap;
+import java.util.ArrayList;
+import java.util.Locale;
+import org.telegram.SQLite.SQLiteCursor;
+import org.telegram.SQLite.SQLiteDatabase;
+import org.telegram.tgnet.ConnectionsManager;
+import org.telegram.tgnet.TLRPC;
 
-/* compiled from: r8-map-id-f62e236920763c998eb624a0ee24bec0d616b5d14d253ce5ce80e1d3a8d76c43 */
+/* compiled from: r8-map-id-a1fbd2bd6d1f506293aad2a8b3024b9d8b92e90e827b38a0958e3a1a37fff2c9 */
 /* loaded from: classes.dex */
-public final class i40 extends dg0 {
-    public static final HashMap U;
-    public static final HashMap V;
-    public boolean A;
-    public boolean B;
-    public boolean C;
-    public int D;
-    public boolean E;
-    public int F;
-    public int G;
-    public int H;
-    public int I;
-    public int J;
-    public int K;
-    public int L;
-    public int M;
-    public int N;
-    public int O;
-    public int P;
-    public int Q;
-    public int R;
-    public int S;
-    public boolean T;
-    public byte[] d;
-    public int e;
-    public int f;
-    public int g;
-    public int h;
-    public int i;
-    public boolean j;
-    public boolean k;
-    public int l;
-    public int m;
-    public int n;
-    public int o;
-    public int p;
-    public int q;
-    public int r;
-    public int s;
-    public int t;
-    public int u;
-    public int v;
-    public int w;
-    public int x;
-    public int y;
-    public int z;
+public final /* synthetic */ class i40 implements Runnable {
+    public final /* synthetic */ byte a;
+    public final /* synthetic */ int b;
+    public final /* synthetic */ long c;
+    public final /* synthetic */ long d;
+    public final /* synthetic */ Object e;
 
-    static {
-        HashMap hashMap = new HashMap();
-        U = hashMap;
-        HashMap hashMap2 = new HashMap();
-        V = hashMap2;
-        hashMap.put(0, 96000);
-        hashMap.put(1, 88200);
-        hashMap.put(2, 64000);
-        hashMap.put(3, 48000);
-        hashMap.put(4, 44100);
-        hashMap.put(5, 32000);
-        hashMap.put(6, 24000);
-        hashMap.put(7, 22050);
-        hashMap.put(8, Integer.valueOf(cd1.AUDIO_CONTENT_SAMPLING_RATE));
-        hashMap.put(9, 12000);
-        hashMap.put(10, 11025);
-        hashMap.put(11, 8000);
-        hashMap2.put(1, "AAC main");
-        hashMap2.put(2, "AAC LC");
-        hashMap2.put(3, "AAC SSR");
-        hashMap2.put(4, "AAC LTP");
-        hashMap2.put(5, "SBR");
-        hashMap2.put(6, "AAC Scalable");
-        hashMap2.put(7, "TwinVQ");
-        hashMap2.put(8, "CELP");
-        hashMap2.put(9, "HVXC");
-        hashMap2.put(10, "(reserved)");
-        hashMap2.put(11, "(reserved)");
-        hashMap2.put(12, "TTSI");
-        m00.r(13, hashMap2, "Main synthetic", 14, "Wavetable synthesis");
-        m00.r(15, hashMap2, "General MIDI", 16, "Algorithmic Synthesis and Audio FX");
-        m00.r(17, hashMap2, "ER AAC LC", 18, "(reserved)");
-        m00.r(19, hashMap2, "ER AAC LTP", 20, "ER AAC Scalable");
-        m00.r(21, hashMap2, "ER TwinVQ", 22, "ER BSAC");
-        m00.r(23, hashMap2, "ER AAC LD", 24, "ER CELP");
-        m00.r(25, hashMap2, "ER HVXC", 26, "ER HILN");
-        m00.r(27, hashMap2, "ER Parametric", 28, "SSC");
-        m00.r(29, hashMap2, "PS", 30, "MPEG Surround");
-        m00.r(31, hashMap2, "(escape)", 32, "Layer-1");
-        m00.r(33, hashMap2, "Layer-2", 34, "Layer-3");
-        m00.r(35, hashMap2, "DST", 36, "ALS");
-        m00.r(37, hashMap2, "SLS", 38, "SLS non-core");
-        m00.r(39, hashMap2, "ER AAC ELD", 40, "SMR Simple");
-        hashMap2.put(41, "SMR Main");
+    public /* synthetic */ i40(int i, long j, long j2, String str) {
+        this.a = (byte) 2;
+        this.b = i;
+        this.e = str;
+        this.c = j;
+        this.d = j2;
     }
 
-    public static int c(qv7 qv7Var) {
-        int a = qv7Var.a(5);
-        return a == 31 ? qv7Var.a(6) + 32 : a;
-    }
-
-    @Override // dg0
-    public final void b(ByteBuffer byteBuffer) {
+    /* JADX WARN: Removed duplicated region for block: B:72:0x022e  */
+    /* JADX WARN: Removed duplicated region for block: B:74:0x0231 A[Catch: Exception -> 0x0289, TryCatch #0 {Exception -> 0x0289, blocks: (B:13:0x003a, B:16:0x0093, B:18:0x00d0, B:20:0x00d6, B:25:0x00de, B:31:0x00ed, B:35:0x00fa, B:37:0x00fe, B:39:0x0130, B:40:0x0139, B:42:0x0146, B:43:0x0137, B:47:0x014a, B:49:0x015b, B:51:0x016e, B:53:0x017a, B:54:0x018b, B:57:0x0198, B:59:0x019c, B:62:0x0237, B:63:0x019f, B:65:0x01a3, B:68:0x01af, B:70:0x022a, B:74:0x0231, B:76:0x0235, B:81:0x01c0, B:83:0x01cd, B:85:0x01da, B:88:0x01e9, B:89:0x01f6, B:91:0x01fb, B:94:0x020c, B:97:0x0219, B:98:0x0222, B:100:0x0245, B:102:0x024d, B:104:0x0271, B:107:0x027b, B:110:0x00b6), top: B:12:0x003a }] */
+    @Override // java.lang.Runnable
+    /*
+        Code decompiled incorrectly, please refer to instructions dump.
+    */
+    public final void run() {
+        SQLiteCursor queryFinalized;
+        long j;
+        long j2;
         int i;
         int i2;
-        ByteBuffer slice = byteBuffer.slice();
-        slice.limit(this.b);
-        byteBuffer.position(byteBuffer.position() + this.b);
-        byte[] bArr = new byte[this.b];
-        this.d = bArr;
-        slice.get(bArr);
-        slice.rewind();
-        qv7 qv7Var = new qv7(slice, (byte) 1);
-        this.e = c(qv7Var);
-        int a = qv7Var.a(4);
-        this.f = a;
-        int i3 = 15;
-        if (a == 15) {
-            this.g = qv7Var.a(24);
-        }
-        this.h = qv7Var.a(4);
-        int i4 = this.e;
-        if (i4 == 5 || i4 == 29) {
-            this.i = 5;
-            this.j = true;
-            if (i4 == 29) {
-                this.k = true;
-            }
-            int a2 = qv7Var.a(4);
-            this.l = a2;
-            if (a2 == 15) {
-                this.m = qv7Var.a(24);
-            }
-            int c = c(qv7Var);
-            this.e = c;
-            if (c == 22) {
-                this.n = qv7Var.a(4);
-            }
-        } else {
-            this.i = 0;
-        }
-        int i5 = this.e;
-        switch (i5) {
+        long j3;
+        byte b = this.a;
+        int i3 = 0;
+        int i4 = 2;
+        long j4 = this.d;
+        long j5 = this.c;
+        int i5 = this.b;
+        Object obj = this.e;
+        switch (b) {
+            case 0:
+                l40 l40Var = (l40) ((aj2) obj).c;
+                String str = hic.a;
+                dc3 dc3Var = ((o84) l40Var).a.s;
+                bk U = dc3Var.U();
+                dc3Var.V(U, 1011, new cc3(U, this.b, this.c, this.d));
+                break;
             case 1:
+                dc3 dc3Var2 = ((gf0) obj).b;
+                qp qpVar = dc3Var2.d;
+                bk R = dc3Var2.R(((js5) qpVar.b).isEmpty() ? null : (s37) ywe.b((js5) qpVar.b));
+                dc3Var2.V(R, 1006, new sf(R, this.b, this.c, this.d));
+                break;
             case 2:
+                es7.f(i5).k(es7.X1, (String) obj, Long.valueOf(j5), Long.valueOf(j4));
+                break;
             case 3:
-            case 4:
-            case 6:
-            case 7:
-            case 17:
-            case 19:
-            case 20:
-            case 21:
-            case 22:
-            case 23:
-                int i6 = this.h;
-                this.t = qv7Var.a(1);
-                int a3 = qv7Var.a(1);
-                this.u = a3;
-                if (a3 == 1) {
-                    this.v = qv7Var.a(14);
-                }
-                this.w = qv7Var.a(1);
-                if (i6 == 0) {
-                    nic.f("can't parse program_config_element yet");
-                    return;
-                }
-                if (i5 == 6 || i5 == 20) {
-                    this.x = qv7Var.a(3);
-                }
-                if (this.w == 1) {
-                    if (i5 == 22) {
-                        this.y = qv7Var.a(5);
-                        this.z = qv7Var.a(11);
-                    }
-                    if (i5 == 17 || i5 == 19 || i5 == 20 || i5 == 23) {
-                        this.A = qv7Var.b();
-                        this.B = qv7Var.b();
-                        this.C = qv7Var.b();
-                    }
-                    this.D = qv7Var.a(1);
-                }
-                this.E = true;
-                break;
-                break;
-            case 8:
-                nic.f("can't parse CelpSpecificConfig yet");
-                return;
-            case 9:
-                nic.f("can't parse HvxcSpecificConfig yet");
-                return;
-            case 12:
-                nic.f("can't parse TTSSpecificConfig yet");
-                return;
-            case 13:
-            case 14:
-            case 15:
-            case 16:
-                nic.f("can't parse StructuredAudioSpecificConfig yet");
-                return;
-            case 24:
-                nic.f("can't parse ErrorResilientCelpSpecificConfig yet");
-                return;
-            case 25:
-                nic.f("can't parse ErrorResilientHvxcSpecificConfig yet");
-                return;
-            case 26:
-            case 27:
-                int a4 = qv7Var.a(1);
-                this.F = a4;
-                if (a4 == 1) {
-                    int a5 = qv7Var.a(2);
-                    this.G = a5;
-                    if (a5 != 1) {
-                        this.I = qv7Var.a(1);
-                        this.J = qv7Var.a(2);
-                        int a6 = qv7Var.a(1);
-                        this.K = a6;
-                        if (a6 == 1) {
-                            this.L = qv7Var.a(1);
-                        }
-                    }
-                    if (this.G != 0) {
-                        this.M = qv7Var.a(1);
-                        this.N = qv7Var.a(8);
-                        this.O = qv7Var.a(4);
-                        this.P = qv7Var.a(12);
-                        this.Q = qv7Var.a(2);
-                    }
-                    this.H = qv7Var.a(1);
-                    this.T = true;
-                    break;
-                } else {
-                    int a7 = qv7Var.a(1);
-                    this.R = a7;
-                    if (a7 == 1) {
-                        this.S = qv7Var.a(2);
-                        break;
-                    }
-                }
-                break;
-            case 28:
-                nic.f("can't parse SSCSpecificConfig yet");
-                return;
-            case or7.S /* 30 */:
-                this.o = qv7Var.a(1);
-                nic.f("can't parse SpatialSpecificConfig yet");
-                return;
-            case 32:
-            case 33:
-            case 34:
-                nic.f("can't parse MPEG_1_2_SpecificConfig yet");
-                return;
-            case 35:
-                nic.f("can't parse DSTSpecificConfig yet");
-                return;
-            case 36:
-                this.p = qv7Var.a(5);
-                nic.f("can't parse ALSSpecificConfig yet");
-                return;
-            case 37:
-            case 38:
-                nic.f("can't parse SLSSpecificConfig yet");
-                return;
-            case 39:
-                int i7 = this.h;
-                qv7Var.b();
-                qv7Var.b();
-                qv7Var.b();
-                qv7Var.b();
-                if (qv7Var.b()) {
-                    qv7Var.b();
-                    qv7Var.b();
-                    switch (i7) {
-                        case 1:
-                        case 2:
-                            i2 = 1;
-                            break;
-                        case 3:
-                            i2 = 2;
-                            break;
-                        case 4:
-                        case 5:
-                        case 6:
-                            i2 = 3;
-                            break;
-                        case 7:
-                            i2 = 4;
-                            break;
-                        default:
-                            i2 = 0;
-                            break;
-                    }
-                    for (int i8 = 0; i8 < i2; i8++) {
-                        qv7Var.b();
-                        qv7Var.a(4);
-                        qv7Var.a(4);
-                        qv7Var.a(3);
-                        qv7Var.a(2);
-                        boolean b = qv7Var.b();
-                        boolean b2 = qv7Var.b();
-                        if (b) {
-                            qv7Var.a(2);
-                            qv7Var.b();
-                            qv7Var.a(2);
-                        }
-                        if (b2) {
-                            qv7Var.a(2);
-                            qv7Var.a(2);
-                            qv7Var.b();
-                        }
-                        qv7Var.b();
-                    }
-                }
-                while (qv7Var.a(4) != 0) {
-                    int a8 = qv7Var.a(4);
-                    if (a8 == i3) {
-                        i = qv7Var.a(8);
-                        a8 += i;
+                hw6 hw6Var = (hw6) obj;
+                hw6Var.getClass();
+                try {
+                    int[] iArr = new int[9];
+                    iArr[0] = -1;
+                    iArr[1] = -1;
+                    iArr[2] = -1;
+                    iArr[3] = -1;
+                    iArr[4] = -1;
+                    iArr[5] = -1;
+                    iArr[6] = -1;
+                    iArr[7] = -1;
+                    iArr[8] = -1;
+                    int i6 = 8;
+                    int[] iArr2 = new int[9];
+                    iArr2[0] = -1;
+                    iArr2[1] = -1;
+                    iArr2[2] = -1;
+                    iArr2[3] = -1;
+                    iArr2[4] = -1;
+                    iArr2[5] = -1;
+                    iArr2[6] = -1;
+                    iArr2[7] = -1;
+                    iArr2[8] = -1;
+                    int i7 = 7;
+                    int[] iArr3 = new int[9];
+                    iArr3[0] = 0;
+                    iArr3[1] = 0;
+                    iArr3[2] = 0;
+                    iArr3[3] = 0;
+                    iArr3[4] = 0;
+                    iArr3[5] = 0;
+                    iArr3[6] = 0;
+                    iArr3[7] = 0;
+                    iArr3[8] = 0;
+                    long j6 = this.c;
+                    int i8 = 4;
+                    long j7 = this.d;
+                    if (j6 != 0) {
+                        SQLiteDatabase sQLiteDatabase = hw6Var.getMessagesStorage().b;
+                        Locale locale = Locale.US;
+                        queryFinalized = sQLiteDatabase.queryFinalized("SELECT type, count, old FROM media_counts_topics WHERE uid = " + j7 + " AND topic_id = " + j6, new Object[0]);
                     } else {
-                        i = 0;
+                        SQLiteDatabase sQLiteDatabase2 = hw6Var.getMessagesStorage().b;
+                        Locale locale2 = Locale.US;
+                        queryFinalized = sQLiteDatabase2.queryFinalized("SELECT type, count, old FROM media_counts_v2 WHERE uid = " + j7, new Object[0]);
                     }
-                    if (i == 255) {
-                        a8 += qv7Var.a(16);
-                    }
-                    for (int i9 = 0; i9 < a8; i9++) {
-                        qv7Var.a(8);
-                    }
-                    i3 = 15;
-                }
-                break;
-            case 40:
-            case 41:
-                nic.f("can't parse SymbolicMusicSpecificConfig yet");
-                return;
-        }
-        int i10 = this.e;
-        if (i10 != 17 && i10 != 39) {
-            switch (i10) {
-            }
-            if (this.i != 5 || (qv7Var.a.limit() << 3) - qv7Var.c < 16) {
-            }
-            int a9 = qv7Var.a(11);
-            this.s = a9;
-            if (a9 == 695) {
-                int c2 = c(qv7Var);
-                this.i = c2;
-                if (c2 == 5) {
-                    boolean b3 = qv7Var.b();
-                    this.j = b3;
-                    if (b3) {
-                        int a10 = qv7Var.a(4);
-                        this.l = a10;
-                        if (a10 == 15) {
-                            this.m = qv7Var.a(24);
+                    while (queryFinalized.next()) {
+                        int intValue = queryFinalized.intValue(0);
+                        if (intValue >= 0 && intValue < 9) {
+                            int intValue2 = queryFinalized.intValue(1);
+                            iArr[intValue] = intValue2;
+                            iArr2[intValue] = intValue2;
+                            iArr3[intValue] = queryFinalized.intValue(2);
                         }
-                        if ((qv7Var.a.limit() << 3) - qv7Var.c >= 12) {
-                            int a11 = qv7Var.a(11);
-                            this.s = a11;
-                            if (a11 == 1352) {
-                                this.k = qv7Var.b();
+                    }
+                    queryFinalized.dispose();
+                    if (!uh3.B(j7)) {
+                        TLRPC.TL_messages_getSearchCounters tL_messages_getSearchCounters = new TLRPC.TL_messages_getSearchCounters();
+                        tL_messages_getSearchCounters.peer = hw6Var.getMessagesController().j1(j7);
+                        if (j6 != 0) {
+                            if (j7 == hw6Var.getUserConfig().e()) {
+                                tL_messages_getSearchCounters.saved_peer_id = hw6Var.getMessagesController().j1(j6);
+                                tL_messages_getSearchCounters.flags |= 4;
+                            } else {
+                                tL_messages_getSearchCounters.top_msg_id = (int) j6;
+                                tL_messages_getSearchCounters.flags |= 1;
                             }
                         }
-                    }
-                }
-                if (this.i == 22) {
-                    boolean b4 = qv7Var.b();
-                    this.j = b4;
-                    if (b4) {
-                        int a12 = qv7Var.a(4);
-                        this.l = a12;
-                        if (a12 == 15) {
-                            this.m = qv7Var.a(24);
+                        int i9 = 0;
+                        boolean z = false;
+                        while (i9 < 9) {
+                            if (tL_messages_getSearchCounters.peer == null) {
+                                iArr[i9] = i3;
+                            } else if (iArr[i9] == -1 || iArr3[i9] == 1) {
+                                if (i9 == 0) {
+                                    i = i3;
+                                    tL_messages_getSearchCounters.filters.add(new TLRPC.TL_inputMessagesFilterPhotoVideo());
+                                } else {
+                                    i = i3;
+                                    if (i9 == 1) {
+                                        tL_messages_getSearchCounters.filters.add(new TLRPC.TL_inputMessagesFilterDocument());
+                                    } else if (i9 == i4) {
+                                        tL_messages_getSearchCounters.filters.add(new TLRPC.TL_inputMessagesFilterRoundVoice());
+                                    } else if (i9 == 3) {
+                                        tL_messages_getSearchCounters.filters.add(new TLRPC.TL_inputMessagesFilterUrl());
+                                    } else if (i9 == i8) {
+                                        tL_messages_getSearchCounters.filters.add(new TLRPC.TL_inputMessagesFilterMusic());
+                                    } else {
+                                        ArrayList<TLRPC.MessagesFilter> arrayList = tL_messages_getSearchCounters.filters;
+                                        if (i9 == 6) {
+                                            i2 = i4;
+                                            arrayList.add(new TLRPC.TL_inputMessagesFilterPhotos());
+                                        } else {
+                                            i2 = i4;
+                                            if (i9 == i7) {
+                                                arrayList.add(new TLRPC.TL_inputMessagesFilterVideo());
+                                            } else if (i9 == i6) {
+                                                arrayList.add(new TLRPC.TL_inputMessagesFilterPoll());
+                                            } else {
+                                                arrayList.add(new TLRPC.TL_inputMessagesFilterGif());
+                                            }
+                                        }
+                                        if (iArr[i9] != -1) {
+                                            z = true;
+                                        } else if (iArr3[i9] == 1) {
+                                            iArr[i9] = -1;
+                                        }
+                                        i9++;
+                                        i4 = i2;
+                                        i3 = i;
+                                        i6 = 8;
+                                        i7 = 7;
+                                        i8 = 4;
+                                    }
+                                }
+                                i2 = i4;
+                                if (iArr[i9] != -1) {
+                                }
+                                i9++;
+                                i4 = i2;
+                                i3 = i;
+                                i6 = 8;
+                                i7 = 7;
+                                i8 = 4;
+                            }
+                            i = i3;
+                            i2 = i4;
+                            i9++;
+                            i4 = i2;
+                            i3 = i;
+                            i6 = 8;
+                            i7 = 7;
+                            i8 = 4;
                         }
+                        if (tL_messages_getSearchCounters.filters.isEmpty()) {
+                            j = j7;
+                            j2 = j6;
+                        } else {
+                            ConnectionsManager connectionsManager = hw6Var.getConnectionsManager();
+                            mt6 mt6Var = new mt6(hw6Var, iArr, j7, j6, (byte) 0);
+                            hw6Var = hw6Var;
+                            j = j7;
+                            j2 = j6;
+                            hw6Var.getConnectionsManager().bindRequestToGuid(connectionsManager.sendRequest(tL_messages_getSearchCounters, mt6Var), i5);
+                        }
+                        if (!z || hw6Var.getConnectionsManager().getConnectionState() != 3) {
+                            ol.d3(new lt6(hw6Var, j, j2, iArr2, (byte) 1));
+                            break;
+                        }
+                    } else {
+                        int i10 = 0;
+                        while (i10 < 9) {
+                            if (iArr[i10] == -1) {
+                                SQLiteDatabase sQLiteDatabase3 = hw6Var.getMessagesStorage().b;
+                                Locale locale3 = Locale.US;
+                                SQLiteCursor queryFinalized2 = sQLiteDatabase3.queryFinalized("SELECT COUNT(mid) FROM media_v4 WHERE uid = " + j7 + " AND type = " + i10 + " LIMIT 1", new Object[0]);
+                                if (queryFinalized2.next()) {
+                                    iArr[i10] = queryFinalized2.intValue(0);
+                                } else {
+                                    iArr[i10] = 0;
+                                }
+                                queryFinalized2.dispose();
+                                j3 = j6;
+                                long j8 = j7;
+                                hw6Var.L1(i10, iArr[i10], j8, j3);
+                                j7 = j8;
+                            } else {
+                                j3 = j6;
+                            }
+                            i10++;
+                            j6 = j3;
+                        }
+                        ol.d3(new lt6(hw6Var, j7, j6, iArr, (byte) 0));
+                        break;
                     }
-                    this.n = qv7Var.a(4);
+                } catch (Exception e) {
+                    ve4.g(e, true);
                     return;
                 }
-                return;
-            }
-            return;
-        }
-        int a13 = qv7Var.a(2);
-        this.q = a13;
-        if (a13 == 2 || a13 == 3) {
-            nic.f("can't parse ErrorProtectionSpecificConfig yet");
-            return;
-        }
-        if (a13 == 3) {
-            int a14 = qv7Var.a(1);
-            this.r = a14;
-            if (a14 == 0) {
-                kk4.i("not implemented");
-                return;
-            }
-        }
-        if (this.i != 5) {
+                break;
+            case 4:
+                ((zg7) obj).o0(this.c, this.b, this.d);
+                break;
+            default:
+                q4c q4cVar = (q4c) obj;
+                long j9 = -j5;
+                TLRPC.TL_forumTopic f = q4cVar.f(j9, j4);
+                if (f != null) {
+                    f.unread_mentions_count = i5;
+                    q4cVar.y(j9, true);
+                    break;
+                }
+                break;
         }
     }
 
-    public final boolean equals(Object obj) {
-        if (this == obj) {
-            return true;
-        }
-        if (obj == null || i40.class != obj.getClass()) {
-            return false;
-        }
-        i40 i40Var = (i40) obj;
-        return this.B == i40Var.B && this.A == i40Var.A && this.C == i40Var.C && this.e == i40Var.e && this.h == i40Var.h && this.v == i40Var.v && this.u == i40Var.u && this.r == i40Var.r && this.q == i40Var.q && this.K == i40Var.K && this.i == i40Var.i && this.n == i40Var.n && this.w == i40Var.w && this.D == i40Var.D && this.m == i40Var.m && this.l == i40Var.l && this.p == i40Var.p && this.t == i40Var.t && this.E == i40Var.E && this.Q == i40Var.Q && this.R == i40Var.R && this.S == i40Var.S && this.P == i40Var.P && this.N == i40Var.N && this.M == i40Var.M && this.O == i40Var.O && this.J == i40Var.J && this.I == i40Var.I && this.F == i40Var.F && this.x == i40Var.x && this.z == i40Var.z && this.y == i40Var.y && this.H == i40Var.H && this.G == i40Var.G && this.T == i40Var.T && this.k == i40Var.k && this.o == i40Var.o && this.g == i40Var.g && this.f == i40Var.f && this.j == i40Var.j && this.s == i40Var.s && this.L == i40Var.L && Arrays.equals(this.d, i40Var.d);
+    public /* synthetic */ i40(og0 og0Var, long j, long j2, int i, byte b) {
+        this.a = b;
+        this.e = og0Var;
+        this.c = j;
+        this.d = j2;
+        this.b = i;
     }
 
-    public final int hashCode() {
-        byte[] bArr = this.d;
-        return ((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((bArr != null ? Arrays.hashCode(bArr) : 0) * 31) + this.e) * 31) + this.f) * 31) + this.g) * 31) + this.h) * 31) + this.i) * 31) + (this.j ? 1 : 0)) * 31) + (this.k ? 1 : 0)) * 31) + this.l) * 31) + this.m) * 31) + this.n) * 31) + this.o) * 31) + this.p) * 31) + this.q) * 31) + this.r) * 31) + this.s) * 31) + this.t) * 31) + this.u) * 31) + this.v) * 31) + this.w) * 31) + this.x) * 31) + this.y) * 31) + this.z) * 31) + (this.A ? 1 : 0)) * 31) + (this.B ? 1 : 0)) * 31) + (this.C ? 1 : 0)) * 31) + this.D) * 31) + (this.E ? 1 : 0)) * 31) + this.F) * 31) + this.G) * 31) + this.H) * 31) + this.I) * 31) + this.J) * 31) + this.K) * 31) + this.L) * 31) + this.M) * 31) + this.N) * 31) + this.O) * 31) + this.P) * 31) + this.Q) * 31) + this.R) * 31) + this.S) * 31) + (this.T ? 1 : 0);
-    }
-
-    public final String toString() {
-        StringBuilder sb = new StringBuilder("AudioSpecificConfig{configBytes=");
-        sb.append(rkd.a(0, this.d));
-        sb.append(", audioObjectType=");
-        sb.append(this.e);
-        sb.append(" (");
-        Integer valueOf = Integer.valueOf(this.e);
-        HashMap hashMap = V;
-        sb.append((String) hashMap.get(valueOf));
-        sb.append("), samplingFrequencyIndex=");
-        sb.append(this.f);
-        sb.append(" (");
-        Integer valueOf2 = Integer.valueOf(this.f);
-        HashMap hashMap2 = U;
-        sb.append(hashMap2.get(valueOf2));
-        sb.append("), samplingFrequency=");
-        sb.append(this.g);
-        sb.append(", channelConfiguration=");
-        sb.append(this.h);
-        if (this.i > 0) {
-            sb.append(", extensionAudioObjectType=");
-            sb.append(this.i);
-            sb.append(" (");
-            sb.append((String) hashMap.get(Integer.valueOf(this.i)));
-            sb.append("), sbrPresentFlag=");
-            sb.append(this.j);
-            sb.append(", psPresentFlag=");
-            sb.append(this.k);
-            sb.append(", extensionSamplingFrequencyIndex=");
-            sb.append(this.l);
-            sb.append(" (");
-            sb.append(hashMap2.get(Integer.valueOf(this.l)));
-            sb.append("), extensionSamplingFrequency=");
-            sb.append(this.m);
-            sb.append(", extensionChannelConfiguration=");
-            sb.append(this.n);
-        }
-        sb.append(", syncExtensionType=");
-        sb.append(this.s);
-        if (this.E) {
-            sb.append(", frameLengthFlag=");
-            sb.append(this.t);
-            sb.append(", dependsOnCoreCoder=");
-            sb.append(this.u);
-            sb.append(", coreCoderDelay=");
-            sb.append(this.v);
-            sb.append(", extensionFlag=");
-            sb.append(this.w);
-            sb.append(", layerNr=");
-            sb.append(this.x);
-            sb.append(", numOfSubFrame=");
-            sb.append(this.y);
-            sb.append(", layer_length=");
-            sb.append(this.z);
-            sb.append(", aacSectionDataResilienceFlag=");
-            sb.append(this.A);
-            sb.append(", aacScalefactorDataResilienceFlag=");
-            sb.append(this.B);
-            sb.append(", aacSpectralDataResilienceFlag=");
-            sb.append(this.C);
-            sb.append(", extensionFlag3=");
-            sb.append(this.D);
-        }
-        if (this.T) {
-            sb.append(", isBaseLayer=");
-            sb.append(this.F);
-            sb.append(", paraMode=");
-            sb.append(this.G);
-            sb.append(", paraExtensionFlag=");
-            sb.append(this.H);
-            sb.append(", hvxcVarMode=");
-            sb.append(this.I);
-            sb.append(", hvxcRateMode=");
-            sb.append(this.J);
-            sb.append(", erHvxcExtensionFlag=");
-            sb.append(this.K);
-            sb.append(", var_ScalableFlag=");
-            sb.append(this.L);
-            sb.append(", hilnQuantMode=");
-            sb.append(this.M);
-            sb.append(", hilnMaxNumLine=");
-            sb.append(this.N);
-            sb.append(", hilnSampleRateCode=");
-            sb.append(this.O);
-            sb.append(", hilnFrameLength=");
-            sb.append(this.P);
-            sb.append(", hilnContMode=");
-            sb.append(this.Q);
-            sb.append(", hilnEnhaLayer=");
-            sb.append(this.R);
-            sb.append(", hilnEnhaQuantMode=");
-            sb.append(this.S);
-        }
-        sb.append('}');
-        return sb.toString();
+    public /* synthetic */ i40(Object obj, int i, long j, long j2, byte b) {
+        this.a = b;
+        this.e = obj;
+        this.b = i;
+        this.c = j;
+        this.d = j2;
     }
 }

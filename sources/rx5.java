@@ -1,42 +1,37 @@
 // default package
 
-import java.util.Iterator;
-import java.util.NoSuchElementException;
+import android.view.KeyEvent;
 
-/* JADX WARN: Failed to restore enum class, 'enum' modifier and super class removed */
-/* JADX WARN: Unknown enum class pattern. Please report as an issue! */
-/* compiled from: r8-map-id-f62e236920763c998eb624a0ee24bec0d616b5d14d253ce5ce80e1d3a8d76c43 */
-/* loaded from: classes.dex */
-public final class rx5 implements Iterator {
-    public static final rx5 a;
-    public static final /* synthetic */ rx5[] b;
+/* compiled from: r8-map-id-a1fbd2bd6d1f506293aad2a8b3024b9d8b92e90e827b38a0958e3a1a37fff2c9 */
+/* loaded from: classes2.dex */
+public final /* synthetic */ class rx5 implements k8 {
+    public final /* synthetic */ byte a;
+    public final /* synthetic */ cy5 b;
 
-    static {
-        rx5 rx5Var = new rx5("INSTANCE", 0);
-        a = rx5Var;
-        b = new rx5[]{rx5Var};
+    public /* synthetic */ rx5(cy5 cy5Var, byte b) {
+        this.a = b;
+        this.b = cy5Var;
     }
 
-    public static rx5 valueOf(String str) {
-        return (rx5) Enum.valueOf(rx5.class, str);
-    }
-
-    public static rx5[] values() {
-        return (rx5[]) b.clone();
-    }
-
-    @Override // java.util.Iterator
-    public final boolean hasNext() {
-        return false;
-    }
-
-    @Override // java.util.Iterator
-    public final Object next() {
-        throw new NoSuchElementException();
-    }
-
-    @Override // java.util.Iterator
-    public final void remove() {
-        y1f.o("no calls to next() since the last call to remove()", false);
+    @Override // k8
+    public final void j(KeyEvent keyEvent) {
+        wx5 wx5Var;
+        wx5 wx5Var2;
+        byte b = this.a;
+        cy5 cy5Var = this.b;
+        switch (b) {
+            case 0:
+                if (keyEvent.getKeyCode() == 4 && keyEvent.getRepeatCount() == 0 && (wx5Var = cy5Var.m) != null && wx5Var.isShowing()) {
+                    cy5Var.v();
+                    break;
+                }
+                break;
+            default:
+                if (keyEvent.getKeyCode() == 4 && keyEvent.getRepeatCount() == 0 && (wx5Var2 = cy5Var.m) != null && wx5Var2.isShowing()) {
+                    cy5Var.v();
+                    break;
+                }
+                break;
+        }
     }
 }

@@ -1,210 +1,479 @@
 // default package
 
-import android.content.Context;
-import android.graphics.Canvas;
 import android.graphics.RectF;
-import android.view.KeyEvent;
-import android.view.ViewGroup;
-import android.widget.FrameLayout;
+import android.text.style.CharacterStyle;
+import android.text.style.URLSpan;
 import java.util.ArrayList;
-import org.telegram.messenger.ImageReceiver;
+import org.telegram.tgnet.TLObject;
 import org.telegram.tgnet.TLRPC;
+import org.telegram.tgnet.tl.TL_iv;
+import org.telegram.tgnet.tl.TL_keyboard;
 
-/* compiled from: r8-map-id-f62e236920763c998eb624a0ee24bec0d616b5d14d253ce5ce80e1d3a8d76c43 */
+/* compiled from: r8-map-id-a1fbd2bd6d1f506293aad2a8b3024b9d8b92e90e827b38a0958e3a1a37fff2c9 */
 /* loaded from: classes2.dex */
-public final class o97 extends FrameLayout {
-    public final /* synthetic */ byte a;
-    public final /* synthetic */ z97 b;
+public final class o97 implements fd2 {
+    public final /* synthetic */ vr a;
 
-    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
-    public /* synthetic */ o97(z97 z97Var, Context context, byte b) {
-        super(context);
-        this.a = b;
-        this.b = z97Var;
+    public o97(vr vrVar) {
+        this.a = vrVar;
     }
 
-    @Override // android.view.ViewGroup, android.view.View
-    public final void dispatchDraw(Canvas canvas) {
-        Canvas canvas2;
-        byte b = this.a;
-        z97 z97Var = this.b;
-        switch (b) {
-            case 0:
-                super.dispatchDraw(canvas);
-                p97 p97Var = z97Var.a0;
-                p97Var.e(canvas);
-                ArrayList arrayList = p97Var.G;
-                float f = -1.0f;
-                if (!arrayList.isEmpty()) {
-                    cx3 cx3Var = (cx3) m00.g(1, arrayList);
-                    ImageReceiver imageReceiver = cx3Var.r;
-                    iq5 iq5Var = imageReceiver.g0;
-                    if (iq5Var == null) {
-                        iq5Var = imageReceiver.P;
-                    }
-                    if (iq5Var == null) {
-                        iq5Var = imageReceiver.X;
-                    }
-                    if (iq5Var != null) {
-                        String str = cx3Var.s;
-                        if (str == null) {
-                            TLRPC.Document document = iq5Var.i;
-                            if (document != null) {
-                                str = ud4.s("tgs", document);
-                                cx3Var.s = str;
-                            } else {
-                                str = ud4.s("tgs", iq5Var.f);
-                                cx3Var.s = str;
-                            }
-                        }
-                        if (str != null) {
-                            Float s = hq5.z().s(cx3Var.s);
-                            if (s == null) {
-                                s = Float.valueOf(1.0f);
-                            }
-                            f = (s.floatValue() * 0.55f) + 0.15f + (s.floatValue() * 0.3f);
-                        }
-                    }
-                }
-                if (f != -2.0f) {
-                    z97Var.X.h(f >= 0.0f && f < 1.0f);
-                }
-                if (!p97Var.G.isEmpty()) {
-                    invalidate();
-                    break;
-                }
-                break;
-            default:
-                if (z97Var.E <= 0.0f || z97Var.h == null) {
-                    canvas2 = canvas;
-                } else {
-                    z97Var.n.reset();
-                    float width = getWidth() / z97Var.e.getWidth();
-                    z97Var.n.postScale(width, width);
-                    z97Var.f.setLocalMatrix(z97Var.n);
-                    z97Var.h.setAlpha((int) (z97Var.E * 255.0f));
-                    canvas2 = canvas;
-                    canvas2.drawRect(0.0f, 0.0f, getWidth(), getHeight(), z97Var.h);
-                }
-                super.dispatchDraw(canvas2);
-                break;
-        }
+    @Override // fd2
+    public final boolean A1(om omVar) {
+        return false;
     }
 
-    @Override // android.view.ViewGroup, android.view.View
-    public final boolean dispatchKeyEventPreIme(KeyEvent keyEvent) {
-        switch (this.a) {
-            case 1:
-                if (keyEvent == null || keyEvent.getKeyCode() != 4 || keyEvent.getAction() != 1) {
-                    return super.dispatchKeyEventPreIme(keyEvent);
-                }
-                this.b.onBackPressed();
-                return true;
-            default:
-                return super.dispatchKeyEventPreIme(keyEvent);
-        }
+    @Override // fd2
+    public final boolean E(ld2 ld2Var, TLRPC.TodoItem todoItem) {
+        return false;
     }
 
-    @Override // android.widget.FrameLayout, android.view.ViewGroup, android.view.View
-    public final void onLayout(boolean z, int i, int i2, int i3, int i4) {
-        switch (this.a) {
-            case 1:
-                super.onLayout(z, i, i2, i3, i4);
-                z97 z97Var = this.b;
-                if (!z97Var.g0 || z97Var.h0) {
-                    ArrayList arrayList = z97Var.N;
-                    v97 v97Var = z97Var.K;
-                    if (z97Var.F.getWidth() > 0) {
-                        int[] iArr = new int[2];
-                        z97Var.b(iArr);
-                        z97Var.X.setScaleX(z97Var.W.getScaleX());
-                        z97Var.X.setScaleY(z97Var.W.getScaleY());
-                        int[] iArr2 = z97Var.r0;
-                        iArr2[0] = iArr[0];
-                        iArr2[1] = iArr[1];
-                        int measuredHeight = (v97Var.getMeasuredHeight() - z97Var.X.getHeight()) + (z97Var.e0 != null ? gl.M(320.0f) : 0);
-                        int M = gl.M(8.0f) + z97Var.d.b;
-                        int M2 = gl.M(arrayList.isEmpty() ? -6.0f : 48.0f);
-                        ViewGroup viewGroup = z97Var.Z;
-                        int measuredHeight2 = M2 + (viewGroup == null ? 0 : viewGroup.getMeasuredHeight());
-                        int measuredHeight3 = (z97Var.G.getMeasuredHeight() - gl.M(8.0f)) - z97Var.d.d;
-                        if (iArr[1] + measuredHeight2 > measuredHeight3) {
-                            iArr[1] = measuredHeight3 - measuredHeight2;
-                        }
-                        if (iArr[1] - measuredHeight < M) {
-                            iArr[1] = M + measuredHeight;
-                        }
-                        if (z97Var.W.getHeight() + iArr[1] + measuredHeight2 > measuredHeight3) {
-                            iArr[1] = (measuredHeight3 - measuredHeight2) - z97Var.W.getHeight();
-                        }
-                        z97Var.X.setX(gl.M(6.0f) + (iArr[0] - (r11.getWidth() - z97Var.X.l())));
-                        z97Var.X.setY(iArr[1]);
-                        if (z97Var.p0) {
-                            iArr[0] = iArr[0] - (z97Var.Y - z97Var.W.l());
-                        }
-                        v97Var.setX((gl.M(7.0f) + iArr[0]) - v97Var.getMeasuredWidth());
-                        if (z97Var.g0) {
-                            zo8.t(v97Var.animate().translationY(((z97Var.X.getHeight() + iArr[1]) - v97Var.getMeasuredHeight()) - v97Var.getTop()), cc2.V, 250L);
-                        } else {
-                            v97Var.setY((z97Var.X.getHeight() + iArr[1]) - v97Var.getMeasuredHeight());
-                        }
-                        ViewGroup viewGroup2 = z97Var.Z;
-                        if (viewGroup2 != null) {
-                            viewGroup2.setX((gl.M(7.0f) + iArr[0]) - z97Var.Z.getMeasuredWidth());
-                            z97Var.Z.setY(iArr[1] + (arrayList.isEmpty() ? -gl.M(6.0f) : z97Var.X.getHeight()));
-                        }
-                        FrameLayout frameLayout = z97Var.d0;
-                        if (frameLayout != null) {
-                            frameLayout.setX(m00.d(6.0f, (z97Var.X.l() + iArr[0]) - z97Var.d0.getMeasuredWidth(), 0));
-                            RectF rectF = z97Var.l0;
-                            if (rectF != null) {
-                                FrameLayout frameLayout2 = z97Var.d0;
-                                float max = Math.max(z97Var.d.b, rectF.top - frameLayout2.getMeasuredWidth());
-                                z97Var.c0 = max;
-                                frameLayout2.setY(max);
-                                r97 r97Var = z97Var.e0;
-                                if (r97Var != null) {
-                                    r97Var.setY(Math.max(z97Var.d.b, (z97Var.l0.top - gl.M(24.0f)) - z97Var.e0.getMeasuredHeight()));
-                                }
-                            } else {
-                                float height = (z97Var.X.getHeight() + iArr[1]) - v97Var.getMeasuredHeight();
-                                FrameLayout frameLayout3 = z97Var.d0;
-                                float max2 = Math.max(z97Var.d.b, height - frameLayout3.getMeasuredHeight()) + gl.M(24.0f);
-                                z97Var.c0 = max2;
-                                frameLayout3.setY(max2);
-                                r97 r97Var2 = z97Var.e0;
-                                if (r97Var2 != null) {
-                                    r97Var2.setY(Math.max(0.0f, (height - r97Var2.getMeasuredHeight()) - z97Var.c0));
-                                }
-                            }
-                        }
-                    }
-                    z97Var.g0 = true;
-                    break;
-                }
-                break;
-            default:
-                super.onLayout(z, i, i2, i3, i4);
-                break;
-        }
+    @Override // fd2
+    public final boolean G0(ld2 ld2Var, TLRPC.TodoItem todoItem, boolean z) {
+        return false;
     }
 
-    @Override // android.view.View
-    public final void onSizeChanged(int i, int i2, int i3, int i4) {
-        switch (this.a) {
-            case 1:
-                super.onSizeChanged(i, i2, i3, i4);
-                z97 z97Var = this.b;
-                fl0.d(z97Var.j0, z97Var.F);
-                ViewGroup viewGroup = z97Var.Z;
-                if (viewGroup != null) {
-                    viewGroup.invalidate();
-                    break;
-                }
-                break;
-            default:
-                super.onSizeChanged(i, i2, i3, i4);
-                break;
+    @Override // fd2
+    public final ij8 J1() {
+        return null;
+    }
+
+    @Override // fd2
+    public final boolean K() {
+        return true;
+    }
+
+    @Override // fd2
+    public final void L(ld2 ld2Var, CharacterStyle characterStyle, boolean z) {
+        p97 p97Var = (p97) this.a.d;
+        if (p97Var.a != 2 || p97Var.d0.d.w == characterStyle || ld2Var.getMessageObject() == null || !(characterStyle instanceof URLSpan)) {
+            return;
         }
+        URLSpan uRLSpan = (URLSpan) characterStyle;
+        String url = uRLSpan.getURL();
+        v97 v97Var = p97Var.d0;
+        x87 x87Var = v97Var.d;
+        x87Var.w = uRLSpan;
+        x87Var.v = null;
+        bw1 bw1Var = v97Var.c;
+        if (bw1Var != null && url != null) {
+            bw1Var.ub(url, true);
+        }
+        p97Var.h(ld2Var);
+    }
+
+    @Override // fd2
+    public final boolean L1(long j) {
+        return false;
+    }
+
+    @Override // fd2
+    public final boolean M() {
+        return false;
+    }
+
+    @Override // fd2
+    public final String M0(ld2 ld2Var) {
+        return null;
+    }
+
+    @Override // fd2
+    public final int N() {
+        return 0;
+    }
+
+    @Override // fd2
+    public final int P(ld2 ld2Var) {
+        return 0;
+    }
+
+    @Override // fd2
+    public final boolean P0(ld2 ld2Var, TL_iv.PageBlock pageBlock) {
+        return false;
+    }
+
+    @Override // fd2
+    public final boolean R1(t87 t87Var) {
+        return true;
+    }
+
+    @Override // fd2
+    public final kw1 S() {
+        return null;
+    }
+
+    @Override // fd2
+    public final boolean V1(ld2 ld2Var, TLRPC.User user) {
+        return false;
+    }
+
+    @Override // fd2
+    public final boolean W1(ld2 ld2Var) {
+        return false;
+    }
+
+    @Override // fd2
+    public final boolean Z() {
+        return false;
+    }
+
+    @Override // fd2
+    public final CharacterStyle a0(ld2 ld2Var) {
+        p97 p97Var = (p97) this.a.d;
+        if (p97Var.a != 2) {
+            return null;
+        }
+        x87 x87Var = p97Var.d0.d;
+        if (x87Var.n) {
+            return null;
+        }
+        return x87Var.w;
+    }
+
+    @Override // fd2
+    public final boolean b() {
+        p97 p97Var = (p97) this.a.d;
+        if (p97Var.a != 2) {
+            return false;
+        }
+        x87 x87Var = p97Var.d0.d;
+        return (x87Var.n || x87Var.i) ? false : true;
+    }
+
+    @Override // fd2
+    public final boolean c0() {
+        return b();
+    }
+
+    @Override // fd2
+    public final boolean g() {
+        return true;
+    }
+
+    @Override // fd2
+    public final boolean i1() {
+        return false;
+    }
+
+    @Override // fd2
+    public final boolean i2(int i) {
+        return false;
+    }
+
+    @Override // fd2
+    public final /* synthetic */ boolean j1(t87 t87Var) {
+        return cq1.a(t87Var);
+    }
+
+    @Override // fd2
+    public final boolean j2(ld2 ld2Var, t87 t87Var) {
+        return false;
+    }
+
+    @Override // fd2
+    public final boolean k0(ld2 ld2Var, boolean z) {
+        return false;
+    }
+
+    @Override // fd2
+    public final boolean k1(ld2 ld2Var, int i) {
+        p97 p97Var = (p97) this.a.d;
+        if (p97Var.a != 2 || i != 1) {
+            return false;
+        }
+        x87 x87Var = p97Var.d0.d;
+        if (x87Var.n) {
+            return false;
+        }
+        TLRPC.WebPage webPage = x87Var.v;
+        return webPage == null || (webPage instanceof TLRPC.TL_webPagePending);
+    }
+
+    @Override // fd2
+    public final asb l2() {
+        return ((p97) this.a.d).e;
+    }
+
+    @Override // fd2
+    public final boolean o0(ld2 ld2Var, TLRPC.Chat chat) {
+        return false;
+    }
+
+    @Override // fd2
+    public final boolean s0(ld2 ld2Var, TLRPC.PollAnswer pollAnswer) {
+        return false;
+    }
+
+    @Override // fd2
+    public final String u(long j) {
+        return null;
+    }
+
+    @Override // fd2
+    public final void u1(ld2 ld2Var, TLRPC.WebPage webPage, String str, boolean z) {
+        k11.u(ld2Var.getContext(), str);
+    }
+
+    @Override // fd2
+    public final boolean w0(ld2 ld2Var) {
+        return false;
+    }
+
+    @Override // fd2
+    public final boolean w1() {
+        return false;
+    }
+
+    @Override // fd2
+    public final boolean y0(long j) {
+        return false;
+    }
+
+    @Override // fd2
+    public final void A(ld2 ld2Var) {
+    }
+
+    @Override // fd2
+    public final void C0(ld2 ld2Var) {
+    }
+
+    @Override // fd2
+    public final void G(ld2 ld2Var) {
+    }
+
+    @Override // fd2
+    public final void G1(ld2 ld2Var) {
+    }
+
+    @Override // fd2
+    public final void I1(ld2 ld2Var) {
+    }
+
+    @Override // fd2
+    public final void J0(ld2 ld2Var) {
+    }
+
+    @Override // fd2
+    public final void N0(ld2 ld2Var) {
+    }
+
+    @Override // fd2
+    public final void N1(ld2 ld2Var) {
+    }
+
+    @Override // fd2
+    public final void O(ld2 ld2Var) {
+    }
+
+    @Override // fd2
+    public final void Q(ld2 ld2Var) {
+    }
+
+    @Override // fd2
+    public final void Q0() {
+    }
+
+    @Override // fd2
+    public final void T(t87 t87Var) {
+    }
+
+    @Override // fd2
+    public final void T0(ld2 ld2Var) {
+    }
+
+    @Override // fd2
+    public final void X0(ld2 ld2Var) {
+    }
+
+    @Override // fd2
+    public final void Y(int i) {
+    }
+
+    @Override // fd2
+    public final void Z0(ld2 ld2Var) {
+    }
+
+    @Override // fd2
+    public final void d() {
+    }
+
+    @Override // fd2
+    public final void d0(t87 t87Var) {
+    }
+
+    @Override // fd2
+    public final void d2() {
+    }
+
+    @Override // fd2
+    public final void e2(ld2 ld2Var) {
+    }
+
+    @Override // fd2
+    public final void g0(String str) {
+    }
+
+    @Override // fd2
+    public final void h() {
+    }
+
+    @Override // fd2
+    public final void h1(ld2 ld2Var) {
+    }
+
+    @Override // fd2
+    public final void j0(ld2 ld2Var) {
+    }
+
+    @Override // fd2
+    public final void k2() {
+    }
+
+    @Override // fd2
+    public final void l(ld2 ld2Var) {
+    }
+
+    @Override // fd2
+    public final void m2(ld2 ld2Var) {
+    }
+
+    @Override // fd2
+    public final void n1(q87 q87Var) {
+    }
+
+    @Override // fd2
+    public final void r() {
+    }
+
+    @Override // fd2
+    public final void r0() {
+    }
+
+    @Override // fd2
+    public final void v1(ld2 ld2Var) {
+    }
+
+    @Override // fd2
+    public final void z1() {
+    }
+
+    @Override // fd2
+    public final void A0(ld2 ld2Var, boolean z) {
+    }
+
+    @Override // fd2
+    public final void I0(ld2 ld2Var, TL_keyboard.KeyboardButtonProto keyboardButtonProto) {
+    }
+
+    @Override // fd2
+    public final void K1(String str, String str2) {
+    }
+
+    @Override // fd2
+    public final void M1(ld2 ld2Var, r88 r88Var) {
+    }
+
+    @Override // fd2
+    public final void U(ld2 ld2Var, TLRPC.MessageExtendedMedia messageExtendedMedia) {
+    }
+
+    @Override // fd2
+    public final void U1(ld2 ld2Var, TL_keyboard.KeyboardInlineButton keyboardInlineButton) {
+    }
+
+    @Override // fd2
+    public final void h0(ld2 ld2Var, int i) {
+    }
+
+    @Override // fd2
+    public final void l0(ld2 ld2Var, TL_keyboard.KeyboardButtonProto keyboardButtonProto) {
+    }
+
+    @Override // fd2
+    public final void l1(ld2 ld2Var, boolean z) {
+    }
+
+    @Override // fd2
+    public final void q1(ld2 ld2Var, int i) {
+    }
+
+    @Override // fd2
+    public final void u0(ld2 ld2Var, long j) {
+    }
+
+    @Override // fd2
+    public final void y1(ld2 ld2Var, fr0 fr0Var) {
+    }
+
+    @Override // fd2
+    public final void F(ld2 ld2Var, TLRPC.Document document, RectF rectF) {
+    }
+
+    @Override // fd2
+    public final void F1(ld2 ld2Var, TLObject tLObject, boolean z) {
+    }
+
+    @Override // fd2
+    public final void K0(ld2 ld2Var, float f, float f2) {
+    }
+
+    @Override // fd2
+    public final void a2(ld2 ld2Var, float f, float f2) {
+    }
+
+    @Override // fd2
+    public final void f1(ld2 ld2Var, float f, float f2) {
+    }
+
+    @Override // fd2
+    public final void h2(ld2 ld2Var, boolean z, boolean z2) {
+    }
+
+    @Override // fd2
+    public final void n0(ld2 ld2Var, int i, int i2) {
+    }
+
+    @Override // fd2
+    public final void r1(ld2 ld2Var, boolean z, boolean z2) {
+    }
+
+    @Override // fd2
+    public final void v(ld2 ld2Var, float f, float f2) {
+    }
+
+    @Override // fd2
+    public final void W(ld2 ld2Var, TLRPC.User user, float f, float f2) {
+    }
+
+    @Override // fd2
+    public final void p(ld2 ld2Var, TLRPC.PollAnswer pollAnswer, TLRPC.MessageMedia messageMedia, int i) {
+    }
+
+    @Override // fd2
+    public final void q0(ld2 ld2Var, float f, float f2, boolean z) {
+    }
+
+    @Override // fd2
+    public final void z(ld2 ld2Var, TLRPC.User user, TLRPC.Document document, String str) {
+    }
+
+    @Override // fd2
+    public final void H(ld2 ld2Var, int i, float f, float f2, boolean z) {
+    }
+
+    @Override // fd2
+    public final void U0(ld2 ld2Var, TLRPC.ReactionCount reactionCount, boolean z, float f, float f2) {
+    }
+
+    @Override // fd2
+    public final void b1(ld2 ld2Var, ArrayList arrayList, int i, int i2, int i3) {
+    }
+
+    @Override // fd2
+    public final void T1(ld2 ld2Var, TLRPC.Chat chat, int i, float f, float f2, boolean z) {
+    }
+
+    @Override // fd2
+    public final void t1(t87 t87Var, String str, String str2, String str3, String str4, int i, int i2) {
     }
 }

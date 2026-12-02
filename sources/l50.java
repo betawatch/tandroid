@@ -1,243 +1,233 @@
 // default package
 
-import android.os.Parcel;
-import android.os.Parcelable;
-import android.util.Base64;
-import java.io.IOException;
-import java.nio.ByteBuffer;
-import java.util.Arrays;
-import org.json.JSONArray;
-import org.json.JSONException;
-import org.json.JSONObject;
+import android.graphics.Canvas;
+import android.graphics.Paint;
+import java.util.Random;
 
-/* compiled from: r8-map-id-f62e236920763c998eb624a0ee24bec0d616b5d14d253ce5ce80e1d3a8d76c43 */
-/* loaded from: classes.dex */
-public final class l50 extends n50 {
-    public static final Parcelable.Creator<l50> CREATOR = new ase((byte) 18);
-    public final zke a;
-    public final zke b;
-    public final zke c;
-    public final String[] d;
+/* compiled from: r8-map-id-a1fbd2bd6d1f506293aad2a8b3024b9d8b92e90e827b38a0958e3a1a37fff2c9 */
+/* loaded from: classes2.dex */
+public final class l50 {
+    public float f;
+    public boolean g;
+    public final Paint h;
+    public ld2 i;
+    public int p;
+    public int q;
+    public float r;
+    public final int[] b = new int[3];
+    public final float[] c = new float[8];
+    public final float[] d = new float[8];
+    public final float[] e = new float[8];
+    public final Random j = new Random();
+    public final float k = ol.M(6.0f) * 0.33f;
+    public final float l = ol.M(12.0f) * 0.36f;
+    public final float m = 120.0f;
+    public final byte n = 61;
+    public final float[] o = new float[6];
+    public final nj2[] a = new nj2[2];
 
-    public l50(byte[] bArr, byte[] bArr2, byte[] bArr3, String[] strArr) {
-        x1f.h(bArr);
-        zke o = zke.o(bArr.length, bArr);
-        x1f.h(bArr2);
-        zke o2 = zke.o(bArr2.length, bArr2);
-        x1f.h(bArr3);
-        zke o3 = zke.o(bArr3.length, bArr3);
-        this.a = o;
-        this.b = o2;
-        this.c = o3;
-        x1f.h(strArr);
-        this.d = strArr;
+    public l50() {
+        for (int i = 0; i < 2; i++) {
+            nj2[] nj2VarArr = this.a;
+            nj2 nj2Var = new nj2();
+            nj2VarArr[i] = nj2Var;
+            nj2Var.g = ol.M(24.0f);
+            nj2Var.j = 1.0f;
+        }
+        this.h = new Paint(1);
     }
 
-    /* JADX WARN: Removed duplicated region for block: B:50:0x0216 A[Catch: JSONException -> 0x0296, TRY_LEAVE, TryCatch #11 {JSONException -> 0x0296, blocks: (B:48:0x0202, B:50:0x0216, B:61:0x0157, B:64:0x0173, B:66:0x0188, B:68:0x018d, B:69:0x01aa, B:70:0x01af, B:71:0x01b0, B:72:0x01b7, B:92:0x0230, B:93:0x0237, B:77:0x01c4, B:79:0x01d1, B:81:0x01de, B:82:0x01f4, B:83:0x01f9, B:84:0x01fa, B:85:0x01ff, B:89:0x0225, B:90:0x022a, B:96:0x0238, B:97:0x0240, B:104:0x0244, B:106:0x0247, B:109:0x0252, B:110:0x0259, B:121:0x025c, B:122:0x0263, B:125:0x0269, B:126:0x0270, B:132:0x0273, B:133:0x027a, B:136:0x0280, B:137:0x0287, B:144:0x028e, B:145:0x0295), top: B:13:0x004d }] */
-    /*
-        Code decompiled incorrectly, please refer to instructions dump.
-    */
-    public final JSONObject b() {
-        bqe bqeVar;
-        byte[] bArr;
-        String[] strArr = this.d;
-        zke zkeVar = this.c;
-        try {
-            JSONObject jSONObject = new JSONObject();
-            jSONObject.put("clientDataJSON", lyd.b(this.b.p()));
-            jSONObject.put("attestationObject", lyd.b(zkeVar.p()));
-            JSONArray jSONArray = new JSONArray();
-            for (int i = 0; i < strArr.length; i++) {
-                if (strArr[i].equals("cable")) {
-                    jSONArray.put(i, "hybrid");
-                } else {
-                    jSONArray.put(i, strArr[i]);
+    public final void a(float f, float f2, float f3, int i, Canvas canvas) {
+        if (gc6.e(32)) {
+            Paint paint = this.h;
+            paint.setColor(i);
+            paint.setAlpha((int) (this.n * f3));
+            b(canvas, f, f2);
+        }
+    }
+
+    public final void b(Canvas canvas, float f, float f2) {
+        float[] fArr;
+        float f3;
+        int[] iArr;
+        if (gc6.e(32)) {
+            int i = 0;
+            int i2 = 0;
+            while (true) {
+                fArr = this.d;
+                if (i2 >= 8) {
+                    break;
                 }
-            }
-            try {
-                jSONObject.put("transports", jSONArray);
-                try {
-                    try {
-                        bqe bqeVar2 = (bqe) ((mpe) bqe.d(zkeVar.p()).b(mpe.class)).b.get(new qpe("authData"));
-                        if (bqeVar2 == null) {
-                            try {
-                                throw new IllegalArgumentException("attestation object missing authData");
-                            } catch (rpe e) {
-                                e = e;
-                                throw new IllegalArgumentException("authData value has wrong type", e);
-                            }
-                        }
-                        zke zkeVar2 = ((moe) bqeVar2.b(moe.class)).a;
-                        byte[] bArr2 = zkeVar2.b;
-                        ByteBuffer asReadOnlyBuffer = ByteBuffer.wrap(bArr2, 0, zkeVar2.k()).asReadOnlyBuffer();
-                        try {
-                            asReadOnlyBuffer.position(asReadOnlyBuffer.position() + 32);
-                            if ((asReadOnlyBuffer.get() & 64) == 0) {
-                                try {
-                                    throw new IllegalArgumentException("authData does not include credential data");
-                                } catch (IllegalArgumentException e2) {
-                                    e = e2;
-                                    throw new IllegalArgumentException("ill-formed authenticator data", e);
-                                }
-                            }
-                            asReadOnlyBuffer.position(asReadOnlyBuffer.position() + 4);
-                            asReadOnlyBuffer.position(asReadOnlyBuffer.position() + 16);
-                            asReadOnlyBuffer.position(asReadOnlyBuffer.position() + asReadOnlyBuffer.getShort());
-                            try {
-                                try {
-                                    int position = asReadOnlyBuffer.position();
-                                    int n = zke.n(position, bArr2.length, zkeVar2.k());
-                                    qqe qqeVar = new qqe((n == 0 ? zke.c : new ike(bArr2, position, n)).m());
-                                    try {
-                                        bqe a = ycf.a(qqeVar);
-                                        try {
-                                            qqeVar.close();
-                                        } catch (IOException unused) {
-                                        }
-                                        ytd ytdVar = ((mpe) a.b(mpe.class)).b;
-                                        bqe bqeVar3 = (bqe) ytdVar.get(new dpe(3L));
-                                        bqe bqeVar4 = (bqe) ytdVar.get(new dpe(1L));
-                                        if (bqeVar3 == null || bqeVar4 == null) {
-                                            throw new IllegalArgumentException("COSE key missing required fields");
-                                        }
-                                        try {
-                                            long j = ((dpe) bqeVar3.b(dpe.class)).a;
-                                            long j2 = ((dpe) bqeVar4.b(dpe.class)).a;
-                                            try {
-                                                if (j2 != 1) {
-                                                    if (j2 != 2) {
-                                                        bArr = null;
-                                                        jSONObject.put("authenticatorData", lyd.b(zkeVar2.p()));
-                                                        jSONObject.put("publicKeyAlgorithm", j);
-                                                        if (bArr != null) {
-                                                            jSONObject.put("publicKey", Base64.encodeToString(bArr, 11));
-                                                        }
-                                                        return jSONObject;
-                                                    }
-                                                    j2 = 2;
-                                                }
-                                                if (bqeVar == null) {
-                                                    throw new IllegalArgumentException("COSE key missing required fields");
-                                                }
-                                                long j3 = ((dpe) bqeVar.b(dpe.class)).a;
-                                                if (j2 == 2 && j3 == 1) {
-                                                    bqe bqeVar5 = (bqe) ytdVar.get(new dpe(-2L));
-                                                    bqe bqeVar6 = (bqe) ytdVar.get(new dpe(-3L));
-                                                    if (bqeVar5 == null || bqeVar6 == null) {
-                                                        throw new IllegalArgumentException("COSE key missing required fields");
-                                                    }
-                                                    zke zkeVar3 = ((moe) bqeVar5.b(moe.class)).a;
-                                                    zke zkeVar4 = ((moe) bqeVar6.b(moe.class)).a;
-                                                    if (zkeVar3.b.length != 32 || zkeVar4.b.length != 32) {
-                                                        throw new IllegalArgumentException("COSE coordinates are the wrong size");
-                                                    }
-                                                    bArr = scf.a(Base64.decode("MFkwEwYHKoZIzj0CAQYIKoZIzj0DAQcDQgAE", 0), zkeVar3.p(), zkeVar4.p());
-                                                } else if (j2 == 1 && j3 == 6) {
-                                                    bqe bqeVar7 = (bqe) ytdVar.get(new dpe(-2L));
-                                                    if (bqeVar7 == null) {
-                                                        throw new IllegalArgumentException("COSE key missing required fields");
-                                                    }
-                                                    zke zkeVar5 = ((moe) bqeVar7.b(moe.class)).a;
-                                                    if (zkeVar5.b.length != 32) {
-                                                        throw new IllegalArgumentException("COSE coordinates are the wrong size");
-                                                    }
-                                                    bArr = scf.a(Base64.decode("MCowBQYDK2VwAyEA", 0), zkeVar5.p());
-                                                } else {
-                                                    bArr = null;
-                                                }
-                                                jSONObject.put("authenticatorData", lyd.b(zkeVar2.p()));
-                                                jSONObject.put("publicKeyAlgorithm", j);
-                                                if (bArr != null) {
-                                                }
-                                                return jSONObject;
-                                            } catch (rpe e3) {
-                                                e = e3;
-                                                throw new IllegalArgumentException("COSE key ill-formed", e);
-                                            }
-                                            bqeVar = (bqe) ytdVar.get(new dpe(-1L));
-                                        } catch (rpe e4) {
-                                            e = e4;
-                                        }
-                                    } catch (Throwable th) {
-                                        try {
-                                            try {
-                                                qqeVar.close();
-                                            } catch (rpe e5) {
-                                                e = e5;
-                                                throw new IllegalArgumentException("failed to parse COSE key", e);
-                                            }
-                                        } catch (IOException unused2) {
-                                        }
-                                        try {
-                                            throw th;
-                                        } catch (yoe e6) {
-                                            e = e6;
-                                            throw new IllegalArgumentException("failed to parse COSE key", e);
-                                        }
-                                    }
-                                } catch (yoe e7) {
-                                    e = e7;
-                                    throw new IllegalArgumentException("failed to parse COSE key", e);
-                                }
-                            } catch (rpe e8) {
-                                e = e8;
-                                throw new IllegalArgumentException("failed to parse COSE key", e);
-                            }
-                        } catch (IllegalArgumentException e9) {
-                            e = e9;
-                        }
-                    } catch (rpe e10) {
-                        e = e10;
+                float[] fArr2 = this.c;
+                float f4 = fArr2[i2];
+                float f5 = fArr[i2];
+                if (f4 != f5) {
+                    float[] fArr3 = this.e;
+                    float f6 = (fArr3[i2] * 16.0f) + f5;
+                    fArr[i2] = f6;
+                    float f7 = fArr3[i2];
+                    if ((f7 > 0.0f && f6 > fArr2[i2]) || (f7 < 0.0f && f6 < fArr2[i2])) {
+                        fArr[i2] = fArr2[i2];
                     }
-                } catch (rpe e11) {
-                    e = e11;
-                    throw new IllegalArgumentException("failed to parse attestation object", e);
-                } catch (yoe e12) {
-                    e = e12;
-                    throw new IllegalArgumentException("failed to parse attestation object", e);
+                    this.i.invalidate();
                 }
-            } catch (JSONException e13) {
-                e = e13;
-                nic.g("Error encoding AuthenticatorAttestationResponse to JSON object", e);
-                return null;
+                i2++;
             }
-        } catch (JSONException e14) {
-            e = e14;
+            boolean z = this.g;
+            float f8 = this.f;
+            boolean z2 = true;
+            if (z) {
+                float f9 = f8 + 0.02f;
+                this.f = f9;
+                if (f9 > 1.0f) {
+                    this.g = false;
+                    this.f = 1.0f;
+                }
+            } else {
+                float f10 = f8 - 0.02f;
+                this.f = f10;
+                if (f10 < 0.0f) {
+                    this.g = true;
+                    this.f = 0.0f;
+                }
+            }
+            float f11 = fArr[7];
+            float f12 = fArr[6] * fArr[0];
+            if (f11 == 0.0f && f12 == 0.0f) {
+                return;
+            }
+            int i3 = 0;
+            while (true) {
+                f3 = this.l;
+                iArr = this.b;
+                if (i3 >= 3) {
+                    break;
+                }
+                iArr[i3] = (int) (fArr[i3] * f3);
+                i3++;
+            }
+            nj2[] nj2VarArr = this.a;
+            nj2 nj2Var = nj2VarArr[0];
+            while (i < nj2Var.f) {
+                float[] fArr4 = nj2Var.i;
+                fArr4[i] = iArr[i / 2];
+                fArr4[i + 1] = 0.0f;
+                i += 2;
+                z2 = z2;
+            }
+            boolean z3 = z2;
+            for (int i4 = 0; i4 < 3; i4++) {
+                iArr[i4] = (int) (fArr[i4 + 3] * f3);
+            }
+            nj2 nj2Var2 = nj2VarArr[z3 ? 1 : 0];
+            for (int i5 = 0; i5 < nj2Var2.f; i5 += 2) {
+                float[] fArr5 = nj2Var2.i;
+                fArr5[i5] = iArr[i5 / 2];
+                fArr5[i5 + 1] = 0.0f;
+            }
+            float M = (this.k * f11) + (ol.M(4.0f) * f12) + ol.M(22.0f);
+            if (M > ol.M(26.0f)) {
+                M = ol.M(26.0f);
+            }
+            nj2 nj2Var3 = nj2VarArr[0];
+            nj2VarArr[z3 ? 1 : 0].g = M;
+            nj2Var3.g = M;
+            canvas.save();
+            float f13 = (float) (this.r + 0.6d);
+            this.r = f13;
+            canvas.rotate(f13, f, f2);
+            canvas.save();
+            float f14 = (this.f * 0.04f) + 1.0f;
+            canvas.scale(f14, f14, f, f2);
+            nj2 nj2Var4 = nj2VarArr[0];
+            Paint paint = this.h;
+            nj2Var4.a(f, f2, canvas, paint);
+            canvas.restore();
+            canvas.rotate(60.0f, f, f2);
+            float A = jg4.A(1.0f, this.f, 0.04f, 1.0f);
+            canvas.scale(A, A, f, f2);
+            nj2VarArr[z3 ? 1 : 0].a(f, f2, canvas, paint);
+            canvas.restore();
         }
     }
 
-    public final boolean equals(Object obj) {
-        if (!(obj instanceof l50)) {
-            return false;
+    public final void c(Canvas canvas, float f, float f2, boolean z, float f3, stb stbVar) {
+        if (gc6.e(32)) {
+            byte b = this.n;
+            Paint paint = this.h;
+            if (z) {
+                paint.setColor(xtb.v0(xtb.Ec, stbVar));
+                paint.setAlpha((int) (b * f3));
+            } else {
+                paint.setColor(xtb.v0(xtb.Ze, stbVar));
+                paint.setAlpha((int) (b * f3));
+            }
+            b(canvas, f, f2);
         }
-        l50 l50Var = (l50) obj;
-        return s0f.a(this.a, l50Var.a) && s0f.a(this.b, l50Var.b) && s0f.a(this.c, l50Var.c);
     }
 
-    public final int hashCode() {
-        return Arrays.hashCode(new Object[]{Integer.valueOf(Arrays.hashCode(new Object[]{this.a})), Integer.valueOf(Arrays.hashCode(new Object[]{this.b})), Integer.valueOf(Arrays.hashCode(new Object[]{this.c}))});
-    }
-
-    public final String toString() {
-        is9 is9Var = new is9(getClass().getSimpleName(), (byte) 26);
-        ehe eheVar = vhe.d;
-        byte[] p = this.a.p();
-        is9Var.B(eheVar.c(p.length, p), "keyHandle");
-        byte[] p2 = this.b.p();
-        is9Var.B(eheVar.c(p2.length, p2), "clientDataJSON");
-        byte[] p3 = this.c.p();
-        is9Var.B(eheVar.c(p3.length, p3), "attestationObject");
-        is9Var.B(Arrays.toString(this.d), "transports");
-        return is9Var.toString();
-    }
-
-    @Override // android.os.Parcelable
-    public final void writeToParcel(Parcel parcel, int i) {
-        int r = y3f.r(parcel, 20293);
-        y3f.c(parcel, 2, this.a.p());
-        y3f.c(parcel, 3, this.b.p());
-        y3f.c(parcel, 4, this.c.p());
-        y3f.m(parcel, 5, this.d);
-        y3f.s(parcel, r);
+    public final void d(boolean z, float[] fArr) {
+        float[] fArr2;
+        float[] fArr3;
+        float[] fArr4;
+        if (gc6.e(32)) {
+            int i = 0;
+            boolean z2 = fArr != null && fArr[6] == 0.0f;
+            float f = fArr == null ? 0.0f : fArr[6];
+            float[] fArr5 = this.o;
+            if (fArr == null || f <= 0.4d) {
+                this.p = 0;
+            } else {
+                int i2 = this.q;
+                fArr5[i2] = f;
+                int i3 = i2 + 1;
+                this.q = i3;
+                if (i3 > 5) {
+                    this.q = 0;
+                }
+                this.p++;
+            }
+            if (z2) {
+                for (int i4 = 0; i4 < 6; i4++) {
+                    fArr[i4] = (this.j.nextInt() % 500) / 1000.0f;
+                }
+            }
+            float f2 = this.m;
+            float f3 = z2 ? 2.0f * f2 : f2;
+            if (this.p > 6) {
+                float f4 = 0.0f;
+                for (int i5 = 0; i5 < 6; i5++) {
+                    f4 += fArr5[i5];
+                }
+                float f5 = f4 / 6.0f;
+                if (f5 > 0.52f) {
+                    f3 = ny6.B(f5, 0.4f, f2, f3);
+                }
+            }
+            while (true) {
+                fArr2 = this.e;
+                fArr3 = this.c;
+                fArr4 = this.d;
+                if (i >= 7) {
+                    break;
+                }
+                if (fArr == null) {
+                    fArr3[i] = 0.0f;
+                } else {
+                    fArr3[i] = fArr[i];
+                }
+                if (this.i == null) {
+                    fArr4[i] = fArr3[i];
+                } else if (i == 6) {
+                    fArr2[i] = (fArr3[i] - fArr4[i]) / (80.0f + f2);
+                } else {
+                    fArr2[i] = (fArr3[i] - fArr4[i]) / f3;
+                }
+                i++;
+            }
+            float f6 = z ? 1.0f : 0.0f;
+            fArr3[7] = f6;
+            fArr2[7] = (f6 - fArr4[7]) / 120.0f;
+        }
     }
 }

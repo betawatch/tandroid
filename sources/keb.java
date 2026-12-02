@@ -1,55 +1,49 @@
 // default package
 
-/* compiled from: r8-map-id-f62e236920763c998eb624a0ee24bec0d616b5d14d253ce5ce80e1d3a8d76c43 */
-/* loaded from: classes3.dex */
-public final /* synthetic */ class keb implements Runnable {
-    public final /* synthetic */ byte a;
-    public final /* synthetic */ ueb b;
+import android.content.Context;
+import android.text.TextUtils;
+import android.view.View;
+import android.widget.ImageView;
+import org.telegram.tgnet.TLRPC;
 
-    public /* synthetic */ keb(ueb uebVar, byte b) {
-        this.a = b;
-        this.b = uebVar;
+/* compiled from: r8-map-id-a1fbd2bd6d1f506293aad2a8b3024b9d8b92e90e827b38a0958e3a1a37fff2c9 */
+/* loaded from: classes3.dex */
+public final class keb extends bec {
+    public static final /* synthetic */ int b = 0;
+
+    static {
+        bec.h(new keb());
     }
 
-    @Override // java.lang.Runnable
-    public final void run() {
-        byte b = this.a;
-        ueb uebVar = this.b;
-        switch (b) {
-            case 0:
-                uebVar.V = false;
-                break;
-            case 1:
-                zeb zebVar = uebVar.a0;
-                h31.h(zebVar.c);
-                super/*yx0*/.dismiss();
-                break;
-            case 2:
-                uebVar.w.setLoading(false);
-                zeb zebVar2 = uebVar.a0;
-                zebVar2.A0();
-                zebVar2.h1.E(0);
-                break;
-            case 3:
-                zeb zebVar3 = uebVar.a0;
-                zebVar3.C1 = 6;
-                zebVar3.h1.E(1);
-                break;
-            case 4:
-                uebVar.n.g(2);
-                uebVar.f.forceLayout();
-                uebVar.k();
-                break;
-            default:
-                int i = uebVar.a;
-                zeb zebVar4 = uebVar.a0;
-                if (i != 0) {
-                    zebVar4.onBackPressed();
-                    break;
-                } else {
-                    zebVar4.dismiss();
-                    break;
-                }
+    @Override // bec
+    public final void b(View view, cec cecVar, boolean z, lfc lfcVar, qfc qfcVar) {
+        leb lebVar = (leb) view;
+        Object obj = cecVar.H;
+        TLRPC.WebPage webPage = obj instanceof TLRPC.WebPage ? (TLRPC.WebPage) obj : null;
+        View.OnClickListener onClickListener = cecVar.E;
+        un unVar = lebVar.e;
+        ImageView imageView = lebVar.b;
+        ImageView imageView2 = lebVar.c;
+        boolean z2 = (webPage == null || (webPage instanceof TLRPC.TL_webPagePending)) ? false : true;
+        imageView.setAlpha(z2 ? 1.0f : 0.0f);
+        imageView.setScaleX(z2 ? 1.0f : 0.4f);
+        imageView.setScaleY(z2 ? 1.0f : 0.4f);
+        imageView2.setAlpha(z2 ? 0.0f : 1.0f);
+        imageView2.setScaleX(z2 ? 0.4f : 1.0f);
+        imageView2.setScaleY(z2 ? 0.4f : 1.0f);
+        un unVar2 = lebVar.d;
+        if (z2) {
+            unVar2.c(TextUtils.isEmpty(webPage.site_name) ? webPage.title : webPage.site_name, false, true);
+            unVar.c(webPage.description, false, true);
+        } else {
+            unVar2.c(lebVar.h, false, true);
+            unVar.c(lebVar.n, false, true);
         }
+        lebVar.f.setOnClickListener(onClickListener);
+    }
+
+    @Override // bec
+    public final View d(Context context, mc9 mc9Var, int i, stb stbVar) {
+        return new leb(context);
     }
 }

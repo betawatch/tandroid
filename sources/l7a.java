@@ -1,31 +1,39 @@
 // default package
 
+import android.content.Context;
+import android.graphics.Canvas;
+import android.graphics.LinearGradient;
+import android.graphics.Paint;
+import android.graphics.Shader;
 import android.view.View;
 
-/* compiled from: r8-map-id-f62e236920763c998eb624a0ee24bec0d616b5d14d253ce5ce80e1d3a8d76c43 */
+/* compiled from: r8-map-id-a1fbd2bd6d1f506293aad2a8b3024b9d8b92e90e827b38a0958e3a1a37fff2c9 */
 /* loaded from: classes2.dex */
-public final /* synthetic */ class l7a implements View.OnClickListener {
-    public final /* synthetic */ byte a;
-    public final /* synthetic */ p7a b;
+public final class l7a extends View {
+    public final Paint a;
+    public int b;
+    public LinearGradient c;
+    public final /* synthetic */ n7a d;
 
-    public /* synthetic */ l7a(p7a p7aVar, byte b) {
-        this.a = b;
-        this.b = p7aVar;
+    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
+    public l7a(n7a n7aVar, Context context) {
+        super(context);
+        this.d = n7aVar;
+        this.a = new Paint(1);
+        this.b = xtb.v0(xtb.h5, n7aVar.H0);
+        this.c = new LinearGradient(0.0f, 0.0f, 0.0f, ol.M(68.0f), new int[]{xtb.p1(0.0f, this.b), this.b}, new float[]{0.0f, 0.2f}, Shader.TileMode.CLAMP);
     }
 
-    @Override // android.view.View.OnClickListener
-    public final void onClick(View view) {
-        byte b = this.a;
-        p7a p7aVar = this.b;
-        switch (b) {
-            case 0:
-                p7aVar.V1.clear();
-                p7aVar.P1.d.b(true);
-                p7aVar.d1(true, false);
-                break;
-            default:
-                p7aVar.Y0(false);
-                break;
+    @Override // android.view.View
+    public final void onDraw(Canvas canvas) {
+        int v0 = xtb.v0(xtb.h5, this.d.H0);
+        if (v0 != this.b) {
+            this.b = v0;
+            this.c = new LinearGradient(0.0f, 0.0f, 0.0f, ol.M(68.0f), new int[]{xtb.p1(0.0f, v0), v0}, new float[]{0.0f, 0.2f}, Shader.TileMode.CLAMP);
         }
+        LinearGradient linearGradient = this.c;
+        Paint paint = this.a;
+        paint.setShader(linearGradient);
+        canvas.drawRect(0.0f, 0.0f, getWidth(), getHeight(), paint);
     }
 }

@@ -1,52 +1,37 @@
 // default package
 
+import j$.util.Objects;
+import java.util.AbstractMap;
+
+/* compiled from: r8-map-id-a1fbd2bd6d1f506293aad2a8b3024b9d8b92e90e827b38a0958e3a1a37fff2c9 */
 /* loaded from: classes.dex */
-public abstract class etd implements Cloneable {
-    public final gtd a;
-    public gtd b;
-    public boolean c = false;
+public final class etd extends pqd {
+    public final /* synthetic */ ltd c;
 
-    public etd(gtd gtdVar) {
-        this.a = gtdVar;
-        this.b = (gtd) gtdVar.a(4);
+    public etd(ltd ltdVar) {
+        this.c = ltdVar;
     }
 
-    public final void a(gtd gtdVar) {
-        b();
-        gtd gtdVar2 = this.b;
-        d4e d4eVar = d4e.c;
-        d4eVar.getClass();
-        d4eVar.a(gtdVar2.getClass()).d(gtdVar2, gtdVar);
+    @Override // java.util.List
+    public final /* bridge */ /* synthetic */ Object get(int i) {
+        ltd ltdVar = this.c;
+        rbf.a(i, ltdVar.e);
+        Object[] objArr = ltdVar.d;
+        int i2 = i << 1;
+        Object obj = objArr[i2];
+        Objects.requireNonNull(obj);
+        Object obj2 = objArr[i2 + 1];
+        Objects.requireNonNull(obj2);
+        return new AbstractMap.SimpleImmutableEntry(obj, obj2);
     }
 
-    public final void b() {
-        if (this.c) {
-            gtd gtdVar = (gtd) this.b.a(4);
-            gtd gtdVar2 = this.b;
-            d4e d4eVar = d4e.c;
-            d4eVar.getClass();
-            d4eVar.a(gtdVar.getClass()).d(gtdVar, gtdVar2);
-            this.b = gtdVar;
-            this.c = false;
-        }
+    @Override // ypd
+    public final boolean l() {
+        return true;
     }
 
-    public final gtd c() {
-        boolean z = this.c;
-        gtd gtdVar = this.b;
-        if (z) {
-            return gtdVar;
-        }
-        d4e d4eVar = d4e.c;
-        d4eVar.getClass();
-        d4eVar.a(gtdVar.getClass()).b(gtdVar);
-        this.c = true;
-        return this.b;
-    }
-
-    public final /* synthetic */ Object clone() {
-        etd etdVar = (etd) this.a.a(5);
-        etdVar.a(c());
-        return etdVar;
+    @Override // java.util.AbstractCollection, java.util.Collection, java.util.List
+    public final int size() {
+        return this.c.e;
     }
 }

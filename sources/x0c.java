@@ -1,38 +1,32 @@
 // default package
 
-/* compiled from: r8-map-id-f62e236920763c998eb624a0ee24bec0d616b5d14d253ce5ce80e1d3a8d76c43 */
+/* compiled from: r8-map-id-a1fbd2bd6d1f506293aad2a8b3024b9d8b92e90e827b38a0958e3a1a37fff2c9 */
 /* loaded from: classes.dex */
-public enum x0c extends x1c {
+public enum x0c extends q2c {
     public x0c() {
-        super("CommentEndDash", 47);
+        super("ScriptDataDoubleEscapedDash", 29);
     }
 
-    @Override // x1c
-    public final void c(hzb hzbVar, wk1 wk1Var) {
-        xyb xybVar = hzbVar.n;
-        char d = wk1Var.d();
-        w0c w0cVar = x1c.k0;
+    @Override // q2c
+    public final void c(a0c a0cVar, jl1 jl1Var) {
+        char d = jl1Var.d();
+        v0c v0cVar = q2c.S;
         if (d == 0) {
-            hzbVar.m(this);
-            StringBuilder sb = xybVar.e;
-            sb.append('-');
-            sb.append((char) 65533);
-            hzbVar.c = w0cVar;
-            return;
-        }
-        if (d == '-') {
-            hzbVar.c = x1c.m0;
-            return;
-        }
-        if (d == 65535) {
-            hzbVar.l(this);
-            hzbVar.i();
-            hzbVar.c = x1c.a;
+            a0cVar.m(this);
+            a0cVar.f((char) 65533);
+            a0cVar.c = v0cVar;
+        } else if (d == '-') {
+            a0cVar.f(d);
+            a0cVar.c = q2c.U;
+        } else if (d == '<') {
+            a0cVar.f(d);
+            a0cVar.c = q2c.V;
+        } else if (d != 65535) {
+            a0cVar.f(d);
+            a0cVar.c = v0cVar;
         } else {
-            StringBuilder sb2 = xybVar.e;
-            sb2.append('-');
-            sb2.append(d);
-            hzbVar.c = w0cVar;
+            a0cVar.l(this);
+            a0cVar.c = q2c.a;
         }
     }
 }

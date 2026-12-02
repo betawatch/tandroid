@@ -1,53 +1,52 @@
 // default package
 
-import android.os.Build;
-import java.util.Locale;
+import org.telegram.messenger.beta.R;
 
-/* compiled from: r8-map-id-f62e236920763c998eb624a0ee24bec0d616b5d14d253ce5ce80e1d3a8d76c43 */
-/* loaded from: classes.dex */
-public abstract class o11 {
-    public static final /* synthetic */ int a = 0;
-
-    static {
-        if (Build.VERSION.SDK_INT >= 30) {
-            npa.f(30);
-            npa.f(31);
-            npa.f(33);
-            npa.f(1000000);
-        }
+/* compiled from: r8-map-id-a1fbd2bd6d1f506293aad2a8b3024b9d8b92e90e827b38a0958e3a1a37fff2c9 */
+/* loaded from: classes2.dex */
+public final class o11 extends t11 {
+    @Override // t11
+    public final float a() {
+        return 0.3f;
     }
 
-    public static final boolean a() {
-        int i = Build.VERSION.SDK_INT;
-        if (i >= 33) {
-            return true;
-        }
-        if (i >= 32) {
-            String str = Build.VERSION.CODENAME;
-            str.getClass();
-            if (!"REL".equals(str)) {
-                Locale locale = Locale.ROOT;
-                String upperCase = str.toUpperCase(locale);
-                upperCase.getClass();
-                Integer num = upperCase.equals("BAKLAVA") ? r1 : null;
-                String upperCase2 = "Tiramisu".toUpperCase(locale);
-                upperCase2.getClass();
-                r1 = upperCase2.equals("BAKLAVA") ? 0 : null;
-                if (num != null) {
-                    if (r1 == null || num.intValue() >= r1.intValue()) {
-                        return true;
-                    }
-                } else if (r1 == null) {
-                    String upperCase3 = str.toUpperCase(locale);
-                    upperCase3.getClass();
-                    String upperCase4 = "Tiramisu".toUpperCase(locale);
-                    upperCase4.getClass();
-                    if (upperCase3.compareTo(upperCase4) >= 0) {
-                        return true;
-                    }
-                }
-            }
-        }
-        return false;
+    @Override // t11
+    public final int b() {
+        return -10742;
+    }
+
+    @Override // t11
+    public final float c() {
+        return 0.5f;
+    }
+
+    @Override // t11
+    public final int d() {
+        return R.raw.photo_marker;
+    }
+
+    @Override // t11
+    public final float e() {
+        return 0.45f;
+    }
+
+    @Override // t11
+    public final float f() {
+        return 0.4f;
+    }
+
+    @Override // t11
+    public final float g() {
+        return 1.5f;
+    }
+
+    @Override // t11
+    public final float j() {
+        return 0.04f;
+    }
+
+    @Override // t11
+    public final int k() {
+        return R.drawable.paint_elliptical_brush;
     }
 }

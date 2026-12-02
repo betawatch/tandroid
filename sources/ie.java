@@ -1,41 +1,213 @@
 // default package
 
-import android.graphics.RectF;
+import android.animation.ValueAnimator;
+import android.content.Context;
+import android.text.TextUtils;
 import android.view.View;
-import org.telegram.ui.ProfileActivity;
+import android.widget.HorizontalScrollView;
+import android.widget.ImageView;
+import android.widget.LinearLayout;
+import java.util.ArrayList;
+import java.util.concurrent.atomic.AtomicBoolean;
+import org.telegram.messenger.beta.R;
+import org.telegram.tgnet.ConnectionsManager;
+import org.telegram.tgnet.TLObject;
+import org.telegram.tgnet.TLRPC;
+import org.telegram.tgnet.tl.TL_account;
+import org.telegram.tgnet.tl.TL_stars;
+import org.telegram.tgnet.tl.TL_wallet;
+import org.telegram.ui.ActionBar.AlertDialog$Builder;
 
-/* compiled from: r8-map-id-f62e236920763c998eb624a0ee24bec0d616b5d14d253ce5ce80e1d3a8d76c43 */
+/* compiled from: r8-map-id-a1fbd2bd6d1f506293aad2a8b3024b9d8b92e90e827b38a0958e3a1a37fff2c9 */
 /* loaded from: classes2.dex */
 public final /* synthetic */ class ie implements View.OnClickListener {
     public final /* synthetic */ byte a;
-    public final /* synthetic */ vh2[] b;
+    public final /* synthetic */ int b;
+    public final /* synthetic */ Object c;
+    public final /* synthetic */ Object d;
+    public final /* synthetic */ Object e;
+    public final /* synthetic */ Object f;
+    public final /* synthetic */ Object h;
 
-    public /* synthetic */ ie(vh2[] vh2VarArr, byte b) {
-        this.a = b;
-        this.b = vh2VarArr;
+    public /* synthetic */ ie(int i, ky0 ky0Var, stb stbVar, LinearLayout linearLayout, long[] jArr, ob7 ob7Var) {
+        this.a = (byte) 1;
+        this.b = i;
+        this.c = ky0Var;
+        this.d = stbVar;
+        this.e = linearLayout;
+        this.f = jArr;
+        this.h = ob7Var;
     }
 
     @Override // android.view.View.OnClickListener
     public final void onClick(View view) {
+        long j;
         byte b = this.a;
-        vh2[] vh2VarArr = this.b;
+        byte b2 = 2;
+        int i = this.b;
+        Object obj = this.h;
+        Object obj2 = this.f;
+        Object obj3 = this.e;
+        Object obj4 = this.d;
+        Object obj5 = this.c;
         switch (b) {
             case 0:
-                vh2VarArr[((Integer) view.getTag()).intValue()].c(!vh2VarArr[r4.intValue()].b(), true);
+                fv7 fv7Var = (fv7) obj3;
+                sfd sfdVar = (sfd) obj2;
+                qic qicVar = (qic) obj;
+                TL_account.TL_birthday tL_birthday = new TL_account.TL_birthday();
+                tL_birthday.day = ((fv7) obj5).getValue();
+                tL_birthday.month = ((fv7) obj4).getValue() + 1;
+                if (fv7Var.getValue() != i) {
+                    tL_birthday.flags |= 1;
+                    tL_birthday.year = fv7Var.getValue();
+                }
+                ((ky0) sfdVar.a).w0.run();
+                qicVar.a(tL_birthday);
                 break;
             case 1:
-                vh2VarArr[((Integer) view.getTag()).intValue()].c(!vh2VarArr[r4.intValue()].b(), true);
+                ky0 ky0Var = (ky0) obj5;
+                stb stbVar = (stb) obj4;
+                LinearLayout linearLayout = (LinearLayout) obj3;
+                long[] jArr = (long[]) obj2;
+                ob7 ob7Var = (ob7) obj;
+                iu0 g = iu0.g(i);
+                g.n();
+                g.o();
+                ArrayList arrayList = new ArrayList();
+                ArrayList arrayList2 = g.j;
+                if (arrayList2 != null) {
+                    arrayList.addAll(arrayList2);
+                }
+                ArrayList arrayList3 = g.l;
+                if (arrayList3 != null) {
+                    arrayList.addAll(arrayList3);
+                }
+                arrayList.add(0, ygc.h(i).f());
+                cy5 cy5Var = new cy5(ky0Var.b, stbVar, linearLayout, false, false, true);
+                int size = arrayList.size();
+                int i2 = 0;
+                while (i2 < size) {
+                    Object obj6 = arrayList.get(i2);
+                    i2++;
+                    TLObject tLObject = (TLObject) obj6;
+                    if (tLObject instanceof TLRPC.User) {
+                        j = ((TLRPC.User) tLObject).id;
+                    } else if (tLObject instanceof TLRPC.Chat) {
+                        TLRPC.Chat chat = (TLRPC.Chat) tLObject;
+                        if (ne2.V(chat)) {
+                            j = -chat.id;
+                        }
+                    }
+                    long j2 = j;
+                    cy5Var.f(tLObject, j2 == jArr[0], new kg2((Object) jArr, j2, (Object) ob7Var, (byte) 13));
+                }
+                cy5Var.t = false;
+                cy5Var.s = (short) 0;
+                cy5Var.Y(5);
+                cy5Var.d0(ol.M(24.0f), 0.0f);
+                cy5Var.c0();
                 break;
             case 2:
-                vh2VarArr[((Integer) view.getTag()).intValue()].c(!vh2VarArr[r4.intValue()].b(), true);
+                goc gocVar = (goc) obj5;
+                LinearLayout linearLayout2 = (LinearLayout) obj4;
+                AtomicBoolean atomicBoolean = (AtomicBoolean) obj3;
+                HorizontalScrollView horizontalScrollView = (HorizontalScrollView) obj2;
+                a99 a99Var = (a99) obj;
+                int currentItem = gocVar.getCurrentItem();
+                if (i != currentItem) {
+                    a99 a99Var2 = (a99) linearLayout2.getChildAt(currentItem);
+                    atomicBoolean.set(true);
+                    gocVar.x(i, true);
+                    float scrollX = horizontalScrollView.getScrollX();
+                    float x = a99Var.getX() - ((horizontalScrollView.getWidth() - a99Var.getWidth()) / 2.0f);
+                    ValueAnimator duration = ValueAnimator.ofFloat(0.0f, 1.0f).setDuration(150L);
+                    duration.setInterpolator(j63.f);
+                    duration.addUpdateListener(new l1(horizontalScrollView, scrollX, x, a99Var2, a99Var));
+                    duration.start();
+                    break;
+                }
                 break;
             case 3:
-                vh2VarArr[0].c(!r3.b(), true);
+                AlertDialog$Builder alertDialog$Builder = new AlertDialog$Builder(0, (w73) obj3, (Context) obj4);
+                String M0 = pf6.M0(2131748541, null);
+                pd pdVar = alertDialog$Builder.a;
+                pdVar.S = M0;
+                pdVar.U = pf6.M0(2131748542, null);
+                alertDialog$Builder.j(pf6.M0(2131745738, null), new mn(obj5, obj2, obj, this.b, (byte) 3));
+                alertDialog$Builder.g(pf6.M0(2131752562, null), null);
+                alertDialog$Builder.c(-1);
+                alertDialog$Builder.o();
+                break;
+            case 4:
+                a61 a61Var = (a61) obj5;
+                TL_stars.StarsSubscription starsSubscription = (TL_stars.StarsSubscription) obj4;
+                ky0[] ky0VarArr = (ky0[]) obj3;
+                TLObject tLObject2 = (TLObject) obj2;
+                String str = (String) obj;
+                if (!a61Var.R) {
+                    a61Var.setLoading(true);
+                    TL_stars.TL_changeStarsSubscription tL_changeStarsSubscription = new TL_stars.TL_changeStarsSubscription();
+                    tL_changeStarsSubscription.canceled = Boolean.FALSE;
+                    tL_changeStarsSubscription.peer = new TLRPC.TL_inputPeerSelf();
+                    tL_changeStarsSubscription.subscription_id = starsSubscription.id;
+                    int i3 = this.b;
+                    ConnectionsManager.getInstance(i3).sendRequest(tL_changeStarsSubscription, new cv0(a61Var, ky0VarArr, i3, tLObject2, str));
+                    break;
+                }
                 break;
             default:
-                RectF rectF = ProfileActivity.Z6;
-                vh2VarArr[0].c(!r3.b(), true);
+                stb stbVar2 = (stb) obj4;
+                TL_wallet.walletTransaction[] wallettransactionArr = (TL_wallet.walletTransaction[]) obj2;
+                Context context = (Context) obj;
+                cy5 I = cy5.I(((mp7[]) obj5)[0].c, stbVar2, (ImageView) obj3);
+                if (!TextUtils.isEmpty(wallettransactionArr[0].tx_hash)) {
+                    I.b(R.drawable.msg_search, pf6.M0(2131742507, null), new jhc(context, i, wallettransactionArr, b2), false);
+                }
+                I.b(R.drawable.wallet_help, pf6.M0(2131742505, null), new ef0(context, stbVar2, b2), false);
+                I.d0(0.0f, -ol.M(48.0f));
+                I.c0();
                 break;
         }
+    }
+
+    public /* synthetic */ ie(a61 a61Var, TL_stars.StarsSubscription starsSubscription, int i, ky0[] ky0VarArr, TLObject tLObject, String str) {
+        this.a = (byte) 4;
+        this.c = a61Var;
+        this.d = starsSubscription;
+        this.b = i;
+        this.e = ky0VarArr;
+        this.f = tLObject;
+        this.h = str;
+    }
+
+    public /* synthetic */ ie(fv7 fv7Var, fv7 fv7Var2, fv7 fv7Var3, int i, sfd sfdVar, qic qicVar) {
+        this.a = (byte) 0;
+        this.c = fv7Var;
+        this.d = fv7Var2;
+        this.e = fv7Var3;
+        this.b = i;
+        this.f = sfdVar;
+        this.h = qicVar;
+    }
+
+    public /* synthetic */ ie(goc gocVar, int i, LinearLayout linearLayout, AtomicBoolean atomicBoolean, HorizontalScrollView horizontalScrollView, a99 a99Var) {
+        this.a = (byte) 2;
+        this.c = gocVar;
+        this.b = i;
+        this.d = linearLayout;
+        this.e = atomicBoolean;
+        this.f = horizontalScrollView;
+        this.h = a99Var;
+    }
+
+    public /* synthetic */ ie(Object obj, Object obj2, Object obj3, int i, Object obj4, Object obj5, byte b) {
+        this.a = b;
+        this.c = obj;
+        this.d = obj2;
+        this.e = obj3;
+        this.f = obj4;
+        this.h = obj5;
+        this.b = i;
     }
 }

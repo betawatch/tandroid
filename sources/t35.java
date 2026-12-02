@@ -1,31 +1,77 @@
 // default package
 
-import android.os.Bundle;
-import android.os.Parcel;
-import android.os.Parcelable;
+import android.content.Context;
+import android.content.Intent;
+import android.content.pm.PackageManager;
+import android.net.Uri;
+import android.text.TextUtils;
+import org.telegram.tgnet.TLObject;
 
-/* compiled from: r8-map-id-f62e236920763c998eb624a0ee24bec0d616b5d14d253ce5ce80e1d3a8d76c43 */
+/* compiled from: r8-map-id-a1fbd2bd6d1f506293aad2a8b3024b9d8b92e90e827b38a0958e3a1a37fff2c9 */
 /* loaded from: classes.dex */
-public final class t35 extends c4 {
-    public static final Parcelable.Creator<t35> CREATOR = new p07((byte) 27);
-    public final int a;
-    public final int b;
-    public final Bundle c;
+public class t35 {
+    public static final int a;
+    public static final t35 b;
 
-    public t35(int i, int i2, Bundle bundle) {
-        this.a = i;
-        this.b = i2;
-        this.c = bundle;
+    static {
+        int i = m45.e;
+        a = 12451000;
+        b = new t35();
     }
 
-    @Override // android.os.Parcelable
-    public final void writeToParcel(Parcel parcel, int i) {
-        int r = y3f.r(parcel, 20293);
-        y3f.q(parcel, 1, 4);
-        parcel.writeInt(this.a);
-        y3f.q(parcel, 2, 4);
-        parcel.writeInt(this.b);
-        y3f.b(parcel, 3, this.c);
-        y3f.s(parcel, r);
+    public Intent a(int i, Context context, String str) {
+        if (i != 1 && i != 2) {
+            if (i != 3) {
+                return null;
+            }
+            Uri fromParts = Uri.fromParts("package", "com.google.android.gms", null);
+            Intent intent = new Intent("android.settings.APPLICATION_DETAILS_SETTINGS");
+            intent.setData(fromParts);
+            return intent;
+        }
+        if (context != null && ape.a(context)) {
+            Intent intent2 = new Intent("com.google.android.clockwork.home.UPDATE_ANDROID_WEAR_ACTION");
+            intent2.setPackage("com.google.android.wearable.app");
+            return intent2;
+        }
+        StringBuilder sb = new StringBuilder("gcore_");
+        sb.append(a);
+        sb.append("-");
+        if (!TextUtils.isEmpty(str)) {
+            sb.append(str);
+        }
+        sb.append("-");
+        if (context != null) {
+            sb.append(context.getPackageName());
+        }
+        sb.append("-");
+        if (context != null) {
+            try {
+                sb.append(aad.a(context).c(0, context.getPackageName()).versionCode);
+            } catch (PackageManager.NameNotFoundException unused) {
+            }
+        }
+        String sb2 = sb.toString();
+        Intent intent3 = new Intent("android.intent.action.VIEW");
+        Uri.Builder appendQueryParameter = Uri.parse("market://details").buildUpon().appendQueryParameter("id", "com.google.android.gms");
+        if (!TextUtils.isEmpty(sb2)) {
+            appendQueryParameter.appendQueryParameter("pcampaignid", sb2);
+        }
+        intent3.setData(appendQueryParameter.build());
+        intent3.setPackage("com.android.vending");
+        intent3.addFlags(TLObject.FLAG_19);
+        return intent3;
+    }
+
+    public int b(Context context) {
+        return c(context, a);
+    }
+
+    public final int c(Context context, int i) {
+        int c = m45.c(context, i);
+        if (c != 18 ? c == 1 ? m45.d(context) : false : true) {
+            return 18;
+        }
+        return c;
     }
 }

@@ -1,70 +1,59 @@
 // default package
 
-import com.google.android.gms.common.api.internal.BasePendingResult;
-import java.net.Socket;
-import java.util.ArrayDeque;
-import java.util.TimerTask;
+import android.content.Context;
 
-/* compiled from: r8-map-id-f62e236920763c998eb624a0ee24bec0d616b5d14d253ce5ce80e1d3a8d76c43 */
-/* loaded from: classes.dex */
-public final class ey3 extends TimerTask {
-    public final /* synthetic */ byte a;
-    public final /* synthetic */ Object b;
+/* compiled from: r8-map-id-a1fbd2bd6d1f506293aad2a8b3024b9d8b92e90e827b38a0958e3a1a37fff2c9 */
+/* loaded from: classes2.dex */
+public final class ey3 extends x86 {
+    public final /* synthetic */ byte q;
+    public final /* synthetic */ Object r;
 
-    public /* synthetic */ ey3(Object obj, byte b) {
-        this.a = b;
-        this.b = obj;
+    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
+    public /* synthetic */ ey3(byte b, Context context, Object obj) {
+        super(context, 2);
+        this.q = b;
+        this.r = obj;
     }
 
-    @Override // java.util.TimerTask, java.lang.Runnable
-    public final void run() {
-        BasePendingResult basePendingResult;
-        byte b = this.a;
-        Object obj = this.b;
+    @Override // x86, ld9
+    public final void e() {
+        byte b = this.q;
+        Object obj = this.r;
         switch (b) {
             case 0:
-                gl.d3(new zw3((Object) this, (byte) 5));
+                ((hy3) obj).j3 = true;
                 break;
             case 1:
-                if (((zi6) obj).O != null) {
-                    gl.d3(new f96(this, (byte) 11));
-                    break;
-                }
+                ((r44) obj).g0 = true;
+                break;
+            case 4:
+                ((y6a) obj).y1 = true;
+                break;
+        }
+    }
+
+    @Override // x86
+    public final void i() {
+        byte b = this.q;
+        Object obj = this.r;
+        switch (b) {
+            case 0:
+                ((hy3) obj).j3 = false;
+                break;
+            case 1:
+                ((r44) obj).g0 = false;
                 break;
             case 2:
-                gl.d3(new f58(this, (byte) 0));
+                ((s24) obj).Q.g0 = false;
                 break;
             case 3:
-                try {
-                    Socket socket = ((u99) obj).a.a.g;
-                    if (socket != null) {
-                        socket.close();
-                        break;
-                    }
-                } catch (Throwable unused) {
-                    return;
-                }
+                ((m5a) obj).R.y1 = false;
+                break;
+            case 4:
+                ((y6a) obj).y1 = false;
                 break;
             default:
-                fx6 fx6Var = (fx6) obj;
-                ArrayDeque arrayDeque = fx6Var.h;
-                if (!arrayDeque.isEmpty() && fx6Var.k == null && fx6Var.b != 0) {
-                    pe9 pe9Var = fx6Var.c;
-                    int[] e = ee1.e(arrayDeque);
-                    pe9Var.getClass();
-                    x1f.e("Must be called from the main thread.");
-                    if (pe9Var.w()) {
-                        akd akdVar = new akd(pe9Var, e);
-                        pe9.x(akdVar);
-                        basePendingResult = akdVar;
-                    } else {
-                        basePendingResult = pe9.t();
-                    }
-                    fx6Var.k = basePendingResult;
-                    basePendingResult.i(new tff(fx6Var, (byte) 1));
-                    arrayDeque.clear();
-                    break;
-                }
+                ((m5a) obj).R.y1 = false;
                 break;
         }
     }

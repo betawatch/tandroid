@@ -1,76 +1,158 @@
 // default package
 
-import org.telegram.tgnet.ConnectionsManager;
+import android.os.Bundle;
+import org.telegram.messenger.Utilities;
+import org.telegram.messenger.beta.R;
 import org.telegram.tgnet.TLObject;
 import org.telegram.tgnet.TLRPC;
-import org.telegram.tgnet.tl.TL_account;
-import org.telegram.ui.TwoStepVerificationActivity;
+import org.telegram.ui.ActionBar.e;
+import org.telegram.ui.LaunchActivity;
 
-/* compiled from: r8-map-id-f62e236920763c998eb624a0ee24bec0d616b5d14d253ce5ce80e1d3a8d76c43 */
+/* compiled from: r8-map-id-a1fbd2bd6d1f506293aad2a8b3024b9d8b92e90e827b38a0958e3a1a37fff2c9 */
 /* loaded from: classes2.dex */
 public final /* synthetic */ class xxa implements Runnable {
-    public final /* synthetic */ byte a = 0;
-    public final /* synthetic */ xza b;
-    public final /* synthetic */ TLRPC.TL_error c;
-    public final /* synthetic */ TwoStepVerificationActivity d;
-    public final /* synthetic */ TLObject e;
-    public final /* synthetic */ boolean f;
+    public final /* synthetic */ byte a = 1;
+    public final /* synthetic */ q0b b;
+    public final /* synthetic */ TLObject c;
+    public final /* synthetic */ long d;
+    public final /* synthetic */ long e;
+    public final /* synthetic */ TLRPC.TL_error f;
+    public final /* synthetic */ long h;
+    public final /* synthetic */ Object n;
 
-    public /* synthetic */ xxa(xza xzaVar, TLObject tLObject, TwoStepVerificationActivity twoStepVerificationActivity, boolean z, TLRPC.TL_error tL_error) {
-        this.b = xzaVar;
-        this.e = tLObject;
-        this.d = twoStepVerificationActivity;
-        this.f = z;
-        this.c = tL_error;
+    public /* synthetic */ xxa(q0b q0bVar, pd pdVar, TLObject tLObject, long j, long j2, long j3, TLRPC.TL_error tL_error) {
+        this.b = q0bVar;
+        this.n = pdVar;
+        this.c = tLObject;
+        this.d = j;
+        this.e = j2;
+        this.h = j3;
+        this.f = tL_error;
     }
 
     @Override // java.lang.Runnable
     public final void run() {
-        byte b = this.a;
-        byte b2 = 0;
-        boolean z = this.f;
-        TLObject tLObject = this.e;
-        TwoStepVerificationActivity twoStepVerificationActivity = this.d;
-        TLRPC.TL_error tL_error = this.c;
-        xza xzaVar = this.b;
-        switch (b) {
+        byte b = 1;
+        switch (this.a) {
             case 0:
-                if (!(tLObject instanceof TL_account.tmpPassword)) {
-                    xzaVar.K1(tL_error, twoStepVerificationActivity, z);
-                    break;
-                } else {
-                    TL_account.tmpPassword tmppassword = (TL_account.tmpPassword) tLObject;
-                    dgc.h(xzaVar.a).y = tmppassword;
-                    dgc.h(xzaVar.a).u(false);
-                    xzaVar.x1(tmppassword.tmp_password, twoStepVerificationActivity, z, null);
-                    break;
-                }
-            default:
-                if (tL_error == null && twoStepVerificationActivity != null) {
-                    TL_account.Password password = (TL_account.Password) tLObject;
-                    twoStepVerificationActivity.J = password;
-                    TwoStepVerificationActivity.f0(password);
-                    TLRPC.TL_inputCheckPasswordSRP e0 = twoStepVerificationActivity.e0();
-                    TL_account.getTmpPassword gettmppassword = new TL_account.getTmpPassword();
-                    gettmppassword.password = e0;
-                    gettmppassword.period = 600;
-                    ConnectionsManager.getInstance(xzaVar.a).sendRequest(gettmppassword, new rxa(xzaVar, twoStepVerificationActivity, z, b2));
-                    break;
-                } else {
-                    if (twoStepVerificationActivity != null) {
-                        twoStepVerificationActivity.t0();
+                q0b q0bVar = this.b;
+                pd pdVar = (pd) this.n;
+                TLObject tLObject = this.c;
+                long j = this.d;
+                long j2 = this.e;
+                long j3 = this.h;
+                TLRPC.TL_error tL_error = this.f;
+                q0bVar.getClass();
+                pdVar.b(400L);
+                e S = LaunchActivity.S();
+                if (S != null) {
+                    if (!(tLObject instanceof TLRPC.TL_boolTrue)) {
+                        if (tL_error == null) {
+                            q0bVar.j().t(pf6.M0(2131743520, null), null).k(false);
+                            break;
+                        } else {
+                            q0bVar.j().t(b41.W(tL_error.text), null).k(false);
+                            break;
+                        }
+                    } else {
+                        q0bVar.dismiss();
+                        c3b.v(q0bVar.a, false).M(j);
+                        if (j < 0) {
+                            Bundle bundle = new Bundle();
+                            bundle.putLong("chat_id", -j);
+                            bundle.putBoolean("start_from_monetization", true);
+                            p7b p7bVar = new p7b(bundle);
+                            iu0.g(q0bVar.a).h(j, true);
+                            iu0.g(q0bVar.a).l(j);
+                            p7bVar.whenFullyVisible(new hwa(p7bVar, j3, (byte) 2));
+                            S.presentFragment(p7bVar);
+                            break;
+                        } else {
+                            TLRPC.UserFull Y1 = zg7.s1(q0bVar.a).Y1(j2);
+                            if (Y1 != null) {
+                                int max = Math.max(0, Y1.stargifts_count - 1);
+                                Y1.stargifts_count = max;
+                                if (max <= 0) {
+                                    Y1.flags2 &= -257;
+                                }
+                            }
+                            c3b.v(q0bVar.a, false).L();
+                            c3b.v(q0bVar.a, false).Q(true);
+                            if (!(S instanceof f5b)) {
+                                f5b f5bVar = new f5b();
+                                f5bVar.whenFullyVisible(new hwa(f5bVar, j3, (byte) 1));
+                                S.presentFragment(f5bVar);
+                                break;
+                            } else {
+                                b41.b0(S).I(R.raw.stars_topup, pf6.M0(2131750172, null), pf6.H(',', "Gift2Converted", (int) j3)).k(true);
+                                break;
+                            }
+                        }
                     }
-                    p31.c0(tL_error != null ? tL_error.text : "NULL_ERROR");
+                }
+                break;
+            default:
+                q0b q0bVar2 = this.b;
+                TLObject tLObject2 = this.c;
+                long j4 = this.d;
+                long j5 = this.e;
+                qic qicVar = (qic) this.n;
+                TLRPC.TL_error tL_error2 = this.f;
+                long j6 = this.h;
+                if (!(tLObject2 instanceof TLRPC.TL_payments_paymentResult)) {
+                    if (tL_error2 != null && "BALANCE_TOO_LOW".equals(tL_error2.text)) {
+                        if (!zg7.s1(q0bVar2.a).h5()) {
+                            q0bVar2.b2.setLoading(false);
+                            c3b.d0(q0bVar2.getContext(), q0bVar2.H0);
+                            break;
+                        } else {
+                            c3b v = c3b.v(q0bVar2.a, false);
+                            k40 k40Var = new k40(q0bVar2, j6, j4, qicVar, (byte) 15);
+                            v.e = false;
+                            v.n(k40Var, false, true);
+                            v.e = true;
+                            break;
+                        }
+                    } else {
+                        qicVar.a(tL_error2);
+                        q0bVar2.j().g0(tL_error2, false);
+                        break;
+                    }
+                } else {
+                    TLRPC.TL_payments_paymentResult tL_payments_paymentResult = (TLRPC.TL_payments_paymentResult) tLObject2;
+                    zg7.s1(q0bVar2.a).i4(tL_payments_paymentResult.updates.users, false);
+                    zg7.s1(q0bVar2.a).b4(tL_payments_paymentResult.updates.chats, false);
+                    c3b.v(q0bVar2.a, false).Q(false);
+                    c3b.v(q0bVar2.a, false).M(j4);
+                    c3b.v(q0bVar2.a, false).M(j5);
+                    c3b.v(q0bVar2.a, false).L();
+                    qicVar.a(null);
+                    e S2 = LaunchActivity.S();
+                    if (S2 != null) {
+                        if (j4 < 0 || j5 < 0) {
+                            t31 I = b41.b0(S2).I(R.raw.forward, pf6.M0(2131749835, null), ol.T2(pf6.a0(null, null, 2131749836, q0bVar2.n1(), uh3.s(j4))));
+                            I.u = true;
+                            I.j();
+                        } else {
+                            bw1 ga = bw1.ga(j4);
+                            ga.whenFullyVisible(new dya(q0bVar2, ga, j4, (byte) 1));
+                            S2.presentFragment(ga);
+                        }
+                    }
+                    Utilities.d.c(new iya(q0bVar2, tL_payments_paymentResult, b));
                     break;
                 }
+                break;
         }
     }
 
-    public /* synthetic */ xxa(xza xzaVar, TLRPC.TL_error tL_error, TwoStepVerificationActivity twoStepVerificationActivity, TLObject tLObject, boolean z) {
-        this.b = xzaVar;
-        this.c = tL_error;
-        this.d = twoStepVerificationActivity;
-        this.e = tLObject;
-        this.f = z;
+    public /* synthetic */ xxa(q0b q0bVar, TLObject tLObject, long j, long j2, qic qicVar, TLRPC.TL_error tL_error, long j3) {
+        this.b = q0bVar;
+        this.c = tLObject;
+        this.d = j;
+        this.e = j2;
+        this.n = qicVar;
+        this.f = tL_error;
+        this.h = j3;
     }
 }

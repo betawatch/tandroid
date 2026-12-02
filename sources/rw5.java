@@ -1,19 +1,70 @@
 // default package
 
-/* compiled from: r8-map-id-f62e236920763c998eb624a0ee24bec0d616b5d14d253ce5ce80e1d3a8d76c43 */
-/* loaded from: classes.dex */
-public abstract class rw5 extends jh0 {
-    static {
-        nh6.a(rw5.class);
+import org.telegram.tgnet.ConnectionsManager;
+import org.telegram.tgnet.TLRPC;
+import org.telegram.ui.ActionBar.e;
+
+/* compiled from: r8-map-id-a1fbd2bd6d1f506293aad2a8b3024b9d8b92e90e827b38a0958e3a1a37fff2c9 */
+/* loaded from: classes2.dex */
+public final class rw5 implements f96 {
+    public final /* synthetic */ sw5 a;
+
+    public rw5(sw5 sw5Var) {
+        this.a = sw5Var;
     }
 
-    public static byte[] d(String str) {
-        byte[] bArr = new byte[4];
-        if (str != null) {
-            for (int i = 0; i < Math.min(4, str.length()); i++) {
-                bArr[i] = (byte) str.charAt(i);
-            }
+    @Override // f96
+    public final void b() {
+        xw5 xw5Var = this.a.c;
+        e eVar = xw5Var.K1;
+        if (eVar instanceof co6) {
+            co6 co6Var = (co6) eVar;
+            TLRPC.TL_chatInviteExported tL_chatInviteExported = xw5Var.h1;
+            t96 t96Var = new t96(1, co6Var.n);
+            t96Var.T = co6Var.t0;
+            t96Var.d0(tL_chatInviteExported);
+            co6Var.presentFragment(t96Var);
+        } else {
+            t96 t96Var2 = new t96(1, xw5Var.W1);
+            t96Var2.d0(xw5Var.h1);
+            t96Var2.T = new qw5(this);
+            xw5Var.K1.presentFragment(t96Var2);
         }
-        return bArr;
+        xw5Var.dismiss();
+    }
+
+    @Override // f96
+    public final void e() {
+        xw5 xw5Var = this.a.c;
+        e eVar = xw5Var.K1;
+        if (eVar instanceof co6) {
+            ((co6) eVar).j0(xw5Var.h1);
+        } else {
+            TLRPC.TL_messages_editExportedChatInvite tL_messages_editExportedChatInvite = new TLRPC.TL_messages_editExportedChatInvite();
+            tL_messages_editExportedChatInvite.link = xw5Var.h1.link;
+            tL_messages_editExportedChatInvite.revoked = true;
+            tL_messages_editExportedChatInvite.peer = zg7.s1(xw5Var.a).j1(-xw5Var.W1);
+            ConnectionsManager.getInstance(xw5Var.a).sendRequest(tL_messages_editExportedChatInvite, new ow5(this, (byte) 0));
+        }
+        xw5Var.dismiss();
+    }
+
+    @Override // f96
+    public final void i() {
+        xw5 xw5Var = this.a.c;
+        e eVar = xw5Var.K1;
+        if (eVar instanceof co6) {
+            ((co6) eVar).e0(xw5Var.h1);
+        } else {
+            TLRPC.TL_messages_deleteExportedChatInvite tL_messages_deleteExportedChatInvite = new TLRPC.TL_messages_deleteExportedChatInvite();
+            tL_messages_deleteExportedChatInvite.link = xw5Var.h1.link;
+            tL_messages_deleteExportedChatInvite.peer = zg7.s1(xw5Var.a).j1(-xw5Var.W1);
+            ConnectionsManager.getInstance(xw5Var.a).sendRequest(tL_messages_deleteExportedChatInvite, new ow5(this, (byte) 1));
+        }
+        xw5Var.dismiss();
+    }
+
+    @Override // f96
+    public final void h() {
     }
 }

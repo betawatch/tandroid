@@ -1,98 +1,125 @@
 // default package
 
-import android.graphics.drawable.BitmapDrawable;
-import org.telegram.tgnet.TLRPC;
+import android.content.Context;
+import android.graphics.Canvas;
+import android.graphics.Paint;
+import android.graphics.PorterDuff;
+import android.graphics.PorterDuffColorFilter;
+import android.graphics.drawable.Drawable;
+import android.view.View;
+import org.telegram.messenger.Utilities;
+import org.telegram.messenger.beta.R;
+import org.telegram.tgnet.TLObject;
 
-/* compiled from: r8-map-id-f62e236920763c998eb624a0ee24bec0d616b5d14d253ce5ce80e1d3a8d76c43 */
+/* compiled from: r8-map-id-a1fbd2bd6d1f506293aad2a8b3024b9d8b92e90e827b38a0958e3a1a37fff2c9 */
 /* loaded from: classes2.dex */
-public final class ic0 {
-    public final iq5 a;
-    public final iq5 b;
-    public final iq5 c;
-    public final String d;
-    public final String e;
-    public final String f;
-    public final BitmapDrawable g;
-    public final Object h;
-    public final oc0[] i;
-    public final kc0 j;
+public final class ic0 extends View {
+    public gc0 a;
+    public final tm b;
+    public boolean c;
+    public boolean d;
+    public final y45 e;
+    public Drawable f;
+    public Drawable h;
+    public boolean n;
+    public Paint r;
+    public Paint s;
+    public boolean w;
+    public final /* synthetic */ lc0 x;
 
-    public ic0(iq5 iq5Var, iq5 iq5Var2, iq5 iq5Var3, String str, String str2, String str3, BitmapDrawable bitmapDrawable, Object obj, oc0[] oc0VarArr, kc0 kc0Var) {
-        this.a = iq5Var;
-        this.b = iq5Var2;
-        this.c = iq5Var3;
-        this.d = str;
-        this.e = str2;
-        this.f = str3;
-        this.g = bitmapDrawable;
-        this.h = obj;
-        this.i = oc0VarArr;
-        this.j = kc0Var;
+    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
+    public ic0(lc0 lc0Var, Context context) {
+        super(context);
+        this.x = lc0Var;
+        tm tmVar = new tm(400L, ol.H);
+        this.b = tmVar;
+        this.e = new y45();
+        tmVar.a = this;
     }
 
-    public static ic0 a(TLRPC.Chat chat, TLRPC.ChatFull chatFull, oc0... oc0VarArr) {
-        iq5 iq5Var;
-        String str;
-        TLRPC.ChatPhoto chatPhoto;
-        iq5 m = iq5.m(dgc.t0, 0, chat);
-        iq5 m2 = iq5.m(dgc.t0, 1, chat);
-        String str2 = null;
-        String str3 = (m2 == null || !(m2.k instanceof TLRPC.TL_photoStrippedSize)) ? null : "b";
-        BitmapDrawable bitmapDrawable = (chat == null || (chatPhoto = chat.photo) == null) ? null : chatPhoto.strippedBitmap;
-        TLRPC.Photo photo = chatFull.chat_photo;
-        if (photo == null || photo.video_sizes.isEmpty()) {
-            iq5Var = null;
-            str = null;
+    /* JADX WARN: Code restructure failed: missing block: B:19:0x00b3, code lost:
+    
+        if (r14.n != (r14.d && r14.a == null)) goto L28;
+     */
+    @Override // android.view.View
+    /*
+        Code decompiled incorrectly, please refer to instructions dump.
+    */
+    public final void onDraw(Canvas canvas) {
+        Paint paint;
+        super.onDraw(canvas);
+        float f = this.c ? 1.0f : 0.0f;
+        tm tmVar = this.b;
+        tmVar.e(false, f);
+        float measuredWidth = getMeasuredWidth() / 2.0f;
+        float measuredHeight = getMeasuredHeight() / 2.0f;
+        gc0 gc0Var = this.a;
+        if (gc0Var != null) {
+            int i = gc0Var.c;
+            int i2 = gc0Var.d;
+            int i3 = gc0Var.e;
+            int i4 = gc0Var.f;
+            y45 y45Var = this.e;
+            y45Var.d(i, i2, i3, i4);
+            y45Var.b(0.0f, 0.0f, getMeasuredWidth(), getMeasuredHeight());
+            paint = y45Var.c;
         } else {
-            TLRPC.VideoSize y = ud4.y(1000, chatFull.chat_photo.video_sizes);
-            iq5Var = iq5.j(y, chatFull.chat_photo);
-            str = ud4.s(null, y);
+            if (this.s == null) {
+                Paint paint2 = new Paint(1);
+                this.s = paint2;
+                paint2.setColor(xtb.w0(null, xtb.zf, false));
+            }
+            paint = this.s;
         }
-        if (iq5Var != null && iq5Var.p == 2) {
-            str2 = "g";
-        }
-        return new ic0(m, m2, iq5Var, str3, str2, str, bitmapDrawable, chat, oc0VarArr, null);
-    }
-
-    public static ic0 b(TLRPC.User user, int i, oc0... oc0VarArr) {
-        TLRPC.UserProfilePhoto userProfilePhoto;
-        iq5 m = iq5.m(dgc.t0, 0, user);
-        iq5 m2 = iq5.m(dgc.t0, 1, user);
-        BitmapDrawable bitmapDrawable = null;
-        String str = (m2 == null || !(m2.k instanceof TLRPC.TL_photoStrippedSize)) ? null : "b";
-        if (user != null && (userProfilePhoto = user.photo) != null) {
-            bitmapDrawable = userProfilePhoto.strippedBitmap;
-        }
-        return new ic0(m, m2, null, str, null, null, bitmapDrawable, user, oc0VarArr, new pc0(i, or7.E0, user));
-    }
-
-    public static ic0 c(TLRPC.User user, TLRPC.UserFull userFull, oc0... oc0VarArr) {
-        iq5 iq5Var;
-        String str;
-        TLRPC.UserProfilePhoto userProfilePhoto;
-        TLRPC.Photo photo;
-        iq5 m = iq5.m(dgc.t0, 0, userFull.user);
-        String str2 = null;
-        if (m == null && (photo = userFull.profile_photo) != null) {
-            m = iq5.i(ud4.x(photo.sizes, 500, false, null, false), userFull.profile_photo);
-        }
-        iq5 iq5Var2 = m;
-        iq5 m2 = iq5.m(dgc.t0, 1, userFull.user);
-        String str3 = (m2 == null || !(m2.k instanceof TLRPC.TL_photoStrippedSize)) ? null : "b";
-        BitmapDrawable bitmapDrawable = (user == null || (userProfilePhoto = user.photo) == null) ? null : userProfilePhoto.strippedBitmap;
-        TLRPC.Photo photo2 = userFull.profile_photo;
-        if (photo2 == null || photo2.video_sizes.isEmpty()) {
-            iq5Var = null;
-            str = null;
+        if (tmVar.c == 0.0f) {
+            canvas.drawCircle(measuredWidth, measuredHeight, ol.M(15.0f), paint);
         } else {
-            TLRPC.VideoSize y = ud4.y(1000, userFull.profile_photo.video_sizes);
-            iq5 j = iq5.j(y, userFull.profile_photo);
-            str = ud4.s(null, y);
-            iq5Var = j;
+            paint.setStyle(Paint.Style.STROKE);
+            paint.setStrokeWidth(ol.M(2.0f));
+            canvas.drawCircle(measuredWidth, measuredHeight, ol.O(13.5f), paint);
+            paint.setStyle(Paint.Style.FILL);
+            canvas.drawCircle(measuredWidth, measuredHeight, jg4.A(1.0f, tmVar.c, ol.M(5.0f), ol.M(10.0f)), paint);
         }
-        if (iq5Var != null && iq5Var.p == 2) {
-            str2 = "g";
+        if (this.w) {
+            if (this.h != null) {
+            }
+            this.h = getContext().getResources().getDrawable(R.drawable.msg_mini_lock2).mutate();
+            boolean z = this.d && this.a == null;
+            this.n = z;
+            this.h.setColorFilter(new PorterDuffColorFilter(z ? xtb.w0(null, xtb.Bf, false) : -1, PorterDuff.Mode.SRC_IN));
+            this.h.setBounds((int) (measuredWidth - (r1.getIntrinsicWidth() / 2.0f)), (int) (measuredHeight - (this.h.getIntrinsicHeight() / 2.0f)), (int) ((this.h.getIntrinsicWidth() / 2.0f) + measuredWidth), (int) ((this.h.getIntrinsicHeight() / 2.0f) + measuredHeight));
+            float S1 = ol.S1(1.05f, 0.92f, tmVar.c);
+            canvas.save();
+            canvas.scale(S1, S1, measuredWidth, measuredHeight);
+            this.h.draw(canvas);
+            canvas.restore();
+            return;
         }
-        return new ic0(iq5Var2, m2, iq5Var, str3, str2, str, bitmapDrawable, userFull.user, oc0VarArr, null);
+        if (this.d) {
+            if (this.a == null) {
+                if (this.f == null) {
+                    Drawable drawable = getContext().getDrawable(R.drawable.msg_filled_plus);
+                    this.f = drawable;
+                    drawable.setColorFilter(new PorterDuffColorFilter(xtb.w0(null, xtb.Bf, false), PorterDuff.Mode.MULTIPLY));
+                }
+                this.f.setBounds((int) (measuredWidth - (r1.getIntrinsicWidth() / 2.0f)), (int) (measuredHeight - (this.f.getIntrinsicHeight() / 2.0f)), (int) ((this.f.getIntrinsicWidth() / 2.0f) + measuredWidth), (int) ((this.f.getIntrinsicHeight() / 2.0f) + measuredHeight));
+                this.f.draw(canvas);
+                return;
+            }
+            if (this.r == null) {
+                Paint paint3 = new Paint(1);
+                this.r = paint3;
+                paint3.setColor(-1);
+            }
+            this.r.setAlpha(Math.round(Utilities.i(tmVar.c, 1.0f, 0.0f) * 255.0f));
+            canvas.drawCircle(measuredWidth, measuredHeight, ol.M(1.5f), this.r);
+            canvas.drawCircle(measuredWidth - (ol.M(5.0f) * tmVar.c), measuredHeight, ol.M(1.5f), this.r);
+            canvas.drawCircle((ol.M(5.0f) * tmVar.c) + measuredWidth, measuredHeight, ol.M(1.5f), this.r);
+        }
+    }
+
+    @Override // android.view.View
+    public final void onMeasure(int i, int i2) {
+        super.onMeasure(View.MeasureSpec.makeMeasureSpec(this.x.Q, TLObject.FLAG_30), View.MeasureSpec.makeMeasureSpec(ol.M(48.0f), TLObject.FLAG_30));
     }
 }

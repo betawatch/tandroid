@@ -1,43 +1,21 @@
 // default package
 
-import android.util.Log;
-import j$.util.Objects;
-import java.util.regex.Pattern;
+import android.view.ViewGroup;
 
-/* compiled from: r8-map-id-f62e236920763c998eb624a0ee24bec0d616b5d14d253ce5ce80e1d3a8d76c43 */
+/* compiled from: r8-map-id-a1fbd2bd6d1f506293aad2a8b3024b9d8b92e90e827b38a0958e3a1a37fff2c9 */
 /* loaded from: classes.dex */
-public final class f3c {
-    public static final Pattern d = Pattern.compile("[a-zA-Z0-9-_.~%]{1,900}");
-    public final String a;
-    public final String b;
-    public final String c;
+public final class f3c extends ViewGroup.MarginLayoutParams {
+    public int a;
+    public byte b;
 
-    public f3c(String str, String str2) {
-        String str3;
-        if (str2 == null || !str2.startsWith("/topics/")) {
-            str3 = str2;
-        } else {
-            Log.w("FirebaseMessaging", "Format /topics/topic-name is deprecated. Only 'topic-name' should be used in " + str + ".");
-            str3 = str2.substring(8);
-        }
-        if (str3 == null || !d.matcher(str3).matches()) {
-            te6.i(rw6.o("Invalid topic name: ", str3, " does not match the allowed format [a-zA-Z0-9-_.~%]{1,900}."));
-            throw null;
-        }
-        this.a = str3;
-        this.b = str;
-        this.c = nf4.q(str, "!", str2);
+    public f3c(f3c f3cVar) {
+        super((ViewGroup.MarginLayoutParams) f3cVar);
+        this.a = 0;
+        this.a = f3cVar.a;
     }
 
-    public final boolean equals(Object obj) {
-        if (!(obj instanceof f3c)) {
-            return false;
-        }
-        f3c f3cVar = (f3c) obj;
-        return this.a.equals(f3cVar.a) && this.b.equals(f3cVar.b);
-    }
-
-    public final int hashCode() {
-        return Objects.hash(this.b, this.a);
+    public f3c(ViewGroup.LayoutParams layoutParams) {
+        super(layoutParams);
+        this.a = 0;
     }
 }

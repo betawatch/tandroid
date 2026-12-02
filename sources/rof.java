@@ -1,29 +1,9 @@
 // default package
 
-import android.content.Context;
-import java.lang.ref.WeakReference;
-import org.telegram.ui.LaunchActivity;
-
-/* compiled from: r8-map-id-f62e236920763c998eb624a0ee24bec0d616b5d14d253ce5ce80e1d3a8d76c43 */
+/* compiled from: r8-map-id-a1fbd2bd6d1f506293aad2a8b3024b9d8b92e90e827b38a0958e3a1a37fff2c9 */
 /* loaded from: classes.dex */
-public final class rof {
-    public static WeakReference b;
-    public final nc4 a;
+public abstract class rof {
+    protected int zza;
 
-    public rof(Context context) {
-        this.a = new nc4(context, m3e.a, vn.g, new mof((byte) 19));
-    }
-
-    public static synchronized rof a(LaunchActivity launchActivity) {
-        rof rofVar;
-        synchronized (rof.class) {
-            WeakReference weakReference = b;
-            rofVar = weakReference == null ? null : (rof) weakReference.get();
-            if (rofVar == null) {
-                rofVar = new rof(launchActivity.getApplicationContext());
-                b = new WeakReference(rofVar);
-            }
-        }
-        return rofVar;
-    }
+    public abstract int a(bsf bsfVar);
 }

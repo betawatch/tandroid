@@ -4,36 +4,36 @@ import j$.util.Objects;
 import java.util.Collections;
 import java.util.List;
 
-/* compiled from: r8-map-id-f62e236920763c998eb624a0ee24bec0d616b5d14d253ce5ce80e1d3a8d76c43 */
+/* compiled from: r8-map-id-a1fbd2bd6d1f506293aad2a8b3024b9d8b92e90e827b38a0958e3a1a37fff2c9 */
 /* loaded from: classes.dex */
 public final class ItemList {
-    private final List<sw5> mItems;
+    private final List<nx5> mItems;
     private final CarText mNoItemsMessage;
-    private final lw7 mOnItemVisibilityChangedDelegate;
-    private final pw7 mOnSelectedDelegate;
+    private final bx7 mOnItemVisibilityChangedDelegate;
+    private final fx7 mOnSelectedDelegate;
     private final int mSelectedIndex;
 
-    public ItemList(tw5 tw5Var) {
-        this.mSelectedIndex = tw5Var.b;
-        this.mItems = k2e.a(tw5Var.a);
-        this.mNoItemsMessage = tw5Var.e;
-        this.mOnSelectedDelegate = tw5Var.c;
-        this.mOnItemVisibilityChangedDelegate = tw5Var.d;
+    public ItemList(ox5 ox5Var) {
+        this.mSelectedIndex = ox5Var.b;
+        this.mItems = k3e.a(ox5Var.a);
+        this.mNoItemsMessage = ox5Var.e;
+        this.mOnSelectedDelegate = ox5Var.c;
+        this.mOnItemVisibilityChangedDelegate = ox5Var.d;
     }
 
-    public static gw7 getOnClickDelegate(sw5 sw5Var) {
-        if (sw5Var instanceof Row) {
-            return ((Row) sw5Var).getOnClickDelegate();
+    public static ww7 getOnClickDelegate(nx5 nx5Var) {
+        if (nx5Var instanceof Row) {
+            return ((Row) nx5Var).getOnClickDelegate();
         }
-        if (sw5Var instanceof GridItem) {
-            return ((GridItem) sw5Var).getOnClickDelegate();
+        if (nx5Var instanceof GridItem) {
+            return ((GridItem) nx5Var).getOnClickDelegate();
         }
         return null;
     }
 
-    public static Toggle getToggle(sw5 sw5Var) {
-        if (sw5Var instanceof Row) {
-            return ((Row) sw5Var).getToggle();
+    public static Toggle getToggle(nx5 nx5Var) {
+        if (nx5Var instanceof Row) {
+            return ((Row) nx5Var).getToggle();
         }
         return null;
     }
@@ -56,8 +56,8 @@ public final class ItemList {
         return false;
     }
 
-    public List<sw5> getItems() {
-        List<sw5> list = this.mItems;
+    public List<nx5> getItems() {
+        List<nx5> list = this.mItems;
         return list != null ? list : Collections.EMPTY_LIST;
     }
 
@@ -65,11 +65,11 @@ public final class ItemList {
         return this.mNoItemsMessage;
     }
 
-    public lw7 getOnItemVisibilityChangedDelegate() {
+    public bx7 getOnItemVisibilityChangedDelegate() {
         return this.mOnItemVisibilityChangedDelegate;
     }
 
-    public pw7 getOnSelectedDelegate() {
+    public fx7 getOnSelectedDelegate() {
         return this.mOnSelectedDelegate;
     }
 
@@ -81,16 +81,16 @@ public final class ItemList {
         return Objects.hash(Integer.valueOf(this.mSelectedIndex), this.mItems, Boolean.valueOf(this.mOnSelectedDelegate == null), Boolean.valueOf(this.mOnItemVisibilityChangedDelegate == null), this.mNoItemsMessage);
     }
 
-    public tw5 toBuilder() {
-        return new tw5(this);
+    public ox5 toBuilder() {
+        return new ox5(this);
     }
 
     public String toString() {
         StringBuilder sb = new StringBuilder("[ items: ");
-        List<sw5> list = this.mItems;
+        List<nx5> list = this.mItems;
         sb.append(list != null ? list.toString() : null);
         sb.append(", selected: ");
-        return nm9.k(sb, this.mSelectedIndex, "]");
+        return dn9.l(sb, this.mSelectedIndex, "]");
     }
 
     private ItemList() {

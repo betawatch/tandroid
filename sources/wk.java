@@ -1,35 +1,62 @@
 // default package
 
-import android.view.animation.Interpolator;
+import android.graphics.Bitmap;
+import android.view.PixelCopy;
+import java.util.concurrent.CountDownLatch;
 
-/* compiled from: r8-map-id-f62e236920763c998eb624a0ee24bec0d616b5d14d253ce5ce80e1d3a8d76c43 */
-/* loaded from: classes.dex */
-public final class wk implements Interpolator {
-    public final /* synthetic */ double a;
-    public final /* synthetic */ double b;
-    public final /* synthetic */ double c;
-    public final /* synthetic */ double d;
+/* compiled from: r8-map-id-a1fbd2bd6d1f506293aad2a8b3024b9d8b92e90e827b38a0958e3a1a37fff2c9 */
+/* loaded from: classes2.dex */
+public final /* synthetic */ class wk implements PixelCopy.OnPixelCopyFinishedListener {
+    public final /* synthetic */ byte a;
+    public final /* synthetic */ Object b;
+    public final /* synthetic */ Object c;
 
-    public wk(double d, double d2, double d3, double d4) {
-        this.a = d;
-        this.b = d2;
-        this.c = d3;
-        this.d = d4;
+    public /* synthetic */ wk(Object obj, Object obj2, byte b) {
+        this.a = b;
+        this.b = obj;
+        this.c = obj2;
     }
 
-    @Override // android.animation.TimeInterpolator
-    public final float getInterpolation(float f) {
-        double exp;
-        double d = this.a;
-        double d2 = this.d;
-        double d3 = this.b;
-        if (d < 1.0d) {
-            double exp2 = Math.exp((-f) * d * d3);
-            double d4 = this.c * f;
-            exp = ((Math.sin(d4) * d2) + (Math.cos(d4) * 1.0d)) * exp2;
-        } else {
-            exp = Math.exp((-f) * d3) * ((d2 * f) + 1.0d);
+    @Override // android.view.PixelCopy.OnPixelCopyFinishedListener
+    public final void onPixelCopyFinished(int i) {
+        switch (this.a) {
+            case 0:
+                boolean[] zArr = (boolean[]) this.b;
+                CountDownLatch countDownLatch = (CountDownLatch) this.c;
+                zArr[0] = i == 0;
+                countDownLatch.countDown();
+                break;
+            case 1:
+                os0 os0Var = (os0) this.b;
+                Bitmap bitmap = (Bitmap) this.c;
+                os0Var.getClass();
+                if (i == 0) {
+                    float f = 0.0f;
+                    for (int i2 = 0; i2 < 16; i2++) {
+                        for (int i3 = 0; i3 < 4; i3++) {
+                            f += ol.B(bitmap.getPixel(i2, i3));
+                        }
+                    }
+                    float f2 = f / 64.0f;
+                    bitmap.recycle();
+                    if (Math.abs(f2 - os0Var.r) >= 0.02f) {
+                        os0Var.r = f2;
+                        os0Var.checkSystemBarColors();
+                        break;
+                    }
+                }
+                break;
+            default:
+                jo6 jo6Var = (jo6) this.b;
+                Bitmap bitmap2 = (Bitmap) this.c;
+                jo6Var.h = false;
+                if (!jo6Var.i && i == 0) {
+                    jo6Var.f = jo6Var.e;
+                    jo6Var.e = bitmap2;
+                    jo6Var.a.run();
+                    break;
+                }
+                break;
         }
-        return (float) (1.0d - exp);
     }
 }

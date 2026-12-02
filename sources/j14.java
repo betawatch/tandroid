@@ -1,114 +1,70 @@
 // default package
 
-import android.content.Context;
-import android.widget.FrameLayout;
+import android.os.Bundle;
+import android.util.SparseIntArray;
 import java.util.ArrayList;
-import java.util.Collections;
-import org.telegram.messenger.beta.R;
-import org.telegram.tgnet.ConnectionsManager;
-import org.telegram.tgnet.TLRPC;
-import org.telegram.ui.ActionBar.e;
 
-/* compiled from: r8-map-id-f62e236920763c998eb624a0ee24bec0d616b5d14d253ce5ce80e1d3a8d76c43 */
+/* compiled from: r8-map-id-a1fbd2bd6d1f506293aad2a8b3024b9d8b92e90e827b38a0958e3a1a37fff2c9 */
 /* loaded from: classes2.dex */
-public final class j14 extends e24 {
-    public final /* synthetic */ e F0;
-    public final /* synthetic */ boolean G0;
-    public final /* synthetic */ w34 H0;
+public final /* synthetic */ class j14 implements Runnable {
+    public final /* synthetic */ byte a;
+    public final /* synthetic */ r44 b;
 
-    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
-    public j14(w34 w34Var, Context context, atb atbVar, e eVar, boolean z) {
-        super(w34Var, context, atbVar);
-        this.H0 = w34Var;
-        this.F0 = eVar;
-        this.G0 = z;
+    public /* synthetic */ j14(r44 r44Var, byte b) {
+        this.a = b;
+        this.b = r44Var;
     }
 
-    @Override // rz9
-    public final void j() {
-        k14 k14Var = this.H0.D0;
-        if (k14Var != null) {
-            k14Var.invalidate();
-        }
-    }
-
-    /* JADX WARN: Multi-variable type inference failed */
-    @Override // rz9
-    public final void o(int i, int i2) {
-        byte b;
-        w34 w34Var = this.H0;
-        lv3 lv3Var = w34Var.g2;
-        int i3 = w34Var.F1;
-        int i4 = i - i3;
-        int i5 = i2 - i3;
-        int i6 = w34Var.d1;
-        nv6 d0 = nv6.d0(i6);
-        ArrayList arrayList = w34Var.e1;
-        arrayList.add(i5, (TLRPC.TL_messages_stickerSet) arrayList.remove(i4));
-        byte b2 = 0;
-        Collections.sort(d0.t0(0), new vz0(this, (byte) 4));
-        ArrayList arrayList2 = w34Var.F2;
-        if (arrayList2 != null) {
-            arrayList2.clear();
-            w34Var.F2.addAll(arrayList);
-        }
-        w34Var.C();
-        gl.r(lv3Var);
-        gl.e3(lv3Var, 1500L);
-        nv6 d02 = nv6.d0(i6);
-        d02.Y[0] = nv6.s(d02.H[0]);
-        TLRPC.TL_messages_reorderStickerSets tL_messages_reorderStickerSets = new TLRPC.TL_messages_reorderStickerSets();
-        tL_messages_reorderStickerSets.masks = false;
-        tL_messages_reorderStickerSets.emojis = false;
-        int i7 = w34Var.f0;
-        while (true) {
-            b = 1;
-            if (i7 >= arrayList.size()) {
+    @Override // java.lang.Runnable
+    public final void run() {
+        byte b = this.a;
+        r44 r44Var = this.b;
+        switch (b) {
+            case 0:
+                r44Var.Y(false);
+                r44Var.B();
                 break;
-            } else {
-                i7 = ute.c(i7, 1, ((TLRPC.TL_messages_stickerSet) arrayList.get(i7)).set.id, tL_messages_reorderStickerSets.order);
-            }
-        }
-        ConnectionsManager.getInstance(i6).sendRequest(tL_messages_reorderStickerSets, new ag2(b2));
-        or7.f(i6).k(or7.x0, 0, Boolean.TRUE);
-        w34Var.Y(true);
-        if (wja.W) {
-            wja.N();
-            e eVar = this.F0;
-            if (eVar != null) {
-                p31.b0(eVar).L(R.raw.filter_reorder, ue6.M0(2131751294, null), ue6.M0(2131751293, null), ue6.N0("Settings"), new nw1(eVar, b)).j();
-                return;
-            }
-            FrameLayout frameLayout = w34Var.r;
-            if (frameLayout != null) {
-                new p31(frameLayout, w34Var.a2).I(R.raw.filter_reorder, ue6.M0(2131751294, null), ue6.M0(2131751293, null)).j();
-            }
-        }
-    }
-
-    @Override // rz9
-    public final void p() {
-        w34 w34Var = this.H0;
-        w34Var.Z();
-        k14 k14Var = w34Var.D0;
-        if (k14Var != null) {
-            k14Var.invalidate();
-        }
-        invalidate();
-        x24 x24Var = w34Var.u1;
-        if (x24Var != null) {
-            x24Var.t();
-        }
-    }
-
-    @Override // android.view.View
-    public final void setTranslationY(float f) {
-        if (getTranslationY() != f) {
-            super.setTranslationY(f);
-            if (this.G0) {
-                return;
-            }
-            this.H0.y0.invalidate();
+            case 1:
+                b34 b34Var = r44Var.S;
+                if (b34Var != null) {
+                    b34Var.F(true);
+                    break;
+                }
+                break;
+            case 2:
+                s34 s34Var = r44Var.u1;
+                if (s34Var != null) {
+                    s34Var.s(r44Var.S.h);
+                    break;
+                }
+                break;
+            case 3:
+                ArrayList<f34> emojipacks = r44Var.getEmojipacks();
+                for (int i = 0; i < emojipacks.size(); i++) {
+                    if (emojipacks.get(i).i) {
+                        SparseIntArray sparseIntArray = r44Var.S.s;
+                        char[] cArr = mz3.a;
+                        int i2 = sparseIntArray.get(i + 8);
+                        r44Var.Q.G0();
+                        r44Var.V(i2);
+                        r44Var.E(i2, ol.M(-9.0f));
+                        r44Var.j(0, null);
+                    }
+                }
+                break;
+            case 4:
+                s34 s34Var2 = r44Var.u1;
+                if (s34Var2 != null) {
+                    s34Var2.p();
+                    break;
+                }
+                break;
+            default:
+                r44Var.getClass();
+                Bundle bundle = new Bundle();
+                bundle.putLong("user_id", ygc.h(r44Var.d1).e());
+                r44Var.Z1.presentFragment(new q24(bundle));
+                break;
         }
     }
 }

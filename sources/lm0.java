@@ -1,83 +1,104 @@
 // default package
 
-import android.os.Bundle;
-import org.scilab.forge.jlatexmath.TeXSymbolParser;
-import org.telegram.SQLite.SQLitePreparedStatement;
-import org.telegram.ui.ActionBar.e;
-import org.telegram.ui.LaunchActivity;
-import org.telegram.ui.PrivacyControlActivity;
-
-/* compiled from: r8-map-id-f62e236920763c998eb624a0ee24bec0d616b5d14d253ce5ce80e1d3a8d76c43 */
+/* compiled from: r8-map-id-a1fbd2bd6d1f506293aad2a8b3024b9d8b92e90e827b38a0958e3a1a37fff2c9 */
 /* loaded from: classes2.dex */
-public final /* synthetic */ class lm0 implements Runnable {
-    public final /* synthetic */ byte a;
-    public final /* synthetic */ int b;
-    public final /* synthetic */ long c;
+public class lm0 implements yl0 {
+    public final stb a;
+    public km0 b;
+    public km0 c;
+    public km0 d;
+    public km0 e;
+    public float f;
+    public float h;
+    public float n;
+    public float r;
 
-    public /* synthetic */ lm0(int i, long j, byte b) {
-        this.a = b;
-        this.b = i;
-        this.c = j;
+    public lm0(stb stbVar) {
+        this.a = stbVar;
+        float O = ol.O(1.0f);
+        float O2 = ol.O(0.33333334f);
+        this.n = O;
+        this.r = O2;
+        float O3 = ol.O(1.0f);
+        float O4 = ol.O(0.6666667f);
+        this.f = O3;
+        this.h = O4;
     }
 
-    @Override // java.lang.Runnable
-    public final void run() {
-        byte b = this.a;
-        long j = this.c;
-        int i = this.b;
-        switch (b) {
-            case 0:
-                e S = LaunchActivity.S();
-                if (S != null) {
-                    S.presentFragment(ov1.fa(i, j));
-                    break;
-                }
-                break;
-            case 1:
-                oca.B(i).q0(mca.b("/privacy", this.c, null, null, null, false, null, null, null, true, 0, 0, null, false));
-                break;
-            case 2:
-                try {
-                    SQLitePreparedStatement executeFast = vi7.a0(i).b.executeFast("REPLACE INTO search_recent VALUES(?, ?)");
-                    executeFast.requery();
-                    executeFast.bindLong(1, j);
-                    executeFast.bindInteger(2, (int) (System.currentTimeMillis() / 1000));
-                    executeFast.step();
-                    executeFast.dispose();
-                    break;
-                } catch (Exception e) {
-                    zd4.g(e, true);
-                    return;
-                }
-            default:
-                e S2 = LaunchActivity.S();
-                if (S2 != null) {
-                    if (j < 0) {
-                        long j2 = -j;
-                        if (!ae2.V(fg7.s1(i).M0(Long.valueOf(j2)))) {
-                            Bundle bundle = new Bundle();
-                            bundle.putLong("chat_id", j2);
-                            bundle.putInt(TeXSymbolParser.TYPE_ATTR, 3);
-                            eh2 eh2Var = new eh2(bundle);
-                            eh2Var.B0(fg7.s1(i).N0(j2));
-                            S2.presentFragment(eh2Var);
-                            break;
-                        } else {
-                            S2.presentFragment(new zn8(j2));
-                            break;
-                        }
-                    } else {
-                        S2.presentFragment(new PrivacyControlActivity(10, false));
-                        break;
-                    }
-                }
-                break;
+    @Override // yl0
+    public final float B0() {
+        return -1.0f;
+    }
+
+    @Override // yl0
+    public final int Q1() {
+        return a(this.e);
+    }
+
+    @Override // yl0
+    public int V() {
+        return a(this.c);
+    }
+
+    public final int a(km0 km0Var) {
+        boolean z = false;
+        if (km0Var == null) {
+            return 0;
         }
+        stb stbVar = this.a;
+        if ((stbVar instanceof w73) || (stbVar == null ? xtb.I.o() : stbVar.b())) {
+            z = true;
+        }
+        return km0Var.l(stbVar, z);
     }
 
-    public /* synthetic */ lm0(long j, int i, byte b) {
-        this.a = b;
-        this.c = j;
-        this.b = i;
+    public float b() {
+        return this.r;
+    }
+
+    public float c() {
+        return this.n;
+    }
+
+    public final void d(int i, int i2) {
+        this.b = new jm0(i2, i, (byte) 0);
+    }
+
+    public final void e(int i, int i2) {
+        this.d = new jm0(i2, i, (byte) 0);
+    }
+
+    public final void f(int i, int i2) {
+        this.c = new jm0(i2, i, (byte) 0);
+    }
+
+    @Override // yl0
+    public int m0() {
+        return 0;
+    }
+
+    @Override // yl0
+    public float m1() {
+        return 0.0f;
+    }
+
+    @Override // yl0
+    public int p1() {
+        return 0;
+    }
+
+    @Override // yl0
+    public int v0() {
+        return a(this.d);
+    }
+
+    @Override // yl0
+    public final float x0() {
+        return -1.0f;
+    }
+
+    @Override // yl0
+    public int x1() {
+        return a(this.b);
     }
 }

@@ -1,40 +1,20 @@
 // default package
 
-import org.telegram.ui.Wallet.WalletEngine2;
+import android.content.Context;
 
-/* compiled from: r8-map-id-f62e236920763c998eb624a0ee24bec0d616b5d14d253ce5ce80e1d3a8d76c43 */
+/* compiled from: r8-map-id-a1fbd2bd6d1f506293aad2a8b3024b9d8b92e90e827b38a0958e3a1a37fff2c9 */
 /* loaded from: classes3.dex */
-public final /* synthetic */ class rxc implements Runnable {
-    public final /* synthetic */ byte a = 0;
-    public final /* synthetic */ WalletEngine2 b;
-    public final /* synthetic */ vhc c;
-    public final /* synthetic */ String d;
+public final class rxc extends yxc {
+    public final /* synthetic */ txc E;
 
-    public /* synthetic */ rxc(WalletEngine2 walletEngine2, vhc vhcVar, String str) {
-        this.b = walletEngine2;
-        this.c = vhcVar;
-        this.d = str;
+    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
+    public rxc(txc txcVar, Context context, pxc pxcVar) {
+        super(context, pxcVar, 2);
+        this.E = txcVar;
     }
 
-    @Override // java.lang.Runnable
-    public final void run() {
-        byte b = this.a;
-        String str = this.d;
-        vhc vhcVar = this.c;
-        WalletEngine2 walletEngine2 = this.b;
-        switch (b) {
-            case 0:
-                walletEngine2.lambda$getTransactionByHash$42(str, vhcVar);
-                break;
-            default:
-                walletEngine2.lambda$previewSignMessage$10(vhcVar, str);
-                break;
-        }
-    }
-
-    public /* synthetic */ rxc(WalletEngine2 walletEngine2, String str, vhc vhcVar) {
-        this.b = walletEngine2;
-        this.d = str;
-        this.c = vhcVar;
+    @Override // yxc
+    public final void a() {
+        this.E.s = true;
     }
 }

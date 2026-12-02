@@ -1,6 +1,41 @@
 // default package
 
-/* compiled from: r8-map-id-f62e236920763c998eb624a0ee24bec0d616b5d14d253ce5ce80e1d3a8d76c43 */
+/* compiled from: r8-map-id-a1fbd2bd6d1f506293aad2a8b3024b9d8b92e90e827b38a0958e3a1a37fff2c9 */
 /* loaded from: classes.dex */
-public interface h40 {
+public final /* synthetic */ class h40 implements Runnable {
+    public final /* synthetic */ byte a;
+    public final /* synthetic */ aj2 b;
+    public final /* synthetic */ ob3 c;
+
+    public /* synthetic */ h40(aj2 aj2Var, ob3 ob3Var, byte b) {
+        this.a = b;
+        this.b = aj2Var;
+        this.c = ob3Var;
+    }
+
+    @Override // java.lang.Runnable
+    public final void run() {
+        switch (this.a) {
+            case 0:
+                aj2 aj2Var = this.b;
+                ob3 ob3Var = this.c;
+                synchronized (ob3Var) {
+                }
+                l40 l40Var = (l40) aj2Var.c;
+                String str = hic.a;
+                dc3 dc3Var = ((o84) l40Var).a.s;
+                bk R = dc3Var.R((s37) dc3Var.d.e);
+                dc3Var.V(R, 1013, new zb3(R, ob3Var, (byte) 15));
+                break;
+            default:
+                aj2 aj2Var2 = this.b;
+                ob3 ob3Var2 = this.c;
+                l40 l40Var2 = (l40) aj2Var2.c;
+                String str2 = hic.a;
+                dc3 dc3Var2 = ((o84) l40Var2).a.s;
+                bk U = dc3Var2.U();
+                dc3Var2.V(U, 1007, new zb3(U, ob3Var2, (byte) 10));
+                break;
+        }
+    }
 }

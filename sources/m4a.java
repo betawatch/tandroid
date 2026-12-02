@@ -1,37 +1,38 @@
 // default package
 
-import java.util.ArrayList;
-import org.telegram.tgnet.ConnectionsManager;
-import org.telegram.tgnet.tl.TL_account;
+/* compiled from: r8-map-id-a1fbd2bd6d1f506293aad2a8b3024b9d8b92e90e827b38a0958e3a1a37fff2c9 */
+/* loaded from: classes.dex */
+public final class m4a {
+    public static final m4a c = new m4a(0, 0);
+    public final long a;
+    public final long b;
 
-/* compiled from: r8-map-id-f62e236920763c998eb624a0ee24bec0d616b5d14d253ce5ce80e1d3a8d76c43 */
-/* loaded from: classes2.dex */
-public final /* synthetic */ class m4a implements ed, xa9 {
-    public final /* synthetic */ i6a a;
-
-    public /* synthetic */ m4a(i6a i6aVar) {
-        this.a = i6aVar;
+    public m4a(long j, long j2) {
+        this.a = j;
+        this.b = j2;
     }
 
-    @Override // xa9
-    public final void e() {
-        this.a.l();
-    }
-
-    @Override // ed
-    public final void r(hd hdVar, int i) {
-        i6a i6aVar = this.a;
-        int i2 = i6aVar.W;
-        ConnectionsManager.getInstance(i2).sendRequest(new TL_account.clearRecentEmojiStatuses(), null);
-        nv6 d0 = nv6.d0(i2);
-        ArrayList[] arrayListArr = d0.F0;
-        ArrayList arrayList = arrayListArr[0];
-        if (arrayList != null) {
-            arrayList.clear();
+    public final boolean equals(Object obj) {
+        if (this == obj) {
+            return true;
         }
-        d0.E0[0] = 0;
-        d0.getMessagesStorage().a.c(new ms6(d0, (byte) 9));
-        ArrayList arrayList2 = arrayListArr[0];
-        i6aVar.B(false, true, true);
+        if (obj != null && m4a.class == obj.getClass()) {
+            m4a m4aVar = (m4a) obj;
+            if (this.a == m4aVar.a && this.b == m4aVar.b) {
+                return true;
+            }
+        }
+        return false;
+    }
+
+    public final int hashCode() {
+        return (((int) this.a) * 31) + ((int) this.b);
+    }
+
+    public final String toString() {
+        StringBuilder sb = new StringBuilder("[timeUs=");
+        sb.append(this.a);
+        sb.append(", position=");
+        return ny6.p(sb, this.b, "]");
     }
 }

@@ -1,15 +1,29 @@
 // default package
 
-import android.content.Context;
+import android.text.TextUtils;
+import j$.util.Objects;
 
-/* compiled from: r8-map-id-f62e236920763c998eb624a0ee24bec0d616b5d14d253ce5ce80e1d3a8d76c43 */
+/* compiled from: r8-map-id-a1fbd2bd6d1f506293aad2a8b3024b9d8b92e90e827b38a0958e3a1a37fff2c9 */
 /* loaded from: classes3.dex */
-public final class y8a extends v8a {
-    public final /* synthetic */ z8a d0;
+public final class y8a {
+    public boolean a = true;
+    public boolean b;
+    public String c;
 
-    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
-    public y8a(z8a z8aVar, ohb ohbVar, Context context, j8a j8aVar, lm9 lm9Var) {
-        super(ohbVar, context, j8aVar, lm9Var);
-        this.d0 = z8aVar;
+    public final boolean equals(Object obj) {
+        if (this != obj) {
+            if (obj != null && y8a.class == obj.getClass()) {
+                y8a y8aVar = (y8a) obj;
+                boolean z = (TextUtils.isEmpty(this.c) && TextUtils.isEmpty(y8aVar.c)) || Objects.equals(this.c, y8aVar.c);
+                if (this.a != y8aVar.a || this.b != y8aVar.b || !z) {
+                }
+            }
+            return false;
+        }
+        return true;
+    }
+
+    public final int hashCode() {
+        return Objects.hash(Boolean.valueOf(this.a), Boolean.valueOf(this.b), this.c);
     }
 }

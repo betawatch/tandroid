@@ -1,46 +1,34 @@
 // default package
 
-import java.io.BufferedInputStream;
-import java.io.IOException;
-import org.telegram.messenger.a;
-import org.telegram.tgnet.SerializedData;
-
-/* compiled from: r8-map-id-f62e236920763c998eb624a0ee24bec0d616b5d14d253ce5ce80e1d3a8d76c43 */
+/* compiled from: r8-map-id-a1fbd2bd6d1f506293aad2a8b3024b9d8b92e90e827b38a0958e3a1a37fff2c9 */
 /* loaded from: classes2.dex */
-public abstract class vg9 {
-    public static final long[] a;
+public final /* synthetic */ class vg9 implements Runnable {
+    public final /* synthetic */ byte a;
+    public final /* synthetic */ xg9 b;
 
-    static {
-        try {
-            BufferedInputStream bufferedInputStream = new BufferedInputStream(a.b.getResources().getAssets().open("lottie_meta.bin"));
-            try {
-                int available = bufferedInputStream.available();
-                if (available % 8 != 0) {
-                    throw new IllegalStateException("lottie_meta.bin has invalid size: " + available);
+    public /* synthetic */ vg9(xg9 xg9Var, byte b) {
+        this.a = b;
+        this.b = xg9Var;
+    }
+
+    @Override // java.lang.Runnable
+    public final void run() {
+        byte b = this.a;
+        xg9 xg9Var = this.b;
+        switch (b) {
+            case 0:
+                int i = xg9Var.a;
+                yg9 yg9Var = xg9Var.w;
+                if (i != 0) {
+                    yg9Var.onBackPressed();
+                    break;
+                } else {
+                    yg9Var.dismiss();
+                    break;
                 }
-                int i = available / 8;
-                long[] jArr = new long[i];
-                SerializedData serializedData = new SerializedData(bufferedInputStream);
-                for (int i2 = 0; i2 < i; i2++) {
-                    jArr[i2] = serializedData.readInt64(true);
-                }
-                bufferedInputStream.close();
-                a = jArr;
-            } catch (Throwable th) {
-                try {
-                    bufferedInputStream.close();
-                } catch (Throwable th2) {
-                    th.addSuppressed(th2);
-                }
-                throw th;
-            }
-        } catch (IOException e) {
-            nic.g("Unable to load lottie_meta.bin", e);
-        } catch (RuntimeException e2) {
-            if (r11.a) {
-                zd4.e("Unable to load lottie_meta.bin", e2);
-            }
-            throw e2;
+            default:
+                ol.F3(xg9Var.n.d);
+                break;
         }
     }
 }

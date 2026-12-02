@@ -1,71 +1,53 @@
 // default package
 
-import org.telegram.tgnet.RequestDelegate;
-import org.telegram.tgnet.TLObject;
-import org.telegram.tgnet.TLRPC;
+import org.telegram.tgnet.tl.TL_bots;
+import org.telegram.tgnet.tl.TL_payments;
 
-/* compiled from: r8-map-id-f62e236920763c998eb624a0ee24bec0d616b5d14d253ce5ce80e1d3a8d76c43 */
-/* loaded from: classes3.dex */
-public final /* synthetic */ class pb implements RequestDelegate {
+/* compiled from: r8-map-id-a1fbd2bd6d1f506293aad2a8b3024b9d8b92e90e827b38a0958e3a1a37fff2c9 */
+/* loaded from: classes2.dex */
+public final /* synthetic */ class pb implements Runnable {
     public final /* synthetic */ byte a;
-    public final /* synthetic */ bc b;
-    public final /* synthetic */ hd c;
+    public final /* synthetic */ cc b;
 
-    public /* synthetic */ pb(bc bcVar, hd hdVar, byte b) {
+    public /* synthetic */ pb(cc ccVar, byte b) {
         this.a = b;
-        this.b = bcVar;
-        this.c = hdVar;
+        this.b = ccVar;
     }
 
-    @Override // org.telegram.tgnet.RequestDelegate
-    public final void run(final TLObject tLObject, final TLRPC.TL_error tL_error) {
-        switch (this.a) {
+    @Override // java.lang.Runnable
+    public final void run() {
+        byte b = this.a;
+        byte b2 = 1;
+        cc ccVar = this.b;
+        switch (b) {
             case 0:
-                final bc bcVar = this.b;
-                bcVar.getClass();
-                final byte b = 1;
-                final hd hdVar = this.c;
-                gl.d3(new Runnable() { // from class: qb
-                    @Override // java.lang.Runnable
-                    public final void run() {
-                        byte b2 = b;
-                        TLRPC.TL_error tL_error2 = tL_error;
-                        TLObject tLObject2 = tLObject;
-                        hd hdVar2 = hdVar;
-                        bc bcVar2 = bcVar;
-                        switch (b2) {
-                            case 0:
-                                bcVar2.F0(hdVar2, tLObject2, tL_error2);
-                                break;
-                            default:
-                                bcVar2.I0(hdVar2, tLObject2, tL_error2);
-                                break;
-                        }
-                    }
-                });
+                k11.u(ccVar.getParentActivity(), pf6.M0((ccVar.Z || ccVar.b0.end_date != 0) ? 2131754299 : 2131754312, null));
+                break;
+            case 1:
+                ccVar.W.g(ccVar.b0.end_date != 0 ? p8a.f((r3 - ccVar.getConnectionsManager().getCurrentTime()) * 1000) : null, true);
+                if (ccVar.b0.end_date != 0 && ccVar.e0) {
+                    ol.e3(ccVar.Y, 1000L);
+                    break;
+                }
                 break;
             default:
-                final byte b2 = 0;
-                final bc bcVar2 = this.b;
-                final hd hdVar2 = this.c;
-                gl.d3(new Runnable() { // from class: qb
-                    @Override // java.lang.Runnable
-                    public final void run() {
-                        byte b22 = b2;
-                        TLRPC.TL_error tL_error2 = tL_error;
-                        TLObject tLObject2 = tLObject;
-                        hd hdVar22 = hdVar2;
-                        bc bcVar22 = bcVar2;
-                        switch (b22) {
-                            case 0:
-                                bcVar22.F0(hdVar22, tLObject2, tL_error2);
-                                break;
-                            default:
-                                bcVar22.I0(hdVar22, tLObject2, tL_error2);
-                                break;
-                        }
-                    }
-                });
+                TL_bots.updateStarRefProgram updatestarrefprogram = new TL_bots.updateStarRefProgram();
+                updatestarrefprogram.bot = ccVar.getMessagesController().o1(ccVar.S);
+                TL_payments.starRefProgram starrefprogram = ccVar.b0;
+                updatestarrefprogram.commission_permille = starrefprogram.commission_permille;
+                int i = starrefprogram.duration_months;
+                updatestarrefprogram.duration_months = i;
+                int i2 = updatestarrefprogram.flags;
+                if (i > 0) {
+                    updatestarrefprogram.flags = i2 | 1;
+                    starrefprogram.duration_months = i | 1;
+                } else {
+                    updatestarrefprogram.flags = i2 & (-2);
+                    starrefprogram.duration_months = i & (-2);
+                }
+                pd pdVar = new pd(3, null, ccVar.getParentActivity());
+                pdVar.q(150L);
+                ccVar.getConnectionsManager().sendRequest(updatestarrefprogram, new qb(ccVar, pdVar, b2));
                 break;
         }
     }

@@ -1,50 +1,11 @@
 // default package
 
-import android.content.Context;
-import android.view.MotionEvent;
+import java.util.HashSet;
 
-/* compiled from: r8-map-id-f62e236920763c998eb624a0ee24bec0d616b5d14d253ce5ce80e1d3a8d76c43 */
-/* loaded from: classes2.dex */
-public final class yac extends ub9 {
-    public final /* synthetic */ fbc f3;
-    public final /* synthetic */ ibc g3;
-
-    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
-    public yac(ibc ibcVar, Context context, fbc fbcVar) {
-        super(context, null);
-        this.g3 = ibcVar;
-        this.f3 = fbcVar;
-    }
-
-    @Override // ub9
-    public final boolean I0(float f) {
-        return f >= ((float) (gl.M(58.0f) + this.g3.F));
-    }
-
-    @Override // ub9, android.view.ViewGroup, android.view.View
-    public final boolean dispatchTouchEvent(MotionEvent motionEvent) {
-        this.g3.G = true;
-        return super.dispatchTouchEvent(motionEvent);
-    }
-
-    @Override // ub9, androidx.recyclerview.widget.RecyclerView, android.view.ViewGroup
-    public final boolean onInterceptTouchEvent(MotionEvent motionEvent) {
-        return super.onInterceptTouchEvent(motionEvent) || this.f3.d(this, motionEvent);
-    }
-
-    @Override // ub9, androidx.recyclerview.widget.RecyclerView, android.view.View
-    public final boolean onTouchEvent(MotionEvent motionEvent) {
-        if (this.g3.M != null) {
-            return false;
-        }
-        return super.onTouchEvent(motionEvent);
-    }
-
-    @Override // ub9, androidx.recyclerview.widget.RecyclerView, android.view.View, android.view.ViewParent
-    public final void requestLayout() {
-        if (this.g3.I) {
-            return;
-        }
-        super.requestLayout();
-    }
+/* compiled from: r8-map-id-a1fbd2bd6d1f506293aad2a8b3024b9d8b92e90e827b38a0958e3a1a37fff2c9 */
+/* loaded from: classes.dex */
+public final class yac {
+    public HashSet a;
+    public HashSet b;
+    public HashSet c;
 }

@@ -1,12 +1,28 @@
 // default package
 
-/* loaded from: classes.dex */
-public final class p4e {
-    public final gtd a;
-    public final q4e b;
+import android.os.IBinder;
+import android.os.IInterface;
+import android.os.Parcel;
 
-    public p4e(gtd gtdVar, String str, Object[] objArr) {
-        this.a = gtdVar;
-        this.b = new q4e(gtdVar.getClass(), str, objArr);
+/* compiled from: r8-map-id-a1fbd2bd6d1f506293aad2a8b3024b9d8b92e90e827b38a0958e3a1a37fff2c9 */
+/* loaded from: classes.dex */
+public final class p4e extends nad implements hhe {
+    public final myd Z(zv7 zv7Var, yxe yxeVar) {
+        myd mydVar;
+        Parcel R = R();
+        int i = fsd.a;
+        R.writeStrongBinder(zv7Var);
+        R.writeInt(1);
+        yxeVar.writeToParcel(R, 0);
+        Parcel T = T(R, 1);
+        IBinder readStrongBinder = T.readStrongBinder();
+        if (readStrongBinder == null) {
+            mydVar = null;
+        } else {
+            IInterface queryLocalInterface = readStrongBinder.queryLocalInterface("com.google.android.gms.vision.label.internal.client.INativeImageLabeler");
+            mydVar = queryLocalInterface instanceof myd ? (myd) queryLocalInterface : new myd(readStrongBinder, "com.google.android.gms.vision.label.internal.client.INativeImageLabeler", (byte) 7);
+        }
+        T.recycle();
+        return mydVar;
     }
 }

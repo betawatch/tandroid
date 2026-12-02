@@ -1,218 +1,169 @@
 // default package
 
-import android.content.ClipboardManager;
-import android.content.Context;
-import android.view.ActionMode;
-import android.view.Menu;
-import android.view.MenuItem;
-import org.telegram.messenger.a;
-import org.telegram.messenger.beta.R;
-import org.telegram.ui.o;
+import java.io.UnsupportedEncodingException;
+import java.nio.ByteBuffer;
+import java.util.ArrayList;
+import java.util.logging.Logger;
 
-/* compiled from: r8-map-id-f62e236920763c998eb624a0ee24bec0d616b5d14d253ce5ce80e1d3a8d76c43 */
-/* loaded from: classes2.dex */
-public final class cv3 implements ActionMode.Callback {
-    public final /* synthetic */ byte a;
-    public Object b;
-    public final /* synthetic */ Object c;
+/* compiled from: r8-map-id-a1fbd2bd6d1f506293aad2a8b3024b9d8b92e90e827b38a0958e3a1a37fff2c9 */
+/* loaded from: classes.dex */
+public final class cv3 extends qg0 {
+    public static final Logger p = Logger.getLogger(cv3.class.getName());
+    public int d;
+    public int e;
+    public int f;
+    public int g;
+    public int h;
+    public int i;
+    public String j;
+    public int k;
+    public int l;
+    public nb3 m;
+    public jx9 n;
+    public ArrayList o;
 
-    public cv3(srb srbVar) {
-        this.a = (byte) 1;
-        this.c = srbVar;
-        this.b = null;
-    }
-
-    public final void b(Menu menu) {
-        ue6.D0().y.getLanguage();
-        MenuItem findItem = menu.findItem(3);
-        if (findItem == null) {
-            return;
+    @Override // qg0
+    public final void b(ByteBuffer byteBuffer) {
+        this.d = vwe.f(byteBuffer);
+        int a = vwe.a(byteBuffer.get());
+        int i = a >>> 7;
+        this.e = i;
+        this.f = (a >>> 6) & 1;
+        this.g = (a >>> 5) & 1;
+        this.h = a & 31;
+        if (i == 1) {
+            this.k = vwe.f(byteBuffer);
         }
-        findItem.setVisible((((srb) this.c).k0 == null || ((String) this.b) == null || zi9.c0().contains((String) this.b)) ? false : true);
+        if (this.f == 1) {
+            int a2 = vwe.a(byteBuffer.get());
+            this.i = a2;
+            byte[] bArr = new byte[a2];
+            byteBuffer.get(bArr);
+            try {
+                this.j = new String(bArr, "UTF-8");
+            } catch (UnsupportedEncodingException e) {
+                throw new Error(e);
+            }
+        }
+        if (this.g == 1) {
+            this.l = vwe.f(byteBuffer);
+        }
+        int i2 = this.c + 4 + (this.e == 1 ? 2 : 0) + (this.f == 1 ? this.i + 1 : 0) + (this.g == 1 ? 2 : 0);
+        int position = byteBuffer.position();
+        int a3 = a();
+        int i3 = i2 + 2;
+        Logger logger = p;
+        if (a3 > i3) {
+            qg0 a4 = wv7.a(-1, byteBuffer);
+            logger.finer(a4 + " - ESDescriptor1 read: " + (byteBuffer.position() - position) + ", size: " + Integer.valueOf(a4.a()));
+            int a5 = a4.a();
+            byteBuffer.position(position + a5);
+            i2 += a5;
+            if (a4 instanceof nb3) {
+                this.m = (nb3) a4;
+            }
+        }
+        int position2 = byteBuffer.position();
+        if (a() > i2 + 2) {
+            qg0 a6 = wv7.a(-1, byteBuffer);
+            logger.finer(a6 + " - ESDescriptor2 read: " + (byteBuffer.position() - position2) + ", size: " + Integer.valueOf(a6.a()));
+            int a7 = a6.a();
+            byteBuffer.position(position2 + a7);
+            i2 += a7;
+            if (a6 instanceof jx9) {
+                this.n = (jx9) a6;
+            }
+        } else {
+            logger.warning("SLConfigDescriptor is missing!");
+        }
+        while (a() - i2 > 2) {
+            int position3 = byteBuffer.position();
+            qg0 a8 = wv7.a(-1, byteBuffer);
+            logger.finer(a8 + " - ESDescriptor3 read: " + (byteBuffer.position() - position3) + ", size: " + Integer.valueOf(a8.a()));
+            int a9 = a8.a();
+            byteBuffer.position(position3 + a9);
+            i2 += a9;
+            this.o.add(a8);
+        }
     }
 
-    @Override // android.view.ActionMode.Callback
-    public final boolean onActionItemClicked(ActionMode actionMode, MenuItem menuItem) {
-        CharSequence r;
-        byte b = this.a;
-        Object obj = this.c;
-        switch (b) {
-            case 0:
-                if (((fv3) obj).H(menuItem.getItemId())) {
-                    actionMode.finish();
-                    return true;
-                }
-                try {
-                    return ((ActionMode.Callback) this.b).onActionItemClicked(actionMode, menuItem);
-                } catch (Exception unused) {
-                    return true;
-                }
-            default:
-                srb srbVar = (srb) obj;
-                pbb pbbVar = srbVar.m0;
-                if (srbVar.w()) {
-                    int itemId = menuItem.getItemId();
-                    if (itemId == 16908321) {
-                        if (srbVar.w() && srbVar.a()) {
-                            if (!srbVar.B()) {
-                                CharSequence q = srbVar.q();
-                                if (q != null) {
-                                    gl.g(q);
-                                }
-                            }
-                            srbVar.t();
-                            srbVar.e(true);
-                            w5f w5fVar = srbVar.D;
-                            if (w5fVar != null) {
-                                w5fVar.b();
-                            }
+    public final int c() {
+        int i = this.e > 0 ? 7 : 5;
+        if (this.f > 0) {
+            i += this.i + 1;
+        }
+        if (this.g > 0) {
+            i += 2;
+        }
+        v40 v40Var = this.m.j;
+        int i2 = 0;
+        if (v40Var != null) {
+            if (v40Var.e != 2) {
+                rkc.e("can't serialize that yet");
+                return 0;
+            }
+            i2 = 4;
+        }
+        this.n.getClass();
+        return i2 + 15 + i + 3;
+    }
+
+    /* JADX WARN: Code restructure failed: missing block: B:43:0x0057, code lost:
+    
+        if (r2 == null) goto L34;
+     */
+    /*
+        Code decompiled incorrectly, please refer to instructions dump.
+    */
+    public final boolean equals(Object obj) {
+        if (this == obj) {
+            return true;
+        }
+        if (obj != null && cv3.class == obj.getClass()) {
+            cv3 cv3Var = (cv3) obj;
+            if (this.f == cv3Var.f && this.i == cv3Var.i && this.k == cv3Var.k && this.d == cv3Var.d && this.l == cv3Var.l && this.g == cv3Var.g && this.e == cv3Var.e && this.h == cv3Var.h) {
+                String str = this.j;
+                String str2 = cv3Var.j;
+                if (str == null ? str2 == null : str.equals(str2)) {
+                    nb3 nb3Var = this.m;
+                    nb3 nb3Var2 = cv3Var.m;
+                    if (nb3Var != null) {
+                        if (nb3Var != nb3Var2) {
+                            return false;
                         }
-                    } else if (itemId == 16908319) {
-                        if (!srbVar.I() && (r = srbVar.r(srbVar.W, false)) != null) {
-                            srbVar.u = 0;
-                            srbVar.v = r.length();
-                            srbVar.t();
-                            srbVar.v();
-                            gl.r(pbbVar);
-                            gl.d3(pbbVar);
-                        }
-                    } else if (itemId == 3) {
-                        if (srbVar.k0 != null) {
-                            String language = ue6.D0().y.getLanguage();
-                            vs vsVar = srbVar.k0;
-                            CharSequence q2 = srbVar.q();
-                            String str = (String) this.b;
-                            pbb pbbVar2 = new pbb(this, (byte) 23);
-                            o oVar = vsVar.a;
-                            w8c.L0(oVar.M, oVar.N, str, language, q2, null, pbbVar2);
-                        }
-                        srbVar.t();
-                    } else if (itemId == R.id.menu_quote) {
-                        if (srbVar.w()) {
-                            nrb nrbVar = srbVar.W;
-                            z77 messageObject = nrbVar instanceof yc2 ? ((yc2) nrbVar).getMessageObject() : null;
-                            if (messageObject != null && srbVar.q() != null) {
-                                srbVar.H(srbVar.u, srbVar.v, messageObject);
-                                srbVar.e(true);
-                            }
-                        }
-                        srbVar.t();
-                    } else if (itemId == 16908320) {
-                        srbVar.C();
-                        srbVar.t();
-                    } else if (itemId == 16908322) {
-                        srbVar.G();
-                        srbVar.t();
-                    } else {
-                        srbVar.e(false);
                     }
-                }
-                return true;
-        }
-    }
-
-    @Override // android.view.ActionMode.Callback
-    public final boolean onCreateActionMode(ActionMode actionMode, Menu menu) {
-        switch (this.a) {
-            case 0:
-                ((fv3) this.c).F();
-                return ((ActionMode.Callback) this.b).onCreateActionMode(actionMode, menu);
-            default:
-                menu.add(0, android.R.id.copy, 0, android.R.string.copy);
-                menu.add(0, R.id.menu_quote, 1, ue6.M0(2131746154, null));
-                menu.add(0, 3, 2, ue6.M0(2131743598, null));
-                menu.add(0, android.R.id.cut, 3, android.R.string.cut);
-                menu.add(0, android.R.id.paste, 4, android.R.string.paste);
-                menu.add(0, android.R.id.selectAll, 5, android.R.string.selectAll);
-                return true;
-        }
-    }
-
-    @Override // android.view.ActionMode.Callback
-    public final void onDestroyActionMode(ActionMode actionMode) {
-        switch (this.a) {
-            case 0:
-                ((fv3) this.c).E();
-                ((ActionMode.Callback) this.b).onDestroyActionMode(actionMode);
-                break;
-        }
-    }
-
-    @Override // android.view.ActionMode.Callback
-    public final boolean onPrepareActionMode(ActionMode actionMode, Menu menu) {
-        Context context;
-        ClipboardManager clipboardManager;
-        boolean z;
-        srb srbVar;
-        nrb nrbVar;
-        switch (this.a) {
-            case 0:
-                return ((ActionMode.Callback) this.b).onPrepareActionMode(actionMode, menu);
-            default:
-                MenuItem findItem = menu.findItem(R.id.menu_quote);
-                if (findItem != null) {
-                    findItem.setVisible(((srb) this.c).d());
-                }
-                MenuItem findItem2 = menu.findItem(android.R.id.copy);
-                if (findItem2 != null) {
-                    findItem2.setVisible(((srb) this.c).a());
-                }
-                MenuItem findItem3 = menu.findItem(android.R.id.selectAll);
-                if (findItem3 != null && (nrbVar = (srbVar = (srb) this.c).W) != null) {
-                    CharSequence r = srbVar.r(nrbVar, false);
-                    if (!((srb) this.c).a()) {
-                        findItem3.setVisible(false);
-                    } else if (((srb) this.c).i()) {
-                        findItem3.setVisible(true);
-                    } else {
-                        srb srbVar2 = (srb) this.c;
-                        if (srbVar2.Z || (srbVar2.u <= 0 && srbVar2.v >= r.length() - 1)) {
-                            findItem3.setVisible(false);
-                        } else {
-                            findItem3.setVisible(true);
+                    ArrayList arrayList = this.o;
+                    ArrayList arrayList2 = cv3Var.o;
+                    if (arrayList == null ? arrayList2 == null : arrayList.equals(arrayList2)) {
+                        jx9 jx9Var = this.n;
+                        jx9 jx9Var2 = cv3Var.n;
+                        if (jx9Var != null) {
+                            if (jx9Var.equals(jx9Var2)) {
+                                return true;
+                            }
+                        } else if (jx9Var2 == null) {
+                            return true;
                         }
                     }
                 }
-                MenuItem findItem4 = menu.findItem(android.R.id.cut);
-                if (findItem4 != null) {
-                    findItem4.setVisible(((srb) this.c) instanceof wm9);
-                }
-                MenuItem findItem5 = menu.findItem(android.R.id.paste);
-                if (findItem5 != null) {
-                    srb srbVar3 = (srb) this.c;
-                    if (srbVar3 instanceof wm9) {
-                        try {
-                            rrb rrbVar = srbVar3.C;
-                            context = rrbVar != null ? rrbVar.getContext() : a.b;
-                        } catch (Exception unused) {
-                        }
-                        if (context != null && (clipboardManager = (ClipboardManager) context.getSystemService("clipboard")) != null) {
-                            if (clipboardManager.hasPrimaryClip()) {
-                                z = true;
-                                findItem5.setVisible(z);
-                            }
-                        }
-                    }
-                    z = false;
-                    findItem5.setVisible(z);
-                }
-                srb srbVar4 = (srb) this.c;
-                if (srbVar4.k0 == null || srbVar4.q() == null) {
-                    this.b = null;
-                    b(menu);
-                } else {
-                    mxe.b(((srb) this.c).q().toString(), new erb(this, menu), new erb(this, menu), false);
-                }
-                return true;
+            }
         }
+        return false;
     }
 
-    public cv3(fv3 fv3Var, ActionMode.Callback callback) {
-        this.a = (byte) 0;
-        this.c = fv3Var;
-        this.b = callback;
+    public final int hashCode() {
+        int i = ((((((((((this.d * 31) + this.e) * 31) + this.f) * 31) + this.g) * 31) + this.h) * 31) + this.i) * 31;
+        String str = this.j;
+        int hashCode = (((((i + (str != null ? str.hashCode() : 0)) * 961) + this.k) * 31) + this.l) * 31;
+        nb3 nb3Var = this.m;
+        int hashCode2 = (hashCode + (nb3Var != null ? nb3Var.hashCode() : 0)) * 31;
+        jx9 jx9Var = this.n;
+        int i2 = (hashCode2 + (jx9Var != null ? jx9Var.d : 0)) * 31;
+        ArrayList arrayList = this.o;
+        return i2 + (arrayList != null ? arrayList.hashCode() : 0);
     }
 
-    private final void a(ActionMode actionMode) {
+    public final String toString() {
+        return "ESDescriptor{esId=" + this.d + ", streamDependenceFlag=" + this.e + ", URLFlag=" + this.f + ", oCRstreamFlag=" + this.g + ", streamPriority=" + this.h + ", URLLength=" + this.i + ", URLString='" + this.j + "', remoteODFlag=0, dependsOnEsId=" + this.k + ", oCREsId=" + this.l + ", decoderConfigDescriptor=" + this.m + ", slConfigDescriptor=" + this.n + '}';
     }
 }

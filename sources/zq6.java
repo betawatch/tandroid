@@ -1,15 +1,66 @@
 // default package
 
-import java.io.File;
+import android.os.Handler;
+import android.os.Message;
+import android.os.SystemClock;
+import android.view.Surface;
 
-/* compiled from: r8-map-id-f62e236920763c998eb624a0ee24bec0d616b5d14d253ce5ce80e1d3a8d76c43 */
+/* compiled from: r8-map-id-a1fbd2bd6d1f506293aad2a8b3024b9d8b92e90e827b38a0958e3a1a37fff2c9 */
 /* loaded from: classes.dex */
-public final class zq6 extends File {
-    @Override // java.io.File
-    public final boolean delete() {
-        if (r11.a) {
-            zd4.d("delete voice file (joined)");
+public final class zq6 implements Handler.Callback {
+    public final Handler a;
+    public final /* synthetic */ ar6 b;
+
+    public zq6(ar6 ar6Var, iq6 iq6Var) {
+        this.b = ar6Var;
+        Handler q = hic.q(this);
+        this.a = q;
+        iq6Var.m(this, q);
+    }
+
+    public final void a(long j) {
+        Surface surface;
+        ar6 ar6Var = this.b;
+        qib qibVar = ar6Var.c1;
+        if (this != ar6Var.Q1 || ar6Var.c0 == null) {
+            return;
         }
-        return super.delete();
+        if (j == Long.MAX_VALUE) {
+            ar6Var.M0 = true;
+            return;
+        }
+        try {
+            ar6Var.I0(j);
+            imc imcVar = ar6Var.L1;
+            if (!imcVar.equals(imc.d) && !imcVar.equals(ar6Var.M1)) {
+                ar6Var.M1 = imcVar;
+                qibVar.u(imcVar);
+            }
+            ar6Var.O0.e++;
+            wkc wkcVar = ar6Var.f1;
+            boolean z = wkcVar.e != 3;
+            wkcVar.e = 3;
+            wkcVar.k.getClass();
+            wkcVar.g = hic.T(SystemClock.elapsedRealtime());
+            if (z && (surface = ar6Var.v1) != null) {
+                qibVar.t(surface);
+                ar6Var.y1 = true;
+            }
+            ar6Var.n0(j);
+        } catch (f84 e) {
+            ar6Var.N0 = e;
+        }
+    }
+
+    @Override // android.os.Handler.Callback
+    public final boolean handleMessage(Message message) {
+        if (message.what != 0) {
+            return false;
+        }
+        int i = message.arg1;
+        int i2 = message.arg2;
+        String str = hic.a;
+        a(((i & 4294967295L) << 32) | (i2 & 4294967295L));
+        return true;
     }
 }

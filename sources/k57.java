@@ -1,68 +1,50 @@
 // default package
 
-import android.content.DialogInterface;
-import android.view.KeyEvent;
-import android.view.View;
-import android.view.Window;
+import java.util.ArrayList;
+import java.util.Comparator;
+import org.telegram.tgnet.TLObject;
+import org.telegram.tgnet.TLRPC;
 
-/* compiled from: r8-map-id-f62e236920763c998eb624a0ee24bec0d616b5d14d253ce5ce80e1d3a8d76c43 */
-/* loaded from: classes.dex */
-public final class k57 implements DialogInterface.OnKeyListener, DialogInterface.OnClickListener, DialogInterface.OnDismissListener, c67 {
-    public j57 a;
-    public id b;
-    public qa6 c;
+/* compiled from: r8-map-id-a1fbd2bd6d1f506293aad2a8b3024b9d8b92e90e827b38a0958e3a1a37fff2c9 */
+/* loaded from: classes2.dex */
+public final class k57 implements Comparator {
+    public final /* synthetic */ am6 a;
+    public final /* synthetic */ ArrayList b;
 
-    @Override // c67
-    public final boolean L(j57 j57Var) {
-        return false;
+    public k57(am6 am6Var, ArrayList arrayList) {
+        this.a = am6Var;
+        this.b = arrayList;
     }
 
-    @Override // c67
-    public final void f(j57 j57Var, boolean z) {
-        id idVar;
-        if ((z || j57Var == this.a) && (idVar = this.b) != null) {
-            idVar.dismiss();
+    @Override // java.util.Comparator
+    public final int compare(Object obj, Object obj2) {
+        TLObject tLObject = (TLObject) obj;
+        TLObject tLObject2 = (TLObject) obj2;
+        long j = tLObject instanceof TLRPC.User ? ((TLRPC.User) tLObject).id : -((TLRPC.Chat) tLObject).id;
+        long j2 = tLObject2 instanceof TLRPC.User ? ((TLRPC.User) tLObject2).id : -((TLRPC.Chat) tLObject2).id;
+        am6 am6Var = this.a;
+        if (am6Var.h(j) >= 0 && am6Var.h(j2) >= 0) {
+            return 0;
         }
-    }
-
-    @Override // android.content.DialogInterface.OnClickListener
-    public final void onClick(DialogInterface dialogInterface, int i) {
-        j57 j57Var = this.a;
-        qa6 qa6Var = this.c;
-        pa6 pa6Var = qa6Var.f;
-        if (pa6Var == null) {
-            pa6Var = new pa6(qa6Var);
-            qa6Var.f = pa6Var;
-        }
-        j57Var.q(pa6Var.getItem(i), null, 0);
-    }
-
-    @Override // android.content.DialogInterface.OnDismissListener
-    public final void onDismiss(DialogInterface dialogInterface) {
-        this.c.f(this.a, true);
-    }
-
-    @Override // android.content.DialogInterface.OnKeyListener
-    public final boolean onKey(DialogInterface dialogInterface, int i, KeyEvent keyEvent) {
-        Window window;
-        View decorView;
-        KeyEvent.DispatcherState keyDispatcherState;
-        View decorView2;
-        KeyEvent.DispatcherState keyDispatcherState2;
-        j57 j57Var = this.a;
-        if (i == 82 || i == 4) {
-            if (keyEvent.getAction() == 0 && keyEvent.getRepeatCount() == 0) {
-                Window window2 = this.b.getWindow();
-                if (window2 != null && (decorView2 = window2.getDecorView()) != null && (keyDispatcherState2 = decorView2.getKeyDispatcherState()) != null) {
-                    keyDispatcherState2.startTracking(keyEvent, this);
-                    return true;
+        if (am6Var.h(j) < 0) {
+            if (am6Var.h(j2) >= 0) {
+                return 1;
+            }
+            Long valueOf = Long.valueOf(j);
+            ArrayList arrayList = this.b;
+            int indexOf = arrayList.indexOf(valueOf);
+            int indexOf2 = arrayList.indexOf(Long.valueOf(j2));
+            if (indexOf == -1) {
+                return indexOf2 != -1 ? 1 : 0;
+            }
+            if (indexOf2 != -1) {
+                if (indexOf >= indexOf2) {
+                    return indexOf == indexOf2 ? 0 : 1;
                 }
-            } else if (keyEvent.getAction() == 1 && !keyEvent.isCanceled() && (window = this.b.getWindow()) != null && (decorView = window.getDecorView()) != null && (keyDispatcherState = decorView.getKeyDispatcherState()) != null && keyDispatcherState.isTracking(keyEvent)) {
-                j57Var.c(true);
-                dialogInterface.dismiss();
-                return true;
+            } else if (indexOf2 != -1) {
+                return 0;
             }
         }
-        return j57Var.performShortcut(i, keyEvent, 0);
+        return -1;
     }
 }

@@ -1,38 +1,15 @@
 // default package
 
-/* compiled from: r8-map-id-f62e236920763c998eb624a0ee24bec0d616b5d14d253ce5ce80e1d3a8d76c43 */
+import org.telegram.ui.LaunchActivity;
+
+/* compiled from: r8-map-id-a1fbd2bd6d1f506293aad2a8b3024b9d8b92e90e827b38a0958e3a1a37fff2c9 */
 /* loaded from: classes2.dex */
-public final /* synthetic */ class vb5 implements Runnable {
-    public final /* synthetic */ byte a;
-    public final /* synthetic */ wb5 b;
+public final class vb5 extends ht8 {
+    public final /* synthetic */ ed5 F;
 
-    public /* synthetic */ vb5(wb5 wb5Var, byte b) {
-        this.a = b;
-        this.b = wb5Var;
-    }
-
-    @Override // java.lang.Runnable
-    public final void run() {
-        byte b = this.a;
-        wb5 wb5Var = this.b;
-        switch (b) {
-            case 0:
-                sb sbVar = wb5Var.b;
-                if (sbVar != null) {
-                    sbVar.setVisibility(0);
-                }
-                gl.e3(new vb5(wb5Var, (byte) 2), 16L);
-                break;
-            case 1:
-                sb sbVar2 = wb5Var.b;
-                if (sbVar2 != null) {
-                    sbVar2.setVisibility(4);
-                    break;
-                }
-                break;
-            default:
-                wb5Var.b();
-                break;
-        }
+    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
+    public vb5(ed5 ed5Var, LaunchActivity launchActivity, boolean z) {
+        super(launchActivity, z);
+        this.F = ed5Var;
     }
 }

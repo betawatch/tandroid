@@ -1,150 +1,97 @@
 // default package
 
-import android.content.Context;
-import android.view.View;
-import android.widget.FrameLayout;
-import android.widget.LinearLayout;
-import java.util.ArrayList;
+import android.text.Editable;
+import android.text.TextUtils;
+import android.text.TextWatcher;
+import android.widget.TextView;
+import org.telegram.ui.Components.EditTextBoldCursor;
 
-/* compiled from: r8-map-id-f62e236920763c998eb624a0ee24bec0d616b5d14d253ce5ce80e1d3a8d76c43 */
+/* compiled from: r8-map-id-a1fbd2bd6d1f506293aad2a8b3024b9d8b92e90e827b38a0958e3a1a37fff2c9 */
 /* loaded from: classes2.dex */
-public final class l4b extends LinearLayout implements kr7 {
-    public final int a;
-    public final boc b;
-    public final k4b c;
-    public final FrameLayout d;
-    public final xpa e;
-    public final long f;
+public final class l4b implements TextWatcher {
+    public boolean a;
+    public int b = 2;
+    public final /* synthetic */ EditTextBoldCursor c;
+    public final /* synthetic */ iz7 d;
+    public final /* synthetic */ long e;
+    public final /* synthetic */ boolean f;
+    public final /* synthetic */ a61 h;
+    public final /* synthetic */ TextView n;
 
-    public l4b(Context context, int i, boolean z, long j, int i2, atb atbVar, xpa xpaVar) {
-        super(context);
-        this.e = xpaVar;
-        this.a = i;
-        this.f = j;
-        setOrientation(1);
-        boc bocVar = xpaVar == null ? new boc(context, null) : new zb9(context, atbVar, xpaVar);
-        this.b = bocVar;
-        k4b k4bVar = new k4b(context, i, z, j, i2, atbVar);
-        this.c = k4bVar;
-        k4bVar.g = xpaVar == null ? null : (zb9) bocVar;
-        bocVar.setAdapter(k4bVar);
-        View k = bocVar.k(xpaVar == null ? 3 : -2, true);
-        View view = new View(context);
-        cub.h(etb.d7, atbVar, view);
-        if (xpaVar == null) {
-            this.d = null;
-            addView(k, vxe.o(-1, 48));
-            addView(view, new LinearLayout.LayoutParams(vxe.z(-1.0f), vxe.z(1.0f / gl.p)));
-            setBackgroundColor(etb.v0(etb.h5, atbVar));
-        } else {
-            setClipChildren(false);
-            setClipToPadding(false);
-            FrameLayout frameLayout = new FrameLayout(context);
-            this.d = frameLayout;
-            frameLayout.setPadding(gl.M(4.0f), gl.M(4.0f), gl.M(4.0f), gl.M(4.0f));
-            frameLayout.addView(k, vxe.e(-1, 48, 48));
-        }
-        addView(bocVar, vxe.o(-1, -1));
+    public l4b(EditTextBoldCursor editTextBoldCursor, iz7 iz7Var, long j, boolean z, a61 a61Var, TextView textView) {
+        this.c = editTextBoldCursor;
+        this.d = iz7Var;
+        this.e = j;
+        this.f = z;
+        this.h = a61Var;
+        this.n = textView;
     }
 
-    public final void a(boolean z) {
-        boc bocVar = this.b;
-        xpa xpaVar = this.e;
-        k4b k4bVar = this.c;
-        if (xpaVar == null) {
-            k4bVar.i();
-            bocVar.l(z);
+    /* JADX WARN: Removed duplicated region for block: B:15:0x0086  */
+    /* JADX WARN: Removed duplicated region for block: B:21:0x00ac  */
+    /* JADX WARN: Removed duplicated region for block: B:24:0x00be  */
+    @Override // android.text.TextWatcher
+    /*
+        Code decompiled incorrectly, please refer to instructions dump.
+    */
+    public final void afterTextChanged(Editable editable) {
+        long j;
+        if (this.a) {
             return;
         }
-        ArrayList arrayList = k4bVar.i;
-        ArrayList arrayList2 = k4bVar.i;
-        int i = 0;
-        for (int i2 = 0; i2 < arrayList.size(); i2++) {
-            i |= 1 << ((hdc) arrayList.get(i2)).A;
-        }
-        View currentView = bocVar.getCurrentView();
-        int i3 = currentView instanceof j4b ? ((j4b) currentView).d : 0;
-        k4bVar.i();
-        int i4 = 0;
-        for (int i5 = 0; i5 < arrayList2.size(); i5++) {
-            i4 |= 1 << ((hdc) arrayList2.get(i5)).A;
-        }
-        if (i == i4) {
-            if (z) {
-                return;
-            }
-            bocVar.l(false);
-            return;
-        }
-        bocVar.onTouchEvent(null);
-        int i6 = 0;
-        while (true) {
-            if (i6 >= arrayList2.size()) {
-                i6 = 0;
-                break;
-            } else if (((hdc) arrayList2.get(i6)).A == i3) {
-                break;
-            } else {
-                i6++;
-            }
-        }
-        bocVar.setPosition(i6);
-        bocVar.J();
-        bocVar.l(false);
-        xpaVar.s();
-    }
-
-    @Override // kr7
-    public final void didReceivedNotification(int i, int i2, Object... objArr) {
-        int i3 = or7.A3;
-        long j = this.f;
-        if ((i == i3 && j == 0) || (i == or7.E3 && j != 0 && ((Long) objArr[0]).longValue() == j)) {
-            a(true);
-        }
-    }
-
-    public ub9 getCurrentListView() {
-        View currentView = this.b.getCurrentView();
-        if (currentView instanceof j4b) {
-            return ((j4b) currentView).a;
-        }
-        return null;
-    }
-
-    public FrameLayout getTabsContainer() {
-        return this.d;
-    }
-
-    public boc getViewPager() {
-        return this.b;
-    }
-
-    @Override // android.view.ViewGroup, android.view.View
-    public final void onAttachedToWindow() {
-        a(false);
-        or7.f(this.a).b(this, this.f == 0 ? or7.A3 : or7.E3);
-        super.onAttachedToWindow();
-    }
-
-    @Override // android.view.ViewGroup, android.view.View
-    public final void onDetachedFromWindow() {
-        or7.f(this.a).n(this, this.f == 0 ? or7.A3 : or7.E3);
-        super.onDetachedFromWindow();
-    }
-
-    public void setGlassEngine(j15 j15Var) {
-        if (j15Var != null) {
-            k4b k4bVar = this.c;
-            if (k4bVar.h != j15Var) {
-                k4bVar.h = j15Var;
-                boc bocVar = this.b;
-                j15Var.c(bocVar);
-                for (View view : bocVar.getViewPages()) {
-                    if (view instanceof j4b) {
-                        j15Var.b(((j4b) view).a);
-                    }
+        try {
+            j = TextUtils.isEmpty(editable) ? 0L : Long.parseLong(editable.toString());
+            try {
+                if (j > zg7.s1(ygc.t0).l4.A2.f()) {
+                    this.a = true;
+                    EditTextBoldCursor editTextBoldCursor = this.c;
+                    j = zg7.s1(ygc.t0).l4.A2.f();
+                    editTextBoldCursor.setText(Long.toString(j));
+                    EditTextBoldCursor editTextBoldCursor2 = this.c;
+                    editTextBoldCursor2.setSelection(editTextBoldCursor2.getText().length());
+                    iz7 iz7Var = this.d;
+                    int i = -this.b;
+                    this.b = i;
+                    ol.B3(i, iz7Var, null);
+                }
+            } catch (Exception unused) {
+                this.a = true;
+                EditTextBoldCursor editTextBoldCursor3 = this.c;
+                long j2 = this.e;
+                editTextBoldCursor3.setText(j2 <= 0 ? "" : Long.toString(j2));
+                EditTextBoldCursor editTextBoldCursor4 = this.c;
+                editTextBoldCursor4.setSelection(editTextBoldCursor4.getText().length());
+                this.a = false;
+                if (!this.f) {
+                }
+                this.d.c(this.c.isFocused(), !TextUtils.isEmpty(this.c.getText()));
+                TextView textView = this.n;
+                if (j != 0) {
                 }
             }
+        } catch (Exception unused2) {
+            j = 0;
         }
+        this.a = false;
+        if (!this.f) {
+            this.h.setEnabled(j > 0);
+        }
+        this.d.c(this.c.isFocused(), !TextUtils.isEmpty(this.c.getText()));
+        TextView textView2 = this.n;
+        if (j != 0) {
+            textView2.animate().alpha(0.0f).start();
+            this.n.setText("");
+            return;
+        }
+        textView2.animate().alpha(1.0f).start();
+        this.n.setText("≈" + aj0.h().e((long) ((j / 1000.0d) * zg7.s1(ygc.t0).l4.B3.i), "USD"));
+    }
+
+    @Override // android.text.TextWatcher
+    public final void beforeTextChanged(CharSequence charSequence, int i, int i2, int i3) {
+    }
+
+    @Override // android.text.TextWatcher
+    public final void onTextChanged(CharSequence charSequence, int i, int i2, int i3) {
     }
 }

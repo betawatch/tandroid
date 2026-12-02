@@ -1,27 +1,443 @@
 // default package
 
-import android.os.Parcel;
-import android.os.Parcelable;
-import java.util.List;
+import android.graphics.RectF;
+import android.text.style.CharacterStyle;
+import java.util.ArrayList;
+import org.telegram.tgnet.TLObject;
+import org.telegram.tgnet.TLRPC;
+import org.telegram.tgnet.tl.TL_iv;
+import org.telegram.tgnet.tl.TL_keyboard;
 
-/* compiled from: r8-map-id-f62e236920763c998eb624a0ee24bec0d616b5d14d253ce5ce80e1d3a8d76c43 */
-/* loaded from: classes.dex */
-public final class npb extends c4 {
-    public static final Parcelable.Creator<npb> CREATOR = new lbd((byte) 0);
-    public final int a;
-    public List b;
+/* compiled from: r8-map-id-a1fbd2bd6d1f506293aad2a8b3024b9d8b92e90e827b38a0958e3a1a37fff2c9 */
+/* loaded from: classes2.dex */
+public final class npb implements fd2 {
+    public final /* synthetic */ boolean a;
+    public final /* synthetic */ boolean b;
 
-    public npb(int i, List list) {
-        this.a = i;
-        this.b = list;
+    public npb(boolean z, boolean z2) {
+        this.a = z;
+        this.b = z2;
     }
 
-    @Override // android.os.Parcelable
-    public final void writeToParcel(Parcel parcel, int i) {
-        int r = y3f.r(parcel, 20293);
-        y3f.q(parcel, 1, 4);
-        parcel.writeInt(this.a);
-        y3f.p(parcel, 2, this.b);
-        y3f.s(parcel, r);
+    @Override // fd2
+    public final boolean A1(om omVar) {
+        return false;
+    }
+
+    @Override // fd2
+    public final boolean E(ld2 ld2Var, TLRPC.TodoItem todoItem) {
+        return false;
+    }
+
+    @Override // fd2
+    public final boolean G0(ld2 ld2Var, TLRPC.TodoItem todoItem, boolean z) {
+        return false;
+    }
+
+    @Override // fd2
+    public final ij8 J1() {
+        return null;
+    }
+
+    @Override // fd2
+    public final boolean K() {
+        return false;
+    }
+
+    @Override // fd2
+    public final boolean L1(long j) {
+        return this.a;
+    }
+
+    @Override // fd2
+    public final boolean M() {
+        return false;
+    }
+
+    @Override // fd2
+    public final String M0(ld2 ld2Var) {
+        return null;
+    }
+
+    @Override // fd2
+    public final int N() {
+        return 0;
+    }
+
+    @Override // fd2
+    public final int P(ld2 ld2Var) {
+        return 0;
+    }
+
+    @Override // fd2
+    public final boolean P0(ld2 ld2Var, TL_iv.PageBlock pageBlock) {
+        return false;
+    }
+
+    @Override // fd2
+    public final boolean R1(t87 t87Var) {
+        return true;
+    }
+
+    @Override // fd2
+    public final kw1 S() {
+        return null;
+    }
+
+    @Override // fd2
+    public final boolean V1(ld2 ld2Var, TLRPC.User user) {
+        return false;
+    }
+
+    @Override // fd2
+    public final boolean W1(ld2 ld2Var) {
+        return false;
+    }
+
+    @Override // fd2
+    public final boolean Z() {
+        return false;
+    }
+
+    @Override // fd2
+    public final CharacterStyle a0(ld2 ld2Var) {
+        return null;
+    }
+
+    @Override // fd2
+    public final boolean b() {
+        return false;
+    }
+
+    @Override // fd2
+    public final boolean c0() {
+        return false;
+    }
+
+    @Override // fd2
+    public final boolean g() {
+        return true;
+    }
+
+    @Override // fd2
+    public final boolean i1() {
+        return false;
+    }
+
+    @Override // fd2
+    public final boolean i2(int i) {
+        return false;
+    }
+
+    @Override // fd2
+    public final /* synthetic */ boolean j1(t87 t87Var) {
+        return cq1.a(t87Var);
+    }
+
+    @Override // fd2
+    public final boolean j2(ld2 ld2Var, t87 t87Var) {
+        return false;
+    }
+
+    @Override // fd2
+    public final boolean k0(ld2 ld2Var, boolean z) {
+        return false;
+    }
+
+    @Override // fd2
+    public final boolean k1(ld2 ld2Var, int i) {
+        return false;
+    }
+
+    @Override // fd2
+    public final asb l2() {
+        return null;
+    }
+
+    @Override // fd2
+    public final boolean o0(ld2 ld2Var, TLRPC.Chat chat) {
+        return false;
+    }
+
+    @Override // fd2
+    public final boolean s0(ld2 ld2Var, TLRPC.PollAnswer pollAnswer) {
+        return false;
+    }
+
+    @Override // fd2
+    public final String u(long j) {
+        return pf6.M0(this.a ? this.b ? 2131743916 : 2131743924 : 2131743918, null);
+    }
+
+    @Override // fd2
+    public final void u1(ld2 ld2Var, TLRPC.WebPage webPage, String str, boolean z) {
+        k11.u(ld2Var.getContext(), str);
+    }
+
+    @Override // fd2
+    public final boolean w0(ld2 ld2Var) {
+        return false;
+    }
+
+    @Override // fd2
+    public final boolean w1() {
+        return false;
+    }
+
+    @Override // fd2
+    public final boolean y0(long j) {
+        return this.a && this.b;
+    }
+
+    @Override // fd2
+    public final void A(ld2 ld2Var) {
+    }
+
+    @Override // fd2
+    public final void C0(ld2 ld2Var) {
+    }
+
+    @Override // fd2
+    public final void G(ld2 ld2Var) {
+    }
+
+    @Override // fd2
+    public final void G1(ld2 ld2Var) {
+    }
+
+    @Override // fd2
+    public final void I1(ld2 ld2Var) {
+    }
+
+    @Override // fd2
+    public final void J0(ld2 ld2Var) {
+    }
+
+    @Override // fd2
+    public final void N0(ld2 ld2Var) {
+    }
+
+    @Override // fd2
+    public final void N1(ld2 ld2Var) {
+    }
+
+    @Override // fd2
+    public final void O(ld2 ld2Var) {
+    }
+
+    @Override // fd2
+    public final void Q(ld2 ld2Var) {
+    }
+
+    @Override // fd2
+    public final void Q0() {
+    }
+
+    @Override // fd2
+    public final void T(t87 t87Var) {
+    }
+
+    @Override // fd2
+    public final void T0(ld2 ld2Var) {
+    }
+
+    @Override // fd2
+    public final void X0(ld2 ld2Var) {
+    }
+
+    @Override // fd2
+    public final void Y(int i) {
+    }
+
+    @Override // fd2
+    public final void Z0(ld2 ld2Var) {
+    }
+
+    @Override // fd2
+    public final void d() {
+    }
+
+    @Override // fd2
+    public final void d0(t87 t87Var) {
+    }
+
+    @Override // fd2
+    public final void d2() {
+    }
+
+    @Override // fd2
+    public final void e2(ld2 ld2Var) {
+    }
+
+    @Override // fd2
+    public final void g0(String str) {
+    }
+
+    @Override // fd2
+    public final void h() {
+    }
+
+    @Override // fd2
+    public final void h1(ld2 ld2Var) {
+    }
+
+    @Override // fd2
+    public final void j0(ld2 ld2Var) {
+    }
+
+    @Override // fd2
+    public final void k2() {
+    }
+
+    @Override // fd2
+    public final void l(ld2 ld2Var) {
+    }
+
+    @Override // fd2
+    public final void m2(ld2 ld2Var) {
+    }
+
+    @Override // fd2
+    public final void n1(q87 q87Var) {
+    }
+
+    @Override // fd2
+    public final void r() {
+    }
+
+    @Override // fd2
+    public final void r0() {
+    }
+
+    @Override // fd2
+    public final void v1(ld2 ld2Var) {
+    }
+
+    @Override // fd2
+    public final void z1() {
+    }
+
+    @Override // fd2
+    public final void A0(ld2 ld2Var, boolean z) {
+    }
+
+    @Override // fd2
+    public final void I0(ld2 ld2Var, TL_keyboard.KeyboardButtonProto keyboardButtonProto) {
+    }
+
+    @Override // fd2
+    public final void K1(String str, String str2) {
+    }
+
+    @Override // fd2
+    public final void M1(ld2 ld2Var, r88 r88Var) {
+    }
+
+    @Override // fd2
+    public final void U(ld2 ld2Var, TLRPC.MessageExtendedMedia messageExtendedMedia) {
+    }
+
+    @Override // fd2
+    public final void U1(ld2 ld2Var, TL_keyboard.KeyboardInlineButton keyboardInlineButton) {
+    }
+
+    @Override // fd2
+    public final void h0(ld2 ld2Var, int i) {
+    }
+
+    @Override // fd2
+    public final void l0(ld2 ld2Var, TL_keyboard.KeyboardButtonProto keyboardButtonProto) {
+    }
+
+    @Override // fd2
+    public final void l1(ld2 ld2Var, boolean z) {
+    }
+
+    @Override // fd2
+    public final void q1(ld2 ld2Var, int i) {
+    }
+
+    @Override // fd2
+    public final void u0(ld2 ld2Var, long j) {
+    }
+
+    @Override // fd2
+    public final void y1(ld2 ld2Var, fr0 fr0Var) {
+    }
+
+    @Override // fd2
+    public final void F(ld2 ld2Var, TLRPC.Document document, RectF rectF) {
+    }
+
+    @Override // fd2
+    public final void F1(ld2 ld2Var, TLObject tLObject, boolean z) {
+    }
+
+    @Override // fd2
+    public final void K0(ld2 ld2Var, float f, float f2) {
+    }
+
+    @Override // fd2
+    public final void L(ld2 ld2Var, CharacterStyle characterStyle, boolean z) {
+    }
+
+    @Override // fd2
+    public final void a2(ld2 ld2Var, float f, float f2) {
+    }
+
+    @Override // fd2
+    public final void f1(ld2 ld2Var, float f, float f2) {
+    }
+
+    @Override // fd2
+    public final void h2(ld2 ld2Var, boolean z, boolean z2) {
+    }
+
+    @Override // fd2
+    public final void n0(ld2 ld2Var, int i, int i2) {
+    }
+
+    @Override // fd2
+    public final void r1(ld2 ld2Var, boolean z, boolean z2) {
+    }
+
+    @Override // fd2
+    public final void v(ld2 ld2Var, float f, float f2) {
+    }
+
+    @Override // fd2
+    public final void W(ld2 ld2Var, TLRPC.User user, float f, float f2) {
+    }
+
+    @Override // fd2
+    public final void p(ld2 ld2Var, TLRPC.PollAnswer pollAnswer, TLRPC.MessageMedia messageMedia, int i) {
+    }
+
+    @Override // fd2
+    public final void q0(ld2 ld2Var, float f, float f2, boolean z) {
+    }
+
+    @Override // fd2
+    public final void z(ld2 ld2Var, TLRPC.User user, TLRPC.Document document, String str) {
+    }
+
+    @Override // fd2
+    public final void H(ld2 ld2Var, int i, float f, float f2, boolean z) {
+    }
+
+    @Override // fd2
+    public final void U0(ld2 ld2Var, TLRPC.ReactionCount reactionCount, boolean z, float f, float f2) {
+    }
+
+    @Override // fd2
+    public final void b1(ld2 ld2Var, ArrayList arrayList, int i, int i2, int i3) {
+    }
+
+    @Override // fd2
+    public final void T1(ld2 ld2Var, TLRPC.Chat chat, int i, float f, float f2, boolean z) {
+    }
+
+    @Override // fd2
+    public final void t1(t87 t87Var, String str, String str2, String str3, String str4, int i, int i2) {
     }
 }

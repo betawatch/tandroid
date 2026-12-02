@@ -1,59 +1,56 @@
 // default package
 
 import android.os.Bundle;
-import android.view.View;
-import java.util.ArrayList;
 import org.scilab.forge.jlatexmath.TeXSymbolParser;
-import org.telegram.tgnet.TLRPC;
+import org.telegram.ui.ActionBar.e;
 
-/* compiled from: r8-map-id-f62e236920763c998eb624a0ee24bec0d616b5d14d253ce5ce80e1d3a8d76c43 */
+/* compiled from: r8-map-id-a1fbd2bd6d1f506293aad2a8b3024b9d8b92e90e827b38a0958e3a1a37fff2c9 */
 /* loaded from: classes2.dex */
-public final /* synthetic */ class ei3 implements ib9 {
+public final /* synthetic */ class ei3 implements Runnable {
     public final /* synthetic */ byte a;
-    public final /* synthetic */ yk3 b;
+    public final /* synthetic */ gk3 b;
 
-    public /* synthetic */ ei3(yk3 yk3Var, byte b) {
+    public /* synthetic */ ei3(gk3 gk3Var, byte b) {
         this.a = b;
-        this.b = yk3Var;
+        this.b = gk3Var;
     }
 
-    @Override // ib9
-    public final void c(int i, View view) {
+    @Override // java.lang.Runnable
+    public final void run() {
+        int i;
+        int i2;
         byte b = this.a;
-        yk3 yk3Var = this.b;
+        gk3 gk3Var = this.b;
         switch (b) {
             case 0:
-                Object obj = yk3Var.D0.y0.G(i).H;
-                if (!(obj instanceof z77)) {
-                    if (obj instanceof sab) {
-                        sab sabVar = (sab) obj;
-                        Bundle j = rw6.j(3, TeXSymbolParser.TYPE_ATTR);
-                        j.putString("hashtag", sabVar.C);
-                        j.putInt("storiesCount", sabVar.J);
-                        yk3Var.presentFragment(new jp6(j, null));
-                        break;
-                    }
+                rl3 rl3Var = gk3Var.P0;
+                if (!rl3Var.M || !rl3Var.v3().H()) {
+                    rl3Var.R4(true, true);
+                    break;
                 } else {
-                    z77 z77Var = (z77) obj;
-                    Bundle bundle = new Bundle();
-                    long B0 = z77.B0(z77Var.k);
-                    TLRPC.Message message = z77Var.k;
-                    if (B0 >= 0) {
-                        bundle.putLong("user_id", z77.B0(message));
-                    } else {
-                        bundle.putLong("chat_id", -z77.B0(message));
-                    }
-                    bundle.putInt("message_id", z77Var.e1());
-                    ov1 ov1Var = new ov1(bundle);
-                    yk3.C3(ov1Var, z77Var);
-                    yk3Var.presentFragment(ov1Var);
+                    rl3Var.F0.h();
                     break;
                 }
                 break;
+            case 1:
+                gk3Var.P0.F0.j(0L);
+                break;
+            case 2:
+                Bundle bundle = new Bundle();
+                rl3 rl3Var2 = gk3Var.P0;
+                i = ((e) rl3Var2).currentAccount;
+                bundle.putLong("dialog_id", ygc.h(i).e());
+                bundle.putInt(TeXSymbolParser.TYPE_ATTR, 1);
+                bundle.putInt("start_from", 9);
+                rl3Var2.presentFragment(new dq6(bundle, null));
+                break;
             default:
-                yk3Var.c0.M0(true);
-                ArrayList arrayList = yk3Var.c0.f3;
-                yk3Var.B2(arrayList.isEmpty() ? sj4.k3[i] : (qj4) arrayList.get(i));
+                Bundle bundle2 = new Bundle();
+                rl3 rl3Var3 = gk3Var.P0;
+                i2 = ((e) rl3Var3).currentAccount;
+                bundle2.putLong("dialog_id", ygc.h(i2).e());
+                bundle2.putInt(TeXSymbolParser.TYPE_ATTR, 1);
+                rl3Var3.presentFragment(new dq6(bundle2, null));
                 break;
         }
     }

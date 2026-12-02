@@ -1,103 +1,71 @@
 // default package
 
-import android.net.Uri;
+import android.view.View;
 
-/* compiled from: r8-map-id-f62e236920763c998eb624a0ee24bec0d616b5d14d253ce5ce80e1d3a8d76c43 */
-/* loaded from: classes.dex */
-public final class gra extends exb {
-    public static final Object r = new Object();
-    public final long e;
-    public final long f;
-    public final long g = -9223372036854775807L;
-    public final long h;
-    public final long i;
-    public final long j;
-    public final long k;
-    public final boolean l;
-    public final boolean m;
-    public final boolean n;
-    public final rcf o;
-    public final iw6 p;
-    public final cw6 q;
+/* compiled from: r8-map-id-a1fbd2bd6d1f506293aad2a8b3024b9d8b92e90e827b38a0958e3a1a37fff2c9 */
+/* loaded from: classes2.dex */
+public final class gra implements xa6, ug3 {
+    public final View a;
+    public boolean b;
+    public float c = 1.0f;
+    public float d = 1.0f;
+    public float e = 1.0f;
 
-    static {
-        vv6 vv6Var = new vv6();
-        vv6Var.a = "SinglePeriodTimeline";
-        vv6Var.b = Uri.EMPTY;
-        vv6Var.a();
+    public gra(View view) {
+        this.a = view;
     }
 
-    public gra(long j, long j2, long j3, long j4, long j5, long j6, boolean z, boolean z2, boolean z3, rcf rcfVar, iw6 iw6Var, cw6 cw6Var) {
-        this.e = j;
-        this.f = j2;
-        this.h = j3;
-        this.i = j4;
-        this.j = j5;
-        this.k = j6;
-        this.l = z;
-        this.m = z2;
-        this.n = z3;
-        this.o = rcfVar;
-        iw6Var.getClass();
-        this.p = iw6Var;
-        this.q = cw6Var;
-    }
-
-    @Override // exb
-    public final int b(Object obj) {
-        return r != obj ? -1 : 0;
-    }
-
-    @Override // exb
-    public final bxb f(int i, bxb bxbVar, boolean z) {
-        y1f.j(i, 1);
-        Object obj = z ? r : null;
-        long j = -this.j;
-        da daVar = da.c;
-        bxbVar.h(null, obj, 0, this.h, j, false);
-        return bxbVar;
-    }
-
-    @Override // exb
-    public final int h() {
-        return 1;
-    }
-
-    @Override // exb
-    public final Object l(int i) {
-        y1f.j(i, 1);
-        return r;
-    }
-
-    /* JADX WARN: Code restructure failed: missing block: B:10:0x0027, code lost:
-    
-        if (r1 > r3) goto L12;
-     */
-    @Override // exb
-    /*
-        Code decompiled incorrectly, please refer to instructions dump.
-    */
-    public final dxb m(int i, dxb dxbVar, long j) {
-        long j2;
-        y1f.j(i, 1);
-        long j3 = this.k;
-        boolean z = this.m;
-        if (z && !this.n && j != 0) {
-            long j4 = this.i;
-            if (j4 != -9223372036854775807L) {
-                j3 += j;
-            }
-            j2 = -9223372036854775807L;
-            dxbVar.b(dxb.p, this.p, this.o, this.e, this.f, this.g, this.l, z, this.q, j2, this.i, 0, 0, this.j);
-            return dxbVar;
+    @Override // ug3
+    public final void a() {
+        View view = this.a;
+        if (hra.g(view)) {
+            return;
         }
-        j2 = j3;
-        dxbVar.b(dxb.p, this.p, this.o, this.e, this.f, this.g, this.l, z, this.q, j2, this.i, 0, 0, this.j);
-        return dxbVar;
+        if (view instanceof ira) {
+            ((ira) view).X();
+        } else {
+            view.setVisibility(8);
+        }
+        c(1.0f, 1.0f);
     }
 
-    @Override // exb
-    public final int o() {
-        return 1;
+    @Override // xa6
+    public final int b(boolean z) {
+        return 0;
+    }
+
+    public final void c(float f, float f2) {
+        float f3 = this.c;
+        if (f3 == f && this.d == f2) {
+            return;
+        }
+        View view = this.a;
+        if (f3 == 1.0f) {
+            this.e = view.getAlpha();
+        }
+        this.c = f;
+        this.d = f2;
+        view.setAlpha(this.e * f);
+        float min = Math.min(ol.S1(0.6f, 1.0f, f), f2);
+        view.setScaleX(min);
+        view.setScaleY(min);
+    }
+
+    public final boolean equals(Object obj) {
+        return (obj instanceof gra) && ((gra) obj).a == this.a;
+    }
+
+    @Override // xa6
+    public final int getHeight() {
+        return this.a.getMeasuredHeight();
+    }
+
+    @Override // xa6
+    public final int getWidth() {
+        return hra.e(this.a);
+    }
+
+    public final int hashCode() {
+        return this.a.hashCode();
     }
 }

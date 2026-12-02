@@ -1,66 +1,39 @@
 // default package
 
-import org.telegram.tgnet.TLRPC;
-
-/* compiled from: r8-map-id-f62e236920763c998eb624a0ee24bec0d616b5d14d253ce5ce80e1d3a8d76c43 */
+/* compiled from: r8-map-id-a1fbd2bd6d1f506293aad2a8b3024b9d8b92e90e827b38a0958e3a1a37fff2c9 */
 /* loaded from: classes2.dex */
-public final class kt1 extends lh8 {
-    public final /* synthetic */ z77 a;
-    public final /* synthetic */ rr6 b;
-    public final /* synthetic */ ov1 c;
+public final /* synthetic */ class kt1 implements Runnable {
+    public final /* synthetic */ byte a;
+    public final /* synthetic */ lt1 b;
 
-    public kt1(ov1 ov1Var, z77 z77Var, rr6 rr6Var) {
-        this.c = ov1Var;
-        this.a = z77Var;
-        this.b = rr6Var;
+    public /* synthetic */ kt1(lt1 lt1Var, byte b) {
+        this.a = b;
+        this.b = lt1Var;
     }
 
-    @Override // lh8, rh8
-    public final void L(int i, vjc vjcVar, boolean z, int i2, int i3, boolean z2) {
-        ov1 ov1Var = this.c;
-        if (ov1Var.H5 != this.a) {
-            return;
+    @Override // java.lang.Runnable
+    public final void run() {
+        byte b = this.a;
+        lt1 lt1Var = this.b;
+        switch (b) {
+            case 0:
+                ns1 ns1Var = lt1Var.I.a0;
+                if (ns1Var != null) {
+                    ns1Var.o1();
+                    break;
+                }
+                break;
+            default:
+                ns1 ns1Var2 = lt1Var.I.a0;
+                if (ns1Var2 != null) {
+                    ns1Var2.U0 = false;
+                    oz1 oz1Var = ns1Var2.V0;
+                    if (oz1Var != null) {
+                        oz1Var.s(false);
+                        break;
+                    }
+                }
+                break;
         }
-        rr6 rr6Var = this.b;
-        if (rr6Var.w || rr6Var.v || rr6Var.u || vjcVar != null) {
-            ov1Var.H(rr6Var, vjcVar, z, i2, z2, 0L);
-        } else {
-            ov1Var.a0.w0();
-        }
-    }
-
-    @Override // lh8, rh8
-    public final sh8 M(z77 z77Var, TLRPC.FileLocation fileLocation, int i, boolean z, boolean z2) {
-        return this.c.c7(this.a, null, i, z, true);
-    }
-
-    @Override // lh8, rh8
-    public final boolean P() {
-        ov1 ov1Var = this.c;
-        if (ov1Var.a0 == null || !ov1Var.X7()) {
-            return false;
-        }
-        ov1Var.a0.V();
-        return true;
-    }
-
-    @Override // lh8, rh8
-    public final z77 V() {
-        z77 z77Var = this.c.H5;
-        z77 z77Var2 = this.a;
-        if (z77Var == z77Var2) {
-            return z77Var2;
-        }
-        return null;
-    }
-
-    @Override // lh8, rh8
-    public final void f(CharSequence charSequence) {
-        this.c.a0.Q1(charSequence, false);
-    }
-
-    @Override // lh8, rh8
-    public final boolean h() {
-        return false;
     }
 }

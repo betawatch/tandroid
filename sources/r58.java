@@ -1,22 +1,28 @@
 // default package
 
-import org.telegram.ui.TwoStepVerificationActivity;
+import android.text.TextPaint;
+import android.text.style.ClickableSpan;
+import android.view.View;
 
-/* compiled from: r8-map-id-f62e236920763c998eb624a0ee24bec0d616b5d14d253ce5ce80e1d3a8d76c43 */
-/* loaded from: classes3.dex */
-public final class r58 extends TwoStepVerificationActivity {
-    public final /* synthetic */ k44 e0;
+/* compiled from: r8-map-id-a1fbd2bd6d1f506293aad2a8b3024b9d8b92e90e827b38a0958e3a1a37fff2c9 */
+/* loaded from: classes2.dex */
+public final class r58 extends ClickableSpan {
+    public final /* synthetic */ b68 a;
 
-    public r58(k44 k44Var) {
-        this.e0 = k44Var;
+    public r58(b68 b68Var) {
+        this.a = b68Var;
     }
 
-    @Override // org.telegram.ui.TwoStepVerificationActivity, org.telegram.ui.ActionBar.e
-    public final void onFragmentDestroy() {
-        k44 k44Var = this.e0;
-        if ((((lj4) k44Var.c) != null || ((v45) k44Var.d) != null) && !k44Var.b) {
-            k44Var.f();
-        }
-        super.onFragmentDestroy();
+    @Override // android.text.style.ClickableSpan
+    public final void onClick(View view) {
+        b68 b68Var = this.a;
+        k11.u(b68Var.getParentActivity(), b68Var.E.privacy_policy_url);
+    }
+
+    @Override // android.text.style.ClickableSpan, android.text.style.CharacterStyle
+    public final void updateDrawState(TextPaint textPaint) {
+        super.updateDrawState(textPaint);
+        textPaint.setUnderlineText(true);
+        textPaint.setTypeface(ol.o());
     }
 }

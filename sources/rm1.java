@@ -1,44 +1,47 @@
 // default package
 
-/* compiled from: r8-map-id-f62e236920763c998eb624a0ee24bec0d616b5d14d253ce5ce80e1d3a8d76c43 */
-/* loaded from: classes2.dex */
-public final /* synthetic */ class rm1 implements Runnable {
-    public final /* synthetic */ byte a;
-    public final /* synthetic */ gz9 b;
+import android.animation.ValueAnimator;
 
-    public /* synthetic */ rm1(gz9 gz9Var, byte b) {
+/* compiled from: r8-map-id-a1fbd2bd6d1f506293aad2a8b3024b9d8b92e90e827b38a0958e3a1a37fff2c9 */
+/* loaded from: classes2.dex */
+public final /* synthetic */ class rm1 implements ValueAnimator.AnimatorUpdateListener {
+    public final /* synthetic */ byte a;
+    public final /* synthetic */ bw1 b;
+
+    public /* synthetic */ rm1(bw1 bw1Var, byte b) {
         this.a = b;
-        this.b = gz9Var;
+        this.b = bw1Var;
     }
 
-    @Override // java.lang.Runnable
-    public final void run() {
+    @Override // android.animation.ValueAnimator.AnimatorUpdateListener
+    public final void onAnimationUpdate(ValueAnimator valueAnimator) {
         byte b = this.a;
-        gz9 gz9Var = this.b;
+        bw1 bw1Var = this.b;
         switch (b) {
             case 0:
-                if (!gz9Var.N) {
-                    gz9Var.N = true;
-                    gz9Var.a(new rm1(gz9Var, (byte) 2), false);
-                    gz9Var.s.invalidate();
-                    break;
-                }
+                bw1Var.x3 = ((Float) valueAnimator.getAnimatedValue()).floatValue();
+                bw1Var.Tc();
                 break;
             case 1:
-                gz9Var.dismiss();
+                bw1Var.db = ((Float) valueAnimator.getAnimatedValue()).floatValue();
+                bw1Var.N7();
                 break;
             case 2:
-                gz9Var.getClass();
-                gl.d3(new rm1(gz9Var, (byte) 4));
+                bw1Var.db = ((Float) valueAnimator.getAnimatedValue()).floatValue();
+                bw1Var.N7();
                 break;
             case 3:
-                gl.d3(new rm1(gz9Var, (byte) 5));
-                break;
-            case 4:
-                gz9Var.c();
+                bw1Var.x3 = ((Float) valueAnimator.getAnimatedValue()).floatValue();
+                bw1Var.Tc();
                 break;
             default:
-                gz9Var.b();
+                bw1Var.c9 = ((Float) valueAnimator.getAnimatedValue()).floatValue();
+                pu1 pu1Var = bw1Var.m1;
+                if (pu1Var != null) {
+                    pu1Var.invalidate();
+                    bw1Var.A0.invalidate();
+                    break;
+                }
                 break;
         }
     }

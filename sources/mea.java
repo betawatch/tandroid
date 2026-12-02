@@ -1,76 +1,22 @@
 // default package
 
-import java.util.Map;
+import android.view.View;
+import org.telegram.tgnet.TLRPC;
 
-/* compiled from: r8-map-id-f62e236920763c998eb624a0ee24bec0d616b5d14d253ce5ce80e1d3a8d76c43 */
-/* loaded from: classes.dex */
-public final class mea {
-    public static final lea Companion = new lea();
-    public static final j56[] d = {null, null, yxe.a(new jl8())};
-    public final qea a;
-    public final swb b;
-    public final Map c;
+/* compiled from: r8-map-id-a1fbd2bd6d1f506293aad2a8b3024b9d8b92e90e827b38a0958e3a1a37fff2c9 */
+/* loaded from: classes2.dex */
+public final class mea implements View.OnLongClickListener {
+    public final /* synthetic */ TLRPC.TL_authorization a;
+    public final /* synthetic */ sea b;
 
-    public /* synthetic */ mea(int i, qea qeaVar, swb swbVar, Map map) {
-        if (1 != (i & 1)) {
-            r1f.a(i, 1, kea.a.d());
-            throw null;
-        }
-        this.a = qeaVar;
-        if ((i & 2) == 0) {
-            this.b = null;
-        } else {
-            this.b = swbVar;
-        }
-        if ((i & 4) == 0) {
-            this.c = null;
-        } else {
-            this.c = map;
-        }
+    public mea(sea seaVar, TLRPC.TL_authorization tL_authorization) {
+        this.b = seaVar;
+        this.a = tL_authorization;
     }
 
-    public static mea a(mea meaVar, qea qeaVar, swb swbVar, Map map, int i) {
-        if ((i & 1) != 0) {
-            qeaVar = meaVar.a;
-        }
-        if ((i & 2) != 0) {
-            swbVar = meaVar.b;
-        }
-        if ((i & 4) != 0) {
-            map = meaVar.c;
-        }
-        meaVar.getClass();
-        qeaVar.getClass();
-        return new mea(qeaVar, swbVar, map);
-    }
-
-    public final boolean equals(Object obj) {
-        if (this == obj) {
-            return true;
-        }
-        if (!(obj instanceof mea)) {
-            return false;
-        }
-        mea meaVar = (mea) obj;
-        return uu5.a(this.a, meaVar.a) && uu5.a(this.b, meaVar.b) && uu5.a(this.c, meaVar.c);
-    }
-
-    public final int hashCode() {
-        int hashCode = this.a.hashCode() * 31;
-        swb swbVar = this.b;
-        int hashCode2 = (hashCode + (swbVar == null ? 0 : swbVar.hashCode())) * 31;
-        Map map = this.c;
-        return hashCode2 + (map != null ? map.hashCode() : 0);
-    }
-
-    public final String toString() {
-        return "SessionData(sessionDetails=" + this.a + ", backgroundTime=" + this.b + ", processDataMap=" + this.c + ')';
-    }
-
-    public mea(qea qeaVar, swb swbVar, Map map) {
-        qeaVar.getClass();
-        this.a = qeaVar;
-        this.b = swbVar;
-        this.c = map;
+    @Override // android.view.View.OnLongClickListener
+    public final boolean onLongClick(View view) {
+        this.b.y0(this.a.country);
+        return true;
     }
 }

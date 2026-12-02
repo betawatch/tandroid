@@ -1,31 +1,99 @@
 // default package
 
-import android.app.Activity;
-import org.telegram.ui.Components.NumberTextView;
+import android.content.Context;
+import android.view.MotionEvent;
+import android.view.View;
+import java.util.ArrayList;
+import java.util.Collections;
 
-/* compiled from: r8-map-id-f62e236920763c998eb624a0ee24bec0d616b5d14d253ce5ce80e1d3a8d76c43 */
+/* compiled from: r8-map-id-a1fbd2bd6d1f506293aad2a8b3024b9d8b92e90e827b38a0958e3a1a37fff2c9 */
 /* loaded from: classes2.dex */
-public final class nv1 extends era {
-    public boolean N0;
-    public final /* synthetic */ ov1 O0;
+public final class nv1 extends View {
+    public final ArrayList a;
+    public final ArrayList b;
+    public final /* synthetic */ bw1 c;
 
     /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
-    public nv1(ov1 ov1Var, Activity activity) {
-        super(activity);
-        this.O0 = ov1Var;
-        this.N0 = true;
+    public nv1(bw1 bw1Var, Context context) {
+        super(context);
+        this.c = bw1Var;
+        this.a = new ArrayList();
+        this.b = new ArrayList();
     }
 
-    @Override // era
-    public final void d(int i) {
-        super.d(i);
-        if (this.N0 && getVisibility() == 0) {
-            int M = gl.M(4.0f) + getTextWidth();
-            ov1 ov1Var = this.O0;
-            ov1Var.V2 = M;
-            NumberTextView numberTextView = ov1Var.U2;
-            if (numberTextView != null) {
-                numberTextView.setTranslationX(M);
+    public final void a() {
+        ArrayList arrayList = this.a;
+        arrayList.clear();
+        bw1 bw1Var = this.c;
+        arrayList.add(bw1Var.Z1);
+        arrayList.add(bw1Var.A0);
+        arrayList.add(bw1Var.Z);
+        arrayList.add(bw1Var.Z3);
+        arrayList.add(bw1Var.X1);
+        arrayList.add(bw1Var.m3);
+        arrayList.add(bw1Var.a0);
+        arrayList.add(bw1Var.y1);
+        arrayList.add(bw1Var.U);
+        arrayList.add(bw1Var.g2);
+        arrayList.removeAll(Collections.singleton(null));
+    }
+
+    @Override // android.view.View
+    public final boolean dispatchTouchEvent(MotionEvent motionEvent) {
+        return false;
+    }
+
+    @Override // android.view.View
+    public final void onAttachedToWindow() {
+        super.onAttachedToWindow();
+        bw1 bw1Var = this.c;
+        bw1Var.rd = true;
+        ArrayList arrayList = this.b;
+        int size = arrayList.size();
+        int i = 0;
+        while (i < size) {
+            Object obj = arrayList.get(i);
+            i++;
+            ((View) obj).setVisibility(0);
+        }
+        arrayList.clear();
+        bw1Var.rd = false;
+    }
+
+    @Override // android.view.View
+    public final void onDetachedFromWindow() {
+        super.onDetachedFromWindow();
+        a();
+        bw1 bw1Var = this.c;
+        bw1Var.rd = true;
+        ArrayList arrayList = this.a;
+        int size = arrayList.size();
+        int i = 0;
+        while (i < size) {
+            Object obj = arrayList.get(i);
+            i++;
+            View view = (View) obj;
+            if (view.getVisibility() == 0) {
+                view.setVisibility(8);
+                this.b.add(view);
+            }
+        }
+        bw1Var.rd = false;
+    }
+
+    @Override // android.view.View
+    public void setTranslationX(float f) {
+        super.setTranslationX(f);
+        a();
+        ArrayList arrayList = this.a;
+        int size = arrayList.size();
+        int i = 0;
+        while (i < size) {
+            Object obj = arrayList.get(i);
+            i++;
+            View view = (View) obj;
+            if (view != null) {
+                view.setTranslationX(f);
             }
         }
     }

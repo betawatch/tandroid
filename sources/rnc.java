@@ -1,21 +1,67 @@
 // default package
 
-import android.content.Context;
+import android.app.Application;
+import java.lang.reflect.InvocationTargetException;
 
-/* compiled from: r8-map-id-f62e236920763c998eb624a0ee24bec0d616b5d14d253ce5ce80e1d3a8d76c43 */
-/* loaded from: classes2.dex */
-public final class rnc extends aoc {
-    public final /* synthetic */ boc u0;
+/* compiled from: r8-map-id-a1fbd2bd6d1f506293aad2a8b3024b9d8b92e90e827b38a0958e3a1a37fff2c9 */
+/* loaded from: classes.dex */
+public final class rnc extends kj5 {
+    public static rnc H;
+    public static final gl2 I = new gl2(29);
+    public final Application G;
 
-    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
-    public rnc(boc bocVar, Context context, boolean z, int i, atb atbVar) {
-        super(i, atbVar, context, z);
-        this.u0 = bocVar;
+    public rnc(Application application) {
+        super((byte) 29);
+        this.G = application;
     }
 
-    @Override // aoc
-    public final void f(float f, int i, int i2) {
-        super.f(f, i, i2);
-        this.u0.z(f <= 0.5f ? i : i2, i < i2);
+    @Override // kj5, snc
+    public final pnc c(Class cls, b43 b43Var) {
+        b43Var.getClass();
+        if (this.G != null) {
+            return j(cls);
+        }
+        Application application = (Application) b43Var.b(I);
+        if (application != null) {
+            return k(cls, application);
+        }
+        if (!pl.class.isAssignableFrom(cls)) {
+            return oxe.a(cls);
+        }
+        of6.i("CreationExtras must have an application by `APPLICATION_KEY`");
+        return null;
+    }
+
+    @Override // kj5
+    public final pnc j(Class cls) {
+        Application application = this.G;
+        if (application != null) {
+            return k(cls, application);
+        }
+        rkc.e("AndroidViewModelFactory constructed with empty constructor works only with create(modelClass: Class<T>, extras: CreationExtras).");
+        return null;
+    }
+
+    public final pnc k(Class cls, Application application) {
+        if (!pl.class.isAssignableFrom(cls)) {
+            return oxe.a(cls);
+        }
+        try {
+            pnc pncVar = (pnc) cls.getConstructor(Application.class).newInstance(application);
+            pncVar.getClass();
+            return pncVar;
+        } catch (IllegalAccessException e) {
+            dx9.f("Cannot create an instance of ", cls, e);
+            return null;
+        } catch (InstantiationException e2) {
+            dx9.f("Cannot create an instance of ", cls, e2);
+            return null;
+        } catch (NoSuchMethodException e3) {
+            dx9.f("Cannot create an instance of ", cls, e3);
+            return null;
+        } catch (InvocationTargetException e4) {
+            dx9.f("Cannot create an instance of ", cls, e4);
+            return null;
+        }
     }
 }

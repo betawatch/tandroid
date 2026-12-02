@@ -1,52 +1,51 @@
 // default package
 
-import java.util.ArrayList;
-import org.telegram.tgnet.TLObject;
-import org.telegram.tgnet.TLRPC;
+import android.os.Looper;
+import java.util.Arrays;
+import java.util.Iterator;
+import java.util.ServiceConfigurationError;
 
-/* compiled from: r8-map-id-f62e236920763c998eb624a0ee24bec0d616b5d14d253ce5ce80e1d3a8d76c43 */
-/* loaded from: classes2.dex */
-public final class zm6 implements x86 {
-    public final /* synthetic */ in6 a;
+/* compiled from: r8-map-id-a1fbd2bd6d1f506293aad2a8b3024b9d8b92e90e827b38a0958e3a1a37fff2c9 */
+/* loaded from: classes.dex */
+public abstract class zm6 {
+    public static final fi5 a;
 
-    public zm6(in6 in6Var) {
-        this.a = in6Var;
-    }
-
-    @Override // x86
-    public final void a(TLRPC.TL_chatInviteExported tL_chatInviteExported) {
-        this.a.j0(tL_chatInviteExported);
-    }
-
-    @Override // x86
-    public final void b(TLRPC.TL_chatInviteExported tL_chatInviteExported, TLObject tLObject) {
-        in6 in6Var = this.a;
-        ArrayList arrayList = in6Var.j0;
-        if (tLObject instanceof TLRPC.TL_messages_exportedChatInvite) {
-            TLRPC.TL_chatInviteExported tL_chatInviteExported2 = (TLRPC.TL_chatInviteExported) ((TLRPC.TL_messages_exportedChatInvite) tLObject).invite;
-            in6Var.f0(tL_chatInviteExported2);
-            for (int i = 0; i < arrayList.size(); i++) {
-                if (((TLRPC.TL_chatInviteExported) arrayList.get(i)).link.equals(tL_chatInviteExported.link)) {
-                    if (!tL_chatInviteExported2.revoked) {
-                        arrayList.set(i, tL_chatInviteExported2);
-                        in6Var.o0(true);
-                        return;
-                    } else {
-                        an6 l0 = in6Var.l0();
-                        arrayList.remove(i);
-                        in6Var.k0.add(0, tL_chatInviteExported2);
-                        in6Var.n0(l0);
-                        return;
-                    }
-                }
-            }
+    static {
+        Object obj;
+        int i = ymb.a;
+        try {
+            System.getProperty("kotlinx.coroutines.fast.service.loader");
+        } catch (SecurityException unused) {
         }
-    }
-
-    @Override // x86
-    public final void c(TLObject tLObject) {
-        if (tLObject instanceof TLRPC.TL_chatInviteExported) {
-            gl.e3(new c96(this, tLObject, (byte) 27), 200L);
+        try {
+            byte b = 1;
+            Iterator it = Arrays.asList(new kk()).iterator();
+            it.getClass();
+            Iterator it2 = xda.a(new hv2(new yda(it, b))).iterator();
+            if (it2.hasNext()) {
+                Object next = it2.next();
+                if (it2.hasNext()) {
+                    ((kk) next).getClass();
+                    do {
+                        ((kk) it2.next()).getClass();
+                    } while (it2.hasNext());
+                }
+                obj = next;
+            } else {
+                obj = null;
+            }
+            if (((kk) obj) == null) {
+                knb.g("Module with the Main dispatcher is missing. Add dependency providing the Main dispatcher, e.g. 'kotlinx-coroutines-android' and ensure it has the same version as 'kotlinx-coroutines-core'");
+                return;
+            }
+            Looper mainLooper = Looper.getMainLooper();
+            if (mainLooper != null) {
+                a = new fi5(gi5.a(mainLooper), false);
+            } else {
+                knb.g("The main looper is not available");
+            }
+        } catch (Throwable th) {
+            throw new ServiceConfigurationError(th.getMessage(), th);
         }
     }
 }

@@ -1,49 +1,45 @@
 // default package
 
-import org.telegram.tgnet.TLObject;
+import java.util.Iterator;
+import java.util.List;
+import org.telegram.tgnet.ResultCallback;
 import org.telegram.tgnet.TLRPC;
 
-/* compiled from: r8-map-id-f62e236920763c998eb624a0ee24bec0d616b5d14d253ce5ce80e1d3a8d76c43 */
+/* compiled from: r8-map-id-a1fbd2bd6d1f506293aad2a8b3024b9d8b92e90e827b38a0958e3a1a37fff2c9 */
 /* loaded from: classes2.dex */
-public final class og2 implements qe2 {
-    public final /* synthetic */ TLObject a;
-    public final /* synthetic */ long b;
-    public final /* synthetic */ boolean c;
-    public final /* synthetic */ eh2 d;
+public final class og2 implements ResultCallback {
+    public final /* synthetic */ avb a;
+    public final /* synthetic */ fm1 b;
 
-    public og2(eh2 eh2Var, TLObject tLObject, long j, boolean z) {
-        this.d = eh2Var;
-        this.a = tLObject;
-        this.b = j;
-        this.c = z;
+    public og2(avb avbVar, fm1 fm1Var) {
+        this.a = avbVar;
+        this.b = fm1Var;
     }
 
-    @Override // qe2
-    public final void a(TLRPC.User user) {
-        this.d.w0(user);
-    }
-
-    @Override // qe2
-    public final void b(int i, TLRPC.TL_chatAdminRights tL_chatAdminRights, TLRPC.TL_chatBannedRights tL_chatBannedRights, String str) {
-        TLObject tLObject = this.a;
-        if (tLObject instanceof TLRPC.ChannelParticipant) {
-            TLRPC.ChannelParticipant channelParticipant = (TLRPC.ChannelParticipant) tLObject;
-            channelParticipant.admin_rights = tL_chatAdminRights;
-            channelParticipant.banned_rights = tL_chatBannedRights;
-            channelParticipant.rank = str;
-        }
-        eh2 eh2Var = this.d;
-        xg2 xg2Var = eh2Var.m1;
-        if (xg2Var != null) {
-            long j = this.b;
-            if (i == 1) {
-                xg2Var.b(j);
-            } else {
-                xg2Var.c(j, tLObject);
+    @Override // org.telegram.tgnet.ResultCallback
+    public final void onComplete(Object obj) {
+        fm1 fm1Var;
+        h14 h14Var;
+        Iterator it = ((List) obj).iterator();
+        do {
+            boolean hasNext = it.hasNext();
+            fm1Var = this.b;
+            if (!hasNext) {
+                fm1Var.onComplete(null);
+                return;
             }
-        }
-        if (this.c) {
-            eh2Var.removeSelfFromStack();
-        }
+            h14Var = (h14) it.next();
+        } while (!this.a.equals(h14Var.c));
+        h14Var.k();
+        fm1Var.onComplete(h14Var);
+    }
+
+    @Override // org.telegram.tgnet.ResultCallback
+    public final void onError(TLRPC.TL_error tL_error) {
+        this.b.onComplete(null);
+    }
+
+    @Override // org.telegram.tgnet.ResultCallback
+    public final void onError(Throwable th) {
     }
 }

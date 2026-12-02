@@ -1,18 +1,34 @@
 // default package
 
-/* compiled from: r8-map-id-f62e236920763c998eb624a0ee24bec0d616b5d14d253ce5ce80e1d3a8d76c43 */
-/* loaded from: classes2.dex */
-public final class sl9 {
-    public static final sl9 e = new sl9(-1, 0, 0, -1);
-    public final long a;
-    public final int b;
-    public final int c;
-    public final int d;
+import android.animation.ValueAnimator;
 
-    public sl9(int i, int i2, int i3, long j) {
-        this.a = j;
-        this.b = i;
-        this.c = i2;
-        this.d = i3;
+/* compiled from: r8-map-id-a1fbd2bd6d1f506293aad2a8b3024b9d8b92e90e827b38a0958e3a1a37fff2c9 */
+/* loaded from: classes3.dex */
+public final /* synthetic */ class sl9 implements ValueAnimator.AnimatorUpdateListener {
+    public final /* synthetic */ byte a;
+    public final /* synthetic */ hm9 b;
+
+    public /* synthetic */ sl9(hm9 hm9Var, byte b) {
+        this.a = b;
+        this.b = hm9Var;
+    }
+
+    @Override // android.animation.ValueAnimator.AnimatorUpdateListener
+    public final void onAnimationUpdate(ValueAnimator valueAnimator) {
+        byte b = this.a;
+        hm9 hm9Var = this.b;
+        switch (b) {
+            case 0:
+                hm9Var.J = ((Float) valueAnimator.getAnimatedValue()).floatValue();
+                hm9Var.A0();
+                hm9Var.Q.setTranslationX(ol.V1(hm9Var.J, hm9Var.H[0] - hm9Var.I[0], 0));
+                hm9Var.Q.setTranslationY(ol.V1(hm9Var.J, hm9Var.H[1] - hm9Var.I[1], 0));
+                hm9Var.P.invalidate();
+                break;
+            default:
+                hm9Var.R0 = ((Float) valueAnimator.getAnimatedValue()).floatValue();
+                hm9Var.c0();
+                break;
+        }
     }
 }

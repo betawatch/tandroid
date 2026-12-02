@@ -1,0 +1,36 @@
+// default package
+
+import android.hardware.Sensor;
+import android.hardware.SensorEvent;
+import android.hardware.SensorEventListener;
+
+/* compiled from: r8-map-id-a1fbd2bd6d1f506293aad2a8b3024b9d8b92e90e827b38a0958e3a1a37fff2c9 */
+/* loaded from: classes2.dex */
+public final class l59 implements SensorEventListener {
+    public final /* synthetic */ q59 a;
+
+    public l59(q59 q59Var) {
+        this.a = q59Var;
+    }
+
+    @Override // android.hardware.SensorEventListener
+    public final void onSensorChanged(SensorEvent sensorEvent) {
+        float[] fArr = sensorEvent.values;
+        float f = fArr[0];
+        q59 q59Var = this.a;
+        q59Var.I6 = f;
+        float f2 = fArr[1];
+        q59Var.J6 = f2;
+        float f3 = fArr[2];
+        if (q59Var.M6) {
+            return;
+        }
+        q59Var.K6 = f;
+        q59Var.L6 = f2;
+        q59Var.M6 = true;
+    }
+
+    @Override // android.hardware.SensorEventListener
+    public final void onAccuracyChanged(Sensor sensor, int i) {
+    }
+}

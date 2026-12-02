@@ -1,39 +1,194 @@
 // default package
 
-import android.graphics.drawable.Animatable;
+import android.os.SystemClock;
+import android.view.View;
+import android.view.animation.Interpolator;
 
-/* compiled from: r8-map-id-f62e236920763c998eb624a0ee24bec0d616b5d14d253ce5ce80e1d3a8d76c43 */
-/* loaded from: classes.dex */
-public final class tm extends lwd {
-    public final /* synthetic */ byte a;
-    public final Animatable b;
+/* compiled from: r8-map-id-a1fbd2bd6d1f506293aad2a8b3024b9d8b92e90e827b38a0958e3a1a37fff2c9 */
+/* loaded from: classes2.dex */
+public final class tm {
+    public View a;
+    public final Runnable b;
+    public float c;
+    public float d;
+    public boolean e;
+    public short f;
+    public long g;
+    public Interpolator h;
+    public boolean i;
+    public long j;
+    public float k;
 
-    public /* synthetic */ tm(Animatable animatable, byte b) {
-        this.a = b;
-        this.b = animatable;
+    /* JADX WARN: Type inference failed for: r4v1, types: [int, short] */
+    public tm(float f, View view, long j, long j2, Interpolator interpolator) {
+        this.f = (short) 0;
+        this.g = 200L;
+        j63 j63Var = j63.f;
+        this.a = view;
+        this.d = f;
+        this.c = f;
+        this.f = (int) j;
+        this.g = j2;
+        this.h = interpolator;
+        this.e = false;
     }
 
-    @Override // lwd
-    public final void c() {
-        switch (this.a) {
-            case 0:
-                this.b.start();
-                break;
-            default:
-                ((ln) this.b).start();
-                break;
-        }
+    public final void a(boolean z) {
+        e(true, z ? 1.0f : 0.0f);
     }
 
-    @Override // lwd
-    public final void d() {
-        switch (this.a) {
-            case 0:
-                this.b.stop();
-                break;
-            default:
-                ((ln) this.b).stop();
-                break;
+    public final float b() {
+        if (this.i) {
+            return zze.a(((SystemClock.elapsedRealtime() - this.j) - this.f) / this.g, 0.0f, 1.0f);
         }
+        return 0.0f;
+    }
+
+    public final float c() {
+        if (this.i) {
+            long elapsedRealtime = SystemClock.elapsedRealtime();
+            float a = zze.a(((elapsedRealtime - this.j) - this.f) / this.g, 0.0f, 1.0f);
+            if (elapsedRealtime - this.j >= this.f) {
+                Interpolator interpolator = this.h;
+                float f = this.k;
+                float f2 = this.d;
+                if (interpolator == null) {
+                    this.c = ol.S1(f, f2, a);
+                } else {
+                    this.c = ol.S1(f, f2, interpolator.getInterpolation(a));
+                }
+            }
+            if (a >= 1.0f) {
+                this.i = false;
+            } else {
+                View view = this.a;
+                if (view != null) {
+                    view.invalidate();
+                }
+                Runnable runnable = this.b;
+                if (runnable != null) {
+                    runnable.run();
+                }
+            }
+        }
+        return this.c;
+    }
+
+    public final float d(boolean z) {
+        return e(false, z ? 1.0f : 0.0f);
+    }
+
+    public final float e(boolean z, float f) {
+        if (z || this.g <= 0 || this.e) {
+            this.d = f;
+            this.c = f;
+            this.i = false;
+            this.e = false;
+        } else if (Math.abs(this.d - f) > 1.0E-4f) {
+            this.i = true;
+            this.d = f;
+            this.k = this.c;
+            this.j = SystemClock.elapsedRealtime();
+        }
+        return c();
+    }
+
+    public final float f(boolean z, boolean z2) {
+        return e(z2, z ? 1.0f : 0.0f);
+    }
+
+    /* JADX WARN: Type inference failed for: r3v1, types: [int, short] */
+    public tm(long j, long j2, j63 j63Var) {
+        this.f = (short) 0;
+        this.g = 200L;
+        j63 j63Var2 = j63.f;
+        this.a = null;
+        this.f = (int) j;
+        this.g = j2;
+        this.h = j63Var;
+        this.e = true;
+    }
+
+    public tm(View view) {
+        this.f = (short) 0;
+        this.g = 200L;
+        this.h = j63.f;
+        this.a = view;
+        this.e = true;
+    }
+
+    public tm(long j, View view, Interpolator interpolator) {
+        this.f = (short) 0;
+        this.g = 200L;
+        j63 j63Var = j63.f;
+        this.a = view;
+        this.g = j;
+        this.h = interpolator;
+        this.e = true;
+    }
+
+    /* JADX WARN: Type inference failed for: r3v1, types: [int, short] */
+    public tm(View view, long j, long j2, Interpolator interpolator) {
+        this.f = (short) 0;
+        this.g = 200L;
+        j63 j63Var = j63.f;
+        this.a = view;
+        this.f = (int) j;
+        this.g = j2;
+        this.h = interpolator;
+        this.e = true;
+    }
+
+    public tm(Runnable runnable) {
+        this.f = (short) 0;
+        this.g = 200L;
+        this.h = j63.f;
+        this.b = runnable;
+        this.e = true;
+    }
+
+    public tm(Runnable runnable, long j, j63 j63Var) {
+        this.f = (short) 0;
+        this.g = 200L;
+        j63 j63Var2 = j63.f;
+        this.b = runnable;
+        this.g = j;
+        this.h = j63Var;
+        this.e = true;
+    }
+
+    public tm(Runnable runnable, long j, j63 j63Var, int i) {
+        this.f = (short) 0;
+        this.g = 200L;
+        j63 j63Var2 = j63.f;
+        this.b = runnable;
+        this.f = (short) 0;
+        this.g = j;
+        this.h = j63Var;
+        this.e = true;
+    }
+
+    public tm(long j, Interpolator interpolator) {
+        this.f = (short) 0;
+        this.g = 200L;
+        j63 j63Var = j63.f;
+        this.a = null;
+        this.g = j;
+        this.h = interpolator;
+        this.e = true;
+    }
+
+    /* JADX WARN: Type inference failed for: r4v1, types: [int, short] */
+    public tm(float f, Runnable runnable, long j, long j2, j63 j63Var) {
+        this.f = (short) 0;
+        this.g = 200L;
+        j63 j63Var2 = j63.f;
+        this.b = runnable;
+        this.d = f;
+        this.c = f;
+        this.f = (int) j;
+        this.g = j2;
+        this.h = j63Var;
+        this.e = false;
     }
 }

@@ -1,34 +1,22 @@
 // default package
 
-import android.view.animation.Interpolator;
+/* compiled from: r8-map-id-a1fbd2bd6d1f506293aad2a8b3024b9d8b92e90e827b38a0958e3a1a37fff2c9 */
+/* loaded from: classes.dex */
+public final class ng3 {
+    public final oqb a;
+    public final char b;
+    public final boolean c;
+    public final boolean d;
+    public ng3 e;
+    public ng3 f;
+    public int g = 1;
+    public int h = 1;
 
-/* compiled from: r8-map-id-f62e236920763c998eb624a0ee24bec0d616b5d14d253ce5ce80e1d3a8d76c43 */
-/* loaded from: classes2.dex */
-public final class ng3 implements Interpolator {
-    public final /* synthetic */ byte a;
-
-    public /* synthetic */ ng3(byte b) {
-        this.a = b;
-    }
-
-    @Override // android.animation.TimeInterpolator
-    public final float getInterpolation(float f) {
-        switch (this.a) {
-            case 0:
-                if (f < 0.33f) {
-                    return (f / 0.33f) * 0.1f;
-                }
-                float f2 = f - 0.33f;
-                return f2 < 0.33f ? nm9.x(f2, 0.34f, 0.15f, 0.1f) : (((f2 - 0.34f) / 0.33f) * 0.05f) - 0.05f;
-            case 1:
-                return f * f * f * f * f;
-            case 2:
-            case 3:
-            default:
-                float f3 = f - 1.0f;
-                return (f3 * f3 * f3 * f3 * f3) + 1.0f;
-            case 4:
-                return (float) Math.pow(f, 2.0d);
-        }
+    public ng3(oqb oqbVar, char c, boolean z, boolean z2, ng3 ng3Var) {
+        this.a = oqbVar;
+        this.b = c;
+        this.c = z;
+        this.d = z2;
+        this.e = ng3Var;
     }
 }

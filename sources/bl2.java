@@ -1,90 +1,84 @@
 // default package
 
-import android.content.Context;
-import android.view.KeyEvent;
+/* compiled from: r8-map-id-a1fbd2bd6d1f506293aad2a8b3024b9d8b92e90e827b38a0958e3a1a37fff2c9 */
+/* loaded from: classes.dex */
+public final class bl2 extends qr4 {
+    public final long f;
+    public final long g;
+    public final long h;
+    public final boolean i;
 
-/* compiled from: r8-map-id-f62e236920763c998eb624a0ee24bec0d616b5d14d253ce5ce80e1d3a8d76c43 */
-/* loaded from: classes2.dex */
-public final class bl2 extends rl2 {
-    public final /* synthetic */ int i2;
-    public final /* synthetic */ int j2;
-    public final /* synthetic */ dl2 k2;
-
-    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
-    public bl2(dl2 dl2Var, Context context, int i, int i2) {
-        super(context);
-        this.k2 = dl2Var;
-        this.i2 = i;
-        this.j2 = i2;
-        this.Q1 = 1.0f;
-        this.R1 = new uua(this, rl2.e2);
-        this.S1 = new uua(this, rl2.f2);
-        this.T1 = new uua(this, rl2.g2);
-        this.U1 = new uua(this, rl2.h2);
-        this.V1 = true;
-        this.W1 = 1.0f;
-        this.X1 = 1.0f;
-        this.d2 = false;
-        setBackground(null);
-        cub.X(this, etb.G6, null);
-        setMovementMethod(null);
-        addTextChangedListener(new b7(this, (byte) 14));
-    }
-
-    @Override // android.view.View
-    public final boolean dispatchKeyEvent(KeyEvent keyEvent) {
-        if (keyEvent.getKeyCode() != 4) {
-            int keyCode = keyEvent.getKeyCode();
-            dl2 dl2Var = this.k2;
-            int length = dl2Var.f.length;
-            int i = this.i2;
-            if (i < length) {
-                if (keyEvent.getAction() != 1) {
-                    return isFocused();
-                }
-                if (keyCode == 67) {
-                    int length2 = dl2Var.f[i].length();
-                    rl2[] rl2VarArr = dl2Var.f;
-                    if (length2 == 1) {
-                        rl2VarArr[i].E();
-                        dl2Var.f[i].setText("");
-                        return true;
-                    }
-                    if (rl2VarArr[i].length() == 0 && i > 0) {
-                        int i2 = i - 1;
-                        rl2 rl2Var = dl2Var.f[i2];
-                        rl2Var.setSelection(rl2Var.length());
-                        for (int i3 = 0; i3 < i; i3++) {
-                            rl2[] rl2VarArr2 = dl2Var.f;
-                            if (i3 == i2) {
-                                rl2VarArr2[i2].requestFocus();
-                            } else {
-                                rl2VarArr2[i3].clearFocus();
-                            }
-                        }
-                        dl2Var.f[i2].E();
-                        dl2Var.f[i2].setText("");
-                        return true;
-                    }
-                }
-                if (keyCode >= 7 && keyCode <= 16) {
-                    String num = Integer.toString(keyCode - 7);
-                    if (dl2Var.f[i].getText() != null && num.equals(dl2Var.f[i].getText().toString())) {
-                        if (i >= this.j2 - 1) {
-                            dl2Var.a();
-                            return true;
-                        }
-                        dl2Var.f[i + 1].requestFocus();
-                        return true;
-                    }
-                    if (dl2Var.f[i].length() > 0) {
-                        dl2Var.f[i].E();
-                    }
-                    dl2Var.f[i].setText(num);
-                }
-                return true;
+    public bl2(xxb xxbVar, long j, long j2, boolean z) {
+        super(xxbVar);
+        if (j2 != Long.MIN_VALUE && j2 < j) {
+            throw new cl2(j, 2, j2);
+        }
+        boolean z2 = false;
+        if (xxbVar.h() != 1) {
+            throw new cl2(0);
+        }
+        wxb m = xxbVar.m(0, new wxb(), 0L);
+        long max = Math.max(0L, j);
+        if (!z && !m.j && max != 0 && !m.g) {
+            throw new cl2(1);
+        }
+        long max2 = j2 == Long.MIN_VALUE ? m.l : Math.max(0L, j2);
+        long j3 = m.l;
+        if (j3 != -9223372036854775807L) {
+            max2 = max2 > j3 ? j3 : max2;
+            if (max > max2) {
+                max = max2;
             }
         }
-        return false;
+        this.f = max;
+        this.g = max2;
+        this.h = max2 != -9223372036854775807L ? max2 - max : -9223372036854775807L;
+        if (m.h && (max2 == -9223372036854775807L || (j3 != -9223372036854775807L && max2 == j3))) {
+            z2 = true;
+        }
+        this.i = z2;
+    }
+
+    @Override // qr4, xxb
+    public final uxb f(int i, uxb uxbVar, boolean z) {
+        this.e.f(0, uxbVar, z);
+        long j = uxbVar.e - this.f;
+        long j2 = this.h;
+        long j3 = j2 != -9223372036854775807L ? j2 - j : -9223372036854775807L;
+        Object obj = uxbVar.a;
+        Object obj2 = uxbVar.b;
+        ea eaVar = ea.c;
+        uxbVar.h(obj, obj2, 0, j3, j, uxbVar.f);
+        return uxbVar;
+    }
+
+    @Override // qr4, xxb
+    public final wxb m(int i, wxb wxbVar, long j) {
+        this.e.m(0, wxbVar, 0L);
+        long j2 = wxbVar.o;
+        long j3 = this.f;
+        wxbVar.o = j2 + j3;
+        wxbVar.l = this.h;
+        wxbVar.h = this.i;
+        long j4 = wxbVar.k;
+        if (j4 != -9223372036854775807L) {
+            long max = Math.max(j4, j3);
+            wxbVar.k = max;
+            long j5 = this.g;
+            if (j5 != -9223372036854775807L) {
+                max = Math.min(max, j5);
+            }
+            wxbVar.k = max - j3;
+        }
+        long i0 = hic.i0(j3);
+        long j6 = wxbVar.d;
+        if (j6 != -9223372036854775807L) {
+            wxbVar.d = j6 + i0;
+        }
+        long j7 = wxbVar.e;
+        if (j7 != -9223372036854775807L) {
+            wxbVar.e = j7 + i0;
+        }
+        return wxbVar;
     }
 }

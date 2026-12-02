@@ -1,69 +1,36 @@
 // default package
 
-import android.view.View;
-import java.util.ArrayList;
-import java.util.HashMap;
+/* JADX WARN: Failed to restore enum class, 'enum' modifier and super class removed */
+/* JADX WARN: Unknown enum class pattern. Please report as an issue! */
+/* compiled from: r8-map-id-a1fbd2bd6d1f506293aad2a8b3024b9d8b92e90e827b38a0958e3a1a37fff2c9 */
+/* loaded from: classes.dex */
+public final class pz2 {
+    public static final pz2 a;
+    public static final pz2 b;
+    public static final pz2 c;
+    public static final pz2 d;
+    public static final pz2 e;
+    public static final /* synthetic */ pz2[] f;
 
-/* compiled from: r8-map-id-f62e236920763c998eb624a0ee24bec0d616b5d14d253ce5ce80e1d3a8d76c43 */
-/* loaded from: classes2.dex */
-public final /* synthetic */ class pz2 implements View.OnClickListener {
-    public final /* synthetic */ byte a;
-    public final /* synthetic */ vz2 b;
-
-    public /* synthetic */ pz2(vz2 vz2Var, byte b) {
-        this.a = b;
-        this.b = vz2Var;
+    static {
+        pz2 pz2Var = new pz2("CPU_ACQUIRED", 0);
+        a = pz2Var;
+        pz2 pz2Var2 = new pz2("BLOCKING", 1);
+        b = pz2Var2;
+        pz2 pz2Var3 = new pz2("PARKING", 2);
+        c = pz2Var3;
+        pz2 pz2Var4 = new pz2("DORMANT", 3);
+        d = pz2Var4;
+        pz2 pz2Var5 = new pz2("TERMINATED", 4);
+        e = pz2Var5;
+        f = new pz2[]{pz2Var, pz2Var2, pz2Var3, pz2Var4, pz2Var5};
     }
 
-    @Override // android.view.View.OnClickListener
-    public final void onClick(View view) {
-        byte b = this.a;
-        vz2 vz2Var = this.b;
-        switch (b) {
-            case 0:
-                sed sedVar = vz2Var.b2;
-                if (sedVar != null) {
-                    ArrayList arrayList = new ArrayList(vz2Var.a2.keySet());
-                    b82 b82Var = (b82) sedVar.a;
-                    ArrayList arrayList2 = b82Var.b1;
-                    arrayList2.clear();
-                    arrayList2.addAll(arrayList);
-                    int i = b82Var.X0;
-                    if (i >= 0) {
-                        b82Var.K.g(i);
-                    }
-                }
-                vz2Var.dismiss();
-                break;
-            case 1:
-                sed sedVar2 = vz2Var.b2;
-                if (sedVar2 != null) {
-                    ArrayList arrayList3 = new ArrayList(vz2Var.a2.keySet());
-                    b82 b82Var2 = (b82) sedVar2.a;
-                    ArrayList arrayList4 = b82Var2.b1;
-                    arrayList4.clear();
-                    arrayList4.addAll(arrayList3);
-                    int i2 = b82Var2.X0;
-                    if (i2 >= 0) {
-                        b82Var2.K.g(i2);
-                    }
-                }
-                vz2Var.dismiss();
-                break;
-            case 2:
-                HashMap hashMap = vz2Var.a2;
-                hashMap.clear();
-                vz2Var.Y1.b();
-                vz2Var.U1.O(true);
-                vz2Var.V1.c(hashMap.size(), true);
-                break;
-            case 3:
-                vz2Var.W0(view);
-                break;
-            default:
-                int i3 = vz2.i2;
-                vz2Var.W0(view);
-                break;
-        }
+    public static pz2 valueOf(String str) {
+        return (pz2) Enum.valueOf(pz2.class, str);
+    }
+
+    public static pz2[] values() {
+        return (pz2[]) f.clone();
     }
 }

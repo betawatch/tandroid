@@ -1,24 +1,28 @@
 // default package
 
-import android.os.Parcel;
-import android.os.Parcelable;
+import j$.util.Objects;
 
-/* compiled from: r8-map-id-f62e236920763c998eb624a0ee24bec0d616b5d14d253ce5ce80e1d3a8d76c43 */
+/* compiled from: r8-map-id-a1fbd2bd6d1f506293aad2a8b3024b9d8b92e90e827b38a0958e3a1a37fff2c9 */
 /* loaded from: classes.dex */
-public final class j2f extends c4 {
-    public static final Parcelable.Creator<j2f> CREATOR = new ase((byte) 5);
-    public int a;
-    public boolean b;
+public abstract class j2f {
+    public static boolean a(bc8 bc8Var, bc8 bc8Var2) {
+        if (bc8Var == null) {
+            if (bc8Var2 == null) {
+                return true;
+            }
+        } else if (bc8Var2 != null) {
+            String str = bc8Var.d;
+            String str2 = bc8Var2.d;
+            return (str == null && str2 == null) ? Objects.equals(Objects.toString(bc8Var.a), Objects.toString(bc8Var2.a)) && Objects.equals(bc8Var.c, bc8Var2.c) && Boolean.valueOf(bc8Var.e).equals(Boolean.valueOf(bc8Var2.e)) && Boolean.valueOf(bc8Var.f).equals(Boolean.valueOf(bc8Var2.f)) : Objects.equals(str, str2);
+        }
+        return false;
+    }
 
-    @Override // android.os.Parcelable
-    public final void writeToParcel(Parcel parcel, int i) {
-        int r = y3f.r(parcel, 20293);
-        int i2 = this.a;
-        y3f.q(parcel, 2, 4);
-        parcel.writeInt(i2);
-        boolean z = this.b;
-        y3f.q(parcel, 3, 4);
-        parcel.writeInt(z ? 1 : 0);
-        y3f.s(parcel, r);
+    public static int b(bc8 bc8Var) {
+        if (bc8Var == null) {
+            return 0;
+        }
+        String str = bc8Var.d;
+        return str != null ? str.hashCode() : Objects.hash(bc8Var.a, bc8Var.c, Boolean.valueOf(bc8Var.e), Boolean.valueOf(bc8Var.f));
     }
 }

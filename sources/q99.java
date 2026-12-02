@@ -1,46 +1,21 @@
 // default package
 
-import android.os.Bundle;
-import org.telegram.ui.ActionBar.e;
-import org.telegram.ui.ProfileActivity;
+import android.graphics.Canvas;
+import android.graphics.RectF;
+import android.view.View;
 
-/* compiled from: r8-map-id-f62e236920763c998eb624a0ee24bec0d616b5d14d253ce5ce80e1d3a8d76c43 */
+/* compiled from: r8-map-id-a1fbd2bd6d1f506293aad2a8b3024b9d8b92e90e827b38a0958e3a1a37fff2c9 */
 /* loaded from: classes2.dex */
-public final /* synthetic */ class q99 implements Runnable {
-    public final /* synthetic */ byte a = 1;
-    public final /* synthetic */ long b;
-    public final /* synthetic */ e c;
+public interface q99 {
+    void k(View view, fa9 fa9Var, boolean z, boolean z2);
 
-    public /* synthetic */ q99(long j, e eVar) {
-        this.b = j;
-        this.c = eVar;
-    }
+    boolean l();
 
-    @Override // java.lang.Runnable
-    public final void run() {
-        byte b = this.a;
-        e eVar = this.c;
-        long j = this.b;
-        switch (b) {
-            case 0:
-                eVar.presentFragment(w6b.e0(eVar.getMessagesController().M0(Long.valueOf(-j)), true));
-                break;
-            default:
-                Bundle bundle = new Bundle();
-                if (j >= 0) {
-                    bundle.putLong("user_id", j);
-                } else {
-                    bundle.putLong("chat_id", -j);
-                }
-                bundle.putBoolean("my_profile", true);
-                bundle.putBoolean("open_gifts", true);
-                eVar.presentFragment(new ProfileActivity(bundle, null));
-                break;
-        }
-    }
+    boolean m();
 
-    public /* synthetic */ q99(e eVar, long j) {
-        this.c = eVar;
-        this.b = j;
-    }
+    void p(Canvas canvas, RectF rectF, float f, float f2, float f3, int i, boolean z);
+
+    void r();
+
+    boolean u();
 }

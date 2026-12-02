@@ -1,69 +1,124 @@
 // default package
 
-import android.graphics.Canvas;
-import android.graphics.ColorFilter;
-import android.graphics.Rect;
-import android.graphics.RectF;
-import android.graphics.drawable.Drawable;
+import android.content.Context;
+import android.view.View;
+import android.widget.FrameLayout;
+import org.telegram.tgnet.TLObject;
+import org.telegram.ui.ActionBar.e;
+import org.telegram.ui.PasscodeActivity;
 
-/* compiled from: r8-map-id-f62e236920763c998eb624a0ee24bec0d616b5d14d253ce5ce80e1d3a8d76c43 */
+/* compiled from: r8-map-id-a1fbd2bd6d1f506293aad2a8b3024b9d8b92e90e827b38a0958e3a1a37fff2c9 */
 /* loaded from: classes2.dex */
-public final class n38 extends Drawable implements Drawable.Callback {
-    public final ul0 a;
-    public final RectF b = new RectF();
-    public int c = or7.d4;
+public final class n38 extends psa {
+    public final /* synthetic */ byte q0;
+    public final /* synthetic */ FrameLayout r0;
+    public final /* synthetic */ e s0;
 
-    public n38(ul0 ul0Var) {
-        this.a = ul0Var;
-        ul0Var.setCallback(this);
+    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
+    public /* synthetic */ n38(e eVar, Context context, FrameLayout frameLayout, byte b) {
+        super(context, null);
+        this.q0 = b;
+        this.s0 = eVar;
+        this.r0 = frameLayout;
     }
 
-    @Override // android.graphics.drawable.Drawable
-    public final void draw(Canvas canvas) {
-        this.a.draw(canvas);
-        Rect bounds = getBounds();
-        RectF rectF = this.b;
-        rectF.set(bounds);
-        float min = Math.min(rectF.width(), rectF.height()) / 2.0f;
-        float f = this.c / 255.0f;
-        x39.c(canvas, rectF, min, f);
-        x39.a(min, f, 0, canvas, rectF);
+    @Override // psa, android.widget.FrameLayout, android.view.ViewGroup, android.view.View
+    public final void onLayout(boolean z, int i, int i2, int i3, int i4) {
+        int measuredHeight;
+        bra braVar;
+        int measuredHeight2;
+        byte b = this.q0;
+        e eVar = this.s0;
+        FrameLayout frameLayout = this.r0;
+        switch (b) {
+            case 0:
+                PasscodeActivity passcodeActivity = (PasscodeActivity) eVar;
+                if (passcodeActivity.w.getVisibility() == 8 || R() < ol.M(20.0f)) {
+                    if (passcodeActivity.w.getVisibility() != 8) {
+                        int measuredWidth = getMeasuredWidth();
+                        measuredHeight = getMeasuredHeight() - ol.M(230.0f);
+                        frameLayout.layout(0, 0, measuredWidth, measuredHeight);
+                    } else {
+                        int measuredWidth2 = getMeasuredWidth();
+                        measuredHeight = getMeasuredHeight();
+                        frameLayout.layout(0, 0, measuredWidth2, measuredHeight);
+                    }
+                } else if (passcodeActivity.o0()) {
+                    int measuredWidth3 = getMeasuredWidth();
+                    measuredHeight = R() + (getMeasuredHeight() - ol.M(230.0f));
+                    frameLayout.layout(0, 0, measuredWidth3, measuredHeight);
+                } else {
+                    int measuredWidth4 = getMeasuredWidth();
+                    measuredHeight = getMeasuredHeight();
+                    frameLayout.layout(0, 0, measuredWidth4, measuredHeight);
+                }
+                braVar = ((e) passcodeActivity).simpleActionBar;
+                View view = braVar != null ? ((e) passcodeActivity).simpleActionBar : ((e) passcodeActivity).actionBar;
+                if (view != null && view.getParent() == this) {
+                    view.layout(0, 0, view.getMeasuredWidth(), view.getMeasuredHeight());
+                }
+                passcodeActivity.w.layout(0, measuredHeight, getMeasuredWidth(), ol.M(230.0f) + measuredHeight);
+                S();
+                break;
+            default:
+                beb bebVar = (beb) frameLayout;
+                pdc pdcVar = (pdc) eVar;
+                if (pdcVar.f0.getVisibility() == 8 || R() < ol.M(20.0f)) {
+                    if (pdcVar.f0.getVisibility() != 8) {
+                        int measuredWidth5 = getMeasuredWidth();
+                        measuredHeight2 = getMeasuredHeight() - ol.M(230.0f);
+                        bebVar.layout(0, 0, measuredWidth5, measuredHeight2);
+                    } else {
+                        int measuredWidth6 = getMeasuredWidth();
+                        measuredHeight2 = getMeasuredHeight();
+                        bebVar.layout(0, 0, measuredWidth6, measuredHeight2);
+                    }
+                } else if (pdcVar.m0()) {
+                    int measuredWidth7 = getMeasuredWidth();
+                    measuredHeight2 = R() + (getMeasuredHeight() - ol.M(230.0f));
+                    bebVar.layout(0, 0, measuredWidth7, measuredHeight2);
+                } else {
+                    int measuredWidth8 = getMeasuredWidth();
+                    measuredHeight2 = getMeasuredHeight();
+                    bebVar.layout(0, 0, measuredWidth8, measuredHeight2);
+                }
+                pdcVar.f0.layout(0, measuredHeight2, getMeasuredWidth(), ol.M(230.0f) + measuredHeight2);
+                break;
+        }
     }
 
-    @Override // android.graphics.drawable.Drawable
-    public final int getOpacity() {
-        return -3;
-    }
-
-    @Override // android.graphics.drawable.Drawable.Callback
-    public final void invalidateDrawable(Drawable drawable) {
-        invalidateSelf();
-    }
-
-    @Override // android.graphics.drawable.Drawable
-    public final void onBoundsChange(Rect rect) {
-        this.a.setBounds(rect);
-    }
-
-    @Override // android.graphics.drawable.Drawable.Callback
-    public final void scheduleDrawable(Drawable drawable, Runnable runnable, long j) {
-        scheduleSelf(runnable, j);
-    }
-
-    @Override // android.graphics.drawable.Drawable
-    public final void setAlpha(int i) {
-        this.c = i;
-        this.a.setAlpha(i);
-        invalidateSelf();
-    }
-
-    @Override // android.graphics.drawable.Drawable
-    public final void setColorFilter(ColorFilter colorFilter) {
-        this.a.getClass();
-    }
-
-    @Override // android.graphics.drawable.Drawable.Callback
-    public final void unscheduleDrawable(Drawable drawable, Runnable runnable) {
-        unscheduleSelf(runnable);
+    @Override // android.widget.FrameLayout, android.view.View
+    public final void onMeasure(int i, int i2) {
+        bra braVar;
+        byte b = this.q0;
+        FrameLayout frameLayout = this.r0;
+        e eVar = this.s0;
+        switch (b) {
+            case 0:
+                int size = View.MeasureSpec.getSize(i);
+                int size2 = View.MeasureSpec.getSize(i2);
+                setMeasuredDimension(size, size2);
+                PasscodeActivity passcodeActivity = (PasscodeActivity) eVar;
+                frameLayout.measure(View.MeasureSpec.makeMeasureSpec(size, TLObject.FLAG_30), View.MeasureSpec.makeMeasureSpec((passcodeActivity.w.getVisibility() == 8 || R() >= ol.M(20.0f)) ? size2 : size2 - ol.M(230.0f), TLObject.FLAG_30));
+                passcodeActivity.w.measure(View.MeasureSpec.makeMeasureSpec(size, TLObject.FLAG_30), View.MeasureSpec.makeMeasureSpec(ol.M(230.0f), TLObject.FLAG_30));
+                braVar = ((e) passcodeActivity).simpleActionBar;
+                View view = braVar != null ? ((e) passcodeActivity).simpleActionBar : ((e) passcodeActivity).actionBar;
+                if (view != null && view.getParent() == this) {
+                    view.measure(View.MeasureSpec.makeMeasureSpec(size, TLObject.FLAG_30), View.MeasureSpec.makeMeasureSpec(size2, TLObject.FLAG_31));
+                    break;
+                }
+                break;
+            default:
+                int size3 = View.MeasureSpec.getSize(i);
+                int size4 = View.MeasureSpec.getSize(i2);
+                setMeasuredDimension(size3, size4);
+                pdc pdcVar = (pdc) eVar;
+                if (pdcVar.f0.getVisibility() != 8 && R() < ol.M(20.0f)) {
+                    size4 -= ol.M(230.0f);
+                }
+                ((beb) frameLayout).measure(View.MeasureSpec.makeMeasureSpec(size3, TLObject.FLAG_30), View.MeasureSpec.makeMeasureSpec(size4, TLObject.FLAG_30));
+                pdcVar.f0.measure(View.MeasureSpec.makeMeasureSpec(size3, TLObject.FLAG_30), View.MeasureSpec.makeMeasureSpec(ol.M(230.0f), TLObject.FLAG_30));
+                break;
+        }
     }
 }

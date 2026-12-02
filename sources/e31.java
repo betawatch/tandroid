@@ -1,68 +1,71 @@
 // default package
 
-import android.content.Context;
-import android.graphics.Typeface;
-import android.widget.ImageView;
-import android.widget.LinearLayout;
+import org.telegram.messenger.support.SparseLongArray;
+import org.telegram.ui.ActionBar.e;
 
-/* compiled from: r8-map-id-f62e236920763c998eb624a0ee24bec0d616b5d14d253ce5ce80e1d3a8d76c43 */
+/* compiled from: r8-map-id-a1fbd2bd6d1f506293aad2a8b3024b9d8b92e90e827b38a0958e3a1a37fff2c9 */
 /* loaded from: classes2.dex */
-public final class e31 extends c21 {
-    public final w69 a;
-    public final t96 b;
-    public final t96 c;
-    public final LinearLayout d;
-    public final int e;
+public final class e31 extends a31 implements as7 {
+    public final b31 d;
+    public SparseLongArray e;
+    public final e f;
+    public final int h;
+    public t31 n;
 
-    public e31(Context context, atb atbVar) {
-        super(context, atbVar);
-        int i = etb.yj;
-        this.e = getThemedColor(i);
-        setBackground(getThemedColor(etb.wj));
-        w69 w69Var = new w69(context);
-        this.a = w69Var;
-        w69Var.setScaleType(ImageView.ScaleType.CENTER);
-        addView(w69Var, vxe.h(56.0f, 48.0f, 8388627));
-        getThemedColor(i);
-        int i2 = etb.xj;
-        getThemedColor(i2);
-        LinearLayout linearLayout = new LinearLayout(context);
-        this.d = linearLayout;
-        linearLayout.setOrientation(1);
-        addView(linearLayout, vxe.i(-2.0f, -2.0f, 8388627, 52.0f, 8.0f, 8.0f, 8.0f));
-        t96 t96Var = new t96(context, null);
-        this.b = t96Var;
-        t96Var.setPadding(gl.M(4.0f), 0, gl.M(4.0f), 0);
-        cub.X(t96Var, i, atbVar);
-        t96Var.setTextSize(1, 14.0f);
-        t96Var.setTypeface(gl.o());
-        linearLayout.addView(t96Var);
-        t96 t96Var2 = new t96(context, null);
-        this.c = t96Var2;
-        t96Var2.setPadding(gl.M(4.0f), 0, gl.M(4.0f), 0);
-        cub.X(t96Var2, i, atbVar);
-        cub.G(t96Var2, i2, atbVar);
-        t96Var2.setTypeface(Typeface.SANS_SERIF);
-        t96Var2.setTextSize(1, 13.0f);
-        linearLayout.addView(t96Var2);
+    public e31(int i, e eVar) {
+        super(eVar.getContext(), eVar.getResourceProvider());
+        this.f = eVar;
+        this.h = i;
+        this.b.setLayoutParams(tye.i(-2.0f, -2.0f, 8388659, 56.0f, 6.0f, 8.0f, 0.0f));
+        this.a.setLayoutParams(tye.h(56.0f, 48.0f, 8388659));
+        b31 b31Var = new b31(this, eVar, getContext(), eVar.getCurrentAccount(), eVar.getResourceProvider());
+        this.d = b31Var;
+        b31Var.setPadding(ol.M(4.0f), ol.M(24.0f), ol.M(4.0f), ol.M(0.0f));
+        this.d.setDelegate(new d31(this));
+        this.d.setTop(true);
+        this.d.setClipChildren(false);
+        this.d.setClipToPadding(false);
+        this.d.setVisibility(0);
+        this.d.setBubbleOffset(-ol.M(80.0f));
+        this.d.setHint(pf6.M0(2131745590, null));
+        addView(this.d, tye.d(-2, 92.5f, 1, 0.0f, 36.0f, 0.0f, 0.0f));
+        this.d.m(null, null, true);
     }
 
-    public final void g(int i, int i2, int i3, String... strArr) {
-        w69 w69Var = this.a;
-        w69Var.f(i, i2, i3, null);
-        for (String str : strArr) {
-            w69Var.h(this.e, str);
+    @Override // as7
+    public final void didReceivedNotification(int i, int i2, Object... objArr) {
+        if (i == es7.l3) {
+            this.e = (SparseLongArray) objArr[0];
         }
     }
 
-    @Override // l21
-    public CharSequence getAccessibilityText() {
-        return ((Object) this.b.getText()) + ".\n" + ((Object) this.c.getText());
+    @Override // x21
+    public int getMeasuredBackgroundHeight() {
+        return ol.M(30.0f) + this.b.getMeasuredHeight();
     }
 
-    @Override // l21
-    public final void onShow() {
-        super.onShow();
-        this.a.d();
+    public final void j() {
+        if (this.d.getReactionsWindow() != null) {
+            this.d.b();
+            if (this.d.getReactionsWindow().a != null) {
+                this.d.getReactionsWindow().a.animate().alpha(0.0f).setDuration(180L).start();
+            }
+        }
+    }
+
+    @Override // android.view.ViewGroup, android.view.View
+    public final void onAttachedToWindow() {
+        super.onAttachedToWindow();
+        es7.f(ygc.t0).b(this, es7.l3);
+    }
+
+    @Override // android.view.ViewGroup, android.view.View
+    public final void onDetachedFromWindow() {
+        super.onDetachedFromWindow();
+        es7.f(ygc.t0).n(this, es7.l3);
+    }
+
+    public void setBulletin(t31 t31Var) {
+        this.n = t31Var;
     }
 }

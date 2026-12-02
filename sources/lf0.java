@@ -1,41 +1,46 @@
 // default package
 
-/* JADX WARN: Failed to restore enum class, 'enum' modifier and super class removed */
-/* JADX WARN: Unknown enum class pattern. Please report as an issue! */
-/* compiled from: r8-map-id-f62e236920763c998eb624a0ee24bec0d616b5d14d253ce5ce80e1d3a8d76c43 */
+import android.os.Parcel;
+import android.os.Parcelable;
+
+/* compiled from: r8-map-id-a1fbd2bd6d1f506293aad2a8b3024b9d8b92e90e827b38a0958e3a1a37fff2c9 */
 /* loaded from: classes.dex */
-public final class lf0 {
-    public static final lf0 a;
-    public static final lf0 b;
-    public static final lf0 c;
-    public static final lf0 d;
-    public static final /* synthetic */ lf0[] e;
+public final class lf0 extends c4 {
+    public static final Parcelable.Creator<lf0> CREATOR = new srd(20);
+    public int a;
+    public int b;
+    public int c;
+    public int d;
+    public int e;
+    public int f;
+    public boolean h;
+    public String n;
 
-    static {
-        lf0 lf0Var = new lf0("AZTEC", 0);
-        a = lf0Var;
-        lf0 lf0Var2 = new lf0("CODABAR", 1);
-        lf0 lf0Var3 = new lf0("CODE_39", 2);
-        lf0 lf0Var4 = new lf0("CODE_93", 3);
-        lf0 lf0Var5 = new lf0("CODE_128", 4);
-        b = lf0Var5;
-        lf0 lf0Var6 = new lf0("DATA_MATRIX", 5);
-        lf0 lf0Var7 = new lf0("EAN_8", 6);
-        lf0 lf0Var8 = new lf0("EAN_13", 7);
-        lf0 lf0Var9 = new lf0("ITF", 8);
-        lf0 lf0Var10 = new lf0("MAXICODE", 9);
-        lf0 lf0Var11 = new lf0("PDF_417", 10);
-        c = lf0Var11;
-        lf0 lf0Var12 = new lf0("QR_CODE", 11);
-        d = lf0Var12;
-        e = new lf0[]{lf0Var, lf0Var2, lf0Var3, lf0Var4, lf0Var5, lf0Var6, lf0Var7, lf0Var8, lf0Var9, lf0Var10, lf0Var11, lf0Var12, new lf0("RSS_14", 12), new lf0("RSS_EXPANDED", 13), new lf0("UPC_A", 14), new lf0("UPC_E", 15), new lf0("UPC_EAN_EXTENSION", 16)};
-    }
-
-    public static lf0 valueOf(String str) {
-        return (lf0) Enum.valueOf(lf0.class, str);
-    }
-
-    public static lf0[] values() {
-        return (lf0[]) e.clone();
+    @Override // android.os.Parcelable
+    public final void writeToParcel(Parcel parcel, int i) {
+        int r = w4f.r(parcel, 20293);
+        int i2 = this.a;
+        w4f.q(parcel, 2, 4);
+        parcel.writeInt(i2);
+        int i3 = this.b;
+        w4f.q(parcel, 3, 4);
+        parcel.writeInt(i3);
+        int i4 = this.c;
+        w4f.q(parcel, 4, 4);
+        parcel.writeInt(i4);
+        int i5 = this.d;
+        w4f.q(parcel, 5, 4);
+        parcel.writeInt(i5);
+        int i6 = this.e;
+        w4f.q(parcel, 6, 4);
+        parcel.writeInt(i6);
+        int i7 = this.f;
+        w4f.q(parcel, 7, 4);
+        parcel.writeInt(i7);
+        boolean z = this.h;
+        w4f.q(parcel, 8, 4);
+        parcel.writeInt(z ? 1 : 0);
+        w4f.l(parcel, 9, this.n);
+        w4f.s(parcel, r);
     }
 }

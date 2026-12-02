@@ -1,31 +1,27 @@
 // default package
 
-/* compiled from: r8-map-id-f62e236920763c998eb624a0ee24bec0d616b5d14d253ce5ce80e1d3a8d76c43 */
-/* loaded from: classes2.dex */
-public final class q89 extends ja {
-    public final o99 c;
+import android.content.Context;
+import android.view.View;
 
-    public q89(int i, o99 o99Var) {
-        super(i, false);
-        this.c = o99Var;
+/* compiled from: r8-map-id-a1fbd2bd6d1f506293aad2a8b3024b9d8b92e90e827b38a0958e3a1a37fff2c9 */
+/* loaded from: classes2.dex */
+public final class q89 extends mc9 {
+    public final /* synthetic */ y89 f3;
+
+    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
+    public q89(y89 y89Var, Context context, stb stbVar) {
+        super(context, stbVar);
+        this.f3 = y89Var;
     }
 
-    public final boolean equals(Object obj) {
-        if (this == obj) {
-            return true;
+    @Override // mc9, androidx.recyclerview.widget.RecyclerView, android.view.View
+    public final void onMeasure(int i, int i2) {
+        y89 y89Var = this.f3;
+        o77 o77Var = y89Var.K;
+        if (o77Var != null) {
+            o77Var.measure(i, View.MeasureSpec.makeMeasureSpec(View.MeasureSpec.getSize(i2), 0));
         }
-        if (obj != null && q89.class == obj.getClass()) {
-            q89 q89Var = (q89) obj;
-            int i = this.a;
-            int i2 = q89Var.a;
-            if (i == i2 && (i == 0 || i == 3)) {
-                o99 o99Var = this.c;
-                return o99Var != null && o99Var.equals(q89Var.c);
-            }
-            if (i == i2) {
-                return true;
-            }
-        }
-        return false;
+        super.onMeasure(i, i2);
+        y89Var.f();
     }
 }

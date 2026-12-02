@@ -1,119 +1,64 @@
 // default package
 
-import java.io.File;
-import java.io.Serializable;
-import java.util.concurrent.CancellationException;
-import sun.misc.Unsafe;
+import android.content.Context;
 
-/* compiled from: r8-map-id-f62e236920763c998eb624a0ee24bec0d616b5d14d253ce5ce80e1d3a8d76c43 */
-/* loaded from: classes.dex */
-public final class om7 extends c26 implements st4 {
-    public final /* synthetic */ byte b;
-    public final /* synthetic */ Serializable c;
-    public final /* synthetic */ Object d;
+/* compiled from: r8-map-id-a1fbd2bd6d1f506293aad2a8b3024b9d8b92e90e827b38a0958e3a1a37fff2c9 */
+/* loaded from: classes2.dex */
+public final class om7 extends m8a {
+    public final /* synthetic */ byte L;
+    public boolean M;
+    public final /* synthetic */ lz0 N;
 
     /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
-    public /* synthetic */ om7(Serializable serializable, Object obj, byte b) {
-        super(1);
-        this.b = b;
-        this.c = serializable;
-        this.d = obj;
+    public /* synthetic */ om7(lz0 lz0Var, Context context, stb stbVar, byte b) {
+        super(context, stbVar);
+        this.L = b;
+        this.N = lz0Var;
     }
 
-    @Override // st4
-    public final Object invoke(Object obj) {
-        Object bk1Var;
-        ek1 ek1Var;
-        lec lecVar;
-        byte b = this.b;
-        Object obj2 = this.d;
-        Serializable serializable = this.c;
-        lec lecVar2 = lec.a;
-        dy2 dy2Var = null;
+    @Override // android.widget.ScrollView, android.widget.FrameLayout, android.view.ViewGroup, android.view.View
+    public final void onLayout(boolean z, int i, int i2, int i3, int i4) {
+        byte b = this.L;
+        lz0 lz0Var = this.N;
         switch (b) {
             case 0:
-                if (uu5.a((String) obj, ((File) serializable).getName())) {
-                    lt8 lt8Var = (lt8) obj2;
-                    Object d = lt8Var.d(lecVar2);
-                    if (!(d instanceof ck1)) {
-                        break;
-                    } else {
-                        Object obj3 = ((dk1) f0e.a(new wi1(lt8Var, dy2Var, (byte) 2))).a;
+                super.onLayout(z, i, i2, i3, i4);
+                rm7 rm7Var = (rm7) lz0Var;
+                rm7Var.c2 = ol.M(64.0f) + getMeasuredHeight();
+                rm7Var.b2.G();
+                boolean z2 = this.M;
+                boolean z3 = rm7Var.d;
+                if (z2 != z3) {
+                    this.M = z3;
+                    if (z3) {
+                        mc9 mc9Var = rm7Var.j1;
+                        x86 x86Var = new x86(rm7Var.getContext(), 2, 0.6f);
+                        x86Var.a = 1;
+                        x86Var.p = ol.M(36.0f);
+                        mc9Var.getLayoutManager().v0(x86Var);
                         break;
                     }
                 }
                 break;
             default:
-                Throwable th = (Throwable) obj;
-                ((r93) serializable).invoke(th);
-                l11 l11Var = (l11) ((e4d) obj2).d;
-                l11Var.c(th, false);
-                do {
-                    l11Var.getClass();
-                    Unsafe unsafe = dx.a;
-                    long longVolatile = unsafe.getLongVolatile(l11Var, l11.y);
-                    long longVolatile2 = unsafe.getLongVolatile(l11Var, l11.F);
-                    if (l11Var.r(longVolatile2, true)) {
-                        bk1Var = new bk1(l11Var.k());
-                    } else {
-                        long j = longVolatile2 & 1152921504606846975L;
-                        ck1 ck1Var = dk1.b;
-                        if (longVolatile < j) {
-                            Object obj4 = n11.k;
-                            ek1 ek1Var2 = (ek1) unsafe.getObjectVolatile(l11Var, l11.x);
-                            while (true) {
-                                if (l11Var.s()) {
-                                    bk1Var = new bk1(l11Var.k());
-                                } else {
-                                    long andIncrement = l11.c.getAndIncrement(l11Var);
-                                    long j2 = n11.b;
-                                    long j3 = andIncrement / j2;
-                                    int i = (int) (andIncrement % j2);
-                                    if (ek1Var2.d != j3) {
-                                        ek1 h = l11Var.h(j3, ek1Var2);
-                                        if (h != null) {
-                                            ek1Var = h;
-                                        } else {
-                                            continue;
-                                        }
-                                    } else {
-                                        ek1Var = ek1Var2;
-                                    }
-                                    bk1Var = l11Var.C(ek1Var, i, andIncrement, obj4);
-                                    ek1Var2 = ek1Var;
-                                    if (bk1Var == n11.m) {
-                                        wtc wtcVar = obj4 instanceof wtc ? (wtc) obj4 : null;
-                                        if (wtcVar != null) {
-                                            wtcVar.a(ek1Var2, i);
-                                        }
-                                        l11Var.F(andIncrement);
-                                        ek1Var2.i();
-                                    } else if (bk1Var == n11.o) {
-                                        if (andIncrement < l11Var.o()) {
-                                            ek1Var2.b();
-                                        }
-                                    } else if (bk1Var != n11.n) {
-                                        ek1Var2.b();
-                                    } else {
-                                        rmb.g("unexpected");
-                                        bk1Var = null;
-                                    }
-                                }
-                            }
-                        }
-                        bk1Var = ck1Var;
+                super.onLayout(z, i, i2, i3, i4);
+                thc thcVar = (thc) lz0Var;
+                thcVar.g2 = ol.M(64.0f) + getMeasuredHeight();
+                thcVar.f2.G();
+                boolean z4 = this.M;
+                boolean z5 = thcVar.d;
+                if (z4 != z5) {
+                    this.M = z5;
+                    if (z5) {
+                        mc9 mc9Var2 = thcVar.j1;
+                        x86 x86Var2 = new x86(thcVar.getContext(), 2, 0.6f);
+                        x86Var2.a = 1;
+                        x86Var2.p = ol.M(36.0f);
+                        mc9Var2.getLayoutManager().v0(x86Var2);
+                        break;
                     }
-                    if (bk1Var instanceof ck1) {
-                        bk1Var = null;
-                    }
-                    if (bk1Var != null) {
-                        ((o67) bk1Var).b.P(th == null ? new CancellationException("DataStore scope was cancelled before updateData could complete") : th);
-                        lecVar = lecVar2;
-                    } else {
-                        lecVar = null;
-                    }
-                } while (lecVar != null);
+                }
+                break;
         }
-        return lecVar2;
     }
 }

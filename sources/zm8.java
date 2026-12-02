@@ -1,59 +1,131 @@
 // default package
 
+import android.R;
 import android.content.Context;
-import android.graphics.Canvas;
+import android.view.ActionMode;
+import android.view.Menu;
+import android.view.View;
+import androidx.recyclerview.widget.RecyclerView;
+import java.util.ArrayList;
+import java.util.Arrays;
 
-/* compiled from: r8-map-id-f62e236920763c998eb624a0ee24bec0d616b5d14d253ce5ce80e1d3a8d76c43 */
+/* compiled from: r8-map-id-a1fbd2bd6d1f506293aad2a8b3024b9d8b92e90e827b38a0958e3a1a37fff2c9 */
 /* loaded from: classes2.dex */
-public final class zm8 extends yc2 {
-    public final /* synthetic */ byte Md;
-    public final /* synthetic */ int Nd;
-    public final /* synthetic */ int Od;
+public final class zm8 extends fn8 {
+    public final /* synthetic */ an8 G;
 
     /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
-    public /* synthetic */ zm8(Context context, int i, atb atbVar, int i2, int i3, byte b) {
-        super(context, i, false, null, atbVar);
-        this.Md = b;
-        this.Nd = i2;
-        this.Od = i3;
+    public zm8(an8 an8Var, Context context, int i, ov7 ov7Var) {
+        super(context, i, ov7Var, null);
+        this.G = an8Var;
     }
 
-    @Override // yc2
-    public final void j1(Canvas canvas) {
-        switch (this.Md) {
-            case 0:
-                this.S4 = 0;
-                this.T4 = this.Q4.size() - 1;
-                super.j1(canvas);
-                break;
-            default:
-                this.S4 = 0;
-                this.T4 = this.Q4.size() - 1;
-                super.j1(canvas);
-                break;
+    @Override // fn8
+    public final boolean f() {
+        cn8 cn8Var = this.G.d;
+        nub nubVar = cn8Var.c;
+        View G = nubVar.G(this);
+        pd9 U = G == null ? null : nubVar.U(G);
+        if (U != null) {
+            int b = U.b();
+            int i = cn8Var.E;
+            if (i == cn8Var.n && b == (cn8Var.o0 + i) - 1) {
+                return false;
+            }
+        }
+        return true;
+    }
+
+    @Override // fn8
+    public final boolean g(fn8 fn8Var) {
+        int b;
+        cn8 cn8Var = this.G.d;
+        nub nubVar = cn8Var.c;
+        View G = nubVar.G(fn8Var);
+        pd9 U = G == null ? null : nubVar.U(G);
+        if (U == null || (b = U.b()) == -1) {
+            return false;
+        }
+        return cn8Var.x[b - cn8Var.o0];
+    }
+
+    @Override // fn8
+    public final void h(oz ozVar, ActionMode actionMode) {
+        if (ozVar.isFocused() && ozVar.hasSelection()) {
+            Menu menu = actionMode.getMenu();
+            if (menu.findItem(R.id.copy) != null) {
+                bw1.E6(menu, this.G.d.f.h, false, true, true, true);
+            }
         }
     }
 
-    @Override // yc2, android.view.View
-    public final void onMeasure(int i, int i2) {
-        switch (this.Md) {
-            case 0:
-                setMeasuredDimension(this.Nd, this.Od);
-                break;
-            default:
-                setMeasuredDimension(this.Nd, this.Od);
-                break;
+    @Override // fn8
+    public final void i(fn8 fn8Var, boolean z) {
+        int b;
+        cn8 cn8Var = this.G.d;
+        cn8Var.c.getChildCount();
+        if (z && cn8Var.M) {
+            Arrays.fill(cn8Var.x, false);
+            for (int i = cn8Var.o0; i < cn8Var.o0 + cn8Var.E; i++) {
+                pd9 L = cn8Var.c.L(i);
+                if (L != null) {
+                    View view = L.a;
+                    if (view instanceof fn8) {
+                        ((fn8) view).r.a(false, true);
+                    }
+                }
+            }
         }
+        super.i(fn8Var, z);
+        nub nubVar = cn8Var.c;
+        View G = nubVar.G(fn8Var);
+        pd9 U = G == null ? null : nubVar.U(G);
+        if (U != null && (b = U.b()) != -1) {
+            cn8Var.x[b - cn8Var.o0] = z;
+        }
+        cn8Var.k0();
     }
 
-    @Override // yc2, android.view.View
-    public final void setPressed(boolean z) {
-        byte b = this.Md;
+    @Override // fn8
+    public final void j(boolean z) {
+        this.G.d.o0(this, z);
     }
 
-    private final void h4(boolean z) {
+    @Override // fn8
+    public final void k(fn8 fn8Var) {
+        this.G.d.p0(fn8Var);
     }
 
-    private final void i4(boolean z) {
+    @Override // fn8
+    public final boolean m(ArrayList arrayList) {
+        cn8 cn8Var = this.G.d;
+        if (!arrayList.isEmpty()) {
+            cn8Var.c.getClass();
+            int S = RecyclerView.S(this) - cn8Var.o0;
+            if (S >= 0) {
+                oz ozVar = this.d;
+                ozVar.getText().replace(ozVar.getSelectionStart(), ozVar.getSelectionEnd(), (CharSequence) arrayList.remove(0));
+                int i = S + 1;
+                while (!arrayList.isEmpty() && i < cn8Var.n) {
+                    for (int length = cn8Var.w.length - 1; length > i; length--) {
+                        CharSequence[] charSequenceArr = cn8Var.w;
+                        charSequenceArr[length] = charSequenceArr[length - 1];
+                    }
+                    cn8Var.w[i] = (CharSequence) arrayList.remove(0);
+                    cn8Var.E++;
+                    i++;
+                }
+                cn8Var.v0();
+                cn8Var.h0 = (cn8Var.o0 + i) - 1;
+                cn8Var.b.f();
+                return true;
+            }
+        }
+        return false;
+    }
+
+    @Override // fn8
+    public final boolean p() {
+        return this.G.d.M;
     }
 }

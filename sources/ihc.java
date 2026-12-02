@@ -1,214 +1,54 @@
 // default package
 
-import android.animation.AnimatorSet;
-import android.animation.ObjectAnimator;
-import android.content.Context;
-import android.graphics.Point;
-import android.text.TextUtils;
-import android.util.Property;
 import android.view.View;
-import android.view.ViewGroup;
 import java.util.ArrayList;
-import org.telegram.tgnet.TLObject;
-import org.telegram.ui.UsersSelectActivity;
+import org.telegram.messenger.support.LongSparseLongArray;
+import org.telegram.tgnet.TLRPC;
 
-/* compiled from: r8-map-id-f62e236920763c998eb624a0ee24bec0d616b5d14d253ce5ce80e1d3a8d76c43 */
-/* loaded from: classes2.dex */
-public final class ihc extends ViewGroup {
-    public AnimatorSet a;
-    public boolean b;
-    public final ArrayList c;
-    public zf5 d;
-    public zf5 e;
-    public final /* synthetic */ UsersSelectActivity f;
+/* compiled from: r8-map-id-a1fbd2bd6d1f506293aad2a8b3024b9d8b92e90e827b38a0958e3a1a37fff2c9 */
+/* loaded from: classes3.dex */
+public final class ihc {
+    public static final ihc[] f = new ihc[4];
+    public final int a;
+    public final LongSparseLongArray b = new LongSparseLongArray();
+    public final ArrayList c = new ArrayList();
+    public final ArrayList d = new ArrayList();
+    public final hhc e = new hhc(this);
 
-    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
-    public ihc(UsersSelectActivity usersSelectActivity, Context context) {
-        super(context);
-        this.f = usersSelectActivity;
-        this.c = new ArrayList();
+    public ihc(int i) {
+        this.a = i;
     }
 
-    public final void a(zf5 zf5Var, boolean z) {
-        UsersSelectActivity usersSelectActivity = this.f;
-        usersSelectActivity.Q.add(zf5Var);
-        long uid = zf5Var.getUid();
-        if (uid > -9223372036854775801L) {
-            usersSelectActivity.x++;
-        }
-        usersSelectActivity.P.k(uid, zf5Var);
-        l7 l7Var = usersSelectActivity.c;
-        l7Var.t(false, TextUtils.isEmpty(l7Var.getText()));
-        AnimatorSet animatorSet = this.a;
-        if (animatorSet != null && animatorSet.isRunning()) {
-            this.a.setupEndValues();
-            this.a.cancel();
-        }
-        this.b = false;
-        if (z) {
-            AnimatorSet animatorSet2 = new AnimatorSet();
-            this.a = animatorSet2;
-            animatorSet2.addListener(new reb(this, (byte) 16));
-            this.a.setDuration(150L);
-            this.d = zf5Var;
-            ArrayList arrayList = this.c;
-            arrayList.clear();
-            arrayList.add(ObjectAnimator.ofFloat(this.d, (Property<zf5, Float>) View.SCALE_X, 0.01f, 1.0f));
-            arrayList.add(ObjectAnimator.ofFloat(this.d, (Property<zf5, Float>) View.SCALE_Y, 0.01f, 1.0f));
-            arrayList.add(ObjectAnimator.ofFloat(this.d, (Property<zf5, Float>) View.ALPHA, 0.0f, 1.0f));
-        }
-        addView(zf5Var);
-    }
-
-    public final void b(zf5 zf5Var) {
-        UsersSelectActivity usersSelectActivity = this.f;
-        usersSelectActivity.w = true;
-        long uid = zf5Var.getUid();
-        if (uid > -9223372036854775801L) {
-            usersSelectActivity.x--;
-        }
-        usersSelectActivity.P.l(uid);
-        usersSelectActivity.Q.remove(zf5Var);
-        zf5Var.setOnClickListener(null);
-        AnimatorSet animatorSet = this.a;
-        if (animatorSet != null) {
-            animatorSet.setupEndValues();
-            this.a.cancel();
-        }
-        this.b = false;
-        AnimatorSet animatorSet2 = new AnimatorSet();
-        this.a = animatorSet2;
-        animatorSet2.addListener(new ki8((Object) this, (Object) zf5Var, (byte) 20));
-        this.a.setDuration(150L);
-        this.e = zf5Var;
+    public final void a(mc9 mc9Var) {
+        TLRPC.UserStatus userStatus;
+        long currentTimeMillis = System.currentTimeMillis();
         ArrayList arrayList = this.c;
         arrayList.clear();
-        arrayList.add(ObjectAnimator.ofFloat(this.e, (Property<zf5, Float>) View.SCALE_X, 1.0f, 0.01f));
-        arrayList.add(ObjectAnimator.ofFloat(this.e, (Property<zf5, Float>) View.SCALE_Y, 1.0f, 0.01f));
-        arrayList.add(ObjectAnimator.ofFloat(this.e, (Property<zf5, Float>) View.ALPHA, 1.0f, 0.0f));
-        requestLayout();
-    }
-
-    @Override // android.view.ViewGroup, android.view.View
-    public final void onLayout(boolean z, int i, int i2, int i3, int i4) {
-        int childCount = getChildCount();
-        for (int i5 = 0; i5 < childCount; i5++) {
-            View childAt = getChildAt(i5);
-            childAt.layout(0, 0, childAt.getMeasuredWidth(), childAt.getMeasuredHeight());
-        }
-    }
-
-    @Override // android.view.View
-    public final void onMeasure(int i, int i2) {
-        Property property;
-        Property property2;
-        ArrayList arrayList;
-        int D;
-        int i3;
-        int childCount = getChildCount();
-        int size = View.MeasureSpec.getSize(i);
-        int M = size - gl.M(26.0f);
-        int M2 = gl.M(10.0f);
-        int M3 = gl.M(10.0f);
-        int i4 = 0;
-        int i5 = 0;
-        int i6 = 0;
-        while (true) {
-            property = View.TRANSLATION_Y;
-            property2 = View.TRANSLATION_X;
-            arrayList = this.c;
-            if (i4 >= childCount) {
-                break;
-            }
-            View childAt = getChildAt(i4);
-            if (childAt instanceof zf5) {
-                childAt.measure(View.MeasureSpec.makeMeasureSpec(size, TLObject.FLAG_31), View.MeasureSpec.makeMeasureSpec(gl.M(32.0f), TLObject.FLAG_30));
-                if (childAt != this.e && childAt.getMeasuredWidth() + i5 > M) {
-                    M2 = nm9.v(8.0f, childAt.getMeasuredHeight(), M2);
-                    i5 = 0;
+        for (int i = 0; i < mc9Var.getChildCount(); i++) {
+            View childAt = mc9Var.getChildAt(i);
+            long dialogId = childAt instanceof mh3 ? ((mh3) childAt).getDialogId() : childAt instanceof vgc ? ((vgc) childAt).getDialogId() : 0L;
+            LongSparseLongArray longSparseLongArray = this.b;
+            int i2 = this.a;
+            if (dialogId > 0) {
+                TLRPC.User X1 = zg7.s1(i2).X1(Long.valueOf(dialogId));
+                if (X1 != null && !X1.bot && !X1.self && !X1.contact && (userStatus = X1.status) != null && !(userStatus instanceof TLRPC.TL_userStatusEmpty) && currentTimeMillis - longSparseLongArray.get(dialogId, 0L) > 3600000) {
+                    longSparseLongArray.put(dialogId, currentTimeMillis);
+                    arrayList.add(Long.valueOf(dialogId));
                 }
-                if (childAt.getMeasuredWidth() + i6 > M) {
-                    M3 = nm9.v(8.0f, childAt.getMeasuredHeight(), M3);
-                    i6 = 0;
-                }
-                int M4 = gl.M(13.0f) + i5;
-                if (!this.b) {
-                    zf5 zf5Var = this.e;
-                    if (childAt == zf5Var) {
-                        childAt.setTranslationX(gl.M(13.0f) + i6);
-                        childAt.setTranslationY(M3);
-                    } else if (zf5Var != null) {
-                        float f = M4;
-                        if (childAt.getTranslationX() != f) {
-                            i3 = 1;
-                            arrayList.add(ObjectAnimator.ofFloat(childAt, (Property<View, Float>) property2, f));
-                        } else {
-                            i3 = 1;
-                        }
-                        float f2 = M2;
-                        if (childAt.getTranslationY() != f2) {
-                            float[] fArr = new float[i3];
-                            fArr[0] = f2;
-                            arrayList.add(ObjectAnimator.ofFloat(childAt, (Property<View, Float>) property, fArr));
-                        }
-                    } else {
-                        childAt.setTranslationX(M4);
-                        childAt.setTranslationY(M2);
-                    }
-                }
-                if (childAt != this.e) {
-                    i5 = nm9.v(9.0f, childAt.getMeasuredWidth(), i5);
-                }
-                i6 = nm9.v(9.0f, childAt.getMeasuredWidth(), i6);
-            }
-            i4++;
-        }
-        if (gl.P1()) {
-            D = gl.M(372.0f) / 3;
-        } else {
-            Point point = gl.q;
-            D = zo8.D(158.0f, Math.min(point.x, point.y), 3);
-        }
-        if (M - i5 < D) {
-            M2 += gl.M(40.0f);
-            i5 = 0;
-        }
-        if (M - i6 < D) {
-            M3 += gl.M(40.0f);
-        }
-        UsersSelectActivity usersSelectActivity = this.f;
-        usersSelectActivity.c.measure(View.MeasureSpec.makeMeasureSpec(M - i5, TLObject.FLAG_30), View.MeasureSpec.makeMeasureSpec(gl.M(32.0f), TLObject.FLAG_30));
-        if (!this.b) {
-            int M5 = gl.M(42.0f) + M3;
-            int M6 = gl.M(16.0f) + i5;
-            usersSelectActivity.S = M2;
-            if (this.a != null) {
-                int M7 = gl.M(42.0f) + M2;
-                if (usersSelectActivity.E != M7) {
-                    arrayList.add(ObjectAnimator.ofInt(usersSelectActivity, "containerHeight", M7));
-                }
-                float f3 = M6;
-                if (usersSelectActivity.c.getTranslationX() != f3) {
-                    arrayList.add(ObjectAnimator.ofFloat(usersSelectActivity.c, (Property<l7, Float>) property2, f3));
-                }
-                float translationY = usersSelectActivity.c.getTranslationY();
-                float f4 = usersSelectActivity.S;
-                if (translationY != f4) {
-                    arrayList.add(ObjectAnimator.ofFloat(usersSelectActivity.c, (Property<l7, Float>) property, f4));
-                }
-                usersSelectActivity.c.setAllowDrawCursor(false);
-                this.a.playTogether(arrayList);
-                this.a.start();
-                this.b = true;
             } else {
-                usersSelectActivity.E = M5;
-                usersSelectActivity.c.setTranslationX(M6);
-                usersSelectActivity.c.setTranslationY(usersSelectActivity.S);
+                TLRPC.Chat M0 = zg7.s1(i2).M0(Long.valueOf(-dialogId));
+                if (ne2.T(M0) && !ne2.p0(M0) && currentTimeMillis - longSparseLongArray.get(dialogId, 0L) > 3600000) {
+                    longSparseLongArray.put(dialogId, currentTimeMillis);
+                    arrayList.add(Long.valueOf(dialogId));
+                }
             }
-        } else if (this.a != null && !usersSelectActivity.w && this.e == null) {
-            l7 l7Var = usersSelectActivity.c;
-            l7Var.bringPointIntoView(l7Var.getSelectionStart());
         }
-        setMeasuredDimension(size, usersSelectActivity.E);
+        if (arrayList.isEmpty()) {
+            return;
+        }
+        this.d.addAll(arrayList);
+        hhc hhcVar = this.e;
+        ol.r(hhcVar);
+        ol.e3(hhcVar, 300L);
     }
 }

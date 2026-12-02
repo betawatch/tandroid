@@ -1,27 +1,19 @@
 // default package
 
-import android.content.Context;
-import android.view.View;
-import org.telegram.tgnet.tl.TL_stars;
+/* compiled from: r8-map-id-a1fbd2bd6d1f506293aad2a8b3024b9d8b92e90e827b38a0958e3a1a37fff2c9 */
+/* loaded from: classes.dex */
+public final class x4a extends y4a {
+    public final long d;
+    public final long e;
 
-/* compiled from: r8-map-id-f62e236920763c998eb624a0ee24bec0d616b5d14d253ce5ce80e1d3a8d76c43 */
-/* loaded from: classes2.dex */
-public final class x4a extends e6a {
-    public final /* synthetic */ View R;
-    public final /* synthetic */ TL_stars.TL_starGiftUnique S;
-    public final /* synthetic */ y4a T;
-
-    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
-    public x4a(y4a y4aVar, Context context, x5a x5aVar, View view, r5a r5aVar, atb atbVar, View view2, TL_stars.TL_starGiftUnique tL_starGiftUnique) {
-        super(y4aVar.e, context, x5aVar, view, r5aVar, atbVar);
-        this.T = y4aVar;
-        this.R = view2;
-        this.S = tL_starGiftUnique;
+    public x4a(x79 x79Var, long j, long j2, long j3, long j4) {
+        super(x79Var, j, j2);
+        this.d = j3;
+        this.e = j4;
     }
 
-    @Override // e6a, android.app.Dialog, android.content.DialogInterface
-    public final void dismiss() {
-        super.dismiss();
-        this.T.e.Y0 = null;
+    @Override // y4a
+    public final y4a a() {
+        return new x4a(this.a, this.b, 0L, this.d, this.e);
     }
 }

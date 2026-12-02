@@ -1,26 +1,46 @@
 // default package
 
-import android.content.Context;
-import android.hardware.biometrics.BiometricManager;
-import android.hardware.biometrics.BiometricPrompt;
-import java.lang.reflect.Method;
-
-/* compiled from: r8-map-id-f62e236920763c998eb624a0ee24bec0d616b5d14d253ce5ce80e1d3a8d76c43 */
+/* compiled from: r8-map-id-a1fbd2bd6d1f506293aad2a8b3024b9d8b92e90e827b38a0958e3a1a37fff2c9 */
 /* loaded from: classes.dex */
-public abstract class nj0 {
-    public static int a(BiometricManager biometricManager) {
-        return biometricManager.canAuthenticate();
+public final class nj0 extends wzb {
+    public final int c;
+    public final int d;
+
+    public nj0(wzb wzbVar, int i, int i2) {
+        super(wzbVar);
+        this.c = i;
+        this.d = i2;
     }
 
-    public static BiometricManager b(Context context) {
-        return (BiometricManager) context.getSystemService(BiometricManager.class);
-    }
-
-    public static Method c() {
-        try {
-            return BiometricManager.class.getMethod("canAuthenticate", BiometricPrompt.CryptoObject.class);
-        } catch (NoSuchMethodException unused) {
-            return null;
+    @Override // wzb
+    public final void a(ok0 ok0Var, byte[] bArr) {
+        int i = 0;
+        while (true) {
+            int i2 = this.d;
+            if (i >= i2) {
+                return;
+            }
+            if (i == 0 || (i == 31 && i2 <= 62)) {
+                ok0Var.b(31, 5);
+                if (i2 > 62) {
+                    ok0Var.b(i2 - 31, 16);
+                } else if (i == 0) {
+                    ok0Var.b(Math.min(i2, 31), 5);
+                } else {
+                    ok0Var.b(i2 - 31, 5);
+                }
+            }
+            ok0Var.b(bArr[this.c + i], 8);
+            i++;
         }
+    }
+
+    public final String toString() {
+        StringBuilder sb = new StringBuilder("<");
+        sb.append(this.c);
+        sb.append("::");
+        sb.append((r1 + this.d) - 1);
+        sb.append('>');
+        return sb.toString();
     }
 }

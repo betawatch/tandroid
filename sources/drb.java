@@ -1,203 +1,24 @@
 // default package
 
-import android.graphics.Rect;
-import android.text.Layout;
-import android.text.Spanned;
+import java.util.regex.Pattern;
+import org.telegram.messenger.voip.CallAudioDevice;
 
-/* compiled from: r8-map-id-f62e236920763c998eb624a0ee24bec0d616b5d14d253ce5ce80e1d3a8d76c43 */
-/* loaded from: classes2.dex */
-public final class drb implements Runnable {
-    public final /* synthetic */ byte a;
-    public final /* synthetic */ srb b;
+/* compiled from: r8-map-id-a1fbd2bd6d1f506293aad2a8b3024b9d8b92e90e827b38a0958e3a1a37fff2c9 */
+/* loaded from: classes.dex */
+public final class drb {
+    public static final Pattern d = Pattern.compile("\\s+");
+    public static final vs5 e = vs5.p(2, CallAudioDevice.NAME_AUTO, "none");
+    public static final vs5 f = vs5.p(3, "dot", "sesame", "circle");
+    public static final vs5 g = vs5.p(2, "filled", "open");
+    public static final vs5 h = vs5.p(3, "after", "before", "outside");
+    public final int a;
+    public final byte b;
+    public final int c;
 
-    public /* synthetic */ drb(srb srbVar, byte b) {
-        this.a = b;
-        this.b = srbVar;
-    }
-
-    @Override // java.lang.Runnable
-    public final void run() {
-        int l;
-        int i;
-        int o;
-        byte b = this.a;
-        srb srbVar = this.b;
-        switch (b) {
-            case 0:
-                if (srbVar.N && srbVar.E != null) {
-                    if (srbVar.Z && srbVar.W == null) {
-                        l = gl.M(8.0f);
-                    } else if (srbVar.W != null) {
-                        l = srbVar.l() >> 1;
-                    }
-                    if (!srbVar.Z && !srbVar.j0) {
-                        boolean z = srbVar.O;
-                        nrb nrbVar = srbVar.W;
-                        if (z) {
-                            if (nrbVar.getBottom() - l < srbVar.F.getMeasuredHeight() - srbVar.n()) {
-                                i = srbVar.W.getBottom() - srbVar.F.getMeasuredHeight();
-                                o = srbVar.n();
-                                l = i + o;
-                            }
-                        } else if (nrbVar.getTop() + l > srbVar.o()) {
-                            i = -srbVar.W.getTop();
-                            o = srbVar.o();
-                            l = i + o;
-                        }
-                    }
-                    ub9 ub9Var = srbVar.E;
-                    if (ub9Var != null) {
-                        if (!srbVar.O) {
-                            l = -l;
-                        }
-                        ub9Var.scrollBy(0, l);
-                    }
-                    gl.d3(this);
-                    break;
-                }
-                break;
-            case 1:
-                srb srbVar2 = this.b;
-                pbb pbbVar = srbVar2.m0;
-                Rect rect = srbVar2.B;
-                fk2 fk2Var = srbVar2.a0;
-                nrb nrbVar2 = srbVar2.X;
-                if (nrbVar2 != null && srbVar2.C != null) {
-                    nrb nrbVar3 = srbVar2.W;
-                    CharSequence r = srbVar2.r(nrbVar2, true);
-                    ub9 ub9Var2 = srbVar2.E;
-                    if (ub9Var2 != null) {
-                        ub9Var2.M0(false);
-                    }
-                    int i2 = srbVar2.s;
-                    int i3 = srbVar2.t;
-                    if (!rect.isEmpty()) {
-                        int i4 = rect.right;
-                        if (i2 > i4) {
-                            i2 = i4 - 1;
-                        }
-                        int i5 = rect.left;
-                        if (i2 < i5) {
-                            i2 = i5 + 1;
-                        }
-                        int i6 = rect.top;
-                        if (i3 < i6) {
-                            i3 = i6 + 1;
-                        }
-                        int i7 = rect.bottom;
-                        if (i3 > i7) {
-                            i3 = i7 - 1;
-                        }
-                    }
-                    int j = srbVar2.j(i2, i3, srbVar2.c, srbVar2.d, nrbVar2, true);
-                    if (j >= r.length()) {
-                        srbVar2.h(j, fk2Var, true);
-                        Layout layout = (Layout) fk2Var.d;
-                        if (layout == null) {
-                            srbVar2.v = -1;
-                            srbVar2.u = -1;
-                            break;
-                        } else {
-                            int lineCount = layout.getLineCount() - 1;
-                            float f = i2 - srbVar2.c;
-                            if (f < ((Layout) fk2Var.d).getLineRight(lineCount) + gl.M(4.0f) && f > ((Layout) fk2Var.d).getLineLeft(lineCount)) {
-                                j = r.length() - 1;
-                            }
-                        }
-                    }
-                    if (j >= 0 && j < r.length() && r.charAt(j) != '\n') {
-                        int i8 = srbVar2.c;
-                        int i9 = srbVar2.d;
-                        srbVar2.e(false);
-                        srbVar2.C.setVisibility(0);
-                        srbVar2.K(nrbVar2, nrbVar3);
-                        srbVar2.u = j;
-                        srbVar2.v = j;
-                        if (r instanceof Spanned) {
-                            Spanned spanned = (Spanned) r;
-                            vw3[] vw3VarArr = (vw3[]) spanned.getSpans(0, r.length(), vw3.class);
-                            int length = vw3VarArr.length;
-                            int i10 = 0;
-                            while (true) {
-                                if (i10 < length) {
-                                    vw3 vw3Var = vw3VarArr[i10];
-                                    int spanStart = spanned.getSpanStart(vw3Var);
-                                    int spanEnd = spanned.getSpanEnd(vw3Var);
-                                    if (j < spanStart || j > spanEnd) {
-                                        i10++;
-                                    } else {
-                                        srbVar2.u = spanStart;
-                                        srbVar2.v = spanEnd;
-                                    }
-                                } else {
-                                    gm[] gmVarArr = (gm[]) spanned.getSpans(0, r.length(), gm.class);
-                                    int length2 = gmVarArr.length;
-                                    int i11 = 0;
-                                    while (true) {
-                                        if (i11 < length2) {
-                                            gm gmVar = gmVarArr[i11];
-                                            int spanStart2 = spanned.getSpanStart(gmVar);
-                                            int spanEnd2 = spanned.getSpanEnd(gmVar);
-                                            if (j < spanStart2 || j > spanEnd2) {
-                                                i11++;
-                                            } else {
-                                                srbVar2.u = spanStart2;
-                                                srbVar2.v = spanEnd2;
-                                            }
-                                        }
-                                    }
-                                }
-                            }
-                        }
-                        if (srbVar2.u == srbVar2.v) {
-                            while (true) {
-                                int i12 = srbVar2.u;
-                                if (i12 > 0 && srb.x(r.charAt(i12 - 1))) {
-                                    srbVar2.u--;
-                                }
-                            }
-                            while (srbVar2.v < r.length() && srb.x(r.charAt(srbVar2.v))) {
-                                srbVar2.v++;
-                            }
-                        }
-                        srbVar2.a = i8;
-                        srbVar2.b = i9;
-                        srbVar2.W = nrbVar2;
-                        try {
-                            srbVar2.C.performHapticFeedback(0, 1);
-                        } catch (Exception unused) {
-                        }
-                        gl.r(pbbVar);
-                        gl.d3(pbbVar);
-                        srbVar2.S();
-                        srbVar2.v();
-                        if (nrbVar3 != null) {
-                            nrbVar3.invalidate();
-                        }
-                        w5f w5fVar = srbVar2.D;
-                        if (w5fVar != null) {
-                            w5fVar.a(true);
-                        }
-                        srbVar2.i = true;
-                        srbVar2.R = true;
-                        srbVar2.k = true;
-                        srbVar2.g = 0.0f;
-                        srbVar2.f = 0.0f;
-                        srbVar2.E();
-                    }
-                    srbVar2.z = false;
-                    srbVar2.e = false;
-                    break;
-                }
-                break;
-            default:
-                an4 an4Var = srbVar.Y;
-                if (an4Var != null && !srbVar.P) {
-                    an4Var.hide(Long.MAX_VALUE);
-                    gl.e3(srbVar.n0, 1000L);
-                    break;
-                }
-                break;
-        }
+    /* JADX WARN: Multi-variable type inference failed */
+    public drb(int i, int i2, int i3) {
+        this.a = i;
+        this.b = i2;
+        this.c = i3;
     }
 }

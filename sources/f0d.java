@@ -1,110 +1,115 @@
 // default package
 
 import android.content.Context;
-import android.graphics.PorterDuff;
-import android.graphics.drawable.Drawable;
+import android.graphics.Canvas;
+import android.graphics.Rect;
+import android.graphics.drawable.GradientDrawable;
+import android.text.Editable;
+import android.text.TextPaint;
 import android.text.TextUtils;
-import android.widget.FrameLayout;
-import android.widget.ImageView;
-import android.widget.LinearLayout;
-import android.widget.TextView;
-import org.telegram.messenger.beta.R;
-import org.telegram.tgnet.tl.TL_wallet;
-import org.telegram.ui.Wallet.c;
+import android.view.MotionEvent;
+import java.util.ArrayList;
+import org.telegram.ui.Components.EditTextBoldCursor;
 
-/* compiled from: r8-map-id-f62e236920763c998eb624a0ee24bec0d616b5d14d253ce5ce80e1d3a8d76c43 */
+/* compiled from: r8-map-id-a1fbd2bd6d1f506293aad2a8b3024b9d8b92e90e827b38a0958e3a1a37fff2c9 */
 /* loaded from: classes3.dex */
-public final class f0d extends LinearLayout {
-    public final atb a;
-    public final TextView b;
-    public final TextView c;
-    public final t96 d;
-    public final luc e;
+public final class f0d extends EditTextBoldCursor {
+    public final tm N1;
+    public final tm O1;
+    public float P1;
+    public float Q1;
+    public final /* synthetic */ j0d R1;
 
-    public f0d(Context context, atb atbVar, luc lucVar, luc lucVar2) {
+    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
+    public f0d(j0d j0dVar, Context context) {
         super(context);
-        this.a = atbVar;
-        this.e = lucVar2;
-        setOrientation(1);
-        setPadding(gl.M(16.0f), 0, gl.M(16.0f), gl.M(12.0f));
-        setClickable(true);
-        FrameLayout frameLayout = new FrameLayout(context);
-        int i = etb.d6;
-        int v0 = etb.v0(i, atbVar);
-        int v02 = etb.v0(i, atbVar);
-        int i2 = etb.i6;
-        Drawable Z = etb.Z(v0, etb.v(v02, etb.v0(i2, atbVar)), 20, 20);
-        ytb M = cub.M(i);
-        ytb p = cub.p(i, i2);
-        frameLayout.setBackground(Z);
-        cub.j(frameLayout, Z, M, p, atbVar);
-        addView(frameLayout, vxe.o(-1, 72));
-        frameLayout.addView(h0d.f(context, 44), vxe.d(44, 44.0f, 19, 14.0f, 0.0f, 0.0f, 0.0f));
-        LinearLayout linearLayout = new LinearLayout(context);
-        linearLayout.setOrientation(1);
-        frameLayout.addView(linearLayout, vxe.d(-1, -2.0f, 19, 72.0f, 0.0f, 40.0f, 0.0f));
-        TextView textView = new TextView(context);
-        this.b = textView;
-        textView.setSingleLine(true);
-        TextUtils.TruncateAt truncateAt = TextUtils.TruncateAt.END;
-        textView.setEllipsize(truncateAt);
-        textView.setTextSize(1, 16.0f);
-        textView.setTypeface(gl.o());
-        cub.X(textView, etb.G6, atbVar);
-        linearLayout.addView(textView, vxe.o(-1, -2));
-        TextView textView2 = new TextView(context);
-        this.c = textView2;
-        textView2.setSingleLine(true);
-        textView2.setEllipsize(truncateAt);
-        textView2.setTextSize(1, 14.0f);
-        linearLayout.addView(textView2, vxe.k(0.0f, 2.0f, 0.0f, 0.0f, -1, -2));
-        ImageView imageView = new ImageView(context);
-        imageView.setImageResource(R.drawable.attach_arrow_right);
-        cub.s(imageView, etb.z6, atbVar, PorterDuff.Mode.SRC_IN);
-        frameLayout.addView(imageView, vxe.d(-2, -2.0f, 21, 0.0f, 0.0f, 16.0f, 0.0f));
-        t96 t96Var = new t96(context, atbVar);
-        this.d = t96Var;
-        t96Var.setTextSize(1, 14.0f);
-        cub.X(t96Var, etb.B6, atbVar);
-        cub.G(t96Var, etb.Fi, atbVar);
-        addView(t96Var, vxe.k(16.0f, 10.0f, 16.0f, 4.0f, -1, -2));
-        frameLayout.setOnClickListener(new nxa(lucVar, (byte) 29));
+        this.R1 = j0dVar;
+        this.N1 = new tm(180L, this, j63.h);
+        this.O1 = new tm(320L, this, j0d.T);
+        this.P1 = 1.0f;
     }
 
-    public final void a(TL_wallet.walletStakingInfo walletstakinginfo, long j, boolean z) {
-        String b = h0d.b(walletstakinginfo.apr);
-        long j2 = walletstakinginfo.staked;
-        boolean z2 = j2 > 0;
-        atb atbVar = this.a;
-        TextView textView = this.c;
-        CharSequence charSequence = null;
-        TextView textView2 = this.b;
-        if (z2) {
-            textView2.setText(ue6.V(null, null, 2131742579, c.x(h0d.d(j2))));
-            if (z) {
-                zo8.x(textView, etb.z6, atbVar, null, 2131742572);
-            } else {
-                cub.X(textView, etb.lk, atbVar);
-                textView.setText(ue6.V(null, null, 2131742616, b, h0d.c(h0d.j(walletstakinginfo.apr, walletstakinginfo.staked))));
-            }
-        } else {
-            textView2.setText(ue6.a0(null, null, 2131742615, b));
-            zo8.x(textView, etb.z6, atbVar, null, 2131742614);
+    @Override // org.telegram.ui.Components.EditTextBoldCursor
+    public final void n(Canvas canvas, GradientDrawable gradientDrawable) {
+        gradientDrawable.setCornerRadius(ol.O(1.5f));
+        int lineBaseline = getLayout().getLineBaseline(0);
+        Rect bounds = gradientDrawable.getBounds();
+        float f = lineBaseline;
+        int round = Math.round(((bounds.top - lineBaseline) * this.P1) + f);
+        int round2 = Math.round(((bounds.bottom - lineBaseline) * this.P1) + f);
+        int i = bounds.left;
+        int width = bounds.width();
+        if (this.Q1 > 0.0f) {
+            float f2 = i;
+            i = Math.round((((((((getWidth() + getScrollX()) - getCompoundPaddingLeft()) - getCompoundPaddingRight()) - getPaint().measureText("0")) - width) - f2) * this.Q1) + f2);
         }
-        if (walletstakinginfo.halted) {
-            charSequence = ue6.M0(2131742601, null);
-        } else if (z2) {
-            if (walletstakinginfo.deposits_closed) {
-                charSequence = ue6.M0(2131742612, null);
-            } else if (!z) {
-                long max = Math.max(0L, j - 1060000000);
-                if (max >= 1000000000) {
-                    charSequence = gl.H2(gl.O2(ue6.M0(2131742602, null), etb.Fi, 0, this.e, atbVar), h0d.c(h0d.j(walletstakinginfo.apr, max)), "%1$s");
-                }
-            }
+        gradientDrawable.setBounds(i, round, width + i, round2);
+        gradientDrawable.draw(canvas);
+    }
+
+    /* JADX WARN: Removed duplicated region for block: B:20:0x0082  */
+    @Override // org.telegram.ui.Components.EditTextBoldCursor, dw3, android.widget.TextView, android.view.View
+    /*
+        Code decompiled incorrectly, please refer to instructions dump.
+    */
+    public final void onDraw(Canvas canvas) {
+        float lineLeft;
+        int size;
+        Editable text = getText();
+        int max = Math.max(TextUtils.indexOf((CharSequence) text, '.'), TextUtils.indexOf((CharSequence) text, ','));
+        int i = 0;
+        this.P1 = this.N1.e(false, (max < 0 || getSelectionStart() <= max) ? 1.0f : 0.6363636f);
+        this.Q1 = this.O1.d(length() == 0);
+        super.onDraw(canvas);
+        j0d j0dVar = this.R1;
+        if (j0dVar.J >= 1.0f) {
+            return;
         }
-        t96 t96Var = this.d;
-        t96Var.setText(charSequence);
-        t96Var.setVisibility(charSequence == null ? 8 : 0);
+        TextPaint paint = getPaint();
+        float textSize = paint.getTextSize();
+        float compoundPaddingLeft = getCompoundPaddingLeft();
+        if (length() != 0) {
+            if (getLayout() != null) {
+                lineLeft = getLayout().getLineLeft(0);
+            }
+            float f = compoundPaddingLeft;
+            int baseline = getBaseline();
+            ArrayList arrayList = j0dVar.M;
+            size = arrayList.size();
+            while (i < size) {
+                Object obj = arrayList.get(i);
+                i++;
+                h0d h0dVar = (h0d) obj;
+                paint.setTextSize(h0dVar.b ? (28.0f * textSize) / 44.0f : textSize);
+                h0dVar.c.b(canvas, paint, h0dVar.a, f, baseline);
+            }
+            paint.setTextSize(textSize);
+        }
+        lineLeft = getScrollX() + j0dVar.O;
+        compoundPaddingLeft += lineLeft;
+        float f2 = compoundPaddingLeft;
+        int baseline2 = getBaseline();
+        ArrayList arrayList2 = j0dVar.M;
+        size = arrayList2.size();
+        while (i < size) {
+        }
+        paint.setTextSize(textSize);
+    }
+
+    @Override // dw3, android.widget.TextView
+    public final void onSelectionChanged(int i, int i2) {
+        super.onSelectionChanged(i, i2);
+        if (i != i2) {
+            this.R1.b();
+        }
+    }
+
+    @Override // org.telegram.ui.Components.EditTextBoldCursor, android.widget.TextView, android.view.View
+    public final boolean onTouchEvent(MotionEvent motionEvent) {
+        if (motionEvent.getActionMasked() == 0) {
+            this.R1.b();
+            this.O1.a(length() == 0);
+        }
+        return super.onTouchEvent(motionEvent);
     }
 }

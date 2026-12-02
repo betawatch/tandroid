@@ -1,16 +1,16 @@
 // default package
 
-import android.content.Context;
-import org.telegram.ui.ActionBar.e;
+import android.graphics.Canvas;
+import android.graphics.Paint;
 
-/* compiled from: r8-map-id-f62e236920763c998eb624a0ee24bec0d616b5d14d253ce5ce80e1d3a8d76c43 */
+/* compiled from: r8-map-id-a1fbd2bd6d1f506293aad2a8b3024b9d8b92e90e827b38a0958e3a1a37fff2c9 */
 /* loaded from: classes2.dex */
-public final class jw8 extends t1 {
-    public final /* synthetic */ pw8 f0;
-
-    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
-    public jw8(pw8 pw8Var, Context context, e eVar, atb atbVar) {
-        super(context, eVar, atbVar);
-        this.f0 = pw8Var;
+public final class jw8 extends fi4 {
+    @Override // fi4, android.text.style.ReplacementSpan
+    public final void draw(Canvas canvas, CharSequence charSequence, int i, int i2, float f, int i3, int i4, int i5, Paint paint) {
+        canvas.save();
+        canvas.translate(ol.M(2.0f), 0.0f);
+        super.draw(canvas, charSequence, i, i2, f, i3, i4, i5, paint);
+        canvas.restore();
     }
 }

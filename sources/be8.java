@@ -1,33 +1,59 @@
 // default package
 
 import android.content.Context;
-import android.widget.FrameLayout;
-import org.telegram.ui.ActionBar.a;
+import android.graphics.Canvas;
+import android.graphics.LinearGradient;
+import android.graphics.Paint;
+import android.graphics.Shader;
 
-/* compiled from: r8-map-id-f62e236920763c998eb624a0ee24bec0d616b5d14d253ce5ce80e1d3a8d76c43 */
+/* compiled from: r8-map-id-a1fbd2bd6d1f506293aad2a8b3024b9d8b92e90e827b38a0958e3a1a37fff2c9 */
 /* loaded from: classes2.dex */
-public final class be8 extends FrameLayout {
-    public ud8 a;
-    public FrameLayout b;
-    public a c;
-    public ub9 d;
-    public int e;
-    public final /* synthetic */ ce8 f;
+public final class be8 extends mc9 {
+    public final Paint f3;
+    public final Paint g3;
+    public boolean h3;
+    public boolean i3;
+    public final tm j3;
+    public final tm k3;
 
-    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
-    public be8(ce8 ce8Var, Context context) {
-        super(context);
-        this.f = ce8Var;
+    public be8(Context context) {
+        super(context, null);
+        Paint paint = new Paint(1);
+        this.f3 = paint;
+        Paint paint2 = new Paint(1);
+        this.g3 = paint2;
+        this.j3 = new tm(this);
+        this.k3 = new tm(this);
+        Shader.TileMode tileMode = Shader.TileMode.CLAMP;
+        paint.setShader(new LinearGradient(0.0f, 0.0f, 0.0f, ol.M(8.0f), new int[]{-16777216, 0}, new float[]{0.0f, 1.0f}, tileMode));
+        paint2.setShader(new LinearGradient(0.0f, 0.0f, 0.0f, ol.M(8.0f), new int[]{0, -16777216}, new float[]{0.0f, 1.0f}, tileMode));
     }
 
-    @Override // android.view.View
-    public final void setTranslationX(float f) {
-        be8 be8Var;
-        super.setTranslationX(f);
-        ce8 ce8Var = this.f;
-        be8[] be8VarArr = ce8Var.n;
-        if (ce8Var.s && (be8Var = be8VarArr[0]) == this) {
-            ce8Var.h.i(Math.abs(be8Var.getTranslationX()) / be8VarArr[0].getMeasuredWidth(), be8VarArr[1].e);
+    @Override // mc9, android.view.ViewGroup, android.view.View
+    public final void dispatchDraw(Canvas canvas) {
+        super.dispatchDraw(canvas);
+        int e = (int) (this.j3.e(false, this.h3 ? 1.0f : 0.0f) * 255.0f);
+        Paint paint = this.f3;
+        paint.setAlpha(e);
+        canvas.drawRect(0.0f, 0.0f, getWidth(), ol.M(8.0f), paint);
+        int e2 = (int) (this.k3.e(false, this.i3 ? 1.0f : 0.0f) * 255.0f);
+        Paint paint2 = this.g3;
+        paint2.setAlpha(e2);
+        canvas.save();
+        canvas.translate(0.0f, getHeight() - ol.M(8.0f));
+        canvas.drawRect(0.0f, 0.0f, getWidth(), ol.M(8.0f), paint2);
+        canvas.restore();
+    }
+
+    @Override // androidx.recyclerview.widget.RecyclerView
+    public final void o0(int i) {
+        boolean canScrollVertically = canScrollVertically(-1);
+        boolean canScrollVertically2 = canScrollVertically(1);
+        if (canScrollVertically == this.h3 && canScrollVertically2 == this.i3) {
+            return;
         }
+        this.h3 = canScrollVertically;
+        this.i3 = canScrollVertically2;
+        invalidate();
     }
 }

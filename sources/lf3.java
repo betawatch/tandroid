@@ -1,238 +1,295 @@
 // default package
 
+import android.content.Context;
+import android.text.TextUtils;
+import android.util.Pair;
 import java.util.ArrayList;
-import java.util.Locale;
-import org.telegram.tgnet.TLRPC;
-import org.telegram.tgnet.tl.TL_communities;
+import java.util.Collections;
+import java.util.Comparator;
+import java.util.HashMap;
+import java.util.List;
+import java.util.Map;
+import java.util.RandomAccess;
+import org.telegram.tgnet.ConnectionsManager;
 
-/* compiled from: r8-map-id-f62e236920763c998eb624a0ee24bec0d616b5d14d253ce5ce80e1d3a8d76c43 */
-/* loaded from: classes2.dex */
-public final /* synthetic */ class lf3 implements ohc {
-    public final /* synthetic */ byte a;
-    public final /* synthetic */ sf3 b;
+/* compiled from: r8-map-id-a1fbd2bd6d1f506293aad2a8b3024b9d8b92e90e827b38a0958e3a1a37fff2c9 */
+/* loaded from: classes.dex */
+public final class lf3 {
+    public static final cz7 l = new cr2(new b23((byte) 4));
+    public d94 a;
+    public kc3 b;
+    public jx4 c;
+    public final Context d;
+    public final xgf e;
+    public gf3 f;
+    public gf3 g;
+    public volatile Thread h;
+    public fua i;
+    public n00 j;
+    public Boolean k;
 
-    public /* synthetic */ lf3(sf3 sf3Var, byte b) {
-        this.a = b;
-        this.b = sf3Var;
+    public lf3(Context context, xgf xgfVar) {
+        gf3 gf3Var = gf3.F0;
+        this.d = context != null ? context.getApplicationContext() : null;
+        this.e = xgfVar;
+        if (gf3Var == null) {
+            gf3Var.getClass();
+            ff3 ff3Var = new ff3(gf3Var);
+            ff3Var.d(gf3Var);
+            gf3Var = new gf3(ff3Var);
+        }
+        this.f = gf3Var;
+        this.g = gf3Var;
+        this.j = n00.i;
+        if (gf3Var.A0 && context == null) {
+            bmd.f("DefaultTrackSelector", "Audio channel count constraints cannot be applied without reference to Context. Build the track selector instance with one of the non-deprecated constructors that take a Context argument.");
+        }
     }
 
-    /* JADX WARN: Multi-variable type inference failed */
-    /* JADX WARN: Removed duplicated region for block: B:197:0x040e  */
-    @Override // ohc
-    /*
-        Code decompiled incorrectly, please refer to instructions dump.
-    */
-    public final void a(Object obj, Object obj2) {
-        Object[] objArr;
-        byte b = this.a;
-        sf3 sf3Var = this.b;
-        byte b2 = 1;
-        switch (b) {
-            case 0:
-                ArrayList arrayList = (ArrayList) obj;
-                qec qecVar = (qec) obj2;
-                rf3 rf3Var = sf3Var.a2;
-                rf3 rf3Var2 = sf3Var.c2;
-                TLRPC.TL_chatBannedRights tL_chatBannedRights = sf3Var.n2;
-                TLRPC.TL_chatBannedRights tL_chatBannedRights2 = sf3Var.m2;
-                if (sf3Var.S1 != null) {
-                    arrayList.add(hdc.E(gl.M(12.0f)));
-                    arrayList.add(hdc.v(ue6.M0(2131751550, null)));
-                    sf3Var.U0(arrayList, sf3Var.Z1);
-                    byte b3 = 0;
-                    if (sf3Var.q2) {
-                        rf3Var.i();
-                        int i = (sf3Var.t2 ? 1 : 0) + (sf3Var.u2 ? 1 : 0);
-                        String str = rf3Var.b;
-                        Locale locale = Locale.US;
-                        hdc B = hdc.B(i + "/2", str, 100);
-                        B.M(i == 2);
-                        B.f = sf3Var.s2;
-                        B.E = new pf3(sf3Var, qecVar, b3);
-                        arrayList.add(B);
-                        if (!sf3Var.s2) {
-                            hdc A = hdc.A(101, ue6.M0(2131745773, null));
-                            A.M(sf3Var.t2);
-                            A.i = 1;
-                            arrayList.add(A);
-                            hdc A2 = hdc.A(or7.m1, ue6.M0(2131745772, null));
-                            A2.M(sf3Var.u2);
-                            A2.i = 1;
-                            arrayList.add(A2);
+    public static void a(jx4 jx4Var, gf3 gf3Var, e94[] e94VarArr) {
+        int i = jx4Var.a;
+        for (int i2 = 0; i2 < i; i2++) {
+            s7c s7cVar = ((s7c[]) jx4Var.c)[i2];
+            Map map = (Map) gf3Var.D0.get(i2);
+            if (map != null && map.containsKey(s7cVar)) {
+                Map map2 = (Map) gf3Var.D0.get(i2);
+                if (map2 != null && map2.get(s7cVar) != null) {
+                    rkc.c();
+                    return;
+                }
+                e94VarArr[i2] = null;
+            }
+        }
+    }
+
+    public static void b(jx4 jx4Var, gf3 gf3Var, e94[] e94VarArr) {
+        for (int i = 0; i < jx4Var.a; i++) {
+            int i2 = ((int[]) jx4Var.b)[i];
+            if (gf3Var.E0.get(i) || gf3Var.I.contains(Integer.valueOf(i2))) {
+                e94VarArr[i] = null;
+            }
+        }
+    }
+
+    public static void c(jx4 jx4Var, gf3 gf3Var, e94[] e94VarArr) {
+        int i = jx4Var.a;
+        s7c[] s7cVarArr = (s7c[]) jx4Var.c;
+        HashMap hashMap = new HashMap();
+        for (int i2 = 0; i2 < i; i2++) {
+            d(s7cVarArr[i2], gf3Var, hashMap);
+        }
+        d((s7c) jx4Var.f, gf3Var, hashMap);
+        for (int i3 = 0; i3 < i; i3++) {
+            x7c x7cVar = (x7c) hashMap.get(Integer.valueOf(((int[]) jx4Var.b)[i3]));
+            if (x7cVar != null) {
+                r7c r7cVar = x7cVar.a;
+                js5 js5Var = x7cVar.b;
+                e94VarArr[i3] = (js5Var.isEmpty() || s7cVarArr[i3].b(r7cVar) == -1) ? null : new e94(r7cVar, uwe.e(js5Var));
+            }
+        }
+    }
+
+    public static void d(s7c s7cVar, gf3 gf3Var, HashMap hashMap) {
+        for (int i = 0; i < s7cVar.a; i++) {
+            x7c x7cVar = (x7c) gf3Var.H.get(s7cVar.a(i));
+            if (x7cVar != null) {
+                r7c r7cVar = x7cVar.a;
+                x7c x7cVar2 = (x7c) hashMap.get(Integer.valueOf(r7cVar.c));
+                if (x7cVar2 == null || (x7cVar2.b.isEmpty() && !x7cVar.b.isEmpty())) {
+                    hashMap.put(Integer.valueOf(r7cVar.c), x7cVar);
+                }
+            }
+        }
+    }
+
+    public static Pair e(e94[] e94VarArr, int i) {
+        for (int i2 = 0; i2 < e94VarArr.length; i2++) {
+            e94 e94Var = e94VarArr[i2];
+            if (e94Var != null && e94Var.a.c == i) {
+                return Pair.create(e94Var, Integer.valueOf(i2));
+            }
+        }
+        return null;
+    }
+
+    public static int f(dr4 dr4Var, te9 te9Var) {
+        for (int i = 0; i < te9Var.d; i++) {
+            for (int i2 = 0; i2 < dr4Var.c.size(); i2++) {
+                if (((u26) dr4Var.c.get(i2)).b.equals(te9Var.get(i))) {
+                    return i;
+                }
+            }
+        }
+        return ConnectionsManager.DEFAULT_DATACENTER_ID;
+    }
+
+    public static int g(dr4 dr4Var, String str, boolean z) {
+        if (!TextUtils.isEmpty(str) && str.equals(dr4Var.d)) {
+            return 4;
+        }
+        String h = h(str);
+        String h2 = h(dr4Var.d);
+        if (h2 == null || h == null) {
+            return (z && h2 == null) ? 1 : 0;
+        }
+        if (h2.startsWith(h) || h.startsWith(h2)) {
+            return 3;
+        }
+        String str2 = hic.a;
+        return h2.split("-", 2)[0].equals(h.split("-", 2)[0]) ? 2 : 0;
+    }
+
+    public static String h(String str) {
+        if (TextUtils.isEmpty(str) || TextUtils.equals(str, "und")) {
+            return null;
+        }
+        return str;
+    }
+
+    public static boolean j(gf3 gf3Var, int i, dr4 dr4Var) {
+        if ((i & 3584) == 0) {
+            return false;
+        }
+        y7c y7cVar = gf3Var.w;
+        if (y7cVar.c && (i & 2048) == 0) {
+            return false;
+        }
+        if (y7cVar.b) {
+            boolean z = (dr4Var.R == 0 && dr4Var.S == 0) ? false : true;
+            boolean z2 = (i & 1024) != 0;
+            if (z && !z2) {
+                return false;
+            }
+        }
+        return true;
+    }
+
+    public static e94 k(s7c s7cVar, int[][] iArr, gf3 gf3Var) {
+        if (gf3Var.w.a != 2) {
+            int i = 0;
+            r7c r7cVar = null;
+            ef3 ef3Var = null;
+            for (int i2 = 0; i2 < s7cVar.a; i2++) {
+                r7c a = s7cVar.a(i2);
+                int[] iArr2 = iArr[i2];
+                for (int i3 = 0; i3 < a.a; i3++) {
+                    if (ny6.c(iArr2[i3], gf3Var.B0)) {
+                        ef3 ef3Var2 = new ef3(a.d[i3], iArr2[i3]);
+                        if (ef3Var != null) {
+                            if (fr2.a.c(ef3Var2.b, ef3Var.b).c(ef3Var2.a, ef3Var.a).e() <= 0) {
+                            }
                         }
-                    } else {
-                        sf3Var.U0(arrayList, rf3Var);
-                        sf3Var.U0(arrayList, sf3Var.b2);
+                        r7cVar = a;
+                        i = i3;
+                        ef3Var = ef3Var2;
                     }
-                    sf3Var.U0(arrayList, rf3Var2);
-                    if (!sf3Var.Y1 && rf3Var2.e()) {
-                        if (sf3Var.X1) {
-                            arrayList.add(hdc.D(null));
-                            if (rf3Var2.d()) {
-                                String G = ue6.G(rf3Var2.i, "UserRestrictionsCanDoUsers", new Object[0]);
-                                hdc hdcVar = new hdc(42);
-                                hdcVar.d = 0;
-                                hdcVar.p = G;
-                                arrayList.add(hdcVar);
+                }
+            }
+            if (r7cVar != null) {
+                return new e94(r7cVar, i);
+            }
+        }
+        return null;
+    }
+
+    public static Pair l(int i, jx4 jx4Var, int[][][] iArr, if3 if3Var, Comparator comparator) {
+        int i2;
+        RandomAccess randomAccess;
+        jx4 jx4Var2 = jx4Var;
+        ArrayList arrayList = new ArrayList();
+        int i3 = jx4Var2.a;
+        int i4 = 0;
+        while (i4 < i3) {
+            if (i == ((int[]) jx4Var2.b)[i4]) {
+                s7c s7cVar = ((s7c[]) jx4Var2.c)[i4];
+                for (int i5 = 0; i5 < s7cVar.a; i5++) {
+                    r7c a = s7cVar.a(i5);
+                    te9 l2 = if3Var.l(i4, a, iArr[i4][i5]);
+                    int i6 = a.a;
+                    boolean[] zArr = new boolean[i6];
+                    int i7 = 0;
+                    while (i7 < i6) {
+                        jf3 jf3Var = (jf3) l2.get(i7);
+                        int a2 = jf3Var.a();
+                        if (zArr[i7] || a2 == 0) {
+                            i2 = i3;
+                        } else {
+                            if (a2 == 1) {
+                                randomAccess = js5.u(jf3Var);
                             } else {
-                                String M0 = ue6.M0(2131743365, null);
-                                hdc hdcVar2 = new hdc(42);
-                                hdcVar2.d = 0;
-                                hdcVar2.p = M0;
-                                arrayList.add(hdcVar2);
-                            }
-                            hdc G2 = hdc.G(0, ue6.M0(2131743333, null));
-                            G2.M((tL_chatBannedRights.send_plain || tL_chatBannedRights2.send_plain) ? false : true);
-                            G2.u = tL_chatBannedRights2.send_plain;
-                            arrayList.add(G2);
-                            int i2 = (tL_chatBannedRights.send_photos || tL_chatBannedRights2.send_photos) ? 0 : 1;
-                            if (!tL_chatBannedRights.send_videos && !tL_chatBannedRights2.send_videos) {
-                                i2++;
-                            }
-                            if (!tL_chatBannedRights.send_stickers && !tL_chatBannedRights2.send_stickers) {
-                                i2++;
-                            }
-                            if (!tL_chatBannedRights.send_audios && !tL_chatBannedRights2.send_audios) {
-                                i2++;
-                            }
-                            if (!tL_chatBannedRights.send_docs && !tL_chatBannedRights2.send_docs) {
-                                i2++;
-                            }
-                            if (!tL_chatBannedRights.send_voices && !tL_chatBannedRights2.send_voices) {
-                                i2++;
-                            }
-                            if (!tL_chatBannedRights.send_roundvideos && !tL_chatBannedRights2.send_roundvideos) {
-                                i2++;
-                            }
-                            if (!tL_chatBannedRights.embed_links && !tL_chatBannedRights2.embed_links && !tL_chatBannedRights.send_plain && !tL_chatBannedRights2.send_plain) {
-                                i2++;
-                            }
-                            if (!tL_chatBannedRights.send_polls && !tL_chatBannedRights2.send_polls) {
-                                i2++;
-                            }
-                            if (!tL_chatBannedRights.send_reactions && !tL_chatBannedRights2.send_reactions) {
-                                i2++;
-                            }
-                            String M02 = ue6.M0(2131743332, null);
-                            Locale locale2 = Locale.US;
-                            hdc o = hdc.o(1, M02, i2 + "/10");
-                            o.M(i2 > 0);
-                            o.u = sf3Var.T0();
-                            o.f = sf3Var.p2;
-                            o.E = new zd((Object) sf3Var, i2, (Object) qecVar, (byte) 6);
-                            arrayList.add(o);
-                            if (!sf3Var.p2) {
-                                hdc A3 = hdc.A(6, ue6.M0(2131745322, null));
-                                A3.M((tL_chatBannedRights.send_photos || tL_chatBannedRights2.send_photos) ? false : true);
-                                A3.u = tL_chatBannedRights2.send_photos;
-                                A3.i = 1;
-                                arrayList.add(A3);
-                                hdc A4 = hdc.A(7, ue6.M0(2131745319, null));
-                                A4.M((tL_chatBannedRights.send_videos || tL_chatBannedRights2.send_videos) ? false : true);
-                                A4.u = tL_chatBannedRights2.send_videos;
-                                A4.i = 1;
-                                arrayList.add(A4);
-                                hdc A5 = hdc.A(8, ue6.M0(2131745324, null));
-                                A5.M((tL_chatBannedRights.send_docs || tL_chatBannedRights2.send_docs) ? false : true);
-                                A5.u = tL_chatBannedRights2.send_docs;
-                                A5.i = 1;
-                                arrayList.add(A5);
-                                hdc A6 = hdc.A(9, ue6.M0(2131745323, null));
-                                A6.M((tL_chatBannedRights.send_audios || tL_chatBannedRights2.send_audios) ? false : true);
-                                A6.u = tL_chatBannedRights2.send_audios;
-                                A6.i = 1;
-                                arrayList.add(A6);
-                                hdc A7 = hdc.A(10, ue6.M0(2131745318, null));
-                                A7.M((tL_chatBannedRights.send_voices || tL_chatBannedRights2.send_voices) ? false : true);
-                                A7.u = tL_chatBannedRights2.send_voices;
-                                A7.i = 1;
-                                arrayList.add(A7);
-                                hdc A8 = hdc.A(11, ue6.M0(2131745321, null));
-                                A8.M((tL_chatBannedRights.send_roundvideos || tL_chatBannedRights2.send_roundvideos) ? false : true);
-                                A8.u = tL_chatBannedRights2.send_roundvideos;
-                                A8.i = 1;
-                                arrayList.add(A8);
-                                hdc A9 = hdc.A(12, ue6.M0(2131745320, null));
-                                A9.M((tL_chatBannedRights.send_stickers || tL_chatBannedRights2.send_stickers) ? false : true);
-                                A9.u = tL_chatBannedRights2.send_stickers;
-                                A9.i = 1;
-                                arrayList.add(A9);
-                                hdc A10 = hdc.A(13, ue6.M0(2131745317, null));
-                                A10.M((tL_chatBannedRights.send_polls || tL_chatBannedRights2.send_polls) ? false : true);
-                                A10.u = tL_chatBannedRights2.send_polls;
-                                A10.i = 1;
-                                arrayList.add(A10);
-                                hdc A11 = hdc.A(14, ue6.M0(2131743354, null));
-                                A11.M((tL_chatBannedRights.embed_links || tL_chatBannedRights2.embed_links || tL_chatBannedRights.send_plain || tL_chatBannedRights2.send_plain) ? false : true);
-                                A11.u = tL_chatBannedRights2.embed_links;
-                                A11.i = 1;
-                                arrayList.add(A11);
-                                hdc A12 = hdc.A(15, ue6.M0(2131743329, null));
-                                A12.M((tL_chatBannedRights.send_reactions || tL_chatBannedRights2.send_reactions) ? false : true);
-                                A12.u = tL_chatBannedRights2.send_reactions;
-                                A12.i = 1;
-                                arrayList.add(A12);
-                            }
-                            hdc G3 = hdc.G(2, ue6.M0(2131743353, null));
-                            G3.M((tL_chatBannedRights.invite_users || tL_chatBannedRights2.invite_users) ? false : true);
-                            G3.u = tL_chatBannedRights2.invite_users;
-                            arrayList.add(G3);
-                            hdc G4 = hdc.G(3, ue6.M0(2131743334, null));
-                            G4.M((tL_chatBannedRights.pin_messages || tL_chatBannedRights2.pin_messages) ? false : true);
-                            G4.u = tL_chatBannedRights2.pin_messages;
-                            arrayList.add(G4);
-                            hdc G5 = hdc.G(4, ue6.M0(2131743358, null));
-                            G5.M((tL_chatBannedRights.change_info || tL_chatBannedRights2.change_info) ? false : true);
-                            G5.u = tL_chatBannedRights2.change_info;
-                            arrayList.add(G5);
-                            if (sf3Var.R1) {
-                                hdc G6 = hdc.G(5, ue6.M0(2131751657, null));
-                                G6.M((tL_chatBannedRights.manage_topics || tL_chatBannedRights2.manage_topics) ? false : true);
-                                G6.u = tL_chatBannedRights2.manage_topics;
-                                arrayList.add(G6);
-                            }
-                        }
-                        if (sf3Var.f2) {
-                            boolean d = rf3Var2.d();
-                            boolean z = sf3Var.X1;
-                            String M03 = ue6.M0(!d ? z ? 2131751436 : 2131751434 : z ? 2131751435 : 2131751433, null);
-                            hdc hdcVar3 = new hdc(38);
-                            hdcVar3.d = 1;
-                            hdcVar3.p = M03;
-                            hdcVar3.f = !sf3Var.X1;
-                            hdcVar3.r = true;
-                            arrayList.add(hdcVar3);
-                            objArr = false;
-                            if (sf3Var.h2 == 0) {
-                                if (objArr != false) {
-                                    arrayList.add(hdc.E(gl.M(12.0f)));
+                                ArrayList arrayList2 = new ArrayList();
+                                arrayList2.add(jf3Var);
+                                int i8 = i7 + 1;
+                                while (i8 < i6) {
+                                    jf3 jf3Var2 = (jf3) l2.get(i8);
+                                    int i9 = i3;
+                                    if (jf3Var2.a() == 2 && jf3Var.b(jf3Var2)) {
+                                        arrayList2.add(jf3Var2);
+                                        zArr[i8] = true;
+                                    }
+                                    i8++;
+                                    i3 = i9;
                                 }
-                                String M04 = ue6.M0(2131751920, null);
-                                hdc hdcVar4 = new hdc(39);
-                                hdcVar4.d = or7.n1;
-                                hdcVar4.m = M04;
-                                hdcVar4.A = 0;
-                                hdcVar4.M(sf3Var.g2);
-                                arrayList.add(hdcVar4);
-                                TL_communities.ParticipantJoinedChats participantJoinedChats = sf3Var.i2;
-                                arrayList.add(hdc.C(or7.o1, gl.E2(gl.O2(ue6.G(participantJoinedChats != null ? participantJoinedChats.joined_chat_ids.size() : 1, "CommunityBanFromCommunityInfo", new Object[0]), -1, 0, new mf3(sf3Var, b2), null), true)));
-                                break;
+                                randomAccess = arrayList2;
                             }
+                            i2 = i3;
+                            arrayList.add(randomAccess);
                         }
-                    }
-                    objArr = true;
-                    if (sf3Var.h2 == 0) {
+                        i7++;
+                        i3 = i2;
                     }
                 }
-                break;
-            default:
-                TL_communities.ParticipantJoinedChats participantJoinedChats2 = (TL_communities.ParticipantJoinedChats) obj;
-                if (participantJoinedChats2 != null) {
-                    sf3Var.i2 = participantJoinedChats2;
-                    sf3Var.O1.O(true);
-                    break;
-                }
-                break;
+            }
+            i4++;
+            jx4Var2 = jx4Var;
+            i3 = i3;
+        }
+        if (arrayList.isEmpty()) {
+            return null;
+        }
+        List list = (List) Collections.max(arrayList, comparator);
+        int[] iArr2 = new int[list.size()];
+        for (int i10 = 0; i10 < list.size(); i10++) {
+            iArr2[i10] = ((jf3) list.get(i10)).c;
+        }
+        jf3 jf3Var3 = (jf3) list.get(0);
+        return Pair.create(new e94(jf3Var3.b, iArr2), Integer.valueOf(jf3Var3.a));
+    }
+
+    public final void i(a8c a8cVar) {
+        if (a8cVar == null) {
+            return;
+        }
+        if (a8cVar instanceof gf3) {
+            this.g = (gf3) a8cVar;
+            return;
+        }
+        ff3 ff3Var = new ff3(this.g);
+        ff3Var.d(a8cVar);
+        this.g = new gf3(ff3Var);
+    }
+
+    public final void m(a8c a8cVar) {
+        if (a8cVar instanceof gf3) {
+            n((gf3) a8cVar);
+        }
+        ff3 ff3Var = new ff3(this.f);
+        ff3Var.d(a8cVar);
+        n(new gf3(ff3Var));
+    }
+
+    public final void n(gf3 gf3Var) {
+        boolean equals = this.f.equals(gf3Var);
+        this.f = gf3Var;
+        if (equals) {
+            return;
+        }
+        if (gf3Var.A0 && this.d == null) {
+            bmd.f("DefaultTrackSelector", "Audio channel count constraints cannot be applied without reference to Context. Build the track selector instance with one of the non-deprecated constructors that take a Context argument.");
+        }
+        d94 d94Var = this.a;
+        if (d94Var != null) {
+            d94Var.h.c(10, gf3Var).b();
         }
     }
 }

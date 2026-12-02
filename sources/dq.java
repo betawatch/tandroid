@@ -1,34 +1,48 @@
 // default package
 
+import android.content.Context;
+import android.graphics.Canvas;
 import android.graphics.drawable.Drawable;
-import android.widget.ListAdapter;
+import android.util.AttributeSet;
+import android.widget.SeekBar;
+import org.telegram.messenger.beta.R;
 
-/* compiled from: r8-map-id-f62e236920763c998eb624a0ee24bec0d616b5d14d253ce5ce80e1d3a8d76c43 */
+/* compiled from: r8-map-id-a1fbd2bd6d1f506293aad2a8b3024b9d8b92e90e827b38a0958e3a1a37fff2c9 */
 /* loaded from: classes.dex */
-public interface dq {
-    boolean a();
+public class dq extends SeekBar {
+    public final eq a;
 
-    int b();
+    public dq(Context context, AttributeSet attributeSet) {
+        super(context, attributeSet, R.attr.seekBarStyle);
+        zwb.a(getContext(), this);
+        eq eqVar = new eq(this);
+        this.a = eqVar;
+        eqVar.D(attributeSet, R.attr.seekBarStyle);
+    }
 
-    void c(int i);
+    @Override // android.widget.AbsSeekBar, android.widget.ProgressBar, android.view.View
+    public void drawableStateChanged() {
+        super.drawableStateChanged();
+        eq eqVar = this.a;
+        dq dqVar = eqVar.r;
+        Drawable drawable = eqVar.s;
+        if (drawable != null && drawable.isStateful() && drawable.setState(dqVar.getDrawableState())) {
+            dqVar.invalidateDrawable(drawable);
+        }
+    }
 
-    CharSequence d();
+    @Override // android.widget.AbsSeekBar, android.widget.ProgressBar, android.view.View
+    public final void jumpDrawablesToCurrentState() {
+        super.jumpDrawablesToCurrentState();
+        Drawable drawable = this.a.s;
+        if (drawable != null) {
+            drawable.jumpToCurrentState();
+        }
+    }
 
-    void dismiss();
-
-    Drawable f();
-
-    void i(CharSequence charSequence);
-
-    void j(Drawable drawable);
-
-    void k(int i);
-
-    void l(int i);
-
-    void m(int i, int i2);
-
-    int n();
-
-    void p(ListAdapter listAdapter);
+    @Override // android.widget.AbsSeekBar, android.widget.ProgressBar, android.view.View
+    public final synchronized void onDraw(Canvas canvas) {
+        super.onDraw(canvas);
+        this.a.W(canvas);
+    }
 }

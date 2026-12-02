@@ -1,94 +1,45 @@
 // default package
 
-import android.content.Context;
-import android.graphics.Paint;
-import android.graphics.PorterDuff;
-import android.graphics.PorterDuffColorFilter;
+import org.telegram.ui.Components.EditTextBoldCursor;
 
-/* compiled from: r8-map-id-f62e236920763c998eb624a0ee24bec0d616b5d14d253ce5ce80e1d3a8d76c43 */
+/* compiled from: r8-map-id-a1fbd2bd6d1f506293aad2a8b3024b9d8b92e90e827b38a0958e3a1a37fff2c9 */
 /* loaded from: classes2.dex */
-public final class t3b extends e0b {
-    public Paint[] r;
-    public final /* synthetic */ short s;
-    public final /* synthetic */ byte w;
+public final /* synthetic */ class t3b implements Runnable {
+    public final /* synthetic */ byte a;
+    public final /* synthetic */ EditTextBoldCursor b;
+    public final /* synthetic */ ky0[] c;
 
-    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
-    /* JADX WARN: Multi-variable type inference failed */
-    public t3b(Context context, int i, int i2) {
-        super(context);
-        this.s = i;
-        this.w = i2;
-        c();
+    public /* synthetic */ t3b(ky0[] ky0VarArr, EditTextBoldCursor editTextBoldCursor) {
+        this.a = (byte) 0;
+        this.c = ky0VarArr;
+        this.b = editTextBoldCursor;
     }
 
-    @Override // e0b
-    public final void a() {
-        int f;
-        float f2;
-        int i;
-        int i2;
-        d0b d0bVar = new d0b(this.s);
-        this.a = d0bVar;
-        d0bVar.N = or7.p1;
-        int i3 = 0;
-        d0bVar.L = false;
-        d0bVar.G = false;
-        d0bVar.J = true;
-        d0bVar.H = true;
-        d0bVar.I = false;
-        d0bVar.m = true;
-        d0bVar.h = true;
-        byte b = this.w;
-        if (b == 1) {
-            d0bVar.k = gl.M(24.0f);
-        }
-        this.r = new Paint[b == 2 ? 40 : 20];
-        while (true) {
-            Paint[] paintArr = this.r;
-            if (i3 >= paintArr.length) {
+    @Override // java.lang.Runnable
+    public final void run() {
+        byte b = this.a;
+        ky0[] ky0VarArr = this.c;
+        EditTextBoldCursor editTextBoldCursor = this.b;
+        switch (b) {
+            case 0:
+                ky0VarArr[0].r0(true);
+                editTextBoldCursor.requestFocus();
+                ol.d3(new l(editTextBoldCursor, (byte) 6));
                 break;
-            }
-            paintArr[i3] = new Paint(1);
-            if (b == 2) {
-                if (i3 >= 20) {
-                    f2 = (i3 - 20) / 19.0f;
-                    i = -1005568;
-                    i2 = -2062336;
-                } else if (i3 % 5 == 0) {
-                    f = -2340;
-                } else {
-                    f2 = i3 / 19.0f;
-                    i = -10645;
-                    i2 = -20165;
-                }
-                f = yn2.f(f2, i, i2);
-            } else {
-                f = yn2.f(i3 / (this.r.length - 1), -371690, -14281);
-            }
-            this.r[i3].setColorFilter(new PorterDuffColorFilter(f, PorterDuff.Mode.SRC_IN));
-            i3++;
+            case 1:
+                ol.u1(editTextBoldCursor);
+                ky0VarArr[0].dismiss();
+                break;
+            default:
+                ol.u1(editTextBoldCursor);
+                ky0VarArr[0].dismiss();
+                break;
         }
-        d0b d0bVar2 = this.a;
-        d0bVar2.l = new l22(this, (byte) 9);
-        d0bVar2.r = (byte) 17;
-        d0bVar2.s = (byte) 18;
-        d0bVar2.t = (byte) 19;
-        if (b == 2) {
-            d0bVar2.M = true;
-            d0bVar2.r = (byte) 9;
-            d0bVar2.s = (byte) 11;
-            d0bVar2.t = (byte) 13;
-            d0bVar2.o = 1.6f;
-            d0bVar2.x = (short) 1400;
-            d0bVar2.y = (short) 1600;
-            d0bVar2.K = true;
-        }
-        d0bVar2.P = etb.G6;
-        d0bVar2.c();
     }
 
-    @Override // e0b
-    public final int getStarsRectWidth() {
-        return getMeasuredWidth();
+    public /* synthetic */ t3b(EditTextBoldCursor editTextBoldCursor, ky0[] ky0VarArr, byte b) {
+        this.a = b;
+        this.b = editTextBoldCursor;
+        this.c = ky0VarArr;
     }
 }

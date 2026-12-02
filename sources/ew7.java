@@ -1,6 +1,36 @@
 // default package
 
-/* compiled from: r8-map-id-f62e236920763c998eb624a0ee24bec0d616b5d14d253ce5ce80e1d3a8d76c43 */
+import android.os.Parcel;
+import android.os.Parcelable;
+import com.google.android.gms.wallet.wobs.CommonWalletObject;
+
+/* compiled from: r8-map-id-a1fbd2bd6d1f506293aad2a8b3024b9d8b92e90e827b38a0958e3a1a37fff2c9 */
 /* loaded from: classes.dex */
-public interface ew7 {
+public final class ew7 extends c4 {
+    public static final Parcelable.Creator<ew7> CREATOR = new frf((byte) 3);
+    public final int a;
+    public final String b;
+    public final CommonWalletObject c;
+
+    public ew7(int i, String str, String str2, CommonWalletObject commonWalletObject) {
+        this.a = i;
+        this.b = str2;
+        if (i >= 3) {
+            this.c = commonWalletObject;
+            return;
+        }
+        CommonWalletObject commonWalletObject2 = new CommonWalletObject();
+        commonWalletObject2.a = str;
+        this.c = commonWalletObject2;
+    }
+
+    @Override // android.os.Parcelable
+    public final void writeToParcel(Parcel parcel, int i) {
+        int r = w4f.r(parcel, 20293);
+        w4f.q(parcel, 1, 4);
+        parcel.writeInt(this.a);
+        w4f.l(parcel, 3, this.b);
+        w4f.k(parcel, 4, this.c, i);
+        w4f.s(parcel, r);
+    }
 }

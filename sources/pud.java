@@ -1,20 +1,51 @@
 // default package
 
-/* JADX WARN: Failed to restore enum class, 'enum' modifier and super class removed */
-/* JADX WARN: Unknown enum class pattern. Please report as an issue! */
-/* compiled from: r8-map-id-f62e236920763c998eb624a0ee24bec0d616b5d14d253ce5ce80e1d3a8d76c43 */
-/* loaded from: classes.dex */
-public final class pud {
-    public static final pud a;
-    public static final /* synthetic */ pud[] b;
+import java.util.Iterator;
+import java.util.Map;
 
-    static {
-        pud pudVar = new pud("DEFAULT", 0);
-        a = pudVar;
-        b = new pud[]{pudVar, new pud("SIGNED", 1), new pud("FIXED", 2)};
+/* compiled from: r8-map-id-a1fbd2bd6d1f506293aad2a8b3024b9d8b92e90e827b38a0958e3a1a37fff2c9 */
+/* loaded from: classes.dex */
+public final class pud extends wtd {
+    public final /* synthetic */ xud s;
+
+    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
+    public pud(xud xudVar) {
+        super((byte) 4);
+        this.s = xudVar;
     }
 
-    public static pud[] values() {
-        return (pud[]) b.clone();
+    @Override // wtd
+    public final htd B() {
+        return new jud(this);
+    }
+
+    @Override // java.util.AbstractCollection, java.util.Collection, java.util.Set
+    public final boolean contains(Object obj) {
+        if (!(obj instanceof Map.Entry)) {
+            return false;
+        }
+        Map.Entry entry = (Map.Entry) obj;
+        Object obj2 = this.s.get(entry.getKey());
+        return obj2 != null && obj2.equals(entry.getValue());
+    }
+
+    @Override // wtd, java.util.Collection, java.util.Set
+    public final int hashCode() {
+        return qcf.a(this.s.entrySet());
+    }
+
+    @Override // java.util.AbstractCollection, java.util.Collection, java.lang.Iterable, java.util.Set
+    public final /* synthetic */ Iterator iterator() {
+        return A().listIterator(0);
+    }
+
+    @Override // java.util.AbstractCollection, java.util.Collection, java.util.Set
+    public final int size() {
+        return this.s.d.size();
+    }
+
+    @Override // tad
+    public final vfc u() {
+        return A().listIterator(0);
     }
 }

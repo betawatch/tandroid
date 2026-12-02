@@ -1,48 +1,132 @@
 // default package
 
-import android.util.JsonReader;
-import android.util.JsonToken;
-import java.io.BufferedReader;
-import java.io.IOException;
+import java.util.Arrays;
+import java.util.HashMap;
 
-/* compiled from: r8-map-id-f62e236920763c998eb624a0ee24bec0d616b5d14d253ce5ce80e1d3a8d76c43 */
+/* compiled from: r8-map-id-a1fbd2bd6d1f506293aad2a8b3024b9d8b92e90e827b38a0958e3a1a37fff2c9 */
 /* loaded from: classes.dex */
 public final class oa0 {
-    public final long a;
+    public final String a;
+    public final Integer b;
+    public final m54 c;
+    public final long d;
+    public final long e;
+    public final HashMap f;
+    public final Integer g;
+    public final String h;
+    public final byte[] i;
+    public final byte[] j;
 
-    public oa0(long j) {
-        this.a = j;
+    public oa0(String str, Integer num, m54 m54Var, long j, long j2, HashMap hashMap, Integer num2, String str2, byte[] bArr, byte[] bArr2) {
+        this.a = str;
+        this.b = num;
+        this.c = m54Var;
+        this.d = j;
+        this.e = j2;
+        this.f = hashMap;
+        this.g = num2;
+        this.h = str2;
+        this.i = bArr;
+        this.j = bArr2;
     }
 
-    public static oa0 a(BufferedReader bufferedReader) {
-        JsonReader jsonReader = new JsonReader(bufferedReader);
-        try {
-            jsonReader.beginObject();
-            while (jsonReader.hasNext()) {
-                if (jsonReader.nextName().equals("nextRequestWaitMillis")) {
-                    return jsonReader.peek() == JsonToken.STRING ? new oa0(Long.parseLong(jsonReader.nextString())) : new oa0(jsonReader.nextLong());
-                }
-                jsonReader.skipValue();
-            }
-            throw new IOException("Response is missing nextRequestWaitMillis field.");
-        } finally {
-            jsonReader.close();
+    public final String a(String str) {
+        String str2 = (String) this.f.get(str);
+        return str2 == null ? "" : str2;
+    }
+
+    public final int b(String str) {
+        String str2 = (String) this.f.get(str);
+        if (str2 == null) {
+            return 0;
         }
+        return Integer.valueOf(str2).intValue();
+    }
+
+    public final na0 c() {
+        na0 na0Var = new na0();
+        String str = this.a;
+        if (str == null) {
+            h7d.j("Null transportName");
+            return null;
+        }
+        na0Var.a = str;
+        na0Var.c = this.b;
+        na0Var.d = this.g;
+        na0Var.b = this.h;
+        na0Var.i = this.i;
+        na0Var.j = this.j;
+        m54 m54Var = this.c;
+        if (m54Var == null) {
+            h7d.j("Null encodedPayload");
+            return null;
+        }
+        na0Var.e = m54Var;
+        na0Var.f = Long.valueOf(this.d);
+        na0Var.g = Long.valueOf(this.e);
+        na0Var.h = new HashMap(this.f);
+        return na0Var;
     }
 
     public final boolean equals(Object obj) {
         if (obj == this) {
             return true;
         }
-        return (obj instanceof oa0) && this.a == ((oa0) obj).a;
+        if (!(obj instanceof oa0)) {
+            return false;
+        }
+        oa0 oa0Var = (oa0) obj;
+        if (!this.a.equals(oa0Var.a)) {
+            return false;
+        }
+        Integer num = oa0Var.b;
+        Integer num2 = this.b;
+        if (num2 == null) {
+            if (num != null) {
+                return false;
+            }
+        } else if (!num2.equals(num)) {
+            return false;
+        }
+        if (!this.c.equals(oa0Var.c) || this.d != oa0Var.d || this.e != oa0Var.e || !this.f.equals(oa0Var.f)) {
+            return false;
+        }
+        Integer num3 = oa0Var.g;
+        Integer num4 = this.g;
+        if (num4 == null) {
+            if (num3 != null) {
+                return false;
+            }
+        } else if (!num4.equals(num3)) {
+            return false;
+        }
+        String str = oa0Var.h;
+        String str2 = this.h;
+        if (str2 == null) {
+            if (str != null) {
+                return false;
+            }
+        } else if (!str2.equals(str)) {
+            return false;
+        }
+        return Arrays.equals(this.i, oa0Var.i) && Arrays.equals(this.j, oa0Var.j);
     }
 
     public final int hashCode() {
-        long j = this.a;
-        return 1000003 ^ ((int) ((j >>> 32) ^ j));
+        int hashCode = (this.a.hashCode() ^ 1000003) * 1000003;
+        Integer num = this.b;
+        int hashCode2 = (((hashCode ^ (num == null ? 0 : num.hashCode())) * 1000003) ^ this.c.hashCode()) * 1000003;
+        long j = this.d;
+        int i = (hashCode2 ^ ((int) ((j >>> 32) ^ j))) * 1000003;
+        long j2 = this.e;
+        int hashCode3 = (((i ^ ((int) ((j2 >>> 32) ^ j2))) * 1000003) ^ this.f.hashCode()) * 1000003;
+        Integer num2 = this.g;
+        int hashCode4 = (hashCode3 ^ (num2 == null ? 0 : num2.hashCode())) * 1000003;
+        String str = this.h;
+        return ((((hashCode4 ^ (str != null ? str.hashCode() : 0)) * 1000003) ^ Arrays.hashCode(this.i)) * 1000003) ^ Arrays.hashCode(this.j);
     }
 
     public final String toString() {
-        return rw6.q(new StringBuilder("LogResponse{nextRequestWaitMillis="), this.a, "}");
+        return "EventInternal{transportName=" + this.a + ", code=" + this.b + ", encodedPayload=" + this.c + ", eventMillis=" + this.d + ", uptimeMillis=" + this.e + ", autoMetadata=" + this.f + ", productId=" + this.g + ", pseudonymousId=" + this.h + ", experimentIdsClear=" + Arrays.toString(this.i) + ", experimentIdsEncrypted=" + Arrays.toString(this.j) + "}";
     }
 }

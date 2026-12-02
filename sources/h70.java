@@ -1,35 +1,26 @@
 // default package
 
-import android.view.View;
+/* compiled from: r8-map-id-a1fbd2bd6d1f506293aad2a8b3024b9d8b92e90e827b38a0958e3a1a37fff2c9 */
+/* loaded from: classes.dex */
+public final class h70 implements xv7 {
+    public static final h70 a = new h70();
+    public static final ld4 b = ld4.c("batteryLevel");
+    public static final ld4 c = ld4.c("batteryVelocity");
+    public static final ld4 d = ld4.c("proximityOn");
+    public static final ld4 e = ld4.c("orientation");
+    public static final ld4 f = ld4.c("ramUsed");
+    public static final ld4 g = ld4.c("diskUsed");
 
-/* compiled from: r8-map-id-f62e236920763c998eb624a0ee24bec0d616b5d14d253ce5ce80e1d3a8d76c43 */
-/* loaded from: classes2.dex */
-public final /* synthetic */ class h70 implements View.OnClickListener {
-    public final /* synthetic */ byte a;
-    public final /* synthetic */ xn8 b;
-
-    public /* synthetic */ h70(xn8 xn8Var, byte b) {
-        this.a = b;
-        this.b = xn8Var;
-    }
-
-    @Override // android.view.View.OnClickListener
-    public final void onClick(View view) {
-        byte b = this.a;
-        xn8 xn8Var = this.b;
-        switch (b) {
-            case 0:
-                xn8Var.b(true);
-                break;
-            case 1:
-                xn8Var.b(true);
-                break;
-            case 2:
-                xn8Var.b(true);
-                break;
-            default:
-                xn8Var.b(true);
-                break;
-        }
+    @Override // o54
+    public final void a(Object obj, Object obj2) {
+        p13 p13Var = (p13) obj;
+        yv7 yv7Var = (yv7) obj2;
+        yv7Var.a(b, ((ca0) p13Var).a);
+        ca0 ca0Var = (ca0) p13Var;
+        yv7Var.e(c, ca0Var.b);
+        yv7Var.d(d, ca0Var.c);
+        yv7Var.e(e, ca0Var.d);
+        yv7Var.g(f, ca0Var.e);
+        yv7Var.g(g, ca0Var.f);
     }
 }

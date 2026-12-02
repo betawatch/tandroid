@@ -1,266 +1,182 @@
 // default package
 
-import android.os.Handler;
-import android.os.Looper;
-import android.text.Spannable;
-import android.text.SpannableString;
-import android.text.Spanned;
-import java.util.ArrayList;
-import java.util.Arrays;
-import java.util.concurrent.locks.ReentrantReadWriteLock;
+import android.os.Bundle;
+import android.util.Pair;
+import j$.util.Objects;
+import java.util.HashMap;
+import java.util.HashSet;
+import org.telegram.tgnet.RequestDelegate;
+import org.telegram.tgnet.TLObject;
+import org.telegram.tgnet.TLRPC;
+import org.telegram.tgnet.Vector;
+import org.telegram.tgnet.tl.TL_account;
+import org.telegram.ui.FiltersSetupActivity;
+import org.telegram.ui.LaunchActivity;
 
-/* compiled from: r8-map-id-f62e236920763c998eb624a0ee24bec0d616b5d14d253ce5ce80e1d3a8d76c43 */
-/* loaded from: classes.dex */
-public final class py3 {
-    public static final Object i = new Object();
-    public static volatile py3 j;
-    public final ReentrantReadWriteLock a;
-    public final qs b;
-    public volatile byte c;
-    public final Handler d;
-    public final sj e;
-    public final oy3 f;
-    public final boolean g;
-    public final kc3 h;
+/* compiled from: r8-map-id-a1fbd2bd6d1f506293aad2a8b3024b9d8b92e90e827b38a0958e3a1a37fff2c9 */
+/* loaded from: classes2.dex */
+public final /* synthetic */ class py3 implements RequestDelegate {
+    public final /* synthetic */ byte a;
+    public final /* synthetic */ Object b;
+    public final /* synthetic */ Object c;
 
-    public py3(vp4 vp4Var) {
-        ReentrantReadWriteLock reentrantReadWriteLock = new ReentrantReadWriteLock();
-        this.a = reentrantReadWriteLock;
-        this.c = (byte) 3;
-        oy3 oy3Var = vp4Var.a;
-        this.f = oy3Var;
-        boolean z = vp4Var.b;
-        this.g = z;
-        this.h = vp4Var.c;
-        this.d = new Handler(Looper.getMainLooper());
-        this.b = new qs(0);
-        sj sjVar = new sj(this);
-        this.e = sjVar;
-        reentrantReadWriteLock.writeLock().lock();
-        if (!z) {
-            try {
-                this.c = (byte) 0;
-            } catch (Throwable th) {
-                this.a.writeLock().unlock();
-                throw th;
-            }
-        }
-        reentrantReadWriteLock.writeLock().unlock();
-        if (b() == 0) {
-            try {
-                oy3Var.b(new ly3(sjVar));
-            } catch (Throwable th2) {
-                d(th2);
-            }
-        }
+    public /* synthetic */ py3(Object obj, Object obj2, byte b) {
+        this.a = b;
+        this.b = obj;
+        this.c = obj2;
     }
 
-    public static py3 a() {
-        py3 py3Var;
-        synchronized (i) {
-            py3Var = j;
-            if (!(py3Var != null)) {
-                throw new IllegalStateException("EmojiCompat is not initialized.\n\nYou must initialize EmojiCompat prior to referencing the EmojiCompat instance.\n\nThe most likely cause of this error is disabling the EmojiCompatInitializer\neither explicitly in AndroidManifest.xml, or by including\nandroidx.emoji2:emoji2-bundled.\n\nAutomatic initialization is typically performed by EmojiCompatInitializer. If\nyou are not expecting to initialize EmojiCompat manually in your application,\nplease check to ensure it has not been removed from your APK's manifest. You can\ndo this in Android Studio using Build > Analyze APK.\n\nIn the APK Analyzer, ensure that the startup entry for\nEmojiCompatInitializer and InitializationProvider is present in\n AndroidManifest.xml. If it is missing or contains tools:node=\"remove\", and you\nintend to use automatic configuration, verify:\n\n  1. Your application does not include emoji2-bundled\n  2. All modules do not contain an exclusion manifest rule for\n     EmojiCompatInitializer or InitializationProvider. For more information\n     about manifest exclusions see the documentation for the androidx startup\n     library.\n\nIf you intend to use emoji2-bundled, please call EmojiCompat.init. You can\nlearn more in the documentation for BundledEmojiCompatConfig.\n\nIf you intended to perform manual configuration, it is recommended that you call\nEmojiCompat.init immediately on application startup.\n\nIf you still cannot resolve this issue, please open a bug with your specific\nconfiguration to help improve error message.");
-            }
-        }
-        return py3Var;
-    }
-
-    public final int b() {
-        this.a.readLock().lock();
-        try {
-            return this.c;
-        } finally {
-            this.a.readLock().unlock();
-        }
-    }
-
-    public final void c() {
-        if (!(this.g)) {
-            rmb.g("Set metadataLoadStrategy to LOAD_STRATEGY_MANUAL to execute manual loading");
-            return;
-        }
-        if (b() == 1) {
-            return;
-        }
-        this.a.writeLock().lock();
-        try {
-            if (this.c == 0) {
-                return;
-            }
-            this.c = (byte) 0;
-            this.a.writeLock().unlock();
-            sj sjVar = this.e;
-            py3 py3Var = (py3) sjVar.b;
-            try {
-                py3Var.f.b(new ly3(sjVar));
-            } catch (Throwable th) {
-                py3Var.d(th);
-            }
-        } finally {
-            this.a.writeLock().unlock();
-        }
-    }
-
-    public final void d(Throwable th) {
-        ArrayList arrayList = new ArrayList();
-        this.a.writeLock().lock();
-        try {
-            this.c = (byte) 2;
-            arrayList.addAll(this.b);
-            this.b.clear();
-            this.a.writeLock().unlock();
-            this.d.post(new ny3(arrayList, this.c, th));
-        } catch (Throwable th2) {
-            this.a.writeLock().unlock();
-            throw th2;
-        }
-    }
-
-    /* JADX WARN: Code restructure failed: missing block: B:108:0x0163, code lost:
-    
-        if (r0 != false) goto L98;
-     */
-    /* JADX WARN: Code restructure failed: missing block: B:109:0x0168, code lost:
-    
-        ((jta) r13).b();
-     */
-    /* JADX WARN: Code restructure failed: missing block: B:110:0x016e, code lost:
-    
-        return r13;
-     */
-    /* JADX WARN: Code restructure failed: missing block: B:112:0x0166, code lost:
-    
-        if (r0 == false) goto L104;
-     */
-    /* JADX WARN: Removed duplicated region for block: B:36:0x0086 A[Catch: all -> 0x016f, TryCatch #0 {all -> 0x016f, blocks: (B:28:0x0054, B:30:0x0075, B:32:0x007f, B:34:0x0082, B:36:0x0086, B:38:0x0096, B:40:0x0099, B:44:0x00a6, B:46:0x00ac, B:51:0x00cb, B:73:0x00d6, B:77:0x00e4, B:78:0x00ee, B:63:0x00ff, B:66:0x0106, B:54:0x010b, B:56:0x0116, B:84:0x011d, B:86:0x0121, B:88:0x0129, B:90:0x012d, B:93:0x0135, B:96:0x0143, B:97:0x0149, B:99:0x0159, B:114:0x0050, B:116:0x005d, B:118:0x0061, B:120:0x006e), top: B:113:0x0050 }] */
-    /*
-        Code decompiled incorrectly, please refer to instructions dump.
-    */
-    public final CharSequence e(int i2, int i3, CharSequence charSequence) {
-        int i4;
-        ddc[] ddcVarArr;
-        cfc cfcVar = null;
-        if (!(b() == 1)) {
-            rmb.g("Not initialized yet");
-            return null;
-        }
-        if (i2 < 0) {
-            te6.i("start cannot be negative");
-            return null;
-        }
-        if (i3 < 0) {
-            te6.i("end cannot be negative");
-            return null;
-        }
-        if (!(i2 <= i3)) {
-            te6.i("start should be <= than end");
-            return null;
-        }
-        if (charSequence == null) {
-            return null;
-        }
-        if (!(i2 <= charSequence.length())) {
-            te6.i("start should be < than charSequence length");
-            return null;
-        }
-        if (!(i3 <= charSequence.length())) {
-            te6.i("end should be < than charSequence length");
-            return null;
-        }
-        if (charSequence.length() != 0 && i2 != i3) {
-            ni2 ni2Var = (ni2) this.e.a;
-            ni2Var.getClass();
-            boolean z = charSequence instanceof jta;
-            if (z) {
-                ((jta) charSequence).a();
-            } else {
-                try {
-                    if (!(charSequence instanceof Spannable)) {
-                        if ((charSequence instanceof Spanned) && ((Spanned) charSequence).nextSpanTransition(i2 - 1, i3 + 1, ddc.class) <= i3) {
-                            cfcVar = new cfc(charSequence);
-                        }
-                        if (cfcVar != null && (ddcVarArr = (ddc[]) cfcVar.b.getSpans(i2, i3, ddc.class)) != null && ddcVarArr.length > 0) {
-                            for (ddc ddcVar : ddcVarArr) {
-                                int spanStart = cfcVar.b.getSpanStart(ddcVar);
-                                int spanEnd = cfcVar.b.getSpanEnd(ddcVar);
-                                if (spanStart != i3) {
-                                    cfcVar.removeSpan(ddcVar);
-                                }
-                                i2 = Math.min(spanStart, i2);
-                                i3 = Math.max(spanEnd, i3);
-                            }
-                        }
-                        if (i2 == i3 && i2 < charSequence.length()) {
-                            wz3 wz3Var = new wz3((mj7) ((sda) ni2Var.b).c);
-                            int codePointAt = Character.codePointAt(charSequence, i2);
-                            cfc cfcVar2 = cfcVar;
-                            int i5 = 0;
-                            loop1: while (true) {
-                                i4 = i2;
-                                while (i2 < i3 && i5 < Integer.MAX_VALUE) {
-                                    int a = wz3Var.a(codePointAt);
-                                    if (a == 1) {
-                                        i4 += Character.charCount(Character.codePointAt(charSequence, i4));
-                                        if (i4 < i3) {
-                                            codePointAt = Character.codePointAt(charSequence, i4);
-                                        }
-                                        i2 = i4;
-                                    } else if (a == 2) {
-                                        i2 += Character.charCount(codePointAt);
-                                        if (i2 < i3) {
-                                            codePointAt = Character.codePointAt(charSequence, i2);
-                                        }
-                                    } else if (a == 3) {
-                                        if (!ni2Var.w(charSequence, i4, i2, ((mj7) wz3Var.f).b)) {
-                                            if (cfcVar2 == null) {
-                                                cfcVar2 = new cfc((Spannable) new SpannableString(charSequence));
-                                            }
-                                            cfcVar2.setSpan(new ddc(((mj7) wz3Var.f).b), i4, i2, 33);
-                                            i5++;
-                                        }
-                                    }
-                                }
-                            }
-                            if (wz3Var.a == 2 && ((mj7) wz3Var.e).b != null && ((wz3Var.c > 1 || wz3Var.d()) && i5 < Integer.MAX_VALUE && !ni2Var.w(charSequence, i4, i2, ((mj7) wz3Var.e).b))) {
-                                if (cfcVar2 == null) {
-                                    cfcVar2 = new cfc(charSequence);
-                                }
-                                cfcVar2.setSpan(new ddc(((mj7) wz3Var.e).b), i4, i2, 33);
-                            }
-                            if (cfcVar2 != null) {
-                                return cfcVar2.b;
-                            }
+    @Override // org.telegram.tgnet.RequestDelegate
+    public final void run(TLObject tLObject, TLRPC.TL_error tL_error) {
+        byte b = this.a;
+        byte b2 = 8;
+        byte b3 = 2;
+        byte b4 = 1;
+        byte b5 = 0;
+        Object obj = this.c;
+        Object obj2 = this.b;
+        switch (b) {
+            case 0:
+                ol.d3(new dx2((qy3) obj2, (String) obj, tLObject, (byte) 19));
+                break;
+            case 1:
+                ol.d3(new c24((bh4) obj2, (pd) obj, (byte) 24));
+                break;
+            case 2:
+                ol.d3(new c24((hi4) obj2, (pd) obj, (byte) 28));
+                break;
+            case 3:
+                ol.d3(new ph4((bi4) obj2, tL_error, (zh4) obj, b4));
+                break;
+            case 4:
+                FiltersSetupActivity filtersSetupActivity = (FiltersSetupActivity) obj2;
+                filtersSetupActivity.getClass();
+                ol.d3(new ji4(filtersSetupActivity, (TLRPC.TL_messages_toggleDialogFilterTags) obj, b3));
+                break;
+            case 5:
+                ol.d3(new cp1((iq4) obj2, tL_error, tLObject, (qic) obj, false, (byte) 20));
+                break;
+            case 6:
+                ol.d3(new ji4((iq4) obj2, (Pair) obj, b2));
+                break;
+            case 7:
+                ol.d3(new ph4(b2, (rw4) obj2, (zg7) obj, tLObject));
+                break;
+            case 8:
+                ol.d3(new ph4(obj2, obj, (Object) tLObject, (byte) 9));
+                break;
+            case 9:
+                ol.d3(new z95((oc5) obj2, tL_error, tLObject, (String) obj, (byte) 3));
+                break;
+            case 10:
+                dh5 dh5Var = (dh5) obj2;
+                if (Objects.equals(dh5Var.a.e, (String) obj)) {
+                    ol.d3(new ji4(dh5Var, tLObject, (byte) 26));
+                    break;
+                }
+                break;
+            case 11:
+                ol.d3(new z95((mh5) obj2, tL_error, tLObject, (TLRPC.TL_channels_getParticipants) obj, (byte) 6));
+                break;
+            case 12:
+                tv5 tv5Var = (tv5) obj2;
+                String str = (String) obj;
+                if (tLObject instanceof Vector) {
+                    Vector vector = (Vector) tLObject;
+                    if (!vector.objects.isEmpty()) {
+                        TLRPC.LangPackString langPackString = (TLRPC.LangPackString) vector.objects.get(0);
+                        if (langPackString instanceof TLRPC.TL_langPackString) {
+                            ol.d3(new ph4((Object) tv5Var, langPackString, (Object) str, (byte) 27));
+                            break;
                         }
                     }
-                } finally {
-                    if (z) {
-                        ((jta) charSequence).b();
+                }
+                break;
+            case 13:
+                String str2 = LaunchActivity.C1;
+                ol.d3(new z95((pd) obj2, tLObject, (u8) obj, tL_error, (byte) 10));
+                break;
+            case 14:
+                String str3 = LaunchActivity.C1;
+                ol.d3(new pw5((LaunchActivity) obj2, tLObject, (wtb) obj, false, (byte) 5));
+                break;
+            case 15:
+                ol.d3(new z95((g96) obj2, (TLRPC.TL_chatInviteExported) obj, tL_error, tLObject, (byte) 11));
+                break;
+            case 16:
+                ol.d3(new pw5((ca6) obj2, tLObject, (String) obj, false, (byte) 11));
+                break;
+            case 17:
+                ol.d3(new pw5((z96) obj2, tLObject, (TLRPC.User) obj, false, (byte) 12));
+                break;
+            case 18:
+                ol.d3(new z95((z96) obj2, tLObject, (HashSet) obj, tL_error, (byte) 13));
+                break;
+            case 19:
+                sl6 sl6Var = (sl6) obj2;
+                Bundle bundle = (Bundle) obj;
+                if (tLObject != null && !(((TLRPC.auth_SentCode) tLObject).type instanceof TLRPC.TL_auth_sentCodeTypeFirebaseSms)) {
+                    ol.d3(new pw5(sl6Var, bundle, tLObject, (byte) 21));
+                    break;
+                } else {
+                    ol.d3(new ki6(sl6Var, b3));
+                    break;
+                }
+            case 20:
+                ol.d3(new z95((xj6) obj2, tLObject, (String) obj, tL_error, (byte) 17));
+                break;
+            case 21:
+                ol.d3(new pw5((vk6) obj2, tL_error, (TL_account.confirmPhone) obj, (byte) 25));
+                break;
+            case 22:
+                ol.d3(new jl6((rl6) obj2, tLObject, (HashMap) obj, b5));
+                break;
+            case 23:
+                ol.d3(new z95((rl6) obj2, tL_error, tLObject, (String) obj, (byte) 21));
+                break;
+            case 24:
+                hw6 hw6Var = (hw6) obj2;
+                TLRPC.TL_messages_saveGif tL_messages_saveGif = (TLRPC.TL_messages_saveGif) obj;
+                if (tL_error != null && qf4.r(tL_error.text)) {
+                    hw6Var.getFileRefController().u(new Object[]{tL_messages_saveGif}, "gif");
+                    break;
+                }
+                break;
+            case 25:
+                ol.d3(new jl6(obj2, (Object) tLObject, obj, (byte) 6));
+                break;
+            case 26:
+                hw6 hw6Var2 = (hw6) obj2;
+                c05 c05Var = (c05) obj;
+                int currentTimeMillis = (int) (System.currentTimeMillis() / 1000);
+                if (tLObject instanceof TLRPC.TL_attachMenuBotsNotModified) {
+                    hw6Var2.x1(null, 0L, currentTimeMillis, false);
+                } else if (tLObject instanceof TLRPC.TL_attachMenuBots) {
+                    TLRPC.TL_attachMenuBots tL_attachMenuBots = (TLRPC.TL_attachMenuBots) tLObject;
+                    hw6Var2.x1(tL_attachMenuBots, tL_attachMenuBots.hash, currentTimeMillis, false);
+                }
+                if (c05Var != null) {
+                    ol.d3(c05Var);
+                    break;
+                }
+                break;
+            case 27:
+                ol.d3(new jl6((byte) 14, obj2, obj, tLObject));
+                break;
+            case 28:
+                ol.d3(new jl6(obj2, (Object) tLObject, obj, (byte) 18));
+                break;
+            default:
+                zg7 zg7Var = (zg7) obj2;
+                ip2 ip2Var = (ip2) obj;
+                if (tL_error == null) {
+                    zg7Var.X3((TLRPC.Updates) tLObject, false);
+                    if (ip2Var != null) {
+                        ol.d3(ip2Var);
+                        break;
                     }
                 }
-            }
-            cfcVar = new cfc((Spannable) charSequence);
-            if (cfcVar != null) {
-                while (r6 < r5) {
-                }
-            }
-            if (i2 == i3) {
-            }
-        }
-        return charSequence;
-    }
-
-    public final void f(my3 my3Var) {
-        c2f.a(my3Var, "initCallback cannot be null");
-        this.a.writeLock().lock();
-        try {
-            if (this.c == 1 || this.c == 2) {
-                this.d.post(new ny3(Arrays.asList(my3Var), this.c, null));
-            } else {
-                this.b.add(my3Var);
-            }
-        } finally {
-            this.a.writeLock().unlock();
+                break;
         }
     }
 }

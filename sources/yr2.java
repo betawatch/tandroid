@@ -1,39 +1,58 @@
 // default package
 
-import android.os.StrictMode;
-import com.google.firebase.concurrent.ExecutorsRegistrar;
-import java.util.Collections;
-import java.util.concurrent.Executors;
-import java.util.concurrent.ScheduledExecutorService;
+import android.os.Bundle;
+import java.util.ArrayList;
+import java.util.HashMap;
 
-/* compiled from: r8-map-id-f62e236920763c998eb624a0ee24bec0d616b5d14d253ce5ce80e1d3a8d76c43 */
+/* compiled from: r8-map-id-a1fbd2bd6d1f506293aad2a8b3024b9d8b92e90e827b38a0958e3a1a37fff2c9 */
 /* loaded from: classes.dex */
-public final /* synthetic */ class yr2 implements o19 {
+public final /* synthetic */ class yr2 {
     public final /* synthetic */ byte a;
+    public final /* synthetic */ fs2 b;
 
-    public /* synthetic */ yr2(byte b) {
+    public /* synthetic */ yr2(fs2 fs2Var, byte b) {
         this.a = b;
+        this.b = fs2Var;
     }
 
-    @Override // o19
-    public final Object get() {
-        switch (this.a) {
+    public final void a() {
+        byte b = this.a;
+        fs2 fs2Var = this.b;
+        switch (b) {
             case 0:
-                return Collections.EMPTY_SET;
-            case 1:
-                return ExecutorsRegistrar.a();
-            case 2:
-                k56 k56Var = ExecutorsRegistrar.a;
-                return new hf3(Executors.newFixedThreadPool(Math.max(2, Runtime.getRuntime().availableProcessors()), new w63("Firebase Lite", 0, new StrictMode.ThreadPolicy.Builder().detectAll().penaltyLog().build())), (ScheduledExecutorService) ExecutorsRegistrar.d.get());
-            case 3:
-                k56 k56Var2 = ExecutorsRegistrar.a;
-                return new hf3(Executors.newCachedThreadPool(new w63("Firebase Blocking", 11, null)), (ScheduledExecutorService) ExecutorsRegistrar.d.get());
-            case 4:
-                k56 k56Var3 = ExecutorsRegistrar.a;
-                return Executors.newSingleThreadScheduledExecutor(new w63("Firebase Scheduler", 0, null));
-            case 5:
+                Bundle c = ((ap) fs2Var.e.d).c("android:support:activity-result");
+                if (c != null) {
+                    zr2 zr2Var = fs2Var.x;
+                    HashMap hashMap = zr2Var.b;
+                    HashMap hashMap2 = zr2Var.a;
+                    Bundle bundle = zr2Var.g;
+                    ArrayList<Integer> integerArrayList = c.getIntegerArrayList("KEY_COMPONENT_ACTIVITY_REGISTERED_RCS");
+                    ArrayList<String> stringArrayList = c.getStringArrayList("KEY_COMPONENT_ACTIVITY_REGISTERED_KEYS");
+                    if (stringArrayList != null && integerArrayList != null) {
+                        zr2Var.d = c.getStringArrayList("KEY_COMPONENT_ACTIVITY_LAUNCHED_KEYS");
+                        bundle.putAll(c.getBundle("KEY_COMPONENT_ACTIVITY_PENDING_RESULT"));
+                        for (int i = 0; i < stringArrayList.size(); i++) {
+                            String str = stringArrayList.get(i);
+                            if (hashMap.containsKey(str)) {
+                                Integer num = (Integer) hashMap.remove(str);
+                                if (!bundle.containsKey(str)) {
+                                    hashMap2.remove(num);
+                                }
+                            }
+                            Integer num2 = integerArrayList.get(i);
+                            num2.intValue();
+                            String str2 = stringArrayList.get(i);
+                            hashMap2.put(num2, str2);
+                            zr2Var.b.put(str2, num2);
+                        }
+                        break;
+                    }
+                }
+                break;
             default:
-                return null;
+                bs4 bs4Var = (bs4) ((cs4) fs2Var).K.b;
+                bs4Var.d.b(bs4Var, bs4Var, null);
+                break;
         }
     }
 }

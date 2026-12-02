@@ -1,66 +1,26 @@
 // default package
 
-import android.app.Activity;
-import android.content.Context;
-import android.graphics.Point;
-import android.graphics.Rect;
-import android.view.View;
+import org.telegram.tgnet.TLObject;
 
-/* compiled from: r8-map-id-f62e236920763c998eb624a0ee24bec0d616b5d14d253ce5ce80e1d3a8d76c43 */
-/* loaded from: classes2.dex */
-public abstract class xra extends wra {
-    public Activity m0;
-    public final Rect n0;
-    public int o0;
-    public boolean p0;
+/* compiled from: r8-map-id-a1fbd2bd6d1f506293aad2a8b3024b9d8b92e90e827b38a0958e3a1a37fff2c9 */
+/* loaded from: classes.dex */
+public final class xra extends xy2 {
+    public Object a;
+    public zn7 b;
+    public /* synthetic */ Object c;
+    public final /* synthetic */ asa d;
+    public int e;
 
-    public xra(Context context, Activity activity) {
-        super(context, null);
-        this.n0 = new Rect();
-        setActivity(activity);
+    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
+    public xra(asa asaVar, wy2 wy2Var) {
+        super(wy2Var);
+        this.d = asaVar;
     }
 
-    @Override // wra
-    public int Q() {
-        View rootView = getRootView();
-        Rect rect = this.n0;
-        getWindowVisibleDisplayFrame(rect);
-        if (this.p0) {
-            return ((rootView.getHeight() - (rect.top != 0 ? gl.m : 0)) - gl.p1(rootView)) - (rect.bottom - rect.top);
-        }
-        int height = (this.m0.getWindow().getDecorView().getHeight() - gl.p1(rootView)) - rootView.getBottom();
-        if (height <= Math.max(gl.M(10.0f), gl.m)) {
-            return 0;
-        }
-        return height;
-    }
-
-    @Override // wra
-    public void R() {
-        if (this.n == null && this.r.isEmpty()) {
-            return;
-        }
-        this.o0 = Q();
-        Point point = gl.q;
-        post(new b88((byte) 16, (Object) this, point.x > point.y));
-    }
-
-    @Override // wra
-    public int getKeyboardHeight() {
-        return this.o0;
-    }
-
-    @Override // wra, android.widget.FrameLayout, android.view.ViewGroup, android.view.View
-    public void onLayout(boolean z, int i, int i2, int i3, int i4) {
-        super.onLayout(z, i, i2, i3, i4);
-        R();
-    }
-
-    public void setActivity(Activity activity) {
-        this.m0 = activity;
-    }
-
-    public void setWithoutWindow(boolean z) {
-        this.p0 = z;
+    @Override // ng0
+    public final Object invokeSuspend(Object obj) {
+        this.c = obj;
+        this.e |= TLObject.FLAG_31;
+        return this.d.c(null, this);
     }
 }

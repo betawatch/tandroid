@@ -1,42 +1,33 @@
 // default package
 
-import java.util.Iterator;
-import java.util.List;
+import android.widget.Toast;
+import java.util.ArrayList;
 import org.telegram.tgnet.ResultCallback;
 import org.telegram.tgnet.TLRPC;
 
-/* compiled from: r8-map-id-f62e236920763c998eb624a0ee24bec0d616b5d14d253ce5ce80e1d3a8d76c43 */
+/* compiled from: r8-map-id-a1fbd2bd6d1f506293aad2a8b3024b9d8b92e90e827b38a0958e3a1a37fff2c9 */
 /* loaded from: classes2.dex */
 public final class bg2 implements ResultCallback {
-    public final /* synthetic */ hub a;
-    public final /* synthetic */ sl1 b;
+    public final /* synthetic */ qg2 a;
+    public final /* synthetic */ eg2 b;
 
-    public bg2(hub hubVar, sl1 sl1Var) {
-        this.a = hubVar;
-        this.b = sl1Var;
+    public bg2(eg2 eg2Var, qg2 qg2Var) {
+        this.b = eg2Var;
+        this.a = qg2Var;
     }
 
     @Override // org.telegram.tgnet.ResultCallback
     public final void onComplete(Object obj) {
-        sl1 sl1Var;
-        m04 m04Var;
-        Iterator it = ((List) obj).iterator();
-        do {
-            boolean hasNext = it.hasNext();
-            sl1Var = this.b;
-            if (!hasNext) {
-                sl1Var.onComplete(null);
-                return;
-            }
-            m04Var = (m04) it.next();
-        } while (!this.a.equals(m04Var.c));
-        m04Var.k();
-        sl1Var.onComplete(m04Var);
+        qg2 qg2Var = this.a;
+        ArrayList d = qg2Var.d((qg2Var.f.c ? 2 : 0) | 5);
+        eg2 eg2Var = this.b;
+        es7.f(eg2Var.a).d(new xb2(this, d, (byte) 9));
+        eg2Var.Q1 = false;
     }
 
     @Override // org.telegram.tgnet.ResultCallback
     public final void onError(TLRPC.TL_error tL_error) {
-        this.b.onComplete(null);
+        Toast.makeText(this.b.getContext(), tL_error.text, 0).show();
     }
 
     @Override // org.telegram.tgnet.ResultCallback

@@ -1,32 +1,36 @@
 // default package
 
-/* compiled from: r8-map-id-f62e236920763c998eb624a0ee24bec0d616b5d14d253ce5ce80e1d3a8d76c43 */
-/* loaded from: classes.dex */
-public abstract class kva {
-    public static final /* synthetic */ int a = 0;
+/* compiled from: r8-map-id-a1fbd2bd6d1f506293aad2a8b3024b9d8b92e90e827b38a0958e3a1a37fff2c9 */
+/* loaded from: classes2.dex */
+public final /* synthetic */ class kva implements Runnable {
+    public final /* synthetic */ byte a;
+    public final /* synthetic */ lva b;
+    public final /* synthetic */ int c;
 
-    static {
-        Object bj9Var;
-        Object bj9Var2;
-        Exception exc = new Exception();
-        String simpleName = l9d.class.getSimpleName();
-        StackTraceElement stackTraceElement = exc.getStackTrace()[0];
-        new StackTraceElement("_COROUTINE.".concat(simpleName), "_", stackTraceElement.getFileName(), stackTraceElement.getLineNumber());
-        try {
-            bj9Var = ag0.class.getCanonicalName();
-        } catch (Throwable th) {
-            bj9Var = new bj9(th);
-        }
-        if (cj9.a(bj9Var) != null) {
-            bj9Var = "kotlin.coroutines.jvm.internal.BaseContinuationImpl";
-        }
-        try {
-            bj9Var2 = kva.class.getCanonicalName();
-        } catch (Throwable th2) {
-            bj9Var2 = new bj9(th2);
-        }
-        if (cj9.a(bj9Var2) != null) {
-            bj9Var2 = "kotlinx.coroutines.internal.StackTraceRecoveryKt";
+    public /* synthetic */ kva(lva lvaVar, int i, byte b) {
+        this.a = b;
+        this.b = lvaVar;
+        this.c = i;
+    }
+
+    @Override // java.lang.Runnable
+    public final void run() {
+        byte b = this.a;
+        byte b2 = 1;
+        int i = this.c;
+        lva lvaVar = this.b;
+        switch (b) {
+            case 0:
+                lvaVar.post(new kva(lvaVar, i, b2));
+                break;
+            default:
+                if (i == lvaVar.h) {
+                    lvaVar.f = false;
+                    lvaVar.d = true;
+                    lvaVar.b();
+                    break;
+                }
+                break;
         }
     }
 }

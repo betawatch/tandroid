@@ -1,29 +1,50 @@
 // default package
 
-import android.content.BroadcastReceiver;
-import android.content.Context;
-import android.content.Intent;
-import java.util.Iterator;
-import java.util.concurrent.atomic.AtomicReference;
+import org.telegram.tgnet.TLObject;
+import org.telegram.tgnet.TLRPC;
 
-/* compiled from: r8-map-id-f62e236920763c998eb624a0ee24bec0d616b5d14d253ce5ce80e1d3a8d76c43 */
-/* loaded from: classes.dex */
-public final class hk4 extends BroadcastReceiver {
-    public static final AtomicReference b = new AtomicReference();
-    public final Context a;
+/* compiled from: r8-map-id-a1fbd2bd6d1f506293aad2a8b3024b9d8b92e90e827b38a0958e3a1a37fff2c9 */
+/* loaded from: classes2.dex */
+public final class hk4 extends spe {
+    public final /* synthetic */ mk4 a;
 
-    public hk4(Context context) {
-        this.a = context;
+    public hk4(mk4 mk4Var) {
+        this.a = mk4Var;
     }
 
-    @Override // android.content.BroadcastReceiver
-    public final void onReceive(Context context, Intent intent) {
-        synchronized (ik4.k) {
-            Iterator it = ((is) ik4.l.values()).iterator();
-            while (it.hasNext()) {
-                ((ik4) it.next()).e();
+    @Override // spe
+    public final boolean b(int i, int i2) {
+        mk4 mk4Var = this.a;
+        kk4 kk4Var = (kk4) mk4Var.g3.get(i);
+        kk4 kk4Var2 = (kk4) mk4Var.f3.get(i2);
+        if (!kk4Var.b(kk4Var2)) {
+            return false;
+        }
+        byte b = kk4Var.d;
+        if (b != 4) {
+            return b == 6 ? kk4Var.c.equals(kk4Var2.c) : b == 7;
+        }
+        TLObject tLObject = kk4Var.f;
+        if (tLObject instanceof TLRPC.User) {
+            TLObject tLObject2 = kk4Var2.f;
+            if (tLObject2 instanceof TLRPC.User) {
+                return ((TLRPC.User) tLObject).id == ((TLRPC.User) tLObject2).id;
             }
         }
-        this.a.unregisterReceiver(this);
+        if (!(tLObject instanceof TLRPC.Chat)) {
+            return false;
+        }
+        TLObject tLObject3 = kk4Var2.f;
+        return (tLObject3 instanceof TLRPC.Chat) && ((TLRPC.Chat) tLObject).id == ((TLRPC.Chat) tLObject3).id;
+    }
+
+    @Override // spe
+    public final int c() {
+        return this.a.f3.size();
+    }
+
+    @Override // spe
+    public final int d() {
+        return this.a.g3.size();
     }
 }

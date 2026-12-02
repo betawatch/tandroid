@@ -1,244 +1,207 @@
 // default package
 
-import android.util.Log;
-import java.io.BufferedWriter;
-import java.io.Closeable;
-import java.io.File;
-import java.io.FileInputStream;
-import java.io.FileOutputStream;
-import java.io.OutputStreamWriter;
-import java.nio.charset.Charset;
+import android.text.TextUtils;
+import android.util.SparseArray;
 import java.util.ArrayList;
-import java.util.Collections;
-import java.util.HashMap;
-import java.util.Iterator;
-import java.util.List;
-import java.util.Map;
-import org.json.JSONArray;
-import org.json.JSONException;
-import org.json.JSONObject;
+import java.util.Locale;
+import org.telegram.SQLite.SQLiteCursor;
+import org.telegram.SQLite.SQLiteDatabase;
+import org.telegram.SQLite.SQLitePreparedStatement;
 
-/* compiled from: r8-map-id-f62e236920763c998eb624a0ee24bec0d616b5d14d253ce5ce80e1d3a8d76c43 */
+/* compiled from: r8-map-id-a1fbd2bd6d1f506293aad2a8b3024b9d8b92e90e827b38a0958e3a1a37fff2c9 */
 /* loaded from: classes.dex */
-public final class cj7 {
-    public static final Charset b = Charset.forName("UTF-8");
-    public final df4 a;
+public final /* synthetic */ class cj7 implements Runnable {
+    public final /* synthetic */ pj7 a;
+    public final /* synthetic */ int b;
+    public final /* synthetic */ ArrayList c;
+    public final /* synthetic */ boolean d;
+    public final /* synthetic */ int e;
+    public final /* synthetic */ int f;
 
-    public cj7(df4 df4Var) {
-        this.a = df4Var;
+    /* JADX WARN: Multi-variable type inference failed */
+    public /* synthetic */ cj7(pj7 pj7Var, int i, ArrayList arrayList, int i2, int i3, int i4) {
+        this.a = pj7Var;
+        this.b = i;
+        this.c = arrayList;
+        this.d = i2;
+        this.e = i3;
+        this.f = i4;
     }
 
-    public static HashMap a(String str) {
-        JSONObject jSONObject = new JSONObject(str);
-        HashMap hashMap = new HashMap();
-        Iterator<String> keys = jSONObject.keys();
-        while (keys.hasNext()) {
-            String next = keys.next();
-            String str2 = null;
-            if (!jSONObject.isNull(next)) {
-                str2 = jSONObject.optString(next, null);
-            }
-            hashMap.put(next, str2);
-        }
-        return hashMap;
-    }
-
-    public static ArrayList b(String str) {
-        JSONArray jSONArray = new JSONObject(str).getJSONArray("rolloutsState");
-        ArrayList arrayList = new ArrayList();
-        for (int i = 0; i < jSONArray.length(); i++) {
-            String string = jSONArray.getString(i);
-            try {
-                arrayList.add(ur9.a(string));
-            } catch (Exception e) {
-                Log.w("FirebaseCrashlytics", "Failed de-serializing rollouts state. " + string, e);
-            }
-        }
-        return arrayList;
-    }
-
-    public static String e(List list) {
-        HashMap hashMap = new HashMap();
-        JSONArray jSONArray = new JSONArray();
-        for (int i = 0; i < list.size(); i++) {
-            try {
-                jSONArray.put(new JSONObject(ur9.a.N(list.get(i))));
-            } catch (JSONException e) {
-                Log.w("FirebaseCrashlytics", "Exception parsing rollout assignment!", e);
-            }
-        }
-        hashMap.put("rolloutsState", jSONArray);
-        return new JSONObject(hashMap).toString();
-    }
-
-    public static void f(File file) {
-        if (file.exists() && file.delete()) {
-            Log.i("FirebaseCrashlytics", "Deleted corrupt file: " + file.getAbsolutePath(), null);
-        }
-    }
-
-    public static void g(File file, String str) {
-        if (file.exists() && file.delete()) {
-            Log.i("FirebaseCrashlytics", nf4.r("Deleted corrupt file: ", file.getAbsolutePath(), "\nReason: ", str), null);
-        }
-    }
-
-    public final Map c(String str, boolean z) {
-        FileInputStream fileInputStream;
-        Exception e;
-        df4 df4Var = this.a;
-        File b2 = z ? df4Var.b(str, "internal-keys") : df4Var.b(str, "keys");
-        if (!b2.exists() || b2.length() == 0) {
-            g(b2, "The file has a length of zero for session: " + str);
-            return Collections.EMPTY_MAP;
-        }
-        FileInputStream fileInputStream2 = null;
+    /* JADX WARN: Removed duplicated region for block: B:54:0x018d  */
+    /* JADX WARN: Removed duplicated region for block: B:56:0x0192  */
+    /* JADX WARN: Removed duplicated region for block: B:58:0x0197  */
+    /* JADX WARN: Removed duplicated region for block: B:61:? A[RETURN, SYNTHETIC] */
+    /* JADX WARN: Removed duplicated region for block: B:66:0x01a0  */
+    /* JADX WARN: Removed duplicated region for block: B:68:0x01a5  */
+    /* JADX WARN: Removed duplicated region for block: B:70:0x01aa  */
+    @Override // java.lang.Runnable
+    /*
+        Code decompiled incorrectly, please refer to instructions dump.
+    */
+    public final void run() {
+        SQLitePreparedStatement sQLitePreparedStatement;
+        SQLiteCursor sQLiteCursor;
+        SQLiteDatabase sQLiteDatabase;
+        SQLiteDatabase sQLiteDatabase2;
+        SQLiteCursor queryFinalized;
+        long j;
+        pj7 pj7Var = this.a;
+        int i = this.b;
+        boolean z = this.d;
+        int i2 = this.f;
         try {
-            fileInputStream = new FileInputStream(b2);
-            try {
-                try {
-                    HashMap a = a(lo2.l(fileInputStream));
-                    lo2.b(fileInputStream, "Failed to close user metadata file.");
-                    return a;
-                } catch (Exception e2) {
-                    e = e2;
-                    Log.w("FirebaseCrashlytics", "Error deserializing user metadata.", e);
-                    f(b2);
-                    lo2.b(fileInputStream, "Failed to close user metadata file.");
-                    return Collections.EMPTY_MAP;
-                }
-            } catch (Throwable th) {
-                th = th;
-                fileInputStream2 = fileInputStream;
-                lo2.b(fileInputStream2, "Failed to close user metadata file.");
-                throw th;
+            long E = uh3.E(i);
+            SparseArray sparseArray = new SparseArray();
+            ArrayList arrayList = new ArrayList();
+            StringBuilder sb = new StringBuilder();
+            ArrayList arrayList2 = this.c;
+            int i3 = this.e;
+            int i4 = 0;
+            if (arrayList2 == null) {
+                SQLiteDatabase sQLiteDatabase3 = pj7Var.b;
+                Locale locale = Locale.US;
+                queryFinalized = sQLiteDatabase3.queryFinalized("SELECT mid, ttl FROM messages_v2 WHERE uid = " + E + " AND out = " + (z ? 1 : 0) + " AND read_state > 0 AND ttl > 0 AND date <= " + i3 + " AND send_state = 0 AND media != 1", new Object[0]);
+            } else {
+                String join = TextUtils.join(",", arrayList2);
+                SQLiteDatabase sQLiteDatabase4 = pj7Var.b;
+                Locale locale2 = Locale.US;
+                queryFinalized = sQLiteDatabase4.queryFinalized("SELECT m.mid, m.ttl FROM messages_v2 as m INNER JOIN randoms_v2 as r ON m.mid = r.mid AND m.uid = r.uid WHERE r.random_id IN (" + join + ")", new Object[0]);
             }
-        } catch (Exception e3) {
-            fileInputStream = null;
-            e = e3;
-        } catch (Throwable th2) {
-            th = th2;
-            lo2.b(fileInputStream2, "Failed to close user metadata file.");
-            throw th;
-        }
-    }
-
-    /* JADX WARN: Type inference failed for: r2v2, types: [int] */
-    public final String d(String str) {
-        FileInputStream fileInputStream;
-        File b2 = this.a.b(str, "user-data");
-        Closeable closeable = null;
-        if (b2.exists()) {
-            ?? r2 = (b2.length() > 0L ? 1 : (b2.length() == 0L ? 0 : -1));
-            try {
-                if (r2 != 0) {
+            int i5 = Integer.MAX_VALUE;
+            while (queryFinalized.next()) {
+                try {
+                    int intValue = queryFinalized.intValue(1);
+                    int intValue2 = queryFinalized.intValue(i4);
+                    if (arrayList2 != null) {
+                        arrayList.add(Integer.valueOf(intValue2));
+                    }
+                    if (intValue > 0) {
+                        int max = Math.max(i3, i2) + intValue;
+                        i5 = Math.min(i5, max);
+                        ArrayList arrayList3 = (ArrayList) sparseArray.get(max);
+                        if (arrayList3 == null) {
+                            arrayList3 = new ArrayList();
+                            sparseArray.put(max, arrayList3);
+                        }
+                        if (sb.length() != 0) {
+                            sb.append(",");
+                        }
+                        sb.append(intValue2);
+                        arrayList3.add(Integer.valueOf(intValue2));
+                    }
+                    i4 = 0;
+                } catch (Exception e) {
+                    e = e;
+                    sQLiteCursor = queryFinalized;
+                    sQLitePreparedStatement = null;
                     try {
-                        fileInputStream = new FileInputStream(b2);
-                        try {
-                            JSONObject jSONObject = new JSONObject(lo2.l(fileInputStream));
-                            String optString = !jSONObject.isNull("userId") ? jSONObject.optString("userId", null) : null;
-                            String str2 = "Loaded userId " + optString + " for session " + str;
-                            if (Log.isLoggable("FirebaseCrashlytics", 3)) {
-                                Log.d("FirebaseCrashlytics", str2, null);
-                            }
-                            lo2.b(fileInputStream, "Failed to close user metadata file.");
-                            return optString;
-                        } catch (Exception e) {
-                            e = e;
-                            Log.w("FirebaseCrashlytics", "Error deserializing user metadata.", e);
-                            f(b2);
-                            lo2.b(fileInputStream, "Failed to close user metadata file.");
-                            return null;
+                        pj7Var.p(e, true);
+                        sQLiteDatabase2 = pj7Var.b;
+                        if (sQLiteDatabase2 != null) {
+                        }
+                        if (sQLitePreparedStatement != null) {
+                        }
+                        if (sQLiteCursor == null) {
+                        }
+                    } catch (Throwable th) {
+                        th = th;
+                        sQLiteDatabase = pj7Var.b;
+                        if (sQLiteDatabase != null) {
+                            sQLiteDatabase.commitTransaction();
+                        }
+                        if (sQLitePreparedStatement != null) {
+                            sQLitePreparedStatement.dispose();
+                        }
+                        if (sQLiteCursor != null) {
+                            sQLiteCursor.dispose();
+                        }
+                        throw th;
+                    }
+                } catch (Throwable th2) {
+                    th = th2;
+                    sQLiteCursor = queryFinalized;
+                    sQLitePreparedStatement = null;
+                    sQLiteDatabase = pj7Var.b;
+                    if (sQLiteDatabase != null) {
+                    }
+                    if (sQLitePreparedStatement != null) {
+                    }
+                    if (sQLiteCursor != null) {
+                    }
+                    throw th;
+                }
+            }
+            queryFinalized.dispose();
+            if (arrayList2 != null) {
+                j = E;
+                ol.d3(new xi7(pj7Var, j, arrayList, (byte) 1));
+            } else {
+                j = E;
+            }
+            if (sparseArray.size() != 0) {
+                pj7Var.b.beginTransaction();
+                SQLitePreparedStatement executeFast = pj7Var.b.executeFast("REPLACE INTO enc_tasks_v4 VALUES(?, ?, ?, ?)");
+                for (int i6 = 0; i6 < sparseArray.size(); i6++) {
+                    try {
+                        int keyAt = sparseArray.keyAt(i6);
+                        ArrayList arrayList4 = (ArrayList) sparseArray.get(keyAt);
+                        for (int i7 = 0; i7 < arrayList4.size(); i7++) {
+                            executeFast.requery();
+                            executeFast.bindInteger(1, ((Integer) arrayList4.get(i7)).intValue());
+                            executeFast.bindLong(2, j);
+                            executeFast.bindInteger(3, keyAt);
+                            executeFast.bindInteger(4, 0);
+                            executeFast.step();
                         }
                     } catch (Exception e2) {
                         e = e2;
-                        fileInputStream = null;
-                    } catch (Throwable th) {
-                        th = th;
-                        lo2.b(closeable, "Failed to close user metadata file.");
+                        sQLitePreparedStatement = executeFast;
+                        sQLiteCursor = null;
+                        pj7Var.p(e, true);
+                        sQLiteDatabase2 = pj7Var.b;
+                        if (sQLiteDatabase2 != null) {
+                            sQLiteDatabase2.commitTransaction();
+                        }
+                        if (sQLitePreparedStatement != null) {
+                            sQLitePreparedStatement.dispose();
+                        }
+                        if (sQLiteCursor == null) {
+                            sQLiteCursor.dispose();
+                            return;
+                        }
+                        return;
+                    } catch (Throwable th3) {
+                        th = th3;
+                        sQLitePreparedStatement = executeFast;
+                        sQLiteCursor = null;
+                        sQLiteDatabase = pj7Var.b;
+                        if (sQLiteDatabase != null) {
+                        }
+                        if (sQLitePreparedStatement != null) {
+                        }
+                        if (sQLiteCursor != null) {
+                        }
                         throw th;
                     }
                 }
-            } catch (Throwable th2) {
-                th = th2;
-                closeable = r2;
+                executeFast.dispose();
+                pj7Var.b.commitTransaction();
+                SQLiteDatabase sQLiteDatabase5 = pj7Var.b;
+                Locale locale3 = Locale.US;
+                sQLiteDatabase5.executeFast("UPDATE messages_v2 SET ttl = 0 WHERE mid IN(" + sb.toString() + ") AND uid = " + j).stepThis().dispose();
+                pj7Var.getMessagesController().m0(i5, j, sparseArray);
             }
-        }
-        String i = m00.i("No userId set for session ", str);
-        if (Log.isLoggable("FirebaseCrashlytics", 3)) {
-            Log.d("FirebaseCrashlytics", i, null);
-        }
-        f(b2);
-        return null;
-    }
-
-    public final void h(String str, Map map, boolean z) {
-        BufferedWriter bufferedWriter;
-        Exception e;
-        df4 df4Var = this.a;
-        File b2 = z ? df4Var.b(str, "internal-keys") : df4Var.b(str, "keys");
-        BufferedWriter bufferedWriter2 = null;
-        try {
-            String jSONObject = new JSONObject(map).toString();
-            bufferedWriter = new BufferedWriter(new OutputStreamWriter(new FileOutputStream(b2), b));
-            try {
-                try {
-                    bufferedWriter.write(jSONObject);
-                    bufferedWriter.flush();
-                } catch (Exception e2) {
-                    e = e2;
-                    Log.w("FirebaseCrashlytics", "Error serializing key/value metadata.", e);
-                    f(b2);
-                    lo2.b(bufferedWriter, "Failed to close key/value metadata file.");
-                }
-            } catch (Throwable th) {
-                th = th;
-                bufferedWriter2 = bufferedWriter;
-                lo2.b(bufferedWriter2, "Failed to close key/value metadata file.");
-                throw th;
+            SQLiteDatabase sQLiteDatabase6 = pj7Var.b;
+            if (sQLiteDatabase6 != null) {
+                sQLiteDatabase6.commitTransaction();
             }
         } catch (Exception e3) {
-            bufferedWriter = null;
             e = e3;
-        } catch (Throwable th2) {
-            th = th2;
-            lo2.b(bufferedWriter2, "Failed to close key/value metadata file.");
-            throw th;
-        }
-        lo2.b(bufferedWriter, "Failed to close key/value metadata file.");
-    }
-
-    public final void i(String str, String str2) {
-        String obj;
-        BufferedWriter bufferedWriter;
-        File b2 = this.a.b(str, "user-data");
-        BufferedWriter bufferedWriter2 = null;
-        try {
-            try {
-                bj7 bj7Var = new bj7();
-                bj7Var.put("userId", str2);
-                obj = bj7Var.toString();
-                bufferedWriter = new BufferedWriter(new OutputStreamWriter(new FileOutputStream(b2), b));
-            } catch (Throwable th) {
-                th = th;
-            }
-        } catch (Exception e) {
-            e = e;
-        }
-        try {
-            bufferedWriter.write(obj);
-            bufferedWriter.flush();
-            lo2.b(bufferedWriter, "Failed to close user metadata file.");
-        } catch (Exception e2) {
-            e = e2;
-            bufferedWriter2 = bufferedWriter;
-            Log.w("FirebaseCrashlytics", "Error serializing user metadata.", e);
-            lo2.b(bufferedWriter2, "Failed to close user metadata file.");
-        } catch (Throwable th2) {
-            th = th2;
-            bufferedWriter2 = bufferedWriter;
-            lo2.b(bufferedWriter2, "Failed to close user metadata file.");
-            throw th;
+            sQLitePreparedStatement = null;
+        } catch (Throwable th4) {
+            th = th4;
+            sQLitePreparedStatement = null;
         }
     }
 }

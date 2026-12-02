@@ -1,28 +1,27 @@
 // default package
 
-import android.view.animation.OvershootInterpolator;
-
-/* compiled from: r8-map-id-f62e236920763c998eb624a0ee24bec0d616b5d14d253ce5ce80e1d3a8d76c43 */
+/* compiled from: r8-map-id-a1fbd2bd6d1f506293aad2a8b3024b9d8b92e90e827b38a0958e3a1a37fff2c9 */
 /* loaded from: classes3.dex */
-public final /* synthetic */ class zxc implements Runnable {
+public final /* synthetic */ class zxc implements su3 {
     public final /* synthetic */ byte a;
-    public final /* synthetic */ wxc b;
+    public final /* synthetic */ fyc b;
 
-    public /* synthetic */ zxc(wxc wxcVar, byte b) {
+    public /* synthetic */ zxc(fyc fycVar, byte b) {
         this.a = b;
-        this.b = wxcVar;
+        this.b = fycVar;
     }
 
-    @Override // java.lang.Runnable
-    public final void run() {
+    @Override // su3
+    public final void a(nva nvaVar, float f, float f2) {
         byte b = this.a;
-        wxc wxcVar = this.b;
+        fyc fycVar = this.b;
         switch (b) {
             case 0:
-                wxcVar.animate().rotation(0.0f).setDuration(120L).start();
+                fycVar.c.setScaleX(f);
+                fycVar.c.setScaleY(f);
                 break;
             default:
-                wxcVar.animate().scaleX(1.0f).scaleY(1.0f).setDuration(260L).setInterpolator(new OvershootInterpolator(2.0f)).start();
+                fycVar.Q = f2;
                 break;
         }
     }

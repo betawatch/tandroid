@@ -1,39 +1,96 @@
 // default package
 
-import java.io.File;
-import java.util.LinkedHashSet;
+import android.net.Uri;
+import android.util.Base64;
+import java.net.URLDecoder;
+import java.nio.charset.StandardCharsets;
 
-/* compiled from: r8-map-id-f62e236920763c998eb624a0ee24bec0d616b5d14d253ce5ce80e1d3a8d76c43 */
+/* compiled from: r8-map-id-a1fbd2bd6d1f506293aad2a8b3024b9d8b92e90e827b38a0958e3a1a37fff2c9 */
 /* loaded from: classes.dex */
-public final class z83 extends c26 implements qt4 {
-    public final /* synthetic */ byte b;
-    public final /* synthetic */ u93 c;
+public final class z83 extends pg0 {
+    public m93 a;
+    public byte[] b;
+    public int c;
+    public int d;
 
-    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
-    public /* synthetic */ z83(u93 u93Var, byte b) {
-        super(0);
-        this.b = b;
-        this.c = u93Var;
+    @Override // g93
+    public final void close() {
+        if (this.b != null) {
+            this.b = null;
+            transferEnded();
+        }
+        this.a = null;
     }
 
-    @Override // qt4
-    public final Object invoke() {
-        switch (this.b) {
-            case 0:
-                return ((bf4) this.c.j.getValue()).c;
-            default:
-                ye4 ye4Var = this.c.a;
-                File canonicalFile = ((File) ye4Var.c.invoke()).getCanonicalFile();
-                synchronized (ye4.e) {
-                    String absolutePath = canonicalFile.getAbsolutePath();
-                    LinkedHashSet linkedHashSet = ye4.d;
-                    if (linkedHashSet.contains(absolutePath)) {
-                        throw new IllegalStateException(("There are multiple DataStores active for the same file: " + absolutePath + ". You should either maintain your DataStore as a singleton or confirm that there is no two DataStore's active on the same file (by confirming that the scope is cancelled).").toString());
-                    }
-                    absolutePath.getClass();
-                    linkedHashSet.add(absolutePath);
-                }
-                return new bf4(canonicalFile, ye4Var.a, (nu5) ye4Var.b.invoke(canonicalFile), new xe4(canonicalFile, (byte) 0));
+    @Override // g93
+    public final Uri getUri() {
+        m93 m93Var = this.a;
+        if (m93Var != null) {
+            return m93Var.a;
         }
+        return null;
+    }
+
+    @Override // g93
+    public final long open(m93 m93Var) {
+        byte[] decode;
+        transferInitializing(m93Var);
+        this.a = m93Var;
+        Uri uri = m93Var.a;
+        long j = m93Var.f;
+        Uri normalizeScheme = uri.normalizeScheme();
+        String scheme = normalizeScheme.getScheme();
+        w2f.h("data".equals(scheme), "Unsupported scheme: %s", scheme);
+        String schemeSpecificPart = normalizeScheme.getSchemeSpecificPart();
+        String str = hic.a;
+        String[] split = schemeSpecificPart.split(",", -1);
+        if (split.length != 2) {
+            throw new g38("Unexpected URI format: " + normalizeScheme, null, true, 0);
+        }
+        String str2 = split[1];
+        if (split[0].contains(";base64")) {
+            try {
+                decode = Base64.decode(str2, 0);
+                this.b = decode;
+            } catch (IllegalArgumentException e) {
+                throw new g38(z00.i("Error while parsing Base64 encoded string: ", str2), e, true, 0);
+            }
+        } else {
+            decode = URLDecoder.decode(str2, StandardCharsets.US_ASCII.name()).getBytes(StandardCharsets.UTF_8);
+            this.b = decode;
+        }
+        long j2 = m93Var.e;
+        if (j2 > decode.length) {
+            this.b = null;
+            throw new j93(2008);
+        }
+        int i = (int) j2;
+        this.c = i;
+        int length = decode.length - i;
+        this.d = length;
+        if (j != -1) {
+            this.d = (int) Math.min(length, j);
+        }
+        transferStarted(m93Var);
+        return j != -1 ? j : this.d;
+    }
+
+    @Override // y83
+    public final int read(byte[] bArr, int i, int i2) {
+        if (i2 == 0) {
+            return 0;
+        }
+        int i3 = this.d;
+        if (i3 == 0) {
+            return -1;
+        }
+        int min = Math.min(i2, i3);
+        byte[] bArr2 = this.b;
+        String str = hic.a;
+        System.arraycopy(bArr2, this.c, bArr, i, min);
+        this.c += min;
+        this.d -= min;
+        bytesTransferred(min);
+        return min;
     }
 }

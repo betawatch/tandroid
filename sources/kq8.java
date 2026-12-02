@@ -1,19 +1,43 @@
 // default package
 
-/* compiled from: r8-map-id-f62e236920763c998eb624a0ee24bec0d616b5d14d253ce5ce80e1d3a8d76c43 */
-/* loaded from: classes2.dex */
-public final class kq8 {
-    public final byte a;
-    public final int b;
-    public final String c;
-    public final String d;
-    public int e;
+import android.text.style.ClickableSpan;
+import java.util.ArrayList;
+import org.telegram.ui.ActionBar.e;
 
-    /* JADX WARN: Multi-variable type inference failed */
-    public kq8(int i, int i2, String str, String str2) {
-        this.a = i;
-        this.b = i2;
-        this.c = str;
-        this.d = str2;
+/* compiled from: r8-map-id-a1fbd2bd6d1f506293aad2a8b3024b9d8b92e90e827b38a0958e3a1a37fff2c9 */
+/* loaded from: classes2.dex */
+public final /* synthetic */ class kq8 implements ma6 {
+    public final /* synthetic */ byte a;
+    public final /* synthetic */ lz0 b;
+
+    public /* synthetic */ kq8(lz0 lz0Var, byte b) {
+        this.a = b;
+        this.b = lz0Var;
+    }
+
+    @Override // ma6
+    public final void a(ClickableSpan clickableSpan) {
+        byte b = this.a;
+        lz0 lz0Var = this.b;
+        switch (b) {
+            case 0:
+                qq8 qq8Var = (qq8) lz0Var;
+                ArrayList arrayList = new ArrayList();
+                arrayList.add(qq8Var.t2);
+                ov0 ov0Var = new ov0(qq8Var, (byte) 10);
+                e eVar = qq8Var.k2;
+                if (eVar != null) {
+                    ov0Var.setParentFragment(eVar);
+                }
+                new nq8(qq8Var, ov0Var, qq8Var.getContext(), qq8Var.H0, arrayList).show();
+                break;
+            default:
+                z9c z9cVar = (z9c) lz0Var;
+                if (clickableSpan != null) {
+                    clickableSpan.onClick(z9cVar.b);
+                    break;
+                }
+                break;
+        }
     }
 }

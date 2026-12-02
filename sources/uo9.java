@@ -1,21 +1,77 @@
 // default package
 
-/* compiled from: r8-map-id-f62e236920763c998eb624a0ee24bec0d616b5d14d253ce5ce80e1d3a8d76c43 */
-/* loaded from: classes.dex */
-public final class uo9 {
-    public final int a;
-    public final int b;
-    public final int c;
-    public final int d;
-    public final int e;
-    public final int f;
+import android.content.Context;
+import android.view.View;
+import java.util.ArrayList;
+import org.telegram.tgnet.tl.TL_iv;
 
-    public uo9(int i, int i2, int i3, int i4, int i5, int i6) {
-        this.a = i;
-        this.b = i2;
-        this.c = i3;
-        this.d = i4;
-        this.e = i5;
-        this.f = i6;
+/* compiled from: r8-map-id-a1fbd2bd6d1f506293aad2a8b3024b9d8b92e90e827b38a0958e3a1a37fff2c9 */
+/* loaded from: classes3.dex */
+public final class uo9 extends bec {
+    public static final /* synthetic */ int b = 0;
+
+    static {
+        bec.h(new uo9());
+    }
+
+    /* JADX WARN: Code restructure failed: missing block: B:8:0x0021, code lost:
+    
+        if ((r2 instanceof org.telegram.tgnet.tl.TL_iv.pageBlockSlideshow) == false) goto L10;
+     */
+    @Override // bec
+    /*
+        Code decompiled incorrectly, please refer to instructions dump.
+    */
+    public final void b(View view, cec cecVar, boolean z, lfc lfcVar, qfc qfcVar) {
+        vo9 vo9Var = (vo9) view;
+        jl0 jl0Var = (jl0) cecVar.H;
+        rn9 rn9Var = (rn9) cecVar.I;
+        ArrayList arrayList = vo9Var.E;
+        vo9Var.a = jl0Var;
+        vo9Var.O = rn9Var;
+        vo9Var.c(jl0Var);
+        if (jl0Var != null) {
+            jl0 jl0Var2 = vo9Var.a;
+            if (jl0Var2 != null) {
+                TL_iv.PageBlock pageBlock = jl0Var2.b;
+                if (!(pageBlock instanceof TL_iv.pageBlockCollage)) {
+                }
+            }
+            if (jl0Var.g == null) {
+                jl0Var.g = new n47();
+            }
+        }
+        vo9Var.p();
+        vo9Var.w.b();
+        if (vo9Var.a0 >= arrayList.size()) {
+            vo9Var.a0 = Math.max(0, arrayList.size() - 1);
+        }
+        vo9Var.b0 = 0.0f;
+        vo9Var.V.e(true, vo9Var.n() ? 1.0f : 0.0f);
+        vo9Var.q(false);
+        vo9Var.requestLayout();
+        vo9Var.invalidate();
+    }
+
+    @Override // bec
+    public final boolean c(cec cecVar, cec cecVar2) {
+        return cecVar.d == cecVar2.d;
+    }
+
+    @Override // bec
+    public final View d(Context context, mc9 mc9Var, int i, stb stbVar) {
+        vo9 vo9Var = new vo9(context, stbVar);
+        vo9Var.setBackground(new em9(xtb.v0(xtb.d6, stbVar)));
+        return vo9Var;
+    }
+
+    @Override // bec
+    public final boolean e(cec cecVar, cec cecVar2) {
+        return cecVar.d == cecVar2.d;
+    }
+
+    @Override // bec
+    public final boolean f() {
+        return false;
     }
 }

@@ -1,49 +1,34 @@
 // default package
 
-import java.util.concurrent.CountDownLatch;
+import android.content.Context;
 
-/* compiled from: r8-map-id-f62e236920763c998eb624a0ee24bec0d616b5d14d253ce5ce80e1d3a8d76c43 */
+/* compiled from: r8-map-id-a1fbd2bd6d1f506293aad2a8b3024b9d8b92e90e827b38a0958e3a1a37fff2c9 */
 /* loaded from: classes2.dex */
-public final /* synthetic */ class mo0 implements Runnable {
-    public final /* synthetic */ byte a;
-    public final /* synthetic */ wo0 b;
+public class mo0 extends fg0 {
+    public static final /* synthetic */ int w = 0;
+    public byte s;
 
-    public /* synthetic */ mo0(wo0 wo0Var, byte b) {
-        this.a = b;
-        this.b = wo0Var;
+    public mo0(Context context, stb stbVar) {
+        super(context, stbVar);
+        this.d.setTypeface(ol.o());
     }
 
-    @Override // java.lang.Runnable
-    public final void run() {
-        byte b = this.a;
-        byte b2 = 0;
-        wo0 wo0Var = this.b;
-        switch (b) {
-            case 0:
-                wo0Var.h0 = false;
-                wo0Var.J0(true);
-                break;
-            case 1:
-                CountDownLatch countDownLatch = new CountDownLatch(2);
-                wo0Var.F0(countDownLatch, null);
-                wo0Var.G0(countDownLatch, null);
-                try {
-                    countDownLatch.await();
-                } catch (InterruptedException unused) {
-                }
-                or7.f(wo0Var.T).d(new mo0(wo0Var, (byte) 4));
-                break;
-            case 2:
-                wo0Var.h0 = false;
-                wo0Var.J0(true);
-                break;
-            case 3:
-                wo0Var.h0 = false;
-                wo0Var.J0(true);
-                break;
-            default:
-                gl.d3(new mo0(wo0Var, b2));
-                break;
-        }
+    @Override // fg0
+    public final boolean b() {
+        return !(this instanceof no0);
+    }
+
+    @Override // fg0
+    public void d() {
+        this.c.setLayoutParams(tye.d(40, 40.0f, (pf6.a0 ? 5 : 3) | 16, 57.0f, 0.0f, 57.0f, 0.0f));
+        boolean z = pf6.a0;
+        this.d.setLayoutParams(tye.d(-1, -2.0f, (z ? 5 : 3) | 16, z ? 20.0f : 109.0f, 0.0f, z ? 109.0f : 20.0f, 0.0f));
+        boolean z2 = pf6.a0;
+        this.e.setLayoutParams(tye.d(-1, -2.0f, (z2 ? 5 : 3) | 16, z2 ? 20.0f : 109.0f, 0.0f, z2 ? 109.0f : 20.0f, 0.0f));
+        this.f.setLayoutParams(tye.d(22, 22.0f, (pf6.a0 ? 5 : 3) | 16, 16.0f, 0.0f, 15.0f, 0.0f));
+    }
+
+    public int getSelectedType() {
+        return this.s;
     }
 }

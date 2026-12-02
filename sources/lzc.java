@@ -1,63 +1,48 @@
 // default package
 
-import android.graphics.Canvas;
-import android.graphics.Paint;
-import android.text.style.ReplacementSpan;
+import android.content.Context;
+import android.text.SpannableStringBuilder;
+import android.view.View;
+import android.widget.TextView;
+import org.telegram.ui.Wallet.c;
 
-/* compiled from: r8-map-id-f62e236920763c998eb624a0ee24bec0d616b5d14d253ce5ce80e1d3a8d76c43 */
+/* compiled from: r8-map-id-a1fbd2bd6d1f506293aad2a8b3024b9d8b92e90e827b38a0958e3a1a37fff2c9 */
 /* loaded from: classes3.dex */
-public final class lzc extends ReplacementSpan {
-    public final String a;
-    public final String b;
-    public final boolean c;
-    public float d;
-    public int e;
-    public int f;
-    public nzc h;
-    public nzc n;
-    public final /* synthetic */ ozc r;
+public final class lzc extends bec {
+    public static final /* synthetic */ int b = 0;
 
-    public lzc(ozc ozcVar, String str, boolean z, boolean z2) {
-        this.r = ozcVar;
-        this.a = str;
-        this.b = z ? ozcVar.Q : "";
-        this.c = z2;
+    static {
+        bec.h(new lzc());
     }
 
-    public final int a() {
-        return Math.round((ozc.T.getInterpolation(this.r.J) * (this.f - r0)) + this.e);
-    }
-
-    @Override // android.text.style.ReplacementSpan
-    public final void draw(Canvas canvas, CharSequence charSequence, int i, int i2, float f, int i3, int i4, int i5, Paint paint) {
-        Canvas canvas2;
-        Paint paint2;
-        int i6;
-        float textSize = paint.getTextSize();
-        if (this.c) {
-            paint.setTextSize((28.0f * textSize) / 44.0f);
-        }
-        float f2 = f - this.d;
-        nzc nzcVar = this.n;
-        if (nzcVar != null) {
-            paint2 = paint;
-            i6 = i4;
-            canvas2 = canvas;
-            nzcVar.b(canvas2, paint2, this.b, f2, i6);
+    @Override // bec
+    public final void b(View view, cec cecVar, boolean z, lfc lfcVar, qfc qfcVar) {
+        mzc mzcVar = (mzc) view;
+        String charSequence = cecVar.m.toString();
+        long j = cecVar.C;
+        int i = cecVar.A;
+        boolean z2 = cecVar.r;
+        TextView textView = mzcVar.c;
+        TextView textView2 = mzcVar.b;
+        textView2.setText(hzc.a0(charSequence));
+        SpannableStringBuilder spannableStringBuilder = new SpannableStringBuilder();
+        if (j < 0) {
+            spannableStringBuilder.append((CharSequence) pf6.M0(2131748522, null));
+            spannableStringBuilder.setSpan(new ye6(ol.M(35.0f), textView), 0, spannableStringBuilder.length(), 33);
         } else {
-            canvas2 = canvas;
-            paint2 = paint;
-            i6 = i4;
+            spannableStringBuilder.append((CharSequence) c.w(j, false));
         }
-        this.h.b(canvas2, paint2, this.a, f2, i6);
-        paint2.setTextSize(textSize);
+        if (i > 0) {
+            spannableStringBuilder = new SpannableStringBuilder(pf6.V(null, null, 2131742667, spannableStringBuilder, pf6.Q(i)));
+        }
+        textView.setText(spannableStringBuilder);
+        textView2.setAlpha(z2 ? 0.5f : 1.0f);
+        textView.setAlpha(z2 ? 0.5f : 1.0f);
+        mzcVar.d.setAlpha(z2 ? 0.5f : 1.0f);
     }
 
-    @Override // android.text.style.ReplacementSpan
-    public final int getSize(Paint paint, CharSequence charSequence, int i, int i2, Paint.FontMetricsInt fontMetricsInt) {
-        if (fontMetricsInt != null) {
-            paint.getFontMetricsInt(fontMetricsInt);
-        }
-        return a();
+    @Override // bec
+    public final View d(Context context, mc9 mc9Var, int i, stb stbVar) {
+        return new mzc(context, stbVar);
     }
 }

@@ -1,193 +1,83 @@
 // default package
 
-import android.content.SharedPreferences;
-import android.text.TextUtils;
-import java.io.File;
-import org.telegram.messenger.a;
-import org.telegram.ui.web.HttpGetFileTask;
-
-/* compiled from: r8-map-id-f62e236920763c998eb624a0ee24bec0d616b5d14d253ce5ce80e1d3a8d76c43 */
+/* compiled from: r8-map-id-a1fbd2bd6d1f506293aad2a8b3024b9d8b92e90e827b38a0958e3a1a37fff2c9 */
 /* loaded from: classes.dex */
-public final class zh0 {
-    public static zh0 m;
-    public String a;
-    public int b;
-    public String c;
-    public String d;
-    public long e;
-    public String f;
-    public boolean h;
-    public boolean j;
-    public float k;
-    public HttpGetFileTask l;
-    public boolean g = true;
-    public final xh0 i = new xh0(this, (byte) 0);
+public final class zh0 implements tb6 {
+    public final tb6 a;
+    public byte b = 0;
+    public int c = -1;
+    public int d = -1;
 
-    public zh0() {
-        SharedPreferences sharedPreferences = a.b.getSharedPreferences("beta", 0);
-        this.a = sharedPreferences.getString("version", null);
-        this.b = sharedPreferences.getInt("versionCode", 0);
-        this.c = sharedPreferences.getString("changelog", null);
-        this.d = sharedPreferences.getString("path", null);
-        this.e = sharedPreferences.getLong("lastCheck", 0L);
-        if (d() >= this.b || !(TextUtils.isEmpty(this.d) || new File(this.d).exists())) {
-            this.a = null;
-            this.b = 0;
-            this.d = null;
-            this.c = null;
-            this.e = 0L;
-            f();
-        }
+    public zh0(tb6 tb6Var) {
+        this.a = tb6Var;
     }
 
-    public static String c() {
-        try {
-            return a.b.getPackageManager().getPackageInfo(a.b.getPackageName(), 0).versionName;
-        } catch (Exception e) {
-            zd4.g(e, true);
-            return "";
-        }
-    }
-
-    public static int d() {
-        try {
-            return a.b.getPackageManager().getPackageInfo(a.b.getPackageName(), 0).versionCode;
-        } catch (Exception e) {
-            zd4.g(e, true);
-            return 0;
-        }
-    }
-
-    public static zh0 e() {
-        zh0 zh0Var = m;
-        if (zh0Var != null) {
-            return zh0Var;
-        }
-        zh0 zh0Var2 = new zh0();
-        m = zh0Var2;
-        return zh0Var2;
-    }
-
-    public final void a(Runnable runnable, boolean z) {
-        long j;
-        if (this.h) {
-            return;
-        }
-        if (this.g) {
-            z = true;
-        }
-        if (!z) {
-            long currentTimeMillis = System.currentTimeMillis() - this.e;
-            if (a.x) {
-                j = 86400000;
-            } else {
-                boolean z2 = r11.a;
-                j = 1200000;
-            }
-            if (currentTimeMillis < j) {
-                if (runnable != null) {
-                    runnable.run();
-                    return;
-                }
+    @Override // tb6
+    public final void B(int i, int i2) {
+        int i3;
+        if (this.b == 1 && i >= (i3 = this.c)) {
+            int i4 = this.d;
+            if (i <= i3 + i4) {
+                this.d = i4 + i2;
+                this.c = Math.min(i, i3);
                 return;
             }
         }
-        this.h = true;
-        this.g = false;
-        new ol5(new y0(this, runnable, (byte) 3)).execute("https://telegram.org/dl/android/apk-public-beta.json");
+        a();
+        this.c = i;
+        this.d = i2;
+        this.b = (byte) 1;
     }
 
-    public final void b(boolean z) {
-        if (this.j || !TextUtils.isEmpty(this.d)) {
+    @Override // tb6
+    public final void X(int i, int i2) {
+        int i3;
+        if (this.b == 2 && (i3 = this.c) >= i && i3 <= i + i2) {
+            this.d += i2;
+            this.c = i;
+        } else {
+            a();
+            this.c = i;
+            this.d = i2;
+            this.b = (byte) 2;
+        }
+    }
+
+    public final void a() {
+        byte b = this.b;
+        if (b == 0) {
             return;
         }
-        final byte b = 1;
-        this.j = true;
-        this.k = 0.0f;
-        final byte b2 = 0;
-        or7.e().k(or7.U4, new Object[0]);
-        if (!TextUtils.isEmpty(this.f)) {
-            HttpGetFileTask overrideExtension = new HttpGetFileTask(new vhc(this) { // from class: yh0
-                public final /* synthetic */ zh0 b;
+        tb6 tb6Var = this.a;
+        if (b == 1) {
+            tb6Var.B(this.c, this.d);
+        } else if (b == 2) {
+            tb6Var.X(this.c, this.d);
+        } else if (b == 3) {
+            tb6Var.m0(this.c, this.d);
+        }
+        this.b = (byte) 0;
+    }
 
-                {
-                    this.b = this;
-                }
-
-                @Override // vhc
-                public final void a(Object obj) {
-                    byte b3 = b2;
-                    zh0 zh0Var = this.b;
-                    switch (b3) {
-                        case 0:
-                            gl.d3(new j30(zh0Var, (File) obj, (byte) 6));
-                            break;
-                        default:
-                            zh0Var.k = ((Float) obj).floatValue();
-                            or7.e().k(or7.U4, new Object[0]);
-                            break;
-                    }
-                }
-            }, new vhc(this) { // from class: yh0
-                public final /* synthetic */ zh0 b;
-
-                {
-                    this.b = this;
-                }
-
-                @Override // vhc
-                public final void a(Object obj) {
-                    byte b3 = b;
-                    zh0 zh0Var = this.b;
-                    switch (b3) {
-                        case 0:
-                            gl.d3(new j30(zh0Var, (File) obj, (byte) 6));
-                            break;
-                        default:
-                            zh0Var.k = ((Float) obj).floatValue();
-                            or7.e().k(or7.U4, new Object[0]);
-                            break;
-                    }
-                }
-            }).setOverrideExtension("apk");
-            this.l = overrideExtension;
-            overrideExtension.execute(this.f);
-        } else if (z) {
-            this.j = false;
+    @Override // tb6
+    public final void m0(int i, int i2) {
+        int i3;
+        int i4;
+        int i5;
+        if (this.b == 3 && i <= (i4 = this.d + (i3 = this.c)) && (i5 = i + i2) >= i3) {
+            this.c = Math.min(i, i3);
+            this.d = Math.max(i4, i5) - this.c;
         } else {
-            a(new xh0(this, (byte) 1), true);
+            a();
+            this.c = i;
+            this.d = i2;
+            this.b = (byte) 3;
         }
     }
 
-    public final void f() {
-        SharedPreferences.Editor edit = a.b.getSharedPreferences("beta", 0).edit();
-        if (TextUtils.isEmpty(this.a)) {
-            edit.remove("version");
-        } else {
-            edit.putString("version", this.a);
-        }
-        if (TextUtils.isEmpty(this.c)) {
-            edit.remove("changelog");
-        } else {
-            edit.putString("changelog", this.c);
-        }
-        int i = this.b;
-        if (i == 0) {
-            edit.remove("versionCode");
-        } else {
-            edit.putInt("versionCode", i);
-        }
-        if (TextUtils.isEmpty(this.d)) {
-            edit.remove("path");
-        } else {
-            edit.putString("path", this.d);
-        }
-        long j = this.e;
-        if (j == 0) {
-            edit.remove("lastCheck");
-        } else {
-            edit.putLong("lastCheck", j);
-        }
-        edit.apply();
+    @Override // tb6
+    public final void q(int i, int i2) {
+        a();
+        this.a.q(i, i2);
     }
 }

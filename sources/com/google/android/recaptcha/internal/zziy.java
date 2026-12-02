@@ -1,6 +1,6 @@
 package com.google.android.recaptcha.internal;
 
-/* compiled from: r8-map-id-f62e236920763c998eb624a0ee24bec0d616b5d14d253ce5ce80e1d3a8d76c43 */
+/* compiled from: r8-map-id-a1fbd2bd6d1f506293aad2a8b3024b9d8b92e90e827b38a0958e3a1a37fff2c9 */
 /* loaded from: classes.dex */
 public final class zziy {
     public static final Class zza(Object obj) {
@@ -13,24 +13,24 @@ public final class zziy {
             if (cls != null) {
                 return cls;
             }
-            u5d.e(4, 6, null);
+            h7d.e(4, 6, null);
             return null;
         }
         if (!(obj instanceof String)) {
-            u5d.e(4, 5, null);
+            h7d.e(4, 5, null);
             return null;
         }
         try {
             String str = (String) obj;
             Class<?> cls2 = Class.forName(str);
             int i = zzby.zza;
-            if (((zziq) yxe.b(zzix.zza).getValue()).zzb(str)) {
+            if (((zziq) wye.b(zzix.zza).getValue()).zzb(str)) {
                 return cls2;
             }
-            u5d.e(6, 47, null);
+            h7d.e(6, 47, null);
             return null;
         } catch (Exception e) {
-            u5d.e(6, 8, e);
+            h7d.e(6, 8, e);
             return null;
         }
     }

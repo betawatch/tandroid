@@ -1,65 +1,33 @@
 // default package
 
 import android.app.Activity;
-import android.graphics.Matrix;
-import android.view.View;
+import android.graphics.Canvas;
+import android.graphics.Path;
+import android.graphics.RectF;
 
-/* compiled from: r8-map-id-f62e236920763c998eb624a0ee24bec0d616b5d14d253ce5ce80e1d3a8d76c43 */
+/* compiled from: r8-map-id-a1fbd2bd6d1f506293aad2a8b3024b9d8b92e90e827b38a0958e3a1a37fff2c9 */
 /* loaded from: classes3.dex */
-public final class kgb extends er8 {
-    public final /* synthetic */ vgb D0;
+public final class kgb extends on7 {
+    private final Path O;
+    public final /* synthetic */ ohb P;
 
     /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
-    public kgb(vgb vgbVar, Activity activity, em0 em0Var, y00 y00Var) {
-        super(activity, em0Var, y00Var);
-        this.D0 = vgbVar;
+    public kgb(ohb ohbVar, Activity activity, w73 w73Var, qm0 qm0Var) {
+        super(activity, w73Var, qm0Var);
+        this.P = ohbVar;
+        this.O = new Path();
     }
 
-    @Override // er8
-    public final void a() {
-        ddb ddbVar = this.d;
-        if (ddbVar != null && !ddbVar.u) {
-            if (this.n != null) {
-                Matrix matrix = ddbVar.n0;
-                Matrix matrix2 = this.a0;
-                matrix2.set(matrix);
-                float width = 1.0f / getWidth();
-                int i = this.d.k0;
-                if (i < 0) {
-                    i = this.f;
-                }
-                float f = width * i;
-                float height = 1.0f / getHeight();
-                int i2 = this.d.l0;
-                if (i2 < 0) {
-                    i2 = this.h;
-                }
-                matrix2.preScale(f, height * i2);
-                matrix2.postScale(getWidth() / this.d.i0, getHeight() / this.d.j0);
-                Matrix matrix3 = this.k0;
-                matrix3.reset();
-                this.j0.invert(matrix3);
-                this.n.setTransform(matrix2);
-                this.n.invalidate();
-            }
-            invalidate();
-        }
-        this.D0.h();
-    }
-
-    @Override // er8
-    public final void h() {
-        zfb zfbVar;
-        vgb vgbVar = this.D0;
-        ddb ddbVar = vgbVar.L1;
-        if (ddbVar == null || !ddbVar.u || !ddbVar.K || (zfbVar = vgbVar.w1) == null || zfbVar.H0 == null) {
-            return;
-        }
-        for (int i = 0; i < vgbVar.w1.H0.getChildCount(); i++) {
-            View childAt = vgbVar.w1.H0.getChildAt(i);
-            if (childAt instanceof j77) {
-                ((j77) childAt).s();
-            }
+    @Override // on7
+    public final void a(um0 um0Var, Canvas canvas, RectF rectF, float f) {
+        if (canvas.isHardwareAccelerated()) {
+            canvas.save();
+            this.O.rewind();
+            this.O.addRoundRect(rectF, f, f, Path.Direction.CW);
+            canvas.clipPath(this.O);
+            canvas.translate(0.0f, 0.0f);
+            um0Var.b(canvas, true);
+            canvas.restore();
         }
     }
 }

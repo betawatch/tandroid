@@ -1,21 +1,23 @@
 // default package
 
-import android.os.Parcel;
-import android.os.Parcelable;
-import java.util.Arrays;
-import org.json.JSONObject;
-
-/* compiled from: r8-map-id-f62e236920763c998eb624a0ee24bec0d616b5d14d253ce5ce80e1d3a8d76c43 */
+/* compiled from: r8-map-id-a1fbd2bd6d1f506293aad2a8b3024b9d8b92e90e827b38a0958e3a1a37fff2c9 */
 /* loaded from: classes.dex */
-public final class ffa extends c4 {
-    public static final Parcelable.Creator<ffa> CREATOR = new a0e((byte) 4);
-    public final nw6 a;
-    public String b;
-    public final JSONObject c;
+public final class ffa {
+    public static final efa Companion = new efa();
+    public final String a;
+    public final String b;
+    public final int c;
+    public final long d;
 
-    public ffa(nw6 nw6Var, JSONObject jSONObject) {
-        this.a = nw6Var;
-        this.c = jSONObject;
+    public /* synthetic */ ffa(int i, String str, String str2, int i2, long j) {
+        if (15 != (i & 15)) {
+            p2f.a(i, 15, dfa.a.d());
+            throw null;
+        }
+        this.a = str;
+        this.b = str2;
+        this.c = i2;
+        this.d = j;
     }
 
     public final boolean equals(Object obj) {
@@ -26,23 +28,24 @@ public final class ffa extends c4 {
             return false;
         }
         ffa ffaVar = (ffa) obj;
-        if (b06.a(this.c, ffaVar.c)) {
-            return s0f.a(this.a, ffaVar.a);
-        }
-        return false;
+        return pv5.a(this.a, ffaVar.a) && pv5.a(this.b, ffaVar.b) && this.c == ffaVar.c && this.d == ffaVar.d;
     }
 
     public final int hashCode() {
-        return Arrays.hashCode(new Object[]{this.a, String.valueOf(this.c)});
+        int j = (wt2.j(this.a.hashCode() * 31, 31, this.b) + this.c) * 31;
+        long j2 = this.d;
+        return j + ((int) (j2 ^ (j2 >>> 32)));
     }
 
-    @Override // android.os.Parcelable
-    public final void writeToParcel(Parcel parcel, int i) {
-        JSONObject jSONObject = this.c;
-        this.b = jSONObject == null ? null : jSONObject.toString();
-        int r = y3f.r(parcel, 20293);
-        y3f.k(parcel, 2, this.a, i);
-        y3f.l(parcel, 3, this.b);
-        y3f.s(parcel, r);
+    public final String toString() {
+        return "SessionDetails(sessionId=" + this.a + ", firstSessionId=" + this.b + ", sessionIndex=" + this.c + ", sessionStartTimestampUs=" + this.d + ')';
+    }
+
+    public ffa(String str, String str2, int i, long j) {
+        str2.getClass();
+        this.a = str;
+        this.b = str2;
+        this.c = i;
+        this.d = j;
     }
 }

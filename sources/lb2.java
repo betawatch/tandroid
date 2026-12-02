@@ -1,49 +1,45 @@
 // default package
 
-import android.content.Context;
-import org.telegram.tgnet.TLRPC;
+import android.graphics.drawable.Drawable;
+import org.telegram.messenger.ImageReceiver;
 
-/* compiled from: r8-map-id-f62e236920763c998eb624a0ee24bec0d616b5d14d253ce5ce80e1d3a8d76c43 */
+/* compiled from: r8-map-id-a1fbd2bd6d1f506293aad2a8b3024b9d8b92e90e827b38a0958e3a1a37fff2c9 */
 /* loaded from: classes2.dex */
-public final class lb2 extends pz5 {
-    public final /* synthetic */ TLRPC.Chat x;
-    public final /* synthetic */ mb2 y;
+public final class lb2 implements ir5 {
+    public boolean a;
+    public final /* synthetic */ x41 b;
+    public final /* synthetic */ z41 c;
 
-    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
-    public lb2(mb2 mb2Var, Context context, TLRPC.Chat chat, TLRPC.Chat chat2) {
-        super(context, chat);
-        this.y = mb2Var;
-        this.x = chat2;
+    public lb2(z41 z41Var, x41 x41Var) {
+        this.c = z41Var;
+        this.b = x41Var;
     }
 
-    @Override // pz5
-    public final boolean a(boolean z, nz5 nz5Var) {
-        pb2 pb2Var = this.y.d;
-        if (pb2Var.Q) {
-            return false;
+    @Override // ir5
+    public final void H(int i, Drawable drawable) {
+        l79 l79Var;
+        bl0 bl0Var;
+        if (this.a) {
+            return;
         }
-        pb2Var.Q = true;
-        e(new kb2(this, nz5Var, (byte) 2), new kg(this, this.x, z, (Runnable) nz5Var, (byte) 11));
-        return true;
+        if ((i == 0 || i == 3) && drawable != null) {
+            this.a = true;
+            boolean z = drawable instanceof l79;
+            x41 x41Var = this.b;
+            if (z && (bl0Var = (l79Var = (l79) drawable).C0) != null && bl0Var.g()) {
+                l79Var.B0 = new fz1(this, x41Var, (byte) 27);
+            } else {
+                this.c.d();
+                x41Var.run();
+            }
+        }
     }
 
-    @Override // pz5
-    public final boolean b(boolean z, oz5 oz5Var) {
-        pb2 pb2Var = this.y.d;
-        if (pb2Var.P) {
-            return false;
-        }
-        pb2Var.P = true;
-        e(new kb2(this, oz5Var, (byte) 2), new kg(this, this.x, z, (Runnable) oz5Var, (byte) 10));
-        return true;
+    @Override // ir5
+    public final void w(ImageReceiver imageReceiver) {
     }
 
-    public final void e(kb2 kb2Var, Runnable runnable) {
-        pb2 pb2Var = this.y.d;
-        if (ae2.T(pb2Var.f)) {
-            runnable.run();
-        } else {
-            pb2Var.getMessagesController().R(pb2Var.getParentActivity(), this.x.id, pb2Var, new r82((Object) this, (Object) runnable, (byte) 4), kb2Var);
-        }
+    @Override // ir5
+    public final void E(ImageReceiver imageReceiver, boolean z, boolean z2, boolean z3) {
     }
 }

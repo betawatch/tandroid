@@ -1,36 +1,31 @@
 // default package
 
-import android.content.DialogInterface;
-import org.telegram.ui.Components.EditTextBoldCursor;
-
-/* compiled from: r8-map-id-f62e236920763c998eb624a0ee24bec0d616b5d14d253ce5ce80e1d3a8d76c43 */
+/* compiled from: r8-map-id-a1fbd2bd6d1f506293aad2a8b3024b9d8b92e90e827b38a0958e3a1a37fff2c9 */
 /* loaded from: classes2.dex */
-public final /* synthetic */ class eb5 implements DialogInterface.OnShowListener {
-    public final /* synthetic */ byte a;
-    public final /* synthetic */ hd b;
-    public final /* synthetic */ EditTextBoldCursor c;
-    public final /* synthetic */ Object d;
+public final class eb5 implements eoc {
+    public final /* synthetic */ ed5 a;
 
-    public /* synthetic */ eb5(Object obj, hd hdVar, EditTextBoldCursor editTextBoldCursor, byte b) {
-        this.a = b;
-        this.d = obj;
-        this.b = hdVar;
-        this.c = editTextBoldCursor;
+    public eb5(ed5 ed5Var) {
+        this.a = ed5Var;
     }
 
-    @Override // android.content.DialogInterface.OnShowListener
-    public final void onShow(DialogInterface dialogInterface) {
-        byte b = this.a;
-        EditTextBoldCursor editTextBoldCursor = this.c;
-        hd hdVar = this.b;
-        Object obj = this.d;
-        switch (b) {
-            case 0:
-                ((kb5) obj).b.f1(null, hdVar, editTextBoldCursor, true);
-                break;
-            default:
-                ((fb5) obj).n1.b.f1(null, hdVar, editTextBoldCursor, true);
-                break;
-        }
+    @Override // eoc
+    public final void a(int i) {
+        ed5 ed5Var = this.a;
+        ed5Var.h1.E0.k(i);
+        ab5 ab5Var = ed5Var.p4;
+        ab5Var.K = ab5Var.M;
+        ab5Var.L = ab5Var.N;
+        ab5Var.O = 0.0f;
+        ab5Var.P = 1;
+        ab5Var.invalidate();
+    }
+
+    @Override // eoc
+    public final void c(int i) {
+    }
+
+    @Override // eoc
+    public final void b(float f, int i, int i2) {
     }
 }

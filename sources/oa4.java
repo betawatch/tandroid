@@ -1,94 +1,60 @@
 // default package
 
-import android.content.Context;
+import android.view.KeyEvent;
+import android.view.View;
+import android.widget.TextView;
+import org.telegram.tgnet.TLRPC;
 
-/* compiled from: r8-map-id-f62e236920763c998eb624a0ee24bec0d616b5d14d253ce5ce80e1d3a8d76c43 */
-/* loaded from: classes2.dex */
-public final class oa4 extends gv4 {
-    public final /* synthetic */ byte j0;
+/* compiled from: r8-map-id-a1fbd2bd6d1f506293aad2a8b3024b9d8b92e90e827b38a0958e3a1a37fff2c9 */
+/* loaded from: classes.dex */
+public final class oa4 implements TextView.OnEditorActionListener {
+    public final /* synthetic */ na4 a;
+    public final /* synthetic */ int b;
+    public final /* synthetic */ t87 c;
+    public final /* synthetic */ boolean d;
+    public final /* synthetic */ pd[] e;
+    public final /* synthetic */ View f;
+    public final /* synthetic */ ra4 g;
 
-    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
-    public oa4(jq8 jq8Var, Context context, int i, int i2, Context context2) {
-        super(context, i, i2);
-        this.j0 = (byte) 4;
+    public oa4(ra4 ra4Var, na4 na4Var, int i, t87 t87Var, boolean z, pd[] pdVarArr, View view) {
+        this.g = ra4Var;
+        this.a = na4Var;
+        this.b = i;
+        this.c = t87Var;
+        this.d = z;
+        this.e = pdVarArr;
+        this.f = view;
     }
 
-    @Override // gv4
-    public final void g() {
-        switch (this.j0) {
-            case 4:
-                boolean z = r11.a;
-                break;
+    @Override // android.widget.TextView.OnEditorActionListener
+    public final boolean onEditorAction(TextView textView, int i, KeyEvent keyEvent) {
+        if (i != 6) {
+            return false;
         }
-    }
-
-    @Override // gv4
-    public final void n() {
-        switch (this.j0) {
-            case 5:
-                break;
-            default:
-                super.n();
-                break;
+        na4 na4Var = this.a;
+        if (na4Var.getText().toString().length() > this.b) {
+            ol.A3(na4Var);
+            return true;
         }
-    }
-
-    @Override // gv4, android.view.TextureView, android.view.View
-    public final void onAttachedToWindow() {
-        switch (this.j0) {
-            case 0:
-                super.onAttachedToWindow();
-                setPaused(false);
-                break;
-            case 1:
-                super.onAttachedToWindow();
-                setPaused(false);
-                break;
-            case 2:
-                super.onAttachedToWindow();
-                setPaused(false);
-                break;
-            case 3:
-                super.onAttachedToWindow();
-                setPaused(false);
-                break;
-            default:
-                super.onAttachedToWindow();
-                break;
+        TLRPC.TL_textWithEntities tL_textWithEntities = new TLRPC.TL_textWithEntities();
+        CharSequence[] charSequenceArr = {na4Var.getText()};
+        ra4 ra4Var = this.g;
+        tL_textWithEntities.entities = hw6.d0(ra4Var.a).Y(charSequenceArr, true, true);
+        CharSequence charSequence = charSequenceArr[0];
+        tL_textWithEntities.text = charSequence == null ? "" : charSequence.toString();
+        ra4Var.a(this.c, tL_textWithEntities, this.d);
+        pd[] pdVarArr = this.e;
+        pd pdVar = pdVarArr[0];
+        if (pdVar != null) {
+            pdVar.dismiss();
         }
-    }
-
-    @Override // gv4, android.view.View
-    public final void onDetachedFromWindow() {
-        switch (this.j0) {
-            case 0:
-                super.onDetachedFromWindow();
-                setPaused(true);
-                break;
-            case 1:
-                super.onDetachedFromWindow();
-                setPaused(true);
-                break;
-            case 2:
-                super.onDetachedFromWindow();
-                setPaused(true);
-                break;
-            case 3:
-                super.onDetachedFromWindow();
-                setPaused(true);
-                break;
-            default:
-                super.onDetachedFromWindow();
-                break;
+        if (pdVarArr[0] == ra4.i) {
+            ra4.i = null;
         }
-    }
-
-    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
-    public /* synthetic */ oa4(Context context, int i, int i2, byte b) {
-        super(context, i, i2);
-        this.j0 = b;
-    }
-
-    private final void p() {
+        View view = this.f;
+        if (view != null) {
+            view.requestFocus();
+        }
+        return true;
     }
 }

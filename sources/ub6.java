@@ -1,248 +1,200 @@
 // default package
 
-import android.content.Context;
-import android.os.Build;
+import android.content.res.Resources;
+import android.view.MotionEvent;
 import android.view.View;
-import android.widget.FrameLayout;
-import android.widget.ImageView;
-import androidx.recyclerview.widget.RecyclerView;
-import java.util.ArrayList;
-import java.util.HashSet;
-import org.telegram.messenger.beta.R;
-import org.telegram.ui.ActionBar.ActionBarLayout;
-import org.telegram.ui.ActionBar.e;
+import android.view.ViewConfiguration;
+import android.view.animation.AccelerateInterpolator;
+import android.view.animation.AnimationUtils;
+import java.util.WeakHashMap;
 
-/* compiled from: r8-map-id-f62e236920763c998eb624a0ee24bec0d616b5d14d253ce5ce80e1d3a8d76c43 */
-/* loaded from: classes2.dex */
-public final class ub6 extends e {
-    public FrameLayout a;
-    public ub9 b;
-    public a86 c;
-    public ba3 d;
-    public h31 e;
-    public int f;
-    public final dl3 h;
-    public final boolean[] n;
-    public final ArrayList r;
-    public final ArrayList s;
+/* compiled from: r8-map-id-a1fbd2bd6d1f506293aad2a8b3024b9d8b92e90e827b38a0958e3a1a37fff2c9 */
+/* loaded from: classes.dex */
+public final class ub6 implements View.OnTouchListener {
+    public static final int H = ViewConfiguration.getTapTimeout();
+    public boolean E;
+    public boolean F;
+    public final wt3 G;
+    public final m80 a;
+    public final AccelerateInterpolator b;
+    public final wt3 c;
+    public p1 d;
+    public final float[] e;
+    public final float[] f;
+    public final int h;
+    public final float[] n;
+    public final float[] r;
+    public final float[] s;
+    public boolean w;
+    public boolean x;
+    public boolean y;
 
-    public ub6() {
-        super(null);
-        this.h = new dl3(this, (byte) 23);
-        this.n = new boolean[3];
-        this.r = new ArrayList();
-        this.s = new ArrayList();
+    public ub6(wt3 wt3Var) {
+        m80 m80Var = new m80();
+        m80Var.d = Long.MIN_VALUE;
+        m80Var.f = -1L;
+        m80Var.e = 0L;
+        this.a = m80Var;
+        this.b = new AccelerateInterpolator();
+        float[] fArr = {0.0f, 0.0f};
+        this.e = fArr;
+        float[] fArr2 = {Float.MAX_VALUE, Float.MAX_VALUE};
+        this.f = fArr2;
+        float[] fArr3 = {0.0f, 0.0f};
+        this.n = fArr3;
+        float[] fArr4 = {0.0f, 0.0f};
+        this.r = fArr4;
+        float[] fArr5 = {Float.MAX_VALUE, Float.MAX_VALUE};
+        this.s = fArr5;
+        this.c = wt3Var;
+        float f = Resources.getSystem().getDisplayMetrics().density;
+        float f2 = ((int) ((1575.0f * f) + 0.5f)) / 1000.0f;
+        fArr5[0] = f2;
+        fArr5[1] = f2;
+        float f3 = ((int) ((f * 315.0f) + 0.5f)) / 1000.0f;
+        fArr4[0] = f3;
+        fArr4[1] = f3;
+        fArr2[0] = Float.MAX_VALUE;
+        fArr2[1] = Float.MAX_VALUE;
+        fArr[0] = 0.2f;
+        fArr[1] = 0.2f;
+        fArr3[0] = 0.001f;
+        fArr3[1] = 0.001f;
+        this.h = H;
+        m80Var.a = (short) 500;
+        m80Var.b = (short) 500;
+        this.G = wt3Var;
     }
 
-    public final int Z(int i) {
-        if (i == 3) {
-            return 0;
-        }
-        if (i == 28700) {
-            return 1;
-        }
-        return i == this.f ? 2 : -1;
+    public static float b(float f, float f2, float f3) {
+        return f > f3 ? f3 : f < f2 ? f2 : f;
     }
 
-    public final void a0(int i) {
-        int i2 = 0;
-        while (true) {
-            ArrayList arrayList = this.s;
-            if (i2 >= arrayList.size()) {
-                return;
+    /* JADX WARN: Removed duplicated region for block: B:7:0x003b A[RETURN] */
+    /* JADX WARN: Removed duplicated region for block: B:9:0x003c  */
+    /*
+        Code decompiled incorrectly, please refer to instructions dump.
+    */
+    public final float a(float f, float f2, float f3, int i) {
+        float f4;
+        float interpolation;
+        float b = b(this.e[i] * f2, 0.0f, this.f[i]);
+        float c = c(f2 - f, b) - c(f, b);
+        AccelerateInterpolator accelerateInterpolator = this.b;
+        if (c < 0.0f) {
+            interpolation = -accelerateInterpolator.getInterpolation(-c);
+        } else {
+            if (c <= 0.0f) {
+                f4 = 0.0f;
+                if (f4 != 0.0f) {
+                    return 0.0f;
+                }
+                float f5 = this.n[i];
+                float f6 = this.r[i];
+                float f7 = this.s[i];
+                float f8 = f5 * f3;
+                return f4 > 0.0f ? b(f4 * f8, f6, f7) : -b((-f4) * f8, f6, f7);
             }
-            if (((ob6) arrayList.get(i2)).e == i) {
-                this.b.j1(new vg((Object) this, i2, (byte) 11), 700, true);
-                return;
-            }
-            i2++;
+            interpolation = accelerateInterpolator.getInterpolation(c);
+        }
+        f4 = b(interpolation, -1.0f, 1.0f);
+        if (f4 != 0.0f) {
         }
     }
 
-    public final void b0(int i) {
-        int Z = Z(i);
-        if (Z == -1) {
+    public final float c(float f, float f2) {
+        if (f2 != 0.0f && f < f2) {
+            if (f >= 0.0f) {
+                return 1.0f - (f / f2);
+            }
+            if (this.E) {
+                return 1.0f;
+            }
+        }
+        return 0.0f;
+    }
+
+    public final void d() {
+        int i = 0;
+        if (this.x) {
+            this.E = false;
             return;
         }
-        this.n[Z] = true;
-        d0();
-        c0();
+        long currentAnimationTimeMillis = AnimationUtils.currentAnimationTimeMillis();
+        m80 m80Var = this.a;
+        int i2 = (int) (currentAnimationTimeMillis - m80Var.d);
+        short s = m80Var.b;
+        if (i2 > s) {
+            i = s;
+        } else if (i2 >= 0) {
+            i = i2;
+        }
+        m80Var.h = i;
+        m80Var.g = m80Var.a(currentAnimationTimeMillis);
+        m80Var.f = currentAnimationTimeMillis;
     }
 
-    public final void c0() {
-        ArrayList arrayList = this.r;
-        arrayList.clear();
-        ArrayList arrayList2 = this.s;
-        arrayList.addAll(arrayList2);
-        arrayList2.clear();
-        arrayList2.add(new ob6(1, 0, 0, 0, null));
-        arrayList2.add(new ob6(2, 0, 0, 0, mb6.c() <= 0 ? ue6.M0(2131748614, null) : mb6.c() >= 100 ? ue6.M0(2131748613, null) : ue6.a0(null, null, 2131748615, String.format("%d%%", Integer.valueOf(mb6.c())))));
-        arrayList2.add(new ob6(0, 0, 0, 0, ue6.M0(2131748591, null)));
-        arrayList2.add(ob6.c(R.drawable.msg2_sticker, 3, ue6.M0(2131748593, null)));
-        boolean[] zArr = this.n;
-        if (zArr[0]) {
-            arrayList2.add(ob6.b(1, ue6.M0(2131748605, null)));
-            arrayList2.add(ob6.b(2, ue6.M0(2131748607, null)));
-        }
-        arrayList2.add(ob6.c(R.drawable.msg2_smile_status, 28700, ue6.M0(2131748598, null)));
-        if (zArr[1]) {
-            arrayList2.add(ob6.b(16388, ue6.M0(2131748605, null)));
-            arrayList2.add(ob6.b(8200, ue6.M0(2131748604, null)));
-            arrayList2.add(ob6.b(4112, ue6.M0(2131748607, null)));
-        }
-        arrayList2.add(ob6.c(R.drawable.msg2_ask_question, this.f, ue6.M0(2131748599, null)));
-        if (zArr[2]) {
-            arrayList2.add(ob6.b(32, ue6.N0("LiteOptionsBackground")));
-            if (!gl.P1()) {
-                arrayList2.add(ob6.b(64, ue6.N0("LiteOptionsTopics")));
-            }
-            arrayList2.add(ob6.b(128, ue6.N0("LiteOptionsSpoiler")));
-            if (wja.o() < 1) {
-                boolean z = r11.a;
-            } else {
-                arrayList2.add(ob6.b(256, ue6.N0("LiteOptionsBlur2")));
-            }
-            if (Build.VERSION.SDK_INT >= 33) {
-                if (wja.o() < 1) {
-                    boolean z2 = r11.a;
-                } else {
-                    arrayList2.add(ob6.b(262144, ue6.N0("LiteOptionsLiquidGlass")));
-                }
-            }
-            arrayList2.add(ob6.b(32768, ue6.N0("LiteOptionsScale")));
-            if (msb.c()) {
-                arrayList2.add(ob6.b(65536, ue6.N0("LiteOptionsThanos")));
+    public final boolean e() {
+        wt3 wt3Var;
+        int count;
+        float f = this.a.c;
+        int abs = (int) (f / Math.abs(f));
+        if (abs != 0 && (count = (wt3Var = this.G).getCount()) != 0) {
+            int childCount = wt3Var.getChildCount();
+            int firstVisiblePosition = wt3Var.getFirstVisiblePosition();
+            int i = firstVisiblePosition + childCount;
+            if (abs <= 0 ? !(abs >= 0 || (firstVisiblePosition <= 0 && wt3Var.getChildAt(0).getTop() >= 0)) : !(i >= count && wt3Var.getChildAt(childCount - 1).getBottom() <= wt3Var.getHeight())) {
+                return true;
             }
         }
-        arrayList2.add(ob6.c(R.drawable.msg2_call_earpiece, 512, ue6.M0(2131748600, null)));
-        arrayList2.add(ob6.c(R.drawable.msg2_videocall, 1024, ue6.M0(2131748603, null)));
-        arrayList2.add(ob6.c(R.drawable.msg2_gif, 2048, ue6.M0(2131748606, null)));
-        arrayList2.add(ob6.c(R.drawable.photo_star, 131072, ue6.M0(2131748596, null)));
-        arrayList2.add(new ob6(2, 0, 0, 0, ""));
-        arrayList2.add(new ob6(5, 0, 0, 1, ue6.M0(2131748589, null)));
-        arrayList2.add(new ob6(2, 0, 0, 0, ue6.N0("LiteSmoothTransitionsInfo")));
-        this.d.E(arrayList, arrayList2);
+        return false;
     }
 
-    @Override // org.telegram.ui.ActionBar.e
-    public final View createView(Context context) {
-        byte b = 1;
-        setHasOwnBackground(true);
-        this.simpleActionBar.setBackButtonImage(R.drawable.ic_ab_back);
-        this.simpleActionBar.setTitle(ue6.M0(2131746782, null));
-        this.simpleActionBar.setActionBarMenuOnItemClick(new dv5(this, (byte) 3));
-        wn5 wn5Var = this.parentLayout;
-        if (wn5Var != null && ((ActionBarLayout) wn5Var).U0) {
-            this.simpleActionBar.setBackButtonImage(R.drawable.ic_ab_close);
-        }
-        this.a = new FrameLayout(context);
-        ub9 ub9Var = new ub9(context, null);
-        this.b = ub9Var;
-        ub9Var.x1();
-        ub9 ub9Var2 = this.b;
-        a86 a86Var = new a86();
-        this.c = a86Var;
-        ub9Var2.setLayoutManager(a86Var);
-        ub9 ub9Var3 = this.b;
-        ba3 ba3Var = new ba3(this, b);
-        this.d = ba3Var;
-        ub9Var3.setAdapter(ba3Var);
-        this.b.setSectionsDrawBackground(true);
-        fd3 fd3Var = new fd3();
-        fd3Var.n(350L);
-        fd3Var.o(q53.h);
-        fd3Var.C = false;
-        fd3Var.m = false;
-        this.b.setItemAnimator(fd3Var);
-        this.a.addView(this.b, vxe.c(-1.0f, -1));
-        this.b.setOnItemClickListener(new t25((Object) this, (byte) 25));
-        this.fragmentView = this.a;
-        this.f = gl.P1() ? 360864 : 360928;
-        c0();
-        return this.fragmentView;
-    }
-
-    public final void d0() {
-        if (this.b != null) {
-            for (int i = 0; i < this.b.getChildCount(); i++) {
-                View childAt = this.b.getChildAt(i);
-                if (childAt != null) {
-                    this.b.getClass();
-                    int S = RecyclerView.S(childAt);
-                    if (S >= 0) {
-                        ArrayList arrayList = this.s;
-                        if (S < arrayList.size()) {
-                            ob6 ob6Var = (ob6) arrayList.get(S);
-                            int i2 = ob6Var.a;
-                            if (i2 == 3 || i2 == 4) {
-                                tb6 tb6Var = (tb6) childAt;
-                                ImageView imageView = tb6Var.e;
-                                ub6 ub6Var = tb6Var.E;
-                                int i3 = ob6Var.e;
-                                if (i2 == 3) {
-                                    boolean z = Integer.bitCount(i3) > 1;
-                                    tb6Var.w = z;
-                                    if (z) {
-                                        tb6Var.c(ob6Var, true);
-                                        int Z = ub6Var.Z(i3);
-                                        imageView.clearAnimation();
-                                        zo8.t(imageView.animate().rotation((Z < 0 || !ub6Var.n[Z]) ? 0.0f : 180.0f), q53.h, 240L);
-                                    }
-                                    tb6Var.f.c(mb6.e(i3), true);
-                                } else {
-                                    tb6Var.h.a(mb6.e(i3), true);
-                                }
-                                tb6Var.b(mb6.f(), true);
-                            } else if (i2 == 1) {
-                                ((sb6) childAt).a();
-                            }
-                        }
+    /* JADX WARN: Code restructure failed: missing block: B:9:0x0012, code lost:
+    
+        if (r0 == 3) goto L11;
+     */
+    @Override // android.view.View.OnTouchListener
+    /*
+        Code decompiled incorrectly, please refer to instructions dump.
+    */
+    public final boolean onTouch(View view, MotionEvent motionEvent) {
+        int i;
+        if (this.F) {
+            int actionMasked = motionEvent.getActionMasked();
+            if (actionMasked != 0) {
+                if (actionMasked != 1) {
+                    if (actionMasked != 2) {
                     }
                 }
+                d();
+                return false;
             }
-            if (this.e == null || mb6.f()) {
-                return;
+            this.y = true;
+            this.w = false;
+            float x = motionEvent.getX();
+            float width = view.getWidth();
+            wt3 wt3Var = this.c;
+            a(x, width, wt3Var.getWidth(), 0);
+            this.a.c = a(motionEvent.getY(), view.getHeight(), wt3Var.getHeight(), 1);
+            if (!this.E && e()) {
+                p1 p1Var = this.d;
+                if (p1Var == null) {
+                    p1Var = new p1(this, (byte) 7);
+                    this.d = p1Var;
+                }
+                this.E = true;
+                this.x = true;
+                if (this.w || (i = this.h) <= 0) {
+                    p1Var.run();
+                } else {
+                    long j = i;
+                    WeakHashMap weakHashMap = knc.a;
+                    wt3Var.postOnAnimationDelayed(p1Var, j);
+                }
+                this.w = true;
             }
-            this.e.b();
-            this.e = null;
         }
-    }
-
-    @Override // org.telegram.ui.ActionBar.e
-    public final ub9 getListViewForSimpleGlass() {
-        return this.b;
-    }
-
-    @Override // org.telegram.ui.ActionBar.e
-    public final boolean isSupportEdgeToEdge() {
-        return true;
-    }
-
-    @Override // org.telegram.ui.ActionBar.e
-    public final void onBecomeFullyHidden() {
-        super.onBecomeFullyHidden();
-        HashSet hashSet = mb6.n;
-        if (hashSet != null) {
-            hashSet.remove(this.h);
-        }
-    }
-
-    @Override // org.telegram.ui.ActionBar.e
-    public final void onBecomeFullyVisible() {
-        super.onBecomeFullyVisible();
-        mb6.a(this.h);
-    }
-
-    @Override // org.telegram.ui.ActionBar.e
-    public final void onFragmentDestroy() {
-        super.onFragmentDestroy();
-        mb6.k();
-        vl.t();
-        etb.s1(true);
-    }
-
-    @Override // org.telegram.ui.ActionBar.e
-    public final boolean useSimpleActionBar() {
-        return true;
+        return false;
     }
 }

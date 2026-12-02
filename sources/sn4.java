@@ -1,72 +1,43 @@
 // default package
 
-import android.content.Context;
-import android.content.SharedPreferences;
-import android.graphics.Point;
-import android.util.Log;
-import java.io.File;
-import java.io.IOException;
-import org.telegram.messenger.a;
+import android.view.View;
 
-/* compiled from: r8-map-id-f62e236920763c998eb624a0ee24bec0d616b5d14d253ce5ce80e1d3a8d76c43 */
-/* loaded from: classes.dex */
-public final class sn4 {
-    public static sn4 b;
-    public static sn4 c;
-    public final SharedPreferences a;
+/* compiled from: r8-map-id-a1fbd2bd6d1f506293aad2a8b3024b9d8b92e90e827b38a0958e3a1a37fff2c9 */
+/* loaded from: classes2.dex */
+public final class sn4 implements Runnable {
+    public final /* synthetic */ byte a;
+    public final /* synthetic */ un4 b;
 
-    public sn4(Context context) {
-        boolean isEmpty;
-        SharedPreferences sharedPreferences = context.getSharedPreferences("com.google.android.gms.appid", 0);
-        this.a = sharedPreferences;
-        File file = new File(context.getNoBackupFilesDir(), "com.google.android.gms.appid-no-backup");
-        if (file.exists()) {
-            return;
-        }
-        try {
-            if (file.createNewFile()) {
-                synchronized (this) {
-                    isEmpty = sharedPreferences.getAll().isEmpty();
+    public /* synthetic */ sn4(un4 un4Var, byte b) {
+        this.a = b;
+        this.b = un4Var;
+    }
+
+    @Override // java.lang.Runnable
+    public final void run() {
+        byte b = this.a;
+        un4 un4Var = this.b;
+        switch (b) {
+            case 0:
+                View view = un4Var.m;
+                if (view.getWindowVisibility() == 0 && view.isShown()) {
+                    tn4 tn4Var = un4Var.s;
+                    tn4Var.getClass();
+                    System.currentTimeMillis();
+                    tn4Var.c = false;
+                    un4Var.s.a();
+                    break;
                 }
-                if (isEmpty) {
-                    return;
+                break;
+            default:
+                View view2 = un4Var.m;
+                if (view2.getWindowVisibility() == 0 && view2.isShown()) {
+                    tn4 tn4Var2 = un4Var.s;
+                    tn4Var2.b = false;
+                    tn4Var2.a();
+                    break;
                 }
-                Log.i("FirebaseMessaging", "App restored, clearing state");
-                a();
-            }
-        } catch (IOException e) {
-            if (Log.isLoggable("FirebaseMessaging", 3)) {
-                Log.d("FirebaseMessaging", "Error creating file in no backup dir: " + e.getMessage());
-            }
+                break;
         }
-    }
-
-    public static sn4 b(boolean z) {
-        if (z) {
-            sn4 sn4Var = c;
-            if (sn4Var != null) {
-                return sn4Var;
-            }
-            Point point = gl.q;
-            sn4 sn4Var2 = new sn4("pip_round_", point.x, point.y);
-            c = sn4Var2;
-            return sn4Var2;
-        }
-        sn4 sn4Var3 = b;
-        if (sn4Var3 != null) {
-            return sn4Var3;
-        }
-        Point point2 = gl.q;
-        sn4 sn4Var4 = new sn4("pip_floating_", point2.x, point2.y);
-        b = sn4Var4;
-        return sn4Var4;
-    }
-
-    public final synchronized void a() {
-        this.a.edit().clear().commit();
-    }
-
-    public sn4(String str, int i, int i2) {
-        this.a = a.b.getSharedPreferences(m00.h(i, i2, str, "_"), 0);
     }
 }

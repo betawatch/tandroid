@@ -1,49 +1,39 @@
 // default package
 
-import android.os.Parcel;
-
-/* compiled from: r8-map-id-f62e236920763c998eb624a0ee24bec0d616b5d14d253ce5ce80e1d3a8d76c43 */
+/* compiled from: r8-map-id-a1fbd2bd6d1f506293aad2a8b3024b9d8b92e90e827b38a0958e3a1a37fff2c9 */
 /* loaded from: classes.dex */
 public final class pi0 {
-    public byte a;
-    public Object b;
+    public static final byte[] e = new byte[1792];
+    public final CharSequence a;
+    public final int b;
+    public int c;
+    public char d;
 
-    /* JADX WARN: Multi-variable type inference failed */
-    public /* synthetic */ pi0(int i, Object obj) {
-        this.a = i;
-        this.b = obj;
+    static {
+        for (int i = 0; i < 1792; i++) {
+            e[i] = Character.getDirectionality(i);
+        }
     }
 
-    public final String a(qhf qhfVar) {
-        wsd wsdVar = (wsd) this.b;
-        byte b = this.a;
-        try {
-            if (wsdVar.E == null) {
-                throw null;
-            }
-            lkd lkdVar = wsdVar.E;
-            String packageName = wsdVar.C.getPackageName();
-            String str = b != 2 ? b != 3 ? b != 4 ? b != 5 ? b != 6 ? "QUERY_PRODUCT_DETAILS_ASYNC" : "START_CONNECTION" : "IS_FEATURE_SUPPORTED" : "CONSUME_ASYNC" : "ACKNOWLEDGE_PURCHASE" : "LAUNCH_BILLING_FLOW";
-            fsd fsdVar = new fsd(qhfVar);
-            pjd pjdVar = (pjd) lkdVar;
-            Parcel X = pjdVar.X();
-            X.writeString(packageName);
-            X.writeString(str);
-            int i = njd.a;
-            X.writeStrongBinder(fsdVar);
-            try {
-                pjdVar.b.transact(1, X, null, 1);
-                X.recycle();
-                return "billingOverrideService.getBillingOverride";
-            } catch (Throwable th) {
-                X.recycle();
-                throw th;
-            }
-        } catch (Exception e) {
-            wsdVar.F(95, 28, bud.p);
-            hrd.i("BillingClientTesting", "An error occurred while retrieving billing override.", e);
-            qhfVar.a(0);
-            return "billingOverrideService.getBillingOverride";
+    public pi0(CharSequence charSequence) {
+        this.a = charSequence;
+        this.b = charSequence.length();
+    }
+
+    public final byte a() {
+        int i = this.c - 1;
+        CharSequence charSequence = this.a;
+        char charAt = charSequence.charAt(i);
+        this.d = charAt;
+        boolean isLowSurrogate = Character.isLowSurrogate(charAt);
+        int i2 = this.c;
+        if (isLowSurrogate) {
+            int codePointBefore = Character.codePointBefore(charSequence, i2);
+            this.c -= Character.charCount(codePointBefore);
+            return Character.getDirectionality(codePointBefore);
         }
+        this.c = i2 - 1;
+        char c = this.d;
+        return c < 1792 ? e[c] : Character.getDirectionality(c);
     }
 }

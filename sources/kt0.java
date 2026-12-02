@@ -1,48 +1,75 @@
 // default package
 
-import android.content.Context;
-import android.view.View;
+import android.text.SpannableStringBuilder;
+import org.telegram.messenger.beta.R;
 
-/* compiled from: r8-map-id-f62e236920763c998eb624a0ee24bec0d616b5d14d253ce5ce80e1d3a8d76c43 */
+/* compiled from: r8-map-id-a1fbd2bd6d1f506293aad2a8b3024b9d8b92e90e827b38a0958e3a1a37fff2c9 */
 /* loaded from: classes2.dex */
-public final class kt0 extends tnc {
-    public final lt0[] a = new lt0[3];
-    public final /* synthetic */ Context b;
-    public final /* synthetic */ zb9 c;
-    public final /* synthetic */ mt0 d;
+public final /* synthetic */ class kt0 implements Runnable {
+    public final /* synthetic */ byte a;
+    public final /* synthetic */ yt0 b;
 
-    public kt0(mt0 mt0Var, Context context, zb9 zb9Var) {
-        this.d = mt0Var;
-        this.b = context;
-        this.c = zb9Var;
+    public /* synthetic */ kt0(yt0 yt0Var, byte b) {
+        this.a = b;
+        this.b = yt0Var;
     }
 
-    @Override // tnc
-    public final void b(View view, int i, int i2) {
-        this.c.L(view);
-    }
-
-    @Override // tnc
-    public final View d(int i) {
-        lt0[] lt0VarArr = this.a;
-        if (lt0VarArr[i] == null) {
-            lt0VarArr[i] = new lt0(this.d, this.b, i);
+    @Override // java.lang.Runnable
+    public final void run() {
+        byte b = this.a;
+        yt0 yt0Var = this.b;
+        switch (b) {
+            case 0:
+                kt0 kt0Var = yt0Var.t0;
+                int currentTime = yt0Var.getConnectionsManager().getCurrentTime();
+                yt0Var.b0.setEnabled(yt0Var.Z > 0 || yt0Var.Q > currentTime);
+                int i = yt0Var.Q;
+                ub ubVar = yt0Var.b0;
+                if (currentTime >= i) {
+                    ubVar.g(null, true);
+                    yt0Var.b0.i(f5b.Z0(false, yt0Var.Y ? pf6.M0(2131752942, null) : pf6.H(' ', "BotStarsButtonWithdrawShort", (int) yt0Var.Z), yt0Var.d0), true, true);
+                    break;
+                } else {
+                    ubVar.i(pf6.M0(2131752941, null), true, true);
+                    if (yt0Var.s0 == null) {
+                        yt0Var.s0 = new SpannableStringBuilder("l");
+                        mo2 mo2Var = new mo2(R.drawable.mini_switch_lock, 0);
+                        mo2Var.n = 1;
+                        yt0Var.s0.setSpan(mo2Var, 0, 1, 33);
+                    }
+                    SpannableStringBuilder spannableStringBuilder = new SpannableStringBuilder();
+                    spannableStringBuilder.append((CharSequence) yt0Var.s0).append((CharSequence) yt0.x0(yt0Var.Q - currentTime));
+                    yt0Var.b0.g(spannableStringBuilder, true);
+                    t31 t31Var = yt0Var.k0;
+                    if (t31Var != null) {
+                        x21 x21Var = t31Var.e;
+                        if ((x21Var instanceof a31) && x21Var.isAttachedToWindow()) {
+                            dn9.r(null, null, 2131752925, new Object[]{yt0.x0(yt0Var.Q - currentTime)}, ((a31) yt0Var.k0.e).b);
+                        }
+                    }
+                    ol.r(kt0Var);
+                    ol.e3(kt0Var, 1000L);
+                    break;
+                }
+                break;
+            case 1:
+                yt0Var.u0();
+                break;
+            case 2:
+                k11.u(yt0Var.getParentActivity(), pf6.M0(2131752929, null));
+                break;
+            case 3:
+                yt0Var.s0();
+                break;
+            case 4:
+                k11.u(yt0Var.getParentActivity(), pf6.M0(2131753005, null));
+                break;
+            case 5:
+                k11.u(yt0Var.getParentActivity(), pf6.M0(2131753025, null));
+                break;
+            default:
+                yt0Var.c0.setLoading(false);
+                break;
         }
-        return lt0VarArr[i];
-    }
-
-    @Override // tnc
-    public final int e() {
-        return this.a.length;
-    }
-
-    @Override // tnc
-    public final CharSequence g(int i) {
-        return ue6.M0(i == 1 ? 2131744563 : i == 2 ? 2131744562 : 2131744564, null);
-    }
-
-    @Override // tnc
-    public final int h(int i) {
-        return i;
     }
 }

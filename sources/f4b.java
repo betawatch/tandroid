@@ -1,82 +1,31 @@
 // default package
 
 import android.content.Context;
-import android.graphics.Canvas;
+import android.text.TextPaint;
+import android.text.style.ClickableSpan;
 import android.view.View;
-import android.widget.LinearLayout;
-import android.widget.TextView;
-import org.telegram.tgnet.TLObject;
 
-/* compiled from: r8-map-id-f62e236920763c998eb624a0ee24bec0d616b5d14d253ce5ce80e1d3a8d76c43 */
+/* compiled from: r8-map-id-a1fbd2bd6d1f506293aad2a8b3024b9d8b92e90e827b38a0958e3a1a37fff2c9 */
 /* loaded from: classes2.dex */
-public final class f4b extends LinearLayout {
-    public final int a;
-    public final atb b;
-    public final ne0 c;
-    public final era d;
-    public final TextView e;
-    public final TextView f;
-    public final TextView h;
-    public final TextView n;
-    public boolean r;
-    public boolean s;
+public final class f4b extends ClickableSpan {
+    public final /* synthetic */ ky0[] a;
+    public final /* synthetic */ Context b;
+    public final /* synthetic */ boolean c;
 
-    public f4b(int i, atb atbVar, Context context) {
-        super(context);
-        this.a = i;
-        this.b = atbVar;
-        setOrientation(0);
-        ne0 ne0Var = new ne0(context);
-        this.c = ne0Var;
-        ne0Var.setRoundRadius(gl.M(46.0f));
-        addView(ne0Var, vxe.q(46, 46, 0.0f, 19, 13, 0, 13, 0));
-        LinearLayout linearLayout = new LinearLayout(context);
-        linearLayout.setOrientation(1);
-        addView(linearLayout, vxe.q(-1, -2, 1.0f, 16, 0, 0, 0, 0));
-        era eraVar = new era(context);
-        this.d = eraVar;
-        int i2 = etb.G6;
-        cub.W(eraVar, i2, atbVar);
-        eraVar.setTextSize(16);
-        eraVar.setTypeface(gl.o());
-        or7.i(eraVar);
-        linearLayout.addView(eraVar, vxe.k(0.0f, 0.0f, 0.0f, 2.0f, -1, -2));
-        TextView textView = new TextView(context);
-        this.e = textView;
-        cub.X(textView, i2, atbVar);
-        textView.setTextSize(1, 13.0f);
-        textView.setVisibility(8);
-        TextView m = zo8.m(linearLayout, textView, vxe.k(0.0f, 0.0f, 0.0f, 1.0f, -1, -2), context);
-        this.f = m;
-        int i3 = etb.z6;
-        cub.X(m, i3, atbVar);
-        m.setTextSize(1, 14.0f);
-        linearLayout.addView(m, vxe.k(0.0f, 0.0f, 0.0f, 0.0f, -1, -2));
-        LinearLayout linearLayout2 = new LinearLayout(context);
-        linearLayout2.setOrientation(1);
-        addView(linearLayout2, vxe.q(-2, -2, 0.0f, 16, 0, 0, 18, 0));
-        TextView textView2 = new TextView(context);
-        this.h = textView2;
-        nf4.x(textView2, i2, atbVar, 1, 16.0f);
-        textView2.setGravity(5);
-        TextView m2 = zo8.m(linearLayout2, textView2, vxe.t(-1, -2, 5, 0, 0, 0, 1), context);
-        this.n = m2;
-        cub.X(m2, i3, atbVar);
-        m2.setTextSize(1, 13.0f);
-        m2.setGravity(5);
-        linearLayout2.addView(m2, vxe.t(-1, -2, 5, 0, 0, 0, 0));
+    public f4b(ky0[] ky0VarArr, Context context, boolean z) {
+        this.a = ky0VarArr;
+        this.b = context;
+        this.c = z;
     }
 
-    @Override // android.widget.LinearLayout, android.view.View
-    public final void onDraw(Canvas canvas) {
-        super.onDraw(canvas);
-        if (this.s) {
-            canvas.drawRect(gl.M(72.0f), getMeasuredHeight() - 1, getMeasuredWidth(), getMeasuredHeight(), etb.j0);
-        }
+    @Override // android.text.style.ClickableSpan
+    public final void onClick(View view) {
+        this.a[0].dismiss();
+        k11.u(this.b, pf6.M0(this.c ? 2131744570 : 2131744567, null));
     }
 
-    @Override // android.widget.LinearLayout, android.view.View
-    public final void onMeasure(int i, int i2) {
-        super.onMeasure(View.MeasureSpec.makeMeasureSpec(View.MeasureSpec.getSize(i), TLObject.FLAG_30), View.MeasureSpec.makeMeasureSpec(gl.M(this.r ? 68.0f : 58.0f), TLObject.FLAG_30));
+    @Override // android.text.style.ClickableSpan, android.text.style.CharacterStyle
+    public final void updateDrawState(TextPaint textPaint) {
+        textPaint.setUnderlineText(false);
     }
 }

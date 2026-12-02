@@ -1,41 +1,46 @@
 // default package
 
-/* compiled from: r8-map-id-f62e236920763c998eb624a0ee24bec0d616b5d14d253ce5ce80e1d3a8d76c43 */
+import com.google.android.gms.common.api.Status;
+import com.google.android.gms.tasks.TaskCompletionSource;
+
+/* compiled from: r8-map-id-a1fbd2bd6d1f506293aad2a8b3024b9d8b92e90e827b38a0958e3a1a37fff2c9 */
 /* loaded from: classes.dex */
-public final class aye implements n4f {
-    public static final aye b = new aye(0);
-    public final /* synthetic */ byte a;
+public final class aye extends mad {
+    public final /* synthetic */ byte b;
+    public final /* synthetic */ TaskCompletionSource c;
 
-    public /* synthetic */ aye(byte b2) {
-        this.a = b2;
+    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
+    public /* synthetic */ aye(TaskCompletionSource taskCompletionSource, byte b) {
+        super((byte) 13);
+        this.b = b;
+        this.c = taskCompletionSource;
     }
 
-    @Override // n4f
-    public final boolean zza(Class cls) {
-        switch (this.a) {
+    @Override // mad
+    public final void P(Status status, kt5 kt5Var) {
+        switch (this.b) {
             case 0:
-                return xxe.class.isAssignableFrom(cls);
+                break;
             default:
-                return false;
+                status.getClass();
+                q6f.a(status, kt5Var, this.c);
+                break;
         }
     }
 
-    @Override // n4f
-    public final b7f zzb(Class cls) {
-        switch (this.a) {
+    @Override // mad
+    public final void f(Status status, o74 o74Var) {
+        switch (this.b) {
             case 0:
-                if (!xxe.class.isAssignableFrom(cls)) {
-                    String name = cls.getName();
-                    throw new IllegalArgumentException(name.length() != 0 ? "Unsupported message type: ".concat(name) : new String("Unsupported message type: "));
-                }
-                try {
-                    return (b7f) xxe.f(cls.asSubclass(xxe.class)).d(3);
-                } catch (Exception e) {
-                    String name2 = cls.getName();
-                    throw new RuntimeException(name2.length() != 0 ? "Unable to get message info for ".concat(name2) : new String("Unable to get message info for "), e);
-                }
-            default:
-                throw new IllegalStateException("This should never be called.");
+                status.getClass();
+                q6f.a(status, o74Var, this.c);
+                break;
         }
+    }
+
+    private final void T(Status status, o74 o74Var) {
+    }
+
+    private final void U(Status status, kt5 kt5Var) {
     }
 }

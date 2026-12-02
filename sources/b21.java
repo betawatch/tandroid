@@ -1,15 +1,15 @@
 // default package
 
-import android.widget.FrameLayout;
+/* compiled from: r8-map-id-a1fbd2bd6d1f506293aad2a8b3024b9d8b92e90e827b38a0958e3a1a37fff2c9 */
+/* loaded from: classes.dex */
+public final class b21 {
+    public final String a;
+    public final String b;
+    public final String c;
 
-/* compiled from: r8-map-id-f62e236920763c998eb624a0ee24bec0d616b5d14d253ce5ce80e1d3a8d76c43 */
-/* loaded from: classes2.dex */
-public abstract class b21 extends FrameLayout implements g21 {
-    @Override // g21
-    public final void a() {
-    }
-
-    @Override // g21
-    public final void b() {
+    public b21(String str, String str2, String str3) {
+        this.a = str;
+        this.b = str2;
+        this.c = str3;
     }
 }

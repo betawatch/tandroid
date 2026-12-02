@@ -1,24 +1,47 @@
 // default package
 
-import java.util.regex.Pattern;
-import org.telegram.messenger.voip.CallAudioDevice;
+import org.telegram.messenger.beta.R;
+import org.telegram.tgnet.ConnectionsManager;
+import org.telegram.tgnet.tl.TL_account;
+import org.telegram.ui.ActionBar.AlertDialog$Builder;
 
-/* compiled from: r8-map-id-f62e236920763c998eb624a0ee24bec0d616b5d14d253ce5ce80e1d3a8d76c43 */
-/* loaded from: classes.dex */
-public final class kqb {
-    public static final Pattern d = Pattern.compile("\\s+");
-    public static final as5 e = as5.p(2, CallAudioDevice.NAME_AUTO, "none");
-    public static final as5 f = as5.p(3, "dot", "sesame", "circle");
-    public static final as5 g = as5.p(2, "filled", "open");
-    public static final as5 h = as5.p(3, "after", "before", "outside");
-    public final int a;
-    public final byte b;
-    public final int c;
+/* compiled from: r8-map-id-a1fbd2bd6d1f506293aad2a8b3024b9d8b92e90e827b38a0958e3a1a37fff2c9 */
+/* loaded from: classes2.dex */
+public final /* synthetic */ class kqb implements md {
+    public final /* synthetic */ byte a;
+    public final /* synthetic */ mqb b;
 
-    /* JADX WARN: Multi-variable type inference failed */
-    public kqb(int i, int i2, int i3) {
-        this.a = i;
-        this.b = i2;
-        this.c = i3;
+    public /* synthetic */ kqb(mqb mqbVar, byte b) {
+        this.a = b;
+        this.b = mqbVar;
+    }
+
+    @Override // md
+    public final void n(pd pdVar, int i) {
+        byte b = this.a;
+        mqb mqbVar = this.b;
+        switch (b) {
+            case 0:
+                mqbVar.a();
+                break;
+            case 1:
+                AlertDialog$Builder alertDialog$Builder = new AlertDialog$Builder(mqbVar.getContext());
+                String M0 = pf6.M0(2131743617, null);
+                pd pdVar2 = alertDialog$Builder.a;
+                pdVar2.U = M0;
+                pdVar2.S = pf6.M0(R.string.AppName, null);
+                alertDialog$Builder.j(pf6.M0(2131751609, null), new kqb(mqbVar, (byte) 2));
+                alertDialog$Builder.g(pf6.M0(2131752562, null), null);
+                alertDialog$Builder.o();
+                break;
+            default:
+                pd pdVar3 = new pd(3, null, mqbVar.getContext());
+                pdVar3.j0 = false;
+                TL_account.deleteAccount deleteaccount = new TL_account.deleteAccount();
+                deleteaccount.reason = "Decline ToS update";
+                ConnectionsManager.getInstance(mqbVar.d).sendRequest(deleteaccount, new zxa(mqbVar, pdVar3, (byte) 12));
+                pdVar3.show();
+                break;
+        }
     }
 }

@@ -1,36 +1,49 @@
 // default package
 
-import android.content.Context;
-import android.graphics.Canvas;
-import android.graphics.Paint;
-import android.view.View;
+/* compiled from: r8-map-id-a1fbd2bd6d1f506293aad2a8b3024b9d8b92e90e827b38a0958e3a1a37fff2c9 */
+/* loaded from: classes.dex */
+public final class lz7 implements av3 {
+    public final /* synthetic */ byte a = 0;
+    public String b;
 
-/* compiled from: r8-map-id-f62e236920763c998eb624a0ee24bec0d616b5d14d253ce5ce80e1d3a8d76c43 */
-/* loaded from: classes2.dex */
-public final class lz7 extends View {
-    public final Paint a;
-    public float b;
-
-    public lz7(Context context) {
-        super(context);
-        Paint paint = new Paint(1);
-        this.a = paint;
-        paint.setColor(-1);
-        paint.setStyle(Paint.Style.STROKE);
-        paint.setStrokeCap(Paint.Cap.ROUND);
-        paint.setStrokeWidth(gl.M(2.0f));
+    public lz7(String str) {
+        this.b = str;
     }
 
-    @Override // android.view.View
-    public final void onDraw(Canvas canvas) {
-        super.onDraw(canvas);
-        Paint paint = this.a;
-        canvas.drawLine((getWidth() / 2.0f) + gl.M(gl.S1(-5.33f, -4.0f, this.b)), (getHeight() / 2.0f) + gl.M(gl.S1(5.33f, 0.0f, this.b)), (getWidth() / 2.0f) + gl.M(gl.S1(5.33f, 3.0f, this.b)), (getHeight() / 2.0f) + gl.M(gl.S1(-5.33f, -7.0f, this.b)), paint);
-        canvas.drawLine((getWidth() / 2.0f) + gl.M(gl.S1(5.33f, 3.0f, this.b)), (getHeight() / 2.0f) + gl.M(gl.S1(5.33f, 7.0f, this.b)), (getWidth() / 2.0f) + gl.M(gl.S1(-5.33f, -4.0f, this.b)), (getHeight() / 2.0f) + gl.M(gl.S1(-5.33f, 0.0f, this.b)), paint);
+    @Override // av3
+    public final int a(int i) {
+        return -1;
     }
 
-    public void setProgress(float f) {
-        this.b = f;
-        invalidate();
+    @Override // av3
+    public final boolean b(int i) {
+        return false;
+    }
+
+    @Override // av3
+    public final char charAt(int i) {
+        return this.b.charAt(i);
+    }
+
+    @Override // av3
+    public final int length() {
+        return this.b.length();
+    }
+
+    @Override // av3
+    public final CharSequence subSequence(int i, int i2) {
+        return this.b.subSequence(i, i2);
+    }
+
+    public final String toString() {
+        switch (this.a) {
+            case 0:
+                return this.b;
+            default:
+                return super.toString();
+        }
+    }
+
+    public /* synthetic */ lz7() {
     }
 }

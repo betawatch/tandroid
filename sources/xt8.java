@@ -1,74 +1,86 @@
 // default package
 
-import android.graphics.RectF;
-import org.telegram.tgnet.TLObject;
-import org.telegram.tgnet.TLRPC;
-import org.telegram.ui.ProfileActivity;
+import android.app.Activity;
+import android.app.Fragment;
+import android.os.Build;
+import android.os.Bundle;
+import android.os.Handler;
 
-/* compiled from: r8-map-id-f62e236920763c998eb624a0ee24bec0d616b5d14d253ce5ce80e1d3a8d76c43 */
-/* loaded from: classes2.dex */
-public final /* synthetic */ class xt8 implements Runnable {
-    public final /* synthetic */ byte a;
-    public final /* synthetic */ ProfileActivity b;
-    public final /* synthetic */ TLRPC.TL_error c;
-    public final /* synthetic */ TLObject d;
-    public final /* synthetic */ TLRPC.TL_channels_getParticipants e;
+/* compiled from: r8-map-id-a1fbd2bd6d1f506293aad2a8b3024b9d8b92e90e827b38a0958e3a1a37fff2c9 */
+/* loaded from: classes.dex */
+public final class xt8 extends u44 {
+    final /* synthetic */ zt8 this$0;
 
-    public /* synthetic */ xt8(ProfileActivity profileActivity, TLRPC.TL_error tL_error, TLObject tLObject, TLRPC.TL_channels_getParticipants tL_channels_getParticipants, byte b) {
-        this.a = b;
-        this.b = profileActivity;
-        this.c = tL_error;
-        this.d = tLObject;
-        this.e = tL_channels_getParticipants;
+    /* compiled from: r8-map-id-a1fbd2bd6d1f506293aad2a8b3024b9d8b92e90e827b38a0958e3a1a37fff2c9 */
+    public static final class a extends u44 {
+        final /* synthetic */ zt8 this$0;
+
+        public a(zt8 zt8Var) {
+            this.this$0 = zt8Var;
+        }
+
+        @Override // android.app.Application.ActivityLifecycleCallbacks
+        public void onActivityPostResumed(Activity activity) {
+            activity.getClass();
+            this.this$0.a();
+        }
+
+        @Override // android.app.Application.ActivityLifecycleCallbacks
+        public void onActivityPostStarted(Activity activity) {
+            activity.getClass();
+            zt8 zt8Var = this.this$0;
+            int i = zt8Var.a + 1;
+            zt8Var.a = i;
+            if (i == 1 && zt8Var.d) {
+                zt8Var.f.e(v66.ON_START);
+                zt8Var.d = false;
+            }
+        }
     }
 
-    @Override // java.lang.Runnable
-    public final void run() {
-        switch (this.a) {
-            case 0:
-                RectF rectF = ProfileActivity.Z6;
-                ProfileActivity profileActivity = this.b;
-                if (this.c == null) {
-                    TLRPC.TL_channels_channelParticipants tL_channels_channelParticipants = (TLRPC.TL_channels_channelParticipants) this.d;
-                    profileActivity.getMessagesController().j4(tL_channels_channelParticipants.users, false);
-                    profileActivity.getMessagesController().c4(tL_channels_channelParticipants.chats, false);
-                    if (tL_channels_channelParticipants.users.size() < 200) {
-                        profileActivity.D1 = true;
-                    }
-                    if (this.e.offset == 0) {
-                        profileActivity.C1.b();
-                        profileActivity.v2.participants = new TLRPC.TL_chatParticipants();
-                        profileActivity.getMessagesStorage().n1(tL_channels_channelParticipants.users, tL_channels_channelParticipants.chats, true, true);
-                        vi7 messagesStorage = profileActivity.getMessagesStorage();
-                        messagesStorage.a.c(new di7(messagesStorage, profileActivity.f1, tL_channels_channelParticipants.participants, (byte) 6));
-                    }
-                    for (int i = 0; i < tL_channels_channelParticipants.participants.size(); i++) {
-                        TLRPC.TL_chatChannelParticipant tL_chatChannelParticipant = new TLRPC.TL_chatChannelParticipant();
-                        TLRPC.ChannelParticipant channelParticipant = tL_channels_channelParticipants.participants.get(i);
-                        tL_chatChannelParticipant.channelParticipant = channelParticipant;
-                        tL_chatChannelParticipant.inviter_id = channelParticipant.inviter_id;
-                        long B1 = z77.B1(channelParticipant.peer);
-                        tL_chatChannelParticipant.user_id = B1;
-                        tL_chatChannelParticipant.date = tL_chatChannelParticipant.channelParticipant.date;
-                        if (profileActivity.C1.h(B1) < 0) {
-                            TLRPC.ChatFull chatFull = profileActivity.v2;
-                            if (chatFull.participants == null) {
-                                chatFull.participants = new TLRPC.TL_chatParticipants();
-                            }
-                            profileActivity.v2.participants.participants.add(tL_chatChannelParticipant);
-                            profileActivity.C1.k(tL_chatChannelParticipant.user_id, tL_chatChannelParticipant);
-                        }
-                    }
-                }
-                profileActivity.B1 = false;
-                profileActivity.j3();
-                profileActivity.Z3(true, false);
-                break;
-            default:
-                RectF rectF2 = ProfileActivity.Z6;
-                ProfileActivity profileActivity2 = this.b;
-                profileActivity2.getNotificationCenter().d(new xt8(profileActivity2, this.c, this.d, this.e, (byte) 0));
-                break;
+    public xt8(zt8 zt8Var) {
+        this.this$0 = zt8Var;
+    }
+
+    @Override // u44, android.app.Application.ActivityLifecycleCallbacks
+    public void onActivityCreated(Activity activity, Bundle bundle) {
+        activity.getClass();
+        if (Build.VERSION.SDK_INT < 29) {
+            int i = bh9.b;
+            Fragment findFragmentByTag = activity.getFragmentManager().findFragmentByTag("androidx.lifecycle.LifecycleDispatcher.report_fragment_tag");
+            findFragmentByTag.getClass();
+            ((bh9) findFragmentByTag).a = this.this$0.n;
+        }
+    }
+
+    @Override // u44, android.app.Application.ActivityLifecycleCallbacks
+    public void onActivityPaused(Activity activity) {
+        activity.getClass();
+        zt8 zt8Var = this.this$0;
+        int i = zt8Var.b - 1;
+        zt8Var.b = i;
+        if (i == 0) {
+            Handler handler = zt8Var.e;
+            handler.getClass();
+            handler.postDelayed(zt8Var.h, 700L);
+        }
+    }
+
+    @Override // android.app.Application.ActivityLifecycleCallbacks
+    public void onActivityPreCreated(Activity activity, Bundle bundle) {
+        activity.getClass();
+        wt8.a(activity, new a(this.this$0));
+    }
+
+    @Override // u44, android.app.Application.ActivityLifecycleCallbacks
+    public void onActivityStopped(Activity activity) {
+        activity.getClass();
+        zt8 zt8Var = this.this$0;
+        int i = zt8Var.a - 1;
+        zt8Var.a = i;
+        if (i == 0 && zt8Var.c) {
+            zt8Var.f.e(v66.ON_STOP);
+            zt8Var.d = true;
         }
     }
 }

@@ -1,74 +1,25 @@
 // default package
 
-import android.content.Context;
-import android.graphics.Canvas;
-import android.view.MotionEvent;
-import android.view.View;
-import org.telegram.tgnet.TLObject;
+import android.os.Parcel;
+import android.os.Parcelable;
 
-/* compiled from: r8-map-id-f62e236920763c998eb624a0ee24bec0d616b5d14d253ce5ce80e1d3a8d76c43 */
-/* loaded from: classes2.dex */
-public abstract class h3c extends View {
-    public final i3c a;
-    public vhc b;
-    public final atb c;
-    public int d;
+/* compiled from: r8-map-id-a1fbd2bd6d1f506293aad2a8b3024b9d8b92e90e827b38a0958e3a1a37fff2c9 */
+/* loaded from: classes.dex */
+public final class h3c extends x1 {
+    public static final Parcelable.Creator<h3c> CREATOR = new w1((byte) 3);
+    public int c;
+    public boolean d;
 
-    public h3c(int i, atb atbVar, Context context) {
-        super(context);
-        this.c = atbVar;
-        i3c i3cVar = new i3c(i, this, atbVar, false);
-        this.a = i3cVar;
-        i3cVar.s = new hxb(this, (byte) 4);
+    public h3c(Parcel parcel, ClassLoader classLoader) {
+        super(parcel, classLoader);
+        this.c = parcel.readInt();
+        this.d = parcel.readInt() != 0;
     }
 
-    @Override // android.view.View
-    public final void dispatchDraw(Canvas canvas) {
-        super.dispatchDraw(canvas);
-        atb atbVar = this.c;
-        if (atbVar != null) {
-            atbVar.c(0.0f, 0.0f, getMeasuredWidth(), this.d);
-        } else {
-            etb.q(0.0f, 0.0f, getMeasuredWidth(), this.d);
-        }
-        this.a.c(canvas, getWidth(), 0.0f, 0.0f, 0.75f, 1.0f, true);
-    }
-
-    @Override // android.view.View
-    public final void onAttachedToWindow() {
-        super.onAttachedToWindow();
-        this.a.a();
-    }
-
-    @Override // android.view.View
-    public final void onDetachedFromWindow() {
-        super.onDetachedFromWindow();
-        this.a.b();
-    }
-
-    @Override // android.view.View
-    public final void onMeasure(int i, int i2) {
-        super.onMeasure(View.MeasureSpec.makeMeasureSpec(View.MeasureSpec.getSize(i), TLObject.FLAG_30), View.MeasureSpec.makeMeasureSpec(gl.M(33.0f), TLObject.FLAG_30));
-    }
-
-    @Override // android.view.View
-    public boolean onTouchEvent(MotionEvent motionEvent) {
-        return this.a.d(motionEvent, false) || super.onTouchEvent(motionEvent);
-    }
-
-    public void set(z77 z77Var) {
-        i3c i3cVar = this.a;
-        i3cVar.e(z77Var);
-        if (isAttachedToWindow()) {
-            i3cVar.a();
-        }
-    }
-
-    public void setBackgroundHeight(int i) {
-        this.d = i;
-    }
-
-    public void setOnTopicClickListener(vhc vhcVar) {
-        this.b = vhcVar;
+    @Override // x1, android.os.Parcelable
+    public final void writeToParcel(Parcel parcel, int i) {
+        super.writeToParcel(parcel, i);
+        parcel.writeInt(this.c);
+        parcel.writeInt(this.d ? 1 : 0);
     }
 }

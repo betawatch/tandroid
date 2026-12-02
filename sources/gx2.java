@@ -1,37 +1,35 @@
 // default package
 
-/* compiled from: r8-map-id-f62e236920763c998eb624a0ee24bec0d616b5d14d253ce5ce80e1d3a8d76c43 */
-/* loaded from: classes2.dex */
-public final /* synthetic */ class gx2 implements Runnable {
-    public final /* synthetic */ byte a;
-    public final /* synthetic */ vx2 b;
+import android.database.ContentObserver;
+import org.telegram.messenger.Utilities;
 
-    public /* synthetic */ gx2(vx2 vx2Var, byte b) {
-        this.a = b;
-        this.b = vx2Var;
+/* compiled from: r8-map-id-a1fbd2bd6d1f506293aad2a8b3024b9d8b92e90e827b38a0958e3a1a37fff2c9 */
+/* loaded from: classes.dex */
+public final class gx2 extends ContentObserver {
+    public final rc a;
+    public final /* synthetic */ ix2 b;
+
+    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
+    public gx2(ix2 ix2Var) {
+        super(null);
+        this.b = ix2Var;
+        this.a = new rc((byte) 26);
     }
 
-    @Override // java.lang.Runnable
-    public final void run() {
-        byte b = this.a;
-        vx2 vx2Var = this.b;
-        switch (b) {
-            case 0:
-                vx2Var.c0 = null;
-                break;
-            case 1:
-                vx2Var.A.g0(null);
-                z18 z18Var = vx2Var.C;
-                if (z18Var != null) {
-                    z18Var.a();
-                    vx2Var.z.removeView(vx2Var.C);
-                    vx2Var.C = null;
-                    break;
-                }
-                break;
-            default:
-                vx2Var.Q.animate().alpha(1.0f).scaleX(1.0f).scaleY(1.0f).setDuration(420L).setInterpolator(q53.h).start();
-                break;
+    @Override // android.database.ContentObserver
+    public final boolean deliverSelfNotifications() {
+        return false;
+    }
+
+    @Override // android.database.ContentObserver
+    public final void onChange(boolean z) {
+        super.onChange(z);
+        synchronized (this.b.f) {
+            if (this.b.d) {
+                return;
+            }
+            Utilities.e.a(this.a);
+            Utilities.e.d(this.a, 500L);
         }
     }
 }

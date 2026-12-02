@@ -1,14 +1,30 @@
 // default package
 
-import android.view.textclassifier.TextClassificationManager;
-import android.view.textclassifier.TextClassifier;
-import android.widget.TextView;
-
-/* compiled from: r8-map-id-f62e236920763c998eb624a0ee24bec0d616b5d14d253ce5ce80e1d3a8d76c43 */
+/* compiled from: r8-map-id-a1fbd2bd6d1f506293aad2a8b3024b9d8b92e90e827b38a0958e3a1a37fff2c9 */
 /* loaded from: classes.dex */
-public abstract class fq {
-    public static TextClassifier a(TextView textView) {
-        TextClassificationManager textClassificationManager = (TextClassificationManager) textView.getContext().getSystemService(TextClassificationManager.class);
-        return textClassificationManager != null ? textClassificationManager.getTextClassifier() : TextClassifier.NO_OP;
+public final class fq extends nr4 {
+    public final /* synthetic */ oq s;
+    public final /* synthetic */ rq w;
+
+    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
+    public fq(rq rqVar, rq rqVar2, oq oqVar) {
+        super(rqVar2);
+        this.w = rqVar;
+        this.s = oqVar;
+    }
+
+    @Override // nr4
+    public final fqa b() {
+        return this.s;
+    }
+
+    @Override // nr4
+    public final boolean c() {
+        rq rqVar = this.w;
+        if (rqVar.getInternalPopup().a()) {
+            return true;
+        }
+        rqVar.f.m(iq.b(rqVar), iq.a(rqVar));
+        return true;
     }
 }

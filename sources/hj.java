@@ -1,43 +1,27 @@
 // default package
 
-import java.util.HashSet;
-import org.telegram.ui.Components.EditTextBoldCursor;
+import android.content.Context;
+import android.os.Vibrator;
+import android.text.Spanned;
 
-/* compiled from: r8-map-id-f62e236920763c998eb624a0ee24bec0d616b5d14d253ce5ce80e1d3a8d76c43 */
+/* compiled from: r8-map-id-a1fbd2bd6d1f506293aad2a8b3024b9d8b92e90e827b38a0958e3a1a37fff2c9 */
 /* loaded from: classes2.dex */
-public class hj extends EditTextBoldCursor implements xsb {
-    public boolean N1;
-    public int O1;
-    public atb P1;
-    public int Q1;
+public final class hj extends pm2 {
+    public final /* synthetic */ Context b;
 
-    public final void A(int i, atb atbVar) {
-        this.N1 = true;
-        this.O1 = i;
-        this.P1 = atbVar;
-        int v0 = etb.v0(i, atbVar);
-        this.Q1 = v0;
-        setCursorColor(v0);
+    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
+    public hj(Context context) {
+        super(es7.d4);
+        this.b = context;
     }
 
-    @Override // xsb
-    public final void addColorKeys(HashSet hashSet) {
-        if (this.N1) {
-            hashSet.add(Integer.valueOf(this.O1));
+    @Override // pm2, android.text.InputFilter
+    public final CharSequence filter(CharSequence charSequence, int i, int i2, Spanned spanned, int i3, int i4) {
+        Vibrator vibrator;
+        CharSequence filter = super.filter(charSequence, i, i2, spanned, i3, i4);
+        if (filter != null && charSequence != null && filter.length() != charSequence.length() && (vibrator = (Vibrator) this.b.getSystemService("vibrator")) != null) {
+            vibrator.vibrate(200L);
         }
-    }
-
-    @Override // xsb
-    public final void updateColors() {
-        int v0;
-        try {
-            if (!this.N1 || (v0 = etb.v0(this.O1, this.P1)) == this.Q1) {
-                return;
-            }
-            this.Q1 = v0;
-            setCursorColor(v0);
-        } catch (Exception e) {
-            zd4.g(e, true);
-        }
+        return filter;
     }
 }

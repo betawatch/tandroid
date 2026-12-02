@@ -1,62 +1,51 @@
 // default package
 
-import android.content.Context;
-import android.widget.LinearLayout;
-import java.util.HashSet;
-import org.telegram.messenger.beta.R;
-import org.telegram.ui.ActionBar.e;
+import android.view.View;
+import android.widget.FrameLayout;
 
-/* compiled from: r8-map-id-f62e236920763c998eb624a0ee24bec0d616b5d14d253ce5ce80e1d3a8d76c43 */
+/* compiled from: r8-map-id-a1fbd2bd6d1f506293aad2a8b3024b9d8b92e90e827b38a0958e3a1a37fff2c9 */
 /* loaded from: classes2.dex */
-public final class i88 extends LinearLayout implements xsb {
-    public final t96 a;
-    public final t96 b;
-    public final /* synthetic */ k88 c;
+public final /* synthetic */ class i88 implements lw7, md {
+    public final /* synthetic */ byte a;
+    public final /* synthetic */ h98 b;
 
-    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
-    public i88(k88 k88Var, Context context) {
-        super(context);
-        atb atbVar;
-        atb atbVar2;
-        this.c = k88Var;
-        setOrientation(1);
-        int i = etb.d6;
-        r88 r88Var = k88Var.q0;
-        cub.h(i, r88Var.getResourceProvider(), this);
-        ne0 ne0Var = new ne0(getContext());
-        ne0Var.setImageDrawable(new t69(R.raw.utyan_draw, gl.M(120.0f), gl.M(120.0f)));
-        addView(ne0Var, vxe.t(or7.E1, or7.E1, 1, 0, 6, 0, 0));
-        Context context2 = getContext();
-        int i2 = etb.y6;
-        atbVar = ((e) r88Var).resourceProvider;
-        t96 a = v5f.a(context2, 14.0f, i2, false, atbVar);
-        this.a = a;
-        a.setGravity(17);
-        a.setText(ue6.M0(!k88Var.n0 ? 2131750033 : 2131750032, null));
-        addView(a, vxe.t(-1, -2, 1, 64, 8, 64, 8));
-        Context context3 = getContext();
-        int i3 = etb.Xc;
-        atbVar2 = ((e) r88Var).resourceProvider;
-        t96 a2 = v5f.a(context3, 14.0f, i3, false, atbVar2);
-        this.b = a2;
-        a2.setGravity(17);
-        a2.setText(gl.G2(gl.O2(ue6.M0(2131750034, null), -1, 0, new f58(this, (byte) 6), null), true, gl.M(2.6666667f), gl.M(1.33f), 1.0f, R.drawable.msg_mini_forumarrow));
-        addView(a2, vxe.t(-1, -2, 1, 32, 4, 32, 24));
+    public /* synthetic */ i88(h98 h98Var, byte b) {
+        this.a = b;
+        this.b = h98Var;
     }
 
-    @Override // xsb
-    public final void updateColors() {
-        r88 r88Var = this.c.q0;
-        setBackgroundColor(r88Var.getThemedColor(etb.d6));
-        this.a.setTextColor(r88Var.getThemedColor(etb.y6));
-        int i = etb.Xc;
-        int themedColor = r88Var.getThemedColor(i);
-        t96 t96Var = this.b;
-        t96Var.setTextColor(themedColor);
-        t96Var.setLinkTextColor(r88Var.getThemedColor(i));
+    @Override // md
+    public final void n(pd pdVar, int i) {
+        byte b = this.a;
+        h98 h98Var = this.b;
+        switch (b) {
+            case 1:
+                h98Var.finishFragment();
+                break;
+            default:
+                h98Var.B0();
+                break;
+        }
     }
 
-    @Override // xsb
-    public final void addColorKeys(HashSet hashSet) {
+    @Override // lw7
+    public final e9d p0(View view, e9d e9dVar) {
+        fu5 I0 = ol.I0(e9dVar, false);
+        h98 h98Var = this.b;
+        h98Var.c0 = I0;
+        q88 q88Var = h98Var.h.b;
+        int i = I0.a;
+        int paddingTop = q88Var.getPaddingTop();
+        fu5 fu5Var = h98Var.c0;
+        q88Var.setPadding(i, paddingTop, fu5Var.c, ol.M(72.0f) + fu5Var.d);
+        q88 q88Var2 = h98Var.n.b;
+        int i2 = h98Var.c0.a;
+        int paddingTop2 = q88Var2.getPaddingTop();
+        fu5 fu5Var2 = h98Var.c0;
+        q88Var2.setPadding(i2, paddingTop2, fu5Var2.c, ol.M(72.0f) + fu5Var2.d);
+        FrameLayout frameLayout = h98Var.Q;
+        fu5 fu5Var3 = h98Var.c0;
+        frameLayout.setPadding(fu5Var3.a, 0, fu5Var3.c, fu5Var3.d);
+        return e9d.b;
     }
 }

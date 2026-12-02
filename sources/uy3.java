@@ -1,53 +1,53 @@
 // default package
 
-import android.os.Bundle;
-import android.text.Editable;
-import android.view.inputmethod.EditorInfo;
-import android.view.inputmethod.InputConnection;
-import android.view.inputmethod.InputConnectionWrapper;
-import android.widget.EditText;
+import android.content.Context;
 
-/* compiled from: r8-map-id-f62e236920763c998eb624a0ee24bec0d616b5d14d253ce5ce80e1d3a8d76c43 */
-/* loaded from: classes.dex */
-public final class uy3 extends InputConnectionWrapper {
-    public final EditText a;
-    public final pi5 b;
+/* compiled from: r8-map-id-a1fbd2bd6d1f506293aad2a8b3024b9d8b92e90e827b38a0958e3a1a37fff2c9 */
+/* loaded from: classes2.dex */
+public final class uy3 extends n8b {
+    public final /* synthetic */ boolean H3;
+    public final /* synthetic */ vy3 I3;
 
     /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
-    public uy3(EditText editText, InputConnection inputConnection, EditorInfo editorInfo) {
-        super(inputConnection, false);
-        pi5 pi5Var = new pi5((byte) 19);
-        this.a = editText;
-        this.b = pi5Var;
-        if (py3.j != null) {
-            py3 a = py3.a();
-            if (a.b() != 1 || editorInfo == null) {
-                return;
+    public uy3(vy3 vy3Var, Context context, int i, stb stbVar, boolean z) {
+        super(i, stbVar, context);
+        this.I3 = vy3Var;
+        this.H3 = z;
+    }
+
+    @Override // n8b
+    public final k8b[] L1(k8b[] k8bVarArr) {
+        if (k8bVarArr != null && this.H3) {
+            int i = 0;
+            while (true) {
+                if (i >= k8bVarArr.length) {
+                    i = -1;
+                    break;
+                }
+                k8b k8bVar = k8bVarArr[i];
+                if (k8bVar != null && k8bVar.b) {
+                    break;
+                }
+                i++;
             }
-            if (editorInfo.extras == null) {
-                editorInfo.extras = new Bundle();
+            if (i >= 0) {
+                int length = k8bVarArr.length;
+                k8b[] k8bVarArr2 = new k8b[length];
+                k8bVarArr2[0] = k8bVarArr[i];
+                int i2 = 1;
+                while (i2 < length) {
+                    k8bVarArr2[i2] = k8bVarArr[i2 <= i ? i2 - 1 : i2];
+                    i2++;
+                }
+                return k8bVarArr2;
             }
-            sj sjVar = a.e;
-            sjVar.getClass();
-            Bundle bundle = editorInfo.extras;
-            kj7 kj7Var = (kj7) ((sda) sjVar.c).a;
-            int a2 = kj7Var.a(4);
-            bundle.putInt("android.support.text.emoji.emojiCompat_metadataVersion", a2 != 0 ? kj7Var.b.getInt(a2 + kj7Var.a) : 0);
-            editorInfo.extras.putBoolean("android.support.text.emoji.emojiCompat_replaceAll", false);
         }
+        return k8bVarArr;
     }
 
-    @Override // android.view.inputmethod.InputConnectionWrapper, android.view.inputmethod.InputConnection
-    public final boolean deleteSurroundingText(int i, int i2) {
-        Editable editableText = this.a.getEditableText();
-        this.b.getClass();
-        return ni2.v(this, editableText, i, i2, false) || super.deleteSurroundingText(i, i2);
-    }
-
-    @Override // android.view.inputmethod.InputConnectionWrapper, android.view.inputmethod.InputConnection
-    public final boolean deleteSurroundingTextInCodePoints(int i, int i2) {
-        Editable editableText = this.a.getEditableText();
-        this.b.getClass();
-        return ni2.v(this, editableText, i, i2, true) || super.deleteSurroundingTextInCodePoints(i, i2);
+    @Override // n8b
+    public final void O1(int i) {
+        super.O1(i);
+        this.I3.d(false);
     }
 }

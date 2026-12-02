@@ -1,46 +1,35 @@
 // default package
 
-/* compiled from: r8-map-id-f62e236920763c998eb624a0ee24bec0d616b5d14d253ce5ce80e1d3a8d76c43 */
-/* loaded from: classes3.dex */
-public final /* synthetic */ class ia8 implements Runnable {
-    public final /* synthetic */ byte a;
-    public final /* synthetic */ sa8 b;
+import android.content.Context;
+import android.graphics.Canvas;
+import android.graphics.Paint;
+import android.graphics.Rect;
+import android.graphics.RectF;
+import org.telegram.ui.ActionBar.e;
 
-    public /* synthetic */ ia8(sa8 sa8Var, byte b) {
-        this.a = b;
-        this.b = sa8Var;
+/* compiled from: r8-map-id-a1fbd2bd6d1f506293aad2a8b3024b9d8b92e90e827b38a0958e3a1a37fff2c9 */
+/* loaded from: classes3.dex */
+public final class ia8 extends z57 {
+    public final /* synthetic */ ob8 W;
+
+    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
+    public ia8(ob8 ob8Var, Context context, long j, e eVar, w73 w73Var) {
+        super(context, j, 0L, eVar, w73Var);
+        this.W = ob8Var;
     }
 
-    @Override // java.lang.Runnable
-    public final void run() {
-        byte b = this.a;
-        sa8 sa8Var = this.b;
-        switch (b) {
-            case 0:
-                ya8 ya8Var = sa8Var.x;
-                ta8 ta8Var = ya8Var.G1;
-                if (ta8Var != null) {
-                    ohb ohbVar = ((fhb) ta8Var).d;
-                    ohbVar.Z0 = false;
-                    ohbVar.U();
-                }
-                ya8Var.c1(false);
-                ya8Var.X2 = true;
-                ya8Var.A0.E(true);
-                break;
-            case 1:
-                ya8 ya8Var2 = sa8Var.x;
-                ya8Var2.J3 = true;
-                ya8Var2.setActive(false);
-                break;
-            case 2:
-                ya8 ya8Var3 = sa8Var.x;
-                ya8Var3.J3 = true;
-                ya8Var3.setActive(false);
-                break;
-            default:
-                ((fhb) sa8Var.x.G1).g(false);
-                break;
+    @Override // z57
+    public final void f(Canvas canvas, Rect rect, float f) {
+        ob8 ob8Var = this.W;
+        qp qpVar = ob8Var.J1;
+        qpVar.j(getX(), -getY(), getX() + getMeasuredWidth(), (-getY()) + getMeasuredHeight());
+        RectF rectF = ol.P;
+        rectF.set(rect);
+        rectF.offset(0.0f, 0.0f);
+        canvas.drawRoundRect(rectF, f, f, (Paint) qpVar.a);
+        canvas.drawRoundRect(rectF, f, f, ob8Var.h2);
+        if (rectF.top < getMeasuredHeight() - 1) {
+            canvas.drawRect(0.0f, getMeasuredHeight(), getMeasuredWidth(), getMeasuredHeight() - 1, ob8Var.v0.e("paintDivider"));
         }
     }
 }

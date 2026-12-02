@@ -7,7 +7,7 @@ import java.util.Collection;
 import java.util.List;
 import java.util.RandomAccess;
 
-/* compiled from: r8-map-id-f62e236920763c998eb624a0ee24bec0d616b5d14d253ce5ce80e1d3a8d76c43 */
+/* compiled from: r8-map-id-a1fbd2bd6d1f506293aad2a8b3024b9d8b92e90e827b38a0958e3a1a37fff2c9 */
 /* loaded from: classes.dex */
 public abstract class zzpv<MessageType extends zzpw<MessageType, BuilderType>, BuilderType extends zzpv<MessageType, BuilderType>> implements zztr {
     public static void zzd(Iterable iterable, List list) {
@@ -19,12 +19,12 @@ public abstract class zzpv<MessageType extends zzpw<MessageType, BuilderType>, B
             int size = list.size();
             for (Object obj : zza) {
                 if (obj == null) {
-                    String o = nf4.o(zzteVar.size() - size, "Element at index ", " is null.");
+                    String n = jg4.n(zzteVar.size() - size, "Element at index ", " is null.");
                     int size2 = zzteVar.size();
                     while (true) {
                         size2--;
                         if (size2 < size) {
-                            u5d.j(o);
+                            h7d.j(n);
                             return;
                         }
                         zzteVar.remove(size2);
@@ -75,12 +75,12 @@ public abstract class zzpv<MessageType extends zzpw<MessageType, BuilderType>, B
     }
 
     private static void zze(List list, int i) {
-        String o = nf4.o(list.size() - i, "Element at index ", " is null.");
+        String n = jg4.n(list.size() - i, "Element at index ", " is null.");
         int size = list.size();
         while (true) {
             size--;
             if (size < i) {
-                throw new NullPointerException(o);
+                throw new NullPointerException(n);
             }
             list.remove(size);
         }
@@ -96,7 +96,7 @@ public abstract class zzpv<MessageType extends zzpw<MessageType, BuilderType>, B
         if (zzm().getClass().isInstance(zztsVar)) {
             return zzb((zzpw) zztsVar);
         }
-        te6.i("mergeFrom(MessageLite) can only merge messages of the same type.");
+        of6.i("mergeFrom(MessageLite) can only merge messages of the same type.");
         return null;
     }
 }

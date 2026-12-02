@@ -1,112 +1,27 @@
 // default package
 
-import android.app.Activity;
-import android.app.Application;
-import android.os.Bundle;
-import android.os.SystemClock;
-import java.lang.ref.WeakReference;
-import java.util.ArrayList;
-import java.util.Iterator;
-import java.util.concurrent.CopyOnWriteArrayList;
-import org.telegram.messenger.a;
+import android.graphics.Typeface;
+import android.widget.TextView;
+import org.telegram.ui.LaunchActivity;
 
-/* compiled from: r8-map-id-f62e236920763c998eb624a0ee24bec0d616b5d14d253ce5ce80e1d3a8d76c43 */
-/* loaded from: classes.dex */
-public final class tr implements Application.ActivityLifecycleCallbacks {
-    public static tr f;
-    public int a;
-    public boolean b = true;
-    public long c = 0;
-    public final CopyOnWriteArrayList d = new CopyOnWriteArrayList();
-    public final ArrayList e = new ArrayList();
-
-    public tr(a aVar) {
-        f = this;
-        aVar.registerActivityLifecycleCallbacks(this);
-    }
-
-    public final void a(Activity activity) {
-        int i = this.a + 1;
-        this.a = i;
-        if (i == 1) {
-            if (SystemClock.elapsedRealtime() - this.c < 200) {
-                this.b = false;
-            }
-            if (r11.a) {
-                zd4.b("switch to foreground");
-            }
-            Iterator it = this.d.iterator();
-            while (it.hasNext()) {
-                try {
-                    ((hq4) it.next()).b();
-                } catch (Exception e) {
-                    zd4.g(e, true);
-                }
-            }
-        }
-    }
-
-    public final void b(Activity activity) {
-        ArrayList arrayList = this.e;
-        for (int size = arrayList.size() - 1; size >= 0; size--) {
-            Activity activity2 = (Activity) ((WeakReference) arrayList.get(size)).get();
-            if (activity2 == null || activity2 == activity) {
-                arrayList.remove(size);
-            }
-        }
-    }
-
-    @Override // android.app.Application.ActivityLifecycleCallbacks
-    public final void onActivityDestroyed(Activity activity) {
-        b(activity);
-    }
-
-    @Override // android.app.Application.ActivityLifecycleCallbacks
-    public final void onActivityPaused(Activity activity) {
-        b(activity);
-    }
-
-    @Override // android.app.Application.ActivityLifecycleCallbacks
-    public final void onActivityResumed(Activity activity) {
-        b(activity);
-        this.e.add(new WeakReference(activity));
-    }
-
-    @Override // android.app.Application.ActivityLifecycleCallbacks
-    public final void onActivityStarted(Activity activity) {
-        boolean z = this.a == 0;
-        a(activity);
-        if (z) {
-            a.c(true);
-        }
-    }
-
-    @Override // android.app.Application.ActivityLifecycleCallbacks
-    public final void onActivityStopped(Activity activity) {
-        int i = this.a - 1;
-        this.a = i;
-        if (i == 0) {
-            this.c = SystemClock.elapsedRealtime();
-            this.b = true;
-            if (r11.a) {
-                zd4.b("switch to background");
-            }
-            Iterator it = this.d.iterator();
-            while (it.hasNext()) {
-                try {
-                    ((hq4) it.next()).a();
-                } catch (Exception e) {
-                    zd4.g(e, true);
-                }
-            }
-        }
-    }
-
-    @Override // android.app.Application.ActivityLifecycleCallbacks
-    public final void onActivityCreated(Activity activity, Bundle bundle) {
-    }
-
-    @Override // android.app.Application.ActivityLifecycleCallbacks
-    public final void onActivitySaveInstanceState(Activity activity, Bundle bundle) {
+/* compiled from: r8-map-id-a1fbd2bd6d1f506293aad2a8b3024b9d8b92e90e827b38a0958e3a1a37fff2c9 */
+/* loaded from: classes2.dex */
+public final class tr extends o21 {
+    public tr(LaunchActivity launchActivity, d66 d66Var) {
+        super(launchActivity, null);
+        yr yrVar = new yr(getContext());
+        TextView textView = new TextView(getContext());
+        addView(yrVar, tye.i(30.0f, 30.0f, 8388627, 12.0f, 8.0f, 12.0f, 8.0f));
+        textView.setGravity(8388611);
+        textView.setPadding(0, ol.M(8.0f), 0, ol.M(8.0f));
+        vub.X(textView, xtb.yj, null);
+        textView.setTextSize(1, 15.0f);
+        textView.setTypeface(Typeface.SANS_SERIF);
+        addView(textView, tye.i(-1.0f, -2.0f, 8388627, 56.0f, 0.0f, 16.0f, 0.0f));
+        yrVar.setImageDrawable(launchActivity.getDrawable(d66Var.b));
+        yrVar.setOuterPadding(ol.M(8.0f));
+        yrVar.setBackgroundOuterPadding(ol.M(24.0f));
+        yrVar.setForeground(d66Var.c);
+        dn9.r(null, null, 2131754223, new Object[]{pf6.M0(d66Var.d, null)}, textView);
     }
 }

@@ -1,106 +1,102 @@
 // default package
 
-import java.util.ArrayList;
-import java.util.List;
-import org.telegram.tgnet.tl.TL_stories;
+import android.animation.AnimatorSet;
+import android.animation.ValueAnimator;
+import android.graphics.Paint;
+import android.graphics.drawable.Drawable;
+import android.view.View;
+import android.widget.FrameLayout;
+import android.widget.TextView;
+import java.util.HashSet;
 
-/* compiled from: r8-map-id-f62e236920763c998eb624a0ee24bec0d616b5d14d253ce5ce80e1d3a8d76c43 */
-/* loaded from: classes3.dex */
-public final class zab extends xab {
-    public final ArrayList C;
+/* compiled from: r8-map-id-a1fbd2bd6d1f506293aad2a8b3024b9d8b92e90e827b38a0958e3a1a37fff2c9 */
+/* loaded from: classes2.dex */
+public final class zab extends FrameLayout implements ptb {
+    public osb E;
+    public float F;
+    public float G;
+    public ValueAnimator H;
+    public ValueAnimator I;
+    public qk4 J;
+    public float K;
+    public boolean L;
+    public gf1 M;
+    public Paint a;
+    public Paint b;
+    public Paint c;
+    public Paint d;
+    public boolean e;
+    public yv8 f;
+    public TextView h;
+    public TextView n;
+    public TextView r;
+    public TextView s;
+    public TextView w;
+    public View x;
+    public int y;
 
-    public zab(int i, ArrayList arrayList) {
-        super(i, 0L, 3, -1, null);
-        this.C = new ArrayList();
-        F(arrayList);
+    @Override // android.view.View
+    public final void invalidate() {
+        TextView textView = this.s;
+        TextView textView2 = this.r;
+        TextView textView3 = this.n;
+        TextView textView4 = this.h;
+        super.invalidate();
+        this.f.invalidate();
+        int i = this.y;
+        int i2 = xtb.Mj;
+        if (i != xtb.w0(null, i2, false)) {
+            this.y = xtb.w0(null, i2, false);
+            textView4.setCompoundDrawablesWithIntrinsicBounds(xtb.K(ol.M(10.0f), this.y), (Drawable) null, (Drawable) null, (Drawable) null);
+            textView4.setCompoundDrawablePadding(ol.M(6.0f));
+            textView3.setCompoundDrawablesWithIntrinsicBounds(xtb.K(ol.M(10.0f), this.y), (Drawable) null, (Drawable) null, (Drawable) null);
+            textView3.setCompoundDrawablePadding(ol.M(6.0f));
+            textView2.setCompoundDrawablesWithIntrinsicBounds(xtb.K(ol.M(10.0f), lo2.o(this.y, 64)), (Drawable) null, (Drawable) null, (Drawable) null);
+            textView2.setCompoundDrawablePadding(ol.M(6.0f));
+            textView.setCompoundDrawablesWithIntrinsicBounds(xtb.K(ol.M(10.0f), lo2.o(this.y, es7.K1)), (Drawable) null, (Drawable) null, (Drawable) null);
+            textView.setCompoundDrawablePadding(ol.M(6.0f));
+        }
+        vub.X(this.E.getTextView(), xtb.G6, null);
+        vub.h(xtb.d7, null, this.x);
     }
 
-    public final void F(ArrayList arrayList) {
-        int i;
-        ArrayList arrayList2 = this.i;
-        arrayList2.size();
-        int i2 = 0;
-        int i3 = 0;
-        while (true) {
-            int size = arrayList.size();
-            i = this.c;
-            if (i2 >= size) {
-                break;
+    @Override // android.view.ViewGroup, android.view.View
+    public final void onAttachedToWindow() {
+        super.onAttachedToWindow();
+        qk4 qk4Var = this.J;
+        if (qk4Var != null) {
+            qk4Var.a = true;
+            AnimatorSet animatorSet = (AnimatorSet) qk4Var.d;
+            if (animatorSet.isRunning()) {
+                return;
             }
-            TL_stories.StoryItem storyItem = (TL_stories.StoryItem) arrayList.get(i2);
-            if (storyItem != null) {
-                storyItem.messageId = arrayList2.size();
-                z77 z77Var = new z77(i, storyItem);
-                z77Var.r0(false);
-                ArrayList arrayList3 = new ArrayList();
-                arrayList3.add(Integer.valueOf(arrayList2.size()));
-                this.C.add(arrayList3);
-                arrayList2.add(z77Var);
-                i3++;
+            animatorSet.start();
+        }
+    }
+
+    @Override // android.view.ViewGroup, android.view.View
+    public final void onDetachedFromWindow() {
+        super.onDetachedFromWindow();
+        qk4 qk4Var = this.J;
+        if (qk4Var != null) {
+            qk4Var.a = false;
+            ((AnimatorSet) qk4Var.d).cancel();
+        }
+    }
+
+    @Override // ptb
+    public final void updateColors() {
+        try {
+            if (this.f == null || this.h == null || this.y == xtb.w0(null, xtb.Mj, false)) {
+                return;
             }
-            i2++;
+            invalidate();
+        } catch (Exception e) {
+            ve4.g(e, true);
         }
-        if (i3 > 0) {
-            or7.f(i).k(or7.A5, this);
-        }
     }
 
-    @Override // xab
-    public final z77 f(int i) {
-        if (i < 0) {
-            return null;
-        }
-        ArrayList arrayList = this.i;
-        if (i < arrayList.size()) {
-            return (z77) arrayList.get(i);
-        }
-        return null;
-    }
-
-    @Override // xab
-    public final int g() {
-        return this.i.size();
-    }
-
-    @Override // xab
-    public final ArrayList h() {
-        return new ArrayList(this.C);
-    }
-
-    @Override // xab
-    public final int i() {
-        return this.i.size();
-    }
-
-    @Override // xab
-    public final boolean k() {
-        return false;
-    }
-
-    @Override // xab
-    public final boolean l() {
-        return false;
-    }
-
-    @Override // xab
-    public final boolean q(int i, List list, boolean z) {
-        return false;
-    }
-
-    @Override // xab
-    public final boolean r(int i) {
-        return false;
-    }
-
-    @Override // xab
-    public final void j() {
-    }
-
-    @Override // xab
-    public final void s() {
-    }
-
-    @Override // xab
-    public final void x() {
+    @Override // ptb
+    public final void addColorKeys(HashSet hashSet) {
     }
 }

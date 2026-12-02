@@ -1,58 +1,86 @@
 // default package
 
-import android.view.View;
-import org.telegram.tgnet.TLRPC;
+import java.io.FileOutputStream;
+import org.telegram.tgnet.TLObject;
 
-/* compiled from: r8-map-id-f62e236920763c998eb624a0ee24bec0d616b5d14d253ce5ce80e1d3a8d76c43 */
-/* loaded from: classes2.dex */
-public final /* synthetic */ class ig4 implements ed, kb9 {
-    public final /* synthetic */ byte a;
-    public final /* synthetic */ lh4 b;
-
-    public /* synthetic */ ig4(lh4 lh4Var, byte b) {
-        this.a = b;
-        this.b = lh4Var;
-    }
-
-    @Override // kb9
-    public final boolean c(int i, View view) {
-        lh4 lh4Var = this.b;
-        bh4 bh4Var = (bh4) lh4Var.Q.get(i);
-        if (bh4Var == null || !(view instanceof agc)) {
-            return false;
-        }
-        agc agcVar = (agc) view;
-        lh4Var.B0(bh4Var, agcVar.getName(), agcVar.getCurrentObject(), bh4Var.g);
-        return true;
-    }
-
-    @Override // ed
-    public final void r(hd hdVar, int i) {
-        byte b = this.a;
-        lh4 lh4Var = this.b;
-        switch (b) {
-            case 0:
-                lh4Var.w0();
-                break;
-            case 1:
-            default:
-                lh4Var.finishFragment();
-                break;
-            case 2:
-                hd hdVar2 = null;
-                if (lh4Var.getParentActivity() != null) {
-                    hd hdVar3 = new hd(3, null, lh4Var.getParentActivity());
-                    hdVar3.j0 = false;
-                    hdVar3.show();
-                    hdVar2 = hdVar3;
+/* compiled from: r8-map-id-a1fbd2bd6d1f506293aad2a8b3024b9d8b92e90e827b38a0958e3a1a37fff2c9 */
+/* loaded from: classes.dex */
+public final class ig4 extends ef4 {
+    /* JADX WARN: Removed duplicated region for block: B:26:0x0032  */
+    /* JADX WARN: Removed duplicated region for block: B:8:0x0022  */
+    /*
+        Code decompiled incorrectly, please refer to instructions dump.
+    */
+    public final Object b(Object obj, xy2 xy2Var) {
+        hg4 hg4Var;
+        int i;
+        FileOutputStream fileOutputStream;
+        FileOutputStream fileOutputStream2;
+        if (xy2Var instanceof hg4) {
+            hg4Var = (hg4) xy2Var;
+            int i2 = hg4Var.e;
+            if ((i2 & TLObject.FLAG_31) != 0) {
+                hg4Var.e = i2 - TLObject.FLAG_31;
+                Object obj2 = hg4Var.c;
+                i = hg4Var.e;
+                gfc gfcVar = gfc.a;
+                if (i != 0) {
+                    k4f.b(obj2);
+                    if (this.c.get()) {
+                        knb.g("This scope has already been closed.");
+                        return null;
+                    }
+                    FileOutputStream fileOutputStream3 = new FileOutputStream(this.a);
+                    try {
+                        fea feaVar = this.b;
+                        pec pecVar = new pec(fileOutputStream3);
+                        hg4Var.a = fileOutputStream3;
+                        hg4Var.b = fileOutputStream3;
+                        hg4Var.e = 1;
+                        feaVar.m(obj, pecVar);
+                        sz2 sz2Var = sz2.a;
+                        if (gfcVar == sz2Var) {
+                            return sz2Var;
+                        }
+                        fileOutputStream2 = fileOutputStream3;
+                        fileOutputStream = fileOutputStream2;
+                    } catch (Throwable th) {
+                        th = th;
+                        fileOutputStream = fileOutputStream3;
+                        throw th;
+                    }
+                } else {
+                    if (i != 1) {
+                        knb.g("call to 'resume' before 'invoke' with coroutine");
+                        return null;
+                    }
+                    fileOutputStream2 = hg4Var.b;
+                    fileOutputStream = hg4Var.a;
+                    try {
+                        k4f.b(obj2);
+                    } catch (Throwable th2) {
+                        th = th2;
+                        try {
+                            throw th;
+                        } catch (Throwable th3) {
+                            z2e.a(fileOutputStream, th);
+                            throw th3;
+                        }
+                    }
                 }
-                TLRPC.TL_messages_updateDialogFilter tL_messages_updateDialogFilter = new TLRPC.TL_messages_updateDialogFilter();
-                tL_messages_updateDialogFilter.id = lh4Var.r.a;
-                lh4Var.getConnectionsManager().sendRequest(tL_messages_updateDialogFilter, new vx3(lh4Var, hdVar2, (byte) 2));
-                break;
-            case 3:
-                lh4Var.w0();
-                break;
+                fileOutputStream2.getFD().sync();
+                z2e.a(fileOutputStream, null);
+                return gfcVar;
+            }
         }
+        hg4Var = new hg4(this, xy2Var);
+        Object obj22 = hg4Var.c;
+        i = hg4Var.e;
+        gfc gfcVar2 = gfc.a;
+        if (i != 0) {
+        }
+        fileOutputStream2.getFD().sync();
+        z2e.a(fileOutputStream, null);
+        return gfcVar2;
     }
 }

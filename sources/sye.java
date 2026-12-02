@@ -1,99 +1,26 @@
 // default package
 
-import java.math.RoundingMode;
+import android.content.Context;
+import android.content.pm.PackageManager;
+import org.telegram.messenger.a;
 
-/* compiled from: r8-map-id-f62e236920763c998eb624a0ee24bec0d616b5d14d253ce5ce80e1d3a8d76c43 */
-/* loaded from: classes.dex */
+/* compiled from: r8-map-id-a1fbd2bd6d1f506293aad2a8b3024b9d8b92e90e827b38a0958e3a1a37fff2c9 */
+/* loaded from: classes2.dex */
 public abstract class sye {
-    public static long a(long j, long j2) {
-        long j3 = j + j2;
-        if (((j ^ j2) < 0) || ((j ^ j3) >= 0)) {
-            return j3;
-        }
-        throw new ArithmeticException(rw6.q(zo8.o(j, "overflow: checkedAdd(", ", "), j2, ")"));
+    public static boolean a(d66 d66Var) {
+        Context context = a.b;
+        int componentEnabledSetting = context.getPackageManager().getComponentEnabledSetting(d66Var.a(context));
+        return componentEnabledSetting == 1 || (componentEnabledSetting == 0 && d66Var == d66.h);
     }
 
-    /* JADX WARN: Can't fix incorrect switch cases order, some code will duplicate */
-    public static long b(long j, long j2, RoundingMode roundingMode) {
-        roundingMode.getClass();
-        long j3 = j / j2;
-        long j4 = j - (j2 * j3);
-        if (j4 == 0) {
-            return j3;
+    public static void b(d66 d66Var) {
+        Context context = a.b;
+        PackageManager packageManager = context.getPackageManager();
+        d66[] values = d66.values();
+        int length = values.length;
+        for (int i = 0; i < length; i++) {
+            d66 d66Var2 = values[i];
+            packageManager.setComponentEnabledSetting(d66Var2.a(context), d66Var2 == d66Var ? 1 : 2, 1);
         }
-        int i = ((int) ((j ^ j2) >> 63)) | 1;
-        switch (cl6.a[roundingMode.ordinal()]) {
-            case 1:
-                yye.b(j4 == 0);
-                return j3;
-            case 2:
-                return j3;
-            case 3:
-                if (i >= 0) {
-                    return j3;
-                }
-                return j3 + i;
-            case 4:
-                return j3 + i;
-            case 5:
-                if (i <= 0) {
-                    return j3;
-                }
-                return j3 + i;
-            case 6:
-            case 7:
-            case 8:
-                long abs = Math.abs(j4);
-                long abs2 = abs - (Math.abs(j2) - abs);
-                if (abs2 == 0) {
-                    if (roundingMode != RoundingMode.HALF_UP && (roundingMode != RoundingMode.HALF_EVEN || (1 & j3) == 0)) {
-                        return j3;
-                    }
-                } else if (abs2 <= 0) {
-                    return j3;
-                }
-                return j3 + i;
-            default:
-                a95.g();
-                return 0L;
-        }
-    }
-
-    public static long c(long j, long j2) {
-        yye.a(j, "a");
-        yye.a(j2, "b");
-        if (j == 0) {
-            return j2;
-        }
-        if (j2 == 0) {
-            return j;
-        }
-        int numberOfTrailingZeros = Long.numberOfTrailingZeros(j);
-        long j3 = j >> numberOfTrailingZeros;
-        int numberOfTrailingZeros2 = Long.numberOfTrailingZeros(j2);
-        long j4 = j2 >> numberOfTrailingZeros2;
-        while (j3 != j4) {
-            long j5 = j3 - j4;
-            long j6 = (j5 >> 63) & j5;
-            long j7 = (j5 - j6) - j6;
-            j4 += j6;
-            j3 = j7 >> Long.numberOfTrailingZeros(j7);
-        }
-        return j3 << Math.min(numberOfTrailingZeros, numberOfTrailingZeros2);
-    }
-
-    public static long d(long j, long j2) {
-        int numberOfLeadingZeros = Long.numberOfLeadingZeros(~j2) + Long.numberOfLeadingZeros(j2) + Long.numberOfLeadingZeros(~j) + Long.numberOfLeadingZeros(j);
-        if (numberOfLeadingZeros > 65) {
-            return j * j2;
-        }
-        long j3 = ((j ^ j2) >>> 63) + Long.MAX_VALUE;
-        if (!((numberOfLeadingZeros < 64) | ((j < 0) & (j2 == Long.MIN_VALUE)))) {
-            long j4 = j * j2;
-            if (j == 0 || j4 / j == j2) {
-                return j4;
-            }
-        }
-        return j3;
     }
 }

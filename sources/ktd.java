@@ -1,26 +1,20 @@
 // default package
 
-import java.util.AbstractMap;
-
-/* compiled from: r8-map-id-f62e236920763c998eb624a0ee24bec0d616b5d14d253ce5ce80e1d3a8d76c43 */
+/* JADX WARN: Failed to restore enum class, 'enum' modifier and super class removed */
+/* JADX WARN: Unknown enum class pattern. Please report as an issue! */
+/* compiled from: r8-map-id-a1fbd2bd6d1f506293aad2a8b3024b9d8b92e90e827b38a0958e3a1a37fff2c9 */
 /* loaded from: classes.dex */
-public final class ktd extends hsd {
-    public final /* synthetic */ qtd r;
+public final class ktd {
+    public static final ktd a;
+    public static final /* synthetic */ ktd[] b;
 
-    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
-    public ktd(qtd qtdVar) {
-        super((byte) 4);
-        this.r = qtdVar;
+    static {
+        ktd ktdVar = new ktd("DEFAULT", 0);
+        a = ktdVar;
+        b = new ktd[]{ktdVar, new ktd("SIGNED", 1), new ktd("FIXED", 2)};
     }
 
-    @Override // java.util.List
-    public final /* bridge */ /* synthetic */ Object get(int i) {
-        ytd ytdVar = this.r.s;
-        return new AbstractMap.SimpleImmutableEntry(ytdVar.c.x.get(i), ytdVar.d.get(i));
-    }
-
-    @Override // java.util.AbstractCollection, java.util.Collection, java.util.List
-    public final int size() {
-        return this.r.s.d.size();
+    public static ktd[] values() {
+        return (ktd[]) b.clone();
     }
 }

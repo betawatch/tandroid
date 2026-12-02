@@ -1,14 +1,63 @@
 // default package
 
-/* compiled from: r8-map-id-f62e236920763c998eb624a0ee24bec0d616b5d14d253ce5ce80e1d3a8d76c43 */
+/* compiled from: r8-map-id-a1fbd2bd6d1f506293aad2a8b3024b9d8b92e90e827b38a0958e3a1a37fff2c9 */
 /* loaded from: classes.dex */
-public enum b0c extends x1c {
+public enum b0c extends q2c {
     public b0c() {
-        super("ScriptDataDoubleEscapeStart", 27);
+        super("TagName", 9);
     }
 
-    @Override // x1c
-    public final void c(hzb hzbVar, wk1 wk1Var) {
-        x1c.a(hzbVar, wk1Var, x1c.S, x1c.L);
+    /* JADX WARN: Code restructure failed: missing block: B:16:0x0034, code lost:
+    
+        r0 = jl1.c(r2, r14.h, r0, r3 - r0);
+     */
+    @Override // q2c
+    /*
+        Code decompiled incorrectly, please refer to instructions dump.
+    */
+    public final void c(a0c a0cVar, jl1 jl1Var) {
+        char c;
+        jl1Var.b();
+        int i = jl1Var.e;
+        int i2 = jl1Var.c;
+        char[] cArr = jl1Var.a;
+        while (true) {
+            int i3 = jl1Var.e;
+            if (i3 >= i2 || (c = cArr[i3]) == '\t' || c == '\n' || c == '\r' || c == '\f' || c == ' ' || c == '/' || c == '>' || c == 0) {
+                break;
+            } else {
+                jl1Var.e = i3 + 1;
+            }
+        }
+        String str = "";
+        a0cVar.i.y(str);
+        char d = jl1Var.d();
+        if (d == 0) {
+            a0cVar.i.y(q2c.J0);
+            return;
+        }
+        if (d != ' ') {
+            if (d == '/') {
+                a0cVar.c = q2c.f0;
+                return;
+            }
+            l0c l0cVar = q2c.a;
+            if (d == '>') {
+                a0cVar.k();
+                a0cVar.c = l0cVar;
+                return;
+            }
+            if (d == 65535) {
+                a0cVar.l(this);
+                a0cVar.c = l0cVar;
+                return;
+            } else if (d != '\t' && d != '\n' && d != '\f' && d != '\r') {
+                vzb vzbVar = a0cVar.i;
+                vzbVar.getClass();
+                vzbVar.y(String.valueOf(d));
+                return;
+            }
+        }
+        a0cVar.c = q2c.X;
     }
 }

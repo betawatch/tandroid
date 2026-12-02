@@ -1,19 +1,23 @@
 // default package
 
-/* compiled from: r8-map-id-f62e236920763c998eb624a0ee24bec0d616b5d14d253ce5ce80e1d3a8d76c43 */
+/* compiled from: r8-map-id-a1fbd2bd6d1f506293aad2a8b3024b9d8b92e90e827b38a0958e3a1a37fff2c9 */
 /* loaded from: classes.dex */
-public final class tud implements hv7 {
-    public static final tud a = new tud();
+public final class tud implements Runnable {
+    public final c0e a;
+    public final iyd b;
 
-    static {
-        psb.z(psb.p(uid.class, psb.t(psb.p(uid.class, psb.t(psb.p(uid.class, new nhd(1)), 2)), 3)));
+    public tud(c0e c0eVar, iyd iydVar) {
+        this.a = c0eVar;
+        this.b = iydVar;
     }
 
-    @Override // t44
-    public final /* synthetic */ void a(Object obj, Object obj2) {
-        if (obj != null) {
-            throw new ClassCastException();
+    @Override // java.lang.Runnable
+    public final void run() {
+        if (this.a.a == this) {
+            iyd iydVar = this.b;
+            if (kvd.h.f(this.a, this, c0e.h(iydVar))) {
+                c0e.j(this.a);
+            }
         }
-        throw null;
     }
 }

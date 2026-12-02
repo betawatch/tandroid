@@ -1,109 +1,108 @@
 // default package
 
-import android.text.TextUtils;
-import android.util.Log;
-import java.util.ArrayList;
-import org.json.JSONArray;
-import org.json.JSONObject;
-import org.scilab.forge.jlatexmath.TeXSymbolParser;
-import org.telegram.ui.Dictation.DictationAsr;
+import android.animation.ValueAnimator;
+import android.view.GestureDetector;
+import android.view.MotionEvent;
+import android.view.View;
+import android.view.animation.PathInterpolator;
 
-/* compiled from: r8-map-id-f62e236920763c998eb624a0ee24bec0d616b5d14d253ce5ce80e1d3a8d76c43 */
+/* compiled from: r8-map-id-a1fbd2bd6d1f506293aad2a8b3024b9d8b92e90e827b38a0958e3a1a37fff2c9 */
 /* loaded from: classes2.dex */
-public final class vn3 {
-    public final xn3 a;
-    public final sn3 b;
-    public final String c;
-    public final af d;
-    public volatile int[] g;
-    public int i;
-    public boolean j;
-    public volatile boolean k;
-    public volatile boolean l;
-    public volatile String n;
-    public zo3 o;
-    public final StringBuilder e = new StringBuilder();
-    public final ArrayList f = new ArrayList();
-    public String h = "";
-    public volatile int m = -1;
+public final class vn3 extends GestureDetector.SimpleOnGestureListener {
+    public final /* synthetic */ byte a;
+    public final /* synthetic */ View b;
 
-    public vn3(xn3 xn3Var, un3 un3Var, af afVar) {
-        this.a = xn3Var;
-        this.b = (sn3) un3Var.b;
-        this.c = (String) un3Var.c;
-        this.d = afVar;
+    public /* synthetic */ vn3(View view, byte b) {
+        this.a = b;
+        this.b = view;
     }
 
-    /* JADX WARN: Removed duplicated region for block: B:40:0x00db  */
-    /* JADX WARN: Removed duplicated region for block: B:43:? A[RETURN, SYNTHETIC] */
-    /*
-        Code decompiled incorrectly, please refer to instructions dump.
-    */
-    public final void a(String str) {
-        int i;
-        if (str == null || str.length() <= 2) {
-            return;
-        }
-        int i2 = 0;
-        try {
-            JSONArray jSONArray = new JSONArray(str);
-            i = 0;
-            while (i2 < jSONArray.length()) {
-                try {
-                    JSONObject jSONObject = jSONArray.getJSONObject(i2);
-                    String optString = jSONObject.optString(TeXSymbolParser.TYPE_ATTR);
-                    int hashCode = optString.hashCode();
-                    if (hashCode != -1613589672) {
-                        if (hashCode != -1354815177) {
-                            if (hashCode == -792934015 && optString.equals("partial")) {
-                                StringBuilder sb = new StringBuilder();
-                                this.j = DictationAsr.w(jSONObject.optJSONArray("open"), jSONObject.optJSONArray("tail"));
-                                DictationAsr.m(sb, jSONObject.optJSONArray("open"), null);
-                                this.i = sb.length();
-                                DictationAsr.m(sb, jSONObject.optJSONArray("tail"), null);
-                                this.h = sb.toString();
-                                i = 1;
-                            }
-                        } else if (optString.equals("commit")) {
-                            DictationAsr.m(this.e, jSONObject.optJSONArray("words"), this.f);
-                            i = 1;
-                        }
-                    } else if (optString.equals("language")) {
-                        String optString2 = jSONObject.optString("lang");
-                        Log.d("Dictation", "tinyasr: language → " + optString2);
-                        if (!TextUtils.isEmpty(optString2)) {
-                            this.n = DictationAsr.n(optString2);
-                        }
+    @Override // android.view.GestureDetector.SimpleOnGestureListener, android.view.GestureDetector.OnDoubleTapListener
+    public final boolean onDoubleTap(MotionEvent motionEvent) {
+        switch (this.a) {
+            case 2:
+                pwb pwbVar = (pwb) this.b;
+                int i = pwbVar.d6;
+                boolean z = false;
+                if (pwbVar.Sd == 2 && hw6.d0(i).S() != null) {
+                    boolean H5 = pwbVar.getMessageObject().H5(fa9.b(hw6.d0(i).S()), false);
+                    pwbVar.z3(pwbVar.getMessageObject(), null, false, false, false, false);
+                    pwbVar.requestLayout();
+                    ba9.b(false);
+                    z = true;
+                    if (H5) {
+                        qwb qwbVar = pwbVar.Td;
+                        ba9.d(qwbVar.x, null, qwbVar.n[1], null, motionEvent.getX(), motionEvent.getY(), fa9.b(hw6.d0(i).S()), pwbVar.d6, 0);
+                        ba9.f();
                     }
-                    i2++;
-                } catch (Exception e) {
-                    e = e;
-                    i2 = i;
-                    Log.e("Dictation", "tinyasr: unreadable events (" + str.length() + " chars)", e);
-                    i = i2;
-                    if (i == 0) {
-                    }
+                    pwbVar.getViewTreeObserver().addOnPreDrawListener(new gb(this, (byte) 11));
                 }
-            }
-        } catch (Exception e2) {
-            e = e2;
-        }
-        if (i == 0) {
-            b(null);
+                return z;
+            default:
+                return super.onDoubleTap(motionEvent);
         }
     }
 
-    public final void b(Runnable runnable) {
-        String sb = this.e.toString();
-        String str = this.h;
-        boolean z = this.j;
-        int i = this.i;
-        ArrayList arrayList = this.f;
-        int size = arrayList.size();
-        int[] iArr = new int[size];
-        for (int i2 = 0; i2 < size; i2++) {
-            iArr[i2] = ((Integer) arrayList.get(i2)).intValue();
+    @Override // android.view.GestureDetector.SimpleOnGestureListener, android.view.GestureDetector.OnGestureListener
+    public final boolean onDown(MotionEvent motionEvent) {
+        switch (this.a) {
+            case 0:
+                wn3 wn3Var = (wn3) this.b;
+                wn3Var.n = true;
+                wn3Var.a();
+                return true;
+            case 1:
+                return true;
+            default:
+                return super.onDown(motionEvent);
         }
-        gl.d3(new ct(this, iArr, sb, str, z, i, runnable));
+    }
+
+    @Override // android.view.GestureDetector.SimpleOnGestureListener, android.view.GestureDetector.OnGestureListener
+    public final boolean onScroll(MotionEvent motionEvent, MotionEvent motionEvent2, float f, float f2) {
+        switch (this.a) {
+            case 0:
+                qv4 qv4Var = ((wn3) this.b).a;
+                qv4Var.d -= f * 0.5f;
+                qv4Var.i -= f2 * 0.05f;
+                return true;
+            default:
+                return super.onScroll(motionEvent, motionEvent2, f, f2);
+        }
+    }
+
+    @Override // android.view.GestureDetector.SimpleOnGestureListener, android.view.GestureDetector.OnGestureListener
+    public final boolean onSingleTapUp(MotionEvent motionEvent) {
+        byte b = this.a;
+        View view = this.b;
+        switch (b) {
+            case 0:
+                wn3 wn3Var = (wn3) view;
+                qv4 qv4Var = wn3Var.a;
+                if (Math.abs(qv4Var.d) <= 10.0f) {
+                    float max = Math.max(1.0f, wn3Var.getWidth() / 2.0f);
+                    float x = ((max - motionEvent.getX()) * ((((float) Math.random()) * 30.0f) + 40.0f)) / max;
+                    float y = ((max - motionEvent.getY()) * ((((float) Math.random()) * 30.0f) + 40.0f)) / max;
+                    wn3Var.a();
+                    float f = qv4Var.d;
+                    float f2 = qv4Var.i;
+                    ValueAnimator ofFloat = ValueAnimator.ofFloat(0.0f, 1.0f);
+                    wn3Var.d = ofFloat;
+                    ofFloat.setDuration(220L);
+                    wn3Var.d.setInterpolator(new PathInterpolator(0.23f, 1.0f, 0.32f, 1.0f));
+                    wn3Var.d.addUpdateListener(new hm(this, f, x, f2, y, (byte) 3));
+                    wn3Var.d.addListener(new ei2(this, (byte) 13));
+                    wn3Var.d.start();
+                    break;
+                }
+                break;
+            case 1:
+                b57 b57Var = ((a57) view).e;
+                if (!b57Var.c.getBounds().contains((int) motionEvent.getX(), (int) motionEvent.getY()) && (b57Var.f.getLeft() >= motionEvent.getX() || motionEvent.getX() >= b57Var.f.getRight() || b57Var.f.getTop() >= motionEvent.getY() || motionEvent.getY() >= b57Var.f.getBottom())) {
+                    b57Var.e(false);
+                }
+                break;
+        }
+        return super.onSingleTapUp(motionEvent);
     }
 }

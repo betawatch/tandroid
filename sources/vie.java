@@ -1,41 +1,19 @@
 // default package
 
-import java.util.Comparator;
-
-/* JADX WARN: Failed to restore enum class, 'enum' modifier and super class removed */
-/* JADX WARN: Unknown enum class pattern. Please report as an issue! */
-/* compiled from: r8-map-id-f62e236920763c998eb624a0ee24bec0d616b5d14d253ce5ce80e1d3a8d76c43 */
+/* compiled from: r8-map-id-a1fbd2bd6d1f506293aad2a8b3024b9d8b92e90e827b38a0958e3a1a37fff2c9 */
 /* loaded from: classes.dex */
-public final class vie implements Comparator {
-    public static final vie a;
-    public static final /* synthetic */ vie[] b;
+public final class vie implements xv7 {
+    public static final vie a = new vie();
 
     static {
-        vie vieVar = new vie("INSTANCE", 0);
-        a = vieVar;
-        b = new vie[]{vieVar};
+        utb.y(utb.o(tjd.class, utb.s(utb.o(tjd.class, new mid(1)), 2)));
     }
 
-    public static vie[] values() {
-        return (vie[]) b.clone();
-    }
-
-    @Override // java.util.Comparator
-    public final /* bridge */ /* synthetic */ int compare(Object obj, Object obj2) {
-        byte[] bArr = (byte[]) obj;
-        byte[] bArr2 = (byte[]) obj2;
-        int min = Math.min(bArr.length, bArr2.length);
-        for (int i = 0; i < min; i++) {
-            int i2 = (bArr[i] & 255) - (bArr2[i] & 255);
-            if (i2 != 0) {
-                return i2;
-            }
+    @Override // o54
+    public final /* synthetic */ void a(Object obj, Object obj2) {
+        if (obj != null) {
+            throw new ClassCastException();
         }
-        return bArr.length - bArr2.length;
-    }
-
-    @Override // java.lang.Enum
-    public final String toString() {
-        return "UnsignedBytes.lexicographicalComparator() (pure Java version)";
+        throw null;
     }
 }

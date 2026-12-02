@@ -1,46 +1,50 @@
 // default package
 
-import java.util.function.IntSupplier;
+import java.io.Serializable;
+import java.util.Arrays;
+import java.util.Comparator;
 
-/* compiled from: r8-map-id-f62e236920763c998eb624a0ee24bec0d616b5d14d253ce5ce80e1d3a8d76c43 */
-/* loaded from: classes3.dex */
-public final class ft2 extends ys2 {
-    public int d;
-    public IntSupplier e;
-    public int f;
-    public int g;
-    public Integer h;
+/* compiled from: r8-map-id-a1fbd2bd6d1f506293aad2a8b3024b9d8b92e90e827b38a0958e3a1a37fff2c9 */
+/* loaded from: classes.dex */
+public final class ft2 extends cz7 implements Serializable {
+    public final Comparator[] a;
 
-    public final void u() {
-        this.h = 25;
+    public ft2(b61 b61Var, b61 b61Var2) {
+        this.a = new Comparator[]{b61Var, b61Var2};
     }
 
-    public final gt2 v(mt2 mt2Var) {
-        IntSupplier iv9Var;
-        IntSupplier intSupplier = this.e;
-        if (intSupplier != null) {
-            iv9Var = intSupplier;
-        } else {
-            int i = this.d;
-            r(i >= this.f && i <= this.g, Integer.valueOf(i));
-            iv9Var = new iv9(this.d);
+    @Override // java.util.Comparator
+    public final int compare(Object obj, Object obj2) {
+        int i = 0;
+        while (true) {
+            Comparator[] comparatorArr = this.a;
+            if (i >= comparatorArr.length) {
+                return 0;
+            }
+            int compare = comparatorArr[i].compare(obj, obj2);
+            if (compare != 0) {
+                return compare;
+            }
+            i++;
         }
-        gt2 gt2Var = new gt2(s(), iv9Var, this.f, this.g, this.h, this.a);
-        q(mt2Var, gt2Var);
-        return gt2Var;
     }
 
-    public final void w(int i) {
-        this.d = i;
-        this.e = null;
-    }
-
-    public final void x(int i, int i2) {
-        if (i > i2) {
-            te6.i(m00.h(i, i2, "range ", ".."));
-        } else {
-            this.f = i;
-            this.g = i2;
+    @Override // java.util.Comparator
+    public final boolean equals(Object obj) {
+        if (obj == this) {
+            return true;
         }
+        if (obj instanceof ft2) {
+            return Arrays.equals(this.a, ((ft2) obj).a);
+        }
+        return false;
+    }
+
+    public final int hashCode() {
+        return Arrays.hashCode(this.a);
+    }
+
+    public final String toString() {
+        return z00.k(new StringBuilder("Ordering.compound("), Arrays.toString(this.a), ")");
     }
 }

@@ -1,59 +1,48 @@
 // default package
 
-import java.util.Map;
+import android.content.Context;
+import android.os.IBinder;
+import android.os.IInterface;
+import android.os.Parcel;
+import java.util.HashMap;
 
-/* compiled from: r8-map-id-f62e236920763c998eb624a0ee24bec0d616b5d14d253ce5ce80e1d3a8d76c43 */
+/* compiled from: r8-map-id-a1fbd2bd6d1f506293aad2a8b3024b9d8b92e90e827b38a0958e3a1a37fff2c9 */
 /* loaded from: classes.dex */
-public final /* synthetic */ class eid implements hv7 {
-    public static final /* synthetic */ eid b = new eid(0);
-    public static final /* synthetic */ eid c = new eid(1);
-    public static final /* synthetic */ eid d = new eid(2);
-    public static final /* synthetic */ eid e = new eid(3);
-    public static final /* synthetic */ eid f = new eid(4);
-    public static final /* synthetic */ eid g = new eid(5);
-    public static final /* synthetic */ eid h = new eid(6);
-    public static final /* synthetic */ eid i = new eid(7);
-    public final /* synthetic */ byte a;
+public abstract class eid {
+    public static final ji6 a = new ji6("CastDynamiteModule", null);
 
-    public /* synthetic */ eid(byte b2) {
-        this.a = b2;
+    public static xid a(Context context, le1 le1Var, bod bodVar, HashMap hashMap) {
+        xid nidVar;
+        zid b = b(context);
+        zv7 zv7Var = new zv7(context.getApplicationContext());
+        Parcel R = b.R();
+        trd.d(R, zv7Var);
+        trd.c(R, le1Var);
+        trd.d(R, bodVar);
+        R.writeMap(hashMap);
+        Parcel T = b.T(R, 1);
+        IBinder readStrongBinder = T.readStrongBinder();
+        int i = tid.b;
+        if (readStrongBinder == null) {
+            nidVar = null;
+        } else {
+            IInterface queryLocalInterface = readStrongBinder.queryLocalInterface("com.google.android.gms.cast.framework.ICastContext");
+            nidVar = queryLocalInterface instanceof xid ? (xid) queryLocalInterface : new nid(readStrongBinder, "com.google.android.gms.cast.framework.ICastContext", (byte) 3);
+        }
+        T.recycle();
+        return nidVar;
     }
 
-    @Override // t44
-    public final void a(Object obj, Object obj2) {
-        switch (this.a) {
-            case 0:
-                Map.Entry entry = (Map.Entry) obj;
-                iv7 iv7Var = (iv7) obj2;
-                iv7Var.a(kid.f, entry.getKey());
-                iv7Var.a(kid.g, entry.getValue());
-                return;
-            case 1:
-                throw new w44("Couldn't find encoder for type ".concat(String.valueOf(obj.getClass().getCanonicalName())));
-            case 2:
-                Map.Entry entry2 = (Map.Entry) obj;
-                iv7 iv7Var2 = (iv7) obj2;
-                iv7Var2.a(ajd.f, entry2.getKey());
-                iv7Var2.a(ajd.g, entry2.getValue());
-                return;
-            case 3:
-                throw new w44("Couldn't find encoder for type ".concat(String.valueOf(obj.getClass().getCanonicalName())));
-            case 4:
-                Map.Entry entry3 = (Map.Entry) obj;
-                iv7 iv7Var3 = (iv7) obj2;
-                iv7Var3.a(atd.f, entry3.getKey());
-                iv7Var3.a(atd.g, entry3.getValue());
-                return;
-            case 5:
-                throw new w44("Couldn't find encoder for type ".concat(String.valueOf(obj.getClass().getCanonicalName())));
-            case 6:
-                Map.Entry entry4 = (Map.Entry) obj;
-                iv7 iv7Var4 = (iv7) obj2;
-                iv7Var4.a(evd.f, entry4.getKey());
-                iv7Var4.a(evd.g, entry4.getValue());
-                return;
-            default:
-                throw new w44("Couldn't find encoder for type ".concat(String.valueOf(obj.getClass().getCanonicalName())));
+    public static zid b(Context context) {
+        try {
+            IBinder b = xu3.c(context, xu3.b, "com.google.android.gms.cast.framework.dynamite").b("com.google.android.gms.cast.framework.internal.CastDynamiteModuleImpl");
+            if (b == null) {
+                return null;
+            }
+            IInterface queryLocalInterface = b.queryLocalInterface("com.google.android.gms.cast.framework.internal.ICastDynamiteModule");
+            return queryLocalInterface instanceof zid ? (zid) queryLocalInterface : new zid(b, "com.google.android.gms.cast.framework.internal.ICastDynamiteModule", (byte) 3);
+        } catch (uu3 e) {
+            throw new el7(e);
         }
     }
 }

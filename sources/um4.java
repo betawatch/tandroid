@@ -1,71 +1,29 @@
 // default package
 
-import android.os.Bundle;
-import android.view.View;
-import android.view.accessibility.AccessibilityNodeInfo;
+/* compiled from: r8-map-id-a1fbd2bd6d1f506293aad2a8b3024b9d8b92e90e827b38a0958e3a1a37fff2c9 */
+/* loaded from: classes.dex */
+public final class um4 extends uq {
+    public static final um4 e;
 
-/* compiled from: r8-map-id-f62e236920763c998eb624a0ee24bec0d616b5d14d253ce5ce80e1d3a8d76c43 */
-/* loaded from: classes2.dex */
-public abstract class um4 extends n3a {
-    public final boolean d;
-
-    public um4(boolean z) {
-        this.d = z;
-    }
-
-    @Override // n3a
-    public final boolean a() {
-        return k() > j();
-    }
-
-    @Override // n3a
-    public final boolean b() {
-        return k() < i();
-    }
-
-    @Override // n3a
-    public final void c(boolean z) {
-        float h = h();
-        if (z) {
-            h *= -1.0f;
+    static {
+        int[] iArr = new int[es7.K4];
+        int i = 0;
+        while (i < 144) {
+            iArr[i] = 8;
+            i++;
         }
-        l(Math.min(i(), Math.max(j(), k() + h)));
-    }
-
-    @Override // n3a
-    public final void e(View view, AccessibilityNodeInfo accessibilityNodeInfo) {
-        super.e(view, accessibilityNodeInfo);
-        if (this.d) {
-            accessibilityNodeInfo.addAction((AccessibilityNodeInfo.AccessibilityAction) s4.j.a);
-            accessibilityNodeInfo.setRangeInfo(AccessibilityNodeInfo.RangeInfo.obtain(1, j(), i(), k()));
+        while (i < 256) {
+            iArr[i] = 9;
+            i++;
         }
-    }
-
-    @Override // n3a
-    public final boolean g(View view, int i, Bundle bundle) {
-        if (super.g(view, i, bundle)) {
-            return true;
+        while (i < 280) {
+            iArr[i] = 7;
+            i++;
         }
-        if (i != s4.j.a()) {
-            return false;
+        while (i < 288) {
+            iArr[i] = 8;
+            i++;
         }
-        l(bundle.getFloat("android.view.accessibility.action.ARGUMENT_PROGRESS_VALUE"));
-        return true;
+        e = new um4(iArr);
     }
-
-    public float h() {
-        return 0.05f;
-    }
-
-    public float i() {
-        return 1.0f;
-    }
-
-    public float j() {
-        return 0.0f;
-    }
-
-    public abstract float k();
-
-    public abstract void l(float f);
 }

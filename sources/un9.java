@@ -1,7 +1,11 @@
 // default package
 
-/* compiled from: r8-map-id-f62e236920763c998eb624a0ee24bec0d616b5d14d253ce5ce80e1d3a8d76c43 */
-/* loaded from: classes2.dex */
-public interface un9 {
-    void run(long j);
+/* compiled from: r8-map-id-a1fbd2bd6d1f506293aad2a8b3024b9d8b92e90e827b38a0958e3a1a37fff2c9 */
+/* loaded from: classes3.dex */
+public final class un9 implements no9 {
+    public final /* synthetic */ yn9 a;
+
+    public un9(yn9 yn9Var) {
+        this.a = yn9Var;
+    }
 }

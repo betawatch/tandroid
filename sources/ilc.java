@@ -1,15 +1,49 @@
 // default package
 
-/* compiled from: r8-map-id-f62e236920763c998eb624a0ee24bec0d616b5d14d253ce5ce80e1d3a8d76c43 */
-/* loaded from: classes2.dex */
-public final class ilc {
-    public final double a;
-    public final int b;
-    public final int c;
+import android.net.Uri;
+import java.util.Map;
+import org.telegram.messenger.secretmedia.ExtendedDefaultDataSource;
 
-    public ilc(int i, int i2, double d) {
-        this.a = d;
-        this.b = i;
-        this.c = i2;
+/* compiled from: r8-map-id-a1fbd2bd6d1f506293aad2a8b3024b9d8b92e90e827b38a0958e3a1a37fff2c9 */
+/* loaded from: classes.dex */
+public final class ilc implements g93 {
+    public final ExtendedDefaultDataSource a;
+    public final long b;
+
+    public ilc(ExtendedDefaultDataSource extendedDefaultDataSource, long j) {
+        this.a = extendedDefaultDataSource;
+        this.b = j;
+    }
+
+    @Override // g93
+    public final void addTransferListener(t8c t8cVar) {
+        this.a.addTransferListener(t8cVar);
+    }
+
+    @Override // g93
+    public final void close() {
+        this.a.close();
+    }
+
+    @Override // g93
+    public final Map getResponseHeaders() {
+        return this.a.getResponseHeaders();
+    }
+
+    @Override // g93
+    public final Uri getUri() {
+        return this.a.getUri();
+    }
+
+    @Override // g93
+    public final long open(m93 m93Var) {
+        l93 a = m93Var.a();
+        a.e = m93Var.e + this.b;
+        return this.a.open(a.a());
+    }
+
+    @Override // y83
+    public final int read(byte[] bArr, int i, int i2) {
+        return this.a.read(bArr, i, i2);
     }
 }

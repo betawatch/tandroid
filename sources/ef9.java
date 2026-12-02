@@ -1,42 +1,53 @@
 // default package
 
-/* compiled from: r8-map-id-f62e236920763c998eb624a0ee24bec0d616b5d14d253ce5ce80e1d3a8d76c43 */
-/* loaded from: classes2.dex */
-public final /* synthetic */ class ef9 implements Runnable {
-    public final /* synthetic */ byte a;
-    public final /* synthetic */ ff9 b;
+import com.google.android.gms.cast.MediaError;
+import java.util.ArrayList;
 
-    public /* synthetic */ ef9(ff9 ff9Var, byte b) {
-        this.a = b;
-        this.b = ff9Var;
+/* compiled from: r8-map-id-a1fbd2bd6d1f506293aad2a8b3024b9d8b92e90e827b38a0958e3a1a37fff2c9 */
+/* loaded from: classes.dex */
+public abstract class ef9 {
+    public void a() {
     }
 
-    @Override // java.lang.Runnable
-    public final void run() {
-        byte b = this.a;
-        ff9 ff9Var = this.b;
-        switch (b) {
-            case 0:
-                hf9 hf9Var = ff9Var.b.d;
-                if (hf9Var != null) {
-                    hf9Var.postRunnable(hf9Var.x);
-                    break;
-                }
-                break;
-            case 1:
-                hf9 hf9Var2 = ff9Var.b.d;
-                if (hf9Var2 != null) {
-                    hf9Var2.postRunnable(hf9Var2.x);
-                    break;
-                }
-                break;
-            default:
-                jf9 jf9Var = ff9Var.b;
-                hf9 hf9Var3 = jf9Var.d;
-                hf9Var3.getClass();
-                hf9Var3.postRunnable(new gf9(hf9Var3, (byte) 1));
-                jf9Var.d = null;
-                break;
-        }
+    public void c() {
+    }
+
+    public void d() {
+    }
+
+    public void e() {
+    }
+
+    public void f() {
+    }
+
+    public void g() {
+    }
+
+    public void o() {
+    }
+
+    public void b(MediaError mediaError) {
+    }
+
+    public void i(int[] iArr) {
+    }
+
+    public void k(by6[] by6VarArr) {
+    }
+
+    public void l(int[] iArr) {
+    }
+
+    public void n(int[] iArr) {
+    }
+
+    public void j(int[] iArr, int i) {
+    }
+
+    public void m(ArrayList arrayList, ArrayList arrayList2, int i) {
+    }
+
+    public void h(String str, long j, int i, long j2, long j3) {
     }
 }

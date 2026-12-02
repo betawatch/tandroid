@@ -1,82 +1,41 @@
 // default package
 
-import java.util.List;
+import java.util.Arrays;
 
-/* compiled from: r8-map-id-f62e236920763c998eb624a0ee24bec0d616b5d14d253ce5ce80e1d3a8d76c43 */
+/* compiled from: r8-map-id-a1fbd2bd6d1f506293aad2a8b3024b9d8b92e90e827b38a0958e3a1a37fff2c9 */
 /* loaded from: classes.dex */
-public final class g90 extends t03 {
-    public final List a;
-    public final i90 b;
-    public final f03 c;
-    public final k03 d;
-    public final j90 e;
-    public final List f;
+public final class g90 extends a13 {
+    public final String a;
+    public final byte[] b;
 
-    public g90(List list, i90 i90Var, f03 f03Var, k03 k03Var, j90 j90Var, List list2) {
-        this.a = list;
-        this.b = i90Var;
-        this.c = f03Var;
-        this.d = k03Var;
-        this.e = j90Var;
-        this.f = list2;
+    public g90(String str, byte[] bArr) {
+        this.a = str;
+        this.b = bArr;
     }
 
     public final boolean equals(Object obj) {
         if (obj == this) {
             return true;
         }
-        if (!(obj instanceof t03)) {
+        if (!(obj instanceof a13)) {
             return false;
         }
-        t03 t03Var = (t03) obj;
-        List list = this.a;
-        if (list == null) {
-            if (((g90) t03Var).a != null) {
-                return false;
-            }
-        } else if (!list.equals(((g90) t03Var).a)) {
+        a13 a13Var = (a13) obj;
+        g90 g90Var = (g90) a13Var;
+        if (!this.a.equals(g90Var.a)) {
             return false;
         }
-        i90 i90Var = this.b;
-        if (i90Var == null) {
-            if (((g90) t03Var).b != null) {
-                return false;
-            }
-        } else if (!i90Var.equals(((g90) t03Var).b)) {
-            return false;
+        if (a13Var instanceof g90) {
+            g90Var = (g90) a13Var;
         }
-        f03 f03Var = this.c;
-        if (f03Var == null) {
-            if (((g90) t03Var).c != null) {
-                return false;
-            }
-        } else if (!f03Var.equals(((g90) t03Var).c)) {
-            return false;
-        }
-        k03 k03Var = this.d;
-        if (k03Var == null) {
-            if (((g90) t03Var).d != null) {
-                return false;
-            }
-        } else if (!k03Var.equals(((g90) t03Var).d)) {
-            return false;
-        }
-        g90 g90Var = (g90) t03Var;
-        return this.e.equals(g90Var.e) && this.f.equals(g90Var.f);
+        return Arrays.equals(this.b, g90Var.b);
     }
 
     public final int hashCode() {
-        List list = this.a;
-        int hashCode = ((list == null ? 0 : list.hashCode()) ^ 1000003) * 1000003;
-        i90 i90Var = this.b;
-        int hashCode2 = (hashCode ^ (i90Var == null ? 0 : i90Var.hashCode())) * 1000003;
-        f03 f03Var = this.c;
-        int hashCode3 = (hashCode2 ^ (f03Var == null ? 0 : f03Var.hashCode())) * 1000003;
-        k03 k03Var = this.d;
-        return ((((hashCode3 ^ (k03Var != null ? k03Var.hashCode() : 0)) * 1000003) ^ this.e.hashCode()) * 1000003) ^ this.f.hashCode();
+        return ((this.a.hashCode() ^ 1000003) * 1000003) ^ Arrays.hashCode(this.b);
     }
 
     public final String toString() {
-        return "Execution{threads=" + this.a + ", exception=" + this.b + ", appExitInfo=" + this.c + ", profilingManagerInfo=" + this.d + ", signal=" + this.e + ", binaries=" + this.f + "}";
+        return "File{filename=" + this.a + ", contents=" + Arrays.toString(this.b) + "}";
     }
 }

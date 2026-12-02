@@ -1,19 +1,51 @@
 // default package
 
-/* compiled from: r8-map-id-f62e236920763c998eb624a0ee24bec0d616b5d14d253ce5ce80e1d3a8d76c43 */
+/* compiled from: r8-map-id-a1fbd2bd6d1f506293aad2a8b3024b9d8b92e90e827b38a0958e3a1a37fff2c9 */
 /* loaded from: classes.dex */
-public final class xee implements hv7 {
-    public static final xee a = new xee();
+public final class xee extends dfe {
+    public final transient int r;
+    public final transient int s;
+    public final /* synthetic */ dfe w;
 
-    static {
-        psb.z(psb.o(shd.class, psb.s(psb.o(shd.class, psb.s(psb.o(shd.class, psb.s(psb.o(shd.class, new pgd(1)), 2)), 3)), 4)));
+    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
+    public xee(dfe dfeVar, int i, int i2) {
+        super((byte) 5);
+        this.w = dfeVar;
+        this.r = i;
+        this.s = i2;
     }
 
-    @Override // t44
-    public final /* synthetic */ void a(Object obj, Object obj2) {
-        if (obj != null) {
-            throw new ClassCastException();
-        }
-        throw null;
+    @Override // java.util.List
+    public final Object get(int i) {
+        ddf.a(i, this.s);
+        return this.w.get(i + this.r);
+    }
+
+    @Override // tad
+    public final int q() {
+        return this.w.s() + this.r + this.s;
+    }
+
+    @Override // tad
+    public final int s() {
+        return this.w.s() + this.r;
+    }
+
+    @Override // java.util.AbstractCollection, java.util.Collection, java.util.List
+    public final int size() {
+        return this.s;
+    }
+
+    @Override // tad
+    public final Object[] x() {
+        return this.w.x();
+    }
+
+    @Override // dfe, java.util.List
+    /* renamed from: y, reason: merged with bridge method [inline-methods] */
+    public final dfe subList(int i, int i2) {
+        ddf.c(i, i2, this.s);
+        int i3 = this.r;
+        return this.w.subList(i + i3, i2 + i3);
     }
 }

@@ -1,31 +1,16 @@
 // default package
 
-import android.util.Log;
-
-/* compiled from: r8-map-id-f62e236920763c998eb624a0ee24bec0d616b5d14d253ce5ce80e1d3a8d76c43 */
+/* compiled from: r8-map-id-a1fbd2bd6d1f506293aad2a8b3024b9d8b92e90e827b38a0958e3a1a37fff2c9 */
 /* loaded from: classes.dex */
-public abstract class xs4 {
-    public static final ws4 a = ws4.a;
+public final class xs4 implements gt4 {
+    public final /* synthetic */ zr4 a;
 
-    public static ws4 a(fr4 fr4Var) {
-        while (fr4Var != null) {
-            if (fr4Var.t()) {
-                fr4Var.p();
-            }
-            fr4Var = fr4Var.N;
-        }
-        return a;
+    public xs4(zr4 zr4Var) {
+        this.a = zr4Var;
     }
 
-    public static void b(ns4 ns4Var) {
-        if (is4.K(3)) {
-            Log.d("FragmentManager", "StrictMode violation in ".concat(ns4Var.a.getClass().getName()), ns4Var);
-        }
-    }
-
-    public static final void c(fr4 fr4Var, String str) {
-        str.getClass();
-        b(new ns4(fr4Var, "Attempting to reuse fragment " + fr4Var + " with previous ID " + str));
-        a(fr4Var).getClass();
+    @Override // gt4
+    public final void a() {
+        this.a.getClass();
     }
 }

@@ -1,33 +1,44 @@
 // default package
 
-import android.util.SparseArray;
+import androidx.recyclerview.widget.RecyclerView;
 
-/* compiled from: r8-map-id-f62e236920763c998eb624a0ee24bec0d616b5d14d253ce5ce80e1d3a8d76c43 */
+/* compiled from: r8-map-id-a1fbd2bd6d1f506293aad2a8b3024b9d8b92e90e827b38a0958e3a1a37fff2c9 */
 /* loaded from: classes.dex */
-public final class rc9 {
-    public final SparseArray a = new SparseArray();
-    public int b = 0;
+public final class rc9 implements Runnable {
+    public final /* synthetic */ byte a;
+    public final /* synthetic */ RecyclerView b;
 
-    public final void a() {
-        int i = 0;
-        while (true) {
-            SparseArray sparseArray = this.a;
-            if (i >= sparseArray.size()) {
-                return;
-            }
-            ((qc9) sparseArray.valueAt(i)).a.clear();
-            i++;
-        }
+    public /* synthetic */ rc9(RecyclerView recyclerView, byte b) {
+        this.a = b;
+        this.b = recyclerView;
     }
 
-    public final qc9 b(int i) {
-        SparseArray sparseArray = this.a;
-        qc9 qc9Var = (qc9) sparseArray.get(i);
-        if (qc9Var != null) {
-            return qc9Var;
+    @Override // java.lang.Runnable
+    public final void run() {
+        byte b = this.a;
+        RecyclerView recyclerView = this.b;
+        switch (b) {
+            case 0:
+                if (recyclerView.J && !recyclerView.isLayoutRequested()) {
+                    if (!recyclerView.H) {
+                        recyclerView.requestLayout();
+                        break;
+                    } else if (!recyclerView.M) {
+                        recyclerView.q();
+                        break;
+                    } else {
+                        recyclerView.L = true;
+                        break;
+                    }
+                }
+                break;
+            default:
+                xc9 xc9Var = recyclerView.d0;
+                if (xc9Var != null) {
+                    xc9Var.m();
+                }
+                recyclerView.B0 = false;
+                break;
         }
-        qc9 qc9Var2 = new qc9();
-        sparseArray.put(i, qc9Var2);
-        return qc9Var2;
     }
 }

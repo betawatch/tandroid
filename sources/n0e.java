@@ -1,17 +1,6 @@
 // default package
 
+/* compiled from: r8-map-id-a1fbd2bd6d1f506293aad2a8b3024b9d8b92e90e827b38a0958e3a1a37fff2c9 */
 /* loaded from: classes.dex */
-public abstract class n0e {
-    public static final h0e a;
-    public static final h0e b;
-
-    static {
-        h0e h0eVar = null;
-        try {
-            h0eVar = (h0e) Class.forName("com.google.protobuf.MapFieldSchemaFull").getDeclaredConstructor(null).newInstance(null);
-        } catch (Exception unused) {
-        }
-        a = h0eVar;
-        b = new h0e();
-    }
+public final class n0e extends nbe {
 }

@@ -1,14 +1,11 @@
 // default package
 
-/* compiled from: r8-map-id-f62e236920763c998eb624a0ee24bec0d616b5d14d253ce5ce80e1d3a8d76c43 */
-/* loaded from: classes2.dex */
-public final class n06 {
-    public final a8 a;
-    public final byte b;
+import java.lang.annotation.Retention;
+import java.lang.annotation.RetentionPolicy;
 
-    /* JADX WARN: Multi-variable type inference failed */
-    public n06(a8 a8Var, int i) {
-        this.a = a8Var;
-        this.b = i;
-    }
+/* compiled from: r8-map-id-a1fbd2bd6d1f506293aad2a8b3024b9d8b92e90e827b38a0958e3a1a37fff2c9 */
+@Retention(RetentionPolicy.RUNTIME)
+/* loaded from: classes3.dex */
+public @interface n06 {
+    String discriminator();
 }

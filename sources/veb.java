@@ -1,69 +1,58 @@
 // default package
 
-import android.animation.Animator;
-import android.animation.AnimatorListenerAdapter;
-import android.view.View;
-import java.util.ArrayList;
+import android.content.Context;
+import android.graphics.Canvas;
+import android.graphics.Paint;
+import android.graphics.RectF;
+import android.view.MotionEvent;
+import android.widget.FrameLayout;
 
-/* compiled from: r8-map-id-f62e236920763c998eb624a0ee24bec0d616b5d14d253ce5ce80e1d3a8d76c43 */
+/* compiled from: r8-map-id-a1fbd2bd6d1f506293aad2a8b3024b9d8b92e90e827b38a0958e3a1a37fff2c9 */
 /* loaded from: classes3.dex */
-public final class veb extends AnimatorListenerAdapter {
-    public final /* synthetic */ byte a;
-    public final /* synthetic */ ArrayList b;
-    public final /* synthetic */ w7a c;
+public final class veb extends FrameLayout {
+    public final Paint a;
+    public final tm b;
+    public final /* synthetic */ stb c;
+    public final /* synthetic */ yeb d;
 
-    public /* synthetic */ veb(w7a w7aVar, ArrayList arrayList, byte b) {
-        this.a = b;
-        this.c = w7aVar;
-        this.b = arrayList;
+    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
+    public veb(yeb yebVar, Context context, stb stbVar) {
+        super(context);
+        this.d = yebVar;
+        this.c = stbVar;
+        this.a = new Paint(1);
+        this.b = new tm(this, 0L, 350L, j63.h);
     }
 
-    @Override // android.animation.AnimatorListenerAdapter, android.animation.Animator.AnimatorListener
-    public final void onAnimationEnd(Animator animator) {
-        byte b = this.a;
-        w7a w7aVar = this.c;
-        ArrayList arrayList = this.b;
-        switch (b) {
-            case 0:
-                for (int i = 0; i < arrayList.size(); i++) {
-                    w7aVar.removeView((View) arrayList.get(i));
-                }
-                w7aVar.getClass();
-                web webVar = (web) w7aVar.n;
-                w7aVar.h.clear();
-                w7aVar.b = null;
-                w7aVar.c = false;
-                webVar.b.setAllowDrawCursor(true);
-                keb kebVar = webVar.h;
-                if (kebVar != null) {
-                    kebVar.run();
-                }
-                if (webVar.M) {
-                    webVar.fullScroll(or7.N1);
-                    webVar.M = false;
-                    break;
-                }
-                break;
-            default:
-                for (int i2 = 0; i2 < arrayList.size(); i2++) {
-                    w7aVar.removeView((View) arrayList.get(i2));
-                }
-                ArrayList arrayList2 = w7aVar.h;
-                web webVar2 = (web) w7aVar.n;
-                arrayList2.clear();
-                w7aVar.b = null;
-                w7aVar.c = false;
-                webVar2.b.setAllowDrawCursor(true);
-                keb kebVar2 = webVar2.h;
-                if (kebVar2 != null) {
-                    kebVar2.run();
-                }
-                if (webVar2.M) {
-                    webVar2.fullScroll(or7.N1);
-                    webVar2.M = false;
-                    break;
-                }
-                break;
+    @Override // android.view.ViewGroup, android.view.View
+    public final void dispatchDraw(Canvas canvas) {
+        int v0 = xtb.v0(xtb.h5, this.c);
+        Paint paint = this.a;
+        paint.setColor(v0);
+        yeb yebVar = this.d;
+        float max = Math.max(0.0f, yebVar.y0());
+        boolean z = max < ((float) ol.m);
+        tm tmVar = this.b;
+        float S1 = ol.S1(max, 0.0f, tmVar.d(z));
+        RectF rectF = ol.P;
+        rectF.set(yebVar.s0, S1, getWidth() - yebVar.s0, ol.M(14.0f) + getHeight());
+        float M = (1.0f - tmVar.c) * ol.M(14.0f);
+        canvas.drawRoundRect(rectF, M, M, paint);
+        yebVar.m1.setTranslationY(Math.max(ol.M(8.0f) + ol.m, ol.M(14.0f) + S1));
+        canvas.save();
+        canvas.clipRect(yebVar.s0, ol.M(14.0f) + ol.m, getWidth() - yebVar.s0, getHeight());
+        super.dispatchDraw(canvas);
+        canvas.restore();
+    }
+
+    @Override // android.view.ViewGroup, android.view.View
+    public final boolean dispatchTouchEvent(MotionEvent motionEvent) {
+        float y = motionEvent.getY();
+        yeb yebVar = this.d;
+        if (y >= yebVar.y0()) {
+            return super.dispatchTouchEvent(motionEvent);
         }
+        yebVar.dismiss();
+        return true;
     }
 }

@@ -1,61 +1,38 @@
 // default package
 
-import android.content.Context;
-import android.util.LongSparseArray;
-import android.view.View;
-import java.util.HashMap;
-
-/* compiled from: r8-map-id-f62e236920763c998eb624a0ee24bec0d616b5d14d253ce5ce80e1d3a8d76c43 */
+/* compiled from: r8-map-id-a1fbd2bd6d1f506293aad2a8b3024b9d8b92e90e827b38a0958e3a1a37fff2c9 */
 /* loaded from: classes2.dex */
-public abstract class gdc {
-    public final int a;
+public final /* synthetic */ class gdc implements md {
+    public final /* synthetic */ byte a;
+    public final /* synthetic */ pdc b;
 
-    public gdc() {
-        int i = hdc.K;
-        hdc.K = i + 1;
-        this.a = i;
+    public /* synthetic */ gdc(pdc pdcVar, byte b) {
+        this.a = b;
+        this.b = pdcVar;
     }
 
-    public static void h(gdc gdcVar) {
-        if (hdc.M == null) {
-            hdc.M = new HashMap();
+    @Override // md
+    public final void n(pd pdVar, int i) {
+        byte b = this.a;
+        pdc pdcVar = this.b;
+        switch (b) {
+            case 0:
+                pdcVar.finishFragment();
+                break;
+            case 1:
+                pdcVar.G0();
+                pdcVar.finishFragment();
+                break;
+            case 2:
+                pdcVar.S = "";
+                pdcVar.J0(false);
+                break;
+            case 3:
+                pdcVar.o0();
+                break;
+            default:
+                pdcVar.u0();
+                break;
         }
-        if (hdc.L == null) {
-            hdc.L = new LongSparseArray();
-        }
-        Class<?> cls = gdcVar.getClass();
-        if (hdc.M.containsKey(cls)) {
-            return;
-        }
-        hdc.M.put(cls, gdcVar);
-        hdc.L.put(gdcVar.a, gdcVar);
-    }
-
-    public boolean c(hdc hdcVar, hdc hdcVar2) {
-        return hdcVar.J(hdcVar2);
-    }
-
-    public View d(Context context, ub9 ub9Var, int i, atb atbVar) {
-        o5 o5Var = new o5(i, atbVar, context);
-        o5Var.setLayoutParams(vxe.c(-2.0f, -1));
-        return o5Var;
-    }
-
-    public boolean e(hdc hdcVar, hdc hdcVar2) {
-        return hdcVar.K(hdcVar2);
-    }
-
-    public boolean f() {
-        return !(this instanceof so9);
-    }
-
-    public boolean g() {
-        return this instanceof r22;
-    }
-
-    public void a(ub9 ub9Var, View view, hdc hdcVar) {
-    }
-
-    public void b(View view, hdc hdcVar, boolean z, qec qecVar, vec vecVar) {
     }
 }

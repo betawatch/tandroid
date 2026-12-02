@@ -1,150 +1,116 @@
 // default package
 
+import android.animation.ValueAnimator;
 import android.content.Context;
-import android.view.View;
-import android.view.ViewGroup;
-import java.util.ArrayList;
-import org.telegram.tgnet.TLRPC;
+import android.graphics.Canvas;
+import android.view.accessibility.AccessibilityNodeInfo;
+import android.widget.Button;
+import android.widget.FrameLayout;
 
-/* compiled from: r8-map-id-f62e236920763c998eb624a0ee24bec0d616b5d14d253ce5ce80e1d3a8d76c43 */
+/* compiled from: r8-map-id-a1fbd2bd6d1f506293aad2a8b3024b9d8b92e90e827b38a0958e3a1a37fff2c9 */
 /* loaded from: classes2.dex */
-public final class cja extends tb9 {
-    public final Context c;
-    public final ArrayList d = new ArrayList();
-    public final fl6 e = new fl6();
-    public final /* synthetic */ jja f;
+public final class cja extends FrameLayout {
+    public final /* synthetic */ byte a;
+    public final /* synthetic */ zja b;
 
-    public cja(jja jjaVar, Context context) {
-        this.f = jjaVar;
-        this.c = context;
-        E();
+    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
+    public /* synthetic */ cja(zja zjaVar, Context context, byte b) {
+        super(context);
+        this.a = b;
+        this.b = zjaVar;
     }
 
-    @Override // tb9
-    public final boolean D(zc9 zc9Var) {
-        return zc9Var.f != 1;
+    @Override // android.view.ViewGroup, android.view.View
+    public final void dispatchDraw(Canvas canvas) {
+        switch (this.a) {
+            case 0:
+                zja zjaVar = this.b;
+                gm0 gm0Var = zjaVar.N2;
+                gm0Var.setBounds(0, (int) zjaVar.l2, getMeasuredWidth(), getMeasuredHeight());
+                gm0Var.draw(canvas);
+                canvas.save();
+                canvas.clipRect(0.0f, zjaVar.l2, getMeasuredWidth(), getMeasuredHeight());
+                super.dispatchDraw(canvas);
+                canvas.restore();
+                break;
+            default:
+                super.dispatchDraw(canvas);
+                break;
+        }
     }
 
-    public final void E() {
-        TLRPC.TL_chatAdminRights tL_chatAdminRights;
-        ArrayList arrayList = this.d;
-        arrayList.clear();
-        fl6 fl6Var = this.e;
-        fl6Var.b();
-        jja jjaVar = this.f;
-        long j = dgc.h(jjaVar.a).n;
-        if (jjaVar.Q1) {
-            bja bjaVar = new bja();
-            bjaVar.id = Long.MAX_VALUE;
-            arrayList.add(bjaVar);
-            fl6Var.k(bjaVar.id, bjaVar);
-        }
-        if (!fg7.s1(jjaVar.a).E.isEmpty()) {
-            TLRPC.Dialog dialog = (TLRPC.Dialog) fg7.s1(jjaVar.a).E.get(0);
-            arrayList.add(dialog);
-            fl6Var.k(dialog.id, dialog);
-        }
-        ArrayList arrayList2 = new ArrayList();
-        ArrayList arrayList3 = fg7.s1(jjaVar.a).y;
-        for (int i = 0; i < arrayList3.size(); i++) {
-            TLRPC.Dialog dialog2 = (TLRPC.Dialog) arrayList3.get(i);
-            if (dialog2 instanceof TLRPC.TL_dialog) {
-                long j2 = dialog2.id;
-                if (j2 != j && !bh3.B(j2)) {
-                    if (bh3.D(dialog2.id)) {
-                        if (dialog2.folder_id == 1) {
-                            arrayList2.add(dialog2);
-                        } else {
-                            arrayList.add(dialog2);
-                        }
-                        fl6Var.k(dialog2.id, dialog2);
-                    } else {
-                        TLRPC.Chat M0 = fg7.s1(jjaVar.a).M0(Long.valueOf(-dialog2.id));
-                        if (M0 != null && !ae2.r0(M0) && ((!M0.gigagroup || ae2.N(M0)) && (!ae2.T(M0) || M0.creator || (((tL_chatAdminRights = M0.admin_rights) != null && tL_chatAdminRights.post_messages) || M0.megagroup)))) {
-                            if (dialog2.folder_id == 1) {
-                                arrayList2.add(dialog2);
-                            } else {
-                                arrayList.add(dialog2);
-                            }
-                            fl6Var.k(dialog2.id, dialog2);
-                        }
+    @Override // android.view.View
+    public final void onDraw(Canvas canvas) {
+        switch (this.a) {
+            case 0:
+                zja zjaVar = this.b;
+                cja cjaVar = zjaVar.i1;
+                float f = zjaVar.m2;
+                if (f != 0.0f && f != cjaVar.getTop() + zjaVar.m2) {
+                    ValueAnimator valueAnimator = zjaVar.n2;
+                    if (valueAnimator != null) {
+                        valueAnimator.cancel();
                     }
+                    float top = zjaVar.m2 - (cjaVar.getTop() + zjaVar.l2);
+                    zjaVar.l2 = top;
+                    ValueAnimator ofFloat = ValueAnimator.ofFloat(top, 0.0f);
+                    zjaVar.n2 = ofFloat;
+                    ofFloat.addUpdateListener(new p89(this, (byte) 29));
+                    zjaVar.n2.setInterpolator(j63.f);
+                    zjaVar.n2.setDuration(200L);
+                    zjaVar.n2.start();
+                    zjaVar.m2 = 0.0f;
                 }
-            }
+                zjaVar.J1[1].setTranslationY((-(cjaVar.getMeasuredHeight() - ol.M(48.0f))) + zjaVar.l2 + zjaVar.k2 + ((1.0f - getAlpha()) * (cjaVar.getMeasuredHeight() - ol.M(48.0f))));
+                break;
+            default:
+                super.onDraw(canvas);
+                break;
         }
-        arrayList.addAll(arrayList2);
-        ov1 ov1Var = jjaVar.W1;
-        if (ov1Var != null) {
-            int i2 = ov1Var.a;
-            if (i2 == 1) {
-                ArrayList arrayList4 = new ArrayList(arrayList.subList(0, Math.min(4, arrayList.size())));
-                arrayList.clear();
-                arrayList.addAll(arrayList4);
-            } else if (i2 == 2) {
-                while (!arrayList.isEmpty() && arrayList.size() < 80) {
-                    arrayList.add((TLRPC.Dialog) m00.g(1, arrayList));
+    }
+
+    @Override // android.view.View
+    public final void onInitializeAccessibilityNodeInfo(AccessibilityNodeInfo accessibilityNodeInfo) {
+        switch (this.a) {
+            case 1:
+                super.onInitializeAccessibilityNodeInfo(accessibilityNodeInfo);
+                accessibilityNodeInfo.setText(pf6.G(this.b.L1.m(), "AccDescrShareInChats", new Object[0]));
+                accessibilityNodeInfo.setClassName(Button.class.getName());
+                accessibilityNodeInfo.setLongClickable(true);
+                accessibilityNodeInfo.setClickable(true);
+                break;
+            default:
+                super.onInitializeAccessibilityNodeInfo(accessibilityNodeInfo);
+                break;
+        }
+    }
+
+    @Override // android.view.View
+    public final void setAlpha(float f) {
+        switch (this.a) {
+            case 0:
+                super.setAlpha(f);
+                invalidate();
+                break;
+            default:
+                super.setAlpha(f);
+                break;
+        }
+    }
+
+    @Override // android.view.View
+    public final void setVisibility(int i) {
+        switch (this.a) {
+            case 0:
+                super.setVisibility(i);
+                if (i != 0) {
+                    this.b.J1[1].setTranslationY(0.0f);
+                    break;
                 }
-            }
+                break;
+            default:
+                super.setVisibility(i);
+                break;
         }
-        f();
-    }
-
-    @Override // cc9
-    public final int b() {
-        int size = this.d.size();
-        return size != 0 ? size + 1 : size;
-    }
-
-    @Override // cc9
-    public final int d(int i) {
-        return i == 0 ? 1 : 0;
-    }
-
-    /* JADX WARN: Removed duplicated region for block: B:15:? A[RETURN, SYNTHETIC] */
-    /* JADX WARN: Removed duplicated region for block: B:9:0x001f  */
-    @Override // cc9
-    /*
-        Code decompiled incorrectly, please refer to instructions dump.
-    */
-    public final void t(zc9 zc9Var, int i) {
-        TLRPC.Dialog dialog;
-        if (zc9Var.f != 0) {
-            return;
-        }
-        mja mjaVar = (mja) zc9Var.a;
-        int i2 = i - 1;
-        if (i2 >= 0) {
-            ArrayList arrayList = this.d;
-            if (i2 < arrayList.size()) {
-                dialog = (TLRPC.Dialog) arrayList.get(i2);
-                if (dialog == null) {
-                    jja jjaVar = this.f;
-                    mjaVar.d((TLRPC.TL_forumTopic) jjaVar.M1.get(dialog), fg7.s1(jjaVar.a).B2(dialog.id), false);
-                    long j = dialog.id;
-                    mjaVar.c(j, jjaVar.L1.h(j) >= 0, null);
-                    return;
-                }
-                return;
-            }
-        }
-        dialog = null;
-        if (dialog == null) {
-        }
-    }
-
-    @Override // cc9
-    public final zc9 x(ViewGroup viewGroup, int i) {
-        View view;
-        jja jjaVar = this.f;
-        Context context = this.c;
-        if (i != 0) {
-            view = new View(context);
-            view.setLayoutParams(new lc9(-1, gl.M((!jjaVar.Y1 || jjaVar.f2[1] == null) ? 56.0f : 109.0f)));
-        } else {
-            aja ajaVar = new aja(this, context, jjaVar.H0);
-            ajaVar.setLayoutParams(new lc9(-1, gl.M(100.0f)));
-            view = ajaVar;
-        }
-        return new eb9(view);
     }
 }

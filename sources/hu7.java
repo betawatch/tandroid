@@ -1,39 +1,126 @@
 // default package
 
-import android.graphics.Canvas;
-import android.view.View;
-import android.view.accessibility.AccessibilityNodeInfo;
-import android.widget.FrameLayout;
-import android.widget.TextView;
-import org.telegram.tgnet.TLObject;
-import org.telegram.ui.Components.RadioButton;
+import android.content.SharedPreferences;
+import android.os.Bundle;
+import java.util.ArrayList;
+import java.util.Iterator;
+import org.telegram.tgnet.ConnectionsManager;
+import org.telegram.tgnet.TLRPC;
+import org.telegram.ui.NotificationsCustomSettingsActivity;
 
-/* compiled from: r8-map-id-f62e236920763c998eb624a0ee24bec0d616b5d14d253ce5ce80e1d3a8d76c43 */
+/* compiled from: r8-map-id-a1fbd2bd6d1f506293aad2a8b3024b9d8b92e90e827b38a0958e3a1a37fff2c9 */
 /* loaded from: classes2.dex */
-public final class hu7 extends FrameLayout {
-    public TextView a;
-    public RadioButton b;
-    public qh2 c;
-    public boolean d;
-    public gu7 e;
+public final /* synthetic */ class hu7 implements ll3, md, i09 {
+    public final /* synthetic */ NotificationsCustomSettingsActivity a;
 
-    @Override // android.view.View
-    public final void onDraw(Canvas canvas) {
-        if (this.d) {
-            canvas.drawLine(gl.M(ue6.a0 ? 0.0f : 60.0f), getHeight() - 1, getMeasuredWidth() - gl.M(ue6.a0 ? 60.0f : 0.0f), getHeight() - 1, etb.j0);
+    public /* synthetic */ hu7(NotificationsCustomSettingsActivity notificationsCustomSettingsActivity) {
+        this.a = notificationsCustomSettingsActivity;
+    }
+
+    @Override // ll3
+    public final boolean F() {
+        return false;
+    }
+
+    @Override // i09
+    public final void e(tu7 tu7Var) {
+        NotificationsCustomSettingsActivity notificationsCustomSettingsActivity = this.a;
+        notificationsCustomSettingsActivity.x.add(0, tu7Var);
+        notificationsCustomSettingsActivity.q0(true);
+    }
+
+    @Override // md
+    public final void n(pd pdVar, int i) {
+        NotificationsCustomSettingsActivity notificationsCustomSettingsActivity = this.a;
+        SharedPreferences.Editor edit = notificationsCustomSettingsActivity.getNotificationsSettings().edit();
+        int size = notificationsCustomSettingsActivity.x.size();
+        for (int i2 = 0; i2 < size; i2++) {
+            tu7 tu7Var = (tu7) notificationsCustomSettingsActivity.x.get(i2);
+            if (notificationsCustomSettingsActivity.s == 3) {
+                edit.remove("stories_" + tu7Var.d);
+            } else {
+                edit.remove("notify2_" + tu7Var.d).remove("custom_" + tu7Var.d);
+            }
+            notificationsCustomSettingsActivity.getMessagesStorage().G1(tu7Var.d, 0L);
+            TLRPC.Dialog dialog = (TLRPC.Dialog) notificationsCustomSettingsActivity.getMessagesController().R.f(tu7Var.d);
+            if (dialog != null) {
+                dialog.notify_settings = new TLRPC.TL_peerNotifySettings();
+            }
+        }
+        edit.commit();
+        int size2 = notificationsCustomSettingsActivity.x.size();
+        int i3 = 0;
+        while (true) {
+            ArrayList arrayList = notificationsCustomSettingsActivity.x;
+            if (i3 >= size2) {
+                arrayList.clear();
+                notificationsCustomSettingsActivity.y.clear();
+                notificationsCustomSettingsActivity.q0(true);
+                notificationsCustomSettingsActivity.getNotificationCenter().k(es7.f0, new Object[0]);
+                return;
+            }
+            notificationsCustomSettingsActivity.getNotificationsController().c0(((tu7) arrayList.get(i3)).d, 0L, false);
+            i3++;
         }
     }
 
-    @Override // android.view.View
-    public final void onInitializeAccessibilityNodeInfo(AccessibilityNodeInfo accessibilityNodeInfo) {
-        super.onInitializeAccessibilityNodeInfo(accessibilityNodeInfo);
-        accessibilityNodeInfo.setClassName("android.widget.RadioButton");
-        accessibilityNodeInfo.setCheckable(true);
-        accessibilityNodeInfo.setChecked(this.b.f);
+    @Override // ll3
+    public final boolean r(rl3 rl3Var, ArrayList arrayList, CharSequence charSequence, boolean z, boolean z2, int i, int i2, r5c r5cVar) {
+        NotificationsCustomSettingsActivity notificationsCustomSettingsActivity = this.a;
+        notificationsCustomSettingsActivity.getClass();
+        int i3 = 0;
+        long j = ((oj7) arrayList.get(0)).a;
+        if (notificationsCustomSettingsActivity.s != 3) {
+            Bundle bundle = new Bundle();
+            bundle.putLong("dialog_id", j);
+            bundle.putBoolean("exception", true);
+            j09 j09Var = new j09(bundle, notificationsCustomSettingsActivity.getResourceProvider());
+            j09Var.s = new hu7(notificationsCustomSettingsActivity);
+            notificationsCustomSettingsActivity.presentFragment(j09Var, true);
+            return true;
+        }
+        ArrayList arrayList2 = notificationsCustomSettingsActivity.w;
+        if (arrayList2 != null) {
+            Iterator it = arrayList2.iterator();
+            while (it.hasNext()) {
+                if (((tu7) it.next()).d == j) {
+                    it.remove();
+                }
+            }
+        }
+        ArrayList arrayList3 = notificationsCustomSettingsActivity.x;
+        if (arrayList3 != null) {
+            Iterator it2 = arrayList3.iterator();
+            while (it2.hasNext()) {
+                if (((tu7) it2.next()).d == j) {
+                    it2.remove();
+                }
+            }
+        }
+        tu7 tu7Var = new tu7();
+        tu7Var.d = j;
+        tu7Var.e = true;
+        Boolean bool = notificationsCustomSettingsActivity.n;
+        if (bool != null && bool.booleanValue()) {
+            i3 = ConnectionsManager.DEFAULT_DATACENTER_ID;
+        }
+        tu7Var.c = i3;
+        ArrayList arrayList4 = notificationsCustomSettingsActivity.x;
+        if (arrayList4 == null) {
+            arrayList4 = new ArrayList();
+            notificationsCustomSettingsActivity.x = arrayList4;
+        }
+        arrayList4.add(tu7Var);
+        notificationsCustomSettingsActivity.q0(true);
+        return true;
     }
 
-    @Override // android.widget.FrameLayout, android.view.View
-    public final void onMeasure(int i, int i2) {
-        super.onMeasure(View.MeasureSpec.makeMeasureSpec(View.MeasureSpec.getSize(i), TLObject.FLAG_30), View.MeasureSpec.makeMeasureSpec(gl.M(50.0f), TLObject.FLAG_30));
+    @Override // ll3
+    public final boolean t(rl3 rl3Var) {
+        return false;
+    }
+
+    @Override // i09
+    public final void f() {
     }
 }

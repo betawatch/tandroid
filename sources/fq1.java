@@ -1,26 +1,97 @@
 // default package
 
-/* compiled from: r8-map-id-f62e236920763c998eb624a0ee24bec0d616b5d14d253ce5ce80e1d3a8d76c43 */
-/* loaded from: classes2.dex */
-public final class fq1 implements wn8 {
-    public boolean a = true;
-    public final /* synthetic */ a99 b;
+import android.animation.Animator;
+import android.animation.AnimatorListenerAdapter;
+import org.telegram.ui.Components.NumberTextView;
 
-    public fq1(a99 a99Var) {
-        this.b = a99Var;
+/* compiled from: r8-map-id-a1fbd2bd6d1f506293aad2a8b3024b9d8b92e90e827b38a0958e3a1a37fff2c9 */
+/* loaded from: classes2.dex */
+public final class fq1 extends AnimatorListenerAdapter {
+    public final /* synthetic */ aw1 a;
+    public final /* synthetic */ boolean b;
+    public final /* synthetic */ ura c;
+    public final /* synthetic */ boolean d;
+    public final /* synthetic */ pv1 e;
+    public final /* synthetic */ boolean f;
+    public final /* synthetic */ bw1 h;
+
+    public fq1(bw1 bw1Var, aw1 aw1Var, boolean z, ura uraVar, boolean z2, pv1 pv1Var, boolean z3) {
+        this.h = bw1Var;
+        this.a = aw1Var;
+        this.b = z;
+        this.c = uraVar;
+        this.d = z2;
+        this.e = pv1Var;
+        this.f = z3;
     }
 
-    @Override // wn8
-    public final void a(float f, float f2) {
-        a99 a99Var = this.b;
-        if (f == 0.0f && !this.a) {
-            a99Var.p(false);
-            this.a = true;
-        } else if (f == 1.0f && this.a) {
-            a99Var.setAlpha(1.0f - f2);
-            if (f2 == 1.0f) {
-                this.a = false;
-            }
+    @Override // android.animation.AnimatorListenerAdapter, android.animation.Animator.AnimatorListener
+    public final void onAnimationEnd(Animator animator) {
+        bw1 bw1Var = this.h;
+        aw1[] aw1VarArr = bw1Var.R2;
+        ura[] uraVarArr = bw1Var.S2;
+        af0[] af0VarArr = bw1Var.Q2;
+        Object tag = bw1Var.U2.getTag();
+        NumberTextView numberTextView = bw1Var.U2;
+        if (tag != null) {
+            numberTextView.setVisibility(4);
+            int b7 = bw1Var.b7();
+            bw1Var.U2.a(Math.min(b7 - 1, Math.max(1, b7 - bw1Var.a5[0])), false);
+        } else {
+            numberTextView.setAlpha(1.0f);
         }
+        bw1Var.U2.setTranslationY(0.0f);
+        uraVarArr[0].setTranslationX(0.0f);
+        uraVarArr[1].setTranslationX(0.0f);
+        bw1Var.U2.setTranslationX(bw1Var.V2 + 0.0f);
+        aw1 aw1Var = this.a;
+        aw1Var.setTranslationY(0.0f);
+        ura uraVar = this.c;
+        if (!this.b) {
+            aw1Var.setTranslationY(0.0f);
+            uraVar.setTranslationY(0.0f);
+        }
+        boolean z = this.d;
+        pv1 pv1Var = this.e;
+        if (!z) {
+            pv1Var.setTranslationY(0.0f);
+        }
+        aw1VarArr[0].setTranslationX(0.0f);
+        aw1VarArr[1].setTranslationX(0.0f);
+        af0VarArr[1].setAlpha(1.0f);
+        af0VarArr[1].setScaleX(1.0f);
+        af0VarArr[1].setScaleY(1.0f);
+        af0VarArr[0].setAlpha(1.0f);
+        af0VarArr[0].setScaleX(1.0f);
+        af0VarArr[0].setScaleY(1.0f);
+        ura uraVar2 = uraVarArr[0];
+        uraVarArr[1] = uraVar2;
+        uraVarArr[0] = uraVar;
+        uraVar2.setVisibility(4);
+        pv1[] pv1VarArr = bw1Var.T2;
+        pv1 pv1Var2 = pv1VarArr[0];
+        pv1VarArr[1] = pv1Var2;
+        pv1VarArr[0] = pv1Var;
+        pv1Var2.setVisibility(4);
+        aw1 aw1Var2 = aw1VarArr[0];
+        if (aw1Var != aw1Var2) {
+            aw1VarArr[1] = aw1Var2;
+            aw1VarArr[0] = aw1Var;
+            aw1Var2.setVisibility(4);
+        }
+        if (this.f) {
+            af0VarArr[1].setImageBitmap(null);
+            af0VarArr[1].setVisibility(4);
+        }
+        af0 af0Var = af0VarArr[1];
+        af0 af0Var2 = af0VarArr[0];
+        af0VarArr[1] = af0Var2;
+        af0VarArr[0] = af0Var;
+        af0Var2.setAlpha(1.0f);
+        af0VarArr[1].setScaleX(1.0f);
+        af0VarArr[1].setScaleY(1.0f);
+        af0VarArr[1].setVisibility(4);
+        bw1Var.W2[0] = null;
+        bw1Var.P2 = false;
     }
 }

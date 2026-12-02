@@ -1,44 +1,28 @@
 // default package
 
-import android.graphics.Bitmap;
-import org.telegram.messenger.Utilities;
+import android.window.BackEvent;
 
-/* compiled from: r8-map-id-f62e236920763c998eb624a0ee24bec0d616b5d14d253ce5ce80e1d3a8d76c43 */
-/* loaded from: classes2.dex */
-public final /* synthetic */ class ee0 implements he0 {
-    public final /* synthetic */ ie0 a;
-    public final /* synthetic */ kyd[] b;
-    public final /* synthetic */ Runnable[] c;
-    public final /* synthetic */ lu5[] d;
+/* compiled from: r8-map-id-a1fbd2bd6d1f506293aad2a8b3024b9d8b92e90e827b38a0958e3a1a37fff2c9 */
+/* loaded from: classes.dex */
+public final class ee0 {
+    public final float a;
+    public final float b;
+    public final float c;
+    public final int d;
 
-    public /* synthetic */ ee0(ie0 ie0Var, kyd[] kydVarArr, Runnable[] runnableArr, lu5[] lu5VarArr) {
-        this.a = ie0Var;
-        this.b = kydVarArr;
-        this.c = runnableArr;
-        this.d = lu5VarArr;
+    public ee0(BackEvent backEvent) {
+        lo loVar = lo.a;
+        float d = loVar.d(backEvent);
+        float e = loVar.e(backEvent);
+        float b = loVar.b(backEvent);
+        int c = loVar.c(backEvent);
+        this.a = d;
+        this.b = e;
+        this.c = b;
+        this.d = c;
     }
 
-    @Override // he0
-    public final void dispose() {
-        ie0 ie0Var = this.a;
-        kyd[] kydVarArr = this.b;
-        Runnable[] runnableArr = this.c;
-        lu5[] lu5VarArr = this.d;
-        kydVarArr[0] = null;
-        if (ie0Var.e.contains(runnableArr)) {
-            zp3 zp3Var = Utilities.e;
-            zp3Var.getClass();
-            for (Runnable runnable : runnableArr) {
-                zp3Var.a(runnable);
-            }
-            ie0Var.e.remove(runnableArr);
-        }
-        for (lu5 lu5Var : lu5VarArr) {
-            Bitmap bitmap = (Bitmap) ie0Var.b.remove(lu5Var);
-            ie0Var.c.remove(lu5Var);
-            if (bitmap != null) {
-                bitmap.recycle();
-            }
-        }
+    public final String toString() {
+        return "BackEventCompat{touchX=" + this.a + ", touchY=" + this.b + ", progress=" + this.c + ", swipeEdge=" + this.d + '}';
     }
 }

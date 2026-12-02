@@ -1,82 +1,57 @@
 // default package
 
-import android.util.Log;
-import java.io.File;
-import java.io.IOException;
-import java.nio.charset.Charset;
+import android.text.TextUtils;
 
-/* compiled from: r8-map-id-f62e236920763c998eb624a0ee24bec0d616b5d14d253ce5ce80e1d3a8d76c43 */
-/* loaded from: classes.dex */
-public final class i59 implements ae4 {
-    public static final Charset c = Charset.forName("UTF-8");
-    public final File a;
-    public h59 b;
+/* compiled from: r8-map-id-a1fbd2bd6d1f506293aad2a8b3024b9d8b92e90e827b38a0958e3a1a37fff2c9 */
+/* loaded from: classes2.dex */
+public final /* synthetic */ class i59 implements qic {
+    public final /* synthetic */ byte a;
+    public final /* synthetic */ q59 b;
+    public final /* synthetic */ String c;
 
-    public i59(File file) {
-        this.a = file;
+    public /* synthetic */ i59(q59 q59Var, String str, byte b) {
+        this.a = b;
+        this.b = q59Var;
+        this.c = str;
     }
 
-    @Override // ae4
-    public final void a() {
-        lo2.b(this.b, "There was a problem closing the Crashlytics log file.");
-        this.b = null;
-    }
-
-    /* JADX WARN: Removed duplicated region for block: B:18:0x0070  */
-    /* JADX WARN: Removed duplicated region for block: B:20:0x007d  */
-    /* JADX WARN: Removed duplicated region for block: B:23:0x0085 A[RETURN] */
-    /* JADX WARN: Removed duplicated region for block: B:24:0x0072  */
-    @Override // ae4
-    /*
-        Code decompiled incorrectly, please refer to instructions dump.
-    */
-    public final String b() {
-        nf0 nf0Var;
-        byte[] bArr;
-        File file = this.a;
-        if (file.exists()) {
-            if (this.b == null) {
-                try {
-                    this.b = new h59(file);
-                } catch (IOException e) {
-                    Log.e("FirebaseCrashlytics", "Could not open log file: " + file, e);
+    @Override // qic
+    public final void a(Object obj) {
+        byte b = this.a;
+        String str = this.c;
+        q59 q59Var = this.b;
+        a49 a49Var = (a49) obj;
+        switch (b) {
+            case 0:
+                if (TextUtils.equals(q59Var.d, str)) {
+                    boolean z = q59Var.u0 == null;
+                    q59Var.u0 = a49Var;
+                    if (!q59Var.w0) {
+                        if (!z) {
+                            q59Var.i1(a49Var);
+                            break;
+                        } else {
+                            q59Var.t0.a(a49Var);
+                            q59Var.invalidate();
+                            break;
+                        }
+                    }
                 }
-            }
-            h59 h59Var = this.b;
-            if (h59Var != null) {
-                int[] iArr = {0};
-                int i = 16;
-                if (h59Var.c != 0) {
-                    e59 e59Var = h59Var.e;
-                    int i2 = e59Var.b;
-                    int i3 = h59Var.d.b;
-                    int i4 = e59Var.c;
-                    i = i2 >= i3 ? 16 + (i2 - i3) + 4 + i4 : (((i2 + 4) + i4) + h59Var.b) - i3;
+                break;
+            default:
+                if (TextUtils.equals(q59Var.e, str)) {
+                    q59Var.v0 = a49Var;
+                    if (q59Var.w0 && q59Var.x0 && q59Var.B0) {
+                        q59Var.B0 = false;
+                        q59Var.A0 = System.currentTimeMillis() + 60000;
+                        q59Var.C2 = -1;
+                    }
+                    if (q59Var.w0) {
+                        q59Var.i1(a49Var);
+                        break;
+                    }
                 }
-                byte[] bArr2 = new byte[i];
-                try {
-                    h59Var.a(new jl4(bArr2, iArr, (byte) 20));
-                } catch (IOException e2) {
-                    Log.e("FirebaseCrashlytics", "A problem occurred while reading the Crashlytics log file.", e2);
-                }
-                nf0Var = new nf0(iArr[0], bArr2);
-                if (nf0Var != null) {
-                    bArr = null;
-                } else {
-                    int i5 = nf0Var.b;
-                    bArr = new byte[i5];
-                    System.arraycopy(nf0Var.a, 0, bArr, 0, i5);
-                }
-                if (bArr == null) {
-                    return new String(bArr, c);
-                }
-                return null;
-            }
-        }
-        nf0Var = null;
-        if (nf0Var != null) {
-        }
-        if (bArr == null) {
+                break;
         }
     }
 }

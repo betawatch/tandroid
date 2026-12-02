@@ -1,87 +1,64 @@
 // default package
 
-import android.os.SystemClock;
+import android.app.Activity;
+import android.content.Context;
 import android.text.TextUtils;
-import android.util.Log;
-import java.io.File;
-import org.json.JSONException;
-import org.json.JSONObject;
+import android.view.KeyEvent;
+import android.widget.TextView;
 
-/* compiled from: r8-map-id-f62e236920763c998eb624a0ee24bec0d616b5d14d253ce5ce80e1d3a8d76c43 */
-/* loaded from: classes.dex */
-public final class w20 implements yof {
-    public long a;
-    public Object b;
-    public Object c;
+/* compiled from: r8-map-id-a1fbd2bd6d1f506293aad2a8b3024b9d8b92e90e827b38a0958e3a1a37fff2c9 */
+/* loaded from: classes2.dex */
+public final class w20 extends z20 {
+    public final /* synthetic */ byte E;
+    public final /* synthetic */ Context F;
+    public final /* synthetic */ KeyEvent.Callback G;
 
-    public w20(File file, long j, byte[] bArr) {
-        this.b = file;
-        this.a = j;
-        this.c = bArr == null ? null : (byte[]) bArr.clone();
+    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
+    public /* synthetic */ w20(KeyEvent.Callback callback, Context context, Context context2, byte b) {
+        super(context);
+        this.E = b;
+        this.G = callback;
+        this.F = context2;
     }
 
-    public static String b(long j, String str, String str2) {
-        try {
-            JSONObject jSONObject = new JSONObject();
-            jSONObject.put("token", str);
-            jSONObject.put("appVersion", str2);
-            jSONObject.put("timestamp", j);
-            return jSONObject.toString();
-        } catch (JSONException e) {
-            Log.w("FirebaseMessaging", "Failed to encode token: " + e);
-            return null;
+    @Override // z20
+    public final TextView a() {
+        byte b = this.E;
+        KeyEvent.Callback callback = this.G;
+        Context context = this.F;
+        switch (b) {
+            case 0:
+                gp6 gp6Var = new gp6((Activity) context);
+                vub.X(gp6Var, xtb.Fj, ((f30) callback).H0);
+                gp6Var.setTextSize(1, 17.0f);
+                gp6Var.setTypeface(ol.o());
+                gp6Var.setEllipsize(TextUtils.TruncateAt.END);
+                gp6Var.setSingleLine(true);
+                return gp6Var;
+            case 1:
+                gp6 gp6Var2 = new gp6((Activity) context);
+                f30 f30Var = (f30) callback;
+                vub.X(gp6Var2, xtb.Jj, f30Var.H0);
+                gp6Var2.setTextSize(1, 13.0f);
+                gp6Var2.setEllipsize(TextUtils.TruncateAt.END);
+                gp6Var2.setSingleLine(true);
+                gp6Var2.setPadding(ol.M(6.0f), 0, ol.M(6.0f), ol.M(1.0f));
+                int i = xtb.i6;
+                eg0 Y = xtb.Y(xtb.v0(i, f30Var.H0), ol.M(4.0f), ol.M(4.0f));
+                rub M = vub.M(i);
+                stb stbVar = f30Var.H0;
+                gp6Var2.setBackground(Y);
+                vub.j(gp6Var2, Y, null, M, stbVar);
+                gp6Var2.setOnClickListener(new t(this, gp6Var2, (byte) 21));
+                return gp6Var2;
+            default:
+                gp6 gp6Var3 = new gp6(context);
+                vub.X(gp6Var3, xtb.Jj, ((f4a) callback).O);
+                gp6Var3.setTextSize(1, 12.0f);
+                gp6Var3.setEllipsize(TextUtils.TruncateAt.END);
+                gp6Var3.setSingleLine(true);
+                gp6Var3.setPadding(ol.M(0.0f), 0, ol.M(0.0f), ol.M(0.0f));
+                return gp6Var3;
         }
-    }
-
-    public static w20 c(String str) {
-        Object obj = null;
-        if (TextUtils.isEmpty(str)) {
-            return null;
-        }
-        if (!str.startsWith("{")) {
-            return new w20(0L, str, obj);
-        }
-        try {
-            JSONObject jSONObject = new JSONObject(str);
-            return new w20(jSONObject.getLong("timestamp"), jSONObject.getString("token"), jSONObject.getString("appVersion"));
-        } catch (JSONException e) {
-            Log.w("FirebaseMessaging", "Failed to parse token: " + e);
-            return null;
-        }
-    }
-
-    public final x20 a() {
-        Object obj;
-        if (!((exb) this.b).p() && (obj = this.c) != null) {
-            y1f.f(((exb) this.b).b(obj) != -1);
-        }
-        return new x20(this);
-    }
-
-    @Override // yof
-    public final px zza() {
-        fxe fxeVar = (fxe) this.b;
-        vff vffVar = (vff) this.c;
-        long j = this.a;
-        df4 df4Var = new df4();
-        df4Var.c = eff.b;
-        nxd nxdVar = new nxd((byte) 11);
-        nxdVar.d = fxeVar.e.a();
-        nxdVar.b = vffVar;
-        nxdVar.c = Long.valueOf((SystemClock.elapsedRealtime() - j) & Long.MAX_VALUE);
-        df4Var.e = new ulf(nxdVar);
-        return new px(df4Var, 0);
-    }
-
-    public w20() {
-        this.a = 0L;
-        this.b = exb.a;
-        this.c = null;
-    }
-
-    public /* synthetic */ w20(long j, Object obj, Object obj2) {
-        this.b = obj;
-        this.c = obj2;
-        this.a = j;
     }
 }

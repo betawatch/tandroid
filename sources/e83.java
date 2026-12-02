@@ -1,114 +1,66 @@
 // default package
 
-import android.content.SharedPreferences;
-import java.util.ArrayList;
-import java.util.Iterator;
-import java.util.List;
+import java.io.IOException;
 
-/* compiled from: r8-map-id-f62e236920763c998eb624a0ee24bec0d616b5d14d253ce5ce80e1d3a8d76c43 */
+/* compiled from: r8-map-id-a1fbd2bd6d1f506293aad2a8b3024b9d8b92e90e827b38a0958e3a1a37fff2c9 */
 /* loaded from: classes.dex */
-public final class e83 extends blb implements gu4 {
-    public Iterator a;
-    public ooa b;
-    public Object c;
-    public byte d;
-    public /* synthetic */ Object e;
-    public final /* synthetic */ List f;
-    public final /* synthetic */ ArrayList h;
+public final class e83 implements le6 {
+    public final /* synthetic */ h83 a;
 
-    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
-    public e83(List list, ArrayList arrayList, dy2 dy2Var) {
-        super(2, dy2Var);
-        this.f = list;
-        this.h = arrayList;
+    public /* synthetic */ e83(h83 h83Var) {
+        this.a = h83Var;
     }
 
-    @Override // ag0
-    public final dy2 create(Object obj, dy2 dy2Var) {
-        e83 e83Var = new e83(this.f, this.h, dy2Var);
-        e83Var.e = obj;
-        return e83Var;
-    }
-
-    @Override // gu4
-    public final Object invoke(Object obj, Object obj2) {
-        return ((e83) create(obj, (dy2) obj2)).invokeSuspend(lec.a);
-    }
-
-    /* JADX WARN: Removed duplicated region for block: B:13:0x0066  */
-    /* JADX WARN: Removed duplicated region for block: B:16:0x0093  */
-    /* JADX WARN: Removed duplicated region for block: B:20:0x0095 A[RETURN] */
-    /* JADX WARN: Removed duplicated region for block: B:8:0x0043  */
-    @Override // ag0
-    /*
-        Code decompiled incorrectly, please refer to instructions dump.
-    */
-    public final Object invokeSuspend(Object obj) {
-        Iterator it;
-        List list;
-        ooa ooaVar;
-        Iterator it2;
-        Object obj2;
-        byte b = this.d;
-        zy2 zy2Var = zy2.a;
-        if (b == 0) {
-            m3f.b(obj);
-            obj = this.e;
-            it = this.f.iterator();
-            list = this.h;
-        } else if (b == 1) {
-            obj2 = this.c;
-            ooa ooaVar2 = this.b;
-            it2 = this.a;
-            List list2 = (List) this.e;
-            m3f.b(obj);
-            ooaVar = ooaVar2;
-            list = list2;
-            if (!((Boolean) obj).booleanValue()) {
-                list.add(new d83(ooaVar, null, (byte) 0));
-                this.e = list;
-                this.a = it2;
-                this.b = null;
-                this.c = null;
-                this.d = (byte) 2;
-                obj = ooaVar.b.a(new soa((SharedPreferences) ooaVar.e.getValue(), ooaVar.f), obj2, this);
-                if (obj != zy2Var) {
-                    it = it2;
-                }
-                return zy2Var;
-            }
-            obj = obj2;
-            it = it2;
-        } else {
-            if (b != 2) {
-                rmb.g("call to 'resume' before 'invoke' with coroutine");
-                return null;
-            }
-            it = this.a;
-            list = (List) this.e;
-            m3f.b(obj);
+    public final void a() {
+        long j;
+        h83 h83Var = this.a;
+        synchronized (qod.b) {
+            j = qod.c ? qod.d : -9223372036854775807L;
         }
-        if (!it.hasNext()) {
-            ooa ooaVar3 = (ooa) it.next();
-            this.e = list;
-            this.a = it;
-            this.b = ooaVar3;
-            this.c = obj;
-            this.d = (byte) 1;
-            Object a = ooaVar3.a(obj, this);
-            if (a != zy2Var) {
-                Iterator it3 = it;
-                obj2 = obj;
-                obj = a;
-                ooaVar = ooaVar3;
-                it2 = it3;
-                if (!((Boolean) obj).booleanValue()) {
-                }
-                if (!it.hasNext()) {
-                    return obj;
-                }
-            }
-            return zy2Var;
-        }
+        h83Var.N = j;
+        h83Var.z(true);
+    }
+
+    @Override // le6
+    public final me6 c2(oe6 oe6Var, long j, long j2, IOException iOException, int i) {
+        i38 i38Var = (i38) oe6Var;
+        h83 h83Var = this.a;
+        wp wpVar = h83Var.r;
+        ie6 ie6Var = new ie6(i38Var.a, i38Var.b, j);
+        u7b u7bVar = i38Var.d;
+        ie6Var.d = u7bVar.c;
+        ie6Var.e = u7bVar.d;
+        ie6Var.f = j2;
+        ie6Var.g = u7bVar.b;
+        wpVar.s(new je6(ie6Var), i38Var.c, iOException, true);
+        h83Var.n.getClass();
+        h83Var.y(iOException);
+        return o17.y;
+    }
+
+    @Override // le6
+    public final void f0(oe6 oe6Var, long j, long j2) {
+        i38 i38Var = (i38) oe6Var;
+        h83 h83Var = this.a;
+        ie6 ie6Var = new ie6(i38Var.a, i38Var.b, j);
+        u7b u7bVar = i38Var.d;
+        ie6Var.d = u7bVar.c;
+        ie6Var.e = u7bVar.d;
+        ie6Var.f = j2;
+        ie6Var.g = u7bVar.b;
+        je6 je6Var = new je6(ie6Var);
+        h83Var.n.getClass();
+        h83Var.r.p(je6Var, i38Var.c);
+        h83Var.N = ((Long) i38Var.f).longValue() - j;
+        h83Var.z(true);
+    }
+
+    @Override // le6
+    public final void w(oe6 oe6Var, long j, long j2, boolean z) {
+        this.a.x((i38) oe6Var, j, j2);
+    }
+
+    @Override // le6
+    public final void R0(oe6 oe6Var, long j, long j2, int i) {
     }
 }

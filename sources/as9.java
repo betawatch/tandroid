@@ -1,41 +1,46 @@
 // default package
 
-import android.os.Handler;
-import j$.util.Objects;
+import android.animation.Animator;
+import android.animation.AnimatorListenerAdapter;
 
-/* compiled from: r8-map-id-f62e236920763c998eb624a0ee24bec0d616b5d14d253ce5ce80e1d3a8d76c43 */
-/* loaded from: classes3.dex */
-public final /* synthetic */ class as9 implements Runnable {
+/* compiled from: r8-map-id-a1fbd2bd6d1f506293aad2a8b3024b9d8b92e90e827b38a0958e3a1a37fff2c9 */
+/* loaded from: classes2.dex */
+public final class as9 extends AnimatorListenerAdapter {
     public final /* synthetic */ byte a;
-    public final /* synthetic */ ks9 b;
-    public final /* synthetic */ wt9 c;
-    public final /* synthetic */ long d;
+    public final /* synthetic */ bs9 b;
 
-    public /* synthetic */ as9(ks9 ks9Var, wt9 wt9Var, long j, byte b) {
+    public /* synthetic */ as9(bs9 bs9Var, byte b) {
         this.a = b;
-        this.b = ks9Var;
-        this.c = wt9Var;
-        this.d = j;
+        this.b = bs9Var;
     }
 
-    @Override // java.lang.Runnable
-    public final void run() {
-        switch (this.a) {
+    @Override // android.animation.AnimatorListenerAdapter, android.animation.Animator.AnimatorListener
+    public final void onAnimationEnd(Animator animator) {
+        byte b = this.a;
+        bs9 bs9Var = this.b;
+        switch (b) {
             case 0:
-                ks9 ks9Var = this.b;
-                ks9Var.c.post(new as9(ks9Var, this.c, this.d, (byte) 1));
+                if (bs9Var.h != null) {
+                    bs9Var.h = null;
+                    bs9Var.e = 0.0f;
+                    bs9Var.g();
+                    bs9Var.n.e();
+                    qk3 qk3Var = bs9Var.a;
+                    if (qk3Var != null) {
+                        qk3Var.onPause();
+                        bs9Var.a.onFragmentDestroy();
+                        bs9Var.removeAllViews();
+                        bs9Var.a = null;
+                        es7.e().k(es7.u4, new Object[0]);
+                    }
+                    bs9Var.d(false);
+                    break;
+                }
                 break;
             default:
-                ks9 ks9Var2 = this.b;
-                wt9 wt9Var = this.c;
-                long j = this.d;
-                if (ks9Var2.U && ks9Var2.F == wt9Var) {
-                    ks9Var2.j.b("camera switch first preview frame: path=DUAL_ACTIVE, totalElapsedMs=" + ks9.x(j));
-                    du9 du9Var = (du9) ks9Var2.k.b;
-                    Handler handler = du9Var.i;
-                    th4 th4Var = du9Var.d;
-                    Objects.requireNonNull(th4Var);
-                    handler.post(new v89(th4Var, (byte) 22));
+                if (bs9Var.h != null) {
+                    bs9Var.h = null;
+                    bs9Var.d(true);
                     break;
                 }
                 break;

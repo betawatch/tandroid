@@ -3,33 +3,69 @@
 import android.content.Context;
 import android.graphics.Canvas;
 import android.graphics.Path;
-import android.graphics.RectF;
-import android.view.ViewGroup;
+import org.telegram.tgnet.TLObject;
 
-/* compiled from: r8-map-id-f62e236920763c998eb624a0ee24bec0d616b5d14d253ce5ce80e1d3a8d76c43 */
-/* loaded from: classes3.dex */
-public final class w08 extends oz7 {
-    private Path o3;
-    public final /* synthetic */ zfb p3;
+/* compiled from: r8-map-id-a1fbd2bd6d1f506293aad2a8b3024b9d8b92e90e827b38a0958e3a1a37fff2c9 */
+/* loaded from: classes2.dex */
+public final class w08 extends mc9 implements as7 {
+    private Path f3;
+    public lv2 g3;
 
-    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
-    public w08(zfb zfbVar, Context context) {
-        super(context);
-        this.p3 = zfbVar;
-        this.o3 = new Path();
+    public w08(Context context) {
+        super(context, null);
+        this.f3 = new Path();
+        setWillNotDraw(false);
+        setLayoutManager(new v86());
+        setAdapter(new v08());
+        setPadding(0, ol.M(8.0f), 0, ol.M(8.0f));
+        setClipToPadding(false);
+    }
+
+    @Override // mc9
+    public final Integer a1(int i) {
+        return 285212671;
+    }
+
+    @Override // as7
+    public final void didReceivedNotification(int i, int i2, Object... objArr) {
+        if (i == es7.F5) {
+            getAdapter().f();
+        }
     }
 
     @Override // androidx.recyclerview.widget.RecyclerView, android.view.View
     public final void draw(Canvas canvas) {
-        ViewGroup barView;
-        barView = this.p3.getBarView();
-        RectF rectF = gl.P;
-        rectF.set(gl.V1(r0.t1, barView.getLeft() - getLeft(), 0), gl.V1(r0.t1, barView.getTop() - getTop(), 0), gl.V1(r0.t1, barView.getRight() - getLeft(), getWidth()), gl.V1(r0.t1, barView.getBottom() - getTop(), getHeight()));
-        this.o3.rewind();
-        this.o3.addRoundRect(rectF, gl.M(32.0f), gl.M(32.0f), Path.Direction.CW);
-        canvas.save();
-        canvas.clipPath(this.o3);
+        lv2 lv2Var = this.g3;
+        if (lv2Var != null) {
+            lv2Var.accept(this.f3);
+            canvas.save();
+            canvas.clipPath(this.f3);
+        }
         super.draw(canvas);
-        canvas.restore();
+        if (this.g3 != null) {
+            canvas.restore();
+        }
+    }
+
+    @Override // mc9, androidx.recyclerview.widget.RecyclerView, android.view.ViewGroup, android.view.View
+    public final void onAttachedToWindow() {
+        super.onAttachedToWindow();
+        es7.e().b(this, es7.F5);
+    }
+
+    @Override // mc9, androidx.recyclerview.widget.RecyclerView, android.view.ViewGroup, android.view.View
+    public final void onDetachedFromWindow() {
+        super.onDetachedFromWindow();
+        es7.e().n(this, es7.F5);
+    }
+
+    @Override // mc9, androidx.recyclerview.widget.RecyclerView, android.view.View
+    public final void onMeasure(int i, int i2) {
+        super.onMeasure(i, op8.E(16.0f, ol.M(48.0f) * Math.min(u08.a().size(), 6), TLObject.FLAG_30));
+    }
+
+    public void setMaskProvider(lv2 lv2Var) {
+        this.g3 = lv2Var;
+        invalidate();
     }
 }

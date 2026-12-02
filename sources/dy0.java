@@ -1,31 +1,83 @@
 // default package
 
-import android.graphics.Canvas;
-import android.graphics.RectF;
-import android.widget.FrameLayout;
+import android.animation.Animator;
+import android.animation.AnimatorListenerAdapter;
+import android.animation.AnimatorSet;
+import android.view.WindowManager;
 
-/* compiled from: r8-map-id-f62e236920763c998eb624a0ee24bec0d616b5d14d253ce5ce80e1d3a8d76c43 */
+/* compiled from: r8-map-id-a1fbd2bd6d1f506293aad2a8b3024b9d8b92e90e827b38a0958e3a1a37fff2c9 */
 /* loaded from: classes2.dex */
-public final class dy0 extends FrameLayout implements qy0 {
-    public final qy0 a;
+public final class dy0 extends AnimatorListenerAdapter {
+    public final /* synthetic */ byte a;
+    public final /* synthetic */ ky0 b;
 
-    public dy0(qy0 qy0Var) {
-        super(qy0Var.getContext());
-        this.a = qy0Var;
+    public /* synthetic */ dy0(ky0 ky0Var, byte b) {
+        this.a = b;
+        this.b = ky0Var;
     }
 
-    @Override // qy0
-    public RectF getRect() {
-        return this.a.getRect();
+    @Override // android.animation.AnimatorListenerAdapter, android.animation.Animator.AnimatorListener
+    public final void onAnimationCancel(Animator animator) {
+        byte b = this.a;
+        ky0 ky0Var = this.b;
+        switch (b) {
+            case 0:
+                AnimatorSet animatorSet = ky0Var.y0;
+                if (animatorSet != null && animatorSet.equals(animator)) {
+                    ky0Var.y0 = null;
+                    ky0Var.z0 = (byte) 0;
+                    break;
+                }
+                break;
+            default:
+                AnimatorSet animatorSet2 = ky0Var.y0;
+                if (animatorSet2 != null && animatorSet2.equals(animator)) {
+                    ky0Var.y0 = null;
+                    ky0Var.z0 = (byte) 0;
+                    break;
+                }
+                break;
+        }
     }
 
-    @Override // qy0
-    public void setDrawingFromOverlay(boolean z) {
-        this.a.setDrawingFromOverlay(z);
-    }
-
-    @Override // qy0
-    public final float y(Canvas canvas, RectF rectF, float f, RectF rectF2, float f2) {
-        return this.a.y(canvas, rectF, f, rectF2, f2);
+    @Override // android.animation.AnimatorListenerAdapter, android.animation.Animator.AnimatorListener
+    public final void onAnimationEnd(Animator animator) {
+        byte b = this.a;
+        ky0 ky0Var = this.b;
+        switch (b) {
+            case 0:
+                AnimatorSet animatorSet = ky0Var.y0;
+                if (animatorSet != null && animatorSet.equals(animator)) {
+                    ky0Var.y0 = null;
+                    ky0Var.z0 = (byte) 0;
+                    ky0Var.i0();
+                    fy0 fy0Var = ky0Var.x0;
+                    if (fy0Var != null) {
+                        fy0Var.a();
+                    }
+                    if (ky0Var.J) {
+                        ky0Var.c.setLayerType(0, null);
+                    }
+                    if (ky0Var.V) {
+                        WindowManager.LayoutParams attributes = ky0Var.getWindow().getAttributes();
+                        attributes.flags &= -1025;
+                        ky0Var.getWindow().setAttributes(attributes);
+                    }
+                }
+                if (ky0Var.J0) {
+                    es7.e().k(100, 512);
+                }
+                ky0Var.K0.e();
+                break;
+            default:
+                AnimatorSet animatorSet2 = ky0Var.y0;
+                if (animatorSet2 != null && animatorSet2.equals(animator)) {
+                    ky0Var.y0 = null;
+                    ky0Var.z0 = (byte) 0;
+                    ol.d3(new ss0(this, (byte) 7));
+                }
+                es7.e().k(100, 512);
+                break;
+        }
     }
 }

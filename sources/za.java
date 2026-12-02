@@ -1,70 +1,45 @@
 // default package
 
-import android.graphics.Canvas;
-import android.graphics.ColorFilter;
-import android.graphics.drawable.Drawable;
+import android.content.Context;
+import android.view.ViewGroup;
 
-/* compiled from: r8-map-id-f62e236920763c998eb624a0ee24bec0d616b5d14d253ce5ce80e1d3a8d76c43 */
+/* compiled from: r8-map-id-a1fbd2bd6d1f506293aad2a8b3024b9d8b92e90e827b38a0958e3a1a37fff2c9 */
 /* loaded from: classes2.dex */
-public final class za extends Drawable {
-    public final /* synthetic */ byte a;
-    public final upb b;
-    public final /* synthetic */ bb c;
+public final class za extends di2 {
+    public final /* synthetic */ byte d;
+    public final /* synthetic */ ViewGroup e;
 
-    public za(bb bbVar, String str, byte b) {
-        this.a = b;
-        switch (b) {
-            case 1:
-                this.c = bbVar;
-                this.b = new upb(str, 14.0f, gl.o());
-                break;
-            default:
-                this.c = bbVar;
-                this.b = new upb(str, 14.0f, gl.o());
-                break;
-        }
+    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
+    public za(ow4 ow4Var, Context context, w73 w73Var) {
+        super(24, w73Var, context);
+        this.d = (byte) 2;
+        this.e = ow4Var;
     }
 
-    @Override // android.graphics.drawable.Drawable
-    public final void draw(Canvas canvas) {
-        byte b = this.a;
-        bb bbVar = this.c;
-        upb upbVar = this.b;
+    @Override // android.view.View
+    public final void invalidate() {
+        byte b = this.d;
+        ViewGroup viewGroup = this.e;
         switch (b) {
             case 0:
-                this.b.c(getBounds().centerX() - (upbVar.c / 2.0f), getBounds().centerY(), 1.0f, bbVar.s, canvas);
+                super.invalidate();
+                ((cb) viewGroup).invalidate();
+                break;
+            case 1:
+                super.invalidate();
+                ((mh3) viewGroup).invalidate();
                 break;
             default:
-                this.b.c(getBounds().centerX() - (upbVar.c / 2.0f), getBounds().centerY(), 1.0f, bbVar.s, canvas);
+                super.invalidate();
+                ((ow4) viewGroup).invalidate();
                 break;
         }
     }
 
-    @Override // android.graphics.drawable.Drawable
-    public final int getOpacity() {
-        byte b = this.a;
-        return -2;
-    }
-
-    @Override // android.graphics.drawable.Drawable
-    public final void setAlpha(int i) {
-        byte b = this.a;
-    }
-
-    @Override // android.graphics.drawable.Drawable
-    public final void setColorFilter(ColorFilter colorFilter) {
-        byte b = this.a;
-    }
-
-    private final void a(int i) {
-    }
-
-    private final void b(int i) {
-    }
-
-    private final void c(ColorFilter colorFilter) {
-    }
-
-    private final void d(ColorFilter colorFilter) {
+    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
+    public /* synthetic */ za(ViewGroup viewGroup, Context context, stb stbVar, byte b) {
+        super(21, stbVar, context);
+        this.d = b;
+        this.e = viewGroup;
     }
 }

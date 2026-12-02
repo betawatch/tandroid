@@ -1,27 +1,22 @@
 // default package
 
-/* compiled from: r8-map-id-f62e236920763c998eb624a0ee24bec0d616b5d14d253ce5ce80e1d3a8d76c43 */
+import android.content.Context;
+
+/* compiled from: r8-map-id-a1fbd2bd6d1f506293aad2a8b3024b9d8b92e90e827b38a0958e3a1a37fff2c9 */
 /* loaded from: classes2.dex */
-public final class tu1 implements uf7 {
-    public final /* synthetic */ rq1 a;
-    public final /* synthetic */ ov1 b;
-    public final /* synthetic */ yu1 c;
+public abstract class tu1 extends mc9 implements dcb {
+    public final /* synthetic */ bw1 f3;
 
-    public tu1(yu1 yu1Var, rq1 rq1Var, ov1 ov1Var) {
-        this.c = yu1Var;
-        this.a = rq1Var;
-        this.b = ov1Var;
+    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
+    public tu1(bw1 bw1Var, Context context, zv1 zv1Var) {
+        super(context, zv1Var);
+        this.f3 = bw1Var;
     }
 
-    @Override // uf7
-    public final void a() {
-        this.a.c(false);
-        this.c.a.presentFragment(this.b);
-    }
-
-    @Override // uf7
-    public final void l(boolean z) {
-        this.a.c(false);
-        this.c.a.presentFragment(this.b);
+    @Override // dcb
+    public final void b(int[] iArr) {
+        bw1 bw1Var = this.f3;
+        iArr[0] = ((int) bw1Var.R9) - ol.M(4.0f);
+        iArr[1] = dn9.f(3.0f, bw1Var.A0.getPaddingBottom(), bw1Var.A0.getMeasuredHeight());
     }
 }

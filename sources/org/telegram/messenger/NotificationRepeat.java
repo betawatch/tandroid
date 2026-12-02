@@ -3,7 +3,7 @@ package org.telegram.messenger;
 import android.app.IntentService;
 import android.content.Intent;
 
-/* compiled from: r8-map-id-f62e236920763c998eb624a0ee24bec0d616b5d14d253ce5ce80e1d3a8d76c43 */
+/* compiled from: r8-map-id-a1fbd2bd6d1f506293aad2a8b3024b9d8b92e90e827b38a0958e3a1a37fff2c9 */
 /* loaded from: classes.dex */
 public class NotificationRepeat extends IntentService {
     public static final /* synthetic */ int a = 0;
@@ -15,9 +15,9 @@ public class NotificationRepeat extends IntentService {
     @Override // android.app.IntentService
     public final void onHandleIntent(Intent intent) {
         if (intent != null) {
-            int intExtra = intent.getIntExtra("currentAccount", dgc.t0);
-            if (dgc.q(intExtra)) {
-                gl.d3(new rw0(intExtra, (byte) 6));
+            int intExtra = intent.getIntExtra("currentAccount", ygc.t0);
+            if (ygc.q(intExtra)) {
+                ol.d3(new dx0(intExtra, (byte) 6));
             }
         }
     }

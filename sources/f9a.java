@@ -1,13 +1,28 @@
 // default package
 
-/* compiled from: r8-map-id-f62e236920763c998eb624a0ee24bec0d616b5d14d253ce5ce80e1d3a8d76c43 */
-/* loaded from: classes.dex */
-public final /* synthetic */ class f9a extends su4 implements gu4 {
-    public static final f9a a = new f9a(2, h9a.class, "createSegment", "createSegment(JLkotlinx/coroutines/sync/SemaphoreSegment;)Lkotlinx/coroutines/sync/SemaphoreSegment;", 1);
+import android.content.Context;
+import org.telegram.ui.ActionBar.e;
+import org.telegram.ui.LaunchActivity;
 
-    @Override // gu4
-    public final Object invoke(Object obj, Object obj2) {
-        int i = h9a.a;
-        return new i9a(((Number) obj).longValue(), (i9a) obj2, 0);
+/* compiled from: r8-map-id-a1fbd2bd6d1f506293aad2a8b3024b9d8b92e90e827b38a0958e3a1a37fff2c9 */
+/* loaded from: classes3.dex */
+public final class f9a extends n89 {
+    public final /* synthetic */ g9a M;
+
+    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
+    public f9a(int i, w73 w73Var, g9a g9aVar, Context context) {
+        super(1, i, w73Var, context, false, true);
+        this.M = g9aVar;
+    }
+
+    @Override // n89
+    public final void b(long j) {
+        e Q = LaunchActivity.Q();
+        if (Q == null) {
+            return;
+        }
+        hib createOverlayStoryViewer = Q.createOverlayStoryViewer();
+        createOverlayStoryViewer.getClass();
+        createOverlayStoryViewer.H(getContext(), j, fcb.a(this.M.d.r));
     }
 }

@@ -1,69 +1,55 @@
 // default package
 
+import android.app.Activity;
+import android.graphics.Canvas;
+import android.graphics.PorterDuff;
+import android.graphics.PorterDuffColorFilter;
 import android.graphics.Rect;
-import android.view.MotionEvent;
-import android.view.View;
+import android.graphics.drawable.Drawable;
+import org.telegram.messenger.beta.R;
 import org.telegram.ui.Components.ChatActivityEnterView;
 
-/* compiled from: r8-map-id-f62e236920763c998eb624a0ee24bec0d616b5d14d253ce5ce80e1d3a8d76c43 */
+/* compiled from: r8-map-id-a1fbd2bd6d1f506293aad2a8b3024b9d8b92e90e827b38a0958e3a1a37fff2c9 */
 /* loaded from: classes2.dex */
-public final class by1 implements View.OnTouchListener {
-    public final /* synthetic */ byte a = 1;
-    public final Rect b = new Rect();
-    public final /* synthetic */ kr7 c;
+public final class by1 extends j02 {
+    public final Rect G;
+    public final /* synthetic */ ChatActivityEnterView H;
 
-    public by1(gc8 gc8Var) {
-        this.c = gc8Var;
+    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
+    public by1(ChatActivityEnterView chatActivityEnterView, Activity activity) {
+        super(activity, 24);
+        this.H = chatActivityEnterView;
+        this.G = new Rect();
     }
 
-    @Override // android.view.View.OnTouchListener
-    public final boolean onTouch(View view, MotionEvent motionEvent) {
-        cy1 cy1Var;
-        m8 m8Var;
-        m8 m8Var2;
-        byte b = this.a;
-        kr7 kr7Var = this.c;
-        Rect rect = this.b;
-        switch (b) {
-            case 0:
-                ChatActivityEnterView chatActivityEnterView = (ChatActivityEnterView) kr7Var;
-                if (motionEvent.getActionMasked() == 0 && (cy1Var = chatActivityEnterView.O0) != null && cy1Var.isShowing()) {
-                    view.getHitRect(rect);
-                    if (!rect.contains((int) motionEvent.getX(), (int) motionEvent.getY())) {
-                        chatActivityEnterView.O0.dismiss();
-                        break;
-                    }
-                }
-                break;
-            case 1:
-                gc8 gc8Var = (gc8) kr7Var;
-                if (motionEvent.getActionMasked() == 0 && (m8Var = gc8Var.L) != null && m8Var.isShowing()) {
-                    view.getHitRect(rect);
-                    if (!rect.contains((int) motionEvent.getX(), (int) motionEvent.getY())) {
-                        gc8Var.L.d(true);
-                        break;
-                    }
-                }
-                break;
-            default:
-                ud8 ud8Var = (ud8) kr7Var;
-                if (motionEvent.getActionMasked() == 0 && (m8Var2 = ud8Var.n0) != null && m8Var2.isShowing()) {
-                    view.getHitRect(rect);
-                    if (!rect.contains((int) motionEvent.getX(), (int) motionEvent.getY())) {
-                        ud8Var.n0.d(true);
-                        break;
-                    }
-                }
-                break;
+    @Override // android.view.View
+    public final void draw(Canvas canvas) {
+        int i = ChatActivityEnterView.Y7;
+        ChatActivityEnterView chatActivityEnterView = this.H;
+        if (chatActivityEnterView.k0()) {
+            if (chatActivityEnterView.p1 == null) {
+                Drawable mutate = getResources().getDrawable(R.drawable.input_dictation).mutate();
+                chatActivityEnterView.p1 = mutate;
+                mutate.setColorFilter(new PorterDuffColorFilter(-1, PorterDuff.Mode.SRC_IN));
+            }
+            int measuredWidth = getMeasuredWidth() / 2;
+            int measuredHeight = getMeasuredHeight() / 2;
+            int M = ol.M(12.0f);
+            chatActivityEnterView.p1.setBounds(measuredWidth - M, measuredHeight - M, measuredWidth + M, measuredHeight + M);
+            chatActivityEnterView.p1.draw(canvas);
+            return;
         }
-        return false;
-    }
-
-    public by1(ud8 ud8Var) {
-        this.c = ud8Var;
-    }
-
-    public by1(ChatActivityEnterView chatActivityEnterView) {
-        this.c = chatActivityEnterView;
+        if (!chatActivityEnterView.b1) {
+            super.draw(canvas);
+            return;
+        }
+        int measuredWidth2 = getMeasuredWidth();
+        int measuredHeight2 = getMeasuredHeight();
+        Rect rect = this.G;
+        rect.set(0, 0, measuredWidth2, measuredHeight2);
+        rect.inset(ol.M(7.5f), ol.M(7.5f));
+        Drawable drawable = getCurrentState() == h02.b ? chatActivityEnterView.C4 : chatActivityEnterView.B4;
+        drawable.setBounds(rect);
+        drawable.draw(canvas);
     }
 }

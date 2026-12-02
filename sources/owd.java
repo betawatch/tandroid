@@ -1,54 +1,19 @@
 // default package
 
-import android.os.Parcel;
-import com.google.android.gms.location.LocationResult;
-
-/* compiled from: r8-map-id-f62e236920763c998eb624a0ee24bec0d616b5d14d253ce5ce80e1d3a8d76c43 */
+/* compiled from: r8-map-id-a1fbd2bd6d1f506293aad2a8b3024b9d8b92e90e827b38a0958e3a1a37fff2c9 */
 /* loaded from: classes.dex */
-public final class owd extends n9d implements jlf {
-    public static final /* synthetic */ int c = 0;
-    public final px b;
+public final class owd implements xv7 {
+    public static final owd a = new owd();
 
-    public owd(px pxVar) {
-        super("com.google.android.gms.location.ILocationCallback", (byte) 8);
-        this.b = pxVar;
+    static {
+        utb.y(utb.n(rid.class, utb.r(utb.n(rid.class, utb.r(utb.n(rid.class, new ohd(1)), 2)), 3)));
     }
 
-    public final void T() {
-        this.b.j().a(new osd((Object) this, (byte) 1));
-    }
-
-    public final void U(eb6 eb6Var) {
-        px pxVar = this.b;
-        synchronized (pxVar) {
-            eb6 eb6Var2 = (eb6) pxVar.c;
-            if (eb6Var2 != eb6Var) {
-                eb6Var2.b = null;
-                pxVar.c = eb6Var;
-            }
+    @Override // o54
+    public final /* synthetic */ void a(Object obj, Object obj2) {
+        if (obj != null) {
+            throw new ClassCastException();
         }
-    }
-
-    @Override // n9d
-    public final boolean e(Parcel parcel, int i) {
-        byte b = 2;
-        px pxVar = this.b;
-        byte b2 = 1;
-        if (i == 1) {
-            LocationResult locationResult = (LocationResult) brd.a(parcel, LocationResult.CREATOR);
-            brd.b(parcel);
-            pxVar.j().a(new zed(locationResult, b));
-            return true;
-        }
-        if (i != 2) {
-            if (i != 3) {
-                return false;
-            }
-            T();
-            return true;
-        }
-        brd.b(parcel);
-        pxVar.j().a(new rgd(b2));
-        return true;
+        throw null;
     }
 }

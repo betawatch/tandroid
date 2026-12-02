@@ -1,233 +1,137 @@
 // default package
 
+import android.content.Context;
+import android.text.TextUtils;
+import android.view.View;
 import android.view.ViewGroup;
 import java.util.ArrayList;
 import org.telegram.tgnet.TLRPC;
+import org.telegram.ui.ActionBar.e;
 
-/* compiled from: r8-map-id-f62e236920763c998eb624a0ee24bec0d616b5d14d253ce5ce80e1d3a8d76c43 */
+/* compiled from: r8-map-id-a1fbd2bd6d1f506293aad2a8b3024b9d8b92e90e827b38a0958e3a1a37fff2c9 */
 /* loaded from: classes2.dex */
-public final class gna implements tx2 {
-    public final /* synthetic */ TLRPC.TL_messageMediaPoll a;
-    public final /* synthetic */ TLRPC.PollAnswer b;
-    public final /* synthetic */ yc2 c;
-    public final /* synthetic */ lna d;
+public final class gna extends lc9 {
+    public final Context c;
+    public TLRPC.ChatFull d;
+    public ArrayList e;
+    public final /* synthetic */ uoa f;
 
-    public gna(lna lnaVar, TLRPC.TL_messageMediaPoll tL_messageMediaPoll, TLRPC.PollAnswer pollAnswer, yc2 yc2Var) {
-        this.d = lnaVar;
-        this.a = tL_messageMediaPoll;
-        this.b = pollAnswer;
-        this.c = yc2Var;
+    public gna(uoa uoaVar, Context context) {
+        this.f = uoaVar;
+        this.c = context;
     }
 
-    @Override // tx2
-    public final boolean A() {
-        return false;
+    @Override // lc9
+    public final boolean D(pd9 pd9Var) {
+        return true;
     }
 
-    @Override // tx2
-    public final boolean B(TLRPC.Document document) {
-        return false;
-    }
-
-    @Override // tx2
-    public final String D(boolean z) {
-        return null;
-    }
-
-    @Override // tx2
-    public final boolean H() {
-        return false;
-    }
-
-    @Override // tx2
-    public final hx5 J(ViewGroup viewGroup) {
-        return null;
-    }
-
-    @Override // tx2
-    public final boolean M() {
-        return false;
-    }
-
-    @Override // tx2
-    public final void N() {
-        ArrayList arrayList = new ArrayList(1);
-        arrayList.add(this.b);
-        oca.B(this.d.a).v0(this.c.getMessageObject(), arrayList, null);
-    }
-
-    @Override // tx2
-    public final void Q(TLRPC.InputStickerSet inputStickerSet, boolean z) {
-        lna lnaVar = this.d;
-        nna nnaVar = lnaVar.c;
-        if (inputStickerSet == null || nnaVar.s.getContext() == null) {
-            return;
+    @Override // sc9
+    public final int b() {
+        TLRPC.ChatFull chatFull = this.d;
+        if (chatFull != null && chatFull.participants.participants.isEmpty()) {
+            return 1;
         }
-        TLRPC.TL_inputStickerSetID tL_inputStickerSetID = new TLRPC.TL_inputStickerSetID();
-        tL_inputStickerSetID.access_hash = inputStickerSet.access_hash;
-        tL_inputStickerSetID.id = inputStickerSet.id;
-        u9b u9bVar = new u9b(nnaVar.s.getContext(), nnaVar.s.y1, tL_inputStickerSetID, null, null, lnaVar.b);
-        u9bVar.g0 = true;
-        u9bVar.h = true;
-        u9bVar.Y1 = z;
-        u9bVar.show();
+        TLRPC.ChatFull chatFull2 = this.d;
+        if (chatFull2 != null) {
+            return chatFull2.participants.participants.size();
+        }
+        return 0;
     }
 
-    @Override // tx2
-    public final boolean R(TLRPC.Document document) {
-        return false;
+    @Override // sc9
+    public final int d(int i) {
+        TLRPC.ChatFull chatFull = this.d;
+        return (chatFull == null || !chatFull.participants.participants.isEmpty()) ? 21 : 20;
     }
 
-    @Override // tx2
-    public final Boolean T(TLRPC.Document document) {
-        return null;
+    @Override // sc9
+    public final void t(pd9 pd9Var, int i) {
+        String str;
+        boolean z;
+        boolean z2;
+        boolean z3;
+        boolean z4;
+        boolean z5;
+        boolean z6;
+        uoa uoaVar = this.f;
+        e eVar = uoaVar.y1;
+        View view = pd9Var.a;
+        if (view instanceof vgc) {
+            vgc vgcVar = (vgc) view;
+            boolean isEmpty = this.e.isEmpty();
+            TLRPC.ChatFull chatFull = this.d;
+            TLRPC.ChatParticipant chatParticipant = !isEmpty ? chatFull.participants.participants.get(((Integer) this.e.get(i)).intValue()) : chatFull.participants.participants.get(i);
+            if (chatParticipant != null) {
+                if (chatParticipant instanceof TLRPC.TL_chatChannelParticipant) {
+                    TLRPC.ChannelParticipant channelParticipant = ((TLRPC.TL_chatChannelParticipant) chatParticipant).channelParticipant;
+                    String str2 = channelParticipant.rank;
+                    if (channelParticipant instanceof TLRPC.TL_channelParticipantCreator) {
+                        if (TextUtils.isEmpty(str2)) {
+                            str2 = pf6.M0(2131752389, "ChannelCreator");
+                        }
+                        z5 = true;
+                        z6 = true;
+                        z4 = false;
+                    } else if (channelParticipant instanceof TLRPC.TL_channelParticipantAdmin) {
+                        if (TextUtils.isEmpty(str2)) {
+                            str2 = pf6.M0(2131752487, "ChannelAdmin");
+                        }
+                        z4 = channelParticipant.promoted_by == eVar.getUserConfig().e();
+                        z5 = true;
+                        z6 = false;
+                    } else {
+                        z4 = false;
+                        z5 = false;
+                        z6 = false;
+                    }
+                    boolean z7 = z6;
+                    z3 = z4;
+                    z = z5;
+                    z2 = z7;
+                    str = str2;
+                } else {
+                    String str3 = chatParticipant.rank;
+                    if (chatParticipant instanceof TLRPC.TL_chatParticipantCreator) {
+                        if (TextUtils.isEmpty(str3)) {
+                            str3 = pf6.M0(2131752389, "ChannelCreator");
+                        }
+                        str = str3;
+                        z = true;
+                        z2 = true;
+                        z3 = false;
+                    } else if (chatParticipant instanceof TLRPC.TL_chatParticipantAdmin) {
+                        if (TextUtils.isEmpty(str3)) {
+                            str3 = pf6.M0(2131752487, "ChannelAdmin");
+                        }
+                        z3 = chatParticipant.inviter_id == eVar.getUserConfig().e();
+                        str = str3;
+                        z = true;
+                        z2 = false;
+                    } else {
+                        str = str3;
+                        z = false;
+                        z2 = false;
+                        z3 = false;
+                    }
+                }
+                TLRPC.User X1 = eVar.getMessagesController().X1(Long.valueOf(chatParticipant.user_id));
+                vgcVar.a(str, z, z2, mhc.D(X1) && ne2.h(eVar.getMessagesController().M0(Long.valueOf(-uoaVar.m1))), new mw5(this, X1, str, z, z2, z3, (byte) 2));
+                vgcVar.d(X1, null, null, i != this.d.participants.participants.size() - 1);
+            }
+        }
     }
 
-    @Override // tx2
-    public final boolean U() {
-        return true;
-    }
-
-    @Override // tx2
-    public final long a() {
-        return this.d.c.s.m1;
-    }
-
-    @Override // tx2
-    public final boolean b() {
-        return false;
-    }
-
-    @Override // tx2
-    public final boolean c() {
-        return false;
-    }
-
-    @Override // tx2
-    public final TLRPC.TL_messageMediaPoll d() {
-        return this.a;
-    }
-
-    @Override // tx2
-    public final boolean e(TLRPC.Document document) {
-        return false;
-    }
-
-    @Override // tx2
-    public final boolean f() {
-        return false;
-    }
-
-    @Override // tx2
-    public final TLRPC.PollAnswer g() {
-        return this.b;
-    }
-
-    @Override // tx2
-    public final boolean h() {
-        return true;
-    }
-
-    @Override // tx2
-    public final boolean i() {
-        return false;
-    }
-
-    @Override // tx2
-    public final boolean j(int i) {
-        return false;
-    }
-
-    @Override // tx2
-    public final boolean n() {
-        return false;
-    }
-
-    @Override // tx2
-    public final void p() {
-        oca.B(this.d.a).v0(this.c.getMessageObject(), null, null);
-    }
-
-    @Override // tx2
-    public final boolean t() {
-        return true;
-    }
-
-    @Override // tx2
-    public final z77 x() {
-        return this.c.getMessageObject();
-    }
-
-    @Override // tx2
-    public final boolean y() {
-        return false;
-    }
-
-    @Override // tx2
-    public final void P() {
-    }
-
-    @Override // tx2
-    public final void q() {
-    }
-
-    @Override // tx2
-    public final void C(TLRPC.Document document) {
-    }
-
-    @Override // tx2
-    public final void F(TLRPC.Document document) {
-    }
-
-    @Override // tx2
-    public final void K(hca hcaVar) {
-    }
-
-    @Override // tx2
-    public final void S(String str) {
-    }
-
-    @Override // tx2
-    public final void l(String str) {
-    }
-
-    @Override // tx2
-    public final void m(TLRPC.Document document) {
-    }
-
-    @Override // tx2
-    public final void o(TLRPC.Document document) {
-    }
-
-    @Override // tx2
-    public final void r(TLRPC.Document document) {
-    }
-
-    @Override // tx2
-    public final void w(String str) {
-    }
-
-    @Override // tx2
-    public final void z(TLRPC.Document document) {
-    }
-
-    @Override // tx2
-    public final void L(Object obj, Object obj2) {
-    }
-
-    @Override // tx2
-    public final void s(TLRPC.StickerSet stickerSet, String str) {
-    }
-
-    @Override // tx2
-    public final void E(CharSequence charSequence, String str, gy1 gy1Var) {
-    }
-
-    @Override // tx2
-    public final void u(Object obj, Object obj2, boolean z, int i, int i2) {
-    }
-
-    @Override // tx2
-    public final void k(TLRPC.Document document, String str, Object obj, boolean z, int i, int i2) {
+    @Override // sc9
+    public final pd9 x(ViewGroup viewGroup, int i) {
+        uoa uoaVar = this.f;
+        if (i == 20) {
+            ji G = uoa.G(7, uoaVar.m1, uoaVar.I1, this.c);
+            G.setLayoutParams(new bd9(-1, -1));
+            return new wb9(G);
+        }
+        vgc vgcVar = new vgc(9, 0, uoaVar.I1, this.c, true, false);
+        vgcVar.setLayoutParams(new bd9(-1, -2));
+        return new wb9(vgcVar);
     }
 }

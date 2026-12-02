@@ -1,128 +1,57 @@
 // default package
 
-import android.graphics.Bitmap;
-import android.graphics.Canvas;
-import android.graphics.Paint;
 import org.telegram.messenger.Utilities;
+import org.telegram.tgnet.SerializedData;
 
-/* compiled from: r8-map-id-f62e236920763c998eb624a0ee24bec0d616b5d14d253ce5ce80e1d3a8d76c43 */
+/* compiled from: r8-map-id-a1fbd2bd6d1f506293aad2a8b3024b9d8b92e90e827b38a0958e3a1a37fff2c9 */
 /* loaded from: classes2.dex */
-public final /* synthetic */ class ox8 implements Runnable {
-    public final /* synthetic */ byte a;
-    public final /* synthetic */ px8 b;
+public final class ox8 {
+    public final String a;
+    public final Runnable b;
+    public final String c;
+    public final String[] d;
+    public final int e;
+    public final short f;
+    public int g;
+    public String h;
 
-    public /* synthetic */ ox8(px8 px8Var, byte b) {
-        this.a = b;
-        this.b = px8Var;
+    /* JADX WARN: Multi-variable type inference failed */
+    public ox8(int i, String str, String str2, String str3, String str4, int i2, Runnable runnable) {
+        this.f = i;
+        this.a = str;
+        this.c = str2;
+        this.b = runnable;
+        this.e = i2;
+        if (str3 != null) {
+            if (str4 != null) {
+                this.d = new String[]{str3, str4};
+            } else {
+                this.d = new String[]{str3};
+            }
+        }
     }
 
-    /* JADX WARN: Code restructure failed: missing block: B:28:0x0075, code lost:
-    
-        if (r2.getHeight() == r4.b.getHeight()) goto L41;
-     */
-    @Override // java.lang.Runnable
-    /*
-        Code decompiled incorrectly, please refer to instructions dump.
-    */
-    public final void run() {
-        byte b;
-        kz8[] kz8VarArr;
-        byte b2 = this.a;
-        px8 px8Var = this.b;
-        switch (b2) {
-            case 0:
-                synchronized (px8Var.b) {
-                    kz8[] kz8VarArr2 = px8Var.c;
-                    kz8 kz8Var = kz8VarArr2[0];
-                    kz8[] kz8VarArr3 = px8Var.d;
-                    b = 2;
-                    kz8VarArr = new kz8[]{kz8Var, kz8VarArr3[0], kz8VarArr2[1], kz8VarArr3[1], kz8VarArr2[2], kz8VarArr3[2]};
-                }
-                boolean z = false;
-                for (int i = 0; i < 6; i += 2) {
-                    kz8 kz8Var2 = kz8VarArr[i];
-                    kz8 kz8Var3 = kz8VarArr[i + 1];
-                    if (kz8Var2 != null && !kz8Var2.c && kz8Var2.f) {
-                        kz8Var2.e = true;
-                        if (kz8Var3 != null) {
-                            Bitmap bitmap = kz8Var3.b;
-                            if (!kz8Var3.d) {
-                                if (bitmap.getWidth() == kz8Var2.b.getWidth()) {
-                                    break;
-                                }
-                            }
-                        }
-                        if (kz8Var3 != null) {
-                            kz8Var3.a();
-                        }
-                        kz8Var3 = new kz8();
-                        Bitmap createBitmap = Bitmap.createBitmap(kz8Var2.b.getWidth(), kz8Var2.b.getHeight(), Bitmap.Config.ARGB_8888);
-                        kz8Var3.b = createBitmap;
-                        kz8Var3.a = new Canvas(createBitmap);
-                        synchronized (px8Var.b) {
-                            kz8[] kz8VarArr4 = px8Var.d;
-                            int i2 = 0;
-                            while (true) {
-                                kz8[] kz8VarArr5 = px8Var.c;
-                                if (i2 >= kz8VarArr5.length) {
-                                    i2 = 0;
-                                } else if (kz8VarArr5[i2] != kz8Var2) {
-                                    i2++;
-                                }
-                            }
-                            kz8VarArr4[i2] = kz8Var3;
-                        }
-                        Bitmap bitmap2 = kz8Var2.b;
-                        Utilities.stackBlurBitmap(bitmap2, Math.max(10, bitmap2.getWidth() / or7.J2));
-                        synchronized (px8Var.b) {
-                            if (!kz8Var3.d) {
-                                kz8Var3.f = false;
-                                kz8Var3.b.eraseColor(0);
-                            }
-                            kz8Var3.a.drawBitmap(bitmap2, 0.0f, 0.0f, (Paint) null);
-                            kz8Var3.f = true;
-                            Bitmap bitmap3 = kz8Var3.b;
-                            int i3 = 0;
-                            while (true) {
-                                kz8[] kz8VarArr6 = px8Var.c;
-                                if (i3 >= kz8VarArr6.length) {
-                                    i3 = 0;
-                                } else if (kz8VarArr6[i3] != kz8Var2) {
-                                    i3++;
-                                }
-                            }
-                            px8Var.a(i3, bitmap3);
-                        }
-                        if (!kz8Var2.d) {
-                            kz8Var2.f = false;
-                            kz8Var2.b.eraseColor(0);
-                        }
-                        kz8Var2.e = false;
-                        if (!kz8Var2.d && kz8Var2.c) {
-                            kz8Var2.d = true;
-                            kz8Var2.b.recycle();
-                        }
-                        z = true;
-                    }
-                }
-                if (z && px8Var.e && px8Var.h != null) {
-                    px8Var.postInvalidateOnAnimation();
-                }
-                if (px8Var.e && (px8Var.G || px8Var.I)) {
-                    gl.d3(new ox8(px8Var, b));
-                    return;
-                } else {
-                    px8Var.e = false;
-                    return;
-                }
-            case 1:
-                px8Var.I = true;
-                px8Var.postInvalidateOnAnimation();
-                return;
-            default:
-                px8Var.b();
-                lz8.a.postRunnable(px8Var.s);
-                return;
-        }
+    public final boolean equals(Object obj) {
+        return (obj instanceof ox8) && this.f == ((ox8) obj).f;
+    }
+
+    public final String toString() {
+        SerializedData serializedData = new SerializedData();
+        serializedData.writeInt32(this.g);
+        serializedData.writeInt32(1);
+        serializedData.writeInt32(this.f);
+        return Utilities.f(serializedData.toByteArray());
+    }
+
+    public ox8(int i, String str, String str2, int i2, Runnable runnable) {
+        this(i, str, null, str2, null, i2, runnable);
+    }
+
+    public ox8(int i, String str, String str2, String str3, int i2, Runnable runnable) {
+        this(i, str, str2, str3, null, i2, runnable);
+    }
+
+    public ox8(int i, String str, int i2, Runnable runnable) {
+        this(i, str, null, null, null, i2, runnable);
     }
 }

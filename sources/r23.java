@@ -1,44 +1,29 @@
 // default package
 
-/* compiled from: r8-map-id-f62e236920763c998eb624a0ee24bec0d616b5d14d253ce5ce80e1d3a8d76c43 */
+/* compiled from: r8-map-id-a1fbd2bd6d1f506293aad2a8b3024b9d8b92e90e827b38a0958e3a1a37fff2c9 */
 /* loaded from: classes.dex */
-public final /* synthetic */ class r23 implements Runnable {
-    public final /* synthetic */ byte a;
-    public final /* synthetic */ v23 b;
-    public final /* synthetic */ z13 c;
-
-    public /* synthetic */ r23(v23 v23Var, z13 z13Var, byte b) {
-        this.a = b;
-        this.b = v23Var;
-        this.c = z13Var;
+public final class r23 extends s23 {
+    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
+    public r23(CharSequence charSequence, byte b) {
+        super(charSequence, "androidx.credentials.TYPE_CREATE_CREDENTIAL_PROVIDER_CONFIGURATION_EXCEPTION");
+        switch (b) {
+            case 2:
+                super(charSequence, "android.credentials.CreateCredentialException.TYPE_UNKNOWN");
+                break;
+            case 3:
+                super(charSequence, "androidx.credentials.TYPE_CREATE_CREDENTIAL_UNSUPPORTED_EXCEPTION");
+                break;
+            default:
+                break;
+        }
     }
 
-    @Override // java.lang.Runnable
-    public final void run() {
-        byte b = this.a;
-        Object obj = this.c;
-        v23 v23Var = this.b;
-        switch (b) {
-            case 0:
-                l33 l33Var = v23Var.f;
-                if (l33Var != null) {
-                    l33Var.a(obj);
-                    return;
-                } else {
-                    uu5.e("callback");
-                    throw null;
-                }
-            default:
-                l33 l33Var2 = v23Var.f;
-                if (l33Var2 == null) {
-                    uu5.e("callback");
-                    throw null;
-                }
-                if (obj == null) {
-                    obj = new y13("No provider data returned", (byte) 2);
-                }
-                l33Var2.a(obj);
-                return;
+    public r23(CharSequence charSequence, String str) {
+        super(charSequence, str);
+        if (str.length() > 0) {
+            return;
         }
+        of6.i("type must not be empty");
+        throw null;
     }
 }

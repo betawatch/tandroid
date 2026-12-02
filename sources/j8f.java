@@ -1,11 +1,13 @@
 // default package
 
-import android.view.View;
+/* compiled from: r8-map-id-a1fbd2bd6d1f506293aad2a8b3024b9d8b92e90e827b38a0958e3a1a37fff2c9 */
+/* loaded from: classes.dex */
+public final class j8f {
+    public final t8f a;
+    public final sqd b;
 
-/* compiled from: r8-map-id-f62e236920763c998eb624a0ee24bec0d616b5d14d253ce5ce80e1d3a8d76c43 */
-/* loaded from: classes2.dex */
-public abstract class j8f {
-    public static void a(View view, float f, float f2, float f3, float f4) {
-        view.setPadding(gl.M(f), gl.M(f2), gl.M(f3), gl.M(f4));
+    public /* synthetic */ j8f(qib qibVar) {
+        this.a = (t8f) qibVar.b;
+        this.b = (sqd) qibVar.c;
     }
 }

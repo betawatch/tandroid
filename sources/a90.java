@@ -1,55 +1,40 @@
 // default package
 
-/* compiled from: r8-map-id-f62e236920763c998eb624a0ee24bec0d616b5d14d253ce5ce80e1d3a8d76c43 */
+import java.io.File;
+
+/* compiled from: r8-map-id-a1fbd2bd6d1f506293aad2a8b3024b9d8b92e90e827b38a0958e3a1a37fff2c9 */
 /* loaded from: classes.dex */
 public final class a90 {
-    public int a;
-    public String b;
-    public int c;
-    public long d;
-    public long e;
-    public boolean f;
-    public int g;
-    public String h;
-    public String i;
-    public byte j;
+    public final z80 a;
+    public final String b;
+    public final File c;
 
-    public final b90 a() {
-        String str;
-        String str2;
-        String str3;
-        if (this.j == 63 && (str = this.b) != null && (str2 = this.h) != null && (str3 = this.i) != null) {
-            return new b90(this.a, str, this.c, this.d, this.e, this.f, this.g, str2, str3);
+    public a90(z80 z80Var, String str, File file) {
+        this.a = z80Var;
+        if (str == null) {
+            h7d.j("Null sessionId");
+            throw null;
         }
-        StringBuilder sb = new StringBuilder();
-        if ((this.j & 1) == 0) {
-            sb.append(" arch");
+        this.b = str;
+        this.c = file;
+    }
+
+    public final boolean equals(Object obj) {
+        if (obj == this) {
+            return true;
         }
-        if (this.b == null) {
-            sb.append(" model");
+        if (!(obj instanceof a90)) {
+            return false;
         }
-        if ((this.j & 2) == 0) {
-            sb.append(" cores");
-        }
-        if ((this.j & 4) == 0) {
-            sb.append(" ram");
-        }
-        if ((this.j & 8) == 0) {
-            sb.append(" diskSpace");
-        }
-        if ((this.j & 16) == 0) {
-            sb.append(" simulator");
-        }
-        if ((this.j & 32) == 0) {
-            sb.append(" state");
-        }
-        if (this.h == null) {
-            sb.append(" manufacturer");
-        }
-        if (this.i == null) {
-            sb.append(" modelClass");
-        }
-        rmb.g(et2.n("Missing required properties:", sb));
-        return null;
+        a90 a90Var = (a90) obj;
+        return this.a.equals(a90Var.a) && this.b.equals(a90Var.b) && this.c.equals(a90Var.c);
+    }
+
+    public final int hashCode() {
+        return ((((this.a.hashCode() ^ 1000003) * 1000003) ^ this.b.hashCode()) * 1000003) ^ this.c.hashCode();
+    }
+
+    public final String toString() {
+        return "CrashlyticsReportWithSessionId{report=" + this.a + ", sessionId=" + this.b + ", reportFile=" + this.c + "}";
     }
 }

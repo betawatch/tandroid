@@ -1,6 +1,748 @@
 // default package
 
-/* compiled from: r8-map-id-f62e236920763c998eb624a0ee24bec0d616b5d14d253ce5ce80e1d3a8d76c43 */
+import android.os.Handler;
+import org.telegram.ui.Components.r;
+
+/* compiled from: r8-map-id-a1fbd2bd6d1f506293aad2a8b3024b9d8b92e90e827b38a0958e3a1a37fff2c9 */
 /* loaded from: classes.dex */
-public interface y30 {
+public final class y30 implements hl8 {
+    public final /* synthetic */ byte a;
+    public final /* synthetic */ Object b;
+
+    public /* synthetic */ y30(Object obj, byte b) {
+        this.a = b;
+        this.b = obj;
+    }
+
+    @Override // hl8
+    public final void A(int i, il8 il8Var, il8 il8Var2) {
+        byte b = this.a;
+    }
+
+    @Override // hl8
+    public final void B(kx6 kx6Var) {
+        byte b = this.a;
+    }
+
+    @Override // hl8
+    public final void C(kx6 kx6Var) {
+        byte b = this.a;
+    }
+
+    @Override // hl8
+    public final void D(xxb xxbVar, int i) {
+        byte b = this.a;
+    }
+
+    @Override // hl8
+    public final void E(f84 f84Var) {
+        byte b = this.a;
+    }
+
+    @Override // hl8
+    public final void F(f84 f84Var) {
+        byte b = this.a;
+        Object obj = this.b;
+        switch (b) {
+            case 0:
+                ((e40) obj).g(f84Var);
+                break;
+            case 1:
+                tu9 tu9Var = (tu9) obj;
+                tu9Var.m.b("preview player error: code=" + f84Var.a);
+                tu9Var.h(f84Var);
+                break;
+            case 2:
+                ve4.e("[RtmpStream] player error", f84Var);
+                bx9 bx9Var = (bx9) obj;
+                bx9Var.j.clear();
+                t84 t84Var = bx9Var.f;
+                if (t84Var != null) {
+                    t84Var.t();
+                    bx9Var.f.a();
+                    break;
+                }
+                break;
+        }
+    }
+
+    @Override // hl8
+    public final void G(te9 te9Var) {
+        byte b = this.a;
+    }
+
+    @Override // hl8
+    public final void H(int i, boolean z) {
+        switch (this.a) {
+            case 0:
+            case 1:
+            case 2:
+            case 3:
+                break;
+            default:
+                mlc mlcVar = (mlc) this.b;
+                if (!mlcVar.I && i == 3) {
+                    mlcVar.I = true;
+                    if (mlcVar.H && mlcVar.J) {
+                        mlcVar.g0();
+                        break;
+                    }
+                }
+                break;
+        }
+    }
+
+    @Override // hl8
+    public final void J(uk8 uk8Var) {
+        byte b = this.a;
+    }
+
+    @Override // hl8
+    public final void K(fl8 fl8Var) {
+        byte b = this.a;
+    }
+
+    @Override // hl8
+    public final void L(ak7 ak7Var) {
+        byte b = this.a;
+    }
+
+    @Override // hl8
+    public final void M(int i, int i2) {
+        byte b = this.a;
+    }
+
+    @Override // hl8
+    public final void P(boolean z) {
+        byte b = this.a;
+        Object obj = this.b;
+        switch (b) {
+            case 0:
+                e40 e40Var = (e40) obj;
+                v30 v30Var = e40Var.E;
+                Handler handler = e40Var.i;
+                if (e40Var.u != z) {
+                    e40Var.u = z;
+                    handler.removeCallbacks(v30Var);
+                    if (z) {
+                        handler.post(v30Var);
+                    }
+                    e40Var.f.getClass();
+                    e40Var.m();
+                    break;
+                }
+                break;
+            case 1:
+                tu9 tu9Var = (tu9) obj;
+                if (tu9Var.b0 == 5) {
+                    tu9Var.z(z);
+                    break;
+                }
+                break;
+        }
+    }
+
+    @Override // hl8
+    public final void a(imc imcVar) {
+        int i;
+        int i2;
+        switch (this.a) {
+            case 2:
+                ax9 ax9Var = ((bx9) this.b).g;
+                if (ax9Var != null && (i = imcVar.a) > 0 && (i2 = imcVar.b) > 0) {
+                    ax9Var.a(i, i2);
+                    break;
+                }
+                break;
+        }
+    }
+
+    @Override // hl8
+    public final void b(int i) {
+        byte b = this.a;
+    }
+
+    @Override // hl8
+    public final void c(gl8 gl8Var) {
+        switch (this.a) {
+            case 3:
+                na0 na0Var = (na0) this.b;
+                ((rjb) na0Var.g).a();
+                ((sjb) na0Var.h).a();
+                ((tjb) na0Var.i).a();
+                ((ujb) na0Var.j).a();
+                break;
+        }
+    }
+
+    @Override // hl8
+    public final void d(boolean z) {
+        byte b = this.a;
+    }
+
+    @Override // hl8
+    public final void e(int i) {
+        byte b = this.a;
+    }
+
+    @Override // hl8
+    public final void f(int i) {
+        byte b = this.a;
+    }
+
+    @Override // hl8
+    public final void g(int i) {
+        byte b = this.a;
+    }
+
+    @Override // hl8
+    public final void i(boolean z) {
+        byte b = this.a;
+    }
+
+    @Override // hl8
+    public final void l(n00 n00Var) {
+        byte b = this.a;
+    }
+
+    @Override // hl8
+    public final void m(a8c a8cVar) {
+        byte b = this.a;
+    }
+
+    @Override // hl8
+    public final void o(boolean z) {
+        byte b = this.a;
+    }
+
+    @Override // hl8
+    public final void onRenderedFirstFrame() {
+        switch (this.a) {
+            case 1:
+                tu9 tu9Var = (tu9) this.b;
+                if (tu9Var.b0 == 5) {
+                    ((r) tu9Var.d.b).o();
+                    break;
+                }
+                break;
+        }
+    }
+
+    @Override // hl8
+    public final void p(int i, boolean z) {
+        byte b = this.a;
+    }
+
+    @Override // hl8
+    public final void q(float f) {
+        byte b = this.a;
+    }
+
+    @Override // hl8
+    public final void r(int i, cx6 cx6Var) {
+        byte b = this.a;
+    }
+
+    @Override // hl8
+    public final void t(int i) {
+        t84 t84Var;
+        t84 t84Var2;
+        byte b = this.a;
+        Object obj = this.b;
+        switch (b) {
+            case 0:
+                e40 e40Var = (e40) obj;
+                if (i == 4 && e40Var.G == 5 && (t84Var = e40Var.A) != null) {
+                    t84Var.k1(e40Var.r);
+                    e40Var.A.V(false);
+                    break;
+                }
+                break;
+            case 1:
+                tu9 tu9Var = (tu9) obj;
+                tu9Var.m.b("preview playback state=" + i);
+                if (tu9Var.b0 == 5 && i == 4 && (t84Var2 = tu9Var.X) != null) {
+                    t84Var2.k1(tu9Var.L);
+                    tu9Var.X.V(true);
+                    break;
+                }
+                break;
+            case 2:
+                bx9 bx9Var = (bx9) obj;
+                bx9Var.l = i == 4;
+                if (bx9Var.f != null) {
+                    StringBuilder sb = new StringBuilder("player state ");
+                    sb.append(i != 1 ? i != 2 ? i != 3 ? i != 4 ? String.valueOf(i) : "ended" : "ready" : "buffering" : "idle");
+                    sb.append(" at item ");
+                    sb.append(bx9Var.f.l0());
+                    sb.append("/");
+                    sb.append(bx9Var.j.size());
+                    sb.append(" +");
+                    sb.append(bx9Var.f.k());
+                    sb.append(" ms");
+                    bx9Var.c(sb.toString());
+                    break;
+                }
+                break;
+        }
+    }
+
+    @Override // hl8
+    public final void v(boolean z) {
+        byte b = this.a;
+    }
+
+    @Override // hl8
+    public final void x(m63 m63Var) {
+        byte b = this.a;
+    }
+
+    @Override // hl8
+    public final void z(d8c d8cVar) {
+        byte b = this.a;
+    }
+
+    private final void B1() {
+    }
+
+    private final void C1() {
+    }
+
+    private final void D1() {
+    }
+
+    private final void E1() {
+    }
+
+    private final void A0(kx6 kx6Var) {
+    }
+
+    private final void B0(kx6 kx6Var) {
+    }
+
+    private final void C0(kx6 kx6Var) {
+    }
+
+    private final void D0(kx6 kx6Var) {
+    }
+
+    private final void E0(kx6 kx6Var) {
+    }
+
+    private final void F0(ak7 ak7Var) {
+    }
+
+    private final void F1(int i) {
+    }
+
+    private final void G0(ak7 ak7Var) {
+    }
+
+    private final void G1(int i) {
+    }
+
+    private final void H0(ak7 ak7Var) {
+    }
+
+    private final void H1(int i) {
+    }
+
+    private final void I(int i) {
+    }
+
+    private final void I0(ak7 ak7Var) {
+    }
+
+    private final void I1(int i) {
+    }
+
+    private final void J0(ak7 ak7Var) {
+    }
+
+    private final void J1(int i) {
+    }
+
+    private final void K1(boolean z) {
+    }
+
+    private final void L1(boolean z) {
+    }
+
+    private final void M1(boolean z) {
+    }
+
+    private final void N(int i) {
+    }
+
+    private final void N1(boolean z) {
+    }
+
+    private final void O(fl8 fl8Var) {
+    }
+
+    private final void O1(boolean z) {
+    }
+
+    private final void P0(uk8 uk8Var) {
+    }
+
+    private final void P1(boolean z) {
+    }
+
+    private final void Q(fl8 fl8Var) {
+    }
+
+    private final void Q0(uk8 uk8Var) {
+    }
+
+    private final void Q1(boolean z) {
+    }
+
+    private final void R(fl8 fl8Var) {
+    }
+
+    private final void R0(uk8 uk8Var) {
+    }
+
+    private final void R1(boolean z) {
+    }
+
+    private final void S(fl8 fl8Var) {
+    }
+
+    private final void S0(uk8 uk8Var) {
+    }
+
+    private final void S1(boolean z) {
+    }
+
+    private final void T(fl8 fl8Var) {
+    }
+
+    private final void T0(uk8 uk8Var) {
+    }
+
+    private final void T1(boolean z) {
+    }
+
+    private final void U(m63 m63Var) {
+    }
+
+    private final void U0(int i) {
+    }
+
+    private final void V(te9 te9Var) {
+    }
+
+    private final void V0(int i) {
+    }
+
+    private final void W(m63 m63Var) {
+    }
+
+    private final void W0(int i) {
+    }
+
+    private final void X(te9 te9Var) {
+    }
+
+    private final void X0(int i) {
+    }
+
+    private final void Y(m63 m63Var) {
+    }
+
+    private final void Y0(int i) {
+    }
+
+    private final void Z(te9 te9Var) {
+    }
+
+    private final void Z0(int i) {
+    }
+
+    private final void a0(m63 m63Var) {
+    }
+
+    private final void a1(int i) {
+    }
+
+    private final void b0(te9 te9Var) {
+    }
+
+    private final void b1(f84 f84Var) {
+    }
+
+    private final void c0(m63 m63Var) {
+    }
+
+    private final void c1(f84 f84Var) {
+    }
+
+    private final void d0(te9 te9Var) {
+    }
+
+    private final void d1(f84 f84Var) {
+    }
+
+    private final void e0(gl8 gl8Var) {
+    }
+
+    private final void e1(f84 f84Var) {
+    }
+
+    private final void e2(a8c a8cVar) {
+    }
+
+    private final void f0(gl8 gl8Var) {
+    }
+
+    private final void f1(f84 f84Var) {
+    }
+
+    private final void f2(a8c a8cVar) {
+    }
+
+    private final void g0(gl8 gl8Var) {
+    }
+
+    private final void g1(f84 f84Var) {
+    }
+
+    private final void g2(a8c a8cVar) {
+    }
+
+    private final void h(n00 n00Var) {
+    }
+
+    private final void h0(gl8 gl8Var) {
+    }
+
+    private final void h1(f84 f84Var) {
+    }
+
+    private final void h2(a8c a8cVar) {
+    }
+
+    private final void i0(boolean z) {
+    }
+
+    private final void i2(a8c a8cVar) {
+    }
+
+    private final void j(n00 n00Var) {
+    }
+
+    private final void j0(boolean z) {
+    }
+
+    private final void j2(d8c d8cVar) {
+    }
+
+    private final void k(n00 n00Var) {
+    }
+
+    private final void k0(boolean z) {
+    }
+
+    private final void k2(d8c d8cVar) {
+    }
+
+    private final void l0(boolean z) {
+    }
+
+    private final void l2(d8c d8cVar) {
+    }
+
+    private final void m0(boolean z) {
+    }
+
+    private final void m1(kx6 kx6Var) {
+    }
+
+    private final void m2(d8c d8cVar) {
+    }
+
+    private final void n(n00 n00Var) {
+    }
+
+    private final void n0(boolean z) {
+    }
+
+    private final void n1(kx6 kx6Var) {
+    }
+
+    private final void n2(d8c d8cVar) {
+    }
+
+    private final void o0(boolean z) {
+    }
+
+    private final void o1(kx6 kx6Var) {
+    }
+
+    private final void o2(imc imcVar) {
+    }
+
+    private final void p0(boolean z) {
+    }
+
+    private final void p1(kx6 kx6Var) {
+    }
+
+    private final void p2(imc imcVar) {
+    }
+
+    private final void q0(boolean z) {
+    }
+
+    private final void q1(kx6 kx6Var) {
+    }
+
+    private final void q2(imc imcVar) {
+    }
+
+    private final void r0(boolean z) {
+    }
+
+    private final void r1(int i) {
+    }
+
+    private final void r2(imc imcVar) {
+    }
+
+    private final void s(n00 n00Var) {
+    }
+
+    private final void s0(boolean z) {
+    }
+
+    private final void s2(float f) {
+    }
+
+    private final void t0(boolean z) {
+    }
+
+    private final void t1(int i) {
+    }
+
+    private final void t2(float f) {
+    }
+
+    private final void u(int i) {
+    }
+
+    private final void u0(boolean z) {
+    }
+
+    private final void u2(float f) {
+    }
+
+    private final void v1(int i) {
+    }
+
+    private final void v2(float f) {
+    }
+
+    private final void w(int i) {
+    }
+
+    private final void w2(float f) {
+    }
+
+    private final void x1(int i) {
+    }
+
+    private final void y(int i) {
+    }
+
+    private final void z1(int i) {
+    }
+
+    private final void K0(int i, boolean z) {
+    }
+
+    private final void L0(int i, boolean z) {
+    }
+
+    private final void M0(int i, boolean z) {
+    }
+
+    private final void N0(int i, boolean z) {
+    }
+
+    private final void O0(int i, boolean z) {
+    }
+
+    private final void U1(int i, int i2) {
+    }
+
+    private final void V1(int i, int i2) {
+    }
+
+    private final void W1(int i, int i2) {
+    }
+
+    private final void X1(int i, int i2) {
+    }
+
+    private final void Y1(int i, int i2) {
+    }
+
+    private final void Z1(xxb xxbVar, int i) {
+    }
+
+    private final void a2(xxb xxbVar, int i) {
+    }
+
+    private final void b2(xxb xxbVar, int i) {
+    }
+
+    private final void c2(xxb xxbVar, int i) {
+    }
+
+    private final void d2(xxb xxbVar, int i) {
+    }
+
+    private final void i1(int i, boolean z) {
+    }
+
+    private final void j1(int i, boolean z) {
+    }
+
+    private final void k1(int i, boolean z) {
+    }
+
+    private final void l1(int i, boolean z) {
+    }
+
+    private final void v0(int i, cx6 cx6Var) {
+    }
+
+    private final void w0(int i, cx6 cx6Var) {
+    }
+
+    private final void x0(int i, cx6 cx6Var) {
+    }
+
+    private final void y0(int i, cx6 cx6Var) {
+    }
+
+    private final void z0(int i, cx6 cx6Var) {
+    }
+
+    private final void A1(int i, il8 il8Var, il8 il8Var2) {
+    }
+
+    private final void s1(int i, il8 il8Var, il8 il8Var2) {
+    }
+
+    private final void u1(int i, il8 il8Var, il8 il8Var2) {
+    }
+
+    private final void w1(int i, il8 il8Var, il8 il8Var2) {
+    }
+
+    private final void y1(int i, il8 il8Var, il8 il8Var2) {
+    }
 }

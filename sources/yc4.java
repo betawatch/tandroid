@@ -1,35 +1,36 @@
 // default package
 
-/* compiled from: r8-map-id-f62e236920763c998eb624a0ee24bec0d616b5d14d253ce5ce80e1d3a8d76c43 */
+/* compiled from: r8-map-id-a1fbd2bd6d1f506293aad2a8b3024b9d8b92e90e827b38a0958e3a1a37fff2c9 */
 /* loaded from: classes.dex */
-public final /* synthetic */ class yc4 implements Runnable {
-    public final /* synthetic */ byte a;
-    public final /* synthetic */ dd4 b;
+public final class yc4 {
+    public long a;
+    public int b;
+    public final long c;
+    public final long d;
+    public final int e;
+    public final float f;
+    public final float g;
+    public final float h;
+    public final float i;
+    public final xc4 j;
 
-    public /* synthetic */ yc4(dd4 dd4Var, byte b) {
-        this.a = b;
-        this.b = dd4Var;
+    public yc4(long j, int i, long j2, float f, float f2, float f3, float f4, xc4 xc4Var) {
+        this.c = j;
+        this.e = i;
+        this.d = j2;
+        this.f = f;
+        this.g = f2;
+        this.h = f3;
+        this.i = f4;
+        this.j = xc4Var;
     }
 
-    @Override // java.lang.Runnable
-    public final void run() {
-        byte b = this.a;
-        dd4 dd4Var = this.b;
-        switch (b) {
-            case 0:
-                Runnable runnable = dd4Var.l;
-                if (runnable != null) {
-                    runnable.run();
-                    break;
-                }
-                break;
-            default:
-                Runnable runnable2 = dd4Var.l;
-                if (runnable2 != null) {
-                    runnable2.run();
-                    break;
-                }
-                break;
-        }
+    public final String a() {
+        StringBuilder sb = new StringBuilder();
+        sb.append(this.c);
+        sb.append(":");
+        long j = this.d;
+        sb.append(j != 0 ? ny6.n(j, "g") : Integer.valueOf(this.e));
+        return sb.toString();
     }
 }

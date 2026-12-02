@@ -1,54 +1,78 @@
 // default package
 
-import android.text.TextPaint;
-import android.text.style.ClickableSpan;
-import android.view.View;
-import org.telegram.tgnet.TLRPC;
-import org.telegram.tgnet.tl.TL_fragment;
+import android.animation.Animator;
+import android.animation.AnimatorListenerAdapter;
+import android.app.Activity;
+import android.graphics.RectF;
+import org.telegram.ui.ActionBar.e;
 import org.telegram.ui.ProfileActivity;
 
-/* compiled from: r8-map-id-f62e236920763c998eb624a0ee24bec0d616b5d14d253ce5ce80e1d3a8d76c43 */
+/* compiled from: r8-map-id-a1fbd2bd6d1f506293aad2a8b3024b9d8b92e90e827b38a0958e3a1a37fff2c9 */
 /* loaded from: classes2.dex */
-public final class hw8 extends ClickableSpan {
-    public final /* synthetic */ TLRPC.TL_username a;
-    public final /* synthetic */ String b;
-    public final /* synthetic */ pw8 c;
+public final class hw8 extends AnimatorListenerAdapter {
+    public final /* synthetic */ byte a;
+    public final /* synthetic */ boolean b;
+    public final /* synthetic */ ProfileActivity c;
 
-    public hw8(pw8 pw8Var, TLRPC.TL_username tL_username, String str) {
-        this.c = pw8Var;
-        this.a = tL_username;
-        this.b = str;
+    public /* synthetic */ hw8(ProfileActivity profileActivity, boolean z, byte b) {
+        this.a = b;
+        this.c = profileActivity;
+        this.b = z;
     }
 
-    @Override // android.text.style.ClickableSpan
-    public final void onClick(View view) {
-        TLRPC.TL_username tL_username = this.a;
-        boolean z = tL_username.editable;
-        ProfileActivity profileActivity = this.c.e;
-        if (!z) {
-            if (profileActivity.o5 != this) {
-                profileActivity.w3(this);
-                TL_fragment.TL_getCollectibleInfo tL_getCollectibleInfo = new TL_fragment.TL_getCollectibleInfo();
-                TL_fragment.TL_inputCollectibleUsername tL_inputCollectibleUsername = new TL_fragment.TL_inputCollectibleUsername();
-                tL_inputCollectibleUsername.username = tL_username.username;
-                tL_getCollectibleInfo.collectible = tL_inputCollectibleUsername;
-                profileActivity.getConnectionsManager().bindRequestToGuid(profileActivity.getConnectionsManager().sendRequest(tL_getCollectibleInfo, new bp7(this, tL_username, (byte) 15)), profileActivity.getClassGuid());
-                return;
-            }
-            return;
-        }
-        profileActivity.w3(null);
-        String str = profileActivity.getMessagesController().N2 + "/" + this.b;
-        TLRPC.Chat chat = profileActivity.F2;
-        if (chat == null || !chat.noforwards) {
-            gl.g(str);
-            profileActivity.M.j(56, 0L, null);
+    @Override // android.animation.AnimatorListenerAdapter, android.animation.Animator.AnimatorListener
+    public final void onAnimationCancel(Animator animator) {
+        switch (this.a) {
+            case 1:
+                this.c.g0 = null;
+                break;
+            default:
+                super.onAnimationCancel(animator);
+                break;
         }
     }
 
-    @Override // android.text.style.ClickableSpan, android.text.style.CharacterStyle
-    public final void updateDrawState(TextPaint textPaint) {
-        textPaint.setUnderlineText(false);
-        textPaint.setColor(textPaint.linkColor);
+    @Override // android.animation.AnimatorListenerAdapter, android.animation.Animator.AnimatorListener
+    public final void onAnimationEnd(Animator animator) {
+        int i;
+        qf5 qf5Var;
+        byte b = this.a;
+        boolean z = this.b;
+        ProfileActivity profileActivity = this.c;
+        switch (b) {
+            case 0:
+                RectF rectF = ProfileActivity.Z6;
+                profileActivity.g4(z);
+                profileActivity.Y.setClickable(true);
+                if (z) {
+                    ira iraVar = profileActivity.U0;
+                    if (iraVar.G.getWidth() != 0 && !iraVar.e.isFocused()) {
+                        iraVar.e.requestFocus();
+                        ol.F3(iraVar.e);
+                    }
+                }
+                profileActivity.O2(true);
+                profileActivity.W1 = null;
+                profileActivity.fragmentView.invalidate();
+                if (z) {
+                    profileActivity.Y4 = true;
+                    profileActivity.j3();
+                    Activity parentActivity = profileActivity.getParentActivity();
+                    i = ((e) profileActivity).classGuid;
+                    ol.W2(parentActivity, i);
+                    profileActivity.P.setPreventMoving(false);
+                    break;
+                }
+                break;
+            default:
+                if (profileActivity.g0 != null && (qf5Var = profileActivity.h0) != null) {
+                    if (!z) {
+                        qf5Var.setVisibility(4);
+                    }
+                    profileActivity.g0 = null;
+                    break;
+                }
+                break;
+        }
     }
 }

@@ -1,168 +1,115 @@
 // default package
 
-import java.lang.ref.Reference;
-import java.lang.ref.WeakReference;
-import java.util.ArrayList;
-import java.util.Collections;
-import java.util.Iterator;
-import java.util.concurrent.Semaphore;
+import android.graphics.PointF;
+import android.util.Log;
+import android.view.View;
+import androidx.recyclerview.widget.RecyclerView;
+import org.telegram.tgnet.TLObject;
 
-/* compiled from: r8-map-id-f62e236920763c998eb624a0ee24bec0d616b5d14d253ce5ce80e1d3a8d76c43 */
+/* compiled from: r8-map-id-a1fbd2bd6d1f506293aad2a8b3024b9d8b92e90e827b38a0958e3a1a37fff2c9 */
 /* loaded from: classes.dex */
-public final class ld9 implements Iterable {
-    public final boolean a;
-    public final ArrayList b;
-    public final ArrayList c;
-    public final ArrayList d;
+public abstract class ld9 {
+    public int a = -1;
+    public RecyclerView b;
+    public ad9 c;
+    public boolean d;
     public boolean e;
-    public final Semaphore f;
-    public ld9 h;
-    public kd9 n;
-
-    public ld9(int i, boolean z) {
-        this.c = new ArrayList();
-        this.d = new ArrayList();
-        this.f = z ? new Semaphore(1) : null;
-        this.a = true;
-        this.b = new ArrayList();
-    }
-
-    public final boolean add(Object obj) {
-        synchronized (this.b) {
-            boolean z = false;
-            if (indexOf(obj) != -1) {
-                return false;
-            }
-            if (!this.e) {
-                this.b.add(new WeakReference(obj));
-                return true;
-            }
-            ArrayList arrayList = this.d;
-            boolean z2 = false;
-            for (int size = arrayList.size() - 1; size >= 0; size--) {
-                Reference reference = (Reference) arrayList.get(size);
-                Object obj2 = reference != null ? reference.get() : null;
-                if (obj2 == null) {
-                    arrayList.remove(size);
-                } else if (obj2 == obj) {
-                    z2 = true;
-                }
-            }
-            if (!z2) {
-                arrayList.add(new WeakReference(obj));
-                z = true;
-            }
-            b3f.a(this.c, obj);
-            return z;
-        }
-    }
-
-    public final void clear() {
-        synchronized (this.b) {
-            boolean z = this.e;
-            ArrayList arrayList = this.b;
-            if (z) {
-                int size = arrayList.size();
-                int i = 0;
-                while (i < size) {
-                    Object obj = arrayList.get(i);
-                    i++;
-                    Reference reference = (Reference) obj;
-                    if (!this.c.contains(reference)) {
-                        this.c.add(reference);
-                    }
-                    b3f.a(this.d, reference.get());
-                }
-            } else {
-                arrayList.clear();
-            }
-        }
-    }
-
-    public final int indexOf(Object obj) {
-        if (obj == null) {
-            return -1;
-        }
-        ArrayList arrayList = this.b;
-        for (int size = arrayList.size() - 1; size >= 0; size--) {
-            if (((Reference) arrayList.get(size)).get() == obj) {
-                return size;
-            }
-        }
-        return -1;
-    }
-
-    public final boolean isEmpty() {
-        synchronized (this.b) {
-            boolean z = this.e;
-            ArrayList arrayList = this.b;
-            if (z) {
-                return arrayList.isEmpty() && this.d.isEmpty();
-            }
-            if (arrayList != null) {
-                for (int size = arrayList.size() - 2; size >= 0; size--) {
-                    if (((Reference) arrayList.get(size)).get() == null) {
-                        arrayList.remove(size);
-                    }
-                }
-            }
-            return this.b.isEmpty();
-        }
-    }
-
-    @Override // java.lang.Iterable
-    public final Iterator iterator() {
-        kd9 kd9Var;
-        Semaphore semaphore = this.f;
-        if (semaphore != null) {
-            semaphore.acquireUninterruptibly();
-        }
-        synchronized (this.b) {
-            if (!this.a) {
-                if (this.b.isEmpty()) {
-                    return Collections.emptyIterator();
-                }
-                return new kd9(this);
-            }
-            if (this.e) {
-                throw new IllegalStateException();
-            }
-            this.e = true;
-            kd9 kd9Var2 = this.n;
-            if (kd9Var2 == null) {
-                kd9Var = new kd9(this);
-                this.n = kd9Var;
-            } else {
-                kd9Var2.a = this.b.size();
-                kd9Var = this.n;
-                kd9Var.b = null;
-            }
-            return kd9Var;
-        }
-    }
-
-    public final boolean remove(Object obj) {
-        synchronized (this.b) {
-            int indexOf = indexOf(obj);
-            if (indexOf == -1) {
-                return false;
-            }
-            boolean z = this.e;
-            ArrayList arrayList = this.b;
-            if (z) {
-                Reference reference = (Reference) arrayList.get(indexOf);
-                if (!this.c.contains(reference)) {
-                    this.c.add(reference);
-                }
-                b3f.a(this.d, reference.get());
-            } else {
-                arrayList.remove(indexOf);
-            }
-            return true;
-        }
-    }
+    public View f;
+    public final kd9 g;
+    public boolean h;
 
     public ld9() {
-        this(0, false);
+        kd9 kd9Var = new kd9();
+        kd9Var.d = -1;
+        kd9Var.f = false;
+        kd9Var.g = 0;
+        kd9Var.a = 0;
+        kd9Var.b = 0;
+        kd9Var.c = TLObject.FLAG_31;
+        kd9Var.e = null;
+        this.g = kd9Var;
+    }
+
+    public static void b(PointF pointF) {
+        float f = pointF.x;
+        float f2 = pointF.y;
+        float sqrt = (float) Math.sqrt((f2 * f2) + (f * f));
+        pointF.x /= sqrt;
+        pointF.y /= sqrt;
+    }
+
+    public PointF a(int i) {
+        ad9 ad9Var = this.c;
+        if (ad9Var instanceof v86) {
+            return ((v86) ad9Var).D0(i);
+        }
+        Log.w("RecyclerView", "You should override computeScrollVectorForPosition when the LayoutManager does not implement " + v86.class.getCanonicalName());
+        return null;
+    }
+
+    public final void c(int i, int i2) {
+        PointF a;
+        RecyclerView recyclerView = this.b;
+        if (this.a == -1 || recyclerView == null) {
+            h();
+        }
+        if (this.d && this.f == null && this.c != null && (a = a(this.a)) != null) {
+            float f = a.x;
+            if (f != 0.0f || a.y != 0.0f) {
+                recyclerView.y0((int) Math.signum(f), (int) Math.signum(a.y), null);
+            }
+        }
+        this.d = false;
+        View view = this.f;
+        kd9 kd9Var = this.g;
+        if (view != null) {
+            this.b.getClass();
+            if (RecyclerView.T(view) == this.a) {
+                View view2 = this.f;
+                md9 md9Var = recyclerView.v0;
+                g(view2, kd9Var);
+                kd9Var.a(recyclerView);
+                h();
+            } else {
+                Log.e("RecyclerView", "Passed over target position while smooth scrolling.");
+                this.f = null;
+            }
+        }
+        if (this.e) {
+            md9 md9Var2 = recyclerView.v0;
+            d(i, i2, kd9Var);
+            boolean z = kd9Var.d >= 0;
+            kd9Var.a(recyclerView);
+            if (z && this.e) {
+                this.d = true;
+                recyclerView.s0.a();
+            }
+        }
+    }
+
+    public abstract void d(int i, int i2, kd9 kd9Var);
+
+    public abstract void f();
+
+    public abstract void g(View view, kd9 kd9Var);
+
+    public final void h() {
+        if (this.e) {
+            this.e = false;
+            f();
+            this.b.v0.a = -1;
+            this.f = null;
+            this.a = -1;
+            this.d = false;
+            ad9 ad9Var = this.c;
+            if (ad9Var.e == this) {
+                ad9Var.e = null;
+            }
+            this.c = null;
+            this.b = null;
+        }
+    }
+
+    public void e() {
     }
 }

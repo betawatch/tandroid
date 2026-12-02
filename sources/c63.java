@@ -1,65 +1,75 @@
 // default package
 
-import android.database.Cursor;
-import android.util.Log;
-import android.widget.Filter;
-import androidx.appcompat.widget.SearchView;
+import android.graphics.drawable.Drawable;
 
-/* compiled from: r8-map-id-f62e236920763c998eb624a0ee24bec0d616b5d14d253ce5ce80e1d3a8d76c43 */
-/* loaded from: classes.dex */
-public final class c63 extends Filter {
-    public b63 a;
+/* compiled from: r8-map-id-a1fbd2bd6d1f506293aad2a8b3024b9d8b92e90e827b38a0958e3a1a37fff2c9 */
+/* loaded from: classes2.dex */
+public final class c63 implements Drawable.Callback {
+    public final /* synthetic */ byte a;
+    public final /* synthetic */ d63 b;
 
-    @Override // android.widget.Filter
-    public final CharSequence convertResultToString(Object obj) {
-        return this.a.c((Cursor) obj);
+    public /* synthetic */ c63(d63 d63Var, byte b) {
+        this.a = b;
+        this.b = d63Var;
     }
 
-    /* JADX WARN: Removed duplicated region for block: B:14:0x0038  */
-    /* JADX WARN: Removed duplicated region for block: B:17:0x0041  */
-    @Override // android.widget.Filter
-    /*
-        Code decompiled incorrectly, please refer to instructions dump.
-    */
-    public final Filter.FilterResults performFiltering(CharSequence charSequence) {
-        Cursor cursor;
-        jkb jkbVar = (jkb) this.a;
-        SearchView searchView = jkbVar.w;
-        String charSequence2 = charSequence == null ? "" : charSequence.toString();
-        if (searchView.getVisibility() == 0 && searchView.getWindowVisibility() == 0) {
-            try {
-                cursor = jkbVar.f(jkbVar.x, charSequence2);
-            } catch (RuntimeException e) {
-                Log.w("SuggestionsAdapter", "Search suggestions query threw an exception.", e);
-            }
-            if (cursor != null) {
-                cursor.getCount();
-                Filter.FilterResults filterResults = new Filter.FilterResults();
-                if (cursor == null) {
-                    filterResults.count = cursor.getCount();
-                    filterResults.values = cursor;
-                } else {
-                    filterResults.count = 0;
-                    filterResults.values = null;
+    @Override // android.graphics.drawable.Drawable.Callback
+    public final void invalidateDrawable(Drawable drawable) {
+        byte b = this.a;
+        d63 d63Var = this.b;
+        switch (b) {
+            case 0:
+                if (d63Var.c < 1.0f) {
+                    d63Var.invalidateSelf();
+                    break;
                 }
-                return filterResults;
-            }
+                break;
+            default:
+                if (d63Var.c > 0.0f) {
+                    d63Var.invalidateSelf();
+                    break;
+                }
+                break;
         }
-        cursor = null;
-        Filter.FilterResults filterResults2 = new Filter.FilterResults();
-        if (cursor == null) {
-        }
-        return filterResults2;
     }
 
-    @Override // android.widget.Filter
-    public final void publishResults(CharSequence charSequence, Filter.FilterResults filterResults) {
-        b63 b63Var = this.a;
-        Cursor cursor = b63Var.c;
-        Object obj = filterResults.values;
-        if (obj == null || obj == cursor) {
-            return;
+    @Override // android.graphics.drawable.Drawable.Callback
+    public final void scheduleDrawable(Drawable drawable, Runnable runnable, long j) {
+        byte b = this.a;
+        d63 d63Var = this.b;
+        switch (b) {
+            case 0:
+                if (d63Var.c < 1.0f) {
+                    d63Var.scheduleSelf(runnable, j);
+                    break;
+                }
+                break;
+            default:
+                if (d63Var.c > 0.0f) {
+                    d63Var.scheduleSelf(runnable, j);
+                    break;
+                }
+                break;
         }
-        b63Var.b((Cursor) obj);
+    }
+
+    @Override // android.graphics.drawable.Drawable.Callback
+    public final void unscheduleDrawable(Drawable drawable, Runnable runnable) {
+        byte b = this.a;
+        d63 d63Var = this.b;
+        switch (b) {
+            case 0:
+                if (d63Var.c < 1.0f) {
+                    d63Var.unscheduleSelf(runnable);
+                    break;
+                }
+                break;
+            default:
+                if (d63Var.c > 0.0f) {
+                    d63Var.unscheduleSelf(runnable);
+                    break;
+                }
+                break;
+        }
     }
 }

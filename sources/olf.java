@@ -1,13 +1,36 @@
 // default package
 
-import android.os.Build;
-
-/* compiled from: r8-map-id-f62e236920763c998eb624a0ee24bec0d616b5d14d253ce5ce80e1d3a8d76c43 */
+/* compiled from: r8-map-id-a1fbd2bd6d1f506293aad2a8b3024b9d8b92e90e827b38a0958e3a1a37fff2c9 */
 /* loaded from: classes.dex */
-public abstract class olf {
-    public static final int a;
+public final class olf extends dqf {
+    private static final olf zzb;
+    private int zzd;
+    private kef zze;
 
     static {
-        a = Build.VERSION.SDK_INT >= 31 ? 33554432 : 0;
+        olf olfVar = new olf();
+        zzb = olfVar;
+        dqf.e(olf.class, olfVar);
+    }
+
+    @Override // dqf
+    public final Object h(int i, dqf dqfVar) {
+        int i2 = i - 1;
+        if (i2 == 0) {
+            return (byte) 1;
+        }
+        if (i2 == 2) {
+            return new asf(zzb, "\u0001\u0001\u0000\u0001\u0001\u0001\u0001\u0000\u0000\u0000\u0001ဉ\u0000", new Object[]{"zzd", "zze"});
+        }
+        if (i2 == 3) {
+            return new olf();
+        }
+        if (i2 == 4) {
+            return new ekf(zzb);
+        }
+        if (i2 != 5) {
+            return null;
+        }
+        return zzb;
     }
 }

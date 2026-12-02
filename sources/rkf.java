@@ -1,39 +1,26 @@
 // default package
 
-/* compiled from: r8-map-id-f62e236920763c998eb624a0ee24bec0d616b5d14d253ce5ce80e1d3a8d76c43 */
-/* loaded from: classes.dex */
-public final class rkf extends dpf {
-    private static final rkf zzb;
-    private int zzd;
-    private long zze;
-    private boolean zzf;
-    private long zzg;
-    private boolean zzh;
+import com.google.android.gms.common.api.Status;
 
-    static {
-        rkf rkfVar = new rkf();
-        zzb = rkfVar;
-        dpf.e(rkf.class, rkfVar);
+/* compiled from: r8-map-id-a1fbd2bd6d1f506293aad2a8b3024b9d8b92e90e827b38a0958e3a1a37fff2c9 */
+/* loaded from: classes.dex */
+public final class rkf implements tj9 {
+    public final Status a;
+    public final is b;
+    public final String c;
+    public final String d;
+    public final boolean e;
+
+    public rkf(Status status, is isVar, String str, String str2, boolean z) {
+        this.a = status;
+        this.b = isVar;
+        this.c = str;
+        this.d = str2;
+        this.e = z;
     }
 
-    @Override // dpf
-    public final Object h(int i, dpf dpfVar) {
-        int i2 = i - 1;
-        if (i2 == 0) {
-            return (byte) 1;
-        }
-        if (i2 == 2) {
-            return new arf(zzb, "\u0001\u0004\u0000\u0001\u0001\u0004\u0004\u0000\u0000\u0000\u0001ဂ\u0000\u0002ဇ\u0001\u0003ဂ\u0002\u0004ဇ\u0003", new Object[]{"zzd", "zze", "zzf", "zzg", "zzh"});
-        }
-        if (i2 == 3) {
-            return new rkf();
-        }
-        if (i2 == 4) {
-            return new ejf(zzb);
-        }
-        if (i2 != 5) {
-            return null;
-        }
-        return zzb;
+    @Override // tj9
+    public final Status a() {
+        return this.a;
     }
 }

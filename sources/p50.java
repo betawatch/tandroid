@@ -1,45 +1,11 @@
 // default package
 
-import android.accounts.AbstractAccountAuthenticator;
-import android.accounts.Account;
-import android.accounts.AccountAuthenticatorResponse;
-import android.os.Bundle;
+import android.hardware.biometrics.BiometricPrompt$AuthenticationCallback;
 
-/* compiled from: r8-map-id-f62e236920763c998eb624a0ee24bec0d616b5d14d253ce5ce80e1d3a8d76c43 */
+/* compiled from: r8-map-id-a1fbd2bd6d1f506293aad2a8b3024b9d8b92e90e827b38a0958e3a1a37fff2c9 */
 /* loaded from: classes.dex */
-public final class p50 extends AbstractAccountAuthenticator {
-    @Override // android.accounts.AbstractAccountAuthenticator
-    public final Bundle addAccount(AccountAuthenticatorResponse accountAuthenticatorResponse, String str, String str2, String[] strArr, Bundle bundle) {
-        return null;
-    }
-
-    @Override // android.accounts.AbstractAccountAuthenticator
-    public final Bundle confirmCredentials(AccountAuthenticatorResponse accountAuthenticatorResponse, Account account, Bundle bundle) {
-        return null;
-    }
-
-    @Override // android.accounts.AbstractAccountAuthenticator
-    public final Bundle editProperties(AccountAuthenticatorResponse accountAuthenticatorResponse, String str) {
-        return null;
-    }
-
-    @Override // android.accounts.AbstractAccountAuthenticator
-    public final Bundle getAuthToken(AccountAuthenticatorResponse accountAuthenticatorResponse, Account account, String str, Bundle bundle) {
-        return null;
-    }
-
-    @Override // android.accounts.AbstractAccountAuthenticator
-    public final String getAuthTokenLabel(String str) {
-        return null;
-    }
-
-    @Override // android.accounts.AbstractAccountAuthenticator
-    public final Bundle hasFeatures(AccountAuthenticatorResponse accountAuthenticatorResponse, Account account, String[] strArr) {
-        return null;
-    }
-
-    @Override // android.accounts.AbstractAccountAuthenticator
-    public final Bundle updateCredentials(AccountAuthenticatorResponse accountAuthenticatorResponse, Account account, String str, Bundle bundle) {
-        return null;
+public abstract class p50 {
+    public static BiometricPrompt$AuthenticationCallback a(r50 r50Var) {
+        return new o50(r50Var);
     }
 }

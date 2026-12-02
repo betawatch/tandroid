@@ -1,36 +1,28 @@
 // default package
 
-/* compiled from: r8-map-id-f62e236920763c998eb624a0ee24bec0d616b5d14d253ce5ce80e1d3a8d76c43 */
+/* compiled from: r8-map-id-a1fbd2bd6d1f506293aad2a8b3024b9d8b92e90e827b38a0958e3a1a37fff2c9 */
 /* loaded from: classes.dex */
-public final class ms5 extends or5 {
-    public final /* synthetic */ xr5 c;
+public final class ms5 {
+    public final Object a;
+    public final Object b;
+    public final Object c;
 
-    public ms5(xr5 xr5Var) {
-        this.c = xr5Var;
+    public ms5(Object obj, Object obj2, Object obj3) {
+        this.a = obj;
+        this.b = obj2;
+        this.c = obj3;
     }
 
-    @Override // java.util.List
-    public final Object get(int i) {
-        xr5 xr5Var = this.c;
-        switch (xr5Var.d) {
-            case 0:
-                ev7 ev7Var = ((je9) xr5Var.e).e;
-                y1f.j(i, ev7Var.c);
-                return new dv7(ev7Var, i);
-            default:
-                ev7 ev7Var2 = ((je9) xr5Var.e).e;
-                y1f.j(i, ev7Var2.c);
-                return ev7Var2.a[i];
-        }
-    }
-
-    @Override // ir5
-    public final boolean m() {
-        return this.c.m();
-    }
-
-    @Override // java.util.AbstractCollection, java.util.Collection, java.util.List
-    public final int size() {
-        return this.c.size();
+    public final IllegalArgumentException a() {
+        StringBuilder sb = new StringBuilder("Multiple entries with same key: ");
+        Object obj = this.a;
+        sb.append(obj);
+        sb.append("=");
+        sb.append(this.b);
+        sb.append(" and ");
+        sb.append(obj);
+        sb.append("=");
+        sb.append(this.c);
+        return new IllegalArgumentException(sb.toString());
     }
 }

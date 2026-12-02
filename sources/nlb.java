@@ -1,34 +1,44 @@
 // default package
 
-import android.content.Context;
-import android.graphics.Canvas;
-import android.graphics.Paint;
+import android.view.MenuItem;
+import java.lang.reflect.Method;
 
-/* compiled from: r8-map-id-f62e236920763c998eb624a0ee24bec0d616b5d14d253ce5ce80e1d3a8d76c43 */
-/* loaded from: classes2.dex */
-public final class nlb extends pu7 {
-    public final /* synthetic */ olb z0;
+/* compiled from: r8-map-id-a1fbd2bd6d1f506293aad2a8b3024b9d8b92e90e827b38a0958e3a1a37fff2c9 */
+/* loaded from: classes.dex */
+public final class nlb implements MenuItem.OnMenuItemClickListener {
+    public static final Class[] d = {MenuItem.class};
+    public final /* synthetic */ byte a = 0;
+    public Object b;
+    public Object c;
 
-    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
-    public nlb(olb olbVar, Context context) {
-        super(13, null, context);
-        this.z0 = olbVar;
+    public nlb(l67 l67Var, MenuItem.OnMenuItemClickListener onMenuItemClickListener) {
+        this.c = l67Var;
+        this.b = onMenuItemClickListener;
     }
 
-    @Override // pu7, android.widget.LinearLayout, android.view.View
-    public final void onDraw(Canvas canvas) {
-        int w0 = etb.w0(null, etb.j5, false);
-        olb olbVar = this.z0;
-        Paint paint = olbVar.e;
-        if (w0 != olbVar.a) {
-            olbVar.a = w0;
-            setTextColor(w0);
+    @Override // android.view.MenuItem.OnMenuItemClickListener
+    public final boolean onMenuItemClick(MenuItem menuItem) {
+        switch (this.a) {
+            case 0:
+                Object obj = this.b;
+                Method method = (Method) this.c;
+                boolean z = false;
+                try {
+                    if (method.getReturnType() == Boolean.TYPE) {
+                        z = ((Boolean) method.invoke(obj, menuItem)).booleanValue();
+                    } else {
+                        method.invoke(obj, menuItem);
+                        z = true;
+                    }
+                } catch (Exception e) {
+                    knb.h(e);
+                }
+                return z;
+            default:
+                return ((MenuItem.OnMenuItemClickListener) this.b).onMenuItemClick(((l67) this.c).f(menuItem));
         }
-        super.onDraw(canvas);
-        float M = gl.M(31.0f);
-        paint.setColor(etb.w0(null, etb.h7, false));
-        canvas.drawLine(gl.M(2.0f), M, getMeasuredWidth() - gl.M(2.0f), M, paint);
-        float measuredHeight = getMeasuredHeight() - gl.M(31.0f);
-        canvas.drawLine(gl.M(2.0f), measuredHeight, getMeasuredWidth() - gl.M(2.0f), measuredHeight, paint);
+    }
+
+    public /* synthetic */ nlb() {
     }
 }

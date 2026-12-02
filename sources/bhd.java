@@ -1,77 +1,37 @@
 // default package
 
-import android.content.Context;
-import android.os.Looper;
-import android.os.Parcel;
-import android.util.Log;
-import j$.util.DesugarCollections;
-import java.util.HashSet;
 import java.util.Iterator;
-import java.util.Set;
 
-/* compiled from: r8-map-id-f62e236920763c998eb624a0ee24bec0d616b5d14d253ce5ce80e1d3a8d76c43 */
+/* compiled from: r8-map-id-a1fbd2bd6d1f506293aad2a8b3024b9d8b92e90e827b38a0958e3a1a37fff2c9 */
 /* loaded from: classes.dex */
-public final class bhd extends n9d {
-    public static final oh6 d = new oh6("AppVisibilityProxy", null);
-    public static final boolean e = true;
-    public final Set b;
-    public byte c;
+public final class bhd extends rsf {
+    public final transient nhd h;
+    public final transient dhd n;
 
-    public bhd() {
-        super("com.google.android.gms.cast.framework.IAppVisibilityListener", (byte) 4);
-        this.b = DesugarCollections.synchronizedSet(new HashSet());
-        this.c = e ? (byte) 1 : (byte) 0;
+    public bhd(nhd nhdVar, dhd dhdVar) {
+        super((byte) 3);
+        this.h = nhdVar;
+        this.n = dhdVar;
     }
 
-    @Override // n9d
-    public final boolean d(int i, Parcel parcel, Parcel parcel2) {
-        if (i == 1) {
-            jv7 jv7Var = new jv7(this);
-            parcel2.writeNoException();
-            tqd.d(parcel2, jv7Var);
-            return true;
-        }
-        Set set = this.b;
-        oh6 oh6Var = d;
-        byte b = 0;
-        if (i == 2) {
-            Log.i(oh6Var.a, oh6Var.d("onAppEnteredForeground", new Object[0]));
-            this.c = (byte) 1;
-            Iterator it = set.iterator();
-            while (it.hasNext()) {
-                ((ald) it.next()).a.m();
-            }
-            parcel2.writeNoException();
-            return true;
-        }
-        if (i != 3) {
-            if (i != 4) {
-                return false;
-            }
-            parcel2.writeNoException();
-            parcel2.writeInt(12451000);
-            return true;
-        }
-        Log.i(oh6Var.a, oh6Var.d("onAppEnteredBackground", new Object[0]));
-        this.c = (byte) 2;
-        Iterator it2 = set.iterator();
-        while (it2.hasNext()) {
-            dld dldVar = ((ald) it2.next()).a;
-            dld.f.b("Stopping RouteDiscovery.", new Object[0]);
-            dldVar.c.clear();
-            if (Looper.myLooper() == Looper.getMainLooper()) {
-                xhb xhbVar = dldVar.e;
-                oz6 oz6Var = (oz6) xhbVar.c;
-                if (oz6Var == null) {
-                    oz6Var = oz6.d((Context) xhbVar.b);
-                    xhbVar.c = oz6Var;
-                }
-                oz6Var.h(dldVar);
-            } else {
-                new vd9(Looper.getMainLooper(), (byte) 3).post(new hkd(dldVar, b));
-            }
-        }
-        parcel2.writeNoException();
-        return true;
+    @Override // java.util.AbstractCollection, java.util.Collection, java.util.Set
+    public final boolean contains(Object obj) {
+        return this.h.get(obj) != null;
+    }
+
+    @Override // jkd
+    public final int h(Object[] objArr) {
+        return this.n.h(objArr);
+    }
+
+    @Override // java.util.AbstractCollection, java.util.Collection, java.lang.Iterable, java.util.Set
+    public final /* synthetic */ Iterator iterator() {
+        return this.n.listIterator(0);
+    }
+
+    @Override // java.util.AbstractCollection, java.util.Collection, java.util.Set
+    public final int size() {
+        this.h.getClass();
+        return 1;
     }
 }

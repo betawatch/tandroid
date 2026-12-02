@@ -1,16 +1,73 @@
 // default package
 
-import java.nio.ShortBuffer;
+import java.io.File;
 
-/* compiled from: r8-map-id-f62e236920763c998eb624a0ee24bec0d616b5d14d253ce5ce80e1d3a8d76c43 */
+/* compiled from: r8-map-id-a1fbd2bd6d1f506293aad2a8b3024b9d8b92e90e827b38a0958e3a1a37fff2c9 */
 /* loaded from: classes.dex */
-public interface s30 {
-    public static final rcf i = new rcf((byte) 18);
-    public static final nge j = new nge();
-    public static final pi5 k = new pi5(23);
-    public static final tk2 l = new tk2(27);
+public final /* synthetic */ class s30 implements Runnable {
+    public final /* synthetic */ byte a;
+    public final /* synthetic */ e40 b;
+    public final /* synthetic */ c40 c;
 
-    void j0(ShortBuffer shortBuffer, int i2, ShortBuffer shortBuffer2, int i3);
+    public /* synthetic */ s30(e40 e40Var, c40 c40Var, int i) {
+        this.a = (byte) 4;
+        this.b = e40Var;
+        this.c = c40Var;
+    }
 
-    int p1(int i2, int i3, int i4);
+    @Override // java.lang.Runnable
+    public final void run() {
+        File file;
+        switch (this.a) {
+            case 0:
+                e40 e40Var = this.b;
+                c40 c40Var = this.c;
+                e40Var.g.J(c40Var.a, c40Var.b);
+                return;
+            case 1:
+                e40 e40Var2 = this.b;
+                c40 c40Var2 = this.c;
+                aj2 aj2Var = e40Var2.g;
+                long j = c40Var2.a;
+                aj2Var.getClass();
+                return;
+            case 2:
+                e40 e40Var3 = this.b;
+                c40 c40Var3 = this.c;
+                e40Var3.g.J(c40Var3.a, c40Var3.b);
+                return;
+            case 3:
+                e40 e40Var4 = this.b;
+                c40 c40Var4 = this.c;
+                aj2 aj2Var2 = e40Var4.g;
+                long j2 = c40Var4.a;
+                aj2Var2.getClass();
+                return;
+            default:
+                e40 e40Var5 = this.b;
+                c40 c40Var5 = this.c;
+                aj2 aj2Var3 = e40Var5.g;
+                long j3 = c40Var5.a;
+                synchronized (((r30) aj2Var3.c).c) {
+                    file = (File) ((r30) aj2Var3.c).d.remove(Long.valueOf(j3));
+                }
+                if (file != null) {
+                    ((r30) aj2Var3.c).a.post(new q30(aj2Var3, j3, (rr6) aj2Var3.b, file, (byte) 0));
+                    return;
+                }
+                return;
+        }
+    }
+
+    public /* synthetic */ s30(e40 e40Var, c40 c40Var, long j, long j2, byte b) {
+        this.a = b;
+        this.b = e40Var;
+        this.c = c40Var;
+    }
+
+    public /* synthetic */ s30(e40 e40Var, c40 c40Var, Exception exc) {
+        this.a = (byte) 3;
+        this.b = e40Var;
+        this.c = c40Var;
+    }
 }

@@ -1,77 +1,35 @@
 // default package
 
-import android.animation.Animator;
-import android.animation.AnimatorListenerAdapter;
-import android.app.Activity;
-import android.graphics.RectF;
-import org.telegram.ui.ActionBar.e;
+import android.graphics.Paint;
 import org.telegram.ui.ProfileActivity;
 
-/* compiled from: r8-map-id-f62e236920763c998eb624a0ee24bec0d616b5d14d253ce5ce80e1d3a8d76c43 */
+/* compiled from: r8-map-id-a1fbd2bd6d1f506293aad2a8b3024b9d8b92e90e827b38a0958e3a1a37fff2c9 */
 /* loaded from: classes2.dex */
-public final class qv8 extends AnimatorListenerAdapter {
+public final class qv8 extends Paint {
     public final /* synthetic */ byte a;
-    public final /* synthetic */ boolean b;
-    public final /* synthetic */ ProfileActivity c;
+    public final /* synthetic */ Object b;
 
-    public /* synthetic */ qv8(ProfileActivity profileActivity, boolean z, byte b) {
+    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
+    public /* synthetic */ qv8(Object obj, byte b) {
+        super(1);
         this.a = b;
-        this.c = profileActivity;
-        this.b = z;
+        this.b = obj;
     }
 
-    @Override // android.animation.AnimatorListenerAdapter, android.animation.Animator.AnimatorListener
-    public final void onAnimationCancel(Animator animator) {
-        switch (this.a) {
-            case 1:
-                this.c.g0 = null;
-                break;
-            default:
-                super.onAnimationCancel(animator);
-                break;
-        }
-    }
-
-    @Override // android.animation.AnimatorListenerAdapter, android.animation.Animator.AnimatorListener
-    public final void onAnimationEnd(Animator animator) {
-        int i;
-        ve5 ve5Var;
+    @Override // android.graphics.Paint
+    public final void setAlpha(int i) {
         byte b = this.a;
-        boolean z = this.b;
-        ProfileActivity profileActivity = this.c;
+        Object obj = this.b;
         switch (b) {
             case 0:
-                RectF rectF = ProfileActivity.Z6;
-                profileActivity.g4(z);
-                profileActivity.Y.setClickable(true);
-                if (z) {
-                    sqa sqaVar = profileActivity.U0;
-                    if (sqaVar.G.getWidth() != 0 && !sqaVar.e.isFocused()) {
-                        sqaVar.e.requestFocus();
-                        gl.F3(sqaVar.e);
-                    }
-                }
-                profileActivity.O2(true);
-                profileActivity.W1 = null;
-                profileActivity.fragmentView.invalidate();
-                if (z) {
-                    profileActivity.Y4 = true;
-                    profileActivity.j3();
-                    Activity parentActivity = profileActivity.getParentActivity();
-                    i = ((e) profileActivity).classGuid;
-                    gl.W2(parentActivity, i);
-                    profileActivity.P.setPreventMoving(false);
-                    break;
-                }
+                super.setAlpha(i);
+                ((ProfileActivity) obj).fragmentView.invalidate();
                 break;
             default:
-                if (profileActivity.g0 != null && (ve5Var = profileActivity.h0) != null) {
-                    if (!z) {
-                        ve5Var.setVisibility(4);
-                    }
-                    profileActivity.g0 = null;
-                    break;
-                }
+                super.setAlpha(i);
+                wt9 wt9Var = (wt9) obj;
+                wt9Var.a.setAlpha(Math.round(i * 0.2f));
+                wt9Var.invalidate();
                 break;
         }
     }

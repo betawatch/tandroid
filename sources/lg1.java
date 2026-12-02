@@ -1,147 +1,71 @@
 // default package
 
-import android.app.Activity;
-import android.content.Context;
-import android.os.Build;
-import android.os.Handler;
-import android.os.Looper;
-import androidx.profileinstaller.ProfileInstallerInitializer;
-import java.util.Random;
-import java.util.concurrent.LinkedBlockingQueue;
-import java.util.concurrent.ThreadPoolExecutor;
-import java.util.concurrent.TimeUnit;
-import org.telegram.messenger.beta.R;
-import org.telegram.ui.LaunchActivity;
-import org.telegram.ui.PremiumPreviewFragment;
-import org.telegram.utils.twidget.z;
+import android.view.View;
+import org.telegram.messenger.ImageReceiver;
+import org.telegram.tgnet.TLRPC;
 
-/* compiled from: r8-map-id-f62e236920763c998eb624a0ee24bec0d616b5d14d253ce5ce80e1d3a8d76c43 */
-/* loaded from: classes.dex */
-public final /* synthetic */ class lg1 implements Runnable {
-    public final /* synthetic */ byte a;
-    public final /* synthetic */ Context b;
+/* compiled from: r8-map-id-a1fbd2bd6d1f506293aad2a8b3024b9d8b92e90e827b38a0958e3a1a37fff2c9 */
+/* loaded from: classes2.dex */
+public final class lg1 extends bi8 {
+    public final /* synthetic */ xg1 a;
 
-    public /* synthetic */ lg1(ProfileInstallerInitializer profileInstallerInitializer, Context context) {
-        this.a = (byte) 6;
-        this.b = context;
+    public lg1(xg1 xg1Var) {
+        this.a = xg1Var;
     }
 
-    @Override // java.lang.Runnable
-    public final void run() {
-        byte b = this.a;
-        byte b2 = 1;
-        Context context = this.b;
-        switch (b) {
-            case 0:
-                y01.u(context, ue6.M0(2131752473, null));
-                break;
-            case 1:
-                etb.J(context, false);
-                break;
-            case 2:
-                new wg5(context).show();
-                break;
-            case 3:
-                rd5.k(context);
-                break;
-            case 4:
-                y01.u(context, ue6.M0(2131744610, null));
-                break;
-            case 5:
-                Activity X = gl.X(context);
-                if (X == null) {
-                    X = LaunchActivity.H1;
+    @Override // bi8, hi8
+    public final ii8 M(t87 t87Var, TLRPC.FileLocation fileLocation, int i, boolean z, boolean z2) {
+        em1 em1Var;
+        t87 messageObject;
+        ld2 ld2Var;
+        t87 messageObject2;
+        xg1 xg1Var = this.a;
+        int childCount = xg1Var.w.getChildCount();
+        int i2 = 0;
+        while (true) {
+            ImageReceiver imageReceiver = null;
+            if (i2 >= childCount) {
+                return null;
+            }
+            View childAt = xg1Var.w.getChildAt(i2);
+            if (childAt instanceof ld2) {
+                if (t87Var != null && (messageObject2 = (ld2Var = (ld2) childAt).getMessageObject()) != null && messageObject2.e1() == t87Var.e1()) {
+                    imageReceiver = ld2Var.getPhotoImage();
                 }
-                if (X != null && !X.isFinishing()) {
-                    X.moveTaskToBack(true);
-                    break;
+            } else if ((childAt instanceof em1) && (messageObject = (em1Var = (em1) childAt).getMessageObject()) != null) {
+                if (t87Var != null) {
+                    if (messageObject.e1() == t87Var.e1()) {
+                        imageReceiver = em1Var.getPhotoImage();
+                    }
+                } else if (fileLocation != null && messageObject.p0 != null) {
+                    int i3 = 0;
+                    while (true) {
+                        if (i3 >= messageObject.p0.size()) {
+                            break;
+                        }
+                        TLRPC.FileLocation fileLocation2 = ((TLRPC.PhotoSize) messageObject.p0.get(i3)).location;
+                        if (fileLocation2.volume_id == fileLocation.volume_id && fileLocation2.local_id == fileLocation.local_id) {
+                            imageReceiver = em1Var.getPhotoImage();
+                            break;
+                        }
+                        i3++;
+                    }
                 }
-                break;
-            case 6:
-                (Build.VERSION.SDK_INT >= 28 ? hz8.a(Looper.getMainLooper()) : new Handler(Looper.getMainLooper())).postDelayed(new lg1(context, (byte) 7), new Random().nextInt(1000) + 5000);
-                break;
-            case 7:
-                new ThreadPoolExecutor(0, 1, 0L, TimeUnit.MILLISECONDS, new LinkedBlockingQueue()).execute(new lg1(context, (byte) 8));
-                break;
-            case 8:
-                umd.b(context, new hc(b2), umd.a, false);
-                break;
-            case 9:
-                y01.u(context, "https://promote.telegram.org/guidelines");
-                break;
-            case 10:
-                y01.u(context, "https://promote.telegram.org/guidelines");
-                break;
-            case 11:
-                y01.u(context, "https://promote.telegram.org/guidelines");
-                break;
-            case 12:
-                y01.u(context, "https://promote.telegram.org/guidelines");
-                break;
-            case 13:
-                y01.u(context, "https://promote.telegram.org/guidelines");
-                break;
-            case 14:
-                y01.u(context, "https://promote.telegram.org/guidelines");
-                break;
-            case 15:
-                new wg5(context).show();
-                break;
-            case 16:
-                y01.u(context, ue6.M0(2131744610, null));
-                break;
-            case 17:
-                y01.u(context, ue6.M0(2131744610, null));
-                break;
-            case 18:
-                y01.u(context, ue6.M0(2131747448, null));
-                break;
-            case 19:
-                y01.u(context, ue6.M0(2131744663, null));
-                break;
-            case 20:
-                y01.u(context, ue6.M0(2131744610, null));
-                break;
-            case 21:
-                y01.u(context, ue6.M0(2131744688, null));
-                break;
-            case 22:
-                Activity X2 = gl.X(context);
-                if (X2 instanceof LaunchActivity) {
-                    ((LaunchActivity) X2).t0(new PremiumPreviewFragment(0, o76.g1(10)));
-                    break;
-                }
-                break;
-            case 23:
-                Activity X3 = gl.X(context);
-                if (X3 instanceof LaunchActivity) {
-                    ((LaunchActivity) X3).t0(new PremiumPreviewFragment(0, o76.g1(9)));
-                    break;
-                }
-                break;
-            case 24:
-                new wg5(context).show();
-                break;
-            case 25:
-                y01.w(context, ue6.M0(2131743836, null), false);
-                break;
-            case 26:
-                y01.w(context, ue6.M0(2131743836, null), false);
-                break;
-            case 27:
-                new fwc(context.getApplicationContext(), R.drawable.wallet_card_qr, 46, new jc((byte) 10));
-                break;
-            case 28:
-                y01.u(context, ue6.M0(2131742488, null));
-                break;
-            default:
-                z.d(context);
-                break;
+            }
+            if (imageReceiver != null) {
+                int[] iArr = new int[2];
+                childAt.getLocationInWindow(iArr);
+                ii8 ii8Var = new ii8();
+                ii8Var.b = iArr[0];
+                ii8Var.c = iArr[1];
+                ii8Var.d = xg1Var.w;
+                ii8Var.a = imageReceiver;
+                ii8Var.e = imageReceiver.p();
+                ii8Var.h = imageReceiver.z();
+                ii8Var.l = true;
+                return ii8Var;
+            }
+            i2++;
         }
-    }
-
-    public /* synthetic */ lg1(Context context, byte b) {
-        this.a = b;
-        this.b = context;
     }
 }

@@ -1,29 +1,63 @@
 // default package
 
-import org.telegram.tgnet.TLRPC;
+import android.view.View;
+import android.widget.FrameLayout;
 
-/* compiled from: r8-map-id-f62e236920763c998eb624a0ee24bec0d616b5d14d253ce5ce80e1d3a8d76c43 */
+/* compiled from: r8-map-id-a1fbd2bd6d1f506293aad2a8b3024b9d8b92e90e827b38a0958e3a1a37fff2c9 */
 /* loaded from: classes2.dex */
-public final class n6b extends te2 {
-    public final /* synthetic */ boolean[] d1;
-    public final /* synthetic */ w6b e1;
-    public final /* synthetic */ p6b f1;
+public final class n6b extends ooc {
+    public final /* synthetic */ boolean a;
+    public final /* synthetic */ boolean b;
+    public final /* synthetic */ boolean c;
+    public final /* synthetic */ FrameLayout d;
+    public final /* synthetic */ p7b e;
 
-    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
-    public n6b(p6b p6bVar, long j, long j2, TLRPC.TL_chatAdminRights tL_chatAdminRights, TLRPC.TL_chatBannedRights tL_chatBannedRights, String str, boolean z, boolean[] zArr, w6b w6bVar) {
-        super(j, j2, tL_chatAdminRights, null, tL_chatBannedRights, str, 0, true, z, null);
-        this.f1 = p6bVar;
-        this.d1 = zArr;
-        this.e1 = w6bVar;
+    public n6b(p7b p7bVar, boolean z, boolean z2, boolean z3, FrameLayout frameLayout) {
+        this.e = p7bVar;
+        this.a = z;
+        this.b = z2;
+        this.c = z3;
+        this.d = frameLayout;
     }
 
-    @Override // org.telegram.ui.ActionBar.e
-    public final void onTransitionAnimationEnd(boolean z, boolean z2) {
-        if (!z && z2 && this.d1[0]) {
-            w6b w6bVar = this.e1;
-            if (p31.a(w6bVar)) {
-                p31.C(this.f1.a.first_name, w6bVar).j();
-            }
+    @Override // ooc
+    public final View d(int i) {
+        p7b p7bVar = this.e;
+        if (p7bVar.o0) {
+            return p7bVar.j0;
         }
+        if (this.a) {
+            if (i != 0) {
+                i--;
+            }
+            return this.d;
+        }
+        if (this.b) {
+            if (i == 0) {
+                return p7bVar.j0;
+            }
+            i--;
+        }
+        if (this.c && i == 0) {
+            return p7bVar.k0;
+        }
+        return this.d;
+    }
+
+    @Override // ooc
+    public final int e() {
+        if (this.e.o0) {
+            return 1;
+        }
+        return (this.a ? 1 : 0) + (this.b ? 1 : 0) + (this.c ? 1 : 0);
+    }
+
+    @Override // ooc
+    public final int h(int i) {
+        return i;
+    }
+
+    @Override // ooc
+    public final void b(View view, int i, int i2) {
     }
 }

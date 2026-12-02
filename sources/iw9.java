@@ -1,11 +1,33 @@
 // default package
 
-/* compiled from: r8-map-id-f62e236920763c998eb624a0ee24bec0d616b5d14d253ce5ce80e1d3a8d76c43 */
-/* loaded from: classes.dex */
-public final class iw9 extends pp6 {
-    @Override // pp6, vp6
-    public final cb3 M(sp6 sp6Var, jq4 jq4Var, jq4 jq4Var2, boolean z) {
-        cb3 M = super.M(sp6Var, jq4Var, jq4Var2, z);
-        return M.d == 1 ? new cb3(sp6Var.a, jq4Var, jq4Var2, 3, 0) : M;
+import android.animation.Animator;
+import android.animation.AnimatorListenerAdapter;
+
+/* compiled from: r8-map-id-a1fbd2bd6d1f506293aad2a8b3024b9d8b92e90e827b38a0958e3a1a37fff2c9 */
+/* loaded from: classes2.dex */
+public final class iw9 extends AnimatorListenerAdapter {
+    public final /* synthetic */ byte a;
+    public final /* synthetic */ ow9 b;
+
+    public /* synthetic */ iw9(ow9 ow9Var, byte b) {
+        this.a = b;
+        this.b = ow9Var;
+    }
+
+    @Override // android.animation.AnimatorListenerAdapter, android.animation.Animator.AnimatorListener
+    public final void onAnimationEnd(Animator animator) {
+        byte b = this.a;
+        ow9 ow9Var = this.b;
+        switch (b) {
+            case 0:
+                ow9Var.Y = null;
+                break;
+            case 1:
+                ow9Var.V = null;
+                break;
+            default:
+                ow9Var.p0 = null;
+                break;
+        }
     }
 }

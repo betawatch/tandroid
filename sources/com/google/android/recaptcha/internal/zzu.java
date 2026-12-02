@@ -2,18 +2,18 @@ package com.google.android.recaptcha.internal;
 
 import android.app.Application;
 
-/* compiled from: r8-map-id-f62e236920763c998eb624a0ee24bec0d616b5d14d253ce5ce80e1d3a8d76c43 */
+/* compiled from: r8-map-id-a1fbd2bd6d1f506293aad2a8b3024b9d8b92e90e827b38a0958e3a1a37fff2c9 */
 /* loaded from: classes.dex */
 public final class zzu extends zzg {
     private final zzcz zza;
     private String zzb;
-    private ye3 zzc;
-    private final j56 zzd;
+    private rf3 zzc;
+    private final e66 zzd;
 
-    public zzu(zzcz zzczVar, ca9 ca9Var) {
+    public zzu(zzcz zzczVar, ta9 ta9Var) {
         this.zza = zzczVar;
         int i = zzby.zza;
-        this.zzd = yxe.b(zzt.zza);
+        this.zzd = wye.b(zzt.zza);
     }
 
     public static final /* synthetic */ Application zzl(zzu zzuVar) {
@@ -21,19 +21,19 @@ public final class zzu extends zzg {
     }
 
     @Override // com.google.android.recaptcha.internal.zzg
-    public final Object zza(String str, dy2 dy2Var) {
+    public final Object zza(String str, wy2 wy2Var) {
         zzxw zzf = zzxx.zzf();
         zzf.zze(str);
         return zzf.zzk();
     }
 
     @Override // com.google.android.recaptcha.internal.zzg
-    public final Object zzb(String str, dy2 dy2Var) {
+    public final Object zzb(String str, wy2 wy2Var) {
         return new zzhg(new zzr(this, str, null));
     }
 
     @Override // com.google.android.recaptcha.internal.zzg
-    public final Object zzd(zzxn zzxnVar, dy2 dy2Var) {
+    public final Object zzd(zzxn zzxnVar, wy2 wy2Var) {
         return new zzhg(new zzs(this, zzxnVar, null));
     }
 
@@ -51,7 +51,7 @@ public final class zzu extends zzg {
         this(null, null, 3, null);
     }
 
-    public zzu(zzcz zzczVar, ca9 ca9Var, int i, sb3 sb3Var) {
-        this(new zzcz(y25.b), null);
+    public zzu(zzcz zzczVar, ta9 ta9Var, int i, lc3 lc3Var) {
+        this(new zzcz(t35.b), null);
     }
 }

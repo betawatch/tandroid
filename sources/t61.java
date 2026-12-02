@@ -1,31 +1,16 @@
 // default package
 
-import org.telegram.messenger.Utilities;
+import java.io.File;
 
-/* compiled from: r8-map-id-f62e236920763c998eb624a0ee24bec0d616b5d14d253ce5ce80e1d3a8d76c43 */
-/* loaded from: classes3.dex */
-public final /* synthetic */ class t61 implements Runnable {
-    public final /* synthetic */ byte a;
-    public final /* synthetic */ l71 b;
-    public final /* synthetic */ p c;
-    public final /* synthetic */ b71 d;
+/* compiled from: r8-map-id-a1fbd2bd6d1f506293aad2a8b3024b9d8b92e90e827b38a0958e3a1a37fff2c9 */
+/* loaded from: classes2.dex */
+public class t61 {
+    public final File a;
+    public int b = -1;
+    public int c = 2;
+    public boolean d;
 
-    public /* synthetic */ t61(l71 l71Var, p pVar, b71 b71Var, byte b) {
-        this.a = b;
-        this.b = l71Var;
-        this.c = pVar;
-        this.d = b71Var;
-    }
-
-    @Override // java.lang.Runnable
-    public final void run() {
-        switch (this.a) {
-            case 0:
-                Utilities.e.c(new t61(this.b, this.c, this.d, (byte) 1));
-                break;
-            default:
-                this.b.g0(this.c, this.d);
-                break;
-        }
+    public t61(File file) {
+        this.a = file;
     }
 }

@@ -1,42 +1,53 @@
 // default package
 
-/* compiled from: r8-map-id-f62e236920763c998eb624a0ee24bec0d616b5d14d253ce5ce80e1d3a8d76c43 */
+/* compiled from: r8-map-id-a1fbd2bd6d1f506293aad2a8b3024b9d8b92e90e827b38a0958e3a1a37fff2c9 */
 /* loaded from: classes.dex */
-public final class pa0 extends to7 {
-    public final so7 a;
-    public final ro7 b;
+public final class pa0 {
+    public static final pa0 f = new pa0(10485760, es7.d3, 10000, 81920, 604800000);
+    public final long a;
+    public final int b;
+    public final int c;
+    public final long d;
+    public final int e;
 
-    public pa0(so7 so7Var, ro7 ro7Var) {
-        this.a = so7Var;
-        this.b = ro7Var;
+    public pa0(long j, int i, int i2, int i3, long j2) {
+        this.a = j;
+        this.b = i;
+        this.c = i2;
+        this.d = j2;
+        this.e = i3;
     }
 
     public final boolean equals(Object obj) {
         if (obj == this) {
             return true;
         }
-        if (obj instanceof to7) {
-            to7 to7Var = (to7) obj;
-            so7 so7Var = this.a;
-            if (so7Var != null ? so7Var.equals(((pa0) to7Var).a) : ((pa0) to7Var).a == null) {
-                ro7 ro7Var = this.b;
-                pa0 pa0Var = (pa0) to7Var;
-                if (ro7Var != null ? ro7Var.equals(pa0Var.b) : pa0Var.b == null) {
-                    return true;
-                }
+        if (obj instanceof pa0) {
+            pa0 pa0Var = (pa0) obj;
+            if (this.a == pa0Var.a && this.b == pa0Var.b && this.c == pa0Var.c && this.d == pa0Var.d && this.e == pa0Var.e) {
+                return true;
             }
         }
         return false;
     }
 
     public final int hashCode() {
-        so7 so7Var = this.a;
-        int hashCode = ((so7Var == null ? 0 : so7Var.hashCode()) ^ 1000003) * 1000003;
-        ro7 ro7Var = this.b;
-        return hashCode ^ (ro7Var != null ? ro7Var.hashCode() : 0);
+        long j = this.a;
+        int i = (((((((int) ((j >>> 32) ^ j)) ^ 1000003) * 1000003) ^ this.b) * 1000003) ^ this.c) * 1000003;
+        long j2 = this.d;
+        return ((i ^ ((int) ((j2 >>> 32) ^ j2))) * 1000003) ^ this.e;
     }
 
     public final String toString() {
-        return "NetworkConnectionInfo{networkType=" + this.a + ", mobileSubtype=" + this.b + "}";
+        StringBuilder sb = new StringBuilder("EventStoreConfig{maxStorageSizeInBytes=");
+        sb.append(this.a);
+        sb.append(", loadBatchSize=");
+        sb.append(this.b);
+        sb.append(", criticalSectionEnterTimeoutMs=");
+        sb.append(this.c);
+        sb.append(", eventCleanUpAge=");
+        sb.append(this.d);
+        sb.append(", maxBlobByteSizePerRow=");
+        return dn9.l(sb, this.e, "}");
     }
 }

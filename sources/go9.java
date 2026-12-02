@@ -1,43 +1,27 @@
 // default package
 
-import java.util.ArrayList;
-import java.util.HashMap;
-import org.telegram.tgnet.TLRPC;
-
-/* compiled from: r8-map-id-f62e236920763c998eb624a0ee24bec0d616b5d14d253ce5ce80e1d3a8d76c43 */
+/* compiled from: r8-map-id-a1fbd2bd6d1f506293aad2a8b3024b9d8b92e90e827b38a0958e3a1a37fff2c9 */
 /* loaded from: classes3.dex */
-public abstract class go9 {
-    public static final HashMap a = new HashMap();
-    public static final HashMap b = new HashMap();
+public final /* synthetic */ class go9 implements md {
+    public final /* synthetic */ byte a;
+    public final /* synthetic */ vn9 b;
 
-    public static synchronized void a(ArrayList arrayList, ArrayList arrayList2) {
-        synchronized (go9.class) {
-            a.clear();
-            b.clear();
-            int i = 0;
-            if (arrayList != null) {
-                int size = arrayList.size();
-                int i2 = 0;
-                while (i2 < size) {
-                    Object obj = arrayList.get(i2);
-                    i2++;
-                    TLRPC.Photo photo = (TLRPC.Photo) obj;
-                    if (photo != null) {
-                        a.put(Long.valueOf(photo.id), photo);
-                    }
-                }
-            }
-            if (arrayList2 != null) {
-                int size2 = arrayList2.size();
-                while (i < size2) {
-                    Object obj2 = arrayList2.get(i);
-                    i++;
-                    TLRPC.Document document = (TLRPC.Document) obj2;
-                    if (document != null) {
-                        b.put(Long.valueOf(document.id), document);
-                    }
-                }
-            }
+    public /* synthetic */ go9(vn9 vn9Var, byte b) {
+        this.a = b;
+        this.b = vn9Var;
+    }
+
+    @Override // md
+    public final void n(pd pdVar, int i) {
+        byte b = this.a;
+        vn9 vn9Var = this.b;
+        switch (b) {
+            case 1:
+                vn9Var.b();
+                break;
+            default:
+                vn9Var.b();
+                break;
         }
     }
 }

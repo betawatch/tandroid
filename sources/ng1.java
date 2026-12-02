@@ -1,161 +1,218 @@
 // default package
 
 import android.content.Context;
-import android.text.TextUtils;
+import android.graphics.Typeface;
+import android.graphics.drawable.Drawable;
+import android.view.MotionEvent;
 import android.view.View;
 import android.widget.FrameLayout;
-import org.telegram.messenger.beta.R;
-import org.telegram.tgnet.ConnectionsManager;
-import org.telegram.tgnet.RequestDelegate;
+import org.telegram.messenger.MediaController;
 import org.telegram.tgnet.TLObject;
-import org.telegram.tgnet.TLRPC;
-import org.telegram.tgnet.tl.TL_payments;
+import org.telegram.ui.ActionBar.a;
 import org.telegram.ui.ActionBar.e;
-import org.telegram.ui.Components.EditTextBoldCursor;
-import org.telegram.ui.LaunchActivity;
 
-/* compiled from: r8-map-id-f62e236920763c998eb624a0ee24bec0d616b5d14d253ce5ce80e1d3a8d76c43 */
+/* compiled from: r8-map-id-a1fbd2bd6d1f506293aad2a8b3024b9d8b92e90e827b38a0958e3a1a37fff2c9 */
 /* loaded from: classes2.dex */
-public final /* synthetic */ class ng1 implements View.OnClickListener {
-    public final /* synthetic */ byte a = 1;
-    public final /* synthetic */ o51 b;
-    public final /* synthetic */ long c;
-    public final /* synthetic */ TLRPC.User d;
-    public final /* synthetic */ int e;
-    public final /* synthetic */ yx0 f;
-    public final /* synthetic */ boolean h;
-    public final /* synthetic */ atb n;
-    public final /* synthetic */ Object r;
-    public final /* synthetic */ Object s;
-    public final /* synthetic */ Object w;
+public final class ng1 extends vg1 {
+    public final n1d r0;
+    public final /* synthetic */ xg1 s0;
 
-    public /* synthetic */ ng1(o51 o51Var, wob wobVar, fg7 fg7Var, long j, TLRPC.User user, String[] strArr, int i, yx0 yx0Var, boolean z, atb atbVar) {
-        this.b = o51Var;
-        this.r = wobVar;
-        this.s = fg7Var;
-        this.c = j;
-        this.d = user;
-        this.w = strArr;
-        this.e = i;
-        this.f = yx0Var;
-        this.h = z;
-        this.n = atbVar;
+    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
+    public ng1(xg1 xg1Var, Context context) {
+        super(xg1Var, context);
+        this.s0 = xg1Var;
+        this.r0 = new n1d();
     }
 
-    @Override // android.view.View.OnClickListener
-    public final void onClick(View view) {
-        byte b = this.a;
-        Object obj = this.w;
-        Object obj2 = this.s;
-        Object obj3 = this.r;
-        switch (b) {
-            case 0:
-                long[] jArr = (long[]) obj3;
-                final TL_payments.starRefProgram starrefprogram = (TL_payments.starRefProgram) obj2;
-                final Context context = (Context) obj;
-                final o51 o51Var = this.b;
-                if (!o51Var.R) {
-                    o51Var.setLoading(true);
-                    final long j = jArr[0];
-                    TL_payments.connectStarRefBot connectstarrefbot = new TL_payments.connectStarRefBot();
-                    final int i = this.e;
-                    connectstarrefbot.bot = fg7.s1(i).o1(starrefprogram.bot_id);
-                    connectstarrefbot.peer = fg7.s1(i).j1(j);
-                    ConnectionsManager connectionsManager = ConnectionsManager.getInstance(i);
-                    final yx0 yx0Var = this.f;
-                    final long j2 = this.c;
-                    final boolean z = this.h;
-                    final atb atbVar = this.n;
-                    final TLRPC.User user = this.d;
-                    connectionsManager.sendRequest(connectstarrefbot, new RequestDelegate() { // from class: og1
-                        @Override // org.telegram.tgnet.RequestDelegate
-                        public final void run(TLObject tLObject, TLRPC.TL_error tL_error) {
-                            gl.d3(new sg1(o51.this, tLObject, i, j, yx0Var, starrefprogram, j2, z, context, atbVar, user, tL_error));
-                        }
-                    });
-                    break;
-                }
-                break;
-            default:
-                wob wobVar = (wob) obj3;
-                pm8 pm8Var = wobVar.h;
-                final fg7 fg7Var = (fg7) obj2;
-                String[] strArr = (String[]) obj;
-                final o51 o51Var2 = this.b;
-                if (!o51Var2.R) {
-                    EditTextBoldCursor textView = pm8Var.getTextView();
-                    if (textView.getText().toString().trim().length() > 16) {
-                        float f = -wobVar.E;
-                        wobVar.E = f;
-                        gl.B3(f, textView, null);
-                        jx0.E.a();
-                        break;
-                    } else {
-                        o51Var2.setLoading(true);
-                        gl.u1(pm8Var);
-                        final TLRPC.TL_messages_editChatParticipantRank tL_messages_editChatParticipantRank = new TLRPC.TL_messages_editChatParticipantRank();
-                        final long j3 = this.c;
-                        tL_messages_editChatParticipantRank.peer = fg7Var.j1(j3);
-                        final TLRPC.User user2 = this.d;
-                        tL_messages_editChatParticipantRank.participant = fg7.n1(user2);
-                        tL_messages_editChatParticipantRank.rank = strArr[0];
-                        ConnectionsManager connectionsManager2 = ConnectionsManager.getInstance(this.e);
-                        hc hcVar = new hc((byte) 0);
-                        final yx0 yx0Var2 = this.f;
-                        final boolean z2 = this.h;
-                        final atb atbVar2 = this.n;
-                        connectionsManager2.sendRequestTyped(tL_messages_editChatParticipantRank, hcVar, new ohc() { // from class: oob
-                            @Override // ohc
-                            public final void a(Object obj4, Object obj5) {
-                                TLRPC.Updates updates = (TLRPC.Updates) obj4;
-                                TLRPC.TL_error tL_error = (TLRPC.TL_error) obj5;
-                                yx0 yx0Var3 = yx0Var2;
-                                if (updates == null) {
-                                    if (tL_error != null) {
-                                        zo8.u(yx0Var3.E, atbVar2, tL_error, false);
-                                        o51Var2.setLoading(false);
-                                        return;
-                                    }
-                                    return;
-                                }
-                                long j4 = -j3;
-                                long j5 = user2.id;
-                                TLRPC.TL_messages_editChatParticipantRank tL_messages_editChatParticipantRank2 = tL_messages_editChatParticipantRank;
-                                String str = tL_messages_editChatParticipantRank2.rank;
-                                fg7 fg7Var2 = fg7.this;
-                                fg7Var2.D5(j4, j5, str);
-                                fg7Var2.Y3(updates, false);
-                                yx0Var3.dismiss();
-                                e S = LaunchActivity.S();
-                                if (TextUtils.isEmpty(tL_messages_editChatParticipantRank2.rank) || S == null) {
-                                    return;
-                                }
-                                h31 I = p31.b0(S).I(R.raw.contact_check, ue6.M0(z2 ? 2131743928 : 2131743927, null), tL_messages_editChatParticipantRank2.rank);
-                                l21 l21Var = I.e;
-                                if (l21Var.getLayoutParams() instanceof FrameLayout.LayoutParams) {
-                                    ((FrameLayout.LayoutParams) l21Var.getLayoutParams()).width = -2;
-                                    ((FrameLayout.LayoutParams) l21Var.getLayoutParams()).gravity |= 1;
-                                }
-                                I.j();
-                            }
-                        });
-                        break;
-                    }
-                }
-                break;
+    @Override // psa
+    public final void U(Drawable drawable) {
+        n1d n1dVar = this.r0;
+        w25 c = n1dVar.c(drawable);
+        n1dVar.a(c);
+        Typeface typeface = ol.a;
+        xg1 xg1Var = this.s0;
+        xg1Var.a.a = c;
+        k02 k02Var = xg1Var.X;
+        if (k02Var != null) {
+            k02Var.invalidate();
         }
     }
 
-    public /* synthetic */ ng1(o51 o51Var, long[] jArr, int i, TL_payments.starRefProgram starrefprogram, yx0 yx0Var, long j, boolean z, Context context, atb atbVar, TLRPC.User user) {
-        this.b = o51Var;
-        this.r = jArr;
-        this.e = i;
-        this.s = starrefprogram;
-        this.f = yx0Var;
-        this.c = j;
-        this.h = z;
-        this.w = context;
-        this.n = atbVar;
-        this.d = user;
+    @Override // android.view.ViewGroup, android.view.View
+    public final boolean dispatchTouchEvent(MotionEvent motionEvent) {
+        qk4 qk4Var = qk4.f;
+        if (qk4Var == null || !qk4Var.a) {
+            return super.dispatchTouchEvent(motionEvent);
+        }
+        qc0 qc0Var = (qc0) qk4.t().d;
+        if (qc0Var == null) {
+            return true;
+        }
+        qc0Var.onTouchEvent(motionEvent);
+        return true;
+    }
+
+    @Override // psa, android.view.ViewGroup, android.view.View
+    public final void onAttachedToWindow() {
+        super.onAttachedToWindow();
+        t87 t87Var = MediaController.y().v0;
+        if (t87Var == null || !t87Var.g4() || t87Var.T == 0) {
+            return;
+        }
+        long B0 = t87.B0(t87Var.k);
+        xg1 xg1Var = this.s0;
+        if (B0 == (-xg1Var.f.id)) {
+            MediaController.y().r0(xg1Var.N0(false), xg1Var.f0, xg1Var.e0, true);
+        }
+    }
+
+    /* JADX WARN: Removed duplicated region for block: B:16:0x004d  */
+    /* JADX WARN: Removed duplicated region for block: B:23:0x0090  */
+    /* JADX WARN: Removed duplicated region for block: B:31:0x00af  */
+    /* JADX WARN: Removed duplicated region for block: B:49:0x0081  */
+    @Override // psa, android.widget.FrameLayout, android.view.ViewGroup, android.view.View
+    /*
+        Code decompiled incorrectly, please refer to instructions dump.
+    */
+    public final void onLayout(boolean z, int i, int i2, int i3, int i4) {
+        int i5;
+        int i6;
+        int i7;
+        int i8;
+        int i9;
+        int i10;
+        a aVar;
+        a aVar2;
+        int i11;
+        a aVar3;
+        a aVar4;
+        a aVar5;
+        a aVar6;
+        int childCount = getChildCount();
+        int i12 = 0;
+        while (true) {
+            xg1 xg1Var = this.s0;
+            if (i12 >= childCount) {
+                xg1Var.h1();
+                S();
+                return;
+            }
+            View childAt = getChildAt(i12);
+            if (childAt.getVisibility() != 8) {
+                FrameLayout.LayoutParams layoutParams = (FrameLayout.LayoutParams) childAt.getLayoutParams();
+                int measuredWidth = childAt.getMeasuredWidth();
+                int measuredHeight = childAt.getMeasuredHeight();
+                int i13 = layoutParams.gravity;
+                if (i13 == -1) {
+                    i13 = 51;
+                }
+                int i14 = i13 & es7.w1;
+                int i15 = i13 & 7;
+                if (i15 == 1) {
+                    i5 = (((i3 - i) - measuredWidth) / 2) + layoutParams.leftMargin;
+                    i6 = layoutParams.rightMargin;
+                } else if (i15 != 5) {
+                    i7 = layoutParams.leftMargin;
+                    if (i14 == 16) {
+                        if (i14 == 48) {
+                            i10 = layoutParams.topMargin + getPaddingTop();
+                            aVar4 = ((e) xg1Var).actionBar;
+                            if (childAt != aVar4) {
+                                aVar5 = ((e) xg1Var).actionBar;
+                                if (aVar5.getVisibility() == 0) {
+                                    aVar6 = ((e) xg1Var).actionBar;
+                                    i10 += aVar6.getMeasuredHeight();
+                                }
+                            }
+                        } else if (i14 != 80) {
+                            i10 = layoutParams.topMargin;
+                        } else {
+                            i8 = (i4 - i2) - measuredHeight;
+                            i9 = layoutParams.bottomMargin;
+                        }
+                        if (childAt == xg1Var.I) {
+                            int M = ol.M(24.0f);
+                            aVar2 = ((e) xg1Var).actionBar;
+                            if (aVar2.getVisibility() == 0) {
+                                aVar3 = ((e) xg1Var).actionBar;
+                                i11 = aVar3.getMeasuredHeight() / 2;
+                            } else {
+                                i11 = 0;
+                            }
+                            i10 -= M - i11;
+                        } else {
+                            aVar = ((e) xg1Var).actionBar;
+                            if (childAt == aVar) {
+                                i10 -= getPaddingTop();
+                            } else if (childAt == this.M || childAt == xg1Var.X) {
+                                i10 = 0;
+                            } else if (childAt == xg1Var.w) {
+                                i10 = -xg1Var.e;
+                            }
+                        }
+                        childAt.layout(i7, i10, measuredWidth + i7, measuredHeight + i10);
+                    } else {
+                        i8 = (((i4 - i2) - measuredHeight) / 2) + layoutParams.topMargin;
+                        i9 = layoutParams.bottomMargin;
+                    }
+                    i10 = i8 - i9;
+                    if (childAt == xg1Var.I) {
+                    }
+                    childAt.layout(i7, i10, measuredWidth + i7, measuredHeight + i10);
+                } else {
+                    i5 = i3 - measuredWidth;
+                    i6 = layoutParams.rightMargin;
+                }
+                i7 = i5 - i6;
+                if (i14 == 16) {
+                }
+                i10 = i8 - i9;
+                if (childAt == xg1Var.I) {
+                }
+                childAt.layout(i7, i10, measuredWidth + i7, measuredHeight + i10);
+            }
+            i12++;
+        }
+    }
+
+    @Override // android.widget.FrameLayout, android.view.View
+    public final void onMeasure(int i, int i2) {
+        a aVar;
+        a aVar2;
+        a aVar3;
+        a aVar4;
+        int size = View.MeasureSpec.getSize(i);
+        int size2 = View.MeasureSpec.getSize(i2);
+        xg1 xg1Var = this.s0;
+        w25 w25Var = xg1Var.a.a;
+        if (w25Var instanceof x25) {
+            ((x25) w25Var).b(size, size2);
+        }
+        setMeasuredDimension(size, size2);
+        int paddingTop = size2 - getPaddingTop();
+        aVar = ((e) xg1Var).actionBar;
+        measureChildWithMargins(aVar, i, 0, i2, 0);
+        aVar2 = ((e) xg1Var).actionBar;
+        int measuredHeight = aVar2.getMeasuredHeight();
+        aVar3 = ((e) xg1Var).actionBar;
+        if (aVar3.getVisibility() == 0) {
+            paddingTop -= measuredHeight;
+        }
+        int childCount = getChildCount();
+        for (int i3 = 0; i3 < childCount; i3++) {
+            View childAt = getChildAt(i3);
+            if (childAt != null && childAt.getVisibility() != 8) {
+                aVar4 = ((e) xg1Var).actionBar;
+                if (childAt != aVar4) {
+                    if (childAt == xg1Var.w || childAt == xg1Var.n) {
+                        childAt.measure(View.MeasureSpec.makeMeasureSpec(size, TLObject.FLAG_30), View.MeasureSpec.makeMeasureSpec(Math.max(ol.M(10.0f), View.MeasureSpec.getSize(i2)) + (xg1Var.e << 1), TLObject.FLAG_30));
+                    } else if (childAt == xg1Var.I) {
+                        childAt.measure(View.MeasureSpec.makeMeasureSpec(size, TLObject.FLAG_30), View.MeasureSpec.makeMeasureSpec(paddingTop, TLObject.FLAG_30));
+                    } else {
+                        measureChildWithMargins(childAt, i, 0, i2, 0);
+                    }
+                }
+            }
+        }
     }
 }

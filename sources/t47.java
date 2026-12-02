@@ -1,110 +1,30 @@
 // default package
 
-import android.content.Context;
-import android.graphics.drawable.ShapeDrawable;
-import android.text.SpannableStringBuilder;
-import android.view.View;
-import android.widget.LinearLayout;
-import android.widget.TextView;
-import java.util.HashSet;
-import org.telegram.messenger.beta.R;
-import org.telegram.tgnet.TLObject;
-import org.telegram.tgnet.TLRPC;
-
-/* compiled from: r8-map-id-f62e236920763c998eb624a0ee24bec0d616b5d14d253ce5ce80e1d3a8d76c43 */
+/* compiled from: r8-map-id-a1fbd2bd6d1f506293aad2a8b3024b9d8b92e90e827b38a0958e3a1a37fff2c9 */
 /* loaded from: classes2.dex */
-public final class t47 extends LinearLayout implements xsb {
-    public ShapeDrawable a;
-    public final atb b;
-    public final ne0 c;
-    public final bc0 d;
-    public final TextView e;
-    public final TextView f;
+public final /* synthetic */ class t47 implements Runnable {
+    public final /* synthetic */ byte a;
+    public final /* synthetic */ c57 b;
 
-    public t47(atb atbVar, Context context, boolean z) {
-        super(context);
-        this.d = new bc0((atb) null);
-        this.b = atbVar;
-        setOrientation(0);
-        ne0 ne0Var = new ne0(context);
-        this.c = ne0Var;
-        ne0Var.setRoundRadius(gl.M(28.0f));
-        addView(ne0Var, vxe.t(28, 28, 19, 12, 0, 12, 0));
-        LinearLayout linearLayout = new LinearLayout(context);
-        linearLayout.setOrientation(1);
-        addView(linearLayout, vxe.t(-1, -2, 55, 0, 4, 12, 4));
-        TextView textView = new TextView(context);
-        this.e = textView;
-        textView.setTextSize(1, 15.0f);
-        int i = etb.G6;
-        cub.X(textView, i, atbVar);
-        linearLayout.addView(textView, vxe.o(-1, -2));
-        TextView textView2 = new TextView(context);
-        this.f = textView2;
-        textView2.setTextSize(1, 13.0f);
-        cub.Y(textView2, z ? cub.K(0.5f, i) : cub.M(etb.z6), atbVar);
-        linearLayout.addView(textView2, vxe.o(-1, -2));
+    public /* synthetic */ t47(c57 c57Var, byte b) {
+        this.a = b;
+        this.b = c57Var;
     }
 
-    public final void a(int i, String str, TLRPC.Chat chat) {
-        if (str == null) {
-            return;
+    @Override // java.lang.Runnable
+    public final void run() {
+        byte b = this.a;
+        c57 c57Var = this.b;
+        switch (b) {
+            case 0:
+                c57Var.e();
+                break;
+            case 1:
+                c57.k(c57Var.q, true, true);
+                break;
+            default:
+                c57Var.e();
+                break;
         }
-        TextView textView = this.f;
-        TextView textView2 = this.e;
-        ne0 ne0Var = this.c;
-        if (i == 0) {
-            ShapeDrawable b0 = etb.b0(gl.M(28.0f), etb.v0(etb.Fi, this.b));
-            this.a = b0;
-            co2 co2Var = new co2(b0, getContext().getResources().getDrawable(R.drawable.menu_hashtag).mutate());
-            co2Var.s = gl.M(-0.66f);
-            co2Var.w = 0;
-            int M = gl.M(20.0f);
-            int M2 = gl.M(20.0f);
-            co2Var.e = M;
-            co2Var.f = M2;
-            ne0Var.setImageDrawable(co2Var);
-            textView2.setText(ue6.a0(null, null, 2131749090, str));
-            textView.setText(ue6.M0(2131749091, null));
-            return;
-        }
-        bc0 bc0Var = this.d;
-        bc0Var.p(chat);
-        ne0Var.g(chat, bc0Var);
-        StringBuilder l = m00.l(str, "@");
-        l.append(ae2.K(chat, false));
-        SpannableStringBuilder spannableStringBuilder = new SpannableStringBuilder(ue6.a0(null, null, 2131749088, l.toString()));
-        spannableStringBuilder.append((CharSequence) "  d");
-        jh4 jh4Var = new jh4(8);
-        jh4Var.f = etb.w0(null, etb.Ck, false);
-        jh4Var.n = false;
-        spannableStringBuilder.setSpan(jh4Var, spannableStringBuilder.length() - 1, spannableStringBuilder.length(), 0);
-        textView2.setText(spannableStringBuilder);
-        textView.setText(ue6.M0(2131749089, null));
-    }
-
-    @Override // android.widget.LinearLayout, android.view.View
-    public final void onMeasure(int i, int i2) {
-        super.onMeasure(View.MeasureSpec.makeMeasureSpec(View.MeasureSpec.getSize(i), TLObject.FLAG_30), i2);
-    }
-
-    @Override // xsb
-    public final void updateColors() {
-        try {
-            ShapeDrawable shapeDrawable = this.a;
-            if (shapeDrawable != null) {
-                etb.A1(etb.v0(etb.Fi, this.b), shapeDrawable);
-                ne0 ne0Var = this.c;
-                if (ne0Var != null) {
-                    ne0Var.invalidate();
-                }
-            }
-        } catch (Exception e) {
-            zd4.g(e, true);
-        }
-    }
-
-    @Override // xsb
-    public final void addColorKeys(HashSet hashSet) {
     }
 }

@@ -1,94 +1,76 @@
 // default package
 
-import android.view.KeyEvent;
-import android.widget.EditText;
-import android.widget.TextView;
-import org.telegram.ui.Wallet.WalletEngine2;
+import java.util.ArrayList;
+import org.telegram.ui.Wallet.c;
 
-/* compiled from: r8-map-id-f62e236920763c998eb624a0ee24bec0d616b5d14d253ce5ce80e1d3a8d76c43 */
+/* compiled from: r8-map-id-a1fbd2bd6d1f506293aad2a8b3024b9d8b92e90e827b38a0958e3a1a37fff2c9 */
 /* loaded from: classes3.dex */
-public final /* synthetic */ class jzc implements TextView.OnEditorActionListener {
+public final /* synthetic */ class jzc implements jic {
     public final /* synthetic */ byte a;
-    public final /* synthetic */ Object b;
+    public final /* synthetic */ nzc b;
+    public final /* synthetic */ j11 c;
+    public final /* synthetic */ c d;
 
-    public /* synthetic */ jzc(Object obj, byte b) {
+    public /* synthetic */ jzc(nzc nzcVar, j11 j11Var, c cVar, byte b) {
         this.a = b;
-        this.b = obj;
+        this.b = nzcVar;
+        this.c = j11Var;
+        this.d = cVar;
     }
 
-    @Override // android.widget.TextView.OnEditorActionListener
-    public final boolean onEditorAction(TextView textView, int i, KeyEvent keyEvent) {
+    @Override // jic
+    public final void a(Object obj, Object obj2) {
         byte b = this.a;
-        Object obj = this.b;
+        c cVar = this.d;
+        j11 j11Var = this.c;
+        nzc nzcVar = this.b;
         switch (b) {
             case 0:
-                pzc pzcVar = (pzc) obj;
-                if (i == 6) {
-                    o51 o51Var = pzcVar.e0;
-                    if (o51Var.e0) {
-                        o51Var.performClick();
-                        return true;
+                m65 m65Var = (m65) obj;
+                String str = (String) obj2;
+                j11Var.c(false);
+                if (m65Var != null) {
+                    vzc vzcVar = new vzc();
+                    vzcVar.h = true;
+                    ArrayList arrayList = vzcVar.a;
+                    arrayList.clear();
+                    if (!m65Var.d()) {
+                        arrayList.addAll(m65Var.f());
                     }
+                    vzcVar.a0();
+                    vzcVar.f = new jmc(nzcVar, cVar, (byte) 29);
+                    nzcVar.presentFragment(vzcVar);
+                    break;
+                } else {
+                    b41.b0(nzcVar).f0(str != null ? str : "NULL_ERROR", false);
+                    break;
                 }
-                return false;
-            case 1:
-                e0d e0dVar = (e0d) obj;
-                if (i != 6) {
-                    return false;
-                }
-                e0dVar.n0();
-                return true;
             default:
-                q0d q0dVar = (q0d) obj;
-                EditText editText = q0dVar.a;
-                boolean z = keyEvent != null && (keyEvent.getKeyCode() == 66 || keyEvent.getKeyCode() == 160);
-                if (i != 5 && !z) {
-                    return false;
-                }
-                if (keyEvent != null && (keyEvent.getAction() != 1 || keyEvent.isCanceled())) {
-                    return true;
-                }
-                String lowerCase = editText.getText().toString().trim().toLowerCase();
-                if (!lowerCase.isEmpty() && q0dVar.b()) {
-                    q0dVar.setError(false);
-                    q0dVar.a();
-                    Runnable runnable = q0dVar.r;
-                    if (runnable == null) {
-                        return true;
-                    }
-                    editText.post(runnable);
-                    return true;
-                }
-                String str = null;
-                if (!lowerCase.isEmpty()) {
-                    String[] mnemonicWordlist = WalletEngine2.getMnemonicWordlist();
-                    int length = mnemonicWordlist.length;
-                    int i2 = 0;
-                    while (true) {
-                        if (i2 < length) {
-                            String str2 = mnemonicWordlist[i2];
-                            if (str2.startsWith(lowerCase)) {
-                                str = str2;
-                            } else {
-                                i2++;
-                            }
+                j65 j65Var = (j65) obj;
+                String str2 = (String) obj2;
+                j11Var.c(false);
+                if (j65Var != null) {
+                    if (!nzcVar.f) {
+                        nzcVar.e.add(j65Var);
+                        vzc vzcVar2 = new vzc();
+                        m65 m65Var2 = j65Var.b;
+                        ArrayList arrayList2 = vzcVar2.a;
+                        arrayList2.clear();
+                        if (!m65Var2.d()) {
+                            arrayList2.addAll(m65Var2.f());
                         }
+                        vzcVar2.a0();
+                        vzcVar2.f = new lyc(nzcVar, cVar, j65Var, (byte) 4);
+                        nzcVar.presentFragment(vzcVar2);
+                        break;
+                    } else {
+                        j65Var.close();
+                        break;
                     }
+                } else {
+                    b41.b0(nzcVar).f0(str2 != null ? str2 : "NULL_ERROR", false);
+                    break;
                 }
-                if (str == null) {
-                    q0dVar.setError(true);
-                    return true;
-                }
-                editText.setText(str);
-                editText.setSelection(str.length());
-                q0dVar.setError(false);
-                q0dVar.a();
-                Runnable runnable2 = q0dVar.r;
-                if (runnable2 == null) {
-                    return true;
-                }
-                editText.post(runnable2);
-                return true;
         }
     }
 }

@@ -1,59 +1,44 @@
 // default package
 
 import android.content.Context;
-import android.graphics.drawable.Drawable;
-import android.text.TextUtils;
+import android.graphics.Canvas;
+import android.graphics.Color;
+import android.graphics.LinearGradient;
+import android.graphics.Matrix;
+import android.graphics.Paint;
+import android.graphics.Shader;
 import android.view.View;
-import android.widget.TextView;
-import android.widget.ViewSwitcher;
-import org.telegram.ui.PhotoViewer;
 
-/* compiled from: r8-map-id-f62e236920763c998eb624a0ee24bec0d616b5d14d253ce5ce80e1d3a8d76c43 */
+/* compiled from: r8-map-id-a1fbd2bd6d1f506293aad2a8b3024b9d8b92e90e827b38a0958e3a1a37fff2c9 */
 /* loaded from: classes2.dex */
-public final /* synthetic */ class tl3 implements ViewSwitcher.ViewFactory {
-    public final /* synthetic */ byte a;
-    public final /* synthetic */ Object b;
+public final class tl3 extends View {
+    public final Paint a;
+    public final Matrix b;
+    public LinearGradient c;
+    public int d;
+    public float e;
+    public float f;
 
-    public /* synthetic */ tl3(Object obj, byte b) {
-        this.a = b;
-        this.b = obj;
+    public tl3(Context context) {
+        super(context);
+        this.a = new Paint(1);
+        this.b = new Matrix();
     }
 
-    @Override // android.widget.ViewSwitcher.ViewFactory
-    public final View makeView() {
-        byte b = this.a;
-        byte b2 = 1;
-        Object obj = this.b;
-        switch (b) {
-            case 0:
-                TextView textView = new TextView((Context) obj);
-                cub.X(textView, etb.g9, null);
-                textView.setTextSize(1, 14.0f);
-                textView.setGravity(17);
-                textView.setLineSpacing(gl.M(2.0f), 1.0f);
-                return textView;
-            case 1:
-                TextView textView2 = new TextView((Context) obj);
-                textView2.setPadding(gl.M(16.0f), gl.M(12.0f), gl.M(16.0f), gl.M(12.0f));
-                textView2.setTextSize(1, 16.0f);
-                cub.X(textView2, etb.G6, null);
-                cub.D(textView2, etb.H6, null);
-                textView2.setMaxLines(1);
-                textView2.setSingleLine(true);
-                textView2.setEllipsize(TextUtils.TruncateAt.END);
-                textView2.setGravity((ue6.a0 ? 5 : 3) | 1);
-                return textView2;
-            case 2:
-                TextView textView3 = new TextView((Context) obj);
-                cub.X(textView3, etb.D6, null);
-                textView3.setGravity(1);
-                textView3.setLineSpacing(gl.M(2.0f), 1.0f);
-                textView3.setTextSize(1, 15.0f);
-                return textView3;
-            default:
-                PhotoViewer photoViewer = (PhotoViewer) obj;
-                Drawable[] drawableArr = PhotoViewer.e9;
-                return new ih8(photoViewer.F, photoViewer.U1, photoViewer.R, new re8(photoViewer, (byte) 0), new pk6(photoViewer, b2));
+    @Override // android.view.View
+    public final void onDraw(Canvas canvas) {
+        canvas.drawRect(0.0f, 0.0f, getMeasuredWidth(), this.e + this.f, this.a);
+    }
+
+    public void setColor(int i) {
+        if (this.d != i) {
+            this.d = i;
+            int alpha = Color.alpha(i);
+            LinearGradient linearGradient = new LinearGradient(0.0f, 0.0f, 0.0f, 1.0f, new int[]{lo2.o(i, (alpha * es7.H3) / es7.d4), lo2.o(i, (alpha * es7.V2) / es7.d4), lo2.o(i, (alpha * es7.Z1) / es7.d4), lo2.o(i, 0)}, (float[]) null, Shader.TileMode.CLAMP);
+            this.c = linearGradient;
+            this.a.setShader(linearGradient);
+            this.c.setLocalMatrix(this.b);
+            invalidate();
         }
     }
 }

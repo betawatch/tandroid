@@ -1,16 +1,96 @@
 // default package
 
-/* compiled from: r8-map-id-f62e236920763c998eb624a0ee24bec0d616b5d14d253ce5ce80e1d3a8d76c43 */
-/* loaded from: classes.dex */
-public final class whb implements zc0 {
-    public final String a;
+import android.content.Context;
+import android.graphics.Canvas;
+import android.graphics.Rect;
+import android.view.View;
+import android.widget.FrameLayout;
 
-    public whb(String str) {
-        this.a = str;
+/* compiled from: r8-map-id-a1fbd2bd6d1f506293aad2a8b3024b9d8b92e90e827b38a0958e3a1a37fff2c9 */
+/* loaded from: classes3.dex */
+public final class whb extends nm5 {
+    public final /* synthetic */ hib d;
+
+    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
+    public whb(hib hibVar, Context context) {
+        super(context);
+        this.d = hibVar;
     }
 
-    @Override // zc0
-    public final int getType() {
-        return 1852994675;
+    @Override // android.view.ViewGroup, android.view.View
+    public final void dispatchDraw(Canvas canvas) {
+        hib hibVar = this.d;
+        ob8 currentPeerView = hibVar.o0.getCurrentPeerView();
+        r9a r9aVar = hibVar.x;
+        if (r9aVar != null && currentPeerView != null) {
+            ta8 ta8Var = currentPeerView.W0;
+            r9aVar.setOffset(hibVar.f0);
+            float f = hibVar.x.f;
+            xhb xhbVar = hibVar.o0;
+            if (f == 1.0f) {
+                xhbVar.setVisibility(4);
+            } else {
+                xhbVar.setVisibility(0);
+            }
+            hibVar.o0.B();
+            float top = ta8Var.getTop() + currentPeerView.getTop();
+            float f2 = hibVar.x.f;
+            getMeasuredHeight();
+            getMeasuredHeight();
+            if (ta8Var.getMeasuredHeight() > 0) {
+                hibVar.q1 = ta8Var.getMeasuredHeight();
+            }
+            float S1 = ol.S1(1.0f, hibVar.x.n / hibVar.q1, f2);
+            hibVar.o0.setPivotY(top);
+            hibVar.o0.setPivotX(getMeasuredWidth() / 2.0f);
+            hibVar.o0.setScaleX(S1);
+            hibVar.o0.setScaleY(S1);
+            currentPeerView.P2 = true;
+            if (hibVar.f0 == 0.0f) {
+                currentPeerView.U0(0.0f, 0.0f, null);
+            } else {
+                currentPeerView.U0(f2, S1, hibVar.x.getCrossfadeToImage());
+            }
+            currentPeerView.invalidate();
+            currentPeerView.s1.b = (int) ol.S1(10.0f, 6.0f / r6, hibVar.x.f);
+            ta8Var.invalidateOutline();
+            hibVar.o0.setTranslationY((hibVar.x.b - top) * f2);
+        }
+        if (currentPeerView != null) {
+            hibVar.d1.setTranslationY(((currentPeerView.W0.getY() + currentPeerView.getY()) - hibVar.d1.getTop()) - ol.M(4.0f));
+        }
+        super.dispatchDraw(canvas);
+    }
+
+    @Override // android.widget.FrameLayout, android.view.View
+    public final void onMeasure(int i, int i2) {
+        int size = View.MeasureSpec.getSize(i2);
+        hib hibVar = this.d;
+        if (!hibVar.b || hibVar.c) {
+            View rootView = getRootView();
+            Rect rect = ol.Q;
+            getWindowVisibleDisplayFrame(rect);
+            int i3 = 0;
+            if (rect.bottom != 0 || rect.top != 0) {
+                i3 = Math.max(0, ((rootView.getHeight() - (rect.top != 0 ? ol.m : 0)) - ol.p1(rootView)) - (rect.bottom - rect.top));
+            }
+            hibVar.g(i3);
+            size += hibVar.q0;
+        }
+        int size2 = View.MeasureSpec.getSize(i);
+        int i4 = (int) ((size2 * 16.0f) / 9.0f);
+        xhb xhbVar = hibVar.o0;
+        if (size > i4) {
+            xhbVar.getLayoutParams().width = -1;
+            size = i4;
+        } else {
+            int i5 = (int) ((size / 16.0f) * 9.0f);
+            xhbVar.getLayoutParams().width = i5;
+            size2 = i5;
+        }
+        hibVar.z0.getLayoutParams().height = size + 1;
+        hibVar.z0.getLayoutParams().width = size2;
+        ((FrameLayout.LayoutParams) hibVar.z0.getLayoutParams()).topMargin = ol.m;
+        super.onMeasure(i, i2);
     }
 }

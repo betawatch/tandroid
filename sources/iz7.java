@@ -1,68 +1,226 @@
 // default package
 
+import android.content.Context;
+import android.graphics.Canvas;
 import android.graphics.Paint;
-import android.text.SpannableStringBuilder;
-import android.view.View;
-import android.view.animation.LinearInterpolator;
-import org.telegram.messenger.ImageReceiver;
-import org.telegram.messenger.Utilities;
-import org.telegram.messenger.beta.R;
-import org.telegram.tgnet.TLObject;
+import android.graphics.RectF;
+import android.graphics.Region;
+import android.text.TextPaint;
+import android.text.TextUtils;
+import android.widget.EditText;
+import android.widget.FrameLayout;
+import java.util.HashSet;
+import org.telegram.ui.Components.EditTextBoldCursor;
 
-/* compiled from: r8-map-id-f62e236920763c998eb624a0ee24bec0d616b5d14d253ce5ce80e1d3a8d76c43 */
-/* loaded from: classes3.dex */
-public final class iz7 {
-    public final long a;
-    public final float b;
-    public final float c;
-    public final t69 d;
-    public final Paint e;
-    public final ImageReceiver f;
-    public final upb g;
-    public boolean h;
-    public final lm i;
-    public final lm j;
+/* compiled from: r8-map-id-a1fbd2bd6d1f506293aad2a8b3024b9d8b92e90e827b38a0958e3a1a37fff2c9 */
+/* loaded from: classes2.dex */
+public class iz7 extends FrameLayout implements ptb {
+    public static final rra J;
+    public static final rra K;
+    public static final rra L;
+    public boolean E;
+    public boolean F;
+    public boolean G;
+    public final stb H;
+    public float I;
+    public final RectF a;
+    public String b;
+    public final Paint c;
+    public final TextPaint d;
+    public final nva e;
+    public float f;
+    public final nva h;
+    public float n;
+    public final nva r;
+    public float s;
+    public final float w;
+    public final float x;
+    public EditTextBoldCursor y;
 
-    public iz7(jz7 jz7Var, View view, int i, long j, int i2, boolean z) {
+    static {
+        rra rraVar = new rra(new rt7((byte) 4), new rt7((byte) 5));
+        rraVar.c = 100.0f;
+        J = rraVar;
+        rra rraVar2 = new rra(new rt7((byte) 6), new rt7((byte) 7));
+        rraVar2.c = 100.0f;
+        K = rraVar2;
+        rra rraVar3 = new rra(new rt7((byte) 8), new rt7((byte) 9));
+        rraVar3.c = 100.0f;
+        L = rraVar3;
+    }
+
+    public iz7(Context context, stb stbVar) {
+        super(context);
+        this.a = new RectF();
+        this.b = "";
         Paint paint = new Paint(1);
-        this.e = paint;
-        this.a = j;
-        i9d i9dVar = Utilities.c;
-        this.b = Utilities.l(i9dVar.nextFloat());
-        this.c = Utilities.l(i9dVar.nextFloat());
+        this.c = paint;
+        TextPaint textPaint = new TextPaint(1);
+        this.d = textPaint;
+        this.e = new nva(this, J);
+        this.h = new nva(this, K);
+        this.r = new nva(this, L);
+        float max = Math.max(2, ol.M(0.5f));
+        this.w = max;
+        this.x = ol.M(1.6667f);
+        this.H = stbVar;
+        setWillNotDraw(false);
+        textPaint.setTextSize(ol.M(16.0f));
+        paint.setStyle(Paint.Style.STROKE);
+        paint.setStrokeCap(Paint.Cap.ROUND);
+        paint.setStrokeWidth(max);
+        f();
+        setPadding(0, ol.M(6.0f), 0, 0);
+    }
+
+    public static void d(nva nvaVar, float f) {
+        float f2 = f * 100.0f;
+        ova ovaVar = nvaVar.m;
+        if (ovaVar == null || f2 != ((float) ovaVar.i)) {
+            nvaVar.d();
+            ova ovaVar2 = new ova(f2);
+            ovaVar2.b(500.0f);
+            ovaVar2.a(1.0f);
+            ovaVar2.i = f2;
+            nvaVar.m = ovaVar2;
+            nvaVar.h();
+        }
+    }
+
+    private void setColor(int i) {
+        this.c.setColor(i);
+        invalidate();
+    }
+
+    public final void a(float f) {
+        d(this.r, f);
+    }
+
+    @Override // ptb
+    public final void addColorKeys(HashSet hashSet) {
+        hashSet.add(Integer.valueOf(xtb.H6));
+        hashSet.add(Integer.valueOf(xtb.I6));
+        hashSet.add(Integer.valueOf(xtb.q7));
+        hashSet.add(Integer.valueOf(xtb.k6));
+        hashSet.add(Integer.valueOf(xtb.l6));
+    }
+
+    public final void b(float f, float f2, boolean z) {
         if (z) {
-            int[] iArr = jz7Var.f;
-            t69 t69Var = new t69(iArr[i9dVar.nextInt(iArr.length)], gl.M(70.0f), gl.M(70.0f));
-            this.d = t69Var;
-            t69Var.M(view);
-            t69Var.E(true);
-            t69Var.F(0);
-            t69Var.start();
+            d(this.e, f);
+            d(this.h, f2);
+            return;
         }
-        TLObject b2 = fg7.s1(i).b2(j);
-        bc0 bc0Var = new bc0((atb) null);
-        bc0Var.k(b2);
-        ImageReceiver imageReceiver = new ImageReceiver(view);
-        this.f = imageReceiver;
-        imageReceiver.i0(gl.M(2.0f), gl.M(2.0f), gl.M(14.0f), gl.M(14.0f));
-        imageReceiver.q0(gl.M(7.0f));
-        imageReceiver.U(b2, bc0Var, null);
-        view.addOnAttachStateChangeListener(new wc(this, (byte) 12));
-        if (view.isAttachedToWindow()) {
-            imageReceiver.I();
+        this.f = f;
+        this.n = f2;
+        if (!this.E) {
+            float f3 = this.x;
+            float f4 = this.w;
+            this.c.setStrokeWidth(((f3 - f4) * f) + f4);
         }
-        paint.setColor(-1135603);
-        SpannableStringBuilder spannableStringBuilder = new SpannableStringBuilder("⭐️");
-        zn2 zn2Var = new zn2(R.drawable.star, 0);
-        zn2Var.H = 0.875f;
-        spannableStringBuilder.setSpan(zn2Var, 0, spannableStringBuilder.length(), 33);
-        spannableStringBuilder.append((CharSequence) " ");
-        spannableStringBuilder.append((CharSequence) ue6.E(i2, ','));
-        this.g = new upb(spannableStringBuilder, 10.0f, gl.o1("fonts/num.otf"));
-        lm lmVar = new lm(2000L, view, new LinearInterpolator());
-        this.i = lmVar;
-        lmVar.e(true, 0.0f);
-        lmVar.e(false, 1.0f);
-        this.j = new lm(view, 350L, 240L, q53.h);
+        f();
+    }
+
+    public final void c(boolean z, boolean z2) {
+        b(z ? 1.0f : 0.0f, z2 ? 1.0f : 0.0f, true);
+    }
+
+    public final void e(EditTextBoldCursor editTextBoldCursor) {
+        this.y = editTextBoldCursor;
+        invalidate();
+    }
+
+    public final void f() {
+        int i = xtb.H6;
+        stb stbVar = this.H;
+        int f = lo2.f((!this.E || this.G) ? this.n : 0.0f, xtb.v0(i, stbVar), xtb.v0(xtb.I6, stbVar));
+        int i2 = xtb.q7;
+        this.d.setColor(lo2.f(this.s, f, xtb.v0(i2, stbVar)));
+        setColor(lo2.f(this.s, lo2.f((!this.E || this.G) ? this.f : 0.0f, xtb.v0(xtb.k6, stbVar), xtb.v0(xtb.l6, stbVar)), xtb.v0(i2, stbVar)));
+    }
+
+    public EditText getAttachedEditText() {
+        return this.y;
+    }
+
+    @Override // android.view.View
+    public final void onDraw(Canvas canvas) {
+        float f;
+        super.onDraw(canvas);
+        int i = xtb.H6;
+        stb stbVar = this.H;
+        int f2 = lo2.f((!this.E || this.G) ? this.n : 0.0f, xtb.v0(i, stbVar), xtb.v0(xtb.I6, stbVar));
+        int i2 = xtb.q7;
+        int f3 = lo2.f(this.s, f2, xtb.v0(i2, stbVar));
+        TextPaint textPaint = this.d;
+        textPaint.setColor(f3);
+        int f4 = lo2.f(this.s, lo2.f((!this.E || this.G) ? this.f : 0.0f, xtb.v0(xtb.k6, stbVar), xtb.v0(xtb.l6, stbVar)), xtb.v0(i2, stbVar));
+        Paint paint = this.c;
+        paint.setColor(f4);
+        float paddingTop = getPaddingTop() + ((textPaint.getTextSize() / 2.0f) - ol.M(1.75f));
+        float textSize = (textPaint.getTextSize() / 2.0f) + (getHeight() / 2.0f);
+        EditTextBoldCursor editTextBoldCursor = this.y;
+        boolean z = (editTextBoldCursor != null && editTextBoldCursor.length() == 0 && TextUtils.isEmpty(this.y.getHint())) || this.E || this.F;
+        if (z) {
+            float f5 = 1.0f - this.n;
+            paddingTop += (textSize - paddingTop) * f5;
+            f = f5 * this.I;
+        } else {
+            f = 0.0f;
+        }
+        float f6 = paddingTop;
+        float strokeWidth = paint.getStrokeWidth();
+        float A = z ? jg4.A(1.0f, this.n, 0.25f, 0.75f) : 0.75f;
+        float measureText = textPaint.measureText(this.b) * A;
+        canvas.save();
+        RectF rectF = this.a;
+        rectF.set(ol.M(10.0f) + getPaddingLeft(), getPaddingTop(), (getWidth() - ol.M(18.0f)) - getPaddingRight(), (strokeWidth * 2.0f) + getPaddingTop());
+        canvas.clipRect(rectF, Region.Op.DIFFERENCE);
+        rectF.set(getPaddingLeft() + strokeWidth, getPaddingTop() + strokeWidth, (getWidth() - strokeWidth) - getPaddingRight(), (getHeight() - strokeWidth) - getPaddingBottom());
+        canvas.drawRoundRect(rectF, ol.M(8.0f), ol.M(8.0f), paint);
+        canvas.restore();
+        float M = ol.M(10.0f) + getPaddingLeft();
+        float paddingTop2 = getPaddingTop() + strokeWidth;
+        float f7 = (measureText / 2.0f) + M;
+        canvas.drawLine(((((M + measureText) + ol.M(10.0f)) - f7) * (z ? this.n : 1.0f)) + f7, paddingTop2, ((getWidth() - strokeWidth) - getPaddingRight()) - ol.M(6.0f), paddingTop2, paint);
+        float M2 = f7 + ol.M(4.0f);
+        canvas.drawLine(M, paddingTop2, ((M - M2) * (z ? this.n : 1.0f)) + M2, paddingTop2, paint);
+        canvas.save();
+        canvas.scale(A, A, ol.M(18.0f) + getPaddingLeft(), f6);
+        canvas.drawText(this.b, ol.M(14.0f) + getPaddingLeft() + f, f6, textPaint);
+        canvas.restore();
+    }
+
+    public void setForceForceUseCenter(boolean z) {
+        this.E = z;
+        this.G = z;
+        invalidate();
+    }
+
+    public void setForceUseCenter(boolean z) {
+        this.E = z;
+        invalidate();
+    }
+
+    public void setForceUseCenter2(boolean z) {
+        this.F = z;
+    }
+
+    public void setLeftPadding(float f) {
+        this.I = f;
+        invalidate();
+    }
+
+    public void setText(String str) {
+        this.b = str;
+        invalidate();
+    }
+
+    public void updateColors() {
+        try {
+            f();
+        } catch (Exception e) {
+            ve4.g(e, true);
+        }
     }
 }

@@ -1,34 +1,27 @@
 // default package
 
-import android.animation.ValueAnimator;
+import android.content.Context;
 
-/* compiled from: r8-map-id-f62e236920763c998eb624a0ee24bec0d616b5d14d253ce5ce80e1d3a8d76c43 */
+/* compiled from: r8-map-id-a1fbd2bd6d1f506293aad2a8b3024b9d8b92e90e827b38a0958e3a1a37fff2c9 */
 /* loaded from: classes2.dex */
-public final /* synthetic */ class n7b implements ValueAnimator.AnimatorUpdateListener {
-    public final /* synthetic */ byte a;
-    public final /* synthetic */ q7b b;
+public final class n7b extends z6b {
+    public wp1 E;
+    public final int w;
+    public final int x;
+    public int y;
 
-    public /* synthetic */ n7b(q7b q7bVar, byte b) {
-        this.a = b;
-        this.b = q7bVar;
+    public n7b(Context context, int i, int i2, lg0 lg0Var, int i3) {
+        super(context, i2, lg0Var, null);
+        this.w = i;
+        this.x = i3;
     }
 
-    @Override // android.animation.ValueAnimator.AnimatorUpdateListener
-    public final void onAnimationUpdate(ValueAnimator valueAnimator) {
-        byte b = this.a;
-        q7b q7bVar = this.b;
-        switch (b) {
-            case 0:
-                q7bVar.F = ((Float) valueAnimator.getAnimatedValue()).floatValue();
-                q7bVar.invalidate();
-                break;
-            case 1:
-                q7bVar.m(((Float) valueAnimator.getAnimatedValue()).floatValue());
-                break;
-            default:
-                q7bVar.E = ((Float) valueAnimator.getAnimatedValue()).floatValue();
-                q7bVar.invalidate();
-                break;
+    @Override // z6b
+    public final void b(b7b b7bVar) {
+        int i;
+        if (b7bVar == null || (i = this.y) < 0) {
+            return;
         }
+        b7bVar.a(this.w, this.x, i, this.E);
     }
 }

@@ -1,37 +1,38 @@
 // default package
 
-import android.os.IBinder;
-import android.os.IInterface;
+import android.os.Parcel;
+import android.os.RemoteException;
 
-/* compiled from: r8-map-id-f62e236920763c998eb624a0ee24bec0d616b5d14d253ce5ce80e1d3a8d76c43 */
+/* compiled from: r8-map-id-a1fbd2bd6d1f506293aad2a8b3024b9d8b92e90e827b38a0958e3a1a37fff2c9 */
 /* loaded from: classes.dex */
-public final class ugd extends s25 {
-    @Override // sg0
-    public final /* bridge */ /* synthetic */ IInterface b(IBinder iBinder) {
-        if (iBinder == null) {
-            return null;
+public final class ugd {
+    public final /* synthetic */ me1 a;
+
+    public ugd(me1 me1Var) {
+        this.a = me1Var;
+    }
+
+    public final void a() {
+        me1 me1Var = this.a;
+        qjd qjdVar = me1Var.e;
+        if (qjdVar != null) {
+            try {
+                ff9 ff9Var = me1Var.j;
+                if (ff9Var != null) {
+                    ff9Var.u();
+                }
+                fjd fjdVar = (fjd) qjdVar;
+                Parcel R = fjdVar.R();
+                int i = trd.a;
+                R.writeInt(0);
+                fjdVar.V(R, 1);
+            } catch (RemoteException e) {
+                me1.m.a(e, "Unable to call %s on %s.", "onConnected", qjd.class.getSimpleName());
+            }
+            nhe nheVar = me1Var.l;
+            if (nheVar != null) {
+                rn2.L((rn2) nheVar.b, new ftf(new vj8(3)));
+            }
         }
-        IInterface queryLocalInterface = iBinder.queryLocalInterface("com.google.android.gms.appdatasearch.internal.ILightweightAppDataSearch");
-        return queryLocalInterface instanceof tfd ? (tfd) queryLocalInterface : new tfd(iBinder);
-    }
-
-    @Override // sg0
-    public final int i() {
-        return 12600000;
-    }
-
-    @Override // sg0
-    public final String l() {
-        return "com.google.android.gms.appdatasearch.internal.ILightweightAppDataSearch";
-    }
-
-    @Override // sg0
-    public final String n() {
-        return "com.google.android.gms.icing.LIGHTWEIGHT_INDEX_SERVICE";
-    }
-
-    @Override // sg0
-    public final boolean x() {
-        return true;
     }
 }

@@ -1,384 +1,116 @@
 // default package
 
-import android.graphics.PorterDuff;
-import android.graphics.PorterDuffColorFilter;
-import android.os.SystemClock;
+import android.graphics.Matrix;
+import android.graphics.RadialGradient;
+import android.graphics.Shader;
+import java.security.SecureRandom;
 import org.telegram.messenger.Utilities;
-import org.telegram.messenger.beta.R;
-import org.telegram.messenger.voip.VoIPService;
-import org.telegram.tgnet.TLRPC;
 
-/* compiled from: r8-map-id-f62e236920763c998eb624a0ee24bec0d616b5d14d253ce5ce80e1d3a8d76c43 */
+/* compiled from: r8-map-id-a1fbd2bd6d1f506293aad2a8b3024b9d8b92e90e827b38a0958e3a1a37fff2c9 */
 /* loaded from: classes2.dex */
 public final class re5 {
-    public final t69 a = new t69(R.raw.voice_mini, gl.M(24.0f), gl.M(24.0f), true, null);
-    public final t69 b = new t69(R.raw.hand_2, gl.M(15.0f), gl.M(15.0f), true, null);
-    public w69 c;
-    public boolean d;
-    public boolean e;
-    public boolean f;
-    public qe5 g;
-    public TLRPC.GroupCallParticipant h;
-    public final pe5 i;
-    public final pe5 j;
-    public boolean k;
-    public final pe5 l;
-    public final pe5 m;
+    public float c;
+    public float d;
+    public float e;
+    public float f;
+    public RadialGradient g;
+    public final int i;
+    public int j;
+    public int k;
+    public int l;
+    public float a = -1.0f;
+    public float b = -1.0f;
+    public final Matrix h = new Matrix();
 
-    /* JADX WARN: Type inference failed for: r0v0, types: [pe5] */
-    /* JADX WARN: Type inference failed for: r0v1, types: [pe5] */
-    /* JADX WARN: Type inference failed for: r0v2, types: [pe5] */
-    /* JADX WARN: Type inference failed for: r0v3, types: [pe5] */
-    public re5() {
-        final byte b = 0;
-        this.i = new Runnable(this) { // from class: pe5
-            public final /* synthetic */ re5 b;
-
-            {
-                this.b = this;
-            }
-
-            @Override // java.lang.Runnable
-            public final void run() {
-                byte b2 = b;
-                int i = 0;
-                re5 re5Var = this.b;
-                switch (b2) {
-                    case 0:
-                        re5Var.b.N(0, null);
-                        t69 t69Var = re5Var.a;
-                        t69Var.N(0, null);
-                        w69 w69Var = re5Var.c;
-                        if (w69Var != null) {
-                            w69Var.setAnimation(t69Var);
-                            break;
-                        }
-                        break;
-                    case 1:
-                        t69 t69Var2 = re5Var.b;
-                        int nextInt = Utilities.b.nextInt(100);
-                        int i2 = or7.E1;
-                        if (nextInt >= 32) {
-                            int i3 = or7.O3;
-                            if (nextInt >= 64) {
-                                if (nextInt >= 97) {
-                                    i3 = 540;
-                                    i2 = nextInt != 98 ? 720 : 420;
-                                }
-                                i = i3;
-                            }
-                            i = i2;
-                            i2 = i3;
-                        }
-                        t69Var2.K(i2);
-                        t69Var2.N(i2 - 1, re5Var.i);
-                        t69Var2.H(i);
-                        w69 w69Var2 = re5Var.c;
-                        if (w69Var2 != null) {
-                            w69Var2.setAnimation(t69Var2);
-                            re5Var.c.d();
-                            break;
-                        }
-                        break;
-                    case 2:
-                        re5Var.e = false;
-                        qe5 qe5Var = re5Var.g;
-                        if (qe5Var != null) {
-                            qe5Var.a();
-                        }
-                        re5Var.d = false;
-                        break;
-                    default:
-                        re5Var.c(true);
-                        break;
-                }
-            }
-        };
-        final byte b2 = 1;
-        this.j = new Runnable(this) { // from class: pe5
-            public final /* synthetic */ re5 b;
-
-            {
-                this.b = this;
-            }
-
-            @Override // java.lang.Runnable
-            public final void run() {
-                byte b22 = b2;
-                int i = 0;
-                re5 re5Var = this.b;
-                switch (b22) {
-                    case 0:
-                        re5Var.b.N(0, null);
-                        t69 t69Var = re5Var.a;
-                        t69Var.N(0, null);
-                        w69 w69Var = re5Var.c;
-                        if (w69Var != null) {
-                            w69Var.setAnimation(t69Var);
-                            break;
-                        }
-                        break;
-                    case 1:
-                        t69 t69Var2 = re5Var.b;
-                        int nextInt = Utilities.b.nextInt(100);
-                        int i2 = or7.E1;
-                        if (nextInt >= 32) {
-                            int i3 = or7.O3;
-                            if (nextInt >= 64) {
-                                if (nextInt >= 97) {
-                                    i3 = 540;
-                                    i2 = nextInt != 98 ? 720 : 420;
-                                }
-                                i = i3;
-                            }
-                            i = i2;
-                            i2 = i3;
-                        }
-                        t69Var2.K(i2);
-                        t69Var2.N(i2 - 1, re5Var.i);
-                        t69Var2.H(i);
-                        w69 w69Var2 = re5Var.c;
-                        if (w69Var2 != null) {
-                            w69Var2.setAnimation(t69Var2);
-                            re5Var.c.d();
-                            break;
-                        }
-                        break;
-                    case 2:
-                        re5Var.e = false;
-                        qe5 qe5Var = re5Var.g;
-                        if (qe5Var != null) {
-                            qe5Var.a();
-                        }
-                        re5Var.d = false;
-                        break;
-                    default:
-                        re5Var.c(true);
-                        break;
-                }
-            }
-        };
-        final byte b3 = 2;
-        this.l = new Runnable(this) { // from class: pe5
-            public final /* synthetic */ re5 b;
-
-            {
-                this.b = this;
-            }
-
-            @Override // java.lang.Runnable
-            public final void run() {
-                byte b22 = b3;
-                int i = 0;
-                re5 re5Var = this.b;
-                switch (b22) {
-                    case 0:
-                        re5Var.b.N(0, null);
-                        t69 t69Var = re5Var.a;
-                        t69Var.N(0, null);
-                        w69 w69Var = re5Var.c;
-                        if (w69Var != null) {
-                            w69Var.setAnimation(t69Var);
-                            break;
-                        }
-                        break;
-                    case 1:
-                        t69 t69Var2 = re5Var.b;
-                        int nextInt = Utilities.b.nextInt(100);
-                        int i2 = or7.E1;
-                        if (nextInt >= 32) {
-                            int i3 = or7.O3;
-                            if (nextInt >= 64) {
-                                if (nextInt >= 97) {
-                                    i3 = 540;
-                                    i2 = nextInt != 98 ? 720 : 420;
-                                }
-                                i = i3;
-                            }
-                            i = i2;
-                            i2 = i3;
-                        }
-                        t69Var2.K(i2);
-                        t69Var2.N(i2 - 1, re5Var.i);
-                        t69Var2.H(i);
-                        w69 w69Var2 = re5Var.c;
-                        if (w69Var2 != null) {
-                            w69Var2.setAnimation(t69Var2);
-                            re5Var.c.d();
-                            break;
-                        }
-                        break;
-                    case 2:
-                        re5Var.e = false;
-                        qe5 qe5Var = re5Var.g;
-                        if (qe5Var != null) {
-                            qe5Var.a();
-                        }
-                        re5Var.d = false;
-                        break;
-                    default:
-                        re5Var.c(true);
-                        break;
-                }
-            }
-        };
-        final byte b4 = 3;
-        this.m = new Runnable(this) { // from class: pe5
-            public final /* synthetic */ re5 b;
-
-            {
-                this.b = this;
-            }
-
-            @Override // java.lang.Runnable
-            public final void run() {
-                byte b22 = b4;
-                int i = 0;
-                re5 re5Var = this.b;
-                switch (b22) {
-                    case 0:
-                        re5Var.b.N(0, null);
-                        t69 t69Var = re5Var.a;
-                        t69Var.N(0, null);
-                        w69 w69Var = re5Var.c;
-                        if (w69Var != null) {
-                            w69Var.setAnimation(t69Var);
-                            break;
-                        }
-                        break;
-                    case 1:
-                        t69 t69Var2 = re5Var.b;
-                        int nextInt = Utilities.b.nextInt(100);
-                        int i2 = or7.E1;
-                        if (nextInt >= 32) {
-                            int i3 = or7.O3;
-                            if (nextInt >= 64) {
-                                if (nextInt >= 97) {
-                                    i3 = 540;
-                                    i2 = nextInt != 98 ? 720 : 420;
-                                }
-                                i = i3;
-                            }
-                            i = i2;
-                            i2 = i3;
-                        }
-                        t69Var2.K(i2);
-                        t69Var2.N(i2 - 1, re5Var.i);
-                        t69Var2.H(i);
-                        w69 w69Var2 = re5Var.c;
-                        if (w69Var2 != null) {
-                            w69Var2.setAnimation(t69Var2);
-                            re5Var.c.d();
-                            break;
-                        }
-                        break;
-                    case 2:
-                        re5Var.e = false;
-                        qe5 qe5Var = re5Var.g;
-                        if (qe5Var != null) {
-                            qe5Var.a();
-                        }
-                        re5Var.d = false;
-                        break;
-                    default:
-                        re5Var.c(true);
-                        break;
-                }
-            }
-        };
+    public re5(int i) {
+        this.i = i;
     }
 
-    public final void a(double d) {
-        if (d > 1.5d) {
-            boolean z = this.d;
-            pe5 pe5Var = this.l;
-            if (z) {
-                gl.r(pe5Var);
+    public final void a(float f) {
+        int i = this.i;
+        if (i == 0) {
+            int i2 = this.j;
+            int i3 = xtb.Kh;
+            if (i2 != xtb.w0(null, i3, false) || this.k != xtb.w0(null, xtb.Lh, false)) {
+                int w0 = xtb.w0(null, i3, false);
+                this.j = w0;
+                int w02 = xtb.w0(null, xtb.Lh, false);
+                this.k = w02;
+                this.g = new RadialGradient(200.0f, 200.0f, 200.0f, new int[]{w0, w02}, (float[]) null, Shader.TileMode.CLAMP);
             }
-            if (!this.e) {
-                this.e = true;
-                qe5 qe5Var = this.g;
-                if (qe5Var != null) {
-                    qe5Var.a();
-                }
+        } else if (i == 1) {
+            int i4 = this.j;
+            int i5 = xtb.Mh;
+            if (i4 != xtb.w0(null, i5, false) || this.k != xtb.w0(null, xtb.Nh, false)) {
+                int w03 = xtb.w0(null, i5, false);
+                this.j = w03;
+                int w04 = xtb.w0(null, xtb.Nh, false);
+                this.k = w04;
+                this.g = new RadialGradient(200.0f, 200.0f, 200.0f, new int[]{w03, w04}, (float[]) null, Shader.TileMode.CLAMP);
             }
-            gl.e3(pe5Var, 500L);
-            this.d = true;
+        } else {
+            if (i != 3) {
+                return;
+            }
+            int i6 = this.j;
+            int i7 = xtb.Zh;
+            if (i6 != xtb.w0(null, i7, false) || this.k != xtb.w0(null, xtb.ai, false) || this.l != xtb.w0(null, xtb.bi, false)) {
+                int w05 = xtb.w0(null, xtb.ai, false);
+                this.k = w05;
+                int w06 = xtb.w0(null, xtb.bi, false);
+                this.l = w06;
+                int w07 = xtb.w0(null, i7, false);
+                this.j = w07;
+                this.g = new RadialGradient(200.0f, 200.0f, 200.0f, new int[]{w05, w06, w07}, (float[]) null, Shader.TileMode.CLAMP);
+            }
         }
+        int M = ol.M(130.0f);
+        float f2 = this.e;
+        if (f2 == 0.0f || this.f >= f2) {
+            this.e = Utilities.b.nextInt(700) + 500;
+            this.f = 0.0f;
+            if (this.a == -1.0f) {
+                b();
+            }
+            this.c = this.a;
+            this.d = this.b;
+            b();
+        }
+        float i8 = wt2.i(0.32f, f, 16.0f, this.f);
+        this.f = i8;
+        float f3 = this.e;
+        if (i8 > f3) {
+            this.f = f3;
+            i8 = f3;
+        }
+        float interpolation = j63.g.getInterpolation(i8 / f3);
+        float f4 = M;
+        float f5 = this.c;
+        float f6 = ((((this.a - f5) * interpolation) + f5) * f4) - 200.0f;
+        float f7 = this.d;
+        float f8 = ((((this.b - f7) * interpolation) + f7) * f4) - 200.0f;
+        float f9 = (f4 / 400.0f) * (i == 3 ? 2.0f : 1.5f);
+        Matrix matrix = this.h;
+        matrix.reset();
+        matrix.postTranslate(f6, f8);
+        matrix.postScale(f9, f9, f6 + 200.0f, f8 + 200.0f);
+        this.g.setLocalMatrix(matrix);
     }
 
     public final void b() {
-        this.g = null;
-        this.e = false;
-        gl.r(this.l);
-        gl.r(this.j);
-        gl.r(this.m);
-        this.a.setColorFilter(new PorterDuffColorFilter(-1, PorterDuff.Mode.MULTIPLY));
-    }
-
-    public final void c(boolean z) {
-        TLRPC.GroupCallParticipant groupCallParticipant;
-        t69 t69Var;
-        int i;
-        boolean K;
-        if (this.c == null || (groupCallParticipant = this.h) == null || (t69Var = this.a) == null) {
-            return;
-        }
-        boolean z2 = groupCallParticipant.muted_by_you && !groupCallParticipant.self;
-        long elapsedRealtime = SystemClock.elapsedRealtime();
-        TLRPC.GroupCallParticipant groupCallParticipant2 = this.h;
-        boolean z3 = elapsedRealtime - groupCallParticipant2.lastVoiceUpdateTime < 500 ? groupCallParticipant2.hasVoiceDelayed : groupCallParticipant2.hasVoice;
-        boolean z4 = !groupCallParticipant2.self ? (!groupCallParticipant2.muted || (this.e && z3)) && !z2 : VoIPService.getSharedInstance() == null || !VoIPService.getSharedInstance().isMicMute() || (this.e && z3);
-        TLRPC.GroupCallParticipant groupCallParticipant3 = this.h;
-        boolean z5 = (((!groupCallParticipant3.muted || this.e) && !z2) || groupCallParticipant3.can_self_unmute || groupCallParticipant3.raise_hand_rating == 0) ? false : true;
-        if (z5) {
-            long elapsedRealtime2 = SystemClock.elapsedRealtime();
-            long j = this.h.lastRaiseHandDate;
-            long j2 = elapsedRealtime2 - j;
-            if (j != 0 && j2 <= 5000) {
-                gl.e3(this.m, 5000 - j2);
-            }
-            K = t69Var.K(or7.R1);
+        int i = this.i;
+        if (i == 0) {
+            SecureRandom secureRandom = Utilities.b;
+            this.a = ny6.d(secureRandom.nextInt(100), 0.1f, 100.0f, 0.2f);
+            this.b = ny6.d(secureRandom.nextInt(100), 0.1f, 100.0f, 0.7f);
+        } else if (i == 3) {
+            SecureRandom secureRandom2 = Utilities.b;
+            this.a = ny6.d(secureRandom2.nextInt(100), 0.1f, 100.0f, 0.6f);
+            this.b = (secureRandom2.nextInt(100) * 0.1f) / 100.0f;
         } else {
-            this.c.setAnimation(t69Var);
-            t69Var.N(0, null);
-            if (!z4) {
-                i = 69;
-            } else if (this.f) {
-                K = t69Var.K(36);
-            } else {
-                i = 99;
-            }
-            K = t69Var.K(i);
-        }
-        if (!z) {
-            t69Var.I(t69Var.f - 1, false, true);
-            this.c.invalidate();
-        } else if (K) {
-            if (z5) {
-                t69Var.H(99);
-                t69Var.K(or7.R1);
-            } else if (z4 && this.f && !z5) {
-                t69Var.H(0);
-                t69Var.K(36);
-            } else if (z4) {
-                t69Var.H(69);
-                t69Var.K(99);
-            } else {
-                t69Var.H(36);
-                t69Var.K(69);
-            }
-            this.c.d();
-            this.c.invalidate();
-        }
-        this.c.setAnimation(t69Var);
-        this.f = z5;
-        if (this.k != z2) {
-            this.k = z2;
-            qe5 qe5Var = this.g;
-            if (qe5Var != null) {
-                qe5Var.a();
-            }
+            SecureRandom secureRandom3 = Utilities.b;
+            this.a = z00.B(secureRandom3.nextInt(100), 100.0f, 0.2f, 0.8f);
+            this.b = secureRandom3.nextInt(100) / 100.0f;
         }
     }
 }

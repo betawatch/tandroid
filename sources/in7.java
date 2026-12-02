@@ -1,44 +1,60 @@
 // default package
 
-/* compiled from: r8-map-id-f62e236920763c998eb624a0ee24bec0d616b5d14d253ce5ce80e1d3a8d76c43 */
+import java.util.Collection;
+import java.util.Iterator;
+import java.util.List;
+import java.util.Map;
+import java.util.Set;
+
+/* compiled from: r8-map-id-a1fbd2bd6d1f506293aad2a8b3024b9d8b92e90e827b38a0958e3a1a37fff2c9 */
 /* loaded from: classes.dex */
-public final class in7 implements hb1, wtc {
-    public final jb1 a;
-    public final /* synthetic */ jn7 b;
+public final class in7 extends r3 {
+    public final r3 e;
+    public final co4 f;
 
-    public in7(jn7 jn7Var, jb1 jb1Var) {
-        this.b = jn7Var;
-        this.a = jb1Var;
+    public in7(r3 r3Var, co4 co4Var) {
+        r3Var.getClass();
+        this.e = r3Var;
+        this.f = co4Var;
     }
 
-    @Override // wtc
-    public final void a(c4a c4aVar, int i) {
-        this.a.a(c4aVar, i);
+    @Override // r3
+    public final void b() {
+        this.e.b();
     }
 
-    @Override // hb1
-    public final yd3 b(Object obj, iu4 iu4Var) {
-        jn7 jn7Var = this.b;
-        ib1 ib1Var = new ib1(jn7Var, this);
-        yd3 E = this.a.E((lec) obj, ib1Var);
-        if (E != null) {
-            jn7.h.set(jn7Var, null);
-        }
-        return E;
+    @Override // r3
+    public final Map d() {
+        return new so6(this.e.a(), new aq6(this, (byte) 14));
     }
 
-    @Override // hb1
-    public final void e(Object obj) {
-        this.a.e(obj);
+    @Override // r3
+    public final Collection e() {
+        return new q3(this, (byte) 0);
     }
 
-    @Override // dy2
-    public final qy2 getContext() {
-        return this.a.e;
+    @Override // r3
+    public final Set f() {
+        return this.e.j();
     }
 
-    @Override // dy2
-    public final void resumeWith(Object obj) {
-        this.a.resumeWith(obj);
+    @Override // r3
+    public final Iterator h() {
+        return new ky5(this.e.g().iterator(), new po6(this.f));
+    }
+
+    @Override // r3
+    public final Collection i(Object obj) {
+        return kze.b((List) this.e.i(obj), new no6(this.f, obj));
+    }
+
+    @Override // r3
+    public final boolean k(Object obj, Object obj2) {
+        return i(obj).remove(obj2);
+    }
+
+    @Override // r3
+    public final int l() {
+        return this.e.l();
     }
 }

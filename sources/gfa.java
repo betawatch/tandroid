@@ -1,27 +1,63 @@
 // default package
 
-/* JADX WARN: Failed to restore enum class, 'enum' modifier and super class removed */
-/* JADX WARN: Unknown enum class pattern. Please report as an issue! */
-/* compiled from: r8-map-id-f62e236920763c998eb624a0ee24bec0d616b5d14d253ce5ce80e1d3a8d76c43 */
+import android.os.Bundle;
+import j$.util.Objects;
+
+/* compiled from: r8-map-id-a1fbd2bd6d1f506293aad2a8b3024b9d8b92e90e827b38a0958e3a1a37fff2c9 */
 /* loaded from: classes.dex */
 public final class gfa {
-    public static final gfa a;
-    public static final gfa b;
-    public static final /* synthetic */ gfa[] c;
+    public static final String d;
+    public static final String e;
+    public static final String f;
+    public final int a;
+    public final String b;
+    public final Bundle c;
 
     static {
-        gfa gfaVar = new gfa("CRASHLYTICS", 0);
-        a = gfaVar;
-        gfa gfaVar2 = new gfa("PERFORMANCE", 1);
-        b = gfaVar2;
-        c = new gfa[]{gfaVar, gfaVar2, new gfa("MATT_SAYS_HI", 2)};
+        String str = hic.a;
+        d = "0";
+        e = "1";
+        f = "2";
     }
 
-    public static gfa valueOf(String str) {
-        return (gfa) Enum.valueOf(gfa.class, str);
+    public gfa(String str, int i, Bundle bundle) {
+        boolean z = true;
+        if (i >= 0 && i != 1) {
+            z = false;
+        }
+        w2f.f(z);
+        this.a = i;
+        this.b = str;
+        this.c = bundle;
     }
 
-    public static gfa[] values() {
-        return (gfa[]) c.clone();
+    public final Bundle a() {
+        Bundle bundle = new Bundle();
+        bundle.putInt(d, this.a);
+        bundle.putString(e, this.b);
+        Bundle bundle2 = this.c;
+        if (!bundle2.isEmpty()) {
+            bundle.putBundle(f, bundle2);
+        }
+        return bundle;
+    }
+
+    public final boolean equals(Object obj) {
+        if (this == obj) {
+            return true;
+        }
+        if (!(obj instanceof gfa)) {
+            return false;
+        }
+        gfa gfaVar = (gfa) obj;
+        return this.a == gfaVar.a && Objects.equals(this.b, gfaVar.b);
+    }
+
+    public final int hashCode() {
+        return Objects.hash(Integer.valueOf(this.a), this.b);
+    }
+
+    public gfa(int i) {
+        this("no error message provided", i, Bundle.EMPTY);
     }
 }

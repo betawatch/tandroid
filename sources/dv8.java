@@ -1,66 +1,54 @@
 // default package
 
-import android.content.Context;
 import android.graphics.RectF;
+import j$.util.function.Consumer$-CC;
+import java.util.ArrayList;
+import java.util.HashSet;
+import java.util.function.Consumer;
 import org.telegram.ui.ProfileActivity;
 
-/* compiled from: r8-map-id-f62e236920763c998eb624a0ee24bec0d616b5d14d253ce5ce80e1d3a8d76c43 */
+/* compiled from: r8-map-id-a1fbd2bd6d1f506293aad2a8b3024b9d8b92e90e827b38a0958e3a1a37fff2c9 */
 /* loaded from: classes2.dex */
-public final class dv8 extends jl {
-    public final /* synthetic */ ProfileActivity V0;
+public final /* synthetic */ class dv8 implements Consumer {
+    public final /* synthetic */ byte a;
+    public final /* synthetic */ Object b;
 
-    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
-    public dv8(ProfileActivity profileActivity, Context context) {
-        super(context);
-        this.V0 = profileActivity;
+    public /* synthetic */ dv8(Object obj, byte b) {
+        this.a = b;
+        this.b = obj;
     }
 
-    @Override // android.view.View
-    public final void setAlpha(float f) {
-        super.setAlpha(f);
-        RectF rectF = ProfileActivity.Z6;
-        this.V0.I1();
-    }
-
-    @Override // era
-    public final void setTextColor(int i) {
-        int p1;
-        ProfileActivity profileActivity = this.V0;
-        profileActivity.K5 = i;
-        int f = yn2.f(profileActivity.G5, i, etb.v0(etb.y6, profileActivity.A0));
-        super.setTextColor(f);
-        zw8 zw8Var = profileActivity.F6;
-        if (zw8Var == null || zw8Var.c == (p1 = etb.p1(1.4f, etb.a(-0.02f, 0.15f, f)))) {
-            return;
-        }
-        zw8Var.c = p1;
-        zw8Var.invalidateSelf();
-    }
-
-    @Override // android.view.View
-    public final void setTranslationX(float f) {
-        super.setTranslationX(f);
-        RectF rectF = ProfileActivity.Z6;
-        ProfileActivity profileActivity = this.V0;
-        profileActivity.l2();
-        j0b j0bVar = profileActivity.T;
-        if (j0bVar != null) {
-            j0bVar.setTranslationX(f - profileActivity.l2());
+    @Override // java.util.function.Consumer
+    /* renamed from: accept */
+    public final void x(Object obj) {
+        byte b = this.a;
+        Object obj2 = this.b;
+        switch (b) {
+            case 0:
+                ProfileActivity profileActivity = (ProfileActivity) obj2;
+                RectF rectF = ProfileActivity.Z6;
+                HashSet hashSet = profileActivity.n5;
+                ArrayList arrayList = new ArrayList((HashSet) obj);
+                int i = 0;
+                while (i < arrayList.size()) {
+                    if (profileActivity.getMessagesController().h4.f(profileActivity.f1, ((Integer) arrayList.get(i)).intValue()) == null) {
+                        arrayList.remove(i);
+                        i--;
+                    }
+                    i++;
+                }
+                hashSet.clear();
+                hashSet.addAll(arrayList);
+                profileActivity.b4(true);
+                break;
+            default:
+                ol.d3(new p2b(obj2, obj, (byte) 11));
+                break;
         }
     }
 
-    @Override // android.view.View
-    public final void setTranslationY(float f) {
-        super.setTranslationY(f);
-        RectF rectF = ProfileActivity.Z6;
-        ProfileActivity profileActivity = this.V0;
-        if (profileActivity.T != null) {
-            gl.M(3.0f);
-            profileActivity.T.getVisibilityFactor();
-        }
-        j0b j0bVar = profileActivity.T;
-        if (j0bVar != null) {
-            j0bVar.setTranslationY(f - gl.M(5.0f));
-        }
+    public final /* synthetic */ Consumer andThen(Consumer consumer) {
+        byte b = this.a;
+        return Consumer$-CC.$default$andThen(this, consumer);
     }
 }

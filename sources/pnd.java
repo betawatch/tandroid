@@ -1,114 +1,61 @@
 // default package
 
-import java.io.Serializable;
 import java.util.Iterator;
 
+/* compiled from: r8-map-id-a1fbd2bd6d1f506293aad2a8b3024b9d8b92e90e827b38a0958e3a1a37fff2c9 */
 /* loaded from: classes.dex */
-public final class pnd implements Serializable, Iterable {
-    public static final pnd c = new pnd(ptd.b);
-    public static final cnd d;
-    public int a = 0;
-    public final byte[] b;
+public final class pnd implements Iterator {
+    public final /* synthetic */ byte a;
+    public Iterator b;
 
-    static {
-        d = vkd.a() ? new bfd() : new smd();
+    public pnd(Iterator it, byte b) {
+        this.a = b;
+        switch (b) {
+            case 1:
+                it.getClass();
+                this.b = it;
+                break;
+            default:
+                it.getClass();
+                this.b = it;
+                break;
+        }
     }
 
-    public pnd(byte[] bArr) {
-        this.b = bArr;
+    @Override // java.util.Iterator
+    public final boolean hasNext() {
+        switch (this.a) {
+        }
+        return this.b.hasNext();
     }
 
-    public static pnd i(int i, int i2, byte[] bArr) {
-        return new pnd(d.c(i, i2, bArr));
+    @Override // java.util.Iterator
+    public final Object next() {
+        switch (this.a) {
+        }
+        return (String) this.b.next();
     }
 
-    public final boolean equals(Object obj) {
-        if (obj == this) {
-            return true;
+    @Override // java.util.Iterator
+    public final void remove() {
+        switch (this.a) {
+            case 0:
+                this.b.remove();
+                return;
+            case 1:
+                this.b.remove();
+                return;
+            case 2:
+                throw new UnsupportedOperationException();
+            case 3:
+                throw new UnsupportedOperationException();
+            default:
+                throw new UnsupportedOperationException();
         }
-        if (!(obj instanceof pnd) || size() != ((pnd) obj).size()) {
-            return false;
-        }
-        if (size() == 0) {
-            return true;
-        }
-        if (!(obj instanceof pnd)) {
-            return obj.equals(this);
-        }
-        pnd pndVar = (pnd) obj;
-        int i = this.a;
-        int i2 = pndVar.a;
-        if (i != 0 && i2 != 0 && i != i2) {
-            return false;
-        }
-        int size = size();
-        if (size > pndVar.size()) {
-            int size2 = size();
-            StringBuilder sb = new StringBuilder(40);
-            sb.append("Length too large: ");
-            sb.append(size);
-            sb.append(size2);
-            throw new IllegalArgumentException(sb.toString());
-        }
-        if (size > pndVar.size()) {
-            int size3 = pndVar.size();
-            StringBuilder sb2 = new StringBuilder(59);
-            sb2.append("Ran off end of other: 0, ");
-            sb2.append(size);
-            sb2.append(", ");
-            sb2.append(size3);
-            throw new IllegalArgumentException(sb2.toString());
-        }
-        byte[] bArr = pndVar.b;
-        int h = h() + size;
-        int h2 = h();
-        int h3 = pndVar.h();
-        while (h2 < h) {
-            if (this.b[h2] != bArr[h3]) {
-                return false;
-            }
-            h2++;
-            h3++;
-        }
-        return true;
     }
 
-    public final int h() {
-        return 0;
-    }
-
-    public final int hashCode() {
-        int i = this.a;
-        if (i != 0) {
-            return i;
-        }
-        int size = size();
-        int h = h();
-        int i2 = size;
-        for (int i3 = h; i3 < h + size; i3++) {
-            i2 = (i2 * 31) + this.b[i3];
-        }
-        if (i2 == 0) {
-            i2 = 1;
-        }
-        this.a = i2;
-        return i2;
-    }
-
-    @Override // java.lang.Iterable
-    public final /* synthetic */ Iterator iterator() {
-        return new w51(this);
-    }
-
-    public final byte j(int i) {
-        return this.b[i];
-    }
-
-    public final int size() {
-        return this.b.length;
-    }
-
-    public final String toString() {
-        return String.format("<ByteString@%s size=%d>", Integer.toHexString(System.identityHashCode(this)), Integer.valueOf(size()));
+    public pnd(msf msfVar) {
+        this.a = (byte) 4;
+        this.b = msfVar.a.iterator();
     }
 }

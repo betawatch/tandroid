@@ -1,120 +1,47 @@
 // default package
 
-import android.graphics.Bitmap;
-import android.graphics.PorterDuff;
-import android.text.SpannableStringBuilder;
-import android.text.TextUtils;
-import android.view.KeyEvent;
-import android.widget.HorizontalScrollView;
-import android.widget.ImageView;
-import android.widget.TextView;
-import org.telegram.tgnet.tl.TL_wallet;
-import org.telegram.ui.Wallet.c;
+import android.R;
+import android.content.Context;
+import android.view.ActionMode;
+import android.view.Menu;
 
-/* compiled from: r8-map-id-f62e236920763c998eb624a0ee24bec0d616b5d14d253ce5ce80e1d3a8d76c43 */
-/* loaded from: classes3.dex */
-public final /* synthetic */ class l82 implements ohc {
-    public final /* synthetic */ byte a = 0;
-    public final /* synthetic */ boolean[] b;
-    public final /* synthetic */ o51 c;
-    public final /* synthetic */ boolean d;
-    public final /* synthetic */ atb e;
-    public final /* synthetic */ Object f;
-    public final /* synthetic */ Object g;
-    public final /* synthetic */ Object h;
-    public final /* synthetic */ Object i;
-    public final /* synthetic */ KeyEvent.Callback j;
+/* compiled from: r8-map-id-a1fbd2bd6d1f506293aad2a8b3024b9d8b92e90e827b38a0958e3a1a37fff2c9 */
+/* loaded from: classes2.dex */
+public final class l82 extends fn8 {
+    public final /* synthetic */ p30 G;
 
-    public /* synthetic */ l82(String str, String[] strArr, ImageView imageView, atb atbVar, boolean z, int[] iArr, o51 o51Var, HorizontalScrollView horizontalScrollView, boolean[] zArr) {
-        this.f = str;
-        this.g = strArr;
-        this.h = imageView;
-        this.e = atbVar;
-        this.d = z;
-        this.i = iArr;
-        this.c = o51Var;
-        this.j = horizontalScrollView;
-        this.b = zArr;
+    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
+    public l82(p30 p30Var, Context context, int i) {
+        super(context, i, null, null);
+        this.G = p30Var;
     }
 
-    @Override // ohc
-    public final void a(Object obj, Object obj2) {
-        byte b = this.a;
-        atb atbVar = this.e;
-        KeyEvent.Callback callback = this.j;
-        Object obj3 = this.i;
-        Object obj4 = this.h;
-        boolean z = this.d;
-        o51 o51Var = this.c;
-        Object obj5 = this.g;
-        Object obj6 = this.f;
-        boolean[] zArr = this.b;
-        switch (b) {
-            case 0:
-                ImageView imageView = (ImageView) obj4;
-                int[] iArr = (int[]) obj3;
-                HorizontalScrollView horizontalScrollView = (HorizontalScrollView) callback;
-                Bitmap bitmap = (Bitmap) obj;
-                Boolean bool = (Boolean) obj2;
-                if (TextUtils.equals((String) obj6, ((String[]) obj5)[0])) {
-                    if (bool.booleanValue()) {
-                        cub.s(imageView, etb.q7, atbVar, PorterDuff.Mode.SRC_IN);
-                        if (!z) {
-                            int i = -iArr[0];
-                            iArr[0] = i;
-                            gl.B3(i, imageView, null);
-                        }
-                    } else {
-                        cub.s(imageView, etb.G6, atbVar, PorterDuff.Mode.SRC_IN);
-                    }
-                    if (bitmap != null) {
-                        imageView.setImageBitmap(bitmap);
-                    }
-                    o51Var.setEnabled(!bool.booleanValue());
-                    horizontalScrollView.setVisibility(bitmap != null ? 0 : 8);
-                    zArr[0] = bool.booleanValue();
-                    break;
-                }
-                break;
-            default:
-                t75 t75Var = (t75) obj6;
-                boolean[] zArr2 = (boolean[]) obj5;
-                c cVar = (c) obj4;
-                TextView textView = (TextView) obj3;
-                fo7 fo7Var = (fo7) callback;
-                TL_wallet.walletTransaction wallettransaction = (TL_wallet.walletTransaction) obj;
-                String str = (String) obj2;
-                if (!zArr[0] && !t75Var.m && !t75Var.n) {
-                    boolean z2 = t75Var.p;
-                    zArr2[0] = z2;
-                    o51Var.setEnabled(z2);
-                    if (!zArr2[0]) {
-                        if (str == null) {
-                            str = ue6.M0(2131742545, null);
-                            x75.m("preview", str);
-                        }
-                        p31.d0(str, fo7Var.E, atbVar);
-                        break;
-                    } else if (!z) {
-                        SpannableStringBuilder r = c.r(wallettransaction.fee, true);
-                        CharSequence q = cVar.q(wallettransaction.fee, true);
-                        textView.setText(TextUtils.isEmpty(q) ? ue6.V(null, null, 2131742757, r) : ue6.V(null, null, 2131742756, r, q));
-                        break;
-                    }
-                }
-                break;
+    @Override // fn8
+    public final void h(oz ozVar, ActionMode actionMode) {
+        if (ozVar.isFocused() && ozVar.hasSelection()) {
+            Menu menu = actionMode.getMenu();
+            if (menu.findItem(R.id.copy) != null) {
+                bw1.E6(menu, ((bw1) ((o82) this.G.e).d.k1).h, false, true, true, true);
+            }
         }
     }
 
-    public /* synthetic */ l82(boolean[] zArr, t75 t75Var, boolean[] zArr2, o51 o51Var, boolean z, c cVar, TextView textView, fo7 fo7Var, atb atbVar) {
-        this.b = zArr;
-        this.f = t75Var;
-        this.g = zArr2;
-        this.c = o51Var;
-        this.d = z;
-        this.h = cVar;
-        this.i = textView;
-        this.j = fo7Var;
-        this.e = atbVar;
+    @Override // fn8
+    public final void j(boolean z) {
+        o82 o82Var = (o82) this.G.e;
+        j63 j63Var = o82.E1;
+        o82Var.p0(this, z);
+    }
+
+    @Override // fn8
+    public final void k(fn8 fn8Var) {
+        o82 o82Var = (o82) this.G.e;
+        j63 j63Var = o82.E1;
+        o82Var.q0(fn8Var);
+    }
+
+    @Override // fn8
+    public final void l(oz ozVar) {
+        ((o82) this.G.e).d.A0(ozVar, true);
     }
 }

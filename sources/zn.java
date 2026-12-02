@@ -1,40 +1,124 @@
 // default package
 
-import com.google.android.gms.common.api.Status;
+import android.os.Handler;
+import android.os.SystemClock;
+import android.view.Choreographer;
+import java.util.ArrayList;
 
-/* compiled from: r8-map-id-f62e236920763c998eb624a0ee24bec0d616b5d14d253ce5ce80e1d3a8d76c43 */
+/* compiled from: r8-map-id-a1fbd2bd6d1f506293aad2a8b3024b9d8b92e90e827b38a0958e3a1a37fff2c9 */
 /* loaded from: classes.dex */
-public class zn extends Exception {
+public final class zn implements Choreographer.FrameCallback {
+    public final /* synthetic */ byte a;
+    public final /* synthetic */ Object b;
 
-    @Deprecated
-    protected final Status mStatus;
-
-    /* JADX WARN: Illegal instructions before constructor call */
-    /*
-        Code decompiled incorrectly, please refer to instructions dump.
-    */
-    public zn(Status status) {
-        super(r4.toString());
-        int i = status.a;
-        String str = status.b;
-        str = str == null ? "" : str;
-        StringBuilder sb = new StringBuilder(String.valueOf(i).length() + 2 + String.valueOf(str).length());
-        sb.append(i);
-        sb.append(": ");
-        sb.append(str);
-        this.mStatus = status;
+    public /* synthetic */ zn(Object obj, byte b) {
+        this.a = b;
+        this.b = obj;
     }
 
-    public Status getStatus() {
-        return this.mStatus;
-    }
-
-    public int getStatusCode() {
-        return this.mStatus.a;
-    }
-
-    @Deprecated
-    public String getStatusMessage() {
-        return this.mStatus.b;
+    @Override // android.view.Choreographer.FrameCallback
+    public final void doFrame(long j) {
+        boolean z;
+        float f;
+        boolean z2;
+        switch (this.a) {
+            case 0:
+                ao aoVar = (ao) ((uu2) ((o17) this.b).b).a;
+                long uptimeMillis = SystemClock.uptimeMillis();
+                ArrayList arrayList = aoVar.b;
+                long uptimeMillis2 = SystemClock.uptimeMillis();
+                for (int i = 0; i < arrayList.size(); i++) {
+                    nva nvaVar = (nva) arrayList.get(i);
+                    if (nvaVar != null) {
+                        lra lraVar = aoVar.a;
+                        Long l = (Long) lraVar.get(nvaVar);
+                        if (l != null) {
+                            if (l.longValue() < uptimeMillis2) {
+                                lraVar.remove(nvaVar);
+                            }
+                        }
+                        long j2 = nvaVar.i;
+                        if (j2 == 0) {
+                            nvaVar.i = uptimeMillis;
+                            nvaVar.g(nvaVar.b);
+                        } else {
+                            long j3 = uptimeMillis - j2;
+                            nvaVar.i = uptimeMillis;
+                            float f2 = nvaVar.n;
+                            ova ovaVar = nvaVar.m;
+                            if (f2 != Float.MAX_VALUE) {
+                                double d = ovaVar.i;
+                                z = true;
+                                long j4 = j3 / 2;
+                                s1 c = ovaVar.c(nvaVar.b, nvaVar.a, j4);
+                                ova ovaVar2 = nvaVar.m;
+                                ovaVar2.i = nvaVar.n;
+                                nvaVar.n = Float.MAX_VALUE;
+                                s1 c2 = ovaVar2.c(c.a, c.b, j4);
+                                f = c2.a;
+                                nvaVar.b = f;
+                                nvaVar.a = c2.b;
+                            } else {
+                                z = true;
+                                s1 c3 = ovaVar.c(nvaVar.b, nvaVar.a, j3);
+                                f = c3.a;
+                                nvaVar.b = f;
+                                nvaVar.a = c3.b;
+                            }
+                            float max = Math.max(f, nvaVar.h);
+                            nvaVar.b = max;
+                            nvaVar.b = Math.min(max, nvaVar.g);
+                            float f3 = nvaVar.a;
+                            ova ovaVar3 = nvaVar.m;
+                            if (Math.abs(f3) >= ovaVar3.e || Math.abs(r9 - ((float) ovaVar3.i)) >= ovaVar3.d) {
+                                z2 = false;
+                            } else {
+                                nvaVar.b = (float) nvaVar.m.i;
+                                nvaVar.a = 0.0f;
+                                z2 = z;
+                            }
+                            float min = Math.min(nvaVar.b, nvaVar.g);
+                            nvaVar.b = min;
+                            float max2 = Math.max(min, nvaVar.h);
+                            nvaVar.b = max2;
+                            nvaVar.g(max2);
+                            if (z2) {
+                                nvaVar.e(false);
+                            }
+                        }
+                    }
+                }
+                if (aoVar.e) {
+                    for (int size = arrayList.size() - 1; size >= 0; size--) {
+                        if (arrayList.get(size) == null) {
+                            arrayList.remove(size);
+                        }
+                    }
+                    aoVar.e = false;
+                }
+                if (arrayList.size() > 0) {
+                    o17 o17Var = aoVar.d;
+                    if (o17Var == null) {
+                        o17Var = new o17(aoVar.c);
+                        aoVar.d = o17Var;
+                    }
+                    ((Choreographer) o17Var.c).postFrameCallback((zn) o17Var.d);
+                    break;
+                }
+                break;
+            default:
+                dtb dtbVar = ((ftb) this.b).a;
+                if (dtbVar != null) {
+                    Handler handler = dtbVar.getHandler();
+                    if (handler != null && dtbVar.b.get()) {
+                        handler.sendMessage(handler.obtainMessage(0));
+                    }
+                    if (((ftb) this.b).a.T) {
+                        Choreographer.getInstance().postFrameCallback(this);
+                        break;
+                    }
+                }
+                break;
+        }
     }
 }

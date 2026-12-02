@@ -1,19 +1,46 @@
 // default package
 
-/* compiled from: r8-map-id-f62e236920763c998eb624a0ee24bec0d616b5d14d253ce5ce80e1d3a8d76c43 */
+import java.nio.ByteBuffer;
+import java.nio.charset.Charset;
+
+/* compiled from: r8-map-id-a1fbd2bd6d1f506293aad2a8b3024b9d8b92e90e827b38a0958e3a1a37fff2c9 */
 /* loaded from: classes.dex */
-public final class oze implements hv7 {
-    public static final oze a = new oze();
+public abstract class oze {
+    public static final Charset a = Charset.forName("UTF-8");
+    public static final byte[] b;
 
     static {
-        psb.z(psb.q(rsd.class, psb.u(psb.q(rsd.class, psb.u(psb.q(rsd.class, psb.u(psb.q(rsd.class, new lqd(1)), 2)), 3)), 4)));
+        Charset.forName("ISO-8859-1");
+        byte[] bArr = new byte[0];
+        b = bArr;
+        ByteBuffer.wrap(bArr);
+        int length = bArr.length;
+        try {
+            if (length < 0) {
+                throw n0f.b();
+            }
+            if (length > Integer.MAX_VALUE) {
+                throw n0f.a();
+            }
+        } catch (n0f e) {
+            throw new IllegalArgumentException(e);
+        }
     }
 
-    @Override // t44
-    public final /* synthetic */ void a(Object obj, Object obj2) {
-        if (obj != null) {
-            throw new ClassCastException();
+    public static int a(long j) {
+        return (int) (j ^ (j >>> 32));
+    }
+
+    public static vye b(Object obj, Object obj2) {
+        vye vyeVar = (vye) ((yoe) obj);
+        rye ryeVar = (rye) vyeVar.d(5);
+        ryeVar.a(vyeVar);
+        yoe yoeVar = (yoe) obj2;
+        if (ryeVar.a.getClass().isInstance(yoeVar)) {
+            ryeVar.a((vye) yoeVar);
+            return ryeVar.e();
         }
-        throw null;
+        of6.i("mergeFrom(MessageLite) can only merge messages of the same type.");
+        return null;
     }
 }

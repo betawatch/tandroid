@@ -1,6 +1,42 @@
 // default package
 
-/* compiled from: r8-map-id-f62e236920763c998eb624a0ee24bec0d616b5d14d253ce5ce80e1d3a8d76c43 */
-/* loaded from: classes.dex */
-public abstract class kda {
+import android.content.Context;
+import android.view.MotionEvent;
+import android.view.View;
+import android.widget.FrameLayout;
+
+/* compiled from: r8-map-id-a1fbd2bd6d1f506293aad2a8b3024b9d8b92e90e827b38a0958e3a1a37fff2c9 */
+/* loaded from: classes2.dex */
+public final class kda extends FrameLayout {
+    public final /* synthetic */ nda a;
+
+    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
+    public kda(nda ndaVar, Context context) {
+        super(context);
+        this.a = ndaVar;
+    }
+
+    @Override // android.view.View
+    public final boolean onTouchEvent(MotionEvent motionEvent) {
+        nda ndaVar = this.a;
+        View contentView = ndaVar.getContentView();
+        int[] iArr = new int[2];
+        contentView.getLocationInWindow(iArr);
+        iArr[0] = iArr[0] + ndaVar.E;
+        iArr[1] = iArr[1] + ndaVar.F;
+        getLocationInWindow(new int[2]);
+        if (motionEvent.getAction() != 0 || motionEvent.getX() > iArr[0]) {
+            if (motionEvent.getX() < contentView.getWidth() + iArr[0] && motionEvent.getY() > iArr[1]) {
+                if (motionEvent.getY() < contentView.getHeight() + iArr[1]) {
+                    motionEvent.offsetLocation(r2[0] - iArr[0], (ol.m + r2[1]) - iArr[1]);
+                    return contentView.dispatchTouchEvent(motionEvent);
+                }
+            }
+        }
+        if (!ndaVar.A && !ndaVar.D) {
+            ndaVar.D = true;
+            ndaVar.l(new nva[0]);
+        }
+        return true;
+    }
 }

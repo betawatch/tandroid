@@ -1,40 +1,31 @@
 // default package
 
-import android.animation.ValueAnimator;
+import android.os.Parcel;
+import android.os.Parcelable;
+import com.google.android.gms.common.api.Status;
 
-/* compiled from: r8-map-id-f62e236920763c998eb624a0ee24bec0d616b5d14d253ce5ce80e1d3a8d76c43 */
-/* loaded from: classes2.dex */
-public final /* synthetic */ class qh6 implements ValueAnimator.AnimatorUpdateListener {
-    public final /* synthetic */ byte a;
-    public final /* synthetic */ xk6 b;
+/* compiled from: r8-map-id-a1fbd2bd6d1f506293aad2a8b3024b9d8b92e90e827b38a0958e3a1a37fff2c9 */
+/* loaded from: classes.dex */
+public final class qh6 extends c4 implements tj9 {
+    public static final Parcelable.Creator<qh6> CREATOR = new egd((byte) 3);
+    public final Status a;
+    public final rh6 b;
 
-    public /* synthetic */ qh6(xk6 xk6Var, byte b) {
-        this.a = b;
-        this.b = xk6Var;
+    public qh6(Status status, rh6 rh6Var) {
+        this.a = status;
+        this.b = rh6Var;
     }
 
-    @Override // android.animation.ValueAnimator.AnimatorUpdateListener
-    public final void onAnimationUpdate(ValueAnimator valueAnimator) {
-        byte b = this.a;
-        xk6 xk6Var = this.b;
-        switch (b) {
-            case 0:
-                float floatValue = ((Float) valueAnimator.getAnimatedValue()).floatValue();
-                xk6Var.c.setAlpha(floatValue);
-                xk6Var.c.setTranslationY((1.0f - floatValue) * gl.M(230.0f));
-                break;
-            case 1:
-                float floatValue2 = ((Float) valueAnimator.getAnimatedValue()).floatValue();
-                xk6Var.c.setAlpha(floatValue2);
-                xk6Var.c.setTranslationY((1.0f - floatValue2) * gl.M(230.0f));
-                break;
-            default:
-                float floatValue3 = ((Float) valueAnimator.getAnimatedValue()).floatValue();
-                float f = (0.9f * floatValue3) + 0.1f;
-                xk6Var.W.setScaleX(f);
-                xk6Var.W.setScaleY(f);
-                xk6Var.W.setAlpha(floatValue3);
-                break;
-        }
+    @Override // tj9
+    public final Status a() {
+        return this.a;
+    }
+
+    @Override // android.os.Parcelable
+    public final void writeToParcel(Parcel parcel, int i) {
+        int r = w4f.r(parcel, 20293);
+        w4f.k(parcel, 1, this.a, i);
+        w4f.k(parcel, 2, this.b, i);
+        w4f.s(parcel, r);
     }
 }

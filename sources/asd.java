@@ -1,51 +1,30 @@
 // default package
 
-/* compiled from: r8-map-id-f62e236920763c998eb624a0ee24bec0d616b5d14d253ce5ce80e1d3a8d76c43 */
+import android.os.Parcel;
+import android.os.Parcelable;
+
+/* compiled from: r8-map-id-a1fbd2bd6d1f506293aad2a8b3024b9d8b92e90e827b38a0958e3a1a37fff2c9 */
 /* loaded from: classes.dex */
-public final class asd extends hsd {
-    public final transient int r;
-    public final transient int s;
-    public final /* synthetic */ hsd w;
+public abstract class asd {
+    public static final /* synthetic */ int a = 0;
 
-    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
-    public asd(hsd hsdVar, int i, int i2) {
-        super((byte) 4);
-        this.w = hsdVar;
-        this.r = i;
-        this.s = i2;
+    static {
+        asd.class.getClassLoader();
     }
 
-    @Override // java.util.List
-    public final Object get(int i) {
-        yaf.a(i, this.s);
-        return this.w.get(i + this.r);
+    public static Parcelable a(Parcel parcel, Parcelable.Creator creator) {
+        if (parcel.readInt() == 0) {
+            return null;
+        }
+        return (Parcelable) creator.createFromParcel(parcel);
     }
 
-    @Override // u9d
-    public final int q() {
-        return this.w.s() + this.r + this.s;
-    }
-
-    @Override // u9d
-    public final int s() {
-        return this.w.s() + this.r;
-    }
-
-    @Override // java.util.AbstractCollection, java.util.Collection, java.util.List
-    public final int size() {
-        return this.s;
-    }
-
-    @Override // u9d
-    public final Object[] v() {
-        return this.w.v();
-    }
-
-    @Override // hsd, java.util.List
-    /* renamed from: z */
-    public final hsd subList(int i, int i2) {
-        yaf.b(i, i2, this.s);
-        int i3 = this.r;
-        return this.w.subList(i + i3, i2 + i3);
+    public static void b(Parcel parcel, Parcelable parcelable) {
+        if (parcelable == null) {
+            parcel.writeInt(0);
+        } else {
+            parcel.writeInt(1);
+            parcelable.writeToParcel(parcel, 0);
+        }
     }
 }

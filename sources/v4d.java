@@ -1,114 +1,307 @@
 // default package
 
-import j$.util.DesugarCollections;
-import java.util.HashSet;
-import java.util.Iterator;
-import java.util.Set;
+import android.animation.AnimatorSet;
+import android.animation.ObjectAnimator;
+import android.app.Activity;
+import android.graphics.Canvas;
+import android.graphics.Paint;
+import android.text.Layout;
+import android.text.StaticLayout;
+import android.text.TextPaint;
+import android.util.Property;
+import android.view.MotionEvent;
+import android.view.View;
+import android.widget.FrameLayout;
+import org.telegram.messenger.ImageReceiver;
 
-/* compiled from: r8-map-id-f62e236920763c998eb624a0ee24bec0d616b5d14d253ce5ce80e1d3a8d76c43 */
-/* loaded from: classes.dex */
-public abstract class v4d {
-    public static final bo a;
-    public static final bo b;
-    public static final bo c;
-    public static final bo d;
-    public static final bo e;
+/* compiled from: r8-map-id-a1fbd2bd6d1f506293aad2a8b3024b9d8b92e90e827b38a0958e3a1a37fff2c9 */
+/* loaded from: classes2.dex */
+public final class v4d extends FrameLayout {
+    public static final /* synthetic */ int J = 0;
+    public AnimatorSet E;
+    public int F;
+    public int G;
+    public final iqc H;
+    public final /* synthetic */ z4d I;
+    public final ImageReceiver a;
+    public boolean b;
+    public final TextPaint c;
+    public StaticLayout d;
+    public StaticLayout e;
+    public final Paint f;
+    public final Paint h;
+    public final Paint n;
+    public int r;
+    public int s;
+    public int w;
+    public int x;
+    public boolean y;
 
-    static {
-        new bo("VISUAL_STATE_CALLBACK", "VISUAL_STATE_CALLBACK", (byte) 0);
-        new bo("OFF_SCREEN_PRERASTER", "OFF_SCREEN_PRERASTER", (byte) 0);
-        new bo("SAFE_BROWSING_ENABLE", "SAFE_BROWSING_ENABLE", (byte) 3);
-        new bo("DISABLED_ACTION_MODE_MENU_ITEMS", "DISABLED_ACTION_MODE_MENU_ITEMS", (byte) 1);
-        new bo("START_SAFE_BROWSING", "START_SAFE_BROWSING", (byte) 4);
-        new bo("SAFE_BROWSING_WHITELIST", "SAFE_BROWSING_WHITELIST", (byte) 4);
-        new bo("SAFE_BROWSING_WHITELIST", "SAFE_BROWSING_ALLOWLIST", (byte) 4);
-        new bo("SAFE_BROWSING_ALLOWLIST", "SAFE_BROWSING_WHITELIST", (byte) 4);
-        new bo("SAFE_BROWSING_ALLOWLIST", "SAFE_BROWSING_ALLOWLIST", (byte) 4);
-        new bo("SAFE_BROWSING_PRIVACY_POLICY_URL", "SAFE_BROWSING_PRIVACY_POLICY_URL", (byte) 4);
-        new bo("SERVICE_WORKER_BASIC_USAGE", "SERVICE_WORKER_BASIC_USAGE", (byte) 1);
-        new bo("SERVICE_WORKER_CACHE_MODE", "SERVICE_WORKER_CACHE_MODE", (byte) 1);
-        new bo("SERVICE_WORKER_CONTENT_ACCESS", "SERVICE_WORKER_CONTENT_ACCESS", (byte) 1);
-        new bo("SERVICE_WORKER_FILE_ACCESS", "SERVICE_WORKER_FILE_ACCESS", (byte) 1);
-        new bo("SERVICE_WORKER_BLOCK_NETWORK_LOADS", "SERVICE_WORKER_BLOCK_NETWORK_LOADS", (byte) 1);
-        new bo("SERVICE_WORKER_SHOULD_INTERCEPT_REQUEST", "SERVICE_WORKER_SHOULD_INTERCEPT_REQUEST", (byte) 1);
-        new bo("RECEIVE_WEB_RESOURCE_ERROR", "RECEIVE_WEB_RESOURCE_ERROR", (byte) 0);
-        new bo("RECEIVE_HTTP_ERROR", "RECEIVE_HTTP_ERROR", (byte) 0);
-        new bo("SHOULD_OVERRIDE_WITH_REDIRECTS", "SHOULD_OVERRIDE_WITH_REDIRECTS", (byte) 1);
-        new bo("SAFE_BROWSING_HIT", "SAFE_BROWSING_HIT", (byte) 4);
-        new bo("WEB_RESOURCE_REQUEST_IS_REDIRECT", "WEB_RESOURCE_REQUEST_IS_REDIRECT", (byte) 1);
-        new bo("WEB_RESOURCE_ERROR_GET_DESCRIPTION", "WEB_RESOURCE_ERROR_GET_DESCRIPTION", (byte) 0);
-        new bo("WEB_RESOURCE_ERROR_GET_CODE", "WEB_RESOURCE_ERROR_GET_CODE", (byte) 0);
-        new bo("SAFE_BROWSING_RESPONSE_BACK_TO_SAFETY", "SAFE_BROWSING_RESPONSE_BACK_TO_SAFETY", (byte) 4);
-        new bo("SAFE_BROWSING_RESPONSE_PROCEED", "SAFE_BROWSING_RESPONSE_PROCEED", (byte) 4);
-        new bo("SAFE_BROWSING_RESPONSE_SHOW_INTERSTITIAL", "SAFE_BROWSING_RESPONSE_SHOW_INTERSTITIAL", (byte) 4);
-        new bo("WEB_MESSAGE_PORT_POST_MESSAGE", "WEB_MESSAGE_PORT_POST_MESSAGE", (byte) 0);
-        new bo("WEB_MESSAGE_PORT_CLOSE", "WEB_MESSAGE_PORT_CLOSE", (byte) 0);
-        a = new bo("WEB_MESSAGE_ARRAY_BUFFER", "WEB_MESSAGE_ARRAY_BUFFER", (byte) 2);
-        new bo("WEB_MESSAGE_PORT_SET_MESSAGE_CALLBACK", "WEB_MESSAGE_PORT_SET_MESSAGE_CALLBACK", (byte) 0);
-        new bo("CREATE_WEB_MESSAGE_CHANNEL", "CREATE_WEB_MESSAGE_CHANNEL", (byte) 0);
-        new bo("POST_WEB_MESSAGE", "POST_WEB_MESSAGE", (byte) 0);
-        new bo("WEB_MESSAGE_CALLBACK_ON_MESSAGE", "WEB_MESSAGE_CALLBACK_ON_MESSAGE", (byte) 0);
-        new bo("GET_WEB_VIEW_CLIENT", "GET_WEB_VIEW_CLIENT", (byte) 3);
-        new bo("GET_WEB_CHROME_CLIENT", "GET_WEB_CHROME_CLIENT", (byte) 3);
-        new bo("GET_WEB_VIEW_RENDERER", "GET_WEB_VIEW_RENDERER", (byte) 6);
-        new bo("WEB_VIEW_RENDERER_TERMINATE", "WEB_VIEW_RENDERER_TERMINATE", (byte) 6);
-        new bo("TRACING_CONTROLLER_BASIC_USAGE", "TRACING_CONTROLLER_BASIC_USAGE", (byte) 5);
-        new f5b();
-        new f5b();
-        new f5b();
-        new bo("WEB_VIEW_RENDERER_CLIENT_BASIC_USAGE", "WEB_VIEW_RENDERER_CLIENT_BASIC_USAGE", (byte) 6);
-        new t4d();
-        new bo("PROXY_OVERRIDE", "PROXY_OVERRIDE:3", (byte) 2);
-        b = new bo("MULTI_PROCESS", "MULTI_PROCESS_QUERY", (byte) 2);
-        new bo("FORCE_DARK", "FORCE_DARK", (byte) 6);
-        new bo("FORCE_DARK_STRATEGY", "FORCE_DARK_BEHAVIOR", (byte) 2);
-        c = new bo("WEB_MESSAGE_LISTENER", "WEB_MESSAGE_LISTENER", (byte) 2);
-        d = new bo("DOCUMENT_START_SCRIPT", "DOCUMENT_START_SCRIPT:1", (byte) 2);
-        new bo("PROXY_OVERRIDE_REVERSE_BYPASS", "PROXY_OVERRIDE_REVERSE_BYPASS", (byte) 2);
-        new bo("GET_VARIATIONS_HEADER", "GET_VARIATIONS_HEADER", (byte) 2);
-        new bo("ENTERPRISE_AUTHENTICATION_APP_LINK_POLICY", "ENTERPRISE_AUTHENTICATION_APP_LINK_POLICY", (byte) 2);
-        new bo("GET_COOKIE_INFO", "GET_COOKIE_INFO", (byte) 2);
-        new bo("REQUESTED_WITH_HEADER_ALLOW_LIST", "REQUESTED_WITH_HEADER_ALLOW_LIST", (byte) 2);
-        new bo("USER_AGENT_METADATA", "USER_AGENT_METADATA", (byte) 2);
-        new u4d("MULTI_PROFILE", "MULTI_PROFILE", (byte) 0);
-        new bo("ATTRIBUTION_REGISTRATION_BEHAVIOR", "ATTRIBUTION_BEHAVIOR", (byte) 2);
-        new bo("WEBVIEW_MEDIA_INTEGRITY_API_STATUS", "WEBVIEW_INTEGRITY_API_STATUS", (byte) 2);
-        new bo("MUTE_AUDIO", "MUTE_AUDIO", (byte) 2);
-        new bo("WEB_AUTHENTICATION", "WEB_AUTHENTICATION", (byte) 2);
-        new bo("SPECULATIVE_LOADING_STATUS", "SPECULATIVE_LOADING", (byte) 2);
-        new bo("BACK_FORWARD_CACHE", "BACK_FORWARD_CACHE", (byte) 2);
-        new bo("DELETE_BROWSING_DATA", "WEB_STORAGE_DELETE_BROWSING_DATA", (byte) 2);
-        new u4d("PREFETCH_URL_V4", "PREFETCH_URL_V4", (byte) 1);
-        new bo("IMPLEMENTATION_ONLY_FEATURE", "ASYNC_WEBVIEW_STARTUP", (byte) 2);
-        new bo("DEFAULT_TRAFFICSTATS_TAGGING", "DEFAULT_TRAFFICSTATS_TAGGING", (byte) 2);
-        new bo("PRERENDER_URL_V2", "PRERENDER_URL_V2", (byte) 2);
-        new bo("SPECULATIVE_LOADING_CONFIG_V2", "SPECULATIVE_LOADING_CONFIG_V2", (byte) 2);
-        new bo("SAVE_STATE", "SAVE_STATE", (byte) 2);
-        new bo("WEB_VIEW_NAVIGATION_CLIENT_BASIC_USAGE", "WEB_VIEW_NAVIGATION_CLIENT_BASIC_USAGE", (byte) 2);
-        e = new bo("CACHE_PROVIDER", "PROVIDER_WEAKLY_REF_WEBVIEW", (byte) 2);
-        new bo("PAYMENT_REQUEST", "PAYMENT_REQUEST", (byte) 2);
-        new bo("WEBVIEW_BUILDER", "WEBVIEW_BUILDER", (byte) 2);
+    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
+    public v4d(z4d z4dVar, Activity activity) {
+        super(activity);
+        this.I = z4dVar;
+        this.y = true;
+        this.H = new iqc(this, (byte) 27);
+        setWillNotDraw(false);
+        TextPaint textPaint = new TextPaint(1);
+        this.c = textPaint;
+        textPaint.setColor(-1);
+        textPaint.setTextSize(ol.M(12.0f));
+        Paint paint = new Paint(1);
+        this.f = paint;
+        paint.setColor(-15095832);
+        Paint paint2 = new Paint();
+        this.h = paint2;
+        paint2.setColor(-6975081);
+        Paint paint3 = new Paint(1);
+        this.n = paint3;
+        paint3.setColor(-1);
+        this.a = new ImageReceiver(this);
     }
 
-    public static boolean a(String str) {
-        Set<co> unmodifiableSet = DesugarCollections.unmodifiableSet(co.c);
-        HashSet hashSet = new HashSet();
-        for (co coVar : unmodifiableSet) {
-            if (coVar.a.equals(str)) {
-                hashSet.add(coVar);
+    public final void a() {
+        iqc iqcVar = this.H;
+        ol.r(iqcVar);
+        if (this.y && this.I.a.c0()) {
+            ol.e3(iqcVar, 3000L);
+        }
+    }
+
+    public final void b(int i) {
+        if (this.s == i || i < 0 || this.I.I) {
+            return;
+        }
+        this.s = i;
+        StaticLayout staticLayout = new StaticLayout(ol.h0(this.s, false, false), this.c, ol.M(1000.0f), Layout.Alignment.ALIGN_NORMAL, 1.0f, 0.0f, false);
+        this.d = staticLayout;
+        if (staticLayout.getLineCount() > 0) {
+            this.r = (int) Math.ceil(this.d.getLineWidth(0));
+        }
+        invalidate();
+    }
+
+    public final void c(int i) {
+        if (this.b || i < 0 || this.I.I) {
+            return;
+        }
+        this.w = i;
+        this.e = new StaticLayout(ol.h0(this.w, false, false), this.c, ol.M(1000.0f), Layout.Alignment.ALIGN_NORMAL, 1.0f, 0.0f, false);
+        invalidate();
+    }
+
+    public final void d(boolean z, boolean z2) {
+        if (this.y == z) {
+            return;
+        }
+        this.y = z;
+        AnimatorSet animatorSet = this.E;
+        if (animatorSet != null) {
+            animatorSet.cancel();
+        }
+        boolean z3 = this.y;
+        Property property = View.ALPHA;
+        if (z3) {
+            if (z2) {
+                AnimatorSet animatorSet2 = new AnimatorSet();
+                this.E = animatorSet2;
+                animatorSet2.playTogether(ObjectAnimator.ofFloat(this, (Property<v4d, Float>) property, 1.0f));
+                this.E.setDuration(150L);
+                this.E.addListener(new u4d(this, (byte) 0));
+                this.E.start();
+            } else {
+                setAlpha(1.0f);
+            }
+        } else if (z2) {
+            AnimatorSet animatorSet3 = new AnimatorSet();
+            this.E = animatorSet3;
+            animatorSet3.playTogether(ObjectAnimator.ofFloat(this, (Property<v4d, Float>) property, 0.0f));
+            this.E.setDuration(150L);
+            this.E.addListener(new u4d(this, (byte) 1));
+            this.E.start();
+        } else {
+            setAlpha(0.0f);
+        }
+        a();
+    }
+
+    @Override // android.view.View
+    public final void onDraw(Canvas canvas) {
+        int M;
+        int M2;
+        Canvas canvas2;
+        int i;
+        z4d z4dVar = this.I;
+        if (z4dVar.Q) {
+            if (z4dVar.N && z4dVar.O != 0.0f) {
+                long currentTimeMillis = System.currentTimeMillis();
+                long j = currentTimeMillis - z4dVar.M;
+                z4dVar.M = currentTimeMillis;
+                float f = z4dVar.O - (j / 150.0f);
+                z4dVar.O = f;
+                if (f < 0.0f) {
+                    z4dVar.O = 0.0f;
+                }
+                invalidate();
+            }
+            float f2 = z4dVar.O;
+            ImageReceiver imageReceiver = this.a;
+            imageReceiver.setAlpha(f2);
+            imageReceiver.h(canvas, null);
+        }
+        if (z4dVar.a.d == null || z4dVar.I) {
+            return;
+        }
+        int measuredWidth = getMeasuredWidth();
+        int measuredHeight = getMeasuredHeight();
+        if (!z4dVar.V) {
+            if (this.d != null) {
+                canvas.save();
+                canvas.translate((measuredWidth - ol.M(58.0f)) - this.r, measuredHeight - ol.M((z4dVar.U ? 6 : 10) + 29));
+                this.d.draw(canvas);
+                canvas.restore();
+            }
+            if (this.e != null) {
+                canvas.save();
+                canvas.translate(ol.M(18.0f), measuredHeight - ol.M((z4dVar.U ? 6 : 10) + 29));
+                this.e.draw(canvas);
+                canvas.restore();
             }
         }
-        if (hashSet.isEmpty()) {
-            kk4.i("Unknown feature ".concat(str));
-            return false;
-        }
-        Iterator it = hashSet.iterator();
-        while (it.hasNext()) {
-            co coVar2 = (co) it.next();
-            if (coVar2.a() || coVar2.b()) {
-                return true;
+        if (this.s != 0) {
+            int i2 = 0;
+            if (z4dVar.V) {
+                M = measuredHeight - ol.M(3.0f);
+                M2 = ol.M(7.0f);
+            } else if (z4dVar.U) {
+                M = measuredHeight - ol.M(29.0f);
+                i2 = ol.M(36.0f) + this.r;
+                measuredWidth = (measuredWidth - ol.M(76.0f)) - this.r;
+                M2 = ol.M(28.0f);
+            } else {
+                M = measuredHeight - ol.M(13.0f);
+                M2 = ol.M(12.0f);
             }
+            int i3 = measuredHeight - M2;
+            boolean z = z4dVar.U;
+            Paint paint = this.h;
+            if (z) {
+                canvas.drawRect(i2, M, measuredWidth, ol.M(3.0f) + M, paint);
+                canvas2 = canvas;
+            } else {
+                canvas2 = canvas;
+            }
+            int i4 = this.b ? this.G : ((int) ((this.w / this.s) * (measuredWidth - i2))) + i2;
+            int i5 = this.x;
+            if (i5 != 0 && (i = this.s) != 0) {
+                float f3 = i2;
+                float f4 = M;
+                float B = z00.B(i5, i, measuredWidth - i2, f3);
+                float M3 = ol.M(3.0f) + M;
+                if (z4dVar.U) {
+                    paint = this.n;
+                }
+                canvas2.drawRect(f3, f4, B, M3, paint);
+            }
+            float f5 = i4;
+            float M4 = ol.M(3.0f) + M;
+            Paint paint2 = this.f;
+            canvas2.drawRect(i2, M, f5, M4, paint2);
+            if (z4dVar.V) {
+                return;
+            }
+            canvas2.drawCircle(f5, i3, ol.M(this.b ? 7.0f : 5.0f), paint2);
         }
-        return false;
+    }
+
+    @Override // android.view.ViewGroup
+    public final boolean onInterceptTouchEvent(MotionEvent motionEvent) {
+        if (motionEvent.getAction() != 0) {
+            return super.onInterceptTouchEvent(motionEvent);
+        }
+        if (this.y) {
+            onTouchEvent(motionEvent);
+            return this.b;
+        }
+        d(true, true);
+        return true;
+    }
+
+    @Override // android.view.View
+    public final boolean onTouchEvent(MotionEvent motionEvent) {
+        int measuredWidth;
+        int measuredHeight;
+        int i;
+        int i2;
+        z4d z4dVar = this.I;
+        mlc mlcVar = z4dVar.a;
+        if (z4dVar.U) {
+            i = ol.M(36.0f) + this.r;
+            measuredWidth = (getMeasuredWidth() - ol.M(76.0f)) - this.r;
+            measuredHeight = getMeasuredHeight() - ol.M(28.0f);
+        } else {
+            measuredWidth = getMeasuredWidth();
+            measuredHeight = getMeasuredHeight() - ol.M(12.0f);
+            i = 0;
+        }
+        int i3 = this.s;
+        if (i3 != 0) {
+            i2 = (int) ((this.w / i3) * (measuredWidth - i));
+        } else {
+            i2 = 0;
+        }
+        int i4 = i2 + i;
+        int action = motionEvent.getAction();
+        iqc iqcVar = this.H;
+        if (action == 0) {
+            if (!this.y || z4dVar.V || z4dVar.I) {
+                d(true, true);
+            } else if (this.s != 0) {
+                int x = (int) motionEvent.getX();
+                int y = (int) motionEvent.getY();
+                if (x >= i4 - ol.M(10.0f) && x <= ol.M(10.0f) + i4 && y >= measuredHeight - ol.M(10.0f) && y <= ol.M(10.0f) + measuredHeight) {
+                    this.b = true;
+                    this.F = x;
+                    this.G = i4;
+                    getParent().requestDisallowInterceptTouchEvent(true);
+                    invalidate();
+                }
+            }
+            ol.r(iqcVar);
+        } else if (motionEvent.getAction() == 1 || motionEvent.getAction() == 3) {
+            if (z4dVar.x && mlcVar.c0()) {
+                ol.e3(iqcVar, 3000L);
+            }
+            if (this.b) {
+                this.b = false;
+                if (z4dVar.x) {
+                    int i5 = (int) (((this.G - i) / (measuredWidth - i)) * this.s);
+                    this.w = i5;
+                    mlcVar.p0(i5 * 1000, false);
+                }
+            }
+        } else if (motionEvent.getAction() == 2 && this.b) {
+            int x2 = (int) motionEvent.getX();
+            int i6 = this.G - (this.F - x2);
+            this.G = i6;
+            this.F = x2;
+            if (i6 < i) {
+                this.G = i;
+                i6 = i;
+            } else if (i6 > measuredWidth) {
+                this.G = measuredWidth;
+                i6 = measuredWidth;
+            }
+            c((int) (((i6 - i) / (measuredWidth - i)) * this.s * 1000));
+            invalidate();
+        }
+        super.onTouchEvent(motionEvent);
+        return true;
+    }
+
+    @Override // android.view.ViewGroup, android.view.ViewParent
+    public final void requestDisallowInterceptTouchEvent(boolean z) {
+        super.requestDisallowInterceptTouchEvent(z);
+        a();
     }
 }

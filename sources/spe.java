@@ -1,15 +1,15 @@
 // default package
 
-/* compiled from: r8-map-id-f62e236920763c998eb624a0ee24bec0d616b5d14d253ce5ce80e1d3a8d76c43 */
+/* compiled from: r8-map-id-a1fbd2bd6d1f506293aad2a8b3024b9d8b92e90e827b38a0958e3a1a37fff2c9 */
 /* loaded from: classes.dex */
-public final class spe {
-    public final Long a;
-    public final kre b;
-    public final Boolean c;
-
-    public /* synthetic */ spe(nxd nxdVar) {
-        this.a = (Long) nxdVar.b;
-        this.b = (kre) nxdVar.c;
-        this.c = (Boolean) nxdVar.d;
+public abstract class spe {
+    public boolean a(int i, int i2) {
+        return true;
     }
+
+    public abstract boolean b(int i, int i2);
+
+    public abstract int c();
+
+    public abstract int d();
 }

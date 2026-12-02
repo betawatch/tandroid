@@ -1,13 +1,52 @@
 // default package
 
-/* compiled from: r8-map-id-f62e236920763c998eb624a0ee24bec0d616b5d14d253ce5ce80e1d3a8d76c43 */
+/* compiled from: r8-map-id-a1fbd2bd6d1f506293aad2a8b3024b9d8b92e90e827b38a0958e3a1a37fff2c9 */
 /* loaded from: classes.dex */
-public final class rib {
-    public final is9 a;
-    public final uib b;
+public abstract class rib {
+    public v7c b;
+    public ha4 c;
+    public jw7 d;
+    public long e;
+    public long f;
+    public long g;
+    public byte h;
+    public int i;
+    public long k;
+    public boolean l;
+    public boolean m;
+    public final hw7 a = new hw7();
+    public qib j = new qib((byte) 0, false);
 
-    public rib(is9 is9Var, uib uibVar) {
-        this.b = uibVar;
-        this.a = is9Var;
+    public void a(long j) {
+        this.g = j;
+    }
+
+    public long b(d38 d38Var) {
+        byte[] bArr = d38Var.a;
+        if (bArr[0] != -1) {
+            return -1L;
+        }
+        int i = (bArr[2] & 255) >> 4;
+        if (i == 6 || i == 7) {
+            d38Var.O(4);
+            d38Var.I();
+        }
+        int b = kse.b(i, d38Var);
+        d38Var.N(0);
+        return b;
+    }
+
+    public abstract boolean c(d38 d38Var, long j, qib qibVar);
+
+    public void d(boolean z) {
+        if (z) {
+            this.j = new qib((byte) 0, false);
+            this.f = 0L;
+            this.h = (byte) 0;
+        } else {
+            this.h = (byte) 1;
+        }
+        this.e = -1L;
+        this.g = 0L;
     }
 }

@@ -1,38 +1,35 @@
 // default package
 
-import java.util.Iterator;
-import java.util.Set;
+import android.content.Context;
 
-/* compiled from: r8-map-id-f62e236920763c998eb624a0ee24bec0d616b5d14d253ce5ce80e1d3a8d76c43 */
+/* compiled from: r8-map-id-a1fbd2bd6d1f506293aad2a8b3024b9d8b92e90e827b38a0958e3a1a37fff2c9 */
 /* loaded from: classes.dex */
-public abstract class hld extends jjd implements Set {
-    public transient mkd f;
+public final /* synthetic */ class hld implements Runnable {
+    public final /* synthetic */ byte a;
+    public final /* synthetic */ dmd b;
 
-    @Override // java.util.Collection, java.util.Set
-    public final boolean equals(Object obj) {
-        if (obj == this || obj == this) {
-            return true;
-        }
-        if (obj instanceof Set) {
-            Set set = (Set) obj;
-            try {
-                if (size() == set.size()) {
-                    return containsAll(set);
-                }
-            } catch (ClassCastException | NullPointerException unused) {
-            }
-        }
-        return false;
+    public /* synthetic */ hld(dmd dmdVar, byte b) {
+        this.a = b;
+        this.b = dmdVar;
     }
 
-    @Override // java.util.Collection, java.util.Set
-    public final int hashCode() {
-        Iterator it = iterator();
-        int i = 0;
-        while (it.hasNext()) {
-            Object next = it.next();
-            i += next != null ? next.hashCode() : 0;
+    @Override // java.lang.Runnable
+    public final void run() {
+        byte b = this.a;
+        dmd dmdVar = this.b;
+        switch (b) {
+            case 0:
+                jpb jpbVar = dmdVar.e;
+                i07 i07Var = (i07) jpbVar.c;
+                if (i07Var == null) {
+                    i07Var = i07.d((Context) jpbVar.b);
+                    jpbVar.c = i07Var;
+                }
+                i07Var.h(dmdVar);
+                break;
+            default:
+                dmdVar.n();
+                break;
         }
-        return i;
     }
 }

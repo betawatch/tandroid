@@ -1,40 +1,80 @@
 // default package
 
-import android.os.Bundle;
-import android.util.Log;
-import com.google.android.gms.tasks.OnFailureListener;
-import com.google.android.gms.tasks.OnSuccessListener;
+import java.util.ListIterator;
 
-/* compiled from: r8-map-id-f62e236920763c998eb624a0ee24bec0d616b5d14d253ce5ce80e1d3a8d76c43 */
+/* compiled from: r8-map-id-a1fbd2bd6d1f506293aad2a8b3024b9d8b92e90e827b38a0958e3a1a37fff2c9 */
 /* loaded from: classes.dex */
-public final /* synthetic */ class lfd implements wr2, OnSuccessListener, OnFailureListener {
-    public final /* synthetic */ byte a;
+public final class lfd extends vfc implements ListIterator {
+    public final int b;
+    public int c;
+    public final ofd d;
 
-    public /* synthetic */ lfd(wd1 wd1Var) {
-        this.a = (byte) 3;
-    }
-
-    @Override // wr2
-    public final Object X(dn2 dn2Var) {
-        switch (this.a) {
-            case 0:
-                return new dk7((byte) 0);
-            default:
-                return new se9(dn2Var.H(re9.class));
+    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
+    public lfd(ofd ofdVar, int i) {
+        super((byte) 2);
+        int size = ofdVar.size();
+        if (i < 0 || i > size) {
+            xt3.g(naf.c(i, size, "index"));
+            throw null;
         }
+        this.b = size;
+        this.c = i;
+        this.d = ofdVar;
     }
 
-    @Override // com.google.android.gms.tasks.OnFailureListener
-    public final void onFailure(Exception exc) {
-        Log.e("OptionalModuleUtils", "Failed to request modules install request", exc);
+    public final Object a(int i) {
+        return this.d.get(i);
     }
 
-    @Override // com.google.android.gms.tasks.OnSuccessListener
-    public final void onSuccess(Object obj) {
-        t9f.a("com.google.android.gms.cast.MAP_CAST_STATUS_CODES_TO_CAST_REASON_CODES", (Bundle) obj);
+    @Override // java.util.ListIterator
+    public final void add(Object obj) {
+        throw new UnsupportedOperationException();
     }
 
-    public /* synthetic */ lfd(byte b) {
-        this.a = b;
+    @Override // java.util.Iterator, java.util.ListIterator
+    public final boolean hasNext() {
+        return this.c < this.b;
+    }
+
+    @Override // java.util.ListIterator
+    public final boolean hasPrevious() {
+        return this.c > 0;
+    }
+
+    @Override // java.util.Iterator, java.util.ListIterator
+    public final Object next() {
+        if (!hasNext()) {
+            v95.m();
+            return null;
+        }
+        int i = this.c;
+        this.c = i + 1;
+        return a(i);
+    }
+
+    @Override // java.util.ListIterator
+    public final int nextIndex() {
+        return this.c;
+    }
+
+    @Override // java.util.ListIterator
+    public final Object previous() {
+        if (!hasPrevious()) {
+            v95.m();
+            return null;
+        }
+        int i = this.c - 1;
+        this.c = i;
+        return a(i);
+    }
+
+    @Override // java.util.ListIterator
+    public final int previousIndex() {
+        return this.c - 1;
+    }
+
+    @Override // java.util.ListIterator
+    public final void set(Object obj) {
+        throw new UnsupportedOperationException();
     }
 }

@@ -1,10 +1,69 @@
 // default package
 
-import android.widget.FrameLayout;
-import android.widget.TextView;
+import android.view.MotionEvent;
+import org.telegram.tgnet.TLRPC;
 
-/* compiled from: r8-map-id-f62e236920763c998eb624a0ee24bec0d616b5d14d253ce5ce80e1d3a8d76c43 */
+/* compiled from: r8-map-id-a1fbd2bd6d1f506293aad2a8b3024b9d8b92e90e827b38a0958e3a1a37fff2c9 */
 /* loaded from: classes2.dex */
-public final class m24 extends FrameLayout {
-    public TextView a;
+public final class m24 extends ybc {
+    public final /* synthetic */ r44 b;
+
+    public m24(r44 r44Var) {
+        this.b = r44Var;
+    }
+
+    @Override // ybc
+    public final boolean a() {
+        return this.b.u1.b();
+    }
+
+    @Override // ybc
+    public final String[] b() {
+        return this.b.X0;
+    }
+
+    @Override // ybc
+    public final boolean c() {
+        return this.b.u1.c();
+    }
+
+    @Override // ybc
+    public final boolean d(rbc rbcVar, MotionEvent motionEvent) {
+        oy2 e = oy2.e();
+        r44 r44Var = this.b;
+        r44Var.getMeasuredHeight();
+        return e.h(motionEvent, rbcVar, r44Var.h2, r44Var.a2);
+    }
+
+    @Override // ybc
+    public final boolean e(rbc rbcVar, d99 d99Var, MotionEvent motionEvent) {
+        oy2 e = oy2.e();
+        r44 r44Var = this.b;
+        r44Var.getMeasuredHeight();
+        return e.i(motionEvent, rbcVar, d99Var, r44Var.h2, r44Var.a2);
+    }
+
+    @Override // ybc
+    public final void f(int i, Object obj, TLRPC.Document document, boolean z) {
+        this.b.u1.x(null, document, null, obj, null, z, i);
+    }
+
+    @Override // ybc
+    public final void g(TLRPC.StickerSetCovered stickerSetCovered, boolean z) {
+        r44 r44Var = this.b;
+        r44Var.u1.q(stickerSetCovered);
+        if (z) {
+            r44Var.Y(true);
+        }
+    }
+
+    @Override // ybc
+    public final void h(TLRPC.StickerSetCovered stickerSetCovered) {
+        this.b.u1.i(stickerSetCovered);
+    }
+
+    @Override // ybc
+    public final void i(String[] strArr) {
+        this.b.X0 = strArr;
+    }
 }

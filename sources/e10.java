@@ -1,244 +1,60 @@
 // default package
 
-import android.graphics.PorterDuff;
-import android.graphics.PorterDuffColorFilter;
-import android.graphics.RectF;
-import android.view.View;
-import org.telegram.ui.Components.p;
-import org.telegram.ui.PremiumPreviewFragment;
-import org.telegram.ui.ProfileActivity;
-import org.telegram.ui.ThemeActivity;
+import android.graphics.Bitmap;
+import java.io.BufferedInputStream;
+import java.io.File;
+import java.io.FileInputStream;
+import java.io.RandomAccessFile;
 
-/* compiled from: r8-map-id-f62e236920763c998eb624a0ee24bec0d616b5d14d253ce5ce80e1d3a8d76c43 */
-/* loaded from: classes2.dex */
-public final /* synthetic */ class e10 implements dub {
-    public final /* synthetic */ byte a;
-    public final /* synthetic */ Object b;
+/* compiled from: r8-map-id-a1fbd2bd6d1f506293aad2a8b3024b9d8b92e90e827b38a0958e3a1a37fff2c9 */
+/* loaded from: classes.dex */
+public abstract class e10 {
+    public String a;
+    public long b;
+    public String c;
+    public String d;
+    public String e;
+    public String f;
+    public short g;
+    public String h;
+    public String i;
+    public short j;
+    public short k;
+    public String l;
+    public String m;
+    public String n;
+    public Bitmap o;
+    public Bitmap p;
+    public File q;
 
-    public /* synthetic */ e10(Object obj, byte b) {
-        this.a = b;
-        this.b = obj;
-    }
-
-    @Override // dub
-    public final void a(float f) {
-        byte b = this.a;
-    }
-
-    @Override // dub
-    public final void b() {
-        byte b = this.a;
-        Object obj = this.b;
-        switch (b) {
-            case 0:
-                ((s20) obj).z0();
-                break;
-            case 1:
-                ig3 ig3Var = ((l71) obj).a0;
-                if (ig3Var != null) {
-                    ig3Var.o0(etb.w0(null, etb.h5, false));
-                    break;
+    public static e10 a(File file) {
+        byte b;
+        try {
+            byte[] bArr = new byte[12];
+            RandomAccessFile randomAccessFile = new RandomAccessFile(file, "r");
+            randomAccessFile.readFully(bArr, 0, 8);
+            randomAccessFile.close();
+            BufferedInputStream bufferedInputStream = new BufferedInputStream(new FileInputStream(file));
+            if (bArr[4] == 102 && bArr[5] == 116 && bArr[6] == 121 && bArr[7] == 112) {
+                return new mm6(bufferedInputStream);
+            }
+            if (bArr[0] == 102 && bArr[1] == 76 && bArr[2] == 97 && bArr[3] == 99) {
+                fz7 fz7Var = new fz7(file);
+                if (fz7Var.s) {
+                    return null;
                 }
-                break;
-            case 2:
-                ((ov1) obj).xb();
-                break;
-            case 3:
-                ((p52) obj).e0();
-                break;
-            case 4:
-                ((he2) obj).h.f();
-                break;
-            case 5:
-                p pVar = (p) obj;
-                r7 r7Var = pVar.J;
-                r7Var.setIconColor(etb.v0(etb.G6, pVar.e0));
-                etb.A1(etb.v0(etb.I5, pVar.e0), r7Var.getBackground());
-                r7Var.O(etb.v0(etb.E8, pVar.e0), false);
-                r7Var.O(etb.v0(etb.F8, pVar.e0), true);
-                r7Var.I(etb.v0(etb.G8, pVar.e0));
-                break;
-            case 6:
-                yk3 yk3Var = (yk3) obj;
-                fk3 fk3Var = yk3Var.D0;
-                if (fk3Var != null) {
-                    r6 actionMode = fk3Var.getActionMode();
-                    if (actionMode != null) {
-                        cub.h(etb.w8, yk3Var.getResourceProvider(), actionMode);
-                    }
-                    r7 speedItem = yk3Var.D0.getSpeedItem();
-                    if (speedItem != null) {
-                        speedItem.getIconView().setColorFilter(new PorterDuffColorFilter(yk3Var.getThemedColor(etb.y8), PorterDuff.Mode.SRC_IN));
-                        break;
-                    }
-                }
-                break;
-            case 7:
-                ((b45) obj).x0();
-                break;
-            case 8:
-                ((yu5) obj).a0(true);
-                break;
-            case 9:
-                ((xk6) obj).P1();
-                break;
-            case 10:
-                ((in6) obj).d0();
-                break;
-            case 11:
-                ((ia7) obj).c0();
-                break;
-            case 12:
-                ((r88) obj).J0();
-                break;
-            case 13:
-                ((mn8) obj).C0();
-                break;
-            case 14:
-                ((PremiumPreviewFragment) obj).z0();
-                break;
-            case 15:
-                RectF rectF = ProfileActivity.Z6;
-                ((ProfileActivity) obj).G3();
-                break;
-            case 16:
-                ((f99) obj).b.f();
-                break;
-            case 17:
-                g2a g2aVar = ((fk3) obj).A0;
-                if (g2aVar != null) {
-                    g2aVar.setTextColor(etb.w0(null, etb.y8, false));
-                    break;
-                }
-                break;
-            case 18:
-                ((Runnable) obj).run();
-                break;
-            case 19:
-                ((w6b) obj).s0();
-                break;
-            case 20:
-                ((u9b) obj).M0(false);
-                break;
-            case 21:
-                ThemeActivity themeActivity = (ThemeActivity) obj;
-                for (int i = 0; i < themeActivity.b.getChildCount(); i++) {
-                    View childAt = themeActivity.b.getChildAt(i);
-                    if (childAt instanceof nr) {
-                        ((nr) childAt).getAdapter().f();
-                    } else if (childAt instanceof u78) {
-                        ((u78) childAt).updateColors();
-                    }
-                }
-                for (int i2 = 0; i2 < themeActivity.b.getCachedChildCount(); i2++) {
-                    View Q = themeActivity.b.Q(i2);
-                    if (Q instanceof nr) {
-                        ((nr) Q).getAdapter().f();
-                    } else if (Q instanceof u78) {
-                        ((u78) Q).updateColors();
-                    }
-                }
-                for (int i3 = 0; i3 < themeActivity.b.getHiddenChildCount(); i3++) {
-                    View X = themeActivity.b.X(i3);
-                    if (X instanceof nr) {
-                        ((nr) X).getAdapter().f();
-                    } else if (X instanceof u78) {
-                        ((u78) X).updateColors();
-                    }
-                }
-                for (int i4 = 0; i4 < themeActivity.b.getAttachedScrapChildCount(); i4++) {
-                    View P = themeActivity.b.P(i4);
-                    if (P instanceof nr) {
-                        ((nr) P).getAdapter().f();
-                    } else if (P instanceof u78) {
-                        ((u78) P).updateColors();
-                    }
-                }
-                break;
-            case 22:
-                ((uvb) obj).S0();
-                break;
-            case 23:
-                ((h2c) obj).Z();
-                break;
-            default:
-                ((ibc) obj).d();
-                break;
+                return fz7Var;
+            }
+            if (file.getAbsolutePath().endsWith("mp3") || (((b = bArr[0]) == 73 && bArr[1] == 68 && bArr[2] == 51) || (b == 84 && bArr[1] == 65 && bArr[2] == 71))) {
+                return new vm6(bufferedInputStream, file.length());
+            }
+            fz7 fz7Var2 = new fz7(file);
+            if (fz7Var2.s) {
+                return null;
+            }
+            return fz7Var2;
+        } catch (Exception unused) {
+            return null;
         }
-    }
-
-    private final void A(float f) {
-    }
-
-    private final void c(float f) {
-    }
-
-    private final void d(float f) {
-    }
-
-    private final void e(float f) {
-    }
-
-    private final void f(float f) {
-    }
-
-    private final void g(float f) {
-    }
-
-    private final void h(float f) {
-    }
-
-    private final void i(float f) {
-    }
-
-    private final void j(float f) {
-    }
-
-    private final void k(float f) {
-    }
-
-    private final void l(float f) {
-    }
-
-    private final void m(float f) {
-    }
-
-    private final void n(float f) {
-    }
-
-    private final void o(float f) {
-    }
-
-    private final void p(float f) {
-    }
-
-    private final void q(float f) {
-    }
-
-    private final void r(float f) {
-    }
-
-    private final void s(float f) {
-    }
-
-    private final void t(float f) {
-    }
-
-    private final void u(float f) {
-    }
-
-    private final void v(float f) {
-    }
-
-    private final void w(float f) {
-    }
-
-    private final void x(float f) {
-    }
-
-    private final void y(float f) {
-    }
-
-    private final void z(float f) {
     }
 }

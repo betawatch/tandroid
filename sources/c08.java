@@ -1,9 +1,36 @@
 // default package
 
-import android.graphics.Typeface;
+import android.content.Context;
+import android.view.ViewGroup;
 
-/* compiled from: r8-map-id-f62e236920763c998eb624a0ee24bec0d616b5d14d253ce5ce80e1d3a8d76c43 */
+/* compiled from: r8-map-id-a1fbd2bd6d1f506293aad2a8b3024b9d8b92e90e827b38a0958e3a1a37fff2c9 */
 /* loaded from: classes2.dex */
-public interface c08 {
-    Typeface a();
+public final class c08 extends sc9 {
+    public final /* synthetic */ Context c;
+    public final /* synthetic */ e08 d;
+
+    public c08(e08 e08Var, Context context) {
+        this.d = e08Var;
+        this.c = context;
+    }
+
+    @Override // sc9
+    public final void t(pd9 pd9Var, int i) {
+        d08 d08Var = (d08) pd9Var.a;
+        ViewGroup.LayoutParams layoutParams = d08Var.getLayoutParams();
+        e08 e08Var = this.d;
+        layoutParams.height = ((e08Var.getHeight() - e08Var.getPaddingTop()) - e08Var.getPaddingBottom()) / 2;
+        ac8 ac8Var = e08Var.i3;
+        if (ac8Var != null) {
+            d08Var.a = ac8Var.b(i);
+            d08Var.invalidate();
+            d08Var.b = e08Var.h3 == i ? 1.0f : 0.0f;
+            d08Var.invalidate();
+        }
+    }
+
+    @Override // sc9
+    public final pd9 x(ViewGroup viewGroup, int i) {
+        return new wb9(new d08(this.d, this.c));
+    }
 }

@@ -1,7 +1,29 @@
 // default package
 
-/* compiled from: r8-map-id-f62e236920763c998eb624a0ee24bec0d616b5d14d253ce5ce80e1d3a8d76c43 */
-/* loaded from: classes.dex */
-public interface lo4 {
-    Object k(mo4 mo4Var, dy2 dy2Var);
+import java.util.ArrayList;
+
+/* compiled from: r8-map-id-a1fbd2bd6d1f506293aad2a8b3024b9d8b92e90e827b38a0958e3a1a37fff2c9 */
+/* loaded from: classes3.dex */
+public final class lo4 implements ru3 {
+    public final /* synthetic */ ArrayList a;
+    public final /* synthetic */ l53 b;
+
+    public lo4(l53 l53Var, ArrayList arrayList) {
+        this.b = l53Var;
+        this.a = arrayList;
+    }
+
+    @Override // ru3
+    public final void a(nva nvaVar, boolean z, float f, float f2) {
+        ArrayList arrayList = nvaVar.k;
+        int indexOf = arrayList.indexOf(this);
+        if (indexOf >= 0) {
+            arrayList.set(indexOf, null);
+        }
+        ArrayList arrayList2 = this.a;
+        arrayList2.add(nvaVar);
+        if (arrayList2.size() == 2) {
+            this.b.b();
+        }
+    }
 }

@@ -1,90 +1,39 @@
 // default package
 
-/* compiled from: r8-map-id-f62e236920763c998eb624a0ee24bec0d616b5d14d253ce5ce80e1d3a8d76c43 */
+import java.util.List;
+
+/* compiled from: r8-map-id-a1fbd2bd6d1f506293aad2a8b3024b9d8b92e90e827b38a0958e3a1a37fff2c9 */
 /* loaded from: classes.dex */
-public final class u27 extends exb {
-    public final exb e;
-    public final er5 f;
-    public final er5 g;
+public final /* synthetic */ class u27 implements j37, k37, kv2 {
+    public final /* synthetic */ p37 a;
+    public final /* synthetic */ int b;
+    public final /* synthetic */ int c;
 
-    public u27(exb exbVar, er5 er5Var, er5 er5Var2) {
-        this.e = exbVar;
-        this.f = er5Var;
-        this.g = er5Var2;
+    public /* synthetic */ u27(p37 p37Var, int i, int i2) {
+        this.a = p37Var;
+        this.b = i;
+        this.c = i2;
     }
 
-    @Override // exb
-    public final int a(boolean z) {
-        return this.e.a(z);
-    }
-
-    @Override // exb
-    public final int b(Object obj) {
-        Object obj2;
-        boolean z = obj instanceof String;
-        exb exbVar = this.e;
-        return (!z || (obj2 = ((ce9) this.g).n.get(obj)) == null) ? exbVar.b(obj) : exbVar.b(obj2);
-    }
-
-    @Override // exb
-    public final int c(boolean z) {
-        return this.e.c(z);
-    }
-
-    @Override // exb
-    public final int e(int i, int i2, boolean z) {
-        return this.e.e(i, i2, z);
-    }
-
-    @Override // exb
-    public final bxb f(int i, bxb bxbVar, boolean z) {
-        String str;
-        String str2;
-        this.e.f(i, bxbVar, z);
-        if (z) {
-            Object obj = bxbVar.a;
-            er5 er5Var = this.g;
-            if (obj != null && (str2 = (String) er5Var.get(obj)) != null) {
-                bxbVar.a = str2;
-            }
-            Object obj2 = bxbVar.b;
-            if (obj2 != null && (str = (String) er5Var.get(obj2)) != null) {
-                bxbVar.b = str;
-            }
+    @Override // kv2
+    public final void accept(Object obj) {
+        p37 p37Var = this.a;
+        ((v17) p37Var.a.get()).getClass();
+        n37 n37Var = p37Var.n;
+        if (n37Var != null) {
+            n37Var.setFixedSize(this.b, this.c);
         }
-        return bxbVar;
     }
 
-    @Override // exb
-    public final int h() {
-        return this.e.h();
+    @Override // k37
+    public final void c(ul8 ul8Var, u07 u07Var, List list) {
+        p37 p37Var = this.a;
+        ul8Var.r0(list, p37Var.f(u07Var, ul8Var, this.b), p37Var.f(u07Var, ul8Var, this.c));
     }
 
-    @Override // exb
-    public final int k(int i, int i2, boolean z) {
-        return this.e.k(i, i2, z);
-    }
-
-    @Override // exb
-    public final Object l(int i) {
-        Object l = this.e.l(i);
-        String str = (String) this.g.get(l);
-        return str == null ? l : str;
-    }
-
-    @Override // exb
-    public final dxb m(int i, dxb dxbVar, long j) {
-        String str;
-        this.e.m(i, dxbVar, j);
-        Object obj = dxbVar.a;
-        if (obj != null && (str = (String) this.f.get(obj)) != null) {
-            dxbVar.a = str;
-        }
-        return dxbVar;
-    }
-
-    @Override // exb
-    public final int o() {
-        return this.e.o();
+    @Override // j37
+    public final void e(ul8 ul8Var, u07 u07Var) {
+        p37 p37Var = this.a;
+        ul8Var.P(p37Var.f(u07Var, ul8Var, this.b), p37Var.f(u07Var, ul8Var, this.c));
     }
 }

@@ -1,25 +1,13 @@
 // default package
 
-/* compiled from: r8-map-id-f62e236920763c998eb624a0ee24bec0d616b5d14d253ce5ce80e1d3a8d76c43 */
+/* compiled from: r8-map-id-a1fbd2bd6d1f506293aad2a8b3024b9d8b92e90e827b38a0958e3a1a37fff2c9 */
 /* loaded from: classes.dex */
-public interface uj {
-    void h(mw6 mw6Var);
+public final class uj {
+    public final byte[] a;
+    public final int b;
 
-    void j(va3 va3Var);
-
-    void k(y74 y74Var, t07 t07Var);
-
-    void n(tj tjVar, int i, long j);
-
-    void onRenderedFirstFrame(tj tjVar);
-
-    void onSeekStarted(tj tjVar);
-
-    void s(nlc nlcVar);
-
-    void u(k74 k74Var);
-
-    void w(tj tjVar, mw6 mw6Var);
-
-    void y(tj tjVar, int i);
+    public uj(int i, byte[] bArr) {
+        this.a = bArr;
+        this.b = i;
+    }
 }

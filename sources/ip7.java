@@ -1,31 +1,67 @@
 // default package
 
-import android.view.View;
+import android.util.SparseArray;
 
-/* compiled from: r8-map-id-f62e236920763c998eb624a0ee24bec0d616b5d14d253ce5ce80e1d3a8d76c43 */
-/* loaded from: classes2.dex */
-public final /* synthetic */ class ip7 implements xa9, vv7 {
-    public final /* synthetic */ hq7 a;
+/* JADX WARN: Failed to restore enum class, 'enum' modifier and super class removed */
+/* JADX WARN: Unknown enum class pattern. Please report as an issue! */
+/* compiled from: r8-map-id-a1fbd2bd6d1f506293aad2a8b3024b9d8b92e90e827b38a0958e3a1a37fff2c9 */
+/* loaded from: classes.dex */
+public final class ip7 {
+    public static final SparseArray a;
+    public static final /* synthetic */ ip7[] b;
 
-    public /* synthetic */ ip7(hq7 hq7Var) {
-        this.a = hq7Var;
+    /* JADX INFO: Fake field, exist only in values array */
+    ip7 EF0;
+
+    static {
+        ip7 ip7Var = new ip7("MOBILE", 0);
+        ip7 ip7Var2 = new ip7("WIFI", 1);
+        ip7 ip7Var3 = new ip7("MOBILE_MMS", 2);
+        ip7 ip7Var4 = new ip7("MOBILE_SUPL", 3);
+        ip7 ip7Var5 = new ip7("MOBILE_DUN", 4);
+        ip7 ip7Var6 = new ip7("MOBILE_HIPRI", 5);
+        ip7 ip7Var7 = new ip7("WIMAX", 6);
+        ip7 ip7Var8 = new ip7("BLUETOOTH", 7);
+        ip7 ip7Var9 = new ip7("DUMMY", 8);
+        ip7 ip7Var10 = new ip7("ETHERNET", 9);
+        ip7 ip7Var11 = new ip7("MOBILE_FOTA", 10);
+        ip7 ip7Var12 = new ip7("MOBILE_IMS", 11);
+        ip7 ip7Var13 = new ip7("MOBILE_CBS", 12);
+        ip7 ip7Var14 = new ip7("WIFI_P2P", 13);
+        ip7 ip7Var15 = new ip7("MOBILE_IA", 14);
+        ip7 ip7Var16 = new ip7("MOBILE_EMERGENCY", 15);
+        ip7 ip7Var17 = new ip7("PROXY", 16);
+        ip7 ip7Var18 = new ip7("VPN", 17);
+        ip7 ip7Var19 = new ip7("NONE", 18);
+        b = new ip7[]{ip7Var, ip7Var2, ip7Var3, ip7Var4, ip7Var5, ip7Var6, ip7Var7, ip7Var8, ip7Var9, ip7Var10, ip7Var11, ip7Var12, ip7Var13, ip7Var14, ip7Var15, ip7Var16, ip7Var17, ip7Var18, ip7Var19};
+        SparseArray sparseArray = new SparseArray();
+        a = sparseArray;
+        sparseArray.put(0, ip7Var);
+        sparseArray.put(1, ip7Var2);
+        sparseArray.put(2, ip7Var3);
+        sparseArray.put(3, ip7Var4);
+        sparseArray.put(4, ip7Var5);
+        sparseArray.put(5, ip7Var6);
+        sparseArray.put(6, ip7Var7);
+        sparseArray.put(7, ip7Var8);
+        sparseArray.put(8, ip7Var9);
+        sparseArray.put(9, ip7Var10);
+        sparseArray.put(10, ip7Var11);
+        sparseArray.put(11, ip7Var12);
+        sparseArray.put(12, ip7Var13);
+        sparseArray.put(13, ip7Var14);
+        sparseArray.put(14, ip7Var15);
+        sparseArray.put(15, ip7Var16);
+        sparseArray.put(16, ip7Var17);
+        sparseArray.put(17, ip7Var18);
+        sparseArray.put(-1, ip7Var19);
     }
 
-    @Override // xa9
-    public final void e() {
-        this.a.w1();
+    public static ip7 valueOf(String str) {
+        return (ip7) Enum.valueOf(ip7.class, str);
     }
 
-    @Override // vv7
-    public final f8d q0(View view, f8d f8dVar) {
-        kt5 I0 = gl.I0(f8dVar, false);
-        int i = I0.d;
-        hq7 hq7Var = this.a;
-        hq7Var.H = i;
-        hq7Var.Q = f8dVar.a.f(8).d;
-        view.setPadding(I0.a, view.getPaddingTop(), I0.c, 0);
-        hq7Var.r1(false);
-        view.post(new kp7(hq7Var, (byte) 2));
-        return f8d.b;
+    public static ip7[] values() {
+        return (ip7[]) b.clone();
     }
 }

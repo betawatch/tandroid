@@ -1,60 +1,41 @@
 // default package
 
-import android.content.Context;
-import android.graphics.PorterDuff;
-import android.graphics.PorterDuffColorFilter;
-import android.graphics.drawable.ColorDrawable;
-import android.graphics.drawable.Drawable;
-import org.telegram.messenger.beta.R;
+import android.widget.FrameLayout;
+import android.widget.TextView;
+import java.util.ArrayList;
+import org.telegram.tgnet.ConnectionsManager;
+import org.telegram.tgnet.TLRPC;
+import org.telegram.ui.ActionBar.e;
+import org.telegram.ui.LaunchActivity;
 
-/* compiled from: r8-map-id-f62e236920763c998eb624a0ee24bec0d616b5d14d253ce5ce80e1d3a8d76c43 */
+/* compiled from: r8-map-id-a1fbd2bd6d1f506293aad2a8b3024b9d8b92e90e827b38a0958e3a1a37fff2c9 */
 /* loaded from: classes2.dex */
-public final class mqb extends nqb {
-    public Drawable E;
-    public int F;
-    public boolean G;
-    public final atb x;
-    public ColorDrawable y;
+public final class mqb extends FrameLayout {
+    public TextView a;
+    public lqb b;
+    public TLRPC.TL_help_termsOfService c;
+    public int d;
 
-    public mqb(Context context, atb atbVar) {
-        super(context, atbVar);
-        this.x = atbVar;
-    }
-
-    public void setBackground(boolean z) {
-        Context context = getContext();
-        int i = z ? R.drawable.greydivider_bottom : R.drawable.greydivider;
-        int i2 = etb.b7;
-        atb atbVar = this.x;
-        Drawable V0 = etb.V0(context, i, etb.v0(i2, atbVar));
-        ColorDrawable colorDrawable = new ColorDrawable(etb.v0(etb.a7, atbVar));
-        this.y = colorDrawable;
-        this.E = V0;
-        co2 co2Var = new co2(colorDrawable, V0, 0, 0);
-        co2Var.x = true;
-        setBackground(co2Var);
-    }
-
-    @Override // nqb, xsb
-    public final void updateColors() {
-        super.updateColors();
-        try {
-            ColorDrawable colorDrawable = this.y;
-            atb atbVar = this.x;
-            if (colorDrawable != null) {
-                colorDrawable.setColor(etb.v0(etb.a7, atbVar));
-            }
-            if (this.E != null) {
-                int v0 = etb.v0(etb.b7, atbVar);
-                if (v0 == this.F && this.G) {
-                    return;
-                }
-                this.F = v0;
-                this.G = true;
-                this.E.setColorFilter(new PorterDuffColorFilter(v0, PorterDuff.Mode.MULTIPLY));
-            }
-        } catch (Exception e) {
-            zd4.g(e, true);
+    public final void a() {
+        lqb lqbVar = this.b;
+        int i = this.d;
+        o56 o56Var = (o56) lqbVar;
+        o56Var.getClass();
+        ygc.h(i).a0 = null;
+        byte b = 0;
+        ygc.h(i).u(false);
+        LaunchActivity launchActivity = o56Var.a;
+        ArrayList arrayList = launchActivity.e0;
+        if (!arrayList.isEmpty()) {
+            ((e) z00.g(1, arrayList)).onResume();
         }
+        launchActivity.B0.animate().alpha(0.0f).setDuration(150L).setInterpolator(ol.G).withEndAction(new rc5(o56Var, (byte) 26)).start();
+        TLRPC.TL_help_acceptTermsOfService tL_help_acceptTermsOfService = new TLRPC.TL_help_acceptTermsOfService();
+        tL_help_acceptTermsOfService.id = this.c.id;
+        ConnectionsManager.getInstance(this.d).sendRequest(tL_help_acceptTermsOfService, new ng2(b));
+    }
+
+    public void setDelegate(lqb lqbVar) {
+        this.b = lqbVar;
     }
 }

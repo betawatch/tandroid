@@ -1,152 +1,161 @@
 // default package
 
-import android.net.Uri;
-import android.os.Bundle;
+import android.content.Context;
+import android.content.SharedPreferences;
+import android.text.TextUtils;
+import android.view.View;
+import java.util.ArrayList;
+import org.telegram.messenger.beta.R;
+import org.telegram.tgnet.TLRPC;
 
-/* compiled from: r8-map-id-f62e236920763c998eb624a0ee24bec0d616b5d14d253ce5ce80e1d3a8d76c43 */
-/* loaded from: classes.dex */
-public final class ri2 {
-    public final String a;
-    public final pw6 b;
-    public final Uri c;
-    public final String d;
-    public final int e;
-    public final int f;
+/* compiled from: r8-map-id-a1fbd2bd6d1f506293aad2a8b3024b9d8b92e90e827b38a0958e3a1a37fff2c9 */
+/* loaded from: classes2.dex */
+public final class ri2 extends nfc {
+    public final chc e;
+    public final long f;
+    public final ahc h;
+    public String n;
+    public ira r;
+    public boolean s = false;
 
-    /* JADX WARN: Removed duplicated region for block: B:24:0x0056  */
-    /* JADX WARN: Removed duplicated region for block: B:27:0x006d  */
-    /* JADX WARN: Removed duplicated region for block: B:30:0x0076  */
-    /* JADX WARN: Removed duplicated region for block: B:33:0x007d  */
-    /* JADX WARN: Removed duplicated region for block: B:37:0x0099  */
-    /* JADX WARN: Removed duplicated region for block: B:41:0x00bf  */
-    /* JADX WARN: Removed duplicated region for block: B:44:0x00d2  */
-    /* JADX WARN: Removed duplicated region for block: B:45:0x00c7  */
-    /*
-        Code decompiled incorrectly, please refer to instructions dump.
-    */
-    public ri2(qi2 qi2Var) {
-        String str;
-        int i;
-        pw6 pw6Var;
-        Bundle bundle;
-        StringBuilder sb;
-        StringBuilder sb2;
-        String str2;
-        String str3;
-        int i2;
-        str = (String) qi2Var.c;
-        this.a = str;
-        str.getClass();
-        i = 3;
-        switch (str) {
-            case "image/jpeg":
-            case "image/png":
-                i = 4;
-                pw6Var = (pw6) qi2Var.h;
-                pw6Var = pw6Var == null ? new pw6(i) : pw6Var;
-                bundle = pw6Var.b;
-                sb = new StringBuilder();
-                sb2 = new StringBuilder();
-                str2 = (String) qi2Var.e;
-                if (str2 != null) {
-                    sb.append(str2);
-                }
-                str3 = (String) qi2Var.f;
-                if (str3 != null) {
-                    sb2.append(str3);
-                }
-                i2 = qi2Var.a;
-                if (i2 != 0 && qi2Var.b != 0) {
-                    pw6.c(2, "com.google.android.gms.cast.metadata.WIDTH");
-                    bundle.putInt("com.google.android.gms.cast.metadata.WIDTH", i2);
-                    int i3 = qi2Var.b;
-                    pw6.c(2, "com.google.android.gms.cast.metadata.HEIGHT");
-                    bundle.putInt("com.google.android.gms.cast.metadata.HEIGHT", i3);
-                    if (sb2.length() > 0) {
-                        sb2.append(' ');
-                    }
-                    sb2.append("(");
-                    sb2.append(qi2Var.a);
-                    sb2.append("x");
-                    sb2.append(qi2Var.b);
-                    sb2.append(")");
-                }
-                if (sb.length() > 0) {
-                    pw6Var.b("com.google.android.gms.cast.metadata.TITLE", sb.toString());
-                } else {
-                    pw6Var.b("com.google.android.gms.cast.metadata.TITLE", "No Title");
-                }
-                if (sb2.length() > 0) {
-                    pw6Var.b("com.google.android.gms.cast.metadata.SUBTITLE", sb2.toString());
-                    break;
-                }
-                break;
-            case "application/x-mpegURL":
-            case "video/mp4":
-                i = 1;
-                pw6Var = (pw6) qi2Var.h;
-                if (pw6Var == null) {
-                }
-                bundle = pw6Var.b;
-                sb = new StringBuilder();
-                sb2 = new StringBuilder();
-                str2 = (String) qi2Var.e;
-                if (str2 != null) {
-                }
-                str3 = (String) qi2Var.f;
-                if (str3 != null) {
-                }
-                i2 = qi2Var.a;
-                if (i2 != 0) {
-                    pw6.c(2, "com.google.android.gms.cast.metadata.WIDTH");
-                    bundle.putInt("com.google.android.gms.cast.metadata.WIDTH", i2);
-                    int i32 = qi2Var.b;
-                    pw6.c(2, "com.google.android.gms.cast.metadata.HEIGHT");
-                    bundle.putInt("com.google.android.gms.cast.metadata.HEIGHT", i32);
-                    if (sb2.length() > 0) {
-                    }
-                    sb2.append("(");
-                    sb2.append(qi2Var.a);
-                    sb2.append("x");
-                    sb2.append(qi2Var.b);
-                    sb2.append(")");
-                    break;
-                }
-                if (sb.length() > 0) {
-                }
-                if (sb2.length() > 0) {
-                }
-                break;
-            default:
-                if (!str.startsWith("audio/")) {
-                    pw6Var = null;
-                    break;
-                }
-                pw6Var = (pw6) qi2Var.h;
-                if (pw6Var == null) {
-                }
-                bundle = pw6Var.b;
-                sb = new StringBuilder();
-                sb2 = new StringBuilder();
-                str2 = (String) qi2Var.e;
-                if (str2 != null) {
-                }
-                str3 = (String) qi2Var.f;
-                if (str3 != null) {
-                }
-                i2 = qi2Var.a;
-                if (i2 != 0) {
-                }
-                if (sb.length() > 0) {
-                }
-                if (sb2.length() > 0) {
-                }
-                break;
+    public ri2(chc chcVar, long j, ahc ahcVar) {
+        this.e = chcVar;
+        this.f = j;
+        this.h = ahcVar;
+        qi2 qi2Var = new qi2(this, (byte) 0);
+        if (chcVar.b) {
+            qi2Var.run();
+        } else {
+            chcVar.e.add(qi2Var);
         }
-        this.b = pw6Var;
-        this.c = (Uri) qi2Var.g;
-        this.d = (String) qi2Var.d;
-        this.e = qi2Var.a;
-        this.f = qi2Var.b;
+    }
+
+    @Override // nfc
+    public final void Z(ArrayList arrayList, lfc lfcVar) {
+        boolean isEmpty = TextUtils.isEmpty(this.n);
+        long j = this.f;
+        if (isEmpty && j != 0) {
+            cec c = cec.c(1, R.drawable.msg_archive_hide, pf6.M0(2131751192, null));
+            c.s = true;
+            arrayList.add(c);
+            arrayList.add(cec.D(null));
+        }
+        if (TextUtils.isEmpty(this.n)) {
+            cq1.o(2131751191, null, arrayList);
+        }
+        ArrayList arrayList2 = this.e.d;
+        int size = arrayList2.size();
+        int i = 0;
+        int i2 = 0;
+        while (i2 < size) {
+            Object obj = arrayList2.get(i2);
+            i2++;
+            TLRPC.Chat chat = (TLRPC.Chat) obj;
+            if (chat != null && !ne2.n0(chat)) {
+                i++;
+                if (!TextUtils.isEmpty(this.n)) {
+                    String lowerCase = this.n.toLowerCase();
+                    String J3 = ol.J3(lowerCase);
+                    String lowerCase2 = chat.title.toLowerCase();
+                    String J32 = ol.J3(lowerCase2);
+                    if (!lowerCase2.startsWith(lowerCase) && !dn9.t(" ", lowerCase, lowerCase2) && !J32.startsWith(J3) && !J32.contains(" ".concat(J3))) {
+                    }
+                }
+                long j2 = chat.id;
+                cec cecVar = new cec(11);
+                cecVar.x = true;
+                cecVar.y = -j2;
+                cecVar.M(j == j2);
+                arrayList.add(cecVar);
+            }
+        }
+        if (TextUtils.isEmpty(this.n) && i == 0) {
+            cec c2 = cec.c(2, R.drawable.msg_channel_create, pf6.M0(2131751189, null));
+            c2.r = true;
+            arrayList.add(c2);
+        }
+        arrayList.add(cec.D(null));
+        ira iraVar = this.r;
+        if (iraVar != null) {
+            iraVar.setVisibility(i > 5 ? 0 : 8);
+        }
+    }
+
+    @Override // nfc
+    public final CharSequence a0() {
+        return pf6.M0(2131751188, null);
+    }
+
+    @Override // nfc
+    public final void b0(cec cecVar, View view) {
+        int i = cecVar.d;
+        ahc ahcVar = this.h;
+        if (i == 1) {
+            ahcVar.a(null);
+            finishFragment();
+            return;
+        }
+        if (i != 2) {
+            if (cecVar.a == 12) {
+                finishFragment();
+                ahcVar.a(getMessagesController().M0(Long.valueOf(-cecVar.y)));
+                return;
+            }
+            return;
+        }
+        this.s = true;
+        SharedPreferences e1 = zg7.e1();
+        boolean z = d21.a;
+        presentFragment(new u8(0));
+        e1.edit().putBoolean("channel_intro", true).apply();
+    }
+
+    @Override // nfc
+    public final boolean c0(cec cecVar, View view) {
+        return false;
+    }
+
+    @Override // nfc, org.telegram.ui.ActionBar.e
+    public final View createView(Context context) {
+        hra E = this.simpleActionBar.E();
+        getResourceProvider();
+        ira a = E.a(0, R.drawable.outline_header_search);
+        a.N();
+        a.E0 = new o20(this, (byte) 6);
+        this.r = a;
+        a.setSearchFieldHint(pf6.M0(2131745551, null));
+        this.r.setContentDescription(pf6.M0(2131745551, null));
+        this.r.setVisibility(8);
+        setHasOwnBackground(true);
+        super.createView(context);
+        this.a.y1();
+        this.a.setSectionsDrawBackground(true);
+        return this.fragmentView;
+    }
+
+    @Override // org.telegram.ui.ActionBar.e
+    public final mc9 getListViewForSimpleGlass() {
+        return this.a;
+    }
+
+    @Override // org.telegram.ui.ActionBar.e
+    public final boolean isSupportEdgeToEdge() {
+        return true;
+    }
+
+    @Override // org.telegram.ui.ActionBar.e
+    public final void onResume() {
+        super.onResume();
+        if (this.s) {
+            chc chcVar = this.e;
+            chcVar.b = false;
+            chcVar.e.add(new qi2(this, (byte) 1));
+            this.s = false;
+        }
+    }
+
+    @Override // org.telegram.ui.ActionBar.e
+    public final boolean useSimpleActionBar() {
+        return true;
     }
 }

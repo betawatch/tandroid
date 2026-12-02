@@ -1,33 +1,29 @@
 // default package
 
-import android.content.DialogInterface;
-
-/* compiled from: r8-map-id-f62e236920763c998eb624a0ee24bec0d616b5d14d253ce5ce80e1d3a8d76c43 */
+/* compiled from: r8-map-id-a1fbd2bd6d1f506293aad2a8b3024b9d8b92e90e827b38a0958e3a1a37fff2c9 */
 /* loaded from: classes2.dex */
-public final /* synthetic */ class cf implements DialogInterface.OnShowListener {
+public final /* synthetic */ class cf implements Runnable {
     public final /* synthetic */ byte a;
-    public final /* synthetic */ hj b;
+    public final /* synthetic */ qic b;
+    public final /* synthetic */ long c;
 
-    public /* synthetic */ cf(hj hjVar, byte b) {
+    public /* synthetic */ cf(qic qicVar, long j, byte b) {
         this.a = b;
-        this.b = hjVar;
+        this.b = qicVar;
+        this.c = j;
     }
 
-    @Override // android.content.DialogInterface.OnShowListener
-    public final void onShow(DialogInterface dialogInterface) {
+    @Override // java.lang.Runnable
+    public final void run() {
         byte b = this.a;
-        hj hjVar = this.b;
+        long j = this.c;
+        qic qicVar = this.b;
         switch (b) {
             case 0:
-                hjVar.requestFocus();
-                gl.F3(hjVar);
-                break;
-            case 1:
-                hjVar.requestFocus();
-                gl.F3(hjVar);
+                qicVar.a(Long.valueOf(j));
                 break;
             default:
-                gl.d3(new c1(hjVar, (byte) 10));
+                qicVar.a(Long.valueOf(j));
                 break;
         }
     }

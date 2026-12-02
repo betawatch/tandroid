@@ -1,26 +1,17 @@
 // default package
 
-import android.graphics.PorterDuff;
-import android.graphics.PorterDuffColorFilter;
+import android.view.MotionEvent;
+import org.telegram.ui.Components.EditTextBoldCursor;
 
-/* compiled from: r8-map-id-f62e236920763c998eb624a0ee24bec0d616b5d14d253ce5ce80e1d3a8d76c43 */
+/* compiled from: r8-map-id-a1fbd2bd6d1f506293aad2a8b3024b9d8b92e90e827b38a0958e3a1a37fff2c9 */
 /* loaded from: classes2.dex */
-public final class f7a extends t21 {
-    public int c;
-
-    @Override // l21, xsb
-    public final void updateColors() {
-        super.updateColors();
-        try {
-            int themedColor = getThemedColor(etb.yj);
-            ne0 ne0Var = this.a;
-            if (ne0Var != null && themedColor != this.c) {
-                this.c = themedColor;
-                ne0Var.setColorFilter(new PorterDuffColorFilter(themedColor, PorterDuff.Mode.SRC_IN));
-            }
-            invalidate();
-        } catch (Exception e) {
-            zd4.g(e, true);
+public final class f7a extends EditTextBoldCursor {
+    @Override // org.telegram.ui.Components.EditTextBoldCursor, android.widget.TextView, android.view.View
+    public final boolean onTouchEvent(MotionEvent motionEvent) {
+        if (motionEvent.getAction() == 0 && !ol.F3(this)) {
+            clearFocus();
+            requestFocus();
         }
+        return super.onTouchEvent(motionEvent);
     }
 }

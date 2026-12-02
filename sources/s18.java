@@ -1,79 +1,85 @@
 // default package
 
-import android.animation.ValueAnimator;
-import android.graphics.RectF;
+import android.app.Activity;
+import org.telegram.messenger.Utilities;
+import org.telegram.tgnet.TLRPC;
+import org.telegram.tgnet.tl.TL_stories;
 
-/* compiled from: r8-map-id-f62e236920763c998eb624a0ee24bec0d616b5d14d253ce5ce80e1d3a8d76c43 */
+/* compiled from: r8-map-id-a1fbd2bd6d1f506293aad2a8b3024b9d8b92e90e827b38a0958e3a1a37fff2c9 */
 /* loaded from: classes2.dex */
-public final /* synthetic */ class s18 implements Runnable {
-    public final /* synthetic */ byte a;
-    public final /* synthetic */ w18 b;
-    public final /* synthetic */ rha c;
+public final class s18 extends bw1 {
+    public final /* synthetic */ jic Nd;
+    public final /* synthetic */ c28 Od;
 
-    public /* synthetic */ s18(w18 w18Var, rha rhaVar, byte b) {
-        this.a = b;
-        this.b = w18Var;
-        this.c = rhaVar;
+    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
+    public s18(c28 c28Var, jic jicVar) {
+        super(null);
+        this.Od = c28Var;
+        this.Nd = jicVar;
     }
 
-    @Override // java.lang.Runnable
-    public final void run() {
-        byte b = this.a;
-        rha rhaVar = this.c;
-        w18 w18Var = this.b;
-        switch (b) {
-            case 0:
-                w18Var.c = rhaVar;
-                RectF rectF = w18Var.h;
-                if (rectF == null) {
-                    rectF = new RectF();
-                    w18Var.h = rectF;
+    @Override // bw1
+    public final boolean X7() {
+        return false;
+    }
+
+    @Override // bw1, l02
+    public final long a() {
+        return 0L;
+    }
+
+    /* JADX WARN: Multi-variable type inference failed */
+    @Override // bw1, rg6
+    public final void b(TLRPC.MessageMedia messageMedia, int i, boolean z, int i2, long j) {
+        TL_stories.TL_mediaAreaGeoPoint tL_mediaAreaGeoPoint;
+        TL_stories.TL_mediaAreaGeoPoint tL_mediaAreaGeoPoint2;
+        if (messageMedia instanceof TLRPC.TL_messageMediaGeo) {
+            tL_mediaAreaGeoPoint2 = new TL_stories.TL_mediaAreaGeoPoint();
+            tL_mediaAreaGeoPoint2.geo = messageMedia.geo;
+        } else {
+            if (!(messageMedia instanceof TLRPC.TL_messageMediaVenue)) {
+                return;
+            }
+            TLRPC.TL_messageMediaVenue tL_messageMediaVenue = (TLRPC.TL_messageMediaVenue) messageMedia;
+            long j2 = tL_messageMediaVenue.query_id;
+            if (j2 == -1 || j2 == -2) {
+                TL_stories.TL_mediaAreaGeoPoint tL_mediaAreaGeoPoint3 = new TL_stories.TL_mediaAreaGeoPoint();
+                tL_mediaAreaGeoPoint3.geo = messageMedia.geo;
+                TL_stories.TL_geoPointAddress tL_geoPointAddress = tL_messageMediaVenue.geoAddress;
+                tL_mediaAreaGeoPoint3.address = tL_geoPointAddress;
+                if (tL_geoPointAddress != null) {
+                    tL_mediaAreaGeoPoint3.flags |= 1;
                 }
-                w18Var.c.a(rectF);
-                jc9 jc9Var = w18Var.a;
-                if (jc9Var != null) {
-                    jc9Var.f0();
-                    break;
-                }
-                break;
-            default:
-                if (rhaVar != null && w18Var.q == 0) {
-                    w18Var.q = dsb.b(w18Var.g);
-                }
-                byte b2 = 0;
-                if (w18Var.H == (rhaVar != null)) {
-                    if (rhaVar != w18Var.d) {
-                        w18Var.d = rhaVar;
-                        jc9 jc9Var2 = w18Var.a;
-                        if (jc9Var2 != null) {
-                            jc9Var2.f0();
-                            break;
-                        }
-                    }
-                } else {
-                    w18Var.H = rhaVar != null;
-                    ValueAnimator valueAnimator = w18Var.K;
-                    if (valueAnimator != null) {
-                        valueAnimator.cancel();
-                        w18Var.K = null;
-                    }
-                    ValueAnimator ofFloat = ValueAnimator.ofFloat(w18Var.I, w18Var.H ? 1.0f : 0.0f);
-                    w18Var.K = ofFloat;
-                    ofFloat.addUpdateListener(new r18(w18Var, b2));
-                    w18Var.K.addListener(new v18(w18Var, b2));
-                    w18Var.K.setInterpolator(q53.h);
-                    w18Var.K.start();
-                    w18Var.d = rhaVar;
-                    jc9 jc9Var3 = w18Var.a;
-                    if (jc9Var3 != null) {
-                        jc9Var3.f0();
-                    }
-                    if (w18Var.H) {
-                        jx0.y.a();
-                        break;
-                    }
-                }
-                break;
+                Utilities.e.c(new sp7(messageMedia, tL_mediaAreaGeoPoint3, (byte) 19));
+                tL_mediaAreaGeoPoint = tL_mediaAreaGeoPoint3;
+            } else {
+                TL_stories.TL_inputMediaAreaVenue tL_inputMediaAreaVenue = new TL_stories.TL_inputMediaAreaVenue();
+                tL_inputMediaAreaVenue.query_id = tL_messageMediaVenue.query_id;
+                tL_inputMediaAreaVenue.result_id = tL_messageMediaVenue.result_id;
+                tL_mediaAreaGeoPoint = tL_inputMediaAreaVenue;
+            }
+            tL_mediaAreaGeoPoint2 = tL_mediaAreaGeoPoint;
         }
+        this.Nd.a(messageMedia, tL_mediaAreaGeoPoint2);
+    }
+
+    @Override // org.telegram.ui.ActionBar.e, tu5
+    public final Activity getParentActivity() {
+        return ol.X(this.Od.getContext());
+    }
+
+    @Override // bw1, org.telegram.ui.ActionBar.e
+    public final stb getResourceProvider() {
+        return this.Od.A1;
+    }
+
+    @Override // bw1, l02
+    public final TLRPC.User i() {
+        return ygc.h(this.currentAccount).f();
+    }
+
+    @Override // bw1, org.telegram.ui.ActionBar.e
+    public final boolean isLightStatusBar() {
+        return false;
     }
 }

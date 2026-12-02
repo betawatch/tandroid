@@ -1,59 +1,56 @@
 // default package
 
-import org.telegram.tgnet.ConnectionsManager;
-import org.telegram.tgnet.TLRPC;
-import org.telegram.tgnet.tl.TL_phone;
+import java.io.Serializable;
+import java.util.AbstractList;
+import java.util.Iterator;
+import java.util.List;
+import java.util.ListIterator;
+import java.util.RandomAccess;
 
-/* compiled from: r8-map-id-f62e236920763c998eb624a0ee24bec0d616b5d14d253ce5ce80e1d3a8d76c43 */
-/* loaded from: classes3.dex */
-public final /* synthetic */ class ec6 implements Runnable {
-    public final /* synthetic */ byte a;
-    public final /* synthetic */ l98 b;
+/* compiled from: r8-map-id-a1fbd2bd6d1f506293aad2a8b3024b9d8b92e90e827b38a0958e3a1a37fff2c9 */
+/* loaded from: classes.dex */
+public final class ec6 extends AbstractList implements RandomAccess, Serializable {
+    public final List a;
+    public final wu4 b;
 
-    public /* synthetic */ ec6(l98 l98Var, byte b) {
-        this.a = b;
-        this.b = l98Var;
+    public ec6(List list, wu4 wu4Var) {
+        list.getClass();
+        this.a = list;
+        this.b = wu4Var;
     }
 
-    @Override // java.lang.Runnable
-    public final void run() {
-        byte b = this.a;
-        l98 l98Var = this.b;
-        switch (b) {
-            case 0:
-                l98Var.a();
-                break;
-            case 1:
-                if (l98Var.P != null && !l98Var.V) {
-                    gl.r(l98Var.W);
-                    l98Var.V = true;
-                    TL_phone.getGroupCallStars getgroupcallstars = new TL_phone.getGroupCallStars();
-                    getgroupcallstars.call = l98Var.P;
-                    ConnectionsManager.getInstance(l98Var.O).sendRequestTyped(getgroupcallstars, new hc((byte) 0), new tf2(l98Var, getgroupcallstars, (byte) 27));
-                    break;
-                }
-                break;
-            case 2:
-                gl.r(l98Var.e0);
-                h31 h31Var = l98Var.a0;
-                if (h31Var != null) {
-                    h31Var.b();
-                    l98Var.a0 = null;
-                }
-                long j = l98Var.S;
-                if (j <= 0) {
-                    l98Var.i();
-                    break;
-                } else {
-                    l98Var.S = 0L;
-                    l98Var.T = true;
-                    l98Var.n(new TLRPC.TL_textWithEntities(), j);
-                    break;
-                }
-            default:
-                l98Var.e.O(true);
-                l98Var.n.O(true);
-                break;
-        }
+    @Override // java.util.AbstractList, java.util.List
+    public final Object get(int i) {
+        return this.b.apply(this.a.get(i));
+    }
+
+    @Override // java.util.AbstractCollection, java.util.Collection, java.util.List
+    public final boolean isEmpty() {
+        return this.a.isEmpty();
+    }
+
+    @Override // java.util.AbstractList, java.util.AbstractCollection, java.util.Collection, java.lang.Iterable, java.util.List
+    public final Iterator iterator() {
+        return listIterator();
+    }
+
+    @Override // java.util.AbstractList, java.util.List
+    public final ListIterator listIterator(int i) {
+        return new dc6(this, this.a.listIterator(i), (byte) 0);
+    }
+
+    @Override // java.util.AbstractList, java.util.List
+    public final Object remove(int i) {
+        return this.b.apply(this.a.remove(i));
+    }
+
+    @Override // java.util.AbstractList
+    public final void removeRange(int i, int i2) {
+        this.a.subList(i, i2).clear();
+    }
+
+    @Override // java.util.AbstractCollection, java.util.Collection, java.util.List
+    public final int size() {
+        return this.a.size();
     }
 }

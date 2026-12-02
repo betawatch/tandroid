@@ -1,45 +1,11 @@
 // default package
 
-import android.text.TextPaint;
-import android.text.style.CharacterStyle;
+import android.content.res.Configuration;
 
-/* compiled from: r8-map-id-f62e236920763c998eb624a0ee24bec0d616b5d14d253ce5ce80e1d3a8d76c43 */
-/* loaded from: classes2.dex */
-public final class t67 extends CharacterStyle {
-    public final /* synthetic */ byte a;
-
-    public t67(u67 u67Var) {
-        this.a = (byte) 0;
-    }
-
-    @Override // android.text.style.CharacterStyle
-    public final void updateDrawState(TextPaint textPaint) {
-        switch (this.a) {
-            case 0:
-                textPaint.setTypeface(gl.o());
-                int alpha = textPaint.getAlpha();
-                textPaint.setColor(etb.w0(null, etb.n6, false));
-                textPaint.setAlpha(alpha);
-                break;
-            case 1:
-                textPaint.setTextSize(textPaint.getTextSize() * 0.8f);
-                textPaint.setColor(etb.T2.getColor());
-                break;
-            case 2:
-                textPaint.setColor(etb.o2.linkColor);
-                break;
-            case 3:
-                break;
-            default:
-                textPaint.setAlpha(128);
-                break;
-        }
-    }
-
-    public /* synthetic */ t67(byte b) {
-        this.a = b;
-    }
-
-    private final void a(TextPaint textPaint) {
+/* compiled from: r8-map-id-a1fbd2bd6d1f506293aad2a8b3024b9d8b92e90e827b38a0958e3a1a37fff2c9 */
+/* loaded from: classes.dex */
+public abstract class t67 {
+    public static int a(Configuration configuration) {
+        return configuration.getLayoutDirection();
     }
 }

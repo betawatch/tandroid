@@ -1,48 +1,19 @@
 // default package
 
-import android.app.Activity;
-import android.graphics.Canvas;
-import android.view.MotionEvent;
+import java.util.ArrayList;
 
-/* compiled from: r8-map-id-f62e236920763c998eb624a0ee24bec0d616b5d14d253ce5ce80e1d3a8d76c43 */
+/* compiled from: r8-map-id-a1fbd2bd6d1f506293aad2a8b3024b9d8b92e90e827b38a0958e3a1a37fff2c9 */
 /* loaded from: classes2.dex */
-public final class j49 extends v39 {
-    public final /* synthetic */ l49 N;
+public final class j49 {
+    public final byte a;
+    public final String b;
+    public final ArrayList c;
+    public int d;
 
-    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
-    public j49(l49 l49Var, Activity activity, int i, i49 i49Var) {
-        super(activity, i, i49Var);
-        this.N = l49Var;
-    }
-
-    @Override // android.view.ViewGroup, android.view.View
-    public final void dispatchDraw(Canvas canvas) {
-        float height = getHeight();
-        l49 l49Var = this.N;
-        float min = Math.min(height, l49Var.w - (getTranslationY() + getTop()));
-        vz3 vz3Var = l49Var.y;
-        if (vz3Var != null) {
-            vz3Var.H = min;
-        }
-        l49Var.L = min;
-        if (vz3Var != null) {
-            vz3Var.V = l49Var.s - vz3Var.getLeft();
-        }
-        super.dispatchDraw(canvas);
-    }
-
-    @Override // android.view.ViewGroup, android.view.View
-    public final boolean dispatchTouchEvent(MotionEvent motionEvent) {
-        l49 l49Var = this.N;
-        z49 z49Var = l49Var.d;
-        if (z49Var == null || (z49Var.m1 <= 0.5f && z49Var.l1 <= 0.5f)) {
-            return super.dispatchTouchEvent(motionEvent);
-        }
-        if (motionEvent.getActionMasked() == 1) {
-            z49 z49Var2 = l49Var.d;
-            z49Var2.m1 = 0.0f;
-            z49Var2.invalidate();
-        }
-        return true;
+    /* JADX WARN: Multi-variable type inference failed */
+    public j49(int i, String str, ArrayList arrayList) {
+        this.a = i;
+        this.b = str;
+        this.c = arrayList;
     }
 }

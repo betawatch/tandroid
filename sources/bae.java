@@ -1,7 +1,40 @@
 // default package
 
-/* compiled from: r8-map-id-f62e236920763c998eb624a0ee24bec0d616b5d14d253ce5ce80e1d3a8d76c43 */
+import android.os.Parcel;
+import android.os.Parcelable;
+
+/* compiled from: r8-map-id-a1fbd2bd6d1f506293aad2a8b3024b9d8b92e90e827b38a0958e3a1a37fff2c9 */
 /* loaded from: classes.dex */
-public interface bae {
-    Object zza();
+public final class bae extends c4 {
+    public static final Parcelable.Creator<bae> CREATOR = new a1e((byte) 17);
+    public int a;
+    public int b;
+    public int c;
+    public boolean d;
+    public boolean e;
+    public float f;
+
+    @Override // android.os.Parcelable
+    public final void writeToParcel(Parcel parcel, int i) {
+        int r = w4f.r(parcel, 20293);
+        int i2 = this.a;
+        w4f.q(parcel, 2, 4);
+        parcel.writeInt(i2);
+        int i3 = this.b;
+        w4f.q(parcel, 3, 4);
+        parcel.writeInt(i3);
+        int i4 = this.c;
+        w4f.q(parcel, 4, 4);
+        parcel.writeInt(i4);
+        boolean z = this.d;
+        w4f.q(parcel, 5, 4);
+        parcel.writeInt(z ? 1 : 0);
+        boolean z2 = this.e;
+        w4f.q(parcel, 6, 4);
+        parcel.writeInt(z2 ? 1 : 0);
+        float f = this.f;
+        w4f.q(parcel, 7, 4);
+        parcel.writeFloat(f);
+        w4f.s(parcel, r);
+    }
 }

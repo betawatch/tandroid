@@ -4,22 +4,22 @@ import android.content.Context;
 import android.net.Uri;
 import android.util.LongSparseArray;
 
-/* compiled from: r8-map-id-f62e236920763c998eb624a0ee24bec0d616b5d14d253ce5ce80e1d3a8d76c43 */
+/* compiled from: r8-map-id-a1fbd2bd6d1f506293aad2a8b3024b9d8b92e90e827b38a0958e3a1a37fff2c9 */
 /* loaded from: classes.dex */
-public final class ExtendedDefaultDataSourceFactory implements l83 {
-    private final l83 baseDataSourceFactory;
+public final class ExtendedDefaultDataSourceFactory implements e93 {
+    private final e93 baseDataSourceFactory;
     private final Context context;
-    private final a8c listener;
+    private final t8c listener;
     private final LongSparseArray<Uri> mtprotoUris;
 
-    public ExtendedDefaultDataSourceFactory(Context context, a8c a8cVar, l83 l83Var) {
+    public ExtendedDefaultDataSourceFactory(Context context, t8c t8cVar, e93 e93Var) {
         this.mtprotoUris = new LongSparseArray<>();
         this.context = context.getApplicationContext();
-        this.listener = a8cVar;
-        this.baseDataSourceFactory = l83Var;
+        this.listener = t8cVar;
+        this.baseDataSourceFactory = e93Var;
     }
 
-    @Override // l83
+    @Override // e93
     public ExtendedDefaultDataSource createDataSource() {
         return new ExtendedDefaultDataSource(this.context, this.listener, this.baseDataSourceFactory.createDataSource(), this.mtprotoUris);
     }
@@ -32,15 +32,15 @@ public final class ExtendedDefaultDataSourceFactory implements l83 {
     /*
         Code decompiled incorrectly, please refer to instructions dump.
     */
-    public ExtendedDefaultDataSourceFactory(Context context, String str, a8c a8cVar) {
-        this(context, a8cVar, r0);
-        wj4 wj4Var = new wj4((byte) 5);
-        wj4Var.d = str;
-        wj4Var.c = a8cVar;
-        wj4Var.a = true;
+    public ExtendedDefaultDataSourceFactory(Context context, String str, t8c t8cVar) {
+        this(context, t8cVar, r0);
+        qk4 qk4Var = new qk4((byte) 5);
+        qk4Var.d = str;
+        qk4Var.c = t8cVar;
+        qk4Var.a = true;
     }
 
     public ExtendedDefaultDataSourceFactory(Context context, String str) {
-        this(context, str, (a8c) null);
+        this(context, str, (t8c) null);
     }
 }

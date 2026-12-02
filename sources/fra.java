@@ -1,24 +1,48 @@
 // default package
 
-/* compiled from: r8-map-id-f62e236920763c998eb624a0ee24bec0d616b5d14d253ce5ce80e1d3a8d76c43 */
-/* loaded from: classes.dex */
-public final class fra extends dzb {
-    public final short c;
-    public final short d;
+/* compiled from: r8-map-id-a1fbd2bd6d1f506293aad2a8b3024b9d8b92e90e827b38a0958e3a1a37fff2c9 */
+/* loaded from: classes2.dex */
+public final /* synthetic */ class fra implements va6, m7 {
+    public final /* synthetic */ hra a;
 
-    public fra(dzb dzbVar, int i, int i2) {
-        super(dzbVar);
-        this.c = (short) i;
-        this.d = (short) i2;
+    public /* synthetic */ fra(hra hraVar) {
+        this.a = hraVar;
     }
 
-    @Override // dzb
-    public final void a(bk0 bk0Var, byte[] bArr) {
-        bk0Var.b(this.c, this.d);
+    @Override // va6
+    public final void K() {
+        hra hraVar = this.a;
+        hraVar.d();
+        hraVar.a.invalidate();
     }
 
-    public final String toString() {
-        short s = this.d;
-        return "<" + Integer.toBinaryString((this.c & ((1 << s) - 1)) | (1 << s) | (1 << s)).substring(1) + '>';
+    @Override // m7
+    public final void k(int i) {
+        d6 d6Var = this.a.a.k0;
+        if (d6Var != null) {
+            d6Var.b(i);
+        }
+    }
+
+    @Override // va6
+    public final boolean q() {
+        return false;
+    }
+
+    @Override // va6
+    public final boolean r(float f) {
+        return false;
+    }
+
+    @Override // va6
+    public final void d() {
+    }
+
+    @Override // va6
+    public final void l(boolean z) {
+    }
+
+    @Override // va6
+    public final void u() {
     }
 }

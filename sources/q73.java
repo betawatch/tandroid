@@ -1,14 +1,15 @@
 // default package
 
-/* compiled from: r8-map-id-f62e236920763c998eb624a0ee24bec0d616b5d14d253ce5ce80e1d3a8d76c43 */
-/* loaded from: classes.dex */
-public final class q73 extends h5b {
-    public final Object b;
-    public final int c;
+import java.util.HashSet;
 
-    public q73(int i, int i2, Object obj) {
-        super(i2);
-        this.b = obj;
-        this.c = i;
+/* compiled from: r8-map-id-a1fbd2bd6d1f506293aad2a8b3024b9d8b92e90e827b38a0958e3a1a37fff2c9 */
+/* loaded from: classes.dex */
+public final class q73 {
+    public final vr2 a;
+    public final HashSet b = new HashSet();
+    public final HashSet c = new HashSet();
+
+    public q73(vr2 vr2Var) {
+        this.a = vr2Var;
     }
 }

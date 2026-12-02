@@ -1,58 +1,297 @@
 // default package
 
-import org.telegram.messenger.voip.OpusDred;
-import org.telegram.messenger.voip.VoIPGroupNotification;
-import org.telegram.messenger.voip.VoIPPreNotificationService;
 import org.telegram.tgnet.RequestDelegate;
 import org.telegram.tgnet.TLObject;
 import org.telegram.tgnet.TLRPC;
-import org.telegram.ui.LaunchActivity;
 
-/* compiled from: r8-map-id-f62e236920763c998eb624a0ee24bec0d616b5d14d253ce5ce80e1d3a8d76c43 */
-/* loaded from: classes2.dex */
+/* compiled from: r8-map-id-a1fbd2bd6d1f506293aad2a8b3024b9d8b92e90e827b38a0958e3a1a37fff2c9 */
+/* loaded from: classes3.dex */
 public final /* synthetic */ class qw0 implements RequestDelegate {
     public final /* synthetic */ byte a;
-    public final /* synthetic */ int b;
+    public final /* synthetic */ ux0 b;
 
-    public /* synthetic */ qw0(int i, byte b) {
+    public /* synthetic */ qw0(ux0 ux0Var, byte b) {
         this.a = b;
-        this.b = i;
+        this.b = ux0Var;
     }
 
     @Override // org.telegram.tgnet.RequestDelegate
-    public final void run(TLObject tLObject, TLRPC.TL_error tL_error) {
+    public final void run(final TLObject tLObject, final TLRPC.TL_error tL_error) {
         byte b = this.a;
-        byte b2 = 0;
-        int i = this.b;
+        final ux0 ux0Var = this.b;
         switch (b) {
             case 0:
-                gl.d3(new rw0(i, b2));
+                final byte b2 = 3;
+                ol.d3(new Runnable() { // from class: ax0
+                    @Override // java.lang.Runnable
+                    public final void run() {
+                        x5d x5dVar;
+                        x5d x5dVar2;
+                        x5d x5dVar3;
+                        x5d x5dVar4;
+                        x5d x5dVar5;
+                        byte b3 = b2;
+                        TLObject tLObject2 = tLObject;
+                        TLRPC.TL_error tL_error2 = tL_error;
+                        ux0 ux0Var2 = ux0Var;
+                        switch (b3) {
+                            case 0:
+                                if (tL_error2 == null && (x5dVar = ux0Var2.x0) != null) {
+                                    x5dVar.a(tLObject2);
+                                    ux0Var2.s();
+                                    break;
+                                }
+                                break;
+                            case 1:
+                                if (tL_error2 == null && (x5dVar2 = ux0Var2.x0) != null) {
+                                    x5dVar2.a(tLObject2);
+                                    ux0Var2.s();
+                                    break;
+                                }
+                                break;
+                            case 2:
+                                if (tL_error2 == null && (x5dVar3 = ux0Var2.x0) != null) {
+                                    x5dVar3.a(tLObject2);
+                                    ux0Var2.s();
+                                    break;
+                                }
+                                break;
+                            case 3:
+                                if (tL_error2 == null && (x5dVar4 = ux0Var2.x0) != null) {
+                                    x5dVar4.a(tLObject2);
+                                    ux0Var2.s();
+                                    break;
+                                }
+                                break;
+                            default:
+                                if (tL_error2 == null && (x5dVar5 = ux0Var2.x0) != null) {
+                                    x5dVar5.a(tLObject2);
+                                    ux0Var2.s();
+                                    break;
+                                }
+                                break;
+                        }
+                    }
+                });
                 break;
             case 1:
-                String str = LaunchActivity.C1;
-                gl.d3(new d46(tLObject, i, (byte) 1));
+                ol.d3(new w30(ux0Var, tL_error, (byte) 21));
                 break;
             case 2:
-                String str2 = LaunchActivity.C1;
-                gl.d3(new d46(tLObject, i, b2));
+                final byte b3 = 1;
+                ol.d3(new Runnable() { // from class: ax0
+                    @Override // java.lang.Runnable
+                    public final void run() {
+                        x5d x5dVar;
+                        x5d x5dVar2;
+                        x5d x5dVar3;
+                        x5d x5dVar4;
+                        x5d x5dVar5;
+                        byte b32 = b3;
+                        TLObject tLObject2 = tLObject;
+                        TLRPC.TL_error tL_error2 = tL_error;
+                        ux0 ux0Var2 = ux0Var;
+                        switch (b32) {
+                            case 0:
+                                if (tL_error2 == null && (x5dVar = ux0Var2.x0) != null) {
+                                    x5dVar.a(tLObject2);
+                                    ux0Var2.s();
+                                    break;
+                                }
+                                break;
+                            case 1:
+                                if (tL_error2 == null && (x5dVar2 = ux0Var2.x0) != null) {
+                                    x5dVar2.a(tLObject2);
+                                    ux0Var2.s();
+                                    break;
+                                }
+                                break;
+                            case 2:
+                                if (tL_error2 == null && (x5dVar3 = ux0Var2.x0) != null) {
+                                    x5dVar3.a(tLObject2);
+                                    ux0Var2.s();
+                                    break;
+                                }
+                                break;
+                            case 3:
+                                if (tL_error2 == null && (x5dVar4 = ux0Var2.x0) != null) {
+                                    x5dVar4.a(tLObject2);
+                                    ux0Var2.s();
+                                    break;
+                                }
+                                break;
+                            default:
+                                if (tL_error2 == null && (x5dVar5 = ux0Var2.x0) != null) {
+                                    x5dVar5.a(tLObject2);
+                                    ux0Var2.s();
+                                    break;
+                                }
+                                break;
+                        }
+                    }
+                });
                 break;
             case 3:
-                OpusDred.lambda$download$8(i, tLObject, tL_error);
+                final byte b4 = 4;
+                ol.d3(new Runnable() { // from class: ax0
+                    @Override // java.lang.Runnable
+                    public final void run() {
+                        x5d x5dVar;
+                        x5d x5dVar2;
+                        x5d x5dVar3;
+                        x5d x5dVar4;
+                        x5d x5dVar5;
+                        byte b32 = b4;
+                        TLObject tLObject2 = tLObject;
+                        TLRPC.TL_error tL_error2 = tL_error;
+                        ux0 ux0Var2 = ux0Var;
+                        switch (b32) {
+                            case 0:
+                                if (tL_error2 == null && (x5dVar = ux0Var2.x0) != null) {
+                                    x5dVar.a(tLObject2);
+                                    ux0Var2.s();
+                                    break;
+                                }
+                                break;
+                            case 1:
+                                if (tL_error2 == null && (x5dVar2 = ux0Var2.x0) != null) {
+                                    x5dVar2.a(tLObject2);
+                                    ux0Var2.s();
+                                    break;
+                                }
+                                break;
+                            case 2:
+                                if (tL_error2 == null && (x5dVar3 = ux0Var2.x0) != null) {
+                                    x5dVar3.a(tLObject2);
+                                    ux0Var2.s();
+                                    break;
+                                }
+                                break;
+                            case 3:
+                                if (tL_error2 == null && (x5dVar4 = ux0Var2.x0) != null) {
+                                    x5dVar4.a(tLObject2);
+                                    ux0Var2.s();
+                                    break;
+                                }
+                                break;
+                            default:
+                                if (tL_error2 == null && (x5dVar5 = ux0Var2.x0) != null) {
+                                    x5dVar5.a(tLObject2);
+                                    ux0Var2.s();
+                                    break;
+                                }
+                                break;
+                        }
+                    }
+                });
                 break;
             case 4:
-                gl.d3(new d46(i, tLObject));
-                break;
-            case 5:
-                VoIPGroupNotification.lambda$decline$3(i, tLObject, tL_error);
-                break;
-            case 6:
-                if (tLObject instanceof TLRPC.TL_updates) {
-                    fg7.s1(i).Y3((TLRPC.TL_updates) tLObject, false);
-                    break;
-                }
+                final byte b5 = 0;
+                ol.d3(new Runnable() { // from class: ax0
+                    @Override // java.lang.Runnable
+                    public final void run() {
+                        x5d x5dVar;
+                        x5d x5dVar2;
+                        x5d x5dVar3;
+                        x5d x5dVar4;
+                        x5d x5dVar5;
+                        byte b32 = b5;
+                        TLObject tLObject2 = tLObject;
+                        TLRPC.TL_error tL_error2 = tL_error;
+                        ux0 ux0Var2 = ux0Var;
+                        switch (b32) {
+                            case 0:
+                                if (tL_error2 == null && (x5dVar = ux0Var2.x0) != null) {
+                                    x5dVar.a(tLObject2);
+                                    ux0Var2.s();
+                                    break;
+                                }
+                                break;
+                            case 1:
+                                if (tL_error2 == null && (x5dVar2 = ux0Var2.x0) != null) {
+                                    x5dVar2.a(tLObject2);
+                                    ux0Var2.s();
+                                    break;
+                                }
+                                break;
+                            case 2:
+                                if (tL_error2 == null && (x5dVar3 = ux0Var2.x0) != null) {
+                                    x5dVar3.a(tLObject2);
+                                    ux0Var2.s();
+                                    break;
+                                }
+                                break;
+                            case 3:
+                                if (tL_error2 == null && (x5dVar4 = ux0Var2.x0) != null) {
+                                    x5dVar4.a(tLObject2);
+                                    ux0Var2.s();
+                                    break;
+                                }
+                                break;
+                            default:
+                                if (tL_error2 == null && (x5dVar5 = ux0Var2.x0) != null) {
+                                    x5dVar5.a(tLObject2);
+                                    ux0Var2.s();
+                                    break;
+                                }
+                                break;
+                        }
+                    }
+                });
                 break;
             default:
-                VoIPPreNotificationService.lambda$decline$4(i, tLObject, tL_error);
+                final byte b6 = 2;
+                ol.d3(new Runnable() { // from class: ax0
+                    @Override // java.lang.Runnable
+                    public final void run() {
+                        x5d x5dVar;
+                        x5d x5dVar2;
+                        x5d x5dVar3;
+                        x5d x5dVar4;
+                        x5d x5dVar5;
+                        byte b32 = b6;
+                        TLObject tLObject2 = tLObject;
+                        TLRPC.TL_error tL_error2 = tL_error;
+                        ux0 ux0Var2 = ux0Var;
+                        switch (b32) {
+                            case 0:
+                                if (tL_error2 == null && (x5dVar = ux0Var2.x0) != null) {
+                                    x5dVar.a(tLObject2);
+                                    ux0Var2.s();
+                                    break;
+                                }
+                                break;
+                            case 1:
+                                if (tL_error2 == null && (x5dVar2 = ux0Var2.x0) != null) {
+                                    x5dVar2.a(tLObject2);
+                                    ux0Var2.s();
+                                    break;
+                                }
+                                break;
+                            case 2:
+                                if (tL_error2 == null && (x5dVar3 = ux0Var2.x0) != null) {
+                                    x5dVar3.a(tLObject2);
+                                    ux0Var2.s();
+                                    break;
+                                }
+                                break;
+                            case 3:
+                                if (tL_error2 == null && (x5dVar4 = ux0Var2.x0) != null) {
+                                    x5dVar4.a(tLObject2);
+                                    ux0Var2.s();
+                                    break;
+                                }
+                                break;
+                            default:
+                                if (tL_error2 == null && (x5dVar5 = ux0Var2.x0) != null) {
+                                    x5dVar5.a(tLObject2);
+                                    ux0Var2.s();
+                                    break;
+                                }
+                                break;
+                        }
+                    }
+                });
                 break;
         }
     }

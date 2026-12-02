@@ -1,9 +1,25 @@
 // default package
 
-import android.location.Location;
+import android.view.TextureView;
 
-/* compiled from: r8-map-id-f62e236920763c998eb624a0ee24bec0d616b5d14d253ce5ce80e1d3a8d76c43 */
-/* loaded from: classes.dex */
-public interface pm5 {
-    void onLocationChanged(Location location);
+/* compiled from: r8-map-id-a1fbd2bd6d1f506293aad2a8b3024b9d8b92e90e827b38a0958e3a1a37fff2c9 */
+/* loaded from: classes3.dex */
+public abstract class pm5 extends TextureView {
+    @Override // android.view.View
+    public void invalidate() {
+        if (nm5.c) {
+            nm5.b.add(this);
+        } else {
+            super.invalidate();
+        }
+    }
+
+    @Override // android.view.View
+    public final void invalidate(int i, int i2, int i3, int i4) {
+        if (nm5.c) {
+            nm5.b.add(this);
+        } else {
+            super.invalidate(i, i2, i3, i4);
+        }
+    }
 }

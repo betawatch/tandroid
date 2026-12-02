@@ -1,19 +1,22 @@
 // default package
 
-/* compiled from: r8-map-id-f62e236920763c998eb624a0ee24bec0d616b5d14d253ce5ce80e1d3a8d76c43 */
+/* compiled from: r8-map-id-a1fbd2bd6d1f506293aad2a8b3024b9d8b92e90e827b38a0958e3a1a37fff2c9 */
 /* loaded from: classes.dex */
-public final class m2e implements hv7 {
-    public static final m2e a = new m2e();
-
-    static {
-        psb.z(psb.o(shd.class, psb.s(psb.o(shd.class, new pgd(1)), 2)));
-    }
-
-    @Override // t44
-    public final /* synthetic */ void a(Object obj, Object obj2) {
-        if (obj != null) {
-            throw new ClassCastException();
+public abstract class m2e {
+    public static final Object a(jz2 jz2Var, Object obj, Object obj2, av4 av4Var, wy2 wy2Var) {
+        Object c = xod.c(jz2Var, obj2);
+        try {
+            zva zvaVar = new zva(wy2Var, jz2Var);
+            rdc.a(2, av4Var);
+            Object invoke = av4Var.invoke(obj, zvaVar);
+            xod.a(jz2Var, c);
+            if (invoke == sz2.a) {
+                wy2Var.getClass();
+            }
+            return invoke;
+        } catch (Throwable th) {
+            xod.a(jz2Var, c);
+            throw th;
         }
-        throw null;
     }
 }

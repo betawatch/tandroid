@@ -1,51 +1,89 @@
 // default package
 
-import j$.util.Objects;
+import java.util.List;
+import java.util.concurrent.AbstractExecutorService;
+import java.util.concurrent.Callable;
+import java.util.concurrent.ExecutorService;
+import java.util.concurrent.Executors;
+import java.util.concurrent.Future;
+import java.util.concurrent.RunnableFuture;
+import java.util.concurrent.TimeUnit;
 
-/* compiled from: r8-map-id-f62e236920763c998eb624a0ee24bec0d616b5d14d253ce5ce80e1d3a8d76c43 */
+/* compiled from: r8-map-id-a1fbd2bd6d1f506293aad2a8b3024b9d8b92e90e827b38a0958e3a1a37fff2c9 */
 /* loaded from: classes.dex */
-public final class fl7 implements ej7 {
-    public final float a;
-    public final el7 b;
-    public final el7 c;
+public class fl7 extends AbstractExecutorService implements AutoCloseable, ExecutorService {
+    public final ExecutorService a;
 
-    public fl7(float f, el7 el7Var, el7 el7Var2) {
-        this.a = f;
-        this.b = el7Var;
-        this.c = el7Var2;
+    public fl7(ExecutorService executorService) {
+        executorService.getClass();
+        this.a = executorService;
     }
 
-    @Override // ej7
-    public final jq4 a() {
-        return null;
+    public final vb6 a(Callable callable) {
+        return (vb6) super.submit(callable);
     }
 
-    @Override // ej7
-    public final byte[] c() {
-        return null;
+    @Override // java.util.concurrent.ExecutorService
+    public final boolean awaitTermination(long j, TimeUnit timeUnit) {
+        return this.a.awaitTermination(j, timeUnit);
     }
 
-    public final boolean equals(Object obj) {
-        if (!(obj instanceof fl7)) {
-            return false;
-        }
-        fl7 fl7Var = (fl7) obj;
-        return Float.compare(this.a, fl7Var.a) == 0 && Objects.equals(this.b, fl7Var.b) && Objects.equals(this.c, fl7Var.c);
+    @Override // java.lang.AutoCloseable
+    public /* synthetic */ void close() {
+        a3.f(this);
     }
 
-    public final int hashCode() {
-        int floatToIntBits = Float.floatToIntBits(this.a) * 31;
-        el7 el7Var = this.b;
-        int hashCode = (floatToIntBits + (el7Var != null ? el7Var.hashCode() : 0)) * 31;
-        el7 el7Var2 = this.c;
-        return hashCode + (el7Var2 != null ? el7Var2.hashCode() : 0);
+    @Override // java.util.concurrent.Executor
+    public final void execute(Runnable runnable) {
+        this.a.execute(runnable);
+    }
+
+    @Override // java.util.concurrent.ExecutorService
+    public final boolean isShutdown() {
+        return this.a.isShutdown();
+    }
+
+    @Override // java.util.concurrent.ExecutorService
+    public final boolean isTerminated() {
+        return this.a.isTerminated();
+    }
+
+    @Override // java.util.concurrent.AbstractExecutorService
+    public final RunnableFuture newTaskFor(Runnable runnable, Object obj) {
+        return new gcc(Executors.callable(runnable, obj));
+    }
+
+    @Override // java.util.concurrent.ExecutorService
+    public final void shutdown() {
+        this.a.shutdown();
+    }
+
+    @Override // java.util.concurrent.ExecutorService
+    public final List shutdownNow() {
+        return this.a.shutdownNow();
+    }
+
+    @Override // java.util.concurrent.AbstractExecutorService, java.util.concurrent.ExecutorService
+    public final Future submit(Runnable runnable) {
+        return (vb6) super.submit(runnable);
     }
 
     public final String toString() {
-        return "ReplayGain Xing/Info: peak=" + this.a + ", field 1=" + this.b + ", field 2=" + this.c;
+        return super.toString() + "[" + this.a + "]";
     }
 
-    @Override // ej7
-    public final void b(ow6 ow6Var) {
+    @Override // java.util.concurrent.AbstractExecutorService, java.util.concurrent.ExecutorService
+    public final Future submit(Runnable runnable, Object obj) {
+        return (vb6) super.submit(runnable, obj);
+    }
+
+    @Override // java.util.concurrent.AbstractExecutorService, java.util.concurrent.ExecutorService
+    public final Future submit(Callable callable) {
+        return (vb6) super.submit(callable);
+    }
+
+    @Override // java.util.concurrent.AbstractExecutorService
+    public final RunnableFuture newTaskFor(Callable callable) {
+        return new gcc(callable);
     }
 }

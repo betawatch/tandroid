@@ -1,335 +1,69 @@
 // default package
 
-import android.graphics.Canvas;
-import android.graphics.LinearGradient;
-import android.graphics.Matrix;
-import android.graphics.Paint;
-import android.graphics.PorterDuff;
-import android.graphics.PorterDuffXfermode;
-import android.graphics.RectF;
-import android.graphics.Shader;
 import android.view.View;
-import android.view.animation.AnimationUtils;
-import j$.util.function.Consumer$-CC;
-import java.util.function.Consumer;
-import org.telegram.messenger.Utilities;
+import android.view.ViewGroup;
+import android.widget.FrameLayout;
+import android.widget.TextView;
+import org.telegram.tgnet.TLRPC;
 
-/* compiled from: r8-map-id-f62e236920763c998eb624a0ee24bec0d616b5d14d253ce5ce80e1d3a8d76c43 */
+/* compiled from: r8-map-id-a1fbd2bd6d1f506293aad2a8b3024b9d8b92e90e827b38a0958e3a1a37fff2c9 */
 /* loaded from: classes2.dex */
-public final /* synthetic */ class f49 implements Consumer {
-    public final /* synthetic */ l49 a;
-    public final /* synthetic */ q39 b;
-    public final /* synthetic */ u39 c;
+public final class f49 extends sc9 {
+    public final /* synthetic */ a59 c;
 
-    public /* synthetic */ f49(l49 l49Var, q39 q39Var, u39 u39Var) {
-        this.a = l49Var;
-        this.b = q39Var;
-        this.c = u39Var;
+    public f49(a59 a59Var) {
+        this.c = a59Var;
     }
 
-    @Override // java.util.function.Consumer
-    /* renamed from: accept */
-    public final void x(Object obj) {
-        int[] iArr;
-        float f;
-        float max;
-        RectF rectF;
-        float f2;
-        float f3;
-        float f4;
-        Paint paint;
-        int[] iArr2;
-        Paint paint2;
-        Canvas canvas;
-        float f5;
-        Canvas canvas2;
-        float f6;
-        float f7;
-        float f8;
-        q39 q39Var;
-        Canvas canvas3 = (Canvas) obj;
-        l49 l49Var = this.a;
-        float[] fArr = l49Var.T;
-        int[] iArr3 = l49Var.V;
-        int[] iArr4 = l49Var.U;
-        RectF rectF2 = l49Var.S;
-        RectF rectF3 = l49Var.i0;
-        Paint paint3 = l49Var.P;
-        Paint paint4 = l49Var.K;
-        int[] iArr5 = l49Var.N;
-        Paint paint5 = l49Var.h0;
-        int[] iArr6 = l49Var.M;
-        Paint paint6 = l49Var.R;
-        Matrix matrix = l49Var.Q;
-        q39 q39Var2 = this.b;
-        if (q39Var2.isVerticalScrollBarEnabled()) {
-            q39Var2.setVerticalScrollBarEnabled(false);
-        }
-        if (l49Var.f0) {
-            iArr = iArr3;
-        } else {
-            iArr = iArr3;
-            j49 j49Var = l49Var.h;
-            if (j49Var != null) {
-                l49Var.f0 = true;
-                l49.a0(j49Var);
-            }
-        }
-        if (l49Var.h == null || Float.isNaN(l49Var.L)) {
+    @Override // sc9
+    public final int b() {
+        return this.c.s;
+    }
+
+    @Override // sc9
+    public final int d(int i) {
+        a59 a59Var = this.c;
+        j49 j49Var = (j49) a59Var.n.get(a59Var.f(i));
+        return (j49Var.b == null || i != j49Var.d) ? 1 : 0;
+    }
+
+    @Override // sc9
+    public final void t(pd9 pd9Var, int i) {
+        a59 a59Var = this.c;
+        j49 j49Var = (j49) a59Var.n.get(a59Var.f(i));
+        int i2 = pd9Var.f;
+        View view = pd9Var.a;
+        if (i2 != 0) {
+            ((g49) view).set((TLRPC.Document) j49Var.c.get((i - j49Var.d) - (j49Var.b == null ? 0 : 1)));
             return;
         }
-        z49 z49Var = l49Var.d;
-        float l = z49Var != null ? z49Var.h1 < 0.5f ? (-Utilities.l((AnimationUtils.currentAnimationTimeMillis() - z49Var.e6) / 150.0f)) - 1.0E-4f : !z49Var.f6 ? 0.0f : Utilities.l((AnimationUtils.currentAnimationTimeMillis() - z49Var.d6) / 470.0f) : 1.0f;
-        z49 z49Var2 = l49Var.d;
-        boolean z = z49Var2 != null && z49Var2.h1 > 0.5f;
-        float l2 = z49Var2 != null ? Utilities.l(z49Var2.g1) : 1.0f;
-        float f9 = 1.0f - l2;
-        boolean z2 = z;
-        float v = pp1.v(f9, f9, f9, 1.0f);
-        float V0 = z2 ? l49Var.d.V0() : -1.0f;
-        if (V0 >= 0.0f) {
-            float f10 = 1.0f - V0;
-            max = ((1.0f - ((f10 * f10) * f10)) * 0.25f) + 0.75f;
-            f = V0;
-        } else if (l2 >= 0.999f) {
-            f = V0;
-            max = 1.0f;
-        } else {
-            f = V0;
-            max = Math.max(q39Var2.getScaleX(), (0.25f * v) + 0.75f);
-        }
-        if (z2) {
-            rectF = rectF2;
-            f2 = 1.0f;
-            f3 = Math.min(1.0f, l2 / 0.55f);
-        } else {
-            rectF = rectF2;
-            f2 = 1.0f;
-            f3 = 1.0f;
-        }
-        if (V0 < 0.0f || f >= f2) {
-            f4 = f2;
-        } else {
-            f4 = f2;
-            l49Var.d.invalidate();
-        }
-        if (max < f4) {
-            q39Var2.postInvalidateOnAnimation();
-        }
-        if (q39Var2.getScaleX() != max) {
-            View view = q39Var2;
-            float f11 = 0.0f;
-            while (true) {
-                paint = paint5;
-                if (view == null || view == l49Var.h || !(view.getParent() instanceof View)) {
-                    break;
-                }
-                f11 += view.getTop();
-                view = (View) view.getParent();
-                paint5 = paint;
-            }
-            float height = Float.isNaN(l49Var.L) ? q39Var2.getHeight() : Math.max(0.0f, Math.min(q39Var2.getHeight(), l49Var.L - f11));
-            q39Var2.setPivotX(q39Var2.getWidth() / 2.0f);
-            q39Var2.setPivotY(height);
-            q39Var2.setScaleX(max);
-            q39Var2.setScaleY(max);
-        } else {
-            paint = paint5;
-        }
-        if (q39Var2.getAlpha() != f3) {
-            q39Var2.setAlpha(f3);
-        }
-        q39Var2.getLocationOnScreen(iArr6);
-        l49Var.h.getLocationOnScreen(iArr5);
-        float f12 = iArr6[1] - iArr5[1];
-        float scaleY = q39Var2.getScaleY() > 0.01f ? q39Var2.getScaleY() : 1.0f;
-        float width = q39Var2.getWidth();
-        if (l49Var.W == null) {
-            LinearGradient j0 = l49.j0(false);
-            l49Var.W = j0;
-            paint4.setShader(j0);
-            iArr2 = iArr5;
-            PorterDuff.Mode mode = PorterDuff.Mode.DST_IN;
-            paint4.setXfermode(new PorterDuffXfermode(mode));
-            LinearGradient j02 = l49.j0(true);
-            l49Var.O = j02;
-            paint3.setShader(j02);
-            paint3.setXfermode(new PorterDuffXfermode(mode));
-            paint6.setXfermode(new PorterDuffXfermode(PorterDuff.Mode.DST_OUT));
-        } else {
-            iArr2 = iArr5;
-        }
-        u39 u39Var = this.c;
-        u39Var.getLocationOnScreen(iArr6);
-        float f13 = iArr6[1] - iArr2[1];
-        float f14 = (f13 - f12) / scaleY;
-        float M = ((gl.M(12.0f) + u39Var.getHeight()) / scaleY) + f14;
-        vz3 vz3Var = l49Var.y;
-        if (vz3Var != null) {
-            float height2 = (f13 + u39Var.getHeight()) - l49Var.d0;
-            paint2 = paint3;
-            if (vz3Var.L != height2) {
-                vz3Var.L = height2;
-                vz3Var.invalidate();
-            }
-        } else {
-            paint2 = paint3;
-        }
-        u39Var.getLocationOnScreen(l49Var.j0);
-        q39Var2.getLocationOnScreen(l49Var.k0);
-        float scaleX = (r0[0] - r4[0]) / q39Var2.getScaleX();
-        float f15 = scaleY;
-        rectF3.set((l49Var.b0 / scaleY) + scaleX, (l49Var.c0 / scaleY) + f14, ((u39Var.getWidth() - l49Var.b0) / scaleY) + scaleX, ((u39Var.getHeight() - l49Var.d0) / f15) + f14);
-        paint6.setAlpha(or7.d4);
-        canvas3.drawRoundRect(rectF3, rectF3.height() / 2.0f, rectF3.height() / 2.0f, paint6);
-        matrix.setScale(1.0f, M - f14);
-        matrix.postTranslate(0.0f, f14);
-        l49Var.O.setLocalMatrix(matrix);
-        Canvas canvas4 = canvas3;
-        canvas4.drawRect(0.0f, Math.min(f14, (-f12) / f15), width, M, paint2);
-        float M2 = gl.M(10.0f);
-        float f16 = ((l49Var.L - f12) - M2) / f15;
-        float f17 = M2 / f15;
-        matrix.setScale(1.0f, f17);
-        matrix.postTranslate(0.0f, f16);
-        l49Var.W.setLocalMatrix(matrix);
-        canvas4.drawRect(0.0f, f16, width, Math.max(f17 + f16, gl.M(200.0f) + q39Var2.getHeight()), paint4);
-        boolean z3 = l < 1.0f && !z2;
-        float f18 = z2 ? l2 : l;
-        z49 z49Var3 = l49Var.d;
-        float f19 = 90.0f;
-        if (z49Var3 != null) {
-            l49Var.e0 = l49Var.r - (z49Var3.H0() - gl.M(8.0f));
-            float translationY = u39Var.getTranslationY();
-            float f20 = l49Var.e0;
-            if (translationY != f20) {
-                u39Var.setTranslationY(f20);
-                u39Var.invalidate();
-            }
-            if (f18 >= 1.0f) {
-                f7 = 1.0f;
-                f8 = 1.0f;
-            } else if (f18 >= 0.0f) {
-                float max2 = Math.max(0.0f, Math.min(1.0f, f18));
-                float f21 = 1.0f - max2;
-                f7 = Math.min(1.0f, max2 / 0.35f);
-                f8 = ((1.0f - ((f21 * f21) * f21)) * 0.15f) + 0.85f;
-            } else {
-                float max3 = Math.max(0.0f, Math.min(1.0f, ((-f18) * 150.0f) / 90.0f));
-                f8 = pp1.v(max3, 0.15f, max3, 1.0f);
-                f7 = 1.0f - max3;
-            }
-            if (u39Var.getScaleX() != f8) {
-                u39Var.setPivotX(u39Var.getWidth() / 2.0f);
-                u39Var.setPivotY(u39Var.getHeight() / 2.0f);
-                u39Var.setScaleX(f8);
-                u39Var.setScaleY(f8);
-                u39Var.invalidate();
-            }
-            if (u39Var.getAlpha() != f7) {
-                u39Var.setAlpha(f7);
-            }
-            if ((f8 != 1.0f || f7 != 1.0f) && (q39Var = l49Var.a0) != null) {
-                q39Var.postInvalidateOnAnimation();
-            }
-        }
-        float max4 = Math.max(0.0f, -f12);
-        float f22 = l49Var.L - f12;
-        int i = 0;
-        float f23 = 0.0f;
-        while (true) {
-            float f24 = f19;
-            if (i >= q39Var2.getChildCount()) {
-                break;
-            }
-            View childAt = q39Var2.getChildAt(i);
-            if (childAt instanceof p39) {
-                p39 p39Var = (p39) childAt;
-                if (f23 == 0.0f) {
-                    f23 = childAt.getHeight();
-                }
-                if (!z3 || f23 <= 0.0f) {
-                    canvas2 = canvas4;
-                    f6 = 1.0f;
-                } else {
-                    float f25 = pp1.f(f22, max4, f23, 1.0f);
-                    float height3 = (childAt.getHeight() / 2.0f) + childAt.getTop();
-                    if (l >= 0.0f) {
-                        canvas2 = canvas4;
-                        f6 = (z49.S(Math.max(0.0f, Math.min(1.0f, ((l * 470.0f) - (Math.max(0.0f, ((f22 - height3) / f23) - 0.5f) * Math.min(45.0f, 250.0f / f25))) / 220.0f)), 1.2f) * 0.5f) + 0.5f;
-                    } else {
-                        canvas2 = canvas4;
-                        float max5 = Math.max(0.0f, Math.min(1.0f, (((-l) * 150.0f) - (Math.max(0.0f, ((height3 - max4) / f23) - 0.5f) * Math.min(25.0f, 60.0f / Math.max(1.0f, f25 - 1.0f)))) / f24));
-                        f6 = pp1.v(max5, 0.4f, max5, 1.0f);
-                    }
-                }
-                if (p39Var.r != f6) {
-                    p39Var.r = f6;
-                    p39Var.invalidate();
-                }
-            } else {
-                canvas2 = canvas4;
-            }
-            i++;
-            f19 = f24;
-            canvas4 = canvas2;
-        }
-        Canvas canvas5 = canvas4;
-        if (!z3 || f23 <= 0.0f) {
-            canvas = canvas5;
-            f5 = 1.0f;
-        } else {
-            float f26 = pp1.f(f22, max4, f23, 1.0f);
-            if (l49Var.g0 == null) {
-                l49Var.g0 = new LinearGradient(0.0f, 0.0f, 0.0f, 1.0f, 0, -16777216, Shader.TileMode.CLAMP);
-            }
-            if (l >= 0.0f) {
-                float max6 = f22 - (Math.max(-1.0f, ((l * 470.0f) - 38.5f) / Math.min(45.0f, 250.0f / f26)) * f23);
-                f5 = 1.0f;
-                matrix.setScale(1.0f, f23);
-                matrix.postTranslate(0.0f, max6 - (f23 / 2.0f));
-            } else {
-                f5 = 1.0f;
-                float max7 = (Math.max(-1.0f, (((-l) * 150.0f) - 76.5f) / Math.min(25.0f, 60.0f / Math.max(1.0f, f26 - 1.0f))) * f23) + max4;
-                matrix.setScale(1.0f, f23);
-                matrix.postTranslate(0.0f, max7 - (f23 / 2.0f));
-            }
-            l49Var.g0.setLocalMatrix(matrix);
-            Paint paint7 = paint;
-            paint7.setShader(l49Var.g0);
-            if (paint7.getXfermode() == null) {
-                paint7.setXfermode(new PorterDuffXfermode(PorterDuff.Mode.DST_IN));
-            }
-            canvas = canvas5;
-            canvas.drawRect(0.0f, 0.0f, width, q39Var2.getHeight(), paint7);
-            q39Var2.invalidate();
-        }
-        vz3 vz3Var2 = l49Var.y;
-        if (vz3Var2 != null) {
-            RectF rectF4 = vz3Var2.G;
-            if (vz3Var2.y <= 0.003f || rectF4.isEmpty()) {
-                return;
-            }
-            RectF rectF5 = rectF;
-            rectF5.set(rectF4);
-            fArr[0] = rectF4.height() / 2.0f;
-            fArr[1] = vz3Var2.E;
-            l49Var.y.getLocationOnScreen(iArr4);
-            int[] iArr7 = iArr;
-            q39Var2.getLocationOnScreen(iArr7);
-            float scaleX2 = q39Var2.getScaleX() > 0.01f ? q39Var2.getScaleX() : f5;
-            float scaleY2 = q39Var2.getScaleY() > 0.01f ? q39Var2.getScaleY() : f5;
-            float f27 = iArr4[0] - iArr7[0];
-            float f28 = iArr4[1] - iArr7[1];
-            rectF5.set((rectF5.left + f27) / scaleX2, (rectF5.top + f28) / scaleY2, (rectF5.right + f27) / scaleX2, (rectF5.bottom + f28) / scaleY2);
-            fArr[0] = fArr[0] / scaleY2;
-            paint6.setAlpha((int) (fArr[1] * 255.0f));
-            float f29 = fArr[0];
-            canvas.drawRoundRect(rectF5, f29, f29, paint6);
+        i49 i49Var = (i49) view;
+        String str = j49Var.b;
+        int i3 = (a59Var.x || j49Var.a != 2) ? 0 : 1;
+        TextView textView = i49Var.b;
+        TextView textView2 = i49Var.a;
+        textView2.setText(str != null ? str.replace('\n', ' ') : null);
+        textView2.setTextColor(i49Var.c.y);
+        textView.setVisibility(i3 != 0 ? 0 : 8);
+        FrameLayout.LayoutParams layoutParams = (FrameLayout.LayoutParams) textView2.getLayoutParams();
+        int M = ol.M(15.0f) + (i3 != 0 ? ol.M(6.0f) + ol.M(20.0f) + ol.M(12.0f) + ((int) Math.ceil(textView.getPaint().measureText(textView.getText().toString()))) : 0);
+        if (layoutParams.rightMargin != M) {
+            layoutParams.rightMargin = M;
+            textView2.setLayoutParams(layoutParams);
         }
     }
 
-    public final /* synthetic */ Consumer andThen(Consumer consumer) {
-        return Consumer$-CC.$default$andThen(this, consumer);
+    @Override // sc9
+    public final pd9 x(ViewGroup viewGroup, int i) {
+        View g49Var;
+        a59 a59Var = this.c;
+        if (i == 0) {
+            g49Var = new i49(a59Var, viewGroup.getContext());
+            g49Var.setLayoutParams(new bd9(-1, ol.M(44.0f)));
+        } else {
+            g49Var = new g49(viewGroup.getContext(), a59Var.a);
+            g49Var.setLayoutParams(new bd9(-1, -2));
+        }
+        return new e49(g49Var);
     }
 }

@@ -1,73 +1,63 @@
 // default package
 
-import android.animation.ValueAnimator;
-import java.net.URL;
+import android.os.Bundle;
+import com.google.android.gms.cast.CastDevice;
+import java.util.Arrays;
+import java.util.Set;
+import java.util.UUID;
 
-/* compiled from: r8-map-id-f62e236920763c998eb624a0ee24bec0d616b5d14d253ce5ce80e1d3a8d76c43 */
+/* compiled from: r8-map-id-a1fbd2bd6d1f506293aad2a8b3024b9d8b92e90e827b38a0958e3a1a37fff2c9 */
 /* loaded from: classes.dex */
-public final class ge1 {
-    public int a;
-    public long b;
-    public Object c;
+public final class ge1 implements jo {
+    public final CastDevice a;
+    public final ctf b;
+    public final Bundle c;
+    public final String d = UUID.randomUUID().toString();
 
-    public ge1(int i, URL url, long j) {
-        this.a = i;
-        this.c = url;
-        this.b = j;
+    public /* synthetic */ ge1(o17 o17Var) {
+        this.a = (CastDevice) o17Var.b;
+        this.b = (ctf) o17Var.c;
+        this.c = (Bundle) o17Var.d;
     }
 
-    public final void a(xk0 xk0Var, tj9 tj9Var) {
-        int i;
-        int b = n3f.b(xk0Var);
-        long j = xk0Var != null ? xk0Var.a : Long.MIN_VALUE;
-        boolean z = j == this.b && this.a >= 0;
-        this.b = j;
-        ValueAnimator valueAnimator = (ValueAnimator) this.c;
-        if (valueAnimator != null) {
-            valueAnimator.cancel();
-            this.c = null;
+    /* JADX WARN: Code restructure failed: missing block: B:28:0x0055, code lost:
+    
+        if (r3 == r1) goto L24;
+     */
+    /*
+        Code decompiled incorrectly, please refer to instructions dump.
+    */
+    public final boolean equals(Object obj) {
+        if (obj == this) {
+            return true;
         }
-        if (!z || (i = this.a) == b) {
-            this.a = b;
-            tj9Var.d(b);
-            return;
+        if (!(obj instanceof ge1)) {
+            return false;
         }
-        ValueAnimator ofInt = ValueAnimator.ofInt(i, b);
-        ofInt.addUpdateListener(new kk(this, tj9Var, (byte) 26));
-        ofInt.setInterpolator(q53.f);
-        ofInt.setDuration(200L);
-        this.c = ofInt;
-        ofInt.start();
+        ge1 ge1Var = (ge1) obj;
+        if (q1f.a(this.a, ge1Var.a)) {
+            Bundle bundle = ge1Var.c;
+            Bundle bundle2 = this.c;
+            if (bundle2 != null && bundle != null) {
+                if (bundle2.size() == bundle.size()) {
+                    Set<String> keySet = bundle2.keySet();
+                    if (keySet.containsAll(bundle.keySet())) {
+                        for (String str : keySet) {
+                            if (!q1f.a(bundle2.get(str), bundle.get(str))) {
+                                break;
+                            }
+                        }
+                        if (q1f.a(this.d, ge1Var.d)) {
+                            return true;
+                        }
+                    }
+                }
+            }
+        }
+        return false;
     }
 
-    public final synchronized long b(int i) {
-        if (i != 429 && (i < 500 || i >= 600)) {
-            return 86400000L;
-        }
-        return (long) Math.min(Math.pow(2.0d, this.a) + ((long) (Math.random() * 1000.0d)), 1800000.0d);
-    }
-
-    public final synchronized boolean c() {
-        boolean z;
-        if (this.a != 0) {
-            ((zhc) this.c).a.getClass();
-            z = System.currentTimeMillis() > this.b;
-        }
-        return z;
-    }
-
-    public final synchronized void d() {
-        this.a = 0;
-    }
-
-    public final synchronized void e(int i) {
-        if ((i >= 200 && i < 300) || i == 401 || i == 404) {
-            d();
-            return;
-        }
-        this.a++;
-        long b = b(i);
-        ((zhc) this.c).a.getClass();
-        this.b = System.currentTimeMillis() + b;
+    public final int hashCode() {
+        return Arrays.hashCode(new Object[]{this.a, this.c, 0, this.d});
     }
 }

@@ -1,438 +1,266 @@
 // default package
 
-import android.graphics.Paint;
-import android.text.SpannableStringBuilder;
-import android.view.View;
-import android.view.ViewGroup;
-import android.widget.TextView;
+import android.os.Handler;
+import android.os.Looper;
+import android.text.Spannable;
+import android.text.SpannableString;
+import android.text.Spanned;
 import java.util.ArrayList;
-import java.util.regex.Matcher;
-import java.util.regex.Pattern;
-import org.telegram.tgnet.TLRPC;
+import java.util.Arrays;
+import java.util.concurrent.locks.ReentrantReadWriteLock;
 
-/* compiled from: r8-map-id-f62e236920763c998eb624a0ee24bec0d616b5d14d253ce5ce80e1d3a8d76c43 */
-/* loaded from: classes2.dex */
-public final class jz3 extends tb9 {
-    public final /* synthetic */ tz3 c;
+/* compiled from: r8-map-id-a1fbd2bd6d1f506293aad2a8b3024b9d8b92e90e827b38a0958e3a1a37fff2c9 */
+/* loaded from: classes.dex */
+public final class jz3 {
+    public static final Object i = new Object();
+    public static volatile jz3 j;
+    public final ReentrantReadWriteLock a;
+    public final dt b;
+    public volatile byte c;
+    public final Handler d;
+    public final ak e;
+    public final iz3 f;
+    public final boolean g;
+    public final dd3 h;
 
-    public jz3(tz3 tz3Var) {
-        this.c = tz3Var;
-    }
-
-    @Override // tb9
-    public final boolean D(zc9 zc9Var) {
-        return zc9Var.f == 1;
-    }
-
-    public final int E(int i) {
-        tz3 tz3Var = this.c;
-        fz3 fz3Var = tz3Var.k1;
-        int i2 = tz3Var.y1 ? 2 : 1;
-        int i3 = 0;
-        while (true) {
-            ArrayList[] arrayListArr = fz3Var.c;
-            if (i3 >= arrayListArr.length || i3 == i) {
-                break;
+    public jz3(pq4 pq4Var) {
+        ReentrantReadWriteLock reentrantReadWriteLock = new ReentrantReadWriteLock();
+        this.a = reentrantReadWriteLock;
+        this.c = (byte) 3;
+        iz3 iz3Var = pq4Var.a;
+        this.f = iz3Var;
+        boolean z = pq4Var.b;
+        this.g = z;
+        this.h = pq4Var.c;
+        this.d = new Handler(Looper.getMainLooper());
+        this.b = new dt(0);
+        ak akVar = new ak(this);
+        this.e = akVar;
+        reentrantReadWriteLock.writeLock().lock();
+        if (!z) {
+            try {
+                this.c = (byte) 0;
+            } catch (Throwable th) {
+                this.a.writeLock().unlock();
+                throw th;
             }
-            int size = arrayListArr[i3].size();
-            if (fz3Var.c.length > 1) {
-                size = Math.min(tz3Var.t1.J << 1, size);
-            }
-            i2 += size + 2;
-            i3++;
         }
-        return i2;
+        reentrantReadWriteLock.writeLock().unlock();
+        if (b() == 0) {
+            try {
+                iz3Var.b(new fz3(akVar));
+            } catch (Throwable th2) {
+                d(th2);
+            }
+        }
     }
 
-    /* JADX WARN: Type inference failed for: r1v13 */
-    /* JADX WARN: Type inference failed for: r1v3 */
-    /* JADX WARN: Type inference failed for: r1v4, types: [boolean, int] */
-    @Override // cc9
+    public static jz3 a() {
+        jz3 jz3Var;
+        synchronized (i) {
+            jz3Var = j;
+            if (!(jz3Var != null)) {
+                throw new IllegalStateException("EmojiCompat is not initialized.\n\nYou must initialize EmojiCompat prior to referencing the EmojiCompat instance.\n\nThe most likely cause of this error is disabling the EmojiCompatInitializer\neither explicitly in AndroidManifest.xml, or by including\nandroidx.emoji2:emoji2-bundled.\n\nAutomatic initialization is typically performed by EmojiCompatInitializer. If\nyou are not expecting to initialize EmojiCompat manually in your application,\nplease check to ensure it has not been removed from your APK's manifest. You can\ndo this in Android Studio using Build > Analyze APK.\n\nIn the APK Analyzer, ensure that the startup entry for\nEmojiCompatInitializer and InitializationProvider is present in\n AndroidManifest.xml. If it is missing or contains tools:node=\"remove\", and you\nintend to use automatic configuration, verify:\n\n  1. Your application does not include emoji2-bundled\n  2. All modules do not contain an exclusion manifest rule for\n     EmojiCompatInitializer or InitializationProvider. For more information\n     about manifest exclusions see the documentation for the androidx startup\n     library.\n\nIf you intend to use emoji2-bundled, please call EmojiCompat.init. You can\nlearn more in the documentation for BundledEmojiCompatConfig.\n\nIf you intended to perform manual configuration, it is recommended that you call\nEmojiCompat.init immediately on application startup.\n\nIf you still cannot resolve this issue, please open a bug with your specific\nconfiguration to help improve error message.");
+            }
+        }
+        return jz3Var;
+    }
+
     public final int b() {
-        int i;
-        ArrayList arrayList;
-        tz3 tz3Var = this.c;
-        fz3 fz3Var = tz3Var.k1;
-        ?? r1 = (dgc.h(tz3Var.a).p() || (arrayList = fz3Var.b) == null || arrayList.size() != 1 || !z77.U3((TLRPC.TL_messages_stickerSet) fz3Var.b.get(0))) ? 0 : 1;
-        tz3Var.y1 = r1;
-        int i2 = r1 + 1;
-        if (fz3Var.c != null) {
-            int i3 = 0;
-            i = 0;
-            while (true) {
-                ArrayList[] arrayListArr = fz3Var.c;
-                if (i3 >= arrayListArr.length) {
-                    break;
-                }
-                ArrayList arrayList2 = arrayListArr[i3];
-                if (arrayList2 != null) {
-                    i = (arrayListArr.length == 1 ? arrayList2.size() : Math.min(fz3Var.f.t1.J << 1, arrayList2.size())) + i + 1;
-                }
-                i3++;
-            }
-        } else {
-            i = 0;
-        }
-        return Math.max(0, fz3Var.c.length - 1) + i2 + i;
-    }
-
-    @Override // cc9
-    public final int d(int i) {
-        tz3 tz3Var = this.c;
-        fz3 fz3Var = tz3Var.k1;
-        int i2 = 0;
-        if (i == 0) {
-            return 0;
-        }
-        int i3 = i - 1;
-        if (tz3Var.y1) {
-            if (i3 == 1) {
-                return 3;
-            }
-            if (i3 > 0) {
-                i3 = i - 2;
-            }
-        }
-        int i4 = 0;
-        while (true) {
-            ArrayList[] arrayListArr = fz3Var.c;
-            if (i2 >= arrayListArr.length) {
-                return 1;
-            }
-            if (i3 == i4) {
-                return 2;
-            }
-            int size = arrayListArr[i2].size();
-            if (fz3Var.c.length > 1) {
-                size = Math.min(tz3Var.t1.J << 1, size);
-            }
-            int i5 = size + 1 + i4;
-            if (i3 == i5) {
-                return 4;
-            }
-            i4 = i5 + 1;
-            i2++;
+        this.a.readLock().lock();
+        try {
+            return this.c;
+        } finally {
+            this.a.readLock().unlock();
         }
     }
 
-    /* JADX WARN: Multi-variable type inference failed */
-    /* JADX WARN: Removed duplicated region for block: B:67:0x013d  */
-    /* JADX WARN: Removed duplicated region for block: B:71:0x014c  */
-    /* JADX WARN: Removed duplicated region for block: B:80:0x0173 A[ADDED_TO_REGION] */
-    /* JADX WARN: Removed duplicated region for block: B:83:0x0183  */
-    /* JADX WARN: Removed duplicated region for block: B:91:0x0195  */
-    /* JADX WARN: Removed duplicated region for block: B:94:0x019b  */
-    /* JADX WARN: Removed duplicated region for block: B:96:0x01a0  */
-    /* JADX WARN: Removed duplicated region for block: B:98:0x01a5  */
-    /* JADX WARN: Type inference failed for: r6v12, types: [android.text.SpannableStringBuilder] */
-    /* JADX WARN: Type inference failed for: r6v15 */
-    /* JADX WARN: Type inference failed for: r6v21 */
-    /* JADX WARN: Type inference failed for: r7v10, types: [boolean] */
-    /* JADX WARN: Type inference failed for: r7v11 */
-    /* JADX WARN: Type inference failed for: r7v16 */
-    /* JADX WARN: Type inference failed for: r7v9 */
-    @Override // cc9
+    public final void c() {
+        if (!(this.g)) {
+            knb.g("Set metadataLoadStrategy to LOAD_STRATEGY_MANUAL to execute manual loading");
+            return;
+        }
+        if (b() == 1) {
+            return;
+        }
+        this.a.writeLock().lock();
+        try {
+            if (this.c == 0) {
+                return;
+            }
+            this.c = (byte) 0;
+            this.a.writeLock().unlock();
+            ak akVar = this.e;
+            jz3 jz3Var = (jz3) akVar.b;
+            try {
+                jz3Var.f.b(new fz3(akVar));
+            } catch (Throwable th) {
+                jz3Var.d(th);
+            }
+        } finally {
+            this.a.writeLock().unlock();
+        }
+    }
+
+    public final void d(Throwable th) {
+        ArrayList arrayList = new ArrayList();
+        this.a.writeLock().lock();
+        try {
+            this.c = (byte) 2;
+            arrayList.addAll(this.b);
+            this.b.clear();
+            this.a.writeLock().unlock();
+            this.d.post(new hz3(arrayList, this.c, th));
+        } catch (Throwable th2) {
+            this.a.writeLock().unlock();
+            throw th2;
+        }
+    }
+
+    /* JADX WARN: Code restructure failed: missing block: B:108:0x0163, code lost:
+    
+        if (r0 != false) goto L98;
+     */
+    /* JADX WARN: Code restructure failed: missing block: B:109:0x0168, code lost:
+    
+        ((cua) r13).b();
+     */
+    /* JADX WARN: Code restructure failed: missing block: B:110:0x016e, code lost:
+    
+        return r13;
+     */
+    /* JADX WARN: Code restructure failed: missing block: B:112:0x0166, code lost:
+    
+        if (r0 == false) goto L104;
+     */
+    /* JADX WARN: Removed duplicated region for block: B:36:0x0086 A[Catch: all -> 0x016f, TryCatch #0 {all -> 0x016f, blocks: (B:28:0x0054, B:30:0x0075, B:32:0x007f, B:34:0x0082, B:36:0x0086, B:38:0x0096, B:40:0x0099, B:44:0x00a6, B:46:0x00ac, B:51:0x00cb, B:73:0x00d6, B:77:0x00e4, B:78:0x00ee, B:63:0x00ff, B:66:0x0106, B:54:0x010b, B:56:0x0116, B:84:0x011d, B:86:0x0121, B:88:0x0129, B:90:0x012d, B:93:0x0135, B:96:0x0143, B:97:0x0149, B:99:0x0159, B:114:0x0050, B:116:0x005d, B:118:0x0061, B:120:0x006e), top: B:113:0x0050 }] */
     /*
         Code decompiled incorrectly, please refer to instructions dump.
     */
-    public final void t(zc9 zc9Var, int i) {
-        c24 c24Var;
-        TLRPC.Document document;
-        boolean z;
-        TextView textView;
-        boolean z2;
-        TLRPC.StickerSet stickerSet;
-        ?? r7;
-        ArrayList<TLRPC.Document> arrayList;
-        tz3 tz3Var = this.c;
-        r85 r85Var = tz3Var.t1;
-        fz3 fz3Var = tz3Var.k1;
-        int i2 = i - 1;
-        int i3 = zc9Var.f;
-        View view = zc9Var.a;
-        CharSequence charSequence = null;
-        charSequence = null;
-        charSequence = null;
-        byte b = 1;
-        if (i3 == 1) {
-            if (tz3Var.y1) {
-                i2 = i - 2;
-            }
-            mz3 mz3Var = (mz3) view;
-            int i4 = 0;
-            int i5 = 0;
-            while (true) {
-                ArrayList[] arrayListArr = fz3Var.c;
-                if (i4 >= arrayListArr.length) {
-                    c24Var = null;
-                    break;
-                }
-                int size = arrayListArr[i4].size();
-                if (fz3Var.c.length > 1) {
-                    size = Math.min(r85Var.J << 1, size);
-                }
-                if (i2 > i5 && i2 <= i5 + size) {
-                    c24Var = (c24) fz3Var.c[i4].get((i2 - i5) - 1);
-                    break;
-                } else {
-                    i5 += size + 2;
-                    i4++;
-                }
-            }
-            gm gmVar = mz3Var.c;
-            if (gmVar != null || c24Var == null) {
-                if (c24Var == null) {
-                    if (gmVar == null) {
-                        return;
-                    }
-                } else if (gmVar.documentId == c24Var.b) {
-                    return;
-                }
-            }
-            if (c24Var == null) {
-                mz3Var.c = null;
-                return;
-            }
-            TLRPC.TL_inputStickerSetID tL_inputStickerSetID = new TLRPC.TL_inputStickerSetID();
-            TLRPC.TL_messages_stickerSet tL_messages_stickerSet = c24Var.a;
-            TLRPC.StickerSet stickerSet2 = tL_messages_stickerSet.set;
-            tL_inputStickerSetID.id = stickerSet2.id;
-            tL_inputStickerSetID.short_name = stickerSet2.short_name;
-            tL_inputStickerSetID.access_hash = stickerSet2.access_hash;
-            if (tL_messages_stickerSet.documents != null) {
-                for (int i6 = 0; i6 < c24Var.a.documents.size(); i6++) {
-                    document = c24Var.a.documents.get(i6);
-                    if (document != null && document.id == c24Var.b) {
-                        break;
-                    }
-                }
-            }
-            document = null;
-            if (document != null) {
-                mz3Var.c = new gm(document, (Paint.FontMetricsInt) null);
-                return;
-            } else {
-                mz3Var.c = new gm(c24Var.b, (Paint.FontMetricsInt) null);
-                return;
-            }
+    public final CharSequence e(int i2, int i3, CharSequence charSequence) {
+        int i4;
+        ydc[] ydcVarArr;
+        xfc xfcVar = null;
+        if (!(b() == 1)) {
+            knb.g("Not initialized yet");
+            return null;
         }
-        if (i3 != 2) {
-            if (i3 == 3) {
-                TextView textView2 = (TextView) view;
-                textView2.setTextSize(1, 13.0f);
-                cub.X(textView2, etb.Of, tz3Var.H0);
-                textView2.setText(gl.T2(ue6.M0(2131746721, null)));
-                textView2.setPadding(gl.M(14.0f), 0, gl.M(30.0f), gl.M(14.0f));
-                return;
-            }
-            return;
+        if (i2 < 0) {
+            of6.i("start cannot be negative");
+            return null;
         }
-        if (tz3Var.y1 && i2 > 0) {
-            i2 = i - 2;
+        if (i3 < 0) {
+            of6.i("end cannot be negative");
+            return null;
         }
-        int i7 = 0;
-        int i8 = 0;
-        while (true) {
-            ArrayList[] arrayListArr2 = fz3Var.c;
-            if (i7 >= arrayListArr2.length) {
-                break;
-            }
-            int size2 = arrayListArr2[i7].size();
-            if (fz3Var.c.length > 1) {
-                size2 = Math.min(r85Var.J << 1, size2);
-            }
-            if (i2 == i8) {
-                break;
-            }
-            i8 += size2 + 2;
-            i7++;
+        if (!(i2 <= i3)) {
+            of6.i("start should be <= than end");
+            return null;
         }
-        ArrayList arrayList2 = fz3Var.b;
-        TLRPC.TL_messages_stickerSet tL_messages_stickerSet2 = (arrayList2 == null || i7 >= arrayList2.size()) ? null : (TLRPC.TL_messages_stickerSet) fz3Var.b.get(i7);
-        if (tL_messages_stickerSet2 != null && tL_messages_stickerSet2.documents != null) {
-            for (int i9 = 0; i9 < tL_messages_stickerSet2.documents.size(); i9++) {
-                if (!z77.m3(tL_messages_stickerSet2.documents.get(i9))) {
-                    z = true;
-                    break;
-                }
-            }
+        if (charSequence == null) {
+            return null;
         }
-        z = false;
-        if (i7 < fz3Var.c.length) {
-            pz3 pz3Var = (pz3) view;
-            int size3 = (tL_messages_stickerSet2 == null || (arrayList = tL_messages_stickerSet2.documents) == null) ? 0 : arrayList.size();
-            TextView textView3 = pz3Var.d;
-            TextView textView4 = pz3Var.c;
-            tz3 tz3Var2 = pz3Var.y;
-            fp8 fp8Var = pz3Var.e;
-            t96 t96Var = pz3Var.a;
-            pz3Var.r = tL_messages_stickerSet2;
-            if (tL_messages_stickerSet2 == null || tL_messages_stickerSet2.set == null) {
-                t96Var.setText((CharSequence) null);
+        if (!(i2 <= charSequence.length())) {
+            of6.i("start should be < than charSequence length");
+            return null;
+        }
+        if (!(i3 <= charSequence.length())) {
+            of6.i("end should be < than charSequence length");
+            return null;
+        }
+        if (charSequence.length() != 0 && i2 != i3) {
+            aj2 aj2Var = (aj2) this.e.a;
+            aj2Var.getClass();
+            boolean z = charSequence instanceof cua;
+            if (z) {
+                ((cua) charSequence).a();
             } else {
                 try {
-                    Pattern pattern = tz3.L1;
-                    if (pattern == null) {
-                        try {
-                            pattern = Pattern.compile("@[a-zA-Z\\d_]{1,32}");
-                            tz3.L1 = pattern;
-                        } catch (Exception e) {
-                            e = e;
-                            r7 = b;
-                            charSequence = charSequence;
-                            zd4.g(e, r7);
-                            if (charSequence == null) {
-                            }
-                            t96Var.setText(charSequence);
-                            textView = pz3Var.b;
-                            if (textView != null) {
-                            }
-                            if (z) {
-                            }
-                            if (fp8Var != null) {
-                            }
-                            if (textView4 != null) {
-                            }
-                            if (textView3 != null) {
-                            }
-                            if (tL_messages_stickerSet2 != null) {
-                            }
-                            z2 = false;
-                            pz3Var.a(z2, false);
+                    if (!(charSequence instanceof Spannable)) {
+                        if ((charSequence instanceof Spanned) && ((Spanned) charSequence).nextSpanTransition(i2 - 1, i3 + 1, ydc.class) <= i3) {
+                            xfcVar = new xfc(charSequence);
                         }
-                    }
-                    Matcher matcher = pattern.matcher(tL_messages_stickerSet2.set.title);
-                    while (true) {
-                        ?? r6 = charSequence;
-                        if (!matcher.find()) {
-                            break;
+                        if (xfcVar != null && (ydcVarArr = (ydc[]) xfcVar.b.getSpans(i2, i3, ydc.class)) != null && ydcVarArr.length > 0) {
+                            for (ydc ydcVar : ydcVarArr) {
+                                int spanStart = xfcVar.b.getSpanStart(ydcVar);
+                                int spanEnd = xfcVar.b.getSpanEnd(ydcVar);
+                                if (spanStart != i3) {
+                                    xfcVar.removeSpan(ydcVar);
+                                }
+                                i2 = Math.min(spanStart, i2);
+                                i3 = Math.max(spanEnd, i3);
+                            }
                         }
-                        if (charSequence == null) {
-                            SpannableStringBuilder spannableStringBuilder = new SpannableStringBuilder(tL_messages_stickerSet2.set.title);
-                            try {
-                                t96Var.setMovementMethod(new cl(b));
-                                r6 = spannableStringBuilder;
-                            } catch (Exception e2) {
-                                e = e2;
-                                r7 = b;
-                                charSequence = spannableStringBuilder;
-                                zd4.g(e, r7);
-                                if (charSequence == null) {
-                                }
-                                t96Var.setText(charSequence);
-                                textView = pz3Var.b;
-                                if (textView != null) {
-                                }
-                                if (z) {
-                                    Pattern pattern2 = tz3.L1;
-                                    if (!dgc.h(tz3Var2.a).p()) {
+                        if (i2 == i3 && i2 < charSequence.length()) {
+                            r04 r04Var = new r04((gk7) ((hea) aj2Var.b).c);
+                            int codePointAt = Character.codePointAt(charSequence, i2);
+                            xfc xfcVar2 = xfcVar;
+                            int i5 = 0;
+                            loop1: while (true) {
+                                i4 = i2;
+                                while (i2 < i3 && i5 < Integer.MAX_VALUE) {
+                                    int a = r04Var.a(codePointAt);
+                                    if (a == 1) {
+                                        i4 += Character.charCount(Character.codePointAt(charSequence, i4));
+                                        if (i4 < i3) {
+                                            codePointAt = Character.codePointAt(charSequence, i4);
+                                        }
+                                        i2 = i4;
+                                    } else if (a == 2) {
+                                        i2 += Character.charCount(codePointAt);
+                                        if (i2 < i3) {
+                                            codePointAt = Character.codePointAt(charSequence, i2);
+                                        }
+                                    } else if (a == 3) {
+                                        if (!aj2Var.B(charSequence, i4, i2, ((gk7) r04Var.f).b)) {
+                                            if (xfcVar2 == null) {
+                                                xfcVar2 = new xfc((Spannable) new SpannableString(charSequence));
+                                            }
+                                            xfcVar2.setSpan(new ydc(((gk7) r04Var.f).b), i4, i2, 33);
+                                            i5++;
+                                        }
                                     }
                                 }
-                                if (fp8Var != null) {
+                            }
+                            if (r04Var.a == 2 && ((gk7) r04Var.e).b != null && ((r04Var.c > 1 || r04Var.d()) && i5 < Integer.MAX_VALUE && !aj2Var.B(charSequence, i4, i2, ((gk7) r04Var.e).b))) {
+                                if (xfcVar2 == null) {
+                                    xfcVar2 = new xfc(charSequence);
                                 }
-                                if (textView4 != null) {
-                                }
-                                if (textView3 != null) {
-                                }
-                                if (tL_messages_stickerSet2 != null) {
-                                }
-                                z2 = false;
-                                pz3Var.a(z2, false);
+                                xfcVar2.setSpan(new ydc(((gk7) r04Var.e).b), i4, i2, 33);
+                            }
+                            if (xfcVar2 != null) {
+                                return xfcVar2.b;
                             }
                         }
-                        int start = matcher.start();
-                        int end = matcher.end();
-                        if (tL_messages_stickerSet2.set.title.charAt(start) != '@') {
-                            start++;
-                        }
-                        r6.setSpan(new oz3(pz3Var, tL_messages_stickerSet2.set.title.subSequence(start + 1, end).toString()), start, end, 0);
-                        b = 1;
-                        charSequence = r6;
                     }
-                } catch (Exception e3) {
-                    e = e3;
-                    r7 = 1;
-                    charSequence = charSequence;
-                }
-                if (charSequence == null) {
-                    charSequence = tL_messages_stickerSet2.set.title;
-                }
-                t96Var.setText(charSequence);
-            }
-            textView = pz3Var.b;
-            if (textView != null) {
-                if (tL_messages_stickerSet2 == null || (stickerSet = tL_messages_stickerSet2.set) == null || stickerSet.emojis) {
-                    textView.setText(ue6.G(size3, "EmojiCount", new Object[0]));
-                } else {
-                    textView.setText(ue6.G(size3, "Stickers", new Object[0]));
-                }
-            }
-            if (z && fp8Var != null) {
-                Pattern pattern22 = tz3.L1;
-                if (!dgc.h(tz3Var2.a).p()) {
-                    fp8Var.setVisibility(0);
-                    if (textView4 != null) {
-                        textView4.setVisibility(8);
+                } finally {
+                    if (z) {
+                        ((cua) charSequence).b();
                     }
-                    if (textView3 != null) {
-                        textView3.setVisibility(8);
-                        return;
-                    }
-                    return;
                 }
             }
-            if (fp8Var != null) {
-                fp8Var.setVisibility(8);
-            }
-            if (textView4 != null) {
-                textView4.setVisibility(0);
-            }
-            if (textView3 != null) {
-                textView3.setVisibility(0);
-            }
-            if (tL_messages_stickerSet2 != null) {
-                Pattern pattern3 = tz3.L1;
-                if (nv6.d0(tz3Var2.a).D0(tL_messages_stickerSet2.set.id, true)) {
-                    z2 = true;
-                    pz3Var.a(z2, false);
+            xfcVar = new xfc((Spannable) charSequence);
+            if (xfcVar != null) {
+                while (r6 < r5) {
                 }
             }
-            z2 = false;
-            pz3Var.a(z2, false);
+            if (i2 == i3) {
+            }
         }
+        return charSequence;
     }
 
-    @Override // cc9
-    public final zc9 x(ViewGroup viewGroup, int i) {
-        View view;
-        View sz3Var;
-        tz3 tz3Var = this.c;
-        if (i == 0) {
-            view = tz3Var.j1;
-        } else {
-            if (i == 1) {
-                mz3 mz3Var = new mz3(tz3Var.getContext());
-                mz3Var.a = new kq5[2];
-                view = mz3Var;
+    public final void f(gz3 gz3Var) {
+        a3f.a(gz3Var, "initCallback cannot be null");
+        this.a.writeLock().lock();
+        try {
+            if (this.c == 1 || this.c == 2) {
+                this.d.post(new hz3(Arrays.asList(gz3Var), this.c, null));
             } else {
-                if (i == 2) {
-                    sz3Var = new pz3(tz3Var, tz3Var.getContext(), tz3Var.k1.c.length <= 1);
-                } else if (i == 3) {
-                    sz3Var = new TextView(tz3Var.getContext());
-                } else if (i == 4) {
-                    sz3Var = new sz3(tz3Var.getContext());
-                    int i2 = etb.Cf;
-                    Pattern pattern = tz3.L1;
-                    cub.h(i2, tz3Var.H0, sz3Var);
-                    lc9 lc9Var = new lc9(-1, gl.f1());
-                    ((ViewGroup.MarginLayoutParams) lc9Var).topMargin = gl.M(14.0f);
-                    sz3Var.setLayoutParams(lc9Var);
-                } else {
-                    view = null;
-                }
-                view = sz3Var;
+                this.b.add(gz3Var);
             }
+        } finally {
+            this.a.writeLock().unlock();
         }
-        return new eb9(view);
     }
 }

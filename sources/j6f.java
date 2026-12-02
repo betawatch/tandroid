@@ -1,31 +1,11 @@
 // default package
 
-import android.os.Build;
-import android.text.TextUtils;
-import android.view.View;
+import java.io.Serializable;
 
-/* compiled from: r8-map-id-f62e236920763c998eb624a0ee24bec0d616b5d14d253ce5ce80e1d3a8d76c43 */
+/* compiled from: r8-map-id-a1fbd2bd6d1f506293aad2a8b3024b9d8b92e90e827b38a0958e3a1a37fff2c9 */
 /* loaded from: classes.dex */
 public abstract class j6f {
-    public static void a(View view, CharSequence charSequence) {
-        if (Build.VERSION.SDK_INT >= 26) {
-            s2c.a(view, charSequence);
-            return;
-        }
-        u2c u2cVar = u2c.w;
-        if (u2cVar != null && u2cVar.a == view) {
-            u2c.b(null);
-        }
-        if (!TextUtils.isEmpty(charSequence)) {
-            new u2c(view, charSequence);
-            return;
-        }
-        u2c u2cVar2 = u2c.x;
-        if (u2cVar2 != null && u2cVar2.a == view) {
-            u2cVar2.a();
-        }
-        view.setOnLongClickListener(null);
-        view.setLongClickable(false);
-        view.setOnHoverListener(null);
+    public static ilb a(ilb ilbVar) {
+        return !(ilbVar instanceof klb) ? ilbVar instanceof jlb ? ilbVar : ilbVar instanceof Serializable ? new jlb(ilbVar) : new klb(ilbVar) : ilbVar;
     }
 }

@@ -1,30 +1,34 @@
 // default package
 
-/* compiled from: r8-map-id-f62e236920763c998eb624a0ee24bec0d616b5d14d253ce5ce80e1d3a8d76c43 */
-/* loaded from: classes3.dex */
-public final /* synthetic */ class hab implements Runnable {
-    public final /* synthetic */ byte a;
-    public final /* synthetic */ ebb b;
+import android.graphics.drawable.ShapeDrawable;
+import android.view.View;
+import android.widget.FrameLayout;
+import java.util.HashSet;
 
-    public /* synthetic */ hab(ebb ebbVar, byte b) {
-        this.a = b;
-        this.b = ebbVar;
+/* compiled from: r8-map-id-a1fbd2bd6d1f506293aad2a8b3024b9d8b92e90e827b38a0958e3a1a37fff2c9 */
+/* loaded from: classes2.dex */
+public final class hab extends FrameLayout implements ptb {
+    public stb a;
+    public ShapeDrawable b;
+    public View c;
+
+    @Override // ptb
+    public final void updateColors() {
+        try {
+            ShapeDrawable shapeDrawable = this.b;
+            if (shapeDrawable != null) {
+                xtb.A1(xtb.p1(0.12f, xtb.v0(xtb.Ef, this.a)), shapeDrawable);
+                View view = this.c;
+                if (view != null) {
+                    view.invalidate();
+                }
+            }
+        } catch (Exception e) {
+            ve4.g(e, true);
+        }
     }
 
-    @Override // java.lang.Runnable
-    public final void run() {
-        byte b = this.a;
-        ebb ebbVar = this.b;
-        switch (b) {
-            case 0:
-                ebbVar.s = true;
-                ebbVar.l.edit().putBoolean("read_loaded", true).apply();
-                break;
-            case 1:
-            default:
-                ebbVar.R = false;
-                ebbVar.S = null;
-                break;
-        }
+    @Override // ptb
+    public final void addColorKeys(HashSet hashSet) {
     }
 }

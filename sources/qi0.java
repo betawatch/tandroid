@@ -1,88 +1,275 @@
 // default package
 
-import android.content.Context;
-import android.graphics.Bitmap;
-import android.graphics.Paint;
-import android.graphics.PorterDuff;
-import android.graphics.PorterDuffXfermode;
-import android.text.TextUtils;
-import org.telegram.messenger.ImageReceiver;
-import org.telegram.messenger.Utilities;
+import android.text.SpannableStringBuilder;
 
-/* compiled from: r8-map-id-f62e236920763c998eb624a0ee24bec0d616b5d14d253ce5ce80e1d3a8d76c43 */
+/* compiled from: r8-map-id-a1fbd2bd6d1f506293aad2a8b3024b9d8b92e90e827b38a0958e3a1a37fff2c9 */
 /* loaded from: classes.dex */
 public final class qi0 {
-    public Object a;
-    public boolean b;
-    public Object c;
-    public Object d;
-    public Object e;
-    public Object f;
+    public static final String b;
+    public static final String c;
+    public static final qi0 d;
+    public static final qi0 e;
+    public final boolean a;
 
-    public qi0(Context context, ni0 ni0Var, qob qobVar) {
-        this.a = context;
-        this.c = ni0Var;
-        this.d = qobVar;
-        this.e = new plf(this, true);
-        this.f = new plf(this, false);
+    static {
+        l41 l41Var = crb.c;
+        b = "\u200e";
+        c = "\u200f";
+        d = new qi0(false);
+        e = new qi0(true);
     }
 
-    public final void a() {
-        this.a = null;
-        if (((haa) this.f) != null) {
-            Utilities.e.a((haa) this.f);
-        }
-        Bitmap bitmap = (Bitmap) this.c;
-        if (bitmap != null && !bitmap.isRecycled()) {
-            ((Bitmap) this.c).recycle();
-        }
-        this.c = null;
+    public qi0(boolean z) {
+        l41 l41Var = crb.a;
+        this.a = z;
     }
 
-    public final Bitmap b(lq5 lq5Var) {
-        if (lq5Var == null) {
-            return null;
-        }
-        return c(lq5Var.c, lq5Var.a, lq5Var.e, 0, false);
-    }
-
-    public final Bitmap c(Bitmap bitmap, String str, int i, int i2, boolean z) {
-        if (bitmap == null || bitmap.isRecycled()) {
-            return null;
-        }
-        if (TextUtils.equals((String) this.a, str)) {
-            Bitmap bitmap2 = (Bitmap) this.c;
-            if (bitmap2 != null) {
-                return bitmap2;
+    /* JADX WARN: Code restructure failed: missing block: B:33:0x0082, code lost:
+    
+        return 1;
+     */
+    /* JADX WARN: Code restructure failed: missing block: B:45:0x006c, code lost:
+    
+        if (r1 == 0) goto L42;
+     */
+    /* JADX WARN: Code restructure failed: missing block: B:46:0x006e, code lost:
+    
+        if (r2 == 0) goto L31;
+     */
+    /* JADX WARN: Code restructure failed: missing block: B:47:0x0070, code lost:
+    
+        return r2;
+     */
+    /* JADX WARN: Code restructure failed: missing block: B:49:0x0073, code lost:
+    
+        if (r0.c <= 0) goto L61;
+     */
+    /* JADX WARN: Code restructure failed: missing block: B:51:0x0079, code lost:
+    
+        switch(r0.a()) {
+            case 14: goto L64;
+            case 15: goto L64;
+            case 16: goto L63;
+            case 17: goto L63;
+            case 18: goto L62;
+            default: goto L68;
+        };
+     */
+    /* JADX WARN: Code restructure failed: missing block: B:53:0x007d, code lost:
+    
+        r3 = r3 + 1;
+     */
+    /* JADX WARN: Code restructure failed: missing block: B:57:0x0080, code lost:
+    
+        if (r1 != r3) goto L41;
+     */
+    /* JADX WARN: Code restructure failed: missing block: B:58:0x0086, code lost:
+    
+        r3 = r3 - 1;
+     */
+    /* JADX WARN: Code restructure failed: missing block: B:62:0x0083, code lost:
+    
+        if (r1 != r3) goto L41;
+     */
+    /* JADX WARN: Code restructure failed: missing block: B:66:0x0089, code lost:
+    
+        return 0;
+     */
+    /*
+        Code decompiled incorrectly, please refer to instructions dump.
+    */
+    public static int a(CharSequence charSequence) {
+        byte directionality;
+        pi0 pi0Var = new pi0(charSequence);
+        pi0Var.c = 0;
+        int i = 0;
+        int i2 = 0;
+        int i3 = 0;
+        while (true) {
+            int i4 = pi0Var.c;
+            if (i4 < pi0Var.b && i == 0) {
+                CharSequence charSequence2 = pi0Var.a;
+                char charAt = charSequence2.charAt(i4);
+                pi0Var.d = charAt;
+                boolean isHighSurrogate = Character.isHighSurrogate(charAt);
+                int i5 = pi0Var.c;
+                if (isHighSurrogate) {
+                    int codePointAt = Character.codePointAt(charSequence2, i5);
+                    pi0Var.c = Character.charCount(codePointAt) + pi0Var.c;
+                    directionality = Character.getDirectionality(codePointAt);
+                } else {
+                    pi0Var.c = i5 + 1;
+                    char c2 = pi0Var.d;
+                    directionality = c2 < 1792 ? pi0.e[c2] : Character.getDirectionality(c2);
+                }
+                if (directionality != 0) {
+                    if (directionality == 1 || directionality == 2) {
+                        if (i3 == 0) {
+                        }
+                    } else if (directionality != 9) {
+                        switch (directionality) {
+                            case 14:
+                            case 15:
+                                i3++;
+                                i2 = -1;
+                                continue;
+                            case 16:
+                            case 17:
+                                i3++;
+                                i2 = 1;
+                                continue;
+                            case 18:
+                                i3--;
+                                i2 = 0;
+                                continue;
+                        }
+                    }
+                } else if (i3 == 0) {
+                }
+                i = i3;
             }
-            if (((haa) this.f) != null) {
-                return null;
-            }
         }
-        if (((haa) this.f) != null) {
-            Utilities.e.a((haa) this.f);
-        }
-        this.a = str;
-        zp3 zp3Var = Utilities.e;
-        haa haaVar = new haa(this, bitmap, i, i2, str, z);
-        this.f = haaVar;
-        zp3Var.c(haaVar);
-        return (Bitmap) this.c;
+        return -1;
     }
 
-    public final Bitmap d(ImageReceiver imageReceiver) {
-        if (imageReceiver == null) {
+    /* JADX WARN: Code restructure failed: missing block: B:28:0x0033, code lost:
+    
+        return 1;
+     */
+    /*
+        Code decompiled incorrectly, please refer to instructions dump.
+    */
+    public static int b(CharSequence charSequence) {
+        pi0 pi0Var = new pi0(charSequence);
+        pi0Var.c = pi0Var.b;
+        int i = 0;
+        while (true) {
+            int i2 = i;
+            while (pi0Var.c > 0) {
+                byte a = pi0Var.a();
+                if (a != 0) {
+                    if (a == 1 || a == 2) {
+                        if (i != 0) {
+                            if (i2 == 0) {
+                                break;
+                            }
+                        }
+                    } else if (a != 9) {
+                        switch (a) {
+                            case 14:
+                            case 15:
+                                if (i2 == i) {
+                                    return -1;
+                                }
+                                i--;
+                                break;
+                            case 16:
+                            case 17:
+                                if (i2 == i) {
+                                    break;
+                                }
+                                i--;
+                                break;
+                            case 18:
+                                i++;
+                                break;
+                            default:
+                                if (i2 != 0) {
+                                    break;
+                                } else {
+                                    break;
+                                }
+                                break;
+                        }
+                    } else {
+                        continue;
+                    }
+                } else {
+                    if (i == 0) {
+                        return -1;
+                    }
+                    if (i2 == 0) {
+                        break;
+                    }
+                }
+            }
+            return 0;
+        }
+    }
+
+    /* JADX WARN: Removed duplicated region for block: B:16:0x0048  */
+    /* JADX WARN: Removed duplicated region for block: B:20:0x0060  */
+    /* JADX WARN: Removed duplicated region for block: B:23:0x006f  */
+    /* JADX WARN: Removed duplicated region for block: B:29:0x0079  */
+    /* JADX WARN: Removed duplicated region for block: B:33:0x0063  */
+    /* JADX WARN: Removed duplicated region for block: B:35:0x005b  */
+    /*
+        Code decompiled incorrectly, please refer to instructions dump.
+    */
+    public final SpannableStringBuilder c(CharSequence charSequence) {
+        String str;
+        l41 l41Var = crb.c;
+        if (charSequence == null) {
             return null;
         }
-        return c(imageReceiver.n(), imageReceiver.R, imageReceiver.V, imageReceiver.W, false);
-    }
-
-    /* JADX WARN: Multi-variable type inference failed */
-    public qi0(int i, Runnable runnable) {
-        Paint paint = new Paint(1);
-        this.d = paint;
-        this.b = i;
-        this.e = runnable;
-        paint.setXfermode(new PorterDuffXfermode(PorterDuff.Mode.CLEAR));
+        boolean i = l41Var.i(charSequence.length(), charSequence);
+        SpannableStringBuilder spannableStringBuilder = new SpannableStringBuilder();
+        boolean i2 = (i ? crb.b : crb.a).i(charSequence.length(), charSequence);
+        String str2 = "";
+        String str3 = c;
+        String str4 = b;
+        boolean z = this.a;
+        if (z) {
+            if (!i2 || a(charSequence) == -1) {
+                str = str3;
+                spannableStringBuilder.append((CharSequence) str);
+                if (i == z) {
+                }
+                boolean i3 = (!i ? crb.b : crb.a).i(charSequence.length(), charSequence);
+                if (z) {
+                }
+                spannableStringBuilder.append((CharSequence) str2);
+                return spannableStringBuilder;
+            }
+            str = "";
+            spannableStringBuilder.append((CharSequence) str);
+            if (i == z) {
+            }
+            boolean i32 = (!i ? crb.b : crb.a).i(charSequence.length(), charSequence);
+            if (z) {
+            }
+            spannableStringBuilder.append((CharSequence) str2);
+            return spannableStringBuilder;
+        }
+        if (i2 || a(charSequence) == 1) {
+            str = str4;
+            spannableStringBuilder.append((CharSequence) str);
+            if (i == z) {
+                spannableStringBuilder.append(i ? (char) 8235 : (char) 8234);
+                spannableStringBuilder.append(charSequence);
+                spannableStringBuilder.append((char) 8236);
+            } else {
+                spannableStringBuilder.append(charSequence);
+            }
+            boolean i322 = (!i ? crb.b : crb.a).i(charSequence.length(), charSequence);
+            if (z) {
+                if (i322 || b(charSequence) == 1) {
+                    str2 = str4;
+                }
+            } else if (!i322 || b(charSequence) == -1) {
+                str2 = str3;
+            }
+            spannableStringBuilder.append((CharSequence) str2);
+            return spannableStringBuilder;
+        }
+        str = "";
+        spannableStringBuilder.append((CharSequence) str);
+        if (i == z) {
+        }
+        boolean i3222 = (!i ? crb.b : crb.a).i(charSequence.length(), charSequence);
+        if (z) {
+        }
+        spannableStringBuilder.append((CharSequence) str2);
+        return spannableStringBuilder;
     }
 }

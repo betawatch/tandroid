@@ -1,21 +1,18 @@
 // default package
 
-import org.telegram.messenger.voip.NativeInstance;
+import java.io.File;
 
-/* compiled from: r8-map-id-f62e236920763c998eb624a0ee24bec0d616b5d14d253ce5ce80e1d3a8d76c43 */
-/* loaded from: classes.dex */
-public final /* synthetic */ class pu9 implements Runnable {
-    public final /* synthetic */ byte a;
-    public final /* synthetic */ NativeInstance b;
+/* compiled from: r8-map-id-a1fbd2bd6d1f506293aad2a8b3024b9d8b92e90e827b38a0958e3a1a37fff2c9 */
+/* loaded from: classes3.dex */
+public final class pu9 {
+    public final long a;
+    public final File b;
+    public volatile long c;
+    public volatile boolean d;
+    public volatile boolean e;
 
-    public /* synthetic */ pu9(NativeInstance nativeInstance, byte b) {
-        this.a = b;
-        this.b = nativeInstance;
-    }
-
-    @Override // java.lang.Runnable
-    public final void run() {
-        byte b = this.a;
-        this.b.stopGroup();
+    public pu9(long j, File file) {
+        this.a = j;
+        this.b = file;
     }
 }

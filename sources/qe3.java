@@ -1,23 +1,23 @@
 // default package
 
-/* compiled from: r8-map-id-f62e236920763c998eb624a0ee24bec0d616b5d14d253ce5ce80e1d3a8d76c43 */
+import java.util.concurrent.Executor;
+import java.util.logging.Logger;
+
+/* compiled from: r8-map-id-a1fbd2bd6d1f506293aad2a8b3024b9d8b92e90e827b38a0958e3a1a37fff2c9 */
 /* loaded from: classes.dex */
-public abstract class qe3 {
-    public final int a;
-    public final y6c b;
-    public final int c;
-    public final jq4 d;
+public final class qe3 {
+    public static final Logger f = Logger.getLogger(gbc.class.getName());
+    public final no3 a;
+    public final Executor b;
+    public final bk7 c;
+    public final nx9 d;
+    public final nx9 e;
 
-    public qe3(int i, y6c y6cVar, int i2) {
-        this.a = i;
-        this.b = y6cVar;
-        this.c = i2;
-        this.d = y6cVar.d[i2];
-    }
-
-    public abstract int a();
-
-    public boolean b(qe3 qe3Var) {
-        return false;
+    public qe3(Executor executor, bk7 bk7Var, no3 no3Var, nx9 nx9Var, nx9 nx9Var2) {
+        this.b = executor;
+        this.c = bk7Var;
+        this.a = no3Var;
+        this.d = nx9Var;
+        this.e = nx9Var2;
     }
 }

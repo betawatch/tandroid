@@ -1,28 +1,48 @@
 // default package
 
-import java.util.HashMap;
-import java.util.Iterator;
-import java.util.Set;
-
-/* compiled from: r8-map-id-f62e236920763c998eb624a0ee24bec0d616b5d14d253ce5ce80e1d3a8d76c43 */
+/* compiled from: r8-map-id-a1fbd2bd6d1f506293aad2a8b3024b9d8b92e90e827b38a0958e3a1a37fff2c9 */
 /* loaded from: classes.dex */
-public final class dm7 {
-    public final HashMap a = new HashMap();
+public final class dm7 implements yj7 {
+    public final long a;
+    public final long b;
+    public final long c;
 
-    public dm7(Set set) {
-        HashMap hashMap = new HashMap();
-        Iterator it = set.iterator();
-        while (it.hasNext()) {
-            cm7 cm7Var = (cm7) it.next();
-            cm7Var.getClass();
-            if (this.a.containsKey(kp5.class)) {
-                Integer num = (Integer) hashMap.get(kp5.class);
-                x1f.h(num);
-                if (num.intValue() <= 0) {
-                }
-            }
-            this.a.put(kp5.class, cm7Var.a);
-            hashMap.put(kp5.class, 0);
+    public dm7(long j, long j2, long j3) {
+        this.a = j;
+        this.b = j2;
+        this.c = j3;
+    }
+
+    @Override // yj7
+    public final dr4 a() {
+        return null;
+    }
+
+    @Override // yj7
+    public final byte[] c() {
+        return null;
+    }
+
+    public final boolean equals(Object obj) {
+        if (this == obj) {
+            return true;
         }
+        if (!(obj instanceof dm7)) {
+            return false;
+        }
+        dm7 dm7Var = (dm7) obj;
+        return this.a == dm7Var.a && this.b == dm7Var.b && this.c == dm7Var.c;
+    }
+
+    public final int hashCode() {
+        return rze.b(this.c) + ((rze.b(this.b) + ((rze.b(this.a) + 527) * 31)) * 31);
+    }
+
+    public final String toString() {
+        return "Mp4Timestamp: creation time=" + this.a + ", modification time=" + this.b + ", timescale=" + this.c;
+    }
+
+    @Override // yj7
+    public final void b(ix6 ix6Var) {
     }
 }

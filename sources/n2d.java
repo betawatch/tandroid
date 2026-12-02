@@ -1,119 +1,34 @@
 // default package
 
 import android.content.Context;
-import android.graphics.PointF;
-import android.view.ViewGroup;
+import android.graphics.Canvas;
+import android.view.View;
+import org.telegram.ui.WallpapersListActivity;
 
-/* compiled from: r8-map-id-f62e236920763c998eb624a0ee24bec0d616b5d14d253ce5ce80e1d3a8d76c43 */
+/* compiled from: r8-map-id-a1fbd2bd6d1f506293aad2a8b3024b9d8b92e90e827b38a0958e3a1a37fff2c9 */
 /* loaded from: classes2.dex */
-public final class n2d extends o54 {
-    public final rg6 s0;
-    public boolean t0;
-    public int u0;
-    public int v0;
-    public final k2d w0;
+public final class n2d extends View {
+    public int a;
+    public final /* synthetic */ WallpapersListActivity b;
 
-    public n2d(Context context, PointF pointF, int i, k2d k2dVar, float f, int i2) {
-        super(context, pointF);
-        rg6 rg6Var = new rg6(context, f);
-        this.s0 = rg6Var;
-        rg6Var.setMaxWidth(i2);
-        rg6Var.e(0, this.u0);
-        this.w0 = k2dVar;
-        String str = k2dVar.c;
-        String a = k2dVar.a();
-        rg6Var.d(i, str);
-        rg6Var.setText(a);
-        m();
-        addView(rg6Var, vxe.e(-2, -2, 51));
-        setClipChildren(false);
-        setClipToPadding(false);
-        k();
+    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
+    public n2d(WallpapersListActivity wallpapersListActivity, Context context) {
+        super(context);
+        this.b = wallpapersListActivity;
     }
 
-    @Override // o54
-    public final n54 a() {
-        return new m2d(this, getContext());
-    }
-
-    public int getColor() {
-        return this.u0;
-    }
-
-    @Override // o54
-    public float getMaxScale() {
-        return 1.5f;
-    }
-
-    @Override // o54
-    public ra9 getSelectionBounds() {
-        ViewGroup viewGroup = (ViewGroup) getParent();
-        if (viewGroup == null) {
-            return new ra9();
+    @Override // android.view.View
+    public final void onDraw(Canvas canvas) {
+        WallpapersListActivity wallpapersListActivity = this.b;
+        wallpapersListActivity.s.setColor(this.a);
+        canvas.drawCircle(ol.M(25.0f), ol.M(31.0f), ol.M(18.0f), wallpapersListActivity.s);
+        if (this.a == xtb.w0(null, xtb.d6, false)) {
+            canvas.drawCircle(ol.M(25.0f), ol.M(31.0f), ol.M(18.0f), wallpapersListActivity.w);
         }
-        float scaleX = viewGroup.getScaleX();
-        float M = (gl.M(64.0f) / scaleX) + (getScale() * getMeasuredWidth());
-        float M2 = (gl.M(64.0f) / scaleX) + (getScale() * getMeasuredHeight());
-        float e = nm9.e(M, 2.0f, getPositionX(), scaleX);
-        return new ra9(e, nm9.e(M2, 2.0f, getPositionY(), scaleX), ((M * scaleX) + e) - e, M2 * scaleX);
     }
 
-    @Override // o54
-    public float getStickyPaddingBottom() {
-        return this.s0.K;
-    }
-
-    @Override // o54
-    public float getStickyPaddingLeft() {
-        return this.s0.J;
-    }
-
-    @Override // o54
-    public float getStickyPaddingRight() {
-        return this.s0.J;
-    }
-
-    @Override // o54
-    public float getStickyPaddingTop() {
-        return this.s0.K;
-    }
-
-    public int getType() {
-        return this.v0;
-    }
-
-    public int getTypesCount() {
-        return this.s0.getTypesCount() - (!this.t0 ? 1 : 0);
-    }
-
-    @Override // android.widget.FrameLayout, android.view.ViewGroup, android.view.View
-    public final void onLayout(boolean z, int i, int i2, int i3, int i4) {
-        super.onLayout(z, i, i2, i3, i4);
-        k();
-    }
-
-    @Override // android.widget.FrameLayout, android.view.View
+    @Override // android.view.View
     public final void onMeasure(int i, int i2) {
-        super.onMeasure(i, i2);
-        k();
-    }
-
-    public void setColor(int i) {
-        this.t0 = true;
-        this.u0 = i;
-    }
-
-    @Override // o54
-    public void setIsVideo(boolean z) {
-        this.s0.setIsVideo(true);
-    }
-
-    public void setMaxWidth(int i) {
-        this.s0.setMaxWidth(i);
-    }
-
-    public void setType(int i) {
-        this.v0 = i;
-        this.s0.e(i, this.u0);
+        setMeasuredDimension(ol.M(50.0f), ol.M(62.0f));
     }
 }

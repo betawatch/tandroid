@@ -1,60 +1,20 @@
 // default package
 
-import android.content.Context;
+import android.webkit.JavascriptInterface;
 
-/* compiled from: r8-map-id-f62e236920763c998eb624a0ee24bec0d616b5d14d253ce5ce80e1d3a8d76c43 */
+/* compiled from: r8-map-id-a1fbd2bd6d1f506293aad2a8b3024b9d8b92e90e827b38a0958e3a1a37fff2c9 */
 /* loaded from: classes2.dex */
-public final class kx3 extends c86 {
-    public final /* synthetic */ byte q;
-    public final /* synthetic */ Object r;
+public final class kx3 {
+    public final /* synthetic */ lx3 a;
 
-    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
-    public /* synthetic */ kx3(byte b, Context context, Object obj) {
-        super(context, 2);
-        this.q = b;
-        this.r = obj;
+    public kx3(lx3 lx3Var) {
+        this.a = lx3Var;
     }
 
-    @Override // c86, vc9
-    public final void e() {
-        byte b = this.q;
-        Object obj = this.r;
-        switch (b) {
-            case 0:
-                ((nx3) obj).j3 = true;
-                break;
-            case 1:
-                ((w34) obj).g0 = true;
-                break;
-            case 4:
-                ((i6a) obj).y1 = true;
-                break;
-        }
-    }
-
-    @Override // c86
-    public final void i() {
-        byte b = this.q;
-        Object obj = this.r;
-        switch (b) {
-            case 0:
-                ((nx3) obj).j3 = false;
-                break;
-            case 1:
-                ((w34) obj).g0 = false;
-                break;
-            case 2:
-                ((x14) obj).Q.g0 = false;
-                break;
-            case 3:
-                ((w4a) obj).R.y1 = false;
-                break;
-            case 4:
-                ((i6a) obj).y1 = false;
-                break;
-            default:
-                ((w4a) obj).R.y1 = false;
-                break;
+    @JavascriptInterface
+    public void postEvent(String str, String str2) {
+        if ("loaded".equals(str)) {
+            ol.d3(new bf3(this, (byte) 28));
         }
     }
 }

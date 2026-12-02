@@ -1,82 +1,30 @@
 // default package
 
-import android.content.Context;
-import android.graphics.Canvas;
-import android.graphics.drawable.Drawable;
-import android.view.MotionEvent;
-import android.view.View;
-import android.widget.FrameLayout;
-import android.widget.TextView;
-import org.telegram.tgnet.TLObject;
+import java.nio.ByteBuffer;
+import org.webrtc.JniCommon;
 
-/* compiled from: r8-map-id-f62e236920763c998eb624a0ee24bec0d616b5d14d253ce5ce80e1d3a8d76c43 */
-/* loaded from: classes2.dex */
-public final class yy5 extends FrameLayout {
-    public final /* synthetic */ dz5 a;
+/* compiled from: r8-map-id-a1fbd2bd6d1f506293aad2a8b3024b9d8b92e90e827b38a0958e3a1a37fff2c9 */
+/* loaded from: classes3.dex */
+public final /* synthetic */ class yy5 implements Runnable {
+    public final /* synthetic */ byte a;
+    public final /* synthetic */ ByteBuffer b;
 
-    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
-    public yy5(dz5 dz5Var, Context context) {
-        super(context);
-        this.a = dz5Var;
+    public /* synthetic */ yy5(ByteBuffer byteBuffer, byte b) {
+        this.a = b;
+        this.b = byteBuffer;
     }
 
-    @Override // android.view.View
-    public final void onDraw(Canvas canvas) {
-        dz5 dz5Var = this.a;
-        Drawable drawable = dz5Var.h1;
-        drawable.setBounds(0, dz5Var.q1 - dz5Var.r0, getMeasuredWidth(), getMeasuredHeight());
-        drawable.draw(canvas);
-    }
-
-    @Override // android.view.ViewGroup
-    public final boolean onInterceptTouchEvent(MotionEvent motionEvent) {
-        if (motionEvent.getAction() == 0) {
-            dz5 dz5Var = this.a;
-            if (dz5Var.q1 != 0 && motionEvent.getY() < dz5Var.q1) {
-                dz5Var.dismiss();
-                return true;
-            }
+    @Override // java.lang.Runnable
+    public final void run() {
+        byte b = this.a;
+        ByteBuffer byteBuffer = this.b;
+        switch (b) {
+            case 0:
+                JniCommon.nativeFreeByteBuffer(byteBuffer);
+                break;
+            default:
+                JniCommon.nativeFreeByteBuffer(byteBuffer);
+                break;
         }
-        return super.onInterceptTouchEvent(motionEvent);
-    }
-
-    @Override // android.widget.FrameLayout, android.view.ViewGroup, android.view.View
-    public final void onLayout(boolean z, int i, int i2, int i3, int i4) {
-        super.onLayout(z, i, i2, i3, i4);
-        this.a.C0();
-    }
-
-    @Override // android.widget.FrameLayout, android.view.View
-    public final void onMeasure(int i, int i2) {
-        int size = View.MeasureSpec.getSize(i2) - gl.m;
-        dz5 dz5Var = this.a;
-        TextView textView = dz5Var.n1;
-        measureChildWithMargins(textView, i, 0, i2, 0);
-        int measuredHeight = textView.getMeasuredHeight();
-        zy5 zy5Var = dz5Var.l1;
-        ((FrameLayout.LayoutParams) zy5Var.getLayoutParams()).topMargin = gl.M(65.0f) + measuredHeight;
-        getMeasuredWidth();
-        int v = nm9.v(55.0f, nm9.y(58.0f, dz5Var.o1.size(), gl.M(80.0f)) + dz5Var.r0, measuredHeight);
-        int i3 = size / 5;
-        int i4 = v < i3 * 3 ? size - v : i3 << 1;
-        if (zy5Var.getPaddingTop() != i4) {
-            dz5Var.p1 = true;
-            zy5Var.setPadding(0, i4, 0, 0);
-            dz5Var.p1 = false;
-        }
-        super.onMeasure(i, View.MeasureSpec.makeMeasureSpec(size, TLObject.FLAG_30));
-    }
-
-    @Override // android.view.View
-    public final boolean onTouchEvent(MotionEvent motionEvent) {
-        return !this.a.I && super.onTouchEvent(motionEvent);
-    }
-
-    @Override // android.view.View, android.view.ViewParent
-    public final void requestLayout() {
-        if (this.a.p1) {
-            return;
-        }
-        super.requestLayout();
     }
 }

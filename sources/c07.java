@@ -1,25 +1,16 @@
 // default package
 
-import android.content.Context;
-import android.os.Bundle;
-import java.util.HashMap;
-
-/* compiled from: r8-map-id-f62e236920763c998eb624a0ee24bec0d616b5d14d253ce5ce80e1d3a8d76c43 */
+/* compiled from: r8-map-id-a1fbd2bd6d1f506293aad2a8b3024b9d8b92e90e827b38a0958e3a1a37fff2c9 */
 /* loaded from: classes.dex */
 public final class c07 {
-    public static final Object c = new Object();
-    public static final HashMap d = new HashMap();
-    public final b17 a;
-    public yz6 b;
+    public final i07 a;
+    public final b07 b;
+    public a07 c = a07.c;
+    public int d;
+    public long e;
 
-    public c07(Context context, String str, tk8 tk8Var, de9 de9Var, de9 de9Var2, de9 de9Var3, kpf kpfVar, Bundle bundle, Bundle bundle2, ik0 ik0Var) {
-        synchronized (c) {
-            HashMap hashMap = d;
-            if (hashMap.containsKey(str)) {
-                throw new IllegalStateException("Session ID must be unique. ID=".concat(str));
-            }
-            hashMap.put(str, this);
-        }
-        this.a = new b17(this, context, str, tk8Var, de9Var, de9Var2, de9Var3, kpfVar, bundle, bundle2, ik0Var);
+    public c07(i07 i07Var, b07 b07Var) {
+        this.a = i07Var;
+        this.b = b07Var;
     }
 }

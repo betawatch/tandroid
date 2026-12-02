@@ -1,50 +1,119 @@
 // default package
 
-import j$.util.concurrent.ConcurrentHashMap;
-import org.telegram.messenger.MediaController;
-import org.telegram.ui.o;
+import j$.util.Map;
+import java.util.Arrays;
+import java.util.Collection;
+import java.util.Iterator;
+import java.util.Map;
+import java.util.Set;
+import java.util.function.BiConsumer;
+import java.util.function.BiFunction;
+import java.util.function.Function;
 
-/* compiled from: r8-map-id-f62e236920763c998eb624a0ee24bec0d616b5d14d253ce5ce80e1d3a8d76c43 */
-/* loaded from: classes2.dex */
-public final /* synthetic */ class bt implements Runnable {
-    public final /* synthetic */ byte a;
-    public final /* synthetic */ float b;
-    public final /* synthetic */ kr7 c;
-    public final /* synthetic */ Object d;
+/* compiled from: r8-map-id-a1fbd2bd6d1f506293aad2a8b3024b9d8b92e90e827b38a0958e3a1a37fff2c9 */
+/* loaded from: classes.dex */
+public final class bt extends lra implements Map, j$.util.Map {
+    public xs d;
+    public zs e;
+    public vs f;
 
-    public /* synthetic */ bt(kr7 kr7Var, Object obj, float f, byte b) {
-        this.a = b;
-        this.c = kr7Var;
-        this.d = obj;
-        this.b = f;
+    @Override // java.util.Map, j$.util.Map
+    public final /* synthetic */ Object compute(Object obj, BiFunction biFunction) {
+        return Map.-CC.$default$compute(this, obj, biFunction);
     }
 
-    @Override // java.lang.Runnable
-    public final void run() {
-        byte b = this.a;
-        float f = this.b;
-        Object obj = this.d;
-        kr7 kr7Var = this.c;
-        switch (b) {
-            case 0:
-                o oVar = (o) kr7Var;
-                hx5 hx5Var = (hx5) obj;
-                oVar.i0.N.c(true, 0.0f);
-                hx5Var.p = new gt(oVar, f, (byte) 0);
-                hx5Var.c0();
-                break;
-            default:
-                MediaController mediaController = (MediaController) kr7Var;
-                z77 z77Var = (z77) obj;
-                ConcurrentHashMap concurrentHashMap = MediaController.W1;
-                if (mediaController.j0 != null && mediaController.v0 != null && !mediaController.h0) {
-                    if (mediaController.K(z77Var)) {
-                        mediaController.k0(mediaController.v0, f);
-                    }
-                    mediaController.j0.g0();
-                    break;
-                }
-                break;
+    @Override // java.util.Map, j$.util.Map
+    public final /* synthetic */ Object computeIfAbsent(Object obj, Function function) {
+        return Map.-CC.$default$computeIfAbsent(this, obj, function);
+    }
+
+    @Override // java.util.Map, j$.util.Map
+    public final /* synthetic */ Object computeIfPresent(Object obj, BiFunction biFunction) {
+        return Map.-CC.$default$computeIfPresent(this, obj, biFunction);
+    }
+
+    @Override // java.util.Map
+    public final Set entrySet() {
+        xs xsVar = this.d;
+        if (xsVar != null) {
+            return xsVar;
         }
+        xs xsVar2 = new xs(this, (byte) 0);
+        this.d = xsVar2;
+        return xsVar2;
+    }
+
+    @Override // java.util.Map, j$.util.Map
+    public final /* synthetic */ void forEach(BiConsumer biConsumer) {
+        Map.-CC.$default$forEach(this, biConsumer);
+    }
+
+    public final boolean j(Collection collection) {
+        Iterator it = collection.iterator();
+        while (it.hasNext()) {
+            if (!super.containsKey(it.next())) {
+                return false;
+            }
+        }
+        return true;
+    }
+
+    public final boolean k(Collection collection) {
+        int i = this.c;
+        Iterator it = collection.iterator();
+        while (it.hasNext()) {
+            super.remove(it.next());
+        }
+        return i != this.c;
+    }
+
+    @Override // java.util.Map
+    public final Set keySet() {
+        zs zsVar = this.e;
+        if (zsVar != null) {
+            return zsVar;
+        }
+        zs zsVar2 = new zs(this);
+        this.e = zsVar2;
+        return zsVar2;
+    }
+
+    @Override // java.util.Map, j$.util.Map
+    public final /* synthetic */ Object merge(Object obj, Object obj2, BiFunction biFunction) {
+        return Map.-CC.$default$merge(this, obj, obj2, biFunction);
+    }
+
+    @Override // java.util.Map
+    public final void putAll(java.util.Map map) {
+        int size = map.size() + this.c;
+        int i = this.c;
+        int[] iArr = this.a;
+        if (iArr.length < size) {
+            this.a = Arrays.copyOf(iArr, size);
+            this.b = Arrays.copyOf(this.b, size << 1);
+        }
+        if (this.c != i) {
+            ig.b();
+            return;
+        }
+        for (Map.Entry entry : map.entrySet()) {
+            put(entry.getKey(), entry.getValue());
+        }
+    }
+
+    @Override // java.util.Map, j$.util.Map
+    public final /* synthetic */ void replaceAll(BiFunction biFunction) {
+        Map.-CC.$default$replaceAll(this, biFunction);
+    }
+
+    @Override // java.util.Map
+    public final Collection values() {
+        vs vsVar = this.f;
+        if (vsVar != null) {
+            return vsVar;
+        }
+        vs vsVar2 = new vs(this);
+        this.f = vsVar2;
+        return vsVar2;
     }
 }

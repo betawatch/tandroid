@@ -1,102 +1,43 @@
 // default package
 
-/* compiled from: r8-map-id-f62e236920763c998eb624a0ee24bec0d616b5d14d253ce5ce80e1d3a8d76c43 */
-/* loaded from: classes3.dex */
-public final /* synthetic */ class ja8 implements shc {
-    public final /* synthetic */ byte a;
-    public final /* synthetic */ sa8 b;
-    public final /* synthetic */ wa8 c;
+import android.graphics.Paint;
+import org.telegram.tgnet.TLRPC;
 
-    public /* synthetic */ ja8(sa8 sa8Var, wa8 wa8Var, byte b) {
-        this.a = b;
-        this.b = sa8Var;
-        this.c = wa8Var;
+/* compiled from: r8-map-id-a1fbd2bd6d1f506293aad2a8b3024b9d8b92e90e827b38a0958e3a1a37fff2c9 */
+/* loaded from: classes2.dex */
+public final class ja8 implements w57 {
+    public final /* synthetic */ ob8 a;
+
+    public ja8(ob8 ob8Var) {
+        this.a = ob8Var;
     }
 
-    @Override // shc
-    public final void a(Object obj, Object obj2, Object obj3, Object obj4) {
-        byte b = this.a;
-        wa8 wa8Var = this.c;
-        sa8 sa8Var = this.b;
-        switch (b) {
-            case 0:
-                Long l = (Long) obj;
-                Runnable runnable = (Runnable) obj2;
-                Boolean bool = (Boolean) obj3;
-                long currentTimeMillis = System.currentTimeMillis();
-                ya8 ya8Var = sa8Var.x;
-                m30 m30Var = ya8Var.C2;
-                nhb nhbVar = (nhb) m30Var.c;
-                if (nhbVar != null) {
-                    nhbVar.firstFrameRendered = false;
-                    m30Var.a = false;
-                    nhbVar.setOnReadyListener(new j98(runnable, currentTimeMillis, (byte) 1));
-                    ((fhb) ya8Var.G1).g(false);
-                    w69 w69Var = ya8Var.p0;
-                    if (w69Var != null) {
-                        w69Var.setAnimation(wa8Var.u);
-                    }
-                    if (ya8Var.H2 > 0 && l.longValue() > ya8Var.H2 - 1400) {
-                        l = 0L;
-                    }
-                    ya8Var.O0(l.longValue(), true);
-                    ya8Var.J3 = false;
-                    gl.e3(runnable, 400L);
-                    if (bool.booleanValue()) {
-                        ya8Var.c1(false);
-                        break;
-                    }
-                } else {
-                    ((fhb) ya8Var.G1).g(false);
-                    ya8Var.setActive(true);
-                    ya8Var.J3 = false;
-                    ya8Var.Y0 = new gu2(runnable, (byte) 6);
-                    if (bool.booleanValue()) {
-                        ya8Var.c1(false);
-                    }
-                    gl.e3(runnable, 400L);
-                    break;
-                }
-                break;
-            default:
-                Long l2 = (Long) obj;
-                Runnable runnable2 = (Runnable) obj2;
-                Boolean bool2 = (Boolean) obj3;
-                long currentTimeMillis2 = System.currentTimeMillis();
-                ya8 ya8Var2 = sa8Var.x;
-                m30 m30Var2 = ya8Var2.C2;
-                nhb nhbVar2 = (nhb) m30Var2.c;
-                if (nhbVar2 != null) {
-                    nhbVar2.firstFrameRendered = false;
-                    m30Var2.a = false;
-                    nhbVar2.setOnReadyListener(new j98(runnable2, currentTimeMillis2, (byte) 2));
-                    ((fhb) ya8Var2.G1).g(false);
-                    w69 w69Var2 = ya8Var2.p0;
-                    if (w69Var2 != null) {
-                        w69Var2.setAnimation(wa8Var.u);
-                    }
-                    if (ya8Var2.H2 > 0 && l2.longValue() > ya8Var2.H2 - 1400) {
-                        l2 = 0L;
-                    }
-                    ya8Var2.O0(l2.longValue(), true);
-                    ya8Var2.J3 = false;
-                    gl.e3(runnable2, 400L);
-                    if (bool2.booleanValue()) {
-                        ya8Var2.c1(false);
-                        break;
-                    }
-                } else {
-                    ((fhb) ya8Var2.G1).g(false);
-                    ya8Var2.setActive(true);
-                    ya8Var2.J3 = false;
-                    ya8Var2.Y0 = new gu2(runnable2, (byte) 7);
-                    if (bool2.booleanValue()) {
-                        ya8Var2.c1(false);
-                    }
-                    gl.e3(runnable2, 400L);
-                    break;
-                }
-                break;
-        }
+    @Override // w57
+    public final void F0(String str) {
+        ga8 ga8Var = this.a.V1;
+        ga8Var.a0();
+        ga8Var.V0.d(str);
+    }
+
+    @Override // w57
+    public final Paint.FontMetricsInt Z() {
+        return this.a.V1.getEditField().getPaint().getFontMetricsInt();
+    }
+
+    @Override // w57
+    public final void m0(TLRPC.TL_document tL_document, String str, Object obj) {
+        ob8 ob8Var = this.a;
+        qj.X(ob8Var.w2, ob8Var.v1, 1, new iv0(this, tL_document, str, obj, (byte) 13));
+    }
+
+    @Override // w57
+    public final void y(TLRPC.BotInlineResult botInlineResult, boolean z, int i) {
+        ob8 ob8Var = this.a;
+        qj.X(ob8Var.w2, ob8Var.v1, 1, new o42(this, botInlineResult, z, i, (byte) 1));
+    }
+
+    @Override // w57
+    public final void z0(int i, int i2, CharSequence charSequence, boolean z) {
+        this.a.V1.y1(i, i2, charSequence, z);
     }
 }

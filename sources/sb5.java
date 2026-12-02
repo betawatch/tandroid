@@ -1,57 +1,46 @@
 // default package
 
-import android.view.View;
-import androidx.recyclerview.widget.RecyclerView;
-import org.telegram.ui.ActionBar.a;
+import android.widget.LinearLayout;
+import org.telegram.ui.LaunchActivity;
 
-/* compiled from: r8-map-id-f62e236920763c998eb624a0ee24bec0d616b5d14d253ce5ce80e1d3a8d76c43 */
+/* compiled from: r8-map-id-a1fbd2bd6d1f506293aad2a8b3024b9d8b92e90e827b38a0958e3a1a37fff2c9 */
 /* loaded from: classes2.dex */
-public final class sb5 extends pc9 {
-    public final /* synthetic */ jc5 a;
+public final class sb5 extends LinearLayout {
+    public boolean a;
+    public final /* synthetic */ fv7 b;
+    public final /* synthetic */ ob5 c;
+    public final /* synthetic */ pb5 d;
 
-    public sb5(jc5 jc5Var) {
-        this.a = jc5Var;
+    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
+    public sb5(LaunchActivity launchActivity, fv7 fv7Var, ob5 ob5Var, pb5 pb5Var) {
+        super(launchActivity);
+        this.b = fv7Var;
+        this.c = ob5Var;
+        this.d = pb5Var;
+        this.a = false;
     }
 
-    @Override // pc9
-    public final void a(RecyclerView recyclerView, int i) {
-        eb9 eb9Var;
-        jc5 jc5Var = this.a;
-        rb5 rb5Var = jc5Var.F1;
-        if (i != 0) {
-            lj5 lj5Var = jc5Var.b2;
-            if (lj5Var != null) {
-                lj5Var.a();
-            }
-            lj5 lj5Var2 = jc5Var.c2;
-            if (lj5Var2 != null) {
-                lj5Var2.a();
-                return;
-            }
-            return;
-        }
-        float M = jc5Var.o2 - gl.M(74.0f);
-        rb5Var.getChildAt(0);
-        if (M + jc5Var.r0 >= a.getCurrentActionBarHeight() || !rb5Var.canScrollVertically(1) || (eb9Var = (eb9) rb5Var.L(0)) == null) {
-            return;
-        }
-        View view = eb9Var.a;
-        if (view.getTop() > 0) {
-            rb5Var.A0(0, view.getTop(), null);
-        }
+    @Override // android.widget.LinearLayout, android.view.View
+    public final void onMeasure(int i, int i2) {
+        this.a = true;
+        fv7 fv7Var = this.b;
+        fv7Var.setItemCount(5);
+        ob5 ob5Var = this.c;
+        ob5Var.setItemCount(5);
+        pb5 pb5Var = this.d;
+        pb5Var.setItemCount(5);
+        fv7Var.getLayoutParams().height = ol.M(54.0f) * 5;
+        ob5Var.getLayoutParams().height = ol.M(54.0f) * 5;
+        pb5Var.getLayoutParams().height = ol.M(54.0f) * 5;
+        this.a = false;
+        super.onMeasure(i, i2);
     }
 
-    @Override // pc9
-    public final void b(RecyclerView recyclerView, int i, int i2) {
-        yd2 yd2Var;
-        jc5 jc5Var = this.a;
-        if (jc5Var.F1.getChildCount() <= 0 || (yd2Var = jc5Var.P2) == null) {
+    @Override // android.view.View, android.view.ViewParent
+    public final void requestLayout() {
+        if (this.a) {
             return;
         }
-        if (!yd2Var.u && !yd2Var.t && jc5Var.N1.M0() > jc5Var.E1.G - 5) {
-            jc5Var.P2.l(false);
-        }
-        jc5Var.A1();
-        jc5Var.b.invalidate();
+        super.requestLayout();
     }
 }

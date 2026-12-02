@@ -1,42 +1,55 @@
 // default package
 
-/* compiled from: r8-map-id-f62e236920763c998eb624a0ee24bec0d616b5d14d253ce5ce80e1d3a8d76c43 */
-/* loaded from: classes.dex */
-public abstract /* synthetic */ class ild {
-    public static final String[] a = {"audio/mpeg-L1", "audio/mpeg-L2", "audio/mpeg"};
-    public static final int[] b = {44100, 48000, 32000};
-    public static final int[] c = {32000, 64000, 96000, 128000, 160000, 192000, 224000, 256000, 288000, 320000, 352000, 384000, 416000, 448000};
-    public static final int[] d = {32000, 48000, 56000, 64000, 80000, 96000, 112000, 128000, 144000, 160000, 176000, 192000, 224000, 256000};
-    public static final int[] e = {32000, 48000, 56000, 64000, 80000, 96000, 112000, 128000, 160000, 192000, 224000, 256000, 320000, 384000};
-    public static final int[] f = {32000, 40000, 48000, 56000, 64000, 80000, 96000, 112000, 128000, 160000, 192000, 224000, 256000, 320000};
-    public static final int[] g = {8000, cd1.AUDIO_CONTENT_SAMPLING_RATE, 24000, 32000, 40000, 48000, 56000, 64000, 80000, 96000, 112000, 128000, 144000, 160000};
+import java.util.Arrays;
 
-    public static int a(int i) {
-        int i2;
-        int i3;
-        int i4;
-        int i5;
-        if ((i & (-2097152)) != -2097152 || (i2 = (i >>> 19) & 3) == 1 || (i3 = (i >>> 17) & 3) == 0 || (i4 = (i >>> 12) & 15) == 0 || i4 == 15 || (i5 = (i >>> 10) & 3) == 3) {
-            return -1;
+/* compiled from: r8-map-id-a1fbd2bd6d1f506293aad2a8b3024b9d8b92e90e827b38a0958e3a1a37fff2c9 */
+/* loaded from: classes3.dex */
+public abstract class ild {
+    public static ew4[] a(ew4[] ew4VarArr, ew4[] ew4VarArr2, long[] jArr) {
+        int i;
+        ew4[] ew4VarArr3 = (ew4[]) ew4VarArr2.clone();
+        Arrays.sort(ew4VarArr3, new b23((byte) 22));
+        long[] jArr2 = new long[ew4VarArr3.length];
+        for (int i2 = 0; i2 < ew4VarArr3.length; i2++) {
+            jArr2[i2] = ew4VarArr3[i2].b();
         }
-        int i6 = b[i5];
-        if (i2 == 2) {
-            i6 /= 2;
-        } else if (i2 == 0) {
-            i6 /= 4;
+        ew4[] ew4VarArr4 = new ew4[ew4VarArr.length];
+        int i3 = 0;
+        boolean z = false;
+        for (ew4 ew4Var : ew4VarArr) {
+            long b = ew4Var.b();
+            int binarySearch = Arrays.binarySearch(jArr2, b);
+            if (binarySearch >= 0) {
+                if (ew4Var.c(ew4VarArr3[binarySearch])) {
+                    ew4VarArr3[binarySearch] = ew4Var;
+                }
+                z = true;
+            } else {
+                if (Arrays.binarySearch(jArr, b) >= 0) {
+                    ew4VarArr4[i3] = ew4Var;
+                    i3++;
+                }
+                z = true;
+            }
         }
-        int i7 = (i >>> 9) & 1;
-        if (i3 == 3) {
-            return rw6.z(i2 == 3 ? c[i4 - 1] : d[i4 - 1], 12, i6, i7) << 2;
+        ew4[] ew4VarArr5 = new ew4[ew4VarArr3.length];
+        int i4 = 0;
+        for (ew4 ew4Var2 : ew4VarArr3) {
+            if (Arrays.binarySearch(jArr, ew4Var2.b()) >= 0) {
+                ew4VarArr5[i4] = ew4Var2;
+                i4++;
+            }
         }
-        int i8 = i2 == 3 ? i3 == 2 ? e[i4 - 1] : f[i4 - 1] : g[i4 - 1];
-        int i9 = or7.Z1;
-        if (i2 == 3) {
-            return rw6.z(i8, or7.Z1, i6, i7);
+        b23 b23Var = ew4.k;
+        Arrays.sort(ew4VarArr5, 0, i4, b23Var);
+        if (!z) {
+            for (0; i < i4; i + 1) {
+                ew4 ew4Var3 = ew4VarArr5[i];
+                int binarySearch2 = Arrays.binarySearch(ew4VarArr, ew4Var3, b23Var);
+                i = (binarySearch2 >= 0 && ew4VarArr[binarySearch2] == ew4Var3) ? i + 1 : 0;
+            }
+            return ew4VarArr;
         }
-        if (i3 == 1) {
-            i9 = 72;
-        }
-        return rw6.z(i9, i8, i6, i7);
+        return ex4.e(ew4VarArr4, i3, ew4VarArr5, 0, i4);
     }
 }

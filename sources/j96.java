@@ -1,146 +1,67 @@
 // default package
 
-import android.graphics.CornerPathEffect;
-import android.graphics.Path;
-import android.os.Build;
-import android.text.Layout;
+import java.util.ArrayList;
 
-/* compiled from: r8-map-id-f62e236920763c998eb624a0ee24bec0d616b5d14d253ce5ce80e1d3a8d76c43 */
+/* compiled from: r8-map-id-a1fbd2bd6d1f506293aad2a8b3024b9d8b92e90e827b38a0958e3a1a37fff2c9 */
 /* loaded from: classes2.dex */
-public class j96 extends ny2 {
-    public static CornerPathEffect w;
-    public static int x;
-    public Layout h;
-    public int i;
-    public float k;
-    public float l;
-    public final boolean m;
-    public int o;
-    public int p;
-    public float q;
-    public float r;
-    public float t;
-    public float v;
-    public float j = -1.0f;
-    public boolean n = true;
-    public float s = Float.MAX_VALUE;
-    public float u = Float.MAX_VALUE;
+public final /* synthetic */ class j96 implements oj, md, rsa {
+    public final /* synthetic */ byte a;
+    public final /* synthetic */ t96 b;
 
-    public j96(boolean z) {
-        this.m = z;
-        this.c = false;
+    public /* synthetic */ j96(t96 t96Var, byte b) {
+        this.a = b;
+        this.b = t96Var;
     }
 
-    public static CornerPathEffect c() {
-        if (w == null || x != gl.M(5.0f)) {
-            int M = gl.M(5.0f);
-            x = M;
-            w = new CornerPathEffect(M);
-        }
-        return w;
-    }
-
-    @Override // ny2, android.graphics.Path
-    public final void addRect(float f, float f2, float f3, float f4, Path.Direction direction) {
-        Layout layout = this.h;
-        if (layout == null) {
-            f(f, f2, f3, f4, direction);
-            return;
-        }
-        try {
-            float f5 = this.l;
-            float f6 = f2 + f5;
-            float f7 = f4 + f5;
-            float f8 = this.j;
-            if (f8 == -1.0f) {
-                this.j = f6;
-            } else if (f8 != f6) {
-                this.j = f6;
-                this.i++;
-            }
-            float lineRight = layout.getLineRight(this.i);
-            float lineLeft = this.h.getLineLeft(this.i);
-            if (f < lineRight) {
-                if (f > lineLeft || f3 > lineLeft) {
-                    if (f3 > lineRight) {
-                        f3 = lineRight;
-                    }
-                    if (f < lineLeft) {
-                        f = lineLeft;
-                    }
-                    float f9 = this.k;
-                    float f10 = f + f9;
-                    float f11 = f3 + f9;
-                    if (Build.VERSION.SDK_INT < 28) {
-                        f7 -= f7 != ((float) this.h.getHeight()) ? this.h.getSpacingAdd() : 0.0f;
-                    } else if (f7 - f6 > this.p) {
-                        f7 = this.l + (f7 != ((float) this.h.getHeight()) ? this.h.getLineBottom(this.i) - this.h.getSpacingAdd() : 0.0f);
-                    }
-                    int i = this.o;
-                    if (i < 0) {
-                        f7 += i;
-                    } else if (i > 0) {
-                        f6 += i;
-                    }
-                    if (this.m) {
-                        f(f10 - (gl.M(5.0f) / 2.0f), f6, f11 + (gl.M(5.0f) / 2.0f), f7, direction);
-                    } else {
-                        f(f10, f6, f11, f7, direction);
-                    }
+    @Override // rsa
+    public final void k(int i) {
+        byte b = this.a;
+        t96 t96Var = this.b;
+        switch (b) {
+            case 2:
+                if (i >= t96Var.P.size()) {
+                    t96Var.x.setText("");
+                    break;
+                } else {
+                    t96Var.x.setText(pf6.s(t96Var.getConnectionsManager().getCurrentTime() + ((Integer) r0.get(i)).intValue(), false));
+                    break;
                 }
-            }
-        } catch (Exception unused) {
+            default:
+                t96Var.G.clearFocus();
+                t96Var.O = true;
+                ArrayList arrayList = t96Var.R;
+                int size = arrayList.size();
+                o96 o96Var = t96Var.G;
+                if (i < size) {
+                    o96Var.setText(((Integer) arrayList.get(i)).toString());
+                } else {
+                    o96Var.setText("");
+                }
+                t96Var.O = false;
+                break;
         }
     }
 
-    public final void d(Layout layout, int i, float f) {
-        e(layout, i, 0.0f, f);
+    @Override // md
+    public final void n(pd pdVar, int i) {
+        t96 t96Var = this.b;
+        t96Var.T.a(t96Var.e);
+        t96Var.finishFragment();
     }
 
-    public final void e(Layout layout, int i, float f, float f2) {
-        int lineCount;
-        if (layout == null) {
-            this.h = null;
-            this.i = 0;
-            this.j = -1.0f;
-            this.k = f;
-            this.l = f2;
-            return;
-        }
-        this.h = layout;
-        this.i = layout.getLineForOffset(i);
-        this.j = -1.0f;
-        this.k = f;
-        this.l = f2;
-        if (Build.VERSION.SDK_INT < 28 || (lineCount = layout.getLineCount()) <= 0) {
-            return;
-        }
-        int i2 = lineCount - 1;
-        this.p = layout.getLineBottom(i2) - layout.getLineTop(i2);
+    @Override // rsa
+    public final void p() {
+        byte b = this.a;
     }
 
-    public final void f(float f, float f2, float f3, float f4, Path.Direction direction) {
-        float f5 = this.r;
-        float f6 = f - f5;
-        float f7 = this.q;
-        float f8 = f2 - f7;
-        float f9 = f3 + f5;
-        float f10 = f4 + f7;
-        this.s = Math.min(this.s, Math.min(f6, f9));
-        this.u = Math.min(this.u, Math.min(f8, f10));
-        this.t = Math.max(this.t, Math.max(f6, f9));
-        this.v = Math.max(this.v, Math.max(f8, f10));
-        super.addRect(f6, f8, f9, f10, direction);
+    @Override // oj
+    public final void y(int i, int i2, boolean z) {
+        this.b.a0(i);
     }
 
-    @Override // ny2, android.graphics.Path
-    public final void reset() {
-        if (this.n) {
-            super.reset();
-        }
+    private final void a() {
     }
 
-    public j96() {
-        this.c = false;
+    private final void b() {
     }
 }

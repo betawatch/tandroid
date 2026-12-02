@@ -1,32 +1,34 @@
 // default package
 
-import android.os.Parcel;
-import android.os.Parcelable;
-import com.google.android.gms.common.api.Status;
-import java.util.ArrayList;
+import java.util.Arrays;
 
-/* compiled from: r8-map-id-f62e236920763c998eb624a0ee24bec0d616b5d14d253ce5ce80e1d3a8d76c43 */
+/* compiled from: r8-map-id-a1fbd2bd6d1f506293aad2a8b3024b9d8b92e90e827b38a0958e3a1a37fff2c9 */
 /* loaded from: classes.dex */
-public final class edd extends c4 implements dj9 {
-    public static final Parcelable.Creator<edd> CREATOR = new lbd((byte) 10);
-    public final ArrayList a;
-    public final String b;
+public final class edd {
+    public final to a;
+    public final bb4 b;
 
-    public edd(String str, ArrayList arrayList) {
-        this.a = arrayList;
-        this.b = str;
+    public /* synthetic */ edd(to toVar, bb4 bb4Var) {
+        this.a = toVar;
+        this.b = bb4Var;
     }
 
-    @Override // dj9
-    public final Status a() {
-        return this.b != null ? Status.e : Status.r;
+    public final boolean equals(Object obj) {
+        if (!(obj instanceof edd)) {
+            return false;
+        }
+        edd eddVar = (edd) obj;
+        return q1f.a(this.a, eddVar.a) && q1f.a(this.b, eddVar.b);
     }
 
-    @Override // android.os.Parcelable
-    public final void writeToParcel(Parcel parcel, int i) {
-        int r = y3f.r(parcel, 20293);
-        y3f.n(parcel, 1, this.a);
-        y3f.l(parcel, 2, this.b);
-        y3f.s(parcel, r);
+    public final int hashCode() {
+        return Arrays.hashCode(new Object[]{this.a, this.b});
+    }
+
+    public final String toString() {
+        tp4 tp4Var = new tp4(this);
+        tp4Var.a(this.a, "key");
+        tp4Var.a(this.b, "feature");
+        return tp4Var.toString();
     }
 }

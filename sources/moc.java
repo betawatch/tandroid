@@ -1,34 +1,21 @@
 // default package
 
-import android.graphics.Rect;
-import android.os.Build;
-import android.util.Log;
-import android.view.View;
-import java.lang.reflect.Method;
-import java.util.WeakHashMap;
+import android.content.Context;
 
-/* compiled from: r8-map-id-f62e236920763c998eb624a0ee24bec0d616b5d14d253ce5ce80e1d3a8d76c43 */
-/* loaded from: classes.dex */
-public abstract class moc {
-    public static final Method a;
-    public static final boolean b;
+/* compiled from: r8-map-id-a1fbd2bd6d1f506293aad2a8b3024b9d8b92e90e827b38a0958e3a1a37fff2c9 */
+/* loaded from: classes2.dex */
+public final class moc extends voc {
+    public final /* synthetic */ woc u0;
 
-    static {
-        b = Build.VERSION.SDK_INT >= 27;
-        try {
-            Method declaredMethod = View.class.getDeclaredMethod("computeFitSystemWindows", Rect.class, Rect.class);
-            a = declaredMethod;
-            if (declaredMethod.isAccessible()) {
-                return;
-            }
-            declaredMethod.setAccessible(true);
-        } catch (NoSuchMethodException unused) {
-            Log.d("ViewUtils", "Could not find method computeFitSystemWindows. Oh well.");
-        }
+    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
+    public moc(woc wocVar, Context context, boolean z, int i, stb stbVar) {
+        super(i, stbVar, context, z);
+        this.u0 = wocVar;
     }
 
-    public static boolean a(View view) {
-        WeakHashMap weakHashMap = pmc.a;
-        return view.getLayoutDirection() == 1;
+    @Override // voc
+    public final void f(float f, int i, int i2) {
+        super.f(f, i, i2);
+        this.u0.y(f <= 0.5f ? i : i2, i < i2);
     }
 }

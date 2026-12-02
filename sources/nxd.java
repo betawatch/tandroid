@@ -1,85 +1,141 @@
 // default package
 
-import java.util.Arrays;
+import j$.util.DesugarCollections;
+import java.util.AbstractList;
+import java.util.ArrayList;
+import java.util.Collection;
+import java.util.List;
+import java.util.RandomAccess;
 
-/* compiled from: r8-map-id-f62e236920763c998eb624a0ee24bec0d616b5d14d253ce5ce80e1d3a8d76c43 */
 /* loaded from: classes.dex */
-public final class nxd {
-    public final /* synthetic */ byte a;
-    public Object b;
-    public Object c;
-    public Object d;
+public final class nxd extends pld implements yxd, RandomAccess {
+    public final ArrayList b;
 
-    public /* synthetic */ nxd(String str, byte b) {
-        this.a = b;
-        boolean z = false;
-        switch (b) {
-            case 5:
-                is9 is9Var = new is9((byte) 29, z);
-                this.c = is9Var;
-                this.d = is9Var;
-                this.b = str;
-                break;
-            default:
-                is9 is9Var2 = new is9((byte) 27, z);
-                this.c = is9Var2;
-                this.d = is9Var2;
-                this.b = str;
-                break;
-        }
+    static {
+        new nxd(10).a = false;
     }
 
-    public final String toString() {
-        String str = "";
-        switch (this.a) {
-            case 0:
-                StringBuilder sb = new StringBuilder(32);
-                sb.append((String) this.b);
-                sb.append('{');
-                is9 is9Var = (is9) ((is9) this.c).d;
-                while (is9Var != null) {
-                    Object obj = is9Var.c;
-                    sb.append(str);
-                    String str2 = (String) is9Var.b;
-                    if (str2 != null) {
-                        sb.append(str2);
-                        sb.append('=');
-                    }
-                    if (obj == null || !obj.getClass().isArray()) {
-                        sb.append(obj);
-                    } else {
-                        sb.append((CharSequence) Arrays.deepToString(new Object[]{obj}), 1, r5.length() - 1);
-                    }
-                    is9Var = (is9) is9Var.d;
-                    str = ", ";
-                }
-                sb.append('}');
-                return sb.toString();
-            case 5:
-                StringBuilder sb2 = new StringBuilder(32);
-                sb2.append((String) this.b);
-                sb2.append('{');
-                is9 is9Var2 = (is9) ((is9) this.c).d;
-                while (is9Var2 != null) {
-                    Object obj2 = is9Var2.c;
-                    sb2.append(str);
-                    String str3 = (String) is9Var2.b;
-                    if (str3 != null) {
-                        sb2.append(str3);
-                        sb2.append('=');
-                    }
-                    if (obj2 == null || !obj2.getClass().isArray()) {
-                        sb2.append(obj2);
-                    } else {
-                        sb2.append((CharSequence) Arrays.deepToString(new Object[]{obj2}), 1, r5.length() - 1);
-                    }
-                    is9Var2 = (is9) is9Var2.d;
-                    str = ", ";
-                }
-                sb2.append('}');
-                return sb2.toString();
-            default:
-                return super.toString();
+    public nxd(int i) {
+        this(new ArrayList(i));
+    }
+
+    @Override // java.util.AbstractList, java.util.List
+    public final /* synthetic */ void add(int i, Object obj) {
+        h();
+        this.b.add(i, (String) obj);
+        ((AbstractList) this).modCount++;
+    }
+
+    @Override // pld, java.util.AbstractList, java.util.List
+    public final boolean addAll(int i, Collection collection) {
+        h();
+        if (collection instanceof yxd) {
+            collection = ((yxd) collection).c();
         }
+        boolean addAll = this.b.addAll(i, collection);
+        ((AbstractList) this).modCount++;
+        return addAll;
+    }
+
+    @Override // yxd
+    public final List c() {
+        return DesugarCollections.unmodifiableList(this.b);
+    }
+
+    @Override // pld, java.util.AbstractList, java.util.AbstractCollection, java.util.Collection, java.util.List
+    public final void clear() {
+        h();
+        this.b.clear();
+        ((AbstractList) this).modCount++;
+    }
+
+    @Override // wvd
+    public final wvd f(int i) {
+        ArrayList arrayList = this.b;
+        if (i < arrayList.size()) {
+            zf8.d();
+            return null;
+        }
+        ArrayList arrayList2 = new ArrayList(i);
+        arrayList2.addAll(arrayList);
+        return new nxd(arrayList2);
+    }
+
+    @Override // yxd
+    public final yxd g() {
+        return this.a ? new nae(this) : this;
+    }
+
+    /* JADX WARN: Code restructure failed: missing block: B:18:0x0053, code lost:
+    
+        if (ube.a.b(r0, 0, r0.length) != false) goto L17;
+     */
+    @Override // java.util.AbstractList, java.util.List
+    /*
+        Code decompiled incorrectly, please refer to instructions dump.
+    */
+    public final Object get(int i) {
+        String str;
+        ArrayList arrayList = this.b;
+        Object obj = arrayList.get(i);
+        if (obj instanceof String) {
+            return (String) obj;
+        }
+        if (obj instanceof pod) {
+            pod podVar = (pod) obj;
+            str = podVar.size() == 0 ? "" : new String(podVar.b, podVar.h(), podVar.size(), oud.a);
+            int h = podVar.h();
+            if (!ube.a.b(podVar.b, h, podVar.size() + h)) {
+                return str;
+            }
+        } else {
+            byte[] bArr = (byte[]) obj;
+            str = new String(bArr, oud.a);
+        }
+        arrayList.set(i, str);
+        return str;
+    }
+
+    @Override // java.util.AbstractList, java.util.List
+    public final Object remove(int i) {
+        h();
+        Object remove = this.b.remove(i);
+        ((AbstractList) this).modCount++;
+        if (remove instanceof String) {
+            return (String) remove;
+        }
+        if (!(remove instanceof pod)) {
+            return new String((byte[]) remove, oud.a);
+        }
+        pod podVar = (pod) remove;
+        return podVar.size() == 0 ? "" : new String(podVar.b, podVar.h(), podVar.size(), oud.a);
+    }
+
+    @Override // java.util.AbstractList, java.util.List
+    public final Object set(int i, Object obj) {
+        h();
+        Object obj2 = this.b.set(i, (String) obj);
+        if (obj2 instanceof String) {
+            return (String) obj2;
+        }
+        if (!(obj2 instanceof pod)) {
+            return new String((byte[]) obj2, oud.a);
+        }
+        pod podVar = (pod) obj2;
+        return podVar.size() == 0 ? "" : new String(podVar.b, podVar.h(), podVar.size(), oud.a);
+    }
+
+    @Override // java.util.AbstractCollection, java.util.Collection, java.util.List
+    public final int size() {
+        return this.b.size();
+    }
+
+    public nxd(ArrayList arrayList) {
+        this.b = arrayList;
+    }
+
+    @Override // pld, java.util.AbstractCollection, java.util.Collection, java.util.List
+    public final boolean addAll(Collection collection) {
+        return addAll(this.b.size(), collection);
     }
 }

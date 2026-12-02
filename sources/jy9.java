@@ -1,40 +1,72 @@
 // default package
 
-import java.io.Closeable;
+import java.nio.ByteBuffer;
 
-/* compiled from: r8-map-id-f62e236920763c998eb624a0ee24bec0d616b5d14d253ce5ce80e1d3a8d76c43 */
+/* compiled from: r8-map-id-a1fbd2bd6d1f506293aad2a8b3024b9d8b92e90e827b38a0958e3a1a37fff2c9 */
 /* loaded from: classes.dex */
-public final class jy9 implements h66, Closeable {
-    public final String a;
-    public final iy9 b;
-    public boolean c;
+public final class jy9 extends h2 {
+    public static final /* synthetic */ gj4 n;
+    public static final /* synthetic */ gj4 r;
+    public static final /* synthetic */ gj4 s;
+    public static final /* synthetic */ gj4 w;
+    public long e;
+    public long[] f;
+    public int h;
 
-    public jy9(String str, iy9 iy9Var) {
-        this.a = str;
-        this.b = iy9Var;
+    static {
+        va4 va4Var = new va4(jy9.class, "SampleSizeBox.java");
+        n = va4Var.e(va4Var.d("getSampleSize", "com.coremedia.iso.boxes.SampleSizeBox", "", "", "long"));
+        va4Var.e(va4Var.d("setSampleSize", "com.coremedia.iso.boxes.SampleSizeBox", "long", "sampleSize", "void"));
+        va4Var.e(va4Var.d("getSampleSizeAtIndex", "com.coremedia.iso.boxes.SampleSizeBox", "int", "index", "long"));
+        r = va4Var.e(va4Var.d("getSampleCount", "com.coremedia.iso.boxes.SampleSizeBox", "", "", "long"));
+        va4Var.e(va4Var.d("getSampleSizes", "com.coremedia.iso.boxes.SampleSizeBox", "", "", "[J"));
+        s = va4Var.e(va4Var.d("setSampleSizes", "com.coremedia.iso.boxes.SampleSizeBox", "[J", "sampleSizes", "void"));
+        w = va4Var.e(va4Var.d("toString", "com.coremedia.iso.boxes.SampleSizeBox", "", "", "java.lang.String"));
     }
 
-    public final void a(no noVar, c66 c66Var) {
-        noVar.getClass();
-        c66Var.getClass();
-        if (this.c) {
-            rmb.g("Already attached to lifecycleOwner");
+    @Override // h2, z1
+    public final void _parseDetails(ByteBuffer byteBuffer) {
+        f(byteBuffer);
+        this.e = vwe.g(byteBuffer);
+        int a = f2e.a(vwe.g(byteBuffer));
+        this.h = a;
+        if (this.e == 0) {
+            this.f = new long[a];
+            for (int i = 0; i < this.h; i++) {
+                this.f[i] = vwe.g(byteBuffer);
+            }
+        }
+    }
+
+    @Override // h2, z1
+    public final void getContent(ByteBuffer byteBuffer) {
+        i(byteBuffer);
+        byteBuffer.putInt((int) this.e);
+        if (this.e != 0) {
+            byteBuffer.putInt(this.h);
             return;
         }
-        this.c = true;
-        c66Var.a(this);
-        noVar.f(this.a, this.b.e);
-    }
-
-    @Override // h66
-    public final void b(k66 k66Var, a66 a66Var) {
-        if (a66Var == a66.ON_DESTROY) {
-            this.c = false;
-            k66Var.m().b(this);
+        byteBuffer.putInt(this.f.length);
+        long[] jArr = this.f;
+        for (long j : jArr) {
+            byteBuffer.putInt((int) j);
         }
     }
 
-    @Override // java.io.Closeable, java.lang.AutoCloseable
-    public final void close() {
+    @Override // z1
+    public final long getContentSize() {
+        return (this.e == 0 ? this.f.length << 2 : 0) + 12;
+    }
+
+    public final String toString() {
+        d5d b = va4.b(w, this, this);
+        kh9.a().getClass();
+        kh9.b(b);
+        StringBuilder sb = new StringBuilder("SampleSizeBox[sampleSize=");
+        cq1.r(va4.b(n, this, this));
+        sb.append(this.e);
+        sb.append(";sampleCount=");
+        cq1.r(va4.b(r, this, this));
+        return ny6.p(sb, this.e > 0 ? this.h : this.f.length, "]");
     }
 }

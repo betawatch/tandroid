@@ -1,159 +1,278 @@
 // default package
 
+import android.app.Activity;
 import android.content.Context;
-import android.graphics.Canvas;
-import android.graphics.drawable.Drawable;
-import android.graphics.drawable.ShapeDrawable;
-import android.view.View;
+import android.graphics.drawable.GradientDrawable;
+import android.text.TextUtils;
+import android.view.ViewPropertyAnimator;
 import android.widget.FrameLayout;
+import android.widget.LinearLayout;
 import android.widget.TextView;
-import org.telegram.tgnet.TLObject;
+import org.telegram.tgnet.TLRPC;
+import org.telegram.tgnet.tl.TL_account;
 
-/* compiled from: r8-map-id-f62e236920763c998eb624a0ee24bec0d616b5d14d253ce5ce80e1d3a8d76c43 */
+/* compiled from: r8-map-id-a1fbd2bd6d1f506293aad2a8b3024b9d8b92e90e827b38a0958e3a1a37fff2c9 */
 /* loaded from: classes2.dex */
-public final class th2 extends hn {
-    public final /* synthetic */ byte s;
-    public Object w;
+public final class th2 extends lz0 {
+    public static final int b2 = -2;
+    public final TL_account.TL_connectedBot O1;
+    public final TLRPC.User P1;
+    public final s51 Q1;
+    public final LinearLayout R1;
+    public final FrameLayout S1;
+    public final a61 T1;
+    public final a61 U1;
+    public lfc V1;
+    public boolean W1;
+    public Boolean X1;
+    public int Y1;
+    public int Z1;
+    public int a2;
 
-    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
-    public /* synthetic */ th2(FrameLayout frameLayout, Context context, byte b) {
-        super(context, false, false, false);
-        this.s = b;
-        this.w = frameLayout;
-    }
-
-    @Override // android.view.View
-    public final void dispatchDraw(Canvas canvas) {
-        switch (this.s) {
-            case 4:
-                int measuredWidth = (int) ((getMeasuredWidth() - getDrawable().c()) - gl.M(20.0f));
-                Drawable drawable = (Drawable) this.w;
-                drawable.setBounds(measuredWidth, zo8.D(17.0f, getMeasuredHeight(), 2), gl.M(17.0f) + measuredWidth, (gl.M(17.0f) + getMeasuredHeight()) / 2);
-                drawable.draw(canvas);
-                super.dispatchDraw(canvas);
-                break;
-            default:
-                super.dispatchDraw(canvas);
-                break;
+    public th2(Activity activity, TL_account.TL_connectedBot tL_connectedBot, ni7 ni7Var, stb stbVar) {
+        super(2, stbVar, (Context) activity, false);
+        this.O1 = tL_connectedBot;
+        TLRPC.User X1 = zg7.s1(this.a).X1(Long.valueOf(tL_connectedBot.bot_id));
+        this.P1 = X1;
+        this.A1 = ol.M(36.0f);
+        this.q1 = 0.15f;
+        s51 s51Var = new s51(activity, this.a, new be2(this, (byte) 4), stbVar);
+        this.Q1 = s51Var;
+        TL_account.TL_businessBotRecipients tL_businessBotRecipients = tL_connectedBot.recipients;
+        this.W1 = tL_businessBotRecipients.exclude_selected;
+        s51Var.i(tL_businessBotRecipients);
+        LinearLayout linearLayout = new LinearLayout(activity);
+        this.R1 = linearLayout;
+        linearLayout.setOrientation(1);
+        oc0 oc0Var = new oc0((stb) null);
+        af0 af0Var = new af0(activity);
+        af0Var.setRoundRadius(ol.M(40.0f));
+        oc0Var.q(X1);
+        af0Var.g(X1, oc0Var);
+        linearLayout.addView(af0Var, tye.t(80, 80, 1, 0, 0, 0, 0));
+        TextView textView = new TextView(activity);
+        textView.setTextSize(1, 20.0f);
+        vub.X(textView, xtb.G6, stbVar);
+        textView.setGravity(17);
+        textView.setTypeface(ol.o());
+        textView.setText(mhc.r(X1));
+        linearLayout.addView(textView, tye.s(-1, -2, 1, 32.0f, 15.66f, 32.0f, 3.66f));
+        this.k1.setTitle(mhc.r(X1));
+        TextView textView2 = new TextView(activity);
+        textView2.setTextSize(1, 14.0f);
+        vub.X(textView2, xtb.y6, stbVar);
+        dn9.q(textView2, 17, null, 2131745275);
+        linearLayout.addView(textView2, tye.s(-1, -2, 1, 32.0f, 0.0f, 32.0f, 3.66f));
+        String p = mhc.p(X1);
+        if (!TextUtils.isEmpty(p)) {
+            TextView textView3 = new TextView(activity);
+            textView3.setTextSize(1, 14.0f);
+            vub.X(textView3, xtb.Xc, stbVar);
+            textView3.setText("@" + p);
+            textView3.setGravity(17);
+            linearLayout.addView(textView3, tye.t(-1, -2, 1, 32, 0, 32, 18));
+        }
+        int i = xtb.a7;
+        o0(xtb.v0(i, this.H0));
+        I(i);
+        this.Y1 = this.F0;
+        mc9 mc9Var = this.j1;
+        int i2 = this.s0;
+        mc9Var.setPadding(i2, 0, i2, ol.M(72.0f));
+        this.j1.y1();
+        this.j1.setOnItemClickListener(new u(this, (byte) 13));
+        FrameLayout frameLayout = new FrameLayout(activity);
+        this.S1 = frameLayout;
+        frameLayout.setPadding(ol.M(12.0f), ol.M(6.0f), ol.M(12.0f), ol.M(12.0f));
+        frameLayout.setBackground(new GradientDrawable(GradientDrawable.Orientation.TOP_BOTTOM, new int[]{xtb.p1(0.0f, xtb.v0(i, this.H0)), xtb.v0(i, this.H0), xtb.v0(i, this.H0)}));
+        a61 a61Var = new a61(stbVar, activity, true);
+        a61Var.setRoundRadius(24);
+        this.T1 = a61Var;
+        int v0 = xtb.v0(xtb.nk, this.H0);
+        this.a2 = v0;
+        a61Var.setColor(v0);
+        a61Var.setText(pf6.M0(2131743844, null));
+        a61Var.setOnClickListener(new c0(this, tL_connectedBot, ni7Var, (byte) 23));
+        frameLayout.addView(a61Var, tye.d(-1, 48.0f, 87, 0.0f, 0.0f, 0.0f, 0.0f));
+        a61 a61Var2 = new a61(stbVar, activity, true);
+        a61Var2.setRoundRadius(24);
+        this.U1 = a61Var2;
+        a61Var2.setText(pf6.M0(2131752758, null));
+        a61Var2.setOnClickListener(new rc1((Object) this, (Object) tL_connectedBot, (byte) 21));
+        frameLayout.addView(a61Var2, tye.d(-1, 48.0f, 87, 0.0f, 0.0f, 0.0f, 0.0f));
+        T0(false);
+        FrameLayout.LayoutParams e = tye.e(-1, -2, 80);
+        int i3 = e.leftMargin;
+        int i4 = this.s0;
+        e.leftMargin = i3 + i4;
+        e.rightMargin += i4;
+        this.b.addView(frameLayout, e);
+        yd3 yd3Var = new yd3();
+        yd3Var.m = false;
+        yd3Var.C = false;
+        yd3Var.o(j63.h);
+        yd3Var.n(350L);
+        this.j1.setItemAnimator(yd3Var);
+        lfc lfcVar = this.V1;
+        if (lfcVar != null) {
+            lfcVar.O(false);
         }
     }
 
-    @Override // android.view.View
-    public final void invalidate() {
-        switch (this.s) {
-            case 3:
-                super.invalidate();
-                kn8 kn8Var = (kn8) this.w;
-                mn8 mn8Var = kn8Var.d;
-                if (kn8Var == mn8Var.h1.getPinnedHeader()) {
-                    mn8Var.h1.invalidate();
-                    break;
+    @Override // ky0
+    public final boolean A() {
+        s51 s51Var = this.Q1;
+        if (s51Var == null || !s51Var.g()) {
+            return this.c0;
+        }
+        return false;
+    }
+
+    @Override // lz0
+    public final lc9 B0(mc9 mc9Var) {
+        lfc lfcVar = new lfc(mc9Var, getContext(), this.a, 0, true, new ba2(this, (byte) 4), this.H0);
+        this.V1 = lfcVar;
+        lfcVar.r = false;
+        return lfcVar;
+    }
+
+    @Override // lz0
+    public final CharSequence E0() {
+        return null;
+    }
+
+    @Override // lz0
+    public final void G0(float f) {
+        ura titleTextView = this.k1.getTitleTextView();
+        if (titleTextView != null) {
+            titleTextView.setAlpha(f);
+        }
+    }
+
+    public final void T0(boolean z) {
+        final byte b = 1;
+        s51 s51Var = this.Q1;
+        final boolean z2 = s51Var != null && s51Var.g();
+        Boolean bool = this.X1;
+        if (bool == null || bool.booleanValue() != z2) {
+            this.X1 = Boolean.valueOf(z2);
+            a61 a61Var = this.U1;
+            a61 a61Var2 = this.T1;
+            if (z) {
+                a61Var.setVisibility(0);
+                ViewPropertyAnimator duration = a61Var.animate().alpha(z2 ? 1.0f : 0.0f).scaleX(z2 ? 1.0f : 0.8f).scaleY(z2 ? 1.0f : 0.8f).setDuration(320L);
+                j63 j63Var = j63.h;
+                duration.setInterpolator(j63Var).withEndAction(new Runnable(this) { // from class: sh2
+                    public final /* synthetic */ th2 b;
+
+                    {
+                        this.b = this;
+                    }
+
+                    @Override // java.lang.Runnable
+                    public final void run() {
+                        byte b3 = r3;
+                        boolean z3 = z2;
+                        th2 th2Var = this.b;
+                        switch (b3) {
+                            case 0:
+                                if (!z3) {
+                                    th2Var.U1.setVisibility(8);
+                                    break;
+                                }
+                                break;
+                            default:
+                                if (z3) {
+                                    th2Var.T1.setVisibility(8);
+                                    break;
+                                }
+                                break;
+                        }
+                    }
+                }).start();
+                a61Var2.setVisibility(0);
+                a61Var2.animate().alpha(z2 ? 0.0f : 1.0f).scaleX(!z2 ? 1.0f : 0.8f).scaleY(z2 ? 0.8f : 1.0f).setDuration(320L).setInterpolator(j63Var).withEndAction(new Runnable(this) { // from class: sh2
+                    public final /* synthetic */ th2 b;
+
+                    {
+                        this.b = this;
+                    }
+
+                    @Override // java.lang.Runnable
+                    public final void run() {
+                        byte b3 = b;
+                        boolean z3 = z2;
+                        th2 th2Var = this.b;
+                        switch (b3) {
+                            case 0:
+                                if (!z3) {
+                                    th2Var.U1.setVisibility(8);
+                                    break;
+                                }
+                                break;
+                            default:
+                                if (z3) {
+                                    th2Var.T1.setVisibility(8);
+                                    break;
+                                }
+                                break;
+                        }
+                    }
+                }).start();
+                return;
+            }
+            a61Var.setVisibility(z2 ? 0 : 8);
+            a61Var.animate().cancel();
+            a61Var.setAlpha(z2 ? 1.0f : 0.0f);
+            a61Var.setScaleX(z2 ? 1.0f : 0.8f);
+            a61Var.setScaleY(z2 ? 1.0f : 0.8f);
+            a61Var2.setVisibility(z2 ? (byte) 8 : (byte) 0);
+            a61Var2.animate().cancel();
+            a61Var2.setAlpha(z2 ? 0.0f : 1.0f);
+            a61Var2.setScaleX(!z2 ? 1.0f : 0.8f);
+            a61Var2.setScaleY(z2 ? 0.8f : 1.0f);
+        }
+    }
+
+    @Override // ky0
+    public final void l0() {
+        int i;
+        try {
+            super.l0();
+            int i2 = xtb.a7;
+            int v0 = xtb.v0(i2, this.H0);
+            if (v0 != this.Z1) {
+                this.Z1 = v0;
+                o0(v0);
+                FrameLayout frameLayout = this.S1;
+                if (frameLayout != null) {
+                    frameLayout.setBackground(new GradientDrawable(GradientDrawable.Orientation.TOP_BOTTOM, new int[]{xtb.p1(0.0f, v0), v0, v0}));
                 }
-                break;
-            default:
-                super.invalidate();
-                break;
+            }
+            int v02 = xtb.v0(xtb.nk, this.H0);
+            a61 a61Var = this.T1;
+            if (a61Var != null && v02 != this.a2) {
+                this.a2 = v02;
+                a61Var.setColor(v02);
+            }
+            int v03 = xtb.v0(i2, this.H0);
+            if (this.E0 >= 0 || (i = this.F0) != this.Y1 || v03 == i) {
+                return;
+            }
+            this.F0 = v03;
+            this.Y1 = v03;
+            t0(v03);
+        } catch (Exception e) {
+            ve4.g(e, true);
         }
     }
 
-    @Override // hn, android.view.View
-    public final void onDraw(Canvas canvas) {
-        int p1;
-        switch (this.s) {
-            case 0:
-                super.onDraw(canvas);
-                ((vh2) this.w).f();
-                break;
-            case 1:
-                ShapeDrawable shapeDrawable = (ShapeDrawable) this.w;
-                if (shapeDrawable != null && shapeDrawable.getPaint().getColor() != (p1 = etb.p1(0.15f, etb.w0(null, etb.L6, false)))) {
-                    shapeDrawable.getPaint().setColor(p1);
-                }
-                shapeDrawable.setBounds(0, 0, (int) (getDrawable().c() + getPaddingLeft() + getPaddingRight()), getMeasuredHeight());
-                shapeDrawable.draw(canvas);
-                super.onDraw(canvas);
-                break;
-            case 5:
-                canvas.save();
-                canvas.translate(gl.M(15.0f), 0.0f);
-                super.onDraw(canvas);
-                canvas.translate(((getMeasuredWidth() - d()) / 2.0f) - gl.M(30.0f), gl.M(11.0f));
-                ((pfc) this.w).b.draw(canvas);
-                canvas.restore();
-                break;
-            default:
-                super.onDraw(canvas);
-                break;
+    @Override // lz0, ky0
+    public final boolean z() {
+        s51 s51Var = this.Q1;
+        if (s51Var != null) {
+            s51Var.g();
         }
-    }
-
-    @Override // hn, android.view.View
-    public final void onMeasure(int i, int i2) {
-        switch (this.s) {
-            case 2:
-                sb6 sb6Var = (sb6) this.w;
-                TextView textView = sb6Var.f;
-                TextView textView2 = sb6Var.d;
-                int size = View.MeasureSpec.getSize(i);
-                if (size <= 0) {
-                    size = gl.q.x - gl.M(20.0f);
-                }
-                super.onMeasure(View.MeasureSpec.makeMeasureSpec((int) ((size - textView2.getPaint().measureText(textView2.getText().toString())) - textView.getPaint().measureText(textView.getText().toString())), TLObject.FLAG_30), View.MeasureSpec.makeMeasureSpec(gl.M(24.0f), TLObject.FLAG_30));
-                break;
-            default:
-                super.onMeasure(i, i2);
-                break;
-        }
-    }
-
-    @Override // android.view.View
-    public final boolean post(Runnable runnable) {
-        switch (this.s) {
-            case 3:
-                mn8 mn8Var = ((kn8) this.w).d;
-                pm pmVar = mn8.H1;
-                return mn8Var.b.post(runnable);
-            default:
-                return super.post(runnable);
-        }
-    }
-
-    @Override // android.view.View
-    public final boolean postDelayed(Runnable runnable, long j) {
-        switch (this.s) {
-            case 3:
-                mn8 mn8Var = ((kn8) this.w).d;
-                pm pmVar = mn8.H1;
-                return mn8Var.b.postDelayed(runnable, j);
-            default:
-                return super.postDelayed(runnable, j);
-        }
-    }
-
-    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
-    public /* synthetic */ th2(Context context, boolean z, boolean z2, boolean z3) {
-        super(context, z, z2, z3);
-        this.s = (byte) 1;
-    }
-
-    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
-    public th2(pfc pfcVar, Context context) {
-        super(context, true, true, true);
-        this.s = (byte) 5;
-        this.w = pfcVar;
-    }
-
-    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
-    public th2(sb6 sb6Var, Context context) {
-        super(context, false, true, true);
-        this.s = (byte) 2;
-        this.w = sb6Var;
-    }
-
-    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
-    public th2(b4b b4bVar, Context context, Drawable drawable) {
-        super(context, false, false, false);
-        this.s = (byte) 4;
-        this.w = drawable;
+        return false;
     }
 }

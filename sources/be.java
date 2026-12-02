@@ -1,81 +1,44 @@
 // default package
 
-import android.app.Activity;
-import org.telegram.ui.ActionBar.e;
-import org.telegram.ui.LaunchActivity;
+import android.content.DialogInterface;
+import android.graphics.drawable.Drawable;
 import org.telegram.ui.PhotoViewer;
 
-/* compiled from: r8-map-id-f62e236920763c998eb624a0ee24bec0d616b5d14d253ce5ce80e1d3a8d76c43 */
+/* compiled from: r8-map-id-a1fbd2bd6d1f506293aad2a8b3024b9d8b92e90e827b38a0958e3a1a37fff2c9 */
 /* loaded from: classes2.dex */
-public final /* synthetic */ class be implements Runnable {
+public final /* synthetic */ class be implements DialogInterface.OnDismissListener {
     public final /* synthetic */ byte a;
-    public final /* synthetic */ int b;
-    public final /* synthetic */ long c;
-    public final /* synthetic */ long d;
-    public final /* synthetic */ vhc e;
-    public final /* synthetic */ long f;
+    public final /* synthetic */ Runnable b;
 
-    public /* synthetic */ be(int i, long j, long j2, vhc vhcVar, long j3, byte b) {
+    public /* synthetic */ be(Runnable runnable, byte b) {
         this.a = b;
-        this.b = i;
-        this.c = j;
-        this.d = j2;
-        this.e = vhcVar;
-        this.f = j3;
+        this.b = runnable;
     }
 
-    /* JADX WARN: Removed duplicated region for block: B:20:0x0070  */
-    @Override // java.lang.Runnable
-    /*
-        Code decompiled incorrectly, please refer to instructions dump.
-    */
-    public final void run() {
-        atb d73Var;
-        switch (this.a) {
+    @Override // android.content.DialogInterface.OnDismissListener
+    public final void onDismiss(DialogInterface dialogInterface) {
+        byte b = this.a;
+        Runnable runnable = this.b;
+        switch (b) {
             case 0:
-                int i = this.b;
-                long j = j2b.v(i, false).m().amount;
-                long j2 = this.c;
-                vhc vhcVar = this.e;
-                long j3 = this.f;
-                if (j >= j2) {
-                    vhcVar.a(Long.valueOf(j3));
+                if (runnable != null) {
+                    runnable.run();
                     break;
-                } else {
-                    Activity v0 = gl.v0();
-                    e S = LaunchActivity.S();
-                    if (!PhotoViewer.r0().V0()) {
-                        if (S == null) {
-                            d73Var = null;
-                        } else if (!S.hasShownSheet()) {
-                            d73Var = S.getResourceProvider();
-                        }
-                        atb atbVar = d73Var;
-                        if (v0 == null) {
-                            long j4 = this.d;
-                            new c4b(v0, atbVar, j2, 13, bh3.r(i, j4), new ue(vhcVar, j3, (byte) 0), j4).show();
-                            break;
-                        }
-                    }
-                    d73Var = new d73();
-                    atb atbVar2 = d73Var;
-                    if (v0 == null) {
-                    }
                 }
                 break;
+            case 1:
+                runnable.run();
+                break;
+            case 2:
+                Drawable[] drawableArr = PhotoViewer.e9;
+                runnable.run();
+                break;
             default:
-                int i2 = this.b;
-                be beVar = new be(i2, this.c, this.d, this.e, this.f, (byte) 0);
-                if (!j2b.v(i2, false).e) {
-                    j2b v = j2b.v(i2, false);
-                    v.e = false;
-                    v.n(beVar, false, true);
-                    v.e = true;
-                    break;
-                } else {
-                    beVar.run();
+                if (runnable != null) {
+                    runnable.run();
                     break;
                 }
+                break;
         }
     }
 }

@@ -1,139 +1,176 @@
 // default package
 
-import android.database.Cursor;
-import android.view.View;
-import android.view.ViewGroup;
-import android.widget.BaseAdapter;
-import android.widget.Filter;
-import android.widget.Filterable;
-import android.widget.ImageView;
-import org.telegram.messenger.beta.R;
+import android.content.Context;
+import android.graphics.Canvas;
+import android.graphics.ColorFilter;
+import android.graphics.Paint;
+import android.graphics.PorterDuff;
+import android.graphics.PorterDuffColorFilter;
+import android.graphics.PorterDuffXfermode;
+import android.graphics.Rect;
+import android.graphics.RectF;
+import android.graphics.drawable.Drawable;
 
-/* compiled from: r8-map-id-f62e236920763c998eb624a0ee24bec0d616b5d14d253ce5ce80e1d3a8d76c43 */
-/* loaded from: classes.dex */
-public abstract class b63 extends BaseAdapter implements Filterable {
-    public boolean a;
-    public boolean b;
-    public Cursor c;
-    public int d;
-    public z53 e;
-    public a63 f;
-    public c63 h;
+/* compiled from: r8-map-id-a1fbd2bd6d1f506293aad2a8b3024b9d8b92e90e827b38a0958e3a1a37fff2c9 */
+/* loaded from: classes2.dex */
+public final class b63 extends Drawable {
+    public final Drawable a;
+    public final RectF b = new RectF();
+    public final Paint c;
+    public final Paint d;
+    public int e;
+    public final int f;
+    public float g;
+    public boolean h;
+    public float i;
+    public float j;
+    public float k;
 
-    public abstract void a(View view, Cursor cursor);
+    public b63(Context context, int i, int i2) {
+        Paint paint = new Paint(1);
+        this.c = paint;
+        Paint paint2 = new Paint(1);
+        this.d = paint2;
+        this.a = context.getDrawable(i);
+        this.f = i2;
+        Paint.Style style = Paint.Style.STROKE;
+        paint.setStyle(style);
+        paint.setStrokeWidth(ol.O(1.7f));
+        paint.setStrokeCap(Paint.Cap.ROUND);
+        paint2.setColor(-16777216);
+        paint2.setXfermode(new PorterDuffXfermode(PorterDuff.Mode.CLEAR));
+        paint2.setStyle(style);
+        paint2.setStrokeWidth(ol.O(2.5f));
+    }
 
-    public void b(Cursor cursor) {
-        Cursor cursor2 = this.c;
-        if (cursor == cursor2) {
-            cursor2 = null;
-        } else {
-            if (cursor2 != null) {
-                z53 z53Var = this.e;
-                if (z53Var != null) {
-                    cursor2.unregisterContentObserver(z53Var);
-                }
-                a63 a63Var = this.f;
-                if (a63Var != null) {
-                    cursor2.unregisterDataSetObserver(a63Var);
-                }
-            }
-            this.c = cursor;
-            if (cursor != null) {
-                z53 z53Var2 = this.e;
-                if (z53Var2 != null) {
-                    cursor.registerContentObserver(z53Var2);
-                }
-                a63 a63Var2 = this.f;
-                if (a63Var2 != null) {
-                    cursor.registerDataSetObserver(a63Var2);
-                }
-                this.d = cursor.getColumnIndexOrThrow("_id");
-                this.a = true;
-                notifyDataSetChanged();
+    public final void a(boolean z, boolean z2) {
+        if (this.h != z) {
+            this.h = z;
+            if (z2) {
+                this.g = z ? 0.0f : 1.0f;
             } else {
-                this.d = -1;
-                this.a = false;
-                notifyDataSetInvalidated();
+                this.g = z ? 1.0f : 0.0f;
+            }
+            invalidateSelf();
+        }
+    }
+
+    /* JADX WARN: Removed duplicated region for block: B:10:0x0039  */
+    /* JADX WARN: Removed duplicated region for block: B:13:0x0049  */
+    /* JADX WARN: Removed duplicated region for block: B:16:0x005e  */
+    /* JADX WARN: Removed duplicated region for block: B:19:0x0062  */
+    /* JADX WARN: Removed duplicated region for block: B:26:0x003b  */
+    @Override // android.graphics.drawable.Drawable
+    /*
+        Code decompiled incorrectly, please refer to instructions dump.
+    */
+    public final void draw(Canvas canvas) {
+        int w0;
+        int i;
+        boolean z = this.h;
+        if (z) {
+            float f = this.g;
+            if (f != 1.0f) {
+                this.g = f + 0.10666667f;
+                invalidateSelf();
+                if (this.g > 1.0f) {
+                    this.g = 1.0f;
+                }
+                int i2 = this.f;
+                w0 = i2 >= 0 ? -1 : xtb.w0(null, i2, false);
+                i = this.e;
+                Drawable drawable = this.a;
+                Paint paint = this.c;
+                if (i != w0) {
+                    this.e = w0;
+                    paint.setColor(w0);
+                    drawable.setColorFilter(new PorterDuffColorFilter(w0, PorterDuff.Mode.MULTIPLY));
+                }
+                if (this.g != 0.0f) {
+                    drawable.draw(canvas);
+                    return;
+                }
+                Rect bounds = drawable.getBounds();
+                RectF rectF = this.b;
+                rectF.set(bounds);
+                canvas.saveLayerAlpha(rectF, es7.d4, 31);
+                drawable.draw(canvas);
+                float O = ol.O(4.5f) + rectF.left + this.i + this.j;
+                float O2 = ((ol.O(4.5f) + rectF.top) - ol.M(1.0f)) + this.j;
+                float M = ((rectF.right - ol.M(3.0f)) + this.i) - this.k;
+                float M2 = ((rectF.bottom - ol.M(1.0f)) - ol.M(3.0f)) - this.k;
+                boolean z2 = this.h;
+                float f2 = this.g;
+                if (z2) {
+                    M = jg4.A(M, O, f2, O);
+                    M2 = jg4.A(M2, O2, f2, O2);
+                } else {
+                    O = jg4.A(1.0f, f2, M - O, O);
+                    O2 = jg4.A(1.0f, f2, M2 - O2, O2);
+                }
+                float f3 = M2;
+                float f4 = O2;
+                float f5 = M;
+                float strokeWidth = f4 - paint.getStrokeWidth();
+                float strokeWidth2 = f3 - paint.getStrokeWidth();
+                Paint paint2 = this.d;
+                float f6 = O;
+                canvas.drawLine(f6, strokeWidth, f5, strokeWidth2, paint2);
+                float strokeWidth3 = ((paint2.getStrokeWidth() - paint.getStrokeWidth()) / 2.0f) + 1.0f;
+                canvas.drawLine(f6, f4 - strokeWidth3, f5, f3 - strokeWidth3, paint2);
+                canvas.drawLine(f6, f4, f5, f3, paint);
+                canvas.restore();
+                return;
             }
         }
-        if (cursor2 != null) {
-            cursor2.close();
+        if (!z) {
+            float f7 = this.g;
+            if (f7 != 0.0f) {
+                this.g = f7 - 0.10666667f;
+                invalidateSelf();
+                if (this.g < 0.0f) {
+                    this.g = 0.0f;
+                }
+            }
+        }
+        int i22 = this.f;
+        if (i22 >= 0) {
+        }
+        i = this.e;
+        Drawable drawable2 = this.a;
+        Paint paint3 = this.c;
+        if (i != w0) {
+        }
+        if (this.g != 0.0f) {
         }
     }
 
-    public abstract String c(Cursor cursor);
-
-    @Override // android.widget.Adapter
-    public final int getCount() {
-        Cursor cursor;
-        if (!this.a || (cursor = this.c) == null) {
-            return 0;
-        }
-        return cursor.getCount();
+    @Override // android.graphics.drawable.Drawable
+    public final int getIntrinsicHeight() {
+        return this.a.getIntrinsicHeight();
     }
 
-    @Override // android.widget.BaseAdapter, android.widget.SpinnerAdapter
-    public View getDropDownView(int i, View view, ViewGroup viewGroup) {
-        if (!this.a) {
-            return null;
-        }
-        this.c.moveToPosition(i);
-        if (view == null) {
-            jkb jkbVar = (jkb) this;
-            view = jkbVar.s.inflate(jkbVar.r, viewGroup, false);
-        }
-        a(view, this.c);
-        return view;
+    @Override // android.graphics.drawable.Drawable
+    public final int getIntrinsicWidth() {
+        return this.a.getIntrinsicWidth();
     }
 
-    @Override // android.widget.Filterable
-    public final Filter getFilter() {
-        c63 c63Var = this.h;
-        if (c63Var != null) {
-            return c63Var;
-        }
-        c63 c63Var2 = new c63();
-        c63Var2.a = this;
-        this.h = c63Var2;
-        return c63Var2;
+    @Override // android.graphics.drawable.Drawable
+    public final int getOpacity() {
+        return -2;
     }
 
-    @Override // android.widget.Adapter
-    public final Object getItem(int i) {
-        Cursor cursor;
-        if (!this.a || (cursor = this.c) == null) {
-            return null;
-        }
-        cursor.moveToPosition(i);
-        return this.c;
+    @Override // android.graphics.drawable.Drawable
+    public final void setBounds(int i, int i2, int i3, int i4) {
+        super.setBounds(i, i2, i3, i4);
+        this.a.setBounds(i, i2, i3, i4);
     }
 
-    @Override // android.widget.Adapter
-    public final long getItemId(int i) {
-        Cursor cursor;
-        if (this.a && (cursor = this.c) != null && cursor.moveToPosition(i)) {
-            return this.c.getLong(this.d);
-        }
-        return 0L;
+    @Override // android.graphics.drawable.Drawable
+    public final void setAlpha(int i) {
     }
 
-    @Override // android.widget.Adapter
-    public View getView(int i, View view, ViewGroup viewGroup) {
-        if (!this.a) {
-            rmb.g("this should only be called when the cursor is valid");
-            return null;
-        }
-        if (!this.c.moveToPosition(i)) {
-            rmb.g(nm9.j(i, "couldn't move cursor to position "));
-            return null;
-        }
-        if (view == null) {
-            jkb jkbVar = (jkb) this;
-            view = jkbVar.s.inflate(jkbVar.n, viewGroup, false);
-            view.setTag(new ikb(view));
-            ((ImageView) view.findViewById(R.id.edit_query)).setImageResource(jkbVar.F);
-        }
-        a(view, this.c);
-        return view;
+    @Override // android.graphics.drawable.Drawable
+    public final void setColorFilter(ColorFilter colorFilter) {
     }
 }

@@ -1,23 +1,16 @@
 // default package
 
-import android.net.Uri;
-import java.util.Map;
+import org.telegram.tgnet.TLRPC;
 
-/* compiled from: r8-map-id-f62e236920763c998eb624a0ee24bec0d616b5d14d253ce5ce80e1d3a8d76c43 */
-/* loaded from: classes.dex */
+/* compiled from: r8-map-id-a1fbd2bd6d1f506293aad2a8b3024b9d8b92e90e827b38a0958e3a1a37fff2c9 */
+/* loaded from: classes3.dex */
 public final class nd6 {
-    public long a;
-    public t83 b;
+    public int a;
+    public boolean b;
     public long c;
-    public Uri d;
-    public Map e = ie9.h;
-    public long f;
+    public int d;
+    public boolean e;
+    public TLRPC.TL_textWithEntities f;
     public long g;
-
-    public nd6(long j, t83 t83Var, long j2) {
-        this.a = j;
-        this.b = t83Var;
-        this.d = t83Var.a;
-        this.c = j2;
-    }
+    public int h;
 }

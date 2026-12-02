@@ -1,25 +1,43 @@
 // default package
 
-import android.graphics.Bitmap;
+import android.security.identity.IdentityCredential;
+import java.security.Signature;
+import javax.crypto.Cipher;
+import javax.crypto.Mac;
 
-/* compiled from: r8-map-id-f62e236920763c998eb624a0ee24bec0d616b5d14d253ce5ce80e1d3a8d76c43 */
+/* compiled from: r8-map-id-a1fbd2bd6d1f506293aad2a8b3024b9d8b92e90e827b38a0958e3a1a37fff2c9 */
 /* loaded from: classes.dex */
-public final class fk0 extends ab3 {
-    public Bitmap a;
-    public final /* synthetic */ hk0 b;
+public final class fk0 {
+    public final Signature a;
+    public final Cipher b;
+    public final Mac c;
+    public final IdentityCredential d;
 
-    public fk0(hk0 hk0Var) {
-        this.b = hk0Var;
+    public fk0(Signature signature) {
+        this.a = signature;
+        this.b = null;
+        this.c = null;
+        this.d = null;
     }
 
-    @Override // ab3, i11
-    public final void clear() {
+    public fk0(Cipher cipher) {
         this.a = null;
-        super.clear();
+        this.b = cipher;
+        this.c = null;
+        this.d = null;
     }
 
-    @Override // ab3
-    public final void release() {
-        this.b.o(this);
+    public fk0(Mac mac) {
+        this.a = null;
+        this.b = null;
+        this.c = mac;
+        this.d = null;
+    }
+
+    public fk0(IdentityCredential identityCredential) {
+        this.a = null;
+        this.b = null;
+        this.c = null;
+        this.d = identityCredential;
     }
 }

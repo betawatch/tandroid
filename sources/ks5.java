@@ -1,78 +1,76 @@
 // default package
 
-/* compiled from: r8-map-id-f62e236920763c998eb624a0ee24bec0d616b5d14d253ce5ce80e1d3a8d76c43 */
+import java.io.Serializable;
+import java.util.Collection;
+import java.util.Iterator;
+import java.util.Set;
+
+/* compiled from: r8-map-id-a1fbd2bd6d1f506293aad2a8b3024b9d8b92e90e827b38a0958e3a1a37fff2c9 */
 /* loaded from: classes.dex */
-public final class ks5 implements u3a {
-    public final dd a;
-    public final dd b;
-    public long c;
+public class ks5 extends gh0 implements Serializable {
+    public final transient ye9 e;
+    public final transient int f;
 
-    public ks5(long j, long[] jArr, long[] jArr2) {
-        dd ddVar;
-        dd ddVar2;
-        y1f.f(jArr.length == jArr2.length);
-        int length = jArr2.length;
-        if (length <= 0 || jArr2[0] <= 0) {
-            ddVar = new dd(length, (byte) 9);
-            this.a = ddVar;
-            ddVar2 = new dd(length, (byte) 9);
-            this.b = ddVar2;
-        } else {
-            int i = length + 1;
-            ddVar = new dd(i, (byte) 9);
-            this.a = ddVar;
-            ddVar2 = new dd(i, (byte) 9);
-            this.b = ddVar2;
-            ddVar.Y(0L);
-            ddVar2.Y(0L);
+    public ks5(ye9 ye9Var, int i) {
+        this.e = ye9Var;
+        this.f = i;
+    }
+
+    @Override // r3
+    public final boolean c(Object obj) {
+        return obj != null && super.c(obj);
+    }
+
+    @Override // r3
+    public final Collection e() {
+        return new ps5(this);
+    }
+
+    @Override // r3
+    public final Collection g() {
+        return (ds5) super.g();
+    }
+
+    @Override // r3
+    public final Iterator h() {
+        return new os5(this);
+    }
+
+    @Override // r3
+    public final Collection i(Object obj) {
+        js5 js5Var = (js5) this.e.get(obj);
+        if (js5Var != null) {
+            return js5Var;
         }
-        ddVar.Z(jArr);
-        ddVar2.Z(jArr2);
-        this.c = j;
+        hs5 hs5Var = js5.b;
+        return te9.e;
     }
 
-    @Override // u3a
-    public final boolean c() {
-        return this.b.b > 0;
-    }
-
-    @Override // u3a
-    public final boolean d() {
-        return false;
-    }
-
-    @Override // u3a
-    public final t3a e(long j) {
-        dd ddVar = this.b;
-        if (ddVar.b == 0) {
-            w3a w3aVar = w3a.c;
-            return new t3a(w3aVar, w3aVar);
+    @Override // r3
+    public final Set j() {
+        ye9 ye9Var = this.e;
+        vs5 vs5Var = ye9Var.b;
+        if (vs5Var != null) {
+            return vs5Var;
         }
-        int c = mhc.c(ddVar, j);
-        long h0 = ddVar.h0(c);
-        dd ddVar2 = this.a;
-        w3a w3aVar2 = new w3a(h0, ddVar2.h0(c));
-        if (h0 == j || c == ddVar.b - 1) {
-            return new t3a(w3aVar2, w3aVar2);
-        }
-        int i = c + 1;
-        return new t3a(w3aVar2, new w3a(ddVar.h0(i), ddVar2.h0(i)));
+        we9 d = ye9Var.d();
+        ye9Var.b = d;
+        return d;
     }
 
-    @Override // u3a
-    public final long h() {
-        return this.c;
+    @Override // r3
+    public final boolean k(Object obj, Object obj2) {
+        throw new UnsupportedOperationException();
     }
 
-    public final void i(long j, long j2) {
-        dd ddVar = this.b;
-        int i = ddVar.b;
-        dd ddVar2 = this.a;
-        if (i == 0 && j > 0) {
-            ddVar2.Y(0L);
-            ddVar.Y(0L);
-        }
-        ddVar2.Y(j2);
-        ddVar.Y(j);
+    @Override // r3
+    public final int l() {
+        return this.f;
+    }
+
+    @Override // r3
+    /* renamed from: m, reason: merged with bridge method [inline-methods] */
+    public ns5 a() {
+        return this.e;
     }
 }

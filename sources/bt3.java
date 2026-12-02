@@ -1,21 +1,198 @@
 // default package
 
-import android.widget.AbsListView;
-import java.lang.reflect.Field;
+import java.io.File;
+import java.io.IOException;
+import java.util.ArrayList;
+import org.telegram.messenger.Utilities;
 
-/* compiled from: r8-map-id-f62e236920763c998eb624a0ee24bec0d616b5d14d253ce5ce80e1d3a8d76c43 */
-/* loaded from: classes.dex */
-public abstract class bt3 {
-    public static final Field a;
+/* compiled from: r8-map-id-a1fbd2bd6d1f506293aad2a8b3024b9d8b92e90e827b38a0958e3a1a37fff2c9 */
+/* loaded from: classes3.dex */
+public final class bt3 {
+    public final int a;
+    public final ArrayList b = new ArrayList();
+    public boolean c;
+    public boolean d;
+    public boolean e;
+    public boolean f;
+    public File g;
 
-    static {
-        Field field = null;
-        try {
-            field = AbsListView.class.getDeclaredField("mIsChildViewEnabled");
-            field.setAccessible(true);
-        } catch (NoSuchFieldException e) {
-            e.printStackTrace();
+    public bt3(int i) {
+        this.a = i;
+        if (this.e || this.f) {
+            return;
         }
-        a = field;
+        this.f = true;
+        xs3 xs3Var = new xs3(this, (byte) 0);
+        pj7 a0 = pj7.a0(i);
+        a0.a.c(new de7((Object) a0, true, (Object) xs3Var, (byte) 17));
+    }
+
+    public final void a(at3 at3Var) {
+        String str;
+        StringBuilder sb;
+        long j;
+        int i = this.a;
+        pj7 a0 = pj7.a0(i);
+        StringBuilder sb2 = new StringBuilder("StoryDraft append ");
+        sb2.append(at3Var.a);
+        sb2.append(" (edit=");
+        sb2.append(at3Var.G);
+        if (at3Var.G) {
+            StringBuilder sb3 = new StringBuilder(", storyId=");
+            sb3.append(at3Var.H);
+            sb3.append(", ");
+            if (at3Var.J != 0) {
+                sb = new StringBuilder("documentId=");
+                j = at3Var.J;
+            } else {
+                sb = new StringBuilder("photoId=");
+                j = at3Var.K;
+            }
+            sb.append(j);
+            sb3.append(sb.toString());
+            sb3.append(", expireDate=");
+            sb3.append(at3Var.L);
+            str = sb3.toString();
+        } else {
+            str = "";
+        }
+        sb2.append(str);
+        sb2.append(", now=");
+        sb2.append(System.currentTimeMillis());
+        sb2.append(")");
+        ve4.b(sb2.toString());
+        a0.a.c(new zs3(a0, at3Var, (byte) 1));
+        es7.f(i).k(es7.B5, new Object[0]);
+    }
+
+    public final void b(wdb wdbVar) {
+        ArrayList arrayList = new ArrayList(1);
+        arrayList.add(wdbVar);
+        c(arrayList);
+    }
+
+    public final void c(ArrayList arrayList) {
+        byte b;
+        String str;
+        StringBuilder sb;
+        long j;
+        if (arrayList != null) {
+            ArrayList arrayList2 = new ArrayList();
+            int i = 0;
+            while (true) {
+                b = 1;
+                if (i >= arrayList.size()) {
+                    break;
+                }
+                wdb wdbVar = (wdb) arrayList.get(i);
+                if (wdbVar != null) {
+                    StringBuilder sb2 = new StringBuilder("StoryDraft delete ");
+                    sb2.append(wdbVar.b);
+                    sb2.append(" (edit=");
+                    sb2.append(wdbVar.g);
+                    if (wdbVar.g) {
+                        StringBuilder sb3 = new StringBuilder(", storyId=");
+                        sb3.append(wdbVar.f);
+                        sb3.append(", ");
+                        if (wdbVar.H != 0) {
+                            sb = new StringBuilder("documentId=");
+                            j = wdbVar.H;
+                        } else {
+                            sb = new StringBuilder("photoId=");
+                            j = wdbVar.I;
+                        }
+                        sb.append(j);
+                        sb3.append(sb.toString());
+                        sb3.append(", expireDate=");
+                        sb3.append(wdbVar.J);
+                        str = sb3.toString();
+                    } else {
+                        str = "";
+                    }
+                    sb2.append(str);
+                    sb2.append(", now=");
+                    sb2.append(System.currentTimeMillis());
+                    sb2.append(")");
+                    ve4.b(sb2.toString());
+                    arrayList2.add(Long.valueOf(wdbVar.b));
+                    wdbVar.i(true);
+                }
+                i++;
+            }
+            if (arrayList2.isEmpty()) {
+                return;
+            }
+            this.b.removeAll(arrayList);
+            int i2 = this.a;
+            pj7 a0 = pj7.a0(i2);
+            a0.a.c(new o51(a0, arrayList2, b));
+            es7.f(i2).k(es7.B5, new Object[0]);
+        }
+    }
+
+    public final void d(wdb wdbVar) {
+        if (wdbVar == null) {
+            return;
+        }
+        e(wdbVar);
+        ArrayList arrayList = this.b;
+        arrayList.remove(wdbVar);
+        byte b = 0;
+        if (!wdbVar.w) {
+            arrayList.add(0, wdbVar);
+        }
+        at3 at3Var = new at3(wdbVar);
+        int i = this.a;
+        pj7 a0 = pj7.a0(i);
+        a0.a.c(new zs3(a0, at3Var, b));
+        es7.f(i).k(es7.B5, new Object[0]);
+    }
+
+    public final void e(wdb wdbVar) {
+        if (wdbVar == null) {
+            return;
+        }
+        if (wdbVar.b == 0) {
+            wdbVar.b = Utilities.b.nextLong();
+        }
+        wdbVar.d = System.currentTimeMillis();
+        wdbVar.c = true;
+        boolean z = wdbVar.M;
+        File file = wdbVar.L;
+        if (z) {
+            wdbVar.L = f(file);
+        } else if (file != null) {
+            File w = wdb.w(this.a, wdbVar.K ? "mp4" : "jpg");
+            try {
+                ol.E(wdbVar.L, w);
+                wdbVar.L = f(w);
+                wdbVar.M = true;
+            } catch (IOException e) {
+                ve4.g(e, true);
+            }
+        }
+        wdbVar.Z0 = f(wdbVar.Z0);
+        wdbVar.P0 = f(wdbVar.P0);
+        wdbVar.O0 = f(wdbVar.O0);
+    }
+
+    public final File f(File file) {
+        if (file == null) {
+            return null;
+        }
+        if (this.g == null) {
+            File file2 = new File(qe4.A(4), "drafts");
+            this.g = file2;
+            if (!file2.exists()) {
+                this.g.mkdir();
+            }
+        }
+        if (!file.getAbsolutePath().startsWith(this.g.getAbsolutePath())) {
+            File file3 = new File(this.g, file.getName());
+            if (file.renameTo(file3)) {
+                return file3;
+            }
+        }
+        return file;
     }
 }

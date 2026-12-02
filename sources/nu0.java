@@ -1,72 +1,25 @@
 // default package
 
-import org.json.JSONObject;
-import org.telegram.ui.LaunchActivity;
+import android.view.View;
+import android.widget.FrameLayout;
+import android.widget.TextView;
+import org.telegram.tgnet.TLObject;
 
-/* compiled from: r8-map-id-f62e236920763c998eb624a0ee24bec0d616b5d14d253ce5ce80e1d3a8d76c43 */
-/* loaded from: classes3.dex */
-public final /* synthetic */ class nu0 implements Runnable {
-    public final /* synthetic */ byte a;
-    public final /* synthetic */ cw0 b;
+/* compiled from: r8-map-id-a1fbd2bd6d1f506293aad2a8b3024b9d8b92e90e827b38a0958e3a1a37fff2c9 */
+/* loaded from: classes2.dex */
+public final class nu0 extends FrameLayout {
+    public TextView a;
 
-    public /* synthetic */ nu0(cw0 cw0Var, byte b) {
-        this.a = b;
-        this.b = cw0Var;
+    public TextView getTextView() {
+        return this.a;
     }
 
-    @Override // java.lang.Runnable
-    public final void run() {
-        byte b = this.a;
-        boolean z = false;
-        cw0 cw0Var = this.b;
-        switch (b) {
-            case 0:
-                gv0 gv0Var = cw0Var.c;
-                if (gv0Var != null) {
-                    gv0Var.b();
-                }
-                LaunchActivity.K();
-                break;
-            case 1:
-                if (cw0Var.T) {
-                    cw0Var.T = false;
-                    gv0 gv0Var2 = cw0Var.c;
-                    if (gv0Var2 != null) {
-                        gv0Var2.t(false);
-                    }
-                }
-                cw0Var.a();
-                cw0Var.O = false;
-                cw0Var.Q = 0L;
-                cw0Var.U = false;
-                yv0 yv0Var = cw0Var.a;
-                if (yv0Var != null) {
-                    yv0Var.onResume();
-                    cw0Var.a.reload();
-                    break;
-                }
-                break;
-            default:
-                aw0 aw0Var = cw0Var.K0;
-                er0 er0Var = cw0Var.l0;
-                er0Var.getClass();
-                JSONObject jSONObject = new JSONObject();
-                try {
-                    jSONObject.put("available", er0Var.c());
-                    if (er0Var.c()) {
-                        jSONObject.put("access_requested", er0Var.d);
-                        if (er0Var.d) {
-                            if (er0Var.e && er0Var.a()) {
-                                z = true;
-                            }
-                            jSONObject.put("access_granted", z);
-                        }
-                    }
-                } catch (Exception e) {
-                    zd4.g(e, true);
-                }
-                cw0Var.u(aw0Var, "location_checked", jSONObject);
-                break;
-        }
+    @Override // android.widget.FrameLayout, android.view.View
+    public final void onMeasure(int i, int i2) {
+        super.onMeasure(View.MeasureSpec.makeMeasureSpec(View.MeasureSpec.getSize(i), TLObject.FLAG_30), View.MeasureSpec.makeMeasureSpec(ol.M(36.0f), TLObject.FLAG_30));
+    }
+
+    public void setText(String str) {
+        this.a.setText(str);
     }
 }

@@ -1,69 +1,100 @@
 // default package
 
-import android.view.View;
-import android.view.ViewGroup;
-import android.widget.FrameLayout;
-import android.widget.TextView;
-import org.telegram.tgnet.TLRPC;
+import android.animation.ValueAnimator;
 
-/* compiled from: r8-map-id-f62e236920763c998eb624a0ee24bec0d616b5d14d253ce5ce80e1d3a8d76c43 */
+/* compiled from: r8-map-id-a1fbd2bd6d1f506293aad2a8b3024b9d8b92e90e827b38a0958e3a1a37fff2c9 */
 /* loaded from: classes2.dex */
-public final class o39 extends cc9 {
-    public final /* synthetic */ j49 c;
+public final /* synthetic */ class o39 implements ValueAnimator.AnimatorUpdateListener {
+    public final /* synthetic */ byte a;
+    public final /* synthetic */ q39 b;
 
-    public o39(j49 j49Var) {
-        this.c = j49Var;
+    public /* synthetic */ o39(q39 q39Var, byte b) {
+        this.a = b;
+        this.b = q39Var;
     }
 
-    @Override // cc9
-    public final int b() {
-        return this.c.s;
-    }
-
-    @Override // cc9
-    public final int d(int i) {
-        j49 j49Var = this.c;
-        s39 s39Var = (s39) j49Var.n.get(j49Var.f(i));
-        return (s39Var.b == null || i != s39Var.d) ? 1 : 0;
-    }
-
-    @Override // cc9
-    public final void t(zc9 zc9Var, int i) {
-        j49 j49Var = this.c;
-        s39 s39Var = (s39) j49Var.n.get(j49Var.f(i));
-        int i2 = zc9Var.f;
-        View view = zc9Var.a;
-        if (i2 != 0) {
-            ((p39) view).set((TLRPC.Document) s39Var.c.get((i - s39Var.d) - (s39Var.b == null ? 0 : 1)));
-            return;
+    @Override // android.animation.ValueAnimator.AnimatorUpdateListener
+    public final void onAnimationUpdate(ValueAnimator valueAnimator) {
+        byte b = this.a;
+        q39 q39Var = this.b;
+        switch (b) {
+            case 0:
+                q39Var.p = ((Float) valueAnimator.getAnimatedValue()).floatValue();
+                mh3 mh3Var = q39Var.H;
+                if (mh3Var != null) {
+                    mh3Var.invalidate();
+                    break;
+                }
+                break;
+            case 1:
+                q39Var.o = ((Float) valueAnimator.getAnimatedValue()).floatValue();
+                mh3 mh3Var2 = q39Var.H;
+                if (mh3Var2 != null) {
+                    mh3Var2.invalidate();
+                    break;
+                }
+                break;
+            case 2:
+                q39Var.x = ((Float) valueAnimator.getAnimatedValue()).floatValue();
+                mh3 mh3Var3 = q39Var.H;
+                if (mh3Var3 != null) {
+                    mh3Var3.invalidate();
+                    break;
+                }
+                break;
+            case 3:
+                q39Var.getClass();
+                q39Var.e(((Float) valueAnimator.getAnimatedValue()).floatValue());
+                mh3 mh3Var4 = q39Var.H;
+                if (mh3Var4 != null) {
+                    mh3Var4.invalidate();
+                    break;
+                }
+                break;
+            case 4:
+                q39Var.getClass();
+                q39Var.D = ((Float) valueAnimator.getAnimatedValue()).floatValue();
+                q39Var.F = true;
+                mh3 mh3Var5 = q39Var.H;
+                if (mh3Var5 != null) {
+                    mh3Var5.invalidate();
+                    break;
+                }
+                break;
+            case 5:
+                q39Var.getClass();
+                q39Var.D = ((Float) valueAnimator.getAnimatedValue()).floatValue();
+                q39Var.F = false;
+                mh3 mh3Var6 = q39Var.H;
+                if (mh3Var6 != null) {
+                    mh3Var6.invalidate();
+                    break;
+                }
+                break;
+            case 6:
+                q39Var.v = ((Float) valueAnimator.getAnimatedValue()).floatValue();
+                mh3 mh3Var7 = q39Var.H;
+                if (mh3Var7 != null) {
+                    mh3Var7.invalidate();
+                }
+                pm0 pm0Var = q39Var.I;
+                if (pm0Var != null) {
+                    pm0Var.invalidate();
+                    break;
+                }
+                break;
+            default:
+                q39Var.w = ((Float) valueAnimator.getAnimatedValue()).floatValue();
+                mh3 mh3Var8 = q39Var.H;
+                if (mh3Var8 != null) {
+                    mh3Var8.invalidate();
+                }
+                pm0 pm0Var2 = q39Var.I;
+                if (pm0Var2 != null) {
+                    pm0Var2.invalidate();
+                    break;
+                }
+                break;
         }
-        r39 r39Var = (r39) view;
-        String str = s39Var.b;
-        int i3 = (j49Var.x || s39Var.a != 2) ? 0 : 1;
-        TextView textView = r39Var.b;
-        TextView textView2 = r39Var.a;
-        textView2.setText(str != null ? str.replace('\n', ' ') : null);
-        textView2.setTextColor(r39Var.c.y);
-        textView.setVisibility(i3 != 0 ? 0 : 8);
-        FrameLayout.LayoutParams layoutParams = (FrameLayout.LayoutParams) textView2.getLayoutParams();
-        int M = gl.M(15.0f) + (i3 != 0 ? gl.M(6.0f) + gl.M(20.0f) + gl.M(12.0f) + ((int) Math.ceil(textView.getPaint().measureText(textView.getText().toString()))) : 0);
-        if (layoutParams.rightMargin != M) {
-            layoutParams.rightMargin = M;
-            textView2.setLayoutParams(layoutParams);
-        }
-    }
-
-    @Override // cc9
-    public final zc9 x(ViewGroup viewGroup, int i) {
-        View p39Var;
-        j49 j49Var = this.c;
-        if (i == 0) {
-            p39Var = new r39(j49Var, viewGroup.getContext());
-            p39Var.setLayoutParams(new lc9(-1, gl.M(44.0f)));
-        } else {
-            p39Var = new p39(viewGroup.getContext(), j49Var.a);
-            p39Var.setLayoutParams(new lc9(-1, -2));
-        }
-        return new n39(p39Var);
     }
 }

@@ -1,30 +1,34 @@
 // default package
 
-/* compiled from: r8-map-id-f62e236920763c998eb624a0ee24bec0d616b5d14d253ce5ce80e1d3a8d76c43 */
+import android.content.Context;
+import com.google.android.datatransport.cct.CctBackendFactory;
+import java.util.HashMap;
+
+/* compiled from: r8-map-id-a1fbd2bd6d1f506293aad2a8b3024b9d8b92e90e827b38a0958e3a1a37fff2c9 */
 /* loaded from: classes.dex */
-public enum bk7 {
-    c(new int[]{0, 0, 0}, 0),
-    d(new int[]{10, 12, 14}, 1),
-    e(new int[]{9, 11, 13}, 2),
-    f(new int[]{0, 0, 0}, 3),
-    h(new int[]{8, 16, 16}, 4),
-    n(new int[]{0, 0, 0}, 7),
-    r(new int[]{8, 10, 12}, 8),
-    s(new int[]{0, 0, 0}, 5),
-    w(new int[]{0, 0, 0}, 9),
-    x(new int[]{8, 10, 12}, 13);
+public final class bk7 {
+    public final em4 a;
+    public final o17 b;
+    public final HashMap c;
 
-    public final int[] a;
-    public final byte b;
-
-    /* JADX WARN: Multi-variable type inference failed */
-    bk7(int[] iArr, int i) {
-        this.a = iArr;
-        this.b = i;
+    public bk7(Context context, o17 o17Var) {
+        em4 em4Var = new em4(context, (byte) 11);
+        this.c = new HashMap();
+        this.a = em4Var;
+        this.b = o17Var;
     }
 
-    public final int a(ejc ejcVar) {
-        byte b = ejcVar.a;
-        return this.a[b <= 9 ? (char) 0 : b <= 26 ? (char) 1 : (char) 2];
+    public final synchronized cbc a(String str) {
+        if (this.c.containsKey(str)) {
+            return (cbc) this.c.get(str);
+        }
+        CctBackendFactory l = this.a.l(str);
+        if (l == null) {
+            return null;
+        }
+        o17 o17Var = this.b;
+        cbc create = l.create(new la0((Context) o17Var.b, (el2) o17Var.c, (el2) o17Var.d, str));
+        this.c.put(str, create);
+        return create;
     }
 }

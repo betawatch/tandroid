@@ -1,145 +1,44 @@
 // default package
 
-import android.graphics.drawable.Drawable;
-import android.widget.FrameLayout;
-import org.telegram.ui.PhotoViewer;
+import org.json.JSONException;
 
-/* compiled from: r8-map-id-f62e236920763c998eb624a0ee24bec0d616b5d14d253ce5ce80e1d3a8d76c43 */
-/* loaded from: classes2.dex */
-public final class p43 implements y43 {
+/* compiled from: r8-map-id-a1fbd2bd6d1f506293aad2a8b3024b9d8b92e90e827b38a0958e3a1a37fff2c9 */
+/* loaded from: classes.dex */
+public final /* synthetic */ class p43 implements Runnable {
     public final /* synthetic */ byte a;
-    public final /* synthetic */ FrameLayout b;
+    public final /* synthetic */ t43 b;
+    public final /* synthetic */ JSONException c;
 
-    public /* synthetic */ p43(FrameLayout frameLayout, byte b) {
+    public /* synthetic */ p43(t43 t43Var, JSONException jSONException, byte b) {
         this.a = b;
-        this.b = frameLayout;
+        this.b = t43Var;
+        this.c = jSONException;
     }
 
-    @Override // y43
-    public final boolean a() {
+    @Override // java.lang.Runnable
+    public final void run() {
         byte b = this.a;
-        FrameLayout frameLayout = this.b;
+        JSONException jSONException = this.c;
+        t43 t43Var = this.b;
         switch (b) {
             case 0:
-                r43 r43Var = (r43) frameLayout;
-                r43Var.d.invalidate();
-                return r43Var.f.j();
-            case 1:
-                w43 w43Var = (w43) frameLayout;
-                w43Var.e.invalidate();
-                return w43Var.h.j();
-            default:
-                tc8 tc8Var = ((uc8) frameLayout).a;
-                if (tc8Var == null) {
-                    return false;
+                e43 e43Var = t43Var.f;
+                if (e43Var != null) {
+                    e43Var.a(new p33(new i1((byte) 4), jSONException.getMessage()));
+                    return;
+                } else {
+                    pv5.e("callback");
+                    throw null;
                 }
-                PhotoViewer photoViewer = ((gf8) tc8Var).a;
-                Drawable[] drawableArr = PhotoViewer.e9;
-                return photoViewer.K();
-        }
-    }
-
-    @Override // y43
-    public final void b() {
-        byte b = this.a;
-        FrameLayout frameLayout = this.b;
-        switch (b) {
-            case 0:
-                ((r43) frameLayout).f.o();
-                break;
-            case 1:
-                ((w43) frameLayout).h.o();
-                break;
             default:
-                ((uc8) frameLayout).b.o();
-                break;
-        }
-    }
-
-    @Override // y43
-    public final void c() {
-        byte b = this.a;
-        FrameLayout frameLayout = this.b;
-        switch (b) {
-            case 0:
-                ((r43) frameLayout).f.a.g(1, true);
-                break;
-            case 1:
-                ((w43) frameLayout).h.a.g(1, true);
-                break;
-            default:
-                ((uc8) frameLayout).b.a.g(1, true);
-                break;
-        }
-    }
-
-    @Override // y43
-    public final boolean d() {
-        byte b = this.a;
-        FrameLayout frameLayout = this.b;
-        switch (b) {
-            case 0:
-                r43 r43Var = (r43) frameLayout;
-                o43 o43Var = r43Var.f;
-                boolean m = o43Var.m(-90.0f);
-                o43Var.i();
-                r43Var.d.invalidate();
-                return m;
-            case 1:
-                w43 w43Var = (w43) frameLayout;
-                o43 o43Var2 = w43Var.h;
-                boolean m2 = o43Var2.m(-90.0f);
-                o43Var2.i();
-                w43Var.e.invalidate();
-                return m2;
-            default:
-                tc8 tc8Var = ((uc8) frameLayout).a;
-                if (tc8Var == null) {
-                    return false;
+                e43 e43Var2 = t43Var.f;
+                if (e43Var2 == null) {
+                    pv5.e("callback");
+                    throw null;
                 }
-                PhotoViewer photoViewer = ((gf8) tc8Var).a;
-                Drawable[] drawableArr = PhotoViewer.e9;
-                return photoViewer.L(-90.0f, false, null);
-        }
-    }
-
-    @Override // y43
-    public final void e() {
-        byte b = this.a;
-        FrameLayout frameLayout = this.b;
-        switch (b) {
-            case 0:
-                ((r43) frameLayout).f.k();
-                break;
-            case 1:
-                ((w43) frameLayout).h.k();
-                break;
-            default:
-                ((uc8) frameLayout).b.k();
-                break;
-        }
-    }
-
-    @Override // y43
-    public final void f(float f) {
-        byte b = this.a;
-        FrameLayout frameLayout = this.b;
-        switch (b) {
-            case 0:
-                ((r43) frameLayout).f.setRotation(f);
-                break;
-            case 1:
-                ((w43) frameLayout).h.setRotation(f);
-                break;
-            default:
-                uc8 uc8Var = (uc8) frameLayout;
-                uc8Var.b.setRotation(f);
-                tc8 tc8Var = uc8Var.a;
-                if (tc8Var != null) {
-                    ((gf8) tc8Var).b(false);
-                    break;
-                }
-                break;
+                String message = jSONException.getMessage();
+                e43Var2.a((message == null || message.length() <= 0) ? new p33(new i1((byte) 4), "Unknown error") : new p33(new i1((byte) 4), message));
+                return;
         }
     }
 }

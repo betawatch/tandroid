@@ -1,11 +1,31 @@
 // default package
 
-import android.view.Choreographer;
+/* compiled from: r8-map-id-a1fbd2bd6d1f506293aad2a8b3024b9d8b92e90e827b38a0958e3a1a37fff2c9 */
+/* loaded from: classes2.dex */
+public final class gz8 extends yd3 {
+    public final /* synthetic */ rla F;
 
-/* compiled from: r8-map-id-f62e236920763c998eb624a0ee24bec0d616b5d14d253ce5ce80e1d3a8d76c43 */
-/* loaded from: classes.dex */
-public abstract class gz8 {
-    public static void a(Runnable runnable) {
-        Choreographer.getInstance().postFrameCallback(new ht4(runnable, (byte) 2));
+    public gz8(rla rlaVar) {
+        this.F = rlaVar;
+    }
+
+    @Override // yd3
+    public final void M() {
+        this.F.p();
+    }
+
+    @Override // yd3
+    public final void O() {
+        this.F.p();
+    }
+
+    @Override // yd3
+    public final void P(pd9 pd9Var) {
+        this.F.p();
+    }
+
+    @Override // yd3
+    public final void Q() {
+        this.F.p();
     }
 }

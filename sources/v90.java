@@ -1,34 +1,67 @@
 // default package
 
-/* compiled from: r8-map-id-f62e236920763c998eb624a0ee24bec0d616b5d14d253ce5ce80e1d3a8d76c43 */
-/* loaded from: classes.dex */
-public final class v90 {
-    public int a;
-    public String b;
-    public String c;
-    public boolean d;
-    public byte e;
+import java.util.List;
 
-    public final w90 a() {
-        String str;
-        String str2;
-        if (this.e == 3 && (str = this.b) != null && (str2 = this.c) != null) {
-            return new w90(this.a, str, str2, this.d);
+/* compiled from: r8-map-id-a1fbd2bd6d1f506293aad2a8b3024b9d8b92e90e827b38a0958e3a1a37fff2c9 */
+/* loaded from: classes.dex */
+public final class v90 extends i13 {
+    public final String a;
+    public final String b;
+    public final List c;
+    public final i13 d;
+    public final int e;
+
+    public v90(String str, String str2, List list, i13 i13Var, int i) {
+        this.a = str;
+        this.b = str2;
+        this.c = list;
+        this.d = i13Var;
+        this.e = i;
+    }
+
+    public final boolean equals(Object obj) {
+        if (obj == this) {
+            return true;
         }
-        StringBuilder sb = new StringBuilder();
-        if ((this.e & 1) == 0) {
-            sb.append(" platform");
+        if (obj instanceof i13) {
+            v90 v90Var = (v90) ((i13) obj);
+            if (this.a.equals(v90Var.a)) {
+                String str = v90Var.b;
+                String str2 = this.b;
+                if (str2 != null ? str2.equals(str) : str == null) {
+                    if (this.c.equals(v90Var.c)) {
+                        i13 i13Var = v90Var.d;
+                        i13 i13Var2 = this.d;
+                        if (i13Var2 != null ? i13Var2.equals(i13Var) : i13Var == null) {
+                            if (this.e == v90Var.e) {
+                                return true;
+                            }
+                        }
+                    }
+                }
+            }
         }
-        if (this.b == null) {
-            sb.append(" version");
-        }
-        if (this.c == null) {
-            sb.append(" buildVersion");
-        }
-        if ((this.e & 2) == 0) {
-            sb.append(" jailbroken");
-        }
-        rmb.g(et2.n("Missing required properties:", sb));
-        return null;
+        return false;
+    }
+
+    public final int hashCode() {
+        int hashCode = (this.a.hashCode() ^ 1000003) * 1000003;
+        String str = this.b;
+        int hashCode2 = (((hashCode ^ (str == null ? 0 : str.hashCode())) * 1000003) ^ this.c.hashCode()) * 1000003;
+        i13 i13Var = this.d;
+        return ((hashCode2 ^ (i13Var != null ? i13Var.hashCode() : 0)) * 1000003) ^ this.e;
+    }
+
+    public final String toString() {
+        StringBuilder sb = new StringBuilder("Exception{type=");
+        sb.append(this.a);
+        sb.append(", reason=");
+        sb.append(this.b);
+        sb.append(", frames=");
+        sb.append(this.c);
+        sb.append(", causedBy=");
+        sb.append(this.d);
+        sb.append(", overflowCount=");
+        return dn9.l(sb, this.e, "}");
     }
 }

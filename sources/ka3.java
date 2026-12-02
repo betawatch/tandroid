@@ -1,50 +1,37 @@
 // default package
 
-import android.content.Context;
-import android.view.View;
-import android.widget.FrameLayout;
-import java.util.Date;
-import org.telegram.tgnet.TLObject;
+import java.io.File;
 
-/* compiled from: r8-map-id-f62e236920763c998eb624a0ee24bec0d616b5d14d253ce5ce80e1d3a8d76c43 */
-/* loaded from: classes2.dex */
-public final class ka3 extends FrameLayout {
-    public final era a;
-    public long b;
+/* compiled from: r8-map-id-a1fbd2bd6d1f506293aad2a8b3024b9d8b92e90e827b38a0958e3a1a37fff2c9 */
+/* loaded from: classes.dex */
+public final class ka3 extends x26 implements mu4 {
+    public final /* synthetic */ byte b;
+    public final /* synthetic */ Object c;
 
-    public ka3(Context context, atb atbVar) {
-        super(context);
-        era eraVar = new era(context);
-        eraVar.setTextSize(16);
-        cub.W(eraVar, etb.j5, atbVar);
-        eraVar.setGravity(ue6.a0 ? 5 : 3);
-        addView(eraVar);
-        era eraVar2 = new era(context);
-        this.a = eraVar2;
-        eraVar2.setTextSize(16);
-        cub.W(eraVar2, etb.L6, atbVar);
-        eraVar2.setGravity(ue6.a0 ? 3 : 5);
-        addView(eraVar2);
-        eraVar.l(ue6.a0("BoostingDateAndTime", null, 2131753524, new Object[0]), false);
-        boolean z = ue6.a0;
-        eraVar.setLayoutParams(vxe.d(-1, -2.0f, (z ? 5 : 3) | 16, z ? 0.0f : 21.0f, 0.0f, z ? 21.0f : 0.0f, 0.0f));
-        boolean z2 = ue6.a0;
-        eraVar2.setLayoutParams(vxe.d(-1, -2.0f, (z2 ? 3 : 5) | 16, z2 ? 21.0f : 0.0f, 0.0f, z2 ? 0.0f : 21.0f, 0.0f));
-        cub.h(etb.h5, atbVar, this);
+    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
+    public /* synthetic */ ka3(Object obj, byte b) {
+        super(1);
+        this.b = b;
+        this.c = obj;
     }
 
-    public long getSelectedTime() {
-        return this.b;
-    }
-
-    @Override // android.widget.FrameLayout, android.view.View
-    public final void onMeasure(int i, int i2) {
-        super.onMeasure(View.MeasureSpec.makeMeasureSpec(View.MeasureSpec.getSize(i), TLObject.FLAG_30), View.MeasureSpec.makeMeasureSpec(gl.M(50.0f), TLObject.FLAG_30));
-    }
-
-    public void setDate(long j) {
-        this.b = j;
-        Date date = new Date(j);
-        this.a.l(ue6.a0("formatDateAtTime", null, 2131742328, ue6.D0().p0().format(date), ue6.D0().o0().format(date)), false);
+    @Override // mu4
+    public final Object invoke(Object obj) {
+        switch (this.b) {
+            case 0:
+                Throwable th = (Throwable) obj;
+                na3 na3Var = (na3) this.c;
+                if (th != null) {
+                    na3Var.h.J(new nk4(th));
+                }
+                if (na3Var.j.b != kj5.d) {
+                    ((xf4) na3Var.j.getValue()).close();
+                }
+                return gfc.a;
+            default:
+                File file = (File) obj;
+                file.getClass();
+                return new cn7(((uy2) this.c).a, file);
+        }
     }
 }

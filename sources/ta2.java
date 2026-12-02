@@ -1,42 +1,41 @@
 // default package
 
+import android.text.TextPaint;
+import android.text.style.ClickableSpan;
 import android.view.View;
-import android.widget.ScrollView;
-import org.telegram.tgnet.TLRPC;
-import org.telegram.ui.ActionBar.AlertDialog$Builder;
 
-/* compiled from: r8-map-id-f62e236920763c998eb624a0ee24bec0d616b5d14d253ce5ce80e1d3a8d76c43 */
+/* compiled from: r8-map-id-a1fbd2bd6d1f506293aad2a8b3024b9d8b92e90e827b38a0958e3a1a37fff2c9 */
 /* loaded from: classes2.dex */
-public final class ta2 implements ib9 {
-    public final /* synthetic */ va2 a;
+public final class ta2 extends ClickableSpan {
+    public final /* synthetic */ byte a;
 
-    public ta2(va2 va2Var) {
-        this.a = va2Var;
+    public /* synthetic */ ta2(byte b) {
+        this.a = b;
     }
 
-    @Override // ib9
-    public final void c(int i, View view) {
-        TLRPC.TL_username tL_username;
-        va2 va2Var = this.a;
-        wa2 wa2Var = va2Var.i3;
-        if (!(view instanceof ff1) || (tL_username = ((ff1) view).w) == null) {
-            return;
+    @Override // android.text.style.ClickableSpan
+    public final void onClick(View view) {
+        switch (this.a) {
+            case 0:
+                k11.u(view.getContext(), "https://t.me/BotFather");
+                break;
         }
-        if (tL_username.editable) {
-            if (wa2Var.fragmentView instanceof ScrollView) {
-                wa2Var.a.smoothScrollTo(0, wa2Var.E.getTop() - gl.M(128.0f));
-            }
-            wa2Var.b.requestFocus();
-            gl.F3(wa2Var.b);
-            return;
+    }
+
+    @Override // android.text.style.ClickableSpan, android.text.style.CharacterStyle
+    public final void updateDrawState(TextPaint textPaint) {
+        switch (this.a) {
+            case 0:
+                super.updateDrawState(textPaint);
+                textPaint.setUnderlineText(false);
+                break;
+            default:
+                textPaint.setUnderlineText(false);
+                textPaint.setColor(-1);
+                break;
         }
-        AlertDialog$Builder alertDialog$Builder = new AlertDialog$Builder(0, wa2Var.getResourceProvider(), va2Var.getContext());
-        String M0 = ue6.M0(tL_username.active ? 2131743306 : 2131743313, null);
-        hd hdVar = alertDialog$Builder.a;
-        hdVar.S = M0;
-        hdVar.U = ue6.M0(tL_username.active ? 2131743305 : 2131743312, null);
-        alertDialog$Builder.j(ue6.M0(tL_username.active ? 2131749071 : 2131745068, null), new he((Object) this, (Object) tL_username, (Object) view, (byte) 27));
-        alertDialog$Builder.g(ue6.M0(2131752562, null), new x22((byte) 9));
-        alertDialog$Builder.o();
+    }
+
+    private final void a(View view) {
     }
 }

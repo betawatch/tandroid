@@ -1,81 +1,43 @@
 // default package
 
-import android.content.SharedPreferences;
-import java.util.ArrayList;
-import java.util.Arrays;
-import java.util.Collections;
-import java.util.List;
-import org.telegram.tgnet.ConnectionsManager;
+import java.io.ByteArrayOutputStream;
+import java.util.HashMap;
 
-/* compiled from: r8-map-id-f62e236920763c998eb624a0ee24bec0d616b5d14d253ce5ce80e1d3a8d76c43 */
-/* loaded from: classes2.dex */
-public final class b29 implements kr7 {
-    public static final b29 c;
-    public static final List d;
-    public boolean a;
-    public bj8 b;
+/* compiled from: r8-map-id-a1fbd2bd6d1f506293aad2a8b3024b9d8b92e90e827b38a0958e3a1a37fff2c9 */
+/* loaded from: classes.dex */
+public final class b29 implements p54 {
+    public final HashMap a;
+    public final HashMap b;
 
-    static {
-        b29 b29Var = new b29();
-        b29Var.b = new bj8(b29Var, (byte) 24);
-        c = b29Var;
-        d = Arrays.asList(5, 10, 15, 30, 60);
+    public b29() {
+        this.a = new HashMap();
+        this.b = new HashMap();
     }
 
-    public final void a() {
-        this.a = false;
-        if (wja.W0) {
-            ArrayList arrayList = new ArrayList(wja.v1);
-            Collections.sort(arrayList, new zp7((byte) 12));
-            int size = arrayList.size();
-            int i = 0;
-            while (i < size) {
-                Object obj = arrayList.get(i);
-                i++;
-                vja vjaVar = (vja) obj;
-                if (vjaVar != wja.x1 && !vjaVar.c && vjaVar.d) {
-                    SharedPreferences.Editor edit = fg7.e1().edit();
-                    edit.putBoolean("proxy_enabled", true);
-                    vjaVar.a.i(edit);
-                    edit.apply();
-                    wja.x1 = vjaVar;
-                    or7.e().k(or7.D4, new Object[0]);
-                    or7.e().k(or7.F4, new Object[0]);
-                    ConnectionsManager.setProxySettings(true, wja.x1.a);
-                    return;
-                }
-            }
-        }
+    @Override // p54
+    public final /* bridge */ /* synthetic */ p54 a(Class cls, xv7 xv7Var) {
+        this.a.put(cls, xv7Var);
+        this.b.remove(cls);
+        return this;
     }
 
-    @Override // kr7
-    public final void didReceivedNotification(int i, int i2, Object... objArr) {
-        bj8 bj8Var = this.b;
-        if (i == or7.E4) {
-            boolean z = wja.a;
-            if (fg7.e1().getBoolean("proxy_enabled", false) && wja.x1 != null && wja.W0 && wja.v1.size() > 1 && this.a) {
-                a();
-                return;
-            }
+    public final void b(Object obj, ByteArrayOutputStream byteArrayOutputStream) {
+        HashMap hashMap = this.b;
+        HashMap hashMap2 = this.a;
+        a29 a29Var = new a29(byteArrayOutputStream, hashMap2, hashMap);
+        if (obj == null) {
             return;
         }
-        if (i == or7.D4) {
-            gl.r(bj8Var);
+        xv7 xv7Var = (xv7) hashMap2.get(obj.getClass());
+        if (xv7Var != null) {
+            xv7Var.a(obj, a29Var);
             return;
         }
-        if (i == or7.T1 && i2 == dgc.t0) {
-            boolean z2 = wja.a;
-            if (((!fg7.e1().getBoolean("proxy_enabled", false) || wja.x1 == null) && !wja.W0) || wja.v1.size() <= 1) {
-                return;
-            }
-            if (ConnectionsManager.getInstance(i2).getConnectionState() != 4) {
-                gl.r(bj8Var);
-            } else {
-                if (this.a) {
-                    return;
-                }
-                gl.e3(bj8Var, ((Integer) d.get(wja.X0)).intValue() * 1000);
-            }
-        }
+        throw new r54("No encoder for " + obj.getClass());
+    }
+
+    public b29(HashMap hashMap, HashMap hashMap2) {
+        this.a = hashMap;
+        this.b = hashMap2;
     }
 }

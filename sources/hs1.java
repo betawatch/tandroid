@@ -1,100 +1,39 @@
 // default package
 
-import org.telegram.ui.ActionBar.ActionBarPopupWindow$ActionBarPopupWindowLayout;
-import org.telegram.ui.ActionBar.a;
-import org.telegram.ui.ActionBar.e;
+import android.content.Context;
+import org.telegram.ui.Components.FragmentContextView;
 
-/* compiled from: r8-map-id-f62e236920763c998eb624a0ee24bec0d616b5d14d253ce5ce80e1d3a8d76c43 */
+/* compiled from: r8-map-id-a1fbd2bd6d1f506293aad2a8b3024b9d8b92e90e827b38a0958e3a1a37fff2c9 */
 /* loaded from: classes2.dex */
-public final class hs1 extends w5f {
-    public final /* synthetic */ byte a;
-    public final /* synthetic */ Object b;
+public final class hs1 extends FragmentContextView {
+    public final /* synthetic */ byte X0;
+    public final /* synthetic */ bw1 Y0;
 
-    public /* synthetic */ hs1(Object obj, byte b) {
-        this.a = b;
-        this.b = obj;
-    }
-
-    @Override // w5f
-    public final void a(boolean z) {
-        byte b = this.a;
-        Object obj = this.b;
+    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
+    public hs1(bw1 bw1Var, Context context, bw1 bw1Var2, stb stbVar, byte b) {
+        super(context, bw1Var2, null, true, stbVar);
+        this.X0 = b;
         switch (b) {
-            case 0:
-                ov1 ov1Var = (ov1) obj;
-                ov1Var.M9 = !z;
-                if (z) {
-                    if (ov1Var.x9 != null) {
-                        ov1Var.Ac(0.0f);
-                        ov1Var.x9 = null;
-                    }
-                    ov1Var.y9 = false;
-                    ov1Var.E9 = false;
-                    gt1 gt1Var = ov1Var.G9;
-                    if (gt1Var != null) {
-                        gl.r(gt1Var.I);
-                        gt1Var.a();
-                    }
-                }
-                ov1Var.cd();
-                break;
             case 1:
-                v87 v87Var = (v87) obj;
-                p87 p87Var = v87Var.e;
-                ActionBarPopupWindow$ActionBarPopupWindowLayout actionBarPopupWindow$ActionBarPopupWindowLayout = v87Var.s;
-                b97 b97Var = v87Var.d0;
-                if (b97Var.s) {
-                    if (!z) {
-                        if (actionBarPopupWindow$ActionBarPopupWindowLayout.getSwipeBack().b > 0.0f) {
-                            actionBarPopupWindow$ActionBarPopupWindowLayout.getSwipeBack().b(true);
-                            break;
-                        }
-                    } else if (p87Var.v - p87Var.u <= fg7.s1(b97Var.x).l4.W1.f()) {
-                        nrb nrbVar = p87Var.W;
-                        z77 a = v87Var.a(nrbVar != null ? ((yc2) nrbVar).getMessageObject() : null);
-                        d87 d87Var = b97Var.d;
-                        if (d87Var.d == null) {
-                            int i = p87Var.u;
-                            d87Var.e = i;
-                            int i2 = p87Var.v;
-                            d87Var.f = i2;
-                            d87Var.d = dv1.b(i, i2, a);
-                            actionBarPopupWindow$ActionBarPopupWindowLayout.getSwipeBack().e(v87Var.J);
-                            break;
-                        }
-                    } else {
-                        v87Var.f();
-                        break;
-                    }
-                }
+                this.Y0 = bw1Var;
+                super(context, bw1Var2, null, false, stbVar);
                 break;
             default:
-                ya8 ya8Var = (ya8) obj;
-                ta8 ta8Var = ya8Var.G1;
-                boolean w = ya8Var.A0.W.w();
-                ohb ohbVar = ((fhb) ta8Var).d;
-                ohbVar.j1 = w;
-                ohbVar.U();
+                this.Y0 = bw1Var;
                 break;
         }
     }
 
-    @Override // w5f
-    public final void b() {
-        a aVar;
-        a aVar2;
-        switch (this.a) {
+    @Override // org.telegram.ui.Components.FragmentContextView, android.view.View
+    public final void setVisibility(int i) {
+        byte b = this.X0;
+        bw1 bw1Var = this.Y0;
+        switch (b) {
             case 0:
-                ov1 ov1Var = (ov1) this.b;
-                aVar = ((e) ov1Var).actionBar;
-                if (aVar != null) {
-                    aVar2 = ((e) ov1Var).actionBar;
-                    if (aVar2.C()) {
-                        ov1Var.L5(false);
-                    }
-                }
-                ov1Var.i6();
-                ov1Var.N3.j(58, 0L, null);
+                bw1Var.b1.j(bw1Var.p2, i == 0, true);
+                break;
+            default:
+                bw1Var.b1.j(bw1Var.n2, i == 0, true);
                 break;
         }
     }

@@ -1,47 +1,95 @@
 // default package
 
-import java.util.ArrayList;
-import java.util.concurrent.atomic.AtomicIntegerFieldUpdater;
+import android.content.Context;
+import android.graphics.Canvas;
+import android.graphics.Paint;
+import android.graphics.RectF;
+import android.view.View;
+import org.telegram.tgnet.TLObject;
 
-/* compiled from: r8-map-id-f62e236920763c998eb624a0ee24bec0d616b5d14d253ce5ce80e1d3a8d76c43 */
-/* loaded from: classes.dex */
-public final class gd0 extends ky5 {
-    public static final /* synthetic */ long n = dx.a.objectFieldOffset(gd0.class.getDeclaredField("_disposer$volatile"));
-    private volatile /* synthetic */ Object _disposer$volatile;
-    public final jb1 e;
-    public kq3 f;
-    public final /* synthetic */ id0 h;
+/* compiled from: r8-map-id-a1fbd2bd6d1f506293aad2a8b3024b9d8b92e90e827b38a0958e3a1a37fff2c9 */
+/* loaded from: classes2.dex */
+public class gd0 extends View {
+    public final fd0 a;
+    public gq8 b;
+    public nqb c;
+    public Paint d;
 
-    public gd0(id0 id0Var, jb1 jb1Var) {
-        this.h = id0Var;
-        this.e = jb1Var;
+    public gd0(Context context, boolean z) {
+        super(context);
+        this.a = new fd0(this, z);
     }
 
-    @Override // ky5
-    public final void l(Throwable th) {
-        jb1 jb1Var = this.e;
-        if (th != null) {
-            yd3 E = jb1Var.E(new br2(th, false), null);
-            if (E != null) {
-                jb1Var.e(E);
-                hd0 hd0Var = (hd0) dx.a.getObjectVolatile(this, n);
-                if (hd0Var != null) {
-                    hd0Var.b();
-                    return;
-                }
-                return;
-            }
-            return;
+    public final void a(boolean z) {
+        this.a.a(z, true);
+    }
+
+    public final void b(int i, int i2, TLObject tLObject) {
+        this.a.j(i, i2, tLObject);
+    }
+
+    @Override // android.view.View
+    public final void onAttachedToWindow() {
+        super.onAttachedToWindow();
+        this.a.e();
+    }
+
+    @Override // android.view.View
+    public final void onDetachedFromWindow() {
+        super.onDetachedFromWindow();
+        this.a.f();
+    }
+
+    @Override // android.view.View
+    public final void onDraw(Canvas canvas) {
+        super.onDraw(canvas);
+        this.a.g(canvas);
+        if (this.c != null) {
+            RectF rectF = ol.P;
+            rectF.set(getWidth() - ol.M(22.0f), getHeight() - ol.M(22.0f), getWidth() - ol.M(0.0f), getHeight() - ol.M(0.0f));
+            this.b.e(rectF);
+            canvas.drawCircle(rectF.centerX(), rectF.centerY(), (rectF.width() / 2.0f) + ol.M(1.33f), this.d);
+            canvas.drawCircle(rectF.centerX(), rectF.centerY(), rectF.width() / 2.0f, this.b.f);
+            this.c.c(rectF.centerX() - (this.c.c / 2.0f), rectF.centerY(), 1.0f, -1, canvas);
         }
-        AtomicIntegerFieldUpdater atomicIntegerFieldUpdater = id0.b;
-        id0 id0Var = this.h;
-        if (atomicIntegerFieldUpdater.decrementAndGet(id0Var) == 0) {
-            ye3[] ye3VarArr = id0Var.a;
-            ArrayList arrayList = new ArrayList(ye3VarArr.length);
-            for (ye3 ye3Var : ye3VarArr) {
-                arrayList.add(ye3Var.getCompleted());
-            }
-            jb1Var.resumeWith(arrayList);
-        }
+    }
+
+    @Override // android.view.View
+    public void onMeasure(int i, int i2) {
+        super.onMeasure(i, i2);
+        int measuredWidth = getMeasuredWidth();
+        fd0 fd0Var = this.a;
+        fd0Var.p = measuredWidth;
+        fd0Var.o = getMeasuredHeight();
+    }
+
+    public void setAvatarsTextSize(int i) {
+        this.a.h(i);
+    }
+
+    public void setCentered(boolean z) {
+        this.a.l = z;
+    }
+
+    public void setCount(int i) {
+        this.a.i(i);
+    }
+
+    public void setDelegate(Runnable runnable) {
+        this.a.j = runnable;
+    }
+
+    public void setSize(int i) {
+        this.a.s = i;
+    }
+
+    public void setStepFactor(float f) {
+        this.a.t = f;
+    }
+
+    public void setStyle(int i) {
+        fd0 fd0Var = this.a;
+        fd0Var.k = i;
+        fd0Var.d();
     }
 }

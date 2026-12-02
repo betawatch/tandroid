@@ -1,31 +1,29 @@
 // default package
 
-import android.content.Context;
-import android.view.View;
+import java.io.Serializable;
 
-/* compiled from: r8-map-id-f62e236920763c998eb624a0ee24bec0d616b5d14d253ce5ce80e1d3a8d76c43 */
-/* loaded from: classes3.dex */
-public final class rj9 extends gdc {
-    public static final /* synthetic */ int b = 0;
+/* compiled from: r8-map-id-a1fbd2bd6d1f506293aad2a8b3024b9d8b92e90e827b38a0958e3a1a37fff2c9 */
+/* loaded from: classes.dex */
+public final class rj9 implements Serializable {
+    public final Throwable a;
 
-    static {
-        gdc.h(new rj9());
+    public rj9(Throwable th) {
+        th.getClass();
+        this.a = th;
     }
 
-    @Override // gdc
-    public final void b(View view, hdc hdcVar, boolean z, qec qecVar, vec vecVar) {
-        ((sj9) view).i((xk0) hdcVar.H, (cn9) hdcVar.I);
-    }
-
-    @Override // gdc
-    public final View d(Context context, ub9 ub9Var, int i, atb atbVar) {
-        sj9 sj9Var = new sj9(i, atbVar, context);
-        sj9Var.setBackground(new ol9(etb.v0(etb.d6, atbVar)));
-        return sj9Var;
-    }
-
-    @Override // gdc
-    public final boolean f() {
+    public final boolean equals(Object obj) {
+        if (obj instanceof rj9) {
+            return pv5.a(this.a, ((rj9) obj).a);
+        }
         return false;
+    }
+
+    public final int hashCode() {
+        return this.a.hashCode();
+    }
+
+    public final String toString() {
+        return "Failure(" + this.a + ')';
     }
 }

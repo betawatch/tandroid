@@ -1,66 +1,61 @@
 // default package
 
-import java.util.ArrayList;
-import java.util.Collections;
-import org.telegram.tgnet.TLObject;
-import org.telegram.tgnet.TLRPC;
+import android.view.View;
 
-/* compiled from: r8-map-id-f62e236920763c998eb624a0ee24bec0d616b5d14d253ce5ce80e1d3a8d76c43 */
+/* compiled from: r8-map-id-a1fbd2bd6d1f506293aad2a8b3024b9d8b92e90e827b38a0958e3a1a37fff2c9 */
 /* loaded from: classes2.dex */
-public final class ug2 implements xg2 {
-    public final /* synthetic */ eh2 a;
+public final /* synthetic */ class ug2 implements jj7, md, bc9, cc9 {
+    public final /* synthetic */ byte a;
+    public final /* synthetic */ rh2 b;
 
-    public ug2(eh2 eh2Var) {
-        this.a = eh2Var;
+    public /* synthetic */ ug2(rh2 rh2Var, byte b) {
+        this.a = b;
+        this.b = rh2Var;
     }
 
-    @Override // xg2
-    public final void a(TLRPC.User user) {
-        this.a.w0(user);
-    }
-
-    @Override // xg2
-    public final void b(long j) {
-        eh2 eh2Var = this.a;
-        fg7 messagesController = eh2Var.getMessagesController();
-        ArrayList arrayList = eh2Var.F;
-        fl6 fl6Var = eh2Var.K;
-        TLRPC.User X1 = messagesController.X1(Long.valueOf(j));
-        if (X1 != null) {
-            gl.e3(new kb2(this, X1, (byte) 15), 200L);
-        }
-        if (fl6Var.f(j) == null) {
-            yg2 A0 = eh2Var.A0();
-            TLRPC.TL_channelParticipantAdmin tL_channelParticipantAdmin = new TLRPC.TL_channelParticipantAdmin();
-            TLRPC.TL_peerUser tL_peerUser = new TLRPC.TL_peerUser();
-            tL_channelParticipantAdmin.peer = tL_peerUser;
-            tL_peerUser.user_id = X1.id;
-            tL_channelParticipantAdmin.date = eh2Var.getConnectionsManager().getCurrentTime();
-            tL_channelParticipantAdmin.promoted_by = dgc.h(eh2Var.getAccountInstance().a).n;
-            arrayList.add(tL_channelParticipantAdmin);
-            fl6Var.k(X1.id, tL_channelParticipantAdmin);
-            Collections.sort(arrayList, new sa((byte) 26));
-            eh2Var.D0(A0);
-        }
-    }
-
-    @Override // xg2
-    public final void c(long j, TLObject tLObject) {
-        if (tLObject != null) {
-            eh2 eh2Var = this.a;
-            fl6 fl6Var = eh2Var.K;
-            ArrayList arrayList = eh2Var.F;
-            if (fl6Var.f(j) == null) {
-                yg2 A0 = eh2Var.A0();
-                arrayList.add(tLObject);
-                eh2Var.K.k(j, tLObject);
-                Collections.sort(arrayList, new sa((byte) 26));
-                eh2Var.D0(A0);
+    @Override // cc9
+    public final boolean c(int i, View view) {
+        rh2 rh2Var = this.b;
+        if (rh2Var.getParentActivity() != null) {
+            sc9 adapter = rh2Var.c.getAdapter();
+            nh2 nh2Var = rh2Var.a;
+            if (adapter == nh2Var) {
+                return rh2Var.i0(nh2Var.E(i), false, view);
             }
         }
+        return false;
     }
 
-    @Override // xg2
-    public final void d(long j) {
+    @Override // bc9
+    public final boolean f0(View view) {
+        return false;
+    }
+
+    @Override // bc9
+    public final void h(float f, float f2, int i, View view) {
+        this.b.s0(i, view);
+    }
+
+    @Override // md
+    public final void n(pd pdVar, int i) {
+        byte b = this.a;
+        rh2 rh2Var = this.b;
+        switch (b) {
+            case 1:
+                rh2Var.y0();
+                break;
+            default:
+                rh2Var.finishFragment();
+                break;
+        }
+    }
+
+    @Override // jj7
+    public final void run(long j) {
+        this.b.t0(j);
+    }
+
+    @Override // bc9
+    public final void J(View view, float f, float f2) {
     }
 }

@@ -1,25 +1,45 @@
 // default package
 
-import java.util.LinkedHashSet;
+import androidx.recyclerview.widget.RecyclerView;
+import j$.util.Objects;
 
-/* compiled from: r8-map-id-f62e236920763c998eb624a0ee24bec0d616b5d14d253ce5ce80e1d3a8d76c43 */
+/* compiled from: r8-map-id-a1fbd2bd6d1f506293aad2a8b3024b9d8b92e90e827b38a0958e3a1a37fff2c9 */
 /* loaded from: classes2.dex */
-public final class v24 implements Runnable {
-    public final /* synthetic */ w24 a;
+public final class v24 extends q44 {
+    public final /* synthetic */ r44 d;
 
-    public v24(w24 w24Var) {
-        this.a = w24Var;
+    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
+    public v24(r44 r44Var) {
+        super(r44Var, 1);
+        this.d = r44Var;
     }
 
-    @Override // java.lang.Runnable
-    public final void run() {
-        LinkedHashSet linkedHashSet = new LinkedHashSet();
-        String str = this.a.w;
-        h14 h14Var = new h14(this, str, (byte) 4);
-        if (yw3.d(str)) {
-            u7b.G3.c(dgc.t0, str, new gy1((Object) linkedHashSet, (Object) h14Var, (byte) 17));
-        } else {
-            h14Var.run();
+    @Override // q44, fd9
+    public final void a(RecyclerView recyclerView, int i) {
+        if (i == 0) {
+            this.d.g0 = false;
+        }
+        super.a(recyclerView, i);
+    }
+
+    @Override // q44, fd9
+    public final void b(RecyclerView recyclerView, int i, int i2) {
+        r44 r44Var = this.d;
+        s24 s24Var = r44Var.R;
+        r44Var.V(s24Var.H0());
+        super.b(recyclerView, i, i2);
+        r34 r34Var = r44Var.T;
+        if (r34Var == null || r44Var.Q.getAdapter() != r34Var) {
+            return;
+        }
+        r34 r34Var2 = r34Var.y.a;
+        if (r34Var2.G.W.G || r34Var2.F) {
+            return;
+        }
+        if (s24Var.M0() + 20 > r34Var.b()) {
+            q34 q34Var = r34Var.y;
+            Objects.requireNonNull(q34Var);
+            ol.d3(new xx3(q34Var, (byte) 7));
         }
     }
 }

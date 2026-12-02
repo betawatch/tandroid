@@ -1,114 +1,71 @@
 // default package
 
-import java.util.concurrent.atomic.AtomicReferenceArray;
+import android.app.Activity;
+import android.view.View;
+import java.util.ArrayList;
 
-/* compiled from: r8-map-id-f62e236920763c998eb624a0ee24bec0d616b5d14d253ce5ce80e1d3a8d76c43 */
-/* loaded from: classes.dex */
-public final class ek1 extends c4a {
-    public final l11 g;
-    public final /* synthetic */ AtomicReferenceArray h;
+/* compiled from: r8-map-id-a1fbd2bd6d1f506293aad2a8b3024b9d8b92e90e827b38a0958e3a1a37fff2c9 */
+/* loaded from: classes2.dex */
+public final class ek1 extends ooc {
+    public final Activity a;
+    public final int b;
+    public final int c;
+    public final stb d;
+    public final ArrayList e = new ArrayList();
+    public final /* synthetic */ fk1 f;
 
-    public ek1(long j, ek1 ek1Var, l11 l11Var, int i) {
-        super(j, ek1Var, i);
-        this.g = l11Var;
-        this.h = new AtomicReferenceArray(n11.b << 1);
-    }
-
-    @Override // c4a
-    public final int g() {
-        return n11.b;
-    }
-
-    /* JADX WARN: Code restructure failed: missing block: B:51:0x0042, code lost:
-    
-        n(r5, null);
-     */
-    /* JADX WARN: Code restructure failed: missing block: B:52:0x0045, code lost:
-    
-        if (r0 == false) goto L57;
-     */
-    /* JADX WARN: Code restructure failed: missing block: B:53:0x0047, code lost:
-    
-        r2.getClass();
-     */
-    /* JADX WARN: Code restructure failed: missing block: B:54:0x004a, code lost:
-    
-        return;
-     */
-    /* JADX WARN: Code restructure failed: missing block: B:55:?, code lost:
-    
-        return;
-     */
-    @Override // c4a
-    /*
-        Code decompiled incorrectly, please refer to instructions dump.
-    */
-    public final void h(int i, qy2 qy2Var) {
-        int i2 = n11.b;
-        boolean z = i >= i2;
-        if (z) {
-            i -= i2;
-        }
-        this.h.get(i << 1);
-        while (true) {
-            Object l = l(i);
-            boolean z2 = l instanceof wtc;
-            l11 l11Var = this.g;
-            if (z2 || (l instanceof xtc)) {
-                if (k(i, l, z ? n11.j : n11.k)) {
-                    n(i, null);
-                    m(i, !z);
-                    if (z) {
-                        l11Var.getClass();
-                        return;
-                    }
-                    return;
-                }
-            } else {
-                if (l == n11.j || l == n11.k) {
-                    break;
-                }
-                if (l != n11.g && l != n11.f) {
-                    if (l == n11.i || l == n11.d || l == n11.l) {
-                        return;
-                    }
-                    a95.h(l, "unexpected state: ");
-                    return;
-                }
-            }
-        }
-    }
-
-    public final boolean k(int i, Object obj, Object obj2) {
-        AtomicReferenceArray atomicReferenceArray;
-        int i2 = (i << 1) + 1;
-        do {
-            atomicReferenceArray = this.h;
-            if (atomicReferenceArray.compareAndSet(i2, obj, obj2)) {
-                return true;
-            }
-        } while (atomicReferenceArray.get(i2) == obj);
-        return false;
-    }
-
-    public final Object l(int i) {
-        return this.h.get((i << 1) + 1);
-    }
-
-    public final void m(int i, boolean z) {
-        if (z) {
-            l11 l11Var = this.g;
-            l11Var.getClass();
-            l11Var.F((this.d * n11.b) + i);
-        }
+    public ek1(fk1 fk1Var, Activity activity, int i, long j, int i2, stb stbVar) {
+        this.f = fk1Var;
+        this.a = activity;
+        this.b = i;
+        this.c = i2;
+        this.d = stbVar;
         i();
     }
 
-    public final void n(int i, Object obj) {
-        this.h.set(i << 1, obj);
+    @Override // ooc
+    public final void b(View view, int i, int i2) {
+        this.f.b.K(view);
     }
 
-    public final void o(int i, yd3 yd3Var) {
-        this.h.set((i << 1) + 1, yd3Var);
+    @Override // ooc
+    public final View d(int i) {
+        return new dk1(this.f, this.a, i, this.b, this.c, new ge((Object) this, i, (byte) 13), this.d);
+    }
+
+    @Override // ooc
+    public final int e() {
+        return this.e.size();
+    }
+
+    @Override // ooc
+    public final CharSequence g(int i) {
+        int h = h(i);
+        return h != 0 ? h != 1 ? "" : pf6.M0(2131748095, null) : pf6.M0(2131748096, null);
+    }
+
+    @Override // ooc
+    public final int h(int i) {
+        if (i < 0) {
+            return 1;
+        }
+        ArrayList arrayList = this.e;
+        if (i < arrayList.size()) {
+            return ((cec) arrayList.get(i)).A;
+        }
+        return 1;
+    }
+
+    public final void i() {
+        ArrayList arrayList = this.e;
+        arrayList.clear();
+        fk1 fk1Var = this.f;
+        if (!fk1Var.n.isEmpty()) {
+            arrayList.add(cec.E(1));
+        }
+        if (fk1Var.r.isEmpty()) {
+            return;
+        }
+        arrayList.add(cec.E(0));
     }
 }

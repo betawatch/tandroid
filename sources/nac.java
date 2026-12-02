@@ -1,68 +1,27 @@
 // default package
 
-import android.content.Context;
-import j$.util.DesugarCollections;
-import java.nio.charset.Charset;
-import java.util.Collections;
-import java.util.Set;
-import java.util.concurrent.Executor;
+import org.telegram.tgnet.tl.TL_stories;
 
-/* compiled from: r8-map-id-f62e236920763c998eb624a0ee24bec0d616b5d14d253ce5ce80e1d3a8d76c43 */
+/* compiled from: r8-map-id-a1fbd2bd6d1f506293aad2a8b3024b9d8b92e90e827b38a0958e3a1a37fff2c9 */
 /* loaded from: classes.dex */
-public final class nac {
-    public static volatile a73 e;
-    public final rk2 a;
-    public final rk2 b;
-    public final xd3 c;
-    public final la0 d;
+public final /* synthetic */ class nac implements b36, a36 {
+    public final /* synthetic */ zac a;
+    public final /* synthetic */ TL_stories.StoryItem b;
+    public final /* synthetic */ xac c;
 
-    public nac(rk2 rk2Var, rk2 rk2Var2, xd3 xd3Var, la0 la0Var, sda sdaVar) {
-        this.a = rk2Var;
-        this.b = rk2Var2;
-        this.c = xd3Var;
-        this.d = la0Var;
-        ((Executor) sdaVar.a).execute(new g4d(sdaVar, (byte) 5));
+    public /* synthetic */ nac(zac zacVar, TL_stories.StoryItem storyItem, xac xacVar) {
+        this.a = zacVar;
+        this.b = storyItem;
+        this.c = xacVar;
     }
 
-    public static nac a() {
-        a73 a73Var = e;
-        if (a73Var != null) {
-            return (nac) a73Var.f.get();
-        }
-        rmb.g("Not initialized!");
-        return null;
+    @Override // b36
+    public final void a(String str) {
+        ol.d3(new aya((Object) this.a, (Object) this.b, (Object) str, (Object) this.c, (byte) 18));
     }
 
-    public static void b(Context context) {
-        if (e == null) {
-            synchronized (nac.class) {
-                if (e == null) {
-                    gk0 gk0Var = new gk0();
-                    context.getClass();
-                    gk0Var.a = context;
-                    e = gk0Var.a();
-                }
-            }
-        }
-    }
-
-    public final lac c(c61 c61Var) {
-        byte[] bytes;
-        Set unmodifiableSet = zo8.A(c61Var) ? DesugarCollections.unmodifiableSet(c61.d) : Collections.singleton(new v44("proto"));
-        u07 a = db0.a();
-        c61Var.getClass();
-        a.b = "cct";
-        String str = c61Var.a;
-        String str2 = c61Var.b;
-        if (str2 == null && str == null) {
-            bytes = null;
-        } else {
-            if (str2 == null) {
-                str2 = "";
-            }
-            bytes = nf4.r("1$", str, "\\", str2).getBytes(Charset.forName("UTF-8"));
-        }
-        a.c = bytes;
-        return new lac(unmodifiableSet, a.v(), this);
+    @Override // a36
+    public final void l(Exception exc) {
+        ol.d3(new uyb((Object) this.a, (Object) this.b, (Object) this.c, (byte) 5));
     }
 }

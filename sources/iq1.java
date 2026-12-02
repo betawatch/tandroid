@@ -1,26 +1,44 @@
 // default package
 
-import android.app.Activity;
 import org.telegram.tgnet.TLRPC;
+import org.telegram.ui.Components.UndoView;
 
-/* compiled from: r8-map-id-f62e236920763c998eb624a0ee24bec0d616b5d14d253ce5ce80e1d3a8d76c43 */
+/* compiled from: r8-map-id-a1fbd2bd6d1f506293aad2a8b3024b9d8b92e90e827b38a0958e3a1a37fff2c9 */
 /* loaded from: classes2.dex */
-public final class iq1 extends ab2 {
-    public final /* synthetic */ ov1 N;
+public final class iq1 implements w70 {
+    public final /* synthetic */ bw1 a;
 
-    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
-    public iq1(ov1 ov1Var, Activity activity, int i, TLRPC.Document document, atb atbVar) {
-        super(activity, i, document, atbVar);
-        this.N = ov1Var;
+    public iq1(bw1 bw1Var) {
+        this.a = bw1Var;
     }
 
-    @Override // android.widget.LinearLayout, android.view.ViewGroup, android.view.View
-    public final void onLayout(boolean z, int i, int i2, int i3, int i4) {
-        super.onLayout(z, i, i2, i3, i4);
-        float y = getY();
-        ov1 ov1Var = this.N;
-        float y2 = ov1Var.g1.getY() + y;
-        this.K = ov1Var.m1.getBackgroundSizeY();
-        this.J = y2;
+    @Override // w70
+    public final void N(int i, int i2) {
+        bw1 bw1Var = this.a;
+        bw1Var.getMessagesController().U4(i, bw1Var.l6);
+        if (bw1Var.t8 == null && bw1Var.s8 == null) {
+            return;
+        }
+        bw1Var.i6();
+        UndoView undoView = bw1Var.N3;
+        if (undoView == null) {
+            return;
+        }
+        long j = bw1Var.l6;
+        TLRPC.User user = bw1Var.f;
+        TLRPC.UserFull userFull = bw1Var.t8;
+        undoView.k(j, i2, user, Integer.valueOf(userFull != null ? userFull.ttl_period : bw1Var.s8.ttl_period), null, null);
+    }
+
+    @Override // w70
+    public final void dismiss() {
+        m8 m8Var = this.a.i9;
+        if (m8Var != null) {
+            m8Var.dismiss();
+        }
+    }
+
+    @Override // w70
+    public final void Q() {
     }
 }

@@ -1,37 +1,118 @@
 // default package
 
-import android.animation.ValueAnimator;
+import java.io.Serializable;
+import java.lang.annotation.Annotation;
+import java.util.List;
+import java.util.Map;
 
-/* compiled from: r8-map-id-f62e236920763c998eb624a0ee24bec0d616b5d14d253ce5ce80e1d3a8d76c43 */
-/* loaded from: classes2.dex */
-public final /* synthetic */ class sa1 implements ValueAnimator.AnimatorUpdateListener {
-    public final /* synthetic */ byte a;
-    public final /* synthetic */ za1 b;
+/* compiled from: r8-map-id-a1fbd2bd6d1f506293aad2a8b3024b9d8b92e90e827b38a0958e3a1a37fff2c9 */
+/* loaded from: classes.dex */
+public abstract class sa1 implements z06, Serializable {
+    public static final Object NO_RECEIVER = ra1.a;
+    private final boolean isTopLevel;
+    private final String name;
+    private final Class owner;
+    protected final Object receiver;
+    private transient z06 reflected;
+    private final String signature;
 
-    public /* synthetic */ sa1(za1 za1Var, byte b) {
-        this.a = b;
-        this.b = za1Var;
+    public sa1(Object obj, Class cls, String str, String str2, boolean z) {
+        this.receiver = obj;
+        this.owner = cls;
+        this.name = str;
+        this.signature = str2;
+        this.isTopLevel = z;
     }
 
-    @Override // android.animation.ValueAnimator.AnimatorUpdateListener
-    public final void onAnimationUpdate(ValueAnimator valueAnimator) {
-        byte b = this.a;
-        za1 za1Var = this.b;
-        switch (b) {
-            case 0:
-                float floatValue = ((Float) valueAnimator.getAnimatedValue()).floatValue();
-                za1Var.a0 = floatValue;
-                za1Var.b.setAlpha(1.0f - floatValue);
-                if (za1Var.Y == 3) {
-                    za1Var.c.setAlpha(1.0f - za1Var.a0);
-                }
-                za1Var.w.setAlpha(1.0f - za1Var.a0);
-                za1Var.y = (za1Var.a0 * 0.25f) + 0.5f;
-                za1Var.fragmentView.invalidate();
-                break;
-            default:
-                za1Var.w.invalidate();
-                break;
+    @Override // z06
+    public Object call(Object... objArr) {
+        return getReflected().call(objArr);
+    }
+
+    @Override // z06
+    public Object callBy(Map map) {
+        return getReflected().callBy(map);
+    }
+
+    public z06 compute() {
+        z06 z06Var = this.reflected;
+        if (z06Var != null) {
+            return z06Var;
         }
+        z06 computeReflected = computeReflected();
+        this.reflected = computeReflected;
+        return computeReflected;
+    }
+
+    public z06 computeReflected() {
+        ce9.a.getClass();
+        return this;
+    }
+
+    @Override // y06
+    public List<Annotation> getAnnotations() {
+        return getReflected().getAnnotations();
+    }
+
+    public Object getBoundReceiver() {
+        return this.receiver;
+    }
+
+    public String getName() {
+        return this.name;
+    }
+
+    public a16 getOwner() {
+        Class cls = this.owner;
+        if (cls == null) {
+            return null;
+        }
+        if (!this.isTopLevel) {
+            return ce9.a(cls);
+        }
+        ce9.a.getClass();
+        return new nz7(cls);
+    }
+
+    @Override // z06
+    public List<Object> getParameters() {
+        return getReflected().getParameters();
+    }
+
+    public abstract z06 getReflected();
+
+    @Override // z06
+    public e16 getReturnType() {
+        getReflected().getReturnType();
+        return null;
+    }
+
+    public String getSignature() {
+        return this.signature;
+    }
+
+    @Override // z06
+    public List<Object> getTypeParameters() {
+        return getReflected().getTypeParameters();
+    }
+
+    @Override // z06
+    public f16 getVisibility() {
+        return getReflected().getVisibility();
+    }
+
+    @Override // z06
+    public boolean isAbstract() {
+        return getReflected().isAbstract();
+    }
+
+    @Override // z06
+    public boolean isFinal() {
+        return getReflected().isFinal();
+    }
+
+    @Override // z06
+    public boolean isOpen() {
+        return getReflected().isOpen();
     }
 }

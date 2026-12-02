@@ -1,33 +1,51 @@
 // default package
 
-import android.window.BackEvent;
+import android.content.res.Resources;
+import android.graphics.drawable.Drawable;
 
-/* compiled from: r8-map-id-f62e236920763c998eb624a0ee24bec0d616b5d14d253ce5ce80e1d3a8d76c43 */
+/* compiled from: r8-map-id-a1fbd2bd6d1f506293aad2a8b3024b9d8b92e90e827b38a0958e3a1a37fff2c9 */
 /* loaded from: classes.dex */
-public final class xn {
-    public static final xn a = new xn();
+public final class xn extends Drawable.ConstantState {
+    public final Drawable.ConstantState a;
 
-    public final BackEvent a(float f, float f2, float f3, int i) {
-        return new BackEvent(f, f2, f3, i);
+    public xn(Drawable.ConstantState constantState) {
+        this.a = constantState;
     }
 
-    public final float b(BackEvent backEvent) {
-        backEvent.getClass();
-        return backEvent.getProgress();
+    @Override // android.graphics.drawable.Drawable.ConstantState
+    public final boolean canApplyTheme() {
+        return this.a.canApplyTheme();
     }
 
-    public final int c(BackEvent backEvent) {
-        backEvent.getClass();
-        return backEvent.getSwipeEdge();
+    @Override // android.graphics.drawable.Drawable.ConstantState
+    public final int getChangingConfigurations() {
+        return this.a.getChangingConfigurations();
     }
 
-    public final float d(BackEvent backEvent) {
-        backEvent.getClass();
-        return backEvent.getTouchX();
+    @Override // android.graphics.drawable.Drawable.ConstantState
+    public final Drawable newDrawable() {
+        yn ynVar = new yn(null);
+        Drawable newDrawable = this.a.newDrawable();
+        ynVar.b = newDrawable;
+        newDrawable.setCallback(ynVar.e);
+        return ynVar;
     }
 
-    public final float e(BackEvent backEvent) {
-        backEvent.getClass();
-        return backEvent.getTouchY();
+    @Override // android.graphics.drawable.Drawable.ConstantState
+    public final Drawable newDrawable(Resources resources) {
+        yn ynVar = new yn(null);
+        Drawable newDrawable = this.a.newDrawable(resources);
+        ynVar.b = newDrawable;
+        newDrawable.setCallback(ynVar.e);
+        return ynVar;
+    }
+
+    @Override // android.graphics.drawable.Drawable.ConstantState
+    public final Drawable newDrawable(Resources resources, Resources.Theme theme) {
+        yn ynVar = new yn(null);
+        Drawable newDrawable = this.a.newDrawable(resources, theme);
+        ynVar.b = newDrawable;
+        newDrawable.setCallback(ynVar.e);
+        return ynVar;
     }
 }

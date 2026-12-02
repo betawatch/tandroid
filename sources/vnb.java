@@ -1,22 +1,25 @@
 // default package
 
-import android.graphics.Canvas;
-import android.view.View;
+import java.nio.ByteBuffer;
 
-/* compiled from: r8-map-id-f62e236920763c998eb624a0ee24bec0d616b5d14d253ce5ce80e1d3a8d76c43 */
-/* loaded from: classes2.dex */
-public interface vnb extends qrb {
-    int b();
+/* compiled from: r8-map-id-a1fbd2bd6d1f506293aad2a8b3024b9d8b92e90e827b38a0958e3a1a37fff2c9 */
+/* loaded from: classes.dex */
+public abstract class vnb {
+    public int a;
+    public ByteBuffer b;
+    public int c;
+    public int d;
 
-    void d(Canvas canvas, View view);
+    public vnb() {
+        if (xgf.F == null) {
+            xgf.F = new xgf((byte) 28);
+        }
+    }
 
-    void h(View view);
-
-    void i(int i);
-
-    void j(int i);
-
-    void k(View view);
-
-    void l(int i);
+    public final int a(int i) {
+        if (i < this.d) {
+            return this.b.getShort(this.c + i);
+        }
+        return 0;
+    }
 }

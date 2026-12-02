@@ -1,59 +1,69 @@
 // default package
 
-import android.view.KeyEvent;
-import android.widget.TextView;
+import android.app.ApplicationExitInfo;
+import android.system.OsConstants;
+import j$.util.function.Predicate$-CC;
+import java.util.function.Predicate;
 
-/* compiled from: r8-map-id-f62e236920763c998eb624a0ee24bec0d616b5d14d253ce5ce80e1d3a8d76c43 */
+/* compiled from: r8-map-id-a1fbd2bd6d1f506293aad2a8b3024b9d8b92e90e827b38a0958e3a1a37fff2c9 */
 /* loaded from: classes2.dex */
-public final /* synthetic */ class lh implements TextView.OnEditorActionListener {
+public final /* synthetic */ class lh implements Predicate {
     public final /* synthetic */ byte a;
 
     public /* synthetic */ lh(byte b) {
         this.a = b;
     }
 
-    @Override // android.widget.TextView.OnEditorActionListener
-    public final boolean onEditorAction(TextView textView, int i, KeyEvent keyEvent) {
+    public final /* synthetic */ Predicate and(Predicate predicate) {
+        byte b = this.a;
+        return Predicate$-CC.$default$and(this, predicate);
+    }
+
+    public final /* synthetic */ Predicate negate() {
+        byte b = this.a;
+        return Predicate$-CC.$default$negate(this);
+    }
+
+    public final /* synthetic */ Predicate or(Predicate predicate) {
+        byte b = this.a;
+        return Predicate$-CC.$default$or(this, predicate);
+    }
+
+    @Override // java.util.function.Predicate
+    public final boolean test(Object obj) {
         switch (this.a) {
             case 0:
-                gl.u1(textView);
                 break;
             case 1:
-                if (i != 6) {
-                    break;
-                } else {
-                    gl.u1(textView);
-                    break;
-                }
+                break;
             case 2:
-                if (i == 6) {
-                    textView.clearFocus();
-                    gl.u1(textView);
+                if (((String) obj) != null) {
                     break;
                 }
                 break;
             case 3:
-                if (i == 6) {
-                    textView.clearFocus();
-                    gl.u1(textView);
+                if (((Integer) obj).intValue() != 0) {
                     break;
                 }
                 break;
             case 4:
-                if (i != 6) {
-                    break;
-                } else {
-                    gl.u1(textView);
+                break;
+            case 5:
+                break;
+            case 6:
+                if (((ApplicationExitInfo) obj).getReason() == 6) {
                     break;
                 }
+                break;
             default:
-                if (i != 6) {
-                    break;
-                } else {
-                    gl.u1(textView);
+                ApplicationExitInfo applicationExitInfo = (ApplicationExitInfo) obj;
+                boolean z = applicationExitInfo.getReason() == 3 && applicationExitInfo.getDescription() != null && applicationExitInfo.getDescription().contains("OOM");
+                boolean z2 = applicationExitInfo.getReason() == 2 && applicationExitInfo.getStatus() == OsConstants.SIGKILL;
+                if (z || z2) {
                     break;
                 }
+                break;
         }
-        return false;
+        return true;
     }
 }

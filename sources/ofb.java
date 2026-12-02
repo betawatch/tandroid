@@ -1,31 +1,66 @@
 // default package
 
-import android.content.DialogInterface;
+import android.animation.Animator;
+import android.animation.AnimatorListenerAdapter;
+import android.view.View;
+import java.util.ArrayList;
 
-/* compiled from: r8-map-id-f62e236920763c998eb624a0ee24bec0d616b5d14d253ce5ce80e1d3a8d76c43 */
+/* compiled from: r8-map-id-a1fbd2bd6d1f506293aad2a8b3024b9d8b92e90e827b38a0958e3a1a37fff2c9 */
 /* loaded from: classes3.dex */
-public final /* synthetic */ class ofb implements DialogInterface.OnDismissListener {
+public final class ofb extends AnimatorListenerAdapter {
     public final /* synthetic */ byte a;
-    public final /* synthetic */ vgb b;
+    public final /* synthetic */ ArrayList b;
+    public final /* synthetic */ l8a c;
 
-    public /* synthetic */ ofb(vgb vgbVar, byte b) {
+    public /* synthetic */ ofb(l8a l8aVar, ArrayList arrayList, byte b) {
         this.a = b;
-        this.b = vgbVar;
+        this.c = l8aVar;
+        this.b = arrayList;
     }
 
-    @Override // android.content.DialogInterface.OnDismissListener
-    public final void onDismiss(DialogInterface dialogInterface) {
+    @Override // android.animation.AnimatorListenerAdapter, android.animation.Animator.AnimatorListener
+    public final void onAnimationEnd(Animator animator) {
         byte b = this.a;
-        vgb vgbVar = this.b;
+        l8a l8aVar = this.c;
+        ArrayList arrayList = this.b;
         switch (b) {
             case 0:
-                vgbVar.Y0.x(3, false);
-                vgbVar.r0 = null;
+                for (int i = 0; i < arrayList.size(); i++) {
+                    l8aVar.removeView((View) arrayList.get(i));
+                }
+                l8aVar.getClass();
+                pfb pfbVar = (pfb) l8aVar.n;
+                l8aVar.h.clear();
+                l8aVar.b = null;
+                l8aVar.c = false;
+                pfbVar.b.setAllowDrawCursor(true);
+                dfb dfbVar = pfbVar.h;
+                if (dfbVar != null) {
+                    dfbVar.run();
+                }
+                if (pfbVar.M) {
+                    pfbVar.fullScroll(es7.N1);
+                    pfbVar.M = false;
+                    break;
+                }
                 break;
             default:
-                kgb kgbVar = vgbVar.Y0;
-                if (kgbVar != null) {
-                    kgbVar.x(4, false);
+                for (int i2 = 0; i2 < arrayList.size(); i2++) {
+                    l8aVar.removeView((View) arrayList.get(i2));
+                }
+                ArrayList arrayList2 = l8aVar.h;
+                pfb pfbVar2 = (pfb) l8aVar.n;
+                arrayList2.clear();
+                l8aVar.b = null;
+                l8aVar.c = false;
+                pfbVar2.b.setAllowDrawCursor(true);
+                dfb dfbVar2 = pfbVar2.h;
+                if (dfbVar2 != null) {
+                    dfbVar2.run();
+                }
+                if (pfbVar2.M) {
+                    pfbVar2.fullScroll(es7.N1);
+                    pfbVar2.M = false;
                     break;
                 }
                 break;

@@ -1,16 +1,19 @@
 // default package
 
-import java.util.List;
-
-/* compiled from: r8-map-id-f62e236920763c998eb624a0ee24bec0d616b5d14d253ce5ce80e1d3a8d76c43 */
+/* compiled from: r8-map-id-a1fbd2bd6d1f506293aad2a8b3024b9d8b92e90e827b38a0958e3a1a37fff2c9 */
 /* loaded from: classes.dex */
-public abstract class c1e {
-    public static String a(String str) {
-        List list = null;
-        if (str != null) {
-            return xhb.s(new xhb(str, list));
+public final class c1e implements xv7 {
+    public static final c1e a = new c1e();
+
+    static {
+        utb.y(utb.o(tjd.class, utb.s(utb.o(tjd.class, new mid(1)), 2)));
+    }
+
+    @Override // o54
+    public final /* synthetic */ void a(Object obj, Object obj2) {
+        if (obj != null) {
+            throw new ClassCastException();
         }
-        te6.i("applicationId cannot be null");
-        return null;
+        throw null;
     }
 }

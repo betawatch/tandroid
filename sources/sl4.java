@@ -1,45 +1,6 @@
 // default package
 
-import android.view.View;
-
-/* compiled from: r8-map-id-f62e236920763c998eb624a0ee24bec0d616b5d14d253ce5ce80e1d3a8d76c43 */
-/* loaded from: classes2.dex */
-public final class sl4 extends gn {
-    public final /* synthetic */ byte e0 = 0;
-    public final /* synthetic */ Object f0;
-
-    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
-    public sl4(View view) {
-        super(false, false, false, false, true);
-        this.f0 = view;
-    }
-
-    @Override // android.graphics.drawable.Drawable
-    public final void invalidateSelf() {
-        byte b = this.e0;
-        Object obj = this.f0;
-        switch (b) {
-            case 0:
-                ((View) obj).invalidate();
-                break;
-            case 1:
-                ((Runnable) obj).run();
-                break;
-            default:
-                ((uta) obj).invalidate();
-                break;
-        }
-    }
-
-    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
-    public sl4(Runnable runnable) {
-        super(false, true, true, true, false);
-        this.f0 = runnable;
-    }
-
-    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
-    public sl4(uta utaVar) {
-        super(false, false, false, true, true);
-        this.f0 = utaVar;
-    }
+/* compiled from: r8-map-id-a1fbd2bd6d1f506293aad2a8b3024b9d8b92e90e827b38a0958e3a1a37fff2c9 */
+/* loaded from: classes.dex */
+public interface sl4 {
 }

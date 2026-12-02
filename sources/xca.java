@@ -1,46 +1,22 @@
 // default package
 
-import android.content.Context;
-import android.text.TextUtils;
-import android.widget.LinearLayout;
-import android.widget.TextView;
+import org.telegram.tgnet.RequestDelegate;
+import org.telegram.tgnet.TLObject;
+import org.telegram.tgnet.TLRPC;
 
-/* compiled from: r8-map-id-f62e236920763c998eb624a0ee24bec0d616b5d14d253ce5ce80e1d3a8d76c43 */
+/* compiled from: r8-map-id-a1fbd2bd6d1f506293aad2a8b3024b9d8b92e90e827b38a0958e3a1a37fff2c9 */
 /* loaded from: classes2.dex */
-public final class xca extends LinearLayout {
-    public final wqa a;
-    public final TextView b;
-    public final TextView c;
+public final class xca implements RequestDelegate {
+    public final /* synthetic */ TLRPC.TL_stickers_createStickerSet a;
+    public final /* synthetic */ yca b;
 
-    public xca(Context context, atb atbVar) {
-        super(context);
-        setLayoutParams(new lc9(-1, -2));
-        setOrientation(0);
-        setGravity(16);
-        int M = gl.M(14.0f);
-        int i = M / 2;
-        setPadding(M, i, M, i);
-        wqa wqaVar = new wqa(context);
-        this.a = wqaVar;
-        addView(wqaVar, vxe.c(40.0f, 40));
-        LinearLayout linearLayout = new LinearLayout(context);
-        linearLayout.setOrientation(1);
-        addView(linearLayout, vxe.m(1.0f, 0, -1, 12, 0, 0));
-        TextView textView = new TextView(context);
-        this.b = textView;
-        int i2 = etb.E8;
-        cub.X(textView, i2, atbVar);
-        textView.setTextSize(1, 16.0f);
-        textView.setTag(textView);
-        textView.setMaxLines(1);
-        linearLayout.addView(textView);
-        TextView textView2 = new TextView(context);
-        this.c = textView2;
-        cub.Y(textView2, cub.g(i2, or7.m1), atbVar);
-        textView2.setTextSize(1, 14.0f);
-        textView2.setTag(textView2);
-        textView2.setMaxLines(1);
-        textView2.setEllipsize(TextUtils.TruncateAt.END);
-        linearLayout.addView(textView2);
+    public xca(yca ycaVar, TLRPC.TL_stickers_createStickerSet tL_stickers_createStickerSet) {
+        this.b = ycaVar;
+        this.a = tL_stickers_createStickerSet;
+    }
+
+    @Override // org.telegram.tgnet.RequestDelegate
+    public final void run(TLObject tLObject, TLRPC.TL_error tL_error) {
+        ol.d3(new vu8(this, tL_error, this.a, tLObject));
     }
 }

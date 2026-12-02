@@ -1,37 +1,42 @@
 // default package
 
-import android.animation.Animator;
-import android.animation.AnimatorListenerAdapter;
-import org.telegram.ui.Components.ThemeEditorView;
-import org.telegram.ui.Components.s;
+import android.location.Address;
+import android.location.Geocoder;
+import java.util.List;
+import java.util.Locale;
+import org.telegram.messenger.a;
+import org.telegram.ui.ThemeActivity;
 
-/* compiled from: r8-map-id-f62e236920763c998eb624a0ee24bec0d616b5d14d253ce5ce80e1d3a8d76c43 */
+/* compiled from: r8-map-id-a1fbd2bd6d1f506293aad2a8b3024b9d8b92e90e827b38a0958e3a1a37fff2c9 */
 /* loaded from: classes2.dex */
-public final class fub extends AnimatorListenerAdapter {
+public final /* synthetic */ class fub implements Runnable {
     public final /* synthetic */ byte a;
-    public final /* synthetic */ ThemeEditorView b;
+    public final /* synthetic */ ThemeActivity b;
 
-    public /* synthetic */ fub(ThemeEditorView themeEditorView, byte b) {
+    public /* synthetic */ fub(ThemeActivity themeActivity, byte b) {
         this.a = b;
-        this.b = themeEditorView;
+        this.b = themeActivity;
     }
 
-    @Override // android.animation.AnimatorListenerAdapter, android.animation.Animator.AnimatorListener
-    public final void onAnimationEnd(Animator animator) {
+    @Override // java.lang.Runnable
+    public final void run() {
         byte b = this.a;
-        ThemeEditorView themeEditorView = this.b;
+        byte b2 = 0;
+        ThemeActivity themeActivity = this.b;
         switch (b) {
             case 0:
-                s sVar = themeEditorView.c;
-                if (sVar != null) {
-                    sVar.setBackground(null);
-                    themeEditorView.j.removeView(themeEditorView.c);
-                    break;
-                }
+                themeActivity.b.j1(new gub(themeActivity, b2));
                 break;
             default:
-                etb.v1(themeEditorView.o, true, false, false);
-                themeEditorView.a();
+                String str = null;
+                try {
+                    List<Address> fromLocation = new Geocoder(a.b, Locale.getDefault()).getFromLocation(xtb.x, xtb.y, 1);
+                    if (fromLocation.size() > 0) {
+                        str = fromLocation.get(0).getLocality();
+                    }
+                } catch (Exception unused) {
+                }
+                ol.d3(new ieb(themeActivity, str, (byte) 11));
                 break;
         }
     }

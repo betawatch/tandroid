@@ -1,53 +1,70 @@
 // default package
 
-import android.view.View;
-import org.telegram.tgnet.TLObject;
-import org.telegram.tgnet.TLRPC;
+import android.graphics.Canvas;
+import android.graphics.drawable.Drawable;
+import android.widget.FrameLayout;
+import org.telegram.ui.Components.ChatActivityEnterView;
+import org.telegram.ui.Components.c;
 
-/* compiled from: r8-map-id-f62e236920763c998eb624a0ee24bec0d616b5d14d253ce5ce80e1d3a8d76c43 */
+/* compiled from: r8-map-id-a1fbd2bd6d1f506293aad2a8b3024b9d8b92e90e827b38a0958e3a1a37fff2c9 */
 /* loaded from: classes2.dex */
-public final /* synthetic */ class cz1 implements gj, ed {
-    public final /* synthetic */ String a;
-    public final /* synthetic */ boolean b;
-    public final /* synthetic */ Object c;
-    public final /* synthetic */ Object d;
-    public final /* synthetic */ Object e;
-    public final /* synthetic */ Object f;
-    public final /* synthetic */ Object h;
+public final /* synthetic */ class cz1 implements hz4 {
+    public final /* synthetic */ byte a;
+    public final /* synthetic */ c b;
+    public final /* synthetic */ FrameLayout c;
 
-    public /* synthetic */ cz1(fz1 fz1Var, View view, Object obj, String str, Object obj2, rr6 rr6Var, boolean z) {
-        this.c = fz1Var;
-        this.d = view;
-        this.e = obj;
-        this.a = str;
-        this.f = obj2;
-        this.h = rr6Var;
-        this.b = z;
+    public /* synthetic */ cz1(c cVar, FrameLayout frameLayout, byte b) {
+        this.a = b;
+        this.b = cVar;
+        this.c = frameLayout;
     }
 
-    @Override // ed
-    public final void r(hd hdVar, int i) {
-        eh2 eh2Var = (eh2) this.c;
-        TLRPC.User user = (TLRPC.User) this.d;
-        TLObject tLObject = (TLObject) this.e;
-        TLRPC.TL_chatAdminRights tL_chatAdminRights = (TLRPC.TL_chatAdminRights) this.f;
-        TLRPC.TL_chatBannedRights tL_chatBannedRights = (TLRPC.TL_chatBannedRights) this.h;
-        eh2Var.getClass();
-        eh2Var.x0(user.id, tLObject, tL_chatAdminRights, tL_chatBannedRights, this.a, this.b, eh2Var.e1 == 1 ? 0 : 1, false);
-    }
-
-    @Override // gj
-    public final void y(int i, int i2, boolean z) {
-        ((fz1) this.c).B((View) this.d, this.e, this.a, this.f, z, i, i2, (rr6) this.h, this.b);
-    }
-
-    public /* synthetic */ cz1(eh2 eh2Var, TLRPC.User user, TLObject tLObject, TLRPC.TL_chatAdminRights tL_chatAdminRights, TLRPC.TL_chatBannedRights tL_chatBannedRights, String str, boolean z) {
-        this.c = eh2Var;
-        this.d = user;
-        this.e = tLObject;
-        this.f = tL_chatAdminRights;
-        this.h = tL_chatBannedRights;
-        this.a = str;
-        this.b = z;
+    @Override // hz4
+    public final void a(Canvas canvas) {
+        wr1 wr1Var;
+        byte b = this.a;
+        FrameLayout frameLayout = this.c;
+        c cVar = this.b;
+        cVar.getClass();
+        switch (b) {
+            case 0:
+                frameLayout.getLocationInWindow(new int[2]);
+                ChatActivityEnterView chatActivityEnterView = cVar.a;
+                psa psaVar = chatActivityEnterView.b2;
+                psaVar.getLocationInWindow(new int[2]);
+                canvas.save();
+                canvas.translate(r4[0] - r0[0], r4[1] - r0[1]);
+                Drawable backgroundImage = psaVar.getBackgroundImage();
+                if (backgroundImage != null) {
+                    backgroundImage.draw(canvas);
+                }
+                bw1 bw1Var = chatActivityEnterView.E3;
+                wr1Var = bw1Var != null ? bw1Var.A0 : null;
+                if (wr1Var != null && wr1Var.getWidth() > 0) {
+                    canvas.translate(wr1Var.getX(), wr1Var.getY());
+                    wr1Var.draw(canvas);
+                }
+                canvas.restore();
+                break;
+            default:
+                frameLayout.getLocationInWindow(new int[2]);
+                ChatActivityEnterView chatActivityEnterView2 = cVar.a;
+                psa psaVar2 = chatActivityEnterView2.b2;
+                psaVar2.getLocationInWindow(new int[2]);
+                canvas.save();
+                canvas.translate(r4[0] - r0[0], r4[1] - r0[1]);
+                Drawable backgroundImage2 = psaVar2.getBackgroundImage();
+                if (backgroundImage2 != null) {
+                    backgroundImage2.draw(canvas);
+                }
+                bw1 bw1Var2 = chatActivityEnterView2.E3;
+                wr1Var = bw1Var2 != null ? bw1Var2.A0 : null;
+                if (wr1Var != null && wr1Var.getWidth() > 0) {
+                    canvas.translate(wr1Var.getX(), wr1Var.getY());
+                    wr1Var.draw(canvas);
+                }
+                canvas.restore();
+                break;
+        }
     }
 }

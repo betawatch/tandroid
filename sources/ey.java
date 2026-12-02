@@ -1,40 +1,316 @@
 // default package
 
+import android.media.MediaCodec;
+import android.media.MediaCrypto;
+import android.media.MediaFormat;
+import android.os.Build;
 import android.os.Bundle;
 import android.os.Handler;
-import android.os.Looper;
-import android.os.ResultReceiver;
-import java.lang.ref.WeakReference;
+import android.os.HandlerThread;
+import android.os.Trace;
+import android.view.Surface;
+import java.nio.ByteBuffer;
+import java.util.ArrayList;
 
-/* compiled from: r8-map-id-f62e236920763c998eb624a0ee24bec0d616b5d14d253ce5ce80e1d3a8d76c43 */
-/* loaded from: classes2.dex */
-public final class ey extends ResultReceiver {
-    public final WeakReference a;
-    public final int b;
+/* compiled from: r8-map-id-a1fbd2bd6d1f506293aad2a8b3024b9d8b92e90e827b38a0958e3a1a37fff2c9 */
+/* loaded from: classes.dex */
+public final class ey implements iq6 {
+    public final MediaCodec a;
+    public final hy b;
+    public final kq6 c;
+    public final gm6 d;
+    public boolean e;
+    public byte f = 0;
 
-    public ey(jy jyVar, int i) {
-        super(new Handler(Looper.getMainLooper()));
-        this.a = new WeakReference(jyVar);
-        this.b = i;
+    public ey(MediaCodec mediaCodec, HandlerThread handlerThread, kq6 kq6Var, gm6 gm6Var) {
+        this.a = mediaCodec;
+        this.b = new hy(handlerThread);
+        this.c = kq6Var;
+        this.d = gm6Var;
     }
 
-    @Override // android.os.ResultReceiver
-    public final void onReceiveResult(int i, Bundle bundle) {
-        jy jyVar = (jy) this.a.get();
-        if (jyVar == null || jyVar.N) {
-            return;
+    public static String o(int i, String str) {
+        StringBuilder sb = new StringBuilder(str);
+        if (i == 1) {
+            sb.append("Audio");
+        } else if (i == 2) {
+            sb.append("Video");
+        } else {
+            sb.append("Unknown(");
+            sb.append(i);
+            sb.append(")");
         }
-        if (this.b != jyVar.c0 || jyVar.b0 < 0) {
-            return;
+        return sb.toString();
+    }
+
+    @Override // iq6
+    public final void a(int i, f63 f63Var, long j, int i2) {
+        this.c.a(i, f63Var, j, i2);
+    }
+
+    @Override // iq6
+    public final void b(int i, int i2, int i3, long j) {
+        this.c.b(i, i2, i3, j);
+    }
+
+    @Override // iq6
+    public final void c(int i) {
+        this.a.releaseOutputBuffer(i, false);
+    }
+
+    @Override // iq6
+    public final void d() {
+        this.a.detachOutputSurface();
+    }
+
+    @Override // iq6
+    public final void e(int i, long j) {
+        this.a.releaseOutputBuffer(i, j);
+    }
+
+    @Override // iq6
+    public final int f() {
+        this.c.c();
+        hy hyVar = this.b;
+        synchronized (hyVar.a) {
+            hyVar.b();
+            int i = -1;
+            if (hyVar.l > 0 || hyVar.m) {
+                return -1;
+            }
+            bo boVar = hyVar.d;
+            int i2 = boVar.c;
+            int i3 = boVar.d;
+            if (!(i2 == i3)) {
+                if (i2 == i3) {
+                    throw new ArrayIndexOutOfBoundsException();
+                }
+                i = boVar.b[i2];
+                boVar.c = (i2 + 1) & boVar.e;
+            }
+            return i;
         }
-        if (i == 0) {
-            jyVar.t();
-            return;
+    }
+
+    @Override // iq6
+    public final void flush() {
+        this.c.flush();
+        this.a.flush();
+        hy hyVar = this.b;
+        synchronized (hyVar.a) {
+            hyVar.l++;
+            Handler handler = hyVar.c;
+            String str = hic.a;
+            handler.post(new c1(hyVar, (byte) 26));
         }
-        if ((i == 3 || i == 1) && !jyVar.d0) {
-            zx zxVar = jyVar.e0;
-            gl.r(zxVar);
-            gl.e3(zxVar, 2500L);
+        this.a.start();
+    }
+
+    @Override // iq6
+    public final int g(MediaCodec.BufferInfo bufferInfo) {
+        this.c.c();
+        hy hyVar = this.b;
+        synchronized (hyVar.a) {
+            hyVar.b();
+            if (hyVar.l > 0 || hyVar.m) {
+                return -1;
+            }
+            bo boVar = hyVar.e;
+            int i = boVar.c;
+            int i2 = boVar.d;
+            if (i == i2) {
+                return -1;
+            }
+            if (i == i2) {
+                throw new ArrayIndexOutOfBoundsException();
+            }
+            int i3 = boVar.b[i];
+            boVar.c = (i + 1) & boVar.e;
+            if (i3 >= 0) {
+                hyVar.h.getClass();
+                MediaCodec.BufferInfo bufferInfo2 = (MediaCodec.BufferInfo) hyVar.f.remove();
+                bufferInfo.set(bufferInfo2.offset, bufferInfo2.size, bufferInfo2.presentationTimeUs, bufferInfo2.flags);
+            } else if (i3 == -2) {
+                hyVar.h = (MediaFormat) hyVar.g.remove();
+            }
+            return i3;
         }
+    }
+
+    @Override // iq6
+    public final ByteBuffer getInputBuffer(int i) {
+        return this.a.getInputBuffer(i);
+    }
+
+    @Override // iq6
+    public final ByteBuffer getOutputBuffer(int i) {
+        return this.a.getOutputBuffer(i);
+    }
+
+    @Override // iq6
+    public final MediaFormat getOutputFormat() {
+        MediaFormat mediaFormat;
+        hy hyVar = this.b;
+        synchronized (hyVar.a) {
+            mediaFormat = hyVar.h;
+            if (mediaFormat == null) {
+                throw new IllegalStateException();
+            }
+        }
+        return mediaFormat;
+    }
+
+    @Override // iq6
+    public final void h(gxb gxbVar) {
+        hy hyVar = this.b;
+        synchronized (hyVar.a) {
+            hyVar.b();
+            this.c.c();
+            gxbVar.run();
+        }
+    }
+
+    @Override // iq6
+    public final void i(int i) {
+        this.a.setVideoScalingMode(i);
+    }
+
+    @Override // iq6
+    public final boolean j(zo3 zo3Var) {
+        hy hyVar = this.b;
+        synchronized (hyVar.a) {
+            hyVar.o = zo3Var;
+        }
+        return true;
+    }
+
+    @Override // iq6
+    public final void k(Surface surface) {
+        this.a.setOutputSurface(surface);
+    }
+
+    @Override // iq6
+    public final void l(ArrayList arrayList) {
+        this.a.subscribeToVendorParameters(arrayList);
+    }
+
+    @Override // iq6
+    public final void m(zq6 zq6Var, Handler handler) {
+        this.a.setOnFrameRenderedListener(new ay(this, zq6Var, (byte) 0), handler);
+    }
+
+    @Override // iq6
+    public final void n(ArrayList arrayList) {
+        this.a.unsubscribeFromVendorParameters(arrayList);
+    }
+
+    public final void p(MediaFormat mediaFormat, Surface surface, MediaCrypto mediaCrypto, int i) {
+        gm6 gm6Var;
+        hy hyVar = this.b;
+        HandlerThread handlerThread = hyVar.b;
+        w2f.p(hyVar.c == null);
+        handlerThread.start();
+        Handler handler = new Handler(handlerThread.getLooper());
+        MediaCodec mediaCodec = this.a;
+        mediaCodec.setCallback(hyVar, handler);
+        hyVar.c = handler;
+        Trace.beginSection("configureCodec");
+        mediaCodec.configure(mediaFormat, surface, mediaCrypto, i);
+        Trace.endSection();
+        this.c.start();
+        Trace.beginSection("startCodec");
+        mediaCodec.start();
+        Trace.endSection();
+        if (Build.VERSION.SDK_INT >= 35 && (gm6Var = this.d) != null) {
+            gm6Var.a(mediaCodec);
+        }
+        this.f = (byte) 1;
+    }
+
+    /* JADX WARN: Code restructure failed: missing block: B:37:0x0051, code lost:
+    
+        if (r1 != null) goto L51;
+     */
+    /* JADX WARN: Code restructure failed: missing block: B:38:0x0081, code lost:
+    
+        r1.c(r7.a);
+     */
+    /* JADX WARN: Code restructure failed: missing block: B:60:0x007f, code lost:
+    
+        if (r1 != null) goto L51;
+     */
+    @Override // iq6
+    /*
+        Code decompiled incorrectly, please refer to instructions dump.
+    */
+    public final void release() {
+        gm6 gm6Var;
+        gm6 gm6Var2;
+        gm6 gm6Var3;
+        try {
+            if (this.f == 1) {
+                this.c.shutdown();
+                hy hyVar = this.b;
+                synchronized (hyVar.a) {
+                    try {
+                        hyVar.m = true;
+                        hyVar.b.quit();
+                        hyVar.a();
+                    } finally {
+                    }
+                }
+            }
+            this.f = (byte) 2;
+            if (this.e) {
+                return;
+            }
+            try {
+                int i = Build.VERSION.SDK_INT;
+                if (i >= 30 && i < 33) {
+                    this.a.stop();
+                }
+                if (i >= 35 && (gm6Var3 = this.d) != null) {
+                    gm6Var3.c(this.a);
+                }
+                this.a.release();
+                this.e = true;
+            } catch (Throwable th) {
+                th = th;
+                if (Build.VERSION.SDK_INT >= 35) {
+                    gm6Var = this.d;
+                }
+                this.a.release();
+                this.e = true;
+                throw th;
+            }
+        } catch (Throwable th2) {
+            if (!this.e) {
+                try {
+                    int i2 = Build.VERSION.SDK_INT;
+                    if (i2 >= 30 && i2 < 33) {
+                        this.a.stop();
+                    }
+                    if (i2 >= 35 && (gm6Var2 = this.d) != null) {
+                        gm6Var2.c(this.a);
+                    }
+                    this.a.release();
+                    this.e = true;
+                } catch (Throwable th3) {
+                    th = th3;
+                    if (Build.VERSION.SDK_INT >= 35) {
+                        gm6Var = this.d;
+                    }
+                    this.a.release();
+                    this.e = true;
+                    throw th;
+                }
+            }
+            throw th2;
+        }
+    }
+
+    @Override // iq6
+    public final void setParameters(Bundle bundle) {
+        this.c.setParameters(bundle);
     }
 }

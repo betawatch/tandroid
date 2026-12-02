@@ -1,40 +1,64 @@
 // default package
 
 import android.content.Context;
-import android.content.Intent;
 import android.os.Bundle;
-import com.google.android.gms.auth.api.signin.GoogleSignInOptions;
-import com.google.android.gms.auth.api.signin.internal.SignInConfiguration;
-import com.google.android.gms.auth.api.signin.internal.SignInHubActivity;
-import java.util.Iterator;
-import java.util.Set;
+import android.os.IBinder;
+import android.os.IInterface;
+import android.os.Looper;
 
-/* compiled from: r8-map-id-f62e236920763c998eb624a0ee24bec0d616b5d14d253ce5ce80e1d3a8d76c43 */
+/* compiled from: r8-map-id-a1fbd2bd6d1f506293aad2a8b3024b9d8b92e90e827b38a0958e3a1a37fff2c9 */
 /* loaded from: classes.dex */
-public abstract class red {
-    public static final wh0 a = new wh0("GoogleSignInCommon", new String[0]);
+public final class red extends n35 {
+    public final hqb F;
 
-    public static Intent a(Context context, GoogleSignInOptions googleSignInOptions) {
-        a.a("getSignInIntent()", new Object[0]);
-        SignInConfiguration signInConfiguration = new SignInConfiguration(context.getPackageName(), googleSignInOptions);
-        Intent intent = new Intent("com.google.android.gms.auth.GOOGLE_SIGN_IN");
-        intent.setPackage(context.getPackageName());
-        intent.setClass(context, SignInHubActivity.class);
-        Bundle bundle = new Bundle();
-        bundle.putParcelable("config", signInConfiguration);
-        intent.putExtra("config", bundle);
-        return intent;
+    public red(Context context, Looper looper, zf4 zf4Var, hqb hqbVar, u35 u35Var, v35 v35Var) {
+        super(es7.s4, zf4Var, u35Var, v35Var, context, looper);
+        this.F = hqbVar;
     }
 
-    public static void b(Context context) {
-        sed.c1(context).d1();
-        Set set = b35.a;
-        synchronized (set) {
+    @Override // fh0
+    public final IInterface b(IBinder iBinder) {
+        if (iBinder == null) {
+            return null;
         }
-        Iterator it = set.iterator();
-        while (it.hasNext()) {
-            ((b35) it.next()).b();
+        IInterface queryLocalInterface = iBinder.queryLocalInterface("com.google.android.gms.common.internal.service.IClientTelemetryService");
+        return queryLocalInterface instanceof jed ? (jed) queryLocalInterface : new jed(iBinder, "com.google.android.gms.common.internal.service.IClientTelemetryService", (byte) 1);
+    }
+
+    @Override // fh0
+    public final bb4[] f() {
+        return lpd.c;
+    }
+
+    @Override // fh0
+    public final Bundle h() {
+        hqb hqbVar = this.F;
+        hqbVar.getClass();
+        Bundle bundle = new Bundle();
+        String str = hqbVar.a;
+        if (str != null) {
+            bundle.putString("api", str);
         }
-        c35.a();
+        return bundle;
+    }
+
+    @Override // fh0
+    public final int i() {
+        return 203400000;
+    }
+
+    @Override // fh0
+    public final String l() {
+        return "com.google.android.gms.common.internal.service.IClientTelemetryService";
+    }
+
+    @Override // fh0
+    public final String n() {
+        return "com.google.android.gms.common.telemetry.service.START";
+    }
+
+    @Override // fh0
+    public final boolean p() {
+        return true;
     }
 }
